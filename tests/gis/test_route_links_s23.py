@@ -83,7 +83,8 @@ def test_links_stay_in_their_tile_and_replace_only_knyszyn():
             x, y = e + t["anchorX"], n + t["anchorY"]
             assert t["xmin"] - 3 <= x <= t["xmax"] + 3 and t["ymin"] - 3 <= y <= t["ymax"] + 3, (L["id"], x, y)
         assert len(L["e"]) == len(L["n"]) == len(L["maxspeedKmh"]) >= 2
-        assert L["replacesRoute"] in ("", "knyszyn"), L["id"]
+        # knyszyn: ADR 0285; s8-03: ADR 0288 (same path as the s8-03 route, lane shift onto the s8-04 route before the seam)
+        assert L["replacesRoute"] in ("", "knyszyn", "s8-03"), L["id"]
         steps = [((L["e"][i + 1] - L["e"][i]) ** 2 + (L["n"][i + 1] - L["n"][i]) ** 2) ** 0.5 for i in range(len(L["e"]) - 1)]
         assert max(steps) < 2.6, L["id"]                   # no jump (blend never breaks the 2 m sampling)
 
@@ -148,3 +149,65 @@ def test_link_seams_route_and_height_continuous(seams):
         assert abs(r["delta_route_lat"]) <= 0.1, r          # autopilot polyline does not step sideways
         assert abs(r["delta"]["z_seam"]) <= 0.1, r          # asphalt axis height across the seam
         assert r["axis_kink_deg"] < 1.0, r
+
+
+def test_after_route_start_rounded_on_one_way_arrival():
+    """Codex review s24 (ADR 0289 'Recenzja s24'): the start corner of an `after_route` link is rounded with the arrival
+    edge whether or not a way back exists. One-way arrival c -> u (no u -> c): the arrival edge is still returned;
+    two-way: it is returned and the back edge removed; no came_from: nothing."""
+    import networkx as nx
+    one = nx.DiGraph()
+    one.add_edge("c", "u", id="e_in", length=40.0)
+    one.add_edge("u", "v", id="e_out", length=30.0)
+    assert RL.arrival_edge(one, "u", "c") == ("e_in", 40.0)
+    assert one.has_edge("c", "u") and not one.has_edge("u", "c")
+    two = nx.DiGraph()
+    two.add_edge("c", "u", id="e_in", length=40.0)
+    two.add_edge("u", "c", id="e_back", length=40.0)
+    two.add_edge("u", "v", id="e_out", length=30.0)
+    assert RL.arrival_edge(two, "u", "c") == ("e_in", 40.0)
+    assert not two.has_edge("u", "c")                       # no U-turn onto the arrival edge
+    assert RL.arrival_edge(two, "u", None) is None
+
+
+# ---------------------------------------------------------------- swept path of the truck along every link (hard gate)
+def _swept():
+    sys.path.insert(0, str(ROOT / "tools" / "worldgen" / "qa"))
+    import link_swept_check as SW
+    return SW
+
+
+def test_links_keep_tyres_on_hard_surface():
+    """knyszyn-r24 (ADR 0289 'Recenzja s24', Codex P1): tractor + 13.6 m semitrailer following each link exactly
+    (kinematic swept path, qa/link_swept_check.py) has 0 tyre edge points off the built hard surface (asphalt, kerbs,
+    paving, apron; not grass / verge / roundabout island). Links of tiles not built on this machine are skipped."""
+    SW = _swept()
+    checked = 0
+    for L in _links()["links"]:
+        if not SW.built(L["tile"]):
+            continue
+        r = SW.check(L["id"])
+        assert r["tyre_points"] > 100, L["id"]
+        assert r["off_hard"] == 0, (L["id"], r["off_hard"], r["first_off"])
+        checked += 1
+    if not checked:
+        pytest.skip("no link tile built on this machine (build_world not run)")
+
+
+def test_swept_gate_catches_the_monki_corner_without_swing(tmp_path):
+    """Negative control: the Monki link without its authored swing cuts the kerb corner of the roundabout again."""
+    SW = _swept()
+    if not SW.built("knyszyn"):
+        pytest.skip("knyszyn not built on this machine")
+    import yaml
+    cfg = yaml.safe_load(RL.SRC.read_text(encoding="utf-8"))
+    L = next(x for x in cfg["links"] if x["id"] == "knyszyn-rynek-to-dk65-w")
+    assert L.get("swing"), "the swing is what keeps the semitrailer on the roundabout"
+    L.pop("swing")
+    cfg["links"] = [x for x in cfg["links"] if x["id"] == "knyszyn-rynek-to-dk65-w"]
+    cfg["corridors"] = []
+    src = tmp_path / "links.yaml"
+    src.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    links = RL.build(src)["links"]
+    r = SW.check("knyszyn-rynek-to-dk65-w", links=links)
+    assert r["off_hard"] > 0, r
