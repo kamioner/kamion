@@ -71,6 +71,33 @@ links:
   # ONLY from the south seam node (the on-ramps of the junction Bialystok Zachod towards Warsaw lie in dk8-s8-jeroniki),
   # so a link from the dk65-01 control route is not possible inside this tile; the dk65-01 route stays untouched.
   # Missing for a continuous trip Bialystok -> S8: dk8-s8-jeroniki built + two links (dk65-01 -> south seam, jeroniki).
+  # ADR 0292 (agent dk8-s8-s24): the trip Bialystok -> S8 towards Warsaw. In the directed graphs the S8 westbound
+  # carriageway (way 305447699) at the jeroniki | dk65-01 seam is reachable ONLY from the DK8 westbound carriageway on the
+  # jeroniki | bialystok-porosly seam (way 889307875): Warszawska (dk65-01 -> jeroniki) has no on-ramp to DK8 westbound,
+  # and the other graph paths use the median crossover ways 1571341511/1571341512 (access=no). The truck route is DK8
+  # Kleeberga south from the rondo Kresowian (bialystok-knyszynska) -> bialystok-porosly -> junction Bialystok Zachod in
+  # dk8-s8-jeroniki -> S8 across the dk65-01 corner -> s8-01. Each link lies in one tile (the control routes of
+  # knyszynska / porosly / jeroniki all run INTO the city, ADR 0208 / 0278).
+  - id: knyszynska-kleeberga-s
+    tile: bialystok-knyszynska
+    destination: s8
+    replaces_route: bialystok-knyszynska  # same entry: Kleeberga westbound on the seam with bialystok-kleeberga
+    end_epsg2180: [772286.3, 595199.0]    # Kleeberga southbound (way 606396500, DK8) on the knyszynska | porosly seam
+    head_from: route:bialystok-kleeberga  # the kleeberga route ends 0.86 m to the side of this link's lane start
+    note: "Kleeberga (DK8) straight on past the rondo Kresowian exit, south to the seam with bialystok-porosly"
+  - id: porosly-dk8-w
+    tile: bialystok-porosly
+    destination: s8
+    start_epsg2180: [772286.3, 595199.0]  # boundary node of way 606396500 (north edge)
+    end_epsg2180: [770827.0, 594847.7]    # boundary node of way 889307875 (west edge, DK8 westbound, seam with jeroniki)
+    head_from: link:knyszynska-kleeberga-s   # lanes 0.65 m apart on the knyszynska | porosly seam
+    note: "DK8 Kleeberga south-west through Porosly to the seam with dk8-s8-jeroniki"
+  - id: jeroniki-dk8-to-s8
+    tile: dk8-s8-jeroniki
+    destination: s8
+    start_epsg2180: [770827.0, 594847.7]  # boundary node of way 889307875 (east edge)
+    end_epsg2180: [769340.8, 595199.0]    # boundary node of way 305447699 (north edge) = start of dk65-01-s8-corner
+    note: "DK8 westbound through the junction Bialystok Zachod onto the S8 towards Warsaw, to the seam with dk65-01"
   - id: dk65-01-s8-corner
     tile: dk65-01
     destination: s8
@@ -89,6 +116,26 @@ links:
     end_epsg2180: [762635.0, 596015.9]    # S8 westbound on the s8-03 | s8-04 seam = s8-04 route entry
     tail_to: route:s8-04
     note: "S8 westbound through the junction Tykocin, lane shift before the seam with s8-04"
+  # ADR 0303: the trip "Tykocin" ends on the Rynek (Plac Stefana Czarnieckiego), not on the south edge of the tile. The
+  # tykocin control route (cameras / QA) runs on through the town to the tile edge; for the trip this link REPLACES it:
+  # same entry (seam with dw671-tykocin-09), DW671 Puchalskiego over the Narew bridge, round the SE corner of the square
+  # onto its south side (DW671), and stops in the westbound lane at the square-side kerb between the driveways at
+  # OSM nodes 13718175880 and 13718175884 (orthophoto 0.25 m: 47 m of kerb without exits, no parking bay for an
+  # articulated truck on the square; the paved square and the Czarniecki monument are not entered).
+  - id: tykocin-dw671-to-rynek
+    tile: tykocin
+    destination: tykocin
+    replaces_route: tykocin               # starts at the tykocin route start (seam dw671-tykocin-09 | tykocin)
+    via_epsg2180: [[751892.77, 600222.959]]   # OSM node 1123400983: SE corner of the square, stays on DW671
+    end_epsg2180: [751806.787, 600211.932]    # OSM node 13718175884 (DW671, south side of the square)
+    stop_epsg2180: [751818.0, 600215.0]       # stop spot: westbound lane centre, ~12 m before that node's driveway
+    # The right turn Puchalskiego -> south side of the square at node 1123400983 (carriageway 5 m, BDOT10k): on the lane
+    # centre the semitrailer's right tyres cut the inner corner (30 tyre points off the hard surface at link s 1249-1256,
+    # qa/link_swept_check.py). Swing wide 1.5 m left at the corner, raised cosine over +-25 m -> 0 off the hard surface,
+    # 0 off the carriageway. Searched 1.0-3.0 m x 15-30 m: 1.0 m / 20 m still has 9 points on the kerb (WORKING_VALUE).
+    swing:
+      - {near_epsg2180: [751887.0, 600226.0], left_m: 1.5, half_m: 25.0}
+    note: "DW671 Puchalskiego from dw671-tykocin-09 -> Narew bridge -> SE corner of Rynek -> stop on the south side of the square"
 # Driving corridors as ordered tile lists (Bialystok -> Knyszyn -> Tykocin, owner request s23). The generator keeps the
 # prefix of tiles present in Data/Regions (main: up to dw671-tykocin-01; the ring branch world2-s23 adds
 # dw671-tykocin-02..09 and tykocin) and checks every consecutive pair: edge neighbours (N/E/S/W) and a route join
@@ -100,6 +147,11 @@ corridors:
             dk65-01, dk65-02, dk65-03, dk65-04, dk65-05, dk65-06, dk65-07, dk65-08, dk65-09, dk65-10, dk65-11,
             knyszyn-s, knyszyn, knyszyn-w, dw671-tykocin-01, dw671-tykocin-02, dw671-tykocin-03, dw671-tykocin-04,
             dw671-tykocin-05, dw671-tykocin-06, dw671-tykocin-07, dw671-tykocin-08, dw671-tykocin-09, tykocin]
+  # ADR 0292: Bialystok C -> DK8 Kleeberga -> junction Bialystok Zachod -> S8 loop (`-route_to s8`)
+  - id: bialystok-s8
+    destination: s8
+    tiles: [bialystok-industrial-c, bialystok-maczka, bialystok-kleeberga, bialystok-knyszynska, bialystok-porosly,
+            dk8-s8-jeroniki, dk65-01, s8-01, s8-02, s8-03, s8-04, s8-05, s8-06, s8-07, s8-08, s8-09, s8-10, s8-11, s8-12]
   - id: s8-loop
     destination: s8
     tiles: [dk65-01, s8-01, s8-02, s8-03, s8-04, s8-05, s8-06, s8-07, s8-08, s8-09, s8-10, s8-11, s8-12]

@@ -138,6 +138,8 @@ namespace Game.Editor.VisualQA
             // trailer patch under the asphalt).
             foreach (var ck in UnityEngine.Object.FindObjectsByType<Game.World.WorldCollisionCooker>(FindObjectsInactive.Include, FindObjectsSortMode.None)) ck.Cook();
             Physics.SyncTransforms();
+            // D84 cab-view-s24: -qaTruckPose E,N,headingDeg moves the combination (e.g. onto a roundabout ring).
+            CabViewQa.ApplyTruckPose(EditorTools.Arg("-qaTruckPose", null));
             if (!string.IsNullOrEmpty(gate3Json))
             {
                 Game.Gameplay.Gate3Cameras.CreateAll(UnityEngine.Object.FindAnyObjectByType<Game.World.WorldRegionRoot>(), null, File.ReadAllText(gate3Json));
@@ -171,6 +173,8 @@ namespace Game.Editor.VisualQA
                         System.Globalization.CultureInfo.InvariantCulture, out float rsArg) && rsArg > 0.1f && rsArg <= 2f)
                     scale = rsArg;
             }
+            // D84 cab-view-s24: -qaCabViewAudit <tsv> - mirror heads / windscreen top edge vs the cab-view frames.
+            CabViewQa.Audit(EditorTools.Arg("-qaCabViewAudit", null), cams, width, height);
             var stats = new System.Text.StringBuilder();
             // Warm-up: the very first Camera.Render after opening a scene in batchmode can draw with
             // stale per-material SRP-batcher data (every object showed the ground material). Render
@@ -213,6 +217,7 @@ namespace Game.Editor.VisualQA
                     if (lampSet.Contains("low") || lampSet.Contains("rearfog")) tl.forceLowBeam = true;
                     if (lampSet.Contains("rearfog")) tl.rearFog = true;
                     if (lampSet.Contains("brake")) tl.forceBrake = true;
+                    if (lampSet.Contains("reverse")) tl.forceReverse = true;   // ADR 0299: reversing-lamp halo
                     if (lampSet.Contains("hazard")) { tl.indicatorLever = 2; tl.flasherLit = true; }
                     tl.Refresh();
                 }
@@ -369,6 +374,9 @@ namespace Game.Editor.VisualQA
                             if (mir.phase == 0) ctx.LeftMirrorTexture = () => mt; else ctx.RightMirrorTexture = () => mt;
                         }
                     }
+                    // D90 / ADR 0294: cab control cameras render the cab-view HUD (no speed strip over the live dash cluster).
+                    bool cabView = CabViewQa.IsCabCameraId(qa.id);
+                    ctx.CameraModeOverride = () => cabView ? Game.Cameras.CameraMode.Cab : Game.Cameras.CameraMode.Chase;
                     hud = DrivingHud.Create(uiCam, ctx);
                     hud.OverrideSafeAreaNormalized(new Rect(0.04f, 0f, 0.96f, 1f));
                     hud.SetTelemetryVisible(qa.drivingHudTelemetry);
@@ -515,13 +523,21 @@ namespace Game.Editor.VisualQA
         static Color32[] RenderToPixels(Camera cam, int width, int height, out int count, Action beforeRender = null, int msaa = 1, float scale = 1f)
         {
             int sw = Mathf.Max(16, Mathf.RoundToInt(width * scale)), sh = Mathf.Max(16, Mathf.RoundToInt(height * scale));
-            var src = new RenderTexture(sw, sh, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = msaa };
+            // ADR 0299: URP takes the intermediate colour format of a camera with a target texture from that texture, so an
+            // ARGB32 target rendered every HDR tier through an 8-bit sRGB scene buffer - a QA-only quantisation the player
+            // (screen target, R11G11B10 intermediate) does not have: 1-level plateaus in the night sky that no dither could
+            // break (smoothed steps 0.9 LSB). HDR cameras render into a half-float target; the 8-bit readback then quantises
+            // the post output with URP's dither, as the backbuffer does. -qaLdrTarget 1 restores the old capture (A/B).
+            bool hdrTarget = cam.allowHDR && EditorTools.Arg("-qaLdrTarget", "0") != "1";
+            var src = hdrTarget
+                ? new RenderTexture(sw, sh, 24, RenderTextureFormat.ARGBHalf, RenderTextureReadWrite.Linear) { antiAliasing = msaa }
+                : new RenderTexture(sw, sh, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = msaa };
             var prev = cam.targetTexture;
             cam.targetTexture = src;
             beforeRender?.Invoke();
             cam.Render();
             var rt = src;
-            if (sw != width || sh != height || msaa > 1)
+            if (sw != width || sh != height || msaa > 1 || hdrTarget)
             {
                 rt = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 1, filterMode = FilterMode.Bilinear };
                 src.filterMode = FilterMode.Bilinear;
