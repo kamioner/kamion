@@ -69,13 +69,16 @@ def test_corridor_connected_in_tile_graph_bfs():
     assert {"bialystok-wygoda", "bialystok-bojary", "bialystok-mickiewicza", "bialystok-dojlidy"} <= seen
 
 
-def test_dojlidy_corridor_joins_closed_up_to_the_missing_tile():
-    """D81: C -> wygoda -> bojary -> mickiewicza joined by routes / links; Ciolkowskiego continues through the 129 m
-    stub of Dojlidy into bialystok-krywlany (ADR 0278 tile 4, not defined) - listed as missing, never skipped."""
+def test_dojlidy_corridor_joins_closed_through_krywlany():
+    """D81: C -> wygoda -> bojary -> mickiewicza joined by routes / links; Ciolkowskiego crosses the NW corner of Dojlidy
+    (link dojlidy-ciolkowskiego-corner-to-krywlany) into bialystok-krywlany (ADR 0278 tile 4, krywlany-s24), whose route
+    ends at the Dojlidy route entry - the corridor reaches the Dojlidy network, nothing missing."""
     g = {t["id"]: t for t in _graph()["tiles"]}
     c = next(c for c in _links()["corridors"] if c["id"] == "bialystok-dojlidy-dk19")
-    assert c["tiles"][:4] == ["bialystok-industrial-c", "bialystok-wygoda", "bialystok-bojary", "bialystok-mickiewicza"]
-    assert c["missing"][:1] == ["bialystok-krywlany"]
+    assert c["tiles"] == ["bialystok-industrial-c", "bialystok-wygoda", "bialystok-bojary", "bialystok-mickiewicza",
+                          "bialystok-dojlidy", "bialystok-krywlany", "bialystok-dojlidy"]
+    assert c["missing"] == []
+    assert [j["entry"] for j in c["joins"]][-3:] == ["link:dojlidy-ciolkowskiego-corner-to-krywlany", "route", "route"]
     for j in c["joins"]:
         assert len(j["side"]) == 1 and j["gapM"] <= TG.PORTAL_TOL_M, j
         # lane point of the oblique Piastowska crossing lies ~2.2 m off the seam line; joined within JOIN_TOL_M
@@ -211,23 +214,18 @@ def test_links_keep_tyres_on_hard_surface():
         pytest.skip("no link tile built on this machine (build_world not run)")
 
 
-def test_swept_gate_catches_the_monki_corner_without_swing(tmp_path):
-    """Negative control: the Monki link without its authored swing cuts the kerb corner of the roundabout again."""
+def test_monki_corner_needs_no_swing_after_d94():
+    """D94 / ADR 0306: with the truck kerb returns and 16 m corners of the compact roundabout the Monki link keeps its
+    tyres on the hard surface without the authored swing of knyszyn-r24 (the swing was removed from route_links.yaml)."""
     SW = _swept()
     if not SW.built("knyszyn"):
         pytest.skip("knyszyn not built on this machine")
     import yaml
     cfg = yaml.safe_load(RL.SRC.read_text(encoding="utf-8"))
     L = next(x for x in cfg["links"] if x["id"] == "knyszyn-rynek-to-dk65-w")
-    assert L.get("swing"), "the swing is what keeps the semitrailer on the roundabout"
-    L.pop("swing")
-    cfg["links"] = [x for x in cfg["links"] if x["id"] == "knyszyn-rynek-to-dk65-w"]
-    cfg["corridors"] = []
-    src = tmp_path / "links.yaml"
-    src.write_text(yaml.safe_dump(cfg), encoding="utf-8")
-    links = RL.build(src)["links"]
-    r = SW.check("knyszyn-rynek-to-dk65-w", links=links)
-    assert r["off_hard"] > 0, r
+    assert not L.get("swing"), "D94 geometry: no authored swing needed"
+    r = SW.check("knyszyn-rynek-to-dk65-w")
+    assert r["off_hard"] == 0, r
 
 
 def test_tykocin_trip_ends_on_the_rynek_0303():

@@ -19,6 +19,7 @@ from __future__ import annotations
 import numpy as np
 
 from pbrkit import Ctx, SurfaceSet, noise, voronoi, edge_dist, sstep, hash01, blur, calibrate, LUM
+import sets_roof as RS
 
 MOD_MEAN = 0.5
 
@@ -282,10 +283,11 @@ def concrete_panels_wall(n=1024):
     return _finish("concrete_panels_wall", c, lum, h, rough, tone, joint)
 
 
-def roof_tiles(n=512):
-    """S-profile roof tile courses (ADR 0091): roll pitch 0.20 m, course gauge 0.35 m - ceramic / concrete pantile and
-    pressed metal tile sheet (blachodachowka module 350 mm) share it (dimensions WORKING_VALUE inside the product
-    ranges). u along the eave, v up the slope. Tile 1.4 x 1.4 m (7 rolls x 4 courses)."""
+def roof_metal_tile(n=512):
+    """Pressed metal tile sheet (blachodachowka, module 350 mm; ADR 0091): roll pitch 0.20 m, course step 0.35 m
+    (dimensions WORKING_VALUE inside the product ranges). u along the eave, v up the slope. Tile 1.4 x 1.4 m
+    (7 rolls x 4 courses). Until ADR 0316 this lattice was also the ceramic tile (set `roof_tiles`); a pressed sheet
+    IS a perfect lattice, ceramic tiles are not - they have their own sets in sets_roof.py now."""
     L = 1.4
     c = Ctx(n, n, L, L, seed=531)
     X, Y = c.xy()
@@ -309,7 +311,7 @@ def roof_tiles(n=512):
            * (1 - 0.10 * lichen))
     lum *= _streaks(c, 3, 0.08)
     rough = 0.72 + 0.12 * (1 - roll) + 0.1 * lichen
-    return _finish("roof_tiles", c, lum, h, rough, t, shadow)
+    return _finish("roof_metal_tile", c, lum, h, rough, t, shadow)
 
 
 def curtain_folds(n=2048):
@@ -748,60 +750,74 @@ def log_whitewash(n=1024):
 
 def fieldstone(n=1024):
     """ADR 0305: fieldstone footing (podmurowka z kamienia polnego) of an old log house: rounded glacial boulders
-    0.15-0.30 m bedded in grey lime mortar, per-stone tone and hue (grey, pink and rusty granites), a damp, mossy
-    foot. u along the wall, v up. Tile 2.4 x 0.6 m (one tile = the footing height). WORKING_VALUE sizes read off
-    the owner photos of Dom Klattow (reference only)."""
+    0.15-0.30 m bedded in sandy lime mortar, per-stone tone and hue (grey, pink, rusty and dark granites), a damp,
+    mossy foot. u along the wall, v up. Tile 2.4 x 0.6 m (one tile = the footing height). WORKING_VALUE sizes read off
+    the owner photos of Dom Klattow (reference only).
+    Round 3 (klattow-r3-s24): the first version read as crazy paving - light flat stones cut by thin black lines in
+    the sun (the sqrt dome had a vertical flank at every joint, so the normal map drew a hard shadow line) and as
+    dark stones in pale mortar in the shade (stone edges and the damp foot were darker than the mortar in the albedo).
+    Now: a smooth dome with no cusp, bed joints 2-4 cm wide and only a little recessed, mortar darker than the mean
+    stone and lighter than the dark ones, stone tone 0.53-1.03 x with a few dark boulders, so neither reading wins."""
     Lx, Ly = 2.4, 0.6
     c = Ctx(n, n // 4, Lx, Ly, seed=3052)
     X, Y = c.xy()
     v = Ly - Y
     warp = (0.02 * noise(c, 1, 0.1, 0.6), 0.015 * noise(c, 2, 0.1, 0.6))
-    d1, d2, i1, _, _ = voronoi(c, 3, 0.24, 0.85, warp=warp, cell_y=0.20)
-    e = edge_dist(d1, d2)
-    mort = sstep(0.013, 0.004, e)
-    dome = np.sqrt(np.clip(e / 0.09, 0, 1))                      # rounded boulder face
+    d1, d2, i1, _, _ = voronoi(c, 3, 0.22, 0.85, warp=warp, cell_y=0.19)
+    e = edge_dist(d1, d2) + 0.004 * noise(c, 8, 0.01, 0.06)      # ragged stone outlines
+    mort = sstep(0.022, 0.009, e)
+    dome = sstep(0.0, 0.075, e)                                  # rounded boulder face, flat-topped, no cusp at the joint
     t = hash01(i1, 1)
     hue = hash01(i1, 2)
+    dark = sstep(0.82, 0.90, hash01(i1, 3))                      # a few dark (basalt-grey / wet) boulders
     speck = noise(c, 4, c.px * 2, 0.012, beta=0.3)               # granite crystals
     lump = noise(c, 5, 0.03, 0.2, beta=1.1)
+    sand = noise(c, 9, c.px * 2, 0.02, beta=0.6)
     damp = sstep(0.30, 0.0, v) * (0.6 + 0.4 * sstep(-1, 1, noise(c, 6, 0.1, 0.8)))
-    lum = (0.80 + 0.26 * (t - 0.5) + 0.07 * speck + 0.06 * lump) * (0.80 + 0.20 * dome) * (1 - mort) + mort * 0.58
-    lum *= 1 - 0.30 * damp
-    h = (0.028 * dome + 2e-3 * lump + 0.4e-3 * speck) * (1 - mort) - 6e-3 * mort
-    rough = 0.82 + 0.10 * mort + 0.05 * damp
+    stone = (0.78 + 0.50 * (t - 0.5) + 0.07 * speck + 0.07 * lump) * (1 - 0.30 * dark)
+    lum = stone * (1 - mort) + mort * (0.56 + 0.05 * sand)
+    lum *= 1 - 0.18 * damp
+    h = (0.016 * dome + 2e-3 * lump + 0.4e-3 * speck) * (1 - mort) + (-2e-3 + 0.6e-3 * sand) * mort
+    rough = 0.84 + 0.08 * mort + 0.05 * damp
 
     def tint(alb):
         m = mort[..., None]
-        warm = np.array([1.10, 0.97, 0.88], np.float32)          # pink / rusty granite
-        cool = np.array([0.95, 1.00, 1.06], np.float32)          # grey-blue granite
-        k = sstep(0.55, 0.95, hue)[..., None]
-        k2 = sstep(0.30, 0.0, hue)[..., None]
-        stone = alb * (1 + (warm - 1) * k + (cool - 1) * k2)
+        warm = np.array([1.16, 0.96, 0.80], np.float32)          # pink / rusty granite
+        cool = np.array([0.94, 1.00, 1.07], np.float32)          # grey-blue granite
+        k = sstep(0.50, 0.90, hue)[..., None]
+        k2 = sstep(0.25, 0.0, hue)[..., None]
+        stone_c = alb * (1 + (warm - 1) * k + (cool - 1) * k2)
         moss = (damp * sstep(0.2, 1.4, noise(c, 7, 0.02, 0.2)))[..., None] * 0.5
-        out = stone * (1 - m) + alb * m * np.array([1.0, 0.99, 0.95], np.float32)
+        out = stone_c * (1 - m) + alb * m * np.array([1.04, 0.99, 0.90], np.float32)      # sandy lime mortar
         return out * (1 - moss) + out * np.array([0.80, 1.05, 0.62], np.float32) * moss
-    return _finish("fieldstone", c, lum, h, rough, t, mort, extra=tint, ao_k=0.9)
+    return _finish("fieldstone", c, lum, h, rough, t, mort, extra=tint, ao_k=0.5)
+
+
+SHINGLE_ROWS = 7              # courses of the 1.5 m wood_shingles tile = streetscape.knyszyn_lamus_0305.SHINGLE_COURSE
 
 
 def wood_shingles(n=1024):
     """ADR 0305: split wooden shingles (gont) of the timber granary by the presbytery of Knyszyn (owner photo
-    klattow-02, reference only): courses with 0.15 m exposure, shingles 0.07-0.12 m wide with staggered joints,
-    weathered silver-grey, darker butt edges and gaps, fibre along the slope. u along the eave, v up the slope.
-    Tile 1.5 x 1.5 m (10 courses). WORKING_VALUE sizes."""
+    klattow-02, reference only): courses with 0.214 m exposure (the photo shows ~29 courses on the ~6.2 m slope),
+    shingles 0.09-0.15 m wide with staggered joints, weathered silver-grey, darker butt ends and gaps, fibre along
+    the slope. u along the eave, v up the slope. Tile 1.5 x 1.5 m (SHINGLE_ROWS courses). WORKING_VALUE sizes.
+    Round 3 (klattow-r3-s24): the course is geometry on the lamus (every course a strip proud at its butt), so v = 0
+    of the tile is a butt line; the band under the next course (pv -> 1) carries the cast shadow, wider and softer
+    than in the first version, whose 0.15 m courses on a flat quad read as an even grey sheet."""
     L = 1.5
     c = Ctx(n, n, L, L, seed=3053)
     X, Y = c.xy()
     v = L - Y
-    course = 0.15
+    course = L / SHINGLE_ROWS
     warp = 0.004 * noise(c, 1, 0.1, 0.8, beta=1.0, aniso=3.0)
     vv = (v + warp) % L
-    row = np.floor(vv / course).astype(int) % 10
+    row = np.floor(vv / course).astype(int) % SHINGLE_ROWS
     pv = (vv % course) / course                 # 0 = exposed butt edge of a course, 1 = under the next course
     rng = c.rng(2)
     sid = np.zeros(X.shape, np.int64)
     du = np.zeros(X.shape, np.float32)
-    for r in range(10):
-        w = rng.uniform(0.07, 0.12, 40)
+    for r in range(SHINGLE_ROWS):
+        w = rng.uniform(0.09, 0.15, 40)
         w = w[: int(np.searchsorted(np.cumsum(w), L)) + 1]
         edges = np.concatenate([[0.0], np.cumsum(w * (L / w.sum()))]) + rng.uniform(0, 0.05)
         xs = (X - edges[0]) % L
@@ -810,17 +826,18 @@ def wood_shingles(n=1024):
         sel = row == r
         sid[sel] = (r * 64 + k)[sel]
         du[sel] = np.minimum(xs - lo, hi - xs)[sel]
-    gap = sstep(0.0035, 0.0012, du)
-    butt = sstep(0.10, 0.0, pv)                 # shadow / dark weathered butt
-    under = sstep(0.93, 1.0, pv)
+    gap = sstep(0.0040, 0.0012, du)
     t = hash01(sid, 1)
     cup = hash01(sid, 2)
+    drop = (hash01(sid, 3) - 0.5) * 0.10        # butts not on one line: each shingle hangs up to 1 cm lower / higher
+    butt = sstep(0.07, 0.0, pv + drop)          # dark, weathered end grain of the butt
+    under = sstep(0.80, 0.97, pv - drop)         # cast shadow of the next course
     fibre = noise(c, 3, c.px * 2, 0.012, beta=0.5, aniso=0.12)
     cloud = noise(c, 4, 0.3, 1.5, beta=1.2)
     lich = sstep(0.9, 2.2, noise(c, 5, 0.02, 0.2, beta=0.9))
-    lum = (1 + 0.30 * (t - 0.5) + 0.13 * fibre + 0.06 * cloud) * (1 - 0.40 * butt) * (1 - 0.55 * under) * (1 - 0.6 * gap)
+    lum = (1 + 0.34 * (t - 0.5) + 0.14 * fibre + 0.07 * cloud) * (1 - 0.30 * butt) * (1 - 0.68 * under) * (1 - 0.6 * gap)
     lum *= 1 - 0.05 * lich
-    h = 0.010 * (1 - pv) + 0.002 * (cup - 0.5) * 2 + 0.5e-3 * fibre - 5e-3 * gap
+    h = 0.012 * (1 - pv) + 0.003 * (cup - 0.5) * 2 + 0.6e-3 * fibre - 6e-3 * gap
     rough = 0.86 + 0.06 * gap + 0.05 * lich
 
     def tint(alb):
@@ -874,52 +891,6 @@ def boards_painted(n=2048):
     return _finish("boards_painted", c, lum, h, rough, tone, joint, extra=tint, ao_k=0.8)
 
 
-def roof_tiles_old(n=1024):
-    """ADR 0305: old hand-laid ceramic S-tile (esowka) of Dom Klattow (owner photos klattow-01 / -05, reference
-    only): the roll pitch 0.20 m and course gauge 0.35 m of `roof_tiles`, but every tile its own tone (orange to
-    dark brown, a few pale replacements), uneven course lines, moss in the pans and along the laps, lichen spots.
-    Tile 2.8 x 2.8 m (14 rolls x 8 courses) so a slope of 5.6 m repeats twice, not four times. u along the eave,
-    v up the slope. WORKING_VALUE look."""
-    L = 2.8
-    c = Ctx(n, n, L, L, seed=3055)
-    X, Y = c.xy()
-    v = L - Y
-    wave, course = 0.20, 0.35
-    col = np.floor(X / wave).astype(int) % 14
-    off = 0.012 * (hash01(col, 21) - 0.5) * 2                      # each column of tiles hangs a little differently
-    vv = (v + off) % L
-    row = np.floor(vv / course).astype(int) % 8
-    pu = (X % wave) / wave
-    pv = (vv % course) / course                 # 0 = exposed lower edge of a course, 1 = under the next course
-    roll = 0.5 - 0.5 * np.cos(2 * np.pi * np.clip(pu * 1.25, 0, 1))
-    tid = row * 14 + col
-    t = hash01(tid, 1)
-    patch = noise(c, 1, 0.5, 2.8, beta=1.3)
-    grain = noise(c, 2, c.px * 2, 0.012, beta=0.4)
-    dark = (hash01(tid, 2) < 0.18).astype(np.float32)                                    # sooty / soaked tiles
-    pale = (hash01(tid, 3) > 0.95).astype(np.float32)                                     # replaced tiles
-    shadow = sstep(0.88, 1.0, pv)
-    moss_n = noise(c, 3, 0.03, 0.5, beta=1.0)
-    moss = np.clip(sstep(1.1, 2.4, moss_n + 0.9 * patch) * (0.35 + 0.65 * (1 - roll)) + 0.35 * sstep(0.84, 0.97, pv) * sstep(0.2, 1.4, moss_n), 0, 1)
-    lichen = sstep(2.0, 2.7, noise(c, 4, 0.015, 0.12, beta=0.8))
-    h = 0.012 * roll + 0.018 * (1 - pv) + 0.3e-3 * grain + 1.5e-3 * moss
-    lum = (1 + 0.42 * (t - 0.5) + 0.10 * patch + 0.05 * grain) * (1 - 0.38 * dark) * (1 + 0.25 * pale)
-    lum *= (1 - 0.6 * shadow) * (1 - 0.07 * (1 - roll)) * (1 - 0.30 * moss) * (1 + 0.18 * lichen)
-    rough = 0.80 + 0.10 * (1 - roll) + 0.08 * moss
-
-    def tint(alb):
-        hue = hash01(tid, 5)[..., None]
-        warm = np.array([1.06, 0.97, 0.88], np.float32)            # brighter orange tiles
-        cold = np.array([0.94, 1.00, 1.10], np.float32)            # brown, greyed tiles
-        out = alb * (1 + (warm - 1) * sstep(0.5, 1.0, hue) + (cold - 1) * sstep(0.5, 0.0, hue))
-        out = out * (1 - dark[..., None] * 0.5) + out * np.array([0.85, 0.95, 1.05], np.float32) * dark[..., None] * 0.5
-        m_ = (moss * 0.75)[..., None]
-        out = out * (1 - m_) + out * np.array([0.70, 1.12, 0.80], np.float32) * m_          # moss: olive over the red clay
-        l_ = (lichen * 0.7)[..., None]
-        return out * (1 - l_) + out * np.array([0.97, 1.15, 1.25], np.float32) * l_         # lichen: pale grey
-    return _finish("roof_tiles_old", c, lum, h, rough, t, shadow, extra=tint)
-
-
 FACADE_SETS = {
     "sandwich_ribbed": dict(fn=sandwich_ribbed, tile_m=[6.0, 6.0],
         slots=["hall_wall_grey", "hall_wall_silver", "hall_wall_white", "hall_wall_ivory", "booth_panel"],
@@ -945,8 +916,8 @@ FACADE_SETS = {
         note="Split-face concrete blocks 1.0 x 0.5 m, half-bond, dark recessed joints (ramp retaining walls, ADR 0159)."),
     "concrete_panels_wall": dict(fn=concrete_panels_wall, tile_m=[3.0, 3.0], slots=["ramp_wall_panels"],
         note="Precast facing panels 1.5 x 1.5 m in columns shifted by half a panel, open joints (Biezenstwa ramp walls, ADR 0159)."),
-    "roof_tiles": dict(fn=roof_tiles, tile_m=[1.4, 1.4], slots=["roof_tiles_*", "roof_metal_*"],
-        note="S-profile roof tile courses, roll pitch 0.20 m, gauge 0.35 m (u along the eave, v up the slope)."),
+    "roof_metal_tile": dict(fn=roof_metal_tile, tile_m=[1.4, 1.4], slots=["roof_metal_*"],
+        note="Pressed metal tile sheet, roll pitch 0.20 m, course step 0.35 m (u along the eave, v up the slope)."),
     "curtain_folds": dict(fn=curtain_folds, tile_m=[4.8, 2.7], slots=["trailer_curtain_*"],
         note="Curtainsider tarpaulin folds, sag between straps, grime on the lower third."),
     "container_corrugation": dict(fn=container_corrugation, tile_m=[2.78, 2.6], slots=["container_*"],
@@ -978,6 +949,7 @@ FACADE_SETS = {
         note="ADR 0305: split wooden shingles (gont), courses 0.15 m, shingles 0.07-0.12 m, weathered silver-grey."),
     "boards_painted": dict(fn=boards_painted, tile_m=[6.0, 2.6], slots=["wood_planks_white"],
         note="ADR 0305: boards under old opaque paint, 19 rows at the joints of wood_siding (u along the boards)."),
-    "roof_tiles_old": dict(fn=roof_tiles_old, tile_m=[2.8, 2.8], slots=["roof_tiles_old"],
-        note="ADR 0305: old hand-laid ceramic S-tile, roll 0.20 m, gauge 0.35 m, per-tile tone, moss, lichen."),
 }
+# ADR 0316: ceramic / cement roof tiles (esowka, karpiowka, zakladkowa) live in sets_roof.py
+FACADE_SETS.update(RS.ROOF_SETS)
+roof_tiles, roof_tiles_old, roof_karpiowka, roof_zakladkowa = RS.roof_tiles, RS.roof_tiles_old, RS.roof_karpiowka, RS.roof_zakladkowa

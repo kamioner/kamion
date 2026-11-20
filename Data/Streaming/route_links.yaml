@@ -53,8 +53,8 @@ links:
     # hard surface at s 696-702 m, qa/link_swept_check.py). Swing wide into the ring: 3.0 m left at the ring apex,
     # raised cosine over +-30 m -> 0 tyre points off the hard surface and 0 off the carriageway (asphalt only).
     # Searched 680-692 m x 1.0-3.0 m x 15-35 m; 2.5 m / 35 m leaves 7 points on kerb / apron (WORKING_VALUE).
-    swing:
-      - {near_epsg2180: [760625.1, 612005.4], left_m: 3.0, half_m: 30.0}
+    # road-widen-s24 (D94 / ADR 0306): with the truck kerb returns of the compact roundabout the swing is no longer
+    # needed (qa/combo_lane_check.py: lane centre through the ring without kerb / off-surface points); removed.
     note: "Rynek (end of the knyszyn control route) -> Grodzienska -> Tykocka -> roundabout split -> DK65 west to the seam"
   - id: knyszyn-w-dw671
     tile: knyszyn-w
@@ -162,6 +162,17 @@ links:
     swing:
       - {near_epsg2180: [751887.0, 600226.0], left_m: 1.5, half_m: 25.0}
     note: "DW671 Puchalskiego from dw671-tykocin-09 -> Narew bridge -> SE corner of Rynek -> stop on the south side of the square"
+  # ADR 0278 tile 4 (krywlany-s24, D93): Ciolkowskiego leaves mickiewicza on the north seam of Dojlidy (mickiewicza route
+  # exit), crosses the NW corner of Dojlidy (~87 m, OSM way 279881972) and enters bialystok-krywlany on the west seam of
+  # Dojlidy (krywlany route entry). The krywlany route ends at the Dojlidy route entry (Dywizjonu 303, west edge).
+  - id: dojlidy-ciolkowskiego-corner-to-krywlany
+    tile: bialystok-dojlidy
+    destination: dojlidy
+    start_epsg2180: [779092.4, 591103.0]  # Ciolkowskiego on the mickiewicza | Dojlidy seam (mickiewicza route end)
+    end_epsg2180: [779019.0, 591055.7]    # Ciolkowskiego on the Dojlidy | krywlany seam (krywlany route entry)
+    head_from: route:bialystok-mickiewicza
+    tail_to: route:bialystok-krywlany
+    note: "Ciolkowskiego DW678 across the NW corner of Dojlidy from the seam with mickiewicza to the seam with krywlany"
 # Driving corridors as ordered tile lists (Bialystok -> Knyszyn -> Tykocin, owner request s23). The generator keeps the
 # prefix of tiles present in Data/Regions (main: up to dw671-tykocin-01; the ring branch world2-s23 adds
 # dw671-tykocin-02..09 and tykocin) and checks every consecutive pair: edge neighbours (N/E/S/W) and a route join
@@ -179,13 +190,13 @@ corridors:
     tiles: [bialystok-industrial-c, bialystok-maczka, bialystok-kleeberga, bialystok-knyszynska, bialystok-porosly,
             dk8-s8-jeroniki, dk65-01, s8-01, s8-02, s8-03, s8-04, s8-05, s8-06, s8-07, s8-08, s8-09, s8-10, s8-11, s8-12]
   # D81: C -> wygoda -> bojary -> mickiewicza (ADR 0278 tiles 5-7). Ciolkowskiego leaves mickiewicza on the north seam
-  # of bialystok-dojlidy, runs ~129 m inside Dojlidy and turns west into bialystok-krywlany (ADR 0278 tile 4, not
-  # defined yet: 1206 m of Dywizjonu 303), then re-enters Dojlidy at the Dojlidy route entry (west edge). Until tile 4
-  # exists the corridor stops at mickiewicza (krywlany and dojlidy listed as missing).
+  # of bialystok-dojlidy, crosses the NW corner of Dojlidy (link dojlidy-ciolkowskiego-corner-to-krywlany, ~87 m) and
+  # turns into bialystok-krywlany (ADR 0278 tile 4, krywlany-s24: rondo Wunschego, Dywizjonu 303, ~1205 m), then
+  # re-enters Dojlidy at the Dojlidy route entry (west edge). Dojlidy is listed twice: corner link, then its route.
   - id: bialystok-dojlidy-dk19
     destination: dojlidy
-    tiles: [bialystok-industrial-c, bialystok-wygoda, bialystok-bojary, bialystok-mickiewicza, bialystok-krywlany,
-            bialystok-dojlidy]
+    tiles: [bialystok-industrial-c, bialystok-wygoda, bialystok-bojary, bialystok-mickiewicza, bialystok-dojlidy,
+            bialystok-krywlany, bialystok-dojlidy]
   - id: s8-loop
     destination: s8
     tiles: [dk65-01, s8-01, s8-02, s8-03, s8-04, s8-05, s8-06, s8-07, s8-08, s8-09, s8-10, s8-11, s8-12]
