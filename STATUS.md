@@ -1,7 +1,8 @@
 # STATUS full-build-3-s24 (D95: build #3 Windows, przejazd C -> Tykocin, pc-metrics na pustym PC, próbna paczka)
 - 09:56 krok 1 OK: cofnięte 4 pliki po imporcie/VQA, merge origin/main (0ba241787) -> de1108f8a (konflikt STATUS.md -> wersja build/win). d67-full = 54 regiony. Data/raw/derived = junction do main.
 - 09:57 krok 2-4 uruchomione odłączone: artifacts/full-build-3-s24/run-chain.ps1 (54 x import-region Win64 -> InstallBatch -> check-build-scenes -> EditMode Win64 -> build-windows -Regions d67-full). Bez TruckAssetBuilder/build-lab (brak zmian builderów od edeb58232).
-- NASTĘPNY KROK: Get-Content artifacts/full-build-3-s24/chain.status
+- 12:58 krok 2 OK: 54/54 importów exit=0 (166-310 s/region, łącznie 3 h 01 min). WORLD_MEMORY: High suma 10 484 MB / śr. 194 MB / max 626 MB (bialystok-bojary); Low suma 4 430 MB / śr. 82 MB / max 257 MB (bojary). Tabela: artifacts/full-build-3-s24/world_memory.txt, wm_sorted.txt.
+- NASTĘPNY KROK: Get-Content artifacts/full-build-3-s24/chain.status (InstallBatch -> EditMode -> build)
 
 # STATUS tier-budget-cli — s24
 - Wdrożona drabinka PC 850/850/2000/2000 MB (WORKING_VALUE); źródła: D89, ADR 0273/0290, uzasadnienie ADR 0309. Medium +50 MB; konfiguracje URP nie zawierają limitu streamingu.
