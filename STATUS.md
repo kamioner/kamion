@@ -1,3 +1,8 @@
+# STATUS full-build-3-s24 (D95: build #3 Windows, przejazd C -> Tykocin, pc-metrics na pustym PC, próbna paczka)
+- 09:56 krok 1 OK: cofnięte 4 pliki po imporcie/VQA, merge origin/main (0ba241787) -> de1108f8a (konflikt STATUS.md -> wersja build/win). d67-full = 54 regiony. Data/raw/derived = junction do main.
+- 09:57 krok 2-4 uruchomione odłączone: artifacts/full-build-3-s24/run-chain.ps1 (54 x import-region Win64 -> InstallBatch -> check-build-scenes -> EditMode Win64 -> build-windows -Regions d67-full). Bez TruckAssetBuilder/build-lab (brak zmian builderów od edeb58232).
+- NASTĘPNY KROK: Get-Content artifacts/full-build-3-s24/chain.status
+
 # STATUS tier-budget-cli — s24
 - Wdrożona drabinka PC 850/850/2000/2000 MB (WORKING_VALUE); źródła: D89, ADR 0273/0290, uzasadnienie ADR 0309. Medium +50 MB; konfiguracje URP nie zawierają limitu streamingu.
 - Testy: `uv run --no-project --with pytest python -m pytest tools/pcperf -q` — 55/55 PASS; `git diff --check` czysty. Zaktualizowane EditMode (monotoniczność i wczytanie 825 MB bez wyjątku) nieuruchomione: Unity/buildy zabronione; ProjectSettings bez zmian. Raport: docs/reports/tier-budget-cli-s24.md.
