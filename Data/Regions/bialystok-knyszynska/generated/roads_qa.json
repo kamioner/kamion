@@ -1,7 +1,7 @@
 {
  "chains": [
   {
-   "axis_smoothing_dev_max_m": 0.59,
+   "axis_smoothing_dev_max_m": 0.62,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -18,12 +18,12 @@
    "profile_rms_vs_nmt_m": 0.021,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0,
-    6.0
+    5.5,
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard",
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -43,14 +43,14 @@
    "profile_rms_vs_nmt_m": 0.016,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.71,
+   "axis_smoothing_dev_max_m": 0.73,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -61,12 +61,12 @@
     2
    ],
    "length_m": 81.5,
-   "max_grade": 0.0784,
+   "max_grade": 0.0786,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.036,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -84,19 +84,19 @@
     2
    ],
    "length_m": 40.2,
-   "max_grade": 0.0967,
+   "max_grade": 0.0966,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.066,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.62,
+   "axis_smoothing_dev_max_m": 0.66,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -107,12 +107,12 @@
     2
    ],
    "length_m": 258.9,
-   "max_grade": 0.0465,
+   "max_grade": 0.0464,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.028,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -135,14 +135,14 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.55,
+   "axis_smoothing_dev_max_m": 0.58,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -153,12 +153,12 @@
     2
    ],
    "length_m": 387.4,
-   "max_grade": 0.0282,
+   "max_grade": 0.0269,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.014,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -176,19 +176,19 @@
     2
    ],
    "length_m": 4.1,
-   "max_grade": 0.0489,
+   "max_grade": 0.0478,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.024,
+   "profile_rms_vs_nmt_m": 0.02,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.93,
+   "axis_smoothing_dev_max_m": 0.96,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -199,21 +199,21 @@
    "lanes": [
     2
    ],
-   "length_m": 71.1,
-   "max_grade": 0.0257,
+   "length_m": 71.2,
+   "max_grade": 0.0248,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.009,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0,
-    5.5
+    5.5,
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.73,
+   "axis_smoothing_dev_max_m": 0.75,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -223,21 +223,20 @@
    "lanes": [
     2
    ],
-   "length_m": 142.7,
-   "max_grade": 0.0278,
+   "length_m": 142.6,
+   "max_grade": 0.0279,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard",
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.13,
+   "axis_smoothing_dev_max_m": 1.17,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -248,14 +247,14 @@
     1,
     2
    ],
-   "length_m": 129.0,
-   "max_grade": 0.0294,
+   "length_m": 129.3,
+   "max_grade": 0.0293,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    4.0,
-    5.0
+    4.25,
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard",
@@ -274,19 +273,19 @@
     2
    ],
    "length_m": 90.2,
-   "max_grade": 0.031,
+   "max_grade": 0.0309,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.017,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.41,
+   "axis_smoothing_dev_max_m": 0.42,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -297,12 +296,12 @@
     2
    ],
    "length_m": 134.3,
-   "max_grade": 0.0311,
+   "max_grade": 0.0315,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -320,19 +319,19 @@
     2
    ],
    "length_m": 199.8,
-   "max_grade": 0.0301,
+   "max_grade": 0.0299,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.82,
+   "axis_smoothing_dev_max_m": 0.84,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -348,14 +347,14 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    4.0
+    4.25
    ],
    "width_src": [
     "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.72,
+   "axis_smoothing_dev_max_m": 0.74,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -365,13 +364,13 @@
    "lanes": [
     1
    ],
-   "length_m": 63.5,
-   "max_grade": 0.0229,
+   "length_m": 63.7,
+   "max_grade": 0.0231,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    4.0
+    4.25
    ],
    "width_src": [
     "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
@@ -394,7 +393,7 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    4.0
+    4.25
    ],
    "width_src": [
     "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
@@ -412,12 +411,12 @@
     1
    ],
    "length_m": 56.2,
-   "max_grade": 0.0076,
+   "max_grade": 0.0081,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
+   "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    4.0
+    4.25
    ],
    "width_src": [
     "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
@@ -435,12 +434,12 @@
     1
    ],
    "length_m": 45.0,
-   "max_grade": 0.0195,
+   "max_grade": 0.0196,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    4.0
+    4.25
    ],
    "width_src": [
     "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
@@ -463,7 +462,7 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -481,15 +480,15 @@
     2
    ],
    "length_m": 101.1,
-   "max_grade": 0.0082,
+   "max_grade": 0.0083,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -508,15 +507,15 @@
    "overrides": [
     "knyszynska-seam-w-xsec"
    ],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0,
-    6.5
+    7.0,
+    7.2
    ],
    "width_src": [
     "authored_override:knyszynska-seam-w-xsec",
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -539,11 +538,11 @@
     5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.16,
+   "axis_smoothing_dev_max_m": 1.2,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -553,20 +552,20 @@
    "lanes": [
     2
    ],
-   "length_m": 99.7,
-   "max_grade": 0.0142,
+   "length_m": 100.4,
+   "max_grade": 0.0144,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.017,
+   "profile_rms_vs_nmt_m": 0.016,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.9,
+   "axis_smoothing_dev_max_m": 0.94,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -577,12 +576,12 @@
     2
    ],
    "length_m": 119.7,
-   "max_grade": 0.0543,
+   "max_grade": 0.0545,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.101,
+   "profile_rms_vs_nmt_m": 0.1,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -600,12 +599,12 @@
     2
    ],
    "length_m": 124.5,
-   "max_grade": 0.0454,
+   "max_grade": 0.0455,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.097,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -623,12 +622,12 @@
     2
    ],
    "length_m": 13.0,
-   "max_grade": 0.0619,
+   "max_grade": 0.0617,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.058,
+   "profile_rms_vs_nmt_m": 0.055,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -648,10 +647,10 @@
    "length_m": 14.3,
    "max_grade": 0.0638,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.055,
+   "profile_rms_vs_nmt_m": 0.056,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -669,12 +668,12 @@
     2
    ],
    "length_m": 13.9,
-   "max_grade": 0.0828,
+   "max_grade": 0.0827,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.056,
+   "profile_rms_vs_nmt_m": 0.057,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -692,19 +691,19 @@
     2
    ],
    "length_m": 40.3,
-   "max_grade": 0.0775,
+   "max_grade": 0.0773,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.056,
+   "profile_rms_vs_nmt_m": 0.055,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.73,
+   "axis_smoothing_dev_max_m": 0.76,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -714,13 +713,13 @@
    "lanes": [
     2
    ],
-   "length_m": 96.2,
-   "max_grade": 0.0681,
+   "length_m": 95.8,
+   "max_grade": 0.0662,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.056,
+   "profile_rms_vs_nmt_m": 0.057,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -740,10 +739,10 @@
    "length_m": 22.7,
    "max_grade": 0.0773,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.175,
+   "profile_rms_vs_nmt_m": 0.174,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -766,14 +765,14 @@
    "profile_rms_vs_nmt_m": 0.001,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.63,
+   "axis_smoothing_dev_max_m": 0.66,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -783,20 +782,20 @@
    "lanes": [
     2
    ],
-   "length_m": 204.0,
-   "max_grade": 0.027,
+   "length_m": 203.9,
+   "max_grade": 0.0268,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.014,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.03,
+   "axis_smoothing_dev_max_m": 1.07,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -806,20 +805,20 @@
    "lanes": [
     2
    ],
-   "length_m": 425.0,
+   "length_m": 424.8,
    "max_grade": 0.0335,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.021,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.89,
+   "axis_smoothing_dev_max_m": 0.93,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -835,7 +834,7 @@
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -858,10 +857,10 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -876,15 +875,15 @@
     2
    ],
    "length_m": 72.6,
-   "max_grade": 0.0577,
+   "max_grade": 0.0578,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -899,15 +898,15 @@
     2
    ],
    "length_m": 72.8,
-   "max_grade": 0.0348,
+   "max_grade": 0.0349,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -927,7 +926,7 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -950,7 +949,7 @@
    "profile_rms_vs_nmt_m": 0.001,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -973,7 +972,7 @@
    "profile_rms_vs_nmt_m": 0.001,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -996,14 +995,14 @@
    "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.61,
+   "axis_smoothing_dev_max_m": 0.63,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -1014,12 +1013,12 @@
     2
    ],
    "length_m": 89.7,
-   "max_grade": 0.0153,
+   "max_grade": 0.0147,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.027,
+   "profile_rms_vs_nmt_m": 0.026,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1042,14 +1041,14 @@
    "profile_rms_vs_nmt_m": 0.028,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.92,
+   "axis_smoothing_dev_max_m": 0.96,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -1060,14 +1059,14 @@
    "lanes": [
     2
    ],
-   "length_m": 199.6,
+   "length_m": 199.2,
    "max_grade": 0.0644,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.056,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0,
-    5.5
+    5.5,
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1085,12 +1084,12 @@
     2
    ],
    "length_m": 27.6,
-   "max_grade": 0.0336,
+   "max_grade": 0.0376,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.027,
+   "profile_rms_vs_nmt_m": 0.03,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1108,15 +1107,15 @@
     2
    ],
    "length_m": 88.4,
-   "max_grade": 0.0411,
+   "max_grade": 0.0409,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.018,
+   "profile_rms_vs_nmt_m": 0.017,
    "sidewalk_frac": 1.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -1131,15 +1130,15 @@
     2
    ],
    "length_m": 67.8,
-   "max_grade": 0.0307,
+   "max_grade": 0.0308,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 1.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -1157,12 +1156,12 @@
    "max_grade": 0.007,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
-   "sidewalk_frac": 0.5,
+   "sidewalk_frac": 1.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -1177,15 +1176,15 @@
     2
    ],
    "length_m": 32.0,
-   "max_grade": 0.0052,
+   "max_grade": 0.005,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 1.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -1200,12 +1199,12 @@
     2
    ],
    "length_m": 8.6,
-   "max_grade": 0.0349,
+   "max_grade": 0.0404,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.076,
+   "profile_rms_vs_nmt_m": 0.07,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1223,12 +1222,12 @@
     1
    ],
    "length_m": 45.4,
-   "max_grade": 0.0063,
+   "max_grade": 0.0064,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    5.75
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -1246,15 +1245,15 @@
     2
    ],
    "length_m": 37.9,
-   "max_grade": 0.0073,
+   "max_grade": 0.0069,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 1.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -1269,19 +1268,19 @@
     2
    ],
    "length_m": 77.5,
-   "max_grade": 0.013,
+   "max_grade": 0.0131,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 1.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.01,
+   "axis_smoothing_dev_max_m": 0.02,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -1297,10 +1296,10 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 1.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -1315,19 +1314,19 @@
     2
    ],
    "length_m": 60.9,
-   "max_grade": 0.0188,
+   "max_grade": 0.0185,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.07,
+   "axis_smoothing_dev_max_m": 1.11,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -1337,33 +1336,10 @@
    "lanes": [
     2
    ],
-   "length_m": 76.8,
+   "length_m": 76.7,
    "max_grade": 0.0495,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.082,
-   "sidewalk_frac": 0.0,
-   "width_m": [
-    5.0
-   ],
-   "width_src": [
-    "PTB2022 §17 ust.1 standard"
-   ]
-  },
-  {
-   "axis_smoothing_dev_max_m": 1.17,
-   "bridge_m": 0.0,
-   "grade_limit": 0.11,
-   "highway": [
-    "residential"
-   ],
-   "id": "c:w1407670442:12940629694-12940629697",
-   "lanes": [
-    2
-   ],
-   "length_m": 97.4,
-   "max_grade": 0.034,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.043,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -1373,7 +1349,30 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.18,
+   "axis_smoothing_dev_max_m": 1.21,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "residential"
+   ],
+   "id": "c:w1407670442:12940629694-12940629697",
+   "lanes": [
+    2
+   ],
+   "length_m": 97.7,
+   "max_grade": 0.0345,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.046,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 1.22,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -1383,13 +1382,13 @@
    "lanes": [
     2
    ],
-   "length_m": 55.5,
-   "max_grade": 0.028,
+   "length_m": 55.9,
+   "max_grade": 0.0276,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.024,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1412,14 +1411,14 @@
    "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.33,
+   "axis_smoothing_dev_max_m": 0.34,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -1430,19 +1429,19 @@
     2
    ],
    "length_m": 227.6,
-   "max_grade": 0.065,
+   "max_grade": 0.0651,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.06,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.46,
+   "axis_smoothing_dev_max_m": 0.48,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -1455,17 +1454,17 @@
    "length_m": 101.3,
    "max_grade": 0.046,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.091,
+   "profile_rms_vs_nmt_m": 0.09,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.13,
+   "axis_smoothing_dev_max_m": 0.14,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -1481,14 +1480,14 @@
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.73,
+   "axis_smoothing_dev_max_m": 0.76,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -1499,12 +1498,12 @@
     2
    ],
    "length_m": 69.9,
-   "max_grade": 0.02,
+   "max_grade": 0.0202,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.019,
+   "profile_rms_vs_nmt_m": 0.018,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1522,19 +1521,19 @@
     2
    ],
    "length_m": 39.2,
-   "max_grade": 0.0273,
+   "max_grade": 0.0272,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.017,
+   "profile_rms_vs_nmt_m": 0.016,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.65,
+   "axis_smoothing_dev_max_m": 0.67,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -1550,7 +1549,7 @@
    "profile_rms_vs_nmt_m": 0.028,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1573,7 +1572,7 @@
    "profile_rms_vs_nmt_m": 0.068,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1591,12 +1590,12 @@
     2
    ],
    "length_m": 71.5,
-   "max_grade": 0.0449,
+   "max_grade": 0.0447,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.019,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1619,7 +1618,7 @@
    "profile_rms_vs_nmt_m": 0.038,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1637,12 +1636,12 @@
     2
    ],
    "length_m": 31.1,
-   "max_grade": 0.0243,
+   "max_grade": 0.0244,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.079,
+   "profile_rms_vs_nmt_m": 0.08,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1662,10 +1661,10 @@
    "length_m": 29.0,
    "max_grade": 0.0107,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.011,
+   "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1683,12 +1682,12 @@
     2
    ],
    "length_m": 85.7,
-   "max_grade": 0.0557,
+   "max_grade": 0.0558,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.089,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1706,19 +1705,19 @@
     2
    ],
    "length_m": 28.6,
-   "max_grade": 0.0061,
+   "max_grade": 0.0058,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.73,
+   "axis_smoothing_dev_max_m": 0.77,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -1728,13 +1727,13 @@
    "lanes": [
     2
    ],
-   "length_m": 51.2,
-   "max_grade": 0.014,
+   "length_m": 51.6,
+   "max_grade": 0.0141,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1752,12 +1751,12 @@
     2
    ],
    "length_m": 24.1,
-   "max_grade": 0.0251,
+   "max_grade": 0.025,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.03,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1780,7 +1779,7 @@
    "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1798,12 +1797,12 @@
     2
    ],
    "length_m": 54.9,
-   "max_grade": 0.0592,
+   "max_grade": 0.059,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1821,19 +1820,19 @@
     2
    ],
    "length_m": 148.6,
-   "max_grade": 0.0091,
+   "max_grade": 0.0089,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.1,
+   "axis_smoothing_dev_max_m": 0.11,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -1846,13 +1845,13 @@
    "length_m": 209.9,
    "max_grade": 0.0069,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -1867,15 +1866,15 @@
     2
    ],
    "length_m": 221.5,
-   "max_grade": 0.0081,
+   "max_grade": 0.0075,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -1890,15 +1889,15 @@
     2
    ],
    "length_m": 97.3,
-   "max_grade": 0.0207,
+   "max_grade": 0.0206,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -1913,15 +1912,15 @@
     2
    ],
    "length_m": 92.5,
-   "max_grade": 0.0399,
+   "max_grade": 0.0397,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.5,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -1936,19 +1935,19 @@
     2
    ],
    "length_m": 39.3,
-   "max_grade": 0.021,
+   "max_grade": 0.0213,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.48,
+   "axis_smoothing_dev_max_m": 0.51,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -1958,13 +1957,13 @@
    "lanes": [
     2
    ],
-   "length_m": 1418.8,
+   "length_m": 1418.7,
    "max_grade": 0.0403,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -1987,10 +1986,10 @@
    "profile_rms_vs_nmt_m": 0.014,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -2005,15 +2004,15 @@
     2
    ],
    "length_m": 19.5,
-   "max_grade": 0.009,
+   "max_grade": 0.0089,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.001,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -2033,10 +2032,10 @@
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -2056,10 +2055,10 @@
    "profile_rms_vs_nmt_m": 0.014,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -2079,14 +2078,14 @@
    "profile_rms_vs_nmt_m": 0.041,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.02,
+   "axis_smoothing_dev_max_m": 0.03,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2102,14 +2101,14 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.32,
+   "axis_smoothing_dev_max_m": 0.34,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2125,14 +2124,14 @@
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.26,
+   "axis_smoothing_dev_max_m": 0.27,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2143,19 +2142,19 @@
     2
    ],
    "length_m": 25.7,
-   "max_grade": 0.0174,
+   "max_grade": 0.0173,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.27,
+   "axis_smoothing_dev_max_m": 0.28,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2171,7 +2170,7 @@
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2189,12 +2188,12 @@
     2
    ],
    "length_m": 44.4,
-   "max_grade": 0.0077,
+   "max_grade": 0.0082,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2217,7 +2216,7 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2240,7 +2239,7 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2263,7 +2262,7 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2286,7 +2285,7 @@
    "profile_rms_vs_nmt_m": 0.025,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2304,15 +2303,15 @@
     2
    ],
    "length_m": 130.2,
-   "max_grade": 0.0135,
+   "max_grade": 0.0136,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -2327,15 +2326,15 @@
     2
    ],
    "length_m": 253.7,
-   "max_grade": 0.0198,
+   "max_grade": 0.0194,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -2350,19 +2349,19 @@
     2
    ],
    "length_m": 73.2,
-   "max_grade": 0.0206,
+   "max_grade": 0.0205,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.19,
+   "axis_smoothing_dev_max_m": 0.2,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2373,19 +2372,19 @@
     2
    ],
    "length_m": 146.4,
-   "max_grade": 0.0482,
+   "max_grade": 0.0483,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.035,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.25,
+   "axis_smoothing_dev_max_m": 0.26,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2396,12 +2395,12 @@
     2
    ],
    "length_m": 156.8,
-   "max_grade": 0.0142,
+   "max_grade": 0.0141,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.02,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2427,7 +2426,7 @@
     6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -2442,19 +2441,19 @@
     2
    ],
    "length_m": 130.7,
-   "max_grade": 0.0395,
+   "max_grade": 0.0393,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.019,
+   "profile_rms_vs_nmt_m": 0.018,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.41,
+   "axis_smoothing_dev_max_m": 0.43,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -2465,12 +2464,12 @@
     2
    ],
    "length_m": 71.6,
-   "max_grade": 0.0512,
+   "max_grade": 0.0513,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2488,12 +2487,12 @@
     2
    ],
    "length_m": 64.4,
-   "max_grade": 0.0701,
+   "max_grade": 0.0703,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.028,
+   "profile_rms_vs_nmt_m": 0.026,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2511,19 +2510,19 @@
     2
    ],
    "length_m": 98.1,
-   "max_grade": 0.0352,
+   "max_grade": 0.0351,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.02,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.21,
+   "axis_smoothing_dev_max_m": 1.25,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2533,13 +2532,13 @@
    "lanes": [
     2
    ],
-   "length_m": 135.5,
-   "max_grade": 0.0348,
+   "length_m": 135.1,
+   "max_grade": 0.035,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.023,
+   "profile_rms_vs_nmt_m": 0.022,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2562,7 +2561,7 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2585,7 +2584,7 @@
    "profile_rms_vs_nmt_m": 0.001,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2603,19 +2602,19 @@
     2
    ],
    "length_m": 103.3,
-   "max_grade": 0.0188,
+   "max_grade": 0.0187,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.97,
+   "axis_smoothing_dev_max_m": 1.01,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2625,13 +2624,13 @@
    "lanes": [
     2
    ],
-   "length_m": 168.4,
-   "max_grade": 0.0245,
+   "length_m": 168.3,
+   "max_grade": 0.0248,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2654,10 +2653,10 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -2677,14 +2676,14 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.7,
+   "axis_smoothing_dev_max_m": 0.73,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2694,13 +2693,13 @@
    "lanes": [
     2
    ],
-   "length_m": 146.1,
-   "max_grade": 0.0634,
+   "length_m": 146.0,
+   "max_grade": 0.0632,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2723,10 +2722,10 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -2746,7 +2745,7 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2764,15 +2763,15 @@
     2
    ],
    "length_m": 217.2,
-   "max_grade": 0.0919,
+   "max_grade": 0.0918,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -2787,19 +2786,19 @@
     2
    ],
    "length_m": 131.4,
-   "max_grade": 0.0503,
+   "max_grade": 0.0502,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.68,
+   "axis_smoothing_dev_max_m": 0.71,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -2810,12 +2809,12 @@
     2
    ],
    "length_m": 132.8,
-   "max_grade": 0.0997,
+   "max_grade": 0.1001,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.054,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2838,14 +2837,14 @@
    "profile_rms_vs_nmt_m": 0.018,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.25,
+   "axis_smoothing_dev_max_m": 0.26,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2861,14 +2860,14 @@
    "profile_rms_vs_nmt_m": 0.001,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.93,
+   "axis_smoothing_dev_max_m": 0.96,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2878,13 +2877,13 @@
    "lanes": [
     2
    ],
-   "length_m": 134.8,
+   "length_m": 134.7,
    "max_grade": 0.0162,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2907,14 +2906,14 @@
    "profile_rms_vs_nmt_m": 0.001,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.52,
+   "axis_smoothing_dev_max_m": 0.54,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2925,19 +2924,19 @@
     2
    ],
    "length_m": 73.1,
-   "max_grade": 0.0405,
+   "max_grade": 0.0404,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.022,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.72,
+   "axis_smoothing_dev_max_m": 0.75,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2950,10 +2949,10 @@
    "length_m": 150.0,
    "max_grade": 0.0769,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.012,
+   "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2976,7 +2975,7 @@
    "profile_rms_vs_nmt_m": 0.022,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -2999,7 +2998,7 @@
    "profile_rms_vs_nmt_m": 0.027,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3017,21 +3016,21 @@
     2
    ],
    "length_m": 96.3,
-   "max_grade": 0.0406,
+   "max_grade": 0.0415,
    "overrides": [
     "knyszynska-seam-e-yard-222579345"
    ],
-   "profile_rms_vs_nmt_m": 0.009,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
     "authored_override:knyszynska-seam-e-yard-222579345"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.28,
+   "axis_smoothing_dev_max_m": 0.29,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3047,14 +3046,14 @@
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.4
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.67,
+   "axis_smoothing_dev_max_m": 0.7,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3070,14 +3069,14 @@
    "profile_rms_vs_nmt_m": 0.015,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.64,
+   "axis_smoothing_dev_max_m": 0.66,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3088,12 +3087,12 @@
     2
    ],
    "length_m": 147.5,
-   "max_grade": 0.0174,
+   "max_grade": 0.0177,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3111,19 +3110,42 @@
     2
    ],
    "length_m": 146.2,
-   "max_grade": 0.0168,
+   "max_grade": 0.0167,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.07,
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w222615993:2315670037-2315669990",
+   "lanes": [
+    2
+   ],
+   "length_m": 20.3,
+   "max_grade": 0.008,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.004,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 1.08,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3139,7 +3161,7 @@
    "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.062
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3157,12 +3179,12 @@
     2
    ],
    "length_m": 228.9,
-   "max_grade": 0.0183,
+   "max_grade": 0.0184,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3180,12 +3202,12 @@
     2
    ],
    "length_m": 28.8,
-   "max_grade": 0.0214,
+   "max_grade": 0.0213,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3203,19 +3225,19 @@
     2
    ],
    "length_m": 7.7,
-   "max_grade": 0.031,
+   "max_grade": 0.0309,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.037,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.51,
+   "axis_smoothing_dev_max_m": 0.54,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3233,7 +3255,7 @@
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    4.0
+    4.5
    ],
    "width_src": [
     "authored_override:knyszynska-seam-e-yard-224161424"
@@ -3256,14 +3278,14 @@
    "profile_rms_vs_nmt_m": 0.016,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.48,
+   "axis_smoothing_dev_max_m": 0.5,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3274,19 +3296,19 @@
     2
    ],
    "length_m": 65.8,
-   "max_grade": 0.0359,
+   "max_grade": 0.0354,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.93,
+   "axis_smoothing_dev_max_m": 0.97,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3296,20 +3318,20 @@
    "lanes": [
     2
    ],
-   "length_m": 113.0,
-   "max_grade": 0.0503,
+   "length_m": 112.6,
+   "max_grade": 0.0515,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.013,
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.41,
+   "axis_smoothing_dev_max_m": 0.42,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3319,20 +3341,20 @@
    "lanes": [
     2
    ],
-   "length_m": 54.2,
-   "max_grade": 0.0585,
+   "length_m": 54.1,
+   "max_grade": 0.0589,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.029,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.16,
+   "axis_smoothing_dev_max_m": 0.17,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3343,19 +3365,19 @@
     2
    ],
    "length_m": 59.0,
-   "max_grade": 0.061,
+   "max_grade": 0.0609,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.59,
+   "axis_smoothing_dev_max_m": 0.62,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3366,19 +3388,19 @@
     2
    ],
    "length_m": 28.8,
-   "max_grade": 0.0219,
+   "max_grade": 0.0222,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.019,
+   "profile_rms_vs_nmt_m": 0.021,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.94,
+   "axis_smoothing_dev_max_m": 0.96,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3394,7 +3416,7 @@
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    4.0
+    4.25
    ],
    "width_src": [
     "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
@@ -3412,21 +3434,21 @@
     2
    ],
    "length_m": 40.0,
-   "max_grade": 0.0129,
+   "max_grade": 0.0132,
    "overrides": [
     "knyszynska-seam-w-xsec"
    ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    7.2
    ],
    "width_src": [
     "authored_override:knyszynska-seam-w-xsec"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.01,
+   "axis_smoothing_dev_max_m": 0.02,
    "bridge_m": 0.0,
    "grade_limit": 0.08,
    "highway": [
@@ -3437,14 +3459,14 @@
     2
    ],
    "length_m": 73.8,
-   "max_grade": 0.0039,
+   "max_grade": 0.0033,
    "overrides": [
     "knyszynska-seam-w-xsec"
    ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    7.2
    ],
    "width_src": [
     "authored_override:knyszynska-seam-w-xsec"
@@ -3462,14 +3484,14 @@
     2
    ],
    "length_m": 43.6,
-   "max_grade": 0.0191,
+   "max_grade": 0.0192,
    "overrides": [
     "knyszynska-seam-w-xsec"
    ],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    7.2
    ],
    "width_src": [
     "authored_override:knyszynska-seam-w-xsec"
@@ -3492,14 +3514,14 @@
    "profile_rms_vs_nmt_m": 0.018,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.95,
+   "axis_smoothing_dev_max_m": 0.99,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3509,20 +3531,20 @@
    "lanes": [
     2
    ],
-   "length_m": 249.2,
-   "max_grade": 0.0255,
+   "length_m": 248.7,
+   "max_grade": 0.0253,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.07,
+   "axis_smoothing_dev_max_m": 0.08,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -3538,14 +3560,14 @@
    "profile_rms_vs_nmt_m": 0.023,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.18,
+   "axis_smoothing_dev_max_m": 1.23,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -3556,14 +3578,14 @@
    "lanes": [
     2
    ],
-   "length_m": 16.5,
-   "max_grade": 0.0049,
+   "length_m": 16.4,
+   "max_grade": 0.005,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0,
-    5.5
+    5.5,
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3586,7 +3608,7 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3609,10 +3631,10 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -3632,10 +3654,10 @@
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -3655,7 +3677,7 @@
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.5,
    "width_m": [
-    5.5
+    5.75
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -3673,19 +3695,20 @@
     2
    ],
    "length_m": 534.8,
-   "max_grade": 0.0637,
+   "max_grade": 0.0639,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 1.849,
+   "profile_rms_vs_nmt_m": 1.839,
    "sidewalk_frac": 1.0,
    "width_m": [
-    7.5
+    8.0,
+    8.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.11,
+   "axis_smoothing_dev_max_m": 0.12,
    "bridge_m": 0.0,
    "grade_limit": 0.07,
    "highway": [
@@ -3696,12 +3719,13 @@
     1
    ],
    "length_m": 274.7,
-   "max_grade": 0.0185,
+   "max_grade": 0.0184,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    5.698,
+    5.75
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -3719,15 +3743,16 @@
     2
    ],
    "length_m": 543.3,
-   "max_grade": 0.0651,
+   "max_grade": 0.0633,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 2.057,
+   "profile_rms_vs_nmt_m": 2.058,
    "sidewalk_frac": 1.0,
    "width_m": [
-    7.5
+    8.0,
+    8.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -3748,12 +3773,12 @@
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5,
-    7.5
+    5.75,
+    8.5
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)",
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -3791,19 +3816,19 @@
     2
    ],
    "length_m": 3.9,
-   "max_grade": 0.0151,
+   "max_grade": 0.0161,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.024,
+   "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.27,
+   "axis_smoothing_dev_max_m": 0.28,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -3813,13 +3838,13 @@
    "lanes": [
     2
    ],
-   "length_m": 113.2,
-   "max_grade": 0.0141,
+   "length_m": 113.1,
+   "max_grade": 0.014,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.008,
+   "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3837,12 +3862,12 @@
     2
    ],
    "length_m": 39.3,
-   "max_grade": 0.0094,
+   "max_grade": 0.0095,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.008,
+   "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3865,7 +3890,7 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3883,15 +3908,15 @@
     2
    ],
    "length_m": 4.3,
-   "max_grade": 0.0106,
+   "max_grade": 0.0098,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -3905,16 +3930,16 @@
    "lanes": [
     2
    ],
-   "length_m": 62.4,
-   "max_grade": 0.0092,
+   "length_m": 62.3,
+   "max_grade": 0.0096,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -3929,17 +3954,17 @@
     2
    ],
    "length_m": 25.9,
-   "max_grade": 0.0074,
+   "max_grade": 0.0079,
    "overrides": [
     "dk8-seam-kerb-od005"
    ],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    7.5
+    8.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -3954,12 +3979,12 @@
     2
    ],
    "length_m": 22.5,
-   "max_grade": 0.0725,
+   "max_grade": 0.0721,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.072,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -3977,15 +4002,15 @@
     2
    ],
    "length_m": 41.7,
-   "max_grade": 0.008,
+   "max_grade": 0.0081,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4000,15 +4025,15 @@
     2
    ],
    "length_m": 40.9,
-   "max_grade": 0.0078,
+   "max_grade": 0.0076,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4023,15 +4048,15 @@
     2
    ],
    "length_m": 52.7,
-   "max_grade": 0.0081,
+   "max_grade": 0.0079,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4046,15 +4071,15 @@
     2
    ],
    "length_m": 159.3,
-   "max_grade": 0.0252,
+   "max_grade": 0.0251,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4074,10 +4099,10 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4092,15 +4117,15 @@
     2
    ],
    "length_m": 70.3,
-   "max_grade": 0.0378,
+   "max_grade": 0.038,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4115,15 +4140,15 @@
     2
    ],
    "length_m": 58.0,
-   "max_grade": 0.0497,
+   "max_grade": 0.0495,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4138,15 +4163,15 @@
     2
    ],
    "length_m": 123.1,
-   "max_grade": 0.0142,
+   "max_grade": 0.0141,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4163,13 +4188,13 @@
    "length_m": 27.8,
    "max_grade": 0.044,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4184,15 +4209,15 @@
     2
    ],
    "length_m": 80.2,
-   "max_grade": 0.0469,
+   "max_grade": 0.0467,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4207,15 +4232,15 @@
     2
    ],
    "length_m": 83.5,
-   "max_grade": 0.0082,
+   "max_grade": 0.0086,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4230,15 +4255,15 @@
     2
    ],
    "length_m": 65.5,
-   "max_grade": 0.011,
+   "max_grade": 0.0108,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4253,15 +4278,15 @@
     2
    ],
    "length_m": 28.3,
-   "max_grade": 0.0493,
+   "max_grade": 0.0495,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4281,10 +4306,10 @@
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4304,10 +4329,10 @@
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4324,13 +4349,13 @@
    "length_m": 107.4,
    "max_grade": 0.004,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4345,19 +4370,19 @@
     2
    ],
    "length_m": 113.0,
-   "max_grade": 0.0211,
+   "max_grade": 0.0209,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.17,
+   "axis_smoothing_dev_max_m": 0.18,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4368,19 +4393,19 @@
     2
    ],
    "length_m": 173.1,
-   "max_grade": 0.0117,
+   "max_grade": 0.0119,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.69,
+   "axis_smoothing_dev_max_m": 0.72,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4396,10 +4421,10 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4413,16 +4438,16 @@
    "lanes": [
     2
    ],
-   "length_m": 48.2,
-   "max_grade": 0.0076,
+   "length_m": 48.1,
+   "max_grade": 0.0075,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.026,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    6.924
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4437,19 +4462,19 @@
     2
    ],
    "length_m": 32.1,
-   "max_grade": 0.0128,
+   "max_grade": 0.0125,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.1,
+   "axis_smoothing_dev_max_m": 1.14,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4460,12 +4485,12 @@
     2
    ],
    "length_m": 50.4,
-   "max_grade": 0.0189,
+   "max_grade": 0.019,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -4482,21 +4507,20 @@
    "lanes": [
     2
    ],
-   "length_m": 106.0,
+   "length_m": 105.9,
    "max_grade": 0.0163,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0,
     5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.25,
+   "axis_smoothing_dev_max_m": 0.26,
    "bridge_m": 0.0,
    "grade_limit": 0.07,
    "highway": [
@@ -4507,14 +4531,14 @@
     1,
     2
    ],
-   "length_m": 51.0,
-   "max_grade": 0.0159,
+   "length_m": 50.9,
+   "max_grade": 0.016,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.027,
    "sidewalk_frac": 0.0,
    "width_m": [
-    4.5,
-    7.5
+    4.75,
+    8.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard",
@@ -4533,15 +4557,15 @@
     2
    ],
    "length_m": 100.8,
-   "max_grade": 0.0039,
+   "max_grade": 0.0041,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    7.5
+    8.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4559,19 +4583,19 @@
    "length_m": 208.9,
    "max_grade": 0.0594,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.008,
+   "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.5,
    "width_m": [
     5.5,
-    7.5
+    8.0
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)",
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 2.75,
+   "axis_smoothing_dev_max_m": 3.12,
    "bridge_m": 0.0,
    "grade_limit": 0.07,
    "highway": [
@@ -4581,13 +4605,13 @@
    "lanes": [
     1
    ],
-   "length_m": 55.3,
-   "max_grade": 0.0099,
+   "length_m": 55.5,
+   "max_grade": 0.0085,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.012,
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    5.75
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -4605,17 +4629,17 @@
     2
    ],
    "length_m": 68.1,
-   "max_grade": 0.02,
+   "max_grade": 0.0203,
    "overrides": [
     "szosa-elcka-keep-paved-shoulder"
    ],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4630,17 +4654,17 @@
     2
    ],
    "length_m": 560.0,
-   "max_grade": 0.0146,
+   "max_grade": 0.0147,
    "overrides": [
     "szosa-elcka-keep-paved-shoulder"
    ],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -4655,19 +4679,19 @@
     2
    ],
    "length_m": 36.1,
-   "max_grade": 0.0059,
+   "max_grade": 0.0064,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.65,
+   "axis_smoothing_dev_max_m": 0.68,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4678,12 +4702,12 @@
     2
    ],
    "length_m": 68.2,
-   "max_grade": 0.0329,
+   "max_grade": 0.0326,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -4701,19 +4725,19 @@
     2
    ],
    "length_m": 35.1,
-   "max_grade": 0.0031,
+   "max_grade": 0.0034,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.57,
+   "axis_smoothing_dev_max_m": 0.59,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4724,12 +4748,12 @@
     2
    ],
    "length_m": 211.8,
-   "max_grade": 0.0408,
+   "max_grade": 0.0407,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -4752,7 +4776,7 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -4775,7 +4799,7 @@
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -4798,14 +4822,14 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.39,
+   "axis_smoothing_dev_max_m": 0.41,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4816,12 +4840,12 @@
     2
    ],
    "length_m": 42.0,
-   "max_grade": 0.0145,
+   "max_grade": 0.0144,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -4844,7 +4868,7 @@
    "profile_rms_vs_nmt_m": 0.018,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -4867,14 +4891,14 @@
    "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.42,
+   "axis_smoothing_dev_max_m": 0.43,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4885,19 +4909,19 @@
     2
    ],
    "length_m": 138.3,
-   "max_grade": 0.0219,
+   "max_grade": 0.0218,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.69,
+   "axis_smoothing_dev_max_m": 0.71,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4907,20 +4931,20 @@
    "lanes": [
     2
    ],
-   "length_m": 80.1,
-   "max_grade": 0.0238,
+   "length_m": 79.8,
+   "max_grade": 0.0239,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.27,
+   "axis_smoothing_dev_max_m": 0.28,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4936,7 +4960,7 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -4959,14 +4983,14 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.52,
+   "axis_smoothing_dev_max_m": 0.54,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -4976,13 +5000,13 @@
    "lanes": [
     2
    ],
-   "length_m": 127.5,
-   "max_grade": 0.0363,
+   "length_m": 127.4,
+   "max_grade": 0.0367,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5005,10 +5029,10 @@
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -5028,7 +5052,7 @@
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.5,
    "width_m": [
-    5.5
+    5.75
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -5046,19 +5070,19 @@
     2
    ],
    "length_m": 97.3,
-   "max_grade": 0.0049,
+   "max_grade": 0.0048,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    7.5
+    8.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.2,
+   "axis_smoothing_dev_max_m": 0.21,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -5068,16 +5092,16 @@
    "lanes": [
     2
    ],
-   "length_m": 51.0,
-   "max_grade": 0.0079,
+   "length_m": 50.9,
+   "max_grade": 0.0082,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.013,
+   "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -5092,15 +5116,15 @@
     2
    ],
    "length_m": 58.7,
-   "max_grade": 0.0093,
+   "max_grade": 0.01,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -5120,14 +5144,14 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.01,
+   "axis_smoothing_dev_max_m": 0.02,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -5143,7 +5167,7 @@
    "profile_rms_vs_nmt_m": 0.032,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5161,12 +5185,12 @@
     2
    ],
    "length_m": 18.3,
-   "max_grade": 0.0391,
+   "max_grade": 0.0392,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.037,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5189,7 +5213,7 @@
    "profile_rms_vs_nmt_m": 0.023,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5212,7 +5236,7 @@
    "profile_rms_vs_nmt_m": 0.016,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5230,12 +5254,12 @@
     2
    ],
    "length_m": 33.8,
-   "max_grade": 0.0078,
+   "max_grade": 0.0077,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5253,15 +5277,15 @@
     2
    ],
    "length_m": 102.0,
-   "max_grade": 0.0088,
+   "max_grade": 0.0086,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.019,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -5281,14 +5305,14 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.31,
+   "axis_smoothing_dev_max_m": 0.32,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -5298,13 +5322,13 @@
    "lanes": [
     2
    ],
-   "length_m": 102.1,
-   "max_grade": 0.0117,
+   "length_m": 101.9,
+   "max_grade": 0.0141,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5322,12 +5346,12 @@
     2
    ],
    "length_m": 57.2,
-   "max_grade": 0.0187,
+   "max_grade": 0.0189,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5350,7 +5374,7 @@
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5373,7 +5397,7 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5396,7 +5420,7 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5414,19 +5438,19 @@
     2
    ],
    "length_m": 184.3,
-   "max_grade": 0.0268,
+   "max_grade": 0.0274,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.008,
+   "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.51,
+   "axis_smoothing_dev_max_m": 0.54,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -5436,13 +5460,13 @@
    "lanes": [
     2
    ],
-   "length_m": 95.7,
-   "max_grade": 0.0152,
+   "length_m": 95.6,
+   "max_grade": 0.0155,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5460,19 +5484,19 @@
     2
    ],
    "length_m": 65.5,
-   "max_grade": 0.0126,
+   "max_grade": 0.0127,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.47,
+   "axis_smoothing_dev_max_m": 0.49,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -5483,19 +5507,19 @@
     2
    ],
    "length_m": 135.8,
-   "max_grade": 0.0443,
+   "max_grade": 0.0445,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.02,
+   "profile_rms_vs_nmt_m": 0.021,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.08,
+   "axis_smoothing_dev_max_m": 1.12,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -5505,20 +5529,20 @@
    "lanes": [
     2
    ],
-   "length_m": 127.0,
-   "max_grade": 0.0593,
+   "length_m": 126.8,
+   "max_grade": 0.0599,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.038,
+   "profile_rms_vs_nmt_m": 0.037,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.77,
+   "axis_smoothing_dev_max_m": 0.79,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -5529,12 +5553,12 @@
     2
    ],
    "length_m": 33.0,
-   "max_grade": 0.075,
+   "max_grade": 0.0749,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.043,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5557,10 +5581,10 @@
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -5575,15 +5599,15 @@
     2
    ],
    "length_m": 84.3,
-   "max_grade": 0.033,
+   "max_grade": 0.0328,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -5598,15 +5622,15 @@
     2
    ],
    "length_m": 71.4,
-   "max_grade": 0.0249,
+   "max_grade": 0.0246,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -5626,14 +5650,14 @@
    "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.78,
+   "axis_smoothing_dev_max_m": 0.81,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -5643,16 +5667,16 @@
    "lanes": [
     2
    ],
-   "length_m": 338.5,
-   "max_grade": 0.0465,
+   "length_m": 338.4,
+   "max_grade": 0.0475,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.028,
+   "profile_rms_vs_nmt_m": 0.023,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -5667,12 +5691,12 @@
     2
    ],
    "length_m": 57.4,
-   "max_grade": 0.0764,
+   "max_grade": 0.0761,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.029,
+   "profile_rms_vs_nmt_m": 0.03,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5695,10 +5719,10 @@
    "profile_rms_vs_nmt_m": 0.0,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -5713,15 +5737,15 @@
     2
    ],
    "length_m": 5.9,
-   "max_grade": 0.0075,
+   "max_grade": 0.0079,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.008,
+   "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -5736,19 +5760,19 @@
     2
    ],
    "length_m": 26.3,
-   "max_grade": 0.0051,
+   "max_grade": 0.005,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.23,
+   "axis_smoothing_dev_max_m": 0.24,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -5758,20 +5782,20 @@
    "lanes": [
     2
    ],
-   "length_m": 95.8,
-   "max_grade": 0.0089,
+   "length_m": 96.0,
+   "max_grade": 0.0088,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.07,
+   "axis_smoothing_dev_max_m": 1.11,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -5781,13 +5805,13 @@
    "lanes": [
     2
    ],
-   "length_m": 43.8,
-   "max_grade": 0.0462,
+   "length_m": 44.1,
+   "max_grade": 0.046,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.024,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5805,12 +5829,12 @@
     3
    ],
    "length_m": 29.2,
-   "max_grade": 0.0445,
+   "max_grade": 0.0448,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.5,
    "width_m": [
-    9.0
+    9.75
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5828,12 +5852,12 @@
     1
    ],
    "length_m": 28.2,
-   "max_grade": 0.041,
+   "max_grade": 0.0399,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.017,
+   "profile_rms_vs_nmt_m": 0.014,
    "sidewalk_frac": 0.0,
    "width_m": [
-    3.5
+    3.75
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -5851,12 +5875,12 @@
     1
    ],
    "length_m": 28.1,
-   "max_grade": 0.0429,
+   "max_grade": 0.042,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.02,
    "sidewalk_frac": 0.0,
    "width_m": [
-    3.5
+    3.75
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -5874,12 +5898,12 @@
     2
    ],
    "length_m": 8.8,
-   "max_grade": 0.0425,
+   "max_grade": 0.0418,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.026,
+   "profile_rms_vs_nmt_m": 0.036,
    "sidewalk_frac": 1.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5902,7 +5926,7 @@
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5925,7 +5949,7 @@
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5948,7 +5972,7 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5971,7 +5995,7 @@
    "profile_rms_vs_nmt_m": 0.056,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -5994,7 +6018,7 @@
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6017,7 +6041,7 @@
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6040,7 +6064,7 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6063,14 +6087,14 @@
    "profile_rms_vs_nmt_m": 0.001,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.54,
+   "axis_smoothing_dev_max_m": 0.55,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -6080,13 +6104,13 @@
    "lanes": [
     1
    ],
-   "length_m": 117.8,
-   "max_grade": 0.037,
+   "length_m": 118.1,
+   "max_grade": 0.0372,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    4.0
+    4.25
    ],
    "width_src": [
     "PTB2022 §17 ust.3 (>=3.50) + WORKING_VALUE"
@@ -6104,19 +6128,19 @@
     2
    ],
    "length_m": 36.3,
-   "max_grade": 0.0242,
+   "max_grade": 0.0251,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.015,
+   "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.22,
+   "axis_smoothing_dev_max_m": 0.23,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -6132,7 +6156,7 @@
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6149,13 +6173,13 @@
    "lanes": [
     1
    ],
-   "length_m": 33.3,
-   "max_grade": 0.047,
+   "length_m": 33.4,
+   "max_grade": 0.0473,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.012,
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    5.75
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -6173,12 +6197,12 @@
     1
    ],
    "length_m": 41.9,
-   "max_grade": 0.0362,
+   "max_grade": 0.0361,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    5.75
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -6201,7 +6225,7 @@
    "profile_rms_vs_nmt_m": 0.096,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6224,14 +6248,14 @@
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.1,
+   "axis_smoothing_dev_max_m": 1.14,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -6241,13 +6265,13 @@
    "lanes": [
     2
    ],
-   "length_m": 62.9,
-   "max_grade": 0.0631,
+   "length_m": 63.0,
+   "max_grade": 0.0619,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.05,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6270,14 +6294,14 @@
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.5,
+   "axis_smoothing_dev_max_m": 0.51,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -6287,13 +6311,13 @@
    "lanes": [
     1
    ],
-   "length_m": 86.5,
+   "length_m": 86.7,
    "max_grade": 0.017,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    3.5
+    3.75
    ],
    "width_src": [
     "bdot10k (clamped 3.50-5.50)"
@@ -6311,12 +6335,12 @@
     2
    ],
    "length_m": 30.3,
-   "max_grade": 0.0284,
+   "max_grade": 0.0283,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.014,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6334,12 +6358,12 @@
     2
    ],
    "length_m": 206.7,
-   "max_grade": 0.0261,
+   "max_grade": 0.026,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6357,15 +6381,15 @@
     2
    ],
    "length_m": 59.2,
-   "max_grade": 0.0186,
+   "max_grade": 0.0185,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6385,7 +6409,7 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6403,12 +6427,12 @@
     2
    ],
    "length_m": 33.6,
-   "max_grade": 0.0572,
+   "max_grade": 0.0571,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6426,12 +6450,12 @@
     2
    ],
    "length_m": 70.3,
-   "max_grade": 0.0305,
+   "max_grade": 0.0303,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6454,7 +6478,7 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6472,14 +6496,14 @@
     1
    ],
    "length_m": 28.9,
-   "max_grade": 0.0059,
+   "max_grade": 0.0061,
    "overrides": [
     "knyszynska-seam-e-link-561326924"
    ],
-   "profile_rms_vs_nmt_m": 0.003,
+   "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.25
    ],
    "width_src": [
     "authored_override:knyszynska-seam-e-link-561326924"
@@ -6497,12 +6521,12 @@
     2
    ],
    "length_m": 294.7,
-   "max_grade": 0.0391,
+   "max_grade": 0.0395,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.015,
+   "profile_rms_vs_nmt_m": 0.014,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6525,10 +6549,10 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6548,10 +6572,10 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6571,10 +6595,10 @@
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6594,10 +6618,10 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6617,10 +6641,10 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    7.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6635,15 +6659,15 @@
     2
    ],
    "length_m": 110.4,
-   "max_grade": 0.0084,
+   "max_grade": 0.0083,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6660,13 +6684,13 @@
    "length_m": 69.3,
    "max_grade": 0.0137,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6686,7 +6710,7 @@
    "profile_rms_vs_nmt_m": 0.015,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6709,14 +6733,14 @@
    "profile_rms_vs_nmt_m": 0.039,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.13,
+   "axis_smoothing_dev_max_m": 1.18,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -6726,13 +6750,13 @@
    "lanes": [
     2
    ],
-   "length_m": 41.1,
-   "max_grade": 0.0463,
+   "length_m": 41.4,
+   "max_grade": 0.0466,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.045,
    "sidewalk_frac": 0.5,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6750,15 +6774,15 @@
     2
    ],
    "length_m": 60.1,
-   "max_grade": 0.064,
+   "max_grade": 0.0631,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.054,
+   "profile_rms_vs_nmt_m": 0.05,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6778,10 +6802,10 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6796,15 +6820,15 @@
     2
    ],
    "length_m": 120.1,
-   "max_grade": 0.0364,
+   "max_grade": 0.037,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.026,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6819,15 +6843,15 @@
     2
    ],
    "length_m": 234.3,
-   "max_grade": 0.0573,
+   "max_grade": 0.057,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -6847,14 +6871,14 @@
    "profile_rms_vs_nmt_m": 0.07,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.16,
+   "axis_smoothing_dev_max_m": 1.2,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -6864,13 +6888,13 @@
    "lanes": [
     2
    ],
-   "length_m": 87.1,
-   "max_grade": 0.0216,
+   "length_m": 87.4,
+   "max_grade": 0.022,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6887,22 +6911,20 @@
    "lanes": [
     2
    ],
-   "length_m": 426.3,
-   "max_grade": 0.0306,
+   "length_m": 425.5,
+   "max_grade": 0.0303,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.016,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0,
     5.5
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard",
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.05,
+   "axis_smoothing_dev_max_m": 0.06,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -6913,12 +6935,12 @@
     2
    ],
    "length_m": 86.3,
-   "max_grade": 0.0215,
+   "max_grade": 0.0204,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -6941,14 +6963,37 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.39,
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w687816192:8595900386-6448194344",
+   "lanes": [
+    2
+   ],
+   "length_m": 22.6,
+   "max_grade": 0.0067,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.02,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.4,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -6958,20 +7003,43 @@
    "lanes": [
     2
    ],
-   "length_m": 191.3,
-   "max_grade": 0.0184,
+   "length_m": 191.5,
+   "max_grade": 0.0187,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.02,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.64,
+   "axis_smoothing_dev_max_m": 0.07,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w687816193:6448194350-6448194347",
+   "lanes": [
+    2
+   ],
+   "length_m": 12.0,
+   "max_grade": 0.0042,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.003,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.67,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -6981,13 +7049,13 @@
    "lanes": [
     2
    ],
-   "length_m": 69.3,
-   "max_grade": 0.025,
+   "length_m": 69.5,
+   "max_grade": 0.0251,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7007,10 +7075,10 @@
    "length_m": 20.5,
    "max_grade": 0.0189,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.036,
+   "profile_rms_vs_nmt_m": 0.035,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7028,12 +7096,12 @@
     2
    ],
    "length_m": 29.5,
-   "max_grade": 0.0031,
+   "max_grade": 0.0032,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7051,15 +7119,15 @@
     2
    ],
    "length_m": 36.7,
-   "max_grade": 0.0186,
+   "max_grade": 0.0192,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.025,
+   "profile_rms_vs_nmt_m": 0.026,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7074,15 +7142,15 @@
     2
    ],
    "length_m": 123.6,
-   "max_grade": 0.0319,
+   "max_grade": 0.0314,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.04,
+   "profile_rms_vs_nmt_m": 0.037,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7097,15 +7165,15 @@
     2
    ],
    "length_m": 57.3,
-   "max_grade": 0.01,
+   "max_grade": 0.0098,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7120,15 +7188,15 @@
     2
    ],
    "length_m": 166.0,
-   "max_grade": 0.017,
+   "max_grade": 0.0178,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7143,15 +7211,15 @@
     2
    ],
    "length_m": 98.9,
-   "max_grade": 0.0077,
+   "max_grade": 0.0075,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.002,
+   "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7168,13 +7236,13 @@
    "length_m": 33.1,
    "max_grade": 0.0088,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7189,19 +7257,19 @@
     2
    ],
    "length_m": 30.1,
-   "max_grade": 0.0077,
+   "max_grade": 0.0076,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.35,
+   "axis_smoothing_dev_max_m": 0.36,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -7217,10 +7285,10 @@
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7235,15 +7303,15 @@
     2
    ],
    "length_m": 20.2,
-   "max_grade": 0.038,
+   "max_grade": 0.0381,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7258,19 +7326,19 @@
     2
    ],
    "length_m": 38.6,
-   "max_grade": 0.0054,
+   "max_grade": 0.0059,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.44,
+   "axis_smoothing_dev_max_m": 0.46,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -7286,7 +7354,7 @@
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7304,15 +7372,15 @@
     2
    ],
    "length_m": 37.7,
-   "max_grade": 0.0218,
+   "max_grade": 0.0216,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7327,15 +7395,15 @@
     2
    ],
    "length_m": 48.6,
-   "max_grade": 0.0256,
+   "max_grade": 0.0258,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.008,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7355,7 +7423,7 @@
    "profile_rms_vs_nmt_m": 0.019,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7373,15 +7441,15 @@
     2
    ],
    "length_m": 150.9,
-   "max_grade": 0.0438,
+   "max_grade": 0.0436,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.041,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7396,12 +7464,12 @@
     2
    ],
    "length_m": 316.0,
-   "max_grade": 0.0436,
+   "max_grade": 0.0433,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.022,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7419,12 +7487,12 @@
     2
    ],
    "length_m": 33.1,
-   "max_grade": 0.0291,
+   "max_grade": 0.0292,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.039,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7444,13 +7512,13 @@
    "length_m": 26.7,
    "max_grade": 0.0119,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7465,15 +7533,15 @@
     2
    ],
    "length_m": 48.9,
-   "max_grade": 0.0054,
+   "max_grade": 0.0047,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
-   "sidewalk_frac": 0.0,
+   "profile_rms_vs_nmt_m": 0.002,
+   "sidewalk_frac": 0.5,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7488,15 +7556,15 @@
     2
    ],
    "length_m": 41.2,
-   "max_grade": 0.0071,
+   "max_grade": 0.007,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7511,15 +7579,15 @@
     2
    ],
    "length_m": 103.7,
-   "max_grade": 0.0129,
+   "max_grade": 0.0125,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
+   "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.5
+    7.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7539,10 +7607,10 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.5
+    7.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7562,10 +7630,10 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.5
+    7.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7580,15 +7648,15 @@
     2
    ],
    "length_m": 118.4,
-   "max_grade": 0.0277,
+   "max_grade": 0.028,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.5
+    7.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7603,15 +7671,15 @@
     2
    ],
    "length_m": 36.7,
-   "max_grade": 0.0166,
+   "max_grade": 0.0161,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.023,
+   "profile_rms_vs_nmt_m": 0.024,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.0
+    6.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7626,15 +7694,15 @@
     2
    ],
    "length_m": 39.0,
-   "max_grade": 0.0424,
+   "max_grade": 0.0427,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.5
+    7.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7649,15 +7717,15 @@
     2
    ],
    "length_m": 27.3,
-   "max_grade": 0.0379,
+   "max_grade": 0.0384,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.5
+    7.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7677,10 +7745,10 @@
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.5
+    7.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7700,10 +7768,10 @@
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.5
+    7.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7718,15 +7786,15 @@
     2
    ],
    "length_m": 95.6,
-   "max_grade": 0.0108,
+   "max_grade": 0.011,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.5,
    "width_m": [
-    6.5
+    7.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
    ]
   },
   {
@@ -7741,12 +7809,12 @@
     2
    ],
    "length_m": 22.8,
-   "max_grade": 0.0383,
+   "max_grade": 0.0381,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7769,14 +7837,14 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.83,
+   "axis_smoothing_dev_max_m": 0.86,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -7786,13 +7854,13 @@
    "lanes": [
     2
    ],
-   "length_m": 45.6,
-   "max_grade": 0.0155,
+   "length_m": 45.5,
+   "max_grade": 0.015,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7815,14 +7883,14 @@
    "profile_rms_vs_nmt_m": 0.002,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.73,
+   "axis_smoothing_dev_max_m": 0.77,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -7832,20 +7900,20 @@
    "lanes": [
     2
    ],
-   "length_m": 529.2,
-   "max_grade": 0.1227,
+   "length_m": 528.7,
+   "max_grade": 0.1219,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.111,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.08,
+   "axis_smoothing_dev_max_m": 1.13,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -7855,13 +7923,13 @@
    "lanes": [
     2
    ],
-   "length_m": 113.0,
-   "max_grade": 0.0152,
+   "length_m": 113.4,
+   "max_grade": 0.0149,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7879,12 +7947,12 @@
     2
    ],
    "length_m": 28.4,
-   "max_grade": 0.0193,
+   "max_grade": 0.0188,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -7902,19 +7970,19 @@
     2
    ],
    "length_m": 47.3,
-   "max_grade": 0.0262,
+   "max_grade": 0.0266,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.014,
+   "profile_rms_vs_nmt_m": 0.016,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.56,
+   "axis_smoothing_dev_max_m": 0.59,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -7924,20 +7992,20 @@
    "lanes": [
     2
    ],
-   "length_m": 91.9,
-   "max_grade": 0.045,
+   "length_m": 91.5,
+   "max_grade": 0.0461,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.03,
+   "profile_rms_vs_nmt_m": 0.027,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.56,
+   "axis_smoothing_dev_max_m": 0.58,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -7947,20 +8015,20 @@
    "lanes": [
     2
    ],
-   "length_m": 222.4,
-   "max_grade": 0.0316,
+   "length_m": 222.0,
+   "max_grade": 0.033,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.021,
+   "profile_rms_vs_nmt_m": 0.019,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.08,
+   "axis_smoothing_dev_max_m": 1.12,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -7970,20 +8038,20 @@
    "lanes": [
     2
    ],
-   "length_m": 131.4,
-   "max_grade": 0.0202,
+   "length_m": 130.9,
+   "max_grade": 0.0203,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.016,
+   "profile_rms_vs_nmt_m": 0.017,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.33,
+   "axis_smoothing_dev_max_m": 0.34,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -7999,14 +8067,14 @@
    "profile_rms_vs_nmt_m": 0.042,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.5
+    6.0
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.81,
+   "axis_smoothing_dev_max_m": 0.84,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8016,20 +8084,20 @@
    "lanes": [
     2
    ],
-   "length_m": 86.2,
-   "max_grade": 0.0499,
+   "length_m": 86.1,
+   "max_grade": 0.05,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.38,
+   "axis_smoothing_dev_max_m": 0.39,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8040,19 +8108,19 @@
     2
    ],
    "length_m": 86.0,
-   "max_grade": 0.0887,
+   "max_grade": 0.0875,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.034,
+   "profile_rms_vs_nmt_m": 0.033,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.14,
+   "axis_smoothing_dev_max_m": 1.18,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8063,12 +8131,12 @@
     2
    ],
    "length_m": 89.9,
-   "max_grade": 0.0535,
+   "max_grade": 0.0536,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.017,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8086,19 +8154,19 @@
     2
    ],
    "length_m": 49.6,
-   "max_grade": 0.0193,
+   "max_grade": 0.0192,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.017,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.94,
+   "axis_smoothing_dev_max_m": 0.98,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8108,13 +8176,13 @@
    "lanes": [
     2
    ],
-   "length_m": 173.5,
-   "max_grade": 0.034,
+   "length_m": 173.0,
+   "max_grade": 0.0331,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8132,12 +8200,12 @@
     2
    ],
    "length_m": 49.3,
-   "max_grade": 0.0201,
+   "max_grade": 0.02,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8160,7 +8228,7 @@
    "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8178,12 +8246,12 @@
     2
    ],
    "length_m": 18.6,
-   "max_grade": 0.0148,
+   "max_grade": 0.0143,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
+   "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8201,12 +8269,12 @@
     2
    ],
    "length_m": 29.6,
-   "max_grade": 0.0066,
+   "max_grade": 0.007,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.004,
+   "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8224,12 +8292,12 @@
     2
    ],
    "length_m": 28.8,
-   "max_grade": 0.0134,
+   "max_grade": 0.0138,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.009,
+   "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8252,7 +8320,7 @@
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8270,19 +8338,19 @@
     2
    ],
    "length_m": 42.7,
-   "max_grade": 0.0318,
+   "max_grade": 0.0327,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.08,
+   "axis_smoothing_dev_max_m": 1.12,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8292,20 +8360,20 @@
    "lanes": [
     2
    ],
-   "length_m": 145.7,
-   "max_grade": 0.0262,
+   "length_m": 144.8,
+   "max_grade": 0.026,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.73,
+   "axis_smoothing_dev_max_m": 0.77,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8315,13 +8383,13 @@
    "lanes": [
     2
    ],
-   "length_m": 128.2,
+   "length_m": 128.1,
    "max_grade": 0.0193,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8347,11 +8415,11 @@
     5.5
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+    "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.79,
+   "axis_smoothing_dev_max_m": 0.82,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8362,19 +8430,19 @@
     2
    ],
    "length_m": 103.4,
-   "max_grade": 0.0523,
+   "max_grade": 0.0524,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.017,
+   "profile_rms_vs_nmt_m": 0.016,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.08,
+   "axis_smoothing_dev_max_m": 1.12,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8384,20 +8452,20 @@
    "lanes": [
     2
    ],
-   "length_m": 38.6,
-   "max_grade": 0.0376,
+   "length_m": 38.9,
+   "max_grade": 0.0378,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.02,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.07,
+   "axis_smoothing_dev_max_m": 1.11,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8407,13 +8475,13 @@
    "lanes": [
     2
    ],
-   "length_m": 30.1,
-   "max_grade": 0.0161,
+   "length_m": 30.4,
+   "max_grade": 0.0164,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8436,7 +8504,7 @@
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8454,12 +8522,12 @@
     2
    ],
    "length_m": 12.9,
-   "max_grade": 0.0084,
+   "max_grade": 0.0085,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8477,12 +8545,12 @@
     2
    ],
    "length_m": 28.7,
-   "max_grade": 0.0156,
+   "max_grade": 0.0159,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.029,
+   "profile_rms_vs_nmt_m": 0.03,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8500,12 +8568,12 @@
     2
    ],
    "length_m": 304.9,
-   "max_grade": 0.0618,
+   "max_grade": 0.0615,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.061,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8523,19 +8591,19 @@
     2
    ],
    "length_m": 47.3,
-   "max_grade": 0.0383,
+   "max_grade": 0.0384,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.036,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.08,
+   "axis_smoothing_dev_max_m": 1.12,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -8545,13 +8613,13 @@
    "lanes": [
     2
    ],
-   "length_m": 51.2,
-   "max_grade": 0.0297,
+   "length_m": 51.6,
+   "max_grade": 0.0293,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.041,
+   "profile_rms_vs_nmt_m": 0.04,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8569,12 +8637,12 @@
     2
    ],
    "length_m": 55.9,
-   "max_grade": 0.0046,
+   "max_grade": 0.0042,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8597,7 +8665,7 @@
    "profile_rms_vs_nmt_m": 0.021,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.0
+    5.5
    ],
    "width_src": [
     "PTB2022 §17 ust.1 standard"
@@ -8605,16 +8673,22 @@
   }
  ],
  "junction_notes": {
-  "j:n2315670005": [
+  "j:n11762371678": [
+   "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n2070721857": [
    "corner 0-1: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n2070721859": [
+   "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ],
   "j:n2398464837": [
    "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)",
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ],
   "j:n2504239797": [
-   "corner 1-2: arms touch (gap -5.69 m) -> no nose",
-   "corner 2-0: kerb chamfer 1:4 over 7.0 m (width step 1.74 m)"
+   "corner 1-2: arms touch (gap -6.44 m) -> no nose",
+   "corner 2-0: kerb chamfer 1:4 over 7.5 m (width step 1.88 m)"
   ],
   "j:n2504262114": [
    "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
@@ -8637,23 +8711,20 @@
   ],
   "j:n3081410944": [
    "corner 0-1: arms touch (gap -4.25 m) -> no nose",
-   "corner 1-2: kerb chamfer 1:4 over 7.5 m (width step 1.87 m)",
-   "corner 2-0: kerb chamfer 1:4 over 8.4 m (width step 2.09 m)"
-  ],
-  "j:n3116310658": [
-   "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
+   "corner 1-2: kerb chamfer 1:4 over 7.4 m (width step 1.84 m)",
+   "corner 2-0: kerb chamfer 1:4 over 8.3 m (width step 2.08 m)"
   ],
   "j:n486724229": [
    "corner 0-1: no fillet fits (alpha 88 deg) -> sharp",
    "corner 1-2: no fillet fits (alpha 91 deg) -> sharp",
-   "corner 1-2: kerb chamfer 1:4 over 3.2 m (width step 0.80 m)"
+   "corner 1-2: kerb chamfer 1:4 over 3.3 m (width step 0.83 m)"
   ],
   "j:n5137694874": [
    "corner 0-1: no fillet fits (alpha 88 deg) -> sharp",
    "corner 2-0: no fillet fits (alpha 92 deg) -> sharp"
   ],
-  "j:n5992509659": [
-   "corner 0-1: kerb line continued to the emerging lane edge (gate-type split)"
+  "j:n7274191909": [
+   "corner 3-0: kerb line continued to the emerging lane edge (gate-type split)"
   ]
  },
  "region": "bialystok-knyszynska",
@@ -8661,9 +8732,9 @@
  "summary": {
   "authored_paint": [],
   "axis_smoothing_deviation_m": {
-   "max": 2.75,
+   "max": 3.125,
    "p50": 0.0,
-   "p95": 0.144
+   "p95": 0.155
   },
   "bridges": [
    {
@@ -8681,7 +8752,7 @@
     "span_m": 169.9
    }
   ],
-  "chains": 372,
+  "chains": 375,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -8731,18 +8802,18 @@
   ],
   "crossings_snapped": 55,
   "decals": {
-   "gullies": 1283,
-   "oil": 273,
-   "patches": 567
+   "gullies": 1276,
+   "oil": 272,
+   "patches": 544
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 664663,
+  "footprint_nodes": 676744,
   "fork_abreast": [
    {
     "beside": "c:w261104557:2927425559-2504239797",
     "chain": "c:w561326924:3626955261-2504239797",
     "node": "n2504239797",
-    "overlap_max_m": 6.45,
+    "overlap_max_m": 7.2,
     "overlap_run_m": 27.5,
     "shift_max_m": 0.0,
     "side": "right"
@@ -8751,8 +8822,8 @@
     "beside": "c:w242989862:2504262098-2504262143",
     "chain": "c:w242989864:2504262123-2927425557",
     "node": "n2504262148",
-    "overlap_max_m": 6.2,
-    "overlap_run_m": 43.0,
+    "overlap_max_m": 6.45,
+    "overlap_run_m": 45.5,
     "shift_max_m": 0.0,
     "side": "right"
    },
@@ -8760,8 +8831,8 @@
     "beside": "c:w242989866:2504262144-2504262100",
     "chain": "c:w242989867:2504262150-3626955231",
     "node": "n2504262150",
-    "overlap_max_m": 6.2,
-    "overlap_run_m": 44.0,
+    "overlap_max_m": 6.45,
+    "overlap_run_m": 46.5,
     "shift_max_m": 0.0,
     "side": "right"
    }
@@ -8774,214 +8845,190 @@
      0.75
     ],
     "node": "n3081410937",
-    "shift_m": 0.75,
+    "shift_m": 0.5,
     "taper_m": 5.0
    },
    {
     "chain": "c:w303739902:3081410937-3081410944",
     "hold_m": 14.0,
     "lanes": [
-     -2.75
+     -3.0
     ],
     "node": "n3081410937",
-    "shift_m": -2.75,
+    "shift_m": -3.12,
     "taper_m": 29.9
    }
   ],
   "fork_tapers": [
    {
     "chain": "c:w659412402:3160866532-1782932321",
-    "from_hw": 3.0,
+    "from_hw": 3.25,
     "node": "n1782932321",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 2.75
    },
    {
     "chain": "c:w166873819:1782932323-12107687133",
-    "from_hw": 3.0,
+    "from_hw": 3.25,
     "node": "n1782932323",
     "taper_m": 15.0,
-    "to_hw": 2.5
-   },
-   {
-    "chain": "c:w166873819:3160866711-1782932323",
-    "from_hw": 2.75,
-    "node": "n1782932323",
-    "taper_m": 15.0,
-    "to_hw": 2.5
-   },
-   {
-    "chain": "c:w196779645:2070721743-2268776060",
-    "from_hw": 2.75,
-    "node": "n2070721743",
-    "taper_m": 15.0,
-    "to_hw": 2.5
-   },
-   {
-    "chain": "c:w196779645:2268776088-2070721743",
-    "from_hw": 2.75,
-    "node": "n2070721743",
-    "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 3.0
    },
    {
     "chain": "c:w659412402:2070721859-3160866532",
-    "from_hw": 3.0,
+    "from_hw": 3.25,
     "node": "n2070721859",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 2.75
    },
    {
     "chain": "c:w659412402:3993779705-2070721859",
-    "from_hw": 3.0,
+    "from_hw": 3.25,
     "node": "n2070721859",
     "taper_m": 15.0,
-    "to_hw": 2.5
-   },
-   {
-    "chain": "c:w196779645:2070722633-6732640577",
-    "from_hw": 2.75,
-    "node": "n2070722633",
-    "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 2.75
    },
    {
     "chain": "c:w213138975:2228870854-2504262135",
     "from_hw": 3.25,
     "node": "n2228870854",
     "taper_m": 15.0,
-    "to_hw": 2.75
-   },
-   {
-    "chain": "c:w217591009:2268776037-6732640557",
-    "from_hw": 2.75,
-    "node": "n2268776037",
-    "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 2.87
    },
    {
     "chain": "c:w76084088:3116310522-2268776071",
-    "from_hw": 3.25,
+    "from_hw": 3.75,
     "node": "n2268776071",
+    "taper_m": 15.0,
+    "to_hw": 3.25
+   },
+   {
+    "chain": "c:w659412402:2070722587-2268776081",
+    "from_hw": 3.25,
+    "node": "n2268776081",
+    "taper_m": 13.3,
+    "to_hw": 3.0
+   },
+   {
+    "chain": "c:w659412402:2268776081-3993779705",
+    "from_hw": 3.25,
+    "node": "n2268776081",
     "taper_m": 15.0,
     "to_hw": 3.0
    },
    {
-    "chain": "c:w217591014:5133969514-2268776091",
-    "from_hw": 2.75,
-    "node": "n2268776091",
-    "taper_m": 15.0,
-    "to_hw": 2.5
+    "chain": "c:w1362915053:2315344437-5174927892",
+    "from_hw": 3.25,
+    "node": "n2315344437",
+    "taper_m": 13.4,
+    "to_hw": 3.0
    },
    {
-    "chain": "c:w222615988:2329921567-2315670005",
-    "from_hw": 2.5,
-    "node": "n2329921567",
+    "chain": "c:w222579345:2315344515-2315344551",
+    "from_hw": 3.25,
+    "node": "n2315344551",
     "taper_m": 15.0,
-    "to_hw": 2.0
-   },
-   {
-    "chain": "c:w222615988:5133970440-2329921567",
-    "from_hw": 2.5,
-    "node": "n2329921567",
-    "taper_m": 15.0,
-    "to_hw": 2.0
-   },
-   {
-    "chain": "c:w300697966:3048054709-3048054727",
-    "from_hw": 2.75,
-    "node": "n3048054709",
-    "taper_m": 15.0,
-    "to_hw": 2.5
-   },
-   {
-    "chain": "c:w301702376:3057952402-3057952403",
-    "from_hw": 3.75,
-    "node": "n3081410937",
-    "taper_m": 20.0,
     "to_hw": 2.75
    },
    {
-    "chain": "c:w217591024:5133969519-3116289405",
+    "chain": "c:w222615988:2329921567-2315670005",
     "from_hw": 2.75,
-    "node": "n3116289405",
+    "node": "n2329921567",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 2.25
    },
    {
-    "chain": "c:w217591012:3116310658-2186149209",
+    "chain": "c:w222615988:5133970440-2329921567",
     "from_hw": 2.75,
-    "node": "n3116310658",
+    "node": "n2329921567",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 2.25
    },
    {
-    "chain": "c:w306659060:3116310654-3116310658",
-    "from_hw": 2.75,
-    "node": "n3116310658",
+    "chain": "c:w70534974:3951232439-2431036797",
+    "from_hw": 3.25,
+    "node": "n2431036797",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 3.0
    },
    {
-    "chain": "c:w396566355:2392910200-3160866119",
-    "from_hw": 2.75,
-    "node": "n3160866119",
+    "chain": "c:w301702377:2504262148-2504239796",
+    "from_hw": 4.25,
+    "node": "n2504262148",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 4.0
+   },
+   {
+    "chain": "c:w306609228:2504239797-2504262150",
+    "from_hw": 4.25,
+    "node": "n2504262150",
+    "taper_m": 15.0,
+    "to_hw": 4.0
+   },
+   {
+    "chain": "c:w301702376:3057952402-3057952403",
+    "from_hw": 4.0,
+    "node": "n3081410937",
+    "taper_m": 22.5,
+    "to_hw": 2.87
    },
    {
     "chain": "c:w40329438:486724229-486724246",
-    "from_hw": 3.0,
+    "from_hw": 3.25,
     "node": "n486724246",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 2.75
    },
    {
     "chain": "c:w40329438:486724246-2314286220",
-    "from_hw": 3.0,
+    "from_hw": 3.25,
     "node": "n486724246",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 2.75
    },
    {
-    "chain": "c:w623133911:5885126757-2431036797",
-    "from_hw": 2.75,
-    "node": "n5885126757",
-    "taper_m": 13.8,
-    "to_hw": 2.5
-   },
-   {
-    "chain": "c:w687816192:6448194344-7184251768",
-    "from_hw": 2.75,
-    "node": "n6448194344",
+    "chain": "c:w623133905:5885126752-2329921454",
+    "from_hw": 3.25,
+    "node": "n5885126752",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 3.0
    },
    {
-    "chain": "c:w1167312479:6732654005-10855593505",
-    "from_hw": 2.75,
-    "node": "n6732654005",
+    "chain": "c:w240037880:7274176735-7274176742",
+    "from_hw": 3.25,
+    "node": "n7274176735",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 3.0
    },
    {
-    "chain": "c:w779083414:7274176735-7274176724",
-    "from_hw": 2.75,
-    "node": "n7274176724",
+    "chain": "c:w740775739:7274191899-7274191910",
+    "from_hw": 3.25,
+    "node": "n7274191910",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 3.0
    },
    {
-    "chain": "c:w1090530941:9988648177-9988648178",
-    "from_hw": 2.75,
-    "node": "n9988648177",
+    "chain": "c:w740775739:9346936420-3048054729",
+    "from_hw": 3.25,
+    "node": "n9346936420",
     "taper_m": 15.0,
-    "to_hw": 2.5
+    "to_hw": 3.0
    }
   ],
   "gore_p21": {},
   "gores": {
    "gores": [
+    {
+     "area_m2": 183.7,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "merge",
+     "xy": [
+      469.3,
+      -1000.4
+     ]
+    },
     {
      "area_m2": 22.3,
      "built": true,
@@ -8989,41 +9036,30 @@
      "note": "",
      "why": "sliver",
      "xy": [
-      883.3,
-      -805.1
+      880.8,
+      -806.7
      ]
     },
     {
-     "area_m2": 18.5,
+     "area_m2": 18.6,
      "built": true,
      "hatch": false,
      "note": "",
      "why": "sliver",
      "xy": [
-      860.6,
-      -793.4
+      858.3,
+      -794.4
      ]
     },
     {
-     "area_m2": 15.0,
+     "area_m2": 14.1,
      "built": true,
      "hatch": false,
      "note": "",
      "why": "sliver",
      "xy": [
-      643.1,
-      -825.8
-     ]
-    },
-    {
-     "area_m2": 4.5,
-     "built": true,
-     "hatch": false,
-     "note": "",
-     "why": "sliver",
-     "xy": [
-      627.9,
-      -814.8
+      642.8,
+      -824.4
      ]
     },
     {
@@ -9038,7 +9074,18 @@
      ]
     },
     {
-     "area_m2": 2.0,
+     "area_m2": 4.2,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "sliver",
+     "xy": [
+      627.7,
+      -814.3
+     ]
+    },
+    {
+     "area_m2": 1.9,
      "built": true,
      "hatch": false,
      "note": "",
@@ -9047,56 +9094,51 @@
       429.2,
       613.9
      ]
+    },
+    {
+     "area_m2": 1.7,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "sliver",
+     "xy": [
+      210.2,
+      -765.6
+     ]
     }
    ],
    "islands": [],
-   "kerb_dropped_m": 116.0,
+   "kerb_dropped_m": 261.0,
    "kerb_tris_in_fill": 0,
    "paved": {
+    "merge": {
+     "area_m2": 183.7,
+     "count": 1
+    },
     "sliver": {
-     "area_m2": 66.7,
-     "count": 6
+     "area_m2": 67.2,
+     "count": 7
     }
    },
    "rejected": [
     {
-     "area_m2": 158.9,
+     "area_m2": 151.2,
      "reason": "carriageways at different heights",
-     "step_m": 0.98,
+     "step_m": 0.97,
      "why": "merge",
      "xy": [
-      502.8,
-      -1008.8
+      503.3,
+      -1008.6
      ]
     },
     {
-     "area_m2": 153.5,
+     "area_m2": 117.8,
      "reason": "carriageways at different heights",
-     "step_m": 0.29,
+     "step_m": 0.75,
      "why": "merge",
      "xy": [
-      462.8,
-      -1004.0
-     ]
-    },
-    {
-     "area_m2": 131.9,
-     "reason": "carriageways at different heights",
-     "step_m": 0.76,
-     "why": "merge",
-     "xy": [
-      839.7,
-      -803.8
-     ]
-    },
-    {
-     "area_m2": 16.6,
-     "reason": "carriageways at different heights",
-     "step_m": 0.24,
-     "why": "sliver",
-     "xy": [
-      440.6,
-      -1016.4
+      838.9,
+      -804.1
      ]
     }
    ],
@@ -9112,15 +9154,14 @@
    "c:w769648927:5133969514-13269002744"
   ],
   "junction_patches": {
-   "delaunay": 25,
-   "polar": 136,
+   "delaunay": 22,
+   "polar": 142,
    "repaired": 11
   },
-  "junctions": 172,
+  "junctions": 175,
   "junctions_earclip": [],
   "junctions_repaired": [
    "j:n2315670004",
-   "j:n2315669990",
    "j:n2504239797",
    "j:n2228870854",
    "j:n3081410944",
@@ -9129,6 +9170,7 @@
    "j:n2315344437",
    "j:n5992509659",
    "j:n2268776079",
+   "j:n7274191909",
    "j:n4152871156"
   ],
   "low_confidence": [
@@ -9138,7 +9180,7 @@
    "carriageway width: BDOT10k clamped to PTB2022 §17 ranges, else class standard"
   ],
   "markings": {
-   "P-1 centre line": 52,
+   "P-1 centre line": 56,
    "P-1 lane line": 29,
    "P-10 crossing": 42,
    "P-10 crossing in junction": 22,
@@ -9146,15 +9188,15 @@
    "P-11 cycle crossing in junction": 8,
    "P-12": 2,
    "P-13": 10,
-   "P-7b edge line": 34,
+   "P-7b edge line": 48,
    "P-8 arrow": 7,
    "P-8 skipped (lane too narrow)": 4,
    "P-8 skipped (lanes continue)": 1,
    "P-8 skipped (off carriageway)": 13
   },
-  "markings_overlap_removed_tris": 28,
+  "markings_overlap_removed_tris": 58,
   "median_fills": [],
-  "nmt_nodes_replaced_under_decks": 838,
+  "nmt_nodes_replaced_under_decks": 805,
   "overrides_applied": [
    {
     "id": "knyszynska-seam-w-xsec",
@@ -9211,13 +9253,13 @@
    {
     "chain": "c:w222579345:2315344515-2315344551",
     "end": "a",
-    "in_tile_m": 12.5,
-    "length_m": 25.0,
+    "in_tile_m": 25.0,
+    "length_m": 50.0,
     "neighbour": "bialystok-kleeberga",
-    "step_m": 0.25,
+    "step_m": 0.5,
     "width_other": 5.5,
-    "width_own": 6.0,
-    "width_seam": 5.75
+    "width_own": 6.5,
+    "width_seam": 6.0
    },
    {
     "chain": "c:w224161424:2329921567-2329921561",
@@ -9226,9 +9268,53 @@
     "length_m": 20.84,
     "neighbour": "bialystok-kleeberga",
     "step_m": 0.5,
-    "width_other": 5.0,
-    "width_own": 4.0,
-    "width_seam": 4.5
+    "width_other": 5.5,
+    "width_own": 4.5,
+    "width_seam": 5.0
+   },
+   {
+    "chain": "c:w242989862:2504262098-2504262143",
+    "end": "a",
+    "in_tile_m": 11.55,
+    "length_m": 23.1,
+    "neighbour": "bialystok-porosly",
+    "step_m": 0.231,
+    "width_other": 8.462,
+    "width_own": 8.0,
+    "width_seam": 8.231
+   },
+   {
+    "chain": "c:w242989866:2504262144-2504262100",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-porosly",
+    "step_m": 0.25,
+    "width_other": 8.5,
+    "width_own": 8.0,
+    "width_seam": 8.25
+   },
+   {
+    "chain": "c:w242989872:3626955210-3626954274",
+    "end": "a",
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "bialystok-porosly",
+    "step_m": 0.125,
+    "width_other": 5.75,
+    "width_own": 5.5,
+    "width_seam": 5.625
+   },
+   {
+    "chain": "c:w261104557:2927425559-2504239797",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "bialystok-kleeberga",
+    "step_m": 0.25,
+    "width_other": 8.0,
+    "width_own": 8.5,
+    "width_seam": 8.25
    },
    {
     "chain": "c:w561326924:3626955261-2504239797",
@@ -9237,46 +9323,46 @@
     "length_m": 25.0,
     "neighbour": "bialystok-kleeberga",
     "step_m": 0.25,
-    "width_other": 5.5,
-    "width_own": 6.0,
-    "width_seam": 5.75
+    "width_other": 5.75,
+    "width_own": 6.25,
+    "width_seam": 6.0
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 848,
-   "parts": 207,
-   "side_tris": 161
+   "kerb_tris": 1360,
+   "parts": 218,
+   "side_tris": 150
   },
   "signalised_junctions": 0,
   "through_lines": {
-   "crossing_pairs_skipped": 47,
+   "crossing_pairs_skipped": 45,
    "junctions": 49,
    "lines": {
     "P-7a": 2,
-    "P-7b": 7,
-    "lane": 56
+    "P-7b": 11,
+    "lane": 54
    },
    "pairs": 176,
    "unmatched": 21
   },
   "verge_strips": {
    "chunks": 59,
-   "tris": 56442
+   "tris": 55834
   },
   "walled_ramps": [
    {
     "chain": "c:w242989862:2504262098-2504262143",
     "confidence": "medium",
     "max_wall_h_m": 4.54,
-    "nmt_fill_max_m": 0.32,
-    "walled_m": 158.9
+    "nmt_fill_max_m": 0.33,
+    "walled_m": 157.4
    },
    {
     "chain": "c:w242989866:2504262144-2504262100",
     "confidence": "medium",
-    "max_wall_h_m": 5.05,
-    "nmt_fill_max_m": 0.2,
-    "walled_m": 160.4
+    "max_wall_h_m": 4.99,
+    "nmt_fill_max_m": 0.21,
+    "walled_m": 162.4
    }
   ]
  }

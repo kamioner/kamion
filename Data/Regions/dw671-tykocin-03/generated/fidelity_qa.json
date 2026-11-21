@@ -1904,33 +1904,34 @@
  "inputs_sha256": {
   "overrides.yaml": "818fa899d1e35834a7b7a7512cbd477e9a61dc6c45e6615fbcbf6976167ff2e0",
   "roads.graph.json": "87d1bf654b8cbc9082555ae9fb64b6f55e61b12e55f7283631d86eecf5a36fe6",
-  "route_start.json": "0769a20710b3288dc2bf3440e69a7c59dbdc5ea63f3e7b187cd1709081498562",
+  "route_start.json": "be60e99252732db2b2d7990ab6e982195b030c80504ff6d64e3b00ae4bc9a4db",
   "tools/worldgen/roads/__init__.py": "0c26fa3038394a956286b47576ce1d6a0725f8dc0a2e7682901a055d264a6e40",
   "tools/worldgen/roads/aprons.py": "790b409e810cb5a80c9d2525eb34c80e994b9d7dc229ccb18983ee6a18736729",
   "tools/worldgen/roads/authored_paint.py": "cfa394a6e9c34275a8e07176ac76336a035d50acd959c11a530b55ab1508451e",
   "tools/worldgen/roads/barrier_audit.py": "786d6dfd30de7dd51f60c793136839d43fcd9d214e103f392d613b68f1b18103",
-  "tools/worldgen/roads/build_world.py": "fc18566ef9806e03a9c5bd9f3ef18e291b65cdda1923cc8fd70ae5b652c91f72",
+  "tools/worldgen/roads/build_world.py": "53263ba68e1b02456556b159422f5ae9383bbf3345a82be29a213ba6333b38c1",
   "tools/worldgen/roads/carriageway_split.py": "c79e82ddcf05d4363e231b4546f25dc37ada97e8d9cfe2f3974a91f2fe1b603d",
   "tools/worldgen/roads/closures.py": "608718189eb6680ca61538d47acb021d1be85e4dbbd001f315a0f2caffb45fa9",
-  "tools/worldgen/roads/compact_roundabout.py": "ff0089a0fed14118214e58eb12e719595cd375f4709c61be7640be316df44625",
-  "tools/worldgen/roads/consistency.py": "1a500ba1bad92f6c745c65ba2a84764e3558f5263725bb6767c6388a0cd574dc",
+  "tools/worldgen/roads/compact_roundabout.py": "b57e8ea73574bb272763ae5c4e7584118e6326fb0035beda7e4656aae4bf15ac",
+  "tools/worldgen/roads/consistency.py": "cfa6f630898ee6f33bd10621460bb0fd6dfe0e0d17eeff4bf6ca8b7d6acf4b7e",
   "tools/worldgen/roads/context.py": "90f3a943cc21d0be5c46f4346c01c02dfa52ef7abb3d850c0fbe20f31fe37aa2",
   "tools/worldgen/roads/decals.py": "b371e415bf5dd322bd9358b34b046678bc689a68baf4d25b55ac1335a35d3f3e",
   "tools/worldgen/roads/geom.py": "8f9f732d90273b92cf23f00f65c6a2c7eed6d1f9a0b3cc211679a908f2788e21",
   "tools/worldgen/roads/gores.py": "3502f14e19eb9711092ba27b287f75c9d7b4013deb79614a273df03850c5c63b",
-  "tools/worldgen/roads/junctions.py": "ccb0a1a97e98062b2cc7d254b1054dd73c9afc2131ea82db5e528b3d739b0fde",
-  "tools/worldgen/roads/markings.py": "573a9a027e40923ef9d6a5112dc29d052ec800a8029681803b5338e95bad6c5e",
-  "tools/worldgen/roads/meshing.py": "39a845715549a1c8479bc9694942773373bed640ea4f58982a5710757be8f506",
-  "tools/worldgen/roads/network.py": "a7b6efd364d4befc321dc612d3e356f8396fd5c6f3c7ed8e0e259065ca41e952",
+  "tools/worldgen/roads/junctions.py": "ee3ea6a082078637ffad54dfaefc195d19bf7ccaa45e23ce2eed58a8bc8dfd29",
+  "tools/worldgen/roads/markings.py": "2977f2143796773d8a67b4f47c0db496932ef30f8050321eaf0318ad850dfba3",
+  "tools/worldgen/roads/meshing.py": "9c6766916e7617da1b80e973196af60c61f64ef3eaad6bd896cc59924435766a",
+  "tools/worldgen/roads/network.py": "0fd1a6128049aca60d31e1138c65fd51c27f337ba174b02b11ec49165465af8a",
   "tools/worldgen/roads/p21_hatch.py": "f6d6fedc2efd1ae6bb8acb390ac44e8a50ccff02b6c6b7dba5d30029d2e2bddb",
-  "tools/worldgen/roads/pipeline.py": "2ee2df8e8e06456c2d51df7fc89506978cce51a5b742dd14860230f79f8d064e",
-  "tools/worldgen/roads/profile.py": "9d6e30a5492c79815637b1462aa74b88853ee9ec864eb3aa9a32109cd8124a58",
+  "tools/worldgen/roads/pipeline.py": "5652e58227bd1c7a3cf4512a7306c5e3983e0578e8bfab0d59c27b1ab393a3c4",
+  "tools/worldgen/roads/profile.py": "a4b2ab8d5eeb3eb902300e332b5d4e4b087a6d2557cef450032530da675ba3a4",
   "tools/worldgen/roads/qa_ortho.py": "6e32d52950954922afceae3ee2f0aa379b8d42467c2d294b7e951750d39f3e6b",
   "tools/worldgen/roads/route.py": "e8bb7cd40bd2bf4dfef526aff16bafda35e2b8e68d64f2a8fb576818a453c5b4",
   "tools/worldgen/roads/route_km.py": "4e961cd1608d6265c3fd27edd2690830628bffec0ec8f65bec44659b06143086",
   "tools/worldgen/roads/seam_p2a.py": "56835afa4136a1648aa3a9bb69d8bb0381d5951c4a7922c146de313ab5162c4f",
-  "tools/worldgen/roads/seam_taper.py": "534bfa9173f914844780309aa9ae5040734e080a3d838b985df2c1c2f0792244",
-  "tools/worldgen/roads/standards.py": "b9f9f91e376482a2456875224a038b884f3e1080ec9f0603226d7981d9ef0228",
+  "tools/worldgen/roads/seam_taper.py": "dfb73aa90cfed59f5ad6d2b855c8a3d15b30df658cbf28b5e92561e2310cd973",
+  "tools/worldgen/roads/standards.py": "7e96014b4ac7394ed39b0b024a2b346341f27726bc4832a8be467af9d721959a",
+  "tools/worldgen/roads/surface_safety.py": "53388347d460630816a0cdbf53b1d5cac568ef7ad7cc59d5a9fb26a6d13a3f0f",
   "tools/worldgen/roads/swept_path.py": "0112cbd81b02fd3c5930d385e6ba918b607011d4f6dd5f7a80809c0d62ae2d05",
   "tools/worldgen/roads/through_lines.py": "be22b6b67118b50577e67ae1520287dcd5831b39400e7f2b805fde1b6e2795c5",
   "tools/worldgen/roads/tunnels.py": "457ebe6b41c49ce56af52d2a3ac5db2b170e9be2644745ad3c9de441447bd88f",
@@ -1939,7 +1940,7 @@
  "lane_into_island": [
   {
    "chain": "c:w553592851:5343376170-5343376169",
-   "dist_m": 11.0,
+   "dist_m": 11.5,
    "junction": "j:n5343376169",
    "lane_index_from_left": 0,
    "lane_start_xy": [
@@ -1948,13 +1949,13 @@
    ],
    "on_route": false,
    "ortho_green_frac": 0.0,
-   "ortho_road_frac": 0.173,
+   "ortho_road_frac": 0.136,
    "ortho_src": "sheet_0.25_2024-05-27",
    "turn": null,
    "verdict": "real_island_lane_must_turn",
    "xy": [
-    612.86,
-    83.24
+    612.59,
+    82.82
    ]
   }
  ],
@@ -1965,40 +1966,40 @@
  "route_edges": [
   {
    "axis": {
-    "max": 0.027,
+    "max": 0.028,
     "n": 291,
     "p50": 0.0,
-    "p95": 0.005
+    "p95": 0.006
    },
    "edge": "w145989268:839431484-2133817368",
    "edges": {
     "all_sides": {
      "max": 5.375,
-     "n": 252,
-     "p50": 1.125,
-     "p95": 3.375
+     "n": 259,
+     "p50": 0.875,
+     "p95": 3.4
     },
-    "detected_sides": 252,
-    "max": 1.875,
-    "n": 1,
-    "p50": 1.875,
-    "p95": 1.875,
-    "signed_p50": 1.875,
+    "detected_sides": 259,
+    "max": 2.375,
+    "n": 2,
+    "p50": 2.0,
+    "p95": 2.337,
+    "signed_p50": 2.0,
     "stations": 132,
-    "valid_sides": 1
+    "valid_sides": 2
    },
    "lanes": {
     "edge": "w145989268:839431484-2133817368",
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2027,31 +2028,31 @@
    "edges": {
     "all_sides": {
      "max": 5.375,
-     "n": 292,
-     "p50": 3.375,
-     "p95": 3.875
+     "n": 294,
+     "p50": 3.125,
+     "p95": 4.125
     },
-    "detected_sides": 292,
-    "max": 3.125,
-    "n": 1,
-    "p50": 3.125,
-    "p95": 3.125,
-    "signed_p50": 3.125,
-    "stations": 171,
-    "valid_sides": 1
+    "detected_sides": 294,
+    "max": 2.875,
+    "n": 2,
+    "p50": 2.875,
+    "p95": 2.875,
+    "signed_p50": 2.875,
+    "stations": 170,
+    "valid_sides": 2
    },
    "lanes": {
     "edge": "w145989268:2133817368-9572860071",
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2071,7 +2072,8 @@
   },
   {
    "axis": {
-    "max": 0.055,
+    "authored_center_offset_m": 0.25,
+    "max": 0.057,
     "n": 95,
     "p50": 0.0,
     "p95": 0.024
@@ -2079,12 +2081,12 @@
    "edge": "w145989268:9572860071-9572860074",
    "edges": {
     "all_sides": {
-     "max": 5.375,
-     "n": 54,
-     "p50": 3.375,
-     "p95": 4.212
+     "max": 3.875,
+     "n": 55,
+     "p50": 3.125,
+     "p95": 3.875
     },
-    "detected_sides": 54,
+    "detected_sides": 55,
     "n": 0,
     "signed_p50": null,
     "stations": 33,
@@ -2095,13 +2097,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2121,40 +2123,40 @@
   },
   {
    "axis": {
-    "max": 0.088,
+    "max": 0.09,
     "n": 148,
     "p50": 0.0,
-    "p95": 0.023
+    "p95": 0.025
    },
    "edge": "w145989268:9572860074-5343376173",
    "edges": {
     "all_sides": {
-     "max": 5.375,
-     "n": 119,
-     "p50": 3.375,
-     "p95": 4.15
+     "max": 5.125,
+     "n": 118,
+     "p50": 3.125,
+     "p95": 4.125
     },
-    "detected_sides": 119,
-    "max": 3.625,
-    "n": 8,
-    "p50": 2.75,
-    "p95": 3.537,
-    "signed_p50": 2.75,
-    "stations": 62,
-    "valid_sides": 8
+    "detected_sides": 118,
+    "max": 2.625,
+    "n": 4,
+    "p50": 2.5,
+    "p95": 2.625,
+    "signed_p50": 2.5,
+    "stations": 61,
+    "valid_sides": 4
    },
    "lanes": {
     "edge": "w145989268:9572860074-5343376173",
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2190,13 +2192,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2216,23 +2218,24 @@
   },
   {
    "axis": {
+    "authored_center_offset_m": 0.25,
     "max": 0.0,
-    "n": 32,
+    "n": 31,
     "p50": 0.0,
     "p95": 0.0
    },
    "edge": "w145989268:1134847922-5343376180",
    "edges": {
     "all_sides": {
-     "max": 3.625,
-     "n": 11,
-     "p50": 3.125,
-     "p95": 3.625
+     "max": 4.125,
+     "n": 9,
+     "p50": 2.625,
+     "p95": 3.925
     },
-    "detected_sides": 11,
+    "detected_sides": 9,
     "n": 0,
     "signed_p50": null,
-    "stations": 6,
+    "stations": 5,
     "valid_sides": 0
    },
    "lanes": {
@@ -2240,13 +2243,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2275,11 +2278,11 @@
    "edges": {
     "all_sides": {
      "max": 5.375,
-     "n": 53,
+     "n": 57,
      "p50": 3.125,
-     "p95": 4.375
+     "p95": 5.375
     },
-    "detected_sides": 53,
+    "detected_sides": 57,
     "n": 0,
     "signed_p50": null,
     "stations": 36,
@@ -2290,13 +2293,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2325,17 +2328,17 @@
    "edges": {
     "all_sides": {
      "max": 5.375,
-     "n": 128,
-     "p50": 2.75,
-     "p95": 4.287
+     "n": 126,
+     "p50": 2.625,
+     "p95": 3.875
     },
-    "detected_sides": 128,
-    "max": 3.625,
+    "detected_sides": 126,
+    "max": 3.375,
     "n": 6,
-    "p50": 2.125,
-    "p95": 3.5,
-    "signed_p50": 2.125,
-    "stations": 66,
+    "p50": 1.75,
+    "p95": 3.125,
+    "signed_p50": 1.75,
+    "stations": 65,
     "valid_sides": 6
    },
    "lanes": {
@@ -2343,13 +2346,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2372,14 +2375,14 @@
     "max": 0.01,
     "n": 59,
     "p50": 0.0,
-    "p95": 0.005
+    "p95": 0.006
    },
    "edge": "w1362040264:5087871636-5087871641",
    "edges": {
     "all_sides": {
      "max": 5.375,
      "n": 24,
-     "p50": 3.375,
+     "p50": 3.125,
      "p95": 5.125
     },
     "detected_sides": 24,
@@ -2393,13 +2396,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2419,6 +2422,7 @@
   },
   {
    "axis": {
+    "authored_center_offset_m": 0.25,
     "max": 0.0,
     "n": 29,
     "p50": 0.0,
@@ -2427,15 +2431,15 @@
    "edge": "w1362040263:5087871641-5087871646",
    "edges": {
     "all_sides": {
-     "max": 3.375,
-     "n": 7,
-     "p50": 3.125,
-     "p95": 3.3
+     "max": 4.125,
+     "n": 10,
+     "p50": 2.75,
+     "p95": 3.562
     },
-    "detected_sides": 7,
+    "detected_sides": 10,
     "n": 0,
     "signed_p50": null,
-    "stations": 7,
+    "stations": 9,
     "valid_sides": 0
    },
    "lanes": {
@@ -2443,13 +2447,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2478,11 +2482,11 @@
    "edges": {
     "all_sides": {
      "max": 5.375,
-     "n": 73,
+     "n": 99,
      "p50": 2.625,
      "p95": 5.375
     },
-    "detected_sides": 73,
+    "detected_sides": 99,
     "n": 0,
     "signed_p50": null,
     "stations": 61,
@@ -2493,13 +2497,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2519,60 +2523,52 @@
   },
   {
    "axis": {
-    "max": 0.891,
-    "n": 125,
+    "max": 0.0,
+    "n": 47,
     "p50": 0.0,
-    "p95": 0.592
+    "p95": 0.0
    },
-   "edge": "w553605081:5343489009-5343489004",
+   "edge": "w1111506762:5343489004-5343489009",
    "edges": {
     "all_sides": {
-     "max": 4.125,
-     "n": 80,
-     "p50": 1.125,
-     "p95": 3.375
+     "max": 3.125,
+     "n": 19,
+     "p50": 1.875,
+     "p95": 2.9
     },
-    "detected_sides": 80,
-    "max": 2.875,
-    "n": 13,
-    "p50": 1.375,
-    "p95": 2.875,
-    "signed_p50": 0.125,
-    "stations": 48,
-    "valid_sides": 13
+    "detected_sides": 19,
+    "n": 0,
+    "signed_p50": null,
+    "stations": 11,
+    "valid_sides": 0
    },
    "lanes": {
-    "edge": "w553605081:5343489009-5343489004",
+    "edge": "w1111506762:5343489004-5343489009",
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 2.75,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 122.4,
-    "match": null,
+    "highway": "secondary",
+    "issues": [],
+    "length_m": 46.0,
+    "match": true,
     "name": null,
     "ortho": null,
     "ortho_vs_osm": null,
     "osm": {
-     "extra": {}
+     "extra": {},
+     "lanes": "2"
     },
-    "truth": null,
-    "truth_src": null,
-    "way": 553605081
+    "truth": 2,
+    "truth_src": "osm",
+    "way": 1111506762
    }
   },
   {
@@ -2580,10 +2576,10 @@
    "edge": "w1111506762:5343489009-5343488999",
    "edges": {
     "all_sides": {
-     "max": 3.625,
+     "max": 3.375,
      "n": 4,
-     "p50": 3.0,
-     "p95": 3.587
+     "p50": 2.75,
+     "p95": 3.337
     },
     "detected_sides": 4,
     "n": 0,
@@ -2596,13 +2592,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2622,7 +2618,7 @@
   },
   {
    "axis": {
-    "max": 0.017,
+    "max": 0.018,
     "n": 39,
     "p50": 0.0,
     "p95": 0.012
@@ -2630,10 +2626,10 @@
    "edge": "w1111506762:5343488999-1849116229",
    "edges": {
     "all_sides": {
-     "max": 4.125,
+     "max": 3.875,
      "n": 16,
-     "p50": 2.875,
-     "p95": 3.562
+     "p50": 2.625,
+     "p95": 3.312
     },
     "detected_sides": 16,
     "n": 0,
@@ -2646,13 +2642,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2675,10 +2671,10 @@
    "edge": "w1111506762:1849116229-1873962490",
    "edges": {
     "all_sides": {
-     "max": 3.125,
+     "max": 2.875,
      "n": 2,
-     "p50": 3.125,
-     "p95": 3.125
+     "p50": 2.875,
+     "p95": 2.875
     },
     "detected_sides": 2,
     "n": 0,
@@ -2691,13 +2687,13 @@
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2717,7 +2713,7 @@
   },
   {
    "axis": {
-    "max": 0.08,
+    "max": 0.083,
     "n": 667,
     "p50": 0.0,
     "p95": 0.004
@@ -2726,31 +2722,31 @@
    "edges": {
     "all_sides": {
      "max": 5.375,
-     "n": 604,
-     "p50": 2.875,
-     "p95": 3.625
+     "n": 607,
+     "p50": 2.625,
+     "p95": 3.375
     },
-    "detected_sides": 604,
-    "max": 3.875,
-    "n": 29,
-    "p50": 2.875,
-    "p95": 3.375,
-    "signed_p50": 2.875,
+    "detected_sides": 607,
+    "max": 3.625,
+    "n": 30,
+    "p50": 2.625,
+    "p95": 3.125,
+    "signed_p50": 2.625,
     "stations": 318,
-    "valid_sides": 29
+    "valid_sides": 30
    },
    "lanes": {
     "edge": "w1111506762:1873962490-2125744109",
     "gen": {
      "bwd": 1,
      "fwd": 1,
-     "lane_w": 3.25,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": false,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range)"
+     "width": 7.5,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
     },
     "highway": "secondary",
     "issues": [],
@@ -2882,67 +2878,51 @@
   {
    "area_diffs_top": [
     {
-     "area_m2": 51.8,
+     "area_m2": 72.2,
+     "kind": "gen_only",
+     "xy": [
+      662.825,
+      -421.995
+     ]
+    },
+    {
+     "area_m2": 49.8,
      "kind": "ortho_only",
      "xy": [
-      721.762,
-      -364.419
+      721.777,
+      -364.574
      ]
     },
     {
-     "area_m2": 37.7,
+     "area_m2": 42.5,
      "kind": "gen_only",
      "xy": [
-      711.173,
-      -362.675
+      674.119,
+      -392.558
      ]
     },
     {
-     "area_m2": 31.6,
+     "area_m2": 40.7,
+     "kind": "gen_only",
+     "xy": [
+      711.038,
+      -362.734
+     ]
+    },
+    {
+     "area_m2": 25.3,
      "kind": "ortho_only",
      "xy": [
-      689.092,
-      -361.515
+      689.597,
+      -361.2
      ]
     },
     {
-     "area_m2": 28.4,
+     "area_m2": 25.3,
      "kind": "ortho_only",
      "xy": [
-      677.166,
-      -367.053
-     ]
-    },
-    {
-     "area_m2": 28.1,
-     "kind": "gen_only",
-     "xy": [
-      662.691,
-      -419.716
-     ]
-    },
-    {
-     "area_m2": 27.9,
-     "kind": "gen_only",
-     "xy": [
-      673.504,
-      -392.98
-     ]
-    },
-    {
-     "area_m2": 13.1,
-     "kind": "gen_only",
-     "xy": [
-      658.514,
-      -434.637
-     ]
-    },
-    {
-     "area_m2": 8.6,
-     "kind": "gen_only",
-     "xy": [
-      661.461,
-      -426.846
+      676.79,
+      -367.236
      ]
     }
    ],
@@ -2957,42 +2937,42 @@
      "half_width_m": 1.12,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 1.0,
-     "route_dist_m": 309.6,
+     "route_dist_m": 314.1,
      "verdict": "outline_notch",
      "xy": [
-      689.3,
-      -359.238
+      689.431,
+      -359.544
      ]
     }
    ],
    "half_m": 55,
    "id": "01_gate",
    "iou": {
-    "gen_m2": 563.2,
-    "iou": 0.581,
-    "ortho_m2": 526.7
+    "gen_m2": 618.7,
+    "iou": 0.583,
+    "ortho_m2": 543.2
    },
    "lane_into_island": [],
    "name": "Brama Kwadrat Park (start)",
    "ortho_islands_missing_in_gen": [
     {
-     "area_m2": 27.1,
+     "area_m2": 26.9,
      "green_frac": 0.0,
-     "on_gen_carriageway": 0.921,
-     "route_dist_m": 332.7,
+     "on_gen_carriageway": 0.951,
+     "route_dist_m": 334.8,
      "xy": [
-      712.264,
-      -362.083
+      712.242,
+      -362.075
      ]
     },
     {
-     "area_m2": 12.4,
-     "green_frac": 0.571,
+     "area_m2": 13.1,
+     "green_frac": 0.586,
      "on_gen_carriageway": 1.0,
-     "route_dist_m": 291.2,
+     "route_dist_m": 322.5,
      "xy": [
-      661.504,
-      -420.145
+      661.588,
+      -420.151
      ]
     }
    ],
@@ -3011,9 +2991,9 @@
    "half_m": 55,
    "id": "02_s230_approach",
    "iou": {
-    "gen_m2": 69.6,
-    "iou": 0.744,
-    "ortho_m2": 71.8
+    "gen_m2": 76.0,
+    "iou": 0.762,
+    "ortho_m2": 75.8
    },
    "lane_into_island": [],
    "name": "Dojazd do Ronda Bieżeństwa (s 230-300)",
@@ -3025,99 +3005,99 @@
   {
    "area_diffs_top": [
     {
-     "area_m2": 73.1,
+     "area_m2": 72.6,
      "kind": "ortho_only",
      "xy": [
-      439.731,
-      -647.383
+      439.56,
+      -647.12
      ]
     },
     {
-     "area_m2": 61.4,
-     "kind": "ortho_only",
-     "xy": [
-      449.48,
-      -627.128
-     ]
-    },
-    {
-     "area_m2": 57.4,
+     "area_m2": 65.6,
      "kind": "gen_only",
      "xy": [
-      468.027,
-      -593.969
+      468.01,
+      -594.01
      ]
     },
     {
-     "area_m2": 33.2,
+     "area_m2": 42.5,
      "kind": "ortho_only",
      "xy": [
-      453.762,
-      -612.831
+      448.023,
+      -629.97
      ]
     },
     {
-     "area_m2": 33.1,
-     "kind": "ortho_only",
-     "xy": [
-      455.844,
-      -822.077
-     ]
-    },
-    {
-     "area_m2": 31.9,
+     "area_m2": 36.4,
      "kind": "gen_only",
      "xy": [
-      436.693,
-      -674.567
+      436.852,
+      -674.671
      ]
     },
     {
-     "area_m2": 30.8,
+     "area_m2": 34.5,
      "kind": "ortho_only",
      "xy": [
-      464.433,
-      -587.894
+      463.906,
+      -588.128
      ]
     },
     {
-     "area_m2": 22.1,
+     "area_m2": 33.3,
+     "kind": "ortho_only",
+     "xy": [
+      453.385,
+      -612.957
+     ]
+    },
+    {
+     "area_m2": 32.9,
+     "kind": "ortho_only",
+     "xy": [
+      455.697,
+      -821.898
+     ]
+    },
+    {
+     "area_m2": 25.9,
      "kind": "gen_only",
      "xy": [
-      466.101,
-      -823.782
+      466.283,
+      -823.655
      ]
     },
     {
-     "area_m2": 19.2,
+     "area_m2": 20.7,
      "kind": "ortho_only",
      "xy": [
-      447.713,
-      -657.463
+      458.306,
+      -604.219
      ]
     },
     {
-     "area_m2": 13.3,
+     "area_m2": 18.0,
      "kind": "ortho_only",
      "xy": [
-      459.252,
-      -604.717
+      447.613,
+      -657.638
      ]
     },
     {
-     "area_m2": 13.1,
+     "area_m2": 17.6,
      "kind": "ortho_only",
      "xy": [
-      470.536,
-      -599.87
+      451.246,
+      -621.03
      ]
     },
     {
-     "area_m2": 10.7,
+     "area_m2": 16.0,
      "kind": "gen_only",
      "xy": [
-      462.01,
-      -614.211
+      461.923,
+      -615.004
      ]
     }
    ],
@@ -3130,24 +3110,13 @@
    "half_m": 120,
    "id": "03_rondo_biezenstwa",
    "iou": {
-    "gen_m2": 570.4,
+    "gen_m2": 623.3,
     "iou": 0.506,
-    "ortho_m2": 625.0
+    "ortho_m2": 649.6
    },
    "lane_into_island": [],
    "name": "Rondo Pamięci Bieżeństwa (dwupoziomowe)",
-   "ortho_islands_missing_in_gen": [
-    {
-     "area_m2": 86.8,
-     "green_frac": 0.283,
-     "on_gen_carriageway": 0.618,
-     "route_dist_m": 239.1,
-     "xy": [
-      466.206,
-      -594.939
-     ]
-    }
-   ],
+   "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
    "overlay": "artifacts/fidelity-r9/overlays/03_rondo_biezenstwa.jpg",
    "stop_lines": []
@@ -3177,11 +3146,19 @@
   {
    "area_diffs_top": [
     {
-     "area_m2": 29.2,
+     "area_m2": 28.9,
      "kind": "ortho_only",
      "xy": [
-      2.218,
-      -382.602
+      2.44,
+      -382.718
+     ]
+    },
+    {
+     "area_m2": 8.2,
+     "kind": "gen_only",
+     "xy": [
+      1.794,
+      -374.58
      ]
     }
    ],
@@ -3194,9 +3171,9 @@
    "half_m": 70,
    "id": "05_s900",
    "iou": {
-    "gen_m2": 125.6,
-    "iou": 0.705,
-    "ortho_m2": 126.4
+    "gen_m2": 137.1,
+    "iou": 0.693,
+    "ortho_m2": 130.8
    },
    "lane_into_island": [],
    "name": "Andersa s 900 (n1881569071)",
@@ -3208,27 +3185,35 @@
   {
    "area_diffs_top": [
     {
-     "area_m2": 43.9,
+     "area_m2": 40.7,
      "kind": "ortho_only",
      "xy": [
-      -38.379,
-      -305.099
+      -38.409,
+      -304.899
      ]
     },
     {
-     "area_m2": 18.9,
+     "area_m2": 14.6,
      "kind": "ortho_only",
      "xy": [
-      -94.699,
-      -296.083
+      -94.35,
+      -296.131
      ]
     },
     {
-     "area_m2": 10.9,
+     "area_m2": 12.6,
      "kind": "gen_only",
      "xy": [
-      -93.158,
-      -303.852
+      -93.17,
+      -303.986
+     ]
+    },
+    {
+     "area_m2": 9.1,
+     "kind": "gen_only",
+     "xy": [
+      -78.077,
+      -306.649
      ]
     }
    ],
@@ -3241,9 +3226,9 @@
    "half_m": 60,
    "id": "06_s1060_merge",
    "iou": {
-    "gen_m2": 791.8,
-    "iou": 0.816,
-    "ortho_m2": 790.6
+    "gen_m2": 852.6,
+    "iou": 0.796,
+    "ortho_m2": 773.9
    },
    "lane_into_island": [],
    "name": "Andersa s 1060-1130 (włączenie)",
@@ -3255,51 +3240,51 @@
   {
    "area_diffs_top": [
     {
-     "area_m2": 46.1,
+     "area_m2": 43.9,
      "kind": "ortho_only",
      "xy": [
-      -268.367,
-      -275.245
+      -268.368,
+      -275.494
      ]
     },
     {
-     "area_m2": 27.4,
+     "area_m2": 31.6,
      "kind": "gen_only",
      "xy": [
-      -191.868,
-      -285.978
+      -192.524,
+      -286.058
      ]
     },
     {
-     "area_m2": 20.0,
+     "area_m2": 23.6,
      "kind": "gen_only",
      "xy": [
-      -208.29,
-      -283.607
+      -213.666,
+      -277.489
      ]
     },
     {
-     "area_m2": 10.7,
+     "area_m2": 23.6,
      "kind": "gen_only",
      "xy": [
-      -216.486,
-      -277.191
+      -208.326,
+      -283.738
      ]
     },
     {
-     "area_m2": 10.6,
-     "kind": "gen_only",
-     "xy": [
-      -227.846,
-      -279.735
-     ]
-    },
-    {
-     "area_m2": 9.0,
+     "area_m2": 13.8,
      "kind": "ortho_only",
      "xy": [
-      -176.705,
-      -282.247
+      -174.611,
+      -282.047
+     ]
+    },
+    {
+     "area_m2": 12.0,
+     "kind": "gen_only",
+     "xy": [
+      -227.892,
+      -279.858
      ]
     }
    ],
@@ -3312,9 +3297,9 @@
    "half_m": 55,
    "id": "07_s1270",
    "iou": {
-    "gen_m2": 700.1,
-    "iou": 0.736,
-    "ortho_m2": 627.2
+    "gen_m2": 751.4,
+    "iou": 0.722,
+    "ortho_m2": 640.2
    },
    "lane_into_island": [],
    "name": "Andersa s 1270 (n10015785253)",
@@ -3334,9 +3319,9 @@
    "half_m": 70,
    "id": "08_signals",
    "iou": {
-    "gen_m2": 70.3,
-    "iou": 0.719,
-    "ortho_m2": 50.6
+    "gen_m2": 76.8,
+    "iou": 0.671,
+    "ortho_m2": 51.5
    },
    "lane_into_island": [],
    "name": "Skrzyżowanie z sygnalizacją s 1355-1415",
@@ -3419,26 +3404,26 @@
    "arrows_checked": 0,
    "arrows_not_on_ortho": 0,
    "axis_vs_osm_m": {
-    "max": 0.861,
-    "n": 2277,
+    "max": 0.092,
+    "n": 2201,
     "p50": 0.0,
-    "p95": 0.007
+    "p95": 0.004
    },
    "edge_vs_ortho_m": {
     "all_sides": {
      "max": 5.375,
-     "n": 1719,
+     "n": 1699,
      "p50": 2.875,
-     "p95": 4.125
+     "p95": 4.625
     },
-    "detected_sides": 1719,
-    "max": 3.875,
-    "n": 58,
-    "p50": 2.625,
-    "p95": 3.412,
-    "signed_p50": 2.625,
-    "stations": 978,
-    "valid_sides": 58
+    "detected_sides": 1699,
+    "max": 3.625,
+    "n": 44,
+    "p50": 2.375,
+    "p95": 3.125,
+    "signed_p50": 2.375,
+    "stations": 939,
+    "valid_sides": 44
    },
    "edges": 16,
    "gen_islands_absent_on_ortho": 0,
@@ -3446,24 +3431,22 @@
    "lane_into_island": 0,
    "lane_into_island_generator_bug": 0,
    "lanes": {
-    "match": 15,
+    "match": 16,
     "mismatch": [],
     "segments": 16,
-    "unverified": [
-     "w553605081:5343489009-5343489004"
-    ],
-    "verified": 15
+    "unverified": [],
+    "verified": 16
    },
    "ortho_islands_missing_in_gen": 0,
    "sites_iou": {
-    "01_gate": 0.581,
-    "02_s230_approach": 0.744,
+    "01_gate": 0.583,
+    "02_s230_approach": 0.762,
     "03_rondo_biezenstwa": 0.506,
     "04_s610_ramps": 0.0,
-    "05_s900": 0.705,
-    "06_s1060_merge": 0.816,
-    "07_s1270": 0.736,
-    "08_signals": 0.719,
+    "05_s900": 0.693,
+    "06_s1060_merge": 0.796,
+    "07_s1270": 0.722,
+    "08_signals": 0.671,
     "09_s1600": 0.0,
     "10_rondo_putry": 0.0,
     "11_dk8": 0.0
@@ -3473,26 +3456,26 @@
   },
   "tile": {
    "axis_vs_osm_m": {
-    "max": 0.636,
+    "max": 0.664,
     "n": 69,
-    "p50": 0.004,
-    "p95": 0.588
+    "p50": 0.005,
+    "p95": 0.616
    },
    "edge_vs_ortho_m": {
     "all_sides": {
      "max": 5.375,
-     "n": 3275,
-     "p50": 0.625,
+     "n": 3237,
+     "p50": 0.875,
      "p95": 2.625
     },
-    "detected_sides": 3275,
-    "max": 4.625,
-    "n": 545,
+    "detected_sides": 3237,
+    "max": 5.375,
+    "n": 616,
     "p50": 0.875,
     "p95": 2.625,
-    "signed_p50": -0.375,
-    "stations": 1725,
-    "valid_sides": 545
+    "signed_p50": -0.625,
+    "stations": 1727,
+    "valid_sides": 616
    },
    "graph_vs_fresh_osm_max_m": {
     "max": 0.001,
@@ -3501,10 +3484,10 @@
     "p95": 0.0
    },
    "junction_iou": {
-    "max": 0.79,
+    "max": 0.785,
     "n": 13,
-    "p50": 0.645,
-    "p95": 0.761
+    "p50": 0.673,
+    "p95": 0.748
    },
    "junction_windows": 13,
    "lane_into_island": 1,
@@ -3522,64 +3505,13 @@
    ],
    "gen_islands_absent_on_ortho": 0,
    "iou": {
-    "gen_m2": 557.8,
-    "iou": 0.523,
-    "ortho_m2": 849.2
+    "gen_m2": 604.2,
+    "iou": 0.493,
+    "ortho_m2": 1049.5
    },
    "junction": "j:n12337637709",
    "ortho_islands_missing": 0,
    "overlay": "artifacts/fidelity-r9/overlays/tile_01_j_n12337637709.jpg",
-   "roundabout": false,
-   "signalized": false
-  },
-  {
-   "center_en": [
-    745.0,
-    -0.7
-   ],
-   "gen_islands_absent_on_ortho": 0,
-   "iou": {
-    "gen_m2": 716.0,
-    "iou": 0.566,
-    "ortho_m2": 756.4
-   },
-   "junction": "j:n5343376177",
-   "ortho_islands_missing": 0,
-   "overlay": "artifacts/fidelity-r9/overlays/tile_02_j_n5343376177.jpg",
-   "roundabout": false,
-   "signalized": false
-  },
-  {
-   "center_en": [
-    751.3,
-    -86.2
-   ],
-   "gen_islands_absent_on_ortho": 0,
-   "iou": {
-    "gen_m2": 741.2,
-    "iou": 0.573,
-    "ortho_m2": 1125.2
-   },
-   "junction": "j:n5343489012",
-   "ortho_islands_missing": 0,
-   "overlay": "artifacts/fidelity-r9/overlays/tile_03_j_n5343489012.jpg",
-   "roundabout": false,
-   "signalized": false
-  },
-  {
-   "center_en": [
-    494.2,
-    298.9
-   ],
-   "gen_islands_absent_on_ortho": 0,
-   "iou": {
-    "gen_m2": 695.2,
-    "iou": 0.588,
-    "ortho_m2": 576.0
-   },
-   "junction": "j:n9572860052",
-   "ortho_islands_missing": 1,
-   "overlay": "artifacts/fidelity-r9/overlays/tile_04_j_n9572860052.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -3590,13 +3522,64 @@
    ],
    "gen_islands_absent_on_ortho": 0,
    "iou": {
-    "gen_m2": 619.8,
-    "iou": 0.603,
-    "ortho_m2": 782.5
+    "gen_m2": 673.5,
+    "iou": 0.566,
+    "ortho_m2": 945.6
    },
    "junction": "j:n12337637861",
    "ortho_islands_missing": 0,
-   "overlay": "artifacts/fidelity-r9/overlays/tile_05_j_n12337637861.jpg",
+   "overlay": "artifacts/fidelity-r9/overlays/tile_02_j_n12337637861.jpg",
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    745.0,
+    -0.7
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 775.0,
+    "iou": 0.566,
+    "ortho_m2": 772.9
+   },
+   "junction": "j:n5343376177",
+   "ortho_islands_missing": 0,
+   "overlay": "artifacts/fidelity-r9/overlays/tile_03_j_n5343376177.jpg",
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    751.3,
+    -86.2
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 798.2,
+    "iou": 0.601,
+    "ortho_m2": 1136.1
+   },
+   "junction": "j:n5343489012",
+   "ortho_islands_missing": 0,
+   "overlay": "artifacts/fidelity-r9/overlays/tile_04_j_n5343489012.jpg",
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -267.2,
+    -1021.4
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 498.6,
+    "iou": 0.658,
+    "ortho_m2": 347.8
+   },
+   "junction": "j:n2125744111",
+   "ortho_islands_missing": 0,
+   "overlay": "artifacts/fidelity-r9/overlays/tile_05_j_n2125744111.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -3607,9 +3590,9 @@
    ],
    "gen_islands_absent_on_ortho": 0,
    "iou": {
-    "gen_m2": 647.6,
-    "iou": 0.627,
-    "ortho_m2": 997.2
+    "gen_m2": 702.7,
+    "iou": 0.665,
+    "ortho_m2": 997.8
    },
    "junction": "j:n9572860051",
    "ortho_islands_missing": 0,
@@ -3624,11 +3607,27 @@
    ],
    "gen_islands_absent_on_ortho": 0,
    "iou": {
-    "gen_m2": 926.4,
-    "iou": 0.645,
-    "ortho_m2": 1374.4
+    "gen_m2": 1000.8,
+    "iou": 0.673,
+    "ortho_m2": 1405.4
    },
    "junction": "j:n5343376176",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    494.2,
+    298.9
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 676.9,
+    "iou": 0.68,
+    "ortho_m2": 676.2
+   },
+   "junction": "j:n9572860052",
    "ortho_islands_missing": 0,
    "roundabout": false,
    "signalized": false
@@ -3640,27 +3639,11 @@
    ],
    "gen_islands_absent_on_ortho": 0,
    "iou": {
-    "gen_m2": 647.5,
-    "iou": 0.668,
-    "ortho_m2": 926.2
+    "gen_m2": 702.6,
+    "iou": 0.689,
+    "ortho_m2": 941.6
    },
    "junction": "j:n1134808761",
-   "ortho_islands_missing": 0,
-   "roundabout": false,
-   "signalized": false
-  },
-  {
-   "center_en": [
-    -267.2,
-    -1021.4
-   ],
-   "gen_islands_absent_on_ortho": 0,
-   "iou": {
-    "gen_m2": 459.8,
-    "iou": 0.688,
-    "ortho_m2": 343.4
-   },
-   "junction": "j:n2125744111",
    "ortho_islands_missing": 0,
    "roundabout": false,
    "signalized": false
@@ -3672,9 +3655,9 @@
    ],
    "gen_islands_absent_on_ortho": 0,
    "iou": {
-    "gen_m2": 623.1,
-    "iou": 0.713,
-    "ortho_m2": 520.1
+    "gen_m2": 676.8,
+    "iou": 0.706,
+    "ortho_m2": 534.4
    },
    "junction": "j:n13526233831",
    "ortho_islands_missing": 0,
@@ -3688,9 +3671,9 @@
    ],
    "gen_islands_absent_on_ortho": 0,
    "iou": {
-    "gen_m2": 655.3,
-    "iou": 0.716,
-    "ortho_m2": 715.1
+    "gen_m2": 710.9,
+    "iou": 0.713,
+    "ortho_m2": 719.9
    },
    "junction": "j:n9572772885",
    "ortho_islands_missing": 0,
@@ -3704,9 +3687,9 @@
    ],
    "gen_islands_absent_on_ortho": 0,
    "iou": {
-    "gen_m2": 882.5,
-    "iou": 0.743,
-    "ortho_m2": 828.9
+    "gen_m2": 950.0,
+    "iou": 0.723,
+    "ortho_m2": 837.4
    },
    "junction": "j:n1134819957",
    "ortho_islands_missing": 0,
@@ -3720,9 +3703,9 @@
    ],
    "gen_islands_absent_on_ortho": 0,
    "iou": {
-    "gen_m2": 806.6,
-    "iou": 0.79,
-    "ortho_m2": 773.8
+    "gen_m2": 872.5,
+    "iou": 0.785,
+    "ortho_m2": 784.5
    },
    "junction": "j:n13526233824",
    "ortho_islands_missing": 0,

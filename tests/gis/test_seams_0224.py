@@ -62,6 +62,30 @@ def test_synthetic_equal_pair_all_ok():
     assert r["położenie osi na szwie [m]"]["delta"] == pytest.approx(0.0, abs=1e-6)
 
 
+def test_oblique_boundary_shift_is_matched_but_position_error_still_fails():
+    tiles = [_tile("a", 0.0), _tile("b", 100.0)]
+    for t in tiles:
+        for node in t.graph["nodes"]:
+            node["y"] = 20.0 + 0.3 * node["x"]
+        edge = t.graph["edges"][0]
+        edge["geometry"] = [[x, 20.0 + 0.3 * x] for x, _ in edge["geometry"]]
+    tiles[0].overrides[0]["set"]["center_offset"] = 0.25
+    roads, rows = _rows(SM.run(loaded=tiles, taper=False))
+    assert len(roads) == 1
+    assert roads[0]["chain_left"] and roads[0]["chain_right"]
+    # Normal shift moves the end > 5 cm off x=100; it is still the boundary road.
+    pos = rows["położenie osi na szwie [m]"]
+    assert pos["status"] == "FAIL"
+    assert pos["delta"] == pytest.approx(0.25, abs=0.001)
+
+
+def test_oblique_non_boundary_end_is_not_invented_as_a_crossing():
+    a, b = _tile("a", 0.0, stop_short=True), _tile("b", 100.0)
+    roads, rows = _rows(SM.run(loaded=[a, b], taper=False))
+    assert len(roads) == 1 and roads[0]["chain_left"] is None
+    assert rows["droga po drugiej stronie"]["status"] == "FAIL"
+
+
 def _pair_0p2():
     return [_tile("a", 0.0), _tile("b", 100.0, set_={"lanes": 2, "lane_width": 3.2, "edge_strip": 0.2,
                                                      "edge_lines": "both"})]
@@ -195,3 +219,26 @@ def test_real_seam_dk65_11_knyszyn_s_lanes_follow_width(real):
     for k in ("pasy × szer. pasa [m]", "szerokość jezdni [m]", "rozstaw linii krawędziowych [m]", *SM.EDGE_ROWS):
         assert rows[k]["status"] == "OK", rows[k]
     assert not [r for r in rd["rows"] if r["status"] == "FAIL"], [r for r in rd["rows"] if r["status"] == "FAIL"]
+
+
+@pytest.mark.parametrize("widen", [0.0, 0.1, 0.25])
+@pytest.mark.parametrize("pair,spacing,limits", [
+    (("dk65-05", "dk65-06"), 6.2, (6.0, 6.4)),
+    (("knyszyn-s", "knyszyn"), 6.8, (6.6, 7.0)),
+])
+@pytest.mark.parametrize("error", [0.0, 0.5])
+def test_reference_tracks_d94_without_relaxing_measured_range(monkeypatch, widen, pair, spacing, limits, error):
+    from roads import standards as S
+    monkeypatch.setattr(S, "GAMEPLAY_LANE_WIDEN_M", widen)
+    st = {"width": 8.0, "edge_lines": "both", "edge_line_spacing": spacing + error}
+    a, b = _tile(pair[0], 0.0, set_=st), _tile(pair[1], 100.0, set_=st)
+    a.id, b.id = pair
+    rep = SM.run(loaded=[a, b], trims=False)
+    refs = [r for seam in rep["seams"] for road in seam["roads"] for r in road["rows"]
+            if r["param"].startswith("referencja rozstawu linii")]
+    assert len(refs) == 2
+    lo, hi = (v + 2 * widen for v in limits)
+    for r in refs:
+        assert f"{lo:.1f}–{hi:.1f} m" in r["param"]
+        assert r["status"] == ("FAIL" if error else "OK")
+        assert (r["left"] if r["left"] is not None else r["right"]) == pytest.approx(spacing + error + 2 * widen)

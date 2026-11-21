@@ -10,7 +10,7 @@
     "z_max_evrf2007": 119.27,
     "z_min_evrf2007": 106.69
    },
-   "bytes": 5003112,
+   "bytes": 5003476,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_0.glb",
    "forest_cells": [
     {
@@ -77,19 +77,19 @@
      "bbox_local_m": [
       -960.0,
       896.0,
-      -899.18,
+      -899.42,
       960.0
      ],
      "id": "1_1",
      "mix": "broadleaf",
-     "trees": 236,
-     "tris": 147
+     "trees": 235,
+     "tris": 145
     },
     {
      "bbox_local_m": [
       -960.0,
       832.0,
-      -909.82,
+      -910.06,
       896.0
      ],
      "id": "1_2",
@@ -101,7 +101,7 @@
      "bbox_local_m": [
       -960.0,
       768.0,
-      -909.45,
+      -909.72,
       832.0
      ],
      "id": "1_3",
@@ -123,7 +123,7 @@
     },
     {
      "bbox_local_m": [
-      -879.67,
+      -879.42,
       896.0,
       -832.0,
       960.0
@@ -135,7 +135,7 @@
     },
     {
      "bbox_local_m": [
-      -889.02,
+      -888.76,
       832.0,
       -832.0,
       896.0
@@ -147,15 +147,15 @@
     },
     {
      "bbox_local_m": [
-      -891.84,
+      -891.57,
       781.76,
       -832.0,
       832.0
      ],
      "id": "2_3",
      "mix": "broadleaf",
-     "trees": 188,
-     "tris": 137
+     "trees": 187,
+     "tris": 139
     },
     {
      "bbox_local_m": [
@@ -208,14 +208,14 @@
    ],
    "id": "0_0",
    "instances": {
-    "count": 4798,
+    "count": 4773,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_0_0.json",
-    "sha256": "719de04a83760d02429fee8182f7d302f65b61ac5f2d8aae93b081634f75a500"
+    "sha256": "b8a06900eaeeff25dae2e296d57018b560dac2f4af5c04c490396b96beae2653"
    },
    "low": {
-    "bytes": 932924,
+    "bytes": 933232,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_0.low.glb",
-    "sha256": "bd3438923223216d0e1232d5a37b6b63ad8a03839e8bafd1af11aadf54ca7b4c"
+    "sha256": "7bc5363bad0e505fb8e5edcba09f3c059ef842577ab199c13acff47b6650add3"
    },
    "materials": [
     "collision_asphalt",
@@ -226,12 +226,12 @@
     "road_gravel",
     "terrain_grass"
    ],
-   "sha256": "04821895b9c1215341731e7100c11dbb922951d4be6886b80769d9a81fdaafc3",
+   "sha256": "4f071ee5aaed328d9f57e3feb51f31bf9f4f7b273b669dfd75c30dc1d852a999",
    "triangles": {
     "forest_hlod": 2167,
     "markings": 50,
-    "road": 2323,
-    "road_collision": 866,
+    "road": 2331,
+    "road_collision": 871,
     "terrain_lod0": 135428,
     "terrain_lod1": 34052,
     "terrain_lod2": 8704,
@@ -247,7 +247,7 @@
     "z_max_evrf2007": 114.79,
     "z_min_evrf2007": 106.03
    },
-   "bytes": 4960512,
+   "bytes": 4960700,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_1.glb",
    "forest_cells": [
     {
@@ -302,7 +302,7 @@
      "bbox_local_m": [
       -960.0,
       704.0,
-      -897.88,
+      -898.13,
       768.0
      ],
      "id": "1_4",
@@ -319,8 +319,8 @@
      ],
      "id": "1_5",
      "mix": "broadleaf",
-     "trees": 272,
-     "tris": 167
+     "trees": 271,
+     "tris": 171
     },
     {
      "bbox_local_m": [
@@ -350,37 +350,37 @@
      "bbox_local_m": [
       -896.0,
       576.0,
-      -875.22,
+      -875.49,
       640.0
      ],
      "id": "2_6",
      "mix": "broadleaf",
-     "trees": 43,
+     "trees": 42,
      "tris": 95
     },
     {
      "bbox_local_m": [
       -896.0,
       512.0,
-      -846.29,
+      -846.57,
       576.0
      ],
      "id": "2_7",
      "mix": "broadleaf",
-     "trees": 144,
+     "trees": 142,
      "tris": 123
     }
    ],
    "id": "0_1",
    "instances": {
-    "count": 3681,
+    "count": 3616,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_0_1.json",
-    "sha256": "02f1329b0e7906e82d450c027df894c056174dc15e36ea6a53297c930008f02d"
+    "sha256": "e8877f0badcdcfddc3346076ebdebb88cda861920373fdc8fd36f50a528582f3"
    },
    "low": {
-    "bytes": 899032,
+    "bytes": 898584,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_1.low.glb",
-    "sha256": "28b898021dc15fecb5feeba8f77ceadf7b36370514e68196b02d49e48373a96d"
+    "sha256": "cd53ea0248ef809b4480740f6078799926a642edff37c37f47fe3f4a2c242931"
    },
    "materials": [
     "collision_asphalt",
@@ -391,14 +391,14 @@
     "road_gravel",
     "terrain_grass"
    ],
-   "sha256": "f9ba8f1ab64ee9652ba8fdaf87ae9ef25669bd857cb2fd585102cbef2c501ae2",
+   "sha256": "8a8f138d05bcb3eae40c99e1b31bf8b218d131b6de8ba82af6cc5a9b036e7d08",
    "triangles": {
-    "forest_hlod": 1519,
+    "forest_hlod": 1523,
     "markings": 44,
-    "road": 2353,
-    "road_collision": 888,
-    "terrain_lod0": 135396,
-    "terrain_lod1": 34020,
+    "road": 2365,
+    "road_collision": 860,
+    "terrain_lod0": 135408,
+    "terrain_lod1": 34032,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304
    }
@@ -412,7 +412,7 @@
     "z_max_evrf2007": 111.56,
     "z_min_evrf2007": 105.17
    },
-   "bytes": 4953800,
+   "bytes": 4951384,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_2.glb",
    "forest_cells": [
     {
@@ -545,7 +545,7 @@
      "id": "2_8",
      "mix": "broadleaf",
      "trees": 254,
-     "tris": 167
+     "tris": 163
     },
     {
      "bbox_local_m": [
@@ -568,7 +568,7 @@
      ],
      "id": "3_10",
      "mix": "broadleaf",
-     "trees": 231,
+     "trees": 230,
      "tris": 158
     },
     {
@@ -587,37 +587,37 @@
      "bbox_local_m": [
       -832.0,
       448.0,
-      -816.45,
-      480.73
+      -816.73,
+      480.13
      ],
      "id": "3_8",
      "mix": "broadleaf",
      "trees": 16,
-     "tris": 48
+     "tris": 46
     },
     {
      "bbox_local_m": [
       -832.0,
       384.0,
-      -789.04,
+      -789.31,
       448.0
      ],
      "id": "3_9",
      "mix": "broadleaf",
-     "trees": 127,
+     "trees": 125,
      "tris": 119
     }
    ],
    "id": "0_2",
    "instances": {
-    "count": 4955,
+    "count": 4947,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_0_2.json",
-    "sha256": "bd0774ffbc87f7d5115cbea41916fe44fd9af363fa69a742aa7ff503474d3720"
+    "sha256": "24e385a6baec17b055f0e817e135cbec37f9dd56c4ebad8504be00609fca7ad1"
    },
    "low": {
-    "bytes": 900752,
+    "bytes": 899888,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_2.low.glb",
-    "sha256": "4442fae464c1cff1acc6356294ff3b7f475ee54239cec64096dcf52fe271212f"
+    "sha256": "406915560e30b457dedfbcf75db9cdda2ffe1faee4274f94f7faa3adf165ca34"
    },
    "materials": [
     "collision_asphalt",
@@ -633,16 +633,16 @@
     "terrain_grass",
     "yard_concrete"
    ],
-   "sha256": "b4e050de4ac00ec6a0cc79b6b632dafd158c1bc239e6e05175671bbf3a0a3c6a",
+   "sha256": "4bc8ca34ffc7bfafd6ed76658cd731a87af8f9703648e8370eaee9579803bd33",
    "triangles": {
-    "forest_hlod": 2442,
+    "forest_hlod": 2436,
     "furniture": 46,
     "markings": 108,
-    "paved": 136,
-    "road": 1229,
-    "road_collision": 580,
-    "terrain_lod0": 135273,
-    "terrain_lod1": 33897,
+    "paved": 140,
+    "road": 1230,
+    "road_collision": 579,
+    "terrain_lod0": 135250,
+    "terrain_lod1": 33874,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304
    }
@@ -656,7 +656,7 @@
     "z_max_evrf2007": 119.64,
     "z_min_evrf2007": 104.98
    },
-   "bytes": 4988120,
+   "bytes": 4999976,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_3.glb",
    "forest_cells": [
     {
@@ -752,7 +752,7 @@
      ],
      "id": "1_15",
      "mix": "broadleaf",
-     "trees": 175,
+     "trees": 174,
      "tris": 167
     },
     {
@@ -788,7 +788,7 @@
      ],
      "id": "2_14",
      "mix": "broadleaf",
-     "trees": 167,
+     "trees": 165,
      "tris": 171
     },
     {
@@ -800,8 +800,8 @@
      ],
      "id": "2_15",
      "mix": "conifer",
-     "trees": 192,
-     "tris": 153
+     "trees": 191,
+     "tris": 155
     },
     {
      "bbox_local_m": [
@@ -824,8 +824,8 @@
      ],
      "id": "3_13",
      "mix": "broadleaf",
-     "trees": 151,
-     "tris": 162
+     "trees": 149,
+     "tris": 160
     },
     {
      "bbox_local_m": [
@@ -836,8 +836,8 @@
      ],
      "id": "3_14",
      "mix": "conifer",
-     "trees": 201,
-     "tris": 157
+     "trees": 199,
+     "tris": 155
     },
     {
      "bbox_local_m": [
@@ -854,14 +854,14 @@
    ],
    "id": "0_3",
    "instances": {
-    "count": 5390,
+    "count": 5365,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_0_3.json",
-    "sha256": "d3820e9726a7bc4a98ba2b61cec8347935373022206f2c9f62fc7da410a7ec86"
+    "sha256": "a76d542ed41d393205ccfbbaf6415b48bc419c4ab663910aeecaf5dee380f658"
    },
    "low": {
-    "bytes": 931624,
+    "bytes": 941472,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_3.low.glb",
-    "sha256": "a37bf399554e7d8ae58c30efd22f8cf336096910eb93af9af83e15659ae2d2a4"
+    "sha256": "365d9804f1bc79394047d3e773d91551df8f4137eeb95fa2b97de8c9caeab90f"
    },
    "materials": [
     "collision_asphalt",
@@ -873,14 +873,14 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "4dfc3c97460bd7d45abd86005c46ab5a3866fb3c7c07442ce444f13f78cab744",
+   "sha256": "f34c8a2622536a66f0b5d20e92756078e9b2a9c65c7bfa8e08b7f375c81163b6",
    "triangles": {
-    "forest_hlod": 2480,
+    "forest_hlod": 2478,
     "markings": 110,
-    "road": 1860,
+    "road": 2326,
     "road_collision": 699,
-    "terrain_lod0": 135185,
-    "terrain_lod1": 33809,
+    "terrain_lod0": 135190,
+    "terrain_lod1": 33814,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 86
@@ -895,7 +895,7 @@
     "z_max_evrf2007": 119.8,
     "z_min_evrf2007": 104.14
    },
-   "bytes": 4896824,
+   "bytes": 4904948,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_4.glb",
    "forest_cells": [
     {
@@ -907,7 +907,7 @@
      ],
      "id": "0_16",
      "mix": "broadleaf",
-     "trees": 225,
+     "trees": 223,
      "tris": 153
     },
     {
@@ -919,7 +919,7 @@
      ],
      "id": "0_17",
      "mix": "conifer",
-     "trees": 67,
+     "trees": 66,
      "tris": 112
     },
     {
@@ -955,7 +955,7 @@
      ],
      "id": "1_16",
      "mix": "conifer",
-     "trees": 164,
+     "trees": 163,
      "tris": 172
     },
     {
@@ -1009,14 +1009,14 @@
    ],
    "id": "0_4",
    "instances": {
-    "count": 2042,
+    "count": 1964,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_0_4.json",
-    "sha256": "2a00cb89be1e3e00cde3933c3df3b9477d866dfe488b39607c151d3d1eb09e4b"
+    "sha256": "b9a774c0562f6893788ae3e8cc0f75746602b4cf4da0edf58470805281524bbc"
    },
    "low": {
-    "bytes": 854168,
+    "bytes": 860788,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_4.low.glb",
-    "sha256": "94c70a81192a740f0b2609b1a159f97756f1be1aa7111e305dda6b086ed5fe2a"
+    "sha256": "01fc4a4e4cc97005ca423d4eebd38a02c568d3cedd4858046865d8d495ec5661"
    },
    "materials": [
     "collision_asphalt",
@@ -1028,14 +1028,14 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "d42d89c8f4d4175bb4f70796bc6c545e52520b0043c06d7fd28ca37fedb708ee",
+   "sha256": "16a072b8c8a5f1b9f540f400a534e67979e5b4e32902abffb71cd2fddd5f0f50",
    "triangles": {
     "forest_hlod": 977,
     "markings": 68,
-    "road": 1168,
+    "road": 1460,
     "road_collision": 438,
-    "terrain_lod0": 135193,
-    "terrain_lod1": 33817,
+    "terrain_lod0": 135198,
+    "terrain_lod1": 33822,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 384
@@ -1068,19 +1068,19 @@
    ],
    "id": "0_5",
    "instances": {
-    "count": 173,
+    "count": 32,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_0_5.json",
-    "sha256": "76b3930d95a9721277b346826990f16b55bddc1e454b7be29582df66c8f84550"
+    "sha256": "9d5bc48bc354f4ca662ee51aba02e761d76e66a8889a373e31ef338aea73a903"
    },
    "low": {
     "bytes": 733064,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_5.low.glb",
-    "sha256": "3b3f333bf926a52a7002976b3449d1ecaec75c4dfd13b4f70b5d282ce5d2c24e"
+    "sha256": "325258d118f540fd4d5cadc9f8a80a849c86029ad43f557c2a5ad2aafb0a09c8"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "333dcf0d95235a06333b135da08755d4e264985bb356841db2bdd0e7ba500a79",
+   "sha256": "01d7ae65e3e9ac227f5980f57a0dd09865755df4bd0d6d0c8d1979a22189dba6",
    "triangles": {
     "forest_hlod": 28,
     "terrain_lod0": 135168,
@@ -1260,19 +1260,19 @@
    ],
    "id": "0_6",
    "instances": {
-    "count": 1486,
+    "count": 1445,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_0_6.json",
-    "sha256": "5d9c77a4aefb728a6b4c6800762e6f65e9237c58266ede6de2193c4add28938d"
+    "sha256": "218697da1c5af87627926a0bf4487396f7254fa6daa9459408c1efc1b7112cd3"
    },
    "low": {
     "bytes": 813204,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_6.low.glb",
-    "sha256": "f6c0f57ffe7d5604f8d85d31930e0926ced3c158c07dae64a51bb1dc20ea2ee4"
+    "sha256": "95418aa1b146f537347b47f4b0cb2590f1bba41e93746f5ff3a0c260533e50d4"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "3c23fd607f260925fbdfdd29d101f0e81b34bc20de6467285e3028f2a6baca92",
+   "sha256": "71016890cc0a84b8bb22a4a49410d5f9177f37f8e0681750a24382e650dfc3a4",
    "triangles": {
     "forest_hlod": 1924,
     "terrain_lod0": 135168,
@@ -1320,19 +1320,19 @@
    ],
    "id": "0_7",
    "instances": {
-    "count": 288,
+    "count": 155,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_0_7.json",
-    "sha256": "3547a127675cd18fbc494026ac80edf8271b753f2ee04a7c9557c444d4f3f727"
+    "sha256": "bf67c28883404a82e0f43e5cd4e913f606eea3c64ece7458877b85ff06706a49"
    },
    "low": {
     "bytes": 739916,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_0_7.low.glb",
-    "sha256": "fbb2081ef6b4ec08dd93abc69a6c98d016cde613afcb998fd4ad7c579e8d7cbf"
+    "sha256": "ddef8b4b80f81c26d3a1e9735c29f1ab2f2a66e6bf4d5d5ce896dbd3807f25e5"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "20c23cdeb2c7b09b3d8053bec8eea0f06b95dfebef7f03d44e32612361a42dd4",
+   "sha256": "47bd975fdc1bade02e474dd517c248edfece445c82ec2401e3bace7427a91b4e",
    "triangles": {
     "forest_hlod": 177,
     "terrain_lod0": 135168,
@@ -1548,19 +1548,19 @@
    ],
    "id": "1_0",
    "instances": {
-    "count": 4110,
+    "count": 4106,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_1_0.json",
-    "sha256": "14a5246a1542789eb0e9ccac67e9b8cb7b2a549e77de16d7ff3047d821914235"
+    "sha256": "d8760f1d6b45d8de1ac13c2ca44c154cdd91658383d9b5ee62d06932ed8b679d"
    },
    "low": {
     "bytes": 828436,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_0.low.glb",
-    "sha256": "2769b16852827e610ec030105ec7ab932713cf815ee34ac663887617a304bfef"
+    "sha256": "f7823004793ba9b835ecb9acb6edf443ddb1e2225dbf9bf2edb07500a97f49df"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "0cf8ffdb9cd7d98e55bf54dc5c602638a7d450b4acfe1d422b0d57afefeac707",
+   "sha256": "367ae5bf5ebccaa34fe337ce16e7772f05a133d6531d753d5383a3fbac313ecb",
    "triangles": {
     "forest_hlod": 2518,
     "terrain_lod0": 135168,
@@ -1680,19 +1680,19 @@
    ],
    "id": "1_1",
    "instances": {
-    "count": 1159,
+    "count": 1071,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_1_1.json",
-    "sha256": "7635b156d341dbf72ca628884da1aa24e1888aa5005c9a8d6664e4eb28102557"
+    "sha256": "c33553168e639a51c04dce1ef1b039e0e518827a95e3c54fcdad887f11ae0b06"
    },
    "low": {
     "bytes": 777112,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_1.low.glb",
-    "sha256": "b8afd7264d8e81cb3882ba583b04639ab4350db4fa699d3055bafa81b769b282"
+    "sha256": "82236473ad9c4149989e43420b0cfd5a2e631cab22aa9c54abedb4eee4fde893"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "586d78aec419284f33272c8bbbacac62e4e021d1c61a101c0769f1181dae58f9",
+   "sha256": "2bbc55d8bb3d1d3bf73514878e26eea609ba4c3b56d21b979ae8c03b8cc79c69",
    "triangles": {
     "forest_hlod": 908,
     "terrain_lod0": 135168,
@@ -1710,32 +1710,32 @@
     "z_max_evrf2007": 119.45,
     "z_min_evrf2007": 104.24
    },
-   "bytes": 9935412,
+   "bytes": 10055172,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_2.glb",
    "forest_cells": [
     {
      "bbox_local_m": [
       -768.0,
       256.0,
-      -722.63,
+      -722.92,
       320.0
      ],
      "id": "4_11",
      "mix": "broadleaf",
-     "trees": 121,
-     "tris": 109
+     "trees": 120,
+     "tris": 111
     }
    ],
    "id": "1_2",
    "instances": {
-    "count": 635,
+    "count": 520,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_1_2.json",
-    "sha256": "f65859a16b4540a9e1e8b5a6bc5a746d37455d8fb27f723593a0e5d447589bcc"
+    "sha256": "4146b0f303a687fd160e5a4bd6fedaad5530aebdf2769f4b66eaf3d1eded124f"
    },
    "low": {
-    "bytes": 5708176,
+    "bytes": 5826056,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_2.low.glb",
-    "sha256": "776459d697a9a5e9d15c596a8068cbb61c8639f3a62cdbbc84ebea37364c0c33"
+    "sha256": "6ddf32223a6ae3e775f77d8742da64e33278d3317ac7af55100153a0ec390c13"
    },
    "materials": [
     "brick_red",
@@ -1777,21 +1777,21 @@
     "yard_concrete",
     "yard_paving"
    ],
-   "sha256": "176d20295f9a4cadb4c013f31033ef9a1720a2d2bf1e9edfb20e19793c6caeb2",
+   "sha256": "d4ff00c8b53acc620a46b781b0c18e933e69ab92f58ba17252eb2f39e8ae34d7",
    "triangles": {
     "buildings": 1277,
     "buildings_lod1": 194,
-    "forest_hlod": 109,
+    "forest_hlod": 111,
     "furniture": 3000,
-    "markings": 396,
+    "markings": 416,
     "paved": 334,
-    "plot_ground": 535,
-    "plots": 562,
-    "plots_low": 434,
-    "road": 3871,
-    "road_collision": 2081,
-    "terrain_lod0": 135373,
-    "terrain_lod1": 33997,
+    "plot_ground": 534,
+    "plots": 681,
+    "plots_low": 522,
+    "road": 3860,
+    "road_collision": 2083,
+    "terrain_lod0": 135360,
+    "terrain_lod1": 33984,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 193
@@ -1806,7 +1806,7 @@
     "z_max_evrf2007": 119.86,
     "z_min_evrf2007": 104.01
    },
-   "bytes": 4955424,
+   "bytes": 4960780,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_3.glb",
    "forest_cells": [
     {
@@ -1818,7 +1818,7 @@
      ],
      "id": "4_12",
      "mix": "broadleaf",
-     "trees": 129,
+     "trees": 127,
      "tris": 161
     },
     {
@@ -1830,7 +1830,7 @@
      ],
      "id": "4_13",
      "mix": "conifer",
-     "trees": 213,
+     "trees": 212,
      "tris": 146
     },
     {
@@ -1980,14 +1980,14 @@
    ],
    "id": "1_3",
    "instances": {
-    "count": 4093,
+    "count": 4069,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_1_3.json",
-    "sha256": "097d4c5660536adcc2b22496c90fa112e66c84b73f883d6e1c2b1e1e3bf7e1d8"
+    "sha256": "abc11863da46ef3dbfb7d1c9820a9061aa803022b34311d23566fdac27002294"
    },
    "low": {
-    "bytes": 903840,
+    "bytes": 908460,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_3.low.glb",
-    "sha256": "6731e7afc72a85c9235a94d11e5c8483b4cc06e730294be04e2ac104941521f8"
+    "sha256": "0671342897f4df44e920ff5db78eb5b64dc6287d83dfaac3a721f4a5ca2794fc"
    },
    "materials": [
     "collision_asphalt",
@@ -2000,14 +2000,14 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "a3b71c801c1cf9a5f49e757c69a18a29bef76d0be686b954b538b84dc403903b",
+   "sha256": "cfb55ce293ed92e0e0f95354c92e751e2d8bfb5a7b1837e0ed2d0d0a35ccfdc9",
    "triangles": {
     "forest_hlod": 2089,
-    "markings": 72,
-    "road": 1717,
-    "road_collision": 448,
-    "terrain_lod0": 135190,
-    "terrain_lod1": 33814,
+    "markings": 74,
+    "road": 1918,
+    "road_collision": 453,
+    "terrain_lod0": 135188,
+    "terrain_lod1": 33812,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 314
@@ -2196,19 +2196,19 @@
    ],
    "id": "1_4",
    "instances": {
-    "count": 2935,
+    "count": 2884,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_1_4.json",
-    "sha256": "e5c1d812f043466070eb1f4055bfde73d45eea8550033ebbffd4642868250716"
+    "sha256": "2da5e5111ce60e8cae881fd8229eb89cc0d8ccf1bbf666b4cdf5307b1b8f1e61"
    },
    "low": {
     "bytes": 810164,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_4.low.glb",
-    "sha256": "75255666e98e3200ae4f21cb420aa0837ab4f912aa9e3c7c0a5ff448a1a301fe"
+    "sha256": "920595e684f651abe5b9967ab05c433a2957efc2ea320c64983e28fb515c3dad"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "8d31637d2ae2072f21b5552cebbdc7aba31766971b2430146da04ca4729412dd",
+   "sha256": "f3ea2dcfc136a41c6a7e03003f5879f48ed6dcadf0337c4d59e701f2194daf09",
    "triangles": {
     "forest_hlod": 1907,
     "terrain_lod0": 135168,
@@ -2231,19 +2231,19 @@
    "forest_cells": [],
    "id": "1_5",
    "instances": {
-    "count": 147,
+    "count": 8,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_1_5.json",
-    "sha256": "8bfa8a7dd2ead8cf8bfcf8988cf21f3b50e476fa8bcb717a21a47cd34fbbfc8b"
+    "sha256": "49b325a386540fda37d0d07b725c102f1b30db6a590e72598d8a4caf6cd462fd"
    },
    "low": {
     "bytes": 729288,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_5.low.glb",
-    "sha256": "176d8dfe952177e8892f080e14b67e5c08361750c4995c6bf1ce344711cd0b76"
+    "sha256": "37cdbde2b2bd05560ccdbdb469c7ed1c90ab1ebcade91768e0a4efcd47ef801f"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "35f9011d2302b1bec460bc017099abccb0dd736e979b9a98d9a1dc228ce5eff4",
+   "sha256": "3a3c2354f459ee3eea041bb4269aa82eb0dee6fd0f33c334c4058f0deb0996c7",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -2265,19 +2265,19 @@
    "forest_cells": [],
    "id": "1_6",
    "instances": {
-    "count": 148,
+    "count": 16,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_1_6.json",
-    "sha256": "17a0279df98ceee6b881ddee92ec53a185f8bd1c287b4505a9890432daf55fb8"
+    "sha256": "6affaf75083f9302a3332e498e2fa38cf494614fd7fd5a63da9a166d712e59d7"
    },
    "low": {
     "bytes": 729300,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_6.low.glb",
-    "sha256": "bdc74d4c8699f488dbafdd8d339ade8be13e354fc47300ccefc0cec3f6539ea4"
+    "sha256": "6ae66cd9f258483ca378eb415bdb95974a66f6dd0f0b5f6bd070ad2771ba3ea6"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "1f54dc3f6e51a55f9a45cb607f1c3c11a8dfa4077b22de4b7e9c4097e537cc2a",
+   "sha256": "7fd73bbafdf389bdd207c4e4e99691ea26091aba3046e6aa0a1be5c252722af8",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -2299,19 +2299,19 @@
    "forest_cells": [],
    "id": "1_7",
    "instances": {
-    "count": 158,
+    "count": 18,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_1_7.json",
-    "sha256": "2a7eda1f2b45cf752b053f480ac8479f2e49cc38e15ac09f4e1dbb785c762ed9"
+    "sha256": "322d98f086d9b234875511faa18ffa1fec2ad486af722bbbd15eb9faeda745c8"
    },
    "low": {
     "bytes": 729304,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_7.low.glb",
-    "sha256": "19e076f8316500487f91d50662ba2deae468bb014076177f56532b90053396ad"
+    "sha256": "4ae447ef3ddafde88f51ee14676c919e7fdd628061b9b74fbdc40b52e01a73c3"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "b0f108c5c6f38c0f069ce25d457b84b25cb0957190917d36a3a77cb389871b92",
+   "sha256": "330415d05624d0e9098da6cf52fe061cbe0a7bb96cac74913f14c260c8bdf6a2",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -2514,19 +2514,19 @@
    ],
    "id": "2_0",
    "instances": {
-    "count": 3810,
+    "count": 3792,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_2_0.json",
-    "sha256": "cd86587327d27f056b4648cb46cb254b890608751b1798cdf306674761af37e7"
+    "sha256": "3df403e3904ae4a5c3af815b0d9ef987d8c48a27a56800c72e8c165e01c941de"
    },
    "low": {
     "bytes": 822372,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_2_0.low.glb",
-    "sha256": "7269e33e60077ecc8a8d35774eb106b652b80844868ad27276ee2f1724834609"
+    "sha256": "beb80f84d4caa3bbafa0cf88dd41e18638ac2968913a1bd2f5947fc85564bdb3"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "0439b1e8edc9c62ac218bd98532b7dd15ab01860fc85b7dea6537c9629352abb",
+   "sha256": "efd3c3b58cd970ba5f744c6702cd6d6417088c118b8df4f6d381718b26b6e950",
    "triangles": {
     "forest_hlod": 2339,
     "terrain_lod0": 135168,
@@ -2544,7 +2544,7 @@
     "z_max_evrf2007": 120.45,
     "z_min_evrf2007": 104.43
    },
-   "bytes": 4977872,
+   "bytes": 4978920,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_2_1.glb",
    "forest_cells": [
     {
@@ -2568,20 +2568,20 @@
      ],
      "id": "10_5",
      "mix": "broadleaf",
-     "trees": 228,
-     "tris": 152
+     "trees": 226,
+     "tris": 150
     },
     {
      "bbox_local_m": [
       -384.0,
-      611.79,
-      -357.99,
+      612.16,
+      -358.34,
       640.0
      ],
      "id": "10_6",
      "mix": "broadleaf",
      "trees": 26,
-     "tris": 48
+     "tris": 46
     },
     {
      "bbox_local_m": [
@@ -2658,43 +2658,44 @@
     {
      "bbox_local_m": [
       -444.11,
-      592.65,
+      592.9,
       -384.0,
       640.0
      ],
      "id": "9_6",
      "mix": "broadleaf",
-     "trees": 86,
+     "trees": 85,
      "tris": 105
     }
    ],
    "id": "2_1",
    "instances": {
-    "count": 2944,
+    "count": 2885,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_2_1.json",
-    "sha256": "69556c76ad1f779b5e41d40269349f2ced93f780af9291446a09987f4d292bb1"
+    "sha256": "3fdbb09940b8846ab3bed62b87b2c569ca49eae1b4ee97d5353ea95fff697fce"
    },
    "low": {
-    "bytes": 917672,
+    "bytes": 918808,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_2_1.low.glb",
-    "sha256": "4a8eb3753ef4c6356eaf004e5e6f96c62dec38edf82556536bc726fbf4f6be0b"
+    "sha256": "58a295f38ff2acf1ca48e18189e6bf5db4afa107cb942196a20ef94c82a2dbbd"
    },
    "materials": [
     "collision_asphalt",
     "collision_curb",
     "curb_concrete",
+    "decal_patch",
     "fab_drainage",
     "marking_white",
     "road_asphalt",
     "terrain_grass",
     "wire"
    ],
-   "sha256": "f12ca56f0f60a6e32d4062a9dd3e4d187effc7cb09b4060599274bea96c8f946",
+   "sha256": "19667da48a9da36b0b99cff9e262eef25b66034d0c1763209af62d4df3ae6dc7",
    "triangles": {
-    "forest_hlod": 1374,
-    "markings": 128,
-    "road": 2789,
-    "road_collision": 838,
+    "forest_hlod": 1370,
+    "markings": 136,
+    "road": 2787,
+    "road_collision": 836,
     "terrain_lod0": 135292,
     "terrain_lod1": 33916,
     "terrain_lod2": 8704,
@@ -2711,19 +2712,19 @@
     "z_max_evrf2007": 120.43,
     "z_min_evrf2007": 104.0
    },
-   "bytes": 4805820,
+   "bytes": 4805920,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_2_2.glb",
    "forest_cells": [],
    "id": "2_2",
    "instances": {
-    "count": 160,
+    "count": 26,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_2_2.json",
-    "sha256": "0289ec5c2b3a672064e889e6e59a168e0e9ab4f6b1a2c8b976d2d30878ba8cd5"
+    "sha256": "8e1ece09ff163758ab37832b29bec3551b66dcf833467c5db6ef4f786ccfc263"
    },
    "low": {
-    "bytes": 778228,
+    "bytes": 778320,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_2_2.low.glb",
-    "sha256": "589e19b4767b166eec1b609b1b1e68c2a30f37b6fecdf7fc87310e0c3ae6c286"
+    "sha256": "954a7ca4cc42af41c82ef07a248d749aad55ae643b9cfea66272f3f7705e43fc"
    },
    "materials": [
     "collision_asphalt",
@@ -2735,11 +2736,11 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "71f18ae3c3c7d666a703da83b8be8c8fc433f2eb9d182e2cc93ceafbfc87ea25",
+   "sha256": "83a6253bb53d1651f0f0282db632ad07ab3167616f96bf5921c87f856fb55128",
    "triangles": {
     "markings": 40,
-    "road": 849,
-    "road_collision": 256,
+    "road": 850,
+    "road_collision": 258,
     "terrain_lod0": 135190,
     "terrain_lod1": 33814,
     "terrain_lod2": 8704,
@@ -2846,19 +2847,19 @@
    ],
    "id": "2_3",
    "instances": {
-    "count": 1446,
+    "count": 1353,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_2_3.json",
-    "sha256": "ad8dca7d703934d96f81366fc2e6939ec05016c8b0f444e790da71b3f4083ee9"
+    "sha256": "42510fbc9a047f12464db8c95774a57221886100888bfc9f40273b6582cc4c75"
    },
    "low": {
     "bytes": 770172,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_2_3.low.glb",
-    "sha256": "abf52760e2c15f877fab1788ac86497e1f7802df3343cea46785b3fad59602a8"
+    "sha256": "a9b88c2a0555f13019ee6d1e5a46c488ec4a48d90914fcfba41c59856593e963"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "0c78ae7eb1b1ad08f0a7b9ad88ae6226f92da2c78147a7b38bb6525cacad438f",
+   "sha256": "88f28f2a221d78378d680a4f52aec5f556c28c7d49209adf419cefb47d1b84f6",
    "triangles": {
     "forest_hlod": 928,
     "terrain_lod0": 135168,
@@ -2942,19 +2943,19 @@
    ],
    "id": "2_4",
    "instances": {
-    "count": 898,
+    "count": 781,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_2_4.json",
-    "sha256": "088c5d78ed111f475ccf03f9d7ffa2c8f36ed0da98eec7f264ac1dff57ea600f"
+    "sha256": "b747751ef4b11e5316ecf3520a58734c1f87357a3db79a27c4c7685b6d22a895"
    },
    "low": {
     "bytes": 756408,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_2_4.low.glb",
-    "sha256": "e7ae0b4d932de318006013c7860ece2a77a787ec78f99b4d965ff9534fd96d03"
+    "sha256": "42dda6a735b8affe3bb95bb90d6d287247013eb653f01d25e1d049203c4b0213"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "e8abb12d346e038acb9ac853c9c77371bc58a9ae5bc176b2edd3ecc1e32de16c",
+   "sha256": "60d8ea7fd5b0196da9ce1e9f08006a68084565ca95e037e86e0a5ba527e44529",
    "triangles": {
     "forest_hlod": 571,
     "terrain_lod0": 135168,
@@ -2977,19 +2978,19 @@
    "forest_cells": [],
    "id": "2_5",
    "instances": {
-    "count": 150,
+    "count": 7,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_2_5.json",
-    "sha256": "bb93fd7f04964fb166b063751627405d032e0886efb115ba04dff2f6b6680795"
+    "sha256": "a8310328c2a4569c64494fa4dee99329673e80a47282b71c352ca8995ad54516"
    },
    "low": {
     "bytes": 729300,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_2_5.low.glb",
-    "sha256": "1418283cf3972175ea82e0b37b31e36f4a9a21ca3a88af790c2abae01b215e20"
+    "sha256": "a06b2426572ffb0834225e10175d72a9f5353e2331111d73bdcdbe9a39bb8de2"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "b22da1463044510a9cd267e74396a522fd169a9851bbe12132bb8bf76970febd",
+   "sha256": "febd4c6737af4aae890cefef412bfff3aaf82d05223df404c45de018db213432",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3011,19 +3012,19 @@
    "forest_cells": [],
    "id": "2_6",
    "instances": {
-    "count": 133,
+    "count": 18,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_2_6.json",
-    "sha256": "a25cc0c058aba1bca4f11400effa4f30ceaeb89995e0c1dfce1ad0aa2d7aa292"
+    "sha256": "6b395d245da488149746216a38cbdaabbbdd0daa1f6e17c02483ed1d089e70b4"
    },
    "low": {
     "bytes": 729300,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_2_6.low.glb",
-    "sha256": "b5ee688e45a810702079851bc1e341f6575e2d9a6724150b5baef86a760b4eea"
+    "sha256": "015fe42afae7ae605aaa778c7be90203ba258b290fe1e087e2a0258ddc90a301"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "35affdbaf77bbd2273ca110f12b68f5adcbbb9420e173a7b0e974459490a6e6d",
+   "sha256": "ee0114095b6c31a74024a1d39af8fae60623adaeb026533e8d74af1290444b22",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3045,19 +3046,19 @@
    "forest_cells": [],
    "id": "2_7",
    "instances": {
-    "count": 154,
+    "count": 21,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_2_7.json",
-    "sha256": "8db04e189759befca392dde94c157e0c2193d7791bb4663422f620a9baf99d70"
+    "sha256": "9cf7551458ef5f0e1dcc1fcc040b6dca81881ad2f0822ad5805e2abb44508465"
    },
    "low": {
     "bytes": 729304,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_2_7.low.glb",
-    "sha256": "ae08f9afe4bfb3a944f7fdf518bb23912a47a3aac16f2bebd879f80f89832930"
+    "sha256": "105f5193bcf9bb3e4b1a27ea334527689f5f7fa043f08b3a8f6ae197efa6da7b"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "5933bfb980c289d0c0f19402c8de63234ce87ae58b1c9f0ef4112255aaf2e4ed",
+   "sha256": "33428c058ffcc9baa92e56a715748bc1fb6b1aa941f29309cdfe1aaa19ffa50d",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3074,7 +3075,7 @@
     "z_max_evrf2007": 120.09,
     "z_min_evrf2007": 107.44
    },
-   "bytes": 4965128,
+   "bytes": 4977148,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_3_0.glb",
    "forest_cells": [
     {
@@ -3123,7 +3124,7 @@
      "id": "12_3",
      "mix": "broadleaf",
      "trees": 260,
-     "tris": 169
+     "tris": 167
     },
     {
      "bbox_local_m": [
@@ -3170,8 +3171,8 @@
      ],
      "id": "13_3",
      "mix": "broadleaf",
-     "trees": 164,
-     "tris": 163
+     "trees": 163,
+     "tris": 167
     },
     {
      "bbox_local_m": [
@@ -3206,8 +3207,8 @@
      ],
      "id": "14_2",
      "mix": "broadleaf",
-     "trees": 223,
-     "tris": 163
+     "trees": 221,
+     "tris": 173
     },
     {
      "bbox_local_m": [
@@ -3218,8 +3219,8 @@
      ],
      "id": "14_3",
      "mix": "conifer",
-     "trees": 80,
-     "tris": 155
+     "trees": 79,
+     "tris": 151
     },
     {
      "bbox_local_m": [
@@ -3242,8 +3243,8 @@
      ],
      "id": "15_1",
      "mix": "broadleaf",
-     "trees": 270,
-     "tris": 161
+     "trees": 269,
+     "tris": 167
     },
     {
      "bbox_local_m": [
@@ -3254,8 +3255,8 @@
      ],
      "id": "15_2",
      "mix": "broadleaf",
-     "trees": 99,
-     "tris": 169
+     "trees": 95,
+     "tris": 167
     },
     {
      "bbox_local_m": [
@@ -3267,19 +3268,19 @@
      "id": "15_3",
      "mix": "conifer",
      "trees": 282,
-     "tris": 162
+     "tris": 160
     }
    ],
    "id": "3_0",
    "instances": {
-    "count": 5336,
+    "count": 5337,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_3_0.json",
-    "sha256": "ec269b721a9c7c2e2275dfb55972ff403e45bd3555073ec5b5b3f31584763b2d"
+    "sha256": "5c2bb7565667452ea9bc4da91ce3bd063d2a73670e16e1d9472d107d60a09410"
    },
    "low": {
-    "bytes": 913312,
+    "bytes": 923376,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_3_0.low.glb",
-    "sha256": "3b75bd9288f75654bc7d6f0ff10ee76302e332846fc3989866a1522532b3798e"
+    "sha256": "69178ad03c80c7c6673f0157566b78070fc6586631bbfc84ed292fbc67dabe47"
    },
    "materials": [
     "collision_asphalt",
@@ -3290,11 +3291,11 @@
     "road_asphalt_new",
     "terrain_grass"
    ],
-   "sha256": "9fda06c61d938c512d8b414da0532d31e05136ea978882e1571a9c823111a9ad",
+   "sha256": "d53213ac8473d22dece5e3644ef3990d791895ed1a24e9ad4a3ac7538c85a841",
    "triangles": {
-    "forest_hlod": 2608,
+    "forest_hlod": 2618,
     "markings": 96,
-    "road": 1645,
+    "road": 2056,
     "road_collision": 617,
     "terrain_lod0": 135186,
     "terrain_lod1": 33810,
@@ -3311,20 +3312,20 @@
     "z_max_evrf2007": 120.72,
     "z_min_evrf2007": 104.29
    },
-   "bytes": 5062684,
+   "bytes": 5067948,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_3_1.glb",
    "forest_cells": [
     {
      "bbox_local_m": [
       -256.0,
       704.0,
-      -195.64,
+      -196.08,
       768.0
      ],
      "id": "12_4",
      "mix": "broadleaf",
-     "trees": 108,
-     "tris": 152
+     "trees": 106,
+     "tris": 146
     },
     {
      "bbox_local_m": [
@@ -3340,14 +3341,14 @@
     },
     {
      "bbox_local_m": [
-      -182.07,
-      704.34,
+      -181.65,
+      704.64,
       -128.0,
       768.0
      ],
      "id": "13_4",
      "mix": "conifer",
-     "trees": 131,
+     "trees": 128,
      "tris": 130
     },
     {
@@ -3360,19 +3361,19 @@
      "id": "14_4",
      "mix": "conifer",
      "trees": 219,
-     "tris": 189
+     "tris": 180
     },
     {
      "bbox_local_m": [
-      -127.47,
-      665.63,
+      -127.01,
+      665.9,
       -64.0,
       704.0
      ],
      "id": "14_5",
      "mix": "conifer",
-     "trees": 84,
-     "tris": 102
+     "trees": 83,
+     "tris": 100
     },
     {
      "bbox_local_m": [
@@ -3389,26 +3390,26 @@
     {
      "bbox_local_m": [
       -64.0,
-      653.81,
-      -24.93,
+      654.07,
+      -24.96,
       704.0
      ],
      "id": "15_5",
      "mix": "conifer",
-     "trees": 105,
+     "trees": 104,
      "tris": 98
     }
    ],
    "id": "3_1",
    "instances": {
-    "count": 2234,
+    "count": 2122,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_3_1.json",
-    "sha256": "aaf22c65c9422caf8b2a79fa579a8cda745f948db686735dee926bbeca147ebd"
+    "sha256": "c83cdba881f0bf41f74ed17e08fd6c48f4383a30cfa4dd65901feb659b09e82b"
    },
    "low": {
-    "bytes": 970624,
+    "bytes": 972708,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_3_1.low.glb",
-    "sha256": "d2b951700e3b182c8304615bf63a332f2bc4e0f4c90047190c70b52f1ac2739c"
+    "sha256": "19c35bc33df7c087db37fd19680c8624b9b79f06b25bda89fe1040f8707cdc0a"
    },
    "materials": [
     "collision_asphalt",
@@ -3424,14 +3425,14 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "e91189eb66ae0295431aaf26879922f5758fb7f90382da880874b06274bd7871",
+   "sha256": "d9a1fa9a722722d6c35286ecc5a0be2bcd623b118b741479dfaa7383ec0070e0",
    "triangles": {
-    "forest_hlod": 853,
+    "forest_hlod": 836,
     "markings": 120,
-    "road": 3982,
-    "road_collision": 1682,
-    "terrain_lod0": 135660,
-    "terrain_lod1": 34284,
+    "road": 4233,
+    "road_collision": 1366,
+    "terrain_lod0": 135696,
+    "terrain_lod1": 34320,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 326
@@ -3451,19 +3452,19 @@
    "forest_cells": [],
    "id": "3_2",
    "instances": {
-    "count": 155,
+    "count": 7,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_3_2.json",
-    "sha256": "258cef123250065636be38564e9f2a21ded754c69e3ef01ef02cc419b8dc399a"
+    "sha256": "ce4154a16f526c0447efe787a41506b3e7aa8b79b48680aee886fdf05d26a97a"
    },
    "low": {
     "bytes": 729292,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_3_2.low.glb",
-    "sha256": "24cccd4d6825cc82ce01bb3d4c6997d56f79c7dbb5fc1f2b50e580a84b26ca1b"
+    "sha256": "809062a827aa032bf0b36b8f01a3622b9360a882b2e3ab9ced16dbbf0733c73a"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "9a9952c480562b14fab9938632c628708a5b310dd96249373211bd1d627ec43e",
+   "sha256": "1d7f0398ef5cba77c4e52d2f5afda501b4d40e4368e9bd54c4148e8902fc2ea7",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3485,19 +3486,19 @@
    "forest_cells": [],
    "id": "3_3",
    "instances": {
-    "count": 160,
+    "count": 5,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_3_3.json",
-    "sha256": "e7c55e7a6eb7622b4a909dc2477cdfc603c1eb3d138cad921c99842e1389b063"
+    "sha256": "f8f78a946468c5a7829fba2ff92738980b0ae949b6be5e98e2949b7642969027"
    },
    "low": {
     "bytes": 729284,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_3_3.low.glb",
-    "sha256": "e09adb61a5bd6fafece4b4abd4d00c44bfd813cf793912675645b567451f755f"
+    "sha256": "9669181b39819a361d7002e7ed1a296e8312811cdea29ce08303cffb9f8c5759"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "4895859e7ae22546c019ca86f334c168b16f93578eee26ed08ee601999d5a19a",
+   "sha256": "b81928301b31e93180b4fe64e86cad761214af60220f25cacf7acd1766910aa8",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3519,19 +3520,19 @@
    "forest_cells": [],
    "id": "3_4",
    "instances": {
-    "count": 160,
+    "count": 13,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_3_4.json",
-    "sha256": "4a44442b194c07160672381b4e4f2be33da1caae4e44506a46f16ba05b28435c"
+    "sha256": "9fe4aed2568bc78c33a3e5dcd31ffe9fc7127f741a311d7fef8a0b460399ecd8"
    },
    "low": {
     "bytes": 729288,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_3_4.low.glb",
-    "sha256": "09dddfec949fb96040192bbbe61243aa4df865e0dbc8542e1befcbd306a1baab"
+    "sha256": "fb678d8aa729930a1e2871249917852424ffe2b854701f1be6f2519cd70ff0ba"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "396991923e57703b0cdaef16d1cba3e61d9085e7db2d231c0bd3bdd33f0e57cd",
+   "sha256": "ef53e940ab337fc13121d67e9ebca4658d0f721cd6d89403d6f6db8dbc6cc014",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3553,19 +3554,19 @@
    "forest_cells": [],
    "id": "3_5",
    "instances": {
-    "count": 153,
+    "count": 18,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_3_5.json",
-    "sha256": "1cf0945308242f7ab7177f6a192468be97e4b98894cedf0eeb83b2eca8a22630"
+    "sha256": "464856b68724a1a2c89a087ae8ff71bbedea1df925095032ffb6cf29baeea253"
    },
    "low": {
     "bytes": 729296,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_3_5.low.glb",
-    "sha256": "158c24583e7180103640a36f086846ced5f999c8decf8aec37d4a93f69310e3a"
+    "sha256": "95f81e5273d8bc6418589a1f97ee86b52cc914f0e7b53c954522ed2e1ae96621"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "e8c9501aa7d93515eac032291172b9813dcef86753216d5bafa31de871888309",
+   "sha256": "00e47425c2940ae85e6750b75e0d0a15a964deadb16f7880780bb919d5c77e16",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3587,19 +3588,19 @@
    "forest_cells": [],
    "id": "3_6",
    "instances": {
-    "count": 135,
+    "count": 15,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_3_6.json",
-    "sha256": "ae8510dd62a69b2fa620430baf48c50a758e1a7c3f5ed30ee3ba845f11f1bdd8"
+    "sha256": "30f301a4363ea7756df5d05aaabd002cbc9e1cb3247fb2f93d9e4db4896e55a7"
    },
    "low": {
     "bytes": 729296,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_3_6.low.glb",
-    "sha256": "c3de5aadb293363f66270659d8a67df8e6da1c4c8497a74af4a7a5d1b44fd4e6"
+    "sha256": "ae2faabbfc59cd8677cd2db59a34acc65a31cb1a23b20984f307fceef02cd9a4"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "15344ba9c6bc1034877205f4f97c8bf97a3407af1ac9e75c5507087d996df926",
+   "sha256": "7b42e38f83df20af7db3fdb83a128a16df3a20963f5079515e8067fa0872c1b6",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3621,19 +3622,19 @@
    "forest_cells": [],
    "id": "3_7",
    "instances": {
-    "count": 147,
+    "count": 28,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_3_7.json",
-    "sha256": "d0002e3800ca8dd2a575b4ec64f7ebb15a7e6da700b540c7dd369835e4cc0afd"
+    "sha256": "0632e0cffb91e4381036f84f4e5e23b218b67d7ff6945feeee99444ce3492973"
    },
    "low": {
     "bytes": 729296,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_3_7.low.glb",
-    "sha256": "09fe3669d50af68d0696c3cfdb2b92996468a84f034316fa08a4b73d5217baba"
+    "sha256": "f1c7308e05116f84226f5f7f0d194075d1c6c6aa42db6986aac93c396d7c82bf"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "e0be7b1e9e5cebe9e834e0742fefa6b8f5c9d41259e0edccc53ee09c6a083938",
+   "sha256": "194472af0a4a56b4965ac6e5cc5759c6a90e32df757fdbd81f2f71244507a42c",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3650,7 +3651,7 @@
     "z_max_evrf2007": 121.77,
     "z_min_evrf2007": 106.17
    },
-   "bytes": 4943280,
+   "bytes": 4956204,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_4_0.glb",
    "forest_cells": [
     {
@@ -3668,13 +3669,13 @@
     {
      "bbox_local_m": [
       0.0,
-      904.21,
+      904.51,
       64.0,
       960.0
      ],
      "id": "16_1",
      "mix": "broadleaf",
-     "trees": 142,
+     "trees": 139,
      "tris": 117
     },
     {
@@ -3716,8 +3717,8 @@
     {
      "bbox_local_m": [
       128.0,
-      993.33,
-      172.05,
+      993.63,
+      171.61,
       1024.0
      ],
      "id": "18_0",
@@ -3728,14 +3729,14 @@
    ],
    "id": "4_0",
    "instances": {
-    "count": 1918,
+    "count": 1821,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_4_0.json",
-    "sha256": "c881f73a059a6f2979ccd089d0f3364ae281de2af2dbe3d54e4d89f1a9f19675"
+    "sha256": "93a3b90a83bb5468488e3c5dc6fe85adaa6868b918693d49ab73a42705aa6d2e"
    },
    "low": {
-    "bytes": 892140,
+    "bytes": 903012,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_4_0.low.glb",
-    "sha256": "098f175894e43fad38e3031c8e8c14aef194014cf69996365f7f11c2e16eb68c"
+    "sha256": "ab40677632f4b045cecbd4a3e6f4fc72494cbeaa81aa958d619ce327a9ef03a4"
    },
    "materials": [
     "collision_asphalt",
@@ -3748,14 +3749,14 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "c6fd9ca29a8d3daba2be5846a8a7743eb2513a56223a5cb833e001cd5890c6da",
+   "sha256": "5fbf157c8e0b857eaa3cca5d0ebda70368c9569be0a54f18a85850840ec453b6",
    "triangles": {
     "forest_hlod": 682,
     "markings": 124,
-    "road": 2577,
-    "road_collision": 968,
-    "terrain_lod0": 135224,
-    "terrain_lod1": 33848,
+    "road": 3063,
+    "road_collision": 966,
+    "terrain_lod0": 135225,
+    "terrain_lod1": 33849,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 208
@@ -3770,7 +3771,7 @@
     "z_max_evrf2007": 121.62,
     "z_min_evrf2007": 104.01
    },
-   "bytes": 4869204,
+   "bytes": 4869048,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_4_1.glb",
    "forest_cells": [
     {
@@ -3800,14 +3801,14 @@
    ],
    "id": "4_1",
    "instances": {
-    "count": 426,
+    "count": 291,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_4_1.json",
-    "sha256": "50c077268ea3c68a42c25321caaeda2515dcb821a37135534c09df7dd050203c"
+    "sha256": "863d865d0859013a9988016fb17292dd172dd825782740bd3a57fc46b81edd91"
    },
    "low": {
-    "bytes": 827568,
+    "bytes": 827484,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_4_1.low.glb",
-    "sha256": "126d5e881e725834c4c0282444f3639a72c94bf4eeae562aebe148c16415c44f"
+    "sha256": "0c304b6b921a6d76134fe430f0decb70f4ce7868d8551ff8fc2fa9652668311f"
    },
    "materials": [
     "collision_asphalt",
@@ -3819,14 +3820,14 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "ad26736c984a672be1c57d8e2c117d6312443c740c10e7e9b3dcfc8b05e485ee",
+   "sha256": "cbc0372273facc7380eeb7bec51058ee8811e98930abed087298504ddca4bad3",
    "triangles": {
     "forest_hlod": 199,
     "markings": 28,
-    "road": 1771,
+    "road": 1770,
     "road_collision": 663,
-    "terrain_lod0": 135277,
-    "terrain_lod1": 33901,
+    "terrain_lod0": 135276,
+    "terrain_lod1": 33900,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 171
@@ -3871,19 +3872,19 @@
    ],
    "id": "4_2",
    "instances": {
-    "count": 347,
+    "count": 221,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_4_2.json",
-    "sha256": "b65bcdc96c2bfa0ec504a588fd81e2cdd7a557140fb090873e0a0f8ced69e2a7"
+    "sha256": "485ef136c9f6b49c6338b47306820c9edaac59099c0d9c433cdff8b4401904e0"
    },
    "low": {
     "bytes": 740472,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_4_2.low.glb",
-    "sha256": "f493e31a3274c943d07eb2ae2de432defeca3144f7469fce5702c6aaa2d73cc8"
+    "sha256": "28cb3b86e28e6d5288b23905010e9c553f73be359d5b4bab594d310c9d6f580e"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "11f7e9fb11bae34f8b3174a04768f00315f73ff89fda5c27d42eee230120eb74",
+   "sha256": "06894742b091d10538e7d0201afad26ef0ffdb379ceefe8d14edb20b0995f20f",
    "triangles": {
     "forest_hlod": 190,
     "terrain_lod0": 135168,
@@ -3906,19 +3907,19 @@
    "forest_cells": [],
    "id": "4_3",
    "instances": {
-    "count": 154,
+    "count": 5,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_4_3.json",
-    "sha256": "d40ab9501771def0bdd76856b8ca1d006625a59f93733d2c7791e5005f2b1494"
+    "sha256": "590259c3a28dc0a2ed96b5dd6d33c11443d13357466d5439b23650fcc222f05c"
    },
    "low": {
     "bytes": 729276,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_4_3.low.glb",
-    "sha256": "476df040876fc7d3e75e6f3fc2bde558b92d0b3b95da6f1e569fd8510c7b7942"
+    "sha256": "6d96be91b2c315121de754afc18be880e026c7d4f6c48f8ae817565ef51d708c"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "bef31c2969470e86640baa8bfcdff2ea35d100d63efa7bf27513736f3fb38458",
+   "sha256": "6a287c1af64153e19fd434383b6fecd806f8c32f82d7f37032c9f6f9e571efbb",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3940,19 +3941,19 @@
    "forest_cells": [],
    "id": "4_4",
    "instances": {
-    "count": 177,
+    "count": 26,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_4_4.json",
-    "sha256": "253e816db02f33300a2ca0a8a35ab336c7f96736b795a9c2ed6385a2c31a2c8d"
+    "sha256": "f83dd8b19904479a24a1b05cadcc1424da44b0605d30dad55d910a832ade7687"
    },
    "low": {
     "bytes": 729288,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_4_4.low.glb",
-    "sha256": "1e33ac20b909b31d9841be0f474e2069ba88aacd0dbc13544b4ca5ba4c70d5bd"
+    "sha256": "386ad2c53a02cb4c8dd644993ecd34dc8b9105ed96bc106ff200ae1a1f2f6191"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "97d49b98a5b7178a71efe1676b7cde98230ef6b9ba32e425447f5095719ab2af",
+   "sha256": "bcca847a941452d81bbdbb073fd39ac48530d087f444ce68a1485f3d043708ae",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3974,19 +3975,19 @@
    "forest_cells": [],
    "id": "4_5",
    "instances": {
-    "count": 158,
+    "count": 17,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_4_5.json",
-    "sha256": "da3209e57d292823975c32190abbd8971cbf17ded81f840328d40d746750075c"
+    "sha256": "da9bfc80a9bc943f6d047e71e4b977f41fcb51b088b8d6c96cc03168922a0b6f"
    },
    "low": {
     "bytes": 729300,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_4_5.low.glb",
-    "sha256": "08e3b9eff40b23ce76c26597fdcbcd3472c1d6afe7064df08e1023f248ef72f8"
+    "sha256": "72b126764b3ef01e298c8350f7533e819cbf82972b3c15b3d92eb4e74d29ddbf"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "b9134c40d23d9ad224a9416517ef6ad884e46b63c1cacffb7c90fc4a8df07000",
+   "sha256": "26764e9bd3453e26d84d9c5beee5a1f71c07c0ad01bd3704df557d7b6e55c26c",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4008,19 +4009,19 @@
    "forest_cells": [],
    "id": "4_6",
    "instances": {
-    "count": 144,
+    "count": 15,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_4_6.json",
-    "sha256": "60d895162a2db88d8fe3d1018a406824808b9ba23ef3f4eede1f4314bce33e82"
+    "sha256": "49fcfbb562d659f78f3025110337295f28bc3661269ad77a732409ee19274f0b"
    },
    "low": {
     "bytes": 729300,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_4_6.low.glb",
-    "sha256": "085fb623325f89c2476b7fb57a1cbb9b96a0c3a89d3884c851f590e8ac738d08"
+    "sha256": "0f31e15660206145c78103749d3c03d918312b31ca4dbee61db7ca1bd85945c1"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "5c341058d6e07a5f842b9b1e973ec9485f0128f4c276fe71c2f745e49758050c",
+   "sha256": "3495fd3bcc25a16fab8353b669127b44f7c143ff4e06057915b71610cb7eb12f",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4042,19 +4043,19 @@
    "forest_cells": [],
    "id": "4_7",
    "instances": {
-    "count": 144,
+    "count": 36,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_4_7.json",
-    "sha256": "bb5ce3abc19b48e3b662a7315aa0a78e866da3b8bb7fa02e50ac6eb3bccb7cd8"
+    "sha256": "8226fe4f35b22b226a64a2094ed26f92269db81a8d8b9f55ef6597651c0c5a79"
    },
    "low": {
     "bytes": 729304,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_4_7.low.glb",
-    "sha256": "8698991e0a3766cee47c5c2fe00972e85af90e25644a0960708bbcc96f186b7a"
+    "sha256": "1a48a35eae48c846d782760d67d2f47e34588e309c5c1efae80f63815c7bf5a8"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "c3df130830127be13f94897b28aa4b24490ba38ffd11a56a66ed02e098b71e31",
+   "sha256": "e0110e70e43dc9d7bd80cb64ac50d1de7ad8839edd43f35dc56f3269cf4531f4",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4071,7 +4072,7 @@
     "z_max_evrf2007": 121.99,
     "z_min_evrf2007": 104.02
    },
-   "bytes": 5024112,
+   "bytes": 5021880,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_5_0.glb",
    "forest_cells": [
     {
@@ -4100,7 +4101,7 @@
     },
     {
      "bbox_local_m": [
-      300.97,
+      301.07,
       794.45,
       320.0,
       832.0
@@ -4108,7 +4109,7 @@
      "id": "20_3",
      "mix": "conifer",
      "trees": 34,
-     "tris": 68
+     "tris": 66
     },
     {
      "bbox_local_m": [
@@ -4131,8 +4132,8 @@
      ],
      "id": "21_1",
      "mix": "conifer",
-     "trees": 183,
-     "tris": 167
+     "trees": 182,
+     "tris": 169
     },
     {
      "bbox_local_m": [
@@ -4143,8 +4144,8 @@
      ],
      "id": "21_2",
      "mix": "conifer",
-     "trees": 149,
-     "tris": 151
+     "trees": 146,
+     "tris": 154
     },
     {
      "bbox_local_m": [
@@ -4167,7 +4168,7 @@
      ],
      "id": "22_0",
      "mix": "conifer",
-     "trees": 197,
+     "trees": 194,
      "tris": 174
     },
     {
@@ -4179,8 +4180,8 @@
      ],
      "id": "22_1",
      "mix": "conifer",
-     "trees": 152,
-     "tris": 161
+     "trees": 151,
+     "tris": 165
     },
     {
      "bbox_local_m": [
@@ -4203,8 +4204,8 @@
      ],
      "id": "23_0",
      "mix": "conifer",
-     "trees": 124,
-     "tris": 155
+     "trees": 123,
+     "tris": 153
     },
     {
      "bbox_local_m": [
@@ -4233,14 +4234,14 @@
    ],
    "id": "5_0",
    "instances": {
-    "count": 3639,
+    "count": 3542,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_5_0.json",
-    "sha256": "f7b9978ed6606eea99e032e3cc03172a5ef84541fe6e3050343e3ea943fe0e3d"
+    "sha256": "b65eb881544e3dbe2bd5a5ed5e96bdd27aacb66e0fd6e64717b73556b373f51e"
    },
    "low": {
-    "bytes": 948184,
+    "bytes": 947556,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_5_0.low.glb",
-    "sha256": "ff60d12b3deddb3ec8540b8e2b523be8267e8fca2f53697badcb281c34c42bf5"
+    "sha256": "a3193bdedbcc990ecc9dd966b4705f11d7ee608ff1495fc19e2f87824b43b08d"
    },
    "materials": [
     "collision_asphalt",
@@ -4251,14 +4252,14 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "c4b59204eefa19349d1c7765263745e84f65cf71deebea85721854cf673fb136",
+   "sha256": "1302237ab4a0ed4ac870675c3401f18026635b6bee184475986998d0eb338a9e",
    "triangles": {
-    "forest_hlod": 1561,
+    "forest_hlod": 1566,
     "markings": 36,
     "road": 2860,
-    "road_collision": 1047,
-    "terrain_lod0": 135445,
-    "terrain_lod1": 34069,
+    "road_collision": 1049,
+    "terrain_lod0": 135421,
+    "terrain_lod1": 34045,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 297
@@ -4303,19 +4304,19 @@
    ],
    "id": "5_1",
    "instances": {
-    "count": 340,
+    "count": 198,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_5_1.json",
-    "sha256": "5cf4d82d2fc5a01303ce058b4ea75b4a83d7ae70c066347eef44e65a0250f1de"
+    "sha256": "1def4994354fb413821528db9cc4c0c91b30a8ab7ef5cf0d3bfba4fa59a69024"
    },
    "low": {
     "bytes": 739040,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_5_1.low.glb",
-    "sha256": "afbf187b172e96415e7f6c1508c241dee41bab1b2f292913cdae3f33423edb2d"
+    "sha256": "08739ac75c4c2edf8acd8cdb117b3d6a1805e300211d0e44717bafa216c756b1"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "bd020832203c5f7205235fa73dd3a3a27b1f7ae1a8169bc1b243eac526c2180e",
+   "sha256": "dca6792fa18951f8c7de8a2602e5b32d144fc1f313ae1574ebf33dd7d249f2dd",
    "triangles": {
     "forest_hlod": 169,
     "terrain_lod0": 135168,
@@ -4363,19 +4364,19 @@
    ],
    "id": "5_2",
    "instances": {
-    "count": 508,
+    "count": 363,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_5_2.json",
-    "sha256": "9b0049175bf69c69977278d876516b6ef9d9f125c7fa1e4208a598f52b56fadb"
+    "sha256": "59a72949717367485a2891cbfef1c31cb3cbf002170db2b4ad53558453865f2b"
    },
    "low": {
     "bytes": 743512,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_5_2.low.glb",
-    "sha256": "6604b8a1fc7987c99131f1e046496fcf00e8ab5cf22066dd90914b30098dc819"
+    "sha256": "258f6ae575f2d0f1de296d3f1a210b83927fe7d70c3b2a4b9f2cb781d29a45a1"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "f8a71069f2813b1feac646aa88be41d6ae546ff9190e9c10708f180f46a32bb6",
+   "sha256": "72cbe837249fb7c7cbd6fa3de25ba7c5d803e48ae833c4f59a55864cfca6e067",
    "triangles": {
     "forest_hlod": 297,
     "terrain_lod0": 135168,
@@ -4398,19 +4399,19 @@
    "forest_cells": [],
    "id": "5_3",
    "instances": {
-    "count": 163,
+    "count": 10,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_5_3.json",
-    "sha256": "c434373a79727a5fc615fc211b3c99a34c06167f7945ff2a2bc634ba2170b06d"
+    "sha256": "5187bfa4603c8e8d8cf9d74e54250a8a22fc6e11e4b75f4c7a18c3c17061ef63"
    },
    "low": {
     "bytes": 729292,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_5_3.low.glb",
-    "sha256": "0a919d5d7de57c42c31ffd5df1620ec072b8aeaf1fa20abeaa0757946b202ad2"
+    "sha256": "b13b1d8c5b8588da7e4baf79302d1b31c3a9221d4689a7e934ea01a63fd3e254"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "24787075a9e0b3a4ad47f5ee618c934022bf83c0a88b4eaf1dc7e90e4cba4727",
+   "sha256": "1da07a9a45b2201a13f65b1ce251141a5a21dbef092b8ee62431dab405fef552",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4432,19 +4433,19 @@
    "forest_cells": [],
    "id": "5_4",
    "instances": {
-    "count": 140,
+    "count": 5,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_5_4.json",
-    "sha256": "7cb3417e6c00ba39b56554b66e93f8cf840238c1abcaabe10673cdcac2c77561"
+    "sha256": "c385c9ca1ddb08878237b9610ce47cc92da8059f440965903d5f0457e99c6d5c"
    },
    "low": {
     "bytes": 729296,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_5_4.low.glb",
-    "sha256": "2d007a14adaf44def7f9a92513799f1d54f99a0e22ff3832daff7dbfcfb6220c"
+    "sha256": "1141b9b34e835c15aa7ccc29f4dea0c471c8a59ef6bf5c3b387ab80ce521a48d"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "4a7923bc59985c51e72a9cd9cf72c346ffa01e3310783185131e848575eaf718",
+   "sha256": "e64a8969e55a6b56029f0f9f311d469afbad40d9815a382959012e22f5ea75fb",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4466,19 +4467,19 @@
    "forest_cells": [],
    "id": "5_5",
    "instances": {
-    "count": 148,
+    "count": 10,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_5_5.json",
-    "sha256": "f33faf247b8daa9590bc7e59aec794d6d4932b6b6cfd2c42acb31bd77b74768e"
+    "sha256": "6a9bd6b70bedbf1eadf862db5bd860615659e596ddc25b00f8282ce460dbbd3c"
    },
    "low": {
     "bytes": 729304,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_5_5.low.glb",
-    "sha256": "7f388b3955c3b503efb5fe7c9ea1944ca638523f3b222ac2c441f82e604161fc"
+    "sha256": "c67f143f1e7a1de7a185d8979b2911f8ec2a263be39ce5d6d82bea6554e005f2"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "c60a8dfeaf9160623bf7b073026ba4d6a4ded0be46afb9299ef574dd50ea35b2",
+   "sha256": "a20d659d37045957c9f9ce5300fe646152fa2d647d5b8d67a65a47df6acbb728",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4500,19 +4501,19 @@
    "forest_cells": [],
    "id": "5_6",
    "instances": {
-    "count": 174,
+    "count": 31,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_5_6.json",
-    "sha256": "9ac50ae097f26f8aee52b4cfa1e072e46efecce56bb758ccdcc0a89ba1de68d2"
+    "sha256": "e774e85482c91ac8cf15ca9304577c80573cb9c9da6c401896f781b78ba9ea25"
    },
    "low": {
     "bytes": 729304,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_5_6.low.glb",
-    "sha256": "463a0f961846bbb4b04b728442dc94e58e12708984642b257108b89bbd9973db"
+    "sha256": "839bbe1a756ff29ebed888e36e63d42f67507e6a6d6d1395fe91ef77c5f2f838"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "5966f75c4539223f6b18e1c476ef4fe020befa2ba6740ef6e7c2ec6e53b925bd",
+   "sha256": "d7b003d308d609fc5230d811ba653805561aaf957b3fefa2e1cfe6901b9b0eb7",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4534,19 +4535,19 @@
    "forest_cells": [],
    "id": "5_7",
    "instances": {
-    "count": 159,
+    "count": 35,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_5_7.json",
-    "sha256": "1aa9facd80d2ca4d3e22e7872f61e9b4ca90616e7af6160ef36d1a5a88eba663"
+    "sha256": "098f3096657a36ae84b85cc04ca0566ac4a40006dd2c5a1a0332102a69c98457"
    },
    "low": {
     "bytes": 729284,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_5_7.low.glb",
-    "sha256": "e75970040efbc67f5bb31d37c2337071ed28db82d438208a030474f29a76513e"
+    "sha256": "3f1ed6d9b34364662f0d8140be491ea112de5183b14106ad60d444853308c0b3"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "a903df6423743947633bf50e7e39bd29ff49e4d6534d7a9526601129b756d72b",
+   "sha256": "4802d1b38f2067c287a2c9bc056a725ee546c8f91c53321c1c0f493e9e7bec01",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4563,7 +4564,7 @@
     "z_max_evrf2007": 116.72,
     "z_min_evrf2007": 104.09
    },
-   "bytes": 4798116,
+   "bytes": 4797404,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_6_0.glb",
    "forest_cells": [
     {
@@ -4605,14 +4606,14 @@
    ],
    "id": "6_0",
    "instances": {
-    "count": 615,
+    "count": 484,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_6_0.json",
-    "sha256": "5d5c6b764767d18dbd2a066d644db20e8229262743e0ae2b4f580612ddb274ce"
+    "sha256": "f668ab4d73e3c38719ee147f1375d51f5e593ceaf20bf12e40591fc375ab97cf"
    },
    "low": {
-    "bytes": 772136,
+    "bytes": 771848,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_6_0.low.glb",
-    "sha256": "e1644082eb931e3221d233ec4115ac7d2c9320eff14f8af5d82aeb065300be6f"
+    "sha256": "a1e45ee5f548523c85952d109a6a413302998e329b16da96bf845eb41f9e9b96"
    },
    "materials": [
     "collision_asphalt",
@@ -4623,14 +4624,14 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "83bc639c0453c0ced6ad3b8ada365ea64c6dfaed58220d2a5966c493f9003351",
+   "sha256": "9abc9db8df1fb301c62b72f28e22db277fcc4c1b3fb709fec86ab05785b6ea8a",
    "triangles": {
     "forest_hlod": 357,
     "markings": 6,
-    "road": 403,
+    "road": 400,
     "road_collision": 156,
-    "terrain_lod0": 135196,
-    "terrain_lod1": 33820,
+    "terrain_lod0": 135190,
+    "terrain_lod1": 33814,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 9
@@ -4650,19 +4651,19 @@
    "forest_cells": [],
    "id": "6_1",
    "instances": {
-    "count": 145,
+    "count": 13,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_6_1.json",
-    "sha256": "3dd99d9a43b15875437cf9cc4c682b6f4f2c39480c0c50930743f8b1b9f7f5f0"
+    "sha256": "893c045a2baf9af09ce0bda6bbeef9ad25acbeb356981e8631b2638463749bc6"
    },
    "low": {
     "bytes": 729284,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_6_1.low.glb",
-    "sha256": "5ef4e84678ff3b323b4d3b1fb38feae5fb93552646e939bf656f0527372fde6b"
+    "sha256": "07a2f2a88961118e168b23c3d84fd3c0b64d9d338c6c80595688d10439496f91"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "cb3bba8fc9d12352bb1a7003cbe3b40e97e3f13592d080158064378dcab43dfc",
+   "sha256": "fc5cff1c051c3ab6ad8d63c9629ad0700cd4c088ec4d5705848d00559416031d",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4684,19 +4685,19 @@
    "forest_cells": [],
    "id": "6_2",
    "instances": {
-    "count": 143,
+    "count": 15,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_6_2.json",
-    "sha256": "ff40257a0bb090fa6687877c6c398119ecce81031d0a190337ec7318964f290e"
+    "sha256": "23dff9ca1d443bb91837fcb5bb3a0bbd17fc34087483c92dcd02e105f5ffc3a0"
    },
    "low": {
     "bytes": 729300,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_6_2.low.glb",
-    "sha256": "2a3bff99d38aacd289ea44c1de4df6264bbcd11fba90c752ca79b26370c2e3ac"
+    "sha256": "471a4698d3aee92148084cf2185c136c6afbd2588dc3fe3ecb612da912230318"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "2ec4e0cfca763225efcd87ce7a2ba49022caf0d9f03641d9be9e94fccc43f622",
+   "sha256": "358cbaca4bed4e4133036486a69fe9ddb0e529ea0d11fde3f58dbd2fdc2ee043",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4718,19 +4719,19 @@
    "forest_cells": [],
    "id": "6_3",
    "instances": {
-    "count": 162,
+    "count": 12,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_6_3.json",
-    "sha256": "f68a91c2936e3bcccac769df42fdf1c8e647d986c3f8b98aa6b64e9de1e6e360"
+    "sha256": "4128a4793ca82cdc7ee2c0b0c4be5ebf6fdc4afe7a18cc035657d13534c114a1"
    },
    "low": {
     "bytes": 729280,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_6_3.low.glb",
-    "sha256": "172aa62a4fd46b6f8d62e4eee243f02c09f98915825cabd3f5bb930f0c71909a"
+    "sha256": "3f1d844659bf24072ef027d3c760a2c3b187a4b8f6de92a8a79a2d0db322eb27"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "a6fe4b9260dbb40164c22674b4717647e7cc796e33643d01a43258c311bce33d",
+   "sha256": "30f4defcfa4eacc9ca9f5f9b943a774eb165cfed72aab4105a53f48c3cf0cf86",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4752,19 +4753,19 @@
    "forest_cells": [],
    "id": "6_4",
    "instances": {
-    "count": 153,
+    "count": 15,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_6_4.json",
-    "sha256": "7e83c1d28917bca5f5bed077a5dc97317cd3667d2c333ee563e6a3505d1feb36"
+    "sha256": "aab87a1b23d19255274708fff81216cce9d5ac468748c5f475d184092f3742fc"
    },
    "low": {
     "bytes": 729292,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_6_4.low.glb",
-    "sha256": "c840fcb1773bfcb60878786f14b7e28154a93817ed477b513ba848ccb1945c02"
+    "sha256": "4548c355f4d4562cc96c2ce9d4139c2aa9a6ac497888e4cf1692ecad761faa08"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "5b5e510da673333b4b7703a1dbf7e6ab51dc5b9407295e5fa7ab4d2ba0e91dc8",
+   "sha256": "82ca360892d6af015bb6899dd0c6cff1db74427a82702d9f2e6f55115a00920d",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4786,19 +4787,19 @@
    "forest_cells": [],
    "id": "6_5",
    "instances": {
-    "count": 150,
+    "count": 9,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_6_5.json",
-    "sha256": "5a5309a2815c4cb9d098baa35eebd3a5b73940ec5b6503fdbcc17d5b5b1ba7e9"
+    "sha256": "c7583955cbfc809a761e18e92e78ab29b3c090b97c8472011af4550351b8572d"
    },
    "low": {
     "bytes": 729304,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_6_5.low.glb",
-    "sha256": "d64686f7e5620005f75b3406c03a7425d6256a6cbfb46102fa2e9c544db8c276"
+    "sha256": "37eccc73faaf20c6b087b05a5e7d3a7b36ac4a0172a40e2c00b042d09ac8f52c"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "2e70a72321e7c98cfb2abed987674743cfc7d1c9464bfb8ac2c9f0258cdd495e",
+   "sha256": "3667d87a6e0b7c66b3e85e7286ef380840dcd973d59dec1135176acde0bc4b40",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4820,19 +4821,19 @@
    "forest_cells": [],
    "id": "6_6",
    "instances": {
-    "count": 152,
+    "count": 21,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_6_6.json",
-    "sha256": "354d39cbfbe557d400050d9a0094aa5e281b9cfd0d3e1f4d5f1ba034268eb30d"
+    "sha256": "0d7c7e7bc3316890598c68dc727834e6cf01e7762eb6c4c40ceab7573e4e6e17"
    },
    "low": {
     "bytes": 729304,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_6_6.low.glb",
-    "sha256": "dcb6841b50025a4a6b1ffe063195c8d45117c2cc4faad1975f75a30f6fd6dde8"
+    "sha256": "0ab257f5ba93fd7d63e7ee86f6fe5d811bdbdc461128cbab8fcfe0e940dfcfe8"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "16d522916b1b2bf22decc03fd651a9bb9b68231c86efde1d6932bbb521d0b939",
+   "sha256": "b25d63fbcebd958923c060ee54add6647496fc887958bf21187038343c6f1f3c",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4854,19 +4855,19 @@
    "forest_cells": [],
    "id": "6_7",
    "instances": {
-    "count": 146,
+    "count": 28,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_6_7.json",
-    "sha256": "f8ee1937c4c4d911cf36310eb41f246dfa5267d4ac8fa8088f5aa5c0d8936d71"
+    "sha256": "b1ea46ac0bd6dd5b5430c79a1caf9c8caac52c86522bf2f1dcf58320f653c72d"
    },
    "low": {
     "bytes": 729308,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_6_7.low.glb",
-    "sha256": "4c80ec08dd588a26ec93a7b36a661425c7a5dbb36809d38ce8b1bba5d5b3921f"
+    "sha256": "0dc66c5df9800c54e1c19f5f9c0c70ab59eef2b67f0486beb8238d937a88bfd9"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "2858ff909e08252e0c43a7083a2a693d1299a93cc32db31476d3b22163a67310",
+   "sha256": "fd5558b84591c095fb706c206ce7a31e2b97f361eb011732523f9ba8e2cd62de",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -4880,10 +4881,10 @@
     "e_min": 768.0,
     "n_max": 1024.0,
     "n_min": 768.0,
-    "z_max_evrf2007": 123.6,
+    "z_max_evrf2007": 131.26,
     "z_min_evrf2007": 104.09
    },
-   "bytes": 11108376,
+   "bytes": 11222816,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_0.glb",
    "forest_cells": [
     {
@@ -4891,11 +4892,11 @@
       790.89,
       960.0,
       824.29,
-      994.96
+      994.72
      ],
      "id": "28_0",
      "mix": "broadleaf",
-     "trees": 33,
+     "trees": 32,
      "tris": 80
     },
     {
@@ -4913,14 +4914,14 @@
    ],
    "id": "7_0",
    "instances": {
-    "count": 255,
+    "count": 220,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_7_0.json",
-    "sha256": "2882f356857372e5ae34e2c117b9ba3c6dee7a276ddd1792c4d37bbc64b07740"
+    "sha256": "cb7e5e49ce2fc2bd60a35aceedbfab8bc73e666e59308e34fc45134005304e48"
    },
    "low": {
-    "bytes": 6014648,
+    "bytes": 6145004,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_0.low.glb",
-    "sha256": "095869fbd91833c017cb507136e6a248c3a30e8938def5c4b4d81783386771a5"
+    "sha256": "cd47263088d30a2827bf34b5989182640d4ff1dc76f3330f7f173ad7cabea66a"
    },
    "materials": [
     "balcony_slab",
@@ -4952,6 +4953,7 @@
     "reveal_hall",
     "reveal_plaster",
     "road_asphalt",
+    "roof_karp_red",
     "roof_membrane",
     "roof_metal_graphite",
     "roof_tiles_brown",
@@ -4964,7 +4966,7 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "e87a76e1c950a9f0739d6815b7b22ae210f31fb70fe17994f4ae92b62b43c523",
+   "sha256": "fe603ed2829758289e4bbfdcb9fbb04bb0139323959d875d8a68fa466ebb3aff",
    "triangles": {
     "buildings": 9769,
     "buildings_lod1": 1336,
@@ -4972,13 +4974,13 @@
     "furniture": 708,
     "markings": 50,
     "paved": 63,
-    "plot_ground": 4694,
-    "plots": 5102,
-    "plots_low": 3470,
-    "road": 2431,
-    "road_collision": 3554,
-    "terrain_lod0": 135744,
-    "terrain_lod1": 34368,
+    "plot_ground": 4700,
+    "plots": 5219,
+    "plots_low": 3842,
+    "road": 2420,
+    "road_collision": 3546,
+    "terrain_lod0": 135718,
+    "terrain_lod1": 34342,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 143
@@ -4998,19 +5000,19 @@
    "forest_cells": [],
    "id": "7_1",
    "instances": {
-    "count": 151,
+    "count": 16,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_7_1.json",
-    "sha256": "d50f9de48fe9752d04966b06ba09c3eb7031760e03261e9f9ef45660a6886645"
+    "sha256": "44eb4d05649bbe0ebb35f6f86d29d973dc32fc4b848a229c70f92166e9a24a5a"
    },
    "low": {
     "bytes": 729300,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_1.low.glb",
-    "sha256": "45754dd41a8a5813395942c3476b3304bddfc2c7b3101462721626007841619f"
+    "sha256": "adb9990044d269cd8e26dec2e3bb4eaf20c28579ef930a1b0e531e29131ed71b"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "d8b9888596474c9ef08e874992a76cbcf2163d1851e7c2caf9703fe651b789e2",
+   "sha256": "cc0ef9e3e3d7623539817f870400d65484fd8e45c78a59aa8ae956e0c626fd16",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -5032,19 +5034,19 @@
    "forest_cells": [],
    "id": "7_2",
    "instances": {
-    "count": 157,
+    "count": 16,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_7_2.json",
-    "sha256": "4dd3696a96abc64aee55bf95568a3440b53b6df897c0b22d52a095595a46dfe7"
+    "sha256": "5ad939bbc8bea3c07efb4f207a15cfd160b6762db33caf5a1f4bbe3e87f7197c"
    },
    "low": {
     "bytes": 729300,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_2.low.glb",
-    "sha256": "ec185fb166de65205ac235ca66a1ecc2bf081e669f4559263f7ecffac4e23208"
+    "sha256": "33a1399edd47034617f9276b67da0550ecebec0b6b8ea377648d53bd33fa82d8"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "8f3ddb3dc20771021a5160aaa6af80583533c4c143a82a6fcdf403808b42a0c2",
+   "sha256": "903b63d9f87d2eddfed0620f454a352f38cdbd208206a5ac72949637ba0289fc",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -5066,19 +5068,19 @@
    "forest_cells": [],
    "id": "7_3",
    "instances": {
-    "count": 151,
+    "count": 8,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_7_3.json",
-    "sha256": "8a90d0edc6bd8b9a4afb7110b80fcd7d07e22648287b0c9f9bd1971eb5babf89"
+    "sha256": "6443cb2a0a3a4d14937d64bb069cde8bce99e4f73cd3eefe957f9573f4462289"
    },
    "low": {
     "bytes": 729296,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_3.low.glb",
-    "sha256": "53ff6f7c54b80b03543db152c4c5f0d7f1fc98e5a218c8c8836dc3c19ec6a6d1"
+    "sha256": "1cb7dec7366c8a10c1c2ac70e55a528263f92f2ed272decb01a31ccf94928f5e"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "0204c38463429683943a44e68ff27438baa004853e14af6dd0f34ec10ef5e554",
+   "sha256": "00f34e8f62eea68c3a0fb1e86015694460118cb036b2bcbf06a5e7cbef7f6082",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -5100,19 +5102,19 @@
    "forest_cells": [],
    "id": "7_4",
    "instances": {
-    "count": 142,
+    "count": 16,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_7_4.json",
-    "sha256": "784fdb9ab6220d7c7fb858306f77210d81ab9d114fd42a053c91b73fe907d1a6"
+    "sha256": "f4a1fa504fdbf7460132c923d7d5fd434be1023b91bca05bd5ba928d6a1ead42"
    },
    "low": {
     "bytes": 729300,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_4.low.glb",
-    "sha256": "b2dbf3ab84c44e920b1a346f57e3140ebf02e954d0045ac215199b0f2aed2e7a"
+    "sha256": "772c05e23cd0b3b63ef4667a2d625248e52f9b053fe69a4ba293362208c50c72"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "7672258d25c51bdf286b955b659533306f7b71128e431ffdfbaad7401c6fd5a1",
+   "sha256": "14fe6c1ace3ef9d02d8b6c34a8d85451ac1a4273866544caf01ba07a3b9d7a40",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -5134,19 +5136,19 @@
    "forest_cells": [],
    "id": "7_5",
    "instances": {
-    "count": 171,
+    "count": 43,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_7_5.json",
-    "sha256": "a7d6b88dd7e3f8022879e7371d514334121efab6c0791123e5e986893e99f1f8"
+    "sha256": "979856f15bb2a065caf93543558a974adeac9ce462594a06804d1ebe4fbc2bf0"
    },
    "low": {
     "bytes": 729304,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_5.low.glb",
-    "sha256": "afe1a5ed58163c25de5e2ba9815d26ef79b40fe7428e8554731510f836bf8527"
+    "sha256": "73f20ca92a7f2ab6c8574ce005199ab569e9accecc213a2b2be8b577cf5b0e66"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "1a2e545e258bedda72cb23f807be238b22afe4078d7dcb1bcaee1153a53cc98d",
+   "sha256": "4a852497cad6784f9558708564cc370a3a37301573b101d76f40ef8762ce2482",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -5168,19 +5170,19 @@
    "forest_cells": [],
    "id": "7_6",
    "instances": {
-    "count": 251,
+    "count": 143,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_7_6.json",
-    "sha256": "b875bbdb0a7b446eba190b94f9c5abf1f92891ed5c8c12e5c76d3942a74af190"
+    "sha256": "6ecc220047c9d35642eaae1cec465522b849969a43aca762546d97cc1fb315ef"
    },
    "low": {
     "bytes": 729308,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_6.low.glb",
-    "sha256": "ffd0016bbe0f76c44663672bf283dae87ba1118b10642f8ecdf876be3f285a3a"
+    "sha256": "c7d0a2eafee447a281670714185226204c684f5b10e33fb56859b163412901e8"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "8674cef0456cbab0d42d759133c60fca315f246dc7a55570339794a5e4dc6a04",
+   "sha256": "46ef39cc67ceb93632d8b0fce6e3e5d8c9791b29e24702525b14a0951cc069ac",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -5202,19 +5204,19 @@
    "forest_cells": [],
    "id": "7_7",
    "instances": {
-    "count": 157,
+    "count": 15,
     "file": "Data/raw/derived/dw671-tykocin-08/world/instances_7_7.json",
-    "sha256": "b1c4f66dcedf88435706f7a533369d07f7a82df03b3c4304faee14ffd3728c78"
+    "sha256": "3fca179c24048b87fbd38f82dfaed229471cfda56c1356a48d501f8e4e904804"
    },
    "low": {
     "bytes": 729308,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_7.low.glb",
-    "sha256": "d871bed14ebb470c7c4544092d93d4278a94e7bf9ec9b2fb7d6e8add3fa788cf"
+    "sha256": "9b927bc108f01bbc07b49a6ab804bd594ca349f21ca7a43c72bd22e0f3a28ab0"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "f8a4f47b7a41538f584a2289e80bfab7484eb11bf328dd9bbd6e2d86b91beafd",
+   "sha256": "a12d690bc91bc9b320dc6b13039700a09b60b62ccaab2fb0a15b88a47ff393f2",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -5225,47 +5227,47 @@
  ],
  "far_field": {
   "High": {
-   "bytes": 1811768,
+   "bytes": 5895104,
    "file": "Data/raw/derived/dw671-tykocin-08/world/far_field.glb",
    "sectors": {
     "far_east": {
      "by_material": {
-      "far_field_buildings": 1160,
-      "forest_edge_mixed": 2296
+      "far_field_buildings": 10540,
+      "forest_edge_mixed": 2214
      },
      "submeshes": 2,
-     "triangles": 3456,
-     "vertices": 5196
+     "triangles": 12754,
+     "vertices": 23698
     },
     "far_north": {
      "by_material": {
-      "far_field_buildings": 2549,
-      "forest_edge_mixed": 11254
+      "far_field_buildings": 17377,
+      "forest_edge_mixed": 12164
      },
      "submeshes": 2,
-     "triangles": 13803,
-     "vertices": 17751
+     "triangles": 29541,
+     "vertices": 47901
     },
     "far_south": {
      "by_material": {
-      "far_field_buildings": 3514,
-      "forest_edge_mixed": 690
+      "far_field_buildings": 11720,
+      "forest_edge_mixed": 732
      },
      "submeshes": 2,
-     "triangles": 4204,
-     "vertices": 8004
+     "triangles": 12452,
+     "vertices": 24288
     },
     "far_west": {
      "by_material": {
-      "far_field_buildings": 1494,
-      "forest_edge_mixed": 6350
+      "far_field_buildings": 8507,
+      "forest_edge_mixed": 8196
      },
      "submeshes": 2,
-     "triangles": 7844,
-     "vertices": 10168
+     "triangles": 16703,
+     "vertices": 25973
     }
    },
-   "sha256": "a83bb8de67b02bb1ff61806f4dda69b645b404e965e4fdd4e385bd43623fbe3b",
+   "sha256": "3094059048e1df16e912f9887769e7e5ec3c858e77e1d3120f290dce2681f807",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -5274,51 +5276,51 @@
     "submeshes": 1,
     "triangles": 80
    },
-   "total_triangles": 29387,
-   "total_vertices": 41279
+   "total_triangles": 71530,
+   "total_vertices": 122020
   },
   "Low": {
-   "bytes": 368368,
+   "bytes": 2127800,
    "file": "Data/raw/derived/dw671-tykocin-08/world/far_field.low.glb",
    "sectors": {
     "far_east": {
      "by_material": {
-      "far_field_buildings": 203,
-      "forest_edge_mixed": 506
+      "far_field_buildings": 2896,
+      "forest_edge_mixed": 492
      },
      "submeshes": 2,
-     "triangles": 709,
-     "vertices": 1139
+     "triangles": 3388,
+     "vertices": 6480
     },
     "far_north": {
      "by_material": {
-      "far_field_buildings": 1198,
-      "forest_edge_mixed": 2024
+      "far_field_buildings": 11048,
+      "forest_edge_mixed": 2086
      },
      "submeshes": 2,
-     "triangles": 3222,
-     "vertices": 5264
+     "triangles": 13134,
+     "vertices": 24734
     },
     "far_south": {
      "by_material": {
-      "far_field_buildings": 462,
-      "forest_edge_mixed": 154
+      "far_field_buildings": 7140,
+      "forest_edge_mixed": 162
      },
      "submeshes": 2,
-     "triangles": 616,
-     "vertices": 1256
+     "triangles": 7302,
+     "vertices": 14496
     },
     "far_west": {
      "by_material": {
-      "far_field_buildings": 419,
-      "forest_edge_mixed": 1450
+      "far_field_buildings": 3848,
+      "forest_edge_mixed": 1702
      },
      "submeshes": 2,
-     "triangles": 1869,
-     "vertices": 2717
+     "triangles": 5550,
+     "vertices": 9840
     }
    },
-   "sha256": "4494c2122a90ad13b1f928b85e575c470c2bcfb8d34f62355939d83b63a59eff",
+   "sha256": "714c5584ae707e315ad4c77aebf0fb20145bb90cd3fa157d4bb9c6d37ba9d44b",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -5327,8 +5329,8 @@
     "submeshes": 1,
     "triangles": 60
    },
-   "total_triangles": 6476,
-   "total_vertices": 10496
+   "total_triangles": 29434,
+   "total_vertices": 55670
   }
  },
  "generator": "world-c/1",
@@ -7108,6 +7110,21 @@
    ],
    "texture": "fence_mesh"
   },
+  "fieldstone_plinth": {
+   "color": [
+    0.215,
+    0.2,
+    0.172
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "fieldstone",
+   "tint_linear": true
+  },
   "fire_station": {
    "color": [
     0.181,
@@ -7781,6 +7798,40 @@
     0.2
    ],
    "rough": 0.25
+  },
+  "log_wall_raw": {
+   "color": [
+    0.235,
+    0.172,
+    0.118
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "set_tile_m": [
+    4.6,
+    2.55
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "log_whitewash",
+   "tint_linear": true
+  },
+  "log_wall_white": {
+   "color": [
+    0.6,
+    0.595,
+    0.565
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "log_whitewash",
+   "tint_linear": true
   },
   "luminaire_housing": {
    "color": [
@@ -8532,6 +8583,22 @@
    "texture_set": "facade_far",
    "tint_linear": true
   },
+  "plaster_peach__far_ribbon": {
+   "base": "plaster_peach",
+   "color": [
+    0.58,
+    0.42,
+    0.32
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.9
+   ],
+   "texture_set": "facade_far",
+   "tint_linear": true
+  },
   "plaster_sage": {
    "color": [
     0.4,
@@ -8967,6 +9034,44 @@
    "rough": 0.9,
    "surface": "sett"
   },
+  "roof_cement_grey": {
+   "color": [
+    0.15,
+    0.145,
+    0.132
+   ],
+   "macro": [
+    7.0,
+    0.16
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "roof_zakladkowa",
+   "tint_linear": true
+  },
+  "roof_karp_red": {
+   "color": [
+    0.2,
+    0.075,
+    0.05
+   ],
+   "macro": [
+    7.0,
+    0.16
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "roof_karpiowka",
+   "tint_linear": true
+  },
   "roof_membrane": {
    "color": [
     0.07,
@@ -8991,7 +9096,7 @@
     0.5,
     0.0
    ],
-   "texture_set": "roof_tiles",
+   "texture_set": "roof_metal_tile",
    "tint_linear": true
   },
   "roof_sheet_grey": {
@@ -9010,6 +9115,21 @@
    "texture_set": "trapezoid_sheet",
    "tint_linear": true
   },
+  "roof_shingles_grey": {
+   "color": [
+    0.195,
+    0.196,
+    0.192
+   ],
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "wood_shingles",
+   "tint_linear": true
+  },
   "roof_tiles_brown": {
    "color": [
     0.11,
@@ -9020,13 +9140,32 @@
     7.0,
     0.16
    ],
-   "rough": 0.75,
+   "rough": 0.8,
    "set_tile": true,
    "sky_occ": [
     0.5,
     0.0
    ],
-   "texture_set": "roof_tiles",
+   "texture_set": "roof_zakladkowa",
+   "tint_linear": true
+  },
+  "roof_tiles_old": {
+   "color": [
+    0.145,
+    0.047,
+    0.021
+   ],
+   "macro": [
+    6.0,
+    0.16
+   ],
+   "rough": 0.85,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "roof_tiles_old",
    "tint_linear": true
   },
   "roof_tiles_red": {
@@ -9788,6 +9927,25 @@
    "texture_set": "wood_siding",
    "tint_linear": true
   },
+  "wood_planks_graphite": {
+   "color": [
+    0.076,
+    0.088,
+    0.102
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
   "wood_planks_green": {
    "color": [
     0.08,
@@ -9806,6 +9964,94 @@
    ],
    "texture_set": "wood_siding",
    "tint_linear": true
+  },
+  "wood_planks_red": {
+   "color": [
+    0.216,
+    0.042,
+    0.025
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
+  "wood_planks_stain": {
+   "color": [
+    0.125,
+    0.055,
+    0.026
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
+  "wood_planks_weathered": {
+   "color": [
+    0.215,
+    0.168,
+    0.125
+   ],
+   "rough": 0.88,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "wood_siding",
+   "tint_linear": true
+  },
+  "wood_planks_white": {
+   "color": [
+    0.6,
+    0.595,
+    0.565
+   ],
+   "rough": 0.8,
+   "set_tile": true,
+   "set_tile_m": [
+    6.0,
+    2.6
+   ],
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "boards_painted",
+   "tint_linear": true
+  },
+  "wood_trim_brown": {
+   "color": [
+    0.05,
+    0.027,
+    0.017
+   ],
+   "rough": 0.6,
+   "sky_occ": [
+    0.5,
+    0.0
+   ]
   },
   "wood_trim_white": {
    "color": [
@@ -9957,6 +10203,7 @@
  "sources_sha256": {
   "generated/osm_context.json": "03c695f9682fd35e2ff5fc6f1dc7ce886ca780e3fcde9cee30cc9257c0f10f31",
   "heightmap.r16 (Data/raw)": "52c316aa70456cf293f7c5b8bd0194bf7c932255703f7ed11ae8c669eb184cbe",
+  "overrides.ortho_lanes.json": null,
   "overrides.yaml": "7f8ba9acdb882e31cccd67210b0a64bf592286f86b32befc9bfc5d407e2aaa69",
   "roads.graph.json": "418c9f8f99073eac09bebbe3a3106cd8ab841df90d5213e0f77ab50b6fca9f17",
   "terrain.json": "e9410e6fa7e0f51e8e4c5253107badff46f3f8660fe1a4f368dbd26e6f7c396c"
