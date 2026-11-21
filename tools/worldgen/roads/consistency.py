@@ -56,7 +56,7 @@ class SurfaceIndex:
     """2D triangle index of the ground surfaces with their material class and mean height."""
 
     def __init__(self, parts):
-        polys, cls, zs = [], [], []
+        polys, cls, zs, planes = [], [], [], []
         for p in parts:
             if p.layer not in ("road", "bridge", "paved") or len(p.T) == 0:
                 continue
@@ -83,9 +83,13 @@ class SurfaceIndex:
             polys.append(shapely.polygons(ring))
             cls += [k] * len(tri)
             zs.append(tri[:, :, 2].mean(1))
+            normal = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+            slope = -normal[:, :2] / normal[:, 2, None]
+            planes.append(np.column_stack([slope, tri[:, 0, 2] - np.sum(slope * tri[:, 0, :2], axis=1)]))
         self.polys = np.concatenate(polys)
         self.cls = np.array(cls)
         self.z = np.concatenate(zs)
+        self.planes = np.concatenate(planes)
         self.tree = shapely.STRtree(self.polys)
 
     def carriageway_levels(self, P):
@@ -111,22 +115,27 @@ class SurfaceIndex:
 
     def classify(self, P):
         """Per point (E, N, U): 'carriageway', an obstacle class, or 'none' (no surface = island / terrain).
-        An obstacle triangle covering the point wins over carriageway (it is drawn on top of it)."""
+        An obstacle wins only at or above the carriageway at this point; a neighbouring road's lower grass
+        skirt must not hide asphalt above it. The height window still separates bridge levels."""
         P = np.asarray(P, float).reshape(-1, 3)
         out = np.full(len(P), "none", dtype=object)
         if not len(P):
             return out
         hit = self.tree.query(shapely.points(P[:, :2]), predicate="intersects")
         pi, ti = hit
-        ok = np.abs(self.z[ti] - P[pi, 2]) < DZ_M
-        pi, ti = pi[ok], ti[ok]
+        z = np.sum(self.planes[ti, :2] * P[pi, :2], axis=1) + self.planes[ti, 2]
+        ok = np.abs(z - P[pi, 2]) < DZ_M
+        pi, ti, z = pi[ok], ti[ok], z[ok]
         has_cw = np.zeros(len(P), bool)
+        carriageway_z = np.full(len(P), -np.inf)
+        cw = self.cls[ti] == "carriageway"
+        np.maximum.at(carriageway_z, pi[cw], z[cw])
         obst = {}
-        for a, b in zip(pi.tolist(), ti.tolist()):
+        for a, b, height in zip(pi.tolist(), ti.tolist(), z.tolist()):
             k = self.cls[b]
             if k == "carriageway":
                 has_cw[a] = True
-            elif k not in ("apron",):
+            elif k not in ("apron",) and height >= carriageway_z[a] - 1e-4:
                 obst.setdefault(a, k)
         out[has_cw] = "carriageway"
         for a, k in obst.items():
@@ -241,6 +250,9 @@ def check(w, instances, region_id, pipeline, report_extra=None):
     cases = _Cases(w.origin, route)
     chains = [c for c in w.net.chains if not c.meta.get("absorbed") and len(c.line.p) >= 2]
     stats = {"marking_tris": 0, "lane_samples": 0, "approach_lanes": 0, "props_checked": 0}
+    _bb = (getattr(w, "region", None) or {}).get("bbox")
+    tile_box = None if not _bb else (_bb["xmin"] - w.origin[0] + 0.01, _bb["ymin"] - w.origin[1] + 0.01,
+                                     _bb["xmax"] - w.origin[0] - 0.01, _bb["ymax"] - w.origin[1] - 0.01)
 
     # ---- 1. markings on something that is not carriageway
     for p in w.buf.parts:
@@ -283,6 +295,12 @@ def check(w, instances, region_id, pipeline, report_extra=None):
         P = np.array(P)
         stats["lane_samples"] += len(P)
         lab = idx.classify(P)
+        if tile_box is not None:
+            # seam-knw-s24: a lane sample square to the axis near a seam point can lie beyond the tile edge (the asphalt
+            # now ends ON the seam line, meshing.seam_shear): that surface is the neighbour's, not an obstacle here
+            outside = ((P[:, 0] < tile_box[0]) | (P[:, 0] > tile_box[2]) | (P[:, 1] < tile_box[1]) | (P[:, 1] > tile_box[3]))
+            stats["lane_samples_beyond_tile"] = stats.get("lane_samples_beyond_tile", 0) + int(outside.sum())
+            lab = np.where(outside, "carriageway", lab)
         for b in np.nonzero(~np.isin(lab, DRIVABLE))[0].tolist():
             s, li, trav = meta[b]
             cases.add("obstacle_in_lane", P[b], {"what": str(lab[b]), "lane": li, "s": round(float(s), 1)},

@@ -26,7 +26,16 @@ links:
     end_epsg2180: [760587.0, 611964.5]    # DW671 Tykocka on the knyszyn | knyszyn-w seam (graph boundary node of way 1478765548, both tiles)
     # D95: authored connector correction around the raised W splitter, 0.75 m right, half-length 35 m.
     # Stored in the exported path; separate from combo_lane_check's optional driver optimiser.
-    swing: [{near_epsg2180: [760608.0, 611987.39], left_m: -0.75, half_m: 35.0}]
+    # seam-knw-s24: the exit carriageway of the W splitter (carriageway_split, lane_offset 3 m) bends onto the old axis
+    # at the split node 6.6 m before the seam, and the lane change to the right lane of the 2-lane stub (-2.81 m) needs
+    # more than those 6.6 m: the path met the seam 0.4 m right of the centre line, and the knyszyn-w link blended back
+    # over 60 m with the left tyres over the centre line (combo_lane_check knyszyn-w: 62 opposite once knyszyn-w got the
+    # same 2 lanes). Two more right shifts (searched: centre 6 m before the seam +-9 m, end +-8 m, 2.0 m each) hold the
+    # right-lane centre from the split node to the seam (-2.55 .. -3.0 m, seam -2.84 m). WORKING_VALUE, like the D95 one.
+    swing: [{near_epsg2180: [760608.0, 611987.39], left_m: -0.75, half_m: 35.0},
+            {near_epsg2180: [760591.35, 611968.55], left_m: -2.0, half_m: 9.0},
+            {near_epsg2180: [760586.69, 611964.78], left_m: -2.0, half_m: 8.0}]
+    cut_at_tile: true                     # seam-knw-s24: the shifted end is cut back onto the seam line (x = 760587)
     note: "DK65 Obozowa from knyszyn-s -> roundabout DK65/DW671 -> DW671 Tykocka west to the seam with knyszyn-w"
   - id: knyszyn-dk65-to-dk65-w
     tile: knyszyn
@@ -44,6 +53,12 @@ links:
     destination: tykocin
     after_route: knyszyn                  # starts at the end of the knyszyn control route (Rynek, graph node n2979322319)
     end_epsg2180: [760587.0, 611964.5]    # = end of knyszyn-dk65-to-dw671-w (DW671 Tykocka, knyszyn | knyszyn-w seam)
+    # seam-knw-s24: same exit of the W splitter as knyszyn-dk65-to-dw671-w -> the same two right shifts, so both links
+    # end on the same seam point (the head of knyszyn-w-dw671); the cut ends 0.06 m apart, so the tail is blended onto it.
+    swing: [{near_epsg2180: [760591.35, 611968.55], left_m: -2.0, half_m: 9.0},
+            {near_epsg2180: [760586.69, 611964.78], left_m: -2.0, half_m: 8.0}]
+    cut_at_tile: true                     # seam-knw-s24: the shifted end is cut back onto the seam line (x = 760587)
+    tail_to: link:knyszyn-dk65-to-dw671-w
     note: "Rynek (end of the knyszyn control route) -> Grodzienska -> DW671 Tykocka west -> seam with knyszyn-w"
   - id: knyszyn-rynek-to-dk65-w
     tile: knyszyn
@@ -132,6 +147,7 @@ links:
     destination: s8
     start_epsg2180: [769340.8, 595199.0]  # boundary node of way 305447699 (south edge, seam with dk8-s8-jeroniki)
     end_epsg2180: [768779.0, 595332.7]    # boundary node of way 305447699 (west edge) = s8-01 route entry
+    head_from: link:jeroniki-dk8-to-s8  # D94 widens the Jeroniki side; share its exact lane point across the seam
     tail_to: route:s8-01
     note: "S8 westbound across the south-west corner of dk65-01 to the seam with s8-01"
   # ADR 0288: the cross-section of way 536205568 is the same on both sides of the s8-03 | s8-04 seam (3 x 3.50 m,
