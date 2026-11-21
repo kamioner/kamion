@@ -1,3 +1,6 @@
+# STATUS full-build-4-s24 (build #4 Windows po falach 0320/0321/0322 + route-start + gps-dk8; fala 6 regen-wave-6-s24)
+- 19:48 krok 1: merge origin/main (37eaab4f7) do build/win, konflikt STATUS.md -> wersja build/win. Fala 6 (54 kafle) uruchomiona w .claude/worktrees/regen-wave-6-s24 (3 łańcuchy heavy).
+
 # STATUS full-build-3-s24 (D95: build #3 Windows, przejazd C -> Tykocin, pc-metrics na pustym PC, próbna paczka)
 - 09:56 krok 1 OK: cofnięte 4 pliki po imporcie/VQA, merge origin/main (0ba241787) -> de1108f8a (konflikt STATUS.md -> wersja build/win). d67-full = 54 regiony. Data/raw/derived = junction do main.
 - 09:57 krok 2-4 uruchomione odłączone: artifacts/full-build-3-s24/run-chain.ps1 (54 x import-region Win64 -> InstallBatch -> check-build-scenes -> EditMode Win64 -> build-windows -Regions d67-full). Bez TruckAssetBuilder/build-lab (brak zmian builderów od edeb58232).
