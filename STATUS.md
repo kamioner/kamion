@@ -1,6 +1,9 @@
 # STATUS full-build-4-s24 (build #4 Windows po falach 0320/0321/0322 + route-start + gps-dk8; fala 6 regen-wave-6-s24)
 - 19:48 krok 1: merge origin/main (37eaab4f7) do build/win, konflikt STATUS.md -> wersja build/win. Fala 6 (54 kafle) uruchomiona w .claude/worktrees/regen-wave-6-s24 (3 łańcuchy heavy).
 - 01:42 krok 2 w toku: import potokowy za falą 6 (run-chain.ps1, kolejność ukończenia), 19/54 OK; maczka czeka na redo po poprawce furniture.py (gałąź fali).
+- 04:24 krok 2 OK: 54/54 importów Win64 exit 0 (potokowo za falą, kolejność ukończenia; dk65-02 dokończony po restarcie pętli, IMPORT_RESULT OK). Merge origin/regen-wave-6-s24 (261cba69a): konflikt tylko STATUS.md (skrypt nie przerwał - $LASTEXITCODE nadpisany przez git log; rozwiązane ręcznie -> 2c0bfae31), dane = gałąź fali, 0 niezgodnych manifestów po scaleniu (bez ponownych importów). InstallBatch 0, check-build-scenes 0.
+- 04:36 krok 3: EditMode Win64 1525 / 1524 pass / 0 fail / 1 skip (artifacts/tests/editmode-20261122-042533.xml).
+- 05:19 krok 4 OK: build exit 0, 2615 s, BUILD_RESULT errors=0 warnings=7, artifacts/win/kamion-0.1.0-2c0bfae312-regions (13 328,7 MB, 246 plików, content 12bc3d0e2049), check-build-scenes --log: 218 scen, 54+54, missing 0. Bez ADR 0323-0325 (decyzja lidera).
 
 # STATUS full-build-3-s24 (D95: build #3 Windows, przejazd C -> Tykocin, pc-metrics na pustym PC, próbna paczka)
 - 09:56 krok 1 OK: cofnięte 4 pliki po imporcie/VQA, merge origin/main (0ba241787) -> de1108f8a (konflikt STATUS.md -> wersja build/win). d67-full = 54 regiony. Data/raw/derived = junction do main.
