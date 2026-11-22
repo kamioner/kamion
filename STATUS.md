@@ -1,3 +1,7 @@
+# STATUS full-build-5-s24 (build #5 Windows po falach 0323-0326, fala 7)
+- 10:50 krok 5: merge main (0a9407cd4) -> build/win 1fd7931e5 (STATUS.md = build/win, merge-base --is-ancestor OK). run-chain.ps1 (import potokowy za falą 7, najpierw 3 świeże kafle C/Maczka/Tykocin) uruchomiony.
+- NASTĘPNY KROK: `cat artifacts/full-build-5-s24/chain.status`
+
 # STATUS full-build-4-s24 (build #4 Windows po falach 0320/0321/0322 + route-start + gps-dk8; fala 6 regen-wave-6-s24)
 - 19:48 krok 1: merge origin/main (37eaab4f7) do build/win, konflikt STATUS.md -> wersja build/win. Fala 6 (54 kafle) uruchomiona w .claude/worktrees/regen-wave-6-s24 (3 łańcuchy heavy).
 - 01:42 krok 2 w toku: import potokowy za falą 6 (run-chain.ps1, kolejność ukończenia), 19/54 OK; maczka czeka na redo po poprawce furniture.py (gałąź fali).
