@@ -103,7 +103,12 @@ MATERIALS = {
                       "texture_set": "concrete_cast_5m_joints", "uv1": "along_m"},
     "road_paving": {"color": [0.26, 0.255, 0.245], "rough": 0.85, "surface": "paving_stones",
                     "texture_set": "paving_20x10_grey"},
-    "road_sett": {"color": [0.24, 0.22, 0.20], "rough": 0.9, "surface": "sett"},
+    # ADR 0323 (critic wave 6 pkt 2.1): stone carriageways get generated sets from CC0 scans. Without a set they fell
+    # back to the legacy procedural "Sett" texture at a 1.6 m tile: beige-pink cells of 0.3-0.6 m on every sett street
+    # of Tykocin. road_sett = OSM surface=sett (split-granite setts, 95 mm pitch); road_cobble = cobblestone /
+    # unhewn_cobblestone (BDOT10k "bruk": worn field stones in sand). Colours = the sets' calibrated means (tint 1).
+    "road_sett": {"color": [0.203, 0.200, 0.193], "rough": 0.9, "surface": "sett", "texture_set": "sett_granite"},
+    "road_cobble": {"color": [0.228, 0.218, 0.204], "rough": 0.9, "surface": "sett", "texture_set": "cobble_fieldstone"},
     "road_gravel": {"color": [0.20, 0.19, 0.17], "rough": 0.95, "surface": "gravel", "texture_set": "gravel_compacted"},
     "curb_concrete": {"color": [0.28, 0.278, 0.27], "rough": 0.85, "surface": "concrete_kerb",
                       "texture_set": "kerb_concrete_1m"},
@@ -114,7 +119,7 @@ MATERIALS = {
     # (0.28) read 1.6. WORKING_VALUE, matched in the frames r4_deck_bz_eye / _eye2.
     "bridge_kerb": {"color": [0.19, 0.186, 0.176], "rough": 0.9, "surface": "concrete_kerb",
                     "texture_set": "kerb_concrete_1m"},
-    "apron_sett": {"color": [0.27, 0.24, 0.21], "rough": 0.9, "surface": "sett"},
+    "apron_sett": {"color": [0.27, 0.24, 0.21], "rough": 0.9, "surface": "sett", "texture_set": "sett_granite"},
     # ADR 0218 / owner D71 + D75: truck apron of the Knyszyn roundabout = light concrete block paving, clearly lighter
     # than the asphalt. Block pattern = the generated set paving_20x10_grey (ADR 0022; the engine tint is
     # color / set mean = 1.6, like bridge_kerb re-tints kerb_concrete_1m); albedo 0.42 WORKING_VALUE: new concrete
@@ -167,15 +172,23 @@ MATERIALS = {
     # (bare zinc 1, road film / rust 0), roughness 0.56 from the set. WORKING_VALUE, matched in the same frames on an
     # overcast photo (454716650857984: beam / asphalt 1.4-1.5) and sunny ones (2948595898752384: sunlit beam 1.5 x
     # asphalt, shaded 0.6 x; 500263111404933 from below: beam / grass 3-4).
-    "barrier_steel": {"color": [0.50, 0.505, 0.51], "rough": 0.56, "metal": 1.0, "surface": "steel",
-                      "texture_set": "barrier_galv", "set_tile": True, "set_metal": 0.9, "shadow_low": False,
+    # ADR 0323 (critic wave 6 pkt 2.4 / 2.8 "chromowo biale z lustrzanym odblaskiem"): at albedo 0.50 / metal 0.9 /
+    # set roughness 0.56 the curved beam mirrored the sky probe in bright streaks (route_s1121 clear and overcast).
+    # Weathered hot-dip zinc is a matt grey: the zinc carbonate patina scatters diffusely. Albedo 0.42, metal scale
+    # 0.55, smoothness scale 0.6 (set roughness 0.56 -> ~0.74). WORKING_VALUE, judged in the same frames.
+    "barrier_steel": {"color": [0.42, 0.425, 0.43], "rough": 0.74, "metal": 1.0, "surface": "steel",
+                      "texture_set": "barrier_galv", "set_tile": True, "set_metal": 0.55, "set_smooth": 0.6,
+                      "shadow_low": False,
                       # horizon occlusion of the environment term: a beam face reflects the road and the far bank, not
                       # the sky. Iterated on the generated .mat (artifacts/junctions-r6 t1 / t2 / b2, lum_set.sh):
                       # metal 0.9 + 0 -> beam / asphalt 1.43-1.48 sun, 1.51-1.64 overcast, 0.98 in shade (photo 0.58);
                       # 0.65 -> 1.28 / 1.07 / 0.70; metal 0.7 + 0.35 -> 1.65 / 1.57 / 0.88. 0.25 = between (WORKING_VALUE)
                       "sky_occ": [0.0, 0.25]},
     "verge_grass": {"color": [0.08, 0.105, 0.038], "rough": 0.95, "surface": "grass", "texture_set": "grass_verge"},
-    "shoulder_gravel": {"color": [0.20, 0.19, 0.17], "rough": 0.95, "surface": "gravel", "texture_set": "gravel_compacted"},
+    # ADR 0324 (critic s24 wave 6 # 2.5: "the same pale concrete strip, reads as a footway"): ground shoulder of a
+    # voivodeship / national road = compacted aggregate mixed with soil, browner and darker than the 0.20 / 0.19 /
+    # 0.17 it had (that is the albedo of fresh crushed stone, close to the kerb concrete 0.24). WORKING_VALUE.
+    "shoulder_gravel": {"color": [0.135, 0.120, 0.095], "rough": 0.95, "surface": "gravel", "texture_set": "gravel_compacted"},
     "terrain_grass": {"color": [0.08, 0.105, 0.038], "rough": 0.95, "surface": "grass", "texture_set": "grass_verge"},
     # road paint film, albedo 0.55 under a traffic film 0.38 -> effective ~0.28-0.41, mean 0.34 (EN 1436 white in service,
     # luminance factor classes B2 >= 0.30 / B3 >= 0.40; ADR 0049 addendum r7, WORKING_VALUE) over the asphalt_worn set:
@@ -236,16 +249,19 @@ def glb_materials(region=None):
     global _GLB_MATS
     if region is not None and ((region.get("water") or {}).get("material")):
         from streetscape import rail as _RL
-        return {**MATERIALS, **PR.glb_materials(), **region_water_materials(region), **_RL.RAIL_MATERIALS}
+        from streetscape import verge_flora as _VF
+        return {**MATERIALS, **PR.glb_materials(), **region_water_materials(region), **_RL.RAIL_MATERIALS,
+                **_VF.MATERIALS}
     if _GLB_MATS is None:
         from streetscape import rail as _RL
-        _GLB_MATS = {**MATERIALS, **PR.glb_materials(), **WATER_MATERIALS, **_RL.RAIL_MATERIALS}
+        from streetscape import verge_flora as _VF      # ADR 0324
+        _GLB_MATS = {**MATERIALS, **PR.glb_materials(), **WATER_MATERIALS, **_RL.RAIL_MATERIALS, **_VF.MATERIALS}
     return _GLB_MATS
 
 
 
 RAIL_ZONE_EXCLUDE_MATS = {"shoulder_gravel", "verge_grass"}    # ADR 0272: not part of the road a level crossing spans
-WELD = {"road_asphalt", "road_asphalt_new", "road_concrete", "road_paving", "road_sett", "road_gravel", "collision_asphalt",
+WELD = {"road_asphalt", "road_asphalt_new", "road_concrete", "road_paving", "road_sett", "road_cobble", "road_gravel", "collision_asphalt",
         "sidewalk_paving", "apron_sett", "apron_paving_light", "sidewalk_paving_red", "sidewalk_slabs"}      # + ADR 0237 footway types
 
 
@@ -975,7 +991,7 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         w.buf, "markings", (_bb["xmin"] - w.origin[0], _bb["ymin"] - w.origin[1],
                             _bb["xmax"] - w.origin[0], _bb["ymax"] - w.origin[1]))
     log("markings clipped to the tile box", mk_report["markings_seam_clip"])
-    _pred = M.seam_clip_pred(w.net)            # stubs too short to shear fully onto the seam (meshing.seam_shear)
+    _pred = M.seam_clip_pred(w.net, w.junctions)          # stubs too short to shear fully onto the seam (meshing.seam_shear)
     if _pred is not None:
         w.stats["seam_clip_chains"] = M.clip_parts_to_box(
             w.buf, (_bb["xmin"] - w.origin[0], _bb["ymin"] - w.origin[1],
@@ -1098,6 +1114,19 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     _lod_mask = mask if w.water is None else (mask | w.water.lod_mask())
     if w.rail is not None and w.rail.lod_mask() is not None:      # ADR 0217: coarse LoDs never above the ballast
         _lod_mask = _lod_mask | w.rail.lod_mask()
+    # ADR 0324: roadside sward of the kerbless sides - grass cards (layer banks), the ditch grass as terrain with damp
+    # ground masks (streetscape.verge_flora). WORLDGEN_NO_VERGE_FLORA=1: debug A/B only.
+    w.verge_flora = False
+    if not os.environ.get("WORLDGEN_NO_VERGE_FLORA"):
+        from streetscape import verge_flora as VF
+        _vsecs = VF.sections(w.buf.parts)
+        _vrep = {}
+        if VF.build(w.buf, _vsecs, _vrep):
+            w.verge_flora = True
+        _vrep["verge_flora"]["ditch_parts_to_terrain"] = VF.tag_for_terrain(_vsecs)
+        st["col"] = VF.ditch_colours(st["col"], w.hf, _vsecs, _vrep["verge_flora"])
+        w.stats["verge_flora"] = _vrep["verge_flora"]
+        log("verge flora (ADR 0324)", w.stats["verge_flora"])
     terrain = CH.build_chunks(zc, _lod_mask, e0, n0, w.region["bbox"]["width_m"], col=st["col"], low_cut=low_cut)
     log("terrain chunks", len(terrain))
     w.stats["verge_strips"] = merge_verge_into_terrain(terrain, w.buf.parts, half, st["col"], e0, n0)
@@ -1130,6 +1159,10 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     if w.water is not None:            # ADR 0213: water_reeds.png beside the region's generated textures
         _pd = props_library_dir(region_id, out_root)
         w.water.export_textures((Path(_pd).parent / "textures") if _pd else (PR.ART / "textures"))
+    if getattr(w, "verge_flora", False):     # ADR 0324: verge_tufts.png, same place
+        from streetscape import verge_flora as VF
+        _pd = props_library_dir(region_id, out_root)
+        VF.export_textures((Path(_pd).parent / "textures") if _pd else (PR.ART / "textures"))
     # hero assets (art-source/world/landmarks), frame estimate: viaduct segments (ADR 0067), hero buildings (ADR 0070),
     # hero depot halls (ADR 0071)
     props_meta = {**props_meta, **hero_tris, **st.get("hero_tris", {})}
@@ -1264,6 +1297,12 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
                 (pipeline.REGIONS / region_id / "water_banks.json").read_bytes().replace(b"\r\n", b"\n"))
         write_json(gen / "water_qa.json", {"schema": "truck-sim-pl/water-qa/1", "region": region_id,
                                            **w.water.report})
+    if getattr(w, "verge_flora", False):     # ADR 0324
+        from streetscape import verge_flora as VF
+        manifest["materials"] = {**manifest["materials"], **VF.MATERIALS}
+        manifest["nodes"].setdefault("banks", "roadside grass cards of kerbless road sides (ADR 0324, material "
+                                              "verge_tufts, Kamion/World PlotKit, COLOR_0 = foliage normal); High GLB only")
+        manifest["verge_flora"] = w.stats.get("verge_flora")
     if region_id == "knyszyn":
         # D95: photo 9, fresh pale blocks with readable joints. Visual WORKING_VALUE;
         # keep the mountable 4 cm lip and every collision vertex from D94 unchanged.

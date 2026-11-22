@@ -414,6 +414,11 @@ M = {
     # decals on roads (markings layer, depth offset like the markings)
     "decal_oil": {"color": [0.02, 0.02, 0.02], "rough": 0.35, "decal": True, "texture_set": "oil_stain_alpha"},
     "decal_tyre": {"color": [0.018, 0.018, 0.017], "rough": 0.55, "decal": True, "texture_set": "tyre_scrub_alpha"},
+    # ADR 0323: bitumen crack sealant (roads.decals.seal_cracks): the tyre-band strip material, nearly opaque
+    # (0.62 x 1.5 at strength >= 1.5). r1 used decal_tyre itself (alpha <= 0.675): the bands read as hairlines.
+    # r3: rough 0.9 -> strip smoothness 0.10 (importer: (1 - rough) / 0.42 x the 0.42 of the tyre strip). At the tyre
+    # strip's 0.42 the bands mirrored the sun / sky and read LIGHTER than the asphalt (render r2, route_s1141).
+    "decal_seal": {"color": [0.022, 0.022, 0.021], "rough": 0.9, "decal": True, "decal_alpha": 0.62},
     "marking_yard": {"color": [0.46, 0.46, 0.45], "rough": 0.7, "surface": "paint", "decal": True},   # worn yard paint on light pavers; 0.36 (r7) dropped line/paver contrast 1.54 -> 1.14 (review r7 part 2), back to 0.46
     "drain_grate": {"color": [0.035, 0.033, 0.03], "rough": 0.6, "decal": True, "procedural": "grate"},  # cast iron
     "decal_patch": {"color": [0.062, 0.062, 0.06], "rough": 0.85, "decal": True, "texture_set": "asphalt_patch"},
@@ -478,8 +483,31 @@ M = {
     # ADR 0320 monuments: patinated bronze (dark brown-green, satin), grey granite block (flamed, not mirror-polished),
     # weathered sandstone of the Czarniecki monument in Tykocin (Commons cs152250554 / cs35733636, reference only).
     # WORKING_VALUE: no reflectance measurement.
-    "monument_bronze": {"color": [0.060, 0.070, 0.058], "rough": 0.52, "metal": 0.6},
-    "monument_granite": {"color": [0.17, 0.17, 0.175], "rough": 0.45, "texture_set": "plaster", "splash_h": 0.25},
+    # ADR 0325 (Knyszyn king, Commons cs128805425 / cs7518515 / cs20127375, reference only): the bronze reads blue-grey
+    # under the sky and brown in the shade - dark metallic base, a rougher, greener, less metallic patina for the fur,
+    # the ruff and the hollows, and a lighter rubbed tone for the crown, the chains and the face. Grey speckled granite
+    # of the plinth, honed (not mirror). WORKING_VALUE: no reflectance measurement.
+    # Set bronze_cast_tint: modelled planes, grain, rain streaks and oxide (roughness 0.3-0.8, metal mask in MaskMap.r
+    # scaled by set_metal); mesh UV0 = metres round the figure / up it (knyszyn_king_0325.build).
+    # r3 (Unity High / clear, figure in the shade of the park limes): at metal 0.85 the bronze was a blue-black mirror of
+    # the sky with white chains; an old outdoor bronze is mostly oxide - lower metal share, lighter base.
+    "monument_bronze": {"color": [0.160, 0.145, 0.125], "rough": 0.48, "metal": 0.45,
+                        "texture_set": "bronze_cast_tint", "set_tile": True, "set_metal": 0.45},
+    "monument_bronze_patina": {"color": [0.105, 0.120, 0.100], "rough": 0.78, "metal": 0.15,
+                               "texture_set": "bronze_cast_tint", "set_tile": True, "set_metal": 0.15},
+    "monument_bronze_rubbed": {"color": [0.250, 0.195, 0.125], "rough": 0.40, "metal": 0.55,
+                               "texture_set": "bronze_cast_tint", "set_tile": True, "set_metal": 0.55},
+    "monument_granite": {"color": [0.215, 0.215, 0.22], "rough": 0.38, "texture_set": "granite_honed_tint",
+                         "set_tile": True, "splash_h": 0.25},
+    # ADR 0325: stone setts of Plac Czarnieckiego in Tykocin (art-source/world/materials/_src/sets_plaza.py). The lattice
+    # set carries its own colours (tint 1 at the set mean); the neutral row set is tinted red (border band) or granite
+    # grey (walks around the lawns). Mesh UV0 in metres (paved.py: plaza `uv_frame` / dominant axis of the strip).
+    "plaza_sett_lattice": {"color": _set_mean("sett_lattice_tykocin", [0.245, 0.215, 0.205]), "rough": 0.85,
+                           "surface": "paving_stones", "texture_set": "sett_lattice_tykocin", "set_tile": True},
+    "plaza_sett_red": {"color": [0.205, 0.114, 0.088], "rough": 0.85, "surface": "paving_stones",
+                       "texture_set": "sett_rows_tint", "set_tile": True},
+    "plaza_sett_grey": {"color": [0.285, 0.282, 0.272], "rough": 0.85, "surface": "paving_stones",
+                        "texture_set": "sett_rows_tint", "set_tile": True},
     "monument_sandstone": {"color": [0.30, 0.275, 0.235], "rough": 0.9, "texture_set": "plaster", "splash_h": 0.6},
     "monument_gilt": {"color": [0.55, 0.40, 0.10], "rough": 0.4, "metal": 0.8},
     "truss_steel": {"color": [0.40, 0.41, 0.41], "rough": 0.62, "metal": 0.15},
@@ -724,8 +752,12 @@ M["road_asphalt"] = {"color": [0.081, 0.08, 0.079], "rough": 0.9, "surface": "as
 # build #3 P2 (DW671 t=2541/3221): aged patches measured 1.47x the surrounding road in linear luminance (sRGB 128 vs
 # 107) - the road carries _ROADWEAR darkening (tone 0.90, wheel paths, drip band) that the decal does not. Tones
 # lowered so an old repair sits within a few % of the road and a fresh one reads darker. WORKING_VALUE.
-M["decal_patch"]["asphalt_patch_seam"] = {"width_m": 0.025, "darkening": 0.65,
-                                         "fresh_tone": 0.72, "aged_tone": 0.76}
+# ADR 0323 (critic wave 6 pkt 2.2): overband 25 -> 60 mm mean (hand-poured, 30-90 mm in the shader), darker; a fresh
+# repair clearly darker than the road (0.60), an old one near it (0.82). WORKING_VALUE.
+# r3: aged 0.82 x the importer's age tint 1.29 put an old repair exactly on the road tone (render r2: 273 patches in
+# the tile, none readable); 0.55 / 0.68 -> old repair ~0.75 x the road, fresh ~0.47 x.
+M["decal_patch"]["asphalt_patch_seam"] = {"width_m": 0.06, "darkening": 0.75,
+                                         "fresh_tone": 0.55, "aged_tone": 0.68}
 M["decal_patch"]["asphalt_wear"] = {"low_photo_detail": 0.75}
 # Restore authored wheel wear (0099 halved it in C#). Keep all coefficients visible here.
 # Glyphs share the transverse encoding: their readability is an explicit visual control, not a claimed fix.

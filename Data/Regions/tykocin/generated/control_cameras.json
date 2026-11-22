@@ -137,6 +137,54 @@
    "type": "persp"
   },
   {
+   "fov_deg": 62.0,
+   "id": "look_tykocin_plaza_photo_0325",
+   "look_at": [
+    498.314,
+    -31.587,
+    95.112
+   ],
+   "note": "place camera: ADR 0325 QA: pedestrian eye at the south-west of the plaza looking NE across the sett lattice to the monument (pair = Commons 'Mglisty poranek na placu Czarnieckiego w Tykocinie z pomnikiem')",
+   "pos": [
+    424.0,
+    -98.5,
+    110.95
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 50.0,
+   "id": "look_tykocin_plaza_setts_0325",
+   "look_at": [
+    381.721,
+    -18.396,
+    48.463
+   ],
+   "note": "place camera: ADR 0325 QA: close view of the granite fields and red bands 2-6 m from the eye",
+   "pos": [
+    446.0,
+    -95.0,
+    110.95
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "look_tykocin_plaza_cab_0325",
+   "look_at": [
+    390.434,
+    -28.199,
+    106.939
+   ],
+   "note": "place camera: ADR 0325 QA: driver eye height on the carriageway south of the plaza looking NW across it",
+   "pos": [
+    452.0,
+    -107.0,
+    112.18
+   ],
+   "type": "persp"
+  },
+  {
    "fov_deg": 60.0,
    "id": "look_tykocin_rynek_n",
    "look_at": [
@@ -405,6 +453,38 @@
     478.6,
     300.1,
     110.91
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "sett_top_s1441",
+   "look_at": [
+    211.519,
+    -138.765,
+    -256.309
+   ],
+   "note": "place camera: ADR 0323 QA (road surface): granite setts of the DW671 carriageway from 8 m above (element scale 95 mm pitch)",
+   "pos": [
+    310.0,
+    -121.4,
+    116.896
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "sett_eye_kozia",
+   "look_at": [
+    103.576,
+    -361.756,
+    95.804
+   ],
+   "note": "place camera: ADR 0323 QA (road surface): field-stone cobbles (OSM unhewn_cobblestone) of ul. Kozia, pedestrian eye",
+   "pos": [
+    96.6,
+    -262.0,
+    109.858
    ],
    "type": "persp"
   },
