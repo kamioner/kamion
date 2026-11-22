@@ -7,14 +7,15 @@ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner full-build-5-s24 | Out-N
 "slot $(Get-Date -Format s)" | Add-Content $st
 $t0 = Get-Date
 # watcher: close player $AfterTykocinSeconds after the route enters the tykocin tile (arrival needs ~420 s from dw671-07)
-$watch = Start-Job -ArgumentList $t0, $AfterTykocinSeconds, (Resolve-Path 'artifacts\win\runs').Path, (Resolve-Path $st).Path -ScriptBlock {
-  param($t0, $after, $runs, $st)
-  $dir = $null
-  while (-not $dir) { Start-Sleep 10; $dir = Get-ChildItem $runs -Directory | ? { $_.CreationTime -ge $t0 } | Sort CreationTime | Select -Last 1 }
-  $log = Join-Path $dir.FullName 'player.log'
+$watch = Start-Job -ArgumentList $t0, $AfterTykocinSeconds, (Resolve-Path 'artifacts\logs').Path, (Resolve-Path $st).Path -ScriptBlock {
+  param($t0, $after, $logs, $st)
+  # live player log = artifacts\logs\win-run-<ts>.log (build-windows.ps1 -logFile); copied to runs\<ts>\player.log only after exit
+  $log = $null
+  while (-not $log) { Start-Sleep 10; $f = Get-ChildItem $logs -Filter 'win-run-*.log' | ? { $_.CreationTime -ge $t0 } | Sort CreationTime | Select -Last 1; if ($f) { $log = $f.FullName } }
+  "watching $log" | Add-Content $st
   while ($true) {
     Start-Sleep 15
-    if ((Test-Path $log) -and (Select-String $log -Pattern 'route continued.* in tykocin|continued into tykocin' -Quiet)) { break }
+    if ((Select-String $log -Pattern '\[NAV\] status t=\d+s tile=tykocin ' -Quiet -ErrorAction SilentlyContinue)) { break }
     if (-not (Get-Process Kamion -ErrorAction SilentlyContinue)) { return }
   }
   "tykocin entered $(Get-Date -Format s) -> close in $after s" | Add-Content $st
