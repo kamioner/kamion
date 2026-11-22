@@ -1,5 +1,6 @@
 # STATUS full-build-4-s24 (build #4 Windows po falach 0320/0321/0322 + route-start + gps-dk8; fala 6 regen-wave-6-s24)
 - 19:48 krok 1: merge origin/main (37eaab4f7) do build/win, konflikt STATUS.md -> wersja build/win. Fala 6 (54 kafle) uruchomiona w .claude/worktrees/regen-wave-6-s24 (3 łańcuchy heavy).
+- 01:42 krok 2 w toku: import potokowy za falą 6 (run-chain.ps1, kolejność ukończenia), 19/54 OK; maczka czeka na redo po poprawce furniture.py (gałąź fali).
 
 # STATUS full-build-3-s24 (D95: build #3 Windows, przejazd C -> Tykocin, pc-metrics na pustym PC, próbna paczka)
 - 09:56 krok 1 OK: cofnięte 4 pliki po imporcie/VQA, merge origin/main (0ba241787) -> de1108f8a (konflikt STATUS.md -> wersja build/win). d67-full = 54 regiony. Data/raw/derived = junction do main.
