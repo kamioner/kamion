@@ -111,6 +111,15 @@ namespace Game.Core.Navigation
             return new VoiceClip(0, 0);
         }
 
+        /// <summary>Roundabout-name clip in the nominative (B15 "Rondo Putry.", ADR 0329 addendum), said after B07 "Na rondzie zjedź ..."
+        /// without a second "na rondzie"; (0,0) when the ring is not one of the named roundabouts of the region.</summary>
+        public static VoiceClip RoundaboutNominativeClip(string ringName)
+        {
+            if (ringName != null && ringName.StartsWith("Rondo Krzysztofa Jakuba Putry", System.StringComparison.Ordinal)) return new VoiceClip(15, 1);
+            if (ringName != null && ringName.StartsWith("Rondo Pamięci Bieżeństwa", System.StringComparison.Ordinal)) return new VoiceClip(15, 2);
+            return new VoiceClip(0, 0);
+        }
+
         /// <summary>B07 clip for a roundabout manoeuvre: #1..#5 = N-th exit, #6 = turn round on the roundabout, #7 = straight through.</summary>
         public static VoiceClip RoundaboutExitClip(float turnDeg, byte exit)
         {
@@ -177,6 +186,15 @@ namespace Game.Core.Navigation
             int n = 0;
             if (buf == null || buf.Length == 0 || g == null || p == null || gd.Next < 0 || gd.Next >= p.ManCount) return 0;
             Maneuver m = p.ManType[gd.Next];
+            // Arrival (ADR 0329): the pack has no "za X metrow cel" sentence, so "Jestes u celu" is said only AT the destination
+            // (the now band) - never in a far / near announcement (it used to be said 500 m before the end) - and alone: a street
+            // suffix, "a nastepnie" or lane guidance after it make no sense.
+            if (m == Maneuver.Arrive)
+            {
+                if (band != NowBand) return 0;
+                buf[0] = new VoiceClip(10, 11);
+                return 1;
+            }
             if (band >= 0 && n < buf.Length)
             {
                 byte blk = BandBlock[band];
@@ -187,16 +205,18 @@ namespace Game.Core.Navigation
                     if (idx == 0) { blk = 5; idx = ManIndex(m); }   // no km variant (sharp / U-turn): fall back to the 500 m block
                 }
                 else idx = ManIndex(m);
-                if (m == Maneuver.Arrive) { buf[n++] = new VoiceClip(10, 11); }
-                else if (m == Maneuver.Continue) { buf[n++] = new VoiceClip(10, 5); }
+                if (m == Maneuver.Continue) { buf[n++] = new VoiceClip(10, 5); }
                 else if (idx > 0) buf[n++] = new VoiceClip(blk, (byte)idx);
                 if (m == Maneuver.Roundabout && n < buf.Length)
                 {
                     buf[n++] = RoundaboutExitClip(p.ManTurn[gd.Next], gd.NextExit);
-                    // ManName of a roundabout manoeuvre is the exit street; the ring's name is on the first NAMED path
-                    // segment from the manoeuvre point (the entry link at the point itself may be unnamed in the graph).
-                    VoiceClip rc = RoundaboutNameClip(RingName(g, p, gd.Next));
-                    if (rc.Block != 0 && n < buf.Length) buf[n++] = rc;
+                    // The ring name goes in the nominative (B15 "Rondo Putry."), a separate sentence after B07 "Na rondzie zjedz ...":
+                    // B14 "na rondzie Putry." would say "na rondzie" twice (ADR 0329). Only in the manoeuvre bands where B07 is spoken.
+                    if (n < buf.Length)
+                    {
+                        VoiceClip rc = RoundaboutNominativeClip(RingName(g, p, gd.Next));
+                        if (rc.Block != 0) buf[n++] = rc;
+                    }
                 }
             }
             if (n < buf.Length)
@@ -338,6 +358,73 @@ namespace Game.Core.Navigation
             int enq = 0;
             for (int i = 0; i < n; i++) if (q.Enqueue(m_Buf[i])) enq++;
             return enq;
+        }
+    }
+    /// <summary>
+    /// Announcement hub of the GPS voice: <see cref="NavVoiceDriver"/> + <see cref="NavVoiceQueue"/> + evidence log. Every
+    /// ordered announcement (rare: at most 3 per manoeuvre) is drained from the queue and, when <see cref="LogEnabled"/>
+    /// (launch argument <c>-nav_log &lt;s&gt;</c>, off by default), written as ONE line
+    /// <c>NAVVOICE t=123.4 band=300 clips=B07#2,B14#1 man=Roundabout ring="Rondo ..."</c> to <see cref="Sink"/> (Debug.Log), so a
+    /// verification drive of a build can confirm what the voice said. <see cref="Spoken"/> is the hook for the future audio
+    /// player. Strings are built only at announcement time; the per-frame path allocates nothing.
+    /// </summary>
+    public sealed class NavVoiceAnnouncer
+    {
+        public bool LogEnabled;
+        /// <summary>Receives the log line; defaults to Debug.Log (tests replace it).</summary>
+        public System.Action<string> Sink = Debug.Log;
+        /// <summary>Called once per announcement with the clips in order (the buffer is reused - copy if kept).</summary>
+        public System.Action<VoiceClip[], int> Spoken;
+        public int Announcements { get; private set; }
+
+        readonly NavVoiceDriver m_Driver = new NavVoiceDriver();
+        readonly NavVoiceQueue m_Queue = new NavVoiceQueue();
+        readonly VoiceClip[] m_Out = new VoiceClip[NavVoiceQueue.Capacity];
+
+        public bool Active => LogEnabled || Spoken != null;
+        public void Reset() { m_Driver.Reset(); m_Queue.Clear(); }
+
+        /// <summary>Per-frame step; <paramref name="timeS"/> only goes into the log line.</summary>
+        public void Update(RouteGraph g, RoutePath p, ref NavGuidance gd, float speedMs, float timeS)
+        {
+            if (!Active || g == null || p == null) return;
+            if (m_Driver.Update(g, p, ref gd, speedMs, m_Queue) == 0) return;
+            int n = 0;
+            while (n < m_Out.Length && m_Queue.TryDequeue(out VoiceClip c)) m_Out[n++] = c;
+            if (n == 0) return;
+            Announcements++;
+            Spoken?.Invoke(m_Out, n);
+            if (LogEnabled && Sink != null) Sink(Format(g, p, ref gd, timeS, m_Driver.LastTier, m_Out, n));
+        }
+
+        /// <summary>The log line of one announcement (allocates - only called when logging).</summary>
+        public static string Format(RouteGraph g, RoutePath p, ref NavGuidance gd, float timeS, int tier, VoiceClip[] clips, int n)
+        {
+            var sb = new System.Text.StringBuilder(96);
+            sb.Append("NAVVOICE t=").Append(timeS.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture));
+            int band = NavVoiceDriver.BandForTier(tier, gd.NextM);
+            sb.Append(" band=");
+            if (band < 0) sb.Append('-');
+            else if (band >= NavVoice.BandM.Length) sb.Append("now");
+            else sb.Append((int)NavVoice.BandM[band]);
+            sb.Append(" clips=");
+            for (int i = 0; i < n; i++)
+            {
+                if (i > 0) sb.Append(',');
+                sb.Append('B').Append(clips[i].Block.ToString("00")).Append('#').Append(clips[i].Index);
+            }
+            if (gd.Next >= 0 && gd.Next < p.ManCount)
+            {
+                sb.Append(" man=").Append(p.ManType[gd.Next]);
+                if (p.ManType[gd.Next] == Maneuver.Roundabout)
+                {
+                    string ring = NavVoice.RingName(g, p, gd.Next);
+                    if (!string.IsNullOrEmpty(ring)) sb.Append(" ring=\"").Append(ring).Append('"');
+                }
+                string street = g.Names[p.ManName[gd.Next]];
+                if (!string.IsNullOrEmpty(street)) sb.Append(" street=\"").Append(street).Append('"');
+            }
+            return sb.ToString();
         }
     }
 }

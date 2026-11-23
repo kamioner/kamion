@@ -192,3 +192,5 @@ Właściciel (klik): najpierw pomiar, potem budżety. Po pomiarze GTX 1070 (klas
 
 ## D95 — Decyzje przed nieobecnością (2026-11-20, s24)
 Właściciel (klik): (1) **Rondo Knyszyn — zostaw szerokie** (priorytet łatwość jazdy); poprawiamy tylko błędy z krytyki: szlaban kafla przy rondzie, faliste smugi na asfalcie, wysepki E/W jako podniesione soczewki, 3 pasy → 2, latarnie, znaki C-12/A-7. (2) **Build #3 po scaleniu wszystkiego, samodzielnie**: kafel C, fala przebudowy, Klattów r3 → pełna przebudowa 49 kafli → build → przejazd Białystok–Tykocin z klatkami → pc-metrics na pustym PC. (3) **Audio kabiny −18 LUFS zostaje**, właściciel oceni później w grze. (4) **Następny region po Krywlanach: S8/DK8 dalej** (Wasilków/Korycin).
+- **D96 (23.11):** głos nawigacji GPS generuje lider/agent przez podłączone konto ElevenLabs właściciela (plan Pro): jeden własny głos „Kamion GPS” (Voice Design) + paczka komunikatów z ELEVENLABS-GPS-VOICE.md; głos ocenia właściciel.
+- **D97 (23.11):** głos nawigacji „Kamion GPS” (ADR 0328) zaakceptowany przez właściciela po odsłuchu próbek — zostaje.
