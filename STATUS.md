@@ -64,3 +64,9 @@
 - pc-metrics (maszyna GTX 1070, w tle 2 procesy python agenta budżetów, CPU 16-37 %): zalecany High/60 PASS (p50/p95/p99 16,67 ms, prywatna 1607 MB, VRAM 913 MB, draw p95 1462, GC 0); min Low/30 PASS (33,33/33,34/33,34, prywatna 1004 MB, VRAM 382 MB, draw p95 775).
 - Przejazd C -> Tykocin (runs/20261122-181152, watcher czyta artifacts/logs/win-run-*.log, WM_CLOSE 200 s po wjeździe na tykocin, exit 0): 28 nóg, 43 837 m, 0 wyjątków, "Cel osiągnięty" t=3471 na Pl. Czarnieckiego. Klatki t>10 s: 206 875, 59,62 FPS, p50/p95/p99/p99,9 16,67/16,67/16,93/40,5 ms, max 124,5 ms (t=2468), >33 ms 475, >50 ms 89, >100 ms 6 (gorzej niż #4: 36/13/0 - w tle agent budżetów z python/fidelity/pytest). 347 klatek, 0 px magenty.
 - Dowody: C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-5-s24\
+
+# STATUS full-build-6-s24 (build #6 Windows: głos GPS 0328/0329, nazwy rond, navlog, decymacja 0327)
+- 01:57 build OK: merge origin/main (faba14225), import C exit 0, GpsVoiceImport OK (98 klipów), EditMode 1535/1534 pass/0 fail/1 skip, build exit 0 2835 s, errors=0 warnings=7, kamion-0.1.0-faba142254-regions 13 902 MB, content 1a3a4cbd3735.
+- pc-metrics (informational, CPU tła 36-47 %): zalecany High/60 PASS p99 16,67 ms GPU p95 7,87; min Low/30 PASS p99 33,34.
+- Przejazd C -> Tykocin (runs/20261124-010546): exit 4 = 22x IndexOutOfRangeException NavVoice.RingName (g.Names[p.Name[i]]), NAVVOICE tylko 21 linii (t 3,9-1366 s), po t=1366 cisza do końca (brak "Jesteś u celu"); rondo dk65-06 t=1325-1366: B07#2 bez B15#1 (brak ring=). Klatki t>10: 206 953, 59,64 FPS, p99 16,81, max 84,2 ms, >33 589, >40 152 (D69 FAIL), >50 32, >100 0; skupiska: dw671-tykocin-03 t~2400 (87+14), dk65-04 t~1025-1043 (21).
+- NASTĘPNY KROK: poprawka NavVoice.RingName (lider/gameplay-ui), potem powtórka `pwsh -File artifacts/full-build-6-s24/run-corridor.ps1 -Exe <exe> -AfterTykocinSeconds 200`. Dowody: C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-6-s24\
