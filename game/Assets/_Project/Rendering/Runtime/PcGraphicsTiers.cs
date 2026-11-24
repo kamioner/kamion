@@ -210,12 +210,16 @@ namespace Game.Rendering
             t.leafAlphaToCoverage = s.msaa > 1;
             t.forestFast = s.forestFast;
             t.glassFast = s.glassFast;
+            t.windscreenLayersOff = s.windscreenLayersOff;   // ADR 0341
             t.envCaptureSize = s.envCaptureSize;
             t.envCaptureInterval = s.envCaptureInterval;
             t.streetLights = s.streetLights;
             t.lampPools = s.lampPools;
             t.cloudQuality = s.cloudQuality;
             t.mirrorResolutionScale = s.mirrorResolutionScale;
+            t.mirrorMsaa = s.mirrorMsaa;
+            t.mirrorShadows = s.mirrorShadows;
+            t.mirrorWindowTexelsPerPixel = s.mirrorWindowTexelsPerPixel;
             t.budgetStatus = s.status;
             return PcNightLighting.Overlay(tier, t);   // night-pc-s23: dusk / night fields (pools, highlight, headlamps)
         }

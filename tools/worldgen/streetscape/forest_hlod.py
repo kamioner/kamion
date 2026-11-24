@@ -32,6 +32,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 
 import numpy as np
 import shapely
@@ -68,6 +69,70 @@ BACK_H = (1.04, 1.22)
 CANOPY_EDGE_M = 5.0        # canopy vertices this close to an outer stand edge are lowered ...
 CANOPY_EDGE_DROP = (0.62, 0.86)   # ... to this share of the crown height at the edge itself
 SKIRT_SEG_M = 18.0
+# ADR 0339: on a tile with a canopy height model (streetscape.forest_chm) the canopy sheet and the wall tops take the
+# measured crown tops instead of the heights of the generated trees: the top line of a stand is the surveyed one (old
+# stand next to a pole stand, veterans, sagging edges). The model already carries the variation, so the wall-top
+# noise of ADR 0324 shrinks to CHM_TOP_VAR; under CHM_TRUST_M the model has no crowns (cell outside its mask, small
+# hole) and the tree-based value is used.
+CHM_TOP_VAR = (0.94, 1.05)
+CHM_TRUST_M = 3.0
+# top of the crowns in the baked edge picture / height of the picture (90th percentile of the topmost opaque texel
+# per column of forest_edge_<mix>.png, v 0 .. v_main; measured 2026-11-24, test_forest_chm_0339): the wall quad is
+# sized so that these crowns stand at the measured dominant height. The class rule sizes the quad by the median
+# height of ALL plants of the picture (h_median_m 10.9-13.9 m incl. the understorey), which puts the crown line of a
+# broadleaf stand at ~1.5 x the height of its trees - tiles with a height model no longer have that step.
+CHM_WALL_TOP_FRAC = {"conifer": 0.888, "mixed": 0.833, "broadleaf": 0.766}
+CHM_BACK_VAR = (0.97, 1.06)   # second wall: the measured tops 6 m further in x this (class rule: BACK_H x the front)
+CHM_CANOPY_K = 0.74        # canopy sheet under the crown tops: it only closes the stand from above, the ribs carry the tops
+#                            (0.80 until round 2: the rib crowns now dip to CHM_LINE_FLOOR x the dominant height and the
+#                            sheet showed between them as a smooth lid)
+# Ribs: with measured heights a stand is no longer level - taller parts stand behind lower ones, and from the road the
+# canopy sheet of the taller part showed over the front wall as a smooth green hill (render r1, dk65-04
+# fh_cab_approach). Alpha-tested walls of the same edge picture cross the stand every RIB_M in both directions (lines
+# of the absolute metre grid, so they continue from cell to cell), tops at the measured crowns: every height step
+# of the stand has a ragged crown line. Same primitive and material as the walls (no extra draw).
+RIB_M = 16.0
+RIB_SEG_M = 8.0
+RIB_MIN_LEN_M = 8.0
+RIB_WAVE_M = 40.0
+RIB_WAVE_AMP_M = 4.5
+# render r2 (dk65-05 fh_side_a): (1) sloping parts of the canopy sheet - the ADR 0324 roll-off at the stand edge and
+# every height step of the model - showed from the road as pale flat shards (a smooth surface with one up normal,
+# seen at a grazing angle, mirrors the sky): with a model the sheet has no artificial roll-off and triangles steeper
+# than CHM_SHEET_MAX_SLOPE are left out (walls and ribs stand there); (2) a wall quad taller than the baked picture
+# stretched its trees into poles: the picture is scaled by the same factor along the wall (taller stand = larger
+# trees, a thicket = small ones); (3) every wall top of one stand ended in the same comb of spruce tips: the top
+# of every wall point also moves by +- CHM_TOP_JITTER (position hash).
+CHM_SHEET_MAX_SLOPE = 0.62     # tan of the steepest canopy triangle kept (~32 deg)
+CHM_SHEET_INSET_M = 1.5        # canopy triangles touching the real stand outline are left out
+CHM_U_SCALE = (0.45, 1.7)      # limits of the picture scale along the wall
+CHM_TOP_JITTER = 0.06
+# Round 2 (critic r5; WORKING_VALUE). (a) The wall / rib tops came from the dominant height = the tallest crown in a
+# 12 m window: every tall tree made a 12 m plateau and a mature stand a ruler line. They now take the crown top of the
+# single 4 m cell under the wall point (local maxima kept as measured), not lower than CHM_LINE_FLOOR x the dominant
+# height (a dip between two crowns, not a hole to the ground that would squeeze the picture flat).
+CHM_LINE_FLOOR = 0.82      # 0.70 in the first build of round 2: wall points 6 m apart alternating 0.7 / 1.0 drew a
+#                            saw of equal cones (critic: "stumps after a felling", dw671-tykocin-03 fh_side_b)
+# (b) Edge from the height gradient of the model: where the crowns come down towards the stand outline the OUTER wall
+# follows them down to CHM_EDGE_FLOOR x the height of the stand behind it (Chm.stand, ~28 m window), the second wall
+# 6 m further in keeps CHM_LINE_FLOOR - a stand ends in a step of lower edge trees where the survey has one, in a wall
+# of pines where it has not.
+CHM_EDGE_FLOOR = 0.45
+# (c) Irregular block outline: outer wall points move into the stand by 0 .. CHM_EDGE_WOBBLE_M (smooth noise of the
+# absolute position, 0 on cell borders so the neighbour cell continues the line) - a stand side was one flat plane
+# with a ruler-straight end. Corners step down over three wall points either side instead of two.
+CHM_EDGE_WOBBLE_M = 3.5
+CHM_EDGE_WOBBLE_PERIOD_M = 22.0
+CHM_CORNER = (0.50, 0.66, 0.82, 0.93)
+# (d) Tone: the wall normal leaned 27 deg up along the whole height, so a stand side was one dark tone from the
+# boles to the tips. The top row leans CHM_NORMAL_UP[1] (crowns take sky and sun light), the bottom row
+# CHM_NORMAL_UP[0] (boles in the shade of the stand): z component against a unit horizontal normal.
+CHM_NORMAL_UP = (0.25, 1.6)
+
+
+def _r2():
+    """KAMION_FOREST_CHM_R2=0: round 1 (r5) geometry on a tile with a height model - ablation for renders / budgets."""
+    return os.environ.get("KAMION_FOREST_CHM_R2", "1") != "0"
 
 
 def _vnoise2(x, y, period, salt=""):
@@ -81,6 +146,10 @@ def _vnoise2(x, y, period, salt=""):
         return int(hashlib.sha1(f"fh:{salt}:{i}:{j}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
     return ((h(ix, iy) * (1 - tx) + h(ix + 1, iy) * tx) * (1 - ty)
             + (h(ix, iy + 1) * (1 - tx) + h(ix + 1, iy + 1) * tx) * ty)
+
+
+def _hash01(key):
+    return int(hashlib.sha1(key.encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
 
 
 def _skirt_keep(a, b):
@@ -112,43 +181,73 @@ def _lin_to_srgb(c):
     return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(np.maximum(c, 0.0), 1.0 / 2.4) - 0.055)
 
 
-def haze_textures(root=None, log=print) -> dict:
-    """ADR 0330: write art-source/world/vegetation/forest_edge_<mix><suffix>.png from the baked edge textures (only
-    when missing or out of date: the source sha256 is kept in forest_edge_haze.json). Deterministic."""
+# farfield-low-s24 (ADR 0330 addendum): the far-field sectors keep ONE curtain primitive on both tiers
+# (test_far_field: <= 2 submeshes per sector) - the 3 mixes x 3 haze bands live in one atlas, slots stacked in v
+# (v measured from the bottom of the PNG, as the edge textures), each slot = the whole edge texture squeezed to
+# 1/9 of the height minus FAR_ATLAS_PAD transparent rows above and below (no mip bleed between slots at the far
+# distances). Normal / visibility atlas with the same fractional layout. Deterministic, rebuilt only when a source
+# changes (sha256 in forest_edge_far_atlas.json).
+FAR_ATLAS_SLOTS = tuple((mix, suf) for mix in HAZE_MIXES for suf in ("",) + tuple(HAZE_SUFFIX_K))
+FAR_ATLAS_SIZE = (1024, 2048)          # albedo w x h; the normal atlas is half of it
+FAR_ATLAS_PAD = 4                      # transparent rows above / below each slot (albedo atlas)
+FAR_ATLAS_MAT = "forest_edge_mixed_far_atlas"   # name keeps "forest_edge_mixed": canopy policy, runtime swap
+
+
+def far_atlas_slot_v(mix: str, suf: str) -> tuple[float, float]:
+    """(v0, v1) of a slot, v from the bottom of the atlas."""
+    k = FAR_ATLAS_SLOTS.index((mix if mix in HAZE_MIXES else "mixed", suf))
+    h = FAR_ATLAS_SIZE[1]
+    r0 = round(k * h / len(FAR_ATLAS_SLOTS)) + FAR_ATLAS_PAD
+    r1 = round((k + 1) * h / len(FAR_ATLAS_SLOTS)) - FAR_ATLAS_PAD
+    return r0 / h, r1 / h
+
+
+def _haze(im, k):
+    out = im.copy()
+    lin = _srgb_to_lin(im[..., :3])
+    out[..., :3] = _lin_to_srgb(lin * (1.0 - k) + np.asarray(HAZE_ALBEDO)[None, None, :] * k)
+    return out
+
+
+def far_atlas(root=None, log=print) -> dict:
+    """Write art-source/world/vegetation/forest_edge_mixed_far_atlas.png (+ _n) from the baked edge textures."""
     from PIL import Image
     root = root or pipeline.REPO
     vdir = root / "art-source" / "world" / "vegetation"
-    meta_p = vdir / "forest_edge_haze.json"
+    meta_p = vdir / "forest_edge_far_atlas.json"
     meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
-    want = {"schema": "truck-sim-pl/forest-edge-haze/1", "adr": "0330", "haze_albedo_linear": list(HAZE_ALBEDO),
-            "k": HAZE_SUFFIX_K, "sources": {}}
-    wrote = []
+    srcs = {}
     for mix in HAZE_MIXES:
-        src = vdir / f"forest_edge_{mix}.png"
-        if not src.exists():
-            continue
-        sha = hashlib.sha256(src.read_bytes()).hexdigest()
-        want["sources"][src.name] = sha
-        stale = (meta.get("sources", {}).get(src.name) != sha or meta.get("k") != HAZE_SUFFIX_K
-                 or meta.get("haze_albedo_linear") != list(HAZE_ALBEDO))
-        im = None
-        for suf, k in HAZE_SUFFIX_K.items():
-            dst = vdir / f"forest_edge_{mix}{suf}.png"
-            if dst.exists() and not stale:
+        for f in (f"forest_edge_{mix}.png", f"forest_edge_{mix}_n.png"):
+            if (vdir / f).exists():
+                srcs[f] = hashlib.sha256((vdir / f).read_bytes()).hexdigest()
+    want = {"schema": "truck-sim-pl/forest-edge-far-atlas/1", "adr": "0330", "haze_albedo_linear": list(HAZE_ALBEDO),
+            "k": HAZE_SUFFIX_K, "slots": [list(x) for x in FAR_ATLAS_SLOTS], "size": list(FAR_ATLAS_SIZE),
+            "pad": FAR_ATLAS_PAD, "sources": srcs}
+    out_a, out_n = vdir / f"{FAR_ATLAS_MAT}.png", vdir / f"{FAR_ATLAS_MAT}_n.png"
+    if meta == want and out_a.exists() and out_n.exists():
+        return {"wrote": []}
+    W, H = FAR_ATLAS_SIZE
+    for dst, scale, normal in ((out_a, 1, False), (out_n, 2, True)):
+        w, h = W // scale, H // scale
+        atlas = np.zeros((h, w, 4), np.float64)
+        if normal:
+            atlas[..., :] = (0.5, 0.5, 1.0, 1.0)      # flat normal, full visibility in the pads
+        for mix, suf in FAR_ATLAS_SLOTS:
+            f = vdir / (f"forest_edge_{mix}_n.png" if normal else f"forest_edge_{mix}.png")
+            if not f.exists():
                 continue
-            if im is None:
-                im = np.asarray(Image.open(src).convert("RGBA"), dtype=np.float64) / 255.0
-            out = im.copy()
-            lin = _srgb_to_lin(im[..., :3])
-            lin = lin * (1.0 - k) + np.asarray(HAZE_ALBEDO)[None, None, :] * k
-            out[..., :3] = _lin_to_srgb(lin)
-            Image.fromarray(np.clip(np.round(out * 255.0), 0, 255).astype(np.uint8), "RGBA").save(dst, optimize=True)
-            wrote.append(dst.name)
-    if meta != want:
-        meta_p.write_text(json.dumps(want, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    if wrote:
-        log("forest edge haze textures", wrote)
-    return {"wrote": wrote}
+            v0, v1 = far_atlas_slot_v(mix, suf)
+            r0, r1 = int(round(v0 * h)), int(round(v1 * h))       # rows from the bottom
+            im = Image.open(f).convert("RGBA").resize((w, r1 - r0), Image.LANCZOS)
+            a = np.asarray(im, np.float64) / 255.0
+            if not normal and suf:
+                a = _haze(a, HAZE_SUFFIX_K[suf])
+            atlas[h - r1:h - r0] = a                               # image rows run from the top
+        Image.fromarray(np.clip(np.round(atlas * 255.0), 0, 255).astype(np.uint8), "RGBA").save(dst, optimize=True)
+    meta_p.write_text(json.dumps(want, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    log("forest edge far atlas", [out_a.name, out_n.name])
+    return {"wrote": [out_a.name, out_n.name]}
 
 
 def materials():
@@ -157,12 +256,10 @@ def materials():
         out[f"forest_edge_{mix}"] = {"color": [1, 1, 1], "rough": 0.95, "alpha_cutoff": 0.5, "hlod": True,
                                      "texture_ref": TEX_REF.format(f"forest_edge_{mix}"),
                                      "normal_ref": TEX_REF.format(f"forest_edge_{mix}_n")}
-        for suf in HAZE_SUFFIX_K:      # ADR 0330: far-field bands (same normal / visibility map)
-            out[f"forest_edge_{mix}{suf}"] = {"color": [1, 1, 1], "rough": 0.95, "alpha_cutoff": 0.5, "hlod": True,
-                                              "texture_ref": TEX_REF.format(f"forest_edge_{mix}{suf}"),
-                                              "normal_ref": TEX_REF.format(f"forest_edge_{mix}_n")}
         out[f"forest_canopy_{mix}"] = {"color": [1, 1, 1], "rough": 0.95, "hlod": True,
                                        "texture_ref": TEX_REF.format(f"forest_canopy_{mix}")}
+    out[FAR_ATLAS_MAT] = {"color": [1, 1, 1], "rough": 0.95, "alpha_cutoff": 0.5, "hlod": True,
+                          "texture_ref": TEX_REF.format(FAR_ATLAS_MAT), "normal_ref": TEX_REF.format(f"{FAR_ATLAS_MAT}_n")}
     return out
 
 
@@ -193,12 +290,14 @@ def cell_box(ci, cj, half):
     return box(e0, n1 - CELL_M, e0 + CELL_M, n1)
 
 
-def build(trees, forests, no_forest, zground, half, report):
+def build(trees, forests, no_forest, zground, half, report, chm=None):
     """trees: instance dicts (forest trees carry "fk": mix); forests: [(polygon, mix)];
     no_forest: geometry where no stand can be (roads, yards, buildings + clearance); zground(e, n) -> ground z.
     Returns {cell id: {"chunk": (ci, cj), "bbox": [e0, n0, e1, n1], "prims": [...], "tris": int, "trees": int}}
-    and tags the trees of every HLOD cell with "fc"."""
+    and tags the trees of every HLOD cell with "fc". chm (ADR 0339): streetscape.forest_chm.Chm or None."""
     fh = bake_info()
+    r2 = chm is not None and _r2()
+    canopy_k = CHM_CANOPY_K if r2 else 0.80
     ft = [t for t in trees if t.get("fk")]
     if not ft or not forests:
         report["forest_hlod"] = {"cells": 0}
@@ -218,7 +317,7 @@ def build(trees, forests, no_forest, zground, half, report):
     # down to 2-3 m at the stand edge and it showed as a sloping green sheet (v3.1 render r4)
     # ADR 0187: "stand trees" by role, not by height (a low stand - young wood, allotment gardens - has canopy trees
     # under 8 m; with the height test its cells fell back to ground + 10 m)
-    from .vegetation import CANOPY_SPECIES
+    from .vegetation import CANOPY_SPECIES, chm_cap_m
     tall = np.array([t["p"][5:] in CANOPY_SPECIES and not str(t.get("src", "")).endswith((":edge", ":under", ":floor"))
                      and (t["h"] >= 8.0 or str(t.get("src", "")).startswith("override:")) for t in ft])
     if not tall.any():
@@ -231,10 +330,18 @@ def build(trees, forests, no_forest, zground, half, report):
     H = np.array([t["h"] for t in ft])[tall]
     kd = cKDTree(Pc)
 
-    def canopy_z(Q):
+    def canopy_z(Q, mix=None):
         Q = np.asarray(Q, float).reshape(-1, 2)
         out = np.empty(len(Q))
+        measured = np.zeros(len(Q), bool)
+        if chm is not None and len(Q):
+            dom, st_, _, ins = chm.sample(Q)
+            measured = ins & (dom >= CHM_TRUST_M)
+            out[measured] = (np.asarray(zground(Q[measured, 0], Q[measured, 1]), float) + canopy_k * dom[measured]
+                             * np.minimum(1.0, cap_of.get(mix, cap_all) / np.maximum(st_[measured], 1e-6)))
         for k, q in enumerate(Q):
+            if measured[k]:
+                continue
             idx = kd.query_ball_point(q, CROWN_R)
             if idx:
                 d = np.hypot(*(Pc[idx] - q).T)
@@ -250,6 +357,33 @@ def build(trees, forests, no_forest, zground, half, report):
         dd, ii = kd.query(q, k=12, distance_upper_bound=15.0)
         ii = ii[np.isfinite(dd)]
         return float(np.median(H[ii])) if len(ii) else float(np.median(H))
+
+    cap_of = {m: chm_cap_m(m) for m in ("conifer", "mixed", "broadleaf")} if r2 else {}
+    cap_all = max(cap_of.values()) if cap_of else 1e9
+
+    def wall_h(q, edge_info, mix, measured_only=False, floor=CHM_LINE_FLOOR):
+        """Height of the wall quad at q: the trees of the edge picture stand as high as the stand does there."""
+        if chm is not None:                 # ADR 0339: the measured crown tops at the wall, else the stand behind it
+            dom, stand, _, ins = chm.sample(q)
+            if ins[0] and max(dom[0], stand[0]) >= CHM_TRUST_M:
+                h_ = float(dom[0] if dom[0] >= CHM_TRUST_M else stand[0])
+                if r2 and dom[0] >= CHM_TRUST_M:    # r2: the single cell under the point, see CHM_LINE_FLOOR
+                    h_ = max(float(chm.cell_top(q)[0][0]), floor * h_)
+                if r2 and floor < CHM_LINE_FLOOR:   # outer wall: not lower than CHM_EDGE_FLOOR x the stand behind it
+                    h_ = max(h_, floor * float(stand[0]))
+                cap_ = cap_of.get(mix, cap_all)     # r2: a stand taller than the library shows, see vegetation
+                if stand[0] > cap_:
+                    h_ *= cap_ / float(stand[0])
+                return min(h_, cap_ * 1.12) / CHM_WALL_TOP_FRAC.get(mix, 0.83)
+            if measured_only:
+                return None
+            # no crowns measured here (a small hole, a cell outside the mask of the model): the generated trees
+            # around the point in the same scale, and a low wall where none stands within 15 m (the class formula
+            # below takes the median of the whole tile there - a 40 m spike in a gap)
+            dd, ii = kd.query(np.asarray(q, float).reshape(2), k=12, distance_upper_bound=15.0)
+            ii = ii[np.isfinite(dd)]
+            return (float(np.percentile(H[ii], 90)) if len(ii) else CHM_TRUST_M) / CHM_WALL_TOP_FRAC.get(mix, 0.83)
+        return None if measured_only else edge_info["h_m"] * h_local(q) / edge_info["h_median_m"]
 
     # forest union per mix (each cell takes the mix with the largest area in it)
     fu = {}
@@ -279,11 +413,11 @@ def build(trees, forests, no_forest, zground, half, report):
             continue
         T2 = np.concatenate(T2)
         XY, inv = np.unique(np.round(T2.reshape(-1, 2), 3), axis=0, return_inverse=True)
-        Z = canopy_z(XY)
+        Z = canopy_z(XY, mix)
         # ADR 0324: the canopy surface rolls off at a real stand edge (not at a cell border: the neighbour cell
         # continues it) - a cell seen from the side or from above was a box with a flat lid and vertical faces
         outer_b = piece.boundary.difference(cb.exterior.buffer(0.1))
-        if not outer_b.is_empty:
+        if not outer_b.is_empty and chm is None:
             d_edge = shapely.distance(shapely.points(XY), outer_b)
             near = d_edge < CANOPY_EDGE_M
             if near.any():
@@ -293,8 +427,21 @@ def build(trees, forests, no_forest, zground, half, report):
                 k_ = 1.0 - (1.0 - k_) * (1.0 - d_edge[near] / CANOPY_EDGE_M)
                 Z[near] = zg_c + (Z[near] - zg_c) * k_
         V = np.column_stack([XY, Z])
-        prims.append({"V": V, "T": inv.reshape(-1, 3), "UV": XY / Wt, "mat": f"forest_canopy_{mix}",
-                      "N": np.tile([0.0, 0.0, 1.0], (len(V), 1))})
+        Tc = inv.reshape(-1, 3)
+        if chm is not None:                 # ADR 0339: no steep canopy triangles (see CHM_SHEET_MAX_SLOPE)
+            tv = V[Tc]
+            nrm_t = np.cross(tv[:, 1] - tv[:, 0], tv[:, 2] - tv[:, 0])
+            flat = np.hypot(nrm_t[:, 0], nrm_t[:, 1]) <= CHM_SHEET_MAX_SLOPE * np.abs(nrm_t[:, 2])
+            if not outer_b.is_empty:        # r3 (tykocin-03 fh_side_b): the sheet ended ON the stand outline and its
+                on_edge = shapely.distance(shapely.points(XY), outer_b) < CHM_SHEET_INSET_M     # last triangles stuck
+                flat &= ~on_edge[Tc].any(axis=1)                    # out past the lower wall crowns as flat blades
+            if not flat.all():
+                Tc = Tc[flat]
+                used, new = np.unique(Tc, return_inverse=True)
+                V, XY, Tc = V[used], XY[used], new.reshape(-1, 3)
+        if len(Tc):                         # (a narrow strip of a stand can lose its whole sheet: walls and ribs only)
+            prims.append({"V": V, "T": Tc, "UV": XY / Wt, "mat": f"forest_canopy_{mix}",
+                          "N": np.tile([0.0, 0.0, 1.0], (len(V), 1))})
         # walls
         Vw, Tw, UVw, Nw = [], [], [], []
         bnd = piece.boundary
@@ -333,8 +480,29 @@ def build(trees, forests, no_forest, zground, half, report):
                     q = mid - nl * 1.0 if left_in else mid + nl * 1.0
                     nb = cell_of(q[0], q[1], half)
                     inner[i] = nb in hlod and nb != (ci, cj)          # tile border: outer wall
-            hw = np.array([edge_info["h_m"] * h_local(p) / edge_info["h_median_m"] for p in pts])
-            hw *= np.array([TOP_VAR[0] + (TOP_VAR[1] - TOP_VAR[0]) * _vnoise2(p[0], p[1], TOP_NOISE_M) for p in pts])
+            hw = np.array([wall_h(p, edge_info, mix) for p in pts])
+            if r2:                          # r2: outer wall points follow the crowns down to the edge, and move in
+                outer_pt = np.ones(len(pts), bool)
+                outer_pt[:-1] &= ~inner
+                outer_pt[1:] &= ~inner
+                on_border = shapely.distance(shapely.points(pts), cbl) < 0.05
+                nrm_pt = np.zeros((len(pts), 2))
+                nrm_pt[:-1] += outw
+                nrm_pt[1:] += outw
+                if float(np.hypot(*(pts[0] - pts[-1]))) < 1e-6 and nseg >= 2:
+                    nrm_pt[0] = nrm_pt[-1] = outw[0] + outw[-1]
+                    outer_pt[0] = outer_pt[-1] = not (inner[0] or inner[-1])
+                nrm_pt /= np.maximum(np.hypot(nrm_pt[:, 0], nrm_pt[:, 1]), 1e-9)[:, None]
+                move = outer_pt & ~on_border
+                wob = np.array([CHM_EDGE_WOBBLE_M * _vnoise2(p[0], p[1], CHM_EDGE_WOBBLE_PERIOD_M, "wob") for p in pts])
+                pts = pts - nrm_pt * (wob * move)[:, None]
+                zg = zground(pts[:, 0], pts[:, 1]) + edge_info["z0_m"]
+                for k_ in np.nonzero(outer_pt)[0]:      # the crowns measured where the wall stands
+                    hw[k_] = wall_h(pts[k_], edge_info, mix, floor=CHM_EDGE_FLOOR)
+            tv = CHM_TOP_VAR if chm is not None else TOP_VAR
+            hw *= np.array([tv[0] + (tv[1] - tv[0]) * _vnoise2(p[0], p[1], TOP_NOISE_M) for p in pts])
+            if chm is not None:
+                hw *= np.array([1.0 + CHM_TOP_JITTER * (2.0 * _hash01(f"tj:{p[0]:.1f}:{p[1]:.1f}") - 1.0) for p in pts])
             # ADR 0187: where the outer stand edge turns sharply (end of a belt, corner of a block) the wall steps
             # down, so a stand seen end-on does not finish in a full-height vertical cut ("theatre flat")
             if nseg >= 2:
@@ -350,10 +518,14 @@ def build(trees, forests, no_forest, zground, half, report):
                     if inner[a_] or inner[b_]:
                         continue
                     if float(dv[a_] @ dv[b_]) < CORNER_COS:
-                        for q, k_ in ((p, CORNER_DROP), (p - 1, 0.5 + 0.5 * CORNER_DROP), (p + 1, 0.5 + 0.5 * CORNER_DROP),
-                                      (p - 2, 0.2 + 0.8 * CORNER_DROP + 0.12), (p + 2, 0.2 + 0.8 * CORNER_DROP + 0.12)):
+                        steps = ((p, CORNER_DROP), (p - 1, 0.5 + 0.5 * CORNER_DROP), (p + 1, 0.5 + 0.5 * CORNER_DROP),
+                                 (p - 2, 0.2 + 0.8 * CORNER_DROP + 0.12), (p + 2, 0.2 + 0.8 * CORNER_DROP + 0.12))
+                        if r2:                  # r2: a longer, lower step (see CHM_CORNER)
+                            steps = tuple((p + sg * d_, k_) for d_, k_ in enumerate(CHM_CORNER) for sg in (-1, 1)
+                                          if d_ or sg > 0)
+                        for q, k_ in steps:
                             if 0 <= q < len(pts):
-                                hw[q] = min(hw[q], k_ * edge_info["h_m"] * h_local(pts[q]) / edge_info["h_median_m"])
+                                hw[q] = min(hw[q], k_ * wall_h(pts[q], edge_info, mix))
                 if closed:
                     hw[-1] = hw[0] = min(hw[0], hw[-1])
 
@@ -373,13 +545,21 @@ def build(trees, forests, no_forest, zground, half, report):
                 nrm /= np.maximum(np.hypot(nrm[:, 0], nrm[:, 1]), 1e-9)[:, None]
                 n3 = np.column_stack([nrm, np.full(len(idx), 0.5)])
                 n3 /= np.linalg.norm(n3, axis=1)[:, None]
+                n3b = n3t = n3
+                if r2:                      # r2: tone from the boles to the crown tips (see CHM_NORMAL_UP)
+                    n3b = np.column_stack([nrm, np.full(len(idx), CHM_NORMAL_UP[0])])
+                    n3t = np.column_stack([nrm, np.full(len(idx), CHM_NORMAL_UP[1])])
+                    n3b /= np.linalg.norm(n3b, axis=1)[:, None]
+                    n3t /= np.linalg.norm(n3t, axis=1)[:, None]
                 base = len(Vw)
                 k = len(idx)
                 Vw += [[pts[p][0], pts[p][1], zg[p]] for p in idx] + [[pts[p][0], pts[p][1], t] for p, t in zip(idx, wtop)]
                 us = u0 + s[idx] / Wt
+                if chm is not None:         # ADR 0339: the picture keeps its proportions (see CHM_U_SCALE)
+                    us = u0 + s[idx] / (Wt * float(np.clip(np.median(hw[idx]) / edge_info["h_m"], *CHM_U_SCALE)))
                 vm = edge_v_main(edge_info)
                 UVw += [[u, 0.0] for u in us] + [[u, vm * (t - zg[p]) / hw[p]] for u, p, t in zip(us, idx, wtop)]
-                Nw += list(n3) + list(n3)
+                Nw += list(n3b) + list(n3t)
                 for m_ in range(k - 1):
                     b0, b1, t0, t1 = base + m_, base + m_ + 1, base + k + m_, base + k + m_ + 1
                     if face[i] > 0:
@@ -392,11 +572,18 @@ def build(trees, forests, no_forest, zground, half, report):
                     zb_ = zground(qb[:, 0], qb[:, 1]) + edge_info["z0_m"]
                     hb_ = hw[idx] * np.array([BACK_H[0] + (BACK_H[1] - BACK_H[0]) * _vnoise2(a[0], a[1], TOP_NOISE_M * 0.6, "b")
                                               for a in qb])
+                    if chm is not None:     # ADR 0339: the back wall has the measured tops of its own line
+                        for kb, a in enumerate(qb):
+                            hm = wall_h(a, edge_info, mix, measured_only=True)
+                            if hm is not None:
+                                hb_[kb] = min(hm * (CHM_BACK_VAR[0] + (CHM_BACK_VAR[1] - CHM_BACK_VAR[0])
+                                                    * _vnoise2(a[0], a[1], TOP_NOISE_M * 0.6, "b")),
+                                              max(hw[idx[kb]] * BACK_H[1], hm * CHM_BACK_VAR[0]))
                     base = len(Vw)
                     Vw += [[a[0], a[1], z_] for a, z_ in zip(qb, zb_)] + [[a[0], a[1], z_ + h_] for a, z_, h_ in zip(qb, zb_, hb_)]
                     usb = us + 0.53
                     UVw += [[u, 0.0] for u in usb] + [[u, vm] for u in usb]
-                    Nw += list(n3) + list(n3)
+                    Nw += list(n3b) + list(n3t)
                     for m_ in range(k - 1):
                         b0, b1, t0, t1 = base + m_, base + m_ + 1, base + k + m_, base + k + m_ + 1
                         if face[i] > 0:
@@ -415,7 +602,7 @@ def build(trees, forests, no_forest, zground, half, report):
                     Vw += [[a[0], a[1], z_] for a, z_ in zip(q, zq)] + [[a[0], a[1], z_ + h_] for a, z_, h_ in zip(q, zq, hq)]
                     us2 = us + 0.37
                     UVw += [[u, 1.0] for u in us2] + [[u, vm] for u in us2]
-                    Nw += list(n3) + list(n3)
+                    Nw += list(n3b) + list(n3t)
                     for m_ in range(k - 1):
                         if not _skirt_keep(pts[idx[m_]], pts[idx[m_ + 1]]):
                             continue
@@ -425,9 +612,50 @@ def build(trees, forests, no_forest, zground, half, report):
                         else:
                             Tw += [[b0, t1, b1], [b0, t0, t1]]
                 i = j + 1
+        if chm is not None:                 # ADR 0339: ribs (see RIB_M)
+            ce0, cn0, ce1, cn1 = cb.bounds
+            vm = edge_v_main(edge_info)
+            for axis in (0, 1):
+                lo, hi = (ce0, ce1) if axis == 0 else (cn0, cn1)
+                for c0 in np.arange(math.floor(lo / RIB_M) * RIB_M + RIB_M, hi - 1e-6, RIB_M):
+                    if c0 - lo < 1e-6:
+                        continue                          # the cell border has its own (inner) wall
+                    ln = (shapely.LineString([(c0, cn0), (c0, cn1)]) if axis == 0
+                          else shapely.LineString([(ce0, c0), (ce1, c0)]))
+                    inter = shapely.intersection(piece, ln)
+                    for seg in getattr(inter, "geoms", [inter]):
+                        if seg.geom_type != "LineString" or seg.length < RIB_MIN_LEN_M:
+                            continue
+                        k = max(1, int(math.ceil(seg.length / RIB_SEG_M)))
+                        sc = np.asarray(seg.coords)
+                        rp = sc[0][None, :] + (sc[-1] - sc[0])[None, :] * (np.arange(k + 1) / k)[:, None]
+                        # the ribs meander (smooth noise of the absolute position): from a bridge or a hill straight
+                        # lines every 16 m would read as a waffle of hedges
+                        rp[:, axis] += np.array([(_vnoise2(q_[0], q_[1], RIB_WAVE_M, f"w{axis}") - 0.5) * 2.0 * RIB_WAVE_AMP_M
+                                                 for q_ in rp])
+                        hr_ = np.array([wall_h(q_, edge_info, mix, measured_only=True) or 0.0 for q_ in rp])
+                        if hr_.max() <= 0.0:
+                            continue
+                        hr_ *= np.array([CHM_TOP_VAR[0] + (CHM_TOP_VAR[1] - CHM_TOP_VAR[0])
+                                         * _vnoise2(q_[0], q_[1], TOP_NOISE_M, "r") for q_ in rp])
+                        hr_ *= np.array([1.0 + CHM_TOP_JITTER * (2.0 * _hash01(f"tj:{q_[0]:.1f}:{q_[1]:.1f}") - 1.0) for q_ in rp])
+                        hr_ = np.maximum(hr_, 2.0)        # no crowns measured at this point: the rib runs out low
+                        zr = zground(rp[:, 0], rp[:, 1]) + edge_info["z0_m"]
+                        along = rp[:, 1 - axis]
+                        us = (along / (Wt * float(np.clip(np.median(hr_) / edge_info["h_m"], *CHM_U_SCALE)))
+                              + (int(hashlib.sha1(f"rib:{axis}:{c0:.0f}".encode()).hexdigest()[:6], 16) % 997) / 997.0)
+                        base = len(Vw)
+                        Vw += [[q_[0], q_[1], z_] for q_, z_ in zip(rp, zr)] + [[q_[0], q_[1], z_ + h_] for q_, z_, h_ in zip(rp, zr, hr_)]
+                        UVw += [[u, 0.0] for u in us] + [[u, vm] for u in us]
+                        Nw += [[0.0, 0.0, 1.0]] * (2 * (k + 1))
+                        for m_ in range(k):
+                            b0, b1, t0, t1 = base + m_, base + m_ + 1, base + k + 1 + m_, base + k + 2 + m_
+                            Tw += [[b0, b1, t1], [b0, t1, t0]]
         if Tw:
             prims.append({"V": np.array(Vw), "T": np.array(Tw), "UV": np.array(UVw), "N": np.array(Nw),
                           "mat": f"forest_edge_{mix}"})
+        if not prims:
+            continue
         cid = f"{ci}_{cj}"
         tris = int(sum(len(p["T"]) for p in prims))
         n_tris += tris

@@ -21,7 +21,7 @@ namespace Game.UI.Driving
     /// alt-ui-polish-s23 (int-ui-s23 §7 p.4-6): the telltale row is the top row of the same panel (arrows inside it, a
     /// hairline between the rows), the "Panel" button hangs on the block's right edge in the same matte colour; in the
     /// cab with live instruments the extended detail shows only its own row, right of the wheel (no second speed);
-    /// mirror frames are a thin housing edge (<see cref="DesktopHudLayout.MirrorBezel"/>, <see cref="UiPalette.MirrorBezel"/>).
+    /// mirror windows are convex glass in a housing ring (ADR 0340: <see cref="MirrorWindowArt"/>, <see cref="UiPalette.MirrorBezel"/>).
     /// </summary>
     public sealed partial class DrivingHud
     {
@@ -207,6 +207,12 @@ namespace Game.UI.Driving
             if (!screenChanged && m_DValid && m_DesktopApplied && d.SameAs(m_DIn) && m_DPrefsVersion == HudPreferences.Version) return;
             m_DIn = d; m_DValid = true; m_DPrefsVersion = HudPreferences.Version;
             DesktopHudLayout.Solve(d, out m_D);
+            // ADR 0342: the class II texture follows the window (PC High / Ultra: rows per window pixel row); 0 = no window shown.
+            {
+                Rect mw = m_D.ShowMirrorLeft ? m_D.MirrorLeft : m_D.ShowMirrorRight ? m_D.MirrorRight : default;
+                Game.Core.MirrorOverrides.WindowPixelHeight = mw.height > 0f
+                    ? Mathf.Max(0f, mw.height - 2f * DesktopHudLayout.MirrorBezel) * m_View.PixelsPerUnit : 0f;
+            }
 
             if (!m_DesktopApplied) ApplyFormFactor(true);
             SetRect(m_DStrip, m_D.Strip);
@@ -277,19 +283,10 @@ namespace Game.UI.Driving
             if (m_DStrip != null) m_DStrip.gameObject.SetActive(desktop && m_D.ShowStrip);
             if (m_DTell != null) m_DTell.gameObject.SetActive(desktop);
             if (!desktop && !m_DevToggleRt.gameObject.activeSelf) m_DevToggleRt.gameObject.SetActive(true);
-            float bezel = desktop ? DesktopHudLayout.MirrorBezel : 5f;
-            MirrorBezelStyle(m_MirrorLGo, bezel, desktop);
-            MirrorBezelStyle(m_MirrorRGo, bezel, desktop);
+            MirrorHousingStyle(m_MirrorLGo, desktop);
+            MirrorHousingStyle(m_MirrorRGo, desktop);
             m_DValid = false;
             m_LayoutValid = false;
-        }
-
-        static void MirrorBezelStyle(GameObject go, float bezel, bool desktop)
-        {
-            var frame = go.GetComponent<Image>();
-            if (frame != null) frame.color = desktop ? P.MirrorBezel : new Color(0.03f, 0.03f, 0.035f, 0.95f);
-            var img = go.transform.childCount > 0 ? go.transform.GetChild(0) as RectTransform : null;
-            if (img != null) { img.offsetMin = new Vector2(bezel, bezel); img.offsetMax = new Vector2(-bezel, -bezel); }
         }
 
         // ------------------------------------------------------------------ values

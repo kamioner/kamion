@@ -491,12 +491,39 @@ M = {
     # scaled by set_metal); mesh UV0 = metres round the figure / up it (knyszyn_king_0325.build).
     # r3 (Unity High / clear, figure in the shade of the park limes): at metal 0.85 the bronze was a blue-black mirror of
     # the sky with white chains; an old outdoor bronze is mostly oxide - lower metal share, lighter base.
-    "monument_bronze": {"color": [0.160, 0.145, 0.125], "rough": 0.48, "metal": 0.45,
-                        "texture_set": "bronze_cast_tint", "set_tile": True, "set_metal": 0.45},
-    "monument_bronze_patina": {"color": [0.105, 0.120, 0.100], "rough": 0.78, "metal": 0.15,
-                               "texture_set": "bronze_cast_tint", "set_tile": True, "set_metal": 0.15},
-    "monument_bronze_rubbed": {"color": [0.250, 0.195, 0.125], "rough": 0.40, "metal": 0.55,
-                               "texture_set": "bronze_cast_tint", "set_tile": True, "set_metal": 0.55},
+    # ADR 0331 ("Brąz i patyna"): the ADR 0325 r3 bronze ([0.16, 0.145, 0.125], metal 0.45) rendered nearly uniform
+    # charcoal-black under the park limes: linear F0 was too dark and neutral, so cool sky ambient washed out the warm
+    # bronze hue. Real aged outdoor cast bronze has warm olive-brown metallic reflectance (high metal, medium smoothness),
+    # brighter warm rubbed bronze on convexities (nose, forehead, beard, crown rims, fold ridges) and dark matte
+    # greenish copper-carbonate/sulphate patina in cavities and drips under the ruff (COLOR_0 -> _BRONZE_PATINA).
+    # All values WORKING_VALUE calibrated visually against Commons cs20127375 / cs7518515.
+    "monument_bronze": {
+        "color": [0.26, 0.21, 0.140], "rough": 0.48, "metal": 0.72,
+        "texture_set": "bronze_cast_tint", "set_tile": True, "set_metal": 0.72, "set_smooth": 0.88,
+        "bronze_patina": {
+            "patina_color": [0.065, 0.125, 0.090], "patina_strength": 0.85,
+            "rubbed_color": [0.44, 0.34, 0.205], "rubbed_strength": 0.78,
+            "patina_smooth": 0.18, "rubbed_smooth": 0.56, "rubbed_metal": 0.85, "ao_strength": 0.46,
+        },
+    },
+    "monument_bronze_patina": {
+        "color": [0.195, 0.172, 0.122], "rough": 0.65, "metal": 0.46,
+        "texture_set": "bronze_cast_tint", "set_tile": True, "set_metal": 0.46, "set_smooth": 0.70,
+        "bronze_patina": {
+            "patina_color": [0.060, 0.132, 0.092], "patina_strength": 0.90,
+            "rubbed_color": [0.36, 0.285, 0.180], "rubbed_strength": 0.58,
+            "patina_smooth": 0.16, "rubbed_smooth": 0.48, "rubbed_metal": 0.75, "ao_strength": 0.50,
+        },
+    },
+    "monument_bronze_rubbed": {
+        "color": [0.28, 0.225, 0.150], "rough": 0.40, "metal": 0.78,
+        "texture_set": "bronze_cast_tint", "set_tile": True, "set_metal": 0.78, "set_smooth": 0.88,
+        "bronze_patina": {
+            "patina_color": [0.065, 0.125, 0.090], "patina_strength": 0.68,
+            "rubbed_color": [0.42, 0.325, 0.200], "rubbed_strength": 0.75,
+            "patina_smooth": 0.20, "rubbed_smooth": 0.56, "rubbed_metal": 0.86, "ao_strength": 0.44,
+        },
+    },
     "monument_granite": {"color": [0.215, 0.215, 0.22], "rough": 0.38, "texture_set": "granite_honed_tint",
                          "set_tile": True, "splash_h": 0.25},
     # ADR 0325: stone setts of Plac Czarnieckiego in Tykocin (art-source/world/materials/_src/sets_plaza.py). The lattice
@@ -589,6 +616,12 @@ M = {
     # ADR 0159 after4: reinforced-earth facing panels of the Biezenstwa ramps (bridge_style `wall_mat`): smooth light
     # precast concrete (Mapillary 751431972202262, sunlit: lighter than the split blocks). Colour WORKING_VALUE.
     "ramp_wall_panels": {"color": [0.42, 0.42, 0.40], "rough": 0.85, "texture_set": "concrete_panels_wall", "set_tile": True},
+    # ADR 0338: cast-in-place retaining walls of road cuttings / cut-and-cover tunnels (roads/tunnels.py WALL_MAT).
+    # UV0 = metres (u along, v up from the footing): the set carries dylatacje co 6 m, weep stains, the damp foot
+    # band; TEXCOORD_1 = (u m, 1 + m below the wall top) feeds _RUNOFF (zacieki pod krawędzią / pod płytą),
+    # `splash_h` the shader's extra soil band at the foot. Colour WORKING_VALUE (same class as ramp_wall_panels).
+    "retaining_wall": {"color": [0.42, 0.415, 0.395], "rough": 0.88, "texture_set": "retaining_wall_cast",
+                       "set_tile": True, "splash_h": 0.55, "runoff": True, "runoff_strength": 1.3},
     # far-field backdrop beyond the 2x2 km region border (ADR 0085, streetscape.far_field): one merged submesh per
     # cardinal sector with linear albedo in COLOR_0.rgb, window-mode flag in COLOR_0.a (1 = block/office grid,
     # 0.75 = ribbon windows, 0 = windowless wall/roof/plinth/chimney/pylon), and bay x storey coordinates in TEXCOORD_1.
@@ -956,3 +989,16 @@ for _k in ("office", "ribbon"):
     M[f"cladding_cassette_grey__far_{_k}"] = {
         "color": M["cladding_cassette_grey"]["color"], "rough": 0.45, "base": "cladding_cassette_grey",
         "texture_set": "facade_far", "set_tile": True, "tint_linear": True, "sky_occ": [SKY_OCC_STRUCT_X, 0.9]}
+
+# ADR 0337 (critic build #5 pkt 10): weathered matte hot-dip galvanised steel for road sign posts (Ø60.3 mm).
+# Raw `steel_galv` (metal 0.9) mirrors the sky/horizon and drops diffuse shading to 10 %, making a 60 mm post
+# lose contrast against rural green fields and overcast skies. Oxidised hot-dip zinc (metal 0.42, rough 0.62,
+# WORKING_VALUE) keeps a sunlit metallic edge and a clear shaded side, reusing the existing `furniture_galv`
+# texture for subtle zinc grain and ground-line splash (no new texture, 1 slot on sign_post = +0 draws).
+M["sign_post_galv"] = {"color": [0.36, 0.37, 0.38], "rough": 0.62, "metal": 0.42,
+                       "texture": "furniture_galv", "sky_occ": SKY_OCC_STRUCT}
+
+# ADR 0346: round straw and wrapped silage bales on rural fields of the ADR 0334 mosaic (streetscape.field_bales).
+# Single opaque atlas (`field_bale_atlas`) shared by both prototypes and both LODs (1 material = 0 extra materials
+# between variants). Rough 0.80: matt straw without specular glare and soft field-dusted stretch film. WORKING_VALUE.
+M["field_bale"] = {"color": [1.0, 1.0, 1.0], "rough": 0.80, "texture": "field_bale_atlas"}

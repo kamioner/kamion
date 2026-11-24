@@ -23,6 +23,7 @@ Ground-cover masks per terrain node -> COLOR_0 of the terrain mesh:
 from __future__ import annotations
 
 import hashlib
+import os
 
 import numpy as np
 import shapely
@@ -86,6 +87,232 @@ FLOOR_SPACING = 3.4
 # Self-seeded land (OT_PTNZ_A / OT_PTTR_A): species of the old rule -> young prototypes (same positions and draws).
 SELF_SEEDED = {"pine": "pineyoung", "birch": "birchyoung", "alder": "birchyoung", "maple": "shrub", "linden": "shrub",
                "shrub": "shrub", "spruce": "pineyoung"}
+
+
+# ADR 0339: stands of a tile with a canopy height model (Data/Regions/<id>/forest_chm.png, streetscape.forest_chm:
+# GUGiK NMPT - NMT) take their heights, openings and young growth from the laser data instead of one class range per
+# species - a stand of U(14, 24) m trees is a wall of crowns of one height (critic s24 build 5 # 7). Tiles without the
+# file keep the class rule unchanged. Authored `forest_stand` overrides win over the model. WORKING_VALUE unless noted.
+CHM_GAP_H = 3.0           # no crown this high within one 4 m cell either side: an opening (clear-cut, glade, ride)
+CHM_GAP_AREA = 300.0      # openings at least this large are cut out of the stand (HLOD, forest-floor mask)
+CHM_YOUNG_H = 9.0         # below: plantation / thicket (uprawa, mlodnik) = the young prototypes at the measured height
+CHM_YOUNG_PROTO = {"pine": "pineyoung", "spruce": "spruce", "birch": "birchyoung", "alder": "birchyoung",
+                   "maple": "birchyoung", "linden": "birchyoung"}
+# social position of a tree in the stand by a position hash: (share, height / dominant height lo, hi). The dominant
+# height is the tallest crown within ~6 m (Chm.dom), so the tallest trees of the model reach the measured tops and
+# single veterans standing above a stand (przestoje) are where the survey has them.
+CHM_CLASSES = ((0.50, 0.90, 1.00), (0.32, 0.76, 0.90), (0.18, 0.50, 0.74))
+CHM_NO_SUPPRESSED = ("pine", "birch", "alder")     # light-demanding species do not live under a closed canopy
+CHM_COVER_FULL = 0.72     # share of 1 m samples >= 5 m above ground of a closed stand; sparser cells lose trees
+CHM_THIN_MIN = 0.25
+CHM_MIN_TREE_H = 6.0
+# species in clumps instead of salt and pepper (position hash on smooth noise; the shares of MIX stay the class
+# means only roughly): Norway spruce and birch come in groups in the pine stands of Podlasie, black alder takes the
+# wet hollows and ditch lines (ols / leg) - read off the NMT as ground lower than its 120 m surroundings.
+CHM_SPRUCE_PATCH = (90.0, 0.66, 0.50)      # noise period m, threshold, share of the pines of a patch that turn spruce
+CHM_BIRCH_PATCH = (60.0, 0.72, 0.45)
+CHM_PATCH_OUT = (0.45, 0.55)               # noise below [0]: this share of the patch species is pine instead
+CHM_WET_WINDOW_M = 121
+CHM_WET_TPI_M = -1.5
+CHM_WET_ALDER = 0.70
+# Round 2 (critic r5, ADR 0339 addendum). WORKING_VALUE unless noted.
+# (1) Pine stands ("iglasty" = bor): the class mix put 10 % birch + 6 % alder / maple / linden everywhere and the patch
+# rule another 45 % of the pines of a birch patch - from the air the bor was dotted with pale broadleaf crowns. Birch is
+# an admixture of a few per cent there, in groups at the stand edge and along roads and rides; maple / linden do not
+# grow in a pine stand at all. Inside a stand (further than CHM_EDGE_ZONE_M from the forest outline and from a road /
+# yard) broadleaves outside a birch patch turn into pine and the patches are thinner.
+CHM_EDGE_ZONE_M = 30.0
+CHM_CONIFER_KEEP = {"birch": 0.12, "alder": 0.0, "maple": 0.0, "linden": 0.0}   # share kept inside, outside patches
+CHM_CONIFER_EDGE_KEEP = {"maple": 0.30, "linden": 0.30}     # share kept in the edge zone of a pine stand
+CHM_CONIFER_PATCH_SHARE = 0.20      # share of the pines of a birch patch inside a pine stand (CHM_BIRCH_PATCH: 0.45)
+CHM_CONIFER_UNDER_BIRCH = 0.30      # share of the understorey birch saplings kept inside a pine stand
+CHM_MANTLE_BIRCH = (60.0, 0.50)     # mantle of a pine stand: birch only where this noise (period m) is above [1]
+# (2) No prototype is drawn larger than CHM_MAX_SCALE x its modelled height: a 14 m birch scaled to 28-30 m had leaf
+# cards of twice the size (blurred crowns, crown area x 4). A tree whose drawn variant would exceed the limit takes a
+# variant that fits (the variants are 12-15 m / 18-22 m tall, trees_meta.json href_m), else the tallest variant at the
+# limit: broadleaves stay under a tall pine canopy as the co-dominant storey they are. Where the whole stand is
+# taller than the species can be drawn (stand height Chm.stand > limit: a 27 m alder wood, limit 21.8 m) the heights
+# are scaled by limit / stand height, so the stand keeps its relative structure; forest_hlod scales the crown line of
+# a stand of that category the same way (chm_cap_m), so walls and trees agree at the HLOD switch. The tall
+# broadleaf stands are lower than surveyed until the library has forest-grown tall variants (open point).
+CHM_MAX_SCALE = 1.45
+# critic of round 2 r1 (dw671-tykocin-03): a broadleaf wood held to 1.45 (birch 21.8 m) stood 3-4 m under its survey
+# and read as a clipped hedge. Inside a "lisciasty" stand the limit is 1.6 (birch 24.0 m, alder 22.3 m): there the
+# crowns close into one canopy, so the larger cards read less than on a lone birch among pines.
+CHM_MAX_SCALE_BROADLEAF = 1.6
+HREF_DEFAULT = {"pine": 19.0, "birch": 14.0, "alder": 13.0, "maple": 12.0, "linden": 13.5, "spruce": 21.0,
+                "pineyoung": 5.0, "birchyoung": 6.0}     # make_trees.py HREF (library without trees_meta.json)
+_HREF_CACHE = {}
+
+
+def chm_r2():
+    """KAMION_FOREST_CHM_R2=0: round 1 (r5) rules on a tile with a height model - ablation for renders / budgets."""
+    return os.environ.get("KAMION_FOREST_CHM_R2", "1") != "0"
+
+
+def proto_href(root=None):
+    """{species: [modelled height of variant 0, 1, ..]} from art-source/world/vegetation/trees_meta.json."""
+    key = str(root or "")
+    if key not in _HREF_CACHE:
+        import json
+        from roads import pipeline
+        p = (root or pipeline.REPO) / "art-source" / "world" / "vegetation" / "trees_meta.json"
+        out = {}
+        if p.exists():
+            for m in json.loads(p.read_text(encoding="utf-8")).get("trees", {}).values():
+                if "href_m" in m and "species" in m:
+                    out.setdefault(m["species"], {})[int(m["variant"])] = float(m["href_m"])
+        _HREF_CACHE[key] = {sp: [v[k] for k in sorted(v)] for sp, v in out.items()}
+    return _HREF_CACHE[key]
+
+
+def _variants(sp, v):
+    """Variants a tree of species sp drawn with variant v may take (spruce: stand forms / open form stay apart)."""
+    if sp == "spruce":
+        return (SPRUCE_OPEN,) if v == SPRUCE_OPEN else (0, 1)
+    return tuple(range(NVAR.get(sp, 3)))
+
+
+def chm_scale(fk):
+    return CHM_MAX_SCALE_BROADLEAF if fk == "broadleaf" else CHM_MAX_SCALE
+
+
+def chm_fit(t, href=None):
+    """ADR 0339 r2: variant / height of tree t so that h / href_m <= the scale limit of its stand category (t["fk"]).
+    Returns True when the height had to be cut. Position hash only."""
+    if not chm_r2():
+        return False
+    k = chm_scale(t.get("fk"))
+    sp = t["p"][5:]
+    hs = (href if href is not None else proto_href()).get(sp) or [HREF_DEFAULT.get(sp, 0.0)] * NVAR.get(sp, 3)
+    if not hs or hs[0] <= 0.0:
+        return False
+    vs = [v for v in _variants(sp, t["v"]) if v < len(hs)]
+    if not vs or (t["v"] in vs and t["h"] <= k * hs[t["v"]]):
+        return False
+    fit = [v for v in vs if t["h"] <= k * hs[v]]
+    if fit:
+        t["v"] = fit[int(_hash01(f"fv:{t['e']},{t['n']}") * len(fit)) % len(fit)]
+        return False
+    t["v"] = max(vs, key=lambda v: hs[v])
+    t["h"] = round(k * hs[t["v"]] * (0.93 + 0.07 * _hash01(f"fh:{t['e']},{t['n']}")), 1)
+    return True
+
+
+def chm_cap_m(mix, href=None):
+    """Tallest crown a stand of HLOD mix `mix` can show with the tree library (see CHM_MAX_SCALE)."""
+    hs = href if href is not None else proto_href()
+    sps = ("birch", "alder", "linden", "maple") if mix == "broadleaf" else ("pine", "spruce")
+    return chm_scale(mix) * max(max(hs.get(sp) or [HREF_DEFAULT[sp]]) for sp in sps)
+
+
+def _hash01(key):
+    return (_seed(key) % 100000) / 99999.0
+
+
+def _vnoise(x, y, period, salt):
+    """Smooth value noise 0..1 on a hash lattice of absolute region-local metres (deterministic)."""
+    fx, fy = x / period, y / period
+    ix, iy = int(np.floor(fx)), int(np.floor(fy))
+    tx, ty = fx - ix, fy - iy
+    tx, ty = tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)
+    h = lambda i, j: _hash01(f"vn:{salt}:{i}:{j}")  # noqa: E731
+    return ((h(ix, iy) * (1 - tx) + h(ix + 1, iy) * tx) * (1 - ty)
+            + (h(ix, iy + 1) * (1 - tx) + h(ix + 1, iy + 1) * tx) * ty)
+
+
+def chm_species(P, sp, fk, wet, inner=None):
+    """ADR 0339: species of the canopy candidates P regrouped into clumps (see CHM_*_PATCH) and alder in the wet
+    hollows (`wet`: bool per point). Position hashes only - the random stream of the stand is not touched.
+    inner (r2): bool per point, inside a stand (not within CHM_EDGE_ZONE_M of its outline or of a road) - there a
+    pine stand keeps only a few per cent of birch, in patches (CHM_CONIFER_*)."""
+    sp = np.array(sp, dtype=object)
+    for k, (x, y) in enumerate(np.round(P, 2)):
+        key = f"{x},{y}"
+        bor = fk == "conifer" and inner is not None and bool(inner[k])
+        if wet is not None and wet[k]:
+            u = _hash01("wet:" + key)
+            if u < CHM_WET_ALDER:
+                sp[k] = "alder"
+            elif u < CHM_WET_ALDER + 0.15 and sp[k] != "spruce":
+                sp[k] = "birch"
+            continue
+        if (fk == "conifer" and inner is not None and not bor and sp[k] in CHM_CONIFER_EDGE_KEEP
+                and _hash01("bor:" + key) >= CHM_CONIFER_EDGE_KEEP[sp[k]]):
+            sp[k] = "pine"
+            continue
+        if bor and sp[k] in CHM_CONIFER_KEEP:
+            in_patch = sp[k] == "birch" and _vnoise(x, y, CHM_BIRCH_PATCH[0], "bi") > CHM_BIRCH_PATCH[1]
+            if not in_patch and _hash01("bor:" + key) >= CHM_CONIFER_KEEP[sp[k]]:
+                sp[k] = "pine"
+                continue
+        if fk == "broadleaf" or sp[k] not in ("pine", "spruce", "birch"):
+            continue
+        # inside a patch pines turn into the patch species, outside the patches that species gives way to pine:
+        # groups instead of an even sprinkle, the shares of the class mix stay about the same
+        for other, (per, thr, share), salt in (("spruce", CHM_SPRUCE_PATCH, "sp"), ("birch", CHM_BIRCH_PATCH, "bi")):
+            v = _vnoise(x, y, per, salt)
+            if bor and other == "birch":
+                share = CHM_CONIFER_PATCH_SHARE
+            if sp[k] == "pine" and v > thr and _hash01(salt + ":" + key) < share:
+                sp[k] = other
+                break
+            if sp[k] == other and v < CHM_PATCH_OUT[0] and _hash01(salt + "o:" + key) < CHM_PATCH_OUT[1]:
+                sp[k] = "pine"
+                break
+    return sp
+
+
+def chm_canopy(trees, chm):
+    """ADR 0339: heights / prototypes of the canopy trees of one stand from the canopy height model; returns the
+    trees left standing (openings and thinned cells drop theirs) and counters. Trees outside the grid are kept."""
+    n = {"gap": 0, "thinned": 0, "young": 0, "mature": 0, "scale_capped": 0}
+    if not trees:
+        return trees, n
+    href = proto_href()
+    P = np.array([[t["e"], t["n"]] for t in trees])
+    dom, stand, cov, inside = chm.sample(P)
+    keep = []
+    r2 = chm_r2()
+    for t, d, c, ins, sh in zip(trees, dom, cov, inside, stand):
+        sp = t["p"][5:]
+        if not ins or sp not in CANOPY_SPECIES:
+            keep.append(t)
+            continue
+        key = f"{t['e']},{t['n']}"
+        if d < CHM_GAP_H:
+            n["gap"] += 1
+            continue
+        if d < CHM_YOUNG_H:
+            t["h"] = round(float(d * (0.72 + 0.28 * _hash01("yh:" + key))), 1)
+            t["p"] = f"tree_{CHM_YOUNG_PROTO[sp]}"
+            t["v"] = SPRUCE_OPEN if sp == "spruce" else 0
+            n["scale_capped"] += chm_fit(t, href)
+            n["young"] += 1
+            keep.append(t)
+            continue
+        if c < CHM_COVER_FULL and _hash01("th:" + key) > max(CHM_THIN_MIN, c / CHM_COVER_FULL):
+            n["thinned"] += 1
+            continue
+        u, acc = _hash01("cl:" + key), 0.0
+        for share, lo, hi in CHM_CLASSES:
+            acc += share
+            if u <= acc:
+                break
+        if (lo, hi) == CHM_CLASSES[-1][1:] and sp in CHM_NO_SUPPRESSED:
+            lo, hi = CHM_CLASSES[1][1:]
+        if r2:
+            # r2: a stand taller than the library can show for this species keeps its STRUCTURE - every height x
+            # (limit / stand height) - instead of all its trees cut at the limit (a ruler line of capped crowns)
+            cap = chm_scale(t.get("fk")) * max((href.get(sp) or [HREF_DEFAULT.get(sp, 99.0)])[v_] for v_ in _variants(sp, t["v"])
+                                      if v_ < len(href.get(sp) or [0.0] * 3))
+            if sh > cap:
+                d = d * cap / sh
+        t["h"] = round(float(max(CHM_MIN_TREE_H, d * (lo + (hi - lo) * _hash01("ch:" + key)))), 1)
+        n["scale_capped"] += chm_fit(t, href)
+        n["mature"] += 1
+        keep.append(t)
+    return keep, n
 
 
 def _seed(key):
@@ -271,13 +498,30 @@ def park_replacements(overrides):
             if o.get("kind") == "park_replacement"}
 
 
-def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_rows=None):
+def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_rows=None, field_plants_on=True,
+          chm=None):
     """blocked: bool grid (1 m nodes) of roads + paved + buildings (dilated). Returns instance list.
     hard (ADR 0186): the same grid before the dilation - the only clearance of authored `points_en` stems.
     tree_rows (ADR 0222, opt-in): streetscape.tree_rows.region_plan() - the rows it took over are laid out by it
-    (rhythm, set-back, sight cuts) instead of the 8 m BDOT row rule below; None = the rule unchanged."""
+    (rhythm, set-back, sight cuts) instead of the 8 m BDOT row rule below; None = the rule unchanged.
+    chm (ADR 0339, opt-in by data): streetscape.forest_chm.Chm of the tile - stand heights, openings, young growth
+    and species clumps of the BDOT forests from the canopy height model; None = the class rule unchanged."""
     out = []
     H, W = zc.shape
+    wet_grid = None
+    if chm is not None:                     # ground lower than its surroundings (alder hollows, ADR 0339)
+        zf = np.asarray(zc, np.float64)
+        wet_grid = (zf - ndimage.uniform_filter(zf, CHM_WET_WINDOW_M, mode="nearest")) < CHM_WET_TPI_M
+    chm_rep = {"stands": 0, "gap": 0, "thinned": 0, "young": 0, "mature": 0, "scale_capped": 0, "openings_m2": 0.0}
+    chm_inner = None                        # r2: the inside of the forests (see CHM_EDGE_ZONE_M), prepared geometry
+    if chm is not None and chm_r2():
+        polys = []
+        for f in src["bdot10k"]["OT_PTLZ_A"]:
+            g = PV._poly_local(f["geometry"]["coordinates"], origin)
+            polys.append(g if g.is_valid else shapely.make_valid(g))
+        if polys:
+            chm_inner = shapely.union_all(polys).buffer(-CHM_EDGE_ZONE_M)
+            shapely.prepare(chm_inner)
 
     def ok(P):
         i = np.clip(np.rint(P[:, 0] - hf.x0).astype(int), 0, W - 1)
@@ -367,8 +611,6 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
         n_stand = len(out)
         kat = f["props"].get("kategoria")
         fk = {"iglasty": "conifer", "liściasty": "broadleaf"}.get(kat, "mixed")
-        forests.append(poly)
-        forest_mix.append((poly, fk))
         rng = np.random.default_rng(_seed(f["id"]))
         rodzaj = f["props"].get("rodzaj", "las")
         sk = f["id"] if f["id"] in stands else str(f["id"]).split(":")[0]
@@ -376,9 +618,29 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
         hr = st["height_m"] if st else None
         if st:
             shit.add(sk)
+        use_chm = chm is not None and not st            # ADR 0339: an authored stand wins over the height model
+        if use_chm:                         # openings of the model are no stand: no HLOD, no forest-floor mask
+            gaps = None if poly.is_empty else chm.gaps(poly, CHM_GAP_H, CHM_GAP_AREA)
+            if gaps is not None:
+                chm_rep["openings_m2"] += float(gaps.area)
+                poly = shapely.make_valid(poly.difference(gaps))
+        forests.append(poly)
+        forest_mix.append((poly, fk))
         P = _scatter(full, st.get("spacing_m", SPACING.get(rodzaj, 4.5)) if st else SPACING.get(rodzaj, 4.5), rng)
         sp = pick(rng, st.get("mix", MIX.get(kat, MIX[None])) if st else MIX.get(kat, MIX[None]), len(P))
+        if use_chm and len(P):
+            wi = np.clip(np.rint(P[:, 0] - hf.x0).astype(int), 0, W - 1)
+            wj = np.clip(np.rint(hf.y1 - P[:, 1]).astype(int), 0, H - 1)
+            inner = None
+            if chm_inner is not None and fk == "conifer":
+                inner = shapely.contains_xy(chm_inner, P[:, 0], P[:, 1]) & ~near_road(P, CHM_EDGE_ZONE_M)
+            sp = chm_species(P, sp, fk, wet_grid[wj, wi], inner)
         emit(P, sp, rng, f"bdot:{f['id']}", 1.0 if hr else (0.7 if rodzaj == "zagajnik" else 1.0), fk=fk, hrange=hr)
+        if use_chm:
+            out[n_stand:], cn = chm_canopy(out[n_stand:], chm)
+            chm_rep["stands"] += 1
+            for k_, v_ in cn.items():
+                chm_rep[k_] += v_
         if st:
             ye_mask = np.zeros(len(out) - n_stand, bool)
             if "young_edge" in st and len(out) > n_stand:
@@ -416,6 +678,14 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
             sp = rng.choice(names, size=len(P), p=w / w.sum())
             if fk == "broadleaf":           # no conifer regeneration under a broadleaf stand
                 sp = np.array([{"spruce": "birchyoung", "pineyoung": "shrub"}.get(k, k) for k in sp])
+            if use_chm and fk == "conifer" and chm_inner is not None and len(P):
+                # r2: inside a pine stand the second storey is spruce regeneration and hazel, birch saplings are few
+                inn = shapely.contains_xy(chm_inner, P[:, 0], P[:, 1]) & ~near_road(P, CHM_EDGE_ZONE_M)
+                sp = np.array(sp, dtype=object)
+                for k_ in np.nonzero(inn & (sp == "birchyoung"))[0]:
+                    u_ = _hash01(f"ub:{round(float(P[k_, 0]), 2)},{round(float(P[k_, 1]), 2)}")
+                    if u_ >= CHM_CONIFER_UNDER_BIRCH:
+                        sp[k_] = "spruce" if u_ < 0.5 * (1.0 + CHM_CONIFER_UNDER_BIRCH) else "shrub"
             n0 = len(out)
             emit(P, sp, rng, f"bdot:{f['id']}:under", 1.0, fk=fk, spruce_v="open")
             ranged(n0, {k: v[:2] for k, v in UNDERSTOREY.items()})
@@ -440,6 +710,14 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
             names = list(table)
             w = np.array([table[k][0] for k in names])
             sp = rng.choice(names, size=len(P), p=w / w.sum()) if len(P) else []
+            if use_chm and fk == "conifer" and chm_inner is not None and len(P):
+                # r2: birch stands at the edge of a pine stand in groups, not as an even pale hem
+                sp = np.array(sp, dtype=object)
+                swap = {"birchyoung": "pineyoung" if "pineyoung" in table else "spruce", "birch": "pine"}
+                for k_ in range(len(P)):
+                    if sp[k_] in swap and swap[sp[k_]] in table and _vnoise(
+                            float(P[k_, 0]), float(P[k_, 1]), CHM_MANTLE_BIRCH[0], "mb") < CHM_MANTLE_BIRCH[1]:
+                        sp[k_] = swap[sp[k_]]
             n0 = len(out)
             emit(P, sp, rng, f"bdot:{f['id']}:edge", 1.0, fk=fk, spruce_v="open")
             ranged(n0, table)
@@ -447,6 +725,15 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
                 for t in out[n0:]:
                     if t["p"] != "tree_shrub":
                         t["h"] = round(min(t["h"], hr[1] * 0.6 * (0.5 + 0.25 * bi)), 1)
+            if use_chm and len(out) > n0:   # ADR 0339: the mantle stays under the measured stand behind it (a 12 m
+                Q = np.array([[t["e"], t["n"]] for t in out[n0:]])      # mantle before a 4 m plantation was a hedge)
+                _, st_h, _, ins = chm.sample(Q)
+                for t, h_, in_ in zip(out[n0:], st_h, ins):
+                    if in_ and t["p"] != "tree_shrub":
+                        t["h"] = round(min(t["h"], max(2.0, float(h_) * (0.45 + 0.2 * bi))), 1)
+                # no stand behind this part of the BDOT outline (the wood ends further in, a clear-cut reaches the
+                # outline): no mantle either - a line of shrubs in the open marked the map outline, not a stand edge
+                out[n0:] = [t for t, h_, in_ in zip(out[n0:], st_h, ins) if not in_ or h_ >= CHM_GAP_H]
         if cut is not None and len(out) > n_stand:
             Q = np.array([[t["e"], t["n"]] for t in out[n_stand:]])
             gone = shapely.contains_xy(cut, Q[:, 0], Q[:, 1])
@@ -475,6 +762,15 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
     report["forest_clearings"] = crep
     srep["stale"] = [{"id": st["id"], "bdot": bid} for bid, st in stands.items() if bid not in shit]
     report["forest_stands"] = srep
+    if chm is not None:                     # ADR 0339: key only on tiles with a canopy height model
+        chm_rep["openings_m2"] = round(chm_rep["openings_m2"], 1)
+        hs = [t["h"] for t in out if t.get("fk") and str(t["src"]).startswith("bdot:")
+              and not str(t["src"]).endswith((":edge", ":under", ":floor"))]
+        if hs:
+            chm_rep["canopy_h_m"] = {k_: round(float(np.percentile(hs, q_)), 1)
+                                     for k_, q_ in (("p10", 10), ("p50", 50), ("p90", 90), ("max", 100))}
+        chm_rep["source"] = {k_: chm.meta.get("source", {}).get(k_) for k_ in ("product", "fetched", "survey_date")}
+        report["forest_chm"] = chm_rep
     if parks:  # ADR 0227: key only where `kind: park_replacement` is authored (no QA diff in other regions)
         report["park_replacements"] = {"applied": sorted(parks[k] for k in park_hits),
                                        "stale": sorted(v for k, v in parks.items() if k not in park_hits)}
@@ -645,6 +941,13 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
                 P = P[u < 0.45]
             sp = pick(rng, [0.2, 0.35, 0.05, 0.05, 0.0, 0.35], len(P))
             emit(P, [SELF_SEEDED[k] for k in sp], rng, f"bdot:{f['id']}:self", 1.0)
+    # ADR 0334: scrub and lone trees on the baulks between the strips of the field mosaic, samosiew on fallow strips
+    # (positions and species from the layout hash - the same plant whichever tile builds it; one rng per plant)
+    n0 = len(out)
+    for P, sp, key, tag in (field_plants(src, origin, hf, road_dist) if field_plants_on else ()):
+        emit(P[None], [sp], np.random.default_rng(key), f"field:{tag}", 1.0)
+    report["field_plants"] = {"baulk": sum(1 for t in out[n0:] if t["src"] == "field:baulk"),
+                              "fallow": sum(1 for t in out[n0:] if t["src"] == "field:fallow")}
     # ADR 0179: authored open ground (override `kind: open_ground`, `polygons_en`: region-local E/N rings) - land the
     # orthophoto / photos show mown or bare (an airfield meadow) where the BDOT grass layers self-seed trees. Rule
     # trees inside are dropped after generation (the random streams of the features are untouched, ADR 0173);
@@ -695,6 +998,133 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
     return out, forests
 
 
+# ADR 0334: plants of the field mosaic. WORKING_VALUE (orthophoto of Knyszyn / Tykocin read by eye: scrub stands on
+# some baulks in runs of a few dozen metres, most baulks are bare grass; a lone pear / willow / birch every few hundred
+# metres; fallow strips green over with birch / pine seedlings in patches). Review fields-s24 r1: evenly scattered
+# lone saplings read as a sprinkle, so runs are rarer and denser, lone plants rarer, samosiew clustered.
+BAULK_CELL_M = 7.0              # one candidate per this length of a strip edge
+BAULK_SEG_M = 50.0              # scrub runs: a segment of a baulk is either a run or bare
+BAULK_SEG_SHARE = 0.09          # share of segments that carry a run of scrub
+BAULK_RUN_KEEP = 0.85           # candidates kept inside a run
+BAULK_LONE_KEEP = 0.004         # candidates kept on bare segments (lone shrub / tree)
+BAULK_SPECIES = (("shrub", 0.76), ("birchyoung", 0.12), ("pineyoung", 0.05), ("birch", 0.04), ("alder", 0.03))
+FALLOW_SPACING_M = 12.0
+FALLOW_KEEP = 0.30
+FALLOW_PATCH_M = 36.0           # samosiew in patches (seed trees nearby, wet hollows), not an even scatter
+FALLOW_PATCH_SHARE = 0.25
+FALLOW_SPECIES = (("birchyoung", 0.45), ("pineyoung", 0.35), ("shrub", 0.20))
+FIELD_PLANT_ROAD_M = 8.0
+FIELD_PLANT_MIN_M2 = 20000.0     # strip farms only on a BDOT polygon >= 2 ha (small grass patches are not fields)
+
+
+def _pick_species(table, u):
+    names = [n for n, _ in table]
+    c = np.cumsum([w for _, w in table])
+    return [names[min(int(np.searchsorted(c, v * c[-1], side="right")), len(names) - 1)] for v in u]
+
+
+def field_plants(src, origin, hf, road_dist=None):
+    """[(P (2,) region-local, species, rng key, tag)] for the baulks and fallow strips of the field mosaic inside
+    BDOT10k OT_PTTR_A, SELF_SEED_EDGE_M off the polygon border (the margin rule plants there) and FIELD_PLANT_ROAD_M
+    off roads / yards (road_dist: metres, 1 m grid of hf; None = no test). Deterministic: hash of the layout."""
+    feats = (src.get("bdot10k") or {}).get("OT_PTTR_A") or []
+    if not feats:
+        return []
+    polys = {r: [] for r in FIELD_FLAG_B}
+    for f in feats:
+        r = (f.get("props") or {}).get("rodzaj")
+        if r in polys:
+            g = shapely.make_valid(PV._poly_local(f["geometry"]["coordinates"], origin))
+            if g.area >= FIELD_PLANT_MIN_M2:
+                polys[r].append(g)
+    areas = {r: shapely.union_all(p) if p else shapely.Polygon() for r, p in polys.items()}
+    arable_area = areas["uprawa na gruntach ornych"]
+    all_area = shapely.union_all(list(areas.values()))
+    if all_area.is_empty:
+        return []
+    inner = all_area.buffer(-SELF_SEED_EDGE_M)
+    if inner.is_empty:
+        return []
+    shapely.prepare(inner)
+    shapely.prepare(arable_area)
+    H, W = hf.z.shape
+    x0, y1 = hf.x0, hf.y1
+    ox, oy = origin
+
+    def keep_ok(Q):
+        ins = shapely.contains_xy(inner, Q[:, 0], Q[:, 1])
+        ins &= (Q[:, 0] >= x0) & (Q[:, 0] < x0 + W - 1) & (Q[:, 1] <= y1) & (Q[:, 1] > y1 - H + 1)
+        if road_dist is not None and ins.any():
+            i = np.clip(np.rint(Q[:, 0] - x0).astype(int), 0, W - 1)
+            j = np.clip(np.rint(y1 - Q[:, 1]).astype(int), 0, H - 1)
+            ins &= road_dist[j, i] > FIELD_PLANT_ROAD_M
+        return ins
+
+    out = []
+    # --- baulks: candidates on a coarse grid snapped to the nearest strip edge, one per BAULK_CELL_M of edge
+    # (4 m grid: every 7 m x >= 22 m catchment of an edge cell holds a node at any rotation, so a cell is found by
+    # whichever tile owns its plant; the grid overhangs the tile by 25 m for the cells whose catchment crosses the seam)
+    gx, gy = np.meshgrid(np.arange(x0 - 25.0, x0 + W + 25.0, 4.0), np.arange(y1 - H - 25.0, y1 + 25.0, 4.0))
+    G = np.column_stack([gx.ravel(), gy.ravel()])
+    G = G[shapely.contains_xy(all_area, G[:, 0], G[:, 1])]
+    if len(G):
+        L = field_layout(G[:, 0] + ox, G[:, 1] + oy)
+        up = L["across"] >= 0.5 * L["w"]
+        kE = L["k"] + up
+        cell = np.floor(L["along"] / BAULK_CELL_M)
+        key = np.unique(np.column_stack([L["bid"].astype(np.float64), kE, cell]), axis=0)
+        bid, kE, cell = key[:, 0], key[:, 1], key[:, 2]
+        # edge geometry of each key from one representative point of its block (seed, th, w)
+        rep = {}
+        for b, i in zip(L["bid"], range(len(G))):
+            rep.setdefault(int(b), i)
+        ri = np.array([rep[int(b)] for b in bid])
+        th, w, sx, sy = L["th"][ri], L["w"][ri], L["sx"][ri], L["sy"][ri]
+        jit = (_u01(_h32(bid, kE * 4099 + cell, 959)) - 0.5) * 0.7 * BAULK_CELL_M
+        lat = (_u01(_h32(bid, kE * 4099 + cell, 960)) - 0.5) * 0.6
+        s_c = (cell + 0.5) * BAULK_CELL_M + jit
+        n = kE * w + lat
+        qx = sx + n * np.cos(th) - s_c * np.sin(th)
+        qy = sy + n * np.sin(th) + s_c * np.cos(th)
+        Lq = field_layout(qx, qy)
+        same = (Lq["bid"] == bid.astype(np.uint32)) & (Lq["block_edge"] > 3.0)
+        seg = np.floor(s_c / BAULK_SEG_M)
+        run = _u01(_h32(bid, kE * 4099 + seg, 961)) < BAULK_SEG_SHARE
+        u = _u01(_h32(bid, kE * 4099 + cell, 963))
+        sel = same & (u < np.where(run, BAULK_RUN_KEEP, BAULK_LONE_KEEP))
+        Q = np.column_stack([qx - ox, qy - oy])[sel]
+        ok = keep_ok(Q)
+        hs = _h32(bid[sel], kE[sel] * 4099 + cell[sel], 965)
+        sp = _pick_species(BAULK_SPECIES, _u01(hs))
+        for q, s_, h, g in zip(Q, sp, hs, ok):
+            if g:
+                out.append((q, s_, int(h), "baulk"))
+    # --- fallow strips: samosiew
+    sp_ = FALLOW_SPACING_M          # lattice in EPSG:2180 (the same nodes for every tile)
+    fx, fy = np.meshgrid(np.arange(np.floor((x0 + ox) / sp_) * sp_ - ox, x0 + W, sp_),
+                         np.arange(np.floor((y1 - H + oy) / sp_) * sp_ - oy, y1 + sp_, sp_))
+    F = np.column_stack([fx.ravel(), fy.ravel()])
+    F = F[shapely.contains_xy(arable_area, F[:, 0], F[:, 1])] if not arable_area.is_empty else F[:0]
+    if len(F):
+        ax, ay = F[:, 0] + ox, F[:, 1] + oy
+        hj = _h32(np.floor(ax), np.floor(ay), 967)
+        F = F + (np.column_stack([_u01(hj), _u01(_h32(np.floor(ax), np.floor(ay), 968))]) - 0.5) * FALLOW_SPACING_M * 0.8
+        L = field_layout(F[:, 0] + ox, F[:, 1] + oy)
+        use = field_use(L, True)
+        u = _u01(_h32(np.floor(F[:, 0] + ox), np.floor(F[:, 1] + oy), 969))
+        patch = _u01(_h32(np.floor((F[:, 0] + ox) / FALLOW_PATCH_M), np.floor((F[:, 1] + oy) / FALLOW_PATCH_M), 979))
+        sel = (use == FIELD_USES.index("fallow")) & (u < FALLOW_KEEP) & (patch < FALLOW_PATCH_SHARE) & (L["block_edge"] > 3.0)
+        sel &= np.minimum(L["across"], L["w"] - L["across"]) > 2.0
+        Q = F[sel]
+        ok = keep_ok(Q) & shapely.contains_xy(arable_area, Q[:, 0], Q[:, 1])
+        hs = _h32(np.floor(Q[:, 0] + ox), np.floor(Q[:, 1] + oy), 971)
+        sp = _pick_species(FALLOW_SPECIES, _u01(hs))
+        for q, s_, h, g in zip(Q, sp, hs, ok):
+            if g:
+                out.append((q, s_, int(h), "fallow"))
+    return out
+
+
 # ADR 0298: self-seeded trees on BDOT10k OT_PTTR_A (land in agricultural use) - margins only. WORKING_VALUE.
 SELF_SEED_EDGE_M = 8.0
 SELF_SEED_EDGE_KEEP = 0.35
@@ -711,7 +1141,7 @@ SELF_SEED_FIELD_KEEP = 0.02
 # as a function of the EPSG:2180 position only (same pattern on both sides of a tile seam). Sizes WORKING_VALUE, read
 # off the orthophoto of Knyszyn (strips 20-45 m wide, blocks 200-400 m).
 FIELD_BLOCK_M = 300.0           # mean size of a block of parallel strips, m
-FIELD_STRIP_M = (22.0, 46.0)    # strip width range per block, m
+FIELD_STRIP_M = (16.0, 40.0)    # strip width range per block, m (ADR 0334: narrower Podlasie strips)
 FIELD_BAULK_M = 1.0             # half-width of the rough baulk line between two fields, m (mask grid = 1 m)
 FIELD_BAULK_B = 0.78
 FIELD_ROAD_M = 4.0              # the verge rule keeps the first metres beside a road
@@ -750,28 +1180,118 @@ def _u01(h):
     return (h & np.uint32(0xFFFFFF)).astype(np.float64) / float(0xFFFFFF)
 
 
-def field_ids(x, y):
-    """(field id, block id), uint32, at EPSG:2180 positions x, y (arrays of one shape): the nearest jittered block seed
-    (one per FIELD_BLOCK_M cell) gives the strip direction and width, the strip index inside the block the field. A
-    pure function of the position, so two tiles agree along their seam."""
-    x, y = np.asarray(x, np.float64), np.asarray(y, np.float64)
-    cx, cy = np.floor(x / FIELD_BLOCK_M), np.floor(y / FIELD_BLOCK_M)
-    best = np.full(x.shape, np.inf)
+# ADR 0334 (fields-s24, critic build #5 pt 3): the shader draws a USE per strip (KamionFieldMosaic.hlsl KFUse); the
+# generator mirrors it to put plants where the use / layout calls for them (baulk scrub, samosiew on fallow).
+# (name, cumulative share) in shader order; arable 0..10, grassland 11..15. Shares WORKING_VALUE (see the shader).
+FIELD_USES_ARABLE = (("cereal_ripe", 0.18), ("cereal_pale", 0.26), ("stubble", 0.44), ("stubble_baled", 0.50),
+                     ("rape_stubble", 0.54), ("maize", 0.74), ("roots", 0.78), ("disked", 0.86), ("catch_crop", 0.90),
+                     ("grass_ley", 0.96), ("fallow", 1.0))
+FIELD_USES_GRASS = (("meadow_regrowth", 0.30), ("pasture", 0.50), ("meadow_mown", 0.62), ("meadow_hay", 0.72),
+                    ("meadow_uncut", 1.0))
+FIELD_USES = tuple(n for n, _ in FIELD_USES_ARABLE + FIELD_USES_GRASS)
+FIELD_OWN_SHARE_SHADER = 0.55   # KF_OWN_SHARE
+FIELD_BAULK_W = (1.0, 1.6)      # KF_BAULK_MIN_M, KF_BAULK_SPAN_M
+
+
+def _h32s(a, b, salt):
+    """_h32 with a per-element salt (uint32 array)."""
+    h = (a.astype(np.int64).astype(np.uint32) * np.uint32(1597334677)
+         ^ b.astype(np.int64).astype(np.uint32) * np.uint32(3812015801) ^ salt.astype(np.uint32))
+    h ^= h >> np.uint32(16)
+    h *= np.uint32(2246822519)
+    h ^= h >> np.uint32(13)
+    return h
+
+
+def _nearest2(x, y, cell, seed_fn):
+    """Nearest and second-nearest jittered lattice seed (3 x 3 search) - the shader's loop. seed_fn(i, j) -> (sx, sy).
+    Returns (i, j, s1x, s1y, s2x, s2y, d1, d2) arrays (squared distances)."""
+    cx, cy = np.floor(x / cell), np.floor(y / cell)
+    d1, d2 = np.full(x.shape, np.inf), np.full(x.shape, np.inf)
+    s1x, s1y, s2x, s2y = (np.zeros(x.shape) for _ in range(4))
     bi, bj = np.zeros(x.shape), np.zeros(x.shape)
     for dj in (-1, 0, 1):
         for di in (-1, 0, 1):
             i, j = cx + di, cy + dj
-            sx = (i + 0.15 + 0.7 * _u01(_h32(i, j, 911))) * FIELD_BLOCK_M
-            sy = (j + 0.15 + 0.7 * _u01(_h32(i, j, 913))) * FIELD_BLOCK_M
+            sx, sy = seed_fn(i, j)
             dd = (x - sx) ** 2 + (y - sy) ** 2
-            m = dd < best
-            best = np.where(m, dd, best)
-            bi, bj = np.where(m, i, bi), np.where(m, j, bj)
-    th = np.pi * _u01(_h32(bi, bj, 917))
-    w = FIELD_STRIP_M[0] + (FIELD_STRIP_M[1] - FIELD_STRIP_M[0]) * _u01(_h32(bi, bj, 919))
-    k = np.floor((x * np.cos(th) + y * np.sin(th)) / w)
-    bid = _h32(bi, bj, 923)
-    return _h32(bid.astype(np.float64), k, 929), bid
+            m1 = dd < d1
+            m2 = ~m1 & (dd < d2)
+            d2 = np.where(m1, d1, np.where(m2, dd, d2))
+            s2x = np.where(m1, s1x, np.where(m2, sx, s2x))
+            s2y = np.where(m1, s1y, np.where(m2, sy, s2y))
+            d1 = np.where(m1, dd, d1)
+            s1x, s1y = np.where(m1, sx, s1x), np.where(m1, sy, s1y)
+            bi, bj = np.where(m1, i, bi), np.where(m1, j, bj)
+    return bi, bj, s1x, s1y, s2x, s2y, d1, d2
+
+
+FIELD_DISTRICT_M = 1600.0       # KF_DISTRICT_M: one strip direction per district (a village's fields)
+FIELD_BLOCK_HASH_OFS = 4096     # KF_BLOCK_HASH_OFS: _h32(i, j) == _h32(-i, -j), so signed block indices are offset
+FIELD_STRETCH = 3.0             # KF_STRETCH: blocks 3x longer along the strips than across
+
+
+def field_layout(x, y):
+    """Strip layout of the farmland mosaic at EPSG:2180 positions x, y (arrays of one shape) - the exact mirror of
+    KamionFieldMosaic.hlsl (ADR 0334): district (FIELD_DISTRICT_M lattice) -> long axis of the strips; blocks = Voronoi
+    cells of the FIELD_BLOCK_M lattice in the frame stretched FIELD_STRETCH x along that axis; strip normal th (+-5.7 deg
+    per block), width w; across = projection of (P - block seed) on the normal, modulo w. Returns a dict of arrays: fid,
+    bid (uint32), k (strip index), across (m from the strip's lower edge), along (m), w, th, block_edge (m to the block
+    / district border), sx, sy (block seed, EPSG:2180)."""
+    x, y = np.asarray(x, np.float64), np.asarray(y, np.float64)
+    DM = FIELD_DISTRICT_M
+    di_, dj_, sdx, sdy, sdx2, sdy2, e1, e2 = _nearest2(
+        x, y, DM, lambda i, j: ((i + 0.15 + 0.7 * _u01(_h32(i, j, 971))) * DM, (j + 0.15 + 0.7 * _u01(_h32(i, j, 973))) * DM))
+    district_edge = (e2 - e1) / np.maximum(2.0 * np.hypot(sdx2 - sdx, sdy2 - sdy), 1e-3)
+    dsalt = _h32(di_, dj_, 977)
+    thD = np.pi * _u01(_h32(di_, dj_, 975))
+    ax, ay = np.cos(thD), np.sin(thD)
+    nx, ny = -ay, ax
+    r0x, r0y = x - sdx, y - sdy
+    qx = (r0x * ax + r0y * ay) / FIELD_STRETCH
+    qy = r0x * nx + r0y * ny
+    BM = FIELD_BLOCK_M
+    HO = FIELD_BLOCK_HASH_OFS
+    bi, bj, s1x, s1y, s2x, s2y, d1, d2 = _nearest2(
+        qx, qy, BM, lambda i, j: ((i + 0.15 + 0.7 * _u01(_h32s(i + HO, j + HO, np.uint32(911) ^ dsalt))) * BM,
+                                  (j + 0.15 + 0.7 * _u01(_h32s(i + HO, j + HO, np.uint32(913) ^ dsalt))) * BM))
+    bi, bj = bi + HO, bj + HO           # hashed indices (the shader's hb)
+    L = np.maximum(np.hypot(s2x - s1x, s2y - s1y), 1e-3)
+    nqx, nqy = (s2x - s1x) / L, (s2y - s1y) / L
+    block_edge = (d2 - d1) / np.maximum(2.0 * L, 1e-3) / np.hypot(nqx / FIELD_STRETCH, nqy)
+    block_edge = np.minimum(block_edge, district_edge)
+    th = thD + 0.5 * np.pi + (_u01(_h32s(bi, bj, np.uint32(917) ^ dsalt)) - 0.5) * 0.2
+    w = FIELD_STRIP_M[0] + (FIELD_STRIP_M[1] - FIELD_STRIP_M[0]) * _u01(_h32s(bi, bj, np.uint32(919) ^ dsalt))
+    sx = sdx + ax * (s1x * FIELD_STRETCH) + nx * s1y
+    sy = sdy + ay * (s1x * FIELD_STRETCH) + ny * s1y
+    rx, ry = x - sx, y - sy
+    t = (rx * np.cos(th) + ry * np.sin(th)) / w
+    k = np.floor(t)
+    bid = _h32s(bi, bj, np.uint32(923) ^ dsalt)
+    fid = _h32(bid.astype(np.float64), k, 929)
+    return {"fid": fid, "bid": bid, "k": k, "across": (t - k) * w, "along": -rx * np.sin(th) + ry * np.cos(th),
+            "w": w, "th": th, "block_edge": block_edge, "sx": sx, "sy": sy}
+
+
+def field_ids(x, y):
+    """(field id, block id), uint32, at EPSG:2180 positions x, y: the strip of the mosaic block (field_layout). A pure
+    function of the position, so two tiles agree along their seam."""
+    L = field_layout(x, y)
+    return L["fid"], L["bid"]
+
+
+def field_use(L, arable):
+    """Use index (FIELD_USES) of the strips of layout L (field_layout); arable: bool array / scalar (BDOT rodzaj)."""
+    fid = L["fid"].astype(np.float64)
+    bid = L["bid"].astype(np.float64)
+    zero = np.zeros(fid.shape)
+    own = _u01(_h32(fid, zero, 931)) < FIELD_OWN_SHARE_SHADER
+    r = np.where(own, _u01(_h32(fid, zero, 937)), _u01(_h32(bid, zero, 939)))
+    ca = np.array([c for _, c in FIELD_USES_ARABLE])
+    cg = np.array([c for _, c in FIELD_USES_GRASS])
+    ua = np.minimum(np.searchsorted(ca, r, side="right"), len(ca) - 1)
+    ug = len(ca) + np.minimum(np.searchsorted(cg, r, side="right"), len(cg) - 1)
+    return np.where(np.asarray(arable, bool), ua, ug)
 
 
 def field_mosaic(src, origin, hf, with_kind=False):
