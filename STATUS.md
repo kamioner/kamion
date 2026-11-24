@@ -70,3 +70,8 @@
 - pc-metrics (informational, CPU tła 36-47 %): zalecany High/60 PASS p99 16,67 ms GPU p95 7,87; min Low/30 PASS p99 33,34.
 - Przejazd C -> Tykocin (runs/20261124-010546): exit 4 = 22x IndexOutOfRangeException NavVoice.RingName (g.Names[p.Name[i]]), NAVVOICE tylko 21 linii (t 3,9-1366 s), po t=1366 cisza do końca (brak "Jesteś u celu"); rondo dk65-06 t=1325-1366: B07#2 bez B15#1 (brak ring=). Klatki t>10: 206 953, 59,64 FPS, p99 16,81, max 84,2 ms, >33 589, >40 152 (D69 FAIL), >50 32, >100 0; skupiska: dw671-tykocin-03 t~2400 (87+14), dk65-04 t~1025-1043 (21).
 - NASTĘPNY KROK: poprawka NavVoice.RingName (lider/gameplay-ui), potem powtórka `pwsh -File artifacts/full-build-6-s24/run-corridor.ps1 -Exe <exe> -AfterTykocinSeconds 200`. Dowody: C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-6-s24\
+
+# STATUS full-build-7-s24 (build #7 Windows: NavTrip.NamesGraph, ADR 0330, ADR 0332, ADR 0333 power throttling)
+- 10:16 build OK: merge main (a8352917b, w tym pacing-s24 601982278), importy Win64 5/5 exit 0 (tykocin 229 s, dw671-tykocin-01 188, dk65-07 231, knyszyn-w 254, bialystok-industrial-c 292), GpsVoiceImport OK, InstallBatch 0, check-build-scenes 0, EditMode (przed scaleniem pacing) 1538/1537 pass/0 fail/1 skip, build exit 0 4244 s (errors 0, warnings 7, 13 912,9 MB, content 600518823d09, exe sha256 fbd073ca59c4 = stub Unity).
+- Pomiary: artifacts/full-build-7-s24/run-measure.ps1 (slot heavy + czekanie na ciszę + borderless + set-power-throttling), status measure.status.
+- NASTĘPNY KROK: Get-Content artifacts/full-build-7-s24/measure.status
