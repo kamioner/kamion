@@ -935,8 +935,18 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
                 # owner drone photo 11 and the 2025 orthophoto show clean fields with scrub along the margins, not a
                 # tree every 20 m. Keep SELF_SEED_EDGE_KEEP within SELF_SEED_EDGE_M of the polygon boundary (field
                 # margins, ditches), SELF_SEED_FIELD_KEEP inside (a lone pear / willow). Same random stream.
+                # ADR 0334 r2 (critic build #8 P1#7): on the strip farms of a rural tile the open field keeps no
+                # scattered lone sapling at all - its trees are the clumps and baulk runs of field_plants
                 d_edge = shapely.distance(shapely.points(P), poly.boundary)
-                P = P[u < np.where(d_edge <= SELF_SEED_EDGE_M, SELF_SEED_EDGE_KEEP, SELF_SEED_FIELD_KEEP)]
+                inside, edge = SELF_SEED_FIELD_KEEP, SELF_SEED_EDGE_KEEP
+                if field_plants_on and poly.area >= FIELD_PLANT_MIN_M2:
+                    # ... and the margin scrub stands in patches (SELF_SEED_PATCH_M cells of EPSG:2180), not one
+                    # sapling every 40 m of every polygon border
+                    inside = 0.0
+                    edge = np.where(_u01(_h32(np.floor((P[:, 0] + origin[0]) / SELF_SEED_PATCH_M),
+                                              np.floor((P[:, 1] + origin[1]) / SELF_SEED_PATCH_M), 1008)) < SELF_SEED_PATCH_SHARE,
+                                    SELF_SEED_PATCH_KEEP, 0.0)
+                P = P[u < np.where(d_edge <= SELF_SEED_EDGE_M, edge, inside)]
             else:
                 P = P[u < 0.45]
             sp = pick(rng, [0.2, 0.35, 0.05, 0.05, 0.0, 0.35], len(P))
@@ -947,6 +957,7 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
     for P, sp, key, tag in (field_plants(src, origin, hf, road_dist) if field_plants_on else ()):
         emit(P[None], [sp], np.random.default_rng(key), f"field:{tag}", 1.0)
     report["field_plants"] = {"baulk": sum(1 for t in out[n0:] if t["src"] == "field:baulk"),
+                              "clump": sum(1 for t in out[n0:] if t["src"] == "field:clump"),
                               "fallow": sum(1 for t in out[n0:] if t["src"] == "field:fallow")}
     # ADR 0179: authored open ground (override `kind: open_ground`, `polygons_en`: region-local E/N rings) - land the
     # orthophoto / photos show mown or bare (an airfield meadow) where the BDOT grass layers self-seed trees. Rule
@@ -1006,8 +1017,21 @@ BAULK_CELL_M = 7.0              # one candidate per this length of a strip edge
 BAULK_SEG_M = 50.0              # scrub runs: a segment of a baulk is either a run or bare
 BAULK_SEG_SHARE = 0.09          # share of segments that carry a run of scrub
 BAULK_RUN_KEEP = 0.85           # candidates kept inside a run
-BAULK_LONE_KEEP = 0.004         # candidates kept on bare segments (lone shrub / tree)
+BAULK_LONE_KEEP = 0.002         # candidates kept on bare segments (lone shrub / tree)
 BAULK_SPECIES = (("shrub", 0.76), ("birchyoung", 0.12), ("pineyoung", 0.05), ("birch", 0.04), ("alder", 0.03))
+# ADR 0334 r2 (fields2-s24, critic build #8 P1#7 "samotne drzewka równo rozsiane na polach"). WORKING_VALUE.
+# A run of scrub is not a row of evenly spaced bushes: thickets of ~3 cells with thin stretches between them, and a
+# second bush beside some of the thicket's plants. Trees in the open field stand in clumps on a baulk (kępy
+# śródpolne: a few birches / alders / a pine with scrub under them), not one sapling per hectare.
+BAULK_THICKET_CELLS = 3
+BAULK_THICKET_SHARE = 0.6       # share of the 3-cell groups of a run that are a thicket
+BAULK_THIN_KEEP = 0.12          # candidates kept in the thin stretches of a run
+BAULK_PAIR_SHARE = 0.50         # thicket plants with a companion shrub 1.2-2.6 m along the baulk
+CLUMP_CELL_M = 180.0            # EPSG:2180 lattice of the clump candidates
+CLUMP_SHARE = 0.45              # cells with a clump
+CLUMP_SIZE = (3, 8)             # plants per clump
+CLUMP_SIGMA_M = (5.0, 1.2)      # scatter along / across the baulk
+CLUMP_SPECIES = (("birch", 0.30), ("shrub", 0.30), ("birchyoung", 0.15), ("alder", 0.15), ("pine", 0.10))
 FALLOW_SPACING_M = 12.0
 FALLOW_KEEP = 0.30
 FALLOW_PATCH_M = 36.0           # samosiew in patches (seed trees nearby, wet hollows), not an even scatter
@@ -1084,14 +1108,30 @@ def field_plants(src, origin, hf, road_dist=None):
         lat = (_u01(_h32(bid, kE * 4099 + cell, 960)) - 0.5) * 0.6
         s_c = (cell + 0.5) * BAULK_CELL_M + jit
         n = kE * w + lat
-        qx = sx + n * np.cos(th) - s_c * np.sin(th)
-        qy = sy + n * np.sin(th) + s_c * np.cos(th)
+
+        def on_edge(n_, s_, m=slice(None)):
+            # the point n_ metres across (wobbled strip coordinate, r2) and s_ along: fixed point of the wobble
+            # (its Lipschitz constant is ~0.35, six rounds leave < 1 cm)
+            c_, sn_, bx, by = np.cos(th[m]), np.sin(th[m]), sx[m], sy[m]
+            x_, y_ = bx + n_ * c_ - s_ * sn_, by + n_ * sn_ + s_ * c_
+            for _ in range(6):
+                d_ = n_ - field_wobble(x_, y_)
+                x_, y_ = bx + d_ * c_ - s_ * sn_, by + d_ * sn_ + s_ * c_
+            return x_, y_
+
+        qx, qy = on_edge(n, s_c)
         Lq = field_layout(qx, qy)
         same = (Lq["bid"] == bid.astype(np.uint32)) & (Lq["block_edge"] > 3.0)
+        # r2: a baulk exists only between two holdings (the shader's hasBaulk): one of the two strips has its own use
+        zero = np.zeros(len(bid))
+        own_lo = _u01(_h32(_h32(bid, kE - 1, 929).astype(np.float64), zero, 931)) < FIELD_OWN_SHARE_SHADER
+        own_hi = _u01(_h32(_h32(bid, kE, 929).astype(np.float64), zero, 931)) < FIELD_OWN_SHARE_SHADER
+        same &= own_lo | own_hi
         seg = np.floor(s_c / BAULK_SEG_M)
         run = _u01(_h32(bid, kE * 4099 + seg, 961)) < BAULK_SEG_SHARE
+        thick = _u01(_h32(bid, kE * 4099 + np.floor(cell / BAULK_THICKET_CELLS), 981)) < BAULK_THICKET_SHARE
         u = _u01(_h32(bid, kE * 4099 + cell, 963))
-        sel = same & (u < np.where(run, BAULK_RUN_KEEP, BAULK_LONE_KEEP))
+        sel = same & (u < np.where(run, np.where(thick, BAULK_RUN_KEEP, BAULK_THIN_KEEP), BAULK_LONE_KEEP))
         Q = np.column_stack([qx - ox, qy - oy])[sel]
         ok = keep_ok(Q)
         hs = _h32(bid[sel], kE[sel] * 4099 + cell[sel], 965)
@@ -1099,6 +1139,49 @@ def field_plants(src, origin, hf, road_dist=None):
         for q, s_, h, g in zip(Q, sp, hs, ok):
             if g:
                 out.append((q, s_, int(h), "baulk"))
+        # companion shrubs of the thicket plants
+        pair = sel & run & thick & (_u01(_h32(bid, kE * 4099 + cell, 982)) < BAULK_PAIR_SHARE)
+        if pair.any():
+            ds = (1.2 + 1.4 * _u01(_h32(bid, kE * 4099 + cell, 984))) * np.where(_u01(_h32(bid, kE * 4099 + cell, 986)) < 0.5, -1.0, 1.0)
+            px, py = on_edge((kE * w - lat)[pair], (s_c + ds)[pair], pair)
+            Lp = field_layout(px, py)
+            Q2 = np.column_stack([px - ox, py - oy])
+            ok2 = keep_ok(Q2) & (Lp["bid"] == bid[pair].astype(np.uint32)) & (Lp["block_edge"] > 3.0)
+            hs2 = _h32(bid[pair], kE[pair] * 4099 + cell[pair], 988)
+            for q, h, g in zip(Q2, hs2, ok2):
+                if g:
+                    out.append((q, "shrub", int(h), "baulk"))
+    # --- r2 clumps (kępy śródpolne): a lattice of candidates in EPSG:2180, each snapped to the nearest strip edge
+    cm = CLUMP_CELL_M
+    ci, cj = np.meshgrid(np.arange(np.floor((x0 + ox - 40.0) / cm), np.floor((x0 + W + ox + 40.0) / cm) + 1),
+                         np.arange(np.floor((y1 - H + oy - 40.0) / cm), np.floor((y1 + oy + 40.0) / cm) + 1))
+    ci, cj = ci.ravel(), cj.ravel()
+    on = _u01(_h32(ci, cj, 990)) < CLUMP_SHARE
+    ci, cj = ci[on], cj[on]
+    if len(ci):
+        cx = (ci + 0.1 + 0.8 * _u01(_h32(ci, cj, 992))) * cm
+        cy = (cj + 0.1 + 0.8 * _u01(_h32(ci, cj, 994))) * cm
+        Lc = field_layout(cx, cy)
+        dn = np.where(Lc["across"] < 0.5 * Lc["w"], -Lc["across"], Lc["w"] - Lc["across"])
+        cx, cy = cx + dn * np.cos(Lc["th"]), cy + dn * np.sin(Lc["th"])
+        cnt = CLUMP_SIZE[0] + np.floor(_u01(_h32(ci, cj, 996)) * (CLUMP_SIZE[1] - CLUMP_SIZE[0] + 1)).astype(int)
+        for i in range(len(ci)):
+            if not (shapely.contains_xy(inner, cx[i] - ox, cy[i] - oy) and Lc["block_edge"][i] > 6.0):
+                continue
+            m = np.arange(cnt[i], dtype=np.float64)
+            a_, b_ = np.full(len(m), ci[i] * 8191.0 + cj[i]), m
+            # two uniforms -> a roughly normal offset (sum of two), along and across the baulk
+            ga = (_u01(_h32(a_, b_, 998)) + _u01(_h32(a_, b_, 1000)) - 1.0) * 2.45
+            gb = (_u01(_h32(a_, b_, 1002)) + _u01(_h32(a_, b_, 1004)) - 1.0) * 2.45
+            c_, s_ = np.cos(Lc["th"][i]), np.sin(Lc["th"][i])
+            mx = cx[i] + gb * CLUMP_SIGMA_M[1] * c_ - ga * CLUMP_SIGMA_M[0] * s_
+            my = cy[i] + gb * CLUMP_SIGMA_M[1] * s_ + ga * CLUMP_SIGMA_M[0] * c_
+            Q = np.column_stack([mx - ox, my - oy])
+            hs = _h32(a_, b_, 1006)
+            sp = _pick_species(CLUMP_SPECIES, _u01(hs))
+            for q, sn, h, g in zip(Q, sp, hs, keep_ok(Q)):
+                if g:
+                    out.append((q, sn, int(h), "clump"))
     # --- fallow strips: samosiew
     sp_ = FALLOW_SPACING_M          # lattice in EPSG:2180 (the same nodes for every tile)
     fx, fy = np.meshgrid(np.arange(np.floor((x0 + ox) / sp_) * sp_ - ox, x0 + W, sp_),
@@ -1129,6 +1212,9 @@ def field_plants(src, origin, hf, road_dist=None):
 SELF_SEED_EDGE_M = 8.0
 SELF_SEED_EDGE_KEEP = 0.35
 SELF_SEED_FIELD_KEEP = 0.02
+SELF_SEED_PATCH_M = 60.0         # ADR 0334 r2 (rural strip farms): margin scrub in patches
+SELF_SEED_PATCH_SHARE = 0.25
+SELF_SEED_PATCH_KEEP = 0.90
 
 
 # ------------------------------------------------------------------------------------------- farmland (ADR 0295, P1-4)
@@ -1226,6 +1312,26 @@ def _nearest2(x, y, cell, seed_fn):
     return bi, bj, s1x, s1y, s2x, s2y, d1, d2
 
 
+# ADR 0334 r2 (fields2-s24): KF_WOB_* - the strip coordinate meanders (cell m, amplitude m peak-to-peak, shader salt)
+FIELD_WOBBLE = ((71.0, 1.8, 983), (17.0, 0.5, 953), (5.0, 0.12, 951))
+
+
+def _kf_noise(x, y, s, salt):
+    """KFNoise of the shader: value noise on an EPSG:2180 lattice of s metres, 0..1."""
+    gx, gy = np.floor(x / s), np.floor(y / s)
+    fx, fy = x / s - gx, y / s - gy
+    fx, fy = fx * fx * (3.0 - 2.0 * fx), fy * fy * (3.0 - 2.0 * fy)
+    a, b = _u01(_h32(gx, gy, salt)), _u01(_h32(gx + 1, gy, salt))
+    c, d = _u01(_h32(gx, gy + 1, salt)), _u01(_h32(gx + 1, gy + 1, salt))
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+
+
+def field_wobble(x, y):
+    """Metres added to the across-strip coordinate at EPSG:2180 x, y (the shader's `wob`): the strip edges meander."""
+    x, y = np.asarray(x, np.float64), np.asarray(y, np.float64)
+    return sum((_kf_noise(x, y, s, salt) - 0.5) * a for s, a, salt in FIELD_WOBBLE)
+
+
 FIELD_DISTRICT_M = 1600.0       # KF_DISTRICT_M: one strip direction per district (a village's fields)
 FIELD_BLOCK_HASH_OFS = 4096     # KF_BLOCK_HASH_OFS: _h32(i, j) == _h32(-i, -j), so signed block indices are offset
 FIELD_STRETCH = 3.0             # KF_STRETCH: blocks 3x longer along the strips than across
@@ -1235,7 +1341,7 @@ def field_layout(x, y):
     """Strip layout of the farmland mosaic at EPSG:2180 positions x, y (arrays of one shape) - the exact mirror of
     KamionFieldMosaic.hlsl (ADR 0334): district (FIELD_DISTRICT_M lattice) -> long axis of the strips; blocks = Voronoi
     cells of the FIELD_BLOCK_M lattice in the frame stretched FIELD_STRETCH x along that axis; strip normal th (+-5.7 deg
-    per block), width w; across = projection of (P - block seed) on the normal, modulo w. Returns a dict of arrays: fid,
+    per block), width w; across = projection of (P - block seed) on the normal plus field_wobble (r2), modulo w. Returns a dict of arrays: fid,
     bid (uint32), k (strip index), across (m from the strip's lower edge), along (m), w, th, block_edge (m to the block
     / district border), sx, sy (block seed, EPSG:2180)."""
     x, y = np.asarray(x, np.float64), np.asarray(y, np.float64)
@@ -1265,12 +1371,13 @@ def field_layout(x, y):
     sx = sdx + ax * (s1x * FIELD_STRETCH) + nx * s1y
     sy = sdy + ay * (s1x * FIELD_STRETCH) + ny * s1y
     rx, ry = x - sx, y - sy
-    t = (rx * np.cos(th) + ry * np.sin(th)) / w
+    wob = field_wobble(x, y)
+    t = (rx * np.cos(th) + ry * np.sin(th) + wob) / w
     k = np.floor(t)
     bid = _h32s(bi, bj, np.uint32(923) ^ dsalt)
     fid = _h32(bid.astype(np.float64), k, 929)
     return {"fid": fid, "bid": bid, "k": k, "across": (t - k) * w, "along": -rx * np.sin(th) + ry * np.cos(th),
-            "w": w, "th": th, "block_edge": block_edge, "sx": sx, "sy": sy}
+            "w": w, "th": th, "block_edge": block_edge, "sx": sx, "sy": sy, "wob": wob}
 
 
 def field_ids(x, y):
@@ -1454,48 +1561,138 @@ def garden_canopies(trees, rp, report, parts=()):
     return result
 
 
-# ADR 0308: clearance of the carriageway (owner s24, DK65: crowns hang over the road at cab height). A tree whose crown
-# base is under CLEAR_H_M may reach at most CLEAR_OVERHANG_M over the carriageway edge. Crown radius / H and clear
-# stem / H of the library models (make_trees.CROWN; pine / stand spruce from their growers; the open-grown spruce
-# variant and the young forms carry boughs to the ground). Species not listed (shrub, floor) are left alone: they are
-# lower than the cab and already 2.5 m off the surface.
+# ADR 0308 / 0347: clearance of the carriageway (owner s24, DK65: crowns hang over the road at cab height; critic build #8
+# t=2260: a roadside crown filled a quarter of the windscreen). Gauge 4.5 m (Dz.U. 2022 poz. 1518 par. 80 ust. 1 pkt 2) +
+# 0.2 m; the reach of a tree below the gauge is MEASURED from the library mesh (tree_crown_profile.py), CROWN_FORM below is
+# only the nominal envelope (garden library instances, species without a mesh).
 CLEAR_H_M = 4.7            # WORKING_VALUE: 4.5 m clearance gauge of a rural road (Dz.U. 2022 poz. 1518) + 0.2 m
-CLEAR_OVERHANG_M = 0.3
-CLEAR_MIN_SCALE = 0.65     # a tree that would have to shrink below this share of its height is removed instead
+CLEAR_MIN_SCALE = 0.6      # ADR 0347: shifted + shrunk trees keep at least this share of their height (see below)
 CROWN_FORM = {"linden": (0.33, 0.17), "maple": (0.375, 0.18), "birch": (0.235, 0.27), "alder": (0.24, 0.22),
               "poplar": (0.195, 0.19), "pine": (0.22, 0.48), "spruce": (0.185, 0.05), "willow": (0.48, 0.20),
               "pineyoung": (0.34, 0.08), "birchyoung": (0.27, 0.16)}
 
 
-def road_clearance(trees, carriage, report):
-    """Shrink or drop the trees whose crown would hang into the carriageway below CLEAR_H_M. Returns the new list
-    (records are copied when changed); report["road_clearance"] = counts. Deterministic, order kept."""
-    rep = {"checked": 0, "lowered": 0, "removed": 0, "clear_h_m": CLEAR_H_M, "overhang_m": CLEAR_OVERHANG_M}
+CLEAR_EDGE_MARGIN_M = 1.5  # WORKING_VALUE (ADR 0347): foliage stays this far from the asphalt edge below CLEAR_H_M - a truck
+#                            rides 0.5 m inside the edge line of a 3.5 m lane (2.55 m body, mirrors 0.25 m out), so 1.5 m keeps
+#                            the foliage ~0.75 m from the mirror and out of the right quarter of the cab-view windscreen
+#                            (0.5 m left a linden 6 m / 3.3 m off the edge in the t=2260 frame, critic build #8)
+CLEAR_MAX_SHIFT_M = 1.2    # WORKING_VALUE: a tree is first moved this far away from the carriageway (ADR 0347)
+CLEAR_MIN_SHRINK = 0.75    # ... then shrunk to this share of its height; and shifted + shrunk down to CLEAR_MIN_SCALE
+CLEAR_STEP = 0.02
+
+
+def _tree_reach(t, h):
+    """Reach (m) of tree record t, height h, below CLEAR_H_M from its trunk axis; None = not a clearance subject.
+    Measured mesh silhouette (tree_crown_profile) where the library has the species, nominal CROWN_FORM otherwise."""
+    from . import tree_crown_profile as TCP
+    p = str(t.get("p", ""))
+    if not p.startswith("tree_"):
+        return None
+    sp = p[5:]
+    proto = TCP.proto_name(sp, t.get("v", 0)) if sp != "floor" else None
+    if proto is not None:
+        return TCP.low_radius(proto, TCP.scale_for(proto, h), CLEAR_H_M)
+    if sp in CROWN_FORM:
+        k, bole = CROWN_FORM[sp]
+        return 0.0 if bole * h >= CLEAR_H_M else k * h
+    return None
+
+
+def road_clearance(trees, carriage, report, free_fn=None):
+    """ADR 0347 (supersedes the nominal radii of ADR 0308): no leaf or stem below CLEAR_H_M (4.5 m gauge + 0.2 m) comes
+    nearer than CLEAR_EDGE_MARGIN_M to the carriageway. A tree that does is, in this order, moved away from the
+    asphalt by <= CLEAR_MAX_SHIFT_M (only onto a cell free_fn(e, n) accepts), shrunk to >= CLEAR_MIN_SHRINK of its height,
+    shifted and shrunk to >= CLEAR_MIN_SCALE, or removed. Returns the new list (records are copied when changed, order
+    kept); report["road_clearance"] = counts. Deterministic."""
+    rep = {"checked": 0, "shifted": 0, "lowered": 0, "shifted_lowered": 0, "removed": 0, "clear_h_m": CLEAR_H_M,
+           "edge_margin_m": CLEAR_EDGE_MARGIN_M, "max_shift_m": CLEAR_MAX_SHIFT_M}
     report["road_clearance"] = rep
     if carriage is None or carriage.is_empty or not trees:
         return trees
     import shapely
     shapely.prepare(carriage)
-    idx = [i for i, t in enumerate(trees) if str(t.get("p", "")).startswith("tree_") and t["p"][5:] in CROWN_FORM]
+    idx = [i for i, t in enumerate(trees) if _tree_reach(t, float(t["h"])) is not None]
     if not idx:
         return trees
-    d = shapely.distance(carriage, shapely.points([trees[i]["e"] for i in idx], [trees[i]["n"] for i in idx]))
+    pts = shapely.points([trees[i]["e"] for i in idx], [trees[i]["n"] for i in idx])
+    d = shapely.distance(carriage, pts)
+    near = shapely.shortest_line(carriage, pts)         # carriageway point -> tree
     out = list(trees)
     drop = set()
-    for i, dist in zip(idx, d):
+    for i, dist, ln in zip(idx, d, near):
         t = trees[i]
-        k, bole = CROWN_FORM[t["p"][5:]]
-        if t["p"] == "tree_spruce" and t.get("v") != SPRUCE_OPEN:
-            k, bole = 0.15, 0.36                # stand form: live crown from ~0.36 H
         h = float(t["h"])
         rep["checked"] += 1
-        if bole * h >= CLEAR_H_M or k * h <= dist + CLEAR_OVERHANG_M:
+        dist = float(dist)
+        if _tree_reach(t, h) + CLEAR_EDGE_MARGIN_M <= dist:
             continue
-        h2 = (float(dist) + CLEAR_OVERHANG_M) / k
-        if h2 < CLEAR_MIN_SCALE * h:
+        # unit vector away from the nearest carriageway point (a tree on the asphalt has none: removed)
+        (x0, y0), (x1, y1) = ln.coords[0][:2], ln.coords[-1][:2]
+        L = float(np.hypot(x1 - x0, y1 - y0)) if dist > 0 else 0.0
+        ux, uy = ((x1 - x0) / L, (y1 - y0) / L) if L > 1e-6 else (0.0, 0.0)
+
+        def spot(s):            # tree moved s metres away from the road, None when that cell is not free
+            if s <= 0:
+                return t["e"], t["n"]
+            e, n = round(t["e"] + ux * s, 2), round(t["n"] + uy * s, 2)
+            if free_fn is not None and not bool(np.asarray(free_fn(np.array([[e, n]])))[0]):
+                return None
+            return e, n
+
+        def fits(hh, s):
+            return _tree_reach(t, hh) + CLEAR_EDGE_MARGIN_M <= dist + s - 1e-6
+
+        done = None
+        if L > 1e-6:
+            need = _tree_reach(t, h) + CLEAR_EDGE_MARGIN_M - dist
+            if need <= CLEAR_MAX_SHIFT_M:                                  # 1. move away, size untouched
+                s = round(need + 0.05, 2)
+                if (p := spot(s)) is not None:
+                    done = ("shifted", h, p)
+        if done is None:                                                   # 2. shrink in place
+            f = 1.0 - CLEAR_STEP
+            while f >= CLEAR_MIN_SHRINK - 1e-9:
+                if fits(round(h * f, 1), 0.0):
+                    done = ("lowered", round(h * f, 1), (t["e"], t["n"]))
+                    break
+                f -= CLEAR_STEP
+        if done is None and L > 1e-6:                                      # 3. shift (<= max) and shrink
+            for s in (CLEAR_MAX_SHIFT_M, CLEAR_MAX_SHIFT_M * 0.5):
+                p = spot(s)
+                if p is None:
+                    continue
+                f = 1.0 - CLEAR_STEP
+                while f >= CLEAR_MIN_SCALE - 1e-9:
+                    if fits(round(h * f, 1), s):
+                        done = ("shifted_lowered", round(h * f, 1), p)
+                        break
+                    f -= CLEAR_STEP
+                if done:
+                    break
+        if done is None:
             drop.add(i)
             rep["removed"] += 1
         else:
-            out[i] = dict(t, h=round(h2, 1))
-            rep["lowered"] += 1
-    return [t for i, t in enumerate(out) if i not in drop]
+            kind, h2, (e2, n2) = done
+            out[i] = dict(t, h=h2, e=e2, n=n2)
+            rep[kind] += 1
+    res = [t for i, t in enumerate(out) if i not in drop]
+    rep["violations_after"] = len(clearance_violations(res, carriage, tol=0.011))   # 1 cm = position rounding
+    return res
+
+
+def clearance_violations(trees, carriage, tol=1e-6):
+    """Trees whose measured reach below CLEAR_H_M is nearer than CLEAR_EDGE_MARGIN_M to the carriageway (the check the
+    regression test and the stage run on the FINAL instance list). Returns [(index, distance_m, reach_m)]."""
+    if carriage is None or carriage.is_empty or not trees:
+        return []
+    idx = [i for i, t in enumerate(trees) if _tree_reach(t, float(t["h"])) is not None]
+    if not idx:
+        return []
+    d = shapely.distance(carriage, shapely.points([trees[i]["e"] for i in idx], [trees[i]["n"] for i in idx]))
+    bad = []
+    for i, dist in zip(idx, d):
+        r = _tree_reach(trees[i], float(trees[i]["h"]))
+        if r + CLEAR_EDGE_MARGIN_M > float(dist) + tol:
+            bad.append((i, float(dist), r))
+    return bad

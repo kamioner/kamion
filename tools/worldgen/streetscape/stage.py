@@ -287,7 +287,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
 
     # furniture
     pl = FU.Placer(zsurf, zground_col, surf=FU.SurfaceTop(w.buf.parts),
-                   col=FU.SurfaceTop(w.buf.parts, collision=True))
+                   col=FU.SurfaceTop(w.buf.parts, collision=True), zvis=zground)
     codes, boards = set(), {}
     frep = {}
     graph = json.loads((pipeline.REGIONS / rid / "roads.graph.json").read_text(encoding="utf-8"))
@@ -360,6 +360,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     FU.lamp_rows(pl, w.buf.parts, pipeline.REGIONS / rid / "lamp_rows.json", frep)   # ADR 0133: authored rows
     CB.apply(pl, overrides, origin, frep)                        # ADR 0183: authored rows of chain posts
     frep["poles_reseated"] = pl.reseated
+    frep["low_props_vis_ground"] = True
     frep["pole_footing_steps"] = {"count": len(pl.seat_log), "max_m": max([r["step_m"] for r in pl.seat_log], default=0.0),
                                   "worst": sorted(pl.seat_log, key=lambda r: -r["step_m"])[:20]}
     SR.route_audit(pl.items, route_P, w.net, w.junctions, frep)
@@ -457,7 +458,11 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         for t_ in wtrees:
             vrep["trees"][t_["p"]] = vrep["trees"].get(t_["p"], 0) + 1
     # ADR 0308: no crown below cab height over the carriageway (rule trees, rows, garden and bank trees alike)
-    cleared = VG.road_clearance(trees + ptrees + wtrees, carriage, rep)
+    def _free(P):       # ADR 0347: a shifted tree may only land on a cell that is not road / paved / building
+        i_ = np.clip(np.rint(P[:, 0] - hf.x0).astype(int), 0, blocked.shape[1] - 1)
+        j_ = np.clip(np.rint(hf.y1 - P[:, 1]).astype(int), 0, blocked.shape[0] - 1)
+        return ~blocked[j_, i_]
+    cleared = VG.road_clearance(trees + ptrees + wtrees, carriage, rep, free_fn=_free)
     log("road clearance", rep["road_clearance"])
     # ADR 0346: round straw / silage bales on rural fields of the ADR 0334 mosaic (deterministic, rural tiles only)
     from . import field_bales as FB
@@ -470,4 +475,4 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if heroes or rep.get("hero_buildings", {}).get("stale"):
         log("hero buildings", {k: [x["id"] for x in v] for k, v in rep["hero_buildings"].items()})
     return {"zc": zc, "dist": dist, "mask": mask, "rmask": rmask, "col": col, "instances": instances,
-            "codes": codes, "boards": boards, "report": rep, "docks": docks, "paved": paved, "forest_hlod": hlod, "hero_tris": hero_tris}
+            "codes": codes, "boards": boards, "report": rep, "docks": docks, "carriage": carriage, "paved": paved, "forest_hlod": hlod, "hero_tris": hero_tris}
