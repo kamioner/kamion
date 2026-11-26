@@ -10,7 +10,7 @@
     "z_max_evrf2007": 135.19,
     "z_min_evrf2007": 114.92
    },
-   "bytes": 6201128,
+   "bytes": 6201168,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_0.glb",
    "forest_cells": [
     {
@@ -45,9 +45,9 @@
     "sha256": "c24f957578bf704ec1d3929348000b287e5539ea90fc87ecbdbee3665d1f727a"
    },
    "low": {
-    "bytes": 1619284,
+    "bytes": 1619300,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_0.low.glb",
-    "sha256": "d229a2f637a8ce2962e12fd033c2fe89f31dc7dc299881528633ad21873fe290"
+    "sha256": "af6a5cc95951a5a0575251f862a7798f57e53d5f757bd432535f9f2bfea906a7"
    },
    "materials": [
     "brick_red",
@@ -86,7 +86,7 @@
     "yard_asphalt",
     "yard_slabs"
    ],
-   "sha256": "3d0aafcc9e016af6c68b06aa91f864902c0a9aaa28f040b07b1801a028efffe6",
+   "sha256": "894a31b81d0d93fa6988c862a3ec71d5b50ac0d3d2f4409d1f86fc52b10aa67a",
    "triangles": {
     "buildings": 3830,
     "buildings_lod1": 517,
@@ -111,7 +111,7 @@
     "z_max_evrf2007": 134.58,
     "z_min_evrf2007": 118.64
    },
-   "bytes": 6904572,
+   "bytes": 6910240,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_1.glb",
    "forest_cells": [
     {
@@ -189,14 +189,14 @@
    ],
    "id": "0_1",
    "instances": {
-    "count": 772,
+    "count": 777,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_0_1.json",
-    "sha256": "8c29d666c9e1bb4aaf58c724d75c44795ec953ff8939d6f18815df14293f430a"
+    "sha256": "bdf74205c741d3bd19f97e213e7aa50db0ef4146053244ab835e48b5e680a391"
    },
    "low": {
-    "bytes": 1717260,
+    "bytes": 1721704,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_1.low.glb",
-    "sha256": "1890338967cacba2e32b5bb4794e7e7cdf1fbb5a4732ec11dcd8baea3bab5c03"
+    "sha256": "3215bfb8b9a81edc60bb7c42f00e3c77d23d892ce4e7ec08ca4850be336d1df0"
    },
    "materials": [
     "brick_red",
@@ -247,16 +247,16 @@
     "window_sill",
     "yard_asphalt"
    ],
-   "sha256": "593640f2915d6f8ae68164451d05476c45f004f80c6af1ac9cbaa38016c3c30a",
+   "sha256": "cf6d6cb1ec39eb627cf463e31a91c6685619f19845500f574c97f3a05ad0f508",
    "triangles": {
     "buildings": 11557,
     "buildings_lod1": 1647,
     "forest_hlod": 652,
     "furniture": 8344,
-    "markings": 2088,
-    "paved": 1213,
+    "markings": 2230,
+    "paved": 1210,
     "road": 8058,
-    "road_collision": 6195,
+    "road_collision": 6194,
     "terrain_lod0": 136098,
     "terrain_lod1": 34722,
     "terrain_lod2": 8704,
@@ -272,19 +272,19 @@
     "z_max_evrf2007": 161.35,
     "z_min_evrf2007": 122.88
    },
-   "bytes": 11479436,
+   "bytes": 11497752,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_2.glb",
    "forest_cells": [],
    "id": "0_2",
    "instances": {
     "count": 86,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_0_2.json",
-    "sha256": "3f4244cf8f566b788c44374dc283909ab42341742b8707d45720b5fc1c0c64c8"
+    "sha256": "73bb43c32909da5b56178c10e00635c49fd6c0267ef4d14c751fcd5c4770e0b5"
    },
    "low": {
-    "bytes": 6467128,
+    "bytes": 6480616,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_2.low.glb",
-    "sha256": "381e7aec84478a79d669df175d02185ff08a99bee7e19b66974f7f8295c306b0"
+    "sha256": "91421d23cc653d767d906d52667552269eb8187477dd8c5f7e5be16524130baf"
    },
    "materials": [
     "brick_red",
@@ -344,16 +344,16 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "8ae0ef55b76b1b87d4486fde8ba7049b2b7ea4bc2eaf0983f636e041b2a3b3c6",
+   "sha256": "e9c7b5c59b8a3732228b6ef7692ab4970955bced5db3ebc77d4c7640be58dffd",
    "triangles": {
     "buildings": 8498,
     "buildings_lod1": 1032,
     "furniture": 3808,
     "markings": 1909,
-    "paved": 1621,
+    "paved": 1623,
     "plot_ground": 1469,
-    "plots": 1927,
-    "plots_low": 1547,
+    "plots": 2147,
+    "plots_low": 1802,
     "road": 7541,
     "road_collision": 5780,
     "terrain_lod0": 136519,
@@ -372,7 +372,7 @@
     "z_max_evrf2007": 160.96,
     "z_min_evrf2007": 120.34
    },
-   "bytes": 9945328,
+   "bytes": 9944536,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_3.glb",
    "forest_cells": [
     {
@@ -407,9 +407,9 @@
     "sha256": "2605a3ad16e1371e2510c54a6d15594ccf51f19f0bd838c165221006bee53245"
    },
    "low": {
-    "bytes": 5643240,
+    "bytes": 5642060,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_3.low.glb",
-    "sha256": "7fd74a0b2beb744609e7dd661f67e0f4dab7c56791bc7b08f2baf307989a7a17"
+    "sha256": "671f7351ab0138ddb0d8d1c949c2e70299bd35719c0cca89331f6baa80b008b8"
    },
    "materials": [
     "brick_red",
@@ -444,15 +444,15 @@
     "wire",
     "yard_behaton"
    ],
-   "sha256": "cfaecf4be5fb0d5af91def03969b3c4d1db5a4234ab98522d401145b7e48d11d",
+   "sha256": "4c52ec664e5e3559bfe108e62a3d13e3ac27b57076d82b83d7a8b19c4ca2cd10",
    "triangles": {
     "buildings": 2953,
     "buildings_lod1": 375,
     "forest_hlod": 226,
     "paved": 41,
     "plot_ground": 190,
-    "plots": 616,
-    "plots_low": 386,
+    "plots": 632,
+    "plots_low": 402,
     "road_collision": 216,
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -470,7 +470,7 @@
     "z_max_evrf2007": 154.79,
     "z_min_evrf2007": 120.38
    },
-   "bytes": 7014360,
+   "bytes": 7014420,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_4.glb",
    "forest_cells": [
     {
@@ -529,9 +529,9 @@
     "sha256": "4c77e78fe52926cc3ce3a4ca85cdfcdb8f9faa4e9e858221fa87fded122d288a"
    },
    "low": {
-    "bytes": 1538520,
+    "bytes": 1538576,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_4.low.glb",
-    "sha256": "8f629042b869538cbb1626bb699026816df469161c581fa35f6bc443ffb19cfb"
+    "sha256": "8f7ea6a7229004d36b3fb9f51fa6796b7ae6a586e57d4a47db04229cf0e1f182"
    },
    "materials": [
     "brick_red",
@@ -582,7 +582,7 @@
     "window_sill",
     "wire"
    ],
-   "sha256": "61f053b186fac81eb0f8ae8426869ff7ee073f0be3747e5e30e64ee61dc5d338",
+   "sha256": "2441f0432f5ff85a1d50a5d41ed076987d45369395655e84c948bb1c8a0fc8f3",
    "triangles": {
     "buildings": 16358,
     "buildings_lod1": 1801,
@@ -607,7 +607,7 @@
     "z_max_evrf2007": 142.79,
     "z_min_evrf2007": 123.08
    },
-   "bytes": 9863616,
+   "bytes": 9863808,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_5.glb",
    "forest_cells": [
     {
@@ -630,9 +630,9 @@
     "sha256": "d1f28428b5a33a604a416a1a8af4ba6d5a716b0fad9fd2b98e27e7bda5d23349"
    },
    "low": {
-    "bytes": 2109944,
+    "bytes": 2110076,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_5.low.glb",
-    "sha256": "3aac673a2de0a7a284c3469aa4a070dbf5f7cc7d64b6c5eb416d75b7a7d0ce38"
+    "sha256": "268717cd3ee7699b0ccdc62cc689275a02160a36eeff33f43516ba484d5dbeca"
    },
    "materials": [
     "balcony_slab",
@@ -708,7 +708,7 @@
     "window_sill",
     "yard_behaton"
    ],
-   "sha256": "b895f04082e6459cfa95f546a70cbc53360a280ca8cb05cfb8610c1ac2ada37c",
+   "sha256": "8be47d77660977ea151c3874043485e4524b5856c152f3ec8723faa99dbdb086",
    "triangles": {
     "buildings": 44123,
     "buildings_lod1": 2747,
@@ -733,7 +733,7 @@
     "z_max_evrf2007": 145.82,
     "z_min_evrf2007": 121.0
    },
-   "bytes": 9068928,
+   "bytes": 9088524,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_6.glb",
    "forest_cells": [
     {
@@ -811,14 +811,14 @@
    ],
    "id": "0_6",
    "instances": {
-    "count": 1359,
+    "count": 1352,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_0_6.json",
-    "sha256": "b5ba0c3654af2b52f46a67780b30eb497e79c9d4290a08774d72140844debab5"
+    "sha256": "e076f7230b9ff830b32f34080678884ca777b0d7bdd3529310e28b146188811f"
    },
    "low": {
-    "bytes": 3315732,
+    "bytes": 3315896,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_6.low.glb",
-    "sha256": "84b654b69f9556309634d87d83c53c3f66b0e02a76927c95762b29c6e4ecc323"
+    "sha256": "cf0b2fc1580397673585287953f5c4506701d23e2a125f676972671f14f0a481"
    },
    "materials": [
     "apron_sett",
@@ -869,21 +869,21 @@
     "window_sill",
     "yard_paving"
    ],
-   "sha256": "7f3018e3dc998cb99e6c67b84d78ba1d1ee78ed0804db369487a1c479f91978d",
+   "sha256": "942dc18f5cf60c8ace7928f6b89b36acaba52e3cccb32740c5583dc413f6b0e0",
    "triangles": {
-    "banks": 128,
+    "banks": 356,
     "banks_low": 0,
     "bridge": 10938,
     "buildings": 13103,
     "buildings_lod1": 828,
     "forest_hlod": 936,
     "furniture": 14662,
-    "markings": 6635,
-    "paved": 14393,
-    "road": 17466,
-    "road_collision": 14097,
-    "terrain_lod0": 137635,
-    "terrain_lod1": 36259,
+    "markings": 6637,
+    "paved": 14399,
+    "road": 17465,
+    "road_collision": 14095,
+    "terrain_lod0": 137631,
+    "terrain_lod1": 36255,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304
    }
@@ -897,19 +897,19 @@
     "z_max_evrf2007": 147.48,
     "z_min_evrf2007": 124.82
    },
-   "bytes": 19220600,
+   "bytes": 19224388,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_7.glb",
    "forest_cells": [],
    "id": "0_7",
    "instances": {
-    "count": 294,
+    "count": 288,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_0_7.json",
-    "sha256": "d1e8d1dae8ae4f9e29c6816f66045757e8c2b0e4757d483eff37b24bfd6cf367"
+    "sha256": "0fc94d95b32bf2b17257d6fcec456245804abfe221869b0a5f6e2fa541d64c3b"
    },
    "low": {
-    "bytes": 3049912,
+    "bytes": 3051884,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_0_7.low.glb",
-    "sha256": "05209ffdf96c7b32d9aad6a18557c5fc932ab9e2a7ac9642fbecde12a6523eff"
+    "sha256": "1f8a6400c834058d72f161f6b1ba3471f9e76b433780cac0d93af9efb7105d3d"
    },
    "materials": [
     "balcony_slab",
@@ -963,16 +963,16 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "cf0c95520e2c9753283b0c16f1b407e829a1f35a99a168c13286606921066b31",
+   "sha256": "8f19d445ba0ce4ec786b199a2552af4c5b27b62dfb301650b551b2310c5ee7e2",
    "triangles": {
     "buildings": 153147,
     "buildings_lod1": 8877,
     "markings": 2808,
-    "paved": 21007,
-    "road": 20716,
-    "road_collision": 17027,
-    "terrain_lod0": 138789,
-    "terrain_lod1": 37413,
+    "paved": 21008,
+    "road": 20751,
+    "road_collision": 17055,
+    "terrain_lod0": 138813,
+    "terrain_lod1": 37437,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304
    }
@@ -986,7 +986,7 @@
     "z_max_evrf2007": 127.89,
     "z_min_evrf2007": 114.04
    },
-   "bytes": 5431132,
+   "bytes": 5431172,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_0.glb",
    "forest_cells": [
     {
@@ -1045,9 +1045,9 @@
     "sha256": "843cb1d16c68c18852a52e4a4ae20baff308cb3f1b16f63aad4c97c3deb3c489"
    },
    "low": {
-    "bytes": 1236304,
+    "bytes": 1236324,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_0.low.glb",
-    "sha256": "c06760fad61712861a3fd840ea4b6950ee23acb2eee15b73f5b24a04b7eb9828"
+    "sha256": "a6a6fc8bcd2e5ffcca17df7badb64fd747291d7412992c3a0a73bad2a43c9571"
    },
    "materials": [
     "collision_asphalt",
@@ -1073,7 +1073,7 @@
     "roof_membrane",
     "terrain_grass"
    ],
-   "sha256": "eee5e1747fc7cf08564591fbfefcfecdbc1d52912837348f8ae1db347bbc09ba",
+   "sha256": "5d0a8cfe6c98be14522e15d79c149d6d83360e755e11e8121fc2f8b955fe683a",
    "triangles": {
     "buildings": 393,
     "buildings_lod1": 43,
@@ -1097,7 +1097,7 @@
     "z_max_evrf2007": 129.52,
     "z_min_evrf2007": 114.24
    },
-   "bytes": 6120720,
+   "bytes": 6120776,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_1.glb",
    "forest_cells": [
     {
@@ -1237,12 +1237,12 @@
    "instances": {
     "count": 3241,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_1_1.json",
-    "sha256": "c4de3f2a7868c8e9f6908660c62c1eaa5acf82e6e31e7dbf029c04920b71e73d"
+    "sha256": "035806395973bded2d573bbece802e06c4dffb6f5da2c7503098c95d82c17f79"
    },
    "low": {
-    "bytes": 1545460,
+    "bytes": 1545516,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_1.low.glb",
-    "sha256": "0e9e5c5a70bae7c306039ad265a969902de7cc4b934e969186d32f159a6e6123"
+    "sha256": "b0f0302e0910418be64c783229426cac4ffdd74aaa75d8730c0349bedbbdc930"
    },
    "materials": [
     "brick_red",
@@ -1282,7 +1282,7 @@
     "terrain_grass",
     "window_sill"
    ],
-   "sha256": "c14a3f755a74332dd822a69a03b40514c85e8a405ac1f693c7855a5a83f9de07",
+   "sha256": "5fb90c31463d30830c21ffd282feb1fc4a3f3fb5d207c2604a4950f0fa129c34",
    "triangles": {
     "buildings": 3941,
     "buildings_lod1": 683,
@@ -1306,7 +1306,7 @@
     "z_max_evrf2007": 157.24,
     "z_min_evrf2007": 115.61
    },
-   "bytes": 10956216,
+   "bytes": 10968076,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_2.glb",
    "forest_cells": [
     {
@@ -1485,9 +1485,9 @@
     "sha256": "490a570d1d534410a3b6e746259451570656c8206a103d7138d966671a349db2"
    },
    "low": {
-    "bytes": 6187904,
+    "bytes": 6195844,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_2.low.glb",
-    "sha256": "66240dfb7d8f0e19746f3bbe5dbec95bec9f02e709bcbc70def718292caa1976"
+    "sha256": "5b2ec89b6254510bc2cbf16f5e2234ef5b36e198b4ee54fbe785c0b17492ee55"
    },
    "materials": [
     "brick_red",
@@ -1543,7 +1543,7 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "37b8be753fefbe157c9229714fe18bc5baf150cae59730a0369d3783017b4bf7",
+   "sha256": "d85106c2707868116bfb4a1a9271a2a545730e320f2ee2bd5cff75672dd64e36",
    "triangles": {
     "buildings": 6823,
     "buildings_lod1": 833,
@@ -1552,8 +1552,8 @@
     "markings": 756,
     "paved": 529,
     "plot_ground": 1128,
-    "plots": 1143,
-    "plots_low": 737,
+    "plots": 1306,
+    "plots_low": 900,
     "road": 2072,
     "road_collision": 2871,
     "terrain_lod0": 135535,
@@ -1572,7 +1572,7 @@
     "z_max_evrf2007": 156.26,
     "z_min_evrf2007": 117.1
    },
-   "bytes": 6481592,
+   "bytes": 6481668,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_3.glb",
    "forest_cells": [
     {
@@ -1640,12 +1640,12 @@
    "instances": {
     "count": 701,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_1_3.json",
-    "sha256": "6cb4b7a97ed730ed8340a3fd4e5f85761ff48b68a674429f45876735cb1c2652"
+    "sha256": "43615be0b0844bec8e32054e647661ec075d5b0a518674a09d482cc46fa94348"
    },
    "low": {
-    "bytes": 1821904,
+    "bytes": 1821960,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_3.low.glb",
-    "sha256": "4366642634068864178e25d81323471edd1142c4f7b4e91ee5e0acaa45f07858"
+    "sha256": "39fb5c92f6c60d6906204e871c6a17952b90c42306cb70a5c864fdcbcb07a00a"
    },
    "materials": [
     "canopy_steel",
@@ -1695,7 +1695,7 @@
     "yard_behaton",
     "yard_concrete"
    ],
-   "sha256": "62df0ab68885d520b1e3d9aac36a8b5333842742f99a6ac2bea2b1ddc9d57650",
+   "sha256": "3076990bf00182bfce969b691f229266fb1eca07c676cbd655b33a6653da3ad0",
    "triangles": {
     "buildings": 4209,
     "buildings_lod1": 447,
@@ -1721,7 +1721,7 @@
     "z_max_evrf2007": 137.89,
     "z_min_evrf2007": 117.79
    },
-   "bytes": 6477080,
+   "bytes": 6477140,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_4.glb",
    "forest_cells": [
     {
@@ -1756,9 +1756,9 @@
     "sha256": "8b3b918dc4d433f03444904e7b05a7e122e407126c18d223edb4d51281c82ab3"
    },
    "low": {
-    "bytes": 1689152,
+    "bytes": 1689208,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_4.low.glb",
-    "sha256": "df6687091ad8b56e1bccfd294a7a57f7a517fe7c8f789188897cfce2d6a046e3"
+    "sha256": "d8bf6f30ac885a13d70228b76fc2fa8039e03991b92ce6806a9c86d0d9a47c4d"
    },
    "materials": [
     "brick_red",
@@ -1808,7 +1808,7 @@
     "wire",
     "yard_asphalt"
    ],
-   "sha256": "5f7a96eaa4a7429f5f5e23e026664c6fef10f7a454aa1c2055f57f594158e138",
+   "sha256": "a03f32f49e433106b8552701005558ee5462a5d28b875d57f891ed97df75a747",
    "triangles": {
     "buildings": 6183,
     "buildings_lod1": 702,
@@ -1834,7 +1834,7 @@
     "z_max_evrf2007": 141.91,
     "z_min_evrf2007": 119.69
    },
-   "bytes": 9841584,
+   "bytes": 9851504,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_5.glb",
    "forest_cells": [
     {
@@ -1852,14 +1852,14 @@
    ],
    "id": "1_5",
    "instances": {
-    "count": 154,
+    "count": 152,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_1_5.json",
-    "sha256": "be11a033d4456a7cde10ca7c9cd8d29f8e564d4dd1f2723048f2649e2169f487"
+    "sha256": "a623793179a68d03a6d7cb277d81b4b8bb66bec0c5259372f572889efbaba5cb"
    },
    "low": {
-    "bytes": 2817572,
+    "bytes": 2817784,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_5.low.glb",
-    "sha256": "428bde21b1da17f88a73ae10bb8fe0f07a7afa326228733f7dcfe2b7439a9028"
+    "sha256": "ede3a24f6abaa1907a6604415c6eead9862292172329c807598d3cf35c1b4c74"
    },
    "materials": [
     "balcony_slab",
@@ -1942,9 +1942,9 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "0393a11f02411827c3829ae084e62f8b98979c277242f9e502e394e141c7b14f",
+   "sha256": "b110e7ffb3a7f13f8509b38ecdcfda8eeb680c212b0b74434dafb938b43d4bff",
    "triangles": {
-    "banks": 230,
+    "banks": 342,
     "banks_low": 0,
     "bridge": 457,
     "buildings": 30675,
@@ -1953,8 +1953,8 @@
     "furniture": 12838,
     "markings": 3640,
     "paved": 3169,
-    "road": 23811,
-    "road_collision": 12956,
+    "road": 23815,
+    "road_collision": 12958,
     "terrain_lod0": 138315,
     "terrain_lod1": 36939,
     "terrain_lod2": 8704,
@@ -1971,7 +1971,7 @@
     "z_max_evrf2007": 144.98,
     "z_min_evrf2007": 118.41
    },
-   "bytes": 6807452,
+   "bytes": 6807244,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_6.glb",
    "forest_cells": [
     {
@@ -2097,14 +2097,14 @@
    ],
    "id": "1_6",
    "instances": {
-    "count": 2855,
+    "count": 2857,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_1_6.json",
-    "sha256": "8abcf131b19824fc76ed56061b3c5f63b5efe1db65c02e5169ce2925a28506f3"
+    "sha256": "00700f37406b00f4b082bbecd7d784a6a9a5f05503ca749c7fd7558313744fbb"
    },
    "low": {
-    "bytes": 2309400,
+    "bytes": 2309624,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_6.low.glb",
-    "sha256": "d03f7dc4f05b7017c353aebf79f06d0f43902a1dd1d2cc50b12885cc03cb861b"
+    "sha256": "5a3454a33f3a481f04749f8459710e5ef7f19a8fbc433a1d299436cd5fe46200"
    },
    "materials": [
     "apron_sett",
@@ -2150,9 +2150,9 @@
     "yard_concrete",
     "yard_paving"
    ],
-   "sha256": "45ab3a0452bd828490302f366461253a75bba45c5ea8b67150fe0f055dcda3c5",
+   "sha256": "f3d095063cbbb84b09215eb32864166f9e1bf8b49d0c4cd1abeef33ae0001014",
    "triangles": {
-    "banks": 30,
+    "banks": 24,
     "banks_low": 0,
     "bridge": 8993,
     "buildings": 121,
@@ -2160,9 +2160,9 @@
     "forest_hlod": 1409,
     "furniture": 4323,
     "markings": 4738,
-    "paved": 6627,
+    "paved": 6629,
     "road": 12614,
-    "road_collision": 8871,
+    "road_collision": 8873,
     "terrain_lod0": 137149,
     "terrain_lod1": 35773,
     "terrain_lod2": 8704,
@@ -2178,19 +2178,19 @@
     "z_max_evrf2007": 148.18,
     "z_min_evrf2007": 125.08
    },
-   "bytes": 14271404,
+   "bytes": 14271208,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_7.glb",
    "forest_cells": [],
    "id": "1_7",
    "instances": {
-    "count": 155,
+    "count": 157,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_1_7.json",
-    "sha256": "db5565bd5b9ff98f0649c20d405675218616e036a7c4acba66cdd7c4136279c8"
+    "sha256": "3952751cd9783b0da5c5b21b1ab5351f3eaf985786dda7155bd5394fe8bcc605"
    },
    "low": {
-    "bytes": 2667712,
+    "bytes": 2667564,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_1_7.low.glb",
-    "sha256": "5e497bfe38d4fc96f5fae38c71094cdfe6b966fc7f349ff24049f6ac5c296224"
+    "sha256": "e04b9c84c3b3f871d32d5ebc2dce9d43de19c70c1636fcf21dc1281a9a8dabb7"
    },
    "materials": [
     "balcony_slab",
@@ -2246,13 +2246,13 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "de40b302ec4f2ca8d3a8eef2b5628625c4f38597b773d8681e8f152ee604bb6d",
+   "sha256": "f91a69d3b9e37e6986481098cd916ab196360188ade434292646ff22e3b17eb2",
    "triangles": {
     "buildings": 93839,
     "buildings_lod1": 4801,
     "furniture": 1359,
     "markings": 3116,
-    "paved": 11043,
+    "paved": 11031,
     "road": 24673,
     "road_collision": 13354,
     "terrain_lod0": 138263,
@@ -2475,7 +2475,7 @@
    "low": {
     "bytes": 1291128,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_0.low.glb",
-    "sha256": "d4028578a05c46705f0e7307cd800b0381e87725f009c2a28dfc5c7c78a942c4"
+    "sha256": "921544ce4bcd979d1a357f5f992bae6f86c7bc50e9328f12d109e7df49df007d"
    },
    "materials": [
     "collision_asphalt",
@@ -2495,7 +2495,7 @@
     "steel_galv",
     "terrain_grass"
    ],
-   "sha256": "7737e07293b7fdfc28270551838ebd4a3d830f4ec6e683cac6715c8136858a0f",
+   "sha256": "9286a7e6233e1325aa21d92835696a44939f6ec9a0d1f3de6893677e2cd17525",
    "triangles": {
     "forest_hlod": 2910,
     "furniture": 10830,
@@ -2517,7 +2517,7 @@
     "z_max_evrf2007": 127.19,
     "z_min_evrf2007": 113.07
    },
-   "bytes": 6129304,
+   "bytes": 6129344,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_1.glb",
    "forest_cells": [
     {
@@ -2588,9 +2588,9 @@
     "sha256": "ed8c10876b5917270703a17bf20b23f87018cea5908522ce983cd8c72fe0de6e"
    },
    "low": {
-    "bytes": 1757808,
+    "bytes": 1757828,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_1.low.glb",
-    "sha256": "614dae883605d01d2edae72ca84eabd8370890c99725d991353ff9a58c111656"
+    "sha256": "60161d67ac92e267ef49214f2cbc27bc635b3fa9c97b491c5acc1c2b05137bb1"
    },
    "materials": [
     "brick_red",
@@ -2624,7 +2624,7 @@
     "terrain_grass",
     "yard_slabs"
    ],
-   "sha256": "672dc0f61cc27240cd1b3f86a7d629e695fbf6761c64e2a2da726527f0cc7409",
+   "sha256": "e240687f92ca70d127970c02410e865b44c5c92f04f373bfdfaa9729caa0dffb",
    "triangles": {
     "buildings": 963,
     "buildings_lod1": 181,
@@ -2649,7 +2649,7 @@
     "z_max_evrf2007": 150.08,
     "z_min_evrf2007": 113.54
    },
-   "bytes": 6311096,
+   "bytes": 6311192,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_2.glb",
    "forest_cells": [
     {
@@ -2768,9 +2768,9 @@
     "sha256": "12cddf69713fc8d3242ac9b88dc02e1a2f7c54827a5f96d4f0b93901ab00bdd1"
    },
    "low": {
-    "bytes": 1446604,
+    "bytes": 1446680,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_2.low.glb",
-    "sha256": "60ea82564d3b58bc2faef734ff6877958d17e688d93021d36a9bcba39ca5c5f8"
+    "sha256": "8a7a81ae37ebadbae98b8098c5eb3fe21583bec17c1f20154b369830a11dc59f"
    },
    "materials": [
     "brick_red",
@@ -2821,7 +2821,7 @@
     "yard_gravel",
     "yard_slabs"
    ],
-   "sha256": "7829ad07426880b334bb8a04c9b68f787021dd179ee5423c630341d951dd86a8",
+   "sha256": "2610ea29fc85fcf34b69aaea0906767a5046448b538ce209999f954438447ede",
    "triangles": {
     "buildings": 8322,
     "buildings_lod1": 754,
@@ -2847,7 +2847,7 @@
     "z_max_evrf2007": 150.37,
     "z_min_evrf2007": 114.86
    },
-   "bytes": 7402520,
+   "bytes": 7408564,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_3.glb",
    "forest_cells": [
     {
@@ -2961,14 +2961,14 @@
    ],
    "id": "2_3",
    "instances": {
-    "count": 2416,
+    "count": 2451,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_2_3.json",
-    "sha256": "d0ba05aa191e6ad7346c8fea564bc84acd446189d5043185642df4cd34feb687"
+    "sha256": "4425718f61014493698323b7ee33265e15219d34eef44478ee980da6772f504a"
    },
    "low": {
-    "bytes": 2063472,
+    "bytes": 2068464,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_3.low.glb",
-    "sha256": "7ef21f7ce098a1693beae727243ea75b9be4bad674db9df97b8dbcf632b11c85"
+    "sha256": "de64261a0bf32cb5f9368247bea25344bd5f937beabe5779abc80636bd7e3ccc"
    },
    "materials": [
     "brick_red",
@@ -3022,16 +3022,16 @@
     "yard_asphalt",
     "yard_concrete"
    ],
-   "sha256": "cb213fb1b8570575f987c37e2c9a83c91328dd1734d55588ce6faea624cb68e7",
+   "sha256": "2c24ab745eb95e037f48d6e17f3b5c812e470e7041581dd8a7375894ac498f6d",
    "triangles": {
     "buildings": 12159,
     "buildings_lod1": 1136,
     "forest_hlod": 1137,
     "furniture": 5631,
-    "markings": 3248,
-    "paved": 2858,
+    "markings": 3365,
+    "paved": 2859,
     "road": 15621,
-    "road_collision": 7467,
+    "road_collision": 7468,
     "terrain_lod0": 136763,
     "terrain_lod1": 35387,
     "terrain_lod2": 8704,
@@ -3048,19 +3048,19 @@
     "z_max_evrf2007": 134.36,
     "z_min_evrf2007": 116.18
    },
-   "bytes": 8139680,
+   "bytes": 8139712,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_4.glb",
    "forest_cells": [],
    "id": "2_4",
    "instances": {
-    "count": 337,
+    "count": 338,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_2_4.json",
-    "sha256": "9868ffbb1fad9caa4648168658ae2b3eaa3b3728248bba823d3fa15df59339e2"
+    "sha256": "fc17ba248e4773b9670f4105230a60bcf76d67dc0e979a604b7d4ed0a5fe9ef4"
    },
    "low": {
-    "bytes": 2623388,
+    "bytes": 2623408,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_4.low.glb",
-    "sha256": "1837fe8fe7c0f25615a7d3b9284cd9726b2bcfd057b5bab7290d34c0ab8f03a1"
+    "sha256": "5ede270d8eed46e3b2e62c8d6e21846fa07e303a569ee8a845685c5a21a9a63f"
    },
    "materials": [
     "canopy_fascia",
@@ -3117,15 +3117,15 @@
     "yard_gravel",
     "yard_paving"
    ],
-   "sha256": "bcadc1562745d2eb5d1dfa798ab33425d7ff0384ec21085646b03c24bd328c60",
+   "sha256": "90adb67c746e5cbd63b5ac2d65d7bca0c3e40292c315847cff73d187ac467f2c",
    "triangles": {
     "buildings": 11534,
     "buildings_lod1": 748,
     "furniture": 8605,
     "markings": 3871,
-    "paved": 4547,
+    "paved": 4546,
     "road": 24851,
-    "road_collision": 14830,
+    "road_collision": 14829,
     "terrain_lod0": 138502,
     "terrain_lod1": 37126,
     "terrain_lod2": 8704,
@@ -3142,7 +3142,7 @@
     "z_max_evrf2007": 135.97,
     "z_min_evrf2007": 117.36
    },
-   "bytes": 12658772,
+   "bytes": 12662592,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_5.glb",
    "forest_cells": [
     {
@@ -3232,14 +3232,14 @@
    ],
    "id": "2_5",
    "instances": {
-    "count": 2198,
+    "count": 2199,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_2_5.json",
-    "sha256": "16e2ff774e0be15b6389a261058e57169b435578f6cb24b3d0dfbd944e65e8d7"
+    "sha256": "0958e9035c9a29e8928a9522436d6afd724e1fc9aaa744e19b330a5ba4f34ea1"
    },
    "low": {
-    "bytes": 7449172,
+    "bytes": 7460984,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_5.low.glb",
-    "sha256": "e90f568eae5ce841204c26bccb2b95a24cc980bb91392d47729c101d66982913"
+    "sha256": "e7165597b15a54a3c6ce311ee6f9d87071039a6b13a0d3d1280650c0bb9da41d"
    },
    "materials": [
     "barrier_steel",
@@ -3310,9 +3310,9 @@
     "yard_gravel",
     "yard_paving"
    ],
-   "sha256": "20ab1729e49864fa604c221b70cc81bf49d0da1ea1ce9c9f1c32f910af87edf1",
+   "sha256": "408df3a8f68be552ff8623248a843d4dd07a040b0d24587ed849f6ac6cff2752",
    "triangles": {
-    "banks": 222,
+    "banks": 82,
     "banks_low": 0,
     "bridge": 4396,
     "buildings": 7253,
@@ -3320,12 +3320,12 @@
     "forest_hlod": 1185,
     "furniture": 3211,
     "markings": 3456,
-    "paved": 3626,
+    "paved": 3627,
     "plot_ground": 1822,
-    "plots": 2273,
-    "plots_low": 1654,
+    "plots": 2477,
+    "plots_low": 1878,
     "road": 26234,
-    "road_collision": 12758,
+    "road_collision": 12759,
     "terrain_lod0": 137816,
     "terrain_lod1": 36440,
     "terrain_lod2": 8704,
@@ -3342,7 +3342,7 @@
     "z_max_evrf2007": 148.23,
     "z_min_evrf2007": 118.0
    },
-   "bytes": 15145548,
+   "bytes": 15218228,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_6.glb",
    "forest_cells": [
     {
@@ -3420,14 +3420,14 @@
    ],
    "id": "2_6",
    "instances": {
-    "count": 1596,
+    "count": 1598,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_2_6.json",
-    "sha256": "9971e169c5af43ca558c952e4bb2bfca3e6ddf7587c02e879ffae27568ccb931"
+    "sha256": "ab11233209dc73bf78bd8b0c70cdee76fc92f669a3336b32a9580eeddcf7c758"
    },
    "low": {
-    "bytes": 8021420,
+    "bytes": 8066180,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_6.low.glb",
-    "sha256": "233eacd3b1bf8af12579aae8c340e43f4fd89adc5564ba3ef52012e94a1d1067"
+    "sha256": "91371b578bd1fa51894215e88493f2ddb731b1169169c9d96578a0feccdbfaca"
    },
    "materials": [
     "chimney_brick",
@@ -3467,17 +3467,17 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "e8826a1d7c015aee2aa203f73aea461a6e0199cc5d061f516369897b88cf5a29",
+   "sha256": "ae1741fc956ea15cf8ade210bb9612fcee5b7da27609e783b6482163299a9a11",
    "triangles": {
     "buildings": 26785,
     "buildings_lod1": 4974,
     "forest_hlod": 813,
     "markings": 597,
-    "plot_ground": 14047,
-    "plots": 20581,
-    "plots_low": 16363,
+    "plot_ground": 14011,
+    "plots": 21501,
+    "plots_low": 17105,
     "road": 13013,
-    "road_collision": 12933,
+    "road_collision": 12922,
     "terrain_lod0": 136977,
     "terrain_lod1": 35601,
     "terrain_lod2": 8704,
@@ -3494,7 +3494,7 @@
     "z_max_evrf2007": 154.09,
     "z_min_evrf2007": 124.58
    },
-   "bytes": 17185832,
+   "bytes": 17189280,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_7.glb",
    "forest_cells": [
     {
@@ -3512,14 +3512,14 @@
    ],
    "id": "2_7",
    "instances": {
-    "count": 412,
+    "count": 414,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_2_7.json",
-    "sha256": "af8e2891ee7298e661b851ddde8bda8622ab5d2df52973059819385b835b8d80"
+    "sha256": "8adc843ab95ff1843854ed6ddf4d2c3d74d1d2bb8b33fb55f424f0bdb74a96e8"
    },
    "low": {
-    "bytes": 7074772,
+    "bytes": 7076664,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_2_7.low.glb",
-    "sha256": "37d73c47ddaebb229b82eff555c9151afa7a649385c176b77dbdc1f0c5a878de"
+    "sha256": "d3eb3681fac2170d8c2a15e1645ec81774f7d5ef41f5298be3e1f9abd05133ee"
    },
    "materials": [
     "balcony_slab",
@@ -3584,7 +3584,7 @@
     "window_sill",
     "yard_paving"
    ],
-   "sha256": "e90425f7f44b6f882c7357a310274d1186f8c81243aad28581e360a208e9168e",
+   "sha256": "1f1da92e877b4111459fe22712a96f0800191a3ef634df604fdbfd1c94733bb0",
    "triangles": {
     "buildings": 75243,
     "buildings_lod1": 4162,
@@ -3593,8 +3593,8 @@
     "markings": 1584,
     "paved": 9484,
     "plot_ground": 683,
-    "plots": 1105,
-    "plots_low": 694,
+    "plots": 1169,
+    "plots_low": 758,
     "road": 14676,
     "road_collision": 10525,
     "terrain_lod0": 137120,
@@ -3612,7 +3612,7 @@
     "z_max_evrf2007": 125.06,
     "z_min_evrf2007": 111.6
    },
-   "bytes": 4870692,
+   "bytes": 4870728,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_0.glb",
    "forest_cells": [],
    "id": "3_0",
@@ -3622,9 +3622,9 @@
     "sha256": "5b174b8af39ea99e7607dfe322974f472d12840f71ba312df7fba19fb627850b"
    },
    "low": {
-    "bytes": 745412,
+    "bytes": 745448,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_0.low.glb",
-    "sha256": "d3278d85b246b234f6d78a4610a790d9d7b51fe285a09b28ffcc1a0dfd1c923a"
+    "sha256": "f62529ee5651071f31e6d51c3bc71e8a96be3471cce9db8376c89d6b492f2c68"
    },
    "materials": [
     "collision_building",
@@ -3639,7 +3639,7 @@
     "terrain_grass",
     "window_sill"
    ],
-   "sha256": "0227da5314928f7d3561ee81addbab0a26c4062c8b34d4b83de27ff33fad7170",
+   "sha256": "fc50f709360daa10afc0102962d734321a33b7d31c795c249664addba8070f9a",
    "triangles": {
     "buildings": 1317,
     "buildings_lod1": 152,
@@ -3671,12 +3671,12 @@
    "low": {
     "bytes": 729280,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_1.low.glb",
-    "sha256": "a58a131a150b0cc1d78af4150a18efaa34e24f7eb58fed82e09dd48c8d23077c"
+    "sha256": "196be0a46a0c7e3cf964796f5d32234828a205f6cd5a85e2b77749861d7ecced"
    },
    "materials": [
     "terrain_grass"
    ],
-   "sha256": "3fca800ead44443ad86ac9455374d1facf56cb64c1bfdb8357da2e585a90dccb",
+   "sha256": "b22b06815d9457d8c26b091c9b807a64591605d2301214cf7ef2d2485bc5107b",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -3838,7 +3838,7 @@
    "low": {
     "bytes": 933684,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_2.low.glb",
-    "sha256": "e2c87a6a1d07d9dc64efddc23070123d42b2630b3f07c51fcbfe8cdbb8d07d7d"
+    "sha256": "17b7ca8220443cff068381b106ef19e2b8b20f33d3910044f1d1088f9dec878b"
    },
    "materials": [
     "collision_fence",
@@ -3850,7 +3850,7 @@
     "wire",
     "yard_gravel"
    ],
-   "sha256": "fa516febf2c616a8f61cd08274dce149b20e8f6ac07597cebb7c3d9aafd28d05",
+   "sha256": "6a89bd9e3988b5878acc1fa8b3679e7e0b2f34ff36aca646b40e75d1eaa24e32",
    "triangles": {
     "forest_hlod": 1846,
     "furniture": 1722,
@@ -3872,7 +3872,7 @@
     "z_max_evrf2007": 149.2,
     "z_min_evrf2007": 114.8
    },
-   "bytes": 6485788,
+   "bytes": 6486760,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_3.glb",
    "forest_cells": [
     {
@@ -3914,14 +3914,14 @@
    ],
    "id": "3_3",
    "instances": {
-    "count": 587,
+    "count": 588,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_3_3.json",
-    "sha256": "8d5ebff8a1e27468efb16bcfa11297d48ad6b277893cc166ad3797a41361a94b"
+    "sha256": "75f148159e4d07014f3bf63354d9a1c0c47aded605e3a6df55e49e7e8bf4f5c7"
    },
    "low": {
-    "bytes": 1822932,
+    "bytes": 1823736,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_3.low.glb",
-    "sha256": "cc86d9a28f6b74bc2cea7f978748b4e22d393a55de716d6188567b0184d11ab9"
+    "sha256": "ebb2a6aacba6686d88f24768865527dfb512d67c189cf9cb055f16616e17df95"
    },
    "materials": [
     "canopy_steel",
@@ -3961,16 +3961,16 @@
     "yard_behaton",
     "yard_gravel"
    ],
-   "sha256": "c85040b01a11a77f33e0d62aafa94d7747a4cbfb685c1153b6f524e44d574377",
+   "sha256": "9a65d1108ac304722cf3ac2bb94e60c4b7e51672b2d37c1cfd56a88c70d2c790",
    "triangles": {
     "buildings": 4955,
     "buildings_lod1": 525,
     "forest_hlod": 250,
     "furniture": 1865,
-    "markings": 2447,
-    "paved": 6958,
+    "markings": 2465,
+    "paved": 6959,
     "road": 13801,
-    "road_collision": 9615,
+    "road_collision": 9616,
     "terrain_lod0": 136290,
     "terrain_lod1": 34914,
     "terrain_lod2": 8704,
@@ -3987,19 +3987,19 @@
     "z_max_evrf2007": 131.6,
     "z_min_evrf2007": 115.55
    },
-   "bytes": 14077968,
+   "bytes": 14084712,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_4.glb",
    "forest_cells": [],
    "id": "3_4",
    "instances": {
-    "count": 768,
+    "count": 773,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_3_4.json",
-    "sha256": "39b396e11abbfdf6602a7fab1149c690b5dc3bf2fc9229585934da556c9615a7"
+    "sha256": "6bc62e0f70c64710985b66b0189b43d0da7e461434356f90c531431be6777275"
    },
    "low": {
-    "bytes": 8922616,
+    "bytes": 8926932,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_4.low.glb",
-    "sha256": "0bc224c9ecc937a41186cd3713b2b932c8d36dce5384da76714124d9dcd1988d"
+    "sha256": "c6927c003f803d79dfd6656aae03090caf7f2ed9738eab73a1b6fa147abcca2c"
    },
    "materials": [
     "apron_sett",
@@ -4059,17 +4059,17 @@
     "yard_gravel",
     "yard_paving"
    ],
-   "sha256": "47b6b0b990ed96e2c15fa769143dfb1d7fc1634604f24609b39810380140032c",
+   "sha256": "004a51ee5b5b97fe6a974cc559e56124c21fd8f68bc643cf17636b1a359ff223",
    "triangles": {
     "bridge": 26725,
     "buildings": 2406,
     "buildings_lod1": 569,
     "furniture": 5618,
-    "markings": 9674,
+    "markings": 9683,
     "paved": 7341,
     "plot_ground": 278,
-    "plots": 596,
-    "plots_low": 560,
+    "plots": 694,
+    "plots_low": 658,
     "road": 38355,
     "road_collision": 23981,
     "terrain_lod0": 138837,
@@ -4088,7 +4088,7 @@
     "z_max_evrf2007": 140.25,
     "z_min_evrf2007": 116.4
    },
-   "bytes": 17379576,
+   "bytes": 17492476,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_5.glb",
    "forest_cells": [
     {
@@ -4106,14 +4106,14 @@
    ],
    "id": "3_5",
    "instances": {
-    "count": 367,
+    "count": 365,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_3_5.json",
-    "sha256": "a8c230e6a1603631f9c1cb629b783a8abf523b565b8d87e4da0e170db06184ad"
+    "sha256": "a868cfb3aa48c73519f6e628a31991c0db02914d9ec3f75a53b729739d1d8589"
    },
    "low": {
-    "bytes": 8702916,
+    "bytes": 8789448,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_5.low.glb",
-    "sha256": "637b93c800e8646bc7a32696b7cb741a19d48fc4ffc02773e8fada8cf11eaf08"
+    "sha256": "b4d736e0773b15b6001ee283bfab4e1cb0662ce97eaec5e2f5a66ba06615b7a6"
    },
    "materials": [
     "balcony_slab",
@@ -4177,7 +4177,7 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "9cdee7fa67d18f5692db007518ceb03fee7429669997b2866d36f0918f4e834a",
+   "sha256": "bad240970282002baeb6822f1e0d40f924efb47710b3de4cad07cf30b32c5343",
    "triangles": {
     "bridge": 4207,
     "buildings": 42331,
@@ -4186,11 +4186,11 @@
     "furniture": 698,
     "markings": 1653,
     "paved": 245,
-    "plot_ground": 16795,
-    "plots": 24814,
-    "plots_low": 18438,
+    "plot_ground": 16764,
+    "plots": 26071,
+    "plots_low": 19837,
     "road": 15827,
-    "road_collision": 16561,
+    "road_collision": 16554,
     "terrain_lod0": 137354,
     "terrain_lod1": 35978,
     "terrain_lod2": 8704,
@@ -4207,7 +4207,7 @@
     "z_max_evrf2007": 149.67,
     "z_min_evrf2007": 122.75
    },
-   "bytes": 22674268,
+   "bytes": 23232368,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_6.glb",
    "forest_cells": [],
    "id": "3_6",
@@ -4217,9 +4217,9 @@
     "sha256": "9b8c00369a899f8ea6619adf7f1398a7e6fdb1334e8687c7cacc576690426da8"
    },
    "low": {
-    "bytes": 10039572,
+    "bytes": 10262632,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_6.low.glb",
-    "sha256": "1d63fb38fa5dacf6fa887e1c2975dd60f7ef69a85995b951781fbb177789207f"
+    "sha256": "7d4cc7ba15c85424da273d27d7289f609e3ab046fc8d34bc79db1722c8fc4449"
    },
    "materials": [
     "chimney_brick",
@@ -4259,19 +4259,19 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "0767595782cb9bf53f42598c977d525e9e708eed00d74276d7012c8735e59832",
+   "sha256": "92ca8f26e7cd4b1eab4bf8e0f1fa9ab2e0f8504925713e13d293acc61a53e84b",
    "triangles": {
     "buildings": 84875,
     "buildings_lod1": 13460,
     "markings": 376,
     "paved": 288,
-    "plot_ground": 29086,
-    "plots": 39175,
-    "plots_low": 28992,
-    "road": 16119,
-    "road_collision": 24290,
-    "terrain_lod0": 137919,
-    "terrain_lod1": 36543,
+    "plot_ground": 29076,
+    "plots": 42672,
+    "plots_low": 32637,
+    "road": 16121,
+    "road_collision": 24288,
+    "terrain_lod0": 137915,
+    "terrain_lod1": 36539,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 610
@@ -4286,7 +4286,7 @@
     "z_max_evrf2007": 149.95,
     "z_min_evrf2007": 121.61
    },
-   "bytes": 20695128,
+   "bytes": 20907448,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_7.glb",
    "forest_cells": [],
    "id": "3_7",
@@ -4296,9 +4296,9 @@
     "sha256": "983fe692e5f78c627a1d0cb9f53925e85ced6e8c5647d1b5dd690bd5b5009316"
    },
    "low": {
-    "bytes": 9509660,
+    "bytes": 9658872,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_3_7.low.glb",
-    "sha256": "8b6a4f58f202c61afecbbb35b2a635609ff9965d2b11eef85dc3f9178c0db63e"
+    "sha256": "a53bd154432001508436a0bf0e1676310e115e3beea462ca76ca41eb146aaa6a"
    },
    "materials": [
     "brick_red",
@@ -4354,18 +4354,18 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "5f8da260dff9eed5e06650850a7f7b3cc8fa23ff926485e17f4799716b4e6029",
+   "sha256": "51cfa923fe6c78539ed66b46339c535acd5dba22da98d5ae64ba041c349efea5",
    "triangles": {
     "buildings": 71162,
     "buildings_lod1": 12107,
     "furniture": 942,
     "markings": 786,
     "paved": 1859,
-    "plot_ground": 21868,
-    "plots": 31056,
-    "plots_low": 24550,
+    "plot_ground": 21831,
+    "plots": 33490,
+    "plots_low": 26972,
     "road": 16465,
-    "road_collision": 21406,
+    "road_collision": 21380,
     "terrain_lod0": 137952,
     "terrain_lod1": 36576,
     "terrain_lod2": 8704,
@@ -4382,19 +4382,19 @@
     "z_max_evrf2007": 131.31,
     "z_min_evrf2007": 113.16
    },
-   "bytes": 10598416,
+   "bytes": 10615292,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_0.glb",
    "forest_cells": [],
    "id": "4_0",
    "instances": {
     "count": 82,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_4_0.json",
-    "sha256": "c89ad9d6e6338073e56d73a4a969316c27ad319fe135c9e303c4b32405059fc2"
+    "sha256": "f506dd439bb37d22ee7cca5048fa9877855b4298f52a5e39589caa410cffd5d0"
    },
    "low": {
-    "bytes": 6051900,
+    "bytes": 6065524,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_0.low.glb",
-    "sha256": "91f3a330a0a1415acf9a415b528afb93a361517506af03ee3e5168d9d59a480a"
+    "sha256": "3d210ba76c2b900fd421485424cfc14ab22dfe9d72334e87a0723db86fdc56e0"
    },
    "materials": [
     "canopy_steel",
@@ -4438,15 +4438,15 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "307f1551137c7fd527995cd05155b655afbf57645042906e8ab17d47adcf3907",
+   "sha256": "0d1e66c6e9b6a7ea1a0fd20e06f50361833859c7aa72db3c843032ed58ae0aa8",
    "triangles": {
     "buildings": 4104,
     "buildings_lod1": 622,
     "markings": 1224,
     "paved": 836,
     "plot_ground": 1466,
-    "plots": 2132,
-    "plots_low": 1598,
+    "plots": 2356,
+    "plots_low": 1912,
     "road": 5975,
     "road_collision": 3970,
     "terrain_lod0": 135901,
@@ -4465,7 +4465,7 @@
     "z_max_evrf2007": 135.8,
     "z_min_evrf2007": 112.07
    },
-   "bytes": 9774912,
+   "bytes": 9779508,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_1.glb",
    "forest_cells": [],
    "id": "4_1",
@@ -4475,9 +4475,9 @@
     "sha256": "a091d931e6dfd51f5731738c2004a8cf4b5df5683eb5e1da04c194a447bf269c"
    },
    "low": {
-    "bytes": 5655216,
+    "bytes": 5659616,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_1.low.glb",
-    "sha256": "96681c20ac5ff5f1618d976b59b64fb6e951efdb3058a9a2d27b4caad5effd47"
+    "sha256": "da887f04dc448b795b410ff2ac53f2ce0bcfff07c51885109d6c596675031610"
    },
    "materials": [
     "chimney_brick",
@@ -4510,15 +4510,15 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "c73d17a27d87b80873731a225686b0df549c07e9c5220bb714363cbf9eae686d",
+   "sha256": "2ce9ca464b1fce9fc9ae1a2778b88c141844daeb1a29c431730c5876a4810749",
    "triangles": {
     "buildings": 457,
     "buildings_lod1": 79,
     "markings": 355,
     "paved": 138,
-    "plot_ground": 549,
-    "plots": 1053,
-    "plots_low": 823,
+    "plot_ground": 548,
+    "plots": 1088,
+    "plots_low": 928,
     "road": 745,
     "road_collision": 527,
     "terrain_lod0": 135294,
@@ -4549,7 +4549,7 @@
    "low": {
     "bytes": 777688,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_2.low.glb",
-    "sha256": "a0eca1877a5b49a46052cc5efb3b721c017b7a727840968fffc85f70e8ad23e0"
+    "sha256": "9628d4fdb2600d283c2504c2fb235deedae777bec9e81d3721a8bf3439b378f6"
    },
    "materials": [
     "collision_grass",
@@ -4557,7 +4557,7 @@
     "wire",
     "yard_gravel"
    ],
-   "sha256": "0db3906a392f0aeb2bcad3c775892941031fd2a19f90312fb6befd3fc74a722c",
+   "sha256": "71e51e04f2a61a351cea2e993aeaccf687e6d08bcf207278ac981094e1c2b98d",
    "triangles": {
     "paved": 507,
     "road_collision": 403,
@@ -4577,7 +4577,7 @@
     "z_max_evrf2007": 148.39,
     "z_min_evrf2007": 112.58
    },
-   "bytes": 6009868,
+   "bytes": 6009888,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_3.glb",
    "forest_cells": [],
    "id": "4_3",
@@ -4589,7 +4589,7 @@
    "low": {
     "bytes": 1459800,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_3.low.glb",
-    "sha256": "ff47f5b47f2cb6ce2e493bab66470057c433a7da963e3f257f47677398c03199"
+    "sha256": "1773b4b27d3af4582b8f92373ad6e96181224e8b4bc9f046b07c59a1f205ca06"
    },
    "materials": [
     "brick_red",
@@ -4631,7 +4631,7 @@
     "yard_behaton",
     "yard_gravel"
    ],
-   "sha256": "46729f987bebe25d8f6f13a6a07c5a3c176900421ad08c162d0811b63c834129",
+   "sha256": "907bfd7a188675c51a441722f8ff5aca168319680fad489c20d31455509993d5",
    "triangles": {
     "buildings": 3927,
     "buildings_lod1": 462,
@@ -4656,7 +4656,7 @@
     "z_max_evrf2007": 140.28,
     "z_min_evrf2007": 114.57
    },
-   "bytes": 13015052,
+   "bytes": 13015832,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_4.glb",
    "forest_cells": [
     {
@@ -4698,14 +4698,14 @@
    ],
    "id": "4_4",
    "instances": {
-    "count": 838,
+    "count": 837,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_4_4.json",
-    "sha256": "e791fbe20e01b930ecc286621df805053667f529c814204f2d1f8ba839797128"
+    "sha256": "000e6c93e3b6b926e57d53a92019ccf204a20fc46915172d275f8bccd6eda088"
    },
    "low": {
-    "bytes": 7812300,
+    "bytes": 7812276,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_4.low.glb",
-    "sha256": "519f6feec16feb9534632e4e80ef6603dd452f991b538405f225041df95a8a7d"
+    "sha256": "cd9175822b43af67c36efd95a06a0a373163737e126b6fcb78938f0f5e1b18a2"
    },
    "materials": [
     "barrier_steel",
@@ -4774,7 +4774,7 @@
     "yard_behaton",
     "yard_paving"
    ],
-   "sha256": "032bfb801306c20e9682d84b86ad5b2fe045925546fa976c4d7f82ae383a27b5",
+   "sha256": "ce55c883c2af6879e02fde8c6fd335043ec71556639e20ecd678c2cbaf44b3a0",
    "triangles": {
     "bridge": 9626,
     "buildings": 5526,
@@ -4782,12 +4782,12 @@
     "forest_hlod": 405,
     "furniture": 9716,
     "markings": 5207,
-    "paved": 1523,
+    "paved": 1525,
     "plot_ground": 561,
-    "plots": 969,
-    "plots_low": 640,
+    "plots": 1001,
+    "plots_low": 672,
     "road": 25106,
-    "road_collision": 15488,
+    "road_collision": 15490,
     "terrain_lod0": 138690,
     "terrain_lod1": 37314,
     "terrain_lod2": 8704,
@@ -4804,13 +4804,13 @@
     "z_max_evrf2007": 143.38,
     "z_min_evrf2007": 117.58
    },
-   "bytes": 19238168,
+   "bytes": 19533764,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_5.glb",
    "forest_cells": [
     {
      "bbox_local_m": [
       152.81,
-      -264.83,
+      -264.84,
       192.0,
       -256.0
      ],
@@ -4822,14 +4822,14 @@
    ],
    "id": "4_5",
    "instances": {
-    "count": 227,
+    "count": 226,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_4_5.json",
-    "sha256": "b236ceded738cfb9266ef2ada75716ca1fe40d086fbdbc0ac57e26953cc184e5"
+    "sha256": "aa8c9331dd6909ca9118e3b95995563bcee21e5d87244c86bc730343bbbc5de3"
    },
    "low": {
-    "bytes": 9060840,
+    "bytes": 9255100,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_5.low.glb",
-    "sha256": "6776b4642e42a2c6c0563e13b3d5fe3f95d1209495f447140405cdf132cfd7ad"
+    "sha256": "f8d1265c4d3ce200f9c2c7e43cdaccfbb6f06a63f5077781da491b1786b49999"
    },
    "materials": [
     "brick_red",
@@ -4888,18 +4888,18 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "faa32ea4ffaaaaf6ab8c004fbf4352b846a8508d5aa5c28ef1fc4314034e1c15",
+   "sha256": "2210bd88dc1121bdc3cb5916ac76076fec6e157fee235930cb41154d0ab68130",
    "triangles": {
     "buildings": 58837,
     "buildings_lod1": 9499,
     "forest_hlod": 85,
     "markings": 1828,
-    "paved": 741,
-    "plot_ground": 20556,
-    "plots": 30984,
-    "plots_low": 22861,
-    "road": 14064,
-    "road_collision": 18035,
+    "paved": 753,
+    "plot_ground": 20604,
+    "plots": 34570,
+    "plots_low": 25983,
+    "road": 14062,
+    "road_collision": 18056,
     "terrain_lod0": 137034,
     "terrain_lod1": 35658,
     "terrain_lod2": 8704,
@@ -4916,7 +4916,7 @@
     "z_max_evrf2007": 147.47,
     "z_min_evrf2007": 124.18
    },
-   "bytes": 22010644,
+   "bytes": 22273048,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_6.glb",
    "forest_cells": [],
    "id": "4_6",
@@ -4926,9 +4926,9 @@
     "sha256": "414eb422cd6b8a4de4d81a7d9e7ae353ed3d77309c4fa26d257580e0dd161227"
    },
    "low": {
-    "bytes": 9678008,
+    "bytes": 9865504,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_6.low.glb",
-    "sha256": "1b74d6e30ac38c5bce256e876b46827bc852d429f0cacdba55011c3cb5bc6c3f"
+    "sha256": "e5b9a5e2596bea713155f294cc7f29c1a0ee0bc31cfb081d4ac5df98d47d3f91"
    },
    "materials": [
     "balcony_slab",
@@ -4996,17 +4996,17 @@
     "wood_trim_white",
     "yard_paving"
    ],
-   "sha256": "54bae0279e1b6c372a05d9f439ce82459d19f6100d490f4b07a5e7876922b63e",
+   "sha256": "79a54525b0e8123d1eec1aa3f4493d339c813a38a5b47fbfe058b3123b40452c",
    "triangles": {
     "buildings": 83371,
     "buildings_lod1": 12650,
     "markings": 540,
     "paved": 620,
-    "plot_ground": 26205,
-    "plots": 37003,
-    "plots_low": 28132,
+    "plot_ground": 26172,
+    "plots": 40144,
+    "plots_low": 31312,
     "road": 12920,
-    "road_collision": 20930,
+    "road_collision": 20925,
     "terrain_lod0": 137858,
     "terrain_lod1": 36482,
     "terrain_lod2": 8704,
@@ -5023,7 +5023,7 @@
     "z_max_evrf2007": 144.69,
     "z_min_evrf2007": 117.38
    },
-   "bytes": 23914700,
+   "bytes": 24259484,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_7.glb",
    "forest_cells": [],
    "id": "4_7",
@@ -5033,9 +5033,9 @@
     "sha256": "41a8da32293a417a6fb98c526bc8d0a688ea91672eb5db0ed9dc1510511c5df1"
    },
    "low": {
-    "bytes": 10469452,
+    "bytes": 10691896,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_4_7.low.glb",
-    "sha256": "eb465f4d7f3502e5cb828fa9547bea4dfcf6f3f1ed9c84da7f1b5101bc7d8194"
+    "sha256": "108332a3043a0d2850d1c15e6711c12ad72aa95f4b7fd30e9100ce8ef50f48a3"
    },
    "materials": [
     "balcony_slab",
@@ -5097,18 +5097,18 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "e85ad4e203ef2d58eda7e3935cecddfd4f499a6c6679f5fff7ceb51e088a99d0",
+   "sha256": "2d01732ff112922bc0ebe305a080ba58dc8499f372bb1df4e1e13d3f524c1935",
    "triangles": {
     "buildings": 90405,
     "buildings_lod1": 15201,
     "markings": 550,
-    "plot_ground": 31998,
-    "plots": 45034,
-    "plots_low": 34619,
+    "plot_ground": 31914,
+    "plots": 48901,
+    "plots_low": 38388,
     "road": 13735,
-    "road_collision": 23138,
-    "terrain_lod0": 137981,
-    "terrain_lod1": 36605,
+    "road_collision": 23111,
+    "terrain_lod0": 137977,
+    "terrain_lod1": 36601,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 640
@@ -5123,7 +5123,7 @@
     "z_max_evrf2007": 135.48,
     "z_min_evrf2007": 114.38
    },
-   "bytes": 12547304,
+   "bytes": 12639244,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_0.glb",
    "forest_cells": [
     {
@@ -5143,12 +5143,12 @@
    "instances": {
     "count": 367,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_5_0.json",
-    "sha256": "e577186807b16e35fdf27839cd473ec293370493e335066dfe6f73493bb131da"
+    "sha256": "3763cdd75d307b941285bc8d2ef5e5216408a87a458b8af09b8ad1ecc96d56ac"
    },
    "low": {
-    "bytes": 7070444,
+    "bytes": 7123856,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_0.low.glb",
-    "sha256": "2b0383084fa7c6d7ed7688586fadf829fbb87398cf8b8fa4871d6164314ba8a3"
+    "sha256": "d7b506f5f2d7578beca1fd1fab927c67ee9bd33c91411ba781548d1936067a47"
    },
    "materials": [
     "chimney_brick",
@@ -5192,20 +5192,20 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "45ec0feb10e79b5926a3c05127c205e17ca95af34ea6d985aa71832ca8decafe",
+   "sha256": "e9224d6504f0e454c59dd4b562d077f9757e66f777835fbdce4b8a10b286ea89",
    "triangles": {
     "buildings": 10538,
     "buildings_lod1": 2013,
     "forest_hlod": 219,
     "markings": 2213,
     "paved": 1762,
-    "plot_ground": 6534,
-    "plots": 10626,
-    "plots_low": 8647,
-    "road": 11382,
-    "road_collision": 8524,
-    "terrain_lod0": 136866,
-    "terrain_lod1": 35490,
+    "plot_ground": 6566,
+    "plots": 11774,
+    "plots_low": 9435,
+    "road": 11384,
+    "road_collision": 8539,
+    "terrain_lod0": 136862,
+    "terrain_lod1": 35486,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 125
@@ -5220,19 +5220,19 @@
     "z_max_evrf2007": 135.8,
     "z_min_evrf2007": 114.7
    },
-   "bytes": 15076204,
+   "bytes": 15235148,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_1.glb",
    "forest_cells": [],
    "id": "5_1",
    "instances": {
     "count": 153,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_5_1.json",
-    "sha256": "95e0da1b8246a75c4efcfbbe5b21984712aa1970a1bf28893c4639f379e798e8"
+    "sha256": "e119afead523da83243a4e6e738b43eff735222deb0012886b7c2c65da3a6a54"
    },
    "low": {
-    "bytes": 7793100,
+    "bytes": 7917764,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_1.low.glb",
-    "sha256": "1d304e5c69b87a4f06ecdb7b882aa4297ff6bffb38f717488c2daa9d1d239290"
+    "sha256": "03393ff61b2cfdca08ea7153fa74c1226834ba014296e14251ac131e8dfb8ab9"
    },
    "materials": [
     "brick_red",
@@ -5279,18 +5279,18 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "6d39c5890f461e879088d68c4d7e03707e4eaf1cf34e061cf5240aafe7811eb0",
+   "sha256": "91977e8b07be49a858b35534c159169f79e20c572324f5e599837f4dbeaf78a4",
    "triangles": {
     "buildings": 28248,
     "buildings_lod1": 4933,
     "markings": 484,
-    "plot_ground": 12753,
-    "plots": 21431,
-    "plots_low": 16409,
-    "road": 10434,
-    "road_collision": 11834,
-    "terrain_lod0": 136919,
-    "terrain_lod1": 35543,
+    "plot_ground": 12763,
+    "plots": 23172,
+    "plots_low": 18328,
+    "road": 10436,
+    "road_collision": 11828,
+    "terrain_lod0": 136915,
+    "terrain_lod1": 35539,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 231
@@ -5305,7 +5305,7 @@
     "z_max_evrf2007": 144.19,
     "z_min_evrf2007": 112.37
    },
-   "bytes": 4812032,
+   "bytes": 4812400,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_2.glb",
    "forest_cells": [
     {
@@ -5340,9 +5340,9 @@
     "sha256": "d2ca03bef3a63b31bc14323c1d26e12adbfe33b5f8a7b851717e64b7fc71868a"
    },
    "low": {
-    "bytes": 781020,
+    "bytes": 781124,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_2.low.glb",
-    "sha256": "fa50dface8dceec410e17b0d4561e66e4e7def0882f78b0bb3239c16e4c7fe6b"
+    "sha256": "b8d49fc403942e631b8c6ea570fbda003c8f35fd088bd2b0c763713c6a6d01a9"
    },
    "materials": [
     "collision_asphalt",
@@ -5353,14 +5353,14 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "00f9c7fb38d071acf307761aeea2f48f017b0b19556377a4053b12737bb3bacd",
+   "sha256": "3b1d482bd5cdbb3ad7de4892cf1186da45b54c4667c8d0645d0833d3c6c3d302",
    "triangles": {
     "forest_hlod": 299,
     "markings": 6,
     "road": 517,
     "road_collision": 192,
-    "terrain_lod0": 135228,
-    "terrain_lod1": 33852,
+    "terrain_lod0": 135232,
+    "terrain_lod1": 33856,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 229
@@ -5375,7 +5375,7 @@
     "z_max_evrf2007": 148.17,
     "z_min_evrf2007": 112.42
    },
-   "bytes": 5404600,
+   "bytes": 5404656,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_3.glb",
    "forest_cells": [],
    "id": "5_3",
@@ -5385,9 +5385,9 @@
     "sha256": "c43c298f97a94cb48df32fbb1febb8cc11c71ed585485842885244244d1dee9e"
    },
    "low": {
-    "bytes": 1143952,
+    "bytes": 1144008,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_3.low.glb",
-    "sha256": "4965c688b04a8e3c7030e860945b9a3fab0b1d1c5f755e25a1f6544af6a1d50b"
+    "sha256": "e71afc5adbc5b67c6968c288e167abc9ad6f2d9d074fd995fb991b4cad17dd1a"
    },
    "materials": [
     "canopy_steel",
@@ -5422,7 +5422,7 @@
     "window_sill",
     "wire"
    ],
-   "sha256": "58a9092cd808b9f79954b7f693f55723a0624da8933eb1b9ec71a136532453c1",
+   "sha256": "7b70695489e21c78b3f97f204a6967b07b72d92a9741305e3a416dbb6628d179",
    "triangles": {
     "buildings": 1412,
     "buildings_lod1": 152,
@@ -5446,7 +5446,7 @@
     "z_max_evrf2007": 129.14,
     "z_min_evrf2007": 112.78
    },
-   "bytes": 6064296,
+   "bytes": 6117260,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_4.glb",
    "forest_cells": [
     {
@@ -5560,14 +5560,14 @@
    ],
    "id": "5_4",
    "instances": {
-    "count": 2167,
+    "count": 2168,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_5_4.json",
-    "sha256": "ba58267b68b151d7c4370f0b54a850be3751cce41aeeeef113690be12525812e"
+    "sha256": "b1ee9f363653e63ffced9866081399916ebc078fcb82c742e6c272c2b9d94f88"
    },
    "low": {
     "bytes": 1628596,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_4.low.glb",
-    "sha256": "792a25b9455a669d6023917fd7d31914aebe726ad75206a4ac73fd7aee1e8244"
+    "sha256": "1cd3b0db715e938624e212527225eb855d8ab5e2622dca94d45a1409f452ef03"
    },
    "materials": [
     "barrier_steel",
@@ -5596,9 +5596,9 @@
     "verge_tufts",
     "wire"
    ],
-   "sha256": "c5321a93a1718d5e60351103725461d55e5294ecc42754e62a847f83fc9d0e75",
+   "sha256": "ddd116638de3a665d3771155dd873d6c9c9de74a0d9444ead1e4be0a65d1e367",
    "triangles": {
-    "banks": 1854,
+    "banks": 2470,
     "banks_low": 0,
     "bridge": 1288,
     "forest_hlod": 1653,
@@ -5622,19 +5622,19 @@
     "z_max_evrf2007": 137.7,
     "z_min_evrf2007": 115.63
    },
-   "bytes": 19228492,
+   "bytes": 19404116,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_5.glb",
    "forest_cells": [],
    "id": "5_5",
    "instances": {
     "count": 178,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_5_5.json",
-    "sha256": "eabd03f01df392964e0f0f30f725fab63f4a4e3f8c88acd469785182f99fd873"
+    "sha256": "95a1d3f7f104f4ed8deae721d938bcf1eae56b132d2c198ca9d369d42c6c2496"
    },
    "low": {
-    "bytes": 9010512,
+    "bytes": 9131916,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_5.low.glb",
-    "sha256": "2bfed93b341fdc14844af2756edadbcbb3e9ff0495b8fd2bf7464328af7937cd"
+    "sha256": "3dd5883d91cc8cd17e197d80bac09bdcf887c4f1daf6d2bba5e9e1a0a7527aa1"
    },
    "materials": [
     "brick_red",
@@ -5690,18 +5690,18 @@
     "wood_trim_white",
     "yard_paving"
    ],
-   "sha256": "ef6fec054fcb9f5be6b1c162787a4a2d2493871a57283fc97899ca81aa449928",
+   "sha256": "46e4ef8a334b5d8bb9a116eba36c2a2dd4129c8bb2bde22c63f56174bbe2339f",
    "triangles": {
     "buildings": 59840,
     "buildings_lod1": 9850,
     "markings": 935,
-    "plot_ground": 19146,
-    "plots": 30371,
-    "plots_low": 23483,
-    "road": 14359,
-    "road_collision": 18724,
-    "terrain_lod0": 137895,
-    "terrain_lod1": 36519,
+    "plot_ground": 19134,
+    "plots": 32512,
+    "plots_low": 25569,
+    "road": 14357,
+    "road_collision": 18720,
+    "terrain_lod0": 137900,
+    "terrain_lod1": 36524,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 506
@@ -5716,7 +5716,7 @@
     "z_max_evrf2007": 147.33,
     "z_min_evrf2007": 117.24
    },
-   "bytes": 20560744,
+   "bytes": 20816204,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_6.glb",
    "forest_cells": [],
    "id": "5_6",
@@ -5726,9 +5726,9 @@
     "sha256": "8deeaa7a32761cb4dc05a376bfd53f2e89e4c3d01ecfc56836f753a6e339624e"
    },
    "low": {
-    "bytes": 9557328,
+    "bytes": 9742136,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_6.low.glb",
-    "sha256": "63a1338fde94687a20868b094f7e11c1b0abb8012a3d734febaf7fae64803032"
+    "sha256": "8210729bae6fb6a413c7b7037410966ebec292a3e058f76c514e51a2958d87ae"
    },
    "materials": [
     "brick_red",
@@ -5789,19 +5789,19 @@
     "yard_behaton",
     "yard_paving"
    ],
-   "sha256": "a5834fb3f2e2d418fe8866c2067d0aebd6a46119a02f87ba9b4bd78b597cb6a7",
+   "sha256": "3d89e306b1161363ee3b2a858acd8506cd77295a2f09e6eb89ffaf44165b2912",
    "triangles": {
     "buildings": 67464,
     "buildings_lod1": 10982,
     "markings": 2054,
     "paved": 545,
-    "plot_ground": 21548,
-    "plots": 34068,
-    "plots_low": 25578,
+    "plot_ground": 21560,
+    "plots": 37144,
+    "plots_low": 28615,
     "road": 19758,
-    "road_collision": 21148,
-    "terrain_lod0": 138022,
-    "terrain_lod1": 36646,
+    "road_collision": 21152,
+    "terrain_lod0": 138026,
+    "terrain_lod1": 36650,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 460
@@ -5816,19 +5816,19 @@
     "z_max_evrf2007": 149.66,
     "z_min_evrf2007": 115.04
    },
-   "bytes": 15807304,
+   "bytes": 15909580,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_7.glb",
    "forest_cells": [],
    "id": "5_7",
    "instances": {
     "count": 213,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_5_7.json",
-    "sha256": "7e4915b70064547242a5f0913ea6b66f528b3e5ab59ad399973420481d813038"
+    "sha256": "e61b7935a430de98748f6c3b1e06ad2a61f4ba98d5cec7e914767d11c36593af"
    },
    "low": {
-    "bytes": 8010240,
+    "bytes": 8088436,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_5_7.low.glb",
-    "sha256": "ea317ab6ccda63cd1b35952c58ccb56f150ca82a81f627d5f23de25d82682c51"
+    "sha256": "8b05c632f8a74639b85a06f778116a6fd7c78b73d0bf645d95e04cc110800c32"
    },
    "materials": [
     "balcony_slab",
@@ -5888,16 +5888,16 @@
     "yard_behaton",
     "yard_paving"
    ],
-   "sha256": "cfd8fb0e6198149d8b0a732cc15ff60da4b436df14ec8943310680f4822b92ef",
+   "sha256": "7cea6b53b2fd25fcb66644d89c576b31926633c129f6c455881bad3a5ea0ea40",
    "triangles": {
     "buildings": 35995,
     "buildings_lod1": 5195,
     "furniture": 4200,
     "markings": 1021,
     "paved": 1420,
-    "plot_ground": 11483,
-    "plots": 21008,
-    "plots_low": 17015,
+    "plot_ground": 11490,
+    "plots": 22265,
+    "plots_low": 18432,
     "road": 9484,
     "road_collision": 12089,
     "terrain_lod0": 136932,
@@ -5916,7 +5916,7 @@
     "z_max_evrf2007": 139.07,
     "z_min_evrf2007": 117.47
    },
-   "bytes": 12421800,
+   "bytes": 12466540,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_0.glb",
    "forest_cells": [],
    "id": "6_0",
@@ -5926,9 +5926,9 @@
     "sha256": "e911628dbe11aeefed130ffde0feb017570fd45491da4a854d33da9b88a6eca9"
    },
    "low": {
-    "bytes": 6638992,
+    "bytes": 6672084,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_0.low.glb",
-    "sha256": "c53c6ed2a72a9fac78875c107f8167665a9aef6a93869af9d77e92689d48d09e"
+    "sha256": "5660deb473434237cbc1f584610299acdf7472fcdb02979171f13643dc3fe045"
    },
    "materials": [
     "brick_red",
@@ -5981,15 +5981,15 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "5fef9db761e555e379b3ee3a74f67293b969aabe62b286682cf4b11d06e5958d",
+   "sha256": "10e63fee9e3771ba7946d15921da2bdc649a42d26f2f7a73314a32f1e7d0da07",
    "triangles": {
     "buildings": 17492,
     "buildings_lod1": 2913,
     "markings": 1734,
     "paved": 1281,
     "plot_ground": 2753,
-    "plots": 6281,
-    "plots_low": 5307,
+    "plots": 6819,
+    "plots_low": 5907,
     "road": 9137,
     "road_collision": 6385,
     "terrain_lod0": 136287,
@@ -6008,19 +6008,19 @@
     "z_max_evrf2007": 143.28,
     "z_min_evrf2007": 117.13
    },
-   "bytes": 16553044,
+   "bytes": 16801340,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_1.glb",
    "forest_cells": [],
    "id": "6_1",
    "instances": {
-    "count": 149,
+    "count": 151,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_6_1.json",
-    "sha256": "c3656d0e4b427260666e767049257410d8df360660973a5b9e79bc592d5900ca"
+    "sha256": "33ec304a8c7b21ae8b68f518dfbd3734cce4c0868c89ace61ba9faa9e1e3d5ad"
    },
    "low": {
-    "bytes": 8284232,
+    "bytes": 8474504,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_1.low.glb",
-    "sha256": "516976cba8e17ee56673b154ca53f4393a34b57a6a59d0128eafceee3fd52a4a"
+    "sha256": "c76b6fc467fc030628339018dfc6c374fe0bb491e0728b037f9be8a1b7185ddd"
    },
    "materials": [
     "brick_red",
@@ -6075,16 +6075,16 @@
     "wood_trim_white",
     "yard_paving"
    ],
-   "sha256": "6ca31abe6bc3e3a8b42fc6173c05d746e0fbb7132e7fbc0f182ae37f41daad83",
+   "sha256": "1a7909c954bb2d2ca6995305cb645f9f8acfd76bb21cab1c70a0b13e61f6232e",
    "triangles": {
     "buildings": 38885,
     "buildings_lod1": 6669,
     "markings": 865,
-    "plot_ground": 14240,
-    "plots": 22185,
-    "plots_low": 16370,
+    "plot_ground": 14263,
+    "plots": 24987,
+    "plots_low": 19424,
     "road": 16818,
-    "road_collision": 14465,
+    "road_collision": 14477,
     "terrain_lod0": 137198,
     "terrain_lod1": 35822,
     "terrain_lod2": 8704,
@@ -6101,19 +6101,19 @@
     "z_max_evrf2007": 138.43,
     "z_min_evrf2007": 115.12
    },
-   "bytes": 14314168,
+   "bytes": 14437004,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_2.glb",
    "forest_cells": [],
    "id": "6_2",
    "instances": {
     "count": 119,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_6_2.json",
-    "sha256": "907a3a6e7138ee905ab0f3588744aa7b2ef5943e46a6cba9de213f67dc32accf"
+    "sha256": "f3ae56d2e2f1f571431b9bd7cb263108b5d2ed37fd5a8c20a434741c61ddb250"
    },
    "low": {
-    "bytes": 7265264,
+    "bytes": 7358308,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_2.low.glb",
-    "sha256": "215c1132aef12e942277b88ddc6eb8dd3d20235e6446ec8795460caf0eeab0b1"
+    "sha256": "5d69c87793b9ffe1eb32a3509fbd9e9ef038ef61da50a96ead0f1014ebd61fed"
    },
    "materials": [
     "brick_red",
@@ -6166,18 +6166,18 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "ba3c345ea4e334efbacf1a071d409875b47cad6831a0ed87419b160b188bc4b2",
+   "sha256": "c22036f1585ead1dcf3f8170754305fc17c1655e502032b1778a4cb4a58e8b42",
    "triangles": {
     "buildings": 29201,
     "buildings_lod1": 5115,
     "markings": 217,
-    "plot_ground": 8774,
-    "plots": 14695,
-    "plots_low": 10967,
-    "road": 9088,
-    "road_collision": 8700,
-    "terrain_lod0": 136301,
-    "terrain_lod1": 34925,
+    "plot_ground": 8788,
+    "plots": 16115,
+    "plots_low": 12476,
+    "road": 9090,
+    "road_collision": 8709,
+    "terrain_lod0": 136297,
+    "terrain_lod1": 34921,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 185
@@ -6192,7 +6192,7 @@
     "z_max_evrf2007": 150.88,
     "z_min_evrf2007": 112.81
    },
-   "bytes": 11292368,
+   "bytes": 11347960,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_3.glb",
    "forest_cells": [],
    "id": "6_3",
@@ -6202,9 +6202,9 @@
     "sha256": "7fa373148fffa07d1d8f4e34132da055d662f4532e6b4e5d4a48040efe01da0f"
    },
    "low": {
-    "bytes": 6362216,
+    "bytes": 6394124,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_3.low.glb",
-    "sha256": "c01a211b9a24035bbadd5fc5ab4743ecea7849740104ab8ec1d4ada6dde061d6"
+    "sha256": "1231a38e561faa213335059440d4494a956d56b71fd4408b16b365a8fe076be4"
    },
    "materials": [
     "canopy_steel",
@@ -6253,18 +6253,18 @@
     "yard_gravel",
     "yard_paving"
    ],
-   "sha256": "8ce8dd00a445dcbaf753c6f1062970b565990ba76dc61df81fe16659c2497492",
+   "sha256": "7551e42299483eb53ec5f22d7864fc11516fb8582c6967deec592975f9616742",
    "triangles": {
     "buildings": 7138,
     "buildings_lod1": 1288,
     "furniture": 3174,
-    "markings": 249,
+    "markings": 251,
     "paved": 554,
-    "plot_ground": 2053,
-    "plots": 3673,
-    "plots_low": 2453,
+    "plot_ground": 2074,
+    "plots": 4357,
+    "plots_low": 2937,
     "road": 5254,
-    "road_collision": 4389,
+    "road_collision": 4396,
     "terrain_lod0": 135886,
     "terrain_lod1": 34510,
     "terrain_lod2": 8704,
@@ -6281,7 +6281,7 @@
     "z_max_evrf2007": 148.26,
     "z_min_evrf2007": 112.78
    },
-   "bytes": 6409928,
+   "bytes": 6416080,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_4.glb",
    "forest_cells": [
     {
@@ -6318,7 +6318,7 @@
    "low": {
     "bytes": 1855364,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_4.low.glb",
-    "sha256": "b7e7a3d745efd1ae478f4335c7cc04aa312510e2d00769c56f0e3622eb5b8e8b"
+    "sha256": "7a6b2e0ce32f46f5168f37c1fa614ecc4fe984b4cd55de53932eb8b865b5da28"
    },
    "materials": [
     "barrier_steel",
@@ -6349,9 +6349,9 @@
     "verge_tufts",
     "wire"
    ],
-   "sha256": "c0fdbeeba60aa509bdb54a08427041a0df7ed1da3400d936046f3b7e5b70b68f",
+   "sha256": "2739040fac286ce77703141b0df0e93a0f4ff71d7937a230255bca67ab32a373",
    "triangles": {
-    "banks": 1698,
+    "banks": 1769,
     "banks_low": 0,
     "bridge": 5782,
     "forest_hlod": 249,
@@ -6375,7 +6375,7 @@
     "z_max_evrf2007": 131.35,
     "z_min_evrf2007": 113.29
    },
-   "bytes": 12843860,
+   "bytes": 12858856,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_5.glb",
    "forest_cells": [],
    "id": "6_5",
@@ -6385,9 +6385,9 @@
     "sha256": "9be54630a904d1233db2df29fc6bf51b41f3ff8cd685049d53927927206fc2d7"
    },
    "low": {
-    "bytes": 6735836,
+    "bytes": 6754160,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_5.low.glb",
-    "sha256": "902d9c60eb89e0a4d3fc9bee79a955e2d4efa9032bd62a81d7ce8726f18b3c88"
+    "sha256": "0efae0c9f758d0cd051414360756edb869aa09a6c85ac6f7b77a91cbad353a10"
    },
    "materials": [
     "chimney_brick",
@@ -6429,19 +6429,19 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "c4ec8f45ab0feff3116f32dd310aa9aae3e0f853c7ed1f18f4426eaa29b6bb13",
+   "sha256": "3864ce7868fd93d7e2ee865c847ca509e98d6166addd85bfa1da8fa2b049f412",
    "triangles": {
     "buildings": 20632,
     "buildings_lod1": 3665,
     "furniture": 1146,
     "markings": 157,
-    "plot_ground": 5663,
-    "plots": 9266,
-    "plots_low": 7407,
-    "road": 5849,
-    "road_collision": 6675,
-    "terrain_lod0": 136016,
-    "terrain_lod1": 34640,
+    "plot_ground": 5637,
+    "plots": 9431,
+    "plots_low": 7789,
+    "road": 5851,
+    "road_collision": 6667,
+    "terrain_lod0": 136011,
+    "terrain_lod1": 34635,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 61
@@ -6456,19 +6456,19 @@
     "z_max_evrf2007": 148.4,
     "z_min_evrf2007": 113.47
    },
-   "bytes": 17069980,
+   "bytes": 17272972,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_6.glb",
    "forest_cells": [],
    "id": "6_6",
    "instances": {
-    "count": 151,
+    "count": 149,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_6_6.json",
-    "sha256": "579df46dc67e1146d2426b11d3eafa0d7a049e6eb1235bd71c51ebdbb379133e"
+    "sha256": "6cb95193000b57581f76859ec7056a9e28785fc8e11b1ba9cbf7f04ee6beb069"
    },
    "low": {
-    "bytes": 8482244,
+    "bytes": 8623348,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_6.low.glb",
-    "sha256": "86c7421faaf7abd4d74bc903ae0f31e5b004f7440ae3022d20e871c547bddc97"
+    "sha256": "f2f504e713cd11cef8a9ed739cf0663c9e7aa8d757898931c9d7a6bc6d2abd3c"
    },
    "materials": [
     "brick_red",
@@ -6516,22 +6516,22 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "a586d9c221f813d454097c96fe07f5dd886b961447ebf3e4d90ad80dff38a2b9",
+   "sha256": "a87933e22f42960dd31f27f08cc0a24c54d47f295f56b61176bc51437da77f90",
    "triangles": {
     "buildings": 42426,
     "buildings_lod1": 7234,
     "markings": 914,
-    "paved": 267,
-    "plot_ground": 17762,
-    "plots": 24223,
-    "plots_low": 18496,
-    "road": 13728,
-    "road_collision": 15797,
-    "terrain_lod0": 137049,
-    "terrain_lod1": 35673,
+    "paved": 266,
+    "plot_ground": 17860,
+    "plots": 26533,
+    "plots_low": 20670,
+    "road": 13724,
+    "road_collision": 15822,
+    "terrain_lod0": 137053,
+    "terrain_lod1": 35677,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
-    "wires": 843
+    "wires": 841
    }
   },
   {
@@ -6543,7 +6543,7 @@
     "z_max_evrf2007": 150.27,
     "z_min_evrf2007": 113.57
    },
-   "bytes": 10837264,
+   "bytes": 10851128,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_7.glb",
    "forest_cells": [],
    "id": "6_7",
@@ -6553,9 +6553,9 @@
     "sha256": "3416a9263f017f4d11007c4a4f0a2873c1b6ad3549d415a7bda71e87079a855a"
    },
    "low": {
-    "bytes": 6308900,
+    "bytes": 6315304,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_6_7.low.glb",
-    "sha256": "804159859d3331094d11e77359dedbc4f511842e323b98cba7dfa86414f637ea"
+    "sha256": "33c5d8bc46555d685f943ac80f8c370c991b2823a4075732e15b58ea7747c994"
    },
    "materials": [
     "barrier_steel",
@@ -6608,7 +6608,7 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "5fda1f0e9a4197267c6aa22ffc239a0c716e1a41ffcd3385095cf243ca652fe4",
+   "sha256": "9fa2aaf8efc9d00b41052ee87454ce4e7c01633885a5b8d2eeedaae6f96d57ac",
    "triangles": {
     "bridge": 1808,
     "buildings": 3323,
@@ -6617,8 +6617,8 @@
     "markings": 1606,
     "paved": 924,
     "plot_ground": 962,
-    "plots": 2214,
-    "plots_low": 1746,
+    "plots": 2426,
+    "plots_low": 1885,
     "road": 9173,
     "road_collision": 4971,
     "terrain_lod0": 135826,
@@ -6637,7 +6637,7 @@
     "z_max_evrf2007": 146.24,
     "z_min_evrf2007": 120.25
    },
-   "bytes": 13583240,
+   "bytes": 13654424,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_0.glb",
    "forest_cells": [
     {
@@ -6696,9 +6696,9 @@
     "sha256": "e4c884d720927d1d932d54c53c6e0bcc71f894e35cfdcb62523d3a37d4ca8bf4"
    },
    "low": {
-    "bytes": 6936504,
+    "bytes": 6992636,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_0.low.glb",
-    "sha256": "2f477920426b70052afb3c2a5907d0193e9773f79d31f504d32cd9810c2121a6"
+    "sha256": "c489d826d13aca82d7601ac66b9755776f8394f7025def4465a8c40e4a8fda4c"
    },
    "materials": [
     "brick_red",
@@ -6752,7 +6752,7 @@
     "yard_paving",
     "yard_slabs"
    ],
-   "sha256": "cdd40ba17095fee3c005ce020e8eb1e4068ce36c29d3ca1242698c4e2606827a",
+   "sha256": "134f257be456e108af6b6978a098256215b9099a37104eb18dd99a9c6a2c0e3b",
    "triangles": {
     "buildings": 26999,
     "buildings_lod1": 4733,
@@ -6760,13 +6760,13 @@
     "furniture": 4900,
     "markings": 190,
     "paved": 2461,
-    "plot_ground": 4445,
-    "plots": 7085,
-    "plots_low": 5679,
-    "road": 4903,
-    "road_collision": 6964,
-    "terrain_lod0": 136106,
-    "terrain_lod1": 34730,
+    "plot_ground": 4457,
+    "plots": 7937,
+    "plots_low": 6616,
+    "road": 4901,
+    "road_collision": 6968,
+    "terrain_lod0": 136070,
+    "terrain_lod1": 34694,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 62
@@ -6781,19 +6781,19 @@
     "z_max_evrf2007": 145.38,
     "z_min_evrf2007": 121.8
    },
-   "bytes": 17700252,
+   "bytes": 17852080,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_1.glb",
    "forest_cells": [],
    "id": "7_1",
    "instances": {
     "count": 165,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_7_1.json",
-    "sha256": "1a65bc2905face20ff53423b8e4efd8f763ebe61c76ca0d655076d5088e0aeb5"
+    "sha256": "5307d0797e0775c07ec1fce9e3f4cc10c728633bb12df542801c27c86be925a6"
    },
    "low": {
-    "bytes": 8426900,
+    "bytes": 8536140,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_1.low.glb",
-    "sha256": "aec1051d5b6f5d78075891f17ee91c6bfbf9c378bd5e637dd862b3c8e973b494"
+    "sha256": "67b1e99755f9b64fc845991ac5845a5b9925ad4b3c7f1aec65288c1925bfda7d"
    },
    "materials": [
     "brick_red",
@@ -6850,19 +6850,19 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "22ee13eb4b1af3f8d371ad5753f672020a0203526f5dca11caf06fed0e8ac2a5",
+   "sha256": "eb615e05ccd41276b55d080c7219819f7a7d2fca4b820169e15f90c59f14d6de",
    "triangles": {
     "buildings": 51887,
     "buildings_lod1": 9164,
-    "markings": 1172,
+    "markings": 1170,
     "paved": 93,
-    "plot_ground": 13843,
-    "plots": 21660,
-    "plots_low": 16431,
+    "plot_ground": 13819,
+    "plots": 23497,
+    "plots_low": 18222,
     "road": 15635,
-    "road_collision": 15235,
-    "terrain_lod0": 136981,
-    "terrain_lod1": 35605,
+    "road_collision": 15220,
+    "terrain_lod0": 136979,
+    "terrain_lod1": 35603,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 179
@@ -6877,19 +6877,19 @@
     "z_max_evrf2007": 140.92,
     "z_min_evrf2007": 117.96
    },
-   "bytes": 17340068,
+   "bytes": 17502460,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_2.glb",
    "forest_cells": [],
    "id": "7_2",
    "instances": {
     "count": 142,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_7_2.json",
-    "sha256": "2ccce098232de04bbb4e5b0542f781cbb1a96ee036765a016fe23c52b1a1a921"
+    "sha256": "795e8ee22c494602d651779affd78ede26633159c17d70e89e489325a2fa758f"
    },
    "low": {
-    "bytes": 8390144,
+    "bytes": 8512096,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_2.low.glb",
-    "sha256": "56547acddbdf016a67c0d2b8d8dcf2805dbe729c350de817bde04526efdb8a8c"
+    "sha256": "f510a4b90c28a6d77349e030c8bc9f54fd655bc2c18c46474df52a18e4d8df3c"
    },
    "materials": [
     "brick_red",
@@ -6946,18 +6946,18 @@
     "wood_trim_white",
     "yard_paving"
    ],
-   "sha256": "b3745c3009156ed9691bef6f17e932f38c26a78b8613afc05f1cdf64bacce0e2",
+   "sha256": "0d7a042559fc4751b852cfcd6e77dba8505e6a3b7c22d73402d18bc03eb0aebb",
    "triangles": {
     "buildings": 46896,
     "buildings_lod1": 8431,
     "markings": 995,
-    "plot_ground": 15975,
-    "plots": 25609,
-    "plots_low": 19383,
-    "road": 10839,
-    "road_collision": 13348,
-    "terrain_lod0": 136470,
-    "terrain_lod1": 35094,
+    "plot_ground": 15886,
+    "plots": 27508,
+    "plots_low": 21368,
+    "road": 10837,
+    "road_collision": 13308,
+    "terrain_lod0": 136478,
+    "terrain_lod1": 35102,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 326
@@ -6972,19 +6972,19 @@
     "z_max_evrf2007": 151.54,
     "z_min_evrf2007": 116.66
    },
-   "bytes": 15500248,
+   "bytes": 15638632,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_3.glb",
    "forest_cells": [],
    "id": "7_3",
    "instances": {
-    "count": 140,
+    "count": 138,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_7_3.json",
-    "sha256": "0fe460776fbeabd562bc02a925698d5a9e84481f5e014ac08534dd6cc83e8b1e"
+    "sha256": "36687ced30852a9887a9e859a8f376be353d06034ce03e7d1c13ef80de52149b"
    },
    "low": {
-    "bytes": 7752176,
+    "bytes": 7850212,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_3.low.glb",
-    "sha256": "b4d0d8881b2da6a6de3165c826ab5c1a429b737b67d50603be306370c23d860d"
+    "sha256": "fe5aa58bd6a7f9229e130f6c9f233b26eb482e3130eb5a55f30d78074f7cf2d0"
    },
    "materials": [
     "brick_red",
@@ -7047,16 +7047,16 @@
     "yard_concrete",
     "yard_paving"
    ],
-   "sha256": "625757f4080be2bb5065baa14c0660855b14b87a99cd91cfbfeb520d22e3f270",
+   "sha256": "f206fed29389f2c815cf7b50c25114939642b1f85650a0ef78a2389c52171cdf",
    "triangles": {
     "buildings": 35878,
     "buildings_lod1": 5597,
     "furniture": 780,
     "markings": 789,
     "paved": 155,
-    "plot_ground": 10611,
-    "plots": 17584,
-    "plots_low": 13337,
+    "plot_ground": 10604,
+    "plots": 19204,
+    "plots_low": 14877,
     "road": 12484,
     "road_collision": 11042,
     "terrain_lod0": 136869,
@@ -7075,7 +7075,7 @@
     "z_max_evrf2007": 152.01,
     "z_min_evrf2007": 114.01
    },
-   "bytes": 12348804,
+   "bytes": 12405268,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_4.glb",
    "forest_cells": [
     {
@@ -7119,12 +7119,12 @@
    "instances": {
     "count": 1086,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_7_4.json",
-    "sha256": "289ac5a0a72cd0c26d1fb53aacf59408043840ddea4de7b70bfd340851285c63"
+    "sha256": "cff1e0ec51f23c54c7f8ac98b68f0eb59d98711b8466db8f42af977619ecd870"
    },
    "low": {
-    "bytes": 7005344,
+    "bytes": 7009112,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_4.low.glb",
-    "sha256": "3a73575a2d27a6ab9d4420e0e6db8e9997d2180e6802ed0dda6847bcd3d61f9d"
+    "sha256": "7bc4db98fc647b3a4142b8b58a61f5b87df5d96fb10ac48ee71640435d184f37"
    },
    "materials": [
     "barrier_steel",
@@ -7188,23 +7188,23 @@
     "yard_concrete",
     "yard_paving"
    ],
-   "sha256": "790aa0cd3e37ab6b26315c302e032ac074af7996235e2899aa834baf68285777",
+   "sha256": "17759c638e4dad445afb5ae687ca0966adc7d940f9e5a78cea6343adc731ff2a",
    "triangles": {
-    "banks": 2214,
+    "banks": 2901,
     "banks_low": 0,
     "buildings": 6379,
     "buildings_lod1": 870,
     "forest_hlod": 492,
     "furniture": 1202,
-    "markings": 4693,
-    "paved": 2076,
+    "markings": 4695,
+    "paved": 2071,
     "plot_ground": 790,
-    "plots": 1765,
-    "plots_low": 1258,
-    "road": 19444,
-    "road_collision": 9635,
-    "terrain_lod0": 139767,
-    "terrain_lod1": 38391,
+    "plots": 1949,
+    "plots_low": 1442,
+    "road": 19447,
+    "road_collision": 9565,
+    "terrain_lod0": 139615,
+    "terrain_lod1": 38239,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 2196
@@ -7231,13 +7231,13 @@
    "low": {
     "bytes": 800808,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_5.low.glb",
-    "sha256": "56ed4f646086935a0c71312d2bdcc0e6e42787849a761a1501aed67d03c5bd55"
+    "sha256": "3d3f53846838a0f0ea3da65f56c6b9a1af3539fce2b70f68adef348eaeb0f8f6"
    },
    "materials": [
     "terrain_grass",
     "wire"
    ],
-   "sha256": "e640d5241e257bcbc9e720cf7e271c1a7a24005e7b896627ac5b0d9041465828",
+   "sha256": "897a80c750b43ec98b754c43a8d3d9df991469d6a7e1961e3302116ec3b1c5ae",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
@@ -7255,7 +7255,7 @@
     "z_max_evrf2007": 147.68,
     "z_min_evrf2007": 113.44
    },
-   "bytes": 4847872,
+   "bytes": 4848436,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_6.glb",
    "forest_cells": [],
    "id": "7_6",
@@ -7265,9 +7265,9 @@
     "sha256": "53ccc63805af1b3448d8e17e0cc61c6d4dfc84b6c8f224f80e44a6b6b832b609"
    },
    "low": {
-    "bytes": 810268,
+    "bytes": 810448,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_6.low.glb",
-    "sha256": "bc71509b8f0a3f0563c39c3777f2f4d020533a0ae0606cb555461c48f3148e9e"
+    "sha256": "6ba18abd7e705a8c2e9369d46b13d469d8f5969d822696eff41d1d146f242b52"
    },
    "materials": [
     "collision_asphalt",
@@ -7285,15 +7285,15 @@
     "wire",
     "yard_asphalt"
    ],
-   "sha256": "c006078f09e797f302085f6dddb40ce4053199d43b0981ef00c5a8c878cea53f",
+   "sha256": "cbb402229644f3d29c65f01e5781b8985b7c7cd181a8b5e4259b26f89c18b657",
    "triangles": {
     "furniture": 780,
     "markings": 34,
     "paved": 3,
     "road": 80,
     "road_collision": 191,
-    "terrain_lod0": 135173,
-    "terrain_lod1": 33797,
+    "terrain_lod0": 135179,
+    "terrain_lod1": 33803,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
     "wires": 591
@@ -7308,19 +7308,19 @@
     "z_max_evrf2007": 155.96,
     "z_min_evrf2007": 114.62
    },
-   "bytes": 11264136,
+   "bytes": 11265548,
    "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_7.glb",
    "forest_cells": [],
    "id": "7_7",
    "instances": {
-    "count": 100,
+    "count": 99,
     "file": "Data/raw/derived/bialystok-kleeberga/world/instances_7_7.json",
-    "sha256": "5b1839dce3e86864f618e77b17e0198badfb38a62ceb1116b581400c9ad09821"
+    "sha256": "fe24a8ddadb44e37333a232ec8be249d9a576dcbc6c2ec962dd25c243aec0521"
    },
    "low": {
-    "bytes": 1668684,
+    "bytes": 1668916,
     "file": "Data/raw/derived/bialystok-kleeberga/world/chunk_7_7.low.glb",
-    "sha256": "1f19e7596d3a8f308bed69f174a68019729c611ca3f109cfa89f1508305818b5"
+    "sha256": "f1811383fd968e2fffc241bd1be2eb5b77a3b789fab708119f41ac524607abee"
    },
    "materials": [
     "balcony_slab",
@@ -7368,16 +7368,16 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "28060e101e65c23bc50d83b52fa9be8f8ed9b22863dc57e478d5b017879e255c",
+   "sha256": "b511fbc941638a773fa232fb4456957bba9ebf92b726ccafd10d2ab06d6c0965",
    "triangles": {
     "buildings": 71711,
     "buildings_lod1": 2361,
     "markings": 1524,
-    "paved": 4422,
+    "paved": 4410,
     "road": 12840,
-    "road_collision": 7476,
-    "terrain_lod0": 136541,
-    "terrain_lod1": 35165,
+    "road_collision": 7474,
+    "terrain_lod0": 136559,
+    "terrain_lod1": 35183,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304
    }
@@ -7385,47 +7385,47 @@
  ],
  "far_field": {
   "High": {
-   "bytes": 15287596,
+   "bytes": 16004776,
    "file": "Data/raw/derived/bialystok-kleeberga/world/far_field.glb",
    "sectors": {
     "far_east": {
      "by_material": {
       "far_field_buildings": 42020,
-      "forest_edge_mixed_far_atlas": 5680
+      "forest_edge_mixed_far_atlas": 9288
      },
      "submeshes": 2,
-     "triangles": 47700,
-     "vertices": 90404
+     "triangles": 51308,
+     "vertices": 95980
     },
     "far_north": {
      "by_material": {
-      "far_field_buildings": 28250,
-      "forest_edge_mixed_far_atlas": 8332
+      "far_field_buildings": 28219,
+      "forest_edge_mixed_far_atlas": 10510
      },
      "submeshes": 2,
-     "triangles": 36582,
-     "vertices": 66002
+     "triangles": 38729,
+     "vertices": 70295
     },
     "far_south": {
      "by_material": {
       "far_field_buildings": 36611,
-      "forest_edge_mixed_far_atlas": 4106
+      "forest_edge_mixed_far_atlas": 7350
      },
      "submeshes": 2,
-     "triangles": 40717,
-     "vertices": 78339
+     "triangles": 43961,
+     "vertices": 83339
     },
     "far_west": {
      "by_material": {
-      "far_field_buildings": 24507,
-      "forest_edge_mixed_far_atlas": 3016
+      "far_field_buildings": 24487,
+      "forest_edge_mixed_far_atlas": 3660
      },
      "submeshes": 2,
-     "triangles": 27523,
-     "vertices": 52351
+     "triangles": 28147,
+     "vertices": 53997
     }
    },
-   "sha256": "dd41b4e589632f3a40556dd19c741b652acf01ceeaf4f218d7595125f6b3045f",
+   "sha256": "a23c44efff137e78ed1d08f0666cf0f1e8e03aff5c6f6b14189d433efb2b8652",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -7434,30 +7434,30 @@
     "submeshes": 1,
     "triangles": 2902
    },
-   "total_triangles": 155424,
-   "total_vertices": 292900
+   "total_triangles": 165047,
+   "total_vertices": 309415
   },
   "Low": {
-   "bytes": 1834284,
+   "bytes": 1808860,
    "file": "Data/raw/derived/bialystok-kleeberga/world/far_field.low.glb",
    "sectors": {
     "far_east": {
      "by_material": {
       "far_field_buildings": 7315,
-      "forest_edge_mixed_far_atlas": 1340
+      "forest_edge_mixed_far_atlas": 1336
      },
      "submeshes": 2,
-     "triangles": 8655,
-     "vertices": 16335
+     "triangles": 8651,
+     "vertices": 16331
     },
     "far_north": {
      "by_material": {
-      "far_field_buildings": 2783,
-      "forest_edge_mixed_far_atlas": 1658
+      "far_field_buildings": 2752,
+      "forest_edge_mixed_far_atlas": 1366
      },
      "submeshes": 2,
-     "triangles": 4441,
-     "vertices": 7767
+     "triangles": 4118,
+     "vertices": 7352
     },
     "far_south": {
      "by_material": {
@@ -7470,15 +7470,15 @@
     },
     "far_west": {
      "by_material": {
-      "far_field_buildings": 2259,
-      "forest_edge_mixed_far_atlas": 602
+      "far_field_buildings": 2239,
+      "forest_edge_mixed_far_atlas": 424
      },
      "submeshes": 2,
-     "triangles": 2861,
-     "vertices": 5311
+     "triangles": 2663,
+     "vertices": 5053
     }
    },
-   "sha256": "e8967eec34ea151968b4f33602085b2120157b3e5fb347fbd501073de9497107",
+   "sha256": "b65d11884028d90afb878cd89542150f94c8b9fc22e51c7e9b20b4c36bcf06f0",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -7487,8 +7487,8 @@
     "submeshes": 1,
     "triangles": 1992
    },
-   "total_triangles": 25133,
-   "total_vertices": 47087
+   "total_triangles": 24608,
+   "total_vertices": 46410
   }
  },
  "generator": "world-c/1",
@@ -8992,6 +8992,34 @@
    ],
    "rough": 0.75
   },
+  "driveway_paving_red": {
+   "color": [
+    0.15,
+    0.094,
+    0.084
+   ],
+   "decal": true,
+   "depth_offset_m": 0.006,
+   "ground_grime": {
+    "damp_darkening": 0.18,
+    "damp_gloss": 0.15,
+    "damp_threshold": 0.65,
+    "joint_dirt": 0.45
+   },
+   "paving_variation": {
+    "batch_strength": 0.15,
+    "block_jitter": 0.13,
+    "joint_boost": 0.36,
+    "patch_strength": 0.0,
+    "stain_strength": 0.18,
+    "weed_edge_m": 0.45,
+    "weed_strength": 0.35
+   },
+   "rough": 0.86,
+   "surface": "paving_stones",
+   "texture_set": "paving_20x10_tint",
+   "uv": "planar"
+  },
   "fab_birch_tree_trunk": {
    "color": [
     1.0,
@@ -9162,14 +9190,14 @@
   "facade_atlas": {
    "color": [
     0.245,
-    0.237,
+    0.238,
     0.23
    ],
    "rough": 0.5,
    "set_tile": true,
    "sky_occ": [
     0.5,
-    0.9
+    0.35
    ],
    "texture_set": "facade_atlas"
   },
@@ -10484,6 +10512,7 @@
     0.33,
     0.24
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10517,6 +10546,7 @@
     0.21,
     0.22
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10550,6 +10580,7 @@
     0.38,
     0.16
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10583,6 +10614,7 @@
     0.2,
     0.12
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10616,6 +10648,7 @@
     0.27,
     0.27
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10633,6 +10666,7 @@
     0.44,
     0.34
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10682,6 +10716,7 @@
     0.26,
     0.46
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10699,6 +10734,7 @@
     0.4416,
     0.3036
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10732,6 +10768,7 @@
     0.62,
     0.61
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10797,6 +10834,7 @@
     0.5,
     0.46
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10862,6 +10900,7 @@
     0.42,
     0.47
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10895,6 +10934,7 @@
     0.42,
     0.32
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10944,6 +10984,7 @@
     0.45,
     0.36
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10977,6 +11018,7 @@
     0.13,
     0.2
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -10994,6 +11036,7 @@
     0.76,
     0.74
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -11059,6 +11102,7 @@
     0.5,
     0.28
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "runoff": true,
    "set_tile": true,
@@ -11154,6 +11198,7 @@
     0.24,
     0.235
    ],
+   "facade_tint": true,
    "rough": 0.9,
    "set_tile": true,
    "sky_occ": [
@@ -11758,6 +11803,24 @@
    "rough": 0.85,
    "surface": "paving_stones",
    "texture_set": "sidewalk_slab_35"
+  },
+  "sidewalk_tactile": {
+   "color": [
+    0.44,
+    0.32,
+    0.06
+   ],
+   "decal": true,
+   "depth_offset_m": 0.006,
+   "rough": 0.88,
+   "surface": "paving_stones",
+   "tactile": {
+    "dome_r_m": 0.014,
+    "pitch_m": 0.05,
+    "relief": 0.85,
+    "tile_m": 0.25
+   },
+   "texture_set": "paving_20x10_tint"
   },
   "sign_post_galv": {
    "color": [
@@ -12764,13 +12827,31 @@
  "units": "metres; local E = x - origin.x, N = y - origin.y; heights absolute PL-EVRF2007-NH",
  "verge_flora": {
   "cards": {
-   "bottom": 560,
-   "edge": 2188,
-   "slope": 440
+   "bottom": 404,
+   "edge": 2847,
+   "slope": 721
   },
   "ditch_mask_samples": 921,
-  "ditch_parts_to_terrain": 57,
-  "sections": 27,
-  "triangles": 6376
+  "ditch_parts_to_terrain": 53,
+  "forms": {
+   "chicory": 26,
+   "clover": 235,
+   "dock": 67,
+   "flat_dead": 301,
+   "hawkbit": 173,
+   "mugwort": 88,
+   "rosette": 242,
+   "stalks": 180,
+   "tansy": 19,
+   "tuft": 1019,
+   "tuft_dry": 464,
+   "tussock": 327,
+   "tussock_dry": 148,
+   "wisp": 295,
+   "yarrow": 49,
+   "yarrow_low": 118
+  },
+  "sections": 26,
+  "triangles": 7944
  }
 }

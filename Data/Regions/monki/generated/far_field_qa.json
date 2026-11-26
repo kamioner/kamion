@@ -49,7 +49,7 @@
     "chm_share": 0.0,
     "chm_tiles": [],
     "chm_vertices": 0,
-    "total_curtain_vertices": 13624
+    "total_curtain_vertices": 12156
   },
   "lod1_height_audit": {
     "buildings": 36220,
@@ -130,47 +130,47 @@
   },
   "tiers": {
     "High": {
-      "bytes": 10572340,
+      "bytes": 11705744,
       "file": "Data/raw/derived/monki/world/far_field.glb",
       "sectors": {
         "far_east": {
           "by_material": {
             "far_field_buildings": 33023,
-            "forest_edge_mixed_far_atlas": 2702
+            "forest_edge_mixed_far_atlas": 4316
           },
           "submeshes": 2,
-          "triangles": 35725,
-          "vertices": 69097
+          "triangles": 37339,
+          "vertices": 71707
         },
         "far_north": {
           "by_material": {
-            "far_field_buildings": 20594,
-            "forest_edge_mixed_far_atlas": 11170
+            "far_field_buildings": 20563,
+            "forest_edge_mixed_far_atlas": 18340
           },
           "submeshes": 2,
-          "triangles": 31764,
-          "vertices": 53856
+          "triangles": 38903,
+          "vertices": 65877
         },
         "far_south": {
           "by_material": {
             "far_field_buildings": 24755,
-            "forest_edge_mixed_far_atlas": 4276
+            "forest_edge_mixed_far_atlas": 7710
           },
           "submeshes": 2,
-          "triangles": 29031,
-          "vertices": 54531
+          "triangles": 32465,
+          "vertices": 60009
         },
         "far_west": {
           "by_material": {
-            "far_field_buildings": 10752,
-            "forest_edge_mixed_far_atlas": 6582
+            "far_field_buildings": 10732,
+            "forest_edge_mixed_far_atlas": 10046
           },
           "submeshes": 2,
-          "triangles": 17334,
-          "vertices": 28756
+          "triangles": 20778,
+          "vertices": 34666
         }
       },
-      "sha256": "dc2ca51ceed12841e05c87a7a508acd5a99c3a2c9e732df6e3263ee680d84177",
+      "sha256": "f8590720dbe08b61252c15862ad6f4ed101b4be350f5744c866485ae7d7f2a33",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -179,11 +179,11 @@
         "submeshes": 0,
         "triangles": 0
       },
-      "total_triangles": 113854,
-      "total_vertices": 206240
+      "total_triangles": 129485,
+      "total_vertices": 232259
     },
     "Low": {
-      "bytes": 1081280,
+      "bytes": 1056132,
       "file": "Data/raw/derived/monki/world/far_field.low.glb",
       "sectors": {
         "far_east": {
@@ -197,33 +197,33 @@
         },
         "far_north": {
           "by_material": {
-            "far_field_buildings": 2263,
-            "forest_edge_mixed_far_atlas": 2508
+            "far_field_buildings": 2232,
+            "forest_edge_mixed_far_atlas": 2222
           },
           "submeshes": 2,
-          "triangles": 4771,
-          "vertices": 7831
+          "triangles": 4454,
+          "vertices": 7424
         },
         "far_south": {
           "by_material": {
             "far_field_buildings": 2841,
-            "forest_edge_mixed_far_atlas": 942
+            "forest_edge_mixed_far_atlas": 940
           },
           "submeshes": 2,
-          "triangles": 3783,
+          "triangles": 3781,
           "vertices": 6979
         },
         "far_west": {
           "by_material": {
-            "far_field_buildings": 1477,
-            "forest_edge_mixed_far_atlas": 1436
+            "far_field_buildings": 1457,
+            "forest_edge_mixed_far_atlas": 1252
           },
           "submeshes": 2,
-          "triangles": 2913,
-          "vertices": 4753
+          "triangles": 2709,
+          "vertices": 4491
         }
       },
-      "sha256": "d73c0f97208bab9c16e9ba2949fc7ab7fac793aa7279de092693f8e1e7784cad",
+      "sha256": "034d1be070e1f0c9e18e0892758fdd0fbeb6c790d857034a95073921916aacef",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
@@ -232,8 +232,8 @@
         "submeshes": 0,
         "triangles": 0
       },
-      "total_triangles": 15800,
-      "total_vertices": 27872
+      "total_triangles": 15277,
+      "total_vertices": 27203
     }
   }
 }
