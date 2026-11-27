@@ -68,6 +68,19 @@ namespace Game.World.Import
 
         static Dictionary<string, object> Set(string name) => name != null && Spec().Get(name) is Dictionary<string, object> s ? s : null;
 
+        /// <summary>bank-smear-s24: the set is a grass set read by the _GRASS_DETILE soil refill (its "slots" name a grass
+        /// material), so its Var map (B = bare-soil coverage) needs mips like the BaseColor it is blended with.</summary>
+        public static bool GrassSoilSet(string setName)
+        {
+            if (!(Set(setName)?.Get("slots") is List<object> slots)) return false;
+            foreach (var o in slots)
+                if (o is string id && IsGrassDetile(id)) return true;
+            return false;
+        }
+
+        /// <summary>Materials that get the _GRASS_DETILE keyword (see the material setup below).</summary>
+        public static bool IsGrassDetile(string id) => id == "terrain_grass" || id == "verge_grass" || id == "plot_lawn";
+
         /// <summary>True when the manifest material has a generated set whose files exist for the tier.</summary>
         public static bool Has(Dictionary<string, object> def, string id)
         {
@@ -127,6 +140,7 @@ namespace Game.World.Import
             if (def.Get("vertex_grime") != null) colors = true;                          // _VERTEX_GRIME (ADR 0123)
             if (def.Get("bronze_patina") != null) colors = true;                         // _BRONZE_PATINA (ADR 0331)
             if (def.Get("facade_tint") is bool ft && ft) colors = true;                  // _FACADE_TINT (ADR 0348)
+            if (def.Get("roof_weather") is List<object>) colors = true;                  // _ROOF_WEATHER (weathering-s24)
             if (id == "sidewalk_paving" || id == "sidewalk_paving_red" || id == "sidewalk_slabs" || def.Get("paving_variation") != null) uv1 = true; // ADR 0349: kerb/edge distance
             if (def.Get("tactile") != null) uv0 = true;                                  // ADR 0349: tactile warning strip metres
         }
@@ -442,7 +456,7 @@ namespace Game.World.Import
                 // region material carries its origin so terrain and apron of every tile agree along the seams.
                 mat.SetVector("_RegionOriginEN", new Vector4((float)r.AnchorX, (float)r.AnchorY, 1f, 0f));
             }
-            if (id == "terrain_grass" || id == "verge_grass" || id == "plot_lawn")   // plot_lawn: ADR 0114
+            if (IsGrassDetile(id))   // plot_lawn: ADR 0114
             {
                 // Review r5 W-N3: macro-masked bare soil + rotated second sample (ADR 0042). Refill = linear mean of
                 // the grass_verge texels without bare soil (Var.B < 0.1), measured from the Medium BaseColor.
@@ -458,6 +472,18 @@ namespace Game.World.Import
                 mat.SetFloat("_SplashHeight", splashH ? (float)Num(def.Get("splash_h")) : id == "hall_plinth" ? 0.35f : 0.6f);
             }
             if (def.Get("facade_tint") is bool facadeTint && facadeTint) mat.EnableKeyword("_FACADE_TINT"); // ADR 0348
+            // weathering-s24: ground-contact band of the splash zone ("splash_band": [height m, strength, spatter]);
+            // read by _SPLASH only (no keyword of its own, w = 1 on)
+            if (def.Get("splash_band") is List<object> sband && sband.Count >= 3)
+                mat.SetVector("_SplashBand", new Vector4((float)Num(sband[0]), (float)Num(sband[1]), (float)Num(sband[2]), 1f));
+            // weathering-s24: roof covering weathering from COLOR_0 ("roof_weather": [tile width m, course m, half-offset
+            // 0/1, odd-tile strength, moss, dirt runs, lichen]); a mesh without COLOR_0 bakes a = 0 -> no-op
+            if (def.Get("roof_weather") is List<object> rweather && rweather.Count >= 7)
+            {
+                mat.EnableKeyword("_ROOF_WEATHER");
+                mat.SetVector("_RoofTile", new Vector4((float)Num(rweather[0]), (float)Num(rweather[1]), (float)Num(rweather[2]), (float)Num(rweather[3])));
+                mat.SetVector("_RoofWeather", new Vector4((float)Num(rweather[4]), (float)Num(rweather[5]), (float)Num(rweather[6]), 0f));
+            }
             if (Runoff(def)) mat.SetFloat("_MacroStrength", 0.12f);   // panel-to-panel tone drift of a 600 m facade (0071)
             // ADR 0091: manifest "macro": [size m, strength] overrides the macro tone drift (brick: firing lots)
             if (def.Get("macro") is List<object> mc && mc.Count >= 2)
@@ -655,17 +681,24 @@ namespace Game.World.Import
             // the full tier size. -fullPbrMasks restores the old behaviour (comparison builds).
             bool lowFreq = (file.EndsWith("_MaskMap.png") || var) && !EditorTools.HasArg("-fullPbrMasks");
             int apkMax = Mathf.Max(lowFreq ? maxRes / 2 : maxRes, 32);
-            string sig = $"pbr3|{normal}|{srgb}|{var}|{hasAlpha}|{maxRes}|{astc}|{apkMax}";
+            // bank-smear-s24 (ADR 0311 dopisek): the Var map of a grass set carries the bare-soil COVERAGE in B, which the
+            // _GRASS_DETILE refill reads through the trilinear BaseColor sampler. A Var without mips (and point-filtered,
+            // right for the paving id / joint channels read at LOD 0) handed that refill the full-resolution 0/1 soil
+            // texels where BaseColor was already a coarse mip: at grazing views (ditch banks) the refill turned on in
+            // aliased stripes and painted an olive-green smear along the bank (tykocin route_s0160). Grass sets get box-
+            // filtered mips and trilinear filtering, so soil coverage and albedo are filtered alike.
+            bool grassVar = var && GrassSoilSet(setName);
+            string sig = $"pbr3|{normal}|{srgb}|{var}|{hasAlpha}|{maxRes}|{astc}|{apkMax}" + (grassVar ? "|grassVarMips" : "");
             if (copy || ti.userData != sig)
             {
                 ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                 ti.sRGBTexture = srgb;
-                ti.mipmapEnabled = !var;
+                ti.mipmapEnabled = !var || grassVar;
                 ti.mipmapFilter = srgb ? TextureImporterMipFilter.KaiserFilter : TextureImporterMipFilter.BoxFilter;
                 ti.alphaSource = hasAlpha ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
                 ti.alphaIsTransparency = false;
                 ti.wrapMode = TextureWrapMode.Repeat;
-                ti.filterMode = var ? FilterMode.Point : FilterMode.Trilinear;
+                ti.filterMode = var && !grassVar ? FilterMode.Point : FilterMode.Trilinear;
                 ti.anisoLevel = 4;
                 ti.maxTextureSize = Mathf.Max(maxRes, 32);
                 ti.textureCompression = TextureImporterCompression.CompressedHQ;

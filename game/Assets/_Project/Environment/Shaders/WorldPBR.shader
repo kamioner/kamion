@@ -82,6 +82,9 @@ Shader "Kamion/World PBR"
         _GrimeTraffic ("Yard grime by traffic (ADR 0194): x open raise, y busy drop, z wall zone m, w 1 = on", Vector) = (0, 0, 15, 0)
         _OilLook ("Oil stain (ADR 0194): x aged smoothness, y fresh smoothness, z coverage gamma, w 1 = on", Vector) = (0, 0, 1, 0)
         _SplashHeight ("Splash zone height (m)", Float) = 0.6
+        _SplashBand ("Ground-contact band (_SPLASH, weathering-s24): x height m, y strength, z spatter, w 1 = on", Vector) = (0.3, 0, 0, 0)
+        _RoofTile ("Roof tile grid (_ROOF_WEATHER): x tile width m, y course m, z half-offset courses 0/1, w odd-tile strength", Vector) = (0.2, 0.35, 0, 0)
+        _RoofWeather ("Roof weathering (_ROOF_WEATHER): x moss, y dirt runs, z lichen, w unused", Vector) = (1, 1, 1, 0)
         _RunoffMap ("Parapet run-off (R soot, G rust; _RUNOFF)", 2D) = "black" {}
         _RunoffStrength ("Parapet run-off strength", Range(0, 1)) = 0.5
         _GroundTint ("Terrain grass ground-mask strength", Range(0, 1)) = 1
@@ -144,6 +147,7 @@ Shader "Kamion/World PBR"
             float _ShadowNormalBiasScale;
             float _NightWindows;
             float4 _RegionOriginEN;   // ADR 0298 field mosaic
+            float4 _SplashBand, _RoofTile, _RoofWeather;   // weathering-s24
         CBUFFER_END
         ENDHLSL
 
@@ -183,6 +187,7 @@ Shader "Kamion/World PBR"
             #pragma shader_feature_local _PANELTONE
             #pragma shader_feature_local _NIGHTWIN
             #pragma shader_feature_local _FACADE_TINT
+            #pragma shader_feature_local _ROOF_WEATHER
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Assets/_Project/Rendering/Shaders/KamionAtmosphere.hlsl"   // ADR 0080 height haze, Low tone toe, wetness
@@ -291,6 +296,20 @@ Shader "Kamion/World PBR"
                 float2 u = f * f * (3.0 - 2.0 * f);
                 return lerp(lerp(Hash12(i), Hash12(i + float2(1, 0)), u.x),
                             lerp(Hash12(i + float2(0, 1)), Hash12(i + float2(1, 1)), u.x), u.y);
+            }
+
+            // ADR 0335: tone of the worn pavement over kilometres (90 m resurfaced / sun-bleached stretches, 23 m patched
+            // binder, 7 m re-surfaced bits, +-2.5 % warm / cool). Object space (stable across origin rebases). Shared by the
+            // road ribbons / plates (_ROADWEAR) and the repair patches (_DECAL_PATCH, road-patches-s24): a patch is shaded
+            // RELATIVE to the stretch it sits on - before, an old repair on a dark (x0.5) stretch read as a pale plate and a
+            // fresh one on a bleached stretch as a black hole (critic wave 11 pkt 2, dw671 cab-view-b).
+            half3 KamionRoadTone(float2 pt)
+            {
+                half tv = (half)(ValueNoise12(pt / 90.0) * 0.55 + ValueNoise12(pt / 23.0 + 11.0) * 0.45);
+                half hue = (half)(ValueNoise12(pt / 140.0 + 41.0) - 0.5);
+                half3 tint = half3(1.0 + 0.05 * hue, 1.0, 1.0 - 0.05 * hue);
+                half mid = (half)(ValueNoise12(pt / 7.0 + 83.0) - 0.5);
+                return (1.0 + 1.4 * (tv - 0.5) + 0.3 * mid) * tint;
             }
 
             // Inward distance (m) to a rounded rectangle from the distances b = (to the x edges, to the y edges): the straight
@@ -481,6 +500,39 @@ Shader "Kamion/World PBR"
                     half lumA = dot(albedo, half3(0.2126, 0.7152, 0.0722));
                     half3 refill = _GrassFill.rgb * clamp(lumA / max(glum, 1e-3), 0.6, 1.4);
                     albedo = lerp(albedo, refill, saturate(soil * 1.6) * (1.0 - keep));
+                    // ---- ADR 0311 dopisek (bank-smear-s24): a ditch bank seen almost edge-on (tykocin route_s0160: 33 deg
+                    // cut slope, eye 2.5 m above the road) packs 3-5 m of planar UV into a few pixels across the bank and
+                    // keeps full detail along it - a footprint 15-100x longer than wide, beyond the sampler's anisotropy
+                    // (PC High 8x). The tile then shows as streaks running along the bank: an olive "smeared texture"
+                    // ribbon (diag render KAMION_QA_DIAG colorby:wpos / nrm, artifacts/bank-smear-s24). On sloped facets
+                    // at such a footprint the tile is read once more with an isotropic footprint (its major axis on both
+                    // axes: the tile mean of that area, no streaks) and only its luminance is kept on the calibrated
+                    // sward colour; normal / occlusion / smoothness detail fade to flat / the tile mean. Flat ground keeps
+                    // the existing distance look (facet-slope gate). +2 fetches inside the branch only. WORKING_VALUE
+                    // thresholds, judged on route_s0160.
+                    {
+                        float2 gx = ddx(uvb), gy = ddy(uvb);
+                        float major2 = max(dot(gx, gx), dot(gy, gy));
+                        float area = abs(gx.x * gy.y - gx.y * gy.x);
+                        half aniso = (half)(major2 / max(area, 1e-12));                   // footprint length / width
+                        // slope of the facet itself: the terrain band's vertex normals are central differences over 2 m
+                        // and read a 33 deg ditch side as ~15 deg next to the bottom of the V
+                        float3 gnf = cross(ddy(pw), ddx(pw));
+                        half gny = (half)(abs(gnf.y) * rsqrt(max(dot(gnf, gnf), 1e-20)));
+                        half graze = smoothstep(4.0h, 12.0h, aniso) * smoothstep(0.98h, 0.88h, gny);
+                        if (graze > 0.0h)
+                        {
+                            float2 gi = float2(sqrt(major2), 0.0);
+                            half3 iso = SAMPLE_TEXTURE2D_GRAD(_BaseMap, sampler_BaseMap, uvb, gi, gi.yx).rgb * _Tint.rgb * _AlbedoScale;
+                            half4 mIso = SAMPLE_TEXTURE2D_GRAD(_MaskMap, sampler_MaskMap, uvb, gi, gi.yx);
+                            half lumI = dot(iso, half3(0.2126, 0.7152, 0.0722));
+                            half3 sward = _GrassFill.rgb * clamp(lumI / max(glum, 1e-3), 0.75, 1.25);
+                            albedo = lerp(albedo, sward, graze);
+                            ao = lerp(ao, mIso.g, graze);
+                            smooth = lerp(smooth, mIso.a * _SmoothnessScale, graze);
+                            tn = normalize(lerp(tn, half3(0.0h, 0.0h, 1.0h), graze));
+                        }
+                    }
                     // ---- ADR 0080: a lawn is not one green. _KamionWet.z = strength (0 = the old look; set per preset).
                     // No extra fetch: the 64 m macro map and the tile's own luminance drive everything.
                     //  - clumps: lusher, darker, greener tufts (clover / fresh growth) in 0.5-4 m mottling;
@@ -646,12 +698,7 @@ Shader "Kamion/World PBR"
                     // binder; +-9..12 % lightness (r2: x1.7, +-6 % at 7 m) and a +-2.5 % warm / cool shift (tar-rich brown vs. weathered grey).
                     // Fresh asphalt stays uniform. WORKING_VALUE, judged against Commons DW671 (cs11749508).
                     {
-                        float2 pt = TransformWorldToObject(pw).xz;
-                        half tv = (half)(ValueNoise12(pt / 90.0) * 0.55 + ValueNoise12(pt / 23.0 + 11.0) * 0.45);
-                        half hue = (half)(ValueNoise12(pt / 140.0 + 41.0) - 0.5);
-                        half3 tint = half3(1.0 + 0.05 * hue, 1.0, 1.0 - 0.05 * hue);
-                        half mid = (half)(ValueNoise12(pt / 7.0 + 83.0) - 0.5);       // 7 m: re-surfaced / patched-over stretches
-                        albedo *= lerp(half3(1, 1, 1), (1.0 + 1.4 * (tv - 0.5) + 0.3 * mid) * tint, 1.0 - paintFresh);
+                        albedo *= lerp(half3(1, 1, 1), KamionRoadTone(TransformWorldToObject(pw).xz), 1.0 - paintFresh);
                     }
                     float rwFpx = max(length(fwidth(pw.xz)), 1e-4);
                     float rwFwx = fwidth(w.x);
@@ -665,14 +712,23 @@ Shader "Kamion/World PBR"
                         // P2b (rut-far-s24): same-ground measurement showed the 0.50 / 25-130 m ramp left the final-pixel rut
                         // depth flat to 120 m (near albedo texture hides the stripes, far texture mips away and leaves them as the
                         // only dark lines to the horizon), so: 1.0 <= 20 m -> 0.40 >= 120 m.
-                        half rwDistAtten = (half)(1.0 - 0.60 * smoothstep(20.0, 120.0, rwDist));
+                        // render-artifacts-s24 (critic wave 11 P1 #6 "pionowe ciemne smugi zbiegajace sie do horyzontu";
+                        // measured route-s1846: 3 equally dark continuous bands per lane, -12..-16 %, visible to the horizon;
+                        // gone with _ROADWEAR off, unchanged with shadows / wires off): the bands converge in perspective,
+                        // so their far contrast must die, not halve: 1.0 <= 15 m -> 0.15 >= 90 m. WORKING_VALUE.
+                        half rwDistAtten = (half)(1.0 - 0.85 * smoothstep(15.0, 90.0, rwDist));
+                        // one 38 m object-space noise: the track fade below AND the lateral wander of the wheel paths
+                        // (drivers do not hold the lane line to the centimetre: +-5 % of a lane over tens of metres)
+                        half n38 = (half)ValueNoise12(TransformWorldToObject(pw).xz / 38.0 + 53.0);
                         // wheel paths at ~0.25 / 0.75 of a lane: darker binder-rich, smoother
                         float lc = frac(w.x);
                         // P2b: area-preserving prefilter (box ~ pixel footprint): the stripe widens to >= 1.2 px and its amplitude
                         // drops by the same ratio, so far away it converges to the track's mean darkening instead of aliasing
                         // (the old `* saturate(0.11 / fwx)` shrank the area and never engaged below ~300 m).
-                        half rwW = (half)max(0.11, 1.2 * rwFwx);
-                        half wp = saturate(1.0 - abs(abs(lc - 0.5) - 0.24) / rwW) * (0.11h / rwW);
+                        // render-artifacts-s24: smoothstep profile (the linear tent had a dark ridge line in its middle), 0.13 lane
+                        half rwW = (half)max(0.13, 1.2 * rwFwx);
+                        half lw = (half)abs(abs(lc - 0.5 + (n38 - 0.5h) * 0.10h) - 0.24);
+                        half wp = (1.0h - smoothstep(0.0h, rwW, lw)) * (0.13h / rwW);
                         wp *= lerp(1.0h, (half)KAMION_PLATE_WHEEL_KEEP, plate);
                     #if defined(KAMION_RUT_PROBE_OFF)
                         wp = 0;     // measurement probe only (ADR 0335 P2b): final-pixel rut contrast = render(on) - render(off)
@@ -697,8 +753,9 @@ Shader "Kamion/World PBR"
                         half traffic = _AsphaltWear.y * (0.70 + 0.25 * macro.g);
                         // ADR 0335: x1.35 (r1 x1.25 was invisible from the cab, r2 x2.0 read as rails - critic round 3), and the
                         // contrast of a track fades to 35-100 % over 20-60 m stretches (object-space noise)
-                        half trackFade = (half)lerp(0.35, 1.0, smoothstep(0.30, 0.60, ValueNoise12(TransformWorldToObject(pw).xz / 38.0 + 53.0)));
-                        albedo *= 1.0 - wp * 1.35 * trackFade * rwDistAtten * (0.10 * _WheelPolish + traffic) * (1.0 - paintFresh);
+                        // render-artifacts-s24: x1.35 -> x0.75 (with the wider smooth profile: ~-6 % in the path core near the cab)
+                        half trackFade = (half)lerp(0.35, 1.0, smoothstep(0.30, 0.60, n38));
+                        albedo *= 1.0 - wp * 0.75 * trackFade * rwDistAtten * (0.10 * _WheelPolish + traffic) * (1.0 - paintFresh);
                         smooth = lerp(smooth, smooth + 0.12, wp * _WheelPolish * rwDistAtten);
                     #if !defined(_DECAL_PAINT)
                         // gutter: grit, leaves and soot within ~0.6 m of the kerb
@@ -739,7 +796,7 @@ Shader "Kamion/World PBR"
                         half dropNoise = lerp(0.5h, (half)ValueNoise12(pdr / 0.9 + 19.0), (half)saturate(0.45 / rwFpx));
                         half drops = (half)lerp(0.45, 1.0, smoothstep(0.35, 0.65, dropNoise));
                         half drip = saturate(1.0 - abs(lc - 0.5 - wander) / 0.12) * saturate(0.45 + (macro.a - 0.5) * 2.2 + (macro.g - 0.5) * 0.8);
-                        drip *= present * drops * 1.9h;
+                        drip *= present * drops * 1.2h;   // render-artifacts-s24: 1.9 -> 1.2 (read as a third rail per lane)
                         half blot = (half)smoothstep(0.80, 0.88, ValueNoise12(pdr / 0.55 + 23.0)) * (half)saturate(0.35 / rwFpx) * saturate(1.0 - abs(lc - 0.5 - wander) / 0.2) * present;
                         drip = max(drip, blot * 1.8h);
                         drip *= lerp(1.0h, (half)KAMION_PLATE_DRIP_KEEP, plate);
@@ -908,7 +965,15 @@ Shader "Kamion/World PBR"
                         float mn = min(sizeM.x, sizeM.y);
                         float2 on = TransformWorldToObject(pw).xz + seed * 97.0;
                         float n1 = ValueNoise12(on / 0.9), n2 = ValueNoise12(on / 0.28), n3 = ValueNoise12(on / 0.07);
+                        // road-patches-s24 (critic wave 11 pkt 2, third time "prostokatne laty"): the 2-12 cm outline noise of
+                        // ADR 0335 sat at 0.07-0.9 m wavelengths - from the cab (10-40 m, 1.5-6 cm per pixel) every edge read as a
+                        // ruler line. Low-frequency wander (0.55 / 1.6 m) of 5-15 cm per patch, spalled bites (0.35 m noise,
+                        // up to 12 cm deep) and kind-specific cuts (skewed / staggered mill ends, L-notched trenches).
+                        float wob = (ValueNoise12(on / 1.6 + 13.0) - 0.5) * 0.7 + (ValueNoise12(on / 0.55 + 29.0) - 0.5) * 0.3;
+                        float wobAmp = 0.05 + 0.10 * frac(seed * 6.17);                              // 5-15 cm per patch
+                        float bite = smoothstep(0.74, 0.92, ValueNoise12(on / 0.35 + 61.0)) * (0.05 + 0.07 * frac(seed * 2.33));
                         float aa;
+                        // bitumen overband 2-4 cm (_PatchSeam.x = 0.032 m -> 2.2-3.2 cm), straddling the cut
                         float baseSw = _PatchSeam.x * (0.70 + 0.30 * n2);
                         float sw;
                         float edgeM;
@@ -929,32 +994,46 @@ Shader "Kamion/World PBR"
                         }
                         else if (kindF < 1.5)
                         {
-                            // MILLED overlay (frezowanie + nakladka): the transverse cuts are straight (mill depth, saw), the
-                            // longitudinal edges follow the lane joint but ragged (2-7 cm), the corners are cut off or
-                            // crumbled irregularly (r 0.06-0.35 m, modulated per corner by the noise); the joint is sealed
-                            // along the two transverse cuts only (bitumen tape). WORKING_VALUE.
-                            float endD = borderM.x - 0.004 * (n3 - 0.5);
-                            float latD = borderM.y - (0.03 + 0.09 * frac(seed * 3.71)) * (n2 * 0.7 + n1 * 0.5);
+                            // MILLED overlay (frezowanie + nakladka): the transverse cuts are straight saw / drum cuts, but each end
+                            // has its own skew (+-3 deg: the cut is marked by eye), and on 40 % of the overlays one end is
+                            // staggered by 0.1-0.4 m over half the width (two passes of a 1 m drum). The longitudinal edges follow
+                            // the old lane joint, hand-raked: 5-15 cm wander + bites. Sealed along the transverse cuts. WORKING_VALUE.
+                            float vY = (i.uv.y - 0.5) * sizeM.y;                                     // lateral m from the axis
+                            float sk = (i.uv.x < 0.5 ? frac(seed * 17.3) : frac(seed * 23.9)) - 0.5;
+                            sk *= 0.10;
+                            float endD = borderM.x - (sk * vY + 0.5 * abs(sk) * sizeM.y) - 0.004 * (n3 - 0.5);
+                            float latD = borderM.y - wobAmp * saturate(0.5 + 2.0 * wob) - bite - 0.02 * (n2 - 0.5);
                             float rcn = min((0.04 + 0.16 * frac(seed * 7.13)) * (0.3 + 1.4 * n1), 0.4 * mn);
                             edgeM = RoundedInset(float2(endD, latD), rcn) - 0.006 * n3;
+                            // staggered end: subtract the box {distance to that end < st, on one lateral half}
+                            float st = step(frac(seed * 5.7), 0.40) * (0.10 + 0.30 * frac(seed * 8.1));
+                            float dEnd = (frac(seed * 4.3) < 0.5 ? i.uv.x : 1.0 - i.uv.x) * sizeM.x;
+                            float sideY = (frac(seed * 2.9) < 0.5 ? vY : -vY) - 0.15 * (frac(seed * 3.3) - 0.5) * sizeM.y;
+                            edgeM = st > 0.0 ? min(edgeM, max(dEnd - st, -sideY)) : edgeM;
                             fth = 0.012;
                             hasSeal = 1.0;
                             sw = baseSw;
-                            sealMask = (half)(smoothstep(0.56, 0.42, n1) * smoothstep(0.0, 0.01, endD + 0.002) * step(endD, latD + sw));
+                            sealMask = (half)(smoothstep(0.78, 0.58, n1) * step(min(endD, dEnd - st), latD + sw));
                         }
                         else if (kindF < 2.5)
                         {
-                            // TRENCH backfill (wykop pod instalacje): rounded rectangle r 0.12-0.40 m, nearly straight
-                            // sides (1-2 cm waviness), a continuous hand-poured bitumen overband all round: uniform
-                            // ~4.2-6.0 cm physical width, worn/missing in stretches via opacity mask. WORKING_VALUE.
-                            // half of the trenches are saw-cut (corner radius 2-6 cm), half dug with a bucket (12-40 cm)
+                            // TRENCH backfill (wykop pod instalacje): half saw-cut (corner 2-6 cm), half dug with a bucket
+                            // (12-40 cm); sides wander 5-15 cm over 0.5-2 m (the cut follows the trench, not a ruler), spalled
+                            // bites along the cut; 45 % L-shaped (a corner box of 25-45 % x 30-55 % never dug: the trench turns or
+                            // a second, shorter cut), a continuous hand-poured overband, worn in stretches. WORKING_VALUE.
                             float rc = min(frac(seed * 3.3) < 0.5 ? 0.02 + 0.04 * frac(seed * 7.13) : 0.12 + 0.28 * frac(seed * 7.13), 0.45 * mn);
-                            edgeM = RoundedInset(borderM, rc);
-                            edgeM -= 0.028 * (n1 * 0.6 + n2 * 0.4) + 0.006 * n3;      // 2-4 cm unevenness over 0.3-1 m
+                            float2 bW = borderM - wobAmp * saturate(0.5 + 2.0 * wob) - bite;
+                            edgeM = RoundedInset(bW, rc);
+                            edgeM -= 0.012 * (n2 - 0.5) + 0.006 * n3;
+                            half notch = (half)step(frac(seed * 9.7), 0.45) * (half)step(1.4, mn);
+                            float dE = (frac(seed * 4.3) < 0.5 ? i.uv.x : 1.0 - i.uv.x) * sizeM.x;
+                            float dS = (frac(seed * 2.9) < 0.5 ? i.uv.y : 1.0 - i.uv.y) * sizeM.y;
+                            float nx = (0.25 + 0.20 * frac(seed * 12.1)) * sizeM.x, ny = (0.30 + 0.25 * frac(seed * 14.9)) * sizeM.y;
+                            edgeM = notch > 0.5 ? min(edgeM, max(dE - nx, dS - ny) - 0.02 * (n2 - 0.5)) : edgeM;
                             fth = 0.012;
                             hasSeal = 1.0;
                             sw = baseSw;
-                            sealMask = (half)smoothstep(0.58, 0.44, n1);
+                            sealMask = (half)smoothstep(0.80, 0.60, n1);
                         }
                         else if (kindF < 3.5)
                         {
@@ -963,7 +1042,7 @@ Shader "Kamion/World PBR"
                             float2 q = i.uv.xy * 2.0 - 1.0;
                             float r = length(q) * (1.0 + 0.55 * n1 + 0.45 * n2 + 0.08 * n3);
                             edgeM = min((1.2 - r) * 0.42 * mn, min(borderM.x, borderM.y));
-                            edgeM -= 0.035 * (n3 - 0.3) + 0.02 * (n2 - 0.5);          // chipped, uneven rim
+                            edgeM -= 0.035 * (n3 - 0.3) + 0.02 * (n2 - 0.5) + 0.6 * bite;            // chipped, uneven rim
                             fth = 0.015 + 0.02 * frac(seed * 9.1);
                             hasSeal = 0.0;
                             sw = 0.0;
@@ -979,19 +1058,32 @@ Shader "Kamion/World PBR"
                             float wv = 0.6 + 0.55 * ValueNoise12(ro / 3.2 + seed * 31.0);
                             float latD = (0.5 - abs(i.uv.y - 0.5)) * sizeM.y - 0.5 * sizeM.y * (1.0 - wv * lerp(0.15, 1.0, taper));
                             float endD = borderM.x - 0.25 * ValueNoise12(ro / 0.5 + seed * 7.0) - 0.02;
-                            edgeM = min(latD - 0.045 * (n2 * 0.7 + n1 * 0.5), endD);
+                            edgeM = min(latD - 0.045 * (n2 * 0.7 + n1 * 0.5) - bite, endD);
                             fth = 0.035;
                             hasSeal = step(frac(seed * 11.7), 0.3);
                             sw = baseSw * hasSeal;
                             sealMask = hasSeal * (half)smoothstep(0.88, 0.72, n1);
                         }
+                        // road-patches-s24: the overband straddles the cut (half on the patch, half on the old road), so the
+                        // outline moves in by half its width (+4 mm) to keep the outer half inside the quad, and the seal is
+                        // composited with its own opacity - before, it lay on the 0..fth alpha ramp of the patch edge and
+                        // faded out with distance exactly where it should read as the dark joint line.
+                        float sHalf = 0.5 * sw;
+                        edgeM -= (sHalf + 0.004) * step(0.001, sw);
                         aa = max(fwidth(edgeM), 0.002);
-                        alpha = smoothstep(0.0, fth + aa, edgeM);
-                        half seam = (1.0 - smoothstep(sw - aa, sw + aa, edgeM)) * step(0.001, sw) * sealMask;
-                        // per-patch tone: 0.82-1.18 x (fresh bitumen vs. old, sun-bleached repairs), mottled inside by
-                        // the 0.9 m noise (+-7 %); fresh hot mix is smoother, an old repair rougher (aggregate showing)
-                        half tone = (half)((0.82 + 0.36 * frac(seed * 13.3)) * (kindF > 0.5 ? (0.985 + 0.03 * n1) * (0.97 + 0.06 * n3) : (0.93 + 0.14 * n1)));
-                        albedo *= lerp(_PatchSeam.z, _PatchSeam.w, age) * tone * (1.0 - seam * _PatchSeam.y * lerp(1.0, 0.5, age));
+                        half alphaPatch = (half)smoothstep(0.0, fth + aa, edgeM);
+                        // box-filtered band |edgeM| < sHalf; sub-pixel bands keep (roughly) their area instead of vanishing
+                        half seam = (half)(saturate((sHalf + 0.5 * aa - abs(edgeM)) / aa) * saturate(3.0 * sHalf / aa))
+                                  * (half)step(0.001, sw) * sealMask;
+                        alpha = max(alphaPatch, seam * 0.94h);
+                        // per-patch tone: 0.88-1.14 x (batch of mix), mottled inside by the 0.9 m noise
+                        half tone = (half)((0.88 + 0.26 * frac(seed * 13.3)) * (kindF > 0.5 ? (1.0 + (0.03 + 0.09 * age) * (n1 - 0.5) * 2.0) * (0.97 + 0.06 * n3) : (0.93 + 0.14 * n1)));
+                        // r2 (render r1, dw671 cab-view-b: an old milled overlay measured 1.17x the road in sRGB, ~1.4x linear -
+                        // the road also carries wheel-path / drip darkening the decal does not): aged end x0.82. WORKING_VALUE.
+                        albedo *= lerp(_PatchSeam.z, _PatchSeam.w * 0.82, age) * tone;
+                        // road-patches-s24: inherit the tone of the stretch (KamionRoadTone, same as the ribbon under it): an old
+                        // repair has weathered with the road (full tone), a fresh one only partly (the 90 m bleaching came later).
+                        albedo *= lerp(half3(1, 1, 1), KamionRoadTone(TransformWorldToObject(pw).xz), (half)lerp(0.6, 1.0, saturate(age * 2.0)));
                         if (kindF > 0.5)
                         {
                             // ADR 0335 (render r1: patches read as flat dark plates): aggregate grain (3.5 cm and 13 cm
@@ -1007,14 +1099,26 @@ Shader "Kamion/World PBR"
                             // light aggregate flecks in the (dark) binder, fading with distance
                             half fleck = (half)smoothstep(0.70, 0.86, ValueNoise12(gp / 0.011 + 3.0)) * (half)saturate(0.04 / fpx);
                             albedo += fleck * 0.018h * (1.0h - 0.5h * age);
-                            albedo *= (1.0 + grain) * (0.96 + 0.08 * macro.a);
-                            albedo *= 1.0 + 0.30 * age * (1.0 - smoothstep(0.0, 0.06, edgeM));
+                            // a fresh overlay is binder-rich and closed (finer, weaker grain); an old one shows its aggregate
+                            albedo *= (1.0 + grain * lerp(0.55h, 1.15h, age)) * (0.96 + 0.08 * macro.a);
+                            albedo *= 1.0 + 0.12 * age * (1.0 - smoothstep(0.0, 0.06, edgeM));
+                            tn = normalize(lerp(tn, half3(0, 0, 1), 0.35h * (1.0h - age)));
                         }
-                        smooth = lerp(smooth, lerp(0.55, 0.32, age), seam);
-                        if (kindF > 0.5) smooth *= lerp(1.12, 0.9, age);
                         // fresh hot-mix is warm black, not blue-grey (critic r3)
                         albedo *= lerp(half3(1.06, 1.0, 0.93), half3(1, 1, 1), (half)saturate(age * 1.6));
                         albedo *= (half)lerp(0.8, 1.0, saturate(age * 3.0));      // a fresh overlay is clearly darker than the road
+
+                        // bitumen overband: dark, smoother when fresh, dusty grey-matt when old; it fills the texture
+                        albedo *= 1.0 - seam * _PatchSeam.y * lerp(1.0, 0.55, age);
+                        if (kindF > 0.5) smooth *= lerp(1.12, 0.9, age);
+                        // road-patches-s24 r3: the asphalt_patch set (clean_asphalt scan) has mean smoothness 0.34 vs 0.10 of the
+                        // worn road set; at the cab's grazing view the patch mirrored the sky and read as a PALE plate whatever its
+                        // albedo (probe: smooth = 0 on a third of the patch brought it to the road tone; dw671 cab-view-b +17 % sRGB
+                        // in clear and overcast). A fresh repair is a little closer-textured than the road, an old one the same.
+                        smooth = min(smooth, (half)lerp(0.17, 0.11, age));
+                        // the overband: low gloss too (ADR 0131: a glossy dark sealant out-reflects its 0.03 albedo at grazing view)
+                        smooth = lerp(smooth, lerp(0.22, 0.14, age), seam);
+                        tn = normalize(lerp(tn, half3(0, 0, 1), seam * 0.8h));
                     }
                 }
             #endif
@@ -1173,6 +1277,71 @@ Shader "Kamion/World PBR"
                 albedo *= lerp(half3(1.0h, 1.0h, 1.0h), i.masks.rgb * 2.0h, i.masks.a);
             #endif
 
+                // ---- weathering-s24 (ADR 0238 / 0348 addendum): roof covering weathering from COLOR_0 written by
+                // streetscape.roofs.weather_col: r age, g moss x slope aspect, b metres below the ridge / 6, a = 0.5 + 0.5 x
+                // building seed (>= 0.5 on; vertices without COLOR_0 bake to a = 0 -> exact no-op). UV0 = metres along the
+                // eave / up the slope from the eave. Dirt runs down the fall line (more water toward the eave), a damp
+                // dirty band over the gutter, odd tiles (soaked dark / replaced pale / greyed) on the real tile grid of the
+                // set (_RoofTile), moss in the laps at the eave and along the ridge, lichen crusts (Medium+). ALU only,
+                // no texture fetch. Strengths WORKING_VALUE (refs Data/raw/refs/posesje, tykocin-rynek-commons).
+            #if defined(_ROOF_WEATHER)
+                if (i.masks.a > 0.25)
+                {
+                    half age = i.masks.r;
+                    half mossK = saturate(i.masks.g * _RoofWeather.x);
+                    float vE = max(i.uv.y, 0.0);
+                    float vR = i.masks.b * 6.0;
+                    float seed = (i.masks.a - 0.5) * 200.0;
+                    float2 ru = i.uv.xy;
+                    // dirt runs: two octaves across the slope, stretched 10-30x down it
+                    half s1 = ValueNoise12(float2((ru.x + seed) * 1.9, vE * 0.10 + seed));
+                    half s2 = ValueNoise12(float2((ru.x + seed) * 6.3 + 13.7, vE * 0.30));
+                    half streak = saturate((s1 * 0.6 + s2 * 0.4 - 0.42) * 2.6);
+                    streak *= smoothstep(0.15, 1.2, vR) * (0.55 + 0.45 * (1.0 - smoothstep(0.5, 5.0, vE)));
+                    half ks = streak * _RoofWeather.y * (0.45 + 0.55 * age);
+                    // a dirt film converges every covering to grey-brown: darkens red / brown tile, lifts graphite sheet
+                    albedo = lerp(albedo * (1.0 - 0.30 * ks), half3(0.085, 0.080, 0.070), 0.35 * ks);
+                    smooth *= 1.0 - 0.3 * ks;
+                    albedo *= 1.0 - 0.20 * age * _RoofWeather.y * (1.0 - smoothstep(0.05, 0.7, vE));   // damp band over the gutter
+                    // odd tiles on the grid of the set (row 0 at the eave, half-offset courses for plain / interlocking tile)
+                    if (_RoofTile.w > 0.001)
+                    {
+                        float row = floor(ru.y / _RoofTile.y);
+                        float col = floor((ru.x + 0.5 * _RoofTile.x * _RoofTile.z * frac(row * 0.5) * 2.0) / _RoofTile.x);
+                        float2 tid = float2(col, row);
+                        half h1 = Hash12(tid + seed * 1.13);
+                        half h2 = Hash12(tid * 1.7 + seed + 31.0);
+                        // soaked tiles come in loose groups (a 2-3 m cell lifts / drops the share), replaced ones alone
+                        half grp = ValueNoise12(tid * float2(_RoofTile.x, _RoofTile.y) * 0.45 + seed * 0.31);
+                        half share = (0.03 + 0.10 * age) * (0.4 + 1.2 * grp);
+                        half odd = step(1.0 - share, h1);
+                        half3 f = h2 < 0.55 ? half3(0.84, 0.82, 0.80) : (h2 < 0.8 ? half3(1.12, 1.08, 1.03) : half3(0.94, 0.97, 0.92));
+                        half jit = 1.0 + (h2 - 0.5) * 0.10 * (0.3 + 0.7 * age);
+                        half3 tf = lerp(half3(1.0, 1.0, 1.0), f, odd) * jit;
+                        half tfade = 1.0 - smoothstep(_RoofTile.x * 0.25, _RoofTile.x * 0.8, footprint);
+                        half3 tmean = (1.0 - share * 0.06).xxx;           // mean of tf over many tiles (no tone pop with distance)
+                        albedo *= lerp(half3(1.0, 1.0, 1.0), lerp(tmean, tf, tfade), _RoofTile.w);
+                    }
+                    // moss: eave zone (wider on older roofs) and along the ridge, a few tufts anywhere; in the laps
+                    half zone = max(1.0 - smoothstep(0.25, 1.4 + 0.8 * age, vE), 0.75 * (1.0 - smoothstep(0.1, 0.55, vR)));
+                    zone = max(zone, 0.30);
+                    half lap = _RoofTile.y > 0.001 ? smoothstep(0.55, 0.95, frac(ru.y / _RoofTile.y)) : 0.0;
+                    half n1 = ValueNoise12(ru * 2.1 + seed);
+                    half n2 = ValueNoise12(ru * 6.7 + seed * 0.7 + 5.0);
+                    half nz = n1 * 0.6 + n2 * 0.4 + 0.18 * lap;
+                    half th = 1.02 - 0.70 * mossK * zone;
+                    half m = smoothstep(th, th + 0.14, nz) * step(0.001, mossK);
+                    albedo = lerp(albedo, half3(0.048, 0.058, 0.030) * (0.75 + 0.5 * n2), m * 0.8);
+                    smooth *= 1.0 - 0.6 * m;
+                #if defined(_KAMION_WORLD_DETAIL)
+                    half lv = ValueNoise12(ru * 23.0 + seed * 1.9);
+                    half lth = 1.0 - 0.28 * saturate(mossK * 1.3) * (0.5 + 0.5 * zone);
+                    half lic = smoothstep(lth, lth + 0.06, lv) * (1.0 - smoothstep(0.01, 0.03, footprint)) * _RoofWeather.z;
+                    albedo = lerp(albedo, half3(0.30, 0.29, 0.22), lic * 0.55);
+                #endif
+                }
+            #endif
+
                 // ---- walls: splash / soil zone above the ground (TEXCOORD_0.y = metres above ground)
             #if defined(_SPLASH)
                 {
@@ -1180,6 +1349,32 @@ Shader "Kamion/World PBR"
                     s *= 0.6 + 0.4 * macro.a;
                     albedo = lerp(albedo, albedo * half3(0.72, 0.70, 0.64), s);
                     smooth *= 1.0 - 0.5 * s;
+                    // weathering-s24: ground-contact band (rain splash + soil thrown up by the drops) _SplashBand.x m high
+                    // with a ragged top, soil specks denser toward the ground (Medium+) and a damp dark line in the last
+                    // 7 cm. i.uv.y = metres above the terrain on plinths (above the reference ground elsewhere).
+                    if (_SplashBand.w > 0.5)
+                    {
+                        float vz = i.uv.y;
+                        half en = ValueNoise12(float2(i.uv.x * 3.1, 7.3)) * 0.6 + ValueNoise12(float2(i.uv.x * 11.0, 2.1)) * 0.4;
+                        float top = _SplashBand.x * (0.65 + 0.6 * en);
+                        half band = (1.0 - smoothstep(top * 0.45, top, vz)) * (0.55 + 0.45 * macro.a);
+                        half sp = 0.0;
+                    #if defined(_KAMION_WORLD_DETAIL)
+                        float2 cs = float2(i.uv.x, vz) * float2(48.0, 52.0);
+                        half dens = saturate(1.0 - vz / (top * 1.7));
+                        float2 ci = floor(cs);
+                        half hp = Hash12(ci), hq = Hash12(ci + 17.3), hr = Hash12(ci + 41.7);
+                        float2 dc = frac(cs) - (0.25 + 0.5 * float2(hq, hr));             // speck off the cell centre
+                        half rad = 0.10 + 0.22 * hr;                                        // and of its own size
+                        sp = step(1.0 - 0.38 * dens * dens, hp) * (1.0 - smoothstep(rad * 0.6, rad, length(dc)));
+                        sp *= _SplashBand.z * (1.0 - smoothstep(0.006, 0.02, footprint));
+                    #endif
+                        half contact = 1.0 - smoothstep(0.0, 0.07, vz);
+                        half kb = saturate(band) * _SplashBand.y;
+                        albedo = lerp(albedo, albedo * half3(0.50, 0.46, 0.40), kb);
+                        albedo *= 1.0 - (0.45 * sp + 0.30 * contact) * _SplashBand.y;
+                        smooth *= 1.0 - 0.4 * kb;
+                    }
                 }
             #endif
 

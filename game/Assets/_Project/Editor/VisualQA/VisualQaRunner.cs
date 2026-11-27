@@ -143,7 +143,7 @@ namespace Game.Editor.VisualQA
             CabViewQa.ApplyTruckPose(EditorTools.Arg("-qaTruckPose", null));
             if (!string.IsNullOrEmpty(gate3Json))
             {
-                Game.Gameplay.Gate3Cameras.CreateAll(UnityEngine.Object.FindAnyObjectByType<Game.World.WorldRegionRoot>(), null, File.ReadAllText(gate3Json));
+                Game.Gameplay.Gate3Cameras.CreateAll(WorldNeighbourQa.StartRoot(), null, File.ReadAllText(gate3Json));
             }
             var cams = UnityEngine.Object.FindObjectsByType<ControlCamera>(FindObjectsInactive.Include, FindObjectsSortMode.None)
                 .Where(c => filter == null || filter.Any(f => Game.Gameplay.Gate3Cameras.Norm(f) == Game.Gameplay.Gate3Cameras.Norm(c.id)))
@@ -398,9 +398,12 @@ namespace Game.Editor.VisualQA
                     hud.RefreshNow();
                 }
 
+                s_DiagLegendPath = Path.Combine(outDir, qa.id + "_colorby.txt");
+                ApplyDiagGlobals(cam);   // render-artifacts-s24: KAMION_QA_DIAG shader-global probes (no effect when unset)
                 var prevTarget = cam.targetTexture;
                 cam.enabled = true;
                 var world = RenderToPixels(cam, width, height, out _, null, msaa, scale);
+                RestoreDiagPreset();
                 string detailCamera = EditorTools.Arg("-qaStatsDetailCamera", null);
                 string detailPath = EditorTools.Arg("-qaStatsDetailPath", null);
                 stats.AppendLine(SceneStats.Estimate(cam, hasTier ? tierSettings.shadowDistance : QualitySettings.shadowDistance,
@@ -536,6 +539,185 @@ namespace Game.Editor.VisualQA
         /// Renders like the phone: at render scale (URP ignores the asset's render scale for render-texture targets) with
         /// the tier's MSAA on the target, then bilinear upscale to the output size (what URP's final blit does on device).
         /// </summary>
+        /// <summary>render-artifacts-s24 diagnostics: env KAMION_QA_DIAG = "global=value;..." overrides float shader globals
+        /// right before each camera renders (e.g. "_KamionClearSkySaturation=1", "_KamionClearCloudCover=0"); a 4-vector
+        /// global takes "x,y,z,w" ("_KamionSkyCap=0,0,0,0"). Unset = no effect. Measurement only, never in a build.</summary>
+        static readonly System.Collections.Generic.List<(UnityEngine.Object p, System.Reflection.FieldInfo f, float v)> s_DiagPresetRestore =
+            new System.Collections.Generic.List<(UnityEngine.Object, System.Reflection.FieldInfo, float)>();
+
+        static void RestoreDiagPreset()
+        {
+            for (int i = s_DiagPresetRestore.Count - 1; i >= 0; i--) s_DiagPresetRestore[i].f.SetValue(s_DiagPresetRestore[i].p, s_DiagPresetRestore[i].v);
+            s_DiagPresetRestore.Clear();
+            for (int i = s_DiagMatRestore.Count - 1; i >= 0; i--) if (s_DiagMatRestore[i].r != null) s_DiagMatRestore[i].r.sharedMaterials = s_DiagMatRestore[i].m;
+            s_DiagMatRestore.Clear();
+            foreach (var m in s_DiagFlat) UnityEngine.Object.DestroyImmediate(m);
+            s_DiagFlat.Clear();
+            foreach (var a in s_DiagLightRestore) a();
+            s_DiagLightRestore.Clear();
+            if (s_DiagCam != null) { s_DiagCam.renderPostProcessing = s_DiagCamPost; s_DiagCam = null; }
+            if (s_DiagFogSaved) { RenderSettings.fog = s_DiagFog; s_DiagFogSaved = false; }
+        }
+
+        // bank-smear-s24: "colorby:renderer|material|slot" draws every renderer slot unlit in a flat colour keyed by the
+        // renderer name, the material name or both (post-processing and fog off, so the PNG colour is the key colour within
+        // a few LSB); the legend (key -> 8-bit sRGB) goes to <outDir>/<camera>_colorby.txt for a pixel -> mesh lookup.
+        // GPU-instanced props/trees (WorldInstances) keep their own materials. Measurement only, restored after the render.
+        static readonly System.Collections.Generic.List<(Renderer r, Material[] m)> s_DiagMatRestore = new System.Collections.Generic.List<(Renderer, Material[])>();
+        static readonly System.Collections.Generic.List<Material> s_DiagFlat = new System.Collections.Generic.List<Material>();
+        static readonly System.Collections.Generic.List<Action> s_DiagLightRestore = new System.Collections.Generic.List<Action>();
+        static UniversalAdditionalCameraData s_DiagCam;
+        static bool s_DiagCamPost, s_DiagFog, s_DiagFogSaved;
+        internal static string s_DiagLegendPath;
+
+        static Color32 DiagKeyColor(int i)
+        {
+            // Well-separated colours: hue by golden ratio, three value/saturation bands.
+            float h = (i * 0.618034f) % 1f;
+            float s = (i % 3) == 0 ? 0.95f : (i % 3) == 1 ? 0.6f : 0.85f;
+            float v = ((i / 3) % 2) == 0 ? 0.95f : 0.6f;
+            return Color.HSVToRGB(h, s, v);
+        }
+
+        static void ApplyDiagColorBy(Camera cam, string mode)
+        {
+            // prim / vcol / vcolb: per-triangle hash, COLOR_0.rgb, COLOR_0.b (DiagPrimitive.shader), keyed per renderer
+            float diagMode = mode == "prim" ? 0f : mode == "vcol" ? 1f : mode == "vcolb" ? 2f : mode == "nrm" ? 3f : mode == "wpos" ? 4f : -1f;
+            var sh = diagMode >= 0f ? Shader.Find("Hidden/Kamion/DiagPrimitive") : Shader.Find("Universal Render Pipeline/Unlit");
+            if (diagMode >= 0f) mode = "renderer";
+            var keys = new System.Collections.Generic.Dictionary<string, Material>();
+            var legend = new System.Text.StringBuilder();
+            foreach (var r in UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (!r.enabled || !r.gameObject.activeInHierarchy) continue;
+                var mats = r.sharedMaterials;
+                var copy = (Material[])mats.Clone();
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    string mn = mats[i] != null ? mats[i].name : "null";
+                    string key = mode == "material" ? mn : mode == "slot" ? r.name + " | " + mn + " #" + i : r.name;
+                    if (!keys.TryGetValue(key, out var flat))
+                    {
+                        var c = DiagKeyColor(keys.Count);
+                        flat = new Material(sh) { hideFlags = HideFlags.DontSave, name = "diag " + key };
+                        flat.SetColor("_BaseColor", (Color)c);
+                        if (diagMode >= 0f) flat.SetFloat("_Mode", diagMode);
+                        keys[key] = flat;
+                        s_DiagFlat.Add(flat);
+                        legend.AppendLine($"{c.r},{c.g},{c.b}\t{key}");
+                    }
+                    mats[i] = flat;
+                }
+                s_DiagMatRestore.Add((r, copy));
+                r.sharedMaterials = mats;
+            }
+            s_DiagCam = cam.GetUniversalAdditionalCameraData();
+            s_DiagCamPost = s_DiagCam.renderPostProcessing;
+            s_DiagCam.renderPostProcessing = false;
+            s_DiagFog = RenderSettings.fog; s_DiagFogSaved = true; RenderSettings.fog = false;
+            if (!string.IsNullOrEmpty(s_DiagLegendPath)) File.WriteAllText(s_DiagLegendPath, legend.ToString());
+            Debug.Log($"[QA] diag colorby {mode}: {keys.Count} keys on {s_DiagMatRestore.Count} renderers -> {s_DiagLegendPath}");
+        }
+
+        static void ApplyDiagGlobals(Camera cam = null)
+        {
+            string spec = System.Environment.GetEnvironmentVariable("KAMION_QA_DIAG");
+            if (string.IsNullOrEmpty(spec)) return;
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            foreach (var kv in spec.Split(';'))
+            {
+                if (kv.StartsWith("colorby:"))
+                {
+                    if (cam != null) ApplyDiagColorBy(cam, kv.Substring(8).Trim());
+                    continue;
+                }
+                if (kv == "noshadows")
+                {
+                    // directional lights render without shadows (restored after the render)
+                    foreach (var l in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
+                        if (l.type == LightType.Directional && l.shadows != LightShadows.None)
+                        {
+                            var prev = l.shadows; var light = l;
+                            s_DiagLightRestore.Add(() => light.shadows = prev);
+                            l.shadows = LightShadows.None;
+                        }
+                    Debug.Log($"[QA] diag noshadows on {s_DiagLightRestore.Count} lights");
+                    continue;
+                }
+                if (kv.StartsWith("mat:"))
+                {
+                    // "mat:_RegionOriginEN=0,0,0,0" / "mat:_GroundTint=0": a material float / vector on every renderer slot
+                    // that has the property (runtime copies, DontSave, restored after the render like colorby)
+                    int e = kv.IndexOf('=');
+                    string prop = kv.Substring(4, e - 4).Trim();
+                    var vs = kv.Substring(e + 1).Split(',');
+                    int n = 0;
+                    foreach (var r in UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+                    {
+                        var mats = r.sharedMaterials;
+                        bool any = false;
+                        for (int mi = 0; mi < mats.Length; mi++)
+                        {
+                            if (mats[mi] == null || !mats[mi].HasProperty(prop)) continue;
+                            var g = new Material(mats[mi]) { hideFlags = HideFlags.DontSave };
+                            if (vs.Length == 4) g.SetVector(prop, new Vector4(float.Parse(vs[0], inv), float.Parse(vs[1], inv), float.Parse(vs[2], inv), float.Parse(vs[3], inv)));
+                            else g.SetFloat(prop, float.Parse(vs[0], inv));
+                            s_DiagFlat.Add(g);
+                            mats[mi] = g; any = true; n++;
+                        }
+                        if (any) { s_DiagMatRestore.Add((r, r.sharedMaterials)); r.sharedMaterials = mats; }
+                    }
+                    Debug.Log($"[QA] diag material {prop} = {kv.Substring(e + 1)} on {n} slots");
+                    continue;
+                }
+                if (kv.StartsWith("preset."))
+                {
+                    // "preset.clearSkySaturation=1": a float field of the active LightingPreset (EnvironmentLighting pushes
+                    // the sky globals from the preset before every frame, so a shader global alone would be overwritten).
+                    // The previous value is restored by RestoreDiagPreset after the render; the asset is never saved.
+                    int e = kv.IndexOf('=');
+                    var env = Game.Rendering.EnvironmentLighting.Instance;
+                    var p = env != null ? env.Active : null;
+                    var f = p != null ? p.GetType().GetField(kv.Substring(7, e - 7)) : null;
+                    if (f == null || f.FieldType != typeof(float)) { Debug.LogWarning($"[QA] diag {kv}: no such float field"); continue; }
+                    s_DiagPresetRestore.Add((p, f, (float)f.GetValue(p)));
+                    f.SetValue(p, float.Parse(kv.Substring(e + 1), inv));
+                    Debug.Log($"[QA] diag preset {p.name}.{f.Name} = {kv.Substring(e + 1)}");
+                    continue;
+                }
+                if (kv.StartsWith("kwoff:"))
+                {
+                    // "kwoff:_ROADWEAR": that material keyword off on every renderer (runtime copies, DontSave)
+                    string kw = kv.Substring(6).Trim();
+                    int n = 0;
+                    foreach (var r in UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+                    {
+                        var mats = r.sharedMaterials;
+                        bool any = false;
+                        for (int mi = 0; mi < mats.Length; mi++)
+                        {
+                            if (mats[mi] == null || !mats[mi].IsKeywordEnabled(kw)) continue;
+                            var g = new Material(mats[mi]) { hideFlags = HideFlags.DontSave };
+                            g.DisableKeyword(kw);
+                            mats[mi] = g; any = true; n++;
+                        }
+                        if (any) r.sharedMaterials = mats;
+                    }
+                    Debug.Log($"[QA] diag keyword {kw} off on {n} material slots");
+                    continue;
+                }
+                int eq = kv.IndexOf('=');
+                if (eq <= 0 || !kv.StartsWith("_")) continue;
+                string name = kv.Substring(0, eq).Trim();
+                var parts = kv.Substring(eq + 1).Split(',');
+                if (parts.Length == 4)
+                    Shader.SetGlobalVector(name, new Vector4(float.Parse(parts[0], inv), float.Parse(parts[1], inv), float.Parse(parts[2], inv), float.Parse(parts[3], inv)));
+                else
+                    Shader.SetGlobalFloat(name, float.Parse(parts[0], inv));
+                Debug.Log($"[QA] diag global {name} = {kv.Substring(eq + 1)}");
+            }
+        }
+
         static Color32[] RenderToPixels(Camera cam, int width, int height, out int count, Action beforeRender = null, int msaa = 1, float scale = 1f)
         {
             int sw = Mathf.Max(16, Mathf.RoundToInt(width * scale)), sh = Mathf.Max(16, Mathf.RoundToInt(height * scale));

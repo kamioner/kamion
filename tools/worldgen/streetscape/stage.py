@@ -100,6 +100,8 @@ def plan_plots(w, rid, blds=None):
     rp["crossing_drops"] = {}
     rp["drops"] = list(rp["drops"]) + PVM.crossing_drops(w.net, w.ctx["points"], overrides, rp["crossing_drops"])
     rp["driveway_paving_color"] = bool((PVM.rules_of(overrides) or {}).get("driveway_paving_color"))
+    # weathering-s24: block / rendered fence variants (plots.block_variant), opt-in per region
+    rp["fence_variants"] = any(o.get("kind") == "facade_rules" and o.get("block_fence_variants") for o in overrides)
     return rp
 
 
@@ -303,7 +305,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     SR.roundabout_signs(pl, w.net, w.junctions, attrs, frep, codes, boards, src=src, origin=origin)
     LM.build(pl, w.net, graph, overrides, origin, boards, frep)
     SR.drop_rule_diagrams_near_gantries(pl, boards, frep)       # ADR 0236: the authored portal replaces the rule E-1
-    FU.misc_points(pl, w.net, src, origin, frep, codes)
+    FU.misc_points(pl, w.net, src, origin, frep, codes, overrides)
     if getattr(w, "rail", None) is not None:       # ADR 0217: G-3 / G-4 crosses, barriers, signals of level crossings
         RP.place(pl, w.rail, rail_road_z, frep, net=w.net, codes=codes)     # + ADR 0268 approach signs / posts
     FU.lamps(pl, w.net, src["osm"]["nodes"], origin, frep, overrides)

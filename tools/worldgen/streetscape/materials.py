@@ -755,6 +755,42 @@ M["balcony_slab"]["sky_occ"] = [0.0, 0.0]
 for _k in ("roof_tiles_red", "roof_tiles_brown", "roof_karp_red", "roof_cement_grey"):
     M[_k]["macro"] = [7.0, 0.16]
 
+# weathering-s24 (ADR 0238 / 0348 addendum; critic s24 wave 11 "dachy zbyt czyste"): `roof_weather` = Kamion/World PBR
+# _ROOF_WEATHER on the pitched coverings: [tile width m, course m, half-offset courses 0/1, odd-tile strength, moss,
+# dirt runs, lichen]. The tile grid is the grid of the set (art-source/world/materials/_src/sets_roof.py: S-tile 21 rolls
+# x 12 courses, karpiowka 23 x 28 half-offset, zakladkowa 18 x 12 half-offset, all on 4.2 m), so an odd tile is a whole
+# tile. Metal / sheet: no tile grid, little moss (a film of dust and runs). The weathering itself is driven by COLOR_0
+# of the covering, written only in regions that opt in (`facade_rules: roof_weathering: true`); everywhere else the
+# keyword runs on a = 0 and changes nothing. Strengths WORKING_VALUE (refs Data/raw/refs/posesje, tykocin-rynek-commons).
+ROOF_WEATHER = {
+    "roof_tiles_red": [0.2, 0.35, 0, 1.0, 1.0, 1.0, 1.0],
+    "roof_tiles_old": [0.2, 0.35, 0, 0.7, 0.8, 0.9, 0.8],       # the set already carries per-tile tone and moss
+    "roof_karp_red": [4.2 / 23, 4.2 / 28, 1, 1.0, 1.0, 1.0, 1.0],
+    "roof_tiles_brown": [4.2 / 18, 0.35, 1, 0.6, 1.0, 1.0, 1.0],   # factory tone: fewer odd tiles
+    "roof_cement_grey": [4.2 / 18, 0.35, 1, 0.8, 1.2, 1.0, 1.2],
+    "roof_metal_graphite": [0.0, 0.0, 0, 0.0, 0.15, 0.8, 0.0],
+    "roof_sheet_grey": [0.0, 0.0, 0, 0.0, 0.25, 1.0, 0.3],
+    "roof_shingles_grey": [0.0, 0.0, 0, 0.0, 1.2, 0.8, 1.0],
+}
+for _k, _v in ROOF_WEATHER.items():
+    M[_k]["roof_weather"] = [round(float(x), 5) for x in _v]
+
+# weathering-s24 (critic s24 wave 11 "zużycie i osadzenie 5/10: cokoły bez rozprysków, brak ciemniejszego pasa na styku
+# ściana-grunt"): `splash_band` = [height m, strength, spatter] of the ground-contact band of Kamion/World PBR _SPLASH -
+# a darker, browner band with a ragged top over the last 0.2-0.4 m above the terrain (UV0.v of plinths = metres above
+# the terrain at the wall), soil specks thrown up by the rain (Medium+) and a damp line in the last 7 cm. Material only
+# (no mesh change, +0 draws). WORKING_VALUE.
+SPLASH_BAND = {"plinth_dark": [0.32, 0.85, 1.0], "plinth_grey": [0.32, 0.85, 1.0], "fieldstone_plinth": [0.28, 0.7, 0.8],
+               "hall_plinth": [0.25, 0.7, 0.8], "brick_red": [0.3, 0.6, 0.8], "panel_concrete": [0.3, 0.6, 0.8]}
+for _k, _v in SPLASH_BAND.items():
+    M[_k]["splash_band"] = _v
+M["fieldstone_plinth"].setdefault("splash_h", 0.5)      # _SPLASH on (the band lives in it)
+for _k, _v in M.items():
+    if (_k.startswith(("plaster_", "log_wall_", "wood_planks")) and "__" not in _k and "texture_set" in _v
+            and "splash_band" not in _v):
+        _v["splash_band"] = [0.3, 0.75, 1.0]
+        _v.setdefault("splash_h", 1.2 if _k.startswith("plaster_") else 0.5)
+
 
 # ADR 0114 (zabudowa r7, house plots; additive block):
 # - `plot_kit`: ONE alpha-clip atlas (streetscape.plot_kit, colours in the texture, sRGB) for every fence / gate /
@@ -795,7 +831,9 @@ M["road_asphalt"] = {"color": [0.081, 0.08, 0.079], "rough": 0.9, "surface": "as
 # repair clearly darker than the road (0.60), an old one near it (0.82). WORKING_VALUE.
 # r3: aged 0.82 x the importer's age tint 1.29 put an old repair exactly on the road tone (render r2: 273 patches in
 # the tile, none readable); 0.55 / 0.68 -> old repair ~0.75 x the road, fresh ~0.47 x.
-M["decal_patch"]["asphalt_patch_seam"] = {"width_m": 0.06, "darkening": 0.75,
+# road-patches-s24 (critic wave 11 pkt 2): the overband is 2-4 cm (width 0.032 x 0.70-1.00 in the shader), straddles
+# the cut and is composited with its own opacity (it used to fade on the alpha ramp of the patch edge); a little darker.
+M["decal_patch"]["asphalt_patch_seam"] = {"width_m": 0.032, "darkening": 0.80,
                                          "fresh_tone": 0.55, "aged_tone": 0.68}
 M["decal_patch"]["asphalt_wear"] = {"low_photo_detail": 0.75}
 # Restore authored wheel wear (0099 halved it in C#). Keep all coefficients visible here.
@@ -962,8 +1000,11 @@ M["vehicle_lod_details"] = {"color": [1.0, 1.0, 1.0], "rough": 0.6, "vehicle_lod
 # - paint_ral1012 / paint_ral3020: U-12a / U-12 / U-5a (ZDM standard 2018, G5-010); linear values of the public sRGB
 #   conversions in furniture_textures (RAL1012_SRGB, RAL3020_SRGB), slightly weathered. WORKING_VALUE.
 M["shelter_paint"] = {"color": [1.0, 1.0, 1.0], "rough": 0.55, "texture": "bus_shelter_atlas"}
-M["shelter_glass_clear"] = {"color": [0.030, 0.040, 0.040], "rough": 0.04, "alpha": 0.10, "blend": True,
-                            "shader": "car_glass", "dust": 0.5, "screen": {"horizon_sky": 0.85, "haze": 0.03}}
+# ADR 0162 d. props-fix-s24: alpha 0.10 -> 0.22 and a lighter blue-grey base: seen from 60-300 m (LOD1 of the BKM shelter) the 10 % sheet
+# vanished and only the red frame stayed (review s24 wave 11, P1 7 "wiata jako czerwony kontur"); a clear pane reads as
+# a faint sky-tinted surface with the bench and the timetable behind it. WORKING_VALUE.
+M["shelter_glass_clear"] = {"color": [0.060, 0.080, 0.085], "rough": 0.04, "alpha": 0.22, "blend": True,
+                            "shader": "car_glass", "dust": 0.5, "screen": {"horizon_sky": 0.85, "haze": 0.06}}
 M["paint_ral1012"] = {"color": [0.52, 0.42, 0.06], "rough": 0.5}
 M["paint_ral3020"] = {"color": [0.55, 0.012, 0.009], "rough": 0.5}
 # ADR 0268 (REVIEW s22 0217 visual P2-11): drive cabinet of a level-crossing barrier - sun-faded orange instead of the

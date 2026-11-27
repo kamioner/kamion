@@ -492,10 +492,10 @@
     "e_min": -1024.0,
     "n_max": -512.0,
     "n_min": -768.0,
-    "z_max_evrf2007": 141.23,
+    "z_max_evrf2007": 142.8,
     "z_min_evrf2007": 129.21
    },
-   "bytes": 4955840,
+   "bytes": 4965168,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_0_6.glb",
    "forest_cells": [],
    "id": "0_6",
@@ -505,32 +505,32 @@
     "sha256": "614c91b955a8a8f281737b79b4971780b45e3e6370bcdf1359398b02325cb380"
    },
    "low": {
-    "bytes": 876712,
+    "bytes": 877788,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_0_6.low.glb",
-    "sha256": "998b15b42cd4ddf5e73bb39f9771a203904611260641de7d1ce8964f1e57113c"
+    "sha256": "b979b4f530a0ea3956f44e71e6bc2d3f460c9d81964333a5e630a5f67ba322b4"
    },
    "materials": [
-    "brick_red",
     "collision_asphalt",
     "collision_building",
     "collision_curb",
     "curb_concrete",
     "fab_drainage",
     "facade_atlas",
-    "hall_flashing",
+    "plaster_cream",
     "plinth_dark",
     "reveal_plaster",
     "road_gravel",
-    "roof_membrane",
+    "roof_tiles_brown",
+    "soffit_boards",
     "terrain_grass"
    ],
-   "sha256": "7338ed39aa712073b6f14c9ffa4e26896e7f61d4897d9e7f6a02a5cc706de825",
+   "sha256": "866072eb7968a34d8dcb67e16cf4720ead794641bc05c065b60e9d23f36c5d76",
    "triangles": {
-    "buildings": 62,
-    "buildings_lod1": 10,
+    "buildings": 152,
+    "buildings_lod1": 18,
     "markings": 36,
     "road": 3255,
-    "road_collision": 1219,
+    "road_collision": 1221,
     "terrain_lod0": 135591,
     "terrain_lod1": 34215,
     "terrain_lod2": 8704,
@@ -1124,10 +1124,10 @@
     "e_min": -512.0,
     "n_max": 0.0,
     "n_min": -256.0,
-    "z_max_evrf2007": 129.69,
+    "z_max_evrf2007": 131.41,
     "z_min_evrf2007": 118.58
    },
-   "bytes": 4903248,
+   "bytes": 4908900,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_2_4.glb",
    "forest_cells": [],
    "id": "2_4",
@@ -1137,12 +1137,11 @@
     "sha256": "39528b3479e2c57d8b42f27bea58ec80186879bce081b08d4601088ccffcf23e"
    },
    "low": {
-    "bytes": 844772,
+    "bytes": 845832,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_2_4.low.glb",
-    "sha256": "511265aa3a7e2b018de739473c153cae49528314579aa8e72cf4de77304bc429"
+    "sha256": "546aaa54c944e81ab458fa8e13ded964779c7f92121ae4600fc94e622abc02e2"
    },
    "materials": [
-    "brick_red",
     "collision_asphalt",
     "collision_building",
     "collision_curb",
@@ -1150,19 +1149,21 @@
     "fab_drainage",
     "facade_atlas",
     "hall_flashing",
+    "plaster_grey",
     "plinth_dark",
     "reveal_plaster",
     "road_gravel",
-    "roof_membrane",
+    "roof_metal_graphite",
+    "soffit_boards",
     "terrain_grass"
    ],
-   "sha256": "82911e480ebb6193f431e1578571a9ab10134a01ad53cb6cde3e1545a9b289e8",
+   "sha256": "63937245976f1bc4fbba97a5390c304f45bd54111c015851477f851ddc343b88",
    "triangles": {
-    "buildings": 146,
-    "buildings_lod1": 10,
+    "buildings": 168,
+    "buildings_lod1": 18,
     "markings": 38,
     "road": 2645,
-    "road_collision": 1001,
+    "road_collision": 1003,
     "terrain_lod0": 135256,
     "terrain_lod1": 33880,
     "terrain_lod2": 8704,
@@ -1292,7 +1293,7 @@
     "z_max_evrf2007": 134.53,
     "z_min_evrf2007": 119.93
    },
-   "bytes": 5338984,
+   "bytes": 5334340,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_3_0.glb",
    "forest_cells": [],
    "id": "3_0",
@@ -1302,9 +1303,9 @@
     "sha256": "786ae0a2bb781bd95f6ec3974c10021b8046cd7b168bd95028e3bdbe53cd3f56"
    },
    "low": {
-    "bytes": 902164,
+    "bytes": 898328,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_3_0.low.glb",
-    "sha256": "7d116633e5de9b7b0d544cb485f63e40703d6749971612dfc9053030e7aee606"
+    "sha256": "c67b5779d015d488a7d54fb8b568d2284106ab452760513ebc5b54aae74f8361"
    },
    "materials": [
     "collision_asphalt",
@@ -1318,11 +1319,11 @@
     "verge_tufts",
     "wire"
    ],
-   "sha256": "79fbf105b3e92adaea00018501c5fd9e1edef4b92d5565b0d41ace8101d8f0e7",
+   "sha256": "b6c88cd8147daa3121d5ac023f7a7a60461a2c88ee084ca42b75eadb795d47fa",
    "triangles": {
     "banks": 3450,
     "banks_low": 0,
-    "markings": 1103,
+    "markings": 1000,
     "road": 1834,
     "road_collision": 1099,
     "terrain_lod0": 136634,
@@ -1436,10 +1437,10 @@
     "e_min": -256.0,
     "n_max": 512.0,
     "n_min": 256.0,
-    "z_max_evrf2007": 126.34,
+    "z_max_evrf2007": 127.38,
     "z_min_evrf2007": 118.79
    },
-   "bytes": 4768836,
+   "bytes": 4774500,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_3_2.glb",
    "forest_cells": [
     {
@@ -1462,26 +1463,26 @@
     "sha256": "235a4955b49ec79e32be250df617d0289dac12e617a7d3ce39242507d92470e3"
    },
    "low": {
-    "bytes": 736828,
+    "bytes": 737732,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_3_2.low.glb",
-    "sha256": "f64a94126f5363276db2fe8124cd8417ef78604f4af2b8f7b7e8dc794b7f6bd1"
+    "sha256": "83a3000ac9f2e9b6ef076ca6e8c86bf386aa72304ceec85f1dc2ead1f859bfe7"
    },
    "materials": [
     "collision_building",
     "facade_atlas",
-    "hall_flashing",
     "plaster_light",
     "plinth_dark",
     "reveal_plaster",
-    "roof_membrane",
+    "roof_tiles_red",
+    "soffit_boards",
     "terrain_grass"
    ],
-   "sha256": "10fbc617a79d924d24c26d82a9537d3520480d01f5dafd5849677cb1f3a215a1",
+   "sha256": "aaf2d40ae7293afb09aa015ce8356240c436ce0d781729b130f65040d0c8504d",
    "triangles": {
-    "buildings": 118,
-    "buildings_lod1": 10,
+    "buildings": 158,
+    "buildings_lod1": 16,
     "forest_hlod": 58,
-    "road_collision": 10,
+    "road_collision": 12,
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
     "terrain_lod2": 8704,
@@ -1689,7 +1690,7 @@
     "z_max_evrf2007": 127.17,
     "z_min_evrf2007": 119.29
    },
-   "bytes": 5300408,
+   "bytes": 5298140,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_4_0.glb",
    "forest_cells": [],
    "id": "4_0",
@@ -1699,9 +1700,9 @@
     "sha256": "a14fcaa4133dbb2facf2ecc6f1677200581c3c8fb583042e19e2bcdc7075d2e5"
    },
    "low": {
-    "bytes": 888440,
+    "bytes": 886556,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_4_0.low.glb",
-    "sha256": "c88decf9261de5c60cd86b9b83b37baf8b78d00f8c2610a0106f0f65a07815d1"
+    "sha256": "a7182d26c68f9de93f9e3a86e9416dba37c9a15c50668886bfc3042b0319ee2e"
    },
    "materials": [
     "collision_asphalt",
@@ -1714,11 +1715,11 @@
     "terrain_grass",
     "verge_tufts"
    ],
-   "sha256": "fa1958f180b8b2e4840677322c1a68b5b90124eef75aa7feaa4d841b62152167",
+   "sha256": "a81122089e9fcbe08b745dbefce0ac7a9872091fa7bf299b683c26a7e76bf4cd",
    "triangles": {
     "banks": 3136,
     "banks_low": 0,
-    "markings": 770,
+    "markings": 712,
     "road": 1940,
     "road_collision": 1166,
     "terrain_lod0": 136723,
@@ -1736,19 +1737,19 @@
     "z_max_evrf2007": 138.36,
     "z_min_evrf2007": 120.82
    },
-   "bytes": 5493444,
+   "bytes": 5483832,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_4_1.glb",
    "forest_cells": [],
    "id": "4_1",
    "instances": {
     "count": 67,
     "file": "Data/raw/derived/knyszyn-w/world/instances_4_1.json",
-    "sha256": "da9f1948af92588bb7ee9c7ed5fb730be2310e2ef8fea7a89513fdac7a29dc52"
+    "sha256": "f10fa28b73eff103ac01102a29d55036f7b8d41623e02f2cfd352715302dacf6"
    },
    "low": {
-    "bytes": 924632,
+    "bytes": 917612,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_4_1.low.glb",
-    "sha256": "b3cc912fe8e4e123e452645c48dc188604f70b87efd19fa85a027b0662e114f3"
+    "sha256": "4f482069fb7a20c065bcf16759e9727b60fba91d2d5f44def505714a1c2cc298"
    },
    "materials": [
     "collision_asphalt",
@@ -1769,13 +1770,13 @@
     "verge_tufts",
     "wire"
    ],
-   "sha256": "ca4f0c6cf8b042748b1c3216cda484b5d603dc260223931077b43c253c5ca56d",
+   "sha256": "ccb9fe308d978300690f04c1c5082309e959f87d6e4e8ebb57fe7d1a1210f8a3",
    "triangles": {
     "banks": 4981,
     "banks_low": 0,
     "buildings": 4,
     "buildings_lod1": 1,
-    "furniture": 660,
+    "furniture": 498,
     "markings": 432,
     "road": 1554,
     "road_collision": 1056,
@@ -1795,7 +1796,7 @@
     "z_max_evrf2007": 136.65,
     "z_min_evrf2007": 119.45
    },
-   "bytes": 5431292,
+   "bytes": 5418912,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_4_2.glb",
    "forest_cells": [
     {
@@ -1851,12 +1852,12 @@
    "instances": {
     "count": 606,
     "file": "Data/raw/derived/knyszyn-w/world/instances_4_2.json",
-    "sha256": "69580cb19460884a90bb9e5d638864188afc57ce5c315933c9462e76b3f320a6"
+    "sha256": "2ac341b4fdbd4ba6b1ffe6026b212f8f788db88945d2d8fa189bdc75fa448aa4"
    },
    "low": {
-    "bytes": 935252,
+    "bytes": 926208,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_4_2.low.glb",
-    "sha256": "bf7b78af8c62669e07b499cdb73a5f3ce01fd077292c88966f160f9c5a561984"
+    "sha256": "da0c57eb93ce472db4d34fd62f54c2d1f481de6e911f45eca0cac81a0588fc7e"
    },
    "materials": [
     "collision_asphalt",
@@ -1880,14 +1881,14 @@
     "verge_tufts",
     "wire"
    ],
-   "sha256": "071bc27d92d8dfaa54254cd7604d1e548e2211e6751bf417e6cda5ecca623175",
+   "sha256": "036ae191880c7f3869a43c8ed459e5b4e8cd66f8cd501f5ed16331e9ad581da3",
    "triangles": {
     "banks": 4829,
     "banks_low": 0,
     "buildings": 43,
     "buildings_lod1": 5,
     "forest_hlod": 923,
-    "furniture": 843,
+    "furniture": 639,
     "markings": 34,
     "road": 2297,
     "road_collision": 1032,
@@ -1895,7 +1896,7 @@
     "terrain_lod1": 33896,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
-    "wires": 335
+    "wires": 329
    }
   },
   {
@@ -2196,19 +2197,19 @@
     "z_max_evrf2007": 160.19,
     "z_min_evrf2007": 123.84
    },
-   "bytes": 6259044,
+   "bytes": 6230320,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_5_1.glb",
    "forest_cells": [],
    "id": "5_1",
    "instances": {
     "count": 97,
     "file": "Data/raw/derived/knyszyn-w/world/instances_5_1.json",
-    "sha256": "c4e05d2b805f5cd80876a60f628e1f01deb6f7b04a4b89308b57a774530a1617"
+    "sha256": "bbf3aa8b0d71f7ee05af87863cc5ab16cd91794f4dffc33b3500137e6b05b04e"
    },
    "low": {
-    "bytes": 1333484,
+    "bytes": 1312412,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_5_1.low.glb",
-    "sha256": "9be6c12f3dbb5c0adc0e9f653806f578745561eebf875c36c008169cbf9f9505"
+    "sha256": "3d7f0d63954dbef27373adb307fb85329ad99464dbc45d5b09185c425962d68f"
    },
    "materials": [
     "collision_asphalt",
@@ -2237,14 +2238,14 @@
     "verge_tufts",
     "wire"
    ],
-   "sha256": "40285ba07506ffdb08ccdf06aaa56d1dd295a56bfd32becda1061c1cdcdfa58b",
+   "sha256": "7472043b17dc65fe54194b7e82aeb22c5677bbd897fc4935cf9ffe9519e712a6",
    "triangles": {
     "banks": 7255,
     "banks_low": 0,
     "buildings": 11,
     "buildings_lod1": 3,
-    "furniture": 1948,
-    "markings": 1355,
+    "furniture": 1478,
+    "markings": 1333,
     "road": 7527,
     "road_collision": 3431,
     "terrain_lod0": 137441,
@@ -2263,19 +2264,19 @@
     "z_max_evrf2007": 137.92,
     "z_min_evrf2007": 121.68
    },
-   "bytes": 5846916,
+   "bytes": 5837604,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_5_2.glb",
    "forest_cells": [],
    "id": "5_2",
    "instances": {
     "count": 57,
     "file": "Data/raw/derived/knyszyn-w/world/instances_5_2.json",
-    "sha256": "c8ba97b9fc3d41765acf2aa7ef7437d95bc4dda4bc117f268ea815f4cbe85c6f"
+    "sha256": "b970816cfcb705ea7ab7534465200119d64cbb4bc79249b8e4b3355e288fd50d"
    },
    "low": {
-    "bytes": 960772,
+    "bytes": 953968,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_5_2.low.glb",
-    "sha256": "ac057838d0c6f7613dcfa9308311fee6d18592f46188302df71061316adfbb75"
+    "sha256": "479851694bbe34f587f073e0a1de78b6c909a3016f038ba00c6b355c4714603f"
    },
    "materials": [
     "canopy_steel",
@@ -2309,13 +2310,13 @@
     "window_sill",
     "wire"
    ],
-   "sha256": "8643e46f6af41c800a7b9ca170fc6ed2ce11c29f6c0a3ad1adead8e1d102d06d",
+   "sha256": "0ed48084b81658d28ce27a04236d3c534672dd080ccedb87d9fcd0adba0180a7",
    "triangles": {
     "banks": 8927,
     "banks_low": 0,
     "buildings": 216,
     "buildings_lod1": 61,
-    "furniture": 695,
+    "furniture": 527,
     "markings": 188,
     "road": 2139,
     "road_collision": 779,
@@ -2323,7 +2324,7 @@
     "terrain_lod1": 34085,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
-    "wires": 2184
+    "wires": 2193
    }
   },
   {
@@ -2335,31 +2336,31 @@
     "z_max_evrf2007": 135.83,
     "z_min_evrf2007": 120.24
    },
-   "bytes": 4827304,
+   "bytes": 4827444,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_5_3.glb",
    "forest_cells": [],
    "id": "5_3",
    "instances": {
     "count": 29,
     "file": "Data/raw/derived/knyszyn-w/world/instances_5_3.json",
-    "sha256": "469e80f4a961066ecf546b54ab122154ee35141bdde900a341db14e81e2070d0"
+    "sha256": "8d506322fc15d87c28206a63f6e6d75c2cc7b6c4f7867051492f5b4bc19d0368"
    },
    "low": {
-    "bytes": 789060,
+    "bytes": 789160,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_5_3.low.glb",
-    "sha256": "b41bc12963dc037078a971072e2d5e4fc537acb39d4789cc29b26de88d673083"
+    "sha256": "9c0cfc9dd57c5624b24ab0a4b25f3096fbede82b28dfc912f69d1ac71348674c"
    },
    "materials": [
     "terrain_grass",
     "wire"
    ],
-   "sha256": "708d93d5776e67008c7adba4ef8bda637272a0b8f38c70494323ec39052b6a8a",
+   "sha256": "3044307c962d74a98f498d47d1beba87f15c943458ae61420bd02a306d46b54e",
    "triangles": {
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
-    "wires": 1599
+    "wires": 1602
    }
   },
   {
@@ -2477,7 +2478,7 @@
     "z_max_evrf2007": 131.9,
     "z_min_evrf2007": 113.91
    },
-   "bytes": 9703060,
+   "bytes": 9702704,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_5_7.glb",
    "forest_cells": [],
    "id": "5_7",
@@ -2509,12 +2510,12 @@
     "terrain_grass",
     "window_sill"
    ],
-   "sha256": "3ca3ed6ff9dd9dc1554ea381d3f5ef1a69666f76c45ca298dc25f15a863bcb6b",
+   "sha256": "fdb4c62acb8c8b01780d3fc2e9cae67594c655948913311e85772137a0a4900e",
    "triangles": {
     "buildings": 1090,
     "buildings_lod1": 180,
     "plot_ground": 273,
-    "plots": 902,
+    "plots": 896,
     "plots_low": 832,
     "road_collision": 245,
     "terrain_lod0": 135168,
@@ -2539,7 +2540,7 @@
    "instances": {
     "count": 29,
     "file": "Data/raw/derived/knyszyn-w/world/instances_6_0.json",
-    "sha256": "f9e08124250b80462fed1f98651dac5255c056d1e190e7b249d209f82df2b5fa"
+    "sha256": "01b07d89a9c62ab77c5f5684dffd6103ba16939e5f939630618aa5597a208ff6"
    },
    "low": {
     "bytes": 811072,
@@ -2568,19 +2569,19 @@
     "z_max_evrf2007": 158.85,
     "z_min_evrf2007": 120.85
    },
-   "bytes": 10690360,
+   "bytes": 10689292,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_6_1.glb",
    "forest_cells": [],
    "id": "6_1",
    "instances": {
     "count": 76,
     "file": "Data/raw/derived/knyszyn-w/world/instances_6_1.json",
-    "sha256": "4f4e748cf77a6241f831dbfdf23f1bbc03b0dbb895b513bd9b3e7bd1f4d83836"
+    "sha256": "62381cf7e7e40d4a1ecc99f58f1d432887425e57fa09e6e2280c1190240436cd"
    },
    "low": {
     "bytes": 5876212,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_6_1.low.glb",
-    "sha256": "2fec67b8192a55ae5a4ebef0aff67df26255e7bcd917ed53392051689e138344"
+    "sha256": "637159ed9eb5c7d0e5c784d9e21416e4141b8e54af2fff6ad0a9508c1066b44a"
    },
    "materials": [
     "canopy_steel",
@@ -2621,7 +2622,7 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "cdce415083163204c0c40677141efff452acef1b84bb0996297c30a8d3bf402f",
+   "sha256": "7064ada15f0f657384cb84d2147044fa0417f11f2c20a6f31f17447368f99e62",
    "triangles": {
     "banks": 6475,
     "banks_low": 0,
@@ -2629,7 +2630,7 @@
     "buildings_lod1": 223,
     "markings": 265,
     "plot_ground": 595,
-    "plots": 918,
+    "plots": 900,
     "plots_low": 754,
     "road": 5822,
     "road_collision": 2141,
@@ -2649,7 +2650,7 @@
     "z_max_evrf2007": 143.52,
     "z_min_evrf2007": 122.33
    },
-   "bytes": 12727352,
+   "bytes": 12947352,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_6_2.glb",
    "forest_cells": [],
    "id": "6_2",
@@ -2659,9 +2660,9 @@
     "sha256": "acd8debc8ab6d8fb2dc345194d01352a513df6d8df6b2529d329bb5668de1ee4"
    },
    "low": {
-    "bytes": 6601016,
+    "bytes": 6615408,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_6_2.low.glb",
-    "sha256": "870ec9a5d4aec289821ada54cf7b042fd39162a06e890abb6b3190ae891b4fe5"
+    "sha256": "b3fc182bcf8146f8c01dee193a73382c6b46adf12cac69e759b9c88c41570fd2"
    },
    "materials": [
     "balcony_slab",
@@ -2683,7 +2684,6 @@
     "fab_drainage",
     "facade_atlas",
     "hall_flashing",
-    "hall_wall_silver",
     "marking_white",
     "panel_concrete",
     "panel_concrete__far_block",
@@ -2695,7 +2695,6 @@
     "plinth_dark",
     "plot_kit",
     "plot_lawn",
-    "reveal_hall",
     "reveal_plaster",
     "road_asphalt",
     "road_gravel",
@@ -2717,18 +2716,18 @@
     "wood_trim_white",
     "yard_paving"
    ],
-   "sha256": "11c4bea00896512b74a7764f8228528b7b4bab8df49131641c8f3e1a8893fbd0",
+   "sha256": "3b87ce6d0e89e26be387ed24cb3ea8b6d8bfbcb7b52b0205ad1b7d8967f68e21",
    "triangles": {
     "banks": 6757,
     "banks_low": 0,
-    "buildings": 12408,
-    "buildings_lod1": 1867,
-    "markings": 1870,
+    "buildings": 13882,
+    "buildings_lod1": 2031,
+    "markings": 1766,
     "plot_ground": 4140,
-    "plots": 7197,
+    "plots": 7161,
     "plots_low": 5194,
     "road": 7384,
-    "road_collision": 6138,
+    "road_collision": 6167,
     "terrain_lod0": 137875,
     "terrain_lod1": 36499,
     "terrain_lod2": 8704,
@@ -2745,7 +2744,7 @@
     "z_max_evrf2007": 142.52,
     "z_min_evrf2007": 121.02
    },
-   "bytes": 10797932,
+   "bytes": 10808648,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_6_3.glb",
    "forest_cells": [],
    "id": "6_3",
@@ -2755,12 +2754,11 @@
     "sha256": "f76f008a8ec8ff5d9e69c4e3dd02a34406db3b891051d3b96407313594d98253"
    },
    "low": {
-    "bytes": 5882176,
+    "bytes": 5881976,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_6_3.low.glb",
-    "sha256": "55e4f8110d65d033a80b5104d14f52b762400d1d4e9fcc1088e3146707c47d41"
+    "sha256": "9f84b434df3a993859b9028f9bafcb1fb1a6b5dfc0cc80b7f6c3e849b0bf3a7b"
    },
    "materials": [
-    "brick_red",
     "chimney_brick",
     "collision_asphalt",
     "collision_building",
@@ -2777,6 +2775,7 @@
     "hall_flashing",
     "marking_white",
     "plaster_beige",
+    "plaster_cream",
     "plaster_grey",
     "plaster_light",
     "plinth_dark",
@@ -2797,15 +2796,15 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "689118587169484967edd4d464fe1e61457faa7d93d8c9e92e37a4cc4eb46f82",
+   "sha256": "7aacbd0a1d66743151330924b53831a32008fc5f5cb9ac99303ac8de72e48952",
    "triangles": {
     "banks": 6085,
     "banks_low": 0,
-    "buildings": 1605,
-    "buildings_lod1": 265,
-    "markings": 1153,
+    "buildings": 1648,
+    "buildings_lod1": 267,
+    "markings": 1123,
     "plot_ground": 712,
-    "plots": 1632,
+    "plots": 1620,
     "plots_low": 1250,
     "road": 3145,
     "road_collision": 2186,
@@ -2825,7 +2824,7 @@
     "z_max_evrf2007": 145.5,
     "z_min_evrf2007": 117.06
    },
-   "bytes": 10452992,
+   "bytes": 10482808,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_6_4.glb",
    "forest_cells": [],
    "id": "6_4",
@@ -2835,9 +2834,9 @@
     "sha256": "dcb26ee8d075b1f53176fcf913b927a6241104b70f6c9e5a00077c6625db521b"
    },
    "low": {
-    "bytes": 5831200,
+    "bytes": 5832960,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_6_4.low.glb",
-    "sha256": "237616546762d7d2cc9b8d984c2b6a7ddbdef605709320b1aa365b38b2596965"
+    "sha256": "dfda8710b33af53aa432bbaaa6621db3d5c8cf42e57041dee28bc0be9733209b"
    },
    "materials": [
     "chimney_brick",
@@ -2853,7 +2852,6 @@
     "hall_plinth",
     "hall_wall_graphite",
     "hall_wall_ivory",
-    "hall_wall_silver",
     "marking_white",
     "plaster_cream",
     "plaster_grey",
@@ -2861,10 +2859,8 @@
     "plinth_dark",
     "plot_kit",
     "plot_lawn",
-    "reveal_hall",
     "reveal_plaster",
     "road_asphalt",
-    "roof_membrane",
     "roof_metal_graphite",
     "roof_tiles_brown",
     "roof_tiles_red",
@@ -2876,18 +2872,18 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "3abc8b86210afc235279278adcb500e4d33368987ee7a37a39502ea126af1431",
+   "sha256": "b9def2a9d9683b8ec294ccd5c8f07935926c4b1f4b12493de96f752f1f9f8272",
    "triangles": {
     "banks": 2674,
     "banks_low": 0,
-    "buildings": 2753,
-    "buildings_lod1": 512,
+    "buildings": 2940,
+    "buildings_lod1": 537,
     "markings": 30,
     "plot_ground": 1383,
-    "plots": 3733,
+    "plots": 3703,
     "plots_low": 3121,
     "road": 37,
-    "road_collision": 921,
+    "road_collision": 927,
     "terrain_lod0": 135233,
     "terrain_lod1": 33857,
     "terrain_lod2": 8704,
@@ -2901,22 +2897,22 @@
     "e_min": 512.0,
     "n_max": -256.0,
     "n_min": -512.0,
-    "z_max_evrf2007": 133.31,
+    "z_max_evrf2007": 133.22,
     "z_min_evrf2007": 115.89
    },
-   "bytes": 4891808,
+   "bytes": 4873184,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_6_5.glb",
    "forest_cells": [],
    "id": "6_5",
    "instances": {
     "count": 157,
     "file": "Data/raw/derived/knyszyn-w/world/instances_6_5.json",
-    "sha256": "ced01456b252470f4aae0b9a3f0280180a7f19871dfa8ff29e31ef60b1c1fda0"
+    "sha256": "5326e3b3e41b9cef69166fc817e29ae252813f553db7351829f8d56461f1ee90"
    },
    "low": {
-    "bytes": 840428,
+    "bytes": 826820,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_6_5.low.glb",
-    "sha256": "8f68a2f8104f6e05ce505801eb9e676e8e55718ac2c83604c4759a1f52d027ce"
+    "sha256": "2f16d5638161d057dd924d369fb02084c4cd4df4e3c7a1c4fe391a9ae23503e0"
    },
    "materials": [
     "collision_fence",
@@ -2926,15 +2922,15 @@
     "terrain_grass",
     "wire"
    ],
-   "sha256": "23063e4c514a4b5b6f052d43814751809d37011e28983636fd6ed0ebcd8ba400",
+   "sha256": "7ab37ccdbc8c95f911614b7f33563c722de895a5365d1cd6d9c670987666eb9a",
    "triangles": {
-    "furniture": 1351,
+    "furniture": 1027,
     "road_collision": 268,
     "terrain_lod0": 135168,
     "terrain_lod1": 33792,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
-    "wires": 1056
+    "wires": 1064
    }
   },
   {
@@ -2943,22 +2939,22 @@
     "e_min": 512.0,
     "n_max": -512.0,
     "n_min": -768.0,
-    "z_max_evrf2007": 135.08,
+    "z_max_evrf2007": 135.42,
     "z_min_evrf2007": 114.79
    },
-   "bytes": 4991536,
+   "bytes": 4967160,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_6_6.glb",
    "forest_cells": [],
    "id": "6_6",
    "instances": {
     "count": 69,
     "file": "Data/raw/derived/knyszyn-w/world/instances_6_6.json",
-    "sha256": "48bb061842ec2764a7b7782911db9e9d7b083c4a1821f8de3adc63ac4cd45c23"
+    "sha256": "df393afbf21a31e0a769080fb5acbc4c75f18eb4baaa445a839b1017fe970f3e"
    },
    "low": {
-    "bytes": 854820,
+    "bytes": 837008,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_6_6.low.glb",
-    "sha256": "43a485e27cc540a9631edd02756610f189f75d5d74b89b64abf22e7d1235ee2f"
+    "sha256": "ea56ca4faecd16c030e392c69e9b3cd1b5f416597f3dfb2104f434114a051d10"
    },
    "materials": [
     "brick_red",
@@ -2985,19 +2981,19 @@
     "window_sill",
     "wire"
    ],
-   "sha256": "391bd40d338cb32efb33ea66e85cb176306960fc50fe9168c4f23e2145fd2025",
+   "sha256": "2f85effebfe02ef4faf84d6ab77bc99301f16f51c8520f51cb9aecca3d1f25de",
    "triangles": {
     "buildings": 1042,
     "buildings_lod1": 45,
-    "furniture": 1696,
-    "markings": 64,
+    "furniture": 1286,
+    "markings": 62,
     "road": 334,
     "road_collision": 459,
     "terrain_lod0": 135202,
     "terrain_lod1": 33826,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
-    "wires": 100
+    "wires": 97
    }
   },
   {
@@ -3009,7 +3005,7 @@
     "z_max_evrf2007": 137.01,
     "z_min_evrf2007": 113.57
    },
-   "bytes": 10439652,
+   "bytes": 10446440,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_6_7.glb",
    "forest_cells": [],
    "id": "6_7",
@@ -3019,9 +3015,9 @@
     "sha256": "4fbe493a8e6a273263918da3f2b35929012207ee30c0412ab0f679fec237d0dc"
    },
    "low": {
-    "bytes": 6022304,
+    "bytes": 6020728,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_6_7.low.glb",
-    "sha256": "53c583f2d122d777ce1de93adcd9899811efa181e70d188d82f3b86423f94734"
+    "sha256": "5c77e9173ec61ae99d87e9db34a828bf307d73e00ebd3e21df60c515513938e2"
    },
    "materials": [
     "canopy_steel",
@@ -3063,16 +3059,16 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "bd9901431c72994f3e5b0bac69802ac9639addcc40e6f59689d39c39dbf33d13",
+   "sha256": "d4846957479c28e7776acb1371d38ae0751e5149a34ae13f39b368d6863a466e",
    "triangles": {
-    "buildings": 2277,
-    "buildings_lod1": 372,
-    "markings": 1022,
+    "buildings": 2340,
+    "buildings_lod1": 381,
+    "markings": 943,
     "plot_ground": 1451,
-    "plots": 2978,
+    "plots": 2942,
     "plots_low": 2216,
     "road": 5401,
-    "road_collision": 2366,
+    "road_collision": 2368,
     "terrain_lod0": 135912,
     "terrain_lod1": 34536,
     "terrain_lod2": 8704,
@@ -3089,19 +3085,19 @@
     "z_max_evrf2007": 153.08,
     "z_min_evrf2007": 119.27
    },
-   "bytes": 4971088,
+   "bytes": 4970628,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_7_0.glb",
    "forest_cells": [],
    "id": "7_0",
    "instances": {
     "count": 36,
     "file": "Data/raw/derived/knyszyn-w/world/instances_7_0.json",
-    "sha256": "653835e38f580b4acb211d389f49cc666870c1283fe8b029252f8ca70b8660c4"
+    "sha256": "e56e2dda97525a81965d7fd8a9e646f705af57f7546c9b3749e8217bb50226ab"
    },
    "low": {
-    "bytes": 894684,
+    "bytes": 894304,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_7_0.low.glb",
-    "sha256": "e1dc5b01233a63754cad0fcca67be46f6c0c6fa3d030f4a6280b9ed864139774"
+    "sha256": "70a3c3ab1427dd69f87bde1aa33c7b3fc3c492ce1562b0ac9a741bb042b57638"
    },
    "materials": [
     "collision_asphalt",
@@ -3121,9 +3117,9 @@
     "wire",
     "yard_gravel"
    ],
-   "sha256": "fe42282dc0c2e21621e15b5290e37dff9b854ed1de6f9f3375c480a89aef2a4e",
+   "sha256": "4c4a41f9be08ed172eece99a22961cb05485a3a9949534ba78d07ca77d711530",
    "triangles": {
-    "markings": 183,
+    "markings": 173,
     "paved": 89,
     "road": 2818,
     "road_collision": 1396,
@@ -3143,7 +3139,7 @@
     "z_max_evrf2007": 145.27,
     "z_min_evrf2007": 119.49
    },
-   "bytes": 10678860,
+   "bytes": 10716296,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_7_1.glb",
    "forest_cells": [],
    "id": "7_1",
@@ -3153,13 +3149,12 @@
     "sha256": "9a75b3ab3bd32715c4eaaee125d5173ec7aaae2265ebed5267bda2567fece687"
    },
    "low": {
-    "bytes": 5975512,
+    "bytes": 5977280,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_7_1.low.glb",
-    "sha256": "826fd53d215cae8741a059077d783377d29235395059e8a13f45e7428fa3c88f"
+    "sha256": "90ffb8193965b48466838d5a75b56b6540ba9503110d6d9a3756aafeb286eb8a"
    },
    "materials": [
     "balcony_slab",
-    "brick_red",
     "canopy_steel",
     "chimney_brick",
     "collision_asphalt",
@@ -3175,9 +3170,9 @@
     "fab_drainage",
     "facade_atlas",
     "hall_flashing",
-    "hall_wall_silver",
     "marking_white",
     "plaster_accent_ochre",
+    "plaster_cream",
     "plaster_grey",
     "plaster_grey__far_ribbon",
     "plaster_light",
@@ -3187,7 +3182,6 @@
     "plinth_dark",
     "plot_kit",
     "plot_lawn",
-    "reveal_hall",
     "reveal_plaster",
     "road_asphalt",
     "road_asphalt_new",
@@ -3205,17 +3199,17 @@
     "yard_gravel",
     "yard_paving"
    ],
-   "sha256": "1bc2c7b2da75acb45446525085dda2de56aa0f236bb9866afbca2544dad38891",
+   "sha256": "4757a4e5c99069f53e9baf39714b9a391efa502e434e620f6d7a13cba53c7146",
    "triangles": {
-    "buildings": 6034,
-    "buildings_lod1": 713,
-    "markings": 248,
+    "buildings": 6215,
+    "buildings_lod1": 732,
+    "markings": 226,
     "paved": 94,
     "plot_ground": 1336,
-    "plots": 3113,
+    "plots": 3059,
     "plots_low": 2084,
     "road": 4517,
-    "road_collision": 2530,
+    "road_collision": 2534,
     "terrain_lod0": 135844,
     "terrain_lod1": 34468,
     "terrain_lod2": 8704,
@@ -3232,19 +3226,19 @@
     "z_max_evrf2007": 146.55,
     "z_min_evrf2007": 119.55
    },
-   "bytes": 13108704,
+   "bytes": 13551312,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_7_2.glb",
    "forest_cells": [],
    "id": "7_2",
    "instances": {
-    "count": 110,
+    "count": 109,
     "file": "Data/raw/derived/knyszyn-w/world/instances_7_2.json",
-    "sha256": "108047af6eef39297664384d2eb86111396ab6c3ec392342f66960cef04c47b8"
+    "sha256": "5e754d137b296d19184c7e3478f61e6046da7553bd324f3ed90282b06a9a9e3e"
    },
    "low": {
-    "bytes": 6790724,
+    "bytes": 6826708,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_7_2.low.glb",
-    "sha256": "7f109985c484323d7c7ded59c2ff97284feb429749a8bc1d7cea7a52d6e04654"
+    "sha256": "d3f8a2265600005ca853e258178b2ed7f53425e1d2bde2944021145c2f483bb4"
    },
    "materials": [
     "brick_red",
@@ -3293,21 +3287,21 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "5fd464fed13ce14affcfcc4e418c5a4faad6a45561a417174b14a00a2317d0c7",
+   "sha256": "52e6f3e71f3fd3a8f8286654f66a905a321e5d9e1ae1fd9cf050433328371ac6",
    "triangles": {
-    "buildings": 22501,
-    "buildings_lod1": 3705,
-    "markings": 283,
+    "buildings": 25396,
+    "buildings_lod1": 4013,
+    "markings": 276,
     "plot_ground": 6400,
-    "plots": 12760,
+    "plots": 12706,
     "plots_low": 9914,
     "road": 2932,
-    "road_collision": 5407,
+    "road_collision": 5481,
     "terrain_lod0": 135574,
     "terrain_lod1": 34198,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
-    "wires": 834
+    "wires": 840
    }
   },
   {
@@ -3319,19 +3313,19 @@
     "z_max_evrf2007": 146.96,
     "z_min_evrf2007": 122.45
    },
-   "bytes": 14623164,
+   "bytes": 15021720,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_7_3.glb",
    "forest_cells": [],
    "id": "7_3",
    "instances": {
     "count": 187,
     "file": "Data/raw/derived/knyszyn-w/world/instances_7_3.json",
-    "sha256": "c494160558a1c7468783c56159244c69b58f712a9d2013bedc849f9812b098f9"
+    "sha256": "76a8e67ade2e149f62b2bf5e1d56d5684673f650a3ba2a4481b869283aa5d252"
    },
    "low": {
-    "bytes": 7595108,
+    "bytes": 7621900,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_7_3.low.glb",
-    "sha256": "c187cc98b3eddd8da501d676a6cd44bd1255341e4b8b2af333242945fb201b17"
+    "sha256": "4f93504aa4cbfd2cf43823c85252255e0e758736f01a6faf1628621c0ba8080d"
    },
    "materials": [
     "brick_red",
@@ -3356,7 +3350,6 @@
     "fence_galv",
     "fence_galv_mesh",
     "hall_flashing",
-    "hall_wall_silver",
     "marking_white",
     "plaster_beige",
     "plaster_beige__far_ribbon",
@@ -3373,7 +3366,6 @@
     "plinth_dark",
     "plot_kit",
     "plot_lawn",
-    "reveal_hall",
     "reveal_plaster",
     "road_asphalt",
     "road_paving",
@@ -3391,19 +3383,19 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "f247784e25547b4d5e72f5d08c4ddbd42cea6c26c37669411c004214e5479729",
+   "sha256": "a752a3b7708d11f2e597865920e197ee35251ab57e87576160980d6fb60d9fb1",
    "triangles": {
     "banks": 82,
     "banks_low": 0,
-    "buildings": 26777,
-    "buildings_lod1": 4566,
-    "furniture": 554,
-    "markings": 780,
+    "buildings": 29064,
+    "buildings_lod1": 4840,
+    "furniture": 422,
+    "markings": 755,
     "plot_ground": 10456,
-    "plots": 17756,
+    "plots": 17650,
     "plots_low": 13135,
     "road": 10469,
-    "road_collision": 10662,
+    "road_collision": 10716,
     "terrain_lod0": 136655,
     "terrain_lod1": 35279,
     "terrain_lod2": 8704,
@@ -3420,7 +3412,7 @@
     "z_max_evrf2007": 144.57,
     "z_min_evrf2007": 120.17
    },
-   "bytes": 14277776,
+   "bytes": 14510200,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_7_4.glb",
    "forest_cells": [],
    "id": "7_4",
@@ -3430,9 +3422,9 @@
     "sha256": "e2e9b1f85d46fcea8996238f74d865e466ecd6a345f57fb8053fba84a8d5f09c"
    },
    "low": {
-    "bytes": 7493932,
+    "bytes": 7495276,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_7_4.low.glb",
-    "sha256": "bf6b406d64f80216294640d6c411376bb893f5baa4d3cf5d225ce50d97e3624b"
+    "sha256": "792a7b5a20e6b76d9758dbf602b460f7bea9d88f1735c76c151e21d07780f8c9"
    },
    "materials": [
     "brick_red",
@@ -3460,7 +3452,6 @@
     "hall_plinth",
     "hall_wall_graphite",
     "hall_wall_ivory",
-    "hall_wall_silver",
     "marking_white",
     "plaster_beige",
     "plaster_cream",
@@ -3490,19 +3481,19 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "01b5c28bb7b4c80c395300d6dc8b57ed4fb67a0adaafd382b95807397d4fbcb1",
+   "sha256": "47f2942a75848abbf9e7e95729f1af6979df8c413f85f4f95c19096a827ef613",
    "triangles": {
     "banks": 4261,
     "banks_low": 0,
-    "buildings": 19271,
-    "buildings_lod1": 3484,
-    "furniture": 1492,
-    "markings": 2136,
+    "buildings": 20784,
+    "buildings_lod1": 3652,
+    "furniture": 1134,
+    "markings": 1998,
     "plot_ground": 7999,
-    "plots": 14354,
+    "plots": 14208,
     "plots_low": 11271,
     "road": 12157,
-    "road_collision": 10069,
+    "road_collision": 10106,
     "terrain_lod0": 138442,
     "terrain_lod1": 37066,
     "terrain_lod2": 8704,
@@ -3519,7 +3510,7 @@
     "z_max_evrf2007": 148.03,
     "z_min_evrf2007": 118.82
    },
-   "bytes": 14520120,
+   "bytes": 14718368,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_7_5.glb",
    "forest_cells": [],
    "id": "7_5",
@@ -3529,9 +3520,9 @@
     "sha256": "835636e0af20aa989c56f4142ff8f80a83362abf17292d4cda07a1a5c9f449c5"
    },
    "low": {
-    "bytes": 7509168,
+    "bytes": 7502912,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_7_5.low.glb",
-    "sha256": "ba09fc69b80c1c50f2cadcd6add1a4abf69dcfccfbf8d8a83fbc13b421db96ab"
+    "sha256": "1710a2a8d932a2e53645fe204076c9e251eaa42848e52325b5cabcff2a69bb48"
    },
    "materials": [
     "brick_red",
@@ -3556,7 +3547,6 @@
     "fence_green",
     "fence_green_mesh",
     "hall_flashing",
-    "hall_wall_silver",
     "marking_white",
     "plaster_beige",
     "plaster_beige__far_office",
@@ -3568,7 +3558,6 @@
     "plinth_dark",
     "plot_kit",
     "plot_lawn",
-    "reveal_hall",
     "reveal_plaster",
     "road_asphalt",
     "road_gravel",
@@ -3591,20 +3580,20 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "434154e4475f0c2011cbfa93d46bbe3734c561f79397bb2f4aedaa1d8b1e300f",
+   "sha256": "8d3052c8a9be415eec867e3c48cb8bf09967da6add6c56689c8b730f5885b80d",
    "triangles": {
     "banks": 3702,
     "banks_low": 0,
-    "buildings": 22429,
-    "buildings_lod1": 3852,
-    "furniture": 2236,
-    "markings": 1384,
+    "buildings": 23674,
+    "buildings_lod1": 3984,
+    "furniture": 1700,
+    "markings": 1364,
     "paved": 77,
     "plot_ground": 9771,
-    "plots": 17634,
+    "plots": 17526,
     "plots_low": 13703,
     "road": 7509,
-    "road_collision": 8671,
+    "road_collision": 8703,
     "terrain_lod0": 137755,
     "terrain_lod1": 36379,
     "terrain_lod2": 8704,
@@ -3621,19 +3610,19 @@
     "z_max_evrf2007": 140.39,
     "z_min_evrf2007": 116.34
    },
-   "bytes": 11440152,
+   "bytes": 11462388,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_7_6.glb",
    "forest_cells": [],
    "id": "7_6",
    "instances": {
     "count": 133,
     "file": "Data/raw/derived/knyszyn-w/world/instances_7_6.json",
-    "sha256": "3c9b89194568438d1d54fa3211165dcf317c5a8e8bce9ab91f8d2b18ee5f3085"
+    "sha256": "05e946b1fcced0bc8065627302deea0a3b22ed99a4d702338f800b9f928ceb3a"
    },
    "low": {
-    "bytes": 6433080,
+    "bytes": 6424044,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_7_6.low.glb",
-    "sha256": "fb5c0386e042da865028d465845bafe98baafd0ea1091c209438695dcd89d56d"
+    "sha256": "b96ec01de265fdcf3cadb6036a803119ae3b8f787bd63587c24901c97af569cb"
    },
    "materials": [
     "brick_red",
@@ -3662,6 +3651,7 @@
     "marking_yard",
     "plaster_band_grey",
     "plaster_beige",
+    "plaster_cream",
     "plaster_grey",
     "plaster_grey__far_office",
     "plaster_light",
@@ -3692,25 +3682,25 @@
     "yard_concrete",
     "yard_paving"
    ],
-   "sha256": "bbe17f96289bcfce3add70c5c2f0b34743f026b7297646f64e5b5c78f6897192",
+   "sha256": "514abd599493f0bc9d201376eba036bbfdbcdd04dc3cef3b06a992a37feebc0c",
    "triangles": {
     "banks": 301,
     "banks_low": 0,
-    "buildings": 7952,
-    "buildings_lod1": 1056,
-    "furniture": 1183,
-    "markings": 1312,
+    "buildings": 8215,
+    "buildings_lod1": 1102,
+    "furniture": 899,
+    "markings": 1228,
     "paved": 917,
     "plot_ground": 2399,
-    "plots": 4266,
+    "plots": 4182,
     "plots_low": 3574,
     "road": 8055,
-    "road_collision": 4823,
+    "road_collision": 4838,
     "terrain_lod0": 136373,
     "terrain_lod1": 34997,
     "terrain_lod2": 8704,
     "terrain_lod3": 2304,
-    "wires": 901
+    "wires": 902
    }
   },
   {
@@ -3722,7 +3712,7 @@
     "z_max_evrf2007": 137.01,
     "z_min_evrf2007": 113.8
    },
-   "bytes": 10109984,
+   "bytes": 10107936,
    "file": "Data/raw/derived/knyszyn-w/world/chunk_7_7.glb",
    "forest_cells": [],
    "id": "7_7",
@@ -3732,9 +3722,9 @@
     "sha256": "472cc5fcc1ec2f210686385311a6ce1caf88d4216336f946f94f3f5a111067c8"
    },
    "low": {
-    "bytes": 5843612,
+    "bytes": 5842800,
     "file": "Data/raw/derived/knyszyn-w/world/chunk_7_7.low.glb",
-    "sha256": "f30caad88d3456ed72c5125c1bd18c5422678d995c252ccaf259e3d0937ca46e"
+    "sha256": "36bd893261217ec07f2026aab48248f0713f315eb48b2b6d5c97a1a9ba09c6d2"
    },
    "materials": [
     "chimney_brick",
@@ -3769,13 +3759,13 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "0bb1e9b7d49d80b6f5b2a8d6712627090b51602c220ef674f97b126527e56ec2",
+   "sha256": "beb7bbd30f2e8d2f47b260b2384af490c1335412d82cef591ebf7d26d0aeb0ba",
    "triangles": {
     "buildings": 1638,
     "buildings_lod1": 298,
-    "markings": 289,
+    "markings": 266,
     "plot_ground": 1388,
-    "plots": 2610,
+    "plots": 2592,
     "plots_low": 2466,
     "road": 1928,
     "road_collision": 1260,
@@ -3789,47 +3779,47 @@
  ],
  "far_field": {
   "High": {
-   "bytes": 9078376,
+   "bytes": 4932248,
    "file": "Data/raw/derived/knyszyn-w/world/far_field.glb",
    "sectors": {
     "far_east": {
      "by_material": {
-      "far_field_buildings": 18795,
+      "far_field_buildings": 10853,
       "forest_edge_mixed_far_atlas": 5902
      },
      "submeshes": 2,
-     "triangles": 24697,
-     "vertices": 44789
+     "triangles": 16755,
+     "vertices": 28905
     },
     "far_north": {
      "by_material": {
-      "far_field_buildings": 19739,
+      "far_field_buildings": 12623,
       "forest_edge_mixed_far_atlas": 12420
      },
      "submeshes": 2,
-     "triangles": 32159,
-     "vertices": 55787
+     "triangles": 25043,
+     "vertices": 41555
     },
     "far_south": {
      "by_material": {
-      "far_field_buildings": 21604,
+      "far_field_buildings": 3430,
       "forest_edge_mixed_far_atlas": 4314
      },
      "submeshes": 2,
-     "triangles": 25918,
-     "vertices": 49078
+     "triangles": 7744,
+     "vertices": 12730
     },
     "far_west": {
      "by_material": {
-      "far_field_buildings": 8499,
+      "far_field_buildings": 1083,
       "forest_edge_mixed_far_atlas": 13296
      },
      "submeshes": 2,
-     "triangles": 21795,
-     "vertices": 33851
+     "triangles": 14379,
+     "vertices": 19019
     }
    },
-   "sha256": "5e9b3a35f174c1b1a4f692332029e98aa759d1ca68ba2c45bbfcba46854f60dd",
+   "sha256": "2ddce20b8dd55996f8221070c1394ea47f2e25d508a92f45c009c3294c7c9f98",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -3838,51 +3828,51 @@
     "submeshes": 0,
     "triangles": 0
    },
-   "total_triangles": 104569,
-   "total_vertices": 183505
+   "total_triangles": 63921,
+   "total_vertices": 102209
   },
   "Low": {
-   "bytes": 793528,
+   "bytes": 355596,
    "file": "Data/raw/derived/knyszyn-w/world/far_field.low.glb",
    "sectors": {
     "far_east": {
      "by_material": {
-      "far_field_buildings": 1972,
+      "far_field_buildings": 484,
       "forest_edge_mixed_far_atlas": 788
      },
      "submeshes": 2,
-     "triangles": 2760,
-     "vertices": 4928
+     "triangles": 1272,
+     "vertices": 1952
     },
     "far_north": {
      "by_material": {
-      "far_field_buildings": 2332,
+      "far_field_buildings": 958,
       "forest_edge_mixed_far_atlas": 1496
      },
      "submeshes": 2,
-     "triangles": 3828,
-     "vertices": 6590
+     "triangles": 2454,
+     "vertices": 3842
     },
     "far_south": {
      "by_material": {
-      "far_field_buildings": 2124,
+      "far_field_buildings": 76,
       "forest_edge_mixed_far_atlas": 446
      },
      "submeshes": 2,
-     "triangles": 2570,
-     "vertices": 4862
+     "triangles": 522,
+     "vertices": 766
     },
     "far_west": {
      "by_material": {
-      "far_field_buildings": 880,
+      "far_field_buildings": 176,
       "forest_edge_mixed_far_atlas": 1792
      },
      "submeshes": 2,
-     "triangles": 2672,
-     "vertices": 4030
+     "triangles": 1968,
+     "vertices": 2622
     }
    },
-   "sha256": "3897a7612027a2f067667b46ee16a7218a4ed5b61b1ec1b4310a8e9dbe74f69d",
+   "sha256": "57b0e9b70e83d66deed9b757de5d604788c5964a5f021f23b8cd7b8f16091a4c",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -3891,8 +3881,8 @@
     "submeshes": 0,
     "triangles": 0
    },
-   "total_triangles": 11830,
-   "total_vertices": 20410
+   "total_triangles": 6216,
+   "total_vertices": 9182
   }
  },
  "field_crops": {
@@ -5257,9 +5247,9 @@
   "decal_patch": {
    "asphalt_patch_seam": {
     "aged_tone": 0.68,
-    "darkening": 0.75,
+    "darkening": 0.8,
     "fresh_tone": 0.55,
-    "width_m": 0.06
+    "width_m": 0.032
    },
    "asphalt_wear": {
     "low_photo_detail": 0.75
@@ -8120,17 +8110,17 @@
    ]
   },
   "shelter_glass_clear": {
-   "alpha": 0.1,
+   "alpha": 0.22,
    "blend": true,
    "color": [
-    0.03,
-    0.04,
-    0.04
+    0.06,
+    0.08,
+    0.085
    ],
    "dust": 0.5,
    "rough": 0.04,
    "screen": {
-    "haze": 0.03,
+    "haze": 0.06,
     "horizon_sky": 0.85
    },
    "shader": "car_glass",
@@ -9250,7 +9240,7 @@
   "generated/osm_context.json": "7466676a5b74c6defa636b349f2d4a7d02f712269f364826181a135b3d6336f1",
   "heightmap.r16 (Data/raw)": "861cf0933601737545f63ad6d59059d538a843ce208e6e9704aaf0a942c08b32",
   "overrides.ortho_lanes.json": null,
-  "overrides.yaml": "745f2c5bcf6efbabbe780c2bdc524059150f849e0e20ab50ab4978ee2603dad4",
+  "overrides.yaml": "e0e29551445ba3039e70109b36e15859b4870077749e4a006048f505ce1ac0a9",
   "roads.graph.json": "3d1087476b81ecdd0c05b39c409b776dec95d343efd32978ddeccebc50bbc11d",
   "terrain.json": "ef7e8f040e8a14da51242b99e2c6c5f58a66464bdbce7102545a71c8af547cb4"
  },
