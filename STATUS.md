@@ -394,3 +394,7 @@
 ### codex-barn-yard-p2-s25 — domknięcie
 - 98/98 w zestawie obowiązkowym i powiązanych regresjach. Szerszy zestaw 106/107. Asercja o skupiskach wrotyczu odtworzona z kodu bazowego `f2f1447c6` (wariancja 3,43265 przy progu 3,69718).
 - Następny krok dla lidera po regeneracji i zajęciu slotu: `pwsh scripts/visual-qa.ps1 -Scene knyszyn-w -Tier High -Lighting clear`, potem powtórzyć z `-Lighting overcast` i sprawdzić `dk65-goniadzka`.
+
+## codex-verge-clump-test-s25
+- Krok 1. Odtworzono FAIL (wrotycz: wariancja 3,433, średnia 1,479). Commit `e8221eb49` zmienił parametry kolonii i zastąpił `_slots` przez `_clusters`; zmiana atlasu `bb8b955f1` dotyczy grafiki.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-verge-clump-test-s25/pomiar.py`.
