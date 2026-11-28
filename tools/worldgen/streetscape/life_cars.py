@@ -1017,7 +1017,8 @@ def _vehicle2(d, paint, lod, steel=False, style=None):
     matname = {"paint": paint, "glass": gmat, "trim": "car_trim", "bump": bmat}
     style = style or dict(dirt=0.5, wheel=0, uoff=0.0)
     dl = float(style["dirt"])                       # 0 fresh from the car wash .. 1 a month of winter streets
-    ds = 0.70 + 0.30 * dl                           # glass dust reach (UV0 of car_glass_tint, see materials.py)
+    ds = 0.90 + 0.10 * dl  # keep the pane edge above the shader's 0.75 dust threshold
+    lens_ds = 0.70 + 0.30 * dl
     # factory privacy glass behind the B pillar (v4, WORKING_VALUE fleet look: SUVs / estates, half the hatches):
     # UV0 u of those panes is offset by PRIVACY_U, WorldCarGlass.shader decodes it (no extra material / draw)
     priv = not cargo and bool(style.get("privacy", False))
@@ -1426,7 +1427,8 @@ def _vehicle2(d, paint, lod, steel=False, style=None):
         for ca, cb in zip(cols[:-1], cols[1:]):
             q = [hp(i, ca[1], ca[0]), hp(i, cb[1], cb[0]), hp(i, cb[2], cb[0]), hp(i, ca[2], ca[0])]
             _puv(m, gmat, [x[0] + x[1] * 0.0015 for x in q],
-                 [(LENS_U, v_top * ds), (LENS_U, v_top * ds), (LENS_U, ds), (LENS_U, ds)], sum(x[1] for x in q))
+                 [(LENS_U, v_top * lens_ds), (LENS_U, v_top * lens_ds),
+                  (LENS_U, lens_ds), (LENS_U, lens_ds)], sum(x[1] for x in q))
 
     def along(A, u):
         """Point at fraction u along a polyline of points."""

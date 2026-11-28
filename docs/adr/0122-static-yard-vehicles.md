@@ -78,3 +78,9 @@ Po pomiarach i oględzinach wybrano A2 (PARTIAL). Dopiero wtedy zaktualizowano l
 
 EditMode 340/340 passed, 0 skipped. Guard po teście wykrył _SrcBlend 5→1 w dwóch nieużywanych cache car_dirt_1/2. Przywrócono wyłącznie ich dokładne bajty baseline, zweryfikowane SHA; wszystkie 408 materiałów i siedem źródeł/GLB/meta/kamery znów zgodne. Oryginalny wrapper exit 1 zachowany wraz z before/after; final-editmode-restored.json dokumentuje przyjęcie poprawnego NUnit po cleanup, nie pomija nieudanego testu. Końcowy GIS zakończony: 709 passed, 1 xfailed w 953,02 s, exit 0. Końcowy source-proof, ścisły audyt kół/bieżnika/raw i wszystkie 408 materiałów ponownie poprawne; heavy zwolniony. Koszt GPU/A16 pozostaje UNVERIFIED. Następna r5: zaległe palety.
 
+
+## S25 — zużycie pojazdów z biblioteki street_props
+
+Po recenzji fali 14 (biały van w kadrze `stretch-02`) bazowe mapy lakieru dostają osad przy dolnych krawędziach i drobne odpryski z ciepłym przebarwieniem. Strefy są dopasowane do lokalnego UV0 i domyślnego kafla 4 m. Parametry są WORKING_VALUE. Osad z hasha pozycji instancji nadal różnicuje kolor i gładkość oraz przesuwa fazę mapy; UV1 zachowuje istniejący rozkład osadu przy kołach i na tyle. WorldInstances przekazuje indywidualny blok materiału wyłącznie dla zużycia znaków. Importer instancji nie zachowuje COLOR_0.
+
+Przezroczyste szyby aut i vanów korzystają z większego zasięgu osadu przy krawędzi. Nieprzezroczysta szyba kabiny ciągnika w LOD0 wykorzystuje istniejący atlas detali, którego komórka szyb zachowuje czysty środek i podnosi chropowatość przy dolnej uszczelce. Ten sam obszar atlasu obsługuje szyby LOD1/2. Naczepy plandekowe dostają zróżnicowany osad u dołu tkaniny, a boksy i chłodnie próbkują cały istniejący pas zabrudzeń poszycia w jednym kaflu. Żaden z tych zabiegów nie wymaga dodatkowej podsiatki ani mapy.

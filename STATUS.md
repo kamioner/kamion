@@ -460,3 +460,6 @@
 
 - Krok 2. Zapisano eksport bazowy i 10 renderów prototypów przed zmianą. Obejrzano białego vana w obu warunkach, kabinę ciągnika i naczepę; Blender zastępuje podgląd Unity dla tego zadania.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-car-weathering-s25/capture.py after`.
+
+- Krok 3. W istniejących mapach i UV dodano nalot drogowy, odpryski lakieru oraz zabrudzenie szyb; udostępniono zabrudzony dół mapy boksom i chłodniom. Zapisano addendum ADR 0122 i ochronę regresji komórki szyb.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-car-weathering-s25/capture.py after`.
