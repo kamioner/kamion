@@ -490,3 +490,6 @@
 
 - Prześledzono 67 commitów C# z okna od 26.11, wejścia HUD/PC, miks audio i zapisy ustawień. Obejrzano archiwalne pary lusterek High clear/overcast. Cztery bramki GIS: 62/62 w 106,92 s.
 - Następny krok: `git diff --check` po zapisaniu i zacommitowaniu listy odbioru i decyzji w artifacts/codex-hud-review-s25/WYNIKI.md.
+
+- Zapisano raport odbioru Win64 #11: 8 ustaleń, 8 prób klików/jazdy, 5 prób odsłuchu, 4 decyzje. Kopia w nadrzędnym katalogu dowodów zgodna wg SHA256.
+- Następny krok lidera: `pwsh artifacts/build11-s25/measure.ps1 -WhatIf` i odbiór wg WYNIKI.md na gotowym playerze.
