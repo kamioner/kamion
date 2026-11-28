@@ -507,3 +507,6 @@
 
 - Krok 4. Boot otwiera panel klawiatury i pada w Ustawienia → Sterowanie. Magazyn i katalog akcji wspólne z jazdą. Test Boot sprawdza otwarcie obu stron.
 - Następny krok: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter 'HudRedesign0283Tests;PadKeyboardInputTests;Boot_OpensKeyboardAndGamepadBindings;DrivingLab_Reversing_ClassIVFollowsPreference'` pod slotem heavy.
+
+- Krok 5. Dopiski do ADR 0264 i 0340 oraz zielony EditMode (44/44). PlayMode w toku.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -WideGlass off -Pc -BuildTarget Win64 -Width 1920 -Height 1080 -Cameras cab-view-b-fov70-hud -OutputDir artifacts/codex-settings-ui-s25/after/High-clear-off`, następnie wariant ON i overcast.

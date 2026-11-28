@@ -105,3 +105,7 @@ CPU: kilka `ReadValue`/`WasPressedThisFrame` na klatkę (~30 akcji × 2 mapy), b
 - Test feelingu właściciela na PC (wszystkie WORKING_VALUE), szczególnie `maxLatAccelMs2`, wykładnik gałki, `padReleaseToPhysics`.
 - Nawigacja menu padem (H3/0265): przy kliknięciu przycisku powiązania padem ten sam przycisk może zostać od razu złapany — do sprawdzenia na urządzeniu (`OnMatchWaitForAnother` 0,1 s).
 - Wskazówki przycisków w HUD (H3), kierownica i FFB (H1/0263, mapa `DrivingWheel`), sprzęgło (`Clutch` zarezerwowane).
+
+## Dopisek z przeglądu builda #11 (2026-11-28)
+
+Na PC **Boot → Ustawienia → Sterowanie → Przypisania klawiszy i pada…** otwiera ten sam panel co ustawienia jazdy. Do otwarcia z Boot panel tworzy własne akcje z katalogu 0264 i wczytuje nadpisania oraz czułość z `input_bindings.json`. Jazda wczytuje ten sam plik przy instalowaniu mostka. Zmiany z obu wejść zapisują się od razu, również gdy ustawienia PC mają jeszcze niezastosowane zmiany.
