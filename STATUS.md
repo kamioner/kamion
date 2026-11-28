@@ -463,3 +463,6 @@
 
 - Krok 3. W istniejących mapach i UV dodano nalot drogowy, odpryski lakieru oraz zabrudzenie szyb; udostępniono zabrudzony dół mapy boksom i chłodniom. Zapisano addendum ADR 0122 i ochronę regresji komórki szyb.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-car-weathering-s25/capture.py after`.
+
+- Krok 4. Wyeksportowano bibliotekę przed i po, zbindowano rendery Blendera w clear/overcast i potwierdzono identyczne binarne pozycje, normalne, indeksy oraz liczbę podsiatek w GLB.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_vehicle_contact.py tests/gis/test_yard_wear.py tests/gis/test_furniture_r1.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_vehicle_lod_atlas.py tests/gis/test_yard_vehicle_lod.py tests/gis/test_car_deposition.py`.
