@@ -39,7 +39,7 @@ try {
 
     $generated = "$waveRoot/game/Assets/_Generated"
     foreach ($prefab in 'Truck/Tractor4x2_TRAKT.prefab', 'Trailer/Trailer_Curtainsider_Art.prefab') {
-        if (-not (Test-Path -LiteralPath "$generated/$prefab.meta")) {
+        if (-not (Test-Path -LiteralPath "$generated/$prefab") -or -not (Test-Path -LiteralPath "$generated/$prefab.meta")) {
             throw "Brak $generated/$prefab.meta. Przygotuj wspólne prefaby przed rozdzieleniem scen."
         }
     }
@@ -48,7 +48,7 @@ try {
     $jobs = foreach ($key in $lanes.Keys) {
         $worker = Join-Path $worktreeDir "w17-$($revision.Substring(0, 8))-$key"
         if (-not (Test-Path -LiteralPath $worker)) {
-            git -C $waveRoot worktree add --detach $worker $revision
+            git -C $waveRoot worktree add --detach $worker $revision | Out-Host
             if ($LASTEXITCODE) { throw "Nie udało się utworzyć $worker." }
         }
         $actual = git -C $worker rev-parse --show-toplevel HEAD

@@ -10,7 +10,7 @@ if (-not $plan.Count) { throw "Kafel poza kolejką: $Tile" }
 foreach ($entry in $plan) {
     Write-Host "$($entry.chain) $($entry.tile): build_s=$($entry.build_s) total_s=$($entry.total_s) fala=$($entry.source_wave)"
 }
-Write-Host 'Plan: po prepare.ps1 -> heavy: build_world --context, far_field, export-route, fidelity -> import serializowany: heavy, Win64, High.'
+Write-Host 'Plan: po prepare.ps1 -> heavy: build_world --context, far_field, export-route, fidelity -> import serializowany: heavy, Win64, Low+High.'
 Write-Host "Zakres fali: $($queue.Count) kafli. Python: $python"
 if (-not $PSCmdlet.ShouldProcess(($plan.tile -join ', '), 'Uruchom regenerację i import')) { return }
 

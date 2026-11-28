@@ -490,3 +490,6 @@
 
 - Krok 2. Dodano eksport PR.export, zachowanie regionalnych prototypów i reimport 54 kafli w pięciu osobnych projektach. Odczyt stanu roboczego dał 175/348 wymaganych ID w bibliotece wspólnej. Przeniesienie tablicy GLB zachowało osadzony PNG.
 - Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-17-s25/reimport-all.ps1 -WhatIf` oraz zapis instrukcji lidera.
+
+- Krok 3. README i WYNIKI gotowe. Sprawdzono 62/62 testy budżetowe i cztery plany bez zapisu stanu. W ostatnim odczycie z trwającej fali 16 było 21 rozbieżności instancji względem manifestu.
+- Następny krok lidera po integracji: `pwsh -NoProfile -File artifacts/regen-wave-17-s25/prepare.ps1 -WhatIf` w worktree fali 17.

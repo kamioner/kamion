@@ -6,6 +6,7 @@ param(
 . "$PSScriptRoot/common.ps1"
 . "$PSScriptRoot/reimport-files.ps1"
 $run = Split-Path -Parent $Plan
+$bases = Get-Content -LiteralPath "$run/library/plant-bases.json" -Raw | ConvertFrom-Json -AsHashtable
 $job = Get-Content -LiteralPath $Plan -Raw | ConvertFrom-Json | Where-Object Key -CEQ $Lane
 if (-not $job -or ($job.Tiles | Where-Object { $_ -cnotin $fullQueue.tile })) { throw "Nieprawidłowa kolejka $Lane." }
 # Każdy proces korzysta ze swojego katalogu Unity i shima z tego samego checkoutu.
@@ -43,6 +44,10 @@ try {
         if ($tile -ceq 'bialystok-industrial-c' -and
             -not (Select-String -LiteralPath "$target/WorldC_High_Tile.unity" -SimpleMatch 'm_Name: col_yard_asphalt' -Quiet)) {
             throw 'W scenie kontrolnej C brakuje col_yard_asphalt.'
+        }
+        $baseDepth = '^\s+groundBaseDepth: (?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)\s*$'
+        if ($bases[$tile] -gt 0 -and -not (Select-String -LiteralPath "$target/Instances.asset" -Quiet -Pattern $baseDepth)) {
+            throw "Brak wypieczonego wariantu podstaw roślin w $tile."
         }
         Set-Content -LiteralPath $marker -Value $batchLog.FullName
     }

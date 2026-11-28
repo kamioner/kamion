@@ -49,6 +49,7 @@ def tile_inventory(tile, strict):
         raise ValueError(f"{tile}: missing route or anchor GLB")
     manifest = read_json(region / "generated/world_manifest.json")
     result = set()
+    extended = 0
     for chunk in manifest["chunks"]:
         glb = world / Path(chunk["file"]).name
         low = glb.with_suffix(".low.glb")
@@ -64,7 +65,8 @@ def tile_inventory(tile, strict):
         for item in instances:
             name = item["p"]
             result.add(f"{name}_{int(item.get('v', 0))}" if name.startswith("tree_") else name)
-    return result, len(manifest["chunks"])
+            extended += name.startswith("tree_") and item.get("ground_base_extend_m", 0) > 0
+    return result, len(manifest["chunks"]), extended
 
 
 def external_prototypes():
@@ -248,8 +250,9 @@ def main():
     street = {}
     all_names = set()
     chunks = 0
+    bases = {}
     for tile in tiles:
-        names, count = tile_inventory(tile, strict=not args.inventory_only)
+        names, count, bases[tile] = tile_inventory(tile, strict=not args.inventory_only)
         chunks += count
         all_names.update(names)
         if missing_trees := {name for name in names - external if name.startswith("tree_")}:
@@ -261,8 +264,11 @@ def main():
           f"{len(all_names & external)} external, {len(set().union(*street.values()))} street. "
           f"Shared before: {len(needed & before)}/{len(needed)} required street IDs; "
           f"lamp_heritage_4m={'yes' if 'lamp_heritage_4m' in before else 'no'}.")
+    print(f"Plant base input: {sum(bases.values())} instances in {sum(count > 0 for count in bases.values())} tiles.")
     if not args.inventory_only:
-        generate(args.stage.resolve(), street)
+        stage = args.stage.resolve()
+        generate(stage, street)
+        (stage / "plant-bases.json").write_text(json.dumps(bases, indent=2) + "\n", encoding="utf-8")
         print(f"Shared after: {len(needed)}/{len(needed)} required street IDs; validated all 54 tiles.")
 
 
