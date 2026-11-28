@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- 28.11 ~20:25 lokal (s25) :17 — fala 15 final: vqa after; CLI 0/1; C: 346G.
 - 28.11 ~20:22 lokal (s25): fala 15 final — **pytest_gis 3270/2 FAIL** (1:12 h): test_fields_r3 (poprawka skupisk w main po starcie fali) i test_lamp_heritage (biblioteka street_props/props_meta w worktree fali przebudowywana per kafel tylko z potrzebnymi prototypami — ostatni kafel bez latarni stylizowanej; main ma pełną). Przy scaleniu fali 15: art-source/world/props/* = main (ours), z fali tylko Data/Regions i Nav. Final: vqa after w toku.
 - 28.11 ~19:55 lokal (s25) :47 — CLI 0/1 (czekam na falę 15); fala 15 final: pytest_gis ~75 %; C: 346G.
 - 28.11 ~19:25 lokal (s25) :17 — CLI 0/1 (czekam na koniec fali 15 → scalenie → fala 16); fala 15 final: pytest_gis; C: 346G.
