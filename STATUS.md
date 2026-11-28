@@ -452,3 +452,4 @@
 
 - Krok 3. 84/84 testy PASS, w tym cztery pliki budżetowe. Pomiar w pamięci potwierdził identyczne siatki dla 12 m i testowego układu Tykocina. WYNIKI.md i logi skopiowano do wspólnych artefaktów. Odbiór High clear/overcast odłożony do regeneracji.
 - Następny krok lidera: `git diff 16b8fa952..codex-review-minor-s25`.
+- 2026-11-28T21:58:34 regen-wave-16-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-16-s25/final.ps1`
