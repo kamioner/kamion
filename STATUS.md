@@ -370,3 +370,7 @@
 ### codex-seam-driveway-p2-s25 — rzędna styku
 - Po pierwszym pomiarze obniżono lub podniesiono wierzchołki apronu na szwie do wysokości siatki chodnika. Test obejmuje obrys kwantyzowany do siatki, wysokość i kolizję. Pakiet zjazdów 10/10.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-seam-driveway-p2-s25/probe.py` i ponowienie testów budżetowych.
+
+### codex-seam-driveway-p2-s25 — weryfikacja
+- Na trzech kaflach pomiar przed/po i obejrzane PNG. Trójkąty wchodzące ponad 1 cm na chodnik 202 → 0. Lico krawężnika na końcu 50 → 0 cm. Pytest 118/118, w tym cztery obowiązkowe pakiety.
+- Następny krok dla lidera: `git log --oneline bbf198230^..codex-seam-driveway-p2-s25`, potem regeneracja i kontrola High clear/overcast po zwolnieniu slotu.

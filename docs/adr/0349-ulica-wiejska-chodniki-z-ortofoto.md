@@ -164,3 +164,15 @@ Liczba prymitywów High + Low (łącznie z kolizją) 2418 → 2418, te same grup
 Estymaty wywołań renderowania, cieni i instancji bez zmiany na 26 porównaniach. Najcięższa kamera w budżecie
 generatora High `route-s0426`: 1 113 412 → 1 119 979 trójkątów. W kadrach edytora `drv_close_0`: 874 251 → 881 712
 trójkątów i 341 → 341 estymowanych wywołań siatek. Dowody w `artifacts/codex-patches-edges-s24/`.
+
+## Dopisek codex-seam-driveway-p2-s25 — styk podjazdu i zakończenie krawężnika
+
+Przy zwykłym zjeździe przez brukowany chodnik podjazd działki dochodzi do wektorowego obrysu drogi.
+Granica materiału nie zależy od odrzucania trójkątów nakładki. Rzędne wierzchołków styku w renderze
+i kolizji pochodzą z siatki chodnika. Przy obrysie zaokrąglonym do 1 cm próbka wysokości może być odsunięta
+o 1,5 cm (WORKING_VALUE). Reguła kontrastowej kostki zachowuje dotychczasowy przebieg.
+
+Na zwykłym narożniku ulicy z poboczem wiejskim połowa od strony pobocza zwęża i obniża betonowy krawężnik
+do krawędzi jezdni. Tak samo wygasa głębokość lica. Na `dk65-07`, `j:n4090471697:corner0`, lico na końcu
+ma 0 cm zamiast 50 cm. Zmierzono też dziesięć podjazdów z DW671. Liczba trójkątów wciskających się ponad
+1 cm w chodnik spadła z 202 do 0. Rzuty przed i po oraz pomiar są w `artifacts/codex-seam-driveway-p2-s25`.
