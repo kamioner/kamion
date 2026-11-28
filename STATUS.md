@@ -386,3 +386,7 @@
 ### codex-barn-yard-p2-s25 — regresje
 - Dwa testy sprawdzają styk klepiska z wrotami, wykluczenie pola/drogi/płotu, różnicowanie ziarna i identyczny zestaw prymitywów po dodaniu kart. Wynik 2/2.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-barn-yard-p2-s25/probe.py`.
+
+### codex-barn-yard-p2-s25 — pomiar i rzuty
+- `knyszyn-w`: 127 klepisk, 14 dojazdów, 798 kart (+1596 tris), prymitywy atlasu 13 → 13. `dk65-07`: 174 klepiska, 21 dojazdów, 226 kart (+452 tris), prymitywy 8 → 8. Obejrzano cztery rzuty przed/po.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_barn_yards.py tests/gis/test_rural_outbuildings_props_fix_s24.py tests/gis/test_typology_0238.py tests/gis/test_budget_0221.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

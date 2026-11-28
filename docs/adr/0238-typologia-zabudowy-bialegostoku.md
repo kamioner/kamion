@@ -407,3 +407,9 @@ logi, 16 PNG, 14 arkuszy porównawczych do 960 px i pomiary per kamera.
 - Kafel C i 10 pozostałych kafli Białegostoku włączają roof_weathering. Flaga dotyczy pokryć dachów spadzistych.
   Parametry elewacji są w definicjach materiałów i w generatorze modelu. Zmiany używają istniejących tekstur i wariantów
   World PBR. Zestawy tekstur i siatka okien LOD1 pozostają zgodne z ADR 0184.
+
+## Dopisek codex-barn-yard-p2-s25 (28.11): klepiska przy wrotach
+
+W `dk65-goniadzka` zabudowania gospodarcze miały czyste przejście ściany w trawnik. Generator przekazuje współrzędne wrót z reguły elewacji `rural_outbuildings`. Pas ubitej ziemi przed wrotami ma 3–6 m głębokości przed przycięciem (`WORKING_VALUE`). Dwie koleiny prowadzą do istniejącej drogi lub paved/driveway, jeśli między wrotami a celem mieści się przejazd. Lokalne wykluczenia obejmują pola, drogi, zabudowę, nawierzchnie i płoty. Kępy przy ścianach i narożach wykorzystują m.in. liściaste komórki szczawiu i bylicy z istniejącego atlasu.
+
+Klepisko i koleiny zajmują kanał A maski gruntu `terrain_grass`. Karty High są dodawane tylko tam, gdzie obydwa trójkąty trafiają do chunku z istniejącym prymitywem `banks/verge_tufts`. Pomiar w pamięci przed/po dał 13 → 13 prymitywów atlasu (`knyszyn-w`) oraz 8 → 8 (`dk65-07`). Rzuty kontrolne i zestawienie trójkątów w `artifacts/codex-barn-yard-p2-s25/`. Widok z kabiny i draw calle w Unity pozostają `UNVERIFIED`.
