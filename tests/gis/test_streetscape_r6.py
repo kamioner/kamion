@@ -110,10 +110,12 @@ def test_hedge_reads_as_plants_not_a_box():
     assert sprig[:, 2].max() > shell[:, 2].max() + 0.03          # shoots break the top silhouette
     top = shell[shell[:, 2] > 0.5]
     assert np.std(top[:, 2]) > 0.02                              # lumpy, not a flat slab
-    # ADR 0060 (review r7 N-4): clipped berberis = a straight cut face, no "sausage" lumps along it
-    ring = shell[(np.abs(shell[:, 1] - 0.8) > 0.7) & (np.abs(shell[:, 2] - 0.3 * 0.7) < 0.02)
+    # agy-berberis-p1-s25 (CRITIC.md P1): berberis has irregular bush clumps/gaps on sides & top and base-to-top AO
+    ring = shell[(np.abs(shell[:, 1] - 0.8) > 0.65) & (np.abs(shell[:, 2] - 0.32 * 0.7) < 0.08)
                  & (shell[:, 0] > 1.0) & (shell[:, 0] < 11.0)]
-    assert len(ring) > 20 and np.ptp(np.abs(ring[:, 1] - 0.8)) < 0.05
+    assert len(ring) > 20 and np.ptp(np.abs(ring[:, 1] - 0.8)) > 0.08
+    shell_parts = [p for p in buf.parts if p.mat == "hedge_shell_berberis" and p.COL is not None]
+    assert shell_parts and np.mean(np.linalg.norm(shell_parts[0].COL[:, :3] * 2 - 1, axis=1)) < 0.95
     assert 500 < st["tris"] < 6000                               # 12 m hedge: budget per metre ~40-500 tris
 
 

@@ -29,12 +29,12 @@ SPRIG_CELL_M = 0.30         # m per sprig atlas cell (square)
 
 # leaf colour (sRGB), leaf length m, leaf width / length, drawing kind
 SPECIES = {
-    # Berberis thunbergii 'Atropurpurea': obovate 1-3 cm, purple-red to brown-red, a few scarlet ones
-    # tip: young shoot leaves above the last cut are lighter and more copper (photo: orange-brown highlights on the top
-    # and the ends; ADR 0060, review r7 N-4), share of the outer leaves; deep: darkening of the inner leaves
-    "berberis": dict(col=(92, 46, 40), alt=[((112, 52, 36), 0.10), ((70, 38, 36), 0.25)], leaf=(0.012, 0.028),
-                     ratio=0.55, kind="obovate", clumps=340, per_clump=(7, 14), cover=0.62,
-                     tip=((146, 88, 64), 0.4), deep=0.45, sprig_base=0.85),
+    # Berberis thunbergii 'Atropurpurea': obovate 1.2-3.2 cm leaves in rich burgundy-crimson / purple-red with
+    # brighter copper-red outer shoots; slightly larger clustered twigs and lower shell coverage (0.56-0.60) so gaps
+    # read as real foliage rather than a solid bark-wrapped block.
+    "berberis": dict(col=(96, 32, 34), alt=[((124, 42, 36), 0.22), ((66, 22, 26), 0.28)], leaf=(0.015, 0.034),
+                     ratio=0.58, kind="obovate", clumps=165, per_clump=(7, 12), cover=0.58,
+                     tip=((168, 72, 48), 0.42), deep=0.52, sprig_base=0.72, sprig_peaks=(4, 8), sprig_twigs=(2, 5)),
     # Ligustrum vulgare: lanceolate 3-5 cm, dark glossy green, opposite pairs
     "privet": dict(col=(54, 72, 36), alt=[((70, 88, 42), 0.2), ((40, 56, 30), 0.25)], leaf=(0.028, 0.05),
                    ratio=0.38, kind="lanceolate", clumps=150, per_clump=(6, 10), cover=0.62),
@@ -158,27 +158,32 @@ def sprigs(sp, n=256, seed=0):
         Lmax = S["leaf"][1] * px_m
         lo, hi = 0.08 * n + 0.5 * Lmax, 0.92 * n - 0.5 * Lmax
         items = []
-        # leafy tuft under a ragged top outline (3-6 shoot peaks): dense enough to read at 5-30 m, where single
-        # twigs vanish in the mips (iteration 1: the shoots were invisible in the WorldC frames)
+        # leafy tuft under a ragged branching outline (4-7 shoot peaks + wider lateral fanning): dense enough to break
+        # the hedge silhouette at 5-30 m while keeping clear alpha gaps between shoots
         xs = np.arange(n)
         top = np.full(n, float(n))
-        for _ in range(int(rng.integers(3, 7))):
-            cx, hgt, wd = n * rng.uniform(0.2, 0.8), n * rng.uniform(0.35, 0.85), n * rng.uniform(0.07, 0.16)
-            top = np.minimum(top, n - hgt * np.exp(-0.5 * ((xs - cx) / wd) ** 2) - n * 0.12)
-        top = np.clip(top, 0.08 * n + 0.5 * Lmax, n)
-        for _ in range(int(220 * (0.028 / S["leaf"][1]) ** 1.2) + 20):
+        p_lo, p_hi = S.get("sprig_peaks", (3, 7))
+        for _ in range(int(rng.integers(p_lo, p_hi))):
+            cx = n * rng.uniform(0.16, 0.84)
+            hgt = n * rng.uniform(0.40, 0.88)
+            wd = n * rng.uniform(0.065, 0.14)
+            top = np.minimum(top, n - hgt * np.exp(-0.5 * ((xs - cx) / wd) ** 2) - n * 0.10)
+        top = np.clip(top, 0.07 * n + 0.5 * Lmax, n)
+        n_tuft = int(220 * (0.028 / S["leaf"][1]) ** 1.2) + 20
+        for _ in range(n_tuft):
             px = rng.uniform(lo, hi)
             yt = top[int(px)]
             if yt >= n - 4:
                 continue
-            py = yt + (n - yt) * rng.uniform(0, 1) ** 1.6
+            py = yt + (n - yt) * rng.uniform(0, 1) ** 1.5
             lit = 1.0 - 0.6 * (py - yt) / max(n - yt, 1)
             items.append(("leaf", (px, py), (rng.uniform(*S["leaf"]) * px_m, -math.pi / 2 + rng.uniform(-1.4, 1.4), lit)))
         items.sort(key=lambda t: -t[1][1] if t[0] == "leaf" else 0)       # lower (deeper) leaves first
-        for _ in range(int(rng.integers(1, 3))):
-            bx = x0 + n * rng.uniform(0.32, 0.68)
-            a = -math.pi / 2 + rng.uniform(-0.6, 0.6)
-            ln = (n * 0.9 - Lmax) * rng.uniform(0.4, 0.95)
+        t_lo, t_hi = S.get("sprig_twigs", (1, 3))
+        for _ in range(int(rng.integers(t_lo, t_hi))):
+            bx = x0 + n * rng.uniform(0.24, 0.76)
+            a = -math.pi / 2 + rng.uniform(-0.75, 0.75)
+            ln = (n * 0.90 - Lmax) * rng.uniform(0.45, 0.95)
             tip = (bx + ln * math.cos(a), y0 + n - 2 + ln * math.sin(a))
             items.append(("twig", (bx, y0 + n - 2), tip))
             for s in np.linspace(0.05, 1.0, int(rng.integers(14, 24))):

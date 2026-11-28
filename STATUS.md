@@ -278,3 +278,8 @@
 - Podpięto próbnik terenu także w geometrii ogrodowej kitu działek. Zweryfikowano 161 testów, w tym wszystkie cztery bramki budżetowe. Obejrzano cztery klatki High z fali 14 i rzut geometrii przed i po.
 - Dowody, pełny pomiar i kolejka: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-floating-plant-s25\WYNIKI.md`.
 - Następny krok lidera: `git merge --no-ff codex-floating-plant-s25` w jego worktree, potem przebudowa i import wg `REBUILD.csv` z priorytetem `dk65-07` oraz odbiór `drive-kozince` High clear i overcast.
+
+### agy-berberis-p1-s25 — P1 żywopłoty berberysu + diagnoza AO
+- Naprawiono `hedge_berberis` (`tools/worldgen/streetscape/plantings.py`, `hedge_textures.py`, `materials.py`, `art-source/world/textures/hedge_{shell,sprig}_berberis.png`, `tests/gis/test_streetscape_r6.py`): usunięto mikro-krawędzie w `_ccw_ring` (aktywując wypełnienie korony i `top_sprigs`), wprowadzono profil `bushy_hedge`, nieregularne kępy i przerwy per segment, większe karty pędów z alfą, `arc_uv`, barwę bordowo-czerwonobrązową z miedzianymi przyrostami oraz AO podstawy w `COLOR_0` (`Kamion/World PlotKit`).
+- Liczby (5 zagonów kafel C): `21 940 → 14 066` tris (`−35,9%`), 3 materiały / 0 nowych draw calli. Testy GIS: 93/93 zielone (w tym `test_budget_0221.py`, `test_typology_0238.py`, `test_world_v31.py`, `test_hero_bridge.py`). Rendery Blender przed/po + diagnoza AO/SSAO: `C:\Users\matma\Documents\Claude\kamion\artifacts\agy-berberis-p1-s25\WYNIKI.md`.
+- Następny krok lidera: `git merge --no-ff agy-berberis-p1-s25`, przebudowa + import `bialystok-industrial-c` po zakończeniu fali 14/15, visual-qa `stretch-04` / `g3a-rondo-bie-approach` oraz decyzja dla diagnozy AO (rekomendacja: Opcja A `contact_spec` dla kontenerów/palet/aut).
