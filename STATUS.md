@@ -264,3 +264,4 @@
 - Następny krok lidera w jego worktree: `git merge --no-ff codex-maize-p1-s25`, potem dodać `knyszyn-w` do fali 15 i potwierdzić obie kamery High clear oraz overcast.
 - 2026-11-28T13:45:18 regen-wave-15-s25 — schemat 2 źródeł streetscape i linie OSM. Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-15-s25/chain.ps1 -Chain A`
 - 2026-11-28T15:06:29 regen-wave-15-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-15-s25/final.ps1`
+- 2026-11-28T15:16:31 regen-wave-15-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-15-s25/final.ps1`
