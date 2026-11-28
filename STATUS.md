@@ -466,3 +466,6 @@
 
 - R2. Visual QA DrivingLab PC High before. clear (kod 0, 28.23 s, 2 PNG), overcast (kod 0, 20.35 s, 2 PNG).
 - Następny krok: `pwsh scripts/build-lab.ps1 -SkipAudio -BuildTarget Win64`.
+
+- R2. BuildLab Win64 (kod 0, 61.18 s). TRAKT prefab: 378848 B.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`.
