@@ -464,3 +464,7 @@
 ### codex-critic-wave15-s25 — raport i przekazanie
 - Krok 3. 6 PASS i 2 FAIL. P1 koloru berberysu w C, Tykocin otwarty z powodu brakujących kadrów. Archiwalne budżety 62/62 PASS. Skopiowano i zweryfikowano 380 plików dowodowych, w tym 316 miniatur VQA i 58 plansz SBS.
 - Następny krok lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-wave15-s25/CRITIC.md`. Otworzyć wskazany SBS berberysu i uzupełnić kamery Tykocina, Knyszyna i Koziniec w fali 16.
+
+## codex-impostor-ultra-s25 — punkt bazowy
+- Przeczytano reguły, ADR 0010/0011/0012/0023/0269 i specyfikację B. Wybrano kafel knyszyn-w z istniejących danych.
+- Następny krok: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase before`.
