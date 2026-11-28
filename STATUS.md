@@ -476,3 +476,7 @@
 ### codex-contact-shadow-r2-s25 — próbka i audyt eksportu
 - Krok 3. Przygotowano odtwarzalną scenę kontrolną w DrivingLab i albedo ze skanu Behaton High. Wersjonowany GLB C ma kontener sprzed opcji A i brak cienia latarni. Dane C wskazują `lamp_9m` w pobliżu kamery Andersa.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-contact-shadow-r2-s25/run-fixture.ps1` (komenda czeka na slot heavy).
+
+### codex-contact-shadow-r2-s25 — pierwsza próba DrivingLab
+- Krok 4. Unity wyrenderowało 16 klatek High. Posadzka diagnostyczna URP Lit klipowała w overcast, więc powtórzyć na Kamion/World PBR ze slotami materiału Behaton. Przywrócono osiem metadanych dźwięku po przebiegu.
+- Następny krok: pwsh -NoProfile -File artifacts/codex-contact-shadow-r2-s25/run-fixture.ps1, po zakończeniu testów.
