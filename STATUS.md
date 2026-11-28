@@ -480,3 +480,7 @@
 ### codex-contact-shadow-r2-s25 — pierwsza próba DrivingLab
 - Krok 4. Unity wyrenderowało 16 klatek High. Posadzka diagnostyczna URP Lit klipowała w overcast, więc powtórzyć na Kamion/World PBR ze slotami materiału Behaton. Przywrócono osiem metadanych dźwięku po przebiegu.
 - Następny krok: pwsh -NoProfile -File artifacts/codex-contact-shadow-r2-s25/run-fixture.ps1, po zakończeniu testów.
+
+### codex-contact-shadow-r2-s25 — testy GIS
+- Krok 5. Oba pliki kontaktu i placu oraz cztery pliki budżetowe dały 79 PASS, 0 SKIP w 80,40 s. Slot heavy zwolniono.
+- Następny krok: pwsh -NoProfile -File artifacts/codex-contact-shadow-r2-s25/run-fixture.ps1 z teksturami High dla Kamion/World PBR.
