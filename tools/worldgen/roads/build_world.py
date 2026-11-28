@@ -1137,7 +1137,9 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
             return float(CH.sample_surface(zc, e0, n0, e, n))
         from streetscape import plots as _PLTk           # axis-driveway-s24: no tufts on the driveway crossings
         _keep = _PLTk.crossing_keepout(w.plot_plan) if getattr(w, "plot_plan", None) else None
-        if VF.build(w.buf, _vsecs, _vrep, zfn=_zfn, keepout=_keep):
+        _posts = [(it["e"], it["n"]) for it in st.get("instances", [])
+                  if str(it.get("p", "")).startswith(("guide_", "sign_"))]
+        if VF.build(w.buf, _vsecs, _vrep, zfn=_zfn, keepout=_keep, posts=_posts):
             w.verge_flora = True
         _vrep["verge_flora"]["ditch_parts_to_terrain"] = VF.tag_for_terrain(_vsecs)
         st["col"] = VF.ditch_colours(st["col"], w.hf, _vsecs, _vrep["verge_flora"])

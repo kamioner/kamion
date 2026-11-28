@@ -300,3 +300,8 @@
 - Następny krok po testach: `Get-Content artifacts/codex-wave16-prep-s25/gis-budgets.log`.
 - Krok 4. Cztery zestawy budżetowe przez wgpy.cmd: 62 passed w 66,73 s. Raport i dowody skopiowano do nadrzędnego artifacts/codex-wave16-prep-s25.
 - Następny krok lidera: `git log --oneline --reverse 3045c6565^..codex-wave16-prep-s25`. Po integracji i zakończeniu fali 15: `pwsh -NoProfile -File scripts/new-agent-worktree.ps1 -Name regen-wave-16-s25 -Base main`.
+
+### agy-verge-garden-p2-s25 — verge_flora (klastrowanie Poissona i kontekst drogi)
+- Zastąpiono jednostajne sloty 0,15 m w `tools/worldgen/streetscape/verge_flora.py` procesem klastrowym Poissona (`_clusters`, `CL_CELL_M=2.0 m`, grupy po 3–7 roślin z przerwami makroskalowymi), dodano modulację gęstości od głębokości rowu, wzmożone kępy przy słupkach `posts` (`build_world.py` przekazuje `guide_*`/`sign_*`) oraz wygaszanie przy zjazdach (`keepout`, `DRIVEWAY_FADE_M=6.0 m`), szeroki rozrzut poprzeczny `lat`, ograniczenie dominacji `dock` na przedniej skarpie i rozjaśnienie podstawy `OCC=(0.86, 1.00)`.
+- Budżet na 3 kaflach (w pamięci): `dk65-07` 4 751 → 4 622 kart (9 502 → 9 244 tris), `dw671-tykocin-03` 899 → 785 kart (1 798 → 1 570 tris), `knyszyn-w` 13 333 → 13 217 kart (26 666 → 26 434 tris). Szybkie testy `test_banks_verges_0324.py`: 8/8 passed. Render kontrolny Blender przed/po obejrzany.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streetscape/preview_small_trees.py artifacts/agy-verge-garden-p2-s25/before_trees young fruit` i poprawa drzewek ogrodowych (`small_trees.py`, `plot_kit.py`, `plantings.py`).

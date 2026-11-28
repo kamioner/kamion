@@ -53,39 +53,47 @@ V_SHORT = VA.V_SHORT             # atlas rows (v from the image bottom): shoulde
 V_TALL = VA.V_TALL
 V_PAD = 0.006
 GRASS = ("tuft", "tuft_dry", "wisp", "flat_dead", "tussock", "tussock_dry", "stalks")
-FORMS_EDGE = (("tuft", 0.34), ("tuft_dry", 0.16), ("rosette", 0.12), ("clover", 0.10), ("flat_dead", 0.10),
-              ("wisp", 0.10), ("hawkbit", 0.04), ("yarrow_low", 0.04))
-FORMS_SLOPE = (("tussock", 0.30), ("tussock_dry", 0.20), ("stalks", 0.18), ("mugwort", 0.09), ("dock", 0.07),
-               ("tansy", 0.06), ("yarrow", 0.06), ("chicory", 0.04))
+FORMS_EDGE = (("tuft", 0.32), ("tuft_dry", 0.18), ("rosette", 0.12), ("clover", 0.12), ("flat_dead", 0.12),
+              ("wisp", 0.08), ("hawkbit", 0.03), ("yarrow_low", 0.03))
+FORMS_SLOPE_FRONT = (("tussock", 0.36), ("tussock_dry", 0.28), ("stalks", 0.20), ("yarrow", 0.06), ("tansy", 0.04),
+                     ("mugwort", 0.03), ("chicory", 0.02), ("dock", 0.01))
+FORMS_SLOPE = (("tussock", 0.30), ("tussock_dry", 0.22), ("stalks", 0.18), ("mugwort", 0.09), ("dock", 0.07),
+               ("tansy", 0.06), ("yarrow", 0.05), ("chicory", 0.03))
 FORMS_BOTTOM = (("tussock", 0.45), ("stalks", 0.25), ("dock", 0.12), ("tussock_dry", 0.10), ("mugwort", 0.08))
 FORMS_BAULK = (("tussock_dry", 0.26), ("tussock", 0.24), ("stalks", 0.22), ("mugwort", 0.12), ("tansy", 0.08),
                ("dock", 0.04), ("yarrow", 0.04))
-FORM_H = {"clover": 0.55, "rosette": 0.8, "flat_dead": 0.5, "hawkbit": 0.9, "stalks": 1.25, "mugwort": 1.3,
-          "tansy": 1.15, "dock": 1.1, "chicory": 1.2, "yarrow": 1.0}      # relative height of a form (grass = 1)
-COLONY_M = 23.0                  # correlation length of the forb colonies along the road
-COLONY_T = 0.55                  # colony noise above this = a stand of one forb
-COLONY_BOOST = 10.0              # weight of the stand's forb inside it
-FORB_OUTSIDE = 0.20              # weight factor of every forb outside its stands
-SLOT_M = 0.15                    # candidate slots along the chainage
-RATE_EDGE = 3.4                  # plants per metre where the density is 1 (mean density ~0.35)
-RATE_SLOPE = 1.8 
-RATE_BOTTOM = 2.3
-DENS_M = (14.0, 47.0)            # the two noise periods of the density
-DENS_T = (0.32, 0.70)            # smoothstep of the mixed noise: below = bare stretch
-SCALE = (0.6, 1.4)               # per-card height scale
-EDGE_OUT_M = 0.9                 # shoulder-edge plants up to this far behind the gravel (needs the ground height)
+FORM_H = {"clover": 0.50, "rosette": 0.78, "flat_dead": 0.45, "hawkbit": 0.88, "stalks": 1.25, "mugwort": 1.28,
+          "tansy": 1.15, "dock": 1.08, "chicory": 1.18, "yarrow": 0.98}      # relative height of a form (grass = 1)
+COLONY_M = 16.0                  # correlation length of the forb colonies along the road
+COLONY_T = 0.56                  # colony noise above this = a stand of one forb
+COLONY_BOOST = 3.2               # moderate stand boost (10.0 turned 23 m stretches into a single-species soldier line)
+FORB_OUTSIDE = 0.35              # weight factor of every forb outside its stands
+CL_CELL_M = 2.0                  # Poisson cluster cell size along the global chainage
+CL_SPAN_M = (0.45, 1.75)         # longitudinal spread (radius) of one clump
+CL_N_EDGE = (3, 7)               # plants per clump on the shoulder edge
+CL_N_SLOPE = (3, 6)              # plants per clump on the ditch slopes
+CL_N_BOTTOM = (3, 7)             # plants per clump in the ditch bottom
+CL_PROB_EDGE = 0.62              # baseline cluster probability per CL_CELL_M cell (modulated by macro density & context)
+CL_PROB_SLOPE = 0.54
+CL_PROB_BOTTOM = 0.62
+POST_RADIUS_M = 3.0              # unmown clump boost around guide posts / sign posts
+DRIVEWAY_FADE_M = 6.0            # mowing/wear fade distance around driveway crossings (keepout)
+DENS_M = (11.0, 34.0)            # the two macro noise periods of the density
+DENS_T = (0.34, 0.74)            # smoothstep of the mixed noise: below = bare 8-20 m gaps
+SCALE = (0.45, 1.45)             # per-card height scale (wider spread breaks uniform heights)
+EDGE_OUT_M = 0.95                # shoulder-edge plants up to this far behind the gravel (needs the ground height)
 CROSS_SHARE = 0.25               # tall plants with a second card across the first (volume from the side)
-TONE = (0.78, 1.04)              # per-card brightness (foliage occlusion scale)
-H_EDGE = (0.14, 0.38)
-H_SLOPE = (0.22, 0.50)
-H_SLOPE_MAX = 0.75               # cap of a slope plant (scale x form)
-H_BOTTOM = (0.45, 0.90)
-W_CARD = (0.50, 0.95)
-EDGE_REACH_M = 0.42              # how far a shoulder-edge tuft may stand on the gravel (from its outer edge)
+TONE = (0.86, 1.06)              # per-card brightness (foliage occlusion scale)
+H_EDGE = (0.11, 0.34)
+H_SLOPE = (0.18, 0.48)
+H_SLOPE_MAX = 0.72               # cap of a slope plant (scale x form)
+H_BOTTOM = (0.40, 0.88)
+W_CARD = (0.42, 1.05)
+EDGE_REACH_M = 0.45              # how far a shoulder-edge tuft may stand on the gravel (from its outer edge)
 PATCH_M = 14.0                   # correlation length of the density patches along the road
 MIN_DITCH_M = 0.22               # shallower "ditches" (flat verges) get no tall bottom grass
 SINK_M = 0.05                    # card foot below the surface
-OCC = (0.76, 0.98)             # r4: 0.62 at the foot read as a dark clone on the lighter sward (critic build #8)
+OCC = (0.86, 1.00)             # softened foot occlusion: avoids dark triangular blotches in overcast (CRITIC #2)
 NODE_R_M = 0.9                   # ground-mask nodes painted around the ditch bottom line
 
 
@@ -282,6 +290,14 @@ class _Sec:
             out.append(X[j] * (1 - w) + X[j + 1] * w)
         return out[0] * (1 - t) + out[1] * t
 
+    def at_ch_frac(self, ch0, ch1, t):
+        """Approximate plan position of the shoulder outer edge at fraction t between chainage ch0 and ch1."""
+        sc = ch0 + t * (ch1 - ch0)
+        k = int(min(max(np.searchsorted(self.ch, sc, side="right") - 1, 0), len(self.ch) - 2))
+        L = max(float(self.ch[k + 1] - self.ch[k]), 1e-6)
+        f = min(max((sc - float(self.ch[k])) / L, 0.0), 1.0)
+        return self.X[k, 1, :2] * (1.0 - f) + self.X[k + 1, 1, :2] * f
+
     def frame(self, k):
         """Unit (along, outward) plan vectors of segment k."""
         a = self.X[k + 1, 1, :2] - self.X[k, 1, :2]
@@ -325,35 +341,71 @@ def _card(sec, k, t, lat, ang, w, h, form, key, V, UV, C, T, zfn=None):
     T += [(n0, n0 + 1, n0 + 3), (n0, n0 + 3, n0 + 2)]
 
 
-def _slots(ch0, ch1, src, zone):
-    """Candidate positions (chainage, slot index) of one zone between two chainages: one jittered point per SLOT_M
-    slot of the GLOBAL chainage - the scatter does not know the mesh stations."""
-    q = int(math.floor(ch0 / SLOT_M))
-    while q * SLOT_M < ch1:
-        sc = (q + _h(src, zone, q, "j")) * SLOT_M
-        if ch0 <= sc < ch1:
-            yield sc, q
-        q += 1
+def _clusters(ch0, ch1, src, zone, cl_prob, n_range, sec, seg_mask, keepout=None, post_kd=None, depth_fn=None):
+    """Poisson-clustered plant positions along global chainage between ch0 and ch1.
+    Clusters produce natural tufts separated by bare gaps, boosted near ditches / guide posts and thinned near driveways."""
+    q0 = int(math.floor((ch0 - CL_SPAN_M[1] - 0.5) / CL_CELL_M))
+    q1 = int(math.floor((ch1 + CL_SPAN_M[1] + 0.5) / CL_CELL_M))
+    for qc in range(q0, q1 + 1):
+        sc_c = (qc + 0.1 + 0.8 * _h(src, zone, qc, "cc")) * CL_CELL_M
+        dens = _density(src, zone, sc_c)
+        # Map global cluster centre onto segment [ch0, ch1] when nearby to evaluate context (posts, driveways, ditch)
+        t_ctx = min(max((sc_c - ch0) / max(ch1 - ch0, 1e-6), 0.0), 1.0)
+        ctx_pt = sec.at_ch_frac(ch0, ch1, t_ctx)
+        post_boost = 1.0
+        if post_kd is not None and ctx_pt is not None:
+            d_post, _ = post_kd.query(ctx_pt[:2])
+            if d_post < POST_RADIUS_M:
+                post_boost = 1.0 + 1.4 * (1.0 - d_post / POST_RADIUS_M)
+        drive_mul = 1.0
+        if keepout is not None and ctx_pt is not None:
+            from shapely.geometry import Point
+            d_ko = float(keepout.distance(Point(float(ctx_pt[0]), float(ctx_pt[1]))))
+            if d_ko < DRIVEWAY_FADE_M:
+                # Fade out density on the mown approach (0.5..6 m), while leaving raw keepout hits to be culled cleanly
+                drive_mul = 0.60 if d_ko < 0.25 else (0.20 + 0.80 * (d_ko / DRIVEWAY_FADE_M) ** 1.3)
+        ditch_mul = depth_fn(t_ctx) if depth_fn is not None else 1.0
+        prob = min(0.95, cl_prob * (0.20 + 0.80 * dens) * post_boost * drive_mul * ditch_mul)
+        if post_boost > 1.3 and _h(src, zone, qc, "cp") < 0.75:
+            pass
+        elif _h(src, zone, qc, "cp") >= prob:
+            continue
+        span = CL_SPAN_M[0] + (CL_SPAN_M[1] - CL_SPAN_M[0]) * _h(src, zone, qc, "cw")
+        n_lo, n_hi = n_range
+        n_plants = n_lo + int(round((n_hi - n_lo) * (0.4 * dens + 0.6 * _h(src, zone, qc, "cn"))))
+        if post_boost > 1.3:
+            n_plants = min(n_hi + 2, n_plants + 2)
+        if drive_mul < 0.45:
+            n_plants = max(1, n_plants // 2)
+        cl_lat_bias = _h(src, zone, qc, "cl")  # shared lateral band anchor with per-plant jitter inside clump
+        for m in range(n_plants):
+            key = (src, zone, qc, m)
+            # Irregular placement inside cluster: core + scattered outliers
+            u_off = _h(*key, "ds")
+            ds = (u_off - 0.5) * 2.0 * span * (0.65 + 0.35 * _h(*key, "dr"))
+            sc = sc_c + ds
+            if ch0 <= sc < ch1:
+                yield sc, key, dens, cl_lat_bias
 
 
 def _scale(key):
-    """Per-card height scale SCALE[0] .. SCALE[1], most plants near 1."""
+    """Per-card height scale SCALE[0] .. SCALE[1], wide distribution."""
     u = _h(*key, "sc")
-    return SCALE[0] + (SCALE[1] - SCALE[0]) * (0.5 + 0.5 * math.copysign(abs(2.0 * u - 1.0) ** 1.4, u - 0.5))
+    return SCALE[0] + (SCALE[1] - SCALE[0]) * (0.5 + 0.5 * math.copysign(abs(2.0 * u - 1.0) ** 1.15, u - 0.5))
 
 
 def _turn(key, spread):
-    """Card turn from the outward direction: mostly across the road (the driver sees faces), any angle for the rest."""
-    if _h(*key, "o") < 0.72:
+    """Card turn from the outward direction: rotated freely inside clumps so cards never stand in parallel rows."""
+    if _h(*key, "o") < 0.42:
         return (_h(*key, "a") - 0.5) * 2.0 * spread
     return _h(*key, "a") * math.pi
 
 
-def build(buf, secs, report=None, layer=LAYER, zfn=None, keepout=None):
-    """Grass / forb cards of every kerbless side strip (see the module docstring, 4.; scatter r5). zfn(e, n): terrain
-    height - lets the shoulder-edge plants of a flat verge stand behind the gravel. keepout: shapely geometry (plan)
-    where no card stands - the paved driveway crossings over the verge / ditch (axis-driveway-s24: tall forbs stood on
-    the paving and read as sticks in the mirror). Returns the triangle count."""
+def build(buf, secs, report=None, layer=LAYER, zfn=None, keepout=None, posts=None):
+    """Grass / forb cards of every kerbless side strip (see the module docstring, 4.; clustered scatter). zfn(e, n):
+    terrain height - lets the shoulder-edge plants of a flat verge stand behind the gravel. keepout: shapely geometry
+    (plan) where no card stands - the paved driveway crossings over the verge / ditch. posts: optional iterable of
+    (e, n) points for guide / sign posts where unmown clumps thicken. Returns the triangle count."""
     import shapely
     ntri = 0
     ncard = {"edge": 0, "slope": 0, "bottom": 0}
@@ -362,6 +414,12 @@ def build(buf, secs, report=None, layer=LAYER, zfn=None, keepout=None):
         shapely.prepare(keepout)
     else:
         keepout = None
+    post_kd = None
+    if posts:
+        from scipy.spatial import cKDTree
+        pts_arr = np.asarray([(float(p[0]), float(p[1])) for p in posts], float)
+        if len(pts_arr):
+            post_kd = cKDTree(pts_arr)
     forms = {}
     for s in secs:
         X = s["X"]
@@ -382,73 +440,94 @@ def build(buf, secs, report=None, layer=LAYER, zfn=None, keepout=None):
             ncard[zone] += 1
             forms[form] = forms.get(form, 0) + 1
             if form in VA.TALL_FORMS and _h(*key, "x") < CROSS_SHARE:
-                _card(sec, k, x / L, lat, ang + math.pi / 2 + (_h(*key, "b") - 0.5) * 0.8, w, h * 0.92, form,
+                _card(sec, k, x / L, lat, ang + math.pi / 2 + (_h(*key, "b") - 0.5) * 0.9, w, h * 0.90, form,
                       key + ("x",), V, UV, C, T, zfn=zfn)
                 ncard[zone] += 1
 
+        # Precompute segment index -> boundary fade for culled segments (~seg) near junctions / driveways
+        seg_active = s["seg"]
+        seg_fade = np.ones(len(X) - 1, float)
         for k in range(len(X) - 1):
-            if not s["seg"][k]:
+            if not seg_active[k]:
+                continue
+            # Check nearby inactive segments within ~4 m
+            d_cut = 99.0
+            for kk in range(max(0, k - 3), min(len(X) - 1, k + 4)):
+                if not seg_active[kk]:
+                    d_cut = min(d_cut, abs(sec.ch[k] - sec.ch[kk]))
+            if d_cut < 4.0:
+                seg_fade[k] = 0.25 + 0.75 * (d_cut / 4.0)
+
+        for k in range(len(X) - 1):
+            if not seg_active[k]:
                 continue
             ch0, ch1 = float(sec.ch[k]), float(sec.ch[k + 1])
             L = ch1 - ch0
             if L < 0.2:
                 continue
+            cut_mul = seg_fade[k]
             ug = float(min(sec.u[k][1], sec.u[k + 1][1]))               # gravel width
-            # ---- shoulder edge: low plants in a band over the gravel edge
+            # ---- shoulder edge: low plants in natural tufts across a wider band (not a single ruler line)
             if ug > 0.15:
                 behind = EDGE_OUT_M if (zfn is not None or s["ditch"]) else 0.0
                 if s["ditch"]:
-                    behind = min(behind, max(float(min(sec.u[k][2], sec.u[k + 1][2])) - ug - 0.1, 0.0))
-                for sc, q in _slots(ch0, ch1, src, "e"):
-                    key = (src, "e", q)
-                    dens = _density(src, "e", sc)
-                    if _h(*key, "k") >= dens * RATE_EDGE * SLOT_M:
-                        continue
-                    reach = min(EDGE_REACH_M * (0.3 + 0.7 * _vnoise(src + ":r", sc, 6.0)), 0.6 * ug)
-                    v = _h(*key, "l")
-                    lat = ug - reach * (1.0 - v / 0.4) if v < 0.4 else ug + behind * ((v - 0.4) / 0.6) ** 1.3
+                    behind = min(behind, max(float(min(sec.u[k][2], sec.u[k + 1][2])) - ug - 0.05, 0.0))
+                for sc, key, dens, cl_lat in _clusters(
+                    ch0, ch1, src, "e", CL_PROB_EDGE * cut_mul, CL_N_EDGE,
+                    sec, seg_active, keepout=keepout, post_kd=post_kd,
+                    depth_fn=lambda _: (0.85 + 0.30 * min(float(max(X[k, 1, 2] - X[k, 2, 2], 0.0)) / 0.55, 1.0)) if s["ditch"] else 0.75
+                ):
+                    reach = min(EDGE_REACH_M * (0.25 + 0.75 * _vnoise(src + ":r", sc, 6.0)), 0.65 * ug)
+                    # Blend clump anchor with wide per-plant scatter across [ug - reach, ug + behind]
+                    v = min(max(0.45 * cl_lat + 0.55 * _h(*key, "l"), 0.0), 1.0)
+                    lat = ug - reach * (1.0 - v / 0.42) if v < 0.42 else ug + behind * ((v - 0.42) / 0.58)
                     form = pick_form(FORMS_EDGE, src, sc, _h(*key, "f"))
                     sc_ = _scale(key)
-                    h = (H_EDGE[0] + (H_EDGE[1] - H_EDGE[0]) * _h(*key, "h") * (0.5 + 0.5 * dens)) * sc_ * FORM_H.get(form, 1.0)
+                    h = (H_EDGE[0] + (H_EDGE[1] - H_EDGE[0]) * _h(*key, "h") * (0.45 + 0.55 * dens)) * sc_ * FORM_H.get(form, 1.0)
                     h = min(max(h, H_EDGE[0]), H_EDGE[1] * 1.15)
-                    w = (W_CARD[0] + (0.75 - W_CARD[0]) * _h(*key, "w")) * (0.8 + 0.25 * sc_)
-                    put("edge", k, sc - ch0, L, lat, _turn(key, 1.1), w, h, form, key)
+                    w = (W_CARD[0] + (0.82 - W_CARD[0]) * _h(*key, "w")) * (0.78 + 0.26 * sc_)
+                    put("edge", k, sc - ch0, L, lat, _turn(key, 1.3), w, h, form, key)
             if not s["ditch"]:
                 continue
             ub0 = float(max(sec.u[k][2], sec.u[k + 1][2]))
             ub1 = float(min(sec.u[k][3], sec.u[k + 1][3]))
             uc = float(min(sec.u[k][4], sec.u[k + 1][4]))
             depth = float(min(X[k, 1, 2] - X[k, 2, 2], X[k + 1, 1, 2] - X[k + 1, 2, 2]))
-            # ---- slopes: medium plants in groups, stands of forbs
-            for sc, q in _slots(ch0, ch1, src, "s"):
-                key = (src, "s", q)
-                dens = _density(src, "s", sc)
-                if _h(*key, "k") >= dens * RATE_SLOPE * SLOT_M:
-                    continue
-                front = _h(*key, "f") < 0.5
-                lo, hi = (ug + 0.15, ub0) if front else (ub1, uc - 0.1)
+            ditch_scale = min(max(0.45 + 0.85 * (depth / 0.55), 0.45), 1.30)
+            # ---- slopes: clustered tufts & mixed forbs (fewer upright dark docks right along front edge)
+            for sc, key, dens, cl_lat in _clusters(
+                ch0, ch1, src, "s", CL_PROB_SLOPE * cut_mul, CL_N_SLOPE,
+                sec, seg_active, keepout=keepout, post_kd=post_kd,
+                depth_fn=lambda _: ditch_scale
+            ):
+                front = _h(*key, "f") < 0.45
+                lo, hi = (ug + 0.12, ub0 + 0.10) if front else (ub1 - 0.08, uc - 0.08)
                 if hi - lo <= 0.25:
                     continue
-                lat = lo + (hi - lo) * _h(*key, "l")
-                form = pick_form(FORMS_SLOPE, src, sc, _h(*key, "fm"))
+                u_lat = min(max(0.50 * cl_lat + 0.50 * _h(*key, "l"), 0.0), 1.0)
+                lat = lo + (hi - lo) * u_lat
+                table = FORMS_SLOPE_FRONT if front else FORMS_SLOPE
+                form = pick_form(table, src, sc, _h(*key, "fm"))
                 sc_ = _scale(key)
-                h = (H_SLOPE[0] + (H_SLOPE[1] - H_SLOPE[0]) * _h(*key, "h")) * sc_ * (0.85 + 0.4 * dens) * FORM_H.get(form, 1.0)
+                h = (H_SLOPE[0] + (H_SLOPE[1] - H_SLOPE[0]) * _h(*key, "h")) * sc_ * (0.80 + 0.40 * dens) * FORM_H.get(form, 1.0)
                 h = min(max(h, H_SLOPE[0]), H_SLOPE_MAX)
-                w = (W_CARD[0] + (W_CARD[1] - W_CARD[0]) * _h(*key, "w")) * (0.8 + 0.25 * sc_)
-                put("slope", k, sc - ch0, L, lat, _turn(key, 0.8), w, h, form, key)
-            # ---- bottom: tall grass / sedge / dock in the damp patches
+                w = (W_CARD[0] + (W_CARD[1] - W_CARD[0]) * _h(*key, "w")) * (0.78 + 0.26 * sc_)
+                put("slope", k, sc - ch0, L, lat, _turn(key, 1.05), w, h, form, key)
+            # ---- bottom: tall grass / sedge / dock in damp clustered patches
             if depth < MIN_DITCH_M or not s["seg_bottom"][k] or ub1 - ub0 < 0.05:
                 continue
-            for sc, q in _slots(ch0, ch1, src, "b"):
-                key = (src, "b", q)
-                dens = 0.25 + 0.75 * _density(src, "b", sc)
-                if _h(*key, "k") >= dens * RATE_BOTTOM * SLOT_M * 0.6:
-                    continue
-                lat = ub0 + (ub1 - ub0) * (0.2 + 0.6 * _h(*key, "l"))
+            for sc, key, dens, cl_lat in _clusters(
+                ch0, ch1, src, "b", CL_PROB_BOTTOM * cut_mul, CL_N_BOTTOM,
+                sec, seg_active, keepout=keepout, post_kd=post_kd,
+                depth_fn=lambda _: ditch_scale
+            ):
+                u_lat = min(max(0.45 * cl_lat + 0.55 * _h(*key, "l"), 0.0), 1.0)
+                lat = ub0 + (ub1 - ub0) * (0.12 + 0.76 * u_lat)
                 form = pick_form(FORMS_BOTTOM, src, sc, _h(*key, "fm"))
-                h = (H_BOTTOM[0] + (H_BOTTOM[1] - H_BOTTOM[0]) * _h(*key, "h")) * (0.75 + 0.35 * dens)
+                sc_ = _scale(key)
+                h = (H_BOTTOM[0] + (H_BOTTOM[1] - H_BOTTOM[0]) * _h(*key, "h")) * (0.72 + 0.36 * dens) * (0.82 + 0.22 * sc_)
                 w = W_CARD[0] + (W_CARD[1] - W_CARD[0]) * _h(*key, "w")
-                put("bottom", k, sc - ch0, L, lat, _turn(key, 0.45), w, h, form, key)
+                put("bottom", k, sc - ch0, L, lat, _turn(key, 0.75), w, h, form, key)
         if T:
             buf.add(layer, MAT, np.asarray(V), np.asarray(UV), np.asarray(T), src="verge_flora:" + src,
                     COL=np.asarray(C))
