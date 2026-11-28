@@ -477,3 +477,7 @@
 ## Krok 1 — grupa mipmap
 - Unity 6000.3.28f1 utworzyło TreeImpostorAlbedo przez API. Diff zawiera wyłącznie nazwę grupy i cztery wpisy OffsetGlobalLimit z biasem 0.
 - Następny krok po zmianie importera i tierów: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase tests`.
+
+## Krok 2 — import albedo
+- Atlas drzewa o szerokości źródłowej 4096 trafia do grupy z override Standalone 4096 DXT5. Młodnik, normalne i override Android zachowują swoje ustawienia.
+- Następny krok po konfiguracji tierów: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase tests`.
