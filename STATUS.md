@@ -457,3 +457,8 @@
 
 - Krok 1. Przejrzano reguły i dopiski ADR 0023/0308/0352. Kod ustawia importowy limit 2048 dla albedo na PC. Dalszy audyt rozróżni import, mipmapy profilu i liczbę atlasów.
 - Następny krok: `rg -n 'textureMipmapLimit|ImpostorMaxSize|streamingMipmaps' game/Assets/_Project`.
+
+### codex-impostor-albedo-s25 — inwentaryzacja i oględziny
+
+- Krok 2. 54/54 kafle, 3 456 zgodnych SHA-256 plików instancji. Pełne albedo zwiększa ładunek BC3 o 84–96 MiB/kafel i 5 172 MiB w katalogu. Obejrzano 16 archiwalnych ujęć High w dwóch pogodach. Cztery pliki budżetowe: 62/62 PASS.
+- Następny krok: `Get-Content artifacts/codex-impostor-albedo-s25/pomiar.txt` i zapis wariantów oraz planu A/B w WYNIKI.md.
