@@ -460,3 +460,6 @@
 - Następny krok po potwierdzeniu uruchomienia Unity: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` pod slotem heavy.
 - Krok 3. Obejrzano referencyjne PNG PC High clear i overcast. W trzech logach Win64 z fali 16 dla Knyszyna-S nie znaleziono `Shader error` ani `error CS`. Potwierdzono obecny FBX kabiny i brak generowanego prefabu TRAKT. Zapisano raport z ograniczeniami w obu katalogach artefaktów.
 - Następny krok po potwierdzeniu: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-verify-s25`, następnie `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`, zwolnienie slotu w `finally`.
+
+- R2 krok 1. EditMode Win64: 1703 razem, 1553 zaliczonych, 0 błędów, 150 pominiętych. Kod 0, czas ścienny 335.88 s.
+- Następny krok pod slotem heavy: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -Lighting clear -BuildTarget Win64` i analogiczny overcast, potem `pwsh scripts/build-lab.ps1 -SkipAudio -BuildTarget Win64`.
