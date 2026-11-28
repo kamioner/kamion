@@ -456,3 +456,7 @@
 ## codex-critic-wave15-s25 — inwentarz i przygotowanie
 - Krok 1. Przeczytano reguły i wzór fali 14. Sparowano 158/158 kadrów High z fali 15, przygotowano miniatury PIL 960 × 540 i plansze przed/po, odczytano statystyki wszystkich kamer.
 - Następny krok: `Get-ChildItem artifacts/codex-critic-wave15-s25/sbs -Recurse -Filter *.jpg`.
+
+### codex-critic-wave15-s25 — ocena obrazu
+- Krok 2. Obejrzano 40 par SBS z 20 kamer w clear i overcast, w tym cały zestaw siedmiu punktów poza C, oraz detale i cztery lokalne zdjęcia Tykocina. Powtarzalna regresja koloru berberysu w C. Pokrycie kościoła, mostu, kukurydzy i LOD terenowych pozostaje otwarte.
+- Następny krok: `Get-ChildItem artifacts/codex-critic-wave15-s25 -Filter *.md`.
