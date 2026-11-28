@@ -516,3 +516,6 @@
 
 - Krok 7. Win64 PlayMode 4/4. Low i High podczas cofania: 2 aktywne kamery klasy IV przy ON, zero renderów przez 24 klatki przy OFF. Obejrzano porównania High clear/overcast oraz kadry Boot i cofania.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 8. Budżety GIS 62/62 (67,48 s). Niezależny visual-critic: PASS. Raport i dowody w `artifacts/codex-settings-ui-s25/WYNIKI.md` oraz w katalogu artefaktów repo głównego.
+- Następny krok lidera: `git diff 03db9575a..codex-settings-ui-s25`, potem próba Boot → przypisanie klawisza i pada → cofanie Low/High w playerze #11.
