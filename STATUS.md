@@ -480,3 +480,6 @@
 
 - Krok 5. Obejrzano cztery pary finalnych PNG PC High. Pomarańczowy pas znika w clear i overcast, a R ≥ 220 w masce kontrolnej spada z 31–39% do 0%. Wzorcowy mesh ma nadal 2 228 trójkątów.
 - Następny krok: `Get-Content artifacts/codex-berberis-glow-s25/pytest-budgets.log,artifacts/codex-berberis-glow-s25/pytest-hedges.log`.
+
+- Krok 6. Testy budżetowe 62/62, testy żywopłotów i zieleni 25/25 przez wgpy.cmd. Niezależna ocena potwierdziła PASS dla P1 w scenie kontrolnej. Dowody i raport zapisano w katalogu zadania.
+- Następny krok lidera po integracji i fali 16: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`, następnie import i High clear/overcast według WYNIKI.md.
