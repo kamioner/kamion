@@ -110,13 +110,30 @@ def test_hedge_reads_as_plants_not_a_box():
     assert sprig[:, 2].max() > shell[:, 2].max() + 0.03          # shoots break the top silhouette
     top = shell[shell[:, 2] > 0.5]
     assert np.std(top[:, 2]) > 0.02                              # lumpy, not a flat slab
-    # agy-berberis-p1-s25 (CRITIC.md P1): berberis has irregular bush clumps/gaps on sides & top and base-to-top AO
+    # Berberis has irregular bush clumps and gaps on its sides and top.
     ring = shell[(np.abs(shell[:, 1] - 0.8) > 0.65) & (np.abs(shell[:, 2] - 0.32 * 0.7) < 0.08)
                  & (shell[:, 0] > 1.0) & (shell[:, 0] < 11.0)]
     assert len(ring) > 20 and np.ptp(np.abs(ring[:, 1] - 0.8)) > 0.08
-    shell_parts = [p for p in buf.parts if p.mat == "hedge_shell_berberis" and p.COL is not None]
-    assert shell_parts and np.mean(np.linalg.norm(shell_parts[0].COL[:, :3] * 2 - 1, axis=1)) < 0.95
     assert 500 < st["tris"] < 6000                               # 12 m hedge: budget per metre ~40-500 tris
+
+
+def test_berberis_material_matches_furniture_vertex_layout():
+    """Hedge furniture omits UV1, so the leaf layers must avoid PlotKit's UV1-driven tree tint."""
+    from shapely.geometry import box
+    from roads.meshing import MeshBuf
+    from streetscape import materials, plantings
+
+    buf = MeshBuf()
+    plantings.hedge_mass(buf, box(0, 0, 12, 1.6), lambda e, n: np.zeros_like(e), ("box",), h=0.7)
+    for kind in ("shell", "sprig"):
+        material_id = f"hedge_{kind}_berberis"
+        definition = materials.M[material_id]
+        assert definition["texture"] == material_id
+        assert definition["alpha_cutoff"] == 0.5
+        assert "shader" not in definition                 # textured cutouts default to URP Lit
+        assert not definition.get("vertex_color")
+        parts = [part for part in buf.parts if part.mat == material_id]
+        assert parts and all(part.COL is None and part.UV1 is None for part in parts)
 
 
 def test_osm_hedge_gaps_at_gates_and_species():

@@ -464,3 +464,22 @@
 ### codex-critic-wave15-s25 — raport i przekazanie
 - Krok 3. 6 PASS i 2 FAIL. P1 koloru berberysu w C, Tykocin otwarty z powodu brakujących kadrów. Archiwalne budżety 62/62 PASS. Skopiowano i zweryfikowano 380 plików dowodowych, w tym 316 miniatur VQA i 58 plansz SBS.
 - Następny krok lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-wave15-s25/CRITIC.md`. Otworzyć wskazany SBS berberysu i uzupełnić kamery Tykocina, Knyszyna i Koziniec w fali 16.
+
+## codex-berberis-glow-s25
+- Krok 1. Sprawdzono kontrakt PlotKit: COLOR_0 koduje kierunek i długość (AO), a glTF/Unity zachowują składowe jako dane liniowe. Do porównania pozostają oświetlenie PlotKit i paleta tekstur.
+- Następny krok: `pwsh artifacts/codex-berberis-glow-s25/render-probe.ps1`.
+
+- Krok 2. Visual QA, PC High: stan fali 15 odtwarza jasny pas w clear i overcast. Sama zmiana palety go nie usuwa. Przełączenie skorupy na URP Lit usuwa pas przy tej samej geometrii i starej palecie.
+- Następny krok: `pwsh artifacts/codex-berberis-glow-s25/render-probe.ps1 -Phase neutral-uv1`.
+
+- Krok 3. Ablacja potwierdziła, że jawne UV1=(0,0) wygasza pas przy niezmienionym COLOR_0 i teksturach. Skorupa i pędy wracają do URP Lit, generator pomija zbędne COLOR_0, zregenerowano dwie tekstury i dodano test kontraktu materiału.
+- Następny krok: `pwsh artifacts/codex-berberis-glow-s25/render-probe.ps1 -Phase after`.
+
+- Krok 4. Odtworzono pomiar na płaskim gruncie dla pięciu zagonów C. 14 066 trójkątów i 15 287 wierzchołków przed i po, alfa obu tekstur identyczna piksel w piksel. Zapisano decyzję w aneksie do ADR 0049.
+- Następny krok po Visual QA: `pwsh artifacts/codex-berberis-glow-s25/test-probe.ps1`.
+
+- Krok 5. Obejrzano cztery pary finalnych PNG PC High. Pomarańczowy pas znika w clear i overcast, a R ≥ 220 w masce kontrolnej spada z 31–39% do 0%. Wzorcowy mesh ma nadal 2 228 trójkątów.
+- Następny krok: `Get-Content artifacts/codex-berberis-glow-s25/pytest-budgets.log,artifacts/codex-berberis-glow-s25/pytest-hedges.log`.
+
+- Krok 6. Testy budżetowe 62/62, testy żywopłotów i zieleni 25/25 przez wgpy.cmd. Niezależna ocena potwierdziła PASS dla P1 w scenie kontrolnej. Dowody i raport zapisano w katalogu zadania.
+- Następny krok lidera po integracji i fali 16: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`, następnie import i High clear/overcast według WYNIKI.md.
