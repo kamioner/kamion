@@ -3,8 +3,12 @@ import json
 from pathlib import Path
 
 import numpy as np
+import shapely
 import yaml
 
+from roads import meshing as M
+from streetscape import buildings_mesh as BM
+from streetscape.furniture import SurfaceTop
 from streetscape import monument_kit as MK
 from streetscape import truss_bridge as TB
 from streetscape import tykocin_rynek_0320 as TY
@@ -29,6 +33,9 @@ class Buffer:
 class FakeDeck:
     """Straight level deck running north: half width 4.5 m to the cap edge, cap top 0.2 m above the axis."""
     L = 60.0
+
+    def ribbon_stations(self):
+        return np.arange(0.0, self.L + 1, 2.0)
 
     def at(self, x):
         c = np.array([0.0, x, 10.0])
@@ -126,6 +133,80 @@ def test_footway_and_pier_are_valid_and_pier_reaches_the_ground():
     picket = next(v for layer, m, v, t, _ in out.parts if m == TB.PICKET)
     assert np.abs(picket[:, 0]).min() > 4.5 + prm["footway_w_m"]                # railing at the outer footway edge
     assert len(buf.parts) == 1 and buf.parts[0][0] == "collision"
+
+
+def test_landing_walk_triangles_bear_on_foundation_or_edge_girder():
+    # 20 cm is a QA tolerance (WORKING_VALUE); the fixture puts the whole walk 1.5 m above ground.
+    tolerance_m = 0.20
+    ground_z = 8.7
+    prm = {**TB.DEFAULTS, "footway_landings": True}
+    dk = FakeDeck()
+    spans = [(0.0, 12.0, False, 0, 0), (12.0, 48.0, True, 9, 5.5), (48.0, 60.0, False, 0, 0)]
+    acc = Acc()
+    for sgn in (1.0, -1.0):
+        TB._footway(acc, dk, sgn, prm, spans)
+    slab = _checked(acc)
+    for layer, mat, v, t, _ in slab.parts:
+        if mat != TB.CONC:
+            continue
+        xyz = v[t]
+        normals = np.cross(xyz[:, 1] - xyz[:, 0], xyz[:, 2] - xyz[:, 0])
+        short = (xyz[:, :, 1].max(axis=1) <= 12.0) | (xyz[:, :, 1].min(axis=1) >= 48.0)
+        top = xyz[short & (normals[:, 2] > 0)]
+        underside = xyz[short & (normals[:, 2] < 0)]
+        assert len(top) and len(top) == len(underside)
+        part = M.Part(layer, mat, underside.reshape(-1, 3), None, np.arange(underside.size // 3).reshape(-1, 3))
+        support = SurfaceTop([part], layers=(layer,))
+        for e, n, z in top.mean(axis=1):
+            assert z - ground_z > tolerance_m
+            assert z - support.top(e, n) > prm["slab_t_m"]  # concrete girder deeper than the slab
+
+    buf = M.MeshBuf()
+    gutter = np.array([[-2.0, -2.0], [-2.0, 0.0]])
+    directions = np.tile([-1.0, 0.0], (2, 1))
+    profiles = [(M.URBAN, 0.13, 2.0, 0.5, 1), (M.BRIDGE, 0.20, 1.5, 1.4, 2)]
+    M._join_bridge_walk(buf, gutter, directions, np.array([10.02, 10.0]), profiles, [0.0, 0.0],
+                        False, False, "test:L:walk_joint")
+    walk = next(p for p in buf.parts if p.mat == "sidewalk_paving")
+    assert len(walk.T) == 2
+    assert np.allclose(walk.V[1], [-4.15, -2.0, 10.19])  # matches the urban paving at its outside edge
+    assert np.allclose(walk.V[3], [-3.95, 0.0, 10.23])   # matches the bridge cap at its outside edge
+    acc = Acc()
+    TB._walk_foundations(acc, buf.parts, "test", lambda e, n: ground_z)
+    out = M.MeshBuf()
+    acc.flush(out, "test")
+    for layer in TB.LAYERS:
+        support = SurfaceTop(out.parts, layers=(layer,))
+        for e, n, z in walk.V[walk.T].mean(axis=1):
+            assert z - ground_z > tolerance_m
+            assert 0 < z - support.top(e, n) <= tolerance_m
+        assert min(p.V[:, 2].min() for p in out.parts if p.layer == layer) < ground_z
+
+
+def test_trinity_church_uses_source_roof_planes_instead_of_office_floors():
+    overrides = yaml.safe_load((REGION / "overrides.yaml").read_text(encoding="utf8"))["overrides"]
+    override = next(o for o in overrides if o["id"] == "tykocin-trinity-church-lod2-s25")
+    collection = json.loads((REGION / "buildings.geojson").read_text(encoding="utf8"))
+    church = next(f for f in collection["features"] if f["id"] == override["target"]["building"])
+    props = church["properties"]
+    assert props["function"] == "kościół" and props["osm_building"] == "church" and props["storeys"] is None
+    buildings = BM.load({"features": [church]}, (751371, 600319), overrides)
+
+    class FlatGround:
+        def sample(self, e, n):
+            return np.full_like(e, props["ground_z_evrf2007"])
+
+    hf = FlatGround()
+    buf, report = M.MeshBuf(), {}
+    BM.build(buf, buildings, hf, hf.sample, shapely.Polygon(), shapely.Polygon(), report)
+    assert report["typologies"]["lod2_shell"] == 1 and report["typologies"]["office"] == 0
+    for layer in TB.LAYERS:
+        parts = [p for p in buf.parts if p.layer == layer]
+        assert {p.mat for p in parts} == {"plaster_white", "roof_tiles_red"}
+        assert sum(len(p.T) for p in parts) == 82
+        roof = next(p for p in parts if p.mat == "roof_tiles_red")
+        assert np.isclose(roof.V[:, 2].max() - props["ground_z_evrf2007"], props["height_lod2_2017_m"])
+        assert np.unique(roof.V[:, 2]).size > 2
 
 
 def test_generated_qa_keeps_limit_signs_and_reports_the_truss():

@@ -1686,6 +1686,8 @@ def load(fc, origin, overrides, hero=None):
             out.append({"id": bid, "poly": pl, "props": p, "ovr": o, "typ": "roof" if p.get("is_roof_only") else
                         classify(p, pl.area, o)})
             out[-1]["sub"] = TY.subtype(out[-1]["typ"], p, pl.area, o, small_town=small_town)
+            if shell := o.get("lod2_shell"):
+                out[-1]["lod2_shell_origin_en"] = np.asarray(shell["anchor_2180"], float) - [ox, oy]
             if datum:
                 out[-1]["lod1_datum"] = True
     out = out + building_parts(out, overrides, ovr, datum)
@@ -1869,6 +1871,32 @@ def building_parts(blds, overrides, target=None, datum=False):
     return out
 
 
+def _lod2_shell(acc, building, zref, zbot):
+    """Render a surveyed shell, using only relative heights from the LoD2 datum."""
+    shell = building["ovr"]["lod2_shell"]
+    v = np.asarray(shell["vertices"], float).copy()
+    v[:, :2] += building["lod2_shell_origin_en"]
+    base = v[:, 2] == 0.0
+    datum = building["props"].get("ground_z_evrf2007")
+    v[:, 2] += zref if datum is None else datum
+    v[base, 2] = np.minimum(v[base, 2], zbot)
+    for mat, triangles in shell["triangles"].items():
+        # Flat faces get UVs in their own planes: vertical walls need a vertical texture axis.
+        points = v[np.asarray(triangles)]
+        for tri in points:
+            edge = tri[1] - tri[0]
+            normal = np.cross(edge, tri[2] - tri[0])
+            horizontal = np.array([-normal[1], normal[0], 0.0])
+            if np.linalg.norm(horizontal) < 1e-9:
+                horizontal = edge
+            horizontal /= np.linalg.norm(horizontal)
+            vertical = np.cross(normal / np.linalg.norm(normal), horizontal)
+            uv = (tri - v[0]) @ np.stack([horizontal, vertical]).T
+            for layer in ("buildings", "buildings_low"):
+                acc.add(layer, mat, tri, [[0, 1, 2]], UV=uv)
+        acc.add("collision", "collision_building", v, triangles)
+
+
 def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh, zbase, kind, pitched, zone_wall=None,
               runoff=None, pieces=None, fkey="", balcony=False, plinth="plinth_dark", ground=None, authored=None,
               small_town=False, zpl_override=None, town_windows=False, col=None, col_plinth=None):
@@ -2016,6 +2044,12 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
         ztop = zref + h
         key = b["id"]
         acc = Acc()
+        if b["ovr"].get("lod2_shell"):
+            counts[typ] -= 1
+            counts["lod2_shell"] = counts.get("lod2_shell", 0) + 1
+            _lod2_shell(acc, b, zref, zbot)
+            acc.flush(buf, key)
+            continue
         if b["ovr"].get("hero_asset"):      # authored asset: only the collision prism of the footprint
             counts[typ] -= 1
             counts["hero_asset"] = counts.get("hero_asset", 0) + 1

@@ -236,3 +236,15 @@
 - Główne znaleziska P1: wiszący w powietrzu krzew w `dk65-07/drive-kozince` (zastany z `before`), wiszące płyty chodników mostu na Narwi w `tykocin/look-narew-portal-s` (z `before`), 5-piętrowy płaski blok obok historycznego Rynku + Z-fighting na chodniku w `tykocin/water-oblique-bridge`, kartonowe ściany i 5 samotnych kępek kukurydzy w `knyszyn-w/dk65-polna`, brak cieni kontaktowych/AO w `overcast` (`bialystok-industrial-c/cab-view-0-fov55-hud`) oraz kanciaste bloki żywopłotów `hedge_berberis` (`stretch-04`, `g3a-rondo-bie-approach`). P2: szeregowość `verge_flora`, mora kostki i współczesne latarnie na Rynku Tykocina, ząbkowany szew chodnika w `dw671-tykocin-03/route-s1722`.
 - Raporty i dowody zapisano w `artifacts/agy-critic-wave14-s25/{CRITIC.md,WYNIKI.md,thumbs/,sbs/}` oraz skopiowano do `C:\Users\matma\Documents\Claude\kamion\artifacts\agy-critic-wave14-s25\`. Bez Unity i bez zmian w kodzie.
 - Następny krok lidera: przejrzeć `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\agy-critic-wave14-s25\CRITIC.md` oraz plansze `sbs\p1_highlight_world.jpg` i `sbs\p1_highlight_tykocin_dw671.jpg` i zlecić poprawki P1 przed kolejną falą regeneracji.
+
+### codex-tykocin-p1-s25 — diagnoza dwóch P1
+
+- Przeczytano reguły projektu, ADR 0320 i raport krytyka. Obejrzano planszę oraz obie kamery z fali 14 w High clear i overcast.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-tykocin-p1-s25/probe_bridge.py` oraz sprawdzenie obrysów i wysokości budynków w surowych danych.
+
+- Wdrożono cztery styki chodnika i betonowe belki przyczółkowe dwustronnie. Dawny „blok” zidentyfikowano jako kościół OSM w274446048 (BDOT …B55E). Pochodna LoD2 ma 82 trójkąty/LOD, 2 nowe regresje zielone.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_truss_bridge_0320.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_unit_meshing_chunks.py`.
+
+- Weryfikacja końcowa: 113 testów zielonych. Most 26 170/5 318 → 26 302/5 434 tris w porównaniu na tym samym profilu. Cztery łączniki z podparciem, 95 próbek W-beam na nawierzchni. Korpus kościoła 5 304/206 → 82/82 tris. Obejrzano rzut geometrii przed i po.
+- Raport i dowody: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-tykocin-p1-s25\WYNIKI.md`. Unity pozostaje do odbioru po fali 15 (High clear i overcast).
+- Następny krok lidera w jego worktree: `git merge --no-ff codex-tykocin-p1-s25`, potem zaplanowana regeneracja `tykocin` i odbiór z obu kamer.
