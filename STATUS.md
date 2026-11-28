@@ -495,3 +495,7 @@
 - Import Win64 High ponownie zgodny w 64 fragmentach (0 rozbieżności SHA-256). W 24 atlasach 4096 audyt odczytał mip 1 na High i mip 0 na Ultra. Unity Profiler dla 50 atlasów: 75,05 MiB bazowo, 171,05 MiB High, 267,05 MiB Ultra.
 - Visual QA: 8 nowych PNG i plansze SBS przed/po dla dwóch kamer w obu pogodach. Na obserwowanych koronach brak rozstrzygającego wzrostu ostrości.
 - Następny krok: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase budget`.
+
+## Weryfikacja końcowa
+- Budżety GIS: 62/62. Liczby instancji, wywołań rysowania i trójkątów w kontrolnych kadrach są identyczne przed i po w obrębie każdego profilu.
+- Następny krok dla lidera: `git diff 1d4730fe1 HEAD -- game/ProjectSettings/QualitySettings.asset`, następnie jednokaflowy build Win64 do pomiaru VRAM i oceny koron podczas przejazdu.
