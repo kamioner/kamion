@@ -412,3 +412,7 @@
 ### codex-review-s25b — weryfikacja
 - 152 testy GIS/nawigacji PASS. Odtworzono w pamięci przypadki zakazu zawracania, osadzenia przy zmianie LOD, remisu dojazdów i krótkiego mostu. Obejrzano archiwalne PNG.
 - Następny krok: `git diff 97c36fae0 f968ed908 -- tools/worldgen/streetscape/furniture.py tools/worldgen/qa/seams.py`, potem zapis REVIEW.md i WYNIKI.md.
+
+### codex-review-s25b — zakończone
+- 33 scalenia, 2 ważne i 2 drobne. Zestawy celowane 152/152, integracyjne 164/164, obowiązkowe budżety 62/62. Raport i dowody w artifacts/codex-review-s25b. Odbiór aktualnej grafiki i C#/HLSL pozostaje UNVERIFIED.
+- Następny krok dla lidera: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-review-s25b/probe.py`.
