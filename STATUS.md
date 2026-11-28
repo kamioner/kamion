@@ -404,3 +404,15 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-verge-clump-test-s25/podglad_dane.py`.
 - Krok 4. Obejrzano cztery PNG przed/po z Blendera (clear i overcast). Pomiar, logi i WYNIKI.md skopiowano do wspólnych artefaktów. Odbiór High w Unity odłożony do regeneracji.
 - Następny krok (lider): `git diff 222b3475c..codex-verge-clump-test-s25`.
+
+## codex-review-s25b — zakres
+- Przeczytano zasady i poprzednią recenzję. Przypięto main do f968ed908, z zakresem od 97c36fae0.
+- Następny krok: `git diff 97c36fae0 f968ed908 -- tools/worldgen game/Assets/_Project tests`.
+
+### codex-review-s25b — weryfikacja
+- 152 testy GIS/nawigacji PASS. Odtworzono w pamięci przypadki zakazu zawracania, osadzenia przy zmianie LOD, remisu dojazdów i krótkiego mostu. Obejrzano archiwalne PNG.
+- Następny krok: `git diff 97c36fae0 f968ed908 -- tools/worldgen/streetscape/furniture.py tools/worldgen/qa/seams.py`, potem zapis REVIEW.md i WYNIKI.md.
+
+### codex-review-s25b — zakończone
+- 33 scalenia, 2 ważne i 2 drobne. Zestawy celowane 152/152, integracyjne 164/164, obowiązkowe budżety 62/62. Raport i dowody w artifacts/codex-review-s25b. Odbiór aktualnej grafiki i C#/HLSL pozostaje UNVERIFIED.
+- Następny krok dla lidera: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-review-s25b/probe.py`.
