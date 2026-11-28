@@ -496,3 +496,6 @@
 
 - R2. BuildLab Win64 (kod 0, 21.28 s). TRAKT prefab: 378848 B.
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`.
+
+- R2. Visual QA DrivingLab PC High detail. clear (kod 0, 22.70 s, 5 PNG), overcast (kod 0, 20.23 s, 5 PNG).
+- Następny krok: `rg -n -i 'Shader error|error CS[0-9]+' artifacts/codex-main-verify-s25/logs`.
