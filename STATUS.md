@@ -464,3 +464,7 @@
 ### codex-critic-wave15-s25 — raport i przekazanie
 - Krok 3. 6 PASS i 2 FAIL. P1 koloru berberysu w C, Tykocin otwarty z powodu brakujących kadrów. Archiwalne budżety 62/62 PASS. Skopiowano i zweryfikowano 380 plików dowodowych, w tym 316 miniatur VQA i 58 plansz SBS.
 - Następny krok lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-wave15-s25/CRITIC.md`. Otworzyć wskazany SBS berberysu i uzupełnić kamery Tykocina, Knyszyna i Koziniec w fali 16.
+
+## codex-berberis-glow-s25
+- Krok 1. Sprawdzono kontrakt PlotKit: COLOR_0 koduje kierunek i długość (AO), a glTF/Unity zachowują składowe jako dane liniowe. Do porównania pozostają oświetlenie PlotKit i paleta tekstur.
+- Następny krok: `pwsh artifacts/codex-berberis-glow-s25/render-probe.ps1`.
