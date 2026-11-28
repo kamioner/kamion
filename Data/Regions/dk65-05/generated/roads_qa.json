@@ -1182,6 +1182,29 @@
    "highway": [
     "residential"
    ],
+   "id": "c:w176274699:1868211651-1868211648",
+   "lanes": [
+    2
+   ],
+   "length_m": 0.0,
+   "max_grade": 0.0093,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.0,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "residential"
+   ],
    "id": "c:w177616680:11255403419-3099265626",
    "lanes": [
     2
@@ -1830,10 +1853,33 @@
    "lanes": [
     2
    ],
-   "length_m": 196.6,
-   "max_grade": 0.0386,
+   "length_m": 196.1,
+   "max_grade": 0.0379,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "profile_rms_vs_nmt_m": 0.011,
+   "sidewalk_frac": 0.5,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "tertiary"
+   ],
+   "id": "c:w244403508:1868211651-840039845",
+   "lanes": [
+    2
+   ],
+   "length_m": 0.6,
+   "max_grade": 0.0716,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.0,
    "sidewalk_frac": 0.5,
    "width_m": [
     6.0
@@ -2630,6 +2676,10 @@
  "junction_notes": {
   "j:n14304167410": [
    "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n1868211651": [
+   "corner 0-1: no fillet fits (alpha 96 deg) -> sharp",
+   "corner 2-0: no fillet fits (alpha 83 deg) -> sharp"
   ]
  },
  "region": "dk65-05",
@@ -2650,7 +2700,7 @@
     "span_m": 42.5
    }
   ],
-  "chains": 113,
+  "chains": 115,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -2696,7 +2746,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 302869,
+  "footprint_nodes": 302866,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [],
@@ -2730,11 +2780,14 @@
   "grade_over_limit": [],
   "junction_patches": {
    "delaunay": 4,
-   "polar": 47
+   "polar": 47,
+   "repaired": 1
   },
-  "junctions": 51,
+  "junctions": 52,
   "junctions_earclip": [],
-  "junctions_repaired": [],
+  "junctions_repaired": [
+   "j:n1868211651"
+  ],
   "low_confidence": [
    "bridge deck heights interpolated between abutments (NMT = ground under deck); piers by rule",
    "sidewalks inferred from parallel OSM footways (≤ 1.4 m from the sidewalk centre line)",
@@ -2841,25 +2894,25 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 61,
-   "parts": 19,
-   "side_tris": 57
+   "kerb_tris": 73,
+   "parts": 31,
+   "side_tris": 65
   },
   "signalised_junctions": 0,
   "through_lines": {
    "crossing_pairs_skipped": 17,
-   "junctions": 19,
+   "junctions": 20,
    "lines": {
     "P-7a": 8,
     "P-7b": 8,
-    "lane": 19
+    "lane": 20
    },
-   "pairs": 47,
+   "pairs": 48,
    "unmatched": 7
   },
   "verge_strips": {
    "chunks": 47,
-   "tris": 44385
+   "tris": 44391
   },
   "walled_ramps": []
  }

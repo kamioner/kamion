@@ -4053,7 +4053,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 310532,
+  "footprint_nodes": 310534,
   "fork_abreast": [],
   "fork_shifts": [
    {
@@ -4454,7 +4454,7 @@
    }
   ],
   "gore_p21": {
-   "area_m2": 2468.2,
+   "area_m2": 2468.9,
    "built": 6,
    "paint_erased_tris": 9,
    "zones": 6
@@ -4539,13 +4539,13 @@
      ]
     },
     {
-     "area_m2": 43.0,
+     "area_m2": 43.1,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -487.3,
+      -487.2,
       -1009.9
      ]
     },
@@ -4854,7 +4854,7 @@
      "why": "express",
      "xy": [
       -685.2,
-      -962.9
+      -963.0
      ]
     },
     {
@@ -4908,7 +4908,7 @@
      "note": "",
      "why": "express",
      "xy": [
-      -521.8,
+      -521.7,
       -1002.1
      ]
     },
@@ -5128,7 +5128,7 @@
      "note": "",
      "why": "express",
      "xy": [
-      -638.4,
+      -638.3,
       -974.3
      ]
     },
@@ -5206,7 +5206,7 @@
      "why": "express",
      "xy": [
       -627.0,
-      -977.1
+      -977.2
      ]
     },
     {
@@ -5227,7 +5227,7 @@
      "note": "",
      "why": "express",
      "xy": [
-      -615.3,
+      -615.2,
       -980.0
      ]
     },
@@ -5238,7 +5238,7 @@
      "note": "",
      "why": "express",
      "xy": [
-      -603.7,
+      -603.6,
       -982.8
      ]
     },
@@ -5287,13 +5287,13 @@
      ]
     },
     {
-     "area_m2": 18.1,
+     "area_m2": 18.2,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -533.8,
+      -533.7,
       -999.7
      ]
     },
@@ -5304,7 +5304,7 @@
      "note": "",
      "why": "express",
      "xy": [
-      -545.7,
+      -545.6,
       -996.9
      ]
     },
@@ -5479,7 +5479,7 @@
    "kerb_tris_in_fill": 0,
    "paved": {
     "express": {
-     "area_m2": 2448.4,
+     "area_m2": 2448.6,
      "count": 78
     },
     "merge": {
@@ -5503,12 +5503,12 @@
      ]
     },
     {
-     "area_m2": 27.7,
+     "area_m2": 28.3,
      "reason": "carriageways at different heights",
      "step_m": 0.29,
      "why": "express",
      "xy": [
-      -465.3,
+      -465.2,
       -1015.6
      ]
     },
@@ -5831,11 +5831,11 @@
    {
     "axis_offset_m": 0.25,
     "chain": "c:w305447699:2081020070-8860869968",
+    "d94_shared_clearance": true,
     "end": "b",
     "in_tile_m": 12.5,
     "length_m": 25.0,
     "neighbour": "dk8-s8-jeroniki",
-    "skipped": "lane_edges / width profile without lanes_follow_width on the end section (ADR 0095)",
     "step_m": 0.25,
     "width_other": 10.45,
     "width_own": 9.95,
@@ -5909,7 +5909,7 @@
   },
   "verge_strips": {
    "chunks": 51,
-   "tris": 46024
+   "tris": 45916
   },
   "walled_ramps": [
    {

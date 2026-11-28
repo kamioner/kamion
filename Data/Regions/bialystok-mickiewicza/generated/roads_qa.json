@@ -20475,7 +20475,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 1514319,
+  "footprint_nodes": 1514316,
   "fork_abreast": [
    {
     "beside": "c:w540735092:5337608240-5337608245",
@@ -22331,11 +22331,10 @@
     "in_tile_m": 10.0,
     "length_m": 20.0,
     "neighbour": "bialystok-bojary",
-    "skipped": "lane_edges / width profile without lanes_follow_width on the end section (ADR 0095)",
     "step_m": 0.113,
     "width_other": 14.5,
-    "width_own": 14.717,
-    "width_seam": 14.717
+    "width_own": 14.5,
+    "width_seam": 14.5
    },
    {
     "axis_offset_m": 0.25,
@@ -22452,7 +22451,7 @@
   },
   "verge_strips": {
    "chunks": 64,
-   "tris": 144734
+   "tris": 144738
   },
   "walled_ramps": []
  }

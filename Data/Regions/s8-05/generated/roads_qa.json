@@ -1163,7 +1163,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 132768,
+  "footprint_nodes": 132764,
   "fork_abreast": [
    {
     "alongside_run_m": 20.5,
@@ -1563,15 +1563,15 @@
    {
     "axis_offset_m": 0.25,
     "chain": "c:w251431118:4165907524-7658870561",
+    "d94_shared_clearance": true,
     "end": "a",
     "in_tile_m": 12.5,
     "length_m": 25.0,
     "neighbour": "s8-04",
-    "skipped": "lane_edges / width profile without lanes_follow_width on the end section (ADR 0095)",
     "step_m": 0.25,
     "width_other": 9.95,
     "width_own": 10.45,
-    "width_seam": 10.45
+    "width_seam": 9.95
    }
   ],
   "sides_on_carriageway_culled": {
