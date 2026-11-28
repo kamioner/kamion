@@ -468,3 +468,7 @@
 ## codex-tykocin-cams-s25 — diagnoza
 - Krok 1. Zweryfikowano 6/6 kamer w plikach authored i generated. Fala 15 pominęła 6/6 w swojej macierzy, fala 16 również. Import wypieka istniejące kamery, a filtr VQA normalizuje podkreślenia do łączników.
 - Następny krok weryfikacji po zmianie: `pwsh artifacts/build11-s25/measure.ps1 -Steps VisualQA -WhatIf`.
+
+### codex-tykocin-cams-s25 — macierz odbioru
+- Krok 2. Dodano 6 kamer i dwa presety High PC w osobnym skrypcie, etap VisualQA w measure.ps1 i kryteria w README. Przeszły parser PowerShell oraz podgląd faz before i after bez Unity.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_ring_0231.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_truss_bridge_0320.py tests/gis/test_pavements_0237.py tests/gis/test_region_knyszyn_w_0209.py tests/gis/test_fields_r4_0334.py tests/gis/test_plant_grounding.py`.

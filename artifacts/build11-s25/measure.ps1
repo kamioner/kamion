@@ -12,6 +12,7 @@
           - A/B pairs: rq_mirror_main=0 (Cab), rq_cardedge=0 (maczka), -farRing off on edge-north with -stream 1 (knyszyn-w)
     (4) Summary: aggregate pc-report.json metrics (tris, draw_calls, gpu_ms, cpu_main_ms, frame_ms p50/p95) into
         summary.csv and summary.md.
+    (5) VisualQA: render the Build #11 acceptance cameras in High PC clear and overcast.
 
   Supports -WhatIf / -DryRun without touching Unity, builds, or Data/.
 .EXAMPLE
@@ -19,10 +20,11 @@
   pwsh artifacts/build11-s25/measure.ps1 -DryRun -Steps Measure,Summary -Exe artifacts/win/kamion-.../Kamion.exe
   pwsh artifacts/build11-s25/measure.ps1 -Steps Preflight,TruckBuild,Build,Measure,Summary
   pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe artifacts/win/kamion-0.1.0-abc-regions/Kamion.exe -Resume
+  pwsh artifacts/build11-s25/measure.ps1 -Steps VisualQA -VisualPhase before
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
-    [string[]]$Steps = @('Preflight', 'TruckBuild', 'Build', 'Measure', 'Summary'),
+    [string[]]$Steps = @('Preflight', 'TruckBuild', 'Build', 'Measure', 'Summary', 'VisualQA'),
     [string]$Worktree = '',
     [string]$Exe = '',
     [string]$OutDir = '',
@@ -36,12 +38,14 @@ param(
     [switch]$Resume,
     [switch]$DryRun,
     [string]$SlotOwner = 'build11-s25',
-    [int]$WaitBusyMinutes = 120
+    [int]$WaitBusyMinutes = 120,
+    [ValidateSet('before', 'after')]
+    [string]$VisualPhase = 'after'
 )
 
 $ErrorActionPreference = 'Stop'
 if ($DryRun) { $WhatIfPreference = $true }
-$ValidSteps = @('Preflight', 'TruckBuild', 'Build', 'Measure', 'Summary')
+$ValidSteps = @('Preflight', 'TruckBuild', 'Build', 'Measure', 'Summary', 'VisualQA')
 $Steps = @($Steps | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 foreach ($s in $Steps) {
     if ($s -notin $ValidSteps) { throw "Invalid step '$s'. Allowed: $($ValidSteps -join ', ')" }
@@ -407,5 +411,17 @@ print(f"wrote {len(rows)} rows -> {csv_p} and {md_p}")
         Set-Content -Path $sumPath -Value $sumPy -Encoding utf8
         & uv run --no-project python $sumPath $RunsDir $OutDir
         if ($LASTEXITCODE -ne 0) { throw "Summary python failed ($LASTEXITCODE)" }
+    }
+}
+
+# ------------------------------------------------------------------ (5) Visual acceptance
+if ($Steps -contains 'VisualQA') {
+    Write-Log "=== Step 5: VisualQA ($VisualPhase) ==="
+    $vqaScript = Join-Path $PSScriptRoot 'vqa-accept.ps1'
+    $vqaOut = Join-Path $OutDir 'vqa-accept'
+    $vqaOwner = "$SlotOwner-vqa"
+    Invoke-StepCmd $vqaOut "Render High PC clear and overcast ($VisualPhase)" {
+        & pwsh -NoProfile -File $vqaScript -Worktree $Worktree -Phase $VisualPhase -OutDir $vqaOut -SlotOwner $vqaOwner
+        if ($LASTEXITCODE -ne 0) { throw "VisualQA failed ($LASTEXITCODE)" }
     }
 }
