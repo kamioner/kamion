@@ -452,3 +452,7 @@
 
 - Krok 3. 84/84 testy PASS, w tym cztery pliki budżetowe. Pomiar w pamięci potwierdził identyczne siatki dla 12 m i testowego układu Tykocina. WYNIKI.md i logi skopiowano do wspólnych artefaktów. Odbiór High clear/overcast odłożony do regeneracji.
 - Następny krok lidera: `git diff 16b8fa952..codex-review-minor-s25`.
+
+## codex-critic-wave15-s25 — inwentarz i przygotowanie
+- Krok 1. Przeczytano reguły i wzór fali 14. Sparowano 158/158 kadrów High z fali 15, przygotowano miniatury PIL 960 × 540 i plansze przed/po, odczytano statystyki wszystkich kamer.
+- Następny krok: `Get-ChildItem artifacts/codex-critic-wave15-s25/sbs -Recurse -Filter *.jpg`.
