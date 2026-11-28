@@ -1056,16 +1056,22 @@ def _cs(slab0, slab1, strength, tyre, axles, sun_box, sun_z, margin):
             "patch": r([(z0 + z1) / 2, hx, (z1 - z0) / 2, CONTACT_FADE])}
 
 
+_LAMP_FOOT_HW = {
+    "lamp_arc_": 0.28,
+    "lamp_old_steel_": 0.20,
+}
+
+
 def contact_spec(name):
-    """Contact-shadow parameters (dict of 4-vectors) for a vehicle prototype name, None for anything else."""
+    """Contact-shadow parameters (dict of 4-vectors) for a prop prototype name, None for anything else."""
     if name.startswith(("car_", "van_")):
         d = CARS[name.split("_")[1]] if name.startswith("car_") else VAN
         hw, L, sill, r = d["W"] / 2, d["L"], d["sill"], d["r"]
         h = sill + 0.04                                   # floor pan between the sills (sill = lowest body edge)
         yfa = L / 2 - d["foh"]
-        return _cs([0.0, hw - 0.05 + 0.1 * h, L / 2 - 0.30, h],            # cabin floor between the sills
-                   [0.0, hw - 0.25, L / 2 - 0.02, sill + 0.17],            # overhangs: bumper lower edges (taper)
-                   (1.0, 0.75, 0.85),
+        return _cs([0.0, hw - 0.03 + 0.1 * h, L / 2 - 0.14, h],            # floor pan closer to sills and bumpers
+                   [0.0, hw - 0.12, L / 2 - 0.02, sill + 0.17],            # body shell / bumper lower edges
+                   (1.0, 0.80, 0.85),
                    [hw - 0.15, 0.10, 0.30 * r, 0.04],                     # tyre tread contact
                    (yfa, yfa - d["wb"]),
                    [0.0, hw - 0.04, L / 2 - 0.06, 1.0], [sill, d["belt"] - 0.05, 0.06, 0.06], 0.70)
@@ -1096,14 +1102,32 @@ def contact_spec(name):
     # the footing of the barrier cabinet); no tyres.
     if name.startswith("container_"):
         hl, hw = CONTAINER_L[int(name.split("_")[1])] / 2, CONTAINER_W / 2
-        return _cs([0.0, hw + 0.04, hl + 0.04, 0.16], [0.0, hw, hl, 0.5], (1.0, 0.35, 0.0),
-                   [0.0, 0.01, 0.01, 0.05], (), [0.0, hw, hl, 1.0], [0.1, CONTAINER_H - 0.1, 0.05, 0.05], 1.40)
+        return _cs([0.0, hw + 0.04, hl + 0.04, 0.16], [0.0, hw, hl, 0.80], (1.0, 0.60, 0.0),
+                   [0.0, 0.01, 0.01, 0.05], (), [0.0, hw, hl, 1.0], [0.1, CONTAINER_H - 0.1, 0.05, 0.05], 1.60)
     if name == "gatehouse":
         return _cs([0.0, 1.9, 1.3, 0.14], [0.0, 1.8, 1.2, 0.5], (1.0, 0.35, 0.0),
                    [0.0, 0.01, 0.01, 0.05], (), [0.0, 1.8, 1.2, 1.0], [0.1, 2.7, 0.05, 0.05], 1.40)
     if name == "barrier_base":
         return _cs([0.0, 0.40, 0.35, 0.10], [0.0, 0.22, 0.2, 0.5], (1.0, 0.5, 0.0),
                    [0.0, 0.01, 0.01, 0.05], (), [0.0, 0.2, 0.175, 1.0], [0.05, 1.05, 0.03, 0.05], 0.60)
+    if name == "pallets_empty_4":
+        return _cs([0.0, 0.61, 0.41, 0.10], [0.0, 0.60, 0.40, 0.26], (0.95, 0.35, 0.0),
+                   [0.0, 0.01, 0.01, 0.05], (), [0.0, 0.59, 0.39, 1.0], [0.05, 0.58, 0.04, 0.05], 0.65)
+    if name.startswith("pallets_empty_") or name == "pallet_load":
+        return _cs([0.0, 0.61, 0.41, 0.10], [0.0, 0.60, 0.40, 0.38], (0.95, 0.48, 0.0),
+                   [0.0, 0.01, 0.01, 0.05], (), [0.0, 0.59, 0.39, 1.0], [0.05, 1.35, 0.04, 0.05], 0.65)
+    if name.startswith("bin_1100_"):
+        # 1100 l bin sits on 4 castors (z0 = 0.18 m body floor, wheels at +-0.50 x +-0.36 m)
+        return _cs([0.0, 0.60, 0.46, 0.20], [0.0, 0.64, 0.50, 0.42], (0.85, 0.45, 0.70),
+                   [0.50, 0.04, 0.05, 0.04], (0.36, -0.36), [0.0, 0.62, 0.48, 1.0], [0.18, 1.25, 0.04, 0.05], 0.70)
+    if name.startswith(("lamp_", "street_lamp_")) and name != "lamp_double_mast_10m":
+        # Ground-standing street-lamp footings (mast between viaduct decks sinks 7.5 m below origin -> skipped)
+        if name.startswith("lamp_old_concrete_"):
+            return _cs([0.0, 0.14, 0.14, 0.12], [0.0, 0.12, 0.12, 0.24], (0.60, 0.30, 0.0),
+                       [0.0, 0.01, 0.01, 0.05], (), [0.0, 0.13, 0.13, 0.6], [0.05, 1.20, 0.08, 0.08], 0.40)
+        hw = next((v for pfx, v in _LAMP_FOOT_HW.items() if name.startswith(pfx)), 0.25)
+        return _cs([0.0, hw, hw, 0.10], [0.0, hw * 0.75, hw * 0.75, 0.24], (0.55, 0.28, 0.0),
+                   [0.0, 0.01, 0.01, 0.05], (), [0.0, 0.10, 0.10, 0.6], [0.05, 0.80, 0.08, 0.08], 0.40)
     return None
 
 
