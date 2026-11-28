@@ -382,3 +382,7 @@
 ### codex-barn-yard-p2-s25 — generator
 - Elewacje przekazują położenie wrót. Klepisko i dwie koleiny zapisują się w masce terenu, a karty wykorzystują istniejące prymitywy atlasu. Przeszkody obejmują pola, drogi, utwardzenia, ściany i płoty.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_barn_yards.py`.
+
+### codex-barn-yard-p2-s25 — regresje
+- Dwa testy sprawdzają styk klepiska z wrotami, wykluczenie pola/drogi/płotu, różnicowanie ziarna i identyczny zestaw prymitywów po dodaniu kart. Wynik 2/2.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-barn-yard-p2-s25/probe.py`.
