@@ -80,7 +80,6 @@ namespace Game.World
             m_BatchOffset = new int[set.prototypes.Length];
             for (int p = 0; p < set.prototypes.Length; p++) { m_BatchOffset[p] = slots; slots += set.prototypes[p].lods.Length; }
             m_Batch = new Matrix4x4[slots][];
-            for (int i = 0; i < slots; i++) m_Batch[i] = new Matrix4x4[BatchSize];
             m_BatchCount = new int[slots];
             m_BatchBounds = new Bounds[slots];
             m_WearBatch = new Vector4[slots][];
@@ -94,6 +93,9 @@ namespace Game.World
             for (int p = 0; p < set.prototypes.Length; p++)
             {
                 var pr = set.prototypes[p];
+                // Extended variants are sparse. Allocate only as many matrices as they can submit.
+                int capacity = pr.groundBaseDepth > 0f ? Mathf.Clamp(pr.count, 1, BatchSize) : BatchSize;
+                for (int l = 0; l < pr.lods.Length; l++) m_Batch[m_BatchOffset[p] + l] = new Matrix4x4[capacity];
                 bool hw = set.HasWear && (pr.name == "sign_post" || pr.name.StartsWith("plate_", StringComparison.Ordinal) || pr.name.StartsWith("board_", StringComparison.Ordinal));
                 m_HasWear[p] = hw;
                 if (hw) for (int l = 0; l < pr.lods.Length; l++) m_WearBatch[m_BatchOffset[p] + l] = new Vector4[BatchSize];
@@ -725,17 +727,18 @@ namespace Game.World
         {
             if (RenderOverrides.AbImpostorOff && m_Thin[proto] && lod > 0 && lod == set.prototypes[proto].lods.Length - 1) return;   // ADR 0106 A/B
             int slot = m_BatchOffset[proto] + lod;
+            int capacity = m_Batch[slot].Length;
             bool hw = m_HasWear != null && m_HasWear[proto] && m_WorldWear != null && m_WearBatch[slot] != null;
             while (count > 0)
             {
-                int n = Mathf.Min(count, BatchSize - m_BatchCount[slot]);
+                int n = Mathf.Min(count, capacity - m_BatchCount[slot]);
                 Array.Copy(src, start, m_Batch[slot], m_BatchCount[slot], n);
                 if (hw) Array.Copy(m_WorldWear, start, m_WearBatch[slot], m_BatchCount[slot], n);
                 if (m_BatchCount[slot] == 0) m_BatchBounds[slot] = cellBounds;
                 else m_BatchBounds[slot].Encapsulate(cellBounds);
                 m_BatchCount[slot] += n;
                 start += n; count -= n;
-                if (m_BatchCount[slot] == BatchSize) Flush(proto, lod);
+                if (m_BatchCount[slot] == capacity) Flush(proto, lod);
             }
         }
 

@@ -421,3 +421,19 @@
 - Poprawka no_u_turn (ten sam way podzielony w via -> tylko zawracanie na tej samej krawedzi) + 2 testy; 11 passed.
 - build_route_graph --all: 181 -> 181 zakazow, 0/54 *_route.bytes zmienionych. Raport: artifacts/agy-uturn-krtg-s25/WYNIKI.md
 - Nastepny krok: review + merge galezi agy-uturn-krtg-s25.
+
+## codex-grounding-lod-s25
+- Krok 1. Potwierdzono, że importer terenu i roślin przełącza LOD niezależnie. Dane instancji pozostają przy Z z siatki 1 m, a grubsze siatki przy drodze celowo są obniżone.
+- Następny krok: `git diff -- tools/worldgen/streetscape/grounding.py tools/worldgen/terrain_mesh/chunks.py tools/worldgen/roads/build_world.py`.
+
+### codex-grounding-lod-s25 — implementacja
+- Krok 2. Generator używa wspólnych siatek terenu, wydłuża podstawy kart klepisk i przekazuje importerowi wymaganą długość podstawy rośliny. Dodano próby przypadku 100,60/100,00/100,00 m i krawędzi TerrainBand.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_plant_grounding.py tests/gis/test_barn_yards.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-grounding-lod-s25 — regresje
+- Krok 3. Zestaw dotkniętych regresji i czterech obowiązkowych budżetów: 94/94 PASS. Zapisano decyzję o rozszerzaniu wyłącznie podstaw w ADR 0352.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-grounding-lod-s25/pomiar.py`.
+
+### codex-grounding-lod-s25 — pomiar i przekazanie
+- Krok 4. Pomiar z GLB i instancji w pamięci. Knyszyn: 5/41/213 → 0 dla 2/4/8 m. DK65-07: 10/475/3360 → 0. Obejrzano przekrój i archiwalne High clear/overcast. Regresje końcowe 9/9, składnia C# 4/4. Bufory wydłużonych wariantów mają pojemność zależną od liczby instancji.
+- Następny krok (lider, po scaleniu fali 15 i przygotowaniu fali 16): `git log 929750152..codex-grounding-lod-s25 --oneline`. Po regeneracji i imporcie wykonać High clear/overcast oraz sprawdzić koszt wariantów w raporcie importu.

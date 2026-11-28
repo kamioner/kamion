@@ -17,17 +17,33 @@ LODS = (1, 2, 4, 8)
 SUB_M = 128
 
 
-def sample_surface(z, e0, n0, e, n, step=1):
+def sample_surface(z, e0, n0, e, n, step=1, *, band=None):
     """Height on the same NW–SE triangles as grid_mesh, clamped to the grid edges."""
     x = np.clip((np.asarray(e, dtype=float) - e0) / step, 0, z.shape[1] - 1)
     y = np.clip((n0 - np.asarray(n, dtype=float)) / step, 0, z.shape[0] - 1)
     i = np.minimum(x.astype(int), z.shape[1] - 2)
     j = np.minimum(y.astype(int), z.shape[0] - 2)
     u, v = x - i, y - j
-    a, b, d, c = (z[jj, ii].astype(float) for jj, ii in
-                  ((j, i), (j, i + 1), (j + 1, i), (j + 1, i + 1)))
-    return np.where(u >= v, (1 - u) * a + (u - v) * b + v * c,
-                    (1 - v) * a + (v - u) * d + u * c)
+    def node(jj, ii):
+        h = z[jj, ii].astype(float)
+        if band == "fine":
+            # TerrainBand may straighten odd vertices along any 8-cell block
+            # edge, including the chunk boundary. Bound both block choices.
+            for col, row, grid in ((ii, jj, z), (jj, ii, z.T)):
+                use = (col % 2 == 1) & (row % 8 == 0)
+                left = grid[row, np.maximum(0, col - 1)].astype(float)
+                right = grid[row, np.minimum(grid.shape[1] - 1, col + 1)]
+                h = np.where(use, np.minimum(h, (left + right) * .5), h)
+        return h
+
+    a, b, d, c = (node(jj, ii) for jj, ii in ((j, i), (j, i + 1), (j + 1, i), (j + 1, i + 1)))
+    height = np.where(u >= v, (1 - u) * a + (u - v) * b + v * c,
+                      (1 - v) * a + (v - u) * d + u * c)
+    if band is not None:
+        alternate = np.where(u + v <= 1, (1 - u - v) * a + u * b + v * d,
+                             (1 - v) * b + (1 - u) * d + (u + v - 1) * c)
+        height = np.minimum(height, alternate)
+    return height
 
 
 def lod_grid(zc, mask, step):
@@ -37,7 +53,7 @@ def lod_grid(zc, mask, step):
     zmin = ndimage.minimum_filter(zc, size=k, mode="nearest")
     near = ndimage.maximum_filter(mask.astype(np.uint8), size=k + 2, mode="nearest").astype(bool)
     z = np.where(near, zmin, zc)
-    return z[::step, ::step]
+    return z[::step, ::step].copy()
 
 
 def normals(z, step):
@@ -99,19 +115,27 @@ def grid_mesh(z, nrm, e0, n0, step, i0, i1, j0, j1, skirt=1.0, col=None):
     return np.vstack(Vs), np.vstack(Ns), np.vstack(Ts)
 
 
-def build_chunks(zc, mask, e0, n0, size_m, col=None, low_cut=None):
-    """Return {(ci, cj): {lod: [primitive dicts]}} for the whole tile.
-    low_cut (ADR 0211): optional (node mask, node heights) applied to the LODs of 4 m and coarser (terrain_lod2 is the
-    terrain collision): masked nodes are held at or below those heights (bands behind cut walls)."""
-    nch = int(size_m // CHUNK_M)
-    out = {}
-    lod_cache = {}
+def lod_grids(zc, mask, low_cut=None):
+    """Grids shared by terrain export and plant grounding, including the tunnel cut."""
+    grids = {}
     for step in LODS:
         zl = lod_grid(zc, mask, step)
         if low_cut is not None and step >= 4:
             lm, lz = low_cut[0][::step, ::step], low_cut[1][::step, ::step]
             zl = np.where(lm, np.minimum(zl, lz), zl)
-        lod_cache[step] = (zl, normals(zl, step), None if col is None else col[::step, ::step])
+        grids[step] = zl
+    return grids
+
+
+def build_chunks(zc, mask, e0, n0, size_m, col=None, low_cut=None, grids=None):
+    """Return {(ci, cj): {lod: [primitive dicts]}} for the whole tile.
+    low_cut (ADR 0211): optional (node mask, node heights) applied to the LODs of 4 m and coarser (terrain_lod2 is the
+    terrain collision): masked nodes are held at or below those heights (bands behind cut walls)."""
+    nch = int(size_m // CHUNK_M)
+    out = {}
+    grids = lod_grids(zc, mask, low_cut) if grids is None else grids
+    lod_cache = {step: (zl, normals(zl, step), None if col is None else col[::step, ::step])
+                 for step, zl in grids.items()}
     for cj in range(nch):            # rows from north
         for ci in range(nch):        # columns from west
             lods = {}

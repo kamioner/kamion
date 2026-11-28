@@ -203,3 +203,11 @@ wygaszane w shaderze (`VegCardEdge`, ADR 0308 dopisek impostor-rebake-s24) — t
 Rośliny instancjonowane i bele pobierają wysokość z trójkątów `terrain_conformed` w eksportowanym XY, po kontroli skrajni i zmianach terenu przez etap tunelu. Zieleni ogrodowej, kartom pól oraz roślinom za krawędzią pobocza służy ten sam próbnik. Automatyczne rekwizyty próbkują dokładną nawierzchnię, gdy podstawa wypada na drodze lub placu, w pozostałych miejscach teren. Zasady wysokości jawnie zadanej dla pomostów i elementów montowanych na słupkach pozostają częścią generatora mebli.
 
 Audyt `tools/worldgen/qa/check_plant_grounding.py` obejmuje 54 kafle i 4 480 807 wpisów `tree_*`. Dla podstawy instancji z zagłębieniem importera 0,15 m liczba odchyleń > 0,15 m nad terenem to 19 089 → 0, a > 0,30 m pod terenem to 15 788 → 0. To próba w pamięci względem eksportowanej siatki 1 m. Dla 17 424 pozycji spoza granic kafla odniesieniem jest jego krawędź. Ponowny visual QA High w obu wariantach pogody wymaga importu.
+
+## Aneks s25 — podstawa instancji na siatkach LOD
+
+Eksport próbuje końcowe siatki 1, 2, 4 i 8 m, z maskami dróg, wody i torów oraz ograniczeniem wysokości przy ścianach tunelu. Dla `TerrainBand` uwzględnia także rzadsze bloki oraz dolne ograniczenie wysokości na prostowanych krawędziach. Dla kart klepisk wystarczają siatki 1, 2 i 4 m, zgodnie z warstwami `banks` importowanymi na obu poziomach jakości.
+
+Gdy istniejąca podstawa instancji wystaje ponad dolną powierzchnię o więcej niż 0,15 m, eksporter zapisuje opcjonalne `ground_base_extend_m`. Importer zaokrągla długość w górę do wspólnego wariantu siatki o długości 0,125 m razy potęga dwójki w jednostkach prototypu (WORKING_VALUE). Wydłuża wierzchołki podstawy pnia, karty przy gruncie w podszycie i dolny pas impostora. Kotwica, macierz i wysokość korony pozostają na pierwotnym poziomie. Karty klepisk dostają niższe stopy przy tych samych wierzchołkach górnych, z tą samą liczbą trójkątów i tym samym atlasem.
+
+LOD terenu zależy od odległości od chunka, a LOD rośliny od odległości od instancji. Wariant podstawy działa w obu zakresach bez synchronizowania progów i bez podnoszenia siatki, która ma pozostawać pod jezdnią. Warianty współdzielą materiały. Pamięć siatek, koszt importu i dodatkowe partie instancji wymagają pomiaru po imporcie.

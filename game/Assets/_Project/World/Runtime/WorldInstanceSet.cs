@@ -22,6 +22,7 @@ namespace Game.World
             public int[] materialStart = Array.Empty<int>();
             [Tooltip("Bit l set = LOD l casts shadows")]
             public int shadowLodMask;
+            public float groundBaseDepth;  // model-space extension used when rebaking the impostor
             public int count;
         }
 
