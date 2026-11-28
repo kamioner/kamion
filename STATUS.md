@@ -498,3 +498,6 @@
 
 - Krok 1. Przeczytano zasady, raport #11 i ADR-y lusterek, przypisań oraz ustawień PC. Punkt odniesienia: `03db9575a`.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -Pc -BuildTarget Win64 -Width 1920 -Height 1080 -Cameras cab-view-b-fov70-hud -OutputDir artifacts/codex-settings-ui-s25/before/clear` pod slotem heavy, następnie to samo z overcast.
+
+- Krok 2. Lokalnie odtworzono prefab TRAKT z generatora. Powtórzone rendery z kabiną i HUD: High PC clear i overcast, 1920×1080.
+- Następny krok: po zmianach uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'HudRedesign0283Tests;PadKeyboardInputTests'`.
