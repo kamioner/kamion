@@ -267,3 +267,7 @@
 
 - Obejrzano obie miniatury High fali 14. Kod używa wysokości węzła dla części roślin i interpolacji biliniowej dla innych, a siatka ma jawnie wybraną przekątną. Przesunięcie przy kontroli skrajni kopiuje stare Z.
 - Następny krok: `rg -n 'drive_kozince|conifers' Data/Regions/dk65-07/generated` i projekcja podstaw instancji oraz drzew ogrodowych w kadrze.
+
+- Rzut kamery wskazał `tree_pineyoung` z `instances_7_1.json` (E 771,17 / N 695,74). Z zapisane 146,620 m, teren 1 m 146,604 m, odległość po osi kamery 32,61 m. LOD1 ma wyłącznie karty koron, brak pnia.
+- Dodano wspólny próbnik trójkątów oraz ponowne osadzanie po skrajni i korekcie tunelu. Rekwizyty bez jawnego Z próbkują siatkę chodników/pobocza albo trójkąty terenu.
+- Następny krok: `blender -b --factory-startup -P artifacts/codex-floating-plant-s25/export-pine-stem.py`, porównanie biblioteki i pomiar 54 kafli.
