@@ -629,11 +629,15 @@ def grow_0187(species, variant, lod, rng, crng, g, H):
     """Spruce, young pine, young birch and forest-floor plants (ADR 0187). Returns g."""
     up_z = Vector((0, 0, 1))
 
-    def stem(z_top, n, r0, wob, mat, seg, lean=0.02, hidden=False):
+    def stem(z_top, n, r0, wob, mat, seg, lean=0.02, hidden=False, lod1_base=0):
         ln = Vector((rng.uniform(-lean, lean), rng.uniform(-lean, lean), 1))
         pts = bend_path(Vector((0, 0, -0.3)), ln, z_top + 0.3, n, rng, wob)
-        if not (hidden and lod == 1):       # LOD1 of a tree that is foliage to the ground: no bark submesh (one draw)
-            g.tube(mat, pts, [r0 * (1 - i / n) ** 0.9 + 0.012 for i in range(n + 1)], seg)
+        # The young pine's LOD1 lowest whorl clears the ground. Keep just
+        # enough of the stem to connect its crown to the buried root.
+        sections = lod1_base if hidden and lod == 1 else n
+        if sections:
+            g.tube(mat, pts[:sections + 1],
+                   [r0 * (1 - i / n) ** 0.9 + 0.012 for i in range(sections + 1)], seg)
 
         def at(z):
             k = min(max((z + 0.3) / (z_top + 0.3) * n, 0.0), n - 1e-3)
@@ -699,7 +703,8 @@ def grow_0187(species, variant, lod, rng, crng, g, H):
         return g
     if species == "pineyoung":
         leaf = "leaves_pine"
-        at = stem(H, 8, 0.055, 0.02, "bark_pine", 5 if lod == 0 else 4, lean=0.03, hidden=True)
+        at = stem(H, 8, 0.055, 0.02, "bark_pine", 5 if lod == 0 else 4,
+                  lean=0.03, hidden=True, lod1_base=2)
         cc = Vector((0, 0, H * 0.5))
         z0 = H * (0.08 + 0.05 * variant)
         nwh = 10 if lod == 0 else 7

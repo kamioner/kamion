@@ -244,7 +244,10 @@ class Placer:
                 if z is not None:
                     self.reseated += 1
                 z = zg
-        z = float(self.zsurf(np.array([p[0]]), np.array([p[1]]))[0]) if z is None else z
+        if z is None:
+            e, n = round(float(p[0]), 3), round(float(p[1]), 3)
+            surface = self.surf.top(e, n) if self.surf is not None else float("nan")
+            z = surface if math.isfinite(surface) else float(self._low_z(np.array([e]), np.array([n]))[0])
         it = {"p": proto, "e": round(float(p[0]), 3), "n": round(float(p[1]), 3), "z": round(z, 3),
               "yaw": round(float(yaw), 4), "src": src}
         if sz != 1.0:

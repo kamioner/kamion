@@ -1121,6 +1121,8 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     half = w.region["bbox"]["width_m"] / 2
     e0 = w.region["bbox"]["xmin"] - w.origin[0]
     n0 = w.region["bbox"]["ymax"] - w.origin[1]
+    from streetscape import grounding
+    grounding.reseat(st["instances"], zc, e0, n0)
     _lod_mask = mask if w.water is None else (mask | w.water.lod_mask())
     if w.rail is not None and w.rail.lod_mask() is not None:      # ADR 0217: coarse LoDs never above the ballast
         _lod_mask = _lod_mask | w.rail.lod_mask()
@@ -1131,10 +1133,8 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         from streetscape import verge_flora as VF
         _vsecs = VF.sections(w.buf.parts)
         _vrep = {}
-        from streetscape import paved as _PVz
-
         def _zfn(e, n):      # r5: terrain height behind the gravel (shoulder-edge plants of a flat verge)
-            return float(_PVz.bilinear(st["zc"], w.hf, np.atleast_1d(np.asarray(e, float)), np.atleast_1d(np.asarray(n, float)))[0])
+            return float(CH.sample_surface(zc, e0, n0, e, n))
         from streetscape import plots as _PLTk           # axis-driveway-s24: no tufts on the driveway crossings
         _keep = _PLTk.crossing_keepout(w.plot_plan) if getattr(w, "plot_plan", None) else None
         if VF.build(w.buf, _vsecs, _vrep, zfn=_zfn, keepout=_keep):

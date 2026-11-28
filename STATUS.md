@@ -262,3 +262,19 @@
 
 - Końcowa weryfikacja: 95/95 testów (pola 0334, r3, r4 i wszystkie cztery zestawy budżetowe). Obejrzano rzuty przed/po obu kamer oraz wycinek GLB wrotyczu. Dowody i raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-maize-p1-s25\WYNIKI.md`.
 - Następny krok lidera w jego worktree: `git merge --no-ff codex-maize-p1-s25`, potem dodać `knyszyn-w` do fali 15 i potwierdzić obie kamery High clear oraz overcast.
+
+### codex-floating-plant-s25 — kontakt roślin z terenem
+
+- Obejrzano obie miniatury High fali 14. Kod używa wysokości węzła dla części roślin i interpolacji biliniowej dla innych, a siatka ma jawnie wybraną przekątną. Przesunięcie przy kontroli skrajni kopiuje stare Z.
+- Następny krok: `rg -n 'drive_kozince|conifers' Data/Regions/dk65-07/generated` i projekcja podstaw instancji oraz drzew ogrodowych w kadrze.
+
+- Rzut kamery wskazał `tree_pineyoung` z `instances_7_1.json` (E 771,17 / N 695,74). Z zapisane 146,620 m, teren 1 m 146,604 m, odległość po osi kamery 32,61 m. LOD1 ma wyłącznie karty koron, brak pnia.
+- Dodano wspólny próbnik trójkątów oraz ponowne osadzanie po skrajni i korekcie tunelu. Rekwizyty bez jawnego Z próbkują siatkę chodników/pobocza albo trójkąty terenu.
+- Następny krok: `blender -b --factory-startup -P artifacts/codex-floating-plant-s25/export-pine-stem.py`, porównanie biblioteki i pomiar 54 kafli.
+
+- Wygenerowano 16 trójkątów pnia LOD1 i dołączono je do istniejącego GLB. Korona zachowuje swoje 74 trójkąty. Audyt 54 kafli: 4 480 807 roślin, ponad progi 19 089 / 15 788 → 0 / 0 w pamięci. Testy z czterema pakietami budżetowymi: 136/136.
+- Następny krok: `Get-Content artifacts/codex-floating-plant-s25/grounding.json -TotalCount 20` i weryfikacja geometrii pnia w rzucie kamery.
+
+- Podpięto próbnik terenu także w geometrii ogrodowej kitu działek. Zweryfikowano 161 testów, w tym wszystkie cztery bramki budżetowe. Obejrzano cztery klatki High z fali 14 i rzut geometrii przed i po.
+- Dowody, pełny pomiar i kolejka: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-floating-plant-s25\WYNIKI.md`.
+- Następny krok lidera: `git merge --no-ff codex-floating-plant-s25` w jego worktree, potem przebudowa i import wg `REBUILD.csv` z priorytetem `dk65-07` oraz odbiór `drive-kozince` High clear i overcast.

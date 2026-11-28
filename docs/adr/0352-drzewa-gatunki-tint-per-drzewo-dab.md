@@ -195,3 +195,11 @@ Zamyka uwagę krytyka `artifacts/critic-s24-day27/CRITIC.md` pkt 2 („jedno »l
 Atlasy impostorów wszystkich gatunków (w tym dąb, topola, młodniki) przebake'owane w 683 × 1024 / widok, pas 4096 × 1024
 (ADR 0023, addendum impostor-rebake-s24); tint per drzewo (`_TreeVar`, `foliage_tint`) bez zmian. Karty widziane krawędzią
 wygaszane w shaderze (`VegCardEdge`, ADR 0308 dopisek impostor-rebake-s24) — ten sam hasz instancji, bez wpływu na tint.
+
+## Dopisek s25 — kontakt pnia i podłoża
+
+`dk65-07 / drive-kozince`: młoda sosna `tree_pineyoung_0` stoi 36,70 m od kamery, w zakresie LOD1. Eksport z ADR 0187 usuwał cały pień tego wariantu w LOD1. Najniższy wierzchołek korony wypadał 0,253 m nad powierzchnią High mimo poprawnej wysokości instancji. Generator zachowuje dwa dolne odcinki pnia (cztery boki, 16 trójkątów). LOD1 ma 90 trójkątów zamiast 74 i używa istniejącego materiału kory jako dodatkowego submesha.
+
+Rośliny instancjonowane i bele pobierają wysokość z trójkątów `terrain_conformed` w eksportowanym XY, po kontroli skrajni i zmianach terenu przez etap tunelu. Zieleni ogrodowej, kartom pól oraz roślinom za krawędzią pobocza służy ten sam próbnik. Automatyczne rekwizyty próbkują dokładną nawierzchnię, gdy podstawa wypada na drodze lub placu, w pozostałych miejscach teren. Zasady wysokości jawnie zadanej dla pomostów i elementów montowanych na słupkach pozostają częścią generatora mebli.
+
+Audyt `tools/worldgen/qa/check_plant_grounding.py` obejmuje 54 kafle i 4 480 807 wpisów `tree_*`. Dla podstawy instancji z zagłębieniem importera 0,15 m liczba odchyleń > 0,15 m nad terenem to 19 089 → 0, a > 0,30 m pod terenem to 15 788 → 0. To próba w pamięci względem eksportowanej siatki 1 m. Dla 17 424 pozycji spoza granic kafla odniesieniem jest jego krawędź. Ponowny visual QA High w obu wariantach pogody wymaga importu.
