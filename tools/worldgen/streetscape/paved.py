@@ -461,11 +461,14 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None):
         return
     poly, mat = item["poly"], item["mat"]
     edged = mat in EDGED and item.get("edging", True)      # ADR 0114: plot driveways end flush (no extra material)
-    for ring in [poly.exterior, *poly.interiors]:
+    for ri, ring in enumerate([poly.exterior, *poly.interiors]):
         c = np.asarray(ring.coords)
         if len(c) < 3:
             continue
-        if not ring.is_ccw ^ (ring is not poly.exterior):
+        # poly.exterior is a Shapely property that returns a new LinearRing wrapper per call, so `ring is poly.exterior`
+        # evaluated False and inverted CW exteriors (e.g. Tykocin church footpath), folding the battered skirt inward.
+        is_ext = ri == 0
+        if ring.is_ccw != is_ext:
             c = c[::-1]                           # exterior CCW, holes CW: outward normal on the right
         seg = np.diff(c, axis=0)
         L = np.hypot(seg[:, 0], seg[:, 1])
