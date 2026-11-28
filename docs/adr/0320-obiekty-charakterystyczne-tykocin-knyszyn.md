@@ -5,6 +5,20 @@ Powiązane: przegląd `artifacts/vqa-wave5` (pomnik = szara „butelka”, Rynek
 ADR 0067 (hero_bridge), 0227 (Rynek w Knyszynie), 0307 (B-16 / B-18 przy moście), 0318 (woda Narwi), 0316, D43 (referencje
 tylko z otwartych źródeł), docs/06 (anti-slop).
 
+## Poprawki P1 przed falą 15 (s25)
+
+- DW671 `w96942026`: `bridge_style.join_urban_walk` łączy w mesherze przekroje kostki i kapy przy obu
+  końcach przęsła. `truss_bridge.footway_landings` dostawia skrzydła pod czterema stykami, zwęża
+  zewnętrzny chodnik do krawędzi kapy na ostatnich 4 m (`WORKING_VALUE`) i opiera krótkie przęsła
+  chodnika na ciągłych betonowych belkach. Balustrada podąża za zwężeniem, a W-beam stoi na kapie
+  lub kostce. Fotografia Commons „Tykocin Most drogowy 09” pokazuje połączenie dojścia i mostu.
+- W kadrze `water_oblique_bridge` bryła z pięcioma rzędami okien to kościół Trójcy Przenajświętszej
+  (`bdot:2C9A9AB4-B55E-0F0D-E053-CA2BA8C04DCD`, OSM `w274446048`). LoD1 2024 podaje 19,88 m,
+  a LoD2 2017 daje 25,58 m do najwyższego punktu korpusu i 9,67 m do najniższego okapu. OSM i BDOT
+  nie podają liczby kondygnacji. Override `lod2_shell` wprowadza płaszczyzny nawy, prezbiterium i dachów
+  bocznych z GUGiK, 82 trójkąty na LOD. Wysokości względne LoD2 (KRON86) są osadzone na poziomie podstawy
+  LoD1 (EVRF2007). Źródło danych: GUGiK (geoportal.gov.pl), CC BY 4.0. [Opis zespołu w ewidencji NID](https://zabytek.pl/pl/obiekty/tykocin-zespol-kosciola-trojcy-przenajswietszej).
+
 ## 1. Most DW671 na Narwi (ul. Puchalskiego, OSM w96942026, 194,8 m)
 
 **Co stoi naprawdę** (Commons „Tykocin Most drogowy 01–09”, Zala, 2025-09-20, CC BY-SA 4.0; ortofoto GUGiK 2024 0,25 m):

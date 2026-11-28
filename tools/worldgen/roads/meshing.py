@@ -82,6 +82,10 @@ def stations(c, s0, s1, coarse=False):
     # Insert its breakpoints into both meshes so the slope and kerb agree.
     knots = [x for d in c.side.values() for mid, half, run in d.get("driveway_ramps", ())
              for x in (mid - half - run, mid - half, mid + half, mid + half + run) if s0 < x < s1]
+    if BRIDGE_STYLES and bridge_style(c).get("join_urban_walk"):
+        elevated = c.line.s[c.bridge]
+        if len(elevated):
+            knots.extend(x for x in (elevated[0], elevated[-1]) if s0 < x < s1)
     return np.union1d(ss, knots) if knots else np.array(ss)
 
 
@@ -374,10 +378,16 @@ def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse):
         # rural/urban mix (e.g. a bridge on a rural road): one strip per run of the same profile family,
         # sharing the boundary station so the strips meet
         cuts = [0] + [i for i in range(1, len(kl)) if kl[i] != kl[i - 1]] + [len(kl)]
+        join_bridge = bridge_style(c).get("join_urban_walk")
         for r, (a, b) in enumerate(zip(cuts, cuts[1:])):
             lo, hi = max(0, a - 1) if r else a, b
             sl = slice(lo, hi)
             kr, fl = kl[a]
+            if r and join_bridge and {kl[a - 1], kl[a]} == {(URBAN, False), (BRIDGE, False)}:
+                pair = slice(a - 1, a + 1)
+                _join_bridge_walk(buf, G[pair], N[pair] * sgn, zg[pair], params[pair],
+                                  driveway[pair], side == "R", coarse, f"{c.id}:{side}:walk_joint")
+                lo, sl = a, slice(a, hi)
             if kr == BRIDGE and kl[lo] != kl[a]:
                 # Never borrow a flush/shared-carriageway station into a raised
                 # bridge run: that would restore a kerb over the neighbouring lane.
@@ -411,6 +421,24 @@ def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse):
         return
     _emit_strip(buf, G, N * sgn, zg, params, kap, hw, side == "R",
                 br, coarse, c.id + ":" + side, noflange=nofl, capm=capm, driveway=driveway)
+
+
+def _join_bridge_walk(buf, gutter, out, z, params, driveway, flip, coarse, src):
+    """Join the actual gutter, kerb and walk rows of an urban approach and a raised deck."""
+    profiles = [_profile_rows(*p, coarse, ramp) for p, ramp in zip(params, driveway)]
+    urban = next(i for i, p in enumerate(params) if p[0] == URBAN)
+    # A bridge has a strip of asphalt between the gutter and kerb. It tapers to the urban gutter.
+    profiles[urban].insert(0, (0.0, 0.0, 0.0, 0.0, "road_asphalt"))
+    # The retaining walls below the truss landing supply the outside skirt.
+    for k, pair in enumerate(zip(profiles[0][:4], profiles[1][:4])):
+        lateral = np.array([[p[0], p[2]] for p in pair])
+        level = z[:, None] + np.array([[p[1], p[3]] for p in pair])
+        xy = gutter[:, None, :] + out[:, None, :] * lateral[:, :, None]
+        v = np.concatenate((xy, level[:, :, None]), axis=2).reshape(-1, 3)
+        mat = pair[urban][4]
+        if coarse:
+            mat = ("collision_asphalt", "collision_curb", "collision_curb", "collision_paving")[k]
+        buf.add("collision" if coarse else "bridge", mat, v, v[:, :2], grid_tris(2, 2, flip=flip), src=src)
 
 
 def _emit_verge(buf, G, OUT, zg, H, VW, kap_toward, hw, flip, src, footprint=False):
@@ -726,6 +754,7 @@ def _emit_strip(buf, G, OUT, zg, params, kap_toward, hw, flip, br, coarse, src, 
 #   fascia        painted deck-edge band colour (red / green / None = bare concrete)
 #   pier_mat      material of the round piers (bridge_concrete, pier_yellow)
 #   noise_screen  transparent noise-screen panels on the deck edge ("transparent") and their height
+#   join_urban_walk  connect urban and deck sidewalk profiles (paired with truss landing foundations)
 # Default: bare concrete, round grey piers, no screen. Ground truth: CC0 photos in docs/REFERENCES.md.
 BRIDGE_STYLES = {}
 FASCIA_BAND_H = 0.55        # WORKING_VALUE: painted band height read off the CC0 photos (vs ~1.1 m railing)

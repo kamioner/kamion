@@ -47,6 +47,7 @@ DEFAULTS = {
                                 # - 0,5 m, Dz.U. 2003 nr 220 poz. 2181 zal. 1 pkt 3.2.17) + 0.1 m
     "strut_d_m": 0.50,
     "footway_w_m": 1.55,        # clear footway outside the truss
+    "landing_taper_m": 4.0,     # WORKING_VALUE: flare between cap and full outer footway
     "slab_t_m": 0.18, "fascia_h_m": 0.40,
     "rail_h_m": 1.10, "rail_post_m": 2.0, "picket_m": 0.20,
     "pier_t_m": 1.20, "pier_cap_h_m": 0.80, "bearing_m": 0.15,
@@ -100,14 +101,17 @@ def _laced(acc, a, b, side, w, d, prm):
 
 
 def _strip(acc, layer, mat, nodes, side, w, dz, faces=(0, 1, 2, 3)):
-    """Swept box through `nodes` (N x 3) with shared sections: +-side * w/2 across, +-dz vertically (dz per node).
+    """Swept box through `nodes` (N x 3), with optional per-station side, width and height.
     faces: 0 top, 1 bottom, 2 +side, 3 -side."""
     P = np.asarray(nodes, float)
     dz = np.broadcast_to(np.asarray(dz, float), (len(P),))
     up = np.array([0.0, 0.0, 1.0])
-    c = [[P[i] + side * sx * w / 2 + up * sz * dz[i] for i in range(len(P))] for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    side = np.broadcast_to(side, P.shape)
+    w = np.broadcast_to(w, (len(P),))
+    c = [P + side * (sx * w[:, None] / 2) + up * (sz * dz[:, None])
+         for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     quads = {0: (3, 2), 1: (1, 0), 2: (2, 1), 3: (0, 3)}
-    probe = np.cross(P[1] - P[0], side)          # orientation of (along x side) against up
+    probe = np.cross(P[1] - P[0], side[0])       # orientation of (along x side) against up
     flip = probe[2] < 0
     for i in range(len(P) - 1):
         for fk in faces:
@@ -115,7 +119,11 @@ def _strip(acc, layer, mat, nodes, side, w, dz, faces=(0, 1, 2, 3)):
             q = [c[j][i], c[k][i], c[k][i + 1], c[j][i + 1]]
             if not flip:
                 q = q[::-1]
-            acc.quad(layer, mat, *q)
+            if fk in (0, 1) and min(w[i], w[i + 1]) == 0:
+                tri = [q[0], q[2], q[3]] if np.array_equal(q[0], q[1]) else [q[0], q[1], q[2]]
+                acc.add(layer, mat, tri, [[0, 1, 2]])
+            else:
+                acc.quad(layer, mat, *q)
 
 
 class _Deck:
@@ -126,6 +134,12 @@ class _Deck:
         ya, yb = c.line.point(sa)[1], c.line.point(sb)[1]
         self.rev = (ya > yb) if south_first else (ya < yb)
         self.L = sb - sa
+
+    def ribbon_stations(self):
+        c = self.c
+        s = M.stations(c, c.t_a, c.length - c.t_b)
+        x = self.sb - s if self.rev else s - self.sa
+        return x[(x >= 0) & (x <= self.L)]
 
     def at(self, x):
         s = self.sb - x if self.rev else self.sa + x
@@ -169,11 +183,12 @@ def span_layout(o, length):
     spans = o["spans"]
     k = length / sum(float(s["length_m"]) for s in spans)
     out, x = [], 0.0
-    for s in spans:
+    for i, s in enumerate(spans):
         L = float(s["length_m"]) * k
         panels = int(s.get("panels") or max(4, round(L / prm["panel_m"])))
         rise = float(s.get("rise_m") or L * prm["rise_ratio"])
-        out.append((x, x + L, bool(s.get("truss", True)), panels, rise))
+        end = length if i == len(spans) - 1 else x + L
+        out.append((x, end, bool(s.get("truss", True)), panels, rise))
         x += L
     return out, k
 
@@ -295,34 +310,62 @@ def _footway(acc, dk, sgn, prm, spans):
     out_w = prm["truss_out_m"] * 2 + prm["footway_w_m"]
     xs = np.unique(np.concatenate([np.arange(0.0, dk.L, 4.0), [dk.L]] + [[a, b] for a, b, *_ in spans]))
     side = dk.at(0.0)["n"] * sgn
-    mid = np.array([dk.edge(x, sgn, out_w / 2, 0.05 - prm["slab_t_m"] / 2) for x in xs])
-    for layer in LAYERS:
-        _strip(acc, layer, CONC, mid, side, out_w, prm["slab_t_m"] / 2, faces=(0, 1))
-    fz = 0.05 - prm["fascia_h_m"] / 2
-    fas = np.array([dk.edge(x, sgn, out_w - 0.04, fz) for x in xs])
+    landings = prm.get("footway_landings")
+    level = 0.0 if landings else 0.05
+    slab = prm["slab_t_m"]
+    if landings:
+        # Close the two flares against the existing cap at the deck joints. Match the
+        # ribbon's cross sections through both short beam spans.
+        xs = np.union1d(xs, [prm["landing_taper_m"], dk.L - prm["landing_taper_m"]])
+        ribbon = dk.ribbon_stations()
+        for x0, x1, truss, *_ in spans:
+            stations = xs[(xs >= x0) & (xs <= x1)]
+            if not truss:
+                stations = np.union1d(stations, ribbon[(ribbon > x0) & (ribbon < x1)
+                                                       & (np.minimum(ribbon, dk.L - ribbon) < prm["landing_taper_m"])])
+            width = out_w * np.clip(np.minimum(stations, dk.L - stations) / prm["landing_taper_m"], 0, 1)
+            lateral = np.array([dk.at(x)["n"] * sgn for x in stations])
+            cap = np.array([dk.edge(x, sgn) for x in stations])
+            # A continuous edge girder carries each end slab into the abutment and first pier.
+            depth = slab if truss else prm["bottom_d_m"] - prm["bottom_top_m"] + prm["bearing_m"]
+            mid = cap + lateral * width[:, None] / 2 - [0, 0, depth / 2]
+            for layer in LAYERS:
+                _strip(acc, layer, CONC, mid, lateral, width, depth / 2,
+                       faces=(0, 1) if truss else (0, 1, 2))
+    else:
+        mid = np.array([dk.edge(x, sgn, out_w / 2, level - slab / 2) for x in xs])
+        for layer in LAYERS:
+            _strip(acc, layer, CONC, mid, side, out_w, slab / 2, faces=(0, 1))
+    fz = level - prm["fascia_h_m"] / 2
+    fascia_x = xs[(xs >= prm["landing_taper_m"]) & (xs <= dk.L - prm["landing_taper_m"])] if landings else xs
+    fas = np.array([dk.edge(x, sgn, out_w - 0.04, fz) for x in fascia_x])
     for layer in LAYERS:
         _strip(acc, layer, RAIL, fas, side, 0.08, prm["fascia_h_m"] / 2, faces=(1, 2, 3))
     # railing: top and bottom rail, posts, pickets
-    r_out = out_w - 0.10
-    top = np.array([dk.edge(x, sgn, r_out, 0.05 + prm["rail_h_m"]) for x in xs])
-    low = np.array([dk.edge(x, sgn, r_out, 0.05 + 0.14) for x in xs])
+    def rail_point(x, dz):
+        width = out_w * min(1.0, min(x, dk.L - x) / prm["landing_taper_m"]) if landings else out_w
+        return dk.edge(x, sgn, width - 0.10, level + dz)
+
+    top = np.array([rail_point(x, prm["rail_h_m"]) for x in xs])
+    low = np.array([rail_point(x, 0.14) for x in xs])
     _strip(acc, "buildings", RAIL, top, side, 0.07, 0.03)
     _strip(acc, "buildings_low", RAIL, top, side, 0.07, 0.04, faces=(0, 2, 3))
     _strip(acc, "buildings", RAIL, low, side, 0.05, 0.025, faces=(0, 2, 3))
     up = np.array([0.0, 0.0, 1.0])
-    for j, x in enumerate(np.arange(0.0, dk.L + 1e-6, prm["rail_post_m"])):
-        p = dk.edge(min(x, dk.L), sgn, r_out, 0.05)
+    rail_x = np.arange(xs[0], xs[-1] + 1e-6, prm["rail_post_m"])
+    if xs[-1] - rail_x[-1] > 1e-6:
+        rail_x = np.append(rail_x, xs[-1])
+    for j, x in enumerate(rail_x):
+        p = rail_point(x, 0.0)
         _member(acc, "buildings", RAIL, p, p + up * (prm["rail_h_m"] + 0.04), side, 0.07, 0.07)
-        if j % 2 == 0:
+        if j % 2 == 0 or j == len(rail_x) - 1:
             _member(acc, "buildings_low", RAIL, p, p + up * prm["rail_h_m"], side, 0.08, 0.08)
-    nx = int(dk.L / prm["picket_m"])
     V, T = [], []
-    for j in range(1, nx):
-        x = j * prm["picket_m"]
-        if abs(x / prm["rail_post_m"] - round(x / prm["rail_post_m"])) < 1e-6:
+    for x in np.arange(xs[0] + prm["picket_m"], xs[-1], prm["picket_m"]):
+        if np.min(np.abs(rail_x - x)) < 0.06:
             continue
         st = dk.at(x)
-        p = dk.edge(x, sgn, r_out, 0.05 + 0.165)
+        p = rail_point(x, 0.165)
         hw = st["t"] * 0.016
         b = len(V)
         V += [p - hw, p + hw, p + hw + up * (prm["rail_h_m"] - 0.20), p - hw + up * (prm["rail_h_m"] - 0.20)]
@@ -333,8 +376,8 @@ def _footway(acc, dk, sgn, prm, spans):
         if not truss:
             continue
         for x in np.linspace(x0 + prm["end_gap_m"], x1 - prm["end_gap_m"], panels + 1):
-            a = dk.edge(x, sgn, prm["truss_out_m"] + prm["bottom_w_m"] / 2, 0.05 - prm["slab_t_m"])
-            b = dk.edge(x, sgn, out_w - 0.10, 0.05 - prm["slab_t_m"])
+            a = dk.edge(x, sgn, prm["truss_out_m"] + prm["bottom_w_m"] / 2, level - slab)
+            b = dk.edge(x, sgn, out_w - 0.10, level - slab)
             c = a + [0, 0, -(prm["bottom_d_m"] - prm["bottom_top_m"] - 0.15)]
             _plate(acc, "buildings", STEEL, [a, b, c])
 
@@ -385,6 +428,23 @@ def _pier(acc, buf, dk, x, prm, zground, upstream_sign, src, abutment=False):
         acc.quad(layer, CONC, *_facing([hi - w2, hi + w2, toe + w2, toe - w2], up))
     M.box(buf, "collision", "collision_building", c[:2], t[:2], ht, half, zg - 1.0, cap_top, src + ":pier")
     return {"x": round(float(x), 1), "kind": "pier", "top": round(cap_top, 2), "ground": round(zg, 2)}
+
+
+def _walk_foundations(acc, parts, chain_id, zground):
+    """Retain the embankment under the four urban-to-deck sidewalk joints."""
+    for part in parts:
+        if part.src not in (f"{chain_id}:L:walk_joint", f"{chain_id}:R:walk_joint") or part.mat != "sidewalk_paving":
+            continue
+        top = part.V[[0, 1, 3, 2]]
+        bottom = top.copy()
+        probes = np.vstack([top, top.mean(axis=0)])
+        bottom[:, 2] = min(min(zground(e, n) for e, n in probes[:, :2]), top[:, 2].min()) - 1.0
+        center = top.mean(axis=0)
+        for layer in LAYERS:
+            acc.add(layer, CONC, part.V - [0, 0, 0.02], part.T)
+            for i in range(4):
+                j = (i + 1) % 4
+                acc.quad(layer, CONC, *_facing([top[i], bottom[i], bottom[j], top[j]], (top[i] + top[j]) / 2 - center))
 
 
 def apply(w, overrides, zground, log=lambda *a: None) -> dict:
@@ -441,6 +501,8 @@ def apply(w, overrides, zground, log=lambda *a: None) -> dict:
                              "rise_m": round(rise, 2), "braced_panel_points": braced})
             for sgn in (1.0, -1.0):
                 _footway(acc, dk, sgn, prm, spans)
+            if prm.get("footway_landings"):
+                _walk_foundations(acc, w.buf.parts, c.id, zground)
             piers = [_pier(acc, w.buf, dk, 0.0, prm, zground, ups, src, abutment=True)]
             for x0, x1, *_ in spans[:-1]:
                 piers.append(_pier(acc, w.buf, dk, x1, prm, zground, ups, src))

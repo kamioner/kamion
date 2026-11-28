@@ -241,3 +241,6 @@
 
 - Przeczytano reguły projektu, ADR 0320 i raport krytyka. Obejrzano planszę oraz obie kamery z fali 14 w High clear i overcast.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-tykocin-p1-s25/probe_bridge.py` oraz sprawdzenie obrysów i wysokości budynków w surowych danych.
+
+- Wdrożono cztery styki chodnika i betonowe belki przyczółkowe dwustronnie. Dawny „blok” zidentyfikowano jako kościół OSM w274446048 (BDOT …B55E). Pochodna LoD2 ma 82 trójkąty/LOD, 2 nowe regresje zielone.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_truss_bridge_0320.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_unit_meshing_chunks.py`.
