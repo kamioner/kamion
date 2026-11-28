@@ -602,11 +602,12 @@ def back_flange_batter(buf, hard_mask, hf):
 
 
 def _emit_strip(buf, G, OUT, zg, params, kap_toward, hw, flip, br, coarse, src, noflange=None, capm=None, uclip=None,
-                driveway=None):
+                driveway=None, end_scale=None):
     """G: gutter points (n,2), OUT: unit outward vectors (n,2) (may be miter-scaled), zg gutter z,
     params: per-point side params, kap_toward: curvature toward this side (>0 = side is inside).
     uclip: per-point maximum lateral reach of the profile (inf = free); the skirt of a span next to a clipped point
-    is not meshed (the retaining wall stands there, build_bridge_extras)."""
+    is not meshed (the retaining wall stands there, build_bridge_extras).
+    end_scale: lateral taper of a kerb return to the rural gutter."""
     n = len(G)
     if n < 2:
         return
@@ -631,6 +632,8 @@ def _emit_strip(buf, G, OUT, zg, params, kap_toward, hw, flip, br, coarse, src, 
         scale[inside] = np.minimum(1.0, allow / np.maximum(umax[inside], 1e-6))
     if uclip is not None:
         scale = np.minimum(scale, np.asarray(uclip, float) / np.maximum(umax, 1e-6))
+    if end_scale is not None:
+        scale *= end_scale
     # rural ditch profiles squeezed on the inside of a curve keep their 1:1.5 slopes: depths shrink with the
     # widths (a shallower ditch), otherwise a 0.6 m ditch compressed to 40 % reads as a 55-60 deg green wall
     # (REVIEW r4 W-H5, Andersa slip lane, ADR 0033). The bottom skirt keeps its full depth.
@@ -665,12 +668,18 @@ def _emit_strip(buf, G, OUT, zg, params, kap_toward, hw, flip, br, coarse, src, 
         along = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(G, axis=0).T))])
         rw = max(abs(pr[k][2] - pr[k][0]) for pr in profs)   # row width over ALL stations (ADR 0100)
         if rw < 1e-6:     # vertical segment (a walk row 0 m wide at the first station only is NOT one: strip N 82)
-            UV = np.column_stack([np.repeat(along, 2), np.tile([0.0, 1.0], n) * abs(profs[0][k][3] - profs[0][k][1])])
+            v = np.tile([0.0, 1.0], n) * abs(profs[0][k][3] - profs[0][k][1])
+            if end_scale is not None:
+                v[1::2] = np.abs(V[1::2, 2] - V[0::2, 2])
+            UV = np.column_stack([np.repeat(along, 2), v])
             if mat in ("sidewalk_paving", "apron_sett", "apron_paving_light", "verge_grass", "shoulder_gravel"):
                 mat = "curb_concrete" if mat != "verge_grass" else "verge_grass"
         elif mat == "curb_concrete" and rw <= KERB_TOP_UV_MAX_W:
             # kerb top: u along (1 m segment joints)
-            UV = np.column_stack([np.repeat(along, 2), np.tile([0.0, 1.0], n) * abs(profs[0][k][2] - profs[0][k][0])])
+            v = np.tile([0.0, 1.0], n) * abs(profs[0][k][2] - profs[0][k][0])
+            if end_scale is not None:
+                v[1::2] *= end_scale
+            UV = np.column_stack([np.repeat(along, 2), v])
         else:
             UV = V[:, :2].copy()
             if mat == "curb_concrete":
@@ -1928,7 +1937,16 @@ def build_corner_strips(buf, net, j, bnd, zb, coarse, outline=None):
                 _emit_strip(buf, G[sl], OUT[sl], Z[sl], prm, kap[sl], hwz[sl], True, None, coarse,
                             j.id + f":corner{i}" + (f":{r}" if r else ""), noflange=None if nofl is None else nofl[sl])
         else:
-            _emit_strip(buf, G, OUT, Z, params, kap, hwz, True, None, coarse, j.id + f":corner{i}", noflange=nofl)
+            end_scale = None
+            if {pa[0], pb[0]} == {URBAN, RURAL} and getattr(j, "compact", None) is None and not any(fl):
+                # Taper the kerb return over the rural half to the flush shoulder at the trim.
+                # The old full-depth flange left a square concrete end above the ditch.
+                end_scale = np.minimum(1.0, 2 * (f if pa[0] == RURAL else 1 - f))
+                _, height, _, depth, _ = pa if pa[0] == URBAN else pb
+                params = [p if p[0] == URBAN else (URBAN, height * k, 0.0, depth * k, 0)
+                          for p, k in zip(params, end_scale)]
+            _emit_strip(buf, G, OUT, Z, params, kap, hwz, True, None, coarse, j.id + f":corner{i}", noflange=nofl,
+                        end_scale=end_scale)
 
 
 CORNER_FILL_DZ_M = 0.15      # the neighbour's edge must be this close in height to the corner (WORKING_VALUE)
