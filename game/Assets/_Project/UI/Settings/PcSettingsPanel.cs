@@ -53,6 +53,7 @@ namespace Game.UI.Settings
         public bool TwoColumns => false;
 
         Action m_OnClose;
+        InputBindingsPanel m_SavedBindings;
         Font m_Font, m_Strong;
         RectTransform m_Safe, m_Content, m_Viewport;
         ScrollRect m_Scroll;
@@ -183,6 +184,7 @@ namespace Game.UI.Settings
 
         void Update()
         {
+            if (m_SavedBindings != null) return;   // keyboard / pad input belongs to the bindings panel while it is open
             if (m_View != null && m_View.Refresh()) BuildContent();
             if (Confirm.Pending)
             {
@@ -377,13 +379,18 @@ namespace Game.UI.Settings
                 AddRow(b.GetComponent<Selectable>());
             }
             else Note(c, ref y, T.ControlsUnavailable);
-            if (ControlSettingsPanel.OpenInputBindings != null)
-            {
-                var b = TextButton(c, T.ControlsBindings, Vector2.zero, new Vector2(m_ColW, RowH - 8f), () => ControlSettingsPanel.OpenInputBindings?.Invoke(transform));
-                PlaceTop((RectTransform)b.transform, Pad, y, new Vector2(m_ColW, RowH - 8f));
-                y += RowH;
-                AddRow(b.GetComponent<Selectable>());
-            }
+            var bindings = TextButton(c, T.ControlsBindings, Vector2.zero, new Vector2(m_ColW, RowH - 8f), OpenBindings);
+            PlaceTop((RectTransform)bindings.transform, Pad, y, new Vector2(m_ColW, RowH - 8f));
+            y += RowH;
+            AddRow(bindings.GetComponent<Selectable>());
+            Note(c, ref y, T.ControlsBindingsNote);
+        }
+
+        void OpenBindings()
+        {
+            var openLive = ControlSettingsPanel.OpenInputBindings;
+            if (openLive != null) openLive(transform);
+            else if (m_SavedBindings == null) m_SavedBindings = InputBindingsPanel.OpenSaved(transform);
         }
 
         /// <summary>Leaves for the wheel / pedal / camera panel: pending edits are applied first (never lost silently); a

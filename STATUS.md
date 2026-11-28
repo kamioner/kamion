@@ -504,3 +504,6 @@
 
 - Krok 3. Opcja dolnych szkieł na karcie Lusterka, domyślna wartość, zapis i podgląd. Po wyłączeniu dwie kamery klasy IV są pomijane, a ich tekstury zwalniane.
 - Następny krok: dokończyć dostęp do przypisań w Boot, potem `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter DrivingLab_Reversing_ClassIVFollowsPreference`.
+
+- Krok 4. Boot otwiera panel klawiatury i pada w Ustawienia → Sterowanie. Magazyn i katalog akcji wspólne z jazdą. Test Boot sprawdza otwarcie obu stron.
+- Następny krok: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter 'HudRedesign0283Tests;PadKeyboardInputTests;Boot_OpensKeyboardAndGamepadBindings;DrivingLab_Reversing_ClassIVFollowsPreference'` pod slotem heavy.

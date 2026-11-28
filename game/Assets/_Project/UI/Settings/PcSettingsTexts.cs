@@ -61,6 +61,7 @@ namespace Game.UI.Settings
         // ---- controls
         public const string ControlsWheel = "Kierownica, pedały, kamera…";
         public const string ControlsBindings = "Przypisania klawiszy i pada…";
+        public const string ControlsBindingsNote = "Przypisania i czułość zapisują się od razu.";
         public const string ControlsNote = "Klawiatura, pad i kierownica działają jednocześnie. Menu ma stały układ: strzałki / krzyżak, Enter / A, Esc / B.";
         public const string ControlsUnavailable = "Ustawienia sterowania otwierasz z menu startowego.";
 

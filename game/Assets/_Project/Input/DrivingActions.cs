@@ -97,6 +97,14 @@ namespace Game.Controls
         /// <summary>Current overrides as the Input System JSON ("" when none).</summary>
         public string SaveOverrides() => HasOverrides() ? Asset.SaveBindingOverridesAsJson() : "";
 
+        /// <summary>Writes both the current overrides and the player's sensitivity settings.</summary>
+        public void SaveTo(InputBindingsStore store, string path)
+        {
+            store.OverridesJson = SaveOverrides();
+            try { store.SaveToFile(path); }
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[CONTROLS] input bindings not saved: " + e.Message); }
+        }
+
         /// <summary>True when any binding has an override (an empty override = binding removed counts too).</summary>
         public bool HasOverrides()
         {
@@ -165,6 +173,7 @@ namespace Game.Controls
         public InputActionRebindingExtensions.RebindingOperation StartRebind(InputAction action, int bindingIndex, bool gamepad, Action<bool> done)
         {
             var map = action.actionMap;
+            bool wasEnabled = map.enabled;
             map.Disable();
             var op = action.PerformInteractiveRebinding(bindingIndex)
                 .WithControlsExcluding("<Keyboard>/escape")
@@ -172,8 +181,8 @@ namespace Game.Controls
                 .WithTimeout(10f)
                 .OnMatchWaitForAnother(0.1f);
             op = op.WithControlsHavingToMatchPath(gamepad ? "<Gamepad>" : "<Keyboard>");   // keys also fit Axis actions (Key is a Button is an Axis)
-            op.OnComplete(o => { o.Dispose(); map.Enable(); done?.Invoke(true); })
-              .OnCancel(o => { o.Dispose(); map.Enable(); done?.Invoke(false); });
+            op.OnComplete(o => { o.Dispose(); if (wasEnabled) map.Enable(); done?.Invoke(true); })
+              .OnCancel(o => { o.Dispose(); if (wasEnabled) map.Enable(); done?.Invoke(false); });
             return op.Start();
         }
     }

@@ -49,9 +49,24 @@ namespace Game.UI
         InputAction m_OpAction;
         int m_OpIndex = -1;
         bool m_Closing;
+        bool m_OwnsActions;
         readonly List<Action> m_Refresh = new List<Action>();
 
         public RectTransform PanelRect { get; private set; }
+
+        /// <summary>Opens the saved driving bindings before a driving scene has installed its input bridge.</summary>
+        public static InputBindingsPanel OpenSaved(Transform owner)
+        {
+            string path = InputBindingsStore.DefaultPath;
+            var feel = PadKeyboardFeel.LoadDefault();
+            var store = InputBindingsStore.LoadFromFile(path, feel);
+            var actions = new DrivingActions();
+            actions.LoadOverrides(store.OverridesJson);
+            void Save() => actions.SaveTo(store, path);
+            var panel = Create(owner, actions, store, feel, Save, Save);
+            panel.m_OwnsActions = true;
+            return panel;
+        }
 
         /// <summary>
         /// Opens the screen. <paramref name="save"/> writes the overrides (after a rebind / reset);
@@ -75,7 +90,13 @@ namespace Game.UI
             Destroy(gameObject);
         }
 
-        void OnDestroy() { m_Closing = true; CancelRebind(); UiFocus.Pop(this, true); }   // the selection returns to the settings panel
+        void OnDestroy()
+        {
+            m_Closing = true;
+            CancelRebind();
+            if (m_OwnsActions) m_Actions.Dispose();
+            UiFocus.Pop(this, true);
+        }
 
         /// <summary>Becomes the top focus owner with nothing selected (see the class summary).</summary>
         void TakeFocus()
