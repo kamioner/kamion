@@ -74,6 +74,29 @@ pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe <exe> -Resume
    - **Karty liści `rq_cardedge=0` (`VegCardEdge`):** `bialystok-maczka` `qacam=route_s0440` (kafel z największym udziałem drzew w `frame_estimate`) — bazowo vs `rq_cardedge=0`.
    - **Far ring `-farRing off` na `edge-north` z `-stream 1`:** `knyszyn-w` `qacam=edge-north,stream=1` vs `qacam=edge-north,stream=1,farRing=off` (`FarRing.cs` obsługuje zarówno `-farRing off`, jak i `KAMION_FAR_RING=off`; skrypt zeruje zmienną środowiskową przed każdym przebiegiem).
 
+### Odbiór wizualny — Tykocin, Knyszyn-W i Kozince
+
+W fali 15 `vqa.ps1` ograniczył Tykocin do trzech kadrów pomnika Czarnieckiego oraz pominął `knyszyn-w` i `dk65-07`. Macierz fali 16 obejmuje `dk65-07` z kamerami `drive_wood,owner02_seam_n_cab` i pomija oba pozostałe kafle. Wszystkie sześć kamer odbioru istnieje w `control_cameras_place.authored.json` swoich kafli. Generator zapisuje je w `generated/control_cameras.json`, a importer dodaje je do sceny. `scripts/visual-qa.ps1 -Cameras` przekazuje listę do filtra Unity, który uznaje łączniki i podkreślenia za równoważne.
+
+| Kafel | Kamera | Co ocenić w obu pogodach |
+|---|---|---|
+| `tykocin` | `look-narew-portal-s` | Oparcie obu chodników przy południowym przyczółku mostu DW671 |
+| `tykocin` | `water-oblique-bridge` | Bryła kościoła Trójcy i styk chodnika z przyczółkiem |
+| `tykocin` | `look-tykocin-plaza-se` | Fasada kościoła od placu |
+| `knyszyn-w` | `dk65-polna`, `dk65-goniadzka` | Brzeg łanu kukurydzy bez jednolitej pionowej ściany i szachownicy |
+| `dk65-07` | `drive-kozince` | Osadzenie najbliższych pni i kęp przy drodze |
+
+Uruchom `before` na zaimportowanych scenach High stanu bazowego, a `after` na scenach High po regeneracji i imporcie stanu buildu #11. Domyślna sekwencja `measure.ps1` wykonuje etap `VisualQA` w fazie `after`. Każda faza daje 12 PNG w High PC (Win64, 1920×1080, clear i overcast). Skrypt zajmuje i zwalnia slot `heavy`.
+
+```powershell
+pwsh artifacts/build11-s25/measure.ps1 -Steps VisualQA -VisualPhase before
+pwsh artifacts/build11-s25/measure.ps1 -Steps VisualQA -VisualPhase after
+# Alternatywne wejście dla tej samej fazy
+pwsh artifacts/build11-s25/vqa-accept.ps1 -Phase after
+```
+
+Otwórz pary PNG z `artifacts/build11-s25/results/vqa-accept/<before|after>/<kafel>/High-<clear|overcast>/` i zapisz werdykt dla każdego wiersza. Przy odbiorze zieleni sprawdź również przejścia LOD w jeździe na `dk65-07`.
+
 ---
 
 ## 3. Lista kontrolna odsłuchu (krok 4 — jazda ręczna w buildzie #11)
