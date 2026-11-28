@@ -487,3 +487,6 @@
 ### codex-hud-review-s25 — zakres i baza
 - Odczytano reguły, ADR 0355 i przekazanie sesji. Migawka audytu: 6f8b10024, praca wyłącznie dokumentacyjna.
 - Następny krok: `git log --since=2026-11-26 -- game/Assets/_Project` i prześledzenie wejść runtime.
+
+- Prześledzono 67 commitów C# z okna od 26.11, wejścia HUD/PC, miks audio i zapisy ustawień. Obejrzano archiwalne pary lusterek High clear/overcast. Cztery bramki GIS: 62/62 w 106,92 s.
+- Następny krok: `git diff --check` po zapisaniu i zacommitowaniu listy odbioru i decyzji w artifacts/codex-hud-review-s25/WYNIKI.md.
