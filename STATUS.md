@@ -262,3 +262,8 @@
 
 - Końcowa weryfikacja: 95/95 testów (pola 0334, r3, r4 i wszystkie cztery zestawy budżetowe). Obejrzano rzuty przed/po obu kamer oraz wycinek GLB wrotyczu. Dowody i raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-maize-p1-s25\WYNIKI.md`.
 - Następny krok lidera w jego worktree: `git merge --no-ff codex-maize-p1-s25`, potem dodać `knyszyn-w` do fali 15 i potwierdzić obie kamery High clear oraz overcast.
+
+### codex-floating-plant-s25 — kontakt roślin z terenem
+
+- Obejrzano obie miniatury High fali 14. Kod używa wysokości węzła dla części roślin i interpolacji biliniowej dla innych, a siatka ma jawnie wybraną przekątną. Przesunięcie przy kontroli skrajni kopiuje stare Z.
+- Następny krok: `rg -n 'drive_kozince|conifers' Data/Regions/dk65-07/generated` i projekcja podstaw instancji oraz drzew ogrodowych w kadrze.
