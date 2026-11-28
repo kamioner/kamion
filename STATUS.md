@@ -457,3 +457,6 @@
 
 - Krok 1. Sprawdzono krytykę fali 14, ADR 0089/0122/0153 oraz ścieżkę eksportu i instancji. Import instancji nie zachowuje COLOR_0, istniejący shader lakieru różnicuje osad i połysk z hasha pozycji, a blok właściwości w WorldInstances obsługuje zużycie znaków.
 - Następny krok: `blender -b -t 6 --python-exit-code 1 --python artifacts/codex-car-weathering-s25/render.py -- before`.
+
+- Krok 2. Zapisano eksport bazowy i 10 renderów prototypów przed zmianą. Obejrzano białego vana w obu warunkach, kabinę ciągnika i naczepę; Blender zastępuje podgląd Unity dla tego zadania.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-car-weathering-s25/capture.py after`.
