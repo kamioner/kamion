@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 import shapely
 import yaml
 
@@ -133,6 +134,32 @@ def test_footway_and_pier_are_valid_and_pier_reaches_the_ground():
     picket = next(v for layer, m, v, t, _ in out.parts if m == TB.PICKET)
     assert np.abs(picket[:, 0]).min() > 4.5 + prm["footway_w_m"]                # railing at the outer footway edge
     assert len(buf.parts) == 1 and buf.parts[0][0] == "collision"
+
+
+@pytest.mark.parametrize("length,taper,has_fascia", [(6., 3., False), (8., 4., False), (12., 4., True)])
+def test_short_footway_landings_fit_deck(length, taper, has_fascia):
+    class ShortDeck(FakeDeck):
+        L = length
+
+        def at(self, x):
+            assert 0 <= x <= self.L
+            return super().at(x)
+
+    dk = ShortDeck()
+    prm = {**TB.DEFAULTS, "footway_landings": True}
+    acc = Acc()
+    TB._footway(acc, dk, 1., prm, [(0., length, False, 0, 0)])
+    buf = _checked(acc)
+    full_width = 4.5 + 2 * prm["truss_out_m"] + prm["footway_w_m"]
+    for layer in TB.LAYERS:
+        slab = next(v for l, m, v, *_ in buf.parts if l == layer and m == TB.CONC)
+        np.testing.assert_allclose([slab[:, 1].min(), slab[:, 1].max()], [0, length])
+        full_width_stations = np.unique(slab[np.isclose(slab[:, 0], -full_width), 1])
+        np.testing.assert_allclose(full_width_stations, np.unique([taper, length - taper]))
+        rail = next(v for l, m, v, *_ in buf.parts if l == layer and m == TB.RAIL)
+        # The fascia is the only steel strip reaching below the cap top at the full-width edge.
+        fascia = rail[(rail[:, 2] < 10.2) & (rail[:, 0] <= -full_width + 1e-9)]
+        assert bool(len(fascia)) == has_fascia
 
 
 def test_landing_walk_triangles_bear_on_foundation_or_edge_girder():

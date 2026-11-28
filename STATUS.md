@@ -437,3 +437,18 @@
 ### codex-grounding-lod-s25 — pomiar i przekazanie
 - Krok 4. Pomiar z GLB i instancji w pamięci. Knyszyn: 5/41/213 → 0 dla 2/4/8 m. DK65-07: 10/475/3360 → 0. Obejrzano przekrój i archiwalne High clear/overcast. Regresje końcowe 9/9, składnia C# 4/4. Bufory wydłużonych wariantów mają pojemność zależną od liczby instancji.
 - Następny krok (lider, po scaleniu fali 15 i przygotowaniu fali 16): `git log 929750152..codex-grounding-lod-s25 --oneline`. Po regeneracji i imporcie wykonać High clear/overcast oraz sprawdzić koszt wariantów w raporcie importu.
+
+## codex-review-minor-s25
+
+- Krok 1. Dodano regresje permutacji celów oraz pomostów 6, 8 i 12 m. Na bazie odtworzono zależność kolein od kolejności, ValueError dla 6 m i IndexError dla 8 m. Przypadek 12 m przeszedł.
+- Następny krok po poprawce: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_barn_yards.py tests/gis/test_truss_bridge_0320.py -k "equidistant_access or short_footway"`.
+
+### codex-review-minor-s25 — poprawki
+
+- Krok 2. Remisy rozstrzyga ID źródła i geometria. Zwężenie ograniczono do połowy pomostu, a pas bez dwóch stacji jest pomijany. Regresje celowane 6/6.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_barn_yards.py tests/gis/test_truss_bridge_0320.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-review-minor-s25 — weryfikacja i przekazanie
+
+- Krok 3. 84/84 testy PASS, w tym cztery pliki budżetowe. Pomiar w pamięci potwierdził identyczne siatki dla 12 m i testowego układu Tykocina. WYNIKI.md i logi skopiowano do wspólnych artefaktów. Odbiór High clear/overcast odłożony do regeneracji.
+- Następny krok lidera: `git diff 16b8fa952..codex-review-minor-s25`.
