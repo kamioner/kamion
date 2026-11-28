@@ -468,3 +468,6 @@
 ## codex-berberis-glow-s25
 - Krok 1. Sprawdzono kontrakt PlotKit: COLOR_0 koduje kierunek i długość (AO), a glTF/Unity zachowują składowe jako dane liniowe. Do porównania pozostają oświetlenie PlotKit i paleta tekstur.
 - Następny krok: `pwsh artifacts/codex-berberis-glow-s25/render-probe.ps1`.
+
+- Krok 2. Visual QA, PC High: stan fali 15 odtwarza jasny pas w clear i overcast. Sama zmiana palety go nie usuwa. Przełączenie skorupy na URP Lit usuwa pas przy tej samej geometrii i starej palecie.
+- Następny krok: `pwsh artifacts/codex-berberis-glow-s25/render-probe.ps1 -Phase neutral-uv1`.
