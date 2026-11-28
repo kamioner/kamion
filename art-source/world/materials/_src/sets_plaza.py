@@ -30,34 +30,38 @@ GREY = [[0.33, 0.33, 0.325], [0.29, 0.292, 0.295], [0.36, 0.355, 0.345], [0.26, 
 # r2: lighter and less saturated - sunlit dry bands on the orthophoto read sRGB ~150/125/105 against 168 fields; the
 # Commons photo (fog, damp stone) shows them darker. WORKING_VALUE between the two.
 RED = [[0.215, 0.112, 0.086], [0.185, 0.100, 0.080], [0.240, 0.130, 0.098], [0.165, 0.098, 0.084], [0.200, 0.122, 0.100]]
-JOINT_FILL = np.array([0.125, 0.115, 0.098], np.float32)      # sand, soil and fines between the stones
+JOINT_FILL = np.array([0.165, 0.155, 0.138], np.float32)      # compacted granite sand and fines between the stones
+ROWS_JOINT_FILL = np.array([0.285, 0.275, 0.255], np.float32)  # dusty sand-grey fill for sett_rows_tint (low moire contrast)
 
 
-def _stone_surface(c, k, sid, dj, joint_half, shade):
+def _stone_surface(c, k, sid, dj, joint_half, shade, *,
+                   joint_fill=JOINT_FILL, joint_soft_px=1.0, joint_depth=-6.5e-3,
+                   cushion_drop=-4.5e-3, stone_var=0.28, near_dark=0.08,
+                   macro_dust=0.14, h_jitter=3.5e-3):
     """Split-face sett: cushion top, rough split texture, mineral speckle, worn (smoother, lighter) crown, sand joints.
     Returns albedo, height, roughness, block mask."""
     px = c.px
     r2, r3 = hash01(sid, k + 2), hash01(sid, k + 3)
-    block = sstep(-0.6 * px, 0.6 * px, dj - joint_half)
-    cushion = sstep(joint_half, joint_half + 0.022, dj)                 # rounded arrises of hand-split stone
+    block = sstep(-joint_soft_px * px, joint_soft_px * px, dj - joint_half)
+    cushion = sstep(joint_half, joint_half + 0.024, dj)                 # rounded arrises of hand-split stone
     split = noise(c, k + 10, 0.006, 0.05, beta=1.3)                     # facets of the split face
     grain = noise(c, k + 11, px * 2.0, 0.006, beta=0.3)                 # feldspar / mica speckle
     mott = noise(c, k + 15, 0.01, 0.06, beta=1.0)                       # mineral clouds inside a stone
     crown = sstep(0.012, 0.035, dj) * sstep(-0.3, 0.9, split)           # high spots polished by feet and tyres
-    h = block * ((r2 - 0.5) * 5e-3 - 7e-3 * (1 - cushion) + 1.6e-3 * split * cushion + 0.1e-3 * grain) \
-        + (1 - block) * (-11e-3 + 1.2e-3 * noise(c, k + 12, 0.003, 0.03))
-    tone = (1 + 0.26 * (r3 - 0.5)) * (1 + 0.17 * grain) * (1 + 0.07 * mott) * (0.80 + 0.20 * cushion) * (1 + 0.06 * crown)
+    h = block * ((r2 - 0.5) * h_jitter + cushion_drop * (1 - cushion) + 1.4e-3 * split * cushion + 0.1e-3 * grain) \
+        + (1 - block) * (joint_depth + 0.8e-3 * noise(c, k + 12, 0.004, 0.03))
+    tone = (1 + stone_var * (r3 - 0.5)) * (1 + 0.14 * grain) * (1 + 0.07 * mott) * (0.86 + 0.14 * cushion) * (1 + 0.05 * crown)
     alb = shade * tone[..., None]
-    near = 1 - sstep(joint_half, joint_half + 0.010, dj)                # dirt band along the joint
-    alb = alb * (1 - 0.14 * near)[..., None]
-    dust = sstep(-0.4, 1.4, noise(c, k + 16, 0.25, 1.6, beta=1.3))       # trodden-in dirt in patches of 0.3-1.5 m
-    alb = alb * (1 - 0.13 * dust)[..., None]
-    fill = JOINT_FILL * (1 + 0.3 * noise(c, k + 13, 0.003, 0.03))[..., None]
-    moss = sstep(0.9, 1.8, noise(c, k + 14, 0.08, 0.9))[..., None]
-    fill = fill * (1 - 0.5 * moss) + moss * np.array([0.045, 0.06, 0.028], np.float32) * 0.5
+    near = 1 - sstep(joint_half, joint_half + 0.010, dj)                # subtle dirt band along the joint
+    alb = alb * (1 - near_dark * near)[..., None]
+    dust = sstep(-0.4, 1.4, noise(c, k + 16, 0.35, 2.2, beta=1.3))       # trodden-in dirt in patches of 0.4-2.2 m
+    alb = alb * (1 - macro_dust * dust)[..., None]
+    fill = joint_fill * (1 + 0.18 * noise(c, k + 13, 0.004, 0.03))[..., None]
+    moss = sstep(1.0, 1.9, noise(c, k + 14, 0.10, 0.9))[..., None]
+    fill = fill * (1 - 0.35 * moss) + moss * np.array([0.075, 0.09, 0.055], np.float32) * 0.5
     jm = (1 - block)[..., None]
     alb = alb * (1 - jm) + fill * jm
-    rough = np.clip(0.86 - 0.14 * crown * block + 0.08 * (1 - block), 0.4, 1.0)
+    rough = np.clip(0.87 - 0.12 * crown * block + 0.07 * (1 - block), 0.4, 1.0)
     return alb.astype(np.float32), h.astype(np.float32), rough.astype(np.float32), block.astype(np.float32)
 
 
@@ -135,31 +139,45 @@ def sett_lattice(n=2048):
     jh = np.where(band, 0.0045, 0.006)                 # hand-laid granite: 8-11 mm joints
     alb, h, rough, block = _stone_surface(c, 30, sid, dj, jh, shade)
     return SurfaceSet("sett_lattice_tykocin", c, alb, h, rough, r1.astype(np.float32), 1 - block,
-                      detail_mask=block, ao_scales=(0.004, 0.014, 0.05), ao_k=0.6)
+                      detail_mask=block, ao_scales=(0.004, 0.014, 0.05), ao_k=0.42, aa_tiers=True)
 
 
 def sett_rows(n=1024):
-    """Small setts in straight staggered rows, neutral (modulation set, mean 0.5). Tile = 20 rows."""
-    L = ROW_M * 20
+    """Small setts in staggered rows, neutral (modulation set, mean 0.5). Tile = 40 rows (3.84 m).
+    Anti-moire: larger non-repeating tile, staggered stones without sinusoidal row waves, wider stone-to-stone
+    variation, low-contrast sand-grey joints, softened joint normals and Gaussian tier prefilter (aa_tiers)."""
+    L = ROW_M * 40
     c = Ctx(n, n, L, L, seed=3252)
     X, Y = c.xy()
-    X, Y = _warp(c, 92, X, Y)
+    # Gentle short-wavelength hand-laid jitter (no visible repeating 0.6 m sine wave)
+    X, Y = _warp(c, 92, X, Y, amp=0.0028)
     row = np.floor(Y / ROW_M).astype(int)
-    ln = L / 17.0                                       # 113 mm stones
-    off = hash01(row, 5) * ln
+    # Vary stone pitch subtly per course (sum remains periodic over 34..36 stones per 3.84 m tile)
+    n_stones = np.where((row % 3) == 0, 33, np.where((row % 3) == 1, 35, 34))
+    ln = L / n_stones
+    off = ((row % 2) * 0.5 + (hash01(row, 5) - 0.5) * 0.35) * ln
     kk = np.floor((X - off) / ln).astype(int)
     t = (X - off) - kk * ln
     ry = Y - row * ROW_M
-    dj = _rdist(np.minimum(t, ln - t), np.minimum(ry, ROW_M - ry), 0.010)
-    sid = (row % 20) * 1000 + (kk % 17)
+    dj = _rdist(np.minimum(t, ln - t), np.minimum(ry, ROW_M - ry), 0.011)
+    sid = (row % 40) * 1000 + (kk % n_stones)
     r1 = hash01(sid, 1)
-    grey = np.array([[0.5, 0.5, 0.5], [0.44, 0.44, 0.44], [0.55, 0.55, 0.55], [0.40, 0.40, 0.40], [0.52, 0.52, 0.52]])
-    alb, h, rough, block = _stone_surface(c, 60, sid, dj, 0.004, _pick(grey, r1))
+    # Wider natural granite tone spread across individual stones; joints stay dusty grey rather than black
+    grey = np.array([[0.50, 0.50, 0.50], [0.42, 0.42, 0.42], [0.57, 0.57, 0.57],
+                     [0.37, 0.37, 0.37], [0.53, 0.53, 0.53], [0.46, 0.46, 0.46]])
+    alb, h, rough, block = _stone_surface(
+        c, 60, sid, dj, 0.004, _pick(grey, r1),
+        joint_fill=ROWS_JOINT_FILL, joint_soft_px=1.3, joint_depth=-4.2e-3,
+        cushion_drop=-3.2e-3, stone_var=0.34, near_dark=0.05, macro_dust=0.18, h_jitter=2.5e-3,
+    )
     lum = alb.mean(-1)                                   # neutral: joints keep their darkness, no hue of their own
+    # Multi-metre tonal cloud across the 3.84 m tile so long walks never look uniform
+    macro_cloud = 1.0 + 0.085 * noise(c, 68, 0.8, 3.8, beta=1.3)
+    lum = lum * macro_cloud
     alb = np.repeat(lum[..., None], 3, -1)
     alb, _ = calibrate(alb, 0.5)
     return SurfaceSet("sett_rows_tint", c, alb.astype(np.float32), h, rough, r1.astype(np.float32), 1 - block,
-                      detail_mask=block, ao_scales=(0.004, 0.014, 0.05), ao_k=0.6)
+                      detail_mask=block, ao_scales=(0.004, 0.014, 0.05), ao_k=0.28, aa_tiers=True)
 
 
 def granite_honed(n=1024):
@@ -245,11 +263,11 @@ PLAZA_SETS = {
              "lattice (period 2.255 m, measured on the GUGiK orthophoto 2024) of 0.48 m bands of small red setts. "
              "Procedural; band width, sett sizes and colours WORKING_VALUE (Commons photo as reference only)."),
     "sett_rows_tint": dict(
-        fn=sett_rows, tile_m=[round(ROW_M * 20, 4), round(ROW_M * 20, 4)], target=0.5, kind="modulation_set",
+        fn=sett_rows, tile_m=[round(ROW_M * 40, 4), round(ROW_M * 40, 4)], target=0.5, kind="modulation_set",
         uv="mesh_uv0_metres (u along the rows)",
         slots=["plaza_sett_red", "plaza_sett_grey"],
-        note="ADR 0325: small setts in straight staggered rows, neutral modulation map (mean 0.5); colour from the "
-             "manifest (red border band of the plaza, grey granite walks)."),
+        note="ADR 0325: small setts in staggered rows (40-row 3.84 m tile, anti-moire sand-grey joints and per-stone "
+             "variation), neutral modulation map (mean 0.5); colour from the manifest (red border band, grey walks)."),
     "granite_honed_tint": dict(
         fn=granite_honed, tile_m=[0.8, 0.8], target=0.5, kind="modulation_set", uv="mesh_uv0_metres (u along, v up)",
         slots=["monument_granite"],
