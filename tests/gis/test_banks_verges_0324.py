@@ -108,8 +108,13 @@ def test_median_sward_only_paints_between_paired_ground_rails():
         {"key": "authored", "pts": [(20, 2, 0, 0), (20, 8, 0, 0)]},
     ]
     paved = shapely.box(27, 3, 29, 7)
+    buf = MeshBuf()
+    v = np.array([(x, y, 0) for x in range(2, 39) for y in (6.0, 8.0)])
+    for mat, src in (("verge_grass", "c:w11:1-2:R"), ("verge_grass", "c:w13:1-2:R"), ("road_asphalt", "c:w11:1-2")):
+        buf.add("road", mat, v, v[:, :2], grid_tris(37, 2), src=src)
+    triangles = [p.T.copy() for p in buf.parts]
     rep = {}
-    painted = VF.median_colours(col, hf, (769803, 596223), overrides, runs, paved, rep)
+    painted = VF.median_colours(col, hf, (769803, 596223), overrides, runs, paved, rep, parts=buf.parts)
     j, i = np.where(np.any(painted != col, axis=-1))
     assert rep["median_sward"]["nodes"] == len(i) > 40
     assert i.min() >= 3 and i.max() <= 37
@@ -118,6 +123,12 @@ def test_median_sward_only_paints_between_paired_ground_rails():
     assert np.array_equal(painted[4:6, 7:10], col[4:6, 7:10])
     assert np.array_equal(painted[..., [0, 3]], col[..., [0, 3]])
     assert len(np.unique(painted[j, i, 1])) > 10 and len(np.unique(painted[j, i, 2])) > 10
+    tint = buf.parts[0].COL
+    assert rep["median_sward"]["verge_vertices"] == int(tint[:, 3].sum()) > 15
+    protected = (v[:, 1] == 8) | np.isin(v[:, 0], [20, 27, 28, 29])
+    assert (tint[protected] == [.5, .5, .5, 0.0]).all()
+    assert all(p.COL is None for p in buf.parts[1:])
+    assert all(np.array_equal(p.T, t) for p, t in zip(buf.parts, triangles))
     assert VF.median_colours(col, hf, (769803, 596223), [], runs, paved, {}) is col
     runs[0]["pts"] = [(2, 8, 0, 0), (38, 8, 0, 1)]
     assert VF.median_colours(col, hf, (769803, 596223), overrides, runs, paved, {}) is col
