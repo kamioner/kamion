@@ -477,3 +477,6 @@
 
 - Krok 4. Odtworzono pomiar na płaskim gruncie dla pięciu zagonów C. 14 066 trójkątów i 15 287 wierzchołków przed i po, alfa obu tekstur identyczna piksel w piksel. Zapisano decyzję w aneksie do ADR 0049.
 - Następny krok po Visual QA: `pwsh artifacts/codex-berberis-glow-s25/test-probe.ps1`.
+
+- Krok 5. Obejrzano cztery pary finalnych PNG PC High. Pomarańczowy pas znika w clear i overcast, a R ≥ 220 w masce kontrolnej spada z 31–39% do 0%. Wzorcowy mesh ma nadal 2 228 trójkątów.
+- Następny krok: `Get-Content artifacts/codex-berberis-glow-s25/pytest-budgets.log,artifacts/codex-berberis-glow-s25/pytest-hedges.log`.
