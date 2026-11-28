@@ -468,3 +468,8 @@
 ## codex-impostor-ultra-s25 — punkt bazowy
 - Przeczytano reguły, ADR 0010/0011/0012/0023/0269 i specyfikację B. Wybrano kafel knyszyn-w z istniejących danych.
 - Następny krok: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase before`.
+
+## Punkt bazowy Win64
+- Import knyszyn-w High: 64 fragmenty, 27 w korytarzu, 0 rozbieżności SHA-256. Pomiar: 50 atlasów, 78 692 400 B według Unity Profiler.
+- Visual QA: zapisano 8 PNG (dwie kamery, High i Ultra, clear i overcast). Sprawdzono przydatność obu kamer.
+- Następny krok: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase group` po dodaniu metody batch.
