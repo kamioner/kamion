@@ -294,3 +294,5 @@
 ## codex-wave16-prep-s25
 - Krok 1. Zestawiono 54 kafle z kolejki pełnej i 27 kafli fali 15. Rozłożono 27 pozostałych na A–E według zmierzonych czasów Python z logów fali 14.
 - Następny krok po dołożeniu skryptów: `pwsh -NoProfile -File artifacts/regen-wave-16-s25/chain.ps1 -Tile dk65-07 -WhatIf`.
+- Krok 2. Przeniesiono skrypty s25, ograniczono prepare do audytu WN i 5 kafli visual-QA oraz rozszerzono wszystkie audyty finału na 54 kafle. PowerShell i próba `-WhatIf` dla dk65-07 przeszły.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
