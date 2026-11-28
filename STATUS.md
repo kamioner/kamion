@@ -332,3 +332,9 @@
 - Dodano `osm_lamp_overrides()` i `_nearest_road_yaw()` w `tools/worldgen/streetscape/furniture.py` oraz `"lamp_heritage_": 0.18` do `FOOT_R`; `lamps()` obsługuje `kind: lamp_nodes` z `proto` i `face_nearest_road`/`yaw_deg`.
 - Dodano wpis `tykocin-rynek-heritage-lamps-s25` w `Data/Regions/tykocin/overrides.yaml` dla 10 węzłów OSM `3051976115..3051976124` (provenance: Commons `cs153250600`, `cs202183436`, `cs202183366`, `cs152250554` + OSM). `test_ring_0231.py`: 33/33 passed.
 - Następny krok: wyrenderować podgląd Blender (EEVEE_NEXT) i porównać z referencją `cs153250600.jpg` oraz zaktualizować `art-source/world/props/{street_props.glb,props_meta.json}`.
+
+### agy-heritage-lamp-s25 — krok 3–4: dopracowanie łuków, rendery kontrolne Blender i aktualizacja `street_props.glb`
+- Zastąpiono odcinkowe rury w `lamp_heritage` ciągłym wyciąganiem pierścieni (`_sweep`), ułożono płynny dolny łuk i wewnętrzną spiralę z medalionem; finalne liczby: `lamp_heritage_4m` LOD0 `744` tris, LOD1 `193` tris (`25,9 %` LOD0), `.col` `18` tris, `2` materiały (`fence_anthracite`, `lamp_glass`).
+- Wyrenderowano kadry Blender EEVEE_NEXT (`heritage_broadside.png`, `heritage_lod0_lod1.png`, `before_vs_after_scale.png`, `heritage_dusk.png`) oraz zestawienie porównawcze `sbs_photo_vs_render.jpg` ze zdjęciem Commons `cs153250600.jpg`; obejrzano wszystkie PNG/JPG.
+- Zaktualizowano `art-source/world/props/street_props.glb` (`650 → 654` węzły: `.contact`, `lamp_heritage_4m`, `.lod1`, `.col`) i `art-source/world/props/props_meta.json`.
+- Następny krok: dopisać testy regresyjne dla `lamp_heritage_4m` i `tykocin-rynek-heritage-lamps-s25`, zweryfikować budżet Rynku (`<= 36 000`) i uruchomić wszystkie wymagane zestawy testów GIS.

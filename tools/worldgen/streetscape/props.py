@@ -278,6 +278,47 @@ def _frustum(mm, mat, z0, z1, r0, r1, seg=6, xy=(0.0, 0.0), cap_bot=False, cap_t
         mm.add(mat, Vt, Tt)
 
 
+def _sweep(mm, mat, pts, r0, r1=None, seg=4):
+    """Continuous shared-ring tube sweep along 3D polyline `pts` (smooth mitered rings, no kinks or gaps)."""
+    pts = [np.asarray(p, float) for p in pts]
+    r1 = r0 if r1 is None else r1
+    n_pts = len(pts)
+    a = np.linspace(0, 2 * math.pi, seg, endpoint=False)
+    V, T, UV = [], [], []
+    cum_s = 0.0
+    for i, p in enumerate(pts):
+        if i == 0:
+            tan = pts[1] - pts[0]
+        elif i == n_pts - 1:
+            tan = pts[-1] - pts[-2]
+        else:
+            t0 = pts[i] - pts[i - 1]
+            t1 = pts[i + 1] - pts[i]
+            t0 /= max(1e-9, float(np.linalg.norm(t0)))
+            t1 /= max(1e-9, float(np.linalg.norm(t1)))
+            tan = t0 + t1
+        ln = float(np.linalg.norm(tan))
+        tan = tan / ln if ln > 1e-9 else np.array([0.0, 0.0, 1.0])
+        ref = np.array([1.0, 0.0, 0.0]) if abs(tan[0]) < 0.9 else np.array([0.0, 0.0, 1.0])
+        u = np.cross(tan, ref)
+        u /= np.linalg.norm(u)
+        v = np.cross(tan, u)
+        r = r0 + (r1 - r0) * (i / max(1, n_pts - 1))
+        if i > 0:
+            cum_s += float(np.linalg.norm(pts[i] - pts[i - 1]))
+        ring = p + (np.cos(a)[:, None] * u + np.sin(a)[:, None] * v) * r
+        V.append(ring)
+        UV.append(np.column_stack([np.arange(seg) / seg, np.full(seg, cum_s)]))
+    V = np.vstack(V)
+    UV = np.vstack(UV)
+    for i in range(n_pts - 1):
+        b0, b1 = i * seg, (i + 1) * seg
+        for j in range(seg):
+            jn = (j + 1) % seg
+            T += [(b0 + j, b0 + jn, b1 + jn), (b0 + j, b1 + jn, b1 + j)]
+    mm.add(mat, V, T, UV)
+
+
 def _heritage_lantern(mm, iron, glass, cy, k_h, detailed=True):
     """Hexagonal lantern head centred at (0, cy) with tapered glass, corner ribs and stepped roof."""
     seg = 6 if detailed else 5
@@ -289,7 +330,7 @@ def _heritage_lantern(mm, iron, glass, cy, k_h, detailed=True):
             ang = 2 * math.pi * k / seg
             ca, sa = math.cos(ang), math.sin(ang)
             mm.tube(iron, [0.094 * ca, cy + 0.094 * sa, 3.88 * k_h],
-                    [0.158 * ca, cy + 0.158 * sa, 4.20 * k_h], 0.009, 0.009, 4, cap=False)
+                    [0.158 * ca, cy + 0.158 * sa, 4.20 * k_h], 0.008, 0.008, 3, cap=False)
         _frustum(mm, iron, 4.20 * k_h, 4.34 * k_h, 0.200, 0.075, seg=seg, xy=xy, cap_bot=True)
         _frustum(mm, iron, 4.34 * k_h, 4.41 * k_h, 0.085, 0.028, seg=seg, xy=xy, cap_bot=True)
         _frustum(mm, iron, 4.41 * k_h, 4.50 * k_h, 0.018, 0.004, seg=seg, xy=xy, cap_top=True)
@@ -308,7 +349,7 @@ def lamp_heritage(h=LAMP_HERITAGE_H_M, reach=LAMP_HERITAGE_REACH_M):
     iron = "fence_anthracite"
     glass = "lamp_glass"
     k_h = h / LAMP_HERITAGE_H_M
-    z_top = 4.18 * k_h
+    z_top = 4.12 * k_h
 
     # LOD0 pole & cast-iron base
     _frustum(m, iron, -0.08, 0.07, 0.155, 0.135, seg=8, cap_bot=True, cap_top=True)
@@ -316,51 +357,63 @@ def lamp_heritage(h=LAMP_HERITAGE_H_M, reach=LAMP_HERITAGE_REACH_M):
     _frustum(m, iron, 0.92 * k_h, 1.00 * k_h, 0.125, 0.105, seg=8, cap_bot=True)
     _frustum(m, iron, 1.00 * k_h, 1.12 * k_h, 0.095, 0.062, seg=8, cap_bot=True)
     _frustum(m, iron, 1.12 * k_h, z_top, 0.058, 0.040, seg=8)
-    _frustum(m, iron, z_top, 4.28 * k_h, 0.048, 0.005, seg=8, cap_bot=True, cap_top=True)
+    _frustum(m, iron, z_top, 4.20 * k_h, 0.048, 0.012, seg=8, cap_bot=True, cap_top=True)
 
     # LOD1 simplified pole
     _frustum(l1, iron, -0.08, 0.96 * k_h, 0.14, 0.10, seg=5, cap_bot=True)
     _frustum(l1, iron, 0.96 * k_h, z_top, 0.062, 0.042, seg=5, cap_bot=True, cap_top=True)
 
     for sgn in (1.0, -1.0):
-        # LOD0 lyre/scroll bracket + inner C-scroll + decorative medallion
-        for z_bar in (3.80 * k_h, 4.02 * k_h):
-            m.tube(iron, [0.0, 0.0, z_bar], [0.0, sgn * 0.13, z_bar], 0.015, 0.015, 4, cap=False)
-        m.tube(iron, [0.0, sgn * 0.13, 3.64 * k_h], [0.0, sgn * 0.13, 4.08 * k_h], 0.017, 0.017, 4, cap=False)
-        _frustum(m, iron, 4.08 * k_h, 4.14 * k_h, 0.018, 0.004, seg=4, xy=(0.0, sgn * 0.13), cap_top=True)
+        # LOD0 lyre/scroll bracket (continuous swept tubes: no kinks or gaps)
+        for z_bar in (3.82 * k_h, 4.00 * k_h):
+            m.tube(iron, [0.0, 0.0, z_bar], [0.0, sgn * 0.13, z_bar], 0.014, 0.014, 4, cap=False)
+        m.tube(iron, [0.0, sgn * 0.13, 3.68 * k_h], [0.0, sgn * 0.13, 4.06 * k_h], 0.016, 0.016, 4, cap=False)
+        _frustum(m, iron, 4.06 * k_h, 4.10 * k_h, 0.019, 0.008, seg=4, xy=(0.0, sgn * 0.13), cap_top=True)
+        # Smooth U/J lower arm: drops steeply from upright, curves through a round bottom arc up to the lantern base
         arm_pts = [
-            np.array([0.0, sgn * 0.13, 3.68 * k_h]),
-            np.array([0.0, sgn * 0.24, 3.43 * k_h]),
-            np.array([0.0, sgn * 0.40, 3.34 * k_h]),
-            np.array([0.0, sgn * 0.56, 3.45 * k_h]),
-            np.array([0.0, sgn * (reach - 0.02), 3.66 * k_h]),
-            np.array([0.0, sgn * reach, 3.80 * k_h]),
+            [0.0, sgn * 0.13, 3.74 * k_h],
+            [0.0, sgn * 0.145, 3.56 * k_h],
+            [0.0, sgn * 0.22, 3.42 * k_h],
+            [0.0, sgn * 0.34, 3.35 * k_h],
+            [0.0, sgn * 0.47, 3.36 * k_h],
+            [0.0, sgn * 0.58, 3.46 * k_h],
+            [0.0, sgn * 0.65, 3.62 * k_h],
+            [0.0, sgn * reach, 3.80 * k_h],
         ]
-        for k, (a_, b_) in enumerate(zip(arm_pts[:-1], arm_pts[1:])):
-            r0 = 0.019 - 0.003 * k / (len(arm_pts) - 1)
-            r1 = 0.019 - 0.003 * (k + 1) / (len(arm_pts) - 1)
-            m.tube(iron, a_, b_, r0, r1, 4, cap=False)
+        _sweep(m, iron, arm_pts, 0.018, 0.015, seg=4)
+
+        # Smooth S/C inner scroll curling around a solid oval medallion
         scroll_pts = [
-            np.array([0.0, sgn * 0.13, 3.86 * k_h]),
-            np.array([0.0, sgn * 0.34, 3.74 * k_h]),
-            np.array([0.0, sgn * 0.43, 3.58 * k_h]),
-            np.array([0.0, sgn * 0.35, 3.47 * k_h]),
-            np.array([0.0, sgn * 0.28, 3.55 * k_h]),
-            np.array([0.0, sgn * 0.35, 3.63 * k_h]),
+            [0.0, sgn * 0.13, 3.88 * k_h],
+            [0.0, sgn * 0.23, 3.83 * k_h],
+            [0.0, sgn * 0.34, 3.75 * k_h],
+            [0.0, sgn * 0.43, 3.63 * k_h],
+            [0.0, sgn * 0.41, 3.52 * k_h],
+            [0.0, sgn * 0.33, 3.48 * k_h],
+            [0.0, sgn * 0.26, 3.54 * k_h],
+            [0.0, sgn * 0.28, 3.62 * k_h],
+            [0.0, sgn * 0.35, 3.64 * k_h],
         ]
-        for a_, b_ in zip(scroll_pts[:-1], scroll_pts[1:]):
-            m.tube(iron, a_, b_, 0.011, 0.011, 4, cap=False)
-        m.tube(iron, [-0.010, sgn * 0.36, 3.58 * k_h], [0.010, sgn * 0.36, 3.58 * k_h], 0.036, 0.036, 6, cap=False)
+        _sweep(m, iron, scroll_pts, 0.010, 0.009, seg=4)
+        # Solid medallion disc inside the scroll loop (faces +-x)
+        med_a = np.linspace(0, 2 * math.pi, 6, endpoint=False)
+        for sx in (-0.008, 0.008):
+            mc = np.array([[sx, sgn * 0.35, 3.57 * k_h]])
+            mr = np.column_stack([np.full(6, sx), sgn * 0.35 + 0.042 * np.cos(med_a), 3.57 * k_h + 0.032 * np.sin(med_a)])
+            mt = [(0, 1 + i, 1 + (i + 1) % 6) for i in range(6)]
+            if (sx < 0) ^ (sgn < 0):
+                mt = [(a_, c_, b_) for a_, b_, c_ in mt]
+            m.add(iron, np.vstack([mc, mr]), mt)
         _heritage_lantern(m, iron, glass, sgn * reach, k_h, detailed=True)
 
-        # LOD1 simplified curved arm + lantern
+        # LOD1 simplified continuous curved arm + lantern
         arm1 = [
-            np.array([0.0, sgn * 0.06, 3.74 * k_h]),
-            np.array([0.0, sgn * (reach * 0.55), 3.36 * k_h]),
-            np.array([0.0, sgn * reach, 3.80 * k_h]),
+            [0.0, sgn * 0.05, 3.74 * k_h],
+            [0.0, sgn * (reach * 0.35), 3.43 * k_h],
+            [0.0, sgn * (reach * 0.65), 3.43 * k_h],
+            [0.0, sgn * reach, 3.80 * k_h],
         ]
-        for a_, b_ in zip(arm1[:-1], arm1[1:]):
-            l1.tube(iron, a_, b_, 0.028, 0.026, 4, cap=False)
+        _sweep(l1, iron, arm1, 0.028, 0.025, seg=4)
         _heritage_lantern(l1, iron, glass, sgn * reach, k_h, detailed=False)
 
     col.tube("collision_steel", [0, 0, 0], [0, 0, h], 0.16, 0.16, 6)
