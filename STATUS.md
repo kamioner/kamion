@@ -490,3 +490,8 @@
 ## EditMode Win64
 - 8/8 testów przeszło (trzy przypadki importu, cztery profile PC i przywracanie ustawień podglądu).
 - Następny krok: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase after`.
+
+## Pilot po zmianie
+- Import Win64 High ponownie zgodny w 64 fragmentach (0 rozbieżności SHA-256). W 24 atlasach 4096 audyt odczytał mip 1 na High i mip 0 na Ultra. Unity Profiler dla 50 atlasów: 75,05 MiB bazowo, 171,05 MiB High, 267,05 MiB Ultra.
+- Visual QA: 8 nowych PNG i plansze SBS przed/po dla dwóch kamer w obu pogodach. Na obserwowanych koronach brak rozstrzygającego wzrostu ostrości.
+- Następny krok: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase budget`.
