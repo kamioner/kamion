@@ -452,3 +452,8 @@
 
 - Krok 3. 84/84 testy PASS, w tym cztery pliki budżetowe. Pomiar w pamięci potwierdził identyczne siatki dla 12 m i testowego układu Tykocina. WYNIKI.md i logi skopiowano do wspólnych artefaktów. Odbiór High clear/overcast odłożony do regeneracji.
 - Następny krok lidera: `git diff 16b8fa952..codex-review-minor-s25`.
+
+## codex-impostor-albedo-s25
+
+- Krok 1. Przejrzano reguły i dopiski ADR 0023/0308/0352. Kod ustawia importowy limit 2048 dla albedo na PC. Dalszy audyt rozróżni import, mipmapy profilu i liczbę atlasów.
+- Następny krok: `rg -n 'textureMipmapLimit|ImpostorMaxSize|streamingMipmaps' game/Assets/_Project`.
