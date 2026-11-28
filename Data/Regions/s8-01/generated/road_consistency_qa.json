@@ -234,23 +234,23 @@
   },
   {
    "chain": "c:w550896617:5320426935-2248465431",
-   "dist_from_stop_m": 1.5,
-   "e": -446.55,
+   "dist_from_stop_m": 7.1,
+   "e": -450.17,
    "junction": "j:n5320426935",
    "kind": "lane_blind_end",
    "lane": 1,
    "lanes_in": 2,
    "lanes_out": 1,
-   "lat": 53.1606017,
-   "lon": 23.0000809,
-   "n": -381.33,
+   "lat": 53.1605636,
+   "lon": 23.0000232,
+   "n": -385.78,
    "on_route": false,
    "osm_ways": [
     550896617
    ],
    "to_chain": "c:w550896618:5320426935-1940503874",
    "turn_lanes": "through;right",
-   "what": "verge_grass"
+   "what": "sidewalk"
   },
   {
    "chain": "c:w1477375117:13551257362-13551257363",
@@ -397,7 +397,7 @@
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 297,
-  "kerb_tris": 59089,
+  "kerb_tris": 59083,
   "lane_samples": 67642,
   "lane_samples_beyond_tile": 37,
   "lane_samples_in_taper": 5,
