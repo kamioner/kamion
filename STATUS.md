@@ -253,3 +253,6 @@
 
 - Obejrzano cztery archiwalne klatki High. `codex-gen-fix-s25` sprawdza maskę przeszkód, ale kod pojedynczych roślin nadal dopuszcza pas sąsiedniej uprawy lub margines przy `B >= 0.5`.
 - Następny krok: `rg -n 'MAIZE_ZIGZAG|MAIZE_STRAY|_maize_edge|_paint_maize' tools/worldgen/streetscape` i wdrożenie urozmaicenia kart z kontrolą przynależności do pasa.
+
+- Zmieniono rozkład i nachylenie kart, wysokość po obu stronach, wiechy i zanik brzegu. Po transformacji podstawy kart brzegu przechodzą kontrolę maski i pasa. Pierwszy przebieg r3, r4 i 0221 dał 28/28.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_fields_r4_0334.py` i pomiar w perspektywie `dk65-polna`.

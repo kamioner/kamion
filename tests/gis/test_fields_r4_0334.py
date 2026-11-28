@@ -127,6 +127,27 @@ def test_maize_base_checks_a_clipped_cell_corner_between_clear_endpoints():
     assert not ground.unblocked_base(a, b)[0]
 
 
+def test_every_maize_edge_base_stays_in_its_own_arable_strip():
+    origin, hf, col, dist, parts, _ = _stand()
+    ground = FC._Ground(col, hf, np.zeros(hf.z.shape), dist, None)
+    cards = parts["maize_edge"].V.reshape(-1, 4, 3)
+    a, b = cards[:, 0, :2], cards[:, 1, :2]
+    assert ground.arable_base(a, b).all()
+    t = np.linspace(0.0, 1.0, 25)
+    points = (a[:, None] + t[None, :, None] * (b - a)[:, None]).reshape(-1, 2)
+    layout = VG.field_layout(*(points + origin).T)
+    strips = layout["fid"].reshape(len(cards), len(t))
+    assert (strips == strips[:, :1]).all()
+    assert (VG.field_use(layout, True) == MAIZE).all()
+
+    depth = FC._edge_dist(ground, points, layout, origin).reshape(strips.shape)[:, len(t) // 2]
+    h = (cards[:, 2:, 2] - cards[:, :2, 2]).mean(axis=1)
+    assert np.median(h[depth < 1.0]) + 0.35 < np.median(h[depth > 3.0])
+    rows = parts["maize"].V.reshape(-1, 4, 3)
+    top_slope = np.diff(rows[:, 2:, 2] - rows[:, :2, 2], axis=1).ravel()
+    assert np.std(top_slope) > 0.15
+
+
 def test_maize_cards_stay_in_the_triangle_budget():
     """r4 costs triangles at the margin (single cards, strays); bounded per hectare of maize within the card range."""
     o, hf, col, dist, parts, rep = _stand()

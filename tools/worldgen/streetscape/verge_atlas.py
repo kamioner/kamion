@@ -407,12 +407,13 @@ def _paint_maize(im, rng, cells=N_MAIZE_WALL, edge=False):
                 line([(ex, ey), (ex + sg * rng.uniform(0.0, 0.05) * px_m, ey + rng.uniform(0.0, 0.06) * py_m)],
                      1.4 * S, 1.0 * S, col(np.array([92, 60, 36]), k))
         top = stalk[-1]
-        for q in range(int(rng.integers(8, 13))):            # the tassel
+        tassel = rng.uniform(0.72, 1.04)
+        for q in range(int(rng.integers(7, 12))):            # the tassel
             a = rng.uniform(-0.9, 0.9)
-            L = rng.uniform(0.14, 0.26)
+            L = min(rng.uniform(0.12, 0.25) * tassel, MAIZE_H_M - h - 0.015)
             pts = [(top[0] + math.sin(a) * L * px_m * t, top[1] + math.cos(a) * L * py_m * t * (1.0 - 0.3 * t * abs(a)))
                    for t in np.linspace(0, 1, 5)]
-            line(pts, 2.0 * S, 1.1 * S, col(np.array([176, 160, 104]) * rng.uniform(0.88, 1.08), k))
+            line(pts, 1.6 * S, 0.9 * S, col(np.array([163, 151, 101]) * rng.uniform(0.88, 1.08), k))
 
     row_m = cells * MAIZE_CELL_M
     if edge:
@@ -420,11 +421,14 @@ def _paint_maize(im, rng, cells=N_MAIZE_WALL, edge=False):
             x = (q + 0.5 + rng.uniform(-0.08, 0.08)) * row_m / MAIZE_EDGE_PLANTS
             plant(float(x) * px_m, rng.uniform(1.55, 2.30), rng.uniform(0.86, 1.05))
         return
-    for k, n_pl, sp in ((0.62, 30, 0.0), (1.0, 27, 0.5)):
+    for k, n_pl, sp in ((0.82, 30, 0.0), (1.0, 27, 0.5)):
         n_pl = int(round(n_pl * cells / N_MAIZE))
         xs = (np.arange(n_pl) + sp + rng.uniform(-0.28, 0.28, n_pl)) * row_m / n_pl
         for x in xs[np.argsort(rng.random(n_pl))]:
-            plant(float(x) * px_m, rng.uniform(2.0, 2.33) * (0.96 if k < 1 else 1.0), k)
+            # Taller stalks in uneven groups, with a few shorter neighbours breaking the tassel line.
+            wave = math.sin(2.0 * math.pi * x / row_m + sp * math.pi)
+            h = 2.02 + 0.10 * wave + rng.uniform(-0.20, 0.10)
+            plant(float(x) * px_m, h, k)
 
 
 def texture(seed=334):
