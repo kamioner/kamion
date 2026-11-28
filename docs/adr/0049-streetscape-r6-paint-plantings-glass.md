@@ -178,3 +178,14 @@ Consequences / open:
 - `world_manifest.json`: only the 5 material entries changed (a full `build_world.py` run gave the same material
   values; its GLB hashes and an unrelated +-2 road triangles were not committed). The lead's next world regeneration
   rewrites the hashes. `_renders/tiling_asphalt_worn.jpg` preview not re-rendered (Blender).
+
+## Aneks s25 — materiał berberysu po fali 15
+
+`COLOR_0` skorupy i pędów z fali 15 kodował kierunek oraz okluzję zgodnie z ADR 0132. Problem wystąpił przy
+odczycie tintu drzewa przez PlotKit. Siatka warstwy `furniture` może nie mieć `TEXCOORD_1`. W kontrolnym renderze
+PC High jawny zerowy kanał UV1 usuwał jaskrawe plamy przy tym samym shaderze, albedo i `COLOR_0`.
+
+Skorupa i karty pędów berberysu używają ścieżki alpha clip w URP Lit. Generator pomija ich `COLOR_0` i zachowuje
+ukształtowanie rdzenia, skorupy oraz pędów z fali 15. Bordowa paleta z przygaszonymi miedzianymi końcówkami
+ma status WORKING_VALUE. Maski alfa obu tekstur są identyczne z falą 15. Po przebudowie kafla C odbiór
+obejmuje kamery `stretch-04` i `g3a-rondo-bie-approach` w High clear i overcast.

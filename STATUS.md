@@ -474,3 +474,6 @@
 
 - Krok 3. Ablacja potwierdziła, że jawne UV1=(0,0) wygasza pas przy niezmienionym COLOR_0 i teksturach. Skorupa i pędy wracają do URP Lit, generator pomija zbędne COLOR_0, zregenerowano dwie tekstury i dodano test kontraktu materiału.
 - Następny krok: `pwsh artifacts/codex-berberis-glow-s25/render-probe.ps1 -Phase after`.
+
+- Krok 4. Odtworzono pomiar na płaskim gruncie dla pięciu zagonów C. 14 066 trójkątów i 15 287 wierzchołków przed i po, alfa obu tekstur identyczna piksel w piksel. Zapisano decyzję w aneksie do ADR 0049.
+- Następny krok po Visual QA: `pwsh artifacts/codex-berberis-glow-s25/test-probe.ps1`.
