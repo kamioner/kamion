@@ -164,6 +164,7 @@ def test_no_edging_on_the_seam_with_the_apron():
 def test_grey_driveway_mesh_joins_oblique_sidewalk_on_its_outline():
     from shapely.geometry import LineString, box
     from roads.meshing import MeshBuf
+    from roads.profile import Heightfield
     from streetscape import paved as PV
 
     sidewalk_edge = LineString([(0, 5.15), (12, 6.8)])
@@ -181,6 +182,18 @@ def test_grey_driveway_mesh_joins_oblique_sidewalk_on_its_outline():
     # The material boundary deviates by at most 1 cm (footprint grid resolution).
     expected_seam = sidewalk_edge.intersection(box(4.30, 5, 7.70, 7))
     assert mesh.boundary.buffer(0.01).covers(expected_seam)
+    grid = np.full((21, 21), 100.)
+    hf = Heightfield(grid, [0., 0., 20., 20.], [0., 0.])
+    # Simulate an actual sidewalk edge shifted slightly inward from the rounded footprint.
+    walk = roads.buffer(-0.005)
+    height = lambda e, n: 100.12 + e * 0.01
+    top = SimpleNamespace(top=lambda e, n: height(e, n) if walk.covers(shapely.Point(e, n)) else np.nan)
+    ground = MeshBuf()
+    PV.build_meshes(ground, [apron], grid, hf, roads_poly=roads, road_surface=top)
+    for part in (p for p in ground.parts if p.src == apron["id"]):
+        seam = shapely.dwithin(shapely.points(part.V[:, :2]), sidewalk_edge, 1e-6)
+        assert seam.any()
+        np.testing.assert_allclose(part.V[seam, 2], height(*part.V[seam, :2].T), atol=0.002, rtol=0.)
     buf = MeshBuf()
     assert PLT._verge_overlay(buf, plot, SimpleNamespace(top=lambda e, n: 0.),
                               "test", lambda q: 0., roads, box(0, -4, 12, 3.5)) == 0

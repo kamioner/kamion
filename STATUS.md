@@ -366,3 +366,7 @@
 ### codex-seam-driveway-p2-s25 — poprawki generatorów
 - Apron dochodzi do wektorowego obrysu chodnika bez nakładki. Krawężnik narożnika schodzi do poziomu pobocza w siatce renderu i kolizji. Dwie regresje geometryczne dodane, pakiet zjazdów 10/10.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-seam-driveway-p2-s25/probe.py`.
+
+### codex-seam-driveway-p2-s25 — rzędna styku
+- Po pierwszym pomiarze obniżono lub podniesiono wierzchołki apronu na szwie do wysokości siatki chodnika. Test obejmuje obrys kwantyzowany do siatki, wysokość i kolizję. Pakiet zjazdów 10/10.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-seam-driveway-p2-s25/probe.py` i ponowienie testów budżetowych.

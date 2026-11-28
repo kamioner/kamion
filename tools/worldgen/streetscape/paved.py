@@ -346,11 +346,12 @@ def dominant_angle(poly):
     return math.atan2(d[k, 1], d[k, 0])
 
 
-def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None):
+def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surface=None):
     """Paved surface parts (layer 'paved', footprint) + edging / flange strips + collision."""
     # ADR 0281 (K4a): the NaN-filled grids are the same for every item / ring - built once per call (lazily, so an
     # empty `paved` costs nothing), not 748 + 818 times over the full 2049^2 grid
     zfill = zf0 = None
+    road_edge = roads_poly.boundary if road_surface is not None and roads_poly is not None else None
     for item in paved:
         poly, mat = item["poly"], item["mat"]
         T2 = triangulate(poly)
@@ -362,8 +363,21 @@ def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None):
         P = P[first]
         if zfill is None:
             zfill = np.nan_to_num(zgrid, nan=np.nanmean(zgrid[np.isfinite(zgrid)]) if np.isfinite(zgrid).any() else 0)
-        Z = bilinear(zfill, hf, P[:, 0], P[:, 1])
-        V = np.column_stack([P, Z + S.PAVED_LIFT])
+        Z = bilinear(zfill, hf, P[:, 0], P[:, 1]) + S.PAVED_LIFT
+        if item.get("join_road") and road_edge is not None:
+            x0, y0, x1, y1 = poly.bounds
+            edge = shapely.clip_by_rect(road_edge, x0 - 0.01, y0 - 0.01, x1 + 0.01, y1 + 0.01)
+            seam = shapely.dwithin(shapely.points(P), edge, 1e-6)
+            for i in np.flatnonzero(seam):
+                e, n = P[i]
+                # The road outline is snapped to a 1 cm grid. Try the exact point first, then look
+                # just inside the sidewalk mesh if rounding moved the point outside it.
+                for de, dn in ((0., 0.), (0.015, 0.), (-0.015, 0.), (0., 0.015), (0., -0.015)):
+                    z = road_surface.top(e + de, n + dn)
+                    if np.isfinite(z):
+                        Z[i] = z
+                        break
+        V = np.column_stack([P, Z])
         T = inv.ravel().reshape(-1, 3)
         if item.get("uv_frame") is not None:           # ADR 0325: authored frame (pattern anchored in the world)
             ox, oy, a = item["uv_frame"]

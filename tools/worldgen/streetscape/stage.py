@@ -179,8 +179,10 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     # ADR 0124 r2: the ground of the house plots reads the ROAD height on the nodes of the road footprint (the yards
     # above read the smoothed terrain there). A driveway that comes down from a plot 0.3-0.5 m above the street ended
     # 15-20 cm over the lowered kerb, and the terrain showed under that lip as a wedge of grass (`r16_kerb_0`).
+    sidewalk_top = (FU.SurfaceTop([p for p in road_parts if p.mat == "sidewalk_paving"])
+                    if any(p.get("join_road") for p in plot_paved) else None)
     PV.build_meshes(w.buf, plot_paved, np.where(np.isfinite(pz), pz, np.where(rmask, road_z, sm)), hf,
-                    walls=bpoly.boundary, roads_poly=roads_poly)
+                    walls=bpoly.boundary, roads_poly=roads_poly, road_surface=sidewalk_top)
     mats = {}
     for p in paved:
         mats[p["mat"]] = round(mats.get(p["mat"], 0) + p["poly"].area)

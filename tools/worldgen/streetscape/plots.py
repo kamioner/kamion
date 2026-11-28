@@ -1145,7 +1145,8 @@ def paved_items(rp, roads_poly, bpoly, paved):
     for plot in plots:
         hard_u = plot["hard"]
         acc = plot.get("access") or {}
-        if _paved_footway(acc) and not _contrast_crossing(plot, acc, rp.get("driveway_paving_color")):
+        join_road = _paved_footway(acc) and not _contrast_crossing(plot, acc, rp.get("driveway_paving_color"))
+        if join_road:
             # Clean the apron before cutting it, so the sidewalk edge survives rounding and simplification.
             drives = [q for p in _polys(hard_u.difference(obstacles), 1.0)
                       for q in shapely.get_parts(p.difference(roads_poly)) if q.geom_type == "Polygon" and q.area > 1.0]
@@ -1153,7 +1154,7 @@ def paved_items(rp, roads_poly, bpoly, paved):
             drives = _polys(hard_u.difference(taken), 1.0)
         for k, q in enumerate(drives):
             out.append({"id": f"plot:{plot['id']}:drive{k}", "poly": q, "mat": drive_mat(plot), "source": "plot", "parking": False,
-                        "edging": False, "layer": GROUND_LAYER})
+                        "edging": False, "layer": GROUND_LAYER, "join_road": join_road})
         lawn = plot["poly"].difference(taken).difference(hard_u.buffer(0.02))
         lawns = _polys(lawn, 6.0, simplify=0.12)
         plot["lawn"] = shapely.unary_union(lawns) if lawns else None
