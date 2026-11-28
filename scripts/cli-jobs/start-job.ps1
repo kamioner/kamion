@@ -24,7 +24,7 @@ Get-ChildItem '$R\artifacts\locks\heavy-slots' -Filter '$Name*.slot' -EA Silentl
 } elseif ($Tool -eq 'codex') {
 @"
 Set-Location '$wt'
-Get-Content '$o\prompt.full.md' -Raw | codex exec --skip-git-repo-check -m $Model --dangerously-bypass-approvals-and-sandbox -C '$wt' - *> '$o\cli.log'
+Get-Content '$o\prompt.full.md' -Raw | codex exec --skip-git-repo-check -m $Model -c service_tier=fast --dangerously-bypass-approvals-and-sandbox -C '$wt' - *> '$o\cli.log'
 "exit=`$LASTEXITCODE `$(Get-Date -Format s)" | Out-File '$o\cli.status'
 Get-ChildItem '$R\artifacts\locks\heavy-slots' -Filter '$Name*.slot' -EA SilentlyContinue | Remove-Item -Force
 "@ | Set-Content $runner -Encoding utf8
