@@ -472,3 +472,6 @@
 
 - R2. Cofnięto zapisy w 12 śledzonych plikach po imporcie i generatorze. TRAKT pozostaje w ignorowanym katalogu z GUID-em 4cd4c98f4f348194ea87e419fbf570d6 zgodnym ze śledzoną sceną.
 - Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`.
+
+- R2. PlayMode Win64 (kod 1, 435.86 s). playmode-20261128-212059.xml odczyt XML: 228 razem, 210 zaliczonych, 1 błędów, 17 pominiętych.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -Lighting clear -BuildTarget Win64`.
