@@ -296,3 +296,5 @@
 - Następny krok po dołożeniu skryptów: `pwsh -NoProfile -File artifacts/regen-wave-16-s25/chain.ps1 -Tile dk65-07 -WhatIf`.
 - Krok 2. Przeniesiono skrypty s25, ograniczono prepare do audytu WN i 5 kafli visual-QA oraz rozszerzono wszystkie audyty finału na 54 kafle. PowerShell i próba `-WhatIf` dla dk65-07 przeszły.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Dodano instrukcję od integracji fali 15 do buildu #11, w tym wznawianie i przekazanie aktualnych scen Low/High. Testy budżetowe czekają na slot heavy.
+- Następny krok po testach: `Get-Content artifacts/codex-wave16-prep-s25/gis-budgets.log`.
