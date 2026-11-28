@@ -483,3 +483,7 @@
 
 - Krok 6. Testy budżetowe 62/62, testy żywopłotów i zieleni 25/25 przez wgpy.cmd. Niezależna ocena potwierdziła PASS dla P1 w scenie kontrolnej. Dowody i raport zapisano w katalogu zadania.
 - Następny krok lidera po integracji i fali 16: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`, następnie import i High clear/overcast według WYNIKI.md.
+
+## codex-wave17-prep-s25
+- Krok 1. Przeniesiono potok fali 16 do kolejki z jednym kaflem C i finałem dla 54 kafli. Plan bez skutków ubocznych przeszedł.
+- Następny krok: `Get-Content tools/worldgen/streetscape/export.py` i przygotowanie pełnej biblioteki przed reimportem.
