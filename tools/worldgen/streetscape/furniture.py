@@ -128,9 +128,9 @@ class SurfaceTop:
 
 
 # footing radius per pole/prop family (m): the part of the footprint that must stand on the surface
-FOOT_R = {"lamp_arc_": 0.28, "lamp_old_concrete_": 0.15, "lamp_old_steel_": 0.20, "lamp_": 0.25,
-          "signal_mast": 0.30, "signal_pole": 0.10, "sign_post": 0.04, "power_pole": 0.15, "bollard": 0.06,
-          "bench": 0.75, "waste_bin": 0.22}
+FOOT_R = {"lamp_arc_": 0.28, "lamp_old_concrete_": 0.15, "lamp_old_steel_": 0.20, "lamp_heritage_": 0.18,
+          "lamp_": 0.25, "signal_mast": 0.30, "signal_pole": 0.10, "sign_post": 0.04, "power_pole": 0.15,
+          "bollard": 0.06, "bench": 0.75, "waste_bin": 0.22}
 
 
 class Placer:
@@ -602,14 +602,54 @@ def chain_lamp_proto(c, net, led_all=False, led_ways=frozenset()):
     return proto, sec
 
 
+def osm_lamp_overrides(overrides):
+    """Authored overrides targeting OSM `highway=street_lamp` nodes (`kind: lamp_nodes`, `target: {osm_node: [...]}`)."""
+    out = {}
+    for o in overrides or []:
+        if o.get("kind") != "lamp_nodes":
+            continue
+        s = dict(o.get("set") or {})
+        for nid in (o.get("target") or {}).get("osm_node") or []:
+            out[int(nid)] = s
+    return out
+
+
+def _nearest_road_yaw(net, p):
+    """Yaw (rad) turning local +y toward the nearest non-absorbed road chain point from `p`, else 0.0."""
+    chains = [c for c in getattr(net, "chains", ()) if not c.meta.get("absorbed")]
+    if not chains:
+        return 0.0
+    q_pt = np.asarray(p, float)
+    best_d, best_v = float("inf"), None
+    for c in chains:
+        s, lat = c.line.project(q_pt)
+        if abs(lat) < best_d:
+            best_d = abs(lat)
+            best_v = np.asarray(c.line.point(s), float) - q_pt
+    if best_v is None or float(np.hypot(*best_v)) < 1e-6:
+        return 0.0
+    return yaw_of(best_v)
+
+
 def lamps(pl, net, osm_nodes, origin, report, overrides=None):
     led_all, led_ways = lamp_led_scope(overrides)
-    n0 = 0
+    node_ovr = osm_lamp_overrides(overrides)
+    n0 = n_ov = 0
     for nd in osm_nodes:
         if nd["tags"].get("highway") == "street_lamp":
             x, y = np.asarray(nd["geometry"]["coordinates"]) - origin
-            pl.add("lamp_10m", (x, y), 0.0, src=f"osm:node/{nd['osm_node']}", group="lamp")
+            ov = node_ovr.get(int(nd["osm_node"]))
+            proto = ov.get("proto", "lamp_10m") if ov else "lamp_10m"
+            if ov and "yaw_deg" in ov:
+                yaw = math.radians(float(ov["yaw_deg"]))
+            elif ov and ov.get("face_nearest_road"):
+                yaw = _nearest_road_yaw(net, (x, y))
+            else:
+                yaw = 0.0
+            pl.add(proto, (x, y), yaw, src=f"osm:node/{nd['osm_node']}", group="lamp")
             n0 += 1
+            if ov:
+                n_ov += 1
     n = 0
     for c in net.chains:
         proto, sec = chain_lamp_proto(c, net, led_all, led_ways)
@@ -649,7 +689,7 @@ def lamps(pl, net, osm_nodes, origin, report, overrides=None):
         known = {_edge_way(e) for e in net.sections}
         pol_rep = {"policy": "led-target", "led_target_ways": len(led_ways),
                    "led_target_stale": sorted(led_ways - known)}
-    report["lamps"] = {"osm": n0, "rule": n, **pol_rep,
+    report["lamps"] = {"osm": n0, "osm_overridden": n_ov, "rule": n, **pol_rep,
                        "support_adjustments": pl.support_moves,
                        "by_family": {k: sum(1 for it in pl.items if it["p"] == k) for k in
                                      sorted({it["p"] for it in pl.items if it["p"].startswith("lamp_")})}}

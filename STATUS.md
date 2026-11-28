@@ -327,3 +327,8 @@
 ### agy-heritage-lamp-s25 — krok 1: prototyp `lamp_heritage_4m` i `contact_spec`
 - Dodano prototyp `lamp_heritage_4m` w `tools/worldgen/streetscape/props.py` (`lamp_heritage`: 4,50 m `WORKING_VALUE`, dwuramienny wysięgnik „pastorał” ±0,68 m, sześciokątne klosze z ramką i dwustopniowym daszkiem, żeliwna baza -0,08..1,12 m; materiały `fence_anthracite` i `lamp_glass`; LOD0 688 tris, LOD1 177 tris, `.col` 18 tris) oraz wpis stopy `"lamp_heritage_": 0.18` w `tools/worldgen/streetscape/life_props.py`.
 - Następny krok: dodać obsługę `kind: lamp_nodes` w `tools/worldgen/streetscape/furniture.py` i override węzłów `3051976115..3051976124` w `Data/Regions/tykocin/overrides.yaml`.
+
+### agy-heritage-lamp-s25 — krok 2: override węzłów OSM dla Rynku w Tykocinie
+- Dodano `osm_lamp_overrides()` i `_nearest_road_yaw()` w `tools/worldgen/streetscape/furniture.py` oraz `"lamp_heritage_": 0.18` do `FOOT_R`; `lamps()` obsługuje `kind: lamp_nodes` z `proto` i `face_nearest_road`/`yaw_deg`.
+- Dodano wpis `tykocin-rynek-heritage-lamps-s25` w `Data/Regions/tykocin/overrides.yaml` dla 10 węzłów OSM `3051976115..3051976124` (provenance: Commons `cs153250600`, `cs202183436`, `cs202183366`, `cs152250554` + OSM). `test_ring_0231.py`: 33/33 passed.
+- Następny krok: wyrenderować podgląd Blender (EEVEE_NEXT) i porównać z referencją `cs153250600.jpg` oraz zaktualizować `art-source/world/props/{street_props.glb,props_meta.json}`.
