@@ -390,3 +390,7 @@
 ### codex-barn-yard-p2-s25 — pomiar i rzuty
 - `knyszyn-w`: 127 klepisk, 14 dojazdów, 798 kart (+1596 tris), prymitywy atlasu 13 → 13. `dk65-07`: 174 klepiska, 21 dojazdów, 226 kart (+452 tris), prymitywy 8 → 8. Obejrzano cztery rzuty przed/po.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_barn_yards.py tests/gis/test_rural_outbuildings_props_fix_s24.py tests/gis/test_typology_0238.py tests/gis/test_budget_0221.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-barn-yard-p2-s25 — domknięcie
+- 98/98 w zestawie obowiązkowym i powiązanych regresjach. Szerszy zestaw 106/107. Asercja o skupiskach wrotyczu odtworzona z kodu bazowego `f2f1447c6` (wariancja 3,43265 przy progu 3,69718).
+- Następny krok dla lidera po regeneracji i zajęciu slotu: `pwsh scripts/visual-qa.ps1 -Scene knyszyn-w -Tier High -Lighting clear`, potem powtórzyć z `-Lighting overcast` i sprawdzić `dk65-goniadzka`.
