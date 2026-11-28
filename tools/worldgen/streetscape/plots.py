@@ -1079,7 +1079,8 @@ def paved_items(rp, roads_poly, bpoly, paved):
     ADR 0124: the hard surfaces of one plot are ONE union (driveway, apron, garage apron, path share their vertices -
     review 0114 P1-r8-b), the lawn is the plot minus that union; the path leads to the door steps, not to the wall."""
     import shapely.ops                                       # noqa: F401  (nearest_points in _drive_axis)
-    taken = shapely.unary_union([roads_poly.buffer(0.02), bpoly] + [p["poly"] for p in paved])
+    obstacles = shapely.unary_union([bpoly] + [p["poly"] for p in paved])
+    taken = shapely.unary_union([roads_poly.buffer(0.02), obstacles])
     out = []
     plots = rp["plots"]
     others = {i: shapely.unary_union([q["poly"] for j, q in enumerate(plots) if j != i and q["poly"].distance(p["poly"]) < 30.0] or [Polygon()])
@@ -1143,7 +1144,14 @@ def paved_items(rp, roads_poly, bpoly, paved):
         plot["hard"] = shapely.unary_union(hard).buffer(0.03).buffer(-0.03) if hard else Polygon()
     for plot in plots:
         hard_u = plot["hard"]
-        for k, q in enumerate(_polys(hard_u.difference(taken), 1.0)):
+        acc = plot.get("access") or {}
+        if _paved_footway(acc) and not _contrast_crossing(plot, acc, rp.get("driveway_paving_color")):
+            # Clean the apron before cutting it, so the sidewalk edge survives rounding and simplification.
+            drives = [q for p in _polys(hard_u.difference(obstacles), 1.0)
+                      for q in shapely.get_parts(p.difference(roads_poly)) if q.geom_type == "Polygon" and q.area > 1.0]
+        else:
+            drives = _polys(hard_u.difference(taken), 1.0)
+        for k, q in enumerate(drives):
             out.append({"id": f"plot:{plot['id']}:drive{k}", "poly": q, "mat": drive_mat(plot), "source": "plot", "parking": False,
                         "edging": False, "layer": GROUND_LAYER})
         lawn = plot["poly"].difference(taken).difference(hard_u.buffer(0.02))
@@ -2527,6 +2535,16 @@ def crossing_keepout(rp, pad=0.35):
     return shapely.unary_union(strips) if strips else None
 
 
+def _paved_footway(acc):
+    from roads.network import URBAN
+
+    return acc.get("walk") == "sidewalk_paving" and acc.get("kind") == URBAN
+
+
+def _contrast_crossing(plot, acc, driveway_color):
+    return bool(driveway_color and _paved_footway(acc) and hfloat(str(plot["key"]), "drvcross") < DRIVE_CROSS_SHARE)
+
+
 def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carriage=None, driveway_color=False):
     """Between the gate apron (a paved item, cut at the road footprint) and the carriageway the driveway crosses
     whatever the road profile has there: a footway (stays as it is, lowered with the kerb — or paved in contrasting
@@ -2542,7 +2560,11 @@ def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carria
     acc = plot.get("access")
     if acc is None or surf_top is None or roads_poly is None or carriage is None:
         return 0
-    footway = acc.get("walk") == "sidewalk_paving" and acc.get("kind") == 0
+    footway = _paved_footway(acc)
+    cross_drive = _contrast_crossing(plot, acc, driveway_color)
+    if footway and not cross_drive:
+        # paved_items owns the apron up to the sidewalk outline. No second surface crosses this seam.
+        return 0
     g = plot["lay"]["gate"]
     m, n = g["m"], g["n"]
     L = acc["d_cw"]
@@ -2551,11 +2573,9 @@ def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carria
     band = KERB_BAND_M if acc.get("kerbed") else (0.008 if rural else 0.02)
     # ADR 0349 (neon-paving-s24, uwaga lidera): kontrastowy zjazd tylko na ~DRIVE_CROSS_SHARE bram (reszta = ta sama szara
     # kostka chodnika, z lekko obnizonym krawieznikiem), szerokosc = brama 3-4,5 m (WORKING_VALUE), nie szerzej.
-    cross_drive = bool(driveway_color and footway and hfloat(str(plot.get("key", src_id)), "drvcross") < DRIVE_CROSS_SHARE)
     if cross_drive:
         w_eff = float(min(max(g["w"], 3.0), 4.5))
         strip = LineString([m - n * 0.05, m + n * (L + 1.0)]).buffer(w_eff / 2, cap_style="flat")
-        drv = plot.get("drive")
         # tylko chodnik/nawierzchnia drogi (kerb -> tylna krawedz chodnika), nie caly podjazd do bramy (diagnoza: pas
         # mial dlugosc do ~10 m); dalej zostaje zwykly `yard_paving` podjazdu
         zone = strip.intersection(roads_poly.buffer(0.10)).difference(carriage.buffer(band))
@@ -2611,11 +2631,6 @@ def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carria
         if rural:
             inside |= distance <= 0.03
         on_road = np.isfinite(top) & inside
-        if footway and not cross_drive:                      # the footway is paved already: only the part without it
-            tri_ok = ~(on_road[T].all(1))
-            T = T[tri_ok]
-            if not len(T):
-                continue
         if cross_drive:
             Z = np.array([top[i] + DRIVE_CROSS_LIFT_M if on_road[i] else zf(P[i]) + S.PAVED_LIFT + DRIVE_CROSS_LIFT_M
                           for i in range(len(P))])

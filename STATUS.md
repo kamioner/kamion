@@ -362,3 +362,7 @@
 ### codex-seam-driveway-p2-s25 — diagnoza
 - Krypno: `_verge_overlay` klasyfikuje całe trójkąty na styku chodnika z podjazdem. DK65: beton w kadrze `drive-wood` pochodzi z narożnika `j:n4090471697:corner0`, łączącego ulicę z przekrojem wiejskim.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_driveway_crossing_s24.py`.
+
+### codex-seam-driveway-p2-s25 — poprawki generatorów
+- Apron dochodzi do wektorowego obrysu chodnika bez nakładki. Krawężnik narożnika schodzi do poziomu pobocza w siatce renderu i kolizji. Dwie regresje geometryczne dodane, pakiet zjazdów 10/10.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-seam-driveway-p2-s25/probe.py`.
