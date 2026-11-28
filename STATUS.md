@@ -394,3 +394,13 @@
 ### codex-barn-yard-p2-s25 — domknięcie
 - 98/98 w zestawie obowiązkowym i powiązanych regresjach. Szerszy zestaw 106/107. Asercja o skupiskach wrotyczu odtworzona z kodu bazowego `f2f1447c6` (wariancja 3,43265 przy progu 3,69718).
 - Następny krok dla lidera po regeneracji i zajęciu slotu: `pwsh scripts/visual-qa.ps1 -Scene knyszyn-w -Tier High -Lighting clear`, potem powtórzyć z `-Lighting overcast` i sprawdzić `dk65-goniadzka`.
+
+## codex-verge-clump-test-s25
+- Krok 1. Odtworzono FAIL (wrotycz: wariancja 3,433, średnia 1,479). Commit `e8221eb49` zmienił parametry kolonii i zastąpił `_slots` przez `_clusters`; zmiana atlasu `bb8b955f1` dotyczy grafiki.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-verge-clump-test-s25/pomiar.py`.
+- Krok 2. Zmniejszono udział ziół poza kolonią 0,35 → 0,30. Wrotycz 2,321 → 2,634. Kępy na dk65-07 i knyszyn-w utrzymują 4,115 i 3,354 (okna 2 m), 27 i 31 luk 6–20 m oraz 4 622 i 13 217 kart. Test korzysta z aktualnego generatora.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_fields_r3_0334.py tests/gis/test_banks_verges_0324.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Wszystkie sześć plików testowych zaliczone: 81 passed. Log w `artifacts/codex-verge-clump-test-s25/pytest.log`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-verge-clump-test-s25/podglad_dane.py`.
+- Krok 4. Obejrzano cztery PNG przed/po z Blendera (clear i overcast). Pomiar, logi i WYNIKI.md skopiowano do wspólnych artefaktów. Odbiór High w Unity odłożony do regeneracji.
+- Następny krok (lider): `git diff 222b3475c..codex-verge-clump-test-s25`.

@@ -138,3 +138,17 @@ visual-qa 1920 × 1080 High clear + High overcast + Low clear, kamery z kabiny (
   wartościami właściwości Color (kodowanie sRGB), nie liniowym albedo, jak sugerują komentarze ADR 0210 / 0213.
 - Po scaleniu: przebudować wszystkie kafle z drogami zamiejskimi (trawa, U-1a, rów w terenie, płaszcz lasu) i z wodą;
   `visual-critic` do zlecenia przez lidera (agent nie tworzy subagentów).
+
+## S25 — kolonie gatunków po zmianie układu kęp
+
+Commit `e8221eb49` wprowadził klastry kart z przerwami i osłabił dominację pojedynczych gatunków.
+Test ADR 0334 mierzy dwie cechy osobno: kolonie wrotyczu przy stałej próbce co 0,7 m i skupiskowość położeń
+roślin. W oknach 28 m stosunek wariancji do średniej liczby wrotyczy spadł z 7,299 do 2,321 po zmianie
+parametrów kolonii; wybór formy nie odczytuje tekstury atlasu.
+
+`FORB_OUTSIDE` 0,35 → 0,30 (`WORKING_VALUE`) ogranicza rozproszone zioła poza ich koloniami. W teście daje
+stosunek 2,634 i 39,4% okien bez wrotyczu. Próg pozostaje 2,5, a asercja rozmieszczenia korzysta z `_clusters`.
+Położenia roślin i liczba kart na dwóch sieciach drogowych w pamięci są identyczne przed i po zmianie:
+`dk65-07` 4 622 karty, stosunek wariancji do średniej w oknach 2 m wynosi 4,115, 27 przerw 6–20 m;
+`knyszyn-w` 13 217 kart, stosunek 3,354, 31 przerw 6–20 m. Pomiary obejmują obie strony drogi, liczone
+oddzielnie, oraz słupki prowadzące na płaskim NMT. Odbiór High clear i overcast w Unity pozostaje otwarty.

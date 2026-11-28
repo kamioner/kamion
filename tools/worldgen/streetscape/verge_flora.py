@@ -42,8 +42,8 @@ MATERIALS = {MAT: {"color": [1.0, 1.0, 1.0], "rough": 0.9, "texture": MAT, "alph
 #    dock, tansy, yarrow, mugwort, chicory, rosettes, clover, flattened dead grass - plus the maize rows of ADR 0334 r3;
 #  - a card maps ONE plant, picked by the zone (shoulder edge / slope / ditch bottom) from a weight table, with
 #    COLONIES: a forb dominates a stretch of 10-40 m and is rare elsewhere (tansy and mugwort grow in stands);
-#  - positions are a thinned Poisson process on the chainage (slots of SLOT_M, kept by a density that is the product
-#    of two noises and falls to zero for metres: clusters and real gaps, no step, no restart per mesh station);
+#  - positions come from jittered cluster centres along the chainage, with probabilities modulated by two
+#    density noises and local road context;
 #  - shoulder-edge plants spread over a band (onto the gravel and, where the ground is known, up to EDGE_OUT_M
 #    behind it) instead of one line; every card has its own scale (SCALE), width, turn and tone.
 TEX_W, TEX_H = VA.TEX_W, VA.TEX_H
@@ -67,7 +67,7 @@ FORM_H = {"clover": 0.50, "rosette": 0.78, "flat_dead": 0.45, "hawkbit": 0.88, "
 COLONY_M = 16.0                  # correlation length of the forb colonies along the road
 COLONY_T = 0.56                  # colony noise above this = a stand of one forb
 COLONY_BOOST = 3.2               # moderate stand boost (10.0 turned 23 m stretches into a single-species soldier line)
-FORB_OUTSIDE = 0.35              # weight factor of every forb outside its stands
+FORB_OUTSIDE = 0.30              # weight of background forbs, keeping stands distinct without boosting the dominant form
 CL_CELL_M = 2.0                  # Poisson cluster cell size along the global chainage
 CL_SPAN_M = (0.45, 1.75)         # longitudinal spread (radius) of one clump
 CL_N_EDGE = (3, 7)               # plants per clump on the shoulder edge
@@ -79,7 +79,7 @@ CL_PROB_BOTTOM = 0.62
 POST_RADIUS_M = 3.0              # unmown clump boost around guide posts / sign posts
 DRIVEWAY_FADE_M = 6.0            # mowing/wear fade distance around driveway crossings (keepout)
 DENS_M = (11.0, 34.0)            # the two macro noise periods of the density
-DENS_T = (0.34, 0.74)            # smoothstep of the mixed noise: below = bare 8-20 m gaps
+DENS_T = (0.34, 0.74)            # smoothstep of the mixed noise; below the low threshold only the baseline probability remains
 SCALE = (0.45, 1.45)             # per-card height scale (wider spread breaks uniform heights)
 EDGE_OUT_M = 0.95                # shoulder-edge plants up to this far behind the gravel (needs the ground height)
 CROSS_SHARE = 0.25               # tall plants with a second card across the first (volume from the side)
