@@ -464,3 +464,7 @@
 ### codex-critic-wave15-s25 — raport i przekazanie
 - Krok 3. 6 PASS i 2 FAIL. P1 koloru berberysu w C, Tykocin otwarty z powodu brakujących kadrów. Archiwalne budżety 62/62 PASS. Skopiowano i zweryfikowano 380 plików dowodowych, w tym 316 miniatur VQA i 58 plansz SBS.
 - Następny krok lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-wave15-s25/CRITIC.md`. Otworzyć wskazany SBS berberysu i uzupełnić kamery Tykocina, Knyszyna i Koziniec w fali 16.
+
+## codex-contact-shadow-r2-s25 — diagnoza
+- Krok 1. Obejrzano SBS kabiny i Andersa z fali 15. Shader mnoży oświetloną nawierzchnię i przewiduje pełne wygaszenie. Obsługuje dwa prostokątne składniki AO oraz cztery pozycje kół. Importer ładuje jedną łatkę na prototyp.
+- Następny krok: `rg -n 'def contact_spec|def _cs' tools/worldgen/streetscape/life_props.py` — dostroić istniejące składowe szerokiego AO i stopy latarni.
