@@ -249,6 +249,124 @@ def lamp_arc(h=9.0, reach=2.2, double=False):
     return m, l1, col
 
 
+LAMP_HERITAGE_H_M = 4.50        # WORKING_VALUE: total height to lantern finial (Tykocin Rynek Commons cs153250600, cs202183436)
+LAMP_HERITAGE_REACH_M = 0.68    # WORKING_VALUE: half-span between lantern centres along +-y (ratio ~0.152 * H)
+
+
+def _frustum(mm, mat, z0, z1, r0, r1, seg=6, xy=(0.0, 0.0), cap_bot=False, cap_top=False, ang_off=0.0):
+    """Vertical frustum centred at `xy` with outward-wound side quads and optional outward-wound caps."""
+    ox, oy = xy
+    a = np.linspace(0, 2 * math.pi, seg, endpoint=False) + ang_off
+    cx, cy = np.cos(a), np.sin(a)
+    V = np.vstack([
+        np.column_stack([ox + r0 * cx, oy + r0 * cy, np.full(seg, z0)]),
+        np.column_stack([ox + r1 * cx, oy + r1 * cy, np.full(seg, z1)]),
+    ])
+    T = []
+    for i in range(seg):
+        j = (i + 1) % seg
+        T += [(i, j, seg + j), (i, seg + j, seg + i)]
+    UV = np.column_stack([np.tile(np.arange(seg) / seg, 2), np.repeat([z0, z1], seg)])
+    mm.add(mat, V, T, UV)
+    if cap_bot:
+        Vb = np.vstack([[ox, oy, z0], V[:seg]])
+        Tb = [(0, 1 + (i + 1) % seg, 1 + i) for i in range(seg)]
+        mm.add(mat, Vb, Tb)
+    if cap_top:
+        Vt = np.vstack([[ox, oy, z1], V[seg:]])
+        Tt = [(0, 1 + i, 1 + (i + 1) % seg) for i in range(seg)]
+        mm.add(mat, Vt, Tt)
+
+
+def _heritage_lantern(mm, iron, glass, cy, k_h, detailed=True):
+    """Hexagonal lantern head centred at (0, cy) with tapered glass, corner ribs and stepped roof."""
+    seg = 6 if detailed else 5
+    xy = (0.0, cy)
+    _frustum(mm, iron, 3.80 * k_h, 3.88 * k_h, 0.042, 0.092, seg=seg, xy=xy, cap_bot=True)
+    _frustum(mm, glass, 3.88 * k_h, 4.20 * k_h, 0.088, 0.152, seg=seg, xy=xy, cap_bot=True, cap_top=True)
+    if detailed:
+        for k in range(seg):
+            ang = 2 * math.pi * k / seg
+            ca, sa = math.cos(ang), math.sin(ang)
+            mm.tube(iron, [0.094 * ca, cy + 0.094 * sa, 3.88 * k_h],
+                    [0.158 * ca, cy + 0.158 * sa, 4.20 * k_h], 0.009, 0.009, 4, cap=False)
+        _frustum(mm, iron, 4.20 * k_h, 4.34 * k_h, 0.200, 0.075, seg=seg, xy=xy, cap_bot=True)
+        _frustum(mm, iron, 4.34 * k_h, 4.41 * k_h, 0.085, 0.028, seg=seg, xy=xy, cap_bot=True)
+        _frustum(mm, iron, 4.41 * k_h, 4.50 * k_h, 0.018, 0.004, seg=seg, xy=xy, cap_top=True)
+    else:
+        _frustum(mm, iron, 4.20 * k_h, 4.42 * k_h, 0.195, 0.020, seg=seg, xy=xy, cap_bot=True, cap_top=True)
+
+
+def lamp_heritage(h=LAMP_HERITAGE_H_M, reach=LAMP_HERITAGE_REACH_M):
+    """Historic double-arm cast-iron plaza lamp ("pastorał" scroll brackets, hexagonal lanterns) for Tykocin Rynek.
+
+    Local frame: +y/-y = arm plane (facing road / square), z = up, origin at paving level (base extends to z = -0.08 m
+    inside the 15 cm contact window so slopes never expose a gap). References: Wikimedia Commons cs153250600,
+    cs202183436, cs202183366, cs152250554 (reference only). All dimensions WORKING_VALUE.
+    """
+    m, l1, col = Mesh(), Mesh(), Mesh()
+    iron = "fence_anthracite"
+    glass = "lamp_glass"
+    k_h = h / LAMP_HERITAGE_H_M
+    z_top = 4.18 * k_h
+
+    # LOD0 pole & cast-iron base
+    _frustum(m, iron, -0.08, 0.07, 0.155, 0.135, seg=8, cap_bot=True, cap_top=True)
+    _frustum(m, iron, 0.07, 0.92 * k_h, 0.115, 0.100, seg=8)
+    _frustum(m, iron, 0.92 * k_h, 1.00 * k_h, 0.125, 0.105, seg=8, cap_bot=True)
+    _frustum(m, iron, 1.00 * k_h, 1.12 * k_h, 0.095, 0.062, seg=8, cap_bot=True)
+    _frustum(m, iron, 1.12 * k_h, z_top, 0.058, 0.040, seg=8)
+    _frustum(m, iron, z_top, 4.28 * k_h, 0.048, 0.005, seg=8, cap_bot=True, cap_top=True)
+
+    # LOD1 simplified pole
+    _frustum(l1, iron, -0.08, 0.96 * k_h, 0.14, 0.10, seg=5, cap_bot=True)
+    _frustum(l1, iron, 0.96 * k_h, z_top, 0.062, 0.042, seg=5, cap_bot=True, cap_top=True)
+
+    for sgn in (1.0, -1.0):
+        # LOD0 lyre/scroll bracket + inner C-scroll + decorative medallion
+        for z_bar in (3.80 * k_h, 4.02 * k_h):
+            m.tube(iron, [0.0, 0.0, z_bar], [0.0, sgn * 0.13, z_bar], 0.015, 0.015, 4, cap=False)
+        m.tube(iron, [0.0, sgn * 0.13, 3.64 * k_h], [0.0, sgn * 0.13, 4.08 * k_h], 0.017, 0.017, 4, cap=False)
+        _frustum(m, iron, 4.08 * k_h, 4.14 * k_h, 0.018, 0.004, seg=4, xy=(0.0, sgn * 0.13), cap_top=True)
+        arm_pts = [
+            np.array([0.0, sgn * 0.13, 3.68 * k_h]),
+            np.array([0.0, sgn * 0.24, 3.43 * k_h]),
+            np.array([0.0, sgn * 0.40, 3.34 * k_h]),
+            np.array([0.0, sgn * 0.56, 3.45 * k_h]),
+            np.array([0.0, sgn * (reach - 0.02), 3.66 * k_h]),
+            np.array([0.0, sgn * reach, 3.80 * k_h]),
+        ]
+        for k, (a_, b_) in enumerate(zip(arm_pts[:-1], arm_pts[1:])):
+            r0 = 0.019 - 0.003 * k / (len(arm_pts) - 1)
+            r1 = 0.019 - 0.003 * (k + 1) / (len(arm_pts) - 1)
+            m.tube(iron, a_, b_, r0, r1, 4, cap=False)
+        scroll_pts = [
+            np.array([0.0, sgn * 0.13, 3.86 * k_h]),
+            np.array([0.0, sgn * 0.34, 3.74 * k_h]),
+            np.array([0.0, sgn * 0.43, 3.58 * k_h]),
+            np.array([0.0, sgn * 0.35, 3.47 * k_h]),
+            np.array([0.0, sgn * 0.28, 3.55 * k_h]),
+            np.array([0.0, sgn * 0.35, 3.63 * k_h]),
+        ]
+        for a_, b_ in zip(scroll_pts[:-1], scroll_pts[1:]):
+            m.tube(iron, a_, b_, 0.011, 0.011, 4, cap=False)
+        m.tube(iron, [-0.010, sgn * 0.36, 3.58 * k_h], [0.010, sgn * 0.36, 3.58 * k_h], 0.036, 0.036, 6, cap=False)
+        _heritage_lantern(m, iron, glass, sgn * reach, k_h, detailed=True)
+
+        # LOD1 simplified curved arm + lantern
+        arm1 = [
+            np.array([0.0, sgn * 0.06, 3.74 * k_h]),
+            np.array([0.0, sgn * (reach * 0.55), 3.36 * k_h]),
+            np.array([0.0, sgn * reach, 3.80 * k_h]),
+        ]
+        for a_, b_ in zip(arm1[:-1], arm1[1:]):
+            l1.tube(iron, a_, b_, 0.028, 0.026, 4, cap=False)
+        _heritage_lantern(l1, iron, glass, sgn * reach, k_h, detailed=False)
+
+    col.tube("collision_steel", [0, 0, 0], [0, 0, h], 0.16, 0.16, 6)
+    return m, l1, col
+
+
 SIGN_POST_LOD1_SCALE = 1.20     # WORKING_VALUE (ADR 0337): LOD1 tube radius boost so a Ø60 mm post stays legible at 50-250 m
 
 
@@ -1119,6 +1237,7 @@ def build_all(sign_codes, boards):
         P[f"lamp_old_{kind}_led_{hh}m"] = lamp_old(float(hh), kind, led=True)     # ADR 0216: LED retrofit of the family
     P["lamp_arc_9m"] = lamp_arc(9.0)
     P["lamp_arc_9m_double"] = lamp_arc(9.0, double=True)
+    P["lamp_heritage_4m"] = lamp_heritage()
     # ADR 0133 / 0146: DK8 median row (authored lamp_rows.json). Luminaires LAMP_Y_H_M above the road; in the gap
     # between the decks the mast stands on the ground under the viaduct (LAMP_MAST_SINK_M of shaft below deck level).
     P["lamp_double_10m"] = lamp_y(LAMP_Y_H_M)
