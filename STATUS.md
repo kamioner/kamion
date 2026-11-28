@@ -290,3 +290,13 @@
 - Krok 4: Wyrenderowano rzuty kontrolne z góry przed/po (CIE overcast + mapa izolinii + przekroje 1D) do `artifacts/agy-contact-shadow-s25/` (lokalnie i w głównym repo) i obejrzano wszystkie 3 PNG (`≤ 960 px`). Dotknięte + szybkie testy budżetowe (`test_budget_0221`, `test_world_v31`, `test_hero_bridge`, `test_vehicle_contact`, `test_yard_wear`, `test_cars_v4`): 53/53 passed.
 - Krok 5: Pełna weryfikacja testów GIS po finalnej edycji: 149/149 passed (`test_budget_0221`, `test_world_v31`, `test_hero_bridge`, `test_vehicle_contact`, `test_yard_wear`, `test_cars_v4`: 53; `test_streetscape_r6`, `test_streetscape`: 69; `test_typology_0238`: 27). Zapisano raport końcowy `artifacts/agy-contact-shadow-s25/WYNIKI.md` (w worktree i w `C:\Users\matma\Documents\Claude\kamion\artifacts\agy-contact-shadow-s25\WYNIKI.md`).
 - GOTOWE DO SCALENIA. Następny krok lidera: `git merge --no-ff agy-contact-shadow-s25`, przebudowa `street_props.glb` i import kafli w fali 15/16 oraz `visual-qa.ps1` High `clear`/`overcast`.
+
+## codex-wave16-prep-s25
+- Krok 1. Zestawiono 54 kafle z kolejki pełnej i 27 kafli fali 15. Rozłożono 27 pozostałych na A–E według zmierzonych czasów Python z logów fali 14.
+- Następny krok po dołożeniu skryptów: `pwsh -NoProfile -File artifacts/regen-wave-16-s25/chain.ps1 -Tile dk65-07 -WhatIf`.
+- Krok 2. Przeniesiono skrypty s25, ograniczono prepare do audytu WN i 5 kafli visual-QA oraz rozszerzono wszystkie audyty finału na 54 kafle. PowerShell i próba `-WhatIf` dla dk65-07 przeszły.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Dodano instrukcję od integracji fali 15 do buildu #11, w tym wznawianie i przekazanie aktualnych scen Low/High. Testy budżetowe czekają na slot heavy.
+- Następny krok po testach: `Get-Content artifacts/codex-wave16-prep-s25/gis-budgets.log`.
+- Krok 4. Cztery zestawy budżetowe przez wgpy.cmd: 62 passed w 66,73 s. Raport i dowody skopiowano do nadrzędnego artifacts/codex-wave16-prep-s25.
+- Następny krok lidera: `git log --oneline --reverse 3045c6565^..codex-wave16-prep-s25`. Po integracji i zakończeniu fali 15: `pwsh -NoProfile -File scripts/new-agent-worktree.ps1 -Name regen-wave-16-s25 -Base main`.
