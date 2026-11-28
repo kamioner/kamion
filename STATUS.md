@@ -374,3 +374,7 @@
 ### codex-seam-driveway-p2-s25 — weryfikacja
 - Na trzech kaflach pomiar przed/po i obejrzane PNG. Trójkąty wchodzące ponad 1 cm na chodnik 202 → 0. Lico krawężnika na końcu 50 → 0 cm. Pytest 118/118, w tym cztery obowiązkowe pakiety.
 - Następny krok dla lidera: `git log --oneline bbf198230^..codex-seam-driveway-p2-s25`, potem regeneracja i kontrola High clear/overcast po zwolnieniu slotu.
+
+### codex-barn-yard-p2-s25 — rozpoznanie
+- Krytyka i kadr `dk65-goniadzka` sprawdzone. Plan: pozycje rzeczywistych wrót z generatora elewacji, klepisko w istniejącej masce gruntu i karty w istniejącym materiale chunku.
+- Następny krok: `git diff -- tools/worldgen/streetscape tools/worldgen/roads/build_world.py` po podłączeniu generatora.
