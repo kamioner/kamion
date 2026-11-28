@@ -105,3 +105,59 @@ def test_shared_posts_keep_explicit_bridge_height_without_sampling_terrain():
     assert v[:, 2].min() == pytest.approx(7.7)
     assert v[:, 2].max() == pytest.approx(9.)
 
+
+def test_lamp_heritage_prototype_lods_optics_and_tykocin_override():
+    import json
+    import struct
+    from pathlib import Path
+    import yaml
+
+    repo = Path(__file__).resolve().parents[2]
+    m, l1, col = P.lamp_heritage()
+    assert col is not None and len(col.out()) == 1
+    p0, p1 = m.out(), l1.out()
+    assert {p["mat"] for p in p0} == {"fence_anthracite", "lamp_glass"}
+    assert {p["mat"] for p in p1} == {"fence_anthracite", "lamp_glass"}
+    t0 = sum(len(p["T"]) for p in p0)
+    t1 = sum(len(p["T"]) for p in p1)
+    assert 0 < t1 < t0
+    for mesh in (m, l1):
+        for p in mesh.out():
+            a, b, c = np.moveaxis(p["V"][p["T"]], 1, 0)
+            assert np.all(np.linalg.norm(np.cross(b - a, c - a), axis=1) > 1e-10)
+    v_all = np.concatenate([p["V"] for p in p0])
+    assert -0.15 < v_all[:, 2].min() < 0.0
+    assert v_all[:, 2].max() == pytest.approx(P.LAMP_HERITAGE_H_M, abs=0.05)
+    # ADR 0191 LuminairesFromGlass: symmetric glass span across +-y must exceed DoubleSpanM (1.0 m)
+    v_glass = next(p["V"] for p in p0 if p["mat"] == "lamp_glass")
+    assert np.ptp(v_glass[:, 1]) >= 1.0 and abs(v_glass[:, 1].mean()) < 0.05
+
+    # Exported library & metadata
+    meta = json.loads((repo / "art-source/world/props/props_meta.json").read_text(encoding="utf-8"))["prototypes"]
+    assert "lamp_heritage_4m" in meta and meta["lamp_heritage_4m"]["tris_lod1"] < meta["lamp_heritage_4m"]["tris_lod0"]
+    raw = (repo / "art-source/world/props/street_props.glb").read_bytes()
+    jlen = struct.unpack_from("<I", raw, 12)[0]
+    nodes = {nd["name"] for nd in json.loads(raw[20:20 + jlen].decode("utf-8"))["nodes"]}
+    assert {"lamp_heritage_4m", "lamp_heritage_4m.lod1", "lamp_heritage_4m.col", "lamp_heritage_4m.contact"} <= nodes
+
+    # Tykocin Rynek override wiring
+    ov = (yaml.safe_load((repo / "Data/Regions/tykocin/overrides.yaml").read_text(encoding="utf-8")) or {})["overrides"]
+    mp = F.osm_lamp_overrides(ov)
+    expected_nodes = set(range(3051976115, 3051976125))
+    assert expected_nodes <= set(mp)
+    assert all(mp[nid]["proto"] == "lamp_heritage_4m" and mp[nid]["face_nearest_road"] for nid in expected_nodes)
+    # Placer uses lamp_heritage_4m override with road-facing yaw
+    from types import SimpleNamespace
+    from roads.geom import Polyline
+    flat = lambda e, n: np.zeros_like(e, dtype=float)
+    pl = F.Placer(flat, flat)
+    chain = SimpleNamespace(meta={}, roundabout=False, length=100.0,
+                          line=Polyline(np.array([[0.0, 10.0], [100.0, 10.0]])),
+                          section=lambda *_: SimpleNamespace(cls="X", highway="service", provenance={}))
+    net = SimpleNamespace(chains=[chain], sections={}, sec_list=[])
+    nodes_osm = [{"osm_node": 3051976120, "tags": {"highway": "street_lamp"}, "geometry": {"coordinates": [50.0, 5.0]}}]
+    rep = {}
+    F.lamps(pl, net, nodes_osm, np.array([0.0, 0.0]), rep, ov)
+    assert rep["lamps"]["osm"] == 1 and rep["lamps"]["osm_overridden"] == 1
+    assert pl.items[0]["p"] == "lamp_heritage_4m" and pl.items[0]["yaw"] == pytest.approx(0.0, abs=1e-4)
+
