@@ -5790,7 +5790,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 466827,
+  "footprint_nodes": 466844,
   "fork_abreast": [
    {
     "beside": "c:w183639794:8860869967-2081020069",
@@ -6491,15 +6491,15 @@
    {
     "axis_offset_m": 0.25,
     "chain": "c:w305447699:2081020070-8860869968",
+    "d94_shared_clearance": true,
     "end": "a",
     "in_tile_m": 12.5,
     "length_m": 25.0,
     "neighbour": "dk65-01",
-    "skipped": "lane_edges / width profile without lanes_follow_width on the end section (ADR 0095)",
     "step_m": 0.25,
     "width_other": 9.95,
     "width_own": 10.45,
-    "width_seam": 10.45
+    "width_seam": 9.95
    },
    {
     "axis_offset_m": 0.125,
@@ -6556,7 +6556,7 @@
   },
   "verge_strips": {
    "chunks": 55,
-   "tris": 57633
+   "tris": 57545
   },
   "walled_ramps": [
    {
