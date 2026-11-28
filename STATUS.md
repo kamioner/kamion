@@ -484,3 +484,7 @@
 ### codex-contact-shadow-r2-s25 — testy GIS
 - Krok 5. Oba pliki kontaktu i placu oraz cztery pliki budżetowe dały 79 PASS, 0 SKIP w 80,40 s. Slot heavy zwolniono.
 - Następny krok: pwsh -NoProfile -File artifacts/codex-contact-shadow-r2-s25/run-fixture.ps1 z teksturami High dla Kamion/World PBR.
+
+### codex-contact-shadow-r2-s25 — odbiór i przekazanie
+- Krok 6. Visual QA DrivingLab, 16 PNG High clear/overcast i 8 obejrzanych SBS. Kostka w 0,50 m od kontenera w overcast: 42,58 → 37,23% luma po postprocessingu. Niezależny odbiór sceny kontrolnej PASS. Odbiór C po imporcie i efekt przy Andersa UNVERIFIED. Slot zwolniony.
+- Następny krok lidera po fali 16: `git diff 8163a69d8..codex-contact-shadow-r2-s25`, potem kroki integracji z `artifacts/codex-contact-shadow-r2-s25/WYNIKI.md`.
