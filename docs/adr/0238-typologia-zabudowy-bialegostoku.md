@@ -394,3 +394,16 @@ potwierdzić z bliska papy, eternitu i mchu przy okapie. Koszt ALU w playerze or
 **Testy.** 87/87 w `test_rural_outbuildings_props_fix_s24`, `test_typology_0238`, `test_budget_0221`,
 `test_world_v31`, `test_hero_bridge` i `test_weathering_s24`. Dowody w `artifacts/codex-roofs-s24/` obejmują manifesty,
 logi, 16 PNG, 14 arkuszy porównawczych do 960 px i pomiary per kamera.
+
+## Dopisek s25 — elewacje miejskie po krytyce fali 14
+
+- Hale wykorzystują wymiary zestawu sandwich_ribbed oraz istniejący mechanizm _PANELTONE. Moduł panelu 6 × 1 m
+  (WORKING_VALUE) wyznacza spoiny czołowe i zmienność paneli. Cokół pobiera wysokość UV0.v od terenu w obu LOD.
+- Budynki miejskie dostają deterministyczny ton w COLOR_0. W LOD0 istniejące pasy ściany biura lub bloku mogą
+  różnić się tonem między kondygnacjami. W LOD1 pozostaje siatka grup kondygnacji z atlasu i ton bazowy.
+- Wnęki okien i witryn wykorzystują gradient cienia na istniejących ościeżach. Elewacje z witrynami i standardowe hale
+  bez dzielenia ADR 0196 dostają UV1 zacieków od parapetów w istniejących czworokątach. Strefa cokołu rozwija maskę
+  weathering-s24. Siły przebarwień to WORKING_VALUE.
+- Kafel C i 10 pozostałych kafli Białegostoku włączają roof_weathering. Flaga dotyczy pokryć dachów spadzistych.
+  Parametry elewacji są w definicjach materiałów i w generatorze modelu. Zmiany używają istniejących tekstur i wariantów
+  World PBR. Zestawy tekstur i siatka okien LOD1 pozostają zgodne z ADR 0184.

@@ -2934,3 +2934,10 @@ overrides:
     confidence: low
     verify: GUGiK orthophoto + owner photo or Mapillary frame of the DK8 carriageway edge at the tile seam (barrier, strip behind it)
     set: {shoulder: {kind: kerb}}
+
+  - id: bialystok-industrial-c-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: Enable weathering-s24 on pitched roofs for wave 14 P2 visual QA.
+    confidence: high
+    verify: High clear and overcast visual QA after import

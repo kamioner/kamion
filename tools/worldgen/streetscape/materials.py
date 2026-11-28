@@ -1093,3 +1093,25 @@ M["sign_post_galv"] = {"color": [0.36, 0.37, 0.38], "rough": 0.62, "metal": 0.42
 # Single opaque atlas (`field_bale_atlas`) shared by both prototypes and both LODs (1 material = 0 extra materials
 # between variants). Rough 0.80: matt straw without specular glare and soft field-dusted stretch film. WORKING_VALUE.
 M["field_bale"] = {"color": [1.0, 1.0, 1.0], "rough": 0.80, "texture": "field_bale_atlas"}
+
+# Wave 14 P2: existing ribbed normals, panel joints and runoff atlas, plus vertex tint.
+# Panel size follows the sandwich_ribbed set. Dirt and tint strengths are WORKING_VALUE.
+for _hk in ("hall_wall_grey", "hall_wall_silver", "hall_wall_white", "hall_wall_ivory"):
+    M[_hk].update({"set_tile": True, "panel_m": [6.0, 1.0], "macro": [32.0, 0.16],
+                   "splash_h": 1.15, "splash_band": [0.38, 0.85, 1.0], "facade_tint": True})
+for _hk in ("hall_wall_graphite", "hall_wall_accent_blue", "hall_wall_accent_red", "hall_wall_accent_green"):
+    M[_hk].update({"set_tile": True, "macro": [28.0, 0.14],
+                   "splash_h": 1.0, "splash_band": [0.38, 0.78, 1.0], "facade_tint": True})
+M["hall_plinth"].update({"splash_h": 0.75, "splash_band": [0.35, 0.88, 1.0], "facade_tint": True})
+M["plinth_dark"].update({"splash_band": [0.38, 0.92, 1.0]})
+M["plinth_grey"].update({"splash_band": [0.38, 0.90, 1.0], "facade_tint": True})
+M["panel_concrete"].update({"splash_h": 1.25, "splash_band": [0.38, 0.85, 1.0], "macro": [24.0, 0.15], "facade_tint": True})
+for _pk, _pv in M.items():
+    if _pk.startswith("plaster_") and "__" not in _pk and "texture_set" in _pv:
+        _pv.update({"splash_band": [0.38, 0.88, 1.0], "facade_tint": True})
+        _pv.setdefault("macro", [24.0, 0.12])
+    elif "__far_" in _pk:
+        _pv["facade_tint"] = True
+M["reveal_plaster"]["facade_tint"] = True
+M["reveal_hall"]["facade_tint"] = True
+M["hall_flashing"]["facade_tint"] = True  # also the shopfront reveal; untouched vertices carry alpha 0

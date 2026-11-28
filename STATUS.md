@@ -344,3 +344,17 @@
 - Zweryfikowano budżet Rynku (`tykocin_rynek_0320.build()` = `35 872` LOD0 / `3 334` LOD1 tris, bez zmian) oraz uruchomiono testy GIS przez `wgpy.cmd`: `108 passed` (pierścień 0231, grounding 0337, meble, kontakt, lampy), `48 passed` (`0320`, `0221`, `hero_bridge`, `world_v31`), `27 passed` (`typology_0238`), `59 passed` (`streetscape`), `3 passed` (`route_corridor`), `27 passed, 1 skipped` (`cc0_scans`, `direction_signs`, `tykocin_facades`).
 - Zapisano `WYNIKI.md` i skopiowano dowody do `C:\Users\matma\Documents\Claude\kamion\artifacts\agy-heritage-lamp-s25\`.
 - GOTOWE DO SCALENIA. Następny krok dla lidera: `git merge --no-ff agy-heritage-lamp-s25`, następnie przy przebudowie `tykocin` (fala 15/16) import Win64 i `visual-qa.ps1` High `clear`/`overcast`/`night`.
+
+### agy-facades-p2-s25 — krok 1: z-fighting przy kościele w Tykocinie (`paved.py`) i rendery kontrolne przed zmianami
+- Zdiagnozowano źródło z-fightingu na chodniku obok kościoła św. Trójcy w `tykocin` (`water-oblique-bridge`): w `tools/worldgen/streetscape/paved.py` (`_edges`) wyrażenie `ring is not poly.exterior` porównywało wywołanie `@property` `poly.exterior` tworzące nowy wrapper `LinearRing`, przez co dla pierścieni zewnętrznych o orientacji CW (w tym pętli chodnika `OT_SKRP_L bdot:2C9A9AB9-82B4-0F0D-E053-CA2BA8C04DCD:0`) skarpa (`battered skirt`) zawijała się DO WNĘTRZA chodnika zamiast na zewnątrz (310 przecięć 2D z powierzchnią chodnika; w `chunk_6_4.glb` 63 nakładania same-facing `yard_concrete` i 155 z `terrain_lod0`). Po stronie budynków LoD2 kościoła (`codex-tykocin-p1-s25`) i sąsiednich obiektów nakładań coplanarnych same-facing jest 0.
+- Naprawiono orientację pierścieni w `tools/worldgen/streetscape/paved.py` jawnym indeksem pierścienia (`is_ext = ri == 0; if ring.is_ccw != is_ext`) oraz dopisano test regresyjny `test_paved_edges_skirt_never_folds_inward_on_cw_exterior` w `tests/gis/test_pavements_0237.py` (`test_pavements_0237.py`, `test_truss_bridge_0320.py`, `test_terrain_walls.py`: 39 passed w 5,70 s).
+- Wyrenderowano kadry kontrolne Blender `EEVEE_NEXT` przed zmianami dla `bialystok-industrial-c` (`stretch-02`, `edge-east`, zbliżenie hali) oraz `tykocin` (`water-oblique-bridge` i zbliżenie chodnika).
+- Następny krok: ulepszyć realizm elewacji miejskich (zacieki spod parapetów i attyki, brud przy cokołach 0–0,6 m, wariacja tonu per budynek/kondygnacja, głębia ościeży, fugi i plamy paneli hal + `roof_weathering` dla C i miast; DC +0, budżety zielone) oraz uruchomić testy (`cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py tests/gis/test_budget_0221.py tests/gis/test_weathering_s24.py`).
+
+### agy-facades-p2-s25 — krok 2: weathering-s24 w Białymstoku
+- Włączono warstwę zużycia dachów na C i 10 sąsiednich kaflach miejskich. Nowe flagi nie uruchamiają podziałów siatki ADR 0196.
+- Następny krok: dopracować elewacje i uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_urban_facades_p2_s25.py tests/gis/test_weathering_s24.py`.
+
+### agy-facades-p2-s25 — krok 3: elewacje, ościeża i panele
+- Generator przekazuje do istniejących materiałów ton budynku i krótkich pasów kondygnacji, cień ościeży oraz zacieki od attyki i parapetów. Cokoły hal używają UV0 względem gruntu także na LOD1.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/agy-facades-p2-s25/kontrola-elewacji.py` i zebranie wyników pytest.

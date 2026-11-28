@@ -435,3 +435,35 @@ def test_frame_budget_inputs_exist_and_the_change_is_triangle_neutral():
     fe = qa["mesh_budget"]["frame_estimate"]
     assert len(fe) >= 5 and all(c["tris_high"] > 0 and c["by_category_high"]["roads"] > 0 for c in fe)
     assert NW.DENSE == 0.5 and S.P10_WIDTH == 4.0                    # 8 stations flat + 2 per ramp on a 4 m crossing
+
+
+def test_paved_edges_skirt_never_folds_inward_on_cw_exterior():
+    """Tykocin water-oblique-bridge Z-fighting fix: poly.exterior is a Shapely property returning a new object per access,
+    so `ring is poly.exterior` failed on CW exteriors (such as looped footpaths with an interior hole), folding the
+    battered skirt inward under the paved surface and causing coplanar Z-fighting."""
+    import shapely
+    from shapely.geometry.polygon import orient
+    loop = LineString([(0, 0), (40, 0), (40, 25), (0, 25), (0, 0)]).buffer(
+        1.5, cap_style="flat", join_style="mitre", mitre_limit=2.0)
+    cw_poly = orient(shapely.make_valid(loop), sign=-1.0)  # force CW exterior & CCW hole (the bug trigger)
+    assert not cw_poly.exterior.is_ccw and cw_poly.interiors[0].is_ccw
+
+    class _Buf:
+        def __init__(self):
+            self.parts = []
+        def add(self, layer, mat, V, UV, T, **kw):
+            self.parts.append((layer, mat, np.asarray(V, float), np.asarray(T, int).reshape(-1, 3), kw.get("src", "")))
+
+    class _HF:
+        x0, y1 = -10.0, 40.0
+    zgrid = np.full((60, 60), 110.0)
+    buf = _Buf()
+    PV.build_meshes(buf, [{"id": "loop", "poly": cw_poly, "mat": "yard_concrete"}], zgrid, _HF())
+    surf_tris = [p[2][p[3]] for p in buf.parts if p[0] == "paved" and not p[4].endswith(":edge")]
+    edge_tris = [p[2][p[3]] for p in buf.parts if p[0] == "paved" and p[4].endswith(":edge")]
+    assert surf_tris and edge_tris
+    surf_u = shapely.union_all([shapely.Polygon(t[:, :2]) for t in np.concatenate(surf_tris)])
+    for et in np.concatenate(edge_tris):
+        ep = shapely.Polygon(et[:, :2])
+        assert ep.intersection(surf_u).area < 1e-4, f"edge skirt folded inward over paved surface: {et[:, :2].tolist()}"
+

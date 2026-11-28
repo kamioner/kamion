@@ -1,3 +1,12 @@
 # Authored overrides of region bialystok-wygoda (ADR 0278, owner D81). Every entry survives a re-import; coordinates are
 # region-local E/N (origin EPSG:2180 780043, 596223) or EPSG:2180 where the key says so.
-overrides: []
+overrides:
+  # agy-facades-p2-s25 (CRITIC wave-14 P2.5): weathering-s24 (COLOR_0 na dachach, +0 tris / +0 DC)
+  - id: bialystok-wygoda-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: >-
+      CRITIC wave-14 P2.5: wlaczenie roof_weathering (weathering-s24, COLOR_0 na dachach skosnych bez zmiany tris i DC)
+      dla kafli miejskich Bialegostoku.
+    confidence: high
+    verify: none

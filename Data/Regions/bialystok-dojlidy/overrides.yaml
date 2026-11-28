@@ -905,3 +905,12 @@ overrides:
       photo geometry, not from the orthophoto (not available in the cloud session).
     confidence: low
     verify: lead - 2024 orthophoto + render of camera photo_P11-063; listed in streetscape_qa.json pavements.overrides_stale when nothing is laid there
+  # agy-facades-p2-s25 (CRITIC wave-14 P2.5): weathering-s24 (COLOR_0 na dachach, +0 tris / +0 DC)
+  - id: bialystok-dojlidy-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: >-
+      CRITIC wave-14 P2.5: wlaczenie roof_weathering (weathering-s24, COLOR_0 na dachach skosnych bez zmiany tris i DC)
+      dla kafli miejskich Bialegostoku.
+    confidence: high
+    verify: none
