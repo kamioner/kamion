@@ -535,11 +535,12 @@ M = {
     # set carries its own colours (tint 1 at the set mean); the neutral row set is tinted red (border band) or granite
     # grey (walks around the lawns). Mesh UV0 in metres (paved.py: plaza `uv_frame` / dominant axis of the strip).
     "plaza_sett_lattice": {"color": _set_mean("sett_lattice_tykocin", [0.245, 0.215, 0.205]), "rough": 0.85,
-                           "surface": "paving_stones", "texture_set": "sett_lattice_tykocin", "set_tile": True},
+                           "surface": "paving_stones", "texture_set": "sett_lattice_tykocin", "set_tile": True,
+                           "macro": [28.0, 0.16]},
     "plaza_sett_red": {"color": [0.205, 0.114, 0.088], "rough": 0.85, "surface": "paving_stones",
-                       "texture_set": "sett_rows_tint", "set_tile": True},
-    "plaza_sett_grey": {"color": [0.285, 0.282, 0.272], "rough": 0.85, "surface": "paving_stones",
-                        "texture_set": "sett_rows_tint", "set_tile": True},
+                       "texture_set": "sett_rows_tint", "set_tile": True, "macro": [24.0, 0.16]},
+    "plaza_sett_grey": {"color": [0.235, 0.232, 0.224], "rough": 0.85, "surface": "paving_stones",
+                        "texture_set": "sett_rows_tint", "set_tile": True, "macro": [24.0, 0.22]},
     "monument_sandstone": {"color": [0.30, 0.275, 0.235], "rough": 0.9, "texture_set": "plaster", "splash_h": 0.6},
     "monument_gilt": {"color": [0.55, 0.40, 0.10], "rough": 0.4, "metal": 0.8},
     # ADR 0320 dopisek (tykocin-plaza-s24): Czarniecki monument in Tykocin as a hero asset. The stone is weathered

@@ -5826,14 +5826,14 @@
           ],
           "texel_mm": 1.56,
           "dir": "sett_lattice_tykocin/High",
-          "png_bytes": 29016145,
+          "png_bytes": 27843463,
           "files": [
             "T_sett_lattice_tykocin_BaseColor.png",
             "T_sett_lattice_tykocin_MaskMap.png",
             "T_sett_lattice_tykocin_Normal.png",
             "T_sett_lattice_tykocin_Var.png"
           ],
-          "smoothness_mean": 0.139,
+          "smoothness_mean": 0.128,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "5x5",
@@ -5849,14 +5849,14 @@
           ],
           "texel_mm": 3.11,
           "dir": "sett_lattice_tykocin/Medium",
-          "png_bytes": 8736226,
+          "png_bytes": 7912774,
           "files": [
             "T_sett_lattice_tykocin_BaseColor.png",
             "T_sett_lattice_tykocin_MaskMap.png",
             "T_sett_lattice_tykocin_Normal.png",
             "T_sett_lattice_tykocin_Var.png"
           ],
-          "smoothness_mean": 0.11,
+          "smoothness_mean": 0.113,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "6x6",
@@ -5872,14 +5872,14 @@
           ],
           "texel_mm": 6.23,
           "dir": "sett_lattice_tykocin/Low",
-          "png_bytes": 2390398,
+          "png_bytes": 2173271,
           "files": [
             "T_sett_lattice_tykocin_BaseColor.png",
             "T_sett_lattice_tykocin_MaskMap.png",
             "T_sett_lattice_tykocin_Normal.png",
             "T_sett_lattice_tykocin_Var.png"
           ],
-          "smoothness_mean": 0.076,
+          "smoothness_mean": 0.088,
           "astc": {
             "BaseColor": "8x8",
             "Normal": "8x8",
@@ -5890,26 +5890,26 @@
         }
       },
       "height_range_m": [
-        -0.01546,
-        0.00836
+        -0.00954,
+        0.00688
       ],
       "albedo": {
-        "mean_lum_linear": 0.1856,
-        "p05": 0.08,
-        "p95": 0.3455,
+        "mean_lum_linear": 0.1991,
+        "p05": 0.0936,
+        "p95": 0.3451,
         "mean_rgb_linear": [
-          0.208,
-          0.1805,
-          0.1685
+          0.2221,
+          0.1941,
+          0.1812
         ]
       },
-      "hf_ratio_albedo": 0.0333,
-      "ao_mean": 0.887
+      "hf_ratio_albedo": 0.0263,
+      "ao_mean": 0.95
     },
     "sett_rows_tint": {
       "tile_m": [
-        1.92,
-        1.92
+        3.84,
+        3.84
       ],
       "target": 0.5,
       "kind": "modulation_set",
@@ -5918,7 +5918,7 @@
         "plaza_sett_red",
         "plaza_sett_grey"
       ],
-      "note": "ADR 0325: small setts in straight staggered rows, neutral modulation map (mean 0.5); colour from the manifest (red border band of the plaza, grey granite walks).",
+      "note": "ADR 0325: small setts in staggered rows (40-row 3.84 m tile, anti-moire sand-grey joints and per-stone variation), neutral modulation map (mean 0.5); colour from the manifest (red border band, grey walks).",
       "albedo_target_mean_lum_linear": 0.5,
       "files": {
         "High": {
@@ -5926,16 +5926,16 @@
             1024,
             1024
           ],
-          "texel_mm": 1.88,
+          "texel_mm": 3.75,
           "dir": "sett_rows_tint/High",
-          "png_bytes": 6263476,
+          "png_bytes": 6694378,
           "files": [
             "T_sett_rows_tint_BaseColor.png",
             "T_sett_rows_tint_MaskMap.png",
             "T_sett_rows_tint_Normal.png",
             "T_sett_rows_tint_Var.png"
           ],
-          "smoothness_mean": 0.145,
+          "smoothness_mean": 0.134,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "5x5",
@@ -5949,16 +5949,16 @@
             512,
             512
           ],
-          "texel_mm": 3.75,
+          "texel_mm": 7.5,
           "dir": "sett_rows_tint/Medium",
-          "png_bytes": 1866504,
+          "png_bytes": 1630493,
           "files": [
             "T_sett_rows_tint_BaseColor.png",
             "T_sett_rows_tint_MaskMap.png",
             "T_sett_rows_tint_Normal.png",
             "T_sett_rows_tint_Var.png"
           ],
-          "smoothness_mean": 0.118,
+          "smoothness_mean": 0.126,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "6x6",
@@ -5972,16 +5972,16 @@
             256,
             256
           ],
-          "texel_mm": 7.5,
+          "texel_mm": 15.0,
           "dir": "sett_rows_tint/Low",
-          "png_bytes": 500330,
+          "png_bytes": 417941,
           "files": [
             "T_sett_rows_tint_BaseColor.png",
             "T_sett_rows_tint_MaskMap.png",
             "T_sett_rows_tint_Normal.png",
             "T_sett_rows_tint_Var.png"
           ],
-          "smoothness_mean": 0.083,
+          "smoothness_mean": 0.115,
           "astc": {
             "BaseColor": "8x8",
             "Normal": "8x8",
@@ -5992,21 +5992,21 @@
         }
       },
       "height_range_m": [
-        -0.01508,
-        0.00807
+        -0.00631,
+        0.00586
       ],
       "albedo": {
-        "mean_lum_linear": 0.4997,
-        "p05": 0.1481,
-        "p95": 0.7716,
+        "mean_lum_linear": 0.4998,
+        "p05": 0.3193,
+        "p95": 0.7377,
         "mean_rgb_linear": [
-          0.4997,
-          0.4997,
-          0.4997
+          0.4998,
+          0.4998,
+          0.4998
         ]
       },
-      "hf_ratio_albedo": 0.055,
-      "ao_mean": 0.892
+      "hf_ratio_albedo": 0.0542,
+      "ao_mean": 0.978
     },
     "sidewalk_slab_35": {
       "tile_m": [
