@@ -400,3 +400,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-verge-clump-test-s25/pomiar.py`.
 - Krok 2. Zmniejszono udział ziół poza kolonią 0,35 → 0,30. Wrotycz 2,321 → 2,634. Kępy na dk65-07 i knyszyn-w utrzymują 4,115 i 3,354 (okna 2 m), 27 i 31 luk 6–20 m oraz 4 622 i 13 217 kart. Test korzysta z aktualnego generatora.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_fields_r3_0334.py tests/gis/test_banks_verges_0324.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Wszystkie sześć plików testowych zaliczone: 81 passed. Log w `artifacts/codex-verge-clump-test-s25/pytest.log`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-verge-clump-test-s25/podglad_dane.py`.
