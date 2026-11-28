@@ -164,10 +164,10 @@ def test_trailer_detail_and_budget():
         assert len(leg) and np.ptp(leg[:, 1]) <= 0.29
     cs = LP.contact_spec("trailer_curtain_0")
     assert cs["axles"][3] == pytest.approx(11.525)            # the landing gear gets a contact core
-    for name in ("container_40_3", "gatehouse", "barrier_base"):
+    for name in ("container_40_3", "gatehouse", "barrier_base", "pallets_empty_8", "pallet_load", "lamp_10m"):
         s = LP.contact_spec(name)
-        assert s is not None and s["strength"][0] == 1.0 and s["axles"] == [LP.NO_AXLE] * 4
-    assert LP.contact_spec("pallet_load") is None
+        assert s is not None and s["strength"][0] > 0.5 and s["axles"] == [LP.NO_AXLE] * 4
+    assert LP.contact_spec("bench") is None
 
 
 def test_barrier_rest_post_reaches_the_lane():

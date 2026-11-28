@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "worldgen"))
 
@@ -44,13 +45,51 @@ def test_every_vehicle_has_a_spec_and_others_none():
         s = LP.contact_spec(n)
         assert s is not None, n
         assert all(len(v) == 4 for v in s.values()), n
-    for n in ("bench", "lamp_x", "bin_1100_green", "pallet_load"):
+    for n in ("bench", "sign_post", "lamp_double_mast_10m"):
         assert LP.contact_spec(n) is None
-    # ADR 0071 r11: static yard props resting on the ground carry a one-slab spec without tyres (the importer names
-    # their patch prototype "propcontact_*": culled with the prop, not at the fixed vehicle distance)
-    for n in ("container_20_0", "container_40_3", "gatehouse", "barrier_base"):
+    # Static yard props & street-lamp footings (propcontact_* in InstanceImporter)
+    for n in ("container_20_0", "container_40_3", "gatehouse", "barrier_base",
+              "pallets_empty_4", "pallets_empty_12", "pallet_load",
+              "lamp_8m", "lamp_arc_9m", "lamp_old_steel_8m", "lamp_old_concrete_9m"):
         s = LP.contact_spec(n)
         assert s is not None and all(len(v) == 4 for v in s.values()) and s["strength"][2] == 0.0, n
+    sb = LP.contact_spec("bin_1100_green")
+    assert sb is not None and all(len(v) == 4 for v in sb.values()) and sb["strength"][2] > 0.0
+    assert sb["axles"][:2] == pytest.approx([0.36, -0.36])
+
+
+def test_option_a_profiles_for_containers_cars_pallets_bins_lamps():
+    # Container slab1 widened and strengthened (h 0.70..0.85, s1 0.55..0.65)
+    sc = LP.contact_spec("container_20_0")
+    assert 0.70 <= sc["slab1"][3] <= 0.85 and 0.55 <= sc["strength"][1] <= 0.65
+    hw_c = LP.CONTAINER_W / 2
+    assert occlusion(sc, hw_c + 0.30, 0.0) > 0.20
+    assert occlusion(sc, hw_c + 0.50, 0.0) > 0.12
+    assert occlusion(sc, sc["patch"][1] - 0.01, 0.0) < 0.01
+
+    # Cars / van: bumper & sill zone stronger without spilling far outside
+    for n, hl, hw in [("car_hatch_silver", LP.CARS["hatch"]["L"] / 2, LP.CARS["hatch"]["W"] / 2),
+                      ("van_white", LP.VAN["L"] / 2, LP.VAN["W"] / 2)]:
+        s = LP.contact_spec(n)
+        assert occlusion(s, 0.0, hl) > 0.45, n
+        assert occlusion(s, 0.0, hl + 0.15) > 0.25, n
+        assert occlusion(s, hw + 0.30, 0.0) < 0.25, n
+        assert occlusion(s, hw + 0.60, 0.0) < 0.05, n
+
+    # Pallets: tight contact core, distinct low (4) vs tall stacks, smooth falloff
+    sp4, sp12, spl = LP.contact_spec("pallets_empty_4"), LP.contact_spec("pallets_empty_12"), LP.contact_spec("pallet_load")
+    assert sp12 == spl and sp12["strength"][1] > sp4["strength"][1]
+    assert occlusion(spl, 0.60, 0.0) > 0.50 and occlusion(spl, 0.60 + 0.35, 0.0) < 0.10
+
+    # Bins: 4 colours share one spec, tyre blobs under the 4 castors
+    assert LP.contact_spec("bin_1100_blue") == LP.contact_spec("bin_1100_yellow")
+    sb = LP.contact_spec("bin_1100_green")
+    assert occlusion(sb, 0.50, 0.36) > occlusion(sb, 0.0, 0.0) * 0.7
+
+    # Lamp footings: small & soft
+    sl = LP.contact_spec("lamp_10m")
+    assert 0.20 < occlusion(sl, 0.25, 0.0) < 0.40
+    assert occlusion(sl, 0.25 + 0.20, 0.0) < 0.05
 
 
 def test_car_occlusion_profile():
