@@ -187,6 +187,7 @@ namespace Game.World.Import
             Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, r.Dir, "Materials", "Proto"));
 
             var protoIndex = new Dictionary<string, int>();
+            var groundedProtoIndex = new Dictionary<(string, int), int>();
             var protos = new List<WorldInstanceSet.Prototype>();
             var materials = new List<Material>();
             var noShadow = new List<int>();
@@ -194,9 +195,12 @@ namespace Game.World.Import
             var contactOf = new Dictionary<int, int>();   // vehicle prototype -> its contact patch prototype (ADR 0050)
             long bytes = 0;
 
-            int Proto(string name)
+            int Proto(string name, int baseBand = 0)
             {
-                if (protoIndex.TryGetValue(name, out int idx)) return idx;
+                int idx;
+                if (baseBand == 0 ? protoIndex.TryGetValue(name, out idx)
+                    : groundedProtoIndex.TryGetValue((name, baseBand), out idx)) return idx;
+                float baseDepth = baseBand == 0 ? 0f : Mathf.Pow(2f, baseBand - 1) * 0.125f;
                 bool tree = name.StartsWith("tree_");
                 var lodNodes = new List<(GlbReader g, GlbReader.MeshNode n)>();
                 var src = tree ? trees : props;
@@ -215,7 +219,7 @@ namespace Game.World.Import
                 if (n1 != null) lodNodes.Add((src, n1));
                 if (tree && impostors.Find(name + ".lod2") is GlbReader.MeshNode n2) lodNodes.Add((impostors, n2));
                 else if (!tree && n1 != null && src.Find(name + ".lod2") is GlbReader.MeshNode p2) lodNodes.Add((src, p2));
-                var p = new WorldInstanceSet.Prototype { name = name };
+                var p = new WorldInstanceSet.Prototype { name = name, groundBaseDepth = baseDepth };
                 var lods = new List<Mesh>();
                 var starts = new List<int>();
                 foreach (var (g, n) in lodNodes)
@@ -250,9 +254,13 @@ namespace Game.World.Import
                             uv1 |= pu1;
                         }
                     }
-                    var mesh = WorldMeshBake.Compact(n.Name, n.Primitives, new WorldMeshBake.Options { Uv0 = uv, Uv1 = uv1 });
+                    bool impostor = tree && ReferenceEquals(g, impostors);
+                    var prims = baseDepth > 0f && (!impostor || !materials[starts[starts.Count - 1]].IsKeywordEnabled("_IMPOSTOR"))
+                        ? ExtendTreeBase(n, baseDepth) : n.Primitives;
+                    string meshName = baseBand == 0 ? n.Name : $"{n.Name}.base{baseBand}";
+                    var mesh = WorldMeshBake.Compact(meshName, prims, new WorldMeshBake.Options { Uv0 = uv, Uv1 = uv1 });
                     // ADR 0136: tree impostor quad -> tight band polygon around the views' alpha (~1/3 of the fragments).
-                    if (tree && ReferenceEquals(g, impostors)) ImpostorTrimBake.Apply(mesh, n, materials[starts[starts.Count - 1]]);
+                    if (impostor) ImpostorTrimBake.Apply(mesh, n, materials[starts[starts.Count - 1]], baseDepth);
                     AssetDatabase.AddObjectToAsset(mesh, set);
                     bytes += WorldMeshBake.GpuBytes(mesh);
                     lods.Add(mesh);
@@ -286,7 +294,8 @@ namespace Game.World.Import
                 }
                 idx = protos.Count;
                 protos.Add(p);
-                protoIndex[name] = idx;
+                if (baseBand == 0) protoIndex[name] = idx;
+                else groundedProtoIndex[(name, baseBand)] = idx;
                 // Contact shadow / AO patch of a vehicle (ADR 0050): node "<name>.contact"; every vehicle instance also
                 // becomes an instance of the patch prototype of its spec (one instanced draw per spec for all vehicles).
                 if (!tree && props.Find(name + ".contact") is GlbReader.MeshNode cn)
@@ -407,6 +416,7 @@ namespace Game.World.Import
                         else forestOrphans++;
                     }
                     Matrix4x4 m;
+                    int baseBand = 0;
                     if (p.StartsWith("tree_"))
                     {
                         p = $"{p}_{(int)Num(it.Get("v"))}";
@@ -418,6 +428,13 @@ namespace Game.World.Import
                             m = ApplyGardenCanopyWidth(m, IsHighOnly(it.Get("tier")), (float)Num(it.Get("garden_canopy_width")));
                         else
                             m = ApplyTreeCrownWidth(m, TreeCrownWidth(e, n));
+                        if (it.Get("ground_base_extend_m") is object extension && m.m11 > 0f)
+                        {
+                            // Round up in model space so a few instances can share an extended mesh.
+                            float depth = (float)Num(extension) / m.m11;
+                            if (depth > 0f)
+                                baseBand = 1 + Mathf.CeilToInt(Mathf.Log(Mathf.Max(1f, depth / 0.125f), 2f));
+                        }
                     }
                     else
                     {
@@ -438,7 +455,7 @@ namespace Game.World.Import
                             m = Matrix4x4.TRS(pos, yawQ, new Vector3(1f, sz, 1f));
                         }
                     }
-                    int pi = Proto(p);
+                    int pi = Proto(p, baseBand);
                     if (pi < 0) continue;
                     // Boom of an automatic barrier: a GameObject with DepotBarrier (WorldSceneBuilder), not a static instance.
                     if (it.Get("barrier") is Dictionary<string, object> bd)
@@ -553,6 +570,27 @@ namespace Game.World.Import
                 foreach (int i in p.Indices) idx.Add(i + b);
             }
             return new GlbReader.Primitive { Material = prims[0].Material, Positions = pos.ToArray(), Normals = nrm.ToArray(), Uv0 = uv.ToArray(), Indices = idx.ToArray() };
+        }
+
+        static List<GlbReader.Primitive> ExtendTreeBase(GlbReader.MeshNode node, float depth)
+        {
+            // Trees and shrubs have a bark base. Forest-floor prototypes have leaf cards down to ground level.
+            bool hasBark = node.Primitives.Any(p => p.Material != null && p.Material.StartsWith("bark_"));
+            var prims = new List<GlbReader.Primitive>(node.Primitives.Count);
+            foreach (var p in node.Primitives)
+            {
+                if (hasBark && (p.Material == null || !p.Material.StartsWith("bark_")))
+                {
+                    prims.Add(p);
+                    continue;
+                }
+                var positions = (Vector3[])p.Positions.Clone();
+                for (int i = 0; i < positions.Length; i++)
+                    if (positions[i].y <= 0f) positions[i].y -= depth;
+                prims.Add(new GlbReader.Primitive { Material = p.Material, Positions = positions,
+                    Normals = p.Normals, Uv0 = p.Uv0, Uv1 = p.Uv1, Indices = p.Indices, Colors = p.Colors });
+            }
+            return prims;
         }
 
         /// <summary>Blender Euler XYZ (rx, ry, yaw) about (E, N, U), tree local from the export_yup GLB, uniform scale.</summary>

@@ -16,7 +16,7 @@ namespace Game.World.Import
     {
         /// <summary>Rewrites <paramref name="mesh"/> from the source quad <paramref name="quad"/> and the impostor material's atlas.
         /// Returns the polygon's share of the quad, or -1 when left unchanged.</summary>
-        public static float Apply(Mesh mesh, GlbReader.MeshNode quad, Material mat)
+        public static float Apply(Mesh mesh, GlbReader.MeshNode quad, Material mat, float groundBaseDepth = 0f)
         {
             if (mesh == null || quad == null || mat == null || !mat.IsKeywordEnabled("_IMPOSTOR")) return -1f;
             var tex = mat.GetTexture("_BaseMap");
@@ -47,6 +47,12 @@ namespace Game.World.Import
             var poly = fit.Value;
 
             var pos = ImpostorTrim.Positions(poly, hw, yAtV0, yAtV1);
+            if (groundBaseDepth > 0f)
+            {
+                // Keep the crown and every UV row above the lowest band in place.
+                pos[0].y -= groundBaseDepth;
+                pos[1].y -= groundBaseDepth;
+            }
             Vector3 n = prim.Normals != null && prim.Normals.Length > 0 ? prim.Normals[0] : Vector3.back;
             var nrm = new Vector3[pos.Length];
             for (int i = 0; i < nrm.Length; i++) nrm[i] = n;
@@ -63,7 +69,7 @@ namespace Game.World.Import
             mesh.SetIndexBufferParams(poly.Triangles.Length, IndexFormat.UInt16);
             mesh.SetTriangles(poly.Triangles, 0, false);
             // The billboard turns about its up axis: bounds of the full turn (instanced draws cull by cell bounds anyway).
-            float y0 = Mathf.Min(yAtV0, yAtV1), y1 = Mathf.Max(yAtV0, yAtV1);
+            float y0 = Mathf.Min(yAtV0, yAtV1) - groundBaseDepth, y1 = Mathf.Max(yAtV0, yAtV1);
             mesh.bounds = new Bounds(new Vector3(0f, (y0 + y1) * 0.5f, 0f), new Vector3(2f * hw, y1 - y0, 2f * hw));
             mesh.UploadMeshData(true);
             return poly.Area;
@@ -87,7 +93,7 @@ namespace Game.World.Import
                 if (quad == null) continue;
                 int l = p.lods.Length - 1;
                 var mat = set.materials[p.materialStart[l]];
-                float area = Apply(p.lods[l], quad, mat);
+                float area = Apply(p.lods[l], quad, mat, p.groundBaseDepth);
                 if (area < 0f) { skipped++; Debug.LogWarning($"[IMPTRIM] {p.name}: unchanged"); continue; }
                 done++; sum += area;
                 Debug.Log($"[IMPTRIM] {p.name}.lod2 {p.lods[l].vertexCount} verts, area {area:P0} of the quad ({mat.name})");

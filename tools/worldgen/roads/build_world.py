@@ -1122,10 +1122,11 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     e0 = w.region["bbox"]["xmin"] - w.origin[0]
     n0 = w.region["bbox"]["ymax"] - w.origin[1]
     from streetscape import grounding
-    grounding.reseat(st["instances"], zc, e0, n0)
     _lod_mask = mask if w.water is None else (mask | w.water.lod_mask())
     if w.rail is not None and w.rail.lod_mask() is not None:      # ADR 0217: coarse LoDs never above the ballast
         _lod_mask = _lod_mask | w.rail.lod_mask()
+    lod_grids = CH.lod_grids(zc, _lod_mask, low_cut)
+    grounding.reseat(st["instances"], zc, e0, n0, lod_grids)
     # ADR 0324: roadside sward of the kerbless sides - grass cards (layer banks), the ditch grass as terrain with damp
     # ground masks (streetscape.verge_flora). WORLDGEN_NO_VERGE_FLORA=1: debug A/B only.
     w.verge_flora = False
@@ -1159,9 +1160,10 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     if "barn_yards" in st["report"]:
         from streetscape import barn_yards as BY
         barn_rep = st["report"]["barn_yards"]
-        barn_rep.update(BY.emit_cards(w.buf, st["barn_cards"], zc, w.hf, lambda e, n: chunk_of(e, n, half)))
+        barn_rep.update(BY.emit_cards(w.buf, st["barn_cards"], zc, w.hf, lambda e, n: chunk_of(e, n, half),
+                                     grids=lod_grids))
         log("barn yards (ADR 0238)", barn_rep)
-    terrain = CH.build_chunks(zc, _lod_mask, e0, n0, w.region["bbox"]["width_m"], col=st["col"], low_cut=low_cut)
+    terrain = CH.build_chunks(zc, _lod_mask, e0, n0, w.region["bbox"]["width_m"], col=st["col"], grids=lod_grids)
     log("terrain chunks", len(terrain))
     w.stats["verge_strips"] = merge_verge_into_terrain(terrain, w.buf.parts, half, st["col"], e0, n0)
     log("verge strips in terrain", w.stats["verge_strips"])

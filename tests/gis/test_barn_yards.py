@@ -8,6 +8,7 @@ import shapely
 from roads import build_world as BW
 from roads.meshing import MeshBuf
 from streetscape import barn_yards as BY, verge_flora as VF
+from terrain_mesh.chunks import lod_grids, sample_surface
 
 
 def test_apron_links_to_open_access_without_painting_fields_or_road():
@@ -58,3 +59,22 @@ def test_weed_cards_reuse_existing_atlas_primitive_and_follow_ground():
     assert stats == {"weed_candidates": 2, "weed_cards": 1, "weed_tris": 2}
     assert keys() == before
     np.testing.assert_allclose(buf.parts[-1].V[:, 2], [100 - VF.SINK_M] * 2 + [100.8] * 2)
+
+
+def test_weed_feet_reach_each_lod_and_keep_tips_on_fine_height():
+    zc = np.full((9, 9), 100.)
+    zc[4, 4] = 100.6
+    mask = np.zeros_like(zc, dtype=bool)
+    mask[4, 3] = True
+    grids = lod_grids(zc, mask)
+    buf = MeshBuf()
+    buf.add(VF.LAYER, VF.MAT, [[0, 0, 100], [1, 0, 100], [1, 0, 101]], [[0, 0]] * 3, [[0, 1, 2]])
+    xy = np.array([[4., 4.], [4., 4.2], [4.1, 4.], [4.1, 4.2]])
+    hf = SimpleNamespace(x0=0, y1=8)
+    BY.emit_cards(buf, [(xy, .8, "dock", np.array([1, 0]))], zc, hf,
+                  lambda e, n: (np.zeros_like(e), np.zeros_like(n)), grids=grids)
+    vertices = buf.parts[-1].V
+    np.testing.assert_allclose(vertices[2:, 2], [101.4, 101.28])
+    for s in (1, 2, 4):
+        surface = sample_surface(grids[s], 0, 8, *xy[:2].T, s)
+        assert np.maximum(vertices[:2, 2] - surface, 0).max() <= .15

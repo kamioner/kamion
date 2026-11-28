@@ -9,7 +9,7 @@ import shapely
 from shapely.ops import nearest_points
 
 from terrain_mesh import chunks as CH
-from . import buildings_mesh as BM, verge_flora as VF
+from . import buildings_mesh as BM, grounding, verge_flora as VF
 
 MAX_ACCESS_M = 24.0
 WEEDS = ("dock", "mugwort", "tussock", "stalks")
@@ -162,20 +162,27 @@ def paint_ground(col, hf, paint, blocked):
     return {"painted_shapes": count, "soil_nodes": len(touched)}
 
 
-def emit_cards(buf, cards, zc, hf, chunk_of):
+def emit_cards(buf, cards, zc, hf, chunk_of, *, grids=None):
     """Add cards only where both triangles already have a verge-atlas primitive."""
     cells = set()
     for p in buf.parts:
         if (p.layer, p.mat) == (VF.LAYER, VF.MAT):
             xy = p.V[p.T].mean(axis=1)
             cells.update(zip(*chunk_of(xy[:, 0], xy[:, 1])))
-    V, UV, T, colors = [], [], [], []
-    for xy, height, form, outward in cards:
+    accepted = []
+    for card in cards:
+        xy = card[0]
         centers = xy[CARD_TRIS].mean(axis=1)
-        if not all(cell in cells for cell in zip(*chunk_of(centers[:, 0], centers[:, 1]))):
-            continue
-        feet = CH.sample_surface(zc, hf.x0, hf.y1, xy[:2, 0], xy[:2, 1])
-        V.extend(np.column_stack((xy, np.r_[feet - VF.SINK_M, feet + height])))
+        if all(cell in cells for cell in zip(*chunk_of(centers[:, 0], centers[:, 1]))):
+            accepted.append(card)
+    if not accepted:
+        return {"weed_candidates": len(cards), "weed_cards": 0, "weed_tris": 0}
+    e, n = np.array([xy[:2] for xy, *_ in accepted]).transpose(2, 0, 1)
+    fine = CH.sample_surface(zc, hf.x0, hf.y1, e, n)
+    floor = fine if grids is None else grounding.surface_floor(grids, hf.x0, hf.y1, e, n, max_step=4)
+    V, UV, T, colors = [], [], [], []
+    for (xy, height, form, outward), upper, base in zip(accepted, fine, floor):
+        V.extend(np.column_stack((xy, np.r_[base - VF.SINK_M, upper + height])))
         u0, u1, v0, v1 = VF.form_uv(form)
         UV.extend([(u0, v0), (u1, v0), (u0, v1), (u1, v1)])
         T.extend(CARD_TRIS + len(V) - 4)
