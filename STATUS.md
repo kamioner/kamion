@@ -484,3 +484,8 @@
 
 - Krok 4. Rzut dk8-s8-jeroniki wykazał, że 38/39 węzłów maski pokrywa osobna siatka pobocza. Dodano ten sam wzór do COLOR_0 istniejącego verge_grass, z neutralnym kolorem poza maską. Eksport zachowuje ten sam materiał, grupowanie i trójkąty.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_banks_verges_0324.py tests/gis/test_truss_bridge_0320.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-critic-p2-s25 — odbiór offline i przekazanie
+
+- Krok 5. Obejrzano trzy końcowe rzuty PNG przed/po i kadry bazowe High clear/overcast. S8: 202 → 202 oraz 242 → 242 prymitywy drogowe, nowy tint w 1 302 oraz 71 wierzchołkach wstęg. Tykocin: 35 872 → 35 946 LOD0. Końcowy zestaw 89/89 PASS.
+- Następny krok lidera po fali 16: `git merge --no-ff codex-critic-p2-s25`. Potem regeneracja dk65-01, dk8-s8-jeroniki i tykocin oraz odbiór s8-corner-eye i czarniecki-pedestal-0320b w High clear/overcast.
