@@ -502,3 +502,6 @@
 
 - R2. PlayMode Win64 (kod 0, 408.60 s). playmode-20261128-214631.xml odczyt XML: 228 razem, 211 zaliczonych, 0 błędów, 17 pominiętych.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -Lighting clear -BuildTarget Win64`.
+
+- R2. PlayMode po regeneracji sceny: 228 / 211 / 0 / 17 (razem / zaliczone / błędy / pominięte), 408,60 s. Braki local fileID 97/97 → 0/97. Obejrzano High clear i overcast. Shader error i error CS: 0. Zmiany generatora cofnięte, slot heavy zwolniony.
+- Następny krok lidera: `git show 18332d9ef -- game/Assets/_Project/Tests/PlayMode/HornRattlePlayModeTests.cs`; po spójnej regeneracji DrivingLab i regionów `pwsh scripts/build-windows.ps1 -Slot -Regions d67-full`.
