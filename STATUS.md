@@ -469,3 +469,6 @@
 
 - Krok 5. Testy GIS 124/124, w tym wymagane kontrole kontaktu, podwórzy, mebli i cztery pliki budżetowe. Obejrzano wszystkie zestawienia. Osad jest najlepiej czytelny na białym vanie.
 - Następny krok: `Get-Content artifacts/codex-car-weathering-s25/budzet.json` i skopiowanie raportu z PNG do wspólnych artefaktów.
+
+- Krok 6. Skopiowano zestawienia PNG, oba eksporty GLB, audyt i logi do wspólnych artefaktów; podsumowanie w `artifacts/codex-car-weathering-s25/WYNIKI.md`. Kontrola High w Unity pozostaje do integracji po fali 16.
+- Następny krok lidera po zakończeniu fali 16: `git merge --no-ff codex-car-weathering-s25`, potem odtworzenie materiałów, biblioteki i ujęcia `stretch-02` w High clear/overcast pod slotem heavy.
