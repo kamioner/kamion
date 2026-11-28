@@ -404,3 +404,7 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-verge-clump-test-s25/podglad_dane.py`.
 - Krok 4. Obejrzano cztery PNG przed/po z Blendera (clear i overcast). Pomiar, logi i WYNIKI.md skopiowano do wspólnych artefaktów. Odbiór High w Unity odłożony do regeneracji.
 - Następny krok (lider): `git diff 222b3475c..codex-verge-clump-test-s25`.
+
+## codex-review-s25b — zakres
+- Przeczytano zasady i poprzednią recenzję. Przypięto main do f968ed908, z zakresem od 97c36fae0.
+- Następny krok: `git diff 97c36fae0 f968ed908 -- tools/worldgen game/Assets/_Project tests`.
