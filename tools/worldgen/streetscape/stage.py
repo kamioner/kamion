@@ -133,8 +133,10 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     yard_union = shapely.union_all([shapely.make_valid(p) for p in yard_src] + [roads_poly])
     brep = {}
     facade_signs = []
+    rural_walls = {}
     depots = HD.plan(w, rid, overrides, blds, zsmooth, log)      # hero depot halls (override kind: hero_depot, ADR 0071)
-    docks = BM.build(w.buf, blds, hf, zsmooth, yard_union, roads_poly, brep, sign_out=facade_signs, heroes=depots)
+    docks = BM.build(w.buf, blds, hf, zsmooth, yard_union, roads_poly, brep, sign_out=facade_signs, heroes=depots,
+                     rural_walls=rural_walls)
     KC.build(w.buf, rid, blds, zsmooth, rep)
     KT.build(w.buf, rid, blds, zsmooth, rep)
     KMB.build(w.buf, rid, blds, zsmooth, rep, overrides)     # ADR 0227 D41: pavilion form from overrides
@@ -422,6 +424,13 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     col = PLT.lawn_mask(col, plots["lawns"], hf, PV.rasterize_polys)     # no grit strip around the lawns (ADR 0114)
     col = CS.ground_colour(col, site_mask, hf, sites, PV.rasterize_polys)   # ADR 0214: sand on construction sites
     col = VG.authored_bare_ground(col, hf, origin, overrides, mask | bmask)
+    barn_cards = []
+    if rural_walls:
+        from . import barn_yards as BY
+        paint, barn_cards, barn_rep = BY.plan_region(rural_walls, w.region, src, origin, roads_poly,
+                                                     blds, paved, plot_paved, plot_plan["plots"], sites)
+        barn_rep.update(BY.paint_ground(col, hf, paint, mask | bmask | deck_mask | site_mask | wkeep))
+        rep["barn_yards"] = barn_rep
     trees = VG.oak_share(trees, vrep)     # ADR 0352: oaks among the mature roadside / field lindens and maples
     log("oak share", vrep["oak_share"])
     # ADR 0132: grown garden trees of the house plots (orthophoto crowns) join the tree instances - same prototypes,
@@ -477,4 +486,5 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if heroes or rep.get("hero_buildings", {}).get("stale"):
         log("hero buildings", {k: [x["id"] for x in v] for k, v in rep["hero_buildings"].items()})
     return {"zc": zc, "dist": dist, "mask": mask, "rmask": rmask, "col": col, "instances": instances,
-            "codes": codes, "boards": boards, "report": rep, "docks": docks, "carriage": carriage, "paved": paved, "forest_hlod": hlod, "hero_tris": hero_tris}
+            "codes": codes, "boards": boards, "report": rep, "docks": docks, "carriage": carriage, "paved": paved,
+            "forest_hlod": hlod, "hero_tris": hero_tris, "barn_cards": barn_cards}

@@ -378,3 +378,7 @@
 ### codex-barn-yard-p2-s25 — rozpoznanie
 - Krytyka i kadr `dk65-goniadzka` sprawdzone. Plan: pozycje rzeczywistych wrót z generatora elewacji, klepisko w istniejącej masce gruntu i karty w istniejącym materiale chunku.
 - Następny krok: `git diff -- tools/worldgen/streetscape tools/worldgen/roads/build_world.py` po podłączeniu generatora.
+
+### codex-barn-yard-p2-s25 — generator
+- Elewacje przekazują położenie wrót. Klepisko i dwie koleiny zapisują się w masce terenu, a karty wykorzystują istniejące prymitywy atlasu. Przeszkody obejmują pola, drogi, utwardzenia, ściany i płoty.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_barn_yards.py`.
