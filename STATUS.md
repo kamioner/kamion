@@ -487,3 +487,6 @@
 ## codex-wave17-prep-s25
 - Krok 1. Przeniesiono potok fali 16 do kolejki z jednym kaflem C i finałem dla 54 kafli. Plan bez skutków ubocznych przeszedł.
 - Następny krok: `Get-Content tools/worldgen/streetscape/export.py` i przygotowanie pełnej biblioteki przed reimportem.
+
+- Krok 2. Dodano eksport PR.export, zachowanie regionalnych prototypów i reimport 54 kafli w pięciu osobnych projektach. Odczyt stanu roboczego dał 175/348 wymaganych ID w bibliotece wspólnej. Przeniesienie tablicy GLB zachowało osadzony PNG.
+- Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-17-s25/reimport-all.ps1 -WhatIf` oraz zapis instrukcji lidera.

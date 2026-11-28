@@ -3,7 +3,7 @@ $waveDir = $PSScriptRoot
 $waveRoot = (Resolve-Path "$waveDir/../..").Path
 $commonGit = git -C $waveRoot rev-parse --path-format=absolute --git-common-dir
 if ($LASTEXITCODE) { throw 'Nie można ustalić katalogu Git.' }
-$mainRoot = Split-Path $commonGit
+$mainRoot = (Resolve-Path -LiteralPath (Split-Path $commonGit)).Path
 $waveName = 'regen-wave-17-s25'
 $evidenceDir = Join-Path $mainRoot "artifacts/$waveName"
 $stateDir = Join-Path $waveDir 'run'
@@ -77,7 +77,7 @@ function Invoke-WaveUnity([string]$Owner, [string]$Log, [scriptblock]$Work) {
     $lock = Enter-WaveLock 'unity'
     try {
         $restore = @('game/Assets/_Project/Rendering/Settings/Lighting/M_Sky.mat',
-            'game/ProjectSettings/QualitySettings.asset', 'game/ProjectSettings/ProjectSettings.asset')
+            'game/ProjectSettings/QualitySettings.asset', 'game/ProjectSettings/ProjectSettings.asset', 'game/ProjectSettings/EditorBuildSettings.asset')
         if (git status --porcelain -- game/ProjectSettings game/Packages ':(glob)**/*.asmdef' @restore) {
             throw 'Zabezpiecz istniejące zmiany Unity przed importem lub renderem.'
         }

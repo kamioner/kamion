@@ -1,4 +1,8 @@
+[CmdletBinding(SupportsShouldProcess)]
+param()
 . "$PSScriptRoot/common.ps1"
+Write-Host 'Plan: linki tras, graf, katalog -> szwy, WN i przeszkody dla 54 kafli -> budżety i pełny GIS -> High clear i overcast (po) -> commit.'
+if (-not $PSCmdlet.ShouldProcess("$($fullQueue.Count) kafle", 'Sprawdź finał fali')) { return }
 Initialize-WaveRuntime
 $lock = Enter-WaveLock 'final'
 try {
