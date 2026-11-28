@@ -1059,6 +1059,7 @@ def _cs(slab0, slab1, strength, tyre, axles, sun_box, sun_z, margin):
 _LAMP_FOOT_HW = {
     "lamp_arc_": 0.28,
     "lamp_old_steel_": 0.20,
+    "lamp_heritage_": 0.18,
 }
 
 

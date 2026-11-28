@@ -50,7 +50,7 @@ def test_every_vehicle_has_a_spec_and_others_none():
     # Static yard props & street-lamp footings (propcontact_* in InstanceImporter)
     for n in ("container_20_0", "container_40_3", "gatehouse", "barrier_base",
               "pallets_empty_4", "pallets_empty_12", "pallet_load",
-              "lamp_8m", "lamp_arc_9m", "lamp_old_steel_8m", "lamp_old_concrete_9m"):
+              "lamp_8m", "lamp_arc_9m", "lamp_heritage_4m", "lamp_old_steel_8m", "lamp_old_concrete_9m"):
         s = LP.contact_spec(n)
         assert s is not None and all(len(v) == 4 for v in s.values()) and s["strength"][2] == 0.0, n
     sb = LP.contact_spec("bin_1100_green")

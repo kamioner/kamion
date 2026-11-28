@@ -376,3 +376,33 @@ overrides:
       WORKING_VALUE (paleta i wymiary bez pomiaru zagrod).
     confidence: medium
     verify: visual-qa High clear (kamery trasy kafla), budzet trojkatow kafla
+  # Heritage double-arm plaza lamps on Plac Stefana Czarnieckiego (ADR 0320): 10 OSM highway=street_lamp nodes
+  # around the north and south plaza edges use lamp_heritage_4m oriented toward the nearest carriageway instead
+  # of generic 10 m road columns (lamp_10m).
+  - id: tykocin-rynek-heritage-lamps-s25
+    kind: lamp_nodes
+    target:
+      osm_node: [3051976115, 3051976116, 3051976117, 3051976118, 3051976119, 3051976120, 3051976121, 3051976122, 3051976123, 3051976124]
+    set:
+      proto: lamp_heritage_4m
+      face_nearest_road: true
+    reason: >-
+      Plac Stefana Czarnieckiego in Tykocin has 10 OSM highway=street_lamp nodes (3051976115..3051976124) along the
+      north and south plaza edges. Wikimedia Commons CC BY / CC BY-SA photos in Data/raw/refs/tykocin-rynek-commons/
+      (cs153250600, cs202183436, cs202183366, cs152250554; reference only) confirm ~4.5 m dark cast-iron double-arm
+      heritage lanterns oriented across the street/plaza edge instead of generic 10 m road columns (lamp_10m).
+      Dimensions WORKING_VALUE.
+    sources:
+      - 'https://www.openstreetmap.org/node/3051976115'
+      - 'https://www.openstreetmap.org/node/3051976116'
+      - 'https://www.openstreetmap.org/node/3051976117'
+      - 'https://www.openstreetmap.org/node/3051976118'
+      - 'https://www.openstreetmap.org/node/3051976119'
+      - 'https://www.openstreetmap.org/node/3051976120'
+      - 'https://www.openstreetmap.org/node/3051976121'
+      - 'https://www.openstreetmap.org/node/3051976122'
+      - 'https://www.openstreetmap.org/node/3051976123'
+      - 'https://www.openstreetmap.org/node/3051976124'
+      - 'Data/raw/refs/tykocin-rynek-commons/manifest.jsonl (cs153250600, cs202183436, cs202183366, cs152250554)'
+    confidence: medium
+    verify: visual-qa High clear + overcast + night on look_tykocin_rynek_n, look_tykocin_plaza_se, look_tykocin_czarniecki
