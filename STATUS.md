@@ -493,3 +493,8 @@
 
 - Zapisano raport odbioru Win64 #11: 8 ustaleń, 8 prób klików/jazdy, 5 prób odsłuchu, 4 decyzje. Kopia w nadrzędnym katalogu dowodów zgodna wg SHA256.
 - Następny krok lidera: `pwsh artifacts/build11-s25/measure.ps1 -WhatIf` i odbiór wg WYNIKI.md na gotowym playerze.
+
+## codex-settings-ui-s25 — decyzje z przeglądu #11
+
+- Krok 1. Przeczytano zasady, raport #11 i ADR-y lusterek, przypisań oraz ustawień PC. Punkt odniesienia: `03db9575a`.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -Pc -BuildTarget Win64 -Width 1920 -Height 1080 -Cameras cab-view-b-fov70-hud -OutputDir artifacts/codex-settings-ui-s25/before/clear` pod slotem heavy, następnie to samo z overcast.
