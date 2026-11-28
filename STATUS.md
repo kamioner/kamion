@@ -274,3 +274,7 @@
 
 - Wygenerowano 16 trójkątów pnia LOD1 i dołączono je do istniejącego GLB. Korona zachowuje swoje 74 trójkąty. Audyt 54 kafli: 4 480 807 roślin, ponad progi 19 089 / 15 788 → 0 / 0 w pamięci. Testy z czterema pakietami budżetowymi: 136/136.
 - Następny krok: `Get-Content artifacts/codex-floating-plant-s25/grounding.json -TotalCount 20` i weryfikacja geometrii pnia w rzucie kamery.
+
+- Podpięto próbnik terenu także w geometrii ogrodowej kitu działek. Zweryfikowano 161 testów, w tym wszystkie cztery bramki budżetowe. Obejrzano cztery klatki High z fali 14 i rzut geometrii przed i po.
+- Dowody, pełny pomiar i kolejka: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-floating-plant-s25\WYNIKI.md`.
+- Następny krok lidera: `git merge --no-ff codex-floating-plant-s25` w jego worktree, potem przebudowa i import wg `REBUILD.csv` z priorytetem `dk65-07` oraz odbiór `drive-kozince` High clear i overcast.
