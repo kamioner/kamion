@@ -1,13 +1,15 @@
 """Checks for shed door alignment, exclusions and chunk material budget."""
 
+from itertools import permutations
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 import shapely
 
 from roads import build_world as BW
 from roads.meshing import MeshBuf
-from streetscape import barn_yards as BY, verge_flora as VF
+from streetscape import barn_yards as BY, buildings_mesh as BM, verge_flora as VF
 from terrain_mesh.chunks import lod_grids, sample_surface
 
 
@@ -39,6 +41,27 @@ def test_apron_links_to_open_access_without_painting_fields_or_road():
     assert BY.paint_ground(color, hf, paint, blocked)["soil_nodes"] > 0
     assert color[25, 30, 3] == 0
     assert np.count_nonzero(color[..., :3]) == 0
+
+
+@pytest.mark.parametrize("left_id,right_id,expected_side", [(None, None, -1), ("b", "a", 1), ("a", "a", -1)])
+def test_equidistant_access_targets_are_independent_of_order(left_id, right_id, expected_side):
+    wall = (np.array([0, 0]), np.array([1, 0]), np.array([0, -1]), 14, [(5, 8)])
+    tip = np.array([6.5 + BM.hfloat("barn:0:0", "offset") - .5,
+                    -(3. + 3. * BM.hfloat("barn:0:0", "depth"))])
+    left = shapely.Point(tip + [-6, -8])
+    right = shapely.Point(tip + [6, -8])
+    assert shapely.Point(tip).distance(left) == shapely.Point(tip).distance(right) == 10
+    targets = [left, right] if left_id is None else [(left_id, left), (right_id, right)]
+
+    ruts = []
+    for order in permutations(targets):
+        paint, _, stats = BY.plan({"barn": [wall]}, shapely.box(-30, -30, 30, 30),
+                                  [shapely.box(0, 0, 14, 8)], order)
+        assert stats == {"aprons": 1, "access_paths": 1}
+        ruts.append([g for g, _ in paint[1:]])
+    for first, second in zip(*ruts, strict=True):
+        assert first.equals_exact(second, 0)
+        assert (first.centroid.x - tip[0]) * expected_side > 0
 
 
 def test_weed_cards_reuse_existing_atlas_primitive_and_follow_ground():

@@ -437,3 +437,8 @@
 ### codex-grounding-lod-s25 — pomiar i przekazanie
 - Krok 4. Pomiar z GLB i instancji w pamięci. Knyszyn: 5/41/213 → 0 dla 2/4/8 m. DK65-07: 10/475/3360 → 0. Obejrzano przekrój i archiwalne High clear/overcast. Regresje końcowe 9/9, składnia C# 4/4. Bufory wydłużonych wariantów mają pojemność zależną od liczby instancji.
 - Następny krok (lider, po scaleniu fali 15 i przygotowaniu fali 16): `git log 929750152..codex-grounding-lod-s25 --oneline`. Po regeneracji i imporcie wykonać High clear/overcast oraz sprawdzić koszt wariantów w raporcie importu.
+
+## codex-review-minor-s25
+
+- Krok 1. Dodano regresje permutacji celów oraz pomostów 6, 8 i 12 m. Na bazie odtworzono zależność kolein od kolejności, ValueError dla 6 m i IndexError dla 8 m. Przypadek 12 m przeszedł.
+- Następny krok po poprawce: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_barn_yards.py tests/gis/test_truss_bridge_0320.py -k "equidistant_access or short_footway"`.
