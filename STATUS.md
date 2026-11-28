@@ -469,3 +469,6 @@
 
 - R2. BuildLab Win64 (kod 0, 61.18 s). TRAKT prefab: 378848 B.
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`.
+
+- R2. Cofnięto zapisy w 12 śledzonych plikach po imporcie i generatorze. TRAKT pozostaje w ignorowanym katalogu z GUID-em 4cd4c98f4f348194ea87e419fbf570d6 zgodnym ze śledzoną sceną.
+- Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`.
