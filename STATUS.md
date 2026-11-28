@@ -358,3 +358,7 @@
 ### agy-facades-p2-s25 — krok 3: elewacje, ościeża i panele
 - Generator przekazuje do istniejących materiałów ton budynku i krótkich pasów kondygnacji, cień ościeży oraz zacieki od attyki i parapetów. Cokoły hal używają UV0 względem gruntu także na LOD1.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/agy-facades-p2-s25/kontrola-elewacji.py` i zebranie wyników pytest.
+
+### codex-seam-driveway-p2-s25 — diagnoza
+- Krypno: `_verge_overlay` klasyfikuje całe trójkąty na styku chodnika z podjazdem. DK65: beton w kadrze `drive-wood` pochodzi z narożnika `j:n4090471697:corner0`, łączącego ulicę z przekrojem wiejskim.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_driveway_crossing_s24.py`.
