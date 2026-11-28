@@ -493,3 +493,6 @@
 
 - R2. Obejrzano cztery pary PNG. Śledzona scena z odtworzonym TRAKT wyświetla lusterka, lecz wybrane kamery nadal nie pokazują bryły ani deski. Pomiar: 97/97 local fileID prefab brak w świeżo wygenerowanym TRAKT przy zgodnym GUID.
 - Następny krok pod slotem heavy: `pwsh scripts/build-lab.ps1 -SkipAudio -BuildTarget Win64`, następnie visual QA i PlayMode na scenie zapisanej przez generator.
+
+- R2. BuildLab Win64 (kod 0, 21.28 s). TRAKT prefab: 378848 B.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64`.
