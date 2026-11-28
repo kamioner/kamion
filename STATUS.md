@@ -481,3 +481,6 @@
 
 - R2. PlayMode Win64 (kod 0, 40.30 s). playmode-20261128-212854.xml odczyt XML: 1 razem, 1 zaliczonych, 0 błędów, 0 pominiętych.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -Lighting clear -BuildTarget Win64`.
+
+- R2. PlayMode Win64 (kod 0, 406.67 s). playmode-20261128-212946.xml odczyt XML: 228 razem, 211 zaliczonych, 0 błędów, 17 pominiętych.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -Lighting clear -BuildTarget Win64`.
