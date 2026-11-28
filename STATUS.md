@@ -259,3 +259,6 @@
 
 - Rzut GLB fali 14 nakłada pięć brył na komórkę wrotyczu w atlasie. Po zmianie komórki pozostają luźne łodygi. W pomiarze kukurydzy `knyszyn-w` środki kart poza uprawą 195 → 0, trójkąty pól 83 978 → 59 834, chunki `banks/verge_tufts` 16 → 14 bez nowych.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_fields_r3_0334.py tests/gis/test_fields_r4_0334.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Końcowa weryfikacja: 95/95 testów (pola 0334, r3, r4 i wszystkie cztery zestawy budżetowe). Obejrzano rzuty przed/po obu kamer oraz wycinek GLB wrotyczu. Dowody i raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-maize-p1-s25\WYNIKI.md`.
+- Następny krok lidera w jego worktree: `git merge --no-ff codex-maize-p1-s25`, potem dodać `knyszyn-w` do fali 15 i potwierdzić obie kamery High clear oraz overcast.
