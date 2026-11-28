@@ -458,3 +458,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
 - Krok 2. Testy budżetowe GIS pod slotem heavy: 62/62, 0 błędów, 70,60 s pytest. Slot zwolniony. Log i XML w `artifacts/codex-main-verify-s25/`.
 - Następny krok po potwierdzeniu uruchomienia Unity: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64` pod slotem heavy.
+- Krok 3. Obejrzano referencyjne PNG PC High clear i overcast. W trzech logach Win64 z fali 16 dla Knyszyna-S nie znaleziono `Shader error` ani `error CS`. Potwierdzono obecny FBX kabiny i brak generowanego prefabu TRAKT. Zapisano raport z ograniczeniami w obu katalogach artefaktów.
+- Następny krok po potwierdzeniu: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-verify-s25`, następnie `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64`, zwolnienie slotu w `finally`.
