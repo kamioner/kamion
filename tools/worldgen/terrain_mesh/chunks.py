@@ -17,6 +17,19 @@ LODS = (1, 2, 4, 8)
 SUB_M = 128
 
 
+def sample_surface(z, e0, n0, e, n, step=1):
+    """Height on the same NW–SE triangles as grid_mesh, clamped to the grid edges."""
+    x = np.clip((np.asarray(e, dtype=float) - e0) / step, 0, z.shape[1] - 1)
+    y = np.clip((n0 - np.asarray(n, dtype=float)) / step, 0, z.shape[0] - 1)
+    i = np.minimum(x.astype(int), z.shape[1] - 2)
+    j = np.minimum(y.astype(int), z.shape[0] - 2)
+    u, v = x - i, y - j
+    a, b, d, c = (z[jj, ii].astype(float) for jj, ii in
+                  ((j, i), (j, i + 1), (j + 1, i), (j + 1, i + 1)))
+    return np.where(u >= v, (1 - u) * a + (u - v) * b + v * c,
+                    (1 - v) * a + (v - u) * d + u * c)
+
+
 def lod_grid(zc, mask, step):
     if step == 1:
         return zc

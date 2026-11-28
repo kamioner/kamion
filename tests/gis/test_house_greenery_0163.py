@@ -382,8 +382,9 @@ def test_plots_build_hands_broadleaf_crowns_and_the_front_over_to_the_plan():
         assert rp["carriage"].distance(q) >= PLT.STREET_TREE_CW_M - 1e-6
     # without the plan plots.build is what it was (ADR 0132)
     rep2 = {}
-    out2 = PLT.build(_Buf(), _canopy_plot(), lambda q: 0.0, None, rep2)
+    out2 = PLT.build(_Buf(), _canopy_plot(), lambda q: 3.0, None, rep2, plant_zf=lambda q: 0.0)
     assert len(out2["trees"]) >= 2 and rep2["plots"]["fruit_trees"] >= 1
+    assert all(tree["z"] == 0.0 for tree in out2["trees"])
 
 
 def test_overhanging_crowns_get_their_stem_behind_the_fence():

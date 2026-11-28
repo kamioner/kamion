@@ -2003,13 +2003,14 @@ INST_H_M = {"birch": (8.0, 19.0), "linden": (8.0, 18.0), "maple": (7.5, 16.0), "
 OVERGROWTH = {"old": (2, 4), "prl": (1, 3), "new": (0, 1)}      # shrubs through / over the fence per plot (min, max)
 
 
-def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
+def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, plant_zf=None):
     """Mesh every plot of the region plan into buf (layer `furniture`, material `plot_kit`; collision quads of the
     fences and closed gates; a paved strip over a grass verge / shoulder where the driveway crosses one).
     zf(xy) -> ground height (lawn / driveway surface), surf_top: furniture.SurfaceTop of the road meshes,
-    items: placed street furniture (the lamp poles carry the overhead line of the house streets)."""
+    plant_zf(xy) -> visible terrain for plants on the lawn. items: placed street furniture (lamp poles carry wires)."""
     import shapely.ops                                       # noqa: F401
     from roads.network import RURAL
+    plant_zf = zf if plant_zf is None else plant_zf
     plots = rp["plots"]
     rep = {"plots": len(plots), "fence_m": {}, "gates": 0, "sliding_gates": 0, "wickets": 0, "drives": 0,
            "kerb_drops": sum(1 for d in rp["drops"] if not d.get("kerb_only")),          # driveways (ADR 0114)
@@ -2129,9 +2130,9 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                     rr = (0.26 + 0.07 * hh) * (0.85 + 0.3 * hfloat(key, "thw", ri, k))
                     if near(p):
                         kit.low = False
-                        thuja_lite(kit, p, zf(p), hh, rr, (key, ri, k), dead, cards=2)
+                        thuja_lite(kit, p, plant_zf(p), hh, rr, (key, ri, k), dead, cards=2)
                         kit.low = "only"
-                    thuja_lite(kit, p, zf(p), hh, rr, (key, ri, k), dead)
+                    thuja_lite(kit, p, plant_zf(p), hh, rr, (key, ri, k), dead)
                     kit.low = True
                     placed.append(p)
                     rep["thujas"] += 1
@@ -2151,7 +2152,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                     for q in getattr(seg, "geoms", [seg]):
                         if q.geom_type == "LineString" and q.length > 1.5 and poly.contains(q):
                             q0, q1 = (np.asarray(x) for x in q.coords[:2])
-                            rep["hedge_m"] += hedge(kit, q0, q1, r["n"], zf, max(hh, 0.9), (key, "hdg", round(float(q0[0]), 1)))
+                            rep["hedge_m"] += hedge(kit, q0, q1, r["n"], plant_zf, max(hh, 0.9), (key, "hdg", round(float(q0[0]), 1)))
                             hedged = True
             # perennials along the front wall of the house and, sometimes, behind the street fence
             kit.tag, kit.low = "flowers", False             # High only (ADR 0132): cards of 0.3 m
@@ -2163,13 +2164,13 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                 for seg in getattr(bed, "geoms", [bed]):
                     if seg.geom_type == "LineString" and seg.length > 1.2 and poly.contains(seg):
                         c0, c1 = (np.asarray(x) for x in seg.coords[:2])
-                        rep["flower_cards"] += flower_bed(kit, c0, c1, zf, (key, "bedh"))
+                        rep["flower_cards"] += flower_bed(kit, c0, c1, plant_zf, (key, "bedh"))
             if fr_runs and not hedged and hfloat(key, "bed2") < (0.5 if age != "new" else 0.25):
                 r = hpick(fr_runs, key, "bed2r")
                 t = (r["b"] - r["a"]) / np.hypot(*(r["b"] - r["a"]))
                 c0, c1 = r["a"] + t * 0.5 - r["n"] * 0.55, r["b"] - t * 0.5 - r["n"] * 0.55
                 if not LineString([c0, c1]).intersects(hard_u) and poly.contains(LineString([c0, c1])):
-                    rep["flower_cards"] += flower_bed(kit, c0, c1, zf, (key, "bedf"))
+                    rep["flower_cards"] += flower_bed(kit, c0, c1, plant_zf, (key, "bedf"))
             kit.low = True
             front_g = free.intersection(Polygon([*(np.asarray(poly.centroid.coords[0]) + plot["front"] * 200 + s * np.array([-plot["front"][1], plot["front"][0]]) * 200 for s in (-1, 1)),
                                                  *(np.asarray(foot.centroid.coords[0]) + s * np.array([-plot["front"][1], plot["front"][0]]) * 200 for s in (1, -1))]))
@@ -2243,7 +2244,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                         if cnt["spruce"] >= 5:
                             continue
                         kit.tag = "spruce"
-                        spruce(kit, p, zf(p), min(3.2 + 3.4 * cr_, 15.0) * (0.9 + 0.2 * hfloat(kk, "h")), kk)
+                        spruce(kit, p, plant_zf(p), min(3.2 + 3.4 * cr_, 15.0) * (0.9 + 0.2 * hfloat(kk, "h")), kk)
                         cnt["spruce"] += 1
                         rep["spruces"] += 1
                     elif con_:
@@ -2253,9 +2254,9 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                         kit.tag = "thuja_single"
                         if near(p):
                             kit.low = False
-                            thuja(kit, p, zf(p), hh, (0.26 + 0.07 * hh) * (0.9 + 0.3 * hfloat(kk, "w")), kk)
+                            thuja(kit, p, plant_zf(p), hh, (0.26 + 0.07 * hh) * (0.9 + 0.3 * hfloat(kk, "w")), kk)
                             kit.low = "only"
-                        thuja_lite(kit, p, zf(p), hh, (0.26 + 0.07 * hh) * (0.9 + 0.3 * hfloat(kk, "w")), kk, core=False)
+                        thuja_lite(kit, p, plant_zf(p), hh, (0.26 + 0.07 * hh) * (0.9 + 0.3 * hfloat(kk, "w")), kk, core=False)
                         kit.low = True
                         cnt["bush"] += 1
                         rep["thujas"] += 1
@@ -2265,7 +2266,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                         sp = _pick_w(INST_SPECIES, kk, "sp")
                         lo_, hi_ = INST_H_M[sp]
                         trees.append({"p": f"tree_{sp}", "v": INST_VARIANT[sp], "e": round(float(p[0]), 2),
-                                      "n": round(float(p[1]), 2), "z": round(float(zf(p)), 2),
+                                      "n": round(float(p[1]), 2), "z": round(float(plant_zf(p)), 2),
                                       "h": round(float(min(max(3.6 * cr_ + 3.0, lo_), hi_)), 1),
                                       "yaw": round(hfloat(kk, "yaw") * 6.2832, 3), "lean": round(hfloat(kk, "lean") * 0.05, 3),
                                       "src": f"{src_id}:canopy", "tier": "high"})
@@ -2281,9 +2282,9 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                         fr_ = min(max(cr_ * sc_, 0.95), 2.3)
                         if near(p):
                             kit.low = False
-                            fruit_tree(kit, p, zf(p), fh_, kk, r=fr_)
+                            fruit_tree(kit, p, plant_zf(p), fh_, kk, r=fr_)
                             kit.low = "only"
-                        fruit_tree_lite(kit, p, zf(p), fh_, kk, r=fr_)
+                        fruit_tree_lite(kit, p, plant_zf(p), fh_, kk, r=fr_)
                         kit.low = True
                         cnt["small"] += 1
                         rep["fruit_trees"] += 1
@@ -2291,7 +2292,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                         if cnt["bush"] >= 10 or not in_plot:
                             continue
                         kit.tag, kit.low = "bush", False     # High only: under-storey of the gardens
-                        (bush if near(p) else bush_lite)(kit, p, zf(p), cr_ * 1.05,
+                        (bush if near(p) else bush_lite)(kit, p, plant_zf(p), cr_ * 1.05,
                                                          min(max(1.0 + 1.2 * cr_ + 0.5 * hfloat(kk, "h"), 1.2), 2.6), kk,
                                                          red=hfloat(kk, "red") < 0.12)
                         kit.low = True
@@ -2310,7 +2311,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                         if p is not None:
                             sp = _pick_w(INST_SPECIES, key, "bsp", k)
                             trees.append({"p": f"tree_{sp}", "v": INST_VARIANT[sp], "e": round(float(p[0]), 2),
-                                          "n": round(float(p[1]), 2), "z": round(float(zf(p)), 2),
+                                          "n": round(float(p[1]), 2), "z": round(float(plant_zf(p)), 2),
                                           "h": round(9.0 + 7.0 * hfloat(key, "big_h", k), 1),
                                           "yaw": round(hfloat(key, "byaw", k) * 6.2832, 3), "lean": 0.02, "src": f"{src_id}:rule", "tier": "high"})
                             rep["inst_trees"] += 1
@@ -2321,7 +2322,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                         if p is not None:
                             hh = (2.5 + 2.5 * hfloat(key, "sprh", k)) if age == "new" else (4.0 + 6.0 * hfloat(key, "sprh", k))
                             kit.tag = "spruce"
-                            spruce(kit, p, zf(p), hh, (key, "spr", k))
+                            spruce(kit, p, plant_zf(p), hh, (key, "spr", k))
                             rep["spruces"] += 1
                 if hfloat(key, "tree") < FRUIT_SHARE[age] and poly.area > 250.0:
                     for k in range(1 + int(hfloat(key, "ntree") * (4 if age == "old" else 3))):
@@ -2332,9 +2333,9 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                             fh_ = min(max((3.0 + 1.4 * hfloat(key, "tree_h", k)) * (0.70 + 0.60 * hfloat(fk_, "fsc")), 2.7), 6.2)
                             if near(p):
                                 kit.low = False
-                                fruit_tree(kit, p, zf(p), fh_, fk_)
+                                fruit_tree(kit, p, plant_zf(p), fh_, fk_)
                                 kit.low = "only"
-                            fruit_tree_lite(kit, p, zf(p), fh_, fk_)
+                            fruit_tree_lite(kit, p, plant_zf(p), fh_, fk_)
                             kit.low = True
                             rep["fruit_trees"] += 1
             # ---- shrubs growing through and over the fence (refs P08, P09, P12, C04; review 0124 P1-a: "krzewy
@@ -2358,7 +2359,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                         or any(np.hypot(*(p - q)) < rr + 0.5 for q in placed):
                     continue
                 kit.tag, kit.low = "overgrowth", False       # High only
-                (bush if near(p) else bush_lite)(kit, p, zf(p), rr, r["h"] + 0.25 + 0.9 * hfloat(key, "ovh", k), (key, "ov", k),
+                (bush if near(p) else bush_lite)(kit, p, plant_zf(p), rr, r["h"] + 0.25 + 0.9 * hfloat(key, "ovh", k), (key, "ov", k),
                                                  red=hfloat(key, "ovc", k) < 0.1)
                 kit.low = True
                 cover[rid_] = cover.get(rid_, 0.0) + 2 * rr
@@ -2372,12 +2373,12 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None):
                 if p is not None:
                     kit.tag, kit.low = "shrub", False        # High only
                     if near(p):
-                        shrub(kit, p, zf(p), 0.8 + 1.1 * hfloat(key, "shrub_h", k), (key, "shr", k))
+                        shrub(kit, p, plant_zf(p), 0.8 + 1.1 * hfloat(key, "shrub_h", k), (key, "shr", k))
                     else:
                         _h = 0.8 + 1.1 * hfloat(key, "shrub_h", k)
                         _red = hfloat((key, "shr", k), "sh") >= 0.7
                         _wm, _hm = PK.SPRITE_M["shrub_b" if _red else "shrub_a"]
-                        bush_lite(kit, p, zf(p), 0.5 * _wm * _h / _hm, _h, (key, "shr", k), red=_red)
+                        bush_lite(kit, p, plant_zf(p), 0.5 * _wm * _h / _hm, _h, (key, "shr", k), red=_red)
                     kit.low = True
                     rep["shrubs"] += 1
         # bins inside the fence next to the gate (collection day is a walk of two metres)

@@ -14,6 +14,7 @@ from scipy import ndimage
 from roads import pipeline
 from roads import standards as S
 from terrain_mesh import conform as CF
+from terrain_mesh import chunks as CH
 
 from . import buildings_mesh as BM
 from . import forest_chm as FCH
@@ -256,24 +257,14 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     TYR.build(w.buf, rid, w.origin, overrides, zsurf, rep)   # ADR 0320: Plac Czarnieckiego, Tykocin
 
     def zground(e, n):
-        return PV.bilinear(zc, hf, np.asarray(e, float), np.asarray(n, float))
+        return CH.sample_surface(zc, hf.x0, hf.y1, e, n)
 
     # terrain collider (RegionImporter: the 4 m terrain_lod2 grid of terrain_mesh.chunks, min-filtered next to roads):
     # a pole on a verge must not stand above it either (3 lamps hung 0.30 m over it at the 1 m conformed terrain)
-    from terrain_mesh import chunks as CH
     z4 = CH.lod_grid(zc, mask, 4)
 
     def zcollider(e, n):
-        e = np.asarray(e, float)
-        n = np.asarray(n, float)
-        fi = np.clip((e - hf.x0) / 4.0, 0, z4.shape[1] - 1.001)
-        fj = np.clip((hf.y1 - n) / 4.0, 0, z4.shape[0] - 1.001)
-        i0, j0 = np.floor(fi).astype(int), np.floor(fj).astype(int)
-        fx, fy = fi - i0, fj - j0
-        za, zb = z4[j0, i0], z4[j0, i0 + 1]
-        zd, ze = z4[j0 + 1, i0], z4[j0 + 1, i0 + 1]
-        # chunks.grid_mesh diagonal a -> e: triangles (a, d, e) and (a, e, b)
-        return np.where(fx >= fy, za + fx * (zb - za) + fy * (ze - zb), za + fy * (zd - za) + fx * (ze - zd))
+        return CH.sample_surface(z4, hf.x0, hf.y1, e, n, step=4)
 
     def zground_col(e, n):
         return np.minimum(zground(e, n), zcollider(e, n))
@@ -373,6 +364,10 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     # house plots (ADR 0107 / 0114): fences, gates and garden as chunk geometry in one material (`plot_kit`)
     def zplot(q):
         return float(np.asarray(zsurf(np.array([q[0]]), np.array([q[1]]))).ravel()[0])
+
+    def zgarden(q):
+        return float(zground(*q))
+
     # ADR 0163 (G7): front hedges / shrub strips and broadleaf garden trees of the house plots are planned and meshed
     # by streetscape.plantings; KAMION_GARDENS_0163=0 reproduces the world without them (baseline ablation only)
     gardens_0163 = os.environ.get("KAMION_GARDENS_0163", "1") != "0"
@@ -381,9 +376,9 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if gardens_0163:
         PT.plan_house_greenery(plot_plan, rep)
     plots = PLT.build(w.buf, plot_plan, zplot, FU.SurfaceTop([p_ for p_ in w.buf.parts if p_.layer == "road"]), rep,
-                      items=pl.items, driveway_carriage=carriage)
+                      items=pl.items, driveway_carriage=carriage, plant_zf=zgarden)
     if gardens_0163:
-        PT.front_gardens(w.buf, plot_plan, zplot, rep, half=float(w.region["bbox"]["width_m"]) / 2)
+        PT.front_gardens(w.buf, plot_plan, zgarden, rep, half=float(w.region["bbox"]["width_m"]) / 2)
         log("garden fronts", {k: v for k, v in rep["garden_fronts"].items() if k != "list"})
     log("plots", {k: v for k, v in rep["plots"].items() if k != "list"})
 
@@ -440,14 +435,14 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         mg_conifers = MG.conifers(mg_kits)
         if mg_conifers:
             plot_plan.setdefault("garden_trees", []).extend(mg_conifers)
-        PT.garden_trees(w.buf, plot_plan, zplot, rep, half=float(w.region["bbox"]["width_m"]) / 2, region_trees=trees)
+        PT.garden_trees(w.buf, plot_plan, zgarden, rep, half=float(w.region["bbox"]["width_m"]) / 2, region_trees=trees)
         log("garden trees", {k: v for k, v in rep["garden_trees"].items() if k not in ("list", "conifers", "library_instances")})
         ptrees = VG.garden_canopies(ptrees, plot_plan, rep)
         lib = rep["garden_trees"].pop("library_instances", [])      # ADR 0308: High-tier library crowns of the gardens
         rep["garden_trees"]["library_instances"] = len(lib)
         ptrees = ptrees + lib
     if any(o.get("kind") == "tree_groups" and o.get("form") == "kit" for o in overrides or []):     # ADR 0186
-        PT.authored_trees(w.buf, overrides, zplot, rep, half=float(w.region["bbox"]["width_m"]) / 2)
+        PT.authored_trees(w.buf, overrides, zgarden, rep, half=float(w.region["bbox"]["width_m"]) / 2)
         log("authored trees", {k: v for k, v in rep["authored_trees"].items() if k != "list"})
     # ADR 0163 counts legacy plot instances; ADR 0308 library crowns have
     # their own garden_trees counter and must not masquerade as old pines.

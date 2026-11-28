@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from terrain_mesh.chunks import sample_surface
+
 from . import paved as PV
 from . import vegetation as VG
 from . import verge_atlas as VA
@@ -142,7 +144,7 @@ class _Ground:
         return ok
 
     def z(self, P):
-        return PV.bilinear(self.zc, self.hf, P[:, 0], P[:, 1])
+        return sample_surface(self.zc, self.hf.x0, self.hf.y1, P[:, 0], P[:, 1])
 
     def arable_base(self, A, B):
         """Test the ends and every raster cell traversed by each card's base on the 1 m masks."""
