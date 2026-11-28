@@ -483,3 +483,13 @@
 
 - Krok 6. Testy budżetowe 62/62, testy żywopłotów i zieleni 25/25 przez wgpy.cmd. Niezależna ocena potwierdziła PASS dla P1 w scenie kontrolnej. Dowody i raport zapisano w katalogu zadania.
 - Następny krok lidera po integracji i fali 16: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`, następnie import i High clear/overcast według WYNIKI.md.
+
+### codex-hud-review-s25 — zakres i baza
+- Odczytano reguły, ADR 0355 i przekazanie sesji. Migawka audytu: 6f8b10024, praca wyłącznie dokumentacyjna.
+- Następny krok: `git log --since=2026-11-26 -- game/Assets/_Project` i prześledzenie wejść runtime.
+
+- Prześledzono 67 commitów C# z okna od 26.11, wejścia HUD/PC, miks audio i zapisy ustawień. Obejrzano archiwalne pary lusterek High clear/overcast. Cztery bramki GIS: 62/62 w 106,92 s.
+- Następny krok: `git diff --check` po zapisaniu i zacommitowaniu listy odbioru i decyzji w artifacts/codex-hud-review-s25/WYNIKI.md.
+
+- Zapisano raport odbioru Win64 #11: 8 ustaleń, 8 prób klików/jazdy, 5 prób odsłuchu, 4 decyzje. Kopia w nadrzędnym katalogu dowodów zgodna wg SHA256.
+- Następny krok lidera: `pwsh artifacts/build11-s25/measure.ps1 -WhatIf` i odbiór wg WYNIKI.md na gotowym playerze.
