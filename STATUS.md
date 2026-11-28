@@ -486,3 +486,7 @@
 - Runtime ustawia bias 2/1/1/0 i przywraca zapisaną konfigurację per poziom. Audyt zapisuje rozmiary i aktywne mipy dla wybranego profilu PC.
 - Pierwsza kompilacja testu wykazała granicę asmdef importera. Test wywołuje importer przez refleksję, zgodnie z istniejącymi testami EditMode.
 - Następny krok: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase tests`.
+
+## EditMode Win64
+- 8/8 testów przeszło (trzy przypadki importu, cztery profile PC i przywracanie ustawień podglądu).
+- Następny krok: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase after`.
