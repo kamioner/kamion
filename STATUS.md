@@ -271,3 +271,6 @@
 - Rzut kamery wskazał `tree_pineyoung` z `instances_7_1.json` (E 771,17 / N 695,74). Z zapisane 146,620 m, teren 1 m 146,604 m, odległość po osi kamery 32,61 m. LOD1 ma wyłącznie karty koron, brak pnia.
 - Dodano wspólny próbnik trójkątów oraz ponowne osadzanie po skrajni i korekcie tunelu. Rekwizyty bez jawnego Z próbkują siatkę chodników/pobocza albo trójkąty terenu.
 - Następny krok: `blender -b --factory-startup -P artifacts/codex-floating-plant-s25/export-pine-stem.py`, porównanie biblioteki i pomiar 54 kafli.
+
+- Wygenerowano 16 trójkątów pnia LOD1 i dołączono je do istniejącego GLB. Korona zachowuje swoje 74 trójkąty. Audyt 54 kafli: 4 480 807 roślin, ponad progi 19 089 / 15 788 → 0 / 0 w pamięci. Testy z czterema pakietami budżetowymi: 136/136.
+- Następny krok: `Get-Content artifacts/codex-floating-plant-s25/grounding.json -TotalCount 20` i weryfikacja geometrii pnia w rzucie kamery.
