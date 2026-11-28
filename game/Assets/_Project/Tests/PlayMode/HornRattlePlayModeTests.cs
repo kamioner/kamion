@@ -20,18 +20,14 @@ namespace Game.Tests
 {
     public class HornRattlePlayModeTests
     {
-        static string EventLogPath()
+        static string PrepareEventLogPath()
         {
-            string env = Environment.GetEnvironmentVariable("KAMION_HORN_RATTLE_LOG");
-            if (!string.IsNullOrEmpty(env)) return env;
-            return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts", "agy-horn-rattle-s24", "drivinglab-events.log"));
-        }
-
-        static void AppendLog(string text)
-        {
-            string path = EventLogPath();
+            string configuredPath = Environment.GetEnvironmentVariable("KAMION_HORN_RATTLE_LOG");
+            string path = Path.GetFullPath(string.IsNullOrEmpty(configuredPath)
+                ? Path.Combine(Application.dataPath, "..", "..", "artifacts", "agy-horn-rattle-s24", "drivinglab-events.log")
+                : configuredPath);
             Directory.CreateDirectory(Path.GetDirectoryName(path));
-            File.AppendAllText(path, text);
+            return path;
         }
 
         [UnityTest]
@@ -122,7 +118,7 @@ namespace Game.Tests
                 sb.AppendLine(string.Format(ci,
                     "[HORN] proc_ext={0} proc_cab={1} short_peak={2:F3} short_ext_vol={3:F3} hold_level={4:F3} hold_cab_vol={5:F3} hud_hold={6:F3} gc_bytes={7}/300",
                     lib.hornAir.ext.name, lib.hornAir.cab.name, shortPeak, shortExtVol, holdLevel, holdCabVol, hudHoldLevel, gcBytes));
-                File.WriteAllText(EventLogPath(), sb.ToString());
+                File.WriteAllText(PrepareEventLogPath(), sb.ToString());
                 Debug.Log(sb.ToString().TrimEnd());
                 audio.enabled = true;
             }
@@ -232,7 +228,7 @@ namespace Game.Tests
                 string summary = string.Format(ci,
                     "[RATTLE_SUMMARY] flat={0} ext_events={1} cab_events={2} peak_ay={3:F2}m/s2 peak_compRate={4:F2}m/s cab_factor={5:F2} gc_bytes={6}/1800\n",
                     flatEvents, extEvents, cabEvents, peakVertAccel, peakCompRate, audio.cabTrailerRattleFactor, totalGc);
-                AppendLog(summary + sb);
+                File.AppendAllText(PrepareEventLogPath(), summary + sb);
                 Debug.Log(summary);
                 audio.enabled = true;
             }

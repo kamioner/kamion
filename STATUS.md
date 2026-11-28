@@ -475,3 +475,6 @@
 
 - R2. PlayMode Win64 (kod 1, 435.86 s). playmode-20261128-212059.xml odczyt XML: 228 razem, 210 zaliczonych, 1 błędów, 17 pominiętych.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -Lighting clear -BuildTarget Win64`.
+
+- R2. PlayMode bazowy ujawnił defekt testu klaksonu: zapis telemetrii przed utworzeniem katalogu. Wspólna funkcja przygotowuje katalog dla zapisu i dopisywania, także przy ścieżce niestandardowej.
+- Następny krok pod slotem heavy, ze świeżym KAMION_HORN_RATTLE_LOG: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter DrivingLab_ProceduralHorn_ShortPressVsHold_HudButton_ZeroGc`.
