@@ -483,3 +483,7 @@
 
 - Krok 6. Testy budżetowe 62/62, testy żywopłotów i zieleni 25/25 przez wgpy.cmd. Niezależna ocena potwierdziła PASS dla P1 w scenie kontrolnej. Dowody i raport zapisano w katalogu zadania.
 - Następny krok lidera po integracji i fali 16: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`, następnie import i High clear/overcast według WYNIKI.md.
+
+### codex-hud-review-s25 — zakres i baza
+- Odczytano reguły, ADR 0355 i przekazanie sesji. Migawka audytu: 6f8b10024, praca wyłącznie dokumentacyjna.
+- Następny krok: `git log --since=2026-11-26 -- game/Assets/_Project` i prześledzenie wejść runtime.
