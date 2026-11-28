@@ -168,3 +168,28 @@ Kontekst fali 14 (`HEAD`): `fields4` (ADR 0334 r4) dodał `forest_edge_mixed_far
 | • A/B `ab-farring-on` vs `off` albo porównanie `dk65-07` vs #10 pokazuje **zauważalny koszt GPU/overdraw** (`Δ gpu_ms.p95 > 0,5 ms` na GTX 1070 lub `> 0,2 ms` na RTX 5070) w `forest_edge_mixed_far_atlas` (`_HLOD_EDGE`), **ale** efekt kwater wieku i pojedynczych sosen/świerków nad okapem ma zostać | **Wariant B2** *(w fali 15)* | Przyciąć w `far_field.py`: `q == 0` i `total_s >= 24.0` w `end step-down` (`1` drzewo zamiast `3` na długich biegach) oraz `FAR_EMERGENT_STEP_M = (80, 130)`. Znika **~67–68 %** przyrostu tris przy zachowaniu sylwety ADR 0334 r4. |
 | • Wyraźna regresja GPU/frame time na zalesionych kaflach lub odrzucenie wizualne „kępek” na skrętach BDOT | **Wariant B1** *(w fali 15)* | Usunąć pętlę `end_*` w `far_field.py` (zostaje `FAR_END_FLOOR = 0.30` i `overstorey`). Znika **78–79 %** przyrostu tris. |
 | **Uwaga:** jeśli `ab-farring-on` vs `ab-farring-off` wykaże duży koszt samego mechanizmu `_FAR_RING_CLIP` (`discard` na `edge-north`), niezależnie od `fields4` | Osobna optymalizacja shadera `KamionFarRing.hlsl` | Sprawdzić czy `SectorVisible` wycina pełne sektory i czy clone materiału `_FAR_RING_CLIP` powoduje wzrost `batches`/`SetPass`. |
+
+### 5C. Test A/B wariantów PC Low (`lodBias` / `cameraFarClip`, `artifacts/agy-pc-low-tier-s25/WYNIKI.md`)
+
+`measure.ps1` **nie posiada parametru przełączającego wariant Low** (wszystkie przebiegi `*-low30` z sekcji 4 uruchamiają domyślny wariant **A** z `PcTierTable`: `lodBias = 1.0`, `cameraFarClip = 1500 m`). Ponieważ `PcGraphicsTiers` nadpisuje `QualitySettings.asset` w runtime, a `RenderOverrides` pozwala nadpisać oba pola w playerze na aktywnym `URP_PC_Low` bez zmiany kodu i `ProjectSettings`, porównanie **A / B / C** na najcięższych punktach wykonuje się ręcznie przez `scripts/pc-metrics.ps1 -Extra ...`:
+
+- **Wariant A (baza buildu #11, `1.0 / 1500 m`):** bez flag `-rq_*` (wyniki już z `measure.ps1`, np. `city-bialystok-wygoda-low30`, `cab-bojary-low30`).
+- **Wariant B (`0.75 / 1200 m`, szac. `rt_pc` `−25,5..−36,8 %` tris):** `-Extra rq_lod=0.75,rq_far=1200`
+- **Wariant C (`0.5 / 900 m`, geometria/LOD jak mobilny Low na `URP_PC_Low`, szac. `rt_pc` `−53,0..−67,3 %`):** `-Extra rq_lod=0.5,rq_far=900`
+  *(Opcjonalnie: `-Extra pc_tiers=0` cofa cały profil do mobilnego `QualityProfile` Low łącznie z `URP_Low`, brakiem HDR/post, 35 m cieni i `renderScale = 0.75` — nie mieszać tego w A/B samego `lodBias`/`farClip`.)*
+
+```powershell
+# Przykład na najcięższym mieście i widoku Cab z lusterkami (klasa min, 1920x1080 Low/30, VSync 0):
+$exe = 'artifacts/win/kamion-<ver>-<sha>-regions/Kamion.exe'
+pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene bialystok-wygoda -Tier Low -Fps 30 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 45 -WarmupSeconds 5 -Class min -Extra 'qacam=roundabout_01_above,rq_lod=0.75,rq_far=1200' -OutDir 'artifacts/build11-s25/results/ab-low/wygoda-B'
+pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene bialystok-wygoda -Tier Low -Fps 30 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 45 -WarmupSeconds 5 -Class min -Extra 'qacam=roundabout_01_above,rq_lod=0.5,rq_far=900'  -OutDir 'artifacts/build11-s25/results/ab-low/wygoda-C'
+pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene bialystok-bojary -Tier Low -Fps 30 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 45 -WarmupSeconds 5 -Class min -Extra 'route_s=612,rq_lod=0.75,rq_far=1200'              -OutDir 'artifacts/build11-s25/results/ab-low/bojary-cab-B'
+pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene bialystok-bojary -Tier Low -Fps 30 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 45 -WarmupSeconds 5 -Class min -Extra 'route_s=612,rq_lod=0.5,rq_far=900'               -OutDir 'artifacts/build11-s25/results/ab-low/bojary-cab-C'
+# Opcjonalnie bez limitu FPS (rozdzielenie kosztu CPU/GPU na RTX 5070 — pominąć -Class): -Fps 1000
+```
+
+| Wynik w Build #11 (`wygoda`, `bojary` `Cab`, `mickiewicza` Low/30) | Decyzja dla `PcTierTable` Low | Próg przejścia i akcja |
+|---|---|---|
+| **A (`1.0 / 1500 m`):** `tris.p95 <= 1,5 M` (`<= 2,0 M` w `Cab`), `DC.p95 <= 1 600` (max `<= 2 000`), na RTX 5070 `(cpu_main_ms + gpu_ms).p95 <= 3,0 ms` | **Zostawić Wariant A** | Zapas mieści się w klasie `min` i `tileBudgetsD83`; odłożyć kalibrację do pomiaru na HD 630 / GTX 660. |
+| **A przekracza** (`tris.p95 > 1,5 M` w miastach lub **`> 2,0 M` / `DC.p95 > 2 000`** na `wygoda`/`bojary` `Cab`), a **B (`0.75 / 1200 m`)** mieści `tris.p95 <= 1,5 M` i `DC.p95 <= 1 600` bez dokuczliwego pop-inu drogi | **Wdrożyć Wariant B (`0.75 / 1200 m`)** | Zmiana wyłącznie `lodBias = 0.75f`, `cameraFarClip = 1200f` (i `forestHlodCullM = 1200f`) w `PcTierTable.cs`; zachowuje `_KamionImpostorBlend = 1` i znaki do `187,5 m`. |
+| **B nadal przekracza** `2,0 M` tris / `2 000` DC (lub test na iGPU HD 630 / GTX 660 nie trzyma 30 FPS) | **Wariant C (`0.5 / 900 m`)** lub **B + fala 15 (`B3`+`B1`)** | Ocenić na screenach `Cab` z `bojary`/`maczka` pop-in `markings` (`197 m` przy 70°) i `road` (`362 m`) w C; przy odrzuceniu wizualnym C zostawić **B** + redukcje geometrii z §5A. |
