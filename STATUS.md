@@ -421,3 +421,7 @@
 - Poprawka no_u_turn (ten sam way podzielony w via -> tylko zawracanie na tej samej krawedzi) + 2 testy; 11 passed.
 - build_route_graph --all: 181 -> 181 zakazow, 0/54 *_route.bytes zmienionych. Raport: artifacts/agy-uturn-krtg-s25/WYNIKI.md
 - Nastepny krok: review + merge galezi agy-uturn-krtg-s25.
+
+## codex-grounding-lod-s25
+- Krok 1. Potwierdzono, że importer terenu i roślin przełącza LOD niezależnie. Dane instancji pozostają przy Z z siatki 1 m, a grubsze siatki przy drodze celowo są obniżone.
+- Następny krok: `git diff -- tools/worldgen/streetscape/grounding.py tools/worldgen/terrain_mesh/chunks.py tools/worldgen/roads/build_world.py`.
