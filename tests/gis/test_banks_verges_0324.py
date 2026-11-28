@@ -208,3 +208,32 @@ def test_real_network_dk65_07_gets_sward_and_guide_posts():
         c = chains[it["src"].split(":", 2)[2].rsplit(":", 2)[0]]
         s, lat = c.line.project(np.array([it["e"], it["n"]]))
         assert abs(lat) - float(c.hw_at(s)) >= GP.MIN_FROM_CARRIAGEWAY_M - 1e-6        # never on the carriageway
+
+
+def test_verge_flora_clusters_with_gaps_and_context():
+    """agy-verge-garden-p2-s25: verge_flora uses Poisson clumps separated by gaps, thickens around guide posts and deep
+    ditches, and thins near driveway crossings."""
+    from shapely.geometry import box
+    buf = _rural_side(n=100, step=2.0, depth=0.6)
+    posts = [(30.0, 4.85), (130.0, 4.85)]
+    keep = box(78.0, 0.0, 84.0, 12.0)
+    rep = {}
+    VF.build(buf, VF.sections(buf.parts), rep, keepout=keep, posts=posts)
+    V = buf.parts[-1].V.reshape(-1, 4, 3)
+    feet = V[:, :2, :2].mean(1)
+    xs = np.sort(feet[:, 0])
+    # Clustered: close plants inside tufts (median step < 0.45 m) with real bare gaps (> 2.5 m)
+    diffs = np.diff(xs)
+    assert np.median(diffs) < 0.45 and diffs.max() > 2.5, (np.median(diffs), diffs.max())
+    # Near posts (within 3 m) denser than average per metre
+    near_posts = sum(((np.hypot(feet[:, 0] - px, feet[:, 1] - py)) < 3.5).sum() for px, py in posts) / (2 * 7.0)
+    avg_rate = len(feet) / 198.0
+    assert near_posts > avg_rate * 1.15, (near_posts, avg_rate)
+    # Deeper ditch has more slope/bottom cards than a very shallow ditch
+    buf_sh = _rural_side(n=100, step=2.0, depth=0.12)
+    rep_sh = {}
+    VF.build(buf_sh, VF.sections(buf_sh.parts), rep_sh)
+    assert rep["verge_flora"]["cards"]["slope"] > rep_sh["verge_flora"]["cards"]["slope"]
+    # Driveway keepout stays clean and counts skipped candidates
+    assert rep["verge_flora"]["keepout_skipped"] > 0
+    assert not ((feet[:, 0] > 78.3) & (feet[:, 0] < 83.7)).any()

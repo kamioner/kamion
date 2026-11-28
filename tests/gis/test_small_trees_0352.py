@@ -120,3 +120,19 @@ def test_crown_cards_have_a_rounded_underside():
         foot = a[int(h * 0.985):].any(0).sum() / w
         low = a[int(h * 0.80):int(h * 0.97)].any(0).sum() / w
         assert foot <= 0.30 and low >= 0.5, (name, foot, low)
+
+
+def test_young_tree_and_crowns_have_open_gaps_and_varied_normals():
+    """agy-verge-garden-p2-s25: dense crown cards keep internal sky windows (< 0.70 cover, > 0.60) and young_tree
+    clumps vary occlusion across lobes without clipping silhouettes at narrow trapezoid bases."""
+    N = PK.N
+    for name in ("crown_ovoid", "crown_round"):
+        u0, u1, v0, v1 = PK.sprite(name)
+        a = np.asarray(PK.atlas().crop((int(u0 * N), int((1 - v1) * N), int(u1 * N), int((1 - v0) * N))))[..., 3] > 128
+        cov = float(a.mean())
+        assert 0.60 < cov < 0.70, (name, cov)
+    kit = PLT.Kit()
+    ST.young_tree(kit, np.zeros(2), 0.0, 1.35, 4.6, 1.4, "maple", "crown_round", ("var", 1))
+    _, _, _, C, fol = _split(kit)
+    occ = np.linalg.norm(C[fol, :3] * 2 - 1, axis=1)
+    assert occ.min() >= 0.60 and np.ptp(occ) >= 0.12, (occ.min(), np.ptp(occ))
