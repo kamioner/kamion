@@ -429,3 +429,7 @@
 ### codex-grounding-lod-s25 — implementacja
 - Krok 2. Generator używa wspólnych siatek terenu, wydłuża podstawy kart klepisk i przekazuje importerowi wymaganą długość podstawy rośliny. Dodano próby przypadku 100,60/100,00/100,00 m i krawędzi TerrainBand.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_plant_grounding.py tests/gis/test_barn_yards.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-grounding-lod-s25 — regresje
+- Krok 3. Zestaw dotkniętych regresji i czterech obowiązkowych budżetów: 94/94 PASS. Zapisano decyzję o rozszerzaniu wyłącznie podstaw w ADR 0352.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-grounding-lod-s25/pomiar.py`.

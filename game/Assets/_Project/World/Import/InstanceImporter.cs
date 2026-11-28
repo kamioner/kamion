@@ -187,7 +187,6 @@ namespace Game.World.Import
             Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, r.Dir, "Materials", "Proto"));
 
             var protoIndex = new Dictionary<string, int>();
-            var groundedProtoIndex = new Dictionary<(string, int), int>();
             var protos = new List<WorldInstanceSet.Prototype>();
             var materials = new List<Material>();
             var noShadow = new List<int>();
@@ -197,9 +196,8 @@ namespace Game.World.Import
 
             int Proto(string name, int baseBand = 0)
             {
-                int idx;
-                if (baseBand == 0 ? protoIndex.TryGetValue(name, out idx)
-                    : groundedProtoIndex.TryGetValue((name, baseBand), out idx)) return idx;
+                string key = baseBand == 0 ? name : $"{name}.base{baseBand}";
+                if (protoIndex.TryGetValue(key, out int idx)) return idx;
                 float baseDepth = baseBand == 0 ? 0f : Mathf.Pow(2f, baseBand - 1) * 0.125f;
                 bool tree = name.StartsWith("tree_");
                 var lodNodes = new List<(GlbReader g, GlbReader.MeshNode n)>();
@@ -213,7 +211,7 @@ namespace Game.World.Import
                     src = GlbReader.Load(fabPath);
                     n0 = src.Find(name);
                 }
-                if (n0 == null) { Debug.LogWarning($"[IMPORT] prototype '{name}' not in the library - instances skipped"); protoIndex[name] = -1; return -1; }
+                if (n0 == null) { Debug.LogWarning($"[IMPORT] prototype '{name}' not in the library - instances skipped"); protoIndex[key] = -1; return -1; }
                 lodNodes.Add((src, n0));
                 var n1 = src.Find(name + ".lod1");
                 if (n1 != null) lodNodes.Add((src, n1));
@@ -255,7 +253,8 @@ namespace Game.World.Import
                         }
                     }
                     bool impostor = tree && ReferenceEquals(g, impostors);
-                    var prims = baseDepth > 0f && (!impostor || !materials[starts[starts.Count - 1]].IsKeywordEnabled("_IMPOSTOR"))
+                    bool trimmed = impostor && materials[starts[starts.Count - 1]]?.IsKeywordEnabled("_IMPOSTOR") == true;
+                    var prims = baseDepth > 0f && !trimmed
                         ? ExtendTreeBase(n, baseDepth) : n.Primitives;
                     string meshName = baseBand == 0 ? n.Name : $"{n.Name}.base{baseBand}";
                     var mesh = WorldMeshBake.Compact(meshName, prims, new WorldMeshBake.Options { Uv0 = uv, Uv1 = uv1 });
@@ -294,8 +293,7 @@ namespace Game.World.Import
                 }
                 idx = protos.Count;
                 protos.Add(p);
-                if (baseBand == 0) protoIndex[name] = idx;
-                else groundedProtoIndex[(name, baseBand)] = idx;
+                protoIndex[key] = idx;
                 // Contact shadow / AO patch of a vehicle (ADR 0050): node "<name>.contact"; every vehicle instance also
                 // becomes an instance of the patch prototype of its spec (one instanced draw per spec for all vehicles).
                 if (!tree && props.Find(name + ".contact") is GlbReader.MeshNode cn)
