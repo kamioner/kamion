@@ -463,3 +463,6 @@
 
 - R2 krok 1. EditMode Win64: 1703 razem, 1553 zaliczonych, 0 błędów, 150 pominiętych. Kod 0, czas ścienny 335.88 s.
 - Następny krok pod slotem heavy: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -Lighting clear -BuildTarget Win64` i analogiczny overcast, potem `pwsh scripts/build-lab.ps1 -SkipAudio -BuildTarget Win64`.
+
+- R2. Visual QA DrivingLab PC High before. clear (kod 0, 28.23 s, 2 PNG), overcast (kod 0, 20.35 s, 2 PNG).
+- Następny krok: `pwsh scripts/build-lab.ps1 -SkipAudio -BuildTarget Win64`.
