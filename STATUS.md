@@ -454,3 +454,4 @@
 - Następny krok lidera: `git diff 16b8fa952..codex-review-minor-s25`.
 - 2026-11-28T21:58:34 regen-wave-16-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-16-s25/final.ps1`
 - 2026-11-28T22:03:13 regen-wave-16-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-16-s25/final.ps1`
+- 2026-11-28T22:08:02 regen-wave-16-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-16-s25/final.ps1`
