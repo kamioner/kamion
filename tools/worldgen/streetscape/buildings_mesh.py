@@ -2046,7 +2046,7 @@ def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh
     acc.quad(lay, "hall_flashing", P(a + o, za), P(c_ + o, za), P(c_, zb_), P(a, zb_))
 
 
-def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None, heroes=None):
+def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None, heroes=None, rural_walls=None):
     """Generate building meshes into buf; returns dock descriptions (for the paved aprons).
     heroes: streetscape.hero_depot.plan() result - a hero building takes its dock rows from the asset spec and, when
     the asset is ready, keeps only its collision prism (the visible hall is the asset, ADR 0071)."""
@@ -2394,6 +2394,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 front_e = FR.plan(TY.pavilion_front(wall, nout, zt - zref))
                 pav_e = front_e is not None
                 pav_fronts += pav_e
+            if rural_walls is not None and rural_shed and not front_e and L >= 1.5:
+                doors = [(o[0], o[1]) for o in ops if o[5] in ("barn_door", "door")]
+                rural_walls.setdefault(key, []).append((a, d, nout, L, doors))
             if front_e:
                 def gfn(uabs, a=a, d=d, ua0=u_acc):
                     q_ = a + d * (uabs - ua0)

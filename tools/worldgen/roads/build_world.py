@@ -1156,6 +1156,11 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
             w.verge_flora = True
         w.stats["field_crops"] = _crep["field_crops"]
         log("field crops (ADR 0334 r3)", w.stats["field_crops"])
+    if "barn_yards" in st["report"]:
+        from streetscape import barn_yards as BY
+        barn_rep = st["report"]["barn_yards"]
+        barn_rep.update(BY.emit_cards(w.buf, st["barn_cards"], zc, w.hf, lambda e, n: chunk_of(e, n, half)))
+        log("barn yards (ADR 0238)", barn_rep)
     terrain = CH.build_chunks(zc, _lod_mask, e0, n0, w.region["bbox"]["width_m"], col=st["col"], low_cut=low_cut)
     log("terrain chunks", len(terrain))
     w.stats["verge_strips"] = merge_verge_into_terrain(terrain, w.buf.parts, half, st["col"], e0, n0)
