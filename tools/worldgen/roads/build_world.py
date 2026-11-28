@@ -1324,7 +1324,7 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
                   "road_collision": "collision: smooth road surfaces (4 m stations, no flanges), paved areas, "
                                     "LOD1 buildings, fences/rails/walls; one primitive per surface material"},
         "instances": "Data/raw/derived/<id>/world/instances_<ci>_<cj>.json: point instances {p: prototype, e, n, z, "
-                     "yaw [, sz scale z][, h/v/lean for trees]} of art-source/world/props/street_props.glb and "
+                     "yaw [, sz scale z][, h/v/lean/ground_base_extend_m for trees]} of art-source/world/props/street_props.glb and "
                      "art-source/world/vegetation/trees.glb (+ trees_lod2.glb impostors)",
         "lod_policy": LOD_POLICY,
         "materials": MATERIALS if w.water is None else {**MATERIALS, **region_water_materials(w.region)},

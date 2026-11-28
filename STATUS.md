@@ -433,3 +433,7 @@
 ### codex-grounding-lod-s25 — regresje
 - Krok 3. Zestaw dotkniętych regresji i czterech obowiązkowych budżetów: 94/94 PASS. Zapisano decyzję o rozszerzaniu wyłącznie podstaw w ADR 0352.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-grounding-lod-s25/pomiar.py`.
+
+### codex-grounding-lod-s25 — pomiar i przekazanie
+- Krok 4. Pomiar z GLB i instancji w pamięci. Knyszyn: 5/41/213 → 0 dla 2/4/8 m. DK65-07: 10/475/3360 → 0. Obejrzano przekrój i archiwalne High clear/overcast. Regresje końcowe 9/9, składnia C# 4/4. Bufory wydłużonych wariantów mają pojemność zależną od liczby instancji.
+- Następny krok (lider, po scaleniu fali 15 i przygotowaniu fali 16): `git log 929750152..codex-grounding-lod-s25 --oneline`. Po regeneracji i imporcie wykonać High clear/overcast oraz sprawdzić koszt wariantów w raporcie importu.

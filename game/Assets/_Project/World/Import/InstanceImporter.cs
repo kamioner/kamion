@@ -253,9 +253,7 @@ namespace Game.World.Import
                         }
                     }
                     bool impostor = tree && ReferenceEquals(g, impostors);
-                    bool trimmed = impostor && materials[starts[starts.Count - 1]]?.IsKeywordEnabled("_IMPOSTOR") == true;
-                    var prims = baseDepth > 0f && !trimmed
-                        ? ExtendTreeBase(n, baseDepth) : n.Primitives;
+                    var prims = baseDepth > 0f ? ExtendTreeBase(n, baseDepth) : n.Primitives;
                     string meshName = baseBand == 0 ? n.Name : $"{n.Name}.base{baseBand}";
                     var mesh = WorldMeshBake.Compact(meshName, prims, new WorldMeshBake.Options { Uv0 = uv, Uv1 = uv1 });
                     // ADR 0136: tree impostor quad -> tight band polygon around the views' alpha (~1/3 of the fragments).
