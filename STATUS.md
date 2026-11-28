@@ -402,3 +402,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_fields_r3_0334.py tests/gis/test_banks_verges_0324.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Wszystkie sześć plików testowych zaliczone: 81 passed. Log w `artifacts/codex-verge-clump-test-s25/pytest.log`.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-verge-clump-test-s25/podglad_dane.py`.
+- Krok 4. Obejrzano cztery PNG przed/po z Blendera (clear i overcast). Pomiar, logi i WYNIKI.md skopiowano do wspólnych artefaktów. Odbiór High w Unity odłożony do regeneracji.
+- Następny krok (lider): `git diff 222b3475c..codex-verge-clump-test-s25`.
