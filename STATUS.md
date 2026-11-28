@@ -452,3 +452,8 @@
 
 - Krok 3. 84/84 testy PASS, w tym cztery pliki budżetowe. Pomiar w pamięci potwierdził identyczne siatki dla 12 m i testowego układu Tykocina. WYNIKI.md i logi skopiowano do wspólnych artefaktów. Odbiór High clear/overcast odłożony do regeneracji.
 - Następny krok lidera: `git diff 16b8fa952..codex-review-minor-s25`.
+
+### codex-car-weathering-s25 — rozpoznanie
+
+- Krok 1. Sprawdzono krytykę fali 14, ADR 0089/0122/0153 oraz ścieżkę eksportu i instancji. Import instancji nie zachowuje COLOR_0, istniejący shader lakieru różnicuje osad i połysk z hasha pozycji, a blok właściwości w WorldInstances obsługuje zużycie znaków.
+- Następny krok: `blender -b -t 6 --python-exit-code 1 --python artifacts/codex-car-weathering-s25/render.py -- before`.
