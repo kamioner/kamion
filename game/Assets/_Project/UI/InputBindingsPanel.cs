@@ -135,6 +135,14 @@ namespace Game.UI
         void Update()
         {
             if (m_Owner == null) { Close(); return; }   // settings panel closed (Escape / back)
+            if (m_OwnsActions && m_Op == null &&
+                ((Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
+                 (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame) ||
+                 (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)))
+            {
+                Close();
+                return;
+            }
             if (!UiFocus.IsTop(this)) TakeFocus();      // the settings panel below was laid out again (window resized) and pushed itself
             if (m_View != null && m_View.Refresh()) BuildContent();
         }

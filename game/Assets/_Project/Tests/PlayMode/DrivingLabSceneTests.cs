@@ -1,4 +1,5 @@
 using System.Collections;
+using System.IO;
 using System.Linq;
 using Game.Controls;
 using Game.Gameplay;
@@ -20,6 +21,9 @@ namespace Game.Tests
             var savedPrefs = HudPreferences.Current;
             bool? savedPc = PcGraphicsTiers.ForceEnabled;
             int savedQuality = QualitySettings.GetQualityLevel();
+            RenderTexture capture = null;
+            Camera camera = null;
+            int oldMask = 0;
             try
             {
                 var prefs = HudPrefsData.Defaults;
@@ -40,6 +44,16 @@ namespace Game.Tests
                 var main = mirrors.Where(m => m.Class == 2).ToArray();
                 Assert.AreEqual(2, wide.Length);
                 Assert.AreEqual(2, main.Length);
+                string captureDir = SettingsUiCapture.DirectoryFor("reversing");
+                if (captureDir != null)
+                {
+                    camera = boot.mainCamera;
+                    oldMask = camera.cullingMask;
+                    capture = new RenderTexture(1920, 1080, 24);
+                    camera.targetTexture = capture;
+                    camera.cullingMask |= 1 << 5;
+                    SettingsUiCapture.UseCamera(hud, camera);
+                }
 
                 boot.Spawn(DrivingLabBootstrap.LabSpawn.Empty);
                 boot.Touch.RequestParkingToggle();
@@ -52,28 +66,31 @@ namespace Game.Tests
                     yield return null;
                 Assert.Less(boot.vehicle.SpeedKmh, -0.5f, "the combination is reversing");
                 Assert.IsTrue(hud.WideMirrorWindows, "lower panes shown when on");
-                var onFrames = wide.Select(m => m.LastRenderFrame).ToArray();
-                Assert.IsTrue(onFrames.All(f => f >= start), "both wide cameras rendered");
+                Assert.IsTrue(wide.All(m => m.LastRenderFrame >= start), "both wide cameras rendered");
                 float onSpeed = boot.vehicle.SpeedKmh;
+                if (capture != null) SettingsUiCapture.Save(camera, capture, Path.Combine(captureDir, tier + "-on.png"));
 
                 prefs.MirrorWide = false;
                 HudPreferences.OverrideForSession(prefs);
+                yield return null;   // the bootstrap applies the preference in its next Update
+                var lastWideFrames = wide.Select(m => m.LastRenderFrame).ToArray();
                 start = Time.frameCount;
-                for (int i = 0; i < 24; i++)
+                for (int i = 0; i <= 24; i++)
                 {
-                    yield return null;
                     Assert.IsFalse(hud.WideMirrorWindows);
                     for (int side = 0; side < wide.Length; side++)
                     {
-                        Assert.AreEqual(onFrames[side], wide[side].LastRenderFrame, "no class IV camera scheduled");
+                        Assert.AreEqual(lastWideFrames[side], wide[side].LastRenderFrame, "no class IV camera scheduled");
                         Assert.IsFalse(wide[side].GetComponent<Camera>().enabled);
                         Assert.IsNull(wide[side].Texture, "no retained render target");
                     }
+                    if (i < 24) yield return null;
                 }
                 Assert.IsTrue(main.All(m => m.LastRenderFrame > start && m.Texture != null), "main mirrors kept rendering");
                 Assert.IsTrue(Object.FindObjectsByType<ReversingCamera>(FindObjectsSortMode.None).Any(c => c.Active && c.Texture != null));
                 Assert.Less(boot.vehicle.SpeedKmh, -0.5f);
                 Debug.Log($"[SETTINGS_QA] {tier}: reverse km/h on={onSpeed:F2}, off={boot.vehicle.SpeedKmh:F2}, class IV cameras 2 -> 0 (24 frames)");
+                if (capture != null) SettingsUiCapture.Save(camera, capture, Path.Combine(captureDir, tier + "-off.png"));
 
                 prefs.MirrorWide = true;
                 HudPreferences.OverrideForSession(prefs);
@@ -85,6 +102,13 @@ namespace Game.Tests
             }
             finally
             {
+                if (capture != null)
+                {
+                    camera.targetTexture = null;
+                    camera.cullingMask = oldMask;
+                    capture.Release();
+                    Object.Destroy(capture);
+                }
                 HudPreferences.OverrideForSession(savedPrefs);
                 PcGraphicsTiers.RestoreEditorState();
                 PcGraphicsTiers.ForceEnabled = savedPc;

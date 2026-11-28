@@ -510,3 +510,6 @@
 
 - Krok 5. Dopiski do ADR 0264 i 0340 oraz zielony EditMode (44/44). PlayMode w toku.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -WideGlass off -Pc -BuildTarget Win64 -Width 1920 -Height 1080 -Cameras cab-view-b-fov70-hud -OutputDir artifacts/codex-settings-ui-s25/after/High-clear-off`, następnie wariant ON i overcast.
+
+- Krok 6. Pierwszy PlayMode: 3/4. Boot i Low przeszły. W High asercja liczyła od zapisu w korutynie, przed następnym Update. Sprawdzanie zaczyna się teraz po zastosowaniu ustawienia przez bootstrap. Dodano kadry cofania i powrót z przypisań w Boot.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'BootSceneTests;DrivingLab_Reversing_ClassIVFollowsPreference'` z `KAMION_SETTINGS_QA` wskazującym prywatny katalog dowodów.

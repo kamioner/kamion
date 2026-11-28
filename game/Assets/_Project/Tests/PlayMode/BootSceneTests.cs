@@ -30,7 +30,7 @@ namespace Game.Tests
             Assert.IsNotNull(settings);
 
             var camera = Camera.main;
-            string captureDir = System.Environment.GetEnvironmentVariable("KAMION_SETTINGS_QA");
+            string captureDir = SettingsUiCapture.DirectoryFor("boot");
             RenderTexture capture = null;
             int mask = camera.cullingMask;
             InputBindingsPanel bindings = null;
@@ -38,31 +38,30 @@ namespace Game.Tests
             {
                 if (!string.IsNullOrEmpty(captureDir))
                 {
-                    Directory.CreateDirectory(captureDir);
                     capture = new RenderTexture(1920, 1080, 24);
                     camera.targetTexture = capture;
                     camera.cullingMask |= 1 << 5;
-                    UseCaptureCamera(settings, camera);
+                    SettingsUiCapture.UseCamera(settings, camera);
                 }
 
                 FindButton(settings, PcSettingsTexts.Tabs[PcSettingsTexts.TabControls]).onClick.Invoke();
                 yield return null;
                 var link = FindButton(settings, PcSettingsTexts.ControlsBindings);
                 Assert.IsTrue(link.interactable);
-                if (capture != null) Capture(camera, capture, Path.Combine(captureDir, "boot-sterowanie.png"));
+                if (capture != null) SettingsUiCapture.Save(camera, capture, Path.Combine(captureDir, "boot-sterowanie.png"));
                 link.onClick.Invoke();
                 bindings = Object.FindAnyObjectByType<InputBindingsPanel>();
                 Assert.IsNotNull(bindings, "bindings can be opened before any drive");
-                if (capture != null) UseCaptureCamera(bindings, camera);
+                if (capture != null) SettingsUiCapture.UseCamera(bindings, camera);
 
                 FindButton(bindings, "Klawiatura").onClick.Invoke();
                 yield return null;
                 Assert.IsTrue(bindings.GetComponentsInChildren<Text>().Any(t => t.text == "CZUŁOŚĆ KLAWIATURY"));
-                if (capture != null) Capture(camera, capture, Path.Combine(captureDir, "boot-przypisania-klawiatura.png"));
+                if (capture != null) SettingsUiCapture.Save(camera, capture, Path.Combine(captureDir, "boot-przypisania-klawiatura.png"));
                 FindButton(bindings, "Pad").onClick.Invoke();
                 yield return null;
                 Assert.IsTrue(bindings.GetComponentsInChildren<Text>().Any(t => t.text == "CZUŁOŚĆ PADA"));
-                if (capture != null) Capture(camera, capture, Path.Combine(captureDir, "boot-przypisania-pad.png"));
+                if (capture != null) SettingsUiCapture.Save(camera, capture, Path.Combine(captureDir, "boot-przypisania-pad.png"));
                 FindButton(bindings, "Zamknij").onClick.Invoke();
                 yield return null;
                 Assert.IsTrue(bindings == null && settings != null, "back to Boot settings");
@@ -84,33 +83,6 @@ namespace Game.Tests
         static Button FindButton(Component root, string label) =>
             root.GetComponentsInChildren<Button>().Single(b => b.GetComponentInChildren<Text>()?.text == label);
 
-        static void UseCaptureCamera(Component root, Camera camera)
-        {
-            var canvas = root.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceCamera;
-            canvas.worldCamera = camera;
-            canvas.planeDistance = Mathf.Max(camera.nearClipPlane * 2f, 0.12f);
-        }
-
-        static void Capture(Camera camera, RenderTexture target, string path)
-        {
-            Canvas.ForceUpdateCanvases();
-            camera.Render();
-            var before = RenderTexture.active;
-            var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
-            try
-            {
-                RenderTexture.active = target;
-                pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
-                File.WriteAllBytes(path, pixels.EncodeToPNG());
-            }
-            finally
-            {
-                RenderTexture.active = before;
-                Object.Destroy(pixels);
-            }
-        }
-
         [UnityTest]
         public IEnumerator Boot_StartsDiagnostics_WithoutErrors()
         {
@@ -128,6 +100,45 @@ namespace Game.Tests
             Assert.Greater(snap.Frames.Samples, 10, "frame samples");
             Assert.Greater(snap.Frames.P50Ms, 0f);
             // Error/exception logs during the run fail the test automatically (Unity Test Framework).
+        }
+    }
+
+    static class SettingsUiCapture
+    {
+        public static string DirectoryFor(string name)
+        {
+            string root = System.Environment.GetEnvironmentVariable("KAMION_SETTINGS_QA");
+            if (string.IsNullOrEmpty(root)) return null;
+            string dir = Path.Combine(root, name);
+            Directory.CreateDirectory(dir);
+            return dir;
+        }
+
+        public static void UseCamera(Component root, Camera camera)
+        {
+            var canvas = root.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = camera;
+            canvas.planeDistance = Mathf.Max(camera.nearClipPlane * 2f, 0.12f);
+        }
+
+        public static void Save(Camera camera, RenderTexture target, string path)
+        {
+            Canvas.ForceUpdateCanvases();
+            camera.Render();
+            var before = RenderTexture.active;
+            var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+            try
+            {
+                RenderTexture.active = target;
+                pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                File.WriteAllBytes(path, pixels.EncodeToPNG());
+            }
+            finally
+            {
+                RenderTexture.active = before;
+                Object.Destroy(pixels);
+            }
         }
     }
 }
