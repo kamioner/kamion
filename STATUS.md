@@ -460,3 +460,7 @@
 ### codex-critic-wave15-s25 — ocena obrazu
 - Krok 2. Obejrzano 40 par SBS z 20 kamer w clear i overcast, w tym cały zestaw siedmiu punktów poza C, oraz detale i cztery lokalne zdjęcia Tykocina. Powtarzalna regresja koloru berberysu w C. Pokrycie kościoła, mostu, kukurydzy i LOD terenowych pozostaje otwarte.
 - Następny krok: `Get-ChildItem artifacts/codex-critic-wave15-s25 -Filter *.md`.
+
+### codex-critic-wave15-s25 — raport i przekazanie
+- Krok 3. 6 PASS i 2 FAIL. P1 koloru berberysu w C, Tykocin otwarty z powodu brakujących kadrów. Archiwalne budżety 62/62 PASS. Skopiowano i zweryfikowano 380 plików dowodowych, w tym 316 miniatur VQA i 58 plansz SBS.
+- Następny krok lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-wave15-s25/CRITIC.md`. Otworzyć wskazany SBS berberysu i uzupełnić kamery Tykocina, Knyszyna i Koziniec w fali 16.
