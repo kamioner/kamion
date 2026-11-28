@@ -1,5 +1,8 @@
 using System.Collections;
+using System.Linq;
+using Game.Controls;
 using Game.Gameplay;
+using Game.Rendering;
 using Game.UI.Driving;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
@@ -11,6 +14,84 @@ namespace Game.Tests
 {
     public class DrivingLabSceneTests
     {
+        [UnityTest]
+        public IEnumerator DrivingLab_Reversing_ClassIVFollowsPreference([Values("Low", "High")] string tier)
+        {
+            var savedPrefs = HudPreferences.Current;
+            bool? savedPc = PcGraphicsTiers.ForceEnabled;
+            int savedQuality = QualitySettings.GetQualityLevel();
+            try
+            {
+                var prefs = HudPrefsData.Defaults;
+                HudPreferences.OverrideForSession(prefs);
+                PcGraphicsTiers.ForceEnabled = true;
+                Assert.IsTrue(QualityTiers.Apply(tier));
+                SceneManager.LoadScene(DrivingLabLayout.SceneName, LoadSceneMode.Single);
+                yield return null;
+                var boot = Object.FindAnyObjectByType<DrivingLabBootstrap>();
+                var hud = Object.FindAnyObjectByType<DrivingHud>();
+                Assert.IsNotNull(boot);
+                Assert.IsNotNull(hud);
+                Assert.AreEqual(tier, QualityTiers.Current);
+                boot.Controls.mirrorInsets = true;
+                hud.OverrideScreen(new Vector2(1920, 1080), new Rect(0, 0, 1920, 1080), 0f, true);
+                var mirrors = boot.vehicle.GetComponentsInChildren<RenderTextureMirror>(true);
+                var wide = mirrors.Where(m => m.Class == 4).ToArray();
+                var main = mirrors.Where(m => m.Class == 2).ToArray();
+                Assert.AreEqual(2, wide.Length);
+                Assert.AreEqual(2, main.Length);
+
+                boot.Spawn(DrivingLabBootstrap.LabSpawn.Empty);
+                boot.Touch.RequestParkingToggle();
+                boot.Touch.RequestSelector(SelectorRequest.Reverse);
+                boot.Touch.ThrottleRaw = 0.45f;
+                int start = Time.frameCount;
+                float deadline = Time.realtimeSinceStartup + 12f;
+                while ((!hud.WideMirrorWindows || wide.Any(m => m.LastRenderFrame < start) || boot.vehicle.SpeedKmh >= -0.5f)
+                       && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                Assert.Less(boot.vehicle.SpeedKmh, -0.5f, "the combination is reversing");
+                Assert.IsTrue(hud.WideMirrorWindows, "lower panes shown when on");
+                var onFrames = wide.Select(m => m.LastRenderFrame).ToArray();
+                Assert.IsTrue(onFrames.All(f => f >= start), "both wide cameras rendered");
+                float onSpeed = boot.vehicle.SpeedKmh;
+
+                prefs.MirrorWide = false;
+                HudPreferences.OverrideForSession(prefs);
+                start = Time.frameCount;
+                for (int i = 0; i < 24; i++)
+                {
+                    yield return null;
+                    Assert.IsFalse(hud.WideMirrorWindows);
+                    for (int side = 0; side < wide.Length; side++)
+                    {
+                        Assert.AreEqual(onFrames[side], wide[side].LastRenderFrame, "no class IV camera scheduled");
+                        Assert.IsFalse(wide[side].GetComponent<Camera>().enabled);
+                        Assert.IsNull(wide[side].Texture, "no retained render target");
+                    }
+                }
+                Assert.IsTrue(main.All(m => m.LastRenderFrame > start && m.Texture != null), "main mirrors kept rendering");
+                Assert.IsTrue(Object.FindObjectsByType<ReversingCamera>(FindObjectsSortMode.None).Any(c => c.Active && c.Texture != null));
+                Assert.Less(boot.vehicle.SpeedKmh, -0.5f);
+                Debug.Log($"[SETTINGS_QA] {tier}: reverse km/h on={onSpeed:F2}, off={boot.vehicle.SpeedKmh:F2}, class IV cameras 2 -> 0 (24 frames)");
+
+                prefs.MirrorWide = true;
+                HudPreferences.OverrideForSession(prefs);
+                start = Time.frameCount;
+                deadline = Time.realtimeSinceStartup + 8f;
+                while ((!hud.WideMirrorWindows || wide.Any(m => m.LastRenderFrame <= start)) && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                Assert.IsTrue(hud.WideMirrorWindows && wide.All(m => m.LastRenderFrame > start), "class IV returns after switching on");
+            }
+            finally
+            {
+                HudPreferences.OverrideForSession(savedPrefs);
+                PcGraphicsTiers.RestoreEditorState();
+                PcGraphicsTiers.ForceEnabled = savedPc;
+                QualitySettings.SetQualityLevel(savedQuality);
+            }
+        }
+
         [UnityTest]
         public IEnumerator DrivingLab_Loads_TruckParkedAndStable()
         {

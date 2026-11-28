@@ -212,7 +212,7 @@ namespace Game.UI.Driving
             Texture texA = texL != null ? texL : texR;
             d.MirrorAspect = texA != null && texA.height > 0 ? texA.width / (float)texA.height : 0f;
             d.MirrorSize = prefs.MirrorSize; d.MirrorDrop = prefs.MirrorDrop; d.MirrorInset = prefs.MirrorInset;
-            d.MirrorWide = m_Ctx.LeftWideMirrorTexture != null && m_Ctx.RightWideMirrorTexture != null
+            d.MirrorWide = prefs.MirrorWide && m_Ctx.LeftWideMirrorTexture != null && m_Ctx.RightWideMirrorTexture != null
                 && m_Ctx.LeftWideMirrorTexture() != null && m_Ctx.RightWideMirrorTexture() != null;
             d.ReverseView = m_Ctx.ReverseCameraTexture != null && m_Ctx.ReverseCameraTexture() != null;
             d.DevToggle = m_Vis.DevToggle;

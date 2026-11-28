@@ -862,7 +862,10 @@ namespace Game.Gameplay
             // Extra cameras: mirrors only in the cab view; reversing view while in R (or forced on).
             RenderTextureMirror.GlobalEnabled = m_Rig.mode == CameraMode.Cab;
             RenderTextureMirror.ForceRender = MirrorInsetsOn;
-            RenderTextureMirror.ForceWide = MirrorInsetsOn && m_Hud != null && m_Hud.WideMirrorWindows;
+            bool wideEnabled = HudPreferences.Current.MirrorWide;
+            if (m_WideL != null) m_WideL.SetCaptureEnabled(wideEnabled);
+            if (m_WideR != null) m_WideR.SetCaptureEnabled(wideEnabled);
+            RenderTextureMirror.ForceWide = wideEnabled && MirrorInsetsOn && m_Hud != null && m_Hud.WideMirrorWindows;
             // ADR 0312: inside class II mirror pans with the trailer (FifthWheel.Articulation < 0 = left turn).
             RenderTextureMirror.TrailerArticulationLeftDeg = vehicle.Initialized && vehicle.Coupled && vehicle.Combination != null
                 ? -(float)(vehicle.Combination.FifthWheel.Articulation * MathUtil.Rad2Deg) : 0f;

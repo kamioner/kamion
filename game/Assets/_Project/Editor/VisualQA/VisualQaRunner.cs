@@ -76,6 +76,14 @@ namespace Game.Editor.VisualQA
             // ADR 0269 propozycja 2 (night-pc-s23): -qaPcTiers 1 renders the PC tier (URP_PC_<tier> asset + PcGraphicsTiers.Overlay
             // of the quality tier) instead of the phone tier; editor state is restored at the end.
             bool pc = EditorTools.Arg("-qaPcTiers", "0") == "1";
+            string wide = EditorTools.Arg("-qaWideGlass", "");
+            var hudPrefs = Game.Controls.HudPreferences.Current;
+            if (wide.Length > 0)
+            {
+                var capturePrefs = hudPrefs;
+                capturePrefs.MirrorWide = wide == "on";
+                Game.Controls.HudPreferences.OverrideForSession(capturePrefs);
+            }
             if (pc) PcGraphicsTiers.ForceEnabled = true;
             try
             {
@@ -84,6 +92,7 @@ namespace Game.Editor.VisualQA
             finally
             {
                 if (pc) { PcGraphicsTiers.RestoreEditorState(); PcGraphicsTiers.ForceEnabled = null; }
+                if (wide.Length > 0) Game.Controls.HudPreferences.OverrideForSession(hudPrefs);
             }
         }
 
@@ -210,8 +219,23 @@ namespace Game.Editor.VisualQA
 
                 // Vehicle mirrors and reversing cameras render into their textures first (LateUpdate does not run here).
                 // ADR 0340 addendum 2: as in the game, the mirrors know whether their picture goes to HUD windows (grading).
-                RenderTextureMirror.ForceRender = RenderTextureMirror.ForceWide = qa.includeDrivingHud && qa.drivingHudMirrorInsets;
-                foreach (var m in UnityEngine.Object.FindObjectsByType<RenderTextureMirror>(FindObjectsSortMode.None)) m.RenderNow();
+                RenderTextureMirror.ForceRender = qa.includeDrivingHud && qa.drivingHudMirrorInsets;
+                bool wide = Game.Controls.HudPreferences.Current.MirrorWide;
+                RenderTextureMirror.ForceWide = RenderTextureMirror.ForceRender && wide;
+                int wideRenders = 0;
+                foreach (var m in UnityEngine.Object.FindObjectsByType<RenderTextureMirror>(FindObjectsSortMode.None))
+                {
+                    if (m.Class == 4)
+                    {
+                        bool capture = !RenderTextureMirror.ForceRender || wide;
+                        m.SetCaptureEnabled(capture);
+                        if (!capture) continue;
+                        wideRenders++;
+                    }
+                    m.RenderNow();
+                }
+                if (RenderTextureMirror.ForceRender)
+                    Debug.Log($"[VISUALQA] {qa.id}: class IV renders={wideRenders}");
                 MirrorDump.BenchOnce();   // ADR 0342: KAMION_MIRROR_BENCH=1 - GPU cost of the mirror configurations (interleaved, synced)
                 // Optional steering-wheel angle and wiper pose, matching VehicleVisuals.
                 var savedSteer = new System.Collections.Generic.List<(Transform t, Quaternion rot)>();

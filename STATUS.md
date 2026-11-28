@@ -501,3 +501,6 @@
 
 - Krok 2. Lokalnie odtworzono prefab TRAKT z generatora. Powtórzone rendery z kabiną i HUD: High PC clear i overcast, 1920×1080.
 - Następny krok: po zmianach uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'HudRedesign0283Tests;PadKeyboardInputTests'`.
+
+- Krok 3. Opcja dolnych szkieł na karcie Lusterka, domyślna wartość, zapis i podgląd. Po wyłączeniu dwie kamery klasy IV są pomijane, a ich tekstury zwalniane.
+- Następny krok: dokończyć dostęp do przypisań w Boot, potem `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter DrivingLab_Reversing_ClassIVFollowsPreference`.

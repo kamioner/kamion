@@ -66,6 +66,7 @@ namespace Game.UI.Settings
 
         // ---- mirrors
         public const string MirrorWindows = "Okienka lusterek";
+        public const string MirrorWide = "Dolne szkła (klasa IV)";
         public const string MirrorSize = "Rozmiar";
         public const string MirrorDrop = "Położenie w pionie";
         public const string MirrorInset = "Odsunięcie od krawędzi";

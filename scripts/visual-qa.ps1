@@ -18,6 +18,7 @@ param(
     [string]$OutputDir,
     [ValidateSet('', 'clear', 'overcast', 'lowsun', 'dusk', 'night')] [string]$Lighting = '',
     [string]$Cameras = '',
+    [ValidateSet('', 'on', 'off')] [string]$WideGlass = '',
     # Optional CPU-estimate detail for one camera; writes one TSV row per visible submesh.
     [string]$StatsDetailCamera = '',
     [string]$StatsDetailPath = '',
@@ -78,6 +79,7 @@ $qaArgs = @(
     '-qaScene', $Scene, '-qaWidth', $Width, '-qaHeight', $Height, '-qaTier', $Tier, '-qaOutput', $OutputDir)
 if ($Lighting) { $qaArgs += @('-qaLighting', $Lighting) }
 if ($Cameras) { $qaArgs += @('-qaCameras', $Cameras) }
+if ($WideGlass) { $qaArgs += @('-qaWideGlass', $WideGlass) }
 if ([bool]$StatsDetailCamera -ne [bool]$StatsDetailPath) { throw 'Specify both -StatsDetailCamera and -StatsDetailPath.' }
 if ($StatsDetailCamera) { $qaArgs += @('-qaStatsDetailCamera', $StatsDetailCamera, '-qaStatsDetailPath', [IO.Path]::GetFullPath($StatsDetailPath, (Get-Location).Path)) }
 if ($TruckLamps) { $qaArgs += @('-qaTruckLamps', $TruckLamps) }

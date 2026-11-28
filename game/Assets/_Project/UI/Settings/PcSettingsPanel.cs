@@ -115,6 +115,7 @@ namespace Game.UI.Settings
                     break;
                 case T.TabMirrors:
                     m_MirrorsPending = ControlSettings.Defaults().mirrorInsets;
+                    m_HudPending.MirrorWide = h.MirrorWide;
                     m_HudPending.MirrorSize = h.MirrorSize; m_HudPending.MirrorDrop = h.MirrorDrop; m_HudPending.MirrorInset = h.MirrorInset;
                     m_HudPending.MirrorYawOut = h.MirrorYawOut; m_HudPending.MirrorPitchDown = h.MirrorPitchDown;
                     break;
@@ -433,6 +434,7 @@ namespace Game.UI.Settings
             var c = m_Content;
             Header(c, T.SectionMirrorWindows, ref y);
             Segments(c, ref y, T.MirrorWindows, T.OffOnPlural, () => m_MirrorsPending ? 1 : 0, i => m_MirrorsPending = i == 1);
+            Segments(c, ref y, T.MirrorWide, T.OffOnPlural, () => m_HudPending.MirrorWide ? 1 : 0, i => m_HudPending.MirrorWide = i == 1);
             Func<bool> on = () => m_MirrorsPending;
             Stepper(c, ref y, T.MirrorSize, () => Pct(m_HudPending.MirrorSize),
                 d => m_HudPending.MirrorSize = HudPrefsData.Step(m_HudPending.MirrorSize, d, HudPreferences.MirrorSizeStep, HudPreferences.MirrorSizeMin, HudPreferences.MirrorSizeMax), on);
@@ -465,6 +467,8 @@ namespace Game.UI.Settings
             var tell = PreviewRect(box, "Telltales", P.GaugeTrack);
             var ml = PreviewRect(box, "MirrorL", P.InkMuted);
             var mr = PreviewRect(box, "MirrorR", P.InkMuted);
+            var wl = PreviewRect(box, "MirrorWideL", P.InkMuted);
+            var wr = PreviewRect(box, "MirrorWideR", P.InkMuted);
             y += ph + 12f;
             m_Refresh.Add(() =>
             {
@@ -472,6 +476,7 @@ namespace Game.UI.Settings
                 {
                     Width = 2560f, Height = 1440f, Strip = true, Extended = m_HudPending.Detail == HudDetail.Extended,
                     MirrorLeft = m_MirrorsPending, MirrorRight = m_MirrorsPending, MirrorAspect = DesktopHudLayout.DefaultMirrorAspect,
+                    MirrorWide = m_HudPending.MirrorWide,
                     MirrorSize = m_HudPending.MirrorSize, MirrorDrop = m_HudPending.MirrorDrop, MirrorInset = m_HudPending.MirrorInset,
                 };
                 DesktopHudLayout.Solve(s, out var r);
@@ -480,6 +485,8 @@ namespace Game.UI.Settings
                 SetPreview(tell, r.Telltales, k, true);
                 SetPreview(ml, r.MirrorLeft, k, r.ShowMirrorLeft);
                 SetPreview(mr, r.MirrorRight, k, r.ShowMirrorRight);
+                SetPreview(wl, r.MirrorWideLeft, k, r.ShowMirrorWide);
+                SetPreview(wr, r.MirrorWideRight, k, r.ShowMirrorWide);
             });
         }
 
