@@ -60,8 +60,18 @@ def _ring_normals(R):
 
 
 def _ccw_ring(poly, step):
-    poly = shapely.segmentize(poly, step)
+    poly = shapely.segmentize(poly.simplify(min(0.04, step * 0.15), preserve_topology=True), step)
     R = np.asarray(poly.exterior.coords)[:-1]
+    if len(R) >= 3:
+        min_d = min(0.04, step * 0.15)
+        keep = [0]
+        for i in range(1, len(R)):
+            if np.hypot(*(R[i] - R[keep[-1]])) >= min_d:
+                keep.append(i)
+        if len(keep) >= 3 and np.hypot(*(R[keep[-1]] - R[keep[0]])) < min_d:
+            keep.pop()
+        if len(keep) >= 3:
+            R = R[keep]
     a = 0.5 * np.sum(R[:, 0] * np.roll(R[:, 1], -1) - np.roll(R[:, 0], -1) * R[:, 1])
     return R if a > 0 else R[::-1]
 
@@ -84,9 +94,14 @@ SPECIES = {
     # ADR 0060 (review r7 N-4, "red sofa"): the r7 cushion (barrel sides, 0.4 m shoulder, 0.08 m lump per plant) read
     # as a couch of sausages. The photo shows a low band clipped to a straight, slightly battered side and a flat top
     # with a small rounded arris; shoots grow out lighter (copper) above the cut. Lumps 0.015 m, dome 0.05.
-    "berberis_red": dict(tex="berberis", h=HEDGE_H, plant=(0.55, 0.85), bulge=0.025, dome=0.10, gap_p=0.09, sigma=0.5,
-                         sprig=0.13, sprig_wh=((0.16, 0.28), (0.10, 0.20)), prof="clipped", band=BAND_M,
-                         local_top=True),
+    # agy-berberis-p1-s25: break the flat extruded-wall silhouette (CRITIC.md P1): rounded shrub cross-section,
+    # distinct per-plant clumps and dips/gaps, per-segment height wave, dense interior crown fill (activates
+    # _crown + top_sprigs), larger multi-angle shoot cards, and vertex AO (dark foot -> lit shoot tips via World PlotKit).
+    "berberis_red": dict(tex="berberis", h=HEDGE_H, plant=(0.60, 0.90), bulge=0.085, dome=0.28, gap_p=0.16, sigma=0.44,
+                         sprig=0.18, sprig_wh=((0.24, 0.42), (0.18, 0.34)), prof="bushy_hedge", band=BAND_M,
+                         local_top=True, fill=(0.90, 0.30), top_sprigs=0.70, side_share=0.45,
+                         side_tilt=(0.45, 1.15), edge_tilt=(0.10, 0.65), segment_wave=0.13,
+                         core_inset=0.085, core_drop=0.08, arc_uv=True, vertex_ao=True, crown_sprigs=0.55),
     "privet": dict(tex="privet", h=(1.2, 1.7), plant=(0.45, 0.65), bulge=0.08, dome=0.12, gap_p=0.10, sigma=0.36,
                    sprig=0.30, sprig_wh=((0.14, 0.24), (0.10, 0.18))),
     "hornbeam": dict(tex="hornbeam", h=(1.4, 2.0), plant=(0.5, 0.7), bulge=0.08, dome=0.10, gap_p=0.09, sigma=0.38,
@@ -119,6 +134,9 @@ PROFILES = {
     # clipped low band (ADR 0060): straight side with ~6 deg batter, 0.08-0.12 m rounded arris, flat top
     "clipped": [(-0.02, -0.03, 0.3), (0.0, 0.30, 0.6), (0.03, 0.62, 0.8), (0.07, 0.82, 0.8), (0.14, 0.94, 0.6),
                 (0.24, 1.0, 0.4)],
+    # bushy rounded shrub-band profile (agy-berberis-p1-s25): wider mid-belly, rounded shoulder, non-pinching crown
+    "bushy_hedge": [(0.01, -0.03, 0.25), (-0.05, 0.30, 0.75), (-0.02, 0.62, 1.0), (0.08, 0.86, 0.85),
+                    (0.18, 1.0, 0.45)],
 }
 SHELL_D = 0.05              # m, alpha leaf shell outside the opaque core
 SHELL_FOOT = 0.14           # share of h below which the shell is open: dark stems / core at the base
@@ -153,9 +171,19 @@ def _plants(per, P, key, S):
     return (w * amp).sum(1) * S["bulge"], (w * top).sum(1)
 
 
-def _sprig_cards(buf, mat, B, N, z, key, S, src, tilt=(0.15, 0.7), share=1.0):
-    """loose shoots: double-sided alpha cards rooted 25 % inside the shell, leaning outward (N), random yaw"""
-    V, UV, T = [], [], []
+def _fol_col(normals, occ):
+    """WorldPlotKit foliage COLOR_0: rgb = unit_normal * occ * 0.5 + 0.5 (generator axes), a = 1."""
+    n = np.asarray(normals, float)
+    n = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+    o = np.clip(np.asarray(occ, float), 0.15, 1.0)[:, None]
+    rgb = np.clip(n * o * 0.5 + 0.5, 0.0, 1.0)
+    return np.column_stack([rgb, np.ones(len(n))])
+
+
+def _sprig_cards(buf, mat, B, N, z, key, S, src, tilt=(0.15, 0.7), share=1.0, occ_base=None):
+    """loose shoots: double-sided alpha cards rooted inside the shell, leaning outward (N), random yaw"""
+    V, UV, T, C = [], [], [], []
+    use_ao = bool(S.get("vertex_ao"))
     for j in range(len(B)):
         if _h(key, "su", j) > share:
             continue
@@ -166,11 +194,11 @@ def _sprig_cards(buf, mat, B, N, z, key, S, src, tilt=(0.15, 0.7), share=1.0):
         n /= max(np.linalg.norm(n), 1e-9)
         up = np.array([0.0, 0.0, 1.0]) * math.cos(th) + n * math.sin(th)
         t = np.array([-n[1], n[0], 0.0])
-        yaw = (_h(key, "sy", j) - 0.5) * 1.4
+        yaw = (_h(key, "sy", j) - 0.5) * 1.6
         a = t * math.cos(yaw) + n * math.sin(yaw)
         a[2] = 0.0
         a /= max(np.linalg.norm(a), 1e-9)
-        base = np.array([B[j][0], B[j][1], z[j]]) - up * 0.25 * hh
+        base = np.array([B[j][0], B[j][1], z[j]]) - up * 0.22 * hh
         q = [base - a * w / 2, base + a * w / 2, base + a * w / 2 + up * hh, base - a * w / 2 + up * hh]
         cell = int(_h(key, "sc", j) * 4) % 4
         u0, v0 = (cell % 2) * 0.5, 0.5 - (cell // 2) * 0.5      # UV v up (image row 0 = top cells)
@@ -180,8 +208,13 @@ def _sprig_cards(buf, mat, B, N, z, key, S, src, tilt=(0.15, 0.7), share=1.0):
         V += q
         UV += [(us[0], v0), (us[1], v0), (us[1], v0 + 0.5), (us[0], v0 + 0.5)]
         T += [(k, k + 1, k + 2), (k, k + 2, k + 3)]
+        if use_ao:
+            ob = float(occ_base[j]) if occ_base is not None else 0.72
+            fn = np.array([n[0] * 0.5, n[1] * 0.5, 0.86])
+            C += [_fol_col([fn, fn, fn, fn], [ob, ob, min(1.0, ob + 0.26), min(1.0, ob + 0.26)])]
     if T:
-        buf.add("furniture", mat, np.array(V), np.array(UV), np.array(T), src=src)
+        col = np.vstack(C) if use_ao and C else None
+        buf.add("furniture", mat, np.array(V), np.array(UV), np.array(T), src=src, COL=col)
     return len(T)
 
 
@@ -227,28 +260,35 @@ def hedge_mass(buf, poly, zground, key, h=None, src="", plant="berberis_red", st
     P = float(per[-1] + np.hypot(*(R[0] - R[-1])))
     ph = (_h(key, "p1") * 6.283, _h(key, "p2") * 6.283, _h(key, "p3") * 6.283)
     bulge, topm = _plants(per, P, key, S)
-    bulge = bulge + 0.015 * np.sin(per / 0.21 + ph[2])
-    hl = np.maximum(h * (1.0 + S["dome"] * (topm - 0.8)), 0.45 * h)      # local edge height per vertex
+    bulge = bulge + (0.022 if S.get("segment_wave") else 0.015) * np.sin(per / 0.23 + ph[2])
+    sw = S.get("segment_wave", 0.0)
+    if sw:
+        seg_wave = sw * (0.65 * np.sin(per * 1.15 + ph[0]) + 0.35 * np.sin(per * 2.4 + ph[1]))
+        hl = np.clip(h * (1.0 + seg_wave + S["dome"] * (topm - 0.65)), 0.42 * h, 1.07 * h)
+    else:
+        hl = np.maximum(h * (1.0 + S["dome"] * (topm - 0.8)), 0.45 * h)      # local edge height per vertex
     inr = 2.0 * poly.area / max(poly.length, 1e-6)
     k = min(1.0, 0.8 * inr / max(d for d, _, _ in PROFILES[S.get("prof", "box")]))
     # (inset m, height share, bulge share): clipped = steep sides, rounded shoulder, flat-ish top
     prof = PROFILES[S.get("prof", "box")]
     n = len(R)
     nt = 0
+    use_ao = bool(S.get("vertex_ao"))
+    gap_occ = np.clip(1.0 + 0.14 * np.minimum(topm, 0.0), 0.76, 1.0)
 
     def rings(R0, hh, prof_, sel=slice(None)):
         return [(R0[sel] + N[sel] * (b * bulge[sel] - d * k)[:, None], zg[sel] + f * hh[sel]) for d, f, b in prof_]
 
-    def strip(rg, mat, UV):
-        n = len(rg[0][0])
+    def strip(rg, mat, UV, COL=None):
+        n_ = len(rg[0][0])
         V = np.vstack([np.column_stack([Pp, z]) for Pp, z in rg])
         T = []
         for kk in range(len(rg) - 1):
-            b0, b1 = kk * n, (kk + 1) * n
-            for i in range(n):
-                i1 = (i + 1) % n
+            b0, b1 = kk * n_, (kk + 1) * n_
+            for i in range(n_):
+                i1 = (i + 1) % n_
                 T += [(b0 + i, b0 + i1, b1 + i1), (b0 + i, b1 + i1, b1 + i)]
-        buf.add("furniture", mat, V, UV, np.array(T), src=src)
+        buf.add("furniture", mat, V, UV, np.array(T), src=src, COL=COL)
         return len(T)
 
     # ADR0109: both tops follow the same full-resolution edge field. A flat
@@ -257,18 +297,25 @@ def hedge_mass(buf, poly, zground, key, h=None, src="", plant="berberis_red", st
     top_xy, top_z = rings(R, hl, prof)[-1]
     top_h = top_z - zground(top_xy[:, 0], top_xy[:, 1])
     local_top = S.get("local_top", False)  # photo-calibrated roundabout berberis only
-    # core: inset and lowered by SHELL_D, dark interior material (modulation set hedge_foliage)
-    # (half the perimeter vertices: it only shows through the leaf gaps; 1.3 x SHELL_D keeps the chords inside)
+    # core: inset and lowered below the shell, dark interior material (modulation set hedge_foliage)
+    # (half the perimeter vertices: it only shows through the leaf gaps; inset keeps the chords inside)
+    core_inset = S.get("core_inset", 1.3 * SHELL_D)
+    core_drop = S.get("core_drop", SHELL_D)
     cs = slice(None, None, 2) if n >= 16 else slice(None)
-    core = rings(R - N * 1.3 * SHELL_D, hl - SHELL_D, prof, cs)
+    # Clamp core height against adjacent stations so halved core chords never poke above shell at dips;
+    # for vertex_ao (berberis), keep core at full perimeter resolution so chords match shell concavities cleanly.
+    hl_core = np.minimum(hl, np.minimum(np.roll(hl, 1), np.roll(hl, -1))) if S.get("vertex_ao") else hl
+    core = rings(R - N * core_inset, np.maximum(hl_core - core_drop, 0.10 * h), prof, cs)
     nc = len(core[0][0])
     nt += strip(core, core_m, np.column_stack([np.tile(per[cs], len(core)),
                                                np.concatenate([np.full(nc, f * h) for _, f, _ in prof])]))
     try:
         P2, Tt = _fill(core[-1][0], S.get("fill", (1.0, 0.6))[0])
         zt = zground(P2[:, 0], P2[:, 1])
-        z2 = (zt + _local_top_height(P2, top_xy, top_h) - 0.5 * S["dome"] * h - SHELL_D if local_top
-              else zt + h * (1.0 - 0.6 * S["dome"]) - SHELL_D)
+        z2 = (zt + _local_top_height(P2, top_xy, top_h) - 0.5 * S["dome"] * h - core_drop if local_top
+              else zt + h * (1.0 - 0.6 * S["dome"]) - core_drop)
+        if S.get("vertex_ao"):
+            z2 = np.minimum(z2, zt + _local_top_height(P2, core[-1][0], core[-1][1] - zground(core[-1][0][:, 0], core[-1][0][:, 1])))
         z2[:nc] = core[-1][1]
         buf.add("furniture", core_m, np.column_stack([P2, z2]), P2.copy(), Tt, src=src)
         nt += len(Tt)
@@ -278,9 +325,25 @@ def hedge_mass(buf, poly, zground, key, h=None, src="", plant="berberis_red", st
     sprof = [(0.02, S.get("foot", SHELL_FOOT), 0.6)] + prof[1:]
     shell = rings(R, hl, sprof)
     uo, vo = _h(key, "uo"), _h(key, "vo")
-    nt += strip(shell, shell_m, np.column_stack([
-        np.tile(per / HEDGE_TILE_M + uo, len(shell)),
-        np.concatenate([(z - zg) / HEDGE_TILE_M + vo for _, z in shell])]))
+    if S.get("arc_uv"):
+        # Arc length along the cross-section avoids texture stretching on the rounded top shoulder
+        s_prof = [0.0]
+        for (d0, f0, _), (d1, f1, _) in zip(sprof, sprof[1:]):
+            s_prof.append(s_prof[-1] + math.hypot((d1 - d0) * k, (f1 - f0) * h))
+        v_strip = np.concatenate([np.full(n, sp_ / HEDGE_TILE_M + vo) for sp_ in s_prof])
+    else:
+        v_strip = np.concatenate([(z - zg) / HEDGE_TILE_M + vo for _, z in shell])
+    shell_col = None
+    if use_ao:
+        nrm_s, occ_s = [], []
+        for idx_r, (d, f, _) in enumerate(sprof):
+            up_w = 0.05 if idx_r == 0 else (0.25 if idx_r == 1 else (0.55 if idx_r == 2 else (0.85 if idx_r == 3 else 1.25)))
+            nn = np.column_stack([N[:, 0], N[:, 1], np.full(n, up_w)])
+            nrm_s.append(nn)
+            # Base foot strongly occluded (~0.38) ramping smoothly up to lit shoulder/crown (0.96)
+            occ_s.append((0.36 + 0.60 * (max(f, 0.0) ** 0.72)) * gap_occ)
+        shell_col = _fol_col(np.vstack(nrm_s), np.concatenate(occ_s))
+    nt += strip(shell, shell_m, np.column_stack([np.tile(per / HEDGE_TILE_M + uo, len(shell)), v_strip]), COL=shell_col)
     stop = shell[-1][0]
     try:
         P2, Tt = _fill(stop, S.get("fill", (1.0, 0.6))[1])
@@ -292,22 +355,31 @@ def hedge_mass(buf, poly, zground, key, h=None, src="", plant="berberis_red", st
             dmin = np.sqrt(((inner[:, None, :] - stop[None, :, :]) ** 2).sum(-1).min(1))
             lam = 0.65 * (S["plant"][0] + S["plant"][1])
             top = _local_top_height(inner, top_xy, top_h) if local_top else float(np.median(hl))
-            z2[n:] = (zt[n:] + top + 0.035 * np.minimum(dmin / 0.5, 1.0)
+            z2[n:] = (zt[n:] + top + 0.045 * np.minimum(dmin / 0.45, 1.0)
                       + 0.5 * S["dome"] * h * _crown(inner, ph, lam))
         ang = _h(key, "ua") * 6.283
         c, s_ = math.cos(ang), math.sin(ang)
         UVt = np.column_stack([c * P2[:, 0] - s_ * P2[:, 1], s_ * P2[:, 0] + c * P2[:, 1]]) / HEDGE_TILE_M
-        buf.add("furniture", shell_m, np.column_stack([P2, z2]), UVt, Tt, src=src)
+        top_col = None
+        if use_ao:
+            n_top = np.zeros((len(P2), 3))
+            n_top[:n, :2] = N * 0.45
+            n_top[:, 2] = 0.90
+            occ_t = np.ones(len(P2)) * 0.96
+            occ_t[:n] = 0.92 * gap_occ
+            top_col = _fol_col(n_top, occ_t)
+        buf.add("furniture", shell_m, np.column_stack([P2, z2]), UVt, Tt, src=src, COL=top_col)
         nt += len(Tt)
-        if len(P2) > n:            # loose shoots on the crown, ~1.4 per m2 (fill spacing 0.6 m)
+        if len(P2) > n:            # loose shoots on the crown
             sel = np.array([j for j in range(len(P2) - n) if _h(key, "tc", j) < S.get("top_sprigs", 0.45)], int)
             if len(sel):
                 a2 = np.array([_h(key, "ta", j) * 6.283 for j in sel])
                 nt += _sprig_cards(buf, sprig_m, P2[n:][sel], np.column_stack([np.cos(a2), np.sin(a2)]),
-                                   z2[n:][sel], (*key, "top"), S, src, tilt=(0.0, 0.35))
+                                   z2[n:][sel], (*key, "top"), S, src, tilt=(0.0, 0.40),
+                                   occ_base=np.full(len(sel), 0.78))
     except Exception:
         pass
-    # loose shoots along the top edge (shoulder ring) and a few on the upper sides: ragged silhouette
+    # loose shoots along the top edge (shoulder ring) and on the mid/upper sides: ragged silhouette
     idx, s, j = [], 0.0, 0
     while s < P:
         idx.append(int(np.searchsorted(per, s)) % n)
@@ -315,13 +387,20 @@ def hedge_mass(buf, poly, zground, key, h=None, src="", plant="berberis_red", st
         j += 1
     idx = np.array(idx, int)
     # clipped band: edge shoots lean further out (ADR 0060: upright cards read as a dark seam along the arris)
-    etilt = (0.5, 1.1) if S.get("prof") == "clipped" else (0.2, 0.8)
-    nt += _sprig_cards(buf, sprig_m, shell[-2][0][idx], N[idx], shell[-2][1][idx], (*key, "edge"), S, src, tilt=etilt)
+    etilt = S.get("edge_tilt", (0.5, 1.1) if S.get("prof") == "clipped" else (0.2, 0.8))
+    nt += _sprig_cards(buf, sprig_m, shell[-2][0][idx], N[idx], shell[-2][1][idx], (*key, "edge"), S, src,
+                       tilt=etilt, occ_base=0.74 * gap_occ[idx])
     # clipped band: few shoots on the side (a straight cut face, r7 N-4), cushion / box: 35 %, thicket: steeper 18 %
     stilt = S.get("side_tilt", (1.0, 1.35))
     sshare = S.get("side_share", 0.12 if S.get("prof") == "clipped" else 0.35)
     nt += _sprig_cards(buf, sprig_m, shell[-3][0][idx] + N[idx] * 0.02, N[idx], shell[-3][1][idx] - 0.12 * h,
-                       (*key, "side"), S, src, tilt=stilt, share=sshare)
+                       (*key, "side"), S, src, tilt=stilt, share=sshare, occ_base=0.60 * gap_occ[idx])
+    if S.get("crown_sprigs"):
+        # Crown-crest shoot cards along the inner top ring so narrow bands always get upright leafy tufts
+        a_cr = np.array([_h(key, "ca", k_) * 6.283 for k_ in range(len(idx))])
+        nt += _sprig_cards(buf, sprig_m, shell[-1][0][idx], np.column_stack([np.cos(a_cr), np.sin(a_cr)]),
+                           shell[-1][1][idx], (*key, "crown"), S, src, tilt=(0.0, 0.40),
+                           share=S["crown_sprigs"], occ_base=0.80 * gap_occ[idx])
     if stats is not None:
         stats["tris"] = stats.get("tris", 0) + nt
     return 1
