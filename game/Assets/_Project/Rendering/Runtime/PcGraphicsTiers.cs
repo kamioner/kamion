@@ -102,12 +102,14 @@ namespace Game.Rendering
             public float lodBias;
             public int maxLod, mipLimit;
             public AnisotropicFiltering aniso;
+            public TextureMipmapLimitSettings? treeImpostorMips;
         }
         static readonly Dictionary<int, LevelState> s_EditorRestore = new Dictionary<int, LevelState>();
 
         static void ApplyPlatformSettings(PcTier tier)
         {
             var s = PcTierTable.Get(tier);
+            bool hasTreeImpostorGroup = TextureMipmapLimitGroups.HasGroup(TreeImpostorAlbedoGroup);
             if (Application.isEditor)
             {
                 int level = QualitySettings.GetQualityLevel();
@@ -116,6 +118,8 @@ namespace Game.Rendering
                     {
                         pipeline = QualitySettings.renderPipeline, lodBias = QualitySettings.lodBias, maxLod = QualitySettings.maximumLODLevel,
                         mipLimit = QualitySettings.globalTextureMipmapLimit, aniso = QualitySettings.anisotropicFiltering,
+                        treeImpostorMips = hasTreeImpostorGroup
+                            ? QualitySettings.GetTextureMipmapLimitSettings(TreeImpostorAlbedoGroup) : (TextureMipmapLimitSettings?)null,
                     };
             }
             var asset = LoadAsset(tier);
@@ -127,6 +131,12 @@ namespace Game.Rendering
             QualitySettings.lodBias = s.lodBias;
             QualitySettings.maximumLODLevel = s.maximumLodLevel;
             QualitySettings.globalTextureMipmapLimit = s.textureMipmapLimit;
+            if (hasTreeImpostorGroup)
+                QualitySettings.SetTextureMipmapLimitSettings(TreeImpostorAlbedoGroup, new TextureMipmapLimitSettings
+                {
+                    limitBiasMode = TextureMipmapLimitBiasMode.OverrideGlobalLimit,
+                    limitBias = tier switch { PcTier.Low => 2, PcTier.Ultra => 0, _ => 1 },
+                });
             QualitySettings.anisotropicFiltering = (AnisotropicFiltering)s.anisotropicFiltering;
             s_Current = tier;
             s_HasCurrent = true;
@@ -149,6 +159,8 @@ namespace Game.Rendering
                 QualitySettings.lodBias = kv.Value.lodBias;
                 QualitySettings.maximumLODLevel = kv.Value.maxLod;
                 QualitySettings.globalTextureMipmapLimit = kv.Value.mipLimit;
+                if (kv.Value.treeImpostorMips is TextureMipmapLimitSettings treeImpostorMips)
+                    QualitySettings.SetTextureMipmapLimitSettings(TreeImpostorAlbedoGroup, treeImpostorMips);
                 QualitySettings.anisotropicFiltering = kv.Value.aniso;
             }
             QualitySettings.SetQualityLevel(current, false);

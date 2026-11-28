@@ -98,3 +98,14 @@ młodnik sosny `IMP_SCALE` 0,5 ma teraz 2048 × 512 zamiast 1024 × 256). Repo (
 10,8 → 62,5 MB (osadzone obrazy; import czyta PNG z `art-source`, nie z GLB).
 **Koszt renderu**: draw calle i trójkąty identyczne na 66 kamerach (`stats-before-after.tsv`), zmiana tylko tekstur.
 Dalsze 2× (albedo 4096 na High/Ultra) = +~100 MB na region; wymaga grupy limitu mipmap w QualitySettings (lider, otwarte).
+
+
+## Addendum codex-impostor-ultra-s25 (2026-11-28): wariant B dla PC
+Pełne albedo DXT5 (4096 × 1024) jest importowane na Standalone, gdy atlas drzewa ma szerokość źródła 4096.
+Grupa `TreeImpostorAlbedo` używa domyślnie globalnego limitu na każdym poziomie jakości. PC ustawia jej limit
+bezpośrednio na 2 / 1 / 1 / 0 dla Low / Medium / High / Ultra (odpowiednio 1024 / 2048 / 2048 / 4096 px szerokości
+największego dostępnego mipu). Atlas młodnika 2048 dziedziczy globalny limit. Mapy normalnych i platformowy
+override Android pozostają przy poprzednich rozmiarach.
+Grupę odtwarza Unity w trybie batch przez `-executeMethod Game.Rendering.Editor.TreeImpostorMipmapSetup.EnsureBatch`.
+Zmiana została zlecona jako pilot jednego kafla. Rozmiar buildu, szczyt VRAM i koszt strumieniowania na PC pozostają
+`UNVERIFIED` do pomiaru w playerze.

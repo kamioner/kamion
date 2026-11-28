@@ -481,3 +481,8 @@
 ## Krok 2 — import albedo
 - Atlas drzewa o szerokości źródłowej 4096 trafia do grupy z override Standalone 4096 DXT5. Młodnik, normalne i override Android zachowują swoje ustawienia.
 - Następny krok po konfiguracji tierów: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase tests`.
+
+## Krok 3 — tiery PC i testy
+- Runtime ustawia bias 2/1/1/0 i przywraca zapisaną konfigurację per poziom. Audyt zapisuje rozmiary i aktywne mipy dla wybranego profilu PC.
+- Pierwsza kompilacja testu wykazała granicę asmdef importera. Test wywołuje importer przez refleksję, zgodnie z istniejącymi testami EditMode.
+- Następny krok: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase tests`.
