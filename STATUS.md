@@ -472,3 +472,7 @@
 ### codex-tykocin-cams-s25 — macierz odbioru
 - Krok 2. Dodano 6 kamer i dwa presety High PC w osobnym skrypcie, etap VisualQA w measure.ps1 i kryteria w README. Przeszły parser PowerShell oraz podgląd faz before i after bez Unity.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_ring_0231.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_truss_bridge_0320.py tests/gis/test_pavements_0237.py tests/gis/test_region_knyszyn_w_0209.py tests/gis/test_fields_r4_0334.py tests/gis/test_plant_grounding.py`.
+
+### codex-tykocin-cams-s25 — weryfikacja i przekazanie
+- Krok 3. 162/162 testy GIS przeszły. Audyt potwierdził wszystkie ID w danych autorskich i wyjściowych. Raport i dwa logi zapisano w artefaktach. Odbiór PNG pozostaje otwarty.
+- Następny krok lidera na scenach bazowych: `pwsh artifacts/build11-s25/measure.ps1 -Steps VisualQA -VisualPhase before`. Po imporcie stanu buildu #11 powtórzyć z `-VisualPhase after` i obejrzeć PNG.
