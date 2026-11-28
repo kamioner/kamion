@@ -499,3 +499,6 @@
 
 - R2. Visual QA DrivingLab PC High detail. clear (kod 0, 22.70 s, 5 PNG), overcast (kod 0, 20.23 s, 5 PNG).
 - Następny krok: `rg -n -i 'Shader error|error CS[0-9]+' artifacts/codex-main-verify-s25/logs`.
+
+- R2. PlayMode Win64 (kod 0, 408.60 s). playmode-20261128-214631.xml odczyt XML: 228 razem, 211 zaliczonych, 0 błędów, 17 pominiętych.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -Lighting clear -BuildTarget Win64`.
