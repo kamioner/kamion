@@ -1,4 +1,13 @@
 {
+ "barn_yards": {
+  "access_paths": 103,
+  "aprons": 640,
+  "painted_shapes": 846,
+  "soil_nodes": 13940,
+  "weed_candidates": 6946,
+  "weed_cards": 188,
+  "weed_tris": 376
+ },
  "buildings": {
   "balconies": 3211,
   "dock_facades": [],
@@ -212,6 +221,7 @@
     "lamp_old_steel_8m": 117
    },
    "osm": 3,
+   "osm_overridden": 0,
    "rule": 670,
    "support_adjustments": [
     {
@@ -570,7 +580,7 @@
    "sliding_gate": 9
   },
   "pole_footing_steps": {
-   "count": 55,
+   "count": 53,
    "max_m": 0.523,
    "worst": [
     {
@@ -616,16 +626,16 @@
      "step_m": 0.119
     },
     {
-     "e": -178.2,
-     "n": 831.1,
-     "p": "waste_bin",
-     "step_m": 0.109
-    },
-    {
      "e": -646.3,
      "n": -822.1,
      "p": "lamp_old_concrete_9m",
      "step_m": 0.107
+    },
+    {
+     "e": -178.2,
+     "n": 831.1,
+     "p": "waste_bin",
+     "step_m": 0.101
     },
     {
      "e": 741.5,
@@ -670,18 +680,6 @@
      "step_m": 0.083
     },
     {
-     "e": 109.8,
-     "n": -1005.8,
-     "p": "power_pole",
-     "step_m": 0.075
-    },
-    {
-     "e": -34.9,
-     "n": -444.4,
-     "p": "lamp_old_steel_8m",
-     "step_m": 0.073
-    },
-    {
      "e": 1018.9,
      "n": 1021.0,
      "p": "lamp_9m",
@@ -692,6 +690,18 @@
      "n": 565.8,
      "p": "lamp_8m",
      "step_m": 0.072
+    },
+    {
+     "e": -815.4,
+     "n": -464.3,
+     "p": "lamp_8m",
+     "step_m": 0.07
+    },
+    {
+     "e": 468.9,
+     "n": 751.4,
+     "p": "lamp_9m",
+     "step_m": 0.068
     }
    ]
   },
@@ -44120,9 +44130,9 @@
     "by_category_high": {
      "buildings": 402861,
      "forest_hlod": 1350,
-     "furniture": 349195,
+     "furniture": 348819,
      "props": 19895,
-     "roads": 208348,
+     "roads": 208351,
      "terrain": 297794,
      "trees_lod0": 36394,
      "trees_lod1": 47540,
@@ -44133,7 +44143,7 @@
      "buildings": 86117,
      "furniture": 20669,
      "props": 4830,
-     "roads": 208348,
+     "roads": 208351,
      "terrain": 78104,
      "trees_lod1": 10606,
      "trees_lod2": 320,
@@ -44142,16 +44152,16 @@
     "camera": "route_s0049",
     "materials_high": 101,
     "materials_low": 101,
-    "tris_high": 1365511,
-    "tris_low": 408994
+    "tris_high": 1365138,
+    "tris_low": 408997
    },
    {
     "by_category_high": {
      "buildings": 403454,
      "forest_hlod": 2487,
-     "furniture": 353915,
+     "furniture": 353539,
      "props": 28197,
-     "roads": 206672,
+     "roads": 206675,
      "terrain": 435421,
      "trees_lod0": 2928,
      "trees_lod1": 5916,
@@ -44162,7 +44172,7 @@
      "forest_hlod": 209,
      "furniture": 20669,
      "props": 6668,
-     "roads": 206672,
+     "roads": 206675,
      "terrain": 113738,
      "trees_lod1": 670,
      "trees_lod2": 224
@@ -44170,16 +44180,16 @@
     "camera": "route_s0146",
     "materials_high": 100,
     "materials_low": 100,
-    "tris_high": 1441574,
-    "tris_low": 435560
+    "tris_high": 1441201,
+    "tris_low": 435563
    },
    {
     "by_category_high": {
      "buildings": 393581,
      "forest_hlod": 2362,
-     "furniture": 323949,
+     "furniture": 323573,
      "props": 20348,
-     "roads": 192250,
+     "roads": 192253,
      "terrain": 399170,
      "trees_lod0": 34484,
      "trees_lod1": 2152,
@@ -44190,7 +44200,7 @@
      "forest_hlod": 209,
      "furniture": 20669,
      "props": 5890,
-     "roads": 192250,
+     "roads": 192253,
      "terrain": 105034,
      "trees_lod1": 8070,
      "trees_lod2": 132
@@ -44198,8 +44208,8 @@
     "camera": "route_s0244",
     "materials_high": 96,
     "materials_low": 96,
-    "tris_high": 1370512,
-    "tris_low": 409442
+    "tris_high": 1370139,
+    "tris_low": 409445
    }
   ],
   "lod_policy": {
@@ -44296,8 +44306,8 @@
     "materials": 45,
     "trees": 476,
     "tris_forest_hlod": 157,
-    "tris_high_static": 181172,
-    "tris_low_static": 64919
+    "tris_high_static": 181175,
+    "tris_low_static": 64922
    },
    {
     "chunk": "0_3",
@@ -44305,8 +44315,8 @@
     "materials": 45,
     "trees": 62,
     "tris_forest_hlod": 0,
-    "tris_high_static": 259058,
-    "tris_low_static": 110355
+    "tris_high_static": 259052,
+    "tris_low_static": 110349
    },
    {
     "chunk": "0_4",
@@ -44314,8 +44324,8 @@
     "materials": 53,
     "trees": 57,
     "tris_forest_hlod": 0,
-    "tris_high_static": 306343,
-    "tris_low_static": 131287
+    "tris_high_static": 306112,
+    "tris_low_static": 131057
    },
    {
     "chunk": "0_5",
@@ -44323,8 +44333,8 @@
     "materials": 61,
     "trees": 58,
     "tris_forest_hlod": 0,
-    "tris_high_static": 291443,
-    "tris_low_static": 106430
+    "tris_high_static": 291290,
+    "tris_low_static": 106273
    },
    {
     "chunk": "0_6",
@@ -44332,8 +44342,8 @@
     "materials": 73,
     "trees": 32,
     "tris_forest_hlod": 0,
-    "tris_high_static": 301275,
-    "tris_low_static": 69696
+    "tris_high_static": 301277,
+    "tris_low_static": 69698
    },
    {
     "chunk": "0_7",
@@ -44341,8 +44351,8 @@
     "materials": 77,
     "trees": 171,
     "tris_forest_hlod": 209,
-    "tris_high_static": 258634,
-    "tris_low_static": 106624
+    "tris_high_static": 258581,
+    "tris_low_static": 106571
    },
    {
     "chunk": "1_0",
@@ -44359,8 +44369,8 @@
     "materials": 37,
     "trees": 48,
     "tris_forest_hlod": 0,
-    "tris_high_static": 142933,
-    "tris_low_static": 38631
+    "tris_high_static": 142935,
+    "tris_low_static": 38633
    },
    {
     "chunk": "1_2",
@@ -44368,8 +44378,8 @@
     "materials": 42,
     "trees": 207,
     "tris_forest_hlod": 288,
-    "tris_high_static": 259785,
-    "tris_low_static": 109103
+    "tris_high_static": 259612,
+    "tris_low_static": 108930
    },
    {
     "chunk": "1_3",
@@ -44377,8 +44387,8 @@
     "materials": 48,
     "trees": 54,
     "tris_forest_hlod": 0,
-    "tris_high_static": 271431,
-    "tris_low_static": 114522
+    "tris_high_static": 271400,
+    "tris_low_static": 114491
    },
    {
     "chunk": "1_4",
@@ -44386,8 +44396,8 @@
     "materials": 43,
     "trees": 52,
     "tris_forest_hlod": 0,
-    "tris_high_static": 283762,
-    "tris_low_static": 122872
+    "tris_high_static": 283526,
+    "tris_low_static": 122637
    },
    {
     "chunk": "1_5",
@@ -44395,8 +44405,8 @@
     "materials": 71,
     "trees": 77,
     "tris_forest_hlod": 0,
-    "tris_high_static": 266850,
-    "tris_low_static": 95971
+    "tris_high_static": 266747,
+    "tris_low_static": 95870
    },
    {
     "chunk": "1_6",
@@ -44404,8 +44414,8 @@
     "materials": 68,
     "trees": 42,
     "tris_forest_hlod": 0,
-    "tris_high_static": 245607,
-    "tris_low_static": 72429
+    "tris_high_static": 245608,
+    "tris_low_static": 72430
    },
    {
     "chunk": "1_7",
@@ -44413,8 +44423,8 @@
     "materials": 57,
     "trees": 83,
     "tris_forest_hlod": 0,
-    "tris_high_static": 277657,
-    "tris_low_static": 116228
+    "tris_high_static": 277595,
+    "tris_low_static": 116166
    },
    {
     "chunk": "2_0",
@@ -44431,8 +44441,8 @@
     "materials": 41,
     "trees": 84,
     "tris_forest_hlod": 0,
-    "tris_high_static": 171508,
-    "tris_low_static": 59161
+    "tris_high_static": 171379,
+    "tris_low_static": 59032
    },
    {
     "chunk": "2_2",
@@ -44440,8 +44450,8 @@
     "materials": 45,
     "trees": 431,
     "tris_forest_hlod": 571,
-    "tris_high_static": 208254,
-    "tris_low_static": 87676
+    "tris_high_static": 207880,
+    "tris_low_static": 87302
    },
    {
     "chunk": "2_3",
@@ -44449,7 +44459,7 @@
     "materials": 39,
     "trees": 282,
     "tris_forest_hlod": 334,
-    "tris_high_static": 185202,
+    "tris_high_static": 185204,
     "tris_low_static": 65243
    },
    {
@@ -44458,8 +44468,8 @@
     "materials": 52,
     "trees": 579,
     "tris_forest_hlod": 994,
-    "tris_high_static": 210796,
-    "tris_low_static": 69257
+    "tris_high_static": 210787,
+    "tris_low_static": 69250
    },
    {
     "chunk": "2_5",
@@ -44467,8 +44477,8 @@
     "materials": 60,
     "trees": 35,
     "tris_forest_hlod": 0,
-    "tris_high_static": 224664,
-    "tris_low_static": 76185
+    "tris_high_static": 224378,
+    "tris_low_static": 75899
    },
    {
     "chunk": "2_6",
@@ -44476,8 +44486,8 @@
     "materials": 64,
     "trees": 28,
     "tris_forest_hlod": 0,
-    "tris_high_static": 265654,
-    "tris_low_static": 58150
+    "tris_high_static": 265649,
+    "tris_low_static": 58145
    },
    {
     "chunk": "2_7",
@@ -44485,8 +44495,8 @@
     "materials": 56,
     "trees": 70,
     "tris_forest_hlod": 0,
-    "tris_high_static": 280088,
-    "tris_low_static": 118990
+    "tris_high_static": 280091,
+    "tris_low_static": 118993
    },
    {
     "chunk": "3_0",
@@ -44512,8 +44522,8 @@
     "materials": 37,
     "trees": 13,
     "tris_forest_hlod": 0,
-    "tris_high_static": 143787,
-    "tris_low_static": 40068
+    "tris_high_static": 143788,
+    "tris_low_static": 40069
    },
    {
     "chunk": "3_3",
@@ -44539,8 +44549,8 @@
     "materials": 60,
     "trees": 1553,
     "tris_forest_hlod": 871,
-    "tris_high_static": 228005,
-    "tris_low_static": 55221
+    "tris_high_static": 228006,
+    "tris_low_static": 55222
    },
    {
     "chunk": "3_6",
@@ -44548,8 +44558,8 @@
     "materials": 64,
     "trees": 47,
     "tris_forest_hlod": 0,
-    "tris_high_static": 253831,
-    "tris_low_static": 92157
+    "tris_high_static": 253836,
+    "tris_low_static": 92162
    },
    {
     "chunk": "3_7",
@@ -44557,8 +44567,8 @@
     "materials": 47,
     "trees": 34,
     "tris_forest_hlod": 0,
-    "tris_high_static": 171451,
-    "tris_low_static": 55557
+    "tris_high_static": 171450,
+    "tris_low_static": 55556
    },
    {
     "chunk": "4_0",
@@ -44611,8 +44621,8 @@
     "materials": 38,
     "trees": 3636,
     "tris_forest_hlod": 2145,
-    "tris_high_static": 143526,
-    "tris_low_static": 39790
+    "tris_high_static": 143524,
+    "tris_low_static": 39788
    },
    {
     "chunk": "4_6",
@@ -44620,8 +44630,8 @@
     "materials": 47,
     "trees": 43,
     "tris_forest_hlod": 0,
-    "tris_high_static": 161983,
-    "tris_low_static": 49829
+    "tris_high_static": 161984,
+    "tris_low_static": 49830
    },
    {
     "chunk": "4_7",
@@ -44653,7 +44663,7 @@
    {
     "chunk": "5_2",
     "instances": 40,
-    "materials": 27,
+    "materials": 26,
     "trees": 26,
     "tris_forest_hlod": 0,
     "tris_high_static": 136894,
@@ -44701,8 +44711,8 @@
     "materials": 32,
     "trees": 26,
     "tris_forest_hlod": 0,
-    "tris_high_static": 153858,
-    "tris_low_static": 47986
+    "tris_high_static": 153859,
+    "tris_low_static": 47987
    },
    {
     "chunk": "6_0",
@@ -44716,7 +44726,7 @@
    {
     "chunk": "6_1",
     "instances": 32,
-    "materials": 23,
+    "materials": 22,
     "trees": 25,
     "tris_forest_hlod": 0,
     "tris_high_static": 149503,
@@ -44725,11 +44735,11 @@
    {
     "chunk": "6_2",
     "instances": 37,
-    "materials": 23,
+    "materials": 22,
     "trees": 35,
     "tris_forest_hlod": 0,
-    "tris_high_static": 139566,
-    "tris_low_static": 35271
+    "tris_high_static": 139564,
+    "tris_low_static": 35269
    },
    {
     "chunk": "6_3",
@@ -44737,8 +44747,8 @@
     "materials": 21,
     "trees": 56,
     "tris_forest_hlod": 0,
-    "tris_high_static": 137369,
-    "tris_low_static": 35223
+    "tris_high_static": 137371,
+    "tris_low_static": 35225
    },
    {
     "chunk": "6_4",
@@ -44779,7 +44789,7 @@
    {
     "chunk": "7_0",
     "instances": 72,
-    "materials": 37,
+    "materials": 36,
     "trees": 41,
     "tris_forest_hlod": 0,
     "tris_high_static": 146842,
@@ -44797,7 +44807,7 @@
    {
     "chunk": "7_2",
     "instances": 22,
-    "materials": 20,
+    "materials": 19,
     "trees": 10,
     "tris_forest_hlod": 0,
     "tris_high_static": 136834,
@@ -78808,7 +78818,7 @@
    "thuja_single": 448
   },
   "tris_low": 316540,
-  "verge_overlays": 625,
+  "verge_overlays": 578,
   "wickets": 715
  },
  "region": "monki-e",
