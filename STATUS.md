@@ -338,3 +338,9 @@
 - Wyrenderowano kadry Blender EEVEE_NEXT (`heritage_broadside.png`, `heritage_lod0_lod1.png`, `before_vs_after_scale.png`, `heritage_dusk.png`) oraz zestawienie porównawcze `sbs_photo_vs_render.jpg` ze zdjęciem Commons `cs153250600.jpg`; obejrzano wszystkie PNG/JPG.
 - Zaktualizowano `art-source/world/props/street_props.glb` (`650 → 654` węzły: `.contact`, `lamp_heritage_4m`, `.lod1`, `.col`) i `art-source/world/props/props_meta.json`.
 - Następny krok: dopisać testy regresyjne dla `lamp_heritage_4m` i `tykocin-rynek-heritage-lamps-s25`, zweryfikować budżet Rynku (`<= 36 000`) i uruchomić wszystkie wymagane zestawy testów GIS.
+
+### agy-heritage-lamp-s25 — krok 5: testy regresyjne, budżety i raport końcowy (gotowe)
+- Dopisano `test_lamp_heritage_prototype_lods_optics_and_tykocin_override` w `tests/gis/test_furniture_r1.py`, dodano `lamp_heritage_4m` do `tests/gis/test_vehicle_contact.py` i wpis referencji w `docs/LICENSES.md`.
+- Zweryfikowano budżet Rynku (`tykocin_rynek_0320.build()` = `35 872` LOD0 / `3 334` LOD1 tris, bez zmian) oraz uruchomiono testy GIS przez `wgpy.cmd`: `108 passed` (pierścień 0231, grounding 0337, meble, kontakt, lampy), `48 passed` (`0320`, `0221`, `hero_bridge`, `world_v31`), `27 passed` (`typology_0238`), `59 passed` (`streetscape`), `3 passed` (`route_corridor`), `27 passed, 1 skipped` (`cc0_scans`, `direction_signs`, `tykocin_facades`).
+- Zapisano `WYNIKI.md` i skopiowano dowody do `C:\Users\matma\Documents\Claude\kamion\artifacts\agy-heritage-lamp-s25\`.
+- GOTOWE DO SCALENIA. Następny krok dla lidera: `git merge --no-ff agy-heritage-lamp-s25`, następnie przy przebudowie `tykocin` (fala 15/16) import Win64 i `visual-qa.ps1` High `clear`/`overcast`/`night`.
