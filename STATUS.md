@@ -468,3 +468,7 @@
 ## codex-contact-shadow-r2-s25 — diagnoza
 - Krok 1. Obejrzano SBS kabiny i Andersa z fali 15. Shader mnoży oświetloną nawierzchnię i przewiduje pełne wygaszenie. Obsługuje dwa prostokątne składniki AO oraz cztery pozycje kół. Importer ładuje jedną łatkę na prototyp.
 - Następny krok: `rg -n 'def contact_spec|def _cs' tools/worldgen/streetscape/life_props.py` — dostroić istniejące składowe szerokiego AO i stopy latarni.
+
+### codex-contact-shadow-r2-s25 — dane r2
+- Krok 2. Wzmocniono szerokie AO kontenerów, podłogi naczep i stopy latarni stojących na gruncie. Model CIE w +0,50 m daje 18,8 → 37,7% dla kontenera 20′ i 38,5 → 49,5% dla naczepy. Dodano asercje profilu i zaniku.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_vehicle_contact.py tests/gis/test_yard_wear.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.

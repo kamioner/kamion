@@ -1091,20 +1091,22 @@ def contact_spec(name):
     if name.startswith("trailer_"):
         L, hw, zf = TRAILER_L, TRAILER_W / 2, TRAILER_FLOOR
         a0, a1 = TRAILER_AXLES[0] - 0.75, TRAILER_AXLES[-1] + 0.75
-        return _cs([L / 2, hw + 0.25, L / 2, zf - 0.20],                    # floor + main beams
+        # Fold the broad ambient skirt into the floor slab. Keep the other slab for the axle group.
+        return _cs([L / 2, hw + 0.44, L / 2 + 0.15, zf - 0.10],             # floor + main beams + soft skirt
                    [(a0 + a1) / 2, hw, (a1 - a0) / 2, 0.55],               # axle group: tyres close the sides
-                   (0.90, 0.80, 0.90),
+                   (0.94, 0.84, 0.90),
                    # 4th "axle" = the landing gear (r11, review A5: the legs stood "on" the texture): its sand shoes
                    # sit 8 cm inside the tyre line, close enough for the tyre contact core
                    [hw - 0.27, 0.19, 0.16, 0.05], (*TRAILER_AXLES, 11.525),
-                   [L / 2, hw, L / 2, 0.95], [zf - 0.30, zf + 0.10, 0.05, 0.05], 1.60)
+                   [L / 2, hw, L / 2, 0.95], [zf - 0.30, zf + 0.10, 0.05, 0.05], 2.00)
     # r11 (review A5): static yard props that rest on the ground get the same analytic contact / sun patch. One slab
     # just above the ground (the gap under a container between its corner castings, the plinth edge of the booth,
     # the footing of the barrier cabinet); no tyres.
     if name.startswith("container_"):
         hl, hw = CONTAINER_L[int(name.split("_")[1])] / 2, CONTAINER_W / 2
-        return _cs([0.0, hw + 0.04, hl + 0.04, 0.16], [0.0, hw, hl, 0.80], (1.0, 0.60, 0.0),
-                   [0.0, 0.01, 0.01, 0.05], (), [0.0, hw, hl, 1.0], [0.1, CONTAINER_H - 0.1, 0.05, 0.05], 1.60)
+        return _cs([0.0, hw + 0.04, hl + 0.04, 0.16],                        # near-ground contact
+                   [0.0, hw + 0.22, hl + 0.18, 1.15], (1.0, 0.88, 0.0),    # broad, soft AO from the box
+                   [0.0, 0.01, 0.01, 0.05], (), [0.0, hw, hl, 1.0], [0.1, CONTAINER_H - 0.1, 0.05, 0.05], 2.10)
     if name == "gatehouse":
         return _cs([0.0, 1.9, 1.3, 0.14], [0.0, 1.8, 1.2, 0.5], (1.0, 0.35, 0.0),
                    [0.0, 0.01, 0.01, 0.05], (), [0.0, 1.8, 1.2, 1.0], [0.1, 2.7, 0.05, 0.05], 1.40)
@@ -1124,11 +1126,11 @@ def contact_spec(name):
     if name.startswith(("lamp_", "street_lamp_")) and name != "lamp_double_mast_10m":
         # Ground-standing street-lamp footings (mast between viaduct decks sinks 7.5 m below origin -> skipped)
         if name.startswith("lamp_old_concrete_"):
-            return _cs([0.0, 0.14, 0.14, 0.12], [0.0, 0.12, 0.12, 0.24], (0.60, 0.30, 0.0),
-                       [0.0, 0.01, 0.01, 0.05], (), [0.0, 0.13, 0.13, 0.6], [0.05, 1.20, 0.08, 0.08], 0.40)
+            return _cs([0.0, 0.15, 0.15, 0.12], [0.0, 0.16, 0.16, 0.24], (0.82, 0.48, 0.0),
+                       [0.0, 0.01, 0.01, 0.05], (), [0.0, 0.13, 0.13, 0.6], [0.05, 1.20, 0.08, 0.08], 0.50)
         hw = next((v for pfx, v in _LAMP_FOOT_HW.items() if name.startswith(pfx)), 0.25)
-        return _cs([0.0, hw, hw, 0.10], [0.0, hw * 0.75, hw * 0.75, 0.24], (0.55, 0.28, 0.0),
-                   [0.0, 0.01, 0.01, 0.05], (), [0.0, 0.10, 0.10, 0.6], [0.05, 0.80, 0.08, 0.08], 0.40)
+        return _cs([0.0, hw, hw, 0.10], [0.0, hw * 0.90, hw * 0.90, 0.27], (0.78, 0.48, 0.0),
+                   [0.0, 0.01, 0.01, 0.05], (), [0.0, 0.10, 0.10, 0.6], [0.05, 0.80, 0.08, 0.08], 0.50)
     return None
 
 
