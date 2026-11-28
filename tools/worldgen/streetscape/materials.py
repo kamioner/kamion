@@ -597,9 +597,10 @@ M = {
     "hedge_privet": {"color": [0.020, 0.030, 0.012], "rough": 0.85, "surface": "grass", "texture_set": "hedge_foliage"},
     "hedge_hornbeam": {"color": [0.026, 0.036, 0.014], "rough": 0.85, "surface": "grass", "texture_set": "hedge_foliage"},
     "hedge_thuja": {"color": [0.016, 0.028, 0.012], "rough": 0.85, "surface": "grass", "texture_set": "hedge_foliage"},
+    # Use the importer's alpha-clipped URP Lit path. PlotKit reads garden-tree tint from UV1, which hedge furniture
+    # meshes may omit. In a PC High control render, PlotKit produced saturated red/blue until UV1 was supplied.
     **{f"hedge_{kind}_{sp}": {"color": [1.0, 1.0, 1.0], "rough": 0.9 if sp == "privet" else 0.97,
-                              "texture": f"hedge_{kind}_{sp}", "alpha_cutoff": 0.5,
-                              **({"vertex_color": True, "shader": "Kamion/World PlotKit"} if sp == "berberis" else {})}
+                              "texture": f"hedge_{kind}_{sp}", "alpha_cutoff": 0.5}
        for kind in ("shell", "sprig") for sp in ("berberis", "privet", "hornbeam", "thuja")},
     "bed_soil": {"color": [0.17, 0.13, 0.095], "rough": 0.9, "surface": "grass", "texture_set": "soil_bed"},
     # roundabout centre under the viaduct: loose grey-beige river stones / coarse gravel on a slope (Mapillary CC BY-SA

@@ -29,12 +29,10 @@ SPRIG_CELL_M = 0.30         # m per sprig atlas cell (square)
 
 # leaf colour (sRGB), leaf length m, leaf width / length, drawing kind
 SPECIES = {
-    # Berberis thunbergii 'Atropurpurea': obovate 1.2-3.2 cm leaves in rich burgundy-crimson / purple-red with
-    # brighter copper-red outer shoots; slightly larger clustered twigs and lower shell coverage (0.56-0.60) so gaps
-    # read as real foliage rather than a solid bark-wrapped block.
-    "berberis": dict(col=(96, 32, 34), alt=[((124, 42, 36), 0.22), ((66, 22, 26), 0.28)], leaf=(0.015, 0.034),
+    # Dark burgundy leaves with muted copper tips (WORKING_VALUE, Bieżeństwa CC0 reference and Unity PC High).
+    "berberis": dict(col=(86, 47, 48), alt=[((105, 59, 56), 0.22), ((60, 35, 38), 0.28)], leaf=(0.015, 0.034),
                      ratio=0.58, kind="obovate", clumps=165, per_clump=(7, 12), cover=0.58,
-                     tip=((168, 72, 48), 0.42), deep=0.52, sprig_base=0.72, sprig_peaks=(4, 8), sprig_twigs=(2, 5)),
+                     tip=((125, 77, 63), 0.42), deep=0.52, sprig_base=0.72, sprig_peaks=(4, 8), sprig_twigs=(2, 5)),
     # Ligustrum vulgare: lanceolate 3-5 cm, dark glossy green, opposite pairs
     "privet": dict(col=(54, 72, 36), alt=[((70, 88, 42), 0.2), ((40, 56, 30), 0.25)], leaf=(0.028, 0.05),
                    ratio=0.38, kind="lanceolate", clumps=150, per_clump=(6, 10), cover=0.62),
