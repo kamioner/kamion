@@ -213,11 +213,14 @@ def test_verge_atlas_has_distinct_growth_forms_and_the_scatter_has_no_rhythm():
     assert cnt.var() > 2.5 * cnt.mean() and (cnt == 0).mean() > 0.3           # stands and stretches without any
     wins = [[q for q in picks[i:i + 40] if q not in VF.GRASS] for i in range(0, len(picks) - 40, 40)]
     assert len({max(set(w), key=w.count) for w in wins if len(w) >= 10}) >= 3     # another forb's stand further on
-    # scatter: slots on the global chainage, kept by a density with bare stretches
-    pos = [sc for sc, q in VF._slots(0.0, 600.0, "c7:R", "e")
-           if VF._h("c7:R", "e", q, "k") < VF._density("c7:R", "e", sc) * VF.RATE_EDGE * VF.SLOT_M]
+    # Spatial clustering is independent of which plant grows in a colony.
+    sec = VF._Sec(np.array([[[0.0, 0, 0], [0.0, 1, 0]], [[600.0, 0, 0], [600.0, 1, 0]]]))
+    active = np.array([True])
+    pos = sorted(sc for sc, *_ in VF._clusters(0.0, 600.0, "c7:R", "e", VF.CL_PROB_EDGE, VF.CL_N_EDGE, sec, active))
+    counts = np.histogram(pos, bins=np.arange(0.0, 602.0, 2.0))[0]
     gaps = np.diff(pos)
-    assert len(pos) > 150 and np.std(gaps) / np.mean(gaps) > 1.0 and gaps.max() > 6.0      # Poisson = 1.0; clusters > 1
+    assert len(pos) > 150 and counts.var() > 2.5 * counts.mean()
+    assert np.std(gaps) / np.mean(gaps) > 1.0 and ((gaps >= 6.0) & (gaps <= 20.0)).any()
     sc = np.array([VF._scale(("k", i)) for i in range(2000)])
     assert sc.min() >= VF.SCALE[0] and sc.max() <= VF.SCALE[1] and sc.min() < 0.7 and sc.max() > 1.3
 
