@@ -103,6 +103,34 @@ def test_build_respects_hgv_exempt_and_multi_ways():
     assert t["unmapped_restrictions"] == [3]
 
 
+def test_no_u_turn_same_way_split_at_via_keeps_straight_on():
+    # review s25b #2: one two-way OSM way split at via into two edges -> 2 bans (each edge back onto itself), not 4
+    nodes = [{"id": "n1", "x": 0.0, "y": 0.0, "osm_node": 1},
+             {"id": "n2", "x": 100.0, "y": 0.0, "osm_node": 2},
+             {"id": "n3", "x": 200.0, "y": 0.0, "osm_node": 3}]
+    edges = [_edge("w20:1-2", "n1", "n2", [[0, 0], [100, 0]], 20, highway="secondary"),
+             _edge("w20:2-3", "n2", "n3", [[100, 0], [200, 0]], 20, highway="secondary")]
+    rows = [{"id": 1, "restriction": "no_u_turn", "from_way": 20, "to_way": 20, "via_node": 2}]
+    t = brg.build({"nodes": nodes, "edges": edges}, (0.0, 0.0), rows)
+    assert t["restrictions"] == [(0, 1, 0, 0), (1, 1, 1, 0)]
+    assert not any(f != to for f, _, to, _ in t["restrictions"])   # straight through allowed both ways
+    assert [tuple(r) for r in brg.parse(brg.serialize(t))["restrictions"]] == t["restrictions"]   # KRTG keeps 2
+
+
+def test_no_u_turn_dual_carriageway_bans_cross_over():
+    # dual carriageway: one-way way 30 in, one-way way 31 out at via node 2; side road 32 keeps working
+    nodes = [{"id": "n1", "x": 0.0, "y": 0.0, "osm_node": 1},
+             {"id": "n2", "x": 100.0, "y": 0.0, "osm_node": 2},
+             {"id": "n3", "x": 0.0, "y": 10.0, "osm_node": 3},
+             {"id": "n4", "x": 100.0, "y": 100.0, "osm_node": 4}]
+    edges = [_edge("w30:1-2", "n1", "n2", [[0, 0], [100, 0]], 30, highway="primary", oneway="yes"),
+             _edge("w31:2-3", "n2", "n3", [[100, 0], [0, 10]], 31, highway="primary", oneway="yes"),
+             _edge("w32:2-4", "n2", "n4", [[100, 0], [100, 100]], 32, highway="residential")]
+    rows = [{"id": 1, "restriction": "no_u_turn", "from_way": 30, "to_way": 31, "via_node": 2}]
+    t = brg.build({"nodes": nodes, "edges": edges}, (0.0, 0.0), rows)
+    assert t["restrictions"] == [(0, 1, 1, 0)]
+
+
 def test_filter_and_write_turn_restrictions_roundtrip(tmp_path):
     g = _sample_graph()
     r_in = brg.parse_osm_restriction_relation(

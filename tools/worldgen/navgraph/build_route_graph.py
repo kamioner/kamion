@@ -542,6 +542,11 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
             for t in te:
                 if f == t and kind != "no_u_turn":
                     continue
+                # no_u_turn on one OSM way split at via: only in-edge -> the same edge back is a U-turn; two different
+                # edges of the same way are its straight arms (review s25b #2). Dual carriageways (different ways) keep
+                # the cross product.
+                if kind == "no_u_turn" and f != t and edges[f]["osm_way"] == edges[t]["osm_way"]:
+                    continue
                 restr.append((f, via, t, 0 if kind.startswith("no_") else 1))
     restr = sorted(set(restr))
     t = {"names": names, "nodes": nodes, "edges": edges, "restrictions": restr, "unmapped_restrictions": unmapped,

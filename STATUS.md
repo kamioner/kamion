@@ -416,3 +416,8 @@
 ### codex-review-s25b — zakończone
 - 33 scalenia, 2 ważne i 2 drobne. Zestawy celowane 152/152, integracyjne 164/164, obowiązkowe budżety 62/62. Raport i dowody w artifacts/codex-review-s25b. Odbiór aktualnej grafiki i C#/HLSL pozostaje UNVERIFIED.
 - Następny krok dla lidera: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-review-s25b/probe.py`.
+
+## agy-uturn-krtg-s25 (2026-11-28)
+- Poprawka no_u_turn (ten sam way podzielony w via -> tylko zawracanie na tej samej krawedzi) + 2 testy; 11 passed.
+- build_route_graph --all: 181 -> 181 zakazow, 0/54 *_route.bytes zmienionych. Raport: artifacts/agy-uturn-krtg-s25/WYNIKI.md
+- Nastepny krok: review + merge galezi agy-uturn-krtg-s25.
