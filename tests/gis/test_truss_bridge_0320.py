@@ -281,7 +281,16 @@ def test_tykocin_square_objects():
     assert gilt[:, 0].mean() < TY.MONUMENT_EN[0] - 0.6 and gilt[:, 1].mean() < TY.MONUMENT_EN[1] - 0.3
     assert gilt[:, 2].max() - 104.0 > r["monument"]["height_m"] - 0.3
     low = {m for layer, m, *_ in buf.parts if layer == "buildings_low"}
-    assert not low & {TY.GILT, TY.IRON, TY.STONE, "bench_wood"}
+    assert not low & {TY.GILT, TY.IRON, TY.STONE, TY.PLATE, "bench_wood"}
+    notice_v, notice_t = next((v, t) for layer, m, v, t, _ in buf.parts if layer == "buildings" and m == TY.PLATE)
+    normal = np.cross(notice_v[notice_t[:, 1]] - notice_v[notice_t[:, 0]],
+                      notice_v[notice_t[:, 2]] - notice_v[notice_t[:, 0]])
+    assert (normal[:, :2] @ TY.MONUMENT_FORWARD > 0).all()
+    ink = buf.cols[("buildings", TY.PLATE)]
+    assert (ink[:, 3] == 1).all() and len(np.unique(ink[:, :3], axis=0)) >= 8
+    paper = ink[::4, 0] == .40
+    page_centres = np.sort(notice_v.reshape(-1, 4, 3)[paper, :, 0].mean(1) - TY.MONUMENT_EN[0])
+    assert np.allclose(page_centres, [-1.92, -1.40, -.226, .226, 1.91])
     # weathering / wear travels in COLOR_0 (a = 1) on the stone, the bench wood and the flowers - in both LODs
     for layer in TY.LAYERS:
         for mat in (TY.SAND, TY.WOOD, TY.FLOWERS):

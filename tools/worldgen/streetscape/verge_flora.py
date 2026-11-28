@@ -262,6 +262,65 @@ def ditch_colours(col, hf, secs, report=None):
     return c
 
 
+def median_colours(col, hf, origin, overrides, guardrail_runs, carriage, report):
+    """Paint pockets of damp and dry sward on the existing terrain between paired ground rails."""
+    import shapely
+    from shapely.geometry import LineString
+
+    from .vegetation import _vnoise as ground_noise
+
+    pairs = [o["ways"] for o in overrides if o.get("kind") == "median_sward"]
+    if col is None or not pairs:
+        return col
+    rails = []
+    for run in guardrail_runs:
+        pts = np.asarray(run["pts"])
+        if len(pts) >= 2:
+            rails.append((run["key"], LineString(pts[:, :2]), not pts[:, 3].any()))
+
+    # The rail emitter puts the grass side on the right of the emitted post line.
+    # WORKING_VALUE: an 8 m reach handles this narrow separator; inset the paint
+    # from the posts by 0.65 m and leave a fade at the ends of the paired runs.
+    swaths = {}
+    for key, line, on_ground in rails:
+        if on_ground and key.endswith(":median"):
+            way = key.split(":")[1]
+            swaths.setdefault(way, []).append(line.buffer(-8.0, single_sided=True))
+    patches = []
+    for a, b in pairs:
+        left = shapely.union_all(swaths.get(f"w{a}", []))
+        right = shapely.union_all(swaths.get(f"w{b}", []))
+        patches.append(left.intersection(right))
+    corridor = shapely.union_all(patches).buffer(-.65)
+    if not corridor.is_empty:
+        keepout = [line.buffer(.65) for _, line, _ in rails if line.distance(corridor) < .65]
+        corridor = corridor.difference(shapely.union_all([carriage.buffer(.75), *keepout]))
+    report["median_sward"] = {"area_m2": round(corridor.area, 1), "nodes": 0}
+    if corridor.is_empty:
+        return col
+
+    xmin, ymin, xmax, ymax = corridor.bounds
+    i = np.arange(max(0, math.ceil(xmin - hf.x0)), min(col.shape[1], math.floor(xmax - hf.x0) + 1))
+    j = np.arange(max(0, math.ceil(hf.y1 - ymax)), min(col.shape[0], math.floor(hf.y1 - ymin) + 1))
+    ii, jj = np.meshgrid(i, j)
+    e, n = hf.x0 + ii, hf.y1 - jj
+    active = shapely.contains_xy(corridor, e, n) & (col[jj, ii, 2] <= .8)
+    i, j, e, n = ii[active], jj[active], e[active], n[active]
+    if not len(e):
+        return col
+    fade = np.minimum(shapely.distance(shapely.points(e, n), corridor.boundary) / .65, 1.0)
+    x, y = origin
+    damp, dry = np.array([
+        [ground_noise(x + a, y + b, 4.5, "median-damp"), ground_noise(x + a, y + b, 2.3, "median-dry")]
+        for a, b in zip(e, n)
+    ]).T
+    c = np.array(col, copy=True)
+    c[j, i, 1] = np.minimum(1.0, c[j, i, 1] + fade * .43 * np.clip((damp - .38) / .62, 0, 1))
+    c[j, i, 2] = np.minimum(.8, c[j, i, 2] + fade * .48 * np.clip((dry - .45) / .55, 0, 1))
+    report["median_sward"]["nodes"] = int(np.count_nonzero((c[j, i] != col[j, i]).any(axis=1)))
+    return c
+
+
 # ------------------------------------------------------------------------------------------------ geometry
 def _fol(nrm, occ):
     n = np.asarray(nrm, float)

@@ -1157,6 +1157,11 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
             w.verge_flora = True
         w.stats["field_crops"] = _crep["field_crops"]
         log("field crops (ADR 0334 r3)", w.stats["field_crops"])
+    if not os.environ.get("WORLDGEN_NO_VERGE_FLORA"):
+        st["col"] = VF.median_colours(st["col"], w.hf, w.origin, w.net.authored,
+                                      st["report"]["furniture"]["guardrail_runs"], st["carriage"], w.stats)
+        if "median_sward" in w.stats:
+            log("median sward", w.stats["median_sward"])
     if "barn_yards" in st["report"]:
         from streetscape import barn_yards as BY
         barn_rep = st["report"]["barn_yards"]
@@ -1331,6 +1336,8 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         "chunks": chunks_meta, "sources_sha256": srcs,
         "overrides_applied": w.net.overrides_applied, "overrides_stale": w.net.overrides_stale,
     }
+    if "median_sward" in w.stats:
+        manifest["median_sward"] = w.stats["median_sward"]
     if mixed_sidewalks:
         manifest["materials"] = {**manifest["materials"],
                                  "sidewalk_paving": {**MATERIALS["sidewalk_paving"], "mixed_sidewalks": True},

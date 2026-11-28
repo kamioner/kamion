@@ -9,7 +9,7 @@ Monument of Stefan Czarniecki (sandstone, 1762): the stone parts - steps, block,
 figure with the gilt mace - are the hero asset art-source/world/landmarks/tykocin_czarniecki (Blender generator
 tools/blender/world/landmarks/make_czarniecki.py: voxel-fused sculpt, LOD0 / LOD1, weathering baked into COLOR_0).
 This module places it and adds what is thin iron or stands beside it: the picket fence on the platform with its
-blank notice boards, the four stone posts with the chain, the planters with begonias. References: Wikimedia Commons
+framed notice boards, the four stone posts with the chain, the planters with begonias. References: Wikimedia Commons
 "Tykocin pomnik Stefana Czarnieckiego 01 / 05 / 08" (CC BY-SA 4.0), "Tykocin, pomnik Stefana Czarnieckiego, 1762 01"
 (CC BY-SA 3.0 pl), "Mglisty poranek na placu Czarnieckiego w Tykocinie z pomnikiem" (CC BY 4.0) - reference only,
 manifest in Data/raw/refs/tykocin-rynek-commons. Sizes WORKING_VALUE; the facing (south) is ESTIMATED from the light
@@ -54,7 +54,7 @@ STONE, IRON, GILT = "plinth_grey", "fence_anthracite", "monument_gilt"
 SAND = "monument_sandstone_aged"      # hero asset stone: COLOR_0 = weathering tint / 2 (facade_tint)
 WOOD = "wood_planks_bench"            # dark stained slats / planter boards: COLOR_0 = wear tint / 2
 FLOWERS = "planter_flowers"           # foliage set, COLOR_0 = blossom / leaf colour / 2
-PLATE = "plaster_white"               # blank notice boards on the fence (lettering omitted)
+PLATE = "monument_notice"
 PLATFORM_TOP, FENCE_HALF, FENCE_H = 0.42, 2.20, 1.25
 # planters with red begonias round the monument: (right, forward) of the box centre in the monument frame.
 # plaza-barn-fix-s24 (critic s24 day 27): the boxes were 1.1-1.2 m and stood out by the chain posts; the Commons photos
@@ -143,6 +143,46 @@ def hero():
     return out, json.loads((HERO_DIR / f"{HERO}_meta.json").read_text(encoding="utf-8"))
 
 
+def _notices(acc, layer, front, r, f, up, h0):
+    """Front elevation from Commons 01: two pages in a dark frame, two small plates to the viewer's left, one right.
+
+    Dimensions and ink tones are WORKING_VALUE. The rules represent the typesetting at driving distance.
+    """
+    def face(c, x, y, hw, hh, depth, tone):
+        p = c + r * x + up * y + f * depth
+        a, b = r * hw, up * hh
+        acc.quad(layer, PLATE, p + a - b, p - a - b, p - a + b, p + a + b, col=(*tone, 1.0))
+
+    def rules(c, y, widths, hw, row, depth):
+        for i, width in enumerate(widths):
+            face(c, hw * (1 - width), y - i * row, hw * width, .0028, depth, (.23, .235, .23))
+
+    centre = front + up * (h0 + .77)
+    acc.box(layer, IRON, centre, r * .53, f * .014, up * .30)
+    face(centre, 0, 0, .495, .264, .015, (.22, .225, .22))
+    for side in (-1, 1):
+        page = centre + r * side * .226
+        face(page, 0, 0, .203, .221, .016, (.40, .393, .365))
+        face(page, 0, .173, .135, .007, .017, (.16, .16, .15))
+        rules(page, .135, (1, .96, .86, 1, .91, .66), .163, .024, .017)
+        if side == -1:
+            face(page, -.072, .055, .088, .055, .018, (.325, .29, .21))
+            rules(page, -.054, (1, .90, .97, .67), .16, .026, .017)
+        else:
+            rules(page, -.048, (.96, 1, .87, .97, 1, .74), .163, .024, .017)
+
+    for off, hw, hh, height, accent in (
+        (1.92, .245, .164, .90, (.25, .095, .075)),
+        (1.40, .105, .151, .90, (.11, .20, .24)),
+        (-1.91, .242, .160, .89, (.10, .18, .23)),
+    ):
+        c = front + r * off + up * (h0 + height)
+        acc.box(layer, IRON, c, r * hw, f * .009, up * hh)
+        face(c, 0, 0, hw - .009, hh - .009, .010, (.40, .414, .416))
+        face(c, 0, .068, min(.036, .28 * hw), .022, .011, accent)
+        rules(c, .020, (.74, .95, 1, .86, .54), hw * .73, .021, .011)
+
+
 def _monument(acc, layer, at, z):
     low = layer == "buildings_low"
     f, r, up = MK.frame(MONUMENT_FORWARD)
@@ -185,17 +225,8 @@ def _monument(acc, layer, at, z):
         if np.dot(np.cross(d, up), n) < 0:                     # keep the first face of every picket turned outwards
             T = [[t[0], t[2], t[1]] for t in T]
         acc.add(layer, IRON, np.array(V), T)
-    # blank notice boards on the front of the fence (Commons 01: small plates and a framed double board)
-    front = np.r_[at, 0.] + f * (FENCE_HALF + .03)
-    for off, hw, hh, zc, framed in ((-1.30, .17, .12, .80, False), (-.80, .08, .11, .80, False), (.0, .36, .21, .74, True),
-                                    (1.36, .16, .12, .82, False)):
-        c = front + r * off + up * (h0 + zc)
-        if framed:
-            acc.box(layer, IRON, c, r * (hw + .04), f * .014, up * (hh + .04))
-            for sg in (-1., 1.):
-                acc.box(layer, PLATE, c + r * sg * hw * .5 + f * .016, r * (hw * .5 - .03), f * .004, up * (hh - .03))
-        else:
-            acc.box(layer, PLATE, c, r * hw, f * .006, up * hh)
+    front = np.r_[at, 0.] + f * (FENCE_HALF + .02)
+    _notices(acc, layer, front, r, f, up, h0)
     # four stone posts with the chain hanging between them
     posts = [at + r[:2] * sx * 3.1 + f[:2] * sy * 3.1 for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     for k, c in enumerate(posts):

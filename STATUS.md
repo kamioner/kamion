@@ -469,3 +469,8 @@
 
 - Krok 1. Obejrzano kadry High clear/overcast obu kamer i zdjęcie Commons. Tablice generuje tykocin_rynek_0320.py. Pas można wzbogacić maską koloru istniejącego terenu, wyznaczoną przez linie obu barier.
 - Następny krok: `Get-Content tools/worldgen/streetscape/verge_flora.py; Get-Content tools/worldgen/streetscape/tykocin_rynek_0320.py`.
+
+### codex-critic-p2-s25 — generatory
+
+- Krok 2. Dodano maskę G/B terenu istniejącego pasa S8, ograniczoną przez parę fizycznych barier i obrys jezdni. Tablice na Rynku mają ciemne ramki, dwie strony i trzy boczne lica z układem informacji.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_banks_verges_0324.py tests/gis/test_truss_bridge_0320.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

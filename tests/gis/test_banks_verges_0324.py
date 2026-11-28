@@ -95,6 +95,34 @@ def test_verge_flora_flat_verge_has_no_tall_grass_and_skips_culled_stations():
     assert buf.parts[-1].V[:, 0].min() > 15 * 2.0 - 1.2
 
 
+def test_median_sward_only_paints_between_paired_ground_rails():
+    from types import SimpleNamespace
+
+    hf = SimpleNamespace(x0=0, y1=10)
+    col = np.zeros((11, 41, 4), dtype=np.float32)
+    col[4:6, 7:10, 2] = 1.0
+    overrides = [{"kind": "median_sward", "ways": [11, 12]}]
+    runs = [
+        {"key": "c:w11:1-2:R:median", "pts": [(2, 8, 0, 0), (38, 8, 0, 0)]},
+        {"key": "c:w12:3-4:L:median", "pts": [(38, 2, 0, 0), (2, 2, 0, 0)]},
+        {"key": "authored", "pts": [(20, 2, 0, 0), (20, 8, 0, 0)]},
+    ]
+    paved = shapely.box(27, 3, 29, 7)
+    rep = {}
+    painted = VF.median_colours(col, hf, (769803, 596223), overrides, runs, paved, rep)
+    j, i = np.where(np.any(painted != col, axis=-1))
+    assert rep["median_sward"]["nodes"] == len(i) > 40
+    assert i.min() >= 3 and i.max() <= 37
+    assert j.min() >= 3 and j.max() <= 7
+    assert 20 not in i and not np.isin(i, [27, 28, 29]).any()
+    assert np.array_equal(painted[4:6, 7:10], col[4:6, 7:10])
+    assert np.array_equal(painted[..., [0, 3]], col[..., [0, 3]])
+    assert len(np.unique(painted[j, i, 1])) > 10 and len(np.unique(painted[j, i, 2])) > 10
+    assert VF.median_colours(col, hf, (769803, 596223), [], runs, paved, {}) is col
+    runs[0]["pts"] = [(2, 8, 0, 0), (38, 8, 0, 1)]
+    assert VF.median_colours(col, hf, (769803, 596223), overrides, runs, paved, {}) is col
+
+
 def test_ditch_becomes_terrain_with_damp_masks():
     buf = _rural_side()
     secs = VF.sections(buf.parts)
