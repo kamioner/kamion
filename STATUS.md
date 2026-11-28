@@ -473,3 +473,7 @@
 - Import knyszyn-w High: 64 fragmenty, 27 w korytarzu, 0 rozbieżności SHA-256. Pomiar: 50 atlasów, 78 692 400 B według Unity Profiler.
 - Visual QA: zapisano 8 PNG (dwie kamery, High i Ultra, clear i overcast). Sprawdzono przydatność obu kamer.
 - Następny krok: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase group` po dodaniu metody batch.
+
+## Krok 1 — grupa mipmap
+- Unity 6000.3.28f1 utworzyło TreeImpostorAlbedo przez API. Diff zawiera wyłącznie nazwę grupy i cztery wpisy OffsetGlobalLimit z biasem 0.
+- Następny krok po zmianie importera i tierów: `pwsh artifacts/codex-impostor-ultra-s25/pilot.ps1 -Phase tests`.

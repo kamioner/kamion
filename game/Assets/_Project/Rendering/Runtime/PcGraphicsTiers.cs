@@ -22,6 +22,8 @@ namespace Game.Rendering
     /// </summary>
     public static class PcGraphicsTiers
     {
+        public const string TreeImpostorAlbedoGroup = "TreeImpostorAlbedo";
+
         /// <summary>null = automatic (desktop player only); true = also in the editor (visual QA preview); false = off.</summary>
         public static bool? ForceEnabled;
 
