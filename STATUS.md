@@ -472,3 +472,7 @@
 ### codex-contact-shadow-r2-s25 — dane r2
 - Krok 2. Wzmocniono szerokie AO kontenerów, podłogi naczep i stopy latarni stojących na gruncie. Model CIE w +0,50 m daje 18,8 → 37,7% dla kontenera 20′ i 38,5 → 49,5% dla naczepy. Dodano asercje profilu i zaniku.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_vehicle_contact.py tests/gis/test_yard_wear.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
+
+### codex-contact-shadow-r2-s25 — próbka i audyt eksportu
+- Krok 3. Przygotowano odtwarzalną scenę kontrolną w DrivingLab i albedo ze skanu Behaton High. Wersjonowany GLB C ma kontener sprzed opcji A i brak cienia latarni. Dane C wskazują `lamp_9m` w pobliżu kamery Andersa.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-contact-shadow-r2-s25/run-fixture.ps1` (komenda czeka na slot heavy).
