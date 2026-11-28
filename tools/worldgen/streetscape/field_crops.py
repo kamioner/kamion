@@ -58,7 +58,7 @@ MAIZE_EDGE_KEEP = (0.42, 0.96)   # share of edge cards kept at the stop .. insid
 MAIZE_EDGE_JITTER_M = (0.30, 0.36)  # across, along; either way
 MAIZE_EDGE_TURN = 0.78           # rad, either way
 MAIZE_EDGE_CROSS = 0.16          # edge cards with a short card across
-MAIZE_STRAY_D_M = 1.7            # edge cards this close to the stop put plants in front of the line
+MAIZE_STRAY_D_M = 1.7            # only these edge cards can produce a shorter plant towards the stop
 MAIZE_STRAY_N = 0.62             # at most one plant per accepted edge card
 MAIZE_STRAY_OUT_M = (0.25, 0.85) # metres towards the stop
 MAIZE_STRAY_W_M = VA.MAIZE_CELL_M / VA.MAIZE_EDGE_PLANTS
@@ -144,12 +144,8 @@ class _Ground:
     def z(self, P):
         return PV.bilinear(self.zc, self.hf, P[:, 0], P[:, 1])
 
-    def unblocked_base(self, A, B):
-        """Test the endpoints and the cells traversed by each card's base on the 1 m mask."""
-        i, j, inside = self._base_cells(A, B)
-        return (inside & ~self.blocked[j, i]).all(axis=1)
-
     def arable_base(self, A, B):
+        """Test the ends and every raster cell traversed by each card's base on the 1 m masks."""
         i, j, inside = self._base_cells(A, B)
         ok = inside & (self.b[j, i] >= ARABLE_B)
         if self.blocked is not None:

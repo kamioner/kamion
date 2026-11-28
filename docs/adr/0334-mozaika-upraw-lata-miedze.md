@@ -511,3 +511,10 @@ Ocena wzrokowa (`grid_4b_dw.jpg`, `sbs_before4b/`): z wnętrza łanu (`f3_maize_
 zygzaki kart nadal czytelne, ale bez szerokich pasów gołej ziemi; z boku (`f3_maize_cross`) brzeg bez paneli z przerwami,
 pojedyncze rośliny przed linią. Otwarte: zygzak kart z góry przy stromym widoku (wzór „jodełki”), tekstura łanu z bliska.
 Testy: `test_fields_r4_0334` + r3 + 0334 zielone (budżet / ha 6 200, rzędy ≤ 1,5 m).
+
+### r5 (2026-11-28, krytyka fali 14, knyszyn-w)
+
+- Karty wewnątrz łanu nadal stoją w rzędach co 1,5 m. Każda dostaje deterministyczne przesunięcie w obu osiach, niezależny obrót, nachylenie górnej krawędzi oraz drobne odchylenie wierzchołka. Przerwy w rzędzie i ukośne karty zmieniają rytm siatki. W atlasie każda wiecha ma własną wysokość, a różnicę jasności między dwiema warstwami liści zmniejszono. Parametry wyglądu to `WORKING_VALUE`.
+- W strefie 4 m maleją wysokość i gęstość, rośnie udział kart z pojedynczymi roślinami. Krótka roślina może wyrosnąć bliżej granicy tylko przy zachowanej karcie brzegowej. Po przesunięciu i obrocie podstawa musi przejść przez komórki orne wolne od przeszkód, a próbki wzdłuż podstawy muszą pozostać w pasie macierzystym. Sprawdzane są także karty poprzeczne i krótkie rośliny.
+- Pięć zielonych brył na ściernisku w `dk65-polna` zidentyfikowano po UV i rzucie GLB fali 14 jako wrotycz. Jego komórkę atlasu przemalowano na luźne łodygi z osobnymi listkami i kwiatostanami. W rzucie tej samej siatki pozostały cienkie rośliny miedzy.
+- Rzut kontrolny obu kamer jest odtwarzalny przez `artifacts/codex-maize-p1-s25/projekcja.py`. Atlas i eksport zachowują rozmiar, materiał oraz dwa trójkąty na kartę. Odbiór High clear i overcast po regeneracji jest wymagany.

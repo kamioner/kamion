@@ -188,19 +188,26 @@ def _paint_tall(form, cell):
                 cell.dot(sx + rng.normal(0, r * 0.55), sy + rng.normal(0, 3.0), rng.uniform(1.6, 3.0) * S,
                          cell.col(rust * rng.uniform(0.75, 1.3)))
     elif form == "tansy":
-        # stiff leafy stems, flat-topped corymbs of yellow buttons (Tanacetum vulgare)
-        for tip, x, h, lean, bend in _stems(cell, 6, 0.55, 0.92, 3.0, np.array([70, 92, 46]), spread=0.10, lean_sd=0.10, bend_sd=0.05):
-            for t in np.linspace(0.12, 0.82, 13):            # pinnate leaves: short feathery side strokes
+        # Open stems and separated leaflets keep the baulk flowers legible against pale stubble.
+        for tip, x, h, lean, bend in _stems(cell, 4, 0.45, 0.93, 2.1, np.array([81, 95, 54]),
+                                           spread=0.22, lean_sd=0.12, bend_sd=0.06):
+            for t in np.linspace(0.13, 0.72, 8) + rng.uniform(-0.035, 0.035, 8):
                 sx, sy = _at(x, h, lean, bend, t)
-                for sg in (-1.0, 1.0):
-                    L = rng.uniform(0.05, 0.085) * cw * (1.15 - 0.5 * t)
-                    cell.leaf((sx, sy), math.pi / 2 - sg * rng.uniform(0.8, 1.3), L * 2.2, L * 0.75,
-                              cell.col(np.array([62, 92, 44]) * rng.uniform(0.85, 1.15)), droop=0.5)
-            for q in range(15):                              # the corymb: a flat plate of buttons
-                bx = tip[0] + rng.normal(0, 0.050) * cw
+                sg = rng.choice((-1.0, 1.0))
+                L = rng.uniform(0.07, 0.15) * cw * (1.2 - 0.65 * t)
+                dx, dy = sg * L, L * rng.uniform(0.20, 0.55)
+                leaf = cell.col(np.array([76, 99, 51]) * rng.uniform(0.85, 1.15))
+                cell.stroke([(sx, sy), (sx + dx, sy + dy)], 1.6 * S, 0.8 * S, leaf)
+                for t_leaf in (0.27, 0.48, 0.67, 0.83):
+                    bx, by = sx + dx * t_leaf, sy + dy * t_leaf
+                    for side in (-1.0, 1.0):
+                        cell.leaf((bx, by), math.atan2(dy, dx) + side * 0.78,
+                                  L * (0.31 - 0.20 * t_leaf), L * 0.075, leaf)
+            for q in range(9):                               # the corymb: a loose group of buttons
+                bx = tip[0] + rng.normal(0, 0.036) * cw
                 by = tip[1] + rng.uniform(-0.012, 0.022) * rh
                 cell.stroke([_at(x, h, lean, bend, 0.9), (bx, by)], 1.3 * S, 1.0 * S, cell.col((84, 100, 50)))
-                cell.dot(bx, by, rng.uniform(3.0, 4.2) * S, cell.col(np.array([172, 148, 56]) * rng.uniform(0.88, 1.08), 1.0))
+                cell.dot(bx, by, rng.uniform(2.5, 3.7) * S, cell.col(np.array([168, 147, 66]) * rng.uniform(0.88, 1.08), 1.0))
     elif form == "yarrow":
         # thin stems, feathery leaves, white flat umbels (Achillea / Daucus)
         _fan(cell, 25, 0.05, 0.20, 3.6, 0.10, 0.4, 0.0, spread=0.8)
