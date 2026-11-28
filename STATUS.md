@@ -248,3 +248,8 @@
 - Weryfikacja końcowa: 113 testów zielonych. Most 26 170/5 318 → 26 302/5 434 tris w porównaniu na tym samym profilu. Cztery łączniki z podparciem, 95 próbek W-beam na nawierzchni. Korpus kościoła 5 304/206 → 82/82 tris. Obejrzano rzut geometrii przed i po.
 - Raport i dowody: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-tykocin-p1-s25\WYNIKI.md`. Unity pozostaje do odbioru po fali 15 (High clear i overcast).
 - Następny krok lidera w jego worktree: `git merge --no-ff codex-tykocin-p1-s25`, potem zaplanowana regeneracja `tykocin` i odbiór z obu kamer.
+
+### codex-maize-p1-s25 — kukurydza w knyszyn-w
+
+- Obejrzano cztery archiwalne klatki High. `codex-gen-fix-s25` sprawdza maskę przeszkód, ale kod pojedynczych roślin nadal dopuszcza pas sąsiedniej uprawy lub margines przy `B >= 0.5`.
+- Następny krok: `rg -n 'MAIZE_ZIGZAG|MAIZE_STRAY|_maize_edge|_paint_maize' tools/worldgen/streetscape` i wdrożenie urozmaicenia kart z kontrolą przynależności do pasa.
