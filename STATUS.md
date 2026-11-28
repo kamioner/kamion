@@ -490,3 +490,6 @@
 
 - R2. EditMode Win64 (kod 0, 209.73 s). editmode-20261128-214128.xml odczyt XML: 1703 razem, 1581 zaliczonych, 0 błędów, 122 pominiętych.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Pc -Lighting clear -BuildTarget Win64`.
+
+- R2. Obejrzano cztery pary PNG. Śledzona scena z odtworzonym TRAKT wyświetla lusterka, lecz wybrane kamery nadal nie pokazują bryły ani deski. Pomiar: 97/97 local fileID prefab brak w świeżo wygenerowanym TRAKT przy zgodnym GUID.
+- Następny krok pod slotem heavy: `pwsh scripts/build-lab.ps1 -SkipAudio -BuildTarget Win64`, następnie visual QA i PlayMode na scenie zapisanej przez generator.
