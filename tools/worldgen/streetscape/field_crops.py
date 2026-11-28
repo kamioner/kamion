@@ -31,19 +31,18 @@ MAT = VF.MAT
 MAIZE_ROW_M = 0.75               # the shader's row period (KamionFieldMosaic: KFBand(rc + 0.375, 0.75, ...))
 MAIZE_CARD_ROWS = 2              # r4b: a card row every 2nd crop row (1.5 m; r3/r4: every 3rd, 2.25 m - from the cab the
                                  # rows seen along their length were flat walls with ground between, from above a maze)
-MAIZE_CARD_TURN = 0.10           # r4b: rad, each row card turned about its middle - no two neighbours on one plane
+MAIZE_CARD_TURN = 0.42           # radians from the row, sampled independently for each card
+MAIZE_ROW_JITTER_M = (0.055, 0.48)  # across, along; the footprint still follows the planted row
+MAIZE_ROW_KEEP = 0.97
 MAIZE_CARD_L = 2 * VA.MAIZE_CELL_M
-MAIZE_H = (2.05, 2.40)           # WORKING_VALUE: fodder maize in mid-August, Podlasie
+MAIZE_H = (2.00, 2.48)           # WORKING_VALUE: fodder maize in mid-August, Podlasie
 MAIZE_SINK_M = 0.10
 MAIZE_ROAD_RANGE_M = 220.0
 MAIZE_SEAM_CLEAR_M = 1.6         # off the strip seam (baulk half-width <= 1.3 m + the thinning crop) - r4b: fallback only
 MAIZE_BAULK_GAP_M = 0.25         # r4b: cards this far off the shader's baulk edge (the outer plants lean over it)
 MAIZE_BLOCK_CLEAR_M = 2.8        # off the block border (grass strip / field track)
 MAIZE_ROAD_CLEAR_M = 5.0
-MAIZE_CROSS_SHARE = 0.20         # row cards with a cross card towards the next card row
-MAIZE_ZIGZAG_M = 0.40            # card ends this far off the row line, alternately: no card is edge-on to a view along
-                                 # the rows (render review r3: from 14 m up the edge-on rows vanished and only the
-                                 # cross cards showed - a hedge maze)
+MAIZE_CROSS_SHARE = 0.16         # row cards with an oblique card in the gap to the next card row
 MAIZE_OCC = (0.50, 1.0)          # foot (deep in the crop) .. top
 # r4 (critic s24 wave 11 "pionowe płaskie ściany bloków", dw671-tykocin-03 edge-north): the stand ended in a flat wall
 # of 3.2 m cards - the side of the outermost card row, the cross cards facing out of a cut, and every row stopping on
@@ -51,20 +50,19 @@ MAIZE_OCC = (0.50, 1.0)          # foot (deep in the crop) .. top
 # corridor with the painted rows on the ground). Within MAIZE_EDGE_M of a real stop (a baulk, the block border, a road,
 # the end of the card range, the end of the arable ground) a card is split into single-cell cards of uneven height
 # (MAIZE_EDGE_H x the stand), thinned towards the stop (MAIZE_EDGE_KEEP), jittered and turned off the row line,
-# leaning out; the outermost show the atlas edge cell (single plants, hanging leaves) and a few plants stand in front
-# of the line (strays, MAIZE_STRAY_*). No cross cards there. All WORKING_VALUE (render review on the control cameras).
+# leaning out; the outermost show the atlas edge cell (single plants, hanging leaves). A few shorter plants
+# grow closer to the stop than their parent card, within the same crop. All WORKING_VALUE.
 MAIZE_EDGE_M = 4.0               # edge zone: ~2 card rows (~7 crop rows) - through a thinned outer row the next one shows
-MAIZE_EDGE_H = (0.70, 1.0)       # height factor at the stop .. MAIZE_EDGE_M inside
-MAIZE_EDGE_KEEP = (0.60, 1.0)    # share of edge cards kept at the stop .. inside
-MAIZE_EDGE_JITTER_M = 0.22       # off the row line, either way
-MAIZE_EDGE_TURN = 0.33           # rad, either way
-MAIZE_EDGE_CELL_D_M = 1.4        # closer than this to the stop: mostly the edge cell (single plants)
-MAIZE_EDGE_CROSS = 0.22          # edge cards with a short card across (a plant group, not a face)
-MAIZE_STRAY_D_M = 1.7            # edge cards this close to the stop put plants in front of the line
-MAIZE_STRAY_N = (0.45, 0.12)     # P(>= 1 stray), P(2 strays) per such card
-MAIZE_STRAY_OUT_M = (0.3, 1.4)   # metres in front of the line
+MAIZE_EDGE_H = (0.55, 1.0)       # height factor at the stop .. MAIZE_EDGE_M inside
+MAIZE_EDGE_KEEP = (0.42, 0.96)   # share of edge cards kept at the stop .. inside
+MAIZE_EDGE_JITTER_M = (0.30, 0.36)  # across, along; either way
+MAIZE_EDGE_TURN = 0.78           # rad, either way
+MAIZE_EDGE_CROSS = 0.16          # edge cards with a short card across
+MAIZE_STRAY_D_M = 1.7            # only these edge cards can produce a shorter plant towards the stop
+MAIZE_STRAY_N = 0.62             # at most one plant per accepted edge card
+MAIZE_STRAY_OUT_M = (0.25, 0.85) # metres towards the stop
 MAIZE_STRAY_W_M = VA.MAIZE_CELL_M / VA.MAIZE_EDGE_PLANTS
-MAIZE_STRAY_H = (1.45, 2.30)
+MAIZE_STRAY_H = (1.15, 1.75)
 BAULK_ROAD_RANGE_M = 90.0
 # r4d (render review r4c, dw671-tykocin-03 edge-north): between two maize stands beyond BAULK_ROAD_RANGE_M the baulk
 # was a bare painted band between two walls of cards ("koleiny / miedze jak namalowane paski"). A baulk with maize on
@@ -97,8 +95,8 @@ def _quads(A, B, h, lean, uv, nrm, occ0, occ1):
     """Vertical cards from foot points A to B (N, 3), height h (N,), top shifted by lean (N, 2); uv (N, 4) =
     (u0, u1, v0, v1). Returns V (4N, 3), UV (4N, 2), C (4N, 4), T (2N, 3)."""
     n = len(A)
-    top = np.column_stack([lean, h])
-    V = np.stack([A, B, A + top, B + top], axis=1).reshape(-1, 3)
+    ha, hb = (h, h) if h.ndim == 1 else h.T
+    V = np.stack([A, B, A + np.column_stack([lean, ha]), B + np.column_stack([lean, hb])], axis=1).reshape(-1, 3)
     UV = np.stack([uv[:, [0, 2]], uv[:, [1, 2]], uv[:, [0, 3]], uv[:, [1, 3]]], axis=1).reshape(-1, 2)
     c0, c1 = _fol(nrm, occ0), _fol(nrm, occ1)
     C = np.stack([c0, c0, c1, c1], axis=1).reshape(-1, 4)
@@ -146,8 +144,17 @@ class _Ground:
     def z(self, P):
         return PV.bilinear(self.zc, self.hf, P[:, 0], P[:, 1])
 
-    def unblocked_base(self, A, B):
-        """Test the endpoints and the cells traversed by each card's base on the 1 m mask."""
+    def arable_base(self, A, B):
+        """Test the ends and every raster cell traversed by each card's base on the 1 m masks."""
+        i, j, inside = self._base_cells(A, B)
+        ok = inside & (self.b[j, i] >= ARABLE_B)
+        if self.blocked is not None:
+            ok &= ~self.blocked[j, i]
+        if self.off is not None:
+            ok &= ~self.off[j, i]
+        return ok.all(axis=1)
+
+    def _base_cells(self, A, B):
         delta = B - A
         origin = np.array([self.hf.x0, self.hf.y1])
         # ij rounds to the nearest sample, so cells change at half-metres. Test
@@ -163,7 +170,7 @@ class _Ground:
         mid = 0.5 * (cuts[:, 1:] + cuts[:, :-1])
         samples = A[:, None, :] + np.column_stack([cuts, mid])[..., None] * delta[:, None, :]
         i, j, inside = self.ij(samples.reshape(-1, 2))
-        return (inside & ~self.blocked[j, i]).reshape(len(A), -1).all(axis=1)
+        return tuple(arr.reshape(len(A), -1) for arr in (i, j, inside))
 
 
 def _row_point(L0, rowc, s, ox, oy):
@@ -271,27 +278,37 @@ def _maize(g, origin, rep):
         de = _edge_dist(g, Q, Lq, origin)
         return ok & (de > 0.0), de
 
-    zz = np.where((s_idx + m_idx) % 2 == 0, MAIZE_ZIGZAG_M, -MAIZE_ZIGZAG_M)
-    half = float(np.sqrt((0.5 * MAIZE_CARD_L) ** 2 - MAIZE_ZIGZAG_M ** 2))
-    A = _row_point(L0, rc - zz, sc - half, ox, oy)
-    B = _row_point(L0, rc + zz, sc + half, ox, oy)
+    hk = VG._h32(key_a, s_idx.astype(np.float64), 1043)
+    u1, u2, u3, u4, u5, u6, u7, u8 = (
+        VG._u01(VG._h32(hk.astype(np.float64), np.full(len(hk), float(q)), 1045)) for q in range(8)
+    )
+    dirv = np.column_stack([np.cos(L0["th"]), np.sin(L0["th"])])        # across the rows
+    alongv = np.column_stack([-dirv[:, 1], dirv[:, 0]])
+    Mid = _row_point(L0, rc + (2.0 * u5 - 1.0) * MAIZE_ROW_JITTER_M[0],
+                     sc + (2.0 * u6 - 1.0) * MAIZE_ROW_JITTER_M[1], ox, oy)
+    tr = (2.0 * u7 - 1.0) * MAIZE_CARD_TURN
+    hv = 0.5 * MAIZE_CARD_L * (alongv * np.cos(tr)[:, None] + dirv * np.sin(tr)[:, None])
+    A, B = Mid - hv, Mid + hv
     okA, deA = valid(A)
     okB, deB = valid(B)
-    ok = okA & okB
-    de = np.minimum(deA, deB)
-    edge = ok & (de < MAIZE_EDGE_M)
-    hk = VG._h32(key_a, s_idx.astype(np.float64), 1043)
-    u1, u2, u3, u4 = (VG._u01(VG._h32(hk.astype(np.float64), np.full(len(hk), float(q)), 1045)) for q in range(4))
-    dirv = np.column_stack([np.cos(L0["th"]), np.sin(L0["th"])])        # across the rows
+    okM, deM = valid(Mid)
+    de = np.minimum(np.minimum(deA, deB), deM)
+    inside = okA & okB & okM & (de >= MAIZE_EDGE_M)
+    # Split at the stop even if the original full card would extend beyond it.
+    edge = (okA | okB | okM) & ~inside
+
+    def valid_base(A_, B_, fids):
+        """The full base must be arable and its endpoints and interior must belong to this maize strip."""
+        keep = g.arable_base(A_, B_)
+        ix = np.flatnonzero(keep)
+        if len(ix):
+            t = np.linspace(0.0, 1.0, 13)
+            q = A_[ix, None] + t[None, :, None] * (B_[ix] - A_[ix])[:, None]
+            ok, _ = valid(q.reshape(-1, 2), np.repeat(fids[ix], len(t)))
+            keep[ix] = ok.reshape(len(ix), -1).all(axis=1)
+        return keep
 
     def put(A_, B_, h, lean, uv, nrm, occ0, occ1, tag):
-        if not len(A_):
-            return 0
-        if tag == "maize_edge" and g.blocked is not None:
-            keep = g.unblocked_base(A_, B_)
-            A_, B_, h, lean, uv, nrm, occ0, occ1 = (
-                v[keep] for v in (A_, B_, h, lean, uv, nrm, occ0, occ1)
-            )
         if not len(A_):
             return 0
         a3 = np.column_stack([A_, g.z(A_) - MAIZE_SINK_M])
@@ -304,31 +321,26 @@ def _maize(g, origin, rep):
         n = int(sel.sum())
         if not n:
             return 0
-        h = MAIZE_H[0] + (MAIZE_H[1] - MAIZE_H[0]) * u1[sel]
-        lean = dirv[sel] * ((u2[sel] - 0.5) * 0.22)[:, None]
+        h = MAIZE_H[0] + (MAIZE_H[1] - MAIZE_H[0]) * np.column_stack([u1[sel], u2[sel]])
+        lean = dirv[sel] * ((u8[sel] - 0.5) * 0.36)[:, None]
         uv, flip = _cell_uv(u3[sel], u4[sel], cells)
         nrm = np.column_stack([dirv[sel] * (np.where(flip, -0.3, 0.3))[:, None], np.ones(n)])
-        tone = 0.86 + 0.18 * u2[sel]
+        tone = 0.94 + 0.09 * u8[sel]
         return put(A_[sel], B_[sel], h, lean, uv, nrm, MAIZE_OCC[0] * tone, MAIZE_OCC[1] * tone, tag)
 
-    # r4b: every row card turned by up to MAIZE_CARD_TURN about its middle (the middle stays on the row)
-    tr = (u3 - 0.5) * 2.0 * MAIZE_CARD_TURN
-    Mid, hv = 0.5 * (A + B), 0.5 * (B - A)
-    ct, st = np.cos(tr), np.sin(tr)
-    hv = np.column_stack([hv[:, 0] * ct - hv[:, 1] * st, hv[:, 0] * st + hv[:, 1] * ct])
-    n_row = emit(Mid - hv, Mid + hv, ok & ~edge, 2, "maize")
-    # cross cards: from this card row towards the next, at the middle of the card - not near a stop, where they are
-    # the faces of the cut seen from outside
-    cs = ok & ~edge & (u4 < MAIZE_CROSS_SHARE)
+    rows = inside & (u8 < MAIZE_ROW_KEEP)
+    n_row = emit(A, B, rows, 2, "maize")
+    cs = rows & (u4 < MAIZE_CROSS_SHARE)
     if cs.any():
         off = (u1 - 0.5) * 0.8 * MAIZE_CARD_L
-        A2 = _row_point(L0, rc + 0.15, sc + off, ox, oy)
-        B2 = _row_point(L0, rc + pitch - 0.15, sc + off, ox, oy)
+        skew = (u6 - 0.5) * VA.MAIZE_CELL_M
+        A2 = _row_point(L0, rc + 0.15, sc + off - skew, ox, oy)
+        B2 = _row_point(L0, rc + pitch - 0.15, sc + off + skew, ox, oy)
         vA2, dA2 = valid(A2)
         vB2, dB2 = valid(B2)
         ok2 = cs & vA2 & vB2 & (np.minimum(dA2, dB2) > MAIZE_EDGE_M)
         n_cross = emit(A2, B2, ok2, 1, "maize_cross")
-    n_edge, n_stray = _maize_edge(g, A[edge], B[edge], hk[edge], dirv[edge], fid0[edge], valid, put)
+    n_edge, n_stray = _maize_edge(A[edge], B[edge], hk[edge], dirv[edge], fid0[edge], valid, valid_base, put)
     rep["maize"] = {"strips": int(len(np.unique(L["fid"]))), "row_cards": n_row, "cross_cards": n_cross,
                     "edge_cards": n_edge, "strays": n_stray, "edge_zone_m": MAIZE_EDGE_M,
                     "card_row_pitch_m": pitch, "height_m": list(MAIZE_H)}
@@ -347,11 +359,11 @@ def _cell_uv(u_cell, u_flip, cells, edge_cell=None):
                             np.full(n, VA.V_MAIZE[0] + 0.004), np.full(n, VA.V_MAIZE[1] - 0.004)]), flip
 
 
-def _maize_edge(g, A, B, hk, dirv, fid0, valid, put):
+def _maize_edge(A, B, hk, dirv, fid0, valid, valid_base, put):
     """r4: the margin of the stand (see MAIZE_EDGE_*). Each 2-cell row card within MAIZE_EDGE_M of a stop becomes two
     single-cell cards (kept by a share falling towards the stop, lower towards it, jittered off the row and turned,
-    leaning out of the stand), the outermost mostly with the atlas edge cell; plants in front of the line (strays)
-    stand alone or crossed, turned anyhow. Returns (edge cards, stray plants)."""
+    leaning out of the stand), the outermost with the atlas edge cell. A short plant can stand just outside a card,
+    if both bases fit within the parent card's strip. Returns (edge cards, stray plants)."""
     n0 = len(A)
     if not n0:
         return 0, 0
@@ -377,73 +389,57 @@ def _maize_edge(g, A, B, hk, dirv, fid0, valid, put):
         ol = np.linalg.norm(out_v, axis=1, keepdims=True)
         out_v = np.where(ol > 1e-6, out_v / np.maximum(ol, 1e-6), dv)
         # the card: jittered off the row, turned about its middle
-        jit = dv * ((v[1] - 0.5) * 2.0 * MAIZE_EDGE_JITTER_M)[:, None]
+        tv = np.column_stack([-dv[:, 1], dv[:, 0]])
+        jit = dv * ((2.0 * v[1] - 1.0) * MAIZE_EDGE_JITTER_M[0])[:, None]
+        jit += tv * ((2.0 * v[6] - 1.0) * MAIZE_EDGE_JITTER_M[1])[:, None]
         ang = (v[2] - 0.5) * 2.0 * MAIZE_EDGE_TURN
         hv = 0.5 * (Bb - Aa)
         ca, sa = np.cos(ang), np.sin(ang)
         hv = np.column_stack([hv[:, 0] * ca - hv[:, 1] * sa, hv[:, 0] * sa + hv[:, 1] * ca])
         C2 = C + jit
-        h = (MAIZE_H[0] + (MAIZE_H[1] - MAIZE_H[0]) * v[3]) * (MAIZE_EDGE_H[0] + (MAIZE_EDGE_H[1] - MAIZE_EDGE_H[0]) * t) \
-            * (0.90 + 0.16 * v[4])
+        firm, de2 = valid(C2, fk)
+        firm &= valid_base(C2 - hv, C2 + hv, fk)
+        t = np.clip(de2 / MAIZE_EDGE_M, 0.0, 1.0)
+        h = (MAIZE_H[0] + (MAIZE_H[1] - MAIZE_H[0]) * np.column_stack([v[3], v[4]]))
+        h *= (MAIZE_EDGE_H[0] + (MAIZE_EDGE_H[1] - MAIZE_EDGE_H[0]) * t)[:, None]
         lean = out_v * ((0.10 + 0.32 * (1.0 - t)) * v[5])[:, None] + dv * ((v[6] - 0.5) * 0.20)[:, None]
-        uv, _ = _cell_uv(v[7], v[8], 1, edge_cell=(de < MAIZE_EDGE_CELL_D_M) & (v[9] < 0.75))
+        uv, _ = _cell_uv(v[7], v[8], 1, edge_cell=v[9] < 1.0 - t)
         nrm = np.column_stack([out_v * 0.45, np.ones(n)])
         tone = 0.88 + 0.18 * v[4]
         occ0 = (MAIZE_OCC[0] + 0.16 * (1.0 - t)) * tone          # the margin is lit down to the foot
-        n_edge += put(C2 - hv, C2 + hv, h, lean, uv, nrm, occ0, MAIZE_OCC[1] * tone, "maize_edge")
+        n_edge += put((C2 - hv)[firm], (C2 + hv)[firm], h[firm], lean[firm], uv[firm], nrm[firm],
+                      occ0[firm], MAIZE_OCC[1] * tone[firm], "maize_edge")
         # a short card across the row: a plant group seen from the side, not a face
-        xs = v[2] < MAIZE_EDGE_CROSS
+        xs = firm & (v[8] < MAIZE_EDGE_CROSS)
         if xs.any():
             k = int(xs.sum())
-            a2 = ang[xs] + np.pi / 2 + (v[6][xs] - 0.5) * 0.8
+            a2 = np.arctan2(hv[xs, 1], hv[xs, 0]) + np.pi / 2 + (v[6][xs] - 0.5) * 0.8
             hl = 0.5 * VA.MAIZE_CELL_M * (0.55 + 0.4 * v[1][xs])
             d2 = np.column_stack([np.cos(a2), np.sin(a2)]) * hl[:, None]
-            Cx = C2[xs] + dv[xs] * ((v[5][xs] - 0.5) * 0.6)[:, None]
+            Cx = C2[xs]
             uvx, _ = _cell_uv(v[8][xs], v[7][xs], 1, edge_cell=np.ones(k, bool))
-            n_edge += put(Cx - d2, Cx + d2, h[xs] * (0.85 + 0.12 * v[9][xs]), lean[xs] * 0.7, uvx,
-                          np.column_stack([out_v[xs] * 0.45, np.ones(k)]), occ0[xs], MAIZE_OCC[1] * tone[xs], "maize_edge")
-        # strays in front of the line
-        for q in range(2):
-            hq = VG._h32(hs.astype(np.float64), np.full(n, 20.0 + q), 1051)
-            w = [VG._u01(VG._h32(hq.astype(np.float64), np.full(n, float(r)), 1053)) for r in range(8)]
-            sel = (de < MAIZE_STRAY_D_M) & (w[0] < MAIZE_STRAY_N[q])
-            if not sel.any():
-                continue
-            outd = MAIZE_STRAY_OUT_M[0] + (MAIZE_STRAY_OUT_M[1] - MAIZE_STRAY_OUT_M[0]) * w[1][sel]
-            alongd = (w[2][sel] - 0.5) * VA.MAIZE_CELL_M
-            tv = np.column_stack([-dv[sel, 1], dv[sel, 0]])
-            S = C[sel] + out_v[sel] * outd[:, None] + tv * alongd[:, None]
-            i, j, okS = g.ij(S)
-            okS &= g.dist[j, i] > MAIZE_ROAD_CLEAR_M - 1.5
-            if g.blocked is not None:
-                okS &= ~g.blocked[j, i]
-            okS &= g.b[j, i] >= 0.5                                # on the field or its grass margin, not a yard
-            if not okS.any():
-                continue
-            S = S[okS]
-            ws = [x[sel][okS] for x in w]
-            ov = out_v[sel][okS]
-            m = len(S)
-            a3 = ws[3] * np.pi
-            hw = 0.5 * MAIZE_STRAY_W_M * (0.9 + 0.3 * ws[4])
-            dd = np.column_stack([np.cos(a3), np.sin(a3)]) * hw[:, None]
-            pl = np.floor(ws[5] * VA.MAIZE_EDGE_PLANTS).clip(0, VA.MAIZE_EDGE_PLANTS - 1)
-            u0 = (VA.MAIZE_EDGE_CELL + pl / VA.MAIZE_EDGE_PLANTS) / VA.N_MAIZE
-            u1_ = u0 + 1.0 / (VA.MAIZE_EDGE_PLANTS * VA.N_MAIZE)
-            fl = ws[6] < 0.5
-            uvs = np.column_stack([np.where(fl, u1_, u0), np.where(fl, u0, u1_),
-                                   np.full(m, VA.V_MAIZE[0] + 0.004), np.full(m, VA.V_MAIZE[1] - 0.004)])
-            # the card spans the atlas height (MAIZE_H_M); the painted plants are 1.55-2.3 m of it
-            hS = (MAIZE_STRAY_H[0] + (MAIZE_STRAY_H[1] - MAIZE_STRAY_H[0]) * ws[7]) * (VA.MAIZE_H_M / 2.30)
-            leanS = ov * (0.08 + 0.30 * ws[2])[:, None]
-            nrmS = np.column_stack([ov * 0.3, np.ones(m)])
-            occS = np.full(m, MAIZE_OCC[0] + 0.22)
-            n_stray += put(S - dd, S + dd, hS, leanS, uvs, nrmS, occS, np.full(m, MAIZE_OCC[1]), "maize_edge")
-            cr = ws[4] < 0.35                                       # crossed: seen from every side
-            if cr.any():
-                dd2 = np.column_stack([-dd[cr, 1], dd[cr, 0]])
-                put(S[cr] - dd2, S[cr] + dd2, hS[cr], leanS[cr], uvs[cr][:, [1, 0, 2, 3]], nrmS[cr], occS[cr],
-                    np.full(int(cr.sum()), MAIZE_OCC[1]), "maize_edge")
+            ax, bx = Cx - d2, Cx + d2
+            fit = valid_base(ax, bx, fk[xs])
+            n_edge += put(ax[fit], bx[fit], h[xs][fit] * 0.9, lean[xs][fit] * 0.7, uvx[fit],
+                          nrm[xs][fit], occ0[xs][fit], MAIZE_OCC[1] * tone[xs][fit], "maize_edge")
+        sel = firm & (de2 < MAIZE_STRAY_D_M) & (v[5] < MAIZE_STRAY_N)
+        if not sel.any():
+            continue
+        outd = MAIZE_STRAY_OUT_M[0] + (MAIZE_STRAY_OUT_M[1] - MAIZE_STRAY_OUT_M[0]) * v[9][sel]
+        ov = out_v[sel]
+        S = C2[sel] + ov * outd[:, None]
+        a3 = v[7][sel] * np.pi
+        dd = np.column_stack([np.cos(a3), np.sin(a3)]) * (0.5 * MAIZE_STRAY_W_M)
+        fit = valid_base(S - dd, S + dd, fk[sel])
+        _, ds = valid(S, fk[sel])
+        fit &= ds < de2[sel]
+        m = int(fit.sum())
+        u0 = (VA.MAIZE_EDGE_CELL + np.floor(v[4][sel][fit] * VA.MAIZE_EDGE_PLANTS) / VA.MAIZE_EDGE_PLANTS) / VA.N_MAIZE
+        uvs = np.column_stack([u0, u0 + 1.0 / (VA.MAIZE_EDGE_PLANTS * VA.N_MAIZE),
+                               np.full(m, VA.V_MAIZE[0] + 0.004), np.full(m, VA.V_MAIZE[1] - 0.004)])
+        hS = MAIZE_STRAY_H[0] + (MAIZE_STRAY_H[1] - MAIZE_STRAY_H[0]) * v[3][sel][fit]
+        n_stray += put((S - dd)[fit], (S + dd)[fit], hS, ov[fit] * 0.10, uvs, nrm[sel][fit],
+                       np.full(m, MAIZE_OCC[0] + 0.22), np.full(m, MAIZE_OCC[1]), "maize_edge")
     return n_edge, n_stray
 
 

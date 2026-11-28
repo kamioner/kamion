@@ -124,7 +124,29 @@ def test_maize_base_checks_a_clipped_cell_corner_between_clear_endpoints():
     b = np.array([[0.1, 1.2]])
     i, j, _ = ground.ij(np.concatenate([a, b, (a + b) / 2]))
     assert not blocked[j, i].any()
-    assert not ground.unblocked_base(a, b)[0]
+    assert (ground.b[j, i] >= FC.ARABLE_B).all()
+    assert not ground.arable_base(a, b)[0]
+
+
+def test_every_maize_edge_base_stays_in_its_own_arable_strip():
+    origin, hf, col, dist, parts, _ = _stand()
+    ground = FC._Ground(col, hf, np.zeros(hf.z.shape), dist, None)
+    cards = parts["maize_edge"].V.reshape(-1, 4, 3)
+    a, b = cards[:, 0, :2], cards[:, 1, :2]
+    assert ground.arable_base(a, b).all()
+    t = np.linspace(0.0, 1.0, 25)
+    points = (a[:, None] + t[None, :, None] * (b - a)[:, None]).reshape(-1, 2)
+    layout = VG.field_layout(*(points + origin).T)
+    strips = layout["fid"].reshape(len(cards), len(t))
+    assert (strips == strips[:, :1]).all()
+    assert (VG.field_use(layout, True) == MAIZE).all()
+
+    depth = FC._edge_dist(ground, points, layout, origin).reshape(strips.shape)[:, len(t) // 2]
+    h = (cards[:, 2:, 2] - cards[:, :2, 2]).mean(axis=1)
+    assert np.median(h[depth < 1.0]) + 0.35 < np.median(h[depth > 3.0])
+    rows = parts["maize"].V.reshape(-1, 4, 3)
+    top_slope = np.diff(rows[:, 2:, 2] - rows[:, :2, 2], axis=1).ravel()
+    assert np.std(top_slope) > 0.15
 
 
 def test_maize_cards_stay_in_the_triangle_budget():
@@ -151,6 +173,13 @@ def test_atlas_edge_cell_holds_single_plants_beside_a_dense_wall():
     third = cw // VA.MAIZE_EDGE_PLANTS
     for q in range(VA.MAIZE_EDGE_PLANTS):                            # one plant per third (a stray maps one)
         assert ec[:, q * third:(q + 1) * third].mean() > 0.08
+
+
+def test_atlas_tansy_has_visible_stems_and_open_space_between_them():
+    width = VA.TEX_W // VA.NT
+    start = VA.TALL_FORMS.index("tansy") * width
+    alpha = np.asarray(VA.texture())[VA.TEX_H // 2:3 * VA.TEX_H // 4, start:start + width, 3]
+    assert 0.03 < (alpha > 127).mean() < 0.12
 
 
 def test_shader_ruts_and_far_plan_contract():

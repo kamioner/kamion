@@ -248,3 +248,17 @@
 - Weryfikacja końcowa: 113 testów zielonych. Most 26 170/5 318 → 26 302/5 434 tris w porównaniu na tym samym profilu. Cztery łączniki z podparciem, 95 próbek W-beam na nawierzchni. Korpus kościoła 5 304/206 → 82/82 tris. Obejrzano rzut geometrii przed i po.
 - Raport i dowody: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-tykocin-p1-s25\WYNIKI.md`. Unity pozostaje do odbioru po fali 15 (High clear i overcast).
 - Następny krok lidera w jego worktree: `git merge --no-ff codex-tykocin-p1-s25`, potem zaplanowana regeneracja `tykocin` i odbiór z obu kamer.
+
+### codex-maize-p1-s25 — kukurydza w knyszyn-w
+
+- Obejrzano cztery archiwalne klatki High. `codex-gen-fix-s25` sprawdza maskę przeszkód, ale kod pojedynczych roślin nadal dopuszcza pas sąsiedniej uprawy lub margines przy `B >= 0.5`.
+- Następny krok: `rg -n 'MAIZE_ZIGZAG|MAIZE_STRAY|_maize_edge|_paint_maize' tools/worldgen/streetscape` i wdrożenie urozmaicenia kart z kontrolą przynależności do pasa.
+
+- Zmieniono rozkład i nachylenie kart, wysokość po obu stronach, wiechy i zanik brzegu. Po transformacji podstawy kart brzegu przechodzą kontrolę maski i pasa. Pierwszy przebieg r3, r4 i 0221 dał 28/28.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_fields_r4_0334.py` i pomiar w perspektywie `dk65-polna`.
+
+- Rzut GLB fali 14 nakłada pięć brył na komórkę wrotyczu w atlasie. Po zmianie komórki pozostają luźne łodygi. W pomiarze kukurydzy `knyszyn-w` środki kart poza uprawą 195 → 0, trójkąty pól 83 978 → 59 834, chunki `banks/verge_tufts` 16 → 14 bez nowych.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_fields_r3_0334.py tests/gis/test_fields_r4_0334.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Końcowa weryfikacja: 95/95 testów (pola 0334, r3, r4 i wszystkie cztery zestawy budżetowe). Obejrzano rzuty przed/po obu kamer oraz wycinek GLB wrotyczu. Dowody i raport: `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-maize-p1-s25\WYNIKI.md`.
+- Następny krok lidera w jego worktree: `git merge --no-ff codex-maize-p1-s25`, potem dodać `knyszyn-w` do fali 15 i potwierdzić obie kamery High clear oraz overcast.
