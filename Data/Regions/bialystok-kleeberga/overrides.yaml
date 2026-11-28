@@ -35,3 +35,12 @@ overrides:
     confidence: low
     verify: owner photo or Mapillary frame of the DK8 carriageway edge at the DK65 interchange (barrier, strip behind it)
     set: {shoulder: {kind: kerb}}
+  # agy-facades-p2-s25 (CRITIC wave-14 P2.5): weathering-s24 (COLOR_0 na dachach, +0 tris / +0 DC)
+  - id: bialystok-kleeberga-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: >-
+      CRITIC wave-14 P2.5: wlaczenie roof_weathering (weathering-s24, COLOR_0 na dachach skosnych bez zmiany tris i DC)
+      dla kafli miejskich Bialegostoku.
+    confidence: high
+    verify: none

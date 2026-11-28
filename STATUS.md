@@ -350,3 +350,7 @@
 - Naprawiono orientację pierścieni w `tools/worldgen/streetscape/paved.py` jawnym indeksem pierścienia (`is_ext = ri == 0; if ring.is_ccw != is_ext`) oraz dopisano test regresyjny `test_paved_edges_skirt_never_folds_inward_on_cw_exterior` w `tests/gis/test_pavements_0237.py` (`test_pavements_0237.py`, `test_truss_bridge_0320.py`, `test_terrain_walls.py`: 39 passed w 5,70 s).
 - Wyrenderowano kadry kontrolne Blender `EEVEE_NEXT` przed zmianami dla `bialystok-industrial-c` (`stretch-02`, `edge-east`, zbliżenie hali) oraz `tykocin` (`water-oblique-bridge` i zbliżenie chodnika).
 - Następny krok: ulepszyć realizm elewacji miejskich (zacieki spod parapetów i attyki, brud przy cokołach 0–0,6 m, wariacja tonu per budynek/kondygnacja, głębia ościeży, fugi i plamy paneli hal + `roof_weathering` dla C i miast; DC +0, budżety zielone) oraz uruchomić testy (`cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py tests/gis/test_budget_0221.py tests/gis/test_weathering_s24.py`).
+
+### agy-facades-p2-s25 — krok 2: weathering-s24 w Białymstoku
+- Włączono warstwę zużycia dachów na C i 10 sąsiednich kaflach miejskich. Nowe flagi nie uruchamiają podziałów siatki ADR 0196.
+- Następny krok: dopracować elewacje i uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_urban_facades_p2_s25.py tests/gis/test_weathering_s24.py`.

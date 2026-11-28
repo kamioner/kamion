@@ -29,3 +29,12 @@ overrides:
     confidence: medium
     verify: owner drive or a street-level photo of the section (Panoramax returned 0 photos on 2026-11-16)
     set: {lanes: 2, lane_width: 3.5, edge_strip: 0.5}
+  # agy-facades-p2-s25 (CRITIC wave-14 P2.5): weathering-s24 (COLOR_0 na dachach, +0 tris / +0 DC)
+  - id: bialystok-bojary-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    reason: >-
+      CRITIC wave-14 P2.5: wlaczenie roof_weathering (weathering-s24, COLOR_0 na dachach skosnych bez zmiany tris i DC)
+      dla kafli miejskich Bialegostoku.
+    confidence: high
+    verify: none
