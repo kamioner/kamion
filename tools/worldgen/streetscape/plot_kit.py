@@ -810,9 +810,14 @@ def _sprites(rng, h, w):
             _leafy(c, rng, x0, wpx, h, leaf, blobs, 0.085 * wpx / SPRITE_M[name][0] * 1.5, n_per=52, frame=frame,
                    dots=((150, 64, 46), 7, 0.007 * wpx) if name == "apple_a" else None)
         elif name.startswith("shrub"):
-            blobs = _crown_blobs(rng, x0, wpx, h, 34, dome=True, rr=(0.10, 0.16))
+            frame = []
+            for k in range(5):
+                a = -math.pi / 2 + (k - 2) * 0.42 + rng.normal(0, 0.08)
+                L = h * rng.uniform(0.32, 0.56)
+                frame.append((cx, h, cx + math.cos(a) * L * 0.85, h + math.sin(a) * L, h * 0.018))
+            blobs = _crown_blobs(rng, x0, wpx, h, 24, dome=True, rr=(0.08, 0.13))
             leaf = (58, 92, 42) if name == "shrub_a" else (96, 58, 52)          # b: berberis, red-brown leaves
-            _leafy(c, rng, x0, wpx, h, leaf, blobs, 0.07 * wpx / SPRITE_M[name][0] * 1.5, n_per=60, shade=0.5)
+            _leafy(c, rng, x0, wpx, h, leaf, blobs, 0.068 * wpx / SPRITE_M[name][0] * 1.5, n_per=44, frame=frame, shade=0.38)
         else:
             col = {"flowers_a": (214, 124, 34), "flowers_b": (220, 190, 56), "flowers_c": (196, 108, 146)}[name]
             blobs = _crown_blobs(rng, x0, wpx, h, 16, dome=True, rr=(0.08, 0.13))
@@ -842,8 +847,8 @@ def _crown_hw(kind, t):
 
 
 _CROWN = {  # leaf rgb, clusters, leaves per cluster, cluster radius (share of width), darkest shade, opaque interior
-    "ovoid": dict(leaf=(60, 92, 42), n=260, per=34, rr=(0.07, 0.115), shade=0.36, fill=0.66, stem=(58, 48, 40), lm=0.075, lobes=0.13),
-    "round": dict(leaf=(66, 98, 46), n=290, per=34, rr=(0.065, 0.105), shade=0.38, fill=0.66, stem=(60, 50, 42), lm=0.085, lobes=0.15),
+    "ovoid": dict(leaf=(62, 95, 43), n=235, per=30, rr=(0.068, 0.115), shade=0.30, fill=0.46, stem=(58, 48, 40), lm=0.072, lobes=0.22),
+    "round": dict(leaf=(68, 101, 46), n=260, per=30, rr=(0.065, 0.105), shade=0.32, fill=0.46, stem=(60, 50, 42), lm=0.082, lobes=0.24),
     "birch": dict(leaf=(98, 126, 58), n=210, per=26, rr=(0.075, 0.125), shade=0.58, fill=0.0, stem=(204, 200, 188), lm=0.06, lobes=0.20),
 }
 # ADR 0352: blade of the habit's species (leaf_sprays.blade) and its drawn length relative to the old lens stamp. The
@@ -853,11 +858,9 @@ _CROWN_BLADE = {"ovoid": ("linden", 1.0), "round": ("maple", 1.35), "birch": ("b
 
 
 def _crown_card(rng, h, w, kind):
-    """One whole crown (ADR 0163), foot of the crown at the bottom edge: the stem and the limbs that carry it, a dark
-    interior for the dense habits (no sky through a linden) and leaf clusters filling the habit's silhouette. Every
-    cluster is a lobe of its own depth (nearer = lighter, lit from above and from one side), the outline belongs to
-    clusters that stand proud of it, and each side wanders by `lobes` (no ball on a stick). Birch: open tiers, the
-    white stem shows, twigs droop."""
+    """One whole crown (ADR 0163), foot of the crown at the bottom edge: the stem and the limbs that carry it, a leafy
+    interior with natural sky windows between branch clumps (not an opaque balloon) and leaf clusters filling the
+    habit's silhouette. Every cluster is a lobe of its own depth and tint; the outline belongs to proud clusters."""
     P = _CROWN[kind]
     c = _rgba(h, w)
     cx = w / 2
@@ -868,69 +871,94 @@ def _crown_card(rng, h, w, kind):
     def half(y, side=1):
         t = (bot - y) / (bot - top)
         wob = 1.0 + P["lobes"] * (0.6 * math.sin(t * 9.0 + ph[0 if side > 0 else 1]) + 0.4 * math.sin(t * 21.0 + ph[2 if side > 0 else 3]))
-        return min(hw * _crown_hw(kind, t) * wob * (1.0 - 0.5 * P["lobes"]), hw)
+        return min(hw * _crown_hw(kind, t) * wob * (1.0 - 0.35 * P["lobes"]), hw)
+
+    # Irregular small sky windows between bough clumps (avoid circular cutouts; keep limbs inside foliage)
+    gaps = []
+    if kind != "birch":
+        for gi in range(12):
+            gy = bot - rng.uniform(0.16, 0.86) * (bot - top)
+            sg_g = 1 if gi % 2 else -1
+            gx = cx + sg_g * half(gy, sg_g) * rng.uniform(0.22, 0.78)
+            grx = w * rng.uniform(0.032, 0.062)
+            gry = h * rng.uniform(0.020, 0.040)
+            ga = rng.uniform(0.0, math.pi)
+            gaps.append((gx, gy, grx, gry, math.cos(ga), math.sin(ga)))
+
+    def in_gap(x, y):
+        for gx, gy, grx, gry, ca, sa in gaps:
+            dx, dy = x - gx, y - gy
+            rx = dx * ca + dy * sa
+            ry = -dx * sa + dy * ca
+            if (rx / grx) ** 2 + (ry / gry) ** 2 < 1.0:
+                return True
+        return False
+
     im = Image.fromarray(np.zeros((h, w, 4), np.uint8), "RGBA")
     d = ImageDraw.Draw(im)
-    if P["fill"] > 0:                                      # the crown's own shade behind the leaves
-        ys = np.linspace(top + 0.06 * h, bot - 0.05 * h, 60)
-        pts = [(cx - half(y, -1) * P["fill"], y) for y in ys] + [(cx + half(y, 1) * P["fill"], y) for y in ys[::-1]]
-        d.polygon(pts, fill=(22, 34, 20, 255))
-    lean = rng.normal(0, 0.012) * w
-    d.line([(cx, h), (cx + lean, h * (0.16 if kind == "birch" else 0.5))], fill=P["stem"] + (255,),
+    lean = rng.normal(0, 0.014) * w
+    d.line([(cx, h), (cx + lean, h * (0.16 if kind == "birch" else 0.40))], fill=P["stem"] + (255,),
            width=max(3, int(w * (0.024 if kind == "birch" else 0.036))))
-    for k in range(8 if kind != "birch" else 12):          # limbs: steep forks (linden / maple), thin drooping twigs (birch)
-        f0 = rng.uniform(0.0, 0.45 if kind != "birch" else 0.8)
+    for k in range(10 if kind != "birch" else 12):          # limbs stay inside the crown silhouette
+        f0 = rng.uniform(0.02, 0.62 if kind != "birch" else 0.8)
         y0 = h - f0 * h
         sg = -1 if k % 2 else 1
         a = sg * (rng.uniform(0.35, 0.85) if kind != "birch" else rng.uniform(0.75, 1.3))
-        L = half(y0 - 0.15 * h, sg) * rng.uniform(0.6, 0.95)
-        d.line([(cx, y0), (cx + math.sin(a) * L, y0 - math.cos(a) * L)],
-               fill=(tuple(int(v * 0.8) for v in P["stem"]) if kind != "birch" else (74, 62, 54)) + (255,), width=max(2, int(w * 0.014)))
+        L = half(y0 - 0.15 * h, sg) * rng.uniform(0.45, 0.78)
+        tx, ty = cx + math.sin(a) * L, y0 - math.cos(a) * L
+        d.line([(cx, y0), (tx, ty)],
+               fill=(tuple(int(v * 0.82) for v in P["stem"]) if kind != "birch" else (74, 62, 54)) + (255,), width=max(2, int(w * 0.014)))
+        if kind != "birch":
+            a2 = a + sg * rng.uniform(-0.35, 0.35)
+            d.line([(0.5 * (cx + tx), 0.5 * (y0 + ty)), (tx + math.sin(a2) * L * 0.28, ty - math.cos(a2) * L * 0.28)],
+                   fill=tuple(int(v * 0.78) for v in P["stem"]) + (255,), width=max(1, int(w * 0.008)))
     c[...] = np.asarray(im, np.float32) / np.array([1, 1, 1, 255], np.float32)
     blade_sp, blade_k = _CROWN_BLADE[kind]
     stamps = _blade_stamps(rng, blade_sp)
     S = _Stamper(c, stamps)
     leaf_px = max(P["lm"] * (w / SPRITE_M["crown_" + kind][0]) * 1.5, 5.0 * SS / 2 + 2.5) * blade_k
     if P["fill"] > 0:
-        # ADR 0352 (critic s24 wave 11 P0 # 3 / # 10): the flat shade polygon showed through the leaf gaps as a dark
-        # patch with straight edges. Shaded leaves of the far side cover it and run past its outline, so what shows
-        # between the lit clusters is dark foliage with a leafy edge.
-        for _ in range(int(9.0 * (bot - top) * hw / leaf_px ** 2)):
+        # Shaded inner foliage around limbs, avoiding the sky windows so air / twigs show through
+        for _ in range(int(6.0 * (bot - top) * hw / leaf_px ** 2)):
             y = rng.uniform(top + 0.04 * h, bot - 0.03 * h)
             sg = 1 if rng.random() < 0.5 else -1
-            x = cx + sg * half(y, sg) * (P["fill"] + 0.10) * math.sqrt(rng.random())
-            if not (leaf_px * 0.6 < x < w - leaf_px * 0.6 and leaf_px * 0.6 < y < h - 2):
+            x = cx + sg * half(y, sg) * (P["fill"] + 0.18) * math.sqrt(rng.random())
+            if in_gap(x, y) or not (leaf_px * 0.6 < x < w - leaf_px * 0.6 and leaf_px * 0.6 < y < h - 2):
                 continue
-            col = np.array(P["leaf"], np.float32) * rng.uniform(0.30, 0.50) + np.array([6, 3, -5], np.float32) * rng.uniform(-1, 1)
-            S.put(int(rng.integers(len(stamps))), x, y, leaf_px * rng.uniform(0.8, 1.25), rng.uniform(0, 6.2832), col)
+            col = np.array(P["leaf"], np.float32) * rng.uniform(0.28, 0.48) + np.array([8, 4, -6], np.float32) * rng.uniform(-1, 1)
+            S.put(int(rng.integers(len(stamps))), x, y, leaf_px * rng.uniform(0.75, 1.18), rng.uniform(0, 6.2832), col)
     blobs = []
     for i in range(P["n"]):
         t = rng.uniform(0.0, 1.0)
         y = bot - t * (bot - top)
         br = rng.uniform(*P["rr"]) * w
         sg = 1 if rng.random() < 0.5 else -1
-        proud = rng.random() < 0.34                         # skin clusters: the outline is theirs
-        x = cx + sg * half(y, sg) * (rng.uniform(0.78, 1.0) if proud else rng.uniform(0.0, 0.86))
+        proud = rng.random() < 0.38                         # skin clusters: the outline is theirs
+        x = cx + sg * half(y, sg) * (rng.uniform(0.76, 1.0) if proud else rng.uniform(0.0, 0.84))
         x = min(max(x, br * 0.7 + 3), w - br * 0.7 - 3)
         if kind == "birch" and (math.sin(t * 13.0 + ph[0] + sg * 1.3) > 0.78 or rng.random() < 0.08):   # bays between the tiers
             continue
+        if in_gap(x, y):
+            continue
         depth = rng.random() if not proud else rng.uniform(0.0, 0.6)       # 0 = far side of the crown
-        blobs.append((depth, x, min(max(y, br * 0.6 + 3), h - 3), br, t))
+        hue_b = rng.uniform(-1.0, 1.0)
+        blobs.append((depth, x, min(max(y, br * 0.6 + 3), h - 3), br, t, hue_b))
     blobs.sort()
-    for depth, bx, by, br, t in blobs:
+    for depth, bx, by, br, t, hue_b in blobs:
         side = (bx - cx) / hw                               # light from the upper left
-        k0 = P["shade"] + (1 - P["shade"]) * (0.42 * depth + 0.38 * t + 0.20 * (0.5 - 0.5 * side))
+        k0 = P["shade"] + (1 - P["shade"]) * (0.44 * depth + 0.36 * t + 0.20 * (0.5 - 0.5 * side))
         for j in range(P["per"]):
             a, r = rng.uniform(0, 6.2832), br * math.sqrt(rng.random())
             lx, ly = bx + math.cos(a) * r, by + math.sin(a) * r * (0.8 if kind != "birch" else 1.5)
-            if not (leaf_px * 0.6 < lx < w - leaf_px * 0.6 and leaf_px * 0.6 < ly < h - 2):
+            if in_gap(lx, ly) or not (leaf_px * 0.6 < lx < w - leaf_px * 0.6 and leaf_px * 0.6 < ly < h - 2):
                 continue
             if kind != "birch" and ly > bot - 0.12 * (bot - top) and abs(lx - cx) > half(ly, 1 if lx > cx else -1) + 0.6 * leaf_px:
                 continue                                    # garden-trees-s24: the rounded underside stays rounded (_UNDER)
-            k = k0 * rng.uniform(0.8, 1.18) * (0.78 + 0.3 * (1 - (ly - by) / max(br, 1)) * 0.5 + 0.22 * j / P["per"])
-            col = np.array(P["leaf"], np.float32) * k + np.array([10, 4, -8], np.float32) * rng.uniform(-1, 1)
+            k = k0 * rng.uniform(0.76, 1.22) * (0.76 + 0.32 * (1 - (ly - by) / max(br, 1)) * 0.5 + 0.22 * j / P["per"])
+            hue = 0.6 * hue_b + 0.4 * rng.uniform(-1, 1)
+            col = np.array(P["leaf"], np.float32) * k + np.array([14, 6, -10], np.float32) * hue
             ang = rng.uniform(0, 6.2832) if kind != "birch" else math.pi + rng.normal(0, 0.5)     # birch leaves hang
-            S.put(int(rng.integers(len(stamps))), lx, ly, leaf_px * rng.uniform(0.75, 1.25), ang, col)
+            S.put(int(rng.integers(len(stamps))), lx, ly, leaf_px * rng.uniform(0.72, 1.24), ang, col)
     return c
 
 

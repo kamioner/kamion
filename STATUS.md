@@ -300,3 +300,20 @@
 - Następny krok po testach: `Get-Content artifacts/codex-wave16-prep-s25/gis-budgets.log`.
 - Krok 4. Cztery zestawy budżetowe przez wgpy.cmd: 62 passed w 66,73 s. Raport i dowody skopiowano do nadrzędnego artifacts/codex-wave16-prep-s25.
 - Następny krok lidera: `git log --oneline --reverse 3045c6565^..codex-wave16-prep-s25`. Po integracji i zakończeniu fali 15: `pwsh -NoProfile -File scripts/new-agent-worktree.ps1 -Name regen-wave-16-s25 -Base main`.
+
+### agy-verge-garden-p2-s25 — verge_flora (klastrowanie Poissona i kontekst drogi)
+- Zastąpiono jednostajne sloty 0,15 m w `tools/worldgen/streetscape/verge_flora.py` procesem klastrowym Poissona (`_clusters`, `CL_CELL_M=2.0 m`, grupy po 3–7 roślin z przerwami makroskalowymi), dodano modulację gęstości od głębokości rowu, wzmożone kępy przy słupkach `posts` (`build_world.py` przekazuje `guide_*`/`sign_*`) oraz wygaszanie przy zjazdach (`keepout`, `DRIVEWAY_FADE_M=6.0 m`), szeroki rozrzut poprzeczny `lat`, ograniczenie dominacji `dock` na przedniej skarpie i rozjaśnienie podstawy `OCC=(0.86, 1.00)`.
+- Budżet na 3 kaflach (w pamięci): `dk65-07` 4 751 → 4 622 kart (9 502 → 9 244 tris), `dw671-tykocin-03` 899 → 785 kart (1 798 → 1 570 tris), `knyszyn-w` 13 333 → 13 217 kart (26 666 → 26 434 tris). Szybkie testy `test_banks_verges_0324.py`: 8/8 passed. Render kontrolny Blender przed/po obejrzany.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streetscape/preview_small_trees.py artifacts/agy-verge-garden-p2-s25/before_trees young fruit` i poprawa drzewek ogrodowych (`small_trees.py`, `plot_kit.py`, `plantings.py`).
+
+### agy-verge-garden-p2-s25 — drzewka ogrodowe (rozbicie balonowych koron, +0 DC, 0 nowych tris)
+- W `tools/worldgen/streetscape/plot_kit.py`: zmniejszono zbicie w `crown_ovoid` / `crown_round` (`fill` 0,66 → 0,46, `lobes` 0,13/0,15 → 0,22/0,24, 12 nieregularnych okien prześwitu między konarami i wyraźniejszy kontrast kęp liści; pokrycie `0,730 → 0,650` i `0,735 → 0,627`, bezpiecznie > 0,60), w `shrub_a` dodano gałązki i zmniejszono zbicie. Zaktualizowano `art-source/world/textures/plot_kit.png`.
+- W `tools/worldgen/streetscape/small_trees.py`: w `_clump` zmieszano normalną kępy z globalną (`0,60 / 0,40`, `up` 0,58 → 0,42) i zwiększono różnicowanie `occ` per kępa (`0,62..1,00`) oraz `_tree_uv1` (`bright_amp=0,14`, `hue_amp=0,07`); w `young_tree` i `orchard_tree` usunięto obcinanie boków trapezem (`foot_w=0,96` dla kart koron, `0,86` dla kęp) i wystające końce gołych konarów, zrównoważono proporcje kęp (`30/36` tris `young_tree`, `40/50` tris `orchard_tree`, DC +0).
+- Wyrenderowano kontrolne obrazy Blender EEVEE przed/po (`clear` + `overcast`) i SBS ≤ 960 px w `artifacts/agy-verge-garden-p2-s25/`; szybkie testy `test_small_trees_0352.py` (4/4) i `test_house_greenery_0163.py` (24/24) zielone.
+- Następny krok: dopisanie testów regresyjnych i pełne uruchomienie testów dotkniętych oraz budżetowych (`test_budget_0221.py`, `test_typology_0238.py`, `test_world_v31.py`, `test_hero_bridge.py`).
+
+### agy-verge-garden-p2-s25 — testy regresyjne, budżety i raport końcowy
+- Dopisano testy regresyjne w `tests/gis/test_banks_verges_0324.py` (`test_verge_flora_clusters_with_gaps_and_context`) i `tests/gis/test_small_trees_0352.py` (`test_young_tree_and_crowns_have_open_gaps_and_varied_normals`).
+- Zweryfikowano wszystkie dotknięte i budżetowe zestawy GIS przez `wgpy.cmd`: `test_banks_verges_0324.py` (10/10), `test_trees_0352.py` + `test_small_trees_0352.py` (13/13), `test_house_greenery_0163.py` (25/25), `test_horizon_0170.py` + `test_budget_0221.py` + `test_hero_bridge.py` (23/23), `test_world_v31.py` (21/21), `test_typology_0238.py` (27/27), `test_buildings_r7.py` wybrane testy atlasu (2/2).
+- Raport `WYNIKI.md` i dowody SBS/renderów skopiowano do `C:\Users\matma\Documents\Claude\kamion\artifacts\agy-verge-garden-p2-s25\`.
+- GOTOWE DO SCALENIA. Następny krok dla lidera: `git merge --no-ff agy-verge-garden-p2-s25`, następnie w kolejnej przebudowie kafli `dk65-07`, `dw671-tykocin-03`, `knyszyn-w` weryfikacja `visual-qa.ps1` High `clear`/`overcast`.
