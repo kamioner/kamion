@@ -354,3 +354,7 @@
 ### agy-facades-p2-s25 — krok 2: weathering-s24 w Białymstoku
 - Włączono warstwę zużycia dachów na C i 10 sąsiednich kaflach miejskich. Nowe flagi nie uruchamiają podziałów siatki ADR 0196.
 - Następny krok: dopracować elewacje i uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_urban_facades_p2_s25.py tests/gis/test_weathering_s24.py`.
+
+### agy-facades-p2-s25 — krok 3: elewacje, ościeża i panele
+- Generator przekazuje do istniejących materiałów ton budynku i krótkich pasów kondygnacji, cień ościeży oraz zacieki od attyki i parapetów. Cokoły hal używają UV0 względem gruntu także na LOD1.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/agy-facades-p2-s25/kontrola-elewacji.py` i zebranie wyników pytest.

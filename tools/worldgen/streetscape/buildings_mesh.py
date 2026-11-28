@@ -722,6 +722,33 @@ def _house_shades(key):
     return _c(lum_m, warm_m), _c(lum_g, warm_g), _c(lum_s, warm_s), [round(lum_p * 0.5, 4)] * 3 + [1.0]
 
 
+def _urban_shades(key, typ):
+    """agy-facades-p2-s25: deterministic per-building, secondary-wall and plinth COLOR_0 shades for urban halls,
+    offices and blocks (+0 draws, +0 triangles; _FACADE_TINT multiplies albedo by rgb*2)."""
+    def _c(lum, warm):
+        r = max(0.78, min(1.16, lum * (1.0 + warm)))
+        g = max(0.78, min(1.16, lum))
+        b = max(0.78, min(1.16, lum * (1.0 - warm)))
+        return [round(r * 0.5, 4), round(g * 0.5, 4), round(b * 0.5, 4), 1.0]
+    span = 0.16 if typ == "hall" else 0.18
+    lum_m = (1.0 - 0.5 * span) + span * FK.hfloat(key, "urb_l")
+    warm_m = (FK.hfloat(key, "urb_w") - 0.5) * (0.04 if typ == "hall" else 0.05)
+    s_dir = -1.0 if FK.hfloat(key, "urb_sd") < 0.6 else 1.0
+    lum_s = max(0.84, min(1.12, lum_m + s_dir * (0.04 + 0.03 * FK.hfloat(key, "urb_s"))))
+    warm_s = warm_m + (FK.hfloat(key, "urb_sw") - 0.5) * 0.03
+    lum_p = 0.82 + 0.24 * FK.hfloat(key, "urb_p")
+    return _c(lum_m, warm_m), _c(lum_s, warm_s), [round(lum_p * 0.5, 4)] * 3 + [1.0]
+
+
+def _storey_col_val(key, base_col, z0, z1, z_floor0, sh):
+    """Subtle per-storey luminance step in COLOR_0 on existing wall quads (no extra triangles)."""
+    if base_col is None or z1 - z0 > sh * 1.45:
+        return base_col
+    st = max(0, math.floor((0.5 * (z0 + z1) - z_floor0) / sh))
+    mul = 0.955 + 0.09 * FK.hfloat(key, "st_t", st)
+    return [round(max(0.35, min(0.62, c * mul)), 4) for c in base_col[:3]] + [1.0]
+
+
 def _house_frame_3d(acc, layer, A, B, C, D, back, d3, n3, w, h, rect):
     """ADR 0348: 3D recessed window frame + central mullion (slupek) + transom/muntin (slemie) inside the 8-12 cm
     reveal, mapped to facade_atlas swatches (4-vertex quads only -> +0 draw calls, compatible with UV cell checks)."""
@@ -763,7 +790,8 @@ def _house_frame_3d(acc, layer, A, B, C, D, back, d3, n3, w, h, rect):
 
 
 def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0, vref=0.0, runoff=None, reveal=None,
-                       ground=None, sills=None, bold_sill=False, col=None, frame_3d=False, sill_mat=None):
+                       ground=None, sills=None, bold_sill=False, col=None, frame_3d=False, sill_mat=None,
+                       col_z=None, sill_single=False, reveal_ao=False):
     """Wall rectangle [0, L] x [zb, zt] in the vertical plane through p0 along d, minus rectangular
     openings [(ua, ub, va, vb, depth, kind, mat_in)]. Adds reveals and the recessed infill.
     runoff = (z_top, u_offset, length_scale): the wall face gets TEXCOORD_1 = (u_offset + u, 1 + (z_top - z) /
@@ -771,7 +799,7 @@ def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0
     ground(u) = terrain height at u (same u as UV0): plinth_* pieces take UV0.v = metres above the terrain at the wall
     instead of above the building's reference level, so the splash zone (_SPLASH) follows a sloping ground and a
     plinth standing 2 m out of a slope is not one flat tone (ADR 0094, review s9 P2-5)."""
-    gnd = ground if ground is not None and (str(mat).startswith("plinth") or mat == "fieldstone_plinth") else None
+    gnd = ground if ground is not None and (str(mat).startswith("plinth") or mat in ("fieldstone_plinth", "hall_plinth")) else None
     p0, d, nout = (np.asarray(x, float) for x in (p0, d, nout))
     ops = sorted([o for o in openings if o[1] > o[0] + 0.05 and o[3] > o[2] + 0.05], key=lambda o: o[0])
     us = sorted({0.0, L, *[o[0] for o in ops], *[o[1] for o in ops]})
@@ -824,15 +852,25 @@ def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0
                 cuts.append((z, zt, None))
             for za, zb2, uv1 in cuts:
                 va_, vb_ = (gnd(u0 + ua), gnd(u0 + ub)) if gnd else (vref, vref)
+                qcol = col_z(za, zb2, mat) if col_z is not None else col
                 acc.quad(layer, mat, P(ua, za), P(ub, za), P(ub, zb2), P(ua, zb2),
                          uv=[[u0 + ua, za - va_], [u0 + ub, za - vb_], [u0 + ub, zb2 - vb_], [u0 + ua, zb2 - va_]],
-                         uv1=uv1 if uv1 is not None else runoff_uv1(runoff, u0 + ua, u0 + ub, za, zb2), col=col)
+                         uv1=uv1 if uv1 is not None else runoff_uv1(runoff, u0 + ua, u0 + ub, za, zb2), col=qcol)
             continue
         for za, zb2, kd, oa, ob in segs:
             # the wall under a window sill is marked from the sill (ADR 0097 / 0107); elsewhere the parapet run-off
             marks = None
             if sills is not None and kd in ("window", "ribbon") and zb2 - za > 0.15 and not str(mat).startswith("plinth"):
                 marks = sill_marks(sills, ua, ub, za, zb2, oa, ob, (zb2 - zb) / max(zt - zb, 1e-6))
+            elif (sill_single and runoff is not None and len(runoff) == 3
+                  and kd in ("window", "ribbon", "shopfront") and zb2 - za > 0.15 and gnd is None
+                  and mat != "hall_plinth" and not mat.startswith("plinth")):
+                # Existing sill encoding (ADR 0092), on the quad directly below the opening.
+                _, offset, scale = runoff
+                u = (offset + u0 + ua + oa * 3.17) % RUNOFF_PERIOD_M
+                right = u + ub - ua
+                bottom = 65.0 + (zb2 - za) / max(scale * 0.65, (zb2 - za) / 4.5)
+                marks = [(ua, ub, [[u, bottom], [right, bottom], [right, 65.0], [u, 65.0]])]
             if marks is None and runoff is not None and len(runoff) > 3 and runoff[3]:
                 # ADR 0196: the run-off block table cuts the quad (runoff_cells); regions without the table take the
                 # line below unchanged (bit-identical output)
@@ -843,9 +881,10 @@ def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0
             for c0, c1, uv1, *zz in marks:
                 z0_, z1_ = zz if zz else (za, zb2)
                 va_, vb_ = (gnd(u0 + c0), gnd(u0 + c1)) if gnd else (vref, vref)
+                qcol = col_z(z0_, z1_, mat) if col_z is not None else col
                 acc.quad(layer, mat, P(c0, z0_), P(c1, z0_), P(c1, z1_), P(c0, z1_),
                          uv=[[u0 + c0, z0_ - va_], [u0 + c1, z0_ - vb_], [u0 + c1, z1_ - vb_], [u0 + c0, z1_ - va_]],
-                         uv1=uv1, col=col)
+                         uv1=uv1, col=qcol)
     n3 = np.append(nout[:2], 0.0)
     d3 = np.append(d[:2], 0.0)
     for (ua, ub, va, vb, depth, kind, mat_in), o_tint in [(o[:7], o[7] if (o[5] == "barn_door" and len(o) > 7) else None)
@@ -870,12 +909,16 @@ def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0
                          uv=[[lu0, lv0], [lu1, lv0], [lu1, lv1], [lu0, lv1]], col=o_tint)
             continue
         rv = reveal or "reveal_" + ("hall" if mat.startswith("hall") else "plaster")
-        # reveals (facing into the opening); skip sill on ground-level barn doors (-2 tris per barn door)
+        # Reuse the recess geometry for a cheaper, stable contact shadow at the glazing.
+        ao = reveal_ao and kind in ("window", "bdoor", "ribbon", "shopfront")
+        c_edge = [0.49, 0.49, 0.49, 1.0]
+        c_back = [0.35, 0.35, 0.35, 1.0]
+        c_head = [0.29, 0.29, 0.29, 1.0]
         if kind != "barn_door":
-            acc.quad(layer, rv, A, B, B + back, A + back)          # sill (faces up)
-        acc.quad(layer, rv, D + back, C + back, C, D)          # head (faces down)
-        acc.quad(layer, rv, A + back, D + back, D, A)          # left jamb (faces +d)
-        acc.quad(layer, rv, B, C, C + back, B + back)          # right jamb (faces -d)
+            acc.quad(layer, rv, A, B, B + back, A + back, col=[c_edge, c_edge, c_back, c_back] if ao else None)
+        acc.quad(layer, rv, D + back, C + back, C, D, col=[c_head, c_head, c_edge, c_edge] if ao else None)
+        acc.quad(layer, rv, A + back, D + back, D, A, col=[c_back, c_head, c_edge, c_edge] if ao else None)
+        acc.quad(layer, rv, B, C, C + back, B + back, col=[c_edge, c_edge, c_head, c_back] if ao else None)
         w, h = ub - ua, vb - va
         atlas = isinstance(mat_in, tuple)
         if atlas:                    # the cell carries frame, sashes, glass and what is behind it: no frame geometry
@@ -1942,9 +1985,10 @@ def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh
         if typ != "hall" and ground is not None and zpl - zbot >= 0.02:     # plinth: v above the terrain (as LOD0)
             ga, gb = ground(u_acc), ground(u_acc + L)
             acc.quad(lay, plinth, P(a, zbot), P(c_, zbot), P(c_, zpl), P(a, zpl),
-                     uv=[[u_acc, zbot - ga], [u_acc + L, zbot - gb], [u_acc + L, zpl - gb], [u_acc, zpl - ga]])
+                     uv=[[u_acc, zbot - ga], [u_acc + L, zbot - gb], [u_acc + L, zpl - gb], [u_acc, zpl - ga]],
+                     col=col_plinth)
         else:
-            band(zbot, zpl, "hall_plinth" if typ == "hall" else plinth)
+            band(zbot, zpl, "hall_plinth" if typ == "hall" else plinth, bcol=col_plinth)
         z = zpl
     if authored is not None and authored[0]["far"]:
         # ADR 0180: authored facade (override `facades`) - the plain strip of the far material with one quad per
@@ -1971,7 +2015,7 @@ def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh
             pv0, pv1 = FA.FAR_PLAIN_V
 
             def fq(u0, u1, z0, z1, uv):
-                acc.quad(lay, far, P(a + d_ * u0, z0), P(a + d_ * u1, z0), P(a + d_ * u1, z1), P(a + d_ * u0, z1), uv=uv)
+                acc.quad(lay, far, P(a + d_ * u0, z0), P(a + d_ * u1, z0), P(a + d_ * u1, z1), P(a + d_ * u0, z1), uv=uv, col=col)
             pu0, pu1 = FA.FAR_PLAIN_U          # ADR 0184: a bay without a balcony slab edge
             plain = [[pu0, pv0], [pu1, pv0], [pu1, pv1], [pu0, pv1]]
             kk = sh / FA.FAR_ROW_H
@@ -1991,7 +2035,7 @@ def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh
                 fq(ua, ub, z0, z1, [[x0, v0], [x0 + ub - ua, v0], [x0 + ub - ua, v1], [x0, v1]])
             z = ztop
     if z < zt:
-        band(z, zt, wall)
+        band(z, zt, wall, bcol=col)
     if pitched:
         return
     # coping ledge over the top 0.25 m: one face leaning 0.12 m out at its foot (drip edge) and meeting the wall line
@@ -2279,6 +2323,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                   else None)
         if shades is None and rural_shed and str(wall).startswith("plaster_"):
             shades = rural_shed_shades(key)                          # darker, per-building tint (COLOR_0, 0 draws)
+        urb_shades = (_urban_shades(key, typ)
+                      if (shades is None and not st_mode and typ in ("hall", "office", "block") and not wooden and not front)
+                      else None)
         u_acc = 0.0
         ro_blocks = (runoff_blocks(key, float(sum(lens)) + 1.0)
                      if b.get("runoff_shuffle") and typ == "hall" and not front else None)
@@ -2353,10 +2400,11 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     return float(hf.sample(np.array([q_[0]]), np.array([q_[1]]))[0])
                 if pav_e:                      # ADR 0238: LOD1 of a rule shopfront costs what the office wall did
                     FR.wall(acc, wall_with_openings, front_e, a, c_, nout, L, zbot, zref, zt, u_acc, ground=gfn,
-                            layers=(FK.L0,))
-                    FR.wall_lod1_flat(acc, front_e, a, c_, nout, L, zbot, zref, zt, u_acc, ground=gfn)
+                            layers=(FK.L0,), key=f"{key}:{ei}")
+                    FR.wall_lod1_flat(acc, front_e, a, c_, nout, L, zbot, zref, zt, u_acc, ground=gfn, key=f"{key}:{ei}")
                 else:
-                    FR.wall(acc, wall_with_openings, front_e, a, c_, nout, L, zbot, zref, zt, u_acc, ground=gfn)
+                    FR.wall(acc, wall_with_openings, front_e, a, c_, nout, L, zbot, zref, zt, u_acc, ground=gfn,
+                            key=f"{key}:{ei}")
                 sg = front_e["sign"]                   # functional fascia sign (facade_sign_<code>, no brands)
                 if sg and not signed and L >= 8 and FR.faces(nout, sg["facing"]):
                     signs.append(FK.sign_instance(sg["code"], a, d, nout, L * float(sg.get("u", 0.5)),
@@ -2390,17 +2438,29 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 lod1_ro = (zt - 0.25, ro[1], ro[2])                  # LOD1: coping ledge over the top 0.25 m
                 if ro_blocks is not None:                            # ADR 0196: shuffled run-off blocks, both LODs
                     ro, lod1_ro = (*ro, ro_blocks), (*lod1_ro, ro_blocks)
+                hall_col_fn = None
+                if urb_shades is not None:
+                    h_main, h_sec, col_plinth = urb_shades
+                    edge_col = h_sec if ei != main and ei % 2 == 1 else h_main
+                    def hall_col_fn(u0, u1, z0, z1, mat_, ec=edge_col, cp=col_plinth):
+                        return cp if mat_ == "hall_plinth" else ec
+                def hall_ground(u):
+                    q = a + d * (u - u_acc)
+                    return float(hf.sample(np.array([q[0]]), np.array([q[1]]))[0])
+
                 FK.wall_pieces(wall_with_openings, acc, a, d, nout, L, zbot, zt - 0.4, ops, u_acc, zref,
-                               [zpl, zlow, ztopb], [], hall_mat, runoff=ro)
+                               [zpl, zlow, ztopb], [], hall_mat, runoff=ro, col_fn=hall_col_fn, ground=hall_ground,
+                               sill_single=True, reveal_ao=True)
 
                 # LOD1 hall wall (HANDOVER pkt 7): the same plinth height, colour bands and dock doors as LOD0
                 # (dock doors as recessed openings, ~10 triangles each; windows / personnel doors stay LOD0
                 # detail), so Low and High show the same hall. Before: one ivory band, the red top band of this
                 # hall and every dock existed on High only.
                 def lod1_pieces(lay, a=a, d=d, nout=nout, L=L, zt=zt, hall_mat=hall_mat, zs=[zpl, zlow, ztopb],
-                                dock_ops=[o for o in ops if o[5] in ("dock", "gate")], ro=lod1_ro):
+                                dock_ops=[o for o in ops if o[5] in ("dock", "gate")], ro=lod1_ro, hcf=hall_col_fn):
                     FK.wall_pieces(wall_with_openings, acc, a, d, nout, L, zbot, zt, dock_ops, u_acc, zref, zs, [],
-                                   hall_mat, layer=lay, runoff=ro, reveal=FK.L1_MAT["reveal_hall"])
+                                   hall_mat, layer=lay, runoff=ro, reveal=FK.L1_MAT["reveal_hall"], col_fn=hcf,
+                                   ground=hall_ground)
                 P3 = lambda q, z: [q[0], q[1], z]
                 acc.quad("buildings", "hall_flashing", P3(a + nout * 0.03, zt - 0.4), P3(c_ + nout * 0.03, zt - 0.4),
                          P3(c_ + nout * 0.03, zt), P3(a + nout * 0.03, zt))
@@ -2517,13 +2577,21 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     return float(hf.sample(np.array([q_[0]]), np.array([q_[1]]))[0])
                 lod1_gfn = gfn
                 # ADR 0348: 2-3 subtle plaster shades per small_town plaster house (main wall, side/frieze, gable, plinth)
-                edge_col = col_gable = col_sec = col_plinth = col_fn = None
+                edge_col = col_gable = col_sec = col_plinth = col_fn = urb_col_z = None
                 z_frieze = None
                 if shades is not None and str(wall_e).startswith("plaster_"):
                     col_main, col_gable, col_sec, col_plinth = shades
                     edge_col = col_sec if (ei != main and (ei % 2 == 1 or FK.hfloat(key, "sh_side") < 0.72)) else col_main
                     if typ == "house" and FK.hfloat(key, "sh_frieze") < 0.65 and zt - zpl > 2.6:
                         z_frieze = FK.safe_z(zt - 0.52, ops, zpl + 1.4, zt - 0.18)
+                elif urb_shades is not None and (str(wall_e).startswith("plaster_") or wall_e == "panel_concrete"):
+                    u_main, u_sec, col_plinth = urb_shades
+                    edge_col = u_sec if (ei != main and ei % 2 == 1) else u_main
+                    if not pitched:
+                        urb_col_z = (lambda z0_, z1_, mat_, ec=edge_col, cp=col_plinth, k_=key, zf0_=zref + zbase, sh_=sh:
+                                     cp if str(mat_).startswith("plinth") else (
+                                         _storey_col_val(k_, ec, z0_, z1_, zf0_, sh_)
+                                         if (str(mat_).startswith("plaster_") or mat_ == "panel_concrete") else None))
                 cols = [(0.0, L, zt)]
                 aw = None
                 if wooden:
@@ -2559,19 +2627,19 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     wall_top_fill(acc, "buildings_low", wall, a, d, prof, lambda u, zt=zt: zt, u_acc, zref, col=col_gable)
                 if edge_col is not None:
                     def col_fn(u0, u1, z0, z1, mat_, ec=edge_col, cg=col_gable, cs=col_sec, cp=col_plinth, zt_=zt, zf_=z_frieze):
-                        if mat_ == "plinth_dark":
+                        if str(mat_).startswith("plinth"):
                             return cp
-                        if not str(mat_).startswith("plaster_"):
+                        if not (str(mat_).startswith("plaster_") or mat_ == "panel_concrete"):
                             return None
-                        if z0 >= zt_ - 1e-4:
+                        if cg is not None and z0 >= zt_ - 1e-4:
                             return cg
-                        if zf_ is not None and z0 >= zf_ - 1e-4:
+                        if cs is not None and zf_ is not None and z0 >= zf_ - 1e-4:
                             return cs
                         return ec
                 bold_sill_ = st_mode and (typ == "house" or st_town_win) and not wooden
                 zsplits_ = [zpl] + [z for b in band_z for z in b] + ([z_frieze] if z_frieze is not None else [])
-                # ADR 0348: split the middle attic-window column at eave height zt only when _FACADE_TINT col_fn is active
-                if col_fn is not None and aw and all(o[3] <= zt - 0.02 or o[2] >= zt + 0.02 for o in ops):
+                # ADR 0348: split the middle attic-window column at eave height zt only when gable uses a distinct tint
+                if col_gable is not None and aw and all(o[3] <= zt - 0.02 or o[2] >= zt + 0.02 for o in ops):
                     zsplits_.append(zt)
                 for cu0, cu1, czt in cols:
                     FK.wall_pieces(wall_with_openings, acc, a + d * cu0, d, nout, cu1 - cu0, zbot, czt,
@@ -2579,7 +2647,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                                    zsplits_,
                                    [u for u in usplits if u is not None] if None not in usplits else [], plaster_mat,
                                    runoff=lod0_ro, ground=gfn,   # sheds / small halls clad in sheet; plaster of blocks / offices
-                                   sills=sills_, bold_sill=bold_sill_, col_fn=col_fn, frame_3d=bold_sill_)
+                                   sills=sills_, bold_sill=bold_sill_, col_fn=col_fn, frame_3d=bold_sill_, col_z=urb_col_z,
+                                   reveal_ao=urb_shades is not None)
                 if bold_sill_:
                     for o in ops:
                         if o[5] == "window":
@@ -2658,7 +2727,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                           pieces=lod1_pieces, fkey=f"{key}:{ei}", balcony=bal_group if ei in bal_edges else False,
                           plinth=plinth_lod1, ground=lod1_gfn, authored=(rule, lod1_wins) if rule else None,
                           small_town=st_mode, zpl_override=st_zpl, town_windows=st_town_win,
-                          col=edge_col if typ != "hall" else None, col_plinth=col_plinth if typ != "hall" else None)
+                          col=edge_col, col_plinth=col_plinth)
             if typ == "house" and LOD1_HOUSE_OPENINGS:
                 # ADR 0124 r2: the LOD1 prism of a house carries its windows and door as dark quads 5 cm proud of the
                 # wall, in a material the LOD1 of a house chunk already has (no new draw). The Low scene shows LOD1

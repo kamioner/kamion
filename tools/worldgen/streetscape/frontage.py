@@ -166,7 +166,17 @@ def openings(spec, nout, L, zref, zt):
     return ops
 
 
-def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, layers=(FK.L0, FK.L1)):
+def _frontage_colors(key, a):
+    edge = key or f"{a[0]:.1f}:{a[1]:.1f}:0"
+    building = edge.rsplit(":", 1)[0]
+    light = 0.90 + 0.16 * FK.hfloat(edge, "fr_wl")
+    warm = (FK.hfloat(building, "fr_ww") - 0.5) * 0.04
+    wall = [round(0.5 * light * k, 4) for k in (1 + warm, 1, 1 - warm)] + [1.0]
+    plinth = [round(0.42 + 0.11 * FK.hfloat(building, "fr_pl"), 4)] * 3 + [1.0]
+    return wall, plinth
+
+
+def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, layers=(FK.L0, FK.L1), key=""):
     """One wall edge of a pavilion on both LODs: plinth, wall colour (accent fields), fascia band, glazed runs with
     mullions, roof slab or coping. wwo = buildings_mesh.wall_with_openings. Returns the openings.
     layers (ADR 0238): the rule shopfront of a pavilion draws LOD0 here and its LOD1 with wall_lod1_flat."""
@@ -192,11 +202,22 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
     zs = [zpl, zf] + [z for x in acc_here for z in x[2:4]]
     us = [FK.safe_u(u, ops, L) for x in acc_here for u in x[:2]]
     d3, n3 = np.append(d, 0.0), np.append(nout, 0.0)
+    building = key.rsplit(":", 1)[0] or f"{a[0]:.1f}:{a[1]:.1f}"
+    ro = (zf if zf is not None else zt, 24.0 * FK.hfloat(building, "fr_ro_u"),
+          0.70 + 0.55 * FK.hfloat(building, "fr_ro_l"))
+    col_wall, col_pl = _frontage_colors(key, a)
+
+    def col_fn(u0, u1, z0, z1, mat_):
+        if mat_ == "plinth_dark":
+            return col_pl
+        return col_wall if str(mat_).startswith("plaster_") else None
+
     for layer in layers:
         low = layer == FK.L1
         gl1 = spec.get("glass_lod1") if low else None
         FK.wall_pieces(wwo, acc, a, d, nout, L, zbot, zt, [(*o[:6], gl1 or o[6]) for o in ops], u_acc, zref, zs, us,
-                       mat_fn, layer=layer, reveal=FRAME, ground=ground)
+                       mat_fn, layer=layer, reveal=FRAME, ground=ground, runoff=ro, col_fn=col_fn,
+                       sill_single=not low, reveal_ao=not low)
         fr = spec.get("frame")
         fmat = (fr["material_lod1"] if low else fr["material"]) if fr else FRAME
         for (u0, u1, z0, z1, depth, _, _, g) in ops:
@@ -236,7 +257,7 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
     return ops
 
 
-def wall_lod1_flat(acc, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None):
+def wall_lod1_flat(acc, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, key=""):
     """LOD1 of a rule shopfront (ADR 0238) at the cost of the office LOD1 wall it replaces (10 triangles): plinth,
     wall, fascia band, coping ledge and every glazed run as ONE quad LOD1_PANE_PROUD_M proud of the wall (no hole,
     no reveals) in the LOD1 pane material - the same rectangles FR.wall cuts on LOD0."""
@@ -246,22 +267,23 @@ def wall_lod1_flat(acc, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None
     f = spec["fascia"] if spec["fascia"] and faces(nout, spec["fascia"]["facings"]) else None
     zf = zt - f["height_m"] if f else zt
     lay = FK.L1
+    col_wall, col_pl = _frontage_colors(key, a)
 
     def P(q, z):
         return [float(q[0]), float(q[1]), float(z)]
 
-    def band(z0, z1, mat, v=None):
+    def band(z0, z1, mat, v=None, col=None):
         if z1 - z0 < 0.02:
             return
         v0, v1 = v if v is not None else ((z0 - zref, z0 - zref), (z1 - zref, z1 - zref))
         acc.quad(lay, mat, P(a, z0), P(c_, z0), P(c_, z1), P(a, z1),
-                 uv=[[u_acc, v0[0]], [u_acc + L, v0[1]], [u_acc + L, v1[1]], [u_acc, v1[0]]])
+                 uv=[[u_acc, v0[0]], [u_acc + L, v0[1]], [u_acc + L, v1[1]], [u_acc, v1[0]]], col=col)
     if ground is not None:                   # plinth: v above the terrain, as LOD0
         ga, gb = ground(u_acc), ground(u_acc + L)
-        band(zbot, zpl, "plinth_dark", ((zbot - ga, zbot - gb), (zpl - ga, zpl - gb)))
+        band(zbot, zpl, "plinth_dark", ((zbot - ga, zbot - gb), (zpl - ga, zpl - gb)), col=col_pl)
     else:
-        band(zbot, zpl, "plinth_dark")
-    band(zpl, zf, wmat)
+        band(zbot, zpl, "plinth_dark", col=col_pl)
+    band(zpl, zf, wmat, col=col_wall if wmat.startswith("plaster_") else None)
     if f:
         band(zf, zt, f["material"])
     pane = spec.get("glass_lod1") or spec["glass"]
