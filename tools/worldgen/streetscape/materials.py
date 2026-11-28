@@ -171,7 +171,7 @@ M = {
     "gate_boom": {"color": [0.6, 0.6, 0.6], "rough": 0.5, "texture_set": "boom_red_white"},
     "fence_green": {"color": [0.03, 0.09, 0.05], "rough": 0.5, "metal": 0.3},
     "fence_anthracite": {"color": [0.05, 0.055, 0.06], "rough": 0.5, "metal": 0.3},
-    "monument_notice": {"color": [1.0, 1.0, 1.0], "rough": 0.82, "facade_tint": True},
+    "monument_notice": {"color": [1.0, 1.0, 1.0], "rough": 0.9, "texture_set": "plaster", "facade_tint": True},
     "fence_galv": {"color": [0.40, 0.41, 0.41], "rough": 0.55, "metal": 0.9},
     "fence_green_mesh": {"color": [0.03, 0.09, 0.05], "rough": 0.5, "texture": "fence_mesh", "alpha_cutoff": 0.5},
     "fence_anthracite_mesh": {"color": [0.05, 0.055, 0.06], "rough": 0.5, "texture": "fence_mesh", "alpha_cutoff": 0.5},

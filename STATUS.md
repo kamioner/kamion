@@ -474,3 +474,8 @@
 
 - Krok 2. Dodano maskę G/B terenu istniejącego pasa S8, ograniczoną przez parę fizycznych barier i obrys jezdni. Tablice na Rynku mają ciemne ramki, dwie strony i trzy boczne lica z układem informacji.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_banks_verges_0324.py tests/gis/test_truss_bridge_0320.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-critic-p2-s25 — kontrakt materiału
+
+- Krok 3. Pierwszy przebieg 89/89 testów. Sprawdzenie importera wykazało, że COLOR_0 dla tablic wymaga istniejącego zestawu PBR, więc materiał używa zestawu plaster. Rzut siatki tablic potwierdził układ, a pomiar całego Rynku dał 35 872 → 35 946 LOD0.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_truss_bridge_0320.py tests/gis/test_banks_verges_0324.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
