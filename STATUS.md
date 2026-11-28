@@ -464,3 +464,7 @@
 ### codex-critic-wave15-s25 — raport i przekazanie
 - Krok 3. 6 PASS i 2 FAIL. P1 koloru berberysu w C, Tykocin otwarty z powodu brakujących kadrów. Archiwalne budżety 62/62 PASS. Skopiowano i zweryfikowano 380 plików dowodowych, w tym 316 miniatur VQA i 58 plansz SBS.
 - Następny krok lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-wave15-s25/CRITIC.md`. Otworzyć wskazany SBS berberysu i uzupełnić kamery Tykocina, Knyszyna i Koziniec w fali 16.
+
+## codex-tykocin-cams-s25 — diagnoza
+- Krok 1. Zweryfikowano 6/6 kamer w plikach authored i generated. Fala 15 pominęła 6/6 w swojej macierzy, fala 16 również. Import wypieka istniejące kamery, a filtr VQA normalizuje podkreślenia do łączników.
+- Następny krok weryfikacji po zmianie: `pwsh artifacts/build11-s25/measure.ps1 -Steps VisualQA -WhatIf`.
