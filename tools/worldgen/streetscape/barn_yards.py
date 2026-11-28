@@ -4,6 +4,8 @@ Geometry and coverage parameters are WORKING_VALUE. Doors come from the facade
 pass, so the apron follows the opening actually emitted for this footprint.
 """
 
+from itertools import groupby
+
 import numpy as np
 import shapely
 from shapely.ops import nearest_points
@@ -37,18 +39,33 @@ def plan_region(walls, region, src, origin, roads, blds, paved, plot_paved, plot
     bounds = region["bbox"]
     ox, oy = origin
     tile = shapely.box(bounds["xmin"] - ox, bounds["ymin"] - oy, bounds["xmax"] - ox, bounds["ymax"] - oy)
-    targets = list(shapely.get_parts(roads))
-    targets += [p["poly"] for p in paved if p["mat"].startswith("yard_")]
-    targets += [p["drive"] for p in plots if p.get("drive") is not None]
+    # The dissolved road footprint has no individual source IDs.
+    targets = [("roads", g) for g in shapely.get_parts(roads)]
+    targets += [(p["id"].rsplit("#", 1)[0], p["poly"]) for p in paved if p["mat"].startswith("yard_")]
+    targets += [(f"plot:{p['key']}", p["drive"]) for p in plots if p.get("drive") is not None]
     obstacles = [roads] + [p["poly"] for p in paved + plot_paved] + [b["poly"] for b in blds]
     obstacles += [s["poly"] for s in sites] + field_polys(src, origin) + barriers(src, origin, plots)
     return plan(walls, tile, obstacles, targets)
 
 
+def _ordered_targets(pt, links, surfaces):
+    def rank(k):
+        source, geom = surfaces[k]
+        return pt.distance(geom), source
+
+    ranked = sorted((rank(k), k) for k in links)
+    for _, tied in groupby(ranked, key=lambda item: item[0]):
+        group = [surfaces[k][1] for _, k in tied]
+        # Serialize the geometry only when distance and source ID both tie.
+        yield from sorted(group, key=lambda g: (g.bounds, g.wkb)) if len(group) > 1 else group
+
+
 def plan(walls, tile, obstacles, targets):
-    """Return paint polygons and weed cards in plan view. Targets are existing driveable surfaces."""
+    """Return paint polygons and weed cards. Targets are geometries or (source ID, geometry) pairs."""
     hard = shapely.STRtree([g for g in obstacles if not g.is_empty])
-    access = shapely.STRtree([g for g in targets if not g.is_empty])
+    surfaces = [target if isinstance(target, tuple) else ("", target) for target in targets]
+    surfaces = [(source, g) for source, g in surfaces if not g.is_empty]
+    access = shapely.STRtree([g for _, g in surfaces])
     paint, cards = [], []
     apron_count = path_count = 0
     for key, edges in sorted(walls.items()):
@@ -81,8 +98,8 @@ def plan(walls, tile, obstacles, targets):
                 apron_count += 1
                 pt = shapely.Point(tip)
                 links = access.query(pt.buffer(MAX_ACCESS_M), predicate="intersects")
-                for k in sorted(links, key=lambda k: (pt.distance(access.geometries[k]), k)):
-                    _, end = nearest_points(pt, access.geometries[k])
+                for geom in _ordered_targets(pt, links, surfaces):
+                    _, end = nearest_points(pt, geom)
                     v = np.asarray(end.coords[0]) - tip
                     length = np.linalg.norm(v)
                     if not 1.2 <= length <= MAX_ACCESS_M or v @ outward < .15 * length:

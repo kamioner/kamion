@@ -104,6 +104,8 @@ def _strip(acc, layer, mat, nodes, side, w, dz, faces=(0, 1, 2, 3)):
     """Swept box through `nodes` (N x 3), with optional per-station side, width and height.
     faces: 0 top, 1 bottom, 2 +side, 3 -side."""
     P = np.asarray(nodes, float)
+    if len(P) < 2:
+        return
     dz = np.broadcast_to(np.asarray(dz, float), (len(P),))
     up = np.array([0.0, 0.0, 1.0])
     side = np.broadcast_to(side, P.shape)
@@ -307,23 +309,36 @@ def _bracing(acc, dk, tl, tr, xs, dzl, prm):
 
 def _footway(acc, dk, sgn, prm, spans):
     """Cantilevered footway slab outside the cap with a blue edge beam and a picket railing along the whole run."""
+    if dk.L <= 0:
+        return
     out_w = prm["truss_out_m"] * 2 + prm["footway_w_m"]
-    xs = np.unique(np.concatenate([np.arange(0.0, dk.L, 4.0), [dk.L]] + [[a, b] for a, b, *_ in spans]))
-    side = dk.at(0.0)["n"] * sgn
     landings = prm.get("footway_landings")
+    taper = min(max(prm["landing_taper_m"], 0.0), dk.L / 2) if landings else 0.0
+    full_width = (taper, dk.L - taper)
+    xs = np.concatenate([np.arange(0.0, dk.L, 4.0), full_width, [dk.L]] + [[a, b] for a, b, *_ in spans])
+    xs = np.unique(xs[(xs >= 0) & (xs <= dk.L)])
+    side = dk.at(0.0)["n"] * sgn
     level = 0.0 if landings else 0.05
     slab = prm["slab_t_m"]
+
+    def footway_width(x):
+        if taper == 0:
+            return np.full_like(x, out_w, dtype=float)
+        return out_w * np.clip(np.minimum(x, dk.L - x) / taper, 0, 1)
+
     if landings:
         # Close the two flares against the existing cap at the deck joints. Match the
         # ribbon's cross sections through both short beam spans.
-        xs = np.union1d(xs, [prm["landing_taper_m"], dk.L - prm["landing_taper_m"]])
         ribbon = dk.ribbon_stations()
+        ribbon = ribbon[(ribbon > 0) & (ribbon < dk.L)]
         for x0, x1, truss, *_ in spans:
             stations = xs[(xs >= x0) & (xs <= x1)]
             if not truss:
                 stations = np.union1d(stations, ribbon[(ribbon > x0) & (ribbon < x1)
-                                                       & (np.minimum(ribbon, dk.L - ribbon) < prm["landing_taper_m"])])
-            width = out_w * np.clip(np.minimum(stations, dk.L - stations) / prm["landing_taper_m"], 0, 1)
+                                                       & (np.minimum(ribbon, dk.L - ribbon) < taper)])
+            if len(stations) < 2:
+                continue
+            width = footway_width(stations)
             lateral = np.array([dk.at(x)["n"] * sgn for x in stations])
             cap = np.array([dk.edge(x, sgn) for x in stations])
             # A continuous edge girder carries each end slab into the abutment and first pier.
@@ -337,14 +352,13 @@ def _footway(acc, dk, sgn, prm, spans):
         for layer in LAYERS:
             _strip(acc, layer, CONC, mid, side, out_w, slab / 2, faces=(0, 1))
     fz = level - prm["fascia_h_m"] / 2
-    fascia_x = xs[(xs >= prm["landing_taper_m"]) & (xs <= dk.L - prm["landing_taper_m"])] if landings else xs
+    fascia_x = xs[(xs >= full_width[0]) & (xs <= full_width[1])]
     fas = np.array([dk.edge(x, sgn, out_w - 0.04, fz) for x in fascia_x])
     for layer in LAYERS:
         _strip(acc, layer, RAIL, fas, side, 0.08, prm["fascia_h_m"] / 2, faces=(1, 2, 3))
     # railing: top and bottom rail, posts, pickets
     def rail_point(x, dz):
-        width = out_w * min(1.0, min(x, dk.L - x) / prm["landing_taper_m"]) if landings else out_w
-        return dk.edge(x, sgn, width - 0.10, level + dz)
+        return dk.edge(x, sgn, footway_width(x) - 0.10, level + dz)
 
     top = np.array([rail_point(x, prm["rail_h_m"]) for x in xs])
     low = np.array([rail_point(x, 0.14) for x in xs])
@@ -352,7 +366,7 @@ def _footway(acc, dk, sgn, prm, spans):
     _strip(acc, "buildings_low", RAIL, top, side, 0.07, 0.04, faces=(0, 2, 3))
     _strip(acc, "buildings", RAIL, low, side, 0.05, 0.025, faces=(0, 2, 3))
     up = np.array([0.0, 0.0, 1.0])
-    rail_x = np.arange(xs[0], xs[-1] + 1e-6, prm["rail_post_m"])
+    rail_x = np.minimum(np.arange(xs[0], xs[-1] + 1e-6, prm["rail_post_m"]), xs[-1])
     if xs[-1] - rail_x[-1] > 1e-6:
         rail_x = np.append(rail_x, xs[-1])
     for j, x in enumerate(rail_x):
@@ -375,7 +389,8 @@ def _footway(acc, dk, sgn, prm, spans):
     for x0, x1, truss, panels, _ in spans:
         if not truss:
             continue
-        for x in np.linspace(x0 + prm["end_gap_m"], x1 - prm["end_gap_m"], panels + 1):
+        bracket_x = np.linspace(x0 + prm["end_gap_m"], x1 - prm["end_gap_m"], panels + 1)
+        for x in bracket_x[(bracket_x >= 0) & (bracket_x <= dk.L)]:
             a = dk.edge(x, sgn, prm["truss_out_m"] + prm["bottom_w_m"] / 2, level - slab)
             b = dk.edge(x, sgn, out_w - 0.10, level - slab)
             c = a + [0, 0, -(prm["bottom_d_m"] - prm["bottom_top_m"] - 0.15)]

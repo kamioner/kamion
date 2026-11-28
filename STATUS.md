@@ -442,3 +442,8 @@
 
 - Krok 1. Dodano regresje permutacji celów oraz pomostów 6, 8 i 12 m. Na bazie odtworzono zależność kolein od kolejności, ValueError dla 6 m i IndexError dla 8 m. Przypadek 12 m przeszedł.
 - Następny krok po poprawce: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_barn_yards.py tests/gis/test_truss_bridge_0320.py -k "equidistant_access or short_footway"`.
+
+### codex-review-minor-s25 — poprawki
+
+- Krok 2. Remisy rozstrzyga ID źródła i geometria. Zwężenie ograniczono do połowy pomostu, a pas bez dwóch stacji jest pomijany. Regresje celowane 6/6.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_barn_yards.py tests/gis/test_truss_bridge_0320.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
