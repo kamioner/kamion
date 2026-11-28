@@ -1,0 +1,8 @@
+no_u_turn encoded: [(0, 1, 0, 0), (0, 1, 1, 0), (1, 1, 0, 0), (1, 1, 1, 0)] expected: [(0, 1, 0, 0), (1, 1, 1, 0)]
+Tracked regions with same-way no_u_turn / candidates: [('bialystok-mickiewicza', 10524802), ('bialystok-mickiewicza', 10524805)]
+Real relation: bialystok-mickiewicza 10524802 cross-edge bans: []
+Real relation: bialystok-mickiewicza 10524805 cross-edge bans: []
+Tree root vs terrain LOD0/1/2: 100.6 [100.6, 100.0, 100.0]
+Barn card feet: [100.55, 100.42999999999999] vs LOD1: [100.0, 100.0]
+Barn target order (distances, access paths, first rut centroid x): [10.0, 10.0] [(1, 3.281), (1, 9.071)]
+Bridge short landing: ValueError operands could not be broadcast together with remapped shapes [original->remapped]: (3,)  and requested shape (0,)

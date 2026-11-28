@@ -408,3 +408,7 @@
 ## codex-review-s25b — zakres
 - Przeczytano zasady i poprzednią recenzję. Przypięto main do f968ed908, z zakresem od 97c36fae0.
 - Następny krok: `git diff 97c36fae0 f968ed908 -- tools/worldgen game/Assets/_Project tests`.
+
+### codex-review-s25b — weryfikacja
+- 152 testy GIS/nawigacji PASS. Odtworzono w pamięci przypadki zakazu zawracania, osadzenia przy zmianie LOD, remisu dojazdów i krótkiego mostu. Obejrzano archiwalne PNG.
+- Następny krok: `git diff 97c36fae0 f968ed908 -- tools/worldgen/streetscape/furniture.py tools/worldgen/qa/seams.py`, potem zapis REVIEW.md i WYNIKI.md.
