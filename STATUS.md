@@ -685,3 +685,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok po zajęciu slotu heavy. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ddr-nan-s25/repro-and-build.py artifacts/.ddr-build`.
 - Krok 4. Odtworzono awarię na NMT i nawierzchniach `bialystok-maczka` (56 DDR). `osm:way/127054676:0:ddr#0`: 6 promieni o zerowej długości, 6 pustych przecięć, 6 wartości NaN w limicie; brak NaN w NMT. Po poprawce wszystkie 56 nawierzchni przeszło skrócony przebieg. Dodano regresję dla zerowego promienia.
 - Następny krok. Poczekać na `build.result.log` z pełnego przebiegu i powtórzyć pytest z czterema bramkami.
+- Krok 5. Pełny przebieg odtworzył `IndexError` na `osm:way/127054676:0:ddr#0`. Przy terenie po konformowaniu stara funkcja dała 5 NaN po przecięciu, nowa zwróciła 5 skończonych stóp. Etap DDR przeszedł (52 zbudowane ciągi).
+- Następny krok. `Get-Content artifacts/codex-ddr-nan-s25/build.result.log` po zakończeniu eksportu; następnie ponowić komplet bramek pytest.
