@@ -585,3 +585,5 @@
 - Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25/sbs -Recurse -Filter *.png` i przegląd wszystkich plansz.
 - Krok 2. Obejrzano 12 z 12 plansz oraz 18 wycinków. W obu pogodach potwierdzono regresję przy płocie w Mońkach i zmianę styku ścieżki z gruntem na S8. Zweryfikowano rozmiary PNG i log czterech bramek budżetowych fali (62/62).
 - Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25/detale -Filter *.png` i zapis werdyktów oraz linków w CRITIC.md.
+- Krok 3. Zapisano CRITIC.md i WYNIKI.md. Werdykt FAIL (10 PASS, 2 FAIL), P1 Mońki, P2 S8, P3 DW671. Raport odnotowuje 7 niepowodzeń z pełnego przebiegu GIS fali.
+- Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25 -File -Recurse` i publikacja zweryfikowanych raportów oraz PNG w nadrzędnym katalogu dowodów.
