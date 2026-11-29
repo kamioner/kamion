@@ -579,3 +579,13 @@
 
 - Krok 3. Python 140/140 PASS, w tym cztery bramki GIS. Dwie próbki zachowały bajty danych gry po usunięciu znaczników v2. Z eksportu wydzielono 1 433 samodzielne obrysy BDOT10k. Dodano ADR i raport w artifacts/codex-bdot-split-s25.
 - Następny krok lidera po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavMapSourceTests`, potem visual QA i eksport z Assets wydania.
+
+## codex-critic-w16-s25
+- Krok 1. Przeczytano zasady i kontekst ADR. Zidentyfikowano 12 par High, 6 kamer, 5 kafli i 2 pogody. Zapisano po 1 planszy SBS PNG na parę (960 × 270).
+- Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25/sbs -Recurse -Filter *.png` i przegląd wszystkich plansz.
+- Krok 2. Obejrzano 12 z 12 plansz oraz 18 wycinków. W obu pogodach potwierdzono regresję przy płocie w Mońkach i zmianę styku ścieżki z gruntem na S8. Zweryfikowano rozmiary PNG i log czterech bramek budżetowych fali (62/62).
+- Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25/detale -Filter *.png` i zapis werdyktów oraz linków w CRITIC.md.
+- Krok 3. Zapisano CRITIC.md i WYNIKI.md. Werdykt FAIL (10 PASS, 2 FAIL), P1 Mońki, P2 S8, P3 DW671. Raport odnotowuje 7 niepowodzeń z pełnego przebiegu GIS fali.
+- Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25 -File -Recurse` i publikacja zweryfikowanych raportów oraz PNG w nadrzędnym katalogu dowodów.
+- Krok 4. Opublikowano 32 pliki w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/ i potwierdzono zgodność SHA-256 kopii oraz dostępność wszystkich odnośników w raportach.
+- Następny krok dla lidera: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/detale/monki-ogrodzenie-overcast.png'` przed diagnozą P1 i ponownym odbiorem.
