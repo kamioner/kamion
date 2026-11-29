@@ -620,3 +620,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streetscape/export_unity_materials.py` po dodaniu eksportera i obsługi brakujących definicji.
 - Krok 2. Eksporter zapisał 338 definicji. RegionImporter tworzy materiał z katalogu tylko przy odwołaniu do ID spoza manifestu. Test zgodności GIS 1/1 PASS. Zachowano cztery archiwalne kadry High oraz wpis o awarii fali 18.
 - Następny krok pod slotem heavy i z shimem wgpy: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High`.
+- Krok 3. GIS 63/63 w 56,08 s. Import Win64 Low+High zakończył się IMPORT_RESULT: OK (64 chunki, 390 materiałów). Log potwierdza uzupełnienie monument_notice. Dane wejściowe zgłosiły 63 rozbieżności SHA; przywrócono uboczne zmiany generatora i Unity.
+- Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'EdgeClosureImportTests|TreeImpostorImportTests|WorldPbrTintTests|FurnitureSignTests|FurniturePlinthTests'`, potem visual-qa High clear i overcast dla World_tykocin_High.
