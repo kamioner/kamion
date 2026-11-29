@@ -251,17 +251,16 @@ namespace Game.Editor.VisualQA
                     }
                 }
                 string wiperArg = EditorTools.Arg("-qaWiperPhase", null);
-                if (!string.IsNullOrEmpty(wiperArg))
+                bool poseWipers = !string.IsNullOrEmpty(wiperArg);
+                if (poseWipers || (WorldAtmosphere.WetOverride ?? env?.Active?.wetness ?? 0f) > 0f)
                 {
-                    float phase = float.Parse(wiperArg, System.Globalization.CultureInfo.InvariantCulture);
+                    float phase = poseWipers ? float.Parse(wiperArg, System.Globalization.CultureInfo.InvariantCulture) : 0f;
                     int found = 0;
                     foreach (var vv in UnityEngine.Object.FindObjectsByType<VehicleVisuals>(FindObjectsSortMode.None))
                     {
                         var (left, right) = vv.FindWipers();
                         if (left == null || right == null) continue;
                         found++;
-                        savedSteer.Add((left, left.localRotation));
-                        savedSteer.Add((right, right.localRotation));
                         if (vv.TryGetComponent<TruckVisualRig>(out var truck))
                         {
                             var drive = new WiperDrive();
@@ -270,10 +269,13 @@ namespace Game.Editor.VisualQA
                             drive.Step(WiperDrive.SlowSeconds * phase);
                             new WindscreenWipe(truck, left, right).Apply(drive);
                         }
+                        if (!poseWipers) continue;
+                        savedSteer.Add((left, left.localRotation));
+                        savedSteer.Add((right, right.localRotation));
                         left.localRotation *= WiperDrive.Rotation(phase, WiperDrive.LeftSweepDegrees);
                         right.localRotation *= WiperDrive.Rotation(phase, WiperDrive.RightSweepDegrees);
                     }
-                    if (found == 0) throw new InvalidOperationException("Wiper pose requested, but no TRAKT wiper pivots were found");
+                    if (poseWipers && found == 0) throw new InvalidOperationException("Wiper pose requested, but no TRAKT wiper pivots were found");
                 }
                 // Art truck (A7): tier binding, lamp state and the cab fill for this camera (LateUpdate does not run here).
                 foreach (var rig in UnityEngine.Object.FindObjectsByType<TruckVisualRig>(FindObjectsSortMode.None)) rig.Apply();

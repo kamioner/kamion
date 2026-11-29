@@ -529,3 +529,5 @@
 - Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Filter CabMechanisms` po dodaniu przypadków fazy, parkowania i GC.
 - Dodano testy kąta i historii w EditMode, test rzeczywistego bindowania szyb w DrivingLab i pomiar 300 aktualizacji w PlayMode.
 - Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Filter CabMechanisms` oraz powtórzenie sześciu kadrów i diagnostyka Low.
+- Pierwsze 6/6 PNG po zmianie i przegląd visual-critic PASS. Po recenzji wygładzono granicę na nawrocie, rozbito korelację położeń kropel i uwzględniono zaparkowane pióra w mokrym QA bez flagi fazy.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier Low -BuildTarget Win64 -Lighting overcast -Cameras cab-driver -Rq rq_wet=1 -WiperPhase 0.5 -TimeFrames 120` oraz finalne kadry High.
