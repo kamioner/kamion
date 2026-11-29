@@ -100,6 +100,78 @@ namespace Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator TrailerContactShadowRefresh_TridemShadowsOnGround_ZeroGcAlloc()
+        {
+            var surface = new GameObject("Trailer contact shadow test surface");
+            surface.transform.position = Vector3.up * 100f;
+            var box = surface.AddComponent<BoxCollider>();
+            box.size = new Vector3(10f, 1f, 30f);
+            box.center = Vector3.down * 0.5f;
+            var root = new GameObject("Trailer contact shadow GC test");
+            root.transform.position = surface.transform.position;
+            bool oldGlobal = ContactShadowCaster.GlobalEnabled;
+            try
+            {
+                var caster = root.AddComponent<ContactShadowCaster>();
+                caster.publishRoadGrime = false;
+                caster.groundMask = 1 << surface.layer;
+                caster.slabs = new[]
+                {
+                    new ContactShadowCaster.Slab
+                    {
+                        centre = new Vector2(0f, -7.5f), halfSize = new Vector2(1f, 2f),
+                        undersideY = 0.86f, strength = 0.85f, rows = 4, columns = 3
+                    }
+                };
+                caster.wheels = new ContactShadowCaster.Wheel[6];
+                var trailer = VehicleDataAsset.LoadDefault().CreateTrailer();
+                for (int i = 0; i < caster.wheels.Length; i++)
+                {
+                    var wheel = trailer.Wheels[i];
+                    var pivot = new GameObject(wheel.Name).transform;
+                    pivot.SetParent(root.transform, false);
+                    pivot.localPosition = wheel.HardpointLocal.ToUnity() - Vector3.up * (float)wheel.S;
+                    caster.wheels[i] = new ContactShadowCaster.Wheel
+                    {
+                        centre = pivot, radius = (float)wheel.Radius, width = (float)wheel.Tire.Def.widthM
+                    };
+                }
+
+                ContactShadowCaster.GlobalEnabled = true;
+                Physics.SyncTransforms();
+                caster.Refresh();
+                var pivotToMove = caster.wheels[0].centre;
+                Vector3 rest = pivotToMove.localPosition;
+                Vector3 raised = rest + Vector3.up * 0.02f;
+                Action frames = () =>
+                {
+                    for (int i = 0; i < FrameSteps; i++)
+                    {
+                        pivotToMove.localPosition = (i & 1) == 0 ? rest : raised;
+                        caster.Refresh();
+                    }
+                };
+                GcAllocCounter.AssertZero(frames, frames, message: "500 tridem shadow updates with asphalt raycasts");
+                var timer = System.Diagnostics.Stopwatch.StartNew();
+                frames();
+                timer.Stop();
+                TestContext.WriteLine($"Tridem refresh + one pivot move: {timer.Elapsed.TotalMilliseconds / FrameSteps:F4} ms/update over {FrameSteps} updates");
+                Assert.That(caster.LastHits, Is.EqualTo(21));
+                Assert.That(caster.LastVertices, Is.EqualTo(39));
+                var mesh = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
+                Assert.That(mesh.subMeshCount, Is.EqualTo(1));
+                Assert.That(mesh.GetIndexCount(0), Is.EqualTo(84u));
+            }
+            finally
+            {
+                Object.Destroy(root);
+                Object.Destroy(surface);
+                ContactShadowCaster.GlobalEnabled = oldGlobal;
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator ContactShadowRefresh_SameTopology_ZeroGcAlloc_AndResizes()
         {
             var root = new GameObject("Contact shadow GC test");

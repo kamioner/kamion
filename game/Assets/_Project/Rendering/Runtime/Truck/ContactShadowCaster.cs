@@ -18,7 +18,7 @@ namespace Game.Rendering
     /// (exact for an infinite strip: the cosine-weighted fraction of the sky hidden by the slab) and multiplies only the
     /// ambient share of the ground lighting (sky SH vs. sun x shadow map at that pixel): under the truck in sun the real
     /// shadow map already removes the sun, so the occlusion acts on the sky light only, as in reality.
-    /// Raycasts: (rows + 1) x columns per slab + 1 per wheel, ~90 for a tractor-trailer (r6: 3 / 5 columns); no allocations after the first frame.
+    /// Raycasts: (rows + 1) x columns per slab + 1 per wheel, with no allocations in play after buffer warmup.
     /// </summary>
     [ExecuteAlways]
     [DefaultExecutionOrder(950)]
@@ -47,6 +47,8 @@ namespace Game.Rendering
 
         public Slab[] slabs = Array.Empty<Slab>();
         public Wheel[] wheels = Array.Empty<Wheel>();
+        [Tooltip("Publish the procedural road grime frame (ADR 0038) for the vehicle materials.")]
+        public bool publishRoadGrime = true;
         [Tooltip("Wheel blob strength")] public float wheelStrength = 0.9f;
         [Tooltip("Effective occluder height above the tyre contact patch (m): the tyre bulge closes the gap within a few cm of the patch, " +
                  "so the core is tight and dark (r5 E-N1). Replaces wheelOcclusionHeight 0.18 (too soft, too wide). WORKING_VALUE")]
@@ -95,7 +97,7 @@ namespace Game.Rendering
             s_All.Remove(this);
             foreach (var r in m_GrimeRenderers) if (r != null) r.SetShaderUserValue(0u);
             m_GrimeRenderers.Clear(); m_GrimeSlot = 0u;
-            foreach (var c in s_All) c.m_GrimeSlot = 0u;   // slots are list indices: re-tag the others
+            foreach (var c in s_All) c.m_GrimeSlot = 0u;   // slots follow publisher order: re-tag the others
             QualityProfileApplier.Applied -= OnTier;
             if (m_Go != null) { if (Application.isPlaying) Destroy(m_Go); else DestroyImmediate(m_Go); }
             if (m_Mesh != null) { if (Application.isPlaying) Destroy(m_Mesh); else DestroyImmediate(m_Mesh); }
@@ -131,8 +133,12 @@ namespace Game.Rendering
         /// </summary>
         void PublishGrime()
         {
-            int index = s_All.IndexOf(this);
-            if (index < 0 || index >= MaxGrimeSlots) return;
+            int casterIndex = s_All.IndexOf(this);
+            if (casterIndex < 0) return;
+            int index = 0;
+            for (int i = 0; i < casterIndex; i++)
+                if (s_All[i].publishRoadGrime) index++;
+            if (index >= MaxGrimeSlots) return;
             uint slot = (uint)index + 1u;
             if (slot != m_GrimeSlot || m_GrimeRenderers.Count == 0)
             {
@@ -238,7 +244,7 @@ namespace Game.Rendering
         /// <summary>Rebuilds the patch for the current pose.</summary>
         public void Refresh()
         {
-            PublishGrime();
+            if (publishRoadGrime) PublishGrime();
             EnsureObjects();
             m_PlaneValid = false;
             if (m_Go == null) return;

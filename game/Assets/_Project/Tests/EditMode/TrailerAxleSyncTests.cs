@@ -4,6 +4,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using Game.Editor.Build;
 using Game.Editor.Setup;
+using Game.Rendering;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
@@ -213,6 +214,34 @@ namespace Game.Tests
                 }
             Assert.That(n, Is.GreaterThanOrEqualTo(18), "6 wheels x 3 LODs under the spinners");
             Assert.That(errors, Is.Empty, string.Join("\n", errors));
+        }
+
+        [Test]
+        public void ArtPrefab_ContactShadows_FollowAllSuspensionPivots()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(TrailerAssetBuilder.PrefabPath);
+            if (prefab == null) Assert.Ignore(TrailerAssetBuilder.PrefabPath + " not built (outside git): run TrailerAssetBuilder.BuildBatch");
+            var caster = prefab.GetComponent<ContactShadowCaster>();
+            Assert.That(caster, Is.Not.Null);
+            Assert.That(caster.enabled, Is.True);
+            Assert.That(caster.publishRoadGrime, Is.False);
+            Assert.That(caster.slabs, Has.Length.EqualTo(1));
+            var slab = caster.slabs[0];
+            Assert.That(caster.groundMask.value & (1 << prefab.layer), Is.Zero, "exclude vehicle colliders");
+            var model = AssetDatabase.LoadAssetAtPath<VehicleDataAsset>(DataAsset).CreateTrailer();
+            var pivots = prefab.GetComponent<TrailerVisuals>().wheelPivots;
+            Assert.That(pivots, Has.Length.EqualTo(6));
+            Assert.That(caster.wheels, Has.Length.EqualTo(pivots.Length));
+            for (int i = 0; i < pivots.Length; i++)
+            {
+                var wheel = caster.wheels[i];
+                Assert.That(wheel.centre, Is.SameAs(pivots[i]));
+                Assert.That(wheel.radius, Is.EqualTo((float)model.Wheels[i].Radius));
+                Assert.That(wheel.width, Is.EqualTo((float)model.Wheels[i].Tire.Def.widthM));
+                Vector3 local = prefab.transform.InverseTransformPoint(pivots[i].position);
+                Assert.That(Mathf.Abs(local.x - slab.centre.x), Is.LessThanOrEqualTo(slab.halfSize.x));
+                Assert.That(Mathf.Abs(local.z - slab.centre.y), Is.LessThan(slab.halfSize.y));
+            }
         }
 
         static void AssertSpinners(GameObject prefab, TrailerDefinition def, string what)
