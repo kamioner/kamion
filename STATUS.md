@@ -660,3 +660,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok po dodaniu płata zespołu osi: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.
 - Krok 6. Dodano płat między osiami w tej samej siatce. Obrys wynika z rozstawu osi i ogumienia, wysokość dolnej krawędzi ramy 0,86 m pochodzi z modelu, siła 0,85 pozostaje WORKING_VALUE. Zaktualizowano asercje pokrycia osi i test GC.
 - Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.
+- Krok 7. Obejrzano końcowe PNG clear i overcast. Cień podwozia łączy cień styku trzech widocznych opon z asfaltem. W obu presetach 21/21 trafień, 39 wierzchołków, +28 trójkątów i +1 DC przed batchingiem. Prześwit wszystkich opon nadal wynosi −8,068 mm.
+- Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-tests.ps1`.
