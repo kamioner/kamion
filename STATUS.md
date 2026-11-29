@@ -573,3 +573,6 @@
 
 - Krok 1. Prześledzono pochodzenie KNAV, podstawę udostępniania BDOT10k i ODbL §4.4(d)/§4.6. Szerokość BDOT10k w rekordzie drogi oraz zależna od układu pasów trasa startowa wymagają zachowania w ofercie tej samej bazy. Samodzielne obrysy BDOT10k można wydzielić.
 - Następny krok po zmianie formatu: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_export_odbl_derivative.py tests/gis/test_effective_graph_readers.py`.
+
+- Krok 2. KNAV v2 zapisuje źródło dróg, obrysów i sekcji trasy. Czytnik obsługuje v1 i v2. Eksport usuwa obrysy BDOT10k i zapisuje atrybucje, statystyki oraz SHA-256. Testy Pythona 29/29 PASS. Testy EditMode zapisane jako UNVERIFIED.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_effective_graph_readers.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

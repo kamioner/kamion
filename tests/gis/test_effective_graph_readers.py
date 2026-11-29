@@ -143,8 +143,8 @@ def test_navgraph_main_is_deterministic(region, tmp_path):
 
 
 def _knav_roads(data):
-    """[(class, flags, pts)] of a KNAV v1 file (tools/ui/build_nav_map.py)."""
-    assert data[:4] == b"KNAV"
+    """[(class, flags, pts)] of a KNAV v2 file (tools/ui/build_nav_map.py)."""
+    assert data[:6] == b"KNAV\x02\x00"
     o = 4 + 2 + 16
     (nn,) = struct.unpack_from("<H", data, o)
     o += 2
@@ -155,8 +155,8 @@ def _knav_roads(data):
     o += 2
     roads = []
     for _ in range(nr):
-        cls, fl, _w, _nm, npt = struct.unpack_from("<BBfHH", data, o)
-        o += struct.calcsize("<BBfHH")
+        _source, cls, fl, _w, _nm, npt = struct.unpack_from("<BBBfHH", data, o)
+        o += struct.calcsize("<BBBfHH")
         pts = [struct.unpack_from("<ff", data, o + 8 * i) for i in range(npt)]
         o += 8 * npt
         roads.append((cls, fl, pts))
