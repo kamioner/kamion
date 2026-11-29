@@ -547,3 +547,5 @@
 - Następny krok — sprawdzić granice prototypów drzew: `Get-Content game/Assets/_Project/World/Import/InstanceImporter.cs | Select-Object -Skip 570 -First 23`.
 - Krok 3. Wypiek używa oryginalnego minimum Y LOD0 przed wydłużeniem pnia. Odczyt 29 prototypów GLB wykazał 4 z liśćmi poniżej kory, więc importer zapisuje dokładne minimum. Dodano pięć przypadków EditMode, w tym przechył i starszy asset. Wykonanie EditMode pozostaje dla lidera.
 - Następny krok — odtworzyć orientację medali na obu ramionach: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_furniture_r1.py -k medallion`.
+- Krok 4. Generator medali dobiera kolejność wierzchołków według strony X. Ramiona −Y i +Y odpowiednio 0/12 i 12/12 przed zmianą, oba 12/12 po zmianie. Zestaw mebli ulicznych 12 PASS.
+- Następny krok — uruchomić bramki: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

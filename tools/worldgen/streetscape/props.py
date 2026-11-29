@@ -401,7 +401,7 @@ def lamp_heritage(h=LAMP_HERITAGE_H_M, reach=LAMP_HERITAGE_REACH_M):
             mc = np.array([[sx, sgn * 0.35, 3.57 * k_h]])
             mr = np.column_stack([np.full(6, sx), sgn * 0.35 + 0.042 * np.cos(med_a), 3.57 * k_h + 0.032 * np.sin(med_a)])
             mt = [(0, 1 + i, 1 + (i + 1) % 6) for i in range(6)]
-            if (sx < 0) ^ (sgn < 0):
+            if sx < 0:  # both arms use the same winding of the YZ ring
                 mt = [(a_, c_, b_) for a_, b_, c_ in mt]
             m.add(iron, np.vstack([mc, mr]), mt)
         _heritage_lantern(m, iron, glass, sgn * reach, k_h, detailed=True)
