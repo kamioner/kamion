@@ -114,7 +114,8 @@ namespace Game.Tests
                     new ContactShadowCaster.Slab { rows = 1, columns = 2, halfSize = Vector2.one, undersideY = 0.5f, strength = 1f }
                 };
                 caster.Refresh();
-                var mesh = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
+                var filter = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>();
+                var mesh = filter.sharedMesh;
                 Assert.AreEqual(4, mesh.vertexCount);
                 var indices = mesh.GetIndices(0);
                 Assert.AreEqual(6, indices.Length);
@@ -141,6 +142,14 @@ namespace Game.Tests
                 caster.Refresh();
                 Assert.AreEqual(4, mesh.vertexCount);
                 CollectionAssert.AreEqual(indices, mesh.GetIndices(0));
+
+                Object.Destroy(filter.gameObject);
+                Object.Destroy(mesh);
+                yield return null;
+                caster.Refresh();
+                var replacement = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
+                Assert.AreEqual(4, replacement.vertexCount);
+                CollectionAssert.AreEqual(indices, replacement.GetIndices(0));
             }
             finally
             {

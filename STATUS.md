@@ -564,3 +564,6 @@
 
 - Krok 3. Bazowy PlayMode odtworzył 500 `GC.Alloc` na 500 aktualizacji lustra bez danych URP. Test cienia przeszedł z 0 `GC.Alloc`. Bazowy player High miał 3,20 ms CPU p50 i 4,37 ms p95 przy 1020 klatkach po rozgrzewce. Wprowadzono cache danych URP z `TryGetComponent` i zachowanie indeksów siatki cienia.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-gc-hotpath-s25/validate.ps1 -Phase after` (Win64 EditMode, PlayMode, High clear/overcast i pomiar playera).
+
+- Krok 4. Unieważnienie indeksów powiązano z utworzeniem każdej nowej siatki. Test obejmuje odtworzenie pomocniczej siatki podczas działania castera. Render clear poprzedniej rewizji zakończył się powodzeniem.
+- Następny krok po trwającym przebiegu `validate.ps1 -Phase after`: sprawdzić XML i potwierdzić finalny clear, następnie uruchomić cztery testy budżetowe przez `wgpy.cmd`.

@@ -99,7 +99,7 @@ namespace Game.Rendering
             QualityProfileApplier.Applied -= OnTier;
             if (m_Go != null) { if (Application.isPlaying) Destroy(m_Go); else DestroyImmediate(m_Go); }
             if (m_Mesh != null) { if (Application.isPlaying) Destroy(m_Mesh); else DestroyImmediate(m_Mesh); }
-            m_Go = null; m_Mesh = null; m_IndexedVerts = -1;
+            m_Go = null; m_Mesh = null;
         }
 
         static void OnTier(QualityProfile.Tier t) => GlobalEnabled = t.contactShadows;
@@ -189,6 +189,7 @@ namespace Game.Rendering
                 m_Renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
                 m_Renderer.sharedMaterial = s_Material;
                 m_Mesh = new Mesh { name = "ContactShadow", hideFlags = HideFlags.DontSave };
+                m_IndexedVerts = -1;
                 m_Mesh.MarkDynamic();
                 m_Filter.sharedMesh = m_Mesh;
             }
