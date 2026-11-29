@@ -12,3 +12,6 @@
 
 - OSM potwierdza wspólny węzeł 10743238068. Przywrócenie dojazdu dzieli drogę 245695246 w Porosłach i zmienia położenie jej zapory. Skorygowano reprodukcję, która pierwotnie używała niedzielonej drogi. Poprawiony test regresji przeszedł (1 passed).
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-seam-service-road-s25/audit-candidate.py`
+
+- Bramki 0221 / 0238 / world v31 / hero bridge: 7 / 27 / 21 / 7 zaliczonych. Dotychczasowe testy szwów: 157 zaliczonych, 2 pominięte (starsze GLB dk65-10 i dk65-11). Skorygowana regresja: 1 zaliczony w osobnym przebiegu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-seam-service-road-s25/audit-candidate.py`
