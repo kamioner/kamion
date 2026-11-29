@@ -192,3 +192,8 @@ obszarom. W wariancie mieszanym czerwona kostka zachowuje swój mnożnik koloru,
 dotychczasowe próbkowanie. Zmiana działa od Medium wzwyż, z dotychczasowymi mapami, mipami i anizotropią.
 Materiały odczytają nowe dane po imporcie regionu. Dowody pomiaru i renderów są w
 `artifacts/codex-cobble-rhythm-s25`.
+
+W kadrze `route-s2035` (1920 × 1080) RMS różnic luminancji między sąsiednimi pikselami w próbce dali
+spadł z 8,87 do 0,89 w clear i z 8,13 do 0,85 w overcast. W bliskiej próbce wartości wynoszą odpowiednio
+23,04 i 27,03 w obu stanach. Kadr kontrolny PC Low clear jest identyczny piksel w piksel. W tym wariancie
+shadera wygaszanie nie jest kompilowane. EditMode Win64 29/29, bramki GIS 62/62.

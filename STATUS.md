@@ -599,3 +599,5 @@
 - Następny krok: `pwsh artifacts/codex-cobble-rhythm-s25/run-qa.ps1 -Phase after` (import, High clear/overcast, PC Low clear i EditMode) oraz cztery bramki GIS przez wgpy.
 - Krok 4. Ponowny import Win64, 6 porównanych PNG 1920×1080. Kontrast w próbce dali High (RMS różnic luminancji) 8,87 → 0,89 clear i 8,13 → 0,85 overcast. Próbka bliska identyczna, w PC Low 0 różnych pikseli RGB. Obejrzano pełne kadry i wycinki.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` w slocie heavy po EditMode.
+- Krok 5. EditMode materiałów Win64 29/29, cztery bramki GIS 62/62. Po testach przywrócono pliki ruszone przez Unity i generator PBR. Dowody i raport w `artifacts/codex-cobble-rhythm-s25`.
+- Następny krok dla lidera po integracji i zajęciu slotu heavy: `pwsh scripts/import-region.ps1 -Region dw671-tykocin-03 -BuildTarget Win64 -Tiers Low,High -MaterialTier High` i kontrola w ruchu w playerze.
