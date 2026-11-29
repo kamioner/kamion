@@ -5,14 +5,14 @@
   "osm_drivable_ways_in_tile": 167
  },
  "inputs_sha256": {
-  "overrides.yaml": "3eb904c6ee2e4e4526721caa72a357463c0047d5f8e43c7fe79d196deffe4ada",
+  "overrides.yaml": "ae3e023e20865603c99d4e6ae3adf387d54e6cca4e50dc622355814f99175871",
   "roads.graph.json": "3a41106ecc34ce419a0eb7f9463904d5909d8e89824239c745870611ab206433",
   "route_start.json": "6a3c8e49089816fc22947ff7b3dd53fc47a4fb127648aa118ae0c8e8e67de2e2",
   "tools/worldgen/roads/__init__.py": "0c26fa3038394a956286b47576ce1d6a0725f8dc0a2e7682901a055d264a6e40",
   "tools/worldgen/roads/aprons.py": "c56504b4c5d673419f802d357511e1495a3292027811e4b27cb72c4a3a813f03",
   "tools/worldgen/roads/authored_paint.py": "cfa394a6e9c34275a8e07176ac76336a035d50acd959c11a530b55ab1508451e",
   "tools/worldgen/roads/barrier_audit.py": "786d6dfd30de7dd51f60c793136839d43fcd9d214e103f392d613b68f1b18103",
-  "tools/worldgen/roads/build_world.py": "69e4080266a95822d8be4ea0c3a4caaa224ef0911eb3f69f690996f2815072eb",
+  "tools/worldgen/roads/build_world.py": "f33af371d763a6b03abf0f257f4e7b86095093ff4cc18d949970d50b69767420",
   "tools/worldgen/roads/carriageway_split.py": "c79e82ddcf05d4363e231b4546f25dc37ada97e8d9cfe2f3974a91f2fe1b603d",
   "tools/worldgen/roads/closures.py": "96fdbd2a3556d2bfc031a32107925f93efca27e94adfe15f8effbb5215d52617",
   "tools/worldgen/roads/compact_roundabout.py": "b57e8ea73574bb272763ae5c4e7584118e6326fb0035beda7e4656aae4bf15ac",
@@ -23,7 +23,7 @@
   "tools/worldgen/roads/gores.py": "1ccf6b59bbedef843e9237e56985b660e326e6056d1c70c53a0972c2bd273b1b",
   "tools/worldgen/roads/junctions.py": "1dfa6f56d1d9ed801aa6c71cca9f3f1ed9deb9ebacfaa192a94c9b4e6c1efa93",
   "tools/worldgen/roads/markings.py": "083509083cfa2a6375a52057e860decfd31973bcf6b1663058c6678b6a02ebc5",
-  "tools/worldgen/roads/meshing.py": "198dc482369e0dccd207cd67ffffb7bea6be70b4999a884b013fc1d0bbe7b2c7",
+  "tools/worldgen/roads/meshing.py": "1872a32b2911a058d045b1039b27852db59f40ae7e5298832be6c31e501724a1",
   "tools/worldgen/roads/network.py": "5f66541295b54c27c2cabd95b9722120c5d05c97b8d368009547ec81fba3df43",
   "tools/worldgen/roads/p21_hatch.py": "f6d6fedc2efd1ae6bb8acb390ac44e8a50ccff02b6c6b7dba5d30029d2e2bddb",
   "tools/worldgen/roads/pipeline.py": "cb56af456115111e75dbc5ab446b5bf01082e674daac2aca34759084f5b183e5",
@@ -2005,7 +2005,7 @@
    "name": "Brama Kwadrat Park (start)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/01_gate.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/01_gate.jpg",
    "stop_lines": []
   },
   {
@@ -2124,7 +2124,7 @@
    "name": "Dojazd do Ronda Bieżeństwa (s 230-300)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/02_s230_approach.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/02_s230_approach.jpg",
    "stop_lines": []
   },
   {
@@ -2243,7 +2243,7 @@
    "name": "Rondo Pamięci Bieżeństwa (dwupoziomowe)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/03_rondo_biezenstwa.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/03_rondo_biezenstwa.jpg",
    "stop_lines": []
   },
   {
@@ -2265,7 +2265,7 @@
    "name": "Andersa: łącznice przy s 610",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/04_s610_ramps.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/04_s610_ramps.jpg",
    "stop_lines": []
   },
   {
@@ -2287,7 +2287,7 @@
    "name": "Andersa s 900 (n1881569071)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/05_s900.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/05_s900.jpg",
    "stop_lines": []
   },
   {
@@ -2309,7 +2309,7 @@
    "name": "Andersa s 1060-1130 (włączenie)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/06_s1060_merge.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/06_s1060_merge.jpg",
    "stop_lines": []
   },
   {
@@ -2331,7 +2331,7 @@
    "name": "Andersa s 1270 (n10015785253)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/07_s1270.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/07_s1270.jpg",
    "stop_lines": []
   },
   {
@@ -2353,7 +2353,7 @@
    "name": "Skrzyżowanie z sygnalizacją s 1355-1415",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/08_signals.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/08_signals.jpg",
    "stop_lines": []
   },
   {
@@ -2375,7 +2375,7 @@
    "name": "Andersa s 1600 (przed Rondem Putry)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/09_s1600.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/09_s1600.jpg",
    "stop_lines": []
   },
   {
@@ -2538,7 +2538,7 @@
     }
    ],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/10_rondo_putry.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/10_rondo_putry.jpg",
    "stop_lines": []
   },
   {
@@ -2703,7 +2703,7 @@
     }
    ],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/11_dk8.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/11_dk8.jpg",
    "stop_lines": []
   }
  ],
@@ -2822,7 +2822,7 @@
    },
    "junction": "j:n10712325784",
    "ortho_islands_missing": 3,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/tile_01_j_n10712325784.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/tile_01_j_n10712325784.jpg",
    "roundabout": true,
    "signalized": false
   },
@@ -2839,7 +2839,7 @@
    },
    "junction": "j:n10712325866",
    "ortho_islands_missing": 3,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/tile_02_j_n10712325866.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/tile_02_j_n10712325866.jpg",
    "roundabout": true,
    "signalized": false
   },
@@ -2856,7 +2856,7 @@
    },
    "junction": "j:n10712325886",
    "ortho_islands_missing": 3,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/tile_03_j_n10712325886.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/tile_03_j_n10712325886.jpg",
    "roundabout": true,
    "signalized": false
   },
@@ -2873,7 +2873,7 @@
    },
    "junction": "j:n10712325873",
    "ortho_islands_missing": 2,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/tile_04_j_n10712325873.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/tile_04_j_n10712325873.jpg",
    "roundabout": true,
    "signalized": false
   },
@@ -2890,7 +2890,7 @@
    },
    "junction": "j:n3160890699",
    "ortho_islands_missing": 2,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/tile_05_j_n3160890699.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/tile_05_j_n3160890699.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -2907,7 +2907,7 @@
    },
    "junction": "j:n3160890707",
    "ortho_islands_missing": 1,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/dk65-01/overlays/tile_06_j_n3160890707.jpg",
+   "overlay": "artifacts/regen-wave-17-s25/fidelity/dk65-01/overlays/tile_06_j_n3160890707.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -3336,7 +3336,7 @@
    "iou": {
     "gen_m2": 1855.2,
     "iou": 0.621,
-    "ortho_m2": 2677.6
+    "ortho_m2": 2678.1
    },
    "junction": "j:n7694828550",
    "ortho_islands_missing": 1,
@@ -3400,7 +3400,7 @@
    "iou": {
     "gen_m2": 1815.9,
     "iou": 0.641,
-    "ortho_m2": 2604.6
+    "ortho_m2": 2605.1
    },
    "junction": "j:n4236127140",
    "ortho_islands_missing": 0,
