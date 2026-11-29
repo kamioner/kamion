@@ -672,3 +672,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_pavements_0237.py tests/physics/test_dims_sync.py`.
 - Krok 3. Pytest 111/111, w tym cztery bramki GIS 62/62. Próba dwóch przeszkód DDR zachowała 0,020 m ograniczenia i 0 m² przecięcia. Obejrzano siedem archiwalnych zestawień PNG z zakresu.
 - Następny krok: `git diff --check 1cee5dfd5` po zapisaniu REVIEW.md i WYNIKI.md.
+- Krok 4. Zapisano przegląd 11 scaleń, wskazano P2 przy downgrade i trzy P3. Dowody i raport WYNIKI.md udostępniono w artefaktach zadania. Zmiany obejmują wyłącznie dokumentację i reprodukcję.
+- Następny krok dla lidera: `git show codex-review-night-s25:REVIEW.md`, następnie `Kamion-okno.cmd -scene DrivingLab -tier High -lighting overcast` z gotowej paczki i sprawdzenie odpinania oraz ponownego sprzęgania.
