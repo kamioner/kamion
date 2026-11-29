@@ -137,10 +137,18 @@ def merge(text: str, measured: dict[str, str], seeds: dict[str, str]) -> str:
         head += "overrides:\n"
     out, seen = [], set()
     for i, b in blocks:
+        # A block can end with the separator or comment that introduces the next entry.
+        # Keep that text even when the measured entry before it is replaced or retired.
+        lines = b.splitlines(keepends=True)
+        end = len(lines)
+        while end > 1 and (not lines[end - 1].strip() or lines[end - 1].startswith(("#", "  #"))):
+            end -= 1
+        tail = "".join(lines[end:])
         if i in RETIRED:
+            out.append(tail)
             continue
         seen.add(i)
-        out.append(measured.get(i, b))
+        out.append(measured[i] + tail if i in measured else b)
     for i, b in list(seeds.items()) + list(measured.items()):
         if i not in seen and i not in RETIRED:
             out.append(b)

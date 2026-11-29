@@ -572,3 +572,5 @@
 ## codex-gis-7fail-s25
 - Krok 1. Odczytano log fali 16 (7 niepowodzen, 3282 zaliczone) oraz ADR 0075, 0096, 0124, 0196, 0208, 0238, 0245, 0278, 0336 i 0348. Manifest oraz raport fidelity regionu C ostatnio zmienila fala 15. Stary fixture GIS zapisuje do katalogow zrodlowych nawet z out_root.
 - Nastepny krok: git diff 0d29366e9 HEAD -- Data/Regions/bialystok-industrial-c/overrides.yaml tools/worldgen/roads
+- Krok 2. DK19 zachowuje komentarze i odstepy przed kolejnymi wpisami YAML. Testy ADR 0124, 0196, 0208 i 0278 uwzgledniaja obecne profile pobocza i udokumentowane reguly regionalne.
+- Nastepny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_buildings_r8.py tests/gis/test_dk19_qa_s24.py tests/gis/test_dojind_0196.py tests/gis/test_knyszynska_0208.py tests/gis/test_map_plan_0278.py

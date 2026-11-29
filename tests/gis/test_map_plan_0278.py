@@ -212,7 +212,10 @@ def test_authored_files_present_and_consistent(rid):
         assert need <= set(o), (rid, o.get("id"))
     built = (d / "region.yaml").exists()
     if not built:
-        assert ov == []                                                         # definition: nothing measured yet
+        # ADR 0238: the regional roof-weathering opt-in needs no built or measured features.
+        for o in ov:
+            assert o.get("kind") == "facade_rules" and o.get("roof_weathering") is True, o["id"]
+            assert set(o) == {"id", "kind", "roof_weathering", "reason", "confidence", "verify"}, o["id"]
         assert not any((d / f).exists() for f in ("roads.graph.json", "terrain.json", "buildings.geojson",
                                                   "build_manifest.json", "route_start.json", "generated"))
         return
