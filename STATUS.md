@@ -587,3 +587,6 @@
 
 - Krok 1a. EditMode Win64, czytnik KNAV: 4/4 PASS (v1, v2 i odrzucenie błędnych danych). Bazowe rendery Boot High w toku.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_export_odbl_derivative.py`, potem porównanie plików KNAV.
+
+- Kroki 1–2. Eksporter 10/10 PASS. Wygenerowano i porównano 54 KNAV. Bezpośrednia regeneracja zmienia liczbę punktów tras; migracja zachowuje sekcje tras v1 jako jawny authored override. Wdrożenie 11 380 dróg, 36 095 obrysów i 46 920 punktów trasy przed i po. Geometria 6 dróg Knyszyna pochodzi z bieżącego grafu. QA Boot przed zmianą: 4 PNG na pogodę.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` po wdrożeniu pakowania.
