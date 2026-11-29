@@ -533,3 +533,5 @@
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier Low -BuildTarget Win64 -Lighting overcast -Cameras cab-driver -Rq rq_wet=1 -WiperPhase 0.5 -TimeFrames 120` oraz finalne kadry High.
 - Uzupełniono ADR 0341 o geometrię, czas od ostatniego przejścia, warstwę deszczu i flagi diagnostyczne.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` po końcowej walidacji Unity.
+- Finalne 6/6 PNG High i 3/3 maski obejrzane, visual-critic PASS. Estymator sceny w każdej parze: 147/147 draw, 175 359/175 359 tris.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -Filter CabMechanismsPlayModeTests -BuildTarget Win64` po pomiarze Low, potem cztery bramki GIS.
