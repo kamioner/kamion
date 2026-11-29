@@ -19,7 +19,7 @@ Panel sterowania (`ControlSettingsPanel`) dotyczy kierownicy/pedałów/kamery i 
    **spoza zakresu / nieznana → domyślna** (nie najbliższa granica: uszkodzony plik nie zostawi 0 % głośności ani okna 10×10).
 3. **Migracje:** (a) brak pliku → z kluczy PlayerPrefs `diag.qualityTier`, `diag.targetFps` (menu startowe / `-tier`) i
    `ui.hudScale` (#131); (b) plik bez `schemaVersion` (0) → układ jak 1, brakujące pola = domyślne; (c) plik z nowszej wersji →
-   znane pola czytane, raport `newer=True` w logu. Kolejne wersje: bloki `if (fileVersion < N)` w `PcSettingsJson.Migrate`.
+   znane pola czytane, raport `newer=True` w logu. Zapis aktualizuje zmienione znane pola, zachowuje numer schematu i pozostałe wartości JSON (także z odzyskanej kopii `.bak`). Kolejne wersje: bloki `if (fileVersion < N)` w `PcSettingsJson.Migrate`.
 4. **Pola i zakresy:** rozdzielczość (0×0 = natywna; lista `Screen.resolutions` bez duplikatów — ten sam rozmiar i odświeżanie
    z dokładnością 0,01 Hz, posortowana rosnąco; zapis jako ułamek `RefreshRate`), tryb okna `windowed` / `borderless` /
    `exclusive` (→ `FullScreenMode.Windowed` / `FullScreenWindow` / `ExclusiveFullScreen`; domyślnie `borderless` = obecne

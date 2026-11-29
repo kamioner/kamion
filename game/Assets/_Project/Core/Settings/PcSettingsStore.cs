@@ -30,7 +30,7 @@ namespace Game.Core.Settings
         public Origin Source;
         public int FileSchemaVersion;
         public bool Migrated;
-        /// <summary>The file was written by a newer game version: known fields were read, unknown ones are lost on the next save.</summary>
+        /// <summary>The file was written by a newer game version: known fields were read, and future values are kept on save.</summary>
         public bool FromNewerVersion;
         /// <summary>The main file could not be parsed (kept next to it as <c>.bad</c>).</summary>
         public bool Corrupt;
@@ -164,6 +164,23 @@ namespace Game.Core.Settings
         {
             var copy = data.Clone().Sanitize();
             string json = PcSettingsJson.ToJson(copy);
+            string prior = File.Exists(FilePath) ? File.ReadAllText(FilePath) : null;
+            var report = new PcSettingsLoadReport();
+            var baseline = PcSettingsJson.TryParse(prior, report);
+            if (baseline == null && File.Exists(BackupPath))
+            {
+                prior = File.ReadAllText(BackupPath);
+                baseline = PcSettingsJson.TryParse(prior, report);
+            }
+            if (baseline != null)
+            {
+                var document = UserJson.ReadRawObjectOrNull(prior);
+                var changes = UserJson.ReadRawObjectOrNull(json);
+                if (report.FromNewerVersion)
+                    KeepChangedFields(changes, UserJson.ReadRawObjectOrNull(PcSettingsJson.ToJson(baseline)));
+                ApplyFields(document, changes);
+                json = UserJson.WriteRawObject(document);
+            }
             System.IO.Directory.CreateDirectory(Directory);
             using (var fs = new FileStream(TempPath, FileMode.Create, FileAccess.Write, FileShare.None))
             using (var w = new StreamWriter(fs, new System.Text.UTF8Encoding(false)))
@@ -182,6 +199,32 @@ namespace Game.Core.Settings
                 File.Move(FilePath, BackupPath);
             }
             File.Move(TempPath, FilePath);
+        }
+
+        // Compare the older game's sanitized views, leaving unchanged fields in their original, possibly newer format.
+        static void KeepChangedFields(Dictionary<string, object> changes, Dictionary<string, object> baseline)
+        {
+            foreach (var field in baseline)
+            {
+                if (!changes.TryGetValue(field.Key, out var value)) continue;
+                if (value is Dictionary<string, object> child && field.Value is Dictionary<string, object> previous)
+                {
+                    KeepChangedFields(child, previous);
+                    if (child.Count == 0) changes.Remove(field.Key);
+                }
+                else if (Equals(value, field.Value)) changes.Remove(field.Key);
+            }
+        }
+
+        static void ApplyFields(Dictionary<string, object> document, Dictionary<string, object> changes)
+        {
+            foreach (var field in changes)
+            {
+                if (field.Value is Dictionary<string, object> child &&
+                    document.TryGetValue(field.Key, out var original) && original is Dictionary<string, object> existing)
+                    ApplyFields(existing, child);
+                else document[field.Key] = field.Value;
+            }
         }
 
         static string ReadOrNull(string path)

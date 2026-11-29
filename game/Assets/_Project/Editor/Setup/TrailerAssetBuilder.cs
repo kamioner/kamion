@@ -25,7 +25,7 @@ namespace Game.Editor.Setup
     ///    physics wheel spinners (suspension travel and spin from the solver), the tyre flattened at the geometric
     ///    radius in the shader (rendering layer bit 9), landing-gear legs under the TrailerVisuals leg transforms (foot height
     ///    from the solver), the crank turned from the leg travel, rear doors on their hinge pivots (TrailerVisualRig.doorsOpen),
-    ///    and ray-cast contact shadows under the three axles (ADR 0021).
+    ///    and ray-cast contact shadows under the three axles and landing gear (ADR 0021).
     /// Entry points: Kamion/Setup/Rebuild curtainsider trailer, batchmode -executeMethod Game.Editor.Setup.TrailerAssetBuilder.BuildBatch
     /// (Game.World.Import.WorldTruckInstaller.InstallBatch puts it into the WorldC scenes).
     /// </summary>
@@ -389,6 +389,8 @@ namespace Game.Editor.Setup
                 var contact = root.AddComponent<ContactShadowCaster>();
                 contact.publishRoadGrime = false; // The trailer has its own material-authored soiling (ADR 0182).
                 contact.groundMask &= ~(1 << layer);
+                contact.supportFeet = visuals.legs;
+                contact.supportFootHalfSize = new Vector2(0.11f, 0.13f); // leg_foot dimensions in trailer_build.py.
                 contact.wheels = new ContactShadowCaster.Wheel[wheels.Length];
                 for (int i = 0; i < wheels.Length; i++)
                 {

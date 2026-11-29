@@ -674,3 +674,23 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - codex-cab-critic2-s25. PlayMode Win64, exit 0. Następny krok obejrzeć dowody i zapisać CRITIC.md.
 - codex-cab-critic2-s25. Render spoczynku w pojedynczym przebiegu FOV 70, do porównania z horn-pressed. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/compare.ps1.
 - codex-cab-critic2-s25. Odbiór zakończony PASS w DrivingLab. Obejrzano 37 PNG, 35 z parą referencyjną. GIS 62/62 i PlayMode 10/10, slot heavy wolny. Zapisano CRITIC.md i dowody. Dla lidera: git log --oneline main..codex-cab-critic2-s25, następnie próba nocnego cofania w playerze #11.
+
+- codex-review-night-fix-s25. Przeczytano zasady, ADR 0010, 0021, 0051, 0261, 0270 i przegląd 1cee5dfd5. Dodano reprodukcje oraz kadr pod odpiętą naczepą. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-review-night-fix-s25.
+
+- codex-review-night-fix-s25. Zapis PC zachowuje schemat i literały nowszego pliku; zapisuje tylko zmienione znane pola. Dodano wariant regresji z plikiem .bak. Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PcSettingsTests.
+
+- codex-review-night-fix-s25. Caster korzysta z ruchomych stóp z generatora i wygasza siłę cienia przy oderwaniu albo braku trafienia w gruncie w PlayMode. Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting overcast -ParkedTrailer -Cameras lab-parked-supports.
+
+- codex-review-night-fix-s25. Etykiety odbioru #11 odpowiadają UI. Test dokumentacji 0/1 → 1/1. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-review-night-fix-s25.
+
+- codex-review-night-fix-s25. Odbiór Win64 czeka jako pierwszy w kolejce heavy (5/5, fala 18). Skrypt i roboczy raport skopiowane do katalogu dowodów. Bieżąca komenda: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 before.
+
+- codex-review-night-fix-s25. Samodzielna kompilacja UserJson i round-trip literałów przyszłego JSON przeszły. Dowód: artifacts/codex-review-night-fix-s25/json-smoke.log. Następny krok po zwolnieniu heavy: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 before.
+
+- codex-review-night-fix-s25. PlayMode przed zmianą odtworzył brak plamy podpory i siłę 0,85 mimo 0 trafień. Pierwszy render ujawnił brak aktualnego prefabu ciągnika. Ograniczono literał testowy do zakresu deserializatora Unity. Następny krok: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 all.
+
+- codex-review-night-fix-s25. Wyjściowe High clear/overcast zapisane i obejrzane. EditMode odtworzył obniżenie schematu 9 → 1 dla obu źródeł zapisu, a PlayMode odtworzył oba błędy cienia. Następny krok w bieżącym przebiegu: Invoke-Phase after, następnie Test-Gis w verify.ps1.
+
+- codex-review-night-fix-s25. Po poprawce Win64 EditMode 53/53 i PlayMode 29/29. Trzy testy castera z markerem GC.Alloc przeszły. Obejrzano cztery PNG i mapy różnic w High clear/overcast. Następny krok w verify.ps1: Test-Gis.
+
+- codex-review-night-fix-s25. Cztery bramki GIS 62/62 (63,06 s). Slot heavy zwolniony, ustawienia Unity przywrócone. Dowody i raport: artifacts/codex-review-night-fix-s25/WYNIKI.md. Następny krok lidera: git log --oneline 687aa7aac..codex-review-night-fix-s25; po integracji uruchomić Game.Editor.Setup.TrailerAssetBuilder.BuildBatch w Win64 pod slotem heavy.
