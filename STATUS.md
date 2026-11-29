@@ -524,3 +524,6 @@
 
 - Krok 1. Sprawdzono raport przeglądu #11, aktualny katalog akcji, etykiety ustawień i ADR 0134, 0176, 0264, 0340, 0355. Żądanie AMT wygasa, zanim może opaść stan aktuatora, więc samo żądanie nie wystarcza do wyciszenia pętli.
 - Następny krok pod slotem heavy: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -Pc -BuildTarget Win64 -Width 1920 -Height 1080 -Cameras cab-view-b-fov70-hud -OutputDir artifacts/codex-tester-guide-s25/before/clear`, po wygenerowaniu lokalnego prefabu TRAKT. Powtórzyć z `overcast`.
+
+- Krok 2. Uzupełniono instrukcję o klakson w HUD, `U`, przypisanie wycieraczek na padzie, panel dostępny od Boot i domyślnie włączone dolne szkła. Prefab TRAKT odtworzono lokalnie, kadry PRZED są w toku.
+- Następny krok: `git diff --check -- game/Assets/_Project/Gameplay/TruckAudioController.cs` po zastąpieniu TODO uzasadnieniem obejmującym wygaszanie aktuatora.

@@ -190,16 +190,17 @@ wstrzymane (klawisze i pad nawigują po menu).
 | Retarder słabiej | Z | wciśnięcie lewej gałki | `button3` |
 | Tempomat zjazdu | B | — (do przypisania) | — |
 
-### 2.2 Światła, sygnały, naczepa
+### 2.2 Światła, sygnały, wycieraczki i naczepa
 
-| Akcja | Klawiatura | Pad | Kierownica (G29, UNVERIFIED) |
-|---|---|---|---|
-| Kierunkowskaz w lewo | `,` (przecinek) | krzyżak w lewo | — |
-| Kierunkowskaz w prawo | `.` (kropka) | krzyżak w prawo | — |
-| Światła awaryjne | H | krzyżak w górę | `button4` |
-| Klakson (trzymaj) | K | wciśnięcie prawej gałki | — |
-| Sprzęg naczepy (uzbrój / rozprzęgnij) | **T** | — (do przypisania) | — |
-| Podpory naczepy | G | — (do przypisania) | — |
+| Akcja | Klawiatura | Pad | Kierownica (G29, UNVERIFIED) | Mysz |
+|---|---|---|---|---|
+| Kierunkowskaz w lewo | `,` (przecinek) | krzyżak w lewo | — | — |
+| Kierunkowskaz w prawo | `.` (kropka) | krzyżak w prawo | — | — |
+| Światła awaryjne | H | krzyżak w górę | `button4` | — |
+| Klakson (trzymaj) | K | wciśnięcie prawej gałki | — | przytrzymaj lewy przycisk myszy na „Klakson” w HUD |
+| Tryb wycieraczek (wył. → przerywane → 1 → 2 → wył.) | `U` | brak domyślnego przycisku, patrz sekcja 2.5 | — | — |
+| Sprzęg naczepy (uzbrój / rozprzęgnij) | **T** | — (do przypisania) | — | — |
+| Podpory naczepy | G | — (do przypisania) | — | — |
 
 ### 2.3 Kamera i widok
 
@@ -226,24 +227,23 @@ Kamera cofania włącza się też sama na biegu R.
 | Zakładki ustawień (Grafika, Sterowanie, Dźwięk, Rozgrywka, Lusterka; ADR 0283) | Q / E | LB / RB | klik zakładki |
 | Przewijanie ekranu „Informacje” | ↑ / ↓, PgUp / PgDn | prawa gałka, krzyżak góra/dół | kółko |
 
-Esc i Start pada są na stałe (nie da się ich przypisać). K działa jako klakson zawsze, nawet po zmianie przypisania
-klaksonu (kod czyta K bezpośrednio).
+Esc i Start pada mają stałe funkcje. Skrót klaksonu możesz zmienić w przypisaniach.
 
 Przyciski HUD (np. Menu, Reset) obsługuje tylko mysz — nie łapią fokusu pada ani klawiatury.
 
 ### 2.5 Zmiana przypisań (rebinding)
 
-Menu startowe → **Ustawienia** → zakładka **Sterowanie** → **Kierownica, pedały, kamera…** → sekcja „KLAWIATURA I PAD” →
-**Przypisania i czułość…** (przycisk jest widoczny tylko w scenie jazdy, gdy działa wejście PC). Na telefonie przycisk
-nazywa się dalej „Ustawienia sterowania”. (ADR 0283.)
+Już na ekranie startowym (Boot) możesz wejść w **Ustawienia → Sterowanie → Przypisania klawiszy i pada…**.
+W czasie jazdy otworzysz ten sam panel z ustawień.
 
 - Strony **Klawiatura** / **Pad**. Kliknij przypisanie i naciśnij nowy klawisz/przycisk.
+- Aby przypisać wycieraczki do pada, wybierz **Pad**, znajdź **Tryb wycieraczek**, kliknij kreskę **—** i naciśnij wolny przycisk pada.
 - Anulowanie: Backspace (klawiatura) albo Start pada; po 10 s bez wciśnięcia — anulowane samo. Esc nie da się przypisać.
 - Konflikt z inną akcją jest pokazywany jako ostrzeżenie.
 - „Przywróć domyślne” — dla bieżącej strony.
 - Strojenie: pad — „Martwa strefa gałki”, „Krzywa gałki (1 = liniowa)”, „Skręt przy prędkości”;
   klawiatura — „Szybkość skrętu”, „Skręt przy prędkości”.
-- Zapis: plik `input_bindings.json` w folderze danych gry (sekcja 5).
+- Przypisania i czułość zapisują się od razu w pliku `input_bindings.json` w folderze danych gry (sekcja 5).
 
 ### 2.6 Kierownica, pedały, H-shifter
 
@@ -267,7 +267,8 @@ nazywa się dalej „Ustawienia sterowania”. (ADR 0283.)
 
 Menu startowe → **Ustawienia** (tylko na PC; jeden ekran, zakładki **Grafika · Sterowanie · Dźwięk · Rozgrywka ·
 Lusterka**, przełączanie Q / E, LB / RB albo kliknięciem). Zmiany działają po **Zastosuj**; „Anuluj” / Esc / pad B /
-prawy przycisk myszy odrzuca; „Przywróć domyślne” wczytuje domyślne **otwartej zakładki**. Po zmianie trybu ekranu gra pyta „Zachować nowy tryb
+prawy przycisk myszy odrzuca; „Przywróć domyślne” wczytuje domyślne **otwartej zakładki**. Przypisania klawiszy i pada
+zapisują się od razu (sekcja 2.5). Po zmianie trybu ekranu gra pyta „Zachować nowy tryb
 ekranu?” i po **15 s** bez odpowiedzi wraca do poprzedniego.
 
 | Ustawienie | Wybór | Domyślnie |
@@ -284,6 +285,7 @@ ekranu?” i po **15 s** bez odpowiedzi wraca do poprzedniego.
 | Rozgrywka: HUD w widoku z kabiny | auto / pasek / tylko ostrzeżenia (auto: gdy w kabinie działają zegary, zostają ostrzeżenia i kierunkowskazy) | auto |
 | Rozgrywka: Kontrolki dotykowe | auto / zawsze / nigdy | auto |
 | Lusterka: Okienka lusterek | wyłączone / włączone (też klawisz L) | włączone |
+| Lusterka: Dolne szkła (klasa IV) | wyłączone / włączone. Wyłączenie chowa dolne szkła w okienkach lusterek | włączone |
 | Lusterka: Rozmiar | 30–60 % wysokości ekranu co 2 % | 42 % (WORKING_VALUE) |
 | Lusterka: Położenie w pionie / Odsunięcie od krawędzi | 0–100 % co 10 % (podgląd układu w zakładce) | 0 % / 0 % |
 | Lusterka: Na zewnątrz / do środka, W dół / w górę | ±6° / ±3° co 0,5° (obraca widok obu lusterek głównych) | 0° / 0° |
@@ -532,8 +534,9 @@ game/Assets/_Project/Input/DrivingActionCatalog.cs:81 | <Keyboard>/period
 game/Assets/_Project/Input/DrivingActionCatalog.cs:81 | <Gamepad>/dpad/right
 game/Assets/_Project/Input/DrivingActionCatalog.cs:82 | <Keyboard>/h
 game/Assets/_Project/Input/DrivingActionCatalog.cs:82 | <Gamepad>/dpad/up
-game/Assets/_Project/Input/DrivingActionCatalog.cs:83 | <Keyboard>/k
-game/Assets/_Project/Input/DrivingActionCatalog.cs:83 | <Gamepad>/rightStickPress
+game/Assets/_Project/Input/DrivingActionCatalog.cs:86 | <Keyboard>/k, <Gamepad>/rightStickPress
+game/Assets/_Project/UI/Driving/DrivingHud.Desktop.cs:135 | HornButtonWidget
+game/Assets/_Project/Input/DrivingActionCatalog.cs:87 | Tryb wycieraczek, <Keyboard>/u, None
 game/Assets/_Project/Input/DrivingActionCatalog.cs:88 | <Keyboard>/t
 game/Assets/_Project/Input/DrivingActionCatalog.cs:89 | <Keyboard>/g
 game/Assets/_Project/Input/DrivingActionCatalog.cs:84 | "<Keyboard>/c", "<Keyboard>/tab"
@@ -555,7 +558,7 @@ game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs:785 | kb.escapeKey.wasPress
 game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs:785 | pad.startButton.wasPressedThisFrame
 game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs:787 | FullMapView.HandleBack()
 game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs:788 | ReturnToMenu()
-game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs:793 | kb.kKey.isPressed
+game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs:837 | Keyboard.Enabled && kb != null && kb.kKey.isPressed
 game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs:792 | kb.cKey.wasPressedThisFrame
 game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs:184 | OpenMenu = ReturnToMenu
 game/Assets/_Project/UI/Layout/UiFocus.cs:14 | arrows / Enter / Esc, pad stick / d-pad / A / B
@@ -566,9 +569,10 @@ game/Assets/_Project/UI/Settings/PcSettingsPanel.cs:157 | Gamepad.current.button
 game/Assets/_Project/UI/AboutPanel.cs:136 | g.rightStick.ReadValue().y
 game/Assets/_Project/UI/AboutPanel.cs:140 | k.upArrowKey.isPressed
 game/Assets/_Project/UI/AboutPanel.cs:141 | k.pageUpKey.isPressed
-game/Assets/_Project/UI/ControlSettingsPanel.cs:181 | KLAWIATURA I PAD
-game/Assets/_Project/UI/ControlSettingsPanel.cs:182 | Przypisania i czułość…
-game/Assets/_Project/UI/BootMenu.cs:282 | Ustawienia sterowania
+game/Assets/_Project/UI/Settings/PcSettingsTexts.cs:63 | Przypisania klawiszy i pada…
+game/Assets/_Project/UI/Settings/PcSettingsPanel.cs:389 | OpenBindings
+game/Assets/_Project/UI/Settings/PcSettingsTexts.cs:70 | Dolne szkła (klasa IV)
+game/Assets/_Project/Input/Display/HudPreferences.cs:49 | MirrorWide = true
 game/Assets/_Project/Gameplay/PcInputBridge.cs:67 | ControlSettingsPanel.OpenInputBindings = OpenBindings
 game/Assets/_Project/UI/InputBindingsPanel.cs:190 | "Klawiatura"
 game/Assets/_Project/UI/InputBindingsPanel.cs:192 | "Pad"
