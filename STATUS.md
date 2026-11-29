@@ -638,3 +638,5 @@
 - Następny krok po zakończeniu testów StandaloneWindows64: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage Followup`.
 - Krok 6. R50 przy 50 km/h ma dwa oczekiwane FAIL wyłącznie dla błędu promienia (0,89734 / 1,0796 m, limit 0,60), takie same na definicjach main i po poprawce. Testowy player Win64 przerwał budowę przez brak lokalnego Tractor4x2_TRAKT, wymaganego przez scenę f3db7333a. Odtwarzanie brakującego eksportu kabiny w toku.
 - Następny krok po eksporcie LOD0: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage Recover`.
+- Krok 7. Pytest po poprawce: 96 PASS, 1 FAIL (stary przedział G3-A lane, −0,45 m wobec −1,60 do −0,50 m). 77 190 próbek toru na definicjach main i poprawce zgodnych. GLB odpowiada 5158fcc5d (fala 17), manifest main 0d29366e9 (fala 15). Uruchomiono osobny pomiar wpływu eksportu trasy ea11ceaf6 na tym samym rastrze.
+- Następny krok po eksporcie LOD0: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage Recover`.
