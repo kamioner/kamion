@@ -563,3 +563,6 @@
 
 - Krok 3. Cztery obowiązkowe bramki GIS zaliczone (62/62). Sprawdzono SHA-256 wszystkich 398 źródeł oraz wybrane true peak niezależnie w FFmpeg. Bez zmian WAV i `.meta`.
 - Następny krok: `Get-Content artifacts/codex-audio-levels-s25/WYNIKI.md` i sprawdzenie zgodności kopii dowodów po eksporcie.
+
+- Krok 4. Zapisano WYNIKI.md z listą prób odsłuchowych. Raport, CSV i log GIS skopiowano do wspólnego katalogu dowodów i porównano SHA-256. High clear/overcast i miks wyjścia #11 pozostają UNVERIFIED, Unity nie uruchamiano.
+- Następny krok dla lidera: `Import-Csv 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-audio-levels-s25/klipy.csv' | Where-Object flags`, następnie próby z raportu w otwartym #11.
