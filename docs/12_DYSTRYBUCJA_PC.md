@@ -182,6 +182,7 @@ Pakowanie sprawdza powiązanie i oba hashe, a następnie uruchamia ten sam ekspo
 trasa startowa (w tym dane mieszane), obrysy OSM, graf routingu i JSON nawigacji. Samodzielne obrysy BDOT10k
 pozostają w zasobach gry. Manifest podaje źródła, pominięte obrysy, atrybucje i hashe KNAV. Archiwum zawiera
 opis formatów i pełny tekst ODbL. Surowa kopia `odbl-assets/` służy do pakowania i zostaje przy buildzie.
+Eksporter sprawdza wszystkie sekcje KRTG v1 i v2 przed skopiowaniem grafu do archiwum.
 [ADR 0356](adr/0356-knav-zrodla-osm-bdot10k.md)
 
 Uruchom `uv run --no-project python scripts/package-windows.py <build> --dry-run` i sprawdź ekran „Informacje”

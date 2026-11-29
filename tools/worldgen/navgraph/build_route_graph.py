@@ -713,8 +713,11 @@ def parse(data: bytes) -> dict:
 
     def take(fmt):
         nonlocal o
+        size = struct.calcsize(fmt)
+        if o + size > len(data):
+            raise ValueError("truncated KRTG")
         v = struct.unpack_from(fmt, data, o)
-        o += struct.calcsize(fmt)
+        o += size
         return v
 
     if data[:4] != MAGIC:
@@ -727,6 +730,8 @@ def parse(data: bytes) -> dict:
     names = []
     for _ in range(nn):
         (ln,) = take("<H")
+        if o + ln > len(data):
+            raise ValueError("truncated KRTG")
         names.append(data[o:o + ln].decode("utf-8"))
         o += ln
     (nnodes,) = take("<I")

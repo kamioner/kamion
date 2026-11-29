@@ -77,7 +77,7 @@ def test_export_preserves_valid_graph_bytes(assets, tmp_path, version):
         assert archive.read(f"Assets/{GRAPH_PATH.as_posix()}") == graph
 
 
-@pytest.mark.parametrize(("version", "end"), [(1, 6), (2, 6), (1, -1), (2, -1), (2, -9)])
+@pytest.mark.parametrize(("version", "end"), [(1, 6), (2, 6), (1, -1), (2, -1), (2, -9), (2, 12)])
 def test_export_rejects_truncated_graph(assets, tmp_path, version, end):
     root, _ = assets
     (root / GRAPH_PATH).write_bytes(krtg(version)[:end])
@@ -176,6 +176,7 @@ def test_generator_labels_footprints_by_geometry_and_widths_by_source(assets, tm
     (MAP_PATH, knav(0), "invalid KNAV source 0"),
     (MAP_PATH, knav(1)[:-1], "truncated KNAV"),
     (MAP_PATH, knav(1) + b"0", "KNAV trailing bytes"),
+    (GRAPH_PATH, krtg(2) + b"0", "tile_route.bytes: trailing bytes"),
     (NAV / "new.json", b"{}", "unexpected navigation asset"),
     (STREAM / "route_links.json", b"{}", "unexpected JSON schema"),
 ])
