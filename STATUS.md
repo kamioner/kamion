@@ -682,3 +682,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - codex-review-night-fix-s25. Caster korzysta z ruchomych stóp z generatora i wygasza siłę cienia przy oderwaniu albo braku trafienia w gruncie w PlayMode. Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting overcast -ParkedTrailer -Cameras lab-parked-supports.
 
 - codex-review-night-fix-s25. Etykiety odbioru #11 odpowiadają UI. Test dokumentacji 0/1 → 1/1. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-review-night-fix-s25.
+
+- codex-review-night-fix-s25. Odbiór Win64 czeka jako pierwszy w kolejce heavy (5/5, fala 18). Skrypt i roboczy raport skopiowane do katalogu dowodów. Bieżąca komenda: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 before.
