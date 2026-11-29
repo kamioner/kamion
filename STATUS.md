@@ -570,3 +570,6 @@
 
 - Krok 5. Przeniesiono asercje `noStart` przed sprawdzenie sceny. Testy lakieru używają izolowanych plików rozpoznawanych przez specyfikację. Test koron importuje dwa syntetyczne rekordy z historycznym polem przez faktyczny importer.
 - Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'GardenCanopyWidthTests;CarPaintMaterialTests;StartClearanceTests'` pod slotem heavy.
+
+- Krok 6. Celowane EditMode Win64: 141 PASS, 98 pominięć na brak scen, 0 błędów. Obejrzano oba bazowe kadry DrivingLab High.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-skipped-tests-s25/run-validation.ps1 -Phase after`.
