@@ -539,3 +539,7 @@
 - Następny krok: git diff --check HEAD -- STATUS.md artifacts/codex-review-day28-s25
 - Krok 5. Zapisano REVIEW.md i WYNIKI.md: 4 P2 oraz 2 P3. Dowody również w głównym katalogu artefaktów. Zakres zmian pozostaje raportowy.
 - Następny krok (lider): git show codex-review-day28-s25:artifacts/codex-review-day28-s25/REVIEW.md
+
+## codex-review-fix-gen-s25
+- Krok 1. Przeczytano zasady, przegląd 28–29.11 z reprodukcjami i ADR 0064, 0307 oraz dopisek o latarniach w ADR 0320. Gałąź startuje z czystego drzewa.
+- Następny krok — odtworzyć błąd znaków przez testy regresyjne: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_signs_wave14_codes.py`.
