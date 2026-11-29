@@ -679,3 +679,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 
 - Krok 1. Sprawdzono reguły, ADR 0033/0188/0221 oraz traceback fali 18. Wejściowe katalogi w worktree są lokalne. Build użyje osobnej kopii pod artifacts, aby chronić wejścia.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/.ddr-build/tools/worldgen/roads/build_world.py --region bialystok-maczka` po zajęciu slotu heavy.
+- Krok 2. Powtórny pełny przebieg bazowy zakończono po 177 s przed pierwszym etapem; raport fali 18 mierzy 2492 s do awarii. Testy regresji na kodzie bazowym: 3 FAIL, w tym `IndexError` na wartości int64 min.
+- Następny krok po poprawce. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py`.
