@@ -602,3 +602,6 @@
 
 - Krok 7. Import Win64 WorldC_High: IMPORT_RESULT OK, 64 fragmenty, 41 w korytarzu. Przywrócono efekty uboczne Unity w plikach śledzonych.
 - Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase before -Step Visual
+
+- Krok 8. Obejrzano 12 kadrów High PC WorldC_High (po 6 clear i overcast). Widoczne właściwe różnice oświetlenia, brak różowych materiałów. Porównano Putry z ortofotem GUGiK oraz JRG2 ze zdjęciem 7197.
+- Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase after -Step Visual
