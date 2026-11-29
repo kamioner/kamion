@@ -467,3 +467,24 @@ def test_paved_edges_skirt_never_folds_inward_on_cw_exterior():
         ep = shapely.Polygon(et[:, :2])
         assert ep.intersection(surf_u).area < 1e-4, f"edge skirt folded inward over paved surface: {et[:, :2].tolist()}"
 
+
+@pytest.mark.parametrize("clockwise", [False, True])
+def test_plot_lawn_skirt_stays_behind_fence(clockwise):
+    """The lawn edge at the fence must not paint the verge outside the plot."""
+    from shapely.geometry.polygon import orient
+
+    lawn = orient(Polygon([(0, 0), (8, 0), (8, 6), (0, 6)]), sign=-1 if clockwise else 1)
+    hf = SimpleNamespace(x0=-10.0, y1=20.0)
+    edges = []
+
+    def add(layer, mat, vertices, uv, triangles, **kwargs):
+        edges.append(vertices[np.unique(triangles)])
+
+    PV._edges(SimpleNamespace(add=add), {"id": "lawn", "poly": lawn, "mat": "plot_lawn"},
+              np.full((40, 40), 110.0), hf)
+
+    assert len(edges) == 1
+    assert np.ptp(edges[0][:, 2]) == pytest.approx(S.PAVED_FLANGE)
+    np.testing.assert_allclose(edges[0][:, :2].min(axis=0), (0, 0))
+    np.testing.assert_allclose(edges[0][:, :2].max(axis=0), (8, 6))
+

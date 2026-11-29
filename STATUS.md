@@ -593,3 +593,5 @@
 ## codex-w16-p1-monki-s25
 - Krok 1. Przeczytano zasady, ADR 0005, 0353 i 0110 oraz raport fali 16. Zabezpieczono osiem kadrów High PC fali 16. Sprawdzono prywatne ścieżki wyjścia dla monki-e.
 - Następny krok: `git diff 78c04571d bcf0856a1 -- tools/worldgen/streetscape tools/worldgen/roads` i pomiar geometrii w miejscu próbki RGB.
+- Krok 2. Próbka trafiła w skarpę jasnego `plot_lawn`, którą naprawa orientacji 4fcd971b9 zwróciła na zewnątrz. Pionowa ścianka trawnika domyka szew bez zajmowania pobocza. Test w obu orientacjach wykazał 0,45 m wysięgu przed poprawką i 0 po niej.
+- Następny krok po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region monki-e --no-route-graph`.

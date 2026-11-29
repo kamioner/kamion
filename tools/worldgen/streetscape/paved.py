@@ -511,7 +511,10 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None):
             D = np.column_stack([P, Z])
             rows = [D, A, B, C]
         else:
-            rows = [np.column_stack([P, Z]), np.column_stack([P + nout * (S.PAVED_FLANGE * S.EMBANKMENT_SLOPE), Z - S.PAVED_FLANGE])]   # battered skirt (W-H5)
+            # Plot lawns end at the fence. Keep the seam cover inside their outline so the
+            # brighter lawn material cannot extend over the roadside grass.
+            run = 0.0 if mat == "plot_lawn" else S.PAVED_FLANGE * S.EMBANKMENT_SLOPE
+            rows = [np.column_stack([P, Z]), np.column_stack([P + nout * run, Z - S.PAVED_FLANGE])]
         # no edging / flange where the area meets a road surface (the road owns that edge)
         if roads_poly is not None and not roads_poly.is_empty:
             mid = 0.5 * (P[1:] + P[:-1])
