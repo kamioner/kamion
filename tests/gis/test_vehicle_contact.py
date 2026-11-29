@@ -58,15 +58,21 @@ def test_every_vehicle_has_a_spec_and_others_none():
     assert sb["axles"][:2] == pytest.approx([0.36, -0.36])
 
 
-def test_option_a_profiles_for_containers_cars_pallets_bins_lamps():
-    # Container slab1 widened and strengthened (h 0.70..0.85, s1 0.55..0.65)
-    sc = LP.contact_spec("container_20_0")
-    assert 0.70 <= sc["slab1"][3] <= 0.85 and 0.55 <= sc["strength"][1] <= 0.65
-    hw_c = LP.CONTAINER_W / 2
-    assert occlusion(sc, hw_c + 0.30, 0.0) > 0.20
-    assert occlusion(sc, hw_c + 0.50, 0.0) > 0.12
-    assert occlusion(sc, sc["patch"][1] - 0.01, 0.0) < 0.01
+@pytest.mark.parametrize("name,half_width,z", [
+    ("container_20_0", LP.CONTAINER_W / 2, 0.0),
+    ("container_40_3", LP.CONTAINER_W / 2, 0.0),
+    ("trailer_curtain_0", LP.TRAILER_W / 2, 9.0),
+])
+def test_yard_ao_extends_past_body_with_smooth_fade(name, half_width, z):
+    spec = LP.contact_spec(name)
+    xs = np.linspace(half_width, spec["patch"][1], 200)
+    assert np.all(np.diff(occlusion(spec, xs, z)) <= 1e-6)
+    op = 1 - occlusion(spec, half_width + 0.50, z)
+    assert 0.34 < 1 - op * (3 + 4 * np.sqrt(op)) / 7 < 0.55
+    assert occlusion(spec, spec["patch"][1] - 0.01, z) < 0.001
 
+
+def test_car_pallet_bin_and_lamp_profiles():
     # Cars / van: bumper & sill zone stronger without spilling far outside
     for n, hl, hw in [("car_hatch_silver", LP.CARS["hatch"]["L"] / 2, LP.CARS["hatch"]["W"] / 2),
                       ("van_white", LP.VAN["L"] / 2, LP.VAN["W"] / 2)]:
@@ -86,10 +92,12 @@ def test_option_a_profiles_for_containers_cars_pallets_bins_lamps():
     sb = LP.contact_spec("bin_1100_green")
     assert occlusion(sb, 0.50, 0.36) > occlusion(sb, 0.0, 0.0) * 0.7
 
-    # Lamp footings: small & soft
-    sl = LP.contact_spec("lamp_10m")
-    assert 0.20 < occlusion(sl, 0.25, 0.0) < 0.40
-    assert occlusion(sl, 0.25 + 0.20, 0.0) < 0.05
+    # Ground-standing lamps read at the footing and fade within a few decimetres.
+    for name, hw in (("lamp_double_10m", 0.25), ("lamp_old_concrete_9m", 0.15)):
+        sl = LP.contact_spec(name)
+        assert 0.33 < occlusion(sl, hw, 0.0) < 0.55
+        assert 0.06 < occlusion(sl, hw + 0.20, 0.0) < 0.10
+        assert occlusion(sl, hw + 0.40, 0.0) < 0.01
 
 
 def test_car_occlusion_profile():
