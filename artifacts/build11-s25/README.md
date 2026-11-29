@@ -1,6 +1,6 @@
 # Plan i procedura pomiarowa buildu #11 (`build11-s25`)
 
-Zestaw gotowy do uruchomienia przez lidera po zakończeniu fali 14 i scaleniu zmian do gałęzi budującej (`win-build` / `main`).
+Uruchom build #11 po zakończeniu fal 16–17, scaleniu ich wyników z kodem wydania i reimporcie 54 regionów Win64 według [instrukcji fali 17](../regen-wave-17-s25/README.md). Przed pomiarami potwierdź dostępność scen Low i High oraz ich odpowiedników Tile w checkoucie budującym.
 Wszystkie wartości progowe klas D74/D83 w `tools/pcperf/budgets/pc-budgets.json` mają status `WORKING_VALUE`.
 
 ---
@@ -21,18 +21,13 @@ Wszystkie kroki można podejrzeć bez uruchamiania Unity ani playera:
 ```powershell
 pwsh artifacts/build11-s25/measure.ps1 -WhatIf
 # lub na już zbudowanym exe:
-pwsh artifacts/build11-s25/measure.ps1 -DryRun -Steps Measure,Summary -Exe artifacts/win/kamion-<ver>-<sha>-regions/Kamion.exe
+pwsh artifacts/build11-s25/measure.ps1 -DryRun -Steps Measure,Summary -Exe 'artifacts/win/kamion-<ver>-<sha>-regions/Kamion.exe'
 ```
 
 ### Krok (1) — Preflight i `TruckAssetBuilder`
 ```powershell
-pwsh scripts/cab-lod0.ps1 -Require
-pwsh scripts/unity-slot.ps1 -Acquire -Pool unity -Owner build11-s25
-# W środowisku worktree z env.ps1:
-# Unity.exe -batchmode -projectPath game -logFile artifacts/logs/build11-TruckAssetBuilder.log -buildTarget Win64 -quit -executeMethod Game.Editor.Setup.TruckAssetBuilder.BuildBatch
-# Opcjonalnie (gdy WorldC był importowany przed rebuildem TRAKT): -executeMethod Game.World.Import.WorldTruckInstaller.InstallBatch
-pwsh scripts/unity-slot.ps1 -Release -Pool unity -Owner build11-s25
-uv run --no-project python scripts/check-build-scenes.py --regions d67-full --require-tiles --require-high
+pwsh artifacts/build11-s25/measure.ps1 -Steps Preflight,TruckBuild
+# Dodaj -InstallWorldC tylko w razie aktualizacji TRAKT w istniejących scenach WorldC.
 ```
 Po wyjściu z Unity sprawdź `git status --porcelain -- game/ProjectSettings/` i w razie zmian cofnij `git checkout -- game/ProjectSettings/QualitySettings.asset`.
 
@@ -40,18 +35,22 @@ Po wyjściu z Unity sprawdź `git status --porcelain -- game/ProjectSettings/` i
 ```powershell
 pwsh scripts/build-windows.ps1 -Slot -SlotOwner build11-s25 -Regions d67-full
 # Dry-run weryfikacji paczki (wspiera --dry-run):
-uv run --no-project python scripts/package-windows.py artifacts/win/kamion-<ver>-<sha>-regions --dry-run
+$buildDir = 'artifacts/win/kamion-<ver>-<sha>-regions' # Wstaw katalog wypisany przez build-windows.ps1.
+uv run --no-project python scripts/package-windows.py $buildDir --dry-run
 ```
 
 ### Krok (3) — Pomiary `scripts/pc-metrics.ps1`
 Pełna seria uruchamiana przez:
 ```powershell
-pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe artifacts/win/kamion-<ver>-<sha>-regions/Kamion.exe
+$exe = Join-Path $buildDir 'Kamion.exe'
+pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe $exe
 # Z opcjonalnymi parami A/B bez limitu FPS (-Fps 1000) dla rozdzielenia kosztu GPU/CPU:
-pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe <exe> -IncludeUncappedAB
+pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe $exe -IncludeUncappedAB
 # Wznowienie po przerwaniu:
-pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe <exe> -Resume
+pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe $exe -Resume
 ```
+
+Przed serią włącz okienka lusterek i dolne szkła klasy IV. Przebiegi kabinowe wymuszają widok `cam=cab`. Używaj tych samych ustawień w obu przebiegach pary A/B. `-Resume` pomija katalogi zawierające `pc-report.json`. Dla nowego buildu lub zmienionej konfiguracji użyj osobnego `-OutDir`.
 
 **Zakres przebiegów w `measure.ps1`:**
 1. **Porównanie z buildem #10 (`RefDurationSeconds = 90 s`):** `knyszyn-w` i `dk65-07` w klasach `zalecany` (`High/60`) oraz `min` (`Low/30`).
@@ -70,7 +69,7 @@ pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe <exe> -Resume
      - `bialystok-bojary` (`route_s=612`, High/60 i Low/30), `bialystok-maczka` (`route_s=440`, High/60), `bialystok-mickiewicza` (`route_s=2038`, High/60), `bialystok-industrial-c` (`route_s=360`, High/60 i Low/30).
      - *Uwaga metodologiczna:* `DrivingLabBootstrap.ActivateControlCamera` (`-qacam`) wyłącza `mainCamera` i HUD (lusterka w oknach nie renderują się), dlatego testy z `route_s` są potrzebne do uchwycenia pełnego budżetu z kabiną i lusterkami.
 3. **Izolacje A/B (`High/60`, opcjonalnie z `-IncludeUncappedAB`):**
-   - **Lusterka `rq_mirror_main=0`:** `bialystok-bojary` `route_s=612` (tryb `Cab`, bo w `qacam` lusterka są wyłączone!) — bazowo vs `rq_mirror_main=0`.
+   - **Minimalna rozdzielczość lusterek klasy II:** `bialystok-bojary` `route_s=612` (Cab). Porównaj próg rozdzielczości z tieru z `rq_mirror_main=0`, który usuwa próg, zachowując render obu lusterek.
    - **Karty liści `rq_cardedge=0` (`VegCardEdge`):** `bialystok-maczka` `qacam=route_s0440` (kafel z największym udziałem drzew w `frame_estimate`) — bazowo vs `rq_cardedge=0`.
    - **Far ring `-farRing off` na `edge-north` z `-stream 1`:** `knyszyn-w` `qacam=edge-north,stream=1` vs `qacam=edge-north,stream=1,farRing=off` (`FarRing.cs` obsługuje zarówno `-farRing off`, jak i `KAMION_FAR_RING=off`; skrypt zeruje zmienną środowiskową przed każdym przebiegiem).
 
@@ -99,9 +98,24 @@ Otwórz pary PNG z `artifacts/build11-s25/results/vqa-accept/<before|after>/<kaf
 
 ---
 
-## 3. Lista kontrolna odsłuchu (krok 4 — jazda ręczna w buildzie #11)
+## 3. Lista kontrolna odbioru w playerze Windows
 
-Uruchom build okienkowy (`Kamion-okno.cmd` lub `Kamion-knyszyn-w.cmd` / `Kamion-DrivingLab.cmd`) i zweryfikuj oba widoki: **kabina** oraz **zewnątrz (`C` / `Tab`)**.
+1. Uruchom `Kamion-okno.cmd`. Zapisz `gitSha` i `contentHash` z `build-id.json` oraz sprzęt i sterownik użyte do odbioru.
+2. W Boot otwórz **Ustawienia → Sterowanie → Przypisania klawiszy i pada…** przed wejściem do jazdy. Zmień jedno przypisanie klawiatury na wolny klawisz. Jeśli masz pad, zmień też jedno jego przypisanie.
+3. Zamknij panel, uruchom ponownie player, wróć do przypisań i potwierdź zapis. Wejdź na **DrivingLab — plac testowy**, sprawdź zmienione akcje w jeździe i przywróć wcześniejsze przypisania.
+4. W High, w widoku Cab, otwórz **Ustawienia → Lusterka**. Na świeżym profilu sprawdź domyślnie włączone **Dolne szkła (klasa IV)**. Przy włączonych okienkach (`L`) obejrzyj oba dolne szkła i oba główne.
+5. Wyłącz **Dolne szkła (klasa IV)**. Sprawdź podgląd, kliknij **Zastosuj** i wróć do kabiny. Oba dolne okienka znikają, a przy spojrzeniu na dolne szkła 3D pozostaje materiał bazowy. Sprawdź, że główne lusterka i kamera cofania (`V`) nadal działają.
+6. Uruchom player ponownie i sprawdź, że wyłączenie się zapisało. Włącz dolne szkła i kliknij **Zastosuj**. Oba dolne obrazy powinny wrócić.
+7. Na placu krótko naciśnij i przytrzymaj `K`, potem powtórz myszą na przycisku klaksonu HUD PC (jeśli potrzeba, przełącz na kamerę zewnętrzną `C`). Zwolnij przycisk także po przeciągnięciu kursora poza niego. Potwierdź minimum krótkiego sygnału, ciągły ton przy przytrzymaniu i wyciszenie po puszczeniu. Po powrocie z pauzy klakson ma być cichy, dopóki nie wciśniesz go ponownie.
+8. Porównaj ten sam zalesiony kadr w dwóch startach playera `-scene dk65-07 -qacam drive-kozince -lighting clear -tier High` oraz `-scene dk65-07 -qacam drive-kozince -lighting clear -tier Ultra`, z tą samą rozdzielczością. Obejrzyj dalekie korony oraz zapisz VRAM i ustawienia obu prób. Oczekiwany największy mip albedo atlasów źródłowych 4096 × 1024 na PC to 2048 × 512 w High i 4096 × 1024 w Ultra. Rozdzielczość mipu potwierdź danymi z audytu tekstur, jeśli dostępne. Oględziny służą ocenie obrazu.
+9. Przejedź odcinek z lasem na `dk65-07` w High i Ultra. Obserwuj przeskoki LOD, migotanie koron i zacięcia przy doczytywaniu.
+10. Na placu odsłuchaj wycieraczki na sucho i z `-rq_wet 1`. Sprawdź szuranie w rytmie ramion i dźwięk parkowania.
+11. Powtórz kilka lekkich dohamowań i przejazd z naczepą po nierównej nawierzchni. Zapisz wynik odsłuchu według tabeli poniżej.
+12. Otwórz pary High clear i overcast z odbioru Tykocina, Knyszyna-W i Kozinców. Zapisz `PASS`/`FAIL` z nazwą kadru, a dla błędu w jeździe dołącz zrzut i log playera.
+
+### Kryteria odsłuchu
+
+Użyj widoku kabiny i kamery zewnętrznej (`C` / `Tab`). Plac testowy jest dostępny w Boot lub przez `Kamion.exe -scene DrivingLab`.
 
 | Element | Sterowanie / warunek wywołania (z kodu C#) | Gdzie najlepiej sprawdzić | Co dokładnie usłyszeć / kryterium PASS | Wynik (`PASS`/`FAIL` + uwagi) |
 |---|---|---|---|---|
@@ -156,11 +170,11 @@ Uruchom build okienkowy (`Kamion-okno.cmd` lub `Kamion-knyszyn-w.cmd` / `Kamion-
 | `cab-c-high60` | `industrial-c` (`route_s=360`, Cab+lusterka) | High/60 | 1,97 | 1,69 | ___ / ___ | ___ / ___ | ___ / ___ | ___ / ___ | ___ / ___ | ___ |
 | `cab-c-low30` | `industrial-c` (`route_s=360`, Cab+lusterka) | Low/30 | 0,95 | 0,76 | ___ / ___ | ___ / ___ | ___ / ___ | ___ / ___ | ___ / ___ | ___ |
 
-### 4C. Izolacje A/B (lusterka, `VegCardEdge`, `farRing`)
+### 4C. Izolacje A/B (próg rozdzielczości lusterek klasy II, `VegCardEdge`, `farRing`)
 
 | Test A/B | Wariant A (baza) vs Wariant B | **A tris p95 / DC p95** | **B tris p95 / DC p95** | **A GPU/CPU p95 [ms]** | **B GPU/CPU p95 [ms]** | **Δ (B − A)** |
 |---|---|---:|---:|---:|---:|---|
-| Lusterka (`bojary`, `route_s=612`, Cab) | `ab-mirror-on` vs `ab-mirror-off` (`rq_mirror_main=0`) | ___ / ___ | ___ / ___ | ___ / ___ | ___ / ___ | ___ |
+| Próg rozdzielczości lusterek klasy II (`bojary`, `route_s=612`, Cab) | `ab-mirror-floor-on` vs `ab-mirror-floor-off` (`rq_mirror_main=0`) | ___ / ___ | ___ / ___ | ___ / ___ | ___ / ___ | ___ |
 | `VegCardEdge` (`maczka`, `qacam=route_s0440`) | `ab-cardedge-on` vs `ab-cardedge-off` (`rq_cardedge=0`) | ___ / ___ | ___ / ___ | ___ / ___ | ___ / ___ | ___ |
 | FarRing (`knyszyn-w`, `edge-north`, `stream=1`) | `ab-farring-on` vs `ab-farring-off` (`-farRing off`) | ___ / ___ | ___ / ___ | ___ / ___ | ___ / ___ | ___ |
 
@@ -206,8 +220,8 @@ Kontekst fali 14 (`HEAD`): `fields4` (ADR 0334 r4) dodał `forest_edge_mixed_far
 $exe = 'artifacts/win/kamion-<ver>-<sha>-regions/Kamion.exe'
 pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene bialystok-wygoda -Tier Low -Fps 30 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 45 -WarmupSeconds 5 -Class min -Extra 'qacam=roundabout_01_above,rq_lod=0.75,rq_far=1200' -OutDir 'artifacts/build11-s25/results/ab-low/wygoda-B'
 pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene bialystok-wygoda -Tier Low -Fps 30 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 45 -WarmupSeconds 5 -Class min -Extra 'qacam=roundabout_01_above,rq_lod=0.5,rq_far=900'  -OutDir 'artifacts/build11-s25/results/ab-low/wygoda-C'
-pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene bialystok-bojary -Tier Low -Fps 30 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 45 -WarmupSeconds 5 -Class min -Extra 'route_s=612,rq_lod=0.75,rq_far=1200'              -OutDir 'artifacts/build11-s25/results/ab-low/bojary-cab-B'
-pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene bialystok-bojary -Tier Low -Fps 30 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 45 -WarmupSeconds 5 -Class min -Extra 'route_s=612,rq_lod=0.5,rq_far=900'               -OutDir 'artifacts/build11-s25/results/ab-low/bojary-cab-C'
+pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene bialystok-bojary -Tier Low -Fps 30 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 45 -WarmupSeconds 5 -Class min -Extra 'route_s=612,cam=cab,rq_lod=0.75,rq_far=1200' -OutDir 'artifacts/build11-s25/results/ab-low/bojary-cab-B'
+pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene bialystok-bojary -Tier Low -Fps 30 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 45 -WarmupSeconds 5 -Class min -Extra 'route_s=612,cam=cab,rq_lod=0.5,rq_far=900'  -OutDir 'artifacts/build11-s25/results/ab-low/bojary-cab-C'
 # Opcjonalnie bez limitu FPS (rozdzielenie kosztu CPU/GPU na RTX 5070 — pominąć -Class): -Fps 1000
 ```
 

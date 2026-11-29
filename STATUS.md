@@ -523,3 +523,5 @@
 ## codex-build11-preflight-s25
 - Krok 1. Przeczytano reguły i sprawdzono stan `main` (`3d49d2bdd`) bez przełączania gałęzi. Bazowy parser PowerShell daje 0 błędów w 3 skryptach, a `-WhatIf` układa 34 przebiegi. Znaleziono ryzyko pomiaru starego EXE i błędny opis wariantu lusterek.
 - Następny krok: `git diff -- artifacts/build11-s25 scripts/build-windows.ps1` po poprawkach procedury.
+- Krok 2. Poprawiono wybór EXE, obsługę błędów slotu i pakowania, wznowienie oraz interpretację A/B lusterek. README opisuje fale 16–17 i 12 kroków odbioru. Parser 3/3, podgląd 34/40 przebiegów, 62 testy GIS zielone. W worktree brak zaimportowanych scen dla 54 regionów.
+- Następny krok: `Get-Content artifacts/codex-build11-preflight-s25/WYNIKI.md` po zapisaniu raportu.
