@@ -3,7 +3,7 @@
     uv run --project tools/worldgen python tools/worldgen/qa/edge_closures_check.py <region> [--tol 0.5]   # exit 1 = suspects
 
 The Unity importer (game/Assets/_Project/World/Import/WorldEdgeBuilder.cs) closes every road that leaves the tile with a
-barrier row ClosureSetbackM = 60 m inside the edge (ReadExits -> PlanClosures -> ResolveClosures) and aborts the import
+barrier row inside the edge (default ClosureSetbackM = 60 m, authored setbacks per ADR 0295) and aborts the import
 with "world edge: N closure rows overlap after ResolveClosures" when two rows still touch (FindClosureConflicts,
 ClosureConflictM = 0.5 m). The import takes ~20 min; this script ports ReadExits / PlanClosures (setback walk through
 degree-2 nodes, width = attr width or lanes x 3.5 m clamped 3..16 m, span = width + 5 m) and lists the pairs of rows that
@@ -11,7 +11,8 @@ touch BEFORE ResolveClosures. ResolveClosures resolves parallel carriageways / s
 crossing rows in front of each other's road - so a listed pair is a suspect, not a certain failure. The pair it cannot
 resolve and that this script makes easy to see: one way leaving and re-entering across the same edge (two parallel rows of
 opposite heading, e.g. bialystok-porosly service loop 248109972, r5).
-Not ported: RoadY (exits without a road mesh under the closure are skipped by the importer).
+Not ported: RoadY (exits without a road mesh under the closure are skipped by the importer) or the deck clearance
+adjustment (ADR 0321).
 """
 from __future__ import annotations
 
@@ -21,14 +22,24 @@ import math
 import sys
 from pathlib import Path
 
+import yaml
 from shapely.geometry import LineString
 
 REPO = Path(__file__).resolve().parents[3]
 SETBACK_M = 60.0     # WorldEdgeBuilder.ClosureSetbackM
+MIN_SETBACK_M = 8.0  # WorldEdgeBuilder.MinClosureSetbackM
 
 
-def closures(rid: str) -> list[dict]:
-    g = json.loads((REPO / "Data" / "Regions" / rid / "roads.graph.json").read_text(encoding="utf-8"))
+def closures(rid: str, graph: dict | None = None) -> list[dict]:
+    """Model closure rows from the saved graph or a candidate graph supplied in memory."""
+    region = REPO / "Data" / "Regions" / rid
+    g = graph if graph is not None else json.loads((region / "roads.graph.json").read_text(encoding="utf-8"))
+    override_path = region / "world_edge.authored.json"
+    overrides = []
+    if override_path.exists():
+        overrides = json.loads(override_path.read_text(encoding="utf-8")).get("closures", [])
+        origin = yaml.safe_load((region / "region.yaml").read_text(encoding="utf-8"))["origin"]
+        origin_en = (origin["x"], origin["y"])
     bnd = {n["id"] for n in g["nodes"] if n.get("boundary")}
     at: dict[str, list] = {}
     for e in g["edges"]:
@@ -69,7 +80,14 @@ def closures(rid: str) -> list[dict]:
             w = max(1.0, float((a.get("lanes") or {}).get("v") or 1)) * 3.5
         w = min(max(w, 3.0), 16.0)
         total = sum(math.dist(pts[i - 1], pts[i]) for i in range(1, len(pts)))
-        back, acc, cp, cd = min(SETBACK_M, total * 0.8), 0.0, pts[-1], None
+        setback = SETBACK_M
+        if overrides:
+            local_end = (pts[-1][0] - origin_en[0], pts[-1][1] - origin_en[1])
+            candidates = [(math.dist(local_end, o["near_en"]), o) for o in overrides]
+            best = min((c for c in candidates if c[0] <= c[1]["radius_m"]), key=lambda c: c[0], default=None)
+            if best:
+                setback = min(SETBACK_M, max(MIN_SETBACK_M, best[1]["setback_m"]))
+        back, acc, cp, cd = min(setback, total * 0.8), 0.0, pts[-1], None
         for i in range(len(pts) - 1, 0, -1):
             seg = math.dist(pts[i - 1], pts[i])
             if acc + seg >= back and seg > 1e-3:
@@ -88,7 +106,7 @@ def closures(rid: str) -> list[dict]:
     return out
 
 
-MERGE_HEADING_DEG = 20.0   # WorldEdgeBuilder.ClosureMergeHeadingDeg - UNVERIFIED value, only used to label pairs
+MERGE_HEADING_DEG = 25.0   # WorldEdgeBuilder.ClosureMergeHeadingDeg, used here to label pairs
 
 
 def crossing_resolved(x: dict, y: dict, tol: float = 0.5) -> bool:
