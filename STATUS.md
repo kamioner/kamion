@@ -660,3 +660,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage verify`.
 - Krok 6. Obejrzano wszystkie pary renderów i wycinki II/IV. Nocny kontrast Michelsona krawędzi słupka 6,36% → 14,07%, różnica bezwzględna Y 0,001643 → 0,000405. Wnętrza szkieł w clear/overcast różnią się o maks. jeden kod RGB. Uzupełniono ADR 0340.
 - Następny krok: `Get-ChildItem artifacts/codex-mirror-night-s25/tests/*.xml` oraz `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu testów.
+- Krok 7. Win64, filtr Mirror: EditMode 83/83 i PlayMode 8/8, w tym nowy test osadu.
+- Następny krok: `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu czterech bramek GIS.
