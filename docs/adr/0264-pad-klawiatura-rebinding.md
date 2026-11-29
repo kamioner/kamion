@@ -109,3 +109,7 @@ CPU: kilka `ReadValue`/`WasPressedThisFrame` na klatkę (~30 akcji × 2 mapy), b
 ## Dopisek z przeglądu builda #11 (2026-11-28)
 
 Na PC **Boot → Ustawienia → Sterowanie → Przypisania klawiszy i pada…** otwiera ten sam panel co ustawienia jazdy. Do otwarcia z Boot panel tworzy własne akcje z katalogu 0264 i wczytuje nadpisania oraz czułość z `input_bindings.json`. Jazda wczytuje ten sam plik przy instalowaniu mostka. Zmiany z obu wejść zapisują się od razu, również gdy ustawienia PC mają jeszcze niezastosowane zmiany.
+
+## Etykiety przypisań w polskim menu (2026-11-29)
+
+Panel tłumaczy nazwy klawiszy specjalnych na podstawie efektywnej ścieżki przypisania. Litery, cyfry z górnego rzędu, symbole i klawisze funkcyjne zachowują etykiety Input System, w tym znaki aktualnego układu klawiatury. Przyciski pada mają oznaczenia pozycji A/B/X/Y, LB/RB i LT/RT zgodne z układem Xbox. Gałki, krzyżak i przyciski środkowe mają opisy po polsku. Tekst jest przechowywany w wierszu panelu i przeliczany po zmianie efektywnej ścieżki lub odbudowie wiersza. Identyfikatory, domyślne ścieżki i zapis nadpisań zachowują zgodność z wcześniejszymi wersjami.

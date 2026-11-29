@@ -12,7 +12,7 @@ namespace Game.UI
 {
     /// <summary>
     /// Keyboard and gamepad bindings screen (ADR 0264), same flat dark-panel language as <see cref="ControlSettingsPanel"/>
-    /// (no icons, no maker button glyphs: pad controls are named by position, <see cref="DrivingActionCatalog.GamepadControlLabel"/>).
+    /// (Polish key labels and standard pad button abbreviations, <see cref="DrivingActionCatalog.GamepadControlLabel"/>).
     /// Two pages (Klawiatura / Pad): feel steppers on top, then one row per action with its bindings; a binding button
     /// starts interactive rebinding (Backspace or the pad's middle-right button cancels, 10 s timeout). Every change is
     /// saved at once through the callbacks. Closes itself when its owner (the settings panel) is destroyed.
@@ -229,7 +229,7 @@ namespace Game.UI
             {
                 status.text = m_Status.Length > 0 ? m_Status
                     : m_GamepadPage ? (Gamepad.current == null ? "Pad niepodłączony. Przypisania zapiszą się i zadziałają po podłączeniu." : "Kliknij przypisanie i naciśnij przycisk pada.")
-                    : "Kliknij przypisanie i naciśnij klawisz. Escape jest zarezerwowany dla menu.";
+                    : "Kliknij przypisanie i naciśnij klawisz. Esc jest zarezerwowany dla menu.";
                 status.color = m_Status.StartsWith("Uwaga", StringComparison.Ordinal) ? k_Amber : k_Muted;
             });
 
@@ -276,21 +276,47 @@ namespace Game.UI
                 Place((RectTransform)b.transform, new Vector2(x0 + n * (w + 8f), 6f), new Vector2(w, RowH - 20f));
                 var label = b.GetComponentInChildren<Text>();
                 label.fontSize = 24;
-                m_Refresh.Add(() => label.text = BindingText(action, index));
+                label.horizontalOverflow = HorizontalWrapMode.Wrap;
+                label.verticalOverflow = VerticalWrapMode.Truncate;
+                label.resizeTextForBestFit = true;
+                label.resizeTextMinSize = 16;
+                label.resizeTextMaxSize = label.fontSize;
+                label.rectTransform.offsetMin = new Vector2(4f, 0f);
+                label.rectTransform.offsetMax = new Vector2(-4f, 0f);
+
+                // Refresh runs on UI events. Cache the formatted caption until its effective path changes.
+                string cachedPath = null;
+                string cachedText = null;
+                m_Refresh.Add(() =>
+                {
+                    if (m_OpAction == action && m_OpIndex == index)
+                    {
+                        label.text = "…";
+                        return;
+                    }
+
+                    var binding = action.bindings[index];
+                    if (cachedText == null || cachedPath != binding.effectivePath)
+                    {
+                        cachedPath = binding.effectivePath;
+                        string part = binding.isPartOfComposite
+                            ? (string.Equals(binding.name, "negative", StringComparison.OrdinalIgnoreCase) ? "w lewo: " : "w prawo: ")
+                            : "";
+                        cachedText = part + ControlLabel(action, index, cachedPath);
+                    }
+                    label.text = cachedText;
+                });
                 n++;
             }
         }
 
-        string BindingText(InputAction action, int index)
+        string ControlLabel(InputAction action, int index, string path)
         {
-            var b = action.bindings[index];
-            if (m_OpAction == action && m_OpIndex == index) return "…";
-            string part = b.isPartOfComposite ? (b.name == "negative" || b.name == "Negative" ? "w lewo: " : "w prawo: ") : "";
-            string path = b.effectivePath;
-            if (string.IsNullOrEmpty(path)) return part + "—";
-            if (m_GamepadPage) return part + DrivingActionCatalog.GamepadControlLabel(path);
+            if (m_GamepadPage) return DrivingActionCatalog.GamepadControlLabel(path);
+            string label = DrivingActionCatalog.KeyboardControlLabel(path);
+            if (label != null) return label;
             string s = action.GetBindingDisplayString(index, InputBinding.DisplayStringOptions.DontIncludeInteractions);
-            return part + (string.IsNullOrEmpty(s) ? path : s);
+            return string.IsNullOrEmpty(s) ? path : s;
         }
 
         void BeginRebind(InputAction action, int index)

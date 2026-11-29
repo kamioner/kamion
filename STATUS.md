@@ -528,3 +528,6 @@
 
 - `codex-keynames-pl-s25`, krok 3. Bazowe Boot High 2/2 i DrivingLab High clear/overcast. Obejrzano obrazy z obu stron panelu oraz oba kadry placu. W Boot stwierdzono 5 angielskich etykiet klawiatury widocznych w kadrze.
 - Następny krok: wdrożyć etykiety i uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PadKeyboardInputTests` pod slotem heavy.
+
+- `codex-keynames-pl-s25`, krok 4. Etykiety PL, skróty pada i cache zależny od ścieżki. Dodano 43 przypadki mapowania i uzupełniono test zapisu nadpisań.
+- Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PadKeyboardInputTests`, potem PlayMode Boot High i visual QA High clear/overcast.
