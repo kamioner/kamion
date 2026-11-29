@@ -628,3 +628,5 @@
 ## codex-ui-texts-pl-s25
 - Krok 1. Sprawdzono reguły i ADR dotyczące UI, lusterek, GPS, atrybucji oraz Win64. Worktree ma sceny Boot i DrivingLab oraz nie ma zaimportowanego świata. Odtwarzalne zrzuty UI oprę na playerze Win64.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-ui-texts-pl-s25`, następnie build Win64 z `-noWorld` i visual-qa High dla obu presetów.
+- Krok 2. Spis przed zmianą obejmuje 91 plików C#, 45 wierszy dokumentu atrybucji, 108 nazw lub grup regionów i 50 zapisanych pól tekstowych scen/prefabów. Przygotowano poprawki redakcyjne, sprawdzone na aktualnych ciągach źródłowych. Build przed zmianami czeka w kolejce heavy.
+- Następny krok po buildzie: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/capture-ui.ps1 before`.
