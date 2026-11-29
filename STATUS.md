@@ -674,3 +674,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `git diff --check 1cee5dfd5` po zapisaniu REVIEW.md i WYNIKI.md.
 - Krok 4. Zapisano przegląd 11 scaleń, wskazano P2 przy downgrade i trzy P3. Dowody i raport WYNIKI.md udostępniono w artefaktach zadania. Zmiany obejmują wyłącznie dokumentację i reprodukcję.
 - Następny krok dla lidera: `git show codex-review-night-s25:REVIEW.md`, następnie `Kamion-okno.cmd -scene DrivingLab -tier High -lighting overcast` z gotowej paczki i sprawdzenie odpinania oraz ponownego sprzęgania.
+- Krok 5. Sprawdzono rozróżnienie między przypisaniem naczepy przez adapter fizyki a stanem sprzęgu w solverze oraz zgodność skopiowanych dowodów.
+- Następny krok dla lidera: `git show codex-review-night-s25:REVIEW.md`.
