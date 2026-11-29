@@ -1,0 +1,105 @@
+>>> pwsh -NoProfile -File artifacts/regen-wave-18-s25/prepare.ps1  -WhatIf
+Plan: audyt WN dla 54 kafli -> import istniejących GLB dla 6 kafli -> High clear i overcast (przed).
+What If: Wykonywanie operacji „Przygotuj stan przed falą” w lokalizacji docelowej „monki-e, s8-01, tykocin, bialystok-industrial-c, dk65-07, dw671-tykocin-03”.
+VQA before | monki-e | World_monki-e_High | High clear / overcast | route_s0146
+VQA before | s8-01 | World_s8-01_High | High clear / overcast | roundabout_01_above
+VQA before | tykocin | World_tykocin_High | High clear / overcast | czarniecki_pedestal_0320b,look_tykocin_plaza_se
+VQA before | bialystok-industrial-c | WorldC_High | High clear / overcast | stretch_04,g3a_rondo_bie_approach
+VQA before | dk65-07 | World_dk65-07_High | High clear / overcast | drive_wood,owner02_seam_n_cab
+VQA before | dw671-tykocin-03 | World_dw671-tykocin-03_High | High clear / overcast | route_s2035
+What If: Wykonywanie operacji „Renderuj visual QA (before)” w lokalizacji docelowej „monki-e, s8-01, tykocin, bialystok-industrial-c, dk65-07, dw671-tykocin-03”.
+exit=0
+>>> pwsh -NoProfile -File artifacts/regen-wave-18-s25/chain.ps1 -Chain A -WhatIf
+A bialystok-porosly: odsłonięte=8150 build_s=1783 total_s=2425 pomiar_fala=14
+A dk8-korycin-01: odsłonięte=3680 build_s=422 total_s=536 pomiar_fala=14
+A dk65-09: odsłonięte=1139 build_s=269 total_s=333 pomiar_fala=14
+A bialystok-wygoda: odsłonięte=195 build_s=9310 total_s=10186 pomiar_fala=14
+A s8-02: odsłonięte=17 build_s=677 total_s=1018 pomiar_fala=13
+A dk65-monki-07: odsłonięte=23 build_s=465 total_s=630 pomiar_fala=14
+A dw671-jasionowka-01: odsłonięte=707 build_s=303 total_s=390 pomiar_fala=14
+A dk65-10: odsłonięte=656 build_s=250 total_s=322 pomiar_fala=14
+Plan: heavy: build_world --context, far_field, export-route, KNAV v2, fidelity -> serializowany import Win64 Low+High -> commit.
+Zakres fali: 47 kafli. Druga tura po zakończeniu 18 priorytetowych. Python: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd
+What If: Wykonywanie operacji „Uruchom regenerację i import” w lokalizacji docelowej „bialystok-porosly, dk8-korycin-01, dk65-09, bialystok-wygoda, s8-02, dk65-monki-07, dw671-jasionowka-01, dk65-10”.
+exit=0
+>>> pwsh -NoProfile -File artifacts/regen-wave-18-s25/chain.ps1 -Chain B -WhatIf
+B monki-e: odsłonięte=16335 build_s=1748 total_s=2007 pomiar_fala=14
+B dw671-tykocin-02: odsłonięte=3580 build_s=407 total_s=553 pomiar_fala=14
+B dk65-03: odsłonięte=4901 build_s=355 total_s=460 pomiar_fala=14
+B bialystok-mickiewicza: odsłonięte=179 build_s=11183 total_s=12288 pomiar_fala=14
+B dw671-tykocin-05: odsłonięte=322 build_s=274 total_s=342 pomiar_fala=13
+Plan: heavy: build_world --context, far_field, export-route, KNAV v2, fidelity -> serializowany import Win64 Low+High -> commit.
+Zakres fali: 47 kafli. Druga tura po zakończeniu 18 priorytetowych. Python: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd
+What If: Wykonywanie operacji „Uruchom regenerację i import” w lokalizacji docelowej „monki-e, dw671-tykocin-02, dk65-03, bialystok-mickiewicza, dw671-tykocin-05”.
+exit=0
+>>> pwsh -NoProfile -File artifacts/regen-wave-18-s25/chain.ps1 -Chain C -WhatIf
+C bialystok-dojlidy: odsłonięte=2677 build_s=1106 total_s=1545 pomiar_fala=14
+C dk8-wasilkow-01: odsłonięte=1383 build_s=516 total_s=654 pomiar_fala=14
+C dk65-06: odsłonięte=1962 build_s=455 total_s=550 pomiar_fala=14
+C dw671-tykocin-01: odsłonięte=1209 build_s=295 total_s=387 pomiar_fala=14
+C bialystok-bojary: odsłonięte=102 build_s=10112 total_s=11411 pomiar_fala=14
+C knyszyn-s: odsłonięte=216 build_s=440 total_s=549 pomiar_fala=13
+C dw671-tykocin-09: odsłonięte=777 build_s=366 total_s=449 pomiar_fala=13
+C dk65-11: odsłonięte=128 build_s=226 total_s=283 pomiar_fala=14
+Plan: heavy: build_world --context, far_field, export-route, KNAV v2, fidelity -> serializowany import Win64 Low+High -> commit.
+Zakres fali: 47 kafli. Druga tura po zakończeniu 18 priorytetowych. Python: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd
+What If: Wykonywanie operacji „Uruchom regenerację i import” w lokalizacji docelowej „bialystok-dojlidy, dk8-wasilkow-01, dk65-06, dw671-tykocin-01, bialystok-bojary, knyszyn-s, dw671-tykocin-09, dk65-11”.
+exit=0
+>>> pwsh -NoProfile -File artifacts/regen-wave-18-s25/chain.ps1 -Chain D -WhatIf
+D knyszyn: odsłonięte=13025 build_s=1174 total_s=1363 pomiar_fala=14
+D dk8-wasilkow-02: odsłonięte=8724 build_s=848 total_s=1080 pomiar_fala=14
+D dk65-07: odsłonięte=3073 build_s=398 total_s=498 pomiar_fala=14
+D dw671-tykocin-04: odsłonięte=1218 build_s=290 total_s=378 pomiar_fala=14
+D bialystok-maczka: odsłonięte=60 build_s=3653 total_s=4347 pomiar_fala=14
+D bialystok-knyszynska: odsłonięte=40 build_s=1562 total_s=2012 pomiar_fala=14
+D bialystok-krywlany: odsłonięte=56 build_s=1227 total_s=1514 pomiar_fala=14
+D dk65-01: odsłonięte=13 build_s=922 total_s=1284 pomiar_fala=14
+D dk65-04: odsłonięte=14 build_s=918 total_s=1086 pomiar_fala=14
+D knyszyn-w: odsłonięte=8 build_s=561 total_s=732 pomiar_fala=13
+D tykocin: odsłonięte=24 build_s=541 total_s=674 pomiar_fala=14
+D dk65-monki-05: odsłonięte=13 build_s=379 total_s=473 pomiar_fala=13
+D dw671-tykocin-08: odsłonięte=347 build_s=283 total_s=341 pomiar_fala=13
+Plan: heavy: build_world --context, far_field, export-route, KNAV v2, fidelity -> serializowany import Win64 Low+High -> commit.
+Zakres fali: 47 kafli. Druga tura po zakończeniu 18 priorytetowych. Python: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd
+What If: Wykonywanie operacji „Uruchom regenerację i import” w lokalizacji docelowej „knyszyn, dk8-wasilkow-02, dk65-07, dw671-tykocin-04, bialystok-maczka, bialystok-knyszynska, bialystok-krywlany, dk65-01, dk65-04, knyszyn-w, tykocin, dk65-monki-05, dw671-tykocin-08”.
+exit=0
+>>> pwsh -NoProfile -File artifacts/regen-wave-18-s25/chain.ps1 -Chain E -WhatIf
+E dk8-wasilkow-03: odsłonięte=8914 build_s=1041 total_s=1317 pomiar_fala=14
+E s8-01: odsłonięte=3848 build_s=850 total_s=1200 pomiar_fala=14
+E dw671-tykocin-03: odsłonięte=6087 build_s=402 total_s=491 pomiar_fala=14
+E dw671-tykocin-06: odsłonięte=1088 build_s=239 total_s=310 pomiar_fala=14
+E bialystok-kleeberga: odsłonięte=96 build_s=4102 total_s=4995 pomiar_fala=14
+E bialystok-industrial-c: odsłonięte=7 build_s=1326 total_s=1948 pomiar_fala=14
+E dk8-s8-jeroniki: odsłonięte=7 build_s=977 total_s=1331 pomiar_fala=14
+E monki: odsłonięte=39 build_s=945 total_s=1119 pomiar_fala=14
+E dk65-02: odsłonięte=11 build_s=819 total_s=1082 pomiar_fala=13
+E dk65-05: odsłonięte=12 build_s=530 total_s=695 pomiar_fala=14
+E s8-04: odsłonięte=1 build_s=436 total_s=656 pomiar_fala=14
+E dk65-08: odsłonięte=938 build_s=303 total_s=379 pomiar_fala=14
+E dw671-tykocin-07: odsłonięte=391 build_s=254 total_s=318 pomiar_fala=14
+Plan: heavy: build_world --context, far_field, export-route, KNAV v2, fidelity -> serializowany import Win64 Low+High -> commit.
+Zakres fali: 47 kafli. Druga tura po zakończeniu 18 priorytetowych. Python: C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd
+What If: Wykonywanie operacji „Uruchom regenerację i import” w lokalizacji docelowej „dk8-wasilkow-03, s8-01, dw671-tykocin-03, dw671-tykocin-06, bialystok-kleeberga, bialystok-industrial-c, dk8-s8-jeroniki, monki, dk65-02, dk65-05, s8-04, dk65-08, dw671-tykocin-07”.
+exit=0
+>>> pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1  -WhatIf
+Plan: linki tras, graf, katalog -> szwy, WN i przeszkody dla 54 kafli -> budżety i pełny GIS -> High clear i overcast dla 6 kafli (po) -> commit.
+What If: Wykonywanie operacji „Sprawdź finał fali” w lokalizacji docelowej „54 kafle”.
+VQA after | monki-e | World_monki-e_High | High clear / overcast | route_s0146
+VQA after | s8-01 | World_s8-01_High | High clear / overcast | roundabout_01_above
+VQA after | tykocin | World_tykocin_High | High clear / overcast | czarniecki_pedestal_0320b,look_tykocin_plaza_se
+VQA after | bialystok-industrial-c | WorldC_High | High clear / overcast | stretch_04,g3a_rondo_bie_approach
+VQA after | dk65-07 | World_dk65-07_High | High clear / overcast | drive_wood,owner02_seam_n_cab
+VQA after | dw671-tykocin-03 | World_dw671-tykocin-03_High | High clear / overcast | route_s2035
+What If: Wykonywanie operacji „Renderuj visual QA (after)” w lokalizacji docelowej „monki-e, s8-01, tykocin, bialystok-industrial-c, dk65-07, dw671-tykocin-03”.
+exit=0
+>>> pwsh -NoProfile -File artifacts/regen-wave-18-s25/reimport-all.ps1  -WhatIf
+A (11): bialystok-mickiewicza, dw671-tykocin-09, dk65-01, dw671-tykocin-04, s8-01, dk65-08, bialystok-industrial-c, s8-04, dk65-monki-01, dk8-s8-jeroniki, dk65-07
+B (11): dk65-02, dk65-monki-02, dk8-wasilkow-02, dk65-10, s8-02, dk65-09, bialystok-krywlany, dk65-06, bialystok-maczka, monki, dw671-jasionowka-01
+C (11): tykocin, dw671-tykocin-07, dk65-monki-07, dk65-11, dk8-wasilkow-01, dk65-monki-04, dk8-wasilkow-03, dw671-tykocin-03, bialystok-porosly, knyszyn-w, dw671-tykocin-05
+D (11): dk65-monki-06, dk65-monki-03, knyszyn-s, bialystok-wygoda, dk8-korycin-01, bialystok-kleeberga, dk65-04, dw671-tykocin-01, monki-e, s8-03, dw671-tykocin-06
+E (10): s8-05, bialystok-bojary, dk65-monki-05, knyszyn, dk65-03, bialystok-knyszynska, dk65-05, dw671-tykocin-08, bialystok-dojlidy, dw671-tykocin-02
+Plan: PR.export / kontrola 54 kafli -> pięć osobnych projektów -> import Win64 Low+High z hashem wejścia -> publikacja pełnego zestawu ścieżek i bajtów.
+What If: Wykonywanie operacji „Przygotuj bibliotekę i uruchom reimport” w lokalizacji docelowej „54 kafle”.
+exit=0
+chain A–E -Phase Priority -WhatIf: 18/18 kafli, exit=0
+chain A–E -Phase Remaining -WhatIf: 29/29 kafli, exit=0
