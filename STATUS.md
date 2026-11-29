@@ -636,3 +636,7 @@ Następnie: git diff aea1ed63d a9f793765 -- game/Assets/_Project/World/Import to
 ## codex-review-eve-s25 — przegląd zakończony
 REVIEW.md i WYNIKI.md: dwa P2 DDR, jeden P3 KRTG, 62/62 bramek GIS w 163/163 testach. Import materiałów sprawdzony statycznie.
 Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-review-eve-s25/repro.py
+
+## codex-ddr-edge-fix-s25
+- Krok 1. Przeczytano reguły, ADR 0188, 0221 i 0237 oraz REVIEW.md i repro.py. Oba P2 dotyczą siatki po uproszczeniu stacji obrzeża DDR.
+- Następny krok po dodaniu reprodukcji w pytest: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -k cycle_edge_neighbor tests/gis/test_pavements_0237.py`.
