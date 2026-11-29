@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using Game.Core.Settings;
 
 namespace Game.Controls
 {
@@ -82,37 +84,38 @@ namespace Game.Controls
             return sb.ToString();
         }
 
-        /// <summary>Parses a saved file; empty / corrupt text gives defaults (never throws). Older schemas are migrated.</summary>
+        /// <summary>Decodes an outer document and leaves embedded overrides opaque. Older schemas are migrated.</summary>
         public static InputBindingsStore FromJson(string text, PadKeyboardFeel feel)
         {
-            var defaults = Defaults(feel);
+            var fields = UserJson.ReadObjectOrNull(text);
+            return fields == null ? Defaults(feel) : Decode(text, fields, feel);
+        }
+
+        static InputBindingsStore Decode(string text, Dictionary<string, object> fields, PadKeyboardFeel feel)
+        {
             var s = Defaults(feel);
-            if (string.IsNullOrWhiteSpace(text)) return s;
-            text = text.Trim();
-            try
+            if (!fields.ContainsKey("schema") && fields.ContainsKey("bindings"))
             {
-                if (!TryParseFlat(text, s, out bool hasSchema, out bool hasBindings)) return defaults;
-                if (!hasSchema)
-                {
-                    // Schema 0: the bare Input System document {"bindings":[...]} (no wrapper).
-                    if (!hasBindings) return defaults;
-                    s = Defaults(feel);
-                    s.OverridesJson = text;
-                    s.Schema = 0;
-                }
+                // Schema 0: the bare Input System document. Keep the original JSON for Input System.
+                s.OverridesJson = text.Trim();
             }
-            catch (FormatException) { return defaults; }
-            Migrate(s);
-            s.Tuning.Clamp(defaults.Tuning);
+            else
+            {
+                var fallback = s.Tuning;
+                s.Tuning.StickDeadZone = ReadFloat(fields, "stickDeadZone", fallback.StickDeadZone);
+                s.Tuning.StickExponent = ReadFloat(fields, "stickExponent", fallback.StickExponent);
+                s.Tuning.SpeedLimitScale = ReadFloat(fields, "speedLimitScale", fallback.SpeedLimitScale);
+                s.Tuning.KeySteerScale = ReadFloat(fields, "keySteerScale", fallback.KeySteerScale);
+                s.Tuning.Clamp(fallback);
+                if (fields.TryGetValue("overrides", out var overrides) && overrides is string json)
+                    s.OverridesJson = json;
+            }
+            s.OverridesJson = RenameActions(s.OverridesJson, ActionRenames);
             return s;
         }
 
-        static void Migrate(InputBindingsStore s)
-        {
-            if (s.Schema < 1) s.Schema = 1;   // v0 -> v1: wrapper + tuning (defaults), overrides kept verbatim
-            if (s.Schema > CurrentSchema) s.Schema = CurrentSchema;   // newer build: keep the known fields
-            s.OverridesJson = RenameActions(s.OverridesJson, ActionRenames);
-        }
+        static float ReadFloat(Dictionary<string, object> fields, string key, float fallback) =>
+            fields.TryGetValue(key, out var value) && value is double number ? (float)number : fallback;
 
         /// <summary>Replaces <c>"action":"Old"</c> paths in an overrides document by new names (exact, quoted match).</summary>
         public static string RenameActions(string overridesJson, string[,] renames)
@@ -142,12 +145,44 @@ namespace Game.Controls
             catch (PlatformNotSupportedException) { File.Delete(path); File.Move(tmp, path); }   // UNVERIFIED on every IL2CPP target
         }
 
-        /// <summary>Reads a saved file; missing or unreadable file gives defaults.</summary>
+        /// <summary>Reads a saved file and keeps a .bad copy when either JSON document is damaged.</summary>
         public static InputBindingsStore LoadFromFile(string path, PadKeyboardFeel feel)
         {
-            try { return File.Exists(path) ? FromJson(File.ReadAllText(path, Encoding.UTF8), feel) : Defaults(feel); }
+            string text;
+            try { text = File.ReadAllText(path, Encoding.UTF8); }
             catch (IOException) { return Defaults(feel); }
             catch (UnauthorizedAccessException) { return Defaults(feel); }
+
+            var fields = UserJson.ReadObjectOrNull(text);
+            if (fields == null)
+            {
+                KeepCorruptCopy(path);
+                return Defaults(feel);
+            }
+
+            var store = Decode(text, fields, feel);
+            bool invalidField = fields.TryGetValue("overrides", out var overrides) && overrides != null && !(overrides is string);
+            if (invalidField || (!string.IsNullOrWhiteSpace(store.OverridesJson) && !HasBindingList(store.OverridesJson)))
+            {
+                KeepCorruptCopy(path);
+                store.OverridesJson = "";
+            }
+            return store;
+        }
+
+        static bool HasBindingList(string json)
+        {
+            var fields = UserJson.ReadObjectOrNull(json);
+            return fields != null && fields.TryGetValue("bindings", out var bindings) && bindings is List<object> list
+                && list.TrueForAll(entry => entry is Dictionary<string, object>);
+        }
+
+        static void KeepCorruptCopy(string path)
+        {
+            // Keep the original as well: valid tuning in a damaged wrapper is still useful on the next startup.
+            try { File.Copy(path, path + ".bad", overwrite: true); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
         }
 
 #if UNITY_5_3_OR_NEWER
@@ -155,7 +190,7 @@ namespace Game.Controls
         public static string DefaultPath => Path.Combine(UnityEngine.Application.persistentDataPath, FileName);
 #endif
 
-        // ------------------------------------------------------------------ minimal flat JSON (strings, numbers, literals)
+        // ------------------------------------------------------------------ JSON string encoding
 
         static void AppendString(StringBuilder sb, string s)
         {
@@ -178,110 +213,6 @@ namespace Game.Controls
                 }
             }
             sb.Append('"');
-        }
-
-        /// <summary>
-        /// Parses the top-level object, reading the known fields; nested values (the bare v0 document's "bindings" array,
-        /// fields of a newer schema) are skipped. Returns false when the text is not an object. Throws FormatException
-        /// on broken syntax.
-        /// </summary>
-        static bool TryParseFlat(string t, InputBindingsStore s, out bool hasSchema, out bool hasBindings)
-        {
-            hasSchema = false; hasBindings = false;
-            int i = 0;
-            SkipWs(t, ref i);
-            if (i >= t.Length || t[i] != '{') return false;
-            i++;
-            bool sawSchema = false;
-            while (true)
-            {
-                SkipWs(t, ref i);
-                if (i >= t.Length) throw new FormatException("eof");
-                if (t[i] == '}') { i++; break; }
-                if (t[i] == ',') { i++; continue; }
-                string key = ReadString(t, ref i);
-                SkipWs(t, ref i);
-                if (i >= t.Length || t[i] != ':') throw new FormatException("colon");
-                i++;
-                SkipWs(t, ref i);
-                if (i >= t.Length) throw new FormatException("eof");
-                char c = t[i];
-                if (key == "bindings") hasBindings = true;
-                if (c == '{' || c == '[') { SkipNested(t, ref i); continue; }
-                if (c == '"')
-                {
-                    string v = ReadString(t, ref i);
-                    if (key == "overrides") s.OverridesJson = v;
-                }
-                else
-                {
-                    int start = i;
-                    while (i < t.Length && t[i] != ',' && t[i] != '}' && !char.IsWhiteSpace(t[i])) i++;
-                    string lit = t.Substring(start, i - start);
-                    if (lit == "true" || lit == "false" || lit == "null") continue;
-                    if (!float.TryParse(lit, NumberStyles.Float, CultureInfo.InvariantCulture, out float f)) throw new FormatException("number");
-                    switch (key)
-                    {
-                        case "schema": s.Schema = (int)f; sawSchema = true; break;
-                        case "stickDeadZone": s.Tuning.StickDeadZone = f; break;
-                        case "stickExponent": s.Tuning.StickExponent = f; break;
-                        case "speedLimitScale": s.Tuning.SpeedLimitScale = f; break;
-                        case "keySteerScale": s.Tuning.KeySteerScale = f; break;
-                    }
-                }
-            }
-            hasSchema = sawSchema;
-            return true;
-        }
-
-        /// <summary>Skips one nested object / array (strings with brackets and escapes inside are respected).</summary>
-        static void SkipNested(string t, ref int i)
-        {
-            int depth = 0;
-            while (i < t.Length)
-            {
-                char c = t[i];
-                if (c == '"') { ReadString(t, ref i); continue; }
-                i++;
-                if (c == '{' || c == '[') depth++;
-                else if (c == '}' || c == ']') { if (--depth == 0) return; }
-            }
-            throw new FormatException("unterminated nested value");
-        }
-
-        static void SkipWs(string t, ref int i) { while (i < t.Length && char.IsWhiteSpace(t[i])) i++; }
-
-        static string ReadString(string t, ref int i)
-        {
-            if (i >= t.Length || t[i] != '"') throw new FormatException("string");
-            i++;
-            var sb = new StringBuilder();
-            while (i < t.Length)
-            {
-                char c = t[i++];
-                if (c == '"') return sb.ToString();
-                if (c != '\\') { sb.Append(c); continue; }
-                if (i >= t.Length) break;
-                char e = t[i++];
-                switch (e)
-                {
-                    case '"': sb.Append('"'); break;
-                    case '\\': sb.Append('\\'); break;
-                    case '/': sb.Append('/'); break;
-                    case 'n': sb.Append('\n'); break;
-                    case 'r': sb.Append('\r'); break;
-                    case 't': sb.Append('\t'); break;
-                    case 'b': sb.Append('\b'); break;
-                    case 'f': sb.Append('\f'); break;
-                    case 'u':
-                        if (i + 4 > t.Length) throw new FormatException("\\u");
-                        sb.Append((char)int.Parse(t.Substring(i, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture));
-                        i += 4;
-                        break;
-                    default: throw new FormatException("escape");
-                }
-            }
-            throw new FormatException("unterminated string");
         }
     }
 }

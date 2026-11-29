@@ -118,8 +118,7 @@ namespace Game.Gameplay
             if (Application.targetFrameRate <= 0) QualityTiers.SetTargetFrameRate(QualityTiers.SavedFrameRate > 0 ? QualityTiers.SavedFrameRate : 30);
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
-            if (vehicle == null) vehicle = FindAnyObjectByType<VehicleBody>();
-            if (trailer == null) trailer = FindAnyObjectByType<TrailerBody>();
+            ResolveSceneVehicles();
             if (mainCamera == null) mainCamera = Camera.main;
             if (!vehicle.Initialized) vehicle.Initialize(vehicle.Data);
             m_LeverMax = 1 + Mathf.Max(0, vehicle.Model.Retarder.Def.present ? vehicle.Model.Retarder.Def.stages : 0);
@@ -247,6 +246,7 @@ namespace Game.Gameplay
             else if (ap == StraightRunMode) ConfigureStraightRun(platform.GetLaunchArgument("speed"));
             else if (!string.IsNullOrEmpty(ap)) { ConfigureAutopilot(ap, platform.GetLaunchArgument("speed")); m_AutopilotStart = true; }
             Spawn(m_Spawn);
+            if (gameObject.scene.name == DrivingLabLayout.SceneName) AttachLabVehicleCameras();
             // World scenes: edge-of-region warning and recovery when the vehicle leaves the world (ADR 0082).
             var regionRoot = FindAnyObjectByType<Game.World.WorldRegionRoot>();
             if (regionRoot != null)
@@ -284,6 +284,37 @@ namespace Game.Gameplay
             m_AutoRecord = platform.GetLaunchArgument("telemetry") == "1";
             m_Recorder.RouteProgress = () => RouteDriver.Enabled ? RouteDriver.Progress : 0f;
             Debug.Log($"[LAB] DrivingLab ready: vehicle={vehicle.name} trailer={(trailer != null ? trailer.name : "none")} spawn={m_Spawn} steer={m_SteerMode} autopilot={(Autopilot.Enabled || RouteDriver.Enabled || StraightRunActive ? ap : "off")} fixedDt={Time.fixedDeltaTime}");
+        }
+
+        /// <summary>Recovers the scene's vehicle instances when a newly generated prefab has different local IDs.</summary>
+        public void ResolveSceneVehicles()
+        {
+            if (vehicle == null) vehicle = FindInScene<VehicleBody>();
+            if (trailer == null) trailer = FindInScene<TrailerBody>();
+        }
+
+        T FindInScene<T>() where T : Component
+        {
+            foreach (var candidate in FindObjectsByType<T>(FindObjectsSortMode.None))
+                if (candidate.gameObject.scene == gameObject.scene) return candidate;
+            return null;
+        }
+
+        /// <summary>Rebinds the scene-owned QA cameras using their tractor-local offsets.</summary>
+        public bool AttachLabVehicleCameras()
+        {
+            if (vehicle.transform.Find(DrivingLabLayout.VehicleCameraGroup) != null) return true;
+            // In older scenes Unity may orphan this group when the corresponding prefab transform changes.
+            foreach (var camera in FindObjectsByType<ControlCamera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (camera.gameObject.scene != gameObject.scene) continue;
+                Transform group = camera.transform.parent;
+                if (group == null || group.name != DrivingLabLayout.VehicleCameraGroup) continue;
+                group.SetParent(vehicle.transform, false);
+                group.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -694,8 +725,8 @@ namespace Game.Gameplay
             SetAbsFault(m_AbsFault, silent: true);
             m_Rig.SetCombination(coupled);
             if (m_Audio != null) m_Audio.ResetEvents();
-            Flash(!coupled ? "Solo: cofnij pod naczepę (R), Siodło = uzbrój szczęki" :
-                "Zestaw: " + CargoPresets.DisplayNamePl(trailer.Preset) + ", " + (vehicle.Model.TotalMass / 1000).ToString("F1", CultureInfo.InvariantCulture) + " t");
+            Flash(!coupled ? "Wybierz „Siodło” i powoli cofnij pod naczepę." :
+                "Zestaw: " + CargoPresets.DisplayNamePl(trailer.Preset) + ", " + (vehicle.Model.TotalMass / 1000).ToString("F1", CultureInfo.GetCultureInfo("pl-PL")) + " t");
         }
 
         /// <summary>EBS/ABS fault simulation for the jackknife demo: no ABS and no load sensing on tractor and trailer.</summary>
@@ -855,7 +886,7 @@ namespace Game.Gameplay
             var fw = vehicle.Combination.FifthWheel;
             if (fw.CouplingEvents != m_CouplingEvents)
             {
-                if (fw.CouplingEvents > m_CouplingEvents) { Flash("Sprzężono. Podnieś nogi (Nogi ↑↓), zwolnij P"); m_Rig.SetCombination(true); }
+                if (fw.CouplingEvents > m_CouplingEvents) { Flash("Naczepa podpięta. Podnieś podpory i zwolnij hamulec postojowy."); m_Rig.SetCombination(true); }
                 m_CouplingEvents = fw.CouplingEvents;
             }
 
@@ -901,21 +932,21 @@ namespace Game.Gameplay
                 case SelectorRequest.Reverse: m_Selector = GearSelector.Reverse; break;
             }
             if (intent.ToggleParkingBrake) { m_Parking = !m_Parking; Flash(m_Parking ? "Hamulec postojowy: ZACIĄGNIĘTY" : "Hamulec postojowy: zwolniony"); }
-            if (intent.ToggleManual && m_Selector == GearSelector.Drive) { m_Manual = !m_Manual; Flash(m_Manual ? "Skrzynia: tryb ręczny (−/+)" : "Skrzynia: automat"); }
+            if (intent.ToggleManual && m_Selector == GearSelector.Drive) { m_Manual = !m_Manual; Flash(m_Manual ? "Skrzynia: tryb ręczny (−/+)" : "Skrzynia: tryb automatyczny"); }
             if (intent.ShiftDelta != 0 && m_Selector == GearSelector.Drive && !m_Manual) { m_Manual = true; Flash("Skrzynia: tryb ręczny (−/+)"); }
             if (intent.Selector == SelectorRequest.Drive && intent.ShiftDelta == 0 && !intent.ToggleManual) m_Manual = false;
 
             if (intent.RetarderDelta != 0)
             {
                 m_Lever = Mathf.Clamp(m_Lever + intent.RetarderDelta, 0, m_LeverMax);
-                Flash(m_Lever == 0 ? "Hamulce zwalniające: wył." : m_Lever == 1 ? "Hamulec silnikowy" : "Retarder stopień " + (m_Lever - 1).ToString(CultureInfo.InvariantCulture) + " + hamulec silnikowy");
+                Flash(m_Lever == 0 ? "Hamulce zwalniające: wył." : m_Lever == 1 ? "Hamulec silnikowy" : "Zwalniacz, stopień " + (m_Lever - 1).ToString(CultureInfo.InvariantCulture) + " + hamulec silnikowy");
             }
             if (intent.ToggleBrakeCruise)
             {
                 float v = Mathf.Abs(vehicle.SpeedKmh);
-                if (m_CruiseKmh > 0f) { m_CruiseKmh = 0f; Flash("Stała prędkość zjazdu: wył."); }
-                else if (v >= 10f) { m_CruiseKmh = Mathf.Round(v); Flash("Stała prędkość zjazdu: " + m_CruiseKmh.ToString("F0", CultureInfo.InvariantCulture) + " km/h (retarder + hamulec silnikowy)"); }
-                else Flash("Stała prędkość zjazdu: jedź co najmniej 10 km/h");
+                if (m_CruiseKmh > 0f) { m_CruiseKmh = 0f; Flash("Tempomat zjazdu: wył."); }
+                else if (v >= 10f) { m_CruiseKmh = Mathf.Round(v); Flash("Tempomat zjazdu: " + m_CruiseKmh.ToString("F0", CultureInfo.InvariantCulture) + " km/h"); }
+                else Flash("Tempomat zjazdu: jedź co najmniej 10 km/h");
             }
             if (intent.ToggleReverseCamera) { m_ReverseCamForced = !m_ReverseCamForced; Flash(m_ReverseCamForced ? "Kamera cofania: zawsze" : "Kamera cofania: przy biegu R"); }
             if (intent.ToggleCoupling) ToggleCoupling();
@@ -929,7 +960,7 @@ namespace Game.Gameplay
             if (c.Coupled)
             {
                 if (c.Uncouple()) { Flash("Siodło otwarte, naczepa odpięta (hamulec naczepy zaciągnięty)"); m_Rig.SetCombination(false); }
-                else Flash("Najpierw opuść nogi podporowe do ziemi (Nogi ↑↓)");
+                else Flash("Najpierw opuść podpory naczepy.");
                 return;
             }
             c.CouplingArmed = !c.CouplingArmed;
@@ -941,7 +972,7 @@ namespace Game.Gameplay
             if (vehicle.Trailer == null) return;
             var t = vehicle.Trailer.Model;
             t.LandingGearDown = !t.LandingGearDown;
-            Flash(t.LandingGearDown ? "Nogi podporowe: opuszczanie" : "Nogi podporowe: podnoszenie");
+            Flash(t.LandingGearDown ? "Opuszczanie podpór naczepy" : "Podnoszenie podpór naczepy");
         }
 
         void ToggleMirrorInsets()
@@ -964,7 +995,7 @@ namespace Game.Gameplay
             string legsTxt = legs >= 0.99f ? "opuszczone" : legs <= 0.01f ? "podniesione" : (legs * 100f).ToString("F0", ci) + " %";
             var c = vehicle.Combination;
             if (c.Coupled)
-                return "Naczepa sprzężona · przegub " + (c.FifthWheel.Articulation * MathUtil.Rad2Deg).ToString("+0;-0", ci) + "° · nogi " + legsTxt;
+                return "Naczepa podpięta · przegub " + (c.FifthWheel.Articulation * MathUtil.Rad2Deg).ToString("+0;-0", ci) + "° · podpory " + legsTxt;
             // Kingpin relative to the jaw in the tractor frame (x right, z forward).
             Vector3 jaw = vehicle.transform.TransformPoint(vehicle.Model.Def.fifthWheel.position.ToUnity());
             Vector3 kp = vehicle.Trailer.transform.TransformPoint(t.KingpinLocal.ToUnity());
@@ -974,7 +1005,7 @@ namespace Game.Gameplay
             if (c.CouplingArmed && (oj.x != 0 || oj.y != 0 || oj.z != 0)) d = oj.ToUnity();
             string side = Mathf.Abs(d.x) < 0.005f ? "na osi" : (Mathf.Abs(d.x) * 100f).ToString("F0", ci) + " cm " + (d.x > 0 ? "w prawo" : "w lewo");
             string dist = d.z < 0 ? (-d.z).ToString("F2", ci) + " m za siodłem" : d.z.ToString("F2", ci) + " m przed siodłem";
-            return "Naczepa odpięta (nogi " + legsTxt + ") · sworzeń " + dist + ", " + side + ", wys. " + (d.y * 100f).ToString("+0;-0", ci) + " cm · szczęki " + (c.CouplingArmed ? "GOTOWE" : "nieaktywne");
+            return "Naczepa odpięta (podpory " + legsTxt + ") · sworzeń " + dist + ", " + side + ", wys. " + (d.y * 100f).ToString("+0;-0", ci) + " cm · szczęki " + (c.CouplingArmed ? "GOTOWE" : "nieaktywne");
         }
 
         void OnApplicationPause(bool paused)

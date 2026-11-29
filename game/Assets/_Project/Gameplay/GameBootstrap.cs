@@ -133,7 +133,7 @@ namespace Game.Gameplay
             var options = StartMenuOptions.Load();
             var entries = new System.Collections.Generic.List<(string, System.Action)>
             {
-                ("DrivingLab — plac testowy", () => SceneManager.LoadScene(DrivingLabLayout.SceneName)),
+                ("Plac testowy", () => SceneManager.LoadScene(DrivingLabLayout.SceneName)),
             };
             if (Application.CanStreamedLevelBeLoaded(WorldCSceneName))
             {
@@ -145,7 +145,7 @@ namespace Game.Gameplay
                     StartRequest.Set("G3-A", StartRequest.G3AStartS, StartRequest.G3AEndS, options.LightingId);
                     SceneManager.LoadScene(WorldCSceneForTier());
                 }));
-                entries.Add(("Trasa G3-B — Andersa, Rondo Putry", () =>
+                entries.Add(("Trasa G3-B — Andersa, rondo Putry", () =>
                 {
                     StartRequest.Set("G3-B", StartRequest.G3BStartS, StartRequest.G3BEndS, options.LightingId);
                     SceneManager.LoadScene(WorldCSceneForTier());
@@ -236,8 +236,8 @@ namespace Game.Gameplay
                 bool inBuild = Application.CanStreamedLevelBeLoaded(RegionScenes.SceneNameFor(id));
                 float s = RegionStart.ClampStartS(r.startS, r.routeLengthM);
                 string km = (r.routeLengthM / 1000f).ToString("0.0", ci).Replace('.', ',');
-                string detail = r.noStart ? $"{r.group} · kafel narożny ({km} km korytarza) · tylko przejazd, bez startu"
-                              : inBuild ? $"{r.group} · trasa {km} km · start na początku trasy" : $"{r.group} · brak w tym APK";
+                string detail = r.noStart ? $"{r.group} · odcinek przejazdowy ({km} km)"
+                              : inBuild ? $"{r.group} · trasa {km} km · start na początku" : $"{r.group} · brak w tej wersji";
                 // ADR 0231 §5a: a corner tile has no start behind its entry closure - listed, but not selectable
                 list.Add(new BootRegionChoice(id, label, detail, inBuild && !r.noStart, () =>
                 {

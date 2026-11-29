@@ -13,12 +13,13 @@ namespace Game.Rendering
     ///   underside height h (suspension travel, pitch and roll included);
     /// - wheels (<see cref="wheels"/>): a small slab under each wheel centre (tyre width x contact length, low h), dark at
     ///   the contact patch.
+    /// - support feet (<see cref="supportFeet"/>): a patch that follows the moving foot and fades as it leaves the ground.
     /// Kamion/Contact Shadow evaluates the 2D view factor of a slab of half-width a at height h for both axes
     ///   F(x) = ½ [(a − x)/√((a − x)² + h²) + (a + x)/√((a + x)² + h²)]
     /// (exact for an infinite strip: the cosine-weighted fraction of the sky hidden by the slab) and multiplies only the
     /// ambient share of the ground lighting (sky SH vs. sun x shadow map at that pixel): under the truck in sun the real
     /// shadow map already removes the sun, so the occlusion acts on the sky light only, as in reality.
-    /// Raycasts: (rows + 1) x columns per slab + 1 per wheel, ~90 for a tractor-trailer (r6: 3 / 5 columns); no allocations after the first frame.
+    /// Raycasts: (rows + 1) x columns per slab + 1 per wheel or support foot, with no allocations in play after buffer warmup.
     /// </summary>
     [ExecuteAlways]
     [DefaultExecutionOrder(950)]
@@ -47,6 +48,12 @@ namespace Game.Rendering
 
         public Slab[] slabs = Array.Empty<Slab>();
         public Wheel[] wheels = Array.Empty<Wheel>();
+        [Tooltip("Moving support transforms with origins at the underside of the feet.")]
+        public Transform[] supportFeet = Array.Empty<Transform>();
+        [Tooltip("Half width and half length of a support foot (m).")]
+        public Vector2 supportFootHalfSize;
+        [Tooltip("Publish the procedural road grime frame (ADR 0038) for the vehicle materials.")]
+        public bool publishRoadGrime = true;
         [Tooltip("Wheel blob strength")] public float wheelStrength = 0.9f;
         [Tooltip("Effective occluder height above the tyre contact patch (m): the tyre bulge closes the gap within a few cm of the patch, " +
                  "so the core is tight and dark (r5 E-N1). Replaces wheelOcclusionHeight 0.18 (too soft, too wide). WORKING_VALUE")]
@@ -95,7 +102,7 @@ namespace Game.Rendering
             s_All.Remove(this);
             foreach (var r in m_GrimeRenderers) if (r != null) r.SetShaderUserValue(0u);
             m_GrimeRenderers.Clear(); m_GrimeSlot = 0u;
-            foreach (var c in s_All) c.m_GrimeSlot = 0u;   // slots are list indices: re-tag the others
+            foreach (var c in s_All) c.m_GrimeSlot = 0u;   // slots follow publisher order: re-tag the others
             QualityProfileApplier.Applied -= OnTier;
             if (m_Go != null) { if (Application.isPlaying) Destroy(m_Go); else DestroyImmediate(m_Go); }
             if (m_Mesh != null) { if (Application.isPlaying) Destroy(m_Mesh); else DestroyImmediate(m_Mesh); }
@@ -131,8 +138,12 @@ namespace Game.Rendering
         /// </summary>
         void PublishGrime()
         {
-            int index = s_All.IndexOf(this);
-            if (index < 0 || index >= MaxGrimeSlots) return;
+            int casterIndex = s_All.IndexOf(this);
+            if (casterIndex < 0) return;
+            int index = 0;
+            for (int i = 0; i < casterIndex; i++)
+                if (s_All[i].publishRoadGrime) index++;
+            if (index >= MaxGrimeSlots) return;
             uint slot = (uint)index + 1u;
             if (slot != m_GrimeSlot || m_GrimeRenderers.Count == 0)
             {
@@ -199,11 +210,13 @@ namespace Game.Rendering
         {
             if (Physics.Raycast(from, Vector3.down, out var h, maxGroundDistance, groundMask, QueryTriggerInteraction.Ignore))
             { hit = h.point; LastHits++; return true; }
-            // No collider (edit mode: WorldCollisionCooker cooks the world colliders on Awake in play mode only): the
-            // fallback plane (FallbackPlane), once per refresh.
-            if (!m_PlaneValid) { m_Plane = FallbackPlane(); m_PlaneValid = true; }
-            var ray = new Ray(from, Vector3.down);
-            if (m_Plane.Raycast(ray, out float d) && d <= maxGroundDistance) { hit = ray.GetPoint(d); return true; }
+            // WorldCollisionCooker builds the WorldC colliders in play. Preview the rendered road in edit mode.
+            if (!Application.isPlaying)
+            {
+                if (!m_PlaneValid) { m_Plane = FallbackPlane(); m_PlaneValid = true; }
+                var ray = new Ray(from, Vector3.down);
+                if (m_Plane.Raycast(ray, out float d) && d <= maxGroundDistance) { hit = ray.GetPoint(d); return true; }
+            }
             hit = from + Vector3.down * maxGroundDistance;
             return false;
         }
@@ -224,12 +237,9 @@ namespace Game.Rendering
             {
                 if (w.centre == null) continue;
                 Vector3 p = w.centre.position - t.up * w.radius;
-                if (!Application.isPlaying)
-                {
-                    float minY = float.MaxValue;
-                    foreach (var r in w.centre.GetComponentsInChildren<Renderer>()) if (r.enabled && r.gameObject.activeInHierarchy) minY = Mathf.Min(minY, r.bounds.min.y);
-                    if (minY < float.MaxValue && Mathf.Abs(minY - p.y) < 0.5f) p.y = minY;
-                }
+                float minY = float.MaxValue;
+                foreach (var r in w.centre.GetComponentsInChildren<Renderer>()) if (r.enabled && r.gameObject.activeInHierarchy) minY = Mathf.Min(minY, r.bounds.min.y);
+                if (minY < float.MaxValue && Mathf.Abs(minY - p.y) < 0.5f) p.y = minY;
                 sum += p; nw++;
             }
             return new Plane(t.up, nw > 0 ? sum / nw : t.position);
@@ -238,7 +248,7 @@ namespace Game.Rendering
         /// <summary>Rebuilds the patch for the current pose.</summary>
         public void Refresh()
         {
-            PublishGrime();
+            if (publishRoadGrime) PublishGrime();
             EnsureObjects();
             m_PlaneValid = false;
             if (m_Go == null) return;
@@ -288,19 +298,20 @@ namespace Game.Rendering
                 Vector3 c = w.centre.position;
                 bool ok = Ground(c, out var g);
                 float h = ok ? Mathf.Max(0.0f, (c.y - w.radius) - g.y) + wheelContactHeight : 9f;
-                float a = w.width * 0.5f, b = w.radius * wheelContactLength;
-                float mx = a + 0.15f, mz = b + 0.2f;
-                Vector3 right = Vector3.ProjectOnPlane(w.centre.right, Vector3.up).normalized;
-                Vector3 fwd = Vector3.Cross(right, Vector3.up);
-                for (int r = 0; r <= 1; r++)
-                for (int k = 0; k < 2; k++)
-                {
-                    float x = k == 0 ? -mx : mx, z = r == 0 ? -mz : mz;
-                    Vector3 p = g + right * x - fwd * z + Vector3.up * (lift + 0.003f);
-                    m_Pos.Add(local.InverseTransformPoint(p));
-                    m_Uv0.Add(new Vector4(x, z, a, b));
-                    m_Uv1.Add(new Vector2(h, ok ? wheelStrength : 0f));
-                }
+                AddContact(local, w.centre.right, g, w.width * 0.5f, w.radius * wheelContactLength, h, ok ? wheelStrength : 0f);
+            }
+
+            foreach (var foot in supportFeet)
+            {
+                if (foot == null) continue;
+                Vector3 p = foot.position;
+                // Start above the shoe to catch the ground even when the loaded foot penetrates slightly.
+                bool ok = Ground(p + Vector3.up * 0.15f, out var g);
+                float clearance = Mathf.Max(0f, p.y - g.y);
+                // WORKING_VALUE: keep the shoe's contact patch local while winding the landing gear up or down.
+                float strength = ok ? 1f - Mathf.Clamp01(clearance / 0.12f) : 0f;
+                AddContact(local, foot.right, g, supportFootHalfSize.x, supportFootHalfSize.y,
+                    clearance + wheelContactHeight, strength);
             }
 
             if (diag != null) LastDiagnostics = diag.ToString();
@@ -325,10 +336,27 @@ namespace Game.Rendering
                     v += (rows + 1) * cols;
                 }
                 foreach (var w in wheels) { if (w.centre == null) continue; Quad(v, v + 1, v + 3, v + 2); v += 4; }
+                foreach (var foot in supportFeet) { if (foot == null) continue; Quad(v, v + 1, v + 3, v + 2); v += 4; }
                 m_Mesh.SetTriangles(m_Idx, 0, false);
                 m_IndexedVerts = verts;
             }
             m_Mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 60f);
+        }
+
+        void AddContact(Transform local, Vector3 axis, Vector3 ground, float a, float b, float height, float strength)
+        {
+            float mx = a + 0.15f, mz = b + 0.2f;
+            Vector3 right = Vector3.ProjectOnPlane(axis, Vector3.up).normalized;
+            Vector3 forward = Vector3.Cross(right, Vector3.up);
+            for (int row = 0; row < 2; row++)
+            for (int col = 0; col < 2; col++)
+            {
+                float x = col == 0 ? -mx : mx, z = row == 0 ? -mz : mz;
+                Vector3 p = ground + right * x - forward * z + Vector3.up * 0.018f;
+                m_Pos.Add(local.InverseTransformPoint(p));
+                m_Uv0.Add(new Vector4(x, z, a, b));
+                m_Uv1.Add(new Vector2(height, strength));
+            }
         }
 
         void Quad(int a, int b, int c, int d)

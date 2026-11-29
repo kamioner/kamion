@@ -9,6 +9,7 @@ namespace Game.Gameplay
     public static class DrivingLabLayout
     {
         public const string SceneName = "DrivingLab";
+        public const string VehicleCameraGroup = "ControlCameras_A7";
         public const float PadHalfSize = 200f;
 
         // Acceleration / braking lane along +Z; distance 0 at the spawn line.

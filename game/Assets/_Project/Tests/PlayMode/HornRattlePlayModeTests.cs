@@ -91,16 +91,27 @@ namespace Game.Tests
                 Assert.IsTrue(hornTf.gameObject.activeInHierarchy, "DesktopHorn active in desktop HUD");
                 var widget = hornTf.GetComponent<HornButtonWidget>();
                 Assert.IsNotNull(widget);
+                var edge = hornTf.GetComponent<UnityEngine.UI.Image>();
+                var face = hornTf.Find("Face").GetComponent<UnityEngine.UI.Image>();
+                var label = hornTf.Find("Label").GetComponent<RectTransform>();
+                var restingFace = face.color;
+                Assert.IsTrue(edge.raycastTarget);
+                Assert.IsFalse(face.raycastTarget);
+                Assert.AreNotEqual(edge.color, restingFace, "resting button has a visible edge");
                 var ev = new PointerEventData(EventSystem.current) { pointerId = 1 };
                 widget.OnPointerDown(ev);
                 Assert.IsTrue(AudioCues.HornHudHeld);
                 for (int i = 0; i < 10; i++) { audio.AudioStep(0.01f); hud.RefreshNow(); }
                 float hudHoldLevel = audio.HornLevel;
                 Assert.Greater(hudHoldLevel, 0.7f * audio.hornVolume, "PC HUD horn button drives horn");
+                Assert.AreNotEqual(restingFace, face.color, "pressed state changes the button face");
+                Assert.Less(label.anchoredPosition.y, 0f, "pressed label moves down");
                 widget.OnPointerUp(ev);
                 Assert.IsFalse(AudioCues.HornHudHeld);
                 for (int i = 0; i < 40; i++) { audio.AudioStep(0.01f); hud.RefreshNow(); }
                 Assert.Less(audio.HornLevel, 0.05f);
+                Assert.AreEqual(restingFace, face.color, "release restores the idle face");
+                Assert.AreEqual(0f, label.anchoredPosition.y);
 
                 // 4) Zero GC allocations across 300 audio + HUD updates
                 for (int i = 0; i < 10; i++) { audio.AudioStep(0.01f); hud.RefreshNow(); }

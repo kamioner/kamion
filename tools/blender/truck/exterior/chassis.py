@@ -253,6 +253,8 @@ SIDE_SKIRTS = True
 SKIRT_Y = (-1.158, -3.07)      # front edge (18 mm joint to the step box), rear edge ahead of the drive tyre
 SKIRT_Z = (0.482, 1.205)       # above the dark sill strip (side_fairing), top just under the step-box top (1.21)
 SKIRT_ARCH_R = 0.68            # rear cut-out radius about the drive axle (mudguard lip 0.64)
+SKIRT_SPLIT_Y = -2.16
+SKIRT_SWAGE_Z = 0.652
 
 
 def side_skirt(s):
@@ -273,10 +275,10 @@ def side_skirt(s):
                  bev=0.005, bseg=2)
     xf = xo + s * 0.0008
     # panel joint (two hinged panels), pressed swage line, top return flange, quarter-turn latches
-    ysplit = -2.16
+    ysplit = SKIRT_SPLIT_Y
     box_mm(f"skirt_gap_{s}", xf - 0.0006, xf + 0.0006, ysplit - 0.004, ysplit + 0.004, z0 + 0.01, z1 - 0.01, "gap")
     for k, (ya, yb) in enumerate(((y0 - 0.05, ysplit + 0.05), (ysplit - 0.05, y1 + 0.06))):
-        box_mm(f"skirt_swage_{s}_{k}", xf - 0.0006, xf + 0.0006, yb, ya, 0.648, 0.656, "gap")
+        box_mm(f"skirt_swage_{s}_{k}", xf - 0.0006, xf + 0.0006, yb, ya, SKIRT_SWAGE_Z - 0.004, SKIRT_SWAGE_Z + 0.004, "gap")
         for yl in (ya - 0.10, yb + 0.10):
             if s < 0 and -1.56 < yl < -1.16:
                 continue

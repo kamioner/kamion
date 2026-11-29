@@ -1,7 +1,10 @@
+using System.IO;
+using Game.Editor.Build;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
 using UnityEngine;
+using Json = Game.Editor.Setup.TruckAssetBuilder.Json;
 
 namespace Game.Tests
 {
@@ -87,7 +90,7 @@ namespace Game.Tests
 
         /// <summary>
         /// Review P1 (s22 #113), JsonUtility path: the trailer's coupling outline is the art model's rounded front (coupling-only
-        /// boxes BodyCoupling + Nose, swing radius 2.029 m, 4.1 cm to the cab back), the graybox Body box is ground-only, and the
+        /// boxes BodyCoupling + Nose), the graybox Body box is ground-only, and the
         /// steering-feedback contact smoothing (ADR 0228 x ADR 0263) is parsed.
         /// </summary>
         [Test]
@@ -106,7 +109,11 @@ namespace Game.Tests
                 if (zf > 0) swing = System.Math.Max(swing, System.Math.Sqrt(zf * zf + hx * hx));
             }
             Assert.AreEqual(4, coupling, "BodyCoupling, Nose, Beams, RearUnderrun");
-            Assert.That(swing, Is.InRange(2.028, 2.0295));
+            string manifestPath = Path.Combine(EditorTools.RepoRoot, "art-source/truck/trailer/export/trailer_manifest.json");
+            var manifest = Json.Obj(Json.Parse(File.ReadAllText(manifestPath)));
+            double artSwing = Json.Num(Json.Obj(manifest["measured"])["front_swing"]);
+            // The coupling boxes round one coordinate of each front corner down to the millimetre.
+            Assert.That(swing, Is.InRange(artSwing - 0.001, artSwing), "coupling outline matches the current trailer export");
             Assert.That(data.Vehicle.steering.contactFeedbackLagS, Is.EqualTo(0.5).Within(1e-9));
             Assert.That(data.Vehicle.steering.contactFeedbackHoldS, Is.EqualTo(0.5).Within(1e-9));
         }

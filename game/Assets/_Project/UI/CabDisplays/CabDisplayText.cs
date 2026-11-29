@@ -11,7 +11,7 @@ namespace Game.UI.CabDisplays
         public const string Km = "km";
         public const string M = "m";
         public const string Bar = "bar";
-        public const string RpmUnit = "1/min x100";
+        public const string RpmUnit = "1/min ×100";
         public const string Fuel = "ON";               // olej napędowy
         public const string ScrFluid = "AUS 32";        // płyn do układu SCR wg ISO 22241 (nazwa ogólna, bez znaku towarowego; BRAND-SWEEP-S20 #1)
         public const string Coolant = "Chł";          // płyn chłodzący
@@ -44,12 +44,12 @@ namespace Game.UI.CabDisplays
         public const string TachoHours = "h";
         public const string RadioBand = "FM";
         public const string RadioFreq = "98,4";       // UNVERIFIED: czy częstotliwość nie jest zajęta przez stację w regionie (wykaz UKE; BRAND-SWEEP-S20 #16)
-        public const string CbChannel = "CH 19";
+        public const string CbChannel = "KAN. 19";
         public const string CbMode = "AM";
 
         /// <summary>Every character the screens can draw (requested in the font atlas before a refresh).</summary>
         public const string Charset =
-            " 0123456789,.:+-–/°%Ø()ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzĄĆĘŁŃÓŚŹŻąćęłńóśźż·";
+            " 0123456789,.:+-–/°%Ø×()ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzĄĆĘŁŃÓŚŹŻąćęłńóśźż·";
         public const string Digits = "0123456789 ,:-";
     }
 }

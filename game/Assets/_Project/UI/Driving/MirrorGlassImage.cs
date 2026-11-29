@@ -81,6 +81,15 @@ namespace Game.UI.Driving
     /// </summary>
     public static class MirrorWindowArt
     {
+        /// <summary>Tints the dust and dried droplets with the sky's twilight illuminance factor.</summary>
+        public static Color FilmTint(float twilightFactor)
+        {
+            // The reflection RT already carries scene exposure. Approximate the display response separately
+            // for the scattered light, with some residual opacity for absorption in the dark (WORKING_VALUE).
+            float light = Mathf.Sqrt(Mathf.Clamp01(twilightFactor));
+            return new Color(light, light, light, Mathf.Lerp(0.35f, 1f, light));
+        }
+
         /// <summary>Housing ring width [canvas units] on the monitor / touch layouts. The window rect does not change: the ring
         /// lies inside it. WORKING_VALUE (owner to judge on the build).</summary>
         public const float HousingDesktop = 7f, HousingTouch = 6f;

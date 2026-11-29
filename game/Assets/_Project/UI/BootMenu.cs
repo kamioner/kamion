@@ -125,7 +125,7 @@ namespace Game.UI
         /// <summary>PlayerPrefs key of the last picked region id.</summary>
         public const string PrefRegion = "menu.region";
         public const string RegionPrevName = "RegionPrev", RegionNextName = "RegionNext", RegionStartName = "RegionStart";
-        public const string RegionStartLabel = "Jedź w wybranym regionie", RegionMissingLabel = "Region niedostępny w tej wersji gry";
+        public const string RegionStartLabel = "Jedź w tym regionie", RegionMissingLabel = "Region niedostępny w tej wersji gry";
         IReadOnlyList<BootRegionChoice> m_Regions;
         int m_RegionIndex = -1;
         Text m_RegionLabel, m_RegionDetail, m_RegionStartText;
@@ -188,7 +188,7 @@ namespace Game.UI
             if (m_RegionIndex < 0) return y;   // no region of the catalog in this APK: no picker
             const float arrowW = 96f, rowH = 88f;
             y -= 8f;
-            Head("HeaderRegion", "REGION — START NA POCZĄTKU TRASY", new Vector2(left, y - 36f));
+            Head("HeaderRegion", "WYBIERZ REGION", new Vector2(left, y - 36f));
             y -= 44f;
             var prev = Button(m_Block, "<", new Vector2(left, y - rowH), new Vector2(arrowW, rowH), 40, TextAnchor.MiddleCenter, () => StepRegion(-1));
             prev.name = RegionPrevName;
@@ -305,7 +305,7 @@ namespace Game.UI
             float total = 2 * ColW + 80f, left = -total * 0.5f, right = left + ColW + 80f;
             float top = 400f;   // block top (centre-anchored, y up)
 
-            var titleText = Label(m_Block, "Title", "TRUCK SIM PL — TEST WRAŻEŃ", 34, TextAnchor.LowerLeft, k_Text, new Vector2(left, top + 52f), new Vector2(total, 44f));
+            var titleText = Label(m_Block, "Title", "KAMION — JAZDA TESTOWA", 34, TextAnchor.LowerLeft, k_Text, new Vector2(left, top + 52f), new Vector2(total, 44f));
             titleText.font = UiFonts.Strong;
             // ADR 0277 notice (hidden until ShowNotice): one line between the title (top + 52) and the column headers (top + 28),
             // shrinks to fit the block width instead of running into them. Child of m_Block (int-h3-s23), so it moves with the
@@ -316,7 +316,7 @@ namespace Game.UI
             m_Notice.gameObject.SetActive(false);
 
             // ---- left: starts
-            Head("HeaderStart", "WYBIERZ START", new Vector2(left, top - 8f));
+            Head("HeaderStart", "MIEJSCE STARTU", new Vector2(left, top - 8f));
             float y = top - 52f;
             for (int i = 0; i < starts.Count; i++)
             {
@@ -338,9 +338,9 @@ namespace Game.UI
             // ---- right: options
             Head("HeaderOptions", "OPCJE", new Vector2(right, top - 8f));
             float oy = top - 52f;
-            Segments("Pora dnia (trasy)", StartMenuOptions.LightingLabels, right, ref oy,
+            Segments("Oświetlenie trasy", StartMenuOptions.LightingLabels, right, ref oy,
                 () => Options.Lighting, i => Options.SetLighting(i));
-            Segments("Jakość grafiki", QualityTiers.Names, right, ref oy,
+            Segments("Jakość grafiki", Array.ConvertAll(QualityTiers.Names, Settings.PcSettingsTexts.GraphicsTierLabel), right, ref oy,
                 () => Array.IndexOf(QualityTiers.Names, Options.Tier), i => Options.SetTier(QualityTiers.Names[i]));
             string[] fpsNames = new string[QualityTiers.SupportedFrameRates.Length];
             for (int i = 0; i < fpsNames.Length; i++) fpsNames[i] = QualityTiers.SupportedFrameRates[i] + " FPS";
@@ -403,8 +403,8 @@ namespace Game.UI
 
         /// <summary>Footer hint (int-ui-s23 §7 p.2): a monitor names the key, a phone the on-screen button. Pure (tests).</summary>
         public static string FooterHint(bool desktop) => desktop
-            ? "Plac testowy ma stałe światło. W jeździe Esc (pad: Start) wraca tutaj."
-            : "Plac testowy ma stałe światło. W jeździe przycisk Menu wraca tutaj.";
+            ? "Menu podczas jazdy: Esc lub środkowy prawy przycisk pada."
+            : "W trakcie jazdy wrócisz tu przez przycisk Menu.";
 
         /// <summary>Footer text shown now (tests).</summary>
         public string FooterText => m_Footer != null ? m_Footer.text : "";

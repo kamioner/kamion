@@ -2,10 +2,13 @@ using System;
 using System.IO;
 using System.Linq;
 using Game.Editor.Build;
+using Game.Editor.Setup;
+using Game.Gameplay;
 using Game.Platform;
 using Game.Rendering;
 using Game.UI;
 using Game.UI.Driving;
+using Game.Vehicle.Physics;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using Game.Vehicle.Runtime;
@@ -24,6 +27,55 @@ namespace Game.Editor.VisualQA
     /// </summary>
     public static class VisualQaRunner
     {
+        static void PrepareDrivingLabPreview()
+        {
+            var lab = UnityEngine.Object.FindAnyObjectByType<DrivingLabBootstrap>();
+            if (lab == null) throw new InvalidOperationException("DrivingLab has no bootstrap.");
+            bool hadVehicleRef = lab.vehicle != null, hadTrailerRef = lab.trailer != null;
+            lab.ResolveSceneVehicles();
+            if (lab.vehicle == null || lab.trailer == null)
+                throw new InvalidOperationException("DrivingLab requires both vehicle instances. Generate the tractor and trailer prefabs before rendering.");
+
+            var truck = lab.vehicle.transform;
+            var trailer = lab.trailer.transform;
+            Vector3 previousTruck = truck.position, previousTrailer = trailer.position;
+            DrivingLabSceneBuilder.PlaceVehiclesForPreview(lab.vehicle.Data, truck, trailer);
+            if (EditorTools.Arg("-qaParkedTrailer", "") == "1")
+                PrepareParkedTrailerPreview(lab, truck, trailer);
+            if (!lab.AttachLabVehicleCameras() &&
+                PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(truck.gameObject) == TruckAssetBuilder.PrefabPath)
+                TruckAssetBuilder.AddControlCameras(truck);
+
+            Debug.Log($"[VISUALQA] DrivingLab serialized refs tractor={hadVehicleRef} trailer={hadTrailerRef}; " +
+                $"tractor {previousTruck:F3} -> {truck.position:F3}, trailer {previousTrailer:F3} -> {trailer.position:F3}");
+        }
+
+        static void PrepareParkedTrailerPreview(DrivingLabBootstrap lab, Transform truck, Transform trailer)
+        {
+            var model = lab.vehicle.Data.CreateTrailer();
+            _ = new CombinationModel(lab.vehicle.Data.CreateModel(), model, false);
+            CombinationPlacement.Parked(model, DrivingLabLayout.Spawn, Quaternion.identity, out var position, out var rotation);
+            trailer.SetPositionAndRotation(position, rotation);
+            truck.position += Vector3.forward * 14f;
+            var visuals = trailer.GetComponent<TrailerVisuals>();
+            for (int i = 0; i < visuals.wheelPivots.Length; i++)
+                visuals.wheelPivots[i].localPosition = model.Wheels[i].HardpointLocal.ToUnity() - Vector3.up * (float)model.Wheels[i].S;
+            foreach (var leg in visuals.legs)
+            {
+                var p = leg.localPosition;
+                p.y = (float)model.Def.landingGear.loweredFootY;
+                leg.localPosition = p;
+            }
+            Vector3 feet = (visuals.legs[0].position + visuals.legs[1].position) * 0.5f;
+            var view = new GameObject("Parked trailer side").AddComponent<ControlCamera>();
+            view.id = "lab-parked-supports";
+            view.transform.SetPositionAndRotation(feet + new Vector3(4.8f, 0.75f, -1.8f),
+                Quaternion.LookRotation(new Vector3(-4.8f, -0.55f, 1.8f)));
+            var camera = view.GetComponent<Camera>();
+            camera.fieldOfView = 42f;
+            camera.enabled = false;
+        }
+
         public static void RenderControlCameras()
         {
             int exit = 1;
@@ -149,6 +201,7 @@ namespace Game.Editor.VisualQA
             // contact shadows ray-cast onto the road like on the phone (r5 E-N1: the edit-mode wheel-plane fallback hid the
             // trailer patch under the asphalt).
             foreach (var ck in UnityEngine.Object.FindObjectsByType<Game.World.WorldCollisionCooker>(FindObjectsInactive.Include, FindObjectsSortMode.None)) ck.Cook();
+            if (sceneName == DrivingLabLayout.SceneName) PrepareDrivingLabPreview();
             Physics.SyncTransforms();
             // D84 cab-view-s24: -qaTruckPose E,N,headingDeg moves the combination (e.g. onto a roundabout ring).
             CabViewQa.ApplyTruckPose(EditorTools.Arg("-qaTruckPose", null));
@@ -518,7 +571,18 @@ namespace Game.Editor.VisualQA
                     {
                         // Lay the canvases out for the capture resolution (the camera now targets the texture).
                         if (overlay != null) overlay.RefreshNow();
-                        if (hud != null) hud.RefreshNow();   // adaptive layout (ADR 0079) follows the capture size
+                        if (hud != null)
+                        {
+                            // Capture the same pressed appearance as keyboard or a pointer hold in the player.
+                            bool held = Game.Core.AudioCues.HornHudHeld;
+                            try
+                            {
+                                if (Environment.GetEnvironmentVariable("KAMION_QA_HORN") == "1")
+                                    Game.Core.AudioCues.HornHudHeld = true;
+                                hud.RefreshNow();   // adaptive layout (ADR 0079) follows the capture size
+                            }
+                            finally { Game.Core.AudioCues.HornHudHeld = held; }
+                        }
                         Canvas.ForceUpdateCanvases();
                     });
                     for (int i = 0; i < pixels.Length; i++)

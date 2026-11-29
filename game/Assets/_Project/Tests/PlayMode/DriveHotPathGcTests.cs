@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Reflection;
 using Game.Core;
 using Game.Rendering;
@@ -98,6 +99,170 @@ namespace Game.Tests
             }
             yield return null;
         }
+
+        [UnityTest]
+        public IEnumerator TrailerContactShadowRefresh_TridemShadowsOnGround_ZeroGcAlloc()
+        {
+            var surface = new GameObject("Trailer contact shadow test surface");
+            surface.transform.position = Vector3.up * 100f;
+            var box = surface.AddComponent<BoxCollider>();
+            box.size = new Vector3(10f, 1f, 30f);
+            box.center = Vector3.down * 0.5f;
+            var root = new GameObject("Trailer contact shadow GC test");
+            root.transform.position = surface.transform.position;
+            bool oldGlobal = ContactShadowCaster.GlobalEnabled;
+            try
+            {
+                var caster = root.AddComponent<ContactShadowCaster>();
+                caster.publishRoadGrime = false;
+                caster.groundMask = 1 << surface.layer;
+                caster.slabs = new[]
+                {
+                    new ContactShadowCaster.Slab
+                    {
+                        centre = new Vector2(0f, -7.5f), halfSize = new Vector2(1f, 2f),
+                        undersideY = 0.86f, strength = 0.85f, rows = 4, columns = 3
+                    }
+                };
+                caster.wheels = new ContactShadowCaster.Wheel[6];
+                var trailer = VehicleDataAsset.LoadDefault().CreateTrailer();
+                for (int i = 0; i < caster.wheels.Length; i++)
+                {
+                    var wheel = trailer.Wheels[i];
+                    var pivot = new GameObject(wheel.Name).transform;
+                    pivot.SetParent(root.transform, false);
+                    pivot.localPosition = wheel.HardpointLocal.ToUnity() - Vector3.up * (float)wheel.S;
+                    caster.wheels[i] = new ContactShadowCaster.Wheel
+                    {
+                        centre = pivot, radius = (float)wheel.Radius, width = (float)wheel.Tire.Def.widthM
+                    };
+                }
+
+                ContactShadowCaster.GlobalEnabled = true;
+                Physics.SyncTransforms();
+                caster.Refresh();
+                var pivotToMove = caster.wheels[0].centre;
+                Vector3 rest = pivotToMove.localPosition;
+                Vector3 raised = rest + Vector3.up * 0.02f;
+                Action frames = () =>
+                {
+                    for (int i = 0; i < FrameSteps; i++)
+                    {
+                        pivotToMove.localPosition = (i & 1) == 0 ? rest : raised;
+                        caster.Refresh();
+                    }
+                };
+                GcAllocCounter.AssertZero(frames, frames, message: "500 tridem shadow updates with asphalt raycasts");
+                var timer = System.Diagnostics.Stopwatch.StartNew();
+                frames();
+                timer.Stop();
+                TestContext.WriteLine($"Tridem refresh + one pivot move: {timer.Elapsed.TotalMilliseconds / FrameSteps:F4} ms/update over {FrameSteps} updates");
+                Assert.That(caster.LastHits, Is.EqualTo(21));
+                Assert.That(caster.LastVertices, Is.EqualTo(39));
+                var mesh = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
+                Assert.That(mesh.subMeshCount, Is.EqualTo(1));
+                Assert.That(mesh.GetIndexCount(0), Is.EqualTo(84u));
+
+                var strengths = new List<Vector2>();
+                mesh.GetUVs(1, strengths);
+                Assert.That(strengths.Exists(uv => uv.y > 0f), Is.True);
+                box.enabled = false;
+                Physics.SyncTransforms();
+                caster.Refresh();
+                Assert.That(caster.LastHits, Is.Zero);
+                mesh.GetUVs(1, strengths);
+                foreach (var uv in strengths) Assert.That(uv.y, Is.Zero);
+            }
+            finally
+            {
+                Object.Destroy(root);
+                Object.Destroy(surface);
+                ContactShadowCaster.GlobalEnabled = oldGlobal;
+            }
+            yield return null;
+        }
+
+#if UNITY_EDITOR
+        [Test]
+        public void TrailerContactShadow_CoversFeetAtGroundAndClearsWhenStowed()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Generated/Trailer/Trailer_Curtainsider_Art.prefab");
+            Assert.That(prefab, Is.Not.Null, "Run TrailerAssetBuilder.BuildBatch first");
+            var position = Vector3.up * 100f;
+            var surface = new GameObject("Landing gear shadow test surface");
+            var root = Object.Instantiate(prefab, position, Quaternion.identity);
+            bool oldGlobal = ContactShadowCaster.GlobalEnabled;
+            try
+            {
+                surface.transform.position = position;
+                var box = surface.AddComponent<BoxCollider>();
+                box.size = new Vector3(10f, 1f, 30f);
+                box.center = Vector3.down * 0.5f;
+                var visuals = root.GetComponent<TrailerVisuals>();
+                var caster = root.GetComponent<ContactShadowCaster>();
+                caster.groundMask = 1 << surface.layer;
+                ContactShadowCaster.GlobalEnabled = true;
+                var model = VehicleDataAsset.LoadDefault().CreateTrailer();
+                var gear = model.Def.landingGear;
+                Assert.That(visuals.legs, Has.Length.EqualTo(2));
+                Physics.SyncTransforms();
+
+                void CheckPose(float footHeight, bool casts)
+                {
+                    foreach (var foot in visuals.legs)
+                    {
+                        var p = foot.localPosition;
+                        p.y = footHeight;
+                        foot.localPosition = p;
+                    }
+                    caster.Refresh();
+                    var mesh = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
+                    var vertices = mesh.vertices;
+                    var strengths = new List<Vector2>();
+                    mesh.GetUVs(1, strengths);
+                    foreach (var foot in visuals.legs)
+                    {
+                        var center = foot.localPosition;
+                        bool found = false;
+                        for (int i = 0; i < vertices.Length; i++)
+                        {
+                            var v = vertices[i];
+                            if (strengths[i].y > 0f && Mathf.Abs(v.x - center.x) < 0.35f && Mathf.Abs(v.z - center.z) < 0.4f)
+                                found = true;
+                        }
+                        Assert.That(found, Is.EqualTo(casts), foot.name);
+                    }
+                }
+
+                CheckPose((float)gear.raisedFootY, false);
+                CheckPose((float)gear.loweredFootY, true);
+                CheckPose((float)gear.raisedFootY, false);
+                var movingFoot = visuals.legs[0];
+                var raised = movingFoot.localPosition;
+                var lowered = new Vector3(raised.x, (float)gear.loweredFootY, raised.z);
+                Action frames = () =>
+                {
+                    for (int i = 0; i < FrameSteps; i++)
+                    {
+                        movingFoot.localPosition = (i & 1) == 0 ? lowered : raised;
+                        caster.Refresh();
+                    }
+                };
+                GcAllocCounter.AssertZero(frames, frames, message: "500 contact shadow updates while moving a support foot");
+                Assert.That(caster.LastHits, Is.EqualTo(23));
+                Assert.That(caster.LastVertices, Is.EqualTo(47));
+                var mesh = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
+                Assert.That(mesh.GetIndexCount(0), Is.EqualTo(96u));
+            }
+            finally
+            {
+                Object.Destroy(root);
+                Object.Destroy(surface);
+                ContactShadowCaster.GlobalEnabled = oldGlobal;
+            }
+        }
+#endif
 
         [UnityTest]
         public IEnumerator ContactShadowRefresh_SameTopology_ZeroGcAlloc_AndResizes()

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Game.Rendering;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using UnityEditor;
@@ -21,9 +22,10 @@ namespace Game.Editor.Setup
     ///    tractor's lamp-state texture, so brake/tail/reverse follow the combination) in TruckMaterialSet assets;
     /// 4. the prefab: the graybox trailer provides the physics root (Rigidbody, TrailerBody, TrailerVisuals, the same box
     ///    colliders and the reversing camera: physics unchanged); its visuals are replaced by the art: wheels under the
-    ///    physics wheel spinners (suspension travel and spin from the solver), the tyre flattened at the physics rolling
+    ///    physics wheel spinners (suspension travel and spin from the solver), the tyre flattened at the geometric
     ///    radius in the shader (rendering layer bit 9), landing-gear legs under the TrailerVisuals leg transforms (foot height
-    ///    from the solver), the crank turned from the leg travel, rear doors on their hinge pivots (TrailerVisualRig.doorsOpen).
+    ///    from the solver), the crank turned from the leg travel, rear doors on their hinge pivots (TrailerVisualRig.doorsOpen),
+    ///    and ray-cast contact shadows under the three axles and landing gear (ADR 0021).
     /// Entry points: Kamion/Setup/Rebuild curtainsider trailer, batchmode -executeMethod Game.Editor.Setup.TrailerAssetBuilder.BuildBatch
     /// (Game.World.Import.WorldTruckInstaller.InstallBatch puts it into the WorldC scenes).
     /// </summary>
@@ -382,6 +384,42 @@ namespace Game.Editor.Setup
                 rig.forceLevel = 0;
                 rig.Apply();
                 rig.forceLevel = -1;
+
+                // ADR 0021: use the suspension pivots and geometric tyre dimensions for the six ground patches.
+                var contact = root.AddComponent<ContactShadowCaster>();
+                contact.publishRoadGrime = false; // The trailer has its own material-authored soiling (ADR 0182).
+                contact.groundMask &= ~(1 << layer);
+                contact.supportFeet = visuals.legs;
+                contact.supportFootHalfSize = new Vector2(0.11f, 0.13f); // leg_foot dimensions in trailer_build.py.
+                contact.wheels = new ContactShadowCaster.Wheel[wheels.Length];
+                for (int i = 0; i < wheels.Length; i++)
+                {
+                    contact.wheels[i] = new ContactShadowCaster.Wheel
+                    {
+                        centre = visuals.wheelPivots[i],
+                        radius = (float)wheels[i].Radius,
+                        width = (float)wheels[i].Tire.Def.widthM
+                    };
+                }
+
+                // Approximate the light blocked between the axles and the chassis rails in one slab.
+                // The 0.86 m flange height comes from beam_bottom() in trailer_build.py. Strength is WORKING_VALUE.
+                float rear = wheels.Min(w => (float)(w.HardpointLocal.z - w.Radius));
+                float front = wheels.Max(w => (float)(w.HardpointLocal.z + w.Radius));
+                float halfTrack = wheels.Max(w => Mathf.Abs((float)w.HardpointLocal.x));
+                contact.slabs = new[]
+                {
+                    new ContactShadowCaster.Slab
+                    {
+                        centre = new Vector2(0f, (rear + front) * 0.5f),
+                        halfSize = new Vector2(halfTrack, (front - rear) * 0.5f),
+                        undersideY = 0.86f,
+                        strength = 0.85f,
+                        rows = 4,
+                        columns = 3
+                    }
+                };
+
                 // ADR 0297: veiling-glare halo of the red rear lamps (tail / stop chambers, markers, rear fog).
                 int halos = TruckLampHaloBuilder.Attach(lodRenderers[0], Root + "/Meshes", TruckLampHaloBuilder.EnsureMaterial(MatDir), "Trailer");
                 Debug.Log($"[TRAILER] lamp halo quads {halos}");

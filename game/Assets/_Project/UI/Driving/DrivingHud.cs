@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text;
 using Game.Cameras;
 using Game.Controls;
+using Game.Rendering;
 using Game.Telemetry;
 using Game.UI.Layout;
 using Game.Vehicle.Physics;
@@ -395,8 +396,8 @@ namespace Game.UI.Driving
         {
             var p = ZonePanel("Gyro", HudLayout.GyroSize);
             m_GyroRt = p;
-            m_GyroLabel = Label(p, "Tilt", "Gyro", Font, TextAnchor.MiddleCenter, new Vector2(10f, 120f), new Vector2(380f, 100f));
-            Button(p, "Calibrate", Vector2.zero, new Vector2(20f, 18f), new Vector2(360f, 88f), 26, () => m_Ctx.Gyro?.Calibrate(), out _).text = "Kalibruj (trzymaj prosto)";
+            m_GyroLabel = Label(p, "Tilt", "Przechył", Font, TextAnchor.MiddleCenter, new Vector2(10f, 120f), new Vector2(380f, 100f));
+            Button(p, "Calibrate", Vector2.zero, new Vector2(20f, 18f), new Vector2(360f, 88f), 26, () => m_Ctx.Gyro?.Calibrate(), out _).text = "Kalibruj przechył";
             m_GyroGo = p.gameObject;
             m_GyroGo.SetActive(false);
         }
@@ -478,17 +479,17 @@ namespace Game.UI.Driving
             Button(grid, "Settings", Vector2.zero, P(1, 1), sz, 24, () => { SetDevPanelOpen(false); m_Ctx.OpenSettings?.Invoke(); }, out _).text = "Ustawienia";
             m_TelLabel = Button(grid, "Telemetry", Vector2.zero, P(0, 2), sz, 24, () => SetTelemetryVisible(!TelemetryVisible), out _);
             m_RecLabel = Button(grid, "Record", Vector2.zero, P(1, 2), sz, 24, () => { m_Ctx.Recorder?.Toggle(); RefreshLabels(); }, out m_RecImage);
-            Button(grid, "Reset", Vector2.zero, P(0, 3), sz, 24, () => m_Ctx.ResetVehicle?.Invoke(), out _).text = "Reset";
+            Button(grid, "Reset", Vector2.zero, P(0, 3), sz, 24, () => m_Ctx.ResetVehicle?.Invoke(), out _).text = "Ustaw na starcie";
             Button(grid, "Lab", Vector2.zero, P(1, 3), sz, 24, () => SetLabOpen(true), out _).text = "Zestaw…";
             Button(grid, "Couple", Vector2.zero, P(0, 4), sz, 24, () => m_Ctx.Touch?.RequestCouplingToggle(), out _).text = "Siodło";
-            Button(grid, "Legs", Vector2.zero, P(1, 4), sz, 24, () => m_Ctx.Touch?.RequestLandingGearToggle(), out _).text = "Nogi ↑↓";
+            Button(grid, "Legs", Vector2.zero, P(1, 4), sz, 24, () => m_Ctx.Touch?.RequestLandingGearToggle(), out _).text = "Podpory";
 
             // ---- lab page (spawn presets, ABS fault, reversing camera, mirror insets)
             var lab = ZonePanel("LabPanel", HudLayout.DevPanelSize);
             lab.GetComponent<Image>().raycastTarget = true;
             m_LabRt = lab;
             float full = HudLayout.DevPanelSize.x - 2 * pad;
-            Label(lab, "Title", "Start zestawu (reset pozycji)", 20, TextAnchor.MiddleLeft, new Vector2(pad + 4f, HudLayout.DevPanelSize.y - pad - 30f), new Vector2(full, 30f)).color = k_Muted;
+            Label(lab, "Title", "Ustaw zestaw na starcie", 20, TextAnchor.MiddleLeft, new Vector2(pad + 4f, HudLayout.DevPanelSize.y - pad - 30f), new Vector2(full, 30f)).color = k_Muted;
             string[] names = { "Solo", "Pusta", "24 t", "40 t" };
             float sbw = (full - 3 * pad) / 4f, ly = HudLayout.DevPanelSize.y - pad - 30f - pad - bh;
             for (int i = 0; i < 4; i++)
@@ -545,7 +546,7 @@ namespace Game.UI.Driving
             public Vector2 ScreenOrigin;
             public Rect? MountFrame;
             public float MountAlpha = -1f;
-            public RawImage FilmImage;
+            public RawImage FilmImage, WideFilmImage;
             public MirrorGlassImage WideGlass;
             public bool WideShown;
             public Texture WideTexture;
@@ -604,7 +605,7 @@ namespace Game.UI.Driving
             h.WideGlass.raycastTarget = false;
             h.WideGlass.color = MirrorWindowLayout.GlassTint;
             h.WideFilmRt = Fill("Film", h.Wide);
-            var wf = h.WideFilmRt.gameObject.AddComponent<RawImage>();
+            var wf = h.WideFilmImage = h.WideFilmRt.gameObject.AddComponent<RawImage>();
             wf.texture = MirrorWindowArt.FilmHead();
             wf.uvRect = right ? new Rect(0f, 0.08f, 1f, 0.5f) : new Rect(1f, 0.08f, -1f, 0.5f);   // lower half of the film, other way round
             wf.raycastTarget = false;
@@ -917,7 +918,8 @@ namespace Game.UI.Driving
         {
             // 0.0 .. 15.0 bar in 0.1 steps, prefixed per circuit at use time (no per-frame formatting).
             var a = new string[151];
-            for (int i = 0; i < a.Length; i++) a[i] = (i / 10f).ToString("F1", CultureInfo.InvariantCulture) + " bar";
+            var culture = CultureInfo.GetCultureInfo("pl-PL");
+            for (int i = 0; i < a.Length; i++) a[i] = (i / 10f).ToString("F1", culture) + " bar";
             return a;
         }
 
@@ -1095,11 +1097,16 @@ namespace Game.UI.Driving
             SetInset(m_MirrorRGo, m_MirrorR, m_Ctx.RightMirrorTexture, m_L.ShowMirrorRight);
             SetWide(m_HeadL, m_Ctx.LeftWideMirrorTexture);
             SetWide(m_HeadR, m_Ctx.RightWideMirrorTexture);
+            var env = EnvironmentLighting.Instance;
+            float twilight = env != null ? env.Model?.TwilightFactor ?? 1f : 1f;
+            Color filmTint = MirrorWindowArt.FilmTint(twilight);
+            m_HeadL.FilmImage.color = m_HeadL.WideFilmImage.color = filmTint;
+            m_HeadR.FilmImage.color = m_HeadR.WideFilmImage.color = filmTint;
             UpdateMirrorMount(m_HeadL, m_Ctx.LeftMirrorMountViewport);
             UpdateMirrorMount(m_HeadR, m_Ctx.RightMirrorMountViewport);
             if (m_MirrorInsetLabel != null)
             {
-                string ml = m_Ctx.MirrorInsets != null && m_Ctx.MirrorInsets() ? "Lusterka w kabinie: okienka" : "Lusterka w kabinie: rozglądanie";
+                string ml = m_Ctx.MirrorInsets != null && m_Ctx.MirrorInsets() ? "Okienka lusterek: wł." : "Okienka lusterek: wył.";
                 if (!ReferenceEquals(m_MirrorInsetLabel.text, ml)) m_MirrorInsetLabel.text = ml;
             }
             var tex = m_Ctx.ReverseCameraTexture != null ? m_Ctx.ReverseCameraTexture() : null;
@@ -1134,7 +1141,7 @@ namespace Game.UI.Driving
 
         void BuildTelemetry(StringBuilder sb)
         {
-            var ci = CultureInfo.InvariantCulture;
+            var ci = CultureInfo.GetCultureInfo("pl-PL");
             sb.Clear();
             var v = m_Ctx.Vehicle;
             if (v == null || !v.Initialized)
@@ -1146,9 +1153,15 @@ namespace Game.UI.Driving
             var inp = v.Input;
             sb.Append("TELEMETRIA  t=").Append(m.Time.ToString("F1", ci)).Append(" s\n");
             sb.Append("v ").Append(v.SpeedKmh.ToString("F1", ci)).Append(" km/h   a_x ").Append(m.LocalAcceleration.z.ToString("F2", ci))
-              .Append("  a_y ").Append(m.LocalAcceleration.x.ToString("F2", ci)).Append(" m/s²   yaw ").Append((m.YawRate * MathUtil.Rad2Deg).ToString("F1", ci)).Append(" °/s\n");
+              .Append("  a_y ").Append(m.LocalAcceleration.x.ToString("F2", ci)).Append(" m/s²   obrót ").Append((m.YawRate * MathUtil.Rad2Deg).ToString("F1", ci)).Append(" °/s\n");
             sb.Append("silnik ").Append(m.Engine.Rpm.ToString("F0", ci)).Append(" obr/min  M ").Append(m.EngineTorque.ToString("F0", ci))
-              .Append(" Nm  bieg ").Append(m.Amt.Gear).Append(' ').Append(m.Amt.State).Append("  sprzęgło ").Append(m.Amt.ClutchCommand.ToString("F2", ci)).Append('\n');
+              .Append(" Nm  bieg ").Append(m.Amt.Gear).Append(' ').Append(m.Amt.State switch
+              {
+                  Game.Vehicle.Physics.AmtState.Idle => "postój",
+                  Game.Vehicle.Physics.AmtState.Launch => "ruszanie",
+                  Game.Vehicle.Physics.AmtState.Drive => "jazda",
+                  _ => "zmiana biegu"
+              }).Append("  sprzęgło ").Append(m.Amt.ClutchCommand.ToString("F2", ci)).Append('\n');
             sb.Append("gaz ").Append(inp.Throttle.ToString("F2", ci)).Append("→").Append(m.ThrottleDemand.ToString("F2", ci))
               .Append("  hamulec ").Append(inp.Brake.ToString("F2", ci)).Append("→").Append(m.BrakeDemand.ToString("F2", ci))
               .Append("  skręt ").Append(inp.Steer.ToString("+0.00;-0.00", ci)).Append(" (koło kier. ").Append(m.Steering.HandwheelDeg.ToString("F0", ci)).Append("°)\n");
@@ -1160,16 +1173,16 @@ namespace Game.UI.Driving
             {
                 var fw = v.Combination.FifthWheel;
                 var tm = v.Trailer.Model;
-                sb.Append("naczepa ").Append((tm.Mass / 1000).ToString("F1", ci)).Append(" t  ").Append(fw.Coupled ? "sprzężona" : "odpięta")
+                sb.Append("naczepa ").Append((tm.Mass / 1000).ToString("F1", ci)).Append(" t  ").Append(fw.Coupled ? HudTexts.TrailerCoupled : HudTexts.TrailerParked)
                   .Append("  przegub ").Append((fw.Articulation * MathUtil.Rad2Deg).ToString("+0.0;-0.0", ci)).Append("°  siodło Fz ")
                   .Append((fw.KingpinLoadLocal.y / 1000).ToString("F0", ci)).Append(" kN Fx ").Append((fw.KingpinLoadLocal.z / 1000).ToString("F0", ci))
                   .Append(" kN  błąd ").Append((fw.PositionError * 1000).ToString("F2", ci)).Append(" mm\n");
                 double tl = 0; foreach (var tw in tm.Wheels) tl += tw.Fz;
-                sb.Append("  osie naczepy ").Append((tl / 1000).ToString("F0", ci)).Append(" kN  nogi ").Append((tm.LandingGearLoad / 1000).ToString("F0", ci))
+                sb.Append("  osie naczepy ").Append((tl / 1000).ToString("F0", ci)).Append(" kN  podpory ").Append((tm.LandingGearLoad / 1000).ToString("F0", ci))
                   .Append(" kN  zbiornik ").Append(tm.Brakes.Reservoir.ToString("F1", ci)).Append(" bar").Append(tm.Brakes.Emergency ? "  HAM. AWARYJNE" : "")
                   .Append(tm.Brakes.AbsAnyActive ? "  ABS" : "").Append('\n');
             }
-            sb.Append("koło    Fz kN   poślizg  znos°  ugięcie  nawierzchnia\n");
+            sb.Append("koło    Fz kN   poślizg  znos [°]  ugięcie  nawierzchnia\n");
             var ws = m.Wheels;
             for (int i = 0; i < ws.Length; i++)
             {
@@ -1189,8 +1202,15 @@ namespace Game.UI.Driving
                   .Append(" · p99 ").Append(f.P99Ms.ToString("F1", ci)).Append(" ms");
             }
             sb.Append('\n');
-            if (m_Ctx.Mixer != null) sb.Append("sterowanie: ").Append(m_Ctx.Mixer.SteeringSource);
-            if (m_Ctx.Recorder != null && m_Ctx.Recorder.IsRecording) sb.Append("   REC ").Append(System.IO.Path.GetFileName(m_Ctx.Recorder.CurrentFile));
+            if (m_Ctx.Mixer != null)
+                sb.Append("sterowanie: ").Append(m_Ctx.Mixer.SteeringSource switch
+                {
+                    "gyro" => "przechył",
+                    "route" => "trasa",
+                    "koło" => "kierownica dotykowa",
+                    _ => m_Ctx.Mixer.SteeringSource
+                });
+            if (m_Ctx.Recorder != null && m_Ctx.Recorder.IsRecording) sb.Append("   Zapis: ").Append(System.IO.Path.GetFileName(m_Ctx.Recorder.CurrentFile));
         }
 
         /// <summary>Char-by-char comparison of a StringBuilder with a string — no allocation (Text has no char[] API, so the
@@ -1206,11 +1226,11 @@ namespace Game.UI.Driving
         {
             if (m_CamLabel == null) return;
             var mode = m_Ctx.Rig != null ? m_Ctx.Rig.mode : CameraMode.Cab;
-            m_CamLabel.text = mode == CameraMode.Cab ? "Kamera: kabina" : mode == CameraMode.Chase ? "Kamera: za" : "Kamera: orbita";
+            m_CamLabel.text = mode == CameraMode.Cab ? "Kamera: kabina" : mode == CameraMode.Chase ? "Kamera: z tyłu" : "Kamera: orbita";
             bool gyro = m_Ctx.IsGyroMode != null && m_Ctx.IsGyroMode();
-            m_SteerLabel.text = gyro ? "Ster.: gyro" : "Ster.: koło " + (m_Ctx.Wheel != null ? m_Ctx.Wheel.HalfRangeDeg.ToString("F0", CultureInfo.InvariantCulture) + "°" : "");
+            m_SteerLabel.text = gyro ? "Ster.: przechył" : "Kierownica " + (m_Ctx.Wheel != null ? m_Ctx.Wheel.HalfRangeDeg.ToString("F0", CultureInfo.InvariantCulture) + "°" : "");
             m_TelLabel.text = TelemetryVisible ? "Telemetria ✓" : "Telemetria";
-            m_RecLabel.text = m_Ctx.Recorder != null && m_Ctx.Recorder.IsRecording ? "Stop REC" : "Nagraj CSV";
+            m_RecLabel.text = m_Ctx.Recorder != null && m_Ctx.Recorder.IsRecording ? "Zakończ zapis" : "Zapisz CSV";
         }
 
         // ------------------------------------------------------------------ helpers
@@ -1240,14 +1260,15 @@ namespace Game.UI.Driving
 
         static string[] BuildGyroStrings()
         {
-            // Same text as "Gyro: " + tilt.ToString("F1", InvariantCulture) + "°" + suffix, prebuilt once:
+            // Prebuilt tilt labels in Polish, including the optional missing-sensor suffix.
             // tenth-degrees -900..900 (±90.0° in 0.1 steps) x sensor suffix present/absent.
             var a = new string[1801 * 2];
+            var culture = CultureInfo.GetCultureInfo("pl-PL");
             for (int t = -900; t <= 900; t++)
             {
-                string num = (t / 10f).ToString("F1", CultureInfo.InvariantCulture);
-                a[(t + 900) * 2] = "Gyro: " + num + "°" + "  (brak czujnika)";
-                a[(t + 900) * 2 + 1] = "Gyro: " + num + "°";
+                string num = (t / 10f).ToString("F1", culture);
+                a[(t + 900) * 2] = "Przechył: " + num + "°" + "  (brak czujnika)";
+                a[(t + 900) * 2 + 1] = "Przechył: " + num + "°";
             }
             return a;
         }

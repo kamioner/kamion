@@ -1,5 +1,7 @@
 using System;
+using System.IO;
 using System.Linq;
+using System.Text.Json;
 using Game.Vehicle.Physics;
 using PhysicsRunner.Sim;
 using Xunit;
@@ -53,9 +55,8 @@ namespace PhysicsRunner.Tests
         }
 
         /// <summary>
-        /// Review P1 (s22 #113): the coupling outline of the trailer front follows the art model's rounded front (measured swing
-        /// radius 2.0294 m, art-source/truck/trailer/export/trailer_manifest.json) instead of the flat graybox box (2.063 m, 7 mm
-        /// to the cab): every coupling-box corner ahead of the kingpin stays within 2.04 m (96/53/EC) and >= 4 cm from the cab back.
+        /// Review P1 (s22 #113): the coupling outline follows the trailer export's measured rounded front.
+        /// Every coupling-box corner ahead of the kingpin stays within 2.04 m (96/53/EC) and >= 4 cm from the cab back.
         /// </summary>
         [Fact]
         public void TrailerFrontSwing_FollowsArtModel()
@@ -70,7 +71,11 @@ namespace PhysicsRunner.Tests
             double cabBack = 1e9;
             foreach (var bx in Tractor.bodyBoxes) if (bx.coupling && bx.name == "Cab") cabBack = bx.center.z - bx.size.z / 2 - Tractor.fifthWheel.position.z;
             _out.WriteLine($"trailer coupling front swing {swing:F4} m, cab back {cabBack:F3} m ahead of the kingpin, clearance {cabBack - swing:F4} m");
-            Assert.InRange(swing, 2.0280, 2.0295);
+            string manifestPath = Path.Combine(RepoPaths.Root, "art-source/truck/trailer/export/trailer_manifest.json");
+            using var manifest = JsonDocument.Parse(File.ReadAllText(manifestPath));
+            double artSwing = manifest.RootElement.GetProperty("measured").GetProperty("front_swing").GetDouble();
+            // The coupling boxes round one coordinate of each front corner down to the millimetre.
+            Assert.InRange(swing, artSwing - 0.001, artSwing);
             Assert.True(swing <= 2.04, "96/53/EC Annex I 1.6: front swing radius <= 2.04 m");
             Assert.True(cabBack - swing >= 0.04, $"clearance {cabBack - swing:F4} m");
             // The ground set keeps the full graybox Body box (PhysX collider mirror); only the coupling set is rounded.

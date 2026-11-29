@@ -140,7 +140,7 @@ def test_body_boxes_trailer():
     floor_bottom = cb["floorHeight"] - 0.10
     yc, hy = (1.15 + 0.07 + h) / 2, h - 1.15 - 0.07
     _check_box(b["Body"], (0, yc, (fz + rz) / 2), (w, hy, d("trailer_body_length_m")), True, False)
-    # Coupling outline of the body (review P1, s22 #113): the art model's rounded front, swing radius R = 2.0294 m.
+    # Coupling outline of the body (review P1, s22 #113): the rounded front from the current art export.
     # BodyCoupling: full width up to z1 = sqrt(R^2 - (w/2)^2); Nose: z1 .. graybox front fz at half width sqrt(R^2 - fz^2)
     # (both rounded down to the mm, so every corner stays inside R).
     R = ART_TRL["front_swing"]
@@ -156,17 +156,18 @@ def test_body_boxes_trailer():
 def test_body_box_swing_clearance():
     """ADR 0228 finding: the flat graybox front corner (cargo front + 0.05 m wall, half width 1.275 m) swings at 2.063 m, 7 mm
     from the cab back (2.07 m ahead of the kingpin), and touched it in tight turns with plate pitch / roll. Review P1 (s22 #113):
-    the coupling boxes follow the art model's rounded front (2.029 m): >= 4 cm clearance, inside the legal 2.04 m.
+    the coupling boxes follow the art model's rounded front with >= 4 cm clearance, inside the legal 2.04 m.
     Pinned here so a dims or box change that closes the gap fails loudly."""
-    swing = 0.0
+    front_corners = []
     for b in trl["bodyBoxes"]:
         if not b["coupling"]:
             continue
         zf, hx = b["center"]["z"] + b["size"]["z"] / 2, b["size"]["x"] / 2
         if zf > 0:
-            swing = max(swing, (zf * zf + hx * hx) ** 0.5)
+            front_corners.append(((zf * zf + hx * hx) ** 0.5, b["name"]))
+    swing, box = max(front_corners)
     cab_back = d("wheelbase_m") - d("cab_back_behind_front_axle_m") - veh["fifthWheel"]["position"]["z"]
-    assert swing <= ART_TRL["front_swing"] + 1e-9, f"coupling outline swing {swing:.4f} m > art model {ART_TRL['front_swing']} m"
+    assert swing <= ART_TRL["front_swing"] + 1e-9, f"{box} swing {swing:.4f} m > art model {ART_TRL['front_swing']} m"
     assert swing <= d("semitrailer_front_swing_radius_m"), f"coupling outline swing {swing:.4f} m > 96/53/EC limit"
     assert cab_back - swing >= 0.04, f"trailer front ({swing:.3f} m) within 4 cm of the cab back ({cab_back:.3f} m)"
 

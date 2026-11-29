@@ -1,3 +1,4 @@
+using Game.Rendering;
 using Game.UI.Driving;
 using NUnit.Framework;
 using UnityEngine;
@@ -16,6 +17,19 @@ namespace Game.Tests
             Assert.GreaterOrEqual(midMax, MirrorWindowArt.FilmVeil - 0.01f, "the contrast veil covers the whole glass");
             Assert.Greater(rimMean, 2.5f * MirrorWindowArt.FilmVeil, "dirt is held along the rim");
             Assert.That(MirrorWindowArt.FilmVeil, Is.InRange(0.03f, 0.10f), "contrast lowered slightly, not a fogged glass");
+        }
+
+        [Test]
+        public void Film_SkyLightPreservesDayTintAndDimsScatteringAtTwilight()
+        {
+            var day = MirrorWindowArt.FilmTint(SkyModel.TwilightFactorAt(SkyModel.TwilightTableTopDeg));
+            var dusk = MirrorWindowArt.FilmTint(SkyModel.TwilightFactorAt(LightingPreset.DuskSunElevationDeg));
+            var night = MirrorWindowArt.FilmTint(SkyModel.TwilightFactorAt(SkyModel.MinTwilightElevationDeg));
+            Assert.That(day, Is.EqualTo(Color.white));
+            Assert.That(dusk.r, Is.LessThan(0.05f));
+            Assert.That(night.r, Is.LessThan(dusk.r));
+            Assert.That(night.a, Is.GreaterThan(0f).And.LessThan(dusk.a));
+            Assert.That(dusk.a, Is.LessThan(0.5f));
         }
 
         [Test]

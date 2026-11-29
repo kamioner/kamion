@@ -16,6 +16,47 @@ namespace Game.Tests
     public class DrivingLabSceneTests
     {
         [UnityTest]
+        public IEnumerator DrivingLab_InitialLoad_PlacesTheCoupledSetOnTheStartLine()
+        {
+            const string spawnKey = "lab.spawn";
+            bool hadSpawn = PlayerPrefs.HasKey(spawnKey);
+            int savedSpawn = PlayerPrefs.GetInt(spawnKey);
+            var savedSimulation = Physics.simulationMode;
+            try
+            {
+                PlayerPrefs.DeleteKey(spawnKey);
+                // Inspect the result of Awake before a physics step or a test-driven respawn can change it.
+                Physics.simulationMode = SimulationMode.Script;
+                yield return SceneManager.LoadSceneAsync(DrivingLabLayout.SceneName, LoadSceneMode.Single);
+                var boot = Object.FindAnyObjectByType<DrivingLabBootstrap>();
+                Assert.IsNotNull(boot);
+                Assert.IsNotNull(boot.vehicle, "tractor must resolve after regenerating the art prefab");
+                Assert.IsNotNull(boot.trailer, "trailer must resolve after regenerating the art prefab");
+                Assert.IsTrue(boot.vehicle.Coupled, "default start is coupled");
+
+                var truck = boot.vehicle.transform;
+                var trailer = boot.trailer.transform;
+                CombinationPlacement.Tractor(boot.vehicle.Model, DrivingLabLayout.Spawn, Quaternion.identity,
+                    out Vector3 expectedTruck, out Quaternion truckRotation);
+                CombinationPlacement.Coupled(boot.vehicle.Model, expectedTruck, truckRotation, boot.trailer.Model, 0f,
+                    out Vector3 expectedTrailer, out Quaternion trailerRotation);
+                Debug.Log($"[TEST] DrivingLab initial spawn: tractor={truck.position:F3}, trailer={trailer.position:F3}");
+                Assert.That(Vector3.Distance(truck.position, expectedTruck), Is.LessThan(0.01f), "tractor must start on the lane");
+                Assert.That(Vector3.Distance(trailer.position, expectedTrailer), Is.LessThan(0.01f), "trailer must start in the jaw");
+                Assert.That(Quaternion.Angle(truck.rotation, truckRotation), Is.LessThan(0.1f));
+                Assert.That(Quaternion.Angle(trailer.rotation, trailerRotation), Is.LessThan(0.1f));
+                if (truck.name == "Tractor4x2_TRAKT")
+                    Assert.IsNotNull(truck.Find(DrivingLabLayout.VehicleCameraGroup), "cab cameras must follow the freshly generated tractor");
+            }
+            finally
+            {
+                if (hadSpawn) PlayerPrefs.SetInt(spawnKey, savedSpawn);
+                else PlayerPrefs.DeleteKey(spawnKey);
+                Physics.simulationMode = savedSimulation;
+            }
+        }
+
+        [UnityTest]
         public IEnumerator DrivingLab_Reversing_ClassIVFollowsPreference([Values("Low", "High")] string tier)
         {
             var savedPrefs = HudPreferences.Current;
