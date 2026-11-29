@@ -634,3 +634,5 @@
 - Następny krok: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter 'StartupPersistence|PcSettingsTests|PadKeyboardInputTests|HudRedesign0283Tests|NavVoicePlayer0328Tests'` pod slotem heavy.
 - Krok 4. Win64 po zmianie: EditMode 136/136, PlayMode 17/17. Kompilacja współdzielonego Sim .NET: 0 błędów i 0 ostrzeżeń.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene Boot -BuildTarget Win64 -Tier High -Pc -Lighting clear` i analogiczny overcast, a następnie cztery testy GIS przez wgpy pod slotem heavy.
+- Krok 5. Visual QA Boot PC High: 8/8 PNG po zmianie, obie plansze obejrzane. Overcast 4/4 identyczne pikselowo. Clear 664–722 różnych pikseli na kadr, maksymalny znormalizowany RMSE 0,00245317. DrawsEst 10–11 i trisExact 308–320 przed i po.
+- Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
