@@ -525,3 +525,5 @@
 - Następny krok: `git diff -- artifacts/build11-s25 scripts/build-windows.ps1` po poprawkach procedury.
 - Krok 2. Poprawiono wybór EXE, obsługę błędów slotu i pakowania, wznowienie oraz interpretację A/B lusterek. README opisuje fale 16–17 i 12 kroków odbioru. Parser 3/3, podgląd 34/40 przebiegów, 62 testy GIS zielone. W worktree brak zaimportowanych scen dla 54 regionów.
 - Następny krok: `Get-Content artifacts/codex-build11-preflight-s25/WYNIKI.md` po zapisaniu raportu.
+- Krok 3. Zapisano WYNIKI.md z listą 12 kroków odbioru i przeniesiono raport oraz cztery logi do głównego katalogu artefaktów. Potwierdzono zgodność kopii. Testy GIS: 62/62 w 73,88 s.
+- Następny krok dla lidera po reimporcie: uv run --no-project python scripts/check-build-scenes.py --regions d67-full --require-tiles --require-high
