@@ -589,3 +589,7 @@
 - Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25 -File -Recurse` i publikacja zweryfikowanych raportów oraz PNG w nadrzędnym katalogu dowodów.
 - Krok 4. Opublikowano 32 pliki w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/ i potwierdzono zgodność SHA-256 kopii oraz dostępność wszystkich odnośników w raportach.
 - Następny krok dla lidera: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/detale/monki-ogrodzenie-overcast.png'` przed diagnozą P1 i ponownym odbiorem.
+
+## codex-w16-p1-monki-s25
+- Krok 1. Przeczytano zasady, ADR 0005, 0353 i 0110 oraz raport fali 16. Zabezpieczono osiem kadrów High PC fali 16. Sprawdzono prywatne ścieżki wyjścia dla monki-e.
+- Następny krok: `git diff 78c04571d bcf0856a1 -- tools/worldgen/streetscape tools/worldgen/roads` i pomiar geometrii w miejscu próbki RGB.
