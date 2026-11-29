@@ -630,3 +630,5 @@
 - Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter StartupPersistence`.
 - Krok 2. Visual QA bazowe Boot, Win64/PC High: 4 PNG clear i 4 PNG overcast (960×540). Obejrzano obie plansze. W obu wariantach 10–11 estymowanych wywołań rysowania i 308–320 trójkątów.
 - Następny krok: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter StartupPersistence` pod slotem heavy z logami bazowymi.
+- Krok 3. Regresje bazowe: EditMode 8/14, PlayMode 7/11. Naprawiono walidację JSON i kopię `.bad` przypisań, zachowanie dostrojonych pól, odczyt ustawień PC oraz odrzucanie niefinitywnych celów i nieznanych identyfikatorów zapisanej trasy.
+- Następny krok: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter 'StartupPersistence|PcSettingsTests|PadKeyboardInputTests|HudRedesign0283Tests|NavVoicePlayer0328Tests'` pod slotem heavy.

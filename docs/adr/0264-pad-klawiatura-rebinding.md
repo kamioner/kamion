@@ -115,3 +115,7 @@ Na PC **Boot → Ustawienia → Sterowanie → Przypisania klawiszy i pada…** 
 Panel tłumaczy nazwy klawiszy specjalnych na podstawie efektywnej ścieżki przypisania. Litery, cyfry z górnego rzędu, symbole i klawisze funkcyjne zachowują etykiety Input System, w tym znaki aktualnego układu klawiatury. Przyciski pada mają oznaczenia pozycji A/B/X/Y, LB/RB i LT/RT zgodne z układem Xbox. Gałki, krzyżak i przyciski środkowe mają opisy po polsku. Tekst jest przechowywany w wierszu panelu i przeliczany po zmianie efektywnej ścieżki lub odbudowie wiersza. Identyfikatory, domyślne ścieżki i zapis nadpisań zachowują zgodność z wcześniejszymi wersjami.
 
 Na karcie Klawiatura części kompozytu kierownicy mają wiersze „Kierownica w lewo” i „Kierownica w prawo”. Każdy wiersz mieści dwa przyciski o szerokości takiej jak w wierszu „Gaz”. Przycisk wyświetla samą nazwę klawisza i odwołuje się do jego dotychczasowego indeksu w akcji. Karta Pad pokazuje jedno przypisanie osi gałki w wierszu „Kierownica”.
+
+## Odporność odczytu przy starcie
+
+Walidacja startu sprawdza cały dokument oraz zagnieżdżony JSON nadpisań. Uszkodzony plik dostaje kopię `.bad`. Jeśli błąd dotyczy tylko nadpisań, zachowane strojenie odczytuje się także przy następnym starcie. Wariant bez pola `schema` zachowuje zapisane strojenie. Nadal obsługiwany jest też schemat 0 z listą `bindings`.

@@ -129,6 +129,7 @@ namespace Game.UI.Navigation
             m_Tracker.Reset();
             Sample(0f);
             // Restore the saved destination once the truck stands at its spawn (the bootstrap places it in Start).
+            m_RestoreAt = -1f;
             if (TryLoadDestination(out Vector2 goal)) { m_RestoreGoal = goal; m_RestoreAt = 0.5f; }
             Debug.Log($"[NAV] ready region={regionId} nodes={m_Graph.NodeCount} edges={m_Graph.EdgeCount} restrictions={m_Graph.RestrFrom.Length} map={(m_Map != null)}");
         }
@@ -433,6 +434,7 @@ namespace Game.UI.Navigation
             if (k <= 0) return false;
             if (!float.TryParse(s.Substring(0, k), NumberStyles.Float, CultureInfo.InvariantCulture, out float x)) return false;
             if (!float.TryParse(s.Substring(k + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out float y)) return false;
+            if (float.IsNaN(x) || float.IsInfinity(x) || float.IsNaN(y) || float.IsInfinity(y)) return false;
             p = new Vector2(x, y);
             return true;
         }

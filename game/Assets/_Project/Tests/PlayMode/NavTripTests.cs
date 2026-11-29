@@ -296,11 +296,12 @@ namespace Game.Tests
         [Test]
         public void TripChoiceRouteToThenRememberedThenStreamer()
         {
-            Assert.AreEqual("monki", NavStreamFollower.ChooseTrip(new[] { "Kamion.exe", "-route_to", "monki" }, "s8", "tykocin"));
-            Assert.AreEqual("s8", NavStreamFollower.ChooseTrip(new[] { "Kamion.exe" }, "s8", "tykocin"));
-            Assert.IsNull(NavStreamFollower.ChooseTrip(new[] { "Kamion.exe" }, "-", "tykocin"));
-            Assert.AreEqual("tykocin", NavStreamFollower.ChooseTrip(new[] { "Kamion.exe" }, "", "tykocin"));
-            Assert.AreEqual("tykocin", NavStreamFollower.ChooseTrip(System.Array.Empty<string>(), "", null));
+            var trips = new NavTripsData { trips = new[] { new NavTripData { id = "s8" } } };
+            Assert.AreEqual("monki", NavStreamFollower.ChooseTrip(new[] { "Kamion.exe", "-route_to", "monki" }, "s8", "tykocin", trips));
+            Assert.AreEqual("s8", NavStreamFollower.ChooseTrip(new[] { "Kamion.exe" }, "s8", "tykocin", trips));
+            Assert.IsNull(NavStreamFollower.ChooseTrip(new[] { "Kamion.exe" }, "-", "tykocin", trips));
+            Assert.AreEqual("tykocin", NavStreamFollower.ChooseTrip(new[] { "Kamion.exe" }, "", "tykocin", trips));
+            Assert.AreEqual("tykocin", NavStreamFollower.ChooseTrip(System.Array.Empty<string>(), "", null, trips));
         }
 
         [Test]

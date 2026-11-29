@@ -127,21 +127,21 @@ namespace Game.Gameplay
                 var w = WorldStreamer.Active;
                 if (w != null && StartTrip(w, id)) w.routeDestination = id;   // the route autopilot follows the choice too
             };
-            string id = ChooseTrip(System.Environment.GetCommandLineArgs(), PlayerPrefs.GetString(NavigationService.TripPref, ""), ws.routeDestination);
+            string id = ChooseTrip(System.Environment.GetCommandLineArgs(), PlayerPrefs.GetString(NavigationService.TripPref, ""), ws.routeDestination, trips);
             if (id == null) { Debug.Log("[NAV] trip: none chosen"); return; }
             if (StartTrip(ws, id)) ws.routeDestination = id;
         }
 
         /// <summary>Trip id to start: <c>-route_to</c> / <c>route_to=</c> given, else the remembered choice ("-" = none →
-        /// null), else <paramref name="streamerDestination"/>. Public for tests.</summary>
-        public static string ChooseTrip(string[] args, string remembered, string streamerDestination)
+        /// null), else <paramref name="streamerDestination"/>. An obsolete trip id is treated as an absent preference.</summary>
+        public static string ChooseTrip(string[] args, string remembered, string streamerDestination, NavTripsData trips)
         {
             if (args != null)
                 foreach (var a in args)
                     if (a == "-route_to" || a == "--route_to" || a.StartsWith("route_to=", System.StringComparison.Ordinal))
                         return RouteLinks.DestinationFromArgs(args);
             if (remembered == "-") return null;
-            if (!string.IsNullOrEmpty(remembered)) return remembered;
+            if (!string.IsNullOrEmpty(remembered) && trips.Find(remembered) != null) return remembered;
             return string.IsNullOrEmpty(streamerDestination) ? RouteLinks.DefaultDestination : streamerDestination;
         }
 

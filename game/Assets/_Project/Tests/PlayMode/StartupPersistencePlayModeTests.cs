@@ -149,6 +149,18 @@ namespace Game.Tests
             if (text != null) File.WriteAllText(path, text);
         }
 
+        [TestCase(null, "tykocin")]
+        [TestCase("", "tykocin")]
+        [TestCase("{broken", "tykocin")]
+        [TestCase("removed-in-new-version", "tykocin")]
+        [TestCase("s8", "s8")]
+        [TestCase("-", null)]
+        public void Navigation_OnlyKnownTripPreferencesChangeTheDefault(string saved, string expected)
+        {
+            var catalog = new NavTripsData { trips = new[] { new NavTripData { id = "s8" } } };
+            Assert.AreEqual(expected, NavStreamFollower.ChooseTrip(Array.Empty<string>(), saved, "tykocin", catalog));
+        }
+
         [UnityTest]
         public IEnumerator Navigation_RestoresOnlyValidDestination([Values(null, "", "{broken", "NaN;-298", "-172;Infinity", "-172;-298")] string saved)
         {
