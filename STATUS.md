@@ -537,3 +537,5 @@
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_plant_grounding.py tests/gis/test_signs_wave14_codes.py
 - Krok 4. Zestaw celowany GIS i nawigacji: 92/92 PASS, 66,26 s. Zapisano listę 49 scaleń i przypięto lokalizacje zgłoszeń do c028de959.
 - Następny krok: git diff --check HEAD -- STATUS.md artifacts/codex-review-day28-s25
+- Krok 5. Zapisano REVIEW.md i WYNIKI.md: 4 P2 oraz 2 P3. Dowody również w głównym katalogu artefaktów. Zakres zmian pozostaje raportowy.
+- Następny krok (lider): git show codex-review-day28-s25:artifacts/codex-review-day28-s25/REVIEW.md
