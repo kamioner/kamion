@@ -596,3 +596,6 @@
 
 - Krok 3a. Obejrzano 16 PNG Boot High (przed i po, clear/overcast). Różnica pikseli w 8 parach: 0. Archiwum ODbL i notices są zastrzeżonymi nazwami pakowania, żeby starszy plik z folderu playera nie zdublował wpisu.
 - Następny krok: `uv run --no-project python scripts/package-windows.py <build> --dry-run` po zakończeniu budowania, potem osobne wywołania pytest dla GIS i atrybucji (pliki `conftest.py` kolidują przy wspólnym zbieraniu).
+
+- Krok 4. Win64 Boot + DrivingLab: build i dry-run paczki PASS, ZIP 112 zasobów i 2 789 654 B. Zrzut „Informacje” obejrzany, 0 problemów ekranu. Regresje 141/141 i atrybucje 18/18 PASS. Rzeczywisty `--release` pozostaje za bramką odbioru §5.
+- Następny krok lidera: `pwsh scripts/build-windows.ps1 -Slot -Regions d67-full`, następnie odbiór zakresu ODbL i `uv run --no-project python scripts/package-windows.py <build> --release --odbl-review <plik.json> --dry-run`.
