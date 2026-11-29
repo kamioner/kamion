@@ -1,4 +1,35 @@
-# Przegląd scaleń z 29 listopada 2026
+# Przegląd scaleń z 29 listopada 2026 od 14:30 CET
+
+**Wynik: 2 × P2, 1 × P3, 0 × P0/P1.** Migawka kodu `a9f793765` obejmuje dziewięć scaleń `main` od `3dc96c248` do `1582bc7a0`. Punktem odniesienia jest `aea1ed63d`. Późniejszy `65571824a`, widoczny podczas przeglądu, zmienia tylko `HANDOVER.md`. Weryfikacja objęła zmiany każdego obszaru oraz ich końcowe ścieżki wykonania. Unity pozostawało wyłączone.
+
+## P2 — skarpka DDR kończy się nad gruntem przy sąsiedniej nawierzchni
+
+- `tools/worldgen/streetscape/paved.py:480`, `:506`, `:508`, `:554`, `:595`; `tools/worldgen/streetscape/stage.py:249`. Przy równoległym chodniku lub placu promień skraca szerokość skarpki. `np.maximum` podnosi wtedy jej koniec do rzędnej wynikającej z nominalnego nachylenia. Na odcinku z małą odległością do sąsiada koniec zostaje w powietrzu. Skrócone betonowe lico już nie schodzi do gruntu, a skarpka kończy się przed obrysem sąsiada. Z boku pozostaje otwarta szczelina pod krawędzią.
+- Reprodukcja `geometry()` w `artifacts/codex-review-eve-s25/repro.py`. DDR 2 × 12 m, grunt płaski na 0,72 m, nawierzchnia DDR na 1,00 m, równoległy plac 0,30 m od DDR. Szacowana z rzędnych siatki szczelina w wewnętrznym przekroju wzrosła z **0 do 0,160 m** dla `cycle_asphalt`, `cycle_asphalt_red` i `cycle_red`. Test regresji powinien sprawdzić ciągłość przekroju od lica do gruntu lub do powierzchni sąsiedniej przy ograniczonej szerokości.
+
+## P2 — skarpka DDR wchodzi w obrys nawierzchni między stacjami
+
+- `tools/worldgen/streetscape/paved.py:480`, `:574`, `:595`, `:598`. `_edge_keep` upraszcza prostą krawędź według planu, wysokości, normalnych i istniejącej maski `skip`. Ograniczenie skarpki działa później i bada wyłącznie promienie z zachowanych wierzchołków. Wąski zjazd, chodnik albo plac może znaleźć się w całości między promieniami. Połączenie końców skarpki pokrywa wtedy część sąsiedniej nawierzchni. Nad niższym zjazdem trawa może zasłonić nawierzchnię. Dla zbliżonych rzędnych możliwy jest z-fighting. Pokrycie w planie potwierdzono, efekt na ekranie jest `UNVERIFIED`.
+- Reprodukcja `geometry()` dla tej samej DDR z sąsiadem szerokości 1 m pośrodku prostego boku. Pole przecięcia trójkątów obrzeża/skarpki z obrysem sąsiada wzrosło z **0 do 0,430 m²** dla każdego z trzech materiałów DDR. Test regresji powinien sprawdzić przecięcie całych trójkątów z obrysem nawierzchni, także gdy promienie z zachowanych stacji go omijają.
+
+## P3 — walidacja eksportu KRTG przyjmuje krawędź odrzucaną przez playera
+
+- `scripts/export-odbl-derivative.py:186`; `tools/worldgen/navgraph/build_route_graph.py:741`; `game/Assets/_Project/Core/Navigation/RouteGraph.cs:157`. Nowa kontrola wykrywa obcięcie pliku, ale parser Pythona akceptuje indeksy końców krawędzi poza zakresem listy węzłów. Jeśli build zawiera taką binarkę, jego prawidłowy hash weryfikuje integralność bajtów, a eksport ODbL pakuje graf. Reader playera zgłasza `edge node out of range`. To pozostała luka w dodanej walidacji. Uszkodzony graf mógł przejść eksport również przed zmianą. Występowanie takiego grafu w bieżących kaflach jest `UNVERIFIED`.
+- Reprodukcja `graph_export()` ustawia początek poprawnie sformatowanej krawędzi na 99 w dwuwęzłowym KRTG v2. Eksporter zwraca sukces i zapisuje plik w ZIP. Test regresji powinien sprawdzić kryteria playera dla wersji 1 i 2, w tym zakres końców krawędzi, indeks nazwy i minimum dwóch punktów.
+
+## Pozostałe sprawdzenia
+
+- **Zwykłe nawierzchnie.** Dla `yard_asphalt`, `yard_concrete`, `yard_gravel`, `sidewalk_paving` i `sidewalk_slabs` porównanie syntetycznych krawędzi wykazało identyczne wierzchołki i indeksy przed i po. Zmiana `plot_lawn` sprowadza skarpę do pionowej ścianki. W tej próbce zmniejsza powierzchnię skarpy poza obrysem z 12,197 do 0 m². Części `stage.py` odpowiedzialne za wysokości i obrysy powierzchni korzystają z tych samych wejść co przed scaleniem. Budowa siatek została przesunięta za formowanie terenu, żeby DDR mogła czytać `zc`.
+- **Materiały regionów.** `RegionImporter.cs:164–195` tworzy materiały z manifestu i zwraca je przed odczytem katalogu. Dotyczy to m.in. `mixed_sidewalks`, `town_kerb` i tintu `verge_grass`. Katalog działa przy kluczu nieobecnym w manifeście, np. `monument_notice`, i zapisuje materiał w katalogu bieżącego regionu (`RegionImporter.cs:430`). Plik `.mat` pozostały na dysku po imporcie starszej wersji może zostać zaktualizowany, jeśli jego ID wypada z manifestu, lecz GLB nadal go używa. Test katalogu potwierdza zgodność definicji z Pythonem. Proponowany test Unity dla lidera powinien zaimportować dwa regiony z różnymi definicjami tego samego ID i trzeci z brakującym `monument_notice`, a następnie porównać właściwości i GUID-y po drugim imporcie.
+- **Shader kostki.** `WorldPbrMaterials.cs:269–285` ogranicza `_PavingAverage` do `sidewalk_paving` z zestawem `paving_20x10_grey`. `WorldPBR.shader:446–461` stosuje wygaszenie w wariancie `_KAMION_WORLD_DETAIL` z `_GRIME` i omija typy 2–3 mieszanego chodnika. Wspólny zestaw tekstur placów zachowuje pliki źródłowe. Kompilacja wariantów i wygląd `UNVERIFIED`.
+- **Fala 18.** Sprawdzono przygotowanie, kolejkę 18 + 29, KNAV przed znacznikiem `.world`, finał i publikację 54 importów. Odczyt kodu potwierdza pełne porównanie ścieżek i hashy w `Publish-TileImport`, włącznie z `.meta`. Przejrzano również dokumenty odbioru #11, skrypt `decisions.py` i wcześniejszą recenzję włączoną do tej migawki.
+- **Windows.** Kolejność C# oparta na szesnastkowym zapisie bajtów ścieżki jest równoważna sortowaniu UTF-8 w Pythonie. Próba dwóch plików potwierdziła ten sam hash. `postbuild` zapisuje powiązanie migawki przy zgodnych danych i odrzuca je po podmianie pliku playera. Testy `tests/dist` objęły też weryfikację pomiaru po podmianie `Kamion_Data`.
+
+**Testy:** 163/163, w tym 62/62 czterech bramek GIS. Wykonano `test_budget_0221.py`, `test_typology_0238.py`, `test_world_v31.py`, `test_hero_bridge.py`, `test_pavements_0237.py`, `test_unity_streetscape_materials.py` i `tests/dist` przez `wgpy.cmd`. Logi i reprodukcja są w `artifacts/codex-review-eve-s25/`. Wyniki geometryczne dotyczą danych syntetycznych. Render High clear/overcast, kompilacja Unity i pomiary wydajności pozostają `UNVERIFIED`.
+
+---
+
+# Przegląd wcześniejszych scaleń z 29 listopada 2026
 
 Migawka `620d15cfb` obejmuje 19 scaleń z pierwszego rodzica `main` od 09:30 CET (od `ee79f71c1` do `620d15cfb`). Sprawdzono różnice każdego scalenia oraz końcowe ścieżki wykonania w migawce. Porównanie sumaryczne zaczyna się od `9b6847804`. Nowszy wówczas commit `aea1ed63d` zmieniał wyłącznie `HANDOVER.md`.
 
