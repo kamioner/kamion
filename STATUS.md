@@ -617,3 +617,5 @@
 - Następny krok to `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-s8-path-edge-s25/audyt_obrzezy.py artifacts/codex-s8-path-edge-s25/audyt-kafli.csv --baseline-s8 artifacts/codex-s8-path-edge-s25/pomiary-przed`.
 - Krok 6. Drugi eksport dał 0,045 m betonu na wszystkich 4 odcinkach. W przekroju 1 pomiar wykrył ujemną zakładkę skarpy z siatką 1 m o 0,0251 m. Zwiększono zapas zagłębienia stopy z 0,02 m do 0,06 m.
 - Następny krok po zajęciu slotu heavy to `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region s8-01 --no-route-graph`.
+- Krok 7. Trzeci prywatny build s8-01 ukończony. [world  862.5s] done
+- Następny krok to `pwsh -NoProfile -File artifacts/codex-s8-path-edge-s25/weryfikacja.ps1`.
