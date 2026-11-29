@@ -658,3 +658,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`, następnie `pwsh -File artifacts/codex-trailer-contact-s25/run-tests.ps1`.
 - Krok 5. Obejrzano clear i overcast po dodaniu sześciu płatów. Caster miał 6/6 trafień, 24 wierzchołki i +1 DC w estymacji. Sam cień opon przyciemnia głównie dolne krawędzie, więc trzeba uwzględnić odbieranie światła przez sąsiedni zespół osi.
 - Następny krok po dodaniu płata zespołu osi: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.
+- Krok 6. Dodano płat między osiami w tej samej siatce. Obrys wynika z rozstawu osi i ogumienia, wysokość dolnej krawędzi ramy 0,86 m pochodzi z modelu, siła 0,85 pozostaje WORKING_VALUE. Zaktualizowano asercje pokrycia osi i test GC.
+- Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.

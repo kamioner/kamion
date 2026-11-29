@@ -225,7 +225,8 @@ namespace Game.Tests
             Assert.That(caster, Is.Not.Null);
             Assert.That(caster.enabled, Is.True);
             Assert.That(caster.publishRoadGrime, Is.False);
-            Assert.That(caster.slabs, Is.Empty);
+            Assert.That(caster.slabs, Has.Length.EqualTo(1));
+            var slab = caster.slabs[0];
             Assert.That(caster.groundMask.value & (1 << prefab.layer), Is.Zero, "exclude vehicle colliders");
             var model = AssetDatabase.LoadAssetAtPath<VehicleDataAsset>(DataAsset).CreateTrailer();
             var pivots = prefab.GetComponent<TrailerVisuals>().wheelPivots;
@@ -237,6 +238,9 @@ namespace Game.Tests
                 Assert.That(wheel.centre, Is.SameAs(pivots[i]));
                 Assert.That(wheel.radius, Is.EqualTo((float)model.Wheels[i].Radius));
                 Assert.That(wheel.width, Is.EqualTo((float)model.Wheels[i].Tire.Def.widthM));
+                Vector3 local = prefab.transform.InverseTransformPoint(pivots[i].position);
+                Assert.That(Mathf.Abs(local.x - slab.centre.x), Is.LessThanOrEqualTo(slab.halfSize.x));
+                Assert.That(Mathf.Abs(local.z - slab.centre.y), Is.LessThan(slab.halfSize.y));
             }
         }
 

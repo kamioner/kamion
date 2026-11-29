@@ -100,7 +100,7 @@ namespace Game.Tests
         }
 
         [UnityTest]
-        public IEnumerator TrailerContactShadowRefresh_SixGroundHits_ZeroGcAlloc()
+        public IEnumerator TrailerContactShadowRefresh_TridemShadowsOnGround_ZeroGcAlloc()
         {
             var surface = new GameObject("Trailer contact shadow test surface");
             surface.transform.position = Vector3.up * 100f;
@@ -115,6 +115,14 @@ namespace Game.Tests
                 var caster = root.AddComponent<ContactShadowCaster>();
                 caster.publishRoadGrime = false;
                 caster.groundMask = 1 << surface.layer;
+                caster.slabs = new[]
+                {
+                    new ContactShadowCaster.Slab
+                    {
+                        centre = new Vector2(0f, -7.5f), halfSize = new Vector2(1f, 2f),
+                        undersideY = 0.86f, strength = 0.85f, rows = 4, columns = 3
+                    }
+                };
                 caster.wheels = new ContactShadowCaster.Wheel[6];
                 var trailer = VehicleDataAsset.LoadDefault().CreateTrailer();
                 for (int i = 0; i < caster.wheels.Length; i++)
@@ -148,11 +156,11 @@ namespace Game.Tests
                 frames();
                 timer.Stop();
                 TestContext.WriteLine($"Tridem refresh + one pivot move: {timer.Elapsed.TotalMilliseconds / FrameSteps:F4} ms/update over {FrameSteps} updates");
-                Assert.That(caster.LastHits, Is.EqualTo(6));
-                Assert.That(caster.LastVertices, Is.EqualTo(24));
+                Assert.That(caster.LastHits, Is.EqualTo(21));
+                Assert.That(caster.LastVertices, Is.EqualTo(39));
                 var mesh = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
                 Assert.That(mesh.subMeshCount, Is.EqualTo(1));
-                Assert.That(mesh.GetIndexCount(0), Is.EqualTo(36u));
+                Assert.That(mesh.GetIndexCount(0), Is.EqualTo(84u));
             }
             finally
             {

@@ -400,6 +400,24 @@ namespace Game.Editor.Setup
                     };
                 }
 
+                // Approximate the light blocked between the axles and the chassis rails in one slab.
+                // The 0.86 m flange height comes from beam_bottom() in trailer_build.py. Strength is WORKING_VALUE.
+                float rear = wheels.Min(w => (float)(w.HardpointLocal.z - w.Radius));
+                float front = wheels.Max(w => (float)(w.HardpointLocal.z + w.Radius));
+                float halfTrack = wheels.Max(w => Mathf.Abs((float)w.HardpointLocal.x));
+                contact.slabs = new[]
+                {
+                    new ContactShadowCaster.Slab
+                    {
+                        centre = new Vector2(0f, (rear + front) * 0.5f),
+                        halfSize = new Vector2(halfTrack, (front - rear) * 0.5f),
+                        undersideY = 0.86f,
+                        strength = 0.85f,
+                        rows = 4,
+                        columns = 3
+                    }
+                };
+
                 // ADR 0297: veiling-glare halo of the red rear lamps (tail / stop chambers, markers, rear fog).
                 int halos = TruckLampHaloBuilder.Attach(lodRenderers[0], Root + "/Meshes", TruckLampHaloBuilder.EnsureMaterial(MatDir), "Trailer");
                 Debug.Log($"[TRAILER] lamp halo quads {halos}");
