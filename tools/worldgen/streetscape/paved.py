@@ -50,7 +50,7 @@ CYCLE_EDGED = {"cycle_red", "cycle_asphalt", "cycle_asphalt_red"}
 EDGED = {"yard_paving", "yard_behaton", "sidewalk_paving", "sidewalk_paving_red", "sidewalk_slabs"} | CYCLE_EDGED
 CYCLE_EDGE_FACE_M = 0.045  # WORKING_VALUE: allow GLB quantisation margin under the 50 mm limit
 CYCLE_BATTER_MAX_M = 1.5   # WORKING_VALUE: limit the extent of local verge grading
-CYCLE_BATTER_BURY_M = 0.02 # WORKING_VALUE: bury the toe past the terrain seam
+CYCLE_BATTER_BURY_M = 0.06 # WORKING_VALUE: overlap the terrain between simplified edge stations
 CELL = 4.0
 
 
