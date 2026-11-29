@@ -567,3 +567,6 @@
 
 - Krok 4. Pełny lokalny Win64 przed zmianami jest zgodny z referencją: EditMode 1636 PASS / 122 pominięte, PlayMode 215 PASS / 17 pominiętych, oba bez błędów. Visual QA DrivingLab High: po jednym PNG clear i overcast.
 - Następny krok: wprowadzić poprawki i uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'GardenCanopyWidthTests;CarPaintMaterialTests;StartClearanceTests'` pod slotem heavy.
+
+- Krok 5. Przeniesiono asercje `noStart` przed sprawdzenie sceny. Testy lakieru używają izolowanych plików rozpoznawanych przez specyfikację. Test koron importuje dwa syntetyczne rekordy z historycznym polem przez faktyczny importer.
+- Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'GardenCanopyWidthTests;CarPaintMaterialTests;StartClearanceTests'` pod slotem heavy.

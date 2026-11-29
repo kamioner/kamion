@@ -82,14 +82,16 @@ namespace Game.World.Import
         public static bool IsGrassDetile(string id) => id == "terrain_grass" || id == "verge_grass" || id == "plot_lawn";
 
         /// <summary>True when the manifest material has a generated set whose files exist for the tier.</summary>
-        public static bool Has(Dictionary<string, object> def, string id)
+        public static bool Has(Dictionary<string, object> def, string id) => HasIn(def, id, null);
+
+        static bool HasIn(Dictionary<string, object> def, string id, string setRoot)
         {
             if (def.Get("vehicle_lod_atlas") is bool vehicleAtlas && vehicleAtlas) return true; // ADR0153 opt-in
             if (id == "decal_tyre" || id == "decal_seal") return true;   // procedural strip profile, no set
             if (def.Get("procedural") as string == "grate") return true;   // gully grates (drain_grate)
             if (Stripes(def) != null) return true;                         // painted bands (boom, hazard)
             var s = Set(def.Get("texture_set") as string);
-            return s != null && FilesFor(s) != null;
+            return s != null && FilesFor(s, setRoot) != null;
         }
 
         // ADR 0122: static cab paint is opt-in data, never a blanket extension to yard props.
@@ -116,7 +118,10 @@ namespace Game.World.Import
         }
 
         /// <summary>Vertex channels the material needs (mesh baking keeps TEXCOORD_0 / TEXCOORD_1 only where read).</summary>
-        public static void Channels(Dictionary<string, object> def, string id, out bool uv0, out bool uv1, out bool colors)
+        public static void Channels(Dictionary<string, object> def, string id, out bool uv0, out bool uv1, out bool colors) =>
+            ChannelsIn(def, id, null, out uv0, out uv1, out colors);
+
+        static void ChannelsIn(Dictionary<string, object> def, string id, string setRoot, out bool uv0, out bool uv1, out bool colors)
         {
             uv0 = uv1 = colors = false;
             if (def.Get("vehicle_lod_atlas") is bool vehicleAtlas && vehicleAtlas) { uv0 = true; return; }
@@ -124,7 +129,7 @@ namespace Game.World.Import
             if (id == "concrete_plinth" && def.Get("furniture_plinth_detail") is Dictionary<string, object>) { colors = true; return; }
             if (def.Get("furniture_sign_face") is string) { uv0 = true; return; }
             if (id != null && id.StartsWith("fab_", StringComparison.Ordinal) && FabMaterials.Has(id)) { uv0 = true; return; }
-            if (!Has(def, id)) return;
+            if (!HasIn(def, id, setRoot)) return;
             var s = Set(def.Get("texture_set") as string);
             string kind = s != null ? Str(s.Get("kind")) : "decal";
             string uv = s != null ? Str(s.Get("uv")) ?? "" : "";
@@ -171,13 +176,13 @@ namespace Game.World.Import
             return null;
         }
 
-        static Dictionary<string, object> FilesFor(Dictionary<string, object> set)
+        static Dictionary<string, object> FilesFor(Dictionary<string, object> set, string setRoot = null)
         {
             if (!(set.Get("files") is Dictionary<string, object> f)) return null;
             foreach (var t in new[] { s_Tier ?? "Medium", "Medium", "High", "Low" })
                 if (f.Get(t) is Dictionary<string, object> info)
                 {
-                    string dir = Path.Combine(SetRoot, Str(info.Get("dir")));
+                    string dir = Path.Combine(setRoot ?? SetRoot, Str(info.Get("dir")));
                     if (Arr(info.Get("files")).All(x => File.Exists(Path.Combine(dir, Str(x))))) return info;
                 }
             return null;
