@@ -568,3 +568,8 @@
 - Krok 4. WYNIKI.md: trzy warianty oferty (A osobny ZIP do pobrania, B ZIP w paczce, C metoda odtworzenia) z prostym podsumowaniem; dowody skopiowane do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbl-offer-s25\`. Nic nie opublikowano, `attributions.txt` bez zmian (czeka na wybór wariantu).
 - Następny krok (lider): `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbl-offer-s25\WYNIKI.md` i decyzja właściciela A/B/C.
 
+
+## codex-wave17-extend-s25
+
+- Krok 1. Kolejka regeneracji urosła z 1 do 4 kafli. Łańcuchy B i D korzystają z czasów z inwentarza fali 16. Visual QA ma 6 istniejących kamer i sprawdza ich ID w danych każdego kafla.
+- Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-17-s25/prepare.ps1 -WhatIf` oraz dry run kafli, łańcuchów, finału i reimportu.

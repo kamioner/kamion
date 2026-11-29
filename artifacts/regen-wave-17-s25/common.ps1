@@ -13,9 +13,14 @@ $queue = @(Import-Csv "$waveDir/queue.csv")
 if ($fullQueue.Count -ne 54 -or @($fullQueue.tile | Sort-Object -Unique).Count -ne 54) {
     throw 'Kolejka pełna musi zawierać 54 unikalne regiony.'
 }
-if ($queue.Count -ne 1 -or $queue[0].tile -cne 'bialystok-industrial-c' -or
-    $queue[0].tile -cnotin $fullQueue.tile) {
-    throw 'Fala 17 musi zawierać wyłącznie bialystok-industrial-c.'
+if (-not $queue.Count -or @($queue.tile | Sort-Object -Unique).Count -ne $queue.Count) {
+    throw 'Kolejka regeneracji musi zawierać co najmniej jeden kafel, bez duplikatów.'
+}
+if ($queue.tile | Where-Object { $_ -cnotin $fullQueue.tile }) {
+    throw 'Kolejka regeneracji zawiera kafel spoza queue-full.csv.'
+}
+if (@($queue.chain | Sort-Object -Unique).Count -gt 2) {
+    throw 'Kolejka regeneracji może zawierać najwyżej dwa łańcuchy.'
 }
 foreach ($entry in ($fullQueue + $queue)) {
     if ($entry.chain -cnotmatch '^[A-E]$' -or $entry.tile -cnotmatch '^[a-z0-9-]+$' -or
@@ -139,13 +144,19 @@ function Invoke-WaveTile([string]$Tile, [switch]$Redo) {
         }
         if (Test-Path -LiteralPath $done) { Write-Host "$Tile gotowy"; return }
         if (-not (Test-Path -LiteralPath $worldReady)) {
-            Invoke-WithHeavySlot $owner $log {
-                Invoke-WaveStep 'build_world' $python @('-u', 'tools/worldgen/roads/build_world.py', '--region', $Tile, '--context') $log
-                Invoke-WaveStep 'far_field' $python @('tools/worldgen/streetscape/far_field.py', '--region', $Tile) $log
-                Invoke-WaveStep 'export-route' $python @('scripts/export-route.py', '--region', $Tile) $log
-                Invoke-WaveFidelity $Tile $log
+            # Ten sam limit obejmuje -Chain, -Tile oraz redo-one.ps1.
+            $chain = ($queue | Where-Object tile -CEQ $Tile).chain
+            $buildLock = Enter-WaveLock "build-$chain"
+            try {
+                Invoke-WithHeavySlot $owner $log {
+                    Invoke-WaveStep 'build_world' $python @('-u', 'tools/worldgen/roads/build_world.py', '--region', $Tile, '--context') $log
+                    Invoke-WaveStep 'far_field' $python @('tools/worldgen/streetscape/far_field.py', '--region', $Tile) $log
+                    Invoke-WaveStep 'export-route' $python @('scripts/export-route.py', '--region', $Tile) $log
+                    Invoke-WaveFidelity $Tile $log
+                }
+                Set-Content -LiteralPath $worldReady -Value (Get-Date -Format o)
             }
-            Set-Content -LiteralPath $worldReady -Value (Get-Date -Format o)
+            finally { $buildLock.Dispose() }
         }
         Invoke-WaveUnity $owner $log { Invoke-WaveImport $Tile $log }
         Set-Content -LiteralPath $done -Value (Get-Date -Format o)

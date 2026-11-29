@@ -1,21 +1,37 @@
+[CmdletBinding(SupportsShouldProcess)]
 param([Parameter(Mandatory)][ValidateSet('before','after')][string]$Phase)
 
 . "$PSScriptRoot/common.ps1"
+$views = foreach ($entry in $queue) {
+    $tile = $entry.tile
+    $cameraPath = "$waveRoot/Data/Regions/$tile/generated/control_cameras.json"
+    $available = (Get-Content -LiteralPath $cameraPath -Raw | ConvertFrom-Json).cameras.id
+    $cameras = $entry.cameras -split ','
+    if ($cameras.Count -notin 1, 2 -or @($cameras | Sort-Object -Unique).Count -ne $cameras.Count) {
+        throw "$tile wymaga jednej lub dwóch różnych kamer."
+    }
+    $missing = @($cameras | Where-Object { -not $_ -or $_ -cnotin $available })
+    if ($missing.Count) { throw "Nieprawidłowe ID kamer w ${cameraPath}: '$($missing -join "', '")'." }
+    # RegionScenes.SceneNameFor zachowuje historyczną nazwę sceny C.
+    $scene = if ($tile -ceq 'bialystok-industrial-c') { 'WorldC_High' } else { "World_${tile}_High" }
+    Write-Host "VQA $Phase | $tile | $scene | High clear / overcast | $($entry.cameras)"
+    @{ Tile = $tile; Scene = $scene; Camera = $entry.cameras }
+}
+if (-not $PSCmdlet.ShouldProcess(($queue.tile -join ', '), "Renderuj visual QA ($Phase)")) { return }
+
 Initialize-WaveRuntime
-$views = @(@{ Tile = 'bialystok-industrial-c'; Camera = 'stretch_04,g3a_rondo_bie_approach' })
 foreach ($view in $views) {
     $tile = $view.Tile
     if ($Phase -eq 'after' -and -not (Test-Path -LiteralPath "$stateDir/tiles/$tile.done")) {
         throw "Brak ukończonego kafla $tile."
     }
     $log = "$evidenceDir/logs/vqa-$Phase-$tile.log"
-    $scene = 'WorldC_High'
     Invoke-WaveUnity "$waveName-vqa" $log {
         if ($Phase -eq 'before') { Invoke-WaveImport $tile $log }
         foreach ($lighting in @('clear','overcast')) {
             $destination = "$evidenceDir/vqa/$Phase/$tile/High-$lighting"
             $started = [DateTime]::UtcNow
-            Invoke-WaveStep "visual-qa $lighting" 'pwsh' @('-NoProfile', '-File', 'scripts/visual-qa.ps1', '-Scene', $scene,
+            Invoke-WaveStep "visual-qa $lighting" 'pwsh' @('-NoProfile', '-File', 'scripts/visual-qa.ps1', '-Scene', $view.Scene,
                 '-BuildTarget', 'Win64', '-Tier', 'High', '-Pc', '-Width', '1920', '-Height', '1080',
                 '-Neighbours', 'none', '-Wires', 'on', '-Lighting', $lighting, '-OutputDir', $destination,
                 '-Cameras', $view.Camera) $log
