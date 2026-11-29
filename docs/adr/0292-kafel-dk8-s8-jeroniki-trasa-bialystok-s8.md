@@ -117,7 +117,9 @@ Porosły zachowują dojazd przy następnej regeneracji grafu. Autorskie cofnięc
 Przywrócenie wspólnego węzła OSM `10743238068` dzieli drogę mieszkalną `245695246`, dlatego w modelu zapór
 trzeba odtworzyć oba waye razem.
 Model 2D daje po przesunięciu 7,789 m do najbliższej zapory, na `245695246` (poprzednio 0 m).
-Test GIS odtwarza oba warianty. Import i kontrola renderu wymagają przebudowanej geometrii.
+Test GIS odtwarza oba warianty. Audyt kandydacki daje na szwie 0 FAIL i 0 UWAGA oraz przejście osi
+ADR 0275 o długości 8,2 m (po 4,1 m w każdym kaflu). Do następnej fali: regeneracja grafu Porosłów,
+przebudowa świata i import obu kafli oraz kontrola zapory i niwelety po imporcie.
 
 ## Odtworzenie
 ```

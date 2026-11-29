@@ -15,3 +15,6 @@
 
 - Bramki 0221 / 0238 / world v31 / hero bridge: 7 / 27 / 21 / 7 zaliczonych. Dotychczasowe testy szwów: 157 zaliczonych, 2 pominięte (starsze GLB dk65-10 i dk65-11). Skorygowana regresja: 1 zaliczony w osobnym przebiegu.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-seam-service-road-s25/audit-candidate.py`
+
+- Audyt zapisanych grafów / kandydacki: 27 / 27 dróg, 0 / 0 FAIL, 1 / 0 UWAGA, 9 / 10 PRZEJŚCIE. Przejście osi dojazdu obejmuje po 4,1 m w każdym kaflu. Raport i dowody w katalogu artifacts/codex-seam-service-road-s25.
+- Następny krok lidera (po zajęciu slotu heavy): `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region bialystok-porosly`, następnie przebudowa świata, import obu kafli i kontrola High clear/overcast.
