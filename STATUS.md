@@ -636,3 +636,4 @@
 
 - Krok 6a. Po odświeżeniu naczepa jest renderowana w pozie sceny, ale plik DrivingLab odwołuje się do fileID transformacji ciągnika `5454062954503512620`, którego nie zawiera świeży prefab. Ciągnik i naczepa są na różnych startach w statycznym QA. Zapisano kontrolowany override pozy i hierarchii kamer w artefaktach.
 - Następny krok: `pwsh -File artifacts/codex-cab-critic-s25/run-coupled.ps1`.
+- Krok 7. Wykonano 35 renderów rzeczywistego zestawu w pozycji z CombinationPlacement. Następny krok: pwsh -File artifacts/codex-cab-critic-s25/sheets.ps1 -Stage coupled, oględziny PNG i CRITIC.md.
