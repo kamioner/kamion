@@ -670,3 +670,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `git diff dc67ea4c4^1 dc67ea4c4 -- game/Assets/_Project/Core/Settings game/Assets/_Project/Input/InputBindingsStore.cs`.
 - Krok 2. Przejrzano główne delty i ścieżki wykonania odczytu ustawień, HUD, cieni naczepy i DDR. Wytypowano przypadek dwóch sąsiednich odcinków DDR ze wspólną stacją i różnym prześwitem.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_pavements_0237.py tests/physics/test_dims_sync.py`.
+- Krok 3. Pytest 111/111, w tym cztery bramki GIS 62/62. Próba dwóch przeszkód DDR zachowała 0,020 m ograniczenia i 0 m² przecięcia. Obejrzano siedem archiwalnych zestawień PNG z zakresu.
+- Następny krok: `git diff --check 1cee5dfd5` po zapisaniu REVIEW.md i WYNIKI.md.
