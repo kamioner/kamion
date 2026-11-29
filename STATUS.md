@@ -687,3 +687,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok. Poczekać na `build.result.log` z pełnego przebiegu i powtórzyć pytest z czterema bramkami.
 - Krok 5. Pełny przebieg odtworzył `IndexError` na `osm:way/127054676:0:ddr#0`. Przy terenie po konformowaniu stara funkcja dała 5 NaN po przecięciu, nowa zwróciła 5 skończonych stóp. Etap DDR przeszedł (52 zbudowane ciągi).
 - Następny krok. `Get-Content artifacts/codex-ddr-nan-s25/build.result.log` po zakończeniu eksportu; następnie ponowić komplet bramek pytest.
+- Krok 6. Pełny `build_world bialystok-maczka` w prywatnej kopii: exit 0 po 3102,05 s. Zweryfikowano SHA-256 dla 128 GLB (64 chunki × High/Low) i świeży graf GPS. Końcowe pytest: 103 PASS. Slot zwolniono. Visual QA UNVERIFIED zgodnie z zakazem uruchamiania Unity.
+- Następny krok dla lidera po przeglądzie. `git merge --no-ff codex-ddr-nan-s25`, następnie wznowić regenerację Maczka i Kleeberga w koordynacji z falą 18.
