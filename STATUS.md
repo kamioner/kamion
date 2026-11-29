@@ -646,3 +646,21 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok po poprawce: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py`.
 - Krok 3. Zasięg betonu i skarpki ograniczono dla pełnych odcinków po uproszczeniu. Skrócona skarpka dochodzi do gruntu. Testy nawierzchni 37/37 PASS.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-mirror-night-s25
+- Krok 1. Przeczytano reguły, ADR 0340/0341 i CRITIC.md. Film okienek II i IV pochodzi z nakładek uGUI; przygotowano odtworzenie sprzęgniętej pozy generatora jako authored_overrides QA.
+- Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage before`.
+- Krok 2. Pierwszy visual-qa Win64 wykonał import, a następnie zgłosił brak pojazdów wymaganych do pozy sprzęgniętej. W worktree nie było wygenerowanego prefab TRAKT. Przywrócono uboczne zmiany importu audio.
+- Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage assets`.
+- Krok 3. Generatory w worktree zakończyły się TRUCK_RESULT: OK i TRAILER_RESULT: OK. Oba wygenerowane prefaby są gotowe.
+- Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage before`.
+- Krok 4. Zapisano i obejrzano cztery referencyjne PNG DrivingLab Win64 PC High (1920 × 1080, 70°), w tym noc z mijania. Jasny osad dominuje w szkłach II i IV.
+- Następny krok po zmianie filmu: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage verify`.
+- Krok 5. Nakładka osadu obu klas okienek reaguje na TwilightFactor nieba. Dodano test przywrócenia białego mnożnika dziennego i tłumienia po zmierzchu.
+- Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage verify`.
+- Krok 6. Obejrzano wszystkie pary renderów i wycinki II/IV. Nocny kontrast Michelsona krawędzi słupka 6,36% → 14,07%, różnica bezwzględna Y 0,001643 → 0,000405. Wnętrza szkieł w clear/overcast różnią się o maks. jeden kod RGB. Uzupełniono ADR 0340.
+- Następny krok: `Get-ChildItem artifacts/codex-mirror-night-s25/tests/*.xml` oraz `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu testów.
+- Krok 7. Win64, filtr Mirror: EditMode 83/83 i PlayMode 8/8, w tym nowy test osadu.
+- Następny krok: `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu czterech bramek GIS.
+- Krok 8. Cztery bramki GIS 62/62 PASS. Slot heavy zwolniony. WYNIKI.md, metryki, PNG i logi w artifacts/codex-mirror-night-s25.
+- Następny krok dla lidera po integracji: `& ./scripts/build-windows.ps1 -SkipBuild -Run -Scene DrivingLab -Tier High -ExtraPlayerArgs @('-lighting','night','-cam','cab')`, na buildzie z poprawką sprawdzić cofanie ze światłami mijania.
