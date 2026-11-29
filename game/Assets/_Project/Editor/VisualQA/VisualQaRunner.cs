@@ -222,20 +222,24 @@ namespace Game.Editor.VisualQA
                 RenderTextureMirror.ForceRender = qa.includeDrivingHud && qa.drivingHudMirrorInsets;
                 bool wide = Game.Controls.HudPreferences.Current.MirrorWide;
                 RenderTextureMirror.ForceWide = RenderTextureMirror.ForceRender && wide;
-                int wideRenders = 0;
+                int wideCameras = 0, wideTextures = 0;
                 foreach (var m in UnityEngine.Object.FindObjectsByType<RenderTextureMirror>(FindObjectsSortMode.None))
                 {
-                    if (m.Class == 4)
+                    bool classIV = m.Class == 4;
+                    if (classIV)
                     {
-                        bool capture = !RenderTextureMirror.ForceRender || wide;
-                        m.SetCaptureEnabled(capture);
-                        if (!capture) continue;
-                        wideRenders++;
+                        // The preference also controls the physical glass when there are no HUD windows.
+                        ++wideCameras;
+                        m.SetCaptureEnabled(wide);
                     }
                     m.RenderNow();
+                    if (classIV && m.Texture != null) ++wideTextures;
                 }
-                if (RenderTextureMirror.ForceRender)
-                    Debug.Log($"[VISUALQA] {qa.id}: class IV renders={wideRenders}");
+                if (wideCameras > 0)
+                {
+                    int wideRenders = wide ? wideCameras : 0;
+                    Debug.Log($"[VISUALQA] {qa.id}: class IV renders={wideRenders} cameras={wideCameras} textures={wideTextures}");
+                }
                 MirrorDump.BenchOnce();   // ADR 0342: KAMION_MIRROR_BENCH=1 - GPU cost of the mirror configurations (interleaved, synced)
                 // Optional steering-wheel angle and wiper pose, matching VehicleVisuals.
                 var savedSteer = new System.Collections.Generic.List<(Transform t, Quaternion rot)>();
