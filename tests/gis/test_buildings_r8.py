@@ -18,7 +18,7 @@ class _Buf:
 
     def add(self, layer, mat, V, UV, T, **kw):
         self.parts.append(SimpleNamespace(layer=layer, mat=mat, V=np.asarray(V, float), UV=np.asarray(UV, float),
-                                          T=np.asarray(T).reshape(-1, 3), COL=kw.get("COL")))
+                                          T=np.asarray(T).reshape(-1, 3), COL=kw.get("COL"), src=kw.get("src", "")))
 
 
 class _Line:
@@ -126,8 +126,9 @@ def test_driveway_strip_is_clear_of_the_carriageway_and_the_kerb():
     buf, rep = _Buf(), {}
     surf = SimpleNamespace(top=lambda x, y: 100.0 if -9.0 <= y <= 0.0 else float("nan"))
     PL.build(buf, rp, lambda q: 100.0, surf, rep)
-    strips = [p for p in buf.parts if p.layer == PL.GROUND_LAYER and p.mat in (PL.DRIVE_MAT, PL.DRIVE_GRAVEL_MAT)]
+    strips = [p for p in buf.parts if p.layer == PL.GROUND_LAYER and p.src.endswith(":verge")]
     assert len(strips) == rep["plots"]["verge_overlays"] == rep["plots"]["drives"] > 0
+    assert {s.mat for s in strips} <= {PL.DRIVE_MAT, PL.DRIVE_GRAVEL_MAT}
     kerbed = carriage.buffer(PL.KERB_BAND_M - 0.01)
     for s in strips:
         tri = s.V[s.T][:, :, :2]
