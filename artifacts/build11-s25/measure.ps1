@@ -448,7 +448,6 @@ md_p.write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(f"wrote {len(rows)} rows -> {csv_p} and {md_p}")
 '@
     Invoke-StepCmd "$OutDir" "Aggregate pc-metrics results for $Exe" {
-        if (-not (Test-Path -LiteralPath $RunsDir)) { Write-Warning "No runs dir at $RunsDir"; return }
         New-Item -ItemType Directory -Force $OutDir | Out-Null
         $sumPath = Join-Path $OutDir 'summarize.py'
         Set-Content -Path $sumPath -Value $sumPy -Encoding utf8
