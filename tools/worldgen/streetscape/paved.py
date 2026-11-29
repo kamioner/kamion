@@ -503,6 +503,7 @@ def _cycle_batter_toe(lip, outward, ground, hf, limit, occupied):
     limit = np.where(valid, limit, 0.0)
     if occupied is not None:
         end = xy + outward * limit[:, None]
+        # GEOS can report a hit for a collapsed ray and still return an empty intersection.
         probe = np.flatnonzero(valid & (limit > 0) & np.isfinite(end).all(axis=1) & np.any(end != xy, axis=1))
         rays = shapely.linestrings(np.stack([xy[probe], end[probe]], axis=1))
         hits = shapely.intersects(occupied, rays)

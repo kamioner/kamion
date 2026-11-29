@@ -606,6 +606,21 @@ def test_cycle_batter_skips_zero_length_span_but_keeps_concrete(monkeypatch):
     assert len(meshes["curb_concrete"]) == 3 * (len(meshes["verge_grass"]) + 2)
 
 
+def test_cycle_batter_handles_collapsed_rays_on_occupied_surface():
+    # With zero clearance a ray collapses to its lip. GEOS reports an
+    # intersection with the occupied polygon, but returns an empty cut.
+    lip = np.array([[2.0, 2.0, 1.0], [4.0, 2.0, 1.0]])
+    outward = np.array([[0.0, -1.0], [0.0, -1.0]])
+    hf = SimpleNamespace(x0=0, y1=8)
+    ground = np.full((9, 9), 0.72)
+
+    toe, valid = PV._cycle_batter_toe(lip, outward, ground, hf, np.zeros(len(lip)), box(1, 2, 5, 4))
+
+    assert valid.all()
+    assert np.isfinite(toe).all()
+    np.testing.assert_array_equal(toe[:, :2], lip[:, :2])
+
+
 def test_cycle_batter_clamps_toe_to_grid_edges():
     lip = np.array([[0.1, 4, 1], [0.1, 6, 1], [4, 7.9, 1], [6, 7.9, 1]])
     outward = np.array([[-1, 0], [-1, 0], [0, 1], [0, 1]])
