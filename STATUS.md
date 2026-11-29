@@ -662,3 +662,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `Get-ChildItem artifacts/codex-mirror-night-s25/tests/*.xml` oraz `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu testów.
 - Krok 7. Win64, filtr Mirror: EditMode 83/83 i PlayMode 8/8, w tym nowy test osadu.
 - Następny krok: `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu czterech bramek GIS.
+- Krok 8. Cztery bramki GIS 62/62 PASS. Slot heavy zwolniony. WYNIKI.md, metryki, PNG i logi w artifacts/codex-mirror-night-s25.
+- Następny krok dla lidera po integracji: `& ./scripts/build-windows.ps1 -SkipBuild -Run -Scene DrivingLab -Tier High -ExtraPlayerArgs @('-lighting','night','-cam','cab')`, na buildzie z poprawką sprawdzić cofanie ze światłami mijania.
