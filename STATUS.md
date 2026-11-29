@@ -598,3 +598,5 @@
 
 - [krok 2] Dodano 12 kroków odbioru, pięć prób audio i link z JAK-GRAC-PC.md; ścieżkę do ustawień lusterek przeniesiono do menu startowego zgodnie z kodem.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- [krok 3] Skrócono instrukcję i zweryfikowano 12/12 kroków z dowodami błędu, pięć prób odsłuchu oraz skład A4 (2 strony); bramki GIS 62/62. Obejrzano zrzut „Informacje” z próby KNAV i sprawdzono źródłowy ZIP. Odbiór #11 w grze pozostaje do wykonania.
+- Następny krok lidera: `git show codex-odbior11-doc-s25:docs/owner/ODBIOR-11.md`.
