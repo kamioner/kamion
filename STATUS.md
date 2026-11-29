@@ -654,3 +654,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok po zajęciu slotu: `Game.Editor.Setup.TruckAssetBuilder.BuildBatch` i `Game.Editor.Setup.TrailerAssetBuilder.BuildBatch` w Unity Win64 batchmode.
 - Krok 3. Generatory Win64 zakończyły się kodem 0. `TRUCK_RESULT: OK` (prefab 378 890 B), `TRAILER_RESULT: OK`.
 - Następny krok pod slotem: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64`.
+- Krok 4a. Pełny EditMode Win64: 1676 PASS, 0 FAIL, 105 SKIP; wyjście 0.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64` (już uruchomiony w tym samym slocie).
