@@ -603,3 +603,7 @@
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-w16-p1-monki-s25/import-i-visual-qa.ps1`.
 - Krok 6. Import Win64 High i dwa rendery 1920×1080 PASS. Obejrzano kadry i zbliżenia. Klin zniknął. RGB clear (153,162,105) → (82,91,59), overcast (106,116,64) → (50,58,33). Przywrócono uboczne zmiany plików śledzonych.
 - Następny krok: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-w16-p1-monki-s25/WYNIKI.md'`. Po odbiorze lidera lista kafli do regeneracji jest w `kafle-do-przebudowy.csv`.
+
+## codex-review29-fix-s25
+- Krok 1. Przeczytano zasady, raport 29.11 i ADR-y 0150, 0164, 0261, 0271, 0276 i 0356. Reprodukcje przed poprawkami: 7 failed, 2 passed. Dowód w `artifacts/codex-review29-fix-s25/regresje-przed.txt`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py`.

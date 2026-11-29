@@ -15,6 +15,7 @@ EXPORT = runpy.run_path(str(EXPORTER))["export"]
 NAV = Path("_Project/UI/Resources/CabDisplay/Nav")
 STREAM = Path("_Project/World/Runtime/Streaming/Resources/WorldStreaming")
 MAP_PATH = NAV / "tile.bytes"
+GRAPH_PATH = NAV / "tile_route.bytes"
 
 
 def knav(*building_sources):
@@ -30,12 +31,24 @@ def knav(*building_sources):
     return data
 
 
+def krtg(version):
+    data = b"KRTG" + struct.pack("<HHH", version, 1, 4) + b"Road"
+    data += struct.pack("<IffBffB", 2, 0, 0, 0, 20, 20, 0)
+    data += struct.pack("<IIIfBBHBBH", 1, 0, 1, 28.3, 1, 0, 0, 50, 1, 2)
+    if version == 2:
+        data += struct.pack("<HHHH", 1800, 800, 400, 1200)
+    data += struct.pack("<4fHIIIB", 0, 0, 20, 20, 1, 0, 1, 0, 0)
+    if version == 2:
+        data += struct.pack("<IIBBBB", 1, 0, 1, 1, 4, 4)
+    return data
+
+
 @pytest.fixture
 def assets(tmp_path):
     root = tmp_path / "Assets"
     inputs = {
         MAP_PATH: knav(2, 1, 3, 2),
-        NAV / "tile_route.bytes": b"KRTG\x02\x00test-graph",
+        GRAPH_PATH: krtg(2),
     }
     for path, schema in {
         Path("_Project/Gameplay/Resources/Regions/region_catalog.json"): "region-catalog",
@@ -51,6 +64,28 @@ def assets(tmp_path):
     (root / NAV / "tile.bytes.meta").write_text("Unity metadata", encoding="utf-8")
     (root / "unrelated.txt").write_text("Unrelated asset", encoding="utf-8")
     return root, inputs
+
+
+@pytest.mark.parametrize("version", [1, 2])
+def test_export_preserves_valid_graph_bytes(assets, tmp_path, version):
+    root, _ = assets
+    graph = krtg(version)
+    (root / GRAPH_PATH).write_bytes(graph)
+    output = tmp_path / "graph.zip"
+    EXPORT(root, output)
+    with ZipFile(output) as archive:
+        assert archive.read(f"Assets/{GRAPH_PATH.as_posix()}") == graph
+
+
+@pytest.mark.parametrize(("version", "end"), [(1, 6), (2, 6), (1, -1), (2, -1), (2, -9)])
+def test_export_rejects_truncated_graph(assets, tmp_path, version, end):
+    root, _ = assets
+    (root / GRAPH_PATH).write_bytes(krtg(version)[:end])
+    output = tmp_path / "graph.zip"
+    output.write_bytes(b"previous archive")
+    with pytest.raises(ValueError, match="tile_route.bytes: truncated KRTG"):
+        EXPORT(root, output)
+    assert output.read_bytes() == b"previous archive"
 
 
 def test_export_is_deterministic_and_omits_only_standalone_bdot_buildings(assets, tmp_path):

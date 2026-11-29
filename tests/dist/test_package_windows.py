@@ -216,6 +216,23 @@ def test_release_mode_blocks_on_open_licence_items(tmp_path):
     assert pw.main([str(b), "--release", "--allow-dev", "--dry-run"]) == 2
 
 
+def test_postbuild_does_not_rebind_old_snapshot_to_changed_player(tmp_path, assets):
+    b = make_build(tmp_path)
+    snapshot = b / pw.postbuild.ODBL_ASSETS
+    shutil.copytree(assets[0], snapshot / "Assets")
+    first = pw.postbuild.build_id(pw.postbuild.data_manifest(b), SHA)
+    (snapshot / ".player-content-sha256").write_text(first["contentSha256"], encoding="ascii")
+    assert pw.postbuild.main([str(b), "--git-sha", SHA]) == 0
+    assert "odblAssetsSha256" in pw.postbuild.read_build_id(b)
+
+    # Keep the old snapshot while replacing the player data in the same folder.
+    (b / "Kamion_Data/data.unity3d").write_bytes(b"second player")
+    assert pw.postbuild.main([str(b), "--git-sha", SHA]) == 0
+    second = pw.postbuild.read_build_id(b)
+    assert second["contentSha256"] != first["contentSha256"]
+    assert "odblAssetsSha256" not in second
+
+
 def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, assets):
     b = make_build(tmp_path)
     (b / pw.ODBL_ZIP).write_bytes(b"old export")
