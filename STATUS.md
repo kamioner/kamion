@@ -561,3 +561,6 @@
 
 - Krok 2. Wznowiono po wygenerowaniu TRAKT przez poprzednika. Obejrzano cztery bazowe PNG DrivingLab High PC (kabina i chase, clear i overcast). Audyt wytypował wyszukiwanie danych URP lusterek i ponowną wysyłkę indeksów siatki cienia. Build bazowy w toku.
 - Następny krok: `Get-Content artifacts/codex-gc-hotpath-s25/before/metrics/pc-report.md`, następnie uruchomić bazowy `DriveHotPathGcTests` pod slotem heavy.
+
+- Krok 3. Bazowy PlayMode odtworzył 500 `GC.Alloc` na 500 aktualizacji lustra bez danych URP. Test cienia przeszedł z 0 `GC.Alloc`. Bazowy player High miał 3,20 ms CPU p50 i 4,37 ms p95 przy 1020 klatkach po rozgrzewce. Wprowadzono cache danych URP z `TryGetComponent` i zachowanie indeksów siatki cienia.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-gc-hotpath-s25/validate.ps1 -Phase after` (Win64 EditMode, PlayMode, High clear/overcast i pomiar playera).

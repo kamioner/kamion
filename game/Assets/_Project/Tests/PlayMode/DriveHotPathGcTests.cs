@@ -1,0 +1,153 @@
+using System;
+using System.Collections;
+using System.Reflection;
+using Game.Core;
+using Game.Rendering;
+using Game.Vehicle.Runtime;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace Game.Tests
+{
+    public sealed class DriveHotPathGcTests
+    {
+        const int FrameSteps = 500;
+
+        [UnityTest]
+        public IEnumerator MirrorLateUpdate_WithoutAndWithCameraData_ZeroGcAlloc()
+        {
+            var root = new GameObject("Mirror GC test");
+            bool oldGlobal = RenderTextureMirror.GlobalEnabled;
+            bool oldForce = RenderTextureMirror.ForceRender;
+            bool oldLegacy = MirrorOverrides.Legacy;
+            bool oldSuspended = MirrorOverrides.Suspended;
+            bool? oldPost = MirrorOverrides.Post;
+            bool? oldShadows = MirrorOverrides.Shadows;
+            int? oldMsaa = MirrorOverrides.Msaa;
+            try
+            {
+                RenderTextureMirror.GlobalEnabled = true;
+                RenderTextureMirror.ForceRender = true;
+                MirrorOverrides.Legacy = false;
+                MirrorOverrides.Suspended = false;
+                MirrorOverrides.Post = false;
+                MirrorOverrides.Shadows = false;
+                MirrorOverrides.Msaa = 1;
+
+                var glass = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                glass.transform.SetParent(root.transform, false);
+                var cam = root.AddComponent<Camera>();
+                var mirror = root.AddComponent<RenderTextureMirror>();
+                mirror.glass = glass.GetComponent<Renderer>();
+                mirror.r46Class = 2;
+                mirror.main = true;
+                mirror.resolutionScale = 0.1f;
+
+                // Invoke the real callback synchronously to exclude render-pipeline and test-runner allocations.
+                var lateUpdate = typeof(RenderTextureMirror).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic);
+                Assert.IsNotNull(lateUpdate);
+                var tick = (Action)Delegate.CreateDelegate(typeof(Action), mirror, lateUpdate);
+                Action frames = () =>
+                {
+                    for (int i = 0; i < FrameSteps; i++)
+                    {
+                        MirrorOverrides.Post = (i & 1) != 0;
+                        MirrorOverrides.Shadows = (i & 1) != 0;
+                        tick();
+                    }
+                };
+                tick();
+                Assert.IsNotNull(mirror.Texture);
+                const string cameraDataType = "UniversalAdditionalCameraData";
+                Assert.IsNull(cam.GetComponent(cameraDataType));
+                var texture = mirror.Texture;
+                GcAllocCounter.AssertZero(frames, frames, message: "500 mirror updates without URP camera data");
+                Assert.IsTrue(cam.allowHDR);
+                Assert.AreSame(texture, mirror.Texture);
+
+                // The component can arrive after the first update (e.g. camera rig configuration).
+                RenderTextureMirror.ConfigureCheapCamera(cam, 50f, 0.1f, 50f);
+                var cameraData = cam.GetComponent(cameraDataType);
+                Assert.IsNotNull(cameraData);
+                var post = cameraData.GetType().GetProperty("renderPostProcessing");
+                var shadows = cameraData.GetType().GetProperty("renderShadows");
+                GcAllocCounter.AssertZero(frames, frames, message: "500 mirror updates with URP camera data");
+                Assert.IsTrue(cam.allowHDR);
+                Assert.AreEqual(true, post.GetValue(cameraData));
+                Assert.AreEqual(true, shadows.GetValue(cameraData));
+                MirrorOverrides.Post = false;
+                MirrorOverrides.Shadows = false;
+                tick();
+                Assert.IsFalse(cam.allowHDR);
+                Assert.AreEqual(false, post.GetValue(cameraData));
+                Assert.AreEqual(false, shadows.GetValue(cameraData));
+                Assert.AreSame(texture, mirror.Texture);
+            }
+            finally
+            {
+                Object.Destroy(root);
+                RenderTextureMirror.GlobalEnabled = oldGlobal;
+                RenderTextureMirror.ForceRender = oldForce;
+                MirrorOverrides.Legacy = oldLegacy;
+                MirrorOverrides.Suspended = oldSuspended;
+                MirrorOverrides.Post = oldPost;
+                MirrorOverrides.Shadows = oldShadows;
+                MirrorOverrides.Msaa = oldMsaa;
+            }
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ContactShadowRefresh_SameTopology_ZeroGcAlloc_AndResizes()
+        {
+            var root = new GameObject("Contact shadow GC test");
+            bool oldGlobal = ContactShadowCaster.GlobalEnabled;
+            try
+            {
+                var caster = root.AddComponent<ContactShadowCaster>();
+                ContactShadowCaster.GlobalEnabled = true;
+                caster.groundMask = 0;   // exercise the deterministic fallback plane
+                caster.slabs = new[]
+                {
+                    new ContactShadowCaster.Slab { rows = 1, columns = 2, halfSize = Vector2.one, undersideY = 0.5f, strength = 1f }
+                };
+                caster.Refresh();
+                var mesh = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
+                Assert.AreEqual(4, mesh.vertexCount);
+                var indices = mesh.GetIndices(0);
+                Assert.AreEqual(6, indices.Length);
+                float initialX = mesh.vertices[0].x;
+                Action frames = () =>
+                {
+                    for (int i = 0; i < FrameSteps; i++)
+                    {
+                        caster.slabs[0].halfSize.x = (i & 1) == 0 ? 1f : 2f;
+                        caster.Refresh();
+                    }
+                };
+                GcAllocCounter.AssertZero(frames, frames, message: "500 contact-shadow updates with stable topology");
+                Assert.AreEqual(4, mesh.vertexCount);
+                CollectionAssert.AreEqual(indices, mesh.GetIndices(0));
+                Assert.Less(mesh.vertices[0].x, initialX);
+                Assert.AreEqual(Vector3.one * 60f, mesh.bounds.size);
+
+                caster.slabs[0].rows = 2;
+                caster.Refresh();
+                Assert.AreEqual(6, mesh.vertexCount);
+                Assert.AreEqual(12, mesh.GetIndexCount(0));
+                caster.slabs[0].rows = 1;
+                caster.Refresh();
+                Assert.AreEqual(4, mesh.vertexCount);
+                CollectionAssert.AreEqual(indices, mesh.GetIndices(0));
+            }
+            finally
+            {
+                Object.Destroy(root);
+                ContactShadowCaster.GlobalEnabled = oldGlobal;
+            }
+            yield return null;
+        }
+    }
+}

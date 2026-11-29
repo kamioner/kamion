@@ -305,11 +305,13 @@ namespace Game.Rendering
             if (diag != null) LastDiagnostics = diag.ToString();
             int verts = m_Pos.Count;
             LastVertices = verts;
-            m_Mesh.Clear(true);
+            // Moving the patch changes vertex data. Keep the index buffer until the patch size changes.
+            bool rebuildIndices = m_IndexedVerts != verts;
+            if (rebuildIndices) m_Mesh.Clear(true);
             m_Mesh.SetVertices(m_Pos);
             m_Mesh.SetUVs(0, m_Uv0);
             m_Mesh.SetUVs(1, m_Uv1);
-            if (m_IndexedVerts != verts)
+            if (rebuildIndices)
             {
                 m_Idx.Clear();
                 int v = 0;
@@ -322,9 +324,9 @@ namespace Game.Rendering
                     v += (rows + 1) * cols;
                 }
                 foreach (var w in wheels) { if (w.centre == null) continue; Quad(v, v + 1, v + 3, v + 2); v += 4; }
+                m_Mesh.SetTriangles(m_Idx, 0, false);
                 m_IndexedVerts = verts;
             }
-            m_Mesh.SetTriangles(m_Idx, 0, false);
             m_Mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 60f);
         }
 
