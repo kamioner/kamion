@@ -6,3 +6,6 @@
 - OSM przecina szew E 771895,712 / N 595199,000. Zmierzone odcinki N/S to 4,122 / 29,913 m. Przywrócenie wyłącznie tego way i przesunięcie jego zapory z 23,930 do 16 m daje w modelu odstęp 7,789 m od najbliższej zapory (wcześniej 0 m).
 - Zapisano nadpisanie ADR 0295, zdjęto wykluczenie ADR 0292 dla dojazdu i dodano test regresji na geometrii OSM. Grafy oraz kafle nadal z ostatniej fali.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_seam_service_road_s25.py`
+
+- Audyt zapisanych grafów dał 27 dróg, 0 FAIL, 1 UWAGA i 9 PRZEJŚCIE. Obejrzano plan PNG na ortofoto GUGiK z zapisanym wariantem oraz proponowanym położeniem zapory. Uzupełniono ADR 0292.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-seam-service-road-s25/audit-candidate.py`

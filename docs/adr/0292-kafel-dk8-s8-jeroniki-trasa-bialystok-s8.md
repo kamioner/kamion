@@ -106,6 +106,17 @@ osiągalny z wejścia trasy kontrolnej knyszynska — sprawdzone na grafie).
 7. EditMode 2 FAIL poza zakresem (bez zmian C#): `ArtPrefabs_HavePinnedGuids`, `LightPostPolicy…Glass` — wynik r8 w STATUS.
 8. Budżety `StreamingPolicy` bez zmian (podnosi agent DK19); okna korytarza w tabeli mieszczą się w obu wariantach.
 
+## Przywrócenie dojazdu na szwie Knyszyńska / Porosły (s25)
+
+W migawce Geofabrik `podlaskie-261108` dojazd `1155215350` (`service=driveway`, `access=destination`)
+przecina szew w punkcie E 771895,712 m, N 595199,000 m (EPSG:2180). Przycięcie do kafli zachowuje 4,122 m
+w Knyszyńskiej i 29,913 m w Porosłach. Brak odcinka w grafie Porosłów wynikał z wykluczenia z pkt 7.
+
+Porosły zachowują dojazd przy następnej regeneracji grafu. Autorskie cofnięcie zapory wg ADR 0295
+(`world_edge.authored.json`) ustawia ją 16 m od szwu zamiast domyślnych 23,930 m (80% długości dojazdu).
+Model 2D daje po przesunięciu 7,789 m do najbliższej zapory, na `245695246` (poprzednio 0 m).
+Test GIS odtwarza oba warianty. Import i kontrola renderu wymagają przebudowanej geometrii.
+
 ## Odtworzenie
 ```
 pwsh -File tools/worldgen/qa/dk8_s8_s24.ps1 -Phase ingest -Tiles dk8-s8-jeroniki,bialystok-porosly

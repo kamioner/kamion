@@ -3,7 +3,7 @@
     uv run --project tools/worldgen python tools/worldgen/qa/edge_closures_check.py <region> [--tol 0.5]   # exit 1 = suspects
 
 The Unity importer (game/Assets/_Project/World/Import/WorldEdgeBuilder.cs) closes every road that leaves the tile with a
-barrier row ClosureSetbackM = 60 m inside the edge (ReadExits -> PlanClosures -> ResolveClosures) and aborts the import
+barrier row inside the edge (default ClosureSetbackM = 60 m, authored setbacks per ADR 0295) and aborts the import
 with "world edge: N closure rows overlap after ResolveClosures" when two rows still touch (FindClosureConflicts,
 ClosureConflictM = 0.5 m). The import takes ~20 min; this script ports ReadExits / PlanClosures (setback walk through
 degree-2 nodes, width = attr width or lanes x 3.5 m clamped 3..16 m, span = width + 5 m) and lists the pairs of rows that
@@ -11,7 +11,8 @@ touch BEFORE ResolveClosures. ResolveClosures resolves parallel carriageways / s
 crossing rows in front of each other's road - so a listed pair is a suspect, not a certain failure. The pair it cannot
 resolve and that this script makes easy to see: one way leaving and re-entering across the same edge (two parallel rows of
 opposite heading, e.g. bialystok-porosly service loop 248109972, r5).
-Not ported: RoadY (exits without a road mesh under the closure are skipped by the importer).
+Not ported: RoadY (exits without a road mesh under the closure are skipped by the importer) or the deck clearance
+adjustment (ADR 0321).
 """
 from __future__ import annotations
 
@@ -105,7 +106,7 @@ def closures(rid: str, graph: dict | None = None) -> list[dict]:
     return out
 
 
-MERGE_HEADING_DEG = 20.0   # WorldEdgeBuilder.ClosureMergeHeadingDeg - UNVERIFIED value, only used to label pairs
+MERGE_HEADING_DEG = 25.0   # WorldEdgeBuilder.ClosureMergeHeadingDeg, used here to label pairs
 
 
 def crossing_resolved(x: dict, y: dict, tol: float = 0.5) -> bool:
