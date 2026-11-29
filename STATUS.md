@@ -589,3 +589,9 @@
 - Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25 -File -Recurse` i publikacja zweryfikowanych raportów oraz PNG w nadrzędnym katalogu dowodów.
 - Krok 4. Opublikowano 32 pliki w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/ i potwierdzono zgodność SHA-256 kopii oraz dostępność wszystkich odnośników w raportach.
 - Następny krok dla lidera: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/detale/monki-ogrodzenie-overcast.png'` przed diagnozą P1 i ponownym odbiorem.
+
+
+## codex-odbior11-doc-s25
+
+- [krok 1] Zebrano 3 raporty i sprawdzono w kodzie przypisania, menu Boot, lusterka, klakson, mokrą szybę, kamery i paczkę ODbL.
+- Następny krok po opracowaniu instrukcji: `git diff --check`.
