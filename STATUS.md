@@ -567,3 +567,6 @@
 
 - Krok 4. Unieważnienie indeksów powiązano z utworzeniem każdej nowej siatki. Test obejmuje odtworzenie pomocniczej siatki podczas działania castera. Render clear poprzedniej rewizji zakończył się powodzeniem.
 - Następny krok po trwającym przebiegu `validate.ps1 -Phase after`: sprawdzić XML i potwierdzić finalny clear, następnie uruchomić cztery testy budżetowe przez `wgpy.cmd`.
+
+- Krok 5. Win64 EditMode 78 PASS / 3 pominięte i PlayMode 19 PASS / 3 pominięte, bez niepowodzeń. Oba nowe testy mają 0 `GC.Alloc`. Obejrzano 4 pary PNG, statystyki geometrii, cienia i lusterek są zgodne. Końcowy player jest w budowie.
+- Następny krok: `Get-Content artifacts/codex-gc-hotpath-s25/after/metrics/pc-report.md`, potem `pwsh -NoProfile -File artifacts/codex-gc-hotpath-s25/validate.ps1 -Phase after -SkipPlayer -SkipTests` i bramki GIS.
