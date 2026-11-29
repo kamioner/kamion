@@ -560,3 +560,6 @@
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/audio/clip_audit.py --output artifacts/codex-audio-levels-s25/klipy.csv
 - Krok 2. Skrypt przeskanował 398/398 WAV (pełna inwentaryzacja), 217 pętli i 6 cykli wycieraczek. 398/398 importerów zgodnych z regułami, bez poprawek metadanych. Zapisano pomiary i SHA-256 w klipy.csv.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- Krok 3. Cztery obowiązkowe bramki GIS zaliczone (62/62). Sprawdzono SHA-256 wszystkich 398 źródeł oraz wybrane true peak niezależnie w FFmpeg. Bez zmian WAV i `.meta`.
+- Następny krok: `Get-Content artifacts/codex-audio-levels-s25/WYNIKI.md` i sprawdzenie zgodności kopii dowodów po eksporcie.
