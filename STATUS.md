@@ -618,3 +618,5 @@
 ## codex-monument-notice-s25
 - Krok 1. Przeczytano zasady i ADR 0010–0012, 0022, 0261, 0320. Importer tworzy materiały z manifestu; wśród 338 definicji streetscape tylko monument_notice brakuje w manifeście Tykocina. Skan 128 GLB wykrył użycie tego ID w jednym wariancie oraz 63 rozbieżności SHA względem manifestu.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streetscape/export_unity_materials.py` po dodaniu eksportera i obsługi brakujących definicji.
+- Krok 2. Eksporter zapisał 338 definicji. RegionImporter tworzy materiał z katalogu tylko przy odwołaniu do ID spoza manifestu. Test zgodności GIS 1/1 PASS. Zachowano cztery archiwalne kadry High oraz wpis o awarii fali 18.
+- Następny krok pod slotem heavy i z shimem wgpy: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High`.
