@@ -594,3 +594,6 @@
 
 - Krok 1. Przeczytano reguły i ADR-y. Ustalono migawkę 620d15cfb, obejmującą 19 scaleń z pierwszego rodzica main od 09:30. W chwili ustalania zakresu main różnił się od worktree wyłącznie przez HANDOVER.md.
 - Następny krok: git diff ee79f71c1^1 620d15cfb -- scripts tools game/Assets/_Project artifacts/regen-wave-17-s25
+
+- Krok 2. Przejrzano różnice scaleń. Cztery bramki GIS i tests/dist zakończyły się łącznie 122 passed w 83,72 s, exit 0.
+- Następny krok: pwsh -NoProfile -File artifacts/codex-review-day29-s25/repro.ps1
