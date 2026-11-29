@@ -596,3 +596,6 @@
 
 - Krok 5. Cztery bramki GIS: 62 PASS, 0 FAIL, 0 SKIP. Skan logów Unity: 0 błędów kompilacji C# i shaderów gry, 3 oczekiwane komunikaty z uszkodzonego shadera testowego.
 - Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase before -Step Materials
+
+- Krok 6. Wygenerowano tekstury PBR Medium do lokalnego importu. Cofnięto zapisy generatora w śledzonych manifestach. 64/64 wejściowych GLB High zgadza się z SHA-256 manifestu.
+- Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase before -Step Import
