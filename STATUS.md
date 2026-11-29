@@ -527,3 +527,6 @@
 
 - Krok 2. Uzupełniono instrukcję o klakson w HUD, `U`, przypisanie wycieraczek na padzie, panel dostępny od Boot i domyślnie włączone dolne szkła. Prefab TRAKT odtworzono lokalnie, kadry PRZED są w toku.
 - Następny krok: `git diff --check -- game/Assets/_Project/Gameplay/TruckAudioController.cs` po zastąpieniu TODO uzasadnieniem obejmującym wygaszanie aktuatora.
+
+- Krok 3. Visual QA PRZED High PC dało po jednym kadrze DrivingLab dla clear i overcast. Zastąpiono TODO komentarzem o opóźnieniu aktuatora i oknie wyciszenia ADR 0176. Zmiana C# dotyczy wyłącznie komentarza. Cofnięto automatyczne zapisy Unity w ustawieniach i metadanych WAV.
+- Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'PadKeyboardInputTests;PcSettingsTests;HudRedesign0283Tests;AudioCuesTests'`, następnie PlayMode i kadry PO.

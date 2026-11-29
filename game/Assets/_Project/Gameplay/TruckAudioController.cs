@@ -147,9 +147,9 @@ namespace Game.Gameplay
         public float Load => vehicle != null && vehicle.Initialized ? Mathf.Clamp01((float)vehicle.Model.Engine.LastLoad) : 0f;
         public float Throttle => vehicle != null && vehicle.Initialized ? Mathf.Clamp01((float)vehicle.Model.ThrottleDemand) : 0f;
         /// <summary>
-        /// Engine-brake activation for the sound. Muted while the AMT is mid-shift: the upshift synchronisation brake
-        /// (ADR 0134) and the decaying actuator state must not play the exhaust-brake roar for a few frames at every
-        /// upshift. TODO(lider, after truck-feel merge): gate on <c>Amt.SyncBrakeRequest</c> instead of the shift states.
+        /// Engine-brake input for the audio loop. <c>Amt.SyncBrakeRequest</c> can clear in ShiftSync while the actuator
+        /// state from the synchronisation brake is still decaying (ADR 0134). Keep the input muted through ShiftEngage,
+        /// over the same shift window used by the engine-brake event detector (ADR 0176).
         /// </summary>
         public float EngineBrake
         {
