@@ -170,8 +170,15 @@ tekst Apache 2.0; Unity („Gra stworzona w Unity”).
 | B3 | ElevenLabs SFX v3 (plan płatny Pro, dźwięki w buildzie) | P1: Service-Specific Terms SFX `UNVERIFIED` (R-P1-4) | odczytać warunki przed sprzedażą; ujawnić AI w ankiecie Steam i na itch.io |
 | B4 | Fab / Quixel Megascans (Fab Standard License) | P1: pełny EULA nieprzeczytany (R-P1-5); w buildzie tylko gdy pliki lokalne obecne przy buildzie | przed sprzedażą przeczytać EULA na koncie; `build.json`/`Kamion.content.json` pokazuje, czy trafiły |
 | B5 | Pakiety Unity (URP — Unity Companion License, Burst, Input System…) | P1: licencje i ewentualne „Third Party Notices” silnika `UNVERIFIED` (R-P1-3) | lider na maszynie z Unity: `Library/PackageCache/*/LICENSE.md` → rejestr i `attributions.txt` |
-| B6 | GUGiK CC BY 4.0 + art. 40a Pgik w jednej bazie z ODbL | P1 przegląd prawny (R-P1-1) | przed sklepem |
+| B6 | GUGiK CC BY 4.0 + dane udostępniane na podstawie Pgik w bazie z ODbL | P1 przegląd prawny (R-P1-1) | KNAV v2 identyfikuje źródła, odbiór danych mieszanych przed sklepem (ADR 0356) |
 | B7 | Odwzorowanie realnych obiektów (swoboda panoramy) | P1 (R-P1-6) | przegląd prawny; bez logo/marek (zasada 8) |
+
+**Eksport KNAV dla §4.6 ODbL.** Po wygenerowaniu KNAV v2 uruchom
+`scripts/export-odbl-derivative.py --assets-root <kopia Assets z buildu> --output <plik.zip>`.
+Starsze pliki v1 wymagają najpierw regeneracji przez `tools/ui/build_nav_map.py --region <id>`.
+W ZIP zostają drogi i trasa startowa wraz z ich danymi mieszanymi oraz obrysy OSM. Samodzielne obrysy BDOT10k
+pozostają w zasobach gry. Manifest podaje źródła, liczbę pominiętych obrysów, atrybucje i hashe wejścia
+oraz wyjścia dla KNAV. [ADR 0356](adr/0356-knav-zrodla-osm-bdot10k.md)
 
 **Unity Personal — ekran powitalny**: Unity 6 pozwala użytkownikom Personal wyłączyć lub zmienić ekran „Made with Unity”
 („Added the option on Unity Personal to disable or customize the Made with Unity splash screen”; dla edytorów sprzed

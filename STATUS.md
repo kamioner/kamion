@@ -576,3 +576,6 @@
 
 - Krok 2. KNAV v2 zapisuje źródło dróg, obrysów i sekcji trasy. Czytnik obsługuje v1 i v2. Eksport usuwa obrysy BDOT10k i zapisuje atrybucje, statystyki oraz SHA-256. Testy Pythona 29/29 PASS. Testy EditMode zapisane jako UNVERIFIED.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_effective_graph_readers.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Python 140/140 PASS, w tym cztery bramki GIS. Dwie próbki zachowały bajty danych gry po usunięciu znaczników v2. Z eksportu wydzielono 1 433 samodzielne obrysy BDOT10k. Dodano ADR i raport w artifacts/codex-bdot-split-s25.
+- Następny krok lidera po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavMapSourceTests`, potem visual QA i eksport z Assets wydania.
