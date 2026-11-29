@@ -590,3 +590,6 @@
 - Następny krok: powtórz pod slotem heavy `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter '^Game\.Tests\.AudioLayersTests\.'` przy źródłowych WAV i manifeście z `bf574ce99`.
 - Krok 4. PlayMode na źródłowych WAV powtórzył wynik 5/6 i identyczny stos niepowodzenia. Przywrócono skorygowane WAV i manifest oraz cofnięto zapisy importera.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Krok 5. Cztery bramki GIS: 62/62. Dodatkowo potwierdzono 49 identycznych nagłówków PCM, 100 zgodnych sum w manifeście GPS, 217 identycznych szwów i brak przekroczeń w dodatkowym odczycie FFmpeg dla 49 klipów.
+- Krok 6. Obejrzano PNG przebiegów, skopiowano i porównano sumy 14 artefaktów, w tym WYNIKI.md z tabelą 49 klipów. EditMode i High clear/overcast poza zakresem dozwolonych uruchomień Unity. Odsłuch kabiny i pomiar miksu UNVERIFIED.
+- Następny krok dla lidera: git diff --stat bf574ce99..codex-audio-peaks-s25
