@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import importlib.util
 import io
 import json
 import re
@@ -11,6 +12,11 @@ import zipfile
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+ROUTE_GRAPH_SOURCE = SCRIPT_DIR.parent / "tools/worldgen/navgraph/build_route_graph.py"
+graph_spec = importlib.util.spec_from_file_location("kamion_route_graph", ROUTE_GRAPH_SOURCE)
+route_graph = importlib.util.module_from_spec(graph_spec)
+graph_spec.loader.exec_module(route_graph)
+
 NAV_DIR = Path("_Project/UI/Resources/CabDisplay/Nav")
 STREAM_DIR = Path("_Project/World/Runtime/Streaming/Resources/WorldStreaming")
 JSON_ASSETS = {
@@ -173,8 +179,13 @@ def collect_assets(assets_root):
         version = struct.unpack_from("<H", data, 4)[0] if len(data) >= 6 else 0
         if not is_route and data[:4] == b"KNAV" and version == 1:
             raise ValueError(f"KNAV v1 has no source markers: {source.name}; regenerate with tools/ui/build_nav_map.py")
-        if data[:4] != kind.encode("ascii") or version not in ((1, 2) if is_route else (2,)):
+        if data[:4] != kind.encode("ascii") or version not in (route_graph.SUPPORTED_VERSIONS if is_route else (2,)):
             raise ValueError(f"unexpected {kind} header/version: {source.name}")
+        if is_route:
+            try:
+                route_graph.parse(data)
+            except ValueError as exc:
+                raise ValueError(f"{source.name}: {exc}") from exc
         regions[kind].add(source.stem.removesuffix("_route") if is_route else source.stem)
         assets[NAV_DIR / source.name] = (data, kind, version)
     if not regions["KNAV"] or regions["KNAV"] != regions["KRTG"]:

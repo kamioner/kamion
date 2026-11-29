@@ -49,6 +49,8 @@ odróżnia dwóch buildów; (c) skróty `Kamion-knyszyn.cmd` / `Kamion-knyszyn-w
    tą samą funkcją (import `postbuild-windows.py`) i porównuje z `build-id.json` — niezgodność = exit 2 („Kamion_Data
    zmienione po buildzie”); brak `build-id.json` (build sprzed ADR) → generowany i dokładany do zipu z ostrzeżeniem.
    `build-id.json` jedzie w paczce (gra testera pokazuje skrót).
+   Rejestrator pomiarów PC i kroki Measure/Summary buildu #11 sprawdzają pełny hash manifestu
+   i jego skrót przy pomocy `postbuild-windows.py --check`, zanim użyją tożsamości playera.
 
 ### (c) Skróty startu
 8. `Kamion-okno.cmd` (menu w oknie 1600×900) + `Kamion-<region>.cmd` (`-scene <region>`, okno 1600×900) **dla każdego

@@ -28,13 +28,20 @@ function Get-PcMetricsLaunchArguments {
 }
 
 function Get-PcMetricsBuildIdentity([string]$ExePath) {
-    $buildIdPath = Join-Path (Split-Path $ExePath -Parent) 'build-id.json'
-    $buildId = $null
-    try { $buildId = Get-Content -LiteralPath $buildIdPath -Raw -ErrorAction Stop | ConvertFrom-Json }
-    catch { } # Builds before ADR 0276 can still be measured.
+    $buildDir = Split-Path $ExePath -Parent
+    $verified = $null
+    # Builds before ADR 0276 can still be measured without a content identity.
+    if (Test-Path -LiteralPath (Join-Path $buildDir 'build-id.json')) {
+        $postbuild = Join-Path $PSScriptRoot 'postbuild-windows.py'
+        $result = & uv run --no-project python $postbuild --check -- $buildDir
+        if ($LASTEXITCODE -ne 0) {
+            throw "Cannot verify Kamion_Data against build-id.json in '$buildDir'. Use the original player folder or rebuild."
+        }
+        $verified = $result | ConvertFrom-Json
+    }
     [ordered]@{
         exeSha256 = (Get-FileHash -LiteralPath $ExePath -Algorithm SHA256).Hash.ToLowerInvariant()
-        buildGitSha = $buildId.gitSha
-        contentHash = $buildId.contentHash
+        buildGitSha = $verified.gitSha
+        contentHash = $verified.contentHash
     }
 }
