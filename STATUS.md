@@ -576,3 +576,5 @@
 - Nastepny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_buildings_r8.py tests/gis/test_dk19_qa_s24.py tests/gis/test_dojind_0196.py tests/gis/test_knyszynska_0208.py tests/gis/test_map_plan_0278.py
 - Krok 3. Zapisano zrodlo siatki w testowym buforze, aby sprawdzac powierzchnie zjazdu bez pionowych bokow. Dodatkowa regresja z HEAD po fali 16: uzupelniono verify dla median_sward Jeronik i sprawdzono obie drogi w grafie. Test zjazdu i trzy przypadki planu: 4/4.
 - Nastepny krok: Get-Content artifacts/codex-gis-7fail-s25/logs/export-seed-1.log -Tail 30
+- Krok 4. Raport fidelity C: roznice w overrides.yaml, roads/build_world.py i roads/meshing.py. Fizyczny chunk C 0_0 i NMT maja hashe zgodne z manifestem fali 15. Wyjsciow probe przerwano, bo blokada zapisu odciela pliki tymczasowe SciPy. Dwie proby z osobnymi plikami tymczasowymi sa uruchomione kolejno z seedami 1 i 2.
+- Nastepny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-gis-7fail-s25/compare-exports.py
