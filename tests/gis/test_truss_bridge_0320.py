@@ -9,6 +9,7 @@ import yaml
 
 from roads import meshing as M
 from streetscape import buildings_mesh as BM
+from streetscape import materials as MAT
 from streetscape.furniture import SurfaceTop
 from streetscape import monument_kit as MK
 from streetscape import truss_bridge as TB
@@ -281,7 +282,19 @@ def test_tykocin_square_objects():
     assert gilt[:, 0].mean() < TY.MONUMENT_EN[0] - 0.6 and gilt[:, 1].mean() < TY.MONUMENT_EN[1] - 0.3
     assert gilt[:, 2].max() - 104.0 > r["monument"]["height_m"] - 0.3
     low = {m for layer, m, *_ in buf.parts if layer == "buildings_low"}
-    assert not low & {TY.GILT, TY.IRON, TY.STONE, "bench_wood"}
+    assert not low & {TY.GILT, TY.IRON, TY.STONE, TY.PLATE, "bench_wood"}
+    notice_v, notice_t = next((v, t) for layer, m, v, t, _ in buf.parts if layer == "buildings" and m == TY.PLATE)
+    normal = np.cross(notice_v[notice_t[:, 1]] - notice_v[notice_t[:, 0]],
+                      notice_v[notice_t[:, 2]] - notice_v[notice_t[:, 0]])
+    assert (normal[:, :2] @ TY.MONUMENT_FORWARD > 0).all()
+    ink = buf.cols[("buildings", TY.PLATE)]
+    assert (ink[:, 3] == 1).all() and len(np.unique(ink[:, :3], axis=0)) >= 8
+    spec = json.loads((ROOT / "art-source/world/materials/materials_spec.json").read_text(encoding="utf-8"))
+    notice_material = MAT.M[TY.PLATE]
+    assert notice_material["facade_tint"] and spec["sets"][notice_material["texture_set"]]["kind"] == "modulation_set"
+    paper = ink[::4, 0] == .40
+    page_centres = np.sort(notice_v.reshape(-1, 4, 3)[paper, :, 0].mean(1) - TY.MONUMENT_EN[0])
+    assert np.allclose(page_centres, [-1.92, -1.40, -.226, .226, 1.91])
     # weathering / wear travels in COLOR_0 (a = 1) on the stone, the bench wood and the flowers - in both LODs
     for layer in TY.LAYERS:
         for mat in (TY.SAND, TY.WOOD, TY.FLOWERS):
@@ -298,7 +311,6 @@ def test_tykocin_square_objects():
 def test_tykocin_square_planters_flowers_benches_fix_s24():
     """plaza-barn-fix-s24 (critic s24 day 27): small boxes (0.8-1.0 m) in a ring of 8-10 inside the chain, carmine
     begonia domes over the rim (blossom dominant, no grey-violet), two wood finishes on the benches."""
-    from streetscape import materials as MAT
     assert 8 <= len(TY.MONUMENT_PLANTERS) <= 10
     for hl, hw, h, fh in (TY.MONUMENT_BOX, TY.EDGE_BOX):
         assert 0.80 <= 2 * (hl + 0.014) <= 1.00 and 2 * hw <= 0.5 and h <= 0.40 and 0.15 <= fh <= 0.30

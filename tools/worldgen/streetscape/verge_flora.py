@@ -262,6 +262,91 @@ def ditch_colours(col, hf, secs, report=None):
     return c
 
 
+def median_colours(col, hf, origin, overrides, guardrail_runs, carriage, report, parts=()):
+    """Paint pockets of damp and dry sward between paired ground rails, on terrain and its verge ribbons."""
+    import shapely
+    from shapely.geometry import LineString
+
+    from .vegetation import _vnoise as ground_noise
+
+    pairs = [o["ways"] for o in overrides if o.get("kind") == "median_sward"]
+    if col is None or not pairs:
+        return col
+    rails = []
+    for run in guardrail_runs:
+        pts = np.asarray(run["pts"])
+        if len(pts) >= 2:
+            rails.append((run["key"], LineString(pts[:, :2]), not pts[:, 3].any()))
+
+    # The rail emitter puts the grass side on the right of the emitted post line.
+    # WORKING_VALUE: an 8 m reach handles this narrow separator; inset the paint
+    # from the posts by 0.65 m and leave a fade at the ends of the paired runs.
+    swaths = {}
+    for key, line, on_ground in rails:
+        if on_ground and key.endswith(":median"):
+            way = key.split(":")[1]
+            swaths.setdefault(way, []).append(line.buffer(-8.0, single_sided=True))
+    patches = []
+    for a, b in pairs:
+        left = shapely.union_all(swaths.get(f"w{a}", []))
+        right = shapely.union_all(swaths.get(f"w{b}", []))
+        patches.append(left.intersection(right))
+    corridor = shapely.union_all(patches).buffer(-.65)
+    if not corridor.is_empty:
+        keepout = [line.buffer(.65) for _, line, _ in rails if line.distance(corridor) < .65]
+        corridor = corridor.difference(shapely.union_all([carriage.buffer(.75), *keepout]))
+    stats = report["median_sward"] = {"area_m2": round(corridor.area, 1), "nodes": 0, "verge_vertices": 0}
+    if corridor.is_empty:
+        return col
+
+    x, y = origin
+    boundary = corridor.boundary
+    shapely.prepare(corridor)
+
+    def tones(e, n):
+        fade = np.minimum(shapely.distance(shapely.points(e, n), boundary) / .65, 1.0)
+        damp, dry = np.array([
+            [ground_noise(x + a, y + b, 4.5, "median-damp"), ground_noise(x + a, y + b, 2.3, "median-dry")]
+            for a, b in zip(e, n)
+        ]).T
+        return fade * .43 * np.clip((damp - .38) / .62, 0, 1), fade * .48 * np.clip((dry - .45) / .55, 0, 1)
+
+    # A MEDIAN_RURAL ribbon can cover the entire terrain strip in a tight separator.
+    # The visible ribbon gets the same pockets as a tint of its existing grass set.
+    prefixes = tuple(f"c:w{way}:" for pair in pairs for way in pair)
+    for p in parts:
+        if (p.layer != "road" or p.mat != "verge_grass" or p.COL is not None
+                or not p.src.startswith(prefixes) or p.src.endswith(":vg")):
+            continue
+        e, n = p.V.T[:2]
+        used = np.unique(p.T)
+        active = used[shapely.contains_xy(corridor, e[used], n[used])]
+        if not len(active):
+            continue
+        damp, dry = tones(e[active], n[active])
+        p.COL = np.full((len(p.V), 4), .5, dtype=np.float32)
+        p.COL[active, :3] = 0.5 * (1.0 + np.outer(damp, [-.90, -.75, -1.0]) + np.outer(dry, [.19, .06, -.22]))
+        p.COL[:, 3] = 0.0
+        p.COL[active, 3] = 1.0
+        stats["verge_vertices"] += len(active)
+
+    xmin, ymin, xmax, ymax = corridor.bounds
+    i = np.arange(max(0, math.ceil(xmin - hf.x0)), min(col.shape[1], math.floor(xmax - hf.x0) + 1))
+    j = np.arange(max(0, math.ceil(hf.y1 - ymax)), min(col.shape[0], math.floor(hf.y1 - ymin) + 1))
+    ii, jj = np.meshgrid(i, j)
+    e, n = hf.x0 + ii, hf.y1 - jj
+    active = shapely.contains_xy(corridor, e, n) & (col[jj, ii, 2] <= .8)
+    i, j, e, n = ii[active], jj[active], e[active], n[active]
+    if not len(e):
+        return col
+    damp, dry = tones(e, n)
+    c = np.array(col, copy=True)
+    c[j, i, 1] = np.minimum(1.0, c[j, i, 1] + damp)
+    c[j, i, 2] = np.minimum(.8, c[j, i, 2] + dry)
+    stats["nodes"] = int(np.count_nonzero((c[j, i] != col[j, i]).any(axis=1)))
+    return c
+
+
 # ------------------------------------------------------------------------------------------------ geometry
 def _fol(nrm, occ):
     n = np.asarray(nrm, float)

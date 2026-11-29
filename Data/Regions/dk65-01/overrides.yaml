@@ -2,6 +2,11 @@
 # region-local E/N (origin EPSG:2180 769803, 596223) or EPSG:2180 where the key says so. Sources: GUGiK orthophoto
 # 2024 0.25 m (Data/raw/derived/dk65-01/ortho_0p25m.tif), BDOT10k 2002, LoD1 2024. No lettering, no brands.
 overrides:
+  - id: s8-jeroniki-median-sward
+    kind: median_sward
+    ways: [183639794, 305447699]
+    reason: "Wave 15 P2: broken-up grass tones between the two existing ground barriers at s8-corner-eye."
+    confidence: "WORKING_VALUE (patch sizes and contrast)"
   # ---------------------------------------------------------------- Szosa Knyszyńska (D64 route), cross-section
   # Read off the straightened strip of the 2024 orthophoto along route_start.json (artifacts/dk65-corridor-0205/
   # ortho/route_strip.jpg, route_zoom_s200.jpg; lateral scale 0.25 m/px, reading +-0.3 m): asphalt 6.1 m wide
