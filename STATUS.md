@@ -564,3 +564,6 @@
 
 - Krok 3. Sklasyfikowano 139 pominięć referencyjnych w 9 grupach. XML sprzed odtworzenia TRAKT wykazuje 28 dodatkowych pominięć na brak prefabu, materiałów lub innych zasobów ciężarówki. Potwierdzono pięć kafli `noStart` i wycofanie emisji `garden_canopy_width` w ADR 0163.
 - Następny krok po zakończeniu przebiegu przed: `Get-Content artifacts/codex-skipped-tests-s25/before/exit-codes.txt`, potem zmiany testów noStart, kanałów lakieru i importu starszego JSON-u.
+
+- Krok 4. Pełny lokalny Win64 przed zmianami jest zgodny z referencją: EditMode 1636 PASS / 122 pominięte, PlayMode 215 PASS / 17 pominiętych, oba bez błędów. Visual QA DrivingLab High: po jednym PNG clear i overcast.
+- Następny krok: wprowadzić poprawki i uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'GardenCanopyWidthTests;CarPaintMaterialTests;StartClearanceTests'` pod slotem heavy.
