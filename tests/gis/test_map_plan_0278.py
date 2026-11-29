@@ -208,11 +208,19 @@ def test_authored_files_present_and_consistent(rid):
     assert "authored_override" in rt["provenance"]
     ov = yaml.safe_load((d / "overrides.yaml").read_text(encoding="utf-8"))["overrides"]
     for o in ov:
-        need = {"id", "reason", "confidence", "verify"} | (set() if o.get("kind") == "facade_rules" else {"target"})   # facade_rules = region-wide opt-in, no target (props-fix-s24)
-        assert need <= set(o), (rid, o.get("id"))
+        assert {"id", "reason", "confidence", "verify"} <= set(o), (rid, o.get("id"))
+        if o.get("kind") == "median_sward":
+            graph = json.loads((d / "roads.graph.json").read_text(encoding="utf-8"))
+            ways = {e["osm_way"] for e in graph["edges"]}
+            assert len(set(o["ways"])) == len(o["ways"]) == 2 and set(o["ways"]) <= ways, o["id"]
+        elif o.get("kind") != "facade_rules":  # ADR 0238: opt-in at tile scope
+            assert "target" in o, (rid, o["id"])
     built = (d / "region.yaml").exists()
     if not built:
-        assert ov == []                                                         # definition: nothing measured yet
+        # ADR 0238: the regional roof-weathering opt-in needs no built or measured features.
+        for o in ov:
+            assert o.get("kind") == "facade_rules" and o.get("roof_weathering") is True, o["id"]
+            assert set(o) == {"id", "kind", "roof_weathering", "reason", "confidence", "verify"}, o["id"]
         assert not any((d / f).exists() for f in ("roads.graph.json", "terrain.json", "buildings.geojson",
                                                   "build_manifest.json", "route_start.json", "generated"))
         return

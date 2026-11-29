@@ -114,12 +114,15 @@ def test_overrides_are_explained_and_target_existing_edges():
     g = _graph(RID)
     ways, edges = {e["osm_way"] for e in g["edges"]}, {e["id"] for e in g["edges"]}
     ov = _overrides(RID)
-    assert len(ov) >= 4
+    region_policies = {"lamp_policy", "facade_rules"}  # ADR 0216 and 0238
+    assert sum(o.get("kind") not in region_policies for o in ov) >= 4
     for o in ov:
         assert o["reason"].strip() and o["confidence"] and o["verify"]
-        if o.get("kind") == "lamp_policy":          # ADR 0216: region-wide policy, no edge target
+        if o.get("kind") in region_policies:
+            assert "target" not in o, o["id"]
             continue
         t = o["target"]
+        assert t.get("osm_way") or "edge" in t, o["id"]
         assert all(w in ways for w in t.get("osm_way", [])), o["id"]
         assert "edge" not in t or t["edge"] in edges, o["id"]
 

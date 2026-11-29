@@ -18,7 +18,7 @@ class _Buf:
 
     def add(self, layer, mat, V, UV, T, **kw):
         self.parts.append(SimpleNamespace(layer=layer, mat=mat, V=np.asarray(V, float), UV=np.asarray(UV, float),
-                                          T=np.asarray(T).reshape(-1, 3), COL=kw.get("COL")))
+                                          T=np.asarray(T).reshape(-1, 3), COL=kw.get("COL"), src=kw.get("src", "")))
 
 
 class _Line:
@@ -31,10 +31,10 @@ class _Line:
         return float(q[0] + self.length / 2), float(q[1] + 3.0)
 
 
-def _chain(L=200.0, t_a=0.0, t_b=0.0, hw=3.0, kind=0, h=0.13):
+def _chain(L=200.0, t_a=0.0, t_b=0.0, hw=3.0, kind=0, h=0.13, mat=1):
     line = _Line(L)
     n = len(line.s)
-    side = lambda: {"kind": np.full(n, kind), "mat": np.full(n, 1), "h": np.full(n, h)}       # noqa: E731
+    side = lambda: {"kind": np.full(n, kind), "mat": np.full(n, mat), "h": np.full(n, h)}     # noqa: E731
     c = SimpleNamespace(id="c:w1:1-2", line=line, meta={}, t_a=t_a, t_b=t_b, length=L, bridge=None, roundabout=False,
                         hw=np.full(n, hw), side={"L": side(), "R": side()})
     c.idx = lambda s: int(np.clip(round(s), 0, n - 1))
@@ -112,20 +112,23 @@ def test_fence_keeps_clear_of_door_steps_and_garage_doors():
 def test_driveway_strip_is_clear_of_the_carriageway_and_the_kerb():
     """Review 0114 P1-r8-a / b: pavers lay on the asphalt, the kerb pierced them, the strip edge was a staircase."""
     from streetscape import plots as PL
-    footprint, carriage = box(-100, -9, 100, 0), box(-100, -9, 100, -2.5)       # 2.5 m of footway / verge behind the kerb
-    net = SimpleNamespace(chains=[_chain()])
+    from roads.network import WALK_MATS
+    footprint, carriage = box(-100, -9, 100, 0), box(-100, -9, 100, -2.5)       # 2.5 m of verge behind the kerb
+    net = SimpleNamespace(chains=[_chain(mat=WALK_MATS.index("verge_grass"))])
     blds = _houses(2)
     src = {"osm": {"ways": []}, "bdot10k": {}}
     bpoly = shapely.union_all([b["poly"] for b in blds])
     line = net.chains[0].line
+    line.p[:, 1] = -5.5
     line.project = lambda q: (float(q[0] + 100.0), float(q[1] + 5.5))           # kerb line at y = -2.5, half width 3
     rp = PL.region_plan(blds, footprint, carriage, [], src, (0.0, 0.0), bpoly, net=net)
     PL.paved_items(rp, footprint, bpoly, [])
     buf, rep = _Buf(), {}
     surf = SimpleNamespace(top=lambda x, y: 100.0 if -9.0 <= y <= 0.0 else float("nan"))
     PL.build(buf, rp, lambda q: 100.0, surf, rep)
-    strips = [p for p in buf.parts if p.layer == PL.GROUND_LAYER and p.mat == PL.DRIVE_MAT]
-    assert strips and rep["plots"]["verge_overlays"] == rep["plots"]["drives"] > 0
+    strips = [p for p in buf.parts if p.layer == PL.GROUND_LAYER and p.src.endswith(":verge")]
+    assert len(strips) == rep["plots"]["verge_overlays"] == rep["plots"]["drives"] > 0
+    assert {s.mat for s in strips} <= {PL.DRIVE_MAT, PL.DRIVE_GRAVEL_MAT}
     kerbed = carriage.buffer(PL.KERB_BAND_M - 0.01)
     for s in strips:
         tri = s.V[s.T][:, :, :2]

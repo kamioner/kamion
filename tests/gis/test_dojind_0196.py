@@ -1,6 +1,6 @@
 """ADR 0196 - plant at Kuronia 2 as a dark hall with low annexes, authored wall gates, run-off streaks that do not
 repeat per period, runway paint and the `krywlany_runway` place camera. All of it is opt-in: the reference region C
-has none of the overrides, so its output cannot change (asserted on the data and on the no-table code path)."""
+has none of the ADR 0196 overrides (asserted on the data and on the no-table code path)."""
 import json
 import sys
 from pathlib import Path
@@ -15,7 +15,6 @@ sys.path.insert(0, str(REPO / "tools" / "worldgen" / "roads"))
 
 DOJ = REPO / "Data" / "Regions" / "bialystok-dojlidy"
 C = REPO / "Data" / "Regions" / "bialystok-industrial-c"
-NEW_KINDS = {"wall_gates", "facade_rules", "runway_markings"}
 ORIGIN = (780043.0, 590079.0)
 
 
@@ -23,8 +22,13 @@ def _ov(d):
     return (yaml.safe_load((d / "overrides.yaml").read_text(encoding="utf-8")) or {}).get("overrides", [])
 
 
+def _is_0196(o):
+    return (o["id"].startswith("kuronia2-") or o.get("kind") in {"wall_gates", "runway_markings"}
+            or (o.get("kind") == "facade_rules" and "runoff_shuffle" in o))
+
+
 def test_region_c_has_no_0196_overrides():
-    assert not [o["id"] for o in _ov(C) if o.get("kind") in NEW_KINDS]
+    assert not [o["id"] for o in _ov(C) if _is_0196(o)]
     assert not (C / "control_cameras_place.authored.json").exists()
 
 
@@ -202,7 +206,7 @@ def test_kuronia2_is_a_dark_hall_with_low_light_annexes():
     rosti = blds["bdot:2BE4B431-BC59-1BF0-E053-CC2BA8C0D140"]
     assert len(rosti["gates"]) == 2 and all(b.get("runoff_shuffle") for b in blds.values())
     for o in ov:
-        if o["id"].startswith("kuronia2-") or o.get("kind") in NEW_KINDS:
+        if _is_0196(o):
             assert o.get("reason") and o.get("confidence") and o.get("verify"), o["id"]
             assert "ravilor" not in json.dumps(o) and "osti " not in o["reason"]   # no brands in the data
 

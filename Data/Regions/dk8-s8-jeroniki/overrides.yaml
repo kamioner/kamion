@@ -9,6 +9,7 @@ overrides:
     ways: [183639794, 305447699]
     reason: "Wave 15 P2: broken-up grass tones between the two existing ground barriers at s8-corner-eye."
     confidence: "WORKING_VALUE (patch sizes and contrast)"
+    verify: "High clear and overcast at s8-corner-eye: grass variation stays between the two ground barriers."
   - id: dk8-median-rural
     target: {osm_way: [223394828, 825177457, 303988444, 303988445, 197904075, 889307875, 685399521, 685398186, 825177452, 1530059183, 1567973365, 1379858308]}
     reason: >-
