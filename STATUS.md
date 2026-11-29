@@ -590,3 +590,6 @@
 
 - Krok 3. Pełny EditMode Win64: 1662 PASS, 0 FAIL, 105 SKIP, 0 inconclusive. Wszystkie pominięcia dotyczą scen lub zasobów świata spoza Git. PlayMode uruchomiony szeregowo z tego samego worktree.
 - Następny krok: pwsh artifacts/codex-main-verify2-s25/read-results.ps1 -Phase before
+
+- Krok 4. Pełny PlayMode Win64: 217 PASS, 0 FAIL, 17 SKIP, 0 inconclusive. Oba przebiegi Unity exit 0.
+- Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase before -Step GIS
