@@ -1,0 +1,49 @@
+c028de959 Merge codex-build11-preflight-s25: preflight #11 (slot fail-fast, tożsamość EXE, lista odbioru)
+12b912337 Merge codex-settings-ui-s25: szkła klasy IV (opcja, domyślnie ON) + przypisania w Boot
+df1fd09ef Merge codex-impostor-ultra-s25: albedo impostorow 4096 tylko Ultra (grupa mipmap TreeImpostorAlbedo, bias 2/1/1/0; QualitySettings przejrzane przez lidera)
+cc20fddd8 Merge codex-wave17-prep-s25: skrypty fali 17 (C) i reimport-all 54
+03db9575a Merge codex-hud-review-s25: lista klikow/odsluchu #11, braki, decyzje
+6f8b10024 Merge codex-tykocin-cams-s25: macierz odbioru #11 (kosciol, most, Rynek, kukurydza, wiszaca sosna) vqa-accept.ps1
+877103cb3 Merge codex-berberis-glow-s25: berberys URP Lit alpha clip (PlotKit czytal brakujace TEXCOORD_1 -> pomaranczowe/niebieskie przebarwienia)
+b60a2d2dd Merge codex-main-verify-s25: main Win64 EditMode 1703/0, PlayMode 228/0 (poprawka sciezki logu testu klaksonu), 0 bledow shaderow
+1d4730fe1 Merge codex-impostor-albedo-s25: analiza albedo impostorow 4096 (warianty A/B/C, +96 MiB/kafel)
+f84e9719c Merge codex-critic-wave15-s25: krytyk fali 15 (szwy PASS, berberys P1 regresja, brak kadrow kosciola/mostu)
+78c04571d Merge fala 15 (regen-wave-15-s25): 27 kafli — szwy 0 FAIL/1 UWAGA/96, kosciol+most+latarnie+bruk Tykocin, kukurydza, osadzanie roslin, berberys, cienie; pytest gis 3270/2 (stan galezi, naprawione w main)
+0159fb4f5 Merge codex-review-minor-s25: deterministyczny remis klepisk, krotkie pomosty bez ValueError (84/84)
+05154665c Merge codex-grounding-lod-s25: podstawy roslin siegaja terenu LOD 2/4/8 m (wiszace 3 360->0 dk65-07), EditMode 161/0
+929750152 Merge agy-uturn-krtg-s25: no_u_turn na drodze dzielonej w via zakazuje tylko zawracania (grafy bez zmian 0/54)
+e1597f614 Merge codex-review-s25b: recenzja 2 (osadzenie vs LOD terenu, no_u_turn w KRTG, remis klepisk, krotki most)
+a0c3ed5ac Merge codex-verge-clump-test-s25: skupiskowosc wrotyczu 2,32->2,63 (FORB_OUTSIDE 0,30), prog testu zachowany
+222b3475c Merge codex-barn-yard-p2-s25: klepiska, koleiny i chwasty przy budynkach gospodarczych (DC +0)
+1df037ea1 Merge codex-seam-driveway-p2-s25: podjazd docinany do obrysu chodnika (zeby 99->0), krawieznik narozny konczy sie lagodnie przy poboczu
+cef395430 Merge agy-facades-p2-s25: z-fighting przy kosciele Tykocin, weathering dachow miast, zacieki/cokol elewacji miejskich (testy 89/89; dokonczone przez lidera po limitach agy i Codex)
+0ce17471d Merge agy-heritage-lamp-s25: latarnia stylizowana lamp_heritage_4m (pastoral, 2 klosze) na Rynku Tykocina (10 wezlow OSM)
+a47efba32 Merge agy-rynek-p2-s25: bruk Rynku Tykocin bez mory (kafel 3,84 m, lagodne spoiny, makro-wariacja); latarnie stylizowane potwierdzone, brak prototypu
+b17236861 Merge agy-verge-garden-p2-s25: verge_flora klastry Poissona zamiast zolnierzykow, azurowe korony drzewek ogrodowych (DC +0, tris mniej)
+8d98196c8 Merge codex-wave16-prep-s25: skrypty fali 16 (27 kafli spoza fali 15)
+b4895d637 Merge agy-contact-shadow-s25: cienie kontaktowe kontenerow/aut mocniejsze, nowe pod paletami, koszami, stopami latarni (opcja A, bez SSAO)
+581c843a0 Merge agy-berberis-p1-s25: berberys krzaczasty z pedami, AO podstawy w COLOR_0 (-36 % tris), diagnoza AO overcast
+86f3d87b9 Merge codex-floating-plant-s25: osadzanie roslin/propsow na siatce 1 m (54 kafle: 19 089 nad / 15 788 pod -> 0/0), pien LOD1 sosny mlodej
+98211b1a0 Merge codex-maize-p1-s25: kukurydza bez kartonowych murow (przesuniecie/obrot/wysokosci kart, rzedniejacy brzeg, brak kep poza polem; -29 % tris pol)
+d9d40af30 Merge codex-tykocin-p1-s25: most na Narwi (laczniki chodnikow, skrzydla, belki), korpus kosciola Trojcy z LoD2 zamiast bloku 'office'
+3344b9fee Merge agy-critic-wave14-s25: krytyk fali 14 (4 FAIL, P1: most Tykocin, blok przy Rynku, kukurydza, wiszacy krzew, AO overcast, berberys)
+43066b71a Merge codex-csharp-review-fixes-s25: wspolny prog roslinnosci (DepthOnly twardy), sprzatanie klonow pierscienia odporne na wyjatki (EditMode 53/53)
+f716f587e Merge codex-gis-3fail-s25: 3 FAIL GIS fali 14 (testy wg ADR 0320/0352, tykocin-pavement-rules schema)
+9f3c26707 Merge agy-turn-restrictions-s25 (po fali 14)
+8a2165b87 Merge agy-props-carriageway-s25 (po fali 14)
+60fe24e3c Merge agy-poles-wires-s25 (po fali 14)
+b70e5e616 Merge codex-seam-steps-s25 (po fali 14)
+7579418b1 Merge agy-prop-colliders-s25 (EditMode Win64 zielone)
+e6134d5d8 Merge codex-horn-button-s25 (EditMode Win64 zielone)
+967679bcb Merge agy-sign-d51-s25: D-51, D-52, B-21, A-11, A-11a zgodne z rys. Dz.U. 2019 poz. 2311
+be1fadd54 Merge fala 14 (regen-wave-14-s25): 54/54 kafli, far_field High -29 %, WN 0 niepodpietych, seams 9 FAIL (naprawione w seam-steps -> fala 15), pytest gis 3201/3 FAIL (tykocin lawki, dojlidy krzewy, tykocin pavement override)
+08ca39b7f Merge agy-sign-codes-s25: 14 nowych twarzy znakow (A-3/4/5/11/11a/12a/17, B-21/31/35, D-4a/5/51/52), maxheight B-16
+a94147b1a Merge agy-build11-plan-s25: plan i measure.ps1 buildu #11
+d7bba232e Merge agy-wave15-props-s25: fala 15 +7 kafli (propsy na jezdni), wariant reimport-only
+68be4b260 Merge codex-city-budget-s25: frame_estimate zawyza 13-43 % vs runtime; city_budget_analysis.py
+53cb7b8e7 Merge agy-wave14-logs-s25: przeglad fali 14 (bez regresji, 8 kafli miejskich >2M High)
+b4452f8fa Merge codex-wave15-scope-s25: fala 15 — 19 kafli podstawowo (D94/oznakowanie DK19,S8,DK65, Sadowa, przewody, pomnik)
+82a71e6d6 Merge agy-seams-9fail-s25: 9 FAIL audytu szwow = realne uskoki na 37 szwach spoza seams.TILES
+53e72bb2c Merge codex-review-s25: recenzja s25 (4 wazne, 5 drobnych)
+8c8831b3a Merge codex-wave15-prep-s25: skrypty fali 15 (5 kafli podstawowo / 54 pelny), wgpy + unityWork
+2df09cefd Merge agy-monument-cloak-s25: Czarniecki r4 — barki, falgy delii, kolnierz, rekawy (Rynek LOD0 35 872/36 000)

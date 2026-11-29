@@ -535,3 +535,5 @@
 - Następny krok: git diff '2df09cefd^1' c028de959 -- scripts/build-windows.ps1 game/Assets/_Project tools/worldgen
 - Krok 3. Przejrzano C#, generatory i skrypty fal. Odtworzono utratę B-16 z przecinkiem, błędne normalne dekoracji latarni i pominięcie starego raportu przez -Resume. Obejrzano archiwalne Tykocin High przed/po w obu pogodach.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_plant_grounding.py tests/gis/test_signs_wave14_codes.py
+- Krok 4. Zestaw celowany GIS i nawigacji: 92/92 PASS, 66,26 s. Zapisano listę 49 scaleń i przypięto lokalizacje zgłoszeń do c028de959.
+- Następny krok: git diff --check HEAD -- STATUS.md artifacts/codex-review-day28-s25
