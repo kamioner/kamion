@@ -605,3 +605,6 @@
 
 - Krok 8. Obejrzano 12 kadrów High PC WorldC_High (po 6 clear i overcast). Widoczne właściwe różnice oświetlenia, brak różowych materiałów. Porównano Putry z ortofotem GUGiK oraz JRG2 ze zdjęciem 7197.
 - Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase after -Step Visual
+
+- Krok 9. Powtórzono i obejrzano kolejne 12 kadrów. Razem 24 PNG, maks. znormalizowany RMSE między parami 0,0000737786. Wszystkie osiem logów Unity bez błędów kompilacji C# i shaderów gry. Zapisano WYNIKI.md oraz dowody.
+- Następny krok lidera po imporcie scen wydaniowych i zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform All -BuildTarget Win64
