@@ -650,3 +650,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 ## codex-main-verify3-s25
 - Krok 1. Zweryfikowano czysty punkt wejścia aaa76d0c4. Zawiera wszystkie pięć wskazanych scaleń.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-verify3-s25`, potem Visual QA High clear i overcast dla DrivingLab.
+- Krok 2. Visual QA przed generacją: 4 PNG, dwie kamery w High PC, clear i overcast (oba wyjścia 0).
+- Następny krok po zajęciu slotu: `Game.Editor.Setup.TruckAssetBuilder.BuildBatch` i `Game.Editor.Setup.TrailerAssetBuilder.BuildBatch` w Unity Win64 batchmode.
