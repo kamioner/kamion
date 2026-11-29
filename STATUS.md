@@ -593,3 +593,6 @@
 
 - Krok 3. Wariant B generuje ZIP z kopii zasobów raportu buildu i wiąże ją SHA-256 z playerem. Dopisek ODbL w grze i notices. `--release` wymaga akceptacji zakresu bazy, danych mieszanych i dostępności ZIP dla wskazanego produktu.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene Boot -BuildTarget Win64 -Tier High -Pc -Lighting clear` i overcast po zajęciu slotu heavy, następnie build Win64 oraz `package-windows.py <build> --dry-run`.
+
+- Krok 3a. Obejrzano 16 PNG Boot High (przed i po, clear/overcast). Różnica pikseli w 8 parach: 0. Archiwum ODbL i notices są zastrzeżonymi nazwami pakowania, żeby starszy plik z folderu playera nie zdublował wpisu.
+- Następny krok: `uv run --no-project python scripts/package-windows.py <build> --dry-run` po zakończeniu budowania, potem osobne wywołania pytest dla GIS i atrybucji (pliki `conftest.py` kolidują przy wspólnym zbieraniu).

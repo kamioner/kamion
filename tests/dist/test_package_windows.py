@@ -218,6 +218,7 @@ def test_release_mode_blocks_on_open_licence_items(tmp_path):
 
 def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, assets):
     b = make_build(tmp_path)
+    (b / pw.ODBL_ZIP).write_bytes(b"old export")
     snapshot = b / pw.postbuild.ODBL_ASSETS / "Assets"
     shutil.copytree(assets[0], snapshot)
     resources = snapshot / pw.ABOUT_RESOURCES.relative_to(pw.REPO / "game/Assets")
@@ -249,6 +250,7 @@ def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, a
         root = zname(b) + "/"
         assert not any(p.startswith(root + pw.postbuild.ODBL_ASSETS) for p in player.namelist())
         assert pw.ODBL_OFFER in player.read(root + "THIRD_PARTY_NOTICES.txt").decode("utf-8-sig")
+        assert player.namelist().count(root + pw.ODBL_ZIP) == 1
         assert player.read(root + pw.ODBL_ZIP) == archive
         assert receipt["odblZipSha256"] in player.read(root + "SHA256SUMS.txt").decode("ascii")
         with zipfile.ZipFile(io.BytesIO(archive)) as inner:
