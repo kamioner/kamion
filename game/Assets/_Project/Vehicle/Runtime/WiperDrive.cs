@@ -18,6 +18,8 @@ namespace Game.Vehicle.Runtime
         public float Phase { get; private set; }
         public int Starts { get; private set; }
         public int Parks { get; private set; }
+        public float SecondsSincePark { get; private set; } = float.PositiveInfinity;
+        public float PreviousCycleSeconds { get; private set; }
 
         WiperMode m_CycleMode;
         float m_Elapsed, m_Wait;
@@ -25,12 +27,15 @@ namespace Game.Vehicle.Runtime
 
         public void CycleMode() => Mode = (WiperMode)(((int)Mode + 1) % 4);
 
+        public static float StrokeFraction(float phase) => 0.5f - 0.5f * Mathf.Cos(2f * Mathf.PI * phase);
+
         public static Quaternion Rotation(float phase, float sweepDegrees) =>
-            Quaternion.AngleAxis(sweepDegrees * (0.5f - 0.5f * Mathf.Cos(2f * Mathf.PI * phase)), Vector3.up);
+            Quaternion.AngleAxis(sweepDegrees * StrokeFraction(phase), Vector3.up);
 
         public void Step(float dt)
         {
             if (dt <= 0f) return;
+            SecondsSincePark += dt;
             if (m_Moving)
             {
                 m_Elapsed += dt;
@@ -42,9 +47,11 @@ namespace Game.Vehicle.Runtime
                 m_Moving = false;
                 Phase = 0f;
                 Parks++;
+                PreviousCycleSeconds = CycleSeconds;
+                SecondsSincePark = m_Elapsed - CycleSeconds;
                 if (Mode == WiperMode.Intermittent && m_CycleMode == Mode)
                 {
-                    m_Wait = IntermittentPause - (m_Elapsed - CycleSeconds);
+                    m_Wait = IntermittentPause - SecondsSincePark;
                     return;
                 }
             }
