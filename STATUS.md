@@ -545,3 +545,5 @@
 - Następny krok — odtworzyć błąd znaków przez testy regresyjne: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_signs_wave14_codes.py`.
 - Krok 2. Parser odróżnia przecinki dziesiętne od separatorów i sprawdza jednostki B-16/B-18/B-33. Test znaków przed zmianą: 18 PASS, 9 FAIL. Po zmianie: 27 PASS.
 - Następny krok — sprawdzić granice prototypów drzew: `Get-Content game/Assets/_Project/World/Import/InstanceImporter.cs | Select-Object -Skip 570 -First 23`.
+- Krok 3. Wypiek używa oryginalnego minimum Y LOD0 przed wydłużeniem pnia. Odczyt 29 prototypów GLB wykazał 4 z liśćmi poniżej kory, więc importer zapisuje dokładne minimum. Dodano pięć przypadków EditMode, w tym przechył i starszy asset. Wykonanie EditMode pozostaje dla lidera.
+- Następny krok — odtworzyć orientację medali na obu ramionach: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_furniture_r1.py -k medallion`.
