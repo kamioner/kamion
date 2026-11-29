@@ -590,3 +590,6 @@
 
 - Kroki 1–2. Eksporter 10/10 PASS. Wygenerowano i porównano 54 KNAV. Bezpośrednia regeneracja zmienia liczbę punktów tras; migracja zachowuje sekcje tras v1 jako jawny authored override. Wdrożenie 11 380 dróg, 36 095 obrysów i 46 920 punktów trasy przed i po. Geometria 6 dróg Knyszyna pochodzi z bieżącego grafu. QA Boot przed zmianą: 4 PNG na pogodę.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` po wdrożeniu pakowania.
+
+- Krok 3. Wariant B generuje ZIP z kopii zasobów raportu buildu i wiąże ją SHA-256 z playerem. Dopisek ODbL w grze i notices. `--release` wymaga akceptacji zakresu bazy, danych mieszanych i dostępności ZIP dla wskazanego produktu.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene Boot -BuildTarget Win64 -Tier High -Pc -Lighting clear` i overcast po zajęciu slotu heavy, następnie build Win64 oraz `package-windows.py <build> --dry-run`.

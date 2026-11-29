@@ -33,8 +33,7 @@ Pełny tekst / Full text: ODbL-1.0.txt
 
 KNAV zachowuje drogi i trasę startową, w tym rekordy łączące OSM z BDOT10k.
 Z obrysów eksportuje geometrię OSM. Samodzielna warstwa obrysów BDOT10k
-pozostaje w grze. Przed publikacją potwierdź zgodność z konkretnym buildem
-i warunki udostępnienia danych mieszanych.
+pozostaje w grze.
 
 KNAV retains roads, the start route and OSM building footprints.
 Standalone BDOT10k footprints are omitted. KRTG and JSON are copied as-is.
@@ -191,10 +190,7 @@ def collect_assets(assets_root):
     return assets
 
 
-def export(assets_root, output):
-    if output.resolve().is_relative_to(assets_root.resolve()):
-        raise ValueError("the output ZIP must be outside the Assets directory")
-
+def write_archive(assets_root, target):
     entries = {
         "FORMAT.txt": FORMAT.encode("utf-8"),
         LICENSE_NAME: (SCRIPT_DIR / "licenses" / LICENSE_NAME).read_text(encoding="utf-8").encode("utf-8"),
@@ -229,21 +225,29 @@ def export(assets_root, output):
     }
     entries["manifest.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
-    output.parent.mkdir(parents=True, exist_ok=True)
     # Store entries without compression so the ZIP bytes do not depend on zlib version.
+    with zipfile.ZipFile(target, "w") as archive:
+        for name, data in sorted(entries.items()):
+            info = zipfile.ZipInfo(name)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, data)
+    return len(files)
+
+
+def export(assets_root, output):
+    if output.resolve().is_relative_to(assets_root.resolve()):
+        raise ValueError("the output ZIP must be outside the Assets directory")
+
+    output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=output.parent, suffix=".tmp", delete=False) as tmp:
         temp_path = Path(tmp.name)
     try:
-        with zipfile.ZipFile(temp_path, "w") as archive:
-            for name, data in sorted(entries.items()):
-                info = zipfile.ZipInfo(name)
-                info.create_system = 3
-                info.external_attr = 0o100644 << 16
-                archive.writestr(info, data)
+        count = write_archive(assets_root, temp_path)
         temp_path.replace(output)
     finally:
         temp_path.unlink(missing_ok=True)
-    return len(files)
+    return count
 
 
 def main():

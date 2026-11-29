@@ -47,6 +47,7 @@ SCHEMA = "kamion/build-id/1"
 DATA_DIR = "Kamion_Data"            # Unity: <ProductName>_Data next to Kamion.exe
 EXE_NAME = "Kamion.exe"
 BUILD_ID = "build-id.json"          # Game.Core.BuildInfo.BuildIdFileName - ships with the player
+ODBL_ASSETS = "odbl-assets"         # private snapshot written from BuildReport by BuildCommands
 MANIFEST = "Kamion_Data.sha256"     # full manifest, build metadata (not shipped: the zip has SHA256SUMS.txt)
 SHORT = 12                          # Game.Core.BuildInfo.ContentHashLength
 # Only Kamion-okno.cmd forces a mode: a 1600x900 window, resizable (PlayerSettings.resizableWindow), Alt+Enter switches
@@ -99,11 +100,11 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def data_manifest(build_dir: Path) -> list[tuple[str, str, int]]:
-    """(path, sha256, bytes) of every hashed file under Kamion_Data/, sorted by the UTF-8 bytes of the path."""
-    data = build_dir / DATA_DIR
+def data_manifest(build_dir: Path, scope: str = DATA_DIR) -> list[tuple[str, str, int]]:
+    """(path, sha256, bytes) of every hashed file in the scope, sorted by the UTF-8 bytes of the path."""
+    data = build_dir / scope
     if not data.is_dir():
-        raise PostBuildError(f"{DATA_DIR}/ missing in {build_dir}")
+        raise PostBuildError(f"{scope}/ missing in {build_dir}")
     out = []
     for p in data.rglob("*"):
         if p.is_symlink() or not p.is_file():
@@ -114,7 +115,7 @@ def data_manifest(build_dir: Path) -> list[tuple[str, str, int]]:
         out.append((rel.as_posix(), _sha256(p), p.stat().st_size))
     out.sort(key=lambda e: e[0].encode("utf-8"))
     if not out:
-        raise PostBuildError(f"{DATA_DIR}/ in {build_dir} has no files")
+        raise PostBuildError(f"{scope}/ in {build_dir} has no files")
     return out
 
 
@@ -154,6 +155,8 @@ def read_build_id(build_dir: Path) -> dict | None:
 
 def write_build_id(build_dir: Path, entries: list[tuple[str, str, int]], git_sha: str | None) -> dict:
     doc = build_id(entries, git_sha)
+    if (build_dir / ODBL_ASSETS).is_dir():
+        doc["odblAssetsSha256"] = content_sha256(data_manifest(build_dir, ODBL_ASSETS))
     (build_dir / BUILD_ID).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
     (build_dir / MANIFEST).write_text(manifest_text(entries), encoding="utf-8", newline="\n")
     return doc

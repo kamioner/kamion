@@ -189,7 +189,8 @@ namespace Game.Editor.Build
                 locationPathName = outputPath,
                 target = BuildTarget.StandaloneWindows64,
                 targetGroup = BuildTargetGroup.Standalone,
-                options = development ? BuildOptions.Development : BuildOptions.CompressWithLz4HC,
+                options = BuildOptions.DetailedBuildReport |
+                          (development ? BuildOptions.Development : BuildOptions.CompressWithLz4HC),
             };
 
             Debug.Log($"[BUILD] Windows x64 → {outputPath} (development={development}, worldHigh={worldHigh}) scenes=[{string.Join(", ", scenes)}]");
@@ -208,6 +209,7 @@ namespace Game.Editor.Build
             var s = report.summary;
             WriteContentReport(report, outputPath);
             bool ok = s.result == BuildResult.Succeeded;
+            if (ok) SaveNavigationAssets(report, outputPath);
             Debug.Log($"BUILD_RESULT: {s.result} errors={s.totalErrors} warnings={s.totalWarnings} " +
                       $"size={s.totalSize} time={s.totalTime.TotalSeconds:F0}s output={s.outputPath}");
             if (!ok)
@@ -218,6 +220,44 @@ namespace Game.Editor.Build
                         Debug.Log($"BUILD_ERROR: {m.content}");
             }
             return ok ? 0 : 1;
+        }
+
+        // Capture the imported bytes of the TextAssets listed in this player's build report.
+        // The packager must not export navigation or notices from a later checkout.
+        static void SaveNavigationAssets(BuildReport report, string outputPath)
+        {
+            const string ui = "Assets/_Project/UI/Resources/";
+            const string nav = ui + "CabDisplay/Nav/";
+            const string stream = "Assets/_Project/World/Runtime/Streaming/Resources/WorldStreaming/";
+            var required = new[]
+            {
+                ui + "About/attributions.txt",
+                ui + "About/gltfast-apache-license.txt",
+                ui + "Fonts/Inter-OFL.txt",
+                "Assets/_Project/Gameplay/Resources/Nav/nav_trips.json",
+                "Assets/_Project/Gameplay/Resources/Regions/region_catalog.json",
+                stream + "route_links.json",
+                stream + "tile_graph.json",
+            };
+            var packed = report.packedAssets.SelectMany(p => p.contents).Select(c => c.sourceAssetPath)
+                .Where(path => !string.IsNullOrEmpty(path)).ToHashSet(StringComparer.Ordinal);
+            var missing = required.Where(path => !packed.Contains(path)).ToArray();
+            var navigation = packed.Where(path => path.StartsWith(nav, StringComparison.Ordinal)
+                && path.EndsWith(".bytes", StringComparison.Ordinal)).ToArray();
+            if (missing.Length > 0 || navigation.Length == 0)
+            {
+                Debug.LogWarning($"[BUILD] No ODbL snapshot: {navigation.Length} navigation assets; missing {string.Join(", ", missing)}");
+                return;
+            }
+            string destination = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(outputPath)), "odbl-assets");
+            foreach (string path in required.Concat(navigation))
+            {
+                var asset = AssetDatabase.LoadAssetAtPath<TextAsset>(path);
+                string target = Path.Combine(destination, path);
+                Directory.CreateDirectory(Path.GetDirectoryName(target));
+                File.WriteAllBytes(target, asset.bytes);
+            }
+            Debug.Log($"[BUILD] ODbL snapshot: {navigation.Length} navigation assets and {required.Length} text assets");
         }
 
         // High material sets of the vehicles: loaded by tier with Resources.Load, so every tier's textures ship unless hidden.

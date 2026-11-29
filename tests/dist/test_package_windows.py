@@ -6,12 +6,15 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import io
 import json
+import shutil
 import sys
 import zipfile
 from pathlib import Path
 
 import pytest
+from test_export_odbl_derivative import assets
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -209,9 +212,49 @@ def test_real_notices_render_and_have_core_attributions():
 
 def test_release_mode_blocks_on_open_licence_items(tmp_path):
     b = make_build(tmp_path)
-    expected = 3 if pw.licence_blockers() else 0
-    assert pw.main([str(b), "--out-dir", str(tmp_path / "r"), "--release", "--dry-run"]) == expected
+    assert pw.main([str(b), "--out-dir", str(tmp_path / "r"), "--release", "--dry-run"]) == 3
     assert pw.main([str(b), "--release", "--allow-dev", "--dry-run"]) == 2
+
+
+def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, assets):
+    b = make_build(tmp_path)
+    snapshot = b / pw.postbuild.ODBL_ASSETS / "Assets"
+    shutil.copytree(assets[0], snapshot)
+    resources = snapshot / pw.ABOUT_RESOURCES.relative_to(pw.REPO / "game/Assets")
+    attribution = resources / "About/attributions.txt"
+    attribution.parent.mkdir(parents=True)
+    attribution.write_text(f"== OpenStreetMap\n{pw.odbl.ATTRIBUTION}\n{pw.odbl.LICENSE_URL}\n\n{pw.ODBL_OFFER}"
+                           f"\n\n== GUGiK\n{pw.odbl.BDOT_ATTRIBUTION}\n", encoding="utf-8")
+    identity = pw.postbuild.write_build_id(b, pw.postbuild.data_manifest(b), SHA)
+    archive, _ = pw.navigation_offer(pw.plan_package(b))
+    review = tmp_path / "review.json"
+    receipt = {
+        "contentSha256": identity["contentSha256"],
+        "odblZipSha256": hashlib.sha256(archive).hexdigest(),
+        "mixedDataReviewed": True,
+        "derivativeScopeReviewed": True,
+        "freeUnrestrictedAccess": True,
+    }
+    out = tmp_path / "dist"
+    args = [str(b), "--out-dir", str(out), "--release"]
+    assert pw.main([*args, "--dry-run"]) == 3
+    args += ["--odbl-review", str(review)]
+    review.write_text(json.dumps({**receipt, "derivativeScopeReviewed": False}), encoding="utf-8")
+    assert pw.main([*args, "--dry-run"]) == 3
+    review.write_text(json.dumps(receipt), encoding="utf-8")
+    assert pw.main([*args, "--dry-run"]) == 0
+    assert not out.exists()
+    assert pw.main(args) == 0
+    with zipfile.ZipFile(out / (zname(b) + ".zip")) as player:
+        root = zname(b) + "/"
+        assert not any(p.startswith(root + pw.postbuild.ODBL_ASSETS) for p in player.namelist())
+        assert pw.ODBL_OFFER in player.read(root + "THIRD_PARTY_NOTICES.txt").decode("utf-8-sig")
+        assert player.read(root + pw.ODBL_ZIP) == archive
+        assert receipt["odblZipSha256"] in player.read(root + "SHA256SUMS.txt").decode("ascii")
+        with zipfile.ZipFile(io.BytesIO(archive)) as inner:
+            assert inner.testzip() is None
+    attribution.write_text("changed after the build", encoding="utf-8")
+    assert pw.main([*args, "--dry-run"]) == 3
 
 
 def test_readme_has_requirements_and_no_placeholders(tmp_path):
