@@ -576,3 +576,6 @@
 
 - Krok 2. Wszystkie 9 prób -WhatIf exit=0, składnia 12 skryptów poprawna, cztery bramki GIS 62/62 PASS. README prowadzi od bazy VQA przez dwa łańcuchy do reimportu. Wspólne zasoby art-source zapisuje commit kafla C.
 - Następny krok: `Get-Content artifacts/codex-wave17-extend-s25/WYNIKI.md` po zapisaniu raportu i skopiowaniu logów.
+
+- Krok 3. Raport i trzy logi skopiowano do wspólnego katalogu artefaktów zadania. Zweryfikowano zgodność kopii przez SHA-256. Unity i przebieg regeneracji czekają na lidera.
+- Następny krok (lider): `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-wave17-extend-s25/WYNIKI.md`.
