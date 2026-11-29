@@ -625,3 +625,4 @@
 - Krok 4. EditMode Win64 47/47. Visual QA High 4/4 PNG 1920×1080, clear i overcast, przegląd własny i visual-critic PASS w zakresie importu. Tablice renderują się w obu pogodach. Kadry przed pochodzą z archiwum fali 17.
 - Następny krok dla lidera po integracji: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High` z manifestem odpowiadającym GLB i po uzyskaniu slotu heavy.
 - 2026-11-29T19:53:45 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T20:03:19 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
