@@ -531,3 +531,6 @@
 
 - `codex-keynames-pl-s25`, krok 4. Etykiety PL, skróty pada i cache zależny od ścieżki. Dodano 43 przypadki mapowania i uzupełniono test zapisu nadpisań.
 - Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PadKeyboardInputTests`, potem PlayMode Boot High i visual QA High clear/overcast.
+
+- `codex-keynames-pl-s25`, krok 5. EditMode Win64 `PadKeyboardInputTests`: 65/65, w tym 43 przypadki etykiet i zapis/odczyt ścieżek.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter BootSceneTests` z przechwyceniem High, następnie visual QA clear i overcast jak w kroku 3.
