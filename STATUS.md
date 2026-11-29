@@ -628,3 +628,4 @@
 ## codex-cab-critic-s25
 - Krok 1. Baza `a9f7937658e3cfb343dc8b75972732d3682242cf` zgodna z lokalnym main w chwili startu. Przeczytano reguły projektu i ADR 0294, 0340, 0341, 0355. Wybrano PC High Win64 oraz kamery kabiny, zestawu i lusterek.
 - Następny krok: `pwsh -File artifacts/codex-cab-critic-s25/run.ps1` (slot heavy, prefab, visual-qa, testy GIS).
+- Krok 2. Generator TRAKT zakończył się TRUCK_RESULT: OK. Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Width 1920 -Height 1080 -Lighting clear.
