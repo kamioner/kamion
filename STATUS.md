@@ -558,3 +558,5 @@
 
 - Krok 1. Przeczytano reguły i ADR-y audio. Inwentaryzacja wykazała 395 plików WAV, w tym 100 głosowych. Grupy miksu są sterowane z kodu (`AudioMixLevels`), brak zasobu AudioMixer.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/audio/clip_audit.py --output artifacts/codex-audio-levels-s25/klipy.csv
+- Krok 2. Skrypt przeskanował 398/398 WAV (pełna inwentaryzacja), 217 pętli i 6 cykli wycieraczek. 398/398 importerów zgodnych z regułami, bez poprawek metadanych. Zapisano pomiary i SHA-256 w klipy.csv.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
