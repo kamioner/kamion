@@ -633,3 +633,6 @@
 - Krok 4. Testy GIS zakończyły się kodem 0 (logs/gis.txt). Następny krok: magick identify artifacts/codex-cab-critic-s25/before/*/*.png i przegląd wszystkich kadrów.
 - Krok 5. TrailerAssetBuilder zwrócił TRAILER_RESULT: OK i potwierdzono zgodność SHA256 FBX LOD0 z eksportem. Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Width 1920 -Height 1080 -Lighting clear; ponowić macierz w after/.
 - Krok 6. Po regeneracji naczepy zapisano 32 PNG w after/. Następny krok: magick identify artifacts/codex-cab-critic-s25/after/*/*.png, porównanie kadrów i CRITIC.md.
+
+- Krok 6a. Po odświeżeniu naczepa jest renderowana w pozie sceny, ale plik DrivingLab odwołuje się do fileID transformacji ciągnika `5454062954503512620`, którego nie zawiera świeży prefab. Ciągnik i naczepa są na różnych startach w statycznym QA. Zapisano kontrolowany override pozy i hierarchii kamer w artefaktach.
+- Następny krok: `pwsh -File artifacts/codex-cab-critic-s25/run-coupled.ps1`.
