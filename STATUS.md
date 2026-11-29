@@ -593,3 +593,5 @@
 ## codex-cobble-rhythm-s25
 - Krok 1. Przeczytano zasady, ADR 0010/0022/0237/0303/0349/0353 i raport P3. Manifest kafla wiąże chodnik z sidewalk_paving i zestawem paving_20x10_grey. Wejściowe GLB i trasa już istnieją.
 - Następny krok: po zajęciu slotu heavy i podpięciu lokalnego shimu wgpy uruchomić `pwsh scripts/import-region.ps1 -Region dw671-tykocin-03 -BuildTarget Win64 -Tiers Low,High -MaterialTier High`, następnie visual-qa przed zmianą.
+- Krok 2. Import Win64 Low+High: 64 kafle, 0 różnic SHA-256 GLB względem manifestu. High clear i overcast wyrenderowane przed zmianą. Materiał ma _GRIME, jitter 0,13, kafel 2,2792 m, mipmapy albedo/normal/AO i Var bez mipów.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene World_dw671-tykocin-03 -BuildTarget Win64 -Tier Low -Pc -Width 1920 -Height 1080 -Neighbours none -Lighting clear -Cameras route_s2035 -OutputDir artifacts/codex-cobble-rhythm-s25/before/Low-clear` w slocie heavy, następnie poprawka shadera.
