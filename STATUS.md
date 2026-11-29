@@ -651,3 +651,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 
 - Krok 1. Przeczytano zasady i ustalono punkt odniesienia #10: build `8511a411d8`, jego wspólny commit z gałęzią zadania `6b5e2342d`; od tego punktu 123 scalenia po pierwszym rodzicu.
 - Następny krok: `rg -n -i 'UNVERIFIED' artifacts -g WYNIKI.md`
+- Krok 2. Porównano dziennik, scalenia i raporty, obejrzano archiwalne pary High clear i overcast kabiny oraz Moniek; bramki GIS 62/62. Dodano krótki opis zmian dla gracza i link z odbioru.
+- Następny krok: `git diff --check 97d9c5d4d..HEAD -- docs/owner STATUS.md`
