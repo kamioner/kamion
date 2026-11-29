@@ -630,3 +630,5 @@
 - Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-physics-val-s25/runner` oraz visual QA DrivingLab Win64 High clear/overcast pod slotem heavy.
 - Krok 2. Cztery pakiety GIS: 62/62 PASS. Zwykłe uruchomienie runnera i odkrywanie testów xUnit zablokował Smart App Control. Wariant runnera z tymi samymi źródłami w jednym zestawie .NET działa na Win64. Pobrano slot heavy i rozpoczęto kadry DrivingLab.
 - Następny krok po domknięciu runnera: `uv run --no-project python artifacts/codex-physics-val-s25/compare.py C:/Users/matma/Documents/Claude/kamion/artifacts/drive-feel-s24/after/summary.md artifacts/codex-physics-val-s25/runner/summary.md artifacts/codex-physics-val-s25/regresja.csv`.
+- Krok 3. Runner Win64 .NET: 159/159 przebiegów, 987/987 kontroli PASS. Wszystkie 987 pozycji zgodne z 20.11 w precyzji tabeli. Kadry przed: cztery PNG z DrivingLab High. Przywrócono zmienione przez Unity metadane audio.
+- Następny krok: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage PlayerTests`.
