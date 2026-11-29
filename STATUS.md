@@ -628,3 +628,5 @@
 ## codex-startup-robust-s25
 - Krok 1. Zidentyfikowano dwa pliki JSON, klucze PlayerPrefs HUD/GPS i brak osobnego zapisu gry. Dodano macierz regresji do przebiegu bazowego.
 - Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter StartupPersistence`.
+- Krok 2. Visual QA bazowe Boot, Win64/PC High: 4 PNG clear i 4 PNG overcast (960×540). Obejrzano obie plansze. W obu wariantach 10–11 estymowanych wywołań rysowania i 308–320 trójkątów.
+- Następny krok: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter StartupPersistence` pod slotem heavy z logami bazowymi.
