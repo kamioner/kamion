@@ -601,3 +601,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 5. Cztery bramki GIS po prywatnej przebudowie przeszły 62/62 w 86,40 s.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-w16-p1-monki-s25/import-i-visual-qa.ps1`.
+- Krok 6. Import Win64 High i dwa rendery 1920×1080 PASS. Obejrzano kadry i zbliżenia. Klin zniknął. RGB clear (153,162,105) → (82,91,59), overcast (106,116,64) → (50,58,33). Przywrócono uboczne zmiany plików śledzonych.
+- Następny krok: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-w16-p1-monki-s25/WYNIKI.md'`. Po odbiorze lidera lista kafli do regeneracji jest w `kafle-do-przebudowy.csv`.
