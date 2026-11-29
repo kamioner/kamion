@@ -642,3 +642,5 @@
 - Następny krok po eksporcie LOD0: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage Recover`.
 - Krok 8. Próba A/B na tym samym rastrze wykazała −0,58 m na trasie z 750d84a08 i −0,45 m na trasie z ea11ceaf6. Czyste dane main wymagają zgodnego GLB i manifestu, zachowano próg. Wygenerowano lokalny LOD0 kabiny (17 644 876 B), próba Recover w kolejce heavy.
 - Następny krok po odbudowie i buildzie: `pwsh artifacts/codex-physics-val-s25/run-player.ps1 -Matrix`.
+- Krok 9. StandaloneWindows64: 31/31 PASS, zero pominiętych. Zestaw 40 t 0–80 w 47,87 s, droga 41,09 m, MFDD 6,87 m/s². Zapisano cztery CSV testowego playera. W toku EditMode, pary High clear/overcast i build DrivingLab.
+- Następny krok po buildzie: `pwsh artifacts/codex-physics-val-s25/run-player.ps1 -Matrix`.
