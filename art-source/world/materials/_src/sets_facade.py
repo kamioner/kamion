@@ -387,11 +387,13 @@ def curtain_folds(n=2048):
     near = sstep(0.25, 0.0, strap)
     h = 0.012 * f * sag_amp * (1 - 0.7 * near) + 0.0006 * noise(c, 2, 0.05, 0.4)
     lum = 1 + 0.10 * f * sag_amp + 0.03 * noise(c, 3, 0.1, 1.5)
-    grime = sstep(1.1, 0.0, v) * (0.6 + 0.4 * sstep(-1, 1, noise(c, 4, 0.1, 1.0)))
-    lum *= 1 - 0.22 * grime
+    splash = noise(c, 4, 0.08, 1.1, aniso=2.5)
+    grime = sstep(1.0 + 0.16 * splash, 0.0, v) * (0.60 + 0.40 * sstep(-1, 1, splash))
+    lum *= 1 - 0.28 * grime
     lum *= _streaks(c, 5, 0.06)
     rough = 0.62 + 0.1 * grime
-    return _finish("curtain_folds", c, lum, h, rough, np.zeros_like(X), grime * 0.5, ao_k=0.35)
+    return _finish("curtain_folds", c, lum, h, rough, np.zeros_like(X), grime * 0.5, ao_k=0.35,
+                   extra=lambda a: a * (1 - grime[..., None] * np.array([0.0, 0.05, 0.11])))
 
 
 def container_corrugation(n=1024):
@@ -488,9 +490,12 @@ def box_panel(n=1024):
     seam = sstep(0.012, 0.004, du)
     h = 1.5e-3 * seam + 0.1e-3 * noise(c, 1, 0.01, 0.2)
     lum = (1 + 0.02 * noise(c, 2, 0.2, 2.0)) * (1 - 0.15 * seam) * _streaks(c, 3, 0.09)
-    lum *= 1 - 0.18 * sstep(0.9, 0.0, v)
-    rough = 0.4 + 0.1 * sstep(0.9, 0.0, v)
-    return _finish("box_panel", c, lum, h, rough, np.zeros_like(X), seam, ao_k=0.3)
+    splash = noise(c, 4, 0.08, 1.4, aniso=2.5)
+    film = sstep(0.84 + 0.15 * splash, 0.0, v) * (0.68 + 0.32 * sstep(-1, 1, splash))
+    lum *= 1 - 0.28 * film
+    rough = 0.4 + 0.23 * film
+    return _finish("box_panel", c, lum, h, rough, np.zeros_like(X), seam, ao_k=0.3,
+                   extra=lambda a: a * (1 - film[..., None] * np.array([0.0, 0.08, 0.17])))
 
 
 def noise_cassette(n=1024):
@@ -594,6 +599,20 @@ def car_grime(n=1024, lower_film=True):
         # Clean-only Mask.R payload: exactly the film removed here. Seven car
         # paint materials have MetallicScale0 and a separate CarPaint metal model.
         result.metal = np.where(clean_region, film, 0).astype(np.float32)
+
+    # Paint UV0 is measured from the ground. The runtime's legacy _Tile.y is 4 m,
+    # so locate the spray and stone chips in that frame without rescaling old UVs.
+    # WORKING_VALUE: strongest along car sills/arches, a weaker band at the foot
+    # of a yard cab. The existing per-instance shader adds broad wheel/rear deposition.
+    z = v * 4.0 / Ly
+    sill = sstep(0.85 + 0.14 * fan, 0.25, z) * sstep(0.08, 0.20, z)
+    cab = sstep(1.63 + 0.08 * fan, 1.07, z) * sstep(0.94, 1.07, z)
+    deposit = (0.52 * sill + 0.24 * cab) * (0.32 + 0.48 * sstep(-1, 1, fan) + 0.20 * drops)
+    grit = noise(c, 6, c.px * 2, 0.035, beta=0.45)
+    chips = sstep(1.85, 2.65, grit) * sstep(-0.35, 0.85, fan) * (sill + 0.7 * cab)
+    result.albedo *= (1 - deposit[..., None] * np.array([0.20, 0.41, 0.65], np.float32))
+    result.albedo *= (1 - chips[..., None] * np.array([0.46, 0.65, 0.77], np.float32))
+    result.rough = np.clip(result.rough + 0.48 * deposit + 0.32 * chips, 0.05, 1).astype(np.float32)
     return result
 
 

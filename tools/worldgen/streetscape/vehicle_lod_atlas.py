@@ -1,4 +1,4 @@
-"""ADR 0153: two-submesh parked vehicles; geometry and near paint remain unchanged.
+"""ADR 0153: two-submesh parked vehicles with a shared detail atlas.
 
 The second submesh uses an authored material palette atlas with the baseline
 linear albedo and effective metallic/smoothness, including fictional plates
@@ -42,6 +42,26 @@ def center(material):
     return np.array([(k % 16 * 64 + 32) / SIZE[0], (k // 16 * 64 + 32) / SIZE[1]])
 
 
+def glass_uv(vertices, name):
+    """Project glass to the padded pane cell, with film at the lower seal."""
+    if name.startswith("tractor_"):
+        bottom, height = 2.1, 0.8
+    else:
+        from .life_cars import CARS, VAN
+        dimensions = VAN if name.startswith("van_") else CARS[name.split("_")[1]]
+        bottom, height = dimensions["belt"], dimensions["H"] - dimensions["belt"]
+    x, y, z = np.asarray(vertices).T
+    u = 0.5 + 0.5 * np.tanh((x + y) / 1.5)
+    v = np.clip((z - bottom) / height, 0.0, 1.0)
+    return center("car_glass") + (np.column_stack((u, v)) - 0.5) * np.array([48 / SIZE[0], 48 / SIZE[1]])
+
+
+def tractor_glass(prims, name):
+    if not name.startswith("tractor_"):
+        return prims
+    return [dict(p, mat=NAME, UV=glass_uv(p["V"], name)) if p["mat"] == "car_glass" else p for p in prims]
+
+
 def consolidate(prims, name):
     if not name.startswith(PREFIXES):
         return prims
@@ -62,6 +82,8 @@ def consolidate(prims, name):
             uv = np.asarray(p["UV"], float)
             q["UV"] = np.column_stack([(8 + uv[:, 0] / 1.68 * 1008) / 1024,
                                          (136 + uv[:, 1] / .78 * 112) / 512])
+        elif p["mat"] == "car_glass":
+            q["UV"] = glass_uv(p["V"], name)
         else:
             q["UV"] = np.broadcast_to(center(p["mat"]), (len(p["V"]), 2)).copy()
         parts.append(q)
@@ -95,6 +117,17 @@ def generate(root=None, texture_dir=None):
         metal = definition.get("metal", 0)
         mask[y:y + 64, x:x + 64] = [round((metal if metal > .5 else 0) * 255), 255, 0,
                                          round((1 - definition["rough"]) * 255)]
+        if material == "car_glass":
+            # WORKING_VALUE: a thin, irregular warm-grey film at the lower seal.
+            # Eight texels of edge extension keep the film inside its existing cell.
+            row, col = np.indices((48, 48))
+            reach = 29 + 3 * np.sin(col * 0.41) + 2 * np.cos(col * 0.93)
+            film = (np.clip((row - reach) / (47 - reach), 0, 1) ** 2) * .45
+            film = np.pad(film, 8, mode="edge")
+            pane = linear + film[..., None] * (np.array([.12, .105, .086]) - linear)
+            srgb = 1.055 * pane ** (1 / 2.4) - .055
+            base[y:y + 64, x:x + 64] = np.round(srgb * 255).astype(np.uint8)
+            mask[y:y + 64, x:x + 64, 3] = np.round((1 - definition["rough"] - .30 * film) * 255)
     # Extend the plate border into the padding so filtering never reaches a black texel.
     plates = np.asarray(plate_atlas().resize((1008, 240), Image.Resampling.LANCZOS))
     base[:256] = np.pad(plates, ((8, 8), (8, 8), (0, 0)), mode="edge")

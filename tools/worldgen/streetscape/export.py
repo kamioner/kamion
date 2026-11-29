@@ -233,6 +233,7 @@ def export(codes, boards, out_dir=None):
             LP.contact_quad(cm, cspec)
             glb.add_mesh(name + ".contact", cm.out(), {"contact": cspec})
         prims = LC.paint_deposition(crease_normals(lod0.out()), name)
+        prims = VLA.tractor_glass(prims, name)
         extras = {"lod": 0}
         vehicle = name.startswith(VLA.PREFIXES)
         if vehicle:

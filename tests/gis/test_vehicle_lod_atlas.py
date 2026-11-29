@@ -51,6 +51,21 @@ def test_atlas_keeps_linear_albedo_metallic_and_smoothness(tmp_path):
         assert mask[y, x, 3] == pytest.approx(1 - M[name]["rough"], abs=1/255)
 
 
+def test_tractor_pane_reuses_atlas_with_dirt_at_lower_seal(tmp_path):
+    source = crease_normals(yard.tractor("white")[0].out())
+    target = atlas.tractor_glass(source, "tractor_white")
+    assert len(source) == len(target)
+    before = next(p for p in source if p["mat"] == "car_glass")
+    after = next(p for p in target if p["mat"] == atlas.NAME)
+    for key in ("V", "N", "T"):
+        np.testing.assert_array_equal(after[key], before[key])
+    dest = atlas.generate(tmp_path)
+    mask = np.asarray(Image.open(dest / f"{atlas.NAME}_MaskMap.png"))
+    x, y = (after["UV"] * atlas.SIZE).astype(int).T
+    smooth = mask[atlas.SIZE[1] - 1 - y, x, 3]
+    assert smooth[np.argmin(after["V"][:, 2])] < smooth[np.argmax(after["V"][:, 2])]
+
+
 def test_refrigeration_grille_keeps_60mm_stripes_and_source_smoothness(tmp_path):
     dest = atlas.generate(tmp_path)
     base = np.asarray(Image.open(dest / f"{atlas.NAME}_BaseColor.png")) / 255

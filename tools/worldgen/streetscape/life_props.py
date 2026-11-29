@@ -225,6 +225,13 @@ def trailer(kind, colour):
                         bx(m, "trailer_alu", sx * hw - 0.02, sx * hw + 0.02, y - 0.05, y + 0.05, zb + 0.10, H - 0.12)
         else:
             bx(m, side, -hw, hw, 0.05, L, zf - 0.05, H)
+            # Keep the full box height inside one v tile. Roof samples the clean
+            # end of the map; the lower edge samples the road film on every face.
+            vertices, _, uvs = m.prims[side]
+            phase = 0.37 if kind == "reefer" else 0.0
+            uvs[:] = [np.column_stack((uv[:, 0] + phase,
+                                        0.06 + 2.56 * (v[:, 2] - (zf - 0.05)) / (H - zf + 0.05)))
+                      for v, uv in zip(vertices, uvs)]
             if lod == 0:                         # vertical ribs (box panels joined every ~1.2 m)
                 for y in np.arange(1.2, L - 0.5, 1.2):
                     for sx in (-1, 1):
