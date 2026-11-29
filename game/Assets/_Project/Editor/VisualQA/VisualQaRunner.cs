@@ -542,7 +542,18 @@ namespace Game.Editor.VisualQA
                     {
                         // Lay the canvases out for the capture resolution (the camera now targets the texture).
                         if (overlay != null) overlay.RefreshNow();
-                        if (hud != null) hud.RefreshNow();   // adaptive layout (ADR 0079) follows the capture size
+                        if (hud != null)
+                        {
+                            // Capture the same pressed appearance as keyboard or a pointer hold in the player.
+                            bool held = Game.Core.AudioCues.HornHudHeld;
+                            try
+                            {
+                                if (Environment.GetEnvironmentVariable("KAMION_QA_HORN") == "1")
+                                    Game.Core.AudioCues.HornHudHeld = true;
+                                hud.RefreshNow();   // adaptive layout (ADR 0079) follows the capture size
+                            }
+                            finally { Game.Core.AudioCues.HornHudHeld = held; }
+                        }
                         Canvas.ForceUpdateCanvases();
                     });
                     for (int i = 0; i < pixels.Length; i++)

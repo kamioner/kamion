@@ -27,6 +27,8 @@ namespace Game.UI.Driving
     {
         RectTransform m_DStrip, m_DTell, m_DExtRow, m_DMain, m_DHornRt;
         Image m_DTellBg, m_DSlotBgL, m_DSlotBgR, m_DHornBg;
+        UnityEngine.UI.Image m_DHornFace;
+        RectTransform m_DHornLabel;
         GameObject m_DTellRule;
         bool m_DBlockKnown, m_DBlockStrip, m_DBlockCompact, m_DLastHorn;
         Text m_DSpeed, m_DGear, m_DAir1, m_DAir2, m_DRpm, m_DRet, m_DCruise;
@@ -131,11 +133,27 @@ namespace Game.UI.Driving
             // ---- horn button on the left of the bottom HUD block (pointer-only, press & hold)
             m_DHornRt = Zone("DesktopHorn", DesktopHudLayout.HornSize);
             m_DHornBg = m_DHornRt.gameObject.AddComponent<Image>();
-            m_DHornBg.color = P.HudPanel;
+            var face = Rect("Face", m_DHornRt);
+            face.anchorMin = Vector2.zero;
+            face.anchorMax = Vector2.one;
+            m_DHornFace = face.gameObject.AddComponent<UnityEngine.UI.Image>();
+            m_DHornFace.raycastTarget = false;
             var hornBtn = m_DHornRt.gameObject.AddComponent<HornButtonWidget>();
             hornBtn.onHeldChanged = held => Game.Core.AudioCues.HornHudHeld = held;
-            DLabel(m_DHornRt, "Label", HudTexts.Horn, strong, 20, TextAnchor.MiddleCenter, P.Ink, Vector2.zero, DesktopHudLayout.HornSize);
+            m_DHornLabel = DLabel(m_DHornRt, "Label", HudTexts.Horn, strong, 20, TextAnchor.MiddleCenter, P.Ink,
+                Vector2.zero, DesktopHudLayout.HornSize).rectTransform;
+            SetHornFace(false);
             m_DHornRt.gameObject.SetActive(false);
+        }
+
+        void SetHornFace(bool pressed)
+        {
+            m_DHornBg.color = pressed ? P.Button : P.GaugeTrack;
+            m_DHornFace.color = pressed ? P.ButtonPressed : P.HudPanel;
+            var face = m_DHornFace.rectTransform;
+            face.offsetMin = new Vector2(2f, pressed ? 1f : 3f);
+            face.offsetMax = new Vector2(-2f, pressed ? -3f : -2f);
+            m_DHornLabel.anchoredPosition = new Vector2(0f, pressed ? -1f : 0f);
         }
 
         Text AirRow(int circuit, float y, out Image bar)
@@ -342,7 +360,7 @@ namespace Game.UI.Driving
             if (hornActive != m_DLastHorn)
             {
                 m_DLastHorn = hornActive;
-                if (m_DHornBg != null) m_DHornBg.color = hornActive ? P.ButtonPressed : P.HudPanel;
+                SetHornFace(hornActive);
             }
             if (speed != m_DLastSpeed) { m_DLastSpeed = speed; m_DSpeed.text = HudTexts.Speed(speed); }
             if (!ReferenceEquals(gear, m_DLastGear)) { m_DLastGear = gear; m_DGear.text = gear; }
