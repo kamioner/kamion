@@ -603,3 +603,8 @@
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-w16-p1-monki-s25/import-i-visual-qa.ps1`.
 - Krok 6. Import Win64 High i dwa rendery 1920×1080 PASS. Obejrzano kadry i zbliżenia. Klin zniknął. RGB clear (153,162,105) → (82,91,59), overcast (106,116,64) → (50,58,33). Przywrócono uboczne zmiany plików śledzonych.
 - Następny krok: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-w16-p1-monki-s25/WYNIKI.md'`. Po odbiorze lidera lista kafli do regeneracji jest w `kafle-do-przebudowy.csv`.
+
+## codex-wave18-prep-s25
+
+- Krok 1. Przeczytano reguły, ADR 0005, 0010–0012, 0049, 0110, 0174, 0261, 0292–0293, 0320, 0353 i 0356 oraz P2 z `main:REVIEW.md`. Poprawka generatora 88672fa4f jest w bazie gałęzi. Kolejka ma 47 kafli, w tym 18 priorytetowych, i inwentarz 54 kafli do reimportu.
+- Następny krok po adaptacji skryptów: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/prepare.ps1 -WhatIf`.
