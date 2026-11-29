@@ -519,3 +519,8 @@
 
 - Krok 8. Budżety GIS 62/62 (67,48 s). Niezależny visual-critic: PASS. Raport i dowody w `artifacts/codex-settings-ui-s25/WYNIKI.md` oraz w katalogu artefaktów repo głównego.
 - Następny krok lidera: `git diff 03db9575a..codex-settings-ui-s25`, potem próba Boot → przypisanie klawisza i pada → cofanie Low/High w playerze #11.
+
+## codex-tester-guide-s25
+
+- Krok 1. Sprawdzono raport przeglądu #11, aktualny katalog akcji, etykiety ustawień i ADR 0134, 0176, 0264, 0340, 0355. Żądanie AMT wygasa, zanim może opaść stan aktuatora, więc samo żądanie nie wystarcza do wyciszenia pętli.
+- Następny krok pod slotem heavy: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -Pc -BuildTarget Win64 -Width 1920 -Height 1080 -Cameras cab-view-b-fov70-hud -OutputDir artifacts/codex-tester-guide-s25/before/clear`, po wygenerowaniu lokalnego prefabu TRAKT. Powtórzyć z `overcast`.
