@@ -488,3 +488,32 @@ def test_plot_lawn_skirt_stays_behind_fence(clockwise):
     np.testing.assert_allclose(edges[0][:, :2].min(axis=0), (0, 0))
     np.testing.assert_allclose(edges[0][:, :2].max(axis=0), (8, 6))
 
+
+@pytest.mark.parametrize("drop", [0.20, 0.41])
+def test_cycle_edging_meets_ground_with_shallow_concrete_face(drop):
+    """The S8 cycle path sits above the surrounding 1 m terrain mesh."""
+    poly = Polygon([(0, 0), (12, 0), (12, 3), (0, 3)])
+    hf = SimpleNamespace(x0=-10.0, y1=20.0)
+    path_z = np.full((40, 40), 136.0)
+    ground_z = path_z + S.EDGING_H - drop
+    meshes = {}
+
+    def add(layer, mat, vertices, uv, triangles, **kwargs):
+        meshes.setdefault(mat, []).append(vertices[triangles])
+
+    PV._edges(SimpleNamespace(add=add), {"id": "ddr", "poly": poly, "mat": "cycle_asphalt"},
+              path_z, hf, ground=ground_z)
+
+    concrete = np.concatenate(meshes["curb_concrete"])
+    assert np.ptp(concrete[:, :, 2], axis=1).max() <= 0.05 + 1e-9
+    grass = np.concatenate(meshes["verge_grass"])
+    # Across the middle of the straight south edge the grass starts at the
+    # concrete foot and ends below the 1 m terrain, even for the deepest drop.
+    section = grass[(grass[:, :, 0].min(axis=1) <= 6) & (grass[:, :, 0].max(axis=1) >= 6)
+                    & (grass[:, :, 1].max(axis=1) < 0)]
+    assert section.size
+    assert section[:, :, 2].max() == pytest.approx(136.0 + S.EDGING_H - PV.CYCLE_EDGE_FACE_M)
+    assert section[:, :, 2].min() < ground_z[0, 0]
+    normals = np.cross(section[:, 1] - section[:, 0], section[:, 2] - section[:, 0])
+    assert (np.abs(normals[:, 2]) / np.linalg.norm(normals, axis=1)).min() >= 0.85
+
