@@ -660,3 +660,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok pod slotem: `pwsh scripts/visual-qa.ps1 -BuildTarget Win64 -Scene DrivingLab -Tier High -Pc -Lighting clear`, potem overcast i build playera.
 - Krok 5. Visual QA po generacji: clear exit=0, overcast exit=0; PNG=4.
 - Następny krok pod slotem: `Game.Editor.Build.BuildCommands.BuildWindowsPlayer -noWorld` (Win64, Boot i DrivingLab).
+- Krok 6. Build Boot i DrivingLab Win64: exit=0. BUILD_RESULT: Succeeded errors=0 warnings=6 size=307170715 time=138s
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
