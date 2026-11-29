@@ -67,6 +67,26 @@ def test_b16_maxheight_parsing_and_keep_tags():
     assert not SG.is_known("B-16")
 
 
+@pytest.mark.parametrize("value", ["3.7", "3,7", "3,7 m"])
+def test_b16_bracket_value_preserves_sign_list(value):
+    assert SR.parse_traffic_sign(f"PL:B-16[{value}];PL:A-7,B-20") == ["B-16_3.7", "A-7", "B-20"]
+
+
+def test_bracket_values_for_weight_and_speed():
+    assert SR.parse_traffic_sign("PL:B-18[7,5 t],B-33[40 km/h]") == ["B-18_7.5", "B-33_40"]
+
+
+@pytest.mark.parametrize("tag,tags,expected", [
+    ("PL:B-16[3.7 t]", {}, "B-16"),
+    ("PL:B-33[40 m]", {}, "B-33"),
+    ("PL:B-18[7,5 m]", {}, "B-18"),
+    ("PL:B-16", {"maxheight": "3,7 t"}, "B-16"),
+    ("maxspeed", {"maxspeed": "40 t"}, "B-33"),
+])
+def test_invalid_sign_unit_keeps_code_for_missing_value_audit(tag, tags, expected):
+    assert SR.parse_traffic_sign(tag, tags) == [expected]
+
+
 def test_osm_signs_places_all_16_wave14_codes():
     ox, oy = ORIGIN
     g = {
@@ -85,7 +105,7 @@ def test_osm_signs_places_all_16_wave14_codes():
     network.assign_sides(net, [], built_up=True)
 
     codes_tags = [(c, {}) for c in sorted(EXPECTED_SHAPES)]
-    codes_tags += [("B-16", {"maxheight": "3.7"}), ("B-18", {"maxweight": "10"})]
+    codes_tags += [("B-16[3,7];PL:A-7", {}), ("B-18", {"maxweight": "10"})]
     nodes = [
         {
             "osm_node": 100 + i,
@@ -110,6 +130,7 @@ def test_osm_signs_places_all_16_wave14_codes():
     for cd in EXPECTED_SHAPES:
         assert placed.get(cd) == 1, cd
     assert placed.get("B-16_3.7") == 1
+    assert placed.get("A-7") == 1
     assert placed.get("B-18_10") == 1
     assert rep["osm_signs"]["unknown"] == {"B-16": 1}
     assert rep["osm_signs"]["needs_value"] == [{"osm_node": 999, "code": "B-16", "tag": "maxheight"}]

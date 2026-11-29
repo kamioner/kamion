@@ -41,6 +41,7 @@ from . import sign_norms as SN
 from . import signs as SG
 
 CODE_RE = re.compile(r"([A-GPT]-\d+[a-z]?)(?:\[([^\]]+)\])?")
+SIGN_PART_RE = re.compile(r"(?:\[[^\[\]]*\]|[^;,])+")   # keep separators inside a bracketed value
 DIAGRAM_BEFORE_M = 80.0         # WORKING_VALUE (urban GP/G approach); pkt 6.3.1.4: 100 m in towns or nearer
 GANTRY_REPLACES_DIAGRAM_M = 40.0   # an authored portal / cantilever this near replaces the E-1 by rule (ADR 0236)
 EXIT_BOARD_AFTER_M = 7.0        # board on the exit, metres after the ring edge, WORKING_VALUE
@@ -49,19 +50,17 @@ DIAGRAM_MIN_M = 40.0            # shorter approach chains (split by nodes) carry
 
 
 VALUE_CODES = {"B-33": "maxspeed", "B-18": "maxweight", "B-16": "maxheight"}   # code -> OSM tag of the node that carries its value
-
-
-def _num(v):
-    """'10' / '7.5' / '10 t' / '3.7 m' -> float, else None (OSM values with other units are not converted)."""
-    m = re.fullmatch(r"\s*(\d+(?:[.,]\d+)?)\s*(t|m|km/h)?\s*", str(v or ""))
-    return float(m.group(1).replace(",", ".")) if m else None
+VALUE_UNITS = {"B-33": "km/h", "B-18": "t", "B-16": "m"}
 
 
 def _val_code(code, val):
-    v = _num(val)
-    if v is None or v <= 0:
+    m = re.fullmatch(r"\s*(\d+(?:[.,]\d+)?)\s*(t|m|km/h)?\s*", str(val or ""))
+    if not m or m.group(2) not in (None, VALUE_UNITS[code]):
         return None
-    return f"{code}_{int(v) if float(v).is_integer() else v}"
+    v = float(m.group(1).replace(",", "."))
+    if not math.isfinite(v) or v <= 0:
+        return None
+    return f"{code}_{int(v) if v.is_integer() else v}"
 
 
 def parse_traffic_sign(v, tags=None):
@@ -80,7 +79,7 @@ def parse_traffic_sign(v, tags=None):
         return [c or "B-33"]
     if str(v).strip() == "city_limit":
         return ["D-42"]
-    for part in re.split(r"[;,]", v):
+    for part in SIGN_PART_RE.findall(v):
         part = part.strip()
         if ":" in part:
             cc, part = part.split(":", 1)

@@ -543,3 +543,5 @@
 ## codex-review-fix-gen-s25
 - Krok 1. Przeczytano zasady, przegląd 28–29.11 z reprodukcjami i ADR 0064, 0307 oraz dopisek o latarniach w ADR 0320. Gałąź startuje z czystego drzewa.
 - Następny krok — odtworzyć błąd znaków przez testy regresyjne: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_signs_wave14_codes.py`.
+- Krok 2. Parser odróżnia przecinki dziesiętne od separatorów i sprawdza jednostki B-16/B-18/B-33. Test znaków przed zmianą: 18 PASS, 9 FAIL. Po zmianie: 27 PASS.
+- Następny krok — sprawdzić granice prototypów drzew: `Get-Content game/Assets/_Project/World/Import/InstanceImporter.cs | Select-Object -Skip 570 -First 23`.
