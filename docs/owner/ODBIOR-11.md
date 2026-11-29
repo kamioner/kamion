@@ -1,5 +1,7 @@
 # Odbiór buildu #11 na PC
 
+[Co nowego w #11](CO-NOWEGO-11.md)
+
 Przy każdym kroku zapisz `OK` albo `BŁĄD`. Przy błędzie dopisz objaw i użyj `Zbierz-logi.cmd` przed kolejnym startem gry. Klawisze podano dla domyślnych przypisań. [Jak zebrać logi i zrzuty](JAK-GRAC-PC.md#5-logi-dane-i-zrzuty)
 
 1. **Paczka i start.** Rozpakuj paczkę i uruchom `Kamion-okno.cmd`. Zapisz sprzęt, sterownik grafiki oraz `gitSha` i `contentHash` z `build-id.json`. W **Informacje → OpenStreetMap** ma być dopisek o bazie nawigacji **ODbL 1.0**. Wskazany ZIP `kamion-nav-odbl.zip` ma leżeć obok `Kamion.exe` i dać się otworzyć. Przy błędzie zapisz zrzut ekranu lub folderu i log startu.
