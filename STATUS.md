@@ -632,3 +632,5 @@
 - Następny krok po domknięciu runnera: `uv run --no-project python artifacts/codex-physics-val-s25/compare.py C:/Users/matma/Documents/Claude/kamion/artifacts/drive-feel-s24/after/summary.md artifacts/codex-physics-val-s25/runner/summary.md artifacts/codex-physics-val-s25/regresja.csv`.
 - Krok 3. Runner Win64 .NET: 159/159 przebiegów, 987/987 kontroli PASS. Wszystkie 987 pozycji zgodne z 20.11 w precyzji tabeli. Kadry przed: cztery PNG z DrivingLab High. Przywrócono zmienione przez Unity metadane audio.
 - Następny krok: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage PlayerTests`.
+- Krok 4. Pytest wykrył niedopasowanie przodu naczepy po eksporcie fe727115b. Przeliczono BodyCoupling i Nose z aktualnego manifestu. Promień kolizyjny 2,029001 → 2,024834 m. Test geometrii zielony. 14 prób swept path przerwało się przy wczytywaniu brakujących CSV, trwa weryfikacja uruchomienia runnera przez pytest.
+- Następny krok: `dotnet artifacts/codex-physics-val-s25/bin/Release/net8.0/RunnerFlat.dll --out artifacts/codex-physics-val-s25/runner-after`.

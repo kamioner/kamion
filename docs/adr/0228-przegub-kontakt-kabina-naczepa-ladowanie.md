@@ -306,3 +306,11 @@ dotnet run -c Release --project tools/physics-runner/Runner -- --only brake_80_0
 dotnet run -c Release --project tools/physics-runner/Runner -- --scenarios artifacts/jackknife-0228/h11/probe_scenarios --no-multi --out <dir>
 # wariant h 0: "bumpStopHysteresis": 0.0 w game/Assets/_Project/Vehicle/Physics/Definitions/Data/*.json (tymczasowo)
 ```
+
+### Synchronizacja z eksportem naczepy z 2026-11-28
+
+Eksport `fe727115b` zmienił `measured.front_swing` z 2,0294 na 2,0249 m. Pudełka `BodyCoupling` i `Nose` zachowały
+stary obrys o promieniu 2,029001 m, przekraczający nowy pomiar o 4,10 mm. Oba pudełka przeliczono metodą z kontroli
+`test_body_boxes_trailer`. Krawędź pełnej szerokości leży teraz przy Z = 1,573 m, a półszerokość nosa wynosi 1,212 m.
+Obie wartości zaokrąglono w dół do milimetra. Obrys ma promień 2,024834 m, z zapasem 45,17 mm do tylnej płaszczyzny
+kabiny. Testy `test_body_boxes_trailer` i `test_body_box_swing_clearance` wiążą geometrię z aktualnym manifestem.
