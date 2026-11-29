@@ -624,3 +624,7 @@
 - Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'EdgeClosureImportTests|TreeImpostorImportTests|WorldPbrTintTests|FurnitureSignTests|FurniturePlinthTests'`, potem visual-qa High clear i overcast dla World_tykocin_High.
 - Krok 4. EditMode Win64 47/47. Visual QA High 4/4 PNG 1920×1080, clear i overcast, przegląd własny i visual-critic PASS w zakresie importu. Tablice renderują się w obu pogodach. Kadry przed pochodzą z archiwum fali 17.
 - Następny krok dla lidera po integracji: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High` z manifestem odpowiadającym GLB i po uzyskaniu slotu heavy.
+
+## codex-physics-val-s25
+- Krok 1. Punkt startowy a9f793765 zgodny z lokalnym main. Przeczytano zasady i właściwe ADR. Ostatnia odnaleziona pełna macierz w drive-feel-s24/after (750d84a08). Runner .NET i Windows player mają osobne punkty wejścia.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-physics-val-s25/runner` oraz visual QA DrivingLab Win64 High clear/overcast pod slotem heavy.
