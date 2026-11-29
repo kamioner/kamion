@@ -692,3 +692,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - codex-review-night-fix-s25. Wyjściowe High clear/overcast zapisane i obejrzane. EditMode odtworzył obniżenie schematu 9 → 1 dla obu źródeł zapisu, a PlayMode odtworzył oba błędy cienia. Następny krok w bieżącym przebiegu: Invoke-Phase after, następnie Test-Gis w verify.ps1.
 
 - codex-review-night-fix-s25. Po poprawce Win64 EditMode 53/53 i PlayMode 29/29. Trzy testy castera z markerem GC.Alloc przeszły. Obejrzano cztery PNG i mapy różnic w High clear/overcast. Następny krok w verify.ps1: Test-Gis.
+
+- codex-review-night-fix-s25. Cztery bramki GIS 62/62 (63,06 s). Slot heavy zwolniony, ustawienia Unity przywrócone. Dowody i raport: artifacts/codex-review-night-fix-s25/WYNIKI.md. Następny krok lidera: git log --oneline 687aa7aac..codex-review-night-fix-s25; po integracji uruchomić Game.Editor.Setup.TrailerAssetBuilder.BuildBatch w Win64 pod slotem heavy.
