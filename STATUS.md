@@ -619,3 +619,5 @@
 - Następny krok po zajęciu slotu heavy to `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region s8-01 --no-route-graph`.
 - Krok 7. Trzeci prywatny build s8-01 ukończony. [world  862.5s] done
 - Następny krok to `pwsh -NoProfile -File artifacts/codex-s8-path-edge-s25/weryfikacja.ps1`.
+- Krok 8. Gotowe przekroje P2 i audyt kafli. Powtórzone cztery bramki oraz testy nawierzchni przeszły.
+- Następny krok to `pwsh -NoProfile -File artifacts/codex-s8-path-edge-s25/import-i-visual-qa.ps1`.
