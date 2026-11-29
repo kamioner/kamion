@@ -1,5 +1,7 @@
+using System.Reflection;
 using Game.Rendering;
 using Game.Rendering.Editor;
+using Game.World;
 using NUnit.Framework;
 using UnityEngine;
 using static Game.Rendering.Editor.GroundSkyBakeMath;
@@ -55,6 +57,43 @@ namespace Game.Tests
             float under = vis[48 * N + 48];
             Assert.That(under, Is.InRange(0.08f, 0.4f), "under " + under);
             Assert.That(vis[10 * N + 10], Is.GreaterThan(0.95f));
+        }
+
+        [TestCase(0f, 0f, -1f, true, false)]
+        [TestCase(20f, 0f, -1f, true, false)]
+        [TestCase(20f, 0f, -1f, false, false)]
+        [TestCase(20f, -1.25f, -1.25f, true, false)]
+        [TestCase(20f, -0.75f, -1.25f, true, true)]
+        public void CrownRaster_IgnoresGroundBaseExtension(float lean, float originalMin, float extendedMin,
+            bool hasOriginalMin, bool shrub)
+        {
+            var bake = System.Type.GetType("Game.World.Import.WorldSkyBake, Game.World.Import.Editor", true);
+            var crownBounds = bake.GetMethod("CrownBounds", BindingFlags.Static | BindingFlags.NonPublic);
+            var rasterize = bake.GetMethod("RasterizeCrown", BindingFlags.Static | BindingFlags.NonPublic);
+            var matrix = Matrix4x4.TRS(new Vector3(48.5f, 0f, 48.5f), Quaternion.Euler(lean, 0f, lean), Vector3.one);
+
+            BakeGrid Raster(float meshMin, float depth, bool hasOriginal)
+            {
+                var mesh = new Mesh { vertices = new[] { new Vector3(-3f, meshMin, -3f), new Vector3(3f, 10f, 3f) } };
+                try
+                {
+                    mesh.RecalculateBounds();
+                    var proto = new WorldInstanceSet.Prototype { lods = new[] { mesh }, groundBaseDepth = depth,
+                        unextendedBaseY = originalMin, hasUnextendedBaseY = hasOriginal };
+                    var grid = FlatGround();
+                    object bounds = crownBounds.Invoke(null, new object[] { proto });
+                    rasterize.Invoke(null, new object[] { grid, bounds, matrix, shrub });
+                    return grid;
+                }
+                finally { Object.DestroyImmediate(mesh); }
+            }
+
+            BakeGrid baseline = Raster(originalMin, 0f, false);
+            BakeGrid extended = Raster(extendedMin, 1f, hasOriginalMin);
+            Assert.That(System.Array.Exists(baseline.CrownBot, y => y < float.PositiveInfinity), Is.True);
+            if (lean == 0f) Assert.That(extended.CrownBot[48 * N + 48], Is.EqualTo(3.5f).Within(1e-5f));
+            Assert.That(extended.CrownBot, Is.EqualTo(baseline.CrownBot));
+            Assert.That(extended.CrownTop, Is.EqualTo(baseline.CrownTop));
         }
 
         [Test]

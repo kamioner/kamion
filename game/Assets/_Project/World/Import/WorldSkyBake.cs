@@ -151,7 +151,8 @@ namespace Game.World.Import
                     if (!crown && !solid) continue;
                     var lodMesh = crown ? proto.lods[0] : proto.lods[proto.lods.Length - 1];
                     if (lodMesh == null) lodMesh = proto.lods[0];
-                    Bounds b = proto.lods[0].bounds;
+                    Bounds crownBounds = crown ? CrownBounds(proto) : default;
+                    bool shrub = crown && n.StartsWith("tree_shrub", StringComparison.Ordinal);
                     (Vector3[] v, int[] i) data = default;
                     if (solid && !meshPts.TryGetValue(lodMesh, out data))
                     {
@@ -178,13 +179,7 @@ namespace Game.World.Import
                         Matrix4x4 m = set.LocalMatrix(k);
                         if (crown)
                         {
-                            // crown = ellipse of the LOD0 bounds; trees from 35 % of their height, shrubs from the ground
-                            Vector3 c = m.MultiplyPoint3x4(b.center);
-                            Vector3 ex = m.MultiplyVector(new Vector3(b.extents.x, 0, 0)), ez = m.MultiplyVector(new Vector3(0, 0, b.extents.z));
-                            float r = Mathf.Max(new Vector2(ex.x, ex.z).magnitude, new Vector2(ez.x, ez.z).magnitude) * 0.85f;
-                            float y0 = m.MultiplyPoint3x4(b.min).y, y1 = m.MultiplyPoint3x4(b.max).y;
-                            float bot = n.StartsWith("tree_shrub") ? y0 : y0 + 0.35f * (y1 - y0);
-                            Disc(g, c.x, c.z, r, bot, y1);
+                            RasterizeCrown(g, crownBounds, m, shrub);
                             instCrown++;
                         }
                         else
@@ -282,6 +277,32 @@ namespace Game.World.Import
         }
 
         /// <summary>Furniture / building sub-mesh material → occluder kind (thin or see-through parts do not occlude at 1 m).</summary>
+        static Bounds CrownBounds(WorldInstanceSet.Prototype proto)
+        {
+            Bounds b = proto.lods[0].bounds;
+            if (proto.groundBaseDepth <= 0f) return b;
+
+            // Work in model space: a change to center.y also moves the disk in XZ for leaning trees.
+            Vector3 min = b.min;
+            // Older instance sets only store the configured depth. A reimport supplies the original minimum
+            // even for models where foliage can extend below the trunk.
+            min.y = proto.hasUnextendedBaseY ? proto.unextendedBaseY : min.y + proto.groundBaseDepth;
+            b.SetMinMax(min, b.max);
+            return b;
+        }
+
+        static void RasterizeCrown(BakeGrid g, Bounds b, Matrix4x4 m, bool shrub)
+        {
+            // Crown disk from the LOD0 bounds: trees from 35% of their height, shrubs from the ground.
+            Vector3 c = m.MultiplyPoint3x4(b.center);
+            Vector3 ex = m.MultiplyVector(new Vector3(b.extents.x, 0, 0));
+            Vector3 ez = m.MultiplyVector(new Vector3(0, 0, b.extents.z));
+            float r = Mathf.Max(new Vector2(ex.x, ex.z).magnitude, new Vector2(ez.x, ez.z).magnitude) * 0.85f;
+            float y0 = m.MultiplyPoint3x4(b.min).y, y1 = m.MultiplyPoint3x4(b.max).y;
+            float bot = shrub ? y0 : y0 + 0.35f * (y1 - y0);
+            Disc(g, c.x, c.z, r, bot, y1);
+        }
+
         static Kind Classify(string mat)
         {
             string m = mat.ToLowerInvariant();

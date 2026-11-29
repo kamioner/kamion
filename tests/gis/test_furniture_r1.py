@@ -106,6 +106,19 @@ def test_shared_posts_keep_explicit_bridge_height_without_sampling_terrain():
     assert v[:, 2].max() == pytest.approx(9.)
 
 
+@pytest.mark.parametrize("arm", [-1, 1])
+def test_lamp_heritage_medallion_faces_point_outwards(arm):
+    lod0, _, _ = P.lamp_heritage()
+    iron = next(part for part in lod0.out() if part["mat"] == "fence_anthracite")
+    triangles = iron["V"][iron["T"]]
+    centres = triangles[:, 0]
+    medallion = np.isclose(centres[:, 1], arm * 0.35) & np.isclose(centres[:, 2], 3.57)
+    for face in (-1, 1):
+        a, b, c = np.moveaxis(triangles[medallion & np.isclose(centres[:, 0], face * 0.008)], 1, 0)
+        assert len(a) == 6
+        assert np.count_nonzero(np.cross(b - a, c - a)[:, 0] * face > 0) == 6
+
+
 def test_lamp_heritage_prototype_lods_optics_and_tykocin_override():
     import json
     import struct

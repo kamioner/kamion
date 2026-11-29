@@ -23,6 +23,8 @@ namespace Game.World
             [Tooltip("Bit l set = LOD l casts shadows")]
             public int shadowLodMask;
             public float groundBaseDepth;  // model-space extension used when rebaking the impostor
+            public bool hasUnextendedBaseY;
+            public float unextendedBaseY;   // original LOD0 minimum Y for the sky bake
             public int count;
         }
 

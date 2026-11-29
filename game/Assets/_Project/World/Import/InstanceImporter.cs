@@ -218,6 +218,11 @@ namespace Game.World.Import
                 if (tree && impostors.Find(name + ".lod2") is GlbReader.MeshNode n2) lodNodes.Add((impostors, n2));
                 else if (!tree && n1 != null && src.Find(name + ".lod2") is GlbReader.MeshNode p2) lodNodes.Add((src, p2));
                 var p = new WorldInstanceSet.Prototype { name = name, groundBaseDepth = baseDepth };
+                if (baseDepth > 0f)
+                {
+                    p.unextendedBaseY = n0.Primitives.SelectMany(prim => prim.Positions).Select(v => v.y).DefaultIfEmpty().Min();
+                    p.hasUnextendedBaseY = true;
+                }
                 var lods = new List<Mesh>();
                 var starts = new List<int>();
                 foreach (var (g, n) in lodNodes)
