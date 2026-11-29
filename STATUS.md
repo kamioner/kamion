@@ -523,3 +523,5 @@
 ## codex-wiper-phase-s25
 - Baza: 12b912337. Przeczytano reguły, ADR 0142/0341/0355 i audyt HUD. Przed zmianą road film jest statyczny, a od strony kierowcy wyłączony.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Width 1920 -Height 1080 -Cameras cab-driver -Lighting clear -Rq rq_wet=1 -WiperPhase 0.25` (po zajęciu slotu heavy).
+- TRAKT wygenerowany w worktree z eksportu kabiny zadania codex-dash-items-s24. Visual-qa baza: 6/6 PNG w 1920 × 1080, High, clear i overcast.
+- Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Filter CabMechanisms` po wdrożeniu parametrów maski i testów.
