@@ -654,3 +654,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok po dodaniu castera do generatora: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.
 - Krok 3. Generator naczepy dodaje ContactShadowCaster dla sześciu pivotów. Rozmiar płatów pochodzi z ogumienia modelu fizyki. Caster naczepy korzysta z przełącznika profilu jakości i pomija publikowanie proceduralnego brudu.
 - Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.
+- Krok 4. Dodano test EditMode wiązań wygenerowanego prefabu oraz PlayMode z sześcioma raycastami, zmianą położenia pivotu i pomiarem 500 odświeżeń po rozgrzaniu.
+- Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`, następnie `pwsh -File artifacts/codex-trailer-contact-s25/run-tests.ps1`.
