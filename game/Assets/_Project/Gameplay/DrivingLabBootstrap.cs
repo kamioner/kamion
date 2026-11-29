@@ -118,8 +118,7 @@ namespace Game.Gameplay
             if (Application.targetFrameRate <= 0) QualityTiers.SetTargetFrameRate(QualityTiers.SavedFrameRate > 0 ? QualityTiers.SavedFrameRate : 30);
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
-            if (vehicle == null) vehicle = FindAnyObjectByType<VehicleBody>();
-            if (trailer == null) trailer = FindAnyObjectByType<TrailerBody>();
+            ResolveSceneVehicles();
             if (mainCamera == null) mainCamera = Camera.main;
             if (!vehicle.Initialized) vehicle.Initialize(vehicle.Data);
             m_LeverMax = 1 + Mathf.Max(0, vehicle.Model.Retarder.Def.present ? vehicle.Model.Retarder.Def.stages : 0);
@@ -247,6 +246,7 @@ namespace Game.Gameplay
             else if (ap == StraightRunMode) ConfigureStraightRun(platform.GetLaunchArgument("speed"));
             else if (!string.IsNullOrEmpty(ap)) { ConfigureAutopilot(ap, platform.GetLaunchArgument("speed")); m_AutopilotStart = true; }
             Spawn(m_Spawn);
+            if (gameObject.scene.name == DrivingLabLayout.SceneName) AttachLabVehicleCameras();
             // World scenes: edge-of-region warning and recovery when the vehicle leaves the world (ADR 0082).
             var regionRoot = FindAnyObjectByType<Game.World.WorldRegionRoot>();
             if (regionRoot != null)
@@ -284,6 +284,37 @@ namespace Game.Gameplay
             m_AutoRecord = platform.GetLaunchArgument("telemetry") == "1";
             m_Recorder.RouteProgress = () => RouteDriver.Enabled ? RouteDriver.Progress : 0f;
             Debug.Log($"[LAB] DrivingLab ready: vehicle={vehicle.name} trailer={(trailer != null ? trailer.name : "none")} spawn={m_Spawn} steer={m_SteerMode} autopilot={(Autopilot.Enabled || RouteDriver.Enabled || StraightRunActive ? ap : "off")} fixedDt={Time.fixedDeltaTime}");
+        }
+
+        /// <summary>Recovers the scene's vehicle instances when a newly generated prefab has different local IDs.</summary>
+        public void ResolveSceneVehicles()
+        {
+            if (vehicle == null) vehicle = FindInScene<VehicleBody>();
+            if (trailer == null) trailer = FindInScene<TrailerBody>();
+        }
+
+        T FindInScene<T>() where T : Component
+        {
+            foreach (var candidate in FindObjectsByType<T>(FindObjectsSortMode.None))
+                if (candidate.gameObject.scene == gameObject.scene) return candidate;
+            return null;
+        }
+
+        /// <summary>Rebinds the scene-owned QA cameras using their tractor-local offsets.</summary>
+        public bool AttachLabVehicleCameras()
+        {
+            if (vehicle.transform.Find(DrivingLabLayout.VehicleCameraGroup) != null) return true;
+            // In older scenes Unity may orphan this group when the corresponding prefab transform changes.
+            foreach (var camera in FindObjectsByType<ControlCamera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (camera.gameObject.scene != gameObject.scene) continue;
+                Transform group = camera.transform.parent;
+                if (group == null || group.name != DrivingLabLayout.VehicleCameraGroup) continue;
+                group.SetParent(vehicle.transform, false);
+                group.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                return true;
+            }
+            return false;
         }
 
         /// <summary>

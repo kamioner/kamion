@@ -1329,12 +1329,13 @@ namespace Game.Editor.Setup
         /// (ahead, cluster/dash, driver door + mirror, passenger side) and an exterior front 3/4 view of the driver side.
         /// Light is chosen by the runner (-Lighting overcast | lowsun | dusk) or on the phone (-Extra lighting=...).
         /// </summary>
-        public static void AddControlCameras(Transform truck)
+        public static void AddControlCameras(Transform truck, bool followTruck = true)
         {
-            var old = truck.Find("ControlCameras_A7");
+            var old = truck.Find(Game.Gameplay.DrivingLabLayout.VehicleCameraGroup);
             if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
-            var parent = new GameObject("ControlCameras_A7").transform;
-            parent.SetParent(truck, false);
+            var parent = new GameObject(Game.Gameplay.DrivingLabLayout.VehicleCameraGroup).transform;
+            if (followTruck) parent.SetParent(truck, false);
+            else parent.SetPositionAndRotation(truck.position, truck.rotation);
             var eyeT = FindDeep(truck, "DriverEyePoint");
             Vector3 eye = eyeT != null ? truck.InverseTransformPoint(eyeT.position) : new Vector3(-0.55f, 2.5f, 4.15f);
             void Q(string id, Vector3 pos, Quaternion rot, float fov, string note)

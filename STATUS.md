@@ -650,3 +650,4 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 ## codex-drivinglab-polish-s25
 - Reguły, ADR 0083/0294/0340/0341/0355 i raport krytyka przeczytane. W kolejce heavy czeka generacja prefabów i pomiar bazowy.
 - P2: maska wyrzutu zależy od osi i rantów osłon. Następny krok: blender.exe -b --python-exit-code 1 --python tools/blender/truck/exterior/a6_export.py -- --no-renders --out artifacts/codex-drivinglab-polish-s25/export-p2
+- P1: bootstrap wyszukuje zestaw w swojej scenie, odnawia rodzica kamer A7 i ustawia zestaw w Awake. Visual QA odtwarza pozę z generatora sceny. Dodano test pozy po pierwszym wczytaniu. Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter DrivingLabSceneTests
