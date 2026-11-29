@@ -568,3 +568,7 @@
 - Krok 4. WYNIKI.md: trzy warianty oferty (A osobny ZIP do pobrania, B ZIP w paczce, C metoda odtworzenia) z prostym podsumowaniem; dowody skopiowane do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbl-offer-s25\`. Nic nie opublikowano, `attributions.txt` bez zmian (czeka na wybór wariantu).
 - Następny krok (lider): `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbl-offer-s25\WYNIKI.md` i decyzja właściciela A/B/C.
 
+
+## codex-gis-7fail-s25
+- Krok 1. Odczytano log fali 16 (7 niepowodzen, 3282 zaliczone) oraz ADR 0075, 0096, 0124, 0196, 0208, 0238, 0245, 0278, 0336 i 0348. Manifest oraz raport fidelity regionu C ostatnio zmienila fala 15. Stary fixture GIS zapisuje do katalogow zrodlowych nawet z out_root.
+- Nastepny krok: git diff 0d29366e9 HEAD -- Data/Regions/bialystok-industrial-c/overrides.yaml tools/worldgen/roads
