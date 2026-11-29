@@ -493,3 +493,29 @@
 
 - Zapisano raport odbioru Win64 #11: 8 ustaleń, 8 prób klików/jazdy, 5 prób odsłuchu, 4 decyzje. Kopia w nadrzędnym katalogu dowodów zgodna wg SHA256.
 - Następny krok lidera: `pwsh artifacts/build11-s25/measure.ps1 -WhatIf` i odbiór wg WYNIKI.md na gotowym playerze.
+
+## codex-settings-ui-s25 — decyzje z przeglądu #11
+
+- Krok 1. Przeczytano zasady, raport #11 i ADR-y lusterek, przypisań oraz ustawień PC. Punkt odniesienia: `03db9575a`.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -Pc -BuildTarget Win64 -Width 1920 -Height 1080 -Cameras cab-view-b-fov70-hud -OutputDir artifacts/codex-settings-ui-s25/before/clear` pod slotem heavy, następnie to samo z overcast.
+
+- Krok 2. Lokalnie odtworzono prefab TRAKT z generatora. Powtórzone rendery z kabiną i HUD: High PC clear i overcast, 1920×1080.
+- Następny krok: po zmianach uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'HudRedesign0283Tests;PadKeyboardInputTests'`.
+
+- Krok 3. Opcja dolnych szkieł na karcie Lusterka, domyślna wartość, zapis i podgląd. Po wyłączeniu dwie kamery klasy IV są pomijane, a ich tekstury zwalniane.
+- Następny krok: dokończyć dostęp do przypisań w Boot, potem `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter DrivingLab_Reversing_ClassIVFollowsPreference`.
+
+- Krok 4. Boot otwiera panel klawiatury i pada w Ustawienia → Sterowanie. Magazyn i katalog akcji wspólne z jazdą. Test Boot sprawdza otwarcie obu stron.
+- Następny krok: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter 'HudRedesign0283Tests;PadKeyboardInputTests;Boot_OpensKeyboardAndGamepadBindings;DrivingLab_Reversing_ClassIVFollowsPreference'` pod slotem heavy.
+
+- Krok 5. Dopiski do ADR 0264 i 0340 oraz zielony EditMode (44/44). PlayMode w toku.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Tier High -Lighting clear -WideGlass off -Pc -BuildTarget Win64 -Width 1920 -Height 1080 -Cameras cab-view-b-fov70-hud -OutputDir artifacts/codex-settings-ui-s25/after/High-clear-off`, następnie wariant ON i overcast.
+
+- Krok 6. Pierwszy PlayMode: 3/4. Boot i Low przeszły. W High asercja liczyła od zapisu w korutynie, przed następnym Update. Sprawdzanie zaczyna się teraz po zastosowaniu ustawienia przez bootstrap. Dodano kadry cofania i powrót z przypisań w Boot.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'BootSceneTests;DrivingLab_Reversing_ClassIVFollowsPreference'` z `KAMION_SETTINGS_QA` wskazującym prywatny katalog dowodów.
+
+- Krok 7. Win64 PlayMode 4/4. Low i High podczas cofania: 2 aktywne kamery klasy IV przy ON, zero renderów przez 24 klatki przy OFF. Obejrzano porównania High clear/overcast oraz kadry Boot i cofania.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 8. Budżety GIS 62/62 (67,48 s). Niezależny visual-critic: PASS. Raport i dowody w `artifacts/codex-settings-ui-s25/WYNIKI.md` oraz w katalogu artefaktów repo głównego.
+- Następny krok lidera: `git diff 03db9575a..codex-settings-ui-s25`, potem próba Boot → przypisanie klawisza i pada → cofanie Low/High w playerze #11.

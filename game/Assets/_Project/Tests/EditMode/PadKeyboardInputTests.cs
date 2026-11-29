@@ -450,6 +450,8 @@ namespace Game.Tests
             var f = PadKeyboardFeel.Defaults();
             var a = new DrivingActions();
             var b = new DrivingActions();
+            string dir = Path.Combine(Path.GetTempPath(), "kamion-bindings-" + Guid.NewGuid().ToString("N"));
+            string path = Path.Combine(dir, InputBindingsStore.FileName);
             try
             {
                 const string K = DrivingActionCatalog.KeyboardMap, G = DrivingActionCatalog.GamepadMap;
@@ -460,10 +462,12 @@ namespace Game.Tests
                 a.SetOverride(K, DrivingActionCatalog.Throttle, 0, "<Keyboard>/i");
                 a.SetOverride(G, DrivingActionCatalog.ShiftUp, 0, "<Gamepad>/buttonSouth");
                 var store = InputBindingsStore.Defaults(f);
-                store.OverridesJson = a.SaveOverrides();
-                var loaded = InputBindingsStore.FromJson(store.ToJson(), f);
+                store.Tuning.StickExponent = 2.2f;
+                a.SaveTo(store, path);
+                var loaded = InputBindingsStore.LoadFromFile(path, f);
 
                 Assert.IsTrue(b.LoadOverrides(loaded.OverridesJson));
+                Assert.AreEqual(2.2f, loaded.Tuning.StickExponent, 1e-6f);
                 Assert.AreEqual("<Keyboard>/i", b.EffectivePath(K, DrivingActionCatalog.Throttle, 0));
                 Assert.AreEqual("<Gamepad>/buttonSouth", b.EffectivePath(G, DrivingActionCatalog.ShiftUp, 0));
                 Assert.AreEqual("<Keyboard>/upArrow", b.EffectivePath(K, DrivingActionCatalog.Throttle, 1), "other bindings untouched");
@@ -473,7 +477,13 @@ namespace Game.Tests
                 Assert.IsFalse(b.LoadOverrides("{not json"), "bad document ignored");
                 Assert.AreEqual("<Keyboard>/w", b.EffectivePath(K, DrivingActionCatalog.Throttle, 0), "defaults kept");
             }
-            finally { a.Dispose(); b.Dispose(); }
+            finally
+            {
+                a.Dispose();
+                b.Dispose();
+                if (File.Exists(path)) File.Delete(path);
+                if (Directory.Exists(dir)) Directory.Delete(dir);
+            }
         }
 #endif
 

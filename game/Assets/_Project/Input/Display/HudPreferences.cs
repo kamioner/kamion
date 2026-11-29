@@ -30,6 +30,7 @@ namespace Game.Controls
     {
         public HudDetail Detail;
         public CabHudMode Cab;
+        public bool MirrorWide;
         /// <summary>Mirror window height as a fraction of the content height (<see cref="HudPreferences.MirrorSizeMin"/>..Max).</summary>
         public float MirrorSize;
         /// <summary>Vertical position: 0 = top edge, 1 = as low as the free height allows.</summary>
@@ -45,6 +46,7 @@ namespace Game.Controls
         {
             Detail = HudDetail.Minimal,
             Cab = CabHudMode.Auto,
+            MirrorWide = true,
             MirrorSize = HudPreferences.MirrorSizeDefault,
             MirrorDrop = 0f,
             MirrorInset = 0f,
@@ -69,7 +71,8 @@ namespace Game.Controls
             float.IsNaN(v) || float.IsInfinity(v) || v < lo - 1e-4f || v > hi + 1e-4f ? def : Mathf.Clamp(v, lo, hi);
 
         public bool SameAs(in HudPrefsData o) =>
-            Detail == o.Detail && Cab == o.Cab && Mathf.Approximately(MirrorSize, o.MirrorSize) && Mathf.Approximately(MirrorDrop, o.MirrorDrop)
+            Detail == o.Detail && Cab == o.Cab && MirrorWide == o.MirrorWide
+            && Mathf.Approximately(MirrorSize, o.MirrorSize) && Mathf.Approximately(MirrorDrop, o.MirrorDrop)
             && Mathf.Approximately(MirrorInset, o.MirrorInset) && Mathf.Approximately(MirrorYawOut, o.MirrorYawOut)
             && Mathf.Approximately(MirrorPitchDown, o.MirrorPitchDown);
 
@@ -90,7 +93,8 @@ namespace Game.Controls
     public static class HudPreferences
     {
         public const string PrefDetail = "ui.hudDetail", PrefCab = "ui.hudCab", PrefMirrorSize = "ui.mirrorSize", PrefMirrorDrop = "ui.mirrorDrop",
-            PrefMirrorInset = "ui.mirrorInset", PrefMirrorYaw = "ui.mirrorYawOut", PrefMirrorPitch = "ui.mirrorPitchDown";
+            PrefMirrorInset = "ui.mirrorInset", PrefMirrorYaw = "ui.mirrorYawOut", PrefMirrorPitch = "ui.mirrorPitchDown",
+            PrefMirrorWide = "ui.mirrorWide";
 
         /// <summary>Mirror window height range / default as a fraction of the content height. ADR 0265 had a fixed 0.30
         /// ("za małe", D84). WORKING_VALUE.</summary>
@@ -113,6 +117,7 @@ namespace Game.Controls
             {
                 Detail = (HudDetail)PlayerPrefs.GetInt(PrefDetail, (int)d.Detail),
                 Cab = (CabHudMode)PlayerPrefs.GetInt(PrefCab, (int)d.Cab),
+                MirrorWide = PlayerPrefs.GetInt(PrefMirrorWide, d.MirrorWide ? 1 : 0) != 0,
                 MirrorSize = PlayerPrefs.GetFloat(PrefMirrorSize, d.MirrorSize),
                 MirrorDrop = PlayerPrefs.GetFloat(PrefMirrorDrop, d.MirrorDrop),
                 MirrorInset = PlayerPrefs.GetFloat(PrefMirrorInset, d.MirrorInset),
@@ -137,6 +142,7 @@ namespace Game.Controls
             s_Data = v; Version++;
             PlayerPrefs.SetInt(PrefDetail, (int)v.Detail);
             PlayerPrefs.SetInt(PrefCab, (int)v.Cab);
+            PlayerPrefs.SetInt(PrefMirrorWide, v.MirrorWide ? 1 : 0);
             PlayerPrefs.SetFloat(PrefMirrorSize, v.MirrorSize);
             PlayerPrefs.SetFloat(PrefMirrorDrop, v.MirrorDrop);
             PlayerPrefs.SetFloat(PrefMirrorInset, v.MirrorInset);
@@ -172,7 +178,8 @@ namespace Game.Controls
             return "[CONTROLS] ui hud=" + (v.Detail == HudDetail.Extended ? "extended" : "minimal")
                 + " cab=" + (v.Cab == CabHudMode.Strip ? "strip" : v.Cab == CabHudMode.WarningsOnly ? "warnings" : "auto")
                 + " mirror size=" + v.MirrorSize.ToString("F2", ci) + " drop=" + v.MirrorDrop.ToString("F2", ci)
-                + " inset=" + v.MirrorInset.ToString("F2", ci) + " yaw=" + v.MirrorYawOut.ToString("F1", ci) + " pitch=" + v.MirrorPitchDown.ToString("F1", ci);
+                + " inset=" + v.MirrorInset.ToString("F2", ci) + " yaw=" + v.MirrorYawOut.ToString("F1", ci) + " pitch=" + v.MirrorPitchDown.ToString("F1", ci)
+                + " mirrorWide=" + (v.MirrorWide ? "on" : "off");
         }
     }
 }

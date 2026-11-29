@@ -53,6 +53,7 @@ namespace Game.UI.Settings
         public bool TwoColumns => false;
 
         Action m_OnClose;
+        InputBindingsPanel m_SavedBindings;
         Font m_Font, m_Strong;
         RectTransform m_Safe, m_Content, m_Viewport;
         ScrollRect m_Scroll;
@@ -115,6 +116,7 @@ namespace Game.UI.Settings
                     break;
                 case T.TabMirrors:
                     m_MirrorsPending = ControlSettings.Defaults().mirrorInsets;
+                    m_HudPending.MirrorWide = h.MirrorWide;
                     m_HudPending.MirrorSize = h.MirrorSize; m_HudPending.MirrorDrop = h.MirrorDrop; m_HudPending.MirrorInset = h.MirrorInset;
                     m_HudPending.MirrorYawOut = h.MirrorYawOut; m_HudPending.MirrorPitchDown = h.MirrorPitchDown;
                     break;
@@ -182,6 +184,7 @@ namespace Game.UI.Settings
 
         void Update()
         {
+            if (m_SavedBindings != null) return;   // keyboard / pad input belongs to the bindings panel while it is open
             if (m_View != null && m_View.Refresh()) BuildContent();
             if (Confirm.Pending)
             {
@@ -376,13 +379,18 @@ namespace Game.UI.Settings
                 AddRow(b.GetComponent<Selectable>());
             }
             else Note(c, ref y, T.ControlsUnavailable);
-            if (ControlSettingsPanel.OpenInputBindings != null)
-            {
-                var b = TextButton(c, T.ControlsBindings, Vector2.zero, new Vector2(m_ColW, RowH - 8f), () => ControlSettingsPanel.OpenInputBindings?.Invoke(transform));
-                PlaceTop((RectTransform)b.transform, Pad, y, new Vector2(m_ColW, RowH - 8f));
-                y += RowH;
-                AddRow(b.GetComponent<Selectable>());
-            }
+            var bindings = TextButton(c, T.ControlsBindings, Vector2.zero, new Vector2(m_ColW, RowH - 8f), OpenBindings);
+            PlaceTop((RectTransform)bindings.transform, Pad, y, new Vector2(m_ColW, RowH - 8f));
+            y += RowH;
+            AddRow(bindings.GetComponent<Selectable>());
+            Note(c, ref y, T.ControlsBindingsNote);
+        }
+
+        void OpenBindings()
+        {
+            var openLive = ControlSettingsPanel.OpenInputBindings;
+            if (openLive != null) openLive(transform);
+            else if (m_SavedBindings == null) m_SavedBindings = InputBindingsPanel.OpenSaved(transform);
         }
 
         /// <summary>Leaves for the wheel / pedal / camera panel: pending edits are applied first (never lost silently); a
@@ -433,6 +441,7 @@ namespace Game.UI.Settings
             var c = m_Content;
             Header(c, T.SectionMirrorWindows, ref y);
             Segments(c, ref y, T.MirrorWindows, T.OffOnPlural, () => m_MirrorsPending ? 1 : 0, i => m_MirrorsPending = i == 1);
+            Segments(c, ref y, T.MirrorWide, T.OffOnPlural, () => m_HudPending.MirrorWide ? 1 : 0, i => m_HudPending.MirrorWide = i == 1);
             Func<bool> on = () => m_MirrorsPending;
             Stepper(c, ref y, T.MirrorSize, () => Pct(m_HudPending.MirrorSize),
                 d => m_HudPending.MirrorSize = HudPrefsData.Step(m_HudPending.MirrorSize, d, HudPreferences.MirrorSizeStep, HudPreferences.MirrorSizeMin, HudPreferences.MirrorSizeMax), on);
@@ -465,6 +474,8 @@ namespace Game.UI.Settings
             var tell = PreviewRect(box, "Telltales", P.GaugeTrack);
             var ml = PreviewRect(box, "MirrorL", P.InkMuted);
             var mr = PreviewRect(box, "MirrorR", P.InkMuted);
+            var wl = PreviewRect(box, "MirrorWideL", P.InkMuted);
+            var wr = PreviewRect(box, "MirrorWideR", P.InkMuted);
             y += ph + 12f;
             m_Refresh.Add(() =>
             {
@@ -472,6 +483,7 @@ namespace Game.UI.Settings
                 {
                     Width = 2560f, Height = 1440f, Strip = true, Extended = m_HudPending.Detail == HudDetail.Extended,
                     MirrorLeft = m_MirrorsPending, MirrorRight = m_MirrorsPending, MirrorAspect = DesktopHudLayout.DefaultMirrorAspect,
+                    MirrorWide = m_HudPending.MirrorWide,
                     MirrorSize = m_HudPending.MirrorSize, MirrorDrop = m_HudPending.MirrorDrop, MirrorInset = m_HudPending.MirrorInset,
                 };
                 DesktopHudLayout.Solve(s, out var r);
@@ -480,6 +492,8 @@ namespace Game.UI.Settings
                 SetPreview(tell, r.Telltales, k, true);
                 SetPreview(ml, r.MirrorLeft, k, r.ShowMirrorLeft);
                 SetPreview(mr, r.MirrorRight, k, r.ShowMirrorRight);
+                SetPreview(wl, r.MirrorWideLeft, k, r.ShowMirrorWide);
+                SetPreview(wr, r.MirrorWideRight, k, r.ShowMirrorWide);
             });
         }
 

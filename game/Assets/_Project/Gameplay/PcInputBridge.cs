@@ -94,12 +94,7 @@ namespace Game.Gameplay
         }
 
         /// <summary>Copies the overrides from the actions into the store and writes the file (settings screen edits).</summary>
-        public void Save()
-        {
-            Store.OverridesJson = Actions.SaveOverrides();
-            try { Store.SaveToFile(m_Path); }
-            catch (System.Exception e) { Debug.LogWarning("[CONTROLS] input bindings not saved: " + e.Message); }
-        }
+        public void Save() => Actions.SaveTo(Store, m_Path);
 
         void ApplyTuning()
         {

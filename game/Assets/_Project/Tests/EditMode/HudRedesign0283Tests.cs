@@ -373,7 +373,7 @@ namespace Game.Tests
             var p = new HudPrefsData
             {
                 Detail = (HudDetail)7, Cab = (CabHudMode)9, MirrorSize = float.NaN, MirrorDrop = 3f, MirrorInset = -1f,
-                MirrorYawOut = 40f, MirrorPitchDown = float.PositiveInfinity,
+                MirrorWide = true, MirrorYawOut = 40f, MirrorPitchDown = float.PositiveInfinity,
             };
             p.Sanitize();
             Assert.IsTrue(p.SameAs(HudPrefsData.Defaults), HudPreferences.LogLine(p));
@@ -389,24 +389,28 @@ namespace Game.Tests
         public void Prefs_StoreAndReload_RoundTrip()
         {
             var keys = new[] { HudPreferences.PrefDetail, HudPreferences.PrefCab, HudPreferences.PrefMirrorSize, HudPreferences.PrefMirrorDrop,
-                HudPreferences.PrefMirrorInset, HudPreferences.PrefMirrorYaw, HudPreferences.PrefMirrorPitch };
+                HudPreferences.PrefMirrorInset, HudPreferences.PrefMirrorYaw, HudPreferences.PrefMirrorPitch, HudPreferences.PrefMirrorWide };
+            int oldWide = PlayerPrefs.GetInt(HudPreferences.PrefMirrorWide, -1);
             try
             {
                 foreach (var k in keys) PlayerPrefs.DeleteKey(k);
                 HudPreferences.Reload();
                 Assert.IsTrue(HudPreferences.Current.SameAs(HudPrefsData.Defaults), "no prefs = defaults");
+                Assert.IsTrue(HudPreferences.Current.MirrorWide, "class IV defaults to on");
                 int v0 = HudPreferences.Version;
                 var want = new HudPrefsData { Detail = HudDetail.Extended, Cab = CabHudMode.WarningsOnly, MirrorSize = 0.5f, MirrorDrop = 0.3f, MirrorInset = 0.6f, MirrorYawOut = 1.5f, MirrorPitchDown = -1f };
                 HudPreferences.Set(want);
                 Assert.Greater(HudPreferences.Version, v0, "HUD lays out again");
                 HudPreferences.Reload();
                 Assert.IsTrue(HudPreferences.Current.SameAs(want), HudPreferences.LogLine(HudPreferences.Current));
+                Assert.IsFalse(HudPreferences.Current.MirrorWide, "saved off survives reload");
                 HudPreferences.ToggleDetail();
                 Assert.AreEqual(HudDetail.Minimal, HudPreferences.Current.Detail);
             }
             finally
             {
                 foreach (var k in keys) PlayerPrefs.DeleteKey(k);
+                if (oldWide >= 0) PlayerPrefs.SetInt(HudPreferences.PrefMirrorWide, oldWide);
                 HudPreferences.Reload();
             }
         }

@@ -285,6 +285,7 @@ namespace Game.Vehicle.Runtime
         float m_Debt;
         bool m_Started;
         bool m_Candidate;
+        bool m_CaptureEnabled = true;
         Vector3 m_LastPos, m_LastFwd;
         bool m_HasLast;
         /// <summary>Frame count of the last scheduled render (diagnostics; -1 = never).</summary>
@@ -300,10 +301,30 @@ namespace Game.Vehicle.Runtime
         Camera m_Cam;
         RenderTexture m_Rt;
         Material m_Mat;
+        Material m_SourceGlass;
         int m_Height, m_Msaa;
         bool m_Mips;
 
         public RenderTexture Texture => m_Rt;
+
+        /// <summary>Turns off this mirror camera and restores its original glass while no live picture is available.</summary>
+        public void SetCaptureEnabled(bool value)
+        {
+            if (m_CaptureEnabled == value) return;
+            m_CaptureEnabled = value;
+            if (value) return;
+
+            Cam.enabled = false;
+            m_Candidate = false;
+            m_Started = false;
+            m_Debt = 0f;
+            if (glass != null && m_Mat != null)
+            {
+                glass.sharedMaterial = m_SourceGlass;
+                m_Mat.SetTexture("_BaseMap", null);
+            }
+            Release();
+        }
         public ExtraViewKind Kind => ExtraViewKind.Mirror;
         public float LodScale => VehicleCameraBudget.MirrorLodScale(main);
         /// <summary>UN R46 class used by the schedule (explicit, or main = II, camera name Kerb = V, Front = VI, else IV).</summary>
@@ -437,9 +458,10 @@ namespace Game.Vehicle.Runtime
             {
                 if (m_Mat == null)
                 {
-                    m_Mat = new Material(glass.sharedMaterial) { name = "MirrorGlass_" + name };
-                    glass.sharedMaterial = m_Mat;
+                    m_SourceGlass = glass.sharedMaterial;
+                    m_Mat = new Material(m_SourceGlass) { name = "MirrorGlass_" + name };
                 }
+                glass.sharedMaterial = m_Mat;
                 m_Mat.SetTexture("_BaseMap", m_Rt);
                 m_Mat.SetTextureScale("_BaseMap", new Vector2(flipHorizontally ? -1f : 1f, 1f));
                 m_Mat.SetTextureOffset("_BaseMap", new Vector2(flipHorizontally ? 1f : 0f, 0f));
@@ -451,7 +473,8 @@ namespace Game.Vehicle.Runtime
         {
             SampleMotion();
             // Candidate this frame: mirrors on, glass on screen (or the main pair shown as HUD insets), or no image yet.
-            m_Candidate = GlobalEnabled && !MirrorOverrides.Suspended && glass != null && (main && ForceRender || !main && ForceWide && Class == 4 || glass.isVisible || m_Rt == null);
+            m_Candidate = m_CaptureEnabled && GlobalEnabled && !MirrorOverrides.Suspended && glass != null
+                && (main && ForceRender || !main && ForceWide && Class == 4 || glass.isVisible || m_Rt == null);
             if (m_Candidate) EnsureTarget();
             else Cam.enabled = false;
         }
@@ -517,6 +540,7 @@ namespace Game.Vehicle.Runtime
         /// <summary>Renders once now (visual QA in the editor, where LateUpdate does not run).</summary>
         public void RenderNow()
         {
+            if (!m_CaptureEnabled) return;
             HookCulling();
             EnsureTarget();
             Cam.Render();

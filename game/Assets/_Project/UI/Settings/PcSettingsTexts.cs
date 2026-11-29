@@ -61,11 +61,13 @@ namespace Game.UI.Settings
         // ---- controls
         public const string ControlsWheel = "Kierownica, pedały, kamera…";
         public const string ControlsBindings = "Przypisania klawiszy i pada…";
+        public const string ControlsBindingsNote = "Przypisania i czułość zapisują się od razu.";
         public const string ControlsNote = "Klawiatura, pad i kierownica działają jednocześnie. Menu ma stały układ: strzałki / krzyżak, Enter / A, Esc / B.";
         public const string ControlsUnavailable = "Ustawienia sterowania otwierasz z menu startowego.";
 
         // ---- mirrors
         public const string MirrorWindows = "Okienka lusterek";
+        public const string MirrorWide = "Dolne szkła (klasa IV)";
         public const string MirrorSize = "Rozmiar";
         public const string MirrorDrop = "Położenie w pionie";
         public const string MirrorInset = "Odsunięcie od krawędzi";
