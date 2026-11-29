@@ -650,3 +650,5 @@
 - Następny krok po macierzy runtime: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-physics-val-s25/player-analysis.py`.
 - Krok 12. Ponowiony standardowy xUnit 338/338 PASS w 45 s. Działający standardowy runner DLL zaliczył próbę hamowania 2/2 (16 kontroli), trwa powtórka pełnej macierzy. EditMode i player produkcyjny nadal serializowane w kolejce heavy.
 - Następny krok po macierzy runtime: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-physics-val-s25/player-analysis.py`.
+- Krok 13. EditMode 58/58 PASS. Standardowa macierz .NET 987/987 potwierdzona. Player 40 t przy 30 i 60 FPS dał te same 47,86 s / 41,09 m / 6,87 m/s². R50 przy celu 10 km/h: 9,298 km/h maks. wobec progu 9,50 km/h, błąd promienia 0,023 m. Stały uchyb regulatora P z c91317375 opisany w WYNIKI. Slot oddano, komplet dowodów przygotowany.
+- Następny krok lidera po uzgodnieniu manifestu i GLB: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter WorldStreamingPlayModeTests` pod slotem heavy, następnie ponowić swept path na zgodnych danych.
