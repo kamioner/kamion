@@ -576,3 +576,6 @@
 
 - Krok 7. Pełny EditMode po zmianach: 1653 PASS / 105 pominięć, 0 błędów. Porównanie po nazwach i licznościach wykazało dokładnie 17 zmian `Skipped → Passed` i zgodność lokalnej bazy z XML referencyjnym.
 - Następny krok po przebiegu: `Get-Content artifacts/codex-skipped-tests-s25/after/exit-codes.txt` i `uv run --no-project python artifacts/codex-skipped-tests-s25/porownaj.py`.
+
+- Krok 8. Pełny PlayMode po zmianach: 215 PASS / 17 pominięć, 0 błędów, status każdego przypadku zgodny z bazą. Obejrzano kadry po zmianach i porównano obie pary High. Zapisano klasyfikację 139 pozycji.
+- Następny krok: `Get-Content artifacts/codex-skipped-tests-s25/after/pytest-gis.txt -Tail 12` po zakończeniu bramek, następnie raport i kopia dowodów.
