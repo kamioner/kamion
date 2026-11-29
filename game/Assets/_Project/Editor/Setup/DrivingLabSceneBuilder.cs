@@ -234,17 +234,9 @@ namespace Game.Editor.Setup
 
             // ---- truck + trailer, camera, bootstrap ----
             var truck = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
-            truck.transform.SetPositionAndRotation(L.Spawn, Quaternion.identity);
             var eye = L.Spawn + dims.EyePointVehicle;
             var trailerGo = (GameObject)PrefabUtility.InstantiatePrefab(trailerPrefab);
-            {
-                // Coupled at static equilibrium behind the truck (the bootstrap respawns per the lab preset at run time).
-                var tractorModel = data.CreateModel();
-                var trailerModel = data.CreateTrailer();
-                _ = new CombinationModel(tractorModel, trailerModel, true);
-                CombinationPlacement.Coupled(tractorModel, L.Spawn, Quaternion.identity, trailerModel, 0f, out Vector3 tp, out Quaternion tq);
-                trailerGo.transform.SetPositionAndRotation(tp, tq);
-            }
+            PlaceVehiclesForPreview(data, truck.transform, trailerGo.transform);
 
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
             var cam = camGo.AddComponent<Camera>();
@@ -262,8 +254,6 @@ namespace Game.Editor.Setup
             }
 
             var boot = new GameObject("DrivingLabBootstrap").AddComponent<DrivingLabBootstrap>();
-            boot.vehicle = truck.GetComponent<VehicleBody>();
-            boot.trailer = trailerGo.GetComponent<TrailerBody>();
             boot.mainCamera = cam;
 
             // ---- visual-QA control cameras ----
@@ -290,7 +280,7 @@ namespace Game.Editor.Setup
             Qa(qa, "lab-circles", new Vector3(-110f, 70f, -215f), new Vector3(-110f, 0f, -40f), 50f, "R50 / R25 circles and figure-eight markings.");
 
             // The cab / exterior control cameras of the art truck (cab-driver, cab-dash, truck-34 ...), as in the region scenes.
-            if (!grayboxTractor) TruckAssetBuilder.AddControlCameras(truck.transform);
+            if (!grayboxTractor) TruckAssetBuilder.AddControlCameras(truck.transform, followTruck: false);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             BuildScenes.Apply();
@@ -299,6 +289,17 @@ namespace Game.Editor.Setup
         }
 
         // ------------------------------------------------------------------ vehicle
+
+        internal static void PlaceVehiclesForPreview(VehicleDataAsset data, Transform truck, Transform trailer)
+        {
+            // Match the control cameras' authored origin. In Play Mode SpawnAt uses the selected load and levels both axles.
+            truck.SetPositionAndRotation(L.Spawn, Quaternion.identity);
+            var tractorModel = data.CreateModel();
+            var trailerModel = data.CreateTrailer();
+            _ = new CombinationModel(tractorModel, trailerModel, true);
+            CombinationPlacement.Coupled(tractorModel, truck.position, truck.rotation, trailerModel, 0f, out var position, out var rotation);
+            trailer.SetPositionAndRotation(position, rotation);
+        }
 
         static VehicleDataAsset CreateVehicleData()
         {

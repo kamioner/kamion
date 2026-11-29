@@ -17,7 +17,8 @@ import os
 import bpy
 import numpy as np
 
-from geom import REPO, STATE
+from geom import REPO, STATE, TYRE_R, WHEEL_Z, WB
+from chassis import SKIRT_ARCH_R, SKIRT_SPLIT_Y, SKIRT_SWAGE_Z, SKIRT_Y, SKIRT_Z
 
 TEX_DIR = os.path.join(REPO, "art-source", "truck", "exterior", "textures")
 FONT = os.path.join(REPO, "game", "Assets", "_Project", "UI", "Resources", "Fonts", "Inter-Regular.otf")
@@ -148,29 +149,35 @@ def side_grime(nt, geo, sep, splash, wear):
     def tent(v, c, hw):
         return mn("SUBTRACT", 1.0, mn("DIVIDE", mn("ABSOLUTE", mn("SUBTRACT", v, c)), hw), clamp=True)
     if splash > 0:
-        # the tyre throws the film rearwards and up: onset behind the wheel, densest at step height, gone by ~1.95 m
-        # and ~2.9 m behind the axle; streaks along the throw direction plus loose spatter round the fan
-        on = mn("DIVIDE", mn("SUBTRACT", -0.34, y), 0.30, clamp=True)
-        far = mn("DIVIDE", mn("ADD", y, 2.9), 1.6, clamp=True)
-        hi = mn("DIVIDE", mn("SUBTRACT", 2.05, z), 1.05, clamp=True)
-        hi = mn("POWER", hi, 1.6)
-        u = mn("ADD", mn("MULTIPLY", y, -0.8), mn("MULTIPLY", z, 0.6))
-        v = mn("ADD", mn("MULTIPLY", y, 0.6), mn("MULTIPLY", z, 0.8))
-        cv = N(nt, "ShaderNodeCombineXYZ")
-        L(nt, mn("MULTIPLY", u, 1.3), cv.inputs[0])
-        L(nt, mn("MULTIPLY", v, 7.0), cv.inputs[1])
-        L(nt, mn("MULTIPLY", x, 0.5), cv.inputs[2])
-        n1 = N(nt, "ShaderNodeTexNoise", Scale=1.0, Detail=7.0, Roughness=0.72, Distortion=1.4)
-        L(nt, cv.outputs[0], n1.inputs["Vector"])
-        m1 = N(nt, "ShaderNodeMapRange", **{"From Min": 0.38, "From Max": 0.70, "To Min": 0.10})
-        L(nt, n1.outputs["Fac"], m1.inputs["Value"])
-        n2 = N(nt, "ShaderNodeTexNoise", Scale=75.0, Detail=3.0, Roughness=0.5)
-        L(nt, geo.outputs["Position"], n2.inputs["Vector"])
-        m2 = N(nt, "ShaderNodeMapRange", **{"From Min": 0.63, "From Max": 0.70})
-        L(nt, n2.outputs["Fac"], m2.inputs["Value"])
-        fan = mn("MULTIPLY", mn("MULTIPLY", on, far), hi)
-        body = mn("ADD", mn("MULTIPLY", m1.outputs[0], 0.85), mn("MULTIPLY", m2.outputs[0], 0.45))
-        add(mn("MULTIPLY", mn("MULTIPLY", fan, body), splash))
+        # WORKING_VALUE: low front-tyre spray thins behind the step box and breaks into flecks.
+        def noise_mask(scale, detail, lo, hi, minimum=0.0):
+            noise = N(nt, "ShaderNodeTexNoise", Scale=scale, Detail=detail, Roughness=0.65)
+            L(nt, geo.outputs["Position"], noise.inputs["Vector"])
+            ramp = N(nt, "ShaderNodeMapRange", **{"From Min": lo, "From Max": hi, "To Min": minimum})
+            L(nt, noise.outputs["Fac"], ramp.inputs["Value"])
+            return ramp.outputs[0]
+
+        behind_tyre = mn("DIVIDE", mn("SUBTRACT", -0.75 * TYRE_R, y), 0.25, clamp=True)
+        reach = mn("DIVIDE", mn("SUBTRACT", y, SKIRT_Y[1]), 2.25, clamp=True)
+        low = mn("DIVIDE", mn("SUBTRACT", 1.42, z), 0.86, clamp=True)
+        front = mn("MULTIPLY", mn("MULTIPLY", behind_tyre, reach), mn("POWER", low, 1.7))
+
+        # Rebound from the front lip of the drive-axle opening falls off quickly along the skirt.
+        rear = mn("MULTIPLY", tent(y, -WB + SKIRT_ARCH_R, 0.42), tent(z, WHEEL_Z + 0.18, 0.58))
+        spray = mn("ADD", front, mn("MULTIPLY", rear, 0.22))
+        flecks = noise_mask(65.0, 2.0, 0.57, 0.72)
+        deposits = mn("ADD", mn("MULTIPLY", noise_mask(11.0, 4.0, 0.30, 0.72, 0.35), 0.45),
+                      mn("MULTIPLY", flecks, 0.65))
+        add(mn("MULTIPLY", mn("MULTIPLY", spray, deposits), splash))
+
+        # At the joints and pressed recess, trapped dust survives washing and collects near the lower edge.
+        skirt_span = mn("MULTIPLY", mn("DIVIDE", mn("SUBTRACT", SKIRT_Y[0], y), 0.06, clamp=True),
+                        mn("DIVIDE", mn("SUBTRACT", y, SKIRT_Y[1]), 0.09, clamp=True))
+        joint = mn("MAXIMUM", tent(y, SKIRT_Y[0], 0.045), tent(y, SKIRT_SPLIT_Y, 0.043))
+        joint = mn("MULTIPLY", joint, tent(z, SKIRT_SWAGE_Z + 0.11, 0.42))
+        lip = mn("MAXIMUM", tent(z, SKIRT_SWAGE_Z, 0.032), tent(z, SKIRT_Z[0], 0.062))
+        seams = mn("ADD", joint, mn("MULTIPLY", skirt_span, lip))
+        add(mn("MULTIPLY", mn("MULTIPLY", seams, noise_mask(20.0, 3.0, 0.35, 0.69, 0.18)), 0.30 * splash))
     if wear > 0:
         sgn = mn("SIGN", x)
         nd = N(nt, "ShaderNodeTexNoise", Scale=1.0, Detail=3.0, Roughness=0.55)
@@ -255,6 +262,13 @@ def grime(nt, b, rgb_sock_default, rough_default, h0=1.0, amount=0.5, cavity=Tru
         L(nt, geo.outputs["Normal"], vert.inputs[0])
         isv = math_node(nt, "SUBTRACT", 1.0, math_node(nt, "ABSOLUTE", vert.outputs[2]))
         hz2 = math_node(nt, "DIVIDE", math_node(nt, "SUBTRACT", 2.4, sep.outputs[2]), 2.4, clamp=True)
+        if splash > 0:
+            # Keep the run-down on the cab and on the transverse panels. Low side dirt is shaped by side_grime.
+            side = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", math_node(nt, "ABSOLUTE", vert.outputs[0]), 0.5), 2.0, clamp=True)
+            rear_of_wheel = math_node(nt, "DIVIDE", math_node(nt, "SUBTRACT", -0.32, sep.outputs[1]), 0.25, clamp=True)
+            low_side = math_node(nt, "DIVIDE", math_node(nt, "SUBTRACT", 1.43, sep.outputs[2]), 0.23, clamp=True)
+            suppress = math_node(nt, "MULTIPLY", side, math_node(nt, "MULTIPLY", rear_of_wheel, low_side))
+            hz2 = math_node(nt, "MULTIPLY", hz2, math_node(nt, "SUBTRACT", 1.0, suppress))
         f = math_node(nt, "ADD", f, math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", m3.outputs[0], isv),
                                               math_node(nt, "MULTIPLY", hz2, streak)))
     if back > 0:
