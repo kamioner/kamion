@@ -632,3 +632,5 @@
 - Następny krok po buildzie: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/capture-ui.ps1 before`.
 - Krok 3. Bazowy build Win64 oraz menu i ustawienia w obu rozdzielczościach gotowe. W bazowym playerze HUD nie wystartował, bo scena odwoływała się do brakującego prefabrykatu pojazdu. Oba przebiegi QA zostaną powtórzone z tą samą sceną wygenerowaną lokalnie.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/run-unity.ps1 before -RebuildLab`.
+- Krok 4. Odtworzono plac i prefabrykat TRAKT generatorem. Powtórzony build Win64 ma 0 błędów. Obejrzano 16 poprawnych PNG przed zmianami w 1280×720 i 1920×1080 oraz 4 porównywalne kadry kamer kontrolnych High clear/overcast.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/apply-text-edits.ps1 -Apply`.
