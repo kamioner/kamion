@@ -12,10 +12,9 @@ namespace Game.Gameplay
 
         /// <summary>Start menu notice after a start that found no free place (shown once, amber line under the title).</summary>
         public const string NoSpaceMessage =
-            "Nie udało się ustawić zestawu na starcie: na drodze w tym regionie nie ma wolnego miejsca. " +
-            "Ciężarówka nie została postawiona. Wybierz inny region lub inny start.";
+            "Brak wolnego miejsca na start. Wybierz inne miejsce lub region.";
 
         /// <summary>HUD line when a respawn on the route (route_s, tests) found no free place: the combination stays where it is.</summary>
-        public const string NoSpaceRespawn = "Brak wolnego miejsca na trasie: zestaw zostaje na miejscu.";
+        public const string NoSpaceRespawn = "Brak miejsca na trasie. Zestaw pozostaje w obecnym miejscu.";
     }
 }

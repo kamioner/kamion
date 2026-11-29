@@ -634,3 +634,5 @@
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/run-unity.ps1 before -RebuildLab`.
 - Krok 4. Odtworzono plac i prefabrykat TRAKT generatorem. Powtórzony build Win64 ma 0 błędów. Obejrzano 16 poprawnych PNG przed zmianami w 1280×720 i 1920×1080 oraz 4 porównywalne kadry kamer kontrolnych High clear/overcast.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/apply-text-edits.ps1 -Apply`.
+- Krok 5. Poprawiono teksty gry w 19 plikach, w tym 3 istniejące pliki testów. W katalogu regionów porównano wszystkie pola poza trzema skróconymi etykietami; są identyczne.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/run-unity.ps1 after`, następnie zrzuty playera i sprawdzenie budżetów.

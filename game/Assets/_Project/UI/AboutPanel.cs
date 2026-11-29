@@ -195,14 +195,14 @@ namespace Game.UI
                     case AttributionBlockKind.Entry: Block(content, "Entry", b.Text, 28, k_Text, 6f); break;
                     case AttributionBlockKind.Paragraph: Block(content, "Paragraph", b.Text, 24, k_Text, 0f); break;
                     case AttributionBlockKind.Include:
-                        string t = LoadText(b.Text) ?? ("[brak pliku: " + b.Text + "]");
+                        string t = LoadText(b.Text) ?? ("[Brak tekstu licencji: " + b.Text + "]");
                         foreach (var chunk in AttributionDocument.Chunk(t, AttributionDocument.UiChunkChars))
                             Block(content, "License", chunk, 20, k_Muted, 0f);
                         break;
                 }
                 n++;
             }
-            if (n == 0) Block(content, "Paragraph", "Brak tekstu informacji (plik About/attributions).", 24, k_Text, 0f);
+            if (n == 0) Block(content, "Paragraph", "Informacje o licencjach są niedostępne.", 24, k_Text, 0f);
 
             var scroll = viewport.gameObject.AddComponent<ScrollRect>();
             scroll.viewport = viewport; scroll.content = content;

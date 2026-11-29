@@ -112,11 +112,11 @@ namespace Game.Tests
             finally { UnityEngine.Object.DestroyImmediate(go); }
         }
 
-        /// <summary>The prebuilt gyro/rpm strings are exactly the strings the old per-frame formatting produced.</summary>
+        /// <summary>The prebuilt gyro/rpm strings use Polish number formatting.</summary>
         [Test]
-        public void LabelTables_MatchOldFormatting()
+        public void LabelTables_MatchPolishFormatting()
         {
-            var ci = CultureInfo.InvariantCulture;
+            var ci = CultureInfo.GetCultureInfo("pl-PL");
             var gyro = (string[])s_GyroStrings.GetValue(null);
             var rpm = (string[])s_RpmStrings.GetValue(null);
 
@@ -128,18 +128,18 @@ namespace Game.Tests
 
             Assert.AreEqual(1801 * 2, gyro.Length);
             // key = (tenth + 900) * 2 + (hasSensor ? 1 : 0)
-            Assert.AreEqual("Gyro: " + (123 / 10f).ToString("F1", ci) + "°", gyro[(900 + 123) * 2 + 1]);
-            Assert.AreEqual("Gyro: " + (-900 / 10f).ToString("F1", ci) + "°" + "  (brak czujnika)", gyro[0]);
-            Assert.AreEqual("Gyro: " + (0 / 10f).ToString("F1", ci) + "°", gyro[900 * 2 + 1]);
+            Assert.AreEqual("Przechył: " + (123 / 10f).ToString("F1", ci) + "°", gyro[(900 + 123) * 2 + 1]);
+            Assert.AreEqual("Przechył: " + (-900 / 10f).ToString("F1", ci) + "°" + "  (brak czujnika)", gyro[0]);
+            Assert.AreEqual("Przechył: " + (0 / 10f).ToString("F1", ci) + "°", gyro[900 * 2 + 1]);
             // Same text as the old concat for an arbitrary unrounded tilt: the label shows the rounded value.
             float tilt = 12.34f;
             int key = (Mathf.Clamp(Mathf.RoundToInt(tilt * 10f), -900, 900) + 900) * 2 + 1;
-            Assert.AreEqual("Gyro: " + tilt.ToString("F1", ci) + "°", gyro[key]);
+            Assert.AreEqual("Przechył: " + tilt.ToString("F1", ci) + "°", gyro[key]);
         }
 
-        /// <summary>The gyro label on a real HUD shows exactly the old format after a refresh with a known tilt.</summary>
+        /// <summary>The gyro label on a real HUD shows the Polish format after a refresh with a known tilt.</summary>
         [UnityTest]
-        public IEnumerator GyroLabel_OnHud_MatchesOldFormat()
+        public IEnumerator GyroLabel_OnHud_MatchesPolishFormat()
         {
             var ctx = new DrivingHudContext { IsGyroMode = () => true, Gyro = new GyroSteering() };
             m_Hud = DrivingHud.Create(null, ctx, overlay: true);
@@ -153,7 +153,7 @@ namespace Game.Tests
             m_Hud.RefreshNow();
 
             var label = (Text)s_GyroLabel.GetValue(m_Hud);
-            string expected = "Gyro: " + tilt.ToString("F1", CultureInfo.InvariantCulture) + "°" + (gyro.HasSensor ? "" : "  (brak czujnika)");
+            string expected = "Przechył: " + tilt.ToString("F1", CultureInfo.GetCultureInfo("pl-PL")) + "°" + (gyro.HasSensor ? "" : "  (brak czujnika)");
             Assert.AreEqual(expected, label.text);
         }
 
