@@ -652,3 +652,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage before`.
 - Krok 2. Wygenerowano bazowe prefaby Win64 i obejrzano dwa PNG PC High. W overcast dolne krawędzie trzech opon odcinają się od asfaltu. Każda opona miała prześwit ze znakiem −8,068 mm względem płaskiego Pad_Asphalt_400m (pivot 0,506932 m, promień 0,515000 m). Osadzenie pozostaje zgodne z ADR 0201.
 - Następny krok po dodaniu castera do generatora: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.
+- Krok 3. Generator naczepy dodaje ContactShadowCaster dla sześciu pivotów. Rozmiar płatów pochodzi z ogumienia modelu fizyki. Caster naczepy korzysta z przełącznika profilu jakości i pomija publikowanie proceduralnego brudu.
+- Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.
