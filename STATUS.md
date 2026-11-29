@@ -644,3 +644,5 @@
 - Następny krok po odbudowie i buildzie: `pwsh artifacts/codex-physics-val-s25/run-player.ps1 -Matrix`.
 - Krok 9. StandaloneWindows64: 31/31 PASS, zero pominiętych. Zestaw 40 t 0–80 w 47,87 s, droga 41,09 m, MFDD 6,87 m/s². Zapisano cztery CSV testowego playera. W toku EditMode, pary High clear/overcast i build DrivingLab.
 - Następny krok po buildzie: `pwsh artifacts/codex-physics-val-s25/run-player.ps1 -Matrix`.
+- Krok 10. Pierwszy EditMode zgłosił 57 PASS i 1 FAIL, bo kontrola obrysu miała stałe pasmo dla poprzedniego eksportu. Kontrole EditMode i xUnit pobierają teraz front_swing z manifestu, z 1 mm wynikającym z zaokrąglenia generatora.
+- Następny krok po zakończeniu bieżącego Recover: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage EditMode` i `dotnet build tools/physics-runner -c Release`.

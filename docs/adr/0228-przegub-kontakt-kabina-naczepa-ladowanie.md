@@ -314,3 +314,5 @@ stary obrys o promieniu 2,029001 m, przekraczający nowy pomiar o 4,10 mm. Oba p
 `test_body_boxes_trailer`. Krawędź pełnej szerokości leży teraz przy Z = 1,573 m, a półszerokość nosa wynosi 1,212 m.
 Obie wartości zaokrąglono w dół do milimetra. Obrys ma promień 2,024834 m, z zapasem 45,17 mm do tylnej płaszczyzny
 kabiny. Testy `test_body_boxes_trailer` i `test_body_box_swing_clearance` wiążą geometrię z aktualnym manifestem.
+Kontrole EditMode i xUnit również odczytują promień z manifestu. Zaokrąglenie jednej współrzędnej narożnika
+w dół może zmniejszyć jego promień o najwyżej 1 mm.
