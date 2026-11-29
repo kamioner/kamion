@@ -516,6 +516,8 @@
 
 - Krok 7. Win64 PlayMode 4/4. Low i High podczas cofania: 2 aktywne kamery klasy IV przy ON, zero renderów przez 24 klatki przy OFF. Obejrzano porównania High clear/overcast oraz kadry Boot i cofania.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Bramki GIS 62/62 PASS. Porównanie syntetyczne wykazało 0,000 m szczeliny i 0,000 m² nakładania, lico 0,045 m, trawnik 0,000 m² poza obrysem i 64 → 64 trójkąty. Obejrzano PNG przekroju i rzutu. High clear i overcast UNVERIFIED.
+- Następny krok dla lidera po uzgodnieniu z falą 18: `git merge --no-ff codex-ddr-edge-fix-s25`.
 
 - Krok 8. Budżety GIS 62/62 (67,48 s). Niezależny visual-critic: PASS. Raport i dowody w `artifacts/codex-settings-ui-s25/WYNIKI.md` oraz w katalogu artefaktów repo głównego.
 - Następny krok lidera: `git diff 03db9575a..codex-settings-ui-s25`, potem próba Boot → przypisanie klawisza i pada → cofanie Low/High w playerze #11.
@@ -636,3 +638,11 @@ Następnie: git diff aea1ed63d a9f793765 -- game/Assets/_Project/World/Import to
 ## codex-review-eve-s25 — przegląd zakończony
 REVIEW.md i WYNIKI.md: dwa P2 DDR, jeden P3 KRTG, 62/62 bramek GIS w 163/163 testach. Import materiałów sprawdzony statycznie.
 Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-review-eve-s25/repro.py
+
+## codex-ddr-edge-fix-s25
+- Krok 1. Przeczytano reguły, ADR 0188, 0221 i 0237 oraz REVIEW.md i repro.py. Oba P2 dotyczą siatki po uproszczeniu stacji obrzeża DDR.
+- Następny krok po dodaniu reprodukcji w pytest: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -k cycle_edge_neighbor tests/gis/test_pavements_0237.py`.
+- Krok 2. Przed poprawką 9/9 nowych przypadków zgłasza błąd dla trzech materiałów DDR. Zmierzono 0,160 m szczeliny, 0,430 m² skarpki w obrysie wąskiej nawierzchni i 0,040 m² betonu przy prześwicie 0,04 m.
+- Następny krok po poprawce: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py`.
+- Krok 3. Zasięg betonu i skarpki ograniczono dla pełnych odcinków po uproszczeniu. Skrócona skarpka dochodzi do gruntu. Testy nawierzchni 37/37 PASS.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

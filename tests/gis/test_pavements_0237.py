@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 import yaml
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Polygon, box
 
 from roads import meshing as M
 from roads import network as NW
@@ -516,4 +516,49 @@ def test_cycle_edging_meets_ground_with_shallow_concrete_face(drop):
     assert section[:, :, 2].min() < ground_z[0, 0]
     normals = np.cross(section[:, 1] - section[:, 0], section[:, 2] - section[:, 0])
     assert (np.abs(normals[:, 2]) / np.linalg.norm(normals, axis=1)).min() >= 0.85
+
+
+@pytest.fixture(params=sorted(PV.CYCLE_EDGED))
+def cycle_edge_neighbor(request):
+    path = box(2, 8, 14, 10)
+    path_z = np.ones((17, 17))
+    ground = np.full_like(path_z, 0.72)
+    hf = SimpleNamespace(x0=0, y1=16, step=1)
+
+    def build(neighbor):
+        meshes = {}
+
+        def add(layer, mat, vertices, uv, triangles, **kwargs):
+            meshes.setdefault(mat, []).append(vertices[triangles])
+
+        PV._edges(SimpleNamespace(add=add), {"id": "ddr", "poly": path, "mat": request.param},
+                  path_z, hf, ground=ground, occupied=path.union(neighbor))
+        return {mat: np.concatenate(parts) for mat, parts in meshes.items()}
+
+    return build
+
+
+def test_cycle_edge_neighbor_parallel_has_no_opening(cycle_edge_neighbor):
+    meshes = cycle_edge_neighbor(box(2, 6, 14, 7.7))
+    concrete = meshes["curb_concrete"]
+    assert np.ptp(concrete[:, :, 2], axis=1).max() <= 0.05 + 1e-9
+    grass = meshes["verge_grass"]
+    end = np.roll(grass, -1, axis=1)
+    a, b = grass[:, :, 0], end[:, :, 0]
+    crossing = (np.minimum(a, b) <= 8) & (np.maximum(a, b) >= 8) & (a != b)
+    fraction = (8 - a[crossing]) / (b[crossing] - a[crossing])
+    section = grass[crossing] + fraction[:, None] * (end[crossing] - grass[crossing])
+    south = section[section[:, 1] <= 8, 2]
+    assert south.max() == pytest.approx(1.0 + S.PAVED_LIFT + S.EDGING_H - PV.CYCLE_EDGE_FACE_M)
+    opening = max(0.0, south.min() - 0.72)
+    assert opening == pytest.approx(0.0)
+
+
+@pytest.mark.parametrize("clearance", [0.30, 0.04])
+def test_cycle_edge_neighbor_between_stations_has_no_overlap(cycle_edge_neighbor, clearance):
+    neighbor = box(7.5, 6, 8.5, 8 - clearance)
+    meshes = cycle_edge_neighbor(neighbor)
+    for triangles in meshes.values():
+        overlap = sum(Polygon(t[:, :2]).intersection(neighbor).area for t in triangles)
+        assert overlap == pytest.approx(0.0, abs=1e-9)
 
