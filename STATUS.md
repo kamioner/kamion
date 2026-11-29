@@ -666,3 +666,4 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok dla lidera po integracji: `& ./scripts/build-windows.ps1 -SkipBuild -Run -Scene DrivingLab -Tier High -ExtraPlayerArgs @('-lighting','night','-cam','cab')`, na buildzie z poprawką sprawdzić cofanie ze światłami mijania.
 
 - codex-cab-critic2-s25. Przeczytano zasady, ADR 0294, 0340, 0341, 0355 i poprzedni CRITIC. Baza 1cee5dfd5 zgodna z lokalnym main przy starcie, zawiera cztery integracje. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 generate.
+- codex-cab-critic2-s25. Generator Win64 Truck zgłosił OK. Następny krok Game.Editor.Setup.TrailerAssetBuilder.BuildBatch (kolejna komenda skryptu).
