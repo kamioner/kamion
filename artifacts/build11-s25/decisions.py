@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -87,9 +88,13 @@ class Run:
             raise Missing(f"{self.name}: brak dodatniego {field}.{stat}")
         return value
 
-    def load_scene(self):
+    def loaded_scene(self, tile, tier):
         loads = get(self.report, "metrics", "region_load_s", "loads")
-        return get(loads[0], "scene") if isinstance(loads, list) and loads else None
+        scene = get(loads[0], "scene") if isinstance(loads, list) and loads else None
+        world = "WorldC" if tile == "bialystok-industrial-c" else f"World_{tile}"
+        if tier != "Low":
+            world += "_High"
+        return scene in (world, world + "_Tile")
 
     def geometry(self):
         return self.metric("tris"), self.metric("draw_calls")
@@ -135,7 +140,7 @@ class Results:
                 or run.context[3:] != (1920, 1080, 0, "FullScreenWindow")
                 or get(run.report, "display", "qualityName") != tier
                 or get(run.report, "display", "targetFrameRate") != fps
-                or run.load_scene() != scene
+                or not run.loaded_scene(scene, tier)
                 or (folder == "runs" and get(run.report, "run", "label") != f"b11-{name}")):
             raise Missing(f"{name}: raport lub metadane odbiegają od matrycy")
         run.window = (arguments.get("-metricsSeconds"), arguments.get("-metricsWarmup"))
@@ -205,14 +210,17 @@ def city_budget(results):
                 busy = tile in {"bialystok-wygoda", "bialystok-bojary", "bojary"}
                 hard = tris > 6_000_000 or draws > (2800 if busy else 4000)
                 soft = tris <= 6_000_000 and draws <= (2800 if busy else 2500)
-                if run.gpu_family == "RTX":
+                if run.gpu_family == "RTX" and not hard:
                     total = sum(run.timing())
                     hard |= total > 4.5
                     soft &= total <= 4.0
-                elif run.gpu_family == "GTX":
-                    gpu = run.metric("gpu_ms")
-                    hard |= gpu > 13.5 or frame > 18.5
-                    soft &= gpu <= 12.5 and frame <= 16.7
+                elif run.gpu_family == "GTX" and not hard:
+                    if frame > 18.5:
+                        hard = True
+                    else:
+                        gpu = run.metric("gpu_ms")
+                        hard = gpu > 13.5
+                        soft &= gpu <= 12.5 and frame <= 16.7
                 else:
                     soft = False
             else:
@@ -224,7 +232,15 @@ def city_budget(results):
         except Missing as error:
             missing.append(str(error))
     if red:
-        return "B + C do próby. Zacznij od B3/B1. Przekroczenia: " + "; ".join(red)
+        advice = "B + C do próby. Zacznij od B3/B1. Przekroczenia: " + "; ".join(red)
+        try:
+            on, off, _ = results.pair("cardedge", "bialystok-maczka", {"-qacam": "route_s0440"},
+                                        {"-rq_cardedge": "0"})
+            compatible(anchor, on)
+            advice += f". VegCardEdge ON−OFF, GPU p95 {on.metric('gpu_ms') - off.metric('gpu_ms'):+.2f} ms do oceny B0."
+        except Missing as error:
+            advice += f". Koszt kart liści niedostępny ({error})."
+        return advice
     if missing:
         return f"WSTRZYMAJ ({len(green)}/{len(specs)} w celu): " + "; ".join(missing)
     return f"A + C, {len(green)}/{len(specs)} przebiegów w celu. Sprawdź kadry Bojar i Wygody."
@@ -259,7 +275,8 @@ def low_bias(results):
             if variant == "A" and run.gpu_family == "RTX":
                 target &= sum(run.timing()) <= 3.0
             over |= tris > 2_000_000 or draws > 2000 or run.metric("frame_ms") > 36
-            details.append(f"{name}-{variant} {1000 / run.metric('frame_ms', 'p99'):.1f} p1 FPS")
+            details.append(f"{name}-{variant}: {tris:,.0f} tris, {draws:,.0f} DC, "
+                           f"{1000 / run.metric('frame_ms', 'p99'):.1f} p1 FPS")
         if target:
             return f"{variant} mieści się w progach. Potwierdź widok w jeździe. " + ", ".join(details)
         if variant == "B" and not over:
@@ -287,7 +304,7 @@ def far_field(results, baseline):
         try:
             compatible(on, new)
             compatible(new, old, same_build=False)
-            if (old.load_scene() != tile or get(old.report, "display", "qualityName") != "High"
+            if (not old.loaded_scene(tile, "High") or get(old.report, "display", "qualityName") != "High"
                     or get(old.report, "display", "targetFrameRate") != 60):
                 raise Missing(f"{old.name}: oczekiwano {tile} High/60")
             for key in ("seconds", "warmupSeconds"):
@@ -360,6 +377,8 @@ def audit(path):
 
 
 def main():
+    if not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path, nargs="?", default=Path(__file__).with_name("results"))
     parser.add_argument("--baseline10", type=Path, help="katalog evidence buildu #10")
@@ -373,6 +392,9 @@ def main():
         return
     results = Results(args.results)
     print("Build #11 — rekomendacje robocze (WORKING_VALUE), kadry do osobnego odbioru")
+    if not (args.results / "runs").is_dir():
+        print(f"WSTRZYMAJ pięć decyzji — brak katalogu {args.results / 'runs'}.")
+        return
     for title, decide in (
         ("Budżet miasta", lambda: city_budget(results)),
         ("PC Low", lambda: low_bias(results)),

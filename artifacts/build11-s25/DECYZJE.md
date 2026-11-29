@@ -14,7 +14,7 @@ Dane podstawowe to `results/runs/<id>/pc-report.json` i towarzyszące `pc-metric
 
 ## 1. Budżet miasta · A / B / C
 
-W A miasto wygląda jak teraz. B upraszcza odległe budynki i wcześniej ukrywa drobne elementy przy ulicach, żeby jazda przez gęste dzielnice była płynniejsza. C dodaje kontrolę budżetu dla wszystkich 54 kafli według typu i sam nie zmienia obrazu.
+W A miasto wygląda jak teraz, a B upraszcza odległe budynki i wcześniej ukrywa drobne elementy przy ulicach, żeby jazda przez gęste dzielnice była płynniejsza. C dodaje kontrolę budżetu według typu dla wszystkich 54 kafli, z obrazem takim jak w A.
 
 - **Dane.** `city-*-high60`, `city-*-low30` i `cab-*` z §4B. Porównaj `tris.p95`, `draw_calls.p95`, `frame_ms.p50/p95`, `cpu_main_ms.p95` i `gpu_ms.p95` z `industrial-c` w tym samym trybie. Wygoda ma tylko kamerę QA. Kabinę z lusterkami ocenia m.in. `cab-bojary-high60`. `ab-cardedge-on/off` na Maczka to wskazówka do B0, czyli ograniczenia zasięgu kart liści.
 - **Próg.** A + C, gdy wszystkie wymagane wyniki mieszczą się w High do 6 mln tris i 2500 DC (2800 dla Bojar i Wygody), a na RTX 5070 suma p95 CPU/GPU wynosi ≤ 4,0 ms. Na GTX 1070/1660 wymagamy p95 klatki ≤ 16,7 ms i GPU ≤ 12,5 ms. W Low wymagamy ≤ 2 mln tris, ≤ 1600 DC, p50 ≤ 33,4 ms i p95 ≤ 36 ms. B + C, gdy High przekracza 6 mln tris, 2800 DC w Bojarach/Wygodzie lub 4000 DC gdzie indziej, 4,5 ms sumy na RTX 5070 albo 13,5 ms GPU / 18,5 ms klatki na GTX 1070/1660, lub gdy Low przekracza 2 mln tris, 2000 DC albo 36 ms p95. Zacznij od B3 (mniej odległych elementów ulic i działek) i B1 (uproszczone kwartały). W przedziale między progami powtórz pomiar. A przy jawnym przekroczeniu jest wyłącznie tymczasowym stanem do kolejnego pomiaru.
