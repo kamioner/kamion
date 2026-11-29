@@ -525,3 +525,6 @@
 
 - `codex-keynames-pl-s25`, krok 2. Bazowy PlayMode Win64: 2/2. Zapisano oba kadry aplikacji i potwierdzono domyślny tier Medium tego przebiegu.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Lighting clear -Pc -Width 1920 -Height 1080 -Cameras lab-overview -OutputDir artifacts/codex-keynames-pl-s25/before/High-clear`, analogicznie overcast. Boot ponowić z argumentem `-tier High`.
+
+- `codex-keynames-pl-s25`, krok 3. Bazowe Boot High 2/2 i DrivingLab High clear/overcast. Obejrzano obrazy z obu stron panelu oraz oba kadry placu. W Boot stwierdzono 5 angielskich etykiet klawiatury widocznych w kadrze.
+- Następny krok: wdrożyć etykiety i uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PadKeyboardInputTests` pod slotem heavy.
