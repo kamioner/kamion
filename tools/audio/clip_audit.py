@@ -1,0 +1,229 @@
+"""Read-only audit of WAV/OGG assets, including the serialized import policy.
+
+Run from the repo root with the audio dependencies from tools/audio/pyproject.toml.
+CSV values describe decoded source files, before Unity import and runtime mixing.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+from el_analyze import db, seam
+from pc_capture import integrated, k_weight, true_peak
+
+
+ROOT = Path(__file__).resolve().parents[2]
+AUDIO = ROOT / "game/Assets/_Project/Audio"
+SURFACES = ("tyre_wet", "tyre_concrete", "tyre_gravel", "tyre_cobbles", "tyre_grass")
+PCM_BITS = {"PCM_U8": 8, "PCM_S8": 8, "PCM_16": 16, "PCM_24": 24, "PCM_32": 32}
+LEVEL_TOLERANCE = 2.0  # WORKING_VALUE, LU or dB from the applicable clip reference
+RMS_WINDOW_S = 0.05  # same window as el_analyze.seam
+
+
+def el_entries() -> dict:
+    manifest = json.loads((AUDIO / "ElevenLabs/el_manifest.json").read_text(encoding="utf-8"))
+    return {
+        row["file"]: row
+        for row in [*(dict(clip, loop=True) for clip in manifest["clips"]), *manifest["sfx"]]
+    }
+
+
+def family(path: Path) -> str:
+    name = path.stem.removeprefix("el_")
+    if path.parts[0] == "Voice":
+        return "gps"
+    if name.startswith(("engine_", "ebrake_", "idle_clatter", "turbo_")):
+        return "engine"
+    if name.startswith(("tyre_", "road_roll")):
+        return "tyres"
+    if name.startswith(("ambient_", "forklift", "bird_", "rain")):
+        return "ambient"
+    if name.startswith("wiper_"):
+        return "wipers"
+    return "vehicle_fx"
+
+
+def sample_settings(meta: str, indent: int, key: str) -> dict:
+    lines = meta.splitlines()
+    header = " " * indent + key + ":"
+    if header not in lines:
+        return {}
+    settings = {}
+    for line in lines[lines.index(header) + 1:]:
+        if not line.startswith(" " * (indent + 2)):
+            break
+        field, _, value = line.strip().partition(": ")
+        settings[field] = value
+    return settings
+
+
+def import_info(path: Path, loop: bool, bank: str) -> dict:
+    meta_path = path.with_name(path.name + ".meta")
+    if not meta_path.is_file():
+        return {"import_check": "missing_meta"}
+    meta = meta_path.read_text(encoding="utf-8")
+    default = sample_settings(meta, 2, "defaultSettings")
+    pc = sample_settings(meta, 4, "Standalone")
+    formats = {"ElevenLabs": "1", "Generated": "2", "Voice": "1"}
+    vehicle_clip = path.relative_to(AUDIO).parts[1:2] == ("Clips",)
+    gps_clip = path.relative_to(AUDIO).parts[:2] == ("Voice", "Gps")
+    expected_bank = (vehicle_clip and bank in ("ElevenLabs", "Generated")) or gps_clip
+    result = "policy_unknown"
+    if expected_bank:
+        expected_shared = {"sampleRateSetting": "0", "preloadAudioData": "1"}
+        expected_default = {
+            **expected_shared,
+            "loadType": "1" if loop else "0",
+            "compressionFormat": "2" if loop else formats[bank],
+        }
+        if not loop and bank in ("ElevenLabs", "Voice"):
+            expected_default["quality"] = "0.7" if bank == "ElevenLabs" else "0.6"
+        expected_pc = {**expected_shared, "loadType": "0", "compressionFormat": "0", "quality": "1"}
+        mismatches = [
+            f"{label}.{field}={actual.get(field, 'missing')} (expected {value})"
+            for label, actual, expected in (("default", default, expected_default), ("pc", pc, expected_pc))
+            for field, value in expected.items()
+            if actual.get(field) != value
+        ]
+        for field, value in (("forceToMono", "1"), ("loadInBackground", "0")):
+            if f"  {field}: {value}" not in meta.splitlines():
+                mismatches.append(f"{field} (expected {value})")
+        result = " | ".join(mismatches) or "ok"
+    return {
+        "import_check": result,
+        "default_load_type": default.get("loadType"),
+        "default_format": default.get("compressionFormat"),
+        "pc_load_type": pc.get("loadType"),
+        "pc_format": pc.get("compressionFormat"),
+    }
+
+
+def audit(path: Path, manifest: dict) -> dict:
+    rel = path.relative_to(AUDIO)
+    name = rel.stem
+    bank = rel.parts[0]
+    group = family(rel)
+    entry = manifest.get(path.relative_to(ROOT).as_posix(), {})
+    loop = entry.get("loop", name.endswith("_loop") or rel.parts[2:3] in (("engine",), ("ebrake",)))
+    cab = "cab" in name.split("_")
+    info = sf.info(path)
+    samples, rate = sf.read(path, always_2d=True)
+    if not len(samples) or not np.isfinite(samples).all() or samples.shape[1] > 2:
+        raise ValueError(f"{rel}: expected finite mono/stereo audio")
+    frames, channels = samples.shape
+    peak = np.abs(samples).max()
+    bits = PCM_BITS.get(info.subtype)
+    rail = 1 - 2 ** (1 - bits) if bits else 1
+    rails = np.count_nonzero((samples >= rail) | (samples <= -1))
+    tp = db(max(peak, true_peak(samples)))
+    dc = samples.mean(axis=0)
+    max_dc = db(np.abs(dc).max())
+    loudness = integrated(k_weight(samples, rate), rate)
+    with path.open("rb") as stream:
+        sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
+    flags = []
+    if rails:
+        flags.append("sample_at_full_scale")
+    if tp >= 0:
+        flags.append("true_peak_at_or_above_0")
+    if max_dc >= -50:  # WORKING_VALUE, review threshold
+        flags.append("dc_review")
+    target, source = entry.get("target_lufs"), ""
+    peak_limit = None
+    if group == "gps":
+        target, source, peak_limit = -16.0, "ADR 0328 (WORKING_VALUE)", -1.0
+    elif name.removeprefix("el_").startswith(("tyre_squeal_", "tyre_scrub_")):
+        target = (-16 if "squeal" in name else -18) - (4 if cab else 0)
+        source = "ADR 0145"
+    elif bank == "ElevenLabs":
+        source = ("manifest EL / ADR 0137" if rel.parts[2:3] in (("engine",), ("ebrake",))
+                  else "manifest EL / ADR 0142") if target is not None else ""
+    if bank == "ElevenLabs":
+        peak_limit = -1.0 if rel.parts[2:3] in (("engine",), ("ebrake",)) else -1.5
+    if peak_limit is not None and db(peak) > peak_limit + 0.01:
+        flags.append("sample_peak_over_reference")
+    delta = loudness - target if target is not None else None
+    if delta is not None and abs(delta) > LEVEL_TOLERANCE:
+        flags.append("lufs_high" if delta > 0 else "lufs_low")
+    row = {
+        "path": rel.as_posix(), "bank": bank, "family": group, "perspective": "cab" if cab else "ext" if group != "gps" else "ui",
+        "playback": "loop" if loop else "cycle_one_shot" if group == "wipers" else "one_shot",
+        "format": info.subtype, "rate_hz": rate, "channels": channels, "frames": frames, "duration_s": frames / rate,
+        "lufs_i": loudness if loudness != -99.0 else None,
+        "loudness_window": "below_gate" if loudness == -99.0 else "short_estimate" if frames < 0.4 * rate else "400ms",
+        "target_lufs": target, "target_source": source, "delta_lu": delta,
+        "sample_peak_dbfs": db(peak), "sample_peak_limit_dbfs": peak_limit, "true_peak_dbtp": tp,
+        "samples_at_full_scale": int(rails),
+        "dc_per_channel_fs": ";".join(f"{value:+.9f}" for value in dc), "dc_max_dbfs": max_dc,
+        "rms_dbfs": db(np.sqrt(np.mean(samples ** 2))),
+        "sha256": sha256,
+        **import_info(path, loop, bank),
+        "flags": flags,
+    }
+    if loop or group == "wipers":
+        n = max(1, min(frames, round(RMS_WINDOW_S * rate)))
+        head, tail = [db(np.sqrt(np.mean(edge ** 2))) for edge in (samples[:n], samples[-n:])]
+        row.update(rms_window_ms=1000 * n / rate, rms_head_dbfs=head, rms_tail_dbfs=tail, rms_head_minus_tail_db=head - tail)
+    if loop and rate > 8000 and frames >= max(32, rate // 20):
+        seams = [seam(channel, rate) for channel in samples.T]
+        jump = float(np.abs(samples[0] - samples[-1]).max())
+        ratio = max(s["seam_jump_ratio"] for s in seams)
+        hf = max(s["seam_hf_spike_db"] for s in seams)
+        row.update(seam_jump_fs=jump, seam_jump_dbfs=db(jump), seam_jump_ratio=ratio, seam_hf_spike_db=hf)
+        if ratio >= 1 or hf >= 6:  # ADR 0138 / 0142
+            flags.append("loop_seam_review")
+        if abs(head - tail) >= 3:  # WORKING_VALUE, may be intentional modulation
+            flags.append("loop_rms_step_review")
+    elif loop:
+        flags.append("loop_seam_unverified")
+    if group == "wipers":
+        row.update(start_sample_dbfs=db(np.abs(samples[0]).max()), end_sample_dbfs=db(np.abs(samples[-1]).max()))
+    return row
+
+
+def compare_surfaces(rows: list[dict]) -> None:
+    by_path = {row["path"]: row for row in rows}
+    for row in rows:
+        path = Path(row["path"])
+        if row["bank"] != "Generated" or not path.stem.startswith(SURFACES):
+            continue
+        reference = path.with_name("road_roll" + ("_cab" if row["perspective"] == "cab" else "") + path.suffix)
+        reference = reference.with_stem(reference.stem + "_loop").as_posix()
+        if reference in by_path:
+            delta = row["rms_dbfs"] - by_path[reference]["rms_dbfs"]
+            row.update(rms_reference=reference, rms_delta_db=delta)
+            if abs(delta) > LEVEL_TOLERANCE:
+                row["flags"].append("surface_rms_high" if delta > 0 else "surface_rms_low")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    paths = sorted(p for p in AUDIO.rglob("*") if p.is_file() and p.suffix.lower() in (".wav", ".ogg"))
+    entries = el_entries()
+    rows = [audit(path, entries) for path in paths]
+    if not rows:
+        parser.error(f"No clips found in {AUDIO}")
+    compare_surfaces(rows)
+    fields = list(dict.fromkeys(key for row in rows for key in row))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for row in rows:
+            row["flags"] = ";".join(row["flags"])
+            writer.writerow({key: f"{value:.6f}" if isinstance(value, (float, np.floating)) else value
+                             for key, value in row.items()})
+    counts = {key: sum(row["playback"] == key for row in rows) for key in ("loop", "cycle_one_shot", "one_shot")}
+    print(f"{len(rows)} clips: {counts}; {args.output}")
+
+
+if __name__ == "__main__":
+    main()
