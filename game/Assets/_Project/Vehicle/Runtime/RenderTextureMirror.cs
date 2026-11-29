@@ -299,6 +299,7 @@ namespace Game.Vehicle.Runtime
         static bool s_Hooked;
 
         Camera m_Cam;
+        UniversalAdditionalCameraData m_CameraData;
         RenderTexture m_Rt;
         Material m_Mat;
         Material m_SourceGlass;
@@ -434,14 +435,19 @@ namespace Game.Vehicle.Runtime
             // ADR 0342: MSAA and shadows of the mirror camera follow the tier (PC High / Ultra); Low / Medium and phones stay 1 / off.
             int msaa = VehicleCameraBudget.MirrorMsaa;
             cam.allowMSAA = msaa > 1;
-            var urpData = cam.GetComponent<UniversalAdditionalCameraData>();
-            if (urpData != null) urpData.renderShadows = VehicleCameraBudget.MirrorShadows;
+            // Legacy rigs can start without URP data and receive it later. A failed TryGetComponent does not allocate in the Editor.
+            if (m_CameraData == null) cam.TryGetComponent(out m_CameraData);
+            if (m_CameraData != null)
+            {
+                bool shadows = VehicleCameraBudget.MirrorShadows;
+                if (m_CameraData.renderShadows != shadows) m_CameraData.renderShadows = shadows;
+            }
             // ADR 0340 addendum 2: a picture shown in a HUD window is drawn after the main view's grading, so it is graded here
             // (HDR + the look volume) - ungraded it was paler and flatter than the scene around it ("too bright / misty").
             // The 3D glass alone (no window) keeps the ungraded picture: the main view grades it once.
             bool post = VehicleCameraBudget.MirrorPost && (main ? ForceRender : ForceWide && cls == 4);
             if (cam.allowHDR != post) cam.allowHDR = post;
-            if (urpData != null && urpData.renderPostProcessing != post) urpData.renderPostProcessing = post;
+            if (m_CameraData != null && m_CameraData.renderPostProcessing != post) m_CameraData.renderPostProcessing = post;
             if (m_Rt != null && m_Height == h && m_Msaa == msaa && m_Mips == mips) return;
             Release();
             m_Height = h; m_Msaa = msaa; m_Mips = mips;
