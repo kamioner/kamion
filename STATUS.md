@@ -603,3 +603,14 @@
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-w16-p1-monki-s25/import-i-visual-qa.ps1`.
 - Krok 6. Import Win64 High i dwa rendery 1920×1080 PASS. Obejrzano kadry i zbliżenia. Klin zniknął. RGB clear (153,162,105) → (82,91,59), overcast (106,116,64) → (50,58,33). Przywrócono uboczne zmiany plików śledzonych.
 - Następny krok: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-w16-p1-monki-s25/WYNIKI.md'`. Po odbiorze lidera lista kafli do regeneracji jest w `kafle-do-przebudowy.csv`.
+
+## codex-wave18-prep-s25
+
+- Krok 1. Przeczytano reguły, ADR 0005, 0010–0012, 0049, 0110, 0174, 0261, 0292–0293, 0320, 0353 i 0356 oraz P2 z `main:REVIEW.md`. Poprawka generatora 88672fa4f jest w bazie gałęzi. Kolejka ma 47 kafli, w tym 18 priorytetowych, i inwentarz 54 kafli do reimportu.
+- Następny krok po adaptacji skryptów: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/prepare.ps1 -WhatIf`.
+- Krok 2. Dodano prepare, pięć łańcuchów w dwóch turach, KNAV v2 po eksporcie trasy, wznowienia, final i reimport 54 kafli. Publikacja przenosi zbędne pliki wraz z .meta poza Assets i sprawdza pełny zestaw ścieżek i bajtów. Wszystkie osiem wywołań -WhatIf wróciło z kodem 0.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Bramki GIS 62/62. Próba publikacji 13 → 11 plików zachowała stare .meta, wykryła zmienione bajty przy tym samym mtime i potwierdziła zgodność po powtórce. Próbka Tykocina ma 1271 → 1280 punktów, wszystkie współrzędne wyjścia KNAV v2 odpowiadają bieżącej trasie. Dry-run tur pokazał 18 + 29 kafli.
+- Następny krok po zapisaniu instrukcji i raportu: `Get-Content artifacts/codex-wave18-prep-s25/WYNIKI.md`.
+- Krok 4. Zapisano README z dwiema turami i kryteriami odbioru oraz WYNIKI.md. Skopiowano 5 plików dowodowych do wspólnego katalogu zadania i potwierdzono zgodność SHA-256. Unity i renderowanie po regeneracji pozostają UNVERIFIED.
+- Następny krok lidera po integracji: `pwsh -NoProfile -File scripts/new-agent-worktree.ps1 -Name regen-wave-18-s25 -Base main`.
