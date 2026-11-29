@@ -564,3 +564,7 @@
 
 - Krok 3. Pakiet z bieżącego Assets: 54 KNAV, 54 KRTG i 4 JSON, ZIP 5 607 056 B. Dwa eksporty dały ten sam SHA-256. Testy dystrybucji i cztery bramki GIS: 116/116 PASS. Dwa kafle odtworzyły KRTG i zakazy skrętu, oba KNAV różnią się od zasobów wejściowych.
 - Następny krok: `Get-Content artifacts/codex-odbl-offer-s25/WYNIKI.md` po opracowaniu wariantów i zapisaniu wyników.
+
+- Krok 4. WYNIKI.md: trzy warianty oferty (A osobny ZIP do pobrania, B ZIP w paczce, C metoda odtworzenia) z prostym podsumowaniem; dowody skopiowane do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbl-offer-s25\`. Nic nie opublikowano, `attributions.txt` bez zmian (czeka na wybór wariantu).
+- Następny krok (lider): `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbl-offer-s25\WYNIKI.md` i decyzja właściciela A/B/C.
+

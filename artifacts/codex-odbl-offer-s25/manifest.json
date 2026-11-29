@@ -1,0 +1,793 @@
+{
+  "schema": "kamion/odbl-navigation-export/1",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "license_file": "ODbL-1.0.txt",
+  "files": [
+    {
+      "path": "Assets/_Project/Gameplay/Resources/Nav/nav_trips.json",
+      "format": "JSON",
+      "version": 1,
+      "size": 9593,
+      "sha256": "05b4e17c590c6c50925591dddb38cba9addc263457d728dd5bb027dbc586a331"
+    },
+    {
+      "path": "Assets/_Project/Gameplay/Resources/Regions/region_catalog.json",
+      "format": "JSON",
+      "version": 1,
+      "size": 12002,
+      "sha256": "09549f023a73b02c642f5e34c30df98870b37704ed22fd16218ee891ef5744fd"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-bojary.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 386803,
+      "sha256": "584d199a57b1156c490ee0f8fb81461cbd0cc4f093da320efdd61304a331dfa3"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-bojary_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 129661,
+      "sha256": "f5644127b102fe1efdbaf9dccebef2168ef28f6292c36cdaf7d1263ae61466cb"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-dojlidy.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 66884,
+      "sha256": "5aa626cc98d874f4617d2386ac924b8fcb53fa7291fe28f7bc15e8d553b915e1"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-dojlidy_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 36584,
+      "sha256": "6e9f1ef7a0f59603b1740e248d9f05c42c8e72e9aeceae697db7739a3a1a1a93"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-industrial-c.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 102711,
+      "sha256": "b9149e764e6516095b29a2953e796043e021a466bbdd95dcc0926ad4b309ef52"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-industrial-c_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 56358,
+      "sha256": "00234fd8bb08de2c63585e744809c3fd5b5fd08016ad989b4cc617a6019a6c0e"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-kleeberga.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 229041,
+      "sha256": "7befa03c98cc816eea734c58931b9f6ded92e7f18e84e0fd93f660c97db43361"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-kleeberga_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 65537,
+      "sha256": "351d7ad78ba80f688163af24c14c5bde7f66734564b1fe6d5e5910dfb3a55c28"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-knyszynska.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 136793,
+      "sha256": "6441afced64a9a03a9a012ec0d0ef370d1c2948748904004441eb8bb66c7fa42"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-knyszynska_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 41394,
+      "sha256": "4f6c6d5d930c5383c2e1ace470ddff61b79eb3394e53b15c037bf775e096a767"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-krywlany.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 95973,
+      "sha256": "6037f13af3d45ec55514bdd2b4cdeae0cb169edd35de967ac8cf1e50a04674bd"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-krywlany_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 40805,
+      "sha256": "18ad5447379f16d16c9dd65be57b28b2a34cc83e954228f317834b6428523b88"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-maczka.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 230708,
+      "sha256": "38f5375b3e11103ade7eb9148d8c99ad97a39b873d3dfa9e0ffb49a185281598"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-maczka_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 64212,
+      "sha256": "083d40c29539aefc8cd289decbc60fb5325fb5167df2bc731092f0eebd464bd4"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-mickiewicza.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 433155,
+      "sha256": "b7c7998b33dba387df5e1c9d0e6742e58d37ae1c6d4b56299bb2d30774c4ed2d"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-mickiewicza_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 96542,
+      "sha256": "e906cb69d582d530aa579c7d6163ae4606b25aa421c662efcc7515f0c451bcd5"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-porosly.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 135766,
+      "sha256": "46d0705c45de19602c34c461ed3d784e5e28aeebc97dc4e2bf7cc1448aa233c7"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-porosly_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 69011,
+      "sha256": "ca1bd29891810cb3c7e849eefe14b5c284974ac9112ad29754244599754e9b72"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-wygoda.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 395761,
+      "sha256": "e940d88dc94f074b754316564f61c2bf8bec782b41d0c998a9b3eb182196621c"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-wygoda_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 64120,
+      "sha256": "b84942dc6921f4038bc4e3888718de5a4bbd860e0de390262b8f8add7dde5f90"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-01.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 46586,
+      "sha256": "e1772a9c3239c81370405731b3c3dc0e2a0e09790157fc42d47e4bd2c15cd5b0"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-01_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 20966,
+      "sha256": "66060a96daaf3e56202a2e86700c06c278f6b5834ebae214c934899fab2bd566"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-02.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 41403,
+      "sha256": "5daaf3d002ea815368342189ca2b9e82789ecf931879441f7c77de581aebdbc8"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-02_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 9434,
+      "sha256": "c40422a2fd68e444675c0fccb88a6d8865b894c044eac3c9d15591306cb6cf95"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-03.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 27513,
+      "sha256": "f689ad54c4e5b34c90479f889010ae94ee1d045e62623f5ba94f550f8a9e123f"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-03_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 5845,
+      "sha256": "dacbe333f90f572221399119296413b77f392a7c5d561fa68fef45d206c5b8f8"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-04.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 81016,
+      "sha256": "458c1cd7e5cf0abdc0d10d132842771275c699823a2d3f600dc4bc7301d7c9f6"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-04_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 12691,
+      "sha256": "0606f50d8966f811396cbeb45ebfa12ec316ad8c4c1de7a8683e8d67e36aeb07"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-05.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 56847,
+      "sha256": "685e2f6e126007d0eb281f6a038b4ffac54f37c272ce3d67f7fcfe156dec668a"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-05_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 14723,
+      "sha256": "743b1cc4b66804095c741ad6032e566a16b382c63d566804786d679a2dc44982"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-06.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 25031,
+      "sha256": "97e53c0d5c3b8afd78822ba0afa82750c93bd7f46e7e2969744276131e9e0004"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-06_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 6921,
+      "sha256": "097a9fc8674cf66e4634874891ad09b25b1f92349c2ecedd10d387b66bd84289"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-07.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 22184,
+      "sha256": "4004c5f4bc974c839541cf2d25ced4a0bb2004244105a81f9142717071306831"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-07_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 4280,
+      "sha256": "825aec07612e0fde2bbf85fe48e04041cbb7af99b3fc2167f3fb223afe999048"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-08.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 18988,
+      "sha256": "756bbecb9559454a48c29c024e54d96790b498838a08b1bce447b5a5bff7c806"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-08_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 1489,
+      "sha256": "59c5ce9039fb433af2fb26bef9f8320071dc1d53499dc187c52cd0ea43f73b33"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-09.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 9264,
+      "sha256": "6ff4859779f72984e6ec9b79c6a94b04a659ea819b515eace5730384f2522478"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-09_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 3448,
+      "sha256": "273116e9f0d34eeba65ad9e0b7bca5b92a0d613ac9587f5652ce581d090436fb"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-10.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 19458,
+      "sha256": "df7ff001bd776d8098ca6ef2672208894751d33dfd3d672afad2fc89dcf6cbe0"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-10_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 2424,
+      "sha256": "81e543ddbf0cae405f275cb02a1e76533979862a9dcaf6345f9a836240a672c7"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-11.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 3660,
+      "sha256": "f338b54f047a400f660d7aa7ce1b449ce3101ab6abc6fe3a4fd871744817d8ae"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-11_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 551,
+      "sha256": "fa65d30eb93b141ca1524f5f0ee2932d4b675c906e61e7b49bb78bacf7215844"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-01.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 9819,
+      "sha256": "c88c0dbe3482a1b7a928a44bc2a799bff364a03f5d6242af0f44096c12782658"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-01_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 770,
+      "sha256": "11e6682f514142e627d6340d9e4feb56ebd90d19d302e8b598d0a670b41aa2c9"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-02.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 14586,
+      "sha256": "c585745c20aa83f76b9ed4791d4432b1e51e1424cfb889707502f3d2a6fce13e"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-02_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 1353,
+      "sha256": "ce229a196601feef6a9b73fb5551b8fa9f0fc0f77b5aed4eb7345fadda3f8073"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-03.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 10450,
+      "sha256": "81d06dc4288a39ab6336c0ab0fdb36038ec4d2594c89f3a9611d7c5d5a4086a2"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-03_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 1059,
+      "sha256": "fefe719e35332167af46979929468d38f29c10c41361dd44f2074f5cddb44194"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-04.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 26154,
+      "sha256": "4aebd8b52306cc40bf3cd2b1fdd9534cddbecc73b5d39cc925315cdb843f3ce2"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-04_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 1199,
+      "sha256": "bb559bc994e3e8a7640a1ae4bb666195f62d6b15fd2e2934d54949aeb780fba9"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-05.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 23386,
+      "sha256": "f10e12143ece2f12842e669df4dfcbe9e5d11016f30f716d3734451ff4653c22"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-05_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 3027,
+      "sha256": "084fd5edee9da819886cc0ed44bc1fceab8dbbbf5879631fba3253ae858b2a9b"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-06.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 22422,
+      "sha256": "f788241eefd408f7f387d44a418fd9b76cb8804de534af065cbf231940135611"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-06_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 2550,
+      "sha256": "f90a1178d22a33729d484fcf3710e04d37d12f12350f736165ce543017b24818"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-07.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 63518,
+      "sha256": "9320c141189145d17d9d714bea6243d6ede94019f7f9a3e430df70b61b43b85e"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk65-monki-07_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 11285,
+      "sha256": "039bf2c130cc4ef176a53b7b61efa9a95ce1c7a4cc76133af0f3025d01583e7c"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-korycin-01.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 33271,
+      "sha256": "68fc704b543799e64064b9e29069c3a88278f6be7b8936f12f5f5ca9df71e6c4"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-korycin-01_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 10346,
+      "sha256": "021a5a9e27807f7f68b7e8403de7d2e274acc5bbf4502cb98d571900bd21c5b4"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-s8-jeroniki.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 91345,
+      "sha256": "01b5cffc2843123522c137c8bc141715e76ad4205f37a91e89108903f8a4bcf9"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-s8-jeroniki_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 29145,
+      "sha256": "501baff2f4cce39a2fbc4920d14331b78225cb2b6343c297281abef97bb3a3f2"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-wasilkow-01.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 26927,
+      "sha256": "62e748a471dc1f353b612ad92bd015c6f66f6bd39369e8b377f1c9bc7ea27fd7"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-wasilkow-01_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 13779,
+      "sha256": "5303a0e1f30ba819927b8838507db43cd3f7084883147747da9ce63eab9e52e2"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-wasilkow-02.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 77524,
+      "sha256": "e225a97300757269d0e57d2433a04d0f93e53920d7fb18ae7908dd6e9a62f682"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-wasilkow-02_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 26865,
+      "sha256": "aff96565ab8567f337f6dad57a0371e084f56844483fa8d31a293deb26e01942"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-wasilkow-03.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 72252,
+      "sha256": "c39491d698c403b31687505018aff2a6433fdcc70e46c83a626093091b154dd1"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dk8-wasilkow-03_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 22665,
+      "sha256": "9f07e4763314f6e07eae554208871efa39004cf8e0e5e39b6de6e586c5f971b6"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-jasionowka-01.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 22635,
+      "sha256": "a2fc4bc9686ef6baff69695219c507f3b5365250484f08ed46b40011fa8f57cd"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-jasionowka-01_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 1820,
+      "sha256": "753960c2fe28dcd8c33e831f8b2ea78763f678a7a5cf5abe21fdb4c3fe83038a"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-01.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 27967,
+      "sha256": "def675e1f0259cb94c9911312d55f1f50108a455ef2bda2c22cf41096f58325c"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-01_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 6236,
+      "sha256": "aad6a659b92a0c9e554a7269e54a14a140baf5a51c6c16328e8f7169377fc9c1"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-02.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 34546,
+      "sha256": "0daa5c338f33534eeb266f714d0b89b09eed5deab9520766edf085788bf01858"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-02_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 9093,
+      "sha256": "11282c650b75232e7f4ca0f9a9aebfa002c8c21e3f8381e21713dc046ea7b985"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-03.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 70320,
+      "sha256": "2a134c243031a1f5150063966bb37e8ea44dcfbcfc2fc63339f447acf10173c5"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-03_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 7353,
+      "sha256": "37475e2d8ee291a20af7416db126ba364f777ff3ee3625037034402110f59e10"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-04.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 25814,
+      "sha256": "fe0c02eae6fc71a9eb861870595d3dafd3ede590b2ac077bf11edc9135004d12"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-04_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 3333,
+      "sha256": "f05f3f9b320ecf34fde680e9c7df58203f2859d50f69fbc63ee43dc41ee649aa"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-05.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 8036,
+      "sha256": "cd6da8ac1b078c1005380cc212fe6d425b5f1b65bdff264b19bab09d087ce142"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-05_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 1263,
+      "sha256": "99a08cd410fee90d06afd126c64df37e5e4be517dd0f1561704160e4d9e9e4cf"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-06.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 20766,
+      "sha256": "11ef6c9b74675846a54224bf0ed11579002135c307030ba61f8f8e8e6189bf13"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-06_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 1661,
+      "sha256": "b2425833c4396c50a64b56fd7b9b62b52884f412f55f142ed243ef86cc88293d"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-07.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 11676,
+      "sha256": "7fa0ef1bb7e719c32ac3e000961a2cf2f6a29dd564fd4425d7ae316c58a78c85"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-07_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 2527,
+      "sha256": "a9cef9093bd15d06c544b1a6bba4b11051889b4f5c1279a0fa9b0f9d4cc529fc"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-08.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 12638,
+      "sha256": "dbe54269b3444cb9231b6ef422072eb9cce909a4a766c58817bde0cea28fb201"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-08_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 1245,
+      "sha256": "e451678221ab9c45c34ea0da32505888a031feaf890c52cf09b2dc590422af81"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-09.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 12202,
+      "sha256": "e6caa5087d6feaed08ba466720874e4f8396110732b432ed5191f5e660aea4af"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/dw671-tykocin-09_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 2500,
+      "sha256": "8ef7d4bc28f339070b377266bd27802183cabe0acbe698dcbae870b32286673f"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/knyszyn-s.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 15657,
+      "sha256": "aebb90a1af4f2515faa6a9f214da289734a3b9396e38e0939e52735b9c2802c4"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/knyszyn-s_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 549,
+      "sha256": "0770cd5bfdae1b06c1ea59ebdd0cf926d9f1a70f45db30251ff2f85d3c9d989b"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/knyszyn-w.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 38211,
+      "sha256": "c9eb823e42f39f8b9beea8e21d0b335ce9590b07d5437c4648eadb0dd3371a99"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/knyszyn-w_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 4810,
+      "sha256": "4dedec9abf7d1b30c947d8f2c8d852de417ca714d707b71a0c0cccaa4ff75d15"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/knyszyn.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 138797,
+      "sha256": "333ec16e968c60144427bd3b22a522632beb7a5fc032303c13aa33020a189ba0"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/knyszyn_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 15546,
+      "sha256": "e45af67e40f7493f37da37b887e323a9e9130e0ce670bdff3fb98c07a6c02302"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/monki-e.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 160853,
+      "sha256": "6b8c417427b1e2a783dbc06c9e81e94d8cacfe102f4b887f2582dd18a854dacf"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/monki-e_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 21443,
+      "sha256": "c0ca2fc4831d2b8667f4e18d20117cb1799f5785e9ff59bfa4ce0187e649a651"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/monki.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 121915,
+      "sha256": "89633f07cbf80a3a067e2e16bfe55230fca107e0d52668ff27cdf18b124a4b83"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/monki_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 16951,
+      "sha256": "f2ee7d0f7976a05c8c10d883a96c144480c413170d621d4df9377412a772ae6e"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/s8-01.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 50477,
+      "sha256": "133afb602880c8f5d937be65cd62af04b695cf12e6605c2bd900a164b895f220"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/s8-01_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 29811,
+      "sha256": "3361fbb7f29890ae877fa5b8444719a78d3cdf982b487693e7c91f42d641583d"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/s8-02.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 50944,
+      "sha256": "8a89114330fb323ddb6657622ac59e1b67a96fb88218d11b15d859484aa853bd"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/s8-02_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 11155,
+      "sha256": "9a3932945d7d82baa4494f0513b5e06190de6c9eddd50a83c10f75cb63d6b1bb"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/s8-03.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 38443,
+      "sha256": "122693e4465498774761117150a3c9261bfb38373cb40ffbfe8872549cabb8d8"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/s8-03_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 14662,
+      "sha256": "b3c74814617f874f1482380a70ab243e143ccc2e6c22029a2886dc7d918ba8a5"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/s8-04.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 25496,
+      "sha256": "2a5bc523796226d1bb2b72f1ad088c91b69890a15d2aa6963d5b2bc1087bef6c"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/s8-04_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 5339,
+      "sha256": "55beeac28918a5e6b201f761cfebbee02493749eb329cf9bd76bd81d69487be2"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/s8-05.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 19474,
+      "sha256": "ee30c290551ef44d8f75ef881f833f176e42e4d5a3a63d88abfe02a6960e21b8"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/s8-05_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 7119,
+      "sha256": "01ab3c52f7736a4618b33c96f42646561ff63d5128ca3b7907bdf310e20e847e"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/tykocin.bytes",
+      "format": "KNAV",
+      "version": 1,
+      "size": 85486,
+      "sha256": "e5f9bde3daeac0383542c4810491019a3063d679026145bad30c602359d7ff51"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/tykocin_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 13942,
+      "sha256": "4f947e7ba27db8a5b1db84a60c8668e4343b2e1c6671556dce840e0b0e408ee5"
+    },
+    {
+      "path": "Assets/_Project/World/Runtime/Streaming/Resources/WorldStreaming/route_links.json",
+      "format": "JSON",
+      "version": 1,
+      "size": 384105,
+      "sha256": "0c264d334eef35fac2dbc63eb9ee5155c36774946804d4f6ee092d647fa08df1"
+    },
+    {
+      "path": "Assets/_Project/World/Runtime/Streaming/Resources/WorldStreaming/tile_graph.json",
+      "format": "JSON",
+      "version": 1,
+      "size": 42861,
+      "sha256": "1f983dc8ab39cb5a5d4da4b043de35f4dee82b9fe317439c3d5053da0feadb61"
+    }
+  ]
+}
+
