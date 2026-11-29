@@ -70,6 +70,76 @@ namespace Game.Tests
             }
         }
 
+
+        [UnityTest]
+        public IEnumerator DrivingLab_WindscreenUsesBladePhaseOnEveryLod_WithoutGc()
+        {
+            SceneManager.LoadScene(DrivingLabLayout.SceneName, LoadSceneMode.Single);
+            yield return null;
+            var rig = Object.FindAnyObjectByType<TruckVisualRig>();
+            Assert.IsNotNull(rig);
+            var visuals = rig.GetComponent<VehicleVisuals>();
+            var (left, right) = visuals.FindWipers();
+            Assert.IsNotNull(left);
+            Assert.IsNotNull(right);
+            var rest = left.localRotation;
+            var block = new MaterialPropertyBlock();
+            // Disable the automatic clock and advance it deterministically. LateUpdate still binds the game drive.
+            var body = visuals.body;
+            body.enabled = false;
+            var drive = body.Wipers;
+            var binding = new WindscreenWipe(rig, left, right);
+            try
+            {
+                drive.CycleMode();
+                drive.Step(0.01f);
+                for (int i = 1; i <= 3; i++)
+                {
+                    drive.Step(WiperDrive.SlowSeconds * 0.25f);
+                    yield return null;
+                    Assert.That(drive.Phase, Is.EqualTo(i * 0.25f).Within(1e-6f));
+                    float angle = Quaternion.Angle(rest, left.localRotation);
+                    int panes = 0;
+                    foreach (var group in rig.glassLods)
+                    {
+                        foreach (var pane in group.renderers)
+                        {
+                            pane.GetPropertyBlock(block);
+                            bool isWindscreen = pane.name.StartsWith("GLASS_Windscreen_", System.StringComparison.Ordinal);
+                            Assert.That(block.GetVector(WindscreenWipe.HistoryId).y, Is.EqualTo(isWindscreen ? 1f : 0f));
+                            if (!isWindscreen) continue;
+                            panes++;
+                            var timing = block.GetVector(WindscreenWipe.TimingId);
+                            Assert.That(timing.x, Is.EqualTo(drive.Phase));
+                            Assert.That(timing.y * WiperDrive.LeftSweepDegrees, Is.EqualTo(angle).Within(0.001f));
+                        }
+                    }
+                    Assert.That(panes, Is.EqualTo(rig.glassLods.Length));
+                }
+
+                var measuredDrive = new WiperDrive();
+                measuredDrive.CycleMode();
+                measuredDrive.CycleMode();
+                binding.Apply(measuredDrive);
+                long before = System.GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < 300; i++)
+                {
+                    measuredDrive.Step(0.01f);
+                    binding.Apply(measuredDrive);
+                }
+                long bytes = System.GC.GetAllocatedBytesForCurrentThread() - before;
+                Assert.That(bytes, Is.Zero);
+                Debug.Log($"[WINDSCREEN_WIPE] {bytes} B GC / 300 clock and material updates");
+            }
+            finally
+            {
+                while (drive.Mode != WiperMode.Off) drive.CycleMode();
+                drive.Step(WiperDrive.SlowSeconds);
+                binding.Apply(drive);
+                body.enabled = true;
+            }
+        }
+
         [UnityTest]
         public IEnumerator DrivingLab_ServiceBrakePlaysSporadicallyInBothPerspectives()
         {

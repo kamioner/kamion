@@ -57,6 +57,41 @@ namespace Game.Tests
             Assert.AreEqual(4, drive.Parks);
         }
 
+
+        [TestCase(0f, 0f)]
+        [TestCase(0.25f, 0.5f)]
+        [TestCase(0.5f, 1f)]
+        [TestCase(0.75f, 0.5f)]
+        [TestCase(1f, 0f)]
+        public void WindscreenSweepFractionMatchesBothBladeAngles(float phase, float expected)
+        {
+            float maskFraction = WiperDrive.StrokeFraction(phase);
+            Assert.That(maskFraction, Is.EqualTo(expected).Within(1e-6f));
+            foreach (float sweep in new[] { WiperDrive.LeftSweepDegrees, WiperDrive.RightSweepDegrees })
+            {
+                var rotation = WiperDrive.Rotation(phase, sweep);
+                Assert.That(Quaternion.Angle(rotation, Quaternion.identity), Is.EqualTo(sweep * maskFraction).Within(0.001f));
+            }
+        }
+
+        [Test]
+        public void WindscreenRetainsLastStrokeAcrossParkAndSpeedChange()
+        {
+            var drive = new WiperDrive();
+            Assert.IsTrue(float.IsPositiveInfinity(drive.SecondsSincePark));
+            drive.CycleMode();
+            drive.Step(0.01f);
+            drive.CycleMode();
+            drive.CycleMode();
+            drive.Step(WiperDrive.SlowSeconds + 0.05f);
+            Assert.That(drive.Phase, Is.Zero);
+            Assert.That(drive.CycleSeconds, Is.EqualTo(WiperDrive.FastSeconds));
+            Assert.That(drive.PreviousCycleSeconds, Is.EqualTo(WiperDrive.SlowSeconds));
+            Assert.That(drive.SecondsSincePark, Is.EqualTo(0.05f).Within(1e-6f));
+            drive.Step(0.10f);
+            Assert.That(drive.SecondsSincePark, Is.EqualTo(0.15f).Within(1e-6f));
+        }
+
         [Test]
         public void Wipers_StableBindingIsExposedInBothMaps()
         {

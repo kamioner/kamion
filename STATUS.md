@@ -527,3 +527,5 @@
 - Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Filter CabMechanisms` po wdrożeniu parametrów maski i testów.
 - Zegar piór podaje pozycję i historię powrotu. Shader używa offsetu gumy względem osi, aktualnego przejścia i czasu od ostatniego wytarcia do wspólnego tłumienia filmu i kropel.
 - Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Filter CabMechanisms` po dodaniu przypadków fazy, parkowania i GC.
+- Dodano testy kąta i historii w EditMode, test rzeczywistego bindowania szyb w DrivingLab i pomiar 300 aktualizacji w PlayMode.
+- Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Filter CabMechanisms` oraz powtórzenie sześciu kadrów i diagnostyka Low.
