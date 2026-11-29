@@ -597,3 +597,6 @@
 
 - Krok 2. Przejrzano różnice scaleń. Cztery bramki GIS i tests/dist zakończyły się łącznie 122 passed w 83,72 s, exit 0.
 - Następny krok: pwsh -NoProfile -File artifacts/codex-review-day29-s25/repro.ps1
+
+- Krok 3. Odtworzono 5 znalezisk (P1 × 1, P2 × 3, P3 × 1), dodatkowy GIS 92/92. Raport i dowody zapisane w REVIEW.md oraz artifacts/codex-review-day29-s25. Unity wyłączone.
+- Następny krok dla lidera: git show codex-review-day29-s25:REVIEW.md
