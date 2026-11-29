@@ -664,3 +664,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 7. Bramki GIS: exit=0. 62 passed in 70.57s (0:01:10)
 - Następny krok: `magick montage` dla kadrów przed/po, inspekcja PNG i zapis WYNIKI.md.
+- Krok 8. Obejrzano wszystkie 8 PNG i opisano niezgodność fileID w statycznym kadrze zestawu. Zapisano raport i dowody; 0 błędów C#, 0 błędów shaderów.
+- Następny krok dla lidera: `pwsh scripts/visual-qa.ps1 -BuildTarget Win64 -Scene DrivingLab -Tier High -Pc -Lighting clear -Cameras lab-combo-34` po świeżej generacji pod slotem heavy.
