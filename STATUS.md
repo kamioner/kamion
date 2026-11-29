@@ -662,3 +662,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.
 - Krok 7. Obejrzano końcowe PNG clear i overcast. Cień podwozia łączy cień styku trzech widocznych opon z asfaltem. W obu presetach 21/21 trafień, 39 wierzchołków, +28 trójkątów i +1 DC przed batchingiem. Prześwit wszystkich opon nadal wynosi −8,068 mm.
 - Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-tests.ps1`.
+- Krok 8. Win64 EditMode 10/10 i PlayMode 3/3. Test naczepy wykazał zero próbek GC.Alloc w 500 odświeżeniach po rozgrzaniu i średnio 0,0217 ms CPU na odświeżenie z ruchem jednego pivotu. Testy GIS 62/62. Mediana kosztu rysowania w overcast +0,031 ms w edytorze. Dowody i wyniki zapisano w artifacts/codex-trailer-contact-s25/WYNIKI.md.
+- Następny krok dla lidera po integracji: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after -OutputRoot artifacts/trailer-contact-check`.
