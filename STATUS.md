@@ -527,3 +527,15 @@
 - Następny krok: `Get-Content artifacts/codex-build11-preflight-s25/WYNIKI.md` po zapisaniu raportu.
 - Krok 3. Zapisano WYNIKI.md z listą 12 kroków odbioru i przeniesiono raport oraz cztery logi do głównego katalogu artefaktów. Potwierdzono zgodność kopii. Testy GIS: 62/62 w 73,88 s.
 - Następny krok dla lidera po reimporcie: uv run --no-project python scripts/check-build-scenes.py --regions d67-full --require-tiles --require-high
+
+## codex-review-day28-s25
+- Krok 1. Przejrzano instrukcje i ADR-y zmienione w zakresie. Punkt przeglądu c028de959, main e4b886f7 różni się tylko HANDOVER.md.
+- Następny krok: git diff '2df09cefd^1' c028de959 -- game/Assets/_Project scripts tools/worldgen
+- Krok 2. Cztery bramki GIS: 62/62 PASS, 62,00 s, exit 0.
+- Następny krok: git diff '2df09cefd^1' c028de959 -- scripts/build-windows.ps1 game/Assets/_Project tools/worldgen
+- Krok 3. Przejrzano C#, generatory i skrypty fal. Odtworzono utratę B-16 z przecinkiem, błędne normalne dekoracji latarni i pominięcie starego raportu przez -Resume. Obejrzano archiwalne Tykocin High przed/po w obu pogodach.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_plant_grounding.py tests/gis/test_signs_wave14_codes.py
+- Krok 4. Zestaw celowany GIS i nawigacji: 92/92 PASS, 66,26 s. Zapisano listę 49 scaleń i przypięto lokalizacje zgłoszeń do c028de959.
+- Następny krok: git diff --check HEAD -- STATUS.md artifacts/codex-review-day28-s25
+- Krok 5. Zapisano REVIEW.md i WYNIKI.md: 4 P2 oraz 2 P3. Dowody również w głównym katalogu artefaktów. Zakres zmian pozostaje raportowy.
+- Następny krok (lider): git show codex-review-day28-s25:artifacts/codex-review-day28-s25/REVIEW.md
