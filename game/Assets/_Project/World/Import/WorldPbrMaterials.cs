@@ -258,6 +258,7 @@ namespace Game.World.Import
 
             float scale = 1f;
             Vector3 tint = Vector3.one;
+            Vector4 pavingAverage = Vector4.zero;
             if (kind == "modulation_set")
             {
                 scale = 2f; tint = col;
@@ -268,13 +269,18 @@ namespace Game.World.Import
             {
                 // calibrated set: grey tint = manifest luminance / set mean luminance (1 when the generator uses the set
                 // mean); the hue always comes from the set (a per-channel ratio turned the grass magenta)
-                float lm = 0.2126f * (float)Num(mean[0]) + 0.7152f * (float)Num(mean[1]) + 0.0722f * (float)Num(mean[2]);
+                var meanRgb = new Vector3((float)Num(mean[0]), (float)Num(mean[1]), (float)Num(mean[2]));
+                float lm = 0.2126f * meanRgb.x + 0.7152f * meanRgb.y + 0.0722f * meanRgb.z;
                 float lc = 0.2126f * col.x + 0.7152f * col.y + 0.0722f * col.z;
                 float t = Mathf.Clamp(lc / Mathf.Max(lm, 1e-3f), 0.4f, 2.5f);
                 tint = new Vector3(t, t, t);
+                // The maps are shared with yards and roads; put the filtered target on the footway material.
+                if (id == "sidewalk_paving" && setName == "paving_20x10_grey" && set.Get("ao_mean") is object pavingAo)
+                    pavingAverage = new Vector4(meanRgb.x, meanRgb.y, meanRgb.z, (float)Num(pavingAo));
             }
             SetLinearTint(mat, tint);
             mat.SetFloat("_AlbedoScale", scale);
+            mat.SetVector("_PavingAverage", pavingAverage);
             mat.SetFloat("_NormalStrength", 1f);
             mat.SetFloat("_SmoothnessScale", 1f);
             // Parked-car paint (ADR 0073): the car_grime set carries clean paint at roughness 0.32 (smoothness 0.68) plus

@@ -176,3 +176,19 @@ Na zwykłym narożniku ulicy z poboczem wiejskim połowa od strony pobocza zwę�
 do krawędzi jezdni. Tak samo wygasa głębokość lica. Na `dk65-07`, `j:n4090471697:corner0`, lico na końcu
 ma 0 cm zamiast 50 cm. Zmierzono też dziesięć podjazdów z DW671. Liczba trójkątów wciskających się ponad
 1 cm w chodnik spadła z 202 do 0. Rzuty przed i po oraz pomiar są w `artifacts/codex-seam-driveway-p2-s25`.
+
+## Dopisek codex-cobble-rhythm-s25 — filtrowanie szarej kostki w perspektywie
+
+Kamera `route-s2035` na `dw671-tykocin-03` pokazała w dali regularne jasne prostokąty i ciemne fugi.
+`sidewalk_paving` korzysta ze skanu betonowej kostki `paving_20x10_grey` (Poly Haven `pavement_04`, CC0,
+ADR 0063 i 0237). Przy płaskim kącie anizotropia zachowuje część regularnego wzoru albedo, reliefu i AO,
+a warstwy zabrudzenia w shaderze wzmacniają spoiny także wtedy, gdy słabnie ich rozdzielczość w kadrze.
+
+Importer wpisuje średnie albedo liniowe i średnie AO ze specyfikacji zestawu do materiału szarego chodnika.
+Shader używa śladu piksela w metrach, żeby między 0,025 i 0,12 m (WORKING_VALUE) wygasić kontrast do tych
+średnich i spłaszczyć normalną w przestrzeni stycznej. Tym samym przebiegiem wygasza zmienność pojedynczych
+kostek i dodatkowe przyciemnienie fug. Plamy, łaty i zmienność z makrotekstury nadal nadają ton większym
+obszarom. W wariancie mieszanym czerwona kostka zachowuje swój mnożnik koloru, a płyty i asfalt zachowują
+dotychczasowe próbkowanie. Zmiana działa od Medium wzwyż, z dotychczasowymi mapami, mipami i anizotropią.
+Materiały odczytają nowe dane po imporcie regionu. Dowody pomiaru i renderów są w
+`artifacts/codex-cobble-rhythm-s25`.
