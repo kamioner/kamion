@@ -561,3 +561,6 @@
 
 - Krok 2. Dodano deterministyczny ZIP z oryginalnymi bajtami zasobów, manifestem SHA-256, opisem formatów i oficjalnym tekstem ODbL. Testy eksportera: 5/5 PASS, w tym powtórzenie po zmianie mtime i zachowanie starego ZIP po błędzie.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-odbl-derivative.py --output artifacts/codex-odbl-offer-s25/kamion-nav-local.zip` i cztery bramki GIS.
+
+- Krok 3. Pakiet z bieżącego Assets: 54 KNAV, 54 KRTG i 4 JSON, ZIP 5 607 056 B. Dwa eksporty dały ten sam SHA-256. Testy dystrybucji i cztery bramki GIS: 116/116 PASS. Dwa kafle odtworzyły KRTG i zakazy skrętu, oba KNAV różnią się od zasobów wejściowych.
+- Następny krok: `Get-Content artifacts/codex-odbl-offer-s25/WYNIKI.md` po opracowaniu wariantów i zapisaniu wyników.
