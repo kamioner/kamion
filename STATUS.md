@@ -673,3 +673,4 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - codex-cab-critic2-s25. Cztery bramki GIS, exit 0. Następny krok pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'DrivingLabSceneTests;HornRattlePlayModeTests'.
 - codex-cab-critic2-s25. PlayMode Win64, exit 0. Następny krok obejrzeć dowody i zapisać CRITIC.md.
 - codex-cab-critic2-s25. Render spoczynku w pojedynczym przebiegu FOV 70, do porównania z horn-pressed. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/compare.ps1.
+- codex-cab-critic2-s25. Odbiór zakończony PASS w DrivingLab. Obejrzano 37 PNG, 35 z parą referencyjną. GIS 62/62 i PlayMode 10/10, slot heavy wolny. Zapisano CRITIC.md i dowody. Dla lidera: git log --oneline main..codex-cab-critic2-s25, następnie próba nocnego cofania w playerze #11.
