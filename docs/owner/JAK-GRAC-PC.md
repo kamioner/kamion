@@ -266,7 +266,7 @@ W czasie jazdy otworzysz ten sam panel z ustawień.
 ## 3. Ustawienia PC (ADR 0270, zakładki ADR 0283)
 
 Menu startowe → **Ustawienia** (tylko na PC; jeden ekran, zakładki **Grafika · Sterowanie · Dźwięk · Rozgrywka ·
-Lusterka**, przełączanie Q / E, LB / RB albo kliknięciem). Zmiany działają po **Zastosuj**; „Anuluj” / Esc / pad B /
+Lusterka**, przełączanie Q / E, LB / RB albo kliknięciem). Większość zmian działa po **Zastosuj**; „Anuluj” / Esc / pad B /
 prawy przycisk myszy odrzuca; „Przywróć domyślne” wczytuje domyślne **otwartej zakładki**. Przypisania klawiszy i pada
 zapisują się od razu (sekcja 2.5). Po zmianie trybu ekranu gra pyta „Zachować nowy tryb
 ekranu?” i po **15 s** bez odpowiedzi wraca do poprzedniego.
@@ -527,23 +527,23 @@ game/Assets/_Project/Input/DrivingActionCatalog.cs:78 | <Keyboard>/x
 game/Assets/_Project/Input/DrivingActionCatalog.cs:78 | <Gamepad>/dpad/down
 game/Assets/_Project/Input/DrivingActionCatalog.cs:79 | <Keyboard>/z
 game/Assets/_Project/Input/DrivingActionCatalog.cs:79 | <Gamepad>/leftStickPress
-game/Assets/_Project/Input/DrivingActionCatalog.cs:87 | <Keyboard>/b
-game/Assets/_Project/Input/DrivingActionCatalog.cs:80 | <Keyboard>/comma
-game/Assets/_Project/Input/DrivingActionCatalog.cs:80 | <Gamepad>/dpad/left
-game/Assets/_Project/Input/DrivingActionCatalog.cs:81 | <Keyboard>/period
-game/Assets/_Project/Input/DrivingActionCatalog.cs:81 | <Gamepad>/dpad/right
-game/Assets/_Project/Input/DrivingActionCatalog.cs:82 | <Keyboard>/h
-game/Assets/_Project/Input/DrivingActionCatalog.cs:82 | <Gamepad>/dpad/up
+game/Assets/_Project/Input/DrivingActionCatalog.cs:92 | <Keyboard>/b
+game/Assets/_Project/Input/DrivingActionCatalog.cs:83 | <Keyboard>/comma
+game/Assets/_Project/Input/DrivingActionCatalog.cs:83 | <Gamepad>/dpad/left
+game/Assets/_Project/Input/DrivingActionCatalog.cs:84 | <Keyboard>/period
+game/Assets/_Project/Input/DrivingActionCatalog.cs:84 | <Gamepad>/dpad/right
+game/Assets/_Project/Input/DrivingActionCatalog.cs:85 | <Keyboard>/h
+game/Assets/_Project/Input/DrivingActionCatalog.cs:85 | <Gamepad>/dpad/up
 game/Assets/_Project/Input/DrivingActionCatalog.cs:86 | <Keyboard>/k, <Gamepad>/rightStickPress
 game/Assets/_Project/UI/Driving/DrivingHud.Desktop.cs:135 | HornButtonWidget
 game/Assets/_Project/Input/DrivingActionCatalog.cs:87 | Tryb wycieraczek, <Keyboard>/u, None
-game/Assets/_Project/Input/DrivingActionCatalog.cs:88 | <Keyboard>/t
-game/Assets/_Project/Input/DrivingActionCatalog.cs:89 | <Keyboard>/g
-game/Assets/_Project/Input/DrivingActionCatalog.cs:84 | "<Keyboard>/c", "<Keyboard>/tab"
-game/Assets/_Project/Input/DrivingActionCatalog.cs:84 | <Gamepad>/buttonNorth
-game/Assets/_Project/Input/DrivingActionCatalog.cs:90 | <Gamepad>/rightStick
-game/Assets/_Project/Input/DrivingActionCatalog.cs:85 | <Keyboard>/l
-game/Assets/_Project/Input/DrivingActionCatalog.cs:86 | <Keyboard>/v
+game/Assets/_Project/Input/DrivingActionCatalog.cs:93 | <Keyboard>/t
+game/Assets/_Project/Input/DrivingActionCatalog.cs:94 | <Keyboard>/g
+game/Assets/_Project/Input/DrivingActionCatalog.cs:88 | "<Keyboard>/c", "<Keyboard>/tab"
+game/Assets/_Project/Input/DrivingActionCatalog.cs:88 | <Gamepad>/buttonNorth
+game/Assets/_Project/Input/DrivingActionCatalog.cs:95 | <Gamepad>/rightStick
+game/Assets/_Project/Input/DrivingActionCatalog.cs:89 | <Keyboard>/l
+game/Assets/_Project/Input/DrivingActionCatalog.cs:91 | <Keyboard>/v
 game/Assets/_Project/Input/DrivingActionCatalog.cs:157 | if (d.Visible) Binding(sb, ref first, prefix + index, "", ""
 game/Assets/_Project/Camera/CameraRig.cs:5 | Cab = 0, Chase = 1, Orbit = 2
 game/Assets/_Project/Gameplay/PcInputBridge.cs:79 | m_Rig.NextMode()
@@ -574,8 +574,9 @@ game/Assets/_Project/UI/Settings/PcSettingsPanel.cs:389 | OpenBindings
 game/Assets/_Project/UI/Settings/PcSettingsTexts.cs:70 | Dolne szkła (klasa IV)
 game/Assets/_Project/Input/Display/HudPreferences.cs:49 | MirrorWide = true
 game/Assets/_Project/Gameplay/PcInputBridge.cs:67 | ControlSettingsPanel.OpenInputBindings = OpenBindings
-game/Assets/_Project/UI/InputBindingsPanel.cs:190 | "Klawiatura"
-game/Assets/_Project/UI/InputBindingsPanel.cs:192 | "Pad"
+game/Assets/_Project/UI/InputBindingsPanel.cs:219 | "Klawiatura"
+game/Assets/_Project/UI/InputBindingsPanel.cs:221 | "Pad"
+game/Assets/_Project/UI/InputBindingsPanel.cs:290 | "—" dla pustego przypisania
 game/Assets/_Project/Input/DrivingActions.cs:165 | WithControlsExcluding("<Keyboard>/escape")
 game/Assets/_Project/Input/DrivingActions.cs:166 | "<Gamepad>/start" : "<Keyboard>/backspace"
 game/Assets/_Project/Input/DrivingActions.cs:167 | WithTimeout(10f)

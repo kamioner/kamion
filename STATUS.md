@@ -533,3 +533,6 @@
 
 - Krok 4. Win64 EditMode 94/94, PlayMode 24/24. Obejrzano cztery kadry na dwóch arkuszach High PC clear/overcast. W obu parach 147 szacowanych draw calls i 175 359 trójkątów. Cofnięto zapisy Unity w QualitySettings i metadanych WAV.
 - Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. GIS 62/62 (75,35 s). Niezależny visual-critic: PASS na obu arkuszach. Uściślono odsyłacze do kodu i zapis przypisań w instrukcji. Dowody i próba odsłuchowa #11 w `artifacts/codex-tester-guide-s25/WYNIKI.md`.
+- Następny krok lidera: `git diff 12b912337..codex-tester-guide-s25`, potem odsłuch w playerze #11 według WYNIKI.md.
