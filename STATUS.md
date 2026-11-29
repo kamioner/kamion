@@ -558,3 +558,6 @@
 
 - Krok 1. Przeczytano reguły, standard wizualny oraz ADR 0260 i 0261. Potwierdzono w źródłowych XML 122 pominięcia EditMode i 17 PlayMode. Własny checkout ma Library oraz wygenerowane katalogi Truck i Trailer, bez importu World.
 - Następny krok: `pwsh artifacts/codex-skipped-tests-s25/run-validation.ps1 -Phase before`
+
+- Krok 2. Odzyskano XML pierwszego EditMode bez TRAKT: 1608 PASS, 150 pominięć i 0 błędów. Odtworzono prefab w tym worktree generatorem TruckAssetBuilder (`TRUCK_RESULT: OK`).
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-skipped-tests-s25/run-validation.ps1 -Phase before`.
