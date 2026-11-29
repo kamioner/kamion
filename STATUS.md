@@ -567,3 +567,6 @@
 
 - Krok 4. Boot PlayMode Win64 6/6. Obejrzano PNG przed i po dla obu kart. Minimum etykiet kierownicy na klawiaturze wzrosło 13→18 w 1920×1080 i 2560×1080 oraz 12→16 w 1280×720. Na Padzie wyniki 18, 18 i 16 są zgodne z sąsiednimi wierszami. Uzupełniono ADR 0264.
 - Dalej po zakończeniu `validate.ps1 -Phase after`: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
+
+- Krok 5. PadKeyboardInputTests w EditMode Win64 65/65. Obejrzano pary PC High clear i overcast. Niezależny visual-critic potwierdził PASS dla Boot i DrivingLab. Cofnięto formatowanie metadanych audio zapisane przez Unity oraz efekty uboczne w QualitySettings.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
