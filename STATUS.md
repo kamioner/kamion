@@ -622,3 +622,5 @@
 - Następny krok pod slotem heavy i z shimem wgpy: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High`.
 - Krok 3. GIS 63/63 w 56,08 s. Import Win64 Low+High zakończył się IMPORT_RESULT: OK (64 chunki, 390 materiałów). Log potwierdza uzupełnienie monument_notice. Dane wejściowe zgłosiły 63 rozbieżności SHA; przywrócono uboczne zmiany generatora i Unity.
 - Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'EdgeClosureImportTests|TreeImpostorImportTests|WorldPbrTintTests|FurnitureSignTests|FurniturePlinthTests'`, potem visual-qa High clear i overcast dla World_tykocin_High.
+- Krok 4. EditMode Win64 47/47. Visual QA High 4/4 PNG 1920×1080, clear i overcast, przegląd własny i visual-critic PASS w zakresie importu. Tablice renderują się w obu pogodach. Kadry przed pochodzą z archiwum fali 17.
+- Następny krok dla lidera po integracji: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High` z manifestem odpowiadającym GLB i po uzyskaniu slotu heavy.
