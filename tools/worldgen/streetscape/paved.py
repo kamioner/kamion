@@ -30,6 +30,7 @@ from shapely.geometry import Polygon
 
 from roads import standards as S
 from streetscape import pavements as PVM
+from terrain_mesh.chunks import sample_surface
 
 # surface -> material (MATERIALS in build_world)
 BDOT_SURFACE = {"kostka prefabrykowana": "yard_paving", "beton": "yard_concrete", "masa bitumiczna": "yard_asphalt",
@@ -45,8 +46,9 @@ PATH_SURFACE = {"kostka prefabrykowana": "sidewalk_paving", "masa bitumiczna": "
 # paving blocks need an edging restraint; asphalt paths and cycle tracks are laid between concrete edgings too (ADR 0188)
 # ADR 0325: stone setts of authored squares (physics surface of block paving; laid flush, no concrete edging)
 SETT_SURFACE = {"plaza_sett_lattice": "paving", "plaza_sett_red": "paving", "plaza_sett_grey": "paving"}
-EDGED = {"yard_paving", "yard_behaton", "sidewalk_paving", "cycle_red", "cycle_asphalt", "cycle_asphalt_red",
-         "sidewalk_paving_red", "sidewalk_slabs"}
+CYCLE_EDGED = {"cycle_red", "cycle_asphalt", "cycle_asphalt_red"}
+EDGED = {"yard_paving", "yard_behaton", "sidewalk_paving", "sidewalk_paving_red", "sidewalk_slabs"} | CYCLE_EDGED
+CYCLE_EDGE_FACE_M = 0.045  # WORKING_VALUE: allow GLB quantisation margin under the 50 mm limit
 CELL = 4.0
 
 
@@ -346,7 +348,7 @@ def dominant_angle(poly):
     return math.atan2(d[k, 1], d[k, 0])
 
 
-def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surface=None):
+def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surface=None, ground=None, occupied=None):
     """Paved surface parts (layer 'paved', footprint) + edging / flange strips + collision."""
     # ADR 0281 (K4a): the NaN-filled grids are the same for every item / ring - built once per call (lazily, so an
     # empty `paved` costs nothing), not 748 + 818 times over the full 2049^2 grid
@@ -395,7 +397,7 @@ def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surfac
         buf.add("collision", "collision_" + (SETT_SURFACE.get(mat) or S.SURFACE_OF.get(mat, "asphalt")), V, UV, T, src=item["id"])
         if zf0 is None:
             zf0 = np.nan_to_num(zgrid, nan=0.0)
-        _edges(buf, item, zgrid, hf, roads_poly, zf=zf0)
+        _edges(buf, item, zgrid, hf, roads_poly, zf=zf0, ground=ground, occupied=occupied)
 
 
 EDGE_TOL_XY_M = 0.002       # ADR 0221: an edge vertex may be dropped when it lies this close to the chord in plan
@@ -469,12 +471,13 @@ def near_road(pts_xy, roads_poly, dist):
     return out
 
 
-def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None):
+def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied=None):
     """Outer edge: concrete edging strip (paving blocks) or flush flange (concrete / asphalt)."""
     if item.get("park_flush") is True:
         return
     poly, mat = item["poly"], item["mat"]
     edged = mat in EDGED and item.get("edging", True)      # ADR 0114: plot driveways end flush (no extra material)
+    cycle_batter = edged and mat in CYCLE_EDGED and ground is not None
     for ri, ring in enumerate([poly.exterior, *poly.interiors]):
         c = np.asarray(ring.coords)
         if len(c) < 3:
@@ -496,6 +499,8 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None):
         if len(P) < 3:
             continue
         d = np.gradient(P, axis=0)
+        if cycle_batter:
+            d[0] = d[-1] = P[1] - P[-2]           # join the start and end of the closed ring
         d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-9)[:, None]
         nout = np.column_stack([d[:, 1], -d[:, 0]])        # right of travel = outside for CCW ring
         if zf is None:
@@ -507,7 +512,8 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None):
             ew, eh = S.EDGING_W, S.EDGING_H
             A = np.column_stack([P, Z + eh])
             B = np.column_stack([P + nout * ew, Z + eh])
-            C = np.column_stack([P + nout * ew, Z - S.PAVED_FLANGE])
+            C = B.copy()
+            C[:, 2] = B[:, 2] - CYCLE_EDGE_FACE_M if cycle_batter else Z - S.PAVED_FLANGE
             D = np.column_stack([P, Z])
             rows = [D, A, B, C]
         else:
@@ -543,4 +549,23 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None):
                 T.append((a0 + k, b0 + k + 1, a0 + k + 1))      # faces to the right of travel (outward)
                 T.append((a0 + k, b0 + k, b0 + k + 1))
         if T:
-            buf.add(item.get("layer", "paved"), "curb_concrete" if edged else mat, V, UV, np.asarray(T), src=item["id"] + ":edge")
+            layer = item.get("layer", "paved")
+            T = np.asarray(T)
+            buf.add(layer, "curb_concrete" if edged else mat, V, UV, T, src=item["id"] + ":edge")
+            if cycle_batter:
+                lip = rows[-1]
+                toe = lip[:, :2] + nout[keep] * (S.PAVED_FLANGE * S.VERGE_SKIRT_SLOPE)
+                # Avoid folding inside tight corners or extending across neighbouring hard surfaces.
+                edge_vec, toe_vec = np.diff(lip[:, :2], axis=0), np.diff(toe, axis=0)
+                folded = np.einsum("ij,ij->i", edge_vec, toe_vec) <= 0
+                blocked = np.r_[folded, False] | np.r_[False, folded]
+                blocked[[0, -1]] = blocked[0] | blocked[-1]
+                if occupied is not None:
+                    blocked |= shapely.intersects(occupied, shapely.linestrings(np.stack([lip[:, :2], toe], axis=1)))
+                toe[blocked] = lip[blocked, :2]
+                grade = sample_surface(ground, hf.x0, hf.y1, *toe.T, band="fine")
+                # Sink the foot below the conformed terrain and the former flange bottom.
+                base = np.minimum(grade, Z[keep] - S.PAVED_FLANGE) - CYCLE_EDGE_FACE_M
+                grass = np.vstack([lip, np.column_stack([toe, base])])
+                outer = T[T.min(axis=1) >= 2 * n] - 2 * n
+                buf.add(layer, "verge_grass", grass, grass[:, :2].copy(), outer, src=item["id"] + ":edge_batter")

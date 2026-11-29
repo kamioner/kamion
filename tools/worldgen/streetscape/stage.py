@@ -173,18 +173,12 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     pmask = PV.rasterize_polys([p["poly"] for p in paved + plot_paved], hf) & ~rmask
     pz = PV.paved_heights(hf, road_z, rmask, pmask)
     shapely.prepare(roads_poly)
-    PV.build_meshes(w.buf, paved, np.where(np.isfinite(pz), pz, sm), hf, walls=bpoly.boundary, roads_poly=roads_poly)
-    if cyc_items:
-        CY.paint(w.buf, cyc_items, PV.road_footprint_polygon([p for p in road_parts if p.mat.startswith("road_")]), cyc_rep)
     rep["cycleways"] = cyc_rep
-    log("cycleways", {k: v for k, v in cyc_rep.items() if k != "bdot_replaced"})
     # ADR 0124 r2: the ground of the house plots reads the ROAD height on the nodes of the road footprint (the yards
     # above read the smoothed terrain there). A driveway that comes down from a plot 0.3-0.5 m above the street ended
     # 15-20 cm over the lowered kerb, and the terrain showed under that lip as a wedge of grass (`r16_kerb_0`).
     sidewalk_top = (FU.SurfaceTop([p for p in road_parts if p.mat == "sidewalk_paving"])
                     if any(p.get("join_road") for p in plot_paved) else None)
-    PV.build_meshes(w.buf, plot_paved, np.where(np.isfinite(pz), pz, np.where(rmask, road_z, sm)), hf,
-                    walls=bpoly.boundary, roads_poly=roads_poly, road_surface=sidewalk_top)
     mats = {}
     for p in paved:
         mats[p["mat"]] = round(mats.get(p["mat"], 0) + p["poly"].area)
@@ -250,6 +244,18 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     zc, site_mask = CS.shape_terrain(zc, mask | bmask, hf, sites, PV.rasterize_polys, rep)
     if sites:
         log("construction sites", rep["construction_sites"])
+
+    # The cycle-path batter toe follows the finished ground mesh, while the pavement follows pz.
+    occupied = shapely.union_all([surface_outline, bpoly]) if any(p["mat"] in PV.CYCLE_EDGED for p in paved) else None
+    if occupied is not None:
+        shapely.prepare(occupied)
+    PV.build_meshes(w.buf, paved, np.where(np.isfinite(pz), pz, sm), hf, walls=bpoly.boundary, roads_poly=roads_poly,
+                    ground=zc, occupied=occupied)
+    if cyc_items:
+        CY.paint(w.buf, cyc_items, PV.road_footprint_polygon([p for p in road_parts if p.mat.startswith("road_")]), cyc_rep)
+    log("cycleways", {k: v for k, v in cyc_rep.items() if k != "bdot_replaced"})
+    PV.build_meshes(w.buf, plot_paved, np.where(np.isfinite(pz), pz, np.where(rmask, road_z, sm)), hf,
+                    walls=bpoly.boundary, roads_poly=roads_poly, road_surface=sidewalk_top)
     zsurf_g = np.where(mask, zjoin, zc)
 
     def zsurf(e, n):

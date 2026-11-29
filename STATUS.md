@@ -607,3 +607,5 @@
 
 - Krok 1. Odczytano zasady, ADR i pomiary P2. Prywatne derived i generated zweryfikowano jako zwykłe katalogi. Kadry wejściowe to High PC fali 16; promienie wskazują zewnętrzną ściankę `curb_concrete`.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py -k cycle_edging`.
+- Krok 2. Test odtworzył 0,33 m betonu przed poprawką. Zewnętrzna ścianka na krawędzi DDR ma teraz 0,045 m, a stopa skarpki schodzi poniżej gruntu. Test obrzeży i skarp przeszedł w pięciu wariantach.
+- Następny krok po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region s8-01 --no-route-graph`.
