@@ -553,3 +553,8 @@
 - Krok 8. Pełny bazowy PlayMode Win64: 215 PASS / 17 pominiętych / 0 niepowodzeń. VisualQaRunner stosuje preferencję klasy IV do kamer z HUD i bez HUD, a log pokazuje aktywne rendery i tekstury. Następny krok: `pwsh artifacts/codex-review-fix-scripts-s25/validate.ps1 -Phase fixed`.
 - Krok 9. Obejrzano zestawienia High PC dla clear i overcast. W 8 kadrach off: 0 renderów i 0 tekstur klasy IV. W 8 kadrach on: po 2 rendery i 2 tekstury. Następny krok: odebrać XML EditMode i PlayMode oraz log z czterech testów GIS po zakończeniu `pwsh artifacts/codex-review-fix-scripts-s25/validate.ps1 -Phase fixed`.
 - Krok 10. Walidacja przed i po: EditMode 1636/1758 PASS, PlayMode 215/232 PASS, 0 niepowodzeń i 0 błędów kompilacji C# lub shaderów gry. Bramy GIS 62/62 PASS. Dowody i raport w `artifacts/codex-review-fix-scripts-s25/`. Następny krok lidera: `git merge --no-ff codex-review-fix-scripts-s25`.
+
+## codex-bindings-steer-row-s25
+
+- Krok 1. Przeczytano zasady i ADR-y 0264, 0265, 0283, 0051. Każda etykieta kompozytu powtarza kierunek na przycisku, a cztery przyciski dzielą dostępne miejsce.
+- Następny krok: `pwsh artifacts/codex-bindings-steer-row-s25/validate.ps1 -Phase before`.
