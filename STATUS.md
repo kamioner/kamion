@@ -534,3 +534,6 @@
 
 - `codex-keynames-pl-s25`, krok 5. EditMode Win64 `PadKeyboardInputTests`: 65/65, w tym 43 przypadki etykiet i zapis/odczyt ścieżek.
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter BootSceneTests` z przechwyceniem High, następnie visual QA clear i overcast jak w kroku 3.
+
+- `codex-keynames-pl-s25`, krok 6. Boot High 2/2 przed i po. Po zmianie w kadrze 0 z 5 angielskich etykiet klawiatury i 7 skrótów pada. Obejrzano kadry 1920×1080 oraz oba presety DrivingLab.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
