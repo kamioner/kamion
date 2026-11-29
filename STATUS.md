@@ -584,3 +584,6 @@
 
 - Krok 0. Zweryfikowano gałąź na `0fa41282f`, decyzję B i ADR 0230, 0271, 0356. Dane pochodne są współdzielone przez junction, będą tylko czytane.
 - Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavMapSourceTests` po zajęciu slotu heavy, następnie visual QA przed zmianą.
+
+- Krok 1a. EditMode Win64, czytnik KNAV: 4/4 PASS (v1, v2 i odrzucenie błędnych danych). Bazowe rendery Boot High w toku.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_export_odbl_derivative.py`, potem porównanie plików KNAV.
