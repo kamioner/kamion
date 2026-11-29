@@ -4,12 +4,12 @@
 .DESCRIPTION
   Executes the Build #11 leader sequence in order:
     (1) Preflight & TruckAssetBuilder: verify SM_CabInterior_LOD0.fbx, run TruckAssetBuilder.BuildBatch
-        (+ optional WorldTruckInstaller.InstallBatch) under unity slot, run check-build-scenes.py.
+        (+ optional WorldTruckInstaller.InstallBatch for WorldC), check the imported scenes.
     (2) Build: pwsh scripts/build-windows.ps1 -Slot -Regions d67-full (+ package-windows.py --dry-run check).
     (3) Measure: pc-metrics.ps1 (zalecany High/60 and min Low/30, 1920x1080 borderless, VSync 0) for:
           - Reference comparison vs Build #10 (knyszyn-w, dk65-07)
           - 8 dense/town city tiles + bialystok-industrial-c (worst frame_estimate cameras + Cab route_s)
-          - A/B pairs: rq_mirror_main=0 (Cab), rq_cardedge=0 (maczka), -farRing off on edge-north with -stream 1 (knyszyn-w)
+          - A/B pairs: class II resolution floor (Cab), rq_cardedge=0 (maczka), -farRing off on edge-north with -stream 1 (knyszyn-w)
     (4) Summary: aggregate pc-report.json metrics (tris, draw_calls, gpu_ms, cpu_main_ms, frame_ms p50/p95) into
         summary.csv and summary.md.
     (5) VisualQA: render the Build #11 acceptance cameras in High PC clear and overcast.
@@ -50,6 +50,7 @@ $Steps = @($Steps | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim(
 foreach ($s in $Steps) {
     if ($s -notin $ValidSteps) { throw "Invalid step '$s'. Allowed: $($ValidSteps -join ', ')" }
 }
+if ($Exe -and $Steps -contains 'Build') { throw 'Use -Exe only when Build is omitted.' }
 
 if (-not $Worktree) {
     $Worktree = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
@@ -59,6 +60,7 @@ if (-not $Worktree) {
 if (-not $OutDir) {
     $OutDir = Join-Path $Worktree 'artifacts\build11-s25\results'
 }
+$OutDir = [IO.Path]::GetFullPath($OutDir, (Get-Location).Path)
 $RunsDir = Join-Path $OutDir 'runs'
 $StatusFile = Join-Path $OutDir 'measure.status'
 
@@ -108,15 +110,7 @@ function Resolve-ExpectedWinExe {
     $ver = (Select-String -Path (Join-Path $Worktree 'game\ProjectSettings\ProjectSettings.asset') -Pattern '^\s*bundleVersion:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
     $sha = (& git -C $Worktree rev-parse --short=10 HEAD 2>$null)
     if (& git -C $Worktree status --porcelain --untracked-files=no) { $sha = "$sha-dirty" }
-    $cand = Join-Path $ArtifactsDir "win\kamion-$ver-$sha-regions\Kamion.exe"
-    if (Test-Path -LiteralPath $cand) { return (Resolve-Path -LiteralPath $cand).Path }
-    $latest = Get-ChildItem (Join-Path $ArtifactsDir 'win') -Directory -Filter "kamion-$ver-*-regions" -ErrorAction SilentlyContinue |
-        Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    if ($latest) {
-        $p = Join-Path $latest.FullName 'Kamion.exe'
-        if (Test-Path -LiteralPath $p) { return (Resolve-Path -LiteralPath $p).Path }
-    }
-    return $cand
+    return Join-Path $ArtifactsDir "win\kamion-$ver-$sha-regions\Kamion.exe"
 }
 
 function Assert-CleanProjectSettings {
@@ -156,9 +150,8 @@ if ($Steps -contains 'TruckBuild') {
     $truckLog = Join-Path $LogsDir ("build11-TruckAssetBuilder-{0}.log" -f (Get-Timestamp))
     $cmdLine = "$UnityExe -batchmode -projectPath `"$ProjectPath`" -logFile `"$truckLog`" -buildTarget Win64 -quit -executeMethod Game.Editor.Setup.TruckAssetBuilder.BuildBatch"
     Invoke-StepCmd $cmdLine "Run TruckAssetBuilder.BuildBatch (unity slot)" {
-        $acquired = $false
         & pwsh -NoProfile -File (Join-Path $Worktree 'scripts\unity-slot.ps1') -Acquire -Pool unity -Owner $SlotOwner | Out-Host
-        $acquired = ($LASTEXITCODE -eq 0)
+        if ($LASTEXITCODE -ne 0) { throw "Could not acquire unity slot ($LASTEXITCODE)." }
         try {
             $code = Invoke-UnityBatch -LogFile $truckLog -BuildTarget 'Win64' -Arguments @('-executeMethod', 'Game.Editor.Setup.TruckAssetBuilder.BuildBatch')
             if ($code -ne 0) { Show-UnityLogErrors $truckLog; throw "TruckAssetBuilder.BuildBatch failed (exit $code), log: $truckLog" }
@@ -168,9 +161,7 @@ if ($Steps -contains 'TruckBuild') {
                 if ($icode -ne 0) { Show-UnityLogErrors $instLog; throw "WorldTruckInstaller.InstallBatch failed (exit $icode), log: $instLog" }
             }
         } finally {
-            if ($acquired) {
-                & pwsh -NoProfile -File (Join-Path $Worktree 'scripts\unity-slot.ps1') -Release -Pool unity -Owner $SlotOwner | Out-Host
-            }
+            & pwsh -NoProfile -File (Join-Path $Worktree 'scripts\unity-slot.ps1') -Release -Pool unity -Owner $SlotOwner | Out-Host
         }
         Assert-CleanProjectSettings
     }
@@ -179,6 +170,8 @@ if ($Steps -contains 'TruckBuild') {
 # ------------------------------------------------------------------ (2) Windows Build
 if ($Steps -contains 'Build') {
     Write-Log "=== Step 2: Windows Build (d67-full) ==="
+    # build-windows.ps1 names the output using git status before Unity can touch tracked files.
+    $Exe = Resolve-ExpectedWinExe
     $buildCmd = "pwsh scripts/build-windows.ps1 -Slot -SlotOwner $SlotOwner -Regions d67-full"
     Invoke-StepCmd $buildCmd "Build Windows x64 player with d67-full" {
         Push-Location $Worktree
@@ -188,12 +181,11 @@ if ($Steps -contains 'Build') {
         } finally { Pop-Location }
         Assert-CleanProjectSettings
     }
-    $resolved = if ($Exe) { $Exe } else { Resolve-ExpectedWinExe }
-    $pkgDir = Split-Path -Parent $resolved
+    $pkgDir = Split-Path -Parent $Exe
     Invoke-StepCmd "uv run --no-project python scripts/package-windows.py `"$pkgDir`" --dry-run" "Dry-run package check" {
-        if (Test-Path -LiteralPath $pkgDir) {
-            & uv run --no-project python (Join-Path $Worktree 'scripts\package-windows.py') $pkgDir --dry-run
-        }
+        if (-not (Test-Path -LiteralPath $Exe -PathType Leaf)) { throw "Built player not found at '$Exe'." }
+        & uv run --no-project python (Join-Path $Worktree 'scripts\package-windows.py') $pkgDir --dry-run
+        if ($LASTEXITCODE -ne 0) { throw "package-windows.py --dry-run failed ($LASTEXITCODE)" }
     }
 }
 
@@ -247,14 +239,14 @@ if ($Steps -contains 'Measure') {
             @{ id = 'cab-c-low30';            scene = 'bialystok-industrial-c'; tier = 'Low';  fps = 30; cls = 'min';      s = 360 }
         )
         foreach ($r in $CabRuns) {
-            $Jobs.Add(@{ id = $r.id; group = 'city-cab'; scene = $r.scene; tier = $r.tier; fps = $r.fps; cls = $r.cls; dur = $DurationSeconds; extra = "route_s=$($r.s)" })
+            $Jobs.Add(@{ id = $r.id; group = 'city-cab'; scene = $r.scene; tier = $r.tier; fps = $r.fps; cls = $r.cls; dur = $DurationSeconds; extra = "route_s=$($r.s),cam=cab" })
         }
     }
 
     # 3C. A/B Isolations (High/60 zalecany + optional uncapped)
-    # 1) Mirrors: rq_mirror_main=0 MUST run in Cab mode (not qacam) so class II mirror insets are active in baseline
-    $Jobs.Add(@{ id = 'ab-mirror-on';       group = 'ab-mirror';   scene = 'bialystok-bojary'; tier = 'High'; fps = 60; cls = 'zalecany'; dur = $DurationSeconds; extra = 'route_s=612' })
-    $Jobs.Add(@{ id = 'ab-mirror-off';      group = 'ab-mirror';   scene = 'bialystok-bojary'; tier = 'High'; fps = 60; cls = 'zalecany'; dur = $DurationSeconds; extra = 'route_s=612,rq_mirror_main=0' })
+    # 1) Class II resolution floor: run in Cab mode so the mirror insets are active in both variants.
+    $Jobs.Add(@{ id = 'ab-mirror-floor-on';  group = 'ab-mirror';   scene = 'bialystok-bojary'; tier = 'High'; fps = 60; cls = 'zalecany'; dur = $DurationSeconds; extra = 'route_s=612,cam=cab' })
+    $Jobs.Add(@{ id = 'ab-mirror-floor-off'; group = 'ab-mirror';   scene = 'bialystok-bojary'; tier = 'High'; fps = 60; cls = 'zalecany'; dur = $DurationSeconds; extra = 'route_s=612,cam=cab,rq_mirror_main=0' })
     # 2) VegCardEdge: rq_cardedge=0 on tree-heavy tile (bialystok-maczka route_s0440)
     $Jobs.Add(@{ id = 'ab-cardedge-on';     group = 'ab-cardedge'; scene = 'bialystok-maczka'; tier = 'High'; fps = 60; cls = 'zalecany'; dur = $DurationSeconds; extra = 'qacam=route_s0440' })
     $Jobs.Add(@{ id = 'ab-cardedge-off';    group = 'ab-cardedge'; scene = 'bialystok-maczka'; tier = 'High'; fps = 60; cls = 'zalecany'; dur = $DurationSeconds; extra = 'qacam=route_s0440,rq_cardedge=0' })
@@ -263,8 +255,8 @@ if ($Steps -contains 'Measure') {
     $Jobs.Add(@{ id = 'ab-farring-off';     group = 'ab-farring';  scene = 'knyszyn-w';        tier = 'High'; fps = 60; cls = 'zalecany'; dur = $DurationSeconds; extra = 'qacam=edge-north,stream=1,farRing=off' })
 
     if ($IncludeUncappedAB) {
-        $Jobs.Add(@{ id = 'ab-unc-mirror-on';    group = 'ab-uncapped'; scene = 'bialystok-bojary'; tier = 'High'; fps = 1000; cls = ''; dur = $DurationSeconds; extra = 'route_s=612' })
-        $Jobs.Add(@{ id = 'ab-unc-mirror-off';   group = 'ab-uncapped'; scene = 'bialystok-bojary'; tier = 'High'; fps = 1000; cls = ''; dur = $DurationSeconds; extra = 'route_s=612,rq_mirror_main=0' })
+        $Jobs.Add(@{ id = 'ab-unc-mirror-floor-on';  group = 'ab-uncapped'; scene = 'bialystok-bojary'; tier = 'High'; fps = 1000; cls = ''; dur = $DurationSeconds; extra = 'route_s=612,cam=cab' })
+        $Jobs.Add(@{ id = 'ab-unc-mirror-floor-off'; group = 'ab-uncapped'; scene = 'bialystok-bojary'; tier = 'High'; fps = 1000; cls = ''; dur = $DurationSeconds; extra = 'route_s=612,cam=cab,rq_mirror_main=0' })
         $Jobs.Add(@{ id = 'ab-unc-cardedge-on';  group = 'ab-uncapped'; scene = 'bialystok-maczka'; tier = 'High'; fps = 1000; cls = ''; dur = $DurationSeconds; extra = 'qacam=route_s0440' })
         $Jobs.Add(@{ id = 'ab-unc-cardedge-off'; group = 'ab-uncapped'; scene = 'bialystok-maczka'; tier = 'High'; fps = 1000; cls = ''; dur = $DurationSeconds; extra = 'qacam=route_s0440,rq_cardedge=0' })
         $Jobs.Add(@{ id = 'ab-unc-farring-on';   group = 'ab-uncapped'; scene = 'knyszyn-w';        tier = 'High'; fps = 1000; cls = ''; dur = $DurationSeconds; extra = 'qacam=edge-north,stream=1' })
@@ -275,7 +267,8 @@ if ($Steps -contains 'Measure') {
     if (-not $WhatIfPreference) {
         New-Item -ItemType Directory -Force $RunsDir | Out-Null
         & pwsh -NoProfile -File (Join-Path $Worktree 'scripts\unity-slot.ps1') -Acquire -Pool heavy -Owner $SlotOwner | Out-Host
-        $slotHeld = ($LASTEXITCODE -eq 0)
+        if ($LASTEXITCODE -ne 0) { throw "Could not acquire heavy slot ($LASTEXITCODE)." }
+        $slotHeld = $true
     }
     try {
         $idx = 0
@@ -283,7 +276,7 @@ if ($Steps -contains 'Measure') {
         foreach ($j in $Jobs) {
             $idx++
             $runOut = Join-Path $RunsDir $j.id
-            if ($Resume -and (Test-Path -LiteralPath (Join-Path $runOut 'run.json'))) {
+            if ($Resume -and (Test-Path -LiteralPath (Join-Path $runOut 'pc-report.json') -PathType Leaf)) {
                 Write-Log "[$idx/$total] SKIP (resume) $($j.id)"
                 continue
             }

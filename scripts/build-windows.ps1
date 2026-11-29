@@ -115,10 +115,15 @@ if (-not $SkipBuild) {
     if ($RegionsFile) { $unityArgs += @('-regionsFile', $RegionsFile) }
     if ($RegionsAllowMissing) { $unityArgs += '-regionsAllowMissing' }
     if ($ExtraUnityArgs) { $unityArgs += $ExtraUnityArgs }
-    if (Test-Path $outDir) { Remove-Item $outDir -Recurse -Force }   # a stale *_Data folder would be merged into the new player
     $sw = [Diagnostics.Stopwatch]::StartNew()
-    if ($Slot) { & pwsh -NoProfile -File "$PSScriptRoot/unity-slot.ps1" -Acquire -Pool unity -Owner $SlotOwner | Out-Host }
-    try { $code = Invoke-UnityBatch -LogFile $log -Arguments $unityArgs -BuildTarget 'Win64' }
+    if ($Slot) {
+        & pwsh -NoProfile -File "$PSScriptRoot/unity-slot.ps1" -Acquire -Pool unity -Owner $SlotOwner | Out-Host
+        if ($LASTEXITCODE -ne 0) { throw "Could not acquire unity slot ($LASTEXITCODE)." }
+    }
+    try {
+        if (Test-Path -LiteralPath $outDir) { Remove-Item -LiteralPath $outDir -Recurse -Force }   # avoid merging stale *_Data
+        $code = Invoke-UnityBatch -LogFile $log -Arguments $unityArgs -BuildTarget 'Win64'
+    }
     finally { if ($Slot) { & pwsh -NoProfile -File "$PSScriptRoot/unity-slot.ps1" -Release -Pool unity -Owner $SlotOwner | Out-Host } }
     $result = Select-String -Path $log -Pattern 'BUILD_RESULT:.*' -ErrorAction SilentlyContinue | Select-Object -Last 1
     if ($code -ne 0 -or -not $result -or $result.Line -notmatch 'BUILD_RESULT: Succeeded' -or -not (Test-Path $exePath)) {
