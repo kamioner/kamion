@@ -623,3 +623,5 @@
 - Następny krok to `pwsh -NoProfile -File artifacts/codex-s8-path-edge-s25/import-i-visual-qa.ps1`.
 - Krok 9. Po bezpośrednim porównaniu 14 źródeł Python i manifestu CC0 skopiowano 225 plików High należących do zestawów ze zgodnym opisem High. Kopia trafiła tylko do tego worktree. Pozostałe cztery zestawy powstaną lokalnie.
 - Następny krok to `pwsh -NoProfile -File artifacts/codex-s8-path-edge-s25/import-i-visual-qa.ps1`.
+- Krok 10. Prywatny import Unity Win64 High zakończony.
+- Następny krok to `pwsh scripts/visual-qa.ps1 -Scene World_s8-01_High -BuildTarget Win64 -Tier High -Pc -Width 1920 -Height 1080 -Neighbours none -Lighting clear -Cameras roundabout_01_above` i analogicznie dla overcast.
