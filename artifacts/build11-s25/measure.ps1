@@ -221,13 +221,14 @@ if ($Steps -contains 'Build') {
 # Measure and Summary share the same job matrix and build identity.
 if ($Steps -contains 'Measure' -or $Steps -contains 'Summary') {
     if (-not $Exe) { $Exe = Resolve-ExpectedWinExe }
-    $build = if (Test-Path -LiteralPath $Exe -PathType Leaf) {
-        Get-PcMetricsBuildIdentity (Resolve-Path -LiteralPath $Exe).Path
-    } elseif (-not $WhatIfPreference) {
-        throw "Kamion.exe not found at '$Exe'. Pass -Exe or run -Steps Build first."
-    }
-    if (-not $WhatIfPreference -and (-not $build.contentHash -or -not $build.buildGitSha)) {
-        throw "Build #11 requires build-id.json with gitSha and contentHash next to '$Exe'."
+    if (-not $WhatIfPreference) {
+        if (-not (Test-Path -LiteralPath $Exe -PathType Leaf)) {
+            throw "Kamion.exe not found at '$Exe'. Pass -Exe or run -Steps Build first."
+        }
+        $build = Get-PcMetricsBuildIdentity (Resolve-Path -LiteralPath $Exe).Path
+        if (-not $build.contentHash -or -not $build.buildGitSha) {
+            throw "Build #11 requires build-id.json with gitSha and contentHash next to '$Exe'."
+        }
     }
 
     # Measurement matrix (verified against codex-city-budget-s25/WYNIKI.md, control_cameras.json, route_start.json, FarRing.cs, RenderOverrides.cs)

@@ -609,3 +609,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py`.
 - Krok 2. P1: poprzednia migawka jest usuwana przed buildem, a bieżąca otrzymuje stempel SHA-256 playera po zapisaniu zasobów. Postbuild i pakowanie sprawdzają stempel. Testy pakowania 29/29, zgodność manifestu C# i Python na 3 plikach w `hash-parity.txt`.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_pc_metrics_resume.py tests/dist/test_postbuild_windows.py`.
+- Krok 3. P2: pomiary i wznowienie #11 przeliczają manifest `Kamion_Data` przed użyciem tożsamości. Regresja po podmianie `level0` odrzucona, 11/11 testów postbuild i wznowienia.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_export_odbl_derivative.py`.

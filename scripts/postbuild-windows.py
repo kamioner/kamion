@@ -264,8 +264,10 @@ def main(argv: list[str] | None = None) -> int:
             if doc is None:
                 raise PostBuildError(f"{BUILD_ID} missing in {b}")
             now = build_id(entries, doc.get("gitSha"))
-            ok = now["contentSha256"] == doc.get("contentSha256")
-            print(json.dumps({"ok": ok, "contentHash": now["contentHash"], "recorded": doc.get("contentHash")}))
+            ok = (now["contentSha256"] == doc.get("contentSha256")
+                  and now["contentHash"] == doc["contentHash"])
+            print(json.dumps({"ok": ok, "contentHash": now["contentHash"], "recorded": doc["contentHash"],
+                              "gitSha": doc.get("gitSha")}))
             return 0 if ok else 1
         doc = write_build_id(b, entries, a.git_sha)
         log_text = a.log.read_text(encoding="utf-8", errors="replace") if a.log else None
