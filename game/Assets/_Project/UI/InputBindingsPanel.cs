@@ -181,7 +181,7 @@ namespace Game.UI
                 Header(content, "CZUŁOŚĆ PADA", colW, ref y);
                 Stepper(content, colW, ref y, "Martwa strefa gałki", () => Pct(m_Store.Tuning.StickDeadZone),
                     d => m_Store.Tuning.StickDeadZone = ControlSettingsPanel.Step(m_Store.Tuning.StickDeadZone, d, 0.02f, PadUserTuning.DeadZoneMin, PadUserTuning.DeadZoneMax));
-                Stepper(content, colW, ref y, "Krzywa gałki (1 = liniowa)", () => m_Store.Tuning.StickExponent.ToString("F1", CultureInfo.InvariantCulture),
+                Stepper(content, colW, ref y, "Krzywa gałki (1 = liniowa)", () => m_Store.Tuning.StickExponent.ToString("F1", CultureInfo.GetCultureInfo("pl-PL")),
                     d => m_Store.Tuning.StickExponent = ControlSettingsPanel.Step(m_Store.Tuning.StickExponent, d, 0.1f, PadUserTuning.ExponentMin, PadUserTuning.ExponentMax));
                 Stepper(content, colW, ref y, "Skręt przy prędkości", () => Pct(m_Store.Tuning.SpeedLimitScale),
                     d => m_Store.Tuning.SpeedLimitScale = ControlSettingsPanel.Step(m_Store.Tuning.SpeedLimitScale, d, 0.1f, PadUserTuning.SpeedLimitMin, PadUserTuning.SpeedLimitMax));
@@ -229,7 +229,7 @@ namespace Game.UI
             m_Refresh.Add(() =>
             {
                 status.text = m_Status.Length > 0 ? m_Status
-                    : m_GamepadPage ? (Gamepad.current == null ? "Pad niepodłączony. Przypisania zapiszą się i zadziałają po podłączeniu." : "Kliknij przypisanie i naciśnij przycisk pada.")
+                    : m_GamepadPage ? (Gamepad.current == null ? "Brak pada. Przypisania zadziałają po jego podłączeniu." : "Kliknij przypisanie i naciśnij przycisk pada.")
                     : "Kliknij przypisanie i naciśnij klawisz. Esc jest zarezerwowany dla menu.";
                 status.color = m_Status.StartsWith("Uwaga", StringComparison.Ordinal) ? k_Amber : k_Muted;
             });

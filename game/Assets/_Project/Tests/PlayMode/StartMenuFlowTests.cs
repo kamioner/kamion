@@ -57,7 +57,7 @@ namespace Game.Tests
             Assert.AreEqual(2, PlayerPrefs.GetInt(StartMenuOptions.PrefLighting), "time of day persists");
 
             LogAssert.Expect(LogType.Log, new Regex(@"\[CONTROLS\] menu tier=Medium"));
-            Click(menu.gameObject, "Medium");
+            Click(menu.gameObject, "średnia");
             Assert.AreEqual("Medium", QualityTiers.Current);
             Assert.AreEqual("Medium", QualityTiers.SavedTier, "tier persists");
 
@@ -78,7 +78,7 @@ namespace Game.Tests
             bool settings = false;
             var menu = BootMenu.Create(null, StartMenuOptions.Load(), new List<(string, Action)> { ("A", () => { }) }, () => settings = true);
             yield return null;
-            foreach (string n in new[] { "Pochmurno", "Niskie słońce", "Zmierzch", "Low", "Medium", "High", "Ultra", "30 FPS", "60 FPS" })
+            foreach (string n in new[] { "Pochmurno", "Niskie słońce", "Zmierzch", "niska", "średnia", "wysoka", "ultra", "30 FPS", "60 FPS" })
                 Assert.IsNotNull(Find(menu.gameObject, n), "missing control: " + n);
             Click(menu.gameObject, "Ustawienia sterowania");
             Assert.IsTrue(settings);
@@ -174,7 +174,7 @@ namespace Game.Tests
             var boot = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>();
             Assert.IsNotNull(boot);
             Assert.IsNotNull(boot.Menu, "start menu missing");
-            Click(boot.Menu.gameObject, "DrivingLab — plac testowy");   // menu-start log + scene load
+            Click(boot.Menu.gameObject, "Plac testowy");   // menu-start log + scene load
             yield return null; yield return null;
             var lab = UnityEngine.Object.FindAnyObjectByType<DrivingLabBootstrap>();
             Assert.IsNotNull(lab, "DrivingLab did not start");

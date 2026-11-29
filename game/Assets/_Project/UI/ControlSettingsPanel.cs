@@ -186,7 +186,7 @@ namespace Game.UI
             Header(content, "KIEROWNICA DOTYKOWA", left, ref y);
             Segment(content, left, ref y, "Chwyt", "obrót", "przesuw", () => Settings.wheelDragGrab, v => Settings.wheelDragGrab = v);
             // D70 / ADR 0243: 270 deg comfort is the default, 900 deg simulator one tap away; the stepper keeps the grid between.
-            Segment(content, left, ref y, "Zakres: komfort/sym.", "270°", "900°", () => Settings.TouchWheelSimRange, v => Settings.SetTouchWheelPreset(v));
+            Segment(content, left, ref y, "Zakres obrotu", "270°", "900°", () => Settings.TouchWheelSimRange, v => Settings.SetTouchWheelPreset(v));
             Stepper(content, left, ref y, "Zakres kierownicy", () => F0(Settings.wheelRangeDeg) + "°", d => Settings.wheelRangeDeg = Step(Settings.wheelRangeDeg, d, 90f, ControlSettings.RangeMin, ControlSettings.RangeMax));
             Stepper(content, left, ref y, "Czułość", () => Pct(Settings.wheelSensitivity), d => Settings.wheelSensitivity = Step(Settings.wheelSensitivity, d, 0.1f, ControlSettings.GainMin, ControlSettings.GainMax));
             Stepper(content, left, ref y, "Samocentrowanie", () => Settings.centreStrength <= 0.001f ? "wyłączone" : Pct(Settings.centreStrength), d => Settings.centreStrength = Step(Settings.centreStrength, d, 0.1f, ControlSettings.CentreMin, ControlSettings.CentreMax));
@@ -198,7 +198,7 @@ namespace Game.UI
             Segment(content, left, ref y, "Krzywa hamulca", "liniowa", "progresywna", () => Settings.brakeProgressive, v => Settings.brakeProgressive = v);
             y += 18f;
             // ADR 0265: monitor / touch. UiPreferences (own PlayerPrefs keys), so the ControlSettings schema stays untouched.
-            Header(content, "KONTROLKI DOTYKOWE I EKRAN", left, ref y);
+            Header(content, "STEROWANIE DOTYKOWE I EKRAN", left, ref y);
             Segment3(content, left, ref y, "Pokazuj", TouchControlsPolicy.Label(TouchControlsMode.Auto), TouchControlsPolicy.Label(TouchControlsMode.Always),
                 TouchControlsPolicy.Label(TouchControlsMode.Never), () => (int)UiPreferences.TouchControls, v => UiPreferences.TouchControls = (TouchControlsMode)v);
             Stepper(content, left, ref y, "Skala HUD (monitor)", () => Pct(UiPreferences.HudScale),
@@ -211,15 +211,15 @@ namespace Game.UI
 
             // Right column (or continued below in one column): gyro + camera
             y = TwoColumns ? 0f : leftEnd + 18f;
-            Header(content, "GYRO (PRZECHYŁ TELEFONU)", right, ref y);
-            Segment(content, right, ref y, "Sterowanie", "kierownica", "gyro", () => Settings.gyroEnabled, v => Settings.gyroEnabled = v);
+            Header(content, "STEROWANIE PRZECHYŁEM", right, ref y);
+            Segment(content, right, ref y, "Sterowanie", "kierownica", "przechył", () => Settings.gyroEnabled, v => Settings.gyroEnabled = v);
             Segment(content, right, ref y, "Kierunek", "normalny", "odwrócony", () => Settings.gyroInvert, v => Settings.gyroInvert = v);
-            Stepper(content, right, ref y, "Czułość gyro", () => Pct(Settings.gyroSensitivity), d => Settings.gyroSensitivity = Step(Settings.gyroSensitivity, d, 0.1f, ControlSettings.GainMin, ControlSettings.GainMax));
+            Stepper(content, right, ref y, "Czułość przechyłu", () => Pct(Settings.gyroSensitivity), d => Settings.gyroSensitivity = Step(Settings.gyroSensitivity, d, 0.1f, ControlSettings.GainMin, ControlSettings.GainMax));
             Stepper(content, right, ref y, "Pełny skręt przy przechyle", () => F0(Settings.GyroMaxTiltDeg) + "°", null);
             var calib = TextButton(content, "Kalibruj", Vector2.zero, new Vector2(ColW, 64f), () => m_OnCalibrate?.Invoke());
             PlaceTop((RectTransform)calib.transform, right, y, new Vector2(ColW, 64f));
             y += 64f + 8f;
-            var hint = Label(content, "CalibHint", "Trzymaj telefon tak, jak chcesz jechać prosto, i dotknij Kalibruj.", 22, TextAnchor.UpperLeft, k_Muted, Vector2.zero, new Vector2(ColW, 62f));
+            var hint = Label(content, "CalibHint", "Ustaw telefon do jazdy na wprost i wybierz „Kalibruj”.", 22, TextAnchor.UpperLeft, k_Muted, Vector2.zero, new Vector2(ColW, 62f));
             PlaceTop(hint.rectTransform, right, y, new Vector2(ColW, 62f));
             hint.horizontalOverflow = HorizontalWrapMode.Wrap;
             y += 62f + 18f;
@@ -227,13 +227,13 @@ namespace Game.UI
             Stepper(content, right, ref y, "Czułość rozglądania", () => Pct(Settings.lookSensitivity), d => Settings.lookSensitivity = Step(Settings.lookSensitivity, d, 0.1f, ControlSettings.LookMin, ControlSettings.LookMax));
             Stepper(content, right, ref y, "Pole widzenia", () => F0(Settings.cabFov) + "°", d => Settings.cabFov = Step(Settings.cabFov, d, 5f, ControlSettings.FovMin, ControlSettings.FovMax));
             // D70 / ADR 0243: class II mirrors as fixed on-screen windows (default) or seen by looking around the cab.
-            Segment(content, right, ref y, "Lusterka", "okienka", "rozglądanie", () => !Settings.mirrorInsets, v => Settings.mirrorInsets = !v);
+            Segment(content, right, ref y, "Okienka lusterek", "włączone", "wyłączone", () => !Settings.mirrorInsets, v => Settings.mirrorInsets = !v);
             Segment(content, right, ref y, "Ruch głowy", "włączony", "wyłączony", () => !Settings.headMotion, v => Settings.headMotion = !v);
             y += 18f;
             Header(content, "DŹWIĘK", right, ref y);
             // ADR 0137: owner A/B of the engine sound (ElevenLabs layers vs procedural synthesis); applied live.
             // ADR 0142: the choice now covers the whole vehicle sound set (engine + effects + cabin mix).
-            Segment(content, right, ref y, "Zestaw dźwięków", "synteza", "ElevenLabs", () => Game.Core.AudioPreferences.ElevenLabsEngine,
+            Segment(content, right, ref y, "Dźwięki", "synteza", "nagrania", () => Game.Core.AudioPreferences.ElevenLabsEngine,
                 v => Game.Core.AudioPreferences.ElevenLabsEngine = v);
             // ADR 0142: preview of the sounds that have no driving control yet (horn button, cab door interaction).
             float bw = (ColW - 2f * 12f) / 3f;

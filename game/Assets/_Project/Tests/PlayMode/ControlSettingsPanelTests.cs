@@ -36,7 +36,7 @@ namespace Game.Tests
             Assert.AreEqual(360f, s.wheelRangeDeg);
             Assert.AreEqual(1, changed);
             LogAssert.Expect(LogType.Log, new Regex(@"\[CONTROLS\] changed .*steer=gyro"));
-            Click(p.gameObject, "gyro");
+            Click(p.gameObject, "przechył");
             Assert.IsTrue(s.gyroEnabled);
             LogAssert.Expect(LogType.Log, new Regex(@"\[CONTROLS\] changed .*gyroInvert=on"));
             Click(p.gameObject, "odwrócony");

@@ -267,11 +267,11 @@ namespace Game.UI
             var b = BuildInfo.Current;
             var sb = new StringBuilder(512);
             sb.Append("KAMION ").Append(b.IdentityLabel);   // ADR 0276: git sha + content hash of the player data
-            if (b.development) sb.Append(" DEV");
+            if (b.development) sb.Append(" · wersja deweloperska");
             sb.Append("  ·  Unity ").Append(b.unityVersion).Append('\n');
-            sb.Append("Device: ").Append(SystemInfo.deviceModel)
+            sb.Append("Urządzenie: ").Append(SystemInfo.deviceModel)
               .Append("  ·  RAM ").Append(SystemInfo.systemMemorySize).Append(" MB")
-              .Append("  ·  CPU ").Append(SystemInfo.processorCount).Append(" cores\n");
+              .Append("  ·  CPU ").Append(SystemInfo.processorCount).Append(" rdzeni\n");
             sb.Append("GPU: ").Append(SystemInfo.graphicsDeviceName)
               .Append("  ·  ").Append(SystemInfo.graphicsDeviceVersion)
               .Append("  ·  VRAM ").Append(SystemInfo.graphicsMemorySize).Append(" MB");
@@ -293,7 +293,7 @@ namespace Game.UI
             m_NextRefresh = Time.unscaledTime + RefreshInterval;
             if (m_Body == null) return;
             m_View.Refresh();
-            var ci = CultureInfo.InvariantCulture;
+            var ci = CultureInfo.GetCultureInfo("pl-PL");
             int targetFps = Application.targetFrameRate;
             // Button labels update only when the displayed value changes (they allocated a formatted string every 0.5 s before, even with the panel hidden).
             if (targetFps != m_LastFpsTarget)
@@ -306,7 +306,7 @@ namespace Game.UI
             if (m_LastTierLevel != tierLevel)
             {
                 m_LastTierLevel = tierLevel;
-                m_TierButtonLabel.text = "Jakość: " + QualityTiers.Current;
+                m_TierButtonLabel.text = "Jakość: " + Settings.PcSettingsTexts.GraphicsTierLabel(QualityTiers.Current);
             }
             bool hidden = !m_UserShowPanel;
             if (m_LastHideLabel != hidden)
@@ -321,30 +321,35 @@ namespace Game.UI
             var sb = m_Sb;
             sb.Clear();
             sb.Append(m_Header).Append('\n');
-            sb.Append("Screen: ").Append(Screen.width).Append('x').Append(Screen.height)
-              .Append(" @ ").Append(Screen.currentResolution.refreshRateRatio.value.ToString("F0", ci)).Append(" Hz")
-              .Append("  ·  safe ").Append(Screen.safeArea.width.ToString("F0", ci)).Append('x').Append(Screen.safeArea.height.ToString("F0", ci))
-              .Append("  ·  quality ").Append(QualityTiers.Current)
-              .Append("  ·  target ").Append(targetFps > 0 ? targetFps.ToString(ci) : "auto").Append(" fps\n");
+            sb.Append("Ekran: ").Append(Screen.width).Append('×').Append(Screen.height)
+              .Append(" · ").Append(Screen.currentResolution.refreshRateRatio.value.ToString("F0", ci)).Append(" Hz")
+              .Append("  ·  obszar bezpieczny ").Append(Screen.safeArea.width.ToString("F0", ci)).Append('×').Append(Screen.safeArea.height.ToString("F0", ci))
+              .Append("  ·  jakość ").Append(Settings.PcSettingsTexts.GraphicsTierLabel(QualityTiers.Current))
+              .Append("  ·  cel ").Append(targetFps > 0 ? targetFps.ToString(ci) : "auto").Append(" FPS\n");
             if (f.Samples > 0)
             {
                 sb.Append("FPS ").Append(f.MeanFps.ToString("F1", ci))
-                  .Append("   frame p50 ").Append(f.P50Ms.ToString("F1", ci))
+                  .Append("   klatka p50 ").Append(f.P50Ms.ToString("F1", ci))
                   .Append(" · p95 ").Append(f.P95Ms.ToString("F1", ci))
                   .Append(" · p99 ").Append(f.P99Ms.ToString("F1", ci))
-                  .Append(" ms  (").Append(f.Samples).Append(" frames)\n");
+                  .Append(" ms  (").Append(f.Samples).Append(" klatek)\n");
             }
             else
             {
-                sb.Append("FPS —   frame p50 — · p95 — · p99 — ms\n");
+                sb.Append("FPS —   klatka p50 — · p95 — · p99 — ms\n");
             }
-            sb.Append("Battery ").Append(snap.BatteryTempC.HasValue ? snap.BatteryTempC.Value.ToString("F1", ci) + " °C" : "n/a")
-              .Append("  ·  thermal ").Append(ThermalStatusNames.Get(snap.ThermalStatus))
-              .Append("  ·  headroom ").Append(snap.ThermalHeadroom.HasValue ? snap.ThermalHeadroom.Value.ToString("F2", ci) : "n/a").Append('\n');
-            sb.Append("Memory: PSS ").Append(snap.PssKb.HasValue ? (snap.PssKb.Value / 1024).ToString(ci) + " MB" : "n/a")
-              .Append("  ·  Unity alloc ").Append((snap.UnityAllocatedBytes >> 20).ToString(ci))
-              .Append(" / reserved ").Append((snap.UnityReservedBytes >> 20).ToString(ci)).Append(" MB")
-              .Append("  ·  session ").Append(snap.SessionSeconds.ToString("F0", ci)).Append(" s");
+            sb.Append("Akumulator ").Append(snap.BatteryTempC.HasValue ? snap.BatteryTempC.Value.ToString("F1", ci) + " °C" : "brak danych")
+              .Append("  ·  stan termiczny: ").Append(snap.ThermalStatus switch
+              {
+                  0 => "normalny", 1 => "lekki", 2 => "umiarkowany", 3 => "poważny",
+                  4 => "krytyczny", 5 => "awaryjny", 6 => "wyłączenie",
+                  _ => "brak danych"
+              })
+              .Append("  ·  wskaźnik termiczny ").Append(snap.ThermalHeadroom.HasValue ? snap.ThermalHeadroom.Value.ToString("F2", ci) : "brak danych").Append('\n');
+            sb.Append("Pamięć PSS: ").Append(snap.PssKb.HasValue ? (snap.PssKb.Value / 1024).ToString(ci) + " MB" : "brak danych")
+              .Append("  ·  Unity: zajęte ").Append((snap.UnityAllocatedBytes >> 20).ToString(ci))
+              .Append(" / zarezerwowane ").Append((snap.UnityReservedBytes >> 20).ToString(ci)).Append(" MB")
+              .Append("  ·  sesja ").Append(snap.SessionSeconds.ToString("F0", ci)).Append(" s");
             if (!SbEquals(sb, m_LastBody)) { m_LastBody = sb.ToString(); m_Body.text = m_LastBody; }
         }
 

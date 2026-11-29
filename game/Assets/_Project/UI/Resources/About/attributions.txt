@@ -17,14 +17,14 @@ Gra zawiera informacje z bazy OpenStreetMap, udostępnione na licencji Open Data
 www.openstreetmap.org/copyright · opendatacommons.org/licenses/odbl/1-0/
 Dane pochodne użyte w grze (sieć dróg i nawigacja) są udostępnione na licencji ODbL 1.0.
 
-Baza nawigacji tego wydania (ODbL 1.0) znajduje się w pliku kamion-nav-odbl.zip w katalogu głównym paczki.
+Baza nawigacji tego wydania (ODbL 1.0) znajduje się w pliku kamion-nav-odbl.zip w głównym folderze paczki z grą.
 
 == Główny Urząd Geodezji i Kartografii
 Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl) — numeryczny model terenu, ortofotomapa (pomiary), Baza Danych Obiektów Topograficznych BDOT10k.
-Modele 3D budynków LoD1 (2024) i LoD2 (2017): Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), licencja CC BY 4.0 (creativecommons.org/licenses/by/4.0/legalcode.pl). Dane zostały przetworzone (wysokości i kształty dachów przeniesione do własnych modeli budynków).
+Modele 3D budynków LoD1 (2024) i LoD2 (2017). Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), licencja CC BY 4.0 (creativecommons.org/licenses/by/4.0/legalcode.pl). Dane zostały przetworzone (wysokości i kształty dachów przeniesione do własnych modeli budynków).
 
 == Bank Danych o Lasach
-Parametry lasów regionu Dojlidy (wysokości drzewostanów, udział gatunków, podszyt): Bank Danych o Lasach (www.bdl.lasy.gov.pl), Biuro Urządzania Lasu i Geodezji Leśnej / Państwowe Gospodarstwo Leśne Lasy Państwowe — opisy taksacyjne Nadleśnictwa Dojlidy (plan urządzenia lasu 2017–2026) i lasów gminnych (stan 2023), pozyskano 14.11.2026. Dane zostały przetworzone na parametry generatora roślinności.
+Parametry lasów regionu Dojlidy (wysokości drzewostanów, udział gatunków, podszyt): Bank Danych o Lasach (www.bdl.lasy.gov.pl), Biuro Urządzania Lasu i Geodezji Leśnej / Państwowe Gospodarstwo Leśne Lasy Państwowe — opisy taksacyjne Nadleśnictwa Dojlidy (plan urządzenia lasu 2017–2026) i lasów gminnych (stan 2023), dane pozyskano 14.11.2026 i wykorzystano do wyznaczenia parametrów roślinności w grze.
 # Regulamin BDL cz. V lit. a (źródło, czas wytworzenia i pozyskania) — https://www.bdl.lasy.gov.pl/portal/regulamin,
 # dostęp 2026-11-15. Lit. b („w pierwotnie pozyskanej formie”) — LEGAL_REVIEW (docs/LICENSES.md, ADR 0230).
 
@@ -32,7 +32,7 @@ Parametry lasów regionu Dojlidy (wysokości drzewostanów, udział gatunków, p
 Treść tablic kierunkowych: opracowanie „research G3 s8-signs” na licencji ODbL 1.0, na podstawie danych OpenStreetMap contributors i zdjęć Mapillary contributors.
 
 == Zdjęcia referencyjne
-Przy odtwarzaniu ulic posłużyły zdjęcia uliczne udostępnione przez społeczności Mapillary (Mapillary contributors, CC BY-SA 4.0), Panoramax (CC BY-SA 4.0) i KartaView. Zdjęcia te nie są częścią gry — modele i tekstury wykonano od nowa.
+Ulice odtworzono na podstawie zdjęć udostępnionych przez społeczności Mapillary (Mapillary contributors, CC BY-SA 4.0), Panoramax (CC BY-SA 4.0) i KartaView. Zdjęcia te nie są częścią gry — modele i tekstury wykonano od nowa.
 # Wzmianka dobrowolna: zdjęcia CC BY-SA tylko jako referencja (ADR 0065), bez pikseli w buildzie. Logo Mapillary
 # niewymagane (Mapillary Terms: logo przy serwowaniu zdjęć lub danych z API — gra nie robi ani jednego).
 # KartaView: licencja potwierdzona tylko wtórnie (UNVERIFIED u źródła) — dlatego bez osobnego twierdzenia o licencji.
@@ -49,7 +49,7 @@ Skany materiałów, niebo i gałązki drzew: Poly Haven (polyhaven.com), licencj
 # Atrybucja dobrowolna — CC0 jej nie wymaga.
 
 == Wikimedia Commons
-Detal nawierzchni asfaltu na podstawie zdjęcia „Worn cracked asphalt pavement” — John Harvey, Wikimedia Commons, domena publiczna.
+Szczegóły tekstury asfaltu opracowano na podstawie zdjęcia „Worn cracked asphalt pavement” — John Harvey, Wikimedia Commons, domena publiczna.
 
 # WARUNKOWO (Fab, ADR 0084): tylko gdy build zawiera lokalnie zaimportowane zasoby Fab, wpis dobrowolny
 # „Wybrane skany roślin, kamieni i elementów ulicy: Quixel Megascans (Fab).” — przed wstawieniem sprawdzić pełny EULA (UNVERIFIED).
@@ -58,16 +58,16 @@ Pozostałe modele, tekstury i dźwięki — własne, wygenerowane kodem projektu
 
 = Dźwięk
 
-Dźwięki silnika, pneumatyki i otoczenia: synteza własna projektu oraz nagrania wygenerowane w ElevenLabs Sound Effects i przetworzone przez projekt.
+Dźwięki silnika, pneumatyki i otoczenia: dźwięki z własnego syntezatora oraz obrobione dźwięki wygenerowane w ElevenLabs Sound Effects.
 # Wzmianka dobrowolna; Service-Specific Terms SFX UNVERIFIED (R-P1-4) — sprawdzić przed wydaniem, czy nie ma wymogu brzmienia.
 
 = Czcionki
 
 == Inter
-© 2016–2020 The Inter Project Authors (github.com/rsms/inter). SIL Open Font License 1.1 — pełny tekst na końcu. „Inter” jest zastrzeżoną nazwą fontu (Reserved Font Name).
+© 2016–2020 The Inter Project Authors (github.com/rsms/inter). SIL Open Font License 1.1 — pełny tekst na końcu. „Inter” jest zastrzeżoną nazwą kroju pisma (Reserved Font Name).
 
 == DejaVu Sans
-Bitstream Vera License oraz zmiany DejaVu w domenie publicznej (użyty jako obraz w teksturach znaków i tablic).
+Bitstream Vera License oraz zmiany DejaVu w domenie publicznej. Krój jest używany w teksturach znaków i tablic.
 
 = Oprogramowanie
 

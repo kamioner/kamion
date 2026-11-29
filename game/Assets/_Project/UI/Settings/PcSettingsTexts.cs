@@ -1,3 +1,6 @@
+using System;
+using Game.Core.Settings;
+
 namespace Game.UI.Settings
 {
     /// <summary>Polish text table of the PC settings screen (ADR 0270, tabs ADR 0283). One place for every visible string, so a
@@ -5,8 +8,8 @@ namespace Game.UI.Settings
     public static class PcSettingsTexts
     {
         public const string Title = "USTAWIENIA";
-        public const string HintClean = "Zmiany działają po „Zastosuj”.";
-        public const string HintDirty = "Są niezastosowane zmiany.";
+        public const string HintClean = "Zapisz zmiany przyciskiem „Zastosuj”.";
+        public const string HintDirty = "Zastosuj lub anuluj zmiany.";
         /// <summary>Help line under the tabs (fixed menu layout, MenuCommandMap).</summary>
         public const string HintKeys = "Q / E lub LB / RB: zakładki · Enter / A: wybór · Esc / B: wróć";
         public const string MenuButton = "Ustawienia";
@@ -27,8 +30,8 @@ namespace Game.UI.Settings
 
         public const string Resolution = "Rozdzielczość";
         public const string Native = "natywna";
-        public const string WindowMode = "Tryb okna";
-        public static readonly string[] WindowModeLabels = { "okno", "bez ramki", "pełny ekran" };
+        public const string WindowMode = "Tryb ekranu";
+        public static readonly string[] WindowModeLabels = { "w oknie", "bez ramki", "pełny ekran" };
         public const string Vsync = "Synchronizacja pionowa";
         public static readonly string[] OffOn = { "wyłączona", "włączona" };
         public static readonly string[] OffOnPlural = { "wyłączone", "włączone" };
@@ -37,6 +40,12 @@ namespace Game.UI.Settings
         public const string FpsByVsync = "jak monitor";
         public const string Tier = "Jakość grafiki";
         public static readonly string[] TierLabels = { "auto", "niska", "średnia", "wysoka", "ultra" };
+        public static string GraphicsTierLabel(string qualityLevel)
+        {
+            int i = Array.IndexOf(TierChoices.All, TierChoices.FromQualityLevel(qualityLevel));
+            return TierLabels[i > 0 ? i : 0];
+        }
+
         public const string HudScale = "Skala HUD";
         public const string Units = "Jednostki prędkości";
         public const string UnitsMetric = "km/h";
@@ -46,16 +55,16 @@ namespace Game.UI.Settings
         public const string VolumeUi = "Sygnały kabiny";
         public static readonly string[] OffOnMasc = { "wyłączony", "włączony" };
         public const string GpsVoice = "Głos nawigacji GPS";
-        public const string GpsVoiceNote = "Zapowiedzi skrętów mówione przez nawigację. Podczas komunikatu silnik i otoczenie są ściszane.";
+        public const string GpsVoiceNote = "Nawigacja zapowiada manewry. W tym czasie dźwięki silnika i otoczenia cichną.";
 
         // ---- gameplay / HUD
-        public const string HudDetail = "Szczegóły HUD";
-        public static readonly string[] HudDetailLabels = { "minimalne", "rozszerzone" };
-        public const string HudDetailNote = "Klawisz I w jeździe przełącza szczegóły (do zmiany w przypisaniach).";
-        public const string CabHud = "HUD w widoku z kabiny";
+        public const string HudDetail = "Tryb HUD";
+        public static readonly string[] HudDetailLabels = { "podstawowy", "rozszerzony" };
+        public const string HudDetailNote = "Domyślnie tryb HUD przełącza klawisz I.";
+        public const string CabHud = "HUD w kabinie";
         public static readonly string[] CabHudLabels = { "auto", "pasek", "tylko ostrzeżenia" };
-        public const string CabHudNote = "Auto: gdy w kabinie działają zegary, na ekranie zostają tylko ostrzeżenia i kierunkowskazy.";
-        public const string TouchControls = "Kontrolki dotykowe";
+        public const string CabHudNote = "W trybie auto działające zegary kabiny zastępują pasek HUD.";
+        public const string TouchControls = "Sterowanie dotykowe";
         public static readonly string[] TouchControlsLabels = { "auto", "zawsze", "nigdy" };
 
         // ---- controls
@@ -67,13 +76,13 @@ namespace Game.UI.Settings
 
         // ---- mirrors
         public const string MirrorWindows = "Okienka lusterek";
-        public const string MirrorWide = "Dolne szkła (klasa IV)";
+        public const string MirrorWide = "Dolne okienka (klasa IV)";
         public const string MirrorSize = "Rozmiar";
         public const string MirrorDrop = "Położenie w pionie";
-        public const string MirrorInset = "Odsunięcie od krawędzi";
+        public const string MirrorInset = "Odstęp od krawędzi";
         public const string MirrorYaw = "Na zewnątrz / do środka";
         public const string MirrorPitch = "W dół / w górę";
-        public const string MirrorNote = "Klawisz L w jeździe włącza i wyłącza okienka. Regulacja obraca widok obu lusterek głównych.";
+        public const string MirrorNote = "Domyślnie okienka lusterek przełącza klawisz L. Regulacja zmienia kąt obu lusterek głównych.";
         public const string Preview = "Podgląd układu (monitor 16:9)";
 
         public const string Defaults = "Przywróć domyślne";
@@ -81,7 +90,7 @@ namespace Game.UI.Settings
         public const string Apply = "Zastosuj";
 
         public const string ConfirmTitle = "Zachować nowy tryb ekranu?";
-        public const string ConfirmCountdown = "Powrót do poprzedniego za {0} s.";
+        public const string ConfirmCountdown = "Powrót do poprzedniego trybu za {0} s.";
         public const string ConfirmKeep = "Zachowaj";
         public const string ConfirmRevert = "Przywróć";
     }

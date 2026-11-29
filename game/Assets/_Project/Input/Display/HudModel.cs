@@ -116,7 +116,7 @@ namespace Game.Controls
         public const string BrakeCruise = "Tempomat zjazdu";
         public const string Off = "wył.";
         public const string Trailer = "Naczepa";
-        public const string TrailerCoupled = "sprzężona", TrailerParked = "odpięta", TrailerNone = "brak";
+        public const string TrailerCoupled = "podpięta", TrailerParked = "odpięta", TrailerNone = "brak";
         public const string DevToggle = "Panel", DevToggleOpen = "Zamknij";
         public const string Horn = "Klakson";
         public const string ReverseCamera = "KAMERA COFANIA";
