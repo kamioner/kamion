@@ -1,4 +1,13 @@
 {
+ "barn_yards": {
+  "access_paths": 12,
+  "aprons": 69,
+  "painted_shapes": 93,
+  "soil_nodes": 1531,
+  "weed_candidates": 569,
+  "weed_cards": 0,
+  "weed_tris": 0
+ },
  "buildings": {
   "balconies": 0,
   "dock_facades": [],
@@ -714,6 +723,7 @@
     "lamp_old_steel_8m": 38
    },
    "osm": 0,
+   "osm_overridden": 0,
    "rule": 198,
    "support_adjustments": [
     {
@@ -2130,7 +2140,7 @@
      "props": 2939,
      "roads": 45157,
      "terrain": 152842,
-     "trees_lod1": 67594,
+     "trees_lod1": 67610,
      "trees_lod2": 2412,
      "water": 4129
     },
@@ -2138,7 +2148,7 @@
     "materials_high": 54,
     "materials_low": 54,
     "tris_high": 1287134,
-    "tris_low": 291464
+    "tris_low": 291480
    },
    {
     "by_category_high": {
@@ -2179,7 +2189,7 @@
      "roads": 9311,
      "terrain": 380971,
      "trees_lod0": 9032,
-     "trees_lod1": 1058,
+     "trees_lod1": 1074,
      "trees_lod2": 292,
      "water": 1117
     },
@@ -2197,7 +2207,7 @@
     "camera": "route_s0664",
     "materials_high": 25,
     "materials_low": 25,
-    "tris_high": 407930,
+    "tris_high": 407946,
     "tris_low": 113474
    },
    {
@@ -2783,8 +2793,8 @@
     "materials": 41,
     "trees": 1010,
     "tris_forest_hlod": 686,
-    "tris_high_static": 160960,
-    "tris_low_static": 48835
+    "tris_high_static": 160961,
+    "tris_low_static": 48836
    },
    {
     "chunk": "6_6",
@@ -2792,8 +2802,8 @@
     "materials": 24,
     "trees": 19,
     "tris_forest_hlod": 0,
-    "tris_high_static": 142563,
-    "tris_low_static": 40999
+    "tris_high_static": 142562,
+    "tris_low_static": 40998
    },
    {
     "chunk": "6_7",
