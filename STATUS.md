@@ -664,3 +664,13 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu czterech bramek GIS.
 - Krok 8. Cztery bramki GIS 62/62 PASS. Slot heavy zwolniony. WYNIKI.md, metryki, PNG i logi w artifacts/codex-mirror-night-s25.
 - Następny krok dla lidera po integracji: `& ./scripts/build-windows.ps1 -SkipBuild -Run -Scene DrivingLab -Tier High -ExtraPlayerArgs @('-lighting','night','-cam','cab')`, na buildzie z poprawką sprawdzić cofanie ze światłami mijania.
+
+- codex-cab-critic2-s25. Przeczytano zasady, ADR 0294, 0340, 0341, 0355 i poprzedni CRITIC. Baza 1cee5dfd5 zgodna z lokalnym main przy starcie, zawiera cztery integracje. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 generate.
+- codex-cab-critic2-s25. Generator Win64 Truck zgłosił OK. Następny krok Game.Editor.Setup.TrailerAssetBuilder.BuildBatch (kolejna komenda skryptu).
+- codex-cab-critic2-s25. Generator Win64 Trailer zgłosił OK. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 renders.
+- codex-cab-critic2-s25. Visual QA High zakończył clear i overcast. Następny krok Render-Lab wet-parked overcast cab-view-b-fov70-hud (kolejna komenda skryptu).
+- codex-cab-critic2-s25. Visual QA High zapisał 36 PNG. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 tests.
+- codex-cab-critic2-s25. Cztery bramki GIS, exit 0. Następny krok pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'DrivingLabSceneTests;HornRattlePlayModeTests'.
+- codex-cab-critic2-s25. PlayMode Win64, exit 0. Następny krok obejrzeć dowody i zapisać CRITIC.md.
+- codex-cab-critic2-s25. Render spoczynku w pojedynczym przebiegu FOV 70, do porównania z horn-pressed. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/compare.ps1.
+- codex-cab-critic2-s25. Odbiór zakończony PASS w DrivingLab. Obejrzano 37 PNG, 35 z parą referencyjną. GIS 62/62 i PlayMode 10/10, slot heavy wolny. Zapisano CRITIC.md i dowody. Dla lidera: git log --oneline main..codex-cab-critic2-s25, następnie próba nocnego cofania w playerze #11.
