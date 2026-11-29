@@ -1,10 +1,25 @@
 {
- "by_source": {},
- "count": 0,
- "max_m": 0.0,
- "p99_m": 0.0,
- "skirt_area": [],
- "thin_steep_faces_skipped": 40,
+ "by_source": {
+  "skirt:plaza_sett_red": 1
+ },
+ "count": 1,
+ "max_m": 0.314,
+ "p99_m": 0.314,
+ "skirt_area": [
+  {
+   "e": 455.2,
+   "exposed_m2": 0.106,
+   "mat": "plaza_sett_red",
+   "max_h": 0.314,
+   "n": -64.3,
+   "points": 1,
+   "run_m": 1.766,
+   "src": "tykocin-rynek-plaza-border-e-0325#0:edge",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 42,
  "thresh_m": 0.15,
  "verge_strips": {
   "max_m": 0.5,
@@ -17,5 +32,14 @@
    -265.5
   ]
  },
- "worst": []
+ "worst": [
+  {
+   "e": 455.2,
+   "h": 0.314,
+   "kind": "skirt",
+   "mat": "plaza_sett_red",
+   "n": -64.3,
+   "src": "tykocin-rynek-plaza-border-e-0325#0:edge"
+  }
+ ]
 }
