@@ -597,3 +597,5 @@
 - Następny krok po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region monki-e --no-route-graph`.
 - Krok 3. Audyt GLB wykrył odsłoniętą skarpę poza wielokątem trawnika wzdłuż ogrodzeń na 27/27 kafli fali 16 oraz 20/27 fali 15. Na S8 próbki obrzeża wskazują 0,20–0,41 m nad siatką gruntu i lokalny prześwit do 0,084 m w modelu 1 m. P2 opisane bez przebudowy.
 - Następny krok po prywatnym buildzie: `pwsh scripts/import-region.ps1 -Region monki-e -BuildTarget Win64 -Tiers High -MaterialTier High` pod slotem heavy z shimem wgpy z fali 16.
+- Krok 4. Prywatny generator ukończył monki-e w 1663,5 s. Powstały 64 chunki, 703 MiB High i 309 MiB Low. Hash kontrolny GLB jest zgodny z manifestem, a kamera route-s0146 ma te same parametry.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
