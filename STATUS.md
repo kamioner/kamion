@@ -589,3 +589,17 @@
 - Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25 -File -Recurse` i publikacja zweryfikowanych raportów oraz PNG w nadrzędnym katalogu dowodów.
 - Krok 4. Opublikowano 32 pliki w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/ i potwierdzono zgodność SHA-256 kopii oraz dostępność wszystkich odnośników w raportach.
 - Następny krok dla lidera: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/detale/monki-ogrodzenie-overcast.png'` przed diagnozą P1 i ponownym odbiorem.
+
+## codex-w16-p1-monki-s25
+- Krok 1. Przeczytano zasady, ADR 0005, 0353 i 0110 oraz raport fali 16. Zabezpieczono osiem kadrów High PC fali 16. Sprawdzono prywatne ścieżki wyjścia dla monki-e.
+- Następny krok: `git diff 78c04571d bcf0856a1 -- tools/worldgen/streetscape tools/worldgen/roads` i pomiar geometrii w miejscu próbki RGB.
+- Krok 2. Próbka trafiła w skarpę jasnego `plot_lawn`, którą naprawa orientacji 4fcd971b9 zwróciła na zewnątrz. Pionowa ścianka trawnika domyka szew bez zajmowania pobocza. Test w obu orientacjach wykazał 0,45 m wysięgu przed poprawką i 0 po niej.
+- Następny krok po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region monki-e --no-route-graph`.
+- Krok 3. Audyt GLB wykrył odsłoniętą skarpę poza wielokątem trawnika wzdłuż ogrodzeń na 27/27 kafli fali 16 oraz 20/27 fali 15. Na S8 próbki obrzeża wskazują 0,20–0,41 m nad siatką gruntu i lokalny prześwit do 0,084 m w modelu 1 m. P2 opisane bez przebudowy.
+- Następny krok po prywatnym buildzie: `pwsh scripts/import-region.ps1 -Region monki-e -BuildTarget Win64 -Tiers High -MaterialTier High` pod slotem heavy z shimem wgpy z fali 16.
+- Krok 4. Prywatny generator ukończył monki-e w 1663,5 s. Powstały 64 chunki, 703 MiB High i 309 MiB Low. Hash kontrolny GLB jest zgodny z manifestem, a kamera route-s0146 ma te same parametry.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 5. Cztery bramki GIS po prywatnej przebudowie przeszły 62/62 w 86,40 s.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-w16-p1-monki-s25/import-i-visual-qa.ps1`.
+- Krok 6. Import Win64 High i dwa rendery 1920×1080 PASS. Obejrzano kadry i zbliżenia. Klin zniknął. RGB clear (153,162,105) → (82,91,59), overcast (106,116,64) → (50,58,33). Przywrócono uboczne zmiany plików śledzonych.
+- Następny krok: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-w16-p1-monki-s25/WYNIKI.md'`. Po odbiorze lidera lista kafli do regeneracji jest w `kafle-do-przebudowy.csv`.
