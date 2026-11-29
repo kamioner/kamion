@@ -621,3 +621,5 @@
 - Następny krok to `pwsh -NoProfile -File artifacts/codex-s8-path-edge-s25/weryfikacja.ps1`.
 - Krok 8. Gotowe przekroje P2 i audyt kafli. Powtórzone cztery bramki oraz testy nawierzchni przeszły.
 - Następny krok to `pwsh -NoProfile -File artifacts/codex-s8-path-edge-s25/import-i-visual-qa.ps1`.
+- Krok 9. Po bezpośrednim porównaniu 14 źródeł Python i manifestu CC0 skopiowano 225 plików High należących do zestawów ze zgodnym opisem High. Kopia trafiła tylko do tego worktree. Pozostałe cztery zestawy powstaną lokalnie.
+- Następny krok to `pwsh -NoProfile -File artifacts/codex-s8-path-edge-s25/import-i-visual-qa.ps1`.
