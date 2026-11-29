@@ -599,3 +599,6 @@
 
 - Krok 6. Wygenerowano tekstury PBR Medium do lokalnego importu. Cofnięto zapisy generatora w śledzonych manifestach. 64/64 wejściowych GLB High zgadza się z SHA-256 manifestu.
 - Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase before -Step Import
+
+- Krok 7. Import Win64 WorldC_High: IMPORT_RESULT OK, 64 fragmenty, 41 w korytarzu. Przywrócono efekty uboczne Unity w plikach śledzonych.
+- Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase before -Step Visual
