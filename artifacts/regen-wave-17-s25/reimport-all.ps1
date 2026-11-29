@@ -91,7 +91,8 @@ try {
         }
         Assert-UnityClosed "$worker/game"
         $seedMarker = "$run/$key-$seedId.seeded"
-        if (-not (Test-Path -LiteralPath $seedMarker) -or (Get-Content -LiteralPath $seedMarker -Raw).Trim() -cne $seed) {
+        $seedStamp = Read-WaveStamp $seedMarker
+        if ($seedStamp.input -cne $seed -or $seedStamp.library -cne (Get-WorkerLibraryFingerprint $worker)) {
             foreach ($rel in 'Data/raw/cc0', 'art-source/world/cc0/_raw', 'art-source/world/megascans',
                 'art-source/truck/interior/export', 'Data/photos') {
                 if (Test-Path -LiteralPath "$waveRoot/$rel") { Copy-WaveTree "$waveRoot/$rel" "$worker/$rel" | Out-Host }
@@ -105,17 +106,17 @@ try {
                     Copy-Item -LiteralPath "$generated/World.meta" -Destination "$worker/game/Assets/_Generated"
                 }
             }
-            Copy-WaveTree "$stage/shared" "$worker/art-source/world" | Out-Host
+            Copy-WaveTree "$stage/shared" "$worker/art-source/world" @('/IS', '/IT', '/IM') | Out-Host
             foreach ($tile in $lanes[$key]) {
                 $overlay = "$worker/Data/raw/derived/$tile"
                 $original = "$waveRoot/Data/raw/derived/$tile"
                 New-Item -ItemType Directory -Force $overlay | Out-Null
                 if ($tile -cne 'bialystok-industrial-c') {
                     if (Test-Path -LiteralPath "$stage/regions/$tile/props") {
-                        Copy-WaveTree "$stage/regions/$tile/props" "$overlay/props" | Out-Host
+                        Copy-WaveTree "$stage/regions/$tile/props" "$overlay/props" @('/IS', '/IT', '/IM') | Out-Host
                     }
                     if (Test-Path -LiteralPath "$original/textures") {
-                        Copy-WaveTree "$original/textures" "$overlay/textures" @('/XF', 'vehicle_lod_details_*.png') | Out-Host
+                        Copy-WaveTree "$original/textures" "$overlay/textures" @('/IS', '/IT', '/IM', '/XF', 'vehicle_lod_details_*.png') | Out-Host
                     }
                 }
                 if (Test-Path -LiteralPath "$generated/World/$tile") {
@@ -128,7 +129,8 @@ try {
             if ($textures -cne (Get-WaveFingerprint $worker $texturePaths @('vehicle_lod_details_*.png'))) {
                 throw "Skopiowane tekstury nie odpowiadają wejściu kolejki $key. Ponów reimport."
             }
-            Set-Content -LiteralPath $seedMarker -Value $seed
+            $seedStamp = @{ input = $seed; library = Get-WorkerLibraryFingerprint $worker }
+            Write-WaveStamp $seedMarker $seedStamp
         }
         foreach ($tile in $lanes[$key]) {
             $overlay = "$worker/Data/raw/derived/$tile"
@@ -141,7 +143,7 @@ try {
         }
         [pscustomobject]@{
             Key = $key; Worker = $worker; Tiles = $lanes[$key]; Seed = $seedId; Stage = $stage
-            Textures = $textures; TexturePaths = $texturePaths
+            Textures = $textures; TexturePaths = $texturePaths; Library = $seedStamp.library
         }
     }
     $jobs | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $planFile
@@ -166,13 +168,16 @@ try {
             $job.Textures -cne (Get-WaveFingerprint $job.Worker $job.TexturePaths @('vehicle_lod_details_*.png'))) {
             throw "Tekstury kolejki $($job.Key) zmieniły się w trakcie reimportu. Ponów reimport."
         }
+        if ($job.Library -cne (Get-WorkerLibraryFingerprint $job.Worker)) {
+            throw "Biblioteka kolejki $($job.Key) zmieniła się w trakcie reimportu. Ponów reimport."
+        }
         foreach ($tile in $job.Tiles) {
             $source = "$($job.Worker)/game/Assets/_Generated/World/$tile"
             $target = "$generated/World/$tile"
             Assert-TileScenes $tile $source
             $stamp = Read-WaveStamp "$run/done/$tile"
             $files = @(Get-TileOutputFiles $source)
-            if (-not (Test-TileImport $stamp (Get-TileImportInput $job.Worker $tile $job.Seed) $source $files)) {
+            if (-not (Test-TileImport $stamp (Get-TileImportInput $job.Worker $tile "$($job.Seed)/$($job.Library)") $source $files)) {
                 throw "Brak zgodności wejścia i scen po imporcie $tile. Ponów reimport."
             }
             Publish-TileImport $tile $source $target $files $stamp.output

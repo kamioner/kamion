@@ -58,7 +58,12 @@ function Write-WaveStamp([string]$Path, [hashtable]$Value) {
 
 function Get-TileImportInput([string]$Worker, [string]$Tile, [string]$Seed) {
     $tileRoot = "Data/raw/derived/$Tile"
-    "$Seed/$(Get-WaveFingerprint $Worker @("$tileRoot/world", "$tileRoot/signs", "$tileRoot/textures", "$tileRoot/props"))"
+    $paths = @("Data/Regions/$Tile", "$tileRoot/world", "$tileRoot/signs", "$tileRoot/textures", "$tileRoot/props")
+    "$Seed/$(Get-WaveFingerprint $Worker $paths)"
+}
+
+function Get-WorkerLibraryFingerprint([string]$Worker) {
+    Get-WaveFingerprint $Worker @('art-source/world/props', 'art-source/world/signs')
 }
 
 function Get-TileOutput([string]$Directory, [string[]]$Files) {

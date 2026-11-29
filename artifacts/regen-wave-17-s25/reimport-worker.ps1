@@ -19,11 +19,15 @@ $stateDir = "$run/$Lane"
 New-Item -ItemType Directory -Force $stateDir | Out-Null
 $laneLock = Enter-WaveLock "worker-$Lane"
 try {
+    if ($job.Library -cne (Get-WorkerLibraryFingerprint $job.Worker)) {
+        throw "Biblioteka kolejki $Lane różni się od planu."
+    }
+    $seed = "$($job.Seed)/$($job.Library)"
     foreach ($tile in $job.Tiles) {
         if (Test-Path -LiteralPath "$PSScriptRoot/STOP") { throw 'STOP przed kolejnym importem.' }
         $target = "game/Assets/_Generated/World/$tile"
         $marker = "$run/done/$tile"
-        $inputHash = Get-TileImportInput $job.Worker $tile $job.Seed
+        $inputHash = Get-TileImportInput $job.Worker $tile $seed
         $stamp = Read-WaveStamp $marker
         if ($stamp -and (Test-Path -LiteralPath $target -PathType Container) -and
             (Test-TileImport $stamp $inputHash $target @(Get-TileOutputFiles $target))) {
@@ -52,7 +56,7 @@ try {
         if ($bases[$tile] -gt 0 -and -not (Select-String -LiteralPath "$target/Instances.asset" -Quiet -Pattern $baseDepth)) {
             throw "Brak wypieczonego wariantu podstaw roślin w $tile."
         }
-        if ($inputHash -cne (Get-TileImportInput $job.Worker $tile $job.Seed)) {
+        if ($inputHash -cne (Get-TileImportInput $job.Worker $tile $seed)) {
             throw "Wejście $tile zmieniło się podczas importu. Ponów reimport."
         }
         Write-WaveStamp $marker @{
