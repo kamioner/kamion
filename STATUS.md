@@ -653,3 +653,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `rg -n -i 'UNVERIFIED' artifacts -g WYNIKI.md`
 - Krok 2. Porównano dziennik, scalenia i raporty, obejrzano archiwalne pary High clear i overcast kabiny oraz Moniek; bramki GIS 62/62. Dodano krótki opis zmian dla gracza i link z odbioru.
 - Następny krok: `git diff --check 97d9c5d4d..HEAD -- docs/owner STATUS.md`
+- Krok 3. Sprawdzono 7 grup, 392 słowa, link i diff. Raport i 6 dowodów zapisano lokalnie i w katalogu wspólnym.
+- Następny krok dla lidera po przygotowaniu paczki: `Get-Content -Encoding utf8 docs/owner/ODBIOR-11.md`
