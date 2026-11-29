@@ -595,3 +595,5 @@
 - Następny krok: `git diff 78c04571d bcf0856a1 -- tools/worldgen/streetscape tools/worldgen/roads` i pomiar geometrii w miejscu próbki RGB.
 - Krok 2. Próbka trafiła w skarpę jasnego `plot_lawn`, którą naprawa orientacji 4fcd971b9 zwróciła na zewnątrz. Pionowa ścianka trawnika domyka szew bez zajmowania pobocza. Test w obu orientacjach wykazał 0,45 m wysięgu przed poprawką i 0 po niej.
 - Następny krok po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region monki-e --no-route-graph`.
+- Krok 3. Audyt GLB wykrył odsłoniętą skarpę poza wielokątem trawnika wzdłuż ogrodzeń na 27/27 kafli fali 16 oraz 20/27 fali 15. Na S8 próbki obrzeża wskazują 0,20–0,41 m nad siatką gruntu i lokalny prześwit do 0,084 m w modelu 1 m. P2 opisane bez przebudowy.
+- Następny krok po prywatnym buildzie: `pwsh scripts/import-region.ps1 -Region monki-e -BuildTarget Win64 -Tiers High -MaterialTier High` pod slotem heavy z shimem wgpy z fali 16.
