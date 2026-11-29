@@ -573,3 +573,6 @@
 
 - Krok 6. Finalny player High, CPU main thread p50 3,20 → 2,93 ms, p95 4,37 → 3,47 ms. Obie próby informacyjne z obciążeniem współdzielonym. Finalne clear/overcast i niezależny visual-critic PASS 4/4. Dodatkowo 2/2 `CabEnvironmentThrottleTests` w izolacji.
 - Następny krok: `Get-Content artifacts/codex-gc-hotpath-s25/pytest-budgets.log -Tail 10`, następnie przekazać `WYNIKI.md` z dowodami.
+
+- Krok 7. Cztery bramki GIS 62/62 PASS w 67,71 s. Zapisano WYNIKI.md i potwierdzono kopie 68 plików dowodowych w głównym katalogu artefaktów. Slot heavy zwolniony.
+- Następny krok lidera: `pwsh artifacts/build11-s25/measure.ps1 -WhatIf`, następnie próby z rozdziału „Bramki i przekazanie” w `artifacts/codex-gc-hotpath-s25/WYNIKI.md`.
