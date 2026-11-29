@@ -558,3 +558,6 @@
 
 - Krok 1. Przeczytano zasady i ADR-y 0244, 0260, 0261 i 0266. Worktree startuje bez wygenerowanego prefabu TRAKT. Bazę kodu identyfikuje `bb9ac9469`.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-gc-hotpath-s25`, następnie `Game.Editor.Setup.TruckAssetBuilder.BuildBatch` z Win64 i bazowy `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting clear`.
+
+- Krok 2. Wznowiono po wygenerowaniu TRAKT przez poprzednika. Obejrzano cztery bazowe PNG DrivingLab High PC (kabina i chase, clear i overcast). Audyt wytypował wyszukiwanie danych URP lusterek i ponowną wysyłkę indeksów siatki cienia. Build bazowy w toku.
+- Następny krok: `Get-Content artifacts/codex-gc-hotpath-s25/before/metrics/pc-report.md`, następnie uruchomić bazowy `DriveHotPathGcTests` pod slotem heavy.
