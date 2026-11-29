@@ -262,6 +262,14 @@ namespace Game.Editor.VisualQA
                         found++;
                         savedSteer.Add((left, left.localRotation));
                         savedSteer.Add((right, right.localRotation));
+                        if (vv.TryGetComponent<TruckVisualRig>(out var truck))
+                        {
+                            var drive = new WiperDrive();
+                            drive.CycleMode();
+                            drive.Step(0.001f);
+                            drive.Step(WiperDrive.SlowSeconds * phase);
+                            new WindscreenWipe(truck, left, right).Apply(drive);
+                        }
                         left.localRotation *= WiperDrive.Rotation(phase, WiperDrive.LeftSweepDegrees);
                         right.localRotation *= WiperDrive.Rotation(phase, WiperDrive.RightSweepDegrees);
                     }

@@ -90,6 +90,9 @@ Shader "Kamion/Truck Glass"
                 float _Opacity, _Smoothness, _Grime, _UseVertexColor, _Wiper, _WindscreenMinZ, _ExteriorTransmission, _SeeThroughClutter;
                 float4 _GrimeRect, _GrimeLayers;
                 float _CabReflectionGain;
+                float4 _WetWiperTiming, _WetWiperHistory;
+                float4 _WetWiperLeftX, _WetWiperLeftY, _WetWiperLeftBlade;
+                float4 _WetWiperRightX, _WetWiperRightY, _WetWiperRightBlade;
             CBUFFER_END
             TEXTURE2D(_GrimeMap); SAMPLER(sampler_GrimeMap);
             TEXTURE2D(_GrimeMask); SAMPLER(sampler_GrimeMask);
@@ -198,20 +201,89 @@ Shader "Kamion/Truck Glass"
                 return inR * inA;
             }
 
-        #if defined(_KAMION_GLASS_FAST)
-            // ADR 0106: the wiper sweeps in half precision (object space within +-2.5 m: ~2 mm steps; atan2 by a minimax
-            // polynomial, error well under 0.1 deg against the 16 deg border).
-            half SweepH(half2 p, half4 pivot, half2 sweepDeg)
+            // ADR 0106: minimax atan2 for the fast glazing path.
+            half WiperAngleH(half2 d)
             {
-                half2 d = p - pivot.xy;
-                half r = length(d);
                 half ax = abs(d.x), ay = abs(d.y);
                 half a0 = min(ax, ay) / max(max(ax, ay), 1e-3h);
                 half s2 = a0 * a0;
                 half t = ((-0.0464964749h * s2 + 0.15931422h) * s2 - 0.327622764h) * s2 * a0 + a0;
                 t = ay > ax ? 1.5707964h - t : t;
                 t = d.x < 0.0h ? 3.1415927h - t : t;
-                half a = (d.y < 0.0h ? -t : t) * 57.29578h;
+
+                return (d.y < 0.0h ? -t : t) * 57.29578h;
+            }
+
+            half ClearedByBlade(float4 pane, float4 x, float4 y, float4 blade, float refill)
+            {
+                float2 p = float2(dot(x, pane), dot(y, pane));
+                float r2 = dot(p, p);
+                float radial = smoothstep(blade.y - 0.005, blade.y + 0.005, r2)
+                             * (1.0 - smoothstep(blade.z - 0.018, blade.z + 0.018, r2));
+                // Intersect the point's orbit with the parked blade line y = offset. This follows the
+                // blade along its length, even though the rubber is offset from the shaft.
+                float parkX = sqrt(max(r2 - blade.x * blade.x, 0.0));
+                float2 delta = float2(parkX * p.x + blade.x * p.y + 1e-8, parkX * p.y - blade.x * p.x);
+            #if defined(_KAMION_GLASS_FAST)
+                float angle = WiperAngleH((half2)delta);
+            #else
+                float angle = degrees(atan2(delta.y, delta.x));
+            #endif
+                float f = angle * blade.w;
+                float edge = 2.0 * blade.w; // WORKING_VALUE, feather in degrees.
+                float sector = smoothstep(-edge, edge, f) * (1.0 - smoothstep(1.0 - edge, 1.0 + edge, f));
+                // Inverse of WiperDrive.StrokeFraction. At park, a point's age is the time
+                // from its last crossing on the return stroke plus the time spent parked.
+                float crossing = acos(1.0 - 2.0 * saturate(f)) * 0.15915494;
+                float4 timing = _WetWiperTiming; // phase, stroke fraction, round-trip seconds, seconds since park
+                float lastAge = timing.w + crossing * _WetWiperHistory.x;
+                float clear = 1.0 - saturate(lastAge * refill);
+                float returning = step(0.5, timing.x);
+                float outbound = lerp(smoothstep(-edge, edge, timing.y - f), 1.0, returning) * step(1e-6, timing.x);
+                float inbound = smoothstep(-edge, edge, f - timing.y) * returning;
+                float ageOut = max(0.0, timing.x - crossing) * timing.z;
+                float ageIn = max(0.0, timing.x - (1.0 - crossing)) * timing.z;
+                clear = max(clear, max(outbound * (1.0 - saturate(ageOut * refill)),
+                                       inbound * (1.0 - saturate(ageIn * refill))));
+                return (half)(radial * sector * clear);
+            }
+
+            // One stationary field of irregular beads. The same post-wipe water coverage scales the
+            // thin film and the beads. Their positions are stable under motion of the cab and camera.
+            half2 WindscreenWater(float3 positionOS, half wet)
+            {
+                [branch] if (wet <= 0.001h || _WetWiperHistory.y < 0.5 || _Wiper <= 0.0 || _KamionWindscreenOff > 0.5)
+                    return half2(0, 0);
+
+                // WORKING_VALUE: linear refill in ~8.3 s for drizzle to ~1.8 s for heavy rain.
+                float refill = lerp(0.12, 0.55, wet);
+                half cleared = 0.0h;
+                [branch] if (_WetWiperTiming.x > 0 || _WetWiperTiming.w * refill < 1.0)
+                {
+                    float4 pane = float4(positionOS, 1.0);
+                    cleared = max(ClearedByBlade(pane, _WetWiperLeftX, _WetWiperLeftY, _WetWiperLeftBlade, refill),
+                                  ClearedByBlade(pane, _WetWiperRightX, _WetWiperRightY, _WetWiperRightBlade, refill));
+                }
+
+                float2 grid = positionOS.xy * float2(67.0, 58.0);
+                float2 cell = floor(grid);
+                float seed = frac(dot(cell, float2(0.06711056, 0.00583715)));
+                float3 random = frac(seed * float3(52.9829189, 37.9171, 91.1731));
+                float2 offset = frac(grid) - lerp(0.2, 0.8, random.xy);
+                float radius = lerp(0.045, 0.19, random.z);
+                float dist2 = dot(offset, offset);
+                half drop = (half)(1.0 - smoothstep(radius * radius * 0.42, radius * radius, dist2));
+                drop *= (half)smoothstep(0.58 - 0.38 * wet, 0.70 - 0.38 * wet, random.x);
+                half water = wet * (1.0h - cleared);
+                return water * half2(0.21h, drop);
+            }
+
+        #if defined(_KAMION_GLASS_FAST)
+            half SweepH(half2 p, half4 pivot, half2 sweepDeg)
+            {
+                half2 d = p - pivot.xy;
+                half r = length(d);
+                half a = WiperAngleH(d);
                 half inR = smoothstep(pivot.z - 0.06h, pivot.z + 0.06h, r) * (1.0h - smoothstep(pivot.w - 0.06h, pivot.w + 0.06h, r));
                 half inA = smoothstep(sweepDeg.x - 8.0h, sweepDeg.x + 8.0h, a) * (1.0h - smoothstep(sweepDeg.y - 8.0h, sweepDeg.y + 8.0h, a));
                 return inR * inA;
@@ -228,7 +300,7 @@ Shader "Kamion/Truck Glass"
                 half3 nOut = i.inside > 0.5 ? -n : n;
                 half3 amb = i.amb;
                 half film = 0;
-                if (_Wiper > 0.0 && (i.inside < 0.5 || _KamionCamOutside > 0.5))
+                if (_Wiper > 0.0 && (_WetWiperHistory.y < 0.5 || _KamionWet.x < 1.0) && (i.inside < 0.5 || _KamionCamOutside > 0.5))
                 {
                     half2 p = (half2)i.positionOS.xy;
                     half wiped = max(SweepH(p, (half4)_WiperPivotA, (half2)_WiperSweep.xy), SweepH(p, (half4)_WiperPivotB, (half2)_WiperSweep.xy));
@@ -236,6 +308,9 @@ Shader "Kamion/Truck Glass"
                     half hh = saturate((p.y - (half)_WiperSweep.z) / max((half)(_WiperSweep.w - _WiperSweep.z), 0.01h));
                     film = (1.0h - wiped) * (0.35h + 0.65h * (1.0h - hh) * (1.0h - hh)) * (half)_Wiper * onScreen;
                 }
+                half wet = (half)saturate(_KamionWet.x);
+                half2 water = WindscreenWater(i.positionOS, wet);
+                film = film * (1.0h - wet * (half)_WetWiperHistory.y) + water.x;
                 half grime = SAMPLE_TEXTURE2D(_GrimeMap, sampler_GrimeMap, i.uv).r * _Grime + film;
                 half3 dirt = WindscreenDirt(i.positionOS);
                 half pr = saturate(1.0 - _Smoothness + film * 0.25 + dirt.r * 0.2);
@@ -264,11 +339,13 @@ Shader "Kamion/Truck Glass"
                 half3 dirtAdd; half dirtKeep;
                 half cosScatter = dot(-L.direction, V);   // fast path: phase comes from the vertex stage, the dirt cone needs it here
                 DirtShade(dirt, amb, glare, cosScatter, dirtAdd, dirtKeep);    // ADR 0341, glass-sky-s24
-                trans *= dirtKeep;
+                trans *= dirtKeep * (1.0h - water.y * 0.24h);
+                dirtAdd += water.y * (amb * 0.09h + min(glare * 0.12h, amb * 0.3h));
                 half3 body = i.tint * amb * (1.0 - tAbs) * 0.25 * (1.0 - i.inside)
                            + (grime * amb + grime * glare) * 0.18 + dirtAdd;
                 half3 col = body + env * lerp(F, F1, i.inside) + L.color * spec * (1.0 - i.inside * 0.7);
                 [branch] if (_KamionGlassDebug == 3.0) return half4(dirt, 1);
+                [branch] if (_KamionGlassDebug == 4.0) return half4(water.x * 4, water.y, 0, 1);
                 // ADR 0115: premultiplied glass contributes only its coverage share of atmospheric in-scatter.
                 // The vertex already supplied exp(-tau); keep the fast path's transmittance and sampling policy.
                 half4 pane = half4(col, saturate(1.0 - trans));
@@ -302,7 +379,7 @@ Shader "Kamion/Truck Glass"
 
                 // ---- road film outside the wiper sweeps (windscreen) ----
                 half film = 0;
-                if (_Wiper > 0.0 && (i.inside < 0.5 || _KamionCamOutside > 0.5))
+                if (_Wiper > 0.0 && (_WetWiperHistory.y < 0.5 || _KamionWet.x < 1.0) && (i.inside < 0.5 || _KamionCamOutside > 0.5))
                 {
                     float2 p = i.positionOS.xy;
                     float rA, rB;
@@ -314,6 +391,9 @@ Shader "Kamion/Truck Glass"
                     film = outside * _Wiper * onScreen;
                 }
 
+                half wet = (half)saturate(_KamionWet.x);
+                half2 water = WindscreenWater(i.positionOS, wet);
+                film = film * (1.0h - wet * (half)_WetWiperHistory.y) + water.x;
                 half grime = SAMPLE_TEXTURE2D(_GrimeMap, sampler_GrimeMap, i.uv).r * _Grime + film;
                 half3 dirt = WindscreenDirt(i.positionOS);
                 half pr = saturate(1.0 - _Smoothness + film * 0.25 + dirt.r * 0.2);
@@ -381,11 +461,13 @@ Shader "Kamion/Truck Glass"
                 half3 glare = L.color * saturate(dot(nOut, L.direction)) * phase;
                 half3 dirtAdd; half dirtKeep;
                 DirtShade(dirt, amb, glare, cosScatter, dirtAdd, dirtKeep);    // ADR 0341, glass-sky-s24
-                trans *= dirtKeep;
+                trans *= dirtKeep * (1.0h - water.y * 0.24h);
+                dirtAdd += water.y * (amb * 0.09h + min(glare * 0.12h, amb * 0.3h));
                 half3 body = i.tint * amb * (1.0 - tAbs) * 0.25 * (1.0 - i.inside)
                            + (grime * amb + grime * glare) * 0.18 + dirtAdd;
                 [branch] if (_KamionGlassDebug == 2.0) return half4(i.inside > 0.5 ? env * 8.0 : half3(0, 0, 0), 1);
                 [branch] if (_KamionGlassDebug == 3.0) return half4(dirt, 1);
+                [branch] if (_KamionGlassDebug == 4.0) return half4(water.x * 4, water.y, 0, 1);
                 // From the cab only the first surface carries the dash reflection (no ghost from the outer face: docs/06,
                 // r4 E2 "no double reflection"); from outside both surfaces mirror the sky.
                 half3 col = body + env * lerp(F, F1, i.inside) + L.color * spec * (1.0 - i.inside * 0.7);

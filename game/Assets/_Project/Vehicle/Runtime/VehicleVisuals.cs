@@ -28,6 +28,7 @@ namespace Game.Vehicle.Runtime
         Transform m_WiperLeft, m_WiperRight;
         Quaternion m_WiperLeftRest, m_WiperRightRest;
         float m_LastWiperPhase;
+        WindscreenWipe m_WindscreenWipe;
         Quaternion m_CabRest = Quaternion.identity;
         Vector3 m_CabRestPos;
         float[] m_PrevS, m_CurS, m_SpinDeg, m_PrevSpinDeg;
@@ -53,6 +54,8 @@ namespace Game.Vehicle.Runtime
             (m_WiperLeft, m_WiperRight) = FindWipers();
             if (m_WiperLeft != null) m_WiperLeftRest = m_WiperLeft.localRotation;
             if (m_WiperRight != null) m_WiperRightRest = m_WiperRight.localRotation;
+            if (m_WiperLeft != null && m_WiperRight != null && TryGetComponent<TruckVisualRig>(out var rig))
+                m_WindscreenWipe = new WindscreenWipe(rig, m_WiperLeft, m_WiperRight);
             m_Ready = true;
         }
 
@@ -109,7 +112,9 @@ namespace Game.Vehicle.Runtime
                 // Positive handwheel angle = right turn = clockwise as seen by the driver = negative about +Z.
                 steeringWheel.localRotation = m_SteeringWheelRest * Quaternion.AngleAxis(-(float)model.Steering.HandwheelDeg, Vector3.forward);
             }
-            float phase = body.Wipers.Phase;
+            var wipers = body.Wipers;
+            m_WindscreenWipe?.Apply(wipers);
+            float phase = wipers.Phase;
             if (phase == m_LastWiperPhase) return;
             m_LastWiperPhase = phase;
             if (m_WiperLeft != null)
