@@ -519,3 +519,7 @@
 
 - Krok 8. Budżety GIS 62/62 (67,48 s). Niezależny visual-critic: PASS. Raport i dowody w `artifacts/codex-settings-ui-s25/WYNIKI.md` oraz w katalogu artefaktów repo głównego.
 - Następny krok lidera: `git diff 03db9575a..codex-settings-ui-s25`, potem próba Boot → przypisanie klawisza i pada → cofanie Low/High w playerze #11.
+
+## codex-build11-preflight-s25
+- Krok 1. Przeczytano reguły i sprawdzono stan `main` (`3d49d2bdd`) bez przełączania gałęzi. Bazowy parser PowerShell daje 0 błędów w 3 skryptach, a `-WhatIf` układa 34 przebiegi. Znaleziono ryzyko pomiaru starego EXE i błędny opis wariantu lusterek.
+- Następny krok: `git diff -- artifacts/build11-s25 scripts/build-windows.ps1` po poprawkach procedury.
