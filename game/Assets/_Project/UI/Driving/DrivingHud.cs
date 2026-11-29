@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text;
 using Game.Cameras;
 using Game.Controls;
+using Game.Rendering;
 using Game.Telemetry;
 using Game.UI.Layout;
 using Game.Vehicle.Physics;
@@ -545,7 +546,7 @@ namespace Game.UI.Driving
             public Vector2 ScreenOrigin;
             public Rect? MountFrame;
             public float MountAlpha = -1f;
-            public RawImage FilmImage;
+            public RawImage FilmImage, WideFilmImage;
             public MirrorGlassImage WideGlass;
             public bool WideShown;
             public Texture WideTexture;
@@ -604,7 +605,7 @@ namespace Game.UI.Driving
             h.WideGlass.raycastTarget = false;
             h.WideGlass.color = MirrorWindowLayout.GlassTint;
             h.WideFilmRt = Fill("Film", h.Wide);
-            var wf = h.WideFilmRt.gameObject.AddComponent<RawImage>();
+            var wf = h.WideFilmImage = h.WideFilmRt.gameObject.AddComponent<RawImage>();
             wf.texture = MirrorWindowArt.FilmHead();
             wf.uvRect = right ? new Rect(0f, 0.08f, 1f, 0.5f) : new Rect(1f, 0.08f, -1f, 0.5f);   // lower half of the film, other way round
             wf.raycastTarget = false;
@@ -1095,6 +1096,11 @@ namespace Game.UI.Driving
             SetInset(m_MirrorRGo, m_MirrorR, m_Ctx.RightMirrorTexture, m_L.ShowMirrorRight);
             SetWide(m_HeadL, m_Ctx.LeftWideMirrorTexture);
             SetWide(m_HeadR, m_Ctx.RightWideMirrorTexture);
+            var env = EnvironmentLighting.Instance;
+            float twilight = env != null ? env.Model?.TwilightFactor ?? 1f : 1f;
+            Color filmTint = MirrorWindowArt.FilmTint(twilight);
+            m_HeadL.FilmImage.color = m_HeadL.WideFilmImage.color = filmTint;
+            m_HeadR.FilmImage.color = m_HeadR.WideFilmImage.color = filmTint;
             UpdateMirrorMount(m_HeadL, m_Ctx.LeftMirrorMountViewport);
             UpdateMirrorMount(m_HeadR, m_Ctx.RightMirrorMountViewport);
             if (m_MirrorInsetLabel != null)
