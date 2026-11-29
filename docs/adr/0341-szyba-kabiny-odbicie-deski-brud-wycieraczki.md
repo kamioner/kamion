@@ -163,3 +163,29 @@ Rozpoznanie kształtu przedmiotów ułatwia kadr diagnostyczny `rq_glassdbg=2`. 
 
 `CHECK PASS`, `SIGHTLINE PASS`, GIS 62/62, EditMode Win64 1519 zaliczonych, 122 pominięte, 0 nieudanych.
 Dowody, pomiary i gotowy FBX LOD0 są w `artifacts/codex-dash-items-s24/`.
+
+## Dopisek codex-wiper-phase-s25 (2026-11-29) — film i krople podczas pracy piór
+
+Mokra warstwa przedniej szyby używa `_KamionWet.x` jako zastępczej intensywności deszczu.
+`WiperDrive.StrokeFraction` zasila obrót piór i maskę. `VehicleVisuals` zapisuje
+fazę, ułamek wychylenia, czas bieżącego i zakończonego cyklu oraz czas od parkowania
+w `MaterialPropertyBlock` szyb przednich kolejnych LOD-ów. Współrzędne końców gumy
+to jawne `authored_overrides` wyprowadzone z `body.py:wipers()` i osi manifestu eksportu TRAKT.
+Maska uwzględnia odsunięcie linii gumy od osi obrotu.
+
+Shader wyznacza ostatnie przejście pióra przez punkt szyby z fazy przejścia tam i z powrotem.
+W czasie postoju korzysta z zachowanego czasu przejścia, a gdzie pola się nakładają, wybiera
+silniejsze wytarcie. Jedna wartość steruje tłumieniem filmu i proceduralnych kropel. Czas
+liniowego ponownego zwilżenia zależy od intensywności i wynosi od ok. 8,3 s przy mżawce do 1,8 s
+przy `rq_wet=1`. Czasy, miękka krawędź 2° i parametry wyglądu to `WORKING_VALUE`.
+
+Warstwa mokra działa także z kamery kabiny. Przy zerowej wilgotności pozostaje film drogowy
+ADR 0059 na zewnątrz i wypiekany brud ADR 0341. PC Low korzysta z aproksymacji kąta ADR 0106.
+Warstwa nie dodaje próbek tekstur, osobnego passa ani wariantu shadera. Po ustąpieniu śladu
+ostatniego przejścia shader pomija obliczanie sektorów, a po ustaleniu stanu parametrów
+C# pomija zapis bloku materiału.
+
+Odtworzenie wizualne: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Cameras cab-driver -Width 1920 -Height 1080 -Lighting overcast -Rq rq_wet=1 -WiperPhase 0.5`.
+Fazy 0,25, 0,50 i 0,75 obejmują suw w górę, nawrót i powrót. Diagnostyka
+`-Rq 'rq_wet=1,rq_glassdbg=4'` pokazuje film w R i krople w G. Pomiar i kadry są w
+`artifacts/codex-wiper-phase-s25/WYNIKI.md`.
