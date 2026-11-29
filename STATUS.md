@@ -686,3 +686,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - codex-review-night-fix-s25. Odbiór Win64 czeka jako pierwszy w kolejce heavy (5/5, fala 18). Skrypt i roboczy raport skopiowane do katalogu dowodów. Bieżąca komenda: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 before.
 
 - codex-review-night-fix-s25. Samodzielna kompilacja UserJson i round-trip literałów przyszłego JSON przeszły. Dowód: artifacts/codex-review-night-fix-s25/json-smoke.log. Następny krok po zwolnieniu heavy: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 before.
+
+- codex-review-night-fix-s25. PlayMode przed zmianą odtworzył brak plamy podpory i siłę 0,85 mimo 0 trafień. Pierwszy render ujawnił brak aktualnego prefabu ciągnika. Ograniczono literał testowy do zakresu deserializatora Unity. Następny krok: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 all.

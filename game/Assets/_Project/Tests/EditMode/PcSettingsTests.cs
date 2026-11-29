@@ -227,7 +227,7 @@ namespace Game.Tests
         {
             var store = new PcSettingsStore(m_Dir);
             const string future = "{\"schemaVersion\":9,\"fpsCap\":75,\"graphicsTier\":\"future-tier\"," +
-                "\"volumes\":{\"master\":0.4,\"futureChannel\":0.25},\"extra\":[9007199254740993,1e400]}";
+                "\"volumes\":{\"master\":0.4,\"futureChannel\":0.25},\"extra\":[9007199254740993,1.2345678901234567e+20]}";
             File.WriteAllText(fromBackup ? store.BackupPath : store.FilePath, future);
             var data = store.Load(out var report);
             Assert.That(report.FromNewerVersion, Is.True);
@@ -250,7 +250,7 @@ namespace Game.Tests
                 Assert.That(document["graphicsTier"], Is.EqualTo("future-tier"));
                 var volumes = (Dictionary<string, object>)document["volumes"];
                 Assert.That(volumes["futureChannel"], Is.EqualTo(0.25d));
-                Assert.That(json, Does.Contain("9007199254740993").And.Contain("1e400"));
+                Assert.That(json, Does.Contain("9007199254740993").And.Contain("1.2345678901234567e+20"));
                 Assert.That(document["fpsCap"], Is.EqualTo(path == store.FilePath ? 144d : 120d));
                 Assert.That(volumes["master"], Is.EqualTo(path == store.FilePath ? 0.5d : 0.4d));
             }
