@@ -78,7 +78,7 @@ namespace Game.Tests
             bool settings = false;
             var menu = BootMenu.Create(null, StartMenuOptions.Load(), new List<(string, Action)> { ("A", () => { }) }, () => settings = true);
             yield return null;
-            foreach (string n in new[] { "Pochmurno", "Niskie słońce", "Zmierzch", "Low", "Medium", "High", "Ultra", "30 FPS", "60 FPS" })
+            foreach (string n in new[] { "Pochmurno", "Niskie słońce", "Zmierzch", "niska", "średnia", "wysoka", "ultra", "30 FPS", "60 FPS" })
                 Assert.IsNotNull(Find(menu.gameObject, n), "missing control: " + n);
             Click(menu.gameObject, "Ustawienia sterowania");
             Assert.IsTrue(settings);

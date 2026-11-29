@@ -76,7 +76,7 @@ namespace Game.Controls
             new DrivingActionDef(SelectDrive, DrivingActionKind.Button, "Jazda (D)", K("<Keyboard>/1"), K("<Gamepad>/buttonWest")),
             new DrivingActionDef(SelectNeutral, DrivingActionKind.Button, "Luz (N)", K("<Keyboard>/2"), K("<Gamepad>/buttonEast")),
             new DrivingActionDef(SelectReverse, DrivingActionKind.Button, "Wsteczny (R)", K("<Keyboard>/3"), K("<Gamepad>/select")),
-            new DrivingActionDef(ToggleManual, DrivingActionKind.Button, "Tryb ręczny / automatyczny", K("<Keyboard>/m"), None),
+            new DrivingActionDef(ToggleManual, DrivingActionKind.Button, "Ręczny / automatyczny", K("<Keyboard>/m"), None),
             new DrivingActionDef(ParkingBrake, DrivingActionKind.Button, "Hamulec postojowy", K("<Keyboard>/space"), K("<Gamepad>/buttonSouth")),
             new DrivingActionDef(RetarderMore, DrivingActionKind.Button, "Zwalniacz: mocniej", K("<Keyboard>/x"), K("<Gamepad>/dpad/down")),
             new DrivingActionDef(RetarderLess, DrivingActionKind.Button, "Zwalniacz: słabiej", K("<Keyboard>/z"), K("<Gamepad>/leftStickPress")),

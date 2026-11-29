@@ -636,3 +636,5 @@
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/apply-text-edits.ps1 -Apply`.
 - Krok 5. Poprawiono teksty gry w 19 plikach, w tym 3 istniejące pliki testów. W katalogu regionów porównano wszystkie pola poza trzema skróconymi etykietami; są identyczne.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/run-unity.ps1 after`, następnie zrzuty playera i sprawdzenie budżetów.
+- Krok 6. Build Win64 i visual-qa po zmianach przeszły, GIS 62/62. EditMode wykrył jedną etykietę dłuższą niż limit 24 znaków. PlayMode wykrył stare angielskie oczekiwania selektora grafiki. Skrócono etykietę i zaktualizowano oczekiwania testu.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/run-unity.ps1 after -SkipGis`; po zielonych testach `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/capture-ui.ps1 after`.
