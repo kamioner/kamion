@@ -638,3 +638,5 @@
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/run-unity.ps1 after`, następnie zrzuty playera i sprawdzenie budżetów.
 - Krok 6. Build Win64 i visual-qa po zmianach przeszły, GIS 62/62. EditMode wykrył jedną etykietę dłuższą niż limit 24 znaków. PlayMode wykrył stare angielskie oczekiwania selektora grafiki. Skrócono etykietę i zaktualizowano oczekiwania testu.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/run-unity.ps1 after -SkipGis`; po zielonych testach `pwsh -NoProfile -File artifacts/codex-ui-texts-pl-s25/capture-ui.ps1 after`.
+- Krok 7. Końcowy Win64 0 błędów, EditMode 195/195, PlayMode 17/17, GIS 62/62. Obejrzano komplet przed/po w obu trybach obrazu i pogodach. Przywrócono uboczne zmiany Unity. Skopiowano 40 PNG i WYNIKI.md, a kopie zweryfikowano po SHA-256.
+- Następny krok dla lidera: `git diff main...codex-ui-texts-pl-s25`; po przeglądzie integracja i próba pickera oraz GPS w buildzie z regionami.
