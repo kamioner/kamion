@@ -589,3 +589,7 @@
 - Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25 -File -Recurse` i publikacja zweryfikowanych raportów oraz PNG w nadrzędnym katalogu dowodów.
 - Krok 4. Opublikowano 32 pliki w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/ i potwierdzono zgodność SHA-256 kopii oraz dostępność wszystkich odnośników w raportach.
 - Następny krok dla lidera: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/detale/monki-ogrodzenie-overcast.png'` przed diagnozą P1 i ponownym odbiorem.
+
+## codex-cobble-rhythm-s25
+- Krok 1. Przeczytano zasady, ADR 0010/0022/0237/0303/0349/0353 i raport P3. Manifest kafla wiąże chodnik z sidewalk_paving i zestawem paving_20x10_grey. Wejściowe GLB i trasa już istnieją.
+- Następny krok: po zajęciu slotu heavy i podpięciu lokalnego shimu wgpy uruchomić `pwsh scripts/import-region.ps1 -Region dw671-tykocin-03 -BuildTarget Win64 -Tiers Low,High -MaterialTier High`, następnie visual-qa przed zmianą.
