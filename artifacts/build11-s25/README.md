@@ -50,7 +50,7 @@ pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe $exe -Include
 pwsh artifacts/build11-s25/measure.ps1 -Steps Measure,Summary -Exe $exe -Resume
 ```
 
-Przed serią włącz okienka lusterek i dolne szkła klasy IV. Przebiegi kabinowe wymuszają widok `cam=cab`. Używaj tych samych ustawień w obu przebiegach pary A/B. `-Resume` pomija katalogi zawierające `pc-report.json`. Dla nowego buildu lub zmienionej konfiguracji użyj osobnego `-OutDir`.
+Przed serią włącz okienka lusterek i dolne szkła klasy IV. Przebiegi kabinowe wymuszają widok `cam=cab`. Używaj tych samych ustawień w obu przebiegach pary A/B. `-Resume` pomija przebiegi z użytecznym werdyktem, gdy SHA pliku EXE, rewizja i hash treści z `build-id.json` oraz argumenty i klasa pomiaru zgadzają się z metadanymi przebiegu. `INVALID` jest ponawiany. Samodzielny `Summary` wymaga tego samego `-Exe` i opcji matrycy. Zapisuje metryki tylko z dopasowanych przebiegów i podaje ich tożsamość. Osobny `-OutDir` pozwala zachować poprzednią serię.
 
 **Zakres przebiegów w `measure.ps1`:**
 1. **Porównanie z buildem #10 (`RefDurationSeconds = 90 s`):** `knyszyn-w` i `dk65-07` w klasach `zalecany` (`High/60`) oraz `min` (`Low/30`).

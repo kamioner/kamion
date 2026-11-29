@@ -544,3 +544,4 @@
 
 - Krok 1. Przeczytano zasady, ADR-y pomiaru, importu i luster oraz reprodukcje #1, #2 i #4. Baza `39b97b2be` ma kod i zasoby identyczne z `main@bdd841b51`. Różnica w porównaniu drzew dotyczy `HANDOVER.md`.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting clear -WideGlass off` pod slotem heavy, następnie poprawki i regresje.
+- Krok 2. Wznowienie #11 i Summary weryfikują werdykt, tożsamość i argumenty. Fixture potwierdził 3 powtórki i 1 pominięcie poprawnie zapisanego FAIL. Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-17-s25/reimport-all.ps1 -WhatIf`.

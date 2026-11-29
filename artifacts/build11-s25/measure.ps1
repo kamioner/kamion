@@ -65,6 +65,35 @@ $RunsDir = Join-Path $OutDir 'runs'
 $StatusFile = Join-Path $OutDir 'measure.status'
 
 . (Join-Path $Worktree 'scripts\env.ps1')
+. (Join-Path $Worktree 'scripts\pc-metrics-run.ps1')
+
+function Read-Measurement($Job, [string]$RunDir, $Build) {
+    $reportPath = Join-Path $RunDir 'pc-report.json'
+    if (-not (Test-Path -LiteralPath $reportPath -PathType Leaf)) {
+        return @{ verdict = 'MISSING_REPORT' }
+    }
+    try {
+        $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json -AsHashtable
+        if ($report.verdict -notin 'PASS', 'FAIL', 'INCOMPLETE', 'NO_BUDGET') {
+            return @{ verdict = 'INVALID' }
+        }
+        $meta = Get-Content -LiteralPath (Join-Path $RunDir 'pc-metrics-meta.json') -Raw | ConvertFrom-Json
+        if (-not $Build.contentHash -or -not $Build.buildGitSha -or
+            $Build.contentHash -cne $meta.contentHash -or $Build.buildGitSha -cne $meta.buildGitSha -or
+            $Build.exeSha256 -cne $meta.exeSha256) {
+            return @{ verdict = 'BUILD_MISMATCH' }
+        }
+        $expected = @(Get-PcMetricsLaunchArguments -OutDir $RunDir -Scene $Job.scene -Tier $Job.tier -Fps $Job.fps `
+            -DurationSeconds $Job.dur -WarmupSeconds $WarmupSeconds -VSync 0 -Label "b11-$($Job.id)" -Extra $Job.extra)
+        if ([string]$meta.class -cne [string]$Job.cls -or
+            ($expected | ConvertTo-Json -Compress -AsArray) -cne ($meta.arguments | ConvertTo-Json -Compress -AsArray)) {
+            return @{ verdict = 'ARGUMENT_MISMATCH' }
+        }
+        return @{ verdict = $report.verdict; report = $report; buildGitSha = $meta.buildGitSha; contentHash = $meta.contentHash }
+    } catch {
+        return @{ verdict = 'INVALID_METADATA' }
+    }
+}
 
 function Write-Log([string]$Msg) {
     $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $Msg"
@@ -189,14 +218,17 @@ if ($Steps -contains 'Build') {
     }
 }
 
-# ------------------------------------------------------------------ (3) pc-metrics Measurements
-if ($Steps -contains 'Measure') {
-    Write-Log "=== Step 3: pc-metrics Measurements ==="
+# Measure and Summary share the same job matrix and build identity.
+if ($Steps -contains 'Measure' -or $Steps -contains 'Summary') {
     if (-not $Exe) { $Exe = Resolve-ExpectedWinExe }
-    if (-not $WhatIfPreference -and -not (Test-Path -LiteralPath $Exe -PathType Leaf)) {
+    $build = if (Test-Path -LiteralPath $Exe -PathType Leaf) {
+        Get-PcMetricsBuildIdentity (Resolve-Path -LiteralPath $Exe).Path
+    } elseif (-not $WhatIfPreference) {
         throw "Kamion.exe not found at '$Exe'. Pass -Exe or run -Steps Build first."
     }
-    Write-Log "Target Exe: $Exe"
+    if (-not $WhatIfPreference -and (-not $build.contentHash -or -not $build.buildGitSha)) {
+        throw "Build #11 requires build-id.json with gitSha and contentHash next to '$Exe'."
+    }
 
     # Measurement matrix (verified against codex-city-budget-s25/WYNIKI.md, control_cameras.json, route_start.json, FarRing.cs, RenderOverrides.cs)
     $Jobs = [System.Collections.Generic.List[hashtable]]::new()
@@ -263,6 +295,12 @@ if ($Steps -contains 'Measure') {
         $Jobs.Add(@{ id = 'ab-unc-farring-off';  group = 'ab-uncapped'; scene = 'knyszyn-w';        tier = 'High'; fps = 1000; cls = ''; dur = $DurationSeconds; extra = 'qacam=edge-north,stream=1,farRing=off' })
     }
 
+}
+
+# ------------------------------------------------------------------ (3) pc-metrics Measurements
+if ($Steps -contains 'Measure') {
+    Write-Log "=== Step 3: pc-metrics Measurements ==="
+    Write-Log "Target Exe: $Exe"
     $slotHeld = $false
     if (-not $WhatIfPreference) {
         New-Item -ItemType Directory -Force $RunsDir | Out-Null
@@ -276,9 +314,15 @@ if ($Steps -contains 'Measure') {
         foreach ($j in $Jobs) {
             $idx++
             $runOut = Join-Path $RunsDir $j.id
-            if ($Resume -and (Test-Path -LiteralPath (Join-Path $runOut 'pc-report.json') -PathType Leaf)) {
-                Write-Log "[$idx/$total] SKIP (resume) $($j.id)"
-                continue
+            if ($Resume) {
+                $previous = Read-Measurement $j $runOut $build
+                if ($previous.report) {
+                    Write-Log "[$idx/$total] SKIP (resume) $($j.id) ($($previous.verdict), $($previous.contentHash))"
+                    continue
+                }
+                if ($previous.verdict -ne 'MISSING_REPORT') {
+                    Write-Log "[$idx/$total] RETRY $($j.id) ($($previous.verdict))"
+                }
             }
             $pcmArgs = @(
                 '-NoProfile', '-File', (Join-Path $Worktree 'scripts\pc-metrics.ps1'),
@@ -306,7 +350,16 @@ if ($Steps -contains 'Measure') {
 
             Wait-QuietMachine
             $env:KAMION_FAR_RING = $null
-            if (Test-Path -LiteralPath $runOut) { Remove-Item -Recurse -Force $runOut }
+            if (Test-Path -LiteralPath $runOut) {
+                $existing = Get-Item -LiteralPath $runOut -Force
+                if (-not $existing.PSIsContainer -or
+                    $existing.Parent.FullName -ne (Get-Item -LiteralPath $RunsDir).FullName -or
+                    ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                    ((Get-Item -LiteralPath $RunsDir).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                    throw "Unexpected run directory: $runOut"
+                }
+                Remove-Item -LiteralPath $existing.FullName -Recurse -Force
+            }
             New-Item -ItemType Directory -Force $runOut | Out-Null
 
             $stdoutLog = Join-Path $runOut 'pc-metrics.stdout.txt'
@@ -330,18 +383,13 @@ if ($Steps -contains 'Summary') {
     Write-Log "=== Step 4: Summary ==="
     $sumPy = @'
 import csv, json, pathlib, sys
-runs_dir = pathlib.Path(sys.argv[1])
-out_dir = pathlib.Path(sys.argv[2])
+out_dir = pathlib.Path(sys.argv[1])
 rows = []
-for rdir in sorted(runs_dir.iterdir()):
-    if not rdir.is_dir():
+for job_id, checked in sorted(json.load(sys.stdin).items()):
+    if "report" not in checked:
+        rows.append({"id": job_id, "verdict": checked["verdict"]})
         continue
-    rep_p = rdir / "pc-report.json"
-    run_p = rdir / "run.json"
-    if not rep_p.exists():
-        rows.append({"id": rdir.name, "verdict": "MISSING_REPORT" if run_p.exists() else "MISSING"})
-        continue
-    rep = json.loads(rep_p.read_text(encoding="utf-8"))
+    rep = checked["report"]
     m = rep.get("metrics", {})
     disp = rep.get("display", {})
     cls = rep.get("class") or {}
@@ -351,7 +399,9 @@ for rdir in sorted(runs_dir.iterdir()):
         v = (m.get(k) or {}).get(stat)
         return "" if v is None else v
     rows.append({
-        "id": rdir.name,
+        "id": job_id,
+        "build_git_sha": checked["buildGitSha"],
+        "content_hash": checked["contentHash"],
         "scene": scene_name,
         "tier": disp.get("qualityName", ""),
         "fps_cap": disp.get("targetFrameRate", ""),
@@ -375,7 +425,7 @@ for rdir in sorted(runs_dir.iterdir()):
 
 csv_p = out_dir / "summary.csv"
 md_p = out_dir / "summary.md"
-fields = ["id","scene","tier","fps_cap","class","verdict","measurement_kind","gate_eligible","frames",
+fields = ["id","build_git_sha","content_hash","scene","tier","fps_cap","class","verdict","measurement_kind","gate_eligible","frames",
           "frame_p50_ms","frame_p95_ms","cpu_p50_ms","cpu_p95_ms","gpu_p50_ms","gpu_p95_ms",
           "dc_p50","dc_p95","tris_p50","tris_p95","gc_win"]
 with csv_p.open("w", newline="", encoding="utf-8") as f:
@@ -387,22 +437,26 @@ with csv_p.open("w", newline="", encoding="utf-8") as f:
 lines = [
     "# Build #11 pc-metrics Summary",
     "",
-    "| id | scene | tier | class | verdict | frame p50/p95 [ms] | CPU p50/p95 [ms] | GPU p50/p95 [ms] | DC p50/p95 | tris p50/p95 | GC |",
-    "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|",
+    "| id | build (Git / content) | scene | tier | class | verdict | frame p50/p95 [ms] | CPU p50/p95 [ms] | GPU p50/p95 [ms] | DC p50/p95 | tris p50/p95 | GC |",
+    "|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|",
 ]
 for r in rows:
     def pair(a, b):
         return f"{r.get(a,'')} / {r.get(b,'')}" if r.get(a,'') != '' or r.get(b,'') != '' else "—"
-    lines.append(f"| `{r['id']}` | `{r.get('scene','')}` | {r.get('tier','')}/{r.get('fps_cap','')} | {r.get('class','')} | **{r.get('verdict','')}** | {pair('frame_p50_ms','frame_p95_ms')} | {pair('cpu_p50_ms','cpu_p95_ms')} | {pair('gpu_p50_ms','gpu_p95_ms')} | {pair('dc_p50','dc_p95')} | {pair('tris_p50','tris_p95')} | {r.get('gc_win','')} |")
+    lines.append(f"| `{r['id']}` | {pair('build_git_sha','content_hash')} | `{r.get('scene','')}` | {r.get('tier','')}/{r.get('fps_cap','')} | {r.get('class','')} | **{r.get('verdict','')}** | {pair('frame_p50_ms','frame_p95_ms')} | {pair('cpu_p50_ms','cpu_p95_ms')} | {pair('gpu_p50_ms','gpu_p95_ms')} | {pair('dc_p50','dc_p95')} | {pair('tris_p50','tris_p95')} | {r.get('gc_win','')} |")
 md_p.write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(f"wrote {len(rows)} rows -> {csv_p} and {md_p}")
 '@
-    Invoke-StepCmd "uv run --no-project python `"$OutDir\summarize.py`" `"$RunsDir`" `"$OutDir`"" "Aggregate pc-metrics results" {
+    Invoke-StepCmd "$OutDir" "Aggregate pc-metrics results for $Exe" {
         if (-not (Test-Path -LiteralPath $RunsDir)) { Write-Warning "No runs dir at $RunsDir"; return }
         New-Item -ItemType Directory -Force $OutDir | Out-Null
         $sumPath = Join-Path $OutDir 'summarize.py'
         Set-Content -Path $sumPath -Value $sumPy -Encoding utf8
-        & uv run --no-project python $sumPath $RunsDir $OutDir
+        $checked = @{}
+        foreach ($j in $Jobs) {
+            $checked[$j.id] = Read-Measurement $j (Join-Path $RunsDir $j.id) $build
+        }
+        $checked | ConvertTo-Json -Depth 32 -Compress | & uv run --no-project python $sumPath $OutDir
         if ($LASTEXITCODE -ne 0) { throw "Summary python failed ($LASTEXITCODE)" }
     }
 }
