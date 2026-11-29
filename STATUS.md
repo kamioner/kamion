@@ -652,3 +652,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-verify3-s25`, potem Visual QA High clear i overcast dla DrivingLab.
 - Krok 2. Visual QA przed generacją: 4 PNG, dwie kamery w High PC, clear i overcast (oba wyjścia 0).
 - Następny krok po zajęciu slotu: `Game.Editor.Setup.TruckAssetBuilder.BuildBatch` i `Game.Editor.Setup.TrailerAssetBuilder.BuildBatch` w Unity Win64 batchmode.
+- Krok 3. Generatory Win64 zakończyły się kodem 0. `TRUCK_RESULT: OK` (prefab 378 890 B), `TRAILER_RESULT: OK`.
+- Następny krok pod slotem: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64`.
