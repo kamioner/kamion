@@ -587,3 +587,6 @@
 
 - Krok 2. TruckAssetBuilder.BuildBatch na Win64 zakończył się TRUCK_RESULT: OK. Przywrócono zmiany formatowania metadanych po imporcie.
 - Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase before -Step All
+
+- Krok 3. Pełny EditMode Win64: 1662 PASS, 0 FAIL, 105 SKIP, 0 inconclusive. Wszystkie pominięcia dotyczą scen lub zasobów świata spoza Git. PlayMode uruchomiony szeregowo z tego samego worktree.
+- Następny krok: pwsh artifacts/codex-main-verify2-s25/read-results.ps1 -Phase before
