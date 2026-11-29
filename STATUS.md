@@ -519,3 +519,6 @@
 
 - Krok 8. Budżety GIS 62/62 (67,48 s). Niezależny visual-critic: PASS. Raport i dowody w `artifacts/codex-settings-ui-s25/WYNIKI.md` oraz w katalogu artefaktów repo głównego.
 - Następny krok lidera: `git diff 03db9575a..codex-settings-ui-s25`, potem próba Boot → przypisanie klawisza i pada → cofanie Low/High w playerze #11.
+
+- `codex-keynames-pl-s25`, krok 1. Przeczytano zasady i ADR 0264/0270. Panel klawiatury pobiera nazwę z Input System, panel pada z katalogu. Odtworzenie kadrów wykorzysta istniejący test Boot.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter BootSceneTests` z `KAMION_SETTINGS_QA` pod slotem heavy.
