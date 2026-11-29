@@ -495,36 +495,58 @@ def _cycle_edge_reach(P, outward, skip, neighbors):
 
 
 def _cycle_batter_toe(lip, outward, ground, hf, limit, occupied):
-    """Grade a verge from the bottom of the curb into the existing terrain."""
+    """Grade a verge from the bottom of the curb and mark usable toe stations."""
     xy = lip[:, :2]
+    valid = (np.isfinite(lip).all(axis=1) & np.isfinite(outward).all(axis=1)
+             & np.any(outward != 0, axis=1) & np.isfinite(limit))
+    outward = np.where(valid[:, None], outward, 0.0)
+    limit = np.where(valid, limit, 0.0)
     if occupied is not None:
-        rays = shapely.linestrings(np.stack([xy, xy + outward * limit[:, None]], axis=1))
-        hit = shapely.intersects(occupied, rays)
-        cut = shapely.intersection(occupied, rays[hit])
-        limit[hit] = np.maximum(0.0, shapely.distance(shapely.points(xy[hit]), cut) - CYCLE_EDGE_CLEARANCE_M)
+        end = xy + outward * limit[:, None]
+        probe = np.flatnonzero(valid & (limit > 0) & np.isfinite(end).all(axis=1) & np.any(end != xy, axis=1))
+        rays = shapely.linestrings(np.stack([xy[probe], end[probe]], axis=1))
+        hits = shapely.intersects(occupied, rays)
+        cut = shapely.intersection(occupied, rays[hits])
+        hit = probe[hits]
+        safe = shapely.distance(shapely.points(xy[hit]), cut) - CYCLE_EDGE_CLEARANCE_M
+        valid[hit] = np.isfinite(safe)
+        limit[hit] = np.where(valid[hit], np.maximum(0.0, safe), 0.0)
 
-    def grade(run):
-        toe = xy + outward * run[:, None]
-        return sample_surface(ground, hf.x0, hf.y1, *toe.T, band="fine")
+    lo = [hf.x0, hf.y1 - (ground.shape[0] - 1)]
+    hi = [hf.x0 + (ground.shape[1] - 1), hf.y1]
+
+    def toe_xy(run):
+        return np.clip(xy + outward * run[:, None], lo, hi)
+
+    def grade(toe):
+        valid[:] &= np.isfinite(toe).all(axis=1)
+        height = lip[:, 2].copy()
+        height[valid] = sample_surface(ground, hf.x0, hf.y1, *toe[valid].T, band="fine")
+        valid[:] &= np.isfinite(height)
+        return height
 
     slope = S.VERGE_SKIRT_SLOPE
     run = np.minimum(limit, S.PAVED_FLANGE * slope)
     for _ in range(3):
-        depth = np.maximum(lip[:, 2] - grade(run), 0.0) + CYCLE_BATTER_BURY_M
-        run = np.minimum(limit, np.maximum(run, depth * slope))
+        depth = np.maximum(lip[:, 2] - grade(toe_xy(run)), 0.0) + CYCLE_BATTER_BURY_M
+        run = np.where(valid, np.minimum(limit, np.maximum(run, depth * slope)), 0.0)
 
     # Reduce the reach where neighbouring normals converge and would fold the toe back at a corner.
     along = np.diff(xy, axis=0)
     for _ in range(3):
-        toe_along = np.diff(xy + outward * run[:, None], axis=0)
+        toe_along = np.diff(toe_xy(run), axis=0)
         folded = np.einsum("ij,ij->i", along, toe_along) < 0.5 * np.einsum("ij,ij->i", along, along)
+        folded &= valid[:-1] & valid[1:]
         reduce = np.r_[folded, False] | np.r_[False, folded]
         reduce[[0, -1]] = reduce[0] | reduce[-1]
         if not reduce.any():
             break
         run[reduce] *= 0.5
-    base = np.minimum(lip[:, 2], grade(run)) - CYCLE_BATTER_BURY_M
-    return np.column_stack([xy + outward * run[:, None], base])
+    toe = toe_xy(run)
+    base = np.minimum(lip[:, 2], grade(toe)) - CYCLE_BATTER_BURY_M
+    # A lip beyond the tile can clamp back towards the pavement.
+    valid &= np.einsum("ij,ij->i", toe - xy, outward) >= 0
+    return np.where(valid[:, None], np.column_stack([toe, base]), lip), valid
 
 
 def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied=None):
@@ -603,7 +625,7 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied
         skip = skip[keep[:-1]]
         if cycle_batter:
             reach = _cycle_edge_reach(P[keep], nout[keep], skip, neighbors)
-            curb_width = np.minimum(S.EDGING_W, reach)
+            curb_width = np.where(np.isfinite(reach), np.minimum(S.EDGING_W, reach), S.EDGING_W)
             outer_xy = P[keep] + nout[keep] * curb_width[:, None]
             rows[2][:, :2] = rows[3][:, :2] = outer_xy
         s, n = s[keep], len(keep)
@@ -624,7 +646,10 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied
             buf.add(layer, "curb_concrete" if edged else mat, V, UV, T, src=item["id"] + ":edge")
             if cycle_batter:
                 lip = rows[-1]
-                toe = _cycle_batter_toe(lip, nout[keep], ground, hf, reach - curb_width, occupied)
+                toe, valid = _cycle_batter_toe(lip, nout[keep], ground, hf, reach - curb_width, occupied)
                 grass = np.vstack([lip, toe])
                 outer = T[T.min(axis=1) >= 2 * n] - 2 * n
-                buf.add(layer, "verge_grass", grass, grass[:, :2].copy(), outer, src=item["id"] + ":edge_batter")
+                spans = valid[:-1] & valid[1:] & np.any(np.diff(P[keep], axis=0) != 0, axis=1)
+                outer = outer[spans[outer.min(axis=1)]]
+                if len(outer):
+                    buf.add(layer, "verge_grass", grass, grass[:, :2].copy(), outer, src=item["id"] + ":edge_batter")

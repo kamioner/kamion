@@ -681,3 +681,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/.ddr-build/tools/worldgen/roads/build_world.py --region bialystok-maczka` po zajęciu slotu heavy.
 - Krok 2. Powtórny pełny przebieg bazowy zakończono po 177 s przed pierwszym etapem; raport fali 18 mierzy 2492 s do awarii. Testy regresji na kodzie bazowym: 3 FAIL, w tym `IndexError` na wartości int64 min.
 - Następny krok po poprawce. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py`.
+- Krok 3. Skarpka pomija odcinki między wadliwymi stacjami i odcinki o zerowej długości. Stopę ograniczono do siatki terenu. Wynik pytest: 102 PASS (37 testów nawierzchni, 3 nowe regresje, 62 testy z czterech bramek).
+- Następny krok po zajęciu slotu heavy. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-ddr-nan-s25/repro-and-build.py artifacts/.ddr-build`.

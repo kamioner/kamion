@@ -612,8 +612,9 @@ def test_cycle_batter_clamps_toe_to_grid_edges():
     hf = SimpleNamespace(x0=0, y1=8)
     ground = np.tile(np.arange(9) * 0.01, (9, 1))
 
-    toe = PV._cycle_batter_toe(lip, outward, ground, hf, np.ones(len(lip)), occupied=None)
+    toe, valid = PV._cycle_batter_toe(lip, outward, ground, hf, np.ones(len(lip)), occupied=None)
 
+    assert valid.all()
     np.testing.assert_allclose(toe[:, :2], [[0, 4], [0, 6], [4, 8], [6, 8]])
     np.testing.assert_allclose(toe[:, 2], np.array([0, 0, 0.04, 0.06]) - PV.CYCLE_BATTER_BURY_M)
 
