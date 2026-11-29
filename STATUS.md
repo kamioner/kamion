@@ -579,3 +579,7 @@
 
 - Krok 3. Python 140/140 PASS, w tym cztery bramki GIS. Dwie próbki zachowały bajty danych gry po usunięciu znaczników v2. Z eksportu wydzielono 1 433 samodzielne obrysy BDOT10k. Dodano ADR i raport w artifacts/codex-bdot-split-s25.
 - Następny krok lidera po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavMapSourceTests`, potem visual QA i eksport z Assets wydania.
+
+## codex-critic-w16-s25
+- Krok 1. Przeczytano zasady i kontekst ADR. Zidentyfikowano 12 par High, 6 kamer, 5 kafli i 2 pogody. Zapisano po 1 planszy SBS PNG na parę (960 × 270).
+- Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25/sbs -Recurse -Filter *.png` i przegląd wszystkich plansz.
