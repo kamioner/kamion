@@ -636,3 +636,5 @@
 - Następny krok: `dotnet artifacts/codex-physics-val-s25/bin/Release/net8.0/RunnerFlat.dll --out artifacts/codex-physics-val-s25/runner-after`.
 - Krok 5. Po synchronizacji geometrii runner Win64 nadal 159/159 i 987/987 PASS, golden CSV 9/9 (153/153). Zmieniło się 16 metryk, m.in. tarcie kabina/naczepa w próbach brush, w zadanych granicach. Potwierdzono blokadę apphost przez Smart App Control w zapleczu swept path, uruchomiono pytest z działającym hostem .NET.
 - Następny krok po zakończeniu testów StandaloneWindows64: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage Followup`.
+- Krok 6. R50 przy 50 km/h ma dwa oczekiwane FAIL wyłącznie dla błędu promienia (0,89734 / 1,0796 m, limit 0,60), takie same na definicjach main i po poprawce. Testowy player Win64 przerwał budowę przez brak lokalnego Tractor4x2_TRAKT, wymaganego przez scenę f3db7333a. Odtwarzanie brakującego eksportu kabiny w toku.
+- Następny krok po eksporcie LOD0: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage Recover`.
