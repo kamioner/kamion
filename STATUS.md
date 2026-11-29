@@ -606,13 +606,13 @@
 ## codex-s8-path-edge-s25
 
 - Krok 1. Odczytano zasady, ADR i pomiary P2. Prywatne derived i generated zweryfikowano jako zwykłe katalogi. Kadry wejściowe to High PC fali 16; promienie wskazują zewnętrzną ściankę `curb_concrete`.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py -k cycle_edging`.
+- Następny krok to `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py -k cycle_edging`.
 - Krok 2. Test odtworzył 0,33 m betonu przed poprawką. Zewnętrzna ścianka na krawędzi DDR ma teraz 0,045 m, a stopa skarpki schodzi poniżej gruntu. Test obrzeży i skarp przeszedł w pięciu wariantach.
-- Następny krok po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region s8-01 --no-route-graph`.
+- Następny krok po zajęciu slotu heavy to `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region s8-01 --no-route-graph`.
 - Krok 3. Prywatny build s8-01 zakończony w 804,8 s. Wyeksportowano 64 chunki High i Low. Slot heavy zwolniony.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Następny krok to `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Wszystkie cztery bramki GIS przeszły 62/62; nawierzchnie 28/28. Kontrola pierwszego eksportu wykazała 50 ostrych ścian/skarp na innych krawędziach DDR. Szerokość skarpki zależy teraz od spadku i dostępnego miejsca. Test rozszerzono o nachylenie.
-- Następny krok po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region s8-01 --no-route-graph`.
+- Następny krok po zajęciu slotu heavy to `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region s8-01 --no-route-graph`.
 - Krok 5. Drugi prywatny build s8-01 zakończony w 846,0 s. Kontrola terenu wykazała 3 strome fragmenty skarpy wobec 50 w próbie. Ponownie wyeksportowano 64 chunki High i Low.
 - Następny krok to `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-s8-path-edge-s25/audyt_obrzezy.py artifacts/codex-s8-path-edge-s25/audyt-kafli.csv --baseline-s8 artifacts/codex-s8-path-edge-s25/pomiary-przed`.
 - Krok 6. Drugi eksport dał 0,045 m betonu na wszystkich 4 odcinkach. W przekroju 1 pomiar wykrył ujemną zakładkę skarpy z siatką 1 m o 0,0251 m. Zwiększono zapas zagłębienia stopy z 0,02 m do 0,06 m.
@@ -625,3 +625,5 @@
 - Następny krok to `pwsh -NoProfile -File artifacts/codex-s8-path-edge-s25/import-i-visual-qa.ps1`.
 - Krok 10. Prywatny import Unity Win64 High zakończony.
 - Następny krok to `pwsh scripts/visual-qa.ps1 -Scene World_s8-01_High -BuildTarget Win64 -Tier High -Pc -Width 1920 -Height 1080 -Neighbours none -Lighting clear -Cameras roundabout_01_above` i analogicznie dla overcast.
+- Krok 11. Obejrzano przed/po Win64 High w clear i overcast. Niezależny odbiór P2 dał PASS w obu pogodach. W clear widać ciemniejszą, miejscami kanciastą stopę skarpki. Testy i audyt są w raporcie. Przywrócono pliki zmienione ubocznie przez import, a prywatną geometrię pozostawiono do dyspozycji lidera.
+- Następny krok to `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-s8-path-edge-s25/WYNIKI.md'`. Lider może włączyć wskazane kafle do regeneracji i sprawdzić otwarte miejsca z kamery kierowcy.
