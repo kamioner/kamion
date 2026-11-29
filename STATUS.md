@@ -646,3 +646,5 @@
 - Następny krok po buildzie: `pwsh artifacts/codex-physics-val-s25/run-player.ps1 -Matrix`.
 - Krok 10. Pierwszy EditMode zgłosił 57 PASS i 1 FAIL, bo kontrola obrysu miała stałe pasmo dla poprzedniego eksportu. Kontrole EditMode i xUnit pobierają teraz front_swing z manifestu, z 1 mm wynikającym z zaokrąglenia generatora.
 - Następny krok po zakończeniu bieżącego Recover: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage EditMode` i `dotnet build tools/physics-runner -c Release`.
+- Krok 11. Build Win64 35967c434b udany (90 s, 307 018 759 B, 0 błędów, 6 ostrzeżeń), Boot + DrivingLab. Visual QA High clear/overcast: cztery pary obejrzane, niezależny visual-critic PASS. Kompilacja standardowych projektów .NET po zmianie testów udana.
+- Następny krok po macierzy runtime: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-physics-val-s25/player-analysis.py`.
