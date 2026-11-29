@@ -519,3 +519,7 @@
 
 - Krok 8. Budżety GIS 62/62 (67,48 s). Niezależny visual-critic: PASS. Raport i dowody w `artifacts/codex-settings-ui-s25/WYNIKI.md` oraz w katalogu artefaktów repo głównego.
 - Następny krok lidera: `git diff 03db9575a..codex-settings-ui-s25`, potem próba Boot → przypisanie klawisza i pada → cofanie Low/High w playerze #11.
+
+## codex-wiper-phase-s25
+- Baza: 12b912337. Przeczytano reguły, ADR 0142/0341/0355 i audyt HUD. Przed zmianą road film jest statyczny, a od strony kierowcy wyłączony.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier High -BuildTarget Win64 -Width 1920 -Height 1080 -Cameras cab-driver -Lighting clear -Rq rq_wet=1 -WiperPhase 0.25` (po zajęciu slotu heavy).
