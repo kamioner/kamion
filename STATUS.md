@@ -609,3 +609,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py -k cycle_edging`.
 - Krok 2. Test odtworzył 0,33 m betonu przed poprawką. Zewnętrzna ścianka na krawędzi DDR ma teraz 0,045 m, a stopa skarpki schodzi poniżej gruntu. Test obrzeży i skarp przeszedł w pięciu wariantach.
 - Następny krok po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region s8-01 --no-route-graph`.
+- Krok 3. Prywatny build s8-01 zakończony w 804,8 s. Wyeksportowano 64 chunki High i Low. Slot heavy zwolniony.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
