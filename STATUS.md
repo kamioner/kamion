@@ -558,3 +558,6 @@
 
 - Krok 1. Prześledzono B1, strażnika `--release` oraz źródła KNAV i KRTG. W katalogu Nav jest 108 plików `.bytes`. Zakazy skrętu wchodzą do KRTG, a dane przejazdów między kaflami są w osobnych zasobach JSON. KNAV zawiera również dane BDOT10k (R-P1-1).
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_export_odbl_derivative.py` po dodaniu eksportera i testu.
+
+- Krok 2. Dodano deterministyczny ZIP z oryginalnymi bajtami zasobów, manifestem SHA-256, opisem formatów i oficjalnym tekstem ODbL. Testy eksportera: 5/5 PASS, w tym powtórzenie po zmianie mtime i zachowanie starego ZIP po błędzie.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-odbl-derivative.py --output artifacts/codex-odbl-offer-s25/kamion-nav-local.zip` i cztery bramki GIS.
