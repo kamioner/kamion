@@ -562,3 +562,74 @@ def test_cycle_edge_neighbor_between_stations_has_no_overlap(cycle_edge_neighbor
         overlap = sum(Polygon(t[:, :2]).intersection(neighbor).area for t in triangles)
         assert overlap == pytest.approx(0.0, abs=1e-9)
 
+
+def test_cycle_batter_skips_invalid_terrain_without_changing_concrete():
+    path = box(2, 8, 14, 10)
+    hf = SimpleNamespace(x0=0, y1=16)
+    path_z = np.ones((17, 17))
+    ground = np.full_like(path_z, 0.72)
+
+    def build():
+        meshes = {}
+
+        def add(layer, mat, vertices, uv, triangles, **kwargs):
+            meshes[mat] = vertices[triangles]
+
+        PV._edges(SimpleNamespace(add=add), {"id": "ddr", "poly": path, "mat": "cycle_asphalt"},
+                  path_z, hf, ground=ground)
+        return meshes
+
+    before = build()
+    ground[:, :5] = np.nan
+    after = build()
+    np.testing.assert_array_equal(before["curb_concrete"], after["curb_concrete"])
+    grass = after["verge_grass"]
+    assert 0 < len(grass) < len(before["verge_grass"])
+    assert np.isfinite(grass).all()
+    assert grass[:, :, 0].min() >= 5
+
+
+def test_cycle_batter_skips_zero_length_span_but_keeps_concrete(monkeypatch):
+    path = Polygon([(2, 2), (14, 2), (14, 2), (14, 9), (2, 9)])
+    hf = SimpleNamespace(x0=0, y1=16)
+    path_z = np.ones((17, 17))
+    meshes = {}
+    # Keep the repeated station to exercise the edge emitter independently of simplification.
+    monkeypatch.setattr(PV, "_edge_keep", lambda points, *_: np.arange(len(points)))
+
+    def add(layer, mat, vertices, uv, triangles, **kwargs):
+        meshes[mat] = vertices[triangles]
+
+    PV._edges(SimpleNamespace(add=add), {"id": "ddr", "poly": path, "mat": "cycle_asphalt"},
+              path_z, hf, ground=path_z - 0.28)
+
+    assert len(meshes["curb_concrete"]) == 3 * (len(meshes["verge_grass"]) + 2)
+
+
+def test_cycle_batter_handles_collapsed_rays_on_occupied_surface():
+    # With zero clearance a ray collapses to its lip. GEOS reports an
+    # intersection with the occupied polygon, but returns an empty cut.
+    lip = np.array([[2.0, 2.0, 1.0], [4.0, 2.0, 1.0]])
+    outward = np.array([[0.0, -1.0], [0.0, -1.0]])
+    hf = SimpleNamespace(x0=0, y1=8)
+    ground = np.full((9, 9), 0.72)
+
+    toe, valid = PV._cycle_batter_toe(lip, outward, ground, hf, np.zeros(len(lip)), box(1, 2, 5, 4))
+
+    assert valid.all()
+    assert np.isfinite(toe).all()
+    np.testing.assert_array_equal(toe[:, :2], lip[:, :2])
+
+
+def test_cycle_batter_clamps_toe_to_grid_edges():
+    lip = np.array([[0.1, 4, 1], [0.1, 6, 1], [4, 7.9, 1], [6, 7.9, 1]])
+    outward = np.array([[-1, 0], [-1, 0], [0, 1], [0, 1]])
+    hf = SimpleNamespace(x0=0, y1=8)
+    ground = np.tile(np.arange(9) * 0.01, (9, 1))
+
+    toe, valid = PV._cycle_batter_toe(lip, outward, ground, hf, np.ones(len(lip)), occupied=None)
+
+    assert valid.all()
+    np.testing.assert_allclose(toe[:, :2], [[0, 4], [0, 6], [4, 8], [6, 8]])
+    np.testing.assert_allclose(toe[:, 2], np.array([0, 0, 0.04, 0.06]) - PV.CYCLE_BATTER_BURY_M)
+
