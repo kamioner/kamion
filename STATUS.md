@@ -578,3 +578,5 @@
 - Nastepny krok: Get-Content artifacts/codex-gis-7fail-s25/logs/export-seed-1.log -Tail 30
 - Krok 4. Raport fidelity C: roznice w overrides.yaml, roads/build_world.py i roads/meshing.py. Fizyczny chunk C 0_0 i NMT maja hashe zgodne z manifestem fali 15. Wyjsciow probe przerwano, bo blokada zapisu odciela pliki tymczasowe SciPy. Dwie proby z osobnymi plikami tymczasowymi sa uruchomione kolejno z seedami 1 i 2.
 - Nastepny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-gis-7fail-s25/compare-exports.py
+- Krok 5. Eksport w temp seed 1 zakonczony w 1463,2 s. Chunk High 0_0 powtorzyl eb7b36dc18a1...f6ae z logu fali 16; 44/64 hashy High rozni sie od manifestu fali 15. Test ADR 0096 z odczytem realnych manifestow z proby potwierdzil te sama rozbieznosc. Drugi eksport jest w toku.
+- Nastepny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-gis-7fail-s25/compare-exports.py
