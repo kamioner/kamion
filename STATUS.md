@@ -579,3 +579,8 @@
 
 - Krok 3. Python 140/140 PASS, w tym cztery bramki GIS. Dwie próbki zachowały bajty danych gry po usunięciu znaczników v2. Z eksportu wydzielono 1 433 samodzielne obrysy BDOT10k. Dodano ADR i raport w artifacts/codex-bdot-split-s25.
 - Następny krok lidera po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavMapSourceTests`, potem visual QA i eksport z Assets wydania.
+
+## codex-audio-peaks-s25
+
+- Krok 1. Odczytano zasady, ADR 0328/0329 i odniesienia z audytu. Lokalny pomiar 398 klipów wykazał 49 przekroczeń: 34 GPS i 15 syntezy, wszystkie jednorazowe. Bank zawiera 217 pętli.
+- Następny krok: uv run --no-project --with soundfile --with numpy --with scipy --with matplotlib --with pyloudnorm python tools/audio/limit_clip_peaks.py
