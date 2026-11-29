@@ -648,3 +648,5 @@
 - Następny krok po zakończeniu bieżącego Recover: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage EditMode` i `dotnet build tools/physics-runner -c Release`.
 - Krok 11. Build Win64 35967c434b udany (90 s, 307 018 759 B, 0 błędów, 6 ostrzeżeń), Boot + DrivingLab. Visual QA High clear/overcast: cztery pary obejrzane, niezależny visual-critic PASS. Kompilacja standardowych projektów .NET po zmianie testów udana.
 - Następny krok po macierzy runtime: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-physics-val-s25/player-analysis.py`.
+- Krok 12. Ponowiony standardowy xUnit 338/338 PASS w 45 s. Działający standardowy runner DLL zaliczył próbę hamowania 2/2 (16 kontroli), trwa powtórka pełnej macierzy. EditMode i player produkcyjny nadal serializowane w kolejce heavy.
+- Następny krok po macierzy runtime: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-physics-val-s25/player-analysis.py`.
