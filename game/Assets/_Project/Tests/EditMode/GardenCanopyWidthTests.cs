@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -65,15 +66,44 @@ namespace Game.Tests
         [Test]
         public void ImportedGardenWidthMatchesEverySerializedOptInRecord()
         {
-            var set = AssetDatabase.LoadAssetAtPath<WorldInstanceSet>("Assets/_Generated/World/bialystok-industrial-c/Instances.asset");
-            string repo = Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
-            string folder = Path.Combine(repo, "Data/raw/derived/bialystok-industrial-c/world");
-            if (set == null || !Directory.Exists(folder)) Assert.Ignore("Import the generated candidate world for this integration check");
-            var records = new List<GardenRecord>();
-            foreach (string file in Directory.GetFiles(folder, "instances_*.json"))
-                records.AddRange(JsonUtility.FromJson<InstanceRows>(File.ReadAllText(file)).instances
-                    .Where(r => r.tier == "high" && r.garden_canopy_width > 0f));
-            if (records.Count == 0) Assert.Ignore("Baseline has no garden width opt-in; candidate integration check requires ADR 0154 enabled");
+            // ADR 0163 stopped emitting this field. Import legacy records with the current importer and tree library.
+            const string json = @"{""instances"":[
+                {""p"":""tree_maple"",""v"":0,""e"":51,""n"":90,""z"":140,""h"":7,""yaw"":1.1,""lean"":0.04,""tier"":""high"",""garden_canopy_width"":1.35},
+                {""p"":""tree_birch"",""v"":0,""e"":62,""n"":94,""z"":141,""h"":8,""yaw"":0.6,""tier"":""high"",""garden_canopy_width"":1.20}
+            ]}";
+            string name = "GardenCanopyWidthTest-" + Guid.NewGuid().ToString("N");
+            string folder = "Assets/" + name;
+            string input = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Library", name + ".json"));
+            Assert.That(AssetDatabase.CreateFolder("Assets", name), Is.Not.Empty);
+            try
+            {
+                AssetDatabase.CreateFolder(folder, "Textures");
+                AssetDatabase.CreateFolder(folder, "Materials");
+                AssetDatabase.CreateFolder(folder + "/Materials", "Proto");
+                File.WriteAllText(input, json);
+                var importer = Type.GetType("Game.World.Import.InstanceImporter, Game.World.Import.Editor", true);
+                var resultType = Type.GetType("Game.World.Import.RegionImporter+Result, Game.World.Import.Editor", true);
+                var chunkType = Type.GetType("Game.World.Import.RegionImporter+Chunk, Game.World.Import.Editor", true);
+                var result = Activator.CreateInstance(resultType);
+                resultType.GetField("Region").SetValue(result, name);
+                resultType.GetField("Dir").SetValue(result, folder);
+                ((IList)resultType.GetField("Chunks").GetValue(result)).Add(Activator.CreateInstance(chunkType));
+                var set = (WorldInstanceSet)importer.GetMethod("Build").Invoke(null, new object[] { result, new List<string> { input }, null });
+                AssetDatabase.SaveAssetIfDirty(set);
+                AssertImportedWidths(AssetDatabase.LoadAssetAtPath<WorldInstanceSet>(folder + "/Instances.asset"),
+                    JsonUtility.FromJson<InstanceRows>(json).instances);
+            }
+            finally
+            {
+                File.Delete(input);
+                AssetDatabase.DeleteAsset(folder);
+            }
+        }
+
+        static void AssertImportedWidths(WorldInstanceSet set, GardenRecord[] records)
+        {
+            Assert.That(set, Is.Not.Null);
+            Assert.That(set.Count, Is.EqualTo(records.Length));
             Assert.That(set.matrices, Is.Empty, "new garden shapes must keep compact storage for every instance");
             Assert.That(set.positions.Length, Is.GreaterThan(0));
             Assert.That(set.rotations.Length, Is.EqualTo(set.Count * 4));

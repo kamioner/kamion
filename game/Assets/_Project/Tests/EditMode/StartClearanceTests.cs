@@ -236,10 +236,10 @@ namespace Game.Tests
         [TestCaseSource(nameof(RegionIds)), Category("WorldScenes")]
         public void ImportedScene_BakedSpawnIsTheImportersStart(string region)
         {
-            string scenePath = RegionScenes.ScenePathFor(region);
-            if (!File.Exists(Path.Combine(EditorTools.RepoRoot, "game", scenePath))) Assert.Ignore(region + ": scene not imported (" + scenePath + ")");
             var r = RegionCatalog.Load().Find(region);
             if (SkipCornerTile(r)) return;
+            string scenePath = RegionScenes.ScenePathFor(region);
+            if (!File.Exists(Path.Combine(EditorTools.RepoRoot, "game", scenePath))) Assert.Ignore(region + ": scene not imported (" + scenePath + ")");
             OpenWithCollision(scenePath);
             try
             {
@@ -283,10 +283,10 @@ namespace Game.Tests
         [TestCaseSource(nameof(RegionIds)), Category("WorldScenes")]
         public void ImportedScene_StartBoxIsFree_AndNothingStandsOnTheRouteAhead(string region)
         {
-            string scenePath = RegionScenes.ScenePathFor(region);
-            if (!File.Exists(Path.Combine(EditorTools.RepoRoot, "game", scenePath))) Assert.Ignore(region + ": scene not imported (" + scenePath + ")");
             var r = RegionCatalog.Load().Find(region);
             if (SkipCornerTile(r)) return;
+            string scenePath = RegionScenes.ScenePathFor(region);
+            if (!File.Exists(Path.Combine(EditorTools.RepoRoot, "game", scenePath))) Assert.Ignore(region + ": scene not imported (" + scenePath + ")");
             OpenWithCollision(scenePath);
             try
             {

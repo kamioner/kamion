@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
@@ -22,21 +23,22 @@ namespace Game.Tests
                 { "paint", new List<object>(new object[count]) }
             };
             var type = Type.GetType("Game.World.Import.WorldPbrMaterials, Game.World.Import.Editor", true);
-            // test-hygiene-s24: Channels() returns no channels at all when the material's texture set is not generated
-            // (Has() checks the PNGs in art-source/world/materials/<set>/<tier>, which are outside git - README there).
-            // A fresh worktree / main checkout has none, so both "true" cases failed there and the "false" cases passed
-            // without testing anything. Without the set the gate cannot be exercised: skip with the rebuild command.
-            var has = type.GetMethod("Has", BindingFlags.Static | BindingFlags.Public);
-            Assert.NotNull(has);
-            var probe = new Dictionary<string, object> { { "texture_set", "car_grime_clean" } };
-            if (!(bool)has.Invoke(null, new object[] { probe, "car_paint_blue" }))
-                Assert.Ignore("texture set car_grime_clean not generated in this checkout (outside git): " +
-                              "uv run --project tools/worldgen python art-source/world/materials/_src/build_all.py --only car_grime_clean");
-            var method = type.GetMethod("Channels", BindingFlags.Static | BindingFlags.Public);
+            var method = type.GetMethod("ChannelsIn", BindingFlags.Static | BindingFlags.NonPublic);
             Assert.NotNull(method);
-            var args = new object[] { def, id, false, false, false };
-            method.Invoke(null, args);
-            Assert.That((bool)args[3], Is.EqualTo(expected), "UV1 must survive baking only for the intended deposition materials");
+            string root = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Library", "CarPaintChannels-" + Guid.NewGuid()));
+            string tier = Path.Combine(root, set, "Medium");
+            Directory.CreateDirectory(tier);
+            try
+            {
+                // Channel selection checks file presence against the real materials spec without decoding the maps.
+                foreach (string map in new[] { "BaseColor", "MaskMap", "Normal", "Var" })
+                    File.WriteAllBytes(Path.Combine(tier, $"T_{set}_{map}.png"), Array.Empty<byte>());
+                var args = new object[] { def, id, root, false, false, false };
+                method.Invoke(null, args);
+                Assert.That((bool)args[3], Is.True, "UV0 proves the texture set was resolved for this case");
+                Assert.That((bool)args[4], Is.EqualTo(expected), "UV1 must survive baking only for the intended deposition materials");
+            }
+            finally { Directory.Delete(root, true); }
         }
 
         static void ApplyPearl(Material material, Vector3 linear)
