@@ -570,3 +570,6 @@
 
 - Krok 5. PadKeyboardInputTests w EditMode Win64 65/65. Obejrzano pary PC High clear i overcast. Niezależny visual-critic potwierdził PASS dla Boot i DrivingLab. Cofnięto formatowanie metadanych audio zapisane przez Unity oraz efekty uboczne w QualitySettings.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
+
+- Krok 6. Cztery zestawy GIS 62/62 w 73,03 s. WYNIKI.md, PNG, TSV, XML i logi w katalogu zadania i katalogu głównym artefaktów. Zweryfikowano SHA256 73 skopiowanych plików.
+- Następny krok lidera: `git diff main...codex-bindings-steer-row-s25` i odbiór obu kart w następnym buildzie Win64 po integracji.
