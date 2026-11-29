@@ -611,3 +611,5 @@
 - Następny krok po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region s8-01 --no-route-graph`.
 - Krok 3. Prywatny build s8-01 zakończony w 804,8 s. Wyeksportowano 64 chunki High i Low. Slot heavy zwolniony.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Wszystkie cztery bramki GIS przeszły 62/62; nawierzchnie 28/28. Kontrola pierwszego eksportu wykazała 50 ostrych ścian/skarp na innych krawędziach DDR. Szerokość skarpki zależy teraz od spadku i dostępnego miejsca. Test rozszerzono o nachylenie.
+- Następny krok po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u tools/worldgen/roads/build_world.py --region s8-01 --no-route-graph`.

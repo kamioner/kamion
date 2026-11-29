@@ -49,6 +49,8 @@ SETT_SURFACE = {"plaza_sett_lattice": "paving", "plaza_sett_red": "paving", "pla
 CYCLE_EDGED = {"cycle_red", "cycle_asphalt", "cycle_asphalt_red"}
 EDGED = {"yard_paving", "yard_behaton", "sidewalk_paving", "sidewalk_paving_red", "sidewalk_slabs"} | CYCLE_EDGED
 CYCLE_EDGE_FACE_M = 0.045  # WORKING_VALUE: allow GLB quantisation margin under the 50 mm limit
+CYCLE_BATTER_MAX_M = 1.5   # WORKING_VALUE: limit the extent of local verge grading
+CYCLE_BATTER_BURY_M = 0.02 # WORKING_VALUE: bury the toe past the terrain seam
 CELL = 4.0
 
 
@@ -471,6 +473,42 @@ def near_road(pts_xy, roads_poly, dist):
     return out
 
 
+def _cycle_batter_toe(lip, outward, ground, hf, occupied):
+    """Grade a verge from the bottom of the curb into the existing terrain."""
+    xy = lip[:, :2]
+    limit = np.full(len(lip), CYCLE_BATTER_MAX_M)
+    if occupied is not None:
+        rays = shapely.linestrings(np.stack([xy, xy + outward * limit[:, None]], axis=1))
+        hit = shapely.intersects(occupied, rays)
+        cut = shapely.intersection(occupied, rays[hit])
+        limit[hit] = np.maximum(0.0, shapely.distance(shapely.points(xy[hit]), cut) - 0.01)
+
+    def grade(run):
+        toe = xy + outward * run[:, None]
+        return sample_surface(ground, hf.x0, hf.y1, *toe.T, band="fine")
+
+    slope = S.VERGE_SKIRT_SLOPE
+    run = np.minimum(limit, S.PAVED_FLANGE * slope)
+    for _ in range(3):
+        depth = np.maximum(lip[:, 2] - grade(run), 0.0) + CYCLE_BATTER_BURY_M
+        run = np.minimum(limit, np.maximum(run, depth * slope))
+
+    # Reduce the reach where neighbouring normals converge and would fold the toe back at a corner.
+    along = np.diff(xy, axis=0)
+    for _ in range(3):
+        toe_along = np.diff(xy + outward * run[:, None], axis=0)
+        folded = np.einsum("ij,ij->i", along, toe_along) < 0.5 * np.einsum("ij,ij->i", along, along)
+        reduce = np.r_[folded, False] | np.r_[False, folded]
+        reduce[[0, -1]] = reduce[0] | reduce[-1]
+        if not reduce.any():
+            break
+        run[reduce] *= 0.5
+    base = np.minimum(lip[:, 2], grade(run)) - CYCLE_BATTER_BURY_M
+    # Where the toe reaches another hard surface, taper the verge into it at the target grade.
+    base = np.where(limit < CYCLE_BATTER_MAX_M, np.maximum(base, lip[:, 2] - run / slope), base)
+    return np.column_stack([xy + outward * run[:, None], base])
+
+
 def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied=None):
     """Outer edge: concrete edging strip (paving blocks) or flush flange (concrete / asphalt)."""
     if item.get("park_flush") is True:
@@ -554,18 +592,7 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied
             buf.add(layer, "curb_concrete" if edged else mat, V, UV, T, src=item["id"] + ":edge")
             if cycle_batter:
                 lip = rows[-1]
-                toe = lip[:, :2] + nout[keep] * (S.PAVED_FLANGE * S.VERGE_SKIRT_SLOPE)
-                # Avoid folding inside tight corners or extending across neighbouring hard surfaces.
-                edge_vec, toe_vec = np.diff(lip[:, :2], axis=0), np.diff(toe, axis=0)
-                folded = np.einsum("ij,ij->i", edge_vec, toe_vec) <= 0
-                blocked = np.r_[folded, False] | np.r_[False, folded]
-                blocked[[0, -1]] = blocked[0] | blocked[-1]
-                if occupied is not None:
-                    blocked |= shapely.intersects(occupied, shapely.linestrings(np.stack([lip[:, :2], toe], axis=1)))
-                toe[blocked] = lip[blocked, :2]
-                grade = sample_surface(ground, hf.x0, hf.y1, *toe.T, band="fine")
-                # Sink the foot below the conformed terrain and the former flange bottom.
-                base = np.minimum(grade, Z[keep] - S.PAVED_FLANGE) - CYCLE_EDGE_FACE_M
-                grass = np.vstack([lip, np.column_stack([toe, base])])
+                toe = _cycle_batter_toe(lip, nout[keep], ground, hf, occupied)
+                grass = np.vstack([lip, toe])
                 outer = T[T.min(axis=1) >= 2 * n] - 2 * n
                 buf.add(layer, "verge_grass", grass, grass[:, :2].copy(), outer, src=item["id"] + ":edge_batter")

@@ -514,4 +514,6 @@ def test_cycle_edging_meets_ground_with_shallow_concrete_face(drop):
     assert section.size
     assert section[:, :, 2].max() == pytest.approx(136.0 + S.EDGING_H - PV.CYCLE_EDGE_FACE_M)
     assert section[:, :, 2].min() < ground_z[0, 0]
+    normals = np.cross(section[:, 1] - section[:, 0], section[:, 2] - section[:, 0])
+    assert (np.abs(normals[:, 2]) / np.linalg.norm(normals, axis=1)).min() >= 0.85
 
