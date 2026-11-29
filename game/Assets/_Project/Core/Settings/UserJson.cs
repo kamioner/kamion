@@ -10,15 +10,53 @@ namespace Game.Core.Settings
     public static class UserJson
     {
         public static Dictionary<string, object> ReadObjectOrNull(string text)
+            => ReadObjectOrNull(text, false);
+
+        // Store the original JSON literals so an older writer can round-trip future values losslessly.
+        internal static Dictionary<string, object> ReadRawObjectOrNull(string text)
+            => ReadObjectOrNull(text, true);
+
+        static Dictionary<string, object> ReadObjectOrNull(string text, bool raw)
         {
             if (string.IsNullOrWhiteSpace(text)) return null;
             try
             {
-                var reader = new Reader(text);
+                var reader = new Reader(text, raw);
                 var result = reader.ReadValue(0) as Dictionary<string, object>;
                 return reader.AtEnd ? result : null;
             }
             catch (FormatException) { return null; }
+        }
+
+        internal static string WriteRawObject(Dictionary<string, object> document)
+        {
+            var output = new StringBuilder();
+            AppendObject(output, document, 0);
+            return output.ToString();
+        }
+
+        static void AppendObject(StringBuilder output, Dictionary<string, object> document, int indent)
+        {
+            output.Append('{');
+            bool first = true;
+            foreach (var field in document)
+            {
+                if (!first) output.Append(',');
+                first = false;
+                output.Append('\n').Append(' ', indent + 4).Append('"');
+                foreach (char c in field.Key)
+                {
+                    if (c == '"' || c == '\\') output.Append('\\').Append(c);
+                    else if (c < ' ' || char.IsSurrogate(c))
+                        output.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
+                    else output.Append(c);
+                }
+                output.Append("\": ");
+                if (field.Value is Dictionary<string, object> child) AppendObject(output, child, indent + 4);
+                else output.Append((string)field.Value);
+            }
+            if (!first) output.Append('\n').Append(' ', indent);
+            output.Append('}');
         }
 
         sealed class Reader
@@ -27,9 +65,10 @@ namespace Game.Core.Settings
             const int MaxDepth = 64;
             static readonly Regex Number = new Regex(@"\G-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?", RegexOptions.CultureInvariant);
             readonly string m_Text;
+            readonly bool m_Raw;
             int m_Index;
 
-            public Reader(string text) => m_Text = text;
+            public Reader(string text, bool raw) { m_Text = text; m_Raw = raw; }
             char Current => m_Index < m_Text.Length ? m_Text[m_Index] : '\0';
             public bool AtEnd { get { SkipWhitespace(); return m_Index == m_Text.Length; } }
 
@@ -37,6 +76,14 @@ namespace Game.Core.Settings
             {
                 if (depth > MaxDepth) throw new FormatException("JSON nesting too deep");
                 SkipWhitespace();
+                int start = m_Index;
+                object value = ReadToken(depth);
+                return m_Raw && !(value is Dictionary<string, object>)
+                    ? m_Text.Substring(start, m_Index - start) : value;
+            }
+
+            object ReadToken(int depth)
+            {
                 switch (Current)
                 {
                     case '{': return ReadObject(depth);
