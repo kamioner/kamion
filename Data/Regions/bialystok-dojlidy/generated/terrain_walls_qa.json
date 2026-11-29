@@ -1,99 +1,43 @@
 {
  "by_source": {
-  "skirt:path_asphalt": 3,
-  "skirt:yard_asphalt": 8,
+  "skirt:yard_asphalt": 3,
   "skirt:yard_slabs": 1
  },
- "count": 12,
- "max_m": 0.349,
- "p99_m": 0.349,
+ "count": 4,
+ "max_m": 0.328,
+ "p99_m": 0.328,
  "skirt_area": [
   {
-   "e": -200.1,
-   "exposed_m2": 0.242,
+   "e": -177.2,
+   "exposed_m2": 0.193,
    "mat": "yard_asphalt",
    "max_h": 0.328,
-   "n": -179.5,
+   "n": -165.5,
    "points": 2,
-   "run_m": 2.424,
+   "run_m": 3.034,
    "src": "bdot:e45bc697-6c66-4508-8e92-b38699141851:0#1:edge",
    "visible": true
   },
   {
-   "e": 269.0,
-   "exposed_m2": 0.189,
-   "mat": "yard_asphalt",
-   "max_h": 0.349,
-   "n": 903.8,
-   "points": 1,
-   "run_m": 1.516,
-   "src": "osm:way/325708383:0#0:edge",
-   "visible": true
-  },
-  {
-   "e": 165.9,
-   "exposed_m2": 0.174,
-   "mat": "yard_asphalt",
-   "max_h": 0.326,
-   "n": 914.5,
-   "points": 2,
-   "run_m": 1.568,
-   "src": "osm:way/325708381:0#0:edge",
-   "visible": true
-  },
-  {
-   "e": 217.7,
-   "exposed_m2": 0.172,
-   "mat": "path_asphalt",
-   "max_h": 0.343,
-   "n": 811.4,
-   "points": 2,
-   "run_m": 2.163,
-   "src": "bdot:ee5ea8a7-195c-11ed-a9a5-b8ca3aa2e5c2:0#0:edge",
-   "visible": true
-  },
-  {
-   "e": 611.6,
-   "exposed_m2": 0.078,
-   "mat": "yard_asphalt",
-   "max_h": 0.317,
-   "n": 665.8,
-   "points": 2,
-   "run_m": 0.916,
-   "src": "osm:way/431050809:0#0:edge",
-   "visible": true
-  },
-  {
    "e": -91.8,
-   "exposed_m2": 0.066,
+   "exposed_m2": 0.186,
    "mat": "yard_slabs",
    "max_h": 0.281,
    "n": 910.7,
    "points": 1,
-   "run_m": 1.686,
+   "run_m": 2.069,
    "src": "bdot:2BE4B432-6E61-1BF0-E053-CC2BA8C0D140:0#0:edge",
    "visible": true
   },
   {
-   "e": -127.8,
-   "exposed_m2": 0.052,
+   "e": -127.9,
+   "exposed_m2": 0.055,
    "mat": "yard_asphalt",
-   "max_h": 0.315,
-   "n": -154.9,
+   "max_h": 0.299,
+   "n": -154.8,
    "points": 1,
-   "run_m": 0.851,
+   "run_m": 0.951,
    "src": "bdot:e45bc697-6c66-4508-8e92-b38699141851:0#0:edge",
-   "visible": true
-  },
-  {
-   "e": 984.0,
-   "exposed_m2": 0.045,
-   "mat": "path_asphalt",
-   "max_h": 0.345,
-   "n": 921.5,
-   "points": 1,
-   "run_m": 1.096,
-   "src": "bdot:2BE4B432-F844-1BF0-E053-CC2BA8C0D140:0#1:edge",
    "visible": true
   }
  ],
@@ -113,30 +57,6 @@
  },
  "worst": [
   {
-   "e": 269.0,
-   "h": 0.349,
-   "kind": "skirt",
-   "mat": "yard_asphalt",
-   "n": 903.8,
-   "src": "osm:way/325708383:0#0:edge"
-  },
-  {
-   "e": 984.0,
-   "h": 0.345,
-   "kind": "skirt",
-   "mat": "path_asphalt",
-   "n": 921.5,
-   "src": "bdot:2BE4B432-F844-1BF0-E053-CC2BA8C0D140:0#1:edge"
-  },
-  {
-   "e": 211.3,
-   "h": 0.343,
-   "kind": "skirt",
-   "mat": "path_asphalt",
-   "n": 819.0,
-   "src": "bdot:ee5ea8a7-195c-11ed-a9a5-b8ca3aa2e5c2:0#0:edge"
-  },
-  {
    "e": -200.1,
    "h": 0.328,
    "kind": "skirt",
@@ -145,60 +65,20 @@
    "src": "bdot:e45bc697-6c66-4508-8e92-b38699141851:0#1:edge"
   },
   {
-   "e": 165.9,
-   "h": 0.326,
-   "kind": "skirt",
-   "mat": "yard_asphalt",
-   "n": 914.5,
-   "src": "osm:way/325708381:0#0:edge"
-  },
-  {
-   "e": 611.2,
-   "h": 0.317,
-   "kind": "skirt",
-   "mat": "yard_asphalt",
-   "n": 665.6,
-   "src": "osm:way/431050809:0#0:edge"
-  },
-  {
    "e": -177.2,
-   "h": 0.316,
+   "h": 0.319,
    "kind": "skirt",
    "mat": "yard_asphalt",
    "n": -165.5,
    "src": "bdot:e45bc697-6c66-4508-8e92-b38699141851:0#1:edge"
   },
   {
-   "e": -127.8,
-   "h": 0.315,
+   "e": -127.9,
+   "h": 0.299,
    "kind": "skirt",
    "mat": "yard_asphalt",
-   "n": -154.9,
+   "n": -154.8,
    "src": "bdot:e45bc697-6c66-4508-8e92-b38699141851:0#0:edge"
-  },
-  {
-   "e": 164.9,
-   "h": 0.31,
-   "kind": "skirt",
-   "mat": "yard_asphalt",
-   "n": 915.7,
-   "src": "osm:way/325708381:0#0:edge"
-  },
-  {
-   "e": 611.6,
-   "h": 0.309,
-   "kind": "skirt",
-   "mat": "yard_asphalt",
-   "n": 665.8,
-   "src": "osm:way/431050809:0#0:edge"
-  },
-  {
-   "e": 217.7,
-   "h": 0.293,
-   "kind": "skirt",
-   "mat": "path_asphalt",
-   "n": 811.4,
-   "src": "bdot:ee5ea8a7-195c-11ed-a9a5-b8ca3aa2e5c2:0#0:edge"
   },
   {
    "e": -91.8,
