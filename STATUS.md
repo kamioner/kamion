@@ -561,3 +561,6 @@
 
 - Krok 2. Odzyskano z poprzedniej sesji bazowe zrzuty obu kart i wyniki Boot (6/6) w trzech rozdzielczościach oraz kadr DrivingLab High clear. W 1920×1080 obie długie etykiety kierownicy mają 13–15 px, pozostałe widoczne przyciski 18 px.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting overcast -Width 1920 -Height 1080 -Cameras lab-overview` pod slotem heavy na bazowym kodzie.
+
+- Krok 3. Uzupełniono bazowy render DrivingLab High overcast. Podzielono klawiaturowy kompozyt kierownicy na dwa wiersze i rozszerzono istniejący test Boot o kontrolę układu obu kart.
+- Następny krok: `pwsh artifacts/codex-bindings-steer-row-s25/validate.ps1 -Phase after`.

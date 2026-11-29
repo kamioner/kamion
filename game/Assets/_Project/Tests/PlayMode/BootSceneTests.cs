@@ -38,7 +38,9 @@ namespace Game.Tests
             {
                 if (!string.IsNullOrEmpty(captureDir))
                 {
-                    capture = new RenderTexture(1920, 1080, 24);
+                    int width = int.Parse(System.Environment.GetEnvironmentVariable("KAMION_CAPTURE_WIDTH") ?? "1920");
+                    int height = int.Parse(System.Environment.GetEnvironmentVariable("KAMION_CAPTURE_HEIGHT") ?? "1080");
+                    capture = new RenderTexture(width, height, 24);
                     camera.targetTexture = capture;
                     camera.cullingMask |= 1 << 5;
                     SettingsUiCapture.UseCamera(settings, camera);
@@ -57,11 +59,13 @@ namespace Game.Tests
                 FindButton(bindings, "Klawiatura").onClick.Invoke();
                 yield return null;
                 Assert.IsTrue(bindings.GetComponentsInChildren<Text>().Any(t => t.text == "CZUŁOŚĆ KLAWIATURY"));
-                if (capture != null) SettingsUiCapture.Save(camera, capture, Path.Combine(captureDir, "boot-przypisania-klawiatura.png"));
+                AssertSteeringRows(bindings, 2, "Kierownica w lewo", "Kierownica w prawo");
+                if (capture != null) CaptureBindings(bindings, camera, capture, captureDir, "klawiatura");
                 FindButton(bindings, "Pad").onClick.Invoke();
                 yield return null;
                 Assert.IsTrue(bindings.GetComponentsInChildren<Text>().Any(t => t.text == "CZUŁOŚĆ PADA"));
-                if (capture != null) SettingsUiCapture.Save(camera, capture, Path.Combine(captureDir, "boot-przypisania-pad.png"));
+                AssertSteeringRows(bindings, 1, "Kierownica");
+                if (capture != null) CaptureBindings(bindings, camera, capture, captureDir, "pad");
                 FindButton(bindings, "Zamknij").onClick.Invoke();
                 yield return null;
                 Assert.IsTrue(bindings == null && settings != null, "back to Boot settings");
@@ -78,6 +82,41 @@ namespace Game.Tests
                     Object.Destroy(capture);
                 }
             }
+        }
+
+        static void AssertSteeringRows(InputBindingsPanel bindings, int buttonsPerRow, params string[] expectedRows)
+        {
+            var buttons = bindings.GetComponentsInChildren<Button>().Where(b => b.name == "Binding");
+            var steering = buttons.Where(b => b.transform.parent.name.StartsWith("Row Kierownica", System.StringComparison.Ordinal))
+                .GroupBy(b => b.transform.parent.name);
+            CollectionAssert.AreEqual(expectedRows.Select(row => $"Row {row}"), steering.Select(row => row.Key));
+
+            var throttleLabel = buttons.First(b => b.transform.parent.name == "Row Gaz").GetComponentInChildren<Text>();
+            foreach (var row in steering)
+            {
+                Assert.AreEqual(buttonsPerRow, row.Count(), row.Key);
+                foreach (var button in row)
+                {
+                    var label = button.GetComponentInChildren<Text>();
+                    Assert.AreEqual(throttleLabel.resizeTextMinSize, label.resizeTextMinSize, row.Key);
+                    Assert.AreEqual(throttleLabel.resizeTextMaxSize, label.resizeTextMaxSize, row.Key);
+                    Assert.GreaterOrEqual(label.rectTransform.rect.width, throttleLabel.rectTransform.rect.width, row.Key);
+                }
+            }
+        }
+
+        static void CaptureBindings(InputBindingsPanel bindings, Camera camera, RenderTexture capture, string directory, string tab)
+        {
+            SettingsUiCapture.Save(camera, capture, Path.Combine(directory, $"boot-przypisania-{tab}.png"));
+            var canvas = bindings.GetComponent<Canvas>();
+            Assert.AreEqual(capture.width, canvas.pixelRect.width);
+            Assert.AreEqual(capture.height, canvas.pixelRect.height);
+            var labels = bindings.GetComponentsInChildren<Button>().Where(b => b.name == "Binding")
+                .Select(b => (row: b.transform.parent.name, label: b.GetComponentInChildren<Text>()));
+            File.WriteAllLines(Path.Combine(directory, $"{tab}-font.tsv"),
+                new[] { $"# canvas={canvas.pixelRect.size}, scale={canvas.scaleFactor}, quality={QualitySettings.names[QualitySettings.GetQualityLevel()]}",
+                    "row\tcaption\tused_size\tmax_size\tmin_size\twidth\theight\tgenerated_visible" }
+                .Concat(labels.Select(x => $"{x.row}\t{x.label.text}\t{x.label.cachedTextGenerator.fontSizeUsedForBestFit}\t{x.label.resizeTextMaxSize}\t{x.label.resizeTextMinSize}\t{x.label.rectTransform.rect.width}\t{x.label.rectTransform.rect.height}\t{x.label.cachedTextGenerator.characterCountVisible}")));
         }
 
         static Button FindButton(Component root, string label) =>

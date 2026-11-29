@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using Game.Controls;
 using Game.UI.Layout;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace Game.UI
     /// <summary>
     /// Keyboard and gamepad bindings screen (ADR 0264), same flat dark-panel language as <see cref="ControlSettingsPanel"/>
     /// (Polish key labels and standard pad button abbreviations, <see cref="DrivingActionCatalog.GamepadControlLabel"/>).
-    /// Two pages (Klawiatura / Pad): feel steppers on top, then one row per action with its bindings; a binding button
+    /// Two pages (Klawiatura / Pad): feel steppers on top, then binding rows by action and composite part; a binding button
     /// starts interactive rebinding (Backspace or the pad's middle-right button cancels, 10 s timeout). Every change is
     /// saved at once through the callbacks. Closes itself when its owner (the settings panel) is destroyed.
     /// Focus (ADR 0265, review #131 P2-1): while open it is the top <see cref="UiFocus"/> owner, so the settings panel
@@ -261,17 +262,39 @@ namespace Game.UI
 
         void BindingRow(RectTransform parent, float colW, ref float y, DrivingActionDef def, InputAction action)
         {
-            var row = Row(parent, def.LabelPl, colW, ref y, 420f);
+            // Give each keyboard steering direction the same button space as other two-binding rows.
             var bindings = action.bindings;
-            // Buttons for the leaf bindings (composite parts are listed with their part: "w lewo" / "w prawo").
-            int count = 0;
-            for (int i = 0; i < bindings.Count; i++) if (!bindings[i].isComposite) count++;
+            var rows = Enumerable.Range(0, bindings.Count)
+                .Where(index => !bindings[index].isComposite)
+                .ToLookup(index => bindings[index].isPartOfComposite ? bindings[index].name ?? "" : null,
+                    StringComparer.OrdinalIgnoreCase);
+            if (rows.Count == 0)
+            {
+                Row(parent, def.LabelPl, colW, ref y, 420f);
+                return;
+            }
+            foreach (var row in rows)
+            {
+                string label = string.IsNullOrEmpty(row.Key) ? def.LabelPl : def.LabelPl + " " + PartLabel(row.Key);
+                BindingRow(parent, colW, ref y, label, action, row);
+            }
+        }
+
+        static string PartLabel(string part)
+        {
+            if (string.Equals(part, "negative", StringComparison.OrdinalIgnoreCase)) return "w lewo";
+            if (string.Equals(part, "positive", StringComparison.OrdinalIgnoreCase)) return "w prawo";
+            return part;
+        }
+
+        void BindingRow(RectTransform parent, float colW, ref float y, string rowLabel, InputAction action, IEnumerable<int> indices)
+        {
+            var row = Row(parent, rowLabel, colW, ref y, 420f);
+            int count = indices.Count();
             float x0 = 440f, w = Mathf.Max(120f, (colW - x0 - 12f - 8f * (count - 1)) / Mathf.Max(1, count));
             int n = 0;
-            for (int i = 0; i < bindings.Count; i++)
+            foreach (int index in indices)
             {
-                if (bindings[i].isComposite) continue;
-                int index = i;
                 var b = TextButton(row, "", () => BeginRebind(action, index));
                 Place((RectTransform)b.transform, new Vector2(x0 + n * (w + 8f), 6f), new Vector2(w, RowH - 20f));
                 var label = b.GetComponentInChildren<Text>();
@@ -299,10 +322,7 @@ namespace Game.UI
                     if (cachedText == null || cachedPath != binding.effectivePath)
                     {
                         cachedPath = binding.effectivePath;
-                        string part = binding.isPartOfComposite
-                            ? (string.Equals(binding.name, "negative", StringComparison.OrdinalIgnoreCase) ? "w lewo: " : "w prawo: ")
-                            : "";
-                        cachedText = part + ControlLabel(action, index, cachedPath);
+                        cachedText = ControlLabel(action, index, cachedPath);
                     }
                     label.text = cachedText;
                 });
