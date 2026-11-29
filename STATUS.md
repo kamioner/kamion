@@ -614,3 +614,7 @@
 - Następny krok po zapisaniu instrukcji i raportu: `Get-Content artifacts/codex-wave18-prep-s25/WYNIKI.md`.
 - Krok 4. Zapisano README z dwiema turami i kryteriami odbioru oraz WYNIKI.md. Skopiowano 5 plików dowodowych do wspólnego katalogu zadania i potwierdzono zgodność SHA-256. Unity i renderowanie po regeneracji pozostają UNVERIFIED.
 - Następny krok lidera po integracji: `pwsh -NoProfile -File scripts/new-agent-worktree.ps1 -Name regen-wave-18-s25 -Base main`.
+
+## codex-monument-notice-s25
+- Krok 1. Przeczytano zasady i ADR 0010–0012, 0022, 0261, 0320. Importer tworzy materiały z manifestu; wśród 338 definicji streetscape tylko monument_notice brakuje w manifeście Tykocina. Skan 128 GLB wykrył użycie tego ID w jednym wariancie oraz 63 rozbieżności SHA względem manifestu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streetscape/export_unity_materials.py` po dodaniu eksportera i obsługi brakujących definicji.
