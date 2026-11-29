@@ -658,3 +658,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok po zmianie filmu: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage verify`.
 - Krok 5. Nakładka osadu obu klas okienek reaguje na TwilightFactor nieba. Dodano test przywrócenia białego mnożnika dziennego i tłumienia po zmierzchu.
 - Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage verify`.
+- Krok 6. Obejrzano wszystkie pary renderów i wycinki II/IV. Nocny kontrast Michelsona krawędzi słupka 6,36% → 14,07%, różnica bezwzględna Y 0,001643 → 0,000405. Wnętrza szkieł w clear/overcast różnią się o maks. jeden kod RGB. Uzupełniono ADR 0340.
+- Następny krok: `Get-ChildItem artifacts/codex-mirror-night-s25/tests/*.xml` oraz `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu testów.

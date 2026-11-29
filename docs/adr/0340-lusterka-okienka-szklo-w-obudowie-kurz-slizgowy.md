@@ -197,3 +197,21 @@ EditMode Win64 z pełnym prefabem TRAKT zakończył się wynikiem 1524 zielonych
 Właściciel wybrał osobny przełącznik **Ustawienia → Lusterka → Dolne szkła (klasa IV)**, domyślnie włączony także dla dotychczasowych profili. Wybór zapisuje się w preferencjach HUD po „Zastosuj”. Podgląd układu pokazuje stan oczekujący.
 
 Wyłączenie chowa oba dolne szkła i wstrzymuje obie kamery klasy IV także przy rozglądaniu w kabinie. Szkła w modelu wracają wtedy do materiału bazowego, a tekstury renderowane są zwalniane. Lusterka klasy II, V i VI oraz kamera cofania działają według osobnych reguł.
+
+## Dopisek codex-mirror-night-s25 (2026-11-29) — osad w zmierzchu i w nocy
+
+Nakładka filmu w HUD używa `SkyModel.TwilightFactor` z aktywnego
+`EnvironmentLighting`. Ten współczynnik natężenia oświetlenia nieba
+(ADR 0062/0199) wynosi 1 za dnia. Dla RGB nakładki stosujemy pierwiastek
+współczynnika, a jej alfa zachowuje od 35% do 100% pierwotnej wartości,
+zależnie od tego samego mnożnika RGB. Dolna granica zostawia osłabione
+pochłanianie światła przez osad. Parametry wyglądu to `WORKING_VALUE`.
+Gdy nie ma modelu nieba, wybierany jest mnożnik dzienny. Działa dla
+lewego i prawego szkła klasy II oraz IV w istniejącym materiale uGUI.
+
+DrivingLab PC High, noc z mijania: dla krawędzi przedniego słupka naczepy
+w lewym okienku II kontrast Michelsona wzrósł z 6,36% do 14,07%,
+a bezwzględna różnica luminancji liniowej spadła z 0,001643 do 0,000405.
+Przy clear i overcast maksymalna różnica we wnętrzu szkieł wyniosła
+jeden kod kanału RGB. Metoda i PNG są w `artifacts/codex-mirror-night-s25/`.
+Czytelność w ruchu w playerze pozostaje `UNVERIFIED`.
