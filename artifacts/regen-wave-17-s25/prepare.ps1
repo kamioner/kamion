@@ -1,8 +1,11 @@
 [CmdletBinding(SupportsShouldProcess)]
 param()
 . "$PSScriptRoot/common.ps1"
-Write-Host 'Plan: audyt WN dla 54 kafli -> import istniejącego C -> High clear i overcast (przed).'
-if (-not $PSCmdlet.ShouldProcess($queue[0].tile, 'Przygotuj stan przed falą')) { return }
+Write-Host "Plan: audyt WN dla $($fullQueue.Count) kafli -> import istniejących GLB dla $($queue.Count) kafli -> High clear i overcast (przed)."
+if (-not $PSCmdlet.ShouldProcess(($queue.tile -join ', '), 'Przygotuj stan przed falą')) {
+    if ($WhatIfPreference) { & "$waveDir/vqa.ps1" -Phase before -WhatIf }
+    return
+}
 Initialize-WaveRuntime
 $lock = Enter-WaveLock 'prepare'
 try {

@@ -1,32 +1,54 @@
 # Regeneracja świata w fali 17 i reimport przed buildem #11
 
-Fala 17 przebudowuje [kafel C](queue.csv) po poprawce berberysu. Finał i reimport obejmują [54 kafle](queue-full.csv) z inwentarza fali 16. Regeneracja C i reimport są osobnymi krokami uruchamianymi na pierwszym planie.
+Fala 17 przebudowuje [cztery kafle](queue.csv) po poprawkach berberysu, pasa dzielącego S8 oraz tablic i latarni Tykocina. Finał i reimport obejmują [54 kafle](queue-full.csv) z inwentarza fali 16.
 
 ## Kolejność dla lidera
 
-1. W worktree fali 16 uruchom jej finał. Zintegruj wyniki i commity fali 16 oraz pakiet skryptów fali 17. Upewnij się, że wspólne GLB odpowiadają manifestom commitów, ponieważ ścieżka `Data/raw/derived` jest junctionem.
-2. Zintegruj `codex-berberis-glow-s25`, następnie `codex-car-weathering-s25` i `codex-contact-shadow-r2-s25`. Przed reimportem potrzebny jest też gotowy importer i zestaw źródłowy impostorów Ultra, zmiana kolizji placów oraz dane z `ground_base_extend_m` po falach 15 i 16. Sam reimport pobiera ustawienia i assety z checkoutu użytego do importu.
-3. Utwórz worktree `regen-wave-17-s25` z przygotowanego commita. Uruchom plan, potem przygotowanie. Przygotowanie importuje C z istniejących GLB, audytuje linie WN dla 54 kafli i zapisuje bazowe kadry.
+1. Sprawdź, czy przygotowany commit obejmuje finał fali 16, skrypty `codex-wave17-extend-s25` oraz zmiany z `codex-berberis-glow-s25`, `codex-car-weathering-s25`, `codex-contact-shadow-r2-s25`, `codex-critic-p2-s25` i `codex-review-fix-gen-s25`. Wspólne GLB pod junctionem `Data/raw/derived` muszą odpowiadać manifestom fali 16. Przed reimportem przygotuj też importer i zestaw źródłowy impostorów Ultra, zmianę kolizji placów oraz dane z `ground_base_extend_m` z fal 15 i 16.
+2. Utwórz worktree `regen-wave-17-s25` z przygotowanego commita. Sprawdź plan obu łańcuchów i wykonaj przygotowanie. Skrypt audytuje linie WN dla 54 kafli, importuje cztery kafle z istniejących GLB i zapisuje kadry bazowe.
 
    ```powershell
    pwsh -NoProfile -File scripts/new-agent-worktree.ps1 -Name regen-wave-17-s25 -Base main
    Set-Location .claude/worktrees/regen-wave-17-s25
    pwsh -NoProfile -File artifacts/regen-wave-17-s25/prepare.ps1 -WhatIf
-   pwsh -NoProfile -File artifacts/regen-wave-17-s25/chain.ps1 -Tile bialystok-industrial-c -WhatIf
+   pwsh -NoProfile -File artifacts/regen-wave-17-s25/chain.ps1 -Chain D -WhatIf
+   pwsh -NoProfile -File artifacts/regen-wave-17-s25/chain.ps1 -Chain B -WhatIf
    pwsh -NoProfile -File artifacts/regen-wave-17-s25/prepare.ps1
    ```
 
-4. Obejrzyj kadry bazowe, wykonaj falę 17 i uruchom finał.
+3. Obejrzyj kadry bazowe. Uruchom poniższe komendy w dwóch terminalach w tym samym worktree, każdą na pierwszym planie.
 
    ```powershell
-   pwsh -NoProfile -File artifacts/regen-wave-17-s25/chain.ps1 -Tile bialystok-industrial-c
+   # Terminal 1
+   pwsh -NoProfile -File artifacts/regen-wave-17-s25/chain.ps1 -Chain D
+   # Terminal 2
+   pwsh -NoProfile -File artifacts/regen-wave-17-s25/chain.ps1 -Chain B
+   ```
+
+   | Łańcuch | Kolejność kafli | Suma build_s (s) | Suma total_s (s) |
+   | --- | --- | ---: | ---: |
+   | D | `bialystok-industrial-c` → `tykocin` | 1867 | 2622 |
+   | B | `dk65-01` → `dk8-s8-jeroniki` | 1899 | 2615 |
+
+   Sumy pochodzą z `artifacts/regen-wave-16-s25/queue-full.csv`. Blokady łańcuchów dopuszczają do dwóch przebiegów `build_world` tej fali jednocześnie. Importy Unity są serializowane. Skrypty pobierają slot heavy dla generowania i dla importu.
+
+   Łańcuch używa `wgpy.cmd` i kolejno uruchamia `build_world --context`, daleki plan, eksport trasy, fidelity i import. Znacznik `.world` pozwala wznowić od importu, a `.done` od commita. Ponów ten sam łańcuch lub wybierz kafel przez `chain.ps1 -Tile <kafel>`. Po błędzie fidelity użyj `fidelity-resume.ps1 -Tile <kafel> -Chain <B|D>`. `redo-one.ps1 -Tile <kafel>` powtarza generowanie i import po naprawie wejść. `autocommit.ps1` zapisuje zaimportowane kafle.
+
+4. Po zakończeniu obu łańcuchów uruchom finał. Finał przelicza linki tras, graf i katalog, sprawdza szwy, WN i przeszkody dla 54 kafli, uruchamia cztery zestawy budżetowe i pełny `tests/gis`.
+
+   ```powershell
    pwsh -NoProfile -File artifacts/regen-wave-17-s25/final.ps1 -WhatIf
    pwsh -NoProfile -File artifacts/regen-wave-17-s25/final.ps1
    ```
 
-   Łańcuch używa `wgpy.cmd` i buduje C z `--context`, następnie uruchamia daleki plan, eksport trasy oraz fidelity z `--art artifacts/regen-wave-17-s25/fidelity/bialystok-industrial-c` we własnym worktree. `.world` wznawia od importu, a `.done` od commita. Po błędzie fidelity użyj `pwsh -NoProfile -File artifacts/regen-wave-17-s25/fidelity-resume.ps1 -Tile bialystok-industrial-c -Chain D`. `redo-one.ps1 -Tile bialystok-industrial-c` powtarza całą budowę po naprawie wejść. `autocommit.ps1` zapisuje zaimportowany kafel. Finał przelicza linki tras, graf i katalog, sprawdza szwy, WN i przeszkody dla wszystkich 54 kafli, uruchamia cztery zestawy budżetowe i pełny `tests/gis`.
+   W `C:\Users\matma\Documents\Claude\kamion\artifacts\regen-wave-17-s25\` porównaj raporty WN i przeczytaj audyty szwów oraz przeszkód. Obejrzyj pary PNG z `vqa/before/<kafel>/High-{clear,overcast}/` i `vqa/after/<kafel>/High-{clear,overcast}/`. Zapisz ocenę w STATUS.
 
-   W katalogu `C:\Users\matma\Documents\Claude\kamion\artifacts\regen-wave-17-s25\` porównaj raporty WN, przeczytaj audyty szwów i przeszkód oraz obejrzyj pary PNG z `vqa/before/bialystok-industrial-c/` i `vqa/after/bialystok-industrial-c/`. Obie fazy renderują PC High, clear i overcast, dla `stretch_04` i `g3a_rondo_bie_approach` (ADR 0049). Zapisz ocenę berberysu, cieni kontaktowych i wyglądu nawierzchni w STATUS.
+   | Kafel | Kamery PC High | Co sprawdzić |
+   | --- | --- | --- |
+   | `bialystok-industrial-c` | `stretch_04`, `g3a_rondo_bie_approach` | Berberys, cienie kontaktowe i nawierzchnia (ADR 0049) |
+   | `dk65-01` | `s8_corner_eye` | Pas dzielący przy ekranach S8 (ADR 0293) |
+   | `dk8-s8-jeroniki` | `route_s0159` | Pas dzielący z kamery na jezdni S8 w pobliżu szwu (ADR 0292) |
+   | `tykocin` | `czarniecki_pedestal_0320b`, `look_tykocin_plaza_se` | Tablice i latarnie na Rynku (ADR 0320) |
 5. Na tym samym worktree, po finale i zamknięciu Unity, uruchom reimport. Sceny i zasoby zostaną zebrane w tym projekcie, który następnie posłuży do buildu.
 
    ```powershell

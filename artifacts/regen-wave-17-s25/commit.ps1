@@ -27,7 +27,11 @@ try {
             $nav = "game/Assets/_Project/UI/Resources/CabDisplay/Nav/$id"
             $paths += "Data/Regions/$id/generated", "Data/Regions/$id/route_start.json",
                       "Data/SourceManifests/$id-far-field.manifest.json",
-                      "$nav.bytes", "$nav.bytes.meta", "${nav}_route.bytes", "${nav}_route.bytes.meta", 'art-source/world/props', 'art-source/world/signs', 'art-source/world/textures'
+                      "$nav.bytes", "$nav.bytes.meta", "${nav}_route.bytes", "${nav}_route.bytes.meta"
+        }
+        # Tylko kafel C eksportuje do art-source/world. Pozostałe mają biblioteki regionalne.
+        if ('bialystok-industrial-c' -cin $doneTiles) {
+            $paths += 'art-source/world/props', 'art-source/world/signs', 'art-source/world/textures'
         }
         $label = "kafle gotowe ($($doneTiles.Count))"
         $next = 'pwsh -NoProfile -File artifacts/regen-wave-17-s25/final.ps1'

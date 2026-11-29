@@ -1,12 +1,20 @@
 [CmdletBinding(SupportsShouldProcess, DefaultParameterSetName='Chain')]
 param(
-    [Parameter(ParameterSetName='Chain')][ValidateSet('D')][string]$Chain = 'D',
+    [Parameter(ParameterSetName='Chain')][ValidateSet('A','B','C','D','E')][string]$Chain,
     [Parameter(Mandatory, ParameterSetName='Tile')][string]$Tile
 )
 
 . "$PSScriptRoot/common.ps1"
-$plan = @(if ($Tile) { $queue | Where-Object tile -CEQ $Tile } else { $queue | Where-Object chain -EQ $Chain })
-if (-not $plan.Count) { throw "Kafel poza kolejką: $Tile" }
+$plan = @(if ($PSCmdlet.ParameterSetName -eq 'Tile') {
+    $queue | Where-Object tile -CEQ $Tile
+} else {
+    if (-not $Chain) { $Chain = $queue[0].chain }
+    $queue | Where-Object chain -EQ $Chain
+})
+if (-not $plan.Count) {
+    if ($Tile) { throw "Kafel poza kolejką: $Tile" }
+    throw "Brak kafli w łańcuchu $Chain."
+}
 foreach ($entry in $plan) {
     Write-Host "$($entry.chain) $($entry.tile): build_s=$($entry.build_s) total_s=$($entry.total_s) fala=$($entry.source_wave)"
 }
