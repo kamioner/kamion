@@ -624,3 +624,15 @@
 - Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'EdgeClosureImportTests|TreeImpostorImportTests|WorldPbrTintTests|FurnitureSignTests|FurniturePlinthTests'`, potem visual-qa High clear i overcast dla World_tykocin_High.
 - Krok 4. EditMode Win64 47/47. Visual QA High 4/4 PNG 1920×1080, clear i overcast, przegląd własny i visual-critic PASS w zakresie importu. Tablice renderują się w obu pogodach. Kadry przed pochodzą z archiwum fali 17.
 - Następny krok dla lidera po integracji: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High` z manifestem odpowiadającym GLB i po uzyskaniu slotu heavy.
+
+## codex-review-eve-s25 — zakres
+Przeczytano reguły i ustalono migawkę a9f793765, 9 scaleń od 14:30 CET.
+Następnie: git diff aea1ed63d a9f793765 -- tools/worldgen/streetscape artifacts/regen-wave-18-s25
+
+## codex-review-eve-s25 — weryfikacja
+163 testy zielone. Reprodukcje potwierdziły 0,160 m szczeliny, 0,430 m² nakładania skarpki DDR i akceptację wadliwego KRTG.
+Następnie: git diff aea1ed63d a9f793765 -- game/Assets/_Project/World/Import tools/worldgen/streetscape/export_unity_materials.py
+
+## codex-review-eve-s25 — przegląd zakończony
+REVIEW.md i WYNIKI.md: dwa P2 DDR, jeden P3 KRTG, 62/62 bramek GIS w 163/163 testach. Import materiałów sprawdzony statycznie.
+Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-review-eve-s25/repro.py
