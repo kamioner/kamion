@@ -539,3 +539,8 @@
 - Następny krok: git diff --check HEAD -- STATUS.md artifacts/codex-review-day28-s25
 - Krok 5. Zapisano REVIEW.md i WYNIKI.md: 4 P2 oraz 2 P3. Dowody również w głównym katalogu artefaktów. Zakres zmian pozostaje raportowy.
 - Następny krok (lider): git show codex-review-day28-s25:artifacts/codex-review-day28-s25/REVIEW.md
+
+## codex-review-fix-scripts-s25
+
+- Krok 1. Przeczytano zasady, ADR-y pomiaru, importu i luster oraz reprodukcje #1, #2 i #4. Baza `39b97b2be` ma kod i zasoby identyczne z `main@bdd841b51`. Różnica w porównaniu drzew dotyczy `HANDOVER.md`.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting clear -WideGlass off` pod slotem heavy, następnie poprawki i regresje.
