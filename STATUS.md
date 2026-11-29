@@ -646,3 +646,7 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok po poprawce: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py`.
 - Krok 3. Zasięg betonu i skarpki ograniczono dla pełnych odcinków po uproszczeniu. Skrócona skarpka dochodzi do gruntu. Testy nawierzchni 37/37 PASS.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-trailer-contact-s25
+- Krok 1. Przeczytano reguły, ADR 0021 i 0050 oraz CRITIC.md. Generator naczepy ma sześć pivotów zawieszenia i korzysta z promienia fizycznego do spłaszczenia opon. Caster ciągnika może korzystać z tych samych danych.
+- Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage before`.
