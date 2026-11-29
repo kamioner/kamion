@@ -595,3 +595,6 @@
 
 - [krok 1] Zebrano 3 raporty i sprawdzono w kodzie przypisania, menu Boot, lusterka, klakson, mokrą szybę, kamery i paczkę ODbL.
 - Następny krok po opracowaniu instrukcji: `git diff --check`.
+
+- [krok 2] Dodano 12 kroków odbioru, pięć prób audio i link z JAK-GRAC-PC.md; ścieżkę do ustawień lusterek przeniesiono do menu startowego zgodnie z kodem.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

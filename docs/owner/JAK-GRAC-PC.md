@@ -1,5 +1,7 @@
 # Jak grać w Kamion na PC (Windows) — instrukcja dla właściciela i testerów
 
+[Lista kontrolna odbioru buildu #11](ODBIOR-11.md)
+
 Stan kodu: `origin/main` z 16.11.2026, wieczór (sesja 23, po scaleniu streamingu `int-stream-s23`). Wszystko poniżej jest wyczytane z kodu i skryptów; źródło każdego
 przypisania klawisza, przycisku, osi i argumentu (`ścieżka:linia`) jest w komentarzu na dole pliku. Czego nie dało się
 ustalić z kodu, oznaczono **UNVERIFIED**. Liczby wydajności i wymagań to **WORKING_VALUE** (niezmierzone na klasach D74).
