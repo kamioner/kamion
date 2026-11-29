@@ -629,3 +629,4 @@
 - Krok 1. Baza `a9f7937658e3cfb343dc8b75972732d3682242cf` zgodna z lokalnym main w chwili startu. Przeczytano reguły projektu i ADR 0294, 0340, 0341, 0355. Wybrano PC High Win64 oraz kamery kabiny, zestawu i lusterek.
 - Następny krok: `pwsh -File artifacts/codex-cab-critic-s25/run.ps1` (slot heavy, prefab, visual-qa, testy GIS).
 - Krok 2. Generator TRAKT zakończył się TRUCK_RESULT: OK. Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Width 1920 -Height 1080 -Lighting clear.
+- Krok 3. Przebieg ośmiu wariantów visual-qa zakończony, zapisano 27 PNG. Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
