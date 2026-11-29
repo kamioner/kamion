@@ -690,3 +690,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - codex-review-night-fix-s25. PlayMode przed zmianą odtworzył brak plamy podpory i siłę 0,85 mimo 0 trafień. Pierwszy render ujawnił brak aktualnego prefabu ciągnika. Ograniczono literał testowy do zakresu deserializatora Unity. Następny krok: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 all.
 
 - codex-review-night-fix-s25. Wyjściowe High clear/overcast zapisane i obejrzane. EditMode odtworzył obniżenie schematu 9 → 1 dla obu źródeł zapisu, a PlayMode odtworzył oba błędy cienia. Następny krok w bieżącym przebiegu: Invoke-Phase after, następnie Test-Gis w verify.ps1.
+
+- codex-review-night-fix-s25. Po poprawce Win64 EditMode 53/53 i PlayMode 29/29. Trzy testy castera z markerem GC.Alloc przeszły. Obejrzano cztery PNG i mapy różnic w High clear/overcast. Następny krok w verify.ps1: Test-Gis.
