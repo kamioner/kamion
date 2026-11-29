@@ -558,3 +558,6 @@
 
 - Krok 1. Przeczytano zasady i ADR-y 0264, 0265, 0283, 0051. Każda etykieta kompozytu powtarza kierunek na przycisku, a cztery przyciski dzielą dostępne miejsce.
 - Następny krok: `pwsh artifacts/codex-bindings-steer-row-s25/validate.ps1 -Phase before`.
+
+- Krok 2. Odzyskano z poprzedniej sesji bazowe zrzuty obu kart i wyniki Boot (6/6) w trzech rozdzielczościach oraz kadr DrivingLab High clear. W 1920×1080 obie długie etykiety kierownicy mają 13–15 px, pozostałe widoczne przyciski 18 px.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting overcast -Width 1920 -Height 1080 -Cameras lab-overview` pod slotem heavy na bazowym kodzie.
