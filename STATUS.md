@@ -561,3 +561,6 @@
 
 - Krok 2. Odzyskano XML pierwszego EditMode bez TRAKT: 1608 PASS, 150 pominięć i 0 błędów. Odtworzono prefab w tym worktree generatorem TruckAssetBuilder (`TRUCK_RESULT: OK`).
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-skipped-tests-s25/run-validation.ps1 -Phase before`.
+
+- Krok 3. Sklasyfikowano 139 pominięć referencyjnych w 9 grupach. XML sprzed odtworzenia TRAKT wykazuje 28 dodatkowych pominięć na brak prefabu, materiałów lub innych zasobów ciężarówki. Potwierdzono pięć kafli `noStart` i wycofanie emisji `garden_canopy_width` w ADR 0163.
+- Następny krok po zakończeniu przebiegu przed: `Get-Content artifacts/codex-skipped-tests-s25/before/exit-codes.txt`, potem zmiany testów noStart, kanałów lakieru i importu starszego JSON-u.
