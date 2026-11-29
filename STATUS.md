@@ -632,3 +632,5 @@
 - Następny krok: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter StartupPersistence` pod slotem heavy z logami bazowymi.
 - Krok 3. Regresje bazowe: EditMode 8/14, PlayMode 7/11. Naprawiono walidację JSON i kopię `.bad` przypisań, zachowanie dostrojonych pól, odczyt ustawień PC oraz odrzucanie niefinitywnych celów i nieznanych identyfikatorów zapisanej trasy.
 - Następny krok: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter 'StartupPersistence|PcSettingsTests|PadKeyboardInputTests|HudRedesign0283Tests|NavVoicePlayer0328Tests'` pod slotem heavy.
+- Krok 4. Win64 po zmianie: EditMode 136/136, PlayMode 17/17. Kompilacja współdzielonego Sim .NET: 0 błędów i 0 ostrzeżeń.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene Boot -BuildTarget Win64 -Tier High -Pc -Lighting clear` i analogiczny overcast, a następnie cztery testy GIS przez wgpy pod slotem heavy.
