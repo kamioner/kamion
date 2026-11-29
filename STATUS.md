@@ -628,3 +628,7 @@
 ## codex-review-eve-s25 — zakres
 Przeczytano reguły i ustalono migawkę a9f793765, 9 scaleń od 14:30 CET.
 Następnie: git diff aea1ed63d a9f793765 -- tools/worldgen/streetscape artifacts/regen-wave-18-s25
+
+## codex-review-eve-s25 — weryfikacja
+163 testy zielone. Reprodukcje potwierdziły 0,160 m szczeliny, 0,430 m² nakładania skarpki DDR i akceptację wadliwego KRTG.
+Następnie: git diff aea1ed63d a9f793765 -- game/Assets/_Project/World/Import tools/worldgen/streetscape/export_unity_materials.py
