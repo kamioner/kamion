@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Reflection;
 using Game.Core;
 using Game.Rendering;
@@ -161,6 +162,16 @@ namespace Game.Tests
                 var mesh = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
                 Assert.That(mesh.subMeshCount, Is.EqualTo(1));
                 Assert.That(mesh.GetIndexCount(0), Is.EqualTo(84u));
+
+                var strengths = new List<Vector2>();
+                mesh.GetUVs(1, strengths);
+                Assert.That(strengths.Exists(uv => uv.y > 0f), Is.True);
+                box.enabled = false;
+                Physics.SyncTransforms();
+                caster.Refresh();
+                Assert.That(caster.LastHits, Is.Zero);
+                mesh.GetUVs(1, strengths);
+                Assert.That(strengths, Is.All.Matches<Vector2>(uv => uv.y == 0f));
             }
             finally
             {
@@ -170,6 +181,72 @@ namespace Game.Tests
             }
             yield return null;
         }
+
+#if UNITY_EDITOR
+        [Test]
+        public void TrailerContactShadow_CoversFeetAtGroundAndClearsWhenStowed()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Generated/Trailer/Trailer_Curtainsider_Art.prefab");
+            Assert.That(prefab, Is.Not.Null, "Run TrailerAssetBuilder.BuildBatch first");
+            var position = Vector3.up * 100f;
+            var surface = new GameObject("Landing gear shadow test surface");
+            var root = Object.Instantiate(prefab, position, Quaternion.identity);
+            bool oldGlobal = ContactShadowCaster.GlobalEnabled;
+            try
+            {
+                surface.transform.position = position;
+                var box = surface.AddComponent<BoxCollider>();
+                box.size = new Vector3(10f, 1f, 30f);
+                box.center = Vector3.down * 0.5f;
+                var visuals = root.GetComponent<TrailerVisuals>();
+                var caster = root.GetComponent<ContactShadowCaster>();
+                caster.groundMask = 1 << surface.layer;
+                ContactShadowCaster.GlobalEnabled = true;
+                var model = VehicleDataAsset.LoadDefault().CreateTrailer();
+                var gear = model.Def.landingGear;
+                Assert.That(visuals.legs, Has.Length.EqualTo(2));
+                Physics.SyncTransforms();
+
+                void CheckPose(float footHeight, bool casts)
+                {
+                    foreach (var foot in visuals.legs)
+                    {
+                        var p = foot.localPosition;
+                        p.y = footHeight;
+                        foot.localPosition = p;
+                    }
+                    caster.Refresh();
+                    var mesh = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
+                    var vertices = mesh.vertices;
+                    var strengths = new List<Vector2>();
+                    mesh.GetUVs(1, strengths);
+                    foreach (var foot in visuals.legs)
+                    {
+                        var center = foot.localPosition;
+                        bool found = false;
+                        for (int i = 0; i < vertices.Length; i++)
+                        {
+                            var v = vertices[i];
+                            if (strengths[i].y > 0f && Mathf.Abs(v.x - center.x) < 0.35f && Mathf.Abs(v.z - center.z) < 0.4f)
+                                found = true;
+                        }
+                        Assert.That(found, Is.EqualTo(casts), foot.name);
+                    }
+                }
+
+                CheckPose((float)gear.raisedFootY, false);
+                CheckPose((float)gear.loweredFootY, true);
+                CheckPose((float)gear.raisedFootY, false);
+            }
+            finally
+            {
+                Object.Destroy(root);
+                Object.Destroy(surface);
+                ContactShadowCaster.GlobalEnabled = oldGlobal;
+            }
+        }
+#endif
 
         [UnityTest]
         public IEnumerator ContactShadowRefresh_SameTopology_ZeroGcAlloc_AndResizes()

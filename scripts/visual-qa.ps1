@@ -57,6 +57,8 @@ param(
     [ValidateSet('', '0', '1', '2')] [string]$Aniso = '',
     # D84 cab-view-s24: move the truck + trailer to region-local E,N with a compass heading (e.g. a roundabout ring)
     [string]$TruckPose = '',
+    # DrivingLab: preview a detached trailer resting on its landing gear.
+    [switch]$ParkedTrailer,
     # D84 cab-view-s24: TSV of mirror heads / windscreen top edge vs the cab-view frames (Editor/VisualQA/CabViewQa.cs)
     [string]$CabViewAudit = '',
     # Steering handwheel angle in degrees (+ = clockwise / right turn, matching VehicleVisuals.LateUpdate).
@@ -98,6 +100,7 @@ if ($EnvDump) { $qaArgs += @('-qaEnvDump', '1') }
 if ($Pc) { $qaArgs += @('-qaPcTiers', '1') }
 if ($Aniso) { $qaArgs += @('-qaAniso', $Aniso) }
 if ($TruckPose) { $qaArgs += @('-qaTruckPose', $TruckPose) }
+if ($ParkedTrailer) { $qaArgs += @('-qaParkedTrailer', '1') }
 if ($CabViewAudit) { $qaArgs += @('-qaCabViewAudit', [IO.Path]::GetFullPath($CabViewAudit, (Get-Location).Path)) }
 if ($SteerDeg -ne '') { $qaArgs += @('-qaSteerDeg', $SteerDeg) }
 if ($PSBoundParameters.ContainsKey('WiperPhase')) { $qaArgs += @('-qaWiperPhase', $WiperPhase.ToString([cultureinfo]::InvariantCulture)) }

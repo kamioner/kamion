@@ -221,6 +221,41 @@ namespace Game.Tests
             Assert.IsNull(PcSettingsJson.TryParse("{ broken", null));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void Downgrade_TwoSavesKeepFutureValuesAndSchema(bool fromBackup)
+        {
+            var store = new PcSettingsStore(m_Dir);
+            const string future = "{\"schemaVersion\":9,\"fpsCap\":75,\"graphicsTier\":\"future-tier\"," +
+                "\"volumes\":{\"master\":0.4,\"futureChannel\":0.25},\"extra\":[9007199254740993,1e400]}";
+            File.WriteAllText(fromBackup ? store.BackupPath : store.FilePath, future);
+            var data = store.Load(out var report);
+            Assert.That(report.FromNewerVersion, Is.True);
+            Assert.That(data.fpsCap, Is.EqualTo(75));
+            Assert.That(data.volumes.master, Is.EqualTo(0.4f));
+            data.fpsCap = 120;
+            store.Save(data);
+            store = new PcSettingsStore(m_Dir);
+            data = store.Load(out _);
+            Assert.That(data.fpsCap, Is.EqualTo(120));
+            data.fpsCap = 144;
+            data.volumes.master = 0.5f;
+            store.Save(data);
+
+            foreach (string path in new[] { store.FilePath, store.BackupPath })
+            {
+                string json = File.ReadAllText(path);
+                var document = UserJson.ReadObjectOrNull(json);
+                Assert.That(document["schemaVersion"], Is.EqualTo(9d));
+                Assert.That(document["graphicsTier"], Is.EqualTo("future-tier"));
+                var volumes = (Dictionary<string, object>)document["volumes"];
+                Assert.That(volumes["futureChannel"], Is.EqualTo(0.25d));
+                Assert.That(json, Does.Contain("9007199254740993").And.Contain("1e400"));
+                Assert.That(document["fpsCap"], Is.EqualTo(path == store.FilePath ? 144d : 120d));
+                Assert.That(volumes["master"], Is.EqualTo(path == store.FilePath ? 0.5d : 0.4d));
+            }
+        }
+
         // ------------------------------------------------------------------ out of range -> defaults
 
         [Test]

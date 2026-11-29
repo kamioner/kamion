@@ -8,6 +8,7 @@ using Game.Platform;
 using Game.Rendering;
 using Game.UI;
 using Game.UI.Driving;
+using Game.Vehicle.Physics;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using Game.Vehicle.Runtime;
@@ -39,12 +40,40 @@ namespace Game.Editor.VisualQA
             var trailer = lab.trailer.transform;
             Vector3 previousTruck = truck.position, previousTrailer = trailer.position;
             DrivingLabSceneBuilder.PlaceVehiclesForPreview(lab.vehicle.Data, truck, trailer);
+            if (EditorTools.Arg("-qaParkedTrailer", "") == "1")
+                PrepareParkedTrailerPreview(lab, truck, trailer);
             if (!lab.AttachLabVehicleCameras() &&
                 PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(truck.gameObject) == TruckAssetBuilder.PrefabPath)
                 TruckAssetBuilder.AddControlCameras(truck);
 
             Debug.Log($"[VISUALQA] DrivingLab serialized refs tractor={hadVehicleRef} trailer={hadTrailerRef}; " +
                 $"tractor {previousTruck:F3} -> {truck.position:F3}, trailer {previousTrailer:F3} -> {trailer.position:F3}");
+        }
+
+        static void PrepareParkedTrailerPreview(DrivingLabBootstrap lab, Transform truck, Transform trailer)
+        {
+            var model = lab.vehicle.Data.CreateTrailer();
+            _ = new CombinationModel(lab.vehicle.Data.CreateModel(), model, false);
+            CombinationPlacement.Parked(model, DrivingLabLayout.Spawn, Quaternion.identity, out var position, out var rotation);
+            trailer.SetPositionAndRotation(position, rotation);
+            truck.position += Vector3.forward * 14f;
+            var visuals = trailer.GetComponent<TrailerVisuals>();
+            for (int i = 0; i < visuals.wheelPivots.Length; i++)
+                visuals.wheelPivots[i].localPosition = model.Wheels[i].HardpointLocal.ToUnity() - Vector3.up * (float)model.Wheels[i].S;
+            foreach (var leg in visuals.legs)
+            {
+                var p = leg.localPosition;
+                p.y = (float)model.Def.landingGear.loweredFootY;
+                leg.localPosition = p;
+            }
+            Vector3 feet = (visuals.legs[0].position + visuals.legs[1].position) * 0.5f;
+            var view = new GameObject("Parked trailer side").AddComponent<ControlCamera>();
+            view.id = "lab-parked-supports";
+            view.transform.SetPositionAndRotation(feet + new Vector3(4.8f, 0.75f, -1.8f),
+                Quaternion.LookRotation(new Vector3(-4.8f, -0.55f, 1.8f)));
+            var camera = view.GetComponent<Camera>();
+            camera.fieldOfView = 42f;
+            camera.enabled = false;
         }
 
         public static void RenderControlCameras()

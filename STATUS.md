@@ -674,3 +674,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - codex-cab-critic2-s25. PlayMode Win64, exit 0. Następny krok obejrzeć dowody i zapisać CRITIC.md.
 - codex-cab-critic2-s25. Render spoczynku w pojedynczym przebiegu FOV 70, do porównania z horn-pressed. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/compare.ps1.
 - codex-cab-critic2-s25. Odbiór zakończony PASS w DrivingLab. Obejrzano 37 PNG, 35 z parą referencyjną. GIS 62/62 i PlayMode 10/10, slot heavy wolny. Zapisano CRITIC.md i dowody. Dla lidera: git log --oneline main..codex-cab-critic2-s25, następnie próba nocnego cofania w playerze #11.
+
+- codex-review-night-fix-s25. Przeczytano zasady, ADR 0010, 0021, 0051, 0261, 0270 i przegląd 1cee5dfd5. Dodano reprodukcje oraz kadr pod odpiętą naczepą. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-review-night-fix-s25.
