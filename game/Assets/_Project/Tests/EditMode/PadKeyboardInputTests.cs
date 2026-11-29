@@ -346,20 +346,54 @@ namespace Game.Tests
             StringAssert.Contains("\"name\":\"negative\",", a);
         }
 
-        [Test]
-        public void GamepadLabels_GenericPositions_NoMakerGlyphs()
-        {
-            var banned = new[] { "Xbox", "PlayStation", "PS", "Cross", "Circle", "Square", "Triangle", "Nintendo" };
-            foreach (var d in DrivingActionCatalog.All)
-                foreach (var p in d.Gamepad)
-                {
-                    string l = DrivingActionCatalog.GamepadControlLabel(p);
-                    Assert.IsFalse(l.StartsWith("<"), "translated: " + p);
-                    foreach (var b in banned) StringAssert.DoesNotContain(b, l, p);
-                    Assert.AreNotEqual("A", l); Assert.AreNotEqual("B", l); Assert.AreNotEqual("X", l); Assert.AreNotEqual("Y", l);
-                }
-            Assert.AreEqual("—", DrivingActionCatalog.GamepadControlLabel(""));
-        }
+        [TestCase("<Keyboard>/leftArrow", "Strzałka w lewo")]
+        [TestCase("<Keyboard>/rightArrow", "Strzałka w prawo")]
+        [TestCase("<Keyboard>/upArrow", "Strzałka w górę")]
+        [TestCase("<Keyboard>/downArrow", "Strzałka w dół")]
+        [TestCase("<Keyboard>/space", "Spacja")]
+        [TestCase("<Keyboard>/LeftShift", "Lewy Shift")]
+        [TestCase("<Keyboard>/rightCtrl", "Prawy Ctrl")]
+        [TestCase("<Keyboard>/AltGr", "Prawy Alt")]
+        [TestCase("<Keyboard>/enter", "Enter")]
+        [TestCase("<Keyboard>/escape", "Esc")]
+        [TestCase("<Keyboard>/tab", "Tab")]
+        [TestCase("<Keyboard>/backspace", "Backspace")]
+        [TestCase("<Keyboard>/numpad0", "0 (num.)")]
+        [TestCase("<Keyboard>/numpad9", "9 (num.)")]
+        [TestCase("<Keyboard>/numpadEnter", "Enter (num.)")]
+        [TestCase("<Keyboard>/numpadPlus", "+ (num.)")]
+        [TestCase("<Keyboard>/numpadPeriod", "Separator (num.)")]
+        [TestCase("<Keyboard>/z", null)]
+        [TestCase("<Keyboard>/1", null)]
+        [TestCase("<Keyboard>/comma", null)]
+        [TestCase("<Keyboard>/f12", null)]
+        [TestCase("", "—")]
+        public void KeyboardLabels_PolishNamesOrKeyboardLayoutFallback(string path, string expected) =>
+            Assert.AreEqual(expected, DrivingActionCatalog.KeyboardControlLabel(path));
+
+        [TestCase("<Gamepad>/buttonSouth", "A")]
+        [TestCase("<Gamepad>/buttonEast", "B")]
+        [TestCase("<Gamepad>/buttonWest", "X")]
+        [TestCase("<Gamepad>/buttonNorth", "Y")]
+        [TestCase("<Gamepad>/leftShoulder", "LB")]
+        [TestCase("<Gamepad>/rightShoulder", "RB")]
+        [TestCase("<Gamepad>/leftTrigger", "LT")]
+        [TestCase("<Gamepad>/rightTrigger", "RT")]
+        [TestCase("<Gamepad>/leftStick/x", "lewa gałka (poziomo)")]
+        [TestCase("<Gamepad>/rightStick", "prawa gałka")]
+        [TestCase("<Gamepad>/rightStickPress", "wciśnięcie prawej gałki")]
+        [TestCase("<Gamepad>/rightStick/up", "prawa gałka w górę")]
+        [TestCase("<Gamepad>/dpad/left", "krzyżak w lewo")]
+        [TestCase("<Gamepad>/dpad/right", "krzyżak w prawo")]
+        [TestCase("<Gamepad>/dpad/up", "krzyżak w górę")]
+        [TestCase("<Gamepad>/dpad/down", "krzyżak w dół")]
+        [TestCase("<Gamepad>/select", "środkowy lewy przycisk")]
+        [TestCase("<Gamepad>/start", "środkowy prawy przycisk")]
+        [TestCase("<DualSenseGamepadHID>/Cross", "A")]
+        [TestCase("<XInputController>/unrecognized", "unrecognized")]
+        [TestCase("", "—")]
+        public void GamepadLabels_StandardPositionsAndPolishNames(string path, string expected) =>
+            Assert.AreEqual(expected, DrivingActionCatalog.GamepadControlLabel(path));
 
         // ---------------------------------------------------------------- bindings file
 
@@ -459,7 +493,7 @@ namespace Game.Tests
                 Assert.AreEqual("<Gamepad>/rightTrigger", a.EffectivePath(G, DrivingActionCatalog.Throttle, 0));
                 Assert.AreEqual("", a.SaveOverrides(), "no overrides at start");
 
-                a.SetOverride(K, DrivingActionCatalog.Throttle, 0, "<Keyboard>/i");
+                a.SetOverride(K, DrivingActionCatalog.Throttle, 0, "<Keyboard>/numpad1");
                 a.SetOverride(G, DrivingActionCatalog.ShiftUp, 0, "<Gamepad>/buttonSouth");
                 var store = InputBindingsStore.Defaults(f);
                 store.Tuning.StickExponent = 2.2f;
@@ -468,8 +502,10 @@ namespace Game.Tests
 
                 Assert.IsTrue(b.LoadOverrides(loaded.OverridesJson));
                 Assert.AreEqual(2.2f, loaded.Tuning.StickExponent, 1e-6f);
-                Assert.AreEqual("<Keyboard>/i", b.EffectivePath(K, DrivingActionCatalog.Throttle, 0));
+                Assert.AreEqual("<Keyboard>/numpad1", b.EffectivePath(K, DrivingActionCatalog.Throttle, 0));
                 Assert.AreEqual("<Gamepad>/buttonSouth", b.EffectivePath(G, DrivingActionCatalog.ShiftUp, 0));
+                Assert.AreEqual("1 (num.)", DrivingActionCatalog.KeyboardControlLabel(b.EffectivePath(K, DrivingActionCatalog.Throttle, 0)));
+                Assert.AreEqual("A", DrivingActionCatalog.GamepadControlLabel(b.EffectivePath(G, DrivingActionCatalog.ShiftUp, 0)));
                 Assert.AreEqual("<Keyboard>/upArrow", b.EffectivePath(K, DrivingActionCatalog.Throttle, 1), "other bindings untouched");
 
                 b.ResetToDefaults();

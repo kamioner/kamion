@@ -184,41 +184,124 @@ namespace Game.Controls
             return null;
         }
 
-        /// <summary>
-        /// Generic Polish name of a gamepad control (no maker's button glyphs or letters: positions only, so the same
-        /// text fits Xbox- and PlayStation-style pads). Unknown paths are returned without the layout prefix.
-        /// </summary>
+        static readonly System.Collections.Generic.Dictionary<string, string> s_KeyboardLabels =
+            new System.Collections.Generic.Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
+            {
+                ["leftArrow"] = "Strzałka w lewo",
+                ["rightArrow"] = "Strzałka w prawo",
+                ["upArrow"] = "Strzałka w górę",
+                ["downArrow"] = "Strzałka w dół",
+                ["space"] = "Spacja",
+                ["enter"] = "Enter",
+                ["escape"] = "Esc",
+                ["tab"] = "Tab",
+                ["backspace"] = "Backspace",
+                ["leftShift"] = "Lewy Shift",
+                ["rightShift"] = "Prawy Shift",
+                ["shift"] = "Shift",
+                ["leftCtrl"] = "Lewy Ctrl",
+                ["rightCtrl"] = "Prawy Ctrl",
+                ["ctrl"] = "Ctrl",
+                ["leftAlt"] = "Lewy Alt",
+                ["rightAlt"] = "Prawy Alt",
+                ["altGr"] = "Prawy Alt",
+                ["alt"] = "Alt",
+                ["leftMeta"] = "Lewy klawisz systemowy",
+                ["leftWindows"] = "Lewy klawisz systemowy",
+                ["leftApple"] = "Lewy klawisz systemowy",
+                ["leftCommand"] = "Lewy klawisz systemowy",
+                ["rightMeta"] = "Prawy klawisz systemowy",
+                ["rightWindows"] = "Prawy klawisz systemowy",
+                ["rightApple"] = "Prawy klawisz systemowy",
+                ["rightCommand"] = "Prawy klawisz systemowy",
+                ["contextMenu"] = "Menu kontekstowe",
+                ["pageUp"] = "Strona w górę",
+                ["pageDown"] = "Strona w dół",
+                ["home"] = "Początek",
+                ["end"] = "Koniec",
+                ["insert"] = "Insert",
+                ["delete"] = "Delete",
+                ["capsLock"] = "Caps Lock",
+                ["numLock"] = "Num Lock",
+                ["printScreen"] = "Zrzut ekranu",
+                ["scrollLock"] = "Scroll Lock",
+                ["pause"] = "Pauza",
+                ["anyKey"] = "Dowolny klawisz",
+                ["mediaPlayPause"] = "Odtwórz / wstrzymaj",
+                ["mediaRewind"] = "Przewiń wstecz",
+                ["mediaForward"] = "Przewiń do przodu",
+                ["numpad0"] = "0 (num.)",
+                ["numpad1"] = "1 (num.)",
+                ["numpad2"] = "2 (num.)",
+                ["numpad3"] = "3 (num.)",
+                ["numpad4"] = "4 (num.)",
+                ["numpad5"] = "5 (num.)",
+                ["numpad6"] = "6 (num.)",
+                ["numpad7"] = "7 (num.)",
+                ["numpad8"] = "8 (num.)",
+                ["numpad9"] = "9 (num.)",
+                ["numpadEnter"] = "Enter (num.)",
+                ["numpadPlus"] = "+ (num.)",
+                ["numpadMinus"] = "- (num.)",
+                ["numpadMultiply"] = "* (num.)",
+                ["numpadDivide"] = "/ (num.)",
+                ["numpadPeriod"] = "Separator (num.)",
+                ["numpadEquals"] = "= (num.)",
+            };
+
+        /// <summary>Polish key name, or null to keep the keyboard layout's display name for letters and symbols.</summary>
+        public static string KeyboardControlLabel(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return "—";
+            return s_KeyboardLabels.TryGetValue(ControlName(path), out string label) ? label : null;
+        }
+
+        /// <summary>Polish pad labels with A/B/X/Y by position. Unknown paths are shown without the layout prefix.</summary>
         public static string GamepadControlLabel(string path)
         {
             if (string.IsNullOrEmpty(path)) return "—";
-            int slash = path.IndexOf('/');
-            string c = slash >= 0 ? path.Substring(slash + 1) : path;
-            switch (c)
+            string control = ControlName(path);
+            switch (control.ToLowerInvariant())
             {
-                case "buttonSouth": return "przycisk dolny";
-                case "buttonEast": return "przycisk prawy";
-                case "buttonWest": return "przycisk lewy";
-                case "buttonNorth": return "przycisk górny";
-                case "leftShoulder": return "lewy bumper";
-                case "rightShoulder": return "prawy bumper";
-                case "leftTrigger": return "lewy spust";
-                case "rightTrigger": return "prawy spust";
+                case "buttonsouth": case "a": case "cross": return "A";
+                case "buttoneast": case "b": case "circle": return "B";
+                case "buttonwest": case "x": case "square": return "X";
+                case "buttonnorth": case "y": case "triangle": return "Y";
+                case "leftshoulder": return "LB";
+                case "rightshoulder": return "RB";
+                case "lefttrigger": return "LT";
+                case "righttrigger": return "RT";
+                case "dpad": return "krzyżak";
                 case "dpad/up": return "krzyżak w górę";
                 case "dpad/down": return "krzyżak w dół";
                 case "dpad/left": return "krzyżak w lewo";
                 case "dpad/right": return "krzyżak w prawo";
-                case "leftStick": return "lewa gałka";
-                case "rightStick": return "prawa gałka";
-                case "leftStick/x": return "lewa gałka (poziomo)";
-                case "leftStick/y": return "lewa gałka (pionowo)";
-                case "rightStick/x": return "prawa gałka (poziomo)";
-                case "rightStick/y": return "prawa gałka (pionowo)";
-                case "leftStickPress": return "wciśnięcie lewej gałki";
-                case "rightStickPress": return "wciśnięcie prawej gałki";
+                case "leftstick": return "lewa gałka";
+                case "rightstick": return "prawa gałka";
+                case "leftstick/x": return "lewa gałka (poziomo)";
+                case "leftstick/y": return "lewa gałka (pionowo)";
+                case "rightstick/x": return "prawa gałka (poziomo)";
+                case "rightstick/y": return "prawa gałka (pionowo)";
+                case "leftstick/up": return "lewa gałka w górę";
+                case "leftstick/down": return "lewa gałka w dół";
+                case "leftstick/left": return "lewa gałka w lewo";
+                case "leftstick/right": return "lewa gałka w prawo";
+                case "rightstick/up": return "prawa gałka w górę";
+                case "rightstick/down": return "prawa gałka w dół";
+                case "rightstick/left": return "prawa gałka w lewo";
+                case "rightstick/right": return "prawa gałka w prawo";
+                case "leftstickpress": return "wciśnięcie lewej gałki";
+                case "rightstickpress": return "wciśnięcie prawej gałki";
                 case "select": return "środkowy lewy przycisk";
                 case "start": return "środkowy prawy przycisk";
-                default: return c;
+                default: return control;
             }
+        }
+
+        static string ControlName(string path)
+        {
+            int slash = path.IndexOf('/');
+            return path.StartsWith("<", System.StringComparison.Ordinal) && slash >= 0 ? path.Substring(slash + 1) : path;
         }
     }
 }
