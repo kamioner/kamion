@@ -175,6 +175,27 @@ namespace Game.World.Import
                 r.Materials[kv.Key] = CreateMaterial(r, kv.Key, m, roadAsphalt);
             }
 
+            // A chunk can be regenerated before its manifest is published. Use the exported Python
+            // definitions only for referenced IDs absent from the manifest, preserving region overrides.
+            var streetscapeCatalog = new Lazy<Dictionary<string, object>>(() => Obj(Parse(File.ReadAllText(
+                Path.Combine(repo, "art-source", "world", "materials", "streetscape_materials.json")))));
+            Material ResolveMaterial(string id)
+            {
+                if (string.IsNullOrEmpty(id)) return null;
+                if (r.Materials.TryGetValue(id, out var material)) return material;
+                if (r.MaterialDefs.ContainsKey(id)
+                    || !(streetscapeCatalog.Value.Get(id) is Dictionary<string, object> def)
+                    || def.Get("collision") is true)
+                    return null;
+
+                material = CreateMaterial(r, id, def, roadAsphalt);
+                r.MaterialDefs.Add(id, def);
+                r.MaterialSurface.Add(id, Str(def.Get("surface")));
+                r.Materials.Add(id, material);
+                Debug.Log($"[IMPORT] {region}: material '{id}' resolved from streetscape catalog");
+                return material;
+            }
+
             // ---- chunks ----
             string srcDir = Path.Combine(repo, "Data", "raw", "derived", region, "world");
             var chunkDefs = Arr(manifest.Get("chunks"));
@@ -204,7 +225,7 @@ namespace Game.World.Import
                 GlbReader high = null;
                 GlbReader High() { if (high == null) { CheckSha(r, highFile, ch.Sha256, region); high = GlbReader.Load(highFile); } return high; }
                 foreach (var tier in tiers)
-                    BakeVisual(r, ch, tier == "High" ? High() : low, tier,
+                    BakeVisual(r, ch, tier == "High" ? High() : low, tier, ResolveMaterial,
                         // Low content keeps LOD0 buildings (docks, openings) near the start route: that is where the
                         // player is; elsewhere LOD1 prisms (ADR 0012).
                         tier != "High" && DistanceToRoute(ch, r.RouteEN) <= LowBuildingsLod0M ? High().Find("buildings") : null);
@@ -713,7 +734,8 @@ namespace Game.World.Import
         static readonly string[] k_LowLayers = { "road", "bridge", "markings", "paved", "plot_ground", "buildings_lod1", "furniture", "plots", "wires", "water", "banks", "rail_lod1", "rail_lod2", "rail_crossing" };   // plot_ground: ADR 0114; banks: ADR 0213; rail_*: ADR 0217 (Low GLB has no rail_lod0)
         static readonly string[] k_HighLayers = { "road", "bridge", "markings", "paved", "plot_ground", "buildings", "buildings_lod1", "furniture", "plots", "wires", "water", "banks", "rail_lod0", "rail_lod1", "rail_lod2", "rail_crossing" };   // plots: ADR 0124; rail_*: ADR 0217
 
-        static void BakeVisual(Result r, Chunk ch, GlbReader g, string tier, GlbReader.MeshNode extraBuildingsLod0 = null)
+        static void BakeVisual(Result r, Chunk ch, GlbReader g, string tier,
+            Func<string, Material> resolveMaterial, GlbReader.MeshNode extraBuildingsLod0)
         {
             string assetPath = $"{r.Dir}/Meshes/{tier}/chunk_{ch.Id}.asset";
             AssetDatabase.DeleteAsset(assetPath);
@@ -763,8 +785,8 @@ namespace Game.World.Import
                 for (int i = 0; i < mats.Length; i++)
                 {
                     string id = nd.Primitives[i].Material;
-                    r.Materials.TryGetValue(id ?? "", out var mm);
-                    mats[i] = WorldMaterialValidation.Require(mm, $"{r.Region}/{ch.Id}/{tier}/{layer}, material '{id}', slot {i}");
+                    mats[i] = WorldMaterialValidation.Require(resolveMaterial(id),
+                        $"{r.Region}/{ch.Id}/{tier}/{layer}, material '{id}', slot {i}");
                     if (id != null && r.MaterialDefs.TryGetValue(id, out var def))
                     {
                         if (def.Get("texture") != null) uv = true;

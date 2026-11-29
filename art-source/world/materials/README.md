@@ -81,3 +81,10 @@ puts the street render next to the CC0 photo of Rondo Bieżeństwa.
 | `_src/sets_scan.py` | scan processing: de-lighting, flattening, hue/albedo calibration, Frankot-Chellappa height, texture bombing, block segmentation, hybrids |
 | `_src/render_test.py` | Blender control renders |
 | `materials_spec.json` | contract for the engine integration (packing, slots, UV scale, tiers) |
+# Definicje materiałów streetscape dla importera Unity
+
+`streetscape_materials.json` jest eksportem `M` z `tools/worldgen/streetscape/materials.py`.
+Importer czyta go, gdy siatka odwołuje się do materiału pominiętego w manifeście regionu.
+Przy zmianie `M` odśwież katalog poleceniem
+`cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streetscape/export_unity_materials.py`.
+Test GIS `test_unity_streetscape_materials.py` sprawdza zgodność ID i definicji.
