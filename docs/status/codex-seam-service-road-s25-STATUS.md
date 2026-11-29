@@ -9,3 +9,6 @@
 
 - Audyt zapisanych grafów dał 27 dróg, 0 FAIL, 1 UWAGA i 9 PRZEJŚCIE. Obejrzano plan PNG na ortofoto GUGiK z zapisanym wariantem oraz proponowanym położeniem zapory. Uzupełniono ADR 0292.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-seam-service-road-s25/audit-candidate.py`
+
+- OSM potwierdza wspólny węzeł 10743238068. Przywrócenie dojazdu dzieli drogę 245695246 w Porosłach i zmienia położenie jej zapory. Skorygowano reprodukcję, która pierwotnie używała niedzielonej drogi. Poprawiony test regresji przeszedł (1 passed).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-seam-service-road-s25/audit-candidate.py`

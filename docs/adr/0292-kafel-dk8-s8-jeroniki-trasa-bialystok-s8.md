@@ -114,6 +114,8 @@ w Knyszyńskiej i 29,913 m w Porosłach. Brak odcinka w grafie Porosłów wynika
 
 Porosły zachowują dojazd przy następnej regeneracji grafu. Autorskie cofnięcie zapory wg ADR 0295
 (`world_edge.authored.json`) ustawia ją 16 m od szwu zamiast domyślnych 23,930 m (80% długości dojazdu).
+Przywrócenie wspólnego węzła OSM `10743238068` dzieli drogę mieszkalną `245695246`, dlatego w modelu zapór
+trzeba odtworzyć oba waye razem.
 Model 2D daje po przesunięciu 7,789 m do najbliższej zapory, na `245695246` (poprzednio 0 m).
 Test GIS odtwarza oba warianty. Import i kontrola renderu wymagają przebudowanej geometrii.
 
