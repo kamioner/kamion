@@ -176,6 +176,43 @@ namespace Game.Tests
             foreach (var n in QualityTiers.Names) Assert.IsTrue(PcTierTable.TryParse(n, out _), n);
         }
 
+        [TestCase(PcTier.Low, 2)]
+        [TestCase(PcTier.Medium, 1)]
+        [TestCase(PcTier.High, 1)]
+        [TestCase(PcTier.Ultra, 0)]
+        public void TreeImpostorMipLimit_AppliesPcBiasAndRestoresPlatformDefaults(PcTier tier, int expectedBias)
+        {
+            const string group = PcGraphicsTiers.TreeImpostorAlbedoGroup;
+            Assert.IsTrue(TextureMipmapLimitGroups.HasGroup(group));
+            int previousLevel = QualitySettings.GetQualityLevel();
+            try
+            {
+                PcGraphicsTiers.ForceEnabled = false;
+                Assert.IsTrue(PcGraphicsTiers.Apply(tier));
+                AssertUsesGlobalLimit(QualitySettings.GetTextureMipmapLimitSettings(group));
+
+                PcGraphicsTiers.ForceEnabled = true;
+                Assert.IsTrue(PcGraphicsTiers.Apply(tier));
+                var pc = QualitySettings.GetTextureMipmapLimitSettings(group);
+                Assert.AreEqual(TextureMipmapLimitBiasMode.OverrideGlobalLimit, pc.limitBiasMode);
+                Assert.AreEqual(expectedBias, pc.limitBias);
+
+                PcGraphicsTiers.RestoreEditorState();
+                AssertUsesGlobalLimit(QualitySettings.GetTextureMipmapLimitSettings(group));
+            }
+            finally
+            {
+                PcGraphicsTiers.RestoreEditorState();
+                QualitySettings.SetQualityLevel(previousLevel, false);
+            }
+        }
+
+        static void AssertUsesGlobalLimit(TextureMipmapLimitSettings settings)
+        {
+            Assert.AreEqual(TextureMipmapLimitBiasMode.OffsetGlobalLimit, settings.limitBiasMode);
+            Assert.AreEqual(0, settings.limitBias);
+        }
+
         [Test]
         public void EditorPreview_AppliesAndRestoresQualitySettings()
         {

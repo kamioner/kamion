@@ -834,15 +834,36 @@ namespace Game.World.Import
             }
             ti.filterMode = FilterMode.Trilinear;
             ti.anisoLevel = forestEdge ? 8 : (text ? 4 : 2);
-            ti.maxTextureSize = farAtlas && !linear ? 4096 : file.StartsWith("impostor_tree_") ? (linear ? ImpostorNormalMaxSize : ImpostorMaxSize) : 2048;
+            bool treeImpostor = file.StartsWith("impostor_tree_", StringComparison.Ordinal);
+            ti.maxTextureSize = farAtlas && !linear ? 4096 : treeImpostor ? (linear ? ImpostorNormalMaxSize : ImpostorMaxSize) : 2048;
             // explicit: NPOT atlases with npotScale None are stored uncompressed (ADR 0025). Tree impostors are power-of-two
-            // since impostor-rebake-s24 (4096 x 1024 strip, _n 2048 x 512): the PC max size (2048) gives a 2x supersampled
-            // 2048 x 512 copy at the old memory (the 1536 x 384 strip used to be stretched up to 2048 x 512).
-            ti.npotScale = file.StartsWith("impostor_tree_") ? ImpostorNpotScale : TextureImporterNPOTScale.ToNearest;
+            // since impostor-rebake-s24 (4096 x 1024 strip, _n 2048 x 512).
+            ti.npotScale = treeImpostor ? ImpostorNpotScale : TextureImporterNPOTScale.ToNearest;
             ti.textureCompression = TextureImporterCompression.Compressed;
+            if (treeImpostor && !linear)
+            {
+                ti.GetSourceTextureWidthAndHeight(out int sourceWidth, out _);
+                const string group = Game.Rendering.PcGraphicsTiers.TreeImpostorAlbedoGroup;
+                if (sourceWidth == 4096)
+                {
+                    ti.mipmapLimitGroupName = group;
+                    ti.ignoreMipmapLimit = false;
+                    ti.SetPlatformTextureSettings(new TextureImporterPlatformSettings
+                    {
+                        name = "Standalone", overridden = true, maxTextureSize = 4096,
+                        format = TextureImporterFormat.DXT5, crunchedCompression = false,
+                    });
+                }
+                else if (ti.mipmapLimitGroupName == group)
+                {
+                    // A regenerated atlas can become smaller while retaining its existing importer.
+                    ti.mipmapLimitGroupName = string.Empty;
+                    ti.ClearPlatformTextureSettings("Standalone");
+                }
+            }
             ti.SetPlatformTextureSettings(new TextureImporterPlatformSettings
             {
-                // impostor atlases: 4096 x 1024 source -> 2048 x 512 on the phone, as on PC (ADR 0023)
+                // impostor atlases: 4096 x 1024 source -> 2048 x 512 on the phone (ADR 0023)
                 // plot_kit (ADR 0114): one 2048 atlas carries every fence / garden texture of the house plots
                 name = "Android", overridden = true, maxTextureSize = (file.StartsWith("impostor_") && !linear) || file.StartsWith("plot_kit") ? 2048 : 1024,
                 format = text ? TextureImporterFormat.ASTC_4x4 : TextureImporterFormat.ASTC_6x6,
