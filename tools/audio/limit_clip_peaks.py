@@ -1,0 +1,138 @@
+"""Correct PCM16 WAV one-shots above -1 dBTP using a fresh clip_audit.py CSV."""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from scipy.ndimage import minimum_filter1d, uniform_filter1d
+from scipy.signal import resample_poly
+
+from clip_audit import AUDIO, db, integrated, k_weight, true_peak
+
+
+CEILING_DBTP = -1.0
+PROCESS_DBTP = -1.10  # Margin for PCM quantization and differences between interpolators.
+GPS_MIN_LUFS = -16.5  # ADR 0328 target minus 0.5 LU.
+GPS_REPAIR_LUFS = -16.45  # Small margin above the lower bound for existing quiet clips.
+GPS_MAX_TRIM_DB = 0.15
+LOOKAHEAD_S = 0.003
+RELEASE_S = 0.030
+
+
+def amplitude(db_value: float) -> float:
+    return 10 ** (db_value / 20)
+
+
+def lookahead_gain(oversampled: np.ndarray, rate: int, ceiling: float) -> np.ndarray:
+    # Each group covers the interval from one source sample to the next.
+    peaks = np.abs(oversampled).reshape(-1, 16, oversampled.shape[1]).max(axis=(1, 2))
+    required = ceiling / np.maximum(ceiling, peaks)
+    lookahead = round(LOOKAHEAD_S * rate)
+    envelope = minimum_filter1d(required, size=2 * lookahead + 1, mode="nearest")
+    release = np.exp(-1 / (RELEASE_S * rate))
+    previous = 1.0
+    for i, needed in enumerate(envelope):
+        previous = min(needed, 1 - (1 - previous) * release)
+        envelope[i] = previous
+    # The minimum filter holds attenuation across the peak while this smooths the onset.
+    return uniform_filter1d(envelope, size=lookahead, mode="nearest")
+
+
+def apply_ceiling(samples: np.ndarray, rate: int, gps: bool) -> tuple[np.ndarray, str, float]:
+    oversampled = resample_poly(samples, 16, 1, axis=0)
+    before = max(float(np.abs(samples).max()), true_peak(samples), float(np.abs(oversampled).max()))
+    ceiling = amplitude(PROCESS_DBTP)
+    trim = ceiling / before
+    loudness = integrated(k_weight(samples, rate), rate)
+    gain, method = np.full(len(samples), trim), "gain"
+    if gps and (db(trim) < -GPS_MAX_TRIM_DB or loudness + db(trim) < GPS_MIN_LUFS):
+        gain, method = lookahead_gain(oversampled, rate, ceiling), "lookahead"
+    corrected = samples * gain[:, None]
+    # Gain modulation may move a reconstructed peak. Check the result and trim any residual.
+    peak = max(true_peak(corrected), float(np.abs(resample_poly(corrected, 16, 1, axis=0)).max()))
+    trim = min(1.0, ceiling / peak)
+    pcm = np.rint(corrected * trim * 32768).astype("<i2")
+    return pcm, method, -db(gain.min() * trim)
+
+
+def correct(samples: np.ndarray, rate: int, gps: bool) -> tuple[np.ndarray, dict]:
+    input_gain_db = 0.0
+    for _ in range(4):
+        pcm, method, attenuation = apply_ceiling(samples * amplitude(input_gain_db), rate, gps)
+        decoded = pcm.astype(np.float64) / 32768
+        final_lufs = integrated(k_weight(decoded, rate), rate)
+        if not gps or final_lufs >= GPS_MIN_LUFS:
+            break
+        input_gain_db += GPS_REPAIR_LUFS - final_lufs
+    else:
+        raise ValueError(f"GPS loudness below target range: {final_lufs:.4f} LUFS")
+    sample_peak = db(np.abs(decoded).max())
+    peak_4x = db(max(np.abs(decoded).max(), true_peak(decoded)))
+    peak_16x = db(np.abs(resample_poly(decoded, 16, 1, axis=0)).max())
+    if max(peak_4x, peak_16x) > CEILING_DBTP:
+        raise ValueError(f"PCM verification failed: {peak_4x:.4f}/{peak_16x:.4f} dBTP, {final_lufs:.4f} LUFS")
+    return pcm, {
+        "method": method, "input_gain_db": input_gain_db, "max_attenuation_db": attenuation,
+        "lufs_i": final_lufs, "sample_peak_dbfs": sample_peak,
+        "true_peak_dbtp": peak_4x, "true_peak_16x_dbtp": peak_16x,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("audit_csv", type=Path)
+    args = parser.parse_args()
+    with args.audit_csv.open(encoding="utf-8-sig", newline="") as stream:
+        targets = [row for row in csv.DictReader(stream) if float(row["true_peak_dbtp"]) > CEILING_DBTP]
+    if not targets:
+        print("No clips above -1 dBTP")
+        return
+
+    manifest_path = AUDIO / "Voice/gps_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    gps_records = {f"Voice/{clip['file']}": clip for clip in manifest["clips"]}
+    pending = {}
+    summaries = []
+    for row in targets:
+        path = (AUDIO / row["path"]).resolve()
+        if not path.is_relative_to(AUDIO) or row["playback"] != "one_shot":
+            raise ValueError(f"{row['path']}: expected a one-shot inside the audio asset directory")
+        original = path.read_bytes()
+        if hashlib.sha256(original).hexdigest() != row["sha256"]:
+            raise ValueError(f"{path}: clip differs from input audit")
+        samples, rate = sf.read(path, always_2d=True)
+        info = sf.info(path)
+        if (info.format, info.subtype) != ("WAV", "PCM_16") or original[36:40] != b"data" or (
+            len(original) != 44 + 2 * samples.size
+        ):
+            raise ValueError(f"{path}: expected a 44-byte PCM16 WAV header with no extra chunks")
+        gps = row["family"] == "gps"
+        pcm, metrics = correct(samples, rate, gps)
+        corrected = original[:44] + pcm.tobytes()
+        pending[path] = corrected
+        summaries.append({"path": row["path"], **metrics})
+        if gps:
+            clip = gps_records[row["path"]]
+            clip.update(
+                sha256=hashlib.sha256(corrected).hexdigest(),
+                lufs=round(metrics["lufs_i"], 2),
+                peak_dbfs=round(metrics["sample_peak_dbfs"], 2),
+                true_peak_dbtp=round(metrics["true_peak_dbtp"], 4),
+            )
+    for path, contents in pending.items():
+        path.write_bytes(contents)
+    if any(row["family"] == "gps" for row in targets):
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    writer = csv.DictWriter(sys.stdout, fieldnames=list(summaries[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(summaries)
+
+
+if __name__ == "__main__":
+    main()

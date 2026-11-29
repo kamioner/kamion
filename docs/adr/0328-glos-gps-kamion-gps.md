@@ -46,3 +46,12 @@ i wołają hak `NavVoiceAnnouncer.Spoken`, ale gra nie miała ani nagrań, ani o
   (np. 500 m przed celem), a po manewrze rondowym słychać „Na rondzie zjedź …” + „na rondzie Putry” (dwa razy „na
   rondzie”). Do decyzji nawigacji.
 - Warunki szczegółowe Voice Design/TTS: `UNVERIFIED` (docs/LICENSES.md, `audio-elevenlabs-tts-gps-voice`).
+
+## Korekta true peak (s25)
+
+Po wygenerowaniu lub odtworzeniu klipów wykonaj `tools/audio/clip_audit.py --output <CSV>`, przekaż CSV do
+`tools/audio/limit_clip_peaks.py <CSV>` i powtórz audyt. Dla jednorazowych WAV PCM16 próg wynosi −1 dBTP.
+Narzędzie używa stałego wzmocnienia lub limitera z wyprzedzeniem 3 ms oraz powrotem 30 ms.
+Celem dla GPS pozostaje −16 LUFS ±0,5 LU. Korekta zachowuje liczbę próbek i aktualizuje SHA-256,
+LUFS oraz szczyty zmienionych klipów w manifeście. Pola `gain_db` i `limiter_gr_db` opisują pierwotny etap
+`process_pack.py`.

@@ -150,6 +150,11 @@ Modyfikacje (wszystkie w kodzie, odtwarzalne): częściowe usunięcie cieniowani
 
 ## Audio
 
+W ramach `codex-audio-peaks-s25` wykonano lokalną korektę true peak do ≤ −1 dBTP
+w 15 efektach z syntezy projektu i 34 komunikatach `audio-elevenlabs-tts-gps-voice`.
+Obróbka to zmiana wzmocnienia lub limiter look-ahead (`tools/audio/limit_clip_peaks.py`).
+Źródła i warunki licencji są takie jak w poniższych wpisach.
+
 Dźwięki z tabeli syntezy są **w 100% syntetyzowane naszym kodem** (numpy/scipy) — bez nagrań, sampli, banków dźwięków ani generatorów AI. Brak praw osób trzecich; licencja = licencja projektu. Opis modelu: `docs/AUDIO_DESIGN.md`. Wyjątek: zestaw **ElevenLabs** (tabela niżej, ADR 0137).
 
 | ID | Źródło | Autor | Licencja | Data | W gicie? | Użycie / modyfikacje |
