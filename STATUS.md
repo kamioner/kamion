@@ -624,3 +624,7 @@
 - Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'EdgeClosureImportTests|TreeImpostorImportTests|WorldPbrTintTests|FurnitureSignTests|FurniturePlinthTests'`, potem visual-qa High clear i overcast dla World_tykocin_High.
 - Krok 4. EditMode Win64 47/47. Visual QA High 4/4 PNG 1920×1080, clear i overcast, przegląd własny i visual-critic PASS w zakresie importu. Tablice renderują się w obu pogodach. Kadry przed pochodzą z archiwum fali 17.
 - Następny krok dla lidera po integracji: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High` z manifestem odpowiadającym GLB i po uzyskaniu slotu heavy.
+
+## codex-cab-critic-s25
+- Krok 1. Baza `a9f7937658e3cfb343dc8b75972732d3682242cf` zgodna z lokalnym main w chwili startu. Przeczytano reguły projektu i ADR 0294, 0340, 0341, 0355. Wybrano PC High Win64 oraz kamery kabiny, zestawu i lusterek.
+- Następny krok: `pwsh -File artifacts/codex-cab-critic-s25/run.ps1` (slot heavy, prefab, visual-qa, testy GIS).
