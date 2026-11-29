@@ -589,3 +589,8 @@
 - Następny krok: `Get-ChildItem artifacts/codex-critic-w16-s25 -File -Recurse` i publikacja zweryfikowanych raportów oraz PNG w nadrzędnym katalogu dowodów.
 - Krok 4. Opublikowano 32 pliki w C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/ i potwierdzono zgodność SHA-256 kopii oraz dostępność wszystkich odnośników w raportach.
 - Następny krok dla lidera: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-critic-w16-s25/detale/monki-ogrodzenie-overcast.png'` przed diagnozą P1 i ponownym odbiorem.
+
+## codex-review-day29-s25
+
+- Krok 1. Przeczytano reguły i ADR-y. Ustalono migawkę 620d15cfb, obejmującą 19 scaleń z pierwszego rodzica main od 09:30. W chwili ustalania zakresu main różnił się od worktree wyłącznie przez HANDOVER.md.
+- Następny krok: git diff ee79f71c1^1 620d15cfb -- scripts tools game/Assets/_Project artifacts/regen-wave-17-s25
