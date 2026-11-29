@@ -640,3 +640,5 @@
 - Następny krok po eksporcie LOD0: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage Recover`.
 - Krok 7. Pytest po poprawce: 96 PASS, 1 FAIL (stary przedział G3-A lane, −0,45 m wobec −1,60 do −0,50 m). 77 190 próbek toru na definicjach main i poprawce zgodnych. GLB odpowiada 5158fcc5d (fala 17), manifest main 0d29366e9 (fala 15). Uruchomiono osobny pomiar wpływu eksportu trasy ea11ceaf6 na tym samym rastrze.
 - Następny krok po eksporcie LOD0: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage Recover`.
+- Krok 8. Próba A/B na tym samym rastrze wykazała −0,58 m na trasie z 750d84a08 i −0,45 m na trasie z ea11ceaf6. Czyste dane main wymagają zgodnego GLB i manifestu, zachowano próg. Wygenerowano lokalny LOD0 kabiny (17 644 876 B), próba Recover w kolejce heavy.
+- Następny krok po odbudowie i buildzie: `pwsh artifacts/codex-physics-val-s25/run-player.ps1 -Matrix`.
