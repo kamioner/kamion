@@ -634,3 +634,5 @@
 - Następny krok: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage PlayerTests`.
 - Krok 4. Pytest wykrył niedopasowanie przodu naczepy po eksporcie fe727115b. Przeliczono BodyCoupling i Nose z aktualnego manifestu. Promień kolizyjny 2,029001 → 2,024834 m. Test geometrii zielony. 14 prób swept path przerwało się przy wczytywaniu brakujących CSV, trwa weryfikacja uruchomienia runnera przez pytest.
 - Następny krok: `dotnet artifacts/codex-physics-val-s25/bin/Release/net8.0/RunnerFlat.dll --out artifacts/codex-physics-val-s25/runner-after`.
+- Krok 5. Po synchronizacji geometrii runner Win64 nadal 159/159 i 987/987 PASS, golden CSV 9/9 (153/153). Zmieniło się 16 metryk, m.in. tarcie kabina/naczepa w próbach brush, w zadanych granicach. Potwierdzono blokadę apphost przez Smart App Control w zapleczu swept path, uruchomiono pytest z działającym hostem .NET.
+- Następny krok po zakończeniu testów StandaloneWindows64: `pwsh artifacts/codex-physics-val-s25/run-win64.ps1 -Stage Followup`.
