@@ -593,3 +593,6 @@
 
 - Krok 4. Pełny PlayMode Win64: 217 PASS, 0 FAIL, 17 SKIP, 0 inconclusive. Oba przebiegi Unity exit 0.
 - Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase before -Step GIS
+
+- Krok 5. Cztery bramki GIS: 62 PASS, 0 FAIL, 0 SKIP. Skan logów Unity: 0 błędów kompilacji C# i shaderów gry, 3 oczekiwane komunikaty z uszkodzonego shadera testowego.
+- Następny krok: pwsh artifacts/codex-main-verify2-s25/validate.ps1 -Phase before -Step Materials
