@@ -624,3 +624,7 @@
 - Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'EdgeClosureImportTests|TreeImpostorImportTests|WorldPbrTintTests|FurnitureSignTests|FurniturePlinthTests'`, potem visual-qa High clear i overcast dla World_tykocin_High.
 - Krok 4. EditMode Win64 47/47. Visual QA High 4/4 PNG 1920×1080, clear i overcast, przegląd własny i visual-critic PASS w zakresie importu. Tablice renderują się w obu pogodach. Kadry przed pochodzą z archiwum fali 17.
 - Następny krok dla lidera po integracji: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High` z manifestem odpowiadającym GLB i po uzyskaniu slotu heavy.
+
+## codex-startup-robust-s25
+- Krok 1. Zidentyfikowano dwa pliki JSON, klucze PlayerPrefs HUD/GPS i brak osobnego zapisu gry. Dodano macierz regresji do przebiegu bazowego.
+- Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64 -Filter StartupPersistence`.
