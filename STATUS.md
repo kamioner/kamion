@@ -658,3 +658,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64` (już uruchomiony w tym samym slocie).
 - Krok 4b. Pełny PlayMode Win64: 234 PASS, 0 FAIL, 17 SKIP; wyjście 0. Smoke Boot → Plac testowy → Boot zaliczony.
 - Następny krok pod slotem: `pwsh scripts/visual-qa.ps1 -BuildTarget Win64 -Scene DrivingLab -Tier High -Pc -Lighting clear`, potem overcast i build playera.
+- Krok 5. Visual QA po generacji: clear exit=0, overcast exit=0; PNG=4.
+- Następny krok pod slotem: `Game.Editor.Build.BuildCommands.BuildWindowsPlayer -noWorld` (Win64, Boot i DrivingLab).
