@@ -614,3 +614,13 @@
 - Następny krok po zapisaniu instrukcji i raportu: `Get-Content artifacts/codex-wave18-prep-s25/WYNIKI.md`.
 - Krok 4. Zapisano README z dwiema turami i kryteriami odbioru oraz WYNIKI.md. Skopiowano 5 plików dowodowych do wspólnego katalogu zadania i potwierdzono zgodność SHA-256. Unity i renderowanie po regeneracji pozostają UNVERIFIED.
 - Następny krok lidera po integracji: `pwsh -NoProfile -File scripts/new-agent-worktree.ps1 -Name regen-wave-18-s25 -Base main`.
+
+## codex-monument-notice-s25
+- Krok 1. Przeczytano zasady i ADR 0010–0012, 0022, 0261, 0320. Importer tworzy materiały z manifestu; wśród 338 definicji streetscape tylko monument_notice brakuje w manifeście Tykocina. Skan 128 GLB wykrył użycie tego ID w jednym wariancie oraz 63 rozbieżności SHA względem manifestu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streetscape/export_unity_materials.py` po dodaniu eksportera i obsługi brakujących definicji.
+- Krok 2. Eksporter zapisał 338 definicji. RegionImporter tworzy materiał z katalogu tylko przy odwołaniu do ID spoza manifestu. Test zgodności GIS 1/1 PASS. Zachowano cztery archiwalne kadry High oraz wpis o awarii fali 18.
+- Następny krok pod slotem heavy i z shimem wgpy: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High`.
+- Krok 3. GIS 63/63 w 56,08 s. Import Win64 Low+High zakończył się IMPORT_RESULT: OK (64 chunki, 390 materiałów). Log potwierdza uzupełnienie monument_notice. Dane wejściowe zgłosiły 63 rozbieżności SHA; przywrócono uboczne zmiany generatora i Unity.
+- Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'EdgeClosureImportTests|TreeImpostorImportTests|WorldPbrTintTests|FurnitureSignTests|FurniturePlinthTests'`, potem visual-qa High clear i overcast dla World_tykocin_High.
+- Krok 4. EditMode Win64 47/47. Visual QA High 4/4 PNG 1920×1080, clear i overcast, przegląd własny i visual-critic PASS w zakresie importu. Tablice renderują się w obu pogodach. Kadry przed pochodzą z archiwum fali 17.
+- Następny krok dla lidera po integracji: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High` z manifestem odpowiadającym GLB i po uzyskaniu slotu heavy.
