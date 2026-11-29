@@ -568,3 +568,8 @@
 - Krok 4. WYNIKI.md: trzy warianty oferty (A osobny ZIP do pobrania, B ZIP w paczce, C metoda odtworzenia) z prostym podsumowaniem; dowody skopiowane do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbl-offer-s25\`. Nic nie opublikowano, `attributions.txt` bez zmian (czeka na wybór wariantu).
 - Następny krok (lider): `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbl-offer-s25\WYNIKI.md` i decyzja właściciela A/B/C.
 
+
+## codex-bdot-split-s25
+
+- Krok 1. Prześledzono pochodzenie KNAV, podstawę udostępniania BDOT10k i ODbL §4.4(d)/§4.6. Szerokość BDOT10k w rekordzie drogi oraz zależna od układu pasów trasa startowa wymagają zachowania w ofercie tej samej bazy. Samodzielne obrysy BDOT10k można wydzielić.
+- Następny krok po zmianie formatu: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_export_odbl_derivative.py tests/gis/test_effective_graph_readers.py`.
