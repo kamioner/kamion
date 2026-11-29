@@ -25,16 +25,39 @@ try {
     $revision = git rev-parse HEAD
     if ($LASTEXITCODE) { throw 'Nie można odczytać rewizji.' }
     $run = "$stateDir/reimport/$revision"
-    $stage = "$run/library"
     $planFile = "$run/plan.json"
-    New-Item -ItemType Directory -Force "$run/done", "$run/published" | Out-Null
+    New-Item -ItemType Directory -Force "$run/done" | Out-Null
+    if (Test-Path -LiteralPath "$run/reimport.complete") {
+        Remove-Item -LiteralPath "$run/reimport.complete"
+    }
 
-    if (-not (Test-Path -LiteralPath "$run/library.ready")) {
+    $libraryPaths = @('art-source/world/props', 'art-source/world/signs', 'art-source/world/textures',
+        'art-source/world/vegetation', 'art-source/world/landmarks', 'art-source/world/megascans/_generated')
+    foreach ($tile in $fullQueue.tile) {
+        $rel = "Data/raw/derived/$tile"
+        $libraryPaths += @("$rel/props", "$rel/signs")
+        $libraryPaths += @(Get-ChildItem -LiteralPath "$waveRoot/$rel/world" -Filter 'instances_*.json' -File |
+            ForEach-Object { "$rel/world/$($_.Name)" })
+    }
+    $libraryInput = Get-WaveFingerprint $waveRoot $libraryPaths
+    $libraryStamp = Read-WaveStamp "$run/library.ready"
+    $stage = $libraryStamp.stage
+    if ($libraryStamp.input -cne $libraryInput -or -not $stage -or
+        $libraryStamp.output -cne (Get-WaveFingerprint $stage @('shared', 'regions', 'plant-bases.json'))) {
+        # A fresh stage also handles removed prototypes or sign textures.
+        $stage = "$run/library-$([guid]::NewGuid().ToString('N'))"
         $log = "$evidenceDir/logs/reimport-library.log"
         Invoke-WithHeavySlot "$waveName-library" $log {
             Invoke-WaveStep 'pełna biblioteka propsów' $python @('-u', "$waveDir/props-library.py", '--stage', $stage) $log
         }
-        Set-Content -LiteralPath "$run/library.ready" -Value $revision
+        if ($libraryInput -cne (Get-WaveFingerprint $waveRoot $libraryPaths)) {
+            throw 'Wejście biblioteki zmieniło się podczas przygotowania. Ponów reimport.'
+        }
+        $libraryStamp = @{
+            input = $libraryInput; stage = $stage
+            output = Get-WaveFingerprint $stage @('shared', 'regions', 'plant-bases.json')
+        }
+        Write-WaveStamp "$run/library.ready" $libraryStamp
     }
 
     $generated = "$waveRoot/game/Assets/_Generated"
@@ -45,8 +68,18 @@ try {
     }
     # Te checkouty mają krótkie ścieżki, odrębne Library, pliki projektu i prywatne nakładki derived.
     $worktreeDir = Split-Path -Parent $waveRoot
+    $sharedSeedPaths = @('Data/raw/cc0', 'art-source/world/cc0/_raw', 'art-source/world/megascans',
+        'art-source/truck/interior/export', 'Data/photos', 'game/Assets/_Generated.meta')
+    $sharedSeedPaths += @(Get-ChildItem -LiteralPath $generated -Force | Where-Object Name -NotIn 'World','World.meta' |
+        ForEach-Object { "game/Assets/_Generated/$($_.Name)" })
+    $sharedSeed = Get-WaveFingerprint $waveRoot $sharedSeedPaths
     $jobs = foreach ($key in $lanes.Keys) {
-        $worker = Join-Path $worktreeDir "w17-$($revision.Substring(0, 8))-$key"
+        $texturePaths = @($lanes[$key] | Where-Object { $_ -cne 'bialystok-industrial-c' } |
+            ForEach-Object { "Data/raw/derived/$_/textures" })
+        $textures = Get-WaveFingerprint $waveRoot $texturePaths @('vehicle_lod_details_*.png')
+        $seed = "$sharedSeed/$($libraryStamp.output)/$textures"
+        $seedId = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($seed)))
+        $worker = Join-Path $worktreeDir "w17-$($revision.Substring(0, 8))-$key-$($seedId.Substring(0, 12))"
         if (-not (Test-Path -LiteralPath $worker)) {
             git -C $waveRoot worktree add --detach $worker $revision | Out-Host
             if ($LASTEXITCODE) { throw "Nie udało się utworzyć $worker." }
@@ -57,7 +90,9 @@ try {
             throw "Nieprawidłowa rewizja lub checkout importera: $worker"
         }
         Assert-UnityClosed "$worker/game"
-        if (-not (Test-Path -LiteralPath "$run/$key.seeded")) {
+        $seedMarker = "$run/$key-$seedId.seeded"
+        $seedStamp = Read-WaveStamp $seedMarker
+        if ($seedStamp.input -cne $seed -or $seedStamp.library -cne (Get-WorkerLibraryFingerprint $worker)) {
             foreach ($rel in 'Data/raw/cc0', 'art-source/world/cc0/_raw', 'art-source/world/megascans',
                 'art-source/truck/interior/export', 'Data/photos') {
                 if (Test-Path -LiteralPath "$waveRoot/$rel") { Copy-WaveTree "$waveRoot/$rel" "$worker/$rel" | Out-Host }
@@ -71,22 +106,17 @@ try {
                     Copy-Item -LiteralPath "$generated/World.meta" -Destination "$worker/game/Assets/_Generated"
                 }
             }
-            Copy-WaveTree "$stage/shared" "$worker/art-source/world" | Out-Host
+            Copy-WaveTree "$stage/shared" "$worker/art-source/world" @('/IS', '/IT', '/IM') | Out-Host
             foreach ($tile in $lanes[$key]) {
                 $overlay = "$worker/Data/raw/derived/$tile"
                 $original = "$waveRoot/Data/raw/derived/$tile"
                 New-Item -ItemType Directory -Force $overlay | Out-Null
-                foreach ($kind in 'world', 'signs') {
-                    if ((Test-Path -LiteralPath "$original/$kind") -and -not (Test-Path -LiteralPath "$overlay/$kind")) {
-                        New-Item -ItemType Junction -Path "$overlay/$kind" -Target (Get-Item "$original/$kind").FullName | Out-Null
-                    }
-                }
                 if ($tile -cne 'bialystok-industrial-c') {
                     if (Test-Path -LiteralPath "$stage/regions/$tile/props") {
-                        Copy-WaveTree "$stage/regions/$tile/props" "$overlay/props" | Out-Host
+                        Copy-WaveTree "$stage/regions/$tile/props" "$overlay/props" @('/IS', '/IT', '/IM') | Out-Host
                     }
                     if (Test-Path -LiteralPath "$original/textures") {
-                        Copy-WaveTree "$original/textures" "$overlay/textures" @('/XF', 'vehicle_lod_details_*.png') | Out-Host
+                        Copy-WaveTree "$original/textures" "$overlay/textures" @('/IS', '/IT', '/IM', '/XF', 'vehicle_lod_details_*.png') | Out-Host
                     }
                 }
                 if (Test-Path -LiteralPath "$generated/World/$tile") {
@@ -96,9 +126,25 @@ try {
                     }
                 }
             }
-            Set-Content -LiteralPath "$run/$key.seeded" -Value $revision
+            if ($textures -cne (Get-WaveFingerprint $worker $texturePaths @('vehicle_lod_details_*.png'))) {
+                throw "Skopiowane tekstury nie odpowiadają wejściu kolejki $key. Ponów reimport."
+            }
+            $seedStamp = @{ input = $seed; library = Get-WorkerLibraryFingerprint $worker }
+            Write-WaveStamp $seedMarker $seedStamp
         }
-        [pscustomobject]@{ Key = $key; Worker = $worker; Tiles = $lanes[$key] }
+        foreach ($tile in $lanes[$key]) {
+            $overlay = "$worker/Data/raw/derived/$tile"
+            $original = "$waveRoot/Data/raw/derived/$tile"
+            foreach ($kind in 'world', 'signs') {
+                if ((Test-Path -LiteralPath "$original/$kind") -and -not (Get-Item -LiteralPath "$overlay/$kind" -ErrorAction SilentlyContinue)) {
+                    New-Item -ItemType Junction -Path "$overlay/$kind" -Target (Get-Item -LiteralPath "$original/$kind").FullName | Out-Null
+                }
+            }
+        }
+        [pscustomobject]@{
+            Key = $key; Worker = $worker; Tiles = $lanes[$key]; Seed = $seedId; Stage = $stage
+            Textures = $textures; TexturePaths = $texturePaths; Library = $seedStamp.library
+        }
     }
     $jobs | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $planFile
     $runner = "$waveDir/reimport-worker.ps1"
@@ -112,18 +158,29 @@ try {
     }
 
     Assert-UnityClosed "$waveRoot/game"
+    if ($sharedSeed -cne (Get-WaveFingerprint $waveRoot $sharedSeedPaths) -or
+        $libraryInput -cne (Get-WaveFingerprint $waveRoot $libraryPaths) -or
+        $libraryStamp.output -cne (Get-WaveFingerprint $stage @('shared', 'regions', 'plant-bases.json'))) {
+        throw 'Wspólne wejście zmieniło się w trakcie reimportu. Ponów reimport.'
+    }
     foreach ($job in $jobs) {
+        if ($job.Textures -cne (Get-WaveFingerprint $waveRoot $job.TexturePaths @('vehicle_lod_details_*.png')) -or
+            $job.Textures -cne (Get-WaveFingerprint $job.Worker $job.TexturePaths @('vehicle_lod_details_*.png'))) {
+            throw "Tekstury kolejki $($job.Key) zmieniły się w trakcie reimportu. Ponów reimport."
+        }
+        if ($job.Library -cne (Get-WorkerLibraryFingerprint $job.Worker)) {
+            throw "Biblioteka kolejki $($job.Key) zmieniła się w trakcie reimportu. Ponów reimport."
+        }
         foreach ($tile in $job.Tiles) {
-            if (-not (Test-Path -LiteralPath "$run/done/$tile")) { throw "Brak potwierdzenia importu $tile." }
             $source = "$($job.Worker)/game/Assets/_Generated/World/$tile"
             $target = "$generated/World/$tile"
             Assert-TileScenes $tile $source
-            if (-not (Test-Path -LiteralPath "$run/published/$tile")) {
-                Copy-WaveTree $source $target @('/IS', '/IT') | Out-Host
-                Copy-Item -LiteralPath "$source.meta" -Destination "$target.meta" -Force
-                Set-Content -LiteralPath "$run/published/$tile" -Value $revision
+            $stamp = Read-WaveStamp "$run/done/$tile"
+            $files = @(Get-TileOutputFiles $source)
+            if (-not (Test-TileImport $stamp (Get-TileImportInput $job.Worker $tile "$($job.Seed)/$($job.Library)") $source $files)) {
+                throw "Brak zgodności wejścia i scen po imporcie $tile. Ponów reimport."
             }
-            Assert-TileScenes $tile $target
+            Publish-TileImport $tile $source $target $files $stamp.output
         }
     }
     if (-not (Test-Path -LiteralPath "$generated/World.meta")) {
@@ -132,7 +189,7 @@ try {
     if (-not (Test-Path -LiteralPath "$generated.meta")) {
         Copy-Item -LiteralPath "$($jobs[0].Worker)/game/Assets/_Generated.meta" -Destination "$generated.meta"
     }
-    Set-Content -LiteralPath "$run/reimport.complete" -Value $revision
+    Write-WaveStamp "$run/reimport.complete" @{ revision = $revision; library = $libraryInput; seeds = ($jobs.Seed -join ',') }
     Write-Host "Reimport 54/54. Projekt builda: $waveRoot. Logi: $evidenceDir/logs. Biblioteka wspólna: $stage/shared."
 }
 finally { $lock.Dispose() }

@@ -539,3 +539,17 @@
 - Następny krok: git diff --check HEAD -- STATUS.md artifacts/codex-review-day28-s25
 - Krok 5. Zapisano REVIEW.md i WYNIKI.md: 4 P2 oraz 2 P3. Dowody również w głównym katalogu artefaktów. Zakres zmian pozostaje raportowy.
 - Następny krok (lider): git show codex-review-day28-s25:artifacts/codex-review-day28-s25/REVIEW.md
+
+## codex-review-fix-scripts-s25
+
+- Krok 1. Przeczytano zasady, ADR-y pomiaru, importu i luster oraz reprodukcje #1, #2 i #4. Baza `39b97b2be` ma kod i zasoby identyczne z `main@bdd841b51`. Różnica w porównaniu drzew dotyczy `HANDOVER.md`.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting clear -WideGlass off` pod slotem heavy, następnie poprawki i regresje.
+- Krok 2. Wznowienie #11 i Summary weryfikują werdykt, tożsamość i argumenty. Fixture potwierdził 3 powtórki i 1 pominięcie poprawnie zapisanego FAIL. Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-17-s25/reimport-all.ps1 -WhatIf`.
+- Krok 3. Reimport zapisuje hashe biblioteki, wejścia kafla i plików scen. Testy na fixture wykryły zmienione bajty przy tej samej dacie oraz odtworzyły publikację Instances.asset. WhatIf rozdzielił 54 kafle. Następny krok: `Game.Editor.Setup.TruckAssetBuilder.BuildBatch` w Win64 pod slotem heavy, potem bazowy visual QA i testy.
+- Krok 4. Sprawdzono też świeżość biblioteki w workerze i dodano dane regionu do hasha wejścia. Bazowy EditMode Win64 przed wygenerowaniem TRAKT: 1608/1758, 0 błędów, 150 pominiętych. Następny krok: `pwsh artifacts/codex-review-fix-scripts-s25/validate.ps1 -Phase baseline`.
+- Krok 5. Summary odświeża raport także po usunięciu katalogu runs. Fixture: 34/34 pozycji MISSING_REPORT. Następny krok: `pwsh artifacts/codex-review-fix-scripts-s25/validate.ps1 -Phase baseline` po zwolnieniu Unity.
+- Krok 6. Próba bez prefabu TRAKT: EditMode 1608 PASS / 150 pominiętych, PlayMode 185 PASS / 29 błędów / 18 pominiętych. Próba potwierdziła brak pojazdu w scenie i potrzebę wygenerowania prefabu. Następny krok: `pwsh artifacts/codex-review-fix-scripts-s25/validate.ps1 -Phase baseline`.
+- Krok 7. TRAKT wygenerowany przez TruckAssetBuilder. Visual QA przed zmianą: 16 PNG, w trybie off dwa dolne szkła fizyczne pokazują obraz w kadrach bez HUD. Bazowy pełny EditMode: 1636 PASS / 122 pominięte / 0 niepowodzeń. Następny krok: po PlayMode zmienić VisualQaRunner i uruchomić `pwsh artifacts/codex-review-fix-scripts-s25/validate.ps1 -Phase fixed`.
+- Krok 8. Pełny bazowy PlayMode Win64: 215 PASS / 17 pominiętych / 0 niepowodzeń. VisualQaRunner stosuje preferencję klasy IV do kamer z HUD i bez HUD, a log pokazuje aktywne rendery i tekstury. Następny krok: `pwsh artifacts/codex-review-fix-scripts-s25/validate.ps1 -Phase fixed`.
+- Krok 9. Obejrzano zestawienia High PC dla clear i overcast. W 8 kadrach off: 0 renderów i 0 tekstur klasy IV. W 8 kadrach on: po 2 rendery i 2 tekstury. Następny krok: odebrać XML EditMode i PlayMode oraz log z czterech testów GIS po zakończeniu `pwsh artifacts/codex-review-fix-scripts-s25/validate.ps1 -Phase fixed`.
+- Krok 10. Walidacja przed i po: EditMode 1636/1758 PASS, PlayMode 215/232 PASS, 0 niepowodzeń i 0 błędów kompilacji C# lub shaderów gry. Bramy GIS 62/62 PASS. Dowody i raport w `artifacts/codex-review-fix-scripts-s25/`. Następny krok lidera: `git merge --no-ff codex-review-fix-scripts-s25`.

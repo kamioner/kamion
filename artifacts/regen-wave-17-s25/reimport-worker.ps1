@@ -6,9 +6,9 @@ param(
 . "$PSScriptRoot/common.ps1"
 . "$PSScriptRoot/reimport-files.ps1"
 $run = Split-Path -Parent $Plan
-$bases = Get-Content -LiteralPath "$run/library/plant-bases.json" -Raw | ConvertFrom-Json -AsHashtable
 $job = Get-Content -LiteralPath $Plan -Raw | ConvertFrom-Json | Where-Object Key -CEQ $Lane
 if (-not $job -or ($job.Tiles | Where-Object { $_ -cnotin $fullQueue.tile })) { throw "Nieprawidłowa kolejka $Lane." }
+$bases = Get-Content -LiteralPath "$($job.Stage)/plant-bases.json" -Raw | ConvertFrom-Json -AsHashtable
 # Każdy proces korzysta ze swojego katalogu Unity i shima z tego samego checkoutu.
 $waveDir = "$($job.Worker)/artifacts/$waveName"
 Set-Location -LiteralPath $job.Worker
@@ -19,13 +19,20 @@ $stateDir = "$run/$Lane"
 New-Item -ItemType Directory -Force $stateDir | Out-Null
 $laneLock = Enter-WaveLock "worker-$Lane"
 try {
+    if ($job.Library -cne (Get-WorkerLibraryFingerprint $job.Worker)) {
+        throw "Biblioteka kolejki $Lane różni się od planu."
+    }
+    $seed = "$($job.Seed)/$($job.Library)"
     foreach ($tile in $job.Tiles) {
         if (Test-Path -LiteralPath "$PSScriptRoot/STOP") { throw 'STOP przed kolejnym importem.' }
         $target = "game/Assets/_Generated/World/$tile"
         $marker = "$run/done/$tile"
-        if (Test-Path -LiteralPath $marker) {
+        $inputHash = Get-TileImportInput $job.Worker $tile $seed
+        $stamp = Read-WaveStamp $marker
+        if ($stamp -and (Test-Path -LiteralPath $target -PathType Container) -and
+            (Test-TileImport $stamp $inputHash $target @(Get-TileOutputFiles $target))) {
             Assert-TileScenes $tile $target
-            Write-Host "$tile gotowy"
+            Write-Host "$tile gotowy (wejście i sceny zgodne)"
             continue
         }
         $log = "$evidenceDir/logs/reimport-$tile.log"
@@ -49,7 +56,13 @@ try {
         if ($bases[$tile] -gt 0 -and -not (Select-String -LiteralPath "$target/Instances.asset" -Quiet -Pattern $baseDepth)) {
             throw "Brak wypieczonego wariantu podstaw roślin w $tile."
         }
-        Set-Content -LiteralPath $marker -Value $batchLog.FullName
+        if ($inputHash -cne (Get-TileImportInput $job.Worker $tile $seed)) {
+            throw "Wejście $tile zmieniło się podczas importu. Ponów reimport."
+        }
+        Write-WaveStamp $marker @{
+            input = $inputHash; output = Get-TileOutput $target @(Get-TileOutputFiles $target)
+            log = $batchLog.FullName
+        }
     }
 }
 finally { $laneLock.Dispose() }

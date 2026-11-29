@@ -67,37 +67,16 @@ $OutDir = (Resolve-Path $OutDir).Path
 Write-Host "== pc-metrics -> $OutDir"
 
 # --- launch arguments ----------------------------------------------------------------------------------------------
-$fullscreen = if ($WindowMode -eq 'windowed') { '0' } else { '1' }
-$argv = @(
-    '-metrics', $OutDir,
-    '-metricsSeconds', "$DurationSeconds",
-    '-metricsWarmup', "$WarmupSeconds",
-    '-metricsTimeout', "$StartupTimeoutSeconds",
-    '-logFile', (Join-Path $OutDir 'Player.log'),
-    '-screen-width', "$Width", '-screen-height', "$Height",
-    '-screen-fullscreen', $fullscreen
-)
-if ($WindowMode -ne 'windowed') { $argv += @('-window-mode', $WindowMode) }
-if ($Label) { $argv += @('-metricsLabel', $Label) } elseif ($Class) { $argv += @('-metricsLabel', $Class) }
-if ($Start) { $argv += @('-metricsStart', $Start) }
-if ($VSync -ge 0) { $argv += @('-metricsVsync', "$VSync") }
-if ($Tier) { $argv += @('-tier', $Tier) }
-if ($Fps -gt 0) { $argv += @('-fps', "$Fps") }
-if ($Scene) { $argv += @('-scene', $Scene) }
-foreach ($kv in ($Extra -split ',' | Where-Object { $_ })) { $k, $v = $kv -split '=', 2; $argv += @("-$k", $v) }
-
-$sha = (Get-FileHash -Algorithm SHA256 $exePath).Hash.ToLowerInvariant()
-# ADR 0276: Kamion.exe is the same Unity stub in every build - the build is identified by build-id.json next to it
-# (git sha of the build + content hash of Kamion_Data, scripts/postbuild-windows.py); absent for builds before ADR 0276.
-$buildId = $null
-$buildIdPath = Join-Path (Split-Path $exePath -Parent) 'build-id.json'
-if (Test-Path -LiteralPath $buildIdPath) { try { $buildId = Get-Content -LiteralPath $buildIdPath -Raw | ConvertFrom-Json } catch { $buildId = $null } }
+. "$PSScriptRoot/pc-metrics-run.ps1"
+$argv = @(Get-PcMetricsLaunchArguments -OutDir $OutDir -Scene $Scene -Tier $Tier -Fps $Fps `
+    -Width $Width -Height $Height -WindowMode $WindowMode -DurationSeconds $DurationSeconds `
+    -WarmupSeconds $WarmupSeconds -StartupTimeoutSeconds $StartupTimeoutSeconds `
+    -Label $Label -Class $Class -Start $Start -VSync $VSync -Extra $Extra)
+$identity = Get-PcMetricsBuildIdentity $exePath
 $meta = [ordered]@{
     tool = 'scripts/pc-metrics.ps1'; adr = '0266'; timestamp = $ts; machine = $machine
-    exe = $exePath; exeSha256 = $sha; arguments = $argv; class = $Class
-    gitSha = (Get-GitShortSha)
-    buildGitSha = $(if ($buildId) { $buildId.gitSha } else { $null })
-    contentHash = $(if ($buildId) { $buildId.contentHash } else { $null })
+    exe = $exePath; exeSha256 = $identity.exeSha256; arguments = $argv; class = $Class
+    gitSha = (Get-GitShortSha); buildGitSha = $identity.buildGitSha; contentHash = $identity.contentHash
 }
 
 # --- run + sample process memory / VRAM ----------------------------------------------------------------------------
