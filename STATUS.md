@@ -522,3 +522,6 @@
 
 - `codex-keynames-pl-s25`, krok 1. Przeczytano zasady i ADR 0264/0270. Panel klawiatury pobiera nazwę z Input System, panel pada z katalogu. Odtworzenie kadrów wykorzysta istniejący test Boot.
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter BootSceneTests` z `KAMION_SETTINGS_QA` pod slotem heavy.
+
+- `codex-keynames-pl-s25`, krok 2. Bazowy PlayMode Win64: 2/2. Zapisano oba kadry aplikacji i potwierdzono domyślny tier Medium tego przebiegu.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Lighting clear -Pc -Width 1920 -Height 1080 -Cameras lab-overview -OutputDir artifacts/codex-keynames-pl-s25/before/High-clear`, analogicznie overcast. Boot ponowić z argumentem `-tier High`.
