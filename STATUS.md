@@ -668,3 +668,4 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - codex-cab-critic2-s25. Przeczytano zasady, ADR 0294, 0340, 0341, 0355 i poprzedni CRITIC. Baza 1cee5dfd5 zgodna z lokalnym main przy starcie, zawiera cztery integracje. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 generate.
 - codex-cab-critic2-s25. Generator Win64 Truck zgłosił OK. Następny krok Game.Editor.Setup.TrailerAssetBuilder.BuildBatch (kolejna komenda skryptu).
 - codex-cab-critic2-s25. Generator Win64 Trailer zgłosił OK. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 renders.
+- codex-cab-critic2-s25. Visual QA High zakończył clear i overcast. Następny krok Render-Lab wet-parked overcast cab-view-b-fov70-hud (kolejna komenda skryptu).
