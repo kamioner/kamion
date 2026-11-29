@@ -579,3 +579,6 @@
 
 - Krok 8. Pełny PlayMode po zmianach: 215 PASS / 17 pominięć, 0 błędów, status każdego przypadku zgodny z bazą. Obejrzano kadry po zmianach i porównano obie pary High. Zapisano klasyfikację 139 pozycji.
 - Następny krok: `Get-Content artifacts/codex-skipped-tests-s25/after/pytest-gis.txt -Tail 12` po zakończeniu bramek, następnie raport i kopia dowodów.
+
+- Krok 9. Budżety GIS: 62/62 PASS (56,00 s). Zapisano WYNIKI.md i wykaz 139 przypadków. Skopiowano dowody do głównego katalogu artefaktów zadania i sprawdzono SHA256 każdej kopii.
+- Następny krok lidera po reimporcie świata: `pwsh scripts/test.ps1 -Platform All -BuildTarget Win64` pod slotem heavy.
