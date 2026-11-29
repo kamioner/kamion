@@ -612,3 +612,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Bramki GIS 62/62. Próba publikacji 13 → 11 plików zachowała stare .meta, wykryła zmienione bajty przy tym samym mtime i potwierdziła zgodność po powtórce. Próbka Tykocina ma 1271 → 1280 punktów, wszystkie współrzędne wyjścia KNAV v2 odpowiadają bieżącej trasie. Dry-run tur pokazał 18 + 29 kafli.
 - Następny krok po zapisaniu instrukcji i raportu: `Get-Content artifacts/codex-wave18-prep-s25/WYNIKI.md`.
+- Krok 4. Zapisano README z dwiema turami i kryteriami odbioru oraz WYNIKI.md. Skopiowano 5 plików dowodowych do wspólnego katalogu zadania i potwierdzono zgodność SHA-256. Unity i renderowanie po regeneracji pozostają UNVERIFIED.
+- Następny krok lidera po integracji: `pwsh -NoProfile -File scripts/new-agent-worktree.ps1 -Name regen-wave-18-s25 -Base main`.

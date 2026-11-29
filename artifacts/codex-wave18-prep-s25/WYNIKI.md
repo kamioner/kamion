@@ -1,0 +1,9 @@
+# Wyniki przygotowania fali 18 przed buildem #11
+
+- **Pakiet gotowy do przekazania liderowi.** Gałąź `codex-wave18-prep-s25`, skrypty w `6b304bbb8`, dowody w `23cb5dbde`. Instrukcja uruchomienia jest na gałęzi w `artifacts/regen-wave-18-s25/README.md`.
+- **Zakres fali** wzrósł z 4 do 47 kafli. Wszystkie 4 z fali 17 są na liście. Tura pierwsza ma 18 kafli z wynikiem ≥1000, druga 29. Reimport pozostaje przy 54 kaflach. Pięć łańcuchów ma od 12 224 do 13 967 s `build_s` i od 15 650 do 15 841 s `total_s` według pomiarów z inwentarza fali 16.
+- **Walidacja** objęła osiem wymaganych wywołań `-WhatIf` z kodem 0, dodatkowy dry-run podziału tur 18/29 i wszystkie 9 identyfikatorów kamer w 6 kaflach. Cztery bramki GIS dały 62/62 w przeglądzie dnia 29 i 62/62 tutaj (56,79 s). [WhatIf](whatif.log) · [Testy GIS](budgets.log)
+- **P2 reimportu**. Próba 13 → 11 plików odtworzyła oczekiwany zestaw i SHA-256, zachowała stare `.meta` poza Assets i wykryła zmianę zawartości przy identycznym mtime. **P2 KNAV**. Bieżący eksport Tykocina w katalogu testowym dał 1271 → 1280 punktów. Wszystkie współrzędne KNAV v2 odpowiadają `route_start.json`. [Próba P2](smoke.log) · [Skrypt próby](smoke.ps1)
+- **Zmienione pliki** to `STATUS.md`, samodzielny pakiet `artifacts/regen-wave-18-s25/` (kolejki, kamery, przygotowanie, łańcuch, wznowienia i commit z retry, finał i reimport) oraz raport i logi w tym katalogu.
+- **Do odbioru wykonawczego** pozostają Unity, generacja świata, importy, pełny GIS na wynikach, build #11 i obejrzenie PNG przed/po High clear i overcast. Te kroki mają status `UNVERIFIED` zgodnie z zakresem przygotowania.
+- **Następny krok lidera** po integracji to `pwsh -NoProfile -File scripts/new-agent-worktree.ps1 -Name regen-wave-18-s25 -Base main`, następnie `prepare.ps1 -WhatIf` w nowym worktree.
