@@ -570,3 +570,6 @@
 
 - Krok 5. Win64 EditMode 78 PASS / 3 pominięte i PlayMode 19 PASS / 3 pominięte, bez niepowodzeń. Oba nowe testy mają 0 `GC.Alloc`. Obejrzano 4 pary PNG, statystyki geometrii, cienia i lusterek są zgodne. Końcowy player jest w budowie.
 - Następny krok: `Get-Content artifacts/codex-gc-hotpath-s25/after/metrics/pc-report.md`, potem `pwsh -NoProfile -File artifacts/codex-gc-hotpath-s25/validate.ps1 -Phase after -SkipPlayer -SkipTests` i bramki GIS.
+
+- Krok 6. Finalny player High, CPU main thread p50 3,20 → 2,93 ms, p95 4,37 → 3,47 ms. Obie próby informacyjne z obciążeniem współdzielonym. Finalne clear/overcast i niezależny visual-critic PASS 4/4. Dodatkowo 2/2 `CabEnvironmentThrottleTests` w izolacji.
+- Następny krok: `Get-Content artifacts/codex-gc-hotpath-s25/pytest-budgets.log -Tail 10`, następnie przekazać `WYNIKI.md` z dowodami.
