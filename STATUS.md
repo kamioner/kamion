@@ -654,3 +654,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage assets`.
 - Krok 3. Generatory w worktree zakończyły się TRUCK_RESULT: OK i TRAILER_RESULT: OK. Oba wygenerowane prefaby są gotowe.
 - Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage before`.
+- Krok 4. Zapisano i obejrzano cztery referencyjne PNG DrivingLab Win64 PC High (1920 × 1080, 70°), w tym noc z mijania. Jasny osad dominuje w szkłach II i IV.
+- Następny krok po zmianie filmu: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage verify`.
