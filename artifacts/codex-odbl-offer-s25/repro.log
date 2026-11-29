@@ -1,0 +1,23 @@
+KNAV artifacts/codex-odbl-offer-s25/repro\tykocin.bytes: 83.6 KB, roads 166 (466 pts), buildings 931, route 1280 pts, names 32
+KRTG v2 artifacts/codex-odbl-offer-s25/repro\tykocin_route.bytes: 13.6 KB, nodes 140, edges 166 (oneway 4, skipped 0, carriageway-axis geometry 166), names 32, restrictions 0 (OSM relations 0, unmapped 0), limit-tagged edges 16, hgv=destination 0, lane blocks 0 (with turn directions 0)
+reachability: 1 strongly connected components (directed, one-way respected); main component 140 nodes / 166 edges; off-reach (not drivable to from the main component) 0 nodes / 0 edges (sizes: 140)
+tykocin.bytes: exact=False; repo=E5F9BDE3DAEAC0383542C4810491019A3063D679026145BAD30C602359D7FF51; regenerated=9C32BF6E3086338F2EFA1380DCBA2E18AA7892E9D9F5CA8785DE07C3EB9FE0F2
+tykocin_route.bytes: exact=True; repo=4F947E7BA27DB8A5B1DB84A60C8668E4343B2E1C6671556DCE840E0B0E408EE5; regenerated=4F947E7BA27DB8A5B1DB84A60C8668E4343B2E1C6671556DCE840E0B0E408EE5
+turn_restrictions.json: exact=True; repo=D29493361C9934BC1513701BE4F56244A331941F4A6ABDEA0300A86DDAC77795; regenerated=D29493361C9934BC1513701BE4F56244A331941F4A6ABDEA0300A86DDAC77795
+KNAV artifacts/codex-odbl-offer-s25/repro\bialystok-industrial-c.bytes: 100.3 KB, roads 646 (1814 pts), buildings 639, route 1200 pts, names 26
+KRTG v2 artifacts/codex-odbl-offer-s25/repro\bialystok-industrial-c_route.bytes: 55.0 KB, nodes 550, edges 646 (oneway 277, skipped 0, carriageway-axis geometry 646), names 26, restrictions 7 (OSM relations 7, unmapped 0), limit-tagged edges 89, hgv=destination 0, lane blocks 182 (with turn directions 78)
+reachability: 64 strongly connected components (directed, one-way respected); main component 411 nodes / 502 edges; off-reach (not drivable to from the main component) 113 nodes / 115 edges (sizes: 411, 48, 13, 4, 2, 2, 2, 2...)
+off-reach streets: Aleja Tysi�clecia Pa�stwa Polskiego, Bia�ostoczek, Brzeska, Buska, Genera�a Stanis�awa Maczka, Genera�a W�adys�awa Andersa, Olszty�ska, Sitarska
+bialystok-industrial-c.bytes exact=False
+bialystok-industrial-c_route.bytes exact=True
+bialystok-industrial-c/turn_restrictions.json exact=True
+tykocin bounds count 1 -> 1 exact False
+tykocin names count 32 -> 32 exact True
+tykocin roads count 166 -> 166 exact True
+tykocin buildings count 931 -> 931 exact True
+tykocin route count 1271 -> 1280 exact False
+bialystok-industrial-c bounds count 1 -> 1 exact True
+bialystok-industrial-c names count 26 -> 26 exact True
+bialystok-industrial-c roads count 646 -> 646 exact True
+bialystok-industrial-c buildings count 639 -> 639 exact True
+bialystok-industrial-c route count 1202 -> 1200 exact False

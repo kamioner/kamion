@@ -553,3 +553,18 @@
 - Krok 8. Pełny bazowy PlayMode Win64: 215 PASS / 17 pominiętych / 0 niepowodzeń. VisualQaRunner stosuje preferencję klasy IV do kamer z HUD i bez HUD, a log pokazuje aktywne rendery i tekstury. Następny krok: `pwsh artifacts/codex-review-fix-scripts-s25/validate.ps1 -Phase fixed`.
 - Krok 9. Obejrzano zestawienia High PC dla clear i overcast. W 8 kadrach off: 0 renderów i 0 tekstur klasy IV. W 8 kadrach on: po 2 rendery i 2 tekstury. Następny krok: odebrać XML EditMode i PlayMode oraz log z czterech testów GIS po zakończeniu `pwsh artifacts/codex-review-fix-scripts-s25/validate.ps1 -Phase fixed`.
 - Krok 10. Walidacja przed i po: EditMode 1636/1758 PASS, PlayMode 215/232 PASS, 0 niepowodzeń i 0 błędów kompilacji C# lub shaderów gry. Bramy GIS 62/62 PASS. Dowody i raport w `artifacts/codex-review-fix-scripts-s25/`. Następny krok lidera: `git merge --no-ff codex-review-fix-scripts-s25`.
+
+## codex-odbl-offer-s25
+
+- Krok 1. Prześledzono B1, strażnika `--release` oraz źródła KNAV i KRTG. W katalogu Nav jest 108 plików `.bytes`. Zakazy skrętu wchodzą do KRTG, a dane przejazdów między kaflami są w osobnych zasobach JSON. KNAV zawiera również dane BDOT10k (R-P1-1).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_export_odbl_derivative.py` po dodaniu eksportera i testu.
+
+- Krok 2. Dodano deterministyczny ZIP z oryginalnymi bajtami zasobów, manifestem SHA-256, opisem formatów i oficjalnym tekstem ODbL. Testy eksportera: 5/5 PASS, w tym powtórzenie po zmianie mtime i zachowanie starego ZIP po błędzie.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-odbl-derivative.py --output artifacts/codex-odbl-offer-s25/kamion-nav-local.zip` i cztery bramki GIS.
+
+- Krok 3. Pakiet z bieżącego Assets: 54 KNAV, 54 KRTG i 4 JSON, ZIP 5 607 056 B. Dwa eksporty dały ten sam SHA-256. Testy dystrybucji i cztery bramki GIS: 116/116 PASS. Dwa kafle odtworzyły KRTG i zakazy skrętu, oba KNAV różnią się od zasobów wejściowych.
+- Następny krok: `Get-Content artifacts/codex-odbl-offer-s25/WYNIKI.md` po opracowaniu wariantów i zapisaniu wyników.
+
+- Krok 4. WYNIKI.md: trzy warianty oferty (A osobny ZIP do pobrania, B ZIP w paczce, C metoda odtworzenia) z prostym podsumowaniem; dowody skopiowane do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbl-offer-s25\`. Nic nie opublikowano, `attributions.txt` bez zmian (czeka na wybór wariantu).
+- Następny krok (lider): `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-odbl-offer-s25\WYNIKI.md` i decyzja właściciela A/B/C.
+
