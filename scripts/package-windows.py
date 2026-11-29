@@ -429,8 +429,9 @@ def licence_blockers(attributions: Path = ATTRIBUTIONS) -> list[str]:
 
 def navigation_offer(plan: Plan) -> tuple[bytes, str]:
     root = plan.build_dir / postbuild.ODBL_ASSETS
-    expected = (plan.recorded_id or {}).get("odblAssetsSha256")
-    if not expected:
+    recorded = plan.recorded_id or {}
+    expected = recorded.get("odblAssetsSha256")
+    if not expected or not postbuild.snapshot_matches_player(plan.build_dir, recorded["contentSha256"]):
         raise ValueError("no ODbL Assets snapshot bound to build-id.json; rebuild with build-windows.ps1")
     entries = postbuild.data_manifest(plan.build_dir, postbuild.ODBL_ASSETS)
     if postbuild.content_sha256(entries) != expected:

@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
@@ -57,6 +59,8 @@ namespace Game.Editor.Build
         }
 
         public const string WindowsExeName = "Kamion.exe";
+        const string NavigationSnapshotDirectory = "odbl-assets";
+        const string NavigationSnapshotPlayerHash = ".player-content-sha256";
 
         [MenuItem("Kamion/Build/Android APK (release-like)")]
         static void MenuBuildRelease() => BuildAndroid(Path.Combine(EditorTools.RepoRoot, "artifacts", "apk", "kamion.apk"), false);
@@ -182,7 +186,17 @@ namespace Game.Editor.Build
             int sceneExit = ComposeBuildScenes(worldHigh, out var scenes);
             if (sceneExit != 0) return sceneExit;
 
-            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outputPath)));
+            string buildDir = Path.GetDirectoryName(Path.GetFullPath(outputPath));
+            Directory.CreateDirectory(buildDir);
+            string snapshot = Path.Combine(buildDir, NavigationSnapshotDirectory);
+            // A new build report can omit required assets or list fewer regions.
+            // Clear the previous snapshot before the player output can change.
+            if (Directory.Exists(snapshot))
+            {
+                if ((File.GetAttributes(snapshot) & FileAttributes.ReparsePoint) != 0)
+                    throw new IOException($"ODbL snapshot directory is a reparse point: {snapshot}");
+                Directory.Delete(snapshot, recursive: true);
+            }
             var options = new BuildPlayerOptions
             {
                 scenes = scenes.ToArray(),
@@ -209,7 +223,7 @@ namespace Game.Editor.Build
             var s = report.summary;
             WriteContentReport(report, outputPath);
             bool ok = s.result == BuildResult.Succeeded;
-            if (ok) SaveNavigationAssets(report, outputPath);
+            if (ok) SaveNavigationAssets(report, snapshot, Path.GetFileNameWithoutExtension(outputPath) + "_Data");
             Debug.Log($"BUILD_RESULT: {s.result} errors={s.totalErrors} warnings={s.totalWarnings} " +
                       $"size={s.totalSize} time={s.totalTime.TotalSeconds:F0}s output={s.outputPath}");
             if (!ok)
@@ -224,7 +238,7 @@ namespace Game.Editor.Build
 
         // Capture the imported bytes of the TextAssets listed in this player's build report.
         // The packager must not export navigation or notices from a later checkout.
-        static void SaveNavigationAssets(BuildReport report, string outputPath)
+        static void SaveNavigationAssets(BuildReport report, string destination, string dataDirName)
         {
             const string ui = "Assets/_Project/UI/Resources/";
             const string nav = ui + "CabDisplay/Nav/";
@@ -249,7 +263,6 @@ namespace Game.Editor.Build
                 Debug.LogWarning($"[BUILD] No ODbL snapshot: {navigation.Length} navigation assets; missing {string.Join(", ", missing)}");
                 return;
             }
-            string destination = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(outputPath)), "odbl-assets");
             foreach (string path in required.Concat(navigation))
             {
                 var asset = AssetDatabase.LoadAssetAtPath<TextAsset>(path);
@@ -257,8 +270,43 @@ namespace Game.Editor.Build
                 Directory.CreateDirectory(Path.GetDirectoryName(target));
                 File.WriteAllBytes(target, asset.bytes);
             }
+            // Publish the binding last, after all assets have been written.
+            File.WriteAllText(Path.Combine(destination, NavigationSnapshotPlayerHash),
+                PlayerContentSha256(Path.GetDirectoryName(destination), dataDirName), Encoding.ASCII);
             Debug.Log($"[BUILD] ODbL snapshot: {navigation.Length} navigation assets and {required.Length} text assets");
         }
+
+        // Same manifest as scripts/postbuild-windows.py (ADR 0276).
+        static string PlayerContentSha256(string buildDir, string dataDirName)
+        {
+            string dataDir = Path.Combine(buildDir, dataDirName);
+            var options = new EnumerationOptions
+            {
+                RecurseSubdirectories = true,
+                IgnoreInaccessible = false,
+                AttributesToSkip = FileAttributes.ReparsePoint,
+            };
+            var files = Directory.EnumerateFiles(dataDir, "*", options)
+                .Select(path => (Full: path, Relative: Path.GetRelativePath(buildDir, path).Replace('\\', '/')))
+                .Where(file => !file.Relative.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase) &&
+                    !Path.GetDirectoryName(file.Relative).Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                        .Any(part => part.EndsWith("_DoNotShip", StringComparison.Ordinal) ||
+                                     part.EndsWith("_ButDontShipItWithYourGame", StringComparison.Ordinal)))
+                .OrderBy(file => HashHex(Encoding.UTF8.GetBytes(file.Relative)), StringComparer.Ordinal);
+
+            using var sha = SHA256.Create();
+            var manifest = new StringBuilder();
+            foreach (var file in files)
+            {
+                using var input = File.OpenRead(file.Full);
+                manifest.Append(HashHex(sha.ComputeHash(input))).Append("  ").Append(file.Relative).Append('\n');
+            }
+            if (manifest.Length == 0)
+                throw new IOException($"No player data found in {dataDir}");
+            return HashHex(sha.ComputeHash(Encoding.UTF8.GetBytes(manifest.ToString())));
+        }
+
+        static string HashHex(byte[] bytes) => BitConverter.ToString(bytes).Replace("-", "").ToLowerInvariant();
 
         // High material sets of the vehicles: loaded by tier with Resources.Load, so every tier's textures ship unless hidden.
         static readonly string[] HighSets =

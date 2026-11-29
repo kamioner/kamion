@@ -231,6 +231,7 @@ def test_postbuild_does_not_rebind_old_snapshot_to_changed_player(tmp_path, asse
     second = pw.postbuild.read_build_id(b)
     assert second["contentSha256"] != first["contentSha256"]
     assert "odblAssetsSha256" not in second
+    assert pw.main([str(b), "--release", "--dry-run"]) == 3
 
 
 def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, assets):
@@ -243,7 +244,10 @@ def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, a
     attribution.parent.mkdir(parents=True)
     attribution.write_text(f"== OpenStreetMap\n{pw.odbl.ATTRIBUTION}\n{pw.odbl.LICENSE_URL}\n\n{pw.ODBL_OFFER}"
                            f"\n\n== GUGiK\n{pw.odbl.BDOT_ATTRIBUTION}\n", encoding="utf-8")
-    identity = pw.postbuild.write_build_id(b, pw.postbuild.data_manifest(b), SHA)
+    entries = pw.postbuild.data_manifest(b)
+    stamp = snapshot.parent / pw.postbuild.ODBL_PLAYER_HASH
+    stamp.write_text(pw.postbuild.content_sha256(entries), encoding="ascii")
+    identity = pw.postbuild.write_build_id(b, entries, SHA)
     archive, _ = pw.navigation_offer(pw.plan_package(b))
     review = tmp_path / "review.json"
     receipt = {
@@ -274,6 +278,17 @@ def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, a
             assert inner.testzip() is None
     attribution.write_text("changed after the build", encoding="utf-8")
     assert pw.main([*args, "--dry-run"]) == 3
+
+
+def test_release_rejects_snapshot_from_before_player_binding(tmp_path, assets):
+    b = make_build(tmp_path)
+    snapshot = b / pw.postbuild.ODBL_ASSETS
+    shutil.copytree(assets[0], snapshot / "Assets")
+    identity = pw.postbuild.build_id(pw.postbuild.data_manifest(b), SHA)
+    identity["odblAssetsSha256"] = pw.postbuild.content_sha256(pw.postbuild.data_manifest(b, snapshot.name))
+    (b / pw.postbuild.BUILD_ID).write_text(json.dumps(identity), encoding="utf-8")
+    with pytest.raises(ValueError, match="no ODbL Assets snapshot bound"):
+        pw.navigation_offer(pw.plan_package(b))
 
 
 def test_readme_has_requirements_and_no_placeholders(tmp_path):

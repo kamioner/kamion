@@ -48,6 +48,7 @@ DATA_DIR = "Kamion_Data"            # Unity: <ProductName>_Data next to Kamion.e
 EXE_NAME = "Kamion.exe"
 BUILD_ID = "build-id.json"          # Game.Core.BuildInfo.BuildIdFileName - ships with the player
 ODBL_ASSETS = "odbl-assets"         # private snapshot written from BuildReport by BuildCommands
+ODBL_PLAYER_HASH = ".player-content-sha256"
 MANIFEST = "Kamion_Data.sha256"     # full manifest, build metadata (not shipped: the zip has SHA256SUMS.txt)
 SHORT = 12                          # Game.Core.BuildInfo.ContentHashLength
 # Only Kamion-okno.cmd forces a mode: a 1600x900 window, resizable (PlayerSettings.resizableWindow), Alt+Enter switches
@@ -153,10 +154,17 @@ def read_build_id(build_dir: Path) -> dict | None:
     return doc
 
 
+def snapshot_matches_player(build_dir: Path, content_sha: str) -> bool:
+    stamp = build_dir / ODBL_ASSETS / ODBL_PLAYER_HASH
+    return stamp.is_file() and stamp.read_bytes().strip() == content_sha.encode("ascii")
+
+
 def write_build_id(build_dir: Path, entries: list[tuple[str, str, int]], git_sha: str | None) -> dict:
     doc = build_id(entries, git_sha)
-    if (build_dir / ODBL_ASSETS).is_dir():
+    if snapshot_matches_player(build_dir, doc["contentSha256"]):
         doc["odblAssetsSha256"] = content_sha256(data_manifest(build_dir, ODBL_ASSETS))
+    elif (build_dir / ODBL_ASSETS).is_dir():
+        print("WARNING: ODbL snapshot has no matching player content hash; rebuild for public release", file=sys.stderr)
     (build_dir / BUILD_ID).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
     (build_dir / MANIFEST).write_text(manifest_text(entries), encoding="utf-8", newline="\n")
     return doc

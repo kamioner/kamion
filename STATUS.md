@@ -607,3 +607,5 @@
 ## codex-review29-fix-s25
 - Krok 1. Przeczytano zasady, raport 29.11 i ADR-y 0150, 0164, 0261, 0271, 0276 i 0356. Reprodukcje przed poprawkami: 7 failed, 2 passed. Dowód w `artifacts/codex-review29-fix-s25/regresje-przed.txt`.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py`.
+- Krok 2. P1: poprzednia migawka jest usuwana przed buildem, a bieżąca otrzymuje stempel SHA-256 playera po zapisaniu zasobów. Postbuild i pakowanie sprawdzają stempel. Testy pakowania 29/29, zgodność manifestu C# i Python na 3 plikach w `hash-parity.txt`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_pc_metrics_resume.py tests/dist/test_postbuild_windows.py`.

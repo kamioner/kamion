@@ -174,8 +174,10 @@ tekst Apache 2.0; Unity („Gra stworzona w Unity”).
 | B7 | Odwzorowanie realnych obiektów (swoboda panoramy) | P1 (R-P1-6) | przegląd prawny; bez logo/marek (zasada 8) |
 
 **Eksport KNAV dla §4.6 ODbL.** Unity odkłada kopię zaimportowanych zasobów nawigacji i atrybucji z raportu
-buildu do `odbl-assets/Assets` w folderze playera. Postbuild zapisuje SHA-256 kopii razem z tożsamością
-`Kamion_Data` w `build-id.json`. Pakowanie sprawdza oba hashe i uruchamia ten sam eksporter co
+buildu do `odbl-assets/Assets` w folderze playera. Przed ponownym użyciem folderu build usuwa poprzednią
+migawkę. Po zapisie bieżącej migawki Unity odkłada w niej SHA-256 manifestu `Kamion_Data`. Postbuild
+przelicza manifest playera i wpisuje SHA-256 migawki do `build-id.json` po potwierdzeniu zgodności.
+Pakowanie sprawdza powiązanie i oba hashe, a następnie uruchamia ten sam eksporter co
 `scripts/export-odbl-derivative.py --assets-root <kopia Assets z buildu> --output <plik.zip>`. W ZIP są drogi,
 trasa startowa (w tym dane mieszane), obrysy OSM, graf routingu i JSON nawigacji. Samodzielne obrysy BDOT10k
 pozostają w zasobach gry. Manifest podaje źródła, pominięte obrysy, atrybucje i hashe KNAV. Archiwum zawiera
