@@ -531,3 +531,5 @@
 ## codex-review-day28-s25
 - Krok 1. Przejrzano instrukcje i ADR-y zmienione w zakresie. Punkt przeglądu c028de959, main e4b886f7 różni się tylko HANDOVER.md.
 - Następny krok: git diff '2df09cefd^1' c028de959 -- game/Assets/_Project scripts tools/worldgen
+- Krok 2. Cztery bramki GIS: 62/62 PASS, 62,00 s, exit 0.
+- Następny krok: git diff '2df09cefd^1' c028de959 -- scripts/build-windows.ps1 game/Assets/_Project tools/worldgen
