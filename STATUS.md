@@ -656,3 +656,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.
 - Krok 4. Dodano test EditMode wiązań wygenerowanego prefabu oraz PlayMode z sześcioma raycastami, zmianą położenia pivotu i pomiarem 500 odświeżeń po rozgrzaniu.
 - Następny krok: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`, następnie `pwsh -File artifacts/codex-trailer-contact-s25/run-tests.ps1`.
+- Krok 5. Obejrzano clear i overcast po dodaniu sześciu płatów. Caster miał 6/6 trafień, 24 wierzchołki i +1 DC w estymacji. Sam cień opon przyciemnia głównie dolne krawędzie, więc trzeba uwzględnić odbieranie światła przez sąsiedni zespół osi.
+- Następny krok po dodaniu płata zespołu osi: `pwsh -File artifacts/codex-trailer-contact-s25/run-qa.ps1 -Stage after`.
