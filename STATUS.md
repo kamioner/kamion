@@ -527,3 +527,7 @@
 - Następny krok: `Get-Content artifacts/codex-build11-preflight-s25/WYNIKI.md` po zapisaniu raportu.
 - Krok 3. Zapisano WYNIKI.md z listą 12 kroków odbioru i przeniesiono raport oraz cztery logi do głównego katalogu artefaktów. Potwierdzono zgodność kopii. Testy GIS: 62/62 w 73,88 s.
 - Następny krok dla lidera po reimporcie: uv run --no-project python scripts/check-build-scenes.py --regions d67-full --require-tiles --require-high
+
+## codex-review-day28-s25
+- Krok 1. Przejrzano instrukcje i ADR-y zmienione w zakresie. Punkt przeglądu c028de959, main e4b886f7 różni się tylko HANDOVER.md.
+- Następny krok: git diff '2df09cefd^1' c028de959 -- game/Assets/_Project scripts tools/worldgen
