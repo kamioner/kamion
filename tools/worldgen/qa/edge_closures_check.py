@@ -21,14 +21,24 @@ import math
 import sys
 from pathlib import Path
 
+import yaml
 from shapely.geometry import LineString
 
 REPO = Path(__file__).resolve().parents[3]
 SETBACK_M = 60.0     # WorldEdgeBuilder.ClosureSetbackM
+MIN_SETBACK_M = 8.0  # WorldEdgeBuilder.MinClosureSetbackM
 
 
-def closures(rid: str) -> list[dict]:
-    g = json.loads((REPO / "Data" / "Regions" / rid / "roads.graph.json").read_text(encoding="utf-8"))
+def closures(rid: str, graph: dict | None = None) -> list[dict]:
+    """Model closure rows from the saved graph or a candidate graph supplied in memory."""
+    region = REPO / "Data" / "Regions" / rid
+    g = graph if graph is not None else json.loads((region / "roads.graph.json").read_text(encoding="utf-8"))
+    override_path = region / "world_edge.authored.json"
+    overrides = []
+    if override_path.exists():
+        overrides = json.loads(override_path.read_text(encoding="utf-8")).get("closures", [])
+        origin = yaml.safe_load((region / "region.yaml").read_text(encoding="utf-8"))["origin"]
+        origin_en = (origin["x"], origin["y"])
     bnd = {n["id"] for n in g["nodes"] if n.get("boundary")}
     at: dict[str, list] = {}
     for e in g["edges"]:
@@ -69,7 +79,14 @@ def closures(rid: str) -> list[dict]:
             w = max(1.0, float((a.get("lanes") or {}).get("v") or 1)) * 3.5
         w = min(max(w, 3.0), 16.0)
         total = sum(math.dist(pts[i - 1], pts[i]) for i in range(1, len(pts)))
-        back, acc, cp, cd = min(SETBACK_M, total * 0.8), 0.0, pts[-1], None
+        setback = SETBACK_M
+        if overrides:
+            local_end = (pts[-1][0] - origin_en[0], pts[-1][1] - origin_en[1])
+            candidates = [(math.dist(local_end, o["near_en"]), o) for o in overrides]
+            best = min((c for c in candidates if c[0] <= c[1]["radius_m"]), key=lambda c: c[0], default=None)
+            if best:
+                setback = min(SETBACK_M, max(MIN_SETBACK_M, best[1]["setback_m"]))
+        back, acc, cp, cd = min(setback, total * 0.8), 0.0, pts[-1], None
         for i in range(len(pts) - 1, 0, -1):
             seg = math.dist(pts[i - 1], pts[i])
             if acc + seg >= back and seg > 1e-3:
