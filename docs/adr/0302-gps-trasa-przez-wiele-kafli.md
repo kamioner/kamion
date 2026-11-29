@@ -88,3 +88,7 @@ Przejazd playerem Windows (exe `kamion-0.1.0-f72bf08d6e-dirty-regions`: kleeberg
   zrzut ekranu kabiny z podróżą do zrobienia (`CabScreensTests` zielone).
 - Wybór celu w UI (przycisk na pełnej mapie) — sprawdzony kodem i testem logiki wyboru, bez zrzutu pełnej mapy.
 - `-shot_every` / `-nav_log` (dowody): przełączniki uruchomienia, bez wpływu na grę bez nich.
+
+## Odporność odczytu przy starcie
+
+Zapamiętany identyfikator trasy jest sprawdzany w bieżącym katalogu. Nieznany identyfikator uruchamia wybór domyślny streamera. Wartość `-` nadal oznacza jawnie wyłączoną trasę. Lokalny cel `nav.dest.<region>` wymaga dwóch skończonych współrzędnych.

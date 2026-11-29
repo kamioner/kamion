@@ -59,29 +59,17 @@ namespace Game.Core.Settings
         /// <summary>Same key as <c>UiPreferences.PrefHudScale</c> of ADR 0265 (#131).</summary>
         public const string HudScaleKey = "ui.hudScale";
 
-        [Serializable]
-        sealed class VersionProbe { public int schemaVersion = 0; }
-
         public static string ToJson(PcSettingsData d) => JsonUtility.ToJson(d, true);
 
         /// <summary>Parses a settings file. Null when the text is not usable JSON of an object (caller falls back).</summary>
         public static PcSettingsData TryParse(string json, PcSettingsLoadReport report)
         {
-            if (string.IsNullOrWhiteSpace(json)) return null;
-            string t = json.Trim();
-            if (t.Length < 2 || t[0] != '{' || t[t.Length - 1] != '}') return null;
-            PcSettingsData d;
-            int version;
-            try
-            {
-                var probe = JsonUtility.FromJson<VersionProbe>(t);
-                version = probe != null ? probe.schemaVersion : 0;
-                d = JsonUtility.FromJson<PcSettingsData>(t);
-            }
+            if (UserJson.ReadObjectOrNull(json) == null) return null;
+            var d = PcSettingsData.Defaults();
+            d.schemaVersion = 0;
+            try { JsonUtility.FromJsonOverwrite(json, d); }
             catch (Exception) { return null; }
-            if (d == null) return null;
-            Migrate(d, version, report);
-            return d;
+            return Migrate(d, d.schemaVersion, report);
         }
 
         /// <summary>Upgrades a parsed object from <paramref name="fileVersion"/> to the current schema, then sanitizes.</summary>

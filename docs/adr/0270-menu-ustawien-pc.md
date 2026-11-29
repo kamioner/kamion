@@ -106,3 +106,7 @@ Stan `origin/main` `0d91ee7db`. W §4 „auto = High jak ADR 0261” jest nieakt
 - Progi (WORKING_VALUE z klas D74, `PcTierTable.cs:115-125`, kolejność `PcTierTable.cs:154-170`): renderer programowy
   albo GPU zintegrowane → Low; RAM < 7000 MB → Low; VRAM nieznany → Medium; VRAM < 3500 MB → Low; < 5500 MB → Medium;
   inaczej High, ale High tylko przy RAM ≥ 11000 MB (inaczej Medium). **Nigdy Ultra** (`AutoCeiling = High`).
+
+## Odporność odczytu przy starcie
+
+Przed odczytem ustawień gra sprawdza składnię całego obiektu JSON. Znane pola nakłada na model z wartościami domyślnymi. Dotychczasowa kolejność odzyskiwania pozostaje w mocy.
