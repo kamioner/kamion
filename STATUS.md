@@ -573,3 +573,6 @@
 
 - Krok 1. Kolejka regeneracji urosła z 1 do 4 kafli. Łańcuchy B i D korzystają z czasów z inwentarza fali 16. Visual QA ma 6 istniejących kamer i sprawdza ich ID w danych każdego kafla.
 - Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-17-s25/prepare.ps1 -WhatIf` oraz dry run kafli, łańcuchów, finału i reimportu.
+
+- Krok 2. Wszystkie 9 prób -WhatIf exit=0, składnia 12 skryptów poprawna, cztery bramki GIS 62/62 PASS. README prowadzi od bazy VQA przez dwa łańcuchy do reimportu. Wspólne zasoby art-source zapisuje commit kafla C.
+- Następny krok: `Get-Content artifacts/codex-wave17-extend-s25/WYNIKI.md` po zapisaniu raportu i skopiowaniu logów.
