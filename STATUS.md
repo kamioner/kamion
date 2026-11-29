@@ -664,3 +664,7 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok: `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu czterech bramek GIS.
 - Krok 8. Cztery bramki GIS 62/62 PASS. Slot heavy zwolniony. WYNIKI.md, metryki, PNG i logi w artifacts/codex-mirror-night-s25.
 - Następny krok dla lidera po integracji: `& ./scripts/build-windows.ps1 -SkipBuild -Run -Scene DrivingLab -Tier High -ExtraPlayerArgs @('-lighting','night','-cam','cab')`, na buildzie z poprawką sprawdzić cofanie ze światłami mijania.
+
+## codex-review-night-s25
+- Krok 1. Zapisano zakres: 11 scaleń od 19:30 CET, stan kodu 1cee5dfd5. Przeczytano reguły i ADR 0188, 0221, 0228, 0237, 0264, 0270, 0302, 0340 i 0341.
+- Następny krok: `git diff dc67ea4c4^1 dc67ea4c4 -- game/Assets/_Project/Core/Settings game/Assets/_Project/Input/InputBindingsStore.cs`.
