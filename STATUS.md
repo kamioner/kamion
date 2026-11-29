@@ -537,3 +537,5 @@
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -Filter CabMechanismsPlayModeTests -BuildTarget Win64` po pomiarze Low, potem cztery bramki GIS.
 - PC Low: 4 przebiegi po 240 renderów 1080p na GTX 1070. Średni czas widoku 1,855–2,038 ms na postoju piór, 1,323–1,331 ms na nawrocie. Kadry Low obejrzane. Czasy całej kamery z edytora informacyjne.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i publikacja WYNIKI.md.
+- Końcowy Win64 EditMode 17/17 i PlayMode 3/3. Zegar z zapisem MPB: 0 B GC / 300 aktualizacji. Cztery bramki GIS: 62/62 w 56,65 s. Dowody opublikowane w artifacts/codex-wiper-phase-s25.
+- Następny krok lidera po integracji: `.\Kamion.exe -scene DrivingLab -cam cab -tier Low -lighting overcast -rq_wet 1 -screen-fullscreen 0 -screen-width 1920 -screen-height 1080` i próba wycieraczek klawiszem U w kabinie.
