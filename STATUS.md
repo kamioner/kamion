@@ -646,3 +646,8 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - Następny krok po poprawce: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py`.
 - Krok 3. Zasięg betonu i skarpki ograniczono dla pełnych odcinków po uproszczeniu. Skrócona skarpka dochodzi do gruntu. Testy nawierzchni 37/37 PASS.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-changelog11-s25
+
+- Krok 1. Przeczytano zasady i ustalono punkt odniesienia #10: build `8511a411d8`, jego wspólny commit z gałęzią zadania `6b5e2342d`; od tego punktu 123 scalenia po pierwszym rodzicu.
+- Następny krok: `rg -n -i 'UNVERIFIED' artifacts -g WYNIKI.md`
