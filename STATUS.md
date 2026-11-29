@@ -640,3 +640,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 ## codex-ddr-edge-fix-s25
 - Krok 1. Przeczytano reguły, ADR 0188, 0221 i 0237 oraz REVIEW.md i repro.py. Oba P2 dotyczą siatki po uproszczeniu stacji obrzeża DDR.
 - Następny krok po dodaniu reprodukcji w pytest: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -k cycle_edge_neighbor tests/gis/test_pavements_0237.py`.
+- Krok 2. Przed poprawką 9/9 nowych przypadków zgłasza błąd dla trzech materiałów DDR. Zmierzono 0,160 m szczeliny, 0,430 m² skarpki w obrysie wąskiej nawierzchni i 0,040 m² betonu przy prześwicie 0,04 m.
+- Następny krok po poprawce: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py`.
