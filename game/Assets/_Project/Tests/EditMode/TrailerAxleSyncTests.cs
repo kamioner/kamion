@@ -229,7 +229,10 @@ namespace Game.Tests
             var slab = caster.slabs[0];
             Assert.That(caster.groundMask.value & (1 << prefab.layer), Is.Zero, "exclude vehicle colliders");
             var model = AssetDatabase.LoadAssetAtPath<VehicleDataAsset>(DataAsset).CreateTrailer();
-            var pivots = prefab.GetComponent<TrailerVisuals>().wheelPivots;
+            var visuals = prefab.GetComponent<TrailerVisuals>();
+            var pivots = visuals.wheelPivots;
+            CollectionAssert.AreEqual(visuals.legs, caster.supportFeet);
+            Assert.That(caster.supportFeet, Has.Length.EqualTo(2));
             Assert.That(pivots, Has.Length.EqualTo(6));
             Assert.That(caster.wheels, Has.Length.EqualTo(pivots.Length));
             for (int i = 0; i < pivots.Length; i++)

@@ -171,7 +171,7 @@ namespace Game.Tests
                 caster.Refresh();
                 Assert.That(caster.LastHits, Is.Zero);
                 mesh.GetUVs(1, strengths);
-                Assert.That(strengths, Is.All.Matches<Vector2>(uv => uv.y == 0f));
+                foreach (var uv in strengths) Assert.That(uv.y, Is.Zero);
             }
             finally
             {
@@ -238,6 +238,22 @@ namespace Game.Tests
                 CheckPose((float)gear.raisedFootY, false);
                 CheckPose((float)gear.loweredFootY, true);
                 CheckPose((float)gear.raisedFootY, false);
+                var movingFoot = visuals.legs[0];
+                var raised = movingFoot.localPosition;
+                var lowered = new Vector3(raised.x, (float)gear.loweredFootY, raised.z);
+                Action frames = () =>
+                {
+                    for (int i = 0; i < FrameSteps; i++)
+                    {
+                        movingFoot.localPosition = (i & 1) == 0 ? lowered : raised;
+                        caster.Refresh();
+                    }
+                };
+                GcAllocCounter.AssertZero(frames, frames, message: "500 contact shadow updates while moving a support foot");
+                Assert.That(caster.LastHits, Is.EqualTo(23));
+                Assert.That(caster.LastVertices, Is.EqualTo(47));
+                var mesh = root.transform.Find("ContactShadow (runtime)").GetComponent<MeshFilter>().sharedMesh;
+                Assert.That(mesh.GetIndexCount(0), Is.EqualTo(96u));
             }
             finally
             {
