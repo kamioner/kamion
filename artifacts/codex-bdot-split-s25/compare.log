@@ -1,0 +1,9 @@
+Production assets: Counter({(False, 1): 54, (True, 2): 54})
+KNAV artifacts\codex-bdot-split-s25\baseline\bialystok-industrial-c.bytes: 100.3 KB, roads 646 (1814 pts), buildings 639, route 1200 pts, names 26
+bialystok-industrial-c: v1 102687 B -> v2 103973 B -> export 40336 B
+  road/building/route counts [646, 639, 1200] -> [646, 50, 1200]; runtime payload equal after removing v2 tags
+  {'roads': {'osm': 221, 'bdot': 0, 'mixed': 425}, 'buildings': {'osm': 50, 'bdot': 0, 'mixed': 0}, 'start_route': {'source': 'mixed', 'point_count': 1200}}; omitted: 589
+KNAV artifacts\codex-bdot-split-s25\baseline\tykocin.bytes: 83.6 KB, roads 166 (466 pts), buildings 931, route 1280 pts, names 32
+tykocin: v1 85594 B -> v2 86692 B -> export 25876 B
+  road/building/route counts [166, 931, 1280] -> [166, 87, 1280]; runtime payload equal after removing v2 tags
+  {'roads': {'osm': 37, 'bdot': 0, 'mixed': 129}, 'buildings': {'osm': 87, 'bdot': 0, 'mixed': 0}, 'start_route': {'source': 'mixed', 'point_count': 1280}}; omitted: 844

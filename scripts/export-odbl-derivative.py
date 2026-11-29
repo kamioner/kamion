@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 import re
 import struct
@@ -21,22 +22,24 @@ JSON_ASSETS = {
 ATTRIBUTION = "© OpenStreetMap contributors"
 LICENSE_URL = "https://opendatacommons.org/licenses/odbl/1-0/"
 LICENSE_NAME = "ODbL-1.0.txt"
+BDOT_ATTRIBUTION = "Źródło danych: Główny Urząd Geodezji i Kartografii (https://www.geoportal.gov.pl/) — BDOT10k."
+KNAV_SOURCES = {1: "osm", 2: "bdot", 3: "mixed"}
 README = """Kamion — dane nawigacji / Navigation data
 
 © OpenStreetMap contributors — https://www.openstreetmap.org/copyright
 Open Database License (ODbL) 1.0 — https://opendatacommons.org/licenses/odbl/1-0/
 Pełny tekst / Full text: ODbL-1.0.txt
-Źródło danych: Główny Urząd Geodezji i Kartografii (https://www.geoportal.gov.pl/).
-Source: Head Office of Geodesy and Cartography, Poland (GUGiK / BDOT10k).
+""" + BDOT_ATTRIBUTION + """
 
-Kopia zasobów nawigacji z katalogu Assets. Przed udostępnieniem potwierdź
-zgodność z wydaniem oraz prawa do danych łączonych z OSM (R-P1-1).
-Copy of navigation resources from Assets. Before distribution, verify the
-release match and the rights to data combined with OSM (R-P1-1).
+KNAV zachowuje drogi i trasę startową, w tym rekordy łączące OSM z BDOT10k.
+Z obrysów eksportuje geometrię OSM. Samodzielna warstwa obrysów BDOT10k
+pozostaje w grze. Przed publikacją potwierdź zgodność z konkretnym buildem
+i warunki udostępnienia danych mieszanych.
 
-manifest.json lists the formats, paths and SHA-256 of the data files.
+KNAV retains roads, the start route and OSM building footprints.
+Standalone BDOT10k footprints are omitted. KRTG and JSON are copied as-is.
+manifest.json lists file hashes and the source breakdown of KNAV records.
 FORMAT.txt describes the binary layouts. JSON files use UTF-8.
-The archive preserves the original asset bytes.
 """
 FORMAT = """Kamion navigation file formats
 
@@ -47,18 +50,20 @@ are zero-based. Name index 0 is the empty string. Each name entry consists
 of a u16 byte length followed by that many UTF-8 bytes.
 
 KNAV (map, <region>.bytes)
-  4 ASCII bytes KNAV, u16 version (1)
+  4 ASCII bytes KNAV, u16 version (2)
   f32 minE, minN, maxE, maxN
   u16 name count, then name entries
   u16 road count, then for each road:
-    u8 class, u8 flags, f32 width (m), u16 name index, u16 point count
+    u8 source, u8 class, u8 flags, f32 width (m), u16 name index, u16 point count
     point count pairs of f32 e, n
   u16 building count, then for each building:
-    u16 point count, point count pairs of f32 e, n
+    u8 source, u16 point count, point count pairs of f32 e, n
     u16 triangle count, triangle count triples of u16 point indexes
-  u32 start-route point count, then for each point:
+  u8 start-route source, u32 start-route point count, then for each point:
     f32 e, n, u16 name index, u16 speed limit (km/h; 0 if missing)
   Flags from bit 0: one-way, link.
+  Source values: 1 OSM (including authored edits and defaults),
+  2 standalone BDOT10k, 3 mixed. Bounds cover roads and route.
 
 KRTG (routing graph, <region>_route.bytes)
   4 ASCII bytes KRTG, u16 version (1 or 2)
@@ -88,6 +93,73 @@ similar importance, 1 residential/unclassified/tertiary, 2 secondary,
 """
 
 
+def export_knav(data):
+    """Remove independent BDOT footprints while preserving the derivative records byte for byte."""
+    stream = io.BytesIO(data)
+
+    def read(size):
+        block = stream.read(size)
+        if len(block) != size:
+            raise ValueError("truncated KNAV")
+        return block
+
+    def unpack(fmt):
+        return struct.unpack(fmt, read(struct.calcsize(fmt)))
+
+    def source_name(value):
+        if value not in KNAV_SOURCES:
+            raise ValueError(f"invalid KNAV source {value}")
+        return KNAV_SOURCES[value]
+
+    counts = {"roads": dict.fromkeys(KNAV_SOURCES.values(), 0),
+              "buildings": dict.fromkeys(KNAV_SOURCES.values(), 0)}
+
+    read(22)  # magic, version and bounds
+    (name_count,) = unpack("<H")
+    for _ in range(name_count):
+        (size,) = unpack("<H")
+        read(size)
+
+    (road_count,) = unpack("<H")
+    for _ in range(road_count):
+        source, _, _, _, _, points = unpack("<BBBfHH")
+        name = source_name(source)
+        if name == "bdot":
+            raise ValueError("standalone BDOT road in KNAV")
+        counts["roads"][name] += 1
+        read(8 * points)
+
+    prefix_end = stream.tell()
+    (building_count,) = unpack("<H")
+    buildings = []
+    for _ in range(building_count):
+        start = stream.tell()
+        source, points = unpack("<BH")
+        name = source_name(source)
+        read(8 * points)
+        (triangles,) = unpack("<H")
+        read(6 * triangles)
+        counts["buildings"][name] += 1
+        if name != "bdot":
+            buildings.append(data[start:stream.tell()])
+
+    route_start = stream.tell()
+    route_source, route_points = unpack("<BI")
+    route_source = source_name(route_source)
+    if route_source == "bdot":
+        raise ValueError("standalone BDOT route in KNAV")
+    read(12 * route_points)
+    if stream.read(1):
+        raise ValueError("KNAV trailing bytes")
+
+    counts["start_route"] = {"source": route_source, "point_count": route_points}
+    omitted = counts["buildings"]["bdot"]
+    counts["buildings"]["bdot"] = 0
+    exported = data[:prefix_end] + struct.pack("<H", len(buildings)) + b"".join(buildings) + data[route_start:]
+    return exported, {"exported_sources": counts, "omitted_bdot_buildings": omitted,
+                      "input_sha256": hashlib.sha256(data).hexdigest()}
+
+
 def collect_assets(assets_root):
     assets = {}
     regions = {"KNAV": set(), "KRTG": set()}
@@ -100,7 +172,9 @@ def collect_assets(assets_root):
         is_route = source.stem.endswith("_route")
         kind = "KRTG" if is_route else "KNAV"
         version = struct.unpack_from("<H", data, 4)[0] if len(data) >= 6 else 0
-        if data[:4] != kind.encode("ascii") or version not in ((1, 2) if is_route else (1,)):
+        if not is_route and data[:4] == b"KNAV" and version == 1:
+            raise ValueError(f"KNAV v1 has no source markers: {source.name}; regenerate with tools/ui/build_nav_map.py")
+        if data[:4] != kind.encode("ascii") or version not in ((1, 2) if is_route else (2,)):
             raise ValueError(f"unexpected {kind} header/version: {source.name}")
         regions[kind].add(source.stem.removesuffix("_route") if is_route else source.stem)
         assets[NAV_DIR / source.name] = (data, kind, version)
@@ -128,6 +202,12 @@ def export(assets_root, output):
     }
     files = []
     for path, (data, kind, version) in sorted(collect_assets(assets_root).items()):
+        metadata = {}
+        if kind == "KNAV":
+            try:
+                data, metadata = export_knav(data)
+            except ValueError as exc:
+                raise ValueError(f"{path.name}: {exc}") from exc
         name = f"Assets/{path.as_posix()}"
         entries[name] = data
         files.append({
@@ -136,12 +216,15 @@ def export(assets_root, output):
             "version": version,
             "size": len(data),
             "sha256": hashlib.sha256(data).hexdigest(),
+            **metadata,
         })
     manifest = {
-        "schema": "kamion/odbl-navigation-export/1",
+        "schema": "kamion/odbl-navigation-export/2",
         "attribution": ATTRIBUTION,
+        "additional_attributions": {"bdot10k": BDOT_ATTRIBUTION},
         "license": LICENSE_URL,
         "license_file": LICENSE_NAME,
+        "knav_policy": "Keep OSM and mixed derivative records. Omit standalone BDOT10k footprints.",
         "files": files,
     }
     entries["manifest.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")

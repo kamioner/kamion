@@ -1,7 +1,9 @@
 import hashlib
+import importlib.util
 import json
 import os
 import runpy
+import struct
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -12,13 +14,27 @@ EXPORTER = REPO / "scripts/export-odbl-derivative.py"
 EXPORT = runpy.run_path(str(EXPORTER))["export"]
 NAV = Path("_Project/UI/Resources/CabDisplay/Nav")
 STREAM = Path("_Project/World/Runtime/Streaming/Resources/WorldStreaming")
+MAP_PATH = NAV / "tile.bytes"
+
+
+def knav(*building_sources):
+    data = b"KNAV" + struct.pack("<H4f", 2, 0, 0, 20, 20)
+    data += struct.pack("<HH", 1, 0)  # one empty name
+    data += struct.pack("<H", 2)
+    for source, width in [(1, 6), (3, 9)]:
+        data += struct.pack("<BBBfHH4f", source, 1, 0, width, 0, 2, 0, 0, 20, 20)
+    data += struct.pack("<H", len(building_sources))
+    for source in building_sources:
+        data += struct.pack("<BH6f4H", source, 3, source, 1, 20, 1, 20, 20, 1, 0, 1, 2)
+    data += struct.pack("<BIffHH", 3, 1, 20, 20, 0, 50)
+    return data
 
 
 @pytest.fixture
 def assets(tmp_path):
     root = tmp_path / "Assets"
     inputs = {
-        NAV / "tile.bytes": b"KNAV\x01\x00test-map",
+        MAP_PATH: knav(2, 1, 3, 2),
         NAV / "tile_route.bytes": b"KRTG\x02\x00test-graph",
     }
     for path, schema in {
@@ -37,7 +53,7 @@ def assets(tmp_path):
     return root, inputs
 
 
-def test_export_is_deterministic_and_copies_only_navigation_data(assets, tmp_path):
+def test_export_is_deterministic_and_omits_only_standalone_bdot_buildings(assets, tmp_path):
     root, inputs = assets
     first, second = tmp_path / "a.zip", tmp_path / "b.zip"
     assert EXPORT(root, first) == len(inputs)
@@ -46,6 +62,8 @@ def test_export_is_deterministic_and_copies_only_navigation_data(assets, tmp_pat
     assert first.read_bytes() == second.read_bytes()
 
     expected = {f"Assets/{path.as_posix()}": data for path, data in inputs.items()}
+    map_entry = f"Assets/{MAP_PATH.as_posix()}"
+    expected[map_entry] = knav(1, 3)
     with ZipFile(first) as archive:
         names = archive.namelist()
         assert names == sorted(set(expected) | {"FORMAT.txt", "README.txt", "ODbL-1.0.txt", "manifest.json"})
@@ -55,6 +73,10 @@ def test_export_is_deterministic_and_copies_only_navigation_data(assets, tmp_pat
         assert license_text == (REPO / "scripts/licenses/ODbL-1.0.txt").read_text(encoding="utf-8")
         assert "4.6 Access to Derivative Databases" in license_text
         manifest = json.loads(archive.read("manifest.json"))
+        assert manifest["schema"] == "kamion/odbl-navigation-export/2"
+        attribution = manifest["additional_attributions"]["bdot10k"]
+        assert "Główny Urząd Geodezji i Kartografii" in attribution
+        assert attribution in archive.read("README.txt").decode("utf-8")
         assert manifest["license"] == "https://opendatacommons.org/licenses/odbl/1-0/"
         assert manifest["license_file"] == "ODbL-1.0.txt"
         assert {row["path"] for row in manifest["files"]} == set(expected)
@@ -65,12 +87,60 @@ def test_export_is_deterministic_and_copies_only_navigation_data(assets, tmp_pat
             assert row["sha256"] == hashlib.sha256(data).hexdigest()
             kind = data[:4].decode("ascii") if row["path"].endswith(".bytes") else "JSON"
             assert row["format"] == kind
-            assert row["version"] == (2 if kind == "KRTG" else 1)
+            assert row["version"] == (1 if kind == "JSON" else 2)
+            if kind == "KNAV":
+                assert row["input_sha256"] == hashlib.sha256(inputs[MAP_PATH]).hexdigest()
+                assert row["omitted_bdot_buildings"] == 2
+                assert row["exported_sources"] == {
+                    "roads": {"osm": 1, "bdot": 0, "mixed": 1},
+                    "buildings": {"osm": 1, "bdot": 0, "mixed": 1},
+                    "start_route": {"source": "mixed", "point_count": 1},
+                }
+
+
+def test_generator_labels_footprints_by_geometry_and_widths_by_source(assets, tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("build_nav_map", REPO / "tools/ui/build_nav_map.py")
+    generator = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generator)
+    monkeypatch.setattr(generator, "REPO", str(tmp_path))
+    region = tmp_path / "Data/Regions/tile"
+    region.mkdir(parents=True)
+    (region / "region.yaml").write_text("origin:\n  x: 0\n  y: 0\n", encoding="utf-8")
+    (region / "route_start.json").write_text('{"points_en": [[20, 20]], "maxspeed_kmh": [50]}', encoding="utf-8")
+    features = [
+        {
+            "properties": {"footprint_source": footprint, "height_source": "gugik_lod1_2024"},
+            "geometry": {"type": "Polygon", "coordinates": [[[x, 1], [20, 1], [20, 20], [x, 1]]]},
+        }
+        for x, footprint in [(1, "osm"), (2, "bdot10k")]
+    ]
+    (region / "buildings.geojson").write_text(json.dumps({"features": features}), encoding="utf-8")
+    edges = [
+        {
+            "id": str(width),
+            "geometry": [[0, 0], [20, 20]],
+            "attrs": {"highway": {"v": "residential", "src": "osm"}, "width": {"v": width, "src": source}},
+        }
+        for width, source in [(6, "osm"), (9, "bdot10k")]
+    ]
+    monkeypatch.setattr(generator, "load_graph", lambda _: {"edges": edges})
+
+    root, _ = assets
+    generator.main(["--region", "tile", "--out-dir", str(root / NAV)])
+    assert (root / MAP_PATH).read_bytes() == knav(1, 2)
+    output = tmp_path / "nav.zip"
+    EXPORT(root, output)
+    with ZipFile(output) as archive:
+        assert archive.read(f"Assets/{MAP_PATH.as_posix()}") == knav(1)
 
 
 @pytest.mark.parametrize(("path", "contents", "error"), [
     (NAV / "tile_route.bytes", None, "unmatched regions"),
-    (NAV / "tile.bytes", b"KNAV\x02\x00", "unexpected KNAV header/version"),
+    (MAP_PATH, b"KNAV\x01\x00", "KNAV v1 has no source markers"),
+    (MAP_PATH, b"KNAV\x03\x00", "unexpected KNAV header/version"),
+    (MAP_PATH, knav(0), "invalid KNAV source 0"),
+    (MAP_PATH, knav(1)[:-1], "truncated KNAV"),
+    (MAP_PATH, knav(1) + b"0", "KNAV trailing bytes"),
     (NAV / "new.json", b"{}", "unexpected navigation asset"),
     (STREAM / "route_links.json", b"{}", "unexpected JSON schema"),
 ])

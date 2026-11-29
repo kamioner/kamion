@@ -1,0 +1,104 @@
+{
+  "schema": "kamion/odbl-navigation-export/2",
+  "attribution": "© OpenStreetMap contributors",
+  "additional_attributions": {
+    "bdot10k": "Źródło danych: Główny Urząd Geodezji i Kartografii (https://www.geoportal.gov.pl/) — BDOT10k."
+  },
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "license_file": "ODbL-1.0.txt",
+  "knav_policy": "Keep OSM and mixed derivative records. Omit standalone BDOT10k footprints.",
+  "files": [
+    {
+      "path": "Assets/_Project/Gameplay/Resources/Nav/nav_trips.json",
+      "format": "JSON",
+      "version": 1,
+      "size": 9593,
+      "sha256": "05b4e17c590c6c50925591dddb38cba9addc263457d728dd5bb027dbc586a331"
+    },
+    {
+      "path": "Assets/_Project/Gameplay/Resources/Regions/region_catalog.json",
+      "format": "JSON",
+      "version": 1,
+      "size": 12002,
+      "sha256": "09549f023a73b02c642f5e34c30df98870b37704ed22fd16218ee891ef5744fd"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-industrial-c.bytes",
+      "format": "KNAV",
+      "version": 2,
+      "size": 40336,
+      "sha256": "92f8b3570d819b9af7b4e58b0043312b2b0850ae98e29f1ae06cdff16d9a4dbe",
+      "exported_sources": {
+        "roads": {
+          "osm": 221,
+          "bdot": 0,
+          "mixed": 425
+        },
+        "buildings": {
+          "osm": 50,
+          "bdot": 0,
+          "mixed": 0
+        },
+        "start_route": {
+          "source": "mixed",
+          "point_count": 1200
+        }
+      },
+      "omitted_bdot_buildings": 589,
+      "input_sha256": "4948c61f7baf7c69614250ec1b201e8f3faf15b751a9cc571d856e96306c2f75"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-industrial-c_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 56358,
+      "sha256": "00234fd8bb08de2c63585e744809c3fd5b5fd08016ad989b4cc617a6019a6c0e"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/tykocin.bytes",
+      "format": "KNAV",
+      "version": 2,
+      "size": 25876,
+      "sha256": "6b8c501d7dd161845415426348d8e039939a847a634ebb0c2d5c5c05e6d8d0de",
+      "exported_sources": {
+        "roads": {
+          "osm": 37,
+          "bdot": 0,
+          "mixed": 129
+        },
+        "buildings": {
+          "osm": 87,
+          "bdot": 0,
+          "mixed": 0
+        },
+        "start_route": {
+          "source": "mixed",
+          "point_count": 1280
+        }
+      },
+      "omitted_bdot_buildings": 844,
+      "input_sha256": "ac492d91d85fd9407cd0785880d3a8606a90a5b6e954d6e5845cbfda59ea6ac4"
+    },
+    {
+      "path": "Assets/_Project/UI/Resources/CabDisplay/Nav/tykocin_route.bytes",
+      "format": "KRTG",
+      "version": 2,
+      "size": 13942,
+      "sha256": "4f947e7ba27db8a5b1db84a60c8668e4343b2e1c6671556dce840e0b0e408ee5"
+    },
+    {
+      "path": "Assets/_Project/World/Runtime/Streaming/Resources/WorldStreaming/route_links.json",
+      "format": "JSON",
+      "version": 1,
+      "size": 384105,
+      "sha256": "0c264d334eef35fac2dbc63eb9ee5155c36774946804d4f6ee092d647fa08df1"
+    },
+    {
+      "path": "Assets/_Project/World/Runtime/Streaming/Resources/WorldStreaming/tile_graph.json",
+      "format": "JSON",
+      "version": 1,
+      "size": 42861,
+      "sha256": "1f983dc8ab39cb5a5d4da4b043de35f4dee82b9fe317439c3d5053da0feadb61"
+    }
+  ]
+}

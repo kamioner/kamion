@@ -1,4 +1,4 @@
-"""Cab navigation map data (KNAV v1) for the infotainment screen (game/Assets/_Project/UI/CabDisplays/NavMapData.cs).
+"""Cab navigation map data (KNAV v2) for the infotainment screen (game/Assets/_Project/UI/CabDisplays/NavMapData.cs).
 
 Reads the region products (all in git, no network):
   Data/Regions/<id>/roads.graph.json  - road centrelines (OSM ODbL + BDOT10k), class, name, width, oneway; read through
@@ -8,12 +8,14 @@ Reads the region products (all in git, no network):
   Data/Regions/<id>/region.yaml       - origin (region-local frame: E = x - origin.x, N = y - origin.y, ADR 0003)
 and writes game/Assets/_Project/UI/Resources/CabDisplay/Nav/<id>.bytes (little endian):
 
-  "KNAV" u16 version=1
+  "KNAV" u16 version=2
   f32 minE minN maxE maxN                         region-local bounds of the data
   u16 nNames, nNames x (u16 len, utf8)            street names (index 0 = "")
-  u16 nRoads, nRoads x (u8 class, u8 flags, f32 width_m, u16 name, u16 nPts, nPts x (f32 e, f32 n))
-  u16 nBuildings, nBuildings x (u16 nPts, nPts x (f32 e, f32 n), u16 nTris, nTris x 3 u16)
-  u32 nRoute, nRoute x (f32 e, f32 n, u16 name, u16 maxspeed_kmh)
+  u16 nRoads, nRoads x (u8 source, u8 class, u8 flags, f32 width_m, u16 name, u16 nPts, nPts x (f32 e, f32 n))
+  u16 nBuildings, nBuildings x (u8 source, u16 nPts, nPts x (f32 e, f32 n), u16 nTris, nTris x 3 u16)
+  u8 route source, u32 nRoute, nRoute x (f32 e, f32 n, u16 name, u16 maxspeed_kmh)
+
+Sources: 1 OSM (including generator defaults and authored changes), 2 BDOT10k, 3 mixed.
 
 Classes: 0 service / living_street / track, 1 residential / unclassified / tertiary (+link), 2 secondary (+link),
 3 trunk / primary (+link). flags bit0 oneway, bit1 *_link. Polylines simplified (Douglas-Peucker 0.6 m roads,
@@ -31,6 +33,7 @@ import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_DIR = os.path.join(REPO, "game", "Assets", "_Project", "UI", "Resources", "CabDisplay", "Nav")
+OSM, BDOT, MIXED = 1, 2, 3
 
 CLASS = {
     "service": 0, "living_street": 0, "track": 0, "pedestrian": 0,
@@ -199,14 +202,23 @@ def main(argv=None):
             geom = json.loads(geom)
         pts = dp([(x - ox, y - oy) for x, y in geom], 0.6)
         flags = (1 if attr(e, "oneway") in ("yes", True, 1, "1") else 0) | (2 if hw.endswith("_link") else 0)
-        width = float(attr(e, "width", 0) or 0) or [4.0, 6.0, 7.0, 8.0][cls]
+        measured_width = float(attr(e, "width", 0) or 0)
+        width = measured_width or [4.0, 6.0, 7.0, 8.0][cls]
         nm = attr(e, "name", "") or ""
         edge_name[e["id"]] = nm
-        roads.append((cls, flags, width, name_id(nm), pts))
+        # The effective graph uses OSM axes with authored edits. Only width
+        # can come from BDOT10k among the fields copied into this record.
+        width_attr = e.get("attrs", {}).get("width")
+        source = MIXED if measured_width and width_attr.get("src") == "bdot10k" else OSM
+        roads.append((cls, flags, width, name_id(nm), pts, source))
     roads.sort(key=lambda r: r[0])  # draw order: minor first
 
     buildings = []
     for f in bld["features"]:
+        props = f["properties"]
+        source = {"osm": OSM, "bdot10k": BDOT}.get(props.get("footprint_source"))
+        if source is None:
+            raise ValueError(f"unknown building footprint source: {props.get('id', f.get('id'))}")
         g = f["geometry"]
         polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         for poly in polys:
@@ -218,7 +230,7 @@ def main(argv=None):
                 continue
             tris = ear_clip(ring)
             if tris:
-                buildings.append((ring, tris))
+                buildings.append((ring, tris, source))
 
     rpts = route["points_en"]
     redges = route.get("edge", [""] * len(rpts))
@@ -232,8 +244,9 @@ def main(argv=None):
     allx = [p[0] for r in roads for p in r[4]] + [r[0] for r in route_rows]
     ally = [p[1] for r in roads for p in r[4]] + [r[1] for r in route_rows]
     out = bytearray()
-    out += b"KNAV" + struct.pack("<H", 1)
-    out += struct.pack("<4f", min(allx), min(ally), max(allx), max(ally))
+    out += b"KNAV" + struct.pack("<H", 2)
+    out += struct.pack("<4f", min(allx, default=0), min(ally, default=0),
+                       max(allx, default=0), max(ally, default=0))
     if len(names) > 65535 or len(roads) > 65535 or len(buildings) > 65535:
         raise SystemExit("too many items for u16 counts")
     out += struct.pack("<H", len(names))
@@ -241,19 +254,21 @@ def main(argv=None):
         b = n.encode("utf-8")
         out += struct.pack("<H", len(b)) + b
     out += struct.pack("<H", len(roads))
-    for cls, flags, width, nm, pts in roads:
-        out += struct.pack("<BBfHH", cls, flags, width, nm, len(pts))
+    for cls, flags, width, nm, pts, source in roads:
+        out += struct.pack("<BBBfHH", source, cls, flags, width, nm, len(pts))
         for x, y in pts:
             out += struct.pack("<ff", x, y)
     out += struct.pack("<H", len(buildings))
-    for ring, tris in buildings:
-        out += struct.pack("<H", len(ring))
+    for ring, tris, source in buildings:
+        out += struct.pack("<BH", source, len(ring))
         for x, y in ring:
             out += struct.pack("<ff", x, y)
         out += struct.pack("<H", len(tris))
         for t in tris:
             out += struct.pack("<3H", *t)
-    out += struct.pack("<I", len(route_rows))
+    # The route follows generated lanes (ADR 0076), whose geometry can
+    # depend on BDOT10k widths, including at joins and tile seams.
+    out += struct.pack("<BI", MIXED, len(route_rows))
     for e, n, nm, lim in route_rows:
         out += struct.pack("<ffHH", e, n, nm, lim)
 
