@@ -535,3 +535,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` po końcowej walidacji Unity.
 - Finalne 6/6 PNG High i 3/3 maski obejrzane, visual-critic PASS. Estymator sceny w każdej parze: 147/147 draw, 175 359/175 359 tris.
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -Filter CabMechanismsPlayModeTests -BuildTarget Win64` po pomiarze Low, potem cztery bramki GIS.
+- PC Low: 4 przebiegi po 240 renderów 1080p na GTX 1070. Średni czas widoku 1,855–2,038 ms na postoju piór, 1,323–1,331 ms na nawrocie. Kadry Low obejrzane. Czasy całej kamery z edytora informacyjne.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i publikacja WYNIKI.md.
