@@ -25,7 +25,7 @@ What does NOT ship (Unity names its debug output so that it says so itself; see 
   e.g. Kamion-<region>.cmd from build-windows.ps1) whose scene / region is not in this build (see build_scenes()).
 What ships from the build root besides the player: build-id.json (content hash read by the game), Kamion-okno.cmd and
 the Kamion-<region>.cmd launchers of the regions in this build (int-h3-s23 leader decision, ADR 0276 / 0271).
-What is added: THIRD_PARTY_NOTICES.txt (generated from the in-game "Informacje" text, so both stay one source),
+What is added: kamion-nav-odbl.zip and THIRD_PARTY_NOTICES.txt from the build's ODbL Assets snapshot,
 README.txt (requirements D74, how to start, where logs are), SHA256SUMS.txt, collect-logs.ps1 + Zbierz-logi.cmd.
 """
 from __future__ import annotations
@@ -34,6 +34,7 @@ import argparse
 import fnmatch
 import hashlib
 import importlib.util
+import io
 import json
 import re
 import shutil
@@ -46,19 +47,22 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 
 
-def _load_postbuild():
-    spec = importlib.util.spec_from_file_location("postbuild_windows", Path(__file__).resolve().parent / "postbuild-windows.py")
+def _load_script(name):
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_"), Path(__file__).with_name(name + ".py"))
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
     return mod
 
 
-postbuild = _load_postbuild()   # ADR 0276: one implementation of the content hash (build step and packaging)
+postbuild = _load_script("postbuild-windows")   # ADR 0276: same hashes at build time and packaging
+odbl = _load_script("export-odbl-derivative")
 EXE_NAME = "Kamion.exe"            # BuildCommands.WindowsExeName
 DATA_DIR = "Kamion_Data"           # Unity: <ProjectName>_Data next to the exe
 ABOUT_RESOURCES = REPO / "game/Assets/_Project/UI/Resources"
 ATTRIBUTIONS = ABOUT_RESOURCES / "About/attributions.txt"
+ODBL_ZIP = "kamion-nav-odbl.zip"
+ODBL_OFFER = f"Baza nawigacji tego wydania (ODbL 1.0) znajduje się w pliku {ODBL_ZIP} w katalogu głównym paczki."
 README_TEMPLATE = REPO / "dist/windows/README.txt.in"
 COLLECT_LOGS = REPO / "scripts/collect-logs.ps1"
 PROJECT_SETTINGS = REPO / "game/ProjectSettings/ProjectSettings.asset"
@@ -73,7 +77,7 @@ EXCLUDED_DIR_GLOBS = ("*_BurstDebugInformation_DoNotShip", "*_BackUpThisFolder_B
 EXCLUDED_FILE_GLOBS = ("*.pdb",)
 # Build metadata in the player root (build-windows.ps1 / BuildCommands.WriteContentReport): useful for us, not players.
 EXCLUDED_ROOT_FILES = ("build.json", "Kamion.exe.sha256", "Kamion.content.json", "Kamion.top.txt",
-                       "Kamion.variants.txt", "Kamion_Data.sha256")
+                       "Kamion.variants.txt", "Kamion_Data.sha256", ODBL_ZIP, "THIRD_PARTY_NOTICES.txt")
 # Root launchers that jump into a scene ("... -scene <x> %*", Kamion-<region>.cmd) ship only when that scene is in the build
 # (int-h3-s23: no developer-only exception any more; Kamion-knyszyn.cmd starts the knyszyn region for testers).
 LAUNCHER_SCENE_RE = re.compile(r"(?:^|\s)-scene\s+\"?([^\s\"%]+)", re.I)
@@ -98,6 +102,7 @@ class Plan:
     regions: bool = False
     content: str = ""                                      # 12 hex digits (ADR 0276)
     build_id: dict | None = None                           # build-id.json to ship when the build had none
+    recorded_id: dict | None = None                       # build identity and snapshot digest from postbuild
     files: list[Path] = field(default_factory=list)       # relative to build_dir, shipped
     excluded: list[str] = field(default_factory=list)     # relative posix paths (dirs end with '/')
     warnings: list[str] = field(default_factory=list)
@@ -348,11 +353,13 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
         raise PackageError(f"{postbuild.DATA_DIR}/ changed after the build: {postbuild.BUILD_ID} says "
                            f"{recorded.get('contentHash')}, the folder hashes to {current['contentHash']} - rebuild")
     plan.content = current["contentHash"]
+    plan.recorded_id = recorded
     scenes = build_scenes(build_dir, read_build_json(build_dir), plan.warnings)
 
     for p in sorted(build_dir.rglob("*")):
         rel = p.relative_to(build_dir)
-        hit = next((i for i, part in enumerate(rel.parts) if is_excluded_dir(part)), None)
+        hit = next((i for i, part in enumerate(rel.parts)
+                    if is_excluded_dir(part) or (i == 0 and part == postbuild.ODBL_ASSETS)), None)
         if hit is not None:
             if hit == len(rel.parts) - 1 and p.is_dir():      # report the top excluded folder once
                 plan.excluded.append(rel.as_posix() + "/")
@@ -384,12 +391,12 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
 
 # ---------------------------------------------------------------- notices / readme
 
-def render_notices(attributions: Path = ATTRIBUTIONS, resources: Path = ABOUT_RESOURCES) -> str:
+def render_notices(attributions: Path = ATTRIBUTIONS, resources: Path = ABOUT_RESOURCES, *, offer: bool = True) -> str:
     """Plain-text THIRD_PARTY_NOTICES from the in-game "Informacje" document (same format as AttributionDocument)."""
     out = ["KAMION — informacje o licencjach i atrybucje (THIRD_PARTY_NOTICES)",
            "Ten sam tekst co ekran „Informacje” w menu gry.", ""]
     for line in attributions.read_text(encoding="utf-8-sig").splitlines():
-        if line.startswith("#"):
+        if line.startswith("#") or (not offer and line == ODBL_OFFER):
             continue
         if line.startswith("@include "):
             inc = resources / (line[len("@include "):].strip() + ".txt")
@@ -414,11 +421,56 @@ def licence_blockers(attributions: Path = ATTRIBUTIONS) -> list[str]:
     text = attributions.read_text(encoding="utf-8-sig")
     found = []
     if "R-P0-2" in text:
-        found.append("R-P0-2: ODbL §4.6 offer of the derived OSM database (navigation data) has no address yet "
-                     "(attributions.txt still carries the R-P0-2 note) — owner decision")
+        found.append("R-P0-2: the build still ships the old attribution text")
     if re.search(r"\[ADRES", text):
         found.append("placeholder [ADRES …] in the attribution text")
     return found
+
+
+def navigation_offer(plan: Plan) -> tuple[bytes, str]:
+    root = plan.build_dir / postbuild.ODBL_ASSETS
+    expected = (plan.recorded_id or {}).get("odblAssetsSha256")
+    if not expected:
+        raise ValueError("no ODbL Assets snapshot bound to build-id.json; rebuild with build-windows.ps1")
+    entries = postbuild.data_manifest(plan.build_dir, postbuild.ODBL_ASSETS)
+    if postbuild.content_sha256(entries) != expected:
+        raise ValueError("ODbL Assets snapshot changed since the build")
+    assets = root / "Assets"
+    resources = assets / ABOUT_RESOURCES.relative_to(REPO / "game/Assets")
+    attributions = resources / "About/attributions.txt"
+    blockers = licence_blockers(attributions)
+    text = attributions.read_text(encoding="utf-8-sig")
+    osm = re.search(r"^== OpenStreetMap\n(.*?)(?=^=|\Z)", text, re.M | re.S)
+    if not osm or ODBL_OFFER not in osm[1].splitlines():
+        blockers.append(f"the built OpenStreetMap section must name {ODBL_ZIP}")
+    notices = render_notices(attributions, resources)
+    for required in (odbl.ATTRIBUTION, "opendatacommons.org/licenses/odbl/1-0/",
+                     "Główny Urząd Geodezji i Kartografii"):
+        if required not in notices:
+            blockers.append(f"missing built attribution: {required}")
+    if blockers:
+        raise ValueError("; ".join(blockers))
+    archive = io.BytesIO()
+    odbl.write_archive(assets, archive)
+    return archive.getvalue(), notices
+
+
+def verify_release_review(path: Path | None, plan: Plan, archive_sha: str) -> None:
+    if path is None:
+        raise ValueError("missing --odbl-review for this build (docs/12_DYSTRYBUCJA_PC.md §5)")
+    review = json.loads(path.read_text(encoding="utf-8-sig"))
+    expected = {
+        "contentSha256": plan.recorded_id["contentSha256"],
+        "odblZipSha256": archive_sha,
+        "mixedDataReviewed": True,
+        "derivativeScopeReviewed": True,
+        "freeUnrestrictedAccess": True,
+    }
+    if not isinstance(review, dict) or any(
+        key not in review or type(review[key]) is not type(value) or review[key] != value
+        for key, value in expected.items()
+    ):
+        raise ValueError("ODbL review does not confirm all conditions for this build and ZIP")
 
 
 def render_readme(plan: Plan, template: Path = README_TEMPLATE, today: date | None = None) -> str:
@@ -494,9 +546,11 @@ def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compressle
     return manifest
 
 
-def extras(plan: Plan) -> dict[str, bytes]:
+def extras(plan: Plan, notices: str | None = None) -> dict[str, bytes]:
+    if notices is None:
+        notices = render_notices(offer=False)
     out = {
-        "THIRD_PARTY_NOTICES.txt": render_notices().replace("\n", "\r\n").encode("utf-8-sig"),
+        "THIRD_PARTY_NOTICES.txt": notices.replace("\n", "\r\n").encode("utf-8-sig"),
         "README.txt": render_readme(plan).encode("utf-8-sig"),
     }
     if plan.build_id is not None:
@@ -523,6 +577,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-dev", action="store_true", help="pack a Development build (testers only)")
     ap.add_argument("--allow-dirty", action="store_true", help="pack a build from a dirty checkout (testers only)")
     ap.add_argument("--release", action="store_true", help="public release: fail on dev/dirty and on open licence blockers")
+    ap.add_argument("--odbl-review", type=Path, help="release review for these exact build and ODbL archive hashes")
     ap.add_argument("--dry-run", action="store_true", help="print the plan, write nothing")
     ap.add_argument("--compresslevel", type=int, default=6)
     a = ap.parse_args(argv)
@@ -530,14 +585,27 @@ def main(argv: list[str] | None = None) -> int:
         if a.release and (a.allow_dev or a.allow_dirty):
             raise PackageError("--release cannot be combined with --allow-dev / --allow-dirty")
         plan = plan_package(a.build_dir, a.version, a.sha, a.allow_dev, a.allow_dirty)
-        blockers = licence_blockers()
-        for b in blockers:
-            print(f"LICENCE BLOCKER: {b}", file=sys.stderr)
-        if a.release and blockers:
-            raise PackageError("public release blocked by open licence items (see docs/12_DYSTRYBUCJA_PC.md §5)", 3)
-        if blockers:
-            plan.warnings.append("internal/tester package only: " + "; ".join(blockers))
-        ex = extras(plan)
+        archive = None
+        notices = None
+        try:
+            archive, notices = navigation_offer(plan)
+        except (OSError, ValueError, postbuild.PostBuildError, PackageError) as e:
+            if a.release:
+                raise PackageError(f"public release blocked: {e}", 3) from e
+            if plan.recorded_id and plan.recorded_id.get("odblAssetsSha256"):
+                raise PackageError(f"cannot package build with invalid ODbL snapshot: {e}") from e
+            plan.warnings.append(f"internal/tester package only: {e}")
+        if archive is not None:
+            digest = hashlib.sha256(archive).hexdigest()
+            print(f"ODbL    content={plan.content} sha256={digest} bytes={len(archive)}")
+            if a.release:
+                try:
+                    verify_release_review(a.odbl_review, plan, digest)
+                except (OSError, ValueError) as e:
+                    raise PackageError(f"public release blocked: {e}", 3) from e
+        ex = extras(plan, notices)
+        if archive is not None:
+            ex[ODBL_ZIP] = archive
         payload = sum((plan.build_dir / f).stat().st_size for f in plan.files)
         print(f"package  {plan.name}.zip  ({len(plan.files)} build files, {payload / 2**20:,.1f} MB before compression)")
         for e in plan.excluded:

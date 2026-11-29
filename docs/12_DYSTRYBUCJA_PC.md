@@ -5,8 +5,8 @@ Budżet zakupów 0 zł (CLAUDE.md). Wszystkie odczyty stron zewnętrznych: **dos
 jej w tym dokumencie; czego nie dało się potwierdzić u źródła — `UNVERIFIED`.
 
 ## 0. Skrót (co zrobić, w kolejności)
-1. **Najpierw zamknąć blokery licencyjne** (§5): R-P0-2 (oferta bazy pochodnej OSM, ODbL §4.6) — decyzja właściciela.
-   Dopóki jest otwarty, paczka = tylko testerzy zamknięci (`package-windows.py` bez `--release`).
+1. Oferta bazy pochodnej OSM działa w wariancie B (decyzja właściciela z 29.11.2026). Do publicznej paczki
+   potwierdź dla danego buildu zakres bazy, warunki danych mieszanych i dostęp dla odbiorców (§5).
 2. Build: `pwsh scripts/build-windows.ps1 -Slot -Regions '<lista>'` (z czystego commitu, bez `-Development`).
 3. Paczka: `uv run --no-project python scripts/package-windows.py artifacts/win/kamion-<ver>-<sha>-regions`
    → `artifacts/dist/kamion-<ver>-<sha>[-regions]-<dane>-win64.zip` + `.sha256` + `.json` (lista plików); `<dane>` = 12 hex
@@ -85,9 +85,9 @@ Backend skryptów: **Mono** (`scriptingBackend` w ProjectSettings ma tylko wpis 
 | `Kamion-korytarz.cmd`, `Kamion-korytarz-d3d12.cmd` | gdy knyszyn w buildzie (`-scene knyszyn`) | `-scene knyszyn -stream 1` (+ `-force-d3d12`); `postbuild-windows.py` pisze je tylko, gdy w logu buildu są knyszyn, knyszyn-s i scena kafla `World_knyszyn-s_Tile` |
 | `Kamion-<region>.cmd` i każdy inny `*.cmd` z `-scene <x>` (np. `Kamion-knyszyn.cmd`, `Kamion-knyszyn-w.cmd`) | tylko gdy scena/region `<x>` jest w buildzie | `build-windows.ps1` pisze po jednym na region buildu (ADR 0276); tylko `-scene <x>`, bez `-screen-*`. Reguła ADR 0271 (uzupełnienie s23): lista scen z logu buildu (`build.json` → `log`, linia `[BUILD] Windows x64 … scenes=[…]`), inaczej `build.json` `regions`/`regionsFile` rozwinięte katalogiem regionów na liście `EditorBuildSettings`; nieznana treść buildu = launcher poza paczką. Od int-h3-s23 (decyzja lidera) bez wyjątku deweloperskiego: `Kamion-knyszyn.cmd` startuje region knyszyn i trafia do testera, gdy knyszyn jest w buildzie |
 
-Paczka dokłada: `THIRD_PARTY_NOTICES.txt` (generowany z `game/Assets/_Project/UI/Resources/About/attributions.txt`, czyli
-**ten sam tekst co ekran „Informacje”** — jedno źródło prawdy), `README.txt` (z `dist/windows/README.txt.in`: wymagania D74,
-start, SmartScreen, logi), `SHA256SUMS.txt`, `collect-logs.ps1` + `Zbierz-logi.cmd`.
+Paczka dokłada `kamion-nav-odbl.zip` i `THIRD_PARTY_NOTICES.txt` z zasobów konkretnego buildu. Ten sam tekst
+atrybucji widnieje na ekranie „Informacje”. Pozostałe dodatki to `README.txt` z wymaganiami D74, instrukcją
+uruchomienia i logów, `SHA256SUMS.txt`, `collect-logs.ps1` oraz `Zbierz-logi.cmd`.
 
 Skrypt: `scripts/package-windows.py` (stdlib, Python ≥ 3.10). Zip powtarzalny (posortowane wpisy, stała data
 2000-01-01, stałe uprawnienia; README zawiera datę pakowania). Odmawia: buildu dev (bez `--allow-dev`), brudnego
@@ -165,7 +165,7 @@ tekst Apache 2.0; Unity („Gra stworzona w Unity”).
 
 | # | Pozycja | Status | Działanie |
 |---|---|---|---|
-| B1 | **R-P0-2 — ODbL §4.6**: dane nawigacji (`Nav/*.bytes`) to baza pochodna OSM w buildzie; brak adresu oferty bazy | **BLOKER publicznej dystrybucji** (P0 audytu; `attributions.txt` sam mówi „NIE dystrybuować APK poza urządzenia właściciela”; ADR 0230) | właściciel wybiera miejsce publikacji danych/metody → lider wpisuje adres do `attributions.txt`, usuwa notkę R-P0-2; `--release` zacznie przechodzić |
+| B1 | **R-P0-2 — ODbL §4.6**, oferta bazy nawigacji | **Zamknięty jako wybór i wdrożenie sposobu oferty**. Decyzja właściciela z 29.11.2026, wariant B | `kamion-nav-odbl.zip` obok EXE, informacja w grze i notices. Wydanie przechodzi odbiór opisany poniżej |
 | B2 | Suno (free = brak praw komercyjnych, D8) | **brak w buildzie**: `docs/LICENSES.md` nie ma żadnego wpisu Suno (tylko D8 jako możliwość, `PROTOTYPE_ONLY`) | nic; jeśli kiedyś dojdzie muzyka Suno — tylko plan płatny, wpis w LICENSES |
 | B3 | ElevenLabs SFX v3 (plan płatny Pro, dźwięki w buildzie) | P1: Service-Specific Terms SFX `UNVERIFIED` (R-P1-4) | odczytać warunki przed sprzedażą; ujawnić AI w ankiecie Steam i na itch.io |
 | B4 | Fab / Quixel Megascans (Fab Standard License) | P1: pełny EULA nieprzeczytany (R-P1-5); w buildzie tylko gdy pliki lokalne obecne przy buildzie | przed sprzedażą przeczytać EULA na koncie; `build.json`/`Kamion.content.json` pokazuje, czy trafiły |
@@ -173,12 +173,30 @@ tekst Apache 2.0; Unity („Gra stworzona w Unity”).
 | B6 | GUGiK CC BY 4.0 + dane udostępniane na podstawie Pgik w bazie z ODbL | P1 przegląd prawny (R-P1-1) | KNAV v2 identyfikuje źródła, odbiór danych mieszanych przed sklepem (ADR 0356) |
 | B7 | Odwzorowanie realnych obiektów (swoboda panoramy) | P1 (R-P1-6) | przegląd prawny; bez logo/marek (zasada 8) |
 
-**Eksport KNAV dla §4.6 ODbL.** Po wygenerowaniu KNAV v2 uruchom
-`scripts/export-odbl-derivative.py --assets-root <kopia Assets z buildu> --output <plik.zip>`.
-Starsze pliki v1 wymagają najpierw regeneracji przez `tools/ui/build_nav_map.py --region <id>`.
-W ZIP zostają drogi i trasa startowa wraz z ich danymi mieszanymi oraz obrysy OSM. Samodzielne obrysy BDOT10k
-pozostają w zasobach gry. Manifest podaje źródła, liczbę pominiętych obrysów, atrybucje i hashe wejścia
-oraz wyjścia dla KNAV. [ADR 0356](adr/0356-knav-zrodla-osm-bdot10k.md)
+**Eksport KNAV dla §4.6 ODbL.** Unity odkłada kopię zaimportowanych zasobów nawigacji i atrybucji z raportu
+buildu do `odbl-assets/Assets` w folderze playera. Postbuild zapisuje SHA-256 kopii razem z tożsamością
+`Kamion_Data` w `build-id.json`. Pakowanie sprawdza oba hashe i uruchamia ten sam eksporter co
+`scripts/export-odbl-derivative.py --assets-root <kopia Assets z buildu> --output <plik.zip>`. W ZIP są drogi,
+trasa startowa (w tym dane mieszane), obrysy OSM, graf routingu i JSON nawigacji. Samodzielne obrysy BDOT10k
+pozostają w zasobach gry. Manifest podaje źródła, pominięte obrysy, atrybucje i hashe KNAV. Archiwum zawiera
+opis formatów i pełny tekst ODbL. Surowa kopia `odbl-assets/` służy do pakowania i zostaje przy buildzie.
+[ADR 0356](adr/0356-knav-zrodla-osm-bdot10k.md)
+
+Uruchom `uv run --no-project python scripts/package-windows.py <build> --dry-run` i sprawdź ekran „Informacje”
+w tym playerze. `--dry-run` wypisuje SHA-256 ZIP-a i plan paczki. Dla publikowanego buildu zapisz w pliku
+`odbl-review.json` wartości `contentSha256` z `build-id.json` i `odblZipSha256` z planu. Po odbiorze ustaw
+trzy pola logiczne na `true`:
+
+- `mixedDataReviewed` po rozstrzygnięciu R-P1-1 dla danych mieszanych tego buildu.
+- `derivativeScopeReviewed` po sprawdzeniu, czy oferta obejmuje wymagany zakres, w tym zależności KRTG,
+  pozostałe warstwy świata i scenowy `WorldRoute` używane przez wydanie.
+- `freeUnrestrictedAccess` po potwierdzeniu bezpłatnego i nieograniczonego dostępu odbiorców do bazy.
+  Jeśli płatny lub technicznie ograniczony kanał blokuje ten dostęp, udostępnij ten sam ZIP osobno bez opłaty
+  i podaj adres w notach wydania.
+
+Sprawdź `--release --odbl-review <plik.json> --dry-run`, po czym usuń `--dry-run`, aby zapisać paczkę.
+Odbiór dotyczy tych dwóch hashy. Brak migawki, niezgodne hashe, brak oferty w zbudowanym ekranie lub brak
+pełnego odbioru blokują `--release`. Starsze buildy bez migawki można nadal pakować dla testerów.
 
 **Unity Personal — ekran powitalny**: Unity 6 pozwala użytkownikom Personal wyłączyć lub zmienić ekran „Made with Unity”
 („Added the option on Unity Personal to disable or customize the Made with Unity splash screen”; dla edytorów sprzed
@@ -236,9 +254,8 @@ wydaniem publicznym zrobić **pomiar A/B** (ten sam commit, Mono vs IL2CPP: czas
 w ProjectSettings przez lidera. IL2CPP generuje `*_BackUpThisFolder_ButDontShipItWithYourGame` — paczka go wyklucza.
 
 ## 8. Pytania do właściciela
-1. R-P0-2: gdzie publikujemy bazę pochodną OSM (dane nawigacji) — publiczne repo generatorów czy osobne archiwum na ODbL?
-2. Pierwszy kanał itch.io: model (darmowe / „zapłać ile chcesz” / płatne), widoczność (ukryta dla testerów?), udział itch.io (domyślnie 10 %), kto zakłada konto.
-3. Steam: zgoda na 100 USD (poza budżetem 0 zł) i kiedy.
-4. Podpis kodu: zostajemy bez podpisu (ostrzeżenie SmartScreen) czy Artifact Signing ~10 USD/mies.?
-5. Ekran powitalny Unity: zostawić czy wyłączyć (w Unity 6 Personal dozwolone)?
-6. Unity Cloud Diagnostics: tak/nie (wysyła dane graczy do Unity)?
+1. Pierwszy kanał itch.io: model (darmowe / „zapłać ile chcesz” / płatne), widoczność (ukryta dla testerów?), udział itch.io (domyślnie 10 %), kto zakłada konto.
+2. Steam: zgoda na 100 USD (poza budżetem 0 zł) i kiedy.
+3. Podpis kodu: zostajemy bez podpisu (ostrzeżenie SmartScreen) czy Artifact Signing ~10 USD/mies.?
+4. Ekran powitalny Unity: zostawić czy wyłączyć (w Unity 6 Personal dozwolone)?
+5. Unity Cloud Diagnostics: tak/nie (wysyła dane graczy do Unity)?
