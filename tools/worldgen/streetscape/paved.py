@@ -51,6 +51,7 @@ EDGED = {"yard_paving", "yard_behaton", "sidewalk_paving", "sidewalk_paving_red"
 CYCLE_EDGE_FACE_M = 0.045  # WORKING_VALUE: allow GLB quantisation margin under the 50 mm limit
 CYCLE_BATTER_MAX_M = 1.5   # WORKING_VALUE: limit the extent of local verge grading
 CYCLE_BATTER_BURY_M = 0.06 # WORKING_VALUE: overlap the terrain between simplified edge stations
+CYCLE_EDGE_CLEARANCE_M = 0.01  # WORKING_VALUE: clearance to other footprints
 CELL = 4.0
 
 
@@ -473,15 +474,34 @@ def near_road(pts_xy, roads_poly, dist):
     return out
 
 
-def _cycle_batter_toe(lip, outward, ground, hf, occupied):
+def _cycle_edge_reach(P, outward, skip, neighbors):
+    """Cap both ends of each span, including obstacles between retained stations."""
+    width = S.EDGING_W + CYCLE_BATTER_MAX_M
+    reach = np.full(len(P), width)
+    if neighbors is not None and not neighbors.is_empty:
+        far = P + outward * width
+        spans = np.flatnonzero(~skip)
+        corners = np.stack([P[spans], P[spans + 1], far[spans + 1], far[spans]], axis=1)
+        envelope = shapely.convex_hull(shapely.multipoints(corners))
+        hits = spans[shapely.intersects(neighbors, envelope)]
+        segments = shapely.linestrings(np.stack([P[hits], P[hits + 1]], axis=1))
+        safe = np.maximum(0.0, shapely.distance(neighbors, segments) - CYCLE_EDGE_CLEARANCE_M)
+        # Any point in a triangle lies within the larger of its endpoint reaches from
+        # the base segment, so the same bound protects both concrete and grass.
+        reach[hits] = safe
+        reach[hits + 1] = np.minimum(reach[hits + 1], safe)
+        reach[[0, -1]] = min(reach[0], reach[-1])
+    return reach
+
+
+def _cycle_batter_toe(lip, outward, ground, hf, limit, occupied):
     """Grade a verge from the bottom of the curb into the existing terrain."""
     xy = lip[:, :2]
-    limit = np.full(len(lip), CYCLE_BATTER_MAX_M)
     if occupied is not None:
         rays = shapely.linestrings(np.stack([xy, xy + outward * limit[:, None]], axis=1))
         hit = shapely.intersects(occupied, rays)
         cut = shapely.intersection(occupied, rays[hit])
-        limit[hit] = np.maximum(0.0, shapely.distance(shapely.points(xy[hit]), cut) - 0.01)
+        limit[hit] = np.maximum(0.0, shapely.distance(shapely.points(xy[hit]), cut) - CYCLE_EDGE_CLEARANCE_M)
 
     def grade(run):
         toe = xy + outward * run[:, None]
@@ -504,8 +524,6 @@ def _cycle_batter_toe(lip, outward, ground, hf, occupied):
             break
         run[reduce] *= 0.5
     base = np.minimum(lip[:, 2], grade(run)) - CYCLE_BATTER_BURY_M
-    # Where the toe reaches another hard surface, taper the verge into it at the target grade.
-    base = np.where(limit < CYCLE_BATTER_MAX_M, np.maximum(base, lip[:, 2] - run / slope), base)
     return np.column_stack([xy + outward * run[:, None], base])
 
 
@@ -516,6 +534,15 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied
     poly, mat = item["poly"], item["mat"]
     edged = mat in EDGED and item.get("edging", True)      # ADR 0114: plot driveways end flush (no extra material)
     cycle_batter = edged and mat in CYCLE_EDGED and ground is not None
+    neighbors = None
+    if cycle_batter and occupied is not None:
+        pad = S.EDGING_W + CYCLE_BATTER_MAX_M
+        x0, y0, x1, y1 = poly.bounds
+        occupied = shapely.clip_by_rect(occupied, x0 - pad, y0 - pad, x1 + pad, y1 + pad)
+        if not occupied.is_valid:
+            occupied = shapely.make_valid(occupied)
+        neighbors = occupied.difference(poly)
+        shapely.prepare(neighbors)
     for ri, ring in enumerate([poly.exterior, *poly.interiors]):
         c = np.asarray(ring.coords)
         if len(c) < 3:
@@ -574,6 +601,11 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied
         keep = _edge_keep(P, Z, skip, nout)
         rows = [r_[keep] for r_ in rows]
         skip = skip[keep[:-1]]
+        if cycle_batter:
+            reach = _cycle_edge_reach(P[keep], nout[keep], skip, neighbors)
+            curb_width = np.minimum(S.EDGING_W, reach)
+            outer_xy = P[keep] + nout[keep] * curb_width[:, None]
+            rows[2][:, :2] = rows[3][:, :2] = outer_xy
         s, n = s[keep], len(keep)
         V = np.concatenate(rows)
         UV = np.column_stack([np.tile(s, len(rows)), np.repeat(np.arange(len(rows)) * 0.1, n)])
@@ -592,7 +624,7 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied
             buf.add(layer, "curb_concrete" if edged else mat, V, UV, T, src=item["id"] + ":edge")
             if cycle_batter:
                 lip = rows[-1]
-                toe = _cycle_batter_toe(lip, nout[keep], ground, hf, occupied)
+                toe = _cycle_batter_toe(lip, nout[keep], ground, hf, reach - curb_width, occupied)
                 grass = np.vstack([lip, toe])
                 outer = T[T.min(axis=1) >= 2 * n] - 2 * n
                 buf.add(layer, "verge_grass", grass, grass[:, :2].copy(), outer, src=item["id"] + ":edge_batter")
