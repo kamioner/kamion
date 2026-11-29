@@ -63,6 +63,7 @@ Shader "Kamion/World PBR"
         _Grime ("Ground grime (_GRIME): x damp darkening, y damp threshold (macro pool), z joint dirt, w damp gloss", Vector) = (0.45, 0.62, 0.3, 0.5)
         _PavingVar ("Sidewalk paving variation (ADR 0349): x batch, y stains, z joint boost, w repair patches", Vector) = (0, 0, 0, 0)
         _PavingWeed ("Sidewalk edge weeds (ADR 0349): x weed strength, y kerb band m, z block jitter, w enabled", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _PavingAverage ("Paving average: linear albedo (RGB), AO (0 disables)", Vector) = (0, 0, 0, 0)
         _Tactile ("Tactile warning slabs (ADR 0349): x tile m, y dome pitch m, z dome radius m, w relief", Vector) = (0, 0, 0, 0)
         _KerbWear ("Kerb wear: joint dirt, mineral film, film threshold, enabled (ADR0118)", Vector) = (0, 0, 0.55, 0)
         [HideInInspector] _SidewalkTiles ("Sidewalk slab/asphalt tile sizes (m)", Vector) = (0, 0, 0, 0)
@@ -144,6 +145,7 @@ Shader "Kamion/World PBR"
             float4 _PatchSeam;
             float4 _Grime, _SkyOcc, _VertexWeed, _GroundBounce;
             float4 _PavingVar, _PavingWeed, _Tactile;   // ADR 0349 sidewalk paving variation + tactile warning domes
+            float4 _PavingAverage;
             float4 _VertexGrime;
             float4 _BronzePatina, _BronzeRubbed, _BronzeParams;   // ADR 0331 weathered cast bronze + patina
             float _LowNoShadow;
@@ -403,6 +405,7 @@ Shader "Kamion/World PBR"
             #if defined(_TOWN_PAVEMENT)
                 // ADR 0237 s24: surface index is constant across a triangle, also at material boundaries.
                 int walkType = _SidewalkTiles.x > 0.0 && i.masks.a > 0.5 ? (int)round(i.masks.r * 3.0) : 0;
+                const half3 townRedPavingTint = half3(1.01h, 0.60h, 0.53h); // aged red concrete; WORKING_VALUE
                 float2 du = ddx(uvb), dv = ddy(uvb);
                 half4 base, mask, normalTex;
                 UNITY_BRANCH
@@ -431,7 +434,7 @@ Shader "Kamion/World PBR"
                     base = SAMPLE_TEXTURE2D_GRAD(_BaseMap, sampler_BaseMap, uvb, du, dv);
                     mask = SAMPLE_TEXTURE2D_GRAD(_MaskMap, sampler_MaskMap, uvb, du, dv);
                     normalTex = SAMPLE_TEXTURE2D_GRAD(_NormalMap, sampler_NormalMap, uvb, du, dv);
-                    if (walkType == 1) base.rgb *= half3(1.01h, 0.60h, 0.53h); // aged red concrete; WORKING_VALUE
+                    if (walkType == 1) base.rgb *= townRedPavingTint;
                 }
             #else
                 const int walkType = 0;
@@ -440,6 +443,22 @@ Shader "Kamion/World PBR"
                 half4 normalTex = SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, uvb);
             #endif
                 half3 tn = UnpackNormalScale(normalTex, _NormalStrength);
+            #if defined(_KAMION_WORLD_DETAIL) && defined(_GRIME)
+                half pavingDetail = 1.0h;
+                if (_PavingAverage.w > 0.0 && walkType < 2)
+                {
+                    // The grazing footprint can span a course even while anisotropy keeps the cross-course detail.
+                    // Fade toward the scan mean before the 103.5 mm courses merge. Thresholds are WORKING_VALUE.
+                    pavingDetail = (half)(1.0 - smoothstep(0.025, 0.12, footprint));
+                    half3 pavingMean = (half3)_PavingAverage.rgb;
+                #if defined(_TOWN_PAVEMENT)
+                    if (walkType == 1) pavingMean *= townRedPavingTint;
+                #endif
+                    base.rgb = lerp(pavingMean, base.rgb, pavingDetail);
+                    mask.g = lerp((half)_PavingAverage.w, mask.g, pavingDetail);
+                    tn = lerp(half3(0, 0, 1), tn, pavingDetail);
+                }
+            #endif
                 #if defined(_CARPAINT)
                 half carFilmOpacity = 0.0h;
                 if (_CarFlake.w > 0.5)
@@ -670,6 +689,9 @@ Shader "Kamion/World PBR"
                     float id = var.g + Hash12(floor(uvb) + 17.0);
                     half j = (Hash12(float2(id * 97.0, 3.1)) - 0.5) * 2.0;
                     half fade = saturate((walkType == 2 ? 0.35 : _ElementSize) / (footprint * 2.5) - 0.5);
+                #if defined(_GRIME)
+                    fade *= pavingDetail;
+                #endif
                     albedo *= 1.0 + _ElementJitter * j * fade;
                     if (_PavingWeed.w > 0.5)
                     {
@@ -894,6 +916,9 @@ Shader "Kamion/World PBR"
                     float4 grime = _Grime;
                     if (groundWear < 1.0) grime = lerp(_GroundGrimeBase, _Grime, groundWear);
                     half jfade = saturate(0.012 / max(footprint, 1e-4));             // joints resolved: full dirt
+                #if defined(_KAMION_WORLD_DETAIL)
+                    grime.z *= pavingDetail;
+                #endif
                     albedo *= 1.0 - grime.z * gv.b * lerp(0.5, 1.0, jfade);
                     half pool = macro.b * 0.65 + macro.a * 0.35 - (gv.r - 0.7) * 0.06;
                     half thr = grime.y + KamionYardGrimeBias(_GrimeTraffic, i.uv.zw);   // ADR 0194
@@ -957,6 +982,9 @@ Shader "Kamion/World PBR"
 
                         // (d) Darker earthy joints (Var.B + Mask.G AO, mip-friendly)
                         half jointM = max(gv.b, saturate((0.88h - mask.g) * 3.0h));
+                    #if defined(_KAMION_WORLD_DETAIL)
+                        jointM *= pavingDetail;
+                    #endif
                         half pjFade = (half)saturate(0.035 / max(footprint, 1e-4));
                         half jAmt = jointM * _PavingVar.z * lerp(0.45h, 1.0h, pjFade) * gw;
                         albedo = lerp(albedo, albedo * half3(0.56h, 0.53h, 0.46h), jAmt);
