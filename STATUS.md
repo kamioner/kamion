@@ -668,3 +668,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 ## codex-review-night-s25
 - Krok 1. Zapisano zakres: 11 scaleń od 19:30 CET, stan kodu 1cee5dfd5. Przeczytano reguły i ADR 0188, 0221, 0228, 0237, 0264, 0270, 0302, 0340 i 0341.
 - Następny krok: `git diff dc67ea4c4^1 dc67ea4c4 -- game/Assets/_Project/Core/Settings game/Assets/_Project/Input/InputBindingsStore.cs`.
+- Krok 2. Przejrzano główne delty i ścieżki wykonania odczytu ustawień, HUD, cieni naczepy i DDR. Wytypowano przypadek dwóch sąsiednich odcinków DDR ze wspólną stacją i różnym prześwitem.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_pavements_0237.py tests/physics/test_dims_sync.py`.
