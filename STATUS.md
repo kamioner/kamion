@@ -670,3 +670,4 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - codex-cab-critic2-s25. Generator Win64 Trailer zgłosił OK. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 renders.
 - codex-cab-critic2-s25. Visual QA High zakończył clear i overcast. Następny krok Render-Lab wet-parked overcast cab-view-b-fov70-hud (kolejna komenda skryptu).
 - codex-cab-critic2-s25. Visual QA High zapisał 36 PNG. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 tests.
+- codex-cab-critic2-s25. Cztery bramki GIS, exit 0. Następny krok pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'DrivingLabSceneTests;HornRattlePlayModeTests'.
