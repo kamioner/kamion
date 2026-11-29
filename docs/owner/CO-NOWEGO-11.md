@@ -38,7 +38,7 @@ Zmiany względem wersji #10, przygotowane do odbioru na PC.
 ## Poprawki błędów
 
 - Na połączeniach odcinków DK19, DK65 i S8 usunięto uskoki nawierzchni, a część słupków i innych obiektów odsunięto z jezdni.
-- Jeśli zapis przypisań albo celu GPS jest uszkodzony, gra może wrócić do ustawień domyślnych i otworzyć menu.
+- Jeśli zapis przypisań jest uszkodzony, gra może użyć domyślnych przypisań. Jeśli zapis celu GPS jest uszkodzony, gra może użyć celu zastępczego w bieżącej jeździe.
 
 ## Znane ograniczenia
 

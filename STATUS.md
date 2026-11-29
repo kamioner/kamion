@@ -680,3 +680,5 @@ Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli
 - codex-review-night-fix-s25. Zapis PC zachowuje schemat i literały nowszego pliku; zapisuje tylko zmienione znane pola. Dodano wariant regresji z plikiem .bak. Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PcSettingsTests.
 
 - codex-review-night-fix-s25. Caster korzysta z ruchomych stóp z generatora i wygasza siłę cienia przy oderwaniu albo braku trafienia w gruncie w PlayMode. Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting overcast -ParkedTrailer -Cameras lab-parked-supports.
+
+- codex-review-night-fix-s25. Etykiety odbioru #11 odpowiadają UI. Test dokumentacji 0/1 → 1/1. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-review-night-fix-s25.
