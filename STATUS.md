@@ -573,3 +573,6 @@
 
 - Krok 6. Celowane EditMode Win64: 141 PASS, 98 pominięć na brak scen, 0 błędów. Obejrzano oba bazowe kadry DrivingLab High.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-skipped-tests-s25/run-validation.ps1 -Phase after`.
+
+- Krok 7. Pełny EditMode po zmianach: 1653 PASS / 105 pominięć, 0 błędów. Porównanie po nazwach i licznościach wykazało dokładnie 17 zmian `Skipped → Passed` i zgodność lokalnej bazy z XML referencyjnym.
+- Następny krok po przebiegu: `Get-Content artifacts/codex-skipped-tests-s25/after/exit-codes.txt` i `uv run --no-project python artifacts/codex-skipped-tests-s25/porownaj.py`.
