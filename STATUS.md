@@ -579,3 +579,8 @@
 
 - Krok 3. Python 140/140 PASS, w tym cztery bramki GIS. Dwie próbki zachowały bajty danych gry po usunięciu znaczników v2. Z eksportu wydzielono 1 433 samodzielne obrysy BDOT10k. Dodano ADR i raport w artifacts/codex-bdot-split-s25.
 - Następny krok lidera po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavMapSourceTests`, potem visual QA i eksport z Assets wydania.
+
+## codex-main-verify2-s25
+
+- Krok 1. Czysty worktree na 0fa41282f, zgodny z lokalnym main przy starcie. Przeczytano reguły i ADR 0356, 0261, 0269, 0010 i 0051. Brak wygenerowanego prefabu TRAKT.
+- Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-main-verify2-s25, następnie TruckAssetBuilder.BuildBatch dla Win64.
