@@ -690,3 +690,5 @@
 
 - Krok 1. Przeczytano zasady repozytorium oraz ADR 0315, 0319 i 0221. Potwierdzono zachodni styk kafla i dostępność przypiętego PBF w Data/raw/osm.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-dk8-north-s25/pomiar.py
+- Krok 2. Zapisano skrypt pomiaru w PL-1992, siatki 2048 m i inwentaryzacji surowych rastrów. Pierwsza próba wykazała odwrotną orientację węzłów way na styku. Pomiar wybiera teraz wyjazd na zachód niezależnie od kolejności węzłów.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -u artifacts/codex-road-dk8-north-s25/analiza.py
