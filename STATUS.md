@@ -756,3 +756,5 @@ GUGiK etap 2: HEAD dla 48 rastrów, razem 1 877 854 619 B. Przygotowano kontrol�
 GUGiK etap 2: cztery zestawy testów budżetowych, 63 passed. Kontrola archiwów obejmuje wszystkie powiaty planu. Następny krok: wgpy.cmd artifacts/codex-gugik-etap2-s25/weryfikuj.py
 
 GUGiK etap 2: 46/48 nowych plików lokalnie, wznowienie dwóch zatrzymanych transferów z limitem bezczynności. Następny krok: wgpy.cmd artifacts/codex-gugik-etap2-s25/pozyskaj.py
+
+GUGiK etap 2 ukończony: 48 nowych rastrów, 13/13 kafli z pełnym pokryciem bbox, 15+63 testy zielone. Następny krok lidera: git diff 534eccb43^..codex-gugik-etap2-s25 --stat
