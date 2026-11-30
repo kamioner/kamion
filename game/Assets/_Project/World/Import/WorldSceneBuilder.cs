@@ -69,9 +69,10 @@ namespace Game.World.Import
             rootGo.transform.position = new Vector3(0f, (float)-r.AnchorZ, 0f);
             var infos = new List<WorldRegionRoot.ChunkInfo>();
             int colliders = 0;
+            bool denseLod = k_DenseCityTiles.Contains(r.Region) && Game.Editor.Build.EditorTools.Arg("-cityBudget", "B") != "A";
             foreach (var ch in r.Chunks)
             {
-                BuildChunk(ch, rootGo.transform, r, tier, ref colliders);
+                BuildChunk(ch, rootGo.transform, r, tier, denseLod, ref colliders);
                 infos.Add(new WorldRegionRoot.ChunkInfo { id = ch.Id, minEN = ch.Min, maxEN = ch.Max, corridor = ch.Corridor, sha256 = ch.Sha256 });
             }
             root.chunks = infos.ToArray();
@@ -375,11 +376,18 @@ namespace Game.World.Import
             new[] { "terrain_lod2", "road", "bridge", "paved", "buildings_lod1", "wires", "water", "rail_lod2", "rail_crossing" },
             new[] { "terrain_lod3", "bridge", "buildings_lod1", "water", "rail_lod2" },
         };
+        static readonly HashSet<string> k_DenseCityTiles = new HashSet<string>
+        {
+            "bialystok-bojary", "bialystok-wygoda", "bialystok-mickiewicza", "bialystok-maczka",
+            "bialystok-kleeberga", "bialystok-krywlany", "bialystok-knyszynska", "bialystok-porosly",
+            "bialystok-dojlidy", "bialystok-industrial-c"
+        };
+
         static readonly HashSet<string> k_ShadowCasters = new HashSet<string> { "bridge", "buildings", "buildings_lod1", "furniture", "plots" };
         // plots (ADR 0124): kit geometry of the house plots (fences, gates, plants) - LOD0 / LOD1, shadow caster; with
         // plot_ground it is listed in PlotViewCull (shorter range in mirror cameras).
 
-        static void BuildChunk(RegionImporter.Chunk ch, Transform parent, RegionImporter.Result r, string tier, ref int colliders)
+        static void BuildChunk(RegionImporter.Chunk ch, Transform parent, RegionImporter.Result r, string tier, bool denseLod, ref int colliders)
         {
             var go = new GameObject("Chunk_" + ch.Id);
             go.transform.SetParent(parent, false);
@@ -404,16 +412,24 @@ namespace Game.World.Import
             float H(float d) => Mathf.Clamp(size / (2f * Mathf.Max(d, 1f) * Mathf.Tan(30f * Mathf.Deg2Rad)), 0.0005f, 1f);
             float half = size * 0.70f;
             var table = tier == "High" ? k_HighLods : k_LowLods;
-            var lods = new LOD[table.Length];
+            var lods = new List<LOD>(table.Length + 1);
             for (int i = 0; i < table.Length; i++)
             {
                 // Without LOD0 buildings (Low content away from the route) LOD0 shows the LOD1 prisms.
                 var names = table[i].Select(n => n == "buildings" && !byNode.ContainsKey("buildings") ? "buildings_lod1" : n);
-                var rs = names.Where(byNode.ContainsKey).Select(n => byNode[n]).ToArray();
+                if (denseLod && i == 1)
+                    names = names.Where(n => n != "plots" && n != "furniture");
+                Renderer[] Renderers(IEnumerable<string> layers) => layers.Where(byNode.ContainsKey).Select(n => byNode[n]).ToArray();
+                if (denseLod && i == 0 && byNode.ContainsKey("buildings") && byNode.ContainsKey("buildings_lod1"))
+                {
+                    // Split only the first building span. Terrain, road paint and crossings keep their original thresholds.
+                    lods.Add(new LOD(H(half + r.LodSwitchM[1] * 0.5f), Renderers(names)));
+                    names = names.Select(n => n == "buildings" ? "buildings_lod1" : n);
+                }
                 float h = i + 1 < table.Length ? H(r.LodSwitchM[i + 1] + half) : 0.0005f;
-                lods[i] = new LOD(h, rs);
+                lods.Add(new LOD(h, Renderers(names)));
             }
-            lg.SetLODs(lods);
+            lg.SetLODs(lods.ToArray());
             lg.size = size;
             lg.localReferencePoint = new Vector3((ch.Min.x + ch.Max.x) * 0.5f, 140f, (ch.Min.y + ch.Max.y) * 0.5f);
             lg.fadeMode = LODFadeMode.None;
