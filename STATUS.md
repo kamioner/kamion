@@ -756,3 +756,6 @@ Następny krok: pwsh artifacts/codex-pc-low-c-s25/kadry.ps1 przed
 
 Zapisano cztery kadry bazowe. PC Low ma 0,5 / 900 m. Dodano przypadki EditMode dla Low i kontrolnego High.
 Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PcGraphicsTier
+
+EditMode 25/25, GIS 63/63. Obejrzano 8 PNG, High wizualnie zgodny w obu pogodach. Slot heavy zwolniony, QualitySettings przywrócone.
+Następny krok lidera: git diff HEAD...codex-pc-low-c-s25
