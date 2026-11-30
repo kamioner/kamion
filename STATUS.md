@@ -747,3 +747,7 @@ Następny krok po serii C: uv run --no-project python artifacts/build11-s25/deci
 ### PC Low — wariant C
 Ukończono 6/6 pomiarów, połączono je z 34 katalogami #11 i uruchomiono decisions.py.
 Następny krok: pwsh artifacts/codex-pc-low-ab-s25/kadry.ps1
+
+### PC Low — odbiór z kabiny
+Zebrano trzy serie przejazdu Low oraz kontrolę High clear/overcast przed i po. Obejrzano drogę i oznakowanie w serii od 11 do 30 s.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
