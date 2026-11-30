@@ -729,3 +729,6 @@ Następny krok: git diff HEAD^ HEAD --ignore-space-at-eol -- '*.wav.meta'
 
 Raport, patch i dowody są w artifacts/codex-audio-regen-s25 (kopia w głównym katalogu dowodów). Budżety i regresja: 65 passed.
 Następny krok lidera: Get-Content ../../../artifacts/codex-audio-regen-s25/WYNIKI.md
+
+### Etap 3 DK65 N — rozpoznanie
+68 definicji w bazie. Oś z audytu kończy się w Grajewie, DW670 odchodzi do Goniądza. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-etap3-plan-s25/definicje.py.
