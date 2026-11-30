@@ -751,3 +751,4 @@ Weryfikacja: 109 testów + 1 dodatkowy test --derive zaliczone; dowody i WYNIKI.
 
 ## codex-review-eve2-s25 — zakres
 7 scaleń od 15:00, stan 50adb16c4. Następny krok: git diff bffc4be0c^1 bffc4be0c -- game tools
+Przegląd obejmuje 6 ustaleń, w tym zależność ingest od WFS i kontrolę NoData. Następny krok: Get-Content artifacts/codex-review-eve2-s25/pytest.txt -Tail 10
