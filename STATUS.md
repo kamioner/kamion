@@ -746,3 +746,4 @@ Test etapu 1: 17/17; cztery zestawy budżetowe: 63/63. Dowody: artifacts/codex-g
 P1: 58 kafli, uzupełniono 44 opisy na podstawie tytułów regionów. Dodano asercje etapów 2–4. Następny krok: Get-Content game/Assets/_Project/Editor/Audio/VehicleAudioImporter.cs
 P2: jawny import zgłasza wyjątek przy braku manifestu i porównuje SHA-256 WAV. Skrypt placu wymaga wyniku OK. Następny krok: Get-Content tools/worldgen/regions.py -Tail 50
 P3: --derive liczy granice z punktów autorskich; sprawdzono 58 regionów. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+P3: dodano test diagnostyki --derive dla DK65. Następny krok: Get-Content artifacts/codex-route-points-s25/pytest.txt -Tail 5

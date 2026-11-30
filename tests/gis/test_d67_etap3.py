@@ -10,6 +10,7 @@ from shapely.geometry import Point, box
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/worldgen"))
 from regions import REGIONS
+import regions
 
 DATA = ROOT / "Data"
 PLAN = DATA / "Plans/d67-etap3"
@@ -22,6 +23,16 @@ def rows(name):
 
 def route(rid):
     return json.loads((DATA / "Regions" / rid / "route_endpoints.json").read_text("utf8"))
+
+
+def test_derive_uses_authored_route(monkeypatch, capsys):
+    rid = "dk65-grajewo-01"
+    monkeypatch.setattr(sys, "argv", ["regions.py", "--derive", rid])
+    regions.main()
+    endpoints = route(rid)
+    xs, ys = zip(endpoints["start_epsg2180"], *endpoints.get("via_epsg2180", []), endpoints["end_epsg2180"])
+    bounds = [round(v, 1) for v in (min(xs), min(ys), max(xs), max(ys))]
+    assert f"route bounds {bounds}" in capsys.readouterr().out
 
 
 def test_northbound_chain():
