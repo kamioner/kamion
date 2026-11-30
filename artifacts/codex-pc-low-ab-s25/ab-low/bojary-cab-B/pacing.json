@@ -1,0 +1,24 @@
+{
+  "frames": 1246,
+  "threshold_ms": 40.0,
+  "slow": 30,
+  "slow_clean": 0,
+  "slow_contended": 30,
+  "slow_unsampled": 0,
+  "seconds_sampled": 43,
+  "seconds_contended": 42,
+  "reasons": {
+    "other_cpu>=10%": 30
+  },
+  "contenders": {
+    "Unity": 30,
+    "python": 30,
+    "dotnet": 14,
+    "pwsh": 13,
+    "claude": 2,
+    "Unity.ILPP.Runner": 1
+  },
+  "clean_slow": [],
+  "other_cpu_pct": 10.0,
+  "offset_s": 0.5
+}

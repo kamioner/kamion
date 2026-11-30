@@ -1,0 +1,284 @@
+{
+  "format": "kamion/pc-report/1",
+  "run": {
+    "label": "b11-cab-c-high60",
+    "buildLabel": "0.1.0 (b48e83a0b6-dirty)",
+    "development": false,
+    "isEditor": false,
+    "unityVersion": "6000.3.28f1",
+    "endReason": "duration",
+    "platform": "WindowsPlayer"
+  },
+  "system": {
+    "os": "Windows 11  (10.0.26300)",
+    "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+    "gpu": "NVIDIA GeForce GTX 1070",
+    "gpuVendor": "NVIDIA",
+    "graphicsApi": "Direct3D 11.0 [level 11.1]",
+    "deviceModel": "MS-7C75 (Micro-Star International Co., Ltd.)",
+    "cpuCores": 12,
+    "cpuFrequencyMHz": 2904,
+    "systemMemoryMb": 65457,
+    "gpuMemoryMb": 8067
+  },
+  "display": {
+    "width": 1920,
+    "height": 1080,
+    "vSyncCount": 0,
+    "targetFrameRate": 60,
+    "qualityLevel": 2,
+    "refreshRateHz": 60.0,
+    "fullScreenMode": "FullScreenWindow",
+    "qualityName": "High"
+  },
+  "options": {
+    "seconds": 45.0,
+    "warmupSeconds": 5.0,
+    "start": "region",
+    "vsyncOverride": 0,
+    "maxFps": 1000
+  },
+  "in_game": {
+    "samples": 2400,
+    "over33Ms": 0,
+    "over50Ms": 0,
+    "over100Ms": 0,
+    "meanFps": 59.98743438720703,
+    "p50Ms": 16.667098999023438,
+    "p95Ms": 16.669401168823242,
+    "p99Ms": 16.76150131225586,
+    "maxMs": 17.13020133972168
+  },
+  "metrics": {
+    "warmup_s": 5.0,
+    "frames_total": 2698,
+    "frames_window": 2400,
+    "span_s": 39.992,
+    "mean_fps": 60.01,
+    "frame_ms": {
+      "samples": 2400,
+      "p50": 16.667,
+      "p95": 16.669,
+      "p99": 16.762,
+      "max": 17.13,
+      "mean": 16.670203333333333
+    },
+    "frames_over": {
+      "16.7": {
+        "count": 52,
+        "pct": 2.1666666666666665
+      },
+      "33.3": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "50": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "66.7": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "100": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "cpu_main_ms": {
+      "samples": 2400,
+      "p50": 6.719,
+      "p95": 8.294,
+      "p99": 8.885,
+      "max": 10.613,
+      "mean": 6.876476666666667
+    },
+    "gpu_ms": {
+      "samples": 2400,
+      "p50": 8.919,
+      "p95": 10.342,
+      "p99": 11.168,
+      "max": 11.938,
+      "mean": 8.984422083333333
+    },
+    "draw_calls": {
+      "samples": 2400,
+      "p50": 3022.0,
+      "p95": 3389.0,
+      "p99": 3391.0,
+      "max": 3563.0,
+      "mean": 3125.59375
+    },
+    "batches": {
+      "samples": 2400,
+      "p50": 2998.0,
+      "p95": 3365.0,
+      "p99": 3367.0,
+      "max": 3539.0,
+      "mean": 3101.59375
+    },
+    "setpass": {
+      "samples": 2400,
+      "p50": 959.0,
+      "p95": 1132.0,
+      "p99": 1134.0,
+      "max": 1179.0,
+      "mean": 1004.4304166666667
+    },
+    "tris": {
+      "samples": 2400,
+      "p50": 3995029.0,
+      "p95": 4418717.0,
+      "p99": 4438381.0,
+      "max": 4594268.0,
+      "mean": 4104906.1454166668
+    },
+    "scenes_in_window": [
+      1
+    ],
+    "gc": {
+      "collections_in_window": 1
+    },
+    "unity_memory": {
+      "allocated_mb_peak": 328.6,
+      "reserved_mb_peak": 531.8,
+      "mono_heap_mb_peak": 78.4,
+      "gfx_driver_mb_peak": null,
+      "reserved_mb_per_min": 0.0
+    },
+    "process": {
+      "samples": 49,
+      "working_set_mb": {
+        "peak": 830.6
+      },
+      "private_mb": {
+        "peak": 2574.0
+      },
+      "gpu_dedicated_mb": {
+        "peak": 1601.1
+      },
+      "gpu_shared_mb": {
+        "peak": 68.6
+      },
+      "gpu_temp_c": {
+        "peak": 63.0
+      }
+    },
+    "region_load_s": {
+      "loads": [
+        {
+          "scene": "WorldC_High",
+          "seconds": 1.529,
+          "start": "frame"
+        }
+      ],
+      "max": 1.5289378999999998
+    }
+  },
+  "invalid_reasons": [],
+  "cross_check": {
+    "samples_game": 2400,
+    "samples_parser": 2400,
+    "max_diff_ms": 0.0005,
+    "ok": true
+  },
+  "class": {
+    "name": "zalecany",
+    "label": "Zalecany",
+    "status": "WORKING_VALUE",
+    "context_mismatch": []
+  },
+  "reference_machine": false,
+  "checks": [
+    {
+      "metric": "frame_ms.p50",
+      "value": 16.667,
+      "max": 16.7,
+      "status": "PASS",
+      "max_effective": 16.833,
+      "value_status": "WORKING_VALUE"
+    },
+    {
+      "metric": "frame_ms.p95",
+      "value": 16.669,
+      "max": 18.5,
+      "status": "PASS",
+      "value_status": "WORKING_VALUE"
+    },
+    {
+      "metric": "frame_ms.p99",
+      "value": 16.762,
+      "max": 25.0,
+      "status": "PASS",
+      "value_status": "WORKING_VALUE"
+    },
+    {
+      "metric": "frames_over_pct>33.3ms",
+      "value": 0.0,
+      "max": 0.5,
+      "status": "PASS",
+      "value_status": "WORKING_VALUE"
+    },
+    {
+      "metric": "frames_over_count>100ms",
+      "value": 0.0,
+      "max": 0.0,
+      "status": "PASS",
+      "value_status": "WORKING_VALUE"
+    },
+    {
+      "metric": "process.private_mb.peak",
+      "value": 2574.0,
+      "max": 7168.0,
+      "status": "PASS",
+      "value_status": "WORKING_VALUE"
+    },
+    {
+      "metric": "process.gpu_dedicated_mb.peak",
+      "value": 1601.1,
+      "max": 5120.0,
+      "status": "PASS",
+      "value_status": "WORKING_VALUE"
+    },
+    {
+      "metric": "region_load_s.max",
+      "value": 1.5289378999999998,
+      "max": 20.0,
+      "status": "PASS",
+      "value_status": "WORKING_VALUE"
+    },
+    {
+      "metric": "draw_calls.p95",
+      "value": 3389.0,
+      "max": 4000.0,
+      "status": "PASS",
+      "value_status": "WORKING_VALUE"
+    },
+    {
+      "metric": "tris.p95",
+      "value": 4418717.0,
+      "max": 6000000.0,
+      "status": "PASS",
+      "value_status": "WORKING_VALUE"
+    },
+    {
+      "metric": "gc.collections_in_window",
+      "value": 1.0,
+      "max": 2.0,
+      "status": "PASS",
+      "value_status": "WORKING_VALUE"
+    }
+  ],
+  "verdict": "PASS",
+  "measurement_kind": "informational",
+  "measurement": {
+    "kind": "informational",
+    "machine": null,
+    "decision": null,
+    "reasons": [
+      "maszyna (GPU 'NVIDIA GeForce GTX 1070', CPU 'Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz') nie jest w pc-machines.json jako referencyjna ani emulująca klasę zalecany"
+    ],
+    "annotation": null
+  },
+  "gate_eligible": false
+}

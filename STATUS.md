@@ -751,3 +751,7 @@ Następny krok: pwsh artifacts/codex-pc-low-ab-s25/kadry.ps1
 ### PC Low — odbiór z kabiny
 Zebrano trzy serie przejazdu Low oraz kontrolę High clear/overcast przed i po. Obejrzano drogę i oznakowanie w serii od 11 do 30 s.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+### PC Low — zakończone
+C spełnia progi w 3/3 miejscach. Testy GIS: 63 passed. Kopia raportu i dowodów w katalogu głównym artifacts/codex-pc-low-ab-s25. Slot zwolniony.
+Następny krok lidera: Get-Content artifacts/codex-pc-low-ab-s25/WYNIKI.md
