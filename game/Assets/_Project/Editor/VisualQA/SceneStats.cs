@@ -14,7 +14,7 @@ namespace Game.Editor.VisualQA
     /// </summary>
     public static class SceneStats
     {
-        public static string Estimate(Camera cam, float shadowDistance, int cascades, string id, string detailPath = null)
+        public static string Estimate(Camera cam, float shadowDistance, int cascades, string id, string detailPath = null, float? lodBias = null)
         {
             var planes = GeometryUtility.CalculateFrustumPlanes(cam);
             var selected = new HashSet<Renderer>();
@@ -26,7 +26,7 @@ namespace Game.Editor.VisualQA
                 foreach (var l in lods) foreach (var r in l.renderers) if (r != null) inLodGroup.Add(r);
                 Vector3 c = lg.transform.TransformPoint(lg.localReferencePoint);
                 float d = Vector3.Distance(cam.transform.position, c);
-                float h = lg.size / (2f * Mathf.Max(d, 0.01f) * tanHalf) * QualitySettings.lodBias;
+                float h = lg.size / (2f * Mathf.Max(d, 0.01f) * tanHalf) * (lodBias ?? QualitySettings.lodBias);
                 for (int i = 0; i < lods.Length; i++)
                 {
                     if (h < lods[i].screenRelativeTransitionHeight && i < lods.Length - 1) continue;
