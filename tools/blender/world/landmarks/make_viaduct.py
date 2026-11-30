@@ -513,7 +513,10 @@ def main():
         "camera_station_m": cam_s,
         "axes": "glTF (x, y, z) = (-dE, dU, dN) relative to the segment anchor (local E, N, U)",
     }
-    (OUT / f"{ASSET}_meta.json").write_text(json.dumps(meta, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    meta_path = OUT / f"{ASSET}_meta.json"
+    payload = (json.dumps(meta, indent=1, sort_keys=True) + "\n").encode("utf-8")
+    if not meta_path.exists() or meta_path.read_bytes() != payload:
+        meta_path.write_bytes(payload)
     print("VIADUCT_RESULT: OK", glb, meta["tris_total"], len(segs), "segments")
 
 

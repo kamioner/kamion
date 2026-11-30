@@ -121,6 +121,25 @@ Test GIS odtwarza oba warianty. Audyt kandydacki daje na szwie 0 FAIL i 0 UWAGA 
 ADR 0275 o długości 8,2 m (po 4,1 m w każdym kaflu). Do następnej fali: regeneracja grafu Porosłów,
 przebudowa świata i import obu kafli oraz kontrola zapory i niwelety po imporcie.
 
+### Weryfikacja po fali 18
+
+Fala 18 uruchomiła `build_world --context` na zapisanym grafie Porosłów. W scaleniu `7dcba2cd9`
+`roads.graph.json` Porosłów pozostał w wersji z wyciętym dojazdem. Filtr jest stosowany przez
+`build_region.py` przy tworzeniu grafu. `world_edge.authored.json` ustala położenie zapory dla istniejącego
+wyjścia podczas importu. Zapisany graf nie dostarcza tego wyjścia, więc nastawa 16 m zacznie działać po odświeżeniu grafu.
+
+Pełne odtworzenie grafu Porosłów w pamięci z OSM, BDOT10k i NMT dało 691 → 693 krawędzie, przywracając
+29,913 m dojazdu po południowej stronie szwu i dzieląc `245695246` w `10743238068`. Audyt obu kafli
+dał 27 → 27 dróg, 0 → 0 FAIL, 1 → 0 UWAGA i 9 → 10 PRZEJŚCIE. Tolerancje ADR 0224 pozostają
+obowiązujące. Na osi dojazdu różnica położenia w audycie wyniosła 0 m. Model 2D zapór potwierdził
+kolizję przy domyślnym cofnięciu i odstęp 7,789 m przy ustawieniu autorskim.
+
+Kolejność integracji: najpierw `build_region.py --region bialystok-porosly`, potem `build_world --context`
+i import dla `bialystok-porosly` oraz `bialystok-knyszynska`. Obie strony potrzebują przebudowy, ponieważ
+przejście osi ADR 0275 jest liczone z grafów obu kafli. Po imporcie sprawdzić położenie zapory,
+przejazd z aktywnym sąsiadem oraz niweletę na szwie. Dowody statyczne są w
+`artifacts/codex-seam-knyszynska2-s25/`.
+
 ## Odtworzenie
 ```
 pwsh -File tools/worldgen/qa/dk8_s8_s24.ps1 -Phase ingest -Tiles dk8-s8-jeroniki,bialystok-porosly

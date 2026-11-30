@@ -71,3 +71,20 @@ terrain. Two causes in the rural ditch profile:
 9. The gate 3 audit counts kerb colliders (`col_concrete_kerb`) as ground: kerb and raised island tops are what a
    C-9 post on a splitter island or a lamp behind the kerb stands on. Offenders are listed up to 6 per prototype
    (the 60 largest were all plates / signal heads exempt by design, hiding the lamps).
+
+## Dopisek po fali 18 (S25): obrzeża DDR
+
+Na kaflu `bialystok-industrial-c` raport wskazał 114 punktów prawie pionowych trawiastych obrzeży DDR i 76 stromych
+trójkątów trawy. Skrócenie stopy skarpy przez sąsiednie nawierzchnie, granicę kafla lub krzywiznę obrzeża mogło
+pozostawić pierwotny spadek na bardzo małej szerokości. Zmierzona rozpiętość pionowa najgorszego trójkąta to 2,161 m.
+
+Skarpka DDR powstaje, jeśli oba trójkąty odcinka mają normalną skierowaną w górę o składowej pionowej ≥ 0,80
+(maks. 36,87°) i rozpiętość pionową ≤ 1,0 m na trójkąt (`WORKING_VALUE`). Gdy odcinek przekracza któryś próg,
+lico oporowe z istniejącego materiału `retaining_wall` sięga od spodu obrzeża do gruntu bezpośrednio pod nim, z
+dotychczasowym zapasem zagłębienia 0,06 m. Trójkąt zamyka styk lica ze skarpką przy zmianie typu podparcia.
+Funkcja `terrain_walls` wykazuje tylko jawnie oznakowane lica DDR w `cycle_retaining` (liczba trójkątów i
+maksymalna rozpiętość pionowa). Ratchet dla ścian terenu zachowuje progi z decyzji 6.
+
+Stopa lica uwzględnia też teren między stacjami uproszczonego obrzeża. Generator sprawdza przecięcia odcinka
+z krawędziami siatki 1 m i obiema możliwymi przekątnymi terenu Fine. Maksymalnym niedoborem zagłębienia obniża
+stopę na obu końcach odcinka, zachowując wspólne wierzchołki sąsiednich lic i dotychczasową liczbę trójkątów.

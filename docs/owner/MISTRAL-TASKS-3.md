@@ -20,7 +20,7 @@ Zadanie: (1) napraw comb_estimate najmniejszą zmianą tak, by korekta oktawy by
 ```
 Repo woogitsugames/kamion. Pracuj na gałęzi mistral/17-physics-sources-2 od main, na końcu PR do main (nie draft). NIE pushuj na main, NIE scalaj. Nie zmieniaj żadnych danych gry ani kodu — tylko raport docs/reports/PHYSICS-SOURCES-2-2026-11-12-mistral.md. Raport po polsku. Nie zmyślaj.
 
-Kontekst: docs/proposals/PHYSICS-PARAMS-2026-11-12.md (z PR #11) ma pozycje bez źródła: P2 (typowo 1,24), P3 (6,5 bar ostrzeżenie wg ECE R13 — bez paragrafu), P5, P8 (Pacejka — to książka o oponach, nie o kabinach), P10 (strategia biegu startowego AMT). Audyt docs/reports/AUDIT-PHYSICS-SOURCES-2026-11-12-mistral.md.
+Kontekst: docs/proposals/PHYSICS-PARAMS-2026-11-12-mistral.md (z PR #11) ma pozycje bez źródła: P2 (typowo 1,24), P3 (6,5 bar ostrzeżenie wg ECE R13 — bez paragrafu), P5, P8 (Pacejka — to książka o oponach, nie o kabinach), P10 (strategia biegu startowego AMT). Audyt docs/reports/AUDIT-PHYSICS-SOURCES-2026-11-12-mistral.md.
 Zadanie: dla każdej pozycji znajdź źródło pierwotne: tekst regulaminu UNECE R13 (unece.org, konkretny paragraf/załącznik i wersja serii poprawek), normy, publikacje naukowe, dokumentacja techniczna producentów komponentów (bez marek w grze — w raporcie wolno cytować). Dla każdej: cytat ≤ 25 słów, odnośnik (URL + paragraf/strona), wartość, zakres stosowalności (ciągnik siodłowy 4x2 + naczepa 3-osiowa), pewność. Jeśli źródła nie ma — napisz to wprost (UNVERIFIED), nie zgaduj. Tabela: pozycja → stara treść → źródło → wartość → rekomendacja (wdrożyć / zostawić / zmierzyć).
 ```
 

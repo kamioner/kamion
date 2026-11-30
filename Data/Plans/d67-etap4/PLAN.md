@@ -1,0 +1,27 @@
+# Etap 4 · DW676 z Wygody do Supraśla
+
+Decyzja właściciela z 30.11.2026. Plan obejmuje 8 kolejnych komórek siatki ADR 0203 (2048 m, EPSG:2180). Od szwu na północy Wygody do zjazdu z mostu na Supraśli lokalny pomiar daje 11 159 m nowej jazdy. Źródłem końca i osi jest wariant `676_suprasl` z `artifacts/codex-road-dw-local-s25/korytarze-pomiar.json`, OSM 08.11.2026, © OpenStreetMap contributors, ODbL 1.0. Wcześniejsza synteza kończy przejazd przy wjeździe do Supraśla (10,46 km). Pas krajobrazowy ±300 m obejmowałby 11 komórek.
+
+## Kolejka i szwy
+
+[queue.csv](queue.csv) prowadzi od Wygody przez Jaroszówkę i Ogrodniczki do Supraśla. [szwy.csv](szwy.csv) podaje przecięcia osi wyjazdowej z granicami, interpolowane z polilinii zaokrąglonej do 0,1 m. Na Wygodzie jezdnia powrotna przecina y=597247 przy x≈780989,2. Na zachodzie kafel 01 styka się również z `dk8-wasilkow-01` na x=779019, y=597247…599295. DW676 nie przecina tej krawędzi. Porównanie bboxów z definicjami etapów 1–3 (etap 2 przy 9c51e480b, etap 3 przy c8062c387) nie wykazało dodatkowych wspólnych boków. Powtórzyć kontrolę po integracji równoległych gałęzi.
+
+Kafle 01 i 06 przecinają oś tylko przy narożnikach. Przejazd odbierać z załadowanymi oboma sąsiadami. Spawn zestawu umieścić na dłuższym dojeździe po sprawdzeniu odstępu od zapór. Przed wpisem do route_links sprawdzić kierunek pasa, graf obu jezdni, rzędne, zapory przy odłączaniu sąsiada i zakazy skrętu. Droga wykorzystuje też ways 815069899 i 307726269 bez ref. Ostatni punkt (789548,7 E, 603273,3 N) leży za mostem wewnątrz kafla 08.
+
+## Dane do pozyskania
+
+[Arkusze 1:5000](arkusze.csv) obejmują rdzeń i margines 32 m (WORKING_VALUE). Brakuje 14 z 18 godeł NMT i 14 z 18 godeł ortofoto. Skorowidz lokalny albo komórka nominalna z tolerancją 2 m (WORKING_VALUE), zgodność 98/98 lokalnych godeł. Potwierdzić pozycje DO_POZYSKANIA w oficjalnym indeksie GUGiK dla NMT 1 m PL-EVRF2007-NH i ortofoto RGB 0,25 m. Wybrać zgodne roczniki po obu stronach szwu. [Pokrycie](pokrycie.csv) mierzy zasięg plików, a maski NoData wymagają kontroli. Wszystkie potrzebne paczki BDOT10k, LoD1 2024 i LoD2 2017 dla rdzeni i dalszego otoczenia (2002, 2061) są lokalnie. [Inwentarz paczek](paczki-powiatowe.csv)
+
+## Zlecenia i odbiór
+
+Zaproponowane punkty pochodzą z pola poi w `artifacts/codex-road-synthesis-s25/pomiary.json`. Załadunek palet przy magazynach OSM 1470061759 / 1470061760 w kaflu 02 (781354 E, 597575 N / 781334 E, 597577 N). Rozładunek dostawy zaopatrzeniowej na zapleczu punktu paliwowego przystosowanego do HGV przy wjeździe do Supraśla, way 658427542, kafel 07 (789099 E, 602484 N). Punkty wskazują obiekty. Położenie bram, zgoda na dojazd, dostęp do zaplecza i miejsce zawracania zestawu są UNVERIFIED. Przed aktywacją oferty sprawdzić obie relacje wjazdu i drogę powrotną z konkretną wysokością i masą zestawu. Most pozostaje celem przejazdu kontrolnego.
+
+Po uzupełnieniu danych i zakończeniu pomiarów #11 lider zajmuje slot heavy, generuje kafle kolejno, eksportuje trasę i importuje Win64. Odbiór High clear i overcast przed/po z tej samej kamery kierowcy: obie jezdnie na Wygodzie, rondo turbinowe 513377576, wiadukt nad Pilnicą 542977574 (621 m według pomiaru), wjazd na plac i most 61216958. Obejrzeć PNG, sprawdzić podpory i brzegi rzeki, przejechać szwy w obie strony i zmierzyć budżet. Po odbiorze scen podłączyć katalog i użyć `-RegionsFile Data/build_regions.d67-etap4.json`. Czas generacji z analogów we wcześniejszym raporcie to 0,8–1,6 h (WORKING_VALUE).
+
+## Ograniczenia HGV
+
+Przegląd lokalnego `podlaskie-261108.osm.pbf` objął węzły i drogi `highway` w odległości do 300 m od osi pilota, łącznie z drogami bocznymi. Szukano kluczy maxweight, maxheight i hgv oraz ich wariantów kierunkowych i warunkowych. [Wynik dla obiektów OSM](hgv.csv) zawiera jeden wpis: węzeł 3039326453 ma hgv=no, 45,1 m od osi. Wykluczyć przejazd zestawu przez ten węzeł przy doborze dojazdu i objazdu. W badanym pasie nie znaleziono wartości maxweight ani maxheight na sprawdzonych obiektach. Dopuszczalna masa i wysokość pozostają UNVERIFIED. Przed uruchomieniem zlecenia sprawdzić relacje ograniczeń skrętu, znaki na obu dojazdach i dostęp do bram.
+
+## Warunek integracji OSM
+
+Wschodnia granica ekstrakcji w `tools/worldgen/osm_extract.py` wynosi 23,32°E. Kafle 06 i 07 są częściowo poza nią, a 08 w całości (23,33254–23,36499°E). Przed generacją rozszerzyć okno o pełne bboxy z marginesem pipeline i odtworzyć ekstrakt z lokalnego PBF. Osobno przygotować łącznik w obrębie Wygody: jej dotychczasowe route_endpoints obsługują kierunek C–Bojary, a nowy przejazd zaczyna się na północnym szwie.

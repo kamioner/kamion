@@ -30,7 +30,8 @@ from shapely.geometry import Polygon
 
 from roads import standards as S
 from streetscape import pavements as PVM
-from terrain_mesh.chunks import sample_surface
+from terrain_mesh.chunks import fine_surface_profile, sample_surface
+from terrain_mesh.conform import GRASS_STEEP_NZ
 
 # surface -> material (MATERIALS in build_world)
 BDOT_SURFACE = {"kostka prefabrykowana": "yard_paving", "beton": "yard_concrete", "masa bitumiczna": "yard_asphalt",
@@ -50,8 +51,11 @@ CYCLE_EDGED = {"cycle_red", "cycle_asphalt", "cycle_asphalt_red"}
 EDGED = {"yard_paving", "yard_behaton", "sidewalk_paving", "sidewalk_paving_red", "sidewalk_slabs"} | CYCLE_EDGED
 CYCLE_EDGE_FACE_M = 0.045  # WORKING_VALUE: allow GLB quantisation margin under the 50 mm limit
 CYCLE_BATTER_MAX_M = 1.5   # WORKING_VALUE: limit the extent of local verge grading
+CYCLE_BATTER_MAX_HEIGHT_M = 1.0  # WORKING_VALUE: limit vertical extent of a local grading face
 CYCLE_BATTER_BURY_M = 0.06 # WORKING_VALUE: overlap the terrain between simplified edge stations
 CYCLE_EDGE_CLEARANCE_M = 0.01  # WORKING_VALUE: clearance to other footprints
+CYCLE_EDGE_WALL_MAT = "retaining_wall"
+CYCLE_EDGE_WALL_SUFFIX = ":edge_retaining"
 CELL = 4.0
 
 
@@ -550,6 +554,70 @@ def _cycle_batter_toe(lip, outward, ground, hf, limit, occupied):
     return np.where(valid[:, None], np.column_stack([toe, base]), lip), valid
 
 
+def _cycle_edge_support(buf, layer, src, lip, toe, faces, s, ground, hf):
+    """Emit grading only where both triangles of a span fit the grass envelope."""
+    n = len(lip)
+    grass = np.vstack([lip, toe])
+    tris = grass[faces]
+    normals = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+    acceptable = ((normals[:, 2] > 0)
+                  & (normals[:, 2] >= GRASS_STEEP_NZ * np.linalg.norm(normals, axis=1))
+                  & (np.ptp(tris[:, :, 2], axis=1) <= CYCLE_BATTER_MAX_HEIGHT_M))
+    use_grass = acceptable.reshape(-1, 2).all(axis=1)
+    if use_grass.any():
+        buf.add(layer, "verge_grass", grass, grass[:, :2].copy(), faces[np.repeat(use_grass, 2)],
+                src=src + ":edge_batter")
+    if use_grass.all():
+        return
+
+    # Put the footing under the lip, not at the outer toe. This keeps the
+    # retaining face clear of neighbouring paving even at zero available run.
+    wall_faces = faces[np.repeat(~use_grass, 2)]
+    wall_spans = wall_faces[::2, 0]
+    stations = np.unique(np.r_[wall_spans, wall_spans + 1])
+    ground_z = lip[:, 2].copy()
+    ground_z[stations] = sample_surface(ground, hf.x0, hf.y1, *lip[stations, :2].T, band="fine")
+    finite = np.isfinite(ground_z)
+    keep = finite[wall_spans] & finite[wall_spans + 1]
+    footing = lip.copy()
+    footing[:, 2] = np.minimum(lip[:, 2], np.where(finite, ground_z, lip[:, 2])) - CYCLE_BATTER_BURY_M
+    # The footing and terrain are linear between triangle boundaries. Lower
+    # both ends by the greatest deficit to keep a continuous wall with the
+    # same two triangles and the original, unsplit concrete lip above it.
+    lowering = np.zeros(n)
+    for i in np.flatnonzero(keep):
+        k = wall_spans[i]
+        fractions, heights = fine_surface_profile(ground, hf.x0, hf.y1, lip[k, :2], lip[k + 1, :2])
+        if not np.isfinite(heights).all():
+            keep[i] = False
+            continue
+        bottom = footing[k, 2] + fractions * (footing[k + 1, 2] - footing[k, 2])
+        deficit = max(0.0, np.max(bottom + CYCLE_BATTER_BURY_M - heights))
+        lowering[k:k + 2] = np.maximum(lowering[k:k + 2], deficit)
+    lowering[[0, -1]] = max(lowering[0], lowering[-1])
+    footing[:, 2] -= lowering
+    wall_faces = wall_faces[np.repeat(keep, 2)]
+    if not len(wall_faces):
+        return
+
+    # Close the side of the sloped strip where it meets a vertical face.
+    # The first and last stations of the ring share the same plan position.
+    grass_spans = np.zeros(n - 1, bool)
+    wall_mask = np.zeros(n - 1, bool)
+    grass_spans[faces[::2, 0][use_grass]] = True
+    wall_mask[wall_spans[keep]] = True
+    starts = np.flatnonzero(grass_spans & np.roll(wall_mask, 1))
+    ends = np.flatnonzero(wall_mask & np.roll(grass_spans, 1))
+    caps = np.vstack([np.column_stack([starts, n + starts, 2 * n + starts]),
+                      np.column_stack([ends, 2 * n + ends, n + ends])])
+    vertices = np.vstack([lip, footing, toe])
+    along = np.tile(s, 3)
+    uv = np.column_stack([along, vertices[:, 2] - np.tile(footing[:, 2], 3)])
+    uv1 = np.column_stack([along, 1.0 + np.tile(lip[:, 2], 3) - vertices[:, 2]])
+    buf.add(layer, CYCLE_EDGE_WALL_MAT, vertices, uv, np.vstack([wall_faces, caps]),
+            src=src + CYCLE_EDGE_WALL_SUFFIX, UV1=uv1)
+
+
 def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied=None):
     """Outer edge: concrete edging strip (paving blocks) or flush flange (concrete / asphalt)."""
     if item.get("park_flush") is True:
@@ -648,9 +716,8 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied
             if cycle_batter:
                 lip = rows[-1]
                 toe, valid = _cycle_batter_toe(lip, nout[keep], ground, hf, reach - curb_width, occupied)
-                grass = np.vstack([lip, toe])
                 outer = T[T.min(axis=1) >= 2 * n] - 2 * n
                 spans = valid[:-1] & valid[1:] & np.any(np.diff(P[keep], axis=0) != 0, axis=1)
                 outer = outer[spans[outer.min(axis=1)]]
                 if len(outer):
-                    buf.add(layer, "verge_grass", grass, grass[:, :2].copy(), outer, src=item["id"] + ":edge_batter")
+                    _cycle_edge_support(buf, layer, item["id"], lip, toe, outer, s, ground, hf)

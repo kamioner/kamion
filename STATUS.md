@@ -671,3 +671,67 @@
 - 2026-11-30T05:03:14 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
 - 2026-11-30T05:09:21 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
 - 2026-11-30T05:15:23 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- codex-w18-gis2-s25 — przeczytano reguły i ADR 0033, 0089, 0188, 0221. Odczyt logu fali 18 potwierdził obie awarie oraz wspólny junction GLB.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_car_map_fields.py tests/gis/test_terrain_walls.py --tb=short`
+- codex-w18-gis2-s25 — mapy aut: 230 z 524288 pikseli osiąga sufit chropowatości. Test z odtworzeniem i obcięciem filmu przechodzi (1/1, błąd maks. 1,19e-7). Pliki źródłowe fali 18 i jej pierwszego rodzica są identyczne w tym zakresie.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w18-gis2-s25/glb-probe.py`
+- codex-w18-gis2-s25 — obejrzano przekroje High GLB dla czterech odcinków DDR w C i archiwalne High clear/overcast fali 18. Przekroje mają 0,713–2,161 m rozpiętości pionowej trójkątów oraz 39,4–59,7° nachylenia. Zmiana wymaga ograniczenia trawiastej skarpy i jawnej podpory przy braku miejsca.
+  Następny krok: `code tools/worldgen/streetscape/paved.py tests/gis/test_pavements_0237.py`
+- codex-w18-gis2-s25 — ograniczono skarpy DDR do progu ADR (36,87°) i 1,0 m rozpiętości pionowej trójkąta, z licem oporowym przy przekroczeniu. Dołożono odrębny licznik QA i regresję. Testy nawierzchni 42/42.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- codex-w18-gis2-s25 — pierwsza próba bramek 61/62. Specyfikacja wiaduktu z fali 18 ma nowy SHA, z którego generator fali zbudował GLB, ale commit fali nie zawierał aktualnego zasobu w art-source. Odtworzenie zasobu w tym worktree umożliwi pełną weryfikację bramek.
+  Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_viaduct.py -- --spec Data/Regions/bialystok-industrial-c/generated/landmarks/viaduct_biezenstwa.spec.json`
+- codex-w18-gis2-s25 — Blender odtworzył wiadukt z podpisaną specyfikacją fali 18. GLB jest bajtowo identyczny z istniejącym, LOD 11952 / 5100 / 1568, oba SHA zgodne z QA. Zmieniono wyłącznie wygenerowane metadane wiaduktu w art-source.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- codex-w18-gis2-s25 — bramki 62/62, testy celowane 44 PASS i 1 FAIL dla nieprzebudowanego raportu C. Zapisano raport, PNG, pomiary i listę 21 kafli w katalogu zadania.
+  Następny krok lidera po integracji i zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`
+- codex-critic-w18-s25 — odczytano reguły i ADR 0005. Przygotowano 18 plansz SBS dla 6 kafli i 9 kamer.
+  Następny krok: `Get-ChildItem artifacts/codex-critic-w18-s25/sbs -Recurse -Filter *.png`
+- codex-critic-w18-s25 — obejrzano 18 par i 20 wycinków. Potwierdzono zgodność definicji kamer w 6/6 kafli. Klin Mońki i jaskrawość berberysu znikły. Przy S8 pozostała trawiasta krawędź, w C wysokie lico widoczne w obu fazach.
+  Następny krok: `Get-Content artifacts/codex-critic-w18-s25/budgets.log`
+- codex-critic-w18-s25 — PASS wizualny 18/18. S8 częściowo zamknięte (P2), klin i jaskrawość berberysu zamknięte. Budżety archiwalne 62/62, powtórka 61 PASS / 1 FAIL od starych metadanych wiaduktu. Raport, 18 SBS i 22 pary wycinków opublikowano w katalogu dowodowym.
+  Następny krok lidera po integracji metadanych wiaduktu: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- codex-review-morning-fix-s25 — odtworzono rozjazd z 7dcba2cd9: zmiana niwelety o 1 mm trafiła do spec, commit fali pominął meta. Włączono parę GLB/meta do commitu, ustalono LF, testy wiaduktu 8/8. Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/test-reimport-worktrees.ps1`
+- codex-review-morning-fix-s25 — stopa lica DDR uwzględnia siatkę i przekątne terenu Fine, bez dodatkowych trójkątów. Testy nawierzchni 45/45. Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/test-reimport-worktrees.ps1`
+- codex-review-morning-fix-s25 — obie bramki startu reimportu rozpoznają pasujące checkouty przed naliczeniem miejsca; fixture 66 → 46 GiB przy wznowieniu i osobny staging. Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/test-reimport-worktrees.ps1`
+- codex-review-morning-fix-s25 — bramka publikacji wymaga miejsca dla pełnego zestawu, kontrola jest powtarzana przed każdym zapisem; fixture odrzuca 41 GiB przy koszcie 2 GiB i progu 42 GiB. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_pavements_0237.py tests/gis/test_terrain_walls.py tests/gis/test_car_map_fields.py`
+- codex-review-morning-fix-s25 — utrwalono repro starej bramki, obejrzano 4 archiwalne PNG High i przekrój DDR. Dodano sprawdzenie obu przekątnych siatki, testy nawierzchni 47/47. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_pavements_0237.py tests/gis/test_terrain_walls.py tests/gis/test_car_map_fields.py`
+- codex-review-morning-fix-s25 — preflight świeżego reimportu odkłada hashowanie wspólnych wejść seed do chwili przygotowania stagingu. Parser PowerShell i 27 sprawdzeń fixture przeszły. Następny krok: `Get-Content artifacts/codex-review-morning-fix-s25/pytest-gis.txt`
+- codex-review-morning-fix-s25 — bramki 63/63, szeroki GIS 112 PASS i 1 FAIL ze starego QA terenu C, PowerShell 27/27. Raport i 14 dowodów w centralnym katalogu artefaktów. Następny krok lidera po zakończeniu builda #11: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-review-morning-fix-s25/WYNIKI.md`
+
+- codex-etap1-plan-s25 — przegląd źródeł potwierdził 4 nowe komórki DW669 i zgodność 10 komórek S8/DW671 z ADR 0288. Bieżące okno OSM zaczyna się na 22,60°E. W rejestrze S8 istnieją już definicje i punkty tras.
+  Następny krok: `Compare-Object (Get-Content Data/Regions/s8-05/route_endpoints.json) (Get-Content Data/Regions/s8-06/route_endpoints.json)`
+
+- codex-etap1-plan-s25 — dodano 14 planowanych region.yaml, 4 trasy DW669 i osobną listę d67-etap1. Eksporter grafu pomija definicje przed pomiarem kotwicy i wygenerowaniem produktów.
+  Następny krok: `Get-ChildItem Data/raw/gugik -Recurse -File -Filter *.asc`
+
+- codex-etap1-plan-s25 — dopasowano trasy DW669 do kierunkowości PBF. Spisano 18 przełączeń między kaflami i kolejkę 14 pozycji. W lokalnym cache brakuje 21 godeł NMT, 23 ortofoto i paczek 2013 dla far_field siedmiu kafli.
+  Następny krok: `Import-Csv Data/Plans/d67-etap1/arkusze.csv | Where-Object status -eq DO_POZYSKANIA`
+
+- codex-etap1-plan-s25 — zapisano plan VQA i specyfikację zlecenia kończącego się przed mostem. Szybka walidacja i cztery bramki GIS 87/87. Graf streamingu i katalog przeszły kontrolę zgodności.
+  Następny krok: `Get-Content Data/Plans/d67-etap1/PLAN.md`
+
+- codex-etap1-plan-s25 — opublikowano WYNIKI.md i 13 plików dowodowych w centralnych artifacts; kopie sprawdzono skrótami SHA-256. Obejrzano PNG mapy planu. Odbiór High clear/overcast czeka na sceny po zakończeniu pomiarów #11.
+  Następny krok lidera: `Import-Csv Data/Plans/d67-etap1/arkusze.csv | Where-Object status -eq DO_POZYSKANIA`
+
+## codex-audio-regen-s25 — diagnoza
+Log build-win-20261130-112514 potwierdza ImportIfNeeded i kopię 209 WAV w kroku Build. Diff HEAD pokazuje 33 WAV i zmianę licznika 69 → 87.
+Następny krok: git diff -- game/Assets/_Project/Editor/Audio/VehicleAudioImporter.cs.
+
+Build Windows i Android pobierają śledzoną bibliotekę z AssetDatabase. Brak biblioteki przerywa build. Jawny import autorski pozostaje dostępny.
+Następny krok: & ../../../scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist/test_vehicle_audio_build.py
+
+Regresja sprawdza obie metody wykonujące build; 65 testów przeszło, w tym cztery pliki budżetowe. 15 cofnięć masteringu i 18 różnic zapisu PCM potwierdzono SHA-256.
+Następny krok: Get-Content artifacts/codex-audio-regen-s25/WYNIKI.md
+
+Utrwalono serializację Unity dla 8 .wav.meta zaimportowanych w TruckBuild. git diff --ignore-space-at-eol potwierdza brak zmian ustawień i GUID.
+Następny krok: git diff HEAD^ HEAD --ignore-space-at-eol -- '*.wav.meta'
+
+Raport, patch i dowody są w artifacts/codex-audio-regen-s25 (kopia w głównym katalogu dowodów). Budżety i regresja: 65 passed.
+Następny krok lidera: Get-Content ../../../artifacts/codex-audio-regen-s25/WYNIKI.md
+
+DW678 etap 2: sprawdzono pomiary syntezy i definicje etapu 1. Wariant kończy się w komórce (-10,-7); początek współdzieli dw669-wiadukt.
+Następny krok: Get-Content artifacts/codex-road-synthesis-s25/pomiary.py
+DW678: zapisano 13 definicji, punkty osi, 14 szwów, kolejkę i zestaw scen. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap2.py
+DW678: sprawdzono tagi HGV w lokalnym PBF, 11 wpisów dla 9 obiektów; zapisano plan i test definicji. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap2.py tests/gis/test_d67_etap1.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+DW678: odtworzenie generatora sprawdzone; testy etapu 1 i 2 oraz cztery moduły budżetowe: 93 passed. Raport i log w artifacts/codex-etap2-plan-s25/. Następny krok lidera: git diff 7f70d7e72...codex-etap2-plan-s25 --stat

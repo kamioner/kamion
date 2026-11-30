@@ -14,6 +14,7 @@ usage:
   uv run --project tools/worldgen python scripts/light-metrics.py scan <photo dir> [...] [--top 12]   # overcast candidates
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -44,11 +45,14 @@ def sky_mask(a):
     h, w = y.shape
     m = np.zeros_like(cand)
     alive = np.ones(w, bool)
+    neighbour_radius = 4
+    kernel = np.ones(2 * neighbour_radius + 1) / (2 * neighbour_radius + 1)
     for r in range(int(h * 0.75)):
         alive &= cand[r]
         # let a column re-join when its neighbours are sky (lamp posts, wires)
         if r % 4 == 0:
-            nb = np.convolve(alive.astype(np.float32), np.ones(9) / 9, mode="same") > 0.6
+            nb = np.convolve(alive.astype(np.float32), kernel, mode="full")
+            nb = nb[neighbour_radius:neighbour_radius + w] > 0.6
             alive |= nb & cand[r]
         m[r] = alive
         if alive.mean() < 0.02:
@@ -70,7 +74,8 @@ def stats(p: Path):
         r0, r1 = rows[0], rows[-1]
         third = max(1, (r1 - r0) // 3)
         top = y[r0:r0 + third][m[r0:r0 + third]]
-        hor = y[r1 - third:r1 + 1][m[r1 - third:r1 + 1]]
+        bottom = slice(max(r0, r1 - third), r1 + 1)
+        hor = y[bottom][m[bottom]]
         out["sky_top"], out["sky_hor"] = float(top.mean()), float(hor.mean())
         # structure: residual after the per-row mean (vertical gradient) is removed
         res = []
@@ -111,12 +116,16 @@ def frames(dirs, out_json):
             fr[p.stem] = stats(p)
         mean = {}
         for k in keys:
-            v = [f[k] for f in fr.values() if k in f and f[k] == f[k]]
+            v = [f[k] for f in fr.values() if k in f and math.isfinite(f[k])]
             mean[k] = round(float(np.mean(v)), 2) if v else None
-        res.append({"dir": str(d), "n": len(fr), "mean": mean, "frames": {k: {a: round(b, 2) for a, b in v.items()} for k, v in fr.items()}})
+        rounded_frames = {
+            name: {key: round(value, 2) if math.isfinite(value) else None for key, value in metrics.items()}
+            for name, metrics in fr.items()
+        }
+        res.append({"dir": str(d), "n": len(fr), "mean": mean, "frames": rounded_frames})
         print(f"{d}: n={len(fr)} " + " ".join(f"{k}={mean[k]}" for k in keys))
     if out_json:
-        Path(out_json).write_text(json.dumps(res, indent=1))
+        Path(out_json).write_text(json.dumps(res, indent=1, allow_nan=False), encoding="utf-8")
 
 
 def scan(dirs, top):
@@ -127,7 +136,8 @@ def scan(dirs, top):
                 continue
             try:
                 s = stats(p)
-            except Exception:
+            except OSError as exc:
+                print(f"Skipping {p}: {exc}", file=sys.stderr)
                 continue
             if s.get("sky_px", 0) < 12 or "sky_sat" not in s:
                 continue

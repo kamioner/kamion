@@ -26,9 +26,11 @@ def test_clean_car_map_preserves_upper_pixels_and_legacy_wrap_padding(tmp_path, 
     assert np.all((clean.metal>=0)&(clean.metal<=1))
     assert np.all(clean.metal[v<.05]==0)
     assert np.all(clean.metal[v>1.1]==0)
-    # Coverage must describe exactly the removed film, never arbitrary noise or metal.
-    assert np.allclose(legacy.rough-clean.rough,.35*clean.metal,atol=2e-7)
     coverage=clean.metal
+    # S25 deposits and chips are shared by both maps. The legacy map adds
+    # the film contribution, then saturates the combined roughness at 1.
+    restored_roughness=np.clip(clean.rough+.35*coverage,.05,1)
+    np.testing.assert_allclose(restored_roughness,legacy.rough,rtol=0,atol=2e-7)
     forward=(1-.30*coverage)[...,None]*np.stack([np.ones_like(coverage),1-.08*coverage,1-.22*coverage],axis=-1)
     assert np.allclose(clean.albedo*forward,legacy.albedo,atol=3e-7)
     legacy.name='legacy'

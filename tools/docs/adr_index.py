@@ -2,8 +2,8 @@
 """Generuje docs/adr/README.md (indeks ADR) i drukuje audyt na stdout.
 
 Uruchomienie z katalogu glownego repo:
-    python3 tools/docs/adr_index.py           # zapisuje docs/adr/README.md + audyt
-    python3 tools/docs/adr_index.py --check   # tylko audyt, bez zapisu
+    uv run --no-project python tools/docs/adr_index.py
+    uv run --no-project python tools/docs/adr_index.py --check  # audyt i kontrola aktualności
 
 Bez zaleznosci ( sama biblioteka standardowa ). Indeks: numer, tytul, status,
 data, link. Audyt: duplikaty numerow, luki w numeracji, ADR bez statusu,
@@ -13,37 +13,43 @@ odwolania "ADR NNNN" (md/py/cs/ps1) wskazujace nieistniejace ADR-y.
 import os
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
+from itertools import islice
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ADR_DIR = os.path.join(REPO_ROOT, "docs", "adr")
 OUT_FILE = os.path.join(ADR_DIR, "README.md")
 
 REF_EXTENSIONS = (".md", ".py", ".cs", ".ps1")
-REF_RE = re.compile(r"\bADR[ \-]?(\d{4})\b")
+NUMBER_RE = re.compile(r"^(\d{4}[a-z]?)-")
+REF_RE = re.compile(r"\bADR[ \-]?(\d{4}[a-z]?)\b")
 DATE_RE = re.compile(r"(20\d{2}-\d{2}-\d{2})")
 H1_RE = re.compile(r"^#\s+(.*)$")
-STATUS_RE = re.compile(r"\b(?:status|stan)\b(?:\s+\S+)?\s*[:：]\s*(.+?)\s*$", re.IGNORECASE)
-TITLE_PREFIX_RE = re.compile(r"^ADR\s?-?\s*\d{4}\s*[—–:\-]?\s*", re.IGNORECASE)
+STATUS_RE = re.compile(
+    r"^(?:[-*]\s+)?(?:\*\*)?(?:(?:Data|Date)(?: rozpoczęcia)?:[^.]+\.\s+)?"
+    r"(?:status|stan)(?:\s+(?:bieżący|r\d+))?(?:\*\*)?\s*[:：](?:\*\*)?\s*(.+?)\s*$",
+    re.IGNORECASE,
+)
+TITLE_PREFIX_RE = re.compile(r"^ADR\s?-?\s*\d{4}[a-z]?\s*[—–:\-]?\s*", re.IGNORECASE)
 
 
 def parse_adr(path):
     number = None
-    m = re.match(r"^(\d{4})-", os.path.basename(path))
+    m = NUMBER_RE.match(os.path.basename(path))
     if m:
         number = m.group(1)
     title = ""
     status = None
     date = None
     with open(path, encoding="utf-8-sig") as f:
-        head = [next(f, "") for _ in range(15)]
+        head = list(islice(f, 15))
     for line in head:
         if not title:
             h = H1_RE.match(line.strip())
             if h:
                 title = TITLE_PREFIX_RE.sub("", h.group(1)).strip()
         if status is None:
-            s = STATUS_RE.search(line)
+            s = STATUS_RE.match(line.strip())
             if s:
                 status = s.group(1)
         if date is None:
@@ -61,7 +67,7 @@ def parse_adr(path):
     }
 
 
-def collect_adres():
+def collect_adrs():
     adrs = []
     for name in sorted(os.listdir(ADR_DIR)):
         if name.endswith(".md") and name != "README.md":
@@ -69,12 +75,24 @@ def collect_adres():
     return adrs
 
 
+def numbering(adrs):
+    counts = Counter(a["number"] for a in adrs if a["number"])
+    dupes = sorted(number for number, count in counts.items() if count > 1)
+    base_numbers = sorted({number[:4] for number in counts})
+    span = f"{base_numbers[0]}–{base_numbers[-1]}" if base_numbers else "—"
+    gaps = []
+    if base_numbers:
+        gaps = [
+            f"{n:04d}"
+            for n in range(int(base_numbers[0]), int(base_numbers[-1]) + 1)
+            if f"{n:04d}" not in counts
+        ]
+    return dupes, gaps, span
+
+
 def audit(adrs):
-    numbers = [a["number"] for a in adrs if a["number"]]
-    dupes = sorted({n for n in numbers if numbers.count(n) > 1})
-    existing = set(numbers)
-    lo, hi = min(existing), max(existing)
-    gaps = [f"{n:04d}" for n in range(int(lo), int(hi) + 1) if f"{n:04d}" not in existing]
+    dupes, gaps, _ = numbering(adrs)
+    existing = {a["number"] for a in adrs}
     no_status = [a for a in adrs if a["status"] is None]
 
     dangling = defaultdict(set)
@@ -98,21 +116,23 @@ def audit(adrs):
     return dupes, gaps, no_status, dict(dangling)
 
 
-def esc(text, limit=110):
-    text = text.replace("|", "\\|").replace("\n", " ")
-    if len(text) > limit:
-        text = text[: limit - 1].rstrip() + "…"
-    return text
+def esc(text):
+    return re.sub(r"(?<!\\)\|", r"\\|", text)
 
 
 def render_readme(adrs):
+    dupes, gaps, span = numbering(adrs)
+    drafts = sum(a["number"] is None for a in adrs)
     lines = [
         "# Indeks ADR",
         "",
         "Automatycznie generowany przez `tools/docs/adr_index.py` — nie edytuj ręcznie.",
-        "Ponowne wygenerowanie: `python3 tools/docs/adr_index.py` (z katalogu głównego repo).",
+        "Uruchom `uv run --no-project python tools/docs/adr_index.py` z katalogu głównego repo.",
+        "Opcja `--check` sprawdza aktualność indeksu i wyświetla audyt.",
         "",
-        f"Liczba ADR: **{len(adrs)}** (numery {adrs[0]['number']}–{adrs[-1]['number']}, z lukami — patrz raport audytu).",
+        f"Liczba dokumentów ADR: **{len(adrs)}**. Zakres numerów: **{span}**. Szkice bez numeru: **{drafts}**.",
+        f"Brakujące numery w zakresie: **{len(gaps)}**. Powtórzone numery: **{', '.join(dupes) or 'brak'}**.",
+        "Kolumna Status przytacza deklaracje z dokumentów źródłowych.",
         "",
         "| Numer | Tytuł | Status | Data | Link |",
         "|---|---|---|---|---|",
@@ -121,7 +141,7 @@ def render_readme(adrs):
         status = a["status"] if a["status"] else "⚠ brak statusu"
         lines.append(
             "| {n} | {t} | {s} | {d} | [{f}]({f}) |".format(
-                n=a["number"] or "????",
+                n=a["number"] or "DRAFT",
                 t=esc(a["title"]),
                 s=esc(status),
                 d=a["date"],
@@ -134,7 +154,7 @@ def render_readme(adrs):
 
 def main():
     check_only = "--check" in sys.argv
-    adrs = collect_adres()
+    adrs = collect_adrs()
     dupes, gaps, no_status, dangling = audit(adrs)
 
     print(f"ADR: {len(adrs)} plików")
@@ -148,11 +168,23 @@ def main():
         for rel in sorted(dangling[n]):
             print(f"  - ADR {n}: {rel}")
 
-    if not check_only:
+    expected = render_readme(adrs)
+    if check_only:
+        try:
+            with open(OUT_FILE, encoding="utf-8") as f:
+                if f.read() == expected:
+                    print("Indeks ADR jest aktualny.")
+                    return 0
+        except FileNotFoundError:
+            pass
+        print("Indeks ADR wymaga ponownego wygenerowania.", file=sys.stderr)
+        return 1
+    else:
         with open(OUT_FILE, "w", encoding="utf-8") as f:
-            f.write(render_readme(adrs))
+            f.write(expected)
         print(f"Zapisano: {os.path.relpath(OUT_FILE, REPO_ROOT)}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

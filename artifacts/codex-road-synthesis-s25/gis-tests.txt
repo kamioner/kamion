@@ -1,0 +1,19 @@
+.......................................................F......           [100%]
+================================== FAILURES ===================================
+___________________________ test_asset_matches_spec ___________________________
+
+spec = {'asset': 'viaduct_biezenstwa', 'centre': [551.965, -723.583, 145.62], 'confidence': {'axis_and_levels': 'generated ro...: 296.489, 'top': 144.289}, {'cols': [[...], [...]], 's': 317.668, 'top': 144.208}, ...], 'reversed': True, ...}], ...}
+meta = {'asset': 'viaduct_biezenstwa', 'axes': 'glTF (x, y, z) = (-dE, dU, dN) relative to the segment anchor (local E, N, U)', 'blender': '4.2.16 LTS', 'camera_station_m': 297.595, ...}
+
+    def test_asset_matches_spec(spec, meta):
+>       assert meta["spec_sha256"] == _sha(spec), "asset is stale: rerun tools/blender/world/landmarks/make_viaduct.py"
+E       AssertionError: asset is stale: rerun tools/blender/world/landmarks/make_viaduct.py
+E       assert '5abc88992b82...c8072674a9132' == '8f498313eac9...19834a5c8f691'
+E         
+E         - 8f498313eac95bc04ad7debb2e9c120d9f509004a66fa4d898419834a5c8f691
+E         + 5abc88992b8259a0cf99b1464fb28c812954b54326b0581be9dc8072674a9132
+
+tests\gis\test_hero_bridge.py:49: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_hero_bridge.py::test_asset_matches_spec - AssertionErro...
+1 failed, 61 passed in 75.29s (0:01:15)

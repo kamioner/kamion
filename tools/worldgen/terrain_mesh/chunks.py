@@ -46,6 +46,36 @@ def sample_surface(z, e0, n0, e, n, step=1, *, band=None):
     return height
 
 
+def fine_surface_profile(z, e0, n0, start, end):
+    """Fractions and heights at the 1 m terrain triangle boundaries along a span."""
+    origin = np.array([e0, n0])
+    axes = np.array([1, -1])
+    a, b = (point - origin for point in (start, end))
+    a, b = a * axes, b * axes
+    delta = b - a
+    hi = np.array(z.shape[::-1]) - 1
+    stops = [0.0, 1.0]
+    for i in range(2):
+        if delta[i] != 0:
+            lo, upper = sorted((a[i], b[i]))
+            grid = np.arange(max(0, np.floor(lo) + 1), min(hi[i] + 1, np.ceil(upper)))
+            stops.extend((grid - a[i]) / delta[i])
+    t = np.unique(stops)
+    xy = np.clip(a + t[:, None] * delta, 0, hi)
+    cell = np.floor((xy[:-1] + xy[1:]) * 0.5)
+    local0, local1 = xy[:-1] - cell, xy[1:] - cell
+    # Fine terrain can use either diagonal. The lowest of the two linear
+    # profiles needs to satisfy the footing clearance at both sets of breaks.
+    cuts = [t]
+    for normal, offset in (([1, -1], 0), ([1, 1], 1)):
+        f0, f1 = local0 @ normal - offset, local1 @ normal - offset
+        crosses = f0 * f1 < 0
+        cuts.append(t[:-1][crosses] + np.diff(t)[crosses] * f0[crosses] / (f0 - f1)[crosses])
+    t = np.unique(np.concatenate(cuts))
+    en = start + t[:, None] * (end - start)
+    return t, sample_surface(z, e0, n0, *en.T, band="fine")
+
+
 def lod_grid(zc, mask, step):
     if step == 1:
         return zc

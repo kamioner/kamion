@@ -1,0 +1,66 @@
+"""Offline contract for the northbound DK65 planning set."""
+import csv
+import json
+import sys
+from pathlib import Path
+
+import yaml
+from shapely.geometry import Point, box
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/worldgen"))
+from regions import REGIONS
+
+DATA = ROOT / "Data"
+PLAN = DATA / "Plans/d67-etap3"
+
+
+def rows(name):
+    with (PLAN / name).open(encoding="utf8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def route(rid):
+    return json.loads((DATA / "Regions" / rid / "route_endpoints.json").read_text("utf8"))
+
+
+def test_northbound_chain():
+    ids = [f"dk65-grajewo-{i:02d}" for i in range(1, 24)]
+    stage = json.loads((DATA / "build_regions.d67-etap3.json").read_text("utf8"))
+    assert stage["regions"] == ["d67-full", *ids]
+    chain = list(zip(["monki", *ids[:-1]], ids))
+    assert [(r["depends_on"], r["tile"]) for r in rows("queue.csv")] == chain
+    seams = rows("szwy.csv")
+    assert [(r["z"], r["do"]) for r in seams] == chain
+    for seam, (prev, rid) in zip(seams, chain):
+        a, b = REGIONS[prev], REGIONS[rid]
+        x, y, east, north = b.bbox
+        assert east-x == north-y == 2048
+        assert (x-776971) % 2048 == (y-595199) % 2048 == 0
+        assert all(other.id == rid or not box(*other.bbox).intersection(box(*b.bbox)).area for other in REGIONS.values())
+        shared = box(*a.bbox).intersection(box(*b.bbox))
+        p = Point(route(rid)["start_epsg2180"])
+        assert shared.length == 2048 and shared.covers(p)
+        assert p.distance(Point(route(prev)["end_epsg2180"])) < 0.051
+        assert p.distance(Point(list(map(float, seam["przecięcia_EPSG2180"].split())))) < 0.001
+        folder = DATA / "Regions" / rid
+        spec = yaml.safe_load((folder / "region.yaml").read_text("utf8"))
+        assert tuple(spec["bbox"][k] for k in ("xmin","ymin","xmax","ymax")) == b.bbox
+        assert (spec["origin"]["x"], spec["origin"]["y"]) == b.origin
+        assert (spec["teryt_powiat"], *spec.get("teryt_powiat_extra", [])) == b.powiaty
+        assert spec["definition_only"] and not spec["products"]
+    assert box(*REGIONS[ids[-1]].bbox).contains(Point(route(ids[-1])["end_epsg2180"]))
+
+
+def test_procurement_and_hgv():
+    tiles = {r["tile"] for r in rows("queue.csv")}
+    assert {r["region"] for r in rows("pokrycie.csv")} == tiles
+    assert {r["region"] for r in rows("paczki-powiatowe.csv")} == tiles
+    sheets = rows("arkusze.csv")
+    for product in ("NMT", "ORTO"):
+        assert {r["region"] for r in sheets if r["produkt"] == product} == tiles
+    segments = rows("hgv.csv")
+    assert float(segments[0]["od_m"]) == 0
+    assert 34664 < float(segments[-1]["do_m"]) < 34666
+    assert all(a["do_m"] == b["od_m"] for a,b in zip(segments,segments[1:]))
+    assert all(r["maxaxleload"] == "10" for r in segments)

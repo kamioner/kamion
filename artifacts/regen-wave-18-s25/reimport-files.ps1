@@ -81,6 +81,19 @@ function Test-TileImport($Stamp, [string]$InputHash, [string]$Directory, [string
     $Stamp -and $Stamp.input -ceq $InputHash -and $Stamp.output -ceq (Get-TileOutput $Directory $Files)
 }
 
+function Get-TilePublishBytes([string]$Source, [string]$Target, [string]$OutputHash, [string[]]$Files) {
+    if ((Test-Path -LiteralPath $Target -PathType Container) -and
+        $OutputHash -ceq (Get-TileOutput $Target @(Get-TileOutputFiles $Target))) {
+        return 0L
+    }
+    # Budget the whole copy. Don't count on space from overwritten files or
+    # extras moved to quarantine on the same volume.
+    $parent = Split-Path -Parent $Source
+    [long]($Files | ForEach-Object {
+        (Get-Item -LiteralPath (Join-Path $parent $_) -Force -ErrorAction Stop).Length
+    } | Measure-Object -Sum).Sum
+}
+
 function Publish-TileImport([string]$Tile, [string]$Source, [string]$Target, [string]$OutputHash, [string]$Quarantine) {
     $exists = Test-Path -LiteralPath $Target -PathType Container
     $targetPath = [IO.Path]::GetFullPath($Target, (Get-Location).Path)

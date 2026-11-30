@@ -15,8 +15,8 @@ Tiles pozostają zakazane (także zrzuty z Gemini).
 - Dane surowe w `Data/raw/mapillary/<region>/` (poza gitem, jak inne surowe źródła), z `manifest.jsonl` (URL strony,
   autor, data, SHA256, licencja). Zapytania: kafle bbox <= 0,01 deg2, opóźnienie, backoff, cache, `--max`, panoramy
   domyślnie pomijane.
-- Atrybucja: `docs/ATTRIBUTION-mapillary.md` generowana z manifestu dla zdjęć oznaczonych jako faktycznie użyte
-  (`--use`, lista w `Data/Regions/<id>/mapillary_used.json`), linkowana z `docs/LICENSES.md`.
+- Atrybucja: `docs/ATTRIBUTION-mapillary.md` jest plikiem wynikowym dla zdjęć oznaczonych jako faktycznie użyte
+  (`--use`, lista w `Data/Regions/<id>/mapillary_used.json`). Opis generowania jest w [rejestrze licencji](../LICENSES.md#zdjęcia-uliczne-mapillary-referencja-d42-adr-0065).
 
 ## Licencja: zasada użycia
 Zdjęcia Mapillary (CC BY-SA 4.0) są REFERENCJĄ: wzór, dopasowanie kadru, kalibracja koloru. Nie wchodzą do builda.

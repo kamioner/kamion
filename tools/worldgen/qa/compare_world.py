@@ -38,7 +38,7 @@ def _inst_detail(a: Path, b: Path) -> str:
         return f"ORDER ONLY ({len(ia)} instances)"
     pa = Counter(x.get("p") for x in ia if isinstance(x, dict))
     pb = Counter(x.get("p") for x in ib if isinstance(x, dict))
-    dp = {k: pb.get(k, 0) - pa.get(k, 0) for k in set(pa) | set(pb) if pa.get(k, 0) != pb.get(k, 0)}
+    dp = {k: pb[k] - pa[k] for k in sorted(pa.keys() | pb.keys(), key=repr) if pa[k] != pb[k]}
     only_a, only_b = sum((ka - kb).values()), sum((kb - ka).values())
     return f"CONTENT {len(ia)}->{len(ib)} instances, {only_a} only in A, {only_b} only in B, per-prototype delta {dp}"
 

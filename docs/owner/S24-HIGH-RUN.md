@@ -88,7 +88,7 @@ adb -s RZCX60VE8ZY pull /sdcard/dk8_drive_msaa_default.mp4 C:\Users\matma\Docume
 adb -s RZCX60VE8ZY shell rm /sdcard/dk8_drive_msaa_default.mp4
 ```
 
-Wariant MSAA 2x: dodaj do `-Extra` nadpisanie profilowe (patrz `game/Assets/_Project/Rendering/RenderOverrides.cs`; nazwa `rq_msaa=2`
+Wariant MSAA 2x: dodaj do `-Extra` nadpisanie profilowe (patrz [RenderOverrides.cs](../../game/Assets/_Project/Rendering/Runtime/RenderOverrides.cs); nazwa `rq_msaa=2`
 w poprzednim przebiegu). Sprawdź w logcat, że gra przyjęła nadpisanie, zanim uznasz klip za wariant MSAA 2x.
 Uwaga: `screenrecord` dokłada obciążenie kodera, więc FPS z nagrywaniem **nie** idzie do tabeli budżetu; liczby bierz z przebiegów
 gate3-run bez nagrywania i z `metrics.json` powyższego uruchomienia oznacz "z nagrywaniem".

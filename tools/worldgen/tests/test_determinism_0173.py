@@ -126,3 +126,23 @@ def test_compare_world_classifies(tmp_path):
     assert "ORDER ONLY" in compare(a, b)[0]
     (b / "instances_0_0.json").write_text(json.dumps({"instances": i1[:1]}))
     assert "CONTENT" in compare(a, b)[0]
+
+
+def test_compare_world_report_order_across_hash_seeds(tmp_path):
+    import os
+    import subprocess
+
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.mkdir()
+    b.mkdir()
+    name = "instances_0_0.json"
+    (a / name).write_text(json.dumps([{"p": "tree"}, {"p": "bench"}]), encoding="utf-8")
+    (b / name).write_text(json.dumps([{"p": "lamp"}, {"p": "wall"}]), encoding="utf-8")
+    script = Path(__file__).resolve().parents[1] / "qa" / "compare_world.py"
+    for seed in ("0", "12345"):
+        result = subprocess.run(
+            [sys.executable, str(script), str(a), str(b)],
+            capture_output=True, text=True, env={**os.environ, "PYTHONHASHSEED": seed},
+        )
+        assert result.returncode == 1
+        assert result.stdout.strip().endswith("{'bench': -1, 'lamp': 1, 'tree': -1, 'wall': 1}")

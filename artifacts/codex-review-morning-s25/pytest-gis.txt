@@ -1,0 +1,16 @@
+Polecenie (cwd = worktree codex-review-morning-s25):
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_pavements_0237.py tests/gis/test_terrain_walls.py tests/gis/test_car_map_fields.py
+
+Zapis wyniku konsoli:
+FAILED tests/gis/test_hero_bridge.py::test_asset_matches_spec - AssertionError: asset is stale: rerun tools/blender/world/landmarks/make_viaduct.py
+FAILED tests/gis/test_terrain_walls.py::test_no_vertical_terrain_walls - AssertionError: new wall category skirt:verge_grass (114 points)
+2 failed, 105 passed in 161.32s (0:02:41)
+Exit code 1.
+
+Oddzielne --collect-only na czterech wymaganych plikach: 62 tests collected in 2.45s.
+Wniosek z kolekcji i pełnego uruchomienia: 61 PASS / 1 FAIL w czterech wymaganych plikach.
+Snapshot raportu ścian z git show:
+7dcba2cd9^1 count=2 max=0.313 cycle_retaining=False
+7dcba2cd9 count=191 max=2.161 skirt:verge_grass=114 steep_grass:verge_grass=76 cycle_retaining=False
+ddd4637d5 count=191 max=2.161 skirt:verge_grass=114 steep_grass:verge_grass=76 cycle_retaining=False
+HEAD count=191 max=2.161 skirt:verge_grass=114 steep_grass:verge_grass=76 cycle_retaining=False
