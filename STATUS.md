@@ -694,3 +694,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-synthesis-s25/analiza.py`
 - Krok 3. Zgodne granice 54/54 definicji i grafu. Zmierzono osiem przebiegów z lokalnego PBF oraz pokrycie zasięgami 211 plików NMT i 225 ortofoto. DK19 S ma w OSM ograniczenie do 3,5 t na początku badanej trasy.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-synthesis-s25/mapa.py`
+- Krok 4. Wygenerowano i obejrzano mapę PNG województwa i detal wszystkich korytarzy. Po deduplikacji etapów wychodzą 123 komórki szkicu, w tym 28 dla warunkowego DK19 S.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
