@@ -1736,7 +1736,7 @@
    "low": {
     "bytes": 5945228,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_1_2.low.glb",
-    "sha256": "c81cd317bf5fda55ce202a95bd2c9009093d59b1b44166fc037f323e4a042617"
+    "sha256": "e76cd5852e9c4496d851993514ec6902059fe6a9c1b585a818b377636bcfa8f5"
    },
    "materials": [
     "chimney_brick",
@@ -1777,7 +1777,7 @@
     "yard_concrete",
     "yard_gravel"
    ],
-   "sha256": "b9a90893bfa54704da64ec9c1212336e049e93ffd456773986fadd5f96f4bb29",
+   "sha256": "1b0c71549d021fb0ab858b83ddaa19204c82e94dcb75d100753f3a5de45f5c48",
    "triangles": {
     "buildings": 1935,
     "buildings_lod1": 250,
@@ -4990,7 +4990,7 @@
     "z_max_evrf2007": 130.91,
     "z_min_evrf2007": 103.36
    },
-   "bytes": 11799824,
+   "bytes": 11799828,
    "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_0.glb",
    "forest_cells": [
     {
@@ -5027,7 +5027,7 @@
    "low": {
     "bytes": 6442644,
     "file": "Data/raw/derived/dw671-tykocin-08/world/chunk_7_0.low.glb",
-    "sha256": "7e537a88ff7e63afa64887981894f0e79c6ae6fd21f2de136e205a322ed4ac15"
+    "sha256": "a376c3edfbd7498c310352fb2cbb7f251f135b2a0a4d451fd6ab09023f80e121"
    },
    "materials": [
     "balcony_slab",
@@ -5074,7 +5074,7 @@
     "yard_gravel",
     "yard_paving"
    ],
-   "sha256": "eb3caf8d12b00703d8937a0b92c041775ac92936005d105911aa80027377fe0e",
+   "sha256": "44913b3d804bf03f121a8cd3d65ed6c9dedb6e535a68c1d8dc21c8bb2f79d295",
    "triangles": {
     "buildings": 10871,
     "buildings_lod1": 1446,
@@ -7972,9 +7972,7 @@
     1.0
    ],
    "rough": 0.97,
-   "shader": "Kamion/World PlotKit",
-   "texture": "hedge_shell_berberis",
-   "vertex_color": true
+   "texture": "hedge_shell_berberis"
   },
   "hedge_shell_hornbeam": {
    "alpha_cutoff": 0.5,
@@ -8014,9 +8012,7 @@
     1.0
    ],
    "rough": 0.97,
-   "shader": "Kamion/World PlotKit",
-   "texture": "hedge_sprig_berberis",
-   "vertex_color": true
+   "texture": "hedge_sprig_berberis"
   },
   "hedge_sprig_hornbeam": {
    "alpha_cutoff": 0.5,
@@ -8423,6 +8419,21 @@
    ],
    "splash_h": 0.25,
    "texture_set": "granite_honed_tint"
+  },
+  "monument_notice": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "plaster"
   },
   "monument_sandstone": {
    "color": [
@@ -10641,6 +10652,7 @@
     0.31854678
    ],
    "rough": 0.45,
+   "set_tile": true,
    "texture_set": "box_panel"
   },
   "trailer_chassis": {

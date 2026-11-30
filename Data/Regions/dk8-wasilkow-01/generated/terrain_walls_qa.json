@@ -1,9 +1,12 @@
 {
- "by_source": {},
- "count": 0,
- "max_m": 0.0,
- "p99_m": 0.0,
+ "by_source": {
+  "steep_grass:verge_grass": 1
+ },
+ "count": 1,
+ "max_m": 0.36,
+ "p99_m": 0.36,
  "skirt_area": [],
+ "sliver_m2": 0.02,
  "thin_steep_faces_skipped": 18,
  "thresh_m": 0.15,
  "verge_strips": {
@@ -17,5 +20,14 @@
    439.9
   ]
  },
- "worst": []
+ "worst": [
+  {
+   "e": -960.4,
+   "h": 0.36,
+   "kind": "steep_grass",
+   "mat": "verge_grass",
+   "n": -414.0,
+   "src": "osm:way/268470365:0:ddr#0:edge_batter"
+  }
+ ]
 }

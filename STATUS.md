@@ -516,8 +516,6 @@
 
 - Krok 7. Win64 PlayMode 4/4. Low i High podczas cofania: 2 aktywne kamery klasy IV przy ON, zero renderów przez 24 klatki przy OFF. Obejrzano porównania High clear/overcast oraz kadry Boot i cofania.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
-- Krok 4. Bramki GIS 62/62 PASS. Porównanie syntetyczne wykazało 0,000 m szczeliny i 0,000 m² nakładania, lico 0,045 m, trawnik 0,000 m² poza obrysem i 64 → 64 trójkąty. Obejrzano PNG przekroju i rzutu. High clear i overcast UNVERIFIED.
-- Następny krok dla lidera po uzgodnieniu z falą 18: `git merge --no-ff codex-ddr-edge-fix-s25`.
 
 - Krok 8. Budżety GIS 62/62 (67,48 s). Niezależny visual-critic: PASS. Raport i dowody w `artifacts/codex-settings-ui-s25/WYNIKI.md` oraz w katalogu artefaktów repo głównego.
 - Następny krok lidera: `git diff 03db9575a..codex-settings-ui-s25`, potem próba Boot → przypisanie klawisza i pada → cofanie Low/High w playerze #11.
@@ -626,71 +624,50 @@
 - Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'EdgeClosureImportTests|TreeImpostorImportTests|WorldPbrTintTests|FurnitureSignTests|FurniturePlinthTests'`, potem visual-qa High clear i overcast dla World_tykocin_High.
 - Krok 4. EditMode Win64 47/47. Visual QA High 4/4 PNG 1920×1080, clear i overcast, przegląd własny i visual-critic PASS w zakresie importu. Tablice renderują się w obu pogodach. Kadry przed pochodzą z archiwum fali 17.
 - Następny krok dla lidera po integracji: `pwsh scripts/import-region.ps1 -Region tykocin -BuildTarget Win64 -Tiers Low,High -MaterialTier High` z manifestem odpowiadającym GLB i po uzyskaniu slotu heavy.
-
-## codex-review-eve-s25 — zakres
-Przeczytano reguły i ustalono migawkę a9f793765, 9 scaleń od 14:30 CET.
-Następnie: git diff aea1ed63d a9f793765 -- tools/worldgen/streetscape artifacts/regen-wave-18-s25
-
-## codex-review-eve-s25 — weryfikacja
-163 testy zielone. Reprodukcje potwierdziły 0,160 m szczeliny, 0,430 m² nakładania skarpki DDR i akceptację wadliwego KRTG.
-Następnie: git diff aea1ed63d a9f793765 -- game/Assets/_Project/World/Import tools/worldgen/streetscape/export_unity_materials.py
-
-## codex-review-eve-s25 — przegląd zakończony
-REVIEW.md i WYNIKI.md: dwa P2 DDR, jeden P3 KRTG, 62/62 bramek GIS w 163/163 testach. Import materiałów sprawdzony statycznie.
-Następnie dla lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-review-eve-s25/repro.py
-
-## codex-ddr-edge-fix-s25
-- Krok 1. Przeczytano reguły, ADR 0188, 0221 i 0237 oraz REVIEW.md i repro.py. Oba P2 dotyczą siatki po uproszczeniu stacji obrzeża DDR.
-- Następny krok po dodaniu reprodukcji w pytest: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -k cycle_edge_neighbor tests/gis/test_pavements_0237.py`.
-- Krok 2. Przed poprawką 9/9 nowych przypadków zgłasza błąd dla trzech materiałów DDR. Zmierzono 0,160 m szczeliny, 0,430 m² skarpki w obrysie wąskiej nawierzchni i 0,040 m² betonu przy prześwicie 0,04 m.
-- Następny krok po poprawce: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_pavements_0237.py`.
-- Krok 3. Zasięg betonu i skarpki ograniczono dla pełnych odcinków po uproszczeniu. Skrócona skarpka dochodzi do gruntu. Testy nawierzchni 37/37 PASS.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
-
-## codex-mirror-night-s25
-- Krok 1. Przeczytano reguły, ADR 0340/0341 i CRITIC.md. Film okienek II i IV pochodzi z nakładek uGUI; przygotowano odtworzenie sprzęgniętej pozy generatora jako authored_overrides QA.
-- Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage before`.
-- Krok 2. Pierwszy visual-qa Win64 wykonał import, a następnie zgłosił brak pojazdów wymaganych do pozy sprzęgniętej. W worktree nie było wygenerowanego prefab TRAKT. Przywrócono uboczne zmiany importu audio.
-- Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage assets`.
-- Krok 3. Generatory w worktree zakończyły się TRUCK_RESULT: OK i TRAILER_RESULT: OK. Oba wygenerowane prefaby są gotowe.
-- Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage before`.
-- Krok 4. Zapisano i obejrzano cztery referencyjne PNG DrivingLab Win64 PC High (1920 × 1080, 70°), w tym noc z mijania. Jasny osad dominuje w szkłach II i IV.
-- Następny krok po zmianie filmu: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage verify`.
-- Krok 5. Nakładka osadu obu klas okienek reaguje na TwilightFactor nieba. Dodano test przywrócenia białego mnożnika dziennego i tłumienia po zmierzchu.
-- Następny krok: `pwsh -File artifacts/codex-mirror-night-s25/run.ps1 -Stage verify`.
-- Krok 6. Obejrzano wszystkie pary renderów i wycinki II/IV. Nocny kontrast Michelsona krawędzi słupka 6,36% → 14,07%, różnica bezwzględna Y 0,001643 → 0,000405. Wnętrza szkieł w clear/overcast różnią się o maks. jeden kod RGB. Uzupełniono ADR 0340.
-- Następny krok: `Get-ChildItem artifacts/codex-mirror-night-s25/tests/*.xml` oraz `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu testów.
-- Krok 7. Win64, filtr Mirror: EditMode 83/83 i PlayMode 8/8, w tym nowy test osadu.
-- Następny krok: `Get-Content artifacts/codex-mirror-night-s25/logs/gis.txt` po zakończeniu czterech bramek GIS.
-- Krok 8. Cztery bramki GIS 62/62 PASS. Slot heavy zwolniony. WYNIKI.md, metryki, PNG i logi w artifacts/codex-mirror-night-s25.
-- Następny krok dla lidera po integracji: `& ./scripts/build-windows.ps1 -SkipBuild -Run -Scene DrivingLab -Tier High -ExtraPlayerArgs @('-lighting','night','-cam','cab')`, na buildzie z poprawką sprawdzić cofanie ze światłami mijania.
-
-- codex-cab-critic2-s25. Przeczytano zasady, ADR 0294, 0340, 0341, 0355 i poprzedni CRITIC. Baza 1cee5dfd5 zgodna z lokalnym main przy starcie, zawiera cztery integracje. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 generate.
-- codex-cab-critic2-s25. Generator Win64 Truck zgłosił OK. Następny krok Game.Editor.Setup.TrailerAssetBuilder.BuildBatch (kolejna komenda skryptu).
-- codex-cab-critic2-s25. Generator Win64 Trailer zgłosił OK. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 renders.
-- codex-cab-critic2-s25. Visual QA High zakończył clear i overcast. Następny krok Render-Lab wet-parked overcast cab-view-b-fov70-hud (kolejna komenda skryptu).
-- codex-cab-critic2-s25. Visual QA High zapisał 36 PNG. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/run-qa.ps1 tests.
-- codex-cab-critic2-s25. Cztery bramki GIS, exit 0. Następny krok pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'DrivingLabSceneTests;HornRattlePlayModeTests'.
-- codex-cab-critic2-s25. PlayMode Win64, exit 0. Następny krok obejrzeć dowody i zapisać CRITIC.md.
-- codex-cab-critic2-s25. Render spoczynku w pojedynczym przebiegu FOV 70, do porównania z horn-pressed. Następny krok pwsh -File artifacts/codex-cab-critic2-s25/compare.ps1.
-- codex-cab-critic2-s25. Odbiór zakończony PASS w DrivingLab. Obejrzano 37 PNG, 35 z parą referencyjną. GIS 62/62 i PlayMode 10/10, slot heavy wolny. Zapisano CRITIC.md i dowody. Dla lidera: git log --oneline main..codex-cab-critic2-s25, następnie próba nocnego cofania w playerze #11.
-
-- codex-review-night-fix-s25. Przeczytano zasady, ADR 0010, 0021, 0051, 0261, 0270 i przegląd 1cee5dfd5. Dodano reprodukcje oraz kadr pod odpiętą naczepą. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-review-night-fix-s25.
-
-- codex-review-night-fix-s25. Zapis PC zachowuje schemat i literały nowszego pliku; zapisuje tylko zmienione znane pola. Dodano wariant regresji z plikiem .bak. Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PcSettingsTests.
-
-- codex-review-night-fix-s25. Caster korzysta z ruchomych stóp z generatora i wygasza siłę cienia przy oderwaniu albo braku trafienia w gruncie w PlayMode. Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Tier High -Pc -Lighting overcast -ParkedTrailer -Cameras lab-parked-supports.
-
-- codex-review-night-fix-s25. Etykiety odbioru #11 odpowiadają UI. Test dokumentacji 0/1 → 1/1. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-review-night-fix-s25.
-
-- codex-review-night-fix-s25. Odbiór Win64 czeka jako pierwszy w kolejce heavy (5/5, fala 18). Skrypt i roboczy raport skopiowane do katalogu dowodów. Bieżąca komenda: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 before.
-
-- codex-review-night-fix-s25. Samodzielna kompilacja UserJson i round-trip literałów przyszłego JSON przeszły. Dowód: artifacts/codex-review-night-fix-s25/json-smoke.log. Następny krok po zwolnieniu heavy: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 before.
-
-- codex-review-night-fix-s25. PlayMode przed zmianą odtworzył brak plamy podpory i siłę 0,85 mimo 0 trafień. Pierwszy render ujawnił brak aktualnego prefabu ciągnika. Ograniczono literał testowy do zakresu deserializatora Unity. Następny krok: pwsh -NoProfile -File artifacts/codex-review-night-fix-s25/verify.ps1 all.
-
-- codex-review-night-fix-s25. Wyjściowe High clear/overcast zapisane i obejrzane. EditMode odtworzył obniżenie schematu 9 → 1 dla obu źródeł zapisu, a PlayMode odtworzył oba błędy cienia. Następny krok w bieżącym przebiegu: Invoke-Phase after, następnie Test-Gis w verify.ps1.
-
-- codex-review-night-fix-s25. Po poprawce Win64 EditMode 53/53 i PlayMode 29/29. Trzy testy castera z markerem GC.Alloc przeszły. Obejrzano cztery PNG i mapy różnic w High clear/overcast. Następny krok w verify.ps1: Test-Gis.
-
-- codex-review-night-fix-s25. Cztery bramki GIS 62/62 (63,06 s). Slot heavy zwolniony, ustawienia Unity przywrócone. Dowody i raport: artifacts/codex-review-night-fix-s25/WYNIKI.md. Następny krok lidera: git log --oneline 687aa7aac..codex-review-night-fix-s25; po integracji uruchomić Game.Editor.Setup.TrailerAssetBuilder.BuildBatch w Win64 pod slotem heavy.
+- 2026-11-29T19:53:45 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T20:03:19 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T20:10:33 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T20:21:17 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T20:25:58 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T20:33:55 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T20:41:57 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T20:49:06 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T20:56:09 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T21:01:56 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T21:07:01 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T21:11:59 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T21:14:41 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T21:17:25 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T21:22:53 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T21:28:23 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T21:33:32 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-29T21:38:42 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T01:16:15 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T01:25:40 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T01:57:36 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T02:03:30 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T02:31:15 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T02:37:47 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T02:53:22 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T03:00:48 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T03:09:13 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T03:15:12 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T03:23:12 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T03:30:29 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T03:36:14 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T03:41:33 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T03:47:06 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T03:53:23 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T03:59:23 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T04:05:17 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T04:11:31 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T04:17:30 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T04:23:44 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T04:29:45 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T04:35:51 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T04:42:03 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T04:50:45 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T04:57:02 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T05:03:14 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T05:09:21 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- 2026-11-30T05:15:23 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
