@@ -759,3 +759,6 @@ GUGiK etap 4 zakończony: 64/64 wiersze arkuszy lokalne, 8/8 bbox z pełnym pokr
 
 Fala 19/20: odczytano przegląd i kontrakty danych. Potwierdzono wybór ostatniego manifestu ORTO oraz pominięcie braków R16.
 Następny krok: Get-Content Data/Plans/d67-etap1/arkusze.csv
+
+Dodano przypięty wykaz arkuszy, walidację SHA i indeksów dla obu fal, kontrolę próbek z marginesem 32 m oraz bramkę szwów.
+Następny krok: Get-Content scripts/import-region.ps1

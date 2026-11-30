@@ -1,0 +1,85 @@
+"""Materialize regional indexes from the wave's accepted offline inventory."""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+from sources import REPO_ROOT, sha256_of
+
+
+def rows(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def regional_inputs(root, plan, write=False):
+    directory = root / "Data/SourceManifests"
+    pins = rows(plan / "cache.csv")
+    sheets = rows(plan / "arkusze.csv")
+    counties = rows(plan / "paczki-powiatowe.csv")
+    expected = {}
+    verified = {}
+
+    def verify(record):
+        path = root / record["local_path"]
+        digest = record["sha256"]
+        if path not in verified:
+            verified[path] = sha256_of(path)
+        if verified[path] != digest or path.stat().st_size != int(record["size_bytes"]):
+            raise ValueError(f"Niezgodny cache: {path}")
+
+    for entry in rows(plan / "queue.csv"):
+        tile = entry["tile"]
+        products = {}
+        datasets = {}
+        for product in ("NMT", "ORTO"):
+            files = []
+            for sheet in (s for s in sheets if s["region"] == tile and s["produkt"] == product):
+                godlo = sheet["godło_1_5000"]
+                chosen = [p for p in pins if p["godlo"] == godlo and
+                          p["manifest"].startswith(f"gugik-{product.lower()}-")]
+                if len(chosen) != 1 or sheet["status"] != "LOKALNIE":
+                    raise ValueError(f"Brak jednoznacznego odbioru: {tile} {product} {godlo}")
+                pin = chosen[0]
+                source = json.loads((directory / (pin["manifest"] + ".json")).read_text(encoding="utf8"))
+                records = [f for f in source["files"] if all(f[k] == pin[k] for k in ("godlo", "local_path", "sha256"))]
+                if len(records) != 1:
+                    raise ValueError(f"Niezgodny manifest: {pin}")
+                verify(records[0])
+                files.append(records[0])
+            if not files:
+                raise ValueError(f"Brak arkuszy: {tile} {product}")
+            ident = f"gugik-{product.lower()}-offline-{tile}"
+            datasets[product] = ident
+            products[product] = files
+            expected[ident] = {k: source[k] for k in ("license", "attribution", "provider", "product")}
+            expected[ident].update(id=ident, region=tile, files=files)
+        packages = [p for p in counties if p["region"] == tile]
+        if not packages or any(p["status"] != "LOKALNIE" for p in packages):
+            raise ValueError(f"Brak paczek: {tile}")
+        for package in packages:
+            ident = f"gugik-{package['paczka']}-{package['teryt']}"
+            manifest = json.loads((directory / (ident + ".json")).read_text(encoding="utf8"))
+            if not manifest["files"]:
+                raise ValueError(f"Pusta paczka: {ident}")
+            for record in manifest["files"]:
+                verify(record)
+        expected[tile + ".gugik-availability"] = dict(region=tile, datasets=datasets, products=products)
+
+    for ident, value in expected.items():
+        dest = directory / (ident + ".json")
+        if dest.exists() and json.loads(dest.read_text(encoding="utf8")) == value:
+            continue
+        if not write:
+            raise ValueError(f"Brak lub niezgodny indeks regionalny: {dest}")
+        tmp = dest.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+        tmp.replace(dest)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    regional_inputs(REPO_ROOT, args.plan, args.write)

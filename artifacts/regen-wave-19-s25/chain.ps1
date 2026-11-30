@@ -7,20 +7,21 @@ foreach ($id in $tiles) {
 }
 if (!$PSCmdlet.ShouldProcess(($tiles -join ', '),'Wykonaj kolejkę szeregowo')) { return }
 Initialize-WaveRuntime
-Assert-Inputs
 if (!(Test-Path "$stateDir/prepare.done")) { throw 'Uruchom prepare.ps1.' }
 $lock = Enter-WaveLock 'chain'
 try {
+    Initialize-RegionalInputs
+    Assert-Inputs
     foreach ($id in $tiles) {
         if (Test-Path "$stateDir/tiles/$id.done") { continue }
         $log = "$evidenceDir/logs/build-$id.log"
         Invoke-WithHeavySlot $waveName $log {
-            if ($id -in $newTiles) {
-                Invoke-WaveStep 'ingest' $python @('tools/worldgen/ingest.py','--region',$id) $log
-            }
             if ($id -in $newTiles -or $id -eq 'bialystok-porosly') {
-                Invoke-WaveStep 'build_region' $python @('tools/worldgen/build_region.py','--region',$id) $log
+                $offline = if ($id -in $newTiles) { @('--offline-index') } else { @() }
+                Invoke-WaveStep 'build_region' $python (@('tools/worldgen/build_region.py','--region',$id) + @($offline | Where-Object { $_ })) $log
             }
+            $terrain = Get-Content "$waveRoot/Data/Regions/$id/terrain.json" -Raw | ConvertFrom-Json
+            if ($terrain.missing_samples -ne 0) { throw "Braki wysokości: $id" }
             Invoke-WaveBuild $id $waveName $log
             Invoke-WaveStep 'far_field' $python @('tools/worldgen/streetscape/far_field.py','--region',$id) $log
             Invoke-WaveStep 'export-route' $python @('scripts/export-route.py','--region',$id) $log

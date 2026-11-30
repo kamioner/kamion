@@ -15,7 +15,13 @@ $spec = (Get-Content "$waveRoot/Data/build_regions.d67-etap1.json" -Raw | Conver
 if ($newTiles.Count -ne 14 -or ($spec -join ',') -cne ((@('d67-full') + $newTiles) -join ',') -or
     @($tiles | Sort-Object -Unique).Count -ne 17) { throw 'Niespójna kolejka i zestaw regionów.' }
 
+function Initialize-RegionalInputs {
+    & $python "$waveRoot/tools/worldgen/wave_inputs.py" $planDir --write
+    if ($LASTEXITCODE) { throw "Nie udało się przygotować indeksów: $planDir" }
+}
 function Assert-Inputs {
+    & $python "$waveRoot/tools/worldgen/wave_inputs.py" $planDir
+    if ($LASTEXITCODE) { throw "Brak zaakceptowanych indeksów lub niezgodne SHA: $planDir" }
     foreach ($table in 'arkusze','paczki-powiatowe') {
         $rows = @(Import-Csv "$planDir/$table.csv")
         foreach ($id in $newTiles) {

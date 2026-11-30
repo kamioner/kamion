@@ -79,9 +79,17 @@ def extract_from_zip(zpath: Path, member_substr: str, out_dir: Path) -> Path:
 
 
 # ---------------------------------------------------------------------------------------------
-def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str) -> tuple[dict, np.ndarray]:
+def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int = 0) -> tuple[dict, np.ndarray]:
     sheets = manifest_files(nmt_id)
-    z = terrain.mosaic_nodes(sheets, region.bbox)
+    if margin:
+        x0, y0, x1, y1 = region.bbox
+        expanded = terrain.mosaic_nodes(sheets, (x0-margin, y0-margin, x1+margin, y1+margin))
+        missing = int(np.count_nonzero(~np.isfinite(expanded)))
+        if missing:
+            raise ValueError(f"{region.id}: {missing} missing NMT samples including {margin} m margin")
+        z = expanded[margin:-margin, margin:-margin]
+    else:
+        z = terrain.mosaic_nodes(sheets, region.bbox)
     missing = int(np.isnan(z).sum())
     q, enc = terrain.encode_u16(z)
     n = z.shape[0]
@@ -191,6 +199,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--region", required=True)
     ap.add_argument("--skip-ortho", action="store_true")
+    ap.add_argument("--offline-index", action="store_true", help="use accepted regional datasets and check the 32 m plan margin")
     a = ap.parse_args()
     region = regions.get(a.region)
     out_dir = REGIONS_DIR / region.id
@@ -200,9 +209,13 @@ def main() -> None:
     tile = shapely.box(*region.bbox)
     hashes: dict[str, str] = {}
 
-    nmt_pin = regions.source_pins(region.id).get("nmt_year")    # ADR 0209: authored survey-year pin (seam match)
-    nmt_id = f"gugik-nmt-{nmt_pin}-{region.id}" if nmt_pin else find_manifest("gugik-nmt-", f"-{region.id}")
-    orto_id = find_manifest("gugik-orto-", f"-{region.id}")
+    if a.offline_index:
+        index = json.loads((MANIFEST_DIR / f"{region.id}.gugik-availability.json").read_text(encoding="utf8"))
+        nmt_id, orto_id = (index["datasets"][product] for product in ("NMT", "ORTO"))
+    else:
+        nmt_pin = regions.source_pins(region.id).get("nmt_year")    # ADR 0209: authored survey-year pin (seam match)
+        nmt_id = f"gugik-nmt-{nmt_pin}-{region.id}" if nmt_pin else find_manifest("gugik-nmt-", f"-{region.id}")
+        orto_id = find_manifest("gugik-orto-", f"-{region.id}")
     src_ids = ["osm-geofabrik-podlaskie", nmt_id, orto_id, f"gugik-bdot10k-{t}", f"gugik-lod1-2024-{t}",
                f"gugik-lod2-2017-{t}"]
     for tx in region.teryt_powiat_extra:      # ADR 0208: tile across a powiat boundary
@@ -210,7 +223,7 @@ def main() -> None:
 
     # --- terrain
     print("[build] terrain")
-    tmeta, z = build_terrain(region, out_dir, raw_dir, nmt_id)
+    tmeta, z = build_terrain(region, out_dir, raw_dir, nmt_id, margin=32 if a.offline_index else 0)
     hashes["terrain.json"] = write_json(out_dir / "terrain.json", tmeta)
 
     # --- OSM layers
