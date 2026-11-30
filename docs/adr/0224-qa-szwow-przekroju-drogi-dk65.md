@@ -2,7 +2,8 @@
 Status: Proposed (chmura D, zadanie D3, gałąź `seams-0224`; bez Unity i bez `Data/raw`), 2026-11-15. Do scalenia przez lidera.
 Powiązane: K1 `research/dk65-knyszyn-refs/README.md`, ADR 0205 (linie krawędziowe klasy < GP), 0207 (kafle 02–05),
 0212 (Knyszyn 6,8 vs 7,1 m), 0214 (kafle 06–11, `dk65-xsec-k1`, szew 10/11 xfail), 0215 (PR #80), 0220 (PR #98,
-`edge_line_spacing`), 0216 (latarnie knyszyn*), raport `docs/reports/SEAMS-DK65-2026-11-15.md`.
+`edge_line_spacing`), 0216 (latarnie knyszyn*). Raport pomiaru po rozszerzeniu audytu w ADR 0275:
+[Szwy kafli, 2026-11-16](../reports/SEAMS-2026-11-16.md).
 
 ## Kontekst
 Kafle 2048 m budują drogi niezależnie (graf przycięty do bbox + overrides per kafel). Testy szwów 0207/0214 porównują
