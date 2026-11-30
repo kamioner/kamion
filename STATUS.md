@@ -694,3 +694,6 @@
 
 - codex-adr-index-s25 — poprawiono 5 odwołań w dokumentacji. Końcowy audyt potwierdził 343 działające odsyłacze Markdown. Testy dały 164 PASS / 2 FAIL / 1 SKIP, a osobno regresje DDR i szwu Porosłów 6/6 PASS.
   Następny krok: `git diff --stat ee4fb1023 HEAD`
+
+- codex-adr-index-s25 — zamknięto statyczny audyt. Raport WYNIKI.md obejmuje statusy, rozbieżności po s25 i dowody, w tym potwierdzenie niespójności SHA wiaduktu już w bazie oraz brak dojazdu w śledzonym grafie Porosłów.
+  Następny krok lidera: `git diff ee4fb1023 codex-adr-index-s25`
