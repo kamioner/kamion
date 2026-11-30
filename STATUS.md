@@ -732,4 +732,5 @@ Następny krok lidera: Get-Content ../../../artifacts/codex-audio-regen-s25/WYNI
 
 ### Etap 3 DK65 N — rozpoznanie
 68 definicji w bazie. Oś z audytu kończy się w Grajewie, DW670 odchodzi do Goniądza. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-etap3-plan-s25/definicje.py.
-`nEtap 3: 23 definicje, 23 szwy osi i tagi HGV zapisane. Następnie: wgpy.cmd artifacts/codex-etap3-plan-s25/arkusze.py
+Etap 3: 23 definicje, 23 szwy osi i tagi HGV zapisane. Następnie: wgpy.cmd artifacts/codex-etap3-plan-s25/arkusze.py
+Etap 3: bilans arkuszy, paczek i plan odbioru gotowe. Następnie: wgpy.cmd -m pytest -q tests/gis/test_d67_etap3.py
