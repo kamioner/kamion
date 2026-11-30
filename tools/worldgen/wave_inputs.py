@@ -49,7 +49,7 @@ def regional_inputs(root, plan, write=False):
                 files.append(records[0])
             if not files:
                 raise ValueError(f"Brak arkuszy: {tile} {product}")
-            ident = f"gugik-{product.lower()}-offline-{tile}"
+            ident = f"wave-offline-{product.lower()}-{tile}"
             datasets[product] = ident
             products[product] = files
             expected[ident] = {k: source[k] for k in ("license", "attribution", "provider", "product")}

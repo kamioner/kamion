@@ -83,7 +83,7 @@ def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int
     sheets = manifest_files(nmt_id)
     if margin:
         x0, y0, x1, y1 = region.bbox
-        expanded = terrain.mosaic_nodes(sheets, (x0-margin, y0-margin, x1+margin, y1+margin))
+        expanded = terrain.mosaic_nodes(sheets, (x0 - margin, y0 - margin, x1 + margin, y1 + margin))
         missing = int(np.count_nonzero(~np.isfinite(expanded)))
         if missing:
             raise ValueError(f"{region.id}: {missing} missing NMT samples including {margin} m margin")

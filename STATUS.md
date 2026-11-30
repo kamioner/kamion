@@ -765,3 +765,6 @@ Następny krok: Get-Content scripts/import-region.ps1
 
 Derive korzysta z eksportowanej polilinii. Import przekazuje CityBudget i mierzy kamery całej sceny po ich utworzeniu. Cztery zestawy budżetowe: 63 passed.
 Następny krok: pwsh artifacts/regen-wave-19-s25/chain.ps1 -WhatIf
+
+Fixture pełnego planu: 0→14 indeksów, uszkodzony SHA i indeks odrzucone. Krywlanom derive zwrócił szerokość 438,2 m. Wszystkie 8 podglądów -WhatIf zakończonych kodem 0.
+Następny krok: pwsh artifacts/regen-wave-20-s25/final.ps1 -WhatIf
