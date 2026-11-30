@@ -729,3 +729,7 @@ Następny krok: git diff HEAD^ HEAD --ignore-space-at-eol -- '*.wav.meta'
 
 Raport, patch i dowody są w artifacts/codex-audio-regen-s25 (kopia w głównym katalogu dowodów). Budżety i regresja: 65 passed.
 Następny krok lidera: Get-Content ../../../artifacts/codex-audio-regen-s25/WYNIKI.md
+
+## codex-etap4-plan-s25 · rozpoznanie
+Pomiar lokalny wskazuje 8 komórek osi i 11 159 m poza Wygodą. Koniec na zjeździe z mostu w Supraślu.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-etap4-plan-s25/definicje.py.
