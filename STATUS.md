@@ -736,3 +736,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Etap 4: dodano 8 definicji, kolejkę i 8 przejść od Wygody. Koniec ostatniej trasy wewnątrz kafla przy zjeździe z mostu.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-etap4-plan-s25/arkusze.py
+
+Inwentarz etap 4: 4/18 godeł lokalnie dla każdej warstwy, komplet paczek 2002 i 2061. Zweryfikowano styki z poprzednimi etapami. Zapisano propozycje placów z identyfikatorami OSM.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap4.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
