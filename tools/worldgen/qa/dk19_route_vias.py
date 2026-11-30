@@ -32,8 +32,11 @@ VIA_STEP_M = 300.0
 def blocked(a) -> bool:
     if a.get("hgv") in ("no", "destination", "delivery") or a.get("highway") == "service":
         return True
+    weight = str(a.get("maxweight", "")).split(maxsplit=1)
+    if not weight:
+        return False
     try:
-        return float(str(a.get("maxweight", "99")).split()[0]) < 40
+        return float(weight[0]) < 40
     except ValueError:
         return False
 
