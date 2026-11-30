@@ -687,3 +687,5 @@
   Następny krok lidera po integracji i zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`
 - codex-critic-w18-s25 — odczytano reguły i ADR 0005. Przygotowano 18 plansz SBS dla 6 kafli i 9 kamer.
   Następny krok: `Get-ChildItem artifacts/codex-critic-w18-s25/sbs -Recurse -Filter *.png`
+- codex-critic-w18-s25 — obejrzano 18 par i 20 wycinków. Potwierdzono zgodność definicji kamer w 6/6 kafli. Klin Mońki i jaskrawość berberysu znikły. Przy S8 pozostała trawiasta krawędź, w C wysokie lico widoczne w obu fazach.
+  Następny krok: `Get-Content artifacts/codex-critic-w18-s25/budgets.log`
