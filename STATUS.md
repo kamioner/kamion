@@ -688,3 +688,6 @@
 
 - codex-seam-knyszynska2-s25 — odczyt po fali 18: 27 dróg, 0 FAIL, 1 UWAGA. Brak 1155215350 po południowej stronie w zapisanym grafie Porosłów. Filtr autorski dopuszcza dojazd, a zapora ma cofnięcie 16 m.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_seam_service_road_s25.py`
+
+- codex-seam-knyszynska2-s25 — fala 18 zbudowała świat ze starym grafem. Regeneracja grafu Porosłów w pamięci: 691 → 693 krawędzie, 0 → 29,913 m dojazdu, 1 → 0 UWAGA. Zapora 16 m daje 7,789 m odstępu w modelu 2D. Obejrzano plan PNG i uzupełniono ADR 0292.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_seam_service_road_s25.py`
