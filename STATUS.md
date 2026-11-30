@@ -753,3 +753,6 @@ Następny krok: pwsh artifacts/codex-pc-low-c-s25/kadry.ps1 przed
 
 ADR 0269 zawiera decyzję właściciela i pomiar z playera #11.
 Następny krok: pwsh artifacts/codex-pc-low-c-s25/kadry.ps1 przed
+
+Zapisano cztery kadry bazowe. PC Low ma 0,5 / 900 m. Dodano przypadki EditMode dla Low i kontrolnego High.
+Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PcGraphicsTier
