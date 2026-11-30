@@ -678,3 +678,5 @@
 - Następny krok po zmianie skryptu: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/reimport-all.ps1 -WhatIf`.
 - Implementacja: podział 1–5 kolejek, budżet dysku, sparse checkout, selektywne Assets, junctiony wejść i sprzątanie po publikacji. Fixture 16/16, plan automatyczny 54 kafle na 5 kolejek (38 GiB na robotnika, 230 GiB razem z rezerwą w tym worktree).
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Walidacja i dokumentacja: 17 PASS na fixture, `-WhatIf` auto i 1–5, GIS 61 PASS / 1 FAIL. Niezgodny SHA-256 assetu wiaduktu jest identyczny w bazie `ef09e64eb`. Dowody w `artifacts/codex-reimport-disk-s25/`. Reimport i Unity zostawiono liderowi.
+- Następny krok lidera po integracji, z worktree fali: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/reimport-all.ps1 -WhatIf`.

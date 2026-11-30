@@ -15,7 +15,8 @@ $tileBytes = Get-ReimportTileBytes $waveRoot $fullQueue.tile
 $diskPlan = New-ReimportPlan $fullQueue.tile $tileBytes $freeBytes $Lanes
 $queues = $diskPlan.Queues
 foreach ($key in $queues.Keys) {
-    Write-Host ("{0} ({1}): {2}" -f $key, $queues[$key].Count, ($queues[$key] -join ', '))
+    Write-Host ('{0} ({1} kafli, {2:N1} GiB): {3}' -f
+        $key, $queues[$key].Count, ($diskPlan.QueueBytes[$key] / 1GB), ($queues[$key] -join ', '))
 }
 Write-Host ('Plan {0} kafli, {1} kolejek. Wolne {2:N1} GiB, szacunek na robotnika {3:N1} GiB (WORKING_VALUE), wymagane {4:N1} GiB z 40 GiB zapasu.' -f
     $fullQueue.Count, $queues.Count, ($freeBytes / 1GB), ($diskPlan.WorkerBytes / 1GB), ($diskPlan.RequiredBytes / 1GB))

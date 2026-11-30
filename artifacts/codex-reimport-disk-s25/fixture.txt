@@ -1,0 +1,24 @@
+PASS podział 54 kafli na 1
+PASS podział 54 kafli na 2
+PASS podział 54 kafli na 3
+PASS podział 54 kafli na 4
+PASS podział 54 kafli na 5
+PASS auto przy 105 GiB wybiera 5
+PASS auto przy 92 GiB wybiera 4
+PASS auto przy 53 GiB wybiera 1
+PASS jawne pięć kolejek odrzucone przy niedoborze
+PASS kontrola przed kolejnym robotnikiem uwzględnia zajęte miejsce
+PASS auto zgłasza koszt minimum, gdy nawet jedna kolejka się nie mieści
+Preparing worktree (detached HEAD 111a8f7)
+HEAD is now at 111a8f7 fixture
+PASS sparse checkout bez cudzych artefaktów i Library
+
+Stare /XD z mieszanymi separatorami skopiowało cudzy kafel: True
+
+PASS wspólne Assets zachowują .meta i nie kopiują World
+PASS pomiar robotnika pomija bajty za junctionem
+PASS hash wykrywa zmianę GLB za junctionem przy tej samej dacie
+
+
+PASS publikacja wykrywa i naprawia podmienione bajty wyniku
+PASS sprzątanie checkoutu zachowuje wejścia i ich .meta

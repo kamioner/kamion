@@ -43,15 +43,15 @@ function New-ReimportPlan([string[]]$Tiles, [hashtable]$TileBytes, [long]$FreeBy
     $candidates = if ($RequestedLanes) { @($RequestedLanes) } else { 5..1 }
     foreach ($count in $candidates) {
         $queues = Split-ReimportLanes $Tiles $count
-        $largest = 0L
+        $queueBytes = @{}
         foreach ($key in $queues.Keys) {
-            $bytes = 0L
+            $bytes = $baseBytes
             foreach ($tile in $queues[$key]) { $bytes += $TileBytes[$tile] }
-            $largest = [math]::Max($largest, $bytes)
+            $queueBytes[$key] = [long]([math]::Ceiling($bytes / 1GB) * 1GB)
         }
-        $workerBytes = [long]([math]::Ceiling(($baseBytes + $largest) / 1GB) * 1GB)
+        $workerBytes = [long]($queueBytes.Values | Measure-Object -Maximum).Maximum
         $required = $workerBytes * $count + $reimportDiskReserve
-        $plan = [pscustomobject]@{ Queues = $queues; WorkerBytes = $workerBytes; RequiredBytes = $required }
+        $plan = [pscustomobject]@{ Queues = $queues; QueueBytes = $queueBytes; WorkerBytes = $workerBytes; RequiredBytes = $required }
         if ($FreeBytes -ge $required) { break }
     }
     $plan
@@ -66,7 +66,11 @@ function Assert-ReimportSpace([long]$FreeBytes, [long]$WorkerBytes, [int]$Count,
 }
 
 function Initialize-ReimportCheckout([string]$Root, [string]$Worker, [string]$Revision) {
-    if (-not (Test-Path -LiteralPath $Worker)) {
+    $item = Get-Item -LiteralPath $Worker -Force -ErrorAction SilentlyContinue
+    if ($item -and (-not $item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint))) {
+        throw "Checkout importera musi być zwykłym katalogiem: $Worker"
+    }
+    if (-not $item) {
         git -C $Root worktree add --detach --no-checkout $Worker $Revision | Out-Host
         if ($LASTEXITCODE) { throw "Nie udało się utworzyć $Worker." }
         try {
@@ -128,7 +132,7 @@ function Remove-ReimportCheckout([string]$Root, $Job, [string]$Revision) {
     }
     $expected = Join-Path $parent "w18-$($Revision.Substring(0, 8))-$($Job.Key)-$($Job.Seed.Substring(0, 12))"
     $worker = Get-Item -LiteralPath $Job.Worker -Force
-    if ($worker.FullName -ne $expected -or $worker.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+    if ($worker.FullName -ne $expected -or ($worker.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
         throw "Odmowa usunięcia checkoutu: $($Job.Worker)"
     }
     $actual = @(git -C $worker.FullName rev-parse --show-toplevel HEAD)

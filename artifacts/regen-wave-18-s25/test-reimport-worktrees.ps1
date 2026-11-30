@@ -63,6 +63,8 @@ try {
     Set-Content -LiteralPath "$source/World.meta" -Value 'world guid'
     Set-Content -LiteralPath "$source/Truck/cab.prefab" -Value 'fixture'
     Set-Content -LiteralPath "$source.meta" -Value 'assets guid'
+    Copy-WaveTree $source "$scratch/old-copy" @('/XD', "$source/World") | Out-Host
+    Write-Host "Stare /XD z mieszanymi separatorami skopiowało cudzy kafel: $(Test-Path "$scratch/old-copy/World/tile-innej-kolejki/scene.unity")"
     Copy-ReimportCommonAssets $source $destination
     Assert-Fixture ((Test-Path "$destination/Truck/cab.prefab") -and (Test-Path "$destination.meta") -and
         (Test-Path "$destination/World.meta") -and -not (Test-Path "$destination/World")) 'wspólne Assets zachowują .meta i nie kopiują World'
@@ -82,6 +84,20 @@ try {
     Set-Content -LiteralPath "$input/chunk_0_0.glb" -Value '0002'
     (Get-Item "$input/chunk_0_0.glb").LastWriteTimeUtc = $date
     Assert-Fixture ($hash -cne (Get-TileImportInput $worker 'tile-1' $seed)) 'hash wykrywa zmianę GLB za junctionem przy tej samej dacie'
+
+    $sceneSource = "$destination/World/tile-1"
+    $sceneTarget = "$source/World/tile-1"
+    New-Item -ItemType Directory -Force -Path $sceneSource | Out-Null
+    Set-Content -LiteralPath "$sceneSource.meta" -Value 'tile guid'
+    foreach ($file in 'World_tile-1.unity', 'World_tile-1_Tile.unity', 'World_tile-1_High.unity', 'World_tile-1_High_Tile.unity', 'Instances.asset') {
+        Set-Content -LiteralPath "$sceneSource/$file" -Value 'fixture'
+        Set-Content -LiteralPath "$sceneSource/$file.meta" -Value 'fixture guid'
+    }
+    $outputHash = Get-TileOutput $sceneSource @(Get-TileOutputFiles $sceneSource)
+    Publish-TileImport 'tile-1' $sceneSource $sceneTarget $outputHash "$scratch/quarantine"
+    Set-Content -LiteralPath "$sceneTarget/Instances.asset" -Value 'podmienione'
+    Publish-TileImport 'tile-1' $sceneSource $sceneTarget $outputHash "$scratch/quarantine"
+    Assert-Fixture ($outputHash -ceq (Get-TileOutput $sceneTarget @(Get-TileOutputFiles $sceneTarget))) 'publikacja wykrywa i naprawia podmienione bajty wyniku'
 
     $job = [pscustomobject]@{ Worker = $worker; Key = 'A'; Seed = $seed }
     Remove-ReimportCheckout $repo $job $revision

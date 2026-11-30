@@ -67,8 +67,11 @@ Decyzja właściciela z 29 listopada obejmuje 47 kafli z odsłoniętym klinem tr
 5. Po odbiorze finału zamknij Unity i uruchom pełny reimport na czystym snapshotcie Git. Importy z przygotowania i obu tur korzystają z prefabów TRAKT i naczepy w `game/Assets/_Generated`. Reimport wymaga obu prefabów z ich `.meta` do skopiowania pracownikom. Jeśli ich brakuje, sprawdź wynik ich automatycznego przygotowania w logach importu świata.
 
    ```powershell
+   pwsh -NoProfile -File artifacts/regen-wave-18-s25/reimport-all.ps1 -WhatIf
    pwsh -NoProfile -File artifacts/regen-wave-18-s25/reimport-all.ps1
    ```
+
+   Domyślnie skrypt wybiera największą liczbę kolejek od 1 do 5, która mieści się na dysku. `-WhatIf` wypisuje kafle i szacunki bez tworzenia checkoutów. Stały podział ustaw przez `-Lanes 2` w obu poleceniach. Budżet startowy to największy szacowany rozmiar robotnika razy liczba kolejek plus 40 GiB. Współczynniki szacunku są `WORKING_VALUE`. Przed każdym robotnikiem skrypt ponownie sprawdza wolne miejsce i uwzględnia pliki już rozłożonych checkoutów.
 
 6. Po potwierdzeniu `reimport.complete` uruchom procedurę #11 w tym samym worktree. Preflight wymaga scen streamingowych Low i High dla pełnego zestawu regionów.
 
@@ -81,5 +84,5 @@ Decyzja właściciela z 29 listopada obejmuje 47 kafli z odsłoniętym klinem tr
 - Zachowaj `run/` i logi. Po przerwaniu ponów tę samą turę lub wybierz kafel przez `chain.ps1 -Tile <id>`. Znacznik `.world` pozwala wznowić od importu, a `.done` od commita. `STOP` obok skryptów zatrzymuje kolejne kafle.
 - Po błędzie KNAV lub fidelity użyj `pwsh -NoProfile -File artifacts/regen-wave-18-s25/fidelity-resume.ps1 -Tile dk65-07 -Chain D`. Skrypt wymaga udanej budowy, dalekiego planu i eksportu trasy w ostatniej próbie, po czym odtwarza KNAV i fidelity oraz wraca do łańcucha.
 - Gdy zmieniły się wejścia generatora, użyj `pwsh -NoProfile -File artifacts/regen-wave-18-s25/redo-one.ps1 -Tile dk65-07`, po czym powtórz finał. `autocommit.ps1` zapisuje ukończone kafle.
-- Reimport przygotowuje bibliotekę propsów dla 54 kafli i pięć odrębnych checkoutów `w18-<SHA8>-<litera>-<hash>` z własnymi `Library`. Zapewnij miejsce na LFS, checkouty i wyniki. Worker bierze slot heavy na każdy import gotowych GLB i respektuje `PHONE_RUN`. Logi trafiają do `logs/reimport-<kafel>.log` i `reimport/<litera>/logs/` we wspólnych dowodach.
-- Przy przerwaniu reimportu zachowaj checkouty i `run/reimport/<SHA>/` i ponów komendę na tym samym HEAD. Znacznik kafla wiąże hash wejścia z wynikiem workera i logiem. Publikacja porównuje pełny zestaw ścieżek i SHA-256 wyników w docelowym Assets, w tym `.meta`. Zbędne pliki i katalogi trafiają do `run/reimport/<SHA>/quarantine/`. `reimport.complete` powstaje po walidacji 54 publikacji.
+- Reimport przygotowuje bibliotekę propsów dla 54 kafli i odrębny sparse checkout `w18-<SHA8>-<litera>-<hash>` na kolejkę. Każdy ma własne Assets, `Library` od zera i wyniki swoich kafli. Junctiony udostępniają źródłowe `world`, `signs`, `Data/photos` i `art-source/world/megascans` do odczytu przez importer. Cache CC0, materiały i nakładki propsów i tekstur robotnika są prywatne. Worker bierze slot heavy na każdy import gotowych GLB i respektuje `PHONE_RUN`. Logi trafiają do `logs/reimport-<kafel>.log` i `reimport/<litera>/logs/` we wspólnych dowodach.
+- Przy przerwaniu reimportu zachowaj checkouty i `run/reimport/<SHA>/`. Ponów komendę na tym samym HEAD z `-Lanes` ustawionym na liczbę kolejek z poprzedniego przebiegu. Inny podział tworzy inne checkouty. Znacznik kafla wiąże hash wejścia z wynikiem workera i logiem. Publikacja porównuje pełny zestaw ścieżek i SHA-256 wyników w docelowym Assets, w tym `.meta`. Zbędne pliki i katalogi trafiają do `run/reimport/<SHA>/quarantine/`. Po walidacji 54 publikacji skrypt zapisuje `reimport.complete`, odpina junctiony i usuwa checkouty tego przebiegu. `-KeepWorkers` zachowuje checkouty po sukcesie.
