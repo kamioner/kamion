@@ -344,9 +344,11 @@ def terrain_walls(parts, zc, hf, thresh=WALL_MAX, mask=None):
        more than `thresh` above the conformed terrain, unless the plan position is covered by other ground surfaces
        (all 4 surrounding nodes in the footprint `mask`: the skirt is buried under a neighbouring strip);
     b) grass / gravel faces steeper than ~1:1.33 with a vertical extent > `thresh` (squeezed ditch slopes).
-    Kerb faces and edgings are real vertical faces and are skipped. Terrain sampled bilinearly (1 m grid)."""
-    from streetscape.paved import bilinear    # local import: streetscape imports this module
+    Kerbs and edgings are real vertical faces. DDR retaining faces are reported separately.
+    Terrain sampled bilinearly (1 m grid)."""
+    from streetscape.paved import CYCLE_EDGE_WALL_MAT, CYCLE_EDGE_WALL_SUFFIX, bilinear
     hs, where, by, area, slivers = [], [], {}, {}, [0]
+    cycle_retaining = {"faces": 0, "max_face_dz_m": 0.0}
 
     def covered(P):
         if mask is None:
@@ -378,6 +380,12 @@ def terrain_walls(parts, zc, hf, thresh=WALL_MAX, mask=None):
         if p.layer not in ("road", "paved") or p.mat in WALL_SKIP_MATS or p.mat.startswith("collision"):
             continue
         V, T = p.V, p.T
+        if p.mat == CYCLE_EDGE_WALL_MAT and p.src.endswith(CYCLE_EDGE_WALL_SUFFIX):
+            cycle_retaining["faces"] += len(T)
+            if len(T):
+                dz = round(float(np.ptp(V[T, 2], axis=1).max()), 3)
+                cycle_retaining["max_face_dz_m"] = max(cycle_retaining["max_face_dz_m"], dz)
+            continue
         a, b, c = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]
         nrm = np.cross(b - a, c - a)
         ln = np.maximum(np.linalg.norm(nrm, axis=1), 1e-12)
@@ -424,7 +432,8 @@ def terrain_walls(parts, zc, hf, thresh=WALL_MAX, mask=None):
     vg["max_m"] = round(vg["max_m"], 3)
     if not hs:
         return {"thresh_m": thresh, "count": 0, "max_m": 0.0, "p99_m": 0.0, "by_source": {}, "worst": [],
-                "skirt_area": [], "thin_steep_faces_skipped": slivers[0], "verge_strips": vg}
+                "skirt_area": [], "thin_steep_faces_skipped": slivers[0], "verge_strips": vg,
+                "cycle_retaining": cycle_retaining}
     h = np.concatenate(hs)
     where.sort(key=lambda t: -t[5])
     rows = sorted(area.values(), key=lambda r: -r["exposed_m2"])
@@ -434,5 +443,6 @@ def terrain_walls(parts, zc, hf, thresh=WALL_MAX, mask=None):
     return {"thresh_m": thresh, "count": int(len(h)), "max_m": round(float(h.max()), 3),
             "p99_m": round(float(np.percentile(h, 99)), 3), "by_source": by,
             "sliver_m2": SLIVER_M2, "skirt_area": rows, "thin_steep_faces_skipped": slivers[0], "verge_strips": vg,
+            "cycle_retaining": cycle_retaining,
             "worst": [{"kind": kd, "src": s, "mat": m, "e": round(e, 1), "n": round(n, 1), "h": round(v, 3)}
                       for kd, s, m, e, n, v in where[:30]]}

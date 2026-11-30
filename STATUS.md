@@ -677,3 +677,5 @@
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w18-gis2-s25/glb-probe.py`
 - codex-w18-gis2-s25 — obejrzano przekroje High GLB dla czterech odcinków DDR w C i archiwalne High clear/overcast fali 18. Przekroje mają 0,713–2,161 m rozpiętości pionowej trójkątów oraz 39,4–59,7° nachylenia. Zmiana wymaga ograniczenia trawiastej skarpy i jawnej podpory przy braku miejsca.
   Następny krok: `code tools/worldgen/streetscape/paved.py tests/gis/test_pavements_0237.py`
+- codex-w18-gis2-s25 — ograniczono skarpy DDR do progu ADR (36,87°) i 1,0 m rozpiętości pionowej trójkąta, z licem oporowym przy przekroczeniu. Dołożono odrębny licznik QA i regresję. Testy nawierzchni 42/42.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

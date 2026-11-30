@@ -542,16 +542,18 @@ def test_cycle_edge_neighbor_parallel_has_no_opening(cycle_edge_neighbor):
     meshes = cycle_edge_neighbor(box(2, 6, 14, 7.7))
     concrete = meshes["curb_concrete"]
     assert np.ptp(concrete[:, :, 2], axis=1).max() <= 0.05 + 1e-9
-    grass = meshes["verge_grass"]
-    end = np.roll(grass, -1, axis=1)
-    a, b = grass[:, :, 0], end[:, :, 0]
+    wall = meshes[PV.CYCLE_EDGE_WALL_MAT]
+    end = np.roll(wall, -1, axis=1)
+    a, b = wall[:, :, 0], end[:, :, 0]
     crossing = (np.minimum(a, b) <= 8) & (np.maximum(a, b) >= 8) & (a != b)
     fraction = (8 - a[crossing]) / (b[crossing] - a[crossing])
-    section = grass[crossing] + fraction[:, None] * (end[crossing] - grass[crossing])
+    section = wall[crossing] + fraction[:, None] * (end[crossing] - wall[crossing])
     south = section[section[:, 1] <= 8, 2]
     assert south.max() == pytest.approx(1.0 + S.PAVED_LIFT + S.EDGING_H - PV.CYCLE_EDGE_FACE_M)
     opening = max(0.0, south.min() - 0.72)
     assert opening == pytest.approx(0.0)
+    south_grass = meshes["verge_grass"]
+    assert south_grass[:, :, 1].min() >= 8
 
 
 @pytest.mark.parametrize("clearance", [0.30, 0.04])
@@ -604,6 +606,35 @@ def test_cycle_batter_skips_zero_length_span_but_keeps_concrete(monkeypatch):
               path_z, hf, ground=path_z - 0.28)
 
     assert len(meshes["curb_concrete"]) == 3 * (len(meshes["verge_grass"]) + 2)
+
+
+def test_cycle_batter_uses_retaining_face_for_tall_drop():
+    from terrain_mesh.conform import terrain_walls
+
+    path = box(2, 8, 14, 10)
+    hf = SimpleNamespace(x0=0, y1=16)
+    ground = np.zeros((17, 17))
+    parts = []
+
+    def add(layer, mat, vertices, uv, triangles, *, src, **kwargs):
+        parts.append(SimpleNamespace(layer=layer, mat=mat, V=vertices, T=triangles, src=src))
+
+    PV._edges(SimpleNamespace(add=add), {"id": "ddr", "poly": path, "mat": "cycle_asphalt"},
+              np.full_like(ground, 1.2), hf, ground=ground)
+
+    assert {p.mat for p in parts} == {"curb_concrete", PV.CYCLE_EDGE_WALL_MAT}
+    wall = next(p for p in parts if p.mat == PV.CYCLE_EDGE_WALL_MAT)
+    face = wall.V[wall.T]
+    assert (face[:, :, 2].min(axis=1) < ground.min()).all()
+    assert (face[:, :, 2].max(axis=1) > 1.0).all()
+    normals = np.cross(face[:, 1] - face[:, 0], face[:, 2] - face[:, 0])
+    assert (normals[:, 2] == 0).all()
+    qa = terrain_walls(parts, ground, hf)
+    assert qa["count"] == 0
+    assert qa["cycle_retaining"]["faces"] == len(wall.T)
+    assert qa["cycle_retaining"]["max_face_dz_m"] > 1.0
+    wall.src = "other_wall"
+    assert terrain_walls(parts, ground, hf)["count"] > 0
 
 
 def test_cycle_batter_handles_collapsed_rays_on_occupied_surface():
