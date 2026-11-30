@@ -176,9 +176,9 @@
     2
    ],
    "length_m": 4.1,
-   "max_grade": 0.0478,
+   "max_grade": 0.0479,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.02,
+   "profile_rms_vs_nmt_m": 0.021,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -8812,7 +8812,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 676779,
+  "footprint_nodes": 676805,
   "fork_abreast": [
    {
     "beside": "c:w261104557:2927425559-2504239797",
@@ -9256,6 +9256,18 @@
   },
   "seam_tapers": [
    {
+    "axis_offset_m": 0.5,
+    "chain": "c:w1155215350:10743238068-10743238063",
+    "end": "a",
+    "in_tile_m": 4.12,
+    "length_m": 8.24,
+    "neighbour": "bialystok-porosly",
+    "step_m": 0.5,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
     "chain": "c:w222579345:2315344515-2315344551",
     "end": "a",
     "in_tile_m": 25.0,
@@ -9440,7 +9452,7 @@
   },
   "verge_strips": {
    "chunks": 59,
-   "tris": 67575
+   "tris": 67583
   },
   "walled_ramps": [
    {
