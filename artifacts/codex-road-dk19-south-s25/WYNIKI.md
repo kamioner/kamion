@@ -6,7 +6,7 @@ Od południowej krawędzi siatki Białegostoku DK19 ma **29,62 km** do wschodnie
 
 **Atrakcyjność jazdy ciężarówką 4/5 — ocena autorska.** Wyjazd miejski, tereny przemysłowe przy Kurianach, skręty i rondo w Zabłudowie, zabudowa Ryboł i most na Narwi dają kierowcy różne zadania na jednej trasie. Dawny ślad przedłuża jazdę przez wieś aż do miasta. Dłuższe proste między miejscowościami urozmaica przede wszystkim krajobraz. Wjazdy na place, promienie skrętów i widoczność z kabiny wymagają pomiarów przed projektowaniem zleceń transportowych.
 
-**Pierwsza fala do decyzji lidera.** Trzy kafle pozwalają poprowadzić ok. **5,54 km** od współdzielonej granicy Dojlid przez Kuriany, do pierwszej wschodniej krawędzi po minięciu km 0. Na tym odcinku można zweryfikować szew, rozjazdy przy Kuronii i pierwsze cele przemysłowe. Pełne połączenie do Bielska dawnym śladem oznacza **26 nowych kafli**. Wąskim gardłem przed produkcją jest brak lokalnego NMT i ortofoto poza częścią dojazdu z Dojlid.
+**Pierwsza fala do decyzji lidera.** Trzy kafle pozwalają poprowadzić ok. **5,54 km** od współdzielonej granicy Dojlid przez Kuriany, do pierwszej wschodniej krawędzi po minięciu km 0. Na tym odcinku można zweryfikować szew, rozjazdy przy Kuronii i pierwsze cele przemysłowe. Pełne połączenie do Bielska dawnym śladem oznacza **26 nowych kafli**. Przed rozpoczęciem produkcji trzeba uzupełnić NMT i ortofoto poza częścią dojazdu z Dojlid.
 
 ![Mapa DK19, dojazdu z Dojlid i dwóch wariantów do Bielska](mapa-dk19.png)
 
@@ -111,4 +111,3 @@ Wyciąg PBF ma **77 939 164 B**, SHA-256 `0ff26cd42f175a5711c69b6d3087a9dcd3bb93
 **Przed → po:** 54 → 54 istniejące definicje regionów, **0** nowych kafli, **0** wygenerowanych światów, **0** importów. Praca offline. Zgodnie z zakresem zadania bez uruchomienia Unity i bez renderów High clear/overcast. Weryfikacja wizualna objęła mapę PNG. Testy GIS: **61 zaliczonych, 1 niezaliczony**. Cztery wskazane pliki uruchomiono razem. `test_hero_bridge.py::test_asset_matches_spec` wykrywa rozbieżność między hashem specyfikacji istniejącego wiaduktu Bieżeństwa a metadanymi modelu. Odczyt obu plików z bazowego commita `ee4fb1023` potwierdził identyczną rozbieżność. Naprawa wymagałaby osobnej regeneracji zasobu. [testy-budzetu.txt](testy-budzetu.txt)
 
 **Następny krok dla lidera:** zatwierdzić wariant i zakres pilotażu. Użyć komórek **(2, −3), (3, −3), (3, −4)** z tabeli pokrycia jako wejścia do przygotowania listy brakujących arkuszy i zaplanować wspólny pomiar szwów po wygenerowaniu świata.
-

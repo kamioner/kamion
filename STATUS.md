@@ -701,3 +701,6 @@
 
 - Krok 5. Cztery zestawy GIS: 61 zaliczonych, 1 niezaliczony. Niezgodność hasha wiaduktu Bieżeństwa istnieje również w commicie bazowym ee4fb1023. Zapisano wynik obok raportu.
 - Następny krok: `git diff --check` i skopiowanie końcowych dowodów do głównego katalogu artifacts.
+
+- Krok 6. Zweryfikowano sumy długości w CSV, mapę 960 × 960 i zgodność SHA-256 wszystkich 11 plików po skopiowaniu do `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-road-dk19-south-s25`. Badanie zakończone. 54 → 54 definicje regionów.
+- Następny krok lidera: `Get-Content -Encoding utf8 C:\Users\matma\Documents\Claude\kamion\artifacts\codex-road-dk19-south-s25\WYNIKI.md`, wybrać wariant oraz zakres i dopiero potem uzupełnić źródła dla pilotażu.
