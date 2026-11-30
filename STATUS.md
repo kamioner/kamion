@@ -739,3 +739,5 @@ DW678: odtworzenie generatora sprawdzone; testy etapu 1 i 2 oraz cztery moduły 
 GUGiK etap 1: C: 231,78 GiB wolne, potwierdzono junction gugik i zakres 21 NMT, 23 ORTO oraz 3 paczki 2013. Następny krok: `Get-Content Data/Plans/d67-etap1/queue.csv`.
 
 Skorowidz WFS potwierdził 44 arkusze. HEAD 47 plików: 1 807 413 014 B; C: 248 796 581 888 B wolnych przed transferem. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap1-s25/pokrycie.py`.
+
+Pozyskano i zweryfikowano SHA-256 47 plików i CRC trzech ZIP. Wszystkie 14 bboxów osiąga 100% pokrycia NMT i ORTO. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap1.py`.
