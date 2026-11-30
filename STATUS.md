@@ -743,3 +743,4 @@ Skorowidz WFS potwierdził 44 arkusze. HEAD 47 plików: 1 807 413 014 B; C: 248 
 Pozyskano i zweryfikowano SHA-256 47 plików i CRC trzech ZIP. Wszystkie 14 bboxów osiąga 100% pokrycia NMT i ORTO. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap1.py`.
 
 Test etapu 1: 17/17; cztery zestawy budżetowe: 63/63. Dowody: artifacts/codex-gugik-etap1-s25/WYNIKI.md. Następny krok lidera: `git diff --stat codex-gugik-etap1-s25~3 codex-gugik-etap1-s25` i kontrola NoData oraz szwów NMT.
+P1: 58 kafli, uzupełniono 44 opisy na podstawie tytułów regionów. Dodano asercje etapów 2–4. Następny krok: Get-Content game/Assets/_Project/Editor/Audio/VehicleAudioImporter.cs

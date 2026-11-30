@@ -63,6 +63,7 @@ def test_region_definition_matches_registry_and_route(rid):
         assert not (folder / "route_start.json").exists()
 
     route = read_json(folder / "route_endpoints.json")
+    assert route["description"].strip()
     start, end = route["start_epsg2180"], route["end_epsg2180"]
     assert start != end
     assert on_boundary(start, reg.bbox)

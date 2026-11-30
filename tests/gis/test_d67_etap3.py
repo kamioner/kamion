@@ -39,6 +39,7 @@ def test_northbound_chain():
         assert (x-776971) % 2048 == (y-595199) % 2048 == 0
         assert all(other.id == rid or not box(*other.bbox).intersection(box(*b.bbox)).area for other in REGIONS.values())
         shared = box(*a.bbox).intersection(box(*b.bbox))
+        assert route(rid)["description"].strip()
         p = Point(route(rid)["start_epsg2180"])
         assert shared.length == 2048 and shared.covers(p)
         assert p.distance(Point(route(prev)["end_epsg2180"])) < 0.051
