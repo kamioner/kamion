@@ -735,3 +735,4 @@ Następny krok lidera: Get-Content ../../../artifacts/codex-audio-regen-s25/WYNI
 Etap 3: 23 definicje, 23 szwy osi i tagi HGV zapisane. Następnie: wgpy.cmd artifacts/codex-etap3-plan-s25/arkusze.py
 Etap 3: bilans arkuszy, paczek i plan odbioru gotowe. Następnie: wgpy.cmd -m pytest -q tests/gis/test_d67_etap3.py
 Etap 3: 81 testów przeszło, w tym cztery wymagane pliki budżetowe. Poza zasięgiem PRG jest 14 rdzeni i 17 otoczeń. Następnie: Get-Content artifacts/codex-etap3-plan-s25/WYNIKI.md
+Raport właściciela zapisany. Następny krok lidera: Get-Content Data/Plans/d67-etap3/PLAN.md
