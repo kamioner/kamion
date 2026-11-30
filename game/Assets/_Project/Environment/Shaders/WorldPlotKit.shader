@@ -48,32 +48,46 @@ Shader "Kamion/World PlotKit"
         half4 _KamionLeafAmbient;       // global (WorldAtmosphere): x = ambient through the leaf on, y = leaf sheen
 
         TEXTURE2D(_KamionNearPlotCrowns); SAMPLER(sampler_KamionNearPlotCrowns);
-        float3 KitUv(float2 uv, float3 positionOS, half foliage)
+        float4 KitUv(float2 uv, float3 positionOS, float3 normalOS, half foliage, float treeTint)
         {
-            float blend = 0;
+            float blend = 0, coverage = 1;
         #if defined(_KAMION_NEAR_PLOT_CROWNS)
             // plot_kit.py: the last three sprites in the tall row, excluding conifers and hard surfaces.
             if (foliage > 0.5 && uv.x >= 1300.0/2048.0 && uv.x <= 1 && uv.y >= 73.0/2048.0 && uv.y <= 493.0/2048.0)
-                blend = 1 - smoothstep(32, 40, distance(TransformObjectToWorld(positionOS), _WorldSpaceCameraPos));
+            {
+                float3 toEye = _WorldSpaceCameraPos - TransformObjectToWorld(positionOS);
+                blend = 1 - smoothstep(32, 40, length(toEye));
+                // A crossed crown seen edge-on projects its branch texture onto a vertical streak.
+                float facing = abs(dot(TransformObjectToWorldNormal(normalOS), SafeNormalize(toEye)));
+                coverage = lerp(1, smoothstep(0.25, 0.72, facing), blend);
+            }
+            // garden_tree(lite, core): the two shrub_a shoulder quads sit in front of the whole crown.
+            // The baked branch canopy supplies these lobes at close range.
+            else if (foliage > 0.5 && treeTint > 0.1 && uv.x >= 800.0/2048.0 && uv.x <= 1100.0/2048.0
+                     && uv.y >= 503.0/2048.0 && uv.y <= 759.0/2048.0)
+                coverage = smoothstep(32, 40, distance(TransformObjectToWorld(positionOS), _WorldSpaceCameraPos));
         #endif
-            return float3(TRANSFORM_TEX(uv, _BaseMap), blend);
+            return float4(TRANSFORM_TEX(uv, _BaseMap), blend, coverage);
         }
 
-        half4 KitSample(float3 uv)
+        half4 KitSample(float4 uv)
         {
         #if defined(_KAMION_NEAR_PLOT_CROWNS)
             if (uv.z > 0)
             {
-                // The 1024 x 512 patch shares the lower-right UVs of the 2048 plot kit.
+                // The close-crown atlas shares the lower-right UVs of the 2048 plot kit.
                 half4 crown = SAMPLE_TEXTURE2D(_KamionNearPlotCrowns, sampler_KamionNearPlotCrowns, (uv.xy - float2(0.5, 0)) * float2(2, 4));
+                crown.a *= uv.w;
                 if (uv.z >= 1) return crown;
                 return lerp(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv.xy), crown, uv.z);
             }
         #endif
-            return SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv.xy);
+            half4 base = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv.xy);
+            base.a *= uv.w;
+            return base;
         }
 
-        half KitAlpha(float3 uv) { return KitSample(uv).a * _BaseColor.a; }
+        half KitAlpha(float4 uv) { return KitSample(uv).a * _BaseColor.a; }
         // Alpha-to-coverage edge: alpha sharpened to ~1 pixel around the cutoff (as URP Lit's SharpenAlpha).
         half CoverageAlpha(half a) { return saturate((a - _Cutoff) / max(fwidth(a), 0.0001) + 0.5); }
         ENDHLSL
@@ -90,15 +104,15 @@ Shader "Kamion/World PlotKit"
             #pragma fragment frag
             #pragma multi_compile_instancing
             #pragma multi_compile _ _KAMION_NEAR_PLOT_CROWNS
-            struct A { float4 positionOS : POSITION; float2 uv : TEXCOORD0; half4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct V { float4 positionCS : SV_POSITION; float3 uv : TEXCOORD0; UNITY_VERTEX_OUTPUT_STEREO };
+            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; float2 uv1 : TEXCOORD1; half4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 positionCS : SV_POSITION; float4 uv : TEXCOORD0; UNITY_VERTEX_OUTPUT_STEREO };
             V vert(A v)
             {
                 V o;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
-                o.uv = KitUv(v.uv, v.positionOS.xyz, v.color.a);
+                o.uv = KitUv(v.uv, v.positionOS.xyz, v.normalOS, v.color.a, v.uv1.x);
                 return o;
             }
             half4 frag(V i) : SV_Target
@@ -146,7 +160,7 @@ Shader "Kamion/World PlotKit"
             struct V
             {
                 float4 positionCS : SV_POSITION;
-                float3 uv : TEXCOORD0;
+                float4 uv : TEXCOORD0;
                 float3 positionWS : TEXCOORD1;
                 half4 normalWS : TEXCOORD2;      // w: 1 = foliage
                 half4 tintFog : TEXCOORD3;       // rgb albedo tint, a fog
@@ -173,7 +187,7 @@ Shader "Kamion/World PlotKit"
                 o.ambBack = lerp(KitAmbient(-n, 0.0h), o.ambFront, fol);
                 o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
-                o.uv = KitUv(v.uv, v.positionOS.xyz, v.color.a);
+                o.uv = KitUv(v.uv, v.positionOS.xyz, v.normalOS, v.color.a, v.uv1.x);
                 // ADR 0352 (agy-garden-var-s24): per-tree tint & clump variation from TEXCOORD1 (uv1.x > 0.1 = active;
                 // default unset meshes / [-1, -4] keep neutral (1, 1, 1)). Chunk-local positionOS = floating-origin safe.
                 half3 treeTint = half3(1.0h, 1.0h, 1.0h);
@@ -206,6 +220,10 @@ Shader "Kamion/World PlotKit"
             #if defined(MAIN_LIGHT_CALCULATE_SHADOWS)
                 L.shadowAttenuation = MainLightRealtimeShadow(TransformWorldToShadowCoord(i.positionWS));
             #endif
+            #if defined(_KAMION_NEAR_PLOT_CROWNS)
+                // Diffuse transmission softens the hard self-shadow of the other crossing card.
+                L.shadowAttenuation = lerp(L.shadowAttenuation, 1, 0.65h * i.uv.z);
+            #endif
                 half NoL = dot(n, L.direction);
                 // foliage: wrapped diffuse (a plant is a volume of leaves, not a wall) + light through the leaf
                 half sun = lerp(saturate(NoL), saturate(NoL * 0.6h + 0.4h) * 0.85h + _Transmission * saturate(-NoL), fol);
@@ -232,8 +250,8 @@ Shader "Kamion/World PlotKit"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
             float3 _LightDirection;
             float3 _LightPosition;
-            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; half4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct V { float4 positionCS : SV_POSITION; float3 uv : TEXCOORD0; };
+            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; float2 uv1 : TEXCOORD1; half4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 positionCS : SV_POSITION; float4 uv : TEXCOORD0; };
             V vert(A v)
             {
                 UNITY_SETUP_INSTANCE_ID(v);
@@ -252,7 +270,7 @@ Shader "Kamion/World PlotKit"
                 cs.z = max(cs.z, UNITY_NEAR_CLIP_VALUE);
             #endif
                 o.positionCS = cs;
-                o.uv = KitUv(v.uv, v.positionOS.xyz, v.color.a);
+                o.uv = KitUv(v.uv, v.positionOS.xyz, v.normalOS, v.color.a, v.uv1.x);
                 return o;
             }
             half4 frag(V i) : SV_Target
@@ -274,14 +292,14 @@ Shader "Kamion/World PlotKit"
             #pragma fragment frag
             #pragma multi_compile_instancing
             #pragma multi_compile _ _KAMION_NEAR_PLOT_CROWNS
-            struct A { float4 positionOS : POSITION; float2 uv : TEXCOORD0; half4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct V { float4 positionCS : SV_POSITION; float3 uv : TEXCOORD0; };
+            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; float2 uv1 : TEXCOORD1; half4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 positionCS : SV_POSITION; float4 uv : TEXCOORD0; };
             V vert(A v)
             {
                 UNITY_SETUP_INSTANCE_ID(v);
                 V o;
                 o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
-                o.uv = KitUv(v.uv, v.positionOS.xyz, v.color.a);
+                o.uv = KitUv(v.uv, v.positionOS.xyz, v.normalOS, v.color.a, v.uv1.x);
                 return o;
             }
             half4 frag(V i) : SV_Target

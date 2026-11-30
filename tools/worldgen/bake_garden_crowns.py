@@ -17,7 +17,8 @@ CROWNS = {"crown_ovoid": "tree_linden_0", "crown_round": "tree_maple_2", "crown_
 
 def bake():
     meta = json.loads((VEGETATION / "trees_meta.json").read_text())["trees"]
-    atlas = Image.new("RGBA", (1024, 512))
+    scale = 2  # retain fine branches from the 4K six-view bake
+    atlas = Image.new("RGBA", (1024 * scale, 512 * scale))
     top, height = plot_kit.ROW_Y["tall"]
     for sprite, tree in CROWNS.items():
         source = Image.open(VEGETATION / f"impostor_{tree}.png").convert("RGBA")
@@ -28,10 +29,22 @@ def bake():
         box = Image.fromarray(leaves).getbbox()
         if not box:
             raise ValueError(f"Missing foliage in {tree}")
+        # B stores sky visibility in the paired data atlas. Bake the diffuse occlusion
+        # into RGB so the near card needs one texture fetch in its interior.
+        normals = Image.open(VEGETATION / f"impostor_{tree}_n.png")
+        sky = normals.getchannel("B").resize(source.size, Image.Resampling.BILINEAR)
+        visibility = np.asarray(sky.crop((0, 0, view.width, view.height)), dtype=np.float32) / 255
+        rgba = np.array(view)
+        normal_up = normals.getchannel("G").resize(source.size, Image.Resampling.BILINEAR)
+        up = np.asarray(normal_up.crop((0, 0, view.width, view.height)), dtype=np.float32) / 255
+        sky_light = (0.28 + 0.72 * visibility) * (0.48 + 0.52 * up)
+        gain = sky_light[..., None] ** (1 / 2.2)
+        rgba[..., :3] = np.rint(rgba[..., :3] * gain).astype(np.uint8)
+        view = Image.fromarray(rgba)
         left, width = plot_kit._SPR_X[sprite]
-        size = (width - 8, height - 12)
+        size = ((width - 8) * scale, (height - 12) * scale)
         crown = view.crop(box).resize(size, Image.Resampling.LANCZOS)
-        atlas.paste(crown, (left - ORIGIN[0] + 4, top - ORIGIN[1] + 6))
+        atlas.paste(crown, ((left - ORIGIN[0] + 4) * scale, (top - ORIGIN[1] + 6) * scale))
     return atlas
 
 

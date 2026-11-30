@@ -759,3 +759,6 @@ Następny krok: pwsh artifacts/codex-low-trees-s25/qa-c.ps1 przed
 
 WIP P2: główna kamera PC Low utrzymuje LOD1 typowego drzewa do 40 m. Karty ogrodowe dostały lokalny atlas trzech koron z własnych siatek, płynne przejście 32–40 m. Baza C powtórzona z logiem efektywnego biasu. Weryfikacja obrazu i kosztu w toku.
 Następny krok: pwsh artifacts/codex-low-trees-s25/qa.ps1 po
+
+Druga iteracja po oględzinach Knyszyna: karty oglądane krawędzią i pomocnicze płaty na ramionach korony dawały ciemne kliny. Zachowano widoczność nieba z wypieku biblioteki i wygaszono nakładki przy bliskiej kamerze. Kontrola jednostkowa: proba3-knyszyn.
+Następny krok: pwsh artifacts/codex-low-trees-s25/qa.ps1 po
