@@ -671,3 +671,5 @@
 - 2026-11-30T05:03:14 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
 - 2026-11-30T05:09:21 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
 - 2026-11-30T05:15:23 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- codex-w18-gis2-s25 — przeczytano reguły i ADR 0033, 0089, 0188, 0221. Odczyt logu fali 18 potwierdził obie awarie oraz wspólny junction GLB.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_car_map_fields.py tests/gis/test_terrain_walls.py --tb=short`
