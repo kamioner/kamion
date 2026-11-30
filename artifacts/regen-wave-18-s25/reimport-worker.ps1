@@ -5,6 +5,7 @@ param(
 
 . "$PSScriptRoot/common.ps1"
 . "$PSScriptRoot/reimport-files.ps1"
+. "$PSScriptRoot/reimport-worktrees.ps1"
 $run = Split-Path -Parent $Plan
 $job = Get-Content -LiteralPath $Plan -Raw | ConvertFrom-Json | Where-Object Key -CEQ $Lane
 if (-not $job -or ($job.Tiles | Where-Object { $_ -cnotin $fullQueue.tile })) { throw "Nieprawidłowa kolejka $Lane." }
@@ -37,7 +38,10 @@ try {
         }
         $log = "$evidenceDir/logs/reimport-$tile.log"
         $before = [DateTime]::UtcNow
-        Invoke-WaveUnity "$waveName-$Lane-$tile" $log { Invoke-WaveImport $tile $log }
+        Invoke-WaveUnity "$waveName-$Lane-$tile" $log {
+            Assert-ReimportSpace (Get-ReimportFreeBytes $job.Worker) 0 0 "przed importem $tile"
+            Invoke-WaveImport $tile $log
+        }
         Assert-TileScenes $tile $target
         $batchLog = Get-ChildItem -LiteralPath "$env:KAMION_ARTIFACTS_DIR/logs" -Filter "import-region-$tile-*.log" -File |
             Where-Object LastWriteTimeUtc -ge $before | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1

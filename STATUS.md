@@ -676,3 +676,5 @@
 
 - Diagnoza: fixture robocopy potwierdził, że stare `/XD "$generated/World"` przepuszcza całe World. Stary worker nie kopiuje Library i już linkuje world/signs. 54 źródła world mają 38,57 GiB, a pełny checkout ma 1,75 GiB samych obiektów LFS pod artifacts.
 - Następny krok po zmianie skryptu: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/reimport-all.ps1 -WhatIf`.
+- Implementacja: podział 1–5 kolejek, budżet dysku, sparse checkout, selektywne Assets, junctiony wejść i sprzątanie po publikacji. Fixture 16/16, plan automatyczny 54 kafle na 5 kolejek (38 GiB na robotnika, 230 GiB razem z rezerwą w tym worktree).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
