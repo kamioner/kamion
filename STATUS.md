@@ -720,3 +720,6 @@ Następny krok: git diff -- game/Assets/_Project/Editor/Audio/VehicleAudioImport
 
 Build Windows i Android pobierają śledzoną bibliotekę z AssetDatabase. Brak biblioteki przerywa build. Jawny import autorski pozostaje dostępny.
 Następny krok: & ../../../scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist/test_vehicle_audio_build.py
+
+Regresja sprawdza obie metody wykonujące build; 65 testów przeszło, w tym cztery pliki budżetowe. 15 cofnięć masteringu i 18 różnic zapisu PCM potwierdzono SHA-256.
+Następny krok: Get-Content artifacts/codex-audio-regen-s25/WYNIKI.md

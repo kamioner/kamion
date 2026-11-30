@@ -74,7 +74,6 @@ namespace Game.Editor.Build
                 return 2;
             }
 
-            // Vehicle audio: generated WAVs are not in git; import them when present (build-android.ps1 renders them if missing).
             Game.Editor.Audio.VehicleAudioImporter.RequireLibraryForBuild();
 
             int sceneExit = ComposeBuildScenes(EditorTools.HasArg("-worldHigh"), out var scenes);
