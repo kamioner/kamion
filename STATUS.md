@@ -689,3 +689,6 @@
 ## codex-road-dk19-south-s25
 - Krok 1. Sprawdzono zasady repozytorium oraz ADR dotyczące planu, siatki, Dojlid, Krywan i szwów. Na dysku są PBF Podlasia i plik czasów kolejki. Zakres obejmuje analizę offline, raport i mapę.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-dk19-south-s25/osm_extract.py`
+
+- Krok 2. Wyciąg PBF odczytany. Relacje 122101 (DK19) i 2315275 (S19) rozdzielają przebiegi. W południowym Dojlidy Górne DK19 przecina y=589055. Pod Chrabołami numer DK19 dochodzi do węzła S19, a dawny ślad wymaga osobnego pomiaru.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-dk19-south-s25/audit_dk19.py`
