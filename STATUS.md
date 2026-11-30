@@ -726,3 +726,6 @@ Następny krok: Get-Content artifacts/codex-audio-regen-s25/WYNIKI.md
 
 Utrwalono serializację Unity dla 8 .wav.meta zaimportowanych w TruckBuild. git diff --ignore-space-at-eol potwierdza brak zmian ustawień i GUID.
 Następny krok: git diff HEAD^ HEAD --ignore-space-at-eol -- '*.wav.meta'
+
+Raport, patch i dowody są w artifacts/codex-audio-regen-s25 (kopia w głównym katalogu dowodów). Budżety i regresja: 65 passed.
+Następny krok lidera: Get-Content ../../../artifacts/codex-audio-regen-s25/WYNIKI.md
