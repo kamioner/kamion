@@ -69,3 +69,21 @@ def test_region_and_route(index,rid):
     assert {r["produkt"] for r in rows("arkusze.csv") if r["region"] == rid} == {"NMT","ORTO"}
     assert {r["teryt"] for r in rows("paczki-powiatowe.csv")
             if r["region"] == rid and "kafel" in r["zasięg"]} == set(reg.powiaty)
+
+
+def test_local_source_coverage():
+    sheets = rows("arkusze.csv")
+    packages = rows("paczki-powiatowe.csv")
+    assert {r["status"] for r in sheets + packages} == {"LOKALNIE"}
+    manifests = DATA / "SourceManifests"
+    available = set()
+    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
+        for path in manifests.glob(pattern):
+            manifest = read_json(path)
+            available.update((manifest["product"], f["godlo"]) for f in manifest["files"])
+    assert {(r["produkt"], r["godło_1_5000"]) for r in sheets} <= available
+    for row in packages:
+        assert (manifests / f"gugik-{row['paczka']}-{row['teryt']}.json").is_file()
+    coverage = rows("pokrycie.csv")
+    assert {r["region"] for r in coverage} == set(tiles)
+    assert all(float(r[col]) == 100 for r in coverage for col in ("NMT_proc_bbox", "ORTO_proc_bbox"))
