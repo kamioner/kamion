@@ -685,3 +685,9 @@
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - codex-w18-gis2-s25 — bramki 62/62, testy celowane 44 PASS i 1 FAIL dla nieprzebudowanego raportu C. Zapisano raport, PNG, pomiary i listę 21 kafli w katalogu zadania.
   Następny krok lidera po integracji i zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`
+- codex-critic-w18-s25 — odczytano reguły i ADR 0005. Przygotowano 18 plansz SBS dla 6 kafli i 9 kamer.
+  Następny krok: `Get-ChildItem artifacts/codex-critic-w18-s25/sbs -Recurse -Filter *.png`
+- codex-critic-w18-s25 — obejrzano 18 par i 20 wycinków. Potwierdzono zgodność definicji kamer w 6/6 kafli. Klin Mońki i jaskrawość berberysu znikły. Przy S8 pozostała trawiasta krawędź, w C wysokie lico widoczne w obu fazach.
+  Następny krok: `Get-Content artifacts/codex-critic-w18-s25/budgets.log`
+- codex-critic-w18-s25 — PASS wizualny 18/18. S8 częściowo zamknięte (P2), klin i jaskrawość berberysu zamknięte. Budżety archiwalne 62/62, powtórka 61 PASS / 1 FAIL od starych metadanych wiaduktu. Raport, 18 SBS i 22 pary wycinków opublikowano w katalogu dowodowym.
+  Następny krok lidera po integracji metadanych wiaduktu: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
