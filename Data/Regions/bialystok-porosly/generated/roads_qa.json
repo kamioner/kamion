@@ -514,6 +514,29 @@
    ]
   },
   {
+   "axis_smoothing_dev_max_m": 0.14,
+   "bridge_m": 0.0,
+   "grade_limit": 0.12,
+   "highway": [
+    "service"
+   ],
+   "id": "c:w1155215350:10743238068-10743238063",
+   "lanes": [
+    2
+   ],
+   "length_m": 29.8,
+   "max_grade": 0.0046,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.017,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    5.5
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
    "axis_smoothing_dev_max_m": 0.02,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
@@ -4205,14 +4228,37 @@
    "highway": [
     "residential"
    ],
-   "id": "c:w245695246:5218535209-10743238056#1",
+   "id": "c:w245695246:10743238068-10743238056",
    "lanes": [
     2
    ],
-   "length_m": 44.6,
-   "max_grade": 0.023,
+   "length_m": 38.5,
+   "max_grade": 0.0231,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.008,
+   "sidewalk_frac": 0.0,
+   "width_m": [
+    6.0
+   ],
+   "width_src": [
+    "PTB2022 §17 ust.1 standard"
+   ]
+  },
+  {
+   "axis_smoothing_dev_max_m": 0.0,
+   "bridge_m": 0.0,
+   "grade_limit": 0.11,
+   "highway": [
+    "residential"
+   ],
+   "id": "c:w245695246:5218535209-10743238068#1",
+   "lanes": [
+    2
+   ],
+   "length_m": 6.1,
+   "max_grade": 0.0052,
+   "overrides": [],
+   "profile_rms_vs_nmt_m": 0.003,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.0
@@ -13071,7 +13117,7 @@
   "axis_smoothing_deviation_m": {
    "max": 4.522,
    "p50": 0.0,
-   "p95": 0.444
+   "p95": 0.443
   },
   "bridges": [
    {
@@ -13152,7 +13198,7 @@
     "span_m": 73.5
    }
   ],
-  "chains": 558,
+  "chains": 560,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -13202,16 +13248,16 @@
   "crossings_snapped": 71,
   "decals": {
    "gullies": 1606,
-   "oil": 338,
-   "patches": 946,
+   "oil": 340,
+   "patches": 942,
    "seal_cracks": {
-    "longitudinal": 557,
-    "transverse": 1166,
-    "tris": 23768
+    "longitudinal": 556,
+    "transverse": 1165,
+    "tris": 23764
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 804851,
+  "footprint_nodes": 805003,
   "fork_abreast": [
    {
     "beside": "c:w303739901:2504262095-5749430431",
@@ -14604,10 +14650,10 @@
   "grade_over_limit": [],
   "junction_patches": {
    "delaunay": 24,
-   "polar": 250,
+   "polar": 251,
    "repaired": 13
   },
-  "junctions": 287,
+  "junctions": 288,
   "junctions_earclip": [],
   "junctions_repaired": [
    "j:n12061319694",
@@ -14687,6 +14733,18 @@
    "seam_sides": 0
   },
   "seam_tapers": [
+   {
+    "axis_offset_m": 0.5,
+    "chain": "c:w1155215350:10743238068-10743238063",
+    "end": "a",
+    "in_tile_m": 4.12,
+    "length_m": 8.24,
+    "neighbour": "bialystok-knyszynska",
+    "step_m": 0.5,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
    {
     "axis_offset_m": 0.125,
     "chain": "c:w242989872:3626955210-3626954274",
@@ -14774,12 +14832,12 @@
     "P-7b": 21,
     "lane": 109
    },
-   "pairs": 327,
+   "pairs": 328,
    "unmatched": 17
   },
   "verge_strips": {
    "chunks": 62,
-   "tris": 97038
+   "tris": 97154
   },
   "walled_ramps": [
    {

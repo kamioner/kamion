@@ -92,7 +92,7 @@
   "schema": "truck-sim-pl/far-field-qa/1",
   "streaming_building_policy": {
     "check_source_and_compressed_footprint": true,
-    "excluded_buildings": 3103,
+    "excluded_buildings": 4409,
     "inputs_sha256": {
       "Data/Regions/bialystok-bojary/route_start.json": "59956efc261e8fd964160d5c72b23b2a9c2bbf9c2c8d2a98a8ac0543b8092f96",
       "Data/Regions/bialystok-dojlidy/route_start.json": "b1a4cda462bfd6b2c21449ce38166bf59e68c874e341d4bd2d9316cf0e445c20",
@@ -148,10 +148,10 @@
       "Data/Regions/s8-04/route_start.json": "c7c974f85614dcc5858608fed51da3968dfc6e8c450396cd8b13bbc65476049d",
       "Data/Regions/s8-05/route_start.json": "b18e078f3d94148c2d1a88c5c3f5cac80c83d1d65b367381e48e8c3360af05a1",
       "Data/Regions/tykocin/route_start.json": "c7253bc26d6eededfb0a94e43af0c207a3a4f6cb1b8b726ad9045ef80f306ee8",
-      "tools/worldgen/regions.py": "6ddeae7f679b1d40093a76500a2054f3a724386ee8275d8caf9df49efc7a4c03"
+      "tools/worldgen/regions.py": "2873148cac700ad101684157263522d27096dd012c7bbc4cd6e4c7448ecbf93a"
     },
     "reserve_all_registered_tiles": true,
-    "retained_buildings": 1683,
+    "retained_buildings": 377,
     "route_clearance_m": 400.0,
     "schema": "far-field-building-ownership/1",
     "source_buildings": 4786,
@@ -159,7 +159,7 @@
   },
   "tiers": {
     "High": {
-      "bytes": 4799244,
+      "bytes": 3320424,
       "file": "Data/raw/derived/bialystok-knyszynska/world/far_field.glb",
       "power_lod": {
         "pylons": 62,
@@ -169,12 +169,12 @@
       "sectors": {
         "far_east": {
           "by_material": {
-            "far_field_buildings": 17651,
+            "far_field_buildings": 4111,
             "forest_edge_mixed_far_atlas": 9266
           },
           "submeshes": 2,
-          "triangles": 26917,
-          "vertices": 49327
+          "triangles": 13377,
+          "vertices": 22247
         },
         "far_north": {
           "by_material": {
@@ -204,20 +204,20 @@
           "vertices": 16532
         }
       },
-      "sha256": "7483540509f2457ccbeab7498b974a651fdb017d3463609fe2f43966b06ad35e",
+      "sha256": "27eaf662f5d2351c65a2373457f2163bf3cba69e54f6329751daee1c3270a8d7",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
         "min_chimney_h_m": 40.0,
         "node": "far_skyline",
         "submeshes": 1,
-        "triangles": 1018
+        "triangles": 60
       },
-      "total_triangles": 59966,
-      "total_vertices": 100408
+      "total_triangles": 45468,
+      "total_vertices": 71412
     },
     "Low": {
-      "bytes": 634896,
+      "bytes": 355320,
       "file": "Data/raw/derived/bialystok-knyszynska/world/far_field.low.glb",
       "power_lod": {
         "pylons": 41,
@@ -227,12 +227,12 @@
       "sectors": {
         "far_east": {
           "by_material": {
-            "far_field_buildings": 3906,
+            "far_field_buildings": 1012,
             "forest_edge_mixed_far_atlas": 840
           },
           "submeshes": 2,
-          "triangles": 4746,
-          "vertices": 8974
+          "triangles": 1852,
+          "vertices": 3186
         },
         "far_north": {
           "by_material": {
@@ -262,17 +262,17 @@
           "vertices": 1832
         }
       },
-      "sha256": "e2cc9458e2d5333816b61e17065d51e31caef6fe8a01b780083815bb958301ee",
+      "sha256": "b1a6a76df333619be0d4cc86da6efd5a265f63d4eac8d2ffee769a3c94c85b9e",
       "skyline": {
         "landmark_stack_proxies": [],
         "min_building_h_m": 24.0,
         "min_chimney_h_m": 40.0,
         "node": "far_skyline",
         "submeshes": 1,
-        "triangles": 730
+        "triangles": 40
       },
-      "total_triangles": 9384,
-      "total_vertices": 16264
+      "total_triangles": 5800,
+      "total_vertices": 9096
     }
   }
 }
