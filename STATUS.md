@@ -685,3 +685,6 @@
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - codex-w18-gis2-s25 — bramki 62/62, testy celowane 44 PASS i 1 FAIL dla nieprzebudowanego raportu C. Zapisano raport, PNG, pomiary i listę 21 kafli w katalogu zadania.
   Następny krok lidera po integracji i zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`
+
+- codex-pylint-worldgen-s25 — sprawdzono czysty worktree, reguły projektu i ADR 0221, 0238, 0067. Zakres skanu obejmuje 302 pliki Python.
+  Następny krok: `uv run --no-project --with ruff ruff check --select F,E9,B,PLE,E711,E722,S110,PLW0130 tools/worldgen tools/ui scripts`
