@@ -1,0 +1,33 @@
+id: dw678-05
+title: DW678 — Krywlany → Łupianka Stara, odcinek 5
+status: WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-3,-6))
+candidate: L_dw678_etap2
+definition_only: true
+crs:
+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
+  vertical: PL-EVRF2007-NH (EPSG:9651)
+  axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+bbox:
+  xmin: 770827.0
+  ymin: 582911.0
+  xmax: 772875.0
+  ymax: 584959.0
+  width_m: 2048
+  height_m: 2048
+origin:
+  x: 771851
+  y: 583935
+  z: null
+  note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+teryt_powiat: '2002'
+products: {}
+big_products_not_in_git: []
+sources:
+- id: osm-geofabrik-podlaskie
+  license: ODbL 1.0
+  attribution: © OpenStreetMap contributors
+  manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
+  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+rebuild:
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region dw678-05
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region dw678-05

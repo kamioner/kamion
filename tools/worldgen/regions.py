@@ -786,6 +786,86 @@ REGIONS: dict[str, Region] = {
         status="WORKING_ASSUMPTION (s8-north-s24, owner D93/D95/D63; tile = lattice (0,4) of the ADR 0203 plan)",
     ),
     # ---- END s8-north-s24 ----
+    # DW678 etap 2
+    "dw678-01": Region(
+        id="dw678-01", title="DW678 — Krywlany → Łupianka Stara, odcinek 1", candidate="L_dw678_etap2",
+        bbox=(774923.0, 587007.0, 776971.0, 589055.0), origin=(775947, 588031),
+        teryt_powiat="2002", teryt_powiat_extra=('2061',),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-1,-4))",
+    ),
+    "dw678-02": Region(
+        id="dw678-02", title="DW678 — Krywlany → Łupianka Stara, odcinek 2", candidate="L_dw678_etap2",
+        bbox=(772875.0, 587007.0, 774923.0, 589055.0), origin=(773899, 588031),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-2,-4))",
+    ),
+    "dw678-03": Region(
+        id="dw678-03", title="DW678 — Krywlany → Łupianka Stara, odcinek 3", candidate="L_dw678_etap2",
+        bbox=(772875.0, 584959.0, 774923.0, 587007.0), origin=(773899, 585983),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-2,-5))",
+    ),
+    "dw678-04": Region(
+        id="dw678-04", title="DW678 — Krywlany → Łupianka Stara, odcinek 4", candidate="L_dw678_etap2",
+        bbox=(770827.0, 584959.0, 772875.0, 587007.0), origin=(771851, 585983),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-3,-5))",
+    ),
+    "dw678-05": Region(
+        id="dw678-05", title="DW678 — Krywlany → Łupianka Stara, odcinek 5", candidate="L_dw678_etap2",
+        bbox=(770827.0, 582911.0, 772875.0, 584959.0), origin=(771851, 583935),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-3,-6))",
+    ),
+    "dw678-06": Region(
+        id="dw678-06", title="DW678 — Krywlany → Łupianka Stara, odcinek 6", candidate="L_dw678_etap2",
+        bbox=(768779.0, 582911.0, 770827.0, 584959.0), origin=(769803, 583935),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-4,-6))",
+    ),
+    "dw678-07": Region(
+        id="dw678-07", title="DW678 — Krywlany → Łupianka Stara, odcinek 7", candidate="L_dw678_etap2",
+        bbox=(766731.0, 582911.0, 768779.0, 584959.0), origin=(767755, 583935),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-5,-6))",
+    ),
+    "dw678-08": Region(
+        id="dw678-08", title="DW678 — Krywlany → Łupianka Stara, odcinek 8", candidate="L_dw678_etap2",
+        bbox=(764683.0, 582911.0, 766731.0, 584959.0), origin=(765707, 583935),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-6,-6))",
+    ),
+    "dw678-09": Region(
+        id="dw678-09", title="DW678 — Krywlany → Łupianka Stara, odcinek 9", candidate="L_dw678_etap2",
+        bbox=(762635.0, 582911.0, 764683.0, 584959.0), origin=(763659, 583935),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-7,-6))",
+    ),
+    "dw678-10": Region(
+        id="dw678-10", title="DW678 — Krywlany → Łupianka Stara, odcinek 10", candidate="L_dw678_etap2",
+        bbox=(760587.0, 582911.0, 762635.0, 584959.0), origin=(761611, 583935),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-8,-6))",
+    ),
+    "dw678-11": Region(
+        id="dw678-11", title="DW678 — Krywlany → Łupianka Stara, odcinek 11", candidate="L_dw678_etap2",
+        bbox=(760587.0, 580863.0, 762635.0, 582911.0), origin=(761611, 581887),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-8,-7))",
+    ),
+    "dw678-12": Region(
+        id="dw678-12", title="DW678 — Krywlany → Łupianka Stara, odcinek 12", candidate="L_dw678_etap2",
+        bbox=(758539.0, 580863.0, 760587.0, 582911.0), origin=(759563, 581887),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-9,-7))",
+    ),
+    "dw678-13": Region(
+        id="dw678-13", title="DW678 — Krywlany → Łupianka Stara, odcinek 13", candidate="L_dw678_etap2",
+        bbox=(756491.0, 580863.0, 758539.0, 582911.0), origin=(757515, 581887),
+        teryt_powiat="2002", teryt_powiat_extra=('2013',),
+        status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-10,-7))",
+    ),
+    # Koniec DW678 etap 2
 }
 
 TILE_SIZE_M = 2048.0
