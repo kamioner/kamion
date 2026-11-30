@@ -34,8 +34,8 @@ def designation(ix, iy):
 
 
 def nominal_sheets():
-    for ix in range(138, 192):  # 22.50 E to 24 E
-        for iy in range(105, 160):  # 53.5 N to 52.67 N
+    for ix in range(138, 192):  # 22.3125 E to 24 E
+        for iy in range(105, 160):  # includes Grajewo and the reference sheets to the south
             west, north = 18 + ix/32, 56 - iy/48
             lonlat = box(west, north - 1/48, west + 1/32, north).segmentize(1/240)
             yield designation(ix, iy), transform(lonlat, TO_GRID, interleaved=False)
@@ -146,4 +146,3 @@ def main(out):
 
 if __name__ == "__main__":
     main(Path("Data/Plans/d67-etap3"))
-

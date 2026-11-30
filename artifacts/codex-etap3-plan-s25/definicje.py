@@ -84,4 +84,3 @@ s=registry.read_text("utf8")
 if f'    "{ids[0]}": Region(' not in s:
     marker='    "dw669-bacieczki": Region('
     registry.write_text(s.replace(marker,"".join(entries)+marker),"utf8")
-
