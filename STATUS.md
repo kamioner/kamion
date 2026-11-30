@@ -742,3 +742,6 @@ Następny krok: Get-ChildItem artifacts/codex-critic-b11-s25/kadry
 
 Oceniono 34/34 kadry, porównano trzy pary A/B i zapisano osiem wycinków. Wynik 30 PASS / 4 FAIL.
 Następny krok: Get-Content artifacts/codex-critic-b11-s25/gis.txt -Tail 5
+
+GIS 63/63 PASS. Pakiet końcowy skopiowany do wspólnego katalogu artifacts i sprawdzony sumami SHA-256.
+Następny krok lidera: Get-Content artifacts/codex-critic-b11-s25/WYNIKI.md
