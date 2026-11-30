@@ -692,3 +692,6 @@
 
 - Krok 2. Odtworzono szczelinę 0,460 m pod licem DDR, błędną bramkę wznowienia i pominięty koszt publikacji. Hash specyfikacji wiaduktu rozjeżdża się od scalenia 7dcba2cd9.
 - Następny krok: git diff --check
+
+- Krok 3. Przegląd zakończony, 2 P1 i 2 P2. GIS 105 PASS / 2 FAIL, w tym bramki 61 PASS / 1 FAIL. REVIEW.md, WYNIKI.md i dowody w artifacts/codex-review-morning-s25.
+- Następny krok (lider): git log --oneline ee4fb1023..codex-review-morning-s25
