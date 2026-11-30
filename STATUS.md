@@ -744,3 +744,4 @@ Pozyskano i zweryfikowano SHA-256 47 plików i CRC trzech ZIP. Wszystkie 14 bbox
 
 Test etapu 1: 17/17; cztery zestawy budżetowe: 63/63. Dowody: artifacts/codex-gugik-etap1-s25/WYNIKI.md. Następny krok lidera: `git diff --stat codex-gugik-etap1-s25~3 codex-gugik-etap1-s25` i kontrola NoData oraz szwów NMT.
 P1: 58 kafli, uzupełniono 44 opisy na podstawie tytułów regionów. Dodano asercje etapów 2–4. Następny krok: Get-Content game/Assets/_Project/Editor/Audio/VehicleAudioImporter.cs
+P2: jawny import zgłasza wyjątek przy braku manifestu i porównuje SHA-256 WAV. Skrypt placu wymaga wyniku OK. Następny krok: Get-Content tools/worldgen/regions.py -Tail 50
