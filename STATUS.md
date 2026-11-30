@@ -692,3 +692,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-synthesis-s25/analiza.py`
 - Krok 2. Z lokalnego PBF odczytano 3036 odcinków OSM z wybranymi numerami, 445340 obrysów budynków w oknie badania, 802 rekordy punktów logistycznych oraz geometrię województwa.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-synthesis-s25/analiza.py`
+- Krok 3. Zgodne granice 54/54 definicji i grafu. Zmierzono osiem przebiegów z lokalnego PBF oraz pokrycie zasięgami 211 plików NMT i 225 ortofoto. DK19 S ma w OSM ograniczenie do 3,5 t na początku badanej trasy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-synthesis-s25/mapa.py`
