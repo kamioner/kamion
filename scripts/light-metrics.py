@@ -14,6 +14,7 @@ usage:
   uv run --project tools/worldgen python scripts/light-metrics.py scan <photo dir> [...] [--top 12]   # overcast candidates
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -111,12 +112,16 @@ def frames(dirs, out_json):
             fr[p.stem] = stats(p)
         mean = {}
         for k in keys:
-            v = [f[k] for f in fr.values() if k in f and f[k] == f[k]]
+            v = [f[k] for f in fr.values() if k in f and math.isfinite(f[k])]
             mean[k] = round(float(np.mean(v)), 2) if v else None
-        res.append({"dir": str(d), "n": len(fr), "mean": mean, "frames": {k: {a: round(b, 2) for a, b in v.items()} for k, v in fr.items()}})
+        rounded_frames = {
+            name: {key: round(value, 2) if math.isfinite(value) else None for key, value in metrics.items()}
+            for name, metrics in fr.items()
+        }
+        res.append({"dir": str(d), "n": len(fr), "mean": mean, "frames": rounded_frames})
         print(f"{d}: n={len(fr)} " + " ".join(f"{k}={mean[k]}" for k in keys))
     if out_json:
-        Path(out_json).write_text(json.dumps(res, indent=1))
+        Path(out_json).write_text(json.dumps(res, indent=1, allow_nan=False), encoding="utf-8")
 
 
 def scan(dirs, top):

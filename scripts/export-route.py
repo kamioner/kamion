@@ -21,8 +21,6 @@ import math
 import sys
 from pathlib import Path
 
-import numpy as np
-
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools" / "worldgen"))
 
@@ -32,6 +30,8 @@ def main() -> int:
     ap.add_argument("--region", required=True)
     ap.add_argument("--step", type=float, default=2.0)
     a = ap.parse_args()
+    if not math.isfinite(a.step) or a.step <= 0:
+        ap.error("--step: expected a finite positive distance")
 
     import networkx as nx
     import yaml
