@@ -1,0 +1,33 @@
+id: s8-10
+title: S8 pętla 10 — S8 ku węzłowi Jeżewo
+status: WORKING_ASSUMPTION (ADR 0288, owner D82/D63; tile = lattice (-12,-2) of the ADR 0203 plan, loop tile 10/15)
+candidate: L_s8_loop
+definition_only: true
+crs:
+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
+  vertical: PL-EVRF2007-NH (EPSG:9651)
+  axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+bbox:
+  xmin: 752395.0
+  ymin: 591103.0
+  xmax: 754443.0
+  ymax: 593151.0
+  width_m: 2048.0
+  height_m: 2048.0
+origin:
+  x: 753419.0
+  y: 592127.0
+  z: null
+  note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+teryt_powiat: '2002'
+products: {}
+big_products_not_in_git: []
+sources:
+- id: osm-geofabrik-podlaskie
+  license: ODbL 1.0
+  attribution: © OpenStreetMap contributors
+  manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
+  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+rebuild:
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region s8-10
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region s8-10

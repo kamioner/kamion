@@ -1,0 +1,19 @@
+korytarz,z,do,przecięcia_EPSG2180,odbiór
+DW669,bialystok-knyszynska,bialystok-porosly,772590.310 595199.000 / 772604.746 595199.000,OSM 261104156 i 623065491; połączyć z rondem; punkty w obu grafach
+DW669,bialystok-porosly,dw669-bacieczki,772875.000 594672.813 / 772875.000 594700.526,"Oś PBF, najpierw kierunek Krywlany; sprawdzić pasy, skręty i niweletę"
+DW669,dw669-bacieczki,dw669-starosielce,773403.263 593151.000 / 773413.658 593151.000,"Oś PBF, najpierw kierunek Krywlany; sprawdzić pasy, skręty i niweletę"
+DW669,dw669-starosielce,dw669-paderewskiego,774480.218 591103.000 / 774499.654 591103.000,"Oś PBF, najpierw kierunek Krywlany; sprawdzić pasy, skręty i niweletę"
+DW669,dw669-paderewskiego,dw669-wiadukt,774923.000 590751.104 / 774923.000 590767.515,"Oś PBF, najpierw kierunek Krywlany; sprawdzić pasy, skręty i niweletę"
+DW669,dw669-wiadukt,bialystok-krywlany,776971.000 589730.175 / 776971.000 589744.393,"Oś PBF, najpierw kierunek Krywlany; sprawdzić pasy, skręty i niweletę"
+S8 W,s8-05,s8-06,759784.900 595199.000,Punkt zgodny z grafem s8-05; sprawdzić obie jezdnie i przekrój ADR 0288.
+S8 W,s8-06,s8-07,758539.000 594808.700,Obie jezdnie wg seams w s8_loop_plan.json.
+S8 W,s8-07,s8-08,756491.000 594126.300,Obie jezdnie wg seams w s8_loop_plan.json.
+S8 W,s8-08,s8-09,754443.000 593456.500,Obie jezdnie wg seams w s8_loop_plan.json.
+S8 W,s8-09,s8-10,753509.500 593151.000,Obie jezdnie wg seams w s8_loop_plan.json.
+S8 W,s8-10,s8-11,752395.000 592786.000,Obie jezdnie wg seams w s8_loop_plan.json.
+S8 W,s8-11,s8-12,750347.000 592337.800,Potrzebny link w s8-11 do 750347 592337.8; domyślne wyjście 592117.5 jest na innej jezdni.
+S8 W,s8-12,s8-11,750347.000 592778.800,Powrót z zawrotki Jeżewo na DW671; w s8-11 osobny link na północ.
+S8 W,s8-11,dw671-jezewo-01,750431.800 593151.000,Kontynuacja od drugiego wejścia s8-11 po DW671.
+S8 W,dw671-jezewo-01,dw671-jezewo-02,750990.100 595199.000,Obie jezdnie wg seams w s8_loop_plan.json.
+S8 W,dw671-jezewo-02,dw671-jezewo-03,750985.400 597247.000,Obie jezdnie wg seams w s8_loop_plan.json.
+S8 W,dw671-jezewo-03,tykocin,751346.700 599295.000,Koniec istniejącej trasy kontrolnej w Tykocinie; zlecenie kończy się przed mostem.

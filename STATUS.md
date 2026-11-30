@@ -698,3 +698,18 @@
 - codex-review-morning-fix-s25 — utrwalono repro starej bramki, obejrzano 4 archiwalne PNG High i przekrój DDR. Dodano sprawdzenie obu przekątnych siatki, testy nawierzchni 47/47. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_pavements_0237.py tests/gis/test_terrain_walls.py tests/gis/test_car_map_fields.py`
 - codex-review-morning-fix-s25 — preflight świeżego reimportu odkłada hashowanie wspólnych wejść seed do chwili przygotowania stagingu. Parser PowerShell i 27 sprawdzeń fixture przeszły. Następny krok: `Get-Content artifacts/codex-review-morning-fix-s25/pytest-gis.txt`
 - codex-review-morning-fix-s25 — bramki 63/63, szeroki GIS 112 PASS i 1 FAIL ze starego QA terenu C, PowerShell 27/27. Raport i 14 dowodów w centralnym katalogu artefaktów. Następny krok lidera po zakończeniu builda #11: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-review-morning-fix-s25/WYNIKI.md`
+
+- codex-etap1-plan-s25 — przegląd źródeł potwierdził 4 nowe komórki DW669 i zgodność 10 komórek S8/DW671 z ADR 0288. Bieżące okno OSM zaczyna się na 22,60°E. W rejestrze S8 istnieją już definicje i punkty tras.
+  Następny krok: `Compare-Object (Get-Content Data/Regions/s8-05/route_endpoints.json) (Get-Content Data/Regions/s8-06/route_endpoints.json)`
+
+- codex-etap1-plan-s25 — dodano 14 planowanych region.yaml, 4 trasy DW669 i osobną listę d67-etap1. Eksporter grafu pomija definicje przed pomiarem kotwicy i wygenerowaniem produktów.
+  Następny krok: `Get-ChildItem Data/raw/gugik -Recurse -File -Filter *.asc`
+
+- codex-etap1-plan-s25 — dopasowano trasy DW669 do kierunkowości PBF. Spisano 18 przełączeń między kaflami i kolejkę 14 pozycji. W lokalnym cache brakuje 21 godeł NMT, 23 ortofoto i paczek 2013 dla far_field siedmiu kafli.
+  Następny krok: `Import-Csv Data/Plans/d67-etap1/arkusze.csv | Where-Object status -eq DO_POZYSKANIA`
+
+- codex-etap1-plan-s25 — zapisano plan VQA i specyfikację zlecenia kończącego się przed mostem. Szybka walidacja i cztery bramki GIS 87/87. Graf streamingu i katalog przeszły kontrolę zgodności.
+  Następny krok: `Get-Content Data/Plans/d67-etap1/PLAN.md`
+
+- codex-etap1-plan-s25 — opublikowano WYNIKI.md i 13 plików dowodowych w centralnych artifacts; kopie sprawdzono skrótami SHA-256. Obejrzano PNG mapy planu. Odbiór High clear/overcast czeka na sceny po zakończeniu pomiarów #11.
+  Następny krok lidera: `Import-Csv Data/Plans/d67-etap1/arkusze.csv | Where-Object status -eq DO_POZYSKANIA`

@@ -162,6 +162,9 @@ def load_tiles(regions_dir: Path = REGIONS) -> list[dict]:
     tiles = []
     for ry in sorted(regions_dir.glob("*/region.yaml")):
         d = yaml.safe_load(ry.read_text(encoding="utf-8"))
+        # A definition can exist before build_region measures the anchor and writes the products.
+        if d.get("definition_only") is True:
+            continue
         b, o = d["bbox"], d["origin"]
         rid = d["id"]
         authored_path = ry.parent / "streaming.authored.json"

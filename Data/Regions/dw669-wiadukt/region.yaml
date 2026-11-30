@@ -1,0 +1,35 @@
+id: dw669-wiadukt
+title: DW669/DW678 — węzeł Wiadukt, w stronę Krywlan
+status: WORKING_ASSUMPTION (decyzja właściciela 2026-11-30; etap 1; ADR 0203, komórka (-1,-3))
+candidate: L_dw669_etap1
+definition_only: true
+crs:
+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
+  vertical: PL-EVRF2007-NH (EPSG:9651)
+  axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+bbox:
+  xmin: 774923.0
+  ymin: 589055.0
+  xmax: 776971.0
+  ymax: 591103.0
+  width_m: 2048.0
+  height_m: 2048.0
+origin:
+  x: 775947.0
+  y: 590079.0
+  z: null
+  note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+teryt_powiat: '2061'
+teryt_powiat_extra:
+- '2002'
+products: {}
+big_products_not_in_git: []
+sources:
+- id: osm-geofabrik-podlaskie
+  license: ODbL 1.0
+  attribution: © OpenStreetMap contributors
+  manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
+  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+rebuild:
+- uv run --project tools/worldgen tools/worldgen/ingest.py --region dw669-wiadukt
+- uv run --project tools/worldgen tools/worldgen/build_region.py --region dw669-wiadukt
