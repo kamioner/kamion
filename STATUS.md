@@ -694,3 +694,6 @@
 
 - codex-road-s8-west-s25 — pomierzono zasięgi rastrów, granice powiatów, dojazdy oraz czasy fali; obejrzano PNG. Testy GIS 61/62, progi trójkątów zielone, odziedziczony FAIL SHA metadanych wiaduktu Bieżeństwa.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-s8-west-s25/measure.py`
+
+- codex-road-s8-west-s25 — ukończono WYNIKI.md; 32,43 km i 22 nowe pola za s8-12, 44,51 km i 29 pól od końca s8-05. Obejrzano finalny PNG i zweryfikowano SHA kopii siedmiu plików dowodowych.
+  Następny krok lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-road-s8-west-s25/WYNIKI.md`
