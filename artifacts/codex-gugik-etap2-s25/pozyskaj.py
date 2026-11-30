@@ -50,7 +50,7 @@ def head(j):
     assert f["url"].startswith("https://opendata.geoportal.gov.pl/")
     h=subprocess.check_output(["curl.exe","-fsSI","--retry","3",f["url"]]).decode("latin1")
     f["size_bytes"]=int(next(l.split(":")[1] for l in h.splitlines() if l.lower().startswith("content-length:")))
-with ThreadPoolExecutor(3) as ex: list(ex.map(head,jobs))
+with ThreadPoolExecutor(3) as ex: list(ex.map(head,[j for j in jobs if not j[1].get("size_bytes")]))
 size=sum(j[1]["size_bytes"] for j in jobs)
 print("preflight",len(jobs),size,shutil.disk_usage(".").free,flush=True)
 assert shutil.disk_usage(".").free-size>=150*10**9
@@ -62,7 +62,7 @@ def download(j):
     if not dst.exists():
         part=D/(f["name"]+".part")
         assert shutil.disk_usage(".").free-f["size_bytes"]*3>=150*10**9
-        subprocess.run(["curl.exe","-fsS","--retry","4","-C","-","-o",str(part),f["url"]],check=True)
+        subprocess.run(["curl.exe","-fsS","--connect-timeout","20","--speed-limit","1024","--speed-time","45","--retry","4","-C","-","-o",str(part),f["url"]],check=True)
         assert part.stat().st_size==f["size_bytes"]
         os.link(part,dst)
         part.unlink()
