@@ -91,7 +91,19 @@ namespace Game.Editor.VisualQA
                 // ADR 0043 option (c) A/B: phone-style white-balance adaptation strength (not a default).
                 string wb = EditorTools.Arg("-qaWbAdapt", null);
                 if (!string.IsNullOrEmpty(wb)) EnvironmentLighting.WhiteBalanceOverride = float.Parse(wb, System.Globalization.CultureInfo.InvariantCulture);
-                int count = Render(scene, w, h, tier, outDir, lighting, only);
+                int count = 0;
+                if (Environment.GetEnvironmentVariable("KAMION_QA_NAV_MATRIX") == "1")
+                {
+                    foreach (var size in new[] { new Vector2Int(1280, 720), new Vector2Int(1920, 1080), new Vector2Int(2560, 1080) })
+                        foreach (var preset in new[] { "clear", "overcast", "night" })
+                        {
+                            string dir = Path.Combine(outDir, $"{size.x}x{size.y}-{preset}");
+                            if (Render(scene, size.x, size.y, tier, dir, preset, only) != 1)
+                                throw new InvalidOperationException("Expected one cab camera for " + dir);
+                            count++;
+                        }
+                }
+                else count = Render(scene, w, h, tier, outDir, lighting, only);
                 exit = count > 0 ? 0 : 1;
                 Debug.Log($"VISUALQA_RESULT: {(exit == 0 ? "OK" : "NO_CAMERAS")} rendered={count} dir={outDir}");
             }
@@ -482,6 +494,7 @@ namespace Game.Editor.VisualQA
                     overlay.OverrideSafeAreaNormalized(new Rect(0.04f, 0f, 0.96f, 1f));
                 }
 
+                Game.UI.Navigation.MiniMapView mini = null;
                 DrivingHud hud = null;
                 if (qa.includeDrivingHud)
                 {
@@ -529,6 +542,14 @@ namespace Game.Editor.VisualQA
                     hud = DrivingHud.Create(uiCam, ctx);
                     hud.OverrideSafeAreaNormalized(new Rect(0.04f, 0f, 0.96f, 1f));
                     hud.SetTelemetryVisible(qa.drivingHudTelemetry);
+                    if (Environment.GetEnvironmentVariable("KAMION_QA_NAV_MATRIX") == "1")
+                    {
+                        hud.OverrideDesktop(true);
+                        var nav = Game.UI.Navigation.NavigationService.Install(hud.gameObject, null, null, null, "bialystok-industrial-c");
+                        nav.NightSource = () => lighting == "night";
+                        nav.SetPoseForTest(new Vector2(-1.7f, -897.8f), 270f, 0f);
+                        mini = Game.UI.Navigation.MiniMapView.Create(hud, nav);
+                    }
                     hud.RefreshNow();
                 }
 
@@ -585,7 +606,14 @@ namespace Game.Editor.VisualQA
                             {
                                 if (Environment.GetEnvironmentVariable("KAMION_QA_HORN") == "1")
                                     Game.Core.AudioCues.HornHudHeld = true;
-                                hud.RefreshNow();   // adaptive layout (ADR 0079) follows the capture size
+                                hud.RefreshNow();
+                                if (mini != null)
+                                {
+                                    mini.Relayout(true);
+                                    if (!mini.Visible) throw new InvalidOperationException("Minimap hidden in QA capture");
+                                    mini.Draw(0f);
+                                }
+                                // adaptive layout (ADR 0079) follows the capture size
                             }
                             finally { Game.Core.AudioCues.HornHudHeld = held; }
                         }

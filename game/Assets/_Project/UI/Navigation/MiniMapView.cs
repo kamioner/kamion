@@ -60,7 +60,7 @@ namespace Game.UI.Navigation
             rt.SetParent(hud.SafeAreaRect, false);
             rt.anchorMin = rt.anchorMax = Vector2.zero; rt.pivot = Vector2.zero;
             var frame = go.AddComponent<Image>();
-            frame.color = k_Frame;
+            frame.color = hud.Layout.Desktop ? Game.Controls.UiPalette.HudPanel : k_Frame;
             var img = new GameObject("Map", typeof(RectTransform)) { layer = 5 };
             var irt = (RectTransform)img.transform;
             irt.SetParent(rt, false);
@@ -139,11 +139,14 @@ namespace Game.UI.Navigation
             long t0 = Stopwatch.GetTimestamp();
             if (m_NeedGlyphs) RequestGlyphs();
             bool night = m_Nav.Night;
+            // Keep the large PC map surface matte in daylight. Guidance keeps its day/night contrast.
+            bool darkBase = night || m_Hud.Layout.Desktop;
+            var terrain = darkBase ? P.NavNight : P.NavDay;
             var pal = night ? P.NavNight : P.NavDay;
-            if (m_Under == null || m_NightBaked != night || m_UnderVer != m_Nav.MapVersion)   // ADR 0300: tile switch
+            if (m_Under == null || m_NightBaked != darkBase || m_UnderVer != m_Nav.MapVersion)   // ADR 0300: tile switch
             {
-                m_Under = m_Nav.StaticMap(night);
-                m_NightBaked = night;
+                m_Under = m_Nav.StaticMap(darkBase);
+                m_NightBaked = darkBase;
                 m_UnderVer = m_Nav.MapVersion;
                 m_Canvas.SetUnderlay(m_Under);
             }
@@ -174,7 +177,7 @@ namespace Game.UI.Navigation
                     SegT(path, g.Segment, g.RouteS)) : path.Points[0];
                 NavDraw.Route(d, path, g.Segment, from, xf, 9f, pal.RouteCasing, g.OnRoute ? pal.Route : pal.RoutePassed, W, H);
                 Vector2 fp = xf.ToScreen(path.Points[path.Count - 1]);
-                NavDraw.Flag(d, fp.x, fp.y, 30f, pal.Arrow, P.TellRed);
+                NavDraw.Flag(d, fp.x, fp.y, 30f, terrain.Arrow, P.TellRed);
             }
             else if (m_Nav.HasPin)
             {
@@ -182,7 +185,7 @@ namespace Game.UI.Navigation
                 NavDraw.Pin(d, pp.x, pp.y, 34f, P.TellRed, pal.LimitFace, pal.ArrowEdge);
             }
             NavDraw.RestrictionMarkers(d, m_B, m_Nav, xf, 17f, 15f, W, H, top, pal);
-            NavDraw.TruckArrow(d, ax, ay, 0f, 20f, pal.Arrow, pal.ArrowEdge);
+            NavDraw.TruckArrow(d, ax, ay, 0f, 20f, terrain.Arrow, terrain.ArrowEdge);
             NavDraw.North(d, W - 26f, top + 26f, 17f, m_Nav.HeadingDeg, pal.Bar, pal.BarSub, P.TellRed);
 
             // Speed limit (OSM-tagged only) above the street strip, lower left.
@@ -195,7 +198,7 @@ namespace Game.UI.Navigation
 
             if (route) Banner(d, g, path, W, laneBar, pal);
             if (restr.Active) NavDraw.RestrictionStrip(d, m_B, 0f, top - restrH, W, restrH, 15f, 21f, 15f, restr, pal);
-            d.End(pal.Bg);
+            d.End(terrain.Bg);
 
             LastCpuMs = (Stopwatch.GetTimestamp() - t0) * 1000.0 / Stopwatch.Frequency;
             m_CpuSum += LastCpuMs; m_Refreshes++;
