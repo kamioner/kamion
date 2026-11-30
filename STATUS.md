@@ -737,3 +737,5 @@ DW678: sprawdzono tagi HGV w lokalnym PBF, 11 wpisów dla 9 obiektów; zapisano 
 DW678: odtworzenie generatora sprawdzone; testy etapu 1 i 2 oraz cztery moduły budżetowe: 93 passed. Raport i log w artifacts/codex-etap2-plan-s25/. Następny krok lidera: git diff 7f70d7e72...codex-etap2-plan-s25 --stat
 
 GUGiK etap 1: C: 231,78 GiB wolne, potwierdzono junction gugik i zakres 21 NMT, 23 ORTO oraz 3 paczki 2013. Następny krok: `Get-Content Data/Plans/d67-etap1/queue.csv`.
+
+Skorowidz WFS potwierdził 44 arkusze. HEAD 47 plików: 1 807 413 014 B; C: 248 796 581 888 B wolnych przed transferem. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap1-s25/pokrycie.py`.
