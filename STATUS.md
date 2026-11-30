@@ -685,3 +685,6 @@
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - codex-w18-gis2-s25 — bramki 62/62, testy celowane 44 PASS i 1 FAIL dla nieprzebudowanego raportu C. Zapisano raport, PNG, pomiary i listę 21 kafli w katalogu zadania.
   Następny krok lidera po integracji i zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`
+
+- codex-road-s8-west-s25 — odczytano reguły i ADR 0221, 0233, 0285, 0288, 0327 i 0356. Repo ma 5 YAML S8, plan ADR sięga do s8-12. PBF jest w Data/raw/osm.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-s8-west-s25/research_s8.py --inventory`
