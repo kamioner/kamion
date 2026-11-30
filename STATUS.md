@@ -691,3 +691,6 @@
 
 - codex-disk-hygiene-s25 — pierwszy skan ukończony. Liczniki sum katalogów są dostępne, a liczniki podkatalogów wykrywanych w locie wymagają ponownego pomiaru z zerowym stanem początkowym.
   Następny krok: `uv run --no-project python artifacts/codex-disk-hygiene-s25/pomiar.py`
+
+- codex-disk-hygiene-s25 — skan powtórzony. Wyodrębniono fizyczne kopie i linki derived oraz potwierdzono 2,430 GB tymczasowych wyników pytest w zakończonym zadaniu. C: na koniec skanu wykazuje dalszy spadek wolnego miejsca.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
