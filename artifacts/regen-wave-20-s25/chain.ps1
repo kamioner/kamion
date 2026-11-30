@@ -2,13 +2,12 @@
 param()
 . "$PSScriptRoot/common.ps1"
 foreach ($id in $tiles) {
-
     Write-Host "$id ingest -> build_region -> build_world --context -> far_field -> export-route -> KNAV -> fidelity -> import Low+High"
 }
 if (!$PSCmdlet.ShouldProcess(($tiles -join ', '),'Wykonaj kolejkę szeregowo')) { return }
-Initialize-WaveRuntime
 Assert-Inputs
 Assert-Prepared
+Initialize-WaveRuntime
 $lock = Enter-WaveLock 'chain'
 try {
     foreach ($id in $tiles) {
@@ -28,4 +27,5 @@ try {
         Set-Content "$stateDir/tiles/$id.done" (Get-Date -Format o)
     }
 } finally { $lock.Dispose() }
+
 

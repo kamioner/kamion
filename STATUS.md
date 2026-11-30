@@ -752,3 +752,4 @@ Weryfikacja: 109 testów + 1 dodatkowy test --derive zaliczone; dowody i WYNIKI.
 ## codex-wave20-prep-s25 · rozpoznanie
 Plan obejmuje 13 nowych kafli i 14 przejść od Krywlan. Następny krok: mkdir artifacts/regen-wave-20-s25.
 Pakiet wykonawczy DW678 gotowy do próby statycznej. Następna komenda: pwsh artifacts/regen-wave-20-s25/prepare.ps1 -WhatIf
+Weryfikacja zakończona: 4/4 podglądy, blokada brakujących danych potwierdzona, 63 testy GIS zielone. Następna komenda dla lidera po odbiorze fali 19 i danych: pwsh artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted
