@@ -1,0 +1,34 @@
+PASS podział 54 kafli na 1
+PASS podział 54 kafli na 2
+PASS podział 54 kafli na 3
+PASS podział 54 kafli na 4
+PASS podział 54 kafli na 5
+PASS auto przy 105 GiB wybiera 5
+PASS auto przy 92 GiB wybiera 4
+PASS auto przy 53 GiB wybiera 1
+PASS jawne pięć kolejek odrzucone przy niedoborze
+PASS kontrola przed kolejnym robotnikiem uwzględnia zajęte miejsce
+PASS auto zgłasza koszt minimum, gdy nawet jedna kolejka się nie mieści
+PASS świeży start ma budżet 66 GiB dla dwóch kolejek
+PASS wznowienie po błędzie przy 50 GiB zachowuje dwie kolejki i wymaga 46 GiB
+PASS świeży staging powiększa budżet z 66 do 68 GiB
+PASS przy 41 GiB dwa zapisy po 1 GiB zatrzymują całą publikację przed pierwszym kaflem
+Preparing worktree (detached HEAD 73fda87)
+HEAD is now at 73fda87 fixture
+PASS sparse checkout bez cudzych artefaktów i Library
+
+Stare /XD z mieszanymi separatorami skopiowało cudzy kafel: True
+
+PASS wspólne Assets zachowują .meta i nie kopiują World
+PASS pomiar liczy zachowany checkout z właściwą rewizją
+PASS inny seed nie daje kredytu za stary checkout
+PASS obca rewizja odrzucona przed pomiarem
+PASS pomiar robotnika pomija bajty za junctionem
+PASS hash wykrywa zmianę GLB za junctionem przy tej samej dacie
+PASS nowy kafel rezerwuje pełną kopię i nadrzędne .meta kafla
+
+PASS zgodny wynik podczas wznowienia nie rezerwuje kopii
+PASS różne bajty wymagają budżetu publikacji także przy nadpisaniu
+
+PASS publikacja wykrywa i naprawia podmienione bajty wyniku
+PASS sprzątanie checkoutu zachowuje wejścia i ich .meta

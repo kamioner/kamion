@@ -738,3 +738,6 @@ DW678: odtworzenie generatora sprawdzone; testy etapu 1 i 2 oraz cztery moduły 
 
 ### codex-review-aft-s25 — zakres
 Odczytano zasady i wyznaczono 18 scaleń od 10:00. Następny krok: git diff 052b14adb^1 e6490dfc9 -- tools/worldgen/streaming/tile_graph.py.
+
+### codex-review-aft-s25 — ustalenia
+192 testy przeszły. Zapisano reprodukcje eksportera i diagnostyki regionów oraz dwa ustalenia dotyczące jawnego importu audio. Następny krok: Get-Content artifacts/codex-review-aft-s25/REVIEW.md.
