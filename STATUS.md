@@ -695,3 +695,6 @@
 
 - Krok 3. Przegląd zakończony, 2 P1 i 2 P2. GIS 105 PASS / 2 FAIL, w tym bramki 61 PASS / 1 FAIL. REVIEW.md, WYNIKI.md i dowody w artifacts/codex-review-morning-s25.
 - Następny krok (lider): git log --oneline ee4fb1023..codex-review-morning-s25
+
+- Krok 4. Skopiowano 9 plików dowodowych do wspólnego katalogu artifacts/codex-review-morning-s25 i potwierdzono zgodność SHA-256.
+- Następny krok (lider): git show codex-review-morning-s25:artifacts/codex-review-morning-s25/WYNIKI.md
