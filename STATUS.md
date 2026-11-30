@@ -743,3 +743,7 @@ Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-p
 ### PC Low — wariant B
 Trzy pomiary B zakończone. Bojary: 2 129 718 tris i 2112 DC p95, powyżej obu progów eskalacji. Przygotowano komplet metadanych z #11 do decisions.py.
 Następny krok po serii C: uv run --no-project python artifacts/build11-s25/decisions.py artifacts/codex-pc-low-ab-s25
+
+### PC Low — wariant C
+Ukończono 6/6 pomiarów, połączono je z 34 katalogami #11 i uruchomiono decisions.py.
+Następny krok: pwsh artifacts/codex-pc-low-ab-s25/kadry.ps1
