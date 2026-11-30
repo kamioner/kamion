@@ -21,6 +21,9 @@ Każde pobrane źródło danych, zasób graficzny, dźwięk, czcionka i narzędz
 - Danych OSM nie łączymy z Mapillary (CC BY-SA) w jednej bazie (docs/05 §3).
 
 ## GUGiK (Główny Urząd Geodezji i Kartografii)
+
+DW676, etap 4: manifesty [NMT 2025](../Data/SourceManifests/gugik-nmt-2025-d67-etap4.json) i [ortofoto RGB 2024](../Data/SourceManifests/gugik-orto-2024-rgb-0p25-d67-etap4.json) zawierają adresy źródłowe, daty, SHA-256, podstawę udostępnienia oraz atrybucję GUGiK dla 28 arkuszy. Ortofoto służy do referencji i QA.
+
 Zbiory pobrane 2026-11-09 przez `tools/worldgen/ingest.py --region bialystok-industrial-c`. Surowe pliki leżą w `Data/raw/gugik/` (poza gitem). Pełna lista plików z SHA256, datą pobrania, arkuszem i datą aktualności jest w manifestach. Tabela nie powtarza SHA256 plików, bo są ich dziesiątki: autorytatywne są manifesty JSON. Dostępność i źródła zasad licencyjnych: `docs/map-decisions.md` (sekcja „Dane GUGiK”).
 
 | ID (manifest) | Zbiór | URL | Pliki / rozmiar | Licencja | Atrybucja | W gicie? | Użycie |

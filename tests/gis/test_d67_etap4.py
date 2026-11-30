@@ -159,5 +159,5 @@ def test_acquisition_list_covers_each_tile():
     for row in coverage:
         assert float(row["NMT_proc_bbox"]) == float(row["ORTO_proc_bbox"]) == 100
     for row in packages:
-        assert row["status"] == "LOKALNIE"
+        assert row["status"] == "LOKALNIE" and row["crc_zip"] == "OK"
         assert (manifests / f"gugik-{row['paczka']}-{row['teryt']}.json").is_file()

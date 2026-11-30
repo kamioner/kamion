@@ -754,3 +754,5 @@ GUGiK etap 4: przed pobraniem brakuje 14 godeł NMT i 14 ORTO. Wszystkie paczki 
 GUGiK etap 4: HEAD potwierdził 28 plików, 1 102 825 295 B. Dodano asercje odbioru danych do testu etapu. Cztery zestawy budżetowe: 63 passed. Po pobraniu: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/weryfikuj.py
 
 Pobrano 28 arkuszy, potwierdzono sumy SHA-256 i CRC sześciu dotychczasowych ZIP. Następny krok: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/pokrycie.py
+
+GUGiK etap 4 zakończony: 64/64 wiersze arkuszy lokalne, 8/8 bbox z pełnym pokryciem obu produktów, 39/39 wpisów paczek ze sprawdzonym CRC. Test etapu: 11 passed. Dla lidera: git diff ea063910b^..codex-gugik-etap4-s25 --stat
