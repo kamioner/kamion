@@ -733,3 +733,4 @@ Następny krok lidera: Get-Content ../../../artifacts/codex-audio-regen-s25/WYNI
 DW678 etap 2: sprawdzono pomiary syntezy i definicje etapu 1. Wariant kończy się w komórce (-10,-7); początek współdzieli dw669-wiadukt.
 Następny krok: Get-Content artifacts/codex-road-synthesis-s25/pomiary.py
 DW678: zapisano 13 definicji, punkty osi, 14 szwów, kolejkę i zestaw scen. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap2.py
+DW678: sprawdzono tagi HGV w lokalnym PBF, 11 wpisów dla 9 obiektów; zapisano plan i test definicji. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap2.py tests/gis/test_d67_etap1.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

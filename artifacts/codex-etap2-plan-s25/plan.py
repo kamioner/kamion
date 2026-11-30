@@ -10,13 +10,14 @@ import rasterio
 import yaml
 from pyproj import Transformer
 from shapely import box, union_all
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString
 from shapely.ops import transform
 
 root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / "tools/worldgen"))
 from powiaty import powiaty_for_bbox, package_files, ring_bbox
 from regions import REGIONS
+
 
 plan = root / "Data/Plans/d67-etap2"
 regions = root / "Data/Regions"
@@ -92,6 +93,9 @@ for idx, cell in enumerate(route["cells"]):
     previous_end = b
     if idx < 2:
         continue
+    collisions = [r.id for r in REGIONS.values() if r.id != rid and box(*r.bbox).intersection(area).area > 0]
+    if collisions:
+        raise ValueError(f"{rid} nakłada się na {collisions}")
     counties = powiaty_for_bbox(area.bounds)
     origin = (x+1024,y+1024)
     far = powiaty_for_bbox(ring_bbox(origin))
@@ -126,8 +130,15 @@ for idx, cell in enumerate(route["cells"]):
 registry = root/"tools/worldgen/regions.py"
 contents = registry.read_text(encoding="utf8")
 marker = "    # DW678 etap 2\n"
-before, after = contents.split("\n}\n\nTILE_SIZE_M",1)
-registry.write_text(before.split(marker)[0].rstrip()+"\n"+marker+"".join(entries)+"}\n\nTILE_SIZE_M"+after,encoding="utf8")
+end_marker = "    # Koniec DW678 etap 2\n"
+block = marker + "".join(entries) + end_marker
+if marker in contents:
+    start = contents.index(marker)
+    end = contents.index(end_marker,start) + len(end_marker)
+    contents = contents[:start] + block + contents[end:]
+else:
+    contents = contents.replace("\n}\n\nTILE_SIZE_M","\n"+block+"}\n\nTILE_SIZE_M",1)
+registry.write_text(contents,encoding="utf8")
 write_json(root/"Data/build_regions.d67-etap2.json",dict(schema="truck-sim-pl/build-regions/1",
            note="Korytarz DW678 z wymaganym kaflem etapu 1; po imporcie i rejestracji scen.",regions=["d67-full",*ids[1:]]))
 table("queue.csv","chain tile build_s total_s source_wave fala odsloniete_przy_plocie depends_on status",queue)

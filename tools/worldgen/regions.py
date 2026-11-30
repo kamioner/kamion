@@ -865,6 +865,7 @@ REGIONS: dict[str, Region] = {
         teryt_powiat="2002", teryt_powiat_extra=('2013',),
         status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-10,-7))",
     ),
+    # Koniec DW678 etap 2
 }
 
 TILE_SIZE_M = 2048.0
