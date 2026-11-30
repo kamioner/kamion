@@ -697,3 +697,6 @@
 
 - codex-disk-hygiene-s25 — bramki GIS przez wgpy.cmd: 61 PASS, 1 FAIL. test_hero_bridge::test_asset_matches_spec potwierdził rozbieżność SHA wiaduktu Bieżeństwa opisaną wcześniej w STATUS. Audyt nie edytował zasobów ani specyfikacji.
   Następny krok: `uv run --no-project python artifacts/codex-disk-hygiene-s25/raport.py`
+
+- codex-disk-hygiene-s25 — ukończono i zweryfikowano kopię WYNIKI.md i pomiar.json w głównym artifacts/codex-disk-hygiene-s25. Kandydaci: 2,430 GB z pytest oraz 18,229 GB po potwierdzeniu publikacji. Niczego nie usunięto.
+  Następny krok lidera: `Get-Content -LiteralPath 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-disk-hygiene-s25\WYNIKI.md'`
