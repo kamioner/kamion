@@ -53,11 +53,11 @@ Pomiar dev (RTX 5070, ADR 0261: High mobilny ~425 fps na postoju) nie jest refer
 | Atlas cieni | 2048 | 2048 | 4096 | 8192 | 4 kaskady w 4096 → 2048/kaskadę; 8192 (max URP) tylko Ultra (VRAM ≥ ~10 GB) |
 | Soft shadows | off | Low | **High** (pc-visual-s23) | High | tylko jakości używane przez assety mobilne (Low w High, High w Ultra) — wariant Medium byłby wycięty (patrz Ryzyka) |
 | Bias głęb./norm. | 0,4/0,3 | 0,4/0,3 | 0,6/0,6 | 0,6/0,6 | jak mobilne o tej samej liczbie kaskad (Medium/High: 0,4/0,3; Ultra 4 kask.: 0,6/0,6) |
-| LOD bias | 1,0 | 1,25 | 1,5 | 2,0 | mobilne 0,5/0,8/1,5/2,0 ([QualitySettings.lodBias](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/QualitySettings-lodBias.html)) |
+| LOD bias | 0,5 | 1,25 | 1,5 | 2,0 | mobilne 0,5/0,8/1,5/2,0 ([QualitySettings.lodBias](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/QualitySettings-lodBias.html)) |
 | maximumLODLevel | 0 | 0 | 0 | 0 | wymuszanie LOD1 = popping blisko; zostawione jako przełącznik ([QualitySettings.maximumLODLevel](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/QualitySettings-maximumLODLevel.html)) |
 | Tekstury (globalTextureMipmapLimit) | 1 (½) | 0 | 0 | 0 | D74 min = 2 GB VRAM; ½ rozdzielczości ≈ ¼ pamięci tekstur ([doc](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/QualitySettings-globalTextureMipmapLimit.html)) |
 | Anizotropia (global / świat) | Enable / 4 | Enable / 8 | ForceEnable / 16 | ForceEnable / 16 | [QualitySettings.anisotropicFiltering](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/QualitySettings-anisotropicFiltering.html); linie drogi pod kątem |
-| Far clip | 1 500 m | 2 000 m | 3 000 m | 4 000 m | mobilne 900/1400/2500/3500 m; reversed-Z na D3D |
+| Far clip | 900 m | 2 000 m | 3 000 m | 4 000 m | mobilne 900/1400/2500/3500 m; reversed-Z na D3D |
 | Światła dodatkowe / obiekt | 4 | 4 | 8 | 8 | max URP Forward = 8 |
 | SSAO | off | off | **off** (pc-visual-s23) | **off** (pc-visual-s23) | było: tak/tak — renderer ADR 0080 rysował fakturę „tkaniny” i przyciemniał kabinę (D84), patrz „Rewizja pc-visual-s23” |
 | Drzewa: start przerzedzania / cull | 90 / 600 m | 120 / 800 m | 150 / 1 000 m | 200 / 1 500 m | mobilne 90/600 m wszędzie; `WorldInstances` (× LOD bias) |
@@ -163,3 +163,13 @@ i World_knyszyn-w_High, 1920×1080, przed/po: `artifacts/pc-visual-s23/{before,a
   Medium). Listę trzeba aktualizować przy nowych generacjach albo dodać heurystykę pamięci współdzielonej (`gpuVendor` +
   typ urządzenia) — wymaga pomiaru na iGPU (ADR 0276, recenzja #135 P2-5).
 - Cienie drzew za zasięgiem kart LOD1 (Low/Medium 30–60/100 m, High 45–150 m): impostory i HLOD lasu nie rzucają cienia. Opcje (wymagają pomiaru): wyższy `treeCardLodScale` na PC albo osobny caster LOD1 dla passu cieni (pc-shadows-s23).
+
+## Decyzja właściciela z 30.11.2026 — PC Low
+
+Właściciel wybrał wariant C dla PC Low. W porównaniu z wariantem A obniżamy
+`lodBias` z 1,0 do 0,5 i skracamy zasięg kamery z 1500 do 900 m.
+W pomiarze Windows Player #11 na GTX 1070 (Bojary, kabina, 1080p/30)
+p95 liczby trójkątów spadł z 2 547 608 do 1 685 577, a p95 wywołań
+rysowania z 2401 do 1801. Krótszy zasięg może uwidocznić pojawianie się
+jezdni podczas jazdy. Źródła: `artifacts/build11-s25/DECYZJE.md` §2
+i `artifacts/codex-pc-low-ab-s25/WYNIKI.md`.

@@ -750,3 +750,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-pc
 
 Bramki GIS: 63 testy przeszły. Import sceny Bojar z istniejących GLB dla Win64.
 Następny krok: pwsh artifacts/codex-pc-low-c-s25/kadry.ps1 przed
+
+ADR 0269 zawiera decyzję właściciela i pomiar z playera #11.
+Następny krok: pwsh artifacts/codex-pc-low-c-s25/kadry.ps1 przed
