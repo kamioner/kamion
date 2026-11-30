@@ -739,3 +739,6 @@ DW678: odtworzenie generatora sprawdzone; testy etapu 1 i 2 oraz cztery moduły 
 ## codex-critic-b11-s25 — inwentaryzacja
 34/34 przebiegi mają screen.png. Przygotowano ponumerowane miniatury.
 Następny krok: Get-ChildItem artifacts/codex-critic-b11-s25/kadry
+
+Oceniono 34/34 kadry, porównano trzy pary A/B i zapisano osiem wycinków. Wynik 30 PASS / 4 FAIL.
+Następny krok: Get-Content artifacts/codex-critic-b11-s25/gis.txt -Tail 5
