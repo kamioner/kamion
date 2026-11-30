@@ -51,7 +51,10 @@ def availability_path(region_id: str):
 def load_or_query_index(region: regions.Region, refresh: bool) -> dict:
     p = availability_path(region.id)
     if p.exists() and not refresh:
-        return json.loads(p.read_text(encoding="utf-8"))
+        index = json.loads(p.read_text(encoding="utf-8"))
+        if "datasets" in index:
+            raise SystemExit(f"{region.id}: accepted offline index; run build_region.py --offline-index")
+        return index
     print(f"[ingest] querying GUGiK sheet indexes for {region.bbox}")
     s = gi._session()
     snap = {"region": region.id, "bbox_epsg2180": list(region.bbox), "queried_utc": now_utc(),

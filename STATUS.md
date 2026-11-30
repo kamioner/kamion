@@ -756,3 +756,18 @@ GUGiK etap 4: HEAD potwierdził 28 plików, 1 102 825 295 B. Dodano asercje odbi
 Pobrano 28 arkuszy, potwierdzono sumy SHA-256 i CRC sześciu dotychczasowych ZIP. Następny krok: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/pokrycie.py
 
 GUGiK etap 4 zakończony: 64/64 wiersze arkuszy lokalne, 8/8 bbox z pełnym pokryciem obu produktów, 39/39 wpisów paczek ze sprawdzonym CRC. Test etapu: 11 passed. Dla lidera: git diff ea063910b^..codex-gugik-etap4-s25 --stat
+
+Fala 19/20: odczytano przegląd i kontrakty danych. Potwierdzono wybór ostatniego manifestu ORTO oraz pominięcie braków R16.
+Następny krok: Get-Content Data/Plans/d67-etap1/arkusze.csv
+
+Dodano przypięty wykaz arkuszy, walidację SHA i indeksów dla obu fal, kontrolę próbek z marginesem 32 m oraz bramkę szwów.
+Następny krok: Get-Content scripts/import-region.ps1
+
+Derive korzysta z eksportowanej polilinii. Import przekazuje CityBudget i mierzy kamery całej sceny po ich utworzeniu. Cztery zestawy budżetowe: 63 passed.
+Następny krok: pwsh artifacts/regen-wave-19-s25/chain.ps1 -WhatIf
+
+Fixture pełnego planu: 0→14 indeksów, uszkodzony SHA i indeks odrzucone. Krywlanom derive zwrócił szerokość 438,2 m. Wszystkie 8 podglądów -WhatIf zakończonych kodem 0.
+Następny krok: pwsh artifacts/regen-wave-20-s25/final.ps1 -WhatIf
+
+Odbiór fixture i obu planów: 36 passed. Zapisano WYNIKI.md, dowody i instrukcję redo C.
+Następny krok lidera po integracji: pwsh artifacts/regen-wave-19-s25/chain.ps1 -WhatIf

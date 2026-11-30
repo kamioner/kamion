@@ -56,7 +56,7 @@ def mosaic_nodes(sheets: list[Path], bbox, step: float = 1.0) -> np.ndarray:
         if not okx.any() or not oky.any():
             continue
         sub = d[np.ix_(rj[oky], ci[okx])].astype(np.float64)
-        sub[sub <= NODATA + 1] = np.nan
+        sub[(sub <= NODATA + 1) | (sub == hdr.get("nodata_value", NODATA))] = np.nan
         tgt = out[np.ix_(np.where(oky)[0], np.where(okx)[0])]
         fill = np.isnan(tgt) & ~np.isnan(sub)
         # where both sheets have data they must agree (overlapping sheet margins)
