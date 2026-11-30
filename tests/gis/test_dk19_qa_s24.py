@@ -8,9 +8,12 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools" / "worldgen"))
+from tools.worldgen.qa import dk19_route_check as RC  # noqa: E402
 from tools.worldgen.qa import dk19_route_vias as RV  # noqa: E402
 from tools.worldgen.qa import dk19_xsec_overrides as XO  # noqa: E402
 
@@ -72,3 +75,13 @@ def test_empty_via_clears_stale_points():
     assert out["start_epsg2180"] == [0.0, 0.0] and out["end_epsg2180"] == [5.0, 5.0] and out["length_truck_route_m"] == 12.3
     out2 = RV.apply_endpoints({}, (0.0, 0.0), (5.0, 5.0), [[3.0, 3.0]], 10.0)
     assert out2["via_epsg2180"] == [[3.0, 3.0]] and "via_note" in out2
+
+
+@pytest.mark.parametrize("blocked", [RC.blocked, RV.blocked], ids=["route-check", "route-vias"])
+def test_blank_maxweight_behaves_like_a_missing_limit(blocked):
+    assert not blocked({})
+    assert not blocked({"maxweight": ""})
+    assert not blocked({"maxweight": " \t"})
+    assert not blocked({"maxweight": "40 t"})
+    assert blocked({"maxweight": "39.5 t"})
+    assert blocked({"maxweight": "", "hgv": "no"})
