@@ -735,3 +735,6 @@ Następny krok: Get-Content artifacts/codex-road-synthesis-s25/pomiary.py
 DW678: zapisano 13 definicji, punkty osi, 14 szwów, kolejkę i zestaw scen. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap2.py
 DW678: sprawdzono tagi HGV w lokalnym PBF, 11 wpisów dla 9 obiektów; zapisano plan i test definicji. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap2.py tests/gis/test_d67_etap1.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 DW678: odtworzenie generatora sprawdzone; testy etapu 1 i 2 oraz cztery moduły budżetowe: 93 passed. Raport i log w artifacts/codex-etap2-plan-s25/. Następny krok lidera: git diff 7f70d7e72...codex-etap2-plan-s25 --stat
+
+### codex-review-aft-s25 — zakres
+Odczytano zasady i wyznaczono 18 scaleń od 10:00. Następny krok: git diff 052b14adb^1 e6490dfc9 -- tools/worldgen/streaming/tile_graph.py.
