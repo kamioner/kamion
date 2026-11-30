@@ -689,3 +689,6 @@
 ## codex-road-dw-local-s25
 - Krok 1. Przeczytano reguły i ADR-y o źródłach, siatce, szwach oraz budżecie. Lokalny PBF jest w Data/raw/osm, kolejka fali 18 jest dostępna, a wgpy ładuje wymagane moduły.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-dw-local-s25/pomiar.py`
+
+- Krok 2. Wyciągnięto wszystkie cztery numery DW z lokalnego PBF. Znaleziono bezpośrednie styki DW676, DW678 i DW669 oraz przerwę do DW670. Zapisano źródłowe identyfikatory dróg, węzłów i szwów w osm-pomiar.json.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-dw-local-s25/korytarze.py`
