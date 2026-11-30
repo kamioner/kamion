@@ -753,3 +753,6 @@ Następny krok: Get-Content artifacts/codex-low-trees-s25/materialy.txt -Tail 3
 
 Zaimportowano trzy regiony do prywatnego projektu Win64 (sceny Low i High). Kontrola materiałów Medium: 241 produktów, 0 brakujących. Logi importu w artifacts/codex-low-trees-s25.
 Następny krok: pwsh artifacts/codex-low-trees-s25/qa.ps1 przed
+
+Odtworzono kadry Low i High dla obu pogód. Knyszyn zawiera także karty ogrodowe w plot_kit. Usunięto błąd podglądu PC ignorującego rq_lod poza Play Mode; pierwotne C nie jest dowodem biasu 0,5.
+Następny krok: pwsh artifacts/codex-low-trees-s25/qa-c.ps1 przed
