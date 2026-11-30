@@ -743,3 +743,5 @@ Budżet C: 54 kafle w teście GIS, raport per kamera z importera, 118 testów PA
 Macierz #11: 24 pomiary city/cab (12 przekroczeń), 90 par kafel/tier bez pomiaru. Następny krok: git diff --check
 
 Budżet B: selektywny LOD budynków i odcięcie plots/furniture dla dziesięciu kafli, opcja bazowa -cityBudget A. Następny krok: pwsh artifacts/codex-city-budget-b-s25/compare.ps1
+
+Raport macierzy łączy najdroższe kamery z importu z typem kafla i p95 playera. Następny krok: pwsh artifacts/codex-city-budget-b-s25/compare.ps1
