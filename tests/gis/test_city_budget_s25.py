@@ -37,3 +37,18 @@ def test_tile_frame_budget(region):
     for tier, limit in (("high", high), ("low", low)):
         worst = max(frames, key=lambda frame: frame["tris_" + tier])
         assert 0 < worst["tris_" + tier] <= limit, (region, tile_type, tier, worst["camera"])
+
+
+def test_chunk_draw_and_triangle_budgets():
+    from city_chunk_budget import rows
+
+    if not (ROOT / "Data/raw/derived/bialystok-bojary/world/chunk_0_0.glb").exists():
+        pytest.skip("macierz kosztów siatek wymaga lokalnych GLB wszystkich kafli")
+    seen = set()
+    for region, kind, tier, mode, tri_cam, tris, dc_cam, draws in rows():
+        if mode == "B":
+            seen.add((region, tier))
+            dc_cap = 2800 if region in ("bialystok-bojary", "bialystok-wygoda") else 4000
+            assert 0 < tris <= (2_000_000 if tier == "Low" else 6_000_000), (region, kind, tier, tri_cam)
+            assert 0 < draws <= (1600 if tier == "Low" else dc_cap), (region, kind, tier, dc_cam)
+    assert seen == {(region, tier) for region in REGIONS for tier in ("Low", "High")}

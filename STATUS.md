@@ -745,3 +745,5 @@ Macierz #11: 24 pomiary city/cab (12 przekroczeń), 90 par kafel/tier bez pomiar
 Budżet B: selektywny LOD budynków i odcięcie plots/furniture dla dziesięciu kafli, opcja bazowa -cityBudget A. Następny krok: pwsh artifacts/codex-city-budget-b-s25/compare.ps1
 
 Raport macierzy łączy najdroższe kamery z importu z typem kafla i p95 playera. Następny krok: pwsh artifacts/codex-city-budget-b-s25/compare.ps1
+
+Macierz GLB obejmuje 54 kafle × 2 tiery × A/B, 119 testów przeszło. Następny krok: pwsh artifacts/codex-city-budget-b-s25/compare.ps1
