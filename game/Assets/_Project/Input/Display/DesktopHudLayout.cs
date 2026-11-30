@@ -114,7 +114,7 @@ namespace Game.Controls
         public static readonly Vector2 TelltaleSize = new Vector2(720f, 52f);
         public static readonly Vector2 ReverseSize = new Vector2(560f, 316f);
         public static readonly Vector2 DevToggleSize = new Vector2(150f, 56f);
-        public static readonly Vector2 HornSize = new Vector2(136f, 52f);
+        public static readonly Vector2 HornSize = new Vector2(156f, 60f);
         public static readonly Vector2 DevPanelSize = new Vector2(424f, 378f);
         public const float TelemetryMaxWidth = 760f, TelemetryWideEnough = 640f, TelemetryMaxHeight = 600f;
         public const float DevTextHeight = 112f, DevTextWidth = 760f;

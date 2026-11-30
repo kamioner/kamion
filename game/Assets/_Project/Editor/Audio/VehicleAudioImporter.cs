@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
 using Game.Editor.Build;
 using TruckSim.Audio;
 using UnityEditor;
@@ -39,10 +41,18 @@ namespace Game.Editor.Audio
         [Serializable] class Clip { public string name, file, kind, perspective, layer; public int rpm, cycles, samples; public float load, rpm_exact; }
         [Serializable] class Sfx { public string name, file; public bool loop; public int samples; }
 
+        static bool SameContent(string source, string destination)
+        {
+            using var hash = SHA256.Create();
+            using var src = File.OpenRead(source);
+            using var dst = File.OpenRead(destination);
+            return hash.ComputeHash(src).SequenceEqual(hash.ComputeHash(dst));
+        }
+
         public static void ImportBatch()
         {
             int exit = 0;
-            try { Debug.Log("AUDIOIMPORT_RESULT: " + (Import() ? "OK" : "NO_MANIFEST")); }
+            try { Import(); Debug.Log("AUDIOIMPORT_RESULT: OK"); }
             catch (Exception e) { Debug.LogException(e); Debug.Log("AUDIOIMPORT_RESULT: FAILED"); exit = 1; }
             if (Application.isBatchMode) EditorApplication.Exit(exit);
         }
@@ -61,8 +71,7 @@ namespace Game.Editor.Audio
         {
             if (!File.Exists(ManifestPath))
             {
-                Debug.LogWarning($"[AUDIO] {ManifestPath} not found. Run: cd tools/audio; uv run python render_all.py");
-                return false;
+                throw new FileNotFoundException("Run tools/audio/render_all.py before importing vehicle audio.", ManifestPath);
             }
             var man = JsonUtility.FromJson<Manifest>(File.ReadAllText(ManifestPath));
             if (man?.clips == null || man.clips.Length == 0) throw new InvalidDataException("manifest.json has no clips");
@@ -77,9 +86,11 @@ namespace Game.Editor.Audio
                 string assetPath = $"{ClipsDir}/{sub}/{name}.wav";
                 string dst = Path.Combine(EditorTools.ProjectRoot, assetPath);
                 Directory.CreateDirectory(Path.GetDirectoryName(dst));
-                var si = new FileInfo(src);
-                var di = new FileInfo(dst);
-                if (!di.Exists || di.Length != si.Length || di.LastWriteTimeUtc < si.LastWriteTimeUtc) { File.Copy(src, dst, true); copied++; }
+                if (!File.Exists(dst) || !SameContent(src, dst))
+                {
+                    File.Copy(src, dst, true);
+                    copied++;
+                }
                 assetPathOf[name] = assetPath;
             }
             foreach (var c in man.clips) Copy(c.name, c.file, (c.kind == "ebrake" ? "ebrake/" : "engine/") + c.perspective);

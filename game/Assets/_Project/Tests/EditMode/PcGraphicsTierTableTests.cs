@@ -8,6 +8,15 @@ namespace Game.Tests
     /// mapping. Pure logic (no UnityEngine calls), also run outside Unity with a .NET harness.</summary>
     public class PcGraphicsTierTableTests
     {
+        [TestCase(PcTier.Low, 0.5f, 900f)]
+        [TestCase(PcTier.High, 1.5f, 3000f)]
+        public void Defaults_UseApprovedLodBiasAndFarClip(PcTier tier, float lodBias, float farClip)
+        {
+            var settings = PcTierTable.Get(tier);
+            Assert.AreEqual(lodBias, settings.lodBias);
+            Assert.AreEqual(farClip, settings.cameraFarClip);
+        }
+
         [Test]
         public void Defaults_AreValid()
         {

@@ -140,7 +140,7 @@ namespace Game.UI.Driving
             m_DHornFace.raycastTarget = false;
             var hornBtn = m_DHornRt.gameObject.AddComponent<HornButtonWidget>();
             hornBtn.onHeldChanged = held => Game.Core.AudioCues.HornHudHeld = held;
-            m_DHornLabel = DLabel(m_DHornRt, "Label", HudTexts.Horn, strong, 20, TextAnchor.MiddleCenter, P.Ink,
+            m_DHornLabel = DLabel(m_DHornRt, "Label", HudTexts.Horn, strong, 28, TextAnchor.MiddleCenter, P.Ink,
                 Vector2.zero, DesktopHudLayout.HornSize).rectTransform;
             SetHornFace(false);
             m_DHornRt.gameObject.SetActive(false);
@@ -148,8 +148,8 @@ namespace Game.UI.Driving
 
         void SetHornFace(bool pressed)
         {
-            m_DHornBg.color = pressed ? P.Button : P.GaugeTrack;
-            m_DHornFace.color = pressed ? P.ButtonPressed : P.HudPanel;
+            m_DHornBg.color = pressed ? P.Accent : P.GaugeTrack;
+            m_DHornFace.color = pressed ? P.ButtonPressed : P.Button;
             var face = m_DHornFace.rectTransform;
             face.offsetMin = new Vector2(2f, pressed ? 1f : 3f);
             face.offsetMax = new Vector2(-2f, pressed ? -3f : -2f);

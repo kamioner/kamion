@@ -1,0 +1,38 @@
+{
+  "id": "gugik-nmt-2024-d67-etap2",
+  "name": "gugik-nmt-2024-d67-etap2",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "NMT",
+  "region": "d67-etap2",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze",
+  "format": "ARC/INFO ASCII GRID",
+  "crs": "EPSG:2180 (PL-1992)",
+  "vertical_crs": "PL-EVRF2007-NH (EPSG:9651 EVRF2007-PL height); compound EPSG:2180+9651",
+  "resolution_m": 1.0,
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "Data/Plans/d67-etap2"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81449/81449_1658148_N-34-107-C-c-2-2.asc",
+      "godlo": "N-34-107-C-c-2-2",
+      "akt_data": "2024-05-27",
+      "akt_rok": "2024",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.50",
+      "blad_sr_syt": "0.50",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2025-04-09",
+      "size_bytes": 37384039,
+      "local_path": "Data/raw/gugik/gugik-nmt-2024-d67-etap2/81449_1658148_N-34-107-C-c-2-2.asc",
+      "sha256": "b63ca897226fa52f09bc902e6cafbce7e878c51a531547b61c8641d5b1012d54",
+      "downloaded_utc": "2026-11-30T19:48:20+00:00"
+    }
+  ]
+}
