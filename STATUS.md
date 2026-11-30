@@ -747,3 +747,5 @@ Budżet B: selektywny LOD budynków i odcięcie plots/furniture dla dziesięciu 
 Raport macierzy łączy najdroższe kamery z importu z typem kafla i p95 playera. Następny krok: pwsh artifacts/codex-city-budget-b-s25/compare.ps1
 
 Macierz GLB obejmuje 54 kafle × 2 tiery × A/B, 119 testów przeszło. Następny krok: pwsh artifacts/codex-city-budget-b-s25/compare.ps1
+
+Zapisano raport z testów i modelu GLB; Unity skompilowało kod i zbudowało kabinę, 384 pliki obu regionów zgodne z SHA w manifestach. Następny krok: pwsh artifacts/codex-city-budget-b-s25/compare.ps1
