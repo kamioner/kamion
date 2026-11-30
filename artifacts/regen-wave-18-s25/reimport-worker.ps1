@@ -39,7 +39,7 @@ try {
         $log = "$evidenceDir/logs/reimport-$tile.log"
         $before = [DateTime]::UtcNow
         Invoke-WaveUnity "$waveName-$Lane-$tile" $log {
-            Assert-ReimportSpace (Get-ReimportFreeBytes $job.Worker) 0 0 "przed importem $tile"
+            Assert-ReimportSpace (Get-ReimportFreeBytes $job.Worker) 0 "przed importem $tile"
             Invoke-WaveImport $tile $log
         }
         Assert-TileScenes $tile $target

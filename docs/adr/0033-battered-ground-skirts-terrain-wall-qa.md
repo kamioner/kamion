@@ -84,3 +84,7 @@ lico oporowe z istniejącego materiału `retaining_wall` sięga od spodu obrzeż
 dotychczasowym zapasem zagłębienia 0,06 m. Trójkąt zamyka styk lica ze skarpką przy zmianie typu podparcia.
 Funkcja `terrain_walls` wykazuje tylko jawnie oznakowane lica DDR w `cycle_retaining` (liczba trójkątów i
 maksymalna rozpiętość pionowa). Ratchet dla ścian terenu zachowuje progi z decyzji 6.
+
+Stopa lica uwzględnia też teren między stacjami uproszczonego obrzeża. Generator sprawdza przecięcia odcinka
+z krawędziami siatki 1 m i obiema możliwymi przekątnymi terenu Fine. Maksymalnym niedoborem zagłębienia obniża
+stopę na obu końcach odcinka, zachowując wspólne wierzchołki sąsiednich lic i dotychczasową liczbę trójkątów.
