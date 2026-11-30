@@ -45,10 +45,19 @@ def qa():
     return _json(GEN / "streetscape_qa.json")
 
 
-def test_asset_matches_spec(spec, meta):
+def test_asset_matches_spec(spec, meta, qa):
     assert meta["spec_sha256"] == _sha(spec), "asset is stale: rerun tools/blender/world/landmarks/make_viaduct.py"
     glb = (ADIR / f"{ASSET}.glb").read_bytes()
     assert meta["glb_sha256"] == hashlib.sha256(glb).hexdigest()
+    applied = next(item for item in qa["hero_bridges"]["applied"] if item["id"] == OID)
+    for key in ("spec_sha256", "glb_sha256"):
+        assert applied[key] == meta[key], key
+
+
+def test_spec_and_meta_use_lf():
+    for path in (GEN / "landmarks" / f"{ASSET}.spec.json", ADIR / f"{ASSET}_meta.json"):
+        payload = path.read_bytes()
+        assert b"\r" not in payload and payload.endswith(b"\n"), path
 
 
 def test_override_applied_not_stale(qa):

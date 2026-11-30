@@ -31,7 +31,9 @@ try {
         }
         # Tylko kafel C eksportuje do art-source/world. Pozostałe mają biblioteki regionalne.
         if ('bialystok-industrial-c' -cin $doneTiles) {
-            $paths += 'art-source/world/props', 'art-source/world/signs', 'art-source/world/textures'
+            $viaduct = 'art-source/world/landmarks/viaduct_biezenstwa/viaduct_biezenstwa'
+            $paths += 'art-source/world/props', 'art-source/world/signs', 'art-source/world/textures',
+                      "$viaduct.glb", "${viaduct}_meta.json"
         }
         $label = "kafle gotowe ($($doneTiles.Count))"
         $next = 'pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1'

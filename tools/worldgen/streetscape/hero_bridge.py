@@ -383,9 +383,9 @@ def plan(w, region_id, overrides, zground, blocked, log=lambda *a: None) -> list
             continue
         sp = spec_path(region_id, o["asset"])
         sp.parent.mkdir(parents=True, exist_ok=True)
-        text = json.dumps(spec, sort_keys=True, indent=1, ensure_ascii=False) + "\n"
-        if not sp.exists() or sp.read_text(encoding="utf-8") != text:
-            sp.write_text(text, encoding="utf-8", newline="\n")
+        payload = (json.dumps(spec, sort_keys=True, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
+        if not sp.exists() or sp.read_bytes() != payload:
+            sp.write_bytes(payload)
         sha = _sha(spec)
         meta, why = _asset_meta(o["asset"], sha)
         if meta is None and why != "glb_changed" and rebuild_asset(sp, log):
