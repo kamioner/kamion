@@ -1,0 +1,215 @@
+{
+  "counts": {
+    "NMT": 211,
+    "NMPT": 25,
+    "ORTO": 227
+  },
+  "line_coverage_m": {
+    "NMT": {
+      "connector_m": 1835.36,
+      "dk19_m": 0.0,
+      "old_m": 0.0,
+      "s19_variant_m": 0.0
+    },
+    "NMPT": {
+      "connector_m": 0.0,
+      "dk19_m": 0.0,
+      "old_m": 0.0,
+      "s19_variant_m": 0.0
+    },
+    "ORTO": {
+      "connector_m": 1836.16,
+      "dk19_m": 0.0,
+      "old_m": 0.0,
+      "s19_variant_m": 0.0
+    }
+  },
+  "raster_hits": {
+    "NMT": [
+      {
+        "path": "gugik-nmt-2025-bialystok-dojlidy/83271_1746311_N-34-107-C-b-4-1.asc",
+        "bbox": [
+          780058.5,
+          590287.5,
+          782284.5,
+          592725.5
+        ]
+      },
+      {
+        "path": "gugik-nmt-2025-bialystok-dojlidy/83271_1746313_N-34-107-C-b-4-3.asc",
+        "bbox": [
+          780194.5,
+          587972.5,
+          782420.5,
+          590409.5
+        ]
+      },
+      {
+        "path": "gugik-nmt-2025-bialystok-mickiewicza/83271_1746311_N-34-107-C-b-4-1.asc",
+        "bbox": [
+          780058.5,
+          590287.5,
+          782284.5,
+          592725.5
+        ]
+      }
+    ],
+    "NMPT": [],
+    "ORTO": [
+      {
+        "path": "gugik-orto-2024-rgb-0p25-bialystok-dojlidy/81427_1393457_N-34-107-C-b-4-1.tif",
+        "bbox": [
+          780058.4999970596,
+          590286.9999766359,
+          782284.2499970596,
+          592725.2499766359
+        ]
+      },
+      {
+        "path": "gugik-orto-2024-rgb-0p25-bialystok-dojlidy/81427_1393459_N-34-107-C-b-4-3.tif",
+        "bbox": [
+          780193.9999970596,
+          587971.999976661,
+          782420.7499970596,
+          590409.999976661
+        ]
+      },
+      {
+        "path": "gugik-orto-2024-rgb-0p25-bialystok-mickiewicza/81427_1393457_N-34-107-C-b-4-1.tif",
+        "bbox": [
+          780058.4999970596,
+          590286.9999766359,
+          782284.2499970596,
+          592725.2499766359
+        ]
+      }
+    ]
+  },
+  "bundles": {
+    "2061": {
+      "BDOT10k": [
+        {
+          "path": "bdot10k-2061/2061_GPKG.zip",
+          "bytes": 15594446,
+          "members": 63,
+          "by_suffix": {
+            ".gpkg": 63
+          }
+        }
+      ],
+      "LoD2": [
+        {
+          "path": "lod2-2017-2061/2061_lod2_gml.zip",
+          "bytes": 23454471,
+          "members": 33,
+          "by_suffix": {
+            ".gml": 33
+          }
+        }
+      ]
+    },
+    "2002": {
+      "BDOT10k": [
+        {
+          "path": "bdot10k-2002/2002_GPKG.zip",
+          "bytes": 90330053,
+          "members": 70,
+          "by_suffix": {
+            ".gpkg": 70
+          }
+        }
+      ],
+      "LoD2": [
+        {
+          "path": "lod2-2017-2002/2002_lod2_gml.zip",
+          "bytes": 34064429,
+          "members": 733,
+          "by_suffix": {
+            ".gml": 733
+          }
+        }
+      ]
+    },
+    "2003": {
+      "BDOT10k": [],
+      "LoD2": []
+    }
+  },
+  "timing": {
+    "rows": 54,
+    "rural_n": 38,
+    "rural_total_s": {
+      "min": 227,
+      "median": 494.5,
+      "max": 1331,
+      "q1": 348.0,
+      "q3": 665.0
+    },
+    "rural_build_median_s": 388.5,
+    "city_examples": [
+      {
+        "chain": "A",
+        "tile": "bialystok-mickiewicza",
+        "build_s": "11183",
+        "total_s": "12288",
+        "source_wave": "14"
+      },
+      {
+        "chain": "C",
+        "tile": "knyszyn",
+        "build_s": "1174",
+        "total_s": "1363",
+        "source_wave": "14"
+      },
+      {
+        "chain": "D",
+        "tile": "bialystok-krywlany",
+        "build_s": "1227",
+        "total_s": "1514",
+        "source_wave": "14"
+      },
+      {
+        "chain": "E",
+        "tile": "bialystok-porosly",
+        "build_s": "1783",
+        "total_s": "2425",
+        "source_wave": "14"
+      },
+      {
+        "chain": "E",
+        "tile": "monki-e",
+        "build_s": "1748",
+        "total_s": "2007",
+        "source_wave": "14"
+      },
+      {
+        "chain": "E",
+        "tile": "bialystok-dojlidy",
+        "build_s": "1106",
+        "total_s": "1545",
+        "source_wave": "14"
+      },
+      {
+        "chain": "E",
+        "tile": "monki",
+        "build_s": "945",
+        "total_s": "1119",
+        "source_wave": "14"
+      }
+    ]
+  },
+  "seams_wgs84": {
+    "kuronia_e": [
+      23.200570913683574,
+      53.10435728773399
+    ],
+    "dk19_s": [
+      23.242837261160098,
+      53.09111499054916
+    ],
+    "dg_e": [
+      23.23057527276205,
+      53.09806282215196
+    ]
+  }
+}
