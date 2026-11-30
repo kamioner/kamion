@@ -1,0 +1,33 @@
+id: dk65-grajewo-04
+title: DK65 Mońki – Grajewo, odcinek 04
+status: 'WORKING_ASSUMPTION (etap 3, komórka (-15,15), powiaty: PRG)'
+candidate: M_dk65_grajewo
+definition_only: true
+crs:
+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
+  vertical: PL-EVRF2007-NH (EPSG:9651)
+  axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+bbox:
+  xmin: 746251
+  ymin: 625919
+  xmax: 748299
+  ymax: 627967
+  width_m: 2048.0
+  height_m: 2048.0
+origin:
+  x: 747275
+  y: 626943
+  z: null
+  note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+teryt_powiat: '2008'
+products: {}
+big_products_not_in_git: []
+sources:
+- id: osm-geofabrik-podlaskie
+  license: ODbL 1.0
+  attribution: © OpenStreetMap contributors
+  manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
+  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+rebuild:
+- wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-04
+- wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-04
