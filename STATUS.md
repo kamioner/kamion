@@ -689,3 +689,6 @@
 ## codex-review-morning-s25
 - Krok 1. Przeczytano CLAUDE.md, zasady agentów, anti-slop i ADR 0033. Historia main od 00:00 obejmuje trzy wskazane scalenia kodu i scalenie wyników fali 18.
 - Następny krok: git show --first-parent 9b600f672 ddd4637d5 1c4ef3449
+
+- Krok 2. Odtworzono szczelinę 0,460 m pod licem DDR, błędną bramkę wznowienia i pominięty koszt publikacji. Hash specyfikacji wiaduktu rozjeżdża się od scalenia 7dcba2cd9.
+- Następny krok: git diff --check
