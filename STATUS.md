@@ -748,3 +748,6 @@ P2: jawny import zgłasza wyjątek przy braku manifestu i porównuje SHA-256 WAV
 P3: --derive liczy granice z punktów autorskich; sprawdzono 58 regionów. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 P3: dodano test diagnostyki --derive dla DK65. Następny krok: Get-Content artifacts/codex-route-points-s25/pytest.txt -Tail 5
 Weryfikacja: 109 testów + 1 dodatkowy test --derive zaliczone; dowody i WYNIKI.md w artifacts/codex-route-points-s25. Następny krok lidera: git show 559773193
+
+## codex-review-eve2-s25 — zakres
+7 scaleń od 15:00, stan 50adb16c4. Następny krok: git diff bffc4be0c^1 bffc4be0c -- game tools
