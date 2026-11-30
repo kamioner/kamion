@@ -1,0 +1,9 @@
+Plan: 13 GiB per worker, 66 GiB required
+fresh = PASS
+Interrupted: two surviving workers occupy 10 GiB each; free space is 50 GiB
+restart as coded (line 25) = BLOCK: Za mało miejsca (restart as coded (line 25)). Wolne 50,0 GiB, potrzeba 66,0 GiB (2 × 13,0 − 0,0 już zajęte przez robotników + 40 GiB zapasu). Zwolnij miejsce lub sprawdź inny podział przez -Lanes <1–5> -WhatIf.
+same budget after accounting for matching workers = PASS
+Publication: 41 GiB free, new tile output needs another 2 GiB; fixture uses arithmetic only
+publication as coded (line 170) = PASS
+Expected free space after copy: 39 GiB; subsequent guard would reject
+next publication = BLOCK: Za mało miejsca (next publication). Wolne 39,0 GiB, potrzeba 40,0 GiB (0 × 0,0 − 0,0 już zajęte przez robotników + 40 GiB zapasu). Zwolnij miejsce lub sprawdź inny podział przez -Lanes <1–5> -WhatIf.
