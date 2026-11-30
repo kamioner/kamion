@@ -739,3 +739,7 @@ DW678: odtworzenie generatora sprawdzone; testy etapu 1 i 2 oraz cztery moduły 
 ### codex-pc-low-ab-s25 — przygotowanie
 Potwierdzono player #11 i trzy pozycje kamer według decisions.py.
 Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-pc-low-ab-s25`
+
+### PC Low — wariant B
+Trzy pomiary B zakończone. Bojary: 2 129 718 tris i 2112 DC p95, powyżej obu progów eskalacji. Przygotowano komplet metadanych z #11 do decisions.py.
+Następny krok po serii C: uv run --no-project python artifacts/build11-s25/decisions.py artifacts/codex-pc-low-ab-s25
