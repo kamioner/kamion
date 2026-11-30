@@ -1,0 +1,27 @@
+{
+  "provenance": "authored_override, punktacja osi z codex-road-synthesis-s25/pomiary.json (OSM ODbL 1.0)",
+  "description": "Trasa kontrolna DW669 w kierunku Krywlan z pomiaru GIS. Węzły i kierunki wymagają kontroli po build_region.",
+  "start_epsg2180": [
+    772875.0,
+    594700.54
+  ],
+  "via_epsg2180": [
+    [
+      773095.08,
+      594345.03
+    ],
+    [
+      773259.77,
+      593960.54
+    ],
+    [
+      773402.61,
+      593568.65
+    ]
+  ],
+  "end_epsg2180": [
+    773413.66,
+    593151.0
+  ],
+  "confidence": "UNVERIFIED (dopasowanie do grafu i przejezdność po imporcie)"
+}

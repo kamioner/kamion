@@ -701,3 +701,6 @@
 
 - codex-etap1-plan-s25 — przegląd źródeł potwierdził 4 nowe komórki DW669 i zgodność 10 komórek S8/DW671 z ADR 0288. Bieżące okno OSM zaczyna się na 22,60°E. W rejestrze S8 istnieją już definicje i punkty tras.
   Następny krok: `Compare-Object (Get-Content Data/Regions/s8-05/route_endpoints.json) (Get-Content Data/Regions/s8-06/route_endpoints.json)`
+
+- codex-etap1-plan-s25 — dodano 14 planowanych region.yaml, 4 trasy DW669 i osobną listę d67-etap1. Eksporter grafu pomija definicje przed pomiarem kotwicy i wygenerowaniem produktów.
+  Następny krok: `Get-ChildItem Data/raw/gugik -Recurse -File -Filter *.asc`
