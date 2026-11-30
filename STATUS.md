@@ -750,3 +750,6 @@ Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-lo
 
 P2: obejrzano trzy archiwalne wycinki. Kontrola SHA chunków High, Low i instancji: 0 niezgodności w każdym regionie. GIS 63/63, EditMode przed zmianą 11/11. Trwa odtworzenie tekstur do importu scen PC.
 Następny krok: Get-Content artifacts/codex-low-trees-s25/materialy.txt -Tail 3
+
+Zaimportowano trzy regiony do prywatnego projektu Win64 (sceny Low i High). Kontrola materiałów Medium: 241 produktów, 0 brakujących. Logi importu w artifacts/codex-low-trees-s25.
+Następny krok: pwsh artifacts/codex-low-trees-s25/qa.ps1 przed
