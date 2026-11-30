@@ -771,3 +771,5 @@ Następny krok: pwsh artifacts/regen-wave-20-s25/final.ps1 -WhatIf
 
 Odbiór fixture i obu planów: 36 passed. Zapisano WYNIKI.md, dowody i instrukcję redo C.
 Następny krok lidera po integracji: pwsh artifacts/regen-wave-19-s25/chain.ps1 -WhatIf
+
+Etap 6 — ustalono oś z pomiary.json (47,80 km łącznie), bazę monki i dojazd etapu 3. Następny krok: 'cmd /c ../../../scripts/cli-jobs/wgpy.cmd artifacts/codex-etap6-plan-s25/plan.py'.
