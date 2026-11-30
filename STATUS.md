@@ -743,3 +743,7 @@ Skorowidz WFS potwierdził 44 arkusze. HEAD 47 plików: 1 807 413 014 B; C: 248 
 Pozyskano i zweryfikowano SHA-256 47 plików i CRC trzech ZIP. Wszystkie 14 bboxów osiąga 100% pokrycia NMT i ORTO. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap1.py`.
 
 Test etapu 1: 17/17; cztery zestawy budżetowe: 63/63. Dowody: artifacts/codex-gugik-etap1-s25/WYNIKI.md. Następny krok lidera: `git diff --stat codex-gugik-etap1-s25~3 codex-gugik-etap1-s25` i kontrola NoData oraz szwów NMT.
+
+## codex-low-trees-s25 — diagnoza P2
+Low ogranicza przejście kart do impostora skalą 0,5. Dla drzewa 20/60 m wyjście z LOD1 wypada przy 30 m również w wariancie C. Scen Unity brak w worktree, chunki trzech regionów dostępne.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-low-trees-s25.
