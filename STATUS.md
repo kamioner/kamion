@@ -756,3 +756,5 @@ P3 HUD: generator porównania w DrivingLab używa mapy Industrial-C w stałej po
 P3 HUD: zarejestrowano 9 kadrów odniesienia z odtworzoną kabiną. Budżety GIS: 63 passed. Następny krok: git diff -- game/Assets/_Project/UI.
 
 P3 HUD: ciemny podkład kartograficzny na PC, jasny wskaźnik pojazdu, etykieta Klakson 20 → 28, przycisk 136×52 → 156×60 jednostek. Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PcHudGc0244Tests.
+
+P3 HUD: 18 zrzutów, niezależny PASS, PlayMode GC 2/2, GIS 63/63 przed i po. Raport artifacts/codex-hud-p3-s25/WYNIKI.md. Następny krok lidera: git diff main...codex-hud-p3-s25.
