@@ -49,7 +49,8 @@ function Get-ReimportInputs {
     [pscustomobject]@{
         Revision = $revision; Run = $run; LibraryPaths = $libraryPaths; LibraryInput = $libraryInput
         LibraryStamp = $libraryStamp; StageBytes = $stageBytes; StageOutputs = $stageOutputs
-        SharedSeedPaths = $sharedSeedPaths; SharedSeed = Get-WaveFingerprint $waveRoot $sharedSeedPaths
+        SharedSeedPaths = $sharedSeedPaths
+        SharedSeed = if ($libraryStamp) { Get-WaveFingerprint $waveRoot $sharedSeedPaths }
     }
 }
 
@@ -129,6 +130,7 @@ try {
             output = Get-WaveFingerprint $stage $inputs.StageOutputs
         }
         Write-WaveStamp "$run/library.ready" $inputs.LibraryStamp
+        $inputs.SharedSeed = Get-WaveFingerprint $waveRoot $inputs.SharedSeedPaths
         $diskPlan.Jobs = @(Get-ReimportJobs $inputs $diskPlan.Queues $diskPlan.WorkerBytes)
     }
 
