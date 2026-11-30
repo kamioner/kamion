@@ -690,3 +690,5 @@
 
 - Krok 1. Przeczytano zasady i ADR 0278, 0285, 0288, 0290 oraz 0315. Znaleziono przypięty PBF w `Data/raw/osm/`, katalog GUGiK oraz oba pliki grafu. W historii `main` brak uzupełniających raportów z serii `codex-road-*-s25` na moment sprawdzenia.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-synthesis-s25/analiza.py`
+- Krok 2. Z lokalnego PBF odczytano 3036 odcinków OSM z wybranymi numerami, 445340 obrysów budynków w oknie badania, 802 rekordy punktów logistycznych oraz geometrię województwa.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-synthesis-s25/analiza.py`
