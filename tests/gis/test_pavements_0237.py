@@ -525,8 +525,10 @@ def cycle_edge_neighbor(request):
     ground = np.full_like(path_z, 0.72)
     hf = SimpleNamespace(x0=0, y1=16, step=1)
 
-    def build(neighbor):
+    def build(neighbor, *, dip=False):
         meshes = {}
+        if dip:
+            ground[8:11, 8] = 0.20
 
         def add(layer, mat, vertices, uv, triangles, **kwargs):
             meshes.setdefault(mat, []).append(vertices[triangles])
@@ -538,8 +540,9 @@ def cycle_edge_neighbor(request):
     return build
 
 
-def test_cycle_edge_neighbor_parallel_has_no_opening(cycle_edge_neighbor):
-    meshes = cycle_edge_neighbor(box(2, 6, 14, 7.7))
+@pytest.mark.parametrize("dip,floor", [(False, 0.72), (True, 0.20)])
+def test_cycle_edge_neighbor_parallel_has_no_opening(cycle_edge_neighbor, dip, floor):
+    meshes = cycle_edge_neighbor(box(2, 6, 14, 7.7), dip=dip)
     concrete = meshes["curb_concrete"]
     assert np.ptp(concrete[:, :, 2], axis=1).max() <= 0.05 + 1e-9
     wall = meshes[PV.CYCLE_EDGE_WALL_MAT]
@@ -550,8 +553,7 @@ def test_cycle_edge_neighbor_parallel_has_no_opening(cycle_edge_neighbor):
     section = wall[crossing] + fraction[:, None] * (end[crossing] - wall[crossing])
     south = section[section[:, 1] <= 8, 2]
     assert south.max() == pytest.approx(1.0 + S.PAVED_LIFT + S.EDGING_H - PV.CYCLE_EDGE_FACE_M)
-    opening = max(0.0, south.min() - 0.72)
-    assert opening == pytest.approx(0.0)
+    assert south.min() <= floor - PV.CYCLE_BATTER_BURY_M + 1e-9
     south_grass = meshes["verge_grass"]
     assert south_grass[:, :, 1].min() >= 8
 

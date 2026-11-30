@@ -30,7 +30,7 @@ from shapely.geometry import Polygon
 
 from roads import standards as S
 from streetscape import pavements as PVM
-from terrain_mesh.chunks import sample_surface
+from terrain_mesh.chunks import fine_surface_profile, sample_surface
 from terrain_mesh.conform import GRASS_STEEP_NZ
 
 # surface -> material (MATERIALS in build_world)
@@ -579,11 +579,26 @@ def _cycle_edge_support(buf, layer, src, lip, toe, faces, s, ground, hf):
     ground_z[stations] = sample_surface(ground, hf.x0, hf.y1, *lip[stations, :2].T, band="fine")
     finite = np.isfinite(ground_z)
     keep = finite[wall_spans] & finite[wall_spans + 1]
+    footing = lip.copy()
+    footing[:, 2] = np.minimum(lip[:, 2], np.where(finite, ground_z, lip[:, 2])) - CYCLE_BATTER_BURY_M
+    # The footing and terrain are linear between triangle boundaries. Lower
+    # both ends by the greatest deficit to keep a continuous wall with the
+    # same two triangles and the original, unsplit concrete lip above it.
+    lowering = np.zeros(n)
+    for i in np.flatnonzero(keep):
+        k = wall_spans[i]
+        fractions, heights = fine_surface_profile(ground, hf.x0, hf.y1, lip[k, :2], lip[k + 1, :2])
+        if not np.isfinite(heights).all():
+            keep[i] = False
+            continue
+        bottom = footing[k, 2] + fractions * (footing[k + 1, 2] - footing[k, 2])
+        deficit = max(0.0, np.max(bottom + CYCLE_BATTER_BURY_M - heights))
+        lowering[k:k + 2] = np.maximum(lowering[k:k + 2], deficit)
+    lowering[[0, -1]] = max(lowering[0], lowering[-1])
+    footing[:, 2] -= lowering
     wall_faces = wall_faces[np.repeat(keep, 2)]
     if not len(wall_faces):
         return
-    footing = lip.copy()
-    footing[:, 2] = np.minimum(lip[:, 2], np.where(finite, ground_z, lip[:, 2])) - CYCLE_BATTER_BURY_M
 
     # Close the side of the sloped strip where it meets a vertical face.
     # The first and last stations of the ring share the same plan position.
