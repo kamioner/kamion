@@ -747,3 +747,6 @@ Test etapu 1: 17/17; cztery zestawy budżetowe: 63/63. Dowody: artifacts/codex-g
 ## codex-pc-low-c-s25 · 30.11
 Potwierdzono źródło obu parametrów w PcTierTable i brak lokalnej sceny Bojar. Bazowe kadry A/C z playera są dostępne.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-pc-low-c-s25
+
+Bramki GIS: 63 testy przeszły. Import sceny Bojar z istniejących GLB dla Win64.
+Następny krok: pwsh artifacts/codex-pc-low-c-s25/kadry.ps1 przed
