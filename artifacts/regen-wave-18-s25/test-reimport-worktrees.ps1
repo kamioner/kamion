@@ -24,16 +24,29 @@ foreach ($case in @(@{ Free = 105GB; Count = 5 }, @{ Free = 92GB; Count = 4 }, @
 }
 $plan = New-ReimportPlan $tiles $sizes 104GB 5
 $blocked = $false
-try { Assert-ReimportSpace 104GB $plan.WorkerBytes $plan.Queues.Count 'fixture przed startem' }
+try { Assert-ReimportSpace 104GB ($plan.RequiredBytes - $reimportDiskReserve) 'fixture przed startem' }
 catch { $blocked = $_.Exception.Message -like 'Za mało miejsca*105*' }
 Assert-Fixture $blocked 'jawne pięć kolejek odrzucone przy niedoborze'
 $blocked = $false
-try { Assert-ReimportSpace 94GB 13GB 5 'fixture przed kolejnym robotnikiem' 10GB }
+try { Assert-ReimportSpace 94GB (5 * 13GB - 10GB) 'fixture przed kolejnym robotnikiem' }
 catch { $blocked = $_.Exception.Message -like 'Za mało miejsca*95*' }
 Assert-Fixture $blocked 'kontrola przed kolejnym robotnikiem uwzględnia zajęte miejsce'
-Assert-ReimportSpace 95GB 13GB 5 'fixture na granicy' 10GB
+Assert-ReimportSpace 95GB (5 * 13GB - 10GB) 'fixture na granicy'
 $plan = New-ReimportPlan $tiles $sizes 52GB 0
 Assert-Fixture ($plan.Queues.Count -eq 1 -and $plan.RequiredBytes -gt 52GB) 'auto zgłasza koszt minimum, gdy nawet jedna kolejka się nie mieści'
+
+$plan = New-ReimportPlan $tiles $sizes 70GB 2
+Assert-Fixture ($plan.RequiredBytes -eq 66GB) 'świeży start ma budżet 66 GiB dla dwóch kolejek'
+$plan = New-ReimportPlan $tiles $sizes 50GB 0 0 {
+    param($queues, $workerBytes)
+    if ($queues.Count -eq 2) {
+        foreach ($key in $queues.Keys) { [pscustomobject]@{ Key = $key; PresentBytes = 10GB } }
+    }
+}
+Assert-Fixture ($plan.Queues.Count -eq 2 -and $plan.RequiredBytes -eq 46GB) 'wznowienie po błędzie przy 50 GiB zachowuje dwie kolejki i wymaga 46 GiB'
+Assert-ReimportSpace 50GB ($plan.RequiredBytes - $reimportDiskReserve) 'fixture wznowienia'
+$plan = New-ReimportPlan $tiles $sizes 67GB 2 2GB
+Assert-Fixture ($plan.RequiredBytes -eq 68GB) 'świeży staging powiększa budżet z 66 do 68 GiB'
 
 $scratch = Join-Path $PSScriptRoot "fixture-$([guid]::NewGuid().ToString('N'))"
 $repo = "$scratch/repo"
@@ -75,6 +88,12 @@ try {
     Set-Content -LiteralPath "$repo/photo-fixture/input.meta" -Value 'zachowaj'
     $rel = 'Data/raw/derived/tile-1/world'
     $beforeBytes = Get-ReimportTreeBytes $worker
+    Assert-Fixture ((Get-ReimportCheckoutBytes $repo $worker $revision 13GB) -eq $beforeBytes) 'pomiar liczy zachowany checkout z właściwą rewizją'
+    Assert-Fixture ((Get-ReimportCheckoutBytes $repo "$worker-inny-seed" $revision 13GB) -eq 0) 'inny seed nie daje kredytu za stary checkout'
+    $blocked = $false
+    try { Get-ReimportCheckoutBytes $repo $worker ('0' * 40) 13GB }
+    catch { $blocked = $_.Exception.Message -like 'Nieprawidłowa rewizja*' }
+    Assert-Fixture $blocked 'obca rewizja odrzucona przed pomiarem'
     Set-ReimportJunction $input "$worker/$rel"
     Set-ReimportJunction $input "$worker/$rel"
     Set-ReimportJunction "$repo/photo-fixture" "$worker/Data/photos"

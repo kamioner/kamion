@@ -71,7 +71,7 @@ Decyzja właściciela z 29 listopada obejmuje 47 kafli z odsłoniętym klinem tr
    pwsh -NoProfile -File artifacts/regen-wave-18-s25/reimport-all.ps1
    ```
 
-   Domyślnie skrypt wybiera największą liczbę kolejek od 1 do 5, która mieści się na dysku. `-WhatIf` wypisuje kafle i szacunki bez tworzenia checkoutów. Stały podział ustaw przez `-Lanes 2` w obu poleceniach. Budżet startowy to największy szacowany rozmiar robotnika razy liczba kolejek plus 40 GiB. Współczynniki szacunku są `WORKING_VALUE`. Przed każdym robotnikiem skrypt ponownie sprawdza wolne miejsce i uwzględnia pliki już rozłożonych checkoutów.
+   Domyślnie skrypt wybiera największą liczbę kolejek od 1 do 5, która mieści się na dysku. `-WhatIf` wypisuje kafle i szacunki bez tworzenia checkoutów. Stały podział ustaw przez `-Lanes 2` w obu poleceniach. Budżet startowy obejmuje największy szacowany rozmiar robotnika razy liczba kolejek, staging wspólnej biblioteki i rezerwę 40 GiB. Szacunki dla robotnika i stagingu to `WORKING_VALUE`. Obie bramki startowe odejmują zajęte już bajty checkoutów zgodnych z rewizją i seedem planu, z limitem budżetu każdego robotnika. Gotowy staging z poprawnym podpisem wejścia i wyjścia ma zerowy koszt nowego zapisu.
 
 6. Po potwierdzeniu `reimport.complete` uruchom procedurę #11 w tym samym worktree. Preflight wymaga scen streamingowych Low i High dla pełnego zestawu regionów.
 
