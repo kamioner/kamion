@@ -737,3 +737,5 @@ DW678: sprawdzono tagi HGV w lokalnym PBF, 11 wpisów dla 9 obiektów; zapisano 
 DW678: odtworzenie generatora sprawdzone; testy etapu 1 i 2 oraz cztery moduły budżetowe: 93 passed. Raport i log w artifacts/codex-etap2-plan-s25/. Następny krok lidera: git diff 7f70d7e72...codex-etap2-plan-s25 --stat
 
 Budżet B+C: odczytano decyzje i ADR 0282, potwierdzono zgodność SHA pierwszych chunków Bojar i Wygody. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-city-budget-b-s25
+
+Budżet C: 54 kafle w teście GIS, raport per kamera z importera, 118 testów PASS. Następny krok: pwsh scripts/build-lab.ps1 -BuildTarget Win64

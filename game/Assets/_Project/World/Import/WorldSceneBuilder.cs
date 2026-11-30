@@ -188,6 +188,23 @@ namespace Game.World.Import
                 var look = new Vector3((float)Num(l[0]), (float)Num(l[2]) - az, (float)Num(l[1]));
                 Qa(qa, Str(c.Get("id")).Replace('_', '-'), pos, look, (float)Num(c.Get("fov_deg")), Str(c.Get("note")));
             }
+            // ADR 0282: mesh-only camera estimates for every imported tile, with the PC tier's lens range and LOD bias.
+            var pc = PcTierTable.Get(tier == "High" ? PcTier.High : PcTier.Low);
+            var report = new List<string> { $"region={r.Region} tier={tier} aspect=16:9 meshOnly=true" };
+            foreach (var control in qa.GetComponentsInChildren<ControlCamera>())
+            {
+                var view = control.GetComponent<Camera>();
+                float far = view.farClipPlane;
+                view.aspect = 16f / 9f;
+                view.farClipPlane = pc.cameraFarClip;
+                report.Add(Game.Editor.VisualQA.SceneStats.Estimate(view, pc.shadowDistance, pc.shadowCascades,
+                    control.id, lodBias: pc.lodBias));
+                view.farClipPlane = far;
+                view.ResetAspect();
+            }
+            string reportDir = Path.Combine(Game.Editor.Build.EditorTools.RepoRoot, "artifacts/world/budgets");
+            Directory.CreateDirectory(reportDir);
+            File.WriteAllLines(Path.Combine(reportDir, $"{r.Region}-{tier}.txt"), report);
             // The tractor at the gate (truck on the imported ground, contact shadows) and the cab view down the access road.
             Vector3 side = Vector3.Cross(Vector3.up, spawnFwd);
             Qa(qa, "truck-at-gate", spawnPos + spawnFwd * 11f + side * 7f + Vector3.up * 2.6f, spawnPos + Vector3.up * 1.6f - spawnFwd * 3f, 50f,
