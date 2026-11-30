@@ -688,3 +688,5 @@
 
 - codex-pylint-worldgen-s25 — sprawdzono czysty worktree, reguły projektu i ADR 0221, 0238, 0067. Zakres skanu obejmuje 302 pliki Python.
   Następny krok: `uv run --no-project --with ruff ruff check --select F,E9,B,PLE,E711,E722,S110,PLW0130 tools/worldgen tools/ui scripts`
+- codex-pylint-worldgen-s25 — Ruff 0.17.6 zgłosił 665 uwag, bez F821, E9 i PLE. Wytypowano trzy usterki do regresji: kolejność raportu instancji, NaN w JSON metryk oraz niedozwolony krok eksportu trasy. Mypy 1.15.0 uruchomiono przez wgpy.cmd po blokadzie pliku mypy.exe.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_static_audit_cli.py tools/worldgen/tests/test_determinism_0173.py`
