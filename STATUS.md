@@ -688,3 +688,6 @@
 
 - codex-road-dk65-north-s25 — zasady i ADR 0203/0221/0224/0231/0288/0307 przeczytane. SNAPSHOT OSM jest w Data/raw/osm. Do analizy wyłącznie lokale dane, bez generacji świata.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\codex-road-dk65-north-s25\audyt.py`
+
+- codex-road-dk65-north-s25 — zapisano skrypty pomiaru grafu OSM, szwów i rzeczywistego pokrycia lokalnych arkuszy oraz BDOT/LoD2. Trwa pierwszy przebieg.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\codex-road-dk65-north-s25\pokrycie-wektorowe.py`
