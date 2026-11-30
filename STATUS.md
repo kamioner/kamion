@@ -679,3 +679,5 @@
   Następny krok: `code tools/worldgen/streetscape/paved.py tests/gis/test_pavements_0237.py`
 - codex-w18-gis2-s25 — ograniczono skarpy DDR do progu ADR (36,87°) i 1,0 m rozpiętości pionowej trójkąta, z licem oporowym przy przekroczeniu. Dołożono odrębny licznik QA i regresję. Testy nawierzchni 42/42.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- codex-w18-gis2-s25 — pierwsza próba bramek 61/62. Specyfikacja wiaduktu z fali 18 ma nowy SHA, z którego generator fali zbudował GLB, ale commit fali nie zawierał aktualnego zasobu w art-source. Odtworzenie zasobu w tym worktree umożliwi pełną weryfikację bramek.
+  Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_viaduct.py -- --spec Data/Regions/bialystok-industrial-c/generated/landmarks/viaduct_biezenstwa.spec.json`
