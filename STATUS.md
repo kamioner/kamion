@@ -688,3 +688,6 @@
 
 - codex-road-s8-west-s25 — odczytano reguły i ADR 0221, 0233, 0285, 0288, 0327 i 0356. Repo ma 5 YAML S8, plan ADR sięga do s8-12. PBF jest w Data/raw/osm.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-s8-west-s25/research_s8.py --inventory`
+
+- codex-road-s8-west-s25 — lokalny OSM potwierdził 32,43 km jezdni na zachód, 5 węzłów za Jeżewem i 4 nazwane MOP-y. Zmierzono dwa przecięcia zachodniej krawędzi s8-12 i 22 pola siatki dla obu jezdni.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-s8-west-s25/research_s8.py --boundaries`
