@@ -694,3 +694,5 @@
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -u artifacts/codex-road-dk8-north-s25/analiza.py
 - Krok 3. Pomiar OSM: 76,210 km do węzła Augustów Borki, 44 komórki, 6 rond na osi i 21 way z bridge=yes. Obejrzano obie wersje PNG, poprawiono kierunek północy, legendę i opis mety. Zweryfikowano przecięcia granic 4 powiatów i lokalne pokrycie rastrów.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Krok 4. Cztery zestawy GIS: 61 zaliczonych, 1 niezaliczony. Zgodność hasha specyfikacji wiaduktu Bieżeństwa z metadanymi nie przechodzi także na plikach bazy ee4fb1023. Zapisano raport, log i porównanie hashy. Badanie gotowe do decyzji lidera.
+- Następny krok (lider): Get-Content -Encoding UTF8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-road-dk8-north-s25/WYNIKI.md'
