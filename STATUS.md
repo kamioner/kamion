@@ -691,3 +691,6 @@
 
 - codex-seam-knyszynska2-s25 — fala 18 zbudowała świat ze starym grafem. Regeneracja grafu Porosłów w pamięci: 691 → 693 krawędzie, 0 → 29,913 m dojazdu, 1 → 0 UWAGA. Zapora 16 m daje 7,789 m odstępu w modelu 2D. Obejrzano plan PNG i uzupełniono ADR 0292.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_seam_service_road_s25.py`
+
+- codex-seam-knyszynska2-s25 — bramki i regresja: 62/63. Na bazie ee4fb1023 metadane wiaduktu Bieżeństwa miały stary podpis specyfikacji. Przywrócono jednowierszową poprawkę 85487442a, zweryfikowaną wcześniej na binarnie identycznym GLB.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_seam_service_road_s25.py`
