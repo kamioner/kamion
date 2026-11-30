@@ -120,3 +120,28 @@ def test_queue_and_seams():
         for point in row["przecięcia_EPSG2180"].split(" / "):
             xy = tuple(map(float, point.split()))
             assert on_boundary(xy, REGIONS[a].bbox) and on_boundary(xy, REGIONS[b].bbox)
+
+
+def test_stage_source_coverage():
+    manifests = DATA / "SourceManifests"
+    indexed = set()
+    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
+        for path in manifests.glob(pattern):
+            source = read_json(path)
+            for entry in source["files"]:
+                if entry.get("size_bytes") and len(entry["sha256"]) == 64:
+                    indexed.add((source["product"], entry["godlo"], entry["akt_rok"]))
+    with (PLAN / "arkusze.csv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            assert row["status"] == "LOKALNIE"
+            assert row["lata_lokalne"].split()
+            for year in row["lata_lokalne"].split():
+                assert (row["produkt"], row["godło_1_5000"], year) in indexed
+    with (PLAN / "paczki-powiatowe.csv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            assert row["status"] == "LOKALNIE"
+            assert (manifests / f"gugik-{row['paczka']}-{row['teryt']}.json").is_file()
+    with (PLAN / "pokrycie.csv").open(encoding="utf-8") as f:
+        coverage = list(csv.DictReader(f))
+    assert {row["region"] for row in coverage} == set(TILES)
+    assert all(float(row[p + "_proc_bbox"]) == 100 for row in coverage for p in ("NMT", "ORTO"))
