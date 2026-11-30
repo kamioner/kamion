@@ -698,3 +698,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 5. Cztery bramki GIS dały 61 PASS i 1 FAIL. Ten sam konflikt SHA specyfikacji i assetu wiaduktu występuje w commicie bazowym ee4fb1023. Dowody w gis-tests.txt i gis-baza-hash.txt.
 - Następny krok: `Get-Content artifacts/codex-road-synthesis-s25/WYNIKI.md`
+- Krok 6. Ukończono ranking, plan 10 etapów i listę brakujących danych. Zaktualizowano i obejrzano PNG z oznaczeniem mostu w Tykocinie. Raport w `artifacts/codex-road-synthesis-s25/WYNIKI.md`.
+- Następny krok lidera: `git diff --stat ee4fb1023..codex-road-synthesis-s25`

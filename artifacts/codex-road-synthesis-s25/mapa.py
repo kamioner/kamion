@@ -89,6 +89,7 @@ for name, x, y, dx, dy in LABELS:
     detail.annotate(name, (x, y), xytext=(dx,dy), textcoords="offset points", fontsize=8.8,
                     ha="left" if dx > 0 else "right", va="center", zorder=7, color="#182b34",
                     path_effects=[pe.withStroke(linewidth=2.3, foreground="#fbfcf9")])
+detail.scatter(751883, 600314, marker="o", s=68, facecolors="none", edgecolors="#3b1521", linewidths=1.3, zorder=8)
 detail.annotate("N", (793200, 649000), xytext=(793200, 644000), ha="center", va="center", fontsize=9,
                 arrowprops={"arrowstyle": "-|>", "color": TILE_COLOR, "lw": 0.9})
 scale(detail, 726000, 553000, 10000)
@@ -96,11 +97,11 @@ scale(overview, border.bounds[0]+4000, border.bounds[1]+7000, 30000)
 handles = [Patch(facecolor=TILE_COLOR, label="Kafle w grafie"),
            Patch(facecolor="#d7e3ef", edgecolor="#a8bac7", label="Kafle badane"),
            *[Line2D([0],[0],color=color,ls=style,lw=2.3,label=label) for label,(color,style) in STYLES.items()],
-           Line2D([0],[0],color="#3b1521",lw=3,label="Ograniczenie HGV w OSM")]
+           Line2D([0],[0],color="#3b1521",lw=3,label="DK19: limit HGV"),
+           Line2D([0],[0],color="#3b1521",marker="o",mfc="none",ls="none",label="Most z limitem HGV")]
 fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5,.058), ncol=6, frameon=False,
            columnspacing=1.8, fontsize=9)
 fig.text(.055,.036,"Źródło geometrii: © OpenStreetMap contributors (ODbL). Kafle: repozytorium Kamion. Układ EPSG:2180.",
          fontsize=8.5,color="#465d65")
 fig.savefig(OUT / "mapa-podlaskie.png", dpi=160)
 fig.savefig(OUT / "mapa-podlaskie-podglad.png", dpi=61)
-
