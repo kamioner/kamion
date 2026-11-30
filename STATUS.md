@@ -685,3 +685,6 @@
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - codex-w18-gis2-s25 — bramki 62/62, testy celowane 44 PASS i 1 FAIL dla nieprzebudowanego raportu C. Zapisano raport, PNG, pomiary i listę 21 kafli w katalogu zadania.
   Następny krok lidera po integracji i zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`
+
+- codex-disk-hygiene-s25 — przeczytano CLAUDE.md, reguły właściciela i docs/06. Potwierdzono czysty worktree i właściwą gałąź. Zlecenie nie wskazuje osobnych ADR-ów. Wstępny odczyt C: 222849556480 wolnych bajtów.
+  Następny krok: `uv run --no-project python artifacts/codex-disk-hygiene-s25/pomiar.py`
