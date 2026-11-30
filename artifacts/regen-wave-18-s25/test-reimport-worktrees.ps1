@@ -47,6 +47,11 @@ Assert-Fixture ($plan.Queues.Count -eq 2 -and $plan.RequiredBytes -eq 46GB) 'wzn
 Assert-ReimportSpace 50GB ($plan.RequiredBytes - $reimportDiskReserve) 'fixture wznowienia'
 $plan = New-ReimportPlan $tiles $sizes 67GB 2 2GB
 Assert-Fixture ($plan.RequiredBytes -eq 68GB) 'świeży staging powiększa budżet z 66 do 68 GiB'
+$blocked = $false
+try { Assert-ReimportSpace 41GB (2 * 1GB) 'fixture cała publikacja' }
+catch { $blocked = $_.Exception.Message -like 'Za mało miejsca*42*' }
+Assert-Fixture $blocked 'przy 41 GiB dwa zapisy po 1 GiB zatrzymują całą publikację przed pierwszym kaflem'
+Assert-ReimportSpace 42GB 2GB 'fixture publikacja na granicy'
 
 $scratch = Join-Path $PSScriptRoot "fixture-$([guid]::NewGuid().ToString('N'))"
 $repo = "$scratch/repo"
@@ -112,9 +117,14 @@ try {
         Set-Content -LiteralPath "$sceneSource/$file" -Value 'fixture'
         Set-Content -LiteralPath "$sceneSource/$file.meta" -Value 'fixture guid'
     }
-    $outputHash = Get-TileOutput $sceneSource @(Get-TileOutputFiles $sceneSource)
+    $files = @(Get-TileOutputFiles $sceneSource)
+    $outputHash = Get-TileOutput $sceneSource $files
+    $copyBytes = (Get-ReimportTreeBytes $sceneSource) + (Get-Item "$sceneSource.meta").Length
+    Assert-Fixture ((Get-TilePublishBytes $sceneSource $sceneTarget $outputHash $files) -eq $copyBytes) 'nowy kafel rezerwuje pełną kopię i nadrzędne .meta kafla'
     Publish-TileImport 'tile-1' $sceneSource $sceneTarget $outputHash "$scratch/quarantine"
+    Assert-Fixture ((Get-TilePublishBytes $sceneSource $sceneTarget $outputHash $files) -eq 0) 'zgodny wynik podczas wznowienia nie rezerwuje kopii'
     Set-Content -LiteralPath "$sceneTarget/Instances.asset" -Value 'podmienione'
+    Assert-Fixture ((Get-TilePublishBytes $sceneSource $sceneTarget $outputHash $files) -eq $copyBytes) 'różne bajty wymagają budżetu publikacji także przy nadpisaniu'
     Publish-TileImport 'tile-1' $sceneSource $sceneTarget $outputHash "$scratch/quarantine"
     Assert-Fixture ($outputHash -ceq (Get-TileOutput $sceneTarget @(Get-TileOutputFiles $sceneTarget))) 'publikacja wykrywa i naprawia podmienione bajty wyniku'
 

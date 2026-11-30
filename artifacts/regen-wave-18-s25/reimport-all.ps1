@@ -211,7 +211,7 @@ try {
         $inputs.LibraryStamp.output -cne (Get-WaveFingerprint $stage $inputs.StageOutputs)) {
         throw 'Wspólne wejście zmieniło się w trakcie reimportu. Ponów reimport.'
     }
-    foreach ($job in $jobs) {
+    $publication = foreach ($job in $jobs) {
         if ($job.Textures -cne (Get-WaveFingerprint $waveRoot $job.TexturePaths @('vehicle_lod_details_*.png')) -or
             $job.Textures -cne (Get-WaveFingerprint $job.Worker $job.TexturePaths @('vehicle_lod_details_*.png'))) {
             throw "Tekstury kolejki $($job.Key) zmieniły się w trakcie reimportu. Ponów reimport."
@@ -220,7 +220,6 @@ try {
             throw "Biblioteka kolejki $($job.Key) zmieniła się w trakcie reimportu. Ponów reimport."
         }
         foreach ($tile in $job.Tiles) {
-            Assert-ReimportSpace (Get-ReimportFreeBytes $worktreeDir) 0 "przed publikacją $tile"
             $source = "$($job.Worker)/game/Assets/_Generated/World/$tile"
             $target = "$generated/World/$tile"
             Assert-TileScenes $tile $source
@@ -229,14 +228,30 @@ try {
             if (-not (Test-TileImport $stamp (Get-TileImportInput $job.Worker $tile "$($job.Seed)/$($job.Library)") $source $files)) {
                 throw "Brak zgodności wejścia i scen po imporcie $tile. Ponów reimport."
             }
-            Publish-TileImport $tile $source $target $stamp.output "$run/quarantine"
+            [pscustomobject]@{
+                Tile = $tile; Source = $source; Target = $target; Output = $stamp.output
+                Bytes = Get-TilePublishBytes $source $target $stamp.output $files
+            }
         }
     }
-    if (-not (Test-Path -LiteralPath "$generated/World.meta")) {
-        Copy-Item -LiteralPath "$($jobs[0].Worker)/game/Assets/_Generated/World.meta" -Destination "$generated/World.meta"
+    $parentMeta = foreach ($file in '_Generated/World.meta', '_Generated.meta') {
+        $target = "$waveRoot/game/Assets/$file"
+        if (-not (Test-Path -LiteralPath $target -PathType Leaf)) {
+            $source = Get-Item -LiteralPath "$($jobs[0].Worker)/game/Assets/$file" -Force -ErrorAction Stop
+            [pscustomobject]@{ Source = $source.FullName; Target = $target; Bytes = $source.Length }
+        }
     }
-    if (-not (Test-Path -LiteralPath "$generated.meta")) {
-        Copy-Item -LiteralPath "$($jobs[0].Worker)/game/Assets/_Generated.meta" -Destination "$generated.meta"
+    $metaBytes = [long]($parentMeta | Measure-Object Bytes -Sum).Sum
+    $pendingBytes = $metaBytes + [long]($publication | Measure-Object Bytes -Sum).Sum
+    Assert-ReimportSpace (Get-ReimportFreeBytes $worktreeDir) $pendingBytes 'przed publikacją całego zestawu'
+    foreach ($entry in $publication) {
+        Assert-ReimportSpace (Get-ReimportFreeBytes $worktreeDir) $pendingBytes "przed publikacją $($entry.Tile)"
+        Publish-TileImport $entry.Tile $entry.Source $entry.Target $entry.Output "$run/quarantine"
+        $pendingBytes -= $entry.Bytes
+    }
+    Assert-ReimportSpace (Get-ReimportFreeBytes $worktreeDir) $metaBytes 'przed publikacją nadrzędnych .meta'
+    foreach ($entry in $parentMeta) {
+        Copy-Item -LiteralPath $entry.Source -Destination $entry.Target
     }
     Write-WaveStamp "$run/reimport.complete" @{ revision = $revision; library = $inputs.LibraryInput; seeds = ($jobs.Seed -join ',') }
     if (-not $KeepWorkers) {
