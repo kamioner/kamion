@@ -750,3 +750,5 @@ P3: dodano test diagnostyki --derive dla DK65. Następny krok: Get-Content artif
 Weryfikacja: 109 testów + 1 dodatkowy test --derive zaliczone; dowody i WYNIKI.md w artifacts/codex-route-points-s25. Następny krok lidera: git show 559773193
 
 P3 HUD: zidentyfikowano MiniMapView oraz DesktopHorn. Lokalnie dostępny DrivingLab. Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting clear
+
+P3 HUD: generator porównania w DrivingLab używa mapy Industrial-C w stałej pozycji. Następny krok: ustaw KAMION_QA_NAV_MATRIX=1 i uruchom pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras cab-view-b-fov70-hud -Pc -Tier High -BuildTarget Win64.
