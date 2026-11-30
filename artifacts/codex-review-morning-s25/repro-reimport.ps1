@@ -1,5 +1,8 @@
 $ErrorActionPreference = 'Stop'
-. "$PSScriptRoot/../regen-wave-18-s25/reimport-worktrees.ps1"
+# Odtwórz bramkę z rewizji objętej przeglądem, także po wdrożeniu poprawki.
+$reviewed = git -C $PSScriptRoot show '1c4ef3449:artifacts/regen-wave-18-s25/reimport-worktrees.ps1'
+if ($LASTEXITCODE) { throw 'Brak skryptu z rewizji objętej przeglądem.' }
+. ([scriptblock]::Create($reviewed -join "`n"))
 
 function Test-Guard([long]$Free, [long]$Worker, [int]$Lanes, [long]$Prepared, [string]$Phase) {
     try {

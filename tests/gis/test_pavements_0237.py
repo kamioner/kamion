@@ -558,6 +558,20 @@ def test_cycle_edge_neighbor_parallel_has_no_opening(cycle_edge_neighbor, dip, f
     assert south_grass[:, :, 1].min() >= 8
 
 
+@pytest.mark.parametrize("alternate", [False, True])
+def test_retaining_foot_samples_diagonal_inside_a_ground_cell(alternate):
+    ground = np.ones((5, 5))
+    if alternate:
+        ground[1, 2] = ground[2, 1] = 0.20
+        start, end = np.array([1., 3.]), np.array([2., 2.])
+    else:
+        ground[1, 1] = ground[2, 2] = 0.20
+        start, end = np.array([1., 2.]), np.array([2., 3.])
+    fractions, heights = PV.fine_surface_profile(ground, 0., 4., start, end)
+    assert fractions == pytest.approx([0., 0.5, 1.])
+    assert heights == pytest.approx([1., 0.20, 1.])
+
+
 @pytest.mark.parametrize("clearance", [0.30, 0.04])
 def test_cycle_edge_neighbor_between_stations_has_no_overlap(cycle_edge_neighbor, clearance):
     neighbor = box(7.5, 6, 8.5, 8 - clearance)
