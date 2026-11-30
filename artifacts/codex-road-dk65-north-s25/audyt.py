@@ -4,7 +4,6 @@ import csv
 import hashlib
 import json
 import math
-import pickle
 from pathlib import Path
 from statistics import median
 
@@ -313,12 +312,7 @@ def raster_coverage(tiles, results):
 
 def main():
     src = Extract()
-    cache = OUT / "_osm-cache.pkl"
-    if cache.exists() and cache.stat().st_mtime >= PBF.stat().st_mtime:
-        src.__dict__.update(pickle.loads(cache.read_bytes()))
-    else:
-        src.apply_file(str(PBF),locations=True)
-        cache.write_bytes(pickle.dumps(src.__dict__))
+    src.apply_file(str(PBF), locations=True)
     print("Wycinek OSM:", len(src.ways), flush=True)
     dk = graph_for(src, "65")
     dw = graph_for(src, "671")
@@ -403,7 +397,7 @@ def main():
         results[k]["closed_loop_turn_restrictions"] = [
             [rid,t,m] for rid,t,m in src.restrictions
             if any((a["way"] in {ref for _,ref,role in m if role=="from"} and
-                    a["v"] in {ref for typ,ref,role in m if typ=="n" and role=="via"} and 
+                    a["v"] in {ref for typ,ref,role in m if typ=="n" and role=="via"} and
                     ((b["way"] in {ref for _,ref,role in m if role=="to"}) == t.get("restriction","").startswith("no_")))
                    for a,b in nx.utils.pairwise(full_loop))
         ]
@@ -432,4 +426,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

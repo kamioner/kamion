@@ -694,3 +694,6 @@
 
 - codex-road-dk65-north-s25 — pomiary OSM ukończone: 34,6648 km DK65 i 23 nowe pola. Trzy łączniki: 21,5714 / 29,9334 / 54,9130 km. Sprawdzono lokalne arkusze i obejrzano mapę 960 px.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- codex-road-dk65-north-s25 — raport, mapa i dane przekazane do wspólnego katalogu zadania. Zweryfikowano ciągłość sześciu osi, sumy długości, mapę 1820 × 1040 i osiem kopii po SHA-256. Bramki GIS 61 PASS / 1 FAIL, błąd metadanych wiaduktu Bieżeństwa występuje także na bazie ee4fb1023. Stan regionów 54 → 54.
+  Następny krok lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-road-dk65-north-s25\WYNIKI.md` i decyzja o pilocie 9 kafli do Biebrzy.
