@@ -771,3 +771,5 @@ Następny krok: pwsh artifacts/regen-wave-20-s25/final.ps1 -WhatIf
 
 Odbiór fixture i obu planów: 36 passed. Zapisano WYNIKI.md, dowody i instrukcję redo C.
 Następny krok lidera po integracji: pwsh artifacts/regen-wave-19-s25/chain.ps1 -WhatIf
+
+Etap 5 DK8: zdefiniowano 17 kafli do rozjazdu DW671. Dalej: wgpy.cmd -B artifacts/codex-etap5-plan-s25/arkusze.py
