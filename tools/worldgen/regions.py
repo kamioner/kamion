@@ -1103,7 +1103,12 @@ def main() -> None:
     if a.derive:
         r = get(a.derive)
         endpoints = Path(__file__).resolve().parents[2] / "Data/Regions" / r.id / "route_endpoints.json"
-        if endpoints.is_file():
+        exported = endpoints.with_name("route_start.json")
+        if exported.is_file():
+            route = json.loads(exported.read_text(encoding="utf8"))
+            points = [(r.origin[0] + e, r.origin[1] + n) for e, n in route["points_en"]]
+            print("route source: exported route_start.json")
+        elif endpoints.is_file():
             route = json.loads(endpoints.read_text(encoding="utf8"))
             points = [route["start_epsg2180"], *route.get("via_epsg2180", []), route["end_epsg2180"]]
             print("route source: authored EPSG:2180 points")

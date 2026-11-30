@@ -762,3 +762,6 @@ Następny krok: Get-Content Data/Plans/d67-etap1/arkusze.csv
 
 Dodano przypięty wykaz arkuszy, walidację SHA i indeksów dla obu fal, kontrolę próbek z marginesem 32 m oraz bramkę szwów.
 Następny krok: Get-Content scripts/import-region.ps1
+
+Derive korzysta z eksportowanej polilinii. Import przekazuje CityBudget i mierzy kamery całej sceny po ich utworzeniu. Cztery zestawy budżetowe: 63 passed.
+Następny krok: pwsh artifacts/regen-wave-19-s25/chain.ps1 -WhatIf

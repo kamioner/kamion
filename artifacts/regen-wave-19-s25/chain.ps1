@@ -17,8 +17,9 @@ try {
         $log = "$evidenceDir/logs/build-$id.log"
         Invoke-WithHeavySlot $waveName $log {
             if ($id -in $newTiles -or $id -eq 'bialystok-porosly') {
-                $offline = if ($id -in $newTiles) { @('--offline-index') } else { @() }
-                Invoke-WaveStep 'build_region' $python (@('tools/worldgen/build_region.py','--region',$id) + @($offline | Where-Object { $_ })) $log
+                $buildArgs = @('tools/worldgen/build_region.py', '--region', $id)
+                if ($id -in $newTiles) { $buildArgs += '--offline-index' }
+                Invoke-WaveStep 'build_region' $python $buildArgs $log
             }
             $terrain = Get-Content "$waveRoot/Data/Regions/$id/terrain.json" -Raw | ConvertFrom-Json
             if ($terrain.missing_samples -ne 0) { throw "Braki wysokości: $id" }

@@ -26,6 +26,7 @@
 param(
     [Parameter(Mandatory)] [string]$Region,
     [switch]$Build,
+    [ValidateSet('A','B')] [string]$CityBudget = 'B',
     [string]$Tiers = 'Low,High',
     [ValidateSet('High', 'Medium', 'Low')] [string]$MaterialTier = 'Medium',
     # Editor platform of the run. A checkout whose Library is imported for Win64 (scripts/build-windows.ps1) must import
@@ -76,7 +77,7 @@ if ($check -eq 3) {
 & "$PSScriptRoot/cab-lod0.ps1"
 if ($LASTEXITCODE -ne 0) { exit 2 }
 $log = Join-Path $LogsDir "import-region-$Region-$(Get-Timestamp).log"
-$unityArgs = @('-executeMethod', 'Game.World.Import.RegionImporter.ImportBatch', '-region', $Region, '-tiers', $Tiers, '-materialTier', $MaterialTier)
+$unityArgs = @('-executeMethod', 'Game.World.Import.RegionImporter.ImportBatch', '-region', $Region, '-tiers', $Tiers, '-materialTier', $MaterialTier, '-cityBudget', $CityBudget.ToUpperInvariant())
 $code = Invoke-UnityBatch -LogFile $log -Arguments $unityArgs -BuildTarget $BuildTarget
 $result = Select-String -Path $log -Pattern 'IMPORT_RESULT:.*' | Select-Object -Last 1
 if ($code -ne 0 -or -not $result -or $result.Line -notmatch 'IMPORT_RESULT: OK') {

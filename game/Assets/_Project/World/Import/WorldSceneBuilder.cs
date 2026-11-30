@@ -189,10 +189,20 @@ namespace Game.World.Import
                 var look = new Vector3((float)Num(l[0]), (float)Num(l[2]) - az, (float)Num(l[1]));
                 Qa(qa, Str(c.Get("id")).Replace('_', '-'), pos, look, (float)Num(c.Get("fov_deg")), Str(c.Get("note")));
             }
+            // The tractor at the gate (truck on the imported ground, contact shadows) and the cab view down the access road.
+            Vector3 side = Vector3.Cross(Vector3.up, spawnFwd);
+            Qa(qa, "truck-at-gate", spawnPos + spawnFwd * 11f + side * 7f + Vector3.up * 2.6f, spawnPos + Vector3.up * 1.6f - spawnFwd * 3f, 50f,
+                "Tractor + trailer at the depot gate spawn: wheels on the imported collision, shadows, scale against the road.");
+            Vector3 eye = spawnPos + spawn.rotation * dims.EyePointVehicle;
+            Qa(qa, "cab-gate", eye, eye + spawnFwd * 30f - Vector3.up * 2.2f, 55f, "Driver eye at the spawn, looking along the depot access road.");
+            AddEdgeCameras(qa);
+
+            TruckAssetBuilder.AddControlCameras(truck.transform);
+
             // ADR 0282: mesh-only camera estimates for every imported tile, with the PC tier's lens range and LOD bias.
             var pc = PcTierTable.Get(tier == "High" ? PcTier.High : PcTier.Low);
             var report = new List<string> { $"region={r.Region} tier={tier} aspect=16:9 meshOnly=true" };
-            foreach (var control in qa.GetComponentsInChildren<ControlCamera>())
+            foreach (var control in scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<ControlCamera>(true)))
             {
                 var view = control.GetComponent<Camera>();
                 float far = view.farClipPlane;
@@ -206,15 +216,6 @@ namespace Game.World.Import
             string reportDir = Path.Combine(Game.Editor.Build.EditorTools.RepoRoot, "artifacts/world/budgets");
             Directory.CreateDirectory(reportDir);
             File.WriteAllLines(Path.Combine(reportDir, $"{r.Region}-{tier}.txt"), report);
-            // The tractor at the gate (truck on the imported ground, contact shadows) and the cab view down the access road.
-            Vector3 side = Vector3.Cross(Vector3.up, spawnFwd);
-            Qa(qa, "truck-at-gate", spawnPos + spawnFwd * 11f + side * 7f + Vector3.up * 2.6f, spawnPos + Vector3.up * 1.6f - spawnFwd * 3f, 50f,
-                "Tractor + trailer at the depot gate spawn: wheels on the imported collision, shadows, scale against the road.");
-            Vector3 eye = spawnPos + spawn.rotation * dims.EyePointVehicle;
-            Qa(qa, "cab-gate", eye, eye + spawnFwd * 30f - Vector3.up * 2.2f, 55f, "Driver eye at the spawn, looking along the depot access road.");
-            AddEdgeCameras(qa);
-
-            TruckAssetBuilder.AddControlCameras(truck.transform);
 
             // Collision is cooked at load (no prebaked PhysX data in the APK): save the world MeshColliders disabled and let
             // WorldCollisionCooker bake them in parallel and enable them (ADR 0012 §6).
