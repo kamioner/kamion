@@ -71,3 +71,14 @@ def test_terrain_margin(tmp_path, monkeypatch, hole):
     else:
         meta, grid = build_region.build_terrain(region, tmp_path, tmp_path, "fixture", margin=1)
         assert meta["missing_samples"] == 0 and grid.shape == (3, 3)
+
+def test_wave20_requires_accepted_inventory(tmp_path):
+    plan = tmp_path / "plan"
+    shutil.copytree(ROOT / "Data/Plans/d67-etap2", plan)
+    assert len(rows(plan / "queue.csv")) == 13
+    with pytest.raises(FileNotFoundError, match="cache.csv"):
+        regional_inputs(tmp_path, plan, write=True)
+    (plan / "cache.csv").write_text("manifest,godlo,local_path,sha256\n", encoding="utf8")
+    with pytest.raises(ValueError, match="odbioru"):
+        regional_inputs(tmp_path, plan, write=True)
+    assert not list(tmp_path.rglob("*.gugik-availability.json"))

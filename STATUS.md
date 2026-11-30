@@ -768,3 +768,6 @@ Następny krok: pwsh artifacts/regen-wave-19-s25/chain.ps1 -WhatIf
 
 Fixture pełnego planu: 0→14 indeksów, uszkodzony SHA i indeks odrzucone. Krywlanom derive zwrócił szerokość 438,2 m. Wszystkie 8 podglądów -WhatIf zakończonych kodem 0.
 Następny krok: pwsh artifacts/regen-wave-20-s25/final.ps1 -WhatIf
+
+Odbiór fixture i obu planów: 36 passed. Zapisano WYNIKI.md, dowody i instrukcję redo C.
+Następny krok lidera po integracji: pwsh artifacts/regen-wave-19-s25/chain.ps1 -WhatIf
