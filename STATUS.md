@@ -713,3 +713,7 @@
 
 - codex-etap1-plan-s25 — opublikowano WYNIKI.md i 13 plików dowodowych w centralnych artifacts; kopie sprawdzono skrótami SHA-256. Obejrzano PNG mapy planu. Odbiór High clear/overcast czeka na sceny po zakończeniu pomiarów #11.
   Następny krok lidera: `Import-Csv Data/Plans/d67-etap1/arkusze.csv | Where-Object status -eq DO_POZYSKANIA`
+
+## codex-audio-regen-s25 — diagnoza
+Log build-win-20261130-112514 potwierdza ImportIfNeeded i kopię 209 WAV w kroku Build. Diff HEAD pokazuje 33 WAV i zmianę licznika 69 → 87.
+Następny krok: git diff -- game/Assets/_Project/Editor/Audio/VehicleAudioImporter.cs.
