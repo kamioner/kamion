@@ -688,3 +688,6 @@
 
 - codex-disk-hygiene-s25 — przeczytano CLAUDE.md, reguły właściciela i docs/06. Potwierdzono czysty worktree i właściwą gałąź. Zlecenie nie wskazuje osobnych ADR-ów. Wstępny odczyt C: 222849556480 wolnych bajtów.
   Następny krok: `uv run --no-project python artifacts/codex-disk-hygiene-s25/pomiar.py`
+
+- codex-disk-hygiene-s25 — pierwszy skan ukończony. Liczniki sum katalogów są dostępne, a liczniki podkatalogów wykrywanych w locie wymagają ponownego pomiaru z zerowym stanem początkowym.
+  Następny krok: `uv run --no-project python artifacts/codex-disk-hygiene-s25/pomiar.py`
