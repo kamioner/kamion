@@ -1,5 +1,6 @@
 import csv,json,sys,subprocess,shutil,os
 from pathlib import Path
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,str(Path("tools/worldgen").absolute()))
 import gugik_index as gi
@@ -66,16 +67,13 @@ def download(j):
         os.link(part,dst)
         part.unlink()
     assert dst.stat().st_size==f["size_bytes"]
-    f.update(local_path=dst.as_posix(),sha256=sha256_of(dst),downloaded_utc=now_utc())
+    f.update(local_path=dst.as_posix(),sha256=sha256_of(dst),downloaded_utc=datetime.fromtimestamp(dst.stat().st_mtime, timezone.utc).isoformat(timespec="seconds"))
 with ThreadPoolExecutor(3) as ex: list(ex.map(download,jobs))
 for ident in sorted({j[0] for j in jobs}):
     files=[{k:v for k,v in f.items() if k!="name"} for i,f,_ in jobs if i==ident]
-    if ident.endswith("-2013"):
-        template=ident.replace("2013","2002")
-    elif "-orto-" in ident: template="gugik-orto-2024-rgb-0p25-s8-05"
+    if "-orto-" in ident: template="gugik-orto-2024-rgb-0p25-s8-05"
     else: template="gugik-nmt-2025-s8-05"
     m=json.loads((MANIFEST_DIR/(template+".json")).read_text(encoding="utf8"))
     for k in ("extent","accuracy","source_survey"): m.pop(k,None)
-    m.update(id=ident,name=ident,region="powiat 2013" if ident.endswith("-2013") else "d67-etap2",used_by=["Data/Plans/d67-etap2"],files=files)
+    m.update(id=ident,name=ident,region="d67-etap2",used_by=["Data/Plans/d67-etap2"],files=files)
     (MANIFEST_DIR/(ident+".json")).write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
-

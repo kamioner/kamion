@@ -752,3 +752,5 @@ Weryfikacja: 109 testów + 1 dodatkowy test --derive zaliczone; dowody i WYNIKI.
 GUGiK etap 2: sprawdzono zakres 13 kafli i wspólny cache. Paczki 2013 mają już manifesty. Następny krok: wgpy.cmd artifacts/codex-gugik-etap2-s25/pozyskaj.py
 
 GUGiK etap 2: HEAD dla 48 rastrów, razem 1 877 854 619 B. Przygotowano kontrolę SHA-256, CRC i test pokrycia. Następny krok: wgpy.cmd artifacts/codex-gugik-etap2-s25/weryfikuj.py
+
+GUGiK etap 2: cztery zestawy testów budżetowych, 63 passed. Kontrola archiwów obejmuje wszystkie powiaty planu. Następny krok: wgpy.cmd artifacts/codex-gugik-etap2-s25/weryfikuj.py
