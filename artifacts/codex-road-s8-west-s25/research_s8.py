@@ -5,7 +5,7 @@ from pathlib import Path
 
 import osmium
 from pyproj import Transformer
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString
 
 OUT = Path(__file__).resolve().parent
 PBF = Path("Data/raw/podlaskie-261108.osm.pbf")
@@ -82,11 +82,37 @@ def inventory(data):
                 print("WAY", ident, round(x), round(y), tags)
 
 
+class CountyWays(osmium.SimpleHandler):
+    def __init__(self, members):
+        super().__init__()
+        self.members = members
+        self.ways = []
+
+    def way(self, way):
+        if way.id not in self.members:
+            return
+        coords = [(n.lon, n.lat) for n in way.nodes]
+        x, y = PROJ.transform(*zip(*coords))
+        self.ways.append((way.id, list(zip(x, y)), {}))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--inventory", action="store_true")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--inventory", action="store_true")
+    mode.add_argument("--boundaries", action="store_true")
     args = parser.parse_args()
-    data = extract()
+    cache = OUT / "osm-cache.json"
     if args.inventory:
+        data = extract()
         inventory(data)
-        (OUT / "osm-cache.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        cache.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    else:
+        data = json.loads(cache.read_text(encoding="utf-8"))
+        members = {i for tags, ids in data["counties"].values()
+                   if tags.get("teryt:terc") in {"2002", "2013", "2014"} for i in ids}
+        handler = CountyWays(members)
+        handler.apply_file(str(PBF), locations=True, idx="flex_mem")
+        assert len(handler.ways) == len(members), (len(handler.ways), len(members))
+        (OUT / "county-cache.json").write_text(json.dumps(handler.ways), encoding="utf-8")
+        print(f"OSM: {len(handler.ways)} sposobów przebiegu granic powiatów")

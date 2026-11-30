@@ -691,3 +691,6 @@
 
 - codex-road-s8-west-s25 — lokalny OSM potwierdził 32,43 km jezdni na zachód, 5 węzłów za Jeżewem i 4 nazwane MOP-y. Zmierzono dwa przecięcia zachodniej krawędzi s8-12 i 22 pola siatki dla obu jezdni.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-s8-west-s25/research_s8.py --boundaries`
+
+- codex-road-s8-west-s25 — pomierzono zasięgi rastrów, granice powiatów, dojazdy oraz czasy fali; obejrzano PNG. Testy GIS 61/62, progi trójkątów zielone, odziedziczony FAIL SHA metadanych wiaduktu Bieżeństwa.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-s8-west-s25/measure.py`
