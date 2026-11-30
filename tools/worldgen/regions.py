@@ -18,7 +18,9 @@ How the C tile was chosen (reproducible: `uv run tools/worldgen/regions.py --der
 from __future__ import annotations
 
 import argparse
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -1064,8 +1066,6 @@ COMPOUND_CRS = "EPSG:2180+9651"  # no single EPSG code exists for CS92 + EVRF200
 def source_pins(region_id: str) -> dict:
     """ADR 0209: optional authored source pins of a region (Data/Regions/<id>/sources.authored.json), e.g.
     {"nmt_year": "2022"} = take that NMT survey year instead of the newest one. Empty dict when absent."""
-    import json
-    from pathlib import Path
     p = Path(__file__).resolve().parents[2] / "Data" / "Regions" / region_id / "sources.authored.json"
     return json.loads(p.read_text(encoding="utf-8")).get("pins", {}) if p.exists() else {}
 
@@ -1102,9 +1102,15 @@ def main() -> None:
     a = ap.parse_args()
     if a.derive:
         r = get(a.derive)
-        path, coords, _ = route_for(r)
-        xs = [coords[n][0] for n in path]
-        ys = [coords[n][1] for n in path]
+        endpoints = Path(__file__).resolve().parents[2] / "Data/Regions" / r.id / "route_endpoints.json"
+        if endpoints.is_file():
+            route = json.loads(endpoints.read_text(encoding="utf8"))
+            points = [route["start_epsg2180"], *route.get("via_epsg2180", []), route["end_epsg2180"]]
+            print("route source: authored EPSG:2180 points")
+        else:
+            path, coords, _ = route_for(r)
+            points = [coords[n] for n in path]
+        xs, ys = zip(*points)
         rb = (min(xs), min(ys), max(xs), max(ys))
         bbox, origin = derive_tile(rb)
         print("route bounds", [round(v, 1) for v in rb])

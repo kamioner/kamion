@@ -33,7 +33,7 @@ if ($SkipAudio) { exit 0 }
 $alog = Join-Path $LogsDir "audio-import-$ts.log"
 $code = Invoke-UnityBatch -LogFile $alog -Arguments @('-executeMethod', 'Game.Editor.Audio.VehicleAudioImporter.ImportBatch') -BuildTarget $BuildTarget
 $r = Select-String -Path $alog -Pattern 'AUDIOIMPORT_RESULT:.*' | Select-Object -Last 1
-if ($code -ne 0 -or -not $r) {
+if ($code -ne 0 -or -not $r -or $r.Line -notmatch 'AUDIOIMPORT_RESULT: OK\s*$') {
     Write-Host "audio import FAILED (exit $code), log: $alog" -ForegroundColor Red
     Show-UnityLogErrors $alog
     exit ([Math]::Max(1, $code))

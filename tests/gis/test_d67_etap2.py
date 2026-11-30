@@ -62,6 +62,7 @@ def test_region_and_route(index,rid):
     assert reg.powiaty == (conf["teryt_powiat"],*conf.get("teryt_powiat_extra",[])) == powiaty_for_bbox(reg.bbox)
     piece = axis.intersection(box(*reg.bbox))
     endpoints = read_json(folder / "route_endpoints.json")
+    assert endpoints["description"].strip()
     assert endpoints["start_epsg2180"] == pytest.approx(piece.coords[0],abs=1e-6,rel=0)
     assert endpoints["end_epsg2180"] == pytest.approx(piece.coords[-1],abs=1e-6,rel=0)
     assert all(piece.distance(Point(p)) < 1e-6 for p in endpoints["via_epsg2180"])
