@@ -737,3 +737,4 @@ DW678: sprawdzono tagi HGV w lokalnym PBF, 11 wpisów dla 9 obiektów; zapisano 
 DW678: odtworzenie generatora sprawdzone; testy etapu 1 i 2 oraz cztery moduły budżetowe: 93 passed. Raport i log w artifacts/codex-etap2-plan-s25/. Następny krok lidera: git diff 7f70d7e72...codex-etap2-plan-s25 --stat
 2026-11-30 codex-wave19-prep-s25: Sprawdzono plan 14+3, ADR 0166, wejścia generatora i katalog. Następny krok: pwsh artifacts/regen-wave-19-s25/prepare.ps1 -WhatIf
 2026-11-30 codex-wave19-prep-s25: Pakiet prepare/chain/reimport/final, katalog po eksporcie i kontrola korytarzy gotowe. Następny krok: pwsh artifacts/regen-wave-19-s25/final.ps1 -WhatIf
+2026-11-30 codex-wave19-prep-s25: Cztery podglądy, blokada prepare, test katalogu 54→68 i 63 testy GIS zaliczone. README i WYNIKI gotowe. Następny krok: pwsh artifacts/regen-wave-19-s25/prepare.ps1 -WhatIf po integracji GUGiK.
