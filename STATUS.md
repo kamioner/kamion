@@ -694,3 +694,6 @@
 
 - codex-seam-knyszynska2-s25 — bramki i regresja: 62/63. Na bazie ee4fb1023 metadane wiaduktu Bieżeństwa miały stary podpis specyfikacji. Przywrócono jednowierszową poprawkę 85487442a, zweryfikowaną wcześniej na binarnie identycznym GLB.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_seam_service_road_s25.py`
+
+- codex-seam-knyszynska2-s25 — końcowy audyt zapisanych grafów 0 FAIL / 1 UWAGA, reprodukcja w pamięci 0 FAIL / 0 UWAGA, bramki i regresja 63/63. Raport i dowody w artifacts/codex-seam-knyszynska2-s25/WYNIKI.md.
+  Następny krok lidera po zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region bialystok-porosly`, potem przebudowa i import Porosłów i Knyszyńskiej.
