@@ -756,3 +756,6 @@ Następny krok: pwsh artifacts/codex-low-trees-s25/qa.ps1 przed
 
 Odtworzono kadry Low i High dla obu pogód. Knyszyn zawiera także karty ogrodowe w plot_kit. Usunięto błąd podglądu PC ignorującego rq_lod poza Play Mode; pierwotne C nie jest dowodem biasu 0,5.
 Następny krok: pwsh artifacts/codex-low-trees-s25/qa-c.ps1 przed
+
+WIP P2: główna kamera PC Low utrzymuje LOD1 typowego drzewa do 40 m. Karty ogrodowe dostały lokalny atlas trzech koron z własnych siatek, płynne przejście 32–40 m. Baza C powtórzona z logiem efektywnego biasu. Weryfikacja obrazu i kosztu w toku.
+Następny krok: pwsh artifacts/codex-low-trees-s25/qa.ps1 po
