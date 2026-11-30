@@ -751,3 +751,4 @@ Weryfikacja: 109 testów + 1 dodatkowy test --derive zaliczone; dowody i WYNIKI.
 Etap 3 GUGiK: przygotowano pobieranie według etapu 1 dla powiatu 2004 i arkuszy DK65. Następny krok: cmd /c ../../../scripts/cli-jobs/wgpy.cmd artifacts/codex-gugik-etap3-s25/pozyskaj.py
 Skorowidz i HEAD potwierdziły 87 adresów, 3 831 610 370 B. Dodano test statusów i pełnego pokrycia. Następny krok: cmd /c ../../../scripts/cli-jobs/wgpy.cmd artifacts/codex-gugik-etap3-s25/weryfikuj.py
 Cztery zestawy testów budżetowych: 63 passed. Test etapu sprawdza również każde przypisanie godła i rocznika w manifestach. Następny krok: cmd /c ../../../scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_d67_etap3.py
+Pobrano 87 plików (3 831 610 370 B), ponownie odczytano SHA-256 i sprawdzono CRC trzech ZIP. Obwiednie pokrywają 23/23 rdzeni, test etapu: 4 passed. Następny krok: git show --stat HEAD

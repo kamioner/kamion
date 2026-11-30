@@ -1,0 +1,27 @@
+{
+  "id": "gugik-lod1-2024-2004",
+  "name": "gugik-lod1-2024-2004",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "Budynki3D LoD1",
+  "region": "powiat 2004",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/FOTO/WMS/ModeleBudynkow3D (layer Modele_3D_budynkow_LoD1_2024)",
+  "format": "CityGML 2.0 in ZIP",
+  "crs": "EPSG:2180 + EPSG:9651 EVRF2007 heights (srsName urn:ogc:def:crs,crs:EPSG::2180,crs:EPSG::9651 in files)",
+  "license": "CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: 'dostępne bezpłatnie i możliwe do dowolnego wykorzystania'",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode.pl",
+  "license_status": "VERIFIED_FROM_PROVIDER_UI (attribution required by CC BY 4.0)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0",
+  "used_by": [
+    "Data/Plans/d67-etap3"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/20/2004.zip",
+      "size_bytes": 6298511,
+      "local_path": "Data/raw/gugik/lod1-2024-2004/2004_lod1_2024.zip",
+      "sha256": "598e6ad5a8d01c271c967ccb9784ba0ae63625ec50ab54e00f5f18dddd402081",
+      "downloaded_utc": "2026-11-30T20:06:03+00:00"
+    }
+  ]
+}
