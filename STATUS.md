@@ -675,3 +675,5 @@
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_car_map_fields.py tests/gis/test_terrain_walls.py --tb=short`
 - codex-w18-gis2-s25 — mapy aut: 230 z 524288 pikseli osiąga sufit chropowatości. Test z odtworzeniem i obcięciem filmu przechodzi (1/1, błąd maks. 1,19e-7). Pliki źródłowe fali 18 i jej pierwszego rodzica są identyczne w tym zakresie.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w18-gis2-s25/glb-probe.py`
+- codex-w18-gis2-s25 — obejrzano przekroje High GLB dla czterech odcinków DDR w C i archiwalne High clear/overcast fali 18. Przekroje mają 0,713–2,161 m rozpiętości pionowej trójkątów oraz 39,4–59,7° nachylenia. Zmiana wymaga ograniczenia trawiastej skarpy i jawnej podpory przy braku miejsca.
+  Następny krok: `code tools/worldgen/streetscape/paved.py tests/gis/test_pavements_0237.py`
