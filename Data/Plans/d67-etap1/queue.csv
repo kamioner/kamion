@@ -1,0 +1,15 @@
+chain,tile,build_s,total_s,source_wave,fala,odsloniete_przy_plocie,depends_on,status
+DW669,dw669-bacieczki,,,,etap1,,bialystok-porosly,czeka_na_dane
+DW669,dw669-starosielce,,,,etap1,,dw669-bacieczki,czeka_na_dane
+DW669,dw669-paderewskiego,,,,etap1,,dw669-starosielce,czeka_na_dane
+DW669,dw669-wiadukt,,,,etap1,,dw669-paderewskiego,czeka_na_dane
+S8W,s8-06,,,,etap1,,s8-05,czeka_na_dane
+S8W,s8-07,,,,etap1,,s8-06,czeka_na_dane
+S8W,s8-08,,,,etap1,,s8-07,czeka_na_dane
+S8W,s8-09,,,,etap1,,s8-08,czeka_na_dane
+S8W,s8-10,,,,etap1,,s8-09,czeka_na_dane
+S8W,s8-11,,,,etap1,,s8-10,czeka_na_dane
+S8W,s8-12,,,,etap1,,s8-11,czeka_na_dane
+S8W,dw671-jezewo-01,,,,etap1,,s8-11 s8-12,czeka_na_dane
+S8W,dw671-jezewo-02,,,,etap1,,dw671-jezewo-01,czeka_na_dane
+S8W,dw671-jezewo-03,,,,etap1,,dw671-jezewo-02,czeka_na_dane

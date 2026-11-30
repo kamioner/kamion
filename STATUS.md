@@ -704,3 +704,6 @@
 
 - codex-etap1-plan-s25 — dodano 14 planowanych region.yaml, 4 trasy DW669 i osobną listę d67-etap1. Eksporter grafu pomija definicje przed pomiarem kotwicy i wygenerowaniem produktów.
   Następny krok: `Get-ChildItem Data/raw/gugik -Recurse -File -Filter *.asc`
+
+- codex-etap1-plan-s25 — dopasowano trasy DW669 do kierunkowości PBF. Spisano 18 przełączeń między kaflami i kolejkę 14 pozycji. W lokalnym cache brakuje 21 godeł NMT, 23 ortofoto i paczek 2013 dla far_field siedmiu kafli.
+  Następny krok: `Import-Csv Data/Plans/d67-etap1/arkusze.csv | Where-Object status -eq DO_POZYSKANIA`

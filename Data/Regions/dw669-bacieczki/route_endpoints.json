@@ -1,27 +1,27 @@
 {
-  "provenance": "authored_override, punktacja osi z codex-road-synthesis-s25/pomiary.json (OSM ODbL 1.0)",
-  "description": "Trasa kontrolna DW669 w kierunku Krywlan z pomiaru GIS. Węzły i kierunki wymagają kontroli po build_region.",
+  "provenance": "authored_override; przypięty PBF OSM z 2026-11-08, © OpenStreetMap contributors, ODbL 1.0",
+  "description": "Oś trasy kontrolnej Porosły → Krywlany, z kierunkami ways z PBF. Sprawdzić relacje zakazów skrętu i dopasowanie po build_region.",
   "start_epsg2180": [
     772875.0,
-    594700.54
+    594672.813
   ],
   "via_epsg2180": [
     [
-      773095.08,
-      594345.03
+      773054.015,
+      594309.102
     ],
     [
-      773259.77,
-      593960.54
+      773224.863,
+      593999.011
     ],
     [
-      773402.61,
-      593568.65
+      773387.206,
+      593587.925
     ]
   ],
   "end_epsg2180": [
-    773413.66,
+    773403.2631388054,
     593151.0
   ],
-  "confidence": "UNVERIFIED (dopasowanie do grafu i przejezdność po imporcie)"
+  "confidence": "UNVERIFIED (przejezdność zestawu i graf po imporcie)"
 }
