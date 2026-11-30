@@ -567,6 +567,54 @@ REGIONS: dict[str, Region] = {
         status="WORKING_ASSUMPTION (ADR 0278 tile 4, owner D81/D93; tile = lattice (0,-3) of the ADR 0203 plan)",
     ),
     # Etap 1 (2026-11-30): DW669 + wlot DW678, cztery komórki siatki ADR 0203.
+    "dw676-suprasl-01": Region(
+        id="dw676-suprasl-01", title="DW676 — Wygoda → Supraśl, odcinek 1", candidate="DW676_etap4",
+        bbox=(779019, 597247, 781067, 599295), origin=(780043, 598271),
+        teryt_powiat="2061", teryt_powiat_extra=('2002',),
+        status="WORKING_ASSUMPTION (etap 4, ADR 0203, komórka (1,1))", water=False,
+    ),
+    "dw676-suprasl-02": Region(
+        id="dw676-suprasl-02", title="DW676 — Wygoda → Supraśl, odcinek 2", candidate="DW676_etap4",
+        bbox=(781067, 597247, 783115, 599295), origin=(782091, 598271),
+        teryt_powiat="2002", teryt_powiat_extra=('2061',),
+        status="WORKING_ASSUMPTION (etap 4, ADR 0203, komórka (2,1))", water=False,
+    ),
+    "dw676-suprasl-03": Region(
+        id="dw676-suprasl-03", title="DW676 — Wygoda → Supraśl, odcinek 3", candidate="DW676_etap4",
+        bbox=(783115, 597247, 785163, 599295), origin=(784139, 598271),
+        teryt_powiat="2002", teryt_powiat_extra=('2061',),
+        status="WORKING_ASSUMPTION (etap 4, ADR 0203, komórka (3,1))", water=False,
+    ),
+    "dw676-suprasl-04": Region(
+        id="dw676-suprasl-04", title="DW676 — Wygoda → Supraśl, odcinek 4", candidate="DW676_etap4",
+        bbox=(783115, 599295, 785163, 601343), origin=(784139, 600319),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 4, ADR 0203, komórka (3,2))", water=False,
+    ),
+    "dw676-suprasl-05": Region(
+        id="dw676-suprasl-05", title="DW676 — Wygoda → Supraśl, odcinek 5", candidate="DW676_etap4",
+        bbox=(785163, 599295, 787211, 601343), origin=(786187, 600319),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 4, ADR 0203, komórka (4,2))", water=False,
+    ),
+    "dw676-suprasl-06": Region(
+        id="dw676-suprasl-06", title="DW676 — Wygoda → Supraśl, odcinek 6", candidate="DW676_etap4",
+        bbox=(787211, 599295, 789259, 601343), origin=(788235, 600319),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 4, ADR 0203, komórka (5,2))", water=False,
+    ),
+    "dw676-suprasl-07": Region(
+        id="dw676-suprasl-07", title="DW676 — Wygoda → Supraśl, odcinek 7", candidate="DW676_etap4",
+        bbox=(787211, 601343, 789259, 603391), origin=(788235, 602367),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 4, ADR 0203, komórka (5,3))", water=False,
+    ),
+    "dw676-suprasl-08": Region(
+        id="dw676-suprasl-08", title="DW676 — Wygoda → Supraśl, odcinek 8", candidate="DW676_etap4",
+        bbox=(789259, 601343, 791307, 603391), origin=(790283, 602367),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 4, ADR 0203, komórka (6,3))", water=True,
+    ),
     "dw669-bacieczki": Region(
         id="dw669-bacieczki",
         title="DW669 — Bacieczki, Narodowych Sił Zbrojnych",

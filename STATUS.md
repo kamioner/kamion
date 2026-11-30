@@ -733,3 +733,6 @@ Następny krok lidera: Get-Content ../../../artifacts/codex-audio-regen-s25/WYNI
 ## codex-etap4-plan-s25 · rozpoznanie
 Pomiar lokalny wskazuje 8 komórek osi i 11 159 m poza Wygodą. Koniec na zjeździe z mostu w Supraślu.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-etap4-plan-s25/definicje.py.
+
+Etap 4: dodano 8 definicji, kolejkę i 8 przejść od Wygody. Koniec ostatniej trasy wewnątrz kafla przy zjeździe z mostu.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-etap4-plan-s25/arkusze.py
