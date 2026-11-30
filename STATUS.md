@@ -698,3 +698,5 @@
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m mypy --python-version 3.12 --ignore-missing-imports --follow-imports=silent --explicit-package-bases --disable-error-code import-untyped tools/worldgen tools/ui scripts`
 - codex-pylint-worldgen-s25 — bramki GIS 62/62 po przywróceniu metadanych. Dwie regresje DK19 wykazały IndexError przy pustym maxweight; dodano obsługę pustej wartości w obu narzędziach.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_dk19_qa_s24.py tests/gis/test_static_audit_cli.py tools/worldgen/tests/test_determinism_0173.py tests/gis/test_effective_graph_readers.py`
+- codex-pylint-worldgen-s25 — końcowe GIS 62/62 i testy celowane 43/43. Ruff 665 → 664. Lekki mypy sprawdził 302 pliki, identyczne 500 uwag w 92 plikach przed i po. Raport i logi w artifacts/codex-pylint-worldgen-s25.
+  Następny krok lidera: `git log --oneline ee4fb1023..codex-pylint-worldgen-s25`
