@@ -752,3 +752,5 @@ Weryfikacja: 109 testów + 1 dodatkowy test --derive zaliczone; dowody i WYNIKI.
 GUGiK etap 4: przed pobraniem brakuje 14 godeł NMT i 14 ORTO. Wszystkie paczki powiatowe oznaczone lokalnie. Następny krok: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/pozyskaj.py
 
 GUGiK etap 4: HEAD potwierdził 28 plików, 1 102 825 295 B. Dodano asercje odbioru danych do testu etapu. Cztery zestawy budżetowe: 63 passed. Po pobraniu: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/weryfikuj.py
+
+Pobrano 28 arkuszy, potwierdzono sumy SHA-256 i CRC sześciu dotychczasowych ZIP. Następny krok: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/pokrycie.py
