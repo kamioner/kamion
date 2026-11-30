@@ -2518,7 +2518,7 @@
     "z_max_evrf2007": 164.16,
     "z_min_evrf2007": 142.98
    },
-   "bytes": 10558528,
+   "bytes": 10558524,
    "file": "Data/raw/derived/dk65-11/world/chunk_3_0.glb",
    "forest_cells": [
     {
@@ -2591,7 +2591,7 @@
    "low": {
     "bytes": 5604500,
     "file": "Data/raw/derived/dk65-11/world/chunk_3_0.low.glb",
-    "sha256": "4af7a229bb1c436a41c575939c3421460c2ced82f2711bcb4fcb2bc8c1622841"
+    "sha256": "6bc8cd8e1bef2afef049d8554be3377da040dbdd9e416ccb0eb5e7afb8db0d92"
    },
    "materials": [
     "chimney_brick",
@@ -2613,7 +2613,7 @@
     "verge_tufts",
     "window_sill"
    ],
-   "sha256": "5deeb47b628230f5b759637c5c182328c638938ae666f461e5278d4c1ae3174d",
+   "sha256": "84c91c9433f195e4c1685ce2fa7d92a0fc081c52fe20f31dcb917d642dc2466b",
    "triangles": {
     "banks": 10141,
     "banks_low": 0,
@@ -9778,7 +9778,7 @@
     "z_max_evrf2007": 141.97,
     "z_min_evrf2007": 128.63
    },
-   "bytes": 10399416,
+   "bytes": 10399420,
    "file": "Data/raw/derived/dk65-11/world/chunk_7_7.glb",
    "forest_cells": [
     {
@@ -9921,9 +9921,9 @@
     "sha256": "76f8e37fd1ba8ebb0c163e1cfb5a459ce523052aa41a03f03133bc058b665bf2"
    },
    "low": {
-    "bytes": 5922508,
+    "bytes": 5922512,
     "file": "Data/raw/derived/dk65-11/world/chunk_7_7.low.glb",
-    "sha256": "0bacb60cb83bac3c651ae106e60c8fcc215ebe68a7e3afc5518ddc32d5e8bad1"
+    "sha256": "a32e9ab627d91786ff8e644bbc7ba20881a10aafa1d508651e86da55c100632b"
    },
    "materials": [
     "canopy_steel",
@@ -9951,7 +9951,7 @@
     "terrain_grass",
     "window_sill"
    ],
-   "sha256": "9d5ce7cb787789ef8965def3c91c24e8182aab0a0bf1dde5f792f763814608bd",
+   "sha256": "f59e82b8d07f4f202ff367107595536ddde5c367a5b8d2f2a6d18d9de802a33d",
    "triangles": {
     "buildings": 3767,
     "buildings_lod1": 601,
@@ -12586,9 +12586,7 @@
     1.0
    ],
    "rough": 0.97,
-   "shader": "Kamion/World PlotKit",
-   "texture": "hedge_shell_berberis",
-   "vertex_color": true
+   "texture": "hedge_shell_berberis"
   },
   "hedge_shell_hornbeam": {
    "alpha_cutoff": 0.5,
@@ -12628,9 +12626,7 @@
     1.0
    ],
    "rough": 0.97,
-   "shader": "Kamion/World PlotKit",
-   "texture": "hedge_sprig_berberis",
-   "vertex_color": true
+   "texture": "hedge_sprig_berberis"
   },
   "hedge_sprig_hornbeam": {
    "alpha_cutoff": 0.5,
@@ -13037,6 +13033,21 @@
    ],
    "splash_h": 0.25,
    "texture_set": "granite_honed_tint"
+  },
+  "monument_notice": {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "facade_tint": true,
+   "rough": 0.9,
+   "set_tile": true,
+   "sky_occ": [
+    0.5,
+    0.0
+   ],
+   "texture_set": "plaster"
   },
   "monument_sandstone": {
    "color": [
@@ -15255,6 +15266,7 @@
     0.31854678
    ],
    "rough": 0.45,
+   "set_tile": true,
    "texture_set": "box_panel"
   },
   "trailer_chassis": {
