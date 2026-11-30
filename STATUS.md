@@ -751,3 +751,5 @@ Macierz GLB obejmuje 54 kafle × 2 tiery × A/B, 119 testów przeszło. Następn
 Zapisano raport z testów i modelu GLB; Unity skompilowało kod i zbudowało kabinę, 384 pliki obu regionów zgodne z SHA w manifestach. Następny krok: pwsh artifacts/codex-city-budget-b-s25/compare.ps1
 
 Bojary A: import 64 chunków i oba kadry High zapisane; E=-414,926 m, N=717,524 m, kurs 118,409°. Następny krok kontrolny: Get-ChildItem artifacts/codex-city-budget-b-s25 -Recurse -Filter stats.txt
+
+B+C ukończone w edytorze: 8/8 PNG, cztery pary PASS, 119 testów PASS. Player po B wymaga ponownego pomiaru. Następny krok lidera: git diff 2ea11d825^...codex-city-budget-b-s25 --stat

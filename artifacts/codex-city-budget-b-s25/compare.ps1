@@ -12,6 +12,8 @@ foreach ($mode in $Modes) {
         New-Item -ItemType Directory -Force $dir | Out-Null
         & pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner $owner
         if ($LASTEXITCODE) { throw 'Brak slotu' }
+        $settings = Join-Path $ProjectPath 'ProjectSettings/QualitySettings.asset'
+        $originalSettings = [IO.File]::ReadAllBytes($settings)
         try {
             while (Test-Path $phone) { Start-Sleep 60 }
             $log = Join-Path $dir 'import.log'
@@ -35,6 +37,7 @@ foreach ($mode in $Modes) {
                 if ($LASTEXITCODE) { throw "Render $mode $tile $sky" }
             }
         } finally {
+            [IO.File]::WriteAllBytes($settings, $originalSettings)
             & pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $owner
         }
     }
