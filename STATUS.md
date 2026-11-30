@@ -741,3 +741,6 @@ Odczytano zasady i wyznaczono 18 scaleń od 10:00. Następny krok: git diff 052b
 
 ### codex-review-aft-s25 — ustalenia
 192 testy przeszły. Zapisano reprodukcje eksportera i diagnostyki regionów oraz dwa ustalenia dotyczące jawnego importu audio. Następny krok: Get-Content artifacts/codex-review-aft-s25/REVIEW.md.
+
+### codex-review-aft-s25 — raport końcowy
+Gotowe REVIEW.md, WYNIKI.md i cztery logi. Następny krok lidera: git show codex-review-aft-s25:artifacts/codex-review-aft-s25/REVIEW.md.
