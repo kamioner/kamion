@@ -710,3 +710,6 @@
 
 - codex-etap1-plan-s25 — zapisano plan VQA i specyfikację zlecenia kończącego się przed mostem. Szybka walidacja i cztery bramki GIS 87/87. Graf streamingu i katalog przeszły kontrolę zgodności.
   Następny krok: `Get-Content Data/Plans/d67-etap1/PLAN.md`
+
+- codex-etap1-plan-s25 — opublikowano WYNIKI.md i 13 plików dowodowych w centralnych artifacts; kopie sprawdzono skrótami SHA-256. Obejrzano PNG mapy planu. Odbiór High clear/overcast czeka na sceny po zakończeniu pomiarów #11.
+  Następny krok lidera: `Import-Csv Data/Plans/d67-etap1/arkusze.csv | Where-Object status -eq DO_POZYSKANIA`
