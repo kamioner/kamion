@@ -688,3 +688,6 @@
 
 - codex-adr-index-s25 — zinwentaryzowano 331 ADR-ów, 3 kolizje numerów i 30 luk. W starym indeksie jest 273 pozycji i zakres kończy się wartością None. Sprawdzono 283 rzeczywiste linki względne ADR i owner, wszystkie mają cel; osobno sprawdzane są ścieżki zapisane jako tekst.
   Następny krok: `code tools/docs/adr_index.py docs/adr/README.md`
+
+- codex-adr-index-s25 — generator odtworzył 331 wierszy dla zakresu 0001–0356, rozpoznaje 0201b, szkic bez numeru oraz jawne kolizje. Sprawdzono, że --check zwraca 1 dla starego indeksu i 0 po regeneracji.
+  Następny krok: `git diff -- docs/adr docs/owner`
