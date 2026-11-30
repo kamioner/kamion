@@ -2,9 +2,10 @@
 
 import json
 import math
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from statistics import median
+
 
 import matplotlib
 matplotlib.use("Agg")
@@ -168,7 +169,7 @@ def metrics(line, segments, endnodes, layers):
             unnumbered[s["id"]] += s["m"]
     return dict(
         m=round(line.length), new_m=round(fresh.length), from_xy=point(line.coords[0]), to_xy=point(line.coords[-1]),
-        endnodes=endnodes, n=len(minimal), n300=len(landscape), cells=list(minimal),
+        endnodes=endnodes, n=len(minimal), n300=len(landscape), cells=list(minimal), cells300=list(landscape),
         seam=[point(p.coords[0]) for p in sh.get_parts(line.intersection(EXISTING.boundary)) if p.geom_type == "Point"],
         tags_new={k: {v: round(m) for v, m in c.items() if m >= 0.5} for k, c in tags.items()},
         other_ways={k: round(v) for k, v in unnumbered.items()},
@@ -179,11 +180,16 @@ def metrics(line, segments, endnodes, layers):
 
 
 def draw(lines, places):
+    places = dict(places)
+    for ref, names in LABELS.items():
+        for name, _, x, y, _ in sorted(DATA[ref]["places"], key=lambda p: p[4], reverse=True):
+            if name in names:
+                places[name] = (x, y)
     fig, axs = plt.subplots(2, 2, figsize=(9.6, 8.4), dpi=100)
     fig.patch.set_facecolor("#f5f4ef")
     colors = {"676":"#087369", "678":"#265d9f", "669":"#a13d28", "670":"#75468a"}
-    nudges = {"Jaroszówka": (2,10), "Ogrodniczki": (0,6), "Supraśl": (0,8),
-              "Wysokie Mazowieckie": (30,7), "Niewodnica Korycka": (-15,14),
+    nudges = {"Jaroszówka": (2,10), "Ogrodniczki": (10,-11), "Supraśl": (0,8),
+              "Wysokie Mazowieckie": (32,-9), "Niewodnica Korycka": (-25,14),
               "Baciuty": (-1,-11), "Kleosin": (-2,-11), "Łupianka Stara": (1,6),
               "Bacieczki": (0,6), "Nowe Miasto": (1,7), "Osowiec-Twierdza": (2,7),
               "Goniądz": (1,-11), "Suchowola": (13,-11), "Karpowicze": (-4,7), "Mońki": (1,-9), "Chworościany": (0,-11)}
@@ -213,7 +219,8 @@ def draw(lines, places):
                             fontsize=7, ha="center", color="#202824", zorder=5)
         ax.set(xlim=(xmin-pad,xmax+pad), ylim=(ymin-pad,ymax+pad), aspect="equal")
         scale = 2000 if ref == "669" else 10000
-        bx, by = xmin-pad*.75, ymin-pad*.74
+        bx = xmax+pad*.75-scale if ref == "678" else xmin-pad*.75
+        by = ymin-pad*.74
         ax.plot([bx,bx+scale],[by,by],c="#343b37",lw=1.4)
         ax.annotate(f"{scale//1000} km", (bx,by), xytext=(0,3), textcoords="offset points", fontsize=8)
         ax.text(.97,.91,"N ↑",ha="right",transform=ax.transAxes,fontsize=8)
@@ -257,6 +264,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--rysuj"]:
+        saved = json.loads((OUT / "korytarze-pomiar.json").read_text(encoding="utf-8"))
+        lines = {key: sh.LineString(saved[key]["xy"]) for key in RUNS}
+        draw(lines, saved["places_xy"])
+    else:
+        main()
 
 

@@ -696,3 +696,5 @@
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 4. GIS: 61 zaliczonych, 1 niezaliczony (83,22 s). Niezgodność spec_sha256 w test_asset_matches_spec występuje na plikach identycznych z bazą zadania (test, specyfikacja i meta mają te same bloby Git).
 - Następny krok: `Get-Content artifacts/codex-road-dw-local-s25/WYNIKI.md`
+- Krok 5. Zamknięto raport WYNIKI.md i ranking czterech DW. Pilot DW676 do Supraśla to 11,16 km nowej osi, 8/11 komórek i 0,8–1,6 h szacowanego czasu kolejki dla 8 komórek. Obejrzano końcowy PNG, a kopie wszystkich siedmiu plików dowodowych w katalogu właściciela sprawdzono po SHA-256.
+- Następny krok (lider): `(Get-Content artifacts/codex-road-dw-local-s25/korytarze-pomiar.json -Raw | ConvertFrom-Json).'676_suprasl' | Select-Object new_m,n,n300,cells,cells300`
