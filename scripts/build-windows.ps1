@@ -97,16 +97,6 @@ $exePath = Join-Path $outDir 'Kamion.exe'
 
 # ---------------------------------------------------------------- build
 if (-not $SkipBuild) {
-    $audioManifest = Join-Path $RepoRoot 'art-source/audio/generated/manifest.json'
-    if (-not (Test-Path $audioManifest)) {
-        if (Get-Command uv -ErrorAction SilentlyContinue) {
-            Write-Host 'audio: art-source/audio/generated missing -> uv run python render_all.py'
-            Push-Location (Join-Path $RepoRoot 'tools/audio')
-            try { & uv run python render_all.py --no-previews 2>&1 | Out-File (Join-Path $LogsDir "audio-render-$ts.log") -Encoding utf8 }
-            finally { Pop-Location }
-            if (-not (Test-Path $audioManifest)) { Write-Warning "audio render failed (log artifacts/logs/audio-render-$ts.log) - the player will be silent" }
-        } else { Write-Warning 'uv not found: cannot render vehicle audio - the player will be silent' }
-    }
     $log = Join-Path $LogsDir "build-win-$ts.log"
     $unityArgs = @('-executeMethod', 'Game.Editor.Build.BuildCommands.BuildWindowsPlayer', '-buildOutput', $exePath)
     if ($Development) { $unityArgs += '-development' }

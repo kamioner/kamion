@@ -11,7 +11,7 @@ namespace Game.Editor.Audio
     /// <summary>
     /// Builds the vehicle audio assets from tools/audio's output (docs/AUDIO_DESIGN.md §5 "Import do Unity"):
     /// reads art-source/audio/generated/manifest.json, copies the WAVs into Assets/_Project/Audio/Generated/Clips
-    /// (gitignored; the Library caches the compressed imports), and writes four <see cref="EngineSoundBank"/>s plus a
+    /// (tracked; Library caches the compressed imports), and writes four <see cref="EngineSoundBank"/>s plus a
     /// <see cref="VehicleAudioLibrary"/> into Assets/_Project/Audio/Generated/Resources/VehicleAudio.
     /// Import settings (<see cref="VehicleAudioPostprocessor"/>): ADPCM, Compressed In Memory for the engine loops
     /// (≈ 13 MB RAM), Decompress On Load for short one-shots, preload on, mono, original 48 kHz.
@@ -47,15 +47,13 @@ namespace Game.Editor.Audio
             if (Application.isBatchMode) EditorApplication.Exit(exit);
         }
 
-        /// <summary>Imports when the library asset is missing or older than the manifest. Returns true when the library exists afterwards.</summary>
-        public static bool ImportIfNeeded()
+        /// <summary>Player builds consume the committed, mastered vehicle bank. ImportBatch is the authoring entry point.</summary>
+        public static void RequireLibraryForBuild()
         {
-            GpsVoiceImporter.ImportIfNeeded();   // ADR 0328: GPS voice bank (independent of the vehicle library)
-            string lib = Path.Combine(EditorTools.ProjectRoot, ResourcesDir, "VehicleAudioLibrary.asset");
-            if (!File.Exists(ManifestPath)) return File.Exists(lib);
-            if (File.Exists(lib) && File.GetLastWriteTimeUtc(lib) >= File.GetLastWriteTimeUtc(ManifestPath)
-                && (!File.Exists(ElevenLabsManifestPath) || File.GetLastWriteTimeUtc(lib) >= File.GetLastWriteTimeUtc(ElevenLabsManifestPath))) return true;
-            return Import();
+            GpsVoiceImporter.ImportIfNeeded();
+            string path = ResourcesDir + "/VehicleAudioLibrary.asset";
+            if (AssetDatabase.LoadAssetAtPath<VehicleAudioLibrary>(path) == null)
+                throw new FileNotFoundException("Missing vehicle audio library. Restore the committed audio assets.", path);
         }
 
         [MenuItem("Kamion/Audio/Import vehicle audio (tools/audio manifest)")]

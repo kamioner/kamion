@@ -717,3 +717,6 @@
 ## codex-audio-regen-s25 — diagnoza
 Log build-win-20261130-112514 potwierdza ImportIfNeeded i kopię 209 WAV w kroku Build. Diff HEAD pokazuje 33 WAV i zmianę licznika 69 → 87.
 Następny krok: git diff -- game/Assets/_Project/Editor/Audio/VehicleAudioImporter.cs.
+
+Build Windows i Android pobierają śledzoną bibliotekę z AssetDatabase. Brak biblioteki przerywa build. Jawny import autorski pozostaje dostępny.
+Następny krok: & ../../../scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist/test_vehicle_audio_build.py
