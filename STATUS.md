@@ -748,3 +748,4 @@ P2: jawny import zgłasza wyjątek przy braku manifestu i porównuje SHA-256 WAV
 P3: --derive liczy granice z punktów autorskich; sprawdzono 58 regionów. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 P3: dodano test diagnostyki --derive dla DK65. Następny krok: Get-Content artifacts/codex-route-points-s25/pytest.txt -Tail 5
 Weryfikacja: 109 testów + 1 dodatkowy test --derive zaliczone; dowody i WYNIKI.md w artifacts/codex-route-points-s25. Następny krok lidera: git show 559773193
+Etap 3 GUGiK: przygotowano pobieranie według etapu 1 dla powiatu 2004 i arkuszy DK65. Następny krok: cmd /c ../../../scripts/cli-jobs/wgpy.cmd artifacts/codex-gugik-etap3-s25/pozyskaj.py
