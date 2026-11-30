@@ -713,3 +713,19 @@
 
 - codex-etap1-plan-s25 — opublikowano WYNIKI.md i 13 plików dowodowych w centralnych artifacts; kopie sprawdzono skrótami SHA-256. Obejrzano PNG mapy planu. Odbiór High clear/overcast czeka na sceny po zakończeniu pomiarów #11.
   Następny krok lidera: `Import-Csv Data/Plans/d67-etap1/arkusze.csv | Where-Object status -eq DO_POZYSKANIA`
+
+## codex-audio-regen-s25 — diagnoza
+Log build-win-20261130-112514 potwierdza ImportIfNeeded i kopię 209 WAV w kroku Build. Diff HEAD pokazuje 33 WAV i zmianę licznika 69 → 87.
+Następny krok: git diff -- game/Assets/_Project/Editor/Audio/VehicleAudioImporter.cs.
+
+Build Windows i Android pobierają śledzoną bibliotekę z AssetDatabase. Brak biblioteki przerywa build. Jawny import autorski pozostaje dostępny.
+Następny krok: & ../../../scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist/test_vehicle_audio_build.py
+
+Regresja sprawdza obie metody wykonujące build; 65 testów przeszło, w tym cztery pliki budżetowe. 15 cofnięć masteringu i 18 różnic zapisu PCM potwierdzono SHA-256.
+Następny krok: Get-Content artifacts/codex-audio-regen-s25/WYNIKI.md
+
+Utrwalono serializację Unity dla 8 .wav.meta zaimportowanych w TruckBuild. git diff --ignore-space-at-eol potwierdza brak zmian ustawień i GUID.
+Następny krok: git diff HEAD^ HEAD --ignore-space-at-eol -- '*.wav.meta'
+
+Raport, patch i dowody są w artifacts/codex-audio-regen-s25 (kopia w głównym katalogu dowodów). Budżety i regresja: 65 passed.
+Następny krok lidera: Get-Content ../../../artifacts/codex-audio-regen-s25/WYNIKI.md

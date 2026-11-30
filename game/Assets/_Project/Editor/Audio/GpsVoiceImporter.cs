@@ -11,7 +11,7 @@ namespace Game.Editor.Audio
     /// Builds the GPS voice bank (ADR 0328) from Assets/_Project/Audio/Voice/gps_manifest.json (tools/audio/gps/process_pack.py):
     /// one <see cref="NavVoiceBank"/> entry per manifest clip (key GPS_Bxx #i -> AudioClip under Audio/Voice/Gps, WAVs in git
     /// via LFS), written to Assets/_Project/Audio/Generated/Resources/GpsVoice/NavVoiceBank.asset (gitignored). Called by
-    /// <see cref="VehicleAudioImporter.ImportIfNeeded"/> before every build. Batchmode:
+    /// <see cref="VehicleAudioImporter.RequireLibraryForBuild"/> before every build. Batchmode:
     /// -executeMethod Game.Editor.Audio.GpsVoiceImporter.ImportBatch
     /// </summary>
     public static class GpsVoiceImporter

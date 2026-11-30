@@ -74,9 +74,7 @@ namespace Game.Editor.Build
                 return 2;
             }
 
-            // Vehicle audio: generated WAVs are not in git; import them when present (build-android.ps1 renders them if missing).
-            bool audio = Game.Editor.Audio.VehicleAudioImporter.ImportIfNeeded();
-            Debug.Log(audio ? "[BUILD] vehicle audio library present" : "[BUILD] WARNING: no vehicle audio (art-source/audio/generated missing) - the APK will be silent");
+            Game.Editor.Audio.VehicleAudioImporter.RequireLibraryForBuild();
 
             int sceneExit = ComposeBuildScenes(EditorTools.HasArg("-worldHigh"), out var scenes);
             if (sceneExit != 0) return sceneExit;
@@ -179,8 +177,7 @@ namespace Game.Editor.Build
                 return 2;
             }
 
-            bool audio = Game.Editor.Audio.VehicleAudioImporter.ImportIfNeeded();
-            Debug.Log(audio ? "[BUILD] vehicle audio library present" : "[BUILD] WARNING: no vehicle audio (art-source/audio/generated missing) - the player will be silent");
+            Game.Editor.Audio.VehicleAudioImporter.RequireLibraryForBuild();
 
             bool worldHigh = !EditorTools.HasArg("-worldLow");
             int sceneExit = ComposeBuildScenes(worldHigh, out var scenes);
