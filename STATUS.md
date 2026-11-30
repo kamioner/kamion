@@ -775,3 +775,5 @@ Następny krok lidera po integracji: pwsh artifacts/regen-wave-19-s25/chain.ps1 
 Etap 6 — ustalono oś z pomiary.json (47,80 km łącznie), bazę monki i dojazd etapu 3. Następny krok: 'cmd /c ../../../scripts/cli-jobs/wgpy.cmd artifacts/codex-etap6-plan-s25/plan.py'.
 
 Etap 6 — 21 definicji, 30 szwów, kolejka i inwentarze OSM/GUGiK. Następny krok: cmd /c ../../../scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_d67_etap6.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Etap 6 — 113 testów zielonych, raport i dowody gotowe. Następny krok lidera: git diff main...codex-etap6-plan-s25 -- Data/Plans/d67-etap6 Data/build_regions.d67-etap6.json tools/worldgen/regions.py

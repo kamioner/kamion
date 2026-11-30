@@ -55,3 +55,19 @@ def test_region_contract_and_data():
         assert {s["produkt"] for s in rows("arkusze.csv") if s["region"]==rid} == {"NMT","ORTO","NMPT"}
         assert any(p["region"]==rid for p in rows("paczki-powiatowe.csv"))
     assert rows("zlecenia.csv") and rows("hgv.csv")
+
+
+def test_visits_cover_measured_axis():
+    from shapely.geometry import LineString
+    source = ROOT/"artifacts/codex-road-synthesis-s25/pomiary.json"
+    route = next(r for r in json.loads(source.read_text("utf8"))["routes"] if r["label"]=="DW670")
+    line = LineString(route["point_chain"])
+    visits = rows("przejazd.csv")
+    assert float(visits[0]["od_m"]) == 0
+    assert abs(float(visits[-1]["do_m"])-line.length) < 0.001
+    for v in visits:
+        for column,prefix in (("od_m","start"),("do_m","koniec")):
+            measured = line.interpolate(float(v[column])).coords[0]
+            assert math.dist(measured,[float(v[prefix+"_E"]),float(v[prefix+"_N"])]) < 0.001
+    short = ROOT/"Data/Regions/dw670-12/route_endpoints.json"
+    assert json.loads(short.read_text("utf8"))["no_standalone_start"]

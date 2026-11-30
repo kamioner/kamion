@@ -20,3 +20,11 @@ Siatka ADR 0203 ma bok 2048 m. Spośród 29 komórek osi wykorzystujemy monki i 
 [zlecenia.csv](zlecenia.csv) wskazuje wewnętrzne punkty obrysów gospodarstw i terenów przemysłowych do 500 m od osi (WORKING_VALUE). Proponowane zlecenie rolnicze to odbiór zboża w gospodarstwie i dostawa do placu po potwierdzeniu funkcji odbiorcy. Dobór bramy, miejsca rozładunku i promienia zawracania wymaga przejazdu zestawem. [hgv.csv](hgv.csv) identyfikuje tagi dostępu i gabarytów węzłów i dróg highway do 100 m od osi, w tym dróg bocznych. Odległość zero może oznaczać skrzyżowanie. Przed aktywacją oferty zweryfikować kierunek, relacje zakazów skrętu, oznakowanie i ograniczenia obu dojazdów. Dopuszczalność przejazdu HGV pozostaje UNVERIFIED.
 
 Po pomiarach buildu #11 i uzupełnieniu danych lider zajmuje slot heavy. Sprawdzić przejazd w obu kierunkach przez powtórzone kafle, przejazd kolejowy i dojazdy do placów. Porównać ujęcia High clear i overcast na szwie DK65/DW670, na podejściu do Goniądza oraz przy włączeniu w DK8. Ocenić ciągłość nawierzchni, teren i wodę, obejrzeć PNG i zmierzyć budżet klatki przed rejestracją scen.
+
+### Wyniki audytu przy wyborze pierwszego zlecenia
+
+Na DK65 lokalny PBF oznacza odcinki m.in. 98072434 i 272699574 wartością maxaxleload=10 (ton na oś). Droga 282801635 ma maxaxleload=11.5. Ways 1442034068 i 1442034069 z access=no przecinają oś w rzucie. Sprawdzić topologię przed trasowaniem. W pasie audytu nie znaleziono tagów maxweight, maxheight ani hgv. Kandydat na próbne zlecenie powrotne to gospodarstwo 1506884917 przy końcu trasy → teren przemysłowy 514024605. Typ ładunku i profil odbiorcy pozostają do potwierdzenia. Krótki dw670-12 (100,87 m osi) służy wyłącznie do streamingu.
+
+## Odtworzenie pomiarów offline
+
+W katalogu worktree uruchomić przez wgpy.cmd kolejno skrypty powiaty_osm.py, plan.py, hgv.py i zlecenia.py z artifacts/codex-etap6-plan-s25. Pierwszy zapisuje tymczasowy granice.json z lokalnego PBF. Generator planu odczytuje także cache GUGiK i polilinię syntezy. Zmiana migawki OSM lub zawartości cache wymaga ponownego pomiaru.

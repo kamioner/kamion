@@ -33,4 +33,3 @@ with (root/"Data/Plans/d67-etap6/hgv.csv").open("w",encoding="utf8",newline="") 
     writer = csv.writer(out,lineterminator="\n")
     writer.writerow(["typ","osm_id","ref","tag","wartość","odległość_od_osi_m"])
     writer.writerows(rows)
-

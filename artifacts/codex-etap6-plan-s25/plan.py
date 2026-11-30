@@ -167,7 +167,8 @@ for (i,j),rid in tiles.items():
     (folder/"region.yaml").write_text(yaml.safe_dump(data,allow_unicode=True,sort_keys=False,width=160),encoding="utf8")
     write_json(folder/"route_endpoints.json",dict(description=title,provenance="authored_override; pomiary.json DW670, © OpenStreetMap contributors, ODbL 1.0",
                start_epsg2180=a,via_epsg2180=[part.interpolate(0.5,normalized=True).coords[0]],end_epsg2180=b,
-               confidence="UNVERIFIED — przejazd zestawu po imporcie"))
+               confidence="UNVERIFIED — przejazd zestawu po imporcie",
+               **({"no_standalone_start": True, "no_standalone_start_note": "ADR 0231 — krótki odcinek, tylko streaming"} if part.length < 173 else {})))
     entries.append(f'    "{rid}": Region(\n        id="{rid}", title="{title}", candidate="L_dw670_etap6",\n'
                    f'        bbox={area.bounds}, origin={origin},\n        teryt_powiat="{counties[0]}", '
                    f'teryt_powiat_extra={counties[1:]!r},\n        status="{status}",\n    ),\n')
