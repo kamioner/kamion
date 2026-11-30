@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import math
+import pickle
 from pathlib import Path
 from statistics import median
 
@@ -12,6 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 import networkx as nx
+import numpy as np
 import osmium
 from pyproj import Transformer
 import rasterio
@@ -35,7 +37,7 @@ class Extract(osmium.SimpleHandler):
         self.rail = []
         self.features = []
         self.restrictions = []
-        self.counties = {}
+
 
     def node(self, n):
         if not n.tags or not n.location.valid():
@@ -53,14 +55,12 @@ class Extract(osmium.SimpleHandler):
 
     def way(self, w):
         t = dict(w.tags)
-        if not ({"highway", "railway", "waterway", "boundary"} & t.keys()):
+        if not ({"highway", "railway", "waterway"} & t.keys()):
             return
         refs = [(n.ref, n.lon, n.lat) for n in w.nodes if n.location.valid()]
         if len(refs) < 2:
             return
         in_window = any(22.32 <= x <= 23.05 and 53.10 <= y <= 53.73 for _, x, y in refs)
-        if t.get("boundary") == "administrative":
-            self.counties[w.id] = (refs, t)
         if not in_window:
             return
         pts = [PROJ.transform(x, y) for _, x, y in refs]
@@ -93,15 +93,15 @@ def graph_for(src, mode, banned=()):
         ref = t.get("ref")
         if wid in banned or h not in ROAD:
             continue
-        if mode == "65" and not (ref == "65" or h == "primary_link" or t.get("junction") == "roundabout"):
+        if mode == "65" and not (ref == "65" or h in {"primary", "primary_link"} or t.get("junction") == "roundabout"):
             continue
-        if mode == "671" and not (ref == "671" or h == "secondary_link" or t.get("junction") == "roundabout"):
+        if mode == "671" and not (ref == "671" or h in {"secondary", "secondary_link"} or t.get("junction") == "roundabout"):
             continue
-        if mode.startswith("local") and ref == "65":
+        if mode.startswith("local") and ref in {"65", "671"}:
             continue
         if t.get("access") in {"no", "private"} or t.get("motor_vehicle") in {"no", "private"} or t.get("hgv") in {"no", "private"}:
             continue
-        weight = 1
+        weight = 1 if mode.startswith("local") or ref == mode or t.get("junction") == "roundabout" else 6
         if mode == "local-main":
             weight = {"unclassified": 1.12, "residential": 1.7, "living_street": 2.0}.get(h, 1)
         if mode.startswith("local") and t.get("surface") in {"unpaved", "gravel", "dirt", "ground", "sand", "compacted"}:
@@ -206,14 +206,22 @@ def summary(src, edges, geometry, tiles):
     restrictions = [[rid,t,m] for rid,t,m in src.restrictions
                     if any(role == "via" and typ == "n" and ref in nodes for typ,ref,role in m)
                     and any(role=="from" and ref in route_ways for _,ref,role in m)]
-    return dict(km=round(geometry.length/1000,4), tags_m=tags, places=sorted(near_places),
+    landmarks = []
+    for nid,xy,t in src.features:
+        if not (t.get("name") and ({"historic", "tourism", "man_made"} & t.keys())):
+            continue
+        p = Point(xy)
+        if geometry.distance(p) < 450:
+            landmarks.append([round(geometry.project(p),1),round(geometry.distance(p),1),nid,t])
+    return dict(landmarks=sorted(landmarks), km=round(geometry.length/1000,4), tags_m=tags, places=sorted(near_places),
                 junctions=sorted(points), structures=sorted(structures), crossings=sorted(surroundings),
                 existing_tiles=intersections, new_tiles=sorted(missing,key=lambda x:x[3]),
                 seams=sorted(seams), restrictions=restrictions)
 
 def plot(src, routes, tiles, results):
-    fig, axes = plt.subplots(1,2, figsize=(12,8), layout="constrained")
-    for ax, keys in zip(axes,[["DK65 północ"],["DK65 Mońki–Knyszyn","DW671 do Tykocina","Łącznik A","Łącznik B"]]):
+    fig, axes = plt.subplots(1,3, figsize=(14,8), layout="constrained")
+    for ax, keys in zip(axes,[["DK65 północ"],["DK65 Mońki–Knyszyn","DW671 do Tykocina","Łącznik A","Łącznik B"],
+                               ["DK65 Mońki–Knyszyn","DW671 do Tykocina","Łącznik C"]]):
         region = unary_union([routes[k] for k in keys]).buffer(2100)
         for x in (src.water,src.rail):
             ax.add_collection(LineCollection([p for _,p,_ in x if LineString(p).intersects(region)],
@@ -228,10 +236,12 @@ def plot(src, routes, tiles, results):
             x,y = 776971+i*2048,595199+j*2048
             ax.plot(*box(x,y,x+2048,y+2048).exterior.xy,color="#a4967c",lw=.6,ls=":")
         for i,key in enumerate(keys):
-            ax.plot(*routes[key].xy,color=["#a52f24","#245576","#855c24","#71478b"][i],lw=2 if i<3 else 1.2,
+            ax.plot(*routes[key].xy,color={"DK65 północ":"#a52f24","DK65 Mońki–Knyszyn":"#245576","DW671 do Tykocina":"#227b7e",
+                                        "Łącznik A":"#a76310","Łącznik B":"#704295","Łącznik C":"#a34a2b"}[key],lw=2 if i<3 else 1.2,
                     ls="--" if i==3 else "-",label=key)
         named = {"Grajewo","Mońki","Knyszyn","Tykocin","Osowiec","Downary","Olszowa Droga","Ruda","Białaszewo",
-                 "Trzcianne","Krypno Kościelne","Kruszyn","Boguszewo","Giełczyn","Kulesze","Laskowiec","Zabiele"}
+                 "Trzcianne","Krypno Kościelne","Osowiec-Twierdza","Downary-Plac","Ciemnoszyje","Koszarówka",
+                 "Dziękonie","Morusy","Boguszewo","Strękowa Góra","Zawady","Kulesze-Chobotki","Laskowiec"}
         placed = set()
         for _,xy,t in src.places:
             if t["name"] in named and t["name"] not in placed and region.covers(Point(xy)):
@@ -253,7 +263,8 @@ def plot(src, routes, tiles, results):
         ax.text(x,y+270,"5 km",fontsize=8)
         ax.text(xmax-900,ymin+650,"↑ N",fontsize=9,ha="right")
     axes[0].set_title("Z Moniek w stronę Grajewa")
-    axes[1].set_title("Pętla z łącznikami do DW671")
+    axes[1].set_title("A i B · włączenie do DW671 od zachodu")
+    axes[2].set_title("C · dojście do Tykocina od południa")
     fig.suptitle("DK65 i pętla Mońki–Knyszyn–Tykocin", fontsize=17)
     fig.supxlabel("© OpenStreetMap contributors · wyciąg lokalny 2026-11-08 · EPSG:2180\n"
                   "Zielony: istniejący kafel · kropki: proponowana siatka · ×: przejazd kolejowy", fontsize=9)
@@ -266,9 +277,13 @@ def raster_coverage(tiles, results):
     errors = []
     for f in sorted(raw.rglob("*")):
         group = next((kind for kind in ("nmpt","nmt","orto") if f.relative_to(raw).parts[0].startswith(f"gugik-{kind}-")), None)
-        if not group or f.suffix.lower() not in ext:
+        if not group or (f.suffix.lower() not in ext and f.name != "dsm_1m.npz"):
             continue
         try:
+            if group == "nmpt" and f.name == "dsm_1m.npz":
+                with np.load(f) as dsm:
+                    candidates[group].append((box(*dsm["bbox"]), f.relative_to(raw).as_posix()))
+                continue
             with rasterio.open(f) as ds:
                 if ds.crs and ds.crs.to_epsg() != 2180:
                     from rasterio.warp import transform_bounds
@@ -298,7 +313,13 @@ def raster_coverage(tiles, results):
 
 def main():
     src = Extract()
-    src.apply_file(str(PBF),locations=True)
+    cache = OUT / "_osm-cache.pkl"
+    if cache.exists() and cache.stat().st_mtime >= PBF.stat().st_mtime:
+        src.__dict__.update(pickle.loads(cache.read_bytes()))
+    else:
+        src.apply_file(str(PBF),locations=True)
+        cache.write_bytes(pickle.dumps(src.__dict__))
+    print("Wycinek OSM:", len(src.ways), flush=True)
     dk = graph_for(src, "65")
     dw = graph_for(src, "671")
     dr = ref_nodes(dk,"65")
@@ -308,32 +329,44 @@ def main():
     kn = min(dr & wr, key=lambda n: math.dist(dk.nodes[n]["xy"],PROJ.transform(22.918,53.314)))
     # Begin DW671 at the same shared node and include the bridge and the market.
     ty = nearest(dw,(22.7709,53.2050),wr)
-    local = graph_for(src,"local-main")
+    local = graph_for(src, "local-main")
     join = dr & set(local)
-    mo_local = min(join,key=lambda n: math.dist(local.nodes[n]["xy"],dk.nodes[mo]["xy"]))
-    # Multi-source with a virtual terminal makes each eligible DW671 junction explicit.
-    end_candidates = {n for n in wr & set(local) if 600350 < local.nodes[n]["xy"][1] < 611000
-                      and any(e["tags"].get("ref")!="671" for e in local[n].values())}
-    local.add_node(-1)
-    for n in end_candidates:
-        # Include the onward DW671 distance to Tykocin when choosing the junction.
-        try:
-            d = nx.shortest_path_length(dw,n,ty,weight="cost")
-            local.add_edge(n,-1,cost=d)
-        except nx.NetworkXNoPath:
-            pass
-    pa = [local[u][v] for u,v in nx.utils.pairwise(nx.shortest_path(local,mo_local,-1,weight="cost")[:-1])]
-    # Alternative via the western county-road corridor, snapped to the local street network.
-    alt = graph_for(src,"local-main")
-    via = nearest(alt,(22.6812,53.3442))
-    pb1 = find_path(alt,mo_local,via)
-    for n in local.predecessors(-1):
-        alt.add_edge(n,-1,cost=local[n][-1]["cost"])
-    pb = pb1 + [alt[u][v] for u,v in nx.utils.pairwise(nx.shortest_path(alt,via,-1,weight="cost")[:-1])]
-    north = find_path(dk,mo,gr)
-    main_dk = find_path(dk,mo_local,kn)
-    edges = {"DK65 północ":north,"DK65 Mońki–Knyszyn":main_dk,"DW671 do Tykocina":find_path(dw,kn,ty),
-             "Łącznik A":pa,"Łącznik B":pb}
+    # Anchor at the accessible DK65 junction closest to central Mońki.
+    to_tykocin = nx.single_source_dijkstra_path_length(dw.reverse(copy=False), ty, weight="cost")
+    end_candidates = {n for n in wr & set(local) & to_tykocin.keys()
+                      if 600180 < local.nodes[n]["xy"][1] < 611000}
+
+    def connector_graph(candidates):
+        g = local.copy()
+        g.add_node(-1)
+        for n in sorted(candidates):
+            g.add_edge(n, -1, cost=to_tykocin[n])
+        return g
+
+    all_exits = connector_graph(end_candidates)
+    toward_dw = nx.single_source_dijkstra_path_length(all_exits.reverse(copy=False), -1, weight="cost")
+    distance_to_monki = lambda n: math.dist(local.nodes[n]["xy"], dk.nodes[mo]["xy"])
+    mo_local = min((n for n in join if n in toward_dw and nx.has_path(dk, n, kn)), key=distance_to_monki)
+
+    def connector(candidates):
+        g = connector_graph(candidates)
+        nodes = nx.shortest_path(g, mo_local, -1, weight="cost")[:-1]
+        return [local[u][v] for u, v in nx.utils.pairwise(nodes)]
+
+    krypno = {n for n in end_candidates if local.nodes[n]["xy"][1] > 608000}
+    # A separate approach on the south side of the Narew bridge.
+    bridge = src.ways[96942026][1]
+    south = {n for n in end_candidates if local.nodes[n]["xy"][1] < min(y for _,y in bridge)}
+    north = find_path(dk, mo, gr)
+    edges = {
+        "DK65 północ": north,
+        "DK65 Mońki–Knyszyn": find_path(dk, mo_local, kn),
+        "DW671 do Tykocina": find_path(dw, kn, ty),
+        "Łącznik A": connector(krypno),
+        "Łącznik B": connector(end_candidates),
+        "Łącznik C": connector(south),
+    }
+    print("Węzły Mońki/Knyszyn/Tykocin:", mo_local, kn, ty, flush=True)
     tiles = load_tiles()
     # North starts at the first exit from the union of existing tiles.
     full = line(north)
@@ -350,13 +383,30 @@ def main():
         if not trimmed:
             e["m"] = s-cut
             e["p"] = exit_pt
+            e["u"] = None
         trimmed.append(e)
     edges["DK65 północ"] = trimmed
     routes = {k:line(v) for k,v in edges.items()}
     results = {k:summary(src,edges[k],geom,tiles) for k,geom in routes.items()}
-    for k in ("Łącznik A","Łącznik B"):
+    for k in ("Łącznik A","Łącznik B","Łącznik C"):
         n = edges[k][-1]["v"]
-        results[k]["onward_km"] = round(line(find_path(dw,n,ty)).length/1000,4)
+        onward = find_path(dw, n, ty)
+        return_dw = find_path(dw, n, kn)
+        return_dk = find_path(dk, kn, mo_local)
+        full_loop = edges[k] + return_dw + return_dk
+        assert all(a["v"] == b["u"] for a,b in nx.utils.pairwise(full_loop))
+        assert full_loop[0]["u"] == full_loop[-1]["v"]
+        results[k]["onward_km"] = round(sum(e["m"] for e in onward)/1000,4)
+        results[k]["closed_loop_km"] = round(sum(e["m"] for e in full_loop)/1000,4)
+        results[k]["closed_loop_return"] = [round(sum(e["m"] for e in path)/1000,4) for path in (return_dw,return_dk)]
+        results[k]["dw671_join"] = [n, local.nodes[n]["xy"]]
+        results[k]["closed_loop_turn_restrictions"] = [
+            [rid,t,m] for rid,t,m in src.restrictions
+            if any((a["way"] in {ref for _,ref,role in m if role=="from"} and
+                    a["v"] in {ref for typ,ref,role in m if typ=="n" and role=="via"} and 
+                    ((b["way"] in {ref for _,ref,role in m if role=="to"}) == t.get("restriction","").startswith("no_")))
+                   for a,b in nx.utils.pairwise(full_loop))
+        ]
     queue = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\regen-wave-18-s25\queue-full.csv")
     with queue.open(encoding="utf-8-sig") as f:
         relevant = [r for r in csv.DictReader(f) if r["tile"].startswith(("dk65-monki-","dw671-tykocin-"))]
@@ -382,3 +432,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

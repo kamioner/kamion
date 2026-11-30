@@ -36,9 +36,8 @@ for county in ("2002", "2008"):
         layer = next(n for n in zf.namelist() if n.endswith("OT_ADJA_A.gpkg"))
     # Read the archive directly with GDAL. No extraction to Data/raw.
     admin = pyogrio.read_dataframe(f"/vsizip/{archive.as_posix()}/{layer}")
-    print(county, admin.columns.to_list(), admin.shape, flush=True)
-    fields = [c for c in admin.columns if any(s in c.lower() for s in ("rodz", "teryt", "nazw"))]
-    print(admin[fields].drop_duplicates().head(18).to_string(index=False),flush=True)
+    admin = admin[(admin["RODZAJ"] == "powiat") & (admin["IDENTYFIKATORTERYTJEDNOSTKI"] == county)]
+    assert len(admin) == 1, county
     if admin.crs.to_epsg() != 2180:
         admin = admin.to_crs(2180)
     counties[county] = unary_union(admin.geometry)

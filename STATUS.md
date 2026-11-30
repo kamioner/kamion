@@ -691,3 +691,6 @@
 
 - codex-road-dk65-north-s25 — zapisano skrypty pomiaru grafu OSM, szwów i rzeczywistego pokrycia lokalnych arkuszy oraz BDOT/LoD2. Trwa pierwszy przebieg.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts\codex-road-dk65-north-s25\pokrycie-wektorowe.py`
+
+- codex-road-dk65-north-s25 — pomiary OSM ukończone: 34,6648 km DK65 i 23 nowe pola. Trzy łączniki: 21,5714 / 29,9334 / 54,9130 km. Sprawdzono lokalne arkusze i obejrzano mapę 960 px.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
