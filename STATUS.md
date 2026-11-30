@@ -671,3 +671,17 @@
 - 2026-11-30T05:03:14 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
 - 2026-11-30T05:09:21 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
 - 2026-11-30T05:15:23 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+- codex-w18-gis2-s25 — przeczytano reguły i ADR 0033, 0089, 0188, 0221. Odczyt logu fali 18 potwierdził obie awarie oraz wspólny junction GLB.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_car_map_fields.py tests/gis/test_terrain_walls.py --tb=short`
+- codex-w18-gis2-s25 — mapy aut: 230 z 524288 pikseli osiąga sufit chropowatości. Test z odtworzeniem i obcięciem filmu przechodzi (1/1, błąd maks. 1,19e-7). Pliki źródłowe fali 18 i jej pierwszego rodzica są identyczne w tym zakresie.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w18-gis2-s25/glb-probe.py`
+- codex-w18-gis2-s25 — obejrzano przekroje High GLB dla czterech odcinków DDR w C i archiwalne High clear/overcast fali 18. Przekroje mają 0,713–2,161 m rozpiętości pionowej trójkątów oraz 39,4–59,7° nachylenia. Zmiana wymaga ograniczenia trawiastej skarpy i jawnej podpory przy braku miejsca.
+  Następny krok: `code tools/worldgen/streetscape/paved.py tests/gis/test_pavements_0237.py`
+- codex-w18-gis2-s25 — ograniczono skarpy DDR do progu ADR (36,87°) i 1,0 m rozpiętości pionowej trójkąta, z licem oporowym przy przekroczeniu. Dołożono odrębny licznik QA i regresję. Testy nawierzchni 42/42.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- codex-w18-gis2-s25 — pierwsza próba bramek 61/62. Specyfikacja wiaduktu z fali 18 ma nowy SHA, z którego generator fali zbudował GLB, ale commit fali nie zawierał aktualnego zasobu w art-source. Odtworzenie zasobu w tym worktree umożliwi pełną weryfikację bramek.
+  Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_viaduct.py -- --spec Data/Regions/bialystok-industrial-c/generated/landmarks/viaduct_biezenstwa.spec.json`
+- codex-w18-gis2-s25 — Blender odtworzył wiadukt z podpisaną specyfikacją fali 18. GLB jest bajtowo identyczny z istniejącym, LOD 11952 / 5100 / 1568, oba SHA zgodne z QA. Zmieniono wyłącznie wygenerowane metadane wiaduktu w art-source.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- codex-w18-gis2-s25 — bramki 62/62, testy celowane 44 PASS i 1 FAIL dla nieprzebudowanego raportu C. Zapisano raport, PNG, pomiary i listę 21 kafli w katalogu zadania.
+  Następny krok lidera po integracji i zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`
