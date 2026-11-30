@@ -1,24 +1,34 @@
 [CmdletBinding(SupportsShouldProcess)]
-param()
+param(
+    [ValidateRange(1, 5)][int]$Lanes,
+    [switch]$KeepWorkers
+)
 
 . "$PSScriptRoot/common.ps1"
 . "$PSScriptRoot/reimport-files.ps1"
+. "$PSScriptRoot/reimport-worktrees.ps1"
 
 # Prosty podział przy równej wadze importów. Wagi kolejki fali 16 mierzą GIS.
-$lanes = [ordered]@{ A = @(); B = @(); C = @(); D = @(); E = @() }
-for ($i = 0; $i -lt $fullQueue.Count; $i++) {
-    $key = @($lanes.Keys)[$i % $lanes.Count]
-    $lanes[$key] += $fullQueue[$i].tile
+$worktreeDir = Split-Path -Parent $waveRoot
+$freeBytes = Get-ReimportFreeBytes $worktreeDir
+$tileBytes = Get-ReimportTileBytes $waveRoot $fullQueue.tile
+$diskPlan = New-ReimportPlan $fullQueue.tile $tileBytes $freeBytes $Lanes
+$queues = $diskPlan.Queues
+foreach ($key in $queues.Keys) {
+    Write-Host ('{0} ({1} kafli, {2:N1} GiB): {3}' -f
+        $key, $queues[$key].Count, ($diskPlan.QueueBytes[$key] / 1GB), ($queues[$key] -join ', '))
 }
-foreach ($key in $lanes.Keys) {
-    Write-Host ("{0} ({1}): {2}" -f $key, $lanes[$key].Count, ($lanes[$key] -join ', '))
-}
-Write-Host 'Plan: PR.export / kontrola 54 kafli -> pięć osobnych projektów -> import Win64 Low+High z hashem wejścia -> publikacja pełnego zestawu ścieżek i bajtów.'
-if (-not $PSCmdlet.ShouldProcess("$($fullQueue.Count) kafle", 'Przygotuj bibliotekę i uruchom reimport')) { return }
+Write-Host ('Plan {0} kafli, {1} kolejek. Wolne {2:N1} GiB, szacunek na robotnika {3:N1} GiB (WORKING_VALUE), wymagane {4:N1} GiB z 40 GiB zapasu.' -f
+    $fullQueue.Count, $queues.Count, ($freeBytes / 1GB), ($diskPlan.WorkerBytes / 1GB), ($diskPlan.RequiredBytes / 1GB))
+if ($KeepWorkers) { Write-Host 'Po sukcesie checkouty zostaną zachowane.' }
+else { Write-Host 'Po sukcesie checkouty zostaną usunięte.' }
+Assert-ReimportSpace $freeBytes $diskPlan.WorkerBytes $queues.Count 'przed startem'
+if (-not $PSCmdlet.ShouldProcess("$($fullQueue.Count) kafli", 'Przygotuj bibliotekę i uruchom reimport Win64 Low+High')) { return }
 
 Initialize-WaveRuntime
 $lock = Enter-WaveLock 'reimport'
 try {
+    Assert-ReimportSpace (Get-ReimportFreeBytes $worktreeDir) $diskPlan.WorkerBytes $queues.Count 'po zajęciu blokady reimportu'
     if (-not (Test-Path -LiteralPath "$stateDir/final.checked")) { throw 'Najpierw zakończ final.ps1.' }
     if (git status --porcelain) { throw 'Do reimportu potrzebny jest czysty snapshot Git po finale.' }
     Assert-UnityClosed "$waveRoot/game"
@@ -67,47 +77,29 @@ try {
         }
     }
     # Te checkouty mają krótkie ścieżki, odrębne Library, pliki projektu i prywatne nakładki derived.
-    $worktreeDir = Split-Path -Parent $waveRoot
-    $sharedSeedPaths = @('Data/raw/cc0', 'art-source/world/cc0/_raw', 'art-source/world/megascans',
-        'art-source/truck/interior/export', 'Data/photos', 'game/Assets/_Generated.meta')
-    $sharedSeedPaths += @(Get-ChildItem -LiteralPath $generated -Force | Where-Object Name -NotIn 'World','World.meta' |
+    $sharedSeedPaths = $reimportPrivateInputs + $reimportSharedInputs + @('game/Assets/_Generated.meta')
+    $sharedSeedPaths += @(Get-ChildItem -LiteralPath $generated -Force | Where-Object Name -NE 'World' |
         ForEach-Object { "game/Assets/_Generated/$($_.Name)" })
     $sharedSeed = Get-WaveFingerprint $waveRoot $sharedSeedPaths
-    $jobs = foreach ($key in $lanes.Keys) {
-        $texturePaths = @($lanes[$key] | Where-Object { $_ -cne 'bialystok-industrial-c' } |
+    $preparedBytes = 0L
+    $jobs = foreach ($key in $queues.Keys) {
+        $texturePaths = @($queues[$key] | Where-Object { $_ -cne 'bialystok-industrial-c' } |
             ForEach-Object { "Data/raw/derived/$_/textures" })
         $textures = Get-WaveFingerprint $waveRoot $texturePaths @('vehicle_lod_details_*.png')
-        $seed = "$sharedSeed/$($libraryStamp.output)/$textures"
+        $seed = "sparse-v1/$($queues[$key] -join ',')/$sharedSeed/$($libraryStamp.output)/$textures"
         $seedId = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($seed)))
         $worker = Join-Path $worktreeDir "w18-$($revision.Substring(0, 8))-$key-$($seedId.Substring(0, 12))"
-        if (-not (Test-Path -LiteralPath $worker)) {
-            git -C $waveRoot worktree add --detach $worker $revision | Out-Host
-            if ($LASTEXITCODE) { throw "Nie udało się utworzyć $worker." }
-        }
-        $actual = git -C $worker rev-parse --show-toplevel HEAD
-        if ($LASTEXITCODE -or $actual.Count -ne 2 -or
-            [IO.Path]::GetFullPath($actual[0]) -ne $worker -or $actual[1] -ne $revision) {
-            throw "Nieprawidłowa rewizja lub checkout importera: $worker"
-        }
-        Assert-UnityClosed "$worker/game"
+        Assert-ReimportSpace (Get-ReimportFreeBytes $worktreeDir) $diskPlan.WorkerBytes $queues.Count "przed robotnikiem $key" $preparedBytes
+        Initialize-ReimportCheckout $waveRoot $worker $revision
         $seedMarker = "$run/$key-$seedId.seeded"
         $seedStamp = Read-WaveStamp $seedMarker
         if ($seedStamp.input -cne $seed -or $seedStamp.library -cne (Get-WorkerLibraryFingerprint $worker)) {
-            foreach ($rel in 'Data/raw/cc0', 'art-source/world/cc0/_raw', 'art-source/world/megascans',
-                'art-source/truck/interior/export', 'Data/photos') {
+            foreach ($rel in $reimportPrivateInputs) {
                 if (Test-Path -LiteralPath "$waveRoot/$rel") { Copy-WaveTree "$waveRoot/$rel" "$worker/$rel" | Out-Host }
             }
-            if (Test-Path -LiteralPath $generated) {
-                Copy-WaveTree $generated "$worker/game/Assets/_Generated" @('/XD', "$generated/World") | Out-Host
-                if (Test-Path -LiteralPath "$generated.meta") {
-                    Copy-Item -LiteralPath "$generated.meta" -Destination "$worker/game/Assets"
-                }
-                if (Test-Path -LiteralPath "$generated/World.meta") {
-                    Copy-Item -LiteralPath "$generated/World.meta" -Destination "$worker/game/Assets/_Generated"
-                }
-            }
+            Copy-ReimportCommonAssets $generated "$worker/game/Assets/_Generated"
             Copy-WaveTree "$stage/shared" "$worker/art-source/world" @('/IS', '/IT', '/IM') | Out-Host
-            foreach ($tile in $lanes[$key]) {
+            foreach ($tile in $queues[$key]) {
                 $overlay = "$worker/Data/raw/derived/$tile"
                 $original = "$waveRoot/Data/raw/derived/$tile"
                 New-Item -ItemType Directory -Force $overlay | Out-Null
@@ -132,28 +124,31 @@ try {
             $seedStamp = @{ input = $seed; library = Get-WorkerLibraryFingerprint $worker }
             Write-WaveStamp $seedMarker $seedStamp
         }
-        foreach ($tile in $lanes[$key]) {
+        foreach ($rel in $reimportSharedInputs) {
+            Set-ReimportJunction "$waveRoot/$rel" "$worker/$rel"
+        }
+        foreach ($tile in $queues[$key]) {
             $overlay = "$worker/Data/raw/derived/$tile"
             $original = "$waveRoot/Data/raw/derived/$tile"
             foreach ($kind in 'world', 'signs') {
-                if ((Test-Path -LiteralPath "$original/$kind") -and -not (Get-Item -LiteralPath "$overlay/$kind" -ErrorAction SilentlyContinue)) {
-                    New-Item -ItemType Junction -Path "$overlay/$kind" -Target (Get-Item -LiteralPath "$original/$kind").FullName | Out-Null
-                }
+                Set-ReimportJunction "$original/$kind" "$overlay/$kind"
             }
         }
+        $preparedBytes += [math]::Min($diskPlan.WorkerBytes, (Get-ReimportTreeBytes $worker))
         [pscustomobject]@{
-            Key = $key; Worker = $worker; Tiles = $lanes[$key]; Seed = $seedId; Stage = $stage
+            Key = $key; Worker = $worker; Tiles = $queues[$key]; Seed = $seedId; Stage = $stage
             Textures = $textures; TexturePaths = $texturePaths; Library = $seedStamp.library
         }
     }
-    $jobs | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $planFile
+    Assert-ReimportSpace (Get-ReimportFreeBytes $worktreeDir) $diskPlan.WorkerBytes $queues.Count 'przed uruchomieniem importerów' $preparedBytes
+    ConvertTo-Json -InputObject @($jobs) -Depth 4 | Set-Content -LiteralPath $planFile
     $runner = "$waveDir/reimport-worker.ps1"
     # ForEach-Object -Parallel czeka na wszystkie procesy pwsh. Każdy proces uruchamia Unity na pierwszym planie.
-    $results = @($jobs | ForEach-Object -ThrottleLimit 5 -Parallel {
+    $results = @($jobs | ForEach-Object -ThrottleLimit $queues.Count -Parallel {
         & pwsh -NoProfile -File $using:runner -Plan $using:planFile -Lane $_.Key | Out-Host
         [pscustomobject]@{ Key = $_.Key; Code = $LASTEXITCODE }
     })
-    if ($results.Count -ne 5 -or ($results | Where-Object Code -NE 0)) {
+    if ($results.Count -ne $queues.Count -or ($results | Where-Object Code -NE 0)) {
         throw "Import przerwany (kolejki: $($results | ConvertTo-Json -Compress)). Po naprawie ponów to polecenie."
     }
 
@@ -172,6 +167,7 @@ try {
             throw "Biblioteka kolejki $($job.Key) zmieniła się w trakcie reimportu. Ponów reimport."
         }
         foreach ($tile in $job.Tiles) {
+            Assert-ReimportSpace (Get-ReimportFreeBytes $worktreeDir) 0 0 "przed publikacją $tile"
             $source = "$($job.Worker)/game/Assets/_Generated/World/$tile"
             $target = "$generated/World/$tile"
             Assert-TileScenes $tile $source
@@ -190,6 +186,12 @@ try {
         Copy-Item -LiteralPath "$($jobs[0].Worker)/game/Assets/_Generated.meta" -Destination "$generated.meta"
     }
     Write-WaveStamp "$run/reimport.complete" @{ revision = $revision; library = $libraryInput; seeds = ($jobs.Seed -join ',') }
-    Write-Host "Reimport 54/54. Projekt builda: $waveRoot. Logi: $evidenceDir/logs. Biblioteka wspólna: $stage/shared."
+    if (-not $KeepWorkers) {
+        foreach ($job in $jobs) {
+            try { Remove-ReimportCheckout $waveRoot $job $revision }
+            catch { Write-Warning "Nie udało się posprzątać $($job.Worker): $_" }
+        }
+    }
+    Write-Host "Reimport $($fullQueue.Count)/$($fullQueue.Count). Projekt builda: $waveRoot. Logi: $evidenceDir/logs. Biblioteka wspólna: $stage/shared."
 }
 finally { $lock.Dispose() }
