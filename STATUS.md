@@ -692,3 +692,6 @@
 
 - Krok 2. Wyciąg PBF odczytany. Relacje 122101 (DK19) i 2315275 (S19) rozdzielają przebiegi. W południowym Dojlidy Górne DK19 przecina y=589055. Pod Chrabołami numer DK19 dochodzi do węzła S19, a dawny ślad wymaga osobnego pomiaru.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-dk19-south-s25/audit_dk19.py`
+
+- Krok 3. Zmierzono DK19 29,62 km, dojazd Kuronią 3,90 km i przedłużenia 10,87 km dawnym śladem lub 12,82 km przez S19. Wyliczono przecięcia siatki 2048 m i pokrycie lokalnych źródeł GUGiK. Paczki BDOT i LoD2 dla 2003 nieobecne.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-dk19-south-s25/draw_map.py`
