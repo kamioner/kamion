@@ -729,3 +729,6 @@ Następny krok: git diff HEAD^ HEAD --ignore-space-at-eol -- '*.wav.meta'
 
 Raport, patch i dowody są w artifacts/codex-audio-regen-s25 (kopia w głównym katalogu dowodów). Budżety i regresja: 65 passed.
 Następny krok lidera: Get-Content ../../../artifacts/codex-audio-regen-s25/WYNIKI.md
+
+DW678 etap 2: sprawdzono pomiary syntezy i definicje etapu 1. Wariant kończy się w komórce (-10,-7); początek współdzieli dw669-wiadukt.
+Następny krok: Get-Content artifacts/codex-road-synthesis-s25/pomiary.py
