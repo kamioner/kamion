@@ -691,3 +691,6 @@
 
 - codex-adr-index-s25 — generator odtworzył 331 wierszy dla zakresu 0001–0356, rozpoznaje 0201b, szkic bez numeru oraz jawne kolizje. Sprawdzono, że --check zwraca 1 dla starego indeksu i 0 po regeneracji.
   Następny krok: `git diff -- docs/adr docs/owner`
+
+- codex-adr-index-s25 — poprawiono 5 odwołań w dokumentacji. Końcowy audyt potwierdził 343 działające odsyłacze Markdown. Testy dały 164 PASS / 2 FAIL / 1 SKIP, a osobno regresje DDR i szwu Porosłów 6/6 PASS.
+  Następny krok: `git diff --stat ee4fb1023 HEAD`
