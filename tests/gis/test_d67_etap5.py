@@ -165,4 +165,3 @@ def test_stage_six_requires_intermediate_cells():
     assert min(a.distance(box(*REGIONS[b].bbox)) for a in dk8 for b in dk65) == 20480
     jasionowka = box(*REGIONS["dw671-jasionowka-01"].bbox)
     assert min(tile.distance(jasionowka) for tile in dk8) == 8192
-

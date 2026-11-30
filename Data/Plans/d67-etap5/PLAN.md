@@ -22,3 +22,7 @@ Propozycja zlecenia paletowego prowadzi od doków hali w bialystok-industrial-c 
 
 Weryfikację wizualną i jazdę wykonać po dostarczeniu danych i pomiarach buildu #11. Po zajęciu slotu heavy zbudować najpierw pilota 02–03. Porównać PNG High clear i overcast przed/po z tych samych kamer na szwie, potem sprawdzić mosty nad Brzozówką (km 14,28), koło Popiołówki (km 19,80) i nad Kumiałką (km 26,89), bramę magazynu oraz rozjazd DW671. Sprawdzić graf i przejazd w obu kierunkach, następnie budżet w playerze. Po odbiorze scen użyć zestawu Data/build_regions.d67-etap5.json.
 
+
+## Ograniczenia dla zestawu
+
+[hgv.csv](hgv.csv) zawiera 43 wpisy z węzłów i dróg highway w pasie 300 m od osi, z lokalnego PBF z 8.11.2026. Sprawdzono hgv, maxweight, maxaxleload, maxheight, maxlength, maxwidth, hazmat i ich warianty po dwukropku. Na 41 drogach występuje maxaxleload=11.5 (nacisk na oś w tonach). Way 244405897 odchodzi w km 7,409 i ma maxweight=10, a way 151082758 w km 19,600 ma maxweight=8. Oba ograniczenia masy dotyczą dróg bocznych. Zerowa odległość w tabeli wynika z ich wspólnych punktów z DK8. Wykluczyć te skręty dla cięższych zestawów. W badanym pasie brak jawnego limitu wysokości w sprawdzonych tagach. Przed aktywacją zleceń zweryfikować oznakowanie bram, skrajnię i relacje zakazów skrętu. Przejezdność dla konkretnej konfiguracji pozostaje UNVERIFIED.

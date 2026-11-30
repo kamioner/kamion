@@ -59,4 +59,3 @@ if ids[1] not in s:
 save(Path('Data/build_regions.d67-etap5.json'),dict(schema='truck-sim-pl/build-regions/1',regions=ids))
 table('szwy.csv',seams)
 table('queue.csv',queue)
-
