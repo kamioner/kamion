@@ -43,3 +43,33 @@ def test_light_metrics_exports_missing_grass_sigma_as_null(tmp_path, monkeypatch
     assert frame["grass_sat"] > 0
     assert frame["grass_sigma"] is None
     assert row["mean"]["grass_sigma"] is None
+
+
+def test_light_metrics_measures_a_narrow_image_with_one_sky_row(tmp_path, monkeypatch):
+    frames = tmp_path / "frames"
+    frames.mkdir()
+    image = Image.new("RGB", (5, 16))
+    for x in range(image.width):
+        image.putpixel((x, 0), (255, 255, 255))
+    image.save(frames / "narrow.png")
+    report = tmp_path / "metrics.json"
+    script = SCRIPTS / "light-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script), "frames", str(frames), "--json", str(report)])
+    runpy.run_path(str(script), run_name="__main__")
+
+    [row] = json.loads(report.read_text(encoding="utf-8"))
+    assert row["frames"]["narrow"]["sky_px"] == 6.25
+    assert row["frames"]["narrow"]["sky_top"] == row["frames"]["narrow"]["sky_hor"] == 100.0
+
+
+@pytest.mark.parametrize("script_name, mode", [("light-metrics.py", "scan"), ("road-sky-metrics.py", "photos")])
+def test_photo_scan_reports_unreadable_image_and_keeps_good_photo(script_name, mode, tmp_path, monkeypatch, capsys):
+    Image.new("RGB", (64, 64), (192, 192, 192)).save(tmp_path / "valid.png")
+    (tmp_path / "broken.png").write_bytes(b"not an image")
+    script = SCRIPTS / script_name
+    monkeypatch.setattr(sys, "argv", [str(script), mode, str(tmp_path)])
+    runpy.run_path(str(script), run_name="__main__")
+
+    result = capsys.readouterr()
+    assert "Skipping" in result.err and "broken.png" in result.err
+    assert ("overcast candidates: 1" if mode == "scan" else f"{tmp_path}: n=1") in result.out

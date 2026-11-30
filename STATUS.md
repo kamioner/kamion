@@ -694,3 +694,5 @@
   Następny krok: `git restore --source=85487442a -- art-source/world/landmarks/viaduct_biezenstwa/viaduct_biezenstwa_meta.json`
 - codex-pylint-worldgen-s25 — przywrócono metadane wiaduktu z 85487442a. SHA specyfikacji zgodne z QA fali 18, SHA obecnego GLB zgodne z metadanymi i QA.
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- codex-pylint-worldgen-s25 — odtworzono 3 porażki związane z obrazami i naprawiono obliczanie maski na wąskich PNG oraz raportowanie błędów odczytu. Po poprawkach testy celowane 35/35. Ruff 665 → 664.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m mypy --python-version 3.12 --ignore-missing-imports --follow-imports=silent --explicit-package-bases --disable-error-code import-untyped tools/worldgen tools/ui scripts`

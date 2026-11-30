@@ -45,11 +45,14 @@ def sky_mask(a):
     h, w = y.shape
     m = np.zeros_like(cand)
     alive = np.ones(w, bool)
+    neighbour_radius = 4
+    kernel = np.ones(2 * neighbour_radius + 1) / (2 * neighbour_radius + 1)
     for r in range(int(h * 0.75)):
         alive &= cand[r]
         # let a column re-join when its neighbours are sky (lamp posts, wires)
         if r % 4 == 0:
-            nb = np.convolve(alive.astype(np.float32), np.ones(9) / 9, mode="same") > 0.6
+            nb = np.convolve(alive.astype(np.float32), kernel, mode="full")
+            nb = nb[neighbour_radius:neighbour_radius + w] > 0.6
             alive |= nb & cand[r]
         m[r] = alive
         if alive.mean() < 0.02:
@@ -71,7 +74,8 @@ def stats(p: Path):
         r0, r1 = rows[0], rows[-1]
         third = max(1, (r1 - r0) // 3)
         top = y[r0:r0 + third][m[r0:r0 + third]]
-        hor = y[r1 - third:r1 + 1][m[r1 - third:r1 + 1]]
+        bottom = slice(max(r0, r1 - third), r1 + 1)
+        hor = y[bottom][m[bottom]]
         out["sky_top"], out["sky_hor"] = float(top.mean()), float(hor.mean())
         # structure: residual after the per-row mean (vertical gradient) is removed
         res = []
@@ -132,7 +136,8 @@ def scan(dirs, top):
                 continue
             try:
                 s = stats(p)
-            except Exception:
+            except OSError as exc:
+                print(f"Skipping {p}: {exc}", file=sys.stderr)
                 continue
             if s.get("sky_px", 0) < 12 or "sky_sat" not in s:
                 continue

@@ -99,7 +99,8 @@ if __name__ == "__main__":
                 continue
             try:
                 s = measure(p)
-            except Exception:
+            except OSError as exc:
+                print(f"Skipping {p}: {exc}", file=sys.stderr)
                 continue
             if mode == "photos" and (s["sky_px"] < 12 or s.get("sky_sat", 99) >= 9):
                 continue
