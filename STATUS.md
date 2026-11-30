@@ -692,3 +692,5 @@
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-road-dk8-north-s25/pomiar.py
 - Krok 2. Zapisano skrypt pomiaru w PL-1992, siatki 2048 m i inwentaryzacji surowych rastrów. Pierwsza próba wykazała odwrotną orientację węzłów way na styku. Pomiar wybiera teraz wyjazd na zachód niezależnie od kolejności węzłów.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -u artifacts/codex-road-dk8-north-s25/analiza.py
+- Krok 3. Pomiar OSM: 76,210 km do węzła Augustów Borki, 44 komórki, 6 rond na osi i 21 way z bridge=yes. Obejrzano obie wersje PNG, poprawiono kierunek północy, legendę i opis mety. Zweryfikowano przecięcia granic 4 powiatów i lokalne pokrycie rastrów.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

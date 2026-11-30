@@ -118,7 +118,8 @@ def existing_regions(cells):
 
 
 def draw(route, cells, result, data):
-    fig, ax = plt.subplots(figsize=(8, 9.2), layout="constrained")
+    fig, ax = plt.subplots(figsize=(8, 9.6))
+    fig.subplots_adjust(left=.07, right=.71, top=.91, bottom=.095)
     fig.patch.set_facecolor("#faf9f6")
     ax.set_facecolor("#faf9f6")
     envelope = route.buffer(2100)
@@ -148,18 +149,21 @@ def draw(route, cells, result, data):
             ax.annotate(p["tags"]["name"], (x, y), xytext=(-7, 4), textcoords="offset points", ha="right", fontsize=8, zorder=6)
     x0, y0, x1, y1 = route.bounds
     ax.set(xlim=(x0-6500, x1+5500), ylim=(y0-3200, y1+3200), aspect="equal")
-    ax.annotate("N", xy=(.94,.94), xytext=(.94,.89), xycoords="axes fraction", ha="center",
-                arrowprops={"arrowstyle":"<-","color":"#333b36"}, fontsize=10)
-    scale_x, scale_y = x0-4800, y0-2050
+    ax.annotate("", xy=(.91,.91), xytext=(.91,.85), xycoords="axes fraction",
+                arrowprops={"arrowstyle":"->","color":"#333b36"})
+    ax.text(.91, .925, "N", ha="center", transform=ax.transAxes, fontsize=10)
+    ax.annotate("Augustów · węzeł Borki", route.coords[-1], xytext=(-7, 12),
+                textcoords="offset points", ha="right", fontsize=9, color="#292d29")
+    scale_x, scale_y = x0-4100, y0-1650
     ax.plot([scale_x, scale_x+5000], [scale_y]*2, color="#333b36", lw=2)
     ax.text(scale_x+2500, scale_y+480, "5 km", ha="center", fontsize=8)
     ax.set_axis_off()
-    ax.set_title("DK8 od kafla pod Wasilkowem do Augustowa", loc="left", fontsize=17, pad=14)
-    ax.legend(handles=[Line2D([0], [0], color="#ac442d", lw=2, label="Badany odcinek DK8"),
+    fig.text(.06,.954,"DK8 od Wasilkowa do Augustowa", fontsize=21, weight="bold")
+    fig.legend(handles=[Line2D([0], [0], color="#ac442d", lw=2, label="Badany odcinek DK8"),
                        Rectangle((0,0),1,1,facecolor="#d9e6dd",edgecolor="#9aab9e",label="Proponowane komórki"),
                        Rectangle((0,0),1,1,facecolor="#eccb90",edgecolor="#9aab9e",label="dk8-korycin-01")],
-              loc="upper right", bbox_to_anchor=(1.02,.84), frameon=False, fontsize=8)
-    fig.text(.06,.017,"© OpenStreetMap contributors · lokalny PBF 2026-11-08 · EPSG:2180", fontsize=8, color="#505751")
+              loc="center left", bbox_to_anchor=(.69,.72), frameon=False, fontsize=8)
+    fig.text(.06,.041,"© OpenStreetMap contributors · lokalny PBF 2026-11-08 · EPSG:2180", fontsize=8, color="#505751")
     fig.savefig(OUT / "mapa-dk8.png", dpi=100)
     plt.close(fig)
 
@@ -213,6 +217,3 @@ if __name__ == "__main__":
     print("Start", graph.nodes["seam"], "meta", end, graph.nodes[end], flush=True)
     run(data, graph, bounds, end)
     print("Zapisano pomiar i mapę.", flush=True)
-
-
-

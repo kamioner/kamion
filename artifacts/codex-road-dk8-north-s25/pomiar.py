@@ -83,5 +83,3 @@ def read_route(data):
             if oneway != "yes":
                 graph.add_edge(b, a, **edge)
     return graph, bounds
-
-

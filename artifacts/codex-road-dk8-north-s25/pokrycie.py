@@ -49,4 +49,3 @@ def coverage(route, cells):
             },
         }
     return result
-
