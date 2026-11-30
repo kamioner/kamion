@@ -723,3 +723,6 @@ Następny krok: & ../../../scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist/tes
 
 Regresja sprawdza obie metody wykonujące build; 65 testów przeszło, w tym cztery pliki budżetowe. 15 cofnięć masteringu i 18 różnic zapisu PCM potwierdzono SHA-256.
 Następny krok: Get-Content artifacts/codex-audio-regen-s25/WYNIKI.md
+
+Utrwalono serializację Unity dla 8 .wav.meta zaimportowanych w TruckBuild. git diff --ignore-space-at-eol potwierdza brak zmian ustawień i GUID.
+Następny krok: git diff HEAD^ HEAD --ignore-space-at-eol -- '*.wav.meta'
