@@ -671,3 +671,8 @@
 - 2026-11-30T05:03:14 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
 - 2026-11-30T05:09:21 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
 - 2026-11-30T05:15:23 regen-wave-18-s25 — kafle gotowe (1). Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/final.ps1`
+
+## codex-reimport-disk-s25
+
+- Diagnoza: fixture robocopy potwierdził, że stare `/XD "$generated/World"` przepuszcza całe World. Stary worker nie kopiuje Library i już linkuje world/signs. 54 źródła world mają 38,57 GiB, a pełny checkout ma 1,75 GiB samych obiektów LFS pod artifacts.
+- Następny krok po zmianie skryptu: `pwsh -NoProfile -File artifacts/regen-wave-18-s25/reimport-all.ps1 -WhatIf`.
