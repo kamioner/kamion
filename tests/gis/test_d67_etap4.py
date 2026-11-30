@@ -142,3 +142,22 @@ def test_acquisition_list_covers_each_tile():
         assert {(r["teryt"], r["paczka"]) for r in packages if r["region"] == rid} == {
             (county, product) for county in ring for product in ("bdot10k", "lod1-2024", "lod2-2017")
         }
+
+    local_years = {}
+    manifests = DATA / "SourceManifests"
+    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
+        for path in manifests.glob(pattern):
+            manifest = read_json(path)
+            for entry in manifest["files"]:
+                key = manifest["product"], entry["godlo"]
+                local_years.setdefault(key, set()).add(entry["akt_rok"])
+
+    for sheet in sheets:
+        assert sheet["status"] == "LOKALNIE"
+        years = set(sheet["lata_lokalne"].split())
+        assert years and years <= local_years[sheet["produkt"], sheet["godło_1_5000"]]
+    for row in coverage:
+        assert float(row["NMT_proc_bbox"]) == float(row["ORTO_proc_bbox"]) == 100
+    for row in packages:
+        assert row["status"] == "LOKALNIE" and row["crc_zip"] == "OK"
+        assert (manifests / f"gugik-{row['paczka']}-{row['teryt']}.json").is_file()

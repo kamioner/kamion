@@ -10,7 +10,7 @@ Kafle 01 i 06 przecinają oś tylko przy narożnikach. Przejazd odbierać z zał
 
 ## Dane do pozyskania
 
-[Arkusze 1:5000](arkusze.csv) obejmują rdzeń i margines 32 m (WORKING_VALUE). Brakuje 14 z 18 godeł NMT i 14 z 18 godeł ortofoto. Skorowidz lokalny albo komórka nominalna z tolerancją 2 m (WORKING_VALUE), zgodność 98/98 lokalnych godeł. Potwierdzić pozycje DO_POZYSKANIA w oficjalnym indeksie GUGiK dla NMT 1 m PL-EVRF2007-NH i ortofoto RGB 0,25 m. Wybrać zgodne roczniki po obu stronach szwu. [Pokrycie](pokrycie.csv) mierzy zasięg plików, a maski NoData wymagają kontroli. Wszystkie potrzebne paczki BDOT10k, LoD1 2024 i LoD2 2017 dla rdzeni i dalszego otoczenia (2002, 2061) są lokalnie. [Inwentarz paczek](paczki-powiatowe.csv)
+[Arkusze 1:5000](arkusze.csv) obejmują rdzeń i margines 32 m (WORKING_VALUE). Lokalnie dostępne są wszystkie 18 godeł każdego produktu. Ze skorowidza GUGiK pobrano 14 arkuszy NMT 1 m PL-EVRF2007-NH z 2025 r. i 14 arkuszy ortofoto RGB 0,25 m z 2024 r. Zasięgi rastrów pokrywają 100% bbox każdego z ośmiu kafli. Wybrać zgodne roczniki po obu stronach szwu. [Pokrycie](pokrycie.csv) mierzy zasięg plików, a maski NoData wymagają kontroli. Wszystkie potrzebne paczki BDOT10k, LoD1 2024 i LoD2 2017 dla rdzeni i dalszego otoczenia (2002, 2061) są lokalnie. [Inwentarz paczek](paczki-powiatowe.csv)
 
 ## Zlecenia i odbiór
 

@@ -748,3 +748,11 @@ P2: jawny import zgłasza wyjątek przy braku manifestu i porównuje SHA-256 WAV
 P3: --derive liczy granice z punktów autorskich; sprawdzono 58 regionów. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
 P3: dodano test diagnostyki --derive dla DK65. Następny krok: Get-Content artifacts/codex-route-points-s25/pytest.txt -Tail 5
 Weryfikacja: 109 testów + 1 dodatkowy test --derive zaliczone; dowody i WYNIKI.md w artifacts/codex-route-points-s25. Następny krok lidera: git show 559773193
+
+GUGiK etap 4: przed pobraniem brakuje 14 godeł NMT i 14 ORTO. Wszystkie paczki powiatowe oznaczone lokalnie. Następny krok: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/pozyskaj.py
+
+GUGiK etap 4: HEAD potwierdził 28 plików, 1 102 825 295 B. Dodano asercje odbioru danych do testu etapu. Cztery zestawy budżetowe: 63 passed. Po pobraniu: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/weryfikuj.py
+
+Pobrano 28 arkuszy, potwierdzono sumy SHA-256 i CRC sześciu dotychczasowych ZIP. Następny krok: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/pokrycie.py
+
+GUGiK etap 4 zakończony: 64/64 wiersze arkuszy lokalne, 8/8 bbox z pełnym pokryciem obu produktów, 39/39 wpisów paczek ze sprawdzonym CRC. Test etapu: 11 passed. Dla lidera: git diff ea063910b^..codex-gugik-etap4-s25 --stat
