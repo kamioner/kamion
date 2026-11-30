@@ -186,6 +186,12 @@ namespace Game.Editor.VisualQA
                 var kv = rq.Split(',').Select(s => s.Split('=')).Where(p => p.Length == 2).ToDictionary(p => p[0].Trim(), p => p[1].Trim());
                 Debug.Log("[VISUALQA] overrides: " + RenderOverrides.Parse(k => kv.TryGetValue(k, out var v) ? v : null));
                 tierSettings = RenderOverrides.ApplyTo(tierSettings);
+                // The player applies rq_lod in play mode. PC preview saves/restores this level in Render's finally.
+                if (pc && RenderOverrides.LodBias.HasValue)
+                {
+                    QualitySettings.lodBias = tierSettings.lodBias;
+                    Debug.Log($"[VISUALQA] effective lodBias={QualitySettings.lodBias:R}");
+                }
             }
             // The world volume carries the tonemapper; EnvironmentLighting adds a runtime look-grading volume (D23).
             var volume = UnityEngine.Object.FindObjectsByType<UnityEngine.Rendering.Volume>(FindObjectsSortMode.None)

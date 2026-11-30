@@ -13,6 +13,10 @@ namespace Game.Rendering
     [DefaultExecutionOrder(-500)]
     public sealed class QualityProfileApplier : MonoBehaviour
     {
+        public static bool UseNearTreeCrowns { get; private set; }
+        static Texture2D s_NearPlotCrowns;
+        const string NearPlotCrownKeyword = "_KAMION_NEAR_PLOT_CROWNS";
+
         public const string WorldDetailKeyword = "_KAMION_WORLD_DETAIL";
         public const float MaxArchitecturalGlassReceiverBias = 0.08f; // ADR0098 WORKING_VALUE, smallest tested acceptable.
         public const float HighRcasSharpness = 0.75f; // ADR 0108 r1: measured ablation 0 / .25 / .5 / .75.
@@ -142,6 +146,15 @@ namespace Game.Rendering
             if (GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset pipeline)
                 Debug.Log($"[RQ_PIPELINE] scale={pipeline.renderScale} fsrSharpness={pipeline.fsrSharpness} fsrOverride={pipeline.fsrOverrideSharpness} cascades={pipeline.shadowCascadeCount} shadowResolution={pipeline.mainLightShadowmapResolution} shadowDistance={pipeline.shadowDistance} bias={pipeline.shadowDepthBias}/{pipeline.shadowNormalBias} splits={pipeline.cascade3Split}");
 #endif
+            UseNearTreeCrowns = PcGraphicsTiers.Enabled && t.name == "Low";
+            if (UseNearTreeCrowns)
+            {
+                if (s_NearPlotCrowns == null) s_NearPlotCrowns = Resources.Load<Texture2D>("NearPlotCrowns");
+                Shader.SetGlobalTexture("_KamionNearPlotCrowns", s_NearPlotCrowns);
+                if (s_NearPlotCrowns != null) Shader.EnableKeyword(NearPlotCrownKeyword);
+                else Shader.DisableKeyword(NearPlotCrownKeyword);
+            }
+            else Shader.DisableKeyword(NearPlotCrownKeyword);
             Current = t;
             HasCurrent = true;
             if (cam != null)

@@ -464,7 +464,11 @@ namespace Game.World
             // the order of the beginCameraRendering handlers.
             float scale = Mathf.Max(0.05f, ExtraViewLod.EffectiveLodBias(cam) * distanceScale);
             float far = cam.farClipPlane, far2 = far;   // far2: the chunk-merge loop runs before cells (same limit)
-            float treeLs = Mathf.Min(scale, m_TreeCard) * RenderOverrides.AbTreeCardScale;
+            // PC Low uses one card mesh through 40 m (60 m library LOD1 end). Mirrors retain their own LOD scale.
+            bool nearCrowns = QualityProfileApplier.UseNearTreeCrowns && !cam.TryGetComponent(out IExtraViewCamera _);
+            float treeLs = Mathf.Min(scale, m_TreeCard);
+            if (nearCrowns) treeLs = Mathf.Max(treeLs, (40f / 60f) * distanceScale);
+            treeLs *= RenderOverrides.AbTreeCardScale;
             bool fade = m_LodFade && m_FadeEnd != null && m_SimpleFoliage;
             Shader.SetGlobalVector(k_TreeFade, new Vector4(treeLs, TreeFadeBand, fade ? 1f : 0f, RenderOverrides.LeafFill ?? LeafMipFill));
             float ce1 = RenderOverrides.CardEdge ?? CardEdgeFade.y;
@@ -534,7 +538,7 @@ namespace Game.World
                     if (m_AbHide != null && m_AbHide[run.prototype]) continue;   // ADR 0136 r2 A/B (diagnostics)
                     bool vehicle = m_FixedCull[run.prototype];
                     if (skipVehicles && vehicle) continue;
-                    float ls = thinnableProto(run.prototype) ? Mathf.Min(scale, m_TreeCard) * RenderOverrides.AbTreeCardScale : scale;
+                    float ls = m_Thin[run.prototype] ? treeLs : scale;
                     float cs = vehicle ? distanceScale * VehicleCullFactor : scale;   // vehicle cull is independent of camera LOD bias
                     float l0 = m_Lod0Min[run.prototype] * distanceScale;   // vehicles: LOD0 floor on every tier
                     var rule = m_PropRules?[run.prototype] ?? default;
@@ -588,8 +592,6 @@ namespace Game.World
             // with certainty (editor timing noise > the gain; ADR 0023). The forest edge reads dense through the HLOD.
             return d < s ? 1 : d < 2.5f * s ? 2 : 4;
         }
-
-        bool thinnableProto(int p) => m_Thin[p];
 
         [Tooltip("Upper limit of the LOD-bias factor for tree card LODs (LOD0/LOD1). Device measurement 2026-11-09, DK8 forest " +
                  "QA camera: A16 Low (bias 0.5) 30 FPS, Medium (0.8) 10-14 FPS, S24+ High (1.5) 14-15 FPS - overdraw of alpha-" +
