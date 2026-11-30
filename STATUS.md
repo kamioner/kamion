@@ -698,3 +698,6 @@
 
 - Krok 4. Wyrenderowano i obejrzano obie wersje mapy PNG. W wybranej wersji rozróżniono DK19, dawny ślad, S19 i dwa styki widoczne w powiększeniach.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 5. Cztery zestawy GIS: 61 zaliczonych, 1 niezaliczony. Niezgodność hasha wiaduktu Bieżeństwa istnieje również w commicie bazowym ee4fb1023. Zapisano wynik obok raportu.
+- Następny krok: `git diff --check` i skopiowanie końcowych dowodów do głównego katalogu artifacts.
