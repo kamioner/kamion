@@ -76,3 +76,15 @@ def test_procurement_and_hgv():
     assert 34664 < float(segments[-1]["do_m"]) < 34666
     assert all(a["do_m"] == b["od_m"] for a,b in zip(segments,segments[1:]))
     assert all(r["maxaxleload"] == "10" for r in segments)
+
+
+def test_local_procurement():
+    sheets = rows("arkusze.csv")
+    assert all(r["status"] == "LOKALNIE" and r["lata_lokalne"] for r in sheets)
+    packages = rows("paczki-powiatowe.csv")
+    for package in packages:
+        assert package["status"] == "LOKALNIE"
+        manifest = DATA / "SourceManifests" / f"gugik-{package['paczka']}-{package['teryt']}.json"
+        assert manifest.is_file()
+    for tile in rows("pokrycie.csv"):
+        assert float(tile["NMT_proc_bbox"]) == float(tile["ORTO_proc_bbox"]) == 100
