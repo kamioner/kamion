@@ -747,3 +747,6 @@ Test etapu 1: 17/17; cztery zestawy budżetowe: 63/63. Dowody: artifacts/codex-g
 ## codex-low-trees-s25 — diagnoza P2
 Low ogranicza przejście kart do impostora skalą 0,5. Dla drzewa 20/60 m wyjście z LOD1 wypada przy 30 m również w wariancie C. Scen Unity brak w worktree, chunki trzech regionów dostępne.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-low-trees-s25.
+
+P2: obejrzano trzy archiwalne wycinki. Kontrola SHA chunków High, Low i instancji: 0 niezgodności w każdym regionie. GIS 63/63, EditMode przed zmianą 11/11. Trwa odtworzenie tekstur do importu scen PC.
+Następny krok: Get-Content artifacts/codex-low-trees-s25/materialy.txt -Tail 3
