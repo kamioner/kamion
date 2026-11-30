@@ -81,6 +81,15 @@ def test_procurement_and_hgv():
 def test_local_procurement():
     sheets = rows("arkusze.csv")
     assert all(r["status"] == "LOKALNIE" and r["lata_lokalne"] for r in sheets)
+    local_sheets = set()
+    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
+        for path in (DATA / "SourceManifests").glob(pattern):
+            manifest = json.loads(path.read_text("utf8"))
+            for entry in manifest["files"]:
+                local_sheets.add((manifest["product"], entry["godlo"], entry["akt_rok"]))
+    for sheet in sheets:
+        for year in sheet["lata_lokalne"].split():
+            assert (sheet["produkt"], sheet["godło_1_5000"], year) in local_sheets
     packages = rows("paczki-powiatowe.csv")
     for package in packages:
         assert package["status"] == "LOKALNIE"
