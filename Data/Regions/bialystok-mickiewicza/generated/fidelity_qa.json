@@ -2514,14 +2514,14 @@
   "osm_drivable_ways_in_tile": 986
  },
  "inputs_sha256": {
-  "overrides.yaml": "a3dc00d8d6bd4edcf0163af7bb5a3ad96d136e32629aec58d1c2e61565a0752d",
+  "overrides.yaml": "75ad633c927800693fa7c549a6e9d2e2a07cf1fe6128d22ac7777ec54255e049",
   "roads.graph.json": "26017a1b51e6c5f9a9f784552db9080394f95889f173e4fa4f140a498d99baa4",
   "route_start.json": "21ae484f2be3e877b03c0efc45802032d30bd1dd038a63228af361112a44b814",
   "tools/worldgen/roads/__init__.py": "0c26fa3038394a956286b47576ce1d6a0725f8dc0a2e7682901a055d264a6e40",
   "tools/worldgen/roads/aprons.py": "c56504b4c5d673419f802d357511e1495a3292027811e4b27cb72c4a3a813f03",
   "tools/worldgen/roads/authored_paint.py": "cfa394a6e9c34275a8e07176ac76336a035d50acd959c11a530b55ab1508451e",
   "tools/worldgen/roads/barrier_audit.py": "786d6dfd30de7dd51f60c793136839d43fcd9d214e103f392d613b68f1b18103",
-  "tools/worldgen/roads/build_world.py": "69e4080266a95822d8be4ea0c3a4caaa224ef0911eb3f69f690996f2815072eb",
+  "tools/worldgen/roads/build_world.py": "f33af371d763a6b03abf0f257f4e7b86095093ff4cc18d949970d50b69767420",
   "tools/worldgen/roads/carriageway_split.py": "c79e82ddcf05d4363e231b4546f25dc37ada97e8d9cfe2f3974a91f2fe1b603d",
   "tools/worldgen/roads/closures.py": "96fdbd2a3556d2bfc031a32107925f93efca27e94adfe15f8effbb5215d52617",
   "tools/worldgen/roads/compact_roundabout.py": "b57e8ea73574bb272763ae5c4e7584118e6326fb0035beda7e4656aae4bf15ac",
@@ -2532,7 +2532,7 @@
   "tools/worldgen/roads/gores.py": "1ccf6b59bbedef843e9237e56985b660e326e6056d1c70c53a0972c2bd273b1b",
   "tools/worldgen/roads/junctions.py": "1dfa6f56d1d9ed801aa6c71cca9f3f1ed9deb9ebacfaa192a94c9b4e6c1efa93",
   "tools/worldgen/roads/markings.py": "083509083cfa2a6375a52057e860decfd31973bcf6b1663058c6678b6a02ebc5",
-  "tools/worldgen/roads/meshing.py": "198dc482369e0dccd207cd67ffffb7bea6be70b4999a884b013fc1d0bbe7b2c7",
+  "tools/worldgen/roads/meshing.py": "1872a32b2911a058d045b1039b27852db59f40ae7e5298832be6c31e501724a1",
   "tools/worldgen/roads/network.py": "5f66541295b54c27c2cabd95b9722120c5d05c97b8d368009547ec81fba3df43",
   "tools/worldgen/roads/p21_hatch.py": "f6d6fedc2efd1ae6bb8acb390ac44e8a50ccff02b6c6b7dba5d30029d2e2bddb",
   "tools/worldgen/roads/pipeline.py": "cb56af456115111e75dbc5ab446b5bf01082e674daac2aca34759084f5b183e5",
@@ -7221,7 +7221,7 @@
     }
    ],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/01_gate.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/01_gate.jpg",
    "stop_lines": []
   },
   {
@@ -7348,7 +7348,7 @@
     }
    ],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/02_s230_approach.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/02_s230_approach.jpg",
    "stop_lines": []
   },
   {
@@ -7492,7 +7492,7 @@
    "name": "Rondo Pamięci Bieżeństwa (dwupoziomowe)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/03_rondo_biezenstwa.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/03_rondo_biezenstwa.jpg",
    "stop_lines": []
   },
   {
@@ -7595,7 +7595,7 @@
    "name": "Andersa: łącznice przy s 610",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/04_s610_ramps.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/04_s610_ramps.jpg",
    "stop_lines": []
   },
   {
@@ -7833,7 +7833,7 @@
     }
    ],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/05_s900.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/05_s900.jpg",
    "stop_lines": [
     {
      "chain": "c:w616181223:5296014709-5840573937",
@@ -7973,7 +7973,7 @@
    "name": "Andersa s 1060-1130 (włączenie)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/06_s1060_merge.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/06_s1060_merge.jpg",
    "stop_lines": []
   },
   {
@@ -8105,7 +8105,7 @@
     }
    ],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/07_s1270.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/07_s1270.jpg",
    "stop_lines": []
   },
   {
@@ -8224,7 +8224,7 @@
    "name": "Skrzyżowanie z sygnalizacją s 1355-1415",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/08_signals.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/08_signals.jpg",
    "stop_lines": []
   },
   {
@@ -8354,7 +8354,7 @@
     }
    ],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/09_s1600.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/09_s1600.jpg",
    "stop_lines": []
   },
   {
@@ -8743,7 +8743,7 @@
     }
    ],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/10_rondo_putry.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/10_rondo_putry.jpg",
    "stop_lines": [
     {
      "chain": "c:w32953361:10084848691-2134248438",
@@ -9186,7 +9186,7 @@
    "name": "DK8/DK19 za Rondem Putry (s 1780-1950)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/11_dk8.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/11_dk8.jpg",
    "stop_lines": [
     {
      "chain": "c:w1329459887:10084870189-2693641441",
@@ -9329,7 +9329,7 @@
    },
    "junction": "j:n11502711324",
    "ortho_islands_missing": 2,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/tile_01_j_n11502711324.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/tile_01_j_n11502711324.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -9346,7 +9346,7 @@
    },
    "junction": "j:n1237825069",
    "ortho_islands_missing": 1,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/tile_02_j_n1237825069.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/tile_02_j_n1237825069.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -9363,7 +9363,7 @@
    },
    "junction": "j:n13264898273",
    "ortho_islands_missing": 2,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/tile_03_j_n13264898273.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/tile_03_j_n13264898273.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -9380,7 +9380,7 @@
    },
    "junction": "j:n4042029519",
    "ortho_islands_missing": 3,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/tile_04_j_n4042029519.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/tile_04_j_n4042029519.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -9397,7 +9397,7 @@
    },
    "junction": "j:n2999883727",
    "ortho_islands_missing": 0,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/tile_05_j_n2999883727.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/tile_05_j_n2999883727.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -9414,7 +9414,7 @@
    },
    "junction": "j:n13702712065",
    "ortho_islands_missing": 0,
-   "overlay": "artifacts/regen-wave-15-s25/fidelity/bialystok-mickiewicza/overlays/tile_06_j_n13702712065.jpg",
+   "overlay": "artifacts/regen-wave-18-s25/fidelity/bialystok-mickiewicza/overlays/tile_06_j_n13702712065.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -10531,7 +10531,7 @@
    "iou": {
     "gen_m2": 1165.2,
     "iou": 0.605,
-    "ortho_m2": 1343.1
+    "ortho_m2": 1345.0
    },
    "junction": "j:n2134248421",
    "ortho_islands_missing": 3,
@@ -13011,7 +13011,7 @@
    "iou": {
     "gen_m2": 2229.3,
     "iou": 0.744,
-    "ortho_m2": 2235.6
+    "ortho_m2": 2237.8
    },
    "junction": "j:n1912998708",
    "ortho_islands_missing": 2,
@@ -13138,8 +13138,8 @@
    "gen_islands_absent_on_ortho": 0,
    "iou": {
     "gen_m2": 2974.6,
-    "iou": 0.765,
-    "ortho_m2": 2859.9
+    "iou": 0.764,
+    "ortho_m2": 2861.5
    },
    "junction": "j:n2121760500",
    "ortho_islands_missing": 3,
