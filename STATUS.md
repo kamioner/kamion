@@ -692,3 +692,5 @@
   Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_static_audit_cli.py tools/worldgen/tests/test_determinism_0173.py`
 - codex-pylint-worldgen-s25 — odtworzono 7 porażek regresji i wdrożono trzy poprawki w raportach oraz CLI. Bazowe GIS 61/62 (jedyny FAIL: metadane wiaduktu).
   Następny krok: `git restore --source=85487442a -- art-source/world/landmarks/viaduct_biezenstwa/viaduct_biezenstwa_meta.json`
+- codex-pylint-worldgen-s25 — przywrócono metadane wiaduktu z 85487442a. SHA specyfikacji zgodne z QA fali 18, SHA obecnego GLB zgodne z metadanymi i QA.
+  Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
