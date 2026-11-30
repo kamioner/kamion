@@ -754,3 +754,5 @@ P3 HUD: zidentyfikowano MiniMapView oraz DesktopHorn. Lokalnie dostępny Driving
 P3 HUD: generator porównania w DrivingLab używa mapy Industrial-C w stałej pozycji. Następny krok: ustaw KAMION_QA_NAV_MATRIX=1 i uruchom pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras cab-view-b-fov70-hud -Pc -Tier High -BuildTarget Win64.
 
 P3 HUD: zarejestrowano 9 kadrów odniesienia z odtworzoną kabiną. Budżety GIS: 63 passed. Następny krok: git diff -- game/Assets/_Project/UI.
+
+P3 HUD: ciemny podkład kartograficzny na PC, jasny wskaźnik pojazdu, etykieta Klakson 20 → 28, przycisk 136×52 → 156×60 jednostek. Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PcHudGc0244Tests.
