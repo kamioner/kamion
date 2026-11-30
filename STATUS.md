@@ -762,3 +762,6 @@ Następny krok: pwsh artifacts/codex-low-trees-s25/qa.ps1 po
 
 Druga iteracja po oględzinach Knyszyna: karty oglądane krawędzią i pomocnicze płaty na ramionach korony dawały ciemne kliny. Zachowano widoczność nieba z wypieku biblioteki i wygaszono nakładki przy bliskiej kamerze. Kontrola jednostkowa: proba3-knyszyn.
 Następny krok: pwsh artifacts/codex-low-trees-s25/qa.ps1 po
+
+Odbiór P2: 36 kadrów edytora, kabina DK65, 6 par pomiarów playera. Największy wzrost p95 +0,95%, Kleeberga Low. EditMode 17/17, budżety GIS 63/63. Powtórny wypiek atlasu jest identyczny. Slot heavy zwolniony. Raport i dowody: artifacts/codex-low-trees-s25/WYNIKI.md.
+Następny krok lidera: git diff --stat 5f9b97c22..codex-low-trees-s25
