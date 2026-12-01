@@ -1158,3 +1158,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suchowola-s25 · odbiór scalenia
 - EditMode Win64 1/1, importer wczytał 16 prototypów z właściwymi LOD i maskami cieni. Skompilowano uzgodniony podgląd, potwierdzono sumy SHA GLB i zwolniono slot heavy. Raport i dowody w artifacts/codex-hero-suchowola-s25.
 - Następny krok lidera: `git log --oneline main..codex-hero-suchowola-s25`. Po integracji i wygenerowaniu kafli: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-20_High -BuildTarget Win64 -Pc -Tier High -Lighting clear -Cameras suchowola_dk8_forward,suchowola_dk8_right`. Powtórzyć w overcast oraz dla World_dw670-02_High z kamerą goniadz_dw670 pod slotem heavy.
+
+## codex-heroes-fix-s25 · pomiar bazowy
+- Przeczytano zasady, raport i ADR. Zapisano bazowy pomiar 6 regionów bez zapisu kafli, z obrysami referencyjnymi i płaskim gruntem 130 m.
+- Następny krok: wdrożyć preflight biblioteki i uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` pod slotem heavy.
