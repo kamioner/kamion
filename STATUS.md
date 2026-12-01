@@ -815,3 +815,6 @@ Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok l
 
 GUGiK etap 6: stan wejściowy cache.csv to 4/44 NMT i 4/44 ORTO. Brakuje paczek powiatów 2001 i 2011.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/pozyskaj.py
+
+Skorowidze i HEAD: 90 plików, 3 665 687 657 B. W planie NMT 40 godeł z 2025 i 4 z 2024. Transfer w toku.
+Następny krok po transferze: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/nmpt.py
