@@ -788,6 +788,7 @@ def apply(w, heroes, instances: list, log=lambda *a: None) -> dict:
             "chains": [c.id for c in h["chains"]], "segments": len(meta["segments"]),
             "pier_lines": spec["pier_lines"], "pier_lines_skipped": spec["pier_lines_skipped"],
             "collision_boxes": nbox, "generic_tris_removed": removed,
+            "prototypes": [seg["name"] for seg in meta["segments"]],
             "tris": {f"lod{k}": int(sum(s_["tris"][k] for s_ in meta["segments"])) for k in range(3)},
             "materials": meta["materials"], "confidence": spec["confidence"]})
     return tris

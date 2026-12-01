@@ -1421,11 +1421,11 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
                      "yaw [, sz scale z][, h/v/lean/ground_base_extend_m for trees]} of art-source/world/props/street_props.glb and "
                      "art-source/world/vegetation/trees.glb (+ trees_lod2.glb impostors)",
         "lod_policy": LOD_POLICY,
-        "landmark_prototypes": {
-            h["prototype"]: {"file": f"{h['asset']}/{h['asset']}.glb", "sha256": h["glb_sha256"],
-                             "lod_count": len(h["tris"])}
-            for h in st["report"].get("hero_buildings", {}).get("applied", [])
-        },
+        "landmark_prototypes": landmark_prototypes(
+            st["report"].get("hero_buildings", {}).get("applied", []),
+            st["report"].get("hero_depots", {}).get("applied", []),
+            w.stats["hero_bridges"]["applied"],
+        ),
         "materials": MATERIALS if w.water is None else {**MATERIALS, **region_water_materials(w.region)},
         "chunks": chunks_meta, "sources_sha256": srcs,
         "overrides_applied": w.net.overrides_applied, "overrides_stale": w.net.overrides_stale,
@@ -1534,6 +1534,18 @@ VEHICLE_PREFIX = ("car_", "van_", "tractor_", "trailer_")
 # LOD0 floor of vehicles on every tier (ADR 0041 r8, REVIEW r7 N-14; WorldInstances.VehicleLod0MinM): Low drew the
 # cars 8-12 m beside the route as LOD1. LOD0 ends at max(policy x lodBias, this).
 VEHICLE_LOD0_MIN_M = 16.0
+
+
+def landmark_prototypes(buildings, depots, bridges):
+    """The importer uses these records to validate GLBs before replacing tile assets."""
+    out = {}
+    for entry in [*buildings, *depots, *bridges]:
+        asset = entry["asset"]
+        prototypes = entry["prototypes"] if "prototypes" in entry else [entry["prototype"]]
+        for name in prototypes:
+            out[name] = {"file": f"{asset}/{asset}.glb", "sha256": entry["glb_sha256"],
+                         "lod_count": len(entry["tris"])}
+    return out
 
 
 def validate_bridge_owners(heroes, trusses, beams):

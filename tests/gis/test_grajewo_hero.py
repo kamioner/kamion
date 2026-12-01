@@ -226,3 +226,18 @@ def test_shipped_hero_primitive_materials_match_world_manifest(region):
                      for mesh in doc["meshes"] for p in mesh["primitives"]}
         assert materials == set(meta["materials"]), path
         assert materials <= MATERIALS.keys(), (path, sorted(materials - MATERIALS.keys()))
+
+
+def test_landmark_manifest_pins_shipping_sources():
+    from roads.build_world import landmark_prototypes
+
+    glb = {"asset": "radule_church", "prototype": "landmark_radule_church", "glb_sha256": "radule",
+           "tris": {"lod0": 1489, "lod1": 995}}
+    segmented = {"asset": "kwadrat_park", "prototypes": ["landmark_depot_kwadrat_park_00",
+                 "landmark_depot_kwadrat_park_roof"], "glb_sha256": "park", "tris": {"lod0": 1, "lod1": 1, "lod2": 1}}
+    required = landmark_prototypes([glb], [segmented], [])
+    assert required == {
+        "landmark_radule_church": {"file": "radule_church/radule_church.glb", "sha256": "radule", "lod_count": 2},
+        "landmark_depot_kwadrat_park_00": {"file": "kwadrat_park/kwadrat_park.glb", "sha256": "park", "lod_count": 3},
+        "landmark_depot_kwadrat_park_roof": {"file": "kwadrat_park/kwadrat_park.glb", "sha256": "park", "lod_count": 3},
+    }
