@@ -58,8 +58,8 @@ def test_full_wave_offline(tmp_path):
     (None, False, None),
     ((1, 3), False, None),  # outer margin
     ((3, 3), False, None),  # tile interior
-    ((3, 3), True, "road footprint"),
-    ((1, 3), True, "road footprint"),  # same road continues into the margin
+    ((3, 3), True, None),
+    ((1, 3), True, None),  # same road continues into the margin
     ((0, 0), False, "not enclosed"),
 ])
 def test_terrain_margin(tmp_path, monkeypatch, hole, road, error):
@@ -88,7 +88,7 @@ def test_terrain_margin(tmp_path, monkeypatch, hole, road, error):
     assert z[1, 1] == pytest.approx(106)
     if hole:
         x, y = 773041 + hole[1], 594272 - hole[0]
-        assert meta["nmt_gap_fill"]["areas"] == [{"samples": 1, "bbox_epsg2180": [x, y, x, y]}]
+        assert meta["nmt_gap_fill"]["areas"] == [{"method": "IDW", "in_road": road, "samples": 1, "bbox_epsg2180": [x, y, x, y]}]
     else:
         assert "nmt_gap_fill" not in meta
 
@@ -115,3 +115,17 @@ def test_wave20_requires_accepted_inventory(tmp_path):
     with pytest.raises(ValueError, match="odbioru"):
         regional_inputs(tmp_path, plan, write=True)
     assert not list(tmp_path.rglob("*.gugik-availability.json"))
+
+
+@pytest.mark.parametrize("offset", [(0, 1), (1, 1)])
+def test_adjacent_road_holes_fail(offset):
+    import numpy as np
+    import shapely
+    import terrain
+
+    z = np.zeros((7, 7))
+    z[3, 3] = z[3 + offset[0], 3 + offset[1]] = np.nan
+    roads = shapely.STRtree([shapely.Point(773044, 594269)])
+    with pytest.raises(ValueError, match="road footprint"):
+        terrain.repair_nmt(z, (773041, 594266, 773047, 594272),
+                           {"N-34-107-C-a-2-3"}, lambda: roads)
