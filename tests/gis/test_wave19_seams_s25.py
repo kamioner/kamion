@@ -8,10 +8,11 @@ from tools.worldgen.qa import seams
 
 pytestmark = pytest.mark.generated_world
 
+# The extended class S cross-sections use a rural median on these three inner sides (ADR 0288).
 S8_CASES = (
-    (("s8-06", "s8-07"), 251431121, "L", 6.75, "krawężnik (płasko)"),
-    (("s8-06", "s8-07"), 536211828, "P", 4.5, "krawężnik"),
-    (("s8-10", "s8-11"), 536432121, "P", 4.875, "krawężnik"),
+    (("s8-06", "s8-07"), 251431121, "L", 7.225, "pas dzielący wiejski"),
+    (("s8-06", "s8-07"), 536211828, "P", 5.475, "pas dzielący wiejski"),
+    (("s8-10", "s8-11"), 536432121, "P", 5.475, "pas dzielący wiejski"),
 )
 KRYWLANY = "bialystok-krywlany"
 DW_PAIR = (KRYWLANY, "dw669-wiadukt")

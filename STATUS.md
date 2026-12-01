@@ -1323,3 +1323,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration-s25 · decymacja belki z terminalami
 - Pełny GIS wyłapał limit starego, liniowego profilu. Wygładzony profil wymaga 8 stacji na referencyjnej belce 79 m, a część między terminalami nadal jest jednym przęsłem. Dostrojono test wyłącznie dla tej zamierzonej zmiany geometrii.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_junctions_r4.py tests/gis/test_terrain_fit_s25.py
+
+## codex-gen-integration-s25 · przekroje szwów S8
+- Odtworzono trzy przekroje szwów w pamięci. Pas dzielący wiejski i odsunięcie krawędzi 7,225 / 5,475 / 5,475 m są identyczne po obu stronach. Uaktualniono wartości referencyjne bez osłabiania kontroli równości.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave19_seams_s25.py tests/gis/test_s8_loop.py
