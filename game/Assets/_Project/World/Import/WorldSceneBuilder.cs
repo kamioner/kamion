@@ -71,11 +71,14 @@ namespace Game.World.Import
             int colliders = 0;
             string budget = Game.Editor.Build.EditorTools.Arg("-cityBudget", "B");
             bool denseLod = k_DenseCityTiles.Contains(r.Region) && budget != "A";
-            bool earlyStreetCull = (budget == "B3" || budget == "B31") && tier == "High" &&
+            bool tuned = budget == "B";
+            bool earlyStreetCull = (tuned || budget == "B3" || budget == "B31") && tier == "High" &&
                 (r.Region == "bialystok-bojary" || r.Region == "bialystok-maczka" || r.Region == "bialystok-mickiewicza");
+            // WORKING_VALUE: a 10% shorter world LOD range on the three measured High tiles.
+            float worldLodScale = tuned && earlyStreetCull ? 0.9f : 1f;
             foreach (var ch in r.Chunks)
             {
-                BuildChunk(ch, rootGo.transform, r, tier, denseLod, earlyStreetCull, earlyStreetCull && budget == "B31", ref colliders);
+                BuildChunk(ch, rootGo.transform, r, tier, denseLod, earlyStreetCull, earlyStreetCull && (tuned || budget == "B31"), worldLodScale, ref colliders);
                 infos.Add(new WorldRegionRoot.ChunkInfo { id = ch.Id, minEN = ch.Min, maxEN = ch.Max, corridor = ch.Corridor, sha256 = ch.Sha256 });
             }
             root.chunks = infos.ToArray();
@@ -88,7 +91,12 @@ namespace Game.World.Import
             // GPU-instanced props and trees (ADR 0012) - in region-root space, like the chunks.
             // Reload by path: NewScene(Single) unloads unreferenced assets, which turns the in-memory reference fake-null.
             var instances = AssetDatabase.LoadAssetAtPath<WorldInstanceSet>($"{r.Dir}/Instances.asset");
-            if (instances != null) rootGo.AddComponent<WorldInstances>().set = instances;
+            if (instances != null)
+            {
+                var worldInstances = rootGo.AddComponent<WorldInstances>();
+                worldInstances.set = instances;
+                worldInstances.lodRangeScale = worldLodScale;
+            }
             else Debug.LogWarning("[IMPORT] Instances.asset missing - no props or trees in " + scenePath);
             colliders += BuildPropColliders(r, rootGo.transform);
             BuildBarriers(r, rootGo.transform);
@@ -391,7 +399,7 @@ namespace Game.World.Import
         // plots (ADR 0124): kit geometry of the house plots (fences, gates, plants) - LOD0 / LOD1, shadow caster; with
         // plot_ground it is listed in PlotViewCull (shorter range in mirror cameras).
 
-        static void BuildChunk(RegionImporter.Chunk ch, Transform parent, RegionImporter.Result r, string tier, bool denseLod, bool earlyStreetCull, bool earlyFacades, ref int colliders)
+        static void BuildChunk(RegionImporter.Chunk ch, Transform parent, RegionImporter.Result r, string tier, bool denseLod, bool earlyStreetCull, bool earlyFacades, float worldLodScale, ref int colliders)
         {
             var go = new GameObject("Chunk_" + ch.Id);
             go.transform.SetParent(parent, false);
@@ -442,7 +450,7 @@ namespace Game.World.Import
                 lods.Add(new LOD(h, Renderers(names)));
             }
             lg.SetLODs(lods.ToArray());
-            lg.size = size;
+            lg.size = size * worldLodScale;
             lg.localReferencePoint = new Vector3((ch.Min.x + ch.Max.x) * 0.5f, 140f, (ch.Min.y + ch.Max.y) * 0.5f);
             lg.fadeMode = LODFadeMode.None;
 
