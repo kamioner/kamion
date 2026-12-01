@@ -1223,3 +1223,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-roads-etap7-s25 · odbiór researchu
 - Pomiar i mapa powtórzone z przypiętego PBF. Potwierdzono 88 komórek w obu indeksach GUGiK i 18 odpowiedzi WMS dla paczek. Etapy 7–9 proponują 46 nowych kafli, z 150 do 196. W rezerwie 32. Obejrzano mapę i archiwalny High clear/overcast przed i po fali 19 dla kotwicy s8-12.
 - Następny krok lidera po decyzji o aktualizacji Dobrzyniewa: `git diff 2f005c081..codex-roads-etap7-s25 -- Data/Plans/d67-etap7-propozycje docs/owner`.
+
+## codex-wt-ext-drive-s25 · rozpoznanie
+- D: i E: są dostępne jako NTFS. Launcher otwiera ścieżkę `.claude/worktrees/<nazwa>`, a dotychczasowe `rmwt` czyści katalog przez lustro robocopy. Projekt rozwiązania wykorzystuje fizyczną ścieżkę z rejestru Git i odpinanie linków przed usunięciem.
+- Następny krok po wdrożeniu: `pwsh -NoProfile -File tests/scripts/test-agent-worktree.ps1 -Drive E`.
