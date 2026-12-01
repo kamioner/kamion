@@ -920,3 +920,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 Pełny EditMode Win64, exit 1: 1688 zaliczonych, 1 niezaliczonych, 105 pominiętych, 0 inconclusive, 1794 razem, editmode-20261201-105359.xml.
 Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+Pełny PlayMode Win64, exit 1: 245 zaliczonych, 2 niezaliczonych, 17 pominiętych, 0 inconclusive, 264 razem, playmode-20261201-105747.xml.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
