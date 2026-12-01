@@ -777,3 +777,4 @@ Etap 5 DK8: zdefiniowano 17 kafli do rozjazdu DW671. Dalej: wgpy.cmd -B artifact
 Etap 5 DK8: sprawdzono 33 godła na produkt, sumy sześciu plików i granice DK65. Dalej: wgpy.cmd -m pytest -q tests/gis/test_d67_etap5.py
 
 Etap 5 zakończony: 43 wpisy HGV, 84 testy zielone, raport artifacts/codex-etap5-plan-s25/WYNIKI.md. Dalej (lider): Import-Csv Data/Plans/d67-etap5/arkusze.csv | Where-Object status -eq DO_POZYSKANIA
+Fala 21: przypięto 88 arkuszy NMT/ORTO według planu i manifestów. Następnie: pwsh artifacts/regen-wave-21-s25/prepare.ps1 -WhatIf.
