@@ -849,3 +849,7 @@ Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 Regiony Boot S25: spisano 96 polskich nazw i opisów z kolejek etapów oraz lokalnych pomiarów i PBF. Żaden planowany kafel nie ma tutaj route_start.json.
 Następny krok: Get-Content artifacts/regen-wave-19-s25/catalog.py, scripts/export-region-catalog.py
 
+
+Regiony Boot S25: rejestratory fal 19–24 korzystają ze wspólnego eksportera. Kontrola bieżącego katalogu przeszła, a każda z 6 fal odmówiła rejestracji przed importem scen.
+Następny krok: Get-Content game/Assets/_Project/UI/BootMenu.cs | Select-Object -Skip 124 -First 100
+
