@@ -876,3 +876,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Fil
 
 PlayMode Win64 2/2. Zestaw 40 t przejechał przez połączenie pasów przy 300 m, zachowując obciążenie wszystkich kół. Minimalny prześwit koliderów podwozia: 0,239 m. Obejrzano cztery PNG PC High, bez widocznej zmiany rampy.
 Następny krok: Select-String -Path artifacts/codex-hillramp-s25/build-win.log -Pattern 'BUILD_RESULT:|500 units'
+
+Build Win64 -noWorld dla Boot i DrivingLab utworzył Kamion.exe. Ostrzeżenie 500 units: 0 wystąpień. Raport Unity: Succeeded, errors=2, warnings=10.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
