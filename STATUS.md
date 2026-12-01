@@ -1203,3 +1203,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-radule2-s25 · generator i materiały
 - Eksport GLB zawiera głębsze oprawy, szprosy, stalowe obróbki, daszek i schody, dojście i ogrodzenie. Cokół ma materiał kamienia, a elewacja UV1 dla zacieków. Budżet eksportera 12 000 / 3 000, zmierzono 11 480 / 2 834 trójkąty. Mapy PBR High wypieczono lokalnie.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_radule_church.py -- --qa artifacts/codex-radule2-s25/blender --baseline artifacts/codex-radule2-s25/runda1.glb`
+
+## codex-radule2-s25 · porównanie w Blenderze
+- Obejrzano sześć par PNG z tych samych kamer na NMT w clear i overcast. Poprawiono kadrowanie dzwonnicy, dodano okna przy portalu oraz rąbki blachy. Końcowy eksport 11 673 / 2 922 tris. Trzy kamery porównawcze dopisano do źródeł kontroli s8-09.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_radule_church.py tests/gis/test_unity_streetscape_materials.py tests/gis/test_grajewo_hero.py`

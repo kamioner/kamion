@@ -24,17 +24,18 @@
     "lancets": {"sill_m": 3.04, "head_m": 12.1, "head_step_m": 0.32, "width_m": 0.44},
     "facade": {
       "plinth_top_m": 0.78,
+      "road_plinth_top_m": 1.10,
       "plinth_lip_m": 0.09,
       "cornice_z_m": [2.61, 2.86],
       "rake_walls": ["29", "30", "32"],
       "gutters_m": {
-        "24": [1.0], "26": [0.8], "28": [1.2], "29": [4.1, 25.3],
-        "30": [7.6, 27.1], "32": [0.8], "33": [3.7], "37": [1.05], "38": [1.25]
+        "24": [1.0], "26": [0.8], "28": [1.2], "29": [25.3],
+        "30": [7.6], "33": [3.7], "37": [1.05], "38": [1.25]
       }
     },
     "doors_m": {"37": [3.65, 5.85, 0.42, 2.65]},
     "entrance": {
-      "confidence": "UNVERIFIED; position inferred from orthophoto, canopy and joinery authored",
+      "confidence": "UNVERIFIED. Position inferred from orthophoto, canopy and joinery authored",
       "canopy_width_m": 3.2,
       "canopy_reach_m": 1.26,
       "step_width_m": 3.07,
@@ -43,7 +44,7 @@
       "walk_m": [[3.5, 0.035], [6.9, 0.005], [10.5, -0.10], [14.2, -0.15], [16.4, -0.14]]
     },
     "fence": {
-      "confidence": "WORKING_VALUE; street-side alignment and gate inferred from orthophoto, stations sampled on NMT",
+      "confidence": "WORKING_VALUE. Street-side alignment and gate inferred from orthophoto, stations sampled on NMT",
       "max_bay_m": 4.0,
       "stations_en_z_m": [
         [935.0, -810.00, 0.26], [938.6, -808.62, 0.18], [942.2, -807.24, 0.28],
@@ -65,8 +66,10 @@
       "27": [[2.0, 3.07, 3.16, 5.16], [6.0, 7.07, 3.16, 5.16]],
       "30": [[0.95, 1.34, 5.35, 6.62], [2.12, 2.51, 5.35, 6.62], [3.29, 3.68, 5.35, 6.62]],
       "33": [[2.16, 3.19, 2.0, 4.11], [6.86, 7.89, 2.0, 4.11]],
+      "37": [[2.02, 2.79, 3.24, 5.20], [6.71, 7.48, 3.24, 5.20]],
       "39": [[1.14, 1.53, 5.05, 6.32], [2.31, 2.70, 5.05, 6.32], [3.48, 3.87, 5.05, 6.32]]
     },
+    "seamed_roof_planes": [0, 1, 4, 5, 6, 9],
     "roof_edge_adjustment": {"survey_vertex": [983.02, -815.54, 13.64], "height_m": 13.08},
     "chimney_en": [990.7, -834.4],
     "chimney_height_m": 17.0

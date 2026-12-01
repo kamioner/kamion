@@ -84,10 +84,24 @@ def test_radule_shipping_lods(site):
         for p in mesh["primitives"]:
             at = p["attributes"]
             assert {"POSITION", "NORMAL", "TEXCOORD_0"} <= at.keys()
-            assert doc["materials"][p["material"]]["name"] in M
+            material = doc["materials"][p["material"]]["name"]
+            assert material in M
+            if material == "radule_lime":
+                runoff = accessors[at["TEXCOORD_1"]]
+                assert runoff["count"] == accessors[at["POSITION"]]["count"]
+                view = doc["bufferViews"][runoff["bufferView"]]
+                # Export flips V. Decode it back into the shader's metre / sill convention.
+                uvs = np.frombuffer(raw, dtype="<f4", count=2 * runoff["count"],
+                                    offset=28 + header_len + view.get("byteOffset", 0)).reshape(-1, 2)
+                depths = 1 - uvs[:, 1]
+                assert ((depths >= 1) & (depths < 48)).any()
+                assert (depths >= 65).any()
         height = max(accessors[p["attributes"]["POSITION"]]["max"][1] for p in mesh["primitives"])
         assert height == pytest.approx(dims["bell_tower"]["height_m"] + (0.025 if level == 0 else 0))
-    assert 0 < counts[1] < counts[0] <= 15000 and counts[1] <= 3000
+        assert {"radule_window_frame", "radule_steps", "radule_iron", "yard_paving"} <= {
+            doc["materials"][p["material"]]["name"] for p in mesh["primitives"]
+        }
+    assert 0 < counts[1] < counts[0] <= 12000 and counts[1] <= 3000
     assert counts == meta["tris"]
     assert instance_ends(PROTOTYPE, len(counts)) == ([70.0, 20000.0], False)
 

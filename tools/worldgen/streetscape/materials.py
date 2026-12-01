@@ -1175,7 +1175,7 @@ M["korycin_belfry_tiles"] = {
 M["radule_lime"] = {
     **M["plaster_light"], "color": [0.62, 0.505, 0.363],
     "set_tile": True, "macro": [14.0, 0.22], "runoff": True, "runoff_strength": 1.65,
-    "splash_h": 1.32, "splash_band": [1.12, 0.68, 0.8],
+    "splash_h": 1.65, "splash_band": [1.46, 0.68, 0.8],
 }
 M["radule_ochre"] = {
     **M["plaster_light"], "color": [0.31, 0.215, 0.129], "set_tile": True, "runoff": False,
