@@ -851,3 +851,6 @@ Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\
 
 Landmarki etapu 1: audyt PBF dał 227 unikalnych ID i 251 dopasowań obiekt–kafel. Obejrzano 10 wycinków ortofoto i 4 zdjęcia Tykocina. Testy budżetowe: 63 PASS.
 Następny krok: `Get-Content artifacts/codex-landmarks-etap1-s25/bdot-dopasowania.json` i zestawienie ze ścieżkami generatora w WYNIKI.md.
+
+Landmarki etapu 1: przekazano WYNIKI.md i dowody dla 10 pozycji (w tym 1 rezerwowa). Istniejące dedykowane obiekty 3 → 3. Zmiany świata 0. Kopie 9 plików w artifacts zadania w repo głównym sprawdzone przez SHA-256.
+Następny krok lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-landmarks-etap1-s25\WYNIKI.md`.
