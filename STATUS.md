@@ -1183,3 +1183,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - GIS 165/165 z czterema bramkami, ponowienie Grajewa 16/16, EditMode Win64 2/2. Slot heavy zwolniony. Raport i dowody w artifacts/codex-heroes-fix-s25.
 - GLB i położenia 16 instancji zgodne przed/po. Obejrzano archiwum High clear/overcast. Bieżący visual-qa pełnych kafli UNVERIFIED w limicie Unity do testów.
 - Następny krok lidera po integracji: `pwsh scripts/visual-qa.ps1 -Scene World_dk65-grajewo-23_High -BuildTarget Win64 -Pc -Tier High -Lighting clear` oraz analogicznie dla overcast pod slotem heavy.
+
+## codex-dw669-wall-s25 · diagnoza archiwum fali 19
+- Obejrzano kadry High clear i overcast. Promienie do istniejących GLB przecinają ostre fragmenty `paved/sidewalk_paving` (62–66°), szare lica `furniture/concrete_wall` i skarpę `terrain_lod0/terrain_grass` (do 81° w próbie).
+- Następny krok: `rg -n 'def paved_heights|def retaining|def conform' tools/worldgen` i korekta przejść między tymi powierzchniami.
