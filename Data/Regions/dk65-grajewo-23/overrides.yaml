@@ -1,0 +1,46 @@
+region: dk65-grajewo-23
+overrides:
+  - id: grajewo-church-s25
+    kind: hero_building
+    asset: grajewo_church
+    osm_way: 245258079
+    buildings: ["bdot:77bbad02-5b0f-11ef-bd37-b8ca3aa2e5c2"]
+    terrain_independent: true
+    reason: Korpus trójnawowy, wieża zegarowa i ogrodzenie od DK65 oraz ul. Kopernika.
+    sources: [BDOT10k-2004, GUGiK-LoD2-2017, Commons, OSM-w766783741, OSM-w766783743]
+    verify: visual-qa High clear i overcast na dojazdach DK65
+  - id: grajewo-belfry-s25
+    kind: hero_building
+    asset: grajewo_belfry
+    buildings: ["bdot:77ccc400-5b0f-11ef-b0e4-b8ca3aa2e5c2"]
+    terrain_independent: true
+    reason: Wolnostojąca dzwonnica z prześwitami pod dachem namiotowym.
+    sources: [BDOT10k-2004, GUGiK-LoD2-2017, Commons]
+    verify: visual-qa High clear i overcast od DK65
+  - id: grajewo-square-s25
+    kind: hero_prop
+    asset: grajewo_square
+    reason: Pomnik, dwie latarnie kulowe i odcinek słupków po zachodniej stronie DK65.
+    sources: [OSM-n2524858632, GUGiK-ortofoto-2025, Commons]
+    verify: Pomnik i lampy na nawierzchni w visual-qa High clear i overcast.
+  - id: grajewo-square-walk-s25
+    kind: paved_area
+    material: plaza_sett_red
+    park_flush: true
+    polygon_epsg2180:
+      - [728255.6, 648069.1]
+      - [728260.4, 648063.2]
+      - [728264.2, 648074.0]
+      - [728264.9, 648088.8]
+      - [728265.3, 648105.3]
+      - [728266.2, 648122.0]
+      - [728263.0, 648126.3]
+      - [728260.5, 648120.9]
+      - [728261.4, 648105.3]
+      - [728260.9, 648088.8]
+      - [728260.2, 648080.8]
+      - [728255.4, 648080.8]
+    reason: Ścieżka wzdłuż DK65 z poszerzeniem przy pomniku. Trawnik pozostaje na zachód od ścieżki.
+    sources: [GUGiK-ortofoto-2025, OSM-w259815362]
+    confidence: WORKING_VALUE
+    verify: Ciągłość kostki i dojść do pomnika po imporcie fali 21.

@@ -146,6 +146,9 @@ namespace Game.World.Import
             else if (proto.StartsWith("landmark_viaduct")) e = new[] { 90f, 300f, 20000f };
             else if (proto.StartsWith("landmark_fire_station")) e = new[] { 150f, 450f, 20000f };
             else if (proto.StartsWith("landmark_radule_church")) e = new[] { 70f, 20000f };
+            else if (proto.StartsWith("landmark_grajewo_church")) e = new[] { 70f, 280f, 20000f };
+            else if (proto.StartsWith("landmark_grajewo_belfry")) e = new[] { 55f, 450f };
+            else if (proto.StartsWith("landmark_grajewo_square")) e = new[] { 45f, 160f };
             // Landmarks (chimneys): visible across the district, never culled inside the far plane.
             else if (proto.StartsWith("landmark_")) e = new[] { 650f, 20000f };
             // Vehicles (ADR 0041 v4, REVIEW r6 W-N6): LOD switches x lodBias, cull FIXED at VehicleCullM on every tier
@@ -161,7 +164,8 @@ namespace Game.World.Import
             if (e.Length > lodCount) e = new[] { e[0] }.Concat(e.Skip(e.Length - lodCount + 1)).ToArray();
             // A hall shades the yard in front of it, a viaduct the road under it: LOD1 keeps casting (no pop at the LOD switch).
             int shadows = proto.StartsWith("tree_") || proto.StartsWith("landmark_depot") ||
-                proto.StartsWith("landmark_viaduct") || proto.StartsWith("landmark_radule_church") ? 0b011 : 0b001;
+                proto.StartsWith("landmark_viaduct") || proto.StartsWith("landmark_radule_church") ||
+                proto.StartsWith("landmark_grajewo_") ? 0b011 : 0b001;
             return (e.Take(lodCount).ToArray(), shadows);
         }
 

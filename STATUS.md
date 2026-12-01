@@ -925,3 +925,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-grajewo-s25 · pomiary
 - Wycięto obrysy BDOT 651,8 i 41,7 m² oraz ortofoto z siatką EPSG:2180. Domyślne 6 m wariantu regułowego wynika z braku połączenia identyfikatorów BDOT z LoD; wysokości LoD są pomiarami obiektów dopasowanych przestrzennie.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_grajewo_church.py`.
+
+## codex-hero-grajewo-s25 · modele i rejestracja
+- Wyeksportowano trzy GLB. Trójkąty LOD0/1/2 kościoła 2894/856/226, dzwonnicy 745/156, placu 1455/651. Zarejestrowano je z ogrodzeniem próbkowanym z NMT i poligonem nawierzchni w dk65-grajewo-23.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_grajewo.py`.

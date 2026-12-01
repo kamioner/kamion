@@ -1521,6 +1521,9 @@ HERO_LOD_ENDS = {
     "landmark_viaduct": (90.0, 300.0, 20000.0),
     "landmark_fire_station": (150.0, 450.0, 20000.0),
     "landmark_radule_church": (70.0, 20000.0),
+    "landmark_grajewo_church": (70.0, 280.0, 20000.0),
+    "landmark_grajewo_belfry": (55.0, 450.0),
+    "landmark_grajewo_square": (45.0, 160.0),
 }
 
 

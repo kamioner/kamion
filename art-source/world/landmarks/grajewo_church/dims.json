@@ -1,0 +1,25 @@
+{
+  "axis": {"origin_en": [-524.30, 661.31], "u": [0.936, 0.352]},
+  "floor_above_ground_m": 0.00,
+  "min_plinth_depth_m": 1.15,
+  "budget": [4500, 1200, 350],
+  "fence": {
+    "profile": "grajewo_masonry", "bay": 4.2, "h": 1.97,
+    "lines_uv": [
+      [[-13.294, 13.258], [-12.968, 3.103]],
+      [[-12.696, -4.413], [-12.346, -13.113], [-6.875, -24.134], [47.090, -22.538]]
+    ],
+    "opening_uv": [[-12.968, 3.103], [-12.696, -4.413]]
+  },
+  "authored_overrides": {
+    "aisle_eave_m": 7.04, "aisle_high_m": 9.89,
+    "nave_eave_m": 12.60, "nave_ridge_m": 16.61,
+    "front_cornice_m": 18.50, "clock_cornice_m": 23.70,
+    "clock_gable_m": 26.20, "spire_m": 34.70, "cross_m": 37.40
+  },
+  "confidence": {
+    "plan": "BDOT10k 2004 and GUGiK orthophoto",
+    "heights": "LoD2: aisle eave/high, nave ridge, front cornice; nave eave and tower above cornice WORKING_VALUE",
+    "details": "dimensions, roof junctions and facade profiles interpreted from the Commons photographs; rear facade UNVERIFIED"
+  }
+}
