@@ -947,3 +947,6 @@ Następny krok: pwsh scripts/build-windows.ps1 -SkipBuild -Run -Exe <ścieżka z
 
 Smoke Win64 High: kliknięcie Plac testowy w Boot załadowało DrivingLab z TRAKT i naczepą. D3D11, exit 0, brak wyjątków, zapisano PNG Boot i DrivingLab.
 Następny krok: uv run --no-project python scripts/package-windows.py artifacts/codex-main-verify4-s25/win/kamion-0.1.0-f7075d4b6c --dry-run
+
+Dry-run pakowania rzeczywistego playera Win64, exit 0. Dowód: package-dry-run.txt.
+Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
