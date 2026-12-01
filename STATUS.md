@@ -802,3 +802,5 @@ Potwierdzono gałąź, prywatny derived i wyjątek w logu fali 19.
 Następny krok: wgpy.cmd tools/worldgen/build_region.py --region dw669-bacieczki --offline-index
 Skorygowano via DW669. Analiza grafów OSM: 12/14 → 14/14 spójnych tras.
 Następny krok: rg -n route_polyline tools/worldgen/roads/build_world.py
+Fale 19–22 sprawdzają trasę przed generacją geometrii wspólną funkcją build_world.
+Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-route-conn-s25
