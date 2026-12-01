@@ -853,3 +853,7 @@ Następny krok: Get-Content artifacts/regen-wave-19-s25/catalog.py, scripts/expo
 Regiony Boot S25: rejestratory fal 19–24 korzystają ze wspólnego eksportera. Kontrola bieżącego katalogu przeszła, a każda z 6 fal odmówiła rejestracji przed importem scen.
 Następny krok: Get-Content game/Assets/_Project/UI/BootMenu.cs | Select-Object -Skip 124 -First 100
 
+
+Regiony Boot S25: grupy etap/korytarz w selektorze, lokalny licznik i osobny komunikat dla noStart. Zapisano kontrakt w ADR 0229. Unity UNVERIFIED.
+Następny krok: Get-Content tests/gis/test_region_catalog_0267.py
+
