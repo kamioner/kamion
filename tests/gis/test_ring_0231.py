@@ -3,6 +3,7 @@ Jasionowka). Definition tests only, on data in git (no Data/raw, no network): id
 seams of the through roads (inside the ring and with the built neighbours), authored files, deterministic plan."""
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import sys
@@ -12,7 +13,7 @@ from pathlib import Path
 import pytest
 import yaml
 from pyproj import Transformer
-from shapely.geometry import LineString, box
+from shapely.geometry import LineString, Point, box
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools" / "worldgen"))
@@ -179,13 +180,23 @@ def test_every_ref_road_crossing_between_any_two_defined_tiles_is_on_both_sides(
     """DK65/DW671 crossings of every shared edge between two regions (new-new and new-old) from the extract: none is
     lost at a seam the plan does not list (e.g. dw671-jasionowka-01 touches dk65-monki-01 on x = 760587)."""
     tr = RP._tr()
-    roads = [LineString([tr.transform(*p) for p in w["lonlat"]]) for w in EXTRACT["ways"]
+    roads = [(w["id"], LineString([tr.transform(*p) for p in w["lonlat"]])) for w in EXTRACT["ways"]
              if "highway" in w["tags"] and {"65", "671"} & set(RP.refs(w["tags"]))
              and w["tags"]["highway"] not in ("construction", "proposed")]
     listed = {(s["a"], s["b"]) for s in PLAN["seams"]} | {(s["built"], s["new"]) for s in PLAN["existing_seams"]}
     # ADR 0288: the loop S8 <-> DW671 <-> Tykocin closes on the ring here - DW671 leaves `tykocin` westwards into
     # dw671-jezewo-03 (defined after the ring plan; docs/reports/map/s8_loop_plan.json)
     listed |= {("tykocin", "dw671-jezewo-03")}
+
+    # Stage 3 extends DK65 through the former western end of the ring.
+    monki, grajewo = "monki", "dk65-grajewo-01"
+    assert RP._shared_edge(regions.get(monki).bbox, regions.get(grajewo).bbox) == "W"
+    with (REPO / "Data/Plans/d67-etap3/szwy.csv").open(encoding="utf-8", newline="") as stream:
+        continuation = [row for row in csv.DictReader(stream) if (row["z"], row["do"]) == (monki, grajewo)]
+    assert len(continuation) == 1, continuation
+    expected_way = int(continuation[0]["osm_way"])
+    expected_point = Point(tuple(map(float, continuation[0]["przecięcia_EPSG2180"].split())))
+
     for a, b in combinations(regions.REGIONS.values(), 2):
         if a.id not in NEW and b.id not in NEW:
             continue
@@ -193,11 +204,15 @@ def test_every_ref_road_crossing_between_any_two_defined_tiles_is_on_both_sides(
         if edge is None:
             continue
         line = box(*a.bbox).intersection(box(*b.bbox))
-        hits = [p for r in roads for p in RP._points(r.intersection(line))]
-        if (a.id, b.id) in listed or (b.id, a.id) in listed:
+        hits = [(way, p) for way, road in roads for p in RP._points(road.intersection(line))]
+        if {a.id, b.id} == {monki, grajewo}:
+            assert len(hits) == 1, (a.id, b.id, hits)
+            way, point = hits[0]
+            assert way == expected_way and point.distance(expected_point) < 0.001, (a.id, b.id, hits, continuation)
+        elif (a.id, b.id) in listed or (b.id, a.id) in listed:
             assert len(hits) == 1, (a.id, b.id, hits)
         else:
-            assert hits == [], (a.id, b.id, [(p.x, p.y) for p in hits])
+            assert hits == [], (a.id, b.id, hits)
 
 
 # ----------------------------------------------------------------------------------------------- authored files
