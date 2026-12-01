@@ -156,6 +156,23 @@ def gable_roof(mesh, x0, x1, y0, y1, eave, ridge, rotate=False):
                place(b, y1+.18, eave-.07), place(a, y1+.18, eave-.07)], ROOF, u=place(1, 0, 0))
 
 
+def entrance_annex(mesh, side):
+    # The reference shows a low chapel with a hipped sheet roof against the
+    # tower. Continue its ridge through the wall and give the visible edge a fascia.
+    inner, outer = 10.96, 14.13
+    a, b = sorted((side*inner, side*outer))
+    box(mesh, -.68, 6.51, a, b, -.50, 7.79, BRICK)
+    plan = rect(-.84, 6.66, a-.15, b+.15)
+    mesh.extrude([(*p, 7.74) for p in plan], [(*p, 7.86) for p in plan], "hall_flashing")
+    ridge = [(-.02, side*11.16, 9.18), (5.82, side*11.16, 9.18)]
+    # Uphill, downhill and the end hips. Keep winding outward on both sides.
+    top = [(*p, 7.86) for p in plan]
+    mesh.face([top[0], top[1], ridge[1], ridge[0]], "roof_sheet_grey")
+    mesh.face([top[2], top[3], ridge[0], ridge[1]], "roof_sheet_grey")
+    mesh.face([top[3], top[0], ridge[0]], "roof_sheet_grey")
+    mesh.face([top[1], top[2], ridge[1]], "roof_sheet_grey")
+
+
 def church(mesh, d, level, outline):
     fine, distant = level == 0, level == 2
     eave, ridge = d["nave_eave_m"], d["nave_ridge_m"]
@@ -180,9 +197,7 @@ def church(mesh, d, level, outline):
         a, b = sorted((side * 5.31, side * 15.36))
         box(mesh, 43.26, 50.07, a, b, -.5, 6.42, BRICK)
         gable_roof(mesh, 43.26, 50.07, a, b, 6.42, 9.65, rotate=True)
-        a, b = sorted((side * 9.35, side * 13.44))
-        box(mesh, -.68, 6.51, a, b, -.5, 7.77, BRICK)
-        gable_roof(mesh, -.68, 6.51, a, b, 7.77, 9.25, rotate=True)
+        entrance_annex(mesh, side)
     spire(mesh, 33.65, 0, ridge-.06, 29.25, .65, level, sides=4)
     if distant:
         return

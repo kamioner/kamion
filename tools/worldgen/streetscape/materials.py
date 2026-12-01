@@ -76,7 +76,7 @@ M = {
     # Supraśl, reference Commons 01/03/04. Tints are WORKING_VALUE.
     "suprasl_lime": {"color": [0.64, 0.61, 0.55], "rough": 0.91, "texture_set": "plaster",
                      "macro": [8.0, 0.12]},
-    "suprasl_zendrowka": {"color": [0.155, 0.065, 0.049], "rough": 0.9, "texture_set": "brick",
+    "suprasl_zendrowka": {"color": [0.191, 0.083, 0.068], "rough": 0.9, "texture_set": "brick",
                           "set_tile": True},
     "suprasl_gilt": {"color": [0.54, 0.33, 0.09], "rough": 0.48},
     "plaster_grey": {"color": [0.62, 0.62, 0.61], "rough": 0.9, "texture_set": "plaster"},

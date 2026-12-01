@@ -68,9 +68,9 @@ def arch_panel(mesh, project, x, z, spring, r, level, *, blind=False):
     n = 8 if level == 0 else 4
     inner = arch_points(x, z, spring, r, n)
     outer = arch_points(x, z - .13, spring, r + .14, n)
-    mesh.face([project(*p, .06) for p in inner], WHITE if blind else DARK)
+    mesh.face([project(*p, .125 if blind else .06) for p in inner], TRIM if blind else DARK)
     if level == 0:
-        ring_face(mesh, project, inner, outer, WHITE, .10)
+        ring_face(mesh, project, inner, outer, WHITE, .17 if blind else .10)
 
 
 def loft(mesh, hoops, mat, centre, *, vertical=False):
@@ -92,7 +92,7 @@ def loft(mesh, hoops, mat, centre, *, vertical=False):
 
 def cross_finial(mesh, x, y, top, mat):
     beam(mesh, (x, y, top-.92), (x, y, top), .085, mat)
-    beam(mesh, (x, y-.34, top-.27), (x, y+.34, top-.27), .070, mat)
+    beam(mesh, (x, y-.42, top-.27), (x, y+.42, top-.27), .095, mat)
     beam(mesh, (x, y-.17, top-.60), (x, y+.17, top-.52), .052, mat)
 
 
@@ -122,7 +122,10 @@ def crown(mesh, tip, group, central, level):
     ordered = np.argsort(np.arctan2(eaves[:, 1] - y, eaves[:, 0] - x))
     if level == 1 and not central:
         ordered = ordered[np.linspace(0, len(ordered), 10, endpoint=False, dtype=int)]
-    eaves = eaves[ordered] - [0, 0, .14]
+    eaves = eaves[ordered]
+    if not central:
+        eaves[:, 2] = z
+    eaves -= [0, 0, .14]
     offsets = eaves[:, :2] - [x, y]
     drum_top = np.column_stack((np.array([x, y]) + offsets * .99, np.full(len(eaves), z + (top-z)*split)))
     for k in range(len(eaves)):
@@ -221,7 +224,7 @@ def church_wall(mesh, points, level, tower_centres):
         ring_face(mesh, project, opening, arch_points(0, -.05, 5.85, 1.55, 12), TRIM, .13)
         for i in range(3):
             step = [project(x, .16-i*.14, d) for x, d in
-                    ((-1.62, 0), (1.62, 0), (1.62, .46+i*.39), (-1.62, .46+i*.39))]
+                    ((-1.62, 0), (-1.62, .46+i*.39), (1.62, .46+i*.39), (1.62, 0))]
             mesh.extrude([p-Vector((0, 0, .28)) for p in step], step, STONE)
     if main_gable:
         outline = wall_outline(face, project, normal)
@@ -233,16 +236,18 @@ def church_wall(mesh, points, level, tower_centres):
         curved = [(span*t, spring+(apex-spring)*(1-abs(t))**.81) for t in np.linspace(1, -1, 15)]
         mesh.face([project(*p, .06) for p in curved], WHITE)
         for a, b in zip(curved, curved[1:]):
-            mesh.face([project(*a, .12), project(*b, .12), project(b[0], b[1]-.16, .12),
-                       project(a[0], a[1]-.16, .12)], TRIM, normal=normal)
+            mesh.face([project(a[0], a[1]-.16, .14), project(b[0], b[1]-.16, .14),
+                       project(b[0], b[1]-.35, .14), project(a[0], a[1]-.35, .14)], TRIM, normal=normal)
         for x in (-span*.30, 0, span*.30):
             arch_panel(mesh, project, x, spring+.44, spring+(apex-spring)*(.58 if x else .76),
                        .24, level, blind=True)
     elif not portal:
         centre = min(tower_centres, key=lambda p: np.linalg.norm(p[:2]-points[0, :2]))
         radial = lambda p: Vector((p.x-centre[0], p.y-centre[1], 0)).normalized()
-        is_round = half < 1 and lo < .02 and hi > 20 and all(
+        is_round = half < 1 and 25.9 < hi < 27.5 and all(
             1.4 < np.linalg.norm(p[:2]-centre[:2]) < 2.8 for p in points)
+        if is_round:
+            face[face[:, 2] > 25.8, 2] = 27.43
         mesh.face(face, WHITE if plaster else BRICK, vertex_normal=radial if is_round else None)
     if level == 2 or normal.length < .5:
         return

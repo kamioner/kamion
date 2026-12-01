@@ -1077,3 +1077,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-suprasl-s25 · kolizja i przypadki regresji
 - Portal Supraśla ma cztery jawne bryły kolizji z przejazdem w osi. Rozszerzono regresje przejazdu, wysokości złącza W-beam i zaniku korekty NMT w Radulach. Uzupełniono ADR-y i proweniencję.
 - Następny krok po zwolnieniu slotu: `pwsh -File artifacts/codex-hero-fix-suprasl-s25/run-visual-qa.ps1 -TestsOnly` oraz bramki GIS.
+
+## codex-hero-fix-suprasl-s25 · korekta po renderach
+- Unity zapisało 56 klatek w pierwszym przebiegu. Obejrzano kadry P1/P2 i przebudowano narożne daszki Korycina, wyrównano koronę cegły na basztach i wzmocniono blendy cerkwi.
+- Następny krok: `pwsh -File artifacts/codex-hero-fix-suprasl-s25/run-visual-qa.ps1` z dodatkową próbą cieni. Następnie EditMode i GIS pod slotem heavy.
