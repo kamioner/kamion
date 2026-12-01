@@ -845,3 +845,7 @@ Następnie: Get-Content artifacts/codex-review-dawn-fix-s25/po.txt -Tail 10
 
 Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/53 tras z identyczną sekwencją węzłów. Raport i dowody w artifacts/codex-review-dawn-fix-s25.
 Następny krok lidera: git diff main...codex-review-dawn-fix-s25
+
+### codex-build-warnings-s25 — inwentaryzacja
+Build #11: licznik 9, osiem jawnych diagnostyk D3D11. Osobno powtarzane komunikaty importu.
+Następny krok: git diff -- game/Assets/_Project po zabezpieczeniu dzielnika GI i podstawy pow.
