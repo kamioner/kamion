@@ -989,3 +989,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-korycin-s25 · odbiór izolowany
 - Obejrzano po 16 PNG z Unity 6000.3.28f1 High PC i Blendera 4.2.16 z mapami PBR. GIS zastosował 2 wpisy hero i zachował 242 tris kolizji obrysów. Zespół ma 7443/2001/181 tris. 80 testów GIS zielonych, odtworzono identyczne GLB, zwolniono slot heavy. Raport i dowody w artifacts/codex-hero-korycin-s25.
 - Następny krok lidera po przyjęciu pilota fali 23: `pwsh -NoProfile -File artifacts/regen-wave-23-s25/chain.ps1 -PilotAccepted`. Odbiór kamer Korycina na docelowej niwelecie po imporcie kafla.
+
+## agy-critic-heroes2-s25 · krytyka wizualna runda 2
+- Oceniono Korycin (`PASS warunkowy`), Supraśl (`FAIL`, 4 blokery P1) oraz weryfikację poprawek po R1 dla Radul (`PASS warunkowy`, P1 zamknięte), Narwi DW678 (`PASS warunkowy`, P1/P2 zamknięte), Biebrzy (`PASS`) i Grajewa (`PASS`). Wygenerowano 6 plansz SBS (`960 px`), `CRITIC.md` i `WYNIKI.md`; testy GIS przeszły `37 + 23 passed` (4 ciężkie testy Białegostoku pominięto przy braku zmian kodu).
+- Następny krok lidera: zablokować odbiór Supraśla do naprawy P1 w `make_suprasl.py` / `tied_arch.py`, przekazać P2 dla Korycina (`make_korycin.py`) i scalić `agy-critic-heroes2-s25`.
