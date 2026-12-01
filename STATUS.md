@@ -1195,3 +1195,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w21-data-s25 · junctiony
 - Dodano dwa katalogi cache do new-agent-worktree.ps1. Izolowane wykonanie produkcyjnej pętli utworzyło oba junctiony z prawidłowymi celami.
 - Następny krok: `Get-Content Data/Regions/monki/terrain.json` i rozszerzenie kontroli NoData/IDW przed prepare/chain.
+
+## codex-w21-data-s25 · bramka kotwicy
+- Prepare i obie fazy chain fali 21 sprawdzają w blokadzie ten sam warunek NoData/IDW co nowe kafle. Test 15/15, dry-run obu wejść i odrzucenie rzeczywistej kotwicy monki (979).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i pomiar surowych luk przy szwie.
