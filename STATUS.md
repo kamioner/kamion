@@ -941,3 +941,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-grajewo-s25 · odbiór izolowany
 - Obejrzano po 16 PNG z Blendera i Unity High PC (clear i overcast). Ostatecznie 7053/2151 tris razem z płotem i płytą, 226 tris dalekiej sylwetki. 98 testów GIS zielonych, w tym 4 wymagane zestawy. Zwolniono slot i przywrócono QualitySettings.
 - Następny krok lidera po integracji fali 21 pod slotem heavy: `cmd /c scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-23`, potem visual-qa High obu dojazdów.
+
+## codex-review-fixes3-s25 · generator, fale 20–24 i katalog
+- Zmieniono odciski wejść szwu i źródeł bazy kotwicy, kolejność zapisu VQA i kontrolę pustych scen. Testy celowane 15/15.
+- Następny krok: `git diff HEAD -- game/Assets/_Project` po poprawkach planera i GPS.

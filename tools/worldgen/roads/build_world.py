@@ -1817,7 +1817,9 @@ def qa_report(w, mk_report, mask):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--region", required=True)
-    ap.add_argument("--context", action="store_true", help="re-extract generated/osm_context.json first")
+    context_mode = ap.add_mutually_exclusive_group()
+    context_mode.add_argument("--context", action="store_true", help="re-extract generated/osm_context.json first")
+    context_mode.add_argument("--context-only", action="store_true", help="refresh context and exit before building meshes")
     ap.add_argument("--check-route", action="store_true", help="check start/via/end connectivity and exit")
     ap.add_argument("--budget-only", action="store_true",
                     help="recompute mesh_budget in streetscape_qa.json from the exported files (no rebuild)")
@@ -1841,7 +1843,7 @@ def main():
         for f in qa["mesh_budget"]["frame_estimate"]:
             print(f["camera"], f["tris_high"], f["tris_low"])
         return
-    if a.context:
+    if a.context or a.context_only:
         from roads import context
         reg = pipeline.load_region(a.region)
         b = reg["bbox"]
@@ -1862,6 +1864,8 @@ def main():
                 SSRC.write(a.region, SSRC.refresh_power_ways(reg, ss_data))
         from streetscape import cycleways as CY          # ADR 0188: generated/osm_cycleways.json
         CY.write(a.region, CY.extract(reg))
+        if a.context_only:
+            return
     build(a.region, route_graph=not a.no_route_graph, refresh_restrictions=a.refresh_restrictions)
 
 

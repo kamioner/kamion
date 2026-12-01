@@ -1,12 +1,66 @@
+from pathlib import Path
+import shutil
+import subprocess
+
 import numpy as np
 import pytest
 from rasterio.io import MemoryFile
 from rasterio.transform import from_origin
 
-from tools.worldgen import powiaty
+from tools.worldgen import powiaty, wave_preflight as wave
 from tools.worldgen.navgraph.build_route_graph import audit_unmapped
 from tools.worldgen.regions import get
 from tools.worldgen.wave_corridors import matches
+
+
+@pytest.fixture
+def wave_files(tmp_path, monkeypatch):
+    root = tmp_path
+    for key, path in dict(ROOT="", REGIONS="regions", DERIVED="derived", NAV="nav", SCENES="scenes").items():
+        monkeypatch.setattr(wave, key, root / path)
+    monkeypatch.setattr(wave, "config_files", lambda _plan: set())
+    for name in (
+        "scripts/export-route.py", "scripts/import-region.ps1", "nav/a.bytes", "nav/a_route.bytes",
+        "regions/a/roads.graph.json", "regions/a/route_start.json", "regions/a/generated/world_manifest.json",
+        "regions/a/region.yaml", "regions/b/region.yaml", "regions/b/roads.graph.json",
+        "derived/a/world/chunk_0_0.glb", "derived/a/world/chunk_0_0.low.glb",
+    ):
+        file = root / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text("fixture", encoding="utf-8")
+    monkeypatch.setattr(wave.seam_taper, "neighbours", lambda *_: [("b", {})])
+    return root
+
+
+@pytest.mark.parametrize("kind", ["world", "tile"])
+@pytest.mark.parametrize("name", ["osm_context.json", "streetscape_sources.json"])
+def test_neighbour_seam_input_invalidates_cached_glb_and_import(wave_files, kind, name):
+    source = wave_files / "regions/b/generated" / name
+    source.parent.mkdir()
+    absent = wave.signature(wave_files, kind, ["a"])
+    source.write_text('{"sidewalks":[]}', encoding="utf-8")
+    old = wave.signature(wave_files, kind, ["a"])
+    source.write_text('{"sidewalks":[1]}', encoding="utf-8")
+    assert wave.signature(wave_files, kind, ["a"]) not in (absent, old)
+    source.unlink()
+    assert wave.signature(wave_files, kind, ["a"]) == absent
+
+
+@pytest.mark.parametrize("name", ["roads.graph.json", "generated/world_manifest.json"])
+def test_anchor_baseline_signature_follows_import_sources(wave_files, name):
+    before = wave.signature(wave_files, "anchor", ["a"])
+    (wave_files / "regions/a" / name).write_text("new verified anchor", encoding="utf-8")
+    assert wave.signature(wave_files, "anchor", ["a"]) != before
+
+
+@pytest.mark.skipif(shutil.which("pwsh") is None, reason="PowerShell 7 required")
+def test_wave_chain_records_baseline_before_any_write_and_rechecks_prepared_anchor(tmp_path):
+    script = Path(__file__).with_name("wave-baseline-test.ps1")
+    result = subprocess.run(
+        ["pwsh", "-NoProfile", "-File", str(script), str(tmp_path)],
+        capture_output=True, text=True, encoding="utf-8", timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
 
 
 def test_corridor_rejects_different_links_inside_tile_and_the_wrong_crossing():

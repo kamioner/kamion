@@ -385,20 +385,22 @@ def neighbours(region_id: str, regions: Path | None = None) -> list[tuple[str, d
     return out
 
 
+def _override_files(d: Path):
+    from .pipeline import GENERATED_OVERRIDES
+
+    return [d / name for name in (*GENERATED_OVERRIDES, "overrides.yaml") if (d / name).is_file()]
+
+
 def _load_overrides(d: Path) -> list:
     """The neighbour's overrides as its own build sees them: the tool-written files of pipeline.GENERATED_OVERRIDES
     (ADR 0301: overrides.ortho_lanes.json lays out seam edges) first, then overrides.yaml."""
     import json
-    from .pipeline import GENERATED_OVERRIDES
     out = []
-    for name in GENERATED_OVERRIDES:
-        g = d / name
-        if g.exists():
-            out += json.loads(g.read_text(encoding="utf-8")).get("overrides", []) or []
-    p = d / "overrides.yaml"
-    if not p.exists():
-        return out
-    return out + ((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("overrides", []) or [])
+    for path in _override_files(d):
+        contents = path.read_text(encoding="utf-8")
+        data = yaml.safe_load(contents) if path.suffix == ".yaml" else json.loads(contents)
+        out.extend((data or {}).get("overrides", []) or [])
+    return out
 
 
 def neighbour_ends(region_id: str, own: list[End], regions: Path | None = None) -> dict:
@@ -674,12 +676,22 @@ def nominal_sides(graph: dict, origin, overrides: list, ctx: dict | None, ss: di
     return own, out
 
 
+def _side_source_paths(d: Path):
+    return d / "generated/osm_context.json", d / "generated/streetscape_sources.json"
+
+
+def seam_source_files(d: Path):
+    """Files read when reconstructing a neighbour's seam geometry."""
+    return (d / "region.yaml", d / "roads.graph.json", *_override_files(d),
+            *(path for path in _side_source_paths(d) if path.is_file()))
+
+
 def _region_files(d: Path):
     def rj(p):
         return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
     reg = yaml.safe_load((d / "region.yaml").read_text(encoding="utf-8"))
     return ((reg["origin"]["x"], reg["origin"]["y"]), rj(d / "roads.graph.json"), _load_overrides(d),
-            rj(d / "generated" / "osm_context.json"), rj(d / "generated" / "streetscape_sources.json"))
+            *(rj(path) for path in _side_source_paths(d)))
 
 
 def region_nominal_sides(region_id: str, regions: Path | None = None) -> tuple[list[End], dict]:
