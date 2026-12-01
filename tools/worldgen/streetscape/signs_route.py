@@ -326,12 +326,13 @@ def roundabout_signs(pl, net, juncs, graph_attrs, report, codes, boards, src=Non
                     boards[key] = new_board
                 wm, hm, _ = boards[key]
                 face = -a.direction(d)                     # readable by the ring traffic approaching the exit
-                src = f"rule:roundabout_exit:{j.id}"
-                z = pl.add("sign_post", p, FU.yaw_of(face), sz=S.SIGN_H_MIN + hm, src=src)
-                tilt_xy, post_wear, plate_wear = FU.sign_wear_params(p, src, road_cls=cls, sidewalk=w > 0.5, allow_u=False)
+                board_src = f"rule:roundabout_exit:{j.id}"
+                z = pl.add("sign_post", p, FU.yaw_of(face), sz=S.SIGN_H_MIN + hm, src=board_src)
+                tilt_xy, post_wear, plate_wear = FU.sign_wear_params(p, board_src, road_cls=cls, sidewalk=w > 0.5,
+                                                                     allow_u=False)
                 pl.items[-1]["tilt"] = tilt_xy
                 pl.items[-1]["wear"] = post_wear
-                pl.add(f"board_{key}", p, FU.yaw_of(face), z=z + S.SIGN_H_MIN + hm / 2, src=src)
+                pl.add(f"board_{key}", p, FU.yaw_of(face), z=z + S.SIGN_H_MIN + hm / 2, src=board_src)
                 pl.items[-1]["tilt"] = tilt_xy
                 pl.items[-1]["pivot_dy"] = round(S.SIGN_H_MIN + hm / 2, 3)
                 pl.items[-1]["wear"] = plate_wear

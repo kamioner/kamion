@@ -848,3 +848,6 @@ Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 ### codex-signs-etap-s25 — rozpoznanie
 ADR 0023/0236 i plany etapów 1–6 odczytane. Reguła łącznic i rond sięga po `ref` drogi zamiast jawnego `destination:ref`. Ustalenie skutków wymaga pomiaru na PBF oraz grafach kafli.
 Następny krok: Get-Content tools/worldgen/roadgraph.py | Select-Object -Skip 116 -First 165
+### codex-signs-etap-s25 — przerwanie reguł na rondzie
+Próba na `s8-12` odtworzyła `AttributeError` przy A-8. Po tablicy wylotowej zmienna `src` zaczynała wskazywać identyfikator tablicy zamiast danych OSM i BDOT. Poprawiono nazwę lokalną. Pomiar bazowy treści powstanie po tej naprawie, przed zmianą numerów dróg.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-signs-etap-s25/audyt.py artifacts/codex-signs-etap-s25/przed.json --faces artifacts/codex-signs-etap-s25/przed
