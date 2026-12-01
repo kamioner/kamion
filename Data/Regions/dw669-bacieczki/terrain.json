@@ -1,0 +1,64 @@
+{
+ "bbox": [
+  772875.0,
+  593151.0,
+  774923.0,
+  595199.0
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/dw669-bacieczki/heightmap_2049.r16",
+  "offset_m": 114.0,
+  "quantisation_step_mm": 0.5035,
+  "scale_m_per_unit": 0.000503547722590982,
+  "span_m": 33.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "nmt_gap_fill": {
+  "areas": [
+   {
+    "bbox_epsg2180": [
+     772862,
+     594364,
+     772862,
+     594364
+    ],
+    "in_road": true,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     773044,
+     594269,
+     773044,
+     594269
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   }
+  ],
+  "margin_m": 32,
+  "method": "IDW, original 8-connected perimeter",
+  "samples": 2
+ },
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "Exact NMT nodes except recorded NMT gap fills (including margin).",
+ "sha256_r16": "0b60f310118ff533b6390dff64b7a500c70376fa4e2b05721f996f8fd1da1346",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-dw669-bacieczki",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 145.46,
+  "mean": 124.637,
+  "min": 115.47
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}

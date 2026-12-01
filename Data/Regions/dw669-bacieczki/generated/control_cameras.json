@@ -1,0 +1,119 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0164",
+   "look_at": [
+    -921.307,
+    298.678,
+    133.885
+   ],
+   "note": "driver eye 2.5 m, control route s = 164 m of 1642 m (Narodowych Sił Zbrojnych)",
+   "pos": [
+    -948.31,
+    352.328,
+    134.805
+   ],
+   "route_s_m": 164.207,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0493",
+   "look_at": [
+    -769.106,
+    8.597,
+    130.778
+   ],
+   "note": "driver eye 2.5 m, control route s = 493 m of 1642 m (Aleja Niepodległości)",
+   "pos": [
+    -799.953,
+    59.821,
+    135.015
+   ],
+   "route_s_m": 492.622,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0821",
+   "look_at": [
+    -620.598,
+    -284.31,
+    129.194
+   ],
+   "note": "driver eye 2.5 m, control route s = 821 m of 1642 m (Aleja Niepodległości)",
+   "pos": [
+    -648.865,
+    -231.352,
+    130.265
+   ],
+   "route_s_m": 821.036,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1149",
+   "look_at": [
+    -510.842,
+    -592.545,
+    128.51
+   ],
+   "note": "driver eye 2.5 m, control route s = 1149 m of 1642 m (Aleja Niepodległości)",
+   "pos": [
+    -525.089,
+    -534.389,
+    130.2
+   ],
+   "route_s_m": 1149.451,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1478",
+   "look_at": [
+    -494.868,
+    -919.796,
+    126.058
+   ],
+   "note": "driver eye 2.5 m, control route s = 1478 m of 1642 m (Aleja Niepodległości)",
+   "pos": [
+    -496.336,
+    -859.685,
+    127.829
+   ],
+   "route_s_m": 1477.865,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -828.956,
+    162.183,
+    134.467
+   ],
+   "note": "roundabout from ~40 m: Rondo Jagiellonii Białystok",
+   "pos": [
+    -758.956,
+    242.183,
+    176.467
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 277.802,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dw669-bacieczki",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

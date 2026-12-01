@@ -1,0 +1,27 @@
+{
+ "bounds": [
+  752395.0,
+  591103.0,
+  754443.0,
+  593151.0
+ ],
+ "file": "Data/raw/derived/s8-10/ortho_0p25m.tif",
+ "in_git": false,
+ "res_m": 0.25,
+ "sha256": "3030d5c2fc0ec6d527c12620cdcf2c905d8fbef46e666e3947bcd743d9d5eaf1",
+ "size_px": [
+  8192,
+  8192
+ ],
+ "source_crs": [
+  "EPSG:2180"
+ ],
+ "source_manifest": "wave-offline-orto-s8-10",
+ "source_res_m": [
+  [
+   0.25,
+   0.25
+  ]
+ ],
+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
+}
