@@ -158,6 +158,6 @@ w pasie dzielącym na kontrolnych odcinkach `s8-06`, `s8-07`, `s8-10`. PBF 26110
 Barierę nadal dobiera i przycina generator wg geometrii pasa dzielącego (ADR 0310).
 
 W Jeżewie way 97647194 nie ma `maxspeed`, `shoulder` ani `sidewalk`. Domyślne 50 km/h tworzyło krawężnik przy
-oddzielonej drodze pieszo-rowerowej. Jawne `shoulder: ground` stosuje profil ADR 0272 we wszystkich czterech
+oddzielonej drodze pieszo-rowerowej. Jawne pobocze gruntowe z płytką muldą 0,20 m (WORKING_VALUE) stosuje profil ADR 0272 we wszystkich czterech
 kaflach przeciętych przez way. Lokalny ortoraster potwierdza oddzielenie ścieżki i grunt przy asfalcie w próbie
 `dw671-jezewo-01/route-s0455`. Szerokość pobocza jest WORKING_VALUE i wymaga pomiaru lokalnego.

@@ -1191,3 +1191,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_drive_s24_surface_safety.py tests/gis/test_s8_loop.py tests/gis/test_rural_xsec_0272.py`.
 - Krok 3. Dodano regresje przerwy P-10 na obu poziomach, zgodności wspólnego way S8 na szwach i pobocza DW671 w 4 kaflach. Obejrzano ortofoto GUGiK 0,25 m/px dla kamer kontrolnych, potwierdzając prowadnicę S8 i oddzieloną drogę pieszo-rowerową DW671. Uzupełniono ADR 0288 i 0310.
 - Następny krok: `Get-Content artifacts/codex-road-section-s25/pytest.txt -Tail 30`.
+- Krok 4. Zachowano płytką muldę ADR 0272 (0,20 m WORKING_VALUE) przy poboczu DW671 i oddzielonej ścieżce. Weryfikacja szerokości nadal wykorzystuje obowiązujące dane grafu. `s8_xsec_overrides.py --check` oraz `git diff --check` przechodzą.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-road-section-s25/mesh-audit.py`.

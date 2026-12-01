@@ -104,3 +104,4 @@ def test_jezewo_way_uses_the_same_shoulder_on_all_four_tiles():
             for side in ("left", "right"):
                 shoulder = xsec.resolve(sec, side)
                 assert (shoulder.kind, shoulder.force) == ("ground", "open")
+                assert shoulder.ditch_m == 0.2
