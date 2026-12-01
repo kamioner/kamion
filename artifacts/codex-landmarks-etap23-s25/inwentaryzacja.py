@@ -50,6 +50,18 @@ def candidate(t):
     )
 
 
+def public_tag(tags, key):
+    if key == "name":
+        public = ("historic" in tags or tags.get("amenity") in {
+            "place_of_worship", "fire_station", "school", "townhall"
+        } or "place" in tags or "waterway" in tags or "highway" in tags)
+        if not public:
+            return ""
+    if key == "ref" and "highway" not in tags:
+        return ""
+    return tags.get(key, "")
+
+
 def measure(ident, tags, geom):
     for stage, axis in axes.items():
         distance = geom.distance(axis)
@@ -63,7 +75,7 @@ def measure(ident, tags, geom):
                          E=round(anchor.x, 1), N=round(anchor.y, 1),
                          lat=round(cp[1], 6), lon=round(cp[0], 6),
                          kafel=" ".join(name for name, tile in tiles.items() if tile.covers(anchor)),
-                         **{key: tags.get(key, "") for key in FIELDS}))
+                         **{key: public_tag(tags, key) for key in FIELDS}))
 
 
 keys = ("historic", "heritage", "tourism", "amenity", "man_made", "building", "bridge",
@@ -101,4 +113,5 @@ with (OUT / "osm-kandydaci.csv").open("w", encoding="utf-8-sig", newline="") as 
     writer.writerows(sorted(ROWS, key=lambda row: (row["etap"], row["km"], row["odleglosc_m"], row["osm"])))
 print({stage: {"os_m": round(axis.length, 2), "kandydaci": sum(r["etap"] == stage for r in ROWS)}
        for stage, axis in axes.items()})
+
 
