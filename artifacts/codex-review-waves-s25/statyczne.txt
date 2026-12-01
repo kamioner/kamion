@@ -1,0 +1,23 @@
+PRG AOI effective: (740000.0, 575000.0, 800000.0, 635000.0)
+20 tiles= 13 seams= 14 pins= ABSENT preexisting graphs= 0 turn docs= 13 nonempty= 7 turn keys= ['license', 'note', 'restrictions', 'schema', 'source', 'source_sha256'] authored source pins= 0 PRG 4200m outside= 0 
+21 tiles= 23 seams= 23 pins= 88 preexisting graphs= 0 turn docs= 23 nonempty= 2 turn keys= ['license', 'note', 'restrictions', 'schema', 'source', 'source_sha256'] authored source pins= 0 PRG 4200m outside= 17 dk65-grajewo-07
+22 tiles= 8 seams= 8 pins= 36 preexisting graphs= 0 turn docs= 8 nonempty= 6 turn keys= ['license', 'note', 'restrictions', 'schema', 'source', 'source_sha256'] authored source pins= 0 PRG 4200m outside= 0 
+23 tiles= 17 seams= 17 pins= 66 preexisting graphs= 0 turn docs= 17 nonempty= 1 turn keys= ['license', 'note', 'restrictions', 'schema', 'source', 'source_sha256'] authored source pins= 0 PRG 4200m outside= 0 
+24 tiles= 21 seams= 30 pins= 88 preexisting graphs= 0 turn docs= 21 nonempty= 2 turn keys= ['license', 'note', 'restrictions', 'schema', 'source', 'source_sha256'] authored source pins= 0 PRG 4200m outside= 21 dw670-01
+Unique new tiles: 82 / 82
+Byte-identical files in main: 40 Python AST OK: 10
+anchor monki graph True route True
+anchor dk65-grajewo-06 graph False route False
+anchor dk65-grajewo-07 graph False route False
+anchor dw669-wiadukt graph False route False
+anchor dk8-korycin-01 graph True route True
+PBF present: True
+Synthetic corridor, incompatible middle paths: [('link:in', 'route', 0.0), ('route', 'link:other', 0.0)]
+PowerShell AST OK: 25
+Effective OSM bbox: (22.44, 53.02, 23.37, 53.66) far_field ring from origin: 4200.0
+stage 1 PRG failures (exact far_field ring): 0 [] OSM core bbox outside: 0 [] turn doc SHA mismatch or missing: 0
+stage 2 PRG failures (exact far_field ring): 0 [] OSM core bbox outside: 0 [] turn doc SHA mismatch or missing: 0
+stage 3 PRG failures (exact far_field ring): 17 ['dk65-grajewo-07'] OSM core bbox outside: 0 [] turn doc SHA mismatch or missing: 0
+stage 4 PRG failures (exact far_field ring): 0 [] OSM core bbox outside: 0 [] turn doc SHA mismatch or missing: 0
+stage 5 PRG failures (exact far_field ring): 0 [] OSM core bbox outside: 0 [] turn doc SHA mismatch or missing: 0
+stage 6 PRG failures (exact far_field ring): 21 ['dw670-01'] OSM core bbox outside: 0 [] turn doc SHA mismatch or missing: 0

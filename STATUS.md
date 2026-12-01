@@ -848,3 +848,6 @@ Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 
 Przegląd fal 20–24: ustalono 40 śledzonych plików i wzorzec fali 19 z HEAD oraz poprawkami z commitu 7cba5b7e0, odczytanymi z obiektów Git.
 Następnie: git diff HEAD regen-wave-19-s25 -- artifacts/regen-wave-19-s25
+
+Przegląd fal 20–24: 40/40 plików zgodnych bajtowo z pakietami w main, 35/35 plików skryptowych przeszło parsowanie, 63 testy budżetowe PASS. Pomiar potwierdził brak cache etapu 2 i braki zasięgu PRG etapów 3 oraz 6.
+Następnie: Get-Content artifacts/codex-review-waves-s25/statyczne.txt
