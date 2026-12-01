@@ -40,6 +40,7 @@ REGIONS = REPO / "Data" / "Regions"
 # 1.0-2.8 m on the seam with s8-01 (qa.seams: "droga urywa sie na szwie")
 # dk8-s8-jeroniki (ADR 0292): the S8 ways 183639794 / 305447699 of the dk65-01 corner continue across its north seam
 TILES = ("s8-01", "s8-02", "s8-03", "s8-04", "s8-05", "dk65-01", "dk8-s8-jeroniki")
+WEST_TILES = ("s8-06", "s8-07", "s8-08", "s8-09", "s8-10", "s8-11", "s8-12")
 # spacing() pools the S8 ways of these tiles only: the jeroniki ends of 183639794 / 305447699 diverge into the junction
 # (p50 > JOINT_SPACING_MAX_M either way, extra 0.0) and adding them would only rewrite the 'reason' text of dk65-01 /
 # s8-01 (13.86 -> 13.78 m) and force a rebuild of tiles that do not change
@@ -154,15 +155,22 @@ def ways(tile: str) -> list[tuple[int, int]]:
 def block(tile: str) -> str:
     rows = [BEGIN]
     for way, n in ways(tile):
-        ex = median_extra(way)
+        # Use the same offset for ways continuing from the measured section.
+        # Further west, keep only the base ADR 0288 placement until ortho calibration.
+        measured_section = tile not in WEST_TILES or way in spacing()
+        ex = median_extra(way) if measured_section else 0.0
+        evidence = (f"Axis spacing p50 {spacing().get(way, 0.0):.2f} m, extra shift to the median {ex:.2f} m."
+                    if measured_section else "WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration.")
+        confidence = ("medium (widths - orthophoto +-0.3 m at 3 stations; lateral position - WORKING_VALUE)"
+                      if measured_section else "low (local width and lateral position UNVERIFIED)")
         le, width, off = section(n, ex)
         rows += [
             f"  - id: s8-xsec-w{way}",
             f"    target: {{osm_way: {way}}}",
             f"    reason: \"S8 carriageway, {n} lanes (OSM): class S section instead of the class A rule centred on the "
             f"OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). "
-            f"Axis spacing p50 {spacing().get(way, 0.0):.2f} m, extra shift to the median {ex:.2f} m.\"",
-            "    confidence: \"medium (widths - orthophoto +-0.3 m at 3 stations; lateral position - WORKING_VALUE)\"",
+            f"{evidence}\"",
+            f'    confidence: "{confidence}"',
             "    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive",
             f"    set: {{lane_edges: {le}, width: {width}, center_offset: {off}, edge_lines: both, "
             f"shoulder_right: {{kind: ground, paved_m: 0.05, ground_m: {GROUND_SHOULDER_M}, ditch_m: 0}}}}",
@@ -188,7 +196,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     stale = []
-    for t in TILES:
+    for t in (*TILES, *WEST_TILES):
         f = REGIONS / t / "overrides.yaml"
         new = render(t)
         if new != f.read_text(encoding="utf-8").replace("\r\n", "\n"):
