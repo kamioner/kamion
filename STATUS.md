@@ -1191,3 +1191,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap3.py tests/gis/test_rail_0217.py tests/gis/test_rail_dk65_0223.py tests/gis/test_start_clear_0262.py::test_no_start_marker_only_on_corner_tiles_and_matches_route_endpoints tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 3. Testy planu, kolei, znacznika noStart i czterech budżetów: 138 passed w 97,59 s. Log: `artifacts/codex-w21-risks-s25/pytest.txt`.
 - Następny krok: `git diff --check 8100f699f^ HEAD` po zapisaniu dowodu pomiarów i raportu WYNIKI.md.
+- Krok 4. Zapisano audyt PBF i wariantu przesunięcia szwu, log pytest i raport WYNIKI.md w katalogu dowodów. Do regeneracji 07–08, do odbioru szwów 07–09 i 12–14. Unity i generacja pozostają na falę 21.
+- Następny krok (lider po fali 20, przed prepare fali 21): `git merge --no-ff codex-w21-risks-s25`.
