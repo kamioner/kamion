@@ -1187,3 +1187,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-krtg-s25 · reprodukcja offline
 - Ścisły audyt zwrócił kod 1. Trzy relacje mają węzły via w kaflu, ale brakuje dróg 602250582 i 229332867. Dwie dalsze relacje raportowane jako obcięte.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w20-krtg-s25/inspect_osm.py`.
+
+## codex-w20-krtg-s25 · przyczyna z przypiętego PBF
+- W PBF drogi 602250582 i 229332867 mają `highway=service` i `service=parking_aisle`. `roadgraph.build` celowo wyklucza tę klasę. Dwa pozostałe węzły via leżą poza bbox. Odtworzone z tego samego SHA-256 co katalog relacji.
+- Następny krok po wdrożeniu metadanych: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/navgraph/build_route_graph.py --region bialystok-krywlany --restrictions-only --pbf Data/raw/osm/podlaskie-261108.osm.pbf`.
