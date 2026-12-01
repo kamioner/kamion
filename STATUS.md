@@ -1101,3 +1101,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-goniadz-s25 · pomiary
 - Zapisano obrys 874,3 m² i bazę LoD1 14,9 m. Zmierzono rozpiętość płaszczyzn LoD2 i położenie osi DW670: 453,64 m od kotwicy, bliżej od krawędzi obrysu.
 - Następny krok: `& 'C:/Users/matma/AppData/Local/Programs/Blender4.2/blender-4.2.9-windows-x64/blender.exe' -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_goniadz.py`.
+
+## codex-hero-goniadz-s25 · model
+- Blender 4.2.16 zbudował trzy siatki: 1565 / 1006 / 244 tris. Każda zachowuje oba hełmy, kalenicę, sygnaturkę oraz boczną kaplicę.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_goniadz.py`.
