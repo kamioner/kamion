@@ -1207,3 +1207,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-catalog-budget-s25 · odbiór
 - 208 testów GIS PASS w 75,58 s, w tym cztery wymagane bramki budżetowe. Eksporter --check exit 0. Obejrzano cztery archiwalne PNG High clear/overcast przed i po fali 19. Brak kafli do redo z tego zadania.
 - Raport i dowody skopiowano do artifacts/codex-catalog-budget-s25. Następny krok lidera po fali 20: `git log --oneline main..codex-catalog-budget-s25`, potem pomiar rozmiaru wybranego playera #12 przez `build.json.totalBytes`.
+
+## codex-owner-status-s25
+
+- Krok 1 (01.12). Zebrano stan z HANDOVER, raportów lidera i instrukcji odbioru. Fala 19 jest scalona, DW678 jest w toku, a raporty fal 21–24 rozróżniają poprawki danych od odbioru po przebudowie.
+- Następny krok: `Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/regen-wave-19-s25/vqa/after' -Recurse -Filter *.png` i porównać kadry obu pogód.
