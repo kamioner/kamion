@@ -1303,3 +1303,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration-s25 · scal geometrię i atlas kukurydzy
 - Lista redo musi objąć także wcześniejsze kafle z kartami kukurydzy. Zmiana atlasu i geometria tworzą wspólną wersję eksportu.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis --deselect=tests/gis/test_build_idempotence.py::test_build_twice_same_hashes
+
+## codex-gen-integration-s25 · regresja po scaleniu
+- Test wygładzania DDR obejmuje pełną siatkę wysokości przekazywaną do ogranicznika skarp. Pełne zbieranie GIS z wyłączeniem testu zapisującego produkty w drzewie danych.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis --deselect=tests/gis/test_build_idempotence.py::test_build_twice_same_hashes

@@ -47,6 +47,10 @@ def test_paving_grade_smooths_the_ddr_bump_on_the_shared_height_grid():
     assert np.nanmax(after) - 128 < 0.75 * (np.nanmax(before) - 128)
     assert np.array_equal(np.isfinite(after), ddr)
     np.testing.assert_array_equal(PV.paved_heights(hf, road, rmask, ddr, [_grade()]), before)
+    # Road cuttings request the full grid before limiting the slope of their path planes.
+    cutting_input = PV.paved_heights(hf, road, rmask, None, [_grade(paving=True)])
+    assert np.isfinite(cutting_input).all()
+    np.testing.assert_array_equal(cutting_input[ddr], after[ddr])
 
 
 def test_rural_crossing_fills_the_dip_and_uses_the_same_height_for_its_edge():
