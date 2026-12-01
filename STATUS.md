@@ -861,3 +861,6 @@ Następny krok: Get-Content tests/gis/test_region_catalog_0267.py
 Regiony Boot S25: 67 testów Python PASS, w tym 63 budżetowe. Dodano testy EditMode i PlayMode (UNVERIFIED). Katalog 54 → 54, 6/6 fal blokuje rejestrację bez scen.
 Następny krok: Get-Content artifacts/codex-region-ui-s25/katalog.txt, artifacts/codex-region-ui-s25/fale.txt, artifacts/codex-region-ui-s25/pytest.txt
 
+
+Regiony Boot S25: raport WYNIKI.md i trzy dowody w artifacts/codex-region-ui-s25 oraz kopia w głównym katalogu artifacts. Przekazano do integracji.
+Następny krok lidera: git diff 3eba42d45..codex-region-ui-s25
