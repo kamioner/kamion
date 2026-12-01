@@ -796,3 +796,13 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Audyt bramki NMT 55/58 → 57/58. Pozostaje dk65-grajewo-01 (składowa na krawędzi). Dowody i WYNIKI.md skopiowane do artifacts/codex-nmt-gaps2-s25 w repo głównym.
 Następny krok lidera po przeglądzie: git cherry-pick 3ea95a864
+
+Grajewo NMT: bazowy audyt 368 luk, 68 składowych, maks. 9. Plan łączy roczniki 2022 i 2025. NASTĘPNY KROK: `rg 'N-34-94-D' Data/Plans/d67-etap3/cache.csv`.
+
+Grajewo: oba rastry 2022 mają NoData w punkcie kontrolnym. Pobrano dwa ASC 2025 z WFS GUGiK i zapisano SHA w manifeście. NASTĘPNY KROK: wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap3 --write
+
+Grajewo: weryfikacja wave_inputs SHA/rozmiaru i regeneracja indeksów etapu zakończone. Maska kafla z marginesem ma 0 luk. NASTĘPNY KROK: wgpy.cmd artifacts/codex-grajewo-nmt-s25/audit.py
+
+Grajewo: prywatny build_region --offline-index exit 0 (78 węzłów, 75 krawędzi, 236 budynków); testy budżetowe 63 PASS. NASTĘPNY KROK: Import-Csv artifacts/codex-grajewo-nmt-s25/audit.csv | Where-Object stage -eq 3 | Group-Object after
+
+Grajewo: pełny audyt etap 3 = 23/23 PASS, dowody i oba ASC w artifacts/codex-grajewo-nmt-s25 repozytorium głównego. NASTĘPNY KROK lidera: Get-Content artifacts/codex-grajewo-nmt-s25/WYNIKI.md
