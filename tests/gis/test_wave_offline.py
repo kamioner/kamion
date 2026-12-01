@@ -54,23 +54,56 @@ def test_full_wave_offline(tmp_path):
         regional_inputs(tmp_path, plan, write=True)
 
 
-@pytest.mark.parametrize("hole", [(2, 2), (0, 0), None])
-def test_terrain_margin(tmp_path, monkeypatch, hole):
+@pytest.mark.parametrize(("hole", "road", "error"), [
+    (None, False, None),
+    ((1, 3), False, None),  # outer margin
+    ((3, 3), False, None),  # tile interior
+    ((3, 3), True, None),
+    ((1, 3), True, None),  # same road continues into the margin
+    ((0, 0), False, "not enclosed"),
+])
+def test_terrain_margin(tmp_path, monkeypatch, hole, road, error):
+    import shapely
+
     asc = tmp_path / "sheet.asc"
-    grid = [["123"] * 5 for _ in range(5)]
+    grid = [[str(100 + r + c) for c in range(7)] for r in range(7)]
     if hole:
         grid[hole[0]][hole[1]] = "9999"
-    asc.write_text("ncols 5\nnrows 5\nxllcenter 0\nyllcenter 0\ncellsize 1\nNODATA_value 9999\n"
+    asc.write_text("ncols 7\nnrows 7\nxllcenter 773041\nyllcenter 594266\ncellsize 1\nNODATA_value 9999\n"
                    + "\n".join(" ".join(row) for row in grid))
     monkeypatch.setattr(build_region, "manifest_files", lambda ident: [asc])
-    region = SimpleNamespace(id="fixture", bbox=(1, 1, 3, 3))
-    if hole:
-        with pytest.raises(ValueError, match="1 missing NMT"):
-            build_region.build_terrain(region, tmp_path, tmp_path, "fixture", margin=1)
+    monkeypatch.setattr(build_region, "load_manifest", lambda ident: {"files": [{"godlo": "N-34-107-C-a-2-3"}]})
+    region = SimpleNamespace(id="fixture", bbox=(773043, 594268, 773045, 594270))
+    polygons = [shapely.box(773043, 594269, 773045, 594271)] if road else []
+    def build():
+        return build_region.build_terrain(region, tmp_path, tmp_path, "fixture", margin=2,
+                                          road_footprints=lambda: shapely.STRtree(polygons))
+    if error:
+        with pytest.raises(ValueError, match=error):
+            build()
         assert not list(tmp_path.glob("*.r16"))
+        return
+    meta, z = build()
+    assert meta["missing_samples"] == 0 and z.shape == (3, 3)
+    assert z[1, 1] == pytest.approx(106)
+    if hole:
+        x, y = 773041 + hole[1], 594272 - hole[0]
+        assert meta["nmt_gap_fill"]["areas"] == [{"method": "IDW", "in_road": road, "samples": 1, "bbox_epsg2180": [x, y, x, y]}]
     else:
-        meta, grid = build_region.build_terrain(region, tmp_path, tmp_path, "fixture", margin=1)
-        assert meta["missing_samples"] == 0 and grid.shape == (3, 3)
+        assert "nmt_gap_fill" not in meta
+
+
+def test_large_gap_and_missing_sheet():
+    import numpy as np
+    import terrain
+    z = np.zeros((10, 10))
+    z[2:7, 2:6] = np.nan
+    bounds = (773041, 594266, 773050, 594275)
+    with pytest.raises(ValueError, match="20 samples"):
+        terrain.repair_nmt(z, bounds, {"N-34-107-C-a-2-3"}, None)
+    with pytest.raises(ValueError, match="Missing NMT sheet N-34-107-C-a-2-3"):
+        terrain.repair_nmt(z, bounds, set(), None)
+
 
 def test_wave20_requires_accepted_inventory(tmp_path):
     plan = tmp_path / "plan"
@@ -82,3 +115,17 @@ def test_wave20_requires_accepted_inventory(tmp_path):
     with pytest.raises(ValueError, match="odbioru"):
         regional_inputs(tmp_path, plan, write=True)
     assert not list(tmp_path.rglob("*.gugik-availability.json"))
+
+
+@pytest.mark.parametrize("offset", [(0, 1), (1, 1)])
+def test_adjacent_road_holes_fail(offset):
+    import numpy as np
+    import shapely
+    import terrain
+
+    z = np.zeros((7, 7))
+    z[3, 3] = z[3 + offset[0], 3 + offset[1]] = np.nan
+    roads = shapely.STRtree([shapely.Point(773044, 594269)])
+    with pytest.raises(ValueError, match="road footprint"):
+        terrain.repair_nmt(z, (773041, 594266, 773047, 594272),
+                           {"N-34-107-C-a-2-3"}, lambda: roads)

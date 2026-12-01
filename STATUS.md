@@ -777,3 +777,22 @@ Etap 5 DK8: zdefiniowano 17 kafli do rozjazdu DW671. Dalej: wgpy.cmd -B artifact
 Etap 5 DK8: sprawdzono 33 godła na produkt, sumy sześciu plików i granice DK65. Dalej: wgpy.cmd -m pytest -q tests/gis/test_d67_etap5.py
 
 Etap 5 zakończony: 43 wpisy HGV, 84 testy zielone, raport artifacts/codex-etap5-plan-s25/WYNIKI.md. Dalej (lider): Import-Csv Data/Plans/d67-etap5/arkusze.csv | Where-Object status -eq DO_POZYSKANIA
+Fala 21: przypięto 88 arkuszy NMT/ORTO według planu i manifestów. Następnie: pwsh artifacts/regen-wave-21-s25/prepare.ps1 -WhatIf.
+Fala 21: pakiet prepare/chain/reimport/final, kontrola kolejki i szwów oraz instrukcja lidera. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap3 --write.
+Fala 21: zapisano i sprawdzono 69 indeksów regionalnych, Assert-Inputs i cztery podglądy przeszły. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap3.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py.
+Fala 21: 67 testów zaliczonych, final kontroluje również korytarze obu poprzednich etapów. Dowody i WYNIKI.md w artifacts/codex-wave21-prep-s25. Lider: git diff 46079b1b8^..codex-wave21-prep-s25.
+
+NMT S25: w cache i manifestach dla N-34-107-C-a-2-3 jest wyłącznie ASC 2022 (76753_1291790). Derived w tym worktree jest katalogiem prywatnym.
+Następny krok: git diff -- tools/worldgen/terrain.py tests/gis/test_wave_offline.py
+
+Pojedynczy brak w jezdni dostaje IDW z 8 oryginalnych sąsiadów. Test obejmuje również pary stykające się bokiem i narożnikiem.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py
+
+Prywatny build_region Bacieczek z ortofoto: exit 0, 732 węzły, 833 krawędzie, 1112 budynków. Dowód w artifacts/codex-nmt-gaps2-s25/build.log.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Testy syntetyczne i cztery zestawy budżetowe: 74/74. Audyt stosuje repair_nmt do maski pokrycia z oryginalnego audit.py i sprawdza obrys dróg.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-nmt-gaps2-s25/audit.py
+
+Audyt bramki NMT 55/58 → 57/58. Pozostaje dk65-grajewo-01 (składowa na krawędzi). Dowody i WYNIKI.md skopiowane do artifacts/codex-nmt-gaps2-s25 w repo głównym.
+Następny krok lidera po przeglądzie: git cherry-pick 3ea95a864
