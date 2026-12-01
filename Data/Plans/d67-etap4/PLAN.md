@@ -4,9 +4,9 @@ Decyzja właściciela z 30.11.2026. Plan obejmuje 8 kolejnych komórek siatki AD
 
 ## Kolejka i szwy
 
-[queue.csv](queue.csv) prowadzi od Wygody przez Jaroszówkę i Ogrodniczki do Supraśla. [szwy.csv](szwy.csv) podaje przecięcia osi wyjazdowej z granicami, interpolowane z polilinii zaokrąglonej do 0,1 m. Na Wygodzie jezdnia powrotna przecina y=597247 przy x≈780989,2. Na zachodzie kafel 01 styka się również z `dk8-wasilkow-01` na x=779019, y=597247…599295. DW676 nie przecina tej krawędzi. Porównanie bboxów z definicjami etapów 1–3 (etap 2 przy 9c51e480b, etap 3 przy c8062c387) nie wykazało dodatkowych wspólnych boków. Powtórzyć kontrolę po integracji równoległych gałęzi.
+[queue.csv](queue.csv) prowadzi od Wygody przez Jaroszówkę i Ogrodniczki do Supraśla. [szwy.csv](szwy.csv) jako pierwszy punkt podaje przecięcie osi wyjazdowej z granicą, interpolowane z polilinii zaokrąglonej do 0,1 m. Na szwach Wygoda→01, 01→02 i 02→03 po ` / ` podano przecięcie osi jezdni powrotnej (OSM ways 249686131, 249686131 i 674080046, interpolacja w EPSG:2180 z lokalnego PBF). Na zachodzie kafel 01 styka się również z `dk8-wasilkow-01` na x=779019, y=597247…599295. DW676 nie przecina tej krawędzi. Porównanie bboxów z definicjami etapów 1–3 (etap 2 przy 9c51e480b, etap 3 przy c8062c387) nie wykazało dodatkowych wspólnych boków. Powtórzyć kontrolę po integracji równoległych gałęzi.
 
-Kafle 01 i 06 przecinają oś tylko przy narożnikach. Przejazd odbierać z załadowanymi oboma sąsiadami. Spawn zestawu umieścić na dłuższym dojeździe po sprawdzeniu odstępu od zapór. Przed wpisem do route_links sprawdzić kierunek pasa, graf obu jezdni, rzędne, zapory przy odłączaniu sąsiada i zakazy skrętu. Droga wykorzystuje też ways 815069899 i 307726269 bez ref. Ostatni punkt (789548,7 E, 603273,3 N) leży za mostem wewnątrz kafla 08.
+Kafle 01 i 06 przecinają oś tylko przy narożnikach i mają `no_standalone_start` zgodnie z konwencją ADR 0231. Przejazd odbierać z załadowanymi oboma sąsiadami. Spawn zestawu umieścić na dłuższym dojeździe po sprawdzeniu odstępu od zapór. Przed wpisem do route_links sprawdzić kierunek pasa, graf obu jezdni, rzędne, zapory przy odłączaniu sąsiada i zakazy skrętu. Droga wykorzystuje też ways 815069899 i 307726269 bez ref. Ostatni punkt (789548,7 E, 603273,3 N) leży za mostem wewnątrz kafla 08.
 
 ## Dane do pozyskania
 
