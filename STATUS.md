@@ -1009,3 +1009,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-bridges-s25 · modele Grajewa i baza PBR
 - Obejrzano 24 klatki bazowe z mapami PBR. Blender odtworzył kościół 2994/856/226, dzwonnicę 764/244 i plac 2559/711 tris. Ogrodzenie otrzymało kamienną podmurówkę, nakrywę i dwie otwarte bramy skrzydłowe.
 - Następny krok po wypieku dodatkowych map: `pwsh -NoProfile -File tools/blender/world/landmarks/preview-bridge-critique-unity.ps1 -Phase after`.
+
+## codex-hero-fix-bridges-s25 · pierwsza seria po zmianie
+- Unity wyrenderowało 24 PNG z poprawkami. Bokiny mają 8907/2119 tris geometrii oraz 1152 tris dylatacji, Biebrza 5345/1105 geometrii oraz 8 dylatacji. Ogrodzenie Grajewa ma 1796/368 tris.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-hero-fix-bridges-s25/narew-kadry.ps1` do cofnięcia kamery kabinowej i dodania ujęć znad wody oraz zachodniego przyczółka w obu scenach.

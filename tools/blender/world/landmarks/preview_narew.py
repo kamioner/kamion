@@ -16,6 +16,7 @@ from terrain_mesh.gltf import GLB
 REGION = "dw678-09"
 OUTPUT = ROOT / "artifacts/codex-hero-fix-bridges-s25/narew"
 BOUNDS = (763655, 583225, 764260, 583765)
+SHIFT = np.array([280.0, -445.0, 120.0])
 
 
 def ground(origin):
@@ -48,6 +49,18 @@ def roads(origin):
     return {"nodes": list(nodes.values()), "edges": edges}, foot
 
 
+def cameras():
+    views = (
+        ("cab", (169, -423.2, 125), (371, -450.5, 121.6), 36),
+        ("south_bank", (278, -526, 122), (286, -450, 122.5), 43),
+        ("girder_detail", (227, -472, 117.2), (276, -439, 121.6), 36),
+        ("river_bank", (197, -503, 118), (229, -435, 119.7), 42),
+        ("abutment_west", (168, -455, 120), (184, -428, 120.5), 42),
+    )
+    return [{"id": name, "pos": (pos - SHIFT).tolist(), "look_at": (aim - SHIFT).tolist(), "fov_deg": fov}
+            for name, pos, aim, fov in views]
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     region = pipeline.load_region(REGION)
@@ -59,22 +72,14 @@ def main():
         raise ValueError(f"Bokiny override unresolved: {beam}")
     materials = glb_materials(region)
     glb = GLB(materials)
-    shift = np.array([280.0, -445.0, 120.0])
     buf = meshing.MeshBuf()
     # WORKING_VALUE: representative NMT water sample under the river span.
     water_z = float(hf.sample(280, -445))
     context(buf, terrain, origin, teryt="2002", river="Narew", bounds=BOUNDS, water_z=water_z, water_mat="water")
-    export(glb, buf, "site", shift)
-    export(glb, w.buf, "after", shift)
-    views = (
-        ("cab", (183, -425.6, 125.8), (371, -450.5, 122.6), 36),
-        ("south_bank", (278, -526, 122), (286, -450, 122.5), 43),
-        ("girder_detail", (227, -472, 117.2), (276, -439, 121.6), 36),
-    )
-    cameras = [{"id": name, "pos": (pos - shift).tolist(), "look_at": (aim - shift).tolist(), "fov_deg": fov}
-               for name, pos, aim, fov in views]
+    export(glb, buf, "site", SHIFT)
+    export(glb, w.buf, "after", SHIFT)
     (OUTPUT / "preview.glb").write_bytes(glb.bytes())
-    for name, data in (("cameras", {"cameras": cameras}), ("geometry-audit", {"beam": beam, "water_z": water_z}),
+    for name, data in (("cameras", {"cameras": cameras()}), ("geometry-audit", {"beam": beam, "water_z": water_z}),
                        ("materials", {p["name"]: materials[p["name"]] for p in glb.gmats})):
         (OUTPUT / f"{name}.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
     print(beam, "water_z", water_z)
