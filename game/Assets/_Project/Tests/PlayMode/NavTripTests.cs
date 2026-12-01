@@ -1,10 +1,13 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Game.Core.Navigation;
 using Game.Gameplay;
 using Game.UI.Navigation;
 using Game.World.Streaming;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace Game.Tests
 {
@@ -162,6 +165,152 @@ namespace Game.Tests
             trip.Truck.WeightCt++;
             Assert.IsFalse(trip.PlanLeg(0, start, float.NaN));
             Assert.IsFalse(trip.Legs[0].Relaxed);
+        }
+
+        static RouteGraph Road(Vector2 start, Vector2 junction, Vector2 end, byte first = 0, byte second = 0)
+        {
+            var g = new RouteGraph
+            {
+                NodePos = new[] { start, junction, end },
+                NodeFlags = new[] { RouteGraph.FlagNodeBoundary, (byte)0, RouteGraph.FlagNodeBoundary },
+                EdgeFrom = new[] { 0, 1 }, EdgeTo = new[] { 1, 2 },
+                EdgeLength = new[] { Vector2.Distance(start, junction), Vector2.Distance(junction, end) },
+                EdgeClass = new byte[2], EdgeFlags = new[] { first, second }, EdgeName = new ushort[2],
+                EdgeMaxSpeed = new byte[] { 50, 50 }, EdgeMaxSpeedOsm = new bool[2],
+                EdgeStart = new[] { 0, 2, 4 }, Names = new[] { "" },
+                Points = new[] { start, junction, junction, end },
+            };
+            g.BuildAdjacency();
+            return g;
+        }
+
+        static RouteGraph Eastbound(float y = 0, byte first = 0, byte second = 0) =>
+            Road(new Vector2(0, y), new Vector2(50, y), new Vector2(100, y),
+                (byte)(RouteGraph.FlagOneway | first), (byte)(RouteGraph.FlagOneway | second));
+
+        static NavTrip SyntheticCargo(RouteGraph first, RouteGraph second)
+        {
+            var offer = new NavTripData
+            {
+                id = "cargo", tiles = new[] { A, B }, goalTile = B, goalX = 175,
+                joins = new[] { new NavTripJoin { from = A, to = B, side = "E", x = 100 } },
+            };
+            var trip = new NavTrip(offer, id => (true, id == A ? 0d : 100d, 0d), strict: true);
+            trip.Legs[0].Graph = first;
+            trip.Legs[1].Graph = second;
+            trip.SetCurrent(A);
+            return trip;
+        }
+
+        [TestCase(RouteGraph.FlagNoTruck, PlanStatus.NoPath)]
+        [TestCase(RouteGraph.FlagHgvDestination, PlanStatus.Ok)]
+        public void CargoEndObeysAbsoluteAccessAndAllowsDeliveryOnlyAccess(byte restriction, PlanStatus expected)
+        {
+            var graph = Eastbound(second: restriction);
+            var planner = new RoutePlanner(graph) { StrictCargo = true, AllowTileExit = true };
+            Assert.AreEqual(expected, planner.Plan(new Vector2(25, 0), 90, new Vector2(75, 0), RoutePath.For(graph)));
+            Assert.AreEqual(expected, planner.Plan(new Vector2(60, 0), 90, new Vector2(75, 0), RoutePath.For(graph)),
+                "access also applies when the truck starts on the delivery edge");
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void CargoCannotUseDeliveryOnlyRoadOnEitherSideOfTheSeam(bool outgoing)
+        {
+            var trip = SyntheticCargo(Eastbound(second: outgoing ? RouteGraph.FlagHgvDestination : (byte)0),
+                Eastbound(first: outgoing ? (byte)0 : RouteGraph.FlagHgvDestination));
+            Assert.AreEqual(outgoing, trip.StepPlan(new Vector2(25, 0), 90));
+            if (!outgoing) Assert.IsTrue(trip.StepPlan(new Vector2(25, 0), 90));
+            Assert.IsTrue(trip.Failed);
+        }
+
+        [TestCase(0f, false, false)]
+        [TestCase(1f, false, true)]
+        [TestCase(0f, true, true)]
+        public void StrictCargoRequiresTheSameDirectedCrossingAcrossBothGraphs(float laneOffset, bool westbound, bool fails)
+        {
+            var next = westbound
+                ? Road(new Vector2(100, 0), new Vector2(50, 0), Vector2.zero, RouteGraph.FlagOneway, RouteGraph.FlagOneway)
+                : Eastbound(laneOffset);
+            var trip = SyntheticCargo(Eastbound(), next);
+            Assert.IsFalse(trip.StepPlan(new Vector2(25, 0), 90));
+            Assert.IsTrue(trip.StepPlan(new Vector2(25, 0), 90));
+            Assert.AreEqual(fails, trip.Failed, trip.FailReason);
+            if (fails) return;
+            var exit = trip.Legs[0].Path;
+            var entry = trip.Legs[1].Path;
+            Assert.AreEqual(exit.Points[exit.Count - 1], entry.Points[0] + new Vector2(100, 0));
+            Assert.AreEqual(2, trip.Compose(0, 0));
+            Assert.AreEqual(150f, trip.Combined.Length, 0.01f);
+        }
+
+        [UnityTest]
+        public IEnumerator LiveMassChangeReplansTheRemainingCargoAndPreservesOrdinaryChoice()
+        {
+            var nav = Setup(Graph(), out _, out _, out _, out _);
+            var first = Eastbound();
+            var later = Eastbound();
+            later.EdgeMaxWeightC[1] = 1200;
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            double kg = 12000;
+            nav.WeightKgSource = () => kg;
+            PlayerPrefs.SetString(NavigationService.TripPref, "monki");
+            var trip = SyntheticCargo(first, later);
+            nav.StartTrip(trip, 0, 0, remember: false);
+            Assert.AreEqual(2, nav.StepTripForTest());
+            Assert.IsTrue(nav.Path.HasRoute);
+
+            kg++;
+            for (int i = 0; i < 4 && nav.Trip != null; i++) yield return null;
+            Assert.IsNull(nav.Trip);
+            Assert.IsFalse(nav.Path.HasRoute);
+            Assert.IsFalse(nav.HasPin);
+            Assert.AreEqual(NavText.CargoNoLegalRoute, nav.TripNotice);
+            Assert.AreEqual("monki", PlayerPrefs.GetString(NavigationService.TripPref));
+        }
+
+        [Test]
+        public void LeavingTheCargoCorridorKeepsOrdinaryDestinationAndShowsReasonOnTheMap()
+        {
+            var nav = Setup(Graph(), out _, out var rootB, out _, out _);
+            var first = Eastbound();
+            nav.SetGraphForTest(first);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            PlayerPrefs.SetString(NavigationService.TripPref, "monki");
+            nav.StartTrip(SyntheticCargo(first, Eastbound()), 0, 0, remember: false);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.SwitchRegion(C, rootB, Vector2.zero));
+            Assert.IsNull(nav.Trip);
+            Assert.AreEqual("monki", PlayerPrefs.GetString(NavigationService.TripPref));
+            var full = FullMapView.Create(nav);
+            m_Go.Add(full.gameObject);
+            full.Open();
+            var texts = full.GetComponentsInChildren<UnityEngine.UI.Text>();
+            Assert.AreEqual(NavText.CargoInterrupted, texts.Single(t => t.name == "Title").text);
+            Assert.AreEqual(NavText.CargoOffCorridor, texts.Single(t => t.name == "Sub").text);
+            full.Close();
+        }
+
+        [Test]
+        public void OfferSearchDefersWorkAndPlansAtMostOneLegPerStep()
+        {
+            var trip = SyntheticCargo(Eastbound(), Eastbound());
+            int creates = 0;
+            using var scan = NavTrip.PlanOffers(new[] { new NavTripData() }, _ =>
+            {
+                creates++;
+                return trip;
+            }, new Vector2(25, 0), 90).GetEnumerator();
+            Assert.AreEqual(0, creates, "opening the map schedules the scan");
+            Assert.IsTrue(scan.MoveNext());
+            Assert.AreEqual(1, trip.StepCount);
+            Assert.IsNull(scan.Current);
+            Assert.IsTrue(scan.MoveNext());
+            Assert.AreEqual(2, trip.StepCount);
+            Assert.AreSame(trip, scan.Current, "publish only a completed route");
+            Assert.IsFalse(scan.MoveNext());
+            Assert.AreEqual(1, creates);
         }
 
         [Test]

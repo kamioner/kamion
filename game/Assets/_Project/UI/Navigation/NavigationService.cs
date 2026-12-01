@@ -52,10 +52,13 @@ namespace Game.UI.Navigation
         /// <summary>ADR 0302: multi-tile trip (route over several streamed tiles) or null.</summary>
         public NavTrip Trip => m_Trip;
         public bool TripPlanning => m_TripPlanning;
+        public string TripNotice { get; private set; }
         /// <summary>ADR 0302: trips offered in the map UI (ids / labels) and the request to start one (null id = none);
         /// set by the streaming follower (Gameplay), empty without streaming.</summary>
         public string[] TripIds = System.Array.Empty<string>(), TripLabels = System.Array.Empty<string>();
         public System.Action RefreshTripChoices;
+        public System.Action StopTripChoiceRefresh;
+        public bool TripChoicesPlanning { get; set; }
         public System.Action<string> RequestTrip;
 
         /// <summary>ADR 0307 (D91): the combination the road limits are compared with. The weight follows
@@ -208,13 +211,13 @@ namespace Game.UI.Navigation
                 m_Trip.SetCurrent(newRegionId);
                 if (m_Trip.Strict && m_Trip.Current < 0)
                 {
-                    EndTrip(true);
-                    LastStatus = PlanStatus.NoPath;
+                    InterruptCargo(NavText.CargoOffCorridor);
                     return true;
                 }
                 SetTripPin();
+                RefreshTripLimits();
                 // recomposed in the new frame (off the corridor too: the route stays drawn where it is)
-                if (m_Trip.Combined != null) m_Trip.Compose(AnchorX, AnchorY);
+                if (m_Trip.Combined != null && (!m_Trip.Strict || !m_TripPlanning)) m_Trip.Compose(AnchorX, AnchorY);
                 m_Tracker.Update(Path, Position, HeadingDeg, SpeedMs, 0f, ref m_Guide);
                 pinNote = m_Trip.Current >= 0
                     ? string.Format(CultureInfo.InvariantCulture, "trip {0} kept (leg {1}/{2}, remaining {3:F0} m, ETA {4:F0} s)",
@@ -256,7 +259,7 @@ namespace Game.UI.Navigation
                 m_RestoreAt -= Time.unscaledDeltaTime;
                 if (m_RestoreAt < 0f && HasPosition && m_Trip == null) { SetPin(m_RestoreGoal); PlanToPin(); }
             }
-            if (m_TripPlanning) StepTrip();
+            AdvanceTripPlan();
             m_Tracker.Update(Path, Position, HeadingDeg, SpeedMs, dt, ref m_Guide);
             if (m_Guide.NeedsReroute && HasPin)
             {
@@ -291,7 +294,7 @@ namespace Game.UI.Navigation
                 m_ScoutT -= dt;
                 if (m_ScoutT > 0f && !m_Restr.OnRoute) return;
                 m_ScoutT = ScoutPeriodS;
-                if (WeightKgSource != null) Truck.WeightCt = Mathf.Clamp((int)System.Math.Round(WeightKgSource() / 10.0), 0, 65535);
+                Truck = CurrentTruckLimits();
                 m_Restr.Active = RestrictionScout.OnRoad(m_Graph, Position, HeadingDeg, Truck, RestrictionScout.WarnM, out m_Restr.R, out m_Restr.DistM);
                 m_Restr.OnRoute = false;
                 if (m_Restr.Active && m_Trip != null) m_Restr.R.Name = m_Trip.MapCurrentName(m_Restr.R.Name);
@@ -366,6 +369,7 @@ namespace Game.UI.Navigation
         public bool SetPin(Vector2 p)
         {
             if (m_Graph == null) return false;
+            TripNotice = null;
             if (m_Trip != null) EndTrip(false);   // a pin from the map replaces the trip (ADR 0302)
             int any = m_Graph.Snap(p, RoutePlanner.SnapGoalM, out _, out _, out _);
             if (any >= 0 && m_Graph.EdgeNotDestination(any))   // M27 off-reach or ADR 0168 no-return zone
@@ -418,6 +422,7 @@ namespace Game.UI.Navigation
         public void ClearRoute()
         {
             if (m_Trip != null) EndTrip(true);
+            TripNotice = null;
             HasPin = false;
             m_Path?.Clear();
             m_Tracker.Reset();
@@ -461,13 +466,19 @@ namespace Game.UI.Navigation
             if (trip == null) return;
             AnchorX = frameX; AnchorY = frameY;
             m_Trip = trip;
+            TripNotice = null;
             Truck = CurrentTruckLimits();
-            trip.Truck = Truck;
             m_RestoreAt = -1f;
             m_Path?.Clear();
             trip.SetCurrent(regionId);
+            if (!trip.Failed && !trip.Truck.SameAs(Truck)) trip.ReplanRemaining(Truck);
             SetTripPin();
             m_TripPlanning = !trip.Failed;
+            if (trip.Strict && trip.Failed)
+            {
+                InterruptCargo(NavText.CargoNoLegalRoute);
+                return;
+            }
             m_Tracker.Reset();
             m_Guide = default; m_Guide.Next = -1;
             if (remember) { PlayerPrefs.SetString(TripPref, trip.Id); PlayerPrefs.Save(); }
@@ -495,11 +506,41 @@ namespace Game.UI.Navigation
         {
             if (m_Trip == null) return;
             Debug.Log($"[NAV] trip {m_Trip.Id} ended");
+            forget &= !m_Trip.Strict;
             m_Trip = null; m_TripPlanning = false;
             HasPin = false;
             m_Tracker.Reset();
             m_Guide = default; m_Guide.Next = -1;
             if (forget) { PlayerPrefs.SetString(TripPref, "-"); PlayerPrefs.Save(); }
+        }
+
+        void InterruptCargo(string reason)
+        {
+            EndTrip(false);
+            m_Restr = default;
+            m_ScoutT = 0f;
+            LastStatus = PlanStatus.NoPath;
+            TripNotice = reason;
+        }
+
+        bool RefreshTripLimits()
+        {
+            var t = m_Trip;
+            if (t == null || t.Current < 0 || !HasPosition) return false;
+            Truck = CurrentTruckLimits();
+            if (t.Truck.SameAs(Truck)) return false;
+            t.ReplanRemaining(Truck);
+            m_TripPlanning = true;
+            m_Tracker.Reset();
+            m_Restr = default;
+            m_ScoutT = 0f;
+            return true;
+        }
+
+        void AdvanceTripPlan()
+        {
+            RefreshTripLimits();
+            if (m_TripPlanning) StepTrip();
         }
 
         /// <summary>One incremental planning step (one leg); composes after the truck's leg and at the end.</summary>
@@ -514,10 +555,11 @@ namespace Game.UI.Navigation
                 m_TripPlanning = false;
                 LastStatus = PlanStatus.NoPath;
                 Debug.LogWarning($"[NAV] trip {t.Id} planning failed: {t.FailReason}");
+                if (t.Strict) { InterruptCargo(NavText.CargoNoLegalRoute); return; }
                 if (after > 0) t.Compose(AnchorX, AnchorY);
                 return;
             }
-            if ((before == 0 && after > 0) || done)
+            if ((!t.Strict && before == 0 && after > 0) || done)
             {
                 t.Compose(AnchorX, AnchorY);
                 m_Tracker.Update(Path, Position, HeadingDeg, SpeedMs, 0f, ref m_Guide);
@@ -540,11 +582,10 @@ namespace Game.UI.Navigation
         {
             var t = m_Trip;
             if (t.Current < 0 || m_TripPlanning) return;
-            t.Truck = CurrentTruckLimits();
+            if (RefreshTripLimits()) return;
             if (!t.PlanLeg(t.Current, Position, HeadingDeg) && t.Strict)
             {
-                EndTrip(true);
-                LastStatus = PlanStatus.NoPath;
+                InterruptCargo(NavText.CargoNoLegalRoute);
                 return;
             }
             LastPlanMs = t.Legs[t.Current].PlanMs;
@@ -561,6 +602,7 @@ namespace Game.UI.Navigation
         public int StepTripForTest(int maxSteps = 1000)
         {
             int n = 0;
+            RefreshTripLimits();
             while (m_TripPlanning && n < maxSteps) { StepTrip(); n++; }
             m_Tracker.Update(Path, Position, HeadingDeg, SpeedMs, 0f, ref m_Guide);
             return n;

@@ -945,3 +945,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-review-fixes3-s25 · generator, fale 20–24 i katalog
 - Zmieniono odciski wejść szwu i źródeł bazy kotwicy, kolejność zapisu VQA i kontrolę pustych scen. Testy celowane 15/15.
 - Następny krok: `git diff HEAD -- game/Assets/_Project` po poprawkach planera i GPS.
+
+## codex-review-fixes3-s25 · nawigacja przewozów
+- Wprowadzono walidację dostępu i kierunku na szwie, ponowne planowanie po zmianie limitów zestawu, komunikat o przerwaniu z zachowaniem preferencji oraz przyrostową weryfikację ofert.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavTripTests` pod slotem heavy oraz cztery zestawy budżetowe GIS.
