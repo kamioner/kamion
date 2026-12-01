@@ -781,3 +781,5 @@ Etap 5 zakończony: 43 wpisy HGV, 84 testy zielone, raport artifacts/codex-etap5
 Fala 22: cache.csv obejmuje 36 rastrów z SHA-256 sprawdzonym na lokalnych plikach. Następny krok: pwsh artifacts/regen-wave-22-s25/prepare.ps1 -WhatIf.
 
 Fala 22: przygotowano cztery skrypty wykonawcze, kontrolę korytarza i instrukcję. Następny krok: pwsh artifacts/regen-wave-22-s25/final.ps1 -WhatIf
+
+Fala 22: 4/4 podglądy, 74 testy zaliczone, potwierdzono 9 boków. Cache preferuje ORTO 2024 dla 17/18 godeł. Dowody w artifacts/codex-wave22-prep-s25. Następny krok lidera po odbiorze fali 21: pwsh artifacts/regen-wave-22-s25/prepare.ps1 -Wave21Accepted
