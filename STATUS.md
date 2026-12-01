@@ -993,3 +993,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · styk hełmu
 - Drugi przebieg potwierdził zamknięcie elewacji i ciągłość podejścia drogowego. Dosunięto hełm do czterech pomierzonych okapów, dodano kadr cerkwi z dziedzińca i poprawiono kanały materiału wody.
 - Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` po odtworzeniu GLB podglądu przez `preview_suprasl.py`.
+
+## codex-hero-suprasl-s25 · szczyty i latarnie cerkwi
+- Kadr z dziedzińca wyszczególnił styki narożnych hełmów. Wprowadzono dokładne obrysy ich nasad z LoD2 i podział cegła/tynk na szczytach. Monaster z murami ma 10 313 / 3 300 / 314 tris.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` po odtworzeniu GLB podglądu przez `preview_suprasl.py`.

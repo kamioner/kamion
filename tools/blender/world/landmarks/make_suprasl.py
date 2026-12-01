@@ -73,8 +73,9 @@ def arch_panel(mesh, project, x, z, spring, r, level, *, blind=False):
 def crown(mesh, tip, group, central, level):
     base = np.concatenate(group)
     x, y, top = tip
-    z = float(np.median(base[base[:, 2] < top - .5, 2]))
-    radius = float(np.max(np.linalg.norm(base[:, :2] - [x, y], axis=1)))
+    eaves = np.unique(base[base[:, 2] < top - .5], axis=0)
+    z = float(np.median(eaves[:, 2]))
+    radius = float(np.max(np.linalg.norm(eaves[:, :2] - [x, y], axis=1)))
     profile = CENTRAL if central else CORNER
     if level == 1:
         indices = (0, 2, 4, 6, 8, 10, 11) if central else (0, 2, 4, 6, 9)
@@ -85,24 +86,27 @@ def crown(mesh, tip, group, central, level):
         rings(mesh, [(x, y, z+2., radius), (x, y, top, .03)], METAL, sides=6, cap=False)
         return
     split = .27 if central else .56
-    rings(mesh, [(x, y, z - .02, radius), (x, y, z + (top-z)*split, radius*.99)],
-          WHITE, sides=8, phase=math.pi/8, cap=False)
-    if level == 0:
-        # One blind arcade panel in each facet of the pale lantern drum.
-        for k in range(8):
-            a = (k + 1) * math.tau / 8
-            n = Vector((math.cos(a), math.sin(a), 0))
-            u = Vector((-n.y, n.x, 0))
-            origin = Vector((x, y, 0)) + n * (radius * math.cos(math.pi/8) - .014)
-
-            def project(dx, height, push=0):
-                return origin + dx * u + Vector((0, 0, height)) + n * push
-
-            h = (top-z)*split
-            arch_panel(mesh, project, 0, z + .16*h, z + .72*h, radius * .15, level)
+    # Loft from the surveyed masonry rim; its vertices vary slightly in z.
+    ordered = np.argsort(np.arctan2(eaves[:, 1] - y, eaves[:, 0] - x))
+    eaves = eaves[ordered] - [0, 0, .06]
+    offsets = eaves[:, :2] - [x, y]
+    drum_top = np.column_stack((np.array([x, y]) + offsets * .99, np.full(len(eaves), z + (top-z)*split)))
+    for k in range(len(eaves)):
+        j = (k+1) % len(eaves)
+        surface = [eaves[k], eaves[j], drum_top[j], drum_top[k]]
+        mesh.face(surface, WHITE)
+        if level == 0 and k % 2 == 0:
+            project, half, _ = face_frame(np.array(surface))
+            if half > .20:
+                h = (top-z)*split
+                arch_panel(mesh, project, 0, max(eaves[k,2], eaves[j,2]) + .13*h, z + .74*h, half * .37, level)
     profile = [(split, .99)] + [(h, r) for h, r in profile if h > split]
-    rings(mesh, [(x, y, z + (top-z)*h, radius*r) for h, r in profile],
-          METAL, sides=16 if level == 0 else 8, phase=math.pi/8, cap=False)
+    hoops = [np.column_stack((np.array([x, y]) + offsets*r, np.full(len(eaves), z + (top-z)*h)))
+             for h, r in profile]
+    for a, b in zip(hoops, hoops[1:]):
+        for k in range(len(eaves)):
+            j = (k+1) % len(eaves)
+            mesh.face([a[k], a[j], b[j], b[k]], METAL)
     if level == 0:
         # Simple wrought cross. Overall tip height retains the LoD2 datum.
         beam(mesh, (x, y, top - .69), (x, y, top), .085, DARK)
@@ -148,7 +152,16 @@ def church_wall(mesh, points, level):
     plaster = lo >= 18 and half > 2.0
     face = points.copy()
     face[face[:, 2] < .01, 2] = -2.35
-    mesh.face(face, WHITE if plaster else BRICK)
+    main_gable = lo < .2 and hi > 26 and half > 4
+    if main_gable:
+        axis = Vector((0, 0, 1)).cross(normal)
+        uv = face @ np.array(axis)
+        mid = (uv.min()+uv.max())/2
+        outline = [Vector((x-mid, z)) for x, z in zip(uv, face[:, 2])]
+        for sign, mat in ((-1, BRICK), (1, WHITE)):
+            mesh.face([project(*p) for p in clip(outline, 1, 21.24, sign)], mat, normal=normal)
+    else:
+        mesh.face(face, WHITE if plaster else BRICK)
     if level == 2 or normal.length < .5:
         return
     if plaster and hi - lo > 4:
