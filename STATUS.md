@@ -833,3 +833,6 @@ Następnie: rg -n 'OpenStreetMap section' scripts/package-windows.py
 
 P1: oferta wymaga widocznej nazwy ZIP w sekcji OSM i w notices. Regresja komentarza przeszła.
 Następnie: Get-Content tools/worldgen/navgraph/build_stage_restrictions.py
+
+P2 PBF: SHA i obecność relacji sprawdzane przed przetwarzaniem kafli. Utrata wszystkich zakazów kafla zatrzymuje zapis całej kolejki.
+Następnie: rg -n 'def control_route_path' tools/worldgen/roads/build_world.py

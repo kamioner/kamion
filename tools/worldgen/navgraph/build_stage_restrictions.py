@@ -18,7 +18,13 @@ def main():
     parser.add_argument("--pbf", required=True, type=Path)
     args = parser.parse_args()
     data = Path(route.REPO) / "Data"
+    manifest = json.loads((data / "SourceManifests/osm-geofabrik-podlaskie.json").read_text("utf-8"))
+    digest = route._file_sha256(str(args.pbf))
+    if digest != manifest["sha256"]:
+        raise ValueError(f"{args.pbf}: SHA-256 differs from the Podlaskie manifest")
     relations = route.read_pbf_restrictions(str(args.pbf))
+    if not relations:
+        raise ValueError(f"{args.pbf}: no turn restrictions in pinned extract")
     members = {way for row in relations for way in route._relation_ways(row)}
     geometries = {}
     project = Transformer.from_crs(4326, 2180, always_xy=True)
@@ -31,7 +37,7 @@ def main():
             continue
         geometries[way.id] = LineString([project.transform(n.lon, n.lat) for n in way.nodes])
 
-    digest = route._file_sha256(str(args.pbf))
+    pending = {}
     for stage in range(1, 7):
         queue = data / "Plans" / f"d67-etap{stage}" / "queue.csv"
         with queue.open(encoding="utf-8-sig", newline="") as stream:
@@ -42,10 +48,13 @@ def main():
             area = box(*(bounds[k] for k in ("xmin", "ymin", "xmax", "ymax")))
             ways = {w for w, line in geometries.items() if line.intersection(area).length > 0.01}
             rows = [r for r in relations if ways.intersection(route._relation_ways(r))]
-            doc = route.build_restrictions_doc(args.pbf.name, digest, rows)
-            (directory / "turn_restrictions.json").write_text(
-                json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"
-            )
+            target = directory / "turn_restrictions.json"
+            if not rows and target.exists() and json.loads(target.read_text("utf-8"))["restrictions"]:
+                raise ValueError(f"{tile}: refusing to replace existing turn restrictions with an empty list")
+            pending[target] = route.build_restrictions_doc(Path(manifest["local_path"]).name, digest, rows)
+
+    for target, doc in pending.items():
+        target.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
