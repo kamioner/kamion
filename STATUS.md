@@ -1183,3 +1183,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - GIS 165/165 z czterema bramkami, ponowienie Grajewa 16/16, EditMode Win64 2/2. Slot heavy zwolniony. Raport i dowody w artifacts/codex-heroes-fix-s25.
 - GLB i położenia 16 instancji zgodne przed/po. Obejrzano archiwum High clear/overcast. Bieżący visual-qa pełnych kafli UNVERIFIED w limicie Unity do testów.
 - Następny krok lidera po integracji: `pwsh scripts/visual-qa.ps1 -Scene World_dk65-grajewo-23_High -BuildTarget Win64 -Pc -Tier High -Lighting clear` oraz analogicznie dla overcast pod slotem heavy.
+
+## codex-road-section-s25
+- Krok 1. Przeczytano zasady, ADR 0272/0288/0310 i raporty fali 19 oraz preflight 21–24. Obejrzano kadry bazowe clear/overcast. Skan PBF potwierdził 6 węzłów crossing przy DW671 na kaflu -01 i brak zmapowanych barier blisko badanej S8.
+- Następny krok: `git diff -- tools/worldgen/qa/s8_xsec_overrides.py tools/worldgen/roads/network.py tools/worldgen/roads/markings.py`.
