@@ -9,6 +9,11 @@ foreach ($id in $tiles) {
     Assert-TileScenes $id "$waveRoot/game/Assets/_Generated/World/$id"
 }
 $log = "$evidenceDir/logs/final.log"
+# Kafle oznaczone .done mogły dostać aktualne relacje po zakończeniu chain.
+foreach ($id in $tiles) {
+    Assert-TurnRestrictions $id
+    Invoke-WaveStep 'KRTG z zakazami OSM' $python @('tools/worldgen/navgraph/build_route_graph.py','--region',$id) $log
+}
 Invoke-WaveStep 'wpisy katalogu' $python @("$package/catalog.py") $log
 foreach ($script in 'scripts/export-region-catalog.py','tools/worldgen/streaming/route_links.py','tools/worldgen/streaming/tile_graph.py') {
     Invoke-WaveStep $script $python @($script) $log
