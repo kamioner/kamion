@@ -977,3 +977,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-korycin-s25 · próba GIS
 - Izolowana próba produkcyjnego planowania zastosowała oba wpisy hero bez stale. Wariant regułowy ma 5706/548 tris budynków i 690 tris ogrodzenia. Zespół hero z murem ma 7385/2001/181 tris. Kolizje obrysów BDOT zachowano.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_korycin.py`, następnie `pwsh tools/blender/world/landmarks/preview-korycin-unity.ps1`.
+
+## codex-hero-korycin-s25 · korekta po renderze
+- Wydłużono kadry dojazdów o zapas nad krzyżami. Dzwonnica otrzymała szersze obramienia, podział drzwi i niszę nad gzymsem. LOD0 zespołu wzrósł do 7443 tris. Pierwszą próbę Unity zatrzymał brak katalogu tekstur w scenie testowej, naprawiono generator podglądu.
+- Następny krok: `pwsh -NoProfile -File tools/blender/world/landmarks/preview-korycin-unity.ps1`.

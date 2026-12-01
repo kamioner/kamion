@@ -300,7 +300,7 @@ def belfry(mesh, d, level, outline):
             for a, b in zip(inner, inner[1:]):
                 mesh.face([view(*b), view(*a), view(a[0], eave), view(b[0], eave)], STONE)
             rim = [(inner[-1][0], floor), (inner[0][0], floor), *inner]
-            outer = [(u * 1.22, floor-.17 if z == floor else z+.18*(z-6.91)/.93)
+            outer = [(u * 1.29, floor-.23 if z == floor else z+.20*(z-6.91)/.93)
                      for u, z in rim]
             ring_face(mesh, view, rim, outer, TRIM, .045)
             for j, p in enumerate(rim):
@@ -308,9 +308,19 @@ def belfry(mesh, d, level, outline):
                 mesh.face([view(*p, .045), view(*q, .045), view(*q, -.66), view(*p, -.66)], STONE)
             if dx == 1 or (dx == -1 and fine):
                 door = [(-1.01, .12), (1.01, .12), *round_arch(1.01, 2.10, steps)]
-                border = [(u*1.17, .10 if z <= .12 else z+.15*max(z-2.1, 0)/1.01) for u, z in door]
+                border = [(u*1.28, .10 if z <= .12 else z+.24*max(z-2.1, 0)/1.01) for u, z in door]
                 ring_face(mesh, view, door, border, TRIM, .16)
                 mesh.face([view(*p, .041) for p in door], WOOD)
+                if fine:
+                    mesh.face([view(u, z, .051) for u, z in
+                               ((-.024, .17), (.024, .17), (.024, 2.17), (-.024, 2.17))], IRON)
+                    for z in (.58, 1.45):
+                        mesh.face([view(u, z+dz, .052) for u, dz in
+                                   ((-.97, 0), (.97, 0), (.97, .056), (-.97, .056))], WOOD)
+                    niche = [(-.45, 4.10), (.45, 4.10), *round_arch(.45, 4.35, 6)]
+                    niche_rim = [(u*1.2, z+.10*(z-4.1)/.70) for u, z in niche]
+                    ring_face(mesh, view, niche, niche_rim, TRIM, .094)
+                    mesh.face([view(*p, .051) for p in niche], WOOD)
         box(mesh, -x-.11, x+.11, -y-.11, y+.11, 3.96, 4.10, TILES)
         if fine:
             # Bell and timber yoke visible through the opposite arches.

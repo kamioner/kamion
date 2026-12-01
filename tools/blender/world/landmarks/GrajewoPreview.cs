@@ -61,6 +61,7 @@ public static class GrajewoPreview
     {
         string dir = $"Assets/_Generated/{siteName}Preview/{name}";
         Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Materials"));
+        Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Textures"));
         AssetDatabase.Refresh();
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var region = new RegionImporter.Result { Dir = dir, Region = regionId };
