@@ -945,3 +945,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-biebrza-s25 · rozpoznanie
 - Przeczytano reguły, ADR 0067, 0217 i wzorzec z Bokin. W dk65-grajewo-09 rozpoznano drogowy w58806560 (3 przęsła) oraz dwa równoległe obrysy kolejowe w1039136843 i w1039136842.
 - Następny krok: rozszerzyć generator `tools/worldgen/streetscape/beam_bridge.py` i zarejestrować przeprawy w `Data/Regions/dk65-grajewo-09/overrides.yaml`.
+
+## codex-hero-biebrza-s25 · geometria i rejestracja
+- Zarejestrowano jezdnię DK65 i belkowy wariant z dwoma filarami ścianowymi. Kratownice linii 38 mają zmierzone osie i uproszczone warstwy High/Low. Próbki NMT podejść kolejowych 110,41–111,42 m n.p.m.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_biebrza.py`.

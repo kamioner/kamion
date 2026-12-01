@@ -1160,6 +1160,10 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     if beam_report or beams:
         BB.apply(w, beams, beam_report, zc_at, log)
         st["report"]["beam_bridges"] = beam_report
+    from streetscape import rail_bridge_silhouette as RBS
+    rail_bridges = RBS.apply(w, bridge_overrides, zc_at)
+    if rail_bridges:
+        st["report"]["rail_bridge_silhouettes"] = rail_bridges
     # ADR 0117: W-beam where a ground carriageway passes a viaduct pier (hero columns + generic cylinders exist now)
     from streetscape import furniture as _FU
     _FU.pier_guardrails(_FU.Lin(w.buf, None), w.net, HB.pier_points(heroes, w.buf.parts), w.buf.parts,

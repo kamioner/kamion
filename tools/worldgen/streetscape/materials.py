@@ -561,6 +561,7 @@ M = {
     # BEGONIA tint, leaf = (0.03, 0.067, 0.018) - no grey-violet mix (WORKING_VALUE against Commons 01 / 08)
     "planter_flowers": {"color": [0.30, 0.07, 0.12], "rough": 0.95, "texture_set": "hedge_foliage", "facade_tint": True},
     "truss_steel": {"color": [0.40, 0.41, 0.41], "rough": 0.62, "metal": 0.15},
+    "bridge_steel_oxide": {"color": [0.17, 0.10, 0.066], "rough": 0.82, "metal": 0.12},
     # piers, abutments and footway slabs of the truss bridge: the precast-concrete modulation set projected in world
     # metres like bridge_concrete (viaduct_concrete carries the red cornice paint of the Andersa viaduct: r1 render)
     "truss_concrete": {"color": [0.27, 0.265, 0.25], "rough": 0.88, "surface": "concrete",

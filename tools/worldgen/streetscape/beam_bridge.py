@@ -65,7 +65,7 @@ def _level_box(acc, layer, material, center, along, north, half_l, half_w, botto
     acc.box(layer, material, p, along * half_l, north * half_w, UP * (top - bottom) / 2)
 
 
-def _supports(acc, buf, deck, joints, depth, zground, src):
+def _supports(acc, buf, deck, joints, depth, zground, src, style):
     rows = []
     for i, x in enumerate(joints):
         center, along, north, south, edge = deck.at(x)
@@ -73,7 +73,7 @@ def _supports(acc, buf, deck, joints, depth, zground, src):
         bearing = slab - GIRDER_DEPTH
         abutment = i in (0, len(joints) - 1)
         mid = (south + edge) / 2 if abutment else center
-        half_w = np.linalg.norm(edge[:2] - south[:2]) / 2 if abutment else 3.32
+        half_w = np.linalg.norm(edge[:2] - south[:2]) / 2 if abutment else style.get("pier_half_width_m", 3.32)
         half_l = 0.82 if abutment else 0.72
         ground = min(float(zground(*p[:2])) for p in (mid, mid - half_w * north, mid + half_w * north))
         bottom = min(ground - 0.65, bearing - 0.65)
@@ -84,6 +84,29 @@ def _supports(acc, buf, deck, joints, depth, zground, src):
                 for side in (-1, 1):
                     wing = mid + outward * 1.65 + north * side * (half_w - 0.18)
                     _level_box(acc, layer, CONCRETE, wing, along, north, 1.50, 0.22, bottom, slab + 0.04)
+            elif "wall_pier" in style:
+                # WORKING_VALUE: wall stem, cantilevered head and a sheet-pile collar at water level.
+                wall = style["wall_pier"]
+                footing_top = min(wall["footing_top_m"], bearing - 0.70)
+                _level_box(acc, layer, "bridge_steel_oxide", mid, along, north, 1.18, 3.12,
+                           min(bottom, footing_top - 0.75), footing_top)
+                _level_box(acc, layer, CONCRETE, mid, along, north, 1.06, 3.0, footing_top - 0.08, footing_top + 0.06)
+                _level_box(acc, layer, CONCRETE, mid, along, north, half_l, wall["stem_half_width_m"],
+                           bottom, bearing - 0.48)
+                # A shallow taper under the head makes the wall pier legible from the bank.
+                for sign in (-1, 1):
+                    inner = mid + north * sign * (wall["stem_half_width_m"] - 0.08)
+                    nose = mid + north * sign * half_w
+                    p = [inner.copy(), inner.copy(), nose.copy()]
+                    p[0][2], p[1][2], p[2][2] = bearing - 0.68, bearing, bearing
+                    front, back = (np.array(p) + s * half_l * along for s in (-1, 1))
+                    if sign < 0:
+                        front, back = front[::-1], back[::-1]
+                    acc.add(layer, CONCRETE, front, [[0, 1, 2]])
+                    acc.add(layer, CONCRETE, back, [[2, 1, 0]])
+                    acc.quad(layer, CONCRETE, front[0], front[2], back[2], back[0])
+                _level_box(acc, layer, CONCRETE, mid, along, north, half_l, half_w,
+                           bearing - 0.18, bearing + 0.02)
             else:
                 _level_box(acc, layer, CONCRETE, mid, along, north, 0.59, 2.42, bottom, bearing - 0.46)
                 _level_box(acc, layer, CONCRETE, mid, along, north, half_l, half_w, bearing - 0.46, bearing + 0.02)
@@ -98,7 +121,7 @@ def _supports(acc, buf, deck, joints, depth, zground, src):
     return rows
 
 
-def _superstructure(acc, deck, joints, depth):
+def _superstructure(acc, deck, joints, depth, material):
     for layer in LAYERS:
         detailed = layer == "buildings"
         step = 5.0 if detailed else 12.0
@@ -109,20 +132,20 @@ def _superstructure(acc, deck, joints, depth):
         for offset in GIRDER_OFFSETS:
             points = axis + normals * offset
             if detailed:
-                _strip(acc, layer, GIRDER, points - UP * 0.05, normals, 0.64, 0.05)
-                _strip(acc, layer, GIRDER, points - UP * (GIRDER_DEPTH / 2), normals, 0.16, GIRDER_DEPTH / 2 - 0.08)
-                _strip(acc, layer, GIRDER, points - UP * (GIRDER_DEPTH - 0.07), normals, 0.76, 0.07)
+                _strip(acc, layer, material, points - UP * 0.05, normals, 0.64, 0.05)
+                _strip(acc, layer, material, points - UP * (GIRDER_DEPTH / 2), normals, 0.16, GIRDER_DEPTH / 2 - 0.08)
+                _strip(acc, layer, material, points - UP * (GIRDER_DEPTH - 0.07), normals, 0.76, 0.07)
             else:
-                _strip(acc, layer, GIRDER, points - UP * GIRDER_DEPTH / 2, normals, 0.64, GIRDER_DEPTH / 2)
+                _strip(acc, layer, material, points - UP * GIRDER_DEPTH / 2, normals, 0.64, GIRDER_DEPTH / 2)
         if detailed:
             _strip(acc, layer, "steel_galv", axis - normals * 3.8 - UP * 0.18, normals, 0.20, 0.10)
             for x in (joints[:-1] + joints[1:]) / 2:
                 c, t, n, s, e = deck.at(x)
                 z = min(s[2], e[2]) - depth - 0.59
-                _level_box(acc, layer, GIRDER, c, t, n, 0.12, 2.89, z - 0.22, z + 0.22)
+                _level_box(acc, layer, material, c, t, n, 0.12, 2.89, z - 0.22, z + 0.22)
 
 
-def _railings(acc, deck):
+def _railings(acc, deck, material):
     # WORKING_VALUE: three horizontal rails above a flanged post and a simplified distant profile.
     for layer in LAYERS:
         detailed = layer == "buildings"
@@ -133,17 +156,17 @@ def _railings(acc, deck):
             points = np.array([row[index] + row[2] * side * 0.13 for row in rows])
             rails = ((1.10, 0.072), (0.72, 0.044), (0.38, 0.044)) if detailed else ((1.10, 0.072), (0.52, 0.060))
             for height, width in rails:
-                _strip(acc, layer, RAIL, points + UP * height, normals, width, width / 2)
+                _strip(acc, layer, material, points + UP * height, normals, width, width / 2)
             spacing = 2.35 if detailed else 6.0
             for x in np.linspace(0.06, deck.length - 0.06, int(np.ceil(deck.length / spacing)) + 1):
                 row = deck.at(x)
                 p = row[index] + row[2] * side * 0.13
-                _member(acc, layer, RAIL, p - UP * 0.02, p + UP * 1.11, row[2], 0.054, 0.074)
+                _member(acc, layer, material, p - UP * 0.02, p + UP * 1.11, row[2], 0.054, 0.074)
 
 
-def _joints(buf, deck, src):
+def _joints(buf, deck, support_ends, src):
     c = deck.chain
-    for end in (0, deck.length):
+    for end in support_ends:
         # Two abutment joints; span heads share the continuous deck. Follow the road crown.
         center = deck.start + deck.direction * np.clip(end, 0.66, deck.length - 0.66)
         ss = np.array([center - 0.07, center + 0.07])
@@ -163,17 +186,19 @@ def apply(w, targets, report, zground, log=lambda *args: None):
         override, ends = targets[c.id]
         deck = Deck(c, ends)
         depth = float(M.bridge_style(c)["deck_depth_m"])
+        style = override.get("set", {})
         spans = np.asarray(override["spans_m"], float)
-        joints = np.r_[0.0, np.cumsum(spans) / spans.sum() * deck.length]
-        joints[-1] = deck.length
+        inset = float(style.get("abutment_inset_m", 0.0))
+        joints = np.r_[0.0, np.cumsum(spans) / spans.sum()] * (deck.length - 2 * inset) + inset
+        joints[-1] = deck.length - inset
         removed = sum(len(p.T) for p in w.buf.parts if p.src == c.id + ":parapet")
         w.buf.parts[:] = [p for p in w.buf.parts if p.src != c.id + ":parapet"]
         src = f"beam:{override['id']}"
         acc = BM.Acc()
-        _superstructure(acc, deck, joints, depth)
-        _railings(acc, deck)
-        supports = _supports(acc, w.buf, deck, joints, depth, zground, src)
-        _joints(w.buf, deck, src)
+        _superstructure(acc, deck, joints, depth, style.get("girder_material", GIRDER))
+        _railings(acc, deck, style.get("railing_material", RAIL))
+        supports = _supports(acc, w.buf, deck, joints, depth, zground, src, style)
+        _joints(w.buf, deck, (joints[0], joints[-1]), src)
         acc.flush(w.buf, src)
         tris = {layer: sum(len(p.T) for p in w.buf.parts if p.src.startswith(src) and p.layer == layer)
                 for layer in (*LAYERS, "markings", "collision")}
