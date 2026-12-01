@@ -965,3 +965,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · rozpoznanie
 - Zweryfikowano ADR 0067, 0070 i 0320, wzorce Grajewa i Bokin oraz referencje Commons, LoD i ortofoto. Kafel 08 ma `definition_only`; odbiór A/B w izolowanej scenie Unity.
 - Następny krok: `rg -n 'def _rings|def _building_record' tools/worldgen` i ekstrakt obrysów, powierzchni LoD2 oraz osi OSM do generatora.
+
+## codex-hero-suprasl-s25 · dane źródłowe
+- Wyodrębniono siedem obrysów BDOT10k z odpowiadającymi powierzchniami LoD2 oraz sześć osi i barier OSM. Cerkiew 51 m, brama 33,43 m w LoD2. Potwierdzono z ortofoto układ krat X.
+- Następny krok: `rg -n 'def _truss|def _footway' tools/worldgen/streetscape/truss_bridge.py` i wariant łukowy dla w61216958.
