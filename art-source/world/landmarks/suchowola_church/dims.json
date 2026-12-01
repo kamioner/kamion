@@ -1,0 +1,21 @@
+{
+  "axis": {"origin_en": [-101.0, -634.0], "u": [0.9956, -0.0937]},
+  "floor_above_ground_m": 0.0,
+  "min_plinth_depth_m": 2.0,
+  "budget": [1800, 550, 180],
+  "authored_overrides": {
+    "nave": {"u_m": [-24.78, 20.48], "v_m": [-11.9, 10.77], "eave_m": 11.6, "ridge_m": 19.14},
+    "apse": {"east_radius_m": 6.5, "half_width_m": 5.2, "center_v_m": -0.1, "eave_m": 11.6, "ridge_m": 15.34},
+    "towers": [
+      {"u_m": -22.14, "v_m": -8.43, "width_m": 5.22, "depth_m": 6.95, "top_m": 30.43},
+      {"u_m": -22.14, "v_m": 8.21, "width_m": 5.32, "depth_m": 5.16, "top_m": 30.57}
+    ],
+    "tower_cornice_m": 24.05,
+    "spire_cross_m": 1.55,
+    "front_pediment_m": 19.1
+  },
+  "confidence": {
+    "plan_and_heights": "BDOT10k 2011 + GUGiK LoD2 2017, EPSG:2180; LoD2 relative heights only",
+    "facades": "WORKING_VALUE from Commons and GUGiK orthophoto: silhouette, cornice and belfry stages, pediments, cross proportions, visible openings"
+  }
+}

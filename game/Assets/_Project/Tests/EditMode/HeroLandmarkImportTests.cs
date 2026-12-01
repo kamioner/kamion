@@ -24,6 +24,8 @@ namespace Game.Tests
                 ["landmark_korycin_church"] = new[] { 95f, 320f, 20000f },
                 ["landmark_korycin_belfry"] = new[] { 60f, 220f, 450f },
                 ["landmark_goniadz_church"] = new[] { 65f, 240f, 20000f },
+                ["landmark_suchowola_church"] = new[] { 85f, 300f, 20000f },
+                ["landmark_suchowola_papal_arch"] = new[] { 85f, 300f, 20000f },
                 ["landmark_suprasl_church"] = new[] { 95f, 310f, 20000f },
                 ["landmark_suprasl_gate"] = new[] { 95f, 310f, 20000f },
                 ["landmark_suprasl_north"] = new[] { 95f, 310f, 20000f },
@@ -57,7 +59,8 @@ namespace Game.Tests
                     Assert.That(proto.count, Is.EqualTo(1), proto.name);
                     Assert.That(proto.lods, Has.Length.EqualTo(expected[proto.name].Length), proto.name);
                     CollectionAssert.AreEqual(expected[proto.name], proto.lodEndM, proto.name);
-                    Assert.That(proto.shadowLodMask, Is.EqualTo(0b011), proto.name);
+                    int shadowMask = proto.name.StartsWith("landmark_suchowola_", StringComparison.Ordinal) ? 0b001 : 0b011;
+                    Assert.That(proto.shadowLodMask, Is.EqualTo(shadowMask), proto.name);
                 }
             }
             finally

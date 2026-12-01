@@ -1121,3 +1121,40 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-goniadz-s25 · przekazanie
 - Cztery bramki GIS 65/65, EditMode Win64 1/1, GLB odtworzony bez różnic. Raport i dowody skopiowane do artifacts/codex-hero-goniadz-s25 w repo głównym. Slot heavy zwolniony.
 - Następny krok lidera po fali 24: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-02_High -Tier High -Lighting clear -Cameras goniadz_dw670` oraz `-Lighting overcast`.
+
+## codex-hero-suchowola-s25 · pomiar
+- Wyodrębniono obrys BDOT10k i powierzchnie LoD2 kościoła. LoD1 ma 15,58 m, kalenica nawy 19,14 m, wierzchołki LoD2 30,43 i 30,57 m. Zdjęcia pokazują wyższe murowane trzony wież niż powierzchnie surowego LoD2.
+- Następny krok po opracowaniu bryły: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/make_suchowola.py`.
+
+## codex-hero-suchowola-s25 · assety i rejestracja
+- Zarejestrowano kościół (449/214/95 trójkątów) i Łuk Papieski (2352/1008/176) na dw670-20. Podgląd GIS zachował 416 trójkątów kolizji kościoła. W 389 próbkach NMPT głaz nigdy nie miał prześwitu.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.
+
+## codex-hero-suchowola-s25 · pierwsze rendery i korekta podglądu
+- Unity High Win64 zapisało 16 PNG clear/overcast. Powiększenia DK8 pokazują obie wieże i niemal krawędziowy szczyt łuku. Kadr zachodni pokazał przesłonę z zastępczej bryły NMPT, więc kadry detali wydzielono na NMT.
+- Pomiary rozszerzono na obie wizyty dw670-20. Głaz zasłonięty w 618/618 stacjach. Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.
+
+## codex-hero-suchowola-s25 · zgodność narzędzia QA
+- Kompilator Unity odrzucił użyte przeciążenie File.Move. Zapis statystyk obu etapów używa teraz obsługiwanego File.Copy.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.
+
+## codex-hero-suchowola-s25 · korekta detali i źródła
+- Po zbliżeniu poprawiono gzyms, cztery nisze i naczółki zachodniej fasady. Kościół ma 621/286/95 trójkątów. Wersja daleka zachowała 95 trójkątów. Dodano rejestr źródeł i ADR roboczy.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`, następnie cztery bramki budżetowe przez wgpy.cmd.
+
+## codex-hero-suchowola-s25 · odbiór
+- Obejrzano końcowe 16 PNG Unity Win64 High clear/overcast oraz porównania z Commons. Dwa hełmy czytelne z około 1,07 km w powiększeniach DK8. Szczyt łuku widoczny niemal od końca. LOD2 to 271 trójkątów łącznie.
+- Przeszło 78 testów GIS (60,55 s), w tym cztery wymagane pliki. Slot heavy zwolniony. Raport i dowody w artifacts/codex-hero-suchowola-s25. Pełny przejazd na wygenerowanym kaflu jest UNVERIFIED.
+- Następny krok lidera: `git log --oneline 264f10923..codex-hero-suchowola-s25`. Po integracji fali 24: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-20_High -BuildTarget Win64 -Pc -Tier High -Lighting clear -Cameras suchowola_dk8_forward,suchowola_dk8_right`. Powtórzyć dla overcast pod slotem heavy.
+
+## codex-hero-suchowola-s25 · scalenie main
+- Rozwiązano pięć konfliktów, w tym STATUS.md. Zachowano reguły LOD i oba podglądy Goniądza i Suchowoli, licencje oraz dotychczasowe ścieżki pozostałych hero i mostów. Rozszerzono test importu o oba prototypy Suchowoli.
+- Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_hero_building.py tests/gis/test_hero_depot.py tests/gis/test_gate3_landmarks.py tests/gis/test_grajewo_hero.py tests/gis/test_korycin_hero.py tests/gis/test_radule_church.py tests/gis/test_suprasl_hero.py tests/gis/test_truss_bridge_0320.py tests/gis/test_beam_bridge_dw678.py tests/gis/test_bridge_clearance.py`.
+
+## codex-hero-suchowola-s25 · bramki GIS po scaleniu
+- GIS 150/150 w 96,20 s, w tym 65/65 w czterech bramkach. Obejrzano archiwalne ujęcia przed i po dla Goniądza i Suchowoli w High clear i overcast.
+- Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.
+
+## codex-hero-suchowola-s25 · odbiór scalenia
+- EditMode Win64 1/1, importer wczytał 16 prototypów z właściwymi LOD i maskami cieni. Skompilowano uzgodniony podgląd, potwierdzono sumy SHA GLB i zwolniono slot heavy. Raport i dowody w artifacts/codex-hero-suchowola-s25.
+- Następny krok lidera: `git log --oneline main..codex-hero-suchowola-s25`. Po integracji i wygenerowaniu kafli: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-20_High -BuildTarget Win64 -Pc -Tier High -Lighting clear -Cameras suchowola_dk8_forward,suchowola_dk8_right`. Powtórzyć w overcast oraz dla World_dw670-02_High z kamerą goniadz_dw670 pod slotem heavy.

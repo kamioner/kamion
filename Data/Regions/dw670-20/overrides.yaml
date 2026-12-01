@@ -1,0 +1,18 @@
+region: dw670-20
+overrides:
+  - id: suchowola-church-s25
+    kind: hero_building
+    asset: suchowola_church
+    osm_way: 250863145
+    buildings: ["bdot:2ED380A8-4129-5AC4-E053-CA2BA8C0AB34"]
+    terrain_independent: true
+    reason: Dwie jasne wieże i grafitowe hełmy w panoramie z DK8.
+    sources: [BDOT10k-2011, GUGiK-LoD2-2017, GUGiK-NMT-2025, Commons]
+    verify: visual-qa High clear i overcast na powrotnym odcinku DK8
+  - id: suchowola-papal-arch-s25
+    kind: hero_prop
+    asset: suchowola_papal_arch
+    osm_way: 443353530
+    reason: Szczyt białego łuku ma prześwit w NMPT z końcowego odcinka DK8.
+    sources: [OSM-w443353530, GUGiK-ortofoto, GUGiK-NMPT-2025, Commons]
+    verify: visual-qa High clear i overcast na powrotnym odcinku DK8
