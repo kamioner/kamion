@@ -14,7 +14,7 @@ def overrides():
     return pipeline.load_overrides("dw678-09")
 
 
-def build_sample(overrides, monkeypatch, reverse=False, length=213.23):
+def build_sample(overrides, monkeypatch, reverse=False, length=213.23, way=87573970):
     styles = {str(w): o["set"] for o in overrides if o["kind"] == "bridge_style" for w in o["target"]["osm_way"]}
     monkeypatch.setattr(meshing, "BRIDGE_STYLES", styles)
     # Local synthetic profile, at the surveyed length; both possible chain directions are exercised.
@@ -22,7 +22,7 @@ def build_sample(overrides, monkeypatch, reverse=False, length=213.23):
     points = np.column_stack((stations, -0.17 * stations)) / np.hypot(1, 0.17)
     if reverse:
         points = points[::-1]
-    edge = "w87573970:1-2"
+    edge = f"w{way}:1-2"
     chain = network.Chain(f"c:{edge}", "1", "2", [(edge, reverse)], points, [], line=geom.Polyline(points),
                           sec_idx=np.zeros(len(points), int), hw=np.full(len(points), 3.40),
                           dirn=np.zeros(len(points), int), bridge=np.ones(len(points), bool),
@@ -93,3 +93,27 @@ def test_fragment_leaves_a_stale_override(overrides, monkeypatch):
     assert chain.id not in targets
     assert report == [{"id": "dw678-bokiny-beam", "status": "stale", "why": "expected one full elevated run"}]
     assert world.net.overrides_stale == ["dw678-bokiny-beam"]
+
+
+def test_biebrza_bridge_ignores_a_walled_approach(monkeypatch):
+    authored = pipeline.load_overrides("dk65-grajewo-09")
+    world, chain = build_sample(authored, monkeypatch, length=99.0, way=58806560)
+    world.origin = np.array([741131.0, 631039.0])
+    chain.z += 105
+    chain.meta["walled"] = chain.line.s < 16.5
+    targets, report = beam_bridge.plan(world.net, authored)
+    beam_bridge.apply(world, targets, report, lambda e, n: 106.65)
+    row, = report
+    assert row["status"] == "applied"
+    assert row["run_m"] == pytest.approx(82.51, abs=0.6)
+    assert row["span_m"] == pytest.approx([21.0, 33.04, 21.0], abs=0.6)
+    assert [s["kind"] for s in row["supports"]] == ["abutment", "pier", "pier", "abutment"]
+    assert 0 < row["tris"]["buildings"] + row["tris"]["markings"] <= 6500
+    assert 0 < row["tris"]["buildings_low"] + row["tris"]["markings"] <= 2200
+    for p in world.buf.parts:
+        if p.src == chain.id + ":parapet":
+            assert max(chain.line.project(xy)[0] for xy in p.V[p.T, :2].mean(axis=1)) <= 17
+    assert any(p.src == chain.id + ":parapet" for p in world.buf.parts)
+    authored_parts = [p for p in world.buf.parts if p.src.startswith("beam:dk65-biebrza-beam")]
+    assert {"bridge_steel_oxide", "truss_rail_blue", "bridge_concrete", "truss_concrete"} <= {
+        p.mat for p in authored_parts}

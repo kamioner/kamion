@@ -4,6 +4,7 @@ import numpy as np
 from shapely import Polygon
 
 from roads import meshing as M
+from roads.network import DENSE
 from . import buildings_mesh as BM, hero_bridge as HB, paved
 from .truss_bridge import _member, _strip
 
@@ -200,6 +201,40 @@ def _revetments(acc, polygons, origin, zground):
             acc.add(layer, "truss_concrete", np.column_stack((xy, z)), np.arange(len(xy)).reshape(-1, 3))
 
 
+def _replace_parapet(buf, chain, ends):
+    start, end = sorted(ends)
+    walled = chain.meta.get("walled")
+    approach_start, approach_end = (False, False) if walled is None else (
+        chain.interp(walled.astype(float), start - 3 * DENSE) > 0.5,
+        chain.interp(walled.astype(float), end + 3 * DENSE) > 0.5,
+    )
+    removed = 0
+    kept = []
+    for part in buf.parts:
+        if part.src != chain.id + ":parapet":
+            kept.append(part)
+            continue
+        # A long ribbon may extend onto a retained approach. Posts and shorter
+        # ribbons can be handled without projecting each triangle.
+        a, b = sorted(chain.line.project(part.V[i, :2])[0] for i in (0, -1))
+        if b < start or a > end:
+            kept.append(part)
+            continue
+        on_approach = (approach_start and a < start - 3 * DENSE) or (approach_end and b > end + 3 * DENSE)
+        if len(part.V) > 24 and on_approach:
+            centres = part.V[part.T, :2].mean(axis=1)
+            before = len(part.T)
+            s = np.array([chain.line.project(xy)[0] for xy in centres])
+            part.T = part.T[(s < start) | (s > end)]
+            removed += before - len(part.T)
+            if len(part.T):
+                kept.append(part)
+        else:
+            removed += len(part.T)
+    buf.parts[:] = kept
+    return removed
+
+
 def apply(w, targets, report, zground, log=lambda *args: None):
     for c in w.net.chains:
         if c.id not in targets:
@@ -212,19 +247,7 @@ def apply(w, targets, report, zground, log=lambda *args: None):
         inset = float(style.get("abutment_inset_m", 0.0))
         joints = np.r_[0.0, np.cumsum(spans) / spans.sum()] * (deck.length - 2 * inset) + inset
         joints[-1] = deck.length - inset
-        # A chain can also have distant walled ramps with their own parapets.
-        start, end = sorted(ends)
-        removed = 0
-        parts = []
-        for p in w.buf.parts:
-            if p.src == c.id + ":parapet":
-                sa = c.line.project(p.V[0, :2])[0]
-                sb = c.line.project(p.V[-1, :2])[0]
-                if max(sa, sb) >= start and min(sa, sb) <= end:
-                    removed += len(p.T)
-                    continue
-            parts.append(p)
-        w.buf.parts[:] = parts
+        removed = _replace_parapet(w.buf, c, ends)
         src = f"beam:{override['id']}"
         acc = BM.Acc()
         _superstructure(acc, deck, joints, depth, style.get("girder_material", GIRDER))

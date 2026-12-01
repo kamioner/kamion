@@ -1,0 +1,18 @@
+# ADR DRAFT — przeprawa DK65 i kratownice kolejowe w Osowcu
+
+Status proponowany do fali 21. Gałąź `codex-hero-biebrza-s25`. Powiązane ADR 0067, 0210, 0217, 0320 oraz [most w Bokinach](DRAFT-most-dw678-bokiny.md).
+
+## Podstawa
+
+- Oś drogowa `w58806560` ma 82,51 m. Obrys OSM daje 10,91 m szerokości pomostu. BDOT10k podaje 75,04 m długości konstrukcji i 7,0 m szerokości jezdni. Zdjęcie potwierdza trzy przęsła, dwa filary ścianowe, zielony gzyms i niebieskie balustrady. [Oś OSM](https://www.openstreetmap.org/way/58806560) · [Obrys OSM](https://www.openstreetmap.org/way/1039136841) · [Janusz Jurzyk, CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Biebrza.JPG)
+- Oba mosty kolejowe leżą po południowej stronie DK65. Research zmierzył 79,11 m minimalnej odległości od osi drogi do czynnego toru i 8,70 m między osiami kratownic. Zdjęcia pokazują kratownice z jazdą dołem i różnicę między jasnoszarym czynnym a rdzawym starszym mostem. [Czynny tor](https://www.openstreetmap.org/way/97087559) · [Starsza kratownica](https://www.openstreetmap.org/way/1039136842) · [geo573, CC BY 3.0](https://commons.wikimedia.org/wiki/File:Osowiec-Twierdza,_most_kolejowy_nad_Biebrz%C4%85_(geo573).jpg)
+- Położenie betonowych umocnień wyznaczono na ortofotomapie GUGiK 2025. NMT 1 m z arkusza `N-34-94-C-b-1-1` dało wysokości dojazdów drogowych ok. 113 m n.p.m. oraz podejść kolejowych ok. 110–111,4 m n.p.m. Wymiary członów, profil podpór, proporcje przęseł 21 / 33,04 / 21 m, niwelety stalowych pomostów, wysokość kraty 8,4 m i rozstaw słupków 1,7 m przyjęto jako `WORKING_VALUE`. Zdjęcia Commons wykorzystano jako referencje kształtu i barwy.
+
+## Decyzja
+
+- `beam_bridge` z Bokin wiąże belki, podpory i balustradę z profilem wygenerowanej DK65. Końce konstrukcji BDOT umieszczono symetrycznie wewnątrz biegu OSM. Dwie bariery W-beam i geometria jezdni pochodzą z generatora dróg. Nadpisanie obejmuje wskazany bieg OSM. Generyczne podpory przypadające na inne biegi i balustrady na przyległych murach ramp zachowują swoje reguły.
+- `rail_bridge_silhouette` tworzy parę przęseł z osi i szerokości obrysów. High zachowuje dziesięć pól z krzyżulcami i górnymi tężnikami. Low zachowuje pięć pól i podstawowy rytm portali. Obie wersje trafiają do istniejących warstw `buildings` i `buildings_low`. Fala 21 pozyska taflę Biebrzy z etapu `water` w konfiguracji kafla 09.
+
+## Odbiór
+
+Na wycinku OSM, BDOT i NMT generator rozpoznał bieg drogowy 81,91 m, z rozpiętościami 20,83 + 32,78 + 20,83 m, oraz kratownice 64,32 i 63,61 m. Dodatkowa geometria drogowa wraz z dylatacjami ma 4537 tris High i 1113 Low. Kratownice razem mają 1976 tris High i 776 Low. Wycinek obejrzano przed i po w Unity High i w Blenderze dla `clear` i `overcast`. Testy GIS, w tym regresje dla Biebrzy i Bokin, zakończyły się wynikiem 74/74. Dowody są w `artifacts/codex-hero-biebrza-s25/`. Widoczność wśród roślinności, rzeczywiste podłączenie do trasy oraz budżet klatki po pełnym imporcie są `UNVERIFIED` do pilota fali 21.

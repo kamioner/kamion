@@ -957,3 +957,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-biebrza-s25 · korekta po Unity
 - Obejrzano 20 PNG pierwszego przebiegu Unity High. Po korekcie wycinek dopasowuje podłoże do jezdni; model ma cztery betonowe umocnienia, gęstsze słupki i ujęcie rozdzielające kolejowe sylwety. Zarejestrowano etap wody dla kafla 09.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_biebrza.py`, potem `pwsh tools/blender/world/landmarks/preview-biebrza-unity.ps1`.
+
+## codex-hero-biebrza-s25 · odbiór wycinka
+- Unity High Win64 i Blender clear/overcast po 20 obejrzanych PNG. Końcowy GLB ma ten sam SHA-256 co wejście renderów. GIS 74/74, w tym 4 wymagane zestawy, Bokinie, test budżetu kratownic i zachowania balustrady rampy. Zapisano ADR i dowody.
+- Następny krok lidera po akceptacji fali 20 i przygotowaniu danych fali 21: `pwsh -NoProfile -File artifacts/regen-wave-21-s25/chain.ps1 -Pilot` (pilot kończy się na dk65-grajewo-09).
