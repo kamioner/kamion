@@ -514,8 +514,15 @@ def apply(w, overrides, zground, log=lambda *a: None) -> dict:
                 braced = _bracing(acc, dk, tops[1.0], tops[-1.0], xs, dzt, prm)
                 info.append({"x0": round(x0, 1), "x1": round(x1, 1), "length_m": round(x1 - x0, 2), "panels": panels,
                              "rise_m": round(rise, 2), "braced_panel_points": braced})
-            for sgn in (1.0, -1.0):
-                _footway(acc, dk, sgn, prm, spans)
+            arch = o.get("tied_arch")
+            if arch:
+                from . import tied_arch
+
+                info.append(tied_arch.build(acc, w.buf, dk, arch, 1.0 if east > 0 else -1.0, src))
+                prm = {**prm, **arch, "footway_w_m": arch["walk_out_m"]}
+            else:
+                for sgn in (1.0, -1.0):
+                    _footway(acc, dk, sgn, prm, spans)
             if prm.get("footway_landings"):
                 _walk_foundations(acc, w.buf.parts, c.id, zground)
             piers = [_pier(acc, w.buf, dk, 0.0, prm, zground, ups, src, abutment=True)]

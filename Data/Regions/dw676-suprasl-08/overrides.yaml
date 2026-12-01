@@ -1,0 +1,23 @@
+overrides:
+  - id: suprasl-dw676-tied-arch
+    kind: truss_bridge
+    target: {osm_way: [61216958]}
+    first_span_at: south
+    confidence: WORKING_VALUE
+    status_note: 'Oś OSM w61216958; układ 8 par wieszaków i 7 pól X z ortofoto; przekroje, strzałka i skrajnia WORKING_VALUE.'
+    spans:
+      - {length_m: 72.75, truss: false}
+    tied_arch:
+      arch_span_fraction: 0.75601375 # 55 m wg BDOT / 72,75 m osi OSM
+      arch_rise_m: 10.1
+      arch_width_m: 0.56
+      arch_depth_m: 0.68
+      headroom_m: 4.65
+      truss_out_m: 0.34
+      bottom_d_m: 0.85
+      landing_taper_m: 7.0
+      walk_out_m: 3.05 # pomost wschodni wg geometrii OSM w658394270; przekrój WORKING_VALUE
+  - id: suprasl-dw676-bridge-barrier
+    kind: bridge_style
+    target: {osm_way: [61216958]}
+    set: {barrier: wbeam, join_urban_walk: true}

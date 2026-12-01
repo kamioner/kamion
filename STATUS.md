@@ -969,3 +969,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · dane źródłowe
 - Wyodrębniono siedem obrysów BDOT10k z odpowiadającymi powierzchniami LoD2 oraz sześć osi i barier OSM. Cerkiew 51 m, brama 33,43 m w LoD2. Potwierdzono z ortofoto układ krat X.
 - Następny krok: `rg -n 'def _truss|def _footway' tools/worldgen/streetscape/truss_bridge.py` i wariant łukowy dla w61216958.
+
+## codex-hero-suprasl-s25 · most
+- Dodano wariant łukowy do ścieżki `truss_bridge` po OSM w61216958. Cięciwy i wspornikowy chodnik korzystają z krawędzi pomostu. Stężenia są warunkowane prześwitem nad profilem drogi.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_suprasl.py` po dodaniu modelera cerkwi i zabudowań.
