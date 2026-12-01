@@ -949,3 +949,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-biebrza-s25 · geometria i rejestracja
 - Zarejestrowano jezdnię DK65 i belkowy wariant z dwoma filarami ścianowymi. Kratownice linii 38 mają zmierzone osie i uproszczone warstwy High/Low. Próbki NMT podejść kolejowych 110,41–111,42 m n.p.m.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_biebrza.py`.
+
+## codex-hero-biebrza-s25 · próba GIS
+- Na wycinku OSM i NMT nadpisanie znaleziono po odfiltrowaniu stacji oznaczonych jako mury ramp. Generator rozpoznał osobno DK65 (81,91 m) i kratownice (64,32 oraz 63,61 m).
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-biebrza-unity.ps1`, następnie `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_biebrza.py`.

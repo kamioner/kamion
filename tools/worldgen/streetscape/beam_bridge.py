@@ -28,7 +28,17 @@ def plan(net, overrides):
         chains = HB._chains(net, ways)
         if len(chains) == 1:
             c = chains[0]
-            start, end = HB._run(c)
+            # mark_walled_ramps also sets c.bridge on retained approaches. Match the
+            # load-bearing span, as the generic support generator does.
+            open_bridge = c.bridge & ~c.meta.get("walled", np.zeros_like(c.bridge))
+            samples = np.flatnonzero(open_bridge)
+            runs = [r for r in np.split(samples, np.flatnonzero(np.diff(samples) > 1) + 1) if len(r) > 1]
+            if len(runs) != 1:
+                net.overrides_stale.append(override["id"])
+                report.append({"id": override["id"], "status": "stale", "why": "expected one full elevated run"})
+                continue
+            start = max(float(c.line.s[runs[0][0]]), c.t_a)
+            end = min(float(c.line.s[runs[0][-1]]), c.length - c.t_b)
             # WORKING_VALUE: allow sampling at tag boundaries but reject an unrelated bridge run.
             if c.id not in targets and abs((end - start) / override["reference_run_m"] - 1) <= 0.05:
                 # The design span sequence is authored west to east, regardless of chain direction.
@@ -191,8 +201,19 @@ def apply(w, targets, report, zground, log=lambda *args: None):
         inset = float(style.get("abutment_inset_m", 0.0))
         joints = np.r_[0.0, np.cumsum(spans) / spans.sum()] * (deck.length - 2 * inset) + inset
         joints[-1] = deck.length - inset
-        removed = sum(len(p.T) for p in w.buf.parts if p.src == c.id + ":parapet")
-        w.buf.parts[:] = [p for p in w.buf.parts if p.src != c.id + ":parapet"]
+        # A chain can also have distant walled ramps with their own parapets.
+        start, end = sorted(ends)
+        removed = 0
+        parts = []
+        for p in w.buf.parts:
+            if p.src == c.id + ":parapet":
+                sa = c.line.project(p.V[0, :2])[0]
+                sb = c.line.project(p.V[-1, :2])[0]
+                if max(sa, sb) >= start and min(sa, sb) <= end:
+                    removed += len(p.T)
+                    continue
+            parts.append(p)
+        w.buf.parts[:] = parts
         src = f"beam:{override['id']}"
         acc = BM.Acc()
         _superstructure(acc, deck, joints, depth, style.get("girder_material", GIRDER))
