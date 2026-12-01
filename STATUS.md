@@ -905,3 +905,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ### codex-review-jobs-s25
 Przeczytano reguły i ADR dotyczące zleceń, przejazdów wielokaflowych i limitów. Ustalono zakres scaleń 56586d79a oraz a10271ec9.
 Następny krok: rg -n 'StrictCargo|DeliveryAvailable|RefreshTripChoices|CurrentTruckLimits' game/Assets/_Project -g '*.cs'
+
+Audyt ścieżek zleceń wykazał obejście zakazu ciężarówek na krawędzi celu. Katalog zawiera 13 nieodebranych ofert. Budżety GIS 63/63.
+Następny krok: dotnet test tools/nav-runner/Tests/Tests.csproj --nologo
