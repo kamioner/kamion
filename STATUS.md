@@ -1157,3 +1157,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w19-seams-s25 · rozstrzygnięcie profilu S8
 - Próba wykazała, że wszystkie trzy krawężniki S8 mają flagę `tight` od równoległej jezdni. Wspólny profil przyjmuje ten wariant po obu stronach, aby pas dzielący nie wchodził na jezdnię. Na DW669 audyt potwierdził trzy połączenia dwóch dróg, z różnicą osi 0 m.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.seams --tiles s8-06,s8-07,s8-10,s8-11,bialystok-krywlany,dw669-wiadukt --json artifacts/codex-w19-seams-s25/seams-after.json --md artifacts/codex-w19-seams-s25/seams-after.md`.
+
+## codex-w19-seams-s25 · odbiór offline i przekazanie
+- Trzy szwy, 33 przecięcia, 8 → 0 FAIL. Pytest 72/72. Obejrzano zachowane PNG High clear/overcast i wykresy danych. Dowody i polecenia w `artifacts/codex-w19-seams-s25/WYNIKI.md` oraz `REPORT.md` w worktree i w głównym katalogu artefaktów.
+- Następny krok lidera po integracji: `. ./artifacts/regen-wave-19-s25/common.ps1`, wykonać blok redo-one z `REPORT.md` w worktree fali 19, po imporcie sześciu kafli uruchomić `pwsh -NoProfile -File artifacts/regen-wave-19-s25/final.ps1`.
