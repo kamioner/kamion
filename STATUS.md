@@ -857,3 +857,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ### codex-signs-etap-s25 — szwy i powtórzone numery
 Na szwie `s8-11`/`s8-12` baseline stawiał tablice na obu częściach tych samych łącznic. E-2 powstaje teraz od strony wjazdu na łącznicę, z pominięciem początku narzuconego przez cięcie kafla. `669;669` z PBF na Wiadukcie daje jedną tarczę drogi.
 Następny krok: Get-Content artifacts/codex-signs-etap-s25/przed.json -Tail 8
+### codex-signs-etap-s25 — pomiar bazowy i regresje
+Baseline objął 17 kafli i 56 instancji tablic. Pierwsze uruchomienie GIS wykazało problem z fixture ronda: dwie drogi stopnia 2 zostały złożone w jeden łańcuch. Dodano trzecie ramię do fixture i zapisano regułę szwu w ADR 0236. Pomiar po oraz pełna powtórka GIS uruchomione na pierwszym planie.
+Następny krok: Get-Content artifacts/codex-signs-etap-s25/pomiar-po.txt -Tail 10

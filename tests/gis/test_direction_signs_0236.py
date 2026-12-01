@@ -159,7 +159,8 @@ def test_link_board_uses_signed_routes_before_way_ref(monkeypatch, oneway, entry
 def test_roundabout_boards_keep_source_for_later_approaches(monkeypatch):
     secondary = {"highway": "secondary", "oneway": "no", "lanes": 2}
     net, attrs = _sign_net(([100, 0], dict(secondary, destination="Goniądz", ref="65", **{"destination:ref": "670"})),
-                           ([0, 100], dict(secondary, name="Kolejowa", ref="671")))
+                           ([0, 100], dict(secondary, name="Kolejowa", ref="671")),
+                           ([-10, 0], {"highway": "residential", "oneway": "no", "lanes": 2}))
     arms = [junctions.Arm(c, "a", "a") for c in net.chains]
     j = junctions.Junction("a", ["a"], arms, center=np.zeros(2), roundabout=True)
     draw = SG.direction_board
