@@ -969,3 +969,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-korycin-s25 · pomiary
 - Wyodrębniono dwa obrysy BDOT z zachowaniem identyfikatorów produkcyjnych. Połączenie LoD1 potwierdziło 17,03 m i 10,53 m w wariancie regułowym. Zapisano lokalny ślad DK8 i przebieg ogrodzenia OSM z przypiętego PBF.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_korycin.py`.
+
+## codex-hero-korycin-s25 · modele i rejestracja
+- Zarejestrowano kościół (6507/1508/165 tris) i dzwonnicę (550/293/16) w dk8-korycin-17. Mur od DK8 osadza się niezależnie po próbkach NMT. Boczne zdjęcie i historyczna informacja o wieżach 55 m wskazują na korektę względem researchu. Przyjęto 53 m do krzyży jako WORKING_VALUE.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_korycin.py`.
