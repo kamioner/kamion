@@ -965,3 +965,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-korycin-s25 · rozpoznanie
 - Przeczytano przekazanie etapu 5 i zweryfikowano zdjęcia fasady, iglic oraz dzwonnicy. W worktree są dostępne lokalne paczki BDOT, LoD i NMT. Kafel ma status definition_only.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/survey_korycin.py`.
+
+## codex-hero-korycin-s25 · pomiary
+- Wyodrębniono dwa obrysy BDOT z zachowaniem identyfikatorów produkcyjnych. Połączenie LoD1 potwierdziło 17,03 m i 10,53 m w wariancie regułowym. Zapisano lokalny ślad DK8 i przebieg ogrodzenia OSM z przypiętego PBF.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_korycin.py`.
