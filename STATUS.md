@@ -1150,3 +1150,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suchowola-s25 · scalenie main
 - Rozwiązano pięć konfliktów, w tym STATUS.md. Zachowano reguły LOD i oba podglądy Goniądza i Suchowoli, licencje oraz dotychczasowe ścieżki pozostałych hero i mostów. Rozszerzono test importu o oba prototypy Suchowoli.
 - Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_hero_building.py tests/gis/test_hero_depot.py tests/gis/test_gate3_landmarks.py tests/gis/test_grajewo_hero.py tests/gis/test_korycin_hero.py tests/gis/test_radule_church.py tests/gis/test_suprasl_hero.py tests/gis/test_truss_bridge_0320.py tests/gis/test_beam_bridge_dw678.py tests/gis/test_bridge_clearance.py`.
+
+## codex-hero-suchowola-s25 · bramki GIS po scaleniu
+- GIS 150/150 w 96,20 s, w tym 65/65 w czterech bramkach. Obejrzano archiwalne ujęcia przed i po dla Goniądza i Suchowoli w High clear i overcast.
+- Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.
