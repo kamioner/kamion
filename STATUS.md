@@ -908,3 +908,6 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -
 
 Pierwszy render wejściowy przerwał się przed zapisem PNG. Brak wygenerowanego prefabu TRAKT; stos wskazuje dostęp do VehicleDataAsset w PlaceVehiclesForPreview. Liczba PNG: 0.
 Następny krok: . ./scripts/env.ps1; Invoke-UnityBatch -LogFile artifacts/codex-main-verify4-s25/logs/truck-build.log -Arguments @('-executeMethod','Game.Editor.Setup.TruckAssetBuilder.BuildBatch') -BuildTarget Win64
+
+TRUCK_RESULT: OK (Win64, exit 0). Generator zapisał lokalny Tractor4x2_TRAKT.prefab. Brak trafień error CS i Shader error w logu generatora.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill,truck-front -Tier High -Pc -Lighting clear -BuildTarget Win64 -OutputDir artifacts/codex-main-verify4-s25/przed/clear
