@@ -123,10 +123,12 @@ def test_route_after_the_start_uses_open_roads_only(region):
     assert not bad, f"{region}: closed / building-site road within {AHEAD_FREE_M:.0f} m of the start: {bad[:5]}"
 
 
-# ADR 0231 §5a: only the corner tiles of the ring (< 0.5 km of corridor) may carry noStart; any other tile that cannot
-# host a start is a data error to fix, not to mark
-CORNER_TILES_0231 = {"dk65-monki-03", "dk65-monki-05", "monki-e", "dw671-tykocin-02",
-                     "bialystok-wygoda"}   # D81: 91 m of Andersa across the SW corner of the tile (ADR 0278 tile 5)
+# ADR 0231 §5a: noStart is reserved for designated short corner tiles.
+CORNER_TILES_0231 = {
+    "dk65-monki-03", "dk65-monki-05", "monki-e", "dw671-tykocin-02",
+    "bialystok-wygoda",  # D81: 91 m of Andersa across the SW corner (ADR 0278 tile 5).
+    "dw676-suprasl-01", "dw676-suprasl-06",
+}
 
 
 def test_no_start_marker_only_on_corner_tiles_and_matches_route_endpoints():

@@ -64,6 +64,7 @@ def test_region_definition_matches_registry_and_route(rid):
 
     route = read_json(folder / "route_endpoints.json")
     assert route["description"].strip()
+    assert route.get("no_standalone_start", False) is (rid in {TILES[0], TILES[5]})
     start, end = route["start_epsg2180"], route["end_epsg2180"]
     assert start != end
     assert on_boundary(start, reg.bbox)
@@ -113,16 +114,21 @@ def test_queue_and_seams():
         seams = list(csv.DictReader(f))
     assert set(TILES) <= {row[key] for row in seams for key in ("z", "do")}
     assert [(s["z"], s["do"]) for s in seams] == list(zip(["bialystok-wygoda", *TILES[:-1]], TILES))
+    return_points = {
+        "dw676-suprasl-01": (780989.18, 597247.0),
+        "dw676-suprasl-02": (781067.0, 597313.22),
+        "dw676-suprasl-03": (783115.0, 598895.08),
+    }
     for row in seams:
         a, b = row["z"], row["do"]
-        assert side_of(registry_bounds(a), registry_bounds(b)) == (
-            side_of(registry_bounds(a), registry_bounds(b))[0], TILE_SIZE_M)
-        assert side_of(registry_bounds(a), registry_bounds(b))[0] in SIDES
-        for point in row["przecięcia_EPSG2180"].split(" / "):
-            xy = tuple(map(float, point.split()))
-            assert list(xy) == read_json(REGION_DIR / b / "route_endpoints.json")["start_epsg2180"]
-            if a in TILES:
-                assert list(xy) == read_json(REGION_DIR / a / "route_endpoints.json")["end_epsg2180"]
+        side, length = side_of(registry_bounds(a), registry_bounds(b))
+        assert side in SIDES and length == TILE_SIZE_M
+        main, *extra = [tuple(map(float, p.split())) for p in row["przecięcia_EPSG2180"].split(" / ")]
+        assert list(main) == read_json(REGION_DIR / b / "route_endpoints.json")["start_epsg2180"]
+        if a in TILES:
+            assert list(main) == read_json(REGION_DIR / a / "route_endpoints.json")["end_epsg2180"]
+        assert extra == ([return_points[b]] if b in return_points else [])
+        for xy in (main, *extra):
             assert on_boundary(xy, REGIONS[a].bbox) and on_boundary(xy, REGIONS[b].bbox)
 
 

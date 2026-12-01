@@ -117,11 +117,12 @@ def test_queue_and_seams():
         a, b = row["z"], row["do"]
         side, length = side_of(registry_bounds(a), registry_bounds(b))
         assert side in SIDES and length == TILE_SIZE_M
-        for point in row["przecięcia_EPSG2180"].split(" / "):
-            xy = tuple(map(float, point.split()))
-            assert list(xy) == read_json(REGION_DIR / b / "route_endpoints.json")["start_epsg2180"]
-            if a in TILES:
-                assert list(xy) == read_json(REGION_DIR / a / "route_endpoints.json")["end_epsg2180"]
+        main, *extra = [tuple(map(float, p.split())) for p in row["przecięcia_EPSG2180"].split(" / ")]
+        assert list(main) == read_json(REGION_DIR / b / "route_endpoints.json")["start_epsg2180"]
+        if a in TILES:
+            assert list(main) == read_json(REGION_DIR / a / "route_endpoints.json")["end_epsg2180"]
+        assert extra == ([(771650.95, 627967.0)] if b == "dk8-korycin-18" else [])
+        for xy in (main, *extra):
             assert on_boundary(xy, REGIONS[a].bbox) and on_boundary(xy, REGIONS[b].bbox)
 
 
