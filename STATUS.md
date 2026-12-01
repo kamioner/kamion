@@ -901,3 +901,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Weryfikacja końcowa: 30 wywołań -WhatIf, 26 skryptów bez błędu składni, 63 testy budżetowe i 77 testów celowanych. Próba na atrapach potwierdziła kolejność grafy → audyt → siatki → import. Raport i dowody skopiowano do głównego artifacts/codex-waves-fix-s25. Pełny przebieg czeka na wejścia wymienione w WYNIKI.md.
 Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł: pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted
+
+## codex-review-morning2-s25 — zakres
+- Ustalono 7 scaleń wymienionych w zleceniu, od `7fa16c9f9` do `a6f7804bd`. Stan źródeł review: `0f3585049`.
+- Następny krok: `git diff "39b08d229^1" 39b08d229 -- tests/gis`.
