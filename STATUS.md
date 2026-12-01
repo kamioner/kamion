@@ -950,3 +950,6 @@ Następny krok: uv run --no-project python scripts/package-windows.py artifacts/
 
 Dry-run pakowania rzeczywistego playera Win64, exit 0. Dowód: package-dry-run.txt.
 Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+Pełny EditMode Win64 po poprawkach, exit 0: 1689 zaliczonych, 0 niezaliczonych, 105 pominiętych, 0 inconclusive, 1794 razem, editmode-20261201-111355.xml.
+Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
