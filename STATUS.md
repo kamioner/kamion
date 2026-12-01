@@ -1203,3 +1203,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w21-data-s25 · zapis testu bramki
 - Dołączono samodzielny test regresji wywołujący produkcyjne prepare/chain na izolowanej kotwicy.
 - Następny krok: `pwsh -File artifacts/regen-wave-21-s25/test-anchor-terrain.ps1` oraz geodezyjny pomiar bez zapisu derived.
+
+## codex-w21-data-s25 · odbiór offline
+- Dane 23/23, budżety 69/69. Pomiar 979 braków / 110 składowych, 1 brak na krawędzi, surowe |Δ NMT| DK65 0,097 m. Nadal brak wpisu etapu 2 dla dw678-01.
+- Następny krok: `git diff --check` i zapis raportu WYNIKI.md z dowodami.
