@@ -817,3 +817,4 @@ Dodano 3 definicje, bramkę 14 scen i ścisły GPS z kontrolą rzeczywistej masy
 GIS: 63/63 PASS. Dodano testy katalogu i przejazdu po moście w obu kierunkach. Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter NavRestriction0307Tests
 EditMode 10/10 i PlayMode 9/9. Dodano regresję przeplanowania po zmianie masy i zamknięcie prowadzenia poza korytarzem. Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavTripTests
 Odbiór kodu: GIS 63/63, EditMode 10/10, końcowe PlayMode 10/10; 3 definicje czekają na pomiar placów i szwów. Następny krok: Get-Content artifacts/codex-jobs-etap1-s25/WYNIKI.md
+Kontrola końcowa: usunięto końcowe spacje z nowego .meta. Następny krok: git diff --check c854b191d^ HEAD
