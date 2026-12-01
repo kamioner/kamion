@@ -1017,3 +1017,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-bridges-s25 · odbiór obrazów i regresje
 - Obejrzano 56 końcowych PNG. Dodatkowe kamery Bokin potwierdziły widoczność dylatacji, NMT i wody. Wszystkie cztery obowiązkowe zestawy GIS przeszły. Pierwszą próbę dodatkowego testu kul zaostrzało zaokrąglenie do milimetra w GLB, więc porównanie normalnych odwołuje się do czterech punktów projektu z tolerancją eksportu.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_beam_bridge_dw678.py tests/gis/test_grajewo_hero.py tests/gis/test_unity_streetscape_materials.py` pod slotem heavy.
+
+## codex-hero-fix-bridges-s25 · przekazanie
+- GIS 75/75. W izolowanym Unity 6000.3.28f1 obejrzano 56 końcowych PNG PC High, clear i overcast. Sprawdzono czysty stan plików projektu, slot heavy zwolniony. Raport i dowody w artifacts/codex-hero-fix-bridges-s25.
+- Następny krok lidera: `git log --oneline 35155f02c..codex-hero-fix-bridges-s25`. Po integracji w pilocie fali 20: `pwsh scripts/visual-qa.ps1 -Scene World_dw678-09_High -Tier High -Lighting overcast` oraz analogiczny przebieg clear i odbiór fal 21/23.
