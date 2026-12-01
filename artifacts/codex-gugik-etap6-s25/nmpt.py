@@ -1,6 +1,7 @@
 """Pobierz NMPT WCS dla rdzenia i marginesu. Jednostką wznowienia jest blok."""
 import csv
 import hashlib
+import http.client
 import json
 import os
 import shutil
@@ -30,6 +31,8 @@ def fetch(job):
     tile,x,y,w,h = job
     url = f"{WCS}&SUBSET=x({x},{x+w})&SUBSET=y({y},{y+h})&SCALEFACTOR=0.5"
     path = folder/f"{tile}_{x}_{y}.npz"
+    if not path.exists() and "--tylko-lokalne" in sys.argv:
+        return None
     if not path.exists():
         for attempt in range(4):
             try:
@@ -51,7 +54,7 @@ def fetch(job):
                 os.link(part,path)
                 part.unlink()
                 break
-            except (OSError,ValueError) as err:
+            except (OSError,ValueError,http.client.IncompleteRead) as err:
                 if attempt==3: raise
                 print(tile,repr(err),flush=True)
                 time.sleep(2**attempt)
@@ -67,7 +70,9 @@ with ThreadPoolExecutor(3) as pool:
         a,b,c,d=map(int,REGIONS[tile].bbox)
         jobs=[(tile,x,y,min(704,c+32-x),min(704,d+32-y))
               for x in range(a-32,c+32,704) for y in range(b-32,d+32,704)]
-        manifest["files"].extend(pool.map(fetch,jobs))
+        manifest["files"].extend(record for record in pool.map(fetch,jobs) if record is not None)
         print(tile,len(jobs),flush=True)
 (records/(ident+".json")).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n","utf8")
+
+
 

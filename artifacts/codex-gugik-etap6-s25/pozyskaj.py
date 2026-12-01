@@ -9,7 +9,14 @@ from regions import REGIONS
 D=Path(__file__).parent
 P=Path("Data/Plans/d67-etap6")
 rows=list(csv.DictReader((P/"arkusze.csv").open(encoding="utf8")))
-if (D/'plan.json').exists():
+nmpt_mode="--nmpt" in sys.argv
+plan_path=D/("plan-nmpt.json" if nmpt_mode else "plan.json")
+if nmpt_mode:
+    jobs=[]
+    for f in json.loads((D/"nmpt-skorowidz.json").read_text("utf8")):
+        ident="gugik-nmpt-"+f["akt_rok"]+"-d67-etap6"
+        jobs.append((ident,f,ident))
+elif plan_path.exists():
     jobs=json.loads((D/'plan.json').read_text(encoding='utf8'))
 else:
     jobs=[]
@@ -61,7 +68,7 @@ size=sum(j[1]["size_bytes"] for j in jobs)
 print("preflight",len(jobs),size,shutil.disk_usage(".").free,flush=True)
 remaining=sum(f["size_bytes"] for _,f,folder in jobs if not (Path("Data/raw/gugik")/folder/f["name"]).exists())
 assert shutil.disk_usage(".").free-remaining>=150*10**9
-(D/"plan.json").write_text(json.dumps(jobs,indent=2),encoding="utf8")
+plan_path.write_text(json.dumps(jobs,indent=2),encoding="utf8")
 def download(j):
     ident,f,folder=j
     dst=Path("Data/raw/gugik")/folder/f["name"]
@@ -78,3 +85,4 @@ def download(j):
 with ThreadPoolExecutor(3) as ex: list(ex.map(download,jobs))
 import runpy
 runpy.run_path(str(D/"manifesty.py"))
+

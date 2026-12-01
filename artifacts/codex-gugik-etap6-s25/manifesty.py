@@ -11,7 +11,8 @@ from sources import sha256_of
 out=Path(__file__).parent
 sources=Path("Data/SourceManifests")
 groups=defaultdict(list)
-for ident, record, folder in json.loads((out/"plan.json").read_text("utf8")):
+plan_path=out/("plan-nmpt.json" if "--nmpt" in sys.argv else "plan.json")
+for ident, record, folder in json.loads(plan_path.read_text("utf8")):
     path=Path("Data/raw/gugik")/folder/record["name"]
     if not path.is_file():
         continue
@@ -25,9 +26,13 @@ for ident, record, folder in json.loads((out/"plan.json").read_text("utf8")):
     groups[ident].append(data)
 for ident,files in groups.items():
     county=ident[-4:] if ident.endswith(("-2001","-2011")) else None
-    template=ident[:-4]+"2002" if county else ("gugik-nmt-2025-s8-05" if "-nmt-" in ident else "gugik-orto-2024-rgb-0p25-s8-05")
+    template=ident[:-4]+"2002" if county else ("gugik-nmt-2025-s8-05" if any(s in ident for s in ("-nmt-","-nmpt-")) else "gugik-orto-2024-rgb-0p25-s8-05")
     manifest=json.loads((sources/(template+".json")).read_text("utf8"))
     for k in ("extent","accuracy","source_survey"): manifest.pop(k,None)
+    if "-nmpt-" in ident:
+        import gugik_index as gi
+        manifest.update(product="NMPT",index_service=gi.INDEX_SERVICES["NMPT"][0],resolution_m=float(files[0]["char_przestrz"].split()[0]))
     manifest.update(id=ident,name=ident,region="powiat "+county if county else "d67-etap6",
                     used_by=["Data/Plans/d67-etap6"],files=files)
     (sources/(ident+".json")).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n","utf8")
+

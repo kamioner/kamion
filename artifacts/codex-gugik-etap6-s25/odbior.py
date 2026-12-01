@@ -75,26 +75,17 @@ for r in packages:
 for r in sheets:
     if options.get((r["produkt"],r["godło_1_5000"])): r["status"]="LOKALNIE"
 geometries={p:unary_union(parts) for p,parts in bounds.items()}
-nmpt_file=sources/"gugik-nmpt-wcs-d67-etap6.json"
-nmpt=json.loads(nmpt_file.read_text("utf8")) if nmpt_file.exists() else None
 for r in coverage:
     tile=r["region"]
     a,b,c,d=map(int,REGIONS[tile].bbox)
     core=box(a,b,c,d)
     for p,g in geometries.items():
         r[p+"_proc_bbox"]=round(100*core.intersection(g).area/core.area,2)
-    if nmpt:
-        valid=np.zeros((d-b+64,c-a+64),bool)
-        for rec in (rec for rec in nmpt["files"] if rec["tile"]==tile):
-            path=verify(nmpt,rec)
-            x,y,X,Y=rec["bbox"]
-            with np.load(path) as data:
-                valid[d+32-Y:d+32-y,x-a+32:X-a+32]=np.isfinite(data["dsm"])
-        r["NMPT_proc_bbox"]=round(100*valid[32:-32,32:-32].mean(),2)
-        for row in sheets:
-            if row["produkt"]=="NMPT" and row["region"]==tile:
-                row["status"]="LOKALNIE_WCS" if valid.all() else "WCS_CZESCIOWE"
+if (sources/"gugik-nmpt-wcs-d67-etap6.json").exists():
+    from pomiar_nmpt import measure
+    save(out/"nmpt-pokrycie.csv",measure(out,sources,sheets,coverage,REGIONS,verify))
 for name,data in [("arkusze.csv",sheets),("pokrycie.csv",coverage),("cache.csv",pins),("paczki-powiatowe.csv",packages)]:
     save(plan/name,data)
 save(out/"weryfikacja.csv",evidence)
+
 

@@ -833,3 +833,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 WCS odpowiada także rastrami zer bez nagłówka NoData. Wyłączono zerowe wysokości z odbioru NMPT na DW670. CRC: 2949 wpisów w 12 archiwach.
 Następny krok po pomiarze WCS: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/nmpt_indeks.py
+
+WFS NMPT EVRF: odczytano roczniki 2019–2026. Dostępnych 40/44 godeł, wszystkie z 2025 r. Pozostałe cztery leżą na dw670-01 i dw670-02, dla obu pobrano cały WCS z marginesem.
+Następny krok po transferze 40 ASC: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/odbior.py
