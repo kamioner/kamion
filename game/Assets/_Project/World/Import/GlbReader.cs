@@ -74,7 +74,7 @@ namespace Game.World.Import
             foreach (var value in Arr(json.Get("nodes")))
             {
                 var node = Obj(value);
-                if (node.Get("mesh") != null) yield return Str(node.Get("name"));
+                if (node.Get("mesh") != null && node.Get("name") is string name) yield return name;
             }
         }
 

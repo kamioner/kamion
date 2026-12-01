@@ -1174,3 +1174,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-heroes-fix-s25 · manifest i ADR
 - Manifest wiąże plik, SHA i LOD także dla segmentów wiaduktu i hali. W ADR 0070 zapisano walidację, pierwszeństwo oraz zachowanie otworu bramy.
 - Następny krok: odczytać wyniki `Get-Content artifacts/logs/test-editmode-20261201-145616.log -Tail 30` i zapisać raport WYNIKI.md.
+
+## codex-heroes-fix-s25 · korekta po pierwszym EditMode
+- Pierwszy test wykrył brak obsługi InvalidDataException dla pomijanej biblioteki oraz zależność fixture od lokalnego pakietu PBR. Obsłużono wyjątek i dodano wejściowe PNG do izolowanego testu.
+- Następny krok po zwolnieniu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.

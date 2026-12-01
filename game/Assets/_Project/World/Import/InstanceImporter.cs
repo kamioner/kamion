@@ -198,7 +198,7 @@ namespace Game.World.Import
                 {
                     string[] names;
                     try { names = GlbReader.MeshNodeNames(file).ToArray(); }
-                    catch (Exception ex) when (ex is IOException || ex is ArgumentException ||
+                    catch (Exception ex) when (ex is IOException || ex is InvalidDataException || ex is ArgumentException ||
                                                ex is FormatException || ex is InvalidCastException ||
                                                ex is NullReferenceException || ex is InvalidOperationException || ex is IndexOutOfRangeException)
                     {

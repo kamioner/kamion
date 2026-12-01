@@ -41,6 +41,9 @@ namespace Game.Tests
             string folder = "Assets/" + name;
             string input = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Library", name + ".json"));
             string rows = string.Join(",", expected.Keys.Select(proto => $"{{\"p\":\"{proto}\",\"e\":20,\"n\":30,\"z\":130,\"yaw\":0}}"));
+            var pbr = Type.GetType("Game.World.Import.WorldPbrMaterials, Game.World.Import.Editor", true);
+            var resetPbr = pbr.GetMethod("Reset");
+            string fixture = Path.Combine(Path.GetDirectoryName(input), name);
             Assert.That(AssetDatabase.CreateFolder("Assets", name), Is.Not.Empty);
             try
             {
@@ -57,7 +60,39 @@ namespace Game.Tests
                 var regionImporter = resultType.DeclaringType;
                 var jsonType = Type.GetType("Game.World.Import.MiniJson, Game.World.Import.Editor", true);
                 string catalogPath = Path.Combine(Application.dataPath, "..", "..", "art-source", "world", "materials", "streetscape_materials.json");
-                var catalog = (Dictionary<string, object>)jsonType.GetMethod("Parse").Invoke(null, new object[] { File.ReadAllText(catalogPath) });
+                var parser = jsonType.GetMethod("Parse");
+                Dictionary<string, object> ReadJson(string path) =>
+                    (Dictionary<string, object>)parser.Invoke(null, new object[] { File.ReadAllText(path) });
+                var catalog = ReadJson(catalogPath);
+                var sets = (Dictionary<string, object>)ReadJson(Path.Combine(Path.GetDirectoryName(catalogPath), "materials_spec.json"))["sets"];
+                // Generated texture packs are optional in a worktree. Supply tiny inputs while retaining
+                // the shipped material definitions and the real import, mesh bake and shader selection.
+                Directory.CreateDirectory(fixture);
+                var tile = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+                tile.SetPixels(Enumerable.Repeat(Color.gray, 16).ToArray());
+                tile.Apply();
+                byte[] png = tile.EncodeToPNG();
+                UnityEngine.Object.DestroyImmediate(tile);
+                var fixtureSets = new Dictionary<string, object>
+                {
+                    ["plaster"] = FixtureSet("plaster", "T_plaster_BaseColor.png"),
+                    ["parapet_runoff"] = FixtureSet("parapet_runoff", "T_parapet_runoff.png"),
+                };
+                resetPbr.Invoke(null, null);
+                pbr.GetField("s_Spec", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, fixtureSets);
+
+                Dictionary<string, object> FixtureSet(string key, string file)
+                {
+                    File.WriteAllBytes(Path.Combine(fixture, file), png);
+                    var info = new Dictionary<string, object>
+                    {
+                        ["dir"] = fixture, ["files"] = new List<object> { file }, ["res"] = new List<object> { 4, 4 }
+                    };
+                    return new Dictionary<string, object>((Dictionary<string, object>)sets[key])
+                    {
+                        ["files"] = new Dictionary<string, object> { ["Medium"] = info }
+                    };
+                }
                 var grajewoDef = new Dictionary<string, object>((Dictionary<string, object>)catalog[grajewoMaterial])
                 {
                     ["cast_shadows"] = false
@@ -112,7 +147,14 @@ namespace Game.Tests
             }
             finally
             {
+                resetPbr.Invoke(null, null);
                 File.Delete(input);
+                if (Directory.Exists(fixture))
+                {
+                    File.Delete(Path.Combine(fixture, "T_plaster_BaseColor.png"));
+                    File.Delete(Path.Combine(fixture, "T_parapet_runoff.png"));
+                    Directory.Delete(fixture);
+                }
                 AssetDatabase.DeleteAsset(folder);
             }
         }
