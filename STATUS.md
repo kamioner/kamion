@@ -903,8 +903,11 @@ Weryfikacja końcowa: 30 wywołań -WhatIf, 26 skryptów bez błędu składni, 6
 Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł: pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted
 
 ### codex-owner-docs-pl-s25
-Sprawdzono gałąź, zasady, powiązane ADR-y i teksty gry. W pięciu dokumentach znaleziono 9 odsyłaczy Markdown oraz rozbieżności nazw ustawień PC.
+Sprawdzono gałąź, zasady, powiązane ADR-y i teksty gry. W pięciu dokumentach znaleziono 10 odsyłaczy Markdown oraz rozbieżności nazw ustawień PC.
 Następny krok: git diff -- docs/owner/ODBIOR-11.md docs/owner/CO-NOWEGO-11.md docs/owner/NOWE-DROGI.md docs/owner/ODBL-PRZEGLAD.md docs/owner/JAK-GRAC-PC.md
 
 Poprawiono pięć dokumentów właściciela. Ujednolicono etykiety gry i skróty, uproszczono opis odbioru oraz doprecyzowano odsyłacz do §5 dystrybucji PC.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Kontrola końcowa: 10 odsyłaczy lokalnych (0 martwych), 3 działające adresy zewnętrzne, 63/63 testy GIS. Potwierdzono bloki poleceń, liczbę punktów list kontrolnych i zgodność istniejącej mapy PNG z tabelą.
+Następny krok lidera: git diff 0c4b90de7^...codex-owner-docs-pl-s25 -- docs/owner STATUS.md

@@ -732,7 +732,7 @@ Data/Regions/dw671-tykocin-01/route_endpoints.json:3 | from the north tile edge 
 Data/Regions/dw671-tykocin-01/route_endpoints.json:3 | next lattice tile (-9,6) not built
 game/Assets/_Project/Gameplay/WorldSafetyNet.cs:35 | Koniec mapy za ok. 250 m: droga zamknięta, zwolnij
 HANDOVER.md:272 | 18 pierścienia: dk65-monki-02..07, monki, monki-e, dw671-tykocin-02..09, tykocin
-HANDOVER.md:311 | **int-stream-s23: GATE PASS** (run2: knyszynska→dk65-01→02→03, 4 kafle, 0 zamkniętych przejazdów między kaflami
+HANDOVER.md:311 | **int-stream-s23: GATE PASS** (run2: knyszynska→dk65-01→02→03, 4 kafle, 0 zamkniętych szwów
 HANDOVER.md:312 | **SCALONE int-stream-s23** (`b2fb6303c`)
 game/ProjectSettings/ProjectSettings.asset:87 | defaultIsNativeResolution: 1
 game/ProjectSettings/ProjectSettings.asset:102 | resizableWindow: 0
