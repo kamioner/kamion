@@ -16,7 +16,6 @@ using static Game.World.Import.MiniJson;
 
 public static class GrajewoPreview
 {
-    const string Artifact = "artifacts/codex-hero-grajewo-s25";
     static readonly MethodInfo Factory = typeof(RegionImporter).GetMethod("CreateMaterial", BindingFlags.Static | BindingFlags.NonPublic);
     static readonly MethodInfo Policy = typeof(InstanceImporter).GetMethod("Policy", BindingFlags.Static | BindingFlags.NonPublic);
     static readonly WorldMeshBake.Options Channels = new WorldMeshBake.Options { Uv0 = true, Uv1 = true, Colors = true };
@@ -25,37 +24,45 @@ public static class GrajewoPreview
     [Serializable] public sealed class InstanceEntry { public string p; public float[] pos; }
     [Serializable] public sealed class Site { public CameraEntry[] cameras; public InstanceEntry[] preview_instances; }
 
-    public static void Run()
+    public static void Run() => Run("Grajewo", "dk65-grajewo-23", "artifacts/codex-hero-grajewo-s25",
+        new[] { "baseline", "baseline_fence" }, new[] { "fence", "paving" });
+
+    public static void RunSuprasl() => Run("Suprasl", "dw676-suprasl-08", "artifacts/codex-hero-suprasl-s25",
+        new[] { "before" }, new[] { "after" });
+
+    static void Run(string place, string region, string artifact, string[] before, string[] after)
     {
         string root = EditorTools.RepoRoot;
         var catalog = Obj(Parse(File.ReadAllText(Path.Combine(root, "art-source/world/materials/streetscape_materials.json"))));
-        var site = JsonUtility.FromJson<Site>(File.ReadAllText(Path.Combine(root, Artifact, "gis-placement.json")));
-        var stage = GlbReader.Load(Path.Combine(root, Artifact, "preview.glb"));
+        catalog["water"] = Obj(Parse("{\"color\":[0.12,0.12,0.115],\"rough\":0.08,\"shader\":\"water\",\"surface\":\"water\"}"));
+        var site = JsonUtility.FromJson<Site>(File.ReadAllText(Path.Combine(root, artifact, "gis-placement.json")));
+        var stage = GlbReader.Load(Path.Combine(root, artifact, "preview.glb"));
         string stamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
         int total = 0;
-        foreach (bool after in new[] { false, true })
+        foreach (bool revised in new[] { false, true })
         {
-            string tag = after ? "after" : "before";
-            string scene = $"Grajewo_{stamp}_{tag}";
-            Build(scene, stage, site, catalog, after);
+            string tag = revised ? "after" : "before";
+            string scene = $"{place}_{stamp}_{tag}";
+            Build(scene, region, stage, site, catalog, revised ? after : before, revised);
             foreach (string preset in new[] { "clear", "overcast" })
-                total += VisualQaRunner.Render(scene, 1280, 720, "High", Path.Combine(root, Artifact, "unity", tag, preset), preset);
+                total += VisualQaRunner.Render(scene, 1280, 720, "High", Path.Combine(root, artifact, "unity", tag, preset), preset);
         }
         if (total != site.cameras.Length * 4)
             throw new InvalidOperationException($"Expected {site.cameras.Length * 4} images, rendered {total}");
-        Debug.Log($"GRAJEWO_QA_RESULT OK rendered={total}");
+        Debug.Log($"{place.ToUpperInvariant()}_QA_RESULT OK rendered={total}");
     }
 
-    static void Build(string name, GlbReader stage, Site site, Dictionary<string, object> catalog, bool after)
+    static void Build(string name, string regionId, GlbReader stage, Site site, Dictionary<string, object> catalog,
+        string[] nodes, bool after)
     {
         string dir = $"Assets/_Generated/GrajewoPreview/{name}";
         Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Materials"));
         AssetDatabase.Refresh();
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        var region = new RegionImporter.Result { Dir = dir, Region = "dk65-grajewo-23" };
+        var region = new RegionImporter.Result { Dir = dir, Region = regionId };
         WorldPbrMaterials.Reset();
         StaticMesh(stage, "context", region, catalog);
-        foreach (string node in after ? new[] { "fence", "paving" } : new[] { "baseline", "baseline_fence" })
+        foreach (string node in nodes)
             StaticMesh(stage, node, region, catalog);
         if (after)
             AddInstances(site.preview_instances, region, catalog);

@@ -977,3 +977,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · zespół klasztorny
 - Siedem wymienianych obrysów BDOT, siedem prototypów z trzema LOD-ami, profil pięciu hełmów cerkwi i dzwonnicy, otwarta brama i dwa mury terenowe. Suma modeli przed murem 8 668 / 2 254 / 298 tris.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_suprasl.py` po dodaniu kamer i izolowanego podglądu.
+
+## codex-hero-suprasl-s25 · próba GIS
+- Izolowany profil DW676 dał bieg 72,48 m, łuk 54,79 m, 8 par wieszaków, 7 pól X i konserwatywną skrajnię 5,52 m. Siedem wpisów hero, bez stale.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` pod slotem heavy i przegląd 16 kadrów.
