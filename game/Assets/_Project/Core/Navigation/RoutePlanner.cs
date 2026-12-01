@@ -78,6 +78,10 @@ namespace Game.Core.Navigation
         /// allowed at their normal cost. The caller reports it (<see cref="LastUsedRelaxed"/>).</summary>
         public bool RelaxTruckLimits;
         public bool StrictCargo;
+        public bool CargoGoalIsDelivery = true;
+
+        // The authored portal tolerance matches tile_graph.PORTAL_TOL_M (WORKING_VALUE).
+        const float PortalToleranceM = 2f;
         bool m_UsedRelaxed;
         /// <summary>ADR 0307: the combination the route restrictions (<see cref="RoutePath.Restr"/>) are reported for.
         /// Routing legality keeps the constants (<see cref="EdgeAllowed"/>).</summary>
@@ -181,11 +185,12 @@ namespace Game.Core.Navigation
         /// Plans from <paramref name="start"/> (truck position, heading in degrees clockwise from north; NaN = any
         /// direction) to <paramref name="goal"/> into <paramref name="path"/>. No allocation.
         /// </summary>
-        public PlanStatus Plan(Vector2 start, float headingDeg, Vector2 goal, RoutePath path)
+        public PlanStatus Plan(Vector2 start, float headingDeg, Vector2 goal, RoutePath path,
+            Vector2? entryPortal = null, Vector2? exitPortal = null)
         {
             // Planned into a scratch path and copied on success: a failed re-plan keeps the current route.
             m_Scratch ??= RoutePath.For(m_G);
-            var st = PlanInto(start, headingDeg, goal, m_Scratch);
+            var st = PlanInto(start, headingDeg, goal, m_Scratch, entryPortal, exitPortal);
             LastFailedDestination = m_Scratch.Destination;
             if (st == PlanStatus.Ok) path.CopyFrom(m_Scratch);
             return st;
@@ -203,7 +208,28 @@ namespace Game.Core.Navigation
         /// <summary>Snapped destination of the last plan (also when it failed with AlreadyThere / NoPath).</summary>
         public Vector2 LastFailedDestination { get; private set; }
 
-        PlanStatus PlanInto(Vector2 start, float headingDeg, Vector2 goal, RoutePath path)
+        bool CargoEdgeAllowed(RouteGraph g, int edge, bool deliveryEdge) =>
+            (g.EdgeFlags[edge] & RouteGraph.FlagNoTruck) == 0 &&
+            (deliveryEdge || (g.EdgeFlags[edge] & RouteGraph.FlagHgvDestination) == 0) &&
+            Truck.Exceeded(g, edge) == LimitKind.None;
+
+        // Keep the edge chosen by snap and use its actual graph endpoint. A shortcut across the boundary
+        // would otherwise skip the remaining part of that edge and its direction.
+        static int PortalDirection(RouteGraph g, int edge, Vector2 portal, Vector2 forward, bool entry)
+        {
+            for (int d = edge * 2; d <= edge * 2 + (g.IsOneway(edge) ? 0 : 1); d++)
+            {
+                int node = entry ? g.StartNode(d) : g.EndNode(d);
+                if ((g.NodeFlags[node] & RouteGraph.FlagNodeBoundary) == 0 ||
+                    (g.NodePos[node] - portal).sqrMagnitude > PortalToleranceM * PortalToleranceM) continue;
+                float along = entry ? 0f : g.GeomLength(edge);
+                if (Vector2.Dot(g.DirectionAt(d, along, 1f), forward) > 0f) return d;
+            }
+            return -1;
+        }
+
+        PlanStatus PlanInto(Vector2 start, float headingDeg, Vector2 goal, RoutePath path,
+            Vector2? entryPortal, Vector2? exitPortal)
         {
             var g = m_G;
             path.Clear();
@@ -233,8 +259,24 @@ namespace Game.Core.Navigation
             int ge = g.Snap(goal, SnapGoalM, out float gAlong, out Vector2 gPt, out _, truckOnly: false, mainComponentOnly: !AllowTileExit);
             if (ge < 0) ge = g.Snap(goal, SnapGoalM, out gAlong, out gPt, out _, truckOnly: false);
             if (ge < 0) return PlanStatus.GoalOffRoad;
-            if (StrictCargo && (Truck.Exceeded(g, se) != LimitKind.None || Truck.Exceeded(g, ge) != LimitKind.None))
+            bool delivery = CargoGoalIsDelivery && !exitPortal.HasValue;
+            if (StrictCargo && (!CargoEdgeAllowed(g, se, delivery && se == ge) || !CargoEdgeAllowed(g, ge, delivery)))
                 return PlanStatus.NoPath;
+            int entryDirection = -1, exitDirection = -1;
+            if (entryPortal.HasValue)
+            {
+                entryDirection = PortalDirection(g, se, entryPortal.Value, start - entryPortal.Value, true);
+                if (entryDirection < 0) return PlanStatus.NoPath;
+                sPt = g.NodePos[g.StartNode(entryDirection)];
+                sAlong = RouteGraph.Reversed(entryDirection) ? g.GeomLength(se) : 0f;
+            }
+            if (exitPortal.HasValue)
+            {
+                exitDirection = PortalDirection(g, ge, exitPortal.Value, exitPortal.Value - goal, false);
+                if (exitDirection < 0) return PlanStatus.NoPath;
+                gPt = g.NodePos[g.EndNode(exitDirection)];
+                gAlong = RouteGraph.Reversed(exitDirection) ? 0f : g.GeomLength(ge);
+            }
             // ADR 0168: edges of the no-return zone (outbound carriageways ending at the region-edge closure) are skipped,
             // so a goal snapped there by the fallback fails with NoPath; a truck already inside may still drive on in it.
             bool startInTrap = g.EdgeNoReturnMask[se] || g.NodeNoReturnMask[g.EdgeFrom[se]];
@@ -251,12 +293,13 @@ namespace Game.Core.Navigation
             {
                 if (dir == 1 && g.IsOneway(se)) continue;
                 int d = se * 2 + dir;
+                if (entryDirection >= 0 && d != entryDirection) continue;
                 float along = dir == 0 ? sAlong : seLen - sAlong;   // distance from the directed start to the truck
                 float pen = 0f;
                 if (heading != Vector2.zero && Vector2.Dot(g.DirectionAt(d, along, 8f), heading) < -0.2f) pen = AgainstHeadingS;
                 float v = SpeedMs(g, se);
                 // Goal on the start edge, ahead in this direction.
-                if (ge == se)
+                if (ge == se && (exitDirection < 0 || d == exitDirection))
                 {
                     float goalAlong = dir == 0 ? gAlong : geLen - gAlong;
                     if (goalAlong >= along - 0.5f)
@@ -265,6 +308,7 @@ namespace Game.Core.Navigation
                         if (c < goalCost) { goalCost = c; goalVia = d; goalPrev = -2; }   // -2: direct, no full edge
                     }
                 }
+                if (StrictCargo && se == ge && (g.EdgeFlags[se] & RouteGraph.FlagHgvDestination) != 0) continue;
                 float cost = pen + (seLen - along) / v;
                 m_Stamp[d] = gen; m_Cost[d] = cost; m_Parent[d] = -1; m_Closed[d] = false;
                 Push(d, cost + Vector2.Distance(g.NodePos[g.EndNode(d)], gPt) * hInv);
@@ -301,8 +345,7 @@ namespace Game.Core.Navigation
                     if (!startInTrap && !AllowTileExit && g.EdgeNoReturnMask[e]) continue;   // ADR 0168: never route into the no-return zone
                     if (StrictCargo)
                     {
-                        if (Truck.Exceeded(g, e) != LimitKind.None ||
-                            ((g.EdgeFlags[e] & RouteGraph.FlagHgvDestination) != 0 && e != ge)) continue;
+                        if (!CargoEdgeAllowed(g, e, delivery && e == ge)) continue;
                     }
                     else if (!EdgeAllowed(g, e, e == ge))
                     {
@@ -313,12 +356,13 @@ namespace Game.Core.Navigation
                     }
                     if ((g.EdgeFlags[e] & RouteGraph.FlagRestricted) != 0 && e != ge && e != se) extra += RestrictedS;
                     float v = SpeedMs(g, e), len = g.GeomLength(e);
-                    if (e == ge)
+                    if (e == ge && (exitDirection < 0 || d == exitDirection))
                     {
                         float goalAlong = RouteGraph.Reversed(d) ? len - gAlong : gAlong;
                         float c = gs + extra + goalAlong / v;
                         if (c < goalCost) { goalCost = c; goalVia = d; goalPrev = s; Push(goalState, c); }
                     }
+                    if (StrictCargo && (g.EdgeFlags[e] & RouteGraph.FlagHgvDestination) != 0) continue;
                     float nc = gs + extra + len / v;
                     if (nc < CostOf(d))
                     {
@@ -344,7 +388,7 @@ namespace Game.Core.Navigation
             path.DestinationName = g.EdgeName[ge];
             path.CostSeconds = goalCost;
             BuildGeometry(g, path, sAlong, gAlong, sPt, gPt);
-            if (path.Count < 2 || path.Length < 5f)
+            if (!entryPortal.HasValue && !exitPortal.HasValue && (path.Count < 2 || path.Length < 5f))
             {
                 path.Clear();
                 path.Destination = gPt; path.DestinationName = g.EdgeName[ge];

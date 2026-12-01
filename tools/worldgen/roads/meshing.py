@@ -378,7 +378,8 @@ def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse):
         # rural/urban mix (e.g. a bridge on a rural road): one strip per run of the same profile family,
         # sharing the boundary station so the strips meet
         cuts = [0] + [i for i in range(1, len(kl)) if kl[i] != kl[i - 1]] + [len(kl)]
-        join_bridge = bridge_style(c).get("join_urban_walk")
+        style = bridge_style(c)
+        join_bridge = style.get("join_urban_walk")
         for r, (a, b) in enumerate(zip(cuts, cuts[1:])):
             lo, hi = max(0, a - 1) if r else a, b
             sl = slice(lo, hi)
@@ -386,7 +387,8 @@ def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse):
             if r and join_bridge and {kl[a - 1], kl[a]} == {(URBAN, False), (BRIDGE, False)}:
                 pair = slice(a - 1, a + 1)
                 _join_bridge_walk(buf, G[pair], N[pair] * sgn, zg[pair], params[pair],
-                                  driveway[pair], side == "R", coarse, f"{c.id}:{side}:walk_joint")
+                                  driveway[pair], side == "R", coarse, f"{c.id}:{side}:walk_joint",
+                                  on_grade=style.get("walk_joint_on_grade", False))
                 lo, sl = a, slice(a, hi)
             if kr == BRIDGE and kl[lo] != kl[a]:
                 # Never borrow a flush/shared-carriageway station into a raised
@@ -423,7 +425,7 @@ def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse):
                 br, coarse, c.id + ":" + side, noflange=nofl, capm=capm, driveway=driveway)
 
 
-def _join_bridge_walk(buf, gutter, out, z, params, driveway, flip, coarse, src):
+def _join_bridge_walk(buf, gutter, out, z, params, driveway, flip, coarse, src, *, on_grade=False):
     """Join the actual gutter, kerb and walk rows of an urban approach and a raised deck."""
     profiles = [_profile_rows(*p, coarse, ramp) for p, ramp in zip(params, driveway)]
     urban = next(i for i, p in enumerate(params) if p[0] == URBAN)
@@ -438,7 +440,8 @@ def _join_bridge_walk(buf, gutter, out, z, params, driveway, flip, coarse, src):
         mat = pair[urban][4]
         if coarse:
             mat = ("collision_asphalt", "collision_curb", "collision_curb", "collision_paving")[k]
-        buf.add("collision" if coarse else "bridge", mat, v, v[:, :2], grid_tris(2, 2, flip=flip), src=src)
+        layer = "collision" if coarse else ("road" if on_grade else "bridge")
+        buf.add(layer, mat, v, v[:, :2], grid_tris(2, 2, flip=flip), footprint=layer == "road", src=src)
 
 
 def _emit_verge(buf, G, OUT, zg, H, VW, kap_toward, hw, flip, src, footprint=False):
@@ -729,7 +732,8 @@ def _emit_strip(buf, G, OUT, zg, params, kap_toward, hw, flip, br, coarse, src, 
             groups = [(cap_mat, T[on]), (mat, T[~on])]
         for mat, T in groups:
             cmat = ("collision_" + ("curb" if mat == "curb_concrete" else "asphalt" if mat.startswith("road_") else
-                                    "paving" if mat in ("sidewalk_paving", "apron_sett", "apron_paving_light", "bridge_concrete") else
+                                    "paving" if mat in ("sidewalk_paving", "apron_sett", "apron_paving_light", "bridge_concrete",
+                                                        "path_asphalt") else
                                     "grass")) if coarse else mat
             # ADR 0123 (REVIEW s10-0117 P1-3): the top of a bridge cap (kapa: the concrete strip behind the kerb of a
             # deck or a walled ramp) carries road film in COLOR_0.r (Kamion/World PBR _VERTEX_GRIME, manifest
@@ -1174,7 +1178,7 @@ def box(buf, layer, mat, center_xy, along, half_l, half_w, z0, z1, src):
     buf.add(layer, mat, V, np.column_stack([V[:, 0] + V[:, 2], V[:, 1] + V[:, 2]]), np.array(T), src=src)
 
 
-def build_bridge_supports(buf, c, hf, ground_footprint, report):
+def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None):
     """Abutments at both ends of each bridge run and piers every <= BRIDGE_PIER_SPACING (low confidence)."""
     if not c.bridge.any() or c.meta.get("absorbed"):
         return
@@ -1186,6 +1190,8 @@ def build_bridge_supports(buf, c, hf, ground_footprint, report):
     runs = np.split(idx, np.where(np.diff(idx) > 1)[0] + 1)
     for run in runs:
         sa, sb = s[run[0]], s[run[-1]]
+        if skip_run is not None and sa <= max(skip_run) and sb >= min(skip_run):
+            continue
         if sb - sa < 4:
             continue
         hwmax = float(c.hw[run].max())

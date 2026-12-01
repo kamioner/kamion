@@ -14,16 +14,16 @@ WORLD = REPO / "Data" / "raw" / "derived" / "bialystok-industrial-c" / "world"
 
 
 @pytest.fixture(scope="module")
-def qa():
+def qa(read_generated_json):
     p = GEN / "streetscape_qa.json"
     if not p.exists():
         pytest.skip("streetscape_qa.json not built")
-    return json.loads(p.read_text(encoding="utf-8"))
+    return read_generated_json(p)
 
 
 @pytest.fixture(scope="module")
-def manifest():
-    return json.loads((GEN / "world_manifest.json").read_text(encoding="utf-8"))
+def manifest(read_generated_json):
+    return read_generated_json(GEN / "world_manifest.json")
 
 
 def test_forest_hlod_cells_in_manifest(qa, manifest):

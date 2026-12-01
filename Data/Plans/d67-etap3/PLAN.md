@@ -13,9 +13,11 @@ Decyzja właściciela z 30.11.2026. Od zachodniej krawędzi kafla `monki` do Eł
 
 ## Dane lokalne i dalsza weryfikacja
 
+Kontrola PRG i paczek powiatowych przechodzi dla wszystkich 23 rdzeni i pierścieni ±4200 m. W kaflach 22–23 rdzeń leży w powiecie grajewskim (2004), a pierścienie sięgają powiatu ełckiego (2805). Wspólny wycinek PRG WFS dla tych dwóch pierścieni usuwa luki na styku granic z osobnych paczek BDOT10k. Pilot wymaga również przywrócenia dwóch przypiętych plików NMT 2025, `N-34-94-D-a-3-3` i `N-34-94-D-c-1-1`. Są zapisane w [cache.csv](cache.csv) pod `Data/raw/nmt-grajewo-2025`.
+
 - [Godła 1:5000 według produktu i kafla](arkusze.csv) · [Pokrycie rdzenia według obwiedni lokalnych rastrów](pokrycie.csv). W obu produktach wszystkie 44 godła są lokalnie. Obwiednie rastrów pokrywają 100% każdego z 23 rdzeni. Obliczenia obejmują margines 32 m i tolerancję nominalnych arkuszy 2 m (WORKING_VALUE etapu 1). Metodę porównano z 98 lokalnymi godłami. Roczniki arkuszy zapisano w rejestrze, a pokrycie wyliczono z obwiedni lokalnych rastrów. We wszystkich rdzeniach sprawdzić NoData. Przy szwie w Mońkach zacząć od NMT 1 m PL-EVRF2007-NH 2022 i ortofoto RGB 0,25 m 2025. Wybór roczników dalej na północ pozostaje UNVERIFIED.
-- [Paczki BDOT10k i budynków według TERYT](paczki-powiatowe.csv). Paczki BDOT10k GPKG, LoD2 2017 i LoD1 2024 są lokalnie dla powiatów monieckiego (2008) i grajewskiego (2004). Na styku 2008/2004 wczytać oba zestawy. Dla 17 pierścieni otoczenia lista jest minimalna. Rejestr poza lokalnym PRG zawiera robocze przypisania na podstawie udziału BDOT 2008 i przebiegu trasy w powiecie grajewskim. Dodatkowe powiaty na obrzeżach są UNVERIFIED.
-- Przed generacją rozszerzyć istniejący wycinek PRG na wszystkie nowe pierścienie ±4200 m i zachować dotychczasowy zasięg. Minimalna wspólna obwiednia obu zakresów to (724643, 575000, 800000, 651623). Ponowić dobór powiatów według ADR 0219 i testy rejestru. Okno `osm_extract.BBOX_WGS84` kończy się na 53,50°N i 22,60°E od zachodu. Rozszerzyć je o pełne bbox nowych kafli przed ekstrakcją z lokalnego PBF. NMPT w dolinie i na nasypach przyda się do odbioru.
+- [Paczki BDOT10k i budynków według TERYT](paczki-powiatowe.csv). BDOT10k GPKG, LoD1 2024 i LoD2 2017 są dostępne dla powiatów 2008, 2004 i 2805. Tabela obejmuje powiaty z rdzenia, rejestru kafla i pierścienia. Paczki 2805 są przypięte w manifestach pod `Data/raw/gugik-wave21`.
+- Przed generacją potwierdzić, że lokalny PBF pokrywa pełne obwiednie nowych kafli. NMPT w dolinie i na nasypach przyda się do odbioru.
 
 ## Ograniczenia i punkty zleceń
 

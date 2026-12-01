@@ -37,6 +37,10 @@ namespace Game.UI.Navigation
         public const string TripButton = "Cel trasy";
         public const string TripNone = "brak";
         public const string TripPlanning = "Wyznaczanie trasy…";
+        public const string CargoOfferSearch = "Sprawdzanie ofert…";
+        public const string CargoInterrupted = "Przewóz przerwany";
+        public const string CargoOffCorridor = "Zestaw opuścił korytarz przewozu";
+        public const string CargoNoLegalRoute = "Brak dozwolonej trasy dla tego zestawu";
         public const string Remaining = "pozostało";
         /// <summary>A leg of the trip only over a road with a truck limit (OSM, e.g. axle load 10 t) - no legal detour in the corridor.</summary>
         public const string TripRelaxed = "odcinek z ograniczeniem dla ciężarówek";

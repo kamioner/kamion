@@ -7,8 +7,6 @@ Print-out of the worst buildings: uv run --project tools/worldgen python tests/g
 
 from __future__ import annotations
 
-import json
-
 import numpy as np
 import pytest
 
@@ -24,10 +22,10 @@ LUM_RATIO = (0.45, 2.2)  # LOD1 / LOD0 facade luminance (LOD0 dock doors and gla
 
 
 @pytest.fixture(scope="module")
-def rows():
+def rows(read_generated_json):
     if not any(WORLD.glob("chunk_*.glb")):
         pytest.skip("world GLBs not built (Data/raw is not versioned)")
-    mats = json.loads((REGION_DIR / "generated" / "world_manifest.json").read_text(encoding="utf-8"))["materials"]
+    mats = read_generated_json(REGION_DIR / "generated" / "world_manifest.json")["materials"]
     return compare_region(WORLD, mats)
 
 

@@ -1,0 +1,340 @@
+"""Steel girder bridge on a generated road deck, with authored span proportions."""
+
+import numpy as np
+from shapely import Polygon
+
+from roads import meshing as M
+from roads.network import DENSE
+from . import buildings_mesh as BM, hero_bridge as HB, paved
+from .truss_bridge import _member, _strip
+
+KIND = "beam_bridge"
+LAYERS = ("buildings", "buildings_low")
+CONCRETE = "bridge_concrete"
+GIRDER = "steel_painted_grey"
+RAIL = "truss_steel"
+UP = np.array([0.0, 0.0, 1.0])
+# WORKING_VALUE: cross-section of the rebuilt steel superstructure.
+GIRDER_DEPTH = 1.18
+GIRDER_OFFSETS = (-2.85, 0.0, 2.85)
+
+
+def plan(net, overrides):
+    """Resolve each override once. A missing or fragmented span keeps the generic bridge."""
+    targets = {}
+    report = []
+    for override in overrides:
+        if override.get("kind") != KIND:
+            continue
+        ways = {str(w) for w in override["target"]["osm_way"]}
+        chains = HB._chains(net, ways)
+        if len(chains) == 1:
+            c = chains[0]
+            # mark_walled_ramps also sets c.bridge on retained approaches. Match the
+            # load-bearing span, as the generic support generator does.
+            open_bridge = c.bridge & ~c.meta.get("walled", np.zeros_like(c.bridge))
+            samples = np.flatnonzero(open_bridge)
+            runs = [r for r in np.split(samples, np.flatnonzero(np.diff(samples) > 1) + 1) if len(r) > 1]
+            sections = {i for i, sec in enumerate(net.sec_list) if sec.bridge and
+                        str(sec.edge_id).split(":")[0].lstrip("w") in ways}
+            match = [r for r in runs if np.isin(c.sec_idx[r], list(sections)).all()]
+            if len(match) == 1:
+                start = max(float(c.line.s[match[0][0]]), c.t_a)
+                end = min(float(c.line.s[match[0][-1]]), c.length - c.t_b)
+                # WORKING_VALUE: allow sampling at tag boundaries but reject an unrelated bridge run.
+                if c.id not in targets and abs((end - start) / override["reference_run_m"] - 1) <= 0.05:
+                    # The design span sequence is authored west to east, regardless of chain direction.
+                    ends = (start, end) if c.line.point(start)[0] < c.line.point(end)[0] else (end, start)
+                    targets[c.id] = (override, ends)
+                    continue
+        net.overrides_stale.append(override["id"])
+        report.append({"id": override["id"], "status": "stale", "why": "expected one full elevated run"})
+    return targets, report
+
+
+class Deck:
+    def __init__(self, chain, ends):
+        self.chain = chain
+        self.start, end = ends
+        self.direction = np.sign(end - self.start)
+        self.length = abs(end - self.start)
+
+    def at(self, x):
+        s = self.start + self.direction * x
+        row = HB._station(self.chain, s)
+        left, right = np.array(row["l"]), np.array(row["r"])
+        t, n = self.chain.line.frame(s)
+        along = np.append(t * self.direction, 0.0)
+        north = np.append(n * np.sign(n[1]), 0.0)
+        south, north_edge = (right, left) if n[1] > 0 else (left, right)
+        center = np.array(row["c"])
+        return center, along, north, south, north_edge
+
+
+def _level_box(acc, layer, material, center, along, north, half_l, half_w, bottom, top):
+    p = center.copy()
+    p[2] = (bottom + top) / 2
+    acc.box(layer, material, p, along * half_l, north * half_w, UP * (top - bottom) / 2)
+
+
+def _supports(acc, buf, deck, joints, depth, zground, src, style):
+    concrete = style.get("support_material", CONCRETE)
+    rows = []
+    for i, x in enumerate(joints):
+        center, along, north, south, edge = deck.at(x)
+        slab = min(south[2], edge[2]) - depth
+        bearing = slab - GIRDER_DEPTH
+        abutment = i in (0, len(joints) - 1)
+        mid = (south + edge) / 2 if abutment else center
+        half_w = np.linalg.norm(edge[:2] - south[:2]) / 2 if abutment else style.get("pier_half_width_m", 3.32)
+        half_l = 0.82 if abutment else 0.72
+        ground = min(float(zground(*p[:2])) for p in (mid, mid - half_w * north, mid + half_w * north))
+        bottom = min(ground - 0.65, bearing - 0.65)
+        for layer in LAYERS:
+            if abutment:
+                _level_box(acc, layer, concrete, mid, along, north, half_l, half_w, bottom, slab + 0.04)
+                outward = -along if i == 0 else along
+                for side in (-1, 1):
+                    wing = mid + outward * 1.65 + north * side * (half_w - 0.18)
+                    _level_box(acc, layer, concrete, wing, along, north, 1.50, 0.22, bottom, slab + 0.04)
+            elif "wall_pier" in style:
+                # WORKING_VALUE: wall stem, cantilevered head and a sheet-pile collar at water level.
+                wall = style["wall_pier"]
+                footing_top = min(wall["footing_top_m"], bearing - 0.70)
+                footing_bottom = min(bottom, footing_top - 0.95)
+                _level_box(acc, layer, "bridge_steel_oxide", mid, along, north, 1.18, 3.12,
+                           footing_bottom, footing_top)
+                if layer == "buildings":
+                    # WORKING_VALUE: raised vertical ribs on the two long faces.
+                    for side in (-1, 1):
+                        for offset in np.linspace(-2.95, 2.95, 17):
+                            rib = mid + along * side * 1.18 + north * offset
+                            _level_box(acc, layer, "bridge_steel_oxide", rib, along, north,
+                                       .085, .075, footing_bottom, footing_top - .035)
+                _level_box(acc, layer, concrete, mid, along, north, 1.06, 3.0, footing_top - 0.08, footing_top + 0.06)
+                _level_box(acc, layer, concrete, mid, along, north, half_l, wall["stem_half_width_m"],
+                           bottom, bearing - 0.48)
+                # A shallow taper under the head makes the wall pier legible from the bank.
+                for sign in (-1, 1):
+                    inner = mid + north * sign * (wall["stem_half_width_m"] - 0.08)
+                    nose = mid + north * sign * half_w
+                    p = [inner.copy(), inner.copy(), nose.copy()]
+                    p[0][2], p[1][2], p[2][2] = bearing - 0.68, bearing, bearing
+                    front, back = (np.array(p) + s * half_l * along for s in (-1, 1))
+                    if sign < 0:
+                        front, back = front[::-1], back[::-1]
+                    acc.add(layer, concrete, front, [[0, 1, 2]])
+                    acc.add(layer, concrete, back, [[2, 1, 0]])
+                    acc.quad(layer, concrete, front[0], front[2], back[2], back[0])
+                _level_box(acc, layer, concrete, mid, along, north, half_l, half_w,
+                           bearing - 0.18, bearing + 0.02)
+            else:
+                footing = style.get("pier_footing")
+                stem_base = bottom
+                if footing:
+                    stem_base = min(max(ground, footing["water_level_m"]) + footing["rise_m"], bearing - .55)
+                    _level_box(acc, layer, "bridge_concrete_damp", mid, along, north,
+                               .81, 2.68, bottom, stem_base)
+                _level_box(acc, layer, concrete, mid, along, north, 0.59, 2.42, stem_base, bearing - 0.46)
+                _level_box(acc, layer, concrete, mid, along, north, half_l, half_w, bearing - 0.46, bearing + 0.02)
+                if layer == "buildings":
+                    for offset in GIRDER_OFFSETS:
+                        pad = mid + north * offset
+                        _level_box(acc, layer, GIRDER, pad, along, north, 0.38, 0.42, bearing, bearing + 0.11)
+        M.box(buf, "collision", "collision_building", mid[:2], along[:2], half_l, half_w,
+              bottom, slab if abutment else bearing, src + ":support")
+        rows.append({"kind": "abutment" if abutment else "pier", "station_m": round(float(x), 2),
+                     "ground_m": round(ground, 2), "bottom_m": round(bottom, 2)})
+    return rows
+
+
+def _superstructure(acc, deck, joints, depth, material):
+    for layer in LAYERS:
+        detailed = layer == "buildings"
+        step = 5.0 if detailed else 12.0
+        xs = np.unique(np.r_[joints, np.linspace(0, deck.length, int(np.ceil(deck.length / step)) + 1)])
+        rows = [deck.at(x) for x in xs]
+        normals = np.array([row[2] for row in rows])
+        axis = np.array([np.r_[c[:2], min(s[2], n[2]) - depth] for c, _, _, s, n in rows])
+        for offset in GIRDER_OFFSETS:
+            points = axis + normals * offset
+            if detailed:
+                _strip(acc, layer, material, points - UP * 0.05, normals, 0.64, 0.05)
+                _strip(acc, layer, material, points - UP * (GIRDER_DEPTH / 2), normals, 0.16, GIRDER_DEPTH / 2 - 0.08)
+                _strip(acc, layer, material, points - UP * (GIRDER_DEPTH - 0.07), normals, 0.76, 0.07)
+            else:
+                _strip(acc, layer, material, points - UP * GIRDER_DEPTH / 2, normals, 0.64, GIRDER_DEPTH / 2)
+        if detailed:
+            _strip(acc, layer, "steel_galv", axis - normals * 3.8 - UP * 0.18, normals, 0.20, 0.10)
+            for x in (joints[:-1] + joints[1:]) / 2:
+                c, t, n, s, e = deck.at(x)
+                z = min(s[2], e[2]) - depth - 0.59
+                _level_box(acc, layer, material, c, t, n, 0.12, 2.89, z - 0.22, z + 0.22)
+
+
+def _railings(acc, deck, material, post_spacing, handrail):
+    # WORKING_VALUE: three horizontal rails above a flanged post and a simplified distant profile.
+    for layer in LAYERS:
+        detailed = layer == "buildings"
+        step = 4.0 if detailed else 12.0
+        rows = [deck.at(x) for x in np.linspace(0, deck.length, int(np.ceil(deck.length / step)) + 1)]
+        for side, index in ((1, 3), (-1, 4)):
+            normals = np.array([row[2] for row in rows])
+            points = np.array([row[index] + row[2] * side * 0.13 for row in rows])
+            rails = ((1.10, 0.072), (0.72, 0.044), (0.38, 0.044)) if detailed else ((1.10, 0.072), (0.52, 0.060))
+            for height, width in rails:
+                mat = handrail if height == 1.10 else material
+                _strip(acc, layer, mat, points + UP * height, normals, width, width / 2)
+            spacing = post_spacing if detailed else 6.0
+            for x in np.linspace(0.06, deck.length - 0.06, int(np.ceil(deck.length / spacing)) + 1):
+                row = deck.at(x)
+                p = row[index] + row[2] * side * 0.13
+                _member(acc, layer, material, p - UP * 0.02, p + UP * 1.11, row[2], 0.054, 0.074)
+
+
+def _finger_joint(buf, c, center, width, src):
+    def point(s, side, segment, fraction):
+        half = c.hw_at(s)
+        if segment is None:
+            lateral = side * fraction * half
+            z = c.crossfall_z(s, lateral)
+        else:
+            u0, z0, u1, z1, _ = M.side_profile(*M.side_params(c, "L" if side > 0 else "R", s))[segment]
+            lateral = side * (half + u0 + fraction * (u1 - u0))
+            z = c.crossfall_z(s, side * half) + z0 + fraction * (z1 - z0)
+        return np.r_[c.line.offset_point(s, lateral), z + .018]
+
+    surfaces = {(1, None): 12, (-1, None): 12}
+    for side in (-1, 1):
+        surfaces.update({(side, 0): 1, (side, 2): 1, (side, 3): 8})
+    for (side, segment), count in surfaces.items():
+        parts = {"bokiny_joint_steel": [], "bokiny_joint_gap": []}
+        # Connect the alternately offset slots with short diagonals between teeth.
+        shifts = .038 * (-1) ** np.arange(count)
+        positions = [(0, shifts[0]), *((i + d, shift) for i, shift in enumerate(shifts) for d in (.12, .88)),
+                     (count, shifts[-1])]
+        for (u, a), (v, b) in zip(positions, positions[1:]):
+            left = center + np.array([-width / 2, a - .018, a + .018, width / 2])
+            right = center + np.array([-width / 2, b - .018, b + .018, width / 2])
+            for i, mat in enumerate(("bokiny_joint_steel", "bokiny_joint_gap", "bokiny_joint_steel")):
+                parts[mat].extend(point(s, side, segment, fraction)
+                                  for s, fraction in ((left[i], u / count), (right[i], v / count),
+                                                      (left[i + 1], u / count), (right[i + 1], v / count)))
+        for mat, rows in parts.items():
+            vertices = np.asarray(rows)
+            triangles = np.concatenate([M.grid_tris(2, 2, flip=side < 0) + j
+                                        for j in range(0, len(vertices), 4)])
+            buf.add("markings", mat, vertices, vertices[:, :2], triangles, src=src + ":joint")
+
+
+def _joints(buf, deck, support_ends, src, finger_width=None):
+    c = deck.chain
+    for end in support_ends:
+        # Two abutment joints; span heads share the continuous deck. Follow the road crown.
+        center = deck.start + deck.direction * np.clip(end, 0.66, deck.length - 0.66)
+        if finger_width:
+            _finger_joint(buf, c, center, finger_width, src)
+            continue
+        ss = np.array([center - 0.07, center + 0.07])
+        normals = c.line.frame(ss)[1]
+        widths = c.hw_at(ss) + 0.24
+        lat = widths[:, None] * np.array([-1.0, 0.0, 1.0])
+        xy = c.line.point(ss)[:, None, :] + normals[:, None, :] * lat[:, :, None]
+        z = c.crossfall_z(np.repeat(ss, 3), lat.ravel()).reshape(2, 3) + 0.016
+        vertices = np.dstack((xy, z)).reshape(-1, 3)
+        buf.add("markings", "steel_painted", vertices, vertices[:, :2], M.grid_tris(2, 3), src=src + ":joint")
+
+
+def _revetments(acc, polygons, origin, zground, material):
+    for outline in polygons:
+        polygon = Polygon(np.asarray(outline) - origin)
+        for layer, cell in zip(LAYERS, (1.0, 2.5)):
+            xy = paved.triangulate(polygon, cell=cell).reshape(-1, 2)
+            # WORKING_VALUE: seat the plate just above the conformed ground mesh.
+            z = np.array([zground(e, n) + 0.10 for e, n in xy])
+            acc.add(layer, material, np.column_stack((xy, z)), np.arange(len(xy)).reshape(-1, 3))
+
+
+def _replace_parapet(buf, chain, ends):
+    start, end = sorted(ends)
+    walled = chain.meta.get("walled")
+    approach_start, approach_end = (False, False) if walled is None else (
+        chain.interp(walled.astype(float), start - 3 * DENSE) > 0.5,
+        chain.interp(walled.astype(float), end + 3 * DENSE) > 0.5,
+    )
+    removed = 0
+    kept, posts = [], []
+    coverage = {False: [], True: []}
+    for part in buf.parts:
+        if part.src != chain.id + ":parapet":
+            kept.append(part)
+            continue
+        # A long ribbon may extend onto a retained approach. Posts and shorter
+        # ribbons can be handled without projecting each triangle.
+        if len(part.V) == 20 and len(part.T) == 10:  # generic parapet posts from meshing.box
+            posts.append(part)
+            continue
+        a, b = sorted(chain.line.project(part.V[i, :2])[0] for i in (0, -1))
+        if b < start or a > end:
+            kept.append(part)
+            coverage[chain.line.project(part.V[0, :2])[1] > 0].append((a, b))
+            continue
+        on_approach = (approach_start and a < start - 3 * DENSE) or (approach_end and b > end + 3 * DENSE)
+        if len(part.V) > 24 and on_approach:
+            centres = part.V[part.T, :2].mean(axis=1)
+            before = len(part.T)
+            s = np.array([chain.line.project(xy)[0] for xy in centres])
+            part.T = part.T[(s < start) | (s > end)]
+            removed += before - len(part.T)
+            if len(part.T):
+                kept.append(part)
+                side = chain.line.project(part.V[0, :2])[1] > 0
+                for s0, s1 in ((s[s < start], start), (s[s > end], end)):
+                    if len(s0):
+                        coverage[side].append((min(float(s0.min()), s1), max(float(s0.max()), s1)))
+        else:
+            removed += len(part.T)
+    for part in posts:
+        station, lat = chain.line.project(part.V[:, :2].mean(axis=0))[:2]
+        if not start <= station <= end and any(a - .08 <= station <= b + .08 for a, b in coverage[lat > 0]):
+            kept.append(part)
+        else:
+            removed += len(part.T)
+    buf.parts[:] = kept
+    return removed
+
+
+def apply(w, targets, report, zground, log=lambda *args: None):
+    for c in w.net.chains:
+        if c.id not in targets:
+            continue
+        override, ends = targets[c.id]
+        deck = Deck(c, ends)
+        depth = float(M.bridge_style(c)["deck_depth_m"])
+        style = override.get("set", {})
+        spans = np.asarray(override["spans_m"], float)
+        inset = float(style.get("abutment_inset_m", 0.0))
+        joints = np.r_[0.0, np.cumsum(spans) / spans.sum()] * (deck.length - 2 * inset) + inset
+        joints[-1] = deck.length - inset
+        removed = _replace_parapet(w.buf, c, ends)
+        src = f"beam:{override['id']}"
+        acc = BM.Acc()
+        _superstructure(acc, deck, joints, depth, style.get("girder_material", GIRDER))
+        rail = style.get("railing_material", RAIL)
+        _railings(acc, deck, rail, style.get("railing_post_spacing_m", 2.35), style.get("handrail_material", rail))
+        supports = _supports(acc, w.buf, deck, joints, depth, zground, src, style)
+        if style.get("revetments_en"):
+            _revetments(acc, style["revetments_en"], w.origin, zground,
+                        style.get("revetment_material", "truss_concrete"))
+        _joints(w.buf, deck, (joints[0], joints[-1]), src, style.get("finger_joint_width_m"))
+        acc.flush(w.buf, src)
+        tris = {layer: sum(len(p.T) for p in w.buf.parts if p.src.startswith(src) and p.layer == layer)
+                for layer in (*LAYERS, "markings", "collision")}
+        w.net.overrides_applied.append({"id": override["id"], "targets": [f"w{x}" for x in override["target"]["osm_way"]]})
+        w.bridges.append({"chain": c.id, "span_m": round(deck.length, 2), "piers": len(supports) - 2,
+                          "confidence": "medium", "note": f"beam_bridge override {override['id']}"})
+        row = {"id": override["id"], "status": "applied", "chain": c.id, "run_m": round(deck.length, 2),
+               "span_m": np.diff(joints).round(2).tolist(), "supports": supports, "tris": tris,
+               "generic_parapet_tris_removed": removed}
+        report.append(row)
+        log("beam bridge", override["id"], row)

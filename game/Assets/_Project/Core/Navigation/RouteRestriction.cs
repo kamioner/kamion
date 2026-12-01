@@ -16,6 +16,9 @@ namespace Game.Core.Navigation
     {
         public int WeightCt, AxleLoadCt, HeightCm, LengthCm;
 
+        public bool SameAs(TruckLimits other) => WeightCt == other.WeightCt && AxleLoadCt == other.AxleLoadCt &&
+            HeightCm == other.HeightCm && LengthCm == other.LengthCm;
+
         public static TruckLimits Default => new TruckLimits
         {
             WeightCt = RoutePlanner.TruckMaxWeightCt, AxleLoadCt = RoutePlanner.TruckMaxAxleLoadCt,

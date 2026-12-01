@@ -550,11 +550,11 @@ def _route_via_stops(graph, g, coordinates, nearest):
     return routing, stops
 
 
-def control_route_path(region_id):
+def control_route_path(region_id, stale=None):
     """Resolve the ordered control stops on the effective directed graph."""
     import networkx as nx
     import roadgraph
-    graph = pipeline.effective_graph(region_id)                   # ADR 0274: with the authored carriageway splits
+    graph = pipeline.effective_graph(region_id, stale=stale)       # ADR 0274: with the authored carriageway splits
     re_f = pipeline.REGIONS / region_id / "route_endpoints.json"   # ADR 0166: per-region authored route ends
     if re_f.exists():
         route = json.loads(re_f.read_text(encoding="utf-8"))
@@ -1144,16 +1144,32 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         i = min(max(int(round(e - w.hf.x0)), 0), zc.shape[1] - 1)
         j = min(max(int(round(w.hf.y1 - n)), 0), zc.shape[0] - 1)
         return float(zc[j, i])
-    heroes = HB.plan(w, region_id, pipeline.load_overrides(region_id), zc_at, on_ground_road, log)
+    bridge_overrides = pipeline.load_overrides(region_id)
+    heroes = HB.plan(w, region_id, bridge_overrides, zc_at, on_ground_road, log)
     hero_chains = HB.chain_ids(heroes)
     from streetscape import truss_bridge as TB      # ADR 0320: override kind truss_bridge (own piers / abutments)
-    truss_chains = TB.chains_for(w.net, pipeline.load_overrides(region_id))
+    truss_chains = TB.chains_for(w.net, bridge_overrides)
+    from streetscape import beam_bridge as BB
+    beams, beam_report = BB.plan(w.net, bridge_overrides)
     for c in w.net.chains:
         if c.id not in hero_chains and c.id not in truss_chains:
-            M.build_bridge_supports(w.buf, c, w.hf, on_ground_road, w.bridges)
+            beam = beams.get(c.id)
+            M.build_bridge_supports(w.buf, c, w.hf, on_ground_road, w.bridges, skip_run=beam[1] if beam else None)
     hero_tris = HB.apply(w, heroes, st["instances"], log)
     if truss_chains:
-        st["report"].update(TB.apply(w, pipeline.load_overrides(region_id), zc_at, log))
+        st["report"].update(TB.apply(w, bridge_overrides, zc_at, log))
+    from streetscape.paved import bilinear
+
+    def bridge_ground(e, n):
+        return float(bilinear(zc, w.hf, np.asarray(e), np.asarray(n)))
+
+    if beam_report or beams:
+        BB.apply(w, beams, beam_report, bridge_ground, log)
+        st["report"]["beam_bridges"] = beam_report
+    from streetscape import rail_bridge_silhouette as RBS
+    rail_bridges = RBS.apply(w, bridge_overrides, bridge_ground)
+    if rail_bridges:
+        st["report"]["rail_bridge_silhouettes"] = rail_bridges
     # ADR 0117: W-beam where a ground carriageway passes a viaduct pier (hero columns + generic cylinders exist now)
     from streetscape import furniture as _FU
     _FU.pier_guardrails(_FU.Lin(w.buf, None), w.net, HB.pier_points(heroes, w.buf.parts), w.buf.parts,
@@ -1520,6 +1536,13 @@ HERO_LOD_ENDS = {
     "landmark_depot": (100.0, 400.0, 20000.0),
     "landmark_viaduct": (90.0, 300.0, 20000.0),
     "landmark_fire_station": (150.0, 450.0, 20000.0),
+    "landmark_radule_church": (70.0, 20000.0),
+    "landmark_grajewo_church": (70.0, 280.0, 20000.0),
+    "landmark_grajewo_belfry": (55.0, 450.0),
+    "landmark_grajewo_square": (45.0, 160.0),
+    "landmark_korycin_church": (95.0, 320.0, 20000.0),
+    "landmark_korycin_belfry": (60.0, 220.0, 450.0),
+    "landmark_goniadz_church": (65.0, 240.0, 20000.0),
 }
 
 
@@ -1538,6 +1561,8 @@ def instance_ends(proto, nlods):
         e = [50.0, 800.0]
     elif proto.startswith(("plate_", "board_", "sign_", "signal_")):
         e = [50.0, 250.0]
+    elif proto.startswith("landmark_suprasl_"):
+        e = [95.0, 310.0, 20000.0]
     elif proto.startswith("bus_shelter") or proto.endswith("_gate"):      # ADR 0162: BKM 5 / 7 / 9 m, black
         e = [60.0, 300.0]
     elif proto.startswith(tuple(HERO_LOD_ENDS)):      # hero landmark assets: LOD0 / LOD1 / silhouette
@@ -1807,7 +1832,9 @@ def qa_report(w, mk_report, mask):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--region", required=True)
-    ap.add_argument("--context", action="store_true", help="re-extract generated/osm_context.json first")
+    context_mode = ap.add_mutually_exclusive_group()
+    context_mode.add_argument("--context", action="store_true", help="re-extract generated/osm_context.json first")
+    context_mode.add_argument("--context-only", action="store_true", help="refresh context and exit before building meshes")
     ap.add_argument("--check-route", action="store_true", help="check start/via/end connectivity and exit")
     ap.add_argument("--budget-only", action="store_true",
                     help="recompute mesh_budget in streetscape_qa.json from the exported files (no rebuild)")
@@ -1831,7 +1858,7 @@ def main():
         for f in qa["mesh_budget"]["frame_estimate"]:
             print(f["camera"], f["tris_high"], f["tris_low"])
         return
-    if a.context:
+    if a.context or a.context_only:
         from roads import context
         reg = pipeline.load_region(a.region)
         b = reg["bbox"]
@@ -1852,6 +1879,8 @@ def main():
                 SSRC.write(a.region, SSRC.refresh_power_ways(reg, ss_data))
         from streetscape import cycleways as CY          # ADR 0188: generated/osm_cycleways.json
         CY.write(a.region, CY.extract(reg))
+        if a.context_only:
+            return
     build(a.region, route_graph=not a.no_route_graph, refresh_restrictions=a.refresh_restrictions)
 
 

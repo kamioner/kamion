@@ -538,6 +538,7 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
         if not fe or not te:
             unmapped.append(r.get("id"))
             continue
+        mapped = False
         for f in fe:
             for t in te:
                 if f == t and kind != "no_u_turn":
@@ -548,6 +549,9 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
                 if kind == "no_u_turn" and f != t and edges[f]["osm_way"] == edges[t]["osm_way"]:
                     continue
                 restr.append((f, via, t, 0 if kind.startswith("no_") else 1))
+                mapped = True
+        if not mapped:
+            unmapped.append(r.get("id"))
     restr = sorted(set(restr))
     t = {"names": names, "nodes": nodes, "edges": edges, "restrictions": restr, "unmapped_restrictions": unmapped,
          "skipped_edges": skipped, "hgv_conditional_unparsed": cond_unparsed, "closed_edges": dropped}
@@ -861,6 +865,22 @@ def filter_restrictions_for_graph(all_rels: list[dict], graph: dict) -> list[dic
     return rows
 
 
+def audit_unmapped(unmapped, rows, graph):
+    """Separate relations with evidence in this graph from clipped OSM references."""
+    nodes = {node.get("osm_node") for node in graph["nodes"]} - {None}
+    ways = {edge.get("osm_way") for edge in graph["edges"]} - {None}
+    local, clipped = [], []
+    for row in rows:
+        if row["id"] not in unmapped:
+            continue
+        from_ways = row.get("from_ways") or [row.get("from_way")]
+        to_ways = row.get("to_ways") or [row.get("to_way")]
+        touches = (row.get("via_node") in nodes or ways.intersection(row.get("via_ways", [])) or
+                   (ways.intersection(from_ways) and ways.intersection(to_ways)))
+        (local if touches else clipped).append(row["id"])
+    return local, clipped
+
+
 def build_restrictions_doc(pbf_name: str, pbf_sha256: str, rows: list[dict]) -> dict:
     return {
         "schema": "truck-sim-pl/turn-restrictions/1",
@@ -926,6 +946,13 @@ def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None
     origin = read_origin(rdir)
     axes = {} if args.no_carriageway_axis else load_carriageway_axes(region, graph)
     t = build(graph, origin, rows, axes, load_closed_edges(region, graph))
+    if args.strict_restrictions:
+        with open(os.path.join(rdir, "roads.graph.json"), encoding="utf-8") as file:
+            raw_graph = json.load(file)
+        local, clipped = audit_unmapped(set(t["unmapped_restrictions"]), rows, raw_graph)
+        print(f"{region}: unmapped OSM restrictions: local={local}, clipped references={clipped}")
+        if local:
+            return 1
     if t["closed_edges"]:
         print(f"closed (construction, ADR 0215): {len(t['closed_edges'])} edges left out of the routing graph: "
               + ", ".join(t["closed_edges"]))
@@ -965,6 +992,8 @@ def main(argv=None) -> int:
     ap.add_argument("--region")
     ap.add_argument("--all", action="store_true", help="process all regions with Data/Regions/*/roads.graph.json")
     ap.add_argument("--refresh-restrictions", action="store_true")
+    ap.add_argument("--strict-restrictions", action="store_true",
+                    help="list unmapped relation IDs and fail before writing KRTG")
     ap.add_argument("--restrictions-only", action="store_true",
                     help="only extract/write turn_restrictions.json (implies --refresh-restrictions; skips *_route.bytes)")
     ap.add_argument("--restrictions-out-dir",

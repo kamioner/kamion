@@ -59,6 +59,20 @@ def test_cancelled_terminal_is_not_a_free_deck_end():
     assert deck["term_tall"] == (False, False)
 
 
+def test_deduplicated_approach_splice_matches_the_deck_height():
+    from shapely import LineString
+
+    lin = _lin()
+    lin.rail_queue = []
+    existing = LineString([(0, 0, 5), (18, 0, 5)])
+    points = _straight(31, e0=10, north=.10)
+    FU._dedup_guardrail(lin, points, np.full(31, 5.24), "approach", [existing], {})
+    run, = lin.rail_queue
+    assert run["P"][0] == pytest.approx((18, 0))
+    assert run["Z"][0] == pytest.approx(5)
+    assert run["Z"][-1] == pytest.approx(5.24)
+
+
 def test_deck_posts_have_no_foot_plate():
     lin = _lin()
     P, Z = _straight(24), np.full(24, 5.0)

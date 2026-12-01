@@ -144,3 +144,31 @@ Przegląd `visual-critic`: do zrobienia przez lidera (subagent nie tworzy subage
 - Końcowa niezależna recenzja ujawniła przesunięcie kadrowania kamer pojazdowych trailer-34/truck-rear34/truck-side (także tła). SHA kanonicznych assetów zgodne, ale nie zapisano pierwotnych pozycji kamer/korzeni sceny. Baseline import poprzedził canonical installer, który odbudowuje prefaby i zachowuje poprzednie pozycje; późniejsze importy tworzą scenę bezpośrednio z nowych prefabów. To możliwy confound, nie udowodniona przyczyna ani regresja E. Nie deklarujemy izolacji przyczynowej wszystkich160kadrów pojazdowych; stałe kamery hero i semantyczne ROI pozostają właściwym dowodem remizy.
 
 - Precyzja dowodu: te same40identyfikator?w kamer, nie dow?d identycznych world-pose wszystkich kamer. Przyczynowo??17widok?w powi?zanych z pojazdem jest ograniczona; chronione piksele oznaczaj? texele atlasu ?r?d?owego, nie wszystkie piksele renderowanej sceny.
+
+## Dopisek s25 — kościół w Radulach (s8-09)
+
+`hero_building` przyjmuje `terrain_independent: true` dla gotowej bryły, której położenie pionowe zależy od NMT, a geometria od pomiarów GIS i referencji. Dla Radul generator używa centroidu BDOT10k w lokalnych E/N oraz względnych wysokości GUGiK LoD2. Dzwonnica, przeszklenia i komin są odtwarzalne z `dims.json` i skryptu Blendera. Poziom instancji to mediana wygładzonego gruntu otaczającego obrys. Wstawienie wymaga zgodności obrysu w granicach 2 cm, skrótu wymiarów i skrótu GLB oraz wystarczającej głębokości cokołu. Jeżeli któraś kontrola zawiedzie, generator zapisuje przyczynę w `hero_buildings.stale` i renderuje obiekt regułowy.
+
+Instancja `landmark_radule_church` ma dwa poziomy i przechodzi na LOD1 po 70 m przy `lodBias=1`. Ma UV w metrach i korzysta z istniejących zestawów PBR. Maska zabudowy oraz kolizja wynikają dalej z obrysu BDOT. [Rejestr pomiarów i fotografii](../../art-source/world/landmarks/radule_church/REFERENCJE.md).
+
+Korekta po recenzji s25 odtwarza sześć naroży wieńca z promieni wierzchołków LoD2 i buduje między nimi ciągłą połać. `dims.json` zapisuje nadwieszenie, osadzenie lancetów, głębokość żeber, układ okien przybudówki i pojedynczą korektę uskoku na styku dachów. Wymiary detali są `WORKING_VALUE`. Paleta tynku i skala próbkowania blachy są lokalne dla obiektu. Eksport ma 1 489 / 995 trójkątów na LOD0 / LOD1.
+
+## Dopisek s25 — kościół i plac w Grajewie (dk65-grajewo-23)
+
+Kościół i wolnostojąca dzwonnica to dwa gotowe `hero_building` z niezależnym osadzeniem na NMT. Każdy zachowuje maskę i kolizję własnego obrysu BDOT. Kościół ma LOD 2 994 / 856 / 226 trójkątów, dzwonnica 696 / 168. Płot od strony DK65 i ul. Kopernika zastępuje części wskazanych linii OSM. Generator próbkuje grunt dla każdego przęsła, zachowuje przerwę bramy i dodaje siatkę 1 580 / 368 trójkątów do odpowiedniej warstwy budynków.
+
+`hero_prop` korzysta z tej samej walidacji skrótów i księgowania instancji bez powiązania z BDOT. `dims.axis` wskazuje kotwicę próbkowaną na NMT. Opcjonalne `collision_boxes_m` to wycentrowane bryły w osi modelu zapisane w metrach jako `[szerokość, głębokość, dół, góra]`. Prototyp placu ma 1 703 / 679 trójkątów. Kostka jest osobnym `paved_area` z `park_flush`. Materiał dachów w Grajewie używa istniejącej mapy blachy z mniejszym połyskiem.
+
+Końce LOD przy `lodBias=1` wynoszą 70 / 280 / 20 000 m dla kościoła, 55 / 450 m dla dzwonnicy oraz 45 / 160 m dla placu. Polityka Unity i estymator GIS używają tych samych progów. Próba izolowana potwierdza wstawienie trzech instancji. Odbiór dojazdów pozostaje na falę 21. [Rejestr pomiarów i fotografii](../../art-source/world/landmarks/grajewo_church/REFERENCJE.md).
+
+## Dopisek s25 — kościół i dzwonnica w Korycinie (dk8-korycin-17)
+
+Dwa wpisy `hero_building` osadzają obiekty na NMT z zachowaniem obrysów i kolizji BDOT10k. Zachodni mur na podstawie `w495563771` używa profilu `korycin_fieldstone`. Przebieg jest zadany w `dims.json`, generator próbkuje wysokość i odejmuje zachodni fragment od ogrodzenia regułowego. Szczegóły nadziemne są odtwarzalne z generatora Blendera.
+
+Granice przy `lodBias=1` to 95 / 320 / 20 000 m dla kościoła i 60 / 220 / 450 m dla dzwonnicy. W LOD0 iglice są ażurowe i zachowują prześwity. Przegląd osadzenia na docelowej niwelecie odbędzie się przy fali 23. [Rejestr pomiarów i fotografii](../../art-source/world/landmarks/korycin_church/REFERENCJE.md).
+
+## Dopisek s25 — kościół św. Agnieszki w Goniądzu (dw670-02)
+
+Override `hero_building` zachowuje obrys i kolizję BDOT10k, a osadzenie instancji wyznacza NMT. Trzy autorskie siatki zachowują oba hełmy, kalenicę, sygnaturkę oraz boczną kaplicę. Dwa wyższe LOD-y dodają okulusy i gzymsy, najbliższy także stolarkę oraz cokół. Końce LOD to 65 / 240 / 20 000 m przy `lodBias=1`. Przy High `lodBias=1,5` przejścia wypadają na 97,5 i 360 m. LOD0 i LOD1 rzucają cienie. GIS i Unity używają tych samych progów.
+
+Lokalna próba High clear/overcast potwierdziła 1579 tris z bliska, 1020 tris z 300 m i 238 tris z najbliższego punktu osi DW670 (453,64 m od kotwicy, 433,28 m od obrysu). Widok z docelowego kafla z roślinnością do odbioru w fali 24. [Źródła i polecenia odtworzenia](../../art-source/world/landmarks/goniadz_church/REFERENCJE.md).

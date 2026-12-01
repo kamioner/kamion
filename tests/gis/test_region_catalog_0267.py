@@ -104,9 +104,9 @@ def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypat
             rid = row["id"]
             scenes = mod.SCENES / rid
             scenes.mkdir(parents=True)
-            (scenes / f"World_{rid}.unity").touch()
+            (scenes / f"World_{rid}.unity").write_text("%YAML 1.1", encoding="utf-8")
             if rid != last:
-                (scenes / f"World_{rid}_Tile.unity").touch()
+                (scenes / f"World_{rid}_Tile.unity").write_text("%YAML 1.1", encoding="utf-8")
             folder = mod.REGIONS / rid
             folder.mkdir()
             (folder / "roads.graph.json").write_text('{"nodes":[{"id":1,"boundary":true}]}', encoding="utf-8")
@@ -121,7 +121,13 @@ def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypat
         with pytest.raises(SystemExit, match=f"World_{last}_Tile"):
             mod.main(args)
         assert path.read_bytes() == before
-        (mod.SCENES / last / f"World_{last}_Tile.unity").touch()
+        for suffix in ("_Tile", ""):
+            scene = mod.SCENES / last / f"World_{last}{suffix}.unity"
+            scene.write_bytes(b"")
+            with pytest.raises(SystemExit, match=f"pusta.*{scene.name}"):
+                mod.main(args)
+            assert path.read_bytes() == before
+            scene.write_text("%YAML 1.1", encoding="utf-8")
         with pytest.raises(SystemExit, match="route_start.json"):
             mod.main(args)
         assert path.read_bytes() == before

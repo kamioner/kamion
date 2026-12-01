@@ -193,10 +193,11 @@ def test_real_side_fails_agree_on_the_seam(real, pair):
     assert s["fail"] == 0, [(rd["osm_way"], r["param"]) for rd in s["roads"] for r in rd["rows"] if r["status"] == "FAIL"]
 
 
-def test_real_generator_and_qa_agree(real):
+def test_real_generator_and_qa_agree(real, reuse_nominal_seams):
     """pipeline.build's planner (ST.plan_sides_region: every tile reads the neighbours' files) gives the same fixes
     as the QA tool for these tiles."""
-    for tid in ("bialystok-kleeberga", "bialystok-industrial-c"):
-        fixes = ST.plan_sides_region(tid)
-        mine = [(f.chain, f.end, f.side, f.want.cat) for f in fixes if f.neighbour == "bialystok-maczka"]
-        assert mine, tid
+    with reuse_nominal_seams():
+        for tid in ("bialystok-kleeberga", "bialystok-industrial-c"):
+            fixes = ST.plan_sides_region(tid)
+            mine = [(f.chain, f.end, f.side, f.want.cat) for f in fixes if f.neighbour == "bialystok-maczka"]
+            assert mine, tid

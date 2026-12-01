@@ -1,0 +1,12 @@
+Budżety GIS
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+...............................................................          [100%]
+63 passed in 89.04s (0:01:29)
+Kod wyjścia 0.
+
+Runner nawigacji
+dotnet test tools/nav-runner/Tests/Tests.csproj --nologo
+Zbudowano NavRunner.Sim.dll i Tests.dll dla net8.0.
+xUnit: Skipping: Tests (could not load dependent assembly 'Tests').
+Zasady kontroli aplikacji zablokowały ten plik. (0x800711C7)
+Nie wykryto testów. Kod wyjścia 0; brak wykonanych testów.

@@ -647,8 +647,11 @@ def _bdot_layer_file(teryt: str, layer: str) -> Path | None:
             return None
         dest = gdir / Path(name).name
         if not dest.exists():
+            from sources import atomic_output
+
             gdir.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(zf.read(name))
+            with atomic_output(dest) as temp:
+                temp.write_bytes(zf.read(name))
     return dest
 
 
@@ -1137,7 +1140,10 @@ def extract_ring_gis(region_id: str, ox: float, oy: float, half: float = 1024.0)
     # ADR 0173: no wall-clock time in the cache (byte-identical derived world between two runs); time goes to stdout
     print(f"[far_field] GIS extraction {time.time() - t0:.1f} s")
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_path.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True), encoding="utf-8", newline="\n")
+    from sources import atomic_output
+
+    with atomic_output(cache_path) as temp:
+        temp.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True), encoding="utf-8", newline="\n")
     return data
 
 

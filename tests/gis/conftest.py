@@ -11,6 +11,9 @@ from __future__ import annotations
 
 import json
 import sys
+from contextlib import contextmanager
+from copy import deepcopy
+from functools import lru_cache
 from pathlib import Path
 
 import pytest
@@ -20,6 +23,54 @@ sys.path.insert(0, str(REPO / "tools" / "worldgen"))
 
 REGION_ID = "bialystok-industrial-c"
 REGION_DIR = REPO / "Data" / "Regions" / REGION_ID
+
+
+def _file_version(path):
+    try:
+        stat = path.stat()
+    except FileNotFoundError:
+        return None
+    return stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
+@pytest.fixture(scope="session")
+def read_generated_json():
+    """Share read-only manifests and QA reports among tests that opt in."""
+    @lru_cache(maxsize=16)
+    def read(path, version):
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def current(path):
+        return read(path, _file_version(path))
+
+    return current
+
+
+@pytest.fixture(scope="session")
+def reuse_nominal_seams():
+    """Reuse nominal seam inputs within explicit road-stage integration checks."""
+    from roads import pipeline, seam_taper, standards
+
+    original = seam_taper.region_nominal_sides
+    inputs = ("region.yaml", "roads.graph.json", "overrides.yaml", "generated/osm_context.json",
+              "generated/streetscape_sources.json", *pipeline.GENERATED_OVERRIDES)
+
+    @lru_cache(maxsize=64)
+    def compute(region_id, root, lane_widening, versions):
+        return original(region_id, root)
+
+    def nominal_sides(region_id, regions=None):
+        root = regions or seam_taper.REGIONS
+        versions = tuple(_file_version(root / region_id / name) for name in inputs)
+        return deepcopy(compute(region_id, root, standards.GAMEPLAY_LANE_WIDEN_M, versions))
+
+    @contextmanager
+    def reuse():
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(seam_taper, "region_nominal_sides", nominal_sides)
+            yield
+
+    return reuse
 
 
 @pytest.fixture(scope="session")
@@ -45,12 +96,13 @@ def buildings_fc():
 
 
 @pytest.fixture(scope="session")
-def piers_check():
+def piers_check(reuse_nominal_seams):
     """(report, world) of tools/worldgen/qa/check_piers_vs_roads.py for the default region: the road stage of the
     generator on a flat ground model. No Data/raw, no Unity; about 100 s, once per session (ADR 0198 / 0226)."""
     sys.path.insert(0, str(REPO / "tools" / "worldgen" / "qa"))
     import check_piers_vs_roads as K
-    return K.check(REGION_ID)
+    with reuse_nominal_seams():
+        return K.check(REGION_ID)
 
 
 def raw_available() -> bool:

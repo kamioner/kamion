@@ -1,0 +1,84 @@
+{
+  "axis": {
+    "origin_en": [
+      72.2,
+      399.1
+    ],
+    "u": [
+      0.9873,
+      0.1589
+    ]
+  },
+  "floor_above_ground_m": 0.06,
+  "min_plinth_depth_m": 1.65,
+  "budget": [
+    6800,
+    1700,
+    230
+  ],
+  "authored_overrides": {
+    "nave_eave_m": 14.08,
+    "nave_ridge_m": 22.83,
+    "transept_ridge_m": 17.98,
+    "chancel_ridge_m": 18.13,
+    "tower_stages_m": [
+      14.08,
+      24.8,
+      34.0,
+      38.3,
+      40.3
+    ],
+    "spire_tip_m": 51.8,
+    "cross_top_m": 53.0
+  },
+  "confidence": "BDOT10k and LoD2 bound the plan and principal roofs. Tower stages and cross height are WORKING_VALUE from the side silhouette and historical 55 m, see REFERENCJE.md.",
+  "fence": {
+    "profile": "korycin_fieldstone",
+    "bay": 2.8,
+    "h": 1.1,
+    "lines_uv": [
+      [
+        [
+          -13.409,
+          -23.214
+        ],
+        [
+          -14.573,
+          -4.015
+        ]
+      ],
+      [
+        [
+          -15.001,
+          1.695
+        ],
+        [
+          -18.148,
+          18.772
+        ],
+        [
+          -25.435,
+          19.874
+        ],
+        [
+          -24.883,
+          29.094
+        ],
+        [
+          -7.927,
+          54.522
+        ]
+      ]
+    ],
+    "opening_uv": [
+      [
+        -14.573,
+        -4.015
+      ],
+      [
+        -15.001,
+        1.695
+      ]
+    ]
+  }
+}

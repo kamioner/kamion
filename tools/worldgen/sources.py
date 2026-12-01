@@ -14,7 +14,9 @@ import hashlib
 import json
 import os
 import time
+from contextlib import contextmanager
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import requests
 
@@ -32,6 +34,18 @@ def sha256_of(path: Path) -> str:
         for chunk in iter(lambda: f.read(CHUNK), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+@contextmanager
+def atomic_output(path: Path):
+    """Write in the destination directory and publish only a completed file."""
+    with NamedTemporaryFile(dir=path.parent, suffix=path.suffix, delete=False) as handle:
+        temp = Path(handle.name)
+    try:
+        yield temp
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def rel(path: Path) -> str:

@@ -131,7 +131,10 @@ def cached_citygml(zpath: Path, bbox, lod: int, cache_dir: Path, sha: str) -> di
     print(f"[buildings] parsing {zpath.name} (LoD{lod}) for tile")
     res = parse_citygml_zip(zpath, bbox, lod)
     cache_dir.mkdir(parents=True, exist_ok=True)
-    p.write_bytes(pickle.dumps(res))
+    from sources import atomic_output
+
+    with atomic_output(p) as temp, temp.open("wb") as stream:
+        pickle.dump(res, stream)
     return res
 
 

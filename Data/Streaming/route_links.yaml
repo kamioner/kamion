@@ -232,6 +232,198 @@ links:
     end_epsg2180: [777135.11, 599295.0]   # boundary node of way 876126468 (DK8 northbound) on the 01 | 02 seam
     tail_to: route:dk8-wasilkow-02
     note: "DK8 northbound through dk8-wasilkow-01, lane shift onto the dk8-wasilkow-02 route entry before the seam"
+  # Wave 19, Data/Plans/d67-etap1/szwy.csv. Coordinates are effective graph nodes (EPSG:2180).
+  # DW669 uses separate one-way carriageways, including both DW678 connections in Krywlany.
+  - id: dw669-nzs-s
+    tile: bialystok-knyszynska
+    destination: dw669-to-krywlany
+    end_epsg2180: [772590.310, 595199.000]
+    replaces_route: bialystok-knyszynska
+  - id: dw669-nzs-porosly
+    tile: bialystok-porosly
+    destination: dw669-to-krywlany
+    start_epsg2180: [772590.310, 595199.000]
+    end_epsg2180: [772875.000, 594672.813]
+    tail_to: route:dw669-bacieczki
+  # The control routes of Starosielce and Wiadukt snap intermediate waypoints to the opposite carriageway.
+  # The through links follow the directed DW669/DW678 graph between the measured boundary nodes.
+  - id: dw669-starosielce-s
+    tile: dw669-starosielce
+    destination: dw669-to-krywlany
+    replaces_route: dw669-starosielce
+    end_epsg2180: [774480.218, 591103.000]
+  # North and east approaches to the corner have different lane offsets across the tiles.
+  - id: dw669-paderewskiego-e
+    tile: dw669-paderewskiego
+    destination: dw669-to-krywlany
+    replaces_route: dw669-paderewskiego
+    end_epsg2180: [774923.000, 590751.104]
+    via_epsg2180: [[774539.876, 591056.533], [774811.194, 590844.858]]
+    head_from: link:dw669-starosielce-s
+    tail_to: route:dw669-wiadukt
+  - id: dw669-wiadukt-e
+    tile: dw669-wiadukt
+    destination: dw669-to-krywlany
+    replaces_route: dw669-wiadukt
+    end_epsg2180: [776971.000, 589730.175]
+  - id: dw669-ciolkowskiego-e
+    tile: bialystok-krywlany
+    destination: dw669-to-krywlany
+    start_epsg2180: [776971.000, 589730.175]
+    end_epsg2180: [777334.429, 589964.428]
+    head_from: link:dw669-wiadukt-e
+  - id: dw669-ciolkowskiego-w
+    tile: bialystok-krywlany
+    destination: dw669-to-knyszynska
+    end_epsg2180: [776971.000, 589744.393]
+    replaces_route: bialystok-krywlany
+  - id: dw669-wiadukt-w
+    tile: dw669-wiadukt
+    destination: dw669-to-knyszynska
+    start_epsg2180: [776971.000, 589744.393]
+    end_epsg2180: [774923.000, 590767.515]
+  - id: dw669-paderewskiego-n
+    tile: dw669-paderewskiego
+    destination: dw669-to-knyszynska
+    start_epsg2180: [774923.000, 590767.515]
+    end_epsg2180: [774499.655, 591103.000]
+  - id: dw669-starosielce-n
+    tile: dw669-starosielce
+    destination: dw669-to-knyszynska
+    start_epsg2180: [774499.655, 591103.000]
+    end_epsg2180: [773413.658, 593151.000]
+    head_from: link:dw669-paderewskiego-n
+  - id: dw669-bacieczki-w
+    tile: dw669-bacieczki
+    destination: dw669-to-knyszynska
+    start_epsg2180: [773413.658, 593151.000]
+    end_epsg2180: [772875.000, 594700.526]
+  - id: dw669-porosly-n
+    tile: bialystok-porosly
+    destination: dw669-to-knyszynska
+    start_epsg2180: [772875.000, 594700.526]
+    end_epsg2180: [772604.746, 595199.000]
+  - id: dw669-knyszynska-n
+    tile: bialystok-knyszynska
+    destination: dw669-to-knyszynska
+    start_epsg2180: [772604.746, 595199.000]
+    end_epsg2180: [772533.966, 595342.608]
+    head_from: link:dw669-porosly-n
+  # Westbound S8 uses the exit ramp on way 183381874, then crosses the same tile edge
+  # on DW671 (way 97647194). Eastbound S8 uses the on-ramp on way 183381878.
+  # The Tykocin leg follows DW671 around Rynek and stops on Puchalskiego south of the Narew bridge.
+  - id: s8-06-to-07
+    tile: s8-06
+    destination: s8
+    end_epsg2180: [758539.000, 594808.739]
+    replaces_route: s8-06
+    head_from: route:s8-05
+    tail_to: route:s8-07
+  - id: s8-09-to-10
+    tile: s8-09
+    destination: s8
+    end_epsg2180: [753509.549, 593151.000]
+    replaces_route: s8-09
+    head_from: route:s8-08
+    tail_to: route:s8-10
+    # Swept-path GLB check: hold off the outside edge at the widening before the junction.
+    swing:
+      - {near_epsg2180: [753757.586, 593235.913], left_m: 2.0, half_m: 32.0}
+  - id: s8-11-to-jezewo-ramp
+    tile: s8-11
+    destination: s8
+    end_epsg2180: [750347.000, 592337.843]
+    replaces_route: s8-11
+    tail_to: route:s8-12
+  - id: s8-11-dw671-n
+    tile: s8-11
+    destination: s8
+    start_epsg2180: [750347.000, 592778.835]
+    end_epsg2180: [750431.766, 593151.000]
+    head_from: route:s8-12
+    tail_to: route:dw671-jezewo-01
+  - id: tykocin-south-bank
+    tile: tykocin
+    destination: s8
+    start_epsg2180: [751346.682, 599295.000]
+    end_epsg2180: [751887.589, 600272.528]
+    head_from: route:dw671-jezewo-03
+    via_epsg2180: [[751530.736, 599851.592], [751563.293, 600180.414], [751806.787, 600211.932], [751892.770, 600222.959]]
+    # Swept-path GLB check: allow the trailer to make the DW671 corner onto Zlota.
+    swing:
+      - {near_epsg2180: [751559.070, 600177.804], left_m: 1.0, half_m: 18.0}
+  - id: tykocin-south-bank-to-jezewo
+    tile: tykocin
+    destination: s8-east
+    start_epsg2180: [751887.589, 600272.528]
+    end_epsg2180: [751346.682, 599295.000]
+    via_epsg2180: [[751892.770, 600222.959], [751806.787, 600211.932], [751563.293, 600180.414], [751530.736, 599851.592]]
+    # Swept-path GLB check: turn from Puchalskiego onto Rynek, then onto Sokolowska.
+    swing:
+      - {near_epsg2180: [751883.622, 600223.588], left_m: 1.0, half_m: 18.0}
+      - {near_epsg2180: [751528.326, 599852.120], left_m: 1.2, half_m: 18.0}
+  - id: dw671-jezewo-03-s
+    tile: dw671-jezewo-03
+    destination: s8-east
+    start_epsg2180: [751346.682, 599295.000]
+    end_epsg2180: [750985.419, 597247.000]
+  - id: dw671-jezewo-02-s
+    tile: dw671-jezewo-02
+    destination: s8-east
+    start_epsg2180: [750985.419, 597247.000]
+    end_epsg2180: [750990.060, 595199.000]
+  - id: dw671-jezewo-01-s
+    tile: dw671-jezewo-01
+    destination: s8-east
+    start_epsg2180: [750990.060, 595199.000]
+    end_epsg2180: [750431.766, 593151.000]
+  - id: s8-11-dw671-w
+    tile: s8-11
+    destination: s8-east
+    start_epsg2180: [750431.766, 593151.000]
+    end_epsg2180: [750347.000, 592778.835]
+  - id: s8-12-dw671-to-s8-ramp
+    tile: s8-12
+    destination: s8-east
+    start_epsg2180: [750347.000, 592778.835]
+    end_epsg2180: [750347.000, 592323.467]
+  - id: s8-11-to-s8-east
+    tile: s8-11
+    destination: s8-east
+    start_epsg2180: [750347.000, 592323.467]
+    end_epsg2180: [752395.000, 592773.421]
+  - id: s8-10-e
+    tile: s8-10
+    destination: s8-east
+    start_epsg2180: [752395.000, 592773.421]
+    end_epsg2180: [753548.996, 593151.000]
+  - id: s8-09-e
+    tile: s8-09
+    destination: s8-east
+    start_epsg2180: [753548.996, 593151.000]
+    end_epsg2180: [754443.000, 593443.815]
+  - id: s8-08-e
+    tile: s8-08
+    destination: s8-east
+    start_epsg2180: [754443.000, 593443.815]
+    end_epsg2180: [756491.000, 594113.435]
+  - id: s8-07-e
+    tile: s8-07
+    destination: s8-east
+    start_epsg2180: [756491.000, 594113.435]
+    end_epsg2180: [758539.000, 594794.784]
+  - id: s8-06-e
+    tile: s8-06
+    destination: s8-east
+    start_epsg2180: [758539.000, 594794.784]
+    end_epsg2180: [759826.615, 595199.000]
+    head_from: link:s8-07-e
+  - id: s8-05-e
+    tile: s8-05
+    destination: s8-east
+    start_epsg2180: [759826.615, 595199.000]
+    end_epsg2180: [760587.000, 595446.005]
+    head_from: link:s8-06-e
 # Driving corridors as ordered tile lists (Bialystok -> Knyszyn -> Tykocin, owner request s23). The generator keeps the
 # prefix of tiles present in Data/Regions (main: up to dw671-tykocin-01; the ring branch world2-s23 adds
 # dw671-tykocin-02..09 and tykocin) and checks every consecutive pair: edge neighbours (N/E/S/W) and a route join
@@ -246,8 +438,56 @@ corridors:
   # ADR 0292: Bialystok C -> DK8 Kleeberga -> junction Bialystok Zachod -> S8 loop (`-route_to s8`)
   - id: bialystok-s8
     destination: s8
-    tiles: [bialystok-industrial-c, bialystok-maczka, bialystok-kleeberga, bialystok-knyszynska, bialystok-porosly,
-            dk8-s8-jeroniki, dk65-01, s8-01, s8-02, s8-03, s8-04, s8-05, s8-06, s8-07, s8-08, s8-09, s8-10, s8-11, s8-12]
+    tiles:
+      - bialystok-industrial-c
+      - bialystok-maczka
+      - bialystok-kleeberga
+      - bialystok-knyszynska
+      - bialystok-porosly
+      - dk8-s8-jeroniki
+      - dk65-01
+      - s8-01
+      - s8-02
+      - s8-03
+      - s8-04
+      - s8-05
+      - s8-06
+      - s8-07
+      - s8-08
+      - s8-09
+      - s8-10
+      - s8-11
+      - s8-12
+      - s8-11
+      - dw671-jezewo-01
+      - dw671-jezewo-02
+      - dw671-jezewo-03
+      - tykocin
+    paths:
+      - link:c-dk8-to-maczka
+      - route
+      - route
+      - link:knyszynska-kleeberga-s
+      - link:porosly-dk8-w
+      - link:jeroniki-dk8-to-s8
+      - link:dk65-01-s8-corner
+      - route
+      - route
+      - link:s8-03-to-s8-04
+      - route
+      - route
+      - link:s8-06-to-07
+      - route
+      - route
+      - link:s8-09-to-10
+      - route
+      - link:s8-11-to-jezewo-ramp
+      - route
+      - link:s8-11-dw671-n
+      - route
+      - route
+      - route
+      - link:tykocin-south-bank
   # D81: C -> wygoda -> bojary -> mickiewicza (ADR 0278 tiles 5-7). Ciolkowskiego leaves mickiewicza on the north seam
   # of bialystok-dojlidy, crosses the NW corner of Dojlidy (link dojlidy-ciolkowskiego-corner-to-krywlany, ~87 m) and
   # turns into bialystok-krywlany (ADR 0278 tile 4, krywlany-s24: rondo Wunschego, Dywizjonu 303, ~1205 m), then
@@ -258,8 +498,111 @@ corridors:
             bialystok-krywlany, bialystok-dojlidy]
   - id: s8-loop
     destination: s8
-    tiles: [dk65-01, s8-01, s8-02, s8-03, s8-04, s8-05, s8-06, s8-07, s8-08, s8-09, s8-10, s8-11, s8-12]
+    tiles:
+      - dk65-01
+      - s8-01
+      - s8-02
+      - s8-03
+      - s8-04
+      - s8-05
+      - s8-06
+      - s8-07
+      - s8-08
+      - s8-09
+      - s8-10
+      - s8-11
+      - s8-12
+      - s8-11
+      - dw671-jezewo-01
+      - dw671-jezewo-02
+      - dw671-jezewo-03
+      - tykocin
+    paths:
+      - link:dk65-01-s8-corner
+      - route
+      - route
+      - link:s8-03-to-s8-04
+      - route
+      - route
+      - link:s8-06-to-07
+      - route
+      - route
+      - link:s8-09-to-10
+      - route
+      - link:s8-11-to-jezewo-ramp
+      - route
+      - link:s8-11-dw671-n
+      - route
+      - route
+      - route
+      - link:tykocin-south-bank
   # s8-north-s24: C -> DK8 north -> junction Wasilkow (DK8 / DK19) -> DK8 towards Korycin (`-route_to wasilkow`)
   - id: bialystok-wasilkow
     destination: wasilkow
     tiles: [bialystok-industrial-c, dk8-wasilkow-01, dk8-wasilkow-02, dk8-wasilkow-03, dk8-korycin-01]
+  - id: dw669-krywlany
+    destination: dw669-to-krywlany
+    tiles:
+      - bialystok-knyszynska
+      - bialystok-porosly
+      - dw669-bacieczki
+      - dw669-starosielce
+      - dw669-paderewskiego
+      - dw669-wiadukt
+      - bialystok-krywlany
+    paths:
+      - link:dw669-nzs-s
+      - link:dw669-nzs-porosly
+      - route
+      - link:dw669-starosielce-s
+      - link:dw669-paderewskiego-e
+      - link:dw669-wiadukt-e
+      - link:dw669-ciolkowskiego-e
+  - id: dw669-knyszynska
+    destination: dw669-to-knyszynska
+    tiles:
+      - bialystok-krywlany
+      - dw669-wiadukt
+      - dw669-paderewskiego
+      - dw669-starosielce
+      - dw669-bacieczki
+      - bialystok-porosly
+      - bialystok-knyszynska
+    paths:
+      - link:dw669-ciolkowskiego-w
+      - link:dw669-wiadukt-w
+      - link:dw669-paderewskiego-n
+      - link:dw669-starosielce-n
+      - link:dw669-bacieczki-w
+      - link:dw669-porosly-n
+      - link:dw669-knyszynska-n
+  - id: s8-jezewo-east
+    destination: s8-east
+    tiles:
+      - tykocin
+      - dw671-jezewo-03
+      - dw671-jezewo-02
+      - dw671-jezewo-01
+      - s8-11
+      - s8-12
+      - s8-11
+      - s8-10
+      - s8-09
+      - s8-08
+      - s8-07
+      - s8-06
+      - s8-05
+    paths:
+      - link:tykocin-south-bank-to-jezewo
+      - link:dw671-jezewo-03-s
+      - link:dw671-jezewo-02-s
+      - link:dw671-jezewo-01-s
+      - link:s8-11-dw671-w
+      - link:s8-12-dw671-to-s8-ramp
+      - link:s8-11-to-s8-east
+      - link:s8-10-e
+      - link:s8-09-e
+      - link:s8-08-e
+      - link:s8-07-e
+      - link:s8-06-e
+      - link:s8-05-e

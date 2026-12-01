@@ -73,6 +73,12 @@ M = {
     # greys are light paints of LRV ~60, whites ~75-85 (WORKING_VALUE until the owner's photos)
     "reveal_plaster": {"color": [0.60, 0.59, 0.56], "rough": 0.85},
     "plaster_light": {"color": [0.52, 0.50, 0.46], "rough": 0.9, "texture_set": "plaster"},
+    # Supraśl, reference Commons 01/03/04. Tints are WORKING_VALUE.
+    "suprasl_lime": {"color": [0.64, 0.61, 0.55], "rough": 0.91, "texture_set": "plaster",
+                     "macro": [8.0, 0.12]},
+    "suprasl_zendrowka": {"color": [0.191, 0.083, 0.068], "rough": 0.9, "texture_set": "brick",
+                          "set_tile": True},
+    "suprasl_gilt": {"color": [0.54, 0.33, 0.09], "rough": 0.48},
     "plaster_grey": {"color": [0.62, 0.62, 0.61], "rough": 0.9, "texture_set": "plaster"},
     "plaster_beige": {"color": [0.50, 0.44, 0.34], "rough": 0.9, "texture_set": "plaster"},
     "plaster_cream": {"color": [0.55, 0.48, 0.33], "rough": 0.9, "texture_set": "plaster"},
@@ -561,6 +567,7 @@ M = {
     # BEGONIA tint, leaf = (0.03, 0.067, 0.018) - no grey-violet mix (WORKING_VALUE against Commons 01 / 08)
     "planter_flowers": {"color": [0.30, 0.07, 0.12], "rough": 0.95, "texture_set": "hedge_foliage", "facade_tint": True},
     "truss_steel": {"color": [0.40, 0.41, 0.41], "rough": 0.62, "metal": 0.15},
+    "bridge_steel_oxide": {"color": [0.17, 0.10, 0.066], "rough": 0.82, "metal": 0.12},
     # piers, abutments and footway slabs of the truss bridge: the precast-concrete modulation set projected in world
     # metres like bridge_concrete (viaduct_concrete carries the red cornice paint of the Andersa viaduct: r1 render)
     "truss_concrete": {"color": [0.27, 0.265, 0.25], "rough": 0.88, "surface": "concrete",
@@ -663,7 +670,7 @@ M = {
 # gamma-encoded so the shader multiplies by the linear colour of this table. Scoped to the building envelope (walls,
 # roofs, doors) - the materials this task renders and reviews; the other modulation materials keep the look they
 # were reviewed with until the lead switches the flag on globally (open point in the ADR).
-_TINT_LINEAR = ("plaster_", "plinth_", "panel_concrete", "brick_red", "chimney_brick", "hall_wall_", "hall_plinth",
+_TINT_LINEAR = ("plaster_", "plinth_", "panel_concrete", "brick_red", "chimney_brick", "hall_wall_", "hall_plinth", "suprasl_",
                 "roof_tiles_", "roof_metal_", "roof_sheet_", "wood_planks", "garage_door", "dock_door", "balcony_panel",
                 "log_wall_", "fieldstone_", "roof_shingles_", "roof_karp_", "roof_cement_")
 for _k, _v in M.items():
@@ -1118,3 +1125,67 @@ for _pk, _pv in M.items():
 M["reveal_plaster"]["facade_tint"] = True
 M["reveal_hall"]["facade_tint"] = True
 M["hall_flashing"]["facade_tint"] = True  # also the shopfront reveal; untouched vertices carry alpha 0
+
+# Matte graphite sheet on the Grajewo church and belfry. Same tiling maps as
+# the shared roof sheet, with lower specular response on the steep spire.
+M["grajewo_roof_graphite"] = {
+    "color": [0.061, 0.063, 0.066], "metal": 0.08, "rough": 0.72,
+    "set_metal": 0.08, "set_smooth": 0.48, "set_tile": True,
+    "sky_occ": SKY_OCC_STRUCT, "texture_set": "trapezoid_sheet",
+}
+M["grajewo_plaster"] = {
+    **M["plaster_yellow"], "color": [0.49, 0.365, 0.185],
+    "macro": [16.0, 0.08], "runoff": True, "splash_band": [0.35, 0.85, 1.0], "splash_h": 0.85,
+}
+M["grajewo_lamp_opal"] = {"color": [0.55, 0.51, 0.41], "rough": 0.56}
+
+# Site-specific bridge finishes (WORKING_VALUE from Commons). Keep shared
+# truss, viaduct and guardrail palettes stable.
+M.update({
+    "bokiny_rail_grey": {"color": [0.11, 0.12, 0.12], "rough": 0.82, "metal": 0.18},
+    "bokiny_handrail_oxide": {"color": [0.20, 0.093, 0.042], "rough": 0.86, "metal": 0.06},
+    "bokiny_joint_steel": {"color": [0.205, 0.20, 0.18], "rough": 0.72, "metal": 0.18},
+    "bokiny_joint_gap": {"color": [0.025, 0.024, 0.022], "rough": 0.94},
+    "bridge_concrete_formed": {"color": [0.235, 0.228, 0.214], "rough": 0.88, "surface": "concrete",
+                               "texture_set": "retaining_wall_cast", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+    "bridge_concrete_damp": {"color": [0.125, 0.121, 0.105], "rough": 0.92, "surface": "concrete",
+                              "texture_set": "retaining_wall_cast", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+    "bridge_concrete_revetment": {"color": [0.23, 0.224, 0.210], "rough": 0.89, "surface": "concrete",
+                                   "texture_set": "concrete_panels_wall", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+    "biebrza_rail_blue": {"color": [0.069, 0.126, 0.174], "rough": 0.79, "metal": 0.1},
+    "bridge_fascia_biebrza": {"color": [0.073, 0.12, 0.09], "rough": 0.83, "sky_occ": SKY_OCC_STRUCT},
+})
+
+# Korycin uses the existing tiled PBR sets with site-specific tones (WORKING_VALUE).
+M["korycin_brick"] = {
+    **M["brick_red"], "color": [0.38, 0.274, 0.144], "macro": [21.0, 0.11],
+    "rough": 0.89,
+}
+M["korycin_roof_zinc"] = {
+    "color": [0.35, 0.36, 0.37], "metal": 0.15, "rough": 0.58,
+    "set_metal": 0.15, "set_smooth": 0.43, "set_tile": True, "sky_occ": SKY_OCC_STRUCT,
+    "texture_set": "trapezoid_sheet", "tint_linear": True,
+}
+M["korycin_belfry_tiles"] = {
+    "color": [0.135, 0.126, 0.115], "rough": 0.84, "set_tile": True,
+    "sky_occ": SKY_OCC_STRUCT, "texture_set": "roof_zakladkowa", "tint_linear": True,
+}
+
+# Radule: local tints from the Commons references (WORKING_VALUE).
+M["radule_lime"] = {
+    **M["plaster_light"], "color": [0.76, 0.48, 0.33],
+    "macro": [18.0, 0.09], "runoff_strength": 0.32,
+}
+M["radule_ochre"] = {
+    **M["radule_lime"], "color": [0.43, 0.29, 0.15], "runoff": False,
+}
+M["radule_sheet"] = {
+    **M["grajewo_roof_graphite"], "color": [0.072, 0.079, 0.082],
+    "set_tile_m": [1.6, 2.0], "tint_linear": True,
+}
+M["radule_patina"] = {
+    "color": [0.039, 0.074, 0.058], "rough": 0.76, "metal": 0.17,
+}
+M["radule_lantern_glass"] = {
+    "color": [0.079, 0.061, 0.048], "rough": 0.52, "metal": 0.0,
+}

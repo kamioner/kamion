@@ -18,6 +18,10 @@ authored Blender asset placed as one point instance:
 
 Standalone (first build of an asset, flat ground from BDOT):
     uv run --project tools/worldgen python tools/worldgen/streetscape/hero_building.py --region <id> --override <override id>
+
+`kind: hero_prop` reuses the terrain-independent asset check and instance path
+for an authored point with no replaced BDOT footprint. Its origin comes from
+`dims.axis` and optional `collision_boxes_m` are centred on the same origin.
 """
 from __future__ import annotations
 
@@ -33,6 +37,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
 KIND = "hero_building"
+PROP_KIND = "hero_prop"
 SCHEMA = "truck-sim-pl/hero-building-spec/1"
 BLENDER_SCRIPTS = {"fire_station_jrg2": REPO / "tools" / "blender" / "world" / "landmarks" / "make_fire_station.py"}
 LOD_ENDS_M = [150.0, 450.0, 20000.0]     # at lodBias 1 (InstanceImporter.Policy / build_world.instance_ends)
@@ -73,7 +78,8 @@ def build_spec(region_id, o, footprints, zground) -> dict | None:
     """footprints: {building id: ring [[e, n], ...]} (region-local); zground(e, n) -> z."""
     asset = o["asset"]
     dims_p = asset_paths(asset)[0] / "dims.json"
-    if not dims_p.exists() or any(b not in footprints for b in o["buildings"]):
+    building_ids = [] if o.get("kind") == PROP_KIND else o["buildings"]
+    if not dims_p.exists() or any(b not in footprints for b in building_ids):
         return None
     dims = json.loads(dims_p.read_text(encoding="utf-8"))
     A = np.array(dims["axis"]["origin_en"], float)
@@ -88,8 +94,9 @@ def build_spec(region_id, o, footprints, zground) -> dict | None:
         e, n = en(p)
         return [_r(e), _r(n), _r(zground(e, n))]
 
-    rings = {b: [[_r(x), _r(y)] for x, y in footprints[b]] for b in o["buildings"]}
-    zg = [float(zground(x, y)) for b in o["buildings"][:1] for x, y in footprints[b]]
+    rings = {b: [[_r(x), _r(y)] for x, y in footprints[b]] for b in building_ids}
+    support = footprints[building_ids[0]] if building_ids else [A]
+    zg = [float(zground(x, y)) for x, y in support]
     floor = float(np.median(zg)) + dims["floor_above_ground_m"]
     fence = dims.get("fence", {})
     ground = {
@@ -98,6 +105,8 @@ def build_spec(region_id, o, footprints, zground) -> dict | None:
         "gate": [pz(p) for p in _subdivide(fence["gate_parked_uv"], fence.get("bay", 2.5))] if fence.get("gate_parked_uv") else [],
         "flagpoles": [pz(p) for p in dims.get("flagpoles", {}).get("uv", [])],
     }
+    if "gate_leaves_uv" in fence:
+        ground["gate_leaves"] = [[pz(p) for p in leaf] for leaf in fence["gate_leaves_uv"]]
     th = dims.get("thuja")
     shrubs = []
     if th:
@@ -115,14 +124,14 @@ def build_spec(region_id, o, footprints, zground) -> dict | None:
                         for k, it in enumerate(dims.get("spruce", {}).get("items", []))]
     return {
         "schema": SCHEMA, "id": o["id"], "asset": asset, "region": region_id,
-        "osm_way": o.get("osm_way"), "buildings": list(o["buildings"]),
+        "osm_way": o.get("osm_way"), "buildings": list(building_ids),
         "frame": "local E, N (EPSG:2180 minus region origin), U absolute EVRF2007; metres; dims in the building "
                  "frame (u, v, z above the floor) of dims.axis",
         "anchor": [_r(A[0]), _r(A[1]), _r(floor)],
         "footprints": rings, "ground": ground, "dims": dims, "lod_ends_m": LOD_ENDS_M,
-        "confidence": {"plan_and_heights": "BDOT10k footprint + GUGiK LoD2 roof planes: medium-high",
+        "confidence": dims.get("confidence", {"plan_and_heights": "BDOT10k footprint + GUGiK LoD2 roof planes: medium-high",
                        "facades": "by eye from CC0 / CC BY-SA photos (pattern only): medium for the street side, "
-                                  "low (WORKING_VALUE) for the yard sides"},
+                                  "low (WORKING_VALUE) for the yard sides"}),
     }
 
 
@@ -133,6 +142,36 @@ def _asset_meta(asset, sha):
     m = json.loads(meta.read_text(encoding="utf-8"))
     if m.get("spec_sha256") != sha:
         return None, "stale"
+    if m.get("glb_sha256") != hashlib.sha256(glb.read_bytes()).hexdigest():
+        return None, "glb_changed"
+    return m, "ok"
+
+
+def _terrain_independent_meta(asset, spec, *, is_prop=False):
+    """Validate an authored shell whose absolute height follows the terrain at placement time."""
+    import shapely
+
+    _, glb, meta = asset_paths(asset)
+    if not (glb.exists() and meta.exists()):
+        return None, "missing"
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    if m.get("dims_sha256") != _sha(spec["dims"]):
+        return None, "dims_changed"
+    outlines = list(spec["footprints"].values())
+    if is_prop:
+        if outlines or "footprint_local_en" in m:
+            return None, "unexpected_prop_footprint"
+    else:
+        if len(outlines) != 1 or "footprint_local_en" not in m:
+            return None, "missing_footprint"
+        surveyed = shapely.Polygon(m["footprint_local_en"])
+        current = shapely.Polygon(outlines[0])
+        # Allow coordinate rounding, closing vertex and ring orientation changes.
+        if not (current.is_valid and surveyed.is_valid and
+                current.buffer(0.02).covers(surveyed) and surveyed.buffer(0.02).covers(current)):
+            return None, "footprint_changed"
+    if spec["anchor"][2] - spec["ground"]["footprint_min"] > spec["dims"]["min_plinth_depth_m"]:
+        return None, "terrain_below_plinth"
     if m.get("glb_sha256") != hashlib.sha256(glb.read_bytes()).hexdigest():
         return None, "glb_changed"
     return m, "ok"
@@ -174,14 +213,23 @@ def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None)
     ox, oy = origin
     rings = {f["id"]: [[x - ox, y - oy] for x, y in f["geometry"]["coordinates"][0][0]] for f in fc["features"]}
     for o in overrides:
-        if o.get("kind") != KIND:
+        if o.get("kind") not in (KIND, PROP_KIND):
             continue
         spec = build_spec(region_id, o, rings, zground)
         if spec is None:
             rep["stale"].append({"id": o["id"], "why": "target building or dims.json missing"})
             continue
-        sp = write_spec(region_id, spec)
         sha = _sha(spec)
+        is_prop = o["kind"] == PROP_KIND
+        if is_prop or o.get("terrain_independent"):
+            meta, why = _terrain_independent_meta(o["asset"], spec, is_prop=is_prop)
+            if meta is None:
+                rep["stale"].append({"id": o["id"], "why": f"asset {why}"})
+                log("hero building", o["id"], "STALE:", why, "- generic geometry kept")
+            else:
+                out.append({"override": o, "spec": spec, "meta": meta, "sha": sha})
+            continue
+        sp = write_spec(region_id, spec)
         meta, why = _asset_meta(o["asset"], sha)
         if meta is None and why != "glb_changed" and rebuild_asset(o["asset"], sp, log):
             meta, why = _asset_meta(o["asset"], sha)
@@ -203,6 +251,19 @@ def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None)
 def targets(heroes) -> dict:
     """{building id: asset} of the buildings replaced by an asset."""
     return {b: h["spec"]["asset"] for h in heroes for b in h["spec"]["buildings"]}
+
+
+def passage_targets(heroes):
+    return {b for h in heroes if h["spec"]["dims"].get("collision_passage") for b in h["spec"]["buildings"]}
+
+
+def foundation_grade(e, n, z, footprint, floor, grading):
+    """Blend a bounded cut away from a foundation into the existing terrain."""
+    import shapely
+
+    weight = np.clip(1.0 - shapely.distance(shapely.points(e, n), footprint) / grading["shoulder_m"], 0, 1)
+    cut = np.clip(z - (floor - grading["reveal_m"]), 0, grading["max_cut_m"])
+    return z - cut * weight**2 * (3 - 2*weight)
 
 
 def keepout(heroes) -> list:
@@ -239,6 +300,31 @@ def fence_cut(heroes) -> list:
     return out
 
 
+def _masonry_wall(buf, lines, height, src):
+    """Plastered boundary wall with a ceramic coping, following the sampled terrain."""
+    from .buildings_mesh import Acc
+
+    acc = Acc()
+    up = np.array([0., 0., 1.])
+    for line in lines:
+        for a, b in zip(np.asarray(line)[:-1], np.asarray(line)[1:]):
+            axis = b - a
+            lateral = np.cross(up, axis)
+            if np.linalg.norm(lateral) < .05:
+                continue
+            lateral /= np.linalg.norm(lateral)
+            mid = (a + b) / 2
+            for layer in ("buildings", "buildings_low"):
+                acc.box(layer, "plaster_white", mid + up * (height / 2 - .18),
+                        axis / 2, lateral * .19, up * height / 2, skip=(1,))
+                acc.box(layer, "roof_tiles_red", mid + up * (height - .09),
+                        axis / 2, lateral * .235, up * .09, skip=(1,))
+    counts = {layer: sum(len(p[1]) for (lay, _), items in acc.d.items() if lay == layer for p in items)
+              for layer in ("buildings", "buildings_low")}
+    acc.flush(buf, src)
+    return {"lod0": counts["buildings"], "lod1": counts["buildings_low"]}
+
+
 def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
     """Add the instances and the fence collision. Returns {prototype: {tris_lod0, tris_lod1, tris_lod2}}."""
     from roads import meshing as M
@@ -250,9 +336,36 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
         name = meta["prototype"]
         instances.append({"p": name, "e": _r(a[0]), "n": _r(a[1]), "z": _r(a[2]), "yaw": 0.0,
                           "src": f"override:{o['id']}"})
-        tris[name] = {"tris_lod0": meta["tris"][0], "tris_lod1": meta["tris"][1], "tris_lod2": meta["tris"][2]}
+        tris[name] = {f"tris_lod{k}": int(count) for k, count in enumerate(meta["tris"])}
         nbox = 0
-        fh = spec["dims"].get("fence", {}).get("h", 1.6)
+        fence = spec["dims"].get("fence", {})
+        fh = fence.get("h", 1.6)
+        extra = {}
+        if fence.get("profile") == "grajewo_masonry":
+            from . import grajewo_fence
+
+            leaves = spec["ground"].get("gate_leaves", [])
+            extra["site_fence_tris"] = grajewo_fence.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence", leaves)
+        elif fence.get("profile") == "korycin_fieldstone":
+            from . import korycin_wall
+
+            extra["site_fence_tris"] = korycin_wall.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence", fh)
+        elif fence.get("profile") == "suprasl_masonry":
+            extra["site_fence_tris"] = _masonry_wall(buf, spec["ground"]["fence"], fh, f"hero:{o['id']}:fence")
+        if o.get("kind") == PROP_KIND and (boxes := spec["dims"].get("collision_boxes_m")):
+            u = np.asarray(spec["dims"]["axis"]["u"], float)
+            u /= np.linalg.norm(u)
+            for width, depth, bottom, top in boxes:
+                M.box(buf, "collision", "collision_building", a[:2], u, width / 2, depth / 2,
+                      a[2] + bottom, a[2] + top, f"hero:{o['id']}:prop")
+        if passage := spec["dims"].get("collision_passage"):
+            u = np.asarray(passage["axis_en"], float)
+            u /= np.linalg.norm(u)
+            v = np.array([-u[1], u[0]])
+            centre = np.asarray(a[:2]) + passage["centre_en_m"]
+            for x, y, width, depth, bottom, top in passage["boxes_uv_m"]:
+                M.box(buf, "collision", "collision_building", centre+x*u+y*v, u, width/2, depth/2,
+                      a[2]+bottom, a[2]+top, f"hero:{o['id']}:passage")
         for ln in spec["ground"]["fence"]:
             for p, q in zip(ln[:-1], ln[1:]):
                 p, q = np.array(p), np.array(q)
@@ -260,14 +373,15 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
                 L = float(np.linalg.norm(d))
                 if L < 0.05:
                     continue
-                M.box(buf, "collision", "collision_fence", (p[:2] + q[:2]) / 2, d / L, L / 2, 0.05,
+                M.box(buf, "collision", "collision_fence", (p[:2] + q[:2]) / 2, d / L, L / 2,
+                      0.24 if fence.get("profile") == "korycin_fieldstone" else 0.05,
                       min(p[2], q[2]) - 0.3, max(p[2], q[2]) + fh, f"hero:{o['id']}:fence")
                 nbox += 1
         rep["applied"].append({
             "id": o["id"], "asset": spec["asset"], "prototype": name, "spec_sha256": h["sha"],
             "glb_sha256": meta["glb_sha256"], "buildings": spec["buildings"], "anchor": a,
-            "tris": {f"lod{k}": int(meta["tris"][k]) for k in range(3)}, "materials": meta["materials"],
-            "fence_collision_boxes": nbox, "confidence": spec["confidence"]})
+            "tris": {f"lod{k}": int(count) for k, count in enumerate(meta["tris"])}, "materials": meta["materials"],
+            "fence_collision_boxes": nbox, "confidence": spec["confidence"], **extra})
         log(f"hero building {o['id']}: instance {name} at {a}, tris {meta['tris']}")
     return tris
 

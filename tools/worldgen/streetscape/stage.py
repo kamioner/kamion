@@ -128,7 +128,8 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     blds = BM.load(fc, w.origin, overrides,
                    hero={**HBD.targets(heroes), **KC.hero_targets(rid, fc), **KT.hero_targets(rid, fc),
                          **KMB.hero_targets(rid, fc), **KDK.hero_targets(rid, fc),
-                         **KLM.hero_targets(rid, fc)})
+                         **KLM.hero_targets(rid, fc)},
+                   hero_collision=HBD.passage_targets(heroes))
     yard_src = _yard_src(src, w.origin, overrides)
     yard_union = shapely.union_all([shapely.make_valid(p) for p in yard_src] + [roads_poly])
     brep = {}
@@ -222,6 +223,18 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         zc = PV.conform_park_flush(zc, pz, flush_mask, rmask | other_mask | deck_mask)
     bmask = PV.rasterize_polys([b["poly"] for b in blds], hf)
     zc = np.where(bmask & ~mask, np.minimum(zc, sm), zc)        # ground under buildings never above the floor
+    for hero in heroes:
+        grading = hero["override"].get("foundation_grading")
+        if not grading:
+            continue
+        spec = hero["spec"]
+        footprint = shapely.union_all([shapely.Polygon(ring) for ring in spec["footprints"].values()])
+        west, south, east, north = footprint.buffer(grading["shoulder_m"]).bounds
+        rows, cols = np.ogrid[:hf.z.shape[0], :hf.z.shape[1]]
+        e, n = hf.x0 + cols, hf.y1 - rows
+        near = (e >= west) & (e <= east) & (n >= south) & (n <= north) & ~mask & ~deck_mask
+        r, c = np.where(near)
+        zc[r, c] = HBD.foundation_grade(hf.x0 + c, hf.y1 - r, zc[r, c], footprint, spec["anchor"][2], grading)
     wkeep = np.zeros(mask.shape, bool)
     if getattr(w, "water", None) is not None:      # ADR 0210 (opt-in): river / pond bed, shallow banks, shore lip
         zc0 = zc

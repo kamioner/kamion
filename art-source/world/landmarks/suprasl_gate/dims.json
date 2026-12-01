@@ -1,0 +1,65 @@
+{
+  "axis": {
+    "origin_en": [
+      -866.95,
+      375.154
+    ],
+    "u": [
+      1,
+      0
+    ]
+  },
+  "floor_above_ground_m": 0.0,
+  "min_plinth_depth_m": 2.35,
+  "budget": [
+    2400,
+    600,
+    90
+  ],
+  "collision_passage": {
+    "centre_en_m": [0.893, -1.485],
+    "axis_en": [0.997, 0.081],
+    "confidence": "WORKING_VALUE based on the surveyed shell and authored arch profile",
+    "boxes_uv_m": [
+      [0, -4.74, 7.88, 6.18, -2.35, 9.40],
+      [0, 4.74, 7.88, 6.18, -2.35, 9.40],
+      [0, 0, 7.88, 3.30, 4.45, 9.40],
+      [0, 0, 7.88, 8.90, 9.40, 33.42]
+    ]
+  },
+  "confidence": {
+    "envelope": "BDOT10k / GUGiK LoD2, heights relative to ground",
+    "authored_overrides": "WORKING_VALUE based on Commons photographs 01–05. NMT ground sampled at build time."
+  },
+  "fence": {
+    "profile": "suprasl_masonry",
+    "h": 2.05,
+    "bay": 3.0,
+    "lines_uv": [
+      [
+        [
+          3.09,
+          6.685
+        ],
+        [
+          2.328,
+          17.246
+        ]
+      ],
+      [
+        [
+          5.504,
+          -19.735
+        ],
+        [
+          5.037,
+          -14.254
+        ],
+        [
+          4.5,
+          -9.044
+        ]
+      ]
+    ]
+  }
+}

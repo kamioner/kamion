@@ -622,6 +622,7 @@ REGIONS: dict[str, Region] = {
         bbox=(740107, 630015, 742155, 632063), origin=(741131, 631039),
         teryt_powiat="2008", teryt_powiat_extra=('2004',),
         status="WORKING_ASSUMPTION (etap 3, komórka (-18,17), powiaty: PRG)",
+        water=True,      # Biebrza below the authored DK65 and Osowiec railway spans.
     ),
     "dk65-grajewo-10": Region(
         id="dk65-grajewo-10", title="DK65 Mońki – Grajewo, odcinek 10", candidate="M_dk65_grajewo",

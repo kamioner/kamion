@@ -1,0 +1,61 @@
+overrides:
+  - id: suprasl-dw676-deck-edge-lines
+    target: {osm_way: [61216958]}
+    set: {edge_lines: both}  # WORKING_VALUE
+  - id: suprasl-dw676-tied-arch
+    kind: truss_bridge
+    target: {osm_way: [61216958]}
+    first_span_at: south
+    confidence: WORKING_VALUE
+    status_note: 'Oś OSM w61216958; układ 8 par wieszaków i 7 pól X z ortofoto; przekroje, strzałka i skrajnia WORKING_VALUE.'
+    spans:
+      - {length_m: 72.75, truss: false}
+    tied_arch:
+      arch_span_fraction: 0.75601375 # 55 m wg BDOT / 72,75 m osi OSM
+      arch_rise_m: 10.1
+      arch_width_m: 0.56
+      arch_depth_m: 0.68
+      headroom_m: 4.65
+      truss_out_m: 0.34
+      bottom_d_m: 0.85
+      landing_taper_m: 7.0
+      walk_out_m: 3.05 # pomost wschodni wg geometrii OSM w658394270; przekrój WORKING_VALUE
+  - id: suprasl-dw676-bridge-barrier
+    kind: bridge_style
+    target: {osm_way: [61216958]}
+    set: {barrier: wbeam, join_urban_walk: true}
+  - id: suprasl-monastery-church
+    kind: hero_building
+    asset: suprasl_church
+    terrain_independent: true
+    buildings: [bdot:2C9A9AB4-047E-0F0D-E053-CA2BA8C04DCD]
+  - id: suprasl-monastery-gate
+    kind: hero_building
+    asset: suprasl_gate
+    terrain_independent: true
+    buildings: [bdot:2C9A9AB3-D3E0-0F0D-E053-CA2BA8C04DCD]
+  - id: suprasl-monastery-sw
+    kind: hero_building
+    asset: suprasl_sw
+    terrain_independent: true
+    buildings: [bdot:2C9A9AB4-B948-0F0D-E053-CA2BA8C04DCD]
+  - id: suprasl-monastery-palace
+    kind: hero_building
+    asset: suprasl_palace
+    terrain_independent: true
+    buildings: [bdot:2C9A9AB3-C3A8-0F0D-E053-CA2BA8C04DCD]
+  - id: suprasl-monastery-north
+    kind: hero_building
+    asset: suprasl_north
+    terrain_independent: true
+    buildings: [bdot:2C9A9AB4-8908-0F0D-E053-CA2BA8C04DCD]
+  - id: suprasl-monastery-west
+    kind: hero_building
+    asset: suprasl_west
+    terrain_independent: true
+    buildings: [bdot:2C9A9AB3-F8A1-0F0D-E053-CA2BA8C04DCD]
+  - id: suprasl-monastery-theologian
+    kind: hero_building
+    asset: suprasl_theologian
+    terrain_independent: true
+    buildings: [bdot:2C9A9AB4-047D-0F0D-E053-CA2BA8C04DCD]

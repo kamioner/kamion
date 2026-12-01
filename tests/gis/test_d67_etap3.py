@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/worldgen"))
 from regions import REGIONS
 import regions
+from powiaty import powiaty_for_bbox, ring_bbox
 
 DATA = ROOT / "Data"
 PLAN = DATA / "Plans/d67-etap3"
@@ -91,6 +92,19 @@ def test_local_procurement():
         for year in sheet["lata_lokalne"].split():
             assert (sheet["produkt"], sheet["godło_1_5000"], year) in local_sheets
     packages = rows("paczki-powiatowe.csv")
+    products = {"bdot10k", "lod1-2024", "lod2-2017"}
+    for entry in rows("queue.csv"):
+        tile = REGIONS[entry["tile"]]
+        core = set(powiaty_for_bbox(tile.bbox)) | set(tile.powiaty)
+        ring = set(powiaty_for_bbox(ring_bbox(tile.origin)))
+        if tile.id in {"dk65-grajewo-22", "dk65-grajewo-23"}:
+            assert core == {"2004"}
+            assert ring == {"2004", "2805"}
+        expected = {(code, product, "kafel i far_field" if code in core else "far_field")
+                    for code in core | ring for product in products}
+        actual = [(row["teryt"], row["paczka"], row["zasięg"])
+                  for row in packages if row["region"] == tile.id]
+        assert len(actual) == len(expected) and set(actual) == expected
     for package in packages:
         assert package["status"] == "LOKALNIE"
         manifest = DATA / "SourceManifests" / f"gugik-{package['paczka']}-{package['teryt']}.json"

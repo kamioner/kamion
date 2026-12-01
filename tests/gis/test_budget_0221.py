@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import numpy as np
@@ -111,8 +110,8 @@ def _plane_hf():
     return SimpleNamespace(x0=-16.0, y1=48.0)
 
 
-def test_region_c_frame_budget_has_margin():
-    qa = json.loads((REPO / "Data/Regions/bialystok-industrial-c/generated/streetscape_qa.json").read_text(encoding="utf-8"))
+def test_region_c_frame_budget_has_margin(read_generated_json):
+    qa = read_generated_json(REPO / "Data/Regions/bialystok-industrial-c/generated/streetscape_qa.json")
     worst = max(qa["mesh_budget"]["frame_estimate"], key=lambda f: f["tris_high"])
     # ADR 0327: 1_990_000 -> 2_000_000 after the player measurement of build #5 (GPU p95 7.8 ms of 16.7 ms, High/60)
     assert worst["tris_high"] <= 2_000_000, (worst["camera"], worst["tris_high"])

@@ -23,6 +23,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -36,7 +38,7 @@ import osm_extract
 import regions
 import roadgraph
 import terrain
-from sources import MANIFEST_DIR, RAW_ROOT, REPO_ROOT, load_manifest, sha256_of, write_if_changed
+from sources import MANIFEST_DIR, RAW_ROOT, REPO_ROOT, atomic_output, load_manifest, sha256_of, write_if_changed
 
 REGIONS_DIR = REPO_ROOT / "Data" / "Regions"
 DERIVED = RAW_ROOT / "derived"
@@ -74,7 +76,9 @@ def extract_from_zip(zpath: Path, member_substr: str, out_dir: Path) -> Path:
         dest = out_dir / Path(name).name
         if not dest.exists():
             out_dir.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(zf.read(name))
+            import shutil
+            with atomic_output(dest) as tmp, zf.open(name) as src, tmp.open("wb") as stream:
+                shutil.copyfileobj(src, stream)
     return dest
 
 
@@ -151,29 +155,46 @@ def _as_epsg2180(srcs: list, vrts: list) -> list:
     return out
 
 
-def build_ortho(region, raw_dir: Path, orto_id: str) -> dict:
+def ortho_mask_coverage(sources, bounds, resolution=0.25):
+    from rasterio.merge import merge
+
+    def copy_valid(merged, new, merged_mask, new_mask, **_):
+        # Use the source mask for every RGB band, including valid black pixels.
+        valid = ~np.broadcast_to(new_mask, new.shape).any(axis=0)
+        merged[0, valid] = 1
+
+    coverage, _ = merge(sources, indexes=[1, 2, 3], output_count=1, bounds=bounds,
+                        res=resolution, nodata=0, dtype="uint8", method=copy_valid)
+    return int(coverage.size - np.count_nonzero(coverage)), coverage.size
+
+
+def build_ortho(region, raw_dir: Path, orto_id: str, audit_coverage: bool = False) -> dict:
     import rasterio
     from rasterio.merge import merge
     files = manifest_files(orto_id)
     out = raw_dir / "ortho_0p25m.tif"
     stamp = raw_dir / "ortho_0p25m.src"   # rebuild when the source manifest changes
     src_sha = sha256_of(MANIFEST_DIR / f"{orto_id}.json")
-    if out.exists() and (not stamp.exists() or stamp.read_text() != src_sha):
-        out.unlink()
+    stamp_value = src_sha + (":full-mask-v1" if audit_coverage else "")
     srcs = [rasterio.open(p) for p in sorted(files)]
     crs = {str(s.crs) for s in srcs}
     res = {s.res for s in srcs}
     vrts = []
     try:
-        if not out.exists():
-            mosaic, transform = merge(_as_epsg2180(srcs, vrts), bounds=region.bbox, res=0.25, nodata=0)
+        if not out.exists() or not stamp.exists() or stamp.read_text() != stamp_value:
+            aligned = _as_epsg2180(srcs, vrts)
+            if audit_coverage:
+                missing, total = ortho_mask_coverage(aligned, region.bbox)
+                if missing:
+                    raise ValueError(f"{region.id}: ORTO mask leaves {missing}/{total} pixels uncovered")
+            mosaic, transform = merge(aligned, bounds=region.bbox, res=0.25, nodata=0)
             prof = {"driver": "GTiff", "height": mosaic.shape[1], "width": mosaic.shape[2], "count": 3,
-                    "dtype": mosaic.dtype, "crs": srcs[0].crs, "transform": transform, "tiled": True,
+                    "dtype": mosaic.dtype, "crs": aligned[0].crs, "transform": transform, "tiled": True,
                     "blockxsize": 512, "blockysize": 512, "compress": "JPEG", "photometric": "YCBCR",
                     "jpeg_quality": 90}
-            with rasterio.open(out, "w", **prof) as dst:
+            with atomic_output(out) as tmp, rasterio.open(tmp, "w", **prof) as dst:
                 dst.write(mosaic[:3])
-            stamp.write_text(src_sha)
+            stamp.write_text(stamp_value)
         with rasterio.open(out) as o:
             shape, bounds = (o.width, o.height), list(o.bounds)
     finally:
@@ -182,6 +203,8 @@ def build_ortho(region, raw_dir: Path, orto_id: str) -> dict:
     return {"source_manifest": orto_id, "source_crs": sorted(crs), "source_res_m": sorted(res),
             "file": f"Data/raw/derived/{region.id}/{out.name}", "size_px": list(shape), "bounds": bounds,
             "res_m": 0.25, "sha256": sha256_of(out), "in_git": False,
+            **({"source_mask": {"missing_pixels": 0, "total_pixels": shape[0] * shape[1]}}
+               if audit_coverage else {}),
             "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"}
 
 
@@ -208,7 +231,16 @@ def main() -> None:
     ap.add_argument("--skip-ortho", action="store_true")
     ap.add_argument("--offline-index", action="store_true", help="use accepted regional datasets and check the 32 m plan margin")
     a = ap.parse_args()
+    if a.offline_index:
+        os.environ["KAMION_OFFLINE"] = "1"
     region = regions.get(a.region)
+    if a.offline_index:
+        from powiaty import powiaty_for_bbox
+
+        # Keep the primary county and add any extra county actually intersecting the tile.
+        extra = tuple(c for c in powiaty_for_bbox(region.bbox) if c not in region.powiaty)
+        if extra:
+            region = replace(region, teryt_powiat_extra=(*region.teryt_powiat_extra, *extra))
     out_dir = REGIONS_DIR / region.id
     raw_dir = DERIVED / region.id
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -310,7 +342,7 @@ def main() -> None:
     # --- ortho
     if not a.skip_ortho:
         print("[build] ortho")
-        ometa = build_ortho(region, raw_dir, orto_id)
+        ometa = build_ortho(region, raw_dir, orto_id, audit_coverage=a.offline_index)
         hashes["ortho.json"] = write_json(out_dir / "ortho.json", ometa)
 
     # --- region.yaml

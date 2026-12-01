@@ -19,6 +19,7 @@ if (((Import-Csv "$planDir/queue.csv").depends_on -join ',') -cne (($anchors + $
     ($seams.z -join ',') -cne ($route[0..16] -join ',') -or
     ($seams.do -join ',') -cne ($route[1..17] -join ',')) { throw 'Niespójna kolejka, szwy lub zestaw scen DK8 N.' }
 
-function Assert-Prepared {
-    if (!(Test-Path "$stateDir/prepare.done")) { throw 'Najpierw wykonaj prepare po odbiorze fali 22 i danych etapu 5.' }
-}
+$stage = 5
+$dependencyStages = @()
+$pilotTiles = @($tiles[0..1])
+. "$package/../regen-wave-20-s25/wave-runtime.ps1"

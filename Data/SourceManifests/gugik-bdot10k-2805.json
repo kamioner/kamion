@@ -1,0 +1,27 @@
+{
+  "id": "gugik-bdot10k-2805",
+  "name": "gugik-bdot10k-2805",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "BDOT10k",
+  "region": "powiat 2805",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/BDOT/WMS/PobieranieBDOT10k (GetFeatureInfo, layer Powiaty)",
+  "format": "GeoPackage in ZIP",
+  "crs": "EPSG:2180 (PL-1992)",
+  "scale": "1:10 000",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "Data/Plans/d67-etap3"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/28/2805_GPKG.zip",
+      "size_bytes": 52255079,
+      "local_path": "Data/raw/gugik-wave21/bdot10k-2805/2805_GPKG.zip",
+      "sha256": "612cc77f3435dadd5f694d06e2eab699b47d2c5b92c3df956438120c5505b1f2",
+      "downloaded_utc": "2026-12-01T09:23:50+00:00"
+    }
+  ]
+}

@@ -139,12 +139,20 @@ namespace Game.World.Import
             else if (proto.StartsWith("sign_gantry_") || proto.StartsWith("sign_cantilever_")) e = new[] { 100f, 800f };
             else if (proto.StartsWith("board_OB_")) e = new[] { 50f, 800f };
             else if (proto.StartsWith("plate_") || proto.StartsWith("board_") || proto.StartsWith("sign_") || proto.StartsWith("signal_")) e = new[] { 50f, 250f };
+            else if (proto.StartsWith("landmark_suprasl_")) e = new[] { 95f, 310f, 20000f };
             else if (proto.StartsWith("bus_shelter") || proto.EndsWith("_gate")) e = new[] { 60f, 300f };   // ADR 0162: BKM variants
             // Hero landmark assets (ADR 0067 viaduct, ADR 0070 fire station, ADR 0071 depot; art-source/world/landmarks):
             // LOD0 / LOD1 / silhouette, never culled. One line per asset family, most specific prefix first.
             else if (proto.StartsWith("landmark_depot")) e = new[] { 100f, 400f, 20000f };
             else if (proto.StartsWith("landmark_viaduct")) e = new[] { 90f, 300f, 20000f };
             else if (proto.StartsWith("landmark_fire_station")) e = new[] { 150f, 450f, 20000f };
+            else if (proto.StartsWith("landmark_radule_church")) e = new[] { 70f, 20000f };
+            else if (proto.StartsWith("landmark_grajewo_church")) e = new[] { 70f, 280f, 20000f };
+            else if (proto.StartsWith("landmark_grajewo_belfry")) e = new[] { 55f, 450f };
+            else if (proto.StartsWith("landmark_grajewo_square")) e = new[] { 45f, 160f };
+            else if (proto.StartsWith("landmark_korycin_church")) e = new[] { 95f, 320f, 20000f };
+            else if (proto.StartsWith("landmark_korycin_belfry")) e = new[] { 60f, 220f, 450f };
+            else if (proto.StartsWith("landmark_goniadz_church")) e = new[] { 65f, 240f, 20000f };
             // Landmarks (chimneys): visible across the district, never culled inside the far plane.
             else if (proto.StartsWith("landmark_")) e = new[] { 650f, 20000f };
             // Vehicles (ADR 0041 v4, REVIEW r6 W-N6): LOD switches x lodBias, cull FIXED at VehicleCullM on every tier
@@ -159,7 +167,10 @@ namespace Game.World.Import
             // Mirror: tools/worldgen/roads/build_world.py instance_ends() (frame estimate) - keep the two in sync.
             if (e.Length > lodCount) e = new[] { e[0] }.Concat(e.Skip(e.Length - lodCount + 1)).ToArray();
             // A hall shades the yard in front of it, a viaduct the road under it: LOD1 keeps casting (no pop at the LOD switch).
-            int shadows = proto.StartsWith("tree_") || proto.StartsWith("landmark_depot") || proto.StartsWith("landmark_viaduct") ? 0b011 : 0b001;
+            int shadows = proto.StartsWith("tree_") || proto.StartsWith("landmark_depot") ||
+                proto.StartsWith("landmark_viaduct") || proto.StartsWith("landmark_radule_church") ||
+                proto.StartsWith("landmark_grajewo_") || proto.StartsWith("landmark_korycin_") ||
+                proto.StartsWith("landmark_suprasl_") || proto.StartsWith("landmark_goniadz_church") ? 0b011 : 0b001;
             return (e.Take(lodCount).ToArray(), shadows);
         }
 

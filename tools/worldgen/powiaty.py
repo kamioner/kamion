@@ -11,7 +11,7 @@ Re-fetch (also to grow the AOI for a new region):
     uv run --project tools/worldgen python tools/worldgen/powiaty.py --fetch [--aoi 740000 575000 800000 635000]
     uv run --project tools/worldgen python tools/worldgen/powiaty.py --report        # every region: tile + ring
 
-A bbox that leaves the AOI raises (never a silent "no powiat").
+A bbox outside the AOI requires coverage by the checked local BDOT10k PRG supplement.
 """
 
 from __future__ import annotations
@@ -30,6 +30,7 @@ from shapely.geometry import Polygon, box, mapping, shape
 
 REPO = Path(__file__).resolve().parents[2]
 BOUNDARIES = REPO / "Data" / "Admin" / "powiaty_prg.geojson"
+BDOT_BOUNDARIES = REPO / "Data" / "Admin" / "powiaty_prg_bdot.geojson"
 MANIFEST = REPO / "Data" / "SourceManifests" / "gugik-prg-powiaty.json"
 WFS = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries"
 LAYER = "ms:A02_Granice_powiatow"
@@ -46,11 +47,13 @@ MS = "{http://mapserver.gis.umn.edu/mapserver}"
 def powiat_shares(bbox, boundaries: dict | None = None, aoi=None) -> dict[str, float]:
     """{teryt: share of the bbox area inside that powiat} for every powiat the bbox overlaps with positive area,
     ordered by share (desc), then code. bbox = (xmin, ymin, xmax, ymax) EPSG:2180."""
-    if boundaries is None:
-        aoi, boundaries = load()
     b = box(*bbox)
     if b.area <= 0:
         raise ValueError(f"empty bbox {bbox}")
+    if boundaries is None:
+        aoi, boundaries = load()
+        if not box(*aoi).covers(b) and BDOT_BOUNDARIES.exists():
+            return _extended_shares(b, aoi, boundaries)
     if aoi is not None and not box(*aoi).contains(b):
         raise ValueError(f"bbox {tuple(bbox)} leaves the powiat AOI {tuple(aoi)}: re-run "
                          f"`tools/worldgen/powiaty.py --fetch --aoi ...` with a larger AOI (ADR 0219)")
@@ -60,6 +63,28 @@ def powiat_shares(bbox, boundaries: dict | None = None, aoi=None) -> dict[str, f
         if a > 0.0:
             out[code] = a / b.area
     return dict(sorted(out.items(), key=lambda kv: (-round(kv[1], 9), kv[0])))
+
+
+@lru_cache(maxsize=1)
+def _bdot_extension():
+    doc = json.loads(BDOT_BOUNDARIES.read_text(encoding="utf-8"))
+    geometries = {f["properties"]["teryt"]: shape(f["geometry"]) for f in doc["features"]}
+    return geometries, shapely.union_all(list(geometries.values()))
+
+
+def _extended_shares(b, aoi, boundaries):
+    base = box(*aoi)
+    remainder = b.difference(base)
+    extra, coverage = _bdot_extension()
+    # Use the original PRG simplification tolerance for gaps between dated extracts.
+    uncovered = remainder.difference(base.union(coverage).buffer(SIMPLIFY_M))
+    if not uncovered.is_empty:
+        raise ValueError(f"PRG/BDOT: uncovered {uncovered.area:.0f} m², EPSG:2180 {uncovered.bounds}")
+    areas = {code: b.intersection(geom).area for code, geom in boundaries.items()}
+    for code, geom in extra.items():
+        areas[code] = areas.get(code, 0) + remainder.intersection(geom).area
+    return {code: area / b.area for code, area in sorted(areas.items(), key=lambda item: (-item[1], item[0]))
+            if area > 0}
 
 
 def powiaty_for_bbox(bbox, boundaries: dict | None = None, aoi=None) -> tuple[str, ...]:
