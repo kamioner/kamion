@@ -827,3 +827,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 GUGiK etap 5: audyt 17/17 bez luk przed naprawą; 21 testów etapu i 63 budżetowe PASS. Raport i dowody w artifacts/codex-gugik-etap5-s25.
 Następny krok lidera: git diff --stat d15187556^..codex-gugik-etap5-s25
+
+Poranny przegląd S25: dodano reprodukcje oferty ODbL, via między jezdniami i wejścia PBF. Dowód w przed.txt.
+Następnie: rg -n 'OpenStreetMap section' scripts/package-windows.py

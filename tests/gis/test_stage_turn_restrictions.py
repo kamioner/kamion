@@ -42,3 +42,32 @@ def test_restrictions(tile):
                 assert isinstance(row[key], list) and row[key]
                 assert all(type(value) is int and value > 0 for value in row[key])
         assert row["via_is_way"] == bool(row.get("via_ways"))
+
+
+@pytest.mark.parametrize("pinned", [False, True])
+def test_empty_extract_preserves_outputs(tmp_path, monkeypatch, pinned):
+    import sys
+    import osmium
+    from tools.worldgen.navgraph import build_stage_restrictions as stage
+
+    monkeypatch.setattr(stage.route, "REPO", tmp_path)
+    data = tmp_path / "Data"
+    manifest = data / "SourceManifests/osm-geofabrik-podlaskie.json"
+    manifest.parent.mkdir(parents=True)
+    for i in range(1, 7):
+        plan = data / "Plans" / f"d67-etap{i}"
+        plan.mkdir(parents=True)
+        (plan / "queue.csv").write_text(f"tile\ntile{i}\n")
+        tile = data / "Regions" / f"tile{i}"
+        tile.mkdir(parents=True)
+        (tile / "region.yaml").write_text("bbox: {xmin: 0, ymin: 0, xmax: 1, ymax: 1}")
+        (tile / "turn_restrictions.json").write_text("previous")
+    pbf = tmp_path / "wrong.osm.pbf"
+    osmium.SimpleWriter(str(pbf)).close()
+    monkeypatch.setattr(sys, "argv", ["extract", "--pbf", str(pbf)])
+    digest = stage.route._file_sha256(str(pbf)) if pinned else SOURCE["sha256"]
+    manifest.write_text(json.dumps({**SOURCE, "sha256": digest}))
+    with pytest.raises(ValueError, match="restrictions" if pinned else "SHA-256"):
+        stage.main()
+    outputs = list(data.glob("Regions/*/turn_restrictions.json"))
+    assert len(outputs) == 6 and all(p.read_bytes() == b"previous" for p in outputs)
