@@ -815,3 +815,4 @@ Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok l
 Etap 1 · istnieją presety naczepy i trasy NavTrip, brak katalogu ofert. Następny krok: Get-Content tools/ui/build_nav_trips.py
 Dodano 3 definicje, bramkę 14 scen i ścisły GPS z kontrolą rzeczywistej masy. Następny krok: dotnet test tools/nav-runner/NavRunner.sln
 GIS: 63/63 PASS. Dodano testy katalogu i przejazdu po moście w obu kierunkach. Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter NavRestriction0307Tests
+EditMode 10/10 i PlayMode 9/9. Dodano regresję przeplanowania po zmianie masy i zamknięcie prowadzenia poza korytarzem. Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavTripTests

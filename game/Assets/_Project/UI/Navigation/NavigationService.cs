@@ -206,6 +206,12 @@ namespace Game.UI.Navigation
             {
                 // ADR 0302: the trip keeps its goal - re-expressed in the new frame, nothing re-planned
                 m_Trip.SetCurrent(newRegionId);
+                if (m_Trip.Strict && m_Trip.Current < 0)
+                {
+                    EndTrip(true);
+                    LastStatus = PlanStatus.NoPath;
+                    return true;
+                }
                 SetTripPin();
                 // recomposed in the new frame (off the corridor too: the route stays drawn where it is)
                 if (m_Trip.Combined != null) m_Trip.Compose(AnchorX, AnchorY);

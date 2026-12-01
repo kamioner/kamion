@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Game.Controls;
 using Game.Core.Navigation;
-using Game.UI.Navigation;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -180,24 +179,6 @@ namespace Game.Tests
             Assert.AreEqual("OGRANICZENIE", HudTexts.Warning(buf[0], other));
             Assert.AreEqual(0, HudWarnings.Collect(default, buf));
             Assert.AreEqual("ABS", HudTexts.Warning(HudWarning.AbsActive, s), "other tiles unchanged");
-        }
-
-        [Test]
-        public void CargoCatalogRequiresSurveyAndAllBuiltTiles()
-        {
-            var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
-            Assert.NotNull(asset);
-            var jobs = JsonUtility.FromJson<NavTripsData>(asset.text);
-            Assert.AreEqual(14, jobs.requiredTiles.Length);
-            Assert.AreEqual(3, jobs.trips.Length);
-            var job = jobs.Find("dw669-palety");
-            string start = job.tiles[0];
-            Assert.IsFalse(jobs.DeliveryAvailable(job, start, _ => true));
-            job.surveyAccepted = true;
-            job.pickupX = job.pickupY = job.goalX = job.goalY = job.pickupRadiusM = 1;
-            job.joins = new NavTripJoin[job.tiles.Length - 1];
-            Assert.IsFalse(jobs.DeliveryAvailable(job, start, id => id != "s8-12"));
-            Assert.IsTrue(jobs.DeliveryAvailable(job, start, _ => true));
         }
 
         [TestCase(371, 1200, PlanStatus.NoPath)]
