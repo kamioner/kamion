@@ -815,3 +815,6 @@ Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok l
 
 Etap 5 GUGiK: stan wejściowy to 2/33 godła lokalne na produkt i brak trzech paczek dla 2011. Przeniesiono procedurę etapu 3 i zakres audytu na etap 5.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/pozyskaj.py
+
+GUGiK etap 5: skorowidz i HEAD potwierdzają 65 plików (2 561 624 614 B), w tym 31 brakujących NMT z 2025. Cztery zestawy budżetowe: 63 PASS.
+Następny krok po transferze: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/rejestry.py
