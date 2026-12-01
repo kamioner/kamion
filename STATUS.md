@@ -1195,3 +1195,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-radule-hero-s25 · weryfikacja i przekazanie
 - 74/74 pytest przez wgpy, w tym cztery wymagane bramki budżetowe. Ponowny eksport Blender 4.2.16 odtworzył ten sam SHA-256 GLB. Obejrzano 10 par PNG w Blenderze; odbiór High w Unity pozostaje do wykonania po imporcie s8-09.
 - Następny krok lidera po fali 20 i scaleniu: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-radule-hero-s25`, potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region s8-09`. Import i VQA według `artifacts/codex-radule-hero-s25/WYNIKI.md`.
+
+## codex-radule2-s25 · rozpoznanie
+- Obejrzano korektę rundy 1 oraz zdjęcie Commons. Zapisano bazowy GLB 3 119 / 1 185 tris. W świeżym worktree brakuje wypieczonych map High. Poprzedni podgląd Blendera przy braku map milcząco używał płaskich kolorów. Przekroje wnęk i dach zachowano jako podstawę rozbudowy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py --only plaster,brick,trapezoid_sheet,wood_siding,fieldstone,concrete_precast,paving_20x10_grey,parapet_runoff --tier High`
