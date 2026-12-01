@@ -1207,3 +1207,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-adr0231-seam-s25 · sprawdzenie regresji
 - ADR 0231 + etap 3: 38 PASS. Graf Mońki potwierdza way 98072434; próby odrzucają brak, zamianę ID, przesunięcie o 0,1 m i dodatkowe przecięcie. Obejrzano archiwum Mońki High clear/overcast z buildu #11.
 - Następny krok: `Get-Content artifacts/codex-adr0231-seam-s25/gis.txt -Tail 35` po zakończeniu bieżącego procesu pytest.
+
+## codex-adr0231-seam-s25 · pełny GIS
+- Pełna kolekcja 3826: 3791 PASS, 15 FAIL, 18 SKIP (12 przebudowujących kafel) i 2 XFAIL. Cztery bramki 69/69. Raport zawiera 15 przyczyn oraz pomiary szwów S8; wycofano efekt uboczny testu w metadanych igliwia (zmiana CRLF).
+- Następny krok lidera po fali 20: `git cherry-pick 7ae72c00c`, a po odbiorze fali 21 `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.seams --tiles monki,dk65-grajewo-01`.
