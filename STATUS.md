@@ -1183,3 +1183,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - GIS 165/165 z czterema bramkami, ponowienie Grajewa 16/16, EditMode Win64 2/2. Slot heavy zwolniony. Raport i dowody w artifacts/codex-heroes-fix-s25.
 - GLB i położenia 16 instancji zgodne przed/po. Obejrzano archiwum High clear/overcast. Bieżący visual-qa pełnych kafli UNVERIFIED w limicie Unity do testów.
 - Następny krok lidera po integracji: `pwsh scripts/visual-qa.ps1 -Scene World_dk65-grajewo-23_High -BuildTarget Win64 -Pc -Tier High -Lighting clear` oraz analogicznie dla overcast pod slotem heavy.
+
+## codex-w20-krtg-s25 · reprodukcja offline
+- Ścisły audyt zwrócił kod 1. Trzy relacje mają węzły via w kaflu, ale brakuje dróg 602250582 i 229332867. Dwie dalsze relacje raportowane jako obcięte.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w20-krtg-s25/inspect_osm.py`.
