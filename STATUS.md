@@ -959,3 +959,6 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill,t
 
 Visual-QA po poprawkach, PC High clear. Exit 0, PNG: 2.
 Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill,truck-front -Tier High -Pc -Lighting overcast -BuildTarget Win64 -OutputDir artifacts/codex-main-verify4-s25/po/overcast
+
+Visual-QA po poprawkach, PC High overcast. Exit 0, PNG: 2.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_region_catalog_0267.py
