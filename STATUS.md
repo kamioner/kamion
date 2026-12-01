@@ -845,3 +845,6 @@ Następnie: Get-Content artifacts/codex-review-dawn-fix-s25/po.txt -Tail 10
 
 Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/53 tras z identyczną sekwencją węzłów. Raport i dowody w artifacts/codex-review-dawn-fix-s25.
 Następny krok lidera: git diff main...codex-review-dawn-fix-s25
+
+Rozpoznano plany etapów 2–6 i wzorzec odbioru z etapu 1. Brak wygenerowanych scen świata w tym worktree.
+Następny krok: Get-Content Data/Plans/d67-etap*/szwy.csv
