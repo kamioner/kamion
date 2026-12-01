@@ -800,3 +800,5 @@ Następny krok lidera po przeglądzie: git cherry-pick 3ea95a864
 Grajewo NMT: bazowy audyt 368 luk, 68 składowych, maks. 9. Plan łączy roczniki 2022 i 2025. NASTĘPNY KROK: `rg 'N-34-94-D' Data/Plans/d67-etap3/cache.csv`.
 
 Grajewo: oba rastry 2022 mają NoData w punkcie kontrolnym. Pobrano dwa ASC 2025 z WFS GUGiK i zapisano SHA w manifeście. NASTĘPNY KROK: wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap3 --write
+
+Grajewo: weryfikacja wave_inputs SHA/rozmiaru i regeneracja indeksów etapu zakończone. Maska kafla z marginesem ma 0 luk. NASTĘPNY KROK: wgpy.cmd artifacts/codex-grajewo-nmt-s25/audit.py
