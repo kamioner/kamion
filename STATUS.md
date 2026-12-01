@@ -858,3 +858,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 Po zmianie przeszło 111 testów GIS, w tym 63 budżetowe. Wzmocniony test odróżnia robocze 90 od wartości OSM w regule B-33 i przechodzi 11/11. Trwa końcowe odtworzenie kartoteki i PNG na przypiętym PBF.
 Następnie: Get-Content artifacts/codex-maxspeed-etap-s25/pokrycie.csv
+
+Audyt zamknięty. Na czterech mostach DK65 (161,14 m, z czego 53,55 m wspólne z etapem 6) graf daje robocze 90 zamiast 50. Obejrzano PNG GIS przed/po. WYNIKI i dowody skopiowane do artifacts/codex-maxspeed-etap-s25 w katalogu głównym.
+Następny krok lidera po integracji: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-03
