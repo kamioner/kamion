@@ -1142,3 +1142,22 @@ M["korycin_belfry_tiles"] = {
     "color": [0.135, 0.126, 0.115], "rough": 0.84, "set_tile": True,
     "sky_occ": SKY_OCC_STRUCT, "texture_set": "roof_zakladkowa", "tint_linear": True,
 }
+
+# Radule: local tints from the Commons references (WORKING_VALUE).
+M["radule_lime"] = {
+    **M["plaster_light"], "color": [0.63, 0.49, 0.33],
+    "macro": [18.0, 0.09], "runoff_strength": 0.32,
+}
+M["radule_ochre"] = {
+    **M["radule_lime"], "color": [0.43, 0.29, 0.15], "runoff": False,
+}
+M["radule_sheet"] = {
+    **M["grajewo_roof_graphite"], "color": [0.072, 0.079, 0.082],
+    "set_tile_m": [1.6, 2.0], "tint_linear": True,
+}
+M["radule_patina"] = {
+    "color": [0.039, 0.074, 0.058], "rough": 0.76, "metal": 0.17,
+}
+M["radule_lantern_glass"] = {
+    "color": [0.079, 0.061, 0.048], "rough": 0.52, "metal": 0.0,
+}

@@ -993,3 +993,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-raduly-s25
 - Obejrzano krytykę, planszę SBS i zdjęcia Commons. Z logu R1 odczytano cel kamery 14 m i FOV 40°. `s8-09` ma status `definition_only`.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_radule_church.py`
+- Pierwszy eksport poprawionego wieńca i elewacji: 1303 / 1000 tris. Lokalne materiały korzystają z istniejących zestawów PBR.
+- Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity.log -Tail 40`
