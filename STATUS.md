@@ -913,3 +913,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-prg-wave21-s25 · pokrycie
 - Wspólny wycinek PRG WFS rozwiązał rozbieżności granic BDOT10k 2004 i 2805. Bramka counties dla 23 kafli przechodzi, rejestr paczek wzrósł z 78 do 96 wierszy.
 - Następny krok: `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_d67_etap3.py`.
+
+## codex-prg-wave21-s25 · odbiór wejść
+- PRG i paczki 23/23. Budżety 63/63, testy PRG i etapu 3 296/296. Audyt offline nadal zgłasza 10 map CC0 i dwa brakujące arkusze NMT. Raport i dowody w artifacts/codex-prg-wave21-s25.
+- Następny krok lidera po przeniesieniu Data/raw/gugik-wave21, uzupełnieniu wejść i odbiorze fali 20: `pwsh -NoProfile -File artifacts/regen-wave-21-s25/prepare.ps1 -Wave20Accepted`.
