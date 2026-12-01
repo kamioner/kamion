@@ -1,4 +1,4 @@
-param([ValidateSet("B","B3")] [string]$Budget="B", [switch]$UseImportedBojary)
+param([ValidateSet("B","B3","B31")] [string]$Budget="B", [switch]$UseImportedBojary)
 $ErrorActionPreference="Stop"
 . ./scripts/env.ps1
 $dir=Join-Path $RepoRoot "artifacts/codex-city-b3-s25"

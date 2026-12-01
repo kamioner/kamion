@@ -853,3 +853,5 @@ Wdrożono próbę B3 dla trzech scen High, włączaną przy imporcie. Następny 
 Cztery zestawy GIS: 63 passed. Przygotowano powtarzalny pomiar edytora. Następny krok (pod slotem heavy): pwsh artifacts/codex-city-b3-s25/porownanie.ps1 -Budget B -UseImportedBojary
 
 Wariant bazowy B: zapisano 6/6 kadrów 1920×1080 High i stats.txt. Następny krok: pwsh artifacts/codex-city-b3-s25/porownanie.ps1 -Budget B3
+
+Po B3: Bojary −62768 tris / −5 DC, Mączka 0, Mickiewicza −11271 / −1. Test B31 przesuwa tylko fasady z połowy na jedną trzecią pierwszego zakresu. Następny krok: pwsh artifacts/codex-city-b3-s25/porownanie.ps1 -Budget B31

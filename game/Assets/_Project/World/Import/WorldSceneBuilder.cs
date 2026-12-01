@@ -71,11 +71,11 @@ namespace Game.World.Import
             int colliders = 0;
             string budget = Game.Editor.Build.EditorTools.Arg("-cityBudget", "B");
             bool denseLod = k_DenseCityTiles.Contains(r.Region) && budget != "A";
-            bool earlyStreetCull = budget == "B3" && tier == "High" &&
+            bool earlyStreetCull = (budget == "B3" || budget == "B31") && tier == "High" &&
                 (r.Region == "bialystok-bojary" || r.Region == "bialystok-maczka" || r.Region == "bialystok-mickiewicza");
             foreach (var ch in r.Chunks)
             {
-                BuildChunk(ch, rootGo.transform, r, tier, denseLod, earlyStreetCull, ref colliders);
+                BuildChunk(ch, rootGo.transform, r, tier, denseLod, earlyStreetCull, earlyStreetCull && budget == "B31", ref colliders);
                 infos.Add(new WorldRegionRoot.ChunkInfo { id = ch.Id, minEN = ch.Min, maxEN = ch.Max, corridor = ch.Corridor, sha256 = ch.Sha256 });
             }
             root.chunks = infos.ToArray();
@@ -391,7 +391,7 @@ namespace Game.World.Import
         // plots (ADR 0124): kit geometry of the house plots (fences, gates, plants) - LOD0 / LOD1, shadow caster; with
         // plot_ground it is listed in PlotViewCull (shorter range in mirror cameras).
 
-        static void BuildChunk(RegionImporter.Chunk ch, Transform parent, RegionImporter.Result r, string tier, bool denseLod, bool earlyStreetCull, ref int colliders)
+        static void BuildChunk(RegionImporter.Chunk ch, Transform parent, RegionImporter.Result r, string tier, bool denseLod, bool earlyStreetCull, bool earlyFacades, ref int colliders)
         {
             var go = new GameObject("Chunk_" + ch.Id);
             go.transform.SetParent(parent, false);
@@ -428,9 +428,13 @@ namespace Game.World.Import
                 if (denseLod && i == 0 && (switchBuildings || earlyStreetCull))
                 {
                     // B3 shares the existing mid-span switch with street detail (ADR 0282).
-                    lods.Add(new LOD(H(half + r.LodSwitchM[1] * 0.5f), Renderers(names)));
+                    float streetHeight = H(half + r.LodSwitchM[1] * 0.5f);
+                    float facadeHeight = earlyFacades && switchBuildings ? H(half + r.LodSwitchM[1] / 3f) : streetHeight;
+                    lods.Add(new LOD(facadeHeight, Renderers(names)));
                     if (switchBuildings)
                         names = names.Select(n => n == "buildings" ? "buildings_lod1" : n);
+                    if (facadeHeight > streetHeight)
+                        lods.Add(new LOD(streetHeight, Renderers(names)));
                     if (earlyStreetCull)
                         names = names.Where(n => n != "plots" && n != "furniture");
                 }
