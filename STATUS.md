@@ -857,3 +857,7 @@ Następny krok: Get-Content game/Assets/_Project/UI/BootMenu.cs | Select-Object 
 Regiony Boot S25: grupy etap/korytarz w selektorze, lokalny licznik i osobny komunikat dla noStart. Zapisano kontrakt w ADR 0229. Unity UNVERIFIED.
 Następny krok: Get-Content tests/gis/test_region_catalog_0267.py
 
+
+Regiony Boot S25: 67 testów Python PASS, w tym 63 budżetowe. Dodano testy EditMode i PlayMode (UNVERIFIED). Katalog 54 → 54, 6/6 fal blokuje rejestrację bez scen.
+Następny krok: Get-Content artifacts/codex-region-ui-s25/katalog.txt, artifacts/codex-region-ui-s25/fale.txt, artifacts/codex-region-ui-s25/pytest.txt
+
