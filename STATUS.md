@@ -901,3 +901,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Weryfikacja końcowa: 30 wywołań -WhatIf, 26 skryptów bez błędu składni, 63 testy budżetowe i 77 testów celowanych. Próba na atrapach potwierdziła kolejność grafy → audyt → siatki → import. Raport i dowody skopiowano do głównego artifacts/codex-waves-fix-s25. Pełny przebieg czeka na wejścia wymienione w WYNIKI.md.
 Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł: pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted
+
+### codex-main-verify4-s25
+Punkt odniesienia 0f3585049 odpowiada lokalnemu main i obejmuje wskazane scalenia. Unity 6000.3.28f1. Przyjęto zakres playera Boot i DrivingLab do smoke testu.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64 -OutputDir artifacts/codex-main-verify4-s25/przed/clear
