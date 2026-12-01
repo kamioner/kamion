@@ -827,3 +827,6 @@ Następny krok po transferze: cmd /c C:\Users\matma\Documents\Claude\kamion\scri
 
 Odebrano NMT 44/44, ORTO 7/44. Audyt wszystkich 21 kafli z marginesem 32 m: zero brakujących węzłów przed naprawą.
 Następny krok po transferze ORTO i ZIP: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/nmpt.py
+
+Odebrano NMT i ORTO po 44/44 godeł oraz wszystkie 117 wierszy paczek. Ponownie obliczono SHA i sprawdzono CRC wszystkich 12 ZIP dla czterech powiatów.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/nmpt.py
