@@ -901,3 +901,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Weryfikacja końcowa: 30 wywołań -WhatIf, 26 skryptów bez błędu składni, 63 testy budżetowe i 77 testów celowanych. Próba na atrapach potwierdziła kolejność grafy → audyt → siatki → import. Raport i dowody skopiowano do głównego artifacts/codex-waves-fix-s25. Pełny przebieg czeka na wejścia wymienione w WYNIKI.md.
 Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł: pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted
+
+## codex-prg-wave21-s25 · rozpoznanie
+- PRG WFS GUGiK potwierdza w obwiedni luki powiat ełcki (2805) obok grajewskiego (2004). Audyt offline CC0 wykazał 10 braków z 80 plików.
+- Następny krok: pobranie nagłówków i paczek 2805 przez curl.exe z opendata.geoportal.gov.pl, potem wgpy.cmd -m tools.worldgen.extend_prg_bdot.
