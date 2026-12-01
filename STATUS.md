@@ -885,3 +885,6 @@ Następny krok: . ./scripts/env.ps1; Invoke-UnityBatch -LogFile artifacts/codex-
 
 Generator TRAKT zapisał lokalny prefab z identyfikatorem wymaganym przez DrivingLab. Generator zwrócił TRUCK_RESULT: OK.
 Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64
+
+Końcowy build Boot + DrivingLab Win64: Succeeded, errors=0, warnings=6, 0 ostrzeżeń HillRamp. Powtórzono i obejrzano rendery High clear/overcast z TRAKT. Raport i dowody skopiowano do głównego artifacts/codex-hillramp-s25.
+Następny krok lidera: git diff cf4fa04a5...codex-hillramp-s25
