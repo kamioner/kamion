@@ -1199,3 +1199,23 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration-s25 · preflight
 - Baza main 572e33534. Przeczytano reguły, ADR, sześć raportów źródłowych i przeglądy lidera. Brak Library. Bez Unity i regeneracji.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis
+
+## codex-dw669-wall-s25 · diagnoza archiwum fali 19
+- Obejrzano kadry High clear i overcast. Promienie do istniejących GLB przecinają ostre fragmenty `paved/sidewalk_paving` (62–66°), szare lica `furniture/concrete_wall` i skarpę `terrain_lod0/terrain_grass` (do 81° w próbie).
+- Następny krok: `rg -n 'def paved_heights|def retaining|def conform' tools/worldgen` i korekta przejść między tymi powierzchniami.
+
+## codex-dw669-wall-s25 · korekta generatora
+- Dodano stopę muru i siatkę wysokości chodnika/DDR dla jawnych źródeł DW669; beton ADR 0338 z UV w metrach; rzut triplanarny albedo dla stromego terenu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_dw669_cuttings.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-dw669-wall-s25 · bramki GIS
+- Poprawiono rozpakowanie osi tablic trójkątów i jawnie wyłączono zacieki na oczepie. Zachowano próbkowanie murów co 2 m. Cztery wskazane pliki i trzy nowe przypadki przeszły razem (72/72).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-dw669-wall-s25/replay_cutting.py` i zapis `WYNIKI.md`.
+
+## codex-dw669-wall-s25 · pomiary i przekazanie
+- Replay DW669 bez zapisu kafli: 6010 trójkątów nawierzchni do 35,26°, skarpa s0875 78,15° → 35,59°; 11 → 0 faset powyżej 36°. Obejrzano archiwum fali 19 w High clear i overcast. Testy GIS 72/72.
+- Następny krok lidera po fali 20 i zajęciu slotu heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dw669-starosielce` i analogicznie dla `dw669-wiadukt`. Import i kamery w `artifacts/codex-dw669-wall-s25/WYNIKI.md`.
+
+## codex-gen-integration-s25 · DW669
+- Scalono mury i wykopy; zachowano historię STATUS obu stron. Bazowy pytest przerwany po wykryciu testu zapisującego produkty; ostatni zapis sprawdzonych produktów sprzed uruchomienia. Pobrano i sprawdzono SHA arkusza Mońki.
+- Następny krok: git merge --no-ff --no-commit codex-terrain-fit-s25

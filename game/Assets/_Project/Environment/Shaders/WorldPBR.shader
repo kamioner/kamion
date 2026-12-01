@@ -592,7 +592,8 @@ Shader "Kamion/World PBR"
                         half aniso = (half)(major2 / max(area, 1e-12));                   // footprint length / width
                         // slope of the facet itself: the terrain band's vertex normals are central differences over 2 m
                         // and read a 33 deg ditch side as ~15 deg next to the bottom of the V
-                        float3 gnf = cross(ddy(pw), ddx(pw));
+                        float3 dx = ddx(pw), dy = ddy(pw);
+                        float3 gnf = cross(dy, dx);
                         half gny = (half)(abs(gnf.y) * rsqrt(max(dot(gnf, gnf), 1e-20)));
                         half graze = smoothstep(4.0h, 12.0h, aniso) * smoothstep(0.98h, 0.88h, gny);
                         if (graze > 0.0h)
@@ -607,6 +608,28 @@ Shader "Kamion/World PBR"
                             smooth = lerp(smooth, mIso.a * _SmoothnessScale, graze);
                             tn = normalize(lerp(tn, half3(0.0h, 0.0h, 1.0h), graze));
                         }
+                    #if defined(_GROUNDMASKS)
+                        // On cutting banks use all three metre-scale projections.
+                        // Facet normals keep the weights stable across the actual
+                        // slope, even where TerrainBand has smoothed vertex normals.
+                        half bank = 1.0h - smoothstep(0.82h, 0.94h, gny);
+                        UNITY_BRANCH
+                        if (bank > 0.0h)
+                        {
+                            float3 w = abs(gnf);
+                            w *= w;
+                            w /= max(w.x + w.y + w.z, 1e-20);
+                            float2 uvX = pw.zy / _Tile.xy, uvY = pw.xz / _Tile.xy, uvZ = pw.xy / _Tile.xy;
+                            half3 bx = SAMPLE_TEXTURE2D_GRAD(_BaseMap, sampler_BaseMap, uvX, dx.zy / _Tile.xy, dy.zy / _Tile.xy).rgb;
+                            half3 by = SAMPLE_TEXTURE2D_GRAD(_BaseMap, sampler_BaseMap, uvY, dx.xz / _Tile.xy, dy.xz / _Tile.xy).rgb;
+                            half3 bz = SAMPLE_TEXTURE2D_GRAD(_BaseMap, sampler_BaseMap, uvZ, dx.xy / _Tile.xy, dy.xy / _Tile.xy).rgb;
+                            half3 b = (bx * w.x + by * w.y + bz * w.z) * _Tint.rgb * _AlbedoScale;
+                            half lum = dot(b, half3(0.2126, 0.7152, 0.0722));
+                            half3 turf = _GrassFill.rgb * clamp(lum / max(glum, 1e-3), 0.6, 1.4);
+                            albedo = lerp(albedo, lerp(turf, b, keep), bank);
+                            tn = normalize(lerp(tn, half3(0.0h, 0.0h, 1.0h), bank));
+                        }
+                    #endif
                     }
                     // ---- ADR 0080: a lawn is not one green. _KamionWet.z = strength (0 = the old look; set per preset).
                     // No extra fetch: the 64 m macro map and the tile's own luminance drive everything.
