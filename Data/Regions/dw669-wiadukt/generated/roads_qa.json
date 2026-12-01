@@ -8103,7 +8103,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.62,
+   "axis_smoothing_dev_max_m": 0.61,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
    "highway": [
@@ -19793,7 +19793,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 1121483,
+  "footprint_nodes": 1121461,
   "fork_abreast": [
    {
     "beside": "c:w525178667:1919089957-1919090104",
@@ -21284,7 +21284,7 @@
     {
      "area_m2": 94.8,
      "reason": "carriageways at different heights",
-     "step_m": 0.15,
+     "step_m": 0.16,
      "why": "sliver",
      "xy": [
       995.5,
@@ -21665,6 +21665,17 @@
     "width_seam": 5.5
    },
    {
+    "chain": "c:w251389617:2211939027-2211920149",
+    "end": "a",
+    "in_tile_m": 7.68,
+    "length_m": 15.36,
+    "neighbour": "bialystok-krywlany",
+    "step_m": 0.125,
+    "width_other": 4.25,
+    "width_own": 4.0,
+    "width_seam": 4.125
+   },
+   {
     "chain": "c:w257258194:2286418394-6587364053",
     "end": "a",
     "in_tile_m": 12.5,
@@ -21674,6 +21685,18 @@
     "width_other": 7.5,
     "width_own": 7.0,
     "width_seam": 7.25
+   },
+   {
+    "axis_offset_m": 0.375,
+    "chain": "c:w263731426:2502188346-1979374854",
+    "end": "a",
+    "in_tile_m": 8.43,
+    "length_m": 16.86,
+    "neighbour": "bialystok-krywlany",
+    "step_m": 0.375,
+    "width_other": 11.75,
+    "width_own": 11.75,
+    "width_seam": 11.75
    },
    {
     "chain": "c:w304586072:6587364027-6587364039",
@@ -21712,9 +21735,9 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 6308,
-   "parts": 902,
-   "side_tris": 1021
+   "kerb_tris": 6307,
+   "parts": 901,
+   "side_tris": 1028
   },
   "signalised_junctions": 12,
   "through_lines": {
@@ -21729,7 +21752,7 @@
   },
   "verge_strips": {
    "chunks": 58,
-   "tris": 130928
+   "tris": 130937
   },
   "walled_ramps": [
    {

@@ -6,6 +6,21 @@
  },
  "cases": [
   {
+   "chain": "c:w251431121:2104266218-1856618918",
+   "e": 1023.91,
+   "junction": null,
+   "kind": "marking_off_carriageway",
+   "lat": 53.1556115,
+   "lon": 22.8683446,
+   "n": 627.72,
+   "on_route": true,
+   "osm_ways": [
+    251431121
+   ],
+   "surface": "none",
+   "what": "P-7b"
+  },
+  {
    "chain": "c:w183381879:1937517092-4165907520",
    "e": 593.26,
    "junction": "j:n1937517254",
@@ -81,26 +96,13 @@
    "to_chain": "c:w536211823:5195036873-5195036872",
    "turn_lanes": null,
    "what": "kerb"
-  },
-  {
-   "chain": "c:w251431121:2104266218-1856618918",
-   "e": 1023.91,
-   "junction": null,
-   "kind": "marking_off_carriageway",
-   "lat": 53.1556115,
-   "lon": 22.8683446,
-   "n": 627.72,
-   "on_route": false,
-   "osm_ways": [
-    251431121
-   ],
-   "surface": "none",
-   "what": "P-7b"
   }
  ],
  "count": 5,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
- "on_route": {},
+ "on_route": {
+  "marking_off_carriageway": 1
+ },
  "params": {
   "dz_m": 0.8,
   "kerb_ring_m": 0.3,
@@ -113,7 +115,12 @@
  },
  "region": "s8-07",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   2158.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 105,

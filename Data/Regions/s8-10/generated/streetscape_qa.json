@@ -9546,7 +9546,7 @@
      "furniture": 13253,
      "props": 8938,
      "roads": 73448,
-     "terrain": 588263,
+     "terrain": 588261,
      "trees_lod0": 284,
      "trees_lod1": 19558,
      "trees_lod2": 1534,
@@ -9566,7 +9566,7 @@
     "camera": "route_s0440",
     "materials_high": 65,
     "materials_low": 65,
-    "tris_high": 723581,
+    "tris_high": 723579,
     "tris_low": 236672
    },
    {
@@ -9576,7 +9576,7 @@
      "furniture": 14051,
      "props": 6592,
      "roads": 53655,
-     "terrain": 614083,
+     "terrain": 614071,
      "trees_lod1": 1314,
      "trees_lod2": 322,
      "water": 11337
@@ -9587,15 +9587,15 @@
      "furniture": 3123,
      "props": 3736,
      "roads": 53655,
-     "terrain": 157891,
+     "terrain": 157879,
      "trees_lod2": 98,
      "water": 0
     },
     "camera": "route_s0733",
     "materials_high": 62,
     "materials_low": 62,
-    "tris_high": 705025,
-    "tris_low": 222122
+    "tris_high": 705013,
+    "tris_low": 222110
    },
    {
     "by_category_high": {
@@ -9603,7 +9603,7 @@
      "furniture": 1694,
      "props": 11428,
      "roads": 30576,
-     "terrain": 273551,
+     "terrain": 273541,
      "trees_lod1": 412,
      "trees_lod2": 64,
      "water": 2143
@@ -9613,15 +9613,15 @@
      "furniture": 1694,
      "props": 3459,
      "roads": 30576,
-     "terrain": 70799,
+     "terrain": 70789,
      "trees_lod2": 68,
      "water": 0
     },
     "camera": "route_s1026",
     "materials_high": 30,
     "materials_low": 30,
-    "tris_high": 319868,
-    "tris_low": 106596
+    "tris_high": 319858,
+    "tris_low": 106586
    }
   ],
   "lod_policy": {
@@ -9709,8 +9709,8 @@
     "materials": 29,
     "trees": 21,
     "tris_forest_hlod": 0,
-    "tris_high_static": 166544,
-    "tris_low_static": 65168
+    "tris_high_static": 166534,
+    "tris_low_static": 65158
    },
    {
     "chunk": "0_2",
@@ -9763,8 +9763,8 @@
     "materials": 30,
     "trees": 24,
     "tris_forest_hlod": 0,
-    "tris_high_static": 137565,
-    "tris_low_static": 35253
+    "tris_high_static": 137569,
+    "tris_low_static": 35257
    },
    {
     "chunk": "1_0",
@@ -9781,8 +9781,8 @@
     "materials": 17,
     "trees": 23,
     "tris_forest_hlod": 0,
-    "tris_high_static": 144500,
-    "tris_low_static": 43124
+    "tris_high_static": 144498,
+    "tris_low_static": 43122
    },
    {
     "chunk": "1_2",
@@ -12232,15 +12232,15 @@
   "violations_after": 0
  },
  "schema": "truck-sim-pl/streetscape-qa/1",
- "terrain_soft_floor_lowered_nodes": 2107,
- "terrain_soft_nodes": 2633,
+ "terrain_soft_floor_lowered_nodes": 2108,
+ "terrain_soft_nodes": 2635,
  "vegetation": {
   "farmland": {
    "b_mean_after": 0.3089,
    "b_mean_before": 0.6251,
    "b_std_after": 0.2386,
    "b_std_before": 0.2615,
-   "cells_m2": 3388435,
+   "cells_m2": 3388432,
    "encoding": "COLOR_0.b flag (0.00 grassland, 1.00 arable), mosaic per pixel (ADR 0298 / 0334 r3)",
    "garden_b_mean_after": 0.2779,
    "garden_b_mean_before": 0.6215,

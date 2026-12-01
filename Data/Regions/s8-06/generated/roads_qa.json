@@ -770,11 +770,11 @@
    "seal_cracks": {
     "longitudinal": 91,
     "transverse": 182,
-    "tris": 4056
+    "tris": 4054
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 92728,
+  "footprint_nodes": 92726,
   "fork_abreast": [
    {
     "alongside_run_m": 17.0,
@@ -950,6 +950,18 @@
    },
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w345315199:1937517226-2123983827",
+    "end": "a",
+    "in_tile_m": 25.0,
+    "length_m": 50.0,
+    "neighbour": "s8-07",
+    "step_m": 0.5,
+    "width_other": 6.0,
+    "width_own": 6.5,
+    "width_seam": 6.25
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w345315199:2790268448-2790268454",
     "end": "a",
     "in_tile_m": 12.5,
@@ -1004,8 +1016,8 @@
   ],
   "sides_on_carriageway_culled": {
    "kerb_tris": 853,
-   "parts": 92,
-   "side_tris": 497
+   "parts": 95,
+   "side_tris": 501
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -1020,7 +1032,7 @@
   },
   "verge_strips": {
    "chunks": 20,
-   "tris": 16909
+   "tris": 16905
   },
   "walled_ramps": []
  }

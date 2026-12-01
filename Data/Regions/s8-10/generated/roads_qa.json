@@ -639,7 +639,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 105106,
+  "footprint_nodes": 105098,
   "fork_abreast": [
    {
     "beside": "c:w251431129:2315329199-2315329178",
@@ -806,6 +806,29 @@
   },
   "seam_tapers": [
    {
+    "chain": "c:w204028140:1960298303-4165907074",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "s8-11",
+    "step_m": 0.25,
+    "width_other": 6.0,
+    "width_own": 5.5,
+    "width_seam": 5.75
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w251431127:5196536262-4165411690",
+    "end": "b",
+    "in_tile_m": 25.0,
+    "length_m": 50.0,
+    "neighbour": "s8-11",
+    "step_m": 0.5,
+    "width_other": 10.0,
+    "width_own": 9.5,
+    "width_seam": 9.75
+   },
+   {
     "axis_offset_m": 0.25,
     "chain": "c:w251431127:5196536262-4165411690",
     "end": "a",
@@ -836,7 +859,7 @@
   },
   "verge_strips": {
    "chunks": 26,
-   "tris": 13090
+   "tris": 13082
   },
   "walled_ramps": []
  }

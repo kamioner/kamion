@@ -3,7 +3,7 @@
   "arrow_no_exit": 9,
   "lane_blind_end": 53,
   "marking_off_carriageway": 2,
-  "obstacle_in_lane": 8
+  "obstacle_in_lane": 7
  },
  "cases": [
   {
@@ -15,7 +15,7 @@
    "lat": 53.1000304,
    "lon": 23.126907,
    "n": -486.99,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     1080786314,
     601364226,
@@ -23,6 +23,151 @@
    ],
    "turn_lanes": "slight_right",
    "what": "slight_right"
+  },
+  {
+   "chain": "c:w185452147:2429640419-2429640421",
+   "e": 409.98,
+   "junction": "j:n2429640421",
+   "kind": "arrow_no_exit",
+   "lane": 2,
+   "lat": 53.0985635,
+   "lon": 23.1295889,
+   "n": -639.65,
+   "on_route": true,
+   "osm_ways": [
+    185452147,
+    234836255,
+    850120159,
+    913559615,
+    249486641,
+    665616298
+   ],
+   "turn_lanes": "right",
+   "what": "right"
+  },
+  {
+   "chain": "c:w318535731:4161687409-3215471485",
+   "e": 947.72,
+   "junction": "j:n3215471485",
+   "kind": "arrow_no_exit",
+   "lane": 0,
+   "lat": 53.1005053,
+   "lon": 23.1378149,
+   "n": -392.06,
+   "on_route": true,
+   "osm_ways": [
+    318535731
+   ],
+   "turn_lanes": "reverse;left",
+   "what": "left"
+  },
+  {
+   "chain": "c:w1486291636:702778994-703431402",
+   "dist_from_stop_m": 11.1,
+   "e": -164.47,
+   "junction": "j:n702778994",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.1005973,
+   "lon": 23.1211955,
+   "n": -446.02,
+   "on_route": true,
+   "osm_ways": [
+    1486291636
+   ],
+   "to_chain": "c:w55986488:702779000-702778999",
+   "turn_lanes": null,
+   "what": "verge_grass"
+  },
+  {
+   "chain": "c:w55799288:3925137352-1562430988",
+   "dist_from_stop_m": 5.1,
+   "e": -68.03,
+   "junction": "j:n3925137352",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.1042209,
+   "lon": 23.1229844,
+   "n": -36.43,
+   "on_route": true,
+   "osm_ways": [
+    55799288
+   ],
+   "to_chain": "c:w389353639:3925137352-8486341665",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w537416627:2370286256-2374659906",
+   "e": -61.61,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.1036044,
+   "lon": 23.1230213,
+   "n": -104.8,
+   "on_route": true,
+   "osm_ways": [
+    601364223,
+    537416627
+   ],
+   "s": 1246.5,
+   "what": "bridge_kerb"
+  },
+  {
+   "chain": "c:w537416627:2370286256-2374659906",
+   "e": -60.33,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.1035899,
+   "lon": 23.1230392,
+   "n": -106.35,
+   "on_route": true,
+   "osm_ways": [
+    601364223,
+    537416627
+   ],
+   "s": 1248.5,
+   "what": "bridge_kerb"
+  },
+  {
+   "chain": "c:w537416627:2370286256-2374659906",
+   "e": -59.04,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.1035753,
+   "lon": 23.123057,
+   "n": -107.9,
+   "on_route": true,
+   "osm_ways": [
+    601364223,
+    537416627
+   ],
+   "s": 1250.5,
+   "what": "bridge_kerb"
+  },
+  {
+   "chain": "c:w537416627:2370286256-2374659906",
+   "e": -57.77,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.1035606,
+   "lon": 23.1230746,
+   "n": -109.47,
+   "on_route": true,
+   "osm_ways": [
+    601364223,
+    537416627
+   ],
+   "s": 1252.5,
+   "what": "bridge_kerb"
   },
   {
    "chain": "c:w263565401:2379443665-2842836864",
@@ -39,27 +184,6 @@
    ],
    "turn_lanes": "through;right",
    "what": "through"
-  },
-  {
-   "chain": "c:w185452147:2429640419-2429640421",
-   "e": 409.98,
-   "junction": "j:n2429640421",
-   "kind": "arrow_no_exit",
-   "lane": 2,
-   "lat": 53.0985635,
-   "lon": 23.1295889,
-   "n": -639.65,
-   "on_route": false,
-   "osm_ways": [
-    185452147,
-    234836255,
-    850120159,
-    913559615,
-    249486641,
-    665616298
-   ],
-   "turn_lanes": "right",
-   "what": "right"
   },
   {
    "chain": "c:w249695621:2562712551-6493138931",
@@ -142,22 +266,6 @@
    ],
    "turn_lanes": "right",
    "what": "right"
-  },
-  {
-   "chain": "c:w318535731:4161687409-3215471485",
-   "e": 947.72,
-   "junction": "j:n3215471485",
-   "kind": "arrow_no_exit",
-   "lane": 0,
-   "lat": 53.1005053,
-   "lon": 23.1378149,
-   "n": -392.06,
-   "on_route": false,
-   "osm_ways": [
-    318535731
-   ],
-   "turn_lanes": "reverse;left",
-   "what": "left"
   },
   {
    "chain": "c:w56938787:13566305972-13534387331",
@@ -444,26 +552,6 @@
    "what": "none"
   },
   {
-   "chain": "c:w1486291636:702778994-703431402",
-   "dist_from_stop_m": 11.1,
-   "e": -164.47,
-   "junction": "j:n702778994",
-   "kind": "lane_blind_end",
-   "lane": 0,
-   "lanes_in": 1,
-   "lanes_out": 1,
-   "lat": 53.1005973,
-   "lon": 23.1211955,
-   "n": -446.02,
-   "on_route": false,
-   "osm_ways": [
-    1486291636
-   ],
-   "to_chain": "c:w55986488:702779000-702778999",
-   "turn_lanes": null,
-   "what": "verge_grass"
-  },
-  {
    "chain": "c:w221962380:710893019-710893013",
    "dist_from_stop_m": 7.7,
    "e": -162.78,
@@ -561,26 +649,6 @@
     1486291632
    ],
    "to_chain": "c:w1486291634:13625021639-13625021640",
-   "turn_lanes": null,
-   "what": "kerb"
-  },
-  {
-   "chain": "c:w55799288:3925137352-1562430988",
-   "dist_from_stop_m": 5.1,
-   "e": -68.03,
-   "junction": "j:n3925137352",
-   "kind": "lane_blind_end",
-   "lane": 0,
-   "lanes_in": 1,
-   "lanes_out": 1,
-   "lat": 53.1042209,
-   "lon": 23.1229844,
-   "n": -36.43,
-   "on_route": false,
-   "osm_ways": [
-    55799288
-   ],
-   "to_chain": "c:w389353639:3925137352-8486341665",
    "turn_lanes": null,
    "what": "kerb"
   },
@@ -1295,74 +1363,6 @@
    "what": "none"
   },
   {
-   "chain": "c:w537416627:2370286256-2374659906",
-   "e": -61.61,
-   "junction": null,
-   "kind": "obstacle_in_lane",
-   "lane": 0,
-   "lat": 53.1036044,
-   "lon": 23.1230213,
-   "n": -104.8,
-   "on_route": false,
-   "osm_ways": [
-    601364223,
-    537416627
-   ],
-   "s": 1246.5,
-   "what": "bridge_kerb"
-  },
-  {
-   "chain": "c:w537416627:2370286256-2374659906",
-   "e": -60.33,
-   "junction": null,
-   "kind": "obstacle_in_lane",
-   "lane": 0,
-   "lat": 53.1035899,
-   "lon": 23.1230392,
-   "n": -106.35,
-   "on_route": false,
-   "osm_ways": [
-    601364223,
-    537416627
-   ],
-   "s": 1248.5,
-   "what": "bridge_kerb"
-  },
-  {
-   "chain": "c:w537416627:2370286256-2374659906",
-   "e": -59.04,
-   "junction": null,
-   "kind": "obstacle_in_lane",
-   "lane": 0,
-   "lat": 53.1035753,
-   "lon": 23.123057,
-   "n": -107.9,
-   "on_route": false,
-   "osm_ways": [
-    601364223,
-    537416627
-   ],
-   "s": 1250.5,
-   "what": "bridge_kerb"
-  },
-  {
-   "chain": "c:w537416627:2370286256-2374659906",
-   "e": -57.77,
-   "junction": null,
-   "kind": "obstacle_in_lane",
-   "lane": 0,
-   "lat": 53.1035606,
-   "lon": 23.1230746,
-   "n": -109.47,
-   "on_route": false,
-   "osm_ways": [
-    601364223,
-    537416627
-   ],
-   "s": 1252.5,
-   "what": "bridge_kerb"
-  },
-  {
    "chain": "c:w208218907:12843240932-2185488186",
    "e": 1020.89,
    "junction": null,
@@ -1377,28 +1377,15 @@
    ],
    "s": 2.8,
    "what": "sidewalk"
-  },
-  {
-   "chain": "c:w263731426:2502188346-1979374854",
-   "e": 1023.78,
-   "junction": null,
-   "kind": "obstacle_in_lane",
-   "lane": 0,
-   "lat": 53.1011218,
-   "lon": 23.1390114,
-   "n": -318.92,
-   "on_route": false,
-   "osm_ways": [
-    271890047,
-    263731426
-   ],
-   "s": 4.5,
-   "what": "none"
   }
  ],
- "count": 72,
+ "count": 71,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
- "on_route": {},
+ "on_route": {
+  "arrow_no_exit": 3,
+  "lane_blind_end": 2,
+  "obstacle_in_lane": 4
+ },
  "params": {
   "dz_m": 0.8,
   "kerb_ring_m": 0.3,
@@ -1411,15 +1398,20 @@
  },
  "region": "dw669-wiadukt",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   11280.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 1312,
-  "kerb_tris": 170814,
-  "lane_samples": 147544,
+  "kerb_tris": 170818,
+  "lane_samples": 147543,
   "lane_samples_beyond_tile": 179,
-  "lane_samples_in_taper": 146,
+  "lane_samples_in_taper": 147,
   "marking_tris": 8565,
-  "props_checked": 2066
+  "props_checked": 2065
  }
 }

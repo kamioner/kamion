@@ -2096,12 +2096,12 @@
  "inputs_sha256": {
   "overrides.yaml": "5807867e425d13adc52d5250d29b8530043f64e5680b8f32c94971c10053f761",
   "roads.graph.json": "b109279a5235cb9732451d6181b6c963a698ebbabbe05a5ed3d4fe649ecfcccb",
-  "route_start.json": "adef603568084edea5e0e0cd75ad1c409c291f3cc41194613bf31e11e8d83b6e",
+  "route_start.json": "a1acfed538202448edeae0225c3ba7e2e5e992720d978bc6029691beaf4a1664",
   "tools/worldgen/roads/__init__.py": "0c26fa3038394a956286b47576ce1d6a0725f8dc0a2e7682901a055d264a6e40",
   "tools/worldgen/roads/aprons.py": "c56504b4c5d673419f802d357511e1495a3292027811e4b27cb72c4a3a813f03",
   "tools/worldgen/roads/authored_paint.py": "cfa394a6e9c34275a8e07176ac76336a035d50acd959c11a530b55ab1508451e",
   "tools/worldgen/roads/barrier_audit.py": "786d6dfd30de7dd51f60c793136839d43fcd9d214e103f392d613b68f1b18103",
-  "tools/worldgen/roads/build_world.py": "7ff838717b25e3ba2d7521ea12a3adccb983ad2a7472fe0250ebf0ba9f7cd52c",
+  "tools/worldgen/roads/build_world.py": "3ad273e363a846628d9165b9006a2e0288163c885b626937258e2b18a6f1b161",
   "tools/worldgen/roads/carriageway_split.py": "c79e82ddcf05d4363e231b4546f25dc37ada97e8d9cfe2f3974a91f2fe1b603d",
   "tools/worldgen/roads/closures.py": "96fdbd2a3556d2bfc031a32107925f93efca27e94adfe15f8effbb5215d52617",
   "tools/worldgen/roads/compact_roundabout.py": "b57e8ea73574bb272763ae5c4e7584118e6326fb0035beda7e4656aae4bf15ac",
@@ -2112,8 +2112,8 @@
   "tools/worldgen/roads/gores.py": "1ccf6b59bbedef843e9237e56985b660e326e6056d1c70c53a0972c2bd273b1b",
   "tools/worldgen/roads/junctions.py": "1dfa6f56d1d9ed801aa6c71cca9f3f1ed9deb9ebacfaa192a94c9b4e6c1efa93",
   "tools/worldgen/roads/markings.py": "083509083cfa2a6375a52057e860decfd31973bcf6b1663058c6678b6a02ebc5",
-  "tools/worldgen/roads/meshing.py": "1872a32b2911a058d045b1039b27852db59f40ae7e5298832be6c31e501724a1",
-  "tools/worldgen/roads/network.py": "5f66541295b54c27c2cabd95b9722120c5d05c97b8d368009547ec81fba3df43",
+  "tools/worldgen/roads/meshing.py": "5d85542f1cefbf5c227806690fc930313892eb35710521ae25768d2085b1e75d",
+  "tools/worldgen/roads/network.py": "882a27520cd257aa0238d34373cb52de351c04c554af0327460f50c9edf52ffa",
   "tools/worldgen/roads/p21_hatch.py": "f6d6fedc2efd1ae6bb8acb390ac44e8a50ccff02b6c6b7dba5d30029d2e2bddb",
   "tools/worldgen/roads/pipeline.py": "cb56af456115111e75dbc5ab446b5bf01082e674daac2aca34759084f5b183e5",
   "tools/worldgen/roads/profile.py": "a4b2ab8d5eeb3eb902300e332b5d4e4b087a6d2557cef450032530da675ba3a4",
@@ -2121,9 +2121,9 @@
   "tools/worldgen/roads/route.py": "e8bb7cd40bd2bf4dfef526aff16bafda35e2b8e68d64f2a8fb576818a453c5b4",
   "tools/worldgen/roads/route_km.py": "4e961cd1608d6265c3fd27edd2690830628bffec0ec8f65bec44659b06143086",
   "tools/worldgen/roads/seam_p2a.py": "56835afa4136a1648aa3a9bb69d8bb0381d5951c4a7922c146de313ab5162c4f",
-  "tools/worldgen/roads/seam_taper.py": "6769c5ee4c0714e6340f260e513a3adf16b3333df0d4df322a4cda58173574f3",
+  "tools/worldgen/roads/seam_taper.py": "d6f2491103aab9fcf2c931cd0a86e5c46616dca3505a7d538ab6fad9e53e71c7",
   "tools/worldgen/roads/standards.py": "7e96014b4ac7394ed39b0b024a2b346341f27726bc4832a8be467af9d721959a",
-  "tools/worldgen/roads/surface_safety.py": "ed19eb1906d570696095317d80c83fe7ed947fe998a3b786827fd69435975adf",
+  "tools/worldgen/roads/surface_safety.py": "d39f7e8692575193f6571a88e0634bffd9f753b7c60ee2ed30da20b4f71fb851",
   "tools/worldgen/roads/swept_path.py": "0112cbd81b02fd3c5930d385e6ba918b607011d4f6dd5f7a80809c0d62ae2d05",
   "tools/worldgen/roads/through_lines.py": "7edea57ac1f11f77157d3e8ed163c4c7d5da15491b440f9eb2c59afd5b33bd98",
   "tools/worldgen/roads/tunnels.py": "fb69183f1b4224dbd805e441ef965d680c078cc7be1b1448718fe49dedc5c41c",
@@ -2759,7 +2759,7 @@
     375.63,
     -614.06
    ],
-   "on_route": true,
+   "on_route": false,
    "ortho_green_frac": 0.0,
    "ortho_road_frac": 1.0,
    "ortho_src": "sheet_0.25_2024-05-27",
@@ -2779,7 +2779,7 @@
     -179.34,
     -445.42
    ],
-   "on_route": true,
+   "on_route": false,
    "ortho_green_frac": 0.0,
    "ortho_road_frac": 1.0,
    "ortho_src": "sheet_0.25_2024-05-27",
@@ -2799,7 +2799,7 @@
     -174.11,
     -445.17
    ],
-   "on_route": true,
+   "on_route": false,
    "ortho_green_frac": 0.0,
    "ortho_road_frac": 0.951,
    "ortho_src": "sheet_0.25_2024-05-27",
@@ -2979,7 +2979,7 @@
     -247.36,
     -358.82
    ],
-   "on_route": true,
+   "on_route": false,
    "ortho_green_frac": 0.0,
    "ortho_road_frac": 0.062,
    "ortho_src": "sheet_0.25_2024-05-27",
@@ -4869,3286 +4869,27 @@
   },
   {
    "axis": {
-    "authored_center_offset_m": 0.12,
-    "max": 2.125,
-    "n": 179,
-    "p50": 0.581,
-    "p95": 2.125
+    "max": 1.75,
+    "n": 141,
+    "p50": 0.276,
+    "p95": 1.75
    },
-   "edge": "w696390539:3245115912-3245115898",
-   "edges": {
-    "all_sides": {
-     "max": 5.125,
-     "n": 146,
-     "p50": 1.125,
-     "p95": 3.625
-    },
-    "detected_sides": 146,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 86,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w696390539:3245115912-3245115898",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 4.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 4.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "primary_link",
-    "issues": [],
-    "length_m": 177.6,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "1",
-     "oneway": "yes"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 696390539
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.07,
-    "max": 3.335,
-    "n": 22,
-    "p50": 2.847,
-    "p95": 3.266
-   },
-   "edge": "w318135587:3245115898-3245115892",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 14,
-     "p50": 0.875,
-     "p95": 5.213
-    },
-    "detected_sides": 14,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 10,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w318135587:3245115898-3245115892",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 4.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 4.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "primary_link",
-    "issues": [],
-    "length_m": 20.3,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "1",
-     "oneway": "yes"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 318135587
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.12,
-    "max": 3.578,
-    "n": 45,
-    "p50": 3.41,
-    "p95": 3.501
-   },
-   "edge": "w744181125:3245115892-5924604850",
-   "edges": {
-    "all_sides": {
-     "max": 3.125,
-     "n": 24,
-     "p50": 1.125,
-     "p95": 2.837
-    },
-    "detected_sides": 24,
-    "max": 1.125,
-    "n": 1,
-    "p50": 1.125,
-    "p95": 1.125,
-    "signed_p50": -1.125,
-    "stations": 18,
-    "valid_sides": 1
-   },
-   "lanes": {
-    "edge": "w744181125:3245115892-5924604850",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 4.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 4.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "primary_link",
-    "issues": [],
-    "length_m": 42.4,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "1",
-     "oneway": "yes"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 744181125
-   }
-  },
-  {
-   "axis": {
-    "max": 0.012,
-    "n": 137,
-    "p50": 0.0,
-    "p95": 0.001
-   },
-   "edge": "w627612317:5924604850-2768221230",
+   "edge": "w627854371:3245115912-5927307177",
    "edges": {
     "all_sides": {
      "max": 4.375,
-     "n": 126,
-     "p50": 2.375,
-     "p95": 3.062
-    },
-    "detected_sides": 126,
-    "max": 4.375,
-    "n": 29,
-    "p50": 2.625,
-    "p95": 3.875,
-    "signed_p50": 2.125,
-    "stations": 67,
-    "valid_sides": 29
-   },
-   "lanes": {
-    "edge": "w627612317:5924604850-2768221230",
-    "gen": {
-     "bwd": 0,
-     "fwd": 3,
-     "lane_w": 3.5,
-     "lanes": 3,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "",
-      "",
-      "merge_to_left"
-     ],
-     "width": 11.0,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "secondary",
-    "issues": [],
-    "length_m": 136.2,
-    "match": true,
-    "name": "Zambrowska",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "3",
-     "oneway": "yes",
-     "turn:lanes": "||merge_to_left"
-    },
-    "truth": 3,
-    "truth_src": "osm",
-    "way": 627612317
-   }
-  },
-  {
-   "axis": {
-    "max": 0.013,
-    "n": 132,
-    "p50": 0.0,
-    "p95": 0.001
-   },
-   "edge": "w271890050:2768221230-2430623269",
-   "edges": {
-    "all_sides": {
-     "max": 3.375,
-     "n": 120,
-     "p50": 1.375,
-     "p95": 1.875
-    },
-    "detected_sides": 120,
-    "max": 2.125,
-    "n": 19,
-    "p50": 1.125,
-    "p95": 1.9,
-    "signed_p50": -1.125,
-    "stations": 60,
-    "valid_sides": 19
-   },
-   "lanes": {
-    "edge": "w271890050:2768221230-2430623269",
-    "gen": {
-     "bwd": 0,
-     "fwd": 2,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "through;right"
-     ],
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "secondary",
-    "issues": [],
-    "length_m": 130.9,
-    "match": true,
-    "name": "Zambrowska",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2",
-     "oneway": "yes",
-     "turn:lanes": "through|through;right"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 271890050
-   }
-  },
-  {
-   "axis": {
-    "max": 0.0,
-    "n": 19,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w665616297:2430623269-4219990267",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w665616297:2430623269-4219990267",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [],
-    "length_m": 17.5,
-    "match": true,
-    "name": "Ojca Stefana Tarasiuka",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 665616297
-   }
-  },
-  {
-   "axis": {
-    "max": 0.17,
-    "n": 144,
-    "p50": 0.0,
-    "p95": 0.022
-   },
-   "edge": "w181492561:4219990267-6680659622",
-   "edges": {
-    "all_sides": {
-     "max": 4.875,
-     "n": 101,
-     "p50": 1.125,
-     "p95": 3.375
-    },
-    "detected_sides": 101,
-    "max": 3.375,
-    "n": 17,
-    "p50": 1.125,
-    "p95": 3.175,
-    "signed_p50": -1.125,
-    "stations": 56,
-    "valid_sides": 17
-   },
-   "lanes": {
-    "edge": "w181492561:4219990267-6680659622",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.0,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [],
-    "length_m": 142.9,
-    "match": true,
-    "name": "Ojca Stefana Tarasiuka",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 181492561
-   }
-  },
-  {
-   "axis": {
-    "max": 0.106,
-    "n": 180,
-    "p50": 0.0,
-    "p95": 0.01
-   },
-   "edge": "w181492561:6680659622-699708729",
-   "edges": {
-    "all_sides": {
-     "max": 4.875,
-     "n": 118,
+     "n": 67,
      "p50": 0.375,
-     "p95": 2.625
-    },
-    "detected_sides": 118,
-    "max": 2.375,
-    "n": 9,
-    "p50": 1.375,
-    "p95": 2.175,
-    "signed_p50": -1.375,
-    "stations": 59,
-    "valid_sides": 9
-   },
-   "lanes": {
-    "edge": "w181492561:6680659622-699708729",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.0,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [],
-    "length_m": 179.1,
-    "match": true,
-    "name": "Ojca Stefana Tarasiuka",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 181492561
-   }
-  },
-  {
-   "axis": {
-    "max": 0.019,
-    "n": 116,
-    "p50": 0.0,
-    "p95": 0.004
-   },
-   "edge": "w55798404:700912988-699708729",
-   "edges": {
-    "all_sides": {
-     "max": 4.625,
-     "n": 56,
-     "p50": 0.875,
-     "p95": 3.125
-    },
-    "detected_sides": 56,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 45,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55798404:700912988-699708729",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.0,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 115.3,
-    "match": null,
-    "name": "Zdrojowa",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 55798404
-   }
-  },
-  {
-   "axis": null,
-   "edge": "w55986487:700912988-702779002",
-   "edges": {
-    "all_sides": {
-     "max": 3.625,
-     "n": 9,
-     "p50": 1.875,
-     "p95": 3.025
-    },
-    "detected_sides": 9,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 12,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55986487:700912988-702779002",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "residential",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 23.9,
-    "match": null,
-    "name": "Zdrojowa",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 55986487
-   }
-  },
-  {
-   "axis": {
-    "max": 0.0,
-    "n": 12,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w55986487:702779002-702779000",
-   "edges": {
-    "all_sides": {
-     "max": 2.375,
-     "n": 2,
-     "p50": 2.375,
-     "p95": 2.375
-    },
-    "detected_sides": 2,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 2,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55986487:702779002-702779000",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "residential",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 11.0,
-    "match": null,
-    "name": "Zdrojowa",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 55986487
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.123,
-    "n": 56,
-    "p50": 0.0,
-    "p95": 0.072
-   },
-   "edge": "w55986487:702779000-702778994",
-   "edges": {
-    "all_sides": {
-     "max": 3.625,
-     "n": 31,
-     "p50": 1.375,
-     "p95": 3.125
-    },
-    "detected_sides": 31,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 17,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55986487:702779000-702778994",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "residential",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 54.6,
-    "match": null,
-    "name": "Zdrojowa",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 55986487
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.15,
-    "n": 41,
-    "p50": 0.0,
-    "p95": 0.096
-   },
-   "edge": "w1486291636:702778994-703431402",
-   "edges": {
-    "all_sides": {
-     "max": 2.375,
-     "n": 28,
-     "p50": 0.875,
-     "p95": 2.375
-    },
-    "detected_sides": 28,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 14,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w1486291636:702778994-703431402",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 40.3,
-    "match": null,
-    "name": "Zdrojowa",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 1486291636
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.001,
-    "n": 31,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w1486291636:703431402-2292951686",
-   "edges": {
-    "all_sides": {
-     "max": 1.625,
-     "n": 15,
-     "p50": 0.625,
      "p95": 1.625
     },
-    "detected_sides": 15,
-    "max": 0.625,
-    "n": 2,
-    "p50": 0.625,
-    "p95": 0.625,
-    "signed_p50": 0.625,
-    "stations": 9,
-    "valid_sides": 2
-   },
-   "lanes": {
-    "edge": "w1486291636:703431402-2292951686",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 30.6,
-    "match": null,
-    "name": "Zdrojowa",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 1486291636
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.001,
-    "n": 28,
-    "p50": 0.0,
-    "p95": 0.001
-   },
-   "edge": "w220167930:2292951686-2292951691",
-   "edges": {
-    "all_sides": {
-     "max": 1.375,
-     "n": 16,
-     "p50": 0.375,
-     "p95": 1.375
-    },
-    "detected_sides": 16,
+    "detected_sides": 67,
     "n": 0,
     "signed_p50": null,
-    "stations": 8,
+    "stations": 47,
     "valid_sides": 0
    },
    "lanes": {
-    "edge": "w220167930:2292951686-2292951691",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 27.6,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 220167930
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.0,
-    "n": 13,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w220167930:2292951691-905395968",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w220167930:2292951691-905395968",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 12.1,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 220167930
-   }
-  },
-  {
-   "axis": {
-    "max": 0.0,
-    "n": 31,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w220167930:905395968-2292951704",
-   "edges": {
-    "all_sides": {
-     "max": 1.625,
-     "n": 12,
-     "p50": 0.75,
-     "p95": 1.487
-    },
-    "detected_sides": 12,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 6,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w220167930:905395968-2292951704",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 29.7,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 220167930
-   }
-  },
-  {
-   "axis": {
-    "max": 0.607,
-    "n": 19,
-    "p50": 0.37,
-    "p95": 0.572
-   },
-   "edge": "w220167930:2292951704-905395965",
-   "edges": {
-    "all_sides": {
-     "max": 3.418,
-     "n": 10,
-     "p50": 1.293,
-     "p95": 3.298
-    },
-    "detected_sides": 10,
-    "max": 0.488,
-    "n": 1,
-    "p50": 0.488,
-    "p95": 0.488,
-    "signed_p50": 0.488,
-    "stations": 6,
-    "valid_sides": 1
-   },
-   "lanes": {
-    "edge": "w220167930:2292951704-905395965",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 18.1,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 220167930
-   }
-  },
-  {
-   "axis": {
-    "max": 0.244,
-    "n": 155,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w220167927:905395965-2292951683",
-   "edges": {
-    "all_sides": {
-     "max": 3.375,
-     "n": 136,
-     "p50": 0.625,
-     "p95": 2.125
-    },
-    "detected_sides": 136,
-    "max": 1.125,
-    "n": 13,
-    "p50": 0.375,
-    "p95": 0.975,
-    "signed_p50": -0.375,
-    "stations": 68,
-    "valid_sides": 13
-   },
-   "lanes": {
-    "edge": "w220167927:905395965-2292951683",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.25,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.25,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 1,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 154.4,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "yes"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 220167927
-   }
-  },
-  {
-   "axis": {
-    "max": 0.103,
-    "n": 47,
-    "p50": 0.0,
-    "p95": 0.061
-   },
-   "edge": "w220167929:2292951683-4408195328",
-   "edges": {
-    "all_sides": {
-     "max": 4.625,
-     "n": 22,
-     "p50": 0.875,
-     "p95": 1.875
-    },
-    "detected_sides": 22,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 16,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w220167929:2292951683-4408195328",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 46.4,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 220167929
-   }
-  },
-  {
-   "axis": {
-    "max": 0.084,
-    "n": 7,
-    "p50": 0.015,
-    "p95": 0.075
-   },
-   "edge": "w1486291635:4408195328-9517234071",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w1486291635:4408195328-9517234071",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 7.1,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 1486291635
-   }
-  },
-  {
-   "axis": {
-    "max": 0.091,
-    "n": 7,
-    "p50": 0.026,
-    "p95": 0.081
-   },
-   "edge": "w1032966335:9517234071-6539513546",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w1032966335:9517234071-6539513546",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 6.2,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 1032966335
-   }
-  },
-  {
-   "axis": {
-    "max": 0.094,
-    "n": 115,
-    "p50": 0.0,
-    "p95": 0.055
-   },
-   "edge": "w234962162:699592483-6539513546",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 64,
-     "p50": 0.875,
-     "p95": 4.375
-    },
-    "detected_sides": 64,
-    "max": 5.375,
-    "n": 15,
-    "p50": 3.875,
-    "p95": 5.2,
-    "signed_p50": 3.875,
-    "stations": 42,
-    "valid_sides": 15
-   },
-   "lanes": {
-    "edge": "w234962162:699592483-6539513546",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 114.3,
-    "match": null,
-    "name": "Juliana Tuwima",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "no"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 234962162
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.073,
-    "n": 173,
-    "p50": 0.0,
-    "p95": 0.042
-   },
-   "edge": "w234962162:700912996-699592483",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 141,
-     "p50": 2.125,
-     "p95": 3.625
-    },
-    "detected_sides": 141,
-    "max": 3.875,
-    "n": 28,
-    "p50": 3.125,
-    "p95": 3.625,
-    "signed_p50": 3.125,
-    "stations": 74,
-    "valid_sides": 28
-   },
-   "lanes": {
-    "edge": "w234962162:700912996-699592483",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 172.4,
-    "match": null,
-    "name": "Juliana Tuwima",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "no"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 234962162
-   }
-  },
-  {
-   "axis": {
-    "max": 0.15,
-    "n": 156,
-    "p50": 0.01,
-    "p95": 0.083
-   },
-   "edge": "w234962162:699592491-700912996",
-   "edges": {
-    "all_sides": {
-     "max": 3.875,
-     "n": 132,
-     "p50": 0.875,
-     "p95": 3.375
-    },
-    "detected_sides": 132,
-    "max": 2.875,
-    "n": 13,
-    "p50": 1.875,
-    "p95": 2.875,
-    "signed_p50": -1.875,
-    "stations": 66,
-    "valid_sides": 13
-   },
-   "lanes": {
-    "edge": "w234962162:699592491-700912996",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 155.8,
-    "match": null,
-    "name": "Juliana Tuwima",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "no"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 234962162
-   }
-  },
-  {
-   "axis": {
-    "max": 0.017,
-    "n": 17,
-    "p50": 0.0,
-    "p95": 0.015
-   },
-   "edge": "w317690750:708115256-699592491",
-   "edges": {
-    "all_sides": {
-     "max": 1.875,
-     "n": 6,
-     "p50": 0.625,
-     "p95": 1.625
-    },
-    "detected_sides": 6,
-    "max": 1.875,
-    "n": 1,
-    "p50": 1.875,
-    "p95": 1.875,
-    "signed_p50": 1.875,
-    "stations": 3,
-    "valid_sides": 1
-   },
-   "lanes": {
-    "edge": "w317690750:708115256-699592491",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 16.7,
-    "match": null,
-    "name": "Juliana Tuwima",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "no"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 317690750
-   }
-  },
-  {
-   "axis": {
-    "max": 0.149,
-    "n": 175,
-    "p50": 0.0,
-    "p95": 0.07
-   },
-   "edge": "w24320615:514314205-708115256",
-   "edges": {
-    "all_sides": {
-     "max": 4.375,
-     "n": 159,
-     "p50": 0.875,
-     "p95": 2.624
-    },
-    "detected_sides": 159,
-    "max": 4.375,
-    "n": 10,
-    "p50": 0.5,
-    "p95": 3.812,
-    "signed_p50": 0.25,
-    "stations": 83,
-    "valid_sides": 10
-   },
-   "lanes": {
-    "edge": "w24320615:514314205-708115256",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 174.4,
-    "match": null,
-    "name": "Kazimierza Pułaskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 24320615
-   }
-  },
-  {
-   "axis": {
-    "max": 0.279,
-    "n": 17,
-    "p50": 0.051,
-    "p95": 0.209
-   },
-   "edge": "w485536713:263703286-514314205",
-   "edges": {
-    "all_sides": {
-     "max": 3.1,
-     "n": 8,
-     "p50": 0.75,
-     "p95": 3.011
-    },
-    "detected_sides": 8,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 4,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w485536713:263703286-514314205",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 16.8,
-    "match": null,
-    "name": "Kazimierza Pułaskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "no"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 485536713
-   }
-  },
-  {
-   "axis": {
-    "max": 0.082,
-    "n": 7,
-    "p50": 0.038,
-    "p95": 0.074
-   },
-   "edge": "w1486291630:263703279-263703286",
-   "edges": {
-    "all_sides": {
-     "max": 0.375,
-     "n": 6,
-     "p50": 0.359,
-     "p95": 0.375
-    },
-    "detected_sides": 6,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 3,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w1486291630:263703279-263703286",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 6.3,
-    "match": null,
-    "name": "Kazimierza Pułaskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "no"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 1486291630
-   }
-  },
-  {
-   "axis": {
-    "max": 0.165,
-    "n": 41,
-    "p50": 0.017,
-    "p95": 0.11
-   },
-   "edge": "w485536714:2430775405-263703279",
-   "edges": {
-    "all_sides": {
-     "max": 1.875,
-     "n": 30,
-     "p50": 0.375,
-     "p95": 1.512
-    },
-    "detected_sides": 30,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 15,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w485536714:2430775405-263703279",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 40.8,
-    "match": null,
-    "name": "Kazimierza Pułaskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "no"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 485536714
-   }
-  },
-  {
-   "axis": {
-    "max": 0.39,
-    "n": 46,
-    "p50": 0.034,
-    "p95": 0.237
-   },
-   "edge": "w203161547:6172556044-2430775405",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 26,
-     "p50": 1.634,
-     "p95": 2.747
-    },
-    "detected_sides": 26,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 14,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w203161547:6172556044-2430775405",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 45.1,
-    "match": null,
-    "name": "Kazimierza Pułaskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "no"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 203161547
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.0,
-    "n": 42,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w203161547:2131383146-6172556044",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 12,
-     "p50": 4.375,
-     "p95": 5.237
-    },
-    "detected_sides": 12,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 13,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w203161547:2131383146-6172556044",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 42.0,
-    "match": null,
-    "name": "Kazimierza Pułaskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "no"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 203161547
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.12,
-    "max": 0.212,
-    "n": 33,
-    "p50": 0.01,
-    "p95": 0.157
-   },
-   "edge": "w190825066:2131383146-5882095996",
-   "edges": {
-    "all_sides": {
-     "max": 4.625,
-     "n": 9,
-     "p50": 3.375,
-     "p95": 4.425
-    },
-    "detected_sides": 9,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 9,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w190825066:2131383146-5882095996",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.25,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.25,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 1,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 32.4,
-    "match": null,
-    "name": "Kazimierza Pułaskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "yes"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 190825066
-   }
-  },
-  {
-   "axis": {
-    "max": 0.085,
-    "n": 13,
-    "p50": 0.022,
-    "p95": 0.081
-   },
-   "edge": "w983183521:5882095996-5882095988",
-   "edges": {
-    "all_sides": {
-     "max": 0.625,
-     "n": 3,
-     "p50": 0.625,
-     "p95": 0.625
-    },
-    "detected_sides": 3,
-    "max": 0.625,
-    "n": 1,
-    "p50": 0.625,
-    "p95": 0.625,
-    "signed_p50": 0.625,
-    "stations": 3,
-    "valid_sides": 1
-   },
-   "lanes": {
-    "edge": "w983183521:5882095996-5882095988",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 11.7,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 983183521
-   }
-  },
-  {
-   "axis": {
-    "max": 0.158,
-    "n": 6,
-    "p50": 0.008,
-    "p95": 0.132
-   },
-   "edge": "w729504475:5882095988-5882095991",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w729504475:5882095988-5882095991",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 5.8,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 729504475
-   }
-  },
-  {
-   "axis": {
-    "max": 0.184,
-    "n": 25,
-    "p50": 0.016,
-    "p95": 0.13
-   },
-   "edge": "w719052529:5882095991-6751322824",
-   "edges": {
-    "all_sides": {
-     "max": 4.625,
-     "n": 2,
-     "p50": 4.625,
-     "p95": 4.625
-    },
-    "detected_sides": 2,
-    "max": 4.625,
-    "n": 1,
-    "p50": 4.625,
-    "p95": 4.625,
-    "signed_p50": 4.625,
-    "stations": 2,
-    "valid_sides": 1
-   },
-   "lanes": {
-    "edge": "w719052529:5882095991-6751322824",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 24.9,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 719052529
-   }
-  },
-  {
-   "axis": {
-    "max": 0.136,
-    "n": 5,
-    "p50": 0.013,
-    "p95": 0.119
-   },
-   "edge": "w719052528:6751322824-5882095987",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w719052528:6751322824-5882095987",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 4.2,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 719052528
-   }
-  },
-  {
-   "axis": {
-    "max": 0.091,
-    "n": 9,
-    "p50": 0.008,
-    "p95": 0.074
-   },
-   "edge": "w729504481:5882095987-5882095881",
-   "edges": {
-    "all_sides": {
-     "max": 0.125,
-     "n": 1,
-     "p50": 0.125,
-     "p95": 0.125
-    },
-    "detected_sides": 1,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 1,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w729504481:5882095987-5882095881",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 8.2,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 729504481
-   }
-  },
-  {
-   "axis": {
-    "max": 0.101,
-    "n": 16,
-    "p50": 0.015,
-    "p95": 0.097
-   },
-   "edge": "w729504481:5882095881-5882095882",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 5,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w729504481:5882095881-5882095882",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 15.4,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 729504481
-   }
-  },
-  {
-   "axis": {
-    "max": 0.079,
-    "n": 13,
-    "p50": 0.023,
-    "p95": 0.076
-   },
-   "edge": "w661032768:5882095882-5882095986",
-   "edges": {
-    "all_sides": {
-     "max": 0.375,
-     "n": 4,
-     "p50": 0.125,
-     "p95": 0.337
-    },
-    "detected_sides": 4,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 4,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w661032768:5882095882-5882095986",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     },
-     {
-      "cause": "roadgraph.RAW_TAGS / roads.network.edge_section (placement, width:lanes, change:lanes not read)",
-      "kind": "lane_tags_ignored_by_generator",
-      "tags": {
-       "destination:lanes": "|Warszawa;Ełk"
-      }
-     }
-    ],
-    "length_m": 12.4,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {
-      "destination:lanes": "|Warszawa;Ełk"
-     },
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 661032768
-   }
-  },
-  {
-   "axis": {
-    "max": 0.143,
-    "n": 6,
-    "p50": 0.008,
-    "p95": 0.12
-   },
-   "edge": "w719052531:5882095986-5882095992",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w719052531:5882095986-5882095992",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 5.1,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 719052531
-   }
-  },
-  {
-   "axis": {
-    "max": 0.133,
-    "n": 24,
-    "p50": 0.021,
-    "p95": 0.13
-   },
-   "edge": "w719052530:5882095992-5882095995",
-   "edges": {
-    "all_sides": {
-     "max": 3.593,
-     "n": 1,
-     "p50": 3.593,
-     "p95": 3.593
-    },
-    "detected_sides": 1,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 1,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w719052530:5882095992-5882095995",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 23.5,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 719052530
-   }
-  },
-  {
-   "axis": {
-    "max": 0.113,
-    "n": 4,
-    "p50": 0.023,
-    "p95": 0.101
-   },
-   "edge": "w729504476:5882095995-5927356572",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w729504476:5882095995-5927356572",
-    "gen": {
-     "bwd": 0,
-     "fwd": 2,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [],
-    "length_m": 3.9,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "2",
-     "turn:lanes": "through|right"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 729504476
-   }
-  },
-  {
-   "axis": {
-    "max": 0.078,
-    "n": 12,
-    "p50": 0.024,
-    "p95": 0.074
-   },
-   "edge": "w627857217:5927356572-5927356573",
-   "edges": {
-    "all_sides": {
-     "max": 2.625,
-     "n": 2,
-     "p50": 1.625,
-     "p95": 2.525
-    },
-    "detected_sides": 2,
-    "max": 0.625,
-    "n": 1,
-    "p50": 0.625,
-    "p95": 0.625,
-    "signed_p50": 0.625,
-    "stations": 2,
-    "valid_sides": 1
-   },
-   "lanes": {
-    "edge": "w627857217:5927356572-5927356573",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 11.3,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 627857217
-   }
-  },
-  {
-   "axis": {
-    "max": 0.086,
-    "n": 14,
-    "p50": 0.022,
-    "p95": 0.083
-   },
-   "edge": "w983183522:5927356573-5882095996",
-   "edges": {
-    "all_sides": {
-     "max": 1.875,
-     "n": 1,
-     "p50": 1.875,
-     "p95": 1.875
-    },
-    "detected_sides": 1,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 2,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w983183522:5927356573-5882095996",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 13.2,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 983183522
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.12,
-    "max": 0.181,
-    "n": 86,
-    "p50": 0.001,
-    "p95": 0.063
-   },
-   "edge": "w665666662:5882095988-2374659976",
-   "edges": {
-    "all_sides": {
-     "max": 2.375,
-     "n": 66,
-     "p50": 1.25,
-     "p95": 1.875
-    },
-    "detected_sides": 66,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 33,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w665666662:5882095988-2374659976",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.25,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.25,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 1,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 85.4,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "yes"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 665666662
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.12,
-    "max": 0.108,
-    "n": 175,
-    "p50": 0.0,
-    "p95": 0.03
-   },
-   "edge": "w228792161:2374659976-2374659946",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 142,
-     "p50": 1.125,
-     "p95": 2.625
-    },
-    "detected_sides": 142,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 78,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w228792161:2374659976-2374659946",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.25,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.25,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 1,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 174.7,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "yes"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 228792161
-   }
-  },
-  {
-   "axis": {
-    "max": 0.151,
-    "n": 40,
-    "p50": 0.016,
-    "p95": 0.131
-   },
-   "edge": "w627855001:2374659946-2374659926",
-   "edges": {
-    "all_sides": {
-     "max": 2.375,
-     "n": 15,
-     "p50": 2.125,
-     "p95": 2.375
-    },
-    "detected_sides": 15,
-    "max": 2.375,
-    "n": 6,
-    "p50": 2.125,
-    "p95": 2.312,
-    "signed_p50": 2.125,
-    "stations": 15,
-    "valid_sides": 6
-   },
-   "lanes": {
-    "edge": "w627855001:2374659946-2374659926",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 39.1,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "oneway": "yes",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 627855001
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.12,
-    "max": 4.253,
-    "n": 332,
-    "p50": 0.001,
-    "p95": 4.253
-   },
-   "edge": "w228792160:2374659926-2374659906",
-   "edges": {
-    "all_sides": {
-     "max": 3.625,
-     "n": 223,
-     "p50": 1.125,
-     "p95": 2.125
-    },
-    "detected_sides": 223,
-    "max": 2.625,
-    "n": 18,
-    "p50": 1.875,
-    "p95": 2.412,
-    "signed_p50": -1.875,
-    "stations": 150,
-    "valid_sides": 18
-   },
-   "lanes": {
-    "edge": "w228792160:2374659926-2374659906",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.25,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.25,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "primary_link",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 1,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 332.0,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "yes"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 228792160
-   }
-  },
-  {
-   "axis": null,
-   "edge": "w234945477:2430623269-2430623268",
-   "edges": {
-    "all_sides": {
-     "max": 4.875,
-     "n": 2,
-     "p50": 3.875,
-     "p95": 4.775
-    },
-    "detected_sides": 2,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 6,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w234945477:2430623269-2430623268",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [],
-    "length_m": 12.6,
-    "match": true,
-    "name": "Ojca Stefana Tarasiuka",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 234945477
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.029,
-    "n": 28,
-    "p50": 0.0,
-    "p95": 0.019
-   },
-   "edge": "w665616298:2430623268-2984420374",
-   "edges": {
-    "all_sides": {
-     "max": 2.625,
-     "n": 24,
-     "p50": 0.625,
-     "p95": 1.3
-    },
-    "detected_sides": 24,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 13,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w665616298:2430623268-2984420374",
-    "gen": {
-     "bwd": 0,
-     "fwd": 2,
-     "lane_w": 3.5,
-     "lanes": 2,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 7.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "secondary",
-    "issues": [],
-    "length_m": 27.8,
-    "match": true,
-    "name": "Zambrowska",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2",
-     "oneway": "yes"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 665616298
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.31,
-    "max": 0.031,
-    "n": 216,
-    "p50": 0.0,
-    "p95": 0.009
-   },
-   "edge": "w249486641:2984420374-8486341655",
-   "edges": {
-    "all_sides": {
-     "max": 3.875,
-     "n": 214,
-     "p50": 0.625,
-     "p95": 1.462
-    },
-    "detected_sides": 214,
-    "max": 0.875,
-    "n": 22,
-    "p50": 0.625,
-    "p95": 0.875,
-    "signed_p50": 0.625,
-    "stations": 107,
-    "valid_sides": 22
-   },
-   "lanes": {
-    "edge": "w249486641:2984420374-8486341655",
-    "gen": {
-     "bwd": 0,
-     "fwd": 2,
-     "lane_w": 3.5,
-     "lanes": 2,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 7.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "secondary",
-    "issues": [],
-    "length_m": 215.0,
-    "match": true,
-    "name": "Zambrowska",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2",
-     "oneway": "yes"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 249486641
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.38,
-    "max": 0.006,
-    "n": 46,
-    "p50": 0.0,
-    "p95": 0.003
-   },
-   "edge": "w913559615:8486341655-7931285271",
-   "edges": {
-    "all_sides": {
-     "max": 5.875,
-     "n": 26,
-     "p50": 3.376,
-     "p95": 5.799
-    },
-    "detected_sides": 26,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 23,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w913559615:8486341655-7931285271",
-    "gen": {
-     "bwd": 0,
-     "fwd": 3,
-     "lane_w": 3.75,
-     "lanes": 3,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "through",
-      "right"
-     ],
-     "width": 11.75,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "secondary",
-    "issues": [],
-    "length_m": 46.1,
-    "match": true,
-    "name": "Zambrowska",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "3",
-     "oneway": "yes",
-     "turn:lanes": "through|through|right"
-    },
-    "truth": 3,
-    "truth_src": "osm",
-    "way": 913559615
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.38,
-    "max": 0.009,
-    "n": 18,
-    "p50": 0.001,
-    "p95": 0.007
-   },
-   "edge": "w850120159:7931285271-2429640417",
-   "edges": {
-    "all_sides": {
-     "max": 4.875,
-     "n": 15,
-     "p50": 1.125,
-     "p95": 4.875
-    },
-    "detected_sides": 15,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 9,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w850120159:7931285271-2429640417",
-    "gen": {
-     "bwd": 0,
-     "fwd": 3,
-     "lane_w": 3.75,
-     "lanes": 3,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "through",
-      "right"
-     ],
-     "width": 11.75,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "secondary",
-    "issues": [],
-    "length_m": 17.5,
-    "match": true,
-    "name": "Wiadukt",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "3",
-     "oneway": "yes",
-     "turn:lanes": "through|through|right"
-    },
-    "truth": 3,
-    "truth_src": "osm",
-    "way": 850120159
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.38,
-    "max": 0.01,
-    "n": 59,
-    "p50": 0.0,
-    "p95": 0.007
-   },
-   "edge": "w234836255:2429640417-2429640419",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 49,
-     "p50": 1.125,
-     "p95": 5.125
-    },
-    "detected_sides": 49,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 29,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w234836255:2429640417-2429640419",
-    "gen": {
-     "bwd": 0,
-     "fwd": 3,
-     "lane_w": 3.75,
-     "lanes": 3,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "through",
-      "right"
-     ],
-     "width": 11.75,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "secondary",
-    "issues": [],
-    "length_m": 58.5,
-    "match": true,
-    "name": "Wiadukt",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "3",
-     "oneway": "yes",
-     "turn:lanes": "through|through|right"
-    },
-    "truth": 3,
-    "truth_src": "osm",
-    "way": 234836255
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.38,
-    "max": 0.011,
-    "n": 23,
-    "p50": 0.0,
-    "p95": 0.008
-   },
-   "edge": "w185452147:2429640419-2429640421",
-   "edges": {
-    "all_sides": {
-     "max": 4.625,
-     "n": 10,
-     "p50": 2.625,
-     "p95": 4.512
-    },
-    "detected_sides": 10,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 5,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w185452147:2429640419-2429640421",
-    "gen": {
-     "bwd": 0,
-     "fwd": 3,
-     "lane_w": 3.75,
-     "lanes": 3,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "through",
-      "right"
-     ],
-     "width": 11.75,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "secondary",
-    "issues": [],
-    "length_m": 22.1,
-    "match": true,
-    "name": "Wiadukt",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "3",
-     "oneway": "yes",
-     "turn:lanes": "through|through|right"
-    },
-    "truth": 3,
-    "truth_src": "osm",
-    "way": 185452147
-   }
-  },
-  {
-   "axis": {
-    "max": 4.324,
-    "n": 169,
-    "p50": 0.886,
-    "p95": 4.196
-   },
-   "edge": "w598865197:2429640421-5887401131",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 114,
-     "p50": 0.625,
-     "p95": 4.125
-    },
-    "detected_sides": 114,
-    "max": 2.375,
-    "n": 6,
-    "p50": 1.625,
-    "p95": 2.188,
-    "signed_p50": 1.625,
-    "stations": 64,
-    "valid_sides": 6
-   },
-   "lanes": {
-    "edge": "w598865197:2429640421-5887401131",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.0,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.0,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "primary_link",
-    "issues": [],
-    "length_m": 162.2,
-    "match": true,
-    "name": "Aleja Ignacego Jana Paderewskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "1",
-     "oneway": "yes"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 598865197
-   }
-  },
-  {
-   "axis": {
-    "max": 1.625,
-    "n": 130,
-    "p50": 0.102,
-    "p95": 1.623
-   },
-   "edge": "w598865197:5887401131-6063790965",
-   "edges": {
-    "all_sides": {
-     "max": 2.125,
-     "n": 48,
-     "p50": 0.875,
-     "p95": 2.125
-    },
-    "detected_sides": 48,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 40,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w598865197:5887401131-6063790965",
+    "edge": "w627854371:3245115912-5927307177",
     "gen": {
      "bwd": 0,
      "fwd": 1,
@@ -8162,7 +4903,7 @@
     },
     "highway": "primary_link",
     "issues": [],
-    "length_m": 129.0,
+    "length_m": 140.6,
     "match": true,
     "name": "Aleja Ignacego Jana Paderewskiego",
     "ortho": null,
@@ -8174,2012 +4915,279 @@
     },
     "truth": 1,
     "truth_src": "osm",
-    "way": 598865197
+    "way": 627854371
    }
   },
   {
    "axis": {
-    "authored_center_offset_m": 0.0,
-    "max": 0.052,
-    "n": 23,
-    "p50": 0.0,
-    "p95": 0.035
+    "max": 4.272,
+    "n": 332,
+    "p50": 0.073,
+    "p95": 4.144
    },
-   "edge": "w659750141:6063790965-6176915176",
+   "edge": "w601364227:5927307177-5924583575",
    "edges": {
     "all_sides": {
-     "max": 5.125,
-     "n": 12,
-     "p50": 0.875,
-     "p95": 5.125
-    },
-    "detected_sides": 12,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 10,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w659750141:6063790965-6176915176",
-    "gen": {
-     "bwd": 0,
-     "fwd": 2,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "primary",
-    "issues": [],
-    "length_m": 22.0,
-    "match": true,
-    "name": "Aleja Ignacego Jana Paderewskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2",
-     "oneway": "yes"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 659750141
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.12,
-    "max": 0.077,
-    "n": 144,
-    "p50": 0.0,
-    "p95": 0.035
-   },
-   "edge": "w659750146:6176915176-6176915177",
-   "edges": {
-    "all_sides": {
-     "max": 3.625,
-     "n": 113,
-     "p50": 0.875,
-     "p95": 2.625
-    },
-    "detected_sides": 113,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 67,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w659750146:6176915176-6176915177",
-    "gen": {
-     "bwd": 0,
-     "fwd": 2,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 7.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "primary",
-    "issues": [],
-    "length_m": 144.4,
-    "match": true,
-    "name": "Aleja Ignacego Jana Paderewskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2",
-     "oneway": "yes"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 659750146
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.23,
-    "max": 0.032,
-    "n": 33,
-    "p50": 0.0,
-    "p95": 0.018
-   },
-   "edge": "w659750151:6176915177-6176915178",
-   "edges": {
-    "all_sides": {
-     "max": 2.437,
-     "n": 22,
+     "max": 5.375,
+     "n": 217,
      "p50": 1.125,
-     "p95": 2.281
+     "p95": 3.875
+    },
+    "detected_sides": 217,
+    "max": 1.625,
+    "n": 3,
+    "p50": 1.375,
+    "p95": 1.6,
+    "signed_p50": -1.375,
+    "stations": 137,
+    "valid_sides": 3
+   },
+   "lanes": {
+    "edge": "w601364227:5927307177-5924583575",
+    "gen": {
+     "bwd": 0,
+     "fwd": 1,
+     "lane_w": 5.0,
+     "lanes": 1,
+     "oneway": true,
+     "turn_bwd": null,
+     "turn_fwd": null,
+     "width": 5.0,
+     "width_src": "bdot10k (clamped 3.50-5.50)"
+    },
+    "highway": "primary_link",
+    "issues": [],
+    "length_m": 327.6,
+    "match": true,
+    "name": "Aleja Ignacego Jana Paderewskiego",
+    "ortho": null,
+    "ortho_vs_osm": null,
+    "osm": {
+     "extra": {},
+     "lanes": "1",
+     "oneway": "yes"
+    },
+    "truth": 1,
+    "truth_src": "osm",
+    "way": 601364227
+   }
+  },
+  {
+   "axis": {
+    "authored_center_offset_m": 0.37,
+    "max": 0.105,
+    "n": 39,
+    "p50": 0.008,
+    "p95": 0.077
+   },
+   "edge": "w627612315:5924583575-5959765677",
+   "edges": {
+    "all_sides": {
+     "max": 5.875,
+     "n": 22,
+     "p50": 1.25,
+     "p95": 5.875
     },
     "detected_sides": 22,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 16,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w659750151:6176915177-6176915178",
-    "gen": {
-     "bwd": 0,
-     "fwd": 2,
-     "lane_w": 4.0,
-     "lanes": 2,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 8.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "primary",
-    "issues": [],
-    "length_m": 32.8,
-    "match": true,
-    "name": "Aleja Ignacego Jana Paderewskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2",
-     "oneway": "yes"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 659750151
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.12,
-    "max": 0.085,
-    "n": 199,
-    "p50": 0.0,
-    "p95": 0.031
-   },
-   "edge": "w627855005:6176915178-6076046100",
-   "edges": {
-    "all_sides": {
-     "max": 3.875,
-     "n": 194,
-     "p50": 1.875,
-     "p95": 3.375
-    },
-    "detected_sides": 194,
-    "max": 1.375,
-    "n": 2,
-    "p50": 1.375,
-    "p95": 1.375,
-    "signed_p50": 1.375,
-    "stations": 97,
-    "valid_sides": 2
-   },
-   "lanes": {
-    "edge": "w627855005:6176915178-6076046100",
-    "gen": {
-     "bwd": 0,
-     "fwd": 2,
-     "lane_w": 3.5,
-     "lanes": 2,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 7.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "primary",
-    "issues": [],
-    "length_m": 198.6,
-    "match": true,
-    "name": "Aleja Ignacego Jana Paderewskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2",
-     "oneway": "yes"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 627855005
-   }
-  },
-  {
-   "axis": null,
-   "edge": "w785459843:6076046100-6076046145",
-   "edges": {
-    "all_sides": {
-     "max": 4.125,
-     "n": 13,
-     "p50": 2.727,
-     "p95": 3.516
-    },
-    "detected_sides": 13,
     "n": 0,
     "signed_p50": null,
     "stations": 11,
     "valid_sides": 0
    },
    "lanes": {
-    "edge": "w785459843:6076046100-6076046145",
-    "gen": {
-     "bwd": 0,
-     "fwd": 2,
-     "lane_w": 4.0,
-     "lanes": 2,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 8.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "primary",
-    "issues": [],
-    "length_m": 22.9,
-    "match": true,
-    "name": "Aleja Ignacego Jana Paderewskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2",
-     "oneway": "yes"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 785459843
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.31,
-    "max": 0.04,
-    "n": 52,
-    "p50": 0.0,
-    "p95": 0.018
-   },
-   "edge": "w696390536:6076046145-2370286201",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 33,
-     "p50": 1.875,
-     "p95": 4.975
-    },
-    "detected_sides": 33,
-    "max": 0.353,
-    "n": 1,
-    "p50": 0.353,
-    "p95": 0.353,
-    "signed_p50": 0.353,
-    "stations": 24,
-    "valid_sides": 1
-   },
-   "lanes": {
-    "edge": "w696390536:6076046145-2370286201",
-    "gen": {
-     "bwd": 0,
-     "fwd": 2,
-     "lane_w": 4.0,
-     "lanes": 2,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 8.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "primary",
-    "issues": [],
-    "length_m": 51.2,
-    "match": true,
-    "name": "Aleja Ignacego Jana Paderewskiego",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2",
-     "oneway": "yes"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 696390536
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.38,
-    "max": 0.039,
-    "n": 131,
-    "p50": 0.0,
-    "p95": 0.015
-   },
-   "edge": "w601364224:2370286201-2374659907",
-   "edges": {
-    "all_sides": {
-     "max": 1.756,
-     "n": 59,
-     "p50": 0.625,
-     "p95": 1.591
-    },
-    "detected_sides": 59,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 59,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w601364224:2370286201-2374659907",
+    "edge": "w627612315:5924583575-5959765677",
     "gen": {
      "bwd": 0,
      "fwd": 3,
-     "lane_w": 4.0,
+     "lane_w": 3.75,
      "lanes": 3,
      "oneway": true,
      "turn_bwd": null,
      "turn_fwd": [
-      "through",
-      "through",
-      "slight_right"
+      "",
+      "",
+      "merge_to_left"
      ],
-     "width": 12.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+     "width": 11.75,
+     "width_src": "PTB2022 §17 ust.1 standard"
     },
     "highway": "primary",
     "issues": [],
-    "length_m": 130.2,
+    "length_m": 38.8,
     "match": true,
-    "name": "Aleja Ignacego Jana Paderewskiego",
+    "name": "Wiadukt",
     "ortho": null,
     "ortho_vs_osm": null,
     "osm": {
      "extra": {},
      "lanes": "3",
      "oneway": "yes",
-     "turn:lanes": "through|through|slight_right"
+     "turn:lanes": "||merge_to_left"
     },
     "truth": 3,
     "truth_src": "osm",
-    "way": 601364224
+    "way": 627612315
    }
   },
   {
    "axis": {
-    "authored_center_offset_m": 0.12,
-    "max": 4.259,
-    "n": 306,
-    "p50": 0.005,
-    "p95": 4.259
-   },
-   "edge": "w228792164:2374659907-6760760018",
-   "edges": {
-    "all_sides": {
-     "max": 5.137,
-     "n": 162,
-     "p50": 1.625,
-     "p95": 3.863
-    },
-    "detected_sides": 162,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 144,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w228792164:2374659907-6760760018",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.238,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.238,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "primary_link",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 1,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 305.7,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "yes"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 228792164
-   }
-  },
-  {
-   "axis": null,
-   "edge": "w228792164:6760760018-2374659943",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 9,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w228792164:6760760018-2374659943",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.25,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.25,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "primary_link",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 1,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 18.8,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "yes"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 228792164
-   }
-  },
-  {
-   "axis": {
-    "max": 0.118,
-    "n": 11,
-    "p50": 0.002,
-    "p95": 0.081
-   },
-   "edge": "w719052532:2374659943-2374659950",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 2,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w719052532:2374659943-2374659950",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 9.8,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "oneway": "yes",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 719052532
-   }
-  },
-  {
-   "axis": {
-    "max": 0.134,
-    "n": 23,
-    "p50": 0.006,
-    "p95": 0.129
-   },
-   "edge": "w729504473:2374659950-2374659960",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w729504473:2374659950-2374659960",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 21.8,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "oneway": "yes",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 729504473
-   }
-  },
-  {
-   "axis": {
-    "max": 0.0,
-    "n": 9,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w729504487:2374659960-2374659962",
-   "edges": {
-    "all_sides": {
-     "max": 0.375,
-     "n": 1,
-     "p50": 0.375,
-     "p95": 0.375
-    },
-    "detected_sides": 1,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 1,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w729504487:2374659960-2374659962",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 7.8,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "oneway": "yes",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 729504487
-   }
-  },
-  {
-   "axis": {
-    "max": 0.136,
-    "n": 7,
-    "p50": 0.002,
-    "p95": 0.11
-   },
-   "edge": "w729504486:2374659962-2374659961",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w729504486:2374659962-2374659961",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 6.0,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "oneway": "yes",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 729504486
-   }
-  },
-  {
-   "axis": {
-    "max": 0.119,
-    "n": 22,
-    "p50": 0.039,
-    "p95": 0.11
-   },
-   "edge": "w719052534:2374659961-6751322825",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 5,
-     "p50": 3.375,
-     "p95": 5.025
-    },
-    "detected_sides": 5,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 4,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w719052534:2374659961-6751322825",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": [
-      "through",
-      "right"
-     ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 21.1,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
-     "oneway": "yes",
-     "turn:lanes": "through|right"
-    },
-    "truth": 1,
-    "truth_src": "osm",
-    "way": 719052534
-   }
-  },
-  {
-   "axis": {
-    "max": 0.099,
-    "n": 9,
-    "p50": 0.01,
+    "authored_center_offset_m": 0.18,
+    "max": 0.13,
+    "n": 96,
+    "p50": 0.021,
     "p95": 0.08
    },
-   "edge": "w729504474:6751322825-2374659946",
+   "edge": "w631106117:5959765677-2286418295",
    "edges": {
     "all_sides": {
-     "n": 0
+     "max": 5.125,
+     "n": 93,
+     "p50": 0.405,
+     "p95": 3.725
     },
-    "detected_sides": 0,
+    "detected_sides": 93,
     "n": 0,
     "signed_p50": null,
-    "stations": 0,
+    "stations": 48,
     "valid_sides": 0
    },
    "lanes": {
-    "edge": "w729504474:6751322825-2374659946",
+    "edge": "w631106117:5959765677-2286418295",
     "gen": {
      "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.75,
-     "lanes": 1,
+     "fwd": 3,
+     "lane_w": 3.5,
+     "lanes": 3,
+     "oneway": true,
+     "turn_bwd": null,
+     "turn_fwd": null,
+     "width": 11.0,
+     "width_src": "PTB2022 §17 ust.1 standard"
+    },
+    "highway": "primary",
+    "issues": [],
+    "length_m": 95.7,
+    "match": true,
+    "name": "Wiadukt",
+    "ortho": null,
+    "ortho_vs_osm": null,
+    "osm": {
+     "extra": {},
+     "lanes": "3",
+     "oneway": "yes"
+    },
+    "truth": 3,
+    "truth_src": "osm",
+    "way": 631106117
+   }
+  },
+  {
+   "axis": {
+    "authored_center_offset_m": 0.0,
+    "max": 0.069,
+    "n": 34,
+    "p50": 0.0,
+    "p95": 0.041
+   },
+   "edge": "w257258741:2286418295-1916718316",
+   "edges": {
+    "all_sides": {
+     "max": 5.375,
+     "n": 21,
+     "p50": 2.126,
+     "p95": 5.375
+    },
+    "detected_sides": 21,
+    "n": 0,
+    "signed_p50": null,
+    "stations": 17,
+    "valid_sides": 0
+   },
+   "lanes": {
+    "edge": "w257258741:2286418295-1916718316",
+    "gen": {
+     "bwd": 0,
+     "fwd": 2,
+     "lane_w": 3.25,
+     "lanes": 2,
+     "oneway": true,
+     "turn_bwd": null,
+     "turn_fwd": null,
+     "width": 7.0,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    },
+    "highway": "primary",
+    "issues": [],
+    "length_m": 33.8,
+    "match": true,
+    "name": "Wiadukt",
+    "ortho": null,
+    "ortho_vs_osm": null,
+    "osm": {
+     "extra": {},
+     "lanes": "2",
+     "oneway": "yes"
+    },
+    "truth": 2,
+    "truth_src": "osm",
+    "way": 257258741
+   }
+  },
+  {
+   "axis": {
+    "authored_center_offset_m": 0.0,
+    "max": 0.073,
+    "n": 131,
+    "p50": 0.0,
+    "p95": 0.04
+   },
+   "edge": "w712664050:1916718316-6700529704",
+   "edges": {
+    "all_sides": {
+     "max": 5.625,
+     "n": 72,
+     "p50": 2.625,
+     "p95": 5.625
+    },
+    "detected_sides": 72,
+    "n": 0,
+    "signed_p50": null,
+    "stations": 43,
+    "valid_sides": 0
+   },
+   "lanes": {
+    "edge": "w712664050:1916718316-6700529704",
+    "gen": {
+     "bwd": 0,
+     "fwd": 3,
+     "lane_w": 3.5,
+     "lanes": 3,
      "oneway": true,
      "turn_bwd": null,
      "turn_fwd": [
+      "left;through",
       "through",
       "right"
      ],
-     "width": 5.75,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
+     "width": 11.0,
+     "width_src": "PTB2022 §17 ust.1 standard"
     },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)",
-      "kind": "turn_lanes_count_mismatch_arrows_dropped",
-      "lanes": 1,
-      "osm": "through|right",
-      "tag": "turn:lanes"
-     }
-    ],
-    "length_m": 8.9,
+    "highway": "primary",
+    "issues": [],
+    "length_m": 130.5,
     "match": true,
-    "name": null,
+    "name": "Wiadukt",
     "ortho": null,
     "ortho_vs_osm": null,
     "osm": {
      "extra": {},
-     "junction": "roundabout",
-     "lanes": "1",
+     "lanes": "3",
      "oneway": "yes",
-     "turn:lanes": "through|right"
+     "turn:lanes": "left;through|through|right"
     },
-    "truth": 1,
+    "truth": 3,
     "truth_src": "osm",
-    "way": 729504474
-   }
-  },
-  {
-   "axis": null,
-   "edge": "w623402538:5887401131-5887401129",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 3,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w623402538:5887401131-5887401129",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 16.9,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 623402538
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.633,
-    "n": 23,
-    "p50": 0.015,
-    "p95": 0.427
-   },
-   "edge": "w623402538:5887401129-5887401127",
-   "edges": {
-    "all_sides": {
-     "max": 4.375,
-     "n": 5,
-     "p50": 2.625,
-     "p95": 4.225
-    },
-    "detected_sides": 5,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 5,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w623402538:5887401129-5887401127",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 21.6,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 623402538
-   }
-  },
-  {
-   "axis": null,
-   "edge": "w646816248:6076046100-6076046101",
-   "edges": {
-    "all_sides": {
-     "max": 3.625,
-     "n": 11,
-     "p50": 1.625,
-     "p95": 3.125
-    },
-    "detected_sides": 11,
-    "max": 1.625,
-    "n": 2,
-    "p50": 1.125,
-    "p95": 1.575,
-    "signed_p50": -1.125,
-    "stations": 12,
-    "valid_sides": 2
-   },
-   "lanes": {
-    "edge": "w646816248:6076046100-6076046101",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.25,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.25,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 1,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 24.5,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "yes"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 646816248
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.524,
-    "n": 240,
-    "p50": 0.008,
-    "p95": 0.24
-   },
-   "edge": "w967906969:6076046143-6076046101",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 220,
-     "p50": 2.125,
-     "p95": 4.387
-    },
-    "detected_sides": 220,
-    "max": 4.125,
-    "n": 4,
-    "p50": 1.0,
-    "p95": 3.712,
-    "signed_p50": -0.625,
-    "stations": 113,
-    "valid_sides": 4
-   },
-   "lanes": {
-    "edge": "w967906969:6076046143-6076046101",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [],
-    "length_m": 238.9,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 967906969
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.0,
-    "n": 24,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w55801516:3245115914-6076046143",
-   "edges": {
-    "all_sides": {
-     "max": 3.875,
-     "n": 4,
-     "p50": 2.25,
-     "p95": 3.8
-    },
-    "detected_sides": 4,
-    "max": 1.125,
-    "n": 1,
-    "p50": 1.125,
-    "p95": 1.125,
-    "signed_p50": 1.125,
-    "stations": 2,
-    "valid_sides": 1
-   },
-   "lanes": {
-    "edge": "w55801516:3245115914-6076046143",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [],
-    "length_m": 22.5,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 55801516
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.094,
-    "n": 37,
-    "p50": 0.006,
-    "p95": 0.066
-   },
-   "edge": "w55801516:6076046089-3245115914",
-   "edges": {
-    "all_sides": {
-     "max": 2.625,
-     "n": 10,
-     "p50": 1.5,
-     "p95": 2.287
-    },
-    "detected_sides": 10,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 5,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55801516:6076046089-3245115914",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [],
-    "length_m": 35.8,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 55801516
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.068,
-    "n": 81,
-    "p50": 0.0,
-    "p95": 0.025
-   },
-   "edge": "w55801516:4408195128-6076046089",
-   "edges": {
-    "all_sides": {
-     "max": 1.625,
-     "n": 58,
-     "p50": 0.375,
-     "p95": 1.375
-    },
-    "detected_sides": 58,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 29,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55801516:4408195128-6076046089",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [],
-    "length_m": 79.5,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 55801516
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.243,
-    "n": 91,
-    "p50": 0.041,
-    "p95": 0.157
-   },
-   "edge": "w55801516:700953903-4408195128",
-   "edges": {
-    "all_sides": {
-     "max": 4.875,
-     "n": 54,
-     "p50": 0.875,
-     "p95": 3.375
-    },
-    "detected_sides": 54,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 33,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55801516:700953903-4408195128",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [],
-    "length_m": 89.3,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 55801516
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.201,
-    "n": 23,
-    "p50": 0.047,
-    "p95": 0.145
-   },
-   "edge": "w55801516:7110803146-700953903",
-   "edges": {
-    "all_sides": {
-     "max": 0.125,
-     "n": 2,
-     "p50": 0.125,
-     "p95": 0.125
-    },
-    "detected_sides": 2,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 2,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55801516:7110803146-700953903",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [],
-    "length_m": 21.9,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 55801516
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.0,
-    "n": 13,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w55801516:6762636895-7110803146",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55801516:6762636895-7110803146",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [],
-    "length_m": 11.9,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 55801516
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.0,
-    "n": 29,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w55801516:7110803167-6762636895",
-   "edges": {
-    "all_sides": {
-     "max": 0.625,
-     "n": 3,
-     "p50": 0.375,
-     "p95": 0.6
-    },
-    "detected_sides": 3,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 3,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55801516:7110803167-6762636895",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [],
-    "length_m": 28.0,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 55801516
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.0,
-    "n": 18,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w55801516:3180570085-7110803167",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 1,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55801516:3180570085-7110803167",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [],
-    "length_m": 17.0,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 55801516
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.0,
-    "n": 21,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w55801516:1917793016-3180570085",
-   "edges": {
-    "all_sides": {
-     "max": 3.375,
-     "n": 1,
-     "p50": 3.375,
-     "p95": 3.375
-    },
-    "detected_sides": 1,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 1,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w55801516:1917793016-3180570085",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [],
-    "length_m": 19.5,
-    "match": true,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "lanes": "2"
-    },
-    "truth": 2,
-    "truth_src": "osm",
-    "way": 55801516
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.15,
-    "max": 0.001,
-    "n": 12,
-    "p50": 0.0,
-    "p95": 0.001
-   },
-   "edge": "w620859762:1917793016-5865511548",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 0,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w620859762:1917793016-5865511548",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.25,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.25,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 1,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 11.5,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "yes"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 620859762
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.19,
-    "max": 0.03,
-    "n": 10,
-    "p50": 0.002,
-    "p95": 0.025
-   },
-   "edge": "w967906970:5865511548-2391279553",
-   "edges": {
-    "all_sides": {
-     "max": 3.844,
-     "n": 8,
-     "p50": 1.0,
-     "p95": 3.226
-    },
-    "detected_sides": 8,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 5,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w967906970:5865511548-2391279553",
-    "gen": {
-     "bwd": 0,
-     "fwd": 1,
-     "lane_w": 5.25,
-     "lanes": 1,
-     "oneway": true,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.25,
-     "width_src": "bdot10k (clamped 3.50-5.50)"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 1,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 9.8,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {},
-     "oneway": "yes"
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 967906970
-   }
-  },
-  {
-   "axis": {
-    "authored_center_offset_m": 0.25,
-    "max": 0.033,
-    "n": 28,
-    "p50": 0.0,
-    "p95": 0.018
-   },
-   "edge": "w231898046:2402230954-2391279553",
-   "edges": {
-    "all_sides": {
-     "max": 4.375,
-     "n": 17,
-     "p50": 2.125,
-     "p95": 3.409
-    },
-    "detected_sides": 17,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 9,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w231898046:2402230954-2391279553",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 28.1,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 231898046
-   }
-  },
-  {
-   "axis": {
-    "max": 0.0,
-    "n": 154,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w231898046:2402230958-2402230954",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 48,
-     "p50": 3.0,
-     "p95": 5.287
-    },
-    "detected_sides": 48,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 65,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w231898046:2402230958-2402230954",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 153.0,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 231898046
-   }
-  },
-  {
-   "axis": {
-    "max": 0.0,
-    "n": 157,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w696390541:2402230958-6539681611",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 84,
-     "p50": 2.375,
-     "p95": 4.875
-    },
-    "detected_sides": 84,
-    "max": 3.625,
-    "n": 7,
-    "p50": 1.625,
-    "p95": 3.475,
-    "signed_p50": 1.625,
-    "stations": 65,
-    "valid_sides": 7
-   },
-   "lanes": {
-    "edge": "w696390541:2402230958-6539681611",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 156.4,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 696390541
-   }
-  },
-  {
-   "axis": {
-    "max": 0.0,
-    "n": 29,
-    "p50": 0.0,
-    "p95": 0.0
-   },
-   "edge": "w620859763:6709956661-6539681611",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 3,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w620859763:6709956661-6539681611",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 28.2,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 620859763
-   }
-  },
-  {
-   "axis": {
-    "max": 0.394,
-    "n": 117,
-    "p50": 0.0,
-    "p95": 0.146
-   },
-   "edge": "w620859763:7762347338-6709956661",
-   "edges": {
-    "all_sides": {
-     "max": 5.375,
-     "n": 47,
-     "p50": 2.375,
-     "p95": 5.125
-    },
-    "detected_sides": 47,
-    "max": 3.625,
-    "n": 6,
-    "p50": 2.75,
-    "p95": 3.562,
-    "signed_p50": 2.75,
-    "stations": 44,
-    "valid_sides": 6
-   },
-   "lanes": {
-    "edge": "w620859763:7762347338-6709956661",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 115.9,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 620859763
-   }
-  },
-  {
-   "axis": {
-    "max": 0.411,
-    "n": 37,
-    "p50": 0.017,
-    "p95": 0.299
-   },
-   "edge": "w233267078:6700529709-7762347338",
-   "edges": {
-    "all_sides": {
-     "max": 2.125,
-     "n": 2,
-     "p50": 1.25,
-     "p95": 2.038
-    },
-    "detected_sides": 2,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 11,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w233267078:6700529709-7762347338",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 2.75,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 5.5,
-     "width_src": "PTB2022 §17 ust.1 standard"
-    },
-    "highway": "service",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 35.7,
-    "match": null,
-    "name": null,
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 233267078
-   }
-  },
-  {
-   "axis": null,
-   "edge": "w712664052:6700529709-6700529704",
-   "edges": {
-    "all_sides": {
-     "n": 0
-    },
-    "detected_sides": 0,
-    "n": 0,
-    "signed_p50": null,
-    "stations": 7,
-    "valid_sides": 0
-   },
-   "lanes": {
-    "edge": "w712664052:6700529709-6700529704",
-    "gen": {
-     "bwd": 1,
-     "fwd": 1,
-     "lane_w": 3.25,
-     "lanes": 2,
-     "oneway": false,
-     "turn_bwd": null,
-     "turn_fwd": null,
-     "width": 6.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
-    },
-    "highway": "tertiary",
-    "issues": [
-     {
-      "cause": "roadgraph.edge_attrs default (OSM no lanes)",
-      "gen": 2,
-      "kind": "lanes_default"
-     }
-    ],
-    "length_m": 13.0,
-    "match": null,
-    "name": "Feliksa Filipowicza",
-    "ortho": null,
-    "ortho_vs_osm": null,
-    "osm": {
-     "extra": {}
-    },
-    "truth": null,
-    "truth_src": null,
-    "way": 712664052
+    "way": 712664050
    }
   },
   {
@@ -10448,770 +5456,32 @@
   {
    "gen_arms_at_node": null,
    "junction": null,
-   "node": "n3245115898",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n3245115892",
+   "node": "n5927307177",
    "osm_degree": 2
   },
   {
    "gen_arms_at_node": 3,
-   "junction": "j:n5924604850",
-   "node": "n5924604850",
+   "junction": "j:n5924583575",
+   "node": "n5924583575",
    "osm_degree": 3
   },
   {
    "gen_arms_at_node": null,
    "junction": null,
-   "node": "n2768221230",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2430623268",
-   "node": "n2430623269",
-   "osm_degree": 4
-  },
-  {
-   "gen_arms_at_node": 4,
-   "junction": "j:n4219990267",
-   "node": "n4219990267",
-   "osm_degree": 4
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n6680659622",
-   "node": "n6680659622",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 4,
-   "junction": "j:n699708729",
-   "node": "n699708729",
-   "osm_degree": 4
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n700912988",
-   "node": "n700912988",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n700912988",
-   "node": "n702779002",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n702779000",
-   "node": "n702779000",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n702778994",
-   "node": "n702778994",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 4,
-   "junction": "j:n703431402",
-   "node": "n703431402",
-   "osm_degree": 4
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2292951686",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2292951691",
-   "node": "n2292951691",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n905395968",
-   "node": "n905395968",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2292951704",
-   "node": "n2292951704",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n905395965",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2292951683",
-   "node": "n2292951683",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n4408195328",
+   "node": "n5959765677",
    "osm_degree": 2
   },
   {
    "gen_arms_at_node": null,
    "junction": null,
-   "node": "n9517234071",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n6539513546",
-   "node": "n6539513546",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n699592482",
-   "node": "n699592483",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n700912996",
-   "node": "n700912996",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n699592491",
-   "node": "n699592491",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n708115256",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n514314205",
-   "node": "n514314205",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n263703286",
+   "node": "n2286418295",
    "osm_degree": 2
   },
   {
    "gen_arms_at_node": null,
    "junction": null,
-   "node": "n263703279",
+   "node": "n1916718316",
    "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2430775405",
-   "node": "n2430775405",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n6172556038",
-   "node": "n6172556044",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n13625021629",
-   "node": "n2131383146",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n5882095996",
-   "node": "n5882095996",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n5882095988",
-   "node": "n5882095988",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n5882095991",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n6751322824",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n5882095987",
-   "node": "n5882095987",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n2131383227",
-   "node": "n5882095881",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n2131383227",
-   "node": "n5882095882",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n5882095986",
-   "node": "n5882095986",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n5882095992",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n5882095995",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n5927356572",
-   "node": "n5927356572",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n13625021629",
-   "node": "n5927356573",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n5882095996",
-   "node": "n5882095996",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n5882095988",
-   "node": "n5882095988",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2374659976",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2374659946",
-   "node": "n2374659946",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2374659926",
-   "node": "n2374659926",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2374659906",
-   "node": "n2374659906",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2370286199",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n5927299432",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n3245115912",
-   "node": "n3245115912",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n3245115898",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n3245115892",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n5924604850",
-   "node": "n5924604850",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2768221230",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2430623268",
-   "node": "n2430623269",
-   "osm_degree": 4
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n2430623268",
-   "node": "n2430623268",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2984420374",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n8486341655",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n7931285271",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2429640417",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2429640419",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2429640421",
-   "node": "n2429640421",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n5887401129",
-   "node": "n5887401131",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n6063790965",
-   "node": "n6063790965",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n6176915176",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n6176915177",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n6176915178",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 1,
-   "junction": "j:n6076046100",
-   "node": "n6076046100",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 1,
-   "junction": "j:n6076046100",
-   "node": "n6076046145",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2370286201",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2374659907",
-   "node": "n2374659907",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 1,
-   "junction": "j:n2374659943",
-   "node": "n6760760018",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n2374659943",
-   "node": "n2374659943",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2374659950",
-   "node": "n2374659950",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2374659960",
-   "node": "n2374659960",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2374659962",
-   "node": "n2374659962",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2374659961",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n6751322825",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2374659946",
-   "node": "n2374659946",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2374659926",
-   "node": "n2374659926",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2374659906",
-   "node": "n2374659906",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2370286199",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n5927299432",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n3245115912",
-   "node": "n3245115912",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n3245115898",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n3245115892",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n5924604850",
-   "node": "n5924604850",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2768221230",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2430623268",
-   "node": "n2430623269",
-   "osm_degree": 4
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n2430623268",
-   "node": "n2430623268",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2984420374",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n8486341655",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n7931285271",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2429640417",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2429640419",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2429640421",
-   "node": "n2429640421",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n5887401129",
-   "node": "n5887401131",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n5887401129",
-   "node": "n5887401129",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n5887401127",
-   "osm_degree": 1
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n5887401129",
-   "node": "n5887401129",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 2,
-   "junction": "j:n5887401129",
-   "node": "n5887401131",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n6063790965",
-   "node": "n6063790965",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n6176915176",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n6176915177",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n6176915178",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 1,
-   "junction": "j:n6076046100",
-   "node": "n6076046100",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 1,
-   "junction": "j:n6076046100",
-   "node": "n6076046101",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n6076046143",
-   "node": "n6076046143",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n3245115914",
-   "node": "n3245115914",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n6076046089",
-   "node": "n6076046089",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n4408195128",
-   "node": "n4408195128",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n700953903",
-   "node": "n700953903",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n7110803146",
-   "node": "n7110803146",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n6762636895",
-   "node": "n6762636895",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n7110803167",
-   "node": "n7110803167",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n3180570085",
-   "node": "n3180570085",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n1917793016",
-   "node": "n1917793016",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n5865511548",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n2391279553",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 4,
-   "junction": "j:n2402230954",
-   "node": "n2402230954",
-   "osm_degree": 4
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n2402230958",
-   "node": "n2402230958",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n6539681611",
-   "node": "n6539681611",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n6709956661",
-   "node": "n6709956661",
-   "osm_degree": 3
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "n7762347338",
-   "osm_degree": 2
-  },
-  {
-   "gen_arms_at_node": 3,
-   "junction": "j:n6700529704",
-   "node": "n6700529709",
-   "osm_degree": 4
   },
   {
    "gen_arms_at_node": 4,
@@ -11464,7 +5734,7 @@
      "half_width_m": 2.46,
      "ortho_green_frac": 0.126,
      "ortho_road_frac": 0.231,
-     "route_dist_m": 116.5,
+     "route_dist_m": 108.2,
      "verdict": "outline_notch",
      "xy": [
       599.103,
@@ -11486,7 +5756,7 @@
      "area_m2": 42.9,
      "green_frac": 0.399,
      "on_gen_carriageway": 0.914,
-     "route_dist_m": 123.4,
+     "route_dist_m": 83.0,
      "xy": [
       594.37,
       -609.132
@@ -11496,7 +5766,7 @@
      "area_m2": 7.4,
      "green_frac": 0.714,
      "on_gen_carriageway": 1.0,
-     "route_dist_m": 123.8,
+     "route_dist_m": 97.8,
      "xy": [
       599.665,
       -622.997
@@ -11506,7 +5776,7 @@
      "area_m2": 13.1,
      "green_frac": 0.919,
      "on_gen_carriageway": 0.995,
-     "route_dist_m": 123.8,
+     "route_dist_m": 115.1,
      "xy": [
       603.879,
       -639.951
@@ -11627,7 +5897,7 @@
      "half_width_m": 2.02,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 1.0,
-     "route_dist_m": 10.0,
+     "route_dist_m": 41.2,
      "verdict": "absent_on_ortho",
      "xy": [
       438.793,
@@ -11639,7 +5909,7 @@
      "half_width_m": 1.77,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.132,
-     "route_dist_m": 20.5,
+     "route_dist_m": 31.7,
      "verdict": "present",
      "xy": [
       447.011,
@@ -11651,7 +5921,7 @@
      "half_width_m": 3.69,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.7,
-     "route_dist_m": 32.2,
+     "route_dist_m": 6.4,
      "verdict": "outline_notch",
      "xy": [
       474.524,
@@ -11663,7 +5933,7 @@
      "half_width_m": 4.91,
      "ortho_green_frac": 0.037,
      "ortho_road_frac": 0.168,
-     "route_dist_m": 34.7,
+     "route_dist_m": 7.9,
      "verdict": "outline_notch",
      "xy": [
       485.736,
@@ -11675,7 +5945,7 @@
      "half_width_m": 3.04,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.843,
-     "route_dist_m": 6.5,
+     "route_dist_m": 38.5,
      "verdict": "outline_notch",
      "xy": [
       439.456,
@@ -11687,7 +5957,7 @@
      "half_width_m": 4.32,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.967,
-     "route_dist_m": 7.8,
+     "route_dist_m": 16.3,
      "verdict": "absent_on_ortho",
      "xy": [
       474.7,
@@ -11699,7 +5969,7 @@
      "half_width_m": 5.94,
      "ortho_green_frac": 0.251,
      "ortho_road_frac": 0.019,
-     "route_dist_m": 76.9,
+     "route_dist_m": 68.5,
      "verdict": "present",
      "xy": [
       559.642,
@@ -11711,7 +5981,7 @@
      "half_width_m": 16.01,
      "ortho_green_frac": 0.013,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 140.7,
+     "route_dist_m": 132.4,
      "verdict": "enclosed_block",
      "xy": [
       622.996,
@@ -11723,7 +5993,7 @@
      "half_width_m": 1.25,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 33.1,
+     "route_dist_m": 24.8,
      "verdict": "outline_notch",
      "xy": [
       515.874,
@@ -11735,7 +6005,7 @@
      "half_width_m": 1.25,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 188.7,
+     "route_dist_m": 177.6,
      "verdict": "outline_notch",
      "xy": [
       671.093,
@@ -11747,7 +6017,7 @@
      "half_width_m": 6.56,
      "ortho_green_frac": 0.019,
      "ortho_road_frac": 0.023,
-     "route_dist_m": 7.5,
+     "route_dist_m": 16.6,
      "verdict": "present",
      "xy": [
       461.34,
@@ -11759,7 +6029,7 @@
      "half_width_m": 16.19,
      "ortho_green_frac": 0.017,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 61.3,
+     "route_dist_m": 53.5,
      "verdict": "enclosed_block",
      "xy": [
       536.707,
@@ -11771,7 +6041,7 @@
      "half_width_m": 4.96,
      "ortho_green_frac": 0.014,
      "ortho_road_frac": 0.528,
-     "route_dist_m": 14.3,
+     "route_dist_m": 6.7,
      "verdict": "outline_notch",
      "xy": [
       483.461,
@@ -11783,7 +6053,7 @@
      "half_width_m": 6.01,
      "ortho_green_frac": 0.001,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 34.8,
+     "route_dist_m": 27.3,
      "verdict": "present",
      "xy": [
       484.308,
@@ -11795,7 +6065,7 @@
      "half_width_m": 6.01,
      "ortho_green_frac": 0.006,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 98.4,
+     "route_dist_m": 90.6,
      "verdict": "outline_notch",
      "xy": [
       568.125,
@@ -11807,7 +6077,7 @@
      "half_width_m": 0.71,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 113.2,
+     "route_dist_m": 105.6,
      "verdict": "outline_notch",
      "xy": [
       578.726,
@@ -11819,7 +6089,7 @@
      "half_width_m": 0.5,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 107.0,
+     "route_dist_m": 99.4,
      "verdict": "outline_notch",
      "xy": [
       570.361,
@@ -11831,7 +6101,7 @@
      "half_width_m": 5.15,
      "ortho_green_frac": 0.005,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 75.3,
+     "route_dist_m": 67.7,
      "verdict": "present",
      "xy": [
       500.941,
@@ -11843,7 +6113,7 @@
      "half_width_m": 0.5,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 116.2,
+     "route_dist_m": 108.8,
      "verdict": "outline_notch",
      "xy": [
       574.0,
@@ -11855,7 +6125,7 @@
      "half_width_m": 16.68,
      "ortho_green_frac": 0.013,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 137.9,
+     "route_dist_m": 130.5,
      "verdict": "enclosed_block",
      "xy": [
       584.779,
@@ -11867,7 +6137,7 @@
      "half_width_m": 3.75,
      "ortho_green_frac": 0.007,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 176.1,
+     "route_dist_m": 168.5,
      "verdict": "present",
      "xy": [
       634.323,
@@ -11879,7 +6149,7 @@
      "half_width_m": 5.41,
      "ortho_green_frac": 0.028,
      "ortho_road_frac": 0.316,
-     "route_dist_m": 98.8,
+     "route_dist_m": 91.3,
      "verdict": "partial",
      "xy": [
       525.915,
@@ -11891,7 +6161,7 @@
      "half_width_m": 0.71,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.0,
-     "route_dist_m": 185.9,
+     "route_dist_m": 178.5,
      "verdict": "outline_notch",
      "xy": [
       616.162,
@@ -11903,7 +6173,7 @@
      "half_width_m": 0.5,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.714,
-     "route_dist_m": 195.8,
+     "route_dist_m": 188.3,
      "verdict": "outline_notch",
      "xy": [
       620.417,
@@ -11986,7 +6256,7 @@
      "area_m2": 70.1,
      "green_frac": 0.0,
      "on_gen_carriageway": 0.993,
-     "route_dist_m": 3.2,
+     "route_dist_m": 15.7,
      "xy": [
       443.025,
       -692.515
@@ -12107,7 +6377,7 @@
      "half_width_m": 1.46,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.326,
-     "route_dist_m": 0.6,
+     "route_dist_m": 14.0,
      "verdict": "partial",
      "xy": [
       314.86,
@@ -12119,7 +6389,7 @@
      "half_width_m": 3.81,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.568,
-     "route_dist_m": 3.4,
+     "route_dist_m": 3.6,
      "verdict": "partial",
      "xy": [
       307.024,
@@ -12131,7 +6401,7 @@
      "half_width_m": 1.25,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.584,
-     "route_dist_m": 6.0,
+     "route_dist_m": 3.1,
      "verdict": "partial",
      "xy": [
       309.092,
@@ -12143,7 +6413,7 @@
      "half_width_m": 0.79,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.091,
-     "route_dist_m": 7.0,
+     "route_dist_m": 33.7,
      "verdict": "outline_notch",
      "xy": [
       379.139,
@@ -12155,7 +6425,7 @@
      "half_width_m": 4.19,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.511,
-     "route_dist_m": 5.9,
+     "route_dist_m": 10.4,
      "verdict": "partial",
      "xy": [
       363.432,
@@ -12177,7 +6447,7 @@
      "area_m2": 28.4,
      "green_frac": 0.0,
      "on_gen_carriageway": 1.0,
-     "route_dist_m": 1.4,
+     "route_dist_m": 3.1,
      "xy": [
       357.868,
       -629.176
@@ -12429,7 +6699,7 @@
      "half_width_m": 1.25,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 1.0,
-     "route_dist_m": 59.2,
+     "route_dist_m": 209.5,
      "verdict": "outline_notch",
      "xy": [
       -119.212,
@@ -12637,7 +6907,7 @@
      "half_width_m": 10.08,
      "ortho_green_frac": 0.004,
      "ortho_road_frac": 0.294,
-     "route_dist_m": 184.2,
+     "route_dist_m": 203.1,
      "verdict": "enclosed_block",
      "xy": [
       -298.777,
@@ -12700,7 +6970,7 @@
      "area_m2": 27.8,
      "green_frac": 0.0,
      "on_gen_carriageway": 0.806,
-     "route_dist_m": 117.1,
+     "route_dist_m": 251.7,
      "xy": [
       -366.088,
       -132.075
@@ -12710,7 +6980,7 @@
      "area_m2": 29.7,
      "green_frac": 0.0,
      "on_gen_carriageway": 0.693,
-     "route_dist_m": 174.3,
+     "route_dist_m": 215.3,
      "xy": [
       -293.822,
       -163.437
@@ -12815,7 +7085,7 @@
      "half_width_m": 5.52,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.929,
-     "route_dist_m": 71.0,
+     "route_dist_m": 240.8,
      "verdict": "absent_on_ortho",
      "xy": [
       -429.816,
@@ -12958,7 +7228,7 @@
      "half_width_m": 5.3,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.354,
-     "route_dist_m": 71.3,
+     "route_dist_m": 239.0,
      "verdict": "partial",
      "xy": [
       -430.636,
@@ -12980,7 +7250,7 @@
      "area_m2": 38.4,
      "green_frac": 0.0,
      "on_gen_carriageway": 0.93,
-     "route_dist_m": 7.7,
+     "route_dist_m": 181.9,
      "xy": [
       -622.914,
       132.678
@@ -12990,7 +7260,7 @@
      "area_m2": 70.1,
      "green_frac": 0.0,
      "on_gen_carriageway": 0.748,
-     "route_dist_m": 75.8,
+     "route_dist_m": 229.4,
      "xy": [
       -431.485,
       -37.483
@@ -13158,7 +7428,7 @@
      "half_width_m": 3.02,
      "ortho_green_frac": 0.46,
      "ortho_road_frac": 0.181,
-     "route_dist_m": 8.7,
+     "route_dist_m": 20.7,
      "verdict": "present",
      "xy": [
       -493.797,
@@ -13230,7 +7500,7 @@
      "half_width_m": 1.35,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.993,
-     "route_dist_m": 16.4,
+     "route_dist_m": 19.0,
      "verdict": "absent_on_ortho",
      "xy": [
       -462.372,
@@ -13242,7 +7512,7 @@
      "half_width_m": 1.35,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.469,
-     "route_dist_m": 9.8,
+     "route_dist_m": 20.2,
      "verdict": "outline_notch",
      "xy": [
       -527.917,
@@ -13266,7 +7536,7 @@
      "half_width_m": 7.16,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.314,
-     "route_dist_m": 22.7,
+     "route_dist_m": 44.1,
      "verdict": "partial",
      "xy": [
       -560.566,
@@ -13278,7 +7548,7 @@
      "half_width_m": 3.05,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.85,
-     "route_dist_m": 5.4,
+     "route_dist_m": 24.1,
      "verdict": "absent_on_ortho",
      "xy": [
       -520.198,
@@ -13302,7 +7572,7 @@
      "half_width_m": 3.02,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 1.0,
-     "route_dist_m": 7.5,
+     "route_dist_m": 51.1,
      "verdict": "absent_on_ortho",
      "xy": [
       -552.167,
@@ -13354,7 +7624,7 @@
      "area_m2": 62.3,
      "green_frac": 0.0,
      "on_gen_carriageway": 0.873,
-     "route_dist_m": 5.5,
+     "route_dist_m": 7.0,
      "xy": [
       -476.194,
       267.146
@@ -13414,83 +7684,40 @@
    "arrows_checked": 0,
    "arrows_not_on_ortho": 0,
    "axis_vs_osm_m": {
-    "max": 4.343,
-    "n": 7966,
+    "max": 4.282,
+    "n": 2802,
     "p50": 0.0,
     "p95": 1.625
    },
    "edge_vs_ortho_m": {
     "all_sides": {
      "max": 6.374,
-     "n": 5247,
-     "p50": 1.125,
-     "p95": 3.875
+     "n": 2010,
+     "p50": 0.875,
+     "p95": 4.125
     },
-    "detected_sides": 5247,
-    "max": 5.375,
-    "n": 437,
-    "p50": 1.125,
+    "detected_sides": 2010,
+    "max": 5.125,
+    "n": 204,
+    "p50": 0.625,
     "p95": 4.125,
     "signed_p50": 0.625,
-    "stations": 3277,
-    "valid_sides": 437
+    "stations": 1241,
+    "valid_sides": 204
    },
-   "edges": 104,
-   "gen_islands_absent_on_ortho": 6,
+   "edges": 15,
+   "gen_islands_absent_on_ortho": 3,
    "gen_islands_absent_on_ortho_windows": 7,
-   "lane_into_island": 4,
-   "lane_into_island_generator_bug": 3,
+   "lane_into_island": 0,
+   "lane_into_island_generator_bug": 0,
    "lanes": {
-    "match": 62,
+    "match": 15,
     "mismatch": [],
-    "segments": 104,
-    "unverified": [
-     "w55798404:700912988-699708729",
-     "w55986487:700912988-702779002",
-     "w55986487:702779002-702779000",
-     "w55986487:702779000-702778994",
-     "w1486291636:702778994-703431402",
-     "w1486291636:703431402-2292951686",
-     "w220167930:2292951686-2292951691",
-     "w220167930:2292951691-905395968",
-     "w220167930:905395968-2292951704",
-     "w220167930:2292951704-905395965",
-     "w220167927:905395965-2292951683",
-     "w220167929:2292951683-4408195328",
-     "w1486291635:4408195328-9517234071",
-     "w1032966335:9517234071-6539513546",
-     "w234962162:699592483-6539513546",
-     "w234962162:700912996-699592483",
-     "w234962162:699592491-700912996",
-     "w317690750:708115256-699592491",
-     "w24320615:514314205-708115256",
-     "w485536713:263703286-514314205",
-     "w1486291630:263703279-263703286",
-     "w485536714:2430775405-263703279",
-     "w203161547:6172556044-2430775405",
-     "w203161547:2131383146-6172556044",
-     "w190825066:2131383146-5882095996",
-     "w665666662:5882095988-2374659976",
-     "w228792161:2374659976-2374659946",
-     "w228792160:2374659926-2374659906",
-     "w228792164:2374659907-6760760018",
-     "w228792164:6760760018-2374659943",
-     "w623402538:5887401131-5887401129",
-     "w623402538:5887401129-5887401127",
-     "w646816248:6076046100-6076046101",
-     "w620859762:1917793016-5865511548",
-     "w967906970:5865511548-2391279553",
-     "w231898046:2402230954-2391279553",
-     "w231898046:2402230958-2402230954",
-     "w696390541:2402230958-6539681611",
-     "w620859763:6709956661-6539681611",
-     "w620859763:7762347338-6709956661",
-     "w233267078:6700529709-7762347338",
-     "w712664052:6700529709-6700529704"
-    ],
-    "verified": 62
+    "segments": 15,
+    "unverified": [],
+    "verified": 15
    },
-   "ortho_islands_missing_in_gen": 7,
+   "ortho_islands_missing_in_gen": 6,
    "sites_iou": {
     "01_gate": 0.461,
     "02_s230_approach": 0.548,
@@ -13517,18 +7744,18 @@
    "edge_vs_ortho_m": {
     "all_sides": {
      "max": 7.875,
-     "n": 9649,
+     "n": 10844,
      "p50": 0.875,
-     "p95": 3.125
+     "p95": 3.375
     },
-    "detected_sides": 9649,
+    "detected_sides": 10844,
     "max": 5.375,
-    "n": 850,
+    "n": 954,
     "p50": 1.125,
-    "p95": 3.125,
+    "p95": 3.375,
     "signed_p50": 0.375,
-    "stations": 5299,
-    "valid_sides": 850
+    "stations": 6020,
+    "valid_sides": 954
    },
    "graph_vs_fresh_osm_max_m": {
     "max": 0.001,
@@ -13538,11 +7765,11 @@
    },
    "junction_iou": {
     "max": 0.9,
-    "n": 193,
-    "p50": 0.668,
+    "n": 213,
+    "p50": 0.671,
     "p95": 0.835
    },
-   "junction_windows": 193,
+   "junction_windows": 213,
    "lane_into_island": 47,
    "lane_issue_counts": {
     "lane_tags_ignored_by_generator": 3,
@@ -13716,6 +7943,22 @@
    },
    "junction": "j:n2325915915",
    "ortho_islands_missing": 1,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -439.2,
+    -262.1
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 809.4,
+    "iou": 0.502,
+    "ortho_m2": 1122.9
+   },
+   "junction": "j:n6539513561",
+   "ortho_islands_missing": 2,
    "roundabout": false,
    "signalized": false
   },
@@ -14297,6 +8540,22 @@
   },
   {
    "center_en": [
+    -574.8,
+    231.4
+   ],
+   "gen_islands_absent_on_ortho": 1,
+   "iou": {
+    "gen_m2": 1137.4,
+    "iou": 0.612,
+    "ortho_m2": 1640.6
+   },
+   "junction": "j:n6172556038",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
     -657.3,
     -999.4
    ],
@@ -14404,6 +8663,22 @@
    },
    "junction": "j:n963206704",
    "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -126.4,
+    -499.6
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 851.8,
+    "iou": 0.625,
+    "ortho_m2": 1191.4
+   },
+   "junction": "j:n700912990",
+   "ortho_islands_missing": 1,
    "roundabout": false,
    "signalized": false
   },
@@ -14793,6 +9068,22 @@
   },
   {
    "center_en": [
+    -172.0,
+    -440.3
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 1253.6,
+    "iou": 0.65,
+    "ortho_m2": 1455.8
+   },
+   "junction": "j:n702778994",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
     980.2,
     677.5
    ],
@@ -14867,6 +9158,22 @@
     "ortho_m2": 848.5
    },
    "junction": "j:n726651751",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -11.0,
+    -551.8
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 1047.1,
+    "iou": 0.653,
+    "ortho_m2": 1228.0
+   },
+   "junction": "j:n699708729",
    "ortho_islands_missing": 0,
    "roundabout": false,
    "signalized": false
@@ -15081,6 +9388,22 @@
   },
   {
    "center_en": [
+    -523.9,
+    -30.7
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 777.7,
+    "iou": 0.668,
+    "ortho_m2": 972.0
+   },
+   "junction": "j:n699592491",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
     533.6,
     153.1
    ],
@@ -15187,6 +9510,22 @@
     "ortho_m2": 1329.8
    },
    "junction": "j:n6700811574",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -123.2,
+    -456.5
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 1227.8,
+    "iou": 0.676,
+    "ortho_m2": 1640.9
+   },
+   "junction": "j:n702779000",
    "ortho_islands_missing": 0,
    "roundabout": false,
    "signalized": false
@@ -15321,6 +9660,22 @@
   },
   {
    "center_en": [
+    -472.1,
+    -346.8
+   ],
+   "gen_islands_absent_on_ortho": 1,
+   "iou": {
+    "gen_m2": 1145.7,
+    "iou": 0.685,
+    "ortho_m2": 1482.8
+   },
+   "junction": "j:n699592482",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
     -31.7,
     844.3
    ],
@@ -15353,6 +9708,22 @@
   },
   {
    "center_en": [
+    -467.0,
+    -14.2
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 684.7,
+    "iou": 0.686,
+    "ortho_m2": 954.4
+   },
+   "junction": "j:n699592498",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
     737.3,
     334.4
    ],
@@ -15379,6 +9750,54 @@
     "ortho_m2": 1764.6
    },
    "junction": "j:n13233385309",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -101.8,
+    -463.9
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 1134.1,
+    "iou": 0.691,
+    "ortho_m2": 1588.2
+   },
+   "junction": "j:n700912988",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    316.7,
+    -695.9
+   ],
+   "gen_islands_absent_on_ortho": 1,
+   "iou": {
+    "gen_m2": 2101.8,
+    "iou": 0.692,
+    "ortho_m2": 2113.9
+   },
+   "junction": "j:n5924604850",
+   "ortho_islands_missing": 1,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -606.4,
+    197.9
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 866.4,
+    "iou": 0.692,
+    "ortho_m2": 804.7
+   },
+   "junction": "j:n2430775405",
    "ortho_islands_missing": 0,
    "roundabout": false,
    "signalized": false
@@ -15545,6 +9964,22 @@
   },
   {
    "center_en": [
+    232.4,
+    -741.8
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 1806.0,
+    "iou": 0.704,
+    "ortho_m2": 1826.6
+   },
+   "junction": "j:n2314096649",
+   "ortho_islands_missing": 1,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
     992.9,
     474.8
    ],
@@ -15683,6 +10118,22 @@
     "ortho_m2": 937.5
    },
    "junction": "j:n4408194673",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -429.8,
+    -171.0
+   ],
+   "gen_islands_absent_on_ortho": 2,
+   "iou": {
+    "gen_m2": 1483.0,
+    "iou": 0.723,
+    "ortho_m2": 1734.9
+   },
+   "junction": "j:n6539513560",
    "ortho_islands_missing": 0,
    "roundabout": false,
    "signalized": false
@@ -15865,6 +10316,22 @@
   },
   {
    "center_en": [
+    116.1,
+    -871.3
+   ],
+   "gen_islands_absent_on_ortho": 1,
+   "iou": {
+    "gen_m2": 2066.9,
+    "iou": 0.74,
+    "ortho_m2": 2275.7
+   },
+   "junction": "j:n2430623268",
+   "ortho_islands_missing": 1,
+   "roundabout": false,
+   "signalized": true
+  },
+  {
+   "center_en": [
     423.8,
     806.9
    ],
@@ -15876,6 +10343,22 @@
    },
    "junction": "j:n583541356",
    "ortho_islands_missing": 1,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    66.7,
+    -877.5
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 1552.1,
+    "iou": 0.742,
+    "ortho_m2": 1372.8
+   },
+   "junction": "j:n700942729",
+   "ortho_islands_missing": 0,
    "roundabout": false,
    "signalized": false
   },
@@ -15929,6 +10412,22 @@
   },
   {
    "center_en": [
+    -485.5,
+    -178.1
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 794.1,
+    "iou": 0.745,
+    "ortho_m2": 842.2
+   },
+   "junction": "j:n700912996",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
     -159.7,
     -742.6
    ],
@@ -15974,6 +10473,22 @@
    "ortho_islands_missing": 2,
    "roundabout": false,
    "signalized": false
+  },
+  {
+   "center_en": [
+    99.7,
+    -854.0
+   ],
+   "gen_islands_absent_on_ortho": 1,
+   "iou": {
+    "gen_m2": 1767.4,
+    "iou": 0.753,
+    "ortho_m2": 1868.2
+   },
+   "junction": "j:n4219990267",
+   "ortho_islands_missing": 1,
+   "roundabout": false,
+   "signalized": true
   },
   {
    "center_en": [
@@ -16036,6 +10551,22 @@
    },
    "junction": "j:n963206691",
    "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -459.4,
+    -460.7
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 689.6,
+    "iou": 0.761,
+    "ortho_m2": 740.4
+   },
+   "junction": "j:n6539513546",
+   "ortho_islands_missing": 1,
    "roundabout": false,
    "signalized": false
   },
@@ -16148,22 +10679,6 @@
    },
    "junction": "j:n5092687945",
    "ortho_islands_missing": 0,
-   "roundabout": false,
-   "signalized": false
-  },
-  {
-   "center_en": [
-    540.4,
-    -523.0
-   ],
-   "gen_islands_absent_on_ortho": 0,
-   "iou": {
-    "gen_m2": 2004.8,
-    "iou": 0.778,
-    "ortho_m2": 1665.6
-   },
-   "junction": "j:n2286418305",
-   "ortho_islands_missing": 1,
    "roundabout": false,
    "signalized": false
   },
@@ -16409,16 +10924,32 @@
   },
   {
    "center_en": [
-    569.1,
-    -512.0
+    51.1,
+    -719.7
    ],
    "gen_islands_absent_on_ortho": 0,
    "iou": {
-    "gen_m2": 1743.6,
-    "iou": 0.822,
-    "ortho_m2": 1796.3
+    "gen_m2": 663.8,
+    "iou": 0.819,
+    "ortho_m2": 639.1
    },
-   "junction": "j:n2266259593",
+   "junction": "j:n6680659622",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -617.4,
+    135.6
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 580.1,
+    "iou": 0.823,
+    "ortho_m2": 622.2
+   },
+   "junction": "j:n514314205",
    "ortho_islands_missing": 0,
    "roundabout": false,
    "signalized": false
@@ -16483,6 +11014,22 @@
     "ortho_m2": 1802.3
    },
    "junction": "j:n6709956643",
+   "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    -196.2,
+    180.3
+   ],
+   "gen_islands_absent_on_ortho": 0,
+   "iou": {
+    "gen_m2": 913.6,
+    "iou": 0.836,
+    "ortho_m2": 986.4
+   },
+   "junction": "j:n6405266746",
    "ortho_islands_missing": 0,
    "roundabout": false,
    "signalized": false
