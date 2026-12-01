@@ -116,8 +116,9 @@ def body(mesh, d, level):
             is_nave = name == "nave"
             eave = 15.30 if is_nave else 14.15
             ridge = d["nave_ridge_m"] if is_nave else 22.56
-            roof(mesh, [x0-.45, x1+.45, y0-.37, y1+.37],
-                 [(eave-.08, 0, 0), (18.7, .85, 2.65), (ridge, 1.95, (y1-y0)/2+.37)])
+            if level < 2:
+                roof(mesh, [x0-.45, x1+.45, y0-.37, y1+.37],
+                     [(eave-.08, 0, 0), (18.7, .85, 2.65), (ridge, 1.95, (y1-y0)/2+.37)])
         else:
             eave = 6.95
             slope = (-1 if name == "north_aisle" else 1)
@@ -129,6 +130,19 @@ def body(mesh, d, level):
             for x, sign in ((x0, -1), (x1, 1)):
                 mesh.face([(x, low_y, eave), (x, high_y, eave), (x, high_y, 9.54)], WALL, normal=(sign, 0, 0))
         walls(mesh, rect(x0, x1, y0, y1), -2.0, eave)
+
+    if level == 2:
+        # A continuous distant ridge avoids a gap at the small crossing hip.
+        roof(mesh, [-18.94, 21.85, -8.02, 3.82],
+             [(15.23, 0, 0), (18.7, 1, 2.65), (d["nave_ridge_m"], 2.35, 5.92)])
+        # Close the strip above the lower chancel cornice under the shared far roof.
+        x0, x1, y0, y1 = d["chancel"]
+        walls(mesh, rect(x0, x1, y0, y1), 14.14, 15.66)
+    else:
+        # The crossing carries a transverse hip. It laps both longitudinal
+        # roof sections at the height measured in the GUGiK crossing planes.
+        roof(mesh, [3.95, 10.77, -8.15, 3.89],
+             [(16.7, 0, 0), (19.15, 1.15, .55), (d["nave_ridge_m"]-.08, 3.41, 2.25)])
 
     for name, eave, top in (("chapel", 10.05, 16.64), ("north_annex", 6.95, 9.36), ("south_annex", 6.95, 9.41)):
         if level == 2 and name != "chapel":

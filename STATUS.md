@@ -1109,3 +1109,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-goniadz-s25 · rejestracja i próba GIS
 - Override na dw670-02 wskazuje dokładny BDOT. Produkcyjny mesher usunął regułową bryłę i zachował kolizję. Punkt osadzenia to 138,761 m EVRF2007 w próbie NMT.
 - Następny krok: `pwsh -File tools/blender/world/landmarks/preview-goniadz-unity.ps1`.
+
+## codex-hero-goniadz-s25 · pierwsza runda Unity
+- High clear/overcast r1: 16 PNG, test importera 1/1. Ustawiono punkt 300 m poza zasłaniającą bryłą, przesunięto kadr frontu i dodano ciągłość dachu przy sygnaturce.
+- Następny krok: `pwsh -File tools/blender/world/landmarks/preview-goniadz-unity.ps1` (druga runda).
