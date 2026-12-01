@@ -1712,8 +1712,8 @@ def load(fc, origin, overrides, hero=None, hero_collision=()):
             pl = shapely.orient_polygons(pl) if hasattr(shapely, "orient_polygons") else shapely.geometry.polygon.orient(pl)
             bid = f["id"] if k == 0 else f"{f['id']}#{k}"
             o = ovr.get(f["id"], {})
-            if hero and f["id"] in hero:      # replaced by an authored asset (streetscape.hero_building)
-                o = {**o, "hero_asset": hero[f["id"]], "hero_collision": f["id"] in hero_collision}
+            if hero and bid in hero:      # replaced by an authored asset (streetscape.hero_building)
+                o = {**o, "hero_asset": hero[bid], "hero_collision": bid in hero_collision}
             if o.get("footprint_open_m"):     # ADR 0180: authored straightening of the outline - a morphological
                 d_ = float(o["footprint_open_m"])        # opening drops protrusions narrower than 2 x d (mitred corners)
                 # + steps under 0.15 m; ADR 0200 `footprint_simplify_m`: authored tolerance - near-collinear edges

@@ -1158,3 +1158,28 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suchowola-s25 · odbiór scalenia
 - EditMode Win64 1/1, importer wczytał 16 prototypów z właściwymi LOD i maskami cieni. Skompilowano uzgodniony podgląd, potwierdzono sumy SHA GLB i zwolniono slot heavy. Raport i dowody w artifacts/codex-hero-suchowola-s25.
 - Następny krok lidera: `git log --oneline main..codex-hero-suchowola-s25`. Po integracji i wygenerowaniu kafli: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-20_High -BuildTarget Win64 -Pc -Tier High -Lighting clear -Cameras suchowola_dk8_forward,suchowola_dk8_right`. Powtórzyć w overcast oraz dla World_dw670-02_High z kamerą goniadz_dw670 pod slotem heavy.
+
+## codex-heroes-fix-s25 · pomiar bazowy
+- Przeczytano zasady, raport i ADR. Zapisano bazowy pomiar 6 regionów bez zapisu kafli, z obrysami referencyjnymi i płaskim gruntem 130 m.
+- Następny krok: wdrożyć preflight biblioteki i uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` pod slotem heavy.
+
+## codex-heroes-fix-s25 · preflight P1
+- Importer sprawdza wymagane prototypy przed zapisem zasobów regionu, wykrywa duplikaty i wczytuje geometrię wyłącznie referencjonowanych bibliotek.
+- Następny krok: rozszerzyć kontrakt eksportu i testy, następnie `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` pod slotem heavy.
+
+## codex-heroes-fix-s25 · generator, kolizja i testy regresji
+- Wspólny eksport i kontrakt LOD, rejestr profili ogrodzeń i wyłączność zastępstw. Odtworzono 16/16 SHA GLB i 16/16 instancji. W Grajewie emiter dodaje 46 pudełek kolizji.
+- Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` oraz GIS pod slotem heavy.
+
+## codex-heroes-fix-s25 · manifest i ADR
+- Manifest wiąże plik, SHA i LOD także dla segmentów wiaduktu i hali. W ADR 0070 zapisano walidację, pierwszeństwo oraz zachowanie otworu bramy.
+- Następny krok: odczytać wyniki `Get-Content artifacts/logs/test-editmode-20261201-145616.log -Tail 30` i zapisać raport WYNIKI.md.
+
+## codex-heroes-fix-s25 · korekta po pierwszym EditMode
+- Pierwszy test wykrył brak obsługi InvalidDataException dla pomijanej biblioteki oraz zależność fixture od lokalnego pakietu PBR. Obsłużono wyjątek i dodano wejściowe PNG do izolowanego testu.
+- Następny krok po zwolnieniu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.
+
+## codex-heroes-fix-s25 · odbiór techniczny
+- GIS 165/165 z czterema bramkami, ponowienie Grajewa 16/16, EditMode Win64 2/2. Slot heavy zwolniony. Raport i dowody w artifacts/codex-heroes-fix-s25.
+- GLB i położenia 16 instancji zgodne przed/po. Obejrzano archiwum High clear/overcast. Bieżący visual-qa pełnych kafli UNVERIFIED w limicie Unity do testów.
+- Następny krok lidera po integracji: `pwsh scripts/visual-qa.ps1 -Scene World_dk65-grajewo-23_High -BuildTarget Win64 -Pc -Tier High -Lighting clear` oraz analogicznie dla overcast pod slotem heavy.

@@ -175,6 +175,8 @@ def chains_for(net, overrides) -> dict:
             continue
         ways = {str(x) for x in _ways(o)}
         for c in HB._chains(net, ways):
+            if c.id in out:
+                raise ValueError(f"bridge chain {c.id}: competing replacements {out[c.id]['id']} and {o['id']}")
             out[c.id] = o
     return out
 
@@ -462,10 +464,11 @@ def _walk_foundations(acc, parts, chain_id, zground):
                 acc.quad(layer, CONC, *_facing([top[i], bottom[i], bottom[j], top[j]], (top[i] + top[j]) / 2 - center))
 
 
-def apply(w, overrides, zground, log=lambda *a: None) -> dict:
+def apply(w, overrides, zground, log=lambda *a: None, *, targets=None) -> dict:
     """Build every truss bridge of the region. Returns the QA report (also stored in w.stats["truss_bridges"])."""
     rep = w.stats.setdefault("truss_bridges", [])
-    targets = chains_for(w.net, overrides)
+    if targets is None:
+        targets = chains_for(w.net, overrides)
     seen = set()
     for o in overrides:
         if o.get("kind") != KIND:

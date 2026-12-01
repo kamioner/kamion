@@ -1,5 +1,4 @@
 """Build the neo-Gothic Korycin church and separate fieldstone bell tower."""
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -7,7 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_grajewo_church import beam, box, disc, panel, rect, ring_face, rings, shed
-from make_radule_church import GLB, M, REPO, SurfaceMesh, Vector, np
+from landmark_export import REPO, SurfaceMesh, Vector, export_landmark, np, rotate_horizontal
 
 LANDMARKS = REPO / "art-source/world/landmarks"
 ORIGIN = np.array([771851, 626943])
@@ -358,7 +357,6 @@ def belfry(mesh, d, level, outline):
 
 def export(name, build, ring):
     asset = "korycin_" + name
-    prototype = "landmark_" + asset
     directory = LANDMARKS / asset
     dims = json.loads((directory / "dims.json").read_text(encoding="utf-8"))
     axis = dims["axis"]
@@ -370,33 +368,15 @@ def export(name, build, ring):
     edge = np.roll(xy, -1, axis=0)
     if (xy[:, 0]*edge[:, 1] - xy[:, 1]*edge[:, 0]).sum() < 0:
         xy = xy[::-1]
-    glb = GLB(M)
-    tris, materials = [], set()
-    for level, limit in enumerate(dims["budget"]):
+    lods = []
+    for level in range(len(dims["budget"])):
         mesh = SurfaceMesh()
         build(mesh, dims["authored_overrides"], level, xy)
         primitives = list(mesh.primitives(Vector((0, 0, 0))))
-        for prim in primitives:
-            prim["V"][:, :2] = prim["V"][:, :2] @ rotation
-            prim["N"][:, :2] = prim["N"][:, :2] @ rotation
-        count = sum(len(p["T"]) for p in primitives)
-        print(f"{asset} LOD{level}: {count}/{limit}", flush=True)
-        if not 0 < count <= limit:
-            raise ValueError(f"{asset} LOD{level} exceeds its triangle budget")
-        glb.add_mesh(prototype + (f".lod{level}" if level else ""), primitives)
-        tris.append(count)
-        materials.update(p["mat"] for p in primitives)
-    payload = glb.bytes({"asset": asset})
-    (directory / f"{asset}.glb").write_bytes(payload)
-    meta = {
-        "prototype": prototype,
-        "glb_sha256": hashlib.sha256(payload).hexdigest(),
-        "dims_sha256": hashlib.sha256(json.dumps(dims, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
-        "footprint_local_en": footprint.tolist(),
-        "tris": tris,
-        "materials": sorted(materials),
-    }
-    (directory / f"{asset}_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        rotate_horizontal(primitives, rotation)
+        lods.append(primitives)
+    export_landmark(directory, asset, dims, lods, dims["budget"],
+                    {"footprint_local_en": footprint.tolist()})
 
 
 if __name__ == "__main__":

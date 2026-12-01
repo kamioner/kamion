@@ -61,6 +61,23 @@ namespace Game.World.Import
             return r;
         }
 
+        internal static IEnumerable<string> MeshNodeNames(string path)
+        {
+            using var reader = new BinaryReader(File.OpenRead(path));
+            if (reader.ReadUInt32() != 0x46546C67 || reader.ReadUInt32() != 2)
+                throw new InvalidDataException(path + ": not a GLB 2.0");
+            reader.ReadUInt32();
+            int length = reader.ReadInt32();
+            if (reader.ReadUInt32() != 0x4E4F534A || length < 0 || length > reader.BaseStream.Length - 20)
+                throw new InvalidDataException(path + ": invalid GLB JSON chunk");
+            var json = Obj(MiniJson.Parse(Encoding.UTF8.GetString(reader.ReadBytes(length))));
+            foreach (var value in Arr(json.Get("nodes")))
+            {
+                var node = Obj(value);
+                if (node.Get("mesh") != null && node.Get("name") is string name) yield return name;
+            }
+        }
+
         public MeshNode Find(string name)
         {
             foreach (var n in Nodes) if (n.Name == name) return n;

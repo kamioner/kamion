@@ -1,5 +1,4 @@
 """Build the Suchowola skyline GLBs with shared world materials in Blender."""
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -7,7 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_grajewo_church import beam, box, panel, rect
-from make_radule_church import GLB, M, REPO, SurfaceMesh, Vector, np
+from landmark_export import REPO, SurfaceMesh, Vector, export_landmark, np, rotate_horizontal
 
 LANDMARKS = REPO / "art-source/world/landmarks"
 ORIGIN = np.array([771851, 643327])
@@ -148,35 +147,15 @@ def export(asset, build, footprint=None):
     axis = np.asarray(dims["axis"]["u"])
     axis /= np.linalg.norm(axis)
     rotation = np.array([axis, [-axis[1], axis[0]]])
-    glb = GLB(M)
-    tris, materials = [], set()
-    for level, limit in enumerate(dims["budget"]):
+    lods = []
+    for level in range(len(dims["budget"])):
         mesh = SurfaceMesh()
         build(mesh, dims["authored_overrides"], level)
         prims = list(mesh.primitives(Vector((0, 0, 0))))
-        for p in prims:
-            p["V"][:, :2] = p["V"][:, :2] @ rotation
-            p["N"][:, :2] = p["N"][:, :2] @ rotation
-        count = sum(len(p["T"]) for p in prims)
-        print(f"{asset} LOD{level}: {count}/{limit}", flush=True)
-        if not 0 < count <= limit:
-            raise ValueError(f"{asset} LOD{level} exceeds its triangle budget")
-        suffix = f".lod{level}" if level else ""
-        glb.add_mesh(f"landmark_{asset}{suffix}", prims)
-        tris.append(count)
-        materials.update(p["mat"] for p in prims)
-    payload = glb.bytes({"asset": asset})
-    (directory / f"{asset}.glb").write_bytes(payload)
-    meta = {
-        "prototype": "landmark_" + asset,
-        "glb_sha256": hashlib.sha256(payload).hexdigest(),
-        "dims_sha256": hashlib.sha256(json.dumps(dims, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
-        "tris": tris,
-        "materials": sorted(materials),
-    }
-    if footprint is not None:
-        meta["footprint_local_en"] = (np.asarray(footprint) - ORIGIN).round(3).tolist()
-    (directory / f"{asset}_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
+        rotate_horizontal(prims, rotation)
+        lods.append(prims)
+    extra = {"footprint_local_en": (np.asarray(footprint) - ORIGIN).round(3).tolist()} if footprint is not None else None
+    export_landmark(directory, asset, dims, lods, dims["budget"], extra)
 
 
 if __name__ == "__main__":
