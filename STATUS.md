@@ -848,3 +848,6 @@ Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 
 Rozpoznano plany etapów 2–6 i wzorzec odbioru z etapu 1. Brak wygenerowanych scen świata w tym worktree.
 Następny krok: Get-Content Data/Plans/d67-etap*/szwy.csv
+
+Dodano 10 propozycji z punktami OSM, szwami planistycznymi i niezależną bramką scen każdego etapu. Budżety GIS: 63 passed.
+Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64
