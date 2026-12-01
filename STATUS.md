@@ -956,3 +956,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 Pełny PlayMode Win64 po poprawkach, exit 0: 247 zaliczonych, 0 niezaliczonych, 17 pominiętych, 0 inconclusive, 264 razem, playmode-20261201-111745.xml.
 Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill,truck-front -Tier High -Pc -Lighting clear -BuildTarget Win64 -OutputDir artifacts/codex-main-verify4-s25/po/clear
+
+Visual-QA po poprawkach, PC High clear. Exit 0, PNG: 2.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill,truck-front -Tier High -Pc -Lighting overcast -BuildTarget Win64 -OutputDir artifacts/codex-main-verify4-s25/po/overcast
