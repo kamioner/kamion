@@ -1,0 +1,137 @@
+{
+  "region": "dw669-bacieczki",
+  "datasets": {
+    "NMT": "wave-offline-nmt-dw669-bacieczki",
+    "ORTO": "wave-offline-orto-dw669-bacieczki"
+  },
+  "products": {
+    "NMT": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83271/83271_1746292_N-34-107-C-a-2-1.asc",
+        "godlo": "N-34-107-C-a-2-1",
+        "akt_data": "2025-04-18",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.09",
+        "blad_sr_syt": "0.15",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-19",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-bialystok-kleeberga/83271_1746292_N-34-107-C-a-2-1.asc",
+        "sha256": "d4c18f823acdf8cfad838ef17889a4180e3e95a31e2b019953fee31a5bb64c5b",
+        "size_bytes": 37257343,
+        "downloaded_utc": "2026-11-14T23:50:02+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83271/83271_1746293_N-34-107-C-a-2-2.asc",
+        "godlo": "N-34-107-C-a-2-2",
+        "akt_data": "2025-04-18",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.09",
+        "blad_sr_syt": "0.15",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-19",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-bialystok-kleeberga/83271_1746293_N-34-107-C-a-2-2.asc",
+        "sha256": "9ee05168358c28b7e4a0652700b37e0bf5f7b35e606bb8a8f7c6aedbb4daf999",
+        "size_bytes": 37285399,
+        "downloaded_utc": "2026-11-14T23:50:14+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/76753/76753_1291790_N-34-107-C-a-2-3.asc",
+        "godlo": "N-34-107-C-a-2-3",
+        "akt_data": "2022-07-29",
+        "akt_rok": "2022",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.60",
+        "blad_sr_syt": "0.60",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2023-02-08",
+        "local_path": "Data/raw/gugik/gugik-nmt-2022-bialystok-porosly/76753_1291790_N-34-107-C-a-2-3.asc",
+        "sha256": "b4206303cccf554f70c75a506d984b3f95ebd4f83ea5d98536a833ee1e0cbd8d",
+        "size_bytes": 37277153,
+        "downloaded_utc": "2026-11-18T16:42:19+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83271/83271_1746295_N-34-107-C-a-2-4.asc",
+        "godlo": "N-34-107-C-a-2-4",
+        "akt_data": "2025-04-18",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.09",
+        "blad_sr_syt": "0.15",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-19",
+        "size_bytes": 37302796,
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap1/83271_1746295_N-34-107-C-a-2-4.asc",
+        "sha256": "376dbf7299d21dc48bbc7681bce3eda3459b8473ed6a65d86ed3177f98055dbb",
+        "downloaded_utc": "2026-11-30T14:32:29+00:00"
+      }
+    ],
+    "ORTO": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393434_N-34-107-C-a-2-1.tif",
+        "godlo": "N-34-107-C-a-2-1",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-bialystok-kleeberga/81427_1393434_N-34-107-C-a-2-1.tif",
+        "sha256": "8833d2cc1c2ee54fb4786c8dac5d42108ad82fecb571f20163f696bfafe4dc6c",
+        "size_bytes": 45665438,
+        "downloaded_utc": "2026-11-14T23:50:52+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393435_N-34-107-C-a-2-2.tif",
+        "godlo": "N-34-107-C-a-2-2",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-bialystok-kleeberga/81427_1393435_N-34-107-C-a-2-2.tif",
+        "sha256": "149246ff3b1de8fa8ec2b6c7b84bfe2c64d9ba253452309289f6e84b8520ee23",
+        "size_bytes": 46017274,
+        "downloaded_utc": "2026-11-14T23:51:05+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/76751/76751_1151720_N-34-107-C-a-2-3.tif",
+        "godlo": "N-34-107-C-a-2-3",
+        "akt_data": "2022-07-29",
+        "akt_rok": "2022",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2023-02-08",
+        "local_path": "Data/raw/gugik/gugik-orto-2022-rgb-0p25-bialystok-porosly/76751_1151720_N-34-107-C-a-2-3.tif",
+        "sha256": "4ede21c6d43806faf917c4a9c3f16189f64c68574a47f6022596934520ecb03c",
+        "size_bytes": 55248938,
+        "downloaded_utc": "2026-11-18T16:45:42+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393437_N-34-107-C-a-2-4.tif",
+        "godlo": "N-34-107-C-a-2-4",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "size_bytes": 45534564,
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-d67-etap1/81427_1393437_N-34-107-C-a-2-4.tif",
+        "sha256": "3f9a5526c502c4fad61207bd6dbd16ac7f7436a5953daeb38dea3e2dfb12e3a0",
+        "downloaded_utc": "2026-11-30T14:33:43+00:00"
+      }
+    ]
+  }
+}

@@ -2,7 +2,6 @@ id: dw669-starosielce
 title: DW669 — Niepodległości, Starosielce
 status: WORKING_ASSUMPTION (decyzja właściciela 2026-11-30; etap 1; ADR 0203, komórka (-2,-2))
 candidate: L_dw669_etap1
-definition_only: true
 crs:
   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
   vertical: PL-EVRF2007-NH (EPSG:9651)
@@ -17,17 +16,53 @@ bbox:
 origin:
   x: 773899.0
   y: 592127.0
-  z: null
-  note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+  z: 143.51
+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
 teryt_powiat: '2061'
-products: {}
-big_products_not_in_git: []
+products:
+  buildings.geojson: Data/Regions/dw669-starosielce/buildings.geojson
+  ortho.json: Data/Regions/dw669-starosielce/ortho.json
+  roads.graph.json: Data/Regions/dw669-starosielce/roads.graph.json
+  terrain.json: Data/Regions/dw669-starosielce/terrain.json
+big_products_not_in_git:
+- Data/raw/derived/dw669-starosielce/heightmap_2049.r16
+- Data/raw/derived/dw669-starosielce/ortho_0p25m.tif
 sources:
 - id: osm-geofabrik-podlaskie
   license: ODbL 1.0
   attribution: © OpenStreetMap contributors
   manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
   manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+- id: wave-offline-nmt-dw669-starosielce
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-nmt-dw669-starosielce.json
+  manifest_sha256: 5e34cfc7edb032ded0a02a2f6ea83afe2824dea2daa8e9be99aa4c980ef8603c
+- id: wave-offline-orto-dw669-starosielce
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-orto-dw669-starosielce.json
+  manifest_sha256: 3af22997b098378229aad24c35106c0ffe5d13d4b0a1384fb69e0a1fd86d56f2
+- id: gugik-bdot10k-2061
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2061.json
+  manifest_sha256: a8f0f31b701953f8718d55592c817a8d737d74ed9ef42ad9136d190e0d9fe303
+- id: gugik-lod1-2024-2061
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2061.json
+  manifest_sha256: da3a0e254a8e4076d29469a92a167e18b8b769d80560eafe99f50ef3a8aebb7b
+- id: gugik-lod2-2017-2061
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2061.json
+  manifest_sha256: e33f858b3afcd65150b12b7eaf990c8da4fd02e5891210f53f0bed24ad3ad2d5
 rebuild:
 - uv run --project tools/worldgen tools/worldgen/ingest.py --region dw669-starosielce
 - uv run --project tools/worldgen tools/worldgen/build_region.py --region dw669-starosielce

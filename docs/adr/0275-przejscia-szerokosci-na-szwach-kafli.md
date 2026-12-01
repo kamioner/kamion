@@ -1,5 +1,10 @@
 # ADR 0275 — Przejścia szerokości jezdni i pobocza na szwach kafli i na końcu override (`roads/seam_taper.py`)
 Status: Proposed (chmura D, runda 5, zadanie D15, gałąź `seam-taper-0275`; bez Unity i bez `Data/raw`), 2026-11-16. Do scalenia przez lidera.
+
+Aktualizacja fali 19 (2026-12-01). Gdy po jednej stronie szwu drugi przebieg `assign_sides` wykrywa ograniczony
+odstęp od równoległej jezdni, a po drugiej wyznacza wiejski pas dzielący, wspólny profil przyjmuje wariant
+z ograniczonym odstępem. Reguła zachowuje lokalną ochronę przed wejściem opaski pasa dzielącego na sąsiednią jezdnię.
+
 Powiązane: ADR 0224 (QA szwów, `qa/seams.py` — tym PR wchodzi do gita), 0233 (`lanes_follow_width`), 0272 (pobocze jako
 dane, `roads/xsec.py` — na main od feb542757, scalenie `rail-dk65-s22`), 0214 / 0220 (przekrój K1), 0095 (profil `width`),
 decyzja lidera s23 (HANDOVER 16.11 05:5x: szew `dk65-11` | `knyszyn-s` bez override w `knyszyn-s`, przejście jako osobna poprawka).

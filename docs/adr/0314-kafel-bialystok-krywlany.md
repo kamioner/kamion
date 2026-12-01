@@ -10,6 +10,11 @@ na zachód do kafla 4, który nie istniał; trasa Dojlid zaczyna się na ich W k
 `bialystok-dojlidy-dk19` kończył się na mickiewicza, a krywlany i Dojlidy były w `missing`.
 
 ## Decyzja
+Aktualizacja fali 19 (2026-12-01). Zachodnia krawędź sąsiaduje z `dw669-wiadukt`. Generator przywraca oba waye
+z pkt 5 po zdjęciu filtra. Dwie zapory kolidujące z przywróconymi drogami otrzymały cofnięcie 10 m
+(`WORKING_VALUE`, ADR 0295, wpisy w `world_edge.authored.json`). Offline sprawdzono odległości rzędów.
+Import Unity i odbiór zapór w scenie wymagają gotowej geometrii.
+
 1. **Kafel 2048 × 2048 m** `bialystok-krywlany`, bbox EPSG:2180 776971, 589055 – 779019, 591103, powiat 2061, NMT 2025
    (pin jak Dojlidy i mickiewicza), ORTO 2024 0,25 m, BDOT10k + LoD1/LoD2 2061, OSM z przypiętego pbf 261108.
    Definicja i pliki authored z generatora `tools/worldgen/qa/krywlany_tile_0278.py` (ta sama ścieżka ciężarówki co

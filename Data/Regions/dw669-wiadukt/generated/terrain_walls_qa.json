@@ -1,0 +1,117 @@
+{
+ "by_source": {
+  "skirt:cycle_asphalt": 1,
+  "skirt:j:road_asphalt": 2,
+  "skirt:path_asphalt": 1,
+  "skirt:yard_gravel": 1
+ },
+ "count": 5,
+ "cycle_retaining": {
+  "faces": 2368,
+  "max_face_dz_m": 6.279
+ },
+ "max_m": 3.48,
+ "p99_m": 3.358,
+ "skirt_area": [
+  {
+   "e": -518.8,
+   "exposed_m2": 1.215,
+   "mat": "road_asphalt",
+   "max_h": 3.48,
+   "n": 302.6,
+   "points": 2,
+   "run_m": 12.554,
+   "src": "j:n5882095986",
+   "visible": true
+  },
+  {
+   "e": -678.7,
+   "exposed_m2": 0.058,
+   "mat": "path_asphalt",
+   "max_h": 0.438,
+   "n": 405.3,
+   "points": 1,
+   "run_m": 1.577,
+   "src": "osm:way/719052527:0:foot#0:edge",
+   "visible": true
+  },
+  {
+   "e": 825.3,
+   "exposed_m2": 0.058,
+   "mat": "yard_gravel",
+   "max_h": 0.314,
+   "n": -500.6,
+   "points": 1,
+   "run_m": 0.966,
+   "src": "bdot:b49a7041-1894-11ed-994a-b8ca3aa2e5c2:0#0:edge",
+   "visible": true
+  },
+  {
+   "e": -464.0,
+   "exposed_m2": 0.035,
+   "mat": "cycle_asphalt",
+   "max_h": 0.35,
+   "n": 274.8,
+   "points": 1,
+   "run_m": 0.758,
+   "src": "osm:way/622790479:0:ddr#0",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 135,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 0.831,
+  "skirt": 1,
+  "steep_grass": 43,
+  "worst": [
+   "steep_grass",
+   "j:n2423368077:corner2:vg",
+   431.5,
+   377.3
+  ]
+ },
+ "worst": [
+  {
+   "e": -518.8,
+   "h": 3.48,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 302.6,
+   "src": "j:n5882095986"
+  },
+  {
+   "e": -678.7,
+   "h": 0.438,
+   "kind": "skirt",
+   "mat": "path_asphalt",
+   "n": 405.3,
+   "src": "osm:way/719052527:0:foot#0:edge"
+  },
+  {
+   "e": -464.0,
+   "h": 0.35,
+   "kind": "skirt",
+   "mat": "cycle_asphalt",
+   "n": 274.8,
+   "src": "osm:way/622790479:0:ddr#0"
+  },
+  {
+   "e": 825.3,
+   "h": 0.314,
+   "kind": "skirt",
+   "mat": "yard_gravel",
+   "n": -500.6,
+   "src": "bdot:b49a7041-1894-11ed-994a-b8ca3aa2e5c2:0#0:edge"
+  },
+  {
+   "e": -510.6,
+   "h": 0.251,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": 304.3,
+   "src": "j:n5882095986"
+  }
+ ]
+}
