@@ -938,3 +938,6 @@ Następny krok: pwsh scripts/build-windows.ps1
 
 Dwie awarie GIS wynikały z założeń testowych po scaleniach. Test braku cache pomija teraz cache.csv podczas kopiowania planu do tmp_path. Atrapa effective_graph przyjmuje nowy argument stale. Kod generatora bez zmian.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py tests/gis/test_route_connectivity.py tests/gis/test_d67_etap2.py tests/gis/test_stage_turn_restrictions.py tests/gis/test_effective_graph_readers.py tests/dist
+
+Powtórka GIS i dist po korekcie testów, exit 0: 223 passed in 14.59s
+Następny krok: pwsh scripts/build-windows.ps1
