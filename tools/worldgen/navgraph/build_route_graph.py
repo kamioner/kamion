@@ -926,6 +926,9 @@ def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None
     origin = read_origin(rdir)
     axes = {} if args.no_carriageway_axis else load_carriageway_axes(region, graph)
     t = build(graph, origin, rows, axes, load_closed_edges(region, graph))
+    if args.strict_restrictions and t["unmapped_restrictions"]:
+        print(f"{region}: unmapped OSM restrictions: {t['unmapped_restrictions']}")
+        return 1
     if t["closed_edges"]:
         print(f"closed (construction, ADR 0215): {len(t['closed_edges'])} edges left out of the routing graph: "
               + ", ".join(t["closed_edges"]))
@@ -965,6 +968,8 @@ def main(argv=None) -> int:
     ap.add_argument("--region")
     ap.add_argument("--all", action="store_true", help="process all regions with Data/Regions/*/roads.graph.json")
     ap.add_argument("--refresh-restrictions", action="store_true")
+    ap.add_argument("--strict-restrictions", action="store_true",
+                    help="list unmapped relation IDs and fail before writing KRTG")
     ap.add_argument("--restrictions-only", action="store_true",
                     help="only extract/write turn_restrictions.json (implies --refresh-restrictions; skips *_route.bytes)")
     ap.add_argument("--restrictions-out-dir",

@@ -1,13 +1,9 @@
 [CmdletBinding(SupportsShouldProcess)]
 param([string]$Tile)
 . "$PSScriptRoot/common.ps1"
-if ($Tile -and $Tile -cnotin $tiles) { throw "Kafel poza falą: $Tile" }
-$selected = if ($Tile) { $Tile } else { $tiles }
-if (!$PSCmdlet.ShouldProcess(($selected -join ', '),'Ponów import Low+High po pomiarze miejsca na dysku')) { return }
-Assert-Prepared
-Initialize-WaveRuntime
-foreach ($id in $selected) {
-    if (!(Test-Path "$stateDir/tiles/$id.done")) { throw "Najpierw chain: $id" }
-    Import-Tile $id
-}
-
+$rebuilt = if (Test-Path "$stateDir/rebuilt.txt") { @(Get-Content "$stateDir/rebuilt.txt") } else { @() }
+$known = @(($tiles + $anchors + $rebuilt) | Sort-Object -Unique)
+if ($Tile -and $Tile -cnotin $known) { throw "Kafel poza falÄ…: $Tile" }
+$selected = if ($Tile) { @($Tile) } elseif ($rebuilt.Count) { $rebuilt } else { $known }
+if (!$PSCmdlet.ShouldProcess(($selected -join ', '), 'Zweryfikuj odciski i ponĂłw import Low+High')) { return }
+Invoke-RegionalReimport $selected

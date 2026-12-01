@@ -4,7 +4,10 @@ import csv
 import json
 from pathlib import Path
 
-from sources import REPO_ROOT, sha256_of
+if __package__:
+    from .sources import REPO_ROOT, sha256_of
+else:
+    from sources import REPO_ROOT, sha256_of
 
 
 def rows(path):
@@ -12,7 +15,11 @@ def rows(path):
         return list(csv.DictReader(stream))
 
 
-def regional_inputs(root, plan, write=False):
+def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
+    if __package__:
+        from .regions import source_pins
+    else:
+        from regions import source_pins
     directory = root / "Data/SourceManifests"
     pins = rows(plan / "cache.csv")
     sheets = rows(plan / "arkusze.csv")
@@ -30,6 +37,8 @@ def regional_inputs(root, plan, write=False):
 
     for entry in rows(plan / "queue.csv"):
         tile = entry["tile"]
+        if tiles and tile not in tiles:
+            continue
         products = {}
         datasets = {}
         for product in ("NMT", "ORTO"):
@@ -45,6 +54,9 @@ def regional_inputs(root, plan, write=False):
                 records = [f for f in source["files"] if all(f[k] == pin[k] for k in ("godlo", "local_path", "sha256"))]
                 if len(records) != 1:
                     raise ValueError(f"Niezgodny manifest: {pin}")
+                nmt_year = source_pins(tile).get("nmt_year") if product == "NMT" else None
+                if nmt_year and str(records[0].get("akt_rok")) != str(nmt_year):
+                    raise ValueError(f"{tile}: {godlo} nie jest z przypiętego rocznika NMT {nmt_year}")
                 verify(records[0])
                 files.append(records[0])
             if not files:
@@ -66,7 +78,7 @@ def regional_inputs(root, plan, write=False):
                 verify(record)
         expected[tile + ".gugik-availability"] = dict(region=tile, datasets=datasets, products=products)
 
-    for ident, value in expected.items():
+    for ident, value in expected.items() if check_indexes else ():
         dest = directory / (ident + ".json")
         if dest.exists() and json.loads(dest.read_text(encoding="utf8")) == value:
             continue
@@ -81,5 +93,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--tiles", nargs="+", default=[])
     args = parser.parse_args()
-    regional_inputs(REPO_ROOT, args.plan, args.write)
+    regional_inputs(REPO_ROOT, args.plan, args.write, args.tiles)

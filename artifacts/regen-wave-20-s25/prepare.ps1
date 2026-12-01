@@ -1,11 +1,6 @@
 [CmdletBinding(SupportsShouldProcess)]
 param([switch]$Wave19Accepted)
 . "$PSScriptRoot/common.ps1"
-if (!$PSCmdlet.ShouldProcess(($anchors -join ', '),'Po odbiorze fali 19 i danych GUGiK zaimportuj oba kafle i zapisz High clear/overcast przed pracami')) { return }
-if (!$Wave19Accepted) { throw 'Potwierdź odbiór fali 19 przełącznikiem -Wave19Accepted.' }
-Initialize-WaveRuntime
-Initialize-RegionalInputs
-Assert-Inputs
-if (Test-Path "$stateDir/prepare.done") { return }
-foreach ($id in $anchors) { Import-Tile $id; Render-Tile $id before }
-Set-Content "$stateDir/prepare.done" (Get-Date -Format o)
+if (!$PSCmdlet.ShouldProcess(($anchors -join ', '), 'SprawdĹş wejĹ›cia offline i kotwice, wykonaj bazowy import i High clear/overcast')) { return }
+if (!$Wave19Accepted) { throw 'PotwierdĹş integracjÄ™ odebranej zaleĹĽnoĹ›ci przez -Wave19Accepted.' }
+Invoke-RegionalPrepare

@@ -33,17 +33,15 @@ def main() -> int:
     if not math.isfinite(a.step) or a.step <= 0:
         ap.error("--step: expected a finite positive distance")
 
-    import networkx as nx
     import yaml
-    import roadgraph
 
     rdir = REPO / "Data" / "Regions" / a.region
     region = yaml.safe_load((rdir / "region.yaml").read_text(encoding="utf-8"))
     from roads import carriageway_split as _cs
-    from roads import pipeline as _pl
+    from roads.build_world import control_route_path
     # ADR 0274: the graph with the authored carriageway splits - the same nodes / edges as the generated network
     _stale = []
-    graph = _pl.effective_graph(a.region, stale=_stale)
+    graph, g, path = control_route_path(a.region, stale=_stale)
     if _stale:
         print(f"WARNING: stale carriageway_split overrides (route on the ingested graph there): {_stale}")
     # ADR 0166/0174: a region with authored route ends (route_endpoints.json) uses them, like build_world.route_polyline;
@@ -58,15 +56,6 @@ def main() -> int:
 
     _raw_id = {v: k for k, v in _cs.node_aliases(graph).items()}     # effective split node -> ingested node id
 
-    def nearest(xy):
-        return min(graph["nodes"], key=lambda n: math.hypot(n["x"] - xy[0], n["y"] - xy[1]))["id"]
-
-    g = roadgraph.to_digraph(graph)
-    # ADR 0204: optional via points, same rule as build_world.route_polyline
-    stops = [nearest(p) for p in [route["start_epsg2180"], *route.get("via_epsg2180", []), route["end_epsg2180"]]]
-    path = [stops[0]]
-    for u, v in zip(stops, stops[1:]):
-        path += nx.shortest_path(g, u, v, weight="length")[1:]
     edges = {e["id"]: e for e in graph["edges"]}
 
     # lane path on the generated network (fork shifts, lane layout), not the raw OSM axis (ADR 0076)

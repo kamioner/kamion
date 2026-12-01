@@ -17,6 +17,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -67,6 +68,11 @@ def cached_pbf() -> Path | None:
 
 
 def download(force: bool = False) -> Path:
+    if os.environ.get("KAMION_OFFLINE") == "1":
+        p = None if force else cached_pbf()
+        if p is None:
+            raise RuntimeError("Offline: missing pinned OSM PBF, SHA-256 mismatch or download requested")
+        return p
     if not force:
         p = cached_pbf()
         if p:

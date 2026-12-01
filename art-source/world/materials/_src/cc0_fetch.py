@@ -102,14 +102,19 @@ def resolve(old: dict, only: set[str] | None = None) -> dict:
     }
 
 
-def fetch(man: dict, record: bool) -> int:
+def fetch(man: dict, record: bool, offline: bool = False) -> int:
     bad = 0
     for a in man["assets"]:
         d = RAW / a["id"]
-        d.mkdir(parents=True, exist_ok=True)
+        if not offline:
+            d.mkdir(parents=True, exist_ok=True)
         for f in a["files"]:
             p = d / f["url"].rsplit("/", 1)[1]
             if not p.exists():
+                if offline:
+                    print(f"  MISSING {p.relative_to(REPO)}")
+                    bad += 1
+                    continue
                 r = requests.get(f["url"], headers=UA, timeout=300)
                 r.raise_for_status()
                 p.write_bytes(r.content)
@@ -130,12 +135,16 @@ def fetch(man: dict, record: bool) -> int:
 
 
 def main():
+    import os
     ap = argparse.ArgumentParser()
     ap.add_argument("--resolve", action="store_true")
     ap.add_argument("--record", action="store_true")
     ap.add_argument("--only", default="", help="with --resolve: comma list of asset ids to (re)query; the other "
                                                "manifest entries stay as recorded (adding a new scan)")
     a = ap.parse_args()
+    offline = os.environ.get("KAMION_OFFLINE") == "1"
+    if offline and (a.record or a.resolve):
+        ap.error("offline mode only verifies existing files")
     old = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
     only = set(filter(None, a.only.split(",")))
     unknown = only - set(SELECTION)
@@ -144,7 +153,7 @@ def main():
     man = resolve(old, only) if a.resolve else old
     if not man:
         sys.exit("no manifest: run with --resolve first")
-    bad = fetch(man, a.record or a.resolve)
+    bad = fetch(man, a.record or a.resolve, offline=offline)
     if a.resolve or a.record:
         MANIFEST.parent.mkdir(parents=True, exist_ok=True)
         MANIFEST.write_text(json.dumps(man, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

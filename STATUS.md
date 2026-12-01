@@ -892,3 +892,6 @@ Następny krok lidera: git diff cf4fa04a5...codex-hillramp-s25
 ### codex-waves-fix-s25
 Przeczytano przegląd i reguły. Odtworzono cache.csv etapu 2 z manifestów etapu 2 i przypięć etapu 1 dla wspólnych arkuszy.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_preflight --help
+
+Dodano wspólną kolejkę fal 20–24, bramki offline, odciski, kontrolę korytarzy, rozdzielenie pilota i publikacji. PRG z lokalnej warstwy BDOT10k uzupełnia 36 z 38 brakujących pierścieni; dwa w Grajewie wymagają danych.
+Następny krok: pwsh -NoProfile -File artifacts/regen-wave-21-s25/chain.ps1 -PilotAccepted -WhatIf

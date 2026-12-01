@@ -144,7 +144,15 @@ def load_layers() -> dict[str, gpd.GeoDataFrame]:
     else:
         print(f"[osm_extract] parsing {pbf.name} (one-off, cached afterwards)")
         raw = _parse(pbf)
-        cache.write_bytes(pickle.dumps(raw))
+        from tempfile import NamedTemporaryFile
+
+        with NamedTemporaryFile(dir=cache.parent, delete=False) as stream:
+            tmp = Path(stream.name)
+            pickle.dump(raw, stream)
+        try:
+            tmp.replace(cache)
+        finally:
+            tmp.unlink(missing_ok=True)
     out = {}
     for name, recs in raw.items():
         gdf = gpd.GeoDataFrame(recs, geometry="geometry", crs="EPSG:4326")

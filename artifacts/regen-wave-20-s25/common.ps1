@@ -18,6 +18,7 @@ if (($tiles -join ',') -cne ($expected -join ',') -or
     ($seams.z -join ',') -cne ($route[0..13] -join ',') -or
     ($seams.do -join ',') -cne ($route[1..14] -join ',')) { throw 'Niespójna kolejka, szwy lub zestaw scen DW678.' }
 
-function Assert-Prepared {
-    if (!(Test-Path "$stateDir/prepare.done")) { throw 'Najpierw wykonaj prepare po odbiorze fali 19 i danych etapu 2.' }
-}
+$stage = 2
+$dependencyStages = @(1)
+$pilotTiles = @()
+. "$package/../regen-wave-20-s25/wave-runtime.ps1"
