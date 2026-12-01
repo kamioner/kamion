@@ -181,6 +181,39 @@ namespace Game.Tests
             Assert.AreEqual("ABS", HudTexts.Warning(HudWarning.AbsActive, s), "other tiles unchanged");
         }
 
+        [TestCase(1000, 1001, PlanStatus.NoPath)]
+        [TestCase(1000, 1000, PlanStatus.Ok)]
+        [TestCase(1150, 1151, PlanStatus.NoPath)]
+        [TestCase(1150, 1150, PlanStatus.Ok)]
+        public void StrictCargoChecksAxleLoadOnPickupEdge(int limit, int load, PlanStatus expected)
+        {
+            var end = new Vector2(100, 0);
+            var graph = Build(new[] { Vector2.zero, end },
+                new[] { (0, 1, "DK", (ushort)0, (ushort)limit, (ushort)0, (ushort)0) });
+            var planner = new RoutePlanner(graph) { StrictCargo = true };
+            planner.Truck.AxleLoadCt = load;
+            Assert.AreEqual(expected, planner.Plan(end * 0.25f, float.NaN, end * 0.75f, RoutePath.For(graph)));
+        }
+        [TestCase(371, 1200, PlanStatus.NoPath)]
+        [TestCase(370, 1201, PlanStatus.NoPath)]
+        [TestCase(370, 1200, PlanStatus.Ok)]
+        public void CargoTripChecksBridgeInBothDirections(int height, int weight, PlanStatus expected)
+        {
+            var graph = RouteGraph.Load("tykocin");
+            int bridge = System.Array.IndexOf(graph.EdgeMaxHeightCm, (ushort)370);
+            Assert.GreaterOrEqual(bridge, 0);
+            var a = graph.NodePos[graph.EdgeFrom[bridge]];
+            var b = graph.NodePos[graph.EdgeTo[bridge]];
+            var planner = new RoutePlanner(graph) { StrictCargo = true, AllowTileExit = true };
+            planner.Truck.HeightCm = height;
+            planner.Truck.WeightCt = weight;
+            var path = RoutePath.For(graph);
+            var south = Vector2.Lerp(a, b, 0.25f);
+            var north = Vector2.Lerp(a, b, 0.75f);
+            Assert.AreEqual(expected, planner.Plan(south, float.NaN, north, path));
+            Assert.AreEqual(expected, planner.Plan(north, float.NaN, south, path));
+        }
+
         [Test]
         public void TykocinGraph_HasTheNarewBridgeLimits()
         {

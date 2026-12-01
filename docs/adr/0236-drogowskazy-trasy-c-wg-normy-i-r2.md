@@ -96,3 +96,10 @@ obok siebie mają wspólny szary podkład 30 mm. Sceny 3D, kamery kontrolne i `v
    (`test_every_gate3_sign_is_placed`) — wtedy `at_en` z ortofoto.
 5. LOD1 kratownicy na Low (25–400 m): do oceny na kamerze `driver_andersa_to_putry` Low (portal 73 m).
 6. Barwa zielona poza polem tolerancji (R1 §3.3) — bez zmian, osobna decyzja.
+
+## Audyt etapów D67 1–6 (codex-signs-etap-s25)
+
+Tablice regułowe E-2, E-2a i E-1 używają `destination:ref` przed `ref` drogi. Powtórzone numery są pomijane z zachowaniem kolejności.
+Na łącznicy generator odczytuje tagi na początku w kierunku ruchu. Początek utworzony przez przecięcie drogi granicą kafla
+nie uruchamia reguły E-2. Dotyczy m.in. tych samych łącznic w `s8-11` i `s8-12` przy węźle Jeżewo.
+Relacja `route=road` stanowi dowód przebiegu drogi w audycie. Treść tablicy ustalają tagi kierunku albo `authored_overrides`.

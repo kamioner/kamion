@@ -25,7 +25,7 @@ void KamionWorldGI(float3 pw, half3 nGeo, out half ambientK, out half bakedSun)
     half up = saturate(nGeo.y * 2.5h - 1.25h);                 // 1 above n.y 0.9, 0 below n.y 0.5
     float2 nh = nGeo.xz;
     float lh = length(nh);
-    float2 off = lh > 1e-3 ? nh * (1.5 * _KamionGIHeight.z / lh) * (1.0 - up) : float2(0.0, 0.0);
+    float2 off = lh > 1e-3 ? nh * (1.5 * _KamionGIHeight.z / max(lh, 1e-3)) * (1.0 - up) : float2(0.0, 0.0);
     float2 uv = (pw.xz + off - _KamionGIRect.xy) * _KamionGIRect.zw;
     // ADR 0298 (review 2026-11-18 N1): the map stopped with a step at the tile edge - the apron / neighbouring tile got
     // full sky visibility at once (one of the causes of the 15-22 level seam). Outside the rect the border texel holds and

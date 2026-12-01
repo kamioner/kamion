@@ -1,0 +1,1072 @@
+{
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "id": "gugik-nmpt-wcs-d67-etap6",
+  "product": "NMPT",
+  "region": "d67-etap6",
+  "crs": "EPSG:2180 + PL-EVRF2007-NH",
+  "resolution_m": 1,
+  "files": [
+    {
+      "tile": "dw670-01",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(744171,744875)&SUBSET=y(629983,630687)&SCALEFACTOR=0.5",
+      "bbox": [
+        744171,
+        629983,
+        744875,
+        630687
+      ],
+      "downloaded_utc": "2026-12-01T06:43:32+00:00",
+      "response_sha256": "4151b67a9165c478f19949d048f4cdb40c3dc3176cf37d007a21bc1057e543db",
+      "sha256": "3fa4ae43d4f095a970b3d430970073721b65bf2ef946aff7888c314b5e7295aa",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-01_744171_629983.npz",
+      "size_bytes": 3363,
+      "valid_cells": 0
+    },
+    {
+      "tile": "dw670-01",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(744171,744875)&SUBSET=y(630687,631391)&SCALEFACTOR=0.5",
+      "bbox": [
+        744171,
+        630687,
+        744875,
+        631391
+      ],
+      "downloaded_utc": "2026-12-01T06:43:32+00:00",
+      "response_sha256": "401c2f1d39c99ccbe151687d25b90dfa13b1d6074269f153c81fc937b0b8a18a",
+      "sha256": "5002d5e50c65d28b2ae261073dc8bc4d4e5f98e518cbba7672f1ca4c227d29de",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-01_744171_630687.npz",
+      "size_bytes": 3364,
+      "valid_cells": 0
+    },
+    {
+      "tile": "dw670-01",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(744171,744875)&SUBSET=y(631391,632095)&SCALEFACTOR=0.5",
+      "bbox": [
+        744171,
+        631391,
+        744875,
+        632095
+      ],
+      "downloaded_utc": "2026-12-01T06:43:32+00:00",
+      "response_sha256": "e01a5b4859f1e07045182e93ba89ca798dc24eef3fd2321b27d4f2ce70e10bd0",
+      "sha256": "1c6eee32ecf1f9ee0df9aec3b065b79147f9ccc42bb671054ac2ace9fa405808",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-01_744171_631391.npz",
+      "size_bytes": 3362,
+      "valid_cells": 0
+    },
+    {
+      "tile": "dw670-01",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(744875,745579)&SUBSET=y(629983,630687)&SCALEFACTOR=0.5",
+      "bbox": [
+        744875,
+        629983,
+        745579,
+        630687
+      ],
+      "downloaded_utc": "2026-12-01T06:43:35+00:00",
+      "response_sha256": "306c77decf912381bbb7d1cf96f1a62f943a33f4af0c16dbd76644826c6e54ff",
+      "sha256": "ed7c407894f6264f941d1e8bc3279cfb2de7a3a6c2f659d6fe83e1ddb8da0d12",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-01_744875_629983.npz",
+      "size_bytes": 3363,
+      "valid_cells": 0
+    },
+    {
+      "tile": "dw670-01",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(744875,745579)&SUBSET=y(630687,631391)&SCALEFACTOR=0.5",
+      "bbox": [
+        744875,
+        630687,
+        745579,
+        631391
+      ],
+      "downloaded_utc": "2026-12-01T06:43:36+00:00",
+      "response_sha256": "970128cd70a523a638fc6dae50444d75e1028ed3bd82e33285239a449af40a20",
+      "sha256": "ae4192281587c78f056cec21bf84cb946ff261b7eb39990b860eb44d10d1527c",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-01_744875_630687.npz",
+      "size_bytes": 3361,
+      "valid_cells": 0
+    },
+    {
+      "tile": "dw670-01",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(744875,745579)&SUBSET=y(631391,632095)&SCALEFACTOR=0.5",
+      "bbox": [
+        744875,
+        631391,
+        745579,
+        632095
+      ],
+      "downloaded_utc": "2026-12-01T06:43:36+00:00",
+      "response_sha256": "d887c8430d09b78927d608e33556fc938ca3fcc75ee868d218ded897a53a345f",
+      "sha256": "eecdce1531f770227f159951069a59229e1fdebf20fe13780574370bc0efdb67",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-01_744875_631391.npz",
+      "size_bytes": 3361,
+      "valid_cells": 0
+    },
+    {
+      "tile": "dw670-01",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(745579,746283)&SUBSET=y(629983,630687)&SCALEFACTOR=0.5",
+      "bbox": [
+        745579,
+        629983,
+        746283,
+        630687
+      ],
+      "downloaded_utc": "2026-12-01T06:43:38+00:00",
+      "response_sha256": "cfd41f3b125939a213ca77c347e011b7b11093497c5a1d5073f56ddd815f88c8",
+      "sha256": "552a439a40e066d28e3737b8e2677270e4c2d4bf71e3d9e80356f1c3e5213a96",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-01_745579_629983.npz",
+      "size_bytes": 3362,
+      "valid_cells": 0
+    },
+    {
+      "tile": "dw670-01",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(745579,746283)&SUBSET=y(630687,631391)&SCALEFACTOR=0.5",
+      "bbox": [
+        745579,
+        630687,
+        746283,
+        631391
+      ],
+      "downloaded_utc": "2026-12-01T06:43:39+00:00",
+      "response_sha256": "bbbe04f93fe8b04eb2ddee9f0d60d4cd92229f2536487d23fbfdba261eec3847",
+      "sha256": "cc48f6e2a08c8cf501a573d612ea9cbcd902837f618845bb85a09e24aab3d3c2",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-01_745579_630687.npz",
+      "size_bytes": 3366,
+      "valid_cells": 0
+    },
+    {
+      "tile": "dw670-01",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(745579,746283)&SUBSET=y(631391,632095)&SCALEFACTOR=0.5",
+      "bbox": [
+        745579,
+        631391,
+        746283,
+        632095
+      ],
+      "downloaded_utc": "2026-12-01T06:43:39+00:00",
+      "response_sha256": "3839f06ede91c1264ae8261871a13a2db443db5fa41b716183582f842401267a",
+      "sha256": "9904bad52c0af6a1d98493c31a56bf0480522e0f80c5d5746b10940dfba4edbb",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-01_745579_631391.npz",
+      "size_bytes": 3365,
+      "valid_cells": 0
+    },
+    {
+      "tile": "dw670-02",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(746219,746923)&SUBSET=y(629983,630687)&SCALEFACTOR=0.5",
+      "bbox": [
+        746219,
+        629983,
+        746923,
+        630687
+      ],
+      "downloaded_utc": "2026-12-01T06:43:51+00:00",
+      "response_sha256": "5f6c326adc1fa14520046d67aa1761e929faf4cfc861b27f0ba2cba13b24c4a7",
+      "sha256": "62069ffd07da0fda64510ef966c519a5ec895d2acce1f0f3d539ed98a6fcab6c",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-02_746219_629983.npz",
+      "size_bytes": 220432,
+      "valid_cells": 181877
+    },
+    {
+      "tile": "dw670-02",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(746219,746923)&SUBSET=y(630687,631391)&SCALEFACTOR=0.5",
+      "bbox": [
+        746219,
+        630687,
+        746923,
+        631391
+      ],
+      "downloaded_utc": "2026-12-01T06:43:49+00:00",
+      "response_sha256": "a1e7cd3b7f0b1a2afea0372634da1de5f7896d022d44c438f0502b8693d09779",
+      "sha256": "caf4554a785c009877a40e95dba3b9d892bf46e295c10be13a67ee191239ae05",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-02_746219_630687.npz",
+      "size_bytes": 337204,
+      "valid_cells": 207762
+    },
+    {
+      "tile": "dw670-02",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(746219,746923)&SUBSET=y(631391,632095)&SCALEFACTOR=0.5",
+      "bbox": [
+        746219,
+        631391,
+        746923,
+        632095
+      ],
+      "downloaded_utc": "2026-12-01T06:43:50+00:00",
+      "response_sha256": "d59bc0de99b374a822573280709763a0452e3bed0b338ea9e375cc52202bd666",
+      "sha256": "b34935251e3a4fb531dd9b404c4a99380b05f5065dc8089ba3154e9532b50413",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-02_746219_631391.npz",
+      "size_bytes": 298268,
+      "valid_cells": 233656
+    },
+    {
+      "tile": "dw670-02",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(746923,747627)&SUBSET=y(629983,630687)&SCALEFACTOR=0.5",
+      "bbox": [
+        746923,
+        629983,
+        747627,
+        630687
+      ],
+      "downloaded_utc": "2026-12-01T06:44:06+00:00",
+      "response_sha256": "ee2b20217c8a8bfc4b316ef4297eca94398fe00b736cd555390a0bb6696e761a",
+      "sha256": "416e088f2cebb7d03ecf9e05de0e6945cf17f4c0388a77f7025b3cf291034095",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-02_746923_629983.npz",
+      "size_bytes": 677350,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-02",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(746923,747627)&SUBSET=y(630687,631391)&SCALEFACTOR=0.5",
+      "bbox": [
+        746923,
+        630687,
+        747627,
+        631391
+      ],
+      "downloaded_utc": "2026-12-01T06:44:05+00:00",
+      "response_sha256": "7f4eac680003b64f5d4152498993c99a5f5c17e844edb31a95c3422187818a5e",
+      "sha256": "f909f460c136f9e91857128d31c5d76ed8a0c795e4582ca7dfbb40133677ee35",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-02_746923_630687.npz",
+      "size_bytes": 824920,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-02",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(746923,747627)&SUBSET=y(631391,632095)&SCALEFACTOR=0.5",
+      "bbox": [
+        746923,
+        631391,
+        747627,
+        632095
+      ],
+      "downloaded_utc": "2026-12-01T06:44:07+00:00",
+      "response_sha256": "099b5db9c3f49d5882e7097250deb986b664b80a4e783f94dc615cbe636ccf45",
+      "sha256": "85c64c3f7a9e4bd8e5054fad20155302ad54129cc06219088184bfb4335c171d",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-02_746923_631391.npz",
+      "size_bytes": 698930,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-02",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(747627,748331)&SUBSET=y(629983,630687)&SCALEFACTOR=0.5",
+      "bbox": [
+        747627,
+        629983,
+        748331,
+        630687
+      ],
+      "downloaded_utc": "2026-12-01T06:44:22+00:00",
+      "response_sha256": "869eba3c62cf08ee9bcdcbdb89ef6199f8ca55dba16806026ea5ebda2f90171d",
+      "sha256": "feb171c4db71cda081c1d675c21f8589dab4f932811a6a6110e06edb6c3437ca",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-02_747627_629983.npz",
+      "size_bytes": 767873,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-02",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(747627,748331)&SUBSET=y(630687,631391)&SCALEFACTOR=0.5",
+      "bbox": [
+        747627,
+        630687,
+        748331,
+        631391
+      ],
+      "downloaded_utc": "2026-12-01T06:44:23+00:00",
+      "response_sha256": "df584a3d67f4516e421d7247bf0b2d6b5d717cb57aca5f47da53a0b9476be842",
+      "sha256": "13c80c6875fcd20b997f9140e3c00512ffffbcb07fd0879e356578cc94ea17c8",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-02_747627_630687.npz",
+      "size_bytes": 829488,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-02",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(747627,748331)&SUBSET=y(631391,632095)&SCALEFACTOR=0.5",
+      "bbox": [
+        747627,
+        631391,
+        748331,
+        632095
+      ],
+      "downloaded_utc": "2026-12-01T06:44:21+00:00",
+      "response_sha256": "34f55aab75acb8b46fc5146ebe8a01f56b0aaf68c1eeb2f90ddbaecbb0980d09",
+      "sha256": "7564bfd8ed8fea9930a5bbc59e0d202a6dbb011063551e52626e32129fa85146",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-02_747627_631391.npz",
+      "size_bytes": 738863,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-03",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748267,748971)&SUBSET=y(629983,630687)&SCALEFACTOR=0.5",
+      "bbox": [
+        748267,
+        629983,
+        748971,
+        630687
+      ],
+      "downloaded_utc": "2026-12-01T06:44:46+00:00",
+      "response_sha256": "8ef535be4ba6e252322ec1f2087dfb4604704feda56e104583dc584043b7ed84",
+      "sha256": "154993136c60f94afaae3959c245f6d279a282dab9756ecee177d4413a6c5aa1",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-03_748267_629983.npz",
+      "size_bytes": 750674,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-03",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748267,748971)&SUBSET=y(630687,631391)&SCALEFACTOR=0.5",
+      "bbox": [
+        748267,
+        630687,
+        748971,
+        631391
+      ],
+      "downloaded_utc": "2026-12-01T06:44:43+00:00",
+      "response_sha256": "be267e97aa0e613d515654db99e72586bac9f24a30a621fd5bb02bca96ac33d8",
+      "sha256": "ccd5b530a22cc7dd3a8a9a9ea7bfdd47af0d1aa10005e255186342653d13a9a0",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-03_748267_630687.npz",
+      "size_bytes": 731050,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-03",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748267,748971)&SUBSET=y(631391,632095)&SCALEFACTOR=0.5",
+      "bbox": [
+        748267,
+        631391,
+        748971,
+        632095
+      ],
+      "downloaded_utc": "2026-12-01T06:44:44+00:00",
+      "response_sha256": "125a848646e3a8ae7850655c8763751f209dc95658ba78e0b113707ea6b16966",
+      "sha256": "16fe796ff1cf094764069d6a1d9de4961444ef28bd41009f077b83e65f044ed7",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-03_748267_631391.npz",
+      "size_bytes": 708654,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-03",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748971,749675)&SUBSET=y(629983,630687)&SCALEFACTOR=0.5",
+      "bbox": [
+        748971,
+        629983,
+        749675,
+        630687
+      ],
+      "downloaded_utc": "2026-12-01T06:44:59+00:00",
+      "response_sha256": "04ca7d2503e7b2e0a8dfba3a9ea501e630def9f8ee6f438be4bcee0f4fcca539",
+      "sha256": "e296ac6d603768a2fec43ce299ea1047746f3a1a4d2622b80e7cebce931118ea",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-03_748971_629983.npz",
+      "size_bytes": 722966,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-03",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748971,749675)&SUBSET=y(630687,631391)&SCALEFACTOR=0.5",
+      "bbox": [
+        748971,
+        630687,
+        749675,
+        631391
+      ],
+      "downloaded_utc": "2026-12-01T06:44:59+00:00",
+      "response_sha256": "33cd8e35d95bb90349a2c4f9e444938cf8346806ad3f14c767f12bc544a90a69",
+      "sha256": "3b4f48dcd41c1e0662d6e5c207a505d25e2407eda6c8ec6ce1f8ab3071b60f07",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-03_748971_630687.npz",
+      "size_bytes": 631259,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-03",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748971,749675)&SUBSET=y(631391,632095)&SCALEFACTOR=0.5",
+      "bbox": [
+        748971,
+        631391,
+        749675,
+        632095
+      ],
+      "downloaded_utc": "2026-12-01T06:45:03+00:00",
+      "response_sha256": "d53aeba62f8139d219ea6e0c0a0a93b040546f8b01f555c66ccd4ddefb7e9fcd",
+      "sha256": "795f957e6a1f057ded12bbf1c4494a03c7d10da98f690498af501178763b18ed",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-03_748971_631391.npz",
+      "size_bytes": 630081,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-03",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(749675,750379)&SUBSET=y(629983,630687)&SCALEFACTOR=0.5",
+      "bbox": [
+        749675,
+        629983,
+        750379,
+        630687
+      ],
+      "downloaded_utc": "2026-12-01T06:45:16+00:00",
+      "response_sha256": "aa95b7c31fdfaea44ed8dec643a402d518d8fb1034854f281f05f298fead3204",
+      "sha256": "4034c3291f702513cb905577df8249845f7b7f21243354f9a760dc986bd6f337",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-03_749675_629983.npz",
+      "size_bytes": 678162,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-03",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(749675,750379)&SUBSET=y(630687,631391)&SCALEFACTOR=0.5",
+      "bbox": [
+        749675,
+        630687,
+        750379,
+        631391
+      ],
+      "downloaded_utc": "2026-12-01T06:45:16+00:00",
+      "response_sha256": "ba4ec69e684524b0f36bb0f313da8947808f73ca0a76581d7406d9eeee14c972",
+      "sha256": "d39af29b598067ab1a9a0d79c3fed59d01561769343ab0d30226946944d25942",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-03_749675_630687.npz",
+      "size_bytes": 578814,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-03",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(749675,750379)&SUBSET=y(631391,632095)&SCALEFACTOR=0.5",
+      "bbox": [
+        749675,
+        631391,
+        750379,
+        632095
+      ],
+      "downloaded_utc": "2026-12-01T06:45:19+00:00",
+      "response_sha256": "34309b74b2f048fc36bca13b31dae46bab57f12f576dc877d8d94ab6062c70a4",
+      "sha256": "80e8cd8c1d3fad5b3e685ea8c0df3154ec043e6ba3c8e2d9864eebd5d2400724",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-03_749675_631391.npz",
+      "size_bytes": 604002,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-04",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748267,748971)&SUBSET=y(632031,632735)&SCALEFACTOR=0.5",
+      "bbox": [
+        748267,
+        632031,
+        748971,
+        632735
+      ],
+      "downloaded_utc": "2026-12-01T06:45:41+00:00",
+      "response_sha256": "c79f6b746953e384fef732aca03fe357b8ebd24c7a2f7747bb099d4fbabd633d",
+      "sha256": "92e03ec865cfe39c7560da616b261b76f9f41ca8fb48a41424dc2a376265315f",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-04_748267_632031.npz",
+      "size_bytes": 483915,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-04",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748267,748971)&SUBSET=y(632735,633439)&SCALEFACTOR=0.5",
+      "bbox": [
+        748267,
+        632735,
+        748971,
+        633439
+      ],
+      "downloaded_utc": "2026-12-01T06:45:40+00:00",
+      "response_sha256": "700bdfe1063ea03623343da43c6f20e39d2c15e4999f4256b9a3df93dfac509c",
+      "sha256": "34133c545f9128fffe925f4323b6902c51514b1d07e89de97571eadf31e8feff",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-04_748267_632735.npz",
+      "size_bytes": 431588,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-04",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748267,748971)&SUBSET=y(633439,634143)&SCALEFACTOR=0.5",
+      "bbox": [
+        748267,
+        633439,
+        748971,
+        634143
+      ],
+      "downloaded_utc": "2026-12-01T06:45:39+00:00",
+      "response_sha256": "5ffe5441d4e2942d2c335e1df066d45dae81ed75583e1b624205ca1e1fa5fa9b",
+      "sha256": "aaf9080f7310c7bf0c9d6d4f1b25ed1b618bdbe74340f3f89271b3d3c8231104",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-04_748267_633439.npz",
+      "size_bytes": 415073,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-04",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748971,749675)&SUBSET=y(632031,632735)&SCALEFACTOR=0.5",
+      "bbox": [
+        748971,
+        632031,
+        749675,
+        632735
+      ],
+      "downloaded_utc": "2026-12-01T06:45:57+00:00",
+      "response_sha256": "50c4c9d83cba4d6c9a34d9d1687792705ed8d1105a8deffb5d72ca6ad6d46aa9",
+      "sha256": "62d385d6c6b0be69e72c3a369932640fe7bdd968ad5aba182f904c8ab76168de",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-04_748971_632031.npz",
+      "size_bytes": 682204,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-04",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748971,749675)&SUBSET=y(632735,633439)&SCALEFACTOR=0.5",
+      "bbox": [
+        748971,
+        632735,
+        749675,
+        633439
+      ],
+      "downloaded_utc": "2026-12-01T06:45:55+00:00",
+      "response_sha256": "4d035748eb2f5e3a1256c15216531ecbe967a779ac090ab6df7dc974bdf310b4",
+      "sha256": "11ba4b6a37efee5e3dd50897e419d7ed6c7a592f52aacfb5c445d33d08a208dd",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-04_748971_632735.npz",
+      "size_bytes": 494670,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-04",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(748971,749675)&SUBSET=y(633439,634143)&SCALEFACTOR=0.5",
+      "bbox": [
+        748971,
+        633439,
+        749675,
+        634143
+      ],
+      "downloaded_utc": "2026-12-01T06:45:57+00:00",
+      "response_sha256": "5cffa0e348d20e3b0af6f45144bcf1418117ec44e49bc717d7387cfca4eb1978",
+      "sha256": "d5d0a1f7e18f448d4147be49428641d5e23cc17c842f5b62c954dc3b990e8a01",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-04_748971_633439.npz",
+      "size_bytes": 445798,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-04",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(749675,750379)&SUBSET=y(632031,632735)&SCALEFACTOR=0.5",
+      "bbox": [
+        749675,
+        632031,
+        750379,
+        632735
+      ],
+      "downloaded_utc": "2026-12-01T06:46:13+00:00",
+      "response_sha256": "0c2af8e637f9bb722db472695d693100f6544071223a756ebf2a32057ee04678",
+      "sha256": "958cd1e3932422f4198961fb7440a82d6fb486fc7d660303b912e16a8b5d2ba1",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-04_749675_632031.npz",
+      "size_bytes": 717994,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-04",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(749675,750379)&SUBSET=y(632735,633439)&SCALEFACTOR=0.5",
+      "bbox": [
+        749675,
+        632735,
+        750379,
+        633439
+      ],
+      "downloaded_utc": "2026-12-01T06:46:14+00:00",
+      "response_sha256": "3d8be45d1d81f798aca86f144e91b0d2917d44e0083e5d7ea0e94d922e17e403",
+      "sha256": "012aef08b7824734d9ee6ab5781c9636245e29faa640510f447cabf970085b2f",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-04_749675_632735.npz",
+      "size_bytes": 549873,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-04",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(749675,750379)&SUBSET=y(633439,634143)&SCALEFACTOR=0.5",
+      "bbox": [
+        749675,
+        633439,
+        750379,
+        634143
+      ],
+      "downloaded_utc": "2026-12-01T06:46:12+00:00",
+      "response_sha256": "5fcf1a9d704821a8ea9c626e4fa15daaa8ff99287f8f291387693ade87e0daf6",
+      "sha256": "cacf692ce9a1befc147e306ef7f490a8072f374c6e9f055e7757024c4439ea6b",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-04_749675_633439.npz",
+      "size_bytes": 421533,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-05",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(750315,751019)&SUBSET=y(632031,632735)&SCALEFACTOR=0.5",
+      "bbox": [
+        750315,
+        632031,
+        751019,
+        632735
+      ],
+      "downloaded_utc": "2026-12-01T06:46:36+00:00",
+      "response_sha256": "bd21ebbf99a9ededb5c910d087cac0cf17eb914881a807908c6041983546b47f",
+      "sha256": "8ceebe26274c33ab9670dd128861a14f9aa5436b47252682d79485b1afd463ab",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-05_750315_632031.npz",
+      "size_bytes": 629931,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-05",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(750315,751019)&SUBSET=y(632735,633439)&SCALEFACTOR=0.5",
+      "bbox": [
+        750315,
+        632735,
+        751019,
+        633439
+      ],
+      "downloaded_utc": "2026-12-01T06:46:37+00:00",
+      "response_sha256": "925cd9e3491c9c24ef037b2c8f558929058b6d175a5b51cc1cae7a9ef7d7d006",
+      "sha256": "d51aa2be20d89ba5f76268a875a6ecc382c0abe2275a4e7ee7ff46b962498b3f",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-05_750315_632735.npz",
+      "size_bytes": 633072,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-05",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(750315,751019)&SUBSET=y(633439,634143)&SCALEFACTOR=0.5",
+      "bbox": [
+        750315,
+        633439,
+        751019,
+        634143
+      ],
+      "downloaded_utc": "2026-12-01T06:46:34+00:00",
+      "response_sha256": "b9492ce5c9f18dfda14a36fcd1e36814665649f5c45adc913b5857888fb50887",
+      "sha256": "8d46f4dc98454c9bbd604bf96fbc3c4b30c34c2b4dc02626b8fbcb859e7f051d",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-05_750315_633439.npz",
+      "size_bytes": 523693,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-05",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(751019,751723)&SUBSET=y(632031,632735)&SCALEFACTOR=0.5",
+      "bbox": [
+        751019,
+        632031,
+        751723,
+        632735
+      ],
+      "downloaded_utc": "2026-12-01T06:46:50+00:00",
+      "response_sha256": "cd3c3ac07781d9a100ab7b36ee036683bec3565ce4c56755112d8dbd665fdd3d",
+      "sha256": "8a92b268179e69329100ed8861ca2dbc076f8417ca99a4314bbe70c98f6adb32",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-05_751019_632031.npz",
+      "size_bytes": 497714,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-05",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(751019,751723)&SUBSET=y(632735,633439)&SCALEFACTOR=0.5",
+      "bbox": [
+        751019,
+        632735,
+        751723,
+        633439
+      ],
+      "downloaded_utc": "2026-12-01T06:46:53+00:00",
+      "response_sha256": "8a40de4ec2a0047d410123a2cedd1b51b2130ca74580f6feafacce5b75d9724e",
+      "sha256": "cc33cd02a024f829a960e70478e80a6b330110bef309ea3e9b2ed53b852dc23b",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-05_751019_632735.npz",
+      "size_bytes": 618400,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-05",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(751019,751723)&SUBSET=y(633439,634143)&SCALEFACTOR=0.5",
+      "bbox": [
+        751019,
+        633439,
+        751723,
+        634143
+      ],
+      "downloaded_utc": "2026-12-01T06:46:52+00:00",
+      "response_sha256": "4d9eea030027482c44896e554463fcb43de90c4e43e380b87441f11a887cd0bc",
+      "sha256": "41f6ef36865bfd2832f13d02fe7a4eb04b84c96a95c5e9571a2b4e352287e274",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-05_751019_633439.npz",
+      "size_bytes": 541681,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-05",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(751723,752427)&SUBSET=y(632031,632735)&SCALEFACTOR=0.5",
+      "bbox": [
+        751723,
+        632031,
+        752427,
+        632735
+      ],
+      "downloaded_utc": "2026-12-01T06:47:06+00:00",
+      "response_sha256": "75f293621917df33a8bbb81d571977af6ca4799362cb24b9e3fc9af14bdf924f",
+      "sha256": "c88d8eac90a14e3721f4a0f7fe838fb1e1445f556ef77cfacf22894ad9414a1b",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-05_751723_632031.npz",
+      "size_bytes": 681171,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-05",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(751723,752427)&SUBSET=y(632735,633439)&SCALEFACTOR=0.5",
+      "bbox": [
+        751723,
+        632735,
+        752427,
+        633439
+      ],
+      "downloaded_utc": "2026-12-01T06:47:10+00:00",
+      "response_sha256": "39137e74b65e029fcb72d0108a5b63071b83bd920a6a8dd1a4cfbe53db1eaf3d",
+      "sha256": "c00349d61d29695c7510bc81e9cf0c19592e208ddf297f88094bc2a3b37606a9",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-05_751723_632735.npz",
+      "size_bytes": 633820,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-05",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(751723,752427)&SUBSET=y(633439,634143)&SCALEFACTOR=0.5",
+      "bbox": [
+        751723,
+        633439,
+        752427,
+        634143
+      ],
+      "downloaded_utc": "2026-12-01T06:47:10+00:00",
+      "response_sha256": "79cd99ef23032da7acd00d48c3660c9497d15cedbe8b9b8b2ed87e3644babc84",
+      "sha256": "97037769f4e66e1ede70a0717f2392242c7835cc0105e72c1289db57dc8e1d88",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-05_751723_633439.npz",
+      "size_bytes": 482376,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-06",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(752363,753067)&SUBSET=y(632031,632735)&SCALEFACTOR=0.5",
+      "bbox": [
+        752363,
+        632031,
+        753067,
+        632735
+      ],
+      "downloaded_utc": "2026-12-01T06:47:28+00:00",
+      "response_sha256": "730007b3afe7bac6aa01c8e60cb529c22d3945a53c952a92ee2b1d7648415f6f",
+      "sha256": "7a981a8c9df1b1bdcd5262a3b093312a719635a050eb3658e0b1655e4c47fc9c",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-06_752363_632031.npz",
+      "size_bytes": 781006,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-06",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(752363,753067)&SUBSET=y(632735,633439)&SCALEFACTOR=0.5",
+      "bbox": [
+        752363,
+        632735,
+        753067,
+        633439
+      ],
+      "downloaded_utc": "2026-12-01T06:47:34+00:00",
+      "response_sha256": "46879885163ced39ad8539936e65f3862e0207a1e08e02af46e725bcb79e37e5",
+      "sha256": "513dd9172c9bdb7190c5d070748319659fa218de8f2360afb228446024ce8f2c",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-06_752363_632735.npz",
+      "size_bytes": 737464,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-06",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(752363,753067)&SUBSET=y(633439,634143)&SCALEFACTOR=0.5",
+      "bbox": [
+        752363,
+        633439,
+        753067,
+        634143
+      ],
+      "downloaded_utc": "2026-12-01T06:47:31+00:00",
+      "response_sha256": "4ded4e9f0e1e3e46210debc7af5761d7062e33b66d9574a85b983065504f56f3",
+      "sha256": "76e9c3f350320e50941a8a0bd417750a661190277328bfc71a6ad8de20e9638a",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-06_752363_633439.npz",
+      "size_bytes": 517121,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-06",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753067,753771)&SUBSET=y(632031,632735)&SCALEFACTOR=0.5",
+      "bbox": [
+        753067,
+        632031,
+        753771,
+        632735
+      ],
+      "downloaded_utc": "2026-12-01T06:47:44+00:00",
+      "response_sha256": "536c656cc5317ebcc312e7bcd0ee364b85da83453b4694c57b2ba01b92d36acd",
+      "sha256": "bdac80852946887a9485207b2301341383c086c9c377f600daf2fe88d50275a2",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-06_753067_632031.npz",
+      "size_bytes": 678804,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-06",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753067,753771)&SUBSET=y(632735,633439)&SCALEFACTOR=0.5",
+      "bbox": [
+        753067,
+        632735,
+        753771,
+        633439
+      ],
+      "downloaded_utc": "2026-12-01T06:47:50+00:00",
+      "response_sha256": "4f508fdab96e1f79c8edef7470c9bf492b24e2f8d71327bfb2b178116cd82038",
+      "sha256": "c3a2f80bb46df91af4bbca9c206bde3eefa283ce7bc493cf29e9f61aa5dba9d3",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-06_753067_632735.npz",
+      "size_bytes": 564189,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-06",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753067,753771)&SUBSET=y(633439,634143)&SCALEFACTOR=0.5",
+      "bbox": [
+        753067,
+        633439,
+        753771,
+        634143
+      ],
+      "downloaded_utc": "2026-12-01T06:47:51+00:00",
+      "response_sha256": "9730da1a36168bd24e8ddc39d56722a3cf7418a016c37c8ff0ca6de85e1e1b3f",
+      "sha256": "0dbc0cc658e2ec694378b19ea8ed2cf6f08919d43856722709593c01e958f41e",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-06_753067_633439.npz",
+      "size_bytes": 562221,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-06",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753771,754475)&SUBSET=y(632031,632735)&SCALEFACTOR=0.5",
+      "bbox": [
+        753771,
+        632031,
+        754475,
+        632735
+      ],
+      "downloaded_utc": "2026-12-01T06:48:01+00:00",
+      "response_sha256": "fb41c586593344eb45a51b519584c302658526665a1828132fadf306eb766d58",
+      "sha256": "264a8d0e68f2ab56827962fa68f79ba93da236bb457cf3ad9b7a075c1ece8889",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-06_753771_632031.npz",
+      "size_bytes": 581976,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-06",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753771,754475)&SUBSET=y(632735,633439)&SCALEFACTOR=0.5",
+      "bbox": [
+        753771,
+        632735,
+        754475,
+        633439
+      ],
+      "downloaded_utc": "2026-12-01T06:48:10+00:00",
+      "response_sha256": "3de8cfd32afaf34a16cefdd79e1ef80626236d7a518983120d1b6bc4b4394805",
+      "sha256": "3577c151158b98b10959a9b836b5c15f981fcd44744f7efa0906af413a729388",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-06_753771_632735.npz",
+      "size_bytes": 598860,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-06",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753771,754475)&SUBSET=y(633439,634143)&SCALEFACTOR=0.5",
+      "bbox": [
+        753771,
+        633439,
+        754475,
+        634143
+      ],
+      "downloaded_utc": "2026-12-01T06:48:08+00:00",
+      "response_sha256": "bf117c9e7c6d90225449aded3b8c070627d1809a35be0d497ec988095d7b3060",
+      "sha256": "da1f9a808d0f26b073e472247c927613aff9c5842010f8be36286e3518ad2ee6",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-06_753771_633439.npz",
+      "size_bytes": 581710,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-07",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(752363,753067)&SUBSET=y(634079,634783)&SCALEFACTOR=0.5",
+      "bbox": [
+        752363,
+        634079,
+        753067,
+        634783
+      ],
+      "downloaded_utc": "2026-12-01T06:48:33+00:00",
+      "response_sha256": "45f3e817a5a4dca08860d4065dfe93e58fed789756ff34530e5e6c808ea4d873",
+      "sha256": "2c362d2f115ddf76a2d06ca38228bee2503eaf5f618a7c2609cf97579911f56d",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-07_752363_634079.npz",
+      "size_bytes": 425480,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-07",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(752363,753067)&SUBSET=y(634783,635487)&SCALEFACTOR=0.5",
+      "bbox": [
+        752363,
+        634783,
+        753067,
+        635487
+      ],
+      "downloaded_utc": "2026-12-01T06:48:39+00:00",
+      "response_sha256": "883d81f88786620a72e74a2aeb3bf8350069b0867c9908580d2c69587c671e46",
+      "sha256": "8040f2f608ae0950b4b13ea9cdf27f7ff5bcef1ee2e22e1f247beda67451e405",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-07_752363_634783.npz",
+      "size_bytes": 374169,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-07",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(752363,753067)&SUBSET=y(635487,636191)&SCALEFACTOR=0.5",
+      "bbox": [
+        752363,
+        635487,
+        753067,
+        636191
+      ],
+      "downloaded_utc": "2026-12-01T06:48:34+00:00",
+      "response_sha256": "88eb29f7b14804e0b5083c7554cc2d4668e5edda47b55058c39c5380bd0afdd1",
+      "sha256": "e83d15deebc2d4998568591b018210975338459d8ed692b77778afd8c0578c56",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-07_752363_635487.npz",
+      "size_bytes": 481177,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-07",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753067,753771)&SUBSET=y(634079,634783)&SCALEFACTOR=0.5",
+      "bbox": [
+        753067,
+        634079,
+        753771,
+        634783
+      ],
+      "downloaded_utc": "2026-12-01T06:48:55+00:00",
+      "response_sha256": "2439556f90b8df54b4666ecf52a67b85d8873a32052c20f1407fd70ca077fa6c",
+      "sha256": "cf310e57274d303f82e86c8a0494787fe5339bbb5c2cd2211b2e1c0bf9a016bf",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-07_753067_634079.npz",
+      "size_bytes": 452154,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-07",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753067,753771)&SUBSET=y(634783,635487)&SCALEFACTOR=0.5",
+      "bbox": [
+        753067,
+        634783,
+        753771,
+        635487
+      ],
+      "downloaded_utc": "2026-12-01T06:48:56+00:00",
+      "response_sha256": "91c33a185525c0ee4881651d90b9a0a83f2d36104ec58207011c9a585d0696f4",
+      "sha256": "11f46ee9da5f18ca42e1ed733a1317d5a40b092149bb92c87a759949ba44030f",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-07_753067_634783.npz",
+      "size_bytes": 496382,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-07",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753067,753771)&SUBSET=y(635487,636191)&SCALEFACTOR=0.5",
+      "bbox": [
+        753067,
+        635487,
+        753771,
+        636191
+      ],
+      "downloaded_utc": "2026-12-01T06:49:01+00:00",
+      "response_sha256": "f96141445b379aef986842e2c3b99fa20cd8771c6f5cbe38faea3b4ae3a42a38",
+      "sha256": "9d7035884f30a14672f74cd6c721b4dc046d1c051921fe6b1d9e9904adcc74eb",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-07_753067_635487.npz",
+      "size_bytes": 442848,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-07",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753771,754475)&SUBSET=y(634079,634783)&SCALEFACTOR=0.5",
+      "bbox": [
+        753771,
+        634079,
+        754475,
+        634783
+      ],
+      "downloaded_utc": "2026-12-01T06:49:12+00:00",
+      "response_sha256": "0f8e8a5042cb7154696b47977771347dd63ccfe93a35cd964132ea1ebbd768c9",
+      "sha256": "2a1ec5493b366dcce9f42dadb412a89aedf08f29e1711007f13c772b563f0ba1",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-07_753771_634079.npz",
+      "size_bytes": 574064,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-07",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753771,754475)&SUBSET=y(634783,635487)&SCALEFACTOR=0.5",
+      "bbox": [
+        753771,
+        634783,
+        754475,
+        635487
+      ],
+      "downloaded_utc": "2026-12-01T06:49:16+00:00",
+      "response_sha256": "523fde33809511e22efad408b5bb8c8120017d9cbd2d38971e6353e0f23a7dea",
+      "sha256": "57e4435b69225e0df3247e3c1363778504a94af507e573ba74add239b762d912",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-07_753771_634783.npz",
+      "size_bytes": 633609,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-07",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(753771,754475)&SUBSET=y(635487,636191)&SCALEFACTOR=0.5",
+      "bbox": [
+        753771,
+        635487,
+        754475,
+        636191
+      ],
+      "downloaded_utc": "2026-12-01T06:49:24+00:00",
+      "response_sha256": "b953ecbaa3c8d9d36b7bd2a9d74b32106a0db4c39877e30db71c29f7d1c21daf",
+      "sha256": "3712f79beaa3749460ab9e327d9746b75696cd544d64f7981569ebdca8dc2458",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-07_753771_635487.npz",
+      "size_bytes": 703522,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-08",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(754411,755115)&SUBSET=y(634783,635487)&SCALEFACTOR=0.5",
+      "bbox": [
+        754411,
+        634783,
+        755115,
+        635487
+      ],
+      "downloaded_utc": "2026-12-01T06:50:14+00:00",
+      "response_sha256": "4cb1829be4a119e33a80b5a0df30c219f69b6a9770a1f55d4e1c57ae591165ad",
+      "sha256": "855f0e08e07a1b4b6cdacc0c577dcefe9be4b58cc137cf4e8483013d3f35d186",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-08_754411_634783.npz",
+      "size_bytes": 559586,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-08",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(754411,755115)&SUBSET=y(635487,636191)&SCALEFACTOR=0.5",
+      "bbox": [
+        754411,
+        635487,
+        755115,
+        636191
+      ],
+      "downloaded_utc": "2026-12-01T06:49:57+00:00",
+      "response_sha256": "48a12dd4d01739ff6e4916c96575ee221a1daa8683fa70746bda2cde365fe5d1",
+      "sha256": "cbf8993012dcdb88ecf04f0973841b0454a4ac9f9de938ce6f2e40ffa229b803",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-08_754411_635487.npz",
+      "size_bytes": 602367,
+      "valid_cells": 495616
+    },
+    {
+      "tile": "dw670-08",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid&SUBSET=x(755115,755819)&SUBSET=y(634079,634783)&SCALEFACTOR=0.5",
+      "bbox": [
+        755115,
+        634079,
+        755819,
+        634783
+      ],
+      "downloaded_utc": "2026-12-01T06:50:31+00:00",
+      "response_sha256": "76c70708523280321fdd16695a8dde867e4582f6fa6cf803d6b85ec77a143ecf",
+      "sha256": "2196f0ef5711b826cce92f8901f1c3966a23453ee237ddb8a118661c2c54799e",
+      "local_path": "Data/raw/gugik/gugik-nmpt-wcs-d67-etap6/dw670-08_755115_634079.npz",
+      "size_bytes": 628347,
+      "valid_cells": 495616
+    }
+  ],
+  "used_by": [
+    "Data/Plans/d67-etap6"
+  ]
+}

@@ -442,3 +442,18 @@ def test_zbierz_logi_warns_about_crash_dumps(tmp_path):
     plan = pw.plan_package(make_build(tmp_path))
     cmd = pw.extras(plan)["Zbierz-logi.cmd"].decode("ascii")
     assert "*.dmp" in cmd and "-NoCrashes" in cmd and "%*" in cmd
+
+
+def test_hidden_offer(tmp_path, assets):
+    build = make_build(tmp_path)
+    snapshot = build / pw.postbuild.ODBL_ASSETS / "Assets"
+    shutil.copytree(assets[0], snapshot)
+    attr = snapshot / pw.ABOUT_RESOURCES.relative_to(pw.REPO / "game/Assets") / "About/attributions.txt"
+    attr.parent.mkdir(parents=True)
+    attr.write_text(f"== OpenStreetMap\n{pw.odbl.ATTRIBUTION}\n{pw.odbl.LICENSE_URL}\n# {pw.ODBL_ZIP}"
+                    f"\n== GUGiK\n{pw.odbl.BDOT_ATTRIBUTION}\n", encoding="utf-8")
+    entries = pw.postbuild.data_manifest(build)
+    (snapshot.parent / pw.postbuild.ODBL_PLAYER_HASH).write_text(pw.postbuild.content_sha256(entries))
+    pw.postbuild.write_build_id(build, entries, SHA)
+    with pytest.raises(ValueError, match="OpenStreetMap section"):
+        pw.navigation_offer(pw.plan_package(build))

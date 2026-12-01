@@ -23,6 +23,7 @@ import shapely
 from shapely import wkb
 
 from fetch_osm import REPO_ROOT, download, load_manifest
+from roadgraph import SPEED_OVERRIDE_TAGS
 
 WORK_CRS = "EPSG:2180"
 # Białystok + ring road/S8/S19 surroundings + the DK65 corridor to Knyszyn (ADR 0203/0204), WGS84
@@ -30,7 +31,8 @@ WORK_CRS = "EPSG:2180"
 # world2-s23 (ADR 0231 ring): west to 22.60 and north to 53.50 - the old box (22.80 / 53.38) cut the tiles `monki`,
 # `monki-e`, `dk65-monki-07`, `tykocin`, `dw671-tykocin-09` (their roads.graph.json came out empty or without DK65).
 # The ring tiles + 600 m span lon 22.740-23.211, lat 53.087-53.426 (EPSG:2180 -> WGS84, computed from regions.py).
-BBOX_WGS84 = (22.60, 53.05, 23.32, 53.50)
+# D67 stages 2-6: tile extents 22.44692..23.36499 E, 53.02855..53.65113 N, rounded outwards.
+BBOX_WGS84 = (22.44, 53.02, 23.37, 53.66)
 
 ROAD_TAGS = (
     "highway", "name", "ref", "lanes", "lanes:forward", "lanes:backward", "maxspeed",
@@ -41,6 +43,7 @@ ROAD_TAGS = (
     "maxaxleload", "maxlength", "maxweight:hgv", "hgv:conditional", "maxgvweightrating:hgv",
     # ADR 0272: shoulder of the carriageway (kept in sync with roadgraph.SHOULDER_TAGS)
     "shoulder", "shoulder:width", "shoulder:surface",
+    *SPEED_OVERRIDE_TAGS,
 )
 AREA_KEYS_LANDUSE = {"industrial", "railway", "commercial", "retail", "farmyard", "construction"}
 POINT_KEYS = {

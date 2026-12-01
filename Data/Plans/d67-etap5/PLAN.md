@@ -10,11 +10,11 @@ Pierwszy szew leży na way 808947563 przy E 776971,0 i N 604291,6. Oś odchyla s
 
 Porównanie granic prostokątów w EPSG:2180 daje co najmniej 20 480 m między nowymi kaflami a etapem 3 DK65 N (para dk8-korycin-16 i dk65-grajewo-02). Do dw671-jasionowka-01 najmniejsza przerwa wynosi 8192 m od dk8-korycin-10. To odległości między obszarami, nie kilometraż drogi. Dla etapu 6 wyznaczyć łącznik po osi DW671 od strony Jasionówki do włączenia w Korycinie, przeciąć go tą samą siatką i wykorzystać już zajęte komórki. Sprawdzić osobno kierunki odnóg, przebieg do DK65 i rzeczywiste przecięcia boków. Bez tego brak podstaw do wpisu route_links między tymi etapami.
 
-## Dane do zamówienia
+## Dane lokalne GUGiK
 
-[Arkusze](arkusze.csv) obejmują NMT 1 m PL-EVRF2007-NH i ortofoto RGB 0,25 m na rdzeń z marginesem 32 m (WORKING_VALUE). Na produkt przypadają 33 unikalne godła, w tym 31 do pozyskania. Zamawiać jednokrotnie każde godło i produkt, uzgodnić rocznik z sąsiednimi arkuszami. Przy geometrii nominalnej sprawdzić godło w skorowidzu dostawcy. [Cache](cache.csv) wiąże obecne pliki z sumami SHA-256 z manifestów. Przeliczono wszystkie sześć sum i potwierdzono zgodność. [Pokrycie](pokrycie.csv) mierzy powierzchnię przecięcia zasięgów z bbox. Maski NoData pozostają do sprawdzenia. Kafle 02 i 03 mają odpowiednio 90,72% i 42,10% NMT, 90,68% i 42,09% ortofoto. Pozostałe 15 ma 0% dla obu produktów. NMPT 1 m dla lasów, dolin i przepraw ująć w zamówieniu uzupełniającym po sprawdzeniu dostępności i rocznika.
+[Arkusze](arkusze.csv) obejmują 33 godła dla każdego produktu. [Cache](cache.csv) przypina po jednym pliku NMT 1 m PL-EVRF2007-NH i ortofoto RGB 0,25 m na godło. Wszystkie NMT pochodzą z 2025 r. Dla ortofoto 32 godła pochodzą z 2024 r., jedno z 2025 r. [Pokrycie](pokrycie.csv) wynosi 100% rdzenia każdego z 17 kafli dla obu produktów. Audyt surowej siatki NMT wraz z marginesem 32 m wykazał zero brakujących węzłów na każdym kaflu. NMPT dla lasów, dolin i przepraw pozostaje osobnym zamówieniem.
 
-[Paczki powiatowe](paczki-powiatowe.csv) uwzględniają rdzeń i otoczenie ±4200 m według PRG. Brakuje BDOT10k, LoD1 2024 i LoD2 2017 dla 2011 (sokólski). Dla 2002 i 2008 istnieją pliki wskazane w manifestach. Przed ingestem skontrolować sumy i kompletność. Lokalna migawka OSM wystarcza do wyznaczenia osi.
+[Paczki powiatowe](paczki-powiatowe.csv) obejmują BDOT10k, LoD1 2024 i LoD2 2017 dla 2002, 2008 i 2011. Potwierdzono sumy SHA-256 i CRC dziewięciu ZIP. Szczegóły odbioru zawiera [raport etapu 5](../../../artifacts/codex-gugik-etap5-s25/WYNIKI.md).
 
 ## Zlecenia i odbiór
 

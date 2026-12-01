@@ -1,0 +1,35 @@
+{
+  "id": "gugik-orto-2025-rgb-0p25-d67-etap5",
+  "name": "gugik-orto-2025-rgb-0p25-d67-etap5",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "ORTO",
+  "region": "d67-etap5",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WFS/Skorowidze",
+  "format": "GeoTIFF",
+  "crs": "EPSG:2180 (PL-1992)",
+  "resolution_m": 0.25,
+  "usage_restriction": "visual reference + alignment QA only; not a game texture (docs/05 §3)",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "Data/Plans/d67-etap5"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/83839/83839_1526382_N-34-95-C-a-2-3.tif",
+      "godlo": "N-34-95-C-a-2-3",
+      "akt_data": "2025-05-27",
+      "akt_rok": "2025",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2026-03-20",
+      "size_bytes": 47563320,
+      "local_path": "Data/raw/gugik/gugik-orto-2025-rgb-0p25-d67-etap5/83839_1526382_N-34-95-C-a-2-3.tif",
+      "sha256": "26d621899b08b0aec3639de251a0230a56bf86663f110d5f29611ad8245b7572",
+      "downloaded_utc": "2026-12-01T06:34:04+00:00"
+    }
+  ]
+}

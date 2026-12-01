@@ -1,0 +1,28 @@
+{
+  "id": "gugik-bdot10k-2011",
+  "name": "gugik-bdot10k-2011",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "BDOT10k",
+  "region": "powiat 2011",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/BDOT/WMS/PobieranieBDOT10k (GetFeatureInfo, layer Powiaty)",
+  "format": "GeoPackage in ZIP",
+  "crs": "EPSG:2180 (PL-1992)",
+  "scale": "1:10 000",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "Data/Plans/d67-etap5",
+    "Data/Plans/d67-etap6"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/20/2011_GPKG.zip",
+      "size_bytes": 141462255,
+      "local_path": "Data/raw/gugik/bdot10k-2011/2011_GPKG.zip",
+      "sha256": "28ca62d0c6fca906bfa0ba76c22b208de501907946f97e37c45d88fed85dae73",
+      "downloaded_utc": "2026-12-01T06:39:06+00:00"
+    }
+  ]
+}

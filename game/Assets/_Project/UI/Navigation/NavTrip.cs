@@ -10,6 +10,8 @@ namespace Game.UI.Navigation
     public sealed class NavTripsData
     {
         public string schema;
+        public string[] requiredTiles;
+        public CargoStage[] stages = Array.Empty<CargoStage>();
         public NavTripData[] trips = Array.Empty<NavTripData>();
 
         public const string ResourcePath = "Nav/nav_trips";
@@ -27,12 +29,35 @@ namespace Game.UI.Navigation
                     if (string.Equals(t.id, id, StringComparison.OrdinalIgnoreCase)) return t;
             return null;
         }
+
+        public bool DeliveryAvailable(NavTripData job, string region, Func<string, bool> tileInBuild)
+        {
+            var required = job.stage == 0 ? requiredTiles : Array.Find(stages ?? Array.Empty<CargoStage>(), s => s.id == job.stage)?.requiredTiles;
+            return job.surveyAccepted && job.tiles != null && job.tiles.Length > 0 &&
+                job.tiles[0] == region && job.goalTile == job.tiles[job.tiles.Length - 1] &&
+                job.joins?.Length == job.tiles.Length - 1 && job.pickupRadiusM > 0 &&
+                job.pickupX > 0 && job.pickupY > 0 && job.goalX > 0 && job.goalY > 0 &&
+                required != null && required.Length > 0 &&
+                Array.TrueForAll(required, id => tileInBuild(id)) &&
+                Array.TrueForAll(job.tiles, id => tileInBuild(id));
+        }
+    }
+
+    [Serializable]
+    public sealed class CargoStage
+    {
+        public int id;
+        public string[] requiredTiles;
     }
 
     [Serializable]
     public sealed class NavTripData
     {
         public string id, label, goalTile;
+        public string cargoPreset;
+        public int stage;
+        public bool surveyAccepted;
+        public double pickupX, pickupY, pickupRadiusM;
         public string[] tiles = Array.Empty<string>();
         public NavTripJoin[] joins = Array.Empty<NavTripJoin>();
         /// <summary>Goal, EPSG:2180 (end of the last tile's control route).</summary>
@@ -81,6 +106,7 @@ namespace Game.UI.Navigation
         }
 
         public readonly string Id, Label;
+        public readonly bool Strict;
         public readonly Leg[] Legs;
         readonly List<string> m_Names = new List<string> { "" };
         readonly Dictionary<string, ushort> m_NameIx = new Dictionary<string, ushort> { { "", 0 } };
@@ -113,8 +139,9 @@ namespace Game.UI.Navigation
         /// Builds the legs of <paramref name="data"/> (tile anchors from <paramref name="anchorOf"/>: tile id -> EPSG:2180
         /// origin; false = tile unknown → trip fails). Graphs load lazily in <see cref="StepPlan"/>.
         /// </summary>
-        public NavTrip(NavTripData data, Func<string, (bool ok, double x, double y)> anchorOf)
+        public NavTrip(NavTripData data, Func<string, (bool ok, double x, double y)> anchorOf, bool strict = false)
         {
+            Strict = strict;
             Id = data.id; Label = string.IsNullOrEmpty(data.label) ? data.id : data.label;
             m_LabelName = Intern(Label);
             int n = data.tiles != null ? data.tiles.Length : 0;
@@ -167,7 +194,9 @@ namespace Game.UI.Navigation
         /// <summary>Sets the current leg (tile the GPS measures in). Legs before it are not shown any more.</summary>
         public void SetCurrent(string regionId)
         {
-            Current = IndexOf(regionId);
+            if (Current >= 0 && Legs[Current].RegionId == regionId) return;
+            Current = m_From + 1 < Legs.Length && Legs[m_From + 1].RegionId == regionId
+                ? m_From + 1 : IndexOf(regionId);
             if (Current >= 0) m_From = Current;
         }
 
@@ -211,9 +240,10 @@ namespace Game.UI.Navigation
             float hd = fromTruck ? headingDeg : leg.EntryHeadingDeg;
             leg.Planner.RelaxTruckLimits = false;
             leg.Planner.Truck = Truck;
+            leg.Planner.StrictCargo = Strict;
             leg.Status = leg.Planner.Plan(start, hd, leg.Exit, leg.Path);
             leg.Relaxed = false;
-            if (leg.Status == PlanStatus.NoPath)
+            if (!Strict && leg.Status == PlanStatus.NoPath)
             {
                 // no legal path inside the tile (OSM truck limit on the corridor road, detour outside the corridor):
                 // plan over the limit with a penalty and say so (ADR 0302)

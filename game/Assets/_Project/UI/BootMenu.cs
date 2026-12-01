@@ -126,35 +126,53 @@ namespace Game.UI
         public const string PrefRegion = "menu.region";
         public const string RegionPrevName = "RegionPrev", RegionNextName = "RegionNext", RegionStartName = "RegionStart";
         public const string RegionStartLabel = "Jedź w tym regionie", RegionMissingLabel = "Region niedostępny w tej wersji gry";
+        const string RegionTransitLabel = "Odcinek tylko do przejazdu";
+        const string PreviousRegionGroupName = "RegionGroupPrev", NextRegionGroupName = "RegionGroupNext";
         IReadOnlyList<BootRegionChoice> m_Regions;
         int m_RegionIndex = -1;
-        Text m_RegionLabel, m_RegionDetail, m_RegionStartText;
+        readonly List<int> m_RegionGroupStarts = new List<int>();
+        int m_RegionGroupIndex;
+        Text m_RegionGroup, m_RegionLabel, m_RegionDetail, m_RegionStartText;
         Button m_RegionStart;
 
         /// <summary>Index of the region shown in the picker (-1 = no picker).</summary>
         public int RegionIndex => m_RegionIndex;
         public BootRegionChoice CurrentRegion => m_RegionIndex >= 0 ? m_Regions[m_RegionIndex] : default;
 
-        /// <summary>First index to show: the stored pick when it is in this APK, else the first region in this APK.</summary>
+        /// <summary>Prefer a saved start, then the first start, then an installed transit tile.</summary>
         public static int InitialRegionIndex(IReadOnlyList<BootRegionChoice> regions, string storedId)
         {
             if (regions == null || regions.Count == 0) return -1;
             int first = -1;
+            int firstTransit = -1;
             for (int i = 0; i < regions.Count; i++)
             {
+                if (regions[i].NoStart && firstTransit < 0) firstTransit = i;
                 if (!regions[i].Available) continue;
                 if (regions[i].Id == storedId) return i;
                 if (first < 0) first = i;
             }
-            return first;
+            return first >= 0 ? first : firstTransit;
         }
 
-        /// <summary>Shows the previous / next region (wraps; greyed regions included so the owner sees what is missing).</summary>
+        int RegionGroupEnd => m_RegionGroupIndex + 1 < m_RegionGroupStarts.Count
+            ? m_RegionGroupStarts[m_RegionGroupIndex + 1] : m_Regions.Count;
+
+        /// <summary>Shows the previous or next region in the selected corridor, including disabled entries.</summary>
         public void StepRegion(int delta)
         {
-            if (m_Regions == null || m_Regions.Count == 0) return;
-            int n = m_Regions.Count;
-            m_RegionIndex = ((m_RegionIndex + delta) % n + n) % n;
+            if (m_RegionGroupStarts.Count == 0) return;
+            int first = m_RegionGroupStarts[m_RegionGroupIndex];
+            m_RegionIndex = first + Wrap(m_RegionIndex - first + delta, RegionGroupEnd - first);
+            RefreshRegion();
+        }
+
+        static int Wrap(int index, int count) => (index % count + count) % count;
+
+        void StepRegionGroup(int delta)
+        {
+            m_RegionGroupIndex = Wrap(m_RegionGroupIndex + delta, m_RegionGroupStarts.Count);
+            m_RegionIndex = m_RegionGroupStarts[m_RegionGroupIndex];
             RefreshRegion();
         }
 
@@ -173,11 +191,14 @@ namespace Game.UI
         {
             if (m_RegionIndex < 0 || m_RegionLabel == null) return;
             var r = m_Regions[m_RegionIndex];
+            int first = m_RegionGroupStarts[m_RegionGroupIndex];
+            if (m_RegionGroup != null)
+                m_RegionGroup.text = string.IsNullOrEmpty(r.Group) ? "Białystok i okolice" : r.Group;
             m_RegionLabel.text = r.Label;
             m_RegionLabel.color = r.Available ? k_Text : k_Muted;
-            m_RegionDetail.text = (m_RegionIndex + 1) + "/" + m_Regions.Count + " · " + r.Detail;
+            m_RegionDetail.text = (m_RegionIndex - first + 1) + "/" + (RegionGroupEnd - first) + " · " + r.Detail;
             m_RegionStart.interactable = r.Available;
-            m_RegionStartText.text = r.Available ? RegionStartLabel : RegionMissingLabel;
+            m_RegionStartText.text = r.Available ? RegionStartLabel : r.NoStart ? RegionTransitLabel : RegionMissingLabel;
             m_RegionStartText.color = r.Available ? k_Text : k_Muted;
         }
 
@@ -186,16 +207,38 @@ namespace Game.UI
             m_Regions = regions;
             m_RegionIndex = InitialRegionIndex(regions, PlayerPrefs.GetString(PrefRegion, ""));
             if (m_RegionIndex < 0) return y;   // no region of the catalog in this APK: no picker
+            m_RegionGroupStarts.Add(0);
+            for (int i = 1; i < regions.Count; i++)
+                if (regions[i].Group != regions[i - 1].Group) m_RegionGroupStarts.Add(i);
+            m_RegionGroupIndex = m_RegionGroupStarts.FindLastIndex(first => first <= m_RegionIndex);
+
             const float arrowW = 96f, rowH = 88f;
+            float bw = ColW - 2f * (arrowW + Gap);
             y -= 8f;
-            Head("HeaderRegion", "WYBIERZ REGION", new Vector2(left, y - 36f));
+            if (m_RegionGroupStarts.Count > 1)
+            {
+                var previous = Button(m_Block, "<", new Vector2(left, y - 36f), new Vector2(arrowW, 36f), 26,
+                    TextAnchor.MiddleCenter, () => StepRegionGroup(-1));
+                previous.name = PreviousRegionGroupName;
+                var nextGroup = Button(m_Block, ">", new Vector2(left + ColW - arrowW, y - 36f), new Vector2(arrowW, 36f), 26,
+                    TextAnchor.MiddleCenter, () => StepRegionGroup(1));
+                nextGroup.name = NextRegionGroupName;
+                m_Nav[0].Add(new[] { previous.GetComponent<Selectable>(), nextGroup.GetComponent<Selectable>() });
+            }
+            if (!string.IsNullOrEmpty(regions[0].Group) || m_RegionGroupStarts.Count > 1)
+            {
+                m_RegionGroup = Label(m_Block, "HeaderRegion", "", 24, TextAnchor.MiddleCenter, k_Text,
+                    new Vector2(left + arrowW + Gap, y - 36f), new Vector2(bw, 36f));
+                m_RegionGroup.font = UiFonts.Strong;
+            }
+            else
+                Head("HeaderRegion", "WYBIERZ REGION", new Vector2(left, y - 36f));
             y -= 44f;
             var prev = Button(m_Block, "<", new Vector2(left, y - rowH), new Vector2(arrowW, rowH), 40, TextAnchor.MiddleCenter, () => StepRegion(-1));
             prev.name = RegionPrevName;
             var next = Button(m_Block, ">", new Vector2(left + ColW - arrowW, y - rowH), new Vector2(arrowW, rowH), 40, TextAnchor.MiddleCenter, () => StepRegion(1));
             next.name = RegionNextName;
             m_Nav[0].Add(new[] { prev.GetComponent<Selectable>(), next.GetComponent<Selectable>() });
-            float bw = ColW - 2f * (arrowW + Gap);
             var box = Rect("RegionBox", m_Block);
             Place(box, new Vector2(left + arrowW + Gap, y - rowH), new Vector2(bw, rowH));
             var bg = box.gameObject.AddComponent<Image>();
@@ -525,16 +568,18 @@ namespace Game.UI
         }
     }
 
-    /// <summary>One region of the start menu's region picker (ADR 0229). <see cref="Available"/> = its scene is in this APK.</summary>
+    /// <summary>One region of the start menu. <see cref="Available"/> indicates that the player can start there.</summary>
     public readonly struct BootRegionChoice
     {
-        public readonly string Id, Label, Detail;
-        public readonly bool Available;
+        public readonly string Id, Label, Detail, Group;
+        public readonly bool Available, NoStart;
         public readonly Action Start;
 
-        public BootRegionChoice(string id, string label, string detail, bool available, Action start)
+        public BootRegionChoice(string id, string label, string detail, bool available, Action start,
+                                string group = null, bool noStart = false)
         {
-            Id = id ?? ""; Label = label ?? Id; Detail = detail ?? ""; Available = available; Start = start;
+            Id = id ?? ""; Label = label ?? Id; Detail = detail ?? ""; Available = available && !noStart; Start = start;
+            Group = group ?? ""; NoStart = noStart;
         }
     }
 }

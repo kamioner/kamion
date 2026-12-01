@@ -38,7 +38,7 @@ Shader "Hidden/Kamion/Display Canvas"
             struct A { float3 pos : POSITION; half4 col : COLOR; float4 uv : TEXCOORD0; };
             struct V { float4 cs : SV_POSITION; half4 col : COLOR; float4 uv : TEXCOORD0; };
 
-            half3 ToLinear(half3 c) { return c <= 0.04045h ? c / 12.92h : pow((c + 0.055h) / 1.055h, 2.4h); }
+            half3 ToLinear(half3 c) { return c <= 0.04045h ? c / 12.92h : pow(abs((c + 0.055h) / 1.055h), 2.4h); }
 
             V vert(A a)
             {

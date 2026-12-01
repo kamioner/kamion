@@ -1,0 +1,17 @@
+{
+  "schema": "truck-sim-pl/authored-maxspeed/1",
+  "entries": [
+    {
+      "id": "dk65-rural-bridge-continuity-d67",
+      "osm_ways": [272699573, 407798961, 58806560, 440562862],
+      "highway": "primary",
+      "ref": "65",
+      "lanes": "2",
+      "bridge": "yes",
+      "kmh": 90,
+      "confidence": "WORKING_VALUE",
+      "reason": "Krótkie mosty na ciągłej, dwukierunkowej DK65 między odcinkami z maxspeed=90 po obu stronach. Lokalne dane nie wskazują tu zmiany strefy ani osobnego limitu mostu. Robocza kontynuacja ogólnego limitu drogi poza zabudową.",
+      "source": "podlaskie-261108.osm.pbf, © OpenStreetMap contributors, ODbL 1.0; artifacts/codex-maxspeed-etap-s25/dk65-kontekst.csv"
+    }
+  ]
+}

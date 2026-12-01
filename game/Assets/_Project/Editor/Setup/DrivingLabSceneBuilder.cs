@@ -36,6 +36,7 @@ namespace Game.Editor.Setup
         const string EnvDir = "Assets/_Project/Environment/DrivingLab";
         const string TexDir = EnvDir + "/Textures";
         const string MeshAssetPath = EnvDir + "/DrivingLab_Meshes.asset";
+        const string HillRampColliderPath = EnvDir + "/HillRampCollider.asset";
         const string VehicleDataPath = "Assets/_Project/Vehicle/Runtime/Resources/" + VehicleDataAsset.DefaultResourcePath + ".asset";
         const string PrefabDir = "Assets/_Project/Vehicle/Runtime/Prefabs";
         public const string PrefabPath = PrefabDir + "/" + GrayboxTractorBuilder.RootName + ".prefab";
@@ -468,7 +469,9 @@ namespace Game.Editor.Setup
             var hill = Group(world, "HillRoad_7pct");
             float L0 = L.HillLength, H = L.HillTopHeight, W = L.HillRoadWidth, P = L.HillPlateau;
             var prof = new[] { new Vector2(0, 0), new Vector2(L0, H), new Vector2(L0, 0) };
-            var ramp = Solid(hill, "Ramp_7pct", MeshGen.Prism(prof, W, 4f, "HillRamp"), new Vector3(L.HillStartX, 0, L.HillZ), asphalt, SurfaceKind.DryAsphalt, true);
+            var ramp = Solid(hill, "Ramp_7pct", MeshGen.Prism(prof, W, 4f, "HillRamp"),
+                new Vector3(L.HillStartX, 0, L.HillZ), asphalt, SurfaceKind.DryAsphalt,
+                meshCollider: true, collisionMesh: SaveHillRampCollider());
             ramp.transform.localRotation = Quaternion.Euler(0f, 90f, 0f); // profile +Z → world +X (east)
             Solid(hill, "Plateau", MeshGen.Slab(new Vector3(P, H, P), 4f, "HillPlateau"), new Vector3(L.HillStartX + L0 + P * 0.5f, H * 0.5f, L.HillZ), concrete, SurfaceKind.Concrete);
             // Barriers (0.5 × 0.9 m) along the ramp edges, following the slope.
@@ -564,7 +567,8 @@ namespace Game.Editor.Setup
             return t;
         }
 
-        static GameObject Solid(Transform parent, string name, Mesh mesh, Vector3 pos, Material mat, SurfaceKind kind, bool meshCollider = false)
+        static GameObject Solid(Transform parent, string name, Mesh mesh, Vector3 pos, Material mat, SurfaceKind kind,
+            bool meshCollider = false, Mesh collisionMesh = null)
         {
             s_Meshes.Add(mesh);
             var go = new GameObject(name);
@@ -572,7 +576,7 @@ namespace Game.Editor.Setup
             go.transform.localPosition = pos;
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             go.AddComponent<MeshRenderer>().sharedMaterial = mat;
-            if (meshCollider) go.AddComponent<MeshCollider>().sharedMesh = mesh;
+            if (meshCollider) go.AddComponent<MeshCollider>().sharedMesh = collisionMesh ?? mesh;
             else go.AddComponent<BoxCollider>(); // size from mesh bounds
             go.AddComponent<GroundSurface>().kind = kind;
             go.isStatic = true;
@@ -657,6 +661,22 @@ namespace Game.Editor.Setup
             go.AddComponent<UniversalAdditionalCameraData>();
             var qa = go.AddComponent<ControlCamera>();
             qa.id = id; qa.note = note; qa.includeDrivingHud = hud; qa.drivingHudTelemetry = telemetry; qa.drivingHudReverseCamera = reverseCam; qa.drivingHudMirrorInsets = mirrorInsets;
+        }
+
+        static Mesh SaveHillRampCollider()
+        {
+            var mesh = MeshGen.RampCollider(L.HillLength, L.HillTopHeight, L.HillRoadWidth);
+            var existing = AssetDatabase.LoadAssetAtPath<Mesh>(HillRampColliderPath);
+            if (existing == null)
+            {
+                AssetDatabase.CreateAsset(mesh, HillRampColliderPath);
+                return mesh;
+            }
+
+            EditorUtility.CopySerialized(mesh, existing);
+            UnityEngine.Object.DestroyImmediate(mesh);
+            EditorUtility.SetDirty(existing);
+            return existing;
         }
 
         static void SaveMeshes()

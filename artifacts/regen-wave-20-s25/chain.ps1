@@ -19,6 +19,7 @@ try {
             $terrain = Get-Content "$waveRoot/Data/Regions/$id/terrain.json" -Raw | ConvertFrom-Json
             if ($terrain.missing_samples -ne 0) { throw "Braki wysokości: $id" }
             Invoke-WaveStep 'check-route' $python @('tools/worldgen/roads/build_world.py','--region',$id,'--check-route') $log
+            Assert-TurnRestrictions $id
             Invoke-WaveBuild $id $waveName $log
             Invoke-WaveStep 'far_field' $python @('tools/worldgen/streetscape/far_field.py','--region',$id) $log
             Invoke-WaveStep 'export-route' $python @('scripts/export-route.py','--region',$id) $log

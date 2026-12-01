@@ -923,8 +923,10 @@ def speed_signs(pl, net, report, codes):
                 continue
             # the limit of the section the sign stands on (a chain spans several OSM ways: MA-007 showed 90 where
             # the way under the sign has maxspeed=70)
-            v = c.section(s, net.sec_list).maxspeed
-            if not v or int(v) == 50:
+            sec = c.section(s, net.sec_list)
+            v = sec.maxspeed
+            # Authored speed fallbacks restore a statutory limit; they are not evidence of a posted B-33.
+            if not v or int(v) == 50 or sec.maxspeed_src == "authored_override":
                 continue
             side = "R" if dn > 0 else "L"
             sgn = -1.0 if side == "R" else 1.0
@@ -934,7 +936,7 @@ def speed_signs(pl, net, report, codes):
             t, _ = c.line.frame(s)
             code = f"B-33_{int(v)}"
             sign_assembly(pl, p, -t * dn, [code], f"rule:maxspeed:{c.id}", sidewalk=w > 0.5,
-                          road_cls=c.section(s, net.sec_list).cls)
+                          road_cls=sec.cls)
             codes.add(code)
             n += 1
     report["speed_signs"] = n
@@ -1049,15 +1051,19 @@ def direction_boards(pl, net, graph_attrs, report, boards):
     for c in net.chains:
         if c.meta.get("absorbed"):
             continue
-        sec = c.section(c.t_a + 1, net.sec_list)
+        fwd = (c.dirn > 0).mean() >= 0.5
+        entry = c.node_a if fwd else c.node_b
+        if net.nodes[entry]["boundary"]:
+            continue                        # an OSM way cut by the tile seam is already signed at its actual start
+        start = c.t_a + 1 if fwd else c.length - c.t_b - 1
+        sec = c.section(start, net.sec_list)
         if not sec.highway.endswith("_link") or not sec.oneway:
             continue
         a = graph_attrs.get(sec.edge_id, {})
         dest = (a.get("destination") or {}).get("v")
         if not dest:
             continue
-        ref = (a.get("ref") or {}).get("v") or ""
-        fwd = (c.dirn > 0).mean() >= 0.5
+        refs = SG.direction_refs(a)
         s = c.t_a + 6 if fwd else c.length - c.t_b - 6
         if not (0 < s < c.length):
             continue
@@ -1067,8 +1073,7 @@ def direction_boards(pl, net, graph_attrs, report, boards):
         side = "R" if fwd else "L"
         kind, h, w, ext = side_surface_offset(c, side, s)
         t, _ = c.line.frame(s)
-        key = f"E-2_{_h(dest + ref) % 100000:05d}"
-        refs = [r.strip() for r in ref.split(";") if r.strip()]
+        key = f"E-2_{_h(dest + ';'.join(refs)) % 100000:05d}"
         from . import brand_filter as BF
         names, _dropped = BF.neutral_destinations([x.strip() for x in dest.split(";") if x.strip()])
         if not names:                       # ADR 0236: no company / brand on a board (as signs_route._arm_label)

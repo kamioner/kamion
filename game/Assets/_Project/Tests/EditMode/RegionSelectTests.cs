@@ -31,6 +31,25 @@ namespace Game.Tests
 
         static RegionCatalog Test() => RegionCatalog.Parse(TestCatalog);
 
+        [Test]
+        public void Parse_StageMenuTextAndTransitKeepLegacyCatalogCompatible()
+        {
+            const string json = @"{""schema"":""truck-sim-pl/region-catalog/1"",""regions"":[
+                {""id"":""existing"",""label"":""Mońki"",""group"":""Mońki""},
+                {""id"":""dw669-bacieczki"",""label"":""DW669 — Bacieczki"",""group"":""DW669"",
+                 ""description"":""Ul. Narodowych Sił Zbrojnych"",""stage"":1},
+                {""id"":""dk65-grajewo-06"",""label"":""DK65 — za Downarami"",""group"":""DK65"",
+                 ""description"":""Krótki odcinek przed zjazdem na DW670"",""stage"":3,""noStart"":true}]}";
+            var regions = RegionCatalog.Parse(json).regions;
+            Assert.AreEqual("", regions[0].MenuGroup);
+            Assert.AreEqual("Etap 1 · DW669", regions[1].MenuGroup);
+            Assert.AreEqual("DW669 — Bacieczki", regions[1].label);
+            Assert.AreEqual("Ul. Narodowych Sił Zbrojnych", regions[1].description);
+            Assert.IsFalse(regions[1].noStart);
+            Assert.AreEqual("Etap 3 · DK65", regions[2].MenuGroup);
+            Assert.IsTrue(regions[2].noStart);
+        }
+
         static List<string> Resolve(RegionCatalog c, string spec, List<string> errors = null) => c.Resolve(spec, errors ?? new List<string>());
 
         // ------------------------------------------------------------------ -regions parsing

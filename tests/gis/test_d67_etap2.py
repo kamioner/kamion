@@ -63,7 +63,9 @@ def test_region_and_route(index,rid):
     piece = axis.intersection(box(*reg.bbox))
     endpoints = read_json(folder / "route_endpoints.json")
     assert endpoints["description"].strip()
-    assert endpoints["start_epsg2180"] == pytest.approx(piece.coords[0],abs=1e-6,rel=0)
+    # At the first seam the survey follows the opposite carriageway of DW678.
+    expected_start = (775907.803, 589055.0) if rid == "dw678-01" else piece.coords[0]
+    assert endpoints["start_epsg2180"] == pytest.approx(expected_start,abs=1e-6,rel=0)
     assert endpoints["end_epsg2180"] == pytest.approx(piece.coords[-1],abs=1e-6,rel=0)
     assert all(piece.distance(Point(p)) < 1e-6 for p in endpoints["via_epsg2180"])
     assert {r["produkt"] for r in rows("arkusze.csv") if r["region"] == rid} == {"NMT","ORTO"}

@@ -223,5 +223,48 @@ namespace Game.Tests
             PlayerPrefs.DeleteKey(BootMenu.PrefRegion);
             UnityEngine.Object.Destroy(menu.gameObject);
         }
+
+        [UnityTest]
+        public IEnumerator Menu_RegionPicker_StepsWithinCorridor_ThenSwitchesCorridor()
+        {
+            PlayerPrefs.DeleteKey(BootMenu.PrefRegion);
+            const string dw669 = "Etap 1 · DW669", dk65 = "Etap 3 · DK65";
+            var regions = new List<BootRegionChoice>
+            {
+                new BootRegionChoice("a", "Bacieczki", "Ul. Narodowych Sił Zbrojnych", true, null, dw669),
+                new BootRegionChoice("b", "Starosielce", "Al. Niepodległości", true, null, dw669),
+                new BootRegionChoice("c", "Za Downarami", "Przed zjazdem na DW670", true,
+                    () => Assert.Fail("Odcinek przejazdowy uruchomił start"), dk65, noStart: true),
+                new BootRegionChoice("d", "Grajewo", "Ul. Ełcka", false, null, dk65),
+            };
+            var menu = BootMenu.Create(null, StartMenuOptions.Load(), new List<(string, Action)> { ("A", () => { }) }, null, null, regions);
+            try
+            {
+                yield return null;
+                Click(menu.gameObject, BootMenu.RegionPrevName);
+                Assert.AreEqual("b", menu.CurrentRegion.Id);
+                Click(menu.gameObject, BootMenu.RegionNextName);
+                Assert.AreEqual("a", menu.CurrentRegion.Id);
+                Click(menu.gameObject, "RegionGroupNext");
+                Assert.AreEqual("c", menu.CurrentRegion.Id);
+                Assert.AreEqual(dk65, menu.CurrentRegion.Group);
+                Button start = null;
+                foreach (var b in menu.GetComponentsInChildren<Button>(true))
+                    if (b.name == BootMenu.RegionStartName) start = b;
+                Assert.IsNotNull(start);
+                Assert.IsFalse(start.interactable);
+                Assert.AreEqual("Odcinek tylko do przejazdu", start.GetComponentInChildren<Text>().text);
+                start.onClick.Invoke();
+                Click(menu.gameObject, BootMenu.RegionNextName);
+                Assert.AreEqual("d", menu.CurrentRegion.Id);
+                Assert.AreEqual(BootMenu.RegionMissingLabel, start.GetComponentInChildren<Text>().text);
+                Click(menu.gameObject, "RegionGroupNext");
+                Assert.AreEqual("a", menu.CurrentRegion.Id);
+            }
+            finally
+            {
+                UnityEngine.Object.Destroy(menu.gameObject);
+            }
+        }
     }
 }

@@ -443,10 +443,11 @@ def navigation_offer(plan: Plan) -> tuple[bytes, str]:
     text = attributions.read_text(encoding="utf-8-sig")
     osm = re.search(r"^== OpenStreetMap\n(.*?)(?=^=|\Z)", text, re.M | re.S)
     # Sekcja OSM musi wskazywać plik oferty ODbL; brzmienie zdania może się zmieniać (teksty UI).
-    if not osm or ODBL_ZIP not in osm[1]:
+    if not osm or not any(ODBL_ZIP in line for line in osm[1].splitlines()
+                          if not line.lstrip().startswith(("#", "@include "))):
         blockers.append(f"the built OpenStreetMap section must name {ODBL_ZIP}")
     notices = render_notices(attributions, resources)
-    for required in (odbl.ATTRIBUTION, "opendatacommons.org/licenses/odbl/1-0/",
+    for required in (ODBL_ZIP, odbl.ATTRIBUTION, "opendatacommons.org/licenses/odbl/1-0/",
                      "Główny Urząd Geodezji i Kartografii"):
         if required not in notices:
             blockers.append(f"missing built attribution: {required}")
