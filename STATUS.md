@@ -1093,3 +1093,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-suprasl-s25 · wynik końcowy
 - Obejrzano 42 pary PNG w Unity High clear i overcast. GIS 129/129 w 75,43 s, w tym cztery wymagane bramki budżetowe. EditMode Win64 1/1. Slot heavy zwolniony. Raport i dowody w `artifacts/codex-hero-fix-suprasl-s25`.
 - Następny krok lidera: `git log --oneline f1b30b290..codex-hero-fix-suprasl-s25`, a po integracji odebrać pełne kafle w `pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -Lighting clear` oraz `-Lighting overcast`.
+
+## codex-hero-suchowola-s25 · pomiar
+- Wyodrębniono obrys BDOT10k i powierzchnie LoD2 kościoła. LoD1 ma 15,58 m, kalenica nawy 19,14 m, wierzchołki LoD2 30,43 i 30,57 m. Zdjęcia pokazują wyższe murowane trzony wież niż powierzchnie surowego LoD2.
+- Następny krok po opracowaniu bryły: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/make_suchowola.py`.
