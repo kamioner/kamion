@@ -905,3 +905,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-review-morning2-s25 — zakres
 - Ustalono 7 scaleń wymienionych w zleceniu, od `7fa16c9f9` do `a6f7804bd`. Stan źródeł review: `0f3585049`.
 - Następny krok: `git diff "39b08d229^1" 39b08d229 -- tests/gis`.
+
+## codex-review-morning2-s25 — reprodukcje
+- Odtworzono niepełne odciski fal, kolejność renderu `before`, zapis katalogu z pustymi scenami i przenikanie modyfikacji między odczytami cache.
+- Potwierdzono 99,462592% pokrycia way 224157807 przez obrys BDOT w Radulach. Zestaw łączny GIS: 122 PASS, 1 SKIP.
+- Następny krok: `Get-Content artifacts/codex-review-morning2-s25/budzety.txt`.
