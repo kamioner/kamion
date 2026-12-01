@@ -11,7 +11,7 @@ Re-fetch (also to grow the AOI for a new region):
     uv run --project tools/worldgen python tools/worldgen/powiaty.py --fetch [--aoi 740000 575000 800000 635000]
     uv run --project tools/worldgen python tools/worldgen/powiaty.py --report        # every region: tile + ring
 
-A bbox that leaves the AOI raises (never a silent "no powiat").
+A bbox outside the AOI requires coverage by the checked local BDOT10k PRG supplement.
 """
 
 from __future__ import annotations

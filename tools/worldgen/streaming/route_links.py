@@ -318,11 +318,14 @@ def _ends(rid: str, regions: Path, links: list[dict], destination: str = "any"):
 
 
 def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
+    paths = c.get("paths")
+    if paths is not None and (not isinstance(paths, list) or len(paths) != len(c["tiles"])):
+        raise ValueError(f"corridor {c['id']}: paths must give one route or link:<id> per tile visit")
     present, missing = [], []
     for rid in c["tiles"]:
         (missing if missing or rid not in tiles else present).append(rid)
     joins = []
-    for a, b in zip(present, present[1:]):
+    for index, (a, b) in enumerate(zip(present, present[1:])):
         side, seam = TG.side_of(tiles[a], tiles[b])
         dest = c.get("destination", "any")
         _, exits = _ends(a, regions, links, dest)
@@ -330,9 +333,13 @@ def corridor(c: dict, tiles: dict, links: list[dict], regions: Path) -> dict:
         best = None
         for ka, pa in exits:
             for kb, pb in entries:
+                if paths is not None and [ka, kb] != paths[index:index + 2]:
+                    continue
                 d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
                 if best is None or d < best[0]:
                     best = (d, ka, kb, pa)
+        if best is None:
+            raise ValueError(f"corridor {c['id']}: no route/link join between {a} and {b} at visit {index + 1}")
         d, ka, kb, pa = best
         joins.append({"from": a, "to": b, "side": side or "", "seamM": round(seam, 3), "exit": ka, "entry": kb,
                       "x": round(pa[0], 3), "y": round(pa[1], 3), "gapM": round(d, 3)})

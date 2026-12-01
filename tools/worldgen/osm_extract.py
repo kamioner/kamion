@@ -24,6 +24,7 @@ from shapely import wkb
 
 from fetch_osm import REPO_ROOT, download, load_manifest
 from roadgraph import SPEED_OVERRIDE_TAGS
+from sources import atomic_output
 
 WORK_CRS = "EPSG:2180"
 # Białystok + ring road/S8/S19 surroundings + the DK65 corridor to Knyszyn (ADR 0203/0204), WGS84
@@ -144,15 +145,8 @@ def load_layers() -> dict[str, gpd.GeoDataFrame]:
     else:
         print(f"[osm_extract] parsing {pbf.name} (one-off, cached afterwards)")
         raw = _parse(pbf)
-        from tempfile import NamedTemporaryFile
-
-        with NamedTemporaryFile(dir=cache.parent, delete=False) as stream:
-            tmp = Path(stream.name)
+        with atomic_output(cache) as temp, temp.open("wb") as stream:
             pickle.dump(raw, stream)
-        try:
-            tmp.replace(cache)
-        finally:
-            tmp.unlink(missing_ok=True)
     out = {}
     for name, recs in raw.items():
         gdf = gpd.GeoDataFrame(recs, geometry="geometry", crs="EPSG:4326")

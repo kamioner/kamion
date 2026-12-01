@@ -895,3 +895,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Dodano wspólną kolejkę fal 20–24, bramki offline, odciski, kontrolę korytarzy, rozdzielenie pilota i publikacji. PRG z lokalnej warstwy BDOT10k uzupełnia 36 z 38 brakujących pierścieni; dwa w Grajewie wymagają danych.
 Następny krok: pwsh -NoProfile -File artifacts/regen-wave-21-s25/chain.ps1 -PilotAccepted -WhatIf
+
+Dodano testy regresji dla przerwanego korytarza, masek ORTO, PRG i audytu zakazów. Zapisano zależności w README fal. Audyt wejść wykrył dwa brakujące arkusze NMT etapu 3 i 10 brakujących plików CC0.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_preflight.py tests/gis/test_effective_graph_readers.py

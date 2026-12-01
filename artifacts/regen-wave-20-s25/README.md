@@ -1,20 +1,25 @@
 # Fala 20 · DW678 od Krywlan do Łupianki Starej
 
-Podgląd z katalogu głównego worktree przygotowawczego lub wykonawczego:
+Po odbiorze fali 19 zintegruj jej wpisy katalogu, grafy i trasy. Współdzielony `derived` musi zawierać GLB zgodne z manifestami Krywlan i `dw669-wiadukt`. [Inwentarz etapu 2](../../Data/Plans/d67-etap2/cache.csv) zawiera przypięcia lokalnych arkuszy wymagane już przez `prepare`.
 
 ```powershell
 $w = './artifacts/regen-wave-20-s25'
-foreach ($s in 'prepare','chain','reimport','final') {
-    & "$w/$s.ps1" -WhatIf
-}
+& "$w/prepare.ps1" -Wave19Accepted -WhatIf
+& "$w/chain.ps1" -WhatIf
+& "$w/reimport.ps1" -Tile dw678-01 -WhatIf
+& "$w/final.ps1" -WhatIf
+& "$w/final.ps1" -VisualAccepted -WhatIf
 ```
 
-**Warunki startu.** Lider odbiera falę 19, integruje jej trasy i katalog oraz dane z `codex-gugik-etap2-s25`. W osobnym worktree na gałęzi `regen-wave-20-s25` zapewnia dostęp do gotowych GLB i tras Krywlan i Wiaduktu, źródeł GUGiK i współdzielonego derived. Sprawdzić roczniki, NoData, zgodność wysokości po obu stronach granic oraz paczki powiatu 2013 dla tła. Tabele arkuszy i paczek w Data/Plans/d67-etap2 muszą odzwierciedlać rzeczywisty cache. Pakiet korzysta ze śledzonych funkcji fal 18 i 19 w bieżącym checkoutcie oraz z wgpy.cmd.
+[Wspólna procedura wykonania i odbioru](#wykonanie-fal-2024). Na 14 szwach sprawdź właściwe jezdnie i łącznice obu kierunków. Zachowaj przejazd DW669 na Wiadukcie. Dla DW678 sprawdź przejazd między granicą wschodnią i południową oraz powrót, aż do mety w `dw678-13`.
 
-1. Po odbiorze uruchomić `& "$w/prepare.ps1" -Wave19Accepted`. Przełącznik jest potwierdzeniem lidera. Skrypt sprawdza statusy GUGiK, importuje dwa kafle dojazdowe i zapisuje bazowe PNG High clear/overcast. Obejrzeć kadry przy obu granicach Wiaduktu.
-2. Uruchomić `& "$w/chain.ps1"`. Po odbiorze należy dostarczyć Data/Plans/d67-etap2/cache.csv z kolumnami manifest,godlo,local_path,sha256 według formatu etapu 1. Skrypt sprawdza wszystkie regionalne manifesty i wykonuje build_region --offline-index dla każdego z 13 nowych kafli, następnie build_world z otoczeniem, far_field, eksport trasy, KNAV, fidelity i import Low+High. Pierwszy udany import daje kadry bazowe nowego kafla. Polecenia wykonywać po kolei na pierwszym planie. Slot heavy i blokadę Unity obsługują funkcje pakietu. Po błędzie poprawić przyczynę i powtórzyć chain. Znaczniki ukończonych kafli są w run/tiles.
-3. Na gotowych grafach zmierzyć kierunkowe wloty i wyloty dla 14 wierszy szwy.csv. Uzupełnić links i corridors w Data/Streaming/route_links.yaml. Zachować trasę DW669 na Wiadukcie. Dla DW678 sprawdzić przejazd od wschodniej do południowej krawędzi i powrót, właściwe jezdnie i łącznice. Odebrać przejazd zestawem w obu kierunkach aż do mety wewnątrz dw678-13. Współrzędne planu pochodzą z osi nieskierowanej.
-4. Poprawki geometrii zapisać jako authored_overrides, odtworzyć odpowiednie GLB pod slotem heavy i wywołać np. `& "$w/reimport.ps1" -Tile dw678-01`. Bez -Tile skrypt ponawia import 13 kafli.
-5. Uruchomić `& "$w/final.ps1"`. Sprawdzić eksport katalogu, linki, graf, raport szwów i cztery testy GIS. Porównać before/after dla tych samych kamer w obu pogodach, na dojazdach i obiektach inżynierskich. Raport szwów, logi i PNG trafiają do głównego artifacts/regen-wave-20-s25. Po odbiorze wszystkich 14 przejść wykonać próbny player przez `pwsh scripts/build-windows.ps1 -Slot -RegionsFile Data/build_regions.d67-etap2.json`.
+## Wykonanie fal 20–24
 
-Po każdym kroku dopisać wynik i następną komendę do STATUS.md oraz zatwierdzić WIP na gałęzi wykonawczej.
+Kolejność zależności to **19 → 20 → 21 → 24**. Fale **22 i 23** mają kotwice z wcześniejszej sieci i niezależne kolejki. Można je odbierać przed falą 24 lub po niej. Uruchamiaj po jednej fali, na jej gałęzi wykonawczej. Scalanie wykonuje lider. Przy każdej integracji przenieś śledzone grafy, trasy, manifesty i katalog, zachowując zgodne GLB we współdzielonym `derived`.
+
+1. Wykonaj `prepare` ze wskazanym przełącznikiem, bez `-WhatIf`. Bramka sprawdza zintegrowane etapy, przypięcia GUGiK i OSM, zasięg PRG dla rdzenia oraz pierścienia i lokalne CC0. Kotwice muszą mieć komplet obu wariantów GLB, SHA zgodne z manifestem i gotową trasę. `prepare` zapisuje bazowe PNG kotwic w High clear i overcast.
+2. Wykonaj `chain` na pierwszym planie. Kolejka odtwarza lokalne indeksy, generuje grafy i wysokości dla całej bieżącej fazy, sprawdza NoData i relacje OSM, a potem buduje siatki nowych kafli i gotowych sąsiadów po obu stronach szwów. Następnie eksportuje wspólną trasę kontrolną, KRTG/KNAV, wykonuje import Low+High i zapisuje bazowe kadry z pierwszych importów. W `run/` zapisuje odciski wejść, grafów sąsiadów, produktów i scen. Do regeneracji po zmianie `authored_overrides` użyj ponownie `chain`. Polecenie `reimport -Tile` służy do ponownego importu aktualnego świata, w tym przebudowanych kotwic.
+3. Na gotowych grafach i siatkach przejedź oba kierunki i uzupełnij `Data/Streaming/route_links.yaml`. Korytarz może wskazać `paths` równoległe do `tiles`, po jednej wartości `route` lub `link:<id>` na wizytę. Użyj tego pola, gdy kafel występuje ponownie albo ma kilka przejazdów. Oś z planu jest punktem odniesienia, a oba końce pasa muszą leżeć na tym samym szwie. Tolerancja 8 m od osi planu to `WORKING_VALUE`. Przejrzyj wysokości i geometrię w GLB, szczególnie przy zmianie rocznika NMT.
+4. Wykonaj `final`. Przed renderem sprawdza korytarze swojej fali, wymaganych zależności oraz etapów już zintegrowanych w katalogu, raport szwów i cztery zestawy testów GIS. Obejrzyj PNG tych samych kamer w `before`, `after-none` i `after-neighbours` w High clear i overcast. Po odbiorze użyj `final -VisualAccepted`, który sprawdzi odciski dowodów i opublikuje katalog, graf i linki. Raporty i PNG trafiają do głównego `artifacts/regen-wave-XX-s25`. Po odbiorze wykonaj próbę playera z odpowiednim `Data/build_regions.d67-etap*.json`.
+
+Wspólna blokada serializuje operacje fal 20–24. Slot heavy obejmuje generatory i Unity. Zapas 40 GiB i szacunek co najmniej 2 GiB na większy zapis to `WORKING_VALUE`. Przy istniejących produktach skrypt powiększa szacunek zgodnie z ich rozmiarem. Zaplanuj osobne okno dla starszych kolejek korzystających z tych samych danych. Po każdym kroku dopisz wynik i następną komendę do `STATUS.md` oraz zatwierdź WIP.

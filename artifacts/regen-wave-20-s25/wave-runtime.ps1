@@ -1,14 +1,21 @@
 # Wspólna kolejka fal 20–24, ze wspólną blokadą dla cache i derived.
 function Enter-RegionalWave {
     Initialize-WaveRuntime
-    $env:KAMION_OFFLINE = '1'
     $folder = "$mainRoot/artifacts/locks"
     [IO.Directory]::CreateDirectory($folder) | Out-Null
     try {
-        [IO.File]::Open("$folder/regional-waves.lock", 'OpenOrCreate', 'ReadWrite', 'None')
+        $guard = [IO.File]::Open("$folder/regional-waves.lock", 'OpenOrCreate', 'ReadWrite', 'None')
     } catch [IO.IOException] {
         throw 'Dane współdzielone zajęte przez inną falę. Ponów po jej zakończeniu.'
     }
+    $script:previousWaveOffline = $env:KAMION_OFFLINE
+    $env:KAMION_OFFLINE = '1'
+    $guard
+}
+
+function Exit-RegionalWave($Guard) {
+    $env:KAMION_OFFLINE = $script:previousWaveOffline
+    $Guard.Dispose()
 }
 
 function Assert-WaveDisk([string]$Phase, [string]$Id) {
@@ -78,20 +85,28 @@ function Render-WaveTile([string]$Id, [string]$Phase, [string]$Neighbours = 'non
     }
 }
 
+function Test-WaveBaseline([string]$Id) {
+    try {
+        foreach ($light in 'clear','overcast') { $null = Get-WaveCameraSet $Id before $light }
+        $true
+    } catch { $false }
+}
+
 function Invoke-RegionalPrepare {
     $guard = Enter-RegionalWave
     try {
         Assert-WaveDisk 'prepare'
         $selected = if ($pilotTiles.Count) { $pilotTiles } else { $tiles }
         Assert-WaveInputs $selected
-        if (Test-WaveStamp "$stateDir/prepare.done" 'prepare' ($tiles + $anchors)) { return }
+        $current = Test-WaveStamp "$stateDir/prepare.done" 'prepare' ($tiles + $anchors)
         foreach ($id in $anchors) {
+            if ($current -and (Test-WaveBaseline $id)) { continue }
             Assert-WaveDisk 'bazowy import' $id
             Import-Tile $id
             Render-WaveTile $id before
         }
         Set-WaveStamp "$stateDir/prepare.done" (Get-WaveStamp 'prepare' ($tiles + $anchors))
-    } finally { $guard.Dispose() }
+    } finally { Exit-RegionalWave $guard }
 }
 
 function Assert-RegionalTile([string]$Id) {
@@ -122,8 +137,7 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
         Invoke-WavePreflight 'counties' $existing
         Invoke-WavePreflight 'restrictions' $existing
         foreach ($id in ($existing | Where-Object { $_ -notin $anchors })) {
-            if (!(Test-Path "$evidenceDir/vqa/before/$id/clear/cameras.txt") -or
-                !(Test-Path "$evidenceDir/vqa/before/$id/overcast/cameras.txt")) {
+            if (!(Test-WaveBaseline $id)) {
                 Assert-WaveDisk 'bazowy import sąsiada' $id
                 Import-Tile $id
                 Render-WaveTile $id before
@@ -166,14 +180,19 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
             Set-WaveStamp "$stateDir/tiles/$id.world" (Get-WaveStamp 'world' @($id))
         }
         foreach ($id in $worlds) {
-            if (Test-WaveStamp "$stateDir/tiles/$id.done" 'tile' @($id)) { continue }
-            Assert-WaveDisk 'import Low+High' $id
-            Import-Tile $id
-            if ($id -in $Selected) { Render-WaveTile $id before }
-            Set-WaveStamp "$stateDir/tiles/$id.done" (Get-WaveStamp 'tile' @($id))
+            $current = Test-WaveStamp "$stateDir/tiles/$id.done" 'tile' @($id)
+            if (!$current) {
+                Assert-WaveDisk 'import Low+High' $id
+                Import-Tile $id
+            }
+            if ($id -in $Selected -and !(Test-WaveBaseline $id)) {
+                Assert-WaveDisk 'bazowy visual-qa' $id
+                Render-WaveTile $id before
+            }
+            if (!$current) { Set-WaveStamp "$stateDir/tiles/$id.done" (Get-WaveStamp 'tile' @($id)) }
         }
         Set-WaveStamp "$stateDir/rebuilt.txt" ($worlds -join "`n")
-    } finally { $guard.Dispose() }
+    } finally { Exit-RegionalWave $guard }
 }
 
 function Invoke-RegionalReimport([string[]]$Selected) {
@@ -189,7 +208,7 @@ function Invoke-RegionalReimport([string[]]$Selected) {
             Import-Tile $id
             Set-WaveStamp "$stateDir/tiles/$id.done" (Get-WaveStamp 'tile' @($id))
         }
-    } finally { $guard.Dispose() }
+    } finally { Exit-RegionalWave $guard }
 }
 
 function Get-WaveCameraSet([string]$Id, [string]$Phase, [string]$Light) {
@@ -256,7 +275,8 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
         if ($report.main.summary.fail_rows -ne 0) { throw "Niezaliczone szwy. Zobacz $evidenceDir/seams.md." }
         Invoke-WaveStep 'budżety' $python @('-m','pytest','-q','tests/gis/test_budget_0221.py',
             'tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py') $log
-        $qaTiles = @($anchors + $tiles | Sort-Object -Unique)
+        $qaTiles = $worlds
+        $graphTiles = (Get-Content -LiteralPath $stagedGraph -Raw | ConvertFrom-Json).tiles
         $resources = @($stagedLinks, $stagedGraph)
         $backup = @{}
         foreach ($file in $resources) {
@@ -283,6 +303,11 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
                     Assert-WaveDisk 'visual-qa' $id
                     $neighbours = @(($seams | Where-Object z -CEQ $id).do +
                                     ($seams | Where-Object do -CEQ $id).z | Where-Object { $_ } | Sort-Object -Unique)
+                    if (!$neighbours.Count) {
+                        $neighbours = @(($graphTiles | Where-Object id -CEQ $id).neighbors.id |
+                            Where-Object { $_ -in $worlds } | Sort-Object -Unique)
+                    }
+                    if (!$neighbours.Count) { throw "Brak zaimportowanego sąsiada do pary visual-QA: $id" }
                     Render-WaveTile $id 'after-none'
                     Render-WaveTile $id 'after-neighbours' ($neighbours -join ',')
                 }
@@ -296,5 +321,5 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
                 if ($VisualAccepted) { [IO.File]::WriteAllBytes($catalog, $catalogBytes) }
             }
         }
-    } finally { $guard.Dispose() }
+    } finally { Exit-RegionalWave $guard }
 }

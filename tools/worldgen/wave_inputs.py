@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .sources import REPO_ROOT, sha256_of
+    from .sources import REPO_ROOT, atomic_output, sha256_of
 else:
-    from sources import REPO_ROOT, sha256_of
+    from sources import REPO_ROOT, atomic_output, sha256_of
 
 
 def rows(path):
@@ -84,9 +84,8 @@ def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
             continue
         if not write:
             raise ValueError(f"Brak lub niezgodny indeks regionalny: {dest}")
-        tmp = dest.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-        tmp.replace(dest)
+        with atomic_output(dest) as tmp:
+            tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":

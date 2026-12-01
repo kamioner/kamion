@@ -30,12 +30,29 @@ def require(path):
     return path
 
 
-def anchor_files(tile):
+def anchor_files(tile, *, verify=False):
     region = REGIONS / tile
-    require(region / "roads.graph.json")
-    require(region / "route_start.json")
+    graph = require(region / "roads.graph.json")
+    route = require(region / "route_start.json")
     require(DERIVED / tile / "world/chunk_0_0.glb")
     require(DERIVED / tile / "world/chunk_0_0.low.glb")
+    if not verify:
+        return
+    data = read(route)
+    if data["region"] != tile or len(data["points_en"]) < 2:
+        raise ValueError(f"{tile}: niekompletna trasa kotwicy")
+    manifest = read(require(region / "generated/world_manifest.json"))
+    if manifest["sources_sha256"].get("roads.graph.json") != sha256_of(graph):
+        raise ValueError(f"{tile}: GLB z innego grafu; zintegruj spójne dane kotwicy")
+    if not manifest["chunks"]:
+        raise ValueError(f"{tile}: pusty manifest GLB")
+    for chunk in manifest["chunks"]:
+        for item in (chunk, chunk.get("low")):
+            if not isinstance(item, dict):
+                raise ValueError(f"{tile}: brak wariantu Low w manifeście GLB")
+            file = require(ROOT / item["file"])
+            if file.stat().st_size != item["bytes"] or sha256_of(file) != item["sha256"]:
+                raise ValueError(f"{tile}: GLB niezgodny z manifestem: {file.name}")
 
 
 def dependencies(stages, anchors):
@@ -46,7 +63,7 @@ def dependencies(stages, anchors):
             if accepted.get(tile) != stage:
                 raise ValueError(f"Zintegruj odebrany etap {stage}: brak wpisu katalogu dla {tile}")
     for tile in anchors:
-        anchor_files(tile)
+        anchor_files(tile, verify=True)
 
 
 def counties(tiles):

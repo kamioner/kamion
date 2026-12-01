@@ -15,6 +15,8 @@ OPPOSITE = {"N": "S", "S": "N", "E": "W", "W": "E"}
 
 
 def matches(joins, plan, tiles, endpoints):
+    if not plan:
+        return False
     last_entry = None
     visits = defaultdict(set)
     for join, (a, b, points) in zip(joins, plan, strict=True):
@@ -23,10 +25,11 @@ def matches(joins, plan, tiles, endpoints):
             return False
         if not 0 <= join["gapM"] <= tg.PORTAL_TOL_M:
             return False
-        if last_entry is not None:
-            if last_entry != join["exit"] or last_entry in visits[a]:
-                return False
-            visits[a].add(last_entry)
+        if last_entry is not None and last_entry != join["exit"]:
+            return False
+        if join["exit"] in visits[a]:
+            return False
+        visits[a].add(join["exit"])
         p = endpoints[a][1].get(join["exit"])
         q = endpoints[b][0].get(join["entry"])
         if p is None or q is None or math.dist(p, q) > tg.PORTAL_TOL_M:
@@ -36,7 +39,7 @@ def matches(joins, plan, tiles, endpoints):
         if not any(max(math.dist(p, point), math.dist(q, point)) <= AXIS_TOL_M for point in points):
             return False
         last_entry = join["entry"]
-    return True
+    return last_entry not in visits[b]
 
 
 def audit(stage, data, tiles=None, regions=links.REGIONS):
@@ -45,6 +48,8 @@ def audit(stage, data, tiles=None, regions=links.REGIONS):
     for row in rows(plan):
         points = [tuple(map(float, s.split())) for s in row["przecięcia_EPSG2180"].split("/")]
         groups[row.get("korytarz", str(stage))].append((row["z"], row["do"], points))
+    if not groups:
+        raise ValueError(f"Etap {stage}: szwy.csv bez przejść")
     if stage == 1:  # Existing wave 19 acceptance contract.
         for name, expected in groups.items():
             path = [(a, b) for a, b, _ in expected]

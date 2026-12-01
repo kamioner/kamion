@@ -79,6 +79,14 @@ Raport: `docs/reports/INTEGRATION-2026-11-15-c-regen-s22.md`. Uruchomione z Data
 - Horyzont N w kamerach kontrolnych C zasłania las — zmiana niepotwierdzona wzrokiem (brak kamery).
 
 ## Otwarte
+
+Fale 21 i 24 rozszerzają pokrycie poza podstawowym AOI z lokalnych granic powiatów w warstwie
+`OT_ADJA_A` BDOT10k, gdzie źródło geometrii jest oznaczone jako PRG. Polecenie
+`python -m tools.worldgen.extend_prg_bdot` odtwarza wycinek na podstawie archiwów z przypiętym SHA-256.
+Podstawowy wycinek nadal obowiązuje wewnątrz jego AOI. Dla zapytań poza tym AOI wymagana jest geometria
+pokrywająca żądany obszar z tolerancją 2 m z oryginalnego uproszczenia. Braki pokrycia zatrzymują preflight
+przed budową, a pomierzone luki są zapisane w planie etapu 3.
+
 1. `knyszyn-s`: rejestr `teryt_powiat="2008"`, PRG: 22,87 % kafla w 2002 (komentarz w `regions.py` to przyznaje) —
    brak `teryt_powiat_extra=("2002",)`; strefa innego agenta, zgłoszone liderowi (test `KNOWN_REGISTRY_GAPS`).
 2. Inne miejsca z założeniem „C” lub `lstrip`, poza zakresem: `far_field._road_exit_corridors` (korytarze wylotów z C na sztywno),
