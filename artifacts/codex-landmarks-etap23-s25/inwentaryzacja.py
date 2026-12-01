@@ -113,5 +113,3 @@ with (OUT / "osm-kandydaci.csv").open("w", encoding="utf-8-sig", newline="") as 
     writer.writerows(sorted(ROWS, key=lambda row: (row["etap"], row["km"], row["odleglosc_m"], row["osm"])))
 print({stage: {"os_m": round(axis.length, 2), "kandydaci": sum(r["etap"] == stage for r in ROWS)}
        for stage, axis in axes.items()})
-
-

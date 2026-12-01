@@ -6,9 +6,11 @@ from pathlib import Path
 import numpy as np
 import rasterio
 from PIL import Image, ImageDraw, ImageOps
+from pyproj import Transformer
 from rasterio.enums import Resampling
 from rasterio.merge import merge
 from rasterio.vrt import WarpedVRT
+from shapely.geometry import LineString, Point, shape
 
 OUT = Path(__file__).resolve().parent
 RAW = Path("Data/raw")
@@ -83,8 +85,6 @@ if images:
 
 # Existing GIS outputs are available for the two entry tiles.
 import json
-from pyproj import Transformer
-from shapely.geometry import LineString, Point, shape
 
 summary = {}
 for ident, stage, region, ref, radius in [
@@ -118,4 +118,3 @@ summary["mapillary"] = {"liczba_kadrow_manif": len(mapillary), "promien_m": 200,
                          "trafienia": {ident: sum(Point(positions[stage, ident]).distance(p) <= 200 for p in mapillary)
                                        for stage, targets in TARGETS.items() for ident in targets}}
 (OUT / "kontrola-lokalna.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", "utf-8")
-

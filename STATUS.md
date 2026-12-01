@@ -869,3 +869,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Cztery wskazane zestawy testów GIS zakończyły się wynikiem 63 passed. Utrwalono log i ograniczono nazwy w tabeli OSM do publicznych punktów orientacyjnych.
 Następny krok: Get-Content artifacts/codex-landmarks-etap23-s25/WYNIKI.md -Encoding utf8
+
+Raport dla właściciela obejmuje 9 obiektów DW678 i 10 pozycji DK65 z kontekstem odnogi DW670. Dowody i WYNIKI.md skopiowano do głównego katalogu artifacts zadania. Bez startu Unity i bez build_world.
+Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-landmarks-etap23-s25/WYNIKI.md -Encoding utf8
