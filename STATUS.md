@@ -1195,3 +1195,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w22-23-seams-s25 · walidacja offline
 - Model osi z PBF: etap 4 z 3 błędów do 16/16 przejść, etap 5 z 1 błędu do 34/34. Testy planów i markerów 33/33. Szerszy zestaw 239 PASS, 1 zastany FAIL limitu katalogu (68 > 57). Cztery pliki testów budżetowych przeszły.
 - Następny krok lidera po eksporcie grafów i linków: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_corridors --stages 4 5`, potem odbiór High clear/overcast.
+
+## codex-w22-23-risks-s25 · rozpoznanie
+- Plan zawiera już drugie jezdnie i blokadę startu w 01/06. ADR 0319 ogranicza ścinanie siatki na szwie do ok. 68°, więc sam audyt osi nie wystarcza dla 75–78°.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w22-23-risks-s25/pomiar.py przed` (grafy i siatki dróg w pamięci, po zapisaniu skryptu).
