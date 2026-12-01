@@ -901,3 +901,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Weryfikacja końcowa: 30 wywołań -WhatIf, 26 skryptów bez błędu składni, 63 testy budżetowe i 77 testów celowanych. Próba na atrapach potwierdziła kolejność grafy → audyt → siatki → import. Raport i dowody skopiowano do głównego artifacts/codex-waves-fix-s25. Pełny przebieg czeka na wejścia wymienione w WYNIKI.md.
 Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł: pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted
+
+### codex-owner-docs-pl-s25
+Sprawdzono gałąź, zasady, powiązane ADR-y i teksty gry. W pięciu dokumentach znaleziono 9 odsyłaczy Markdown oraz rozbieżności nazw ustawień PC.
+Następny krok: git diff -- docs/owner/ODBIOR-11.md docs/owner/CO-NOWEGO-11.md docs/owner/NOWE-DROGI.md docs/owner/ODBL-PRZEGLAD.md docs/owner/JAK-GRAC-PC.md
