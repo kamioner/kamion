@@ -1,0 +1,53 @@
+{
+  "id": "gugik-nmt-2025-monki-gap-fill",
+  "name": "GUGiK NMT 1 m, 2025, supplemental sheets for NoData in monki",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "NMT",
+  "region": "monki",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze",
+  "format": "ARC/INFO ASCII GRID",
+  "crs": "EPSG:2180 (PL-1992)",
+  "vertical_crs": "PL-EVRF2007-NH (EPSG:9651 EVRF2007-PL height); compound EPSG:2180+9651",
+  "resolution_m": 1.0,
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "in_git": false,
+  "usage": "Only missing nodes of the primary NMT 2022 grid",
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83184/83184_1736695_N-34-94-D-a-3-3.asc",
+      "godlo": "N-34-94-D-a-3-3",
+      "akt_data": "2025-05-27",
+      "akt_rok": "2025",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.07",
+      "blad_sr_syt": "0.14",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2025-11-12",
+      "size_bytes": 36813850,
+      "local_path": "Data/raw/nmt-grajewo-2025/83184_1736695_N-34-94-D-a-3-3.asc",
+      "sha256": "0010848988d16cfc72131cc7034afb60a1375e9a1087337e146bb67ac35f2540",
+      "downloaded_utc": "2026-12-01T05:20:20+01:00"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83334/83334_1748311_N-34-94-D-a-3-4.asc",
+      "godlo": "N-34-94-D-a-3-4",
+      "akt_data": "2025-07-02",
+      "akt_rok": "2025",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.09",
+      "blad_sr_syt": "0.13",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2025-12-03",
+      "size_bytes": 36813968,
+      "local_path": "Data/raw/nmt-monki-2025/83334_1748311_N-34-94-D-a-3-4.asc",
+      "sha256": "ddc6932dfc1dce5202ea27e1498584f74786e27b6a109a4032fb09dbe5356d33",
+      "downloaded_utc": "2026-12-01T20:59:12+00:00"
+    }
+  ]
+}

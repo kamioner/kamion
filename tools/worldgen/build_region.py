@@ -83,21 +83,29 @@ def extract_from_zip(zpath: Path, member_substr: str, out_dir: Path) -> Path:
 
 
 # ---------------------------------------------------------------------------------------------
-def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int = 0, road_footprints=None) -> tuple[dict, np.ndarray]:
+def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int = 0,
+                  road_footprints=None, fallback_nmt_id: str | None = None) -> tuple[dict, np.ndarray]:
     sheets = manifest_files(nmt_id)
+    x0, y0, x1, y1 = region.bbox
+    bounds = (x0 - margin, y0 - margin, x1 + margin, y1 + margin)
     if margin:
-        x0, y0, x1, y1 = region.bbox
-        bounds = (x0 - margin, y0 - margin, x1 + margin, y1 + margin)
         files = load_manifest(nmt_id)["files"]
         for record, path in zip(files, sheets):
             if not path.is_file():
                 raise ValueError(f"Missing NMT sheet {record['godlo']}; acquire sheet")
-        expanded = terrain.mosaic_nodes(sheets, bounds)
-        fills = terrain.repair_nmt(expanded, bounds, {f["godlo"] for f in files}, road_footprints)
-        z = expanded[margin:-margin, margin:-margin]
-    else:
-        z = terrain.mosaic_nodes(sheets, region.bbox)
+    z = terrain.mosaic_nodes(sheets, bounds)
+    if fallback_nmt_id:
+        fallback_paths = manifest_files(fallback_nmt_id)
+        for record, path in zip(load_manifest(fallback_nmt_id)["files"], fallback_paths):
+            if not path.is_file() or sha256_of(path) != record["sha256"]:
+                raise ValueError(f"NMT fallback missing or SHA-256 mismatch: {path}")
+        source_fills = terrain.fill_nmt_from_sheets(z, bounds, fallback_paths)
+    if margin:
+        fills = terrain.repair_nmt(z, bounds, {f["godlo"] for f in files}, road_footprints)
+        z = z[margin:-margin, margin:-margin]
     missing = int(np.isnan(z).sum())
+    if fallback_nmt_id and missing:
+        raise ValueError(f"{region.id}: {missing} missing NMT nodes after applying {fallback_nmt_id}")
     q, enc = terrain.encode_u16(z)
     n = z.shape[0]
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -122,6 +130,8 @@ def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int
         "missing_samples": missing,
         "sha256_r16": sha_bytes(data),
     }
+    if fallback_nmt_id:
+        meta["nmt_fallback"] = {"source_manifest": fallback_nmt_id, "samples": source_fills, "margin_m": margin}
     if margin and fills:
         meta["nmt_gap_fill"] = {"method": "IDW, original 8-connected perimeter", "margin_m": margin,
                                 "samples": sum(f["samples"] for f in fills), "areas": fills}
@@ -257,6 +267,9 @@ def main() -> None:
         orto_id = find_manifest("gugik-orto-", f"-{region.id}")
     src_ids = ["osm-geofabrik-podlaskie", nmt_id, orto_id, f"gugik-bdot10k-{t}", f"gugik-lod1-2024-{t}",
                f"gugik-lod2-2017-{t}"]
+    fallback_nmt_id = regions.authored_sources(region.id).get("nmt_fallback_manifest")
+    if fallback_nmt_id:
+        src_ids.append(fallback_nmt_id)
     for tx in region.teryt_powiat_extra:      # ADR 0208: tile across a powiat boundary
         src_ids += [f"gugik-bdot10k-{tx}", f"gugik-lod1-2024-{tx}", f"gugik-lod2-2017-{tx}"]
 
@@ -300,13 +313,15 @@ def main() -> None:
 
     print("[build] terrain")
     tmeta, z = build_terrain(region, out_dir, raw_dir, nmt_id, margin=32 if a.offline_index else 0,
-                             road_footprints=road_footprints)
+                             road_footprints=road_footprints, fallback_nmt_id=fallback_nmt_id)
     hashes["terrain.json"] = write_json(out_dir / "terrain.json", tmeta)
     for n in graph["nodes"]:
         zz = terrain.sample(z, region.bbox, n["x"], n["y"])
         n["z_terrain"] = None if np.isnan(zz) else round(zz, 2)
     graph["sources"] = {"osm": "osm-geofabrik-podlaskie", "width_fallback": f"gugik-bdot10k-{t}",
                         "z_terrain": nmt_id}
+    if fallback_nmt_id:
+        graph["sources"]["z_terrain_fallback"] = fallback_nmt_id
     graph["notes"] = ["z_terrain is NMT ground height at the node; on bridges/overpasses it is the ground "
                       "BELOW the deck, not the road surface (see edge attrs bridge/layer).",
                       "Database derived from OSM: ODbL 1.0, © OpenStreetMap contributors (docs/LICENSES.md)."]

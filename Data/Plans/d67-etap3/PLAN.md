@@ -15,9 +15,53 @@ Decyzja właściciela z 30.11.2026. Od zachodniej krawędzi kafla `monki` do Eł
 
 Kontrola PRG i paczek powiatowych przechodzi dla wszystkich 23 rdzeni i pierścieni ±4200 m. W kaflach 22–23 rdzeń leży w powiecie grajewskim (2004), a pierścienie sięgają powiatu ełckiego (2805). Wspólny wycinek PRG WFS dla tych dwóch pierścieni usuwa luki na styku granic z osobnych paczek BDOT10k. Pilot wymaga również przywrócenia dwóch przypiętych plików NMT 2025, `N-34-94-D-a-3-3` i `N-34-94-D-c-1-1`. Są zapisane w [cache.csv](cache.csv) pod `Data/raw/nmt-grajewo-2025`.
 
-- [Godła 1:5000 według produktu i kafla](arkusze.csv) · [Pokrycie rdzenia według obwiedni lokalnych rastrów](pokrycie.csv). W obu produktach wszystkie 44 godła są lokalnie. Obwiednie rastrów pokrywają 100% każdego z 23 rdzeni. Obliczenia obejmują margines 32 m i tolerancję nominalnych arkuszy 2 m (WORKING_VALUE etapu 1). Metodę porównano z 98 lokalnymi godłami. Roczniki arkuszy zapisano w rejestrze, a pokrycie wyliczono z obwiedni lokalnych rastrów. We wszystkich rdzeniach sprawdzić NoData. Przy szwie w Mońkach zacząć od NMT 1 m PL-EVRF2007-NH 2022 i ortofoto RGB 0,25 m 2025. Wybór roczników dalej na północ pozostaje UNVERIFIED.
+- [Godła 1:5000 według produktu i kafla](arkusze.csv) · [Pokrycie rdzenia według obwiedni lokalnych rastrów](pokrycie.csv). W obu produktach wszystkie 44 godła są lokalnie. Obwiednie rastrów pokrywają 100% każdego z 23 rdzeni. Obliczenia obejmują margines 32 m i tolerancję nominalnych arkuszy 2 m (WORKING_VALUE etapu 1). Metodę porównano z 98 lokalnymi godłami. Roczniki arkuszy zapisano w rejestrze, a pokrycie wyliczono z obwiedni lokalnych rastrów. We wszystkich rdzeniach sprawdzić NoData. Wybór roczników dalej na północ pozostaje UNVERIFIED.
 - [Paczki BDOT10k i budynków według TERYT](paczki-powiatowe.csv). BDOT10k GPKG, LoD1 2024 i LoD2 2017 są dostępne dla powiatów 2008, 2004 i 2805. Tabela obejmuje powiaty z rdzenia, rejestru kafla i pierścienia. Paczki 2805 są przypięte w manifestach pod `Data/raw/gugik-wave21`.
 - Przed generacją potwierdzić, że lokalny PBF pokrywa pełne obwiednie nowych kafli. NMPT w dolinie i na nasypach przyda się do odbioru.
+
+## Kotwica `monki` przed falą 21
+
+W rdzeniu Moniek 979 węzłów ma wartość `-9999` w każdym obejmującym je ASC z NMT 2022. Cztery przypięte pliki obejmują wszystkie brakujące współrzędne. Luki tworzą 110 składowych 8-spójnych po 2–10 próbek, w tym po jednej próbce na zachodnim i wschodnim brzegu. Bezpośrednie IDW rdzenia odpada na tych krawędziach.
+
+[Authored override](../../Regions/monki/sources.authored.json) zachowuje NMT 2022 jako źródło podstawowe. [Manifest uzupełniający](../../SourceManifests/gugik-nmt-2025-monki-gap-fill.json) przypina adresy GUGiK i SHA-256 dwóch ASC NMT 1 m PL-EVRF2007-NH z 2025 r. Arkusz `N-34-94-D-a-3-3` dostarcza 414 brakujących próbek, a `N-34-94-D-a-3-4` pozostałe 565. Istniejące próbki pozostają identyczne. Audyt rdzenia w pamięci daje 0 NoData i 0 IDW. Na szwie z `dk65-grajewo-01` liczba wspólnych próbek rośnie z 2048 do 2049. Uzupełniony węzeł (750347, 623462) jest identyczny po obu stronach. Surowa różnica na przecięciu DK65 wynosi nadal 0,097 m (p95 całego szwu 0,406 m, maksimum 2,180 m). Na wschodniej krawędzi zmienia się jeden węzeł (752395, 623571). W odbiorze uwzględnić styk z `monki-e`, którego zastane metadane zawierają 199 NoData.
+
+### Redo po odebraniu fali 20
+
+Po integracji poprawki uruchomić poniższe polecenia z katalogu worktree na gałęzi `regen-wave-21-s25`. Zapewnić lokalne surowe arkusze z manifestu. Archiwalny plik `83334_1748311_N-34-94-D-a-3-4.asc` można skopiować z `Data/raw/nmt-monki-2025` worktree zadania do tej samej ścieżki w kolejce lub pobrać z URL z manifestu. Przed przeniesieniem pobranego pliku pod docelową nazwę sprawdzić SHA-256 i rozmiar. Drugi arkusz korzysta z istniejącego cache `Data/raw/nmt-grajewo-2025`.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$wave = './artifacts/regen-wave-21-s25'
+. "$wave/common.ps1"
+$guard = Enter-RegionalWave
+try {
+    $log = "$evidenceDir/logs/redo-monki.log"
+    $asc = 'Data/raw/nmt-monki-2025/83334_1748311_N-34-94-D-a-3-4.asc'
+    if (!(Test-Path -LiteralPath $asc)) {
+        New-Item -ItemType Directory -Force (Split-Path $asc) | Out-Null
+        Copy-Item -LiteralPath "$mainRoot/.claude/worktrees/codex-monki-nodata-s25/$asc" -Destination $asc
+    }
+    Invoke-WaveStep 'Audyt NMT kotwicy' $python @('-m','tools.worldgen.qa.monki_nmt_audit') $log
+    Render-WaveTile 'monki' 'anchor-before'
+    Invoke-WithHeavySlot $waveName $log {
+        Invoke-WaveStep 'build_region' $python @('tools/worldgen/build_region.py','--region','monki') $log
+        Assert-WaveTerrain @('monki')
+        Invoke-WaveStep 'kontekst szwów' $python @('tools/worldgen/roads/build_world.py','--region','monki','--context-only') $log
+        Invoke-WaveStep 'check-route' $python @('tools/worldgen/roads/build_world.py','--region','monki','--check-route') $log
+        Invoke-WaveStep 'build_world' $python @('-u','tools/worldgen/roads/build_world.py','--region','monki') $log
+        Invoke-WaveStep 'export-route' $python @('scripts/export-route.py','--region','monki') $log
+        Invoke-WaveStep 'KRTG i audyt OSM' $python @('tools/worldgen/navgraph/build_route_graph.py','--region','monki','--strict-restrictions') $log
+        Invoke-WaveNavMap 'monki' $log
+        Invoke-WaveFidelity 'monki' $log
+    }
+    Import-Tile 'monki'
+    Render-WaveTile 'monki' 'anchor-after'
+} finally {
+    Exit-RegionalWave $guard
+}
+```
+
+W `terrain.json` sprawdzić `missing_samples = 0` i `nmt_fallback.samples = 979`. Porównać PNG przed/po w High clear i overcast. Następnie wykonać `pwsh -File artifacts/regen-wave-21-s25/prepare.ps1 -Wave20Accepted` i `pwsh -File artifacts/regen-wave-21-s25/chain.ps1 -Pilot`. Po udostępnieniu grafów i GLB obu stron odebrać `qa.seams` i wspólne kadry dla szwu z `dk65-grajewo-01`.
 
 ## Ograniczenia i punkty zleceń
 

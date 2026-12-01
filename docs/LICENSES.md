@@ -22,6 +22,8 @@ Każde pobrane źródło danych, zasób graficzny, dźwięk, czcionka i narzędz
 
 ## GUGiK (Główny Urząd Geodezji i Kartografii)
 
+Uzupełnienie NoData kotwicy `monki` korzysta z dwóch otwartych arkuszy NMT 1 m PL-EVRF2007-NH GUGiK z 2025 r. [Manifest uzupełnienia](../Data/SourceManifests/gugik-nmt-2025-monki-gap-fill.json) zawiera URL, daty nalotów, SHA-256 i atrybucję. ASC są poza gitem. Ich wartości trafiają do heightmapy i wysokości terenu w grafie według reguły zapisanej w [planie etapu 3](../Data/Plans/d67-etap3/PLAN.md).
+
 DW676, etap 4: manifesty [NMT 2025](../Data/SourceManifests/gugik-nmt-2025-d67-etap4.json) i [ortofoto RGB 2024](../Data/SourceManifests/gugik-orto-2024-rgb-0p25-d67-etap4.json) zawierają adresy źródłowe, daty, SHA-256, podstawę udostępnienia oraz atrybucję GUGiK dla 28 arkuszy. Ortofoto służy do referencji i QA.
 
 Zbiory pobrane 2026-11-09 przez `tools/worldgen/ingest.py --region bialystok-industrial-c`. Surowe pliki leżą w `Data/raw/gugik/` (poza gitem). Pełna lista plików z SHA256, datą pobrania, arkuszem i datą aktualności jest w manifestach. Tabela nie powtarza SHA256 plików, bo są ich dziesiątki: autorytatywne są manifesty JSON. Dostępność i źródła zasad licencyjnych: `docs/map-decisions.md` (sekcja „Dane GUGiK”).

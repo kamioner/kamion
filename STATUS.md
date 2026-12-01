@@ -1203,3 +1203,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-monki-nodata-s25 · diagnoza
 - Wszystkie 979 luk mają surowe -9999 w arkuszach ASC 2022. Dwa arkusze 2025 pokrywają je w rdzeniu: 414 i 565 próbek. Rdzeń ma 110 składowych, po jednej próbce na zachodnim i wschodnim brzegu.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.monki_nmt_audit` po przypięciu arkuszy zapasowych do generatora.
+
+## codex-monki-nodata-s25 · poprawka źródeł
+- Przypięto dwa arkusze 2025 z SHA-256 i jako authored fallback dla NoData. Audyt: 979 → 0, IDW 0, 2048 → 2049 par szwu Mońki–01, Δ na DK65 0,097 m.
+- Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-21-s25/test-anchor-terrain.ps1` i odbiór testów GIS uruchomionych przez wgpy.cmd.

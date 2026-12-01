@@ -71,6 +71,14 @@ def mosaic_nodes(sheets: list[Path], bbox, step: float = 1.0) -> np.ndarray:
     return out
 
 
+def fill_nmt_from_sheets(z: np.ndarray, bbox, sheets: list[Path]) -> int:
+    """Supply measured heights only at missing nodes of the primary survey."""
+    alternate = mosaic_nodes(sheets, bbox)
+    fill = ~np.isfinite(z) & np.isfinite(alternate)
+    z[fill] = alternate[fill]
+    return int(fill.sum())
+
+
 def encode_u16(z: np.ndarray) -> tuple[np.ndarray, dict]:
     """Quantise heights to uint16: z = offset + value * scale. Offset/scale rounded for readability."""
     zmin, zmax = float(np.nanmin(z)), float(np.nanmax(z))
