@@ -818,3 +818,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 GUGiK etap 5: skorowidz i HEAD potwierdzają 65 plików (2 561 624 614 B), w tym 31 brakujących NMT z 2025. Cztery zestawy budżetowe: 63 PASS.
 Następny krok po transferze: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/rejestry.py
+
+GUGiK etap 5: pobrano 65/65 plików i zapisano sześć manifestów. Przy wznowieniu skrypt uwzględnia częściowe pliki i sprawdza zapas przed kolejnym pobraniem.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/rejestry.py

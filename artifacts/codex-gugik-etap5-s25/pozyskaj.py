@@ -59,13 +59,22 @@ def head(j):
 with ThreadPoolExecutor(3) as ex: list(ex.map(head,jobs))
 size=sum(j[1]["size_bytes"] for j in jobs)
 print("preflight",len(jobs),size,shutil.disk_usage(".").free,flush=True)
-assert shutil.disk_usage(".").free-size>=150*1024**3
+def pending_bytes(job):
+    _, file, folder = job
+    if (Path("Data/raw/gugik") / folder / file["name"]).exists():
+        return 0
+    partial = D / (file["name"] + ".part")
+    return file["size_bytes"] - (partial.stat().st_size if partial.exists() else 0)
+
+reserve = 150_000_000_000
+assert shutil.disk_usage(".").free - sum(map(pending_bytes, jobs)) >= reserve
 (D/"plan.json").write_text(json.dumps(jobs,indent=2),encoding="utf8")
 def download(j):
     ident,f,folder=j
     dst=Path("Data/raw/gugik")/folder/f["name"]
     dst.parent.mkdir(exist_ok=True)
     if not dst.exists():
+        assert shutil.disk_usage(".").free >= reserve + 3 * max(item[1]["size_bytes"] for item in jobs), "Rezerwa dysku C:"
         part=D/(f["name"]+".part")
         subprocess.run(["curl.exe","-fsS","--connect-timeout","20","--speed-limit","1024","--speed-time","60","--retry-all-errors","--retry","4","-C","-","-o",str(part),f["url"]],check=True)
         assert part.stat().st_size==f["size_bytes"]
@@ -84,6 +93,7 @@ for ident in sorted({j[0] for j in jobs}):
     for k in ("extent","accuracy","source_survey"): m.pop(k,None)
     m.update(id=ident,name=ident,region="powiat 2011" if ident.endswith("-2011") else "d67-etap5",used_by=["Data/Plans/d67-etap5"],files=files)
     (MANIFEST_DIR/(ident+".json")).write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+
 
 
 
