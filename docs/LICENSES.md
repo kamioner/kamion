@@ -869,3 +869,7 @@ Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 
 ### Monaster Zwiastowania NMP i most DW676 w Supraślu (dw676-suprasl-08)
 
 Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz dane OSM na ODbL 1.0. Zdjęcia Commons oraz ortofotomapa służą do porównania kształtu. Zestawy materiałów współdzielone ze światem i odnośniki do fotografii zawiera [rejestr Supraśla](../art-source/world/landmarks/suprasl_church/REFERENCJE.md).
+
+### Kościół św. Piotra i Pawła i Łuk Papieski w Suchowoli (dw670-20)
+
+Źródło danych GUGiK (geoportal.gov.pl), BDOT10k, NMT, NMPT i ortofoto oraz LoD1 i LoD2 na CC BY 4.0. Oś łuku i pozycja głazu pochodzą z OSM, © OpenStreetMap contributors, ODbL 1.0. Geometria modeli jest autorska i używa współdzielonych materiałów świata. Autorów zdjęć porównawczych, ich licencje i identyfikatory źródeł zawiera [rejestr Suchowoli](../art-source/world/landmarks/suchowola_church/REFERENCJE.md).

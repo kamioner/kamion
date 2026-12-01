@@ -1109,3 +1109,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suchowola-s25 · zgodność narzędzia QA
 - Kompilator Unity odrzucił użyte przeciążenie File.Move. Zapis statystyk obu etapów używa teraz obsługiwanego File.Copy.
 - Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.
+
+## codex-hero-suchowola-s25 · korekta detali i źródła
+- Po zbliżeniu poprawiono gzyms, cztery nisze i naczółki zachodniej fasady. Kościół ma 621/286/95 trójkątów. Wersja daleka zachowała 95 trójkątów. Dodano rejestr źródeł i ADR roboczy.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`, następnie cztery bramki budżetowe przez wgpy.cmd.

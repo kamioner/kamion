@@ -24,9 +24,9 @@ def arch_panel(mesh, project, u, half, bottom, spring, mat, detail):
     mesh.face([project(x, z, .022) for x, z in points], mat, normal=outward)
 
 
-def pediment(mesh, west, half, base, top):
+def pediment(mesh, west, y, half, base, top):
     contour = [(-half, base), (half, base), (0, top)]
-    project = panel(west, 0, -1, 0)
+    project = panel(west, y, -1, 0)
     mesh.extrude([project(x, z, -.35) for x, z in contour],
                  [project(x, z, .25) for x, z in contour], WALL)
 
@@ -53,7 +53,7 @@ def church(mesh, dims, level):
                    (east, apse["center_v_m"], apse["ridge_m"])], ROOF)
     # Axial gable between the towers. The stepped shoulder reads even in the west silhouette.
     box(mesh, west-.34, west+2.6, -3.76, 3.76, -2, 16.9, WALL)
-    pediment(mesh, west-.34, 3.9, 16.9, dims["front_pediment_m"])
+    pediment(mesh, west-.34, 0, 3.9, 16.9, dims["front_pediment_m"])
     for tower in dims["towers"]:
         x, y = tower["u_m"], tower["v_m"]
         a, b = tower["width_m"]/2, tower["depth_m"]/2
@@ -69,19 +69,31 @@ def church(mesh, dims, level):
         beam(mesh, (x, y-.46, top-.44), (x, y+.46, top-.44), .075, IRON)
         for h in (cornice-.29, 19.1, 14.15) if level == 0 else (cornice-.29,):
             box(mesh, x-a-.17, x+a+.17, y-b-.17, y+b+.17, h, h+.26, TRIM)
+        pediment(mesh, x-a, y, b+.2, cornice-.03, cornice+.92)
         for dx, dy, edge in ((-1, 0, a), (1, 0, a), (0, -1, b), (0, 1, b)):
             view = panel(x+dx*edge, y+dy*edge, dx, dy)
             arch_panel(mesh, view, 0, .87, 19.48, 21.72, IRON, level == 0)
         if level == 0:
             arch_panel(mesh, panel(x-a, y, -1, 0), 0, .76, 14.5, 16.85, "glass", True)
-    if level == 0:
-        front = panel(west-.34, 0, -1, 0)
-        arch_panel(mesh, front, 0, .99, .27, 3.85, "wood_planks_stain", True)
+    if level < 2:
         for side in (-1, 1):
             y = south if side == -1 else north
             view = panel(0, y, 0, side)
             for x in (-15, -9.5, -4, 1.5, 7, 12.5, 18):
-                arch_panel(mesh, view, -side*x, .76, 3.75, 7.7, "glass", True)
+                arch_panel(mesh, view, -side*x, .76, 3.75, 7.7, "glass", level == 0)
+    if level == 0:
+        # Facade detail is inferred from the west reference and omitted in the skyline LOD.
+        front = panel(west-.34, 0, -1, 0)
+        arch_panel(mesh, front, 0, .99, .27, 3.85, "wood_planks_stain", True)
+        pediment(mesh, west-.34, 0, 1.46, 4.65, 5.3)
+        box(mesh, west-.56, west+.18, south-.14, north+.14, 10.01, 10.34, WALL)
+        box(mesh, west-.49, west+.18, south-.12, north+.12, 9.79, 10.01, TRIM)
+        for y, face in ((-8.8, west-.05), (-2.44, west-.34), (2.44, west-.34), (8.35, west-.05)):
+            view = panel(face, y, -1, 0)
+            arch_panel(mesh, view, 0, .62, 3.45, 6.05, TRIM, True)
+            box(mesh, face-.12, face+.04, y-.75, y+.75, 3.35, 3.51, WALL)
+        for y in (-10.6, -6.3, 5.95, 10.2):
+            box(mesh, west-.20, west+.04, y-.17, y+.17, 1.28, 9.79, WALL)
         for face_y in (-2.94, 2.94):
             box(mesh, west-.52, west-.32, face_y-.15, face_y+.15, .55, 16.9, TRIM)
 
