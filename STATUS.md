@@ -1207,3 +1207,19 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-catalog-budget-s25 · odbiór
 - 208 testów GIS PASS w 75,58 s, w tym cztery wymagane bramki budżetowe. Eksporter --check exit 0. Obejrzano cztery archiwalne PNG High clear/overcast przed i po fali 19. Brak kafli do redo z tego zadania.
 - Raport i dowody skopiowano do artifacts/codex-catalog-budget-s25. Następny krok lidera po fali 20: `git log --oneline main..codex-catalog-budget-s25`, potem pomiar rozmiaru wybranego playera #12 przez `build.json.totalBytes`.
+
+## codex-roads-etap7-s25 · rozpoznanie
+- Przeczytano zasady, ADR 0203 i preflight 21–24. Punktem odniesienia jest siatka 2048 m i przypięty PBF 261108. Do sprawdzenia cztery kierunki i miejski zakaz >3,5 t na starym przebiegu DK19.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/pomiar.py`.
+
+## codex-roads-etap7-s25 · pomiar czterech tras
+- OSM 261108 i siatka ADR 0203 dały 2 / 23 / 21 / 32 nowych komórek w kolejności S19, S8, DK19 N i DK19 S/S19. Potwierdzono publikację WFS GUGiK i odczytano arkusze dla obu kierunków.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/mapa.py`, potem porównanie szwów S19 z grafami kotwic.
+
+## codex-roads-etap7-s25 · preflight i dokumenty
+- W Dobrzyniewie brak obu jezdni na szwach dk65-05/06 z powodu nadpisań D65. Opisano cztery korytarze, przygotowano kolejkę 2 nowych kafli i sekcję dla właściciela. WFS pokrywa wszystkie komórki z 2025 r., a WMS potwierdził paczki sześciu powiatów. Bramki GIS: 69 PASS.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/pomiar.py`, potem ponowny zapis mapy, kontrola wyników i kopia dowodów.
+
+## codex-roads-etap7-s25 · odbiór researchu
+- Pomiar i mapa powtórzone z przypiętego PBF. Potwierdzono 88 komórek w obu indeksach GUGiK i 18 odpowiedzi WMS dla paczek. Etapy 7–9 proponują 46 nowych kafli, z 150 do 196. W rezerwie 32. Obejrzano mapę i archiwalny High clear/overcast przed i po fali 19 dla kotwicy s8-12.
+- Następny krok lidera po decyzji o aktualizacji Dobrzyniewa: `git diff 2f005c081..codex-roads-etap7-s25 -- Data/Plans/d67-etap7-propozycje docs/owner`.
