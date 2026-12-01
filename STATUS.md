@@ -953,3 +953,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-review-fixes3-s25 · pierwsza walidacja PlayMode
 - PlayMode 38/39. Nowe regresje zielone. Jawny test zrzutów Capture_Devices zatrzymał DrivingLab przy VehicleBody.Initialize. Uściślono kontrolę końców polilinii na szwie i odświeżanie statusu kadrów kotwicy.
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'NavTripTests;NavStreamFollowTests;NavRestrictionWarning0307Tests'` pod slotem heavy oraz odtworzenie Capture_Devices na wersji bazowej.
+
+## codex-review-fixes3-s25 · odbiór logiki Unity
+- PlayMode celowane 36/36, EditMode 56/56. Capture_Devices odtworzył ten sam błąd inicjalizacji DrivingLab na bazie 94e21db84. Dodano wykaz statusu bazy do odbioru fal i opis decyzji GPS w ADR roboczym.
+- Następny krok: `Get-Content artifacts/codex-review-fixes3-s25/pytest.txt` po zakończeniu bramki budżetowej i zapis raportu.

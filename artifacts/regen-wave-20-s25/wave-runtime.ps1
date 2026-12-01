@@ -392,8 +392,11 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
                     Render-WaveTile $id 'after-neighbours' ($neighbours -join ',')
                 }
                 Assert-WaveCameraPairs $qaTiles
+                $qaTiles | ForEach-Object {
+                    [pscustomobject]@{ tile = $_; before = (Get-WaveBaselineState $_) }
+                } | Export-Csv -LiteralPath "$evidenceDir/vqa/baselines.csv" -NoTypeInformation
                 Set-WaveStamp "$stateDir/visual.checked" (Get-VisualStamp $qaTiles $resources)
-                Write-Host "Obejrzyj pary PNG w $evidenceDir/vqa i wywołaj final -VisualAccepted."
+                Write-Host "Sprawdź baselines.csv i obejrzyj PNG w $evidenceDir/vqa, potem wywołaj final -VisualAccepted."
             }
         } finally {
             if (!$published) {
