@@ -1227,3 +1227,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-wt-ext-drive-s25 · rozpoznanie
 - D: i E: są dostępne jako NTFS. Launcher otwiera ścieżkę `.claude/worktrees/<nazwa>`, a dotychczasowe `rmwt` czyści katalog przez lustro robocopy. Projekt rozwiązania wykorzystuje fizyczną ścieżkę z rejestru Git i odpinanie linków przed usunięciem.
 - Następny krok po wdrożeniu: `pwsh -NoProfile -File tests/scripts/test-agent-worktree.ps1 -Drive E`.
+
+## codex-wt-ext-drive-s25 · implementacja i próby NTFS
+- `-Drive D` oraz `KAMION_WT_DRIVE=E` przeszły próby na osobnych sztucznych repozytoriach. Na każdy dysk trafiło 6 kopii i 8 junctionów do danych fixture na C:. Launcher wszedł przez alias, a `rmwt` odrzucił błędny alias, potwierdził plan odpięcia 10 linków i pozostawił 14 plików kontrolnych.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
