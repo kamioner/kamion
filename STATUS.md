@@ -783,3 +783,6 @@ Następny krok: git diff -- tools/worldgen/terrain.py.
 
 Generator NMT odróżnia brak arkusza, lukę w jezdni i zamknięte składowe do 16 próbek. 72 testy przeszły. Prywatny build zatrzymał się na jezdni w marginesie.
 Następny krok: Get-Content artifacts/codex-nmt-gaps-s25/build.log -Tail 4
+
+Raport i dowody gotowe. Rozstrzygnięcie dla lidera dotyczy jezdni w odcinanym marginesie.
+Następny krok: Get-Content artifacts/codex-nmt-gaps-s25/WYNIKI.md
