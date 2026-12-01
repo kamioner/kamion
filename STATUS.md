@@ -1199,3 +1199,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-adr0231-seam-s25 · reprodukcja
 - `main` 791ee0b60 i baza worktree 572e33534 różnią się wyłącznie HANDOVER.md. Test na identycznych plikach danych i GIS wykrył jedno przecięcie DK65 na szwie monki → dk65-grajewo-01 (750347.0, 623683.9511345393).
 - Następny krok: `Get-Content Data/Plans/d67-etap3/szwy.csv -TotalCount 6` i porównać kontrakt etapu 3 z grafem i wycinkiem ADR 0231.
+
+## codex-adr0231-seam-s25 · kontrakt szwu
+- Strażnik sprawdza zachodni szew monki → dk65-grajewo-01 z planem etapu 3: dokładnie jedno przecięcie, ID drogi, odchylenie poniżej 1 mm (precyzja CSV). Nieplanowane przecięcia na pozostałych krawędziach nadal są błędem.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-adr0231-seam-s25/run-gis.py` (pominięcie fixture przebudowujących kafel).
