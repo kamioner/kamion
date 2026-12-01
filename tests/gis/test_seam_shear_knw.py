@@ -80,6 +80,33 @@ def test_square_crossing_and_inner_end_unchanged(monkeypatch):
     assert nl is N and nr is N and not clip
 
 
+def test_steep_authored_cut_meets_both_tiles_without_folding(monkeypatch):
+    monkeypatch.setattr(M, "side_params", lambda c, sd, s: ())
+    monkeypatch.setattr(M, "side_extent", lambda *a: 2.0)
+    c, st, T, N = _chain(255.08, L=60.0)
+    c.sec_idx = np.zeros(len(st), dtype=int)
+    section = SimpleNamespace(steep_seam_shear=False)
+    nodes = {"j": {"boundary": False}, "seam": {"boundary": True, "seam_u": np.array([0.0, 1.0])}}
+    net = SimpleNamespace(nodes=nodes, sec_list=[section])
+    hw = np.full(len(st), 4.25)
+    left, right, clip = M.seam_shear(net, c, st, T, N, hw)
+    assert left is N and right is N and not clip
+
+    section.steep_seam_shear = True
+    c.node_a, c.node_b = "j", "seam"
+    first = M.seam_shear(net, c, st, T, N, hw)
+    c.node_a, c.node_b = "seam", "j"
+    second = M.seam_shear(net, c, st, T, N, hw)
+    assert not first[2] and not second[2]
+    P = st[:, None] * T[0]
+    for before, after, offset in zip(first[:2], second[:2], (6.25, -6.25)):
+        assert np.allclose(before[-1], after[0])
+        assert abs(before[-1, 0]) < 1e-9
+        assert np.allclose(np.einsum("ij,ij->i", before, N), 1.0)
+        assert np.all(np.diff((P + offset * before) @ T[0]) > 0)
+        assert np.all(np.diff((P + offset * after) @ T[0]) > 0)
+
+
 def test_markings_clipped_to_the_tile_box():
     buf = M.MeshBuf()
     V = np.array([[-2.0, 0.0, 1.0], [2.0, 0.0, 1.0], [2.0, 0.2, 1.0], [-2.0, 0.2, 1.0]])

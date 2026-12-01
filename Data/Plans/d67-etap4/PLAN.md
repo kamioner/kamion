@@ -8,6 +8,12 @@ Decyzja właściciela z 30.11.2026. Plan obejmuje 8 kolejnych komórek siatki AD
 
 Kafle 01 i 06 przecinają oś tylko przy narożnikach i mają `no_standalone_start` zgodnie z konwencją ADR 0231. Przejazd odbierać z załadowanymi oboma sąsiadami. Spawn zestawu umieścić na dłuższym dojeździe po sprawdzeniu odstępu od zapór. Przed wpisem do route_links sprawdzić kierunek pasa, graf obu jezdni, rzędne, zapory przy odłączaniu sąsiada i zakazy skrętu. Droga wykorzystuje też ways 815069899 i 307726269 bez ref. Ostatni punkt (789548,7 E, 603273,3 N) leży za mostem wewnątrz kafla 08.
 
+Pomiar szwów offline z PBF 08.11.2026 i grafu kotwicy:
+
+- Wygoda–01, N 597247. Audyt dopasował 18 z 18 przecięć. Utrzymać oba wpisy Czerwonego Kapturka w319619514 z ADR 0319 (skośne cięcie przy E 780345,81). Wygoda ma też uzgodniony profil wewnętrznych krawędzi Wysockiego przy E 779902,14 i 779920,06 (WORKING_VALUE). Po wygenerowaniu grafu i kontekstu 01 ponownie wygenerować geometrię obu stron. W High clear i overcast obejrzeć te trzy miejsca oraz krótkie ramiona Obłoków, Rycerskiej, Rumcajsa i drugiego przecięcia Czerwonego Kapturka. Na Raginisa przejechać każdą jezdnią z obiema scenami oraz sprawdzić zapory po odłączeniu sąsiada.
+- 01–02. Najbliższa oś ronda Janusza Kochana jest 13,337 m od szwu E 781067. Odbierać rondo z kierunku Wygody w kadrze kierowcy i z góry, z obiema jezdniami załadowanymi. Osobno obejrzeć w1225165150 w rejonie N 597363, zgłoszoną przez audyt jako UWAGA poza trasą.
+- 05–06–07. Odbierać trzy kafle wspólnie z kabiny i nad narożnikiem E 787211 N 601343. Pomiar planarny wskazał ciągły przekrój jezdni i kolizji na obu szwach oraz brak wejścia siatki w czwartą komórkę. Sprawdzić jeszcze rów, rzędne, oznakowanie i ślad zestawu.
+
 ## Dane do pozyskania
 
 [Arkusze 1:5000](arkusze.csv) obejmują rdzeń i margines 32 m (WORKING_VALUE). Lokalnie dostępne są wszystkie 18 godeł każdego produktu. Ze skorowidza GUGiK pobrano 14 arkuszy NMT 1 m PL-EVRF2007-NH z 2025 r. i 14 arkuszy ortofoto RGB 0,25 m z 2024 r. Zasięgi rastrów pokrywają 100% bbox każdego z ośmiu kafli. Wybrać zgodne roczniki po obu stronach szwu. [Pokrycie](pokrycie.csv) mierzy zasięg plików, a maski NoData wymagają kontroli. Wszystkie potrzebne paczki BDOT10k, LoD1 2024 i LoD2 2017 dla rdzeni i dalszego otoczenia (2002, 2061) są lokalnie. [Inwentarz paczek](paczki-powiatowe.csv)
@@ -24,4 +30,4 @@ Przegląd lokalnego `podlaskie-261108.osm.pbf` objął węzły i drogi `highway`
 
 ## Warunek integracji OSM
 
-Wschodnia granica ekstrakcji w `tools/worldgen/osm_extract.py` wynosi 23,32°E. Kafle 06 i 07 są częściowo poza nią, a 08 w całości (23,33254–23,36499°E). Przed generacją rozszerzyć okno o pełne bboxy z marginesem pipeline i odtworzyć ekstrakt z lokalnego PBF. Osobno przygotować łącznik w obrębie Wygody: jej dotychczasowe route_endpoints obsługują kierunek C–Bojary, a nowy przejazd zaczyna się na północnym szwie.
+Wschodnia granica ekstrakcji w `tools/worldgen/osm_extract.py` wynosi 23,37°E i obejmuje wszystkie osiem kafli. Osobno przygotować łącznik w obrębie Wygody. Jej dotychczasowe route_endpoints obsługują kierunek C–Bojary, a nowy przejazd zaczyna się na północnym szwie.
