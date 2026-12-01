@@ -33,3 +33,7 @@ rebuild:
 - wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-08
 teryt_powiat_extra:
 - '2004'
+rail:
+  enabled: true
+  sources: Data/Regions/dk65-grajewo-08/generated/rail_sources.json
+  note: OSM railway=rail + railway=level_crossing (ADR 0217)

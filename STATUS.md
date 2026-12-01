@@ -1187,3 +1187,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w21-risks-s25
 - Krok 1. Przeczytano reguły, ADR 0203/0217/0231, plan etapu 3 i preflight. ADR 0203/0231 wiążą granice z siatką 2048 m.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap3.py` po sprawdzeniu przejazdów w przypiętym PBF.
+- Krok 2. PBF potwierdził 4 węzły na DK65/DW670 w 07–08. W obu definicjach włączono kolej. Oś w 13 ma 27,70 m i mija narożnik o 8,80 m. Plan wymaga odbioru obu szwów przy załadowanych 12–14.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap3.py tests/gis/test_rail_0217.py tests/gis/test_rail_dk65_0223.py tests/gis/test_start_clear_0262.py::test_no_start_marker_only_on_corner_tiles_and_matches_route_endpoints tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

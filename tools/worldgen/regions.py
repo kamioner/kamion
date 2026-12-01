@@ -610,12 +610,14 @@ REGIONS: dict[str, Region] = {
         bbox=(742155, 627967, 744203, 630015), origin=(743179, 628991),
         teryt_powiat="2008", teryt_powiat_extra=(),
         status="WORKING_ASSUMPTION (etap 3, komórka (-17,16), powiaty: PRG)",
+        rail=True,
     ),
     "dk65-grajewo-08": Region(
         id="dk65-grajewo-08", title="DK65 Mońki – Grajewo, odcinek 08", candidate="M_dk65_grajewo",
         bbox=(740107, 627967, 742155, 630015), origin=(741131, 628991),
         teryt_powiat="2008", teryt_powiat_extra=('2004',),
         status="WORKING_ASSUMPTION (etap 3, komórka (-18,16), powiaty: PRG)",
+        rail=True,
     ),
     "dk65-grajewo-09": Region(
         id="dk65-grajewo-09", title="DK65 Mońki – Grajewo, odcinek 09", candidate="M_dk65_grajewo",

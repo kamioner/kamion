@@ -79,6 +79,23 @@ def test_procurement_and_hgv():
     assert all(r["maxaxleload"] == "10" for r in segments)
 
 
+def test_corner_routes_are_streaming_only():
+    marked = set()
+    for row in rows("queue.csv"):
+        rid = row["tile"]
+        endpoints = route(rid)
+        if not endpoints.get("no_standalone_start"):
+            continue
+        marked.add(rid)
+        xmin, ymin, xmax, ymax = REGIONS[rid].bbox
+        a = endpoints["start_epsg2180"]
+        b = endpoints["end_epsg2180"]
+        # Two adjacent tile edges, with no start via the standalone menu.
+        assert ((a[0] in (xmin, xmax) and b[1] in (ymin, ymax)) or
+                (a[1] in (ymin, ymax) and b[0] in (xmin, xmax)))
+    assert marked == {f"dk65-grajewo-{i:02d}" for i in (6, 11, 13, 22)}
+
+
 def test_local_procurement():
     sheets = rows("arkusze.csv")
     assert all(r["status"] == "LOKALNIE" and r["lata_lokalne"] for r in sheets)

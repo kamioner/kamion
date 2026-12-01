@@ -11,6 +11,21 @@ Decyzja właściciela z 30.11.2026. Od zachodniej krawędzi kafla `monki` do Eł
 3. Jedyny szew osi z dotychczasową siecią prowadzi przez Mońki. Etap 1 (DW669/S8 W) i etap 2 (DW678 na południe od Krywlan) łączą się pośrednio przez istniejącą sieć. [Kolejka budowy](queue.csv) · [Przecięcia osi z krawędziami i identyfikatory OSM](szwy.csv)
 4. Po udostępnieniu danych i zakończeniu pomiarów #11 zająć slot heavy. Wykonać ingest i build_region, następnie build_world, eksport trasy i import Win64. Dla szwów, mostów, przejazdów i wlotu DW665 zapisać kadry z kabiny i z góry w High clear oraz High overcast przed poprawkami i po nich. Obejrzeć pary PNG. Przejechać każdy szew w obu kierunkach, wpisać potwierdzone route_links i dopiero po odbiorze dodać sceny do katalogu. Zestaw do próbnego buildu to `Data/build_regions.d67-etap3.json`.
 
+### Odbiór narożnika 12–14 i przejazdów kolejowych 07–08
+
+W kaflu 13 way OSM 23356619 ma 27,70 m osi. Oś mija narożnik (736011, 634111) o 8,80 m i przechodzi przez zachodni bok pod kątem 70,3° od normalnej. Po południowo-zachodniej stronie narożnika brakuje kafla. Lokalne przesunięcie boku zmieniłoby wymiary kafli i długość wspólnej krawędzi z sąsiadem. Przesunięcie siatki zmieniłoby także połączenia z resztą świata. Zachowujemy siatkę ADR 0203 i tryb przejazdowy kafla 13 według ADR 0231. Odbiór wymaga jednoczesnego załadowania 12, 13 i 14. Na szwach (736020,354; 634111) i (736011; 634137,073) sprawdzić w obu kierunkach ciągłość pasów, kolizji, pobocza i rowu oraz brak zapór na otwartym połączeniu. Kadr z góry ma pokazać oba szwy i brakującą ćwiartkę. Szczelina w obrysie jezdni lub kolizji blokuje odbiór.
+
+Etap kolei ADR 0217 jest włączony w 07 i 08. Odczyt przypiętego PBF oraz kilometraż z audytu DK65 wskazują poniższe punkty do odbioru. Identyfikatory OSM służą do kontroli wygenerowanych płyt i wyposażenia. W kaflu 08 oba węzły na DK65 mają ten sam ref OSM i dzieli je 34,3 m, więc trzeba obejrzeć całą strefę przejazdu oraz bliskie skrzyżowanie przed szwem z 09. W kaflu 07 osobno odebrać DW670, przyszłą kotwicę fali 24.
+
+| Kafel | Droga | Węzeł OSM | E, N (EPSG:2180) | Położenie na DK65 |
+|---|---|---:|---|---|
+| 07 | DK65 | 3466269513 | 742994,26 · 628886,85 | km 9,051 |
+| 07 | DW670 | 2296357504 | 743364,64 · 628653,65 | — |
+| 08 | DK65 | 1134826743 | 741934,27 · 629896,10 | km 10,528 |
+| 08 | DK65 | 1124808606 | 741933,88 · 629930,36 | km 10,562 |
+
+Przed pilotem odtworzyć źródła torów przez `build_region` dla 07 i 08, następnie sprawdzić `rail.json`, zgodność płyt z niweletą jezdni i wyposażenia z referencją oraz ciągłość torów na szwie 07→08. Na szwie 08→09 sprawdzić, czy koniec toru w 08 jest widoczny z DK65. W 09 most kolejowy nad Biebrzą ma własne nadpisanie `rail_bridge_silhouette`. Ewentualne przedłużenie torów do 09 wymaga odbioru razem z tym mostem.
+
 ## Dane lokalne i dalsza weryfikacja
 
 Kontrola PRG i paczek powiatowych przechodzi dla wszystkich 23 rdzeni i pierścieni ±4200 m. W kaflach 22–23 rdzeń leży w powiecie grajewskim (2004), a pierścienie sięgają powiatu ełckiego (2805). Wspólny wycinek PRG WFS dla tych dwóch pierścieni usuwa luki na styku granic z osobnych paczek BDOT10k. Pilot wymaga również przywrócenia dwóch przypiętych plików NMT 2025, `N-34-94-D-a-3-3` i `N-34-94-D-c-1-1`. Są zapisane w [cache.csv](cache.csv) pod `Data/raw/nmt-grajewo-2025`.
