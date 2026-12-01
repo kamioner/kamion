@@ -1105,3 +1105,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suchowola-s25 · pierwsze rendery i korekta podglądu
 - Unity High Win64 zapisało 16 PNG clear/overcast. Powiększenia DK8 pokazują obie wieże i niemal krawędziowy szczyt łuku. Kadr zachodni pokazał przesłonę z zastępczej bryły NMPT, więc kadry detali wydzielono na NMT.
 - Pomiary rozszerzono na obie wizyty dw670-20. Głaz zasłonięty w 618/618 stacjach. Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.
+
+## codex-hero-suchowola-s25 · zgodność narzędzia QA
+- Kompilator Unity odrzucił użyte przeciążenie File.Move. Zapis statystyk obu etapów używa teraz obsługiwanego File.Copy.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.

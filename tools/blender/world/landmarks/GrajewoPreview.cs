@@ -80,7 +80,7 @@ public static class GrajewoPreview
                 string output = Path.Combine(root, artifact, "unity", tag, preset);
                 total += VisualQaRunner.Render(scene, 1280, 720, "High", output, preset, cameras);
                 if (cameras != null)
-                    File.Move(Path.Combine(output, "stats.txt"), Path.Combine(output, $"stats-{siteName}.txt"), true);
+                    File.Copy(Path.Combine(output, "stats.txt"), Path.Combine(output, $"stats-{siteName}.txt"), true);
             }
         }
         int expected = (cameras?.Split(',').Length ?? site.cameras.Length) * variants.Length * 2;
