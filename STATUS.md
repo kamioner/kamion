@@ -901,3 +901,19 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Weryfikacja końcowa: 30 wywołań -WhatIf, 26 skryptów bez błędu składni, 63 testy budżetowe i 77 testów celowanych. Próba na atrapach potwierdziła kolejność grafy → audyt → siatki → import. Raport i dowody skopiowano do głównego artifacts/codex-waves-fix-s25. Pełny przebieg czeka na wejścia wymienione w WYNIKI.md.
 Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł: pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted
+
+## codex-prg-wave21-s25 · rozpoznanie
+- PRG WFS GUGiK potwierdza w obwiedni luki powiat ełcki (2805) obok grajewskiego (2004). Audyt offline CC0 wykazał 10 braków z 80 plików.
+- Następny krok: pobranie nagłówków i paczek 2805 przez curl.exe z opendata.geoportal.gov.pl, potem wgpy.cmd -m tools.worldgen.extend_prg_bdot.
+
+## codex-prg-wave21-s25 · paczki 2805
+- Pobrano lokalnie BDOT10k GPKG, LoD1 2024 i LoD2 2017 z oficjalnych adresów GUGiK. Łącznie 70 136 918 B. Zapisano SHA-256 i sprawdzono CRC wszystkich wpisów.
+- Następny krok: `wgpy.cmd -m tools.worldgen.extend_prg_bdot`, następnie weryfikacja `wgpy.cmd -m tools.worldgen.wave_preflight counties Data/Plans/d67-etap3`.
+
+## codex-prg-wave21-s25 · pokrycie
+- Wspólny wycinek PRG WFS rozwiązał rozbieżności granic BDOT10k 2004 i 2805. Bramka counties dla 23 kafli przechodzi, rejestr paczek wzrósł z 78 do 96 wierszy.
+- Następny krok: `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_d67_etap3.py`.
+
+## codex-prg-wave21-s25 · odbiór wejść
+- PRG i paczki 23/23. Budżety 63/63, testy PRG i etapu 3 296/296. Audyt offline nadal zgłasza 10 map CC0 i dwa brakujące arkusze NMT. Raport i dowody w artifacts/codex-prg-wave21-s25.
+- Następny krok lidera po przeniesieniu Data/raw/gugik-wave21, uzupełnieniu wejść i odbiorze fali 20: `pwsh -NoProfile -File artifacts/regen-wave-21-s25/prepare.ps1 -Wave20Accepted`.
