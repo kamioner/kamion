@@ -62,10 +62,14 @@ def _stations(points):
 
 
 def test_catalog_has_all_regions():
-    # 21 regions before the ring of ADR 0231; the ring tiles join the catalog one by one as they are built (up to 39);
-    # ADR 0288: + the 15 tiles of the loop S8 <-> DW671 <-> Tykocin (5 built on 2026-11-17) = up to 54;
-    # + 3 tiles of ADR 0278 / D81 (wygoda, bojary, mickiewicza) = up to 57
-    assert 21 <= len(REGION_IDS) <= 57 and len(set(REGION_IDS)) == len(REGION_IDS)
+    # ADR 0229: a region with an exported start route must appear once in the catalog.
+    catalog_ids = set(REGION_IDS)
+    route_ids = {path.parent.name for path in REGIONS.glob("*/route_start.json")}
+    assert len(catalog_ids) == len(REGION_IDS), "Duplicate region IDs in the catalog"
+    assert catalog_ids == route_ids, (
+        f"Missing from catalog: {sorted(route_ids - catalog_ids)}; "
+        f"Catalog entries without a start route: {sorted(catalog_ids - route_ids)}"
+    )
 
 
 def test_catalog_is_what_the_exporter_derives():
