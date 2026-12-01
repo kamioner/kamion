@@ -1001,3 +1001,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-bridges-s25 · geometria przepraw
 - Bokiny mają oddzielny rdzawobrązowy pochwyt, ciemniejszą stal balustrad, dylatacje grzebieniowe po przekroju jezdni i kap, podstawy filarów oraz stożki odrysowane z ortofotomapy. Na DK65 generator wiąże generyczne słupki z zachowanymi przęsłami balustrady, dodaje żebra grodzic i przygasza materiały.
 - Następny krok po bazowym renderze PBR: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_grajewo_church.py`.
+
+## codex-hero-fix-bridges-s25 · materiały i dylatacje
+- Wybrano beton szalunkowy dla podpór, matowy panel dla stożków i ciągłą szczelinę w strefie grzebienia. Wyeksportowano katalog materiałów importera. Dokumentacja wskazuje źródła, status wymiarów i granicę wycinka.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py --tier High --only retaining_wall_cast,brick`.

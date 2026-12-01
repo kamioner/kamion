@@ -17,3 +17,7 @@ Jezdnia, płyta pomostu i kolizja nawierzchni pochodzą z generatora dróg. Asym
 ## Weryfikacja przed falą 20
 
 Wycinek na osi OSM, z lokalnym NMT i geometrią wygenerowaną bez budowy kafla, ma 212,88 m, 7 przęseł, 6 filarów i 2 przyczółki. Dedykowane siatki z dylatacjami mają 8 508 tris High i 1 968 tris Low, kolizja podpór ma 80 tris. Zestaw 99 testów GIS przeszedł, a niezależna ocena geometrii na kadrach Blender clear/overcast dała PASS. Bramka fotograficzna w Unity, widok nocny i sprawdzenie przejazdu zostają do fali 20.
+
+## Korekta po przeglądzie s25
+
+Paletę zewnętrznej balustrady i grzebień dylatacji opracowano na podstawie `narew_01`. Szerokość strefy dylatacji 0,40 m, rozmiar zębów, barwy i wysokość podstawy podpór są `WORKING_VALUE`. Dylatacja wykorzystuje przekrój jezdni i kapy na stacji, z zachowaniem rozdziału przy krawężniku. Cztery obrysy stożków odrysowano z ortofotomapy GUGiK 2024 i osadzono na konformowanym terenie. Próbę Unity URP z asfaltową jezdnią, NMT i taflą z BDOT10k zapisano w `artifacts/codex-hero-fix-bridges-s25`. Położenie masztów, roślinność i przejazd na docelowym kaflu pozostają `UNVERIFIED`.

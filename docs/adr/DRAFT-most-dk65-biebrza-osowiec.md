@@ -16,3 +16,7 @@ Status proponowany do fali 21. Gałąź `codex-hero-biebrza-s25`. Powiązane ADR
 ## Odbiór
 
 Na wycinku OSM, BDOT i NMT generator rozpoznał bieg drogowy 81,91 m, z rozpiętościami 20,83 + 32,78 + 20,83 m, oraz kratownice 64,32 i 63,61 m. Dodatkowa geometria drogowa wraz z dylatacjami ma 4537 tris High i 1113 Low. Kratownice razem mają 1976 tris High i 776 Low. Wycinek obejrzano przed i po w Unity High i w Blenderze dla `clear` i `overcast`. Testy GIS, w tym regresje dla Biebrzy i Bokin, zakończyły się wynikiem 74/74. Dowody są w `artifacts/codex-hero-biebrza-s25/`. Widoczność wśród roślinności, rzeczywiste podłączenie do trasy oraz budżet klatki po pełnym imporcie są `UNVERIFIED` do pilota fali 21.
+
+## Korekta po przeglądzie s25
+
+Słupki generycznej balustrady pozostają na rampie wzdłuż zachowanych pasów poręczy. Opaska grodzic ma żebra w High i uproszczony obrys w Low. Wysokość górnej krawędzi 107,40 m EVRF2007 to `WORKING_VALUE`, 0,68 m ponad taflą podglądu. Beton filarów korzysta z szalunkowego zestawu `retaining_wall_cast`, a płyty umocnień z `concrete_panels_wall`. Niebieska balustrada i zielony pas gzymsowy mają paletę dobraną do zdjęcia `biebrza_01`. Porównanie Unity zapisano w `artifacts/codex-hero-fix-bridges-s25`.

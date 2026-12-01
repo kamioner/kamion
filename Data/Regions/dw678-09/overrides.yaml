@@ -34,7 +34,7 @@ overrides:
       support_material: bridge_concrete_formed
       # WORKING_VALUE: NMT sample under the river span and visually estimated plinth rise.
       pier_footing: {water_level_m: 115.01, rise_m: 0.32}
-      revetment_material: bridge_concrete_formed
+      revetment_material: bridge_concrete_revetment
       # Traced toe/shoulder of the four revetments on GUGiK orthophoto 2024 (EPSG:2180).
       revetments_en:
         - [[763837.5, 583517.5], [763839.0, 583524.0], [763842.3, 583523.0], [763845.0, 583519.0], [763843.0, 583516.8]]

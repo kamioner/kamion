@@ -35,7 +35,7 @@ def build_sample(overrides, monkeypatch, reverse=False, length=213.23, way=87573
                                   "road_asphalt", True, 1, False, 90, None, None)
     nodes = {k: {"deg": 1, "boundary": False} for k in ("1", "2")}
     net = network.Network(nodes, {edge: section}, [section], [chain], (0.0, 0.0))
-    world = SimpleNamespace(net=net, buf=meshing.MeshBuf(), bridges=[])
+    world = SimpleNamespace(net=net, buf=meshing.MeshBuf(), bridges=[], origin=np.array([763659.0, 583935.0]))
     for coarse in (False, True):
         meshing.build_ribbon(world.buf, net, chain, coarse=coarse)
     return world, chain

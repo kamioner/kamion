@@ -209,14 +209,17 @@ def _finger_joint(buf, c, center, width, src):
         surfaces.update({(side, 0): 1, (side, 2): 1, (side, 3): 8})
     for (side, segment), count in surfaces.items():
         parts = {"bokiny_joint_steel": [], "bokiny_joint_gap": []}
-        for i in range(count):
-            # Alternate the dark slot across the width to trace the comb teeth.
-            shift = .038 * (-1 if i % 2 else 1)
-            stations = center + np.array([-width / 2, shift - .018, shift + .018, width / 2])
-            for mat, a, b in zip(("bokiny_joint_steel", "bokiny_joint_gap", "bokiny_joint_steel"),
-                                 stations, stations[1:]):
-                parts[mat].extend(point(s, side, segment, lateral / count)
-                                  for s in (a, b) for lateral in (i, i + 1))
+        # Connect the alternately offset slots with short diagonals between teeth.
+        shifts = .038 * (-1) ** np.arange(count)
+        positions = [(0, shifts[0]), *((i + d, shift) for i, shift in enumerate(shifts) for d in (.12, .88)),
+                     (count, shifts[-1])]
+        for (u, a), (v, b) in zip(positions, positions[1:]):
+            left = center + np.array([-width / 2, a - .018, a + .018, width / 2])
+            right = center + np.array([-width / 2, b - .018, b + .018, width / 2])
+            for i, mat in enumerate(("bokiny_joint_steel", "bokiny_joint_gap", "bokiny_joint_steel")):
+                parts[mat].extend(point(s, side, segment, fraction)
+                                  for s, fraction in ((left[i], u / count), (right[i], v / count),
+                                                      (left[i + 1], u / count), (right[i + 1], v / count)))
         for mat, rows in parts.items():
             vertices = np.asarray(rows)
             triangles = np.concatenate([M.grid_tris(2, 2, flip=side < 0) + j

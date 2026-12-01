@@ -1141,9 +1141,11 @@ M.update({
     "bokiny_joint_steel": {"color": [0.205, 0.20, 0.18], "rough": 0.72, "metal": 0.18},
     "bokiny_joint_gap": {"color": [0.025, 0.024, 0.022], "rough": 0.94},
     "bridge_concrete_formed": {"color": [0.235, 0.228, 0.214], "rough": 0.88, "surface": "concrete",
-                               "texture_set": "concrete_panels_wall", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+                               "texture_set": "retaining_wall_cast", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
     "bridge_concrete_damp": {"color": [0.125, 0.121, 0.105], "rough": 0.92, "surface": "concrete",
-                              "texture_set": "concrete_panels_wall", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+                              "texture_set": "retaining_wall_cast", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+    "bridge_concrete_revetment": {"color": [0.23, 0.224, 0.210], "rough": 0.89, "surface": "concrete",
+                                   "texture_set": "concrete_panels_wall", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
     "biebrza_rail_blue": {"color": [0.069, 0.126, 0.174], "rough": 0.79, "metal": 0.1},
     "bridge_fascia_biebrza": {"color": [0.073, 0.12, 0.09], "rough": 0.83, "sky_occ": SKY_OCC_STRUCT},
 })
