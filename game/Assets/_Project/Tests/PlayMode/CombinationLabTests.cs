@@ -301,8 +301,8 @@ namespace Game.Tests
             {
                 Assert.IsTrue(wheel.Contact, wheel.Name);
                 Assert.Greater(wheel.Fz, 0, wheel.Name);
-                Assert.AreEqual(O.y + grade * wheel.ContactPoint.Z, wheel.ContactPoint.Y, 0.005, wheel.Name);
-                rearContact = Math.Min(rearContact, wheel.ContactPoint.Z);
+                Assert.AreEqual(O.y + grade * wheel.ContactPoint.z, wheel.ContactPoint.y, 0.005, wheel.Name);
+                rearContact = Math.Min(rearContact, wheel.ContactPoint.z);
             }
             return rearContact;
         }

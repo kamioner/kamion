@@ -864,3 +864,6 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -
 
 Dodano osobną siatkę kolizji z przekrojami co 25 m i test 40 t obejmujący przejazd obu pojazdów przez środkowy szew. Pierwsze visual-QA zatrzymało się na danych pojazdu, drugi przebieg zbiegł się ze zmianą kodu.
 Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64
+
+Poprawiono nazwy pól współrzędnych Vec3 użytych przez nowy test po diagnostyce kompilatora Unity.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64
