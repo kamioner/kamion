@@ -33,7 +33,8 @@ WORK_CRS = "EPSG:2180"
 # `monki-e`, `dk65-monki-07`, `tykocin`, `dw671-tykocin-09` (their roads.graph.json came out empty or without DK65).
 # The ring tiles + 600 m span lon 22.740-23.211, lat 53.087-53.426 (EPSG:2180 -> WGS84, computed from regions.py).
 # D67 stages 2-6: tile extents 22.44692..23.36499 E, 53.02855..53.65113 N, rounded outwards.
-BBOX_WGS84 = (22.44, 53.02, 23.37, 53.66)
+# Etap 9: do wschodniego pierścienia far_field Sokółki i marginesu ekstrakcji OSM.
+BBOX_WGS84 = (22.44, 53.02, 23.65, 53.66)
 
 ROAD_TAGS = (
     "highway", "name", "ref", "lanes", "lanes:forward", "lanes:backward", "maxspeed",

@@ -1,6 +1,7 @@
 """Odtwarza plan DK19 z pomiaru DK19N i przypiętego PBF, bez generowania świata."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 import osmium
@@ -11,17 +12,17 @@ from shapely import box, make_valid, set_precision, union_all
 from shapely.geometry import LineString, Point, mapping
 
 from pozyskaj import PLAN, ROOT, write_rows
+from kotwica import ANCHOR, audit
 from tools.worldgen import powiaty
 from tools.worldgen.sources import sha256_of
 
-ANCHOR = "dk8-wasilkow-03"
 CANDIDATE = "DK19_wasilkow_sokolka_etap9"
 PRODUCTS = ("bdot10k", "lod1-2024", "lod2-2017")
 KEYS = ("xmin", "ymin", "xmax", "ymax")
 REGION_FILE = ROOT / "tools/worldgen/regions.py"
 BEGIN = "    # BEGIN d67-etap9 (plan.py)"
 END = "    # END d67-etap9"
-SHORT = 120  # WORKING_VALUE, minimalna długość odcinka dla samodzielnego startu
+SHORT = 450  # ADR 0231 §5a, NO_START_BELOW_M w scripts/export-region-catalog.py
 
 
 def json_write(path, data):
@@ -83,6 +84,16 @@ def route_line(rows):
     return LineString(coordinates)
 
 
+def camera(area, ident, target, offset, eye, pitch, note):
+    east, north = offset
+    position = (target[0] + east, target[1] + north)
+    if not box(*area).contains(Point(position)):
+        raise ValueError(f"{ident}: kamera poza kaflem")
+    return {"id": ident, "pos_en": [position[0] - area[0] - 1024, position[1] - area[1] - 1024],
+            "heading_deg": math.degrees(math.atan2(-east, -north)) % 360, "eye_m": eye,
+            "pitch_deg": pitch, "fov_deg": 60, "note": note}
+
+
 def generate(measurement, out):
     forward, reverse = measurement["visits"], measurement["back_visits"]
     cells = [tuple(row["ij"]) for row in forward]
@@ -129,9 +140,25 @@ def generate(measurement, out):
             break
     if crossing_ids:
         raise ValueError(f"Brak współrzędnych przejazdów: {crossing_ids}")
+    critical_seam = next(s for s in measurement["seams"] if 269075493 in s["bridge"])
+    short_entry = forward[-2]["enter"]
+    short_exit = forward[-2]["exit"]
+    short_middle = [(a + b) / 2 for a, b in zip(short_entry, short_exit, strict=True)]
+    cameras = {
+        "dk19-sokolka-02": [
+            ("wiadukt-od-poludnia", critical_seam["xy"], (45, -50), 8, -6, "Wiadukt i oba przekroje jezdni"),
+        ],
+        "dk19-sokolka-03": [
+            ("wiadukt-od-polnocy", critical_seam["xy"], (50, 42), 8, -6, "Przyczółki i połączenie obu części"),
+            ("wiadukt-skrajnia", critical_seam["xy"], (-42, 30), 1.7, 0, "Widok od poziomu gruntu"),
+        ],
+        "dk19-sokolka-20": [
+            ("naroznik-dk19", short_middle, (-70, 50), 8, -7, "Oba brzegi krótkiego kafla i zapory"),
+        ],
+    }
 
     registry = [BEGIN]
-    queue, packages, coverage = [], [], []
+    queue, packages, coverage, menu = [], [], [], []
     for index, cell in enumerate(cells):
         tile = tiles[cell]
         area = boxes[tile]
@@ -169,7 +196,8 @@ def generate(measurement, out):
             data["water"] = {"enabled": True}
         if tile in rail:
             data["rail"] = {"enabled": True}
-        (folder / "region.yaml").write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf8")
+        (folder / "region.yaml").write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True),
+                                           encoding="utf8", newline="\n")
         visit, back = forward[index], reverse[-index-1]
         length = visit["end"] - visit["start"]
         short = min(length, back["end"] - back["start"]) < SHORT
@@ -181,8 +209,14 @@ def generate(measurement, out):
         })
         json_write(folder / "sources.authored.json", {"provenance": "authored_override, ADR 0209/0212",
                    "pins": {"nmt_year": "2025"}, "reason": "Wspólny cykl NMT 2025 z kotwicą dk8-wasilkow-03."})
-        queue.append((index, tile, cell[0], cell[1], tiles[cells[index-1]], "pilot" if index <= 3 else "chain",
+        if tile in cameras:
+            json_write(folder / "control_cameras_place.authored.json", {
+                "provenance": "authored_override, WORKING_VALUE, punkty szwów OSM i odsunięcia kamer",
+                "cameras": [camera(area, *spec) for spec in cameras[tile]],
+            })
+        queue.append((index, tile, cell[0], cell[1], tiles[cells[index-1]], "DK19", "pilot" if index <= 3 else "chain",
                       "tak" if short else "nie"))
+        menu.append((9, tile, title, "Przejazd DK19 w stronę Sokółki."))
 
     registry.append(END)
     original = REGION_FILE.read_text("utf8")
@@ -191,8 +225,10 @@ def generate(measurement, out):
         original = original[:start] + original[original.index(END, start) + len(END) + 1:]
     marker = "\n}\n"
     end = original.index(marker, original.index("REGIONS: dict"))
-    REGION_FILE.write_text(original[:end] + "\n" + "\n".join(registry) + original[end:], encoding="utf8")
-    write_rows("queue.csv", ("kolejność", "tile", "i", "j", "depends_on", "fala", "no_standalone_start"), queue)
+    REGION_FILE.write_text(original[:end] + "\n" + "\n".join(registry) + original[end:],
+                           encoding="utf8", newline="\n")
+    write_rows("queue.csv", ("kolejność", "tile", "i", "j", "depends_on", "chain", "fala", "no_standalone_start"), queue)
+    write_rows("region_menu.authored.csv", ("stage", "id", "label", "description"), menu)
     write_rows("paczki-powiatowe.csv", ("region", "teryt", "zasięg", "paczka", "status"), packages)
     write_rows("mosty.csv", ("way", "od_m", "długość_m", "kafle", "przecinane_obiekty"), bridge_rows)
     write_rows("kolej.csv", ("węzeł_OSM", "region", "punkt_epsg2180", "od_m"), crossings)
@@ -200,14 +236,16 @@ def generate(measurement, out):
         "schema": "truck-sim-pl/build-regions/1", "note": "Fala 27, po odbiorze i rejestracji scen.",
         "regions": ["d67-full", *(r[1] for r in queue)],
     })
-    build_navigation(measurement, tiles, line, backward)
+    anchor = audit(measurement)
+    json_write(out / "kotwica.json", anchor)
+    build_navigation(measurement, tiles, line, backward, anchor["approaches"])
     for tile in boxes:
         coverage.append((tile, *boxes[tile], *rings[tile]))
     write_rows("obwiednie.csv", ("region", *KEYS, *(f"ring_{key}" for key in KEYS)), coverage)
     print(f"{len(queue)} nowych kafli, {line.length:.3f} / {backward.length:.3f} m")
 
 
-def build_navigation(measurement, tiles, line, backward):
+def build_navigation(measurement, tiles, line, backward, approaches):
     visits, links, corridors = [], [], []
     for direction, path, axis, destination in (
         ("tam", measurement["visits"], line, "sokolka-dk19"),
@@ -221,8 +259,11 @@ def build_navigation(measurement, tiles, line, backward):
             via = list(axis.interpolate((visit["start"] + visit["end"]) / 2).coords[0])
             ordered.append(tile)
             paths.append(f"link:{link}")
-            links.append({"id": link, "tile": tile, "destination": destination,
-                          "start_epsg2180": start, "via_epsg2180": [via], "end_epsg2180": end})
+            authored = {"start_epsg2180": start, "via_epsg2180": [via], "end_epsg2180": end}
+            if tile == ANCHOR:
+                approach = approaches["DK8_do_DK19" if direction == "tam" else "DK19_do_DK8"]
+                authored = {key: approach[key] for key in authored}
+            links.append({"id": link, "tile": tile, "destination": destination, **authored})
             visits.append((direction, index, tile, f"{visit['start']:.6f}", f"{visit['end']:.6f}",
                            *start, *end))
         corridors.append({"id": f"etap9-dk19-{direction}", "destination": destination,
@@ -245,7 +286,8 @@ def build_navigation(measurement, tiles, line, backward):
     write_rows("szwy.csv", ("korytarz", "z", "do", "przecięcia_EPSG2180", "rozstaw_m", "kąt_tam_deg",
                            "kąt_powrót_deg", "narożnik_m", "most_tam", "most_powrót"), seams)
     (PLAN / "route_links.WORKING_VALUE.yaml").write_text(
-        yaml.safe_dump({"links": links, "corridors": corridors}, sort_keys=False, allow_unicode=True), encoding="utf8")
+        yaml.safe_dump({"links": links, "corridors": corridors}, sort_keys=False, allow_unicode=True),
+        encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,149 @@
+import csv
+import json
+import math
+from pathlib import Path
+
+import yaml
+from pyproj import Transformer
+from shapely.geometry import Point, box
+
+from tools.worldgen import osm_extract, powiaty
+from tools.worldgen.regions import REGIONS, source_pins
+
+ROOT = Path(__file__).resolve().parents[2]
+PLAN = ROOT / "Data/Plans/d67-etap9"
+REGION_DIR = ROOT / "Data/Regions"
+MANIFESTS = ROOT / "Data/SourceManifests"
+ANCHOR = "dk8-wasilkow-03"
+
+
+def rows(name):
+    with (PLAN / name).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def json_doc(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def point(row, prefix):
+    return [float(row[f"{prefix}_{axis}"]) for axis in ("E", "N")]
+
+
+def test_queue_visits_and_build_spec():
+    queue = rows("queue.csv")
+    tiles = [r["tile"] for r in queue]
+    assert tiles == [f"dk19-sokolka-{i:02}" for i in range(1, 22)]
+    assert [r["depends_on"] for r in queue] == [ANCHOR, *tiles[:-1]]
+    spec = json_doc(ROOT / "Data/build_regions.d67-etap9.json")
+    assert spec["regions"] == ["d67-full", *tiles]
+    visits = rows("przejazd.csv")
+    ordered = [ANCHOR, *tiles]
+    for direction, order, length in (("tam", ordered, 32284.089), ("powrot", ordered[::-1], 32274.932)):
+        route = [r for r in visits if r["kierunek"] == direction]
+        assert [r["region"] for r in route] == order
+        assert float(route[0]["od_m"]) == 0
+        assert math.isclose(float(route[-1]["do_m"]), length, abs_tol=0.001)
+        assert all(float(r["do_m"]) > float(r["od_m"]) for r in route)
+        for a, b in zip(route, route[1:]):
+            assert a["do_m"] == b["od_m"]
+            assert math.dist(point(a, "koniec"), point(b, "start")) < 0.001
+
+
+def test_seams_preserve_both_carriageways_and_bridge():
+    visits = rows("przejazd.csv")
+    forward = [r for r in visits if r["kierunek"] == "tam"]
+    backward = [r for r in visits if r["kierunek"] == "powrot"][::-1]
+    seams = rows("szwy.csv")
+    assert len(seams) == 21
+    assert [r["rozstaw_m"] for r in seams if " / " in r["przecięcia_EPSG2180"]] == ["13.591", "17.311"]
+    for i, seam in enumerate(seams):
+        a, b = seam["z"], seam["do"]
+        assert (a, b) == (forward[i]["region"], forward[i+1]["region"])
+        edge = box(*REGIONS[a].bbox).intersection(box(*REGIONS[b].bbox))
+        assert edge.geom_type == "LineString" and edge.length == 2048
+        cuts = [list(map(float, s.split())) for s in seam["przecięcia_EPSG2180"].split("/")]
+        assert math.dist(cuts[0], point(forward[i], "koniec")) < 0.001
+        assert math.dist(cuts[-1], point(backward[i+1], "koniec")) < 0.001
+        assert all(edge.distance(Point(p)) < 0.001 for p in cuts)
+    assert seams[2]["most_tam"] == "269075493"
+    assert not seams[2]["most_powrót"]
+    assert len(rows("mosty.csv")) == 7
+    assert {r["węzeł_OSM"] for r in rows("kolej.csv")} == {"2139391688", "60038665", "3310608852"}
+
+
+def test_registered_definitions_match_prg_rings_and_osm_window():
+    project = Transformer.from_crs(2180, 4326, always_xy=True)
+    osm_window = box(*osm_extract.BBOX_WGS84)
+    pbf = json_doc(MANIFESTS / "osm-geofabrik-podlaskie.json")
+    county_rows = rows("paczki-powiatowe.csv")
+    new = {r["tile"]: r for r in rows("queue.csv")}
+    short = set()
+    for tile in (ANCHOR, *new):
+        reg = REGIONS[tile]
+        ring = powiaty.ring_bbox(reg.origin)
+        assert osm_window.covers(box(*project.transform_bounds(*ring)))
+        assert abs(sum(powiaty.powiat_shares(ring).values()) - 1) < 0.001
+        ring_counties = powiaty.powiaty_for_bbox(ring)
+        assert {(r["teryt"], r["paczka"]) for r in county_rows if r["region"] == tile} == {
+            (county, kind) for county in {*reg.powiaty, *ring_counties}
+            for kind in ("bdot10k", "lod1-2024", "lod2-2017")
+        }
+        if tile == ANCHOR:
+            continue
+        folder = REGION_DIR / tile
+        definition = yaml.safe_load((folder / "region.yaml").read_text(encoding="utf-8"))
+        assert definition["definition_only"]
+        assert tuple(definition["bbox"][k] for k in ("xmin", "ymin", "xmax", "ymax")) == reg.bbox
+        assert reg.powiaty == powiaty.powiaty_for_bbox(reg.bbox)
+        assert source_pins(tile)["nmt_year"] == "2025"
+        restriction = json_doc(folder / "turn_restrictions.json")
+        assert restriction["source_sha256"] == pbf["sha256"]
+        assert restriction["schema"] == "truck-sim-pl/turn-restrictions/1"
+        ids = [r["id"] for r in restriction["restrictions"]]
+        assert ids == sorted(set(ids))
+        if json_doc(folder / "route_endpoints.json")["no_standalone_start"]:
+            short.add(tile)
+    assert short == {"dk19-sokolka-02", "dk19-sokolka-18", "dk19-sokolka-20"}
+
+
+def test_route_links_draft_accounts_for_each_visit():
+    draft = yaml.safe_load((PLAN / "route_links.WORKING_VALUE.yaml").read_text(encoding="utf-8"))
+    links = {f"link:{link['id']}": link for link in draft["links"]}
+    visits = rows("przejazd.csv")
+    used = set()
+    for direction, corridor in zip(("tam", "powrot"), draft["corridors"], strict=True):
+        expected = [r for r in visits if r["kierunek"] == direction]
+        assert corridor["tiles"] == [r["region"] for r in expected]
+        for path, visit in zip(corridor["paths"], expected, strict=True):
+            assert path not in used
+            used.add(path)
+            link = links[path]
+            assert link["tile"] == visit["region"]
+            assert link["destination"] == corridor["destination"]
+            for key, prefix in (("start_epsg2180", "start"), ("end_epsg2180", "koniec")):
+                dk8_end = link["tile"] == ANCHOR and (direction, prefix) in {
+                    ("tam", "start"), ("powrot", "koniec"),
+                }
+                if dk8_end:
+                    assert link[key][1] == REGIONS[ANCHOR].bbox[1]
+                else:
+                    assert math.dist(link[key], point(visit, prefix)) < 0.001
+            assert all(box(*REGIONS[link["tile"]].bbox).covers(Point(p)) for p in link["via_epsg2180"])
+    assert used == links.keys()
+
+
+def test_cache_pins_and_mask_inventory():
+    pins = rows("cache.csv")
+    manifests = {p["manifest"]: json_doc(MANIFESTS / f"{p['manifest']}.json") for p in pins}
+    for pin in pins:
+        entry = manifests[pin["manifest"]]["files"]
+        assert sum(pin["sha256"] == r["sha256"] and pin["local_path"] == r["local_path"] for r in entry) == 1
+    for product in ("NMT", "ORTO"):
+        sheets = [r for r in rows("arkusze.csv") if r["produkt"] == product]
+        assert {r["region"] for r in sheets} == {r["tile"] for r in rows("queue.csv")}
+        gods = {r["godło_1_5000"] for r in sheets}
+        assert len(gods) == 41
+        assert gods == {r["godlo"] for r in pins if r["manifest"].startswith(f"gugik-{product.lower()}-")}
+    assert len(rows("pokrycie.csv")) == 21
+    assert all(r["NMT_NoData_rdzen"] == r["ORTO_NoData_rdzen"] == "0" for r in rows("pokrycie.csv"))
