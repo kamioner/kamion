@@ -37,13 +37,15 @@ function Invoke-WavePreflight([string]$Action, [string[]]$Ids, [string[]]$Option
     $result
 }
 
-function Assert-WaveAnchors {
-    $options = if ($dependencyStages.Count) { @('--stages') + $dependencyStages } else { @() }
+function Assert-WaveAnchors([switch]$SourcesOnly) {
+    $options = @()
+    if ($dependencyStages.Count) { $options += @('--stages') + $dependencyStages }
+    if ($SourcesOnly) { $options += '--sources-only' }
     Invoke-WavePreflight 'dependencies' $anchors $options
 }
 
-function Assert-WaveInputs([string[]]$Ids) {
-    Assert-WaveAnchors
+function Assert-WaveInputs([string[]]$Ids, [switch]$SourcesOnly) {
+    Assert-WaveAnchors -SourcesOnly:$SourcesOnly
     Invoke-WaveStep 'CC0 offline' $python @('art-source/world/materials/_src/cc0_fetch.py') "$evidenceDir/logs/inputs.log"
     Invoke-WavePreflight 'inputs' $Ids
 }
@@ -70,6 +72,7 @@ function Assert-WavePrepared {
 }
 
 function Render-WaveTile([string]$Id, [string]$Phase, [string]$Neighbours = 'none') {
+    Assert-WaveDisk "visual-qa $Phase" $Id
     $scene = "World_${Id}_High"
     $log = "$evidenceDir/logs/vqa-$Id.log"
     Invoke-WaveUnity $waveName $log {
@@ -121,7 +124,8 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
     try {
         Assert-WaveDisk 'start kolejki'
         Assert-WavePrepared
-        Assert-WaveInputs $Selected
+        # Prepare verified baseline GLBs. During a retry, an interrupted world write must be rebuilt from source.
+        Assert-WaveInputs $Selected -SourcesOnly
         if ($Expand -and !(Test-WaveStamp "$stateDir/pilot.accepted" 'pilot' ($pilotTiles + $anchors))) {
             foreach ($id in $pilotTiles) {
                 Assert-RegionalTile $id
@@ -133,11 +137,12 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
         }
         $existing = @((($anchors + @(Invoke-WavePreflight 'adjacent' $Selected)) |
             Where-Object { $_ -and $_ -notin $tiles } | Sort-Object -Unique))
-        Invoke-WavePreflight 'dependencies' $existing
+        Invoke-WavePreflight 'dependencies' $existing @('--sources-only')
         Invoke-WavePreflight 'counties' $existing
         Invoke-WavePreflight 'restrictions' $existing
         foreach ($id in ($existing | Where-Object { $_ -notin $anchors })) {
             if (!(Test-WaveBaseline $id)) {
+                Invoke-WavePreflight 'dependencies' @($id)
                 Assert-WaveDisk 'bazowy import sąsiada' $id
                 Import-Tile $id
                 Render-WaveTile $id before
@@ -186,7 +191,6 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
                 Import-Tile $id
             }
             if ($id -in $Selected -and !(Test-WaveBaseline $id)) {
-                Assert-WaveDisk 'bazowy visual-qa' $id
                 Render-WaveTile $id before
             }
             if (!$current) { Set-WaveStamp "$stateDir/tiles/$id.done" (Get-WaveStamp 'tile' @($id)) }
@@ -300,7 +304,6 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
                 $published = $true
             } else {
                 foreach ($id in $qaTiles) {
-                    Assert-WaveDisk 'visual-qa' $id
                     $neighbours = @(($seams | Where-Object z -CEQ $id).do +
                                     ($seams | Where-Object do -CEQ $id).z | Where-Object { $_ } | Sort-Object -Unique)
                     if (!$neighbours.Count) {

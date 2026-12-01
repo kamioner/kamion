@@ -898,3 +898,6 @@ Następny krok: pwsh -NoProfile -File artifacts/regen-wave-21-s25/chain.ps1 -Pil
 
 Dodano testy regresji dla przerwanego korytarza, masek ORTO, PRG i audytu zakazów. Zapisano zależności w README fal. Audyt wejść wykrył dwa brakujące arkusze NMT etapu 3 i 10 brakujących plików CC0.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_preflight.py tests/gis/test_effective_graph_readers.py
+
+Weryfikacja końcowa: 30 wywołań -WhatIf, 26 skryptów bez błędu składni, 63 testy budżetowe i 77 testów celowanych. Próba na atrapach potwierdziła kolejność grafy → audyt → siatki → import. Raport i dowody skopiowano do głównego artifacts/codex-waves-fix-s25. Pełny przebieg czeka na wejścia wymienione w WYNIKI.md.
+Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł: pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted

@@ -1,4 +1,4 @@
-"""OdbiĂłr korytarzy etapu 4 w obu kierunkach."""
+"""Odbiór korytarzy etapu 4 w obu kierunkach."""
 import sys
 
 from tools.worldgen.wave_corridors import main

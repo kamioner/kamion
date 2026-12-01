@@ -55,7 +55,7 @@ def anchor_files(tile, *, verify=False):
                 raise ValueError(f"{tile}: GLB niezgodny z manifestem: {file.name}")
 
 
-def dependencies(stages, anchors):
+def dependencies(stages, anchors, *, sources_only=False):
     accepted = {entry["id"]: entry.get("stage") for entry in read(CATALOG)["regions"]}
     for stage in stages:
         for row in rows(ROOT / f"Data/Plans/d67-etap{stage}/queue.csv"):
@@ -63,7 +63,11 @@ def dependencies(stages, anchors):
             if accepted.get(tile) != stage:
                 raise ValueError(f"Zintegruj odebrany etap {stage}: brak wpisu katalogu dla {tile}")
     for tile in anchors:
-        anchor_files(tile, verify=True)
+        if sources_only:
+            require(REGIONS / tile / "roads.graph.json")
+            require(REGIONS / tile / "route_start.json")
+        else:
+            anchor_files(tile, verify=True)
 
 
 def counties(tiles):
@@ -185,6 +189,7 @@ def main():
     parser.add_argument("--stages", nargs="+", type=int, default=[])
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--compare", action="store_true")
+    parser.add_argument("--sources-only", action="store_true")
     parser.add_argument("--kind", choices=("prepare", "pilot", "world", "tile"))
     args = parser.parse_args()
     if args.action == "inputs":
@@ -196,7 +201,7 @@ def main():
     elif args.action == "counties":
         counties(args.tiles)
     elif args.action == "dependencies":
-        dependencies(args.stages, args.tiles)
+        dependencies(args.stages, args.tiles, sources_only=args.sources_only)
     elif args.action == "restrictions":
         restrictions(args.tiles, args.compare)
     elif args.action == "adjacent":
