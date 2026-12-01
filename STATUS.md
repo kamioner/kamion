@@ -1187,3 +1187,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w21-data-s25 · arkusze NMT
 - Odtworzono 2/2 arkusze NMT 2025 w głównym cache. SHA-256 zgodne z cache.csv.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.sources --help` oraz odtworzenie trzech ZIP-ów 2805 skryptem pozyskaj.py.
+
+## codex-w21-data-s25 · paczki 2805
+- Pobrano 3/3 ZIP-y z URL GUGiK, CRC/rozmiary/SHA zgodne z manifestami. Dodano oba junctiony roboczo tylko w bieżącym worktree.
+- Następny krok: `rg -n 'junctions' scripts/new-agent-worktree.ps1` i test planu junctionów.
