@@ -148,3 +148,16 @@ pwsh scripts/visual-qa.ps1 -Scene World_s8-0x_High -Tier High -Pc -Width 1920 -H
 ## Dowody
 `artifacts/s8-loop-s23/` (main): `run/*.exit` + logi kroków, `vqa/` (przed zmianą przekroju), `vqa-r3/` (po zmianie),
 `seams/` (qa.seams). Uzupełnienie liczb po przebudowie: STATUS.md gałęzi `s8-loop-s23`.
+
+## Uzupełnienie s25 — zachodnia S8 i dojazd do Jeżewa
+
+Fala 19 zbudowała `s8-06`–`s8-12` bez bloków przekroju z pkt 3. Od tego wydania generator nakłada ten sam profil
+na główne jezdnie S8 także w tych kaflach. Na szwie z `s8-05` wspólny way zachowuje wcześniejszy offset. Nowe
+waye dostają bazowe przesunięcie 0,25 m (WORKING_VALUE). Lokalny ortoraster GUGiK 0,25 m/px pokazuje prowadnicę
+w pasie dzielącym na kontrolnych odcinkach `s8-06`, `s8-07`, `s8-10`. PBF 261108 nie mapuje tam prowadnicy.
+Barierę nadal dobiera i przycina generator wg geometrii pasa dzielącego (ADR 0310).
+
+W Jeżewie way 97647194 nie ma `maxspeed`, `shoulder` ani `sidewalk`. Domyślne 50 km/h tworzyło krawężnik przy
+oddzielonej drodze pieszo-rowerowej. Jawne `shoulder: ground` stosuje profil ADR 0272 we wszystkich czterech
+kaflach przeciętych przez way. Lokalny ortoraster potwierdza oddzielenie ścieżki i grunt przy asfalcie w próbie
+`dw671-jezewo-01/route-s0455`. Szerokość pobocza jest WORKING_VALUE i wymaga pomiaru lokalnego.

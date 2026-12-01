@@ -1189,3 +1189,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `git diff -- tools/worldgen/qa/s8_xsec_overrides.py tools/worldgen/roads/network.py tools/worldgen/roads/markings.py`.
 - Krok 2. Rozszerzono generator przekroju ADR 0288 na s8-06..12, zachowując przesunięcia wspólnych dróg z s8-05. Dodano jawne pobocze OSM way 97647194 w czterech przecinanych kaflach. Oznakowanie przecina linie na obwiedni gotowej zebry.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_drive_s24_surface_safety.py tests/gis/test_s8_loop.py tests/gis/test_rural_xsec_0272.py`.
+- Krok 3. Dodano regresje przerwy P-10 na obu poziomach, zgodności wspólnego way S8 na szwach i pobocza DW671 w 4 kaflach. Obejrzano ortofoto GUGiK 0,25 m/px dla kamer kontrolnych, potwierdzając prowadnicę S8 i oddzieloną drogę pieszo-rowerową DW671. Uzupełniono ADR 0288 i 0310.
+- Następny krok: `Get-Content artifacts/codex-road-section-s25/pytest.txt -Tail 30`.

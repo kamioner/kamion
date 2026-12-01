@@ -18,7 +18,8 @@ overrides:
     set: {shoulder: ground}
     reason: >-
       Keep the ground shoulder of the approach continuous across the tile seams (ADR 0272).
-      The pinned OSM way has no maxspeed, shoulder or sidewalk tags. Shoulder dimensions use the
-      class rule (WORKING_VALUE), with attached footways still taking precedence.
+      Ortho GUGiK shows the separated path and an unpaved road edge near Jezewo. The pinned OSM
+      way has no maxspeed, shoulder or sidewalk tags. Use class dimensions (WORKING_VALUE); an
+    attached footway still takes precedence.
     confidence: low
     verify: visual-qa High clear + overcast; compare the asphalt edge and shoulder to orthophoto

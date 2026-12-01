@@ -77,3 +77,30 @@ def test_last_tile_ends_on_the_ring_tile_tykocin():
 def test_junctions_of_the_first_five_tiles():
     names = {t["id"]: sorted({q["name"] for q in t["motorway_junctions"] if q["name"]}) for t in PLAN["tiles"][:5]}
     assert "Choroszcz" in names["s8-01"] and names["s8-03"] == ["Tykocin"]
+
+
+def test_western_s8_cross_sections_cover_mainline_and_repeat_on_shared_ways():
+    from qa import s8_xsec_overrides as xsec
+    from roads import pipeline
+
+    sections = {}
+    for tile in ("s8-05", *xsec.WEST_TILES):
+        assert xsec.render(tile) == (xsec.REGIONS / tile / "overrides.yaml").read_text(encoding="utf-8")
+        authored = {item["target"]["osm_way"]: item["set"] for item in pipeline.load_overrides(tile)
+                    if item["id"].startswith("s8-xsec-w")}
+        assert set(authored) == {way for way, _ in xsec.ways(tile)}
+        for way, values in authored.items():
+            assert sections.setdefault(way, values) == values
+
+
+def test_jezewo_way_uses_the_same_shoulder_on_all_four_tiles():
+    from roads import pipeline, xsec
+
+    for tile in ("s8-11", "s8-12", "dw671-jezewo-01", "dw671-jezewo-02"):
+        net, _, _, _ = pipeline.build_network(tile, seam_taper=False)
+        sections = [sec for sec in net.sec_list if sec.edge_id.startswith("w97647194:")]
+        assert sections, tile
+        for sec in sections:
+            for side in ("left", "right"):
+                shoulder = xsec.resolve(sec, side)
+                assert (shoulder.kind, shoulder.force) == ("ground", "open")

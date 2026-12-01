@@ -88,6 +88,26 @@ def test_zebra_on_different_deck_is_preserved():
     assert rep['removed_m2'] == 0
 
 
+@pytest.mark.unit
+@pytest.mark.parametrize("kind", ["centre", "centre-P-2a", "P-4", "TL-lane", "TL-P-4", "AP-P-2"])
+def test_zebra_interrupts_longitudinal_paint_even_between_stripes(kind):
+    buf = MeshBuf()
+    for y in (-1.0, 0.5):
+        rectangle(buf, (-2, y, 2, y + 0.5), 0.015, "P-10@a", "marking_white", "markings")
+    stripes = buf.parts[:]
+    for z in (0.015, 6.015):
+        rectangle(buf, (-8, -0.06, 8, 0.06), z, f"{kind}@a", "marking_white", "markings")
+    ground, bridge = buf.parts[-2:]
+    rectangle(buf, (-3, -0.04, 0, 0.04), 0.015, "P-8@a", "marking_white", "markings")
+    assert MK.clear_zebra_paint(buf, [stripes]) == 2
+    paint = shapely.union_all(shapely.polygons(ground.V[ground.T, :2]))
+    assert paint.intersection(box(-2, -1, 2, 1)).area == pytest.approx(0)
+    assert paint.area == pytest.approx(12 * 0.12)
+    assert np.allclose(ground.UV1, ground.V[:, :2])
+    assert len(bridge.T) == 2
+    assert all(p.src != "P-8@a" for p in buf.parts)
+
+
 def _world(rid):
     # Reuse the established flat-world road-only QA helper; all inputs in Data/Regions.
     from qa.check_piers_vs_roads import flat_world
