@@ -50,6 +50,19 @@ function Assert-WaveInputs([string[]]$Ids, [switch]$SourcesOnly) {
     Invoke-WavePreflight 'inputs' $Ids
 }
 
+function Assert-WaveTerrain([string[]]$Ids) {
+    foreach ($id in $Ids) {
+        $file = "$waveRoot/Data/Regions/$id/terrain.json"
+        $terrain = Get-Content -LiteralPath $file -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+        if ($terrain.missing_samples -ne 0) {
+            throw "NoData: $id (missing_samples=$($terrain.missing_samples)). Zobacz $file."
+        }
+        if ($terrain.nmt_gap_fill.areas | Where-Object { $_.in_road -and $_.samples -ne 1 }) {
+            throw "Naprawa IDW w jezdni: $id. Zobacz $file."
+        }
+    }
+}
+
 function Get-WaveStamp([string]$Kind, [string[]]$Ids) {
     Invoke-WavePreflight 'stamp' $Ids @('--kind', $Kind)
 }
@@ -110,9 +123,10 @@ function Test-PreparedAnchor([string]$Id, [switch]$ResumeChain) {
         (Test-WaveStamp "$base.rebuilt-anchor" 'anchor' @($Id))
 }
 
-function Invoke-RegionalPrepare {
+function Invoke-RegionalPrepare([switch]$CheckAnchorTerrain) {
     $guard = Enter-RegionalWave
     try {
+        if ($CheckAnchorTerrain) { Assert-WaveTerrain $anchors }
         Assert-WaveDisk 'prepare'
         $selected = if ($pilotTiles.Count) { $pilotTiles } else { $tiles }
         foreach ($id in $anchors) {
@@ -184,9 +198,10 @@ function Assert-RegionalTile([string]$Id) {
     }
 }
 
-function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
+function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand, [switch]$CheckAnchorTerrain) {
     $guard = Enter-RegionalWave
     try {
+        if ($CheckAnchorTerrain) { Assert-WaveTerrain $anchors }
         Assert-WaveDisk 'start kolejki'
         Assert-WavePrepared -ResumeChain
         # Prepare verified baseline GLBs. During a retry, an interrupted world write must be rebuilt from source.
@@ -217,11 +232,8 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
             foreach ($product in 'terrain','ortho') {
                 Copy-Item "$rdir/$product.json" "$evidenceDir/logs/$product-$id.json"
             }
-            $terrain = Get-Content "$rdir/terrain.json" -Raw | ConvertFrom-Json
+            Assert-WaveTerrain $id
             $ortho = Get-Content "$rdir/ortho.json" -Raw | ConvertFrom-Json
-            if ($terrain.missing_samples -ne 0 -or ($terrain.nmt_gap_fill.areas | Where-Object { $_.in_road -and $_.samples -ne 1 })) {
-                throw "NoData lub naprawa IDW w jezdni: $id. Zobacz terrain-$id.json."
-            }
             if ($null -eq $ortho.source_mask -or $ortho.source_mask.missing_pixels -ne 0) { throw "Maska ORTO: $id" }
         }
         Invoke-WavePreflight 'restrictions' $worlds @('--compare')
