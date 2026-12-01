@@ -847,3 +847,5 @@ Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/
 Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 
 ODbL #11: ustalono kontrakt pięciu pól JSON i lokalizację migawki. Następny krok: git diff -- scripts/prepare-odbl-review.py.
+
+Dodano generator szkicu i listę odbioru właściciela. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
