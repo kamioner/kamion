@@ -921,3 +921,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-grajewo-s25 · rozpoznanie
 - Kafel docelowy dk65-grajewo-23. Ustalono dwa obrysy BDOT, pomnik po drugiej stronie DK65 oraz przebieg ogrodzenia z bramami. Kafel pozostaje definition_only.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/survey_grajewo.py`.
+
+## codex-hero-grajewo-s25 · pomiary
+- Wycięto obrysy BDOT 651,8 i 41,7 m² oraz ortofoto z siatką EPSG:2180. Domyślne 6 m wariantu regułowego wynika z braku połączenia identyfikatorów BDOT z LoD; wysokości LoD są pomiarami obiektów dopasowanych przestrzennie.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_grajewo_church.py`.
