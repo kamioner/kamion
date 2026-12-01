@@ -985,3 +985,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · materiały podglądu
 - Podgląd używa katalogu materiałów z manifestu generatora. Uzupełniono katalog tekstur sceny kontrolnej i dodano regresje budżetu, osadzenia oraz skrajni.
 - Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` i oględziny kadrów.
+
+## codex-hero-suprasl-s25 · korekta po renderze
+- Obejrzano pierwszy przebieg Unity (16 PNG). Zamknięto otwartą górną elewację bramy, odtworzono profil jej hełmu, poprawiono kamery i dopasowano podłoże podglądu do jezdni. Monaster z murami ma 9 300 / 2 526 / 310 tris.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` i ponowne porównanie High clear/overcast.

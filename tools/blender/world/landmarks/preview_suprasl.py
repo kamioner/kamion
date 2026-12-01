@@ -11,10 +11,10 @@ from scipy.ndimage import gaussian_filter
 import shapely
 
 from survey_suprasl import RAW, REPO, SOURCE
-from preview_grajewo import primitives
 from roads import junctions, markings, meshing, network, pipeline, profile
 from roads.build_world import MATERIALS, region_water_materials
 from streetscape import buildings_mesh as BM, furniture as FU, hero_building as HB, paved as PV, truss_bridge as TB
+from terrain_mesh import conform as CF
 from terrain_mesh.gltf import GLB
 
 REGION = "dw676-suprasl-08"
@@ -85,10 +85,18 @@ def roads(ways, hf, overrides):
     return world
 
 
-def context(ways, hf):
+def context(ways, hf, road_parts):
     buf = meshing.MeshBuf()
-    step = 3
-    shape = hf.z[::step, ::step].shape
+    step = 2
+    road_z, road_mask = CF.rasterise([p for p in road_parts if p.layer == "road"], hf)
+    terrain, _ = CF.conform(hf, road_z, road_mask)
+    line = shapely.LineString(np.asarray(ways["542750326"]["en"]) - ORIGIN)
+    area = line.buffer(7.5).intersection(shapely.box(*(np.array(BOUNDS) - np.tile(ORIGIN, 2))))
+    # Give the flat stand-in water sheet a bank on the same outline without z-fighting with raw NMT cells.
+    rr, cc = np.ogrid[:hf.z.shape[0], :hf.z.shape[1]]
+    wet = shapely.intersects_xy(area, hf.x0 + cc, hf.y1 - rr) & ~road_mask
+    terrain[wet] = np.minimum(terrain[wet], 121.90)
+    shape = terrain[::step, ::step].shape
     rr, cc = np.indices(shape)
     e = hf.x0 + cc.ravel() * step
     n = hf.y1 - rr.ravel() * step
@@ -96,10 +104,8 @@ def context(ways, hf):
     cols = shape[1]
     t = np.concatenate((np.column_stack((i, i+cols, i+1)), np.column_stack((i+1, i+cols, i+cols+1))))
     coords = np.column_stack((e, n))
-    buf.add("context", "plot_lawn", np.column_stack((coords, hf.z[::step, ::step].ravel()-.07)), coords, t)
+    buf.add("context", "plot_lawn", np.column_stack((coords, terrain[::step, ::step].ravel()-.11)), coords, t)
     # OSM course + orthophoto approximate bank width; preview water level WORKING_VALUE.
-    line = shapely.LineString(np.asarray(ways["542750326"]["en"]) - ORIGIN)
-    area = line.buffer(7.5).intersection(shapely.box(*(np.array(BOUNDS) - np.tile(ORIGIN, 2))))
     w = PV.triangulate(area, cell=4).reshape(-1, 2)
     buf.add("context", "water", np.column_stack((w, np.full(len(w), 122.20))), w,
             np.arange(len(w)).reshape(-1, 3))
@@ -107,10 +113,22 @@ def context(ways, hf):
 
 
 def preview_mesh(glb, node, parts, layers):
-    # Group per material just as the real importer does, preserving UVs.
-    selected = SimpleNamespace(parts=[SimpleNamespace(mat=p.mat, layer=node, V=p.V, T=p.T, UV=p.UV)
-                                      for p in parts if p.layer in layers])
-    glb.add_mesh(node, list(primitives(selected, node, SHIFT)))
+    # Group per material, retaining the channels for asphalt wear and illumination.
+    from itertools import groupby
+
+    merged = []
+    for mat, grp in groupby(sorted((p for p in parts if p.layer in layers), key=lambda p: p.mat), key=lambda p: p.mat):
+        batches = list(grp)
+        offsets = np.cumsum([0] + [len(p.V) for p in batches[:-1]])
+        primitive = {"mat": mat, "V": np.concatenate([p.V - SHIFT for p in batches]),
+                     "UV": np.concatenate([p.UV for p in batches]),
+                     "T": np.concatenate([p.T + i for p, i in zip(batches, offsets)])}
+        if any(p.UV1 is not None for p in batches):
+            primitive["UV1"] = np.concatenate([p.UV1 if p.UV1 is not None else np.zeros((len(p.V), 2)) for p in batches])
+        if any(p.COL is not None for p in batches):
+            primitive["COL"] = np.concatenate([p.COL if p.COL is not None else np.ones((len(p.V), 4)) for p in batches])
+        merged.append(primitive)
+    glb.add_mesh(node, merged)
 
 
 def cameras(hf):
@@ -142,11 +160,12 @@ def main():
     BM.build(before.buf, BM.load(features, ORIGIN, []), hf, level, shapely.Polygon(), None, {})
     for id_ in ("427783635", "427783637"):
         line = shapely.LineString(np.array(ways[id_]["en"]) - ORIGIN)
-        FU.panel_fence(FU.Lin(before.buf, level), line, "fence_anthracite", "qa:osm:fence")
+        for i, (a, b) in enumerate(zip(line.coords[:-1], line.coords[1:])):
+            FU.concrete_fence(FU.Lin(before.buf, level), shapely.LineString([a, b]), f"qa:wall:{id_}:{i}", id_)
     HB.apply(after.buf, heroes, instances, report, print)
     materials = MATERIALS | region_water_materials(pipeline.load_region(REGION))
     glb = GLB(materials)
-    preview_mesh(glb, "context", context(ways, hf).parts, {"context"})
+    preview_mesh(glb, "context", context(ways, hf, before.buf.parts).parts, {"context"})
     show = {"buildings", "road", "bridge", "markings", "furniture", "verge", "paved"}
     preview_mesh(glb, "before", before.buf.parts, show)
     preview_mesh(glb, "after", after.buf.parts, show)

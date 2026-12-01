@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_radule_church import GLB, M, REPO, SurfaceMesh, Vector, np
+from make_radule_church import GLB, M, REPO, SurfaceMesh, Vector, clip, np
 from make_grajewo_church import arch_points, beam, disc, ring_face, rings
 
 LANDMARKS = REPO / "art-source/world/landmarks"
@@ -147,18 +147,30 @@ def gate_wall(mesh, points, level):
         # Two long portals face across the gate. Cut the opening into each face.
         radius, spring = 1.65, 3.95
         opening = arch_points(0, -2.35, spring, radius, 10 if level == 0 else 5)
-        limits = np.array([p.dot(Vector((0, 0, 1)).cross(normal)) for p in map(Vector, points)])
+        axis = Vector((0, 0, 1)).cross(normal)
+        limits = np.array([Vector(p).dot(axis) for p in points])
         mid = (limits.min() + limits.max()) / 2
-        upper = [(u-mid, z) for u, z in zip(limits, points[:, 2]) if z > .02]
-        upper.sort()
-        border = [(-half, -2.35)] + opening + [(half, -2.35)] + upper[::-1]
-        mesh.face([project(*p) for p in border], WHITE, normal=normal)
+        upper = clip([Vector((u-mid, z)) for u, z in zip(limits, points[:, 2])], 1, 8.5, 1)
+        lower = [(-half, -2.35)] + opening + [(half, -2.35), (half, 8.5), (-half, 8.5)]
+        for polygon in (lower, upper):
+            mesh.face([project(*p) for p in polygon], WHITE, normal=normal)
         if level < 2:
             outer = arch_points(0, -2.35, spring, radius+.25, len(opening)-3)
             ring_face(mesh, project, opening, outer, WHITE, .18)
             arch_panel(mesh, project, 0, 10.83, 14.72, 1.00, level)
             for x in (-half*.7, half*.7):
                 window(mesh, project, x, 3.55, 1.05, 1.52, level == 0)
+            for h, span in ((8.8, half), (16.88, half*.56)):
+                for z, width, out in ((h, .18, .24), (h+.18, .12, .15)):
+                    mesh.face([project(-span, z, out), project(span, z, out),
+                               project(span, z+width, out), project(-span, z+width, out)], WHITE)
+                    mesh.face([project(span, z+width, out), project(span, z+width, 0),
+                               project(-span, z+width, 0), project(-span, z+width, out)], WHITE)
+            if level == 0:
+                for x in (-half*.94, -half*.36, half*.36, half*.94):
+                    a, b = x-.24, x+.24
+                    mesh.extrude([project(a, .6), project(b, .6), project(b, 8.75), project(a, 8.75)],
+                                 [project(a, .6, .20), project(b, .6, .20), project(b, 8.75, .20), project(a, 8.75, .20)], WHITE)
     else:
         points = points.copy()
         points[floor, 2] = -2.35
@@ -243,8 +255,9 @@ def build(mesh, part, geometry, feature, level):
     for raw in geometry["Roof"]:
         points = canonical_ring(raw) - [*feature["anchor"], 0]
         z = points[:, 2]
-        threshold = 26 if part == "church" else 23
-        if part in ("church", "gate") and z.max() > threshold and z.max()-z.min() > 6 and z.min() > threshold-2:
+        is_church_helm = part == "church" and z.max() > 26 and z.min() > 24
+        is_gate_helm = part == "gate" and z.min() > 20
+        if (is_church_helm or is_gate_helm) and z.max()-z.min() > 6:
             tip = tuple(points[z.argmax()].round(2))
             domes.setdefault(tip, []).append(points)
         elif not coarse:
