@@ -576,7 +576,7 @@ def shoulder_at(c, side: str, i: int):
 # generated/streetscape_sources.json; plain network + junctions + the second assign_sides pass on the seam chains),
 # agree on one value per side with a symmetric rule and impose it on their own end:
 #
-#   the median profile takes precedence over an open rural shoulder if the opposing carriageway is visible on one tile;
+#   the median profile takes precedence over a shoulder or a bare kerb if the opposing carriageway is visible on one tile;
 #   otherwise: constrained (another carriageway at the edge: tight kerb / flush strip, never changed) > kerb + sidewalk >
 #         flat edge (yard, h = 0) > kerb > kerbless rural shoulder; equal kinds: the wider sidewalk.
 #
@@ -727,9 +727,10 @@ def agree(a: SideVal | None, b: SideVal | None) -> SideVal | None:
     if a is None or b is None or "other" in (a.cat, b.cat):
         return None
     if "median" in (a.cat, b.cat):
-        # A tile that sees the opposing carriageway retains the narrower median profile
-        # when its neighbour sees only an open shoulder in the clipped context.
-        return (a if a.cat == "median" else b) if "rural" in (a.cat, b.cat) else None
+        # Clipping the opposing carriageway can leave either an open shoulder or a bare kerb.
+        # Preserve positive sidewalk/overlap evidence when the nominal tiles disagree.
+        median, other = (a, b) if a.cat == "median" else (b, a)
+        return median if other.cat in ("rural", "kerb", "flat") else None
     if a.cat == b.cat:
         if a.cat == "constrained":
             return None

@@ -10,6 +10,24 @@
       "reason": "Route entry (Ciolkowskiego DW678, seam with bialystok-dojlidy at EPSG:2180 779019, 591055.7). With the default 60 m the closure stood 67.4 m along the route (oblique crossing of the edge), so the catalog start 90 m (EDGE_START_S_M = 60 + 25 + 5) was 2.4 m short of the 25 m behind the row (EditMode StartClearanceTests, r2). 50 m puts the row ~57 m along the route; with streaming the closure is opened by the loaded Dojlidy tile anyway. WORKING_VALUE.",
       "confidence": "medium",
       "verify": "EditMode StartClearanceTests (bialystok-krywlany), camera truck-at-gate / chase"
+    },
+    {
+      "id": "west-service-211179100",
+      "near_en": [-1024.0, -197.673],
+      "radius_m": 2.0,
+      "setback_m": 10.0,
+      "reason": "WORKING_VALUE based on closure row spacing from the pinned OSM graph. Moves the 211179100 row away from the restored 251389617 row.",
+      "confidence": "medium",
+      "verify": "tools/worldgen/qa/edge_closures_check.py and Unity import with the restored roads"
+    },
+    {
+      "id": "west-slawinskiego-257258194",
+      "near_en": [-1024.0, -308.945],
+      "radius_m": 2.0,
+      "setback_m": 10.0,
+      "reason": "WORKING_VALUE based on closure row spacing from the pinned OSM graph. Moves the 257258194 row away from the restored 271890047 row.",
+      "confidence": "medium",
+      "verify": "tools/worldgen/qa/edge_closures_check.py and Unity import with the restored roads"
     }
   ]
 }
