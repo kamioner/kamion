@@ -989,3 +989,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-korycin-s25 · odbiór izolowany
 - Obejrzano po 16 PNG z Unity 6000.3.28f1 High PC i Blendera 4.2.16 z mapami PBR. GIS zastosował 2 wpisy hero i zachował 242 tris kolizji obrysów. Zespół ma 7443/2001/181 tris. 80 testów GIS zielonych, odtworzono identyczne GLB, zwolniono slot heavy. Raport i dowody w artifacts/codex-hero-korycin-s25.
 - Następny krok lidera po przyjęciu pilota fali 23: `pwsh -NoProfile -File artifacts/regen-wave-23-s25/chain.ps1 -PilotAccepted`. Odbiór kamer Korycina na docelowej niwelecie po imporcie kafla.
+
+## codex-hero-fix-bridges-s25 · przygotowanie odbioru
+- Przeczytano reguły, opis krytyki i ADR-y mostów. Przygotowano izolowany wycinek Bokin z istniejących danych OSM, GUGiK i produkcyjnego generatora siatek oraz wspólną serię porównawczą dla trzech obiektów.
+- Następny krok: `pwsh -NoProfile -File tools/blender/world/landmarks/preview-bridge-critique-unity.ps1 -Phase before`.

@@ -57,12 +57,12 @@ def roads():
     return {"nodes": list(nodes.values()), "edges": edges}
 
 
-def world(graph, origin, hf, overrides):
+def world(graph, origin, hf, overrides, *, foot=(), built_up=False):
     meshing.BRIDGE_STYLES = {str(w): o["set"] for o in overrides if o["kind"] == "bridge_style"
                             for w in o["target"]["osm_way"]}
     net = network.load(graph, origin, overrides)
     net.authored = overrides
-    network.assign_sides(net, [], built_up=False)
+    network.assign_sides(net, foot, built_up=built_up)
     profile.build_profiles(net, hf)
     profile.mark_walled_ramps(net, hf)
     w = SimpleNamespace(buf=meshing.MeshBuf(), net=net, bridges=[], origin=origin)
@@ -84,19 +84,22 @@ def world(graph, origin, hf, overrides):
     return w, report, rail, terrain, frep
 
 
-def context(buf, hf, origin):
-    path, = (RAW / "bdot10k-2008/gpkg").glob("*PTWP_A.gpkg")
-    water = gpd.read_file(path, bbox=BOUNDS)
-    poly = water.loc[water["NAZWA"] == "Biebrza", "geometry"].union_all().intersection(box(*BOUNDS))
+def context(buf, hf, origin, *, teryt="2008", river="Biebrza", bounds=BOUNDS,
+            water_z=WATER_Z, water_mat="preview_water"):
+    path, = (RAW / f"bdot10k-{teryt}/gpkg").glob("*PTWP_A.gpkg")
+    water = gpd.read_file(path, bbox=bounds)
+    poly = water.loc[water["NAZWA"] == river, "geometry"].union_all().intersection(box(*bounds))
+    if poly.is_empty:
+        raise ValueError(f"No BDOT geometry for {river} in {bounds}")
     xy = paved.triangulate(poly, cell=9.0).reshape(-1, 2) - origin
-    p = np.column_stack((xy, np.full(len(xy), WATER_Z)))
-    buf.add("context", "preview_water", p, xy, np.arange(len(xy)).reshape(-1, 3))
+    p = np.column_stack((xy, np.full(len(xy), water_z)))
+    buf.add("context", water_mat, p, xy, np.arange(len(xy)).reshape(-1, 3))
 
     e, n = np.meshgrid(hf.x0 + np.arange(hf.z.shape[1]), hf.y1 - np.arange(hf.z.shape[0]))
     z = hf.sample(e, n)
     # Remove raster artefacts from the river surface, including under the deck. QA crop only.
     under = contains_xy(poly, e + origin[0], n + origin[1])
-    z[under] = np.minimum(z[under], WATER_Z - 0.19)
+    z[under] = np.minimum(z[under], water_z - 0.19)
     points = np.column_stack((e.ravel(), n.ravel(), z.ravel()))
     buf.add("context", "plot_lawn", points, points[:, :2], meshing.grid_tris(*e.shape))
 

@@ -30,12 +30,17 @@ public static class GrajewoPreview
         RunSite(Artifact, "Grajewo", "dk65-grajewo-23", new[] { "fence", "paving" });
     }
 
+    public static void RunRevision()
+    {
+        RunSite(Artifact, "Grajewo", "dk65-grajewo-23", new[] { "fence", "paving" }, new[] { true });
+    }
+
     public static void RunKorycin()
     {
         RunSite("artifacts/codex-hero-korycin-s25", "Korycin", "dk8-korycin-17", new[] { "fence" });
     }
 
-    static void RunSite(string artifact, string siteName, string regionId, string[] afterNodes)
+    static void RunSite(string artifact, string siteName, string regionId, string[] afterNodes, bool[] variants = null)
     {
         string root = EditorTools.RepoRoot;
         var catalog = Obj(Parse(File.ReadAllText(Path.Combine(root, "art-source/world/materials/streetscape_materials.json"))));
@@ -43,7 +48,8 @@ public static class GrajewoPreview
         var stage = GlbReader.Load(Path.Combine(root, artifact, "preview.glb"));
         string stamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
         int total = 0;
-        foreach (bool after in new[] { false, true })
+        variants ??= new[] { false, true };
+        foreach (bool after in variants)
         {
             string tag = after ? "after" : "before";
             string scene = $"{siteName}_{stamp}_{tag}";
@@ -51,8 +57,9 @@ public static class GrajewoPreview
             foreach (string preset in new[] { "clear", "overcast" })
                 total += VisualQaRunner.Render(scene, 1280, 720, "High", Path.Combine(root, artifact, "unity", tag, preset), preset);
         }
-        if (total != site.cameras.Length * 4)
-            throw new InvalidOperationException($"Expected {site.cameras.Length * 4} images, rendered {total}");
+        int expected = site.cameras.Length * variants.Length * 2;
+        if (total != expected)
+            throw new InvalidOperationException($"Expected {expected} images, rendered {total}");
         Debug.Log($"{siteName.ToUpperInvariant()}_QA_RESULT OK rendered={total}");
     }
 
