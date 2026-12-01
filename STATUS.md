@@ -1125,3 +1125,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w19-routelinks-s25 · integracja grafów
 - Przeczytano reguły i instrukcję fali. Scalono regen-wave-19-s25 z grafami z 1dbbaca74 do gałęzi zadania.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streaming/route_links.py --out artifacts/codex-w19-routelinks-s25/before.json`.
+
+## codex-w19-routelinks-s25 · rozpoznanie szwów
+- Przypisano węzły i kierunki po obu stronach wszystkich 18 wierszy planu. W Jeżewie przejazd na zachód przecina szew po łącznicy 183381874, powrót na DW671 po way 97647194.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streaming/route_links.py` po wpisaniu kierunków.
