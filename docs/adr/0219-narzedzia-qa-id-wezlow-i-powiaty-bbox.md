@@ -87,6 +87,12 @@ Podstawowy wycinek nadal obowiązuje wewnątrz jego AOI. Dla zapytań poza tym A
 pokrywająca żądany obszar z tolerancją 2 m z oryginalnego uproszczenia. Braki pokrycia zatrzymują preflight
 przed budową, a pomierzone luki są zapisane w planie etapu 3.
 
+Pierścienie Grajewo 22–23 korzystają ze wspólnego wycinka PRG WFS dla 2004 i 2805 przypiętego
+w `gugik-prg-grajewo-22-23.json`. Granice `OT_ADJA_A` z osobnych paczek obu powiatów zostawiały
+w pierścieniu 23 około 1 358 m² luk przed zastosowaniem tolerancji i około 2 m² po jej zastosowaniu.
+Wspólny wycinek PRG pokrywa całą obwiednię obu pierścieni bez luk i nakładania granic.
+Generator podstawia go w istniejącym rozszerzeniu w granicach tej obwiedni.
+
 1. `knyszyn-s`: rejestr `teryt_powiat="2008"`, PRG: 22,87 % kafla w 2002 (komentarz w `regions.py` to przyznaje) —
    brak `teryt_powiat_extra=("2002",)`; strefa innego agenta, zgłoszone liderowi (test `KNOWN_REGISTRY_GAPS`).
 2. Inne miejsca z założeniem „C” lub `lstrip`, poza zakresem: `far_field._road_exit_corridors` (korytarze wylotów z C na sztywno),

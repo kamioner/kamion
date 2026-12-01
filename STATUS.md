@@ -909,3 +909,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-prg-wave21-s25 · paczki 2805
 - Pobrano lokalnie BDOT10k GPKG, LoD1 2024 i LoD2 2017 z oficjalnych adresów GUGiK. Łącznie 70 136 918 B. Zapisano SHA-256 i sprawdzono CRC wszystkich wpisów.
 - Następny krok: `wgpy.cmd -m tools.worldgen.extend_prg_bdot`, następnie weryfikacja `wgpy.cmd -m tools.worldgen.wave_preflight counties Data/Plans/d67-etap3`.
+
+## codex-prg-wave21-s25 · pokrycie
+- Wspólny wycinek PRG WFS rozwiązał rozbieżności granic BDOT10k 2004 i 2805. Bramka counties dla 23 kafli przechodzi, rejestr paczek wzrósł z 78 do 96 wierszy.
+- Następny krok: `wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_d67_etap3.py`.
