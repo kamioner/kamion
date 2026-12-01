@@ -941,3 +941,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-grajewo-s25 · odbiór izolowany
 - Obejrzano po 16 PNG z Blendera i Unity High PC (clear i overcast). Ostatecznie 7053/2151 tris razem z płotem i płytą, 226 tris dalekiej sylwetki. 98 testów GIS zielonych, w tym 4 wymagane zestawy. Zwolniono slot i przywrócono QualitySettings.
 - Następny krok lidera po integracji fali 21 pod slotem heavy: `cmd /c scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-23`, potem visual-qa High obu dojazdów.
+
+## codex-hero-biebrza-s25 · rozpoznanie
+- Przeczytano reguły, ADR 0067, 0217 i wzorzec z Bokin. W dk65-grajewo-09 rozpoznano drogowy w58806560 (3 przęsła) oraz dwa równoległe obrysy kolejowe w1039136843 i w1039136842.
+- Następny krok: rozszerzyć generator `tools/worldgen/streetscape/beam_bridge.py` i zarejestrować przeprawy w `Data/Regions/dk65-grajewo-09/overrides.yaml`.
