@@ -932,3 +932,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Bramka budżetów GIS, exit 0: 63 passed in 73.95s (0:01:13)
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py tests/gis/test_route_connectivity.py tests/gis/test_d67_etap2.py tests/gis/test_stage_turn_restrictions.py tests/gis/test_effective_graph_readers.py tests/dist
+
+Testy NMT, tras, zakazów skrętu, odczytów grafu i pakowania, exit 1: 2 failed, 221 passed in 11.72s
+Następny krok: pwsh scripts/build-windows.ps1
