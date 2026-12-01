@@ -198,7 +198,14 @@ def church(mesh, d, level, footprint):
             oculus(mesh, face, -sign * x, 4.5, .52, fine)
             if fine:
                 arch(mesh, panel(0, inner, 0, sign), -sign * x, 10.25, 11.43, .43, 4, trim=.09)
-        arch(mesh, panel(4.12, (outer + inner) / 2, -1, 0), 0, .48, 3.15, .86, 5 if fine else 3, trim=.11)
+        aisle_front = panel(4.12, (outer + inner) / 2, -1, 0)
+        arch(mesh, aisle_front, 0, .48, 3.15, .86, 5 if fine else 3, trim=.11)
+        if fine:
+            for u in (-1.6, -.96, -.32, .32, .96, 1.6):
+                arch(mesh, aisle_front, u, 6.18, 6.51, .21, 4, trim=0, glazing=TRIM)
+            for u0, u1, z0, z1 in ((-.10, .10, 4.77, 5.37), (-.30, .30, 4.99, 5.18)):
+                mesh.face([aisle_front(u, z, .045) for u, z in
+                           ((u0, z0), (u1, z0), (u1, z1), (u0, z1))], IRON)
     box(mesh, 1.55, 7.35, -3.64, 2.64, -.35, front, WALL)
     box(mesh, -.50, 1.64, -2.01, 1.98, -.28, 5.45, WALL)
     box(mesh, .85, 7.8, -3.93, 2.92, front - .24, front + .17, TRIM)
@@ -254,6 +261,10 @@ def belfry(mesh, d, level, footprint):
                                               (edges[-1], eave))], WALL)
             arc = arch_points(u, 6.95, height, r, 6 if fine else 3)[2:]
             mesh.face([face(hi, eave), face(lo, eave)] + [face(*p) for p in reversed(arc)], WALL)
+            # Interior shadow surface set behind the masonry protects the
+            # silhouette from bright sky shining through the opposite bay.
+            inner = arch_points(u, 6.83, height, r + .18, 6 if fine else 3)
+            mesh.face([face(*p, -1.05) for p in inner], GLASS)
             if fine:
                 aperture = arch_points(u, 6.95, height, r, 6)
                 ring_face(mesh, face, aperture, arch_points(u, 6.82, height, r+.105, 6), WALL, .022)

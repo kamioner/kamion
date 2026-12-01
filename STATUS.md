@@ -929,3 +929,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-grajewo-s25 · modele i rejestracja
 - Wyeksportowano trzy GLB. Trójkąty LOD0/1/2 kościoła 2894/856/226, dzwonnicy 745/156, placu 1455/651. Zarejestrowano je z ogrodzeniem próbkowanym z NMT i poligonem nawierzchni w dk65-grajewo-23.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_grajewo.py`.
+
+## codex-hero-grajewo-s25 · próba GIS i kontrola Blender
+- Próba na dwóch arkuszach NMT osadziła 3 prototypy z zachowaniem kolizji. Wariant regułowy ma 3418/514 tris budynków, ogrodzenie hero 1580/368, nawierzchnia 308,94 m² i 80 tris. Po obejrzeniu 16 PNG pogłębiono wnętrze dzwonnicy i dodano arkady na elewacji frontowej.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_grajewo.py`, potem `pwsh tools/blender/world/landmarks/preview-grajewo-unity.ps1`.

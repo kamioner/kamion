@@ -18,6 +18,10 @@ authored Blender asset placed as one point instance:
 
 Standalone (first build of an asset, flat ground from BDOT):
     uv run --project tools/worldgen python tools/worldgen/streetscape/hero_building.py --region <id> --override <override id>
+
+`kind: hero_prop` reuses the terrain-independent asset check and instance path
+for an authored point with no replaced BDOT footprint. Its origin comes from
+`dims.axis` and optional `collision_boxes_m` are centred on the same origin.
 """
 from __future__ import annotations
 
