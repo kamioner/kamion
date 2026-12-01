@@ -817,4 +817,6 @@ Audyt etapów 2–6: zinwentaryzowano kolejki (13+23+8+17+21 kafli), przygotowan
 
 Punkt odniesienia: 48/82 pełnych tras. Zasięg kafli przekracza wszystkie cztery granice okna OSM. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-route-conn-26-s25/audit.py coverage.json` po rozszerzeniu okna.
 
-Po rozszerzeniu okna OSM przechodzi 78/82 tras bez zmian punktów. Następny krok: `Get-Content artifacts/codex-route-conn-26-s25/coverage.json | ConvertFrom-Json | Where-Object { !\.passed }` i dobór węzłów dróg wojewódzkich.
+Po rozszerzeniu okna OSM przechodzi 78/82 tras bez zmian punktów. Następny krok: `Get-Content artifacts/codex-route-conn-26-s25/coverage.json | ConvertFrom-Json | Where-Object { !$_.passed }` i dobór węzłów dróg wojewódzkich.
+
+Skorygowano wjazd DW678-01, usunięto via z przeciwnej jezdni DW678-04, przesunięto po jednym via DW676-02 i -05. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-route-conn-26-s25/audit.py after.json`.
