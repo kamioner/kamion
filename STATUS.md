@@ -804,3 +804,5 @@ Skorygowano via DW669. Analiza grafów OSM: 12/14 → 14/14 spójnych tras.
 Następny krok: rg -n route_polyline tools/worldgen/roads/build_world.py
 Fale 19–22 sprawdzają trasę przed generacją geometrii wspólną funkcją build_world.
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-route-conn-s25
+Odtworzono błąd na dawnych via: bramka zwraca 1, po korekcie 0. Zapisano powtarzalny audyt 14 tras.
+Następny krok: Get-Content artifacts/codex-route-conn-s25/world.log -Tail 10

@@ -511,7 +511,8 @@ def control_route_path(region_id):
         route = json.loads(re_f.read_text(encoding="utf-8"))
     else:
         cand = json.loads((REPO / "docs/reports/map/candidates.json").read_text(encoding="utf-8"))
-        route = next(c for c in cand["candidates"] if c["id"] == pipeline.load_region(region_id)["candidate"])["route"]
+        candidate = pipeline.load_region(region_id)["candidate"]
+        route = next(c for c in cand["candidates"] if c["id"] == candidate)["route"]
 
     def nearest(xy):
         return min(graph["nodes"], key=lambda n: math.hypot(n["x"] - xy[0], n["y"] - xy[1]))["id"]
@@ -524,7 +525,7 @@ def control_route_path(region_id):
         try:
             path += nx.shortest_path(g, a, b, weight="length")[1:]
         except nx.NetworkXNoPath as exc:
-            raise ValueError(f"{region_id}: brak ścieżki {labels[i]} ({a}) -> {labels[i+1]} ({b})") from exc
+            raise ValueError(f"{region_id}: brak ścieżki {labels[i]} ({a}) -> {labels[i + 1]} ({b})") from exc
     if len(path) < 2:
         raise ValueError(f"{region_id}: wszystkie punkty trasy wskazują węzeł {path[0]}")
     return graph, g, path
