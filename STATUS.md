@@ -1121,3 +1121,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-goniadz-s25 · przekazanie
 - Cztery bramki GIS 65/65, EditMode Win64 1/1, GLB odtworzony bez różnic. Raport i dowody skopiowane do artifacts/codex-hero-goniadz-s25 w repo głównym. Slot heavy zwolniony.
 - Następny krok lidera po fali 24: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-02_High -Tier High -Lighting clear -Cameras goniadz_dw670` oraz `-Lighting overcast`.
+
+## codex-w19-routelinks-s25 · integracja grafów
+- Przeczytano reguły i instrukcję fali. Scalono regen-wave-19-s25 z grafami z 1dbbaca74 do gałęzi zadania.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streaming/route_links.py --out artifacts/codex-w19-routelinks-s25/before.json`.
