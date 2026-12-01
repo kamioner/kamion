@@ -845,3 +845,5 @@ Następnie: Get-Content artifacts/codex-review-dawn-fix-s25/po.txt -Tail 10
 
 Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/53 tras z identyczną sekwencją węzłów. Raport i dowody w artifacts/codex-review-dawn-fix-s25.
 Następny krok lidera: git diff main...codex-review-dawn-fix-s25
+
+B3 s25: potwierdzono bazę #11 dla trzech kabin High. Brak scen świata w lokalnym _Generated. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-city-b3-s25
