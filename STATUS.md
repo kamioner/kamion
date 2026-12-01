@@ -839,3 +839,6 @@ Następny krok po transferze 40 ASC: cmd /c C:\Users\matma\Documents\Claude\kami
 
 Pobrano i sprawdzono 40 ASC NMPT z 2025 r. EVRF: rdzeń i margines pełne na dw670-03…21, rdzenie 01 i 02 pokryte w 0 i 81,60%. Oficjalny WCS KRON86 zwrócił wysokości w luce.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/nmpt.py --kron86
+
+Odbiór kompletny: 88 przypiętych plików NMT/ORTO, 117/117 pozycji powiatowych, SHA 224 plików. NMPT dla 01 i 02 ma po 100% także z marginesem w oddzielnym PL-KRON86-NH.
+Następny krok lidera po przeglądzie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap6 --write

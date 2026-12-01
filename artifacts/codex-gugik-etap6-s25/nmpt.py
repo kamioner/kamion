@@ -77,7 +77,3 @@ with ThreadPoolExecutor(3) as pool:
         manifest["files"].extend(record for record in pool.map(fetch,jobs) if record is not None)
         print(tile,len([r for r in manifest["files"] if r["tile"]==tile]),flush=True)
 (records/(ident+".json")).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n","utf8")
-
-
-
-

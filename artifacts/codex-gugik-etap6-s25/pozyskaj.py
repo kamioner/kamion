@@ -85,4 +85,3 @@ def download(j):
 with ThreadPoolExecutor(3) as ex: list(ex.map(download,jobs))
 import runpy
 runpy.run_path(str(D/"manifesty.py"))
-

@@ -87,5 +87,3 @@ if (sources/"gugik-nmpt-wcs-d67-etap6.json").exists():
 for name,data in [("arkusze.csv",sheets),("pokrycie.csv",coverage),("cache.csv",pins),("paczki-powiatowe.csv",packages)]:
     save(plan/name,data)
 save(out/"weryfikacja.csv",evidence)
-
-

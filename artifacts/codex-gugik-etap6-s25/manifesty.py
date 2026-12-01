@@ -35,4 +35,3 @@ for ident,files in groups.items():
     manifest.update(id=ident,name=ident,region="powiat "+county if county else "d67-etap6",
                     used_by=["Data/Plans/d67-etap6"],files=files)
     (sources/(ident+".json")).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n","utf8")
-

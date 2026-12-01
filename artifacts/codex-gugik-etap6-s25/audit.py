@@ -133,6 +133,3 @@ with (out / "audit.csv").open("w", newline="", encoding="utf8") as stream:
                     reason = str(exc)
             writer.writerow([stage,tile,n," ".join(absent),coords," ".join(sheets),len(sizes),max(sizes,default=0)," ".join(sorted(unlisted)),before,after,reason])
         print(stage,counts,flush=True)
-
-
-

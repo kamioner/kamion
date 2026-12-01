@@ -15,6 +15,13 @@ def measure(out, sources, sheets, coverage, regions, verify):
         for sheet in gi.parse_features("NMT",path.stem,path.read_bytes()):
             if sheet.ring:
                 shapes[sheet.attrs["godlo"]]=Polygon(sheet.ring)
+    footprint_file=out/"nmpt-obrysy.json"
+    if shapes:
+        needed={r["godło_1_5000"] for r in sheets if r["produkt"]=="NMPT"}
+        rings={g:list(shapes[g].exterior.coords) for g in sorted(needed)}
+        footprint_file.write_text(json.dumps(rings,separators=(",",":"))+"\n","utf8")
+    else:
+        shapes={g:Polygon(ring) for g,ring in json.loads(footprint_file.read_text("utf8")).items()}
     blocks=defaultdict(list)
     kron_blocks=defaultdict(list)
     models={}
@@ -68,4 +75,3 @@ def measure(out, sources, sheets, coverage, regions, verify):
         region["NMPT_proc_bbox"]=round(100*valid[32:-32,32:-32].mean(),2)
         print(tile,"NMPT rdzeń",region["NMPT_proc_bbox"],"braki z marginesem",int((~valid).sum()),flush=True)
     return result
-
