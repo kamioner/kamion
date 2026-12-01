@@ -905,3 +905,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ### codex-main-verify4-s25
 Punkt odniesienia 0f3585049 odpowiada lokalnemu main i obejmuje wskazane scalenia. Unity 6000.3.28f1. Przyjęto zakres playera Boot i DrivingLab do smoke testu.
 Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64 -OutputDir artifacts/codex-main-verify4-s25/przed/clear
+
+Pierwszy render wejściowy przerwał się przed zapisem PNG. Brak wygenerowanego prefabu TRAKT; stos wskazuje dostęp do VehicleDataAsset w PlaceVehiclesForPreview. Liczba PNG: 0.
+Następny krok: . ./scripts/env.ps1; Invoke-UnityBatch -LogFile artifacts/codex-main-verify4-s25/logs/truck-build.log -Arguments @('-executeMethod','Game.Editor.Setup.TruckAssetBuilder.BuildBatch') -BuildTarget Win64
