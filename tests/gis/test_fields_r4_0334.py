@@ -166,8 +166,8 @@ def test_atlas_edge_cell_holds_single_plants_beside_a_dense_wall():
     mz = a[: VA.TEX_H // 2]
     cw = VA.TEX_W // VA.N_MAIZE
     body = mz[int(0.25 * mz.shape[0]):int(0.9 * mz.shape[0])]
-    for k in range(VA.N_MAIZE_WALL):
-        assert body[:, k * cw:(k + 1) * cw].mean() > 0.85
+    for k in range(VA.N_MAIZE_WALL):                                 # corn-s25: dense, but not a filled slab (was > 0.85)
+        assert 0.60 < body[:, k * cw:(k + 1) * cw].mean() < 0.88
     ec = body[:, VA.MAIZE_EDGE_CELL * cw:(VA.MAIZE_EDGE_CELL + 1) * cw]
     assert 0.12 < ec.mean() < 0.5                                    # plants apart, the sky between them
     third = cw // VA.MAIZE_EDGE_PLANTS

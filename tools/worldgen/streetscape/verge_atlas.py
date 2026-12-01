@@ -11,7 +11,9 @@ Layout (2048 x 1024, v from the image bottom):
   v 0.25 .. 0.50   TALL row, 8 cells of 0.5 m: plants of slopes, ditch bottoms and baulks (to ~1.1 m)
   v 0.50 .. 1.00   MAIZE row, 4 cells of 1.6 m x 2.4 m: cells 0..2 a run of fodder maize plants seen from the side
                    (tassels, cobs, drying lower leaves), two depth layers so a card is a dense wall (wraps over the 3
-                   cells); cell 3 (r4, critic s24 wave 11 "pionowe ściany bloków") the EDGE of a stand: MAIZE_EDGE_PLANTS
+                   cells) - corn-s25: two runs (MAIZE_CLUMPS: cells 0-1 the row card, cell 2 the short card) with
+                   an uneven tassel line (MAIZE_TOP_*), thinning and lower towards their ends, every plant whole
+                   inside its run (MAIZE_END_*): a card ends in leaf tips, it is not a filled rectangle; cell 3 (r4, critic s24 wave 11 "pionowe ściany bloków") the EDGE of a stand: MAIZE_EDGE_PLANTS
                    single plants of uneven height with drooping leaves, apart - one plant per third of the cell
 Every cell is painted on its own canvas (no bleed into the neighbour, transparent margins), so a card that maps one
 cell shows one whole plant. Colours sRGB around the calibrated terrain grass (linear 0.08 / 0.105 / 0.038).
@@ -36,6 +38,28 @@ V_MAIZE = (0.5, 1.0)
 N_MAIZE_WALL = 3                  # r4: cells 0..2 = the wall (cards of the stand pick from these)
 MAIZE_EDGE_CELL = 3               # r4: the edge cell - single plants (edge cards, strays in front of the line)
 MAIZE_EDGE_PLANTS = 3             # plants of the edge cell, one per third (a stray card maps one third)
+# corn-s25 (lead s25, regen wave 19 dw671-jezewo-03 chase: "zielone sciany / prostopadlosciany"): the wall cells were
+# 92-98 % opaque between knee and tassel with a tassel line of +-0.1 m and plants running through the cell boundaries,
+# so every row card was a filled 3.2 x 2.2 m rectangle with ruled top and ends (and stayed one in the coverage-keeping
+# mips). The silhouette now varies at a scale that survives the mips. All WORKING_VALUE.
+MAIZE_TOP_BASE_M = 1.91           # mean plant height of the wall cells
+MAIZE_TOP_WAVES = ((2, 0.20), (5, 0.12), (9, 0.06))   # (periods over the 3 wall cells, amplitude m): groups of plants
+MAIZE_TOP_JITTER_M = (-0.18, 0.06)
+MAIZE_TOP_MAX_M = 2.27
+MAIZE_RUNT_SHARE = 0.08           # stunted plants (0.62-0.80 of the height): notches in the tassel line
+MAIZE_CLUMPS = ((0, 2), (2, 3))   # wall cells [from, to) painted as ONE run of plants each: the 2-cell run is the row
+MAIZE_ROW_CELL = 0                #   card (3.2 m, field_crops maps cells 0..1), the 1-cell run the short card (cross
+MAIZE_CLUMP_CELL = 2              #   cards, margin cards). A card never cuts a run - it maps a whole one.
+MAIZE_NOTCH_M = ((0.78, 0.62), (0.60, 0.70))   # per run (left, right): plants this close to its end are fewer and
+                                  # lower - uneven shoulders, a card's end is not a corner
+MAIZE_NOTCH_SKIP = 0.35
+MAIZE_NOTCH_H = 0.62
+MAIZE_END_STALK_M = (0.24, 0.42)  # the outermost stalks stand this far inside the end of a run (a plant that
+                                  # falls closer is moved in), so their outer leaves hang OUT towards the end
+MAIZE_END_CLEAR_M = (0.0, 0.18)   # leaves and tassels end this far inside their own run (per leaf): a leaf that would
+                                  # cross its end is shortened (or turned inward below MAIZE_END_LEAF_MIN of its
+                                  # length), so a run ends in leaf tips, never on the ruled line where the card cuts it
+MAIZE_END_LEAF_MIN = 0.45
 # growth forms per cell (the generator picks cells by form, see verge_flora.FORMS_*)
 SHORT_FORMS = ("tuft", "tuft_dry", "rosette", "clover", "flat_dead", "wisp", "hawkbit", "yarrow_low")
 TALL_FORMS = ("tussock", "tussock_dry", "stalks", "dock", "tansy", "yarrow", "mugwort", "chicory")
@@ -334,14 +358,15 @@ def _paint_short(form, cell):
 
 
 def _paint_maize(im, rng, cells=N_MAIZE_WALL, edge=False):
-    """A run of maize plants over the canvas of `cells` cells (wraps at the ends): a darker back layer, then the front.
+    """A run of maize plants over the canvas of `cells` cells: a darker back layer, then the front (corn-s25: no wrap,
+    every plant inside its own run of cells, MAIZE_CLUMPS).
     edge (r4): MAIZE_EDGE_PLANTS single plants of uneven height, apart, with shorter drooping leaves and more dry ones -
     the margin of a stand (no wrap, every plant inside its third of the canvas)."""
     W, H = im.size
     px_m = W / (cells * MAIZE_CELL_M)                         # horizontal px per metre
     py_m = H / MAIZE_H_M
     d = ImageDraw.Draw(im)
-    wraps = (0,) if edge else (-W, 0, W)
+    wraps = (0,)
 
     def poly(pts, c):
         for xo in wraps:
@@ -357,13 +382,29 @@ def _paint_maize(im, rng, cells=N_MAIZE_WALL, edge=False):
     def col(c, k):
         return tuple(int(v) for v in np.clip(np.asarray(c, float) * k, 0, 255)) + (255,)
 
-    def leaf(base, sg, length, width, c, rib):
+    def leaf(base, sg, length, width, c, rib, lim=None):
         n = 12
-        mid, a = [np.array(base, float)], math.radians(rng.uniform(64, 84) if edge else rng.uniform(48, 68))
+        a = math.radians(rng.uniform(64, 84) if edge else rng.uniform(48, 68))
         dr = rng.uniform(2.7, 3.5) if edge else rng.uniform(1.6, 2.5)      # r4: edge leaves rise steeply and hang
-        for i in range(n):
-            ai = a - dr * ((i + 1) / n) ** 1.7
-            mid.append(mid[-1] + np.array([sg * math.cos(ai) * px_m, math.sin(ai) * py_m]) * length / n)
+        step = [np.array([math.cos(a - dr * ((i + 1) / n) ** 1.7) * px_m, math.sin(a - dr * ((i + 1) / n) ** 1.7) * py_m]) / n
+                for i in range(n)]
+        if lim is not None:                                  # corn-s25: the leaf stays inside its plant's cell
+            reach = max(float(np.cumsum([q[0] for q in step]).max()), 1e-6)          # px sideways per metre of leaf
+
+            clear = rng.uniform(*MAIZE_END_CLEAR_M)
+
+            def room(side):
+                return ((lim[1] - base[0]) if side > 0 else (base[0] - lim[0])) - (0.5 * width + clear) * px_m
+
+            if length * reach > room(sg) and room(-sg) > room(sg):
+                if room(sg) < MAIZE_END_LEAF_MIN * length * reach:
+                    sg = -sg
+            length = min(length, max(room(sg), 0.0) / reach)
+            if length < 0.08:
+                return
+        mid = [np.array(base, float)]
+        for q in step:
+            mid.append(mid[-1] + np.array([sg * q[0], q[1]]) * length)
         left, right = [], []
         for i, p in enumerate(mid):
             t = i / n
@@ -381,9 +422,11 @@ def _paint_maize(im, rng, cells=N_MAIZE_WALL, edge=False):
         poly([tuple(p) for p in left[k3:]] + [tuple(p) for p in mid[k3:][::-1]], tuple(min(int(v * 1.12), 255) for v in c[:3]) + (255,))
         line([tuple(p) for p in mid], 1.6 * S, 0.8 * S, rib)
 
-    def plant(x, h, k):
+    def plant(x, h, k, lim=None):
         green = np.array([64, 98, 44]) * rng.uniform(0.86, 1.14)
         lean = rng.normal(0, 0.02)
+        if lim is not None:
+            lean = float(np.clip(lean, -0.03, 0.03))
         stalk = [(x + lean * t * h * px_m, t * h * py_m) for t in np.linspace(0, 1, 9)]
         line(stalk, 0.030 * px_m, 0.012 * px_m, col(np.array([104, 124, 62]), k))
         nl = int(rng.integers(11, 15))
@@ -401,10 +444,12 @@ def _paint_maize(im, rng, cells=N_MAIZE_WALL, edge=False):
                 if t < 0.45 and rng.random() < 0.35:         # broken / dry lower leaves hanging down the stalk
                     c = np.array([128, 118, 72]) * rng.uniform(0.85, 1.1)
             leaf((x + lean * t * h * px_m, t * h * py_m), sg, L, rng.uniform(0.075, 0.10),
-                 col(c, k * rng.uniform(0.9, 1.1)), col(np.array([128, 150, 84]), k))
+                 col(c, k * rng.uniform(0.9, 1.1)), col(np.array([128, 150, 84]), k), lim)
         if rng.random() < 0.85:                              # the cob: husk and brown silk
             t = rng.uniform(0.38, 0.50)
             sg = 1.0 if rng.random() < 0.5 else -1.0
+            if lim is not None:                              # corn-s25: the cob and its silk inside the run
+                sg = 1.0 if x - lim[0] < 0.16 * px_m else (-1.0 if lim[1] - x < 0.16 * px_m else sg)
             bx, by = x + lean * t * h * px_m, t * h * py_m
             ex, ey = bx + sg * 0.07 * px_m, by + 0.23 * py_m
             mx_, my_ = bx + sg * 0.05 * px_m, by + 0.12 * py_m
@@ -418,6 +463,9 @@ def _paint_maize(im, rng, cells=N_MAIZE_WALL, edge=False):
         for q in range(int(rng.integers(7, 12))):            # the tassel
             a = rng.uniform(-0.9, 0.9)
             L = min(rng.uniform(0.12, 0.25) * tassel, MAIZE_H_M - h - 0.015)
+            if lim is not None and abs(math.sin(a)) > 1e-3:
+                side = (lim[1] - top[0]) if a > 0 else (top[0] - lim[0])
+                L = min(L, max(side / px_m - 0.01, 0.0) / abs(math.sin(a)))
             pts = [(top[0] + math.sin(a) * L * px_m * t, top[1] + math.cos(a) * L * py_m * t * (1.0 - 0.3 * t * abs(a)))
                    for t in np.linspace(0, 1, 5)]
             line(pts, 1.6 * S, 0.9 * S, col(np.array([163, 151, 101]) * rng.uniform(0.88, 1.08), k))
@@ -428,14 +476,33 @@ def _paint_maize(im, rng, cells=N_MAIZE_WALL, edge=False):
             x = (q + 0.5 + rng.uniform(-0.08, 0.08)) * row_m / MAIZE_EDGE_PLANTS
             plant(float(x) * px_m, rng.uniform(1.55, 2.30), rng.uniform(0.86, 1.05))
         return
+    phase = rng.uniform(0.0, 2.0 * math.pi, len(MAIZE_TOP_WAVES))
     for k, n_pl, sp in ((0.82, 30, 0.0), (1.0, 27, 0.5)):
         n_pl = int(round(n_pl * cells / N_MAIZE))
         xs = (np.arange(n_pl) + sp + rng.uniform(-0.28, 0.28, n_pl)) * row_m / n_pl
         for x in xs[np.argsort(rng.random(n_pl))]:
-            # Taller stalks in uneven groups, with a few shorter neighbours breaking the tassel line.
-            wave = math.sin(2.0 * math.pi * x / row_m + sp * math.pi)
-            h = 2.02 + 0.10 * wave + rng.uniform(-0.20, 0.10)
-            plant(float(x) * px_m, h, k)
+            # corn-s25: the tassel line follows a profile of plant groups (wraps over the canvas) and drops at the
+            # cell boundaries, where fewer plants stand - a card ends in a thinning clump, not on a ruled line.
+            h = MAIZE_TOP_BASE_M + sum(a * math.sin(2.0 * math.pi * n * x / row_m + ph)
+                                       for (n, a), ph in zip(MAIZE_TOP_WAVES, phase))
+            h += rng.uniform(*MAIZE_TOP_JITTER_M)
+            if rng.random() < MAIZE_RUNT_SHARE:
+                h *= rng.uniform(0.62, 0.80)
+            xw = x % row_m
+            ci = min(int(xw // MAIZE_CELL_M), cells - 1)
+            run = next(q for q, (a, b) in enumerate(MAIZE_CLUMPS) if a <= ci < b)
+            c0, c1 = (v * MAIZE_CELL_M for v in MAIZE_CLUMPS[run])
+            nl, nr = MAIZE_NOTCH_M[run]
+            near = min((xw - c0) / nl, (c1 - xw) / nr)
+            if near < 1.0:
+                if rng.random() < MAIZE_NOTCH_SKIP * (1.0 - near):
+                    continue
+                h *= MAIZE_NOTCH_H + (1.0 - MAIZE_NOTCH_H) * near
+            if xw - c0 < MAIZE_END_STALK_M[0]:
+                xw = c0 + rng.uniform(*MAIZE_END_STALK_M)
+            elif c1 - xw < MAIZE_END_STALK_M[0]:
+                xw = c1 - rng.uniform(*MAIZE_END_STALK_M)
+            plant(xw * px_m, min(h, MAIZE_TOP_MAX_M), k, (c0 * px_m, c1 * px_m))
 
 
 def texture(seed=334):
