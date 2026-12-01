@@ -19,3 +19,5 @@
 | Dojazd przez centrum | Dubelc, domena publiczna | [Commons](https://commons.wikimedia.org/wiki/File:Grajewo_centrum.jpg) |
 
 W grze użyto autorskiej geometrii oraz istniejących zestawów PBR `plaster`, `trapezoid_sheet`, `granite_honed_tint` i `sett_rows_tint`. Fotografie użyto w porównaniach. Tarcze zegara i obrys orła są autorskie. Górna część wieży, proporcje detali, położenie lamp i przebieg kostki mają status `WORKING_VALUE`. Wschodnia elewacja i miejscowe różnice nawierzchni pozostają `UNVERIFIED`.
+
+Korekta s25 wykorzystuje zdjęcia dzwonnicy, fasady i placu do odtworzenia przelotowych arkad, podmurówki z kamienia polnego i opalowych kul. Podmurówka i nakrywa korzystają z zestawów projektu `fieldstone` i `brick`. Wymiary ościeży, ramion latarni, kul i otwartych skrzydeł bramy są `WORKING_VALUE`. Zacieki pod gzymsami wykorzystują istniejącą mapę `parapet_runoff`.

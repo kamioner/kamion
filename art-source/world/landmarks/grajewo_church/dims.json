@@ -9,7 +9,11 @@
       [[-13.294, 13.258], [-12.968, 3.103]],
       [[-12.696, -4.413], [-12.346, -13.113], [-6.875, -24.134], [47.090, -22.538]]
     ],
-    "opening_uv": [[-12.968, 3.103], [-12.696, -4.413]]
+    "opening_uv": [[-12.968, 3.103], [-12.696, -4.413]],
+    "gate_leaves_uv": [
+      [[-12.968, 3.103], [-9.868, 3.103]],
+      [[-12.696, -4.413], [-9.596, -4.413]]
+    ]
   },
   "authored_overrides": {
     "aisle_eave_m": 7.04, "aisle_high_m": 9.89,
@@ -20,6 +24,6 @@
   "confidence": {
     "plan": "BDOT10k 2004 and GUGiK orthophoto",
     "heights": "LoD2: aisle eave/high, nave ridge, front cornice; nave eave and tower above cornice WORKING_VALUE",
-    "details": "dimensions, roof junctions and facade profiles interpreted from the Commons photographs; rear facade UNVERIFIED"
+    "details": "dimensions, roof junctions and facade profiles interpreted from the Commons photographs; open gate leaves WORKING_VALUE; rear facade UNVERIFIED"
   }
 }

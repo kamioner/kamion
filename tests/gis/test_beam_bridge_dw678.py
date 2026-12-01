@@ -15,7 +15,7 @@ def overrides():
 
 
 def build_sample(overrides, monkeypatch, reverse=False, length=213.23, way=87573970):
-    styles = {str(w): o["set"] for o in overrides if o["kind"] == "bridge_style" for w in o["target"]["osm_way"]}
+    styles = {str(w): o["set"] for o in overrides if o.get("kind") == "bridge_style" for w in o["target"]["osm_way"]}
     monkeypatch.setattr(meshing, "BRIDGE_STYLES", styles)
     # Local synthetic profile, at the surveyed length; both possible chain directions are exercised.
     stations = np.r_[np.arange(0, length, network.DENSE), length]
@@ -35,7 +35,7 @@ def build_sample(overrides, monkeypatch, reverse=False, length=213.23, way=87573
                                   "road_asphalt", True, 1, False, 90, None, None)
     nodes = {k: {"deg": 1, "boundary": False} for k in ("1", "2")}
     net = network.Network(nodes, {edge: section}, [section], [chain], (0.0, 0.0))
-    world = SimpleNamespace(net=net, buf=meshing.MeshBuf(), bridges=[])
+    world = SimpleNamespace(net=net, buf=meshing.MeshBuf(), bridges=[], origin=np.array([763659.0, 583935.0]))
     for coarse in (False, True):
         meshing.build_ribbon(world.buf, net, chain, coarse=coarse)
     return world, chain
@@ -64,6 +64,15 @@ def test_bridge_replaces_only_the_generic_dressing(overrides, monkeypatch, rever
     assert len([p for p in world.buf.parts if p.src.endswith(":support")]) == 8
     for p in world.buf.parts[len(road_before):]:
         assert np.isfinite(p.V).all() and np.isfinite(p.UV).all()
+    rail = [p for p in world.buf.parts if p.mat == "bokiny_handrail_oxide"]
+    assert {p.layer for p in rail} == {"buildings", "buildings_low"}
+    joints = [p for p in world.buf.parts if p.src.endswith(":joint")]
+    assert {p.mat for p in joints} == {"bokiny_joint_gap", "bokiny_joint_steel"}
+    for stop in (0, chain.length):
+        on_end = [p.V[:, :2] for p in joints if abs(chain.line.project(p.V[0, :2])[0] - stop) < 1]
+        lateral = [chain.line.project(xy)[1] for xy in np.concatenate(on_end)]
+        assert np.ptp(lateral) == pytest.approx(11.7, abs=.05)
+    assert any(p.mat == "bridge_concrete_damp" for p in world.buf.parts)
 
     south = "L" if reverse else "R"
     north = "R" if reverse else "L"
@@ -115,5 +124,26 @@ def test_biebrza_bridge_ignores_a_walled_approach(monkeypatch):
             assert max(chain.line.project(xy)[0] for xy in p.V[p.T, :2].mean(axis=1)) <= 17
     assert any(p.src == chain.id + ":parapet" for p in world.buf.parts)
     authored_parts = [p for p in world.buf.parts if p.src.startswith("beam:dk65-biebrza-beam")]
-    assert {"bridge_steel_oxide", "truss_rail_blue", "bridge_concrete", "truss_concrete"} <= {
-        p.mat for p in authored_parts}
+    assert {"bridge_steel_oxide", "biebrza_rail_blue", "bridge_concrete_formed"} <= {p.mat for p in authored_parts}
+    collar = [p for p in authored_parts if p.mat == "bridge_steel_oxide"]
+    assert max(p.V[:, 2].max() for p in collar) == pytest.approx(107.40)
+    assert sum(len(p.T) for p in collar if p.layer == "buildings") > 24
+    assert sum(len(p.T) for p in collar if p.layer == "buildings_low") == 24
+
+
+def test_generic_posts_need_a_remaining_parapet_ribbon(monkeypatch, overrides):
+    world, c = build_sample(overrides, monkeypatch)
+    world.buf.parts.clear()
+    src = c.id + ":parapet"
+    for lateral in (-4.2, 4.2):
+        for station in (6.0, 9.5, 12.0):
+            meshing.box(world.buf, "bridge", "barrier_steel", c.line.offset_point(station, lateral),
+                        c.line.frame(station)[0], .04, .03, 1, 2, src)
+        s = np.linspace(2, 8, 15)
+        xy = c.line.offset_point(s, lateral)
+        verts = np.column_stack((np.repeat(xy, 2, axis=0), np.tile([1.8, 1.9], len(s))))
+        world.buf.add("bridge", "barrier_steel", verts, verts[:, :2], meshing.grid_tris(len(s), 2), src=src)
+    assert beam_bridge._replace_parapet(world.buf, c, (10, 200)) == 40
+    posts = [p for p in world.buf.parts if len(p.V) == 20]
+    assert len(posts) == 2
+    assert [c.line.project(p.V[:, :2].mean(axis=0))[0] for p in posts] == pytest.approx([6, 6])

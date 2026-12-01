@@ -53,6 +53,7 @@ def test_grajewo_replaces_both_render_meshes_and_keeps_gate_clear(site):
     church = report["hero_buildings"]["applied"][0]
     assert church["site_fence_tris"]["lod0"] <= 1800
     assert church["site_fence_tris"]["lod1"] <= 400
+    assert {"fieldstone_plinth", "brick_red"} <= {p.mat for p in buf.parts if p.src.endswith(":fence")}
     assert church["fence_collision_boxes"] > 0
     gate = shapely.Point(np.array([728306.92, 648079.18]) - origin)
     assert any(p.covers(gate) for p in HB.fence_cut(heroes))
@@ -89,6 +90,9 @@ def test_grajewo_glb_geometry(asset, budget, ends):
     _, path, meta_path = HB.asset_paths(asset)
     require_lfs(path)
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    dims = json.loads((path.parent / "dims.json").read_text(encoding="utf-8"))
+    u = np.asarray(dims["axis"]["u"], dtype=float)
+    u /= np.linalg.norm(u)
     doc, data, off = read_glb(path)
     proto = "landmark_" + asset
     assert [n["name"] for n in doc["nodes"]] == [proto] + [f"{proto}.lod{i}" for i in range(1, len(budget))]
@@ -104,6 +108,26 @@ def test_grajewo_glb_geometry(asset, budget, ends):
             np.testing.assert_allclose(np.linalg.norm(normals, axis=1), 1.0, atol=.001)
             heights.extend(pos[:, 1])
             count += doc["accessors"][p["indices"]]["count"] // 3
+            material = doc["materials"][p["material"]]["name"]
+            if asset == ASSETS[1]:
+                local_y = pos[:, [0, 2]] @ [u[1], u[0]]
+                index = doc["accessors"][p["indices"]]
+                view = doc["bufferViews"][index["bufferView"]]
+                assert index["componentType"] == 5123
+                indices = np.frombuffer(data, "<u2", index["count"],
+                                        off + view.get("byteOffset", 0) + index.get("byteOffset", 0)).reshape(-1, 3)
+                triangles = np.column_stack((local_y, pos[:, 1]))[indices]
+                ray = shapely.Point(1.29, 8.31)
+                assert not any(poly.area > 1e-6 and poly.covers(ray) for poly in shapely.polygons(triangles))
+            if material == "grajewo_lamp_opal":
+                # Each globe corner points radially from the same sphere centre.
+                centers = pos - .24 * normals
+                uv = [(x, y + offset) for x, y in dims["authored_overrides"]["lamps_uv"] for offset in (-.75, .75)]
+                en = np.asarray(uv) @ np.array([u, [-u[1], u[0]]])
+                expected = np.column_stack((-en[:, 0], np.full(len(en), 3.86), en[:, 1]))
+                distance = np.linalg.norm(centers[:, None, :] - expected, axis=2)
+                assert distance.min(axis=1).max() < .001  # GLB positions are rounded to the nearest millimetre.
+                assert len(set(distance.argmin(axis=1))) == 4
         assert 0 < count == meta["tris"][level] <= budget[level]
         if asset == ASSETS[0]:
             assert max(heights) == pytest.approx(37.4, abs=.002)
