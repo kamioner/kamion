@@ -93,6 +93,7 @@ namespace Game.World.Import
             public float ChunkSize;
             public readonly List<Chunk> Chunks = new List<Chunk>();
             public readonly Dictionary<string, Material> Materials = new Dictionary<string, Material>();
+            internal Dictionary<string, GlbReader> LandmarkLibraries;
             public readonly Dictionary<string, Dictionary<string, object>> MaterialDefs = new Dictionary<string, Dictionary<string, object>>();
             public readonly Dictionary<string, string> MaterialSurface = new Dictionary<string, string>();
             public Vector2[] RouteEN = Array.Empty<Vector2>();
@@ -150,6 +151,13 @@ namespace Game.World.Import
             string camPath = Path.Combine(regionDir, "generated", "control_cameras.json");
             if (File.Exists(camPath)) r.ControlCameras = Arr(Obj(Parse(File.ReadAllText(camPath))).Get("cameras"));
 
+            string srcDir = Path.Combine(repo, "Data", "raw", "derived", region, "world");
+            var chunkDefs = Arr(manifest.Get("chunks"));
+            var instFiles = chunkDefs.Select(co => Path.Combine(srcDir, Path.GetFileName(Str(Obj(Obj(co).Get("instances")).Get("file"))))).ToList();
+            r.LandmarkLibraries = InstanceImporter.ValidateLandmarks(region, instFiles,
+                Path.Combine(repo, "art-source", "world", "landmarks"),
+                manifest.Get("landmark_prototypes") as Dictionary<string, object>);
+
             // v1 imports copied the GLBs into Assets (glTFast); the bake reads them in place - drop the copies.
             if (AssetDatabase.IsValidFolder($"{r.Dir}/Chunks")) AssetDatabase.DeleteAsset($"{r.Dir}/Chunks");
             foreach (var d in new[] { r.Dir, r.Dir + "/Collision", r.Dir + "/Materials", r.Dir + "/Textures", r.Dir + "/Meshes/Low", r.Dir + "/Meshes/High" })
@@ -197,8 +205,6 @@ namespace Game.World.Import
             }
 
             // ---- chunks ----
-            string srcDir = Path.Combine(repo, "Data", "raw", "derived", region, "world");
-            var chunkDefs = Arr(manifest.Get("chunks"));
             int n = 0;
             foreach (var co in chunkDefs)
             {
@@ -235,7 +241,6 @@ namespace Game.World.Import
             r.TiersBuilt.AddRange(tiers);
 
             // ---- point instances (props, trees) ----
-            var instFiles = chunkDefs.Select(co => Path.Combine(srcDir, Path.GetFileName(Str(Obj(Obj(co).Get("instances")).Get("file"))))).ToList();
             r.Instances = InstanceImporter.Build(r, instFiles, out r.PropColliders);
             WorldCarPlateMaterials.Configure(r);
 
@@ -1097,7 +1102,7 @@ namespace Game.World.Import
             if (double.IsNaN(x) || double.IsNaN(y) || double.IsNaN(z)) throw new InvalidDataException("region.yaml: origin x/y/z missing");
         }
 
-        static string Sha256(string file)
+        internal static string Sha256(string file)
         {
             using (var s = File.OpenRead(file))
             using (var h = SHA256.Create())

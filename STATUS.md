@@ -1162,3 +1162,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-heroes-fix-s25 · pomiar bazowy
 - Przeczytano zasady, raport i ADR. Zapisano bazowy pomiar 6 regionów bez zapisu kafli, z obrysami referencyjnymi i płaskim gruntem 130 m.
 - Następny krok: wdrożyć preflight biblioteki i uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` pod slotem heavy.
+
+## codex-heroes-fix-s25 · preflight P1
+- Importer sprawdza wymagane prototypy przed zapisem zasobów regionu, wykrywa duplikaty i wczytuje geometrię wyłącznie referencjonowanych bibliotek.
+- Następny krok: rozszerzyć kontrakt eksportu i testy, następnie `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` pod slotem heavy.
