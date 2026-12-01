@@ -120,9 +120,9 @@ def build_spec(region_id, o, footprints, zground) -> dict | None:
                  "frame (u, v, z above the floor) of dims.axis",
         "anchor": [_r(A[0]), _r(A[1]), _r(floor)],
         "footprints": rings, "ground": ground, "dims": dims, "lod_ends_m": LOD_ENDS_M,
-        "confidence": {"plan_and_heights": "BDOT10k footprint + GUGiK LoD2 roof planes: medium-high",
+        "confidence": dims.get("confidence", {"plan_and_heights": "BDOT10k footprint + GUGiK LoD2 roof planes: medium-high",
                        "facades": "by eye from CC0 / CC BY-SA photos (pattern only): medium for the street side, "
-                                  "low (WORKING_VALUE) for the yard sides"},
+                                  "low (WORKING_VALUE) for the yard sides"}),
     }
 
 
@@ -133,6 +133,32 @@ def _asset_meta(asset, sha):
     m = json.loads(meta.read_text(encoding="utf-8"))
     if m.get("spec_sha256") != sha:
         return None, "stale"
+    if m.get("glb_sha256") != hashlib.sha256(glb.read_bytes()).hexdigest():
+        return None, "glb_changed"
+    return m, "ok"
+
+
+def _terrain_independent_meta(asset, spec):
+    """Validate an authored shell whose absolute height follows the terrain at placement time."""
+    import shapely
+
+    _, glb, meta = asset_paths(asset)
+    if not (glb.exists() and meta.exists()):
+        return None, "missing"
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    if m.get("dims_sha256") != _sha(spec["dims"]):
+        return None, "dims_changed"
+    outlines = list(spec["footprints"].values())
+    if len(outlines) != 1 or "footprint_local_en" not in m:
+        return None, "missing_footprint"
+    surveyed = shapely.Polygon(m["footprint_local_en"])
+    current = shapely.Polygon(outlines[0])
+    # Allow coordinate rounding, closing vertex and ring orientation changes.
+    if not (current.is_valid and surveyed.is_valid and
+            current.buffer(0.02).covers(surveyed) and surveyed.buffer(0.02).covers(current)):
+        return None, "footprint_changed"
+    if spec["anchor"][2] - spec["ground"]["footprint_min"] > spec["dims"]["min_plinth_depth_m"]:
+        return None, "terrain_below_plinth"
     if m.get("glb_sha256") != hashlib.sha256(glb.read_bytes()).hexdigest():
         return None, "glb_changed"
     return m, "ok"
@@ -180,8 +206,16 @@ def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None)
         if spec is None:
             rep["stale"].append({"id": o["id"], "why": "target building or dims.json missing"})
             continue
-        sp = write_spec(region_id, spec)
         sha = _sha(spec)
+        if o.get("terrain_independent"):
+            meta, why = _terrain_independent_meta(o["asset"], spec)
+            if meta is None:
+                rep["stale"].append({"id": o["id"], "why": f"asset {why}"})
+                log("hero building", o["id"], "STALE:", why, "- generic geometry kept")
+            else:
+                out.append({"override": o, "spec": spec, "meta": meta, "sha": sha})
+            continue
+        sp = write_spec(region_id, spec)
         meta, why = _asset_meta(o["asset"], sha)
         if meta is None and why != "glb_changed" and rebuild_asset(o["asset"], sp, log):
             meta, why = _asset_meta(o["asset"], sha)
@@ -250,7 +284,7 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
         name = meta["prototype"]
         instances.append({"p": name, "e": _r(a[0]), "n": _r(a[1]), "z": _r(a[2]), "yaw": 0.0,
                           "src": f"override:{o['id']}"})
-        tris[name] = {"tris_lod0": meta["tris"][0], "tris_lod1": meta["tris"][1], "tris_lod2": meta["tris"][2]}
+        tris[name] = {f"tris_lod{k}": int(count) for k, count in enumerate(meta["tris"])}
         nbox = 0
         fh = spec["dims"].get("fence", {}).get("h", 1.6)
         for ln in spec["ground"]["fence"]:
@@ -266,7 +300,7 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
         rep["applied"].append({
             "id": o["id"], "asset": spec["asset"], "prototype": name, "spec_sha256": h["sha"],
             "glb_sha256": meta["glb_sha256"], "buildings": spec["buildings"], "anchor": a,
-            "tris": {f"lod{k}": int(meta["tris"][k]) for k in range(3)}, "materials": meta["materials"],
+            "tris": {f"lod{k}": int(count) for k, count in enumerate(meta["tris"])}, "materials": meta["materials"],
             "fence_collision_boxes": nbox, "confidence": spec["confidence"]})
         log(f"hero building {o['id']}: instance {name} at {a}, tris {meta['tris']}")
     return tris

@@ -1,0 +1,23 @@
+{
+  "axis": {"origin_en": [970.918, -829.736], "u": [1, 0]},
+  "floor_above_ground_m": 0.0,
+  "min_plinth_depth_m": 1.5,
+  "footprint_source": "GUGiK BDOT10k OT_BUBD_A, powiat 2002, 2024-09-23, EPSG:2180; oriented bounding box 42.17 x 41.70 m",
+  "shell_source": "GUGiK LoD2 2017, powiat 2002, heights relative to lowest vertex (24.68 m), CC BY 4.0",
+  "confidence": {
+    "plan_and_heights": "BDOT10k and GUGiK LoD2; open bell tower height WORKING_VALUE",
+    "facades": "Commons photos from S8; detail on the south side UNVERIFIED"
+  },
+  "authored_overrides": {
+    "status": "WORKING_VALUE; positions from ortho/photo alignment, dimensions estimated from photos",
+    "bell_tower": {
+      "base_en": [960.9, -812.9],
+      "outward_en": [-0.20, 0.98],
+      "gap_m": 1.48,
+      "height_m": 33.2
+    },
+    "window_centres_m": {"29": 12.2, "30": 15.6},
+    "chimney_en": [990.7, -834.4],
+    "chimney_height_m": 14.1
+  }
+}

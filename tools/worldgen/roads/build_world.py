@@ -1520,6 +1520,7 @@ HERO_LOD_ENDS = {
     "landmark_depot": (100.0, 400.0, 20000.0),
     "landmark_viaduct": (90.0, 300.0, 20000.0),
     "landmark_fire_station": (150.0, 450.0, 20000.0),
+    "landmark_radule_church": (70.0, 20000.0),
 }
 
 

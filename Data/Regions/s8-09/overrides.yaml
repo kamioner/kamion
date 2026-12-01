@@ -2,6 +2,17 @@
 # Every entry survives a re-import; coordinates are region-local E/N (origin EPSG:2180 753419, 594175)
 # or EPSG:2180 where the key says so.
 overrides:
+  - id: radule-church-s25
+    kind: hero_building
+    asset: radule_church
+    osm_way: 224157807
+    buildings: ['bdot:2C9A9AB4-4564-0F0D-E053-CA2BA8C04DCD']
+    terrain_independent: true
+    reason: >-
+      Replace the generic LoD1 prism with the GUGiK LoD2 roof envelope and the open bell tower seen from S8.
+      Authored facade and bell-tower proportions are WORKING_VALUE.
+    confidence: medium
+    verify: visual-qa High clear + overcast from both approaches of S8
   # weathering-s24 (ADR 0238 / 0348 addendum, wave 13): roof covering COLOR_0 (dirt runs, moss, odd tiles) and block-fence
   # variants. Opt-in per region, so the Bialystok tiles stay bit-identical (ADR 0238).
   - id: s8-09-weathering-s24

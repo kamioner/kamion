@@ -144,3 +144,9 @@ Przegląd `visual-critic`: do zrobienia przez lidera (subagent nie tworzy subage
 - Końcowa niezależna recenzja ujawniła przesunięcie kadrowania kamer pojazdowych trailer-34/truck-rear34/truck-side (także tła). SHA kanonicznych assetów zgodne, ale nie zapisano pierwotnych pozycji kamer/korzeni sceny. Baseline import poprzedził canonical installer, który odbudowuje prefaby i zachowuje poprzednie pozycje; późniejsze importy tworzą scenę bezpośrednio z nowych prefabów. To możliwy confound, nie udowodniona przyczyna ani regresja E. Nie deklarujemy izolacji przyczynowej wszystkich160kadrów pojazdowych; stałe kamery hero i semantyczne ROI pozostają właściwym dowodem remizy.
 
 - Precyzja dowodu: te same40identyfikator?w kamer, nie dow?d identycznych world-pose wszystkich kamer. Przyczynowo??17widok?w powi?zanych z pojazdem jest ograniczona; chronione piksele oznaczaj? texele atlasu ?r?d?owego, nie wszystkie piksele renderowanej sceny.
+
+## Dopisek s25 — kościół w Radulach (s8-09)
+
+`hero_building` przyjmuje `terrain_independent: true` dla gotowej bryły, której położenie pionowe zależy od NMT, a geometria od pomiarów GIS i referencji. Dla Radul generator używa centroidu BDOT10k w lokalnych E/N oraz względnych wysokości GUGiK LoD2. Dzwonnica, przeszklenia i komin są odtwarzalne z `dims.json` i skryptu Blendera. Poziom instancji to mediana wygładzonego gruntu otaczającego obrys. Wstawienie wymaga zgodności obrysu w granicach 2 cm, skrótu wymiarów i skrótu GLB oraz wystarczającej głębokości cokołu. Jeżeli któraś kontrola zawiedzie, generator zapisuje przyczynę w `hero_buildings.stale` i renderuje obiekt regułowy.
+
+Instancja `landmark_radule_church` ma dwa poziomy i przechodzi na LOD1 po 70 m przy `lodBias=1`. Ma UV w metrach i korzysta z istniejących zestawów PBR. Maska zabudowy oraz kolizja wynikają dalej z obrysu BDOT. [Rejestr pomiarów i fotografii](../../art-source/world/landmarks/radule_church/REFERENCJE.md).
