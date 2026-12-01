@@ -1235,3 +1235,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap8-plan-s25 · definicje i kolejka
 - Zarejestrowano 23 definicje, 48 wizyt i 23 szwy z dwiema osiami. Zachowano pełne boki 2048 m. Kafel s8-zambrow-17 wymaga kontekstu sąsiadów i nie ma samodzielnego startu. Skrypty fali 26 korzystają z blokady i bramek wspólnego runtime.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.navgraph.build_stage_restrictions --pbf Data/raw/osm/podlaskie-261108.osm.pbf --stages 8`.
+
+## codex-etap8-plan-s25 · preflight geometrii
+- Wyciągnięto 37 wystąpień relacji zakazów w 23 kaflach. Zweryfikowano oba GLB kotwicy, 0 NoData i węzły obu jezdni w granicy 1 mm. Obie ścieżki kotwicy policzono z jej istniejącego grafu. Trwa pobieranie ORTO i paczek GUGiK.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap8/odbior.py --raster`.

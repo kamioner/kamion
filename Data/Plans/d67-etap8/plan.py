@@ -85,6 +85,8 @@ def evaluate_corner(result):
 
 def definitions(data):
     from tools.worldgen import powiaty
+    from tools.worldgen.regions import REGIONS
+    from tools.worldgen.streaming.tile_graph import side_of
 
     tiles = {tuple(t["ij"]): t for t in data["tiles"]}
     visits = {}
@@ -100,10 +102,20 @@ def definitions(data):
         for n, visit in enumerate(data[visit_key], 1):
             tile = tiles[tuple(visit["ij"])]["id"]
             start, end = xy(visit["enter"]), xy(visit["exit"])
-            via = xy(line.interpolate((visit["start"]+visit["end"])/2).coords[0])
+            middle = (visit["start"]+visit["end"])/2
+            joins = [row for row in data[row_key][:-1] if visit["start"]+5 < row["end"] < visit["end"]-5]
+            junction = min(joins, key=lambda row: abs(row["end"]-middle), default=None)
+            vias = [xy(junction["points"][-1])] if junction else []
+            via = vias[0] if vias else xy(line.interpolate(middle).coords[0])
             ident = f"w26-{direction}-{n:02}"
-            path = dict(start_epsg2180=start, via_epsg2180=[via], end_epsg2180=end)
-            links.append(dict(id=ident, tile=tile, destination=destination, **path))
+            path = dict(start_epsg2180=start, via_epsg2180=vias, end_epsg2180=end)
+            link = dict(id=ident, tile=tile, destination=destination, **path)
+            if direction == "tam" and n == 1:
+                # The measured itinerary starts inside Jeżewo. The playable approach
+                # enters the anchor on the S8 carriageway from the s8-11 control route.
+                prior = json.loads((ROOT / "Data/Regions/s8-11/route_endpoints.json").read_text(encoding="utf-8"))
+                link.update(start_epsg2180=prior["end_epsg2180"], head_from="route:s8-11")
+            links.append(link)
             paths.append(f"link:{ident}")
             visits[direction].append(dict(tile=tile, length=visit["end"]-visit["start"], path=path))
             endpoint_rows.append((direction, n, tile, round(visit["start"], 3), round(visit["end"], 3),
@@ -129,6 +141,27 @@ def definitions(data):
                           " ".join(str(w) for w in a["bridge"]+b["bridge"])))
     write_csv("szwy.csv", ("z", "do", "przecięcia_EPSG2180", "rozstaw_m", "kąt_tam_deg",
                            "kąt_powrót_deg", "narożnik_min_m", "węzeł_OSM_min_m", "most_OSM"), seam_rows)
+    declared = {t["id"]: t["bbox"] for t in data["tiles"]}
+    bounds = {rid: r.bbox for rid, r in REGIONS.items()} | declared
+    names = ("xmin", "ymin", "xmax", "ymax")
+    pairs = {frozenset(row[:2]) for row in seam_rows}
+    contacts = []
+    for rid, extent in declared.items():
+        for other, neighbor in bounds.items():
+            if other == rid or (other in declared and other < rid):
+                continue
+            side, length = side_of(dict(zip(names, extent)), dict(zip(names, neighbor)))
+            if length:
+                contacts.append((rid, other, side, length, "S8" if frozenset((rid, other)) in pairs else "boczny"))
+    write_csv("styki.csv", ("region", "sąsiad", "bok", "wspólny_bok_m", "przejazd"), contacts)
+    write_csv("hgv.csv", ("kierunek", "way_OSM", "od_m", "do_m", "klasa", "pasy", "most", "tagi_HGV"),
+              [(direction, r["way"], round(r["start"], 2), round(r["end"], 2), r["tags"]["highway"],
+                r["tags"].get("lanes", "UNVERIFIED"), r["tags"].get("bridge", ""),
+                json.dumps(r["limits"], ensure_ascii=False))
+               for direction, key in (("tam", "rows"), ("powrot", "back_rows")) for r in data[key]])
+    write_csv("mosty.csv", ("way_OSM", "od_m_w_strone_Zambrowa", "długość_m", "przecięte_obiekty_OSM"),
+              [(r["way"], round(r["m"], 2), round(r["length"], 2), json.dumps(r["features"], ensure_ascii=False))
+               for r in data["structures"]])
     path = PLAN / "route_links.WORKING_VALUE.yaml"
     path.write_text("# WORKING_VALUE: punkty osi OSM. Sprawdzić drogę i punkty na grafie pasów po chain.\n"
                     + yaml.safe_dump(dict(schema="truck-sim-pl/route-links/1", links=links, corridors=corridors),
