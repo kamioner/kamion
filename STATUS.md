@@ -810,3 +810,5 @@ Grajewo: pełny audyt etap 3 = 23/23 PASS, dowody i oba ASC w artifacts/codex-gr
 Zakazy etapów 1–6: 0 → 96 plików z bbox region.yaml i lokalnego PBF. Następny krok: Get-Content artifacts/regen-wave-19-s25/final.ps1
 
 Fale 19–22 sprawdzają wejście przed buildem i odbudowują KRTG w final również dla kafli .done. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stage_turn_restrictions.py
+
+Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok lidera po integracji w ukończonej fali 19: pwsh artifacts/regen-wave-19-s25/final.ps1
