@@ -294,7 +294,7 @@ def preview_object(name, primitives):
     return obj
 
 
-def apply_preview_maps(material, spec, bsdf):
+def apply_preview_maps(material, spec, bsdf, tile_m=None):
     """Preview shared world bakes with the same metre UVs used by the importer."""
     name = spec.get("texture_set")
     if not name:
@@ -308,8 +308,12 @@ def apply_preview_maps(material, spec, bsdf):
     nodes, links = material.node_tree.nodes, material.node_tree.links
     uv = nodes.new("ShaderNodeTexCoord")
     scale = nodes.new("ShaderNodeVectorMath")
-    scale.operation = "SCALE"
-    scale.inputs["Scale"].default_value = 0.5 if spec.get("set_tile") else 0.25
+    if tile_m:
+        scale.operation = "MULTIPLY"
+        scale.inputs[1].default_value = (1 / tile_m[0], 1 / tile_m[1], 1)
+    else:
+        scale.operation = "SCALE"
+        scale.inputs["Scale"].default_value = 0.5 if spec.get("set_tile") else 0.25
     links.new(uv.outputs["UV"], scale.inputs[0])
 
     def texture(path, colorspace):

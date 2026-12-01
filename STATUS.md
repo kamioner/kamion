@@ -985,3 +985,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-korycin-s25 · materiały i pochodzenie
 - Unity ukończyło pierwszą serię 16 PNG. Katalog PBR wygenerowano z definicji worldgen, a rendery bez lokalnych map zachowano jako próbę techniczną. Zapisano źródła i uzasadnienie wysokości wież.
 - Następny krok po zakończeniu wypieku: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_korycin.py`, potem `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_korycin.py` i `pwsh tools/blender/world/landmarks/preview-korycin-unity.ps1`.
+
+## codex-hero-korycin-s25 · odbiór izolowany
+- Obejrzano po 16 PNG z Unity 6000.3.28f1 High PC i Blendera 4.2.16 z mapami PBR. GIS zastosował 2 wpisy hero i zachował 242 tris kolizji obrysów. Zespół ma 7443/2001/181 tris. 80 testów GIS zielonych, odtworzono identyczne GLB, zwolniono slot heavy. Raport i dowody w artifacts/codex-hero-korycin-s25.
+- Następny krok lidera po przyjęciu pilota fali 23: `pwsh -NoProfile -File artifacts/regen-wave-23-s25/chain.ps1 -PilotAccepted`. Odbiór kamer Korycina na docelowej niwelecie po imporcie kafla.

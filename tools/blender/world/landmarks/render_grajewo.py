@@ -36,7 +36,7 @@ def nearest_lod(camera, nodes, lod_ends):
     return result
 
 
-def main(artifact=ARTIFACT, site="grajewo", after_nodes=("fence", "paving"), lod_ends=None):
+def main(artifact=ARTIFACT, site="grajewo", after_nodes=("fence", "paving"), lod_ends=None, texture_sets=None):
     if lod_ends is None:
         lod_ends = {"church": (105, 420), "belfry": (82.5, 675), "square": (67.5, 240)}
     bpy.ops.object.select_all(action="SELECT")
@@ -57,7 +57,8 @@ def main(artifact=ARTIFACT, site="grajewo", after_nodes=("fence", "paving"), lod
         if spec is None or not material.use_nodes:
             continue
         shader = material.node_tree.nodes.get("Principled BSDF")
-        apply_preview_maps(material, spec, shader)
+        default_tile = (texture_sets or {}).get(spec.get("texture_set"), {}).get("tile_m")
+        apply_preview_maps(material, spec, shader, tile_m=spec.get("set_tile_m", default_tile) if texture_sets else None)
         if spec.get("texture") == "fence_mesh":
             tex = material.node_tree.nodes.new("ShaderNodeTexImage")
             tex.image = bpy.data.images.load(str(REPO / "art-source/world/textures/fence_mesh.png"), check_existing=True)
