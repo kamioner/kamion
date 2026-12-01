@@ -865,3 +865,5 @@ Player B31: Bojary 5953842/4092, Mączka 6133067/3558, Mickiewicza 6370578/3555.
 Finalny B zaimportowany dla Low,High; sześć kadrów i SceneStats w final/. Następny krok: pwsh scripts/build-windows.ps1 -Regions 'bialystok-bojary,bialystok-maczka,bialystok-mickiewicza'
 
 Ocena 1:1: na Bojarach B31 i mnożnik upraszczały widoczne okna nad prawym murem. Skorygowano próg fasad Bojar do wartości B11; pozostałe kafle nie wymagają tej korekty. Następny krok: import obu tierów Bojar i ponowne High clear/overcast.
+
+Odbiór Win64 ec31fe26d6: 3/3 PASS dla 6 mln/4000, 3826 DC Bojary przekracza osobny próg 2800. Po korekcie przywrócono widoczne okna. GIS 63/63, slot heavy zwolniony. Raport i dowody skopiowane do artifacts/codex-city-b3-s25. Następny krok lidera: git diff a848806f3^..codex-city-b3-s25 --stat

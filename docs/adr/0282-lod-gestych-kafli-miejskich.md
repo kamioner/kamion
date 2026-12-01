@@ -129,6 +129,10 @@ Test GIS porównuje najgorszą kamerę każdego kafla z progami frame_estimate w
 
 Macierz GIS z nagłówków GLB: `tools/worldgen/qa/city_chunk_budget.py` liczy prymitywy (DC jednego przebiegu) i indeksy siatek w widocznych chunkach; dla pasa terenu stosuje udział z profilu modelu. Oddzielne maksima tris i DC uwzględniają wszystkie kamery perspektywiczne. Koszt instancji, sąsiadów, kabiny, cieni i lusterek mierzy player. Tę część testu GIS uruchamia lokalny komplet GLB.
 
-## Próba B3 w kabinie (s25)
+## 1.12.2026 – dostrojenie B po pomiarze kabiny #11
 
-Opcja importera `-CityBudget B3` przenosi odcięcie plots i furniture na istniejący próg uproszczenia budynków na trzech kaflach High (Bojary, Mączka, Mickiewicza). Przy pierwszym przełączeniu manifestu 120 m zakres bliski kończy się przy 60 m przed uwzględnieniem marginesu chunka, lodBias i FOV (WORKING_VALUE). Pozostawienie dotychczasowego B jako wartości domyślnej umożliwia porównanie obrazów przed odbiorem B3.
+Domyślny import B skraca zasięg LOD świata do 0,9 poprzedniej wartości na kaflach High Bojary, Mączka i Mickiewicza (WORKING_VALUE). Mnożnik działa na rozmiar LODGroup chunka i odległości instancji skalowane przez lodBias. Pojazdy zaparkowane zachowują własne progi. Zmiana dotyczy całej sceny High, również kafla streamingowego. Do odbioru użyto trzech kadrów kabiny PC High. Dla buildu importować oba tiery w jednym przebiegu, ponieważ importer odtwarza wspólne zasoby kolizji.
+
+B3 odcina plots i furniture w połowie pierwszego zakresu manifestu. B31 dodatkowo przełącza fasady na buildings_lod1 po jednej trzeciej zakresu (40 m dla 120 m przed marginesem chunka, skalowaniem i ograniczeniem wysokości ekranowej). Oba warianty są dostępne do izolacji efektu. B łączy te zmiany z mnożnikiem 0,9. Na Bojarach kompensuje mnożnik w pierwszym progu i zachowuje zasięg fasad jak w #11. Na wycinku 1:1 wcześniejsze przełączenie zabierało okna z górnej kondygnacji nad prawym murem. B11 odtwarza poprzedni B, A wyłącza dostrojenie gęstych kafli.
+
+Win64, lokalny build trzech regionów, High 1920×1080, 60 FPS, p95 tris / DC: Bojary 5 449 275 / 3826, Mączka 5 500 436 / 3421, Mickiewicza 5 467 965 / 3450. Wszystkie trzy spełniają 6 mln / 4000. Próg 2800 DC Bojar pozostaje przekroczony o 1026. [Raport zadania i dowody](../../artifacts/codex-city-b3-s25/WYNIKI.md).
