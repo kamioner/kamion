@@ -88,3 +88,33 @@ def test_radule_shipping_lods(site):
     assert 0 < counts[1] < counts[0] <= 15000 and counts[1] <= 3000
     assert counts == meta["tris"]
     assert instance_ends(PROTOTYPE, len(counts)) == ([70.0, 20000.0], False)
+
+
+def test_radule_lantern_has_six_raised_corners_and_lancets_clear_the_cornice(site):
+    _, _, _, glb, _ = site
+    dims = json.loads((glb.parent / "dims.json").read_text())["authored_overrides"]
+    raw = glb.read_bytes()
+    header_len = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20 + header_len])
+    binary_offset = 28 + header_len
+
+    def positions(mesh, material):
+        primitive = next(p for p in mesh["primitives"] if doc["materials"][p["material"]]["name"] == material)
+        accessor = doc["accessors"][primitive["attributes"]["POSITION"]]
+        view = doc["bufferViews"][accessor["bufferView"]]
+        coords = np.frombuffer(raw, dtype="<f4", count=accessor["count"] * 3,
+                               offset=binary_offset + view.get("byteOffset", 0))
+        return coords.reshape(-1, 3)
+
+    for mesh in doc["meshes"]:
+        patina = positions(mesh, "radule_patina")
+        tips = np.unique(patina[np.isclose(patina[:, 1], dims["lantern_eaves"]["tip_m"])], axis=0)
+        assert len(tips) == 6
+        xz = tips[:, [0, 2]] - tips[:, [0, 2]].mean(axis=0)
+        bearings = np.sort(np.arctan2(xz[:, 1], xz[:, 0]))
+        assert np.diff(np.r_[bearings, bearings[0] + 2 * np.pi]) == pytest.approx([np.pi / 3] * 6, abs=0.01)
+
+        glass = positions(mesh, "glass")
+        lancets = glass[(glass[:, 1] > 6.7) & (glass[:, 1] < 16)]
+        assert len(lancets) == 36
+        assert min(lancets[:, 1]) == pytest.approx(dims["lancets"]["sill_m"])

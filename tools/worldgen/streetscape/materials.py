@@ -1145,7 +1145,7 @@ M["korycin_belfry_tiles"] = {
 
 # Radule: local tints from the Commons references (WORKING_VALUE).
 M["radule_lime"] = {
-    **M["plaster_light"], "color": [0.63, 0.49, 0.33],
+    **M["plaster_light"], "color": [0.76, 0.48, 0.33],
     "macro": [18.0, 0.09], "runoff_strength": 0.32,
 }
 M["radule_ochre"] = {

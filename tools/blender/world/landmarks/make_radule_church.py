@@ -184,17 +184,21 @@ def bell_tower(mesh, settings, fine):
     for x0, x1 in ((-outer, -gap / 2), (gap / 2, outer)):
         mesh.extrude([point(x0, y, z) for y, z in side],
                      [point(x1, y, z) for y, z in side], WALL)
-    blade = [(outer, 26.03), (gap / 2, 26.03), (0.34, top), (0.60, top)]
+    base = settings["rib_depth_en_m"]
+    mid = settings["rib_mid_depth_en_m"]
+    tip = settings["rib_top_depth_en_m"]
+    lower_z, mid_z = 26.03, 28.1
+    tip_inner, tip_outer = 0.44, 0.71
+    blade = [(outer, lower_z, base), (gap / 2, lower_z, base), (0.69, mid_z, mid),
+             (tip_inner, top, tip), (tip_outer, top, tip), (1.05, mid_z, mid)]
     for sign in (-1, 1):
-        profile = [(sign * x, z) for x, z in blade[::sign]]
-        rear, front = settings["rib_depth_en_m"]
-        top_rear, top_front = settings["rib_top_depth_en_m"]
-        mesh.extrude([point(x, top_rear if z == top else rear, z) for x, z in profile],
-                     [point(x, top_front if z == top else front, z) for x, z in profile], WALL)
+        profile = blade[::sign]
+        mesh.extrude([point(sign * x, rear, z) for x, z, (rear, _) in profile],
+                     [point(sign * x, front, z) for x, z, (_, front) in profile], WALL)
         if fine:
             coping = [point(x, y, z + 0.025) for x, y, z in
-                      ((sign * 0.34, top_rear, top), (sign * 0.60, top_rear, top),
-                       (sign * 0.60, top_front, top), (sign * 0.34, top_front, top))]
+                      ((sign * tip_inner, tip[0], top), (sign * tip_outer, tip[0], top),
+                       (sign * tip_outer, tip[1], top), (sign * tip_inner, tip[1], top))]
             mesh.face(coping, METAL, normal=(0, 0, 1))
 
     def beam(x0, x1, y0, y1, lo, hi, mat):

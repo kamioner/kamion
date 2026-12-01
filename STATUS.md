@@ -997,3 +997,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity.log -Tail 40`
 - Obejrzano 16 klatek iteracji 1. Skorygowano prześwit dzwonnicy, podparcie ażurowej korony i uskok 0,56 m w źródłowym narożniku. Eksport iteracji 2: 1473 / 979 tris.
 - Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity-final.log -Tail 30`
+- Obejrzano 28 klatek iteracji 2, w tym obie jezdnie S8 z osi OSM i niwelety NMT. Dopracowano końce żeber i odcień tynku. Eksport iteracji 3: 1489 / 995 tris.
+- Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity-runda3.log -Tail 30`
