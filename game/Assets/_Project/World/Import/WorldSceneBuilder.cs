@@ -437,7 +437,11 @@ namespace Game.World.Import
                 {
                     // B3 shares the existing mid-span switch with street detail (ADR 0282).
                     float streetHeight = H(half + r.LodSwitchM[1] * 0.5f);
-                    float facadeHeight = earlyFacades && switchBuildings ? H(half + r.LodSwitchM[1] / 3f) : streetHeight;
+                    // The upper storey above the Bojary retaining wall keeps its windows at route_s 612.
+                    bool preserveFacade = worldLodScale < 1f && r.Region == "bialystok-bojary";
+                    if (preserveFacade) streetHeight *= worldLodScale;
+                    float facadeHeight = earlyFacades && switchBuildings && !preserveFacade
+                        ? H(half + r.LodSwitchM[1] / 3f) : streetHeight;
                     lods.Add(new LOD(facadeHeight, Renderers(names)));
                     if (switchBuildings)
                         names = names.Select(n => n == "buildings" ? "buildings_lod1" : n);

@@ -863,3 +863,5 @@ Player próbny: oddzielny import Low po High unieważnił referencje kolizji (No
 Player B31: Bojary 5953842/4092, Mączka 6133067/3558, Mickiewicza 6370578/3555. Próba rq_lod=1.35 poprawia wynik; wdrożono 0,9× tylko dla LOD świata trzech kafli, z zachowaniem reguł pojazdów. Następny krok: pwsh artifacts/codex-city-b3-s25/porownanie.ps1 -Budget B
 
 Finalny B zaimportowany dla Low,High; sześć kadrów i SceneStats w final/. Następny krok: pwsh scripts/build-windows.ps1 -Regions 'bialystok-bojary,bialystok-maczka,bialystok-mickiewicza'
+
+Ocena 1:1: na Bojarach B31 i mnożnik upraszczały widoczne okna nad prawym murem. Skorygowano próg fasad Bojar do wartości B11; pozostałe kafle nie wymagają tej korekty. Następny krok: import obu tierów Bojar i ponowne High clear/overcast.
