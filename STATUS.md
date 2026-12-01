@@ -944,3 +944,6 @@ Następny krok: pwsh scripts/build-windows.ps1
 
 Build Win64 Boot + DrivingLab, exit 0: BUILD_RESULT: Succeeded errors=0 warnings=9 size=307914053 time=119s output=C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-main-verify4-s25/artifacts/codex-main-verify4-s25/win/kamion-0.1.0-f7075d4b6c/Kamion.exe
 Następny krok: pwsh scripts/build-windows.ps1 -SkipBuild -Run -Exe <ścieżka z build.json> -Tier High -NoSysload
+
+Smoke Win64 High: kliknięcie Plac testowy w Boot załadowało DrivingLab z TRAKT i naczepą. D3D11, exit 0, brak wyjątków, zapisano PNG Boot i DrivingLab.
+Następny krok: uv run --no-project python scripts/package-windows.py artifacts/codex-main-verify4-s25/win/kamion-0.1.0-f7075d4b6c --dry-run
