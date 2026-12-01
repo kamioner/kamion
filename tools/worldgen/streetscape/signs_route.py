@@ -181,9 +181,8 @@ def _arm_label(net, graph_attrs, arm):
     """(destinations, route refs, street name) of the road leaving through this arm."""
     a = _attrs_at(net, graph_attrs, arm.chain, float(arm.s(min(8.0, arm.L / 2))))
     dest = (a.get("destination") or {}).get("v") or ""
-    ref = (a.get("ref") or {}).get("v") or ""
     name = (a.get("name") or {}).get("v") or ""
-    refs = [r.strip() for r in ref.split(";") if r.strip()]
+    refs = SG.direction_refs(a)
     dests = [x.strip() for x in dest.split(";") if x.strip()]
     dests, dropped = BF.neutral_destinations(dests)       # no brand / company on a board (BRAND-SWEEP-S20 #6)
     for x in dropped:

@@ -851,3 +851,6 @@ Następny krok: Get-Content tools/worldgen/roadgraph.py | Select-Object -Skip 11
 ### codex-signs-etap-s25 — przerwanie reguł na rondzie
 Próba na `s8-12` odtworzyła `AttributeError` przy A-8. Po tablicy wylotowej zmienna `src` zaczynała wskazywać identyfikator tablicy zamiast danych OSM i BDOT. Poprawiono nazwę lokalną. Pomiar bazowy treści powstanie po tej naprawie, przed zmianą numerów dróg.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-signs-etap-s25/audyt.py artifacts/codex-signs-etap-s25/przed.json --faces artifacts/codex-signs-etap-s25/przed
+### codex-signs-etap-s25 — treść drogowskazów
+Reguły E-2 i rond korzystają z `destination:ref` przed `ref` drogi. PBF potwierdza na łącznicach Jeżewa wartości `64` i `S8`. Dodano regresje dla obu reguł i dla zachowania `src` na rondzie.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_direction_signs_0236.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

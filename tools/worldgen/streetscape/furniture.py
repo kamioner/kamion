@@ -1056,7 +1056,7 @@ def direction_boards(pl, net, graph_attrs, report, boards):
         dest = (a.get("destination") or {}).get("v")
         if not dest:
             continue
-        ref = (a.get("ref") or {}).get("v") or ""
+        refs = SG.direction_refs(a)
         fwd = (c.dirn > 0).mean() >= 0.5
         s = c.t_a + 6 if fwd else c.length - c.t_b - 6
         if not (0 < s < c.length):
@@ -1067,8 +1067,7 @@ def direction_boards(pl, net, graph_attrs, report, boards):
         side = "R" if fwd else "L"
         kind, h, w, ext = side_surface_offset(c, side, s)
         t, _ = c.line.frame(s)
-        key = f"E-2_{_h(dest + ref) % 100000:05d}"
-        refs = [r.strip() for r in ref.split(";") if r.strip()]
+        key = f"E-2_{_h(dest + ';'.join(refs)) % 100000:05d}"
         from . import brand_filter as BF
         names, _dropped = BF.neutral_destinations([x.strip() for x in dest.split(";") if x.strip()])
         if not names:                       # ADR 0236: no company / brand on a board (as signs_route._arm_label)

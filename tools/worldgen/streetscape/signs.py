@@ -461,6 +461,16 @@ def overhead_board(rows, row_m=None, size_m=None, arrows=1):
     return panel_board([{"rows": rows, "arrow": "down2" if arrows >= 2 else "down"}], size_m=size_m, row_m=row_m)
 
 
+def direction_refs(attrs):
+    """Use the signed destination routes, with the way number as a fallback."""
+    for tag in ("destination:ref", "ref"):
+        value = (attrs.get(tag) or {}).get("v") or ""
+        refs = [part.strip() for part in value.split(";") if part.strip()]
+        if refs:
+            return refs
+    return []
+
+
 def direction_board(dests, refs, green, d_m=None):
     """E-2a board beside the carriageway by rule (roundabout exits, link starts): destinations one per row, the
     route numbers left of the first name, an up-right arrow right of the names (pkt 6.3.2.2). Green field when a
