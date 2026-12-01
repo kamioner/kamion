@@ -6,7 +6,8 @@
   Data/raw/derived is a junction (D43, 16.11): a world built in the worktree lands in main and is not lost when the
   worktree is removed; -CopyDerived restores the old private copy (then copy derived/<region> back to main before
   removal: robocopy <wt>\Data\raw\derived\<region> <main>\Data\raw\derived\<region> /E /MT:16).
-  Before removing such a worktree: unlink junctions (cmd /c rmdir), then git worktree remove --force --force.
+  -Drive E (or KAMION_WT_DRIVE=E) stores the worktree in E:\kamion-wt\<Name> and exposes it
+  under .claude/worktrees/<Name> via a junction. Remove it with scripts/cli-jobs/rmwt.ps1.
 .EXAMPLE
   pwsh scripts/new-agent-worktree.ps1 -Name g3b-r2
 #>
@@ -16,14 +17,39 @@ param(
     [switch]$NoLibrary,
     # Private copy of Data/raw/derived instead of the junction (parallel world builds of the same region in two
     # worktrees would otherwise overwrite each other in main).
-    [switch]$CopyDerived
+    [switch]$CopyDerived,
+    [string]$Drive = $env:KAMION_WT_DRIVE
 )
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $PSScriptRoot
-$wt = Join-Path $root ".claude/worktrees/$Name"
-if (Test-Path $wt) { throw "worktree exists: $wt" }
+. (Join-Path $PSScriptRoot 'worktree-paths.ps1')
+Assert-WorktreeName $Name
+$root = @(Get-RegisteredWorktreePaths (Split-Path -Parent $PSScriptRoot))[0]
+$claude = Join-Path $root '.claude'
+$aliases = Join-Path $claude 'worktrees'
+$null = Get-PlainWorktreeDirectory $claude
+$null = Get-PlainWorktreeDirectory $aliases
+$alias = Join-Path $aliases $Name
+if (Get-Item -LiteralPath $alias -Force -ErrorAction SilentlyContinue) { throw "worktree path exists: $alias" }
+
+$wt = $alias
+if ($Drive) {
+    if ($Drive -notmatch '^[a-z]$') { throw "Expected a single drive letter, got: $Drive" }
+    $driveRoot = $Drive.ToUpperInvariant() + ':\'
+    if (-not (Get-PlainWorktreeDirectory $driveRoot)) { throw "Drive is unavailable: $driveRoot" }
+    $storage = Join-Path $driveRoot 'kamion-wt'
+    if (-not (Get-PlainWorktreeDirectory $storage)) {
+        New-Item -ItemType Directory -Path $storage | Out-Null
+    }
+    $wt = Join-Path $storage $Name
+    if (Get-Item -LiteralPath $wt -Force -ErrorAction SilentlyContinue) { throw "worktree path exists: $wt" }
+}
+
 git -C $root worktree add -q $wt -b $Name $Base
 if ($LASTEXITCODE) { throw "git worktree add failed" }
+if ($Drive) {
+    New-Item -ItemType Directory -Path $aliases -Force | Out-Null
+    New-Item -ItemType Junction -Path $alias -Target $wt | Out-Null
+}
 
 # art-source/truck/interior/export: SM_CabInterior_LOD0.fbx is gitignored (size) but TruckAssetBuilder/build-lab and
 # region imports need it - s24 agents (fields, monument2, mirror-res) each failed until copying it by hand.
@@ -48,9 +74,9 @@ foreach ($j in $junctions) {
     $src = Join-Path $root "Data/raw/$j"
     if (-not (Test-Path $src)) { "skip junction (missing): $j"; continue }
     $dst = Join-Path $wt "Data/raw/$j"
-    if (Test-Path $dst) { cmd /c rmdir /s /q "$dst" | Out-Null }
+    if (Get-Item -LiteralPath $dst -Force -ErrorAction SilentlyContinue) { throw "junction path exists: $dst" }
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
     New-Item -ItemType Junction -Path $dst -Target $src | Out-Null
     "junction Data/raw/$j"
 }
-"READY $wt (branch $Name from $Base)"
+"READY $alias (physical path: $wt, branch $Name from $Base)"
