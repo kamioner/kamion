@@ -326,6 +326,9 @@ links:
     replaces_route: s8-09
     head_from: route:s8-08
     tail_to: route:s8-10
+    # Swept-path GLB check: hold off the outside edge at the widening before the junction.
+    swing:
+      - {near_epsg2180: [753757.586, 593235.913], left_m: 2.0, half_m: 32.0}
   - id: s8-11-to-jezewo-ramp
     tile: s8-11
     destination: s8
@@ -346,12 +349,19 @@ links:
     end_epsg2180: [751887.589, 600272.528]
     head_from: route:dw671-jezewo-03
     via_epsg2180: [[751530.736, 599851.592], [751563.293, 600180.414], [751806.787, 600211.932], [751892.770, 600222.959]]
+    # Swept-path GLB check: allow the trailer to make the DW671 corner onto Zlota.
+    swing:
+      - {near_epsg2180: [751559.070, 600177.804], left_m: 1.0, half_m: 18.0}
   - id: tykocin-south-bank-to-jezewo
     tile: tykocin
     destination: s8-east
     start_epsg2180: [751887.589, 600272.528]
     end_epsg2180: [751346.682, 599295.000]
     via_epsg2180: [[751892.770, 600222.959], [751806.787, 600211.932], [751563.293, 600180.414], [751530.736, 599851.592]]
+    # Swept-path GLB check: turn from Puchalskiego onto Rynek, then onto Sokolowska.
+    swing:
+      - {near_epsg2180: [751883.622, 600223.588], left_m: 1.0, half_m: 18.0}
+      - {near_epsg2180: [751528.326, 599852.120], left_m: 1.0, half_m: 18.0}
   - id: dw671-jezewo-03-s
     tile: dw671-jezewo-03
     destination: s8-east

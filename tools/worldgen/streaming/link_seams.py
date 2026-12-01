@@ -3,10 +3,10 @@ route link crosses, read off the generated chunk GLBs with the ADR 0233 tool (qa
 
     uv run --project tools/worldgen python tools/worldgen/streaming/link_seams.py <out.json>
 
-Per seam (corridor join whose exit or entry is a link): seam point = the graph boundary node of the joined road (the same
-node id on both sides, `Bw<way>:...`), travel direction from that edge's geometry; on each side cross-sections 2 / 4 / 6 m
+Per seam (corridor join whose exit or entry is a link): seam point = the boundary node of the chosen graph path, travel
+direction from its edge geometry; on each side cross-sections 2 / 4 / 6 m
 inside the tile (asphalt runs, edge lines), the asphalt axis height extrapolated to the seam, and the lateral offset of
-the autopilot polyline (link / route point nearest the seam) from the OSM axis (left of travel = +).
+the joined autopilot lane endpoint from the OSM axis (left of travel = +).
 Needs Data/Regions/<id>/generated/world_manifest.json + chunk GLBs (Data/raw/derived); a tile without them is reported
 `built: false` (not a failure of the data: build_world not run on this machine).
 """
@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -36,24 +37,35 @@ def _built(t: str) -> bool:
     return bool(ch) and (REPO / ch[0]["file"]).exists()
 
 
-def _boundary_edge(t: str, sp):
-    """Edge of tile t whose end node is the boundary node at sp: (unit direction pointing INTO the tile, node id)."""
-    g = json.loads((REPO / "Data" / "Regions" / t / "roads.graph.json").read_text(encoding="utf-8"))
+@lru_cache(maxsize=32)
+def _graph(t: str):
+    return json.loads((REPO / "Data" / "Regions" / t / "roads.graph.json").read_text(encoding="utf-8"))
+
+
+def _boundary_edge(t: str, sp, node_id: str):
+    """Return the boundary edge direction into the tile, preferring the chosen graph node."""
+    g = _graph(t)
     best = None
     for e in g["edges"]:
         p = np.asarray(e["geometry"], float)[:, :2]
-        for end, nxt in ((p[0], p[1]), (p[-1], p[-2])):
-            d = float(np.linalg.norm(end - sp))
-            if best is None or d < best[0]:
+        for node, end, nxt in ((e["from"], p[0], p[1]), (e["to"], p[-1], p[-2])):
+            rank = (node != node_id, float(np.linalg.norm(end - sp)))
+            if best is None or rank < best[0]:
                 v = nxt - end
-                best = (d, v / np.linalg.norm(v), e["id"])
+                best = (rank, v / np.linalg.norm(v), e["id"])
     return best
 
 
-def _poly_near(link_or_route, origin, sp):
-    pts = np.column_stack([link_or_route[0], link_or_route[1]]) + np.asarray(origin, float)
-    i = int(np.argmin(np.linalg.norm(pts - sp, axis=1)))
-    return pts[i]
+def _endpoint(tile, key, links, anchor, index):
+    if key.startswith("link:"):
+        link = links[key[5:]]
+        lane = (link["e"][index], link["n"][index])
+        node = link["graphNodes"][index]
+    else:
+        route = RL._route(tile, RL.REGIONS)
+        lane = route["points_en"][index]
+        node = route["graph_nodes"][index]
+    return np.asarray(lane) + np.asarray(anchor), node
 
 
 def measure(links_json: Path = LINKS) -> dict:
@@ -69,34 +81,27 @@ def measure(links_json: Path = LINKS) -> dict:
             a, b = j["from"], j["to"]
             row = {"corridor": c["id"], "a": a, "b": b, "exit": j["exit"], "entry": j["entry"], "join_gap_m": j["gapM"],
                    "built": _built(a) and _built(b)}
-            # seam point: nearest graph boundary node of tile a to the join point (both tiles share it)
-            jp = np.array([j["x"], j["y"]])
-            da_, va, ea = _boundary_edge(a, jp)
-            db_, vb, eb = _boundary_edge(b, jp)
-            g = json.loads((REPO / "Data" / "Regions" / a / "roads.graph.json").read_text(encoding="utf-8"))
-            sp = min((np.array([n["x"], n["y"]]) for n in g["nodes"] if n.get("boundary")),
-                     key=lambda p: float(np.linalg.norm(p - jp)))
-            _, va, ea = _boundary_edge(a, sp)
-            _, vb, eb = _boundary_edge(b, sp)
+            # A lane offset can put an endpoint closer to an adjacent ramp than to its own centreline.
+            exit_lane, exit_node = _endpoint(a, j["exit"], links, anchors[a], -1)
+            entry_lane, entry_node = _endpoint(b, j["entry"], links, anchors[b], 0)
+            nodes = [n for n in _graph(a)["nodes"] if n.get("boundary")]
+            node = min(nodes, key=lambda n: (
+                n["id"] != exit_node, float(np.linalg.norm(np.array([n["x"], n["y"]]) - exit_lane))))
+            sp = np.array([node["x"], node["y"]])
+            _, va, ea = _boundary_edge(a, sp, node["id"])
+            _, vb, eb = _boundary_edge(b, sp, entry_node)
             row["seam_epsg2180"] = [round(float(sp[0]), 2), round(float(sp[1]), 2)]
             row["edges"] = [ea, eb]
             travel = -va                      # travel a -> b: out of a (va points into a) ...
             row["axis_kink_deg"] = round(float(np.degrees(np.arccos(np.clip(travel @ vb, -1, 1)))), 3)
             sides = {}
-            for t, dirv, sign, key in ((a, travel, -1.0, j["exit"]), (b, vb, 1.0, j["entry"])):
+            for t, dirv, sign, lane in ((a, travel, -1.0, exit_lane), (b, vb, 1.0, entry_lane)):
                 o = {"x": anchors[t][0], "y": anchors[t][1]}
-                if key.startswith("link:"):
-                    L = links[key[5:]]
-                    poly = (L["e"], L["n"])
-                else:
-                    r = json.loads((REPO / "Data" / "Regions" / t / "route_start.json").read_text(encoding="utf-8"))
-                    poly = ([p[0] for p in r["points_en"]], [p[1] for p in r["points_en"]])
-                rp = _poly_near(poly, anchors[t], sp) - sp
-                n = np.array([-dirv[1], dirv[0]]) if sign > 0 else np.array([-travel[1], travel[0]])
-                s = {"route_lat": round(float(rp @ n), 3), "route_along": round(float(rp @ (travel if sign < 0 else dirv)), 3)}
+                rp = lane - sp
+                n = np.array([-dirv[1], dirv[0]])
+                s = {"route_lat": round(float(rp @ n), 3), "route_along": round(float(rp @ dirv), 3)}
                 if row["built"]:
-                    full = SS.measure_side(REPO, t, o, {"points_en": [[0.0, 0.0]]}, sign > 0, sp,
-                                           travel if sign < 0 else dirv, sign)
+                    full = SS.measure_side(REPO, t, o, {"points_en": [[0.0, 0.0]]}, sign > 0, sp, dirv, sign)
                     full.pop("route_lat", None); full.pop("route_along", None)
                     s.update(full)
                 sides[t] = s

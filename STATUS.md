@@ -1133,3 +1133,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w19-routelinks-s25 · eksport obu kierunków
 - Dodano jawne odcinki dla 36 kierunkowych przejść, w tym dwie wizyty w s8-11 w każdym kierunku. Pomiar przerw po pierwszej korekcie: maks. 0,090 m. Sprawdzone zapory 180/180 i cztery bramki budżetowe 65/65.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-w19-routelinks-s25/optimize-swept.py s8-09-to-10 tykocin-south-bank tykocin-south-bank-to-jezewo`.
+
+## codex-w19-routelinks-s25 · próba toru kół i pomiar GLB
+- Skorygowano tory na S8-09 i w obu kierunkach w Tykocinie. Audyt GLB identyfikuje jezdnię z wybranego węzła grafu, także gdy punkt pasa leży bliżej osi sąsiedniej łącznicy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py tests/gis/test_tile_graph_0235.py`. Pomiar wykazał uskok niwelety na jezdni wschodniej S8 między s8-08 a s8-07, do odbioru z liderem.
