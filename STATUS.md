@@ -1195,3 +1195,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-road-section-s25/mesh-audit.py`.
 - Krok 5. Pierwszy pytest: 139 passed i 2 błędy nowych testów odczytu YAML. Poprawiono wcięcie wielowierszowego pola reason. Ponownie uruchomiony `test_s8_loop.py`: 10 passed. Cztery bramki budżetowe, testy poboczy i bezpieczeństwa geometrii przeszły w pierwszym przebiegu.
 - Następny krok: `Get-Content artifacts/codex-road-section-s25/mesh-audit.txt`.
+- Krok 6. Pomiar w pamięci na NMT bez korekt szwów: s8-06 188,8 → 1475,7 m barier mediany, s8-07 1416,6 → 2710,5 m, s8-10 0 → 1243,0 m. Na DW671 3760 m krawędzi zmieniło profil z krawężnika na pobocze; na route-s0152 przecięcie linii osi i łaty z zebrą 0,23103 → 0 m². Raport i dowody skopiowane do artifacts/codex-road-section-s25.
+- Następny krok dla lidera po fali 20: `git diff d2d82db04..codex-road-section-s25`. Po integracji odbiór listy redo i kamer zgodnie z WYNIKI.md.
