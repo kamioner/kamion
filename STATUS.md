@@ -1141,3 +1141,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w19-routelinks-s25 · korekta powrotu z Tykocina
 - Próba całego zestawu ujawniła ostatni punkt poza nawierzchnią przy skręcie na Sokołowską. W powtórce z ponownym próbkowaniem 1,20 m przesunięcia daje 0 punktów poza asfaltem.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py -k test_links_keep_tyres_on_hard_surface`, sprawdzić pełny eksport i przekazać uskok S8.
+
+## codex-w19-routelinks-s25 · przekazanie
+- Pełny eksport identyczny SHA256 z runtime. check-corridors PASS, 36/36 połączeń pasów do 0,090 m, końcowa powtórka toru i korytarzy 2/2, budżety 65/65. Test niwelety wykrywa 2,453 m na S8 s8-08 → s8-07 (OSM 415473452).
+- Następny krok lidera po scaleniu do fali 19 i poprawce geometrii: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seam_z.py s8-08:s8-07 --ways 415473452`, potem `pwsh -File artifacts/regen-wave-19-s25/final.ps1`.
