@@ -851,3 +851,5 @@ codex-gis-speed-s25: dodano sesyjne cache raportów JSON i nominalnych przekroj�
 Następny krok po pomiarze bazowym: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -v --durations=50 --color=no @files
 codex-gis-speed-s25: pomiar bazowy 249 PASS w 1550,58 s. Najwolniejszy setup Kleebergi 399,33 s, regionu C 272,26 s, audytu szwów 217,14 s. Pełne czasy w artifacts/codex-gis-speed-s25/przed.txt.
 Następny krok: pwsh -NoProfile -File artifacts/codex-gis-speed-s25/pomiar.ps1 -Etap po
+codex-gis-speed-s25: 249/249 PASS przed i po, 63/63 PASS budżetowe. Czas 1550,58 → 1144,90 s (−26,16%). Porównano wszystkie identyfikatory testów, 307 wierszy LOD i odświeżanie cache. WYNIKI.md i dowody skopiowane do artifacts/codex-gis-speed-s25 w repozytorium głównym.
+Następny krok lidera: git diff e95311db4..codex-gis-speed-s25 -- tests/gis
