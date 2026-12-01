@@ -8,7 +8,7 @@ from rasterio.io import MemoryFile
 from rasterio.transform import from_origin
 
 from tools.worldgen import powiaty, wave_preflight as wave
-from tools.worldgen.navgraph.build_route_graph import audit_unmapped
+from tools.worldgen.navgraph.build_route_graph import audit_unmapped, non_routable_restrictions
 from tools.worldgen.regions import get
 from tools.worldgen.wave_corridors import matches
 
@@ -97,6 +97,28 @@ def test_restrictions_audit_flags_the_local_loss_and_reports_clipped_reference()
             {"id": 2, "from_way": 3, "to_way": 5, "via_node": 43},
             {"id": 3, "from_way": 6, "to_way": 7, "via_ways": [3]}]
     assert audit_unmapped({1, 2, 3}, rows, graph) == ([1, 3], [2])
+
+
+def test_parking_aisle_proof_resolves_only_manoeuvres_absent_from_the_road_graph():
+    graph = {"nodes": [{"id": "a", "osm_node": 42}, {"id": "b", "osm_node": 44}],
+             "edges": [{"osm_way": 3, "from": "a", "to": "b"}]}
+    turn = {"from_way": 3, "to_way": 4, "via_node": 42, "restriction": "no_left_turn"}
+    rows = [dict(turn, id=1),
+            dict(turn, id=2, restriction="only_left_turn"),
+            dict(turn, id=3, from_way=4, to_way=3, restriction="only_right_turn"),
+            dict(turn, id=4, to_way=5),
+            dict(turn, id=5, from_ways=[3, 5]),
+            dict(turn, id=6, from_way=5)]
+    unmapped = {row["id"] for row in rows}
+
+    resolved = non_routable_restrictions(unmapped, rows, graph, graph, [4])
+    assert resolved == [1, 3]
+    assert audit_unmapped(unmapped.difference(resolved), rows, graph) == ([2, 4, 5, 6], [])
+    assert non_routable_restrictions(unmapped, rows, graph, graph, []) == []
+
+    graph_with_aisle = dict(graph, edges=graph["edges"] + [{"osm_way": 4, "from": "a", "to": "b"}])
+    assert non_routable_restrictions(unmapped, rows, graph, graph_with_aisle, [4]) == []
+    assert non_routable_restrictions(unmapped, rows, graph_with_aisle, graph, [4]) == []
 
 
 def test_ortho_coverage_counts_source_mask_even_for_black_pixels():
