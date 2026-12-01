@@ -845,3 +845,7 @@ Następnie: Get-Content artifacts/codex-review-dawn-fix-s25/po.txt -Tail 10
 
 Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/53 tras z identyczną sekwencją węzłów. Raport i dowody w artifacts/codex-review-dawn-fix-s25.
 Następny krok lidera: git diff main...codex-review-dawn-fix-s25
+
+## codex-maxspeed-etap-s25
+Audyt statyczny etapów 1–6. Graf ustawia 50 km/h bez tagu, a reguły oznakowania mają osobną klasyfikację. Źródłem pomiaru będzie lokalny PBF i geometrie planów.
+Następnie: Get-Content Data/Plans/d67-etap1/szwy.csv
