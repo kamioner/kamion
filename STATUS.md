@@ -1117,3 +1117,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-goniadz-s25 · druga runda Unity
 - Obejrzano komplet 16 PNG przed i po, High clear/overcast. LOD2 z DW670 238 tris, LOD1 z 300 m 1020 tris, LOD0 z bliska 1579 tris. Importer EditMode 1/1, slot zwolniony.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
+
+## codex-hero-goniadz-s25 · przekazanie
+- Cztery bramki GIS 65/65, EditMode Win64 1/1, GLB odtworzony bez różnic. Raport i dowody skopiowane do artifacts/codex-hero-goniadz-s25 w repo głównym. Slot heavy zwolniony.
+- Następny krok lidera po fali 24: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-02_High -Tier High -Lighting clear -Cameras goniadz_dw670` oraz `-Lighting overcast`.
