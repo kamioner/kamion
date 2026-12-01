@@ -815,3 +815,5 @@ Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok l
 
 ## codex-review-dawn-s25 — zakres
 HEAD i main: d0a635753. Sprawdzono historię pierwszych rodziców i commit pakowania 6244a4c6c. Następny krok: git show 6244a4c6c.
+
+Odtworzono trzy usterki oraz granicę limitu IDW; 15/15 hashy zgodnych. Następny krok: Get-Content artifacts/codex-review-dawn-s25/budgets.log
