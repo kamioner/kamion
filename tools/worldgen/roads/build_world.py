@@ -501,8 +501,8 @@ def merge_verge_into_terrain(terrain, parts, half, col, e0, n0):
 
 
 # --------------------------------------------------------------------------------------------
-def route_polyline(region_id, w):
-    """Start route (D4 candidate) as local polyline with per-vertex edge id (cameras, QA)."""
+def control_route_path(region_id):
+    """Resolve the ordered control stops on the effective directed graph."""
     import networkx as nx
     import roadgraph
     graph = pipeline.effective_graph(region_id)                   # ADR 0274: with the authored carriageway splits
@@ -511,7 +511,8 @@ def route_polyline(region_id, w):
         route = json.loads(re_f.read_text(encoding="utf-8"))
     else:
         cand = json.loads((REPO / "docs/reports/map/candidates.json").read_text(encoding="utf-8"))
-        route = next(c for c in cand["candidates"] if c["id"] == w.region["candidate"])["route"]
+        candidate = pipeline.load_region(region_id)["candidate"]
+        route = next(c for c in cand["candidates"] if c["id"] == candidate)["route"]
 
     def nearest(xy):
         return min(graph["nodes"], key=lambda n: math.hypot(n["x"] - xy[0], n["y"] - xy[1]))["id"]
@@ -519,8 +520,20 @@ def route_polyline(region_id, w):
     # ADR 0204: optional via points (authored) - the truck route follows the numbered road, not the shortest street
     stops = [nearest(p) for p in [route["start_epsg2180"], *route.get("via_epsg2180", []), route["end_epsg2180"]]]
     path = [stops[0]]
-    for a, b in zip(stops, stops[1:]):
-        path += nx.shortest_path(g, a, b, weight="length")[1:]
+    labels = ["start", *(f"via[{i + 1}]" for i in range(len(stops) - 2)), "end"]
+    for i, (a, b) in enumerate(zip(stops, stops[1:])):
+        try:
+            path += nx.shortest_path(g, a, b, weight="length")[1:]
+        except nx.NetworkXNoPath as exc:
+            raise ValueError(f"{region_id}: brak ścieżki {labels[i]} ({a}) -> {labels[i + 1]} ({b})") from exc
+    if len(path) < 2:
+        raise ValueError(f"{region_id}: wszystkie punkty trasy wskazują węzeł {path[0]}")
+    return graph, g, path
+
+
+def route_polyline(region_id, w):
+    """Start route as local polyline with per-vertex edge id (cameras, QA)."""
+    graph, g, path = control_route_path(region_id)
     edges = {e["id"]: e for e in graph["edges"]}
     pts, eids, nodes_s = [], [], {}
     ox, oy = w.origin
@@ -1736,6 +1749,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--region", required=True)
     ap.add_argument("--context", action="store_true", help="re-extract generated/osm_context.json first")
+    ap.add_argument("--check-route", action="store_true", help="check start/via/end connectivity and exit")
     ap.add_argument("--budget-only", action="store_true",
                     help="recompute mesh_budget in streetscape_qa.json from the exported files (no rebuild)")
     ap.add_argument("--no-route-graph", action="store_true",
@@ -1743,6 +1757,13 @@ def main():
     ap.add_argument("--refresh-restrictions", action="store_true",
                     help="refresh Data/Regions/<id>/turn_restrictions.json from OSM PBF before building KRTG")
     a = ap.parse_args()
+    if a.check_route:
+        try:
+            _, _, path = control_route_path(a.region)
+        except ValueError as exc:
+            ap.exit(1, f"{exc}\n")
+        print(f"{a.region}: trasa OK ({len(path)} węzłów)")
+        return
     if a.budget_only:
         gen = pipeline.REGIONS / a.region / "generated"
         qa = json.loads((gen / "streetscape_qa.json").read_text(encoding="utf-8"))
