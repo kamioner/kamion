@@ -36,8 +36,17 @@ MAIZE_CARD_ROWS = 2              # r4b: a card row every 2nd crop row (1.5 m; r3
 MAIZE_CARD_TURN = 0.42           # radians from the row, sampled independently for each card
 MAIZE_ROW_JITTER_M = (0.055, 0.48)  # across, along; the footprint still follows the planted row
 MAIZE_ROW_KEEP = 0.97
-MAIZE_CARD_L = 2 * VA.MAIZE_CELL_M
+MAIZE_CARD_L = 2 * VA.MAIZE_CELL_M      # the pitch of the cards along a row
+MAIZE_CARD_LAP_M = 0.55          # corn-s25: a row card is this much longer than the pitch - the atlas run thins out
+                                 # over its last ~0.3 m, so cards laid end to end left a gap at every joint
 MAIZE_H = (2.00, 2.48)           # WORKING_VALUE: fodder maize in mid-August, Podlasie
+# corn-s25 (lead s25, regen wave 19 dw671-jezewo-03 chase "zielone sciany / prostopadlosciany"): every card of a stand
+# drew its height from the same 2.0-2.48 m, so from above the tops lay in one plane - a flat lid on the walls. The
+# stand now grows unevenly: two EPSG:2180 noises (patches of weaker growth of ~8 m and ~27 m - wet hollows, poorer
+# soil, the headland) scale the height of every card, row, cross and margin alike; a function of the position, so two
+# tiles agree at their seam. The card silhouette itself is the atlas' (verge_atlas MAIZE_TOP_* / MAIZE_END_*).
+MAIZE_GROWTH = (0.80, 1.03)      # height factor where the growth noise is 0 .. 1 (WORKING_VALUE)
+MAIZE_GROWTH_M = ((8.0, 0.55, 1061), (27.0, 0.45, 1063))   # (lattice m, weight, salt)
 MAIZE_SINK_M = 0.10
 MAIZE_ROAD_RANGE_M = 220.0
 MAIZE_SEAM_CLEAR_M = 1.6         # off the strip seam (baulk half-width <= 1.3 m + the thinning crop) - r4b: fallback only
@@ -173,6 +182,14 @@ class _Ground:
         samples = A[:, None, :] + np.column_stack([cuts, mid])[..., None] * delta[:, None, :]
         i, j, inside = self.ij(samples.reshape(-1, 2))
         return tuple(arr.reshape(len(A), -1) for arr in (i, j, inside))
+
+
+def maize_growth(P, origin):
+    """corn-s25: height factor of the maize at region-local points P (N, 2) - MAIZE_GROWTH over the growth noise."""
+    x, y = P[:, 0] + origin[0], P[:, 1] + origin[1]
+    n = sum(w * VG._kf_noise(x, y, s, salt) for s, w, salt in MAIZE_GROWTH_M)
+    n = np.clip((n - 0.22) / 0.56, 0.0, 1.0)                 # the sum of two value noises rarely leaves 0.22 .. 0.78
+    return MAIZE_GROWTH[0] + (MAIZE_GROWTH[1] - MAIZE_GROWTH[0]) * n * n * (3.0 - 2.0 * n)
 
 
 def _row_point(L0, rowc, s, ox, oy):
@@ -324,6 +341,7 @@ def _maize(g, origin, rep):
         if not n:
             return 0
         h = MAIZE_H[0] + (MAIZE_H[1] - MAIZE_H[0]) * np.column_stack([u1[sel], u2[sel]])
+        h *= np.column_stack([maize_growth(A_[sel], origin), maize_growth(B_[sel], origin)])
         lean = dirv[sel] * ((u8[sel] - 0.5) * 0.36)[:, None]
         uv, flip = _cell_uv(u3[sel], u4[sel], cells)
         nrm = np.column_stack([dirv[sel] * (np.where(flip, -0.3, 0.3))[:, None], np.ones(n)])
@@ -331,7 +349,8 @@ def _maize(g, origin, rep):
         return put(A_[sel], B_[sel], h, lean, uv, nrm, MAIZE_OCC[0] * tone, MAIZE_OCC[1] * tone, tag)
 
     rows = inside & (u8 < MAIZE_ROW_KEEP)
-    n_row = emit(A, B, rows, 2, "maize")
+    lap = hv * (MAIZE_CARD_LAP_M / MAIZE_CARD_L)
+    n_row = emit(A - lap, B + lap, rows, 2, "maize")
     cs = rows & (u4 < MAIZE_CROSS_SHARE)
     if cs.any():
         off = (u1 - 0.5) * 0.8 * MAIZE_CARD_L
@@ -342,16 +361,19 @@ def _maize(g, origin, rep):
         vB2, dB2 = valid(B2)
         ok2 = cs & vA2 & vB2 & (np.minimum(dA2, dB2) > MAIZE_EDGE_M)
         n_cross = emit(A2, B2, ok2, 1, "maize_cross")
-    n_edge, n_stray = _maize_edge(A[edge], B[edge], hk[edge], dirv[edge], fid0[edge], valid, valid_base, put)
+    n_edge, n_stray = _maize_edge(A[edge], B[edge], hk[edge], dirv[edge], fid0[edge], valid, valid_base, put,
+                                  lambda Q: maize_growth(Q, origin))
     rep["maize"] = {"strips": int(len(np.unique(L["fid"]))), "row_cards": n_row, "cross_cards": n_cross,
                     "edge_cards": n_edge, "strays": n_stray, "edge_zone_m": MAIZE_EDGE_M,
-                    "card_row_pitch_m": pitch, "height_m": list(MAIZE_H)}
+                    "card_row_pitch_m": pitch, "height_m": list(MAIZE_H), "growth": list(MAIZE_GROWTH)}
     return out, n_row, n_cross
 
 
 def _cell_uv(u_cell, u_flip, cells, edge_cell=None):
-    """(N, 4) uv of `cells` consecutive WALL cells of the maize row (or the edge cell where edge_cell), flip flags."""
-    c0 = np.floor(u_cell * (VA.N_MAIZE_WALL - cells + 1)) / VA.N_MAIZE
+    """(N, 4) uv of a whole run of WALL cells of the maize row - cells 2: the row card run, 1: the short run (corn-s25:
+    a card never cuts a run of plants, verge_atlas.MAIZE_CLUMPS; r4 took any `cells` consecutive wall cells and cut
+    the leaves on the cell line) - or the edge cell where edge_cell; flip flags."""
+    c0 = np.full(len(u_cell), (VA.MAIZE_ROW_CELL if cells == 2 else VA.MAIZE_CLUMP_CELL) / VA.N_MAIZE)
     if edge_cell is not None:
         c0 = np.where(edge_cell, VA.MAIZE_EDGE_CELL / VA.N_MAIZE, c0)
     ua, ub = c0, c0 + cells / VA.N_MAIZE
@@ -361,7 +383,7 @@ def _cell_uv(u_cell, u_flip, cells, edge_cell=None):
                             np.full(n, VA.V_MAIZE[0] + 0.004), np.full(n, VA.V_MAIZE[1] - 0.004)]), flip
 
 
-def _maize_edge(A, B, hk, dirv, fid0, valid, valid_base, put):
+def _maize_edge(A, B, hk, dirv, fid0, valid, valid_base, put, growth=None):
     """r4: the margin of the stand (see MAIZE_EDGE_*). Each 2-cell row card within MAIZE_EDGE_M of a stop becomes two
     single-cell cards (kept by a share falling towards the stop, lower towards it, jittered off the row and turned,
     leaning out of the stand), the outermost with the atlas edge cell. A short plant can stand just outside a card,
@@ -404,6 +426,8 @@ def _maize_edge(A, B, hk, dirv, fid0, valid, valid_base, put):
         t = np.clip(de2 / MAIZE_EDGE_M, 0.0, 1.0)
         h = (MAIZE_H[0] + (MAIZE_H[1] - MAIZE_H[0]) * np.column_stack([v[3], v[4]]))
         h *= (MAIZE_EDGE_H[0] + (MAIZE_EDGE_H[1] - MAIZE_EDGE_H[0]) * t)[:, None]
+        if growth is not None:
+            h *= growth(C2)[:, None]
         lean = out_v * ((0.10 + 0.32 * (1.0 - t)) * v[5])[:, None] + dv * ((v[6] - 0.5) * 0.20)[:, None]
         uv, _ = _cell_uv(v[7], v[8], 1, edge_cell=v[9] < 1.0 - t)
         nrm = np.column_stack([out_v * 0.45, np.ones(n)])
