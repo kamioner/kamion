@@ -842,3 +842,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Odbiór kompletny: 88 przypiętych plików NMT/ORTO, 117/117 pozycji powiatowych, SHA 224 plików. NMPT dla 01 i 02 ma po 100% także z marginesem w oddzielnym PL-KRON86-NH.
 Następny krok lidera po przeglądzie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap6 --write
+
+Raport i dowody skopiowano do głównego artifacts/codex-gugik-etap6-s25. Testy po odbiorze końcowym: 66 passed.
+Następny krok lidera: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap6 --write
