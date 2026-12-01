@@ -824,3 +824,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Odbiór pośredni: przypięto 23/44 NMT i 4/44 ORTO. Sprawdzono CRC 6 lokalnych ZIP. Audyt pośredni: wszystkie 21 kafli z brakującymi arkuszami.
 Następny krok po transferze: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/odbior.py
+
+Odebrano NMT 44/44, ORTO 7/44. Audyt wszystkich 21 kafli z marginesem 32 m: zero brakujących węzłów przed naprawą.
+Następny krok po transferze ORTO i ZIP: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/nmpt.py
