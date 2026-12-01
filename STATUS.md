@@ -849,3 +849,5 @@ codex-gis-speed-s25: potwierdzono gałąź i zakres statyczny. pytest-xdist nie 
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest --durations=50 -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 codex-gis-speed-s25: dodano sesyjne cache raportów JSON i nominalnych przekrojów, cache nagłówków GLB oraz lokalne okna rastra w porównaniu LOD. Zmiany dotyczą wyłącznie fixture i pomocników testowych.
 Następny krok po pomiarze bazowym: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -v --durations=50 --color=no @files
+codex-gis-speed-s25: pomiar bazowy 249 PASS w 1550,58 s. Najwolniejszy setup Kleebergi 399,33 s, regionu C 272,26 s, audytu szwów 217,14 s. Pełne czasy w artifacts/codex-gis-speed-s25/przed.txt.
+Następny krok: pwsh -NoProfile -File artifacts/codex-gis-speed-s25/pomiar.ps1 -Etap po
