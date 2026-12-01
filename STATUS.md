@@ -821,3 +821,6 @@ Następny krok po transferze: cmd /c C:\Users\matma\Documents\Claude\kamion\scri
 
 GUGiK etap 5: pobrano 65/65 plików i zapisano sześć manifestów. Przy wznowieniu skrypt uwzględnia częściowe pliki i sprawdza zapas przed kolejnym pobraniem.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/rejestry.py
+
+GUGiK etap 5: rejestry po weryfikacji SHA-256 i CRC. Cache wiąże 33 NMT i 33 ORTO z plikami, lokalne 140/140 wpisów arkuszy i 120/120 wpisów paczek.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/audit.py
