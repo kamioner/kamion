@@ -1199,3 +1199,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-radule2-s25 · rozpoznanie
 - Obejrzano korektę rundy 1 oraz zdjęcie Commons. Zapisano bazowy GLB 3 119 / 1 185 tris. W świeżym worktree brakuje wypieczonych map High. Poprzedni podgląd Blendera przy braku map milcząco używał płaskich kolorów. Przekroje wnęk i dach zachowano jako podstawę rozbudowy.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py --only plaster,brick,trapezoid_sheet,wood_siding,fieldstone,concrete_precast,paving_20x10_grey,parapet_runoff --tier High`
+
+## codex-radule2-s25 · generator i materiały
+- Eksport GLB zawiera głębsze oprawy, szprosy, stalowe obróbki, daszek i schody, dojście i ogrodzenie. Cokół ma materiał kamienia, a elewacja UV1 dla zacieków. Budżet eksportera 12 000 / 3 000, zmierzono 11 480 / 2 834 trójkąty. Mapy PBR High wypieczono lokalnie.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_radule_church.py -- --qa artifacts/codex-radule2-s25/blender --baseline artifacts/codex-radule2-s25/runda1.glb`
