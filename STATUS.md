@@ -800,3 +800,5 @@ Następny krok lidera po przeglądzie: git cherry-pick 3ea95a864
 ## codex-route-conn-s25 — diagnoza
 Potwierdzono gałąź, prywatny derived i wyjątek w logu fali 19.
 Następny krok: wgpy.cmd tools/worldgen/build_region.py --region dw669-bacieczki --offline-index
+Skorygowano via DW669. Analiza grafów OSM: 12/14 → 14/14 spójnych tras.
+Następny krok: rg -n route_polyline tools/worldgen/roads/build_world.py
