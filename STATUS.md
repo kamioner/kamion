@@ -857,3 +857,34 @@ Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64 -Filter StrictCargoChec
 
 Win64: EditMode 14/14, PlayMode 15/15, GIS 63/63. Raport i dowody skopiowane do artifacts/codex-jobs-etap26-s25. Brak scen dla wizualnego odbioru korytarzy.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-jobs-etap26-s25/WYNIKI.md
+
+### codex-hillramp-s25
+Rozpoznano źródło ostrzeżenia BuildPlayer: generator używa jednej siatki HillRamp do renderowania i fizyki. Istniejący test podjazdu 6% dotyczy innej rampy.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64 -OutputDir artifacts/codex-hillramp-s25/przed/clear
+
+Dodano osobną siatkę kolizji z przekrojami co 25 m i test 40 t obejmujący przejazd obu pojazdów przez środkowy szew. Pierwsze visual-QA zatrzymało się na danych pojazdu, drugi przebieg zbiegł się ze zmianą kodu.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64
+
+Poprawiono nazwy pól współrzędnych Vec3 użytych przez nowy test po diagnostyce kompilatora Unity.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64
+
+Unity wygenerował HillRampCollider.asset i przypisał go do Ramp_7pct. Pomiar siatek: 8 → 192 trójkąty oraz 601,588 → 48,877 m. Render High przed zmianą zapisany dla clear i overcast.
+Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter HillRamp_40t_KeepsWheelContactAcrossColliderStrips
+
+Visual-QA zapisano przed i po dla obu warunków. W teście sprawdzany jest rzeczywisty prześwit prostokątnych koliderów podwozia i kontakt wszystkich kół.
+Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter "HillRamp_40t_KeepsWheelContactAcrossColliderStrips|HillStart_6pct_40t_NoRollback"
+
+PlayMode Win64 2/2. Zestaw 40 t przejechał przez połączenie pasów przy 300 m, zachowując obciążenie wszystkich kół. Minimalny prześwit koliderów podwozia: 0,239 m. Obejrzano cztery PNG PC High, bez widocznej zmiany rampy.
+Następny krok: Select-String -Path artifacts/codex-hillramp-s25/build-win.log -Pattern 'BUILD_RESULT:|500 units'
+
+Build Win64 -noWorld dla Boot i DrivingLab utworzył Kamion.exe. Ostrzeżenie 500 units: 0 wystąpień. Raport Unity: Succeeded, errors=2, warnings=10.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Budżety GIS 63/63. Dwa błędy pierwszego buildu wskazują brak wygenerowanego TRAKT; źródłowy FBX jest w worktree, więc zostanie odtworzony prefab do powtórki walidacji.
+Następny krok: . ./scripts/env.ps1; Invoke-UnityBatch -LogFile artifacts/codex-hillramp-s25/truck-build.log -Arguments @('-executeMethod','Game.Editor.Setup.TruckAssetBuilder.BuildBatch') -BuildTarget Win64
+
+Generator TRAKT zapisał lokalny prefab z identyfikatorem wymaganym przez DrivingLab. Generator zwrócił TRUCK_RESULT: OK.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64
+
+Końcowy build Boot + DrivingLab Win64: Succeeded, errors=0, warnings=6, 0 ostrzeżeń HillRamp. Powtórzono i obejrzano rendery High clear/overcast z TRAKT. Raport i dowody skopiowano do głównego artifacts/codex-hillramp-s25.
+Następny krok lidera: git diff cf4fa04a5...codex-hillramp-s25

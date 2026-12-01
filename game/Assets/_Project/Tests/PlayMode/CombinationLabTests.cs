@@ -1,5 +1,6 @@
 using System;
 using Game.Controls;
+using Game.Gameplay;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
@@ -244,6 +245,92 @@ namespace Game.Tests
             Assert.AreEqual(4.84, t15, 0.45, "0-15 km/h within ±0.45 s of the runner (4.84 s, ADR 0134)");
             Assert.LessOrEqual(shifts, 14, "no gear hunting (runner limit 14 shifts)");
         }
+
+#if UNITY_EDITOR
+        [Test]
+        public void HillRamp_40t_KeepsWheelContactAcrossColliderStrips()
+        {
+            var mesh = UnityEditor.AssetDatabase.LoadAssetAtPath<Mesh>(
+                "Assets/_Project/Environment/DrivingLab/HillRampCollider.asset");
+            Assert.IsNotNull(mesh);
+            var vertices = mesh.vertices;
+            var triangles = mesh.triangles;
+            float longestEdge = 0f;
+            for (int i = 0; i < triangles.Length; i += 3)
+            {
+                for (int j = 0; j < 3; j++)
+                    longestEdge = Mathf.Max(longestEdge,
+                        Vector3.Distance(vertices[triangles[i + j]], vertices[triangles[i + (j + 1) % 3]]));
+            }
+            Assert.That(longestEdge, NUnit.Framework.Is.InRange(0.01f, 50f), "maximum collider triangle edge (m)");
+
+            var collider = m_World.AddComponent<MeshCollider>();
+            m_World.transform.position = O;
+            collider.sharedMesh = mesh;
+            m_World.AddComponent<GroundSurface>().kind = SurfaceKind.DryAsphalt;
+
+            const float grade = DrivingLabLayout.HillGrade;
+            float seam = DrivingLabLayout.HillLength * 0.5f;
+            float start = seam - 15f;
+            var slope = Quaternion.Euler(-Mathf.Atan(grade) * Mathf.Rad2Deg, 0, 0);
+            SpawnCoupled(new Vector3(0, grade * start, start), slope, CargoPreset.Gross40t, false);
+            var tractorBoxes = m_Body.GetComponentsInChildren<BoxCollider>();
+            var trailerBoxes = m_Trailer.GetComponentsInChildren<BoxCollider>();
+            Assert.IsNotEmpty(tractorBoxes);
+            Assert.IsNotEmpty(trailerBoxes);
+            Vector3 normal = slope * Vector3.up;
+            float minClearance = float.PositiveInfinity;
+            void CheckClearance(BoxCollider[] boxes)
+            {
+                foreach (var box in boxes)
+                {
+                    var t = box.transform;
+                    Vector3 half = box.size * 0.5f;
+                    float clearance = Vector3.Dot(t.TransformPoint(box.center) - O, normal)
+                        - Mathf.Abs(Vector3.Dot(t.TransformVector(Vector3.right * half.x), normal))
+                        - Mathf.Abs(Vector3.Dot(t.TransformVector(Vector3.up * half.y), normal))
+                        - Mathf.Abs(Vector3.Dot(t.TransformVector(Vector3.forward * half.z), normal));
+                    Assert.GreaterOrEqual(clearance, -0.01f, box.name);
+                    minClearance = Mathf.Min(minClearance, clearance);
+                }
+            }
+
+            SetInput(0, 1, 0, GearSelector.Drive);
+            Step(200);
+            AssertWheelContact(m_Body.Model.Wheels, grade);
+            AssertWheelContact(m_Trailer.Model.Wheels, grade);
+            CheckClearance(tractorBoxes);
+            CheckClearance(trailerBoxes);
+
+            SetInput(1, 0, 0, GearSelector.Drive);
+            double rearContact = start;
+            for (int i = 0; i < 2000 && rearContact <= seam; i++)
+            {
+                Step(1);
+                AssertWheelContact(m_Body.Model.Wheels, grade);
+                rearContact = AssertWheelContact(m_Trailer.Model.Wheels, grade);
+                CheckClearance(tractorBoxes);
+                CheckClearance(trailerBoxes);
+            }
+            Assert.Greater(rearContact, seam, "the last trailer wheel must cross the centre strip boundary");
+            Debug.Log($"[TEST] HillRamp: {triangles.Length / 3} triangles, maximum edge {longestEdge:F3} m, " +
+                      $"last trailer wheel at {rearContact:F3} m after crossing the boundary at {seam:F1} m, " +
+                      $"minimum chassis collider clearance {minClearance:F3} m");
+        }
+
+        static double AssertWheelContact(WheelState[] wheels, float grade)
+        {
+            double rearContact = double.PositiveInfinity;
+            foreach (var wheel in wheels)
+            {
+                Assert.IsTrue(wheel.Contact, wheel.Name);
+                Assert.Greater(wheel.Fz, 0, wheel.Name);
+                Assert.AreEqual(O.y + grade * wheel.ContactPoint.z, wheel.ContactPoint.y, 0.005, wheel.Name);
+                rearContact = Math.Min(rearContact, wheel.ContactPoint.z);
+            }
+            return rearContact;
+        }
+#endif
 
         /// <summary>Runner brake_80_0_dry_abs_comb: 80 km/h in 11th, coast 0.5 s, full service brake, ABS on.</summary>
         [TestCase(CargoPreset.Empty, 39.0, TestName = "Brake_80_0_Dry_Abs_Empty_WithinTenPercentOfRunner")]

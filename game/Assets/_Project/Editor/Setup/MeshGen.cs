@@ -73,6 +73,63 @@ namespace Game.Editor.Setup
             return Build(name, v, n, uv, t);
         }
 
+        /// <summary>Closed wedge in local +Z, with shared vertices between adjacent collider strips.</summary>
+        public static Mesh RampCollider(float length, float height, float width)
+        {
+            // For HillRamp, even a side diagonal spanning a full 42 m of height stays below 50 m
+            // with a longitudinal step of at most 25 m.
+            const float maxStripLength = 25f;
+            int strips = Mathf.CeilToInt(length / maxStripLength);
+            float halfWidth = width * 0.5f;
+            var vertices = new List<Vector3> { new Vector3(-halfWidth, 0, 0), new Vector3(halfWidth, 0, 0) };
+            var triangles = new List<int>();
+            void Triangle(int a, int b, int c)
+            {
+                triangles.Add(a);
+                triangles.Add(b);
+                triangles.Add(c);
+            }
+            void Quad(int a, int b, int c, int d)
+            {
+                Triangle(a, b, c);
+                Triangle(a, c, d);
+            }
+
+            int bottomLeft = 0, bottomRight = 1, topLeft = 0, topRight = 1;
+            for (int strip = 1; strip <= strips; strip++)
+            {
+                float fraction = (float)strip / strips;
+                float z = length * fraction;
+                float y = height * fraction;
+                int next = vertices.Count;
+                vertices.Add(new Vector3(-halfWidth, 0, z));
+                vertices.Add(new Vector3(halfWidth, 0, z));
+                vertices.Add(new Vector3(-halfWidth, y, z));
+                vertices.Add(new Vector3(halfWidth, y, z));
+
+                Quad(topLeft, next + 2, next + 3, topRight);
+                Quad(bottomLeft, bottomRight, next + 1, next);
+                Triangle(bottomLeft, next, next + 2);
+                Triangle(bottomRight, next + 3, next + 1);
+                if (strip > 1)
+                {
+                    Triangle(bottomLeft, next + 2, topLeft);
+                    Triangle(bottomRight, topRight, next + 3);
+                }
+
+                bottomLeft = next;
+                bottomRight = next + 1;
+                topLeft = next + 2;
+                topRight = next + 3;
+            }
+            Quad(bottomLeft, bottomRight, topRight, topLeft);
+
+            var mesh = new Mesh { name = "HillRampCollider" };
+            mesh.SetVertices(vertices);
+            mesh.SetTriangles(triangles, 0);
+            return mesh;
+        }
+
         /// <summary>Flat ring in the XZ plane (y = 0) for painted circles.</summary>
         public static Mesh Ring(float radius, float lineWidth, int segments, string name)
         {
