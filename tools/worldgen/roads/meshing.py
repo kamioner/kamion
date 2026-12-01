@@ -1175,7 +1175,7 @@ def box(buf, layer, mat, center_xy, along, half_l, half_w, z0, z1, src):
     buf.add(layer, mat, V, np.column_stack([V[:, 0] + V[:, 2], V[:, 1] + V[:, 2]]), np.array(T), src=src)
 
 
-def build_bridge_supports(buf, c, hf, ground_footprint, report):
+def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None):
     """Abutments at both ends of each bridge run and piers every <= BRIDGE_PIER_SPACING (low confidence)."""
     if not c.bridge.any() or c.meta.get("absorbed"):
         return
@@ -1187,6 +1187,8 @@ def build_bridge_supports(buf, c, hf, ground_footprint, report):
     runs = np.split(idx, np.where(np.diff(idx) > 1)[0] + 1)
     for run in runs:
         sa, sb = s[run[0]], s[run[-1]]
+        if skip_run is not None and sa <= max(skip_run) and sb >= min(skip_run):
+            continue
         if sb - sa < 4:
             continue
         hwmax = float(c.hw[run].max())

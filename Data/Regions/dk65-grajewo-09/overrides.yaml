@@ -19,8 +19,19 @@ overrides:
       abutment_inset_m: 3.735  # Center the BDOT span between the OSM deck ends.
       girder_material: bridge_concrete
       railing_material: truss_rail_blue
+      railing_post_spacing_m: 1.7  # WORKING_VALUE, estimated from Biebrza.JPG.
       pier_half_width_m: 3.28  # WORKING_VALUE from Biebrza.JPG.
       wall_pier: {stem_half_width_m: 2.26, footing_top_m: 106.96}
+      # Concrete revetments traced from the 2025 GUGiK orthophoto, draped on the bank.
+      revetments_en:
+        - [[741280.21, 630410.08], [741281.38, 630413.88], [741284.44, 630416.50], [741287.50, 630417.08],
+           [741291.29, 630411.69], [741293.19, 630407.90], [741291.00, 630404.98]]
+        - [[741276.85, 630401.92], [741275.40, 630397.83], [741275.25, 630395.06], [741276.27, 630392.29],
+           [741278.60, 630391.56], [741281.52, 630391.85], [741284.88, 630394.04], [741287.50, 630396.08]]
+        - [[741342.77, 630383.98], [741345.98, 630387.33], [741348.75, 630388.21], [741354.58, 630387.04],
+           [741355.02, 630382.96], [741352.83, 630379.46]]
+        - [[741341.90, 630374.50], [741340.58, 630371.58], [741341.31, 630368.52], [741343.79, 630365.75],
+           [741348.90, 630364.88], [741352.69, 630367.79], [741353.73, 630369.69]]
   - id: osowiec-biebrza-rail
     kind: rail_bridge_silhouette
     # North: active OSM w97087559; south: center of the historic outline w1039136842.

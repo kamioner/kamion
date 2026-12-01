@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "tools/worldgen"))
 from roads import markings, meshing, network, pipeline, profile
 from roads.build_world import MATERIALS, WATER_MATERIALS
 from streetscape import beam_bridge, furniture, paved, rail_bridge_silhouette
+from terrain_mesh import conform
 from terrain_mesh.gltf import GLB
 
 REGION = "dk65-grajewo-09"
@@ -72,11 +73,15 @@ def world(graph, origin, hf, overrides):
     furniture.guardrails(furniture.Lin(w.buf, hf.sample), net, hf.sample, frep)
     targets, report = beam_bridge.plan(net, overrides)
     for c in net.chains:
-        if c.id not in targets:
-            meshing.build_bridge_supports(w.buf, c, hf, None, w.bridges)
-    beam_bridge.apply(w, targets, report, hf.sample)
-    rail = rail_bridge_silhouette.apply(w, overrides, hf.sample)
-    return w, report, rail
+        target = targets.get(c.id)
+        meshing.build_bridge_supports(w.buf, c, hf, None, w.bridges, skip_run=target[1] if target else None)
+    ground_parts = [p for p in w.buf.parts if p.layer == "road"]
+    road_z, mask = conform.rasterise(ground_parts, hf)
+    zc, _ = conform.conform(hf, road_z, mask, footprint=paved.road_footprint_polygon(ground_parts))
+    terrain = profile.Heightfield(zc, hf.bbox, origin)
+    beam_bridge.apply(w, targets, report, terrain.sample)
+    rail = rail_bridge_silhouette.apply(w, overrides, terrain.sample)
+    return w, report, rail, terrain, frep
 
 
 def context(buf, hf, origin):
@@ -87,7 +92,7 @@ def context(buf, hf, origin):
     p = np.column_stack((xy, np.full(len(xy), WATER_Z)))
     buf.add("context", "preview_water", p, xy, np.arange(len(xy)).reshape(-1, 3))
 
-    e, n = np.meshgrid(hf.x0 + np.arange(0, hf.z.shape[1], 2), hf.y1 - np.arange(0, hf.z.shape[0], 2))
+    e, n = np.meshgrid(hf.x0 + np.arange(hf.z.shape[1]), hf.y1 - np.arange(hf.z.shape[0]))
     z = hf.sample(e, n)
     # Remove raster artefacts from the river surface, including under the deck. QA crop only.
     under = contains_xy(poly, e + origin[0], n + origin[1])
@@ -142,13 +147,14 @@ def main():
     materials = {**MATERIALS, **WATER_MATERIALS,
                  "preview_water": {"color": [0.085, 0.108, 0.113], "rough": 0.26, "metal": 0.13}}
     glb = GLB(materials)
-    buf = meshing.MeshBuf()
-    context(buf, hf, origin)
-    export(glb, buf, "site", shift)
     audit = {}
     for tag in ("before", "after"):
         overrides = pipeline.load_overrides(REGION) if tag == "after" else []
-        w, beam, rail = world(graph, origin, hf, overrides)
+        w, beam, rail, terrain, furniture_report = world(graph, origin, hf, overrides)
+        if tag == "before":
+            buf = meshing.MeshBuf()
+            context(buf, terrain, origin)
+            export(glb, buf, "site", shift)
         if tag == "after" and (len(beam) != 1 or beam[0]["status"] != "applied" or len(rail) != 1):
             raise RuntimeError(f"Biebrza overrides unresolved: {beam}, {rail}")
         parts = export(glb, w.buf, tag, shift)
@@ -156,8 +162,8 @@ def main():
             "road_structure_tris": sum(len(p.T) for p in parts if
                                        (p.layer == "bridge" and not p.src.endswith(":collision"))
                                        or p.src.startswith("beam:")),
-            "bridge_furniture_tris": sum(len(p.T) for p in parts if p.layer == "furniture"
-                                         and p.src.endswith(":bridge")),
+            "guardrail_runs_m": [round(float(np.linalg.norm(np.diff(r["pts"], axis=0), axis=1).sum()), 2)
+                                 for r in furniture_report["guardrail_runs"]],
             "rail": rail, "beam": beam, "generic_bridges": w.bridges,
         }
     (OUTPUT / "preview.glb").write_bytes(glb.bytes())

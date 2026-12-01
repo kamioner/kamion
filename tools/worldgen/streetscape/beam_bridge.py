@@ -1,9 +1,10 @@
 """Steel girder bridge on a generated road deck, with authored span proportions."""
 
 import numpy as np
+from shapely import Polygon
 
 from roads import meshing as M
-from . import buildings_mesh as BM, hero_bridge as HB
+from . import buildings_mesh as BM, hero_bridge as HB, paved
 from .truss_bridge import _member, _strip
 
 KIND = "beam_bridge"
@@ -33,18 +34,18 @@ def plan(net, overrides):
             open_bridge = c.bridge & ~c.meta.get("walled", np.zeros_like(c.bridge))
             samples = np.flatnonzero(open_bridge)
             runs = [r for r in np.split(samples, np.flatnonzero(np.diff(samples) > 1) + 1) if len(r) > 1]
-            if len(runs) != 1:
-                net.overrides_stale.append(override["id"])
-                report.append({"id": override["id"], "status": "stale", "why": "expected one full elevated run"})
-                continue
-            start = max(float(c.line.s[runs[0][0]]), c.t_a)
-            end = min(float(c.line.s[runs[0][-1]]), c.length - c.t_b)
-            # WORKING_VALUE: allow sampling at tag boundaries but reject an unrelated bridge run.
-            if c.id not in targets and abs((end - start) / override["reference_run_m"] - 1) <= 0.05:
-                # The design span sequence is authored west to east, regardless of chain direction.
-                ends = (start, end) if c.line.point(start)[0] < c.line.point(end)[0] else (end, start)
-                targets[c.id] = (override, ends)
-                continue
+            sections = {i for i, sec in enumerate(net.sec_list) if sec.bridge and
+                        str(sec.edge_id).split(":")[0].lstrip("w") in ways}
+            match = [r for r in runs if np.isin(c.sec_idx[r], list(sections)).all()]
+            if len(match) == 1:
+                start = max(float(c.line.s[match[0][0]]), c.t_a)
+                end = min(float(c.line.s[match[0][-1]]), c.length - c.t_b)
+                # WORKING_VALUE: allow sampling at tag boundaries but reject an unrelated bridge run.
+                if c.id not in targets and abs((end - start) / override["reference_run_m"] - 1) <= 0.05:
+                    # The design span sequence is authored west to east, regardless of chain direction.
+                    ends = (start, end) if c.line.point(start)[0] < c.line.point(end)[0] else (end, start)
+                    targets[c.id] = (override, ends)
+                    continue
         net.overrides_stale.append(override["id"])
         report.append({"id": override["id"], "status": "stale", "why": "expected one full elevated run"})
     return targets, report
@@ -155,7 +156,7 @@ def _superstructure(acc, deck, joints, depth, material):
                 _level_box(acc, layer, material, c, t, n, 0.12, 2.89, z - 0.22, z + 0.22)
 
 
-def _railings(acc, deck, material):
+def _railings(acc, deck, material, post_spacing):
     # WORKING_VALUE: three horizontal rails above a flanged post and a simplified distant profile.
     for layer in LAYERS:
         detailed = layer == "buildings"
@@ -167,7 +168,7 @@ def _railings(acc, deck, material):
             rails = ((1.10, 0.072), (0.72, 0.044), (0.38, 0.044)) if detailed else ((1.10, 0.072), (0.52, 0.060))
             for height, width in rails:
                 _strip(acc, layer, material, points + UP * height, normals, width, width / 2)
-            spacing = 2.35 if detailed else 6.0
+            spacing = post_spacing if detailed else 6.0
             for x in np.linspace(0.06, deck.length - 0.06, int(np.ceil(deck.length / spacing)) + 1):
                 row = deck.at(x)
                 p = row[index] + row[2] * side * 0.13
@@ -187,6 +188,16 @@ def _joints(buf, deck, support_ends, src):
         z = c.crossfall_z(np.repeat(ss, 3), lat.ravel()).reshape(2, 3) + 0.016
         vertices = np.dstack((xy, z)).reshape(-1, 3)
         buf.add("markings", "steel_painted", vertices, vertices[:, :2], M.grid_tris(2, 3), src=src + ":joint")
+
+
+def _revetments(acc, polygons, origin, zground):
+    for outline in polygons:
+        polygon = Polygon(np.asarray(outline) - origin)
+        for layer, cell in zip(LAYERS, (1.0, 2.5)):
+            xy = paved.triangulate(polygon, cell=cell).reshape(-1, 2)
+            # WORKING_VALUE: seat the plate just above the conformed ground mesh.
+            z = np.array([zground(e, n) + 0.10 for e, n in xy])
+            acc.add(layer, "truss_concrete", np.column_stack((xy, z)), np.arange(len(xy)).reshape(-1, 3))
 
 
 def apply(w, targets, report, zground, log=lambda *args: None):
@@ -217,8 +228,10 @@ def apply(w, targets, report, zground, log=lambda *args: None):
         src = f"beam:{override['id']}"
         acc = BM.Acc()
         _superstructure(acc, deck, joints, depth, style.get("girder_material", GIRDER))
-        _railings(acc, deck, style.get("railing_material", RAIL))
+        _railings(acc, deck, style.get("railing_material", RAIL), style.get("railing_post_spacing_m", 2.35))
         supports = _supports(acc, w.buf, deck, joints, depth, zground, src, style)
+        if style.get("revetments_en"):
+            _revetments(acc, style["revetments_en"], w.origin, zground)
         _joints(w.buf, deck, (joints[0], joints[-1]), src)
         acc.flush(w.buf, src)
         tris = {layer: sum(len(p.T) for p in w.buf.parts if p.src.startswith(src) and p.layer == layer)

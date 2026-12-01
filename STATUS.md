@@ -953,3 +953,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-biebrza-s25 · próba GIS
 - Na wycinku OSM i NMT nadpisanie znaleziono po odfiltrowaniu stacji oznaczonych jako mury ramp. Generator rozpoznał osobno DK65 (81,91 m) i kratownice (64,32 oraz 63,61 m).
 - Następny krok: `pwsh tools/blender/world/landmarks/preview-biebrza-unity.ps1`, następnie `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_biebrza.py`.
+
+## codex-hero-biebrza-s25 · korekta po Unity
+- Obejrzano 20 PNG pierwszego przebiegu Unity High. Po korekcie wycinek dopasowuje podłoże do jezdni; model ma cztery betonowe umocnienia, gęstsze słupki i ujęcie rozdzielające kolejowe sylwety. Zarejestrowano etap wody dla kafla 09.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_biebrza.py`, potem `pwsh tools/blender/world/landmarks/preview-biebrza-unity.ps1`.

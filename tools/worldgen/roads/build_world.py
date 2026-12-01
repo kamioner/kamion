@@ -1152,16 +1152,22 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     from streetscape import beam_bridge as BB
     beams, beam_report = BB.plan(w.net, bridge_overrides)
     for c in w.net.chains:
-        if c.id not in hero_chains and c.id not in truss_chains and c.id not in beams:
-            M.build_bridge_supports(w.buf, c, w.hf, on_ground_road, w.bridges)
+        if c.id not in hero_chains and c.id not in truss_chains:
+            beam = beams.get(c.id)
+            M.build_bridge_supports(w.buf, c, w.hf, on_ground_road, w.bridges, skip_run=beam[1] if beam else None)
     hero_tris = HB.apply(w, heroes, st["instances"], log)
     if truss_chains:
         st["report"].update(TB.apply(w, bridge_overrides, zc_at, log))
+    from streetscape.paved import bilinear
+
+    def bridge_ground(e, n):
+        return float(bilinear(zc, w.hf, np.asarray(e), np.asarray(n)))
+
     if beam_report or beams:
-        BB.apply(w, beams, beam_report, zc_at, log)
+        BB.apply(w, beams, beam_report, bridge_ground, log)
         st["report"]["beam_bridges"] = beam_report
     from streetscape import rail_bridge_silhouette as RBS
-    rail_bridges = RBS.apply(w, bridge_overrides, zc_at)
+    rail_bridges = RBS.apply(w, bridge_overrides, bridge_ground)
     if rail_bridges:
         st["report"]["rail_bridge_silhouettes"] = rail_bridges
     # ADR 0117: W-beam where a ground carriageway passes a viaduct pier (hero columns + generic cylinders exist now)
