@@ -854,3 +854,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 ### codex-signs-etap-s25 — treść drogowskazów
 Reguły E-2 i rond korzystają z `destination:ref` przed `ref` drogi. PBF potwierdza na łącznicach Jeżewa wartości `64` i `S8`. Dodano regresje dla obu reguł i dla zachowania `src` na rondzie.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_direction_signs_0236.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+### codex-signs-etap-s25 — szwy i powtórzone numery
+Na szwie `s8-11`/`s8-12` baseline stawiał tablice na obu częściach tych samych łącznic. E-2 powstaje teraz od strony wjazdu na łącznicę, z pominięciem początku narzuconego przez cięcie kafla. `669;669` z PBF na Wiadukcie daje jedną tarczę drogi.
+Następny krok: Get-Content artifacts/codex-signs-etap-s25/przed.json -Tail 8

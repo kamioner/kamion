@@ -467,7 +467,7 @@ def direction_refs(attrs):
         value = (attrs.get(tag) or {}).get("v") or ""
         refs = [part.strip() for part in value.split(";") if part.strip()]
         if refs:
-            return refs
+            return list(dict.fromkeys(refs))
     return []
 
 

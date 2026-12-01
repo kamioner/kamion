@@ -1049,7 +1049,12 @@ def direction_boards(pl, net, graph_attrs, report, boards):
     for c in net.chains:
         if c.meta.get("absorbed"):
             continue
-        sec = c.section(c.t_a + 1, net.sec_list)
+        fwd = (c.dirn > 0).mean() >= 0.5
+        entry = c.node_a if fwd else c.node_b
+        if net.nodes[entry]["boundary"]:
+            continue                        # an OSM way cut by the tile seam is already signed at its actual start
+        start = c.t_a + 1 if fwd else c.length - c.t_b - 1
+        sec = c.section(start, net.sec_list)
         if not sec.highway.endswith("_link") or not sec.oneway:
             continue
         a = graph_attrs.get(sec.edge_id, {})
@@ -1057,7 +1062,6 @@ def direction_boards(pl, net, graph_attrs, report, boards):
         if not dest:
             continue
         refs = SG.direction_refs(a)
-        fwd = (c.dirn > 0).mean() >= 0.5
         s = c.t_a + 6 if fwd else c.length - c.t_b - 6
         if not (0 < s < c.length):
             continue

@@ -130,9 +130,10 @@ def _sign_net(*arms):
     return net, {e["id"]: e["attrs"] for e in edges}
 
 
-def test_link_board_uses_signed_routes_before_way_ref(monkeypatch):
-    net, attrs = _sign_net(([100, 0], {"highway": "trunk_link", "oneway": "yes", "lanes": 1,
-                                      "destination": "Tykocin", "destination:ref": " 671 ; ; E 67 ", "ref": "S8"}))
+@pytest.mark.parametrize("oneway, entry, exit_", [("yes", "a", "b0"), ("-1", "b0", "a")])
+def test_link_board_uses_signed_routes_before_way_ref(monkeypatch, oneway, entry, exit_):
+    net, attrs = _sign_net(([100, 0], {"highway": "trunk_link", "oneway": oneway, "lanes": 1,
+                                      "destination": "Tykocin", "destination:ref": " 671 ; ; 671 ; E 67 ", "ref": "S8"}))
     draw = SG.direction_board
     calls = []
 
@@ -145,6 +146,14 @@ def test_link_board_uses_signed_routes_before_way_ref(monkeypatch):
     FU.direction_boards(pl, net, attrs, report, {})
     assert report["direction_boards"] == 1
     assert calls == [(["Tykocin"], ["671", "E 67"], True)]
+
+    # This link may cross a seam, but only the tile containing its actual start gets the board.
+    net.nodes[exit_]["boundary"] = True
+    FU.direction_boards(pl, net, attrs, report, {})
+    assert report["direction_boards"] == 1
+    net.nodes[entry]["boundary"] = True
+    FU.direction_boards(pl, net, attrs, report, {})
+    assert report["direction_boards"] == 0
 
 
 def test_roundabout_boards_keep_source_for_later_approaches(monkeypatch):
