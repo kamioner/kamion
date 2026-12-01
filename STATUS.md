@@ -1207,3 +1207,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-radule2-s25 · porównanie w Blenderze
 - Obejrzano sześć par PNG z tych samych kamer na NMT w clear i overcast. Poprawiono kadrowanie dzwonnicy, dodano okna przy portalu oraz rąbki blachy. Końcowy eksport 11 673 / 2 922 tris. Trzy kamery porównawcze dopisano do źródeł kontroli s8-09.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_radule_church.py tests/gis/test_unity_streetscape_materials.py tests/gis/test_grajewo_hero.py`
+
+## codex-radule2-s25 · odbiór i przekazanie
+- 90/90 pytest przez wgpy.cmd, w tym cztery wymagane pliki budżetowe. Reeksport Blendera odtworzył SHA-256 GLB. Dowody i WYNIKI.md w artifacts/codex-radule2-s25.
+- Do redo wyłącznie s8-09. Po integracji i fali 20: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-radule2-s25`, następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region s8-09`. Import i VQA High według raportu.
