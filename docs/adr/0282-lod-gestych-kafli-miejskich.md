@@ -128,3 +128,7 @@ Dla dziesięciu wymienionych w zleceniu kafli białostockich importer dzieli pie
 Test GIS porównuje najgorszą kamerę każdego kafla z progami frame_estimate według klasy z analizy fali 14. Import zapisuje `artifacts/world/budgets/<region>-<tier>.txt` z liczbą trójkątów i podsiatek po selekcji LOD/frustum kamer perspektywicznych. To estymacja geometrii, bez instancji, dodatkowych przebiegów renderowania i lusterek. Narzędzie `tools/worldgen/qa/city_budget_matrix.py <summary.csv> --require-pass` sprawdza p95 rzeczywistych przebiegów city/cab i zgłasza brak pomiaru. Limity PC (WORKING_VALUE) wynoszą High 6 mln tris i 2800 DC na Bojarach/Wygodzie, 4000 DC na reszcie, Low 2 mln i 1600 DC.
 
 Macierz GIS z nagłówków GLB: `tools/worldgen/qa/city_chunk_budget.py` liczy prymitywy (DC jednego przebiegu) i indeksy siatek w widocznych chunkach; dla pasa terenu stosuje udział z profilu modelu. Oddzielne maksima tris i DC uwzględniają wszystkie kamery perspektywiczne. Koszt instancji, sąsiadów, kabiny, cieni i lusterek mierzy player. Tę część testu GIS uruchamia lokalny komplet GLB.
+
+## Próba B3 w kabinie (s25)
+
+Opcja importera `-CityBudget B3` przenosi odcięcie plots i furniture na istniejący próg uproszczenia budynków na trzech kaflach High (Bojary, Mączka, Mickiewicza). Przy pierwszym przełączeniu manifestu 120 m zakres bliski kończy się przy 60 m przed uwzględnieniem marginesu chunka, lodBias i FOV (WORKING_VALUE). Pozostawienie dotychczasowego B jako wartości domyślnej umożliwia porównanie obrazów przed odbiorem B3.
