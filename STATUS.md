@@ -917,3 +917,6 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill,t
 
 Visual-QA przed walidacją, PC High overcast, po odtworzeniu TRAKT. Exit 0, PNG: 2.
 Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
+
+Pełny EditMode Win64, exit 1: 1688 zaliczonych, 1 niezaliczonych, 105 pominiętych, 0 inconclusive, 1794 razem, editmode-20261201-105359.xml.
+Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
