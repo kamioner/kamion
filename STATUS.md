@@ -1259,3 +1259,27 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration-s25 · scal przekroje S8 i DW671 oraz przerwy P-10
 - Nadpisania przekroju i korekty terenu współistnieją w s8-09, s8-11 i s8-12.
 - Następny krok: git merge --no-ff --no-commit codex-monki-nodata-s25
+
+## codex-monki-nodata-s25 · rozpoznanie
+- Przeczytano reguły, ADR 0002/0209/0231 i raport fali 21. Skorowidz lokalny wskazuje cztery odpowiedniki 2025, w tym dwa już przypięte dla pilota.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/monki_nmt_audit.py` po zapisaniu audytu i pozyskaniu dwóch arkuszy.
+
+## codex-monki-nodata-s25 · diagnoza
+- Wszystkie 979 luk mają surowe -9999 w arkuszach ASC 2022. Dwa arkusze 2025 pokrywają je w rdzeniu: 414 i 565 próbek. Rdzeń ma 110 składowych, po jednej próbce na zachodnim i wschodnim brzegu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.monki_nmt_audit` po przypięciu arkuszy zapasowych do generatora.
+
+## codex-monki-nodata-s25 · poprawka źródeł
+- Przypięto dwa arkusze 2025 z SHA-256 i jako authored fallback dla NoData. Audyt: 979 → 0, IDW 0, 2048 → 2049 par szwu Mońki–01, Δ na DK65 0,097 m.
+- Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-21-s25/test-anchor-terrain.ps1` i odbiór testów GIS uruchomionych przez wgpy.cmd.
+
+## codex-monki-nodata-s25 · procedura redo
+- Plan etapu 3 obejmuje odtworzenie kotwicy, blokadę fali, slot heavy, import Win64 i odbiór pierwszego szwu. Oba bloki PowerShell parsują się, prepare i chain pilot przechodzą -WhatIf.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py` po domknięciu testów budżetowych.
+
+## codex-monki-nodata-s25 · walidacja offline
+- Cztery bramki budżetowe 69/69, testy offline fali i etapu 3 16/16, bramka kotwicy 15/15. Produkcyjny build_terrain potwierdził 4 198 401 skończonych wysokości przed zapisem. Rozszerzony zestaw 105 PASS, 1 zastany FAIL szwu w teście ADR 0231 odtworzony na b52905213.
+- Obejrzano archiwum High clear/overcast. Świeże rendery i wydanie produktów pozostają do odbioru po fali 20. Następny krok lidera po redo opisanym w planie: `pwsh -File artifacts/regen-wave-21-s25/prepare.ps1 -Wave20Accepted`.
+
+## codex-gen-integration-s25 · scal uzupełnienie NoData kotwicy Mońki
+- Arkusz zniknął z usuniętym worktree. Odtworzono go z URL przypiętego w manifeście i wpisano trwałą ścieżkę dowodów do procedury fali 21.
+- Następny krok: git merge --no-ff --no-commit codex-radule-hero-s25

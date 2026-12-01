@@ -37,6 +37,8 @@ Po ADR 0212 świat kończy się na zachodniej krawędzi `dk65-monki-01` (DK65 na
    `knyszyn` ma serię 2022 bez pinu). Skorowidz GUGiK (WFS, 2026-11-15, `ring_0231_nmt_coverage.json`): seria 2022
    (naloty 2022-07-29 + 2022-08-27; arkusze per kafel w json) pokrywa każdy kafel; bez pinu ingest wziąłby 2022–2025
    zależnie od kafla, czyli różne lata na wspólnych krawędziach.
+   Dopisek fali 21: w `monki` przypięte arkusze 2022 zawierają 979 węzłów NoData. Przypięte arkusze 2025
+   dostarczają pomiarów wyłącznie w tych węzłach. [Plan etapu 3](../../Data/Plans/d67-etap3/PLAN.md#kotwica-monki-przed-falą-21).
 6. **Override'y (styl 0205/0209/0212/0214)**:
    - DK65 poza zabudową (`highway=primary`, bez nazwy ulicy, nie rondo, dwukierunkowa): `dk65-carriageway-width`
      z tym samym `set` co `dk65-monki-01` (`lanes 2, lane_width 3.4, edge_strip 0.35, edge_lines both`) i
