@@ -1061,3 +1061,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · asercja muru Korycina
 - Pierwszy przebieg Korycina potwierdził dwa wpisy hero i kolizję muru. Zbiór materiałów obejmował także kolizję, bo używa tego samego identyfikatora co geometria widoczna. Asercja sprawdza teraz oddzielnie materiały obu warstw renderowania.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_korycin_hero.py` pod slotem heavy.
+
+## codex-hero-suprasl-s25 · odbiór scalenia
+- GIS 113/113 w 64,93 s, w tym wszystkie cztery bramki budżetowe. EditMode Win64 1/1, rzeczywisty import 13 prototypów z kontrolą LOD i cieni. Kod podglądu skompilowany w przebiegu EditMode. Slot zwolniony. Raport i dowody w artifacts/codex-hero-suprasl-s25.
+- Następny krok lidera: `git log --oneline 3c27f2c00..codex-hero-suprasl-s25`, a po integracji i przygotowaniu kafli uruchomić ich odbiór Visual QA High clear i overcast.
