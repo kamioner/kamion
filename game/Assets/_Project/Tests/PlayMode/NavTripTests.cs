@@ -91,6 +91,49 @@ namespace Game.Tests
         }
 
         [Test]
+        public void CargoCatalogRequiresSurveyAndAllBuiltTiles()
+        {
+            var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            Assert.NotNull(asset);
+            var jobs = JsonUtility.FromJson<NavTripsData>(asset.text);
+            Assert.AreEqual(14, jobs.requiredTiles.Length);
+            Assert.AreEqual(3, jobs.trips.Length);
+            var job = jobs.Find("dw669-palety");
+            string start = job.tiles[0];
+            Assert.IsFalse(jobs.DeliveryAvailable(job, start, _ => true));
+            job.surveyAccepted = true;
+            job.pickupX = job.pickupY = job.goalX = job.goalY = job.pickupRadiusM = 1;
+            job.joins = new NavTripJoin[job.tiles.Length - 1];
+            Assert.IsFalse(jobs.DeliveryAvailable(job, start, id => id != "s8-12"));
+            Assert.IsTrue(jobs.DeliveryAvailable(job, start, _ => true));
+        }
+
+        [Test]
+        public void CargoTripReplanRefusesNewOverweightOnTheBridge()
+        {
+            var g = Graph();
+            var origin = g.Tiles[g.IndexOf("tykocin")];
+            var road = Game.Core.Navigation.RouteGraph.Load("tykocin");
+            int bridge = System.Array.IndexOf(road.EdgeMaxHeightCm, (ushort)370);
+            Assert.GreaterOrEqual(bridge, 0);
+            var a = road.NodePos[road.EdgeFrom[bridge]];
+            var b = road.NodePos[road.EdgeTo[bridge]];
+            var start = Vector2.Lerp(a, b, 0.25f);
+            var end = Vector2.Lerp(a, b, 0.75f);
+            var data = new NavTripData { tiles = new[] { "tykocin" },
+                goalX = origin.anchorX + end.x, goalY = origin.anchorY + end.y };
+            var trip = new NavTrip(data, id => Anchor(g, id), strict: true);
+            trip.SetCurrent("tykocin");
+            trip.Truck.HeightCm = 370;
+            trip.Truck.WeightCt = 1200;
+            Assert.IsTrue(trip.StepPlan(start, float.NaN));
+            Assert.IsFalse(trip.Failed);
+            trip.Truck.WeightCt++;
+            Assert.IsFalse(trip.PlanLeg(0, start, float.NaN));
+            Assert.IsFalse(trip.Legs[0].Relaxed);
+        }
+
+        [Test]
         public void TripDataJoinsLieOnTheSeamsAndGoalsInTheLastTile()
         {
             var g = Graph();

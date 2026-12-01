@@ -148,6 +148,7 @@ namespace Game.UI.Navigation
         public void Open()
         {
             if (m_Nav == null || !m_Nav.Ready) return;
+            m_Nav.RefreshTripChoices?.Invoke();
             s_Open = this;
             SetVisible(true);
             if (!m_Paused)

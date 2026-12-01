@@ -77,6 +77,7 @@ namespace Game.Core.Navigation
         /// 10 t &lt; the truck's 11.5 t, while the detour lies outside the corridor tiles): edges over the truck's limits are
         /// allowed at their normal cost. The caller reports it (<see cref="LastUsedRelaxed"/>).</summary>
         public bool RelaxTruckLimits;
+        public bool StrictCargo;
         bool m_UsedRelaxed;
         /// <summary>ADR 0307: the combination the route restrictions (<see cref="RoutePath.Restr"/>) are reported for.
         /// Routing legality keeps the constants (<see cref="EdgeAllowed"/>).</summary>
@@ -232,6 +233,8 @@ namespace Game.Core.Navigation
             int ge = g.Snap(goal, SnapGoalM, out float gAlong, out Vector2 gPt, out _, truckOnly: false, mainComponentOnly: !AllowTileExit);
             if (ge < 0) ge = g.Snap(goal, SnapGoalM, out gAlong, out gPt, out _, truckOnly: false);
             if (ge < 0) return PlanStatus.GoalOffRoad;
+            if (StrictCargo && (Truck.Exceeded(g, se) != LimitKind.None || Truck.Exceeded(g, ge) != LimitKind.None))
+                return PlanStatus.NoPath;
             // ADR 0168: edges of the no-return zone (outbound carriageways ending at the region-edge closure) are skipped,
             // so a goal snapped there by the fallback fails with NoPath; a truck already inside may still drive on in it.
             bool startInTrap = g.EdgeNoReturnMask[se] || g.NodeNoReturnMask[g.EdgeFrom[se]];
@@ -296,7 +299,12 @@ namespace Game.Core.Navigation
                     }
                     if ((g.EdgeFlags[e] & RouteGraph.FlagNoTruck) != 0 && e != ge) continue;
                     if (!startInTrap && !AllowTileExit && g.EdgeNoReturnMask[e]) continue;   // ADR 0168: never route into the no-return zone
-                    if (!EdgeAllowed(g, e, e == ge))   // OSM weight / height / length limits below the truck's, hgv=destination off-goal
+                    if (StrictCargo)
+                    {
+                        if (Truck.Exceeded(g, e) != LimitKind.None ||
+                            ((g.EdgeFlags[e] & RouteGraph.FlagHgvDestination) != 0 && e != ge)) continue;
+                    }
+                    else if (!EdgeAllowed(g, e, e == ge))
                     {
                         if (!RelaxTruckLimits) continue;
                         // ADR 0302 fallback: allowed at its normal cost - every path of the leg crosses the limited road
