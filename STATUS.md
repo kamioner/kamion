@@ -957,3 +957,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-review-fixes3-s25 · odbiór logiki Unity
 - PlayMode celowane 36/36, EditMode 56/56. Capture_Devices odtworzył ten sam błąd inicjalizacji DrivingLab na bazie 94e21db84. Dodano wykaz statusu bazy do odbioru fal i opis decyzji GPS w ADR roboczym.
 - Następny krok: `Get-Content artifacts/codex-review-fixes3-s25/pytest.txt` po zakończeniu bramki budżetowej i zapis raportu.
+
+## codex-review-fixes3-s25 · odbiór końcowy
+- GIS 78/78, w tym budżety 63/63. PlayMode 36/36 i EditMode 56/56. Raport dziewięciu ustaleń w artifacts/codex-review-fixes3-s25/WYNIKI.md. VQA rzeczywistych kafli UNVERIFIED w dozwolonym zakresie.
+- Następny krok lidera po audycie fali 19: `git log --oneline 94e21db84..codex-review-fixes3-s25`, potem `pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted` na gałęzi wykonawczej.
