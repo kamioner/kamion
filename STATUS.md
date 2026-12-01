@@ -965,3 +965,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Katalog regionów, exit 0: 4 passed in 2.01s
 Następny krok: magick compare -metric RMSE artifacts/codex-main-verify4-s25/przed/clear/lab-hill.png artifacts/codex-main-verify4-s25/po/clear/lab-hill.png null:
+
+Obejrzano 8 PNG High clear/overcast przed i po. Znormalizowany RMSE maks. 0,000424. Raport, player, logi, XML i PNG skopiowano do wspólnego artifacts/codex-main-verify4-s25.
+Następny krok lidera: git diff 0f3585049...codex-main-verify4-s25
