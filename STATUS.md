@@ -1195,3 +1195,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-water-test-s25 · archiwalne ujęcia i preflight
 - Obejrzano cztery kadry High `g3a-eye-s0262` z fali 19. Pięć nowych regionów z wodą czeka na pierwszy build w falach 21–23. Redo z tytułu poprawki: 0.
 - Następny krok po zakończeniu bieżącego GIS: `Get-Content artifacts/codex-water-test-s25/gis.log -Tail 100`, następnie uzupełnić WYNIKI.md.
+
+## codex-water-test-s25 · pełny GIS i przekazanie
+- Pełna kolekcja 3823 przypadków. 3788 zaliczonych, 15 porażek, 18 pominiętych (12 z powodu zakazu przebudowy), 2 xfail. Test 0213 6/6, cztery wymagane bramki 69/69. Opisano każdą porażkę w `artifacts/codex-water-test-s25/WYNIKI.md`.
+- Następny krok lidera po fali 20: `git log --oneline main..codex-water-test-s25` i integracja poprawki. Kafle do redo po poprawce: 0.
