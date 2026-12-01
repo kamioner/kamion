@@ -830,3 +830,6 @@ Następny krok po transferze ORTO i ZIP: cmd /c C:\Users\matma\Documents\Claude\
 
 Odebrano NMT i ORTO po 44/44 godeł oraz wszystkie 117 wierszy paczek. Ponownie obliczono SHA i sprawdzono CRC wszystkich 12 ZIP dla czterech powiatów.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/nmpt.py
+
+WCS odpowiada także rastrami zer bez nagłówka NoData. Wyłączono zerowe wysokości z odbioru NMPT na DW670. CRC: 2949 wpisów w 12 archiwach.
+Następny krok po pomiarze WCS: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/nmpt_indeks.py

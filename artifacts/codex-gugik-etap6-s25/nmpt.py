@@ -40,7 +40,10 @@ def fetch(job):
                 header, grid = parse_aaigrid(raw)
                 assert grid.shape == (h,w) and header["cellsize"] == 1
                 assert (header["xllcorner"],header["yllcorner"]) == (x,y)
-                grid[grid == header["nodata_value"]] = np.nan
+                if "nodata_value" in header:
+                    grid[grid == header["nodata_value"]] = np.nan
+                # WCS oddaje też zera bez znacznika NoData. Wyłączamy je z odbioru wysokości na trasie DW670.
+                grid[grid == 0] = np.nan
                 part = out/(path.name+".part")
                 with part.open("wb") as stream:
                     np.savez_compressed(stream,dsm=grid,bbox=[x,y,x+w,y+h],url=url,
@@ -67,3 +70,4 @@ with ThreadPoolExecutor(3) as pool:
         manifest["files"].extend(pool.map(fetch,jobs))
         print(tile,len(jobs),flush=True)
 (records/(ident+".json")).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n","utf8")
+
