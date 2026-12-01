@@ -1191,3 +1191,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-water-test-s25 · korekta izolacji
 - Wyłączone regiony pochodzą z `REGIONS`. Sprawdzono 137 wpisów i 59 dostępnych manifestów, w tym obowiązkowe kafle referencyjne. `test_water_0213.py` przeszedł 6/6.
 - Następny krok: `$env:PYTHONPATH = "$(Resolve-Path artifacts/codex-water-test-s25);$env:PYTHONPATH"` i `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no_tile_rebuild -q -ra --tb=long tests/gis`.
+
+## codex-water-test-s25 · archiwalne ujęcia i preflight
+- Obejrzano cztery kadry High `g3a-eye-s0262` z fali 19. Pięć nowych regionów z wodą czeka na pierwszy build w falach 21–23. Redo z tytułu poprawki: 0.
+- Następny krok po zakończeniu bieżącego GIS: `Get-Content artifacts/codex-water-test-s25/gis.log -Tail 100`, następnie uzupełnić WYNIKI.md.
