@@ -855,3 +855,5 @@ Cztery zestawy GIS: 63 passed. Przygotowano powtarzalny pomiar edytora. Następn
 Wariant bazowy B: zapisano 6/6 kadrów 1920×1080 High i stats.txt. Następny krok: pwsh artifacts/codex-city-b3-s25/porownanie.ps1 -Budget B3
 
 Po B3: Bojary −62768 tris / −5 DC, Mączka 0, Mickiewicza −11271 / −1. Test B31 przesuwa tylko fasady z połowy na jedną trzecią pierwszego zakresu. Następny krok: pwsh artifacts/codex-city-b3-s25/porownanie.ps1 -Budget B31
+
+B31: Bojary 1903556 tris / 1204 DC siatek, Mączka 1574080 / 1062, Mickiewicza 1366013 / 923. Obejrzano komplet 18 kadrów. Następny krok po imporcie zależnych scen Low: pwsh scripts/build-windows.ps1 -Regions 'bialystok-bojary,bialystok-maczka,bialystok-mickiewicza'
