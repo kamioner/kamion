@@ -1089,3 +1089,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-suprasl-s25 · ościeże cerkwi
 - Powiększenie PNG ujawniło prześwit przy ościeżu. Odwrócono ściany wnęki do środka i połączono je z obramowaniem oraz wrotami. Runda 3 dała GIS 129/129 i EditMode 1/1.
 - Następny krok: `pwsh -File artifacts/codex-hero-fix-suprasl-s25/run-visual-qa.ps1 -SupraslOnly` i końcowy odbiór testów.
+
+## codex-hero-fix-suprasl-s25 · wynik końcowy
+- Obejrzano 42 pary PNG w Unity High clear i overcast. GIS 129/129 w 75,43 s, w tym cztery wymagane bramki budżetowe. EditMode Win64 1/1. Slot heavy zwolniony. Raport i dowody w `artifacts/codex-hero-fix-suprasl-s25`.
+- Następny krok lidera: `git log --oneline f1b30b290..codex-hero-fix-suprasl-s25`, a po integracji odebrać pełne kafle w `pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -Lighting clear` oraz `-Lighting overcast`.
