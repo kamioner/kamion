@@ -961,3 +961,11 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-review-fixes3-s25 · odbiór końcowy
 - GIS 78/78, w tym budżety 63/63. PlayMode 36/36 i EditMode 56/56. Raport dziewięciu ustaleń w artifacts/codex-review-fixes3-s25/WYNIKI.md. VQA rzeczywistych kafli UNVERIFIED w dozwolonym zakresie.
 - Następny krok lidera po audycie fali 19: `git log --oneline 94e21db84..codex-review-fixes3-s25`, potem `pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted` na gałęzi wykonawczej.
+
+
+### agy-critic-heroes-s25 — krytyka wizualna nowych hero assetów (`docs/06`, tylko raport)
+- Porównano gotowe obrazy 4 obiektów hero z referencjami Wikimedia Commons i ortofoto GUGiK (`artifacts/agy-hero-research-s25/ref/`, `codex-hero-raduly-s25/referencje/`): **Raduły (`FAIL`)**, **Grajewo (`PASS` warunkowy)**, **Most DW678 Narew (`FAIL`)**, **Przeprawa DK65 + kolej Biebrza (`PASS` warunkowy)**.
+- Główne blokery P1: w Radulach rozbity wieniec latarni (pojedynczy szpikulec przez `LANTERN_POINTS` w `make_radule_church.py`), trzy okna szczelinowe schodzące na gzyms (`z0 = 2,63 m`), zbyt cienkie żebra dzwonnicy z wystającymi belkami łączników i zimnoszary tynk; w moście DW678 brak renderu Unity URP (`definition_only`), zlewające się jasnosrebrne bariery bez rdzawobrązowego pochwytu i niewidoczne dylatacje na jezdni.
+- Główne uwagi P2: Grajewo (fasetkowe kule latarni na placu, płaskie czarne otwory dzwonnicy, gładki beton ogrodzenia zamiast kamienia polnego, zbyt sterylny tynk) i Biebrza (dwa oderwane słupki przed zachodnim wlotem w `biebrza_dk65_west.png`, chmurkowy szum betonu na stożkach/filarach, zbyt niska opaska grodzic).
+- Testy przez `wgpy.cmd`: `test_budget_0221.py` + `test_world_v31.py` + `test_hero_bridge.py` (`37 passed`), `test_typology_0238.py` podzbiory bez pełnej przebudowy regionów (`23 passed`; 4 ciężkie testy `budget` pominięte przez limit zadań w tle). Dowody (`CRITIC.md`, `WYNIKI.md`, 4 plansze `sbs/*.jpg`) skopiowane do `C:\Users\matma\Documents\Claude\kamion\artifacts\agy-critic-heroes-s25\`.
+- Następny krok lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\agy-critic-heroes-s25\CRITIC.md` i zlecenie poprawek P1 dla `make_radule_church.py` oraz odbioru Unity dla `dw678-09`.
