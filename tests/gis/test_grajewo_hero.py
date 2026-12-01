@@ -90,6 +90,9 @@ def test_grajewo_glb_geometry(asset, budget, ends):
     _, path, meta_path = HB.asset_paths(asset)
     require_lfs(path)
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    dims = json.loads((path.parent / "dims.json").read_text(encoding="utf-8"))
+    u = np.asarray(dims["axis"]["u"], dtype=float)
+    u /= np.linalg.norm(u)
     doc, data, off = read_glb(path)
     proto = "landmark_" + asset
     assert [n["name"] for n in doc["nodes"]] == [proto] + [f"{proto}.lod{i}" for i in range(1, len(budget))]
@@ -107,9 +110,6 @@ def test_grajewo_glb_geometry(asset, budget, ends):
             count += doc["accessors"][p["indices"]]["count"] // 3
             material = doc["materials"][p["material"]]["name"]
             if asset == ASSETS[1]:
-                dims = json.loads((path.parent / "dims.json").read_text(encoding="utf-8"))
-                u = np.asarray(dims["axis"]["u"], dtype=float)
-                u /= np.linalg.norm(u)
                 local_y = pos[:, [0, 2]] @ [u[1], u[0]]
                 index = doc["accessors"][p["indices"]]
                 view = doc["bufferViews"][index["bufferView"]]
@@ -122,7 +122,12 @@ def test_grajewo_glb_geometry(asset, budget, ends):
             if material == "grajewo_lamp_opal":
                 # Each globe corner points radially from the same sphere centre.
                 centers = pos - .24 * normals
-                assert len(np.unique(np.round(centers, 3), axis=0)) == 4
+                uv = [(x, y + offset) for x, y in dims["authored_overrides"]["lamps_uv"] for offset in (-.75, .75)]
+                en = np.asarray(uv) @ np.array([u, [-u[1], u[0]]])
+                expected = np.column_stack((-en[:, 0], np.full(len(en), 3.86), en[:, 1]))
+                distance = np.linalg.norm(centers[:, None, :] - expected, axis=2)
+                assert distance.min(axis=1).max() < .001  # GLB positions are rounded to the nearest millimetre.
+                assert len(set(distance.argmin(axis=1))) == 4
         assert 0 < count == meta["tris"][level] <= budget[level]
         if asset == ASSETS[0]:
             assert max(heights) == pytest.approx(37.4, abs=.002)

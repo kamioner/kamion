@@ -1013,3 +1013,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-bridges-s25 · pierwsza seria po zmianie
 - Unity wyrenderowało 24 PNG z poprawkami. Bokiny mają 8907/2119 tris geometrii oraz 1152 tris dylatacji, Biebrza 5345/1105 geometrii oraz 8 dylatacji. Ogrodzenie Grajewa ma 1796/368 tris.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-hero-fix-bridges-s25/narew-kadry.ps1` do cofnięcia kamery kabinowej i dodania ujęć znad wody oraz zachodniego przyczółka w obu scenach.
+
+## codex-hero-fix-bridges-s25 · odbiór obrazów i regresje
+- Obejrzano 56 końcowych PNG. Dodatkowe kamery Bokin potwierdziły widoczność dylatacji, NMT i wody. Wszystkie cztery obowiązkowe zestawy GIS przeszły. Pierwszą próbę dodatkowego testu kul zaostrzało zaokrąglenie do milimetra w GLB, więc porównanie normalnych odwołuje się do czterech punktów projektu z tolerancją eksportu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_beam_bridge_dw678.py tests/gis/test_grajewo_hero.py tests/gis/test_unity_streetscape_materials.py` pod slotem heavy.
