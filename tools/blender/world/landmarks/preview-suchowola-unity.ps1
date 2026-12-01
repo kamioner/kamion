@@ -23,7 +23,8 @@ try {
             '-executeMethod', 'GrajewoPreview.RunSuchowola', '-materialTier', 'High',
             '-qaPcTiers', '1', '-qaNeighbours', 'none'
         )
-        if ($code -ne 0 -or -not (Select-String -Quiet -Path "$output/unity.log" -Pattern 'SUCHOWOLA_QA_RESULT OK rendered=16')) {
+        $results = @(Select-String -Path "$output/unity.log" -Pattern 'SUCHOWOLA(?:DETAIL)?_QA_RESULT OK rendered=8')
+        if ($code -ne 0 -or $results.Count -ne 2) {
             Show-UnityLogErrors "$output/unity.log"
             throw "Suchowola visual QA failed. Unity exit $code."
         }

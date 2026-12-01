@@ -1101,3 +1101,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suchowola-s25 · assety i rejestracja
 - Zarejestrowano kościół (449/214/95 trójkątów) i Łuk Papieski (2352/1008/176) na dw670-20. Podgląd GIS zachował 416 trójkątów kolizji kościoła. W 389 próbkach NMPT głaz nigdy nie miał prześwitu.
 - Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.
+
+## codex-hero-suchowola-s25 · pierwsze rendery i korekta podglądu
+- Unity High Win64 zapisało 16 PNG clear/overcast. Powiększenia DK8 pokazują obie wieże i niemal krawędziowy szczyt łuku. Kadr zachodni pokazał przesłonę z zastępczej bryły NMPT, więc kadry detali wydzielono na NMT.
+- Pomiary rozszerzono na obie wizyty dw670-20. Głaz zasłonięty w 618/618 stacjach. Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.

@@ -20,29 +20,31 @@ from terrain_mesh.gltf import GLB
 REGION = "dw670-20"
 FRAME = np.array([0, 0, 143.0])  # E,N are already region-local.
 ORTHO = "gugik-orto-2024-rgb-0p25-d67-etap6"
+DETAIL_BOUNDS = (771590, 642355, 771960, 642995)
 
 
-def context_primitive(ground, objects, footprints, arch):
+def context_primitive(ground, bounds, objects=None, exclusion=None):
     # Draped ortho on NMT/NMPT for A/B only. Keep the two authored sites as NMT so
     # their existing photogrammetric shapes cannot leak into the before view.
     with ExitStack() as stack:
         sources = []
-        w, s, e, n = BOUNDS
+        w, s, e, n = bounds
         for path in sorted((RAW / ORTHO).glob("*.tif")):
             item = stack.enter_context(rasterio.open(path))
             if item.bounds.left < e and w < item.bounds.right and item.bounds.bottom < n and s < item.bounds.top:
                 sources.append(item)
-        rgb, transform = merge(sources, bounds=BOUNDS, res=2, indexes=[1, 2, 3],
+        rgb, transform = merge(sources, bounds=bounds, res=2, indexes=[1, 2, 3],
                                resampling=Resampling.average, masked=True)
         if rgb.mask.any():
             raise ValueError(f"Orthophoto gaps in QA extent: {int(rgb.mask.sum())} channels")
     rows, cols = rgb.shape[1:]
     x, y = transform * np.meshgrid(np.arange(cols)+.5, np.arange(rows)+.5)
     points = np.column_stack((x.ravel(), y.ravel())) - ORIGIN
-    terrain = ground.sample(*points.T)
-    elevated = objects.sample(*points.T)
-    mask = shapely.contains_xy(footprints.buffer(1.7).union(arch.buffer(1.2)), *points.T)
-    height = np.where(mask | (elevated-terrain < 1.65), terrain, elevated)
+    height = ground.sample(*points.T)
+    if objects is not None:
+        elevated = objects.sample(*points.T)
+        mask = shapely.contains_xy(exclusion, *points.T)
+        height = np.where(mask | (elevated-height < 1.65), height, elevated)
     # Orthophoto is sRGB, GLB vertex albedo is linear. Soften baked aerial shadows
     # for the lit Unity preview without trying to recover physical reflectance.
     pixels = rgb.astype(float).reshape(3, -1).T / 255
@@ -93,8 +95,10 @@ def main():
     # Approximate carriageway width for the preview. The raster carries the surrounding geometry.
     surface(roads, dk8.buffer(3.55, cap_style="flat"), "road_asphalt", ground, .11, "road")
     glb = GLB(M)
-    glb.add_mesh("context", [context_primitive(ground, objects, footprint, arch),
+    exclusion = footprint.buffer(1.7).union(arch.buffer(1.2))
+    glb.add_mesh("context", [context_primitive(ground, BOUNDS, objects, exclusion),
                             *primitives(roads, "road", FRAME)])
+    glb.add_mesh("context_detail", [context_primitive(ground, DETAIL_BOUNDS)])
     glb.add_mesh("baseline", list(primitives(before, "buildings", FRAME)))
     (ARTIFACT / "preview.glb").write_bytes(glb.bytes())
     origin_en = ORIGIN.tolist()

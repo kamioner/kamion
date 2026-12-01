@@ -49,11 +49,15 @@ public static class GrajewoPreview
     public static void RunSuchowola()
     {
         RunSite("artifacts/codex-hero-suchowola-s25", "Suchowola", "dw670-20", Array.Empty<string>(),
-            beforeNodes: new[] { "baseline" }, farClip: 3000f);
+            beforeNodes: new[] { "baseline" }, farClip: 3000f, cameras: "suchowola_dk8_forward,suchowola_dk8_right");
+        RunSite("artifacts/codex-hero-suchowola-s25", "SuchowolaDetail", "dw670-20", Array.Empty<string>(),
+            beforeNodes: new[] { "baseline" }, cameras: "suchowola_church_west,suchowola_arch_south",
+            contextNode: "context_detail");
     }
 
     static void RunSite(string artifact, string siteName, string regionId, string[] afterNodes,
-                        bool[] variants = null, string[] beforeNodes = null, float farClip = 500f)
+                        bool[] variants = null, string[] beforeNodes = null, float farClip = 500f,
+                        string cameras = null, string contextNode = "context")
     {
         string root = EditorTools.RepoRoot;
         string materials = Path.Combine(root, artifact, "preview-materials.json");
@@ -70,18 +74,23 @@ public static class GrajewoPreview
         {
             string tag = after ? "after" : "before";
             string scene = $"{siteName}_{stamp}_{tag}";
-            Build(scene, stage, site, catalog, siteName, regionId, after ? afterNodes : beforeNodes, after, farClip);
+            Build(scene, stage, site, catalog, siteName, regionId, after ? afterNodes : beforeNodes, after, farClip, contextNode);
             foreach (string preset in new[] { "clear", "overcast" })
-                total += VisualQaRunner.Render(scene, 1280, 720, "High", Path.Combine(root, artifact, "unity", tag, preset), preset);
+            {
+                string output = Path.Combine(root, artifact, "unity", tag, preset);
+                total += VisualQaRunner.Render(scene, 1280, 720, "High", output, preset, cameras);
+                if (cameras != null)
+                    File.Move(Path.Combine(output, "stats.txt"), Path.Combine(output, $"stats-{siteName}.txt"), true);
+            }
         }
-        int expected = site.cameras.Length * variants.Length * 2;
+        int expected = (cameras?.Split(',').Length ?? site.cameras.Length) * variants.Length * 2;
         if (total != expected)
             throw new InvalidOperationException($"Expected {expected} images, rendered {total}");
         Debug.Log($"{siteName.ToUpperInvariant()}_QA_RESULT OK rendered={total}");
     }
 
     static void Build(string name, GlbReader stage, Site site, Dictionary<string, object> catalog, string siteName,
-                      string regionId, string[] nodes, bool after, float farClip)
+                      string regionId, string[] nodes, bool after, float farClip, string contextNode)
     {
         string dir = $"Assets/_Generated/{siteName}Preview/{name}";
         Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Materials"));
@@ -90,7 +99,7 @@ public static class GrajewoPreview
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var region = new RegionImporter.Result { Dir = dir, Region = regionId };
         WorldPbrMaterials.Reset();
-        StaticMesh(stage, "context", region, catalog);
+        StaticMesh(stage, contextNode, region, catalog);
         foreach (string node in nodes)
             StaticMesh(stage, node, region, catalog);
         if (after)
