@@ -873,3 +873,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Fil
 
 Visual-QA zapisano przed i po dla obu warunków. W teście sprawdzany jest rzeczywisty prześwit prostokątnych koliderów podwozia i kontakt wszystkich kół.
 Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter "HillRamp_40t_KeepsWheelContactAcrossColliderStrips|HillStart_6pct_40t_NoRollback"
+
+PlayMode Win64 2/2. Zestaw 40 t przejechał przez połączenie pasów przy 300 m, zachowując obciążenie wszystkich kół. Minimalny prześwit koliderów podwozia: 0,239 m. Obejrzano cztery PNG PC High, bez widocznej zmiany rampy.
+Następny krok: Select-String -Path artifacts/codex-hillramp-s25/build-win.log -Pattern 'BUILD_RESULT:|500 units'
