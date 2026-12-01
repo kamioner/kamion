@@ -778,3 +778,4 @@ Etap 5 DK8: sprawdzono 33 godła na produkt, sumy sześciu plików i granice DK6
 
 Etap 5 zakończony: 43 wpisy HGV, 84 testy zielone, raport artifacts/codex-etap5-plan-s25/WYNIKI.md. Dalej (lider): Import-Csv Data/Plans/d67-etap5/arkusze.csv | Where-Object status -eq DO_POZYSKANIA
 Fala 21: przypięto 88 arkuszy NMT/ORTO według planu i manifestów. Następnie: pwsh artifacts/regen-wave-21-s25/prepare.ps1 -WhatIf.
+Fala 21: pakiet prepare/chain/reimport/final, kontrola kolejki i szwów oraz instrukcja lidera. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap3 --write.
