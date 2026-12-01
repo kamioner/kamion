@@ -905,3 +905,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-prg-wave21-s25 · rozpoznanie
 - PRG WFS GUGiK potwierdza w obwiedni luki powiat ełcki (2805) obok grajewskiego (2004). Audyt offline CC0 wykazał 10 braków z 80 plików.
 - Następny krok: pobranie nagłówków i paczek 2805 przez curl.exe z opendata.geoportal.gov.pl, potem wgpy.cmd -m tools.worldgen.extend_prg_bdot.
+
+## codex-prg-wave21-s25 · paczki 2805
+- Pobrano lokalnie BDOT10k GPKG, LoD1 2024 i LoD2 2017 z oficjalnych adresów GUGiK. Łącznie 70 136 918 B. Zapisano SHA-256 i sprawdzono CRC wszystkich wpisów.
+- Następny krok: `wgpy.cmd -m tools.worldgen.extend_prg_bdot`, następnie weryfikacja `wgpy.cmd -m tools.worldgen.wave_preflight counties Data/Plans/d67-etap3`.
