@@ -1211,3 +1211,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-roads-etap7-s25 · rozpoznanie
 - Przeczytano zasady, ADR 0203 i preflight 21–24. Punktem odniesienia jest siatka 2048 m i przypięty PBF 261108. Do sprawdzenia cztery kierunki i miejski zakaz >3,5 t na starym przebiegu DK19.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/pomiar.py`.
+
+## codex-roads-etap7-s25 · pomiar czterech tras
+- OSM 261108 i siatka ADR 0203 dały 2 / 23 / 21 / 31 nowych komórek w kolejności S19, S8, DK19 N i DK19 S/S19. Potwierdzono publikację WFS GUGiK i odczytano arkusze dla obu kierunków.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/mapa.py`, potem porównanie szwów S19 z grafami kotwic.
