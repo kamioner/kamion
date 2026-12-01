@@ -10,7 +10,6 @@ from make_grajewo_church import arch, box, cross, disc, panel, rect, rings
 from landmark_export import REPO, SurfaceMesh, Vector, export_landmark, np, rotate_horizontal
 
 ASSET = "goniadz_church"
-PROTOTYPE = f"landmark_{ASSET}"
 SOURCE = REPO / "art-source/world/landmarks" / ASSET
 ORIGIN = np.array([747275, 631039])
 WALL, ROOF, DARK, BASE, WOOD = (

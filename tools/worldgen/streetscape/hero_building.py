@@ -232,7 +232,9 @@ def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None)
     for o in overrides:
         if o.get("kind") not in (KIND, PROP_KIND):
             continue
-        ids = o.get("buildings", ()) if o["kind"] == KIND else ()
+        is_prop = o["kind"] == PROP_KIND
+        prebuilt = is_prop or o.get("terrain_independent")
+        ids = () if is_prop else o["buildings"]
         if part := next((bid for bid in ids if bid in unsupported), None):
             rep["stale"].append({"id": o["id"], "why": f"unsupported footprint topology: {part}"})
             continue
@@ -241,16 +243,18 @@ def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None)
             continue
         spec = build_spec(region_id, o, rings, zground)
         if spec is None:
-            rep["stale"].append({"id": o["id"], "why": "target building or dims.json missing"})
+            stale = {"id": o["id"], "why": "target building or dims.json missing"}
+            if prebuilt:
+                stale["rebuild"] = prebuilt_rebuild(o["asset"])
+            rep["stale"].append(stale)
             continue
         sha = _sha(spec)
-        is_prop = o["kind"] == PROP_KIND
-        if is_prop or o.get("terrain_independent"):
+        if prebuilt:
             meta, why = _terrain_independent_meta(o["asset"], spec, is_prop=is_prop)
             if meta is None:
-                rep["stale"].append({"id": o["id"], "why": f"asset {why}",
-                                     "rebuild": prebuilt_rebuild(o["asset"])})
-                log("hero building", o["id"], "STALE:", why, "- generic geometry kept")
+                rebuild = prebuilt_rebuild(o["asset"])
+                rep["stale"].append({"id": o["id"], "why": f"asset {why}", "rebuild": rebuild})
+                log("hero building", o["id"], "STALE:", why, "-", rebuild)
             else:
                 out.append({"override": o, "spec": spec, "meta": meta, "sha": sha})
                 owners.update(dict.fromkeys(ids, o["id"]))
@@ -451,7 +455,7 @@ def main() -> None:
     import sys
     sys.path.insert(0, str(REPO / "tools" / "worldgen"))
     from roads import pipeline
-    ap = argparse.ArgumentParser(description="Write the spec of a hero building with flat ground (first asset build).")
+    ap = argparse.ArgumentParser(description="Write the spec of a spec-based hero building with flat ground.")
     ap.add_argument("--region", required=True)
     ap.add_argument("--override", required=True)
     a = ap.parse_args()

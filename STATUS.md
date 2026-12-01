@@ -1178,3 +1178,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-heroes-fix-s25 · korekta po pierwszym EditMode
 - Pierwszy test wykrył brak obsługi InvalidDataException dla pomijanej biblioteki oraz zależność fixture od lokalnego pakietu PBR. Obsłużono wyjątek i dodano wejściowe PNG do izolowanego testu.
 - Następny krok po zwolnieniu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.
+
+## codex-heroes-fix-s25 · odbiór techniczny
+- GIS 165/165 z czterema bramkami, ponowienie Grajewa 16/16, EditMode Win64 2/2. Slot heavy zwolniony. Raport i dowody w artifacts/codex-heroes-fix-s25.
+- GLB i położenia 16 instancji zgodne przed/po. Obejrzano archiwum High clear/overcast. Bieżący visual-qa pełnych kafli UNVERIFIED w limicie Unity do testów.
+- Następny krok lidera po integracji: `pwsh scripts/visual-qa.ps1 -Scene World_dk65-grajewo-23_High -BuildTarget Win64 -Pc -Tier High -Lighting clear` oraz analogicznie dla overcast pod slotem heavy.
