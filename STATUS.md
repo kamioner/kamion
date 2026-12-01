@@ -1239,3 +1239,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap8-plan-s25 · preflight geometrii
 - Wyciągnięto 37 wystąpień relacji zakazów w 23 kaflach. Zweryfikowano oba GLB kotwicy, 0 NoData i węzły obu jezdni w granicy 1 mm. Obie ścieżki kotwicy policzono z jej istniejącego grafu. Trwa pobieranie ORTO i paczek GUGiK.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap8/odbior.py --raster`.
+
+## codex-etap8-plan-s25 · bramki i opis
+- 74 testy geometrii i budżetów PASS, jeden test rastrów czeka na zakończenie pobierania. Obejrzano mapę korytarza i archiwalną parę High clear/overcast przed i po dla s8-12.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_inputs Data/Plans/d67-etap8 --write`.
