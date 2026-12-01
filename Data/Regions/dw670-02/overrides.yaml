@@ -1,0 +1,11 @@
+region: dw670-02
+overrides:
+  - id: goniadz-church-s25
+    kind: hero_building
+    asset: goniadz_church
+    osm_way: 301589039
+    buildings: ["bdot:2002917F-A879-5C99-E053-CC2BA8C01CFC"]
+    terrain_independent: true
+    reason: Panorama kościoła św. Agnieszki z dwiema wieżami i sygnaturką nad skarpą.
+    sources: [BDOT10k-2008, GUGiK-LoD2-2017, GUGiK-NMPT-2025, Commons]
+    verify: visual-qa High clear i overcast od DW670 podczas fali 24
