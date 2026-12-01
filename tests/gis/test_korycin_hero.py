@@ -28,6 +28,7 @@ def test_korycin_landmarks_and_fieldstone_wall(monkeypatch):
     church = report["hero_buildings"]["applied"][0]
     assert church["site_fence_tris"]["lod0"] > church["site_fence_tris"]["lod1"] > 0
     assert church["fence_collision_boxes"] > 0
-    assert {part.mat for part in buf.parts if part.src == "hero:korycin-church-s25:fence"} == {
-        "fieldstone_plinth", "plinth_grey",
-    }
+    for layer in ("buildings", "buildings_low"):
+        assert {part.mat for part in buf.parts if part.layer == layer and part.src == "hero:korycin-church-s25:fence"} == {
+            "fieldstone_plinth", "plinth_grey",
+        }

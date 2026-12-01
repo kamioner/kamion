@@ -1057,3 +1057,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · bramki po scaleniu
 - GIS 112/112 w 66,04 s, w tym cztery bramki budżetowe. Obejrzano zachowane plansze A/B Supraśla High clear i overcast z wcześniejszego odbioru.
 - Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_korycin_hero.py` i `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.
+
+## codex-hero-suprasl-s25 · asercja muru Korycina
+- Pierwszy przebieg Korycina potwierdził dwa wpisy hero i kolizję muru. Zbiór materiałów obejmował także kolizję, bo używa tego samego identyfikatora co geometria widoczna. Asercja sprawdza teraz oddzielnie materiały obu warstw renderowania.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_korycin_hero.py` pod slotem heavy.
