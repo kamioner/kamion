@@ -812,3 +812,6 @@ Zakazy etapów 1–6: 0 → 96 plików z bbox region.yaml i lokalnego PBF. Nast�
 Fale 19–22 sprawdzają wejście przed buildem i odbudowują KRTG w final również dla kafli .done. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stage_turn_restrictions.py
 
 Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok lidera po integracji w ukończonej fali 19: pwsh artifacts/regen-wave-19-s25/final.ps1
+
+Etap 5 GUGiK: stan wejściowy to 2/33 godła lokalne na produkt i brak trzech paczek dla 2011. Przeniesiono procedurę etapu 3 i zakres audytu na etap 5.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/pozyskaj.py
