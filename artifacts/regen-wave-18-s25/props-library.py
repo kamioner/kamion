@@ -239,13 +239,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=Path)
     parser.add_argument("--inventory-only", action="store_true")
+    parser.add_argument("--queue-file", type=Path, help="Jawny inwentarz pełnego importu #12.")
     args = parser.parse_args()
     if not args.stage and not args.inventory_only:
         parser.error("supply --stage or --inventory-only")
-    with (HERE / "queue-full.csv").open(encoding="utf-8-sig", newline="") as source:
+    queue_file = args.queue_file or HERE / "queue-full.csv"
+    with queue_file.open(encoding="utf-8-sig", newline="") as source:
         tiles = [entry["tile"] for entry in csv.DictReader(source)]
-    if len(set(tiles)) != 54 or len(tiles) != 54:
-        raise ValueError("Expected 54 unique tiles.")
+    if not tiles or len(set(tiles)) != len(tiles) or (args.queue_file is None and len(tiles) != 54):
+        raise ValueError(f"{queue_file}: invalid tile inventory.")
     external = external_prototypes()
     street = {}
     all_names = set()
@@ -269,7 +271,7 @@ def main():
         stage = args.stage.resolve()
         generate(stage, street)
         (stage / "plant-bases.json").write_text(json.dumps(bases, indent=2) + "\n", encoding="utf-8")
-        print(f"Shared after: {len(needed)}/{len(needed)} required street IDs; validated all 54 tiles.")
+        print(f"Shared after: {len(needed)}/{len(needed)} required street IDs; validated all {len(tiles)} tiles.")
 
 
 if __name__ == "__main__":

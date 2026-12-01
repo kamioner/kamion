@@ -1187,3 +1187,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-build12-prep-s25
 - Krok 1. Przeczytano zasady, plan mapy i dowody fali 19. Etap 2 czeka na odbiór fali 20. W recenzji fali 19 blokują odłamki geometrii przy DW669 w Starosielcach.
 - Następny krok: `git diff --stat` po przygotowaniu skryptów i instrukcji #12.
+
+- Krok 2. Dodano preflight i konfigurację playera #12 oraz opcję pełnego reimportu na osobnej gałęzi integracyjnej. Etap 1 ma 68 wpisów. Etap 2 oczekuje na 13 wpisów DW678. `package-windows --dry-run` na odczytanym playerze #11 zwrócił 0 i potwierdził ofertę ODbL.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
