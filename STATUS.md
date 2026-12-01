@@ -882,3 +882,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Budżety GIS 63/63. Dwa błędy pierwszego buildu wskazują brak wygenerowanego TRAKT; źródłowy FBX jest w worktree, więc zostanie odtworzony prefab do powtórki walidacji.
 Następny krok: . ./scripts/env.ps1; Invoke-UnityBatch -LogFile artifacts/codex-hillramp-s25/truck-build.log -Arguments @('-executeMethod','Game.Editor.Setup.TruckAssetBuilder.BuildBatch') -BuildTarget Win64
+
+Generator TRAKT zapisał lokalny prefab z identyfikatorem wymaganym przez DrivingLab. Generator zwrócił TRUCK_RESULT: OK.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64
