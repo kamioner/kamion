@@ -1212,3 +1212,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Krok 1 (01.12). Zebrano stan z HANDOVER, raportów lidera i instrukcji odbioru. Fala 19 jest scalona, DW678 jest w toku, a raporty fal 21–24 rozróżniają poprawki danych od odbioru po przebudowie.
 - Następny krok: `Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/regen-wave-19-s25/vqa/after' -Recurse -Filter *.png` i porównać kadry obu pogód.
+- Krok 2. Porównano kadry High przed i po w obu pogodach. Zapisano 4 PNG (1280 × 591 px) z katalogu `vqa/after`, obejmujące DW669, S8 i DW671. Kościół w Radulach ma osobny, późniejszy render.
+- Następny krok: `Get-Content docs/owner/BUILD-12.md,docs/owner/ODBIOR-11.md` i spisać jednostronicowy stan w `docs/owner/STAN-01-12.md`.
