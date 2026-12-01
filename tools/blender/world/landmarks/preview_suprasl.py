@@ -11,7 +11,7 @@ from scipy.ndimage import gaussian_filter
 import shapely
 
 from survey_suprasl import RAW, REPO, SOURCE
-from roads import junctions, markings, meshing, network, pipeline, profile
+from roads import junctions, markings, meshing, network, pipeline, profile, standards
 from roads.build_world import MATERIALS, region_water_materials
 from streetscape import buildings_mesh as BM, furniture as FU, hero_building as HB, paved as PV, truss_bridge as TB
 from terrain_mesh import conform as CF
@@ -61,7 +61,7 @@ def make_graph(ways):
 
 
 def roads(ways, hf, overrides):
-    meshing.BRIDGE_STYLES = {str(w): o["set"] for o in overrides if o["kind"] == "bridge_style"
+    meshing.BRIDGE_STYLES = {str(w): o["set"] for o in overrides if o.get("kind") == "bridge_style"
                              for w in o["target"]["osm_way"]}
     net = network.load(make_graph(ways), ORIGIN, overrides)
     net.authored = overrides
@@ -88,8 +88,17 @@ def roads(ways, hf, overrides):
 def context(ways, hf, road_parts):
     buf = meshing.MeshBuf()
     step = 2
-    road_z, road_mask = CF.rasterise([p for p in road_parts if p.layer == "road"], hf)
+    ground = [p for p in road_parts if p.layer == "road"]
+    deck = [p for p in road_parts if p.layer == "bridge" and not p.src.endswith(":parapet")]
+    for part in deck:
+        part.footprint = True
+    deck_z, deck_mask = CF.rasterise(deck, hf)
+    thickness = standards.BRIDGE_DECK_THICKNESS + standards.BRIDGE_KERB_H
+    clean, replaced = CF.clean_under_bridges(hf.z, deck_z, deck_mask, thickness)
+    hf = profile.Heightfield(clean, hf.bbox, (hf.ox, hf.oy))
+    road_z, road_mask = CF.rasterise(ground, hf)
     terrain, _ = CF.conform(hf, road_z, road_mask)
+    terrain = CF.clamp_under_decks(terrain, deck_z, deck_mask, thickness, road_mask)
     line = shapely.LineString(np.asarray(ways["542750326"]["en"]) - ORIGIN)
     area = line.buffer(7.5).intersection(shapely.box(*(np.array(BOUNDS) - np.tile(ORIGIN, 2))))
     # Give the flat stand-in water sheet a bank on the same outline without z-fighting with raw NMT cells.
@@ -112,7 +121,7 @@ def context(ways, hf, road_parts):
                              np.full(len(w), .78), np.full(len(w), .32)))
     buf.add("context", "water", np.column_stack((w, np.full(len(w), 122.20))), w,
             np.arange(len(w)).reshape(-1, 3), COL=color)
-    return buf
+    return buf, int(replaced.sum())
 
 
 def preview_mesh(glb, node, parts, layers):
@@ -168,7 +177,8 @@ def main():
     HB.apply(after.buf, heroes, instances, report, print)
     materials = MATERIALS | region_water_materials(pipeline.load_region(REGION))
     glb = GLB(materials)
-    preview_mesh(glb, "context", context(ways, hf, before.buf.parts).parts, {"context"})
+    context_mesh, replaced = context(ways, hf, after.buf.parts)
+    preview_mesh(glb, "context", context_mesh.parts, {"context"})
     show = {"buildings", "road", "bridge", "markings", "furniture", "verge", "paved"}
     preview_mesh(glb, "before", before.buf.parts, show)
     preview_mesh(glb, "after", after.buf.parts, show)
@@ -180,6 +190,7 @@ def main():
     (ARTIFACT / "preview-materials.json").write_text(json.dumps(catalog), encoding="utf-8")
     report.update(
         nmt_sheets=sheets,
+        nmt_replaced_under_decks=replaced,
         cameras=list(cameras(hf)),
         preview_instances=[{"p": i["p"], "pos": (np.array([i["e"], i["n"], i["z"]]) - SHIFT).round(3).tolist()}
                            for i in instances],

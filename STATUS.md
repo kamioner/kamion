@@ -1069,3 +1069,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-suprasl-s25 · diagnoza rundy 2
 - Punkt powrotu `f1b30b290`. Przeczytano ADR Supraśla i Bokin oraz obejrzano plansze krytyka i fotografie Commons. Zapisano kadry High clear i overcast z rundy 2 jako stan przed poprawkami.
 - Następny krok: `git diff -- tools/blender/world/landmarks tools/worldgen/streetscape Data/Regions` po korekcie geometrii i podglądów.
+
+## codex-hero-fix-suprasl-s25 · pierwsza korekta
+- Wyeksportowano 7 GLB Supraśla i 2 GLB Korycina, każde w budżecie LOD. Poprawiono łuki, hełmy, okapy, łączenie W-beam w Z i styk ścieżki z NMT. Przygotowano wycinek Radul z ograniczoną korektą niwelety przy fundamencie.
+- Następny krok: `pwsh -File artifacts/codex-hero-fix-suprasl-s25/run-visual-qa.ps1`.

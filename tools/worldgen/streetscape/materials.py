@@ -73,6 +73,12 @@ M = {
     # greys are light paints of LRV ~60, whites ~75-85 (WORKING_VALUE until the owner's photos)
     "reveal_plaster": {"color": [0.60, 0.59, 0.56], "rough": 0.85},
     "plaster_light": {"color": [0.52, 0.50, 0.46], "rough": 0.9, "texture_set": "plaster"},
+    # Supraśl, reference Commons 01/03/04. Tints are WORKING_VALUE.
+    "suprasl_lime": {"color": [0.64, 0.61, 0.55], "rough": 0.91, "texture_set": "plaster",
+                     "macro": [8.0, 0.12]},
+    "suprasl_zendrowka": {"color": [0.155, 0.065, 0.049], "rough": 0.9, "texture_set": "brick",
+                          "set_tile": True},
+    "suprasl_gilt": {"color": [0.54, 0.33, 0.09], "rough": 0.48},
     "plaster_grey": {"color": [0.62, 0.62, 0.61], "rough": 0.9, "texture_set": "plaster"},
     "plaster_beige": {"color": [0.50, 0.44, 0.34], "rough": 0.9, "texture_set": "plaster"},
     "plaster_cream": {"color": [0.55, 0.48, 0.33], "rough": 0.9, "texture_set": "plaster"},
@@ -664,7 +670,7 @@ M = {
 # gamma-encoded so the shader multiplies by the linear colour of this table. Scoped to the building envelope (walls,
 # roofs, doors) - the materials this task renders and reviews; the other modulation materials keep the look they
 # were reviewed with until the lead switches the flag on globally (open point in the ADR).
-_TINT_LINEAR = ("plaster_", "plinth_", "panel_concrete", "brick_red", "chimney_brick", "hall_wall_", "hall_plinth",
+_TINT_LINEAR = ("plaster_", "plinth_", "panel_concrete", "brick_red", "chimney_brick", "hall_wall_", "hall_plinth", "suprasl_",
                 "roof_tiles_", "roof_metal_", "roof_sheet_", "wood_planks", "garage_door", "dock_door", "balcony_panel",
                 "log_wall_", "fieldstone_", "roof_shingles_", "roof_karp_", "roof_cement_")
 for _k, _v in M.items():

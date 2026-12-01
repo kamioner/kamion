@@ -253,6 +253,15 @@ def targets(heroes) -> dict:
     return {b: h["spec"]["asset"] for h in heroes for b in h["spec"]["buildings"]}
 
 
+def foundation_grade(e, n, z, footprint, floor, grading):
+    """Blend a bounded cut away from a foundation into the existing terrain."""
+    import shapely
+
+    weight = np.clip(1.0 - shapely.distance(shapely.points(e, n), footprint) / grading["shoulder_m"], 0, 1)
+    cut = np.clip(z - (floor - grading["reveal_m"]), 0, grading["max_cut_m"])
+    return z - cut * weight**2 * (3 - 2*weight)
+
+
 def keepout(heroes) -> list:
     """Polygons (region-local) where generated trees must not stand: the fence lines and the shrub row."""
     import shapely

@@ -2114,22 +2114,30 @@ def _dedup_guardrail(lin, P, Z, key, built, m, tall=None, term=(True, True), den
         keep, allb = _keep_other_level(P, Z, tall, built, keep, allb)
     queue = getattr(lin, "rail_queue", None)
 
-    def join(Ps, end):
+    def join(Ps, Zs, end):
         """Swing end `end` (0 / -1) of segment Ps onto the rail that cut it; True when joined."""
         q = nearest_points(allb, Point(Ps[end]))[0]
-        q = np.array([q.x, q.y])
-        dv = q - Ps[end]
+        xy = np.array([q.x, q.y])
+        dv = xy - Ps[end]
         if float(np.hypot(*dv)) > GUARDRAIL_JOIN_M or len(Ps) < GUARDRAIL_JOIN_BLEND + 2:
             return False
         u = np.linspace(1.0, 0.0, GUARDRAIL_JOIN_BLEND + 1)[:-1]
         w = u * u * (3 - 2 * u)
         idx = np.arange(GUARDRAIL_JOIN_BLEND) if end == 0 else len(Ps) - 1 - np.arange(GUARDRAIL_JOIN_BLEND)
         Ps[idx] += dv[None, :] * w[:, None]
+        # nearest_points is a plan query. Interpolate the actual rail height
+        # at the splice so matching post lines also meet vertically.
+        height_rails = [line for line in built if line.has_z and line.distance(q) < 1e-5]
+        if height_rails:
+            heights = [line.interpolate(line.project(q)).z for line in height_rails]
+            dz = min((z - Zs[end] for z in heights), key=abs)
+            if abs(dz) <= RAIL_CONTINUE_DZ:
+                Zs[idx] += dz * w
         m["joined_ends"] = m.get("joined_ends", 0) + 1
         if queue:
             for it in queue:                       # the rail it lands on: no turned-down terminal at that end
                 for e_ in (0, -1):
-                    if float(np.hypot(*(it["P"][e_] - q))) < 6.0:
+                    if float(np.hypot(*(it["P"][e_] - xy))) < 6.0:
                         t_ = list(it["term"])
                         t_[e_] = False
                         it["term"] = tuple(t_)
@@ -2145,14 +2153,15 @@ def _dedup_guardrail(lin, P, Z, key, built, m, tall=None, term=(True, True), den
             kk += 1
         if kk - k + 1 >= GUARDRAIL_MIN_RUN:
             Ps = P[k:kk + 1].copy()
+            Zs = np.asarray(Z[k:kk + 1], float).copy()
             # a cut made by the dedup is not a free end (the other rail carries on there)
             t0, t1 = term[0] and k == 0, term[1] and kk == len(P) - 1
             if allb is not None:
                 if k > 0:
-                    join(Ps, 0)
+                    join(Ps, Zs, 0)
                 if kk < len(P) - 1:
-                    join(Ps, -1)
-            it = {"P": Ps, "Z": Z[k:kk + 1], "key": key, "tall": tall[k:kk + 1], "term": (t0, t1),
+                    join(Ps, Zs, -1)
+            it = {"P": Ps, "Z": Zs, "key": key, "tall": tall[k:kk + 1], "term": (t0, t1),
                   "dense": None if dense is None else np.asarray(dense, bool)[k:kk + 1],
                   "dark": None if dark is None else np.asarray(dark, bool)[k:kk + 1]}
             if queue is not None:
@@ -2165,7 +2174,7 @@ def _dedup_guardrail(lin, P, Z, key, built, m, tall=None, term=(True, True), den
                               dense=safe["dense"], dark=safe["dark"])
                     built.append(LineString(np.column_stack([safe["P"], safe["Z"]])))
             if queue is not None:
-                built.append(LineString(np.column_stack([Ps, Z[k:kk + 1]])))
+                built.append(LineString(np.column_stack([Ps, Zs])))
         else:
             m["dedup_dropped_pts"] = m.get("dedup_dropped_pts", 0) + (kk - k + 1)
         k = kk + 1

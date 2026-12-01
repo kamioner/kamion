@@ -1,6 +1,6 @@
 {
   "prototype": "landmark_korycin_belfry",
-  "glb_sha256": "1257adc33c0b61b4919bbeae4f062028fa39209bf580a47b1d8b257c03982fe0",
+  "glb_sha256": "39b4af7b828c6267512210603ad679b663e99cde2fe9d5e6b7f243aecf4e621b",
   "dims_sha256": "9aed569e44092b8d03a0970f633f449f282920b7f54920856d90d4daa54465b4",
   "footprint_local_en": [
     [
@@ -25,15 +25,17 @@
     ]
   ],
   "tris": [
-    608,
-    293,
+    620,
+    305,
     16
   ],
   "materials": [
+    "brick_red",
     "fence_anthracite",
     "fieldstone_plinth",
-    "korycin_belfry_tiles",
     "plaster_light",
-    "wood_planks_weathered"
+    "roof_cement_grey",
+    "roof_tiles_red",
+    "wood_planks_stain"
   ]
 }

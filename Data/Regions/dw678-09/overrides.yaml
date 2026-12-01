@@ -14,6 +14,7 @@ overrides:
       barrier: wbeam
       barrier_at_kerb: true
       join_urban_walk: true
+      walk_joint_on_grade: true  # The transition on the abutment fill belongs to the terrain footprint.
       lamps: false  # No poles identifiable on the deck in the references.
   - id: dw678-bokiny-cycle-deck
     kind: cycleway

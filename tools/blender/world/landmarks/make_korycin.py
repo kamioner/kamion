@@ -13,7 +13,7 @@ LANDMARKS = REPO / "art-source/world/landmarks"
 ORIGIN = np.array([771851, 626943])
 BRICK, TRIM, ROOF, IRON, GLASS, STONE, WOOD, TILES = (
     "korycin_brick", "plaster_light", "korycin_roof_zinc", "fence_anthracite", "glass",
-    "fieldstone_plinth", "wood_planks_weathered", "korycin_belfry_tiles",
+    "fieldstone_plinth", "wood_planks_stain", "roof_cement_grey",
 )
 
 
@@ -180,16 +180,16 @@ def church(mesh, d, level, outline):
         a, b = sorted((side * 5.31, side * 15.36))
         box(mesh, 43.26, 50.07, a, b, -.5, 6.42, BRICK)
         gable_roof(mesh, 43.26, 50.07, a, b, 6.42, 9.65, rotate=True)
-        a, b = sorted((side * 9.35, side * 12.76))
-        box(mesh, .02, 6.51, a, b, -.5, 7.77, BRICK)
-        gable_roof(mesh, .02, 6.51, a, b, 7.77, 9.25, rotate=True)
+        a, b = sorted((side * 9.35, side * 13.44))
+        box(mesh, -.68, 6.51, a, b, -.5, 7.77, BRICK)
+        gable_roof(mesh, -.68, 6.51, a, b, 7.77, 9.25, rotate=True)
     spire(mesh, 33.65, 0, ridge-.06, 29.25, .65, level, sides=4)
     if distant:
         return
     cross(mesh, 33.65, 0, 29.25, 30.05, .26)
     front = panel(-.36, 0, -1, 0)
     # Tall flat facade with crow-stepped gable, three portals, plinth and traceried rose.
-    for j, z in enumerate((16.2, 17.2, 18.22, 19.2)):
+    for j, z in enumerate((16.45, 17.45, 18.42, 19.40)):
         half = 4.12-j*.91
         box(mesh, -.35, 5.88, -half, half, eave-.15, z, BRICK)
         if fine:
@@ -212,12 +212,12 @@ def church(mesh, d, level, outline):
                 TRIM if abs(u) < 4 else GLASS, mullion=abs(u) > 4)
     for u in (-3.04, -1.47, 0, 1.47, 3.04):
         # The stepped crown sits .04 m in front of the main facade.
-        opening(mesh, panel(-.35, 0, -1, 0), u, 14.75, 16.0 if abs(u) < 2 else 15.35,
+        opening(mesh, panel(-.35, 0, -1, 0), u, 14.53, 16.44 if abs(u) < 2 else 15.62,
                 .34, .60 if abs(u) < 2 else .38, fine, GLASS if abs(u) < 2 else TRIM)
     if fine:
         for u in (-11.55, 11.55):
-            opening(mesh, panel(.01, 0, -1, 0), u, 4.34, 5.04, .50, .72, True)
-            opening(mesh, panel(.01, 0, -1, 0), u, .88, 2.00, .29, .45, True)
+            opening(mesh, panel(-.68, 0, -1, 0), u, 4.34, 5.04, .50, .72, True)
+            opening(mesh, panel(-.68, 0, -1, 0), u, .88, 2.00, .29, .45, True)
         for step in range(3):
             box(mesh, -.69-(3-step)*.36, -.20, -9.1, 9.1, -.65, .10+step*.12, STONE)
     for side in (-1, 1):
@@ -292,7 +292,8 @@ def belfry(mesh, d, level, outline):
         steps = 10 if fine else 6
         for dx, dy, depth, width in ((1, 0, x, y), (-1, 0, x, y), (0, 1, y, x), (0, -1, y, x)):
             view = panel(depth*dx, depth*dy, dx, dy)
-            inner = round_arch(.93, 6.91, steps)
+            spring = 6.60
+            inner = round_arch(.93, spring, steps)
             for sign in (-1, 1):
                 a, b = sorted((sign*.93, sign*width))
                 mesh.face([view(u, z) for u, z in ((a, 4.02), (b, 4.02), (b, eave), (a, eave))], STONE)
@@ -300,7 +301,7 @@ def belfry(mesh, d, level, outline):
             for a, b in zip(inner, inner[1:]):
                 mesh.face([view(*b), view(*a), view(a[0], eave), view(b[0], eave)], STONE)
             rim = [(inner[-1][0], floor), (inner[0][0], floor), *inner]
-            outer = [(u * 1.29, floor-.23 if z == floor else z+.20*(z-6.91)/.93)
+            outer = [(u * 1.29, floor-.23 if z == floor else z+.20*(z-spring)/.93)
                      for u, z in rim]
             ring_face(mesh, view, rim, outer, TRIM, .045)
             for j, p in enumerate(rim):
@@ -320,8 +321,10 @@ def belfry(mesh, d, level, outline):
                     niche = [(-.45, 4.10), (.45, 4.10), *round_arch(.45, 4.35, 6)]
                     niche_rim = [(u*1.2, z+.10*(z-4.1)/.70) for u, z in niche]
                     ring_face(mesh, view, niche, niche_rim, TRIM, .094)
-                    mesh.face([view(*p, .051) for p in niche], WOOD)
-        box(mesh, -x-.11, x+.11, -y-.11, y+.11, 3.96, 4.10, TILES)
+                    mesh.face([view(*p, .051) for p in niche], "brick_red")
+        lower = rect(-x-.17, x+.17, -y-.17, y+.17)
+        upper = rect(-x+.01, x-.01, -y+.01, y-.01)
+        mesh.extrude([(*p, 3.95) for p in lower], [(*p, 4.14) for p in upper], "roof_tiles_red")
         if fine:
             # Bell and timber yoke visible through the opposite arches.
             rings(mesh, [(0, 0, h, r) for h, r in ((5.63, .69), (5.76, .68), (6.16, .40), (6.66, .32), (6.82, .22))],
@@ -329,6 +332,8 @@ def belfry(mesh, d, level, outline):
             beam(mesh, (-2.9, 0, 6.92), (2.9, 0, 6.92), .28, WOOD)
             beam(mesh, (0, 0, 5.45), (0, 0, 6.14), .12, IRON, sides=4)
     plan = rect(-x-.29, x+.29, -y-.29, y+.29)
+    if level < 2:
+        mesh.extrude([(*p, eave-.16) for p in plan], [(*p, eave) for p in plan], IRON)
     for i, a in enumerate(plan):
         b = plan[(i+1) % len(plan)]
         mesh.face([(*a, eave), (*b, eave), (0, 0, ridge)], TILES)

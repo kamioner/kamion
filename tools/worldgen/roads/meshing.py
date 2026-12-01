@@ -378,7 +378,8 @@ def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse):
         # rural/urban mix (e.g. a bridge on a rural road): one strip per run of the same profile family,
         # sharing the boundary station so the strips meet
         cuts = [0] + [i for i in range(1, len(kl)) if kl[i] != kl[i - 1]] + [len(kl)]
-        join_bridge = bridge_style(c).get("join_urban_walk")
+        style = bridge_style(c)
+        join_bridge = style.get("join_urban_walk")
         for r, (a, b) in enumerate(zip(cuts, cuts[1:])):
             lo, hi = max(0, a - 1) if r else a, b
             sl = slice(lo, hi)
@@ -386,7 +387,8 @@ def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse):
             if r and join_bridge and {kl[a - 1], kl[a]} == {(URBAN, False), (BRIDGE, False)}:
                 pair = slice(a - 1, a + 1)
                 _join_bridge_walk(buf, G[pair], N[pair] * sgn, zg[pair], params[pair],
-                                  driveway[pair], side == "R", coarse, f"{c.id}:{side}:walk_joint")
+                                  driveway[pair], side == "R", coarse, f"{c.id}:{side}:walk_joint",
+                                  on_grade=style.get("walk_joint_on_grade", False))
                 lo, sl = a, slice(a, hi)
             if kr == BRIDGE and kl[lo] != kl[a]:
                 # Never borrow a flush/shared-carriageway station into a raised
@@ -423,7 +425,7 @@ def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse):
                 br, coarse, c.id + ":" + side, noflange=nofl, capm=capm, driveway=driveway)
 
 
-def _join_bridge_walk(buf, gutter, out, z, params, driveway, flip, coarse, src):
+def _join_bridge_walk(buf, gutter, out, z, params, driveway, flip, coarse, src, *, on_grade=False):
     """Join the actual gutter, kerb and walk rows of an urban approach and a raised deck."""
     profiles = [_profile_rows(*p, coarse, ramp) for p, ramp in zip(params, driveway)]
     urban = next(i for i, p in enumerate(params) if p[0] == URBAN)
@@ -438,7 +440,8 @@ def _join_bridge_walk(buf, gutter, out, z, params, driveway, flip, coarse, src):
         mat = pair[urban][4]
         if coarse:
             mat = ("collision_asphalt", "collision_curb", "collision_curb", "collision_paving")[k]
-        buf.add("collision" if coarse else "bridge", mat, v, v[:, :2], grid_tris(2, 2, flip=flip), src=src)
+        layer = "collision" if coarse else ("road" if on_grade else "bridge")
+        buf.add(layer, mat, v, v[:, :2], grid_tris(2, 2, flip=flip), footprint=layer == "road", src=src)
 
 
 def _emit_verge(buf, G, OUT, zg, H, VW, kap_toward, hw, flip, src, footprint=False):
