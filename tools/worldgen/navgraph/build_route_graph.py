@@ -842,12 +842,19 @@ def _relation_ways(row: dict) -> list[int]:
     return out
 
 
-def read_pbf_restrictions(pbf: str) -> list[dict]:
-    """Single-pass read of all type=restriction / restriction:hgv relations in a .osm.pbf file."""
+def read_pbf_restrictions(pbf: str, *, parking_aisles: set[int] | None = None) -> list[dict]:
+    """Read turn relations and optionally collect parking aisle IDs from the same extract."""
     import osmium  # noqa: PLC0415  (only for the refresh)
 
     rows = []
-    for rel in osmium.FileProcessor(pbf, osmium.osm.RELATION):
+    entities = osmium.osm.RELATION
+    if parking_aisles is not None:
+        entities |= osmium.osm.WAY
+    for rel in osmium.FileProcessor(pbf, entities):
+        if rel.is_way():
+            if rel.tags.get("highway") == "service" and rel.tags.get("service") == "parking_aisle":
+                parking_aisles.add(rel.id)
+            continue
         row = parse_osm_restriction_relation(
             rel.id, dict(rel.tags), [(m.type, m.ref, m.role) for m in rel.members]
         )
@@ -881,8 +888,30 @@ def audit_unmapped(unmapped, rows, graph):
     return local, clipped
 
 
-def build_restrictions_doc(pbf_name: str, pbf_sha256: str, rows: list[dict]) -> dict:
-    return {
+def non_routable_restrictions(unmapped, rows, raw_graph, graph, parking_aisles):
+    """Resolve simple node-via restrictions whose manoeuvre cannot start or finish on the road graph."""
+    absent_aisles = set(parking_aisles) - {edge.get("osm_way") for g in (raw_graph, graph) for edge in g["edges"]}
+    if not absent_aisles:
+        return []
+    osm_nodes = {node["id"]: node.get("osm_node") for node in raw_graph["nodes"]}
+    approaches = {(edge.get("osm_way"), osm_nodes[node]) for edge in raw_graph["edges"]
+                  for node in (edge["from"], edge["to"])}
+    resolved = []
+    for row in rows:
+        if (row["id"] not in unmapped or row.get("via_node") is None or
+                row.get("from_ways") or row.get("to_ways") or row.get("via_is_way") or row.get("via_ways")):
+            continue
+        via, source, target = row["via_node"], row.get("from_way"), row.get("to_way")
+        kind = row.get("restriction", "")
+        # A missing only_* target can still prohibit turns from a drivable source.
+        if (source in absent_aisles and (target, via) in approaches and kind.startswith(("no_", "only_")) or
+                target in absent_aisles and (source, via) in approaches and kind.startswith("no_")):
+            resolved.append(row["id"])
+    return resolved
+
+
+def build_restrictions_doc(pbf_name: str, pbf_sha256: str, rows: list[dict], parking_aisles=()) -> dict:
+    doc = {
         "schema": "truck-sim-pl/turn-restrictions/1",
         "source": pbf_name,
         "source_sha256": pbf_sha256,
@@ -891,11 +920,16 @@ def build_restrictions_doc(pbf_name: str, pbf_sha256: str, rows: list[dict]) -> 
                 "(UNVERIFIED): absence in OSM does not mean the turn is legal.",
         "restrictions": rows,
     }
+    member_aisles = sorted(set(parking_aisles).intersection(w for row in rows for w in _relation_ways(row)))
+    if member_aisles:
+        doc["parking_aisle_ways"] = member_aisles
+    return doc
 
 
 def refresh_restrictions(region_dir: str, graph: dict, pbf: str | None = None, *,
                          out_path: str | None = None,
-                         preloaded: tuple[str, str, list[dict]] | None = None) -> list[dict]:
+                         preloaded: tuple[str, str, list[dict]] | None = None,
+                         parking_aisles: set[int] | None = None) -> list[dict]:
     """Reads type=restriction relations touching the region's ways from the cached Geofabrik extract (pyosmium)."""
     if preloaded is not None:
         pbf_name, sha, all_rels = preloaded
@@ -903,9 +937,10 @@ def refresh_restrictions(region_dir: str, graph: dict, pbf: str | None = None, *
         pbf_path = _find_pbf(pbf)
         pbf_name = os.path.basename(pbf_path)
         sha = _file_sha256(pbf_path)
-        all_rels = read_pbf_restrictions(pbf_path)
+        parking_aisles = set()
+        all_rels = read_pbf_restrictions(pbf_path, parking_aisles=parking_aisles)
     rows = filter_restrictions_for_graph(all_rels, graph)
-    doc = build_restrictions_doc(pbf_name, sha, rows)
+    doc = build_restrictions_doc(pbf_name, sha, rows, parking_aisles or ())
     dest = out_path or os.path.join(region_dir, "turn_restrictions.json")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
@@ -924,32 +959,38 @@ def discover_regions() -> list[str]:
     )
 
 
-def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None) -> int:
+def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None, parking_aisles: set[int]) -> int:
     rdir = os.path.join(REPO, "Data", "Regions", region)
-    do_refresh = args.refresh_restrictions or args.restrictions_only
     rpath = (os.path.join(args.restrictions_out_dir, region, "turn_restrictions.json")
              if args.restrictions_out_dir else os.path.join(rdir, "turn_restrictions.json"))
     if args.restrictions_only:
         with open(os.path.join(rdir, "roads.graph.json"), encoding="utf-8") as f:
             raw_graph = json.load(f)
-        rows = refresh_restrictions(rdir, raw_graph, args.pbf, out_path=rpath, preloaded=preloaded)
+        rows = refresh_restrictions(rdir, raw_graph, args.pbf, out_path=rpath, preloaded=preloaded,
+                                    parking_aisles=parking_aisles)
         print(f"turn_restrictions {region}: {len(rows)} OSM relations -> {rpath}")
         return 0
     graph = load_graph(region)                 # ADR 0274: effective graph (authored carriageway splits)
-    if do_refresh:
-        rows = refresh_restrictions(rdir, graph, args.pbf, out_path=rpath, preloaded=preloaded)
-    elif os.path.exists(rpath):
-        rows = json.load(open(rpath, encoding="utf-8"))["restrictions"]
+    if args.refresh_restrictions:
+        refresh_restrictions(rdir, graph, args.pbf, out_path=rpath, preloaded=preloaded, parking_aisles=parking_aisles)
+    if os.path.exists(rpath):
+        with open(rpath, encoding="utf-8") as file:
+            doc = json.load(file)
     else:
-        rows = []
+        doc = {"restrictions": []}
         print("WARNING: no turn_restrictions.json - all turns treated as allowed (UNVERIFIED)")
+    rows = doc["restrictions"]
     origin = read_origin(rdir)
     axes = {} if args.no_carriageway_axis else load_carriageway_axes(region, graph)
     t = build(graph, origin, rows, axes, load_closed_edges(region, graph))
     if args.strict_restrictions:
         with open(os.path.join(rdir, "roads.graph.json"), encoding="utf-8") as file:
             raw_graph = json.load(file)
-        local, clipped = audit_unmapped(set(t["unmapped_restrictions"]), rows, raw_graph)
+        unmapped = set(t["unmapped_restrictions"])
+        non_routable = non_routable_restrictions(unmapped, rows, raw_graph, graph, doc.get("parking_aisle_ways", ()))
+        local, clipped = audit_unmapped(unmapped.difference(non_routable), rows, raw_graph)
+        if non_routable:
+            print(f"{region}: OSM restrictions on excluded parking aisles: {non_routable}")
         print(f"{region}: unmapped OSM restrictions: local={local}, clipped references={clipped}")
         if local:
             return 1
@@ -1007,11 +1048,13 @@ def main(argv=None) -> int:
         ap.error("specify exactly one of --region or --all")
     regions = discover_regions() if args.all else [args.region]
     preloaded = None
+    parking_aisles = set()
     if args.refresh_restrictions or args.restrictions_only:
         pbf_path = _find_pbf(args.pbf)
-        preloaded = (os.path.basename(pbf_path), _file_sha256(pbf_path), read_pbf_restrictions(pbf_path))
+        preloaded = (os.path.basename(pbf_path), _file_sha256(pbf_path),
+                     read_pbf_restrictions(pbf_path, parking_aisles=parking_aisles))
     for reg in regions:
-        rc = _run_region(reg, args, preloaded)
+        rc = _run_region(reg, args, preloaded, parking_aisles)
         if rc != 0:
             return rc
     return 0

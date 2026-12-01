@@ -105,7 +105,8 @@ def counties(tiles):
 def restrictions(tiles, compare=False):
     manifest = fetch_osm.load_manifest()
     pbf = ROOT / manifest["local_path"]
-    relations = krtg.read_pbf_restrictions(str(pbf)) if compare else None
+    parking_aisles = set()
+    relations = krtg.read_pbf_restrictions(str(pbf), parking_aisles=parking_aisles) if compare else None
     for tile in tiles:
         region = REGIONS / tile
         path = region / "turn_restrictions.json"
@@ -121,6 +122,10 @@ def restrictions(tiles, compare=False):
                 expected_ids = {row["id"] for row in expected}
                 raise ValueError(f"{tile}: zakazy różnią się od PBF i grafu. Brakujące {sorted(expected_ids - actual_ids)}, "
                                  f"nadmiarowe {sorted(actual_ids - expected_ids)}. Odśwież --restrictions-only --pbf {pbf}.")
+            if "parking_aisle_ways" in doc:
+                expected_aisles = krtg.build_restrictions_doc(pbf.name, manifest["sha256"], expected, parking_aisles)
+                if doc["parking_aisle_ways"] != expected_aisles.get("parking_aisle_ways"):
+                    raise ValueError(f"{tile}: alejki parkingowe relacji niezgodne z PBF")
 
 
 def adjacent(tiles):

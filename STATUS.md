@@ -1183,3 +1183,23 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - GIS 165/165 z czterema bramkami, ponowienie Grajewa 16/16, EditMode Win64 2/2. Slot heavy zwolniony. Raport i dowody w artifacts/codex-heroes-fix-s25.
 - GLB i położenia 16 instancji zgodne przed/po. Obejrzano archiwum High clear/overcast. Bieżący visual-qa pełnych kafli UNVERIFIED w limicie Unity do testów.
 - Następny krok lidera po integracji: `pwsh scripts/visual-qa.ps1 -Scene World_dk65-grajewo-23_High -BuildTarget Win64 -Pc -Tier High -Lighting clear` oraz analogicznie dla overcast pod slotem heavy.
+
+## codex-w20-krtg-s25 · reprodukcja offline
+- Ścisły audyt zwrócił kod 1. Trzy relacje mają węzły via w kaflu, ale brakuje dróg 602250582 i 229332867. Dwie dalsze relacje raportowane jako obcięte.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w20-krtg-s25/inspect_osm.py`.
+
+## codex-w20-krtg-s25 · przyczyna z przypiętego PBF
+- W PBF drogi 602250582 i 229332867 mają `highway=service` i `service=parking_aisle`. `roadgraph.build` celowo wyklucza tę klasę. Dwa pozostałe węzły via leżą poza bbox. Odtworzone z tego samego SHA-256 co katalog relacji.
+- Następny krok po wdrożeniu metadanych: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/navgraph/build_route_graph.py --region bialystok-krywlany --restrictions-only --pbf Data/raw/osm/podlaskie-261108.osm.pbf`.
+
+## codex-w20-krtg-s25 · poprawka generatora i audytu
+- Regeneracja zachowała 19 relacji i dodała identyfikatory dwóch alejek z tego samego PBF. Audyt wymaga nieobecności alejki w obu grafach oraz dojazdu drugim członkiem do via. Preflight porównuje metadane z PBF.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/navgraph/build_route_graph.py --region bialystok-krywlany --strict-restrictions --out-dir artifacts/codex-w20-krtg-s25/after`.
+
+## codex-w20-krtg-s25 · audyt przeszedł
+- Ścisły KRTG i preflight z `--compare` mają kod 0. KRTG sprzed i po zmianie ma po 41 130 B i identyczny SHA-256. W przebiegu zbiorczym 242/243, test odtwarzalności grafu industrial-c przechodzi samodzielnie przed poprawką i po niej.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz osobny przebieg testów nawigacji.
+
+## codex-w20-krtg-s25 · odbiór i przekazanie
+- Budżety 69/69. Nawigacja i preflight 173 zdane, jeden błąd odtwarzalności industrial-c, odtworzony w tym samym przebiegu na bazie (172 zdane, ten sam błąd). Obejrzano archiwalne PNG High clear i overcast. WYNIKI.md w głównym katalogu dowodów zadania.
+- Następny krok lidera po przeniesieniu commitów na falę 20, w jej worktree: `pwsh -NoProfile -File .\artifacts\regen-wave-20-s25\chain.ps1`.
