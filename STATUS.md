@@ -879,3 +879,6 @@ Następny krok: Select-String -Path artifacts/codex-hillramp-s25/build-win.log -
 
 Build Win64 -noWorld dla Boot i DrivingLab utworzył Kamion.exe. Ostrzeżenie 500 units: 0 wystąpień. Raport Unity: Succeeded, errors=2, warnings=10.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Budżety GIS 63/63. Dwa błędy pierwszego buildu wskazują brak wygenerowanego TRAKT; źródłowy FBX jest w worktree, więc zostanie odtworzony prefab do powtórki walidacji.
+Następny krok: . ./scripts/env.ps1; Invoke-UnityBatch -LogFile artifacts/codex-hillramp-s25/truck-build.log -Arguments @('-executeMethod','Game.Editor.Setup.TruckAssetBuilder.BuildBatch') -BuildTarget Win64
