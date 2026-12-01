@@ -3,7 +3,7 @@
   "balconies": 0,
   "dock_facades": [],
   "docks": 0,
-  "facade_signs": 20,
+  "facade_signs": 19,
   "frontage_props": [],
   "frontages": 0,
   "hall_wall_runoff_tris": {
@@ -32,7 +32,7 @@
   },
   "roofs_other": {},
   "subtypes": {
-   "biurowiec": 23,
+   "biurowiec": 22,
    "dom": 26,
    "gospodarczy": 54,
    "pawilon": 5,
@@ -40,8 +40,9 @@
   },
   "typologies": {
    "block": 1,
+   "hero_asset": 1,
    "house": 26,
-   "office": 28,
+   "office": 27,
    "roof": 2,
    "shed": 54
   },
@@ -3148,31 +3149,31 @@
    },
    "cones": 0,
    "containers": 0,
-   "coupled": 20,
+   "coupled": 22,
    "dock_trailers": 0,
    "pallets": 0,
    "parking": {
-    "bays": 853,
+    "bays": 843,
     "body_share": {
      "estate": 0.207,
-     "hatch": 0.312,
-     "sedan": 0.127,
-     "suv": 0.233,
-     "van": 0.121
+     "hatch": 0.301,
+     "sedan": 0.136,
+     "suv": 0.243,
+     "van": 0.112
     },
-    "cars": 518,
-    "oil_stains": 301,
-    "reversed_share": 0.104,
-    "vans": 71
+    "cars": 522,
+    "oil_stains": 298,
+    "reversed_share": 0.105,
+    "vans": 66
    },
    "skips": 0,
-   "solo_tractors": 38,
-   "stall_lines": 199,
+   "solo_tractors": 37,
+   "stall_lines": 201,
    "start_view_vehicles_skipped": 0,
    "tyre_scrub_shapes": {},
    "tyre_scrub_tracks": 0,
    "yard_drains": 49,
-   "yard_trailers": 93
+   "yard_trailers": 95
   },
   "limit_signs": {
    "placed": {},
@@ -3404,8 +3405,17 @@
   "power_lines": 20,
   "power_supports_added": 86,
   "props_off_carriageway": {
-   "moved": 3,
-   "removed": [],
+   "moved": 2,
+   "removed": [
+    {
+     "at": [
+      307.3,
+      -945.6
+     ],
+     "p": "sign_post",
+     "src": "rule:maxspeed:c:w251431129:2315329199-2315329178"
+    }
+   ],
    "still_on_road": 0
   },
   "props_on_level_carriageway": {
@@ -3430,15 +3440,6 @@
     "offset_m": 9.8,
     "s_m": 30.0,
     "src": "rule:maxspeed:c:w251431119:2576499082-2315329199"
-   },
-   {
-    "code": "B-33_120",
-    "e": 307.048,
-    "faces_route_driver": true,
-    "n": -943.537,
-    "offset_m": 9.3,
-    "s_m": 751.4,
-    "src": "rule:maxspeed:c:w251431129:2315329199-2315329178"
    }
   ],
   "signal_approaches": 0,
@@ -3462,7 +3463,7 @@
     "old_or_unknown_parts": 433
    },
    "stale": [],
-   "traffic_oil_parts": 331
+   "traffic_oil_parts": 328
   }
  },
  "garden_canopies": {
@@ -3699,7 +3700,43 @@
   "stale": []
  },
  "hero_buildings": {
-  "applied": [],
+  "applied": [
+   {
+    "anchor": [
+     970.918,
+     -829.736,
+     143.501
+    ],
+    "asset": "radule_church",
+    "buildings": [
+     "bdot:2C9A9AB4-4564-0F0D-E053-CA2BA8C04DCD"
+    ],
+    "confidence": {
+     "facades": "Commons photos from S8; detail on the south side UNVERIFIED",
+     "plan_and_heights": "BDOT10k and GUGiK LoD2; open bell tower height WORKING_VALUE"
+    },
+    "fence_collision_boxes": 0,
+    "glb_sha256": "fdbe05a32579e46efd3d6d3d4a0843dc762c426475876d63a4565199640ccb01",
+    "id": "radule-church-s25",
+    "materials": [
+     "chimney_brick",
+     "glass",
+     "hall_flashing",
+     "plinth_grey",
+     "radule_lantern_glass",
+     "radule_lime",
+     "radule_ochre",
+     "radule_patina",
+     "radule_sheet"
+    ],
+    "prototype": "landmark_radule_church",
+    "spec_sha256": "880b22f628c44e60ada7408cd5e3dbd4ba62c130c0b1e88ad4702dd7b69ea544",
+    "tris": {
+     "lod0": 1489,
+     "lod1": 995
+    }
+   }
+  ],
   "stale": []
  },
  "hero_depots": {
@@ -3710,50 +3747,50 @@
   "frame_estimate": [
    {
     "by_category_high": {
-     "buildings": 15065,
+     "buildings": 10217,
      "forest_hlod": 23225,
      "furniture": 18836,
-     "props": 24439,
-     "roads": 132770,
+     "props": 25420,
+     "roads": 132851,
      "terrain": 748314,
      "trees_lod1": 638,
      "trees_lod2": 4266,
      "water": 15908
     },
     "by_category_low": {
-     "buildings": 2930,
+     "buildings": 2564,
      "forest_hlod": 9232,
      "furniture": 9645,
-     "props": 11297,
-     "roads": 132770,
+     "props": 12292,
+     "roads": 132851,
      "terrain": 192805,
      "trees_lod2": 442,
      "water": 0
     },
     "camera": "route_s0164",
-    "materials_high": 76,
-    "materials_low": 76,
-    "tris_high": 983461,
-    "tris_low": 359121
+    "materials_high": 75,
+    "materials_low": 75,
+    "tris_high": 979675,
+    "tris_low": 359831
    },
    {
     "by_category_high": {
      "buildings": 10012,
      "forest_hlod": 15467,
      "furniture": 11230,
-     "props": 28305,
-     "roads": 100342,
-     "terrain": 459007,
+     "props": 28199,
+     "roads": 100423,
+     "terrain": 458921,
      "trees_lod1": 23898,
      "trees_lod2": 3966,
-     "water": 17203
+     "water": 17023
     },
     "by_category_low": {
      "buildings": 1858,
      "forest_hlod": 6665,
      "furniture": 4648,
      "props": 20329,
-     "roads": 100342,
+     "roads": 100423,
      "terrain": 120562,
      "trees_lod2": 1026,
      "water": 0
@@ -3761,35 +3798,35 @@
     "camera": "route_s0491",
     "materials_high": 72,
     "materials_low": 72,
-    "tris_high": 669430,
-    "tris_low": 255430
+    "tris_high": 669139,
+    "tris_low": 255511
    },
    {
     "by_category_high": {
      "buildings": 5726,
      "forest_hlod": 11495,
      "furniture": 5602,
-     "props": 143026,
-     "roads": 65406,
-     "terrain": 387529,
+     "props": 146106,
+     "roads": 65735,
+     "terrain": 387443,
      "trees_lod2": 1578,
-     "water": 5672
+     "water": 5492
     },
     "by_category_low": {
      "buildings": 1148,
      "forest_hlod": 3485,
      "furniture": 2156,
-     "props": 68264,
-     "roads": 65406,
-     "terrain": 101936,
+     "props": 66854,
+     "roads": 65735,
+     "terrain": 101850,
      "trees_lod2": 468,
      "water": 0
     },
     "camera": "route_s0818",
     "materials_high": 62,
     "materials_low": 62,
-    "tris_high": 626034,
-    "tris_low": 242863
+    "tris_high": 629177,
+    "tris_low": 241696
    }
   ],
   "lod_policy": {
@@ -3940,8 +3977,8 @@
     "materials": 29,
     "trees": 2979,
     "tris_forest_hlod": 1743,
-    "tris_high_static": 140249,
-    "tris_low_static": 37167
+    "tris_high_static": 140250,
+    "tris_low_static": 37168
    },
    {
     "chunk": "1_1",
@@ -4206,21 +4243,21 @@
    },
    {
     "chunk": "4_6",
-    "instances": 1765,
+    "instances": 1788,
     "materials": 14,
     "trees": 1537,
     "tris_forest_hlod": 1233,
-    "tris_high_static": 143750,
-    "tris_low_static": 42374
+    "tris_high_static": 143502,
+    "tris_low_static": 42126
    },
    {
     "chunk": "4_7",
-    "instances": 509,
+    "instances": 489,
     "materials": 38,
     "trees": 10,
     "tris_forest_hlod": 0,
-    "tris_high_static": 174125,
-    "tris_low_static": 68921
+    "tris_high_static": 174370,
+    "tris_low_static": 69166
    },
    {
     "chunk": "5_0",
@@ -4287,12 +4324,12 @@
    },
    {
     "chunk": "5_7",
-    "instances": 3705,
+    "instances": 3702,
     "materials": 41,
     "trees": 3601,
     "tris_forest_hlod": 1562,
-    "tris_high_static": 162783,
-    "tris_low_static": 60657
+    "tris_high_static": 162781,
+    "tris_low_static": 60655
    },
    {
     "chunk": "6_0",
@@ -4432,11 +4469,11 @@
    {
     "chunk": "7_7",
     "instances": 85,
-    "materials": 46,
+    "materials": 43,
     "trees": 29,
     "tris_forest_hlod": 0,
-    "tris_high_static": 157806,
-    "tris_low_static": 50733
+    "tris_high_static": 152958,
+    "tris_low_static": 50367
    }
   ]
  },
@@ -4449,7 +4486,7 @@
  "paved_m2_by_material": {
   "cycle_asphalt": 1656,
   "sidewalk_paving": 502,
-  "yard_asphalt": 41055,
+  "yard_asphalt": 41060,
   "yard_concrete": 1566
  },
  "paved_m2_by_source": {
@@ -4459,7 +4496,7 @@
   ],
   "bdot10k_PTPL": [
    3,
-   39167.7
+   39172.0
   ],
   "bdot10k_SKRP": [
    4,
@@ -4985,7 +5022,7 @@
      "kerbed": true,
      "q": [
       -28.41,
-      -196.17
+      -196.18
      ],
      "walk": "curb_concrete"
     },
@@ -5457,7 +5494,7 @@
    "b_mean_before": 0.6247,
    "b_std_after": 0.2246,
    "b_std_before": 0.2612,
-   "cells_m2": 2085117,
+   "cells_m2": 2085115,
    "encoding": "COLOR_0.b flag (0.00 grassland, 1.00 arable), mosaic per pixel (ADR 0298 / 0334 r3)",
    "garden_b_mean_after": 0.2676,
    "garden_b_mean_before": 0.6022,
