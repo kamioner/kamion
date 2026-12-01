@@ -46,12 +46,22 @@ def audit(stage, data, tiles=None, regions=links.REGIONS):
     plan = regions.parent / f"Plans/d67-etap{stage}/szwy.csv"
     groups = defaultdict(list)
     for row in rows(plan):
+        direction = row.get("kierunek", "")
         points = [tuple(map(float, s.split())) for s in row["przecięcia_EPSG2180"].split("/")]
-        groups[row.get("korytarz", str(stage))].append((row["z"], row["do"], points))
+        if direction:
+            point = tuple(map(float, row["punkt_kierunku_EPSG2180"].split()))
+            if direction not in ("tam", "powrot") or point not in points:
+                raise ValueError(f"Etap {stage}: błędny kierunek lub punkt kierunku szwu")
+            points = [point]
+        groups[row.get("korytarz", str(stage)), direction].append((row["z"], row["do"], points))
     if not groups:
         raise ValueError(f"Etap {stage}: szwy.csv bez przejść")
+    for (name, direction), expected in groups.items():
+        if direction:
+            if (name, "") in groups or any((name, d) not in groups for d in ("tam", "powrot")):
+                raise ValueError(f"Etap {stage}, {name}: wymagane dwa jawne kierunki")
     if stage == 1:  # Existing wave 19 acceptance contract.
-        for name, expected in groups.items():
+        for (name, _), expected in groups.items():
             path = [(a, b) for a, b, _ in expected]
             for corridor in data["corridors"]:
                 joins = [(j["from"], j["to"]) if len(j["side"]) == 1 and 0 <= j["gapM"] <= tg.PORTAL_TOL_M
@@ -62,9 +72,9 @@ def audit(stage, data, tiles=None, regions=links.REGIONS):
                 raise ValueError(f"Etap 1, {name}: brak przejazdu zgodnego z szwy.csv")
         return
     tiles = tiles if tiles is not None else {t["id"]: t for t in tg.load_tiles(regions)}
-    for expected in groups.values():
+    for (_, explicit_direction), expected in groups.items():
         reverse = [(b, a, point) for a, b, point in reversed(expected)]
-        for direction in (expected, reverse):
+        for direction in ((expected,) if explicit_direction else (expected, reverse)):
             wanted = [(a, b) for a, b, _ in direction]
             for corridor in data["corridors"]:
                 if corridor["missing"]:

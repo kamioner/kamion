@@ -1,4 +1,4 @@
-# Wspólna kolejka fal 20–24, ze wspólną blokadą dla cache i derived.
+# Wspólna kolejka fal regionalnych, ze wspólną blokadą dla cache i derived.
 function Enter-RegionalWave {
     Initialize-WaveRuntime
     $folder = "$mainRoot/artifacts/locks"
@@ -128,7 +128,7 @@ function Invoke-RegionalPrepare([switch]$CheckAnchorTerrain) {
     try {
         if ($CheckAnchorTerrain) { Assert-WaveTerrain $anchors }
         Assert-WaveDisk 'prepare'
-        $selected = if ($pilotTiles.Count) { $pilotTiles } else { $tiles }
+        $selected = if ($pilotTiles.Count) { $pilotTiles } else { $tiles + @($updatedAnchors | Where-Object { $_ }) }
         foreach ($id in $anchors) {
             if (Test-Path -LiteralPath "$stateDir/tiles/$id.rebuilding-anchor") {
                 throw "Przerwany zapis kotwicy $id. Wznów chain z zapisaną bazą."
@@ -225,6 +225,9 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand, [switch]$Check
         foreach ($id in $Selected) {
             Assert-WaveDisk 'build_region' $id
             $log = "$evidenceDir/logs/build-$id.log"
+            if ($id -in $anchors) {
+                Set-WaveStamp "$stateDir/tiles/$id.rebuilding-anchor" 'pending'
+            }
             Invoke-WithHeavySlot $waveName $log {
                 Invoke-WaveStep 'build_region' $python @('tools/worldgen/build_region.py','--region',$id,'--offline-index') $log
             }
@@ -356,7 +359,7 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
         $catalog = "$waveRoot/game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json"
         $catalogBytes = [IO.File]::ReadAllBytes($catalog)
         $accepted = (Get-Content -LiteralPath $catalog -Raw | ConvertFrom-Json).regions.stage
-        $stages = @(($accepted + $dependencyStages + $stage) | Where-Object { $_ -in (1..6) } | Sort-Object -Unique)
+        $stages = @(($accepted + $dependencyStages + $stage) | Where-Object { $_ -in (1..7) } | Sort-Object -Unique)
         $stagedLinks = "$staging/route_links.json"
         $stagedGraph = "$staging/tile_graph.json"
         Invoke-WaveStep 'linki tras' $python @('-m','tools.worldgen.streaming.route_links','--out',$stagedLinks) $log

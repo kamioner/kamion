@@ -1231,3 +1231,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap7-plan-s25 · źródła GUGiK
 - Pozyskano dwa arkusze (78 279 434 B), zweryfikowano pozostałe pliki z cache i paczki. Maska NMT (rdzeń + 32 m) i ORTO (rdzeń) ma 0 braków w 9/9 kafli. ORTO 0,25 m z 2024 r.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7/plan.py`.
+
+## codex-etap7-plan-s25 · plan przestrzenny
+- Zakaz skrętu OSM 12093940 skorygował przebieg przez węzeł Choroszcz. Zmierzono 13,340 km tam i 12,795 km z powrotem. Zaplanowano 18 ścieżek dla 18 wizyt, odblokowano 5 unikalnych ways w kotwicach i usunięto ich osie z placu budowy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap7.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

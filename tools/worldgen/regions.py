@@ -1288,6 +1288,19 @@ REGIONS: dict[str, Region] = {
         status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-3,24))",
     ),
     # Koniec DW670 etap 6
+    # Fala 25: Białystok Zachód – Dobrzyniewo – Krynice, siatka ADR 0203.
+    "s19-krynice-01": Region(
+        id="s19-krynice-01", title="S19 — na północ od Fast", candidate="L_s19_etap7",
+        bbox=(768779.0, 599295.0, 770827.0, 601343.0), origin=(769803.0, 600319.0),
+        teryt_powiat="2002",
+        status="WORKING_ASSUMPTION (etap 7, ADR 0203, komórka (-4,2))",
+    ),
+    "s19-krynice-02": Region(
+        id="s19-krynice-02", title="S19 — węzeł Dobrzyniewo", candidate="L_s19_etap7",
+        bbox=(768779.0, 601343.0, 770827.0, 603391.0), origin=(769803.0, 602367.0),
+        teryt_powiat="2002",
+        status="WORKING_ASSUMPTION (etap 7, ADR 0203, komórka (-4,3))",
+    ),
 }
 
 TILE_SIZE_M = 2048.0
