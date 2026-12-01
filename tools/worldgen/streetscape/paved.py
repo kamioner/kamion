@@ -409,7 +409,7 @@ def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surfac
         V = np.column_stack([P, Z])
         T = inv.ravel().reshape(-1, 3)
         if sample is not None:
-            a, b, c = V[T]
+            a, b, c = V[T].transpose(1, 0, 2)
             T = T[np.cross(b - a, c - a)[:, 2] > 2e-6]
         if item.get("uv_frame") is not None:           # ADR 0325: authored frame (pattern anchored in the world)
             ox, oy, a = item["uv_frame"]

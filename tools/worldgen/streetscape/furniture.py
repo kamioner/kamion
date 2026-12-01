@@ -1701,7 +1701,7 @@ def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=No
             else:
                 for sub in cut_by(part, ramp_cut):
                     if int(f["osm_way"]) in cutting_walls:
-                        cutting_wall(lin, lin.dens(sub.simplify(0.05), 1.0), key, bank)
+                        cutting_wall(lin, lin.dens(sub.simplify(0.05), 2.0), key, bank)
                     else:
                         retaining(lin, lin.dens(sub, 2.0), key)
                     n["retaining_m"] += sub.length
@@ -1774,9 +1774,10 @@ def cutting_wall(lin, P, key, bank):
     T = grid_tris(len(P), 2, flip=True)
     # At a hairpin even a short averaged offset can collapse. Keep only the
     # upward triangles of the coping; the vertical faces have their own winding.
-    a, b, c = cap[T]
+    a, b, c = cap[T].transpose(1, 0, 2)
     T = T[np.cross(b - a, c - a)[:, 2] > 1e-8]
-    lin.buf.add("furniture", mat, cap, uv, T, src=key)
+    lin.buf.add("furniture", mat, cap, uv, T, src=key,
+                UV1=np.column_stack([uv[:, 0], np.zeros(len(cap))]))
     collision = np.stack([np.column_stack([P, foot]), np.column_stack([P, top])], axis=1).reshape(-1, 3)
     T = grid_tris(len(P), 2)
     lin.buf.add("collision", "collision_fence", collision, collision[:, :2], np.concatenate([T, T[:, ::-1]]), src=key)

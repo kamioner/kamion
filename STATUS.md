@@ -1191,3 +1191,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-dw669-wall-s25 · korekta generatora
 - Dodano stopę muru i siatkę wysokości chodnika/DDR dla jawnych źródeł DW669; beton ADR 0338 z UV w metrach; rzut triplanarny albedo dla stromego terenu.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_dw669_cuttings.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-dw669-wall-s25 · bramki GIS
+- Poprawiono rozpakowanie osi tablic trójkątów i jawnie wyłączono zacieki na oczepie. Zachowano próbkowanie murów co 2 m. Cztery wskazane pliki i trzy nowe przypadki przeszły razem (72/72).
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-dw669-wall-s25/replay_cutting.py` i zapis `WYNIKI.md`.

@@ -64,13 +64,16 @@ def test_cutting_wall_outward_winding_and_metre_uvs():
     assert materials.M[right.mat]["texture_set"] == "retaining_wall_cast"
     texture = spec["sets"]["retaining_wall_cast"]
     assert right.mat in texture["slots"]
-    assert texture["tile_m"] == [12, 8]
+    px_per_m = np.asarray(texture["files"]["High"]["res"]) / texture["tile_m"]
+    assert np.max(px_per_m) / np.min(px_per_m) < 1.01
     for face, direction in ((right, -1), (left, 1)):
         cross = _normals(face)
         assert np.all(cross[:, 1] * direction > 0)
         assert np.allclose(cross[:, 2], 0)
         assert np.allclose(face.UV[1::2, 1], np.diff(face.V[:, 2].reshape(-1, 2), axis=1)[:, 0])
         assert np.allclose(np.diff(face.UV[::2, 0]), np.linalg.norm(np.diff(face.V[::2, :2], axis=0), axis=1))
+        texture_pixels = np.diff(face.UV[::2, 0]) * px_per_m[0]
+        assert np.allclose(texture_pixels / np.linalg.norm(np.diff(face.V[::2, :2], axis=0), axis=1), px_per_m[0])
         assert np.all(face.UV1[1::2, 1] == 1)
     assert np.all(_normals(cap)[:, 2] > 0)
     assert collision.layer == "collision"
