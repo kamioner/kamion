@@ -1542,6 +1542,7 @@ HERO_LOD_ENDS = {
     "landmark_grajewo_square": (45.0, 160.0),
     "landmark_korycin_church": (95.0, 320.0, 20000.0),
     "landmark_korycin_belfry": (60.0, 220.0, 450.0),
+    "landmark_suchowola_": (85.0, 300.0, 20000.0),
 }
 
 

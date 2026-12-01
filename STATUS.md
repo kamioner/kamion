@@ -1097,3 +1097,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suchowola-s25 · pomiar
 - Wyodrębniono obrys BDOT10k i powierzchnie LoD2 kościoła. LoD1 ma 15,58 m, kalenica nawy 19,14 m, wierzchołki LoD2 30,43 i 30,57 m. Zdjęcia pokazują wyższe murowane trzony wież niż powierzchnie surowego LoD2.
 - Następny krok po opracowaniu bryły: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/make_suchowola.py`.
+
+## codex-hero-suchowola-s25 · assety i rejestracja
+- Zarejestrowano kościół (449/214/95 trójkątów) i Łuk Papieski (2352/1008/176) na dw670-20. Podgląd GIS zachował 416 trójkątów kolizji kościoła. W 389 próbkach NMPT głaz nigdy nie miał prześwitu.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.

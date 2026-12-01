@@ -46,8 +46,14 @@ public static class GrajewoPreview
             beforeNodes: new[] { "before" });
     }
 
+    public static void RunSuchowola()
+    {
+        RunSite("artifacts/codex-hero-suchowola-s25", "Suchowola", "dw670-20", Array.Empty<string>(),
+            beforeNodes: new[] { "baseline" }, farClip: 3000f);
+    }
+
     static void RunSite(string artifact, string siteName, string regionId, string[] afterNodes,
-                        bool[] variants = null, string[] beforeNodes = null)
+                        bool[] variants = null, string[] beforeNodes = null, float farClip = 500f)
     {
         string root = EditorTools.RepoRoot;
         string materials = Path.Combine(root, artifact, "preview-materials.json");
@@ -64,7 +70,7 @@ public static class GrajewoPreview
         {
             string tag = after ? "after" : "before";
             string scene = $"{siteName}_{stamp}_{tag}";
-            Build(scene, stage, site, catalog, siteName, regionId, after ? afterNodes : beforeNodes, after);
+            Build(scene, stage, site, catalog, siteName, regionId, after ? afterNodes : beforeNodes, after, farClip);
             foreach (string preset in new[] { "clear", "overcast" })
                 total += VisualQaRunner.Render(scene, 1280, 720, "High", Path.Combine(root, artifact, "unity", tag, preset), preset);
         }
@@ -75,7 +81,7 @@ public static class GrajewoPreview
     }
 
     static void Build(string name, GlbReader stage, Site site, Dictionary<string, object> catalog, string siteName,
-                      string regionId, string[] nodes, bool after)
+                      string regionId, string[] nodes, bool after, float farClip)
     {
         string dir = $"Assets/_Generated/{siteName}Preview/{name}";
         Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Materials"));
@@ -109,7 +115,7 @@ public static class GrajewoPreview
             go.transform.position = UnityPos(camera.pos);
             go.transform.LookAt(UnityPos(camera.look_at));
             component.fieldOfView = camera.fov_deg;
-            component.farClipPlane = 500f;
+            component.farClipPlane = farClip;
             go.AddComponent<ControlCamera>().id = camera.id;
             go.SetActive(false);
         }

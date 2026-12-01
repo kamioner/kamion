@@ -152,6 +152,7 @@ namespace Game.World.Import
             else if (proto.StartsWith("landmark_grajewo_square")) e = new[] { 45f, 160f };
             else if (proto.StartsWith("landmark_korycin_church")) e = new[] { 95f, 320f, 20000f };
             else if (proto.StartsWith("landmark_korycin_belfry")) e = new[] { 60f, 220f, 450f };
+            else if (proto.StartsWith("landmark_suchowola_")) e = new[] { 85f, 300f, 20000f };
             // Landmarks (chimneys): visible across the district, never culled inside the far plane.
             else if (proto.StartsWith("landmark_")) e = new[] { 650f, 20000f };
             // Vehicles (ADR 0041 v4, REVIEW r6 W-N6): LOD switches x lodBias, cull FIXED at VehicleCullM on every tier
