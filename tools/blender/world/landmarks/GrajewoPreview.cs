@@ -58,8 +58,7 @@ public static class GrajewoPreview
         foreach (string node in after ? new[] { "fence", "paving" } : new[] { "baseline", "baseline_fence" })
             StaticMesh(stage, node, region, catalog);
         if (after)
-            foreach (var entry in site.preview_instances)
-                Instance(entry, region, catalog);
+            AddInstances(site.preview_instances, region, catalog);
 
         var sun = new GameObject("Sun").AddComponent<Light>();
         sun.type = LightType.Directional;
@@ -111,46 +110,55 @@ public static class GrajewoPreview
         go.AddComponent<MeshRenderer>().sharedMaterials = node.Primitives.ConvertAll(p => Material(p.Material, region, catalog)).ToArray();
     }
 
-    static void Instance(InstanceEntry entry, RegionImporter.Result region, Dictionary<string, object> catalog)
+    static void AddInstances(InstanceEntry[] entries, RegionImporter.Result region, Dictionary<string, object> catalog)
     {
-        string id = entry.p.Substring("landmark_".Length);
-        string source = Path.Combine(EditorTools.RepoRoot, "art-source/world/landmarks", id, id + ".glb");
-        var glb = GlbReader.Load(source);
         var set = ScriptableObject.CreateInstance<WorldInstanceSet>();
-        AssetDatabase.CreateAsset(set, $"{region.Dir}/{id}.asset");
-        var meshes = new List<Mesh>();
+        AssetDatabase.CreateAsset(set, $"{region.Dir}/Landmarks.asset");
+        var prototypes = new List<WorldInstanceSet.Prototype>();
         var materials = new List<Material>();
-        var starts = new List<int>();
-        int level = 0;
-        while (true)
+        var matrices = new List<Matrix4x4>();
+        var runs = new List<WorldInstanceSet.Run>();
+        var cells = new List<WorldInstanceSet.Cell>();
+        foreach (var entry in entries)
         {
-            string nodeName = entry.p + (level == 0 ? "" : ".lod" + level);
-            var node = glb.Find(nodeName);
-            if (node == null) break;
-            starts.Add(materials.Count);
-            foreach (var primitive in node.Primitives)
-                materials.Add(Material(primitive.Material, region, catalog));
-            var mesh = WorldMeshBake.Compact(nodeName, node.Primitives, Channels);
-            AssetDatabase.AddObjectToAsset(mesh, set);
-            meshes.Add(mesh);
-            Debug.Log($"GRAJEWO_MESH {nodeName} slots={mesh.subMeshCount} bounds={mesh.bounds}");
-            level++;
+            string id = entry.p.Substring("landmark_".Length);
+            string source = Path.Combine(EditorTools.RepoRoot, "art-source/world/landmarks", id, id + ".glb");
+            var glb = GlbReader.Load(source);
+            var meshes = new List<Mesh>();
+            var starts = new List<int>();
+            for (int level = 0; ; level++)
+            {
+                string nodeName = entry.p + (level == 0 ? "" : ".lod" + level);
+                var node = glb.Find(nodeName);
+                if (node == null) break;
+                starts.Add(materials.Count);
+                foreach (var primitive in node.Primitives)
+                    materials.Add(Material(primitive.Material, region, catalog));
+                var mesh = WorldMeshBake.Compact(nodeName, node.Primitives, Channels);
+                AssetDatabase.AddObjectToAsset(mesh, set);
+                meshes.Add(mesh);
+                Debug.Log($"GRAJEWO_MESH {nodeName} slots={mesh.subMeshCount} bounds={mesh.bounds}");
+            }
+            if (meshes.Count < 2) throw new InvalidDataException($"Missing LOD in {source}");
+            var (ends, mask) = ((float[], int))Policy.Invoke(null, new object[] { entry.p, meshes.Count });
+            var position = UnityPos(entry.pos);
+            var bounds = meshes[0].bounds;
+            bounds.center += position;
+            runs.Add(new WorldInstanceSet.Run { prototype = prototypes.Count, start = matrices.Count, count = 1 });
+            cells.Add(new WorldInstanceSet.Cell { bounds = bounds, runStart = runs.Count - 1, runCount = 1, hlod = -1 });
+            matrices.Add(Matrix4x4.Translate(position));
+            prototypes.Add(new WorldInstanceSet.Prototype {
+                name = entry.p, lods = meshes.ToArray(), materialStart = starts.ToArray(),
+                lodEndM = ends, shadowLodMask = mask, count = 1
+            });
         }
-        if (meshes.Count < 2) throw new InvalidDataException($"Missing LOD in {source}");
-        var (ends, mask) = ((float[], int))Policy.Invoke(null, new object[] { entry.p, meshes.Count });
-        var position = UnityPos(entry.pos);
-        var bounds = meshes[0].bounds;
-        bounds.center += position;
         set.materials = materials.ToArray();
-        set.prototypes = new[] { new WorldInstanceSet.Prototype {
-            name = entry.p, lods = meshes.ToArray(), materialStart = starts.ToArray(),
-            lodEndM = ends, shadowLodMask = mask, count = 1
-        } };
-        set.matrices = new[] { Matrix4x4.Translate(position) };
-        set.runs = new[] { new WorldInstanceSet.Run { prototype = 0, start = 0, count = 1 } };
-        set.cells = new[] { new WorldInstanceSet.Cell { bounds = bounds, runStart = 0, runCount = 1, hlod = -1 } };
+        set.prototypes = prototypes.ToArray();
+        set.matrices = matrices.ToArray();
+        set.runs = runs.ToArray();
+        set.cells = cells.ToArray();
         EditorUtility.SetDirty(set);
-        new GameObject(id).AddComponent<WorldInstances>().set = set;
+        new GameObject("Landmarks").AddComponent<WorldInstances>().set = set;
     }
 
     static Vector3 UnityPos(float[] p) => new Vector3(p[0], p[2], p[1]);

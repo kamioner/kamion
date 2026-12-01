@@ -933,3 +933,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-grajewo-s25 · próba GIS i kontrola Blender
 - Próba na dwóch arkuszach NMT osadziła 3 prototypy z zachowaniem kolizji. Wariant regułowy ma 3418/514 tris budynków, ogrodzenie hero 1580/368, nawierzchnia 308,94 m² i 80 tris. Po obejrzeniu 16 PNG pogłębiono wnętrze dzwonnicy i dodano arkady na elewacji frontowej.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_grajewo.py`, potem `pwsh tools/blender/world/landmarks/preview-grajewo-unity.ps1`.
+
+## codex-hero-grajewo-s25 · korekta po Unity
+- Unity High PC wyrenderowało 16 PNG. Na pełnym kadrze zauważono odwrócone nakrycia łuków, zbyt refleksyjną blachę iglicy i mało czytelne tarcze zegara. Skorygowano geometrię, materiał i klosze. Podgląd korzysta z jednego WorldInstanceSet, aby licznik obejmował wszystkie modele.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_grajewo.py`, potem `pwsh tools/blender/world/landmarks/preview-grajewo-unity.ps1`.

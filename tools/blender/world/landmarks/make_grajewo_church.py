@@ -13,7 +13,7 @@ from make_radule_church import GLB, M, REPO, SurfaceMesh, Vector, np
 LANDMARKS = REPO / "art-source/world/landmarks"
 ORIGIN = np.array([728843, 647423])
 WALL, TRIM, ROOF, IRON, GLASS, STONE = (
-    "plaster_yellow", "plaster_light", "roof_sheet_grey", "fence_anthracite", "glass", "monument_granite",
+    "plaster_yellow", "plaster_light", "grajewo_roof_graphite", "fence_anthracite", "glass", "monument_granite",
 )
 
 
@@ -101,15 +101,19 @@ def oculus(mesh, project, u, z, radius, fine, centre=GLASS):
 
 
 def clock(mesh, project, z, fine):
-    oculus(mesh, project, 0, z, .58, fine, TRIM)
+    sides = 16 if fine else 8
+    disc(mesh, project, 0, z, .69, sides, IRON, .05)
+    disc(mesh, project, 0, z, .61, sides, TRIM, .067)
     if fine:
         for j in range(12):
             angle = j * math.tau / 12
             u, v = math.sin(angle), math.cos(angle)
-            mesh.face([project(r * u + w * v, z + r * v - w * u, .064)
-                       for r, w in ((.42, -.026), (.54, -.026), (.54, .026), (.42, .026))], IRON)
+            mesh.face([project(r * u + w * v, z + r * v - w * u, .085)
+                       for r, w in ((.41, -.031), (.54, -.031), (.54, .031), (.41, .031))], IRON,
+                      normal=Vector(project(0, z, 1)) - Vector(project(0, z)))
     for u, v in ((.31, .06), (-.18, -.35)):
-        mesh.face([project(-.022, z, .065), project(u, z + v, .065), project(.025, z + .034, .065)], IRON)
+        mesh.face([project(-.045, z, .087), project(u, z + v, .087), project(.05, z + .04, .087)], IRON,
+                  normal=Vector(project(0, z, 1)) - Vector(project(0, z)))
 
 
 def shed(mesh, x0, x1, y0, y1, z0, z1):
@@ -140,7 +144,7 @@ def buttress(mesh, x, side, fine, y_outer):
     box(mesh, x - .45, x + .45, y_outer - .35, y_outer + .35, -.20, 9.95, WALL)
     if fine:
         shed(mesh, x - .42, x + .42, min(y_inner, y_outer), max(y_inner, y_outer),
-             12.53 if side < 0 else 9.93, 9.93 if side < 0 else 12.53)
+             9.93 if side < 0 else 12.53, 12.53 if side < 0 else 9.93)
 
 
 def spire(mesh, x, y, half, base, gable_top, tip, full):
@@ -235,7 +239,7 @@ def church(mesh, d, level, footprint):
             mesh.face([main(u, z + dz, .062) for u, dz in ((-.99, 0), (.99, 0), (.99, .05), (-.99, .05))], IRON)
     for nx, ny in ((-1, 0), (1, 0), (0, -1), (0, 1)):
         face = panel(x + nx * h, y + ny * h, nx, ny)
-        clock(mesh, face, 24.05, fine)
+        clock(mesh, face, 24.18, fine)
         for u in (-.87, .87):
             arch(mesh, face, u, 19.95, 22.2, .52, 5 if fine else 3,
                  trim=.10 if fine else 0, louvres=fine)
@@ -249,6 +253,9 @@ def belfry(mesh, d, level, footprint):
     x, y = (s / 2 for s in d["size_m"])
     eave = d["eave_m"]
     box(mesh, -x, x, -y, y, -.80, 6.96, WALL)
+    # Recessed inner volume blocks sight through opposite apertures while
+    # retaining the shadowed masonry reveals on the exterior.
+    box(mesh, -x+.64, x-.64, -y+.64, y-.64, 6.80, 10.63, GLASS)
     for nx, ny in ((-1, 0), (1, 0), (0, -1), (0, 1)):
         face = panel(nx * x, ny * y, nx, ny)
         half = y if nx else x
@@ -261,10 +268,6 @@ def belfry(mesh, d, level, footprint):
                                               (edges[-1], eave))], WALL)
             arc = arch_points(u, 6.95, height, r, 6 if fine else 3)[2:]
             mesh.face([face(hi, eave), face(lo, eave)] + [face(*p) for p in reversed(arc)], WALL)
-            # Interior shadow surface set behind the masonry protects the
-            # silhouette from bright sky shining through the opposite bay.
-            inner = arch_points(u, 6.83, height, r + .18, 6 if fine else 3)
-            mesh.face([face(*p, -1.05) for p in inner], GLASS)
             if fine:
                 aperture = arch_points(u, 6.95, height, r, 6)
                 ring_face(mesh, face, aperture, arch_points(u, 6.82, height, r+.105, 6), WALL, .022)
@@ -279,8 +282,6 @@ def belfry(mesh, d, level, footprint):
     box(mesh, -x-.10, x+.10, -y-.10, y+.10, eave-.32, eave+.02, TRIM)
     if fine:
         box(mesh, -x-.09, x+.09, -y-.09, y+.09, 4.33, 4.52, TRIM)
-        rings(mesh, [(0, 0, 7.20, .94), (0, 0, 7.34, .94), (0, 0, 8.14, .54),
-                     (0, 0, 8.49, .25)], IRON, sides=9)
     roof = rect(-x-.3, x+.3, -y-.3, y+.3)
     for a, b in zip(roof, roof[1:] + roof[:1]):
         mesh.face([(*a, eave), (*b, eave), (0, 0, d["ridge_m"])], ROOF)
@@ -318,9 +319,9 @@ def square(mesh, d, level, footprint):
         for sign in (-1, 1):
             beam(mesh, (x, y, 3.34), (x, y + sign * .42, 3.22), .076, IRON)
             beam(mesh, (x, y + sign * .42, 3.22), (x, y + sign * .75, 3.64), .076, IRON)
-            rings(mesh, [(x, y + sign * .75, 3.61, .10), (x, y + sign * .75, 3.83, .25),
-                         (x, y + sign * .75, 4.06, .12), (x, y + sign * .75, 4.10, .035)],
-                  TRIM, sides=10 if fine else 5)
+            globe = ((3.62, .08), (3.70, .195), (3.82, .248), (3.94, .237), (4.04, .152), (4.09, .04)) if fine else (
+                (3.62, .10), (3.82, .25), (4.01, .16), (4.09, .04))
+            rings(mesh, [(x, y + sign * .75, z, r) for z, r in globe], TRIM, sides=12 if fine else 6)
     posts = d["bollards_uv"]
     for x, y in posts:
         rings(mesh, [(x, y, -.35, .074), (x, y, .63, .055), (x, y, .69, .092),

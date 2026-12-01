@@ -3,7 +3,7 @@ import numpy as np
 
 from roads import meshing as M
 
-FOOTING, PIER, CAP, IRON = "plinth_grey", "plaster_yellow", "roof_sheet_grey", "fence_anthracite"
+FOOTING, PIER, CAP, IRON = "plinth_grey", "plaster_yellow", "grajewo_roof_graphite", "fence_anthracite"
 TRIANGLES = np.array(((0, 1, 2), (0, 2, 3)))
 
 

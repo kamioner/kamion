@@ -1118,3 +1118,11 @@ for _pk, _pv in M.items():
 M["reveal_plaster"]["facade_tint"] = True
 M["reveal_hall"]["facade_tint"] = True
 M["hall_flashing"]["facade_tint"] = True  # also the shopfront reveal; untouched vertices carry alpha 0
+
+# Matte graphite sheet on the Grajewo church and belfry. Same tiling maps as
+# the shared roof sheet, with lower specular response on the steep spire.
+M["grajewo_roof_graphite"] = {
+    "color": [0.061, 0.063, 0.066], "metal": 0.08, "rough": 0.72,
+    "set_metal": 0.08, "set_smooth": 0.48, "set_tile": True,
+    "sky_occ": SKY_OCC_STRUCT, "texture_set": "trapezoid_sheet",
+}
