@@ -145,6 +145,7 @@ namespace Game.World.Import
             else if (proto.StartsWith("landmark_depot")) e = new[] { 100f, 400f, 20000f };
             else if (proto.StartsWith("landmark_viaduct")) e = new[] { 90f, 300f, 20000f };
             else if (proto.StartsWith("landmark_fire_station")) e = new[] { 150f, 450f, 20000f };
+            else if (proto.StartsWith("landmark_radule_church")) e = new[] { 70f, 20000f };
             // Landmarks (chimneys): visible across the district, never culled inside the far plane.
             else if (proto.StartsWith("landmark_")) e = new[] { 650f, 20000f };
             // Vehicles (ADR 0041 v4, REVIEW r6 W-N6): LOD switches x lodBias, cull FIXED at VehicleCullM on every tier
