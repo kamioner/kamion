@@ -1,12 +1,24 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [ValidateRange(1, 5)][int]$Lanes,
-    [switch]$KeepWorkers
+    [switch]$KeepWorkers,
+    [ValidateSet(1, 2)][int]$Build12Stage
 )
 
 . "$PSScriptRoot/common.ps1"
 . "$PSScriptRoot/reimport-files.ps1"
 . "$PSScriptRoot/reimport-worktrees.ps1"
+
+if ($Build12Stage) {
+    $scope = & uv run --no-project python -B "$waveRoot/scripts/build12-scope.py" --stage $Build12Stage --mode reimport
+    if ($LASTEXITCODE) { throw 'Niekompletny zakres lub wejścia #12.' }
+    $scope = $scope | ConvertFrom-Json
+    $fullQueue = @($scope.regionIds | ForEach-Object { [pscustomobject]@{ tile = $_ } })
+    $waveName = 'build12-s25'
+    $evidenceDir = Join-Path $mainRoot "artifacts/$waveName/etap$Build12Stage"
+    # Oba etapy współdzielą blokadę publikacji w projekcie.
+    $stateDir = "$waveRoot/artifacts/$waveName/run"
+}
 
 $worktreeDir = Split-Path -Parent $waveRoot
 $generated = "$waveRoot/game/Assets/_Generated"
@@ -14,7 +26,7 @@ $generated = "$waveRoot/game/Assets/_Generated"
 function Get-ReimportInputs {
     $revision = git -C $waveRoot rev-parse HEAD
     if ($LASTEXITCODE) { throw 'Nie można odczytać rewizji.' }
-    $run = "$stateDir/reimport/$revision"
+    $run = if ($Build12Stage) { "$stateDir/etap$Build12Stage/reimport/$revision" } else { "$stateDir/reimport/$revision" }
     $libraryPaths = @('art-source/world/props', 'art-source/world/signs', 'art-source/world/textures',
         'art-source/world/vegetation', 'art-source/world/landmarks', 'art-source/world/megascans/_generated')
     $stagePaths = @('art-source/world/props', 'art-source/world/signs')
@@ -62,6 +74,7 @@ function Get-ReimportJobs($Inputs, $Queues, [long]$WorkerBytes) {
             ForEach-Object { "Data/raw/derived/$_/textures" })
         $textures = Get-WaveFingerprint $waveRoot $texturePaths @('vehicle_lod_details_*.png')
         $seed = "sparse-v1/$($Queues[$key] -join ',')/$($Inputs.SharedSeed)/$($Inputs.LibraryStamp.output)/$textures"
+        if ($Build12Stage) { $seed = "$waveName/etap$Build12Stage/$seed" }
         $seedId = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($seed)))
         $worker = Join-Path $worktreeDir "w18-$($revision.Substring(0, 8))-$key-$($seedId.Substring(0, 12))"
         [pscustomobject]@{
@@ -100,7 +113,7 @@ if (-not $PSCmdlet.ShouldProcess("$($fullQueue.Count) kafli", 'Przygotuj bibliot
 Initialize-WaveRuntime
 $lock = Enter-WaveLock 'reimport'
 try {
-    if (-not (Test-Path -LiteralPath "$stateDir/final.checked")) { throw 'Najpierw zakończ final.ps1.' }
+    if (-not $Build12Stage -and -not (Test-Path -LiteralPath "$stateDir/final.checked")) { throw 'Najpierw zakończ final.ps1.' }
     if (git status --porcelain) { throw 'Do reimportu potrzebny jest czysty snapshot Git po finale.' }
     Assert-UnityClosed "$waveRoot/game"
     $inputs = Get-ReimportInputs
@@ -119,8 +132,14 @@ try {
         # A fresh stage also handles removed prototypes or sign textures.
         $stage = "$run/library-$([guid]::NewGuid().ToString('N'))"
         $log = "$evidenceDir/logs/reimport-library.log"
+        $libraryArgs = @('-u', "$waveDir/props-library.py", '--stage', $stage)
+        if ($Build12Stage) {
+            $queueFile = "$run/queue-full.csv"
+            $fullQueue | Export-Csv -LiteralPath $queueFile -NoTypeInformation
+            $libraryArgs += @('--queue-file', $queueFile)
+        }
         Invoke-WithHeavySlot "$waveName-library" $log {
-            Invoke-WaveStep 'pełna biblioteka propsów' $python @('-u', "$waveDir/props-library.py", '--stage', $stage) $log
+            Invoke-WaveStep 'pełna biblioteka propsów' $python $libraryArgs $log
         }
         if ($inputs.LibraryInput -cne (Get-WaveFingerprint $waveRoot $inputs.LibraryPaths)) {
             throw 'Wejście biblioteki zmieniło się podczas przygotowania. Ponów reimport.'
@@ -200,7 +219,9 @@ try {
     $runner = "$waveDir/reimport-worker.ps1"
     # ForEach-Object -Parallel czeka na wszystkie procesy pwsh. Każdy proces uruchamia Unity na pierwszym planie.
     $results = @($jobs | ForEach-Object -ThrottleLimit $jobs.Count -Parallel {
-        & pwsh -NoProfile -File $using:runner -Plan $using:planFile -Lane $_.Key | Out-Host
+        $workerArgs = @('-Plan', $using:planFile, '-Lane', $_.Key)
+        if ($using:Build12Stage) { $workerArgs += @('-Build12Stage', $using:Build12Stage) }
+        & pwsh -NoProfile -File $using:runner @workerArgs | Out-Host
         [pscustomobject]@{ Key = $_.Key; Code = $LASTEXITCODE }
     })
     if ($results.Count -ne $jobs.Count -or ($results | Where-Object Code -NE 0)) {

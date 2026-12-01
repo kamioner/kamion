@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$Plan,
-    [Parameter(Mandatory)][ValidateSet('A','B','C','D','E')][string]$Lane
+    [Parameter(Mandatory)][ValidateSet('A','B','C','D','E')][string]$Lane,
+    [ValidateSet(1, 2)][int]$Build12Stage
 )
 
 . "$PSScriptRoot/common.ps1"
@@ -8,10 +9,18 @@ param(
 . "$PSScriptRoot/reimport-worktrees.ps1"
 $run = Split-Path -Parent $Plan
 $job = Get-Content -LiteralPath $Plan -Raw | ConvertFrom-Json | Where-Object Key -CEQ $Lane
-if (-not $job -or ($job.Tiles | Where-Object { $_ -cnotin $fullQueue.tile })) { throw "Nieprawidłowa kolejka $Lane." }
+$knownTiles = $fullQueue.tile
+if ($Build12Stage) {
+    $scope = & uv run --no-project python -B "$waveRoot/scripts/build12-scope.py" --stage $Build12Stage
+    if ($LASTEXITCODE) { throw 'Nieprawidłowy zakres #12.' }
+    $knownTiles = ($scope | ConvertFrom-Json).regionIds
+    $waveName = 'build12-s25'
+    $evidenceDir = Join-Path $mainRoot "artifacts/$waveName/etap$Build12Stage"
+}
+if (-not $job -or ($job.Tiles | Where-Object { $_ -cnotin $knownTiles })) { throw "Nieprawidłowa kolejka $Lane." }
 $bases = Get-Content -LiteralPath "$($job.Stage)/plant-bases.json" -Raw | ConvertFrom-Json -AsHashtable
 # Każdy proces korzysta ze swojego katalogu Unity i shima z tego samego checkoutu.
-$waveDir = "$($job.Worker)/artifacts/$waveName"
+$waveDir = "$($job.Worker)/artifacts/$(Split-Path -Leaf $PSScriptRoot)"
 Set-Location -LiteralPath $job.Worker
 $env:PYTHONPATH = $job.Worker
 $env:PYTHONIOENCODING = 'utf-8'
