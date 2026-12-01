@@ -917,3 +917,17 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-prg-wave21-s25 · odbiór wejść
 - PRG i paczki 23/23. Budżety 63/63, testy PRG i etapu 3 296/296. Audyt offline nadal zgłasza 10 map CC0 i dwa brakujące arkusze NMT. Raport i dowody w artifacts/codex-prg-wave21-s25.
 - Następny krok lidera po przeniesieniu Data/raw/gugik-wave21, uzupełnieniu wejść i odbiorze fali 20: `pwsh -NoProfile -File artifacts/regen-wave-21-s25/prepare.ps1 -Wave20Accepted`.
+
+### agy-landmarks-etap456-s25 — obiekty charakterystyczne i referencje etapów 4–6 (gotowe)
+- Inwentaryzacja korytarzy z lokalnego OSM (`podlaskie-261108.osm.pbf`, `484` rekordy kandydatów: Etap 4 `163`, Etap 5 `77`, Etap 6 `244`), BDOT10k (`2002`, `2008`, `2011`), GUGiK LoD1 2024 / LoD2 2017, NMT/NMPT 1 m oraz `14` wycinków ortofoto 0,25 m; zebrano `32` miniatury Wikimedia Commons (`≤ 960 px`, wolne licencje CC0 / CC BY / CC BY-SA z autorami i SHA-256 w `ref/REFERENCJE.md` i `ref/manifest.jsonl`).
+- Opisano `8` obiektów z położeniem EPSG:2180, widocznością i propozycjami hero vs typowy + budżety LOD0/1/2:
+  1. **Monaster (Ławra) w Supraślu** (`dw676-suprasl-08`, `25,8–83,8 m`): **Hero** `≤ 14 500 / 3 600 / 450` tris (`5` zdjęć).
+  2. **Most łukowy DW676 na Supraśli** (`dw676-suprasl-08`, `0 m` na trasie, `72,75 m` OSM): **Hero** (`truss_bridge` wariant Langera, `8` pól wieszaków / `7` stężeń X z ortofoto) `≤ 12 000 / 3 200 / 700` tris (`3` zdjęcia; brak zbliżeń spodu — `UNVERIFIED`).
+  3. **Kościoły św. Trójcy, NMP Królowej Polski i Pałac Buchholtza w Supraślu** (`dw676-suprasl-08`, `339–559 m`): **Typowy + `lod2_shell`** `≤ 1 200 / 450 / 160` tris (`4` zdjęcia) + uwaga dla estakady nad Pilnicą `w542977574` (`dw676-suprasl-05`, brak zdjęć w Commons).
+  4. **Kościół Znalezienia i Podwyższenia Krzyża Św. + dzwonnica w Korycinie** (`dk8-korycin-17`, `12,6–31,1 m`): **Hero** `≤ 9 500 / 2 400 / 350` tris (`5` zdjęć; żółtawo-ochrowa cegła, iglice `~36–38,5 m` `WORKING_VALUE`).
+  5. **Rynek w Korycinie** (`dk8-korycin-17`, `151–230 m`): **Typowy kontekst** `≤ 2 800 / 900 / 150` tris (`4` zdjęcia).
+  6. **Kościół św. Agnieszki w Goniądzu** (`dw670-02`, `433,6 m`, skarpa `+17,5..25 m`, NMPT `35,9 m`): **Hero warunkowo / `lod2_shell` wieżowy** `≤ 4 800 / 1 300 / 250` tris (`4` zdjęcia).
+  7. **Suchowola — Środek Europy i Łuk Papieski** (`dw670-20`, `1000–1024 m`, `−14,1 m` poniżej DK8): **Typowy / `monument_kit`** `≤ 3 800 / 1 100 / 200` tris (`4` zdjęcia; wysokość łuku `~22–26 m` `WORKING_VALUE`).
+  8. **Kościół św. Piotra i Pawła w Suchowoli** (`dw670-20`, `1014 m`, LoD2 `30,57 m`): **Typowy z `lod2_shell`** `≤ 1 800 / 550 / 180` tris (`3` zdjęcia).
+- Testy budżetowe GIS (`wgpy.cmd`): `test_budget_0221.py`, `test_typology_0238.py`, `test_world_v31.py`, `test_hero_bridge.py` — **63 passed in 79.87s**. Bez Unity / `build_world` / zmian kodu; dowody skopiowano do `C:\Users\matma\Documents\Claude\kamion\artifacts\agy-landmarks-etap456-s25\`.
+- Następny krok lidera: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\agy-landmarks-etap456-s25\WYNIKI.md` oraz przegląd miniatur w `ref/`, potem implementacja hero assetów po falach terenowych etapów 4–6.
