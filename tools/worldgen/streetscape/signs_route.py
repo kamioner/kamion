@@ -181,9 +181,8 @@ def _arm_label(net, graph_attrs, arm):
     """(destinations, route refs, street name) of the road leaving through this arm."""
     a = _attrs_at(net, graph_attrs, arm.chain, float(arm.s(min(8.0, arm.L / 2))))
     dest = (a.get("destination") or {}).get("v") or ""
-    ref = (a.get("ref") or {}).get("v") or ""
     name = (a.get("name") or {}).get("v") or ""
-    refs = [r.strip() for r in ref.split(";") if r.strip()]
+    refs = SG.direction_refs(a)
     dests = [x.strip() for x in dest.split(";") if x.strip()]
     dests, dropped = BF.neutral_destinations(dests)       # no brand / company on a board (BRAND-SWEEP-S20 #6)
     for x in dropped:
@@ -326,12 +325,13 @@ def roundabout_signs(pl, net, juncs, graph_attrs, report, codes, boards, src=Non
                     boards[key] = new_board
                 wm, hm, _ = boards[key]
                 face = -a.direction(d)                     # readable by the ring traffic approaching the exit
-                src = f"rule:roundabout_exit:{j.id}"
-                z = pl.add("sign_post", p, FU.yaw_of(face), sz=S.SIGN_H_MIN + hm, src=src)
-                tilt_xy, post_wear, plate_wear = FU.sign_wear_params(p, src, road_cls=cls, sidewalk=w > 0.5, allow_u=False)
+                board_src = f"rule:roundabout_exit:{j.id}"
+                z = pl.add("sign_post", p, FU.yaw_of(face), sz=S.SIGN_H_MIN + hm, src=board_src)
+                tilt_xy, post_wear, plate_wear = FU.sign_wear_params(p, board_src, road_cls=cls, sidewalk=w > 0.5,
+                                                                     allow_u=False)
                 pl.items[-1]["tilt"] = tilt_xy
                 pl.items[-1]["wear"] = post_wear
-                pl.add(f"board_{key}", p, FU.yaw_of(face), z=z + S.SIGN_H_MIN + hm / 2, src=src)
+                pl.add(f"board_{key}", p, FU.yaw_of(face), z=z + S.SIGN_H_MIN + hm / 2, src=board_src)
                 pl.items[-1]["tilt"] = tilt_xy
                 pl.items[-1]["pivot_dy"] = round(S.SIGN_H_MIN + hm / 2, 3)
                 pl.items[-1]["wear"] = plate_wear

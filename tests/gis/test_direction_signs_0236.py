@@ -16,7 +16,9 @@ import yaml
 from conftest import REGION_DIR, REPO
 
 from roads import build_world as BW
+from roads import junctions, network
 from streetscape import brand_filter as BF
+from streetscape import furniture as FU
 from streetscape import gate3_landmarks as G3
 from streetscape import landmarks as LM
 from streetscape import life_props as LP
@@ -120,6 +122,68 @@ def test_rule_boards_use_letter_heights_the_norm_allows():
     im, w, h = SG.roundabout_diagram([(0.0, ["Augustów", "Kuźnica PL/BY"], ["8", "19"]),
                                       (-85.0, ["Lublin", "Bobrowniki PL/BY"], ["19", "65"]), (90.0, ["Centrum"], ["675"])])
     assert 2.5 < w < 6.0 and 1.5 < h < 3.0
+
+
+def _sign_net(*arms):
+    nodes = [{"id": "a", "x": 0, "y": 0}]
+    edges = []
+    for i, (xy, tags) in enumerate(arms):
+        node = f"b{i}"
+        nodes.append({"id": node, "x": xy[0], "y": xy[1]})
+        edges.append({"id": f"w{i}:1-2", "from": "a", "to": node, "geometry": [[0, 0], xy],
+                      "attrs": {k: {"v": v} for k, v in tags.items()}})
+    net = network.load({"nodes": nodes, "edges": edges, "bbox": [-200, -200, 200, 200]}, (0, 0))
+    network.assign_sides(net, [], built_up=False)
+    return net, {e["id"]: e["attrs"] for e in edges}
+
+
+@pytest.mark.parametrize("oneway, entry, exit_", [("yes", "a", "b0"), ("-1", "b0", "a")])
+def test_link_board_uses_signed_routes_before_way_ref(monkeypatch, oneway, entry, exit_):
+    net, attrs = _sign_net(([100, 0], {"highway": "trunk_link", "oneway": oneway, "lanes": 1,
+                                      "destination": "Tykocin", "destination:ref": " 671 ; ; 671 ; E 67 ", "ref": "S8"}))
+    draw = SG.direction_board
+    calls = []
+
+    def record(dests, refs, green):
+        calls.append((dests, refs, green))
+        return draw(dests, refs, green)
+
+    monkeypatch.setattr(SG, "direction_board", record)
+    pl, report = FU.Placer(lambda e, n: np.zeros_like(e)), {}
+    FU.direction_boards(pl, net, attrs, report, {})
+    assert report["direction_boards"] == 1
+    assert calls == [(["Tykocin"], ["671", "E 67"], True)]
+
+    # This link may cross a seam, but only the tile containing its actual start gets the board.
+    net.nodes[exit_]["boundary"] = True
+    FU.direction_boards(pl, net, attrs, report, {})
+    assert report["direction_boards"] == 1
+    net.nodes[entry]["boundary"] = True
+    FU.direction_boards(pl, net, attrs, report, {})
+    assert report["direction_boards"] == 0
+
+
+def test_roundabout_boards_keep_source_for_later_approaches(monkeypatch):
+    secondary = {"highway": "secondary", "oneway": "no", "lanes": 2}
+    net, attrs = _sign_net(([100, 0], dict(secondary, destination="Goniądz", ref="65", **{"destination:ref": "670"})),
+                           ([0, 100], dict(secondary, name="Kolejowa", ref="671")),
+                           ([-10, 0], {"highway": "residential", "oneway": "no", "lanes": 2}))
+    arms = [junctions.Arm(c, "a", "a") for c in net.chains]
+    j = junctions.Junction("a", ["a"], arms, center=np.zeros(2), roundabout=True)
+    draw = SG.direction_board
+    calls = []
+
+    def record(dests, refs, green):
+        calls.append((dests, refs))
+        return draw(dests, refs, green)
+
+    monkeypatch.setattr(SG, "direction_board", record)
+    source = {"osm": {"nodes": [], "areas": []}, "bdot10k": {}}
+    pl, report = FU.Placer(lambda e, n: np.zeros_like(e)), {}
+    SR.roundabout_signs(pl, net, [j], attrs, report, set(), {}, src=source, origin=np.zeros(2))
+    assert calls == [(["Goniądz"], ["670"]), (["Kolejowa"], ["671"])]
+    assert len(report["roundabout_signs"]["a8"]) == 2
+    assert report["roundabout_signs"]["exit_boards"] == 2
 
 
 def test_route_number_plates():
