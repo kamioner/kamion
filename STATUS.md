@@ -857,3 +857,6 @@ Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64 -Filter StrictCargoChec
 
 Win64: EditMode 14/14, PlayMode 15/15, GIS 63/63. Raport i dowody skopiowane do artifacts/codex-jobs-etap26-s25. Brak scen dla wizualnego odbioru korytarzy.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-jobs-etap26-s25/WYNIKI.md
+
+Rozpoznano lokalny PBF, osie planistyczne etapów 2–3 i archiwum referencji Moniek. Dojazd do centrum Goniądza biegnie DW670 poza osią DK65.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-landmarks-etap23-s25/inwentaryzacja.py
