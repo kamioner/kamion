@@ -134,10 +134,6 @@ def test_hero_landmark_mechanism_is_shared():
     from roads import build_world as BW
     assert BW.instance_ends("landmark_viaduct_biezenstwa_0", 3)[0] == [90.0, 300.0, 20000.0]
     assert BW.instance_ends("landmark_chimney", 2)[0] == [650.0, 20000.0]
-    cs = (REPO / "game/Assets/_Project/World/Import/InstanceImporter.cs").read_text(encoding="utf-8")
-    for prefix, ends in BW.HERO_LOD_ENDS.items():      # mirror in InstanceImporter.Policy
-        distances = ", ".join(f"{distance:.0f}f" for distance in ends)
-        assert f'proto.StartsWith("{prefix}")) e = new[] {{ {distances} }}' in cs, prefix
     spec = json.loads((REPO / "art-source" / "world" / "materials" / "materials_spec.json").read_text(encoding="utf-8"))
     assert spec["sets"]["fire_station"].get("atlas") is True and spec["sets"]["viaduct_concrete"].get("atlas") is True
     pbr = (REPO / "game/Assets/_Project/World/Import/WorldPbrMaterials.cs").read_text(encoding="utf-8")

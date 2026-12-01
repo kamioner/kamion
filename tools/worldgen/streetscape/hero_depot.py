@@ -368,6 +368,7 @@ def apply(w, heroes: dict, pl, log=lambda *a: None) -> dict:
             "id": o["id"], "asset": o["asset"], "building": bid, "spec_sha256": h["sha"],
             "glb_sha256": meta["glb_sha256"], "segments": len(meta["segments"]),
             "docks": int(sum(len(dk["docks"]) for dk in h["docks"])), "collision_boxes": nbox,
+            "prototypes": [seg["name"] for seg in meta["segments"]],
             "tris": {f"lod{k}": int(sum(s_["tris"][k] for s_ in meta["segments"])) for k in range(3)},
             "materials": meta["materials"], "confidence": spec["confidence"]})
         log("hero depot", o["id"], "applied:", rep["applied"][-1]["tris"], f"{len(meta['segments'])} segments")

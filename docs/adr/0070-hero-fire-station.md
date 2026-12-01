@@ -172,3 +172,11 @@ Granice przy `lodBias=1` to 95 / 320 / 20 000 m dla kościoła i 60 / 220 / 450 
 Override `hero_building` zachowuje obrys i kolizję BDOT10k, a osadzenie instancji wyznacza NMT. Trzy autorskie siatki zachowują oba hełmy, kalenicę, sygnaturkę oraz boczną kaplicę. Dwa wyższe LOD-y dodają okulusy i gzymsy, najbliższy także stolarkę oraz cokół. Końce LOD to 65 / 240 / 20 000 m przy `lodBias=1`. Przy High `lodBias=1,5` przejścia wypadają na 97,5 i 360 m. LOD0 i LOD1 rzucają cienie. GIS i Unity używają tych samych progów.
 
 Lokalna próba High clear/overcast potwierdziła 1579 tris z bliska, 1020 tris z 300 m i 238 tris z najbliższego punktu osi DW670 (453,64 m od kotwicy, 433,28 m od obrysu). Widok z docelowego kafla z roślinnością do odbioru w fali 24. [Źródła i polecenia odtworzenia](../../art-source/world/landmarks/goniadz_church/REFERENCJE.md).
+
+## Dopisek s25 — weryfikacja zastąpień i osobnego importu
+
+Generator akceptuje zastąpienie pierwszej składowej BDOT po walidacji jej obrysu. Dalsze składowe zachowują oba poziomy regułowego renderu i kolizję. Pierwsza składowa z otworami pozostaje regułowa, dopóki kontrakt hero nie przenosi geometrii otworów. `lod2_shell` ma pierwszeństwo, a dla dwóch gotowych wpisów hero wygrywa pierwszy poprawny wpis w kolejności override. Konkurujące zastąpienia podpór lub konstrukcji mostu zatrzymują generator przed emisją konstrukcji. `bridge_style` nadal może uzupełniać zastąpienie konstrukcji.
+
+Manifest kafla zapisuje prototypy hero, pliki GLB, SHA-256 i oczekiwaną liczbę LOD. Unity weryfikuje je przed zapisem zasobów kafla. Starsze manifesty korzystają z listy instancji, nazw węzłów i polityki rodziny. Nieczytelny GLB z innego kafla nie blokuje importu. Wspólny plik `art-source/world/landmarks/lod_policy.json` zasila progi LOD w estymatorze GIS i importerze Unity oraz maskę cieni w Unity.
+
+Profil Grajewa używa obwiedni podmurówki (0,40 m) i filarów (0,56 m), próbkowanych razem z geometrią ogrodzenia. Kolizja przęseł nad podmurówką zachowuje grubość 0,10 m. Otwór bramy pozostaje przejezdny w badanym przekroju. Kolizja otwartych skrzydeł względem strefy ruchu pozostaje `UNVERIFIED`.

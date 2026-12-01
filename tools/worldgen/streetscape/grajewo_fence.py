@@ -5,7 +5,27 @@ from roads import meshing as M
 
 FOOTING, PIER, CAP, IRON = "fieldstone_plinth", "grajewo_plaster", "grajewo_roof_graphite", "fence_anthracite"
 COPING = "brick_red"
+FOOTING_HALF_WIDTH = .20
+PIER_HALF_LENGTH, PIER_HALF_WIDTH = .33, .28
 TRIANGLES = np.array(((0, 1, 2), (0, 2, 3)))
+
+
+def _piers(pts):
+    for i, p in enumerate(pts):
+        d = pts[min(i + 1, len(pts) - 1), :2] - pts[max(i - 1, 0), :2]
+        length = np.linalg.norm(d)
+        if length >= .05:
+            yield i, p, d / length
+
+
+def pier_collision(buf, lines, src):
+    count = 0
+    for line in lines:
+        for _, p, tangent in _piers(np.asarray(line, float)):
+            M.box(buf, "collision", "collision_fence", p[:2], tangent,
+                  PIER_HALF_LENGTH, PIER_HALF_WIDTH, p[2] - .25, p[2] + 1.78, src)
+            count += 1
+    return count
 
 
 def build(buf, lines, src, gate_leaves=()):
@@ -38,7 +58,7 @@ def build(buf, lines, src, gate_leaves=()):
                 lateral = np.r_[-tangent[1], tangent[0], 0]
                 wall_lo, wall_hi = np.array([0, 0, -.26]), np.array([0, 0, .46 if fine else .54])
                 coping = np.array([0, 0, .54])
-                left, right = lateral * .20, lateral * -.20
+                left, right = lateral * FOOTING_HALF_WIDTH, lateral * -FOOTING_HALF_WIDTH
                 face([b+left+wall_lo, a+left+wall_lo, a+left+wall_hi, b+left+wall_hi], FOOTING)
                 face([a+right+wall_lo, b+right+wall_lo, b+right+wall_hi, a+right+wall_hi], FOOTING)
                 face([a+right+coping, b+right+coping, b+left+coping, a+left+coping], COPING)
@@ -61,12 +81,10 @@ def build(buf, lines, src, gate_leaves=()):
                         rail(s - .020 / length, s + .020 / length, .54, 1.48)
                     rail(0, 1, .63, .67)
                 rail(0, 1, 1.35, 1.40)
-            for i, p in enumerate(pts):
+            for i, p, tangent in _piers(pts):
                 if not fine and i % 2 and i < len(pts) - 1:
                     continue
-                d = pts[min(i + 1, len(pts) - 1), :2] - pts[max(i - 1, 0), :2]
-                tangent = d / np.linalg.norm(d)
-                M.box(buf, layer, PIER, p[:2], tangent, .33, .28, p[2] - .25, p[2] + 1.78, src)
+                M.box(buf, layer, PIER, p[:2], tangent, PIER_HALF_LENGTH, PIER_HALF_WIDTH, p[2] - .25, p[2] + 1.78, src)
                 if fine:
                     u = np.r_[tangent * .39, 0]
                     v = np.array([-tangent[1], tangent[0], 0]) * .34

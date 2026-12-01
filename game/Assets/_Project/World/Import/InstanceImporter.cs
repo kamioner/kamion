@@ -121,10 +121,19 @@ namespace Game.World.Import
             public float Length = 5.85f, OpenDeg = 85f, Travel = 1f;
         }
 
+        static readonly Lazy<Dictionary<string, object>> LandmarkPolicies = new Lazy<Dictionary<string, object>>(
+            () => Obj(Parse(File.ReadAllText(Path.Combine(EditorTools.RepoRoot, "art-source", "world", "landmarks", "lod_policy.json")))));
+
+        static Dictionary<string, object> LandmarkPolicy(string proto) =>
+            proto.StartsWith("landmark_", StringComparison.Ordinal)
+                ? LandmarkPolicies.Value.FirstOrDefault(kv => proto.StartsWith(kv.Key, StringComparison.Ordinal)).Value as Dictionary<string, object>
+                : null;
+
         /// <summary>LOD end distances (m at lodBias 1; last = cull) and shadow mask per prototype family. WORKING_VALUE.</summary>
         static (float[] ends, int shadowMask) Policy(string proto, int lodCount)
         {
             float[] e;
+            var landmark = LandmarkPolicy(proto);
             // Trees: the forest along DK8 is the worst view - with 30/100 m it drew 0.78 M instanced triangles on
             // Medium (budget 0.55 M for everything); 20/60 m keeps Medium at ~0.3 M there.
             if (proto.StartsWith("tree_shrub")) e = new[] { 12f, 40f, 300f };
@@ -139,20 +148,8 @@ namespace Game.World.Import
             else if (proto.StartsWith("sign_gantry_") || proto.StartsWith("sign_cantilever_")) e = new[] { 100f, 800f };
             else if (proto.StartsWith("board_OB_")) e = new[] { 50f, 800f };
             else if (proto.StartsWith("plate_") || proto.StartsWith("board_") || proto.StartsWith("sign_") || proto.StartsWith("signal_")) e = new[] { 50f, 250f };
-            else if (proto.StartsWith("landmark_suprasl_")) e = new[] { 95f, 310f, 20000f };
+            else if (landmark != null) e = Arr(landmark.Get("ends_m")).Select(m => (float)Num(m)).ToArray();
             else if (proto.StartsWith("bus_shelter") || proto.EndsWith("_gate")) e = new[] { 60f, 300f };   // ADR 0162: BKM variants
-            // Hero landmark assets (ADR 0067 viaduct, ADR 0070 fire station, ADR 0071 depot; art-source/world/landmarks):
-            // LOD0 / LOD1 / silhouette, never culled. One line per asset family, most specific prefix first.
-            else if (proto.StartsWith("landmark_depot")) e = new[] { 100f, 400f, 20000f };
-            else if (proto.StartsWith("landmark_viaduct")) e = new[] { 90f, 300f, 20000f };
-            else if (proto.StartsWith("landmark_fire_station")) e = new[] { 150f, 450f, 20000f };
-            else if (proto.StartsWith("landmark_radule_church")) e = new[] { 70f, 20000f };
-            else if (proto.StartsWith("landmark_grajewo_church")) e = new[] { 70f, 280f, 20000f };
-            else if (proto.StartsWith("landmark_grajewo_belfry")) e = new[] { 55f, 450f };
-            else if (proto.StartsWith("landmark_grajewo_square")) e = new[] { 45f, 160f };
-            else if (proto.StartsWith("landmark_korycin_church")) e = new[] { 95f, 320f, 20000f };
-            else if (proto.StartsWith("landmark_korycin_belfry")) e = new[] { 60f, 220f, 450f };
-            else if (proto.StartsWith("landmark_goniadz_church")) e = new[] { 65f, 240f, 20000f };
             // Landmarks (chimneys): visible across the district, never culled inside the far plane.
             else if (proto.StartsWith("landmark_")) e = new[] { 650f, 20000f };
             // Vehicles (ADR 0041 v4, REVIEW r6 W-N6): LOD switches x lodBias, cull FIXED at VehicleCullM on every tier
@@ -167,27 +164,119 @@ namespace Game.World.Import
             // Mirror: tools/worldgen/roads/build_world.py instance_ends() (frame estimate) - keep the two in sync.
             if (e.Length > lodCount) e = new[] { e[0] }.Concat(e.Skip(e.Length - lodCount + 1)).ToArray();
             // A hall shades the yard in front of it, a viaduct the road under it: LOD1 keeps casting (no pop at the LOD switch).
-            int shadows = proto.StartsWith("tree_") || proto.StartsWith("landmark_depot") ||
-                proto.StartsWith("landmark_viaduct") || proto.StartsWith("landmark_radule_church") ||
-                proto.StartsWith("landmark_grajewo_") || proto.StartsWith("landmark_korycin_") ||
-                proto.StartsWith("landmark_suprasl_") || proto.StartsWith("landmark_goniadz_church") ? 0b011 : 0b001;
+            int shadows = landmark != null ? (int)Num(landmark.Get("shadow_mask"))
+                : proto.StartsWith("tree_") ? 0b011 : 0b001;
             return (e.Take(lodCount).ToArray(), shadows);
+        }
+
+        internal static Dictionary<string, GlbReader> ValidateLandmarks(
+            string region, List<string> files, string libraryDir, Dictionary<string, object> requirements)
+        {
+            var needed = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (string file in files)
+                foreach (var row in ReadInstances(file))
+                {
+                    var item = Obj(row);
+                    string name = Str(item.Get("p"));
+                    if (name.StartsWith("landmark_", StringComparison.Ordinal) &&
+                        !name.StartsWith("landmark_chimney_", StringComparison.Ordinal))
+                        needed.TryAdd(name, $"{Path.GetFileName(file)}, {Str(item.Get("src"))}");
+                }
+
+            if (requirements != null)
+                foreach (var entry in requirements)
+                    if (!needed.ContainsKey(entry.Key))
+                        throw new InvalidDataException($"[IMPORT] {region}: no instance row for required landmark '{entry.Key}'");
+
+            var resolved = new Dictionary<string, GlbReader>(StringComparer.Ordinal);
+            if (needed.Count == 0) return resolved;
+            var candidates = needed.Keys.ToDictionary(name => name, _ => new List<string>(), StringComparer.Ordinal);
+            var unreadable = new List<string>();
+            if (Directory.Exists(libraryDir))
+                foreach (string file in Directory.EnumerateFiles(libraryDir, "*.glb", SearchOption.AllDirectories)
+                             .OrderBy(x => x, StringComparer.Ordinal))
+                {
+                    string[] names;
+                    try { names = GlbReader.MeshNodeNames(file).ToArray(); }
+                    catch (Exception ex) when (ex is IOException || ex is InvalidDataException || ex is ArgumentException ||
+                                               ex is FormatException || ex is InvalidCastException ||
+                                               ex is NullReferenceException || ex is InvalidOperationException || ex is IndexOutOfRangeException)
+                    {
+                        unreadable.Add(file);
+                        continue;
+                    }
+                    foreach (string name in names)
+                        if (candidates.TryGetValue(name, out var matches)) matches.Add(file);
+                }
+
+            var libraries = new Dictionary<string, GlbReader>(StringComparer.Ordinal);
+            var hashes = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var pair in needed)
+            {
+                string name = pair.Key;
+                var matches = candidates[name];
+                var requirement = requirements?.Get(name) as Dictionary<string, object>;
+                string expectedFile = requirement == null ? null : Path.Combine(libraryDir, Str(requirement.Get("file")));
+                InvalidDataException Error(string reason, Exception inner = null) =>
+                    new InvalidDataException($"[IMPORT] {region}, {pair.Value}: landmark '{name}' {reason}", inner);
+                if (matches.Count == 0)
+                    throw Error($"missing. Restore {expectedFile ?? libraryDir}. Unreadable GLBs: {string.Join(", ", unreadable)}");
+                if (matches.Count != 1)
+                    throw Error($"has duplicate mesh nodes: {string.Join(", ", matches)}");
+                string path = matches[0];
+                if (expectedFile != null && !string.Equals(Path.GetFullPath(expectedFile), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase))
+                    throw Error($"found in {path}, expected {expectedFile}");
+                if (requirement != null)
+                {
+                    if (!hashes.TryGetValue(path, out string hash))
+                    {
+                        hashes[path] = hash = RegionImporter.Sha256(path);
+                    }
+                    if (hash != Str(requirement.Get("sha256")))
+                        throw Error($"SHA-256 mismatch. Restore {path}");
+                }
+
+                if (!libraries.TryGetValue(path, out var lib))
+                {
+                    try { libraries[path] = lib = GlbReader.Load(path); }
+                    catch (Exception ex) when (!(ex is OutOfMemoryException))
+                    {
+                        throw Error($"cannot be loaded. Restore {path}", ex);
+                    }
+                }
+                var policy = LandmarkPolicy(name);
+                int lodCount = requirement != null ? (int)Num(requirement.Get("lod_count"))
+                    : policy != null ? Arr(policy.Get("ends_m")).Count
+                    : lib.Find(name + ".lod2") != null ? 3 : lib.Find(name + ".lod1") != null ? 2 : 1;
+                if (lodCount < 1 || lodCount > 3) throw Error($"invalid LOD count {lodCount} for {path}");
+                for (int lod = 0; lod < 3; lod++)
+                {
+                    string nodeName = lod == 0 ? name : name + ".lod" + lod;
+                    var nodes = lib.Nodes.Where(node => node.Name == nodeName).ToArray();
+                    if (lod < lodCount ? nodes.Length != 1 || !nodes[0].Primitives.Any(p => p.Indices.Length >= 3)
+                                       : nodes.Length != 0)
+                        throw Error($"unexpected or incomplete LOD node '{nodeName}'. Restore {path}");
+                }
+                resolved.Add(name, lib);
+            }
+            return resolved;
+        }
+
+        static List<object> ReadInstances(string file)
+        {
+            if (!File.Exists(file)) throw new FileNotFoundException(file + " missing - rerun build_world.py");
+            return Arr(Obj(Parse(File.ReadAllText(file))).Get("instances"));
         }
 
         public static WorldInstanceSet Build(RegionImporter.Result r, List<string> instanceFiles, out Colliders colliders)
         {
             string art = Path.Combine(EditorTools.RepoRoot, "art-source", "world");
+            var landmarkLibs = r.LandmarkLibraries ??
+                ValidateLandmarks(r.Region, instanceFiles, Path.Combine(art, "landmarks"), null);
             var props = GlbReader.Load(WorldLibrary.Resolve(r.Region, "props", "street_props.glb"));   // ADR 0174: per-region library
             Debug.Log($"[IMPORT] street library: {(WorldLibrary.HasRegionProps(r.Region) ? "region " + r.Region : "shared art-source")} ({WorldLibrary.Resolve(r.Region, "props", "street_props.glb")})");
             var trees = GlbReader.Load(Path.Combine(art, "vegetation", "trees.glb"));
             var impostors = GlbReader.Load(Path.Combine(art, "vegetation", "trees_lod2.glb"));
-            // Authored landmark assets (ADR 0067 / 0070 / 0071): art-source/world/landmarks/<asset>/<asset>.glb,
-            // prototypes "landmark_<...>" (+ .lod1 / .lod2) in the same frame as street_props.glb.
-            var landmarkLibs = new List<GlbReader>();
-            string lmDir = Path.Combine(art, "landmarks");
-            if (Directory.Exists(lmDir))
-                foreach (var f in Directory.GetFiles(lmDir, "*.glb", SearchOption.AllDirectories).OrderBy(x => x, StringComparer.Ordinal))
-                    landmarkLibs.Add(GlbReader.Load(f));
             var treeMeta = Obj(Obj(Parse(File.ReadAllText(Path.Combine(art, "vegetation", "trees_meta.json")))).Get("trees"));
 
             string path = $"{r.Dir}/Instances.asset";
@@ -212,11 +301,8 @@ namespace Game.World.Import
                 float baseDepth = baseBand == 0 ? 0f : Mathf.Pow(2f, baseBand - 1) * 0.125f;
                 bool tree = name.StartsWith("tree_");
                 var lodNodes = new List<(GlbReader g, GlbReader.MeshNode n)>();
-                var src = tree ? trees : props;
+                var src = landmarkLibs.TryGetValue(name, out var landmark) ? landmark : tree ? trees : props;
                 var n0 = src.Find(name);
-                if (n0 == null && !tree)
-                    foreach (var lib in landmarkLibs)
-                        if (lib.Find(name) is GlbReader.MeshNode ln) { src = lib; n0 = ln; break; }
                 if (n0 == null && name.StartsWith("fab_") && FabMaterials.Library(name) is string fabPath)
                 {
                     src = GlbReader.Load(fabPath);
@@ -414,8 +500,7 @@ namespace Game.World.Import
             int forestTrees = 0, forestOrphans = 0;
             foreach (var f in instanceFiles)
             {
-                if (!File.Exists(f)) throw new FileNotFoundException(f + " missing - rerun build_world.py");
-                foreach (var io in Arr(Obj(Parse(File.ReadAllText(f))).Get("instances")))
+                foreach (var io in ReadInstances(f))
                 {
                     var it = Obj(io);
                     string p = Str(it.Get("p"));

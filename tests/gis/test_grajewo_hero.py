@@ -78,7 +78,84 @@ def test_grajewo_changed_footprint_leaves_rule_fallback(site):
     report = {}
     heroes = HB.plan(REGION, overrides, changed, origin, Ground.sample, report)
     assert changed["features"][1]["id"] not in HB.targets(heroes)
-    assert report["hero_buildings"]["stale"] == [{"id": "grajewo-belfry-s25", "why": "asset footprint_changed"}]
+    stale, = report["hero_buildings"]["stale"]
+    assert stale["id"] == "grajewo-belfry-s25" and stale["why"] == "asset footprint_changed"
+    assert "make_grajewo_church.py" in stale["rebuild"]
+    assert "grajewo_belfry/dims.json" in stale["rebuild"]
+    assert "grajewo_church/bdot-shells.geojson" in stale["rebuild"]
+
+
+def test_grajewo_fence_collision_covers_footing_and_piers(site):
+    fc, origin, overrides = site
+    report, buf = {}, MeshBuf()
+    heroes = HB.plan(REGION, overrides, fc, origin, Ground.sample, report)
+    HB.apply(buf, heroes, [], report)
+    footprints = [shapely.MultiPoint(p.V[:, :2]).convex_hull for p in buf.parts
+                  if p.mat == "collision_fence"]
+    collision = shapely.union_all(footprints)
+    lines = [np.asarray(line) for line in heroes[0]["spec"]["ground"]["fence"]]
+    for line in lines:
+        for a, b in zip(line[:-1], line[1:]):
+            tangent = b[:2] - a[:2]
+            tangent /= np.linalg.norm(tangent)
+            normal = np.array([-tangent[1], tangent[0]])
+            mid = (a[:2] + b[:2]) / 2
+            for sign in (-1, 1):
+                assert collision.covers(shapely.Point(mid + sign * .195 * normal))
+        end = line[-1, :2]
+        tangent = end - line[-2, :2]
+        tangent /= np.linalg.norm(tangent)
+        normal = np.array([-tangent[1], tangent[0]])
+        assert collision.covers(shapely.Point(end + .32 * tangent + .275 * normal))
+    dims = heroes[0]["spec"]["dims"]
+    a, b = np.asarray(dims["fence"]["opening_uv"])
+    axis = np.asarray(dims["axis"]["u"])
+    axis /= np.linalg.norm(axis)
+    lateral = np.array([-axis[1], axis[0]])
+    gap = [(a + t * (b - a)) @ np.array([axis, lateral]) + dims["axis"]["origin_en"] for t in (.15, .85)]
+    assert not collision.intersects(shapely.LineString(gap))
+
+
+@pytest.mark.parametrize("hole", [False, True])
+def test_grajewo_primary_footprint_claim_preserves_other_geometry(site, hole):
+    fc, origin, overrides = site
+    fc = copy.deepcopy(fc)
+    church = fc["features"][0]
+    polygons = church["geometry"]["coordinates"]
+    ring = np.asarray(polygons[0][0])
+    polygons.append([(ring + [80, 0]).tolist()])
+    if hole:
+        centre = ring.mean(axis=0)
+        polygons[0].append((centre + .05 * (ring - centre)).tolist())
+    report = {}
+    heroes = HB.plan(REGION, overrides, fc, origin, Ground.sample, report)
+    targets = HB.targets(heroes)
+    assert (church["id"] in targets) is (not hole)
+    if hole:
+        assert "unsupported footprint topology" in report["hero_buildings"]["stale"][0]["why"]
+    models = BM.load(fc, origin, overrides, hero=targets)
+    first, second = [b for b in models if b["id"].split("#")[0] == church["id"]]
+    assert ("hero_asset" in first["ovr"]) is (not hole)
+    assert "hero_asset" not in second["ovr"]
+    buf = MeshBuf()
+    BM.build(buf, [second], Ground(), Ground.sample, shapely.Polygon(), None, {})
+    assert {"buildings", "buildings_low", "collision"} <= {p.layer for p in buf.parts}
+
+
+def test_grajewo_competing_claims_emit_one_owner(site):
+    fc, origin, overrides = site
+    church = next(o for o in overrides if o.get("asset") == ASSETS[0])
+    duplicate = {**church, "id": "duplicate"}
+    shell = {"id": "survey", "target": {"building": church["buildings"][0]}, "set": {"lod2_shell": {"mesh": "survey"}}}
+    for competitors, owner, count in (([duplicate], church["id"], 1), ([shell], "lod2_shell", 0)):
+        report, instances, buf = {}, [], MeshBuf()
+        plan = HB.plan(REGION, overrides + competitors, fc, origin, Ground.sample, report)
+        HB.apply(buf, plan, instances, report)
+        assert sum(row["p"] == "landmark_grajewo_church" for row in instances) == count
+        stale, = report["hero_buildings"]["stale"]
+        assert stale["why"].endswith("already owned by " + owner)
+        assert ("duplicate" if count else church["id"]) == stale["id"]
+        assert any(p.src == f"hero:{church['id']}:fence" for p in buf.parts) is bool(count)
 
 
 @pytest.mark.parametrize("asset,budget,ends", [
@@ -131,3 +208,36 @@ def test_grajewo_glb_geometry(asset, budget, ends):
         assert 0 < count == meta["tris"][level] <= budget[level]
         if asset == ASSETS[0]:
             assert max(heights) == pytest.approx(37.4, abs=.002)
+
+
+@pytest.mark.parametrize("region", ["s8-09", "dk65-grajewo-23", "dk8-korycin-17", "dw676-suprasl-08",
+                                    "dw670-02", "dw670-20"])
+def test_shipped_hero_primitive_materials_match_world_manifest(region):
+    from roads.build_world import MATERIALS
+
+    for override in pipeline.load_overrides(region):
+        if override.get("kind") not in (HB.KIND, HB.PROP_KIND):
+            continue
+        _, path, meta_path = HB.asset_paths(override["asset"])
+        require_lfs(path)
+        doc, _, _ = read_glb(path)
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        materials = {doc["materials"][p["material"]]["name"]
+                     for mesh in doc["meshes"] for p in mesh["primitives"]}
+        assert materials == set(meta["materials"]), path
+        assert materials <= MATERIALS.keys(), (path, sorted(materials - MATERIALS.keys()))
+
+
+def test_landmark_manifest_pins_shipping_sources():
+    from roads.build_world import landmark_prototypes
+
+    glb = {"asset": "radule_church", "prototype": "landmark_radule_church", "glb_sha256": "radule",
+           "tris": {"lod0": 1489, "lod1": 995}}
+    segmented = {"asset": "kwadrat_park", "prototypes": ["landmark_depot_kwadrat_park_00",
+                 "landmark_depot_kwadrat_park_roof"], "glb_sha256": "park", "tris": {"lod0": 1, "lod1": 1, "lod2": 1}}
+    required = landmark_prototypes([glb], [segmented], [])
+    assert required == {
+        "landmark_radule_church": {"file": "radule_church/radule_church.glb", "sha256": "radule", "lod_count": 2},
+        "landmark_depot_kwadrat_park_00": {"file": "kwadrat_park/kwadrat_park.glb", "sha256": "park", "lod_count": 3},
+        "landmark_depot_kwadrat_park_roof": {"file": "kwadrat_park/kwadrat_park.glb", "sha256": "park", "lod_count": 3},
+    }

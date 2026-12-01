@@ -1122,42 +1122,64 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Cztery bramki GIS 65/65, EditMode Win64 1/1, GLB odtworzony bez różnic. Raport i dowody skopiowane do artifacts/codex-hero-goniadz-s25 w repo głównym. Slot heavy zwolniony.
 - Następny krok lidera po fali 24: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-02_High -Tier High -Lighting clear -Cameras goniadz_dw670` oraz `-Lighting overcast`.
 
-## codex-w19-routelinks-s25 · integracja grafów
-- Przeczytano reguły i instrukcję fali. Scalono regen-wave-19-s25 z grafami z 1dbbaca74 do gałęzi zadania.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streaming/route_links.py --out artifacts/codex-w19-routelinks-s25/before.json`.
+## codex-hero-suchowola-s25 · pomiar
+- Wyodrębniono obrys BDOT10k i powierzchnie LoD2 kościoła. LoD1 ma 15,58 m, kalenica nawy 19,14 m, wierzchołki LoD2 30,43 i 30,57 m. Zdjęcia pokazują wyższe murowane trzony wież niż powierzchnie surowego LoD2.
+- Następny krok po opracowaniu bryły: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/make_suchowola.py`.
 
-## codex-w19-routelinks-s25 · rozpoznanie szwów
-- Przypisano węzły i kierunki po obu stronach wszystkich 18 wierszy planu. W Jeżewie przejazd na zachód przecina szew po łącznicy 183381874, powrót na DW671 po way 97647194.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streaming/route_links.py` po wpisaniu kierunków.
+## codex-hero-suchowola-s25 · assety i rejestracja
+- Zarejestrowano kościół (449/214/95 trójkątów) i Łuk Papieski (2352/1008/176) na dw670-20. Podgląd GIS zachował 416 trójkątów kolizji kościoła. W 389 próbkach NMPT głaz nigdy nie miał prześwitu.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.
 
-## codex-w19-routelinks-s25 · eksport obu kierunków
-- Dodano jawne odcinki dla 36 kierunkowych przejść, w tym dwie wizyty w s8-11 w każdym kierunku. Pomiar przerw po pierwszej korekcie: maks. 0,090 m. Sprawdzone zapory 180/180 i cztery bramki budżetowe 65/65.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-w19-routelinks-s25/optimize-swept.py s8-09-to-10 tykocin-south-bank tykocin-south-bank-to-jezewo`.
+## codex-hero-suchowola-s25 · pierwsze rendery i korekta podglądu
+- Unity High Win64 zapisało 16 PNG clear/overcast. Powiększenia DK8 pokazują obie wieże i niemal krawędziowy szczyt łuku. Kadr zachodni pokazał przesłonę z zastępczej bryły NMPT, więc kadry detali wydzielono na NMT.
+- Pomiary rozszerzono na obie wizyty dw670-20. Głaz zasłonięty w 618/618 stacjach. Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.
 
-## codex-w19-routelinks-s25 · próba toru kół i pomiar GLB
-- Skorygowano tory na S8-09 i w obu kierunkach w Tykocinie. Audyt GLB identyfikuje jezdnię z wybranego węzła grafu, także gdy punkt pasa leży bliżej osi sąsiedniej łącznicy.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py tests/gis/test_tile_graph_0235.py`. Pomiar wykazał uskok niwelety na jezdni wschodniej S8 między s8-08 a s8-07, do odbioru z liderem.
+## codex-hero-suchowola-s25 · zgodność narzędzia QA
+- Kompilator Unity odrzucił użyte przeciążenie File.Move. Zapis statystyk obu etapów używa teraz obsługiwanego File.Copy.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`.
 
-## codex-w19-routelinks-s25 · korekta powrotu z Tykocina
-- Próba całego zestawu ujawniła ostatni punkt poza nawierzchnią przy skręcie na Sokołowską. W powtórce z ponownym próbkowaniem 1,20 m przesunięcia daje 0 punktów poza asfaltem.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py -k test_links_keep_tyres_on_hard_surface`, sprawdzić pełny eksport i przekazać uskok S8.
+## codex-hero-suchowola-s25 · korekta detali i źródła
+- Po zbliżeniu poprawiono gzyms, cztery nisze i naczółki zachodniej fasady. Kościół ma 621/286/95 trójkątów. Wersja daleka zachowała 95 trójkątów. Dodano rejestr źródeł i ADR roboczy.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`, następnie cztery bramki budżetowe przez wgpy.cmd.
 
-## codex-w19-routelinks-s25 · przekazanie
-- Pełny eksport identyczny SHA256 z runtime. check-corridors PASS, 36/36 połączeń pasów do 0,090 m, końcowa powtórka toru i korytarzy 2/2, budżety 65/65. Test niwelety wykrywa 2,453 m na S8 s8-08 → s8-07 (OSM 415473452).
-- Następny krok lidera po scaleniu do fali 19 i poprawce geometrii: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seam_z.py s8-08:s8-07 --ways 415473452`, potem `pwsh -File artifacts/regen-wave-19-s25/final.ps1`.
+## codex-hero-suchowola-s25 · odbiór
+- Obejrzano końcowe 16 PNG Unity Win64 High clear/overcast oraz porównania z Commons. Dwa hełmy czytelne z około 1,07 km w powiększeniach DK8. Szczyt łuku widoczny niemal od końca. LOD2 to 271 trójkątów łącznie.
+- Przeszło 78 testów GIS (60,55 s), w tym cztery wymagane pliki. Slot heavy zwolniony. Raport i dowody w artifacts/codex-hero-suchowola-s25. Pełny przejazd na wygenerowanym kaflu jest UNVERIFIED.
+- Następny krok lidera: `git log --oneline 264f10923..codex-hero-suchowola-s25`. Po integracji fali 24: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-20_High -BuildTarget Win64 -Pc -Tier High -Lighting clear -Cameras suchowola_dk8_forward,suchowola_dk8_right`. Powtórzyć dla overcast pod slotem heavy.
 
-## codex-w19-seams-s25 · rozpoznanie
-- Fala 19 ma sześć różnic profilu na S8 oraz dwie drogi wyłączone w Krywlanych przez ADR 0314. Istniejący planer szwów pozostawia parę pas dzielący–krawężnik bez uzgodnienia.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.seams --tiles s8-06,s8-07,s8-10,s8-11,bialystok-krywlany,dw669-wiadukt --md artifacts/codex-w19-seams-s25/seams-before.md`.
+## codex-hero-suchowola-s25 · scalenie main
+- Rozwiązano pięć konfliktów, w tym STATUS.md. Zachowano reguły LOD i oba podglądy Goniądza i Suchowoli, licencje oraz dotychczasowe ścieżki pozostałych hero i mostów. Rozszerzono test importu o oba prototypy Suchowoli.
+- Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_hero_building.py tests/gis/test_hero_depot.py tests/gis/test_gate3_landmarks.py tests/gis/test_grajewo_hero.py tests/gis/test_korycin_hero.py tests/gis/test_radule_church.py tests/gis/test_suprasl_hero.py tests/gis/test_truss_bridge_0320.py tests/gis/test_beam_bridge_dw678.py tests/gis/test_bridge_clearance.py`.
 
-## codex-w19-seams-s25 · generator i graf
-- Uzgodniono pas dzielący z krawężnikiem w istniejącym planerze ADR 0275. Odbudowano graf Krywlanych z cache w izolowanych artefaktach: 393 → 396 węzłów i 452 → 455 krawędzi. Przywrócono dwie drogi i dodano dwa jawne cofnięcia zapór. Dodano regresje.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave19_seams_s25.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+## codex-hero-suchowola-s25 · bramki GIS po scaleniu
+- GIS 150/150 w 96,20 s, w tym 65/65 w czterech bramkach. Obejrzano archiwalne ujęcia przed i po dla Goniądza i Suchowoli w High clear i overcast.
+- Następny krok pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.
 
-## codex-w19-seams-s25 · rozstrzygnięcie profilu S8
-- Próba wykazała, że wszystkie trzy krawężniki S8 mają flagę `tight` od równoległej jezdni. Wspólny profil przyjmuje ten wariant po obu stronach, aby pas dzielący nie wchodził na jezdnię. Na DW669 audyt potwierdził trzy połączenia dwóch dróg, z różnicą osi 0 m.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.seams --tiles s8-06,s8-07,s8-10,s8-11,bialystok-krywlany,dw669-wiadukt --json artifacts/codex-w19-seams-s25/seams-after.json --md artifacts/codex-w19-seams-s25/seams-after.md`.
+## codex-hero-suchowola-s25 · odbiór scalenia
+- EditMode Win64 1/1, importer wczytał 16 prototypów z właściwymi LOD i maskami cieni. Skompilowano uzgodniony podgląd, potwierdzono sumy SHA GLB i zwolniono slot heavy. Raport i dowody w artifacts/codex-hero-suchowola-s25.
+- Następny krok lidera: `git log --oneline main..codex-hero-suchowola-s25`. Po integracji i wygenerowaniu kafli: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-20_High -BuildTarget Win64 -Pc -Tier High -Lighting clear -Cameras suchowola_dk8_forward,suchowola_dk8_right`. Powtórzyć w overcast oraz dla World_dw670-02_High z kamerą goniadz_dw670 pod slotem heavy.
 
-## codex-w19-seams-s25 · odbiór offline i przekazanie
-- Trzy szwy, 33 przecięcia, 8 → 0 FAIL. Pytest 72/72. Obejrzano zachowane PNG High clear/overcast i wykresy danych. Dowody i polecenia w `artifacts/codex-w19-seams-s25/WYNIKI.md` oraz `REPORT.md` w worktree i w głównym katalogu artefaktów.
-- Następny krok lidera po integracji: `. ./artifacts/regen-wave-19-s25/common.ps1`, wykonać blok redo-one z `REPORT.md` w worktree fali 19, po imporcie sześciu kafli uruchomić `pwsh -NoProfile -File artifacts/regen-wave-19-s25/final.ps1`.
+## codex-heroes-fix-s25 · pomiar bazowy
+- Przeczytano zasady, raport i ADR. Zapisano bazowy pomiar 6 regionów bez zapisu kafli, z obrysami referencyjnymi i płaskim gruntem 130 m.
+- Następny krok: wdrożyć preflight biblioteki i uruchomić `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` pod slotem heavy.
+
+## codex-heroes-fix-s25 · preflight P1
+- Importer sprawdza wymagane prototypy przed zapisem zasobów regionu, wykrywa duplikaty i wczytuje geometrię wyłącznie referencjonowanych bibliotek.
+- Następny krok: rozszerzyć kontrakt eksportu i testy, następnie `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` pod slotem heavy.
+
+## codex-heroes-fix-s25 · generator, kolizja i testy regresji
+- Wspólny eksport i kontrakt LOD, rejestr profili ogrodzeń i wyłączność zastępstw. Odtworzono 16/16 SHA GLB i 16/16 instancji. W Grajewie emiter dodaje 46 pudełek kolizji.
+- Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` oraz GIS pod slotem heavy.
+
+## codex-heroes-fix-s25 · manifest i ADR
+- Manifest wiąże plik, SHA i LOD także dla segmentów wiaduktu i hali. W ADR 0070 zapisano walidację, pierwszeństwo oraz zachowanie otworu bramy.
+- Następny krok: odczytać wyniki `Get-Content artifacts/logs/test-editmode-20261201-145616.log -Tail 30` i zapisać raport WYNIKI.md.
+
+## codex-heroes-fix-s25 · korekta po pierwszym EditMode
+- Pierwszy test wykrył brak obsługi InvalidDataException dla pomijanej biblioteki oraz zależność fixture od lokalnego pakietu PBR. Obsłużono wyjątek i dodano wejściowe PNG do izolowanego testu.
+- Następny krok po zwolnieniu slotu: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.
+
+## codex-heroes-fix-s25 · odbiór techniczny
+- GIS 165/165 z czterema bramkami, ponowienie Grajewa 16/16, EditMode Win64 2/2. Slot heavy zwolniony. Raport i dowody w artifacts/codex-heroes-fix-s25.
+- GLB i położenia 16 instancji zgodne przed/po. Obejrzano archiwum High clear/overcast. Bieżący visual-qa pełnych kafli UNVERIFIED w limicie Unity do testów.
+- Następny krok lidera po integracji: `pwsh scripts/visual-qa.ps1 -Scene World_dk65-grajewo-23_High -BuildTarget Win64 -Pc -Tier High -Lighting clear` oraz analogicznie dla overcast pod slotem heavy.
