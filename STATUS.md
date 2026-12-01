@@ -1193,3 +1193,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Krok 3. Bramki GIS 69/69. Test planera reimportu i próba kumulacji katalogu przeszły. Na czterech obejrzanych kadrach źródłowych Starosielc defekt występuje przed i po. Zapisano plan buildu i szkic informacji dla graczy.
 - Następny krok: `git status --short --branch` po zapisaniu i skopiowaniu raportu `WYNIKI.md`.
+
+- Krok 4. Raport i dowody skopiowane do głównego `artifacts/codex-build12-prep-s25`. Stan #12: oczekuje na redo DW669, odbiór wybranego zakresu, miejsce na dysku i import. Unity ani player nie były uruchamiane.
+- Następny krok dla lidera po fali 20: `git log --oneline d2d82db04..codex-build12-prep-s25`, potem w projekcie integracyjnym `pwsh artifacts/regen-wave-18-s25/reimport-all.ps1 -Build12Stage 1 -Lanes 1 -WhatIf`.
