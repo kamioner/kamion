@@ -299,16 +299,22 @@ namespace Game.UI.Navigation
 
         static bool Joins(Leg from, Leg to)
         {
-            if (from.Path.DirectedCount == 0 || to.Path.DirectedCount == 0) return false;
+            if (from.Path.DirectedCount == 0 || to.Path.DirectedCount == 0 ||
+                from.Path.Count == 0 || to.Path.Count == 0) return false;
             int a = from.Path.Directed[from.Path.DirectedCount - 1], b = to.Path.Directed[0];
             var ga = from.Graph; var gb = to.Graph;
-            Vector2 end = ga.NodePos[ga.EndNode(a)], start = gb.NodePos[gb.StartNode(b)];
-            double dx = (from.AnchorX - to.AnchorX) + end.x - start.x;
-            double dy = (from.AnchorY - to.AnchorY) + end.y - start.y;
+            return SameCut(ga.NodePos[ga.EndNode(a)], gb.NodePos[gb.StartNode(b)], from, to) &&
+                SameCut(from.Path.Points[from.Path.Count - 1], to.Path.Points[0], from, to) &&
+                Vector2.Dot(ga.DirectionAt(a, ga.GeomLength(a >> 1), 1f), gb.DirectionAt(b, 0f, 1f)) > 0.5f;
+        }
+
+        static bool SameCut(Vector2 end, Vector2 start, Leg from, Leg to)
+        {
             // Same cut through the road, allowing float coordinates in different tile frames (WORKING_VALUE).
             const double toleranceM = 0.05;
-            return dx * dx + dy * dy <= toleranceM * toleranceM &&
-                Vector2.Dot(ga.DirectionAt(a, ga.GeomLength(a >> 1), 1f), gb.DirectionAt(b, 0f, 1f)) > 0.5f;
+            double dx = (from.AnchorX - to.AnchorX) + end.x - start.x;
+            double dy = (from.AnchorY - to.AnchorY) + end.y - start.y;
+            return dx * dx + dy * dy <= toleranceM * toleranceM;
         }
 
         ushort Intern(string s)

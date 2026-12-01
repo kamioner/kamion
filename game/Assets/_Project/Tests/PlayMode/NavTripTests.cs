@@ -244,6 +244,17 @@ namespace Game.Tests
             Assert.AreEqual(150f, trip.Combined.Length, 0.01f);
         }
 
+        [Test]
+        public void StrictCargoRejectsOffsetCarriagewaysAtTheSameGraphNode()
+        {
+            var next = Eastbound(1f);
+            next.NodePos[0] = Vector2.zero; // shared node, different points in the directed road geometry
+            var trip = SyntheticCargo(Eastbound(), next);
+            Assert.IsFalse(trip.StepPlan(new Vector2(25, 0), 90));
+            Assert.IsTrue(trip.StepPlan(new Vector2(25, 0), 90));
+            Assert.IsTrue(trip.Failed);
+        }
+
         [UnityTest]
         public IEnumerator LiveMassChangeReplansTheRemainingCargoAndPreservesOrdinaryChoice()
         {

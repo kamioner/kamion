@@ -256,8 +256,8 @@ namespace Game.Gameplay
             if (job == null) trip = CreateTrip(ws, data, false);
             else
             {
-                if (m_OfferPlans.TryGetValue(id, out trip) && OfferPoseIsCurrent() && CanStartJob(ws, job))
-                    m_OfferPlans.Remove(id); // The active trip now owns its mutable paths and planning buffers.
+                if (m_OfferPlans.TryGetValue(job.id, out trip) && OfferPoseIsCurrent() && CanStartJob(ws, job))
+                    m_OfferPlans.Remove(job.id); // The active trip now owns its mutable paths and planning buffers.
                 else
                     trip = CreateJob(ws, job);
                 if (trip == null || trip.Failed) return false;

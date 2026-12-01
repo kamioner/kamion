@@ -126,12 +126,14 @@ function Invoke-RegionalPrepare {
             if ($current -and (Test-PreparedAnchor $id)) { continue }
             $source = Get-WaveStamp 'anchor' @($id)
             Assert-WaveDisk 'bazowy import' $id
+            foreach ($file in "$stateDir/tiles/$id.before-anchor","$stateDir/tiles/$id.rebuilt-anchor") {
+                if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file }
+            }
             Import-Tile $id
             Render-WaveTile $id before
+            if (!(Test-WaveBaseline $id)) { throw "Niekompletne kadry kotwicy: $id" }
             if ($source -cne (Get-WaveStamp 'anchor' @($id))) { throw "Zmiana źródła podczas zapisu bazy: $id" }
             Set-WaveStamp "$stateDir/tiles/$id.before-anchor" $source
-            $rebuilt = "$stateDir/tiles/$id.rebuilt-anchor"
-            if (Test-Path -LiteralPath $rebuilt) { Remove-Item -LiteralPath $rebuilt }
         }
         Set-WaveStamp "$stateDir/prepare.done" (Get-WaveStamp 'prepare' ($tiles + $anchors))
     } finally { Exit-RegionalWave $guard }
@@ -287,8 +289,9 @@ function Get-WaveCameraSet([string]$Id, [string]$Phase, [string]$Light) {
     $names = @(Get-Content -LiteralPath "$folder/cameras.txt")
     if (!$names.Count) { throw "Pusty zestaw kamer: $folder" }
     foreach ($name in $names) {
+        if ($name -cnotmatch '^[^/\\]+\.png$') { throw "Nieprawidłowa nazwa kadru: $name" }
         $file = Get-Item -LiteralPath "$folder/$name"
-        if ($file.Length -eq 0) { throw "Pusty PNG: $file" }
+        if ($file.PSIsContainer -or $file.Length -eq 0) { throw "Pusty PNG: $file" }
     }
     $names
 }

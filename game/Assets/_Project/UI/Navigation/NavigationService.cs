@@ -526,7 +526,7 @@ namespace Game.UI.Navigation
         bool RefreshTripLimits()
         {
             var t = m_Trip;
-            if (t == null || t.Current < 0 || !HasPosition) return false;
+            if (t == null || t.Failed || t.Current < 0 || !HasPosition) return false;
             Truck = CurrentTruckLimits();
             if (t.Truck.SameAs(Truck)) return false;
             t.ReplanRemaining(Truck);

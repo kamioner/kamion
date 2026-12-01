@@ -949,3 +949,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-review-fixes3-s25 · nawigacja przewozów
 - Wprowadzono walidację dostępu i kierunku na szwie, ponowne planowanie po zmianie limitów zestawu, komunikat o przerwaniu z zachowaniem preferencji oraz przyrostową weryfikację ofert.
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavTripTests` pod slotem heavy oraz cztery zestawy budżetowe GIS.
+
+## codex-review-fixes3-s25 · pierwsza walidacja PlayMode
+- PlayMode 38/39. Nowe regresje zielone. Jawny test zrzutów Capture_Devices zatrzymał DrivingLab przy VehicleBody.Initialize. Uściślono kontrolę końców polilinii na szwie i odświeżanie statusu kadrów kotwicy.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'NavTripTests;NavStreamFollowTests;NavRestrictionWarning0307Tests'` pod slotem heavy oraz odtworzenie Capture_Devices na wersji bazowej.
