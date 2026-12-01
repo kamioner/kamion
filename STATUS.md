@@ -995,3 +995,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_radule_church.py`
 - Pierwszy eksport poprawionego wieńca i elewacji: 1303 / 1000 tris. Lokalne materiały korzystają z istniejących zestawów PBR.
 - Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity.log -Tail 40`
+- Obejrzano 16 klatek iteracji 1. Skorygowano prześwit dzwonnicy, podparcie ażurowej korony i uskok 0,56 m w źródłowym narożniku. Eksport iteracji 2: 1473 / 979 tris.
+- Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity-final.log -Tail 30`
