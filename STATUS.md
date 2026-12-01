@@ -1065,3 +1065,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · odbiór scalenia
 - GIS 113/113 w 64,93 s, w tym wszystkie cztery bramki budżetowe. EditMode Win64 1/1, rzeczywisty import 13 prototypów z kontrolą LOD i cieni. Kod podglądu skompilowany w przebiegu EditMode. Slot zwolniony. Raport i dowody w artifacts/codex-hero-suprasl-s25.
 - Następny krok lidera: `git log --oneline 3c27f2c00..codex-hero-suprasl-s25`, a po integracji i przygotowaniu kafli uruchomić ich odbiór Visual QA High clear i overcast.
+
+## codex-hero-fix-suprasl-s25 · diagnoza rundy 2
+- Punkt powrotu `f1b30b290`. Przeczytano ADR Supraśla i Bokin oraz obejrzano plansze krytyka i fotografie Commons. Zapisano kadry High clear i overcast z rundy 2 jako stan przed poprawkami.
+- Następny krok: `git diff -- tools/blender/world/landmarks tools/worldgen/streetscape Data/Regions` po korekcie geometrii i podglądów.
