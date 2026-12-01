@@ -2,7 +2,6 @@ id: dw678-13
 title: DW678 — Krywlany → Łupianka Stara, odcinek 13
 status: WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-10,-7))
 candidate: L_dw678_etap2
-definition_only: true
 crs:
   horizontal: EPSG:2180 (ETRF2000-PL / CS92)
   vertical: PL-EVRF2007-NH (EPSG:9651)
@@ -12,24 +11,78 @@ bbox:
   ymin: 580863.0
   xmax: 758539.0
   ymax: 582911.0
-  width_m: 2048
-  height_m: 2048
+  width_m: 2048.0
+  height_m: 2048.0
 origin:
   x: 757515
   y: 581887
-  z: null
-  note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+  z: 133.56
+  note: 'floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)'
 teryt_powiat: '2002'
-products: {}
-big_products_not_in_git: []
+teryt_powiat_extra:
+- '2013'
+products:
+  buildings.geojson: Data/Regions/dw678-13/buildings.geojson
+  ortho.json: Data/Regions/dw678-13/ortho.json
+  roads.graph.json: Data/Regions/dw678-13/roads.graph.json
+  terrain.json: Data/Regions/dw678-13/terrain.json
+big_products_not_in_git:
+- Data/raw/derived/dw678-13/heightmap_2049.r16
+- Data/raw/derived/dw678-13/ortho_0p25m.tif
 sources:
 - id: osm-geofabrik-podlaskie
   license: ODbL 1.0
   attribution: © OpenStreetMap contributors
   manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
   manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+- id: wave-offline-nmt-dw678-13
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-nmt-dw678-13.json
+  manifest_sha256: 07c8d77e3ce8d65ae10ced61d878121e6c294c201e645b8bdbe003fee6915d5f
+- id: wave-offline-orto-dw678-13
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/wave-offline-orto-dw678-13.json
+  manifest_sha256: 66ccbccbdceddddf4c2819f6f86d58f34b5231a64e2d8664a1fa2be773456994
+- id: gugik-bdot10k-2002
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2002.json
+  manifest_sha256: 550a4ca928a47b0cdd25282a46ee71f8973fcb1f3fedca850a48508253edf143
+- id: gugik-lod1-2024-2002
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2002.json
+  manifest_sha256: f1e73b0d1556eba660c75c3fe6340b8674b78b7d9f22d7495a9f3d12d441098d
+- id: gugik-lod2-2017-2002
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2002.json
+  manifest_sha256: e6805b9986e80e66df4a55d0173e1cf65f002614bb49daece804d913421a9842
+- id: gugik-bdot10k-2013
+  license: 'GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a
+    ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)'
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)'
+  manifest: Data/SourceManifests/gugik-bdot10k-2013.json
+  manifest_sha256: 8129a0b6e92de86d3972013876f839e6729c0109bb82381c2c5d204dbb708283
+- id: gugik-lod1-2024-2013
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod1-2024-2013.json
+  manifest_sha256: 040a88e8d1d9d0e6d2af48085f0b3f2ef7dd9c8b77025b90265ac6de064e215e
+- id: gugik-lod2-2017-2013
+  license: 'CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: ''dostępne
+    bezpłatnie i możliwe do dowolnego wykorzystania'''
+  attribution: 'Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0'
+  manifest: Data/SourceManifests/gugik-lod2-2017-2013.json
+  manifest_sha256: 29793d0e24470b9052b8927a91629b8a6c1be15a08086c99c9c04b806d7dc3ad
 rebuild:
 - uv run --project tools/worldgen tools/worldgen/ingest.py --region dw678-13
 - uv run --project tools/worldgen tools/worldgen/build_region.py --region dw678-13
-teryt_powiat_extra:
-- '2013'

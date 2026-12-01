@@ -1067,14 +1067,14 @@
           ],
           "texel_mm": 4.69,
           "dir": "box_panel/High",
-          "png_bytes": 1589691,
+          "png_bytes": 1681728,
           "files": [
             "T_box_panel_BaseColor.png",
             "T_box_panel_MaskMap.png",
             "T_box_panel_Normal.png",
             "T_box_panel_Var.png"
           ],
-          "smoothness_mean": 0.583,
+          "smoothness_mean": 0.568,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "5x5",
@@ -1090,14 +1090,14 @@
           ],
           "texel_mm": 9.38,
           "dir": "box_panel/Medium",
-          "png_bytes": 459610,
+          "png_bytes": 488937,
           "files": [
             "T_box_panel_BaseColor.png",
             "T_box_panel_MaskMap.png",
             "T_box_panel_Normal.png",
             "T_box_panel_Var.png"
           ],
-          "smoothness_mean": 0.583,
+          "smoothness_mean": 0.567,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "6x6",
@@ -1113,14 +1113,14 @@
           ],
           "texel_mm": 18.75,
           "dir": "box_panel/Low",
-          "png_bytes": 117169,
+          "png_bytes": 127020,
           "files": [
             "T_box_panel_BaseColor.png",
             "T_box_panel_MaskMap.png",
             "T_box_panel_Normal.png",
             "T_box_panel_Var.png"
           ],
-          "smoothness_mean": 0.582,
+          "smoothness_mean": 0.567,
           "astc": {
             "BaseColor": "8x8",
             "Normal": "8x8",
@@ -1136,15 +1136,15 @@
       ],
       "albedo": {
         "mean_lum_linear": 0.5,
-        "p05": 0.4292,
-        "p95": 0.5349,
+        "p05": 0.3811,
+        "p95": 0.5454,
         "mean_rgb_linear": [
-          0.5,
-          0.5,
-          0.5
+          0.5042,
+          0.4994,
+          0.494
         ]
       },
-      "hf_ratio_albedo": 0.0105,
+      "hf_ratio_albedo": 0.0047,
       "ao_mean": 0.998
     },
     "brick": {
@@ -1395,14 +1395,14 @@
           ],
           "texel_mm": 4.88,
           "dir": "car_grime/High",
-          "png_bytes": 2059975,
+          "png_bytes": 2155352,
           "files": [
             "T_car_grime_BaseColor.png",
             "T_car_grime_MaskMap.png",
             "T_car_grime_Normal.png",
             "T_car_grime_Var.png"
           ],
-          "smoothness_mean": 0.586,
+          "smoothness_mean": 0.56,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "5x5",
@@ -1418,14 +1418,14 @@
           ],
           "texel_mm": 9.77,
           "dir": "car_grime/Medium",
-          "png_bytes": 482140,
+          "png_bytes": 506126,
           "files": [
             "T_car_grime_BaseColor.png",
             "T_car_grime_MaskMap.png",
             "T_car_grime_Normal.png",
             "T_car_grime_Var.png"
           ],
-          "smoothness_mean": 0.586,
+          "smoothness_mean": 0.56,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "6x6",
@@ -1441,14 +1441,14 @@
           ],
           "texel_mm": 19.53,
           "dir": "car_grime/Low",
-          "png_bytes": 105996,
+          "png_bytes": 112675,
           "files": [
             "T_car_grime_BaseColor.png",
             "T_car_grime_MaskMap.png",
             "T_car_grime_Normal.png",
             "T_car_grime_Var.png"
           ],
-          "smoothness_mean": 0.586,
+          "smoothness_mean": 0.56,
           "astc": {
             "BaseColor": "8x8",
             "Normal": "8x8",
@@ -1463,16 +1463,16 @@
         7e-05
       ],
       "albedo": {
-        "mean_lum_linear": 0.5,
-        "p05": 0.3744,
+        "mean_lum_linear": 0.4914,
+        "p05": 0.3273,
         "p95": 0.5342,
         "mean_rgb_linear": [
-          0.5063,
-          0.4995,
-          0.4864
+          0.5015,
+          0.4903,
+          0.4729
         ]
       },
-      "hf_ratio_albedo": 0.0069,
+      "hf_ratio_albedo": 0.0056,
       "ao_mean": 1.0
     },
     "car_grime_clean": {
@@ -1501,14 +1501,14 @@
           ],
           "texel_mm": 4.88,
           "dir": "car_grime_clean/High",
-          "png_bytes": 2017205,
+          "png_bytes": 2193414,
           "files": [
             "T_car_grime_clean_BaseColor.png",
             "T_car_grime_clean_MaskMap.png",
             "T_car_grime_clean_Normal.png",
             "T_car_grime_clean_Var.png"
           ],
-          "smoothness_mean": 0.621,
+          "smoothness_mean": 0.595,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "5x5",
@@ -1524,14 +1524,14 @@
           ],
           "texel_mm": 9.77,
           "dir": "car_grime_clean/Medium",
-          "png_bytes": 467164,
+          "png_bytes": 516606,
           "files": [
             "T_car_grime_clean_BaseColor.png",
             "T_car_grime_clean_MaskMap.png",
             "T_car_grime_clean_Normal.png",
             "T_car_grime_clean_Var.png"
           ],
-          "smoothness_mean": 0.621,
+          "smoothness_mean": 0.595,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "6x6",
@@ -1547,14 +1547,14 @@
           ],
           "texel_mm": 19.53,
           "dir": "car_grime_clean/Low",
-          "png_bytes": 103603,
+          "png_bytes": 116436,
           "files": [
             "T_car_grime_clean_BaseColor.png",
             "T_car_grime_clean_MaskMap.png",
             "T_car_grime_clean_Normal.png",
             "T_car_grime_clean_Var.png"
           ],
-          "smoothness_mean": 0.621,
+          "smoothness_mean": 0.595,
           "astc": {
             "BaseColor": "8x8",
             "Normal": "8x8",
@@ -1569,16 +1569,16 @@
         7e-05
       ],
       "albedo": {
-        "mean_lum_linear": 0.5184,
-        "p05": 0.5069,
+        "mean_lum_linear": 0.5078,
+        "p05": 0.4316,
         "p95": 0.5342,
         "mean_rgb_linear": [
-          0.5217,
-          0.5183,
-          0.511
+          0.516,
+          0.5068,
+          0.493
         ]
       },
-      "hf_ratio_albedo": 0.0255,
+      "hf_ratio_albedo": 0.0181,
       "ao_mean": 1.0
     },
     "cladding_vertical": {
@@ -2568,14 +2568,14 @@
           ],
           "texel_mm": 2.34,
           "dir": "curtain_folds/High",
-          "png_bytes": 2893125,
+          "png_bytes": 3130017,
           "files": [
             "T_curtain_folds_BaseColor.png",
             "T_curtain_folds_MaskMap.png",
             "T_curtain_folds_Normal.png",
             "T_curtain_folds_Var.png"
           ],
-          "smoothness_mean": 0.364,
+          "smoothness_mean": 0.365,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "5x5",
@@ -2591,14 +2591,14 @@
           ],
           "texel_mm": 4.69,
           "dir": "curtain_folds/Medium",
-          "png_bytes": 1003302,
+          "png_bytes": 1080448,
           "files": [
             "T_curtain_folds_BaseColor.png",
             "T_curtain_folds_MaskMap.png",
             "T_curtain_folds_Normal.png",
             "T_curtain_folds_Var.png"
           ],
-          "smoothness_mean": 0.364,
+          "smoothness_mean": 0.365,
           "astc": {
             "BaseColor": "6x6",
             "Normal": "6x6",
@@ -2614,14 +2614,14 @@
           ],
           "texel_mm": 9.38,
           "dir": "curtain_folds/Low",
-          "png_bytes": 357492,
+          "png_bytes": 382004,
           "files": [
             "T_curtain_folds_BaseColor.png",
             "T_curtain_folds_MaskMap.png",
             "T_curtain_folds_Normal.png",
             "T_curtain_folds_Var.png"
           ],
-          "smoothness_mean": 0.363,
+          "smoothness_mean": 0.365,
           "astc": {
             "BaseColor": "8x8",
             "Normal": "8x8",
@@ -2637,15 +2637,15 @@
       ],
       "albedo": {
         "mean_lum_linear": 0.5,
-        "p05": 0.4229,
-        "p95": 0.5553,
+        "p05": 0.3887,
+        "p95": 0.5628,
         "mean_rgb_linear": [
-          0.499,
-          0.499,
-          0.499
+          0.5016,
+          0.4984,
+          0.4954
         ]
       },
-      "hf_ratio_albedo": 0.0009,
+      "hf_ratio_albedo": 0.0006,
       "ao_mean": 0.993
     },
     "facade_atlas": {

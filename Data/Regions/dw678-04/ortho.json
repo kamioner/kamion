@@ -1,0 +1,31 @@
+{
+ "bounds": [
+  770827.0,
+  584959.0,
+  772875.0,
+  587007.0
+ ],
+ "file": "Data/raw/derived/dw678-04/ortho_0p25m.tif",
+ "in_git": false,
+ "res_m": 0.25,
+ "sha256": "b16d6a3a0d2609139d0fb8acab2874eb4ec71488406e107f0b2d11d141fb5965",
+ "size_px": [
+  8192,
+  8192
+ ],
+ "source_crs": [
+  "EPSG:2180"
+ ],
+ "source_manifest": "wave-offline-orto-dw678-04",
+ "source_mask": {
+  "missing_pixels": 0,
+  "total_pixels": 67108864
+ },
+ "source_res_m": [
+  [
+   0.25,
+   0.25
+  ]
+ ],
+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
+}

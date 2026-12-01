@@ -1,0 +1,163 @@
+{
+ "bbox": [
+  772875.0,
+  584959.0,
+  774923.0,
+  587007.0
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/dw678-03/heightmap_2049.r16",
+  "offset_m": 131.0,
+  "quantisation_step_mm": 0.351,
+  "scale_m_per_unit": 0.0003509575036240177,
+  "span_m": 23.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "nmt_gap_fill": {
+  "areas": [
+   {
+    "bbox_epsg2180": [
+     774095,
+     586938,
+     774095,
+     586938
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     774097,
+     586903,
+     774097,
+     586903
+    ],
+    "in_road": true,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     774118,
+     586536,
+     774118,
+     586536
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     774120,
+     586501,
+     774120,
+     586501
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     774141,
+     586134,
+     774141,
+     586134
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     774143,
+     586099,
+     774143,
+     586099
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     774162,
+     585767,
+     774162,
+     585767
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     774164,
+     585732,
+     774164,
+     585732
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     774185,
+     585365,
+     774185,
+     585365
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     774187,
+     585330,
+     774187,
+     585330
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   },
+   {
+    "bbox_epsg2180": [
+     774385,
+     585305,
+     774385,
+     585305
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   }
+  ],
+  "margin_m": 32,
+  "method": "IDW, original 8-connected perimeter",
+  "samples": 11
+ },
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "Exact NMT nodes except recorded NMT gap fills (including margin).",
+ "sha256_r16": "f76fd5cd0d55f7a38bd2a20b5ceeff1c23bc7a5bf94fc3719a7f16a449375ac2",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-dw678-03",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 152.51,
+  "mean": 140.04,
+  "min": 132.05
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}
