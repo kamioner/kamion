@@ -1,14 +1,15 @@
 # Windows integration test. The primary checkout and all shared data are synthetic.
 param(
     [ValidatePattern('^[a-zA-Z]$')][string]$Drive = 'E',
-    [switch]$ExplicitDrive
+    [switch]$ExplicitDrive,
+    [switch]$Local
 )
 $ErrorActionPreference = 'Stop'
 $repo = Join-Path $PSScriptRoot '../..'
 $name = 'wt-drive-test-' + [guid]::NewGuid().ToString('N').Substring(0, 12)
 $fixture = [IO.Path]::GetFullPath((Join-Path $repo "artifacts/$name"))
-$physical = "${Drive}:\kamion-wt\$name"
 $alias = Join-Path $fixture ".claude/worktrees/$name"
+$physical = if ($Local) { $alias } else { "${Drive}:\kamion-wt\$name" }
 $previousDrive = $env:KAMION_WT_DRIVE
 
 function Invoke-Git {
@@ -64,7 +65,9 @@ try {
         Write-Host "start-job runner reached $alias (CLI dispatch intercepted)"
         [pscustomobject]@{ Id = $PID }
     }
-    if ($ExplicitDrive) {
+    if ($Local) {
+        $env:KAMION_WT_DRIVE = $null
+    } elseif ($ExplicitDrive) {
         $env:KAMION_WT_DRIVE = 'invalid'
         & "$fixture/scripts/new-agent-worktree.ps1" -Name $name -Drive $Drive
     } else {
@@ -78,7 +81,11 @@ try {
         if (Test-Path -LiteralPath "$job/worktree.log") { Get-Content -LiteralPath "$job/worktree.log" }
     }
     $aliasItem = Get-Item -LiteralPath $alias
-    if ($aliasItem.LinkType -ne 'Junction' -or $aliasItem.LinkTarget -ne $physical) { throw 'Wrong worktree alias' }
+    if ($Local) {
+        if ($aliasItem.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Local checkout is a reparse point' }
+    } elseif ($aliasItem.LinkType -ne 'Junction' -or $aliasItem.LinkTarget -ne $physical) {
+        throw 'Wrong worktree alias'
+    }
     $list = Invoke-Git worktree list --porcelain
     $list
     if ("worktree $($physical.Replace('\', '/'))" -notin $list) { throw 'Git did not register the physical path' }
@@ -108,7 +115,8 @@ try {
     $plan = & "$fixture/scripts/cli-jobs/rmwt.ps1" -Names $name -DryRun
     $plan
     $unlinkCount = @($plan -like 'would unlink *').Count
-    if ($unlinkCount -ne ($shared.Count + 2)) { throw "Unexpected dry-run link count: $unlinkCount" }
+    $expectedLinks = $shared.Count + 1 + [int](-not $Local)
+    if ($unlinkCount -ne $expectedLinks) { throw "Unexpected dry-run link count: $unlinkCount" }
     if ((Get-Item -LiteralPath "$deepDir/shared").LinkType -ne 'Junction' -or
         -not (Test-Path -LiteralPath "$alias/Data/raw/derived/probe.txt") -or
         (Invoke-Git worktree list --porcelain) -notcontains "worktree $($physical.Replace('\', '/'))") {

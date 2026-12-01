@@ -1231,3 +1231,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-wt-ext-drive-s25 · implementacja i próby NTFS
 - `-Drive D` oraz `KAMION_WT_DRIVE=E` przeszły próby na osobnych sztucznych repozytoriach. Na każdy dysk trafiło 6 kopii i 8 junctionów do danych fixture na C:. Launcher wszedł przez alias, a `rmwt` odrzucił błędny alias, potwierdził plan odpięcia 10 linków i pozostawił 14 plików kontrolnych.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-wt-ext-drive-s25 · odbiór
+- Próby C:/D:/E: PASS. Cztery bramki GIS dały 69 PASS w 108,78 s. Obejrzano cztery archiwalne kadry High clear/overcast przed i po fali 19. Świeży WorldC ma status UNVERIFIED, ponieważ scena nie jest dostępna w tym worktree.
+- Następny krok lidera po integracji: `$env:KAMION_WT_DRIVE = 'E'` przed `pwsh scripts/cli-jobs/start-job.ps1 -Name <nazwa> -Tool codex`. Dowody w `artifacts/codex-wt-ext-drive-s25/WYNIKI.md`.
