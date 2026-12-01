@@ -850,3 +850,5 @@ Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 Sprawdzono graf i kolejki, wygenerowano i obejrzano PNG (54 + 96 kafli). Dalej: git diff -- docs/owner.
 
 Opracowano tabelę fal 19–24 i dodano odsyłacz w instrukcji PC. Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Odbiór dokumentu zakończony: PNG obejrzany, wydruk A4 ma 2 strony, cztery zestawy GIS: 63 PASS. Dalej dla lidera: git show codex-owner-roads-doc-s25:docs/owner/NOWE-DROGI.md
