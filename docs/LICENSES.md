@@ -870,6 +870,10 @@ Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 
 
 Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz dane OSM na ODbL 1.0. Zdjęcia Commons oraz ortofotomapa służą do porównania kształtu. Zestawy materiałów współdzielone ze światem i odnośniki do fotografii zawiera [rejestr Supraśla](../art-source/world/landmarks/suprasl_church/REFERENCJE.md).
 
+### Kościół św. Agnieszki w Goniądzu (dw670-02)
+
+Źródło danych GUGiK (geoportal.gov.pl). Obrys BDOT10k 2008, NMT, NMPT i ortofotomapa to dane udostępniane nieodpłatnie. Wymiary wyprowadzone z LoD1 i LoD2 pochodzą z danych CC BY 4.0. Oś drogi z lokalnej migawki OSM, © OpenStreetMap contributors, ODbL 1.0. Model składa się z autorskiej geometrii oraz współdzielonych zestawów materiałów. Autorzy i licencje fotografii są w [rejestrze Goniądza](../art-source/world/landmarks/goniadz_church/REFERENCJE.md).
+
 ### Kościół św. Piotra i Pawła i Łuk Papieski w Suchowoli (dw670-20)
 
 Źródło danych GUGiK (geoportal.gov.pl), BDOT10k, NMT, NMPT i ortofoto oraz LoD1 i LoD2 na CC BY 4.0. Oś łuku i pozycja głazu pochodzą z OSM, © OpenStreetMap contributors, ODbL 1.0. Geometria modeli jest autorska i używa współdzielonych materiałów świata. Autorów zdjęć porównawczych, ich licencje i identyfikatory źródeł zawiera [rejestr Suchowoli](../art-source/world/landmarks/suchowola_church/REFERENCJE.md).

@@ -46,6 +46,12 @@ public static class GrajewoPreview
             beforeNodes: new[] { "before" });
     }
 
+    public static void RunGoniadz()
+    {
+        RunSite("artifacts/codex-hero-goniadz-s25", "Goniadz", "dw670-02", Array.Empty<string>(),
+            beforeNodes: new[] { "baseline" }, farClip: 950f);
+    }
+
     public static void RunSuchowola()
     {
         RunSite("artifacts/codex-hero-suchowola-s25", "Suchowola", "dw670-20", Array.Empty<string>(),
