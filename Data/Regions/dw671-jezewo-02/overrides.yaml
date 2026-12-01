@@ -20,6 +20,6 @@ overrides:
       Keep the ground shoulder of the approach continuous across the tile seams (ADR 0272).
       Ortho GUGiK shows the separated path and an unpaved road edge near Jezewo. The pinned OSM
       way has no maxspeed, shoulder or sidewalk tags. Use class dimensions and the ADR 0272 shallow swale (WORKING_VALUE); an
-    attached footway still takes precedence.
+      attached footway still takes precedence.
     confidence: low
     verify: visual-qa High clear + overcast; compare the asphalt edge and shoulder to orthophoto

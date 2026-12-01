@@ -1193,3 +1193,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `Get-Content artifacts/codex-road-section-s25/pytest.txt -Tail 30`.
 - Krok 4. Zachowano płytką muldę ADR 0272 (0,20 m WORKING_VALUE) przy poboczu DW671 i oddzielonej ścieżce. Weryfikacja szerokości nadal wykorzystuje obowiązujące dane grafu. `s8_xsec_overrides.py --check` oraz `git diff --check` przechodzą.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-road-section-s25/mesh-audit.py`.
+- Krok 5. Pierwszy pytest: 139 passed i 2 błędy nowych testów odczytu YAML. Poprawiono wcięcie wielowierszowego pola reason. Ponownie uruchomiony `test_s8_loop.py`: 10 passed. Cztery bramki budżetowe, testy poboczy i bezpieczeństwa geometrii przeszły w pierwszym przebiegu.
+- Następny krok: `Get-Content artifacts/codex-road-section-s25/mesh-audit.txt`.
