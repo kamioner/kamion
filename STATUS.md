@@ -817,3 +817,5 @@ Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok l
 HEAD i main: d0a635753. Sprawdzono historię pierwszych rodziców i commit pakowania 6244a4c6c. Następny krok: git show 6244a4c6c.
 
 Odtworzono trzy usterki oraz granicę limitu IDW; 15/15 hashy zgodnych. Następny krok: Get-Content artifacts/codex-review-dawn-s25/budgets.log
+
+Zakończono przegląd. Budżety 63/63, pakowanie 29/29, próby 4/4. Następny krok lidera: Get-Content artifacts/codex-review-dawn-s25/REVIEW.md
