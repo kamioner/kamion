@@ -22,8 +22,10 @@ CORNER = ((0, 1), (.56, .98), (.58, 1.10), (.65, 1.11), (.75, .70), (.82, .46),
           (.875, .47), (.922, .24), (.966, .072), (1, .035))
 CENTRAL = ((0, 1), (.27, .99), (.30, 1.07), (.40, .80), (.43, .52), (.62, .51),
            (.66, .64), (.71, .48), (.81, .39), (.84, .48), (.93, .12), (1, .036))
-BELL = ((0, 1), (.11, .96), (.25, .65), (.31, .49), (.48, .47), (.51, .51),
-        (.57, .41), (.89, .14), (.92, .17), (.98, .07), (1, .045))
+# (height fraction, radial scale, rectangle-to-circle blend), based on Commons 03.
+BELL = ((0, 1, 0), (.027, 1.03, .02), (.08, 1.02, .16), (.17, .95, .50),
+        (.23, .79, .84), (.29, .55, 1), (.43, .52, 1), (.46, .55, 1),
+        (.50, .46, 1), (.88, .13, 1), (.92, .17, 1), (.98, .06, 1), (1, .025, 1))
 
 
 def canonical_ring(raw):
@@ -68,45 +70,73 @@ def arch_panel(mesh, project, x, z, spring, r, level, *, blind=False):
         ring_face(mesh, project, inner, outer, WHITE, .10)
 
 
-def crown(mesh, tip, group, central, gate, level):
+def crown(mesh, tip, group, central, level):
     base = np.concatenate(group)
     x, y, top = tip
     z = float(np.median(base[base[:, 2] < top - .5, 2]))
     radius = float(np.max(np.linalg.norm(base[:, :2] - [x, y], axis=1)))
-    profile = BELL if gate else CENTRAL if central else CORNER
+    profile = CENTRAL if central else CORNER
     if level == 1:
-        indices = (0, 2, 4, 6, 8, 10) if gate or central else (0, 2, 4, 6, 9)
+        indices = (0, 2, 4, 6, 8, 10, 11) if central else (0, 2, 4, 6, 9)
         profile = [profile[i] for i in indices]
-        if central:
-            profile.append(CENTRAL[-1])
     if level == 2:
-        if not gate:
-            base_z = 19.5 if central else -2.35
-            rings(mesh, [(x, y, base_z, radius), (x, y, z+2., radius)], BRICK, sides=6, cap=False)
+        base_z = 19.5 if central else -2.35
+        rings(mesh, [(x, y, base_z, radius), (x, y, z+2., radius)], BRICK, sides=6, cap=False)
         rings(mesh, [(x, y, z+2., radius), (x, y, top, .03)], METAL, sides=6, cap=False)
         return
-    split = .27 if gate or central else .56
-    if not gate:
-        rings(mesh, [(x, y, z - .02, radius), (x, y, z + (top-z)*split, radius*.99)],
-              WHITE, sides=8, phase=math.pi/8, cap=False)
-        if level == 0:
-            # One blind arcade panel in each facet of the pale lantern drum.
-            for k in range(8):
-                a = (k + 1) * math.tau / 8
-                n = Vector((math.cos(a), math.sin(a), 0))
-                u = Vector((-n.y, n.x, 0))
-                origin = Vector((x, y, 0)) + n * (radius * math.cos(math.pi/8) - .014)
+    split = .27 if central else .56
+    rings(mesh, [(x, y, z - .02, radius), (x, y, z + (top-z)*split, radius*.99)],
+          WHITE, sides=8, phase=math.pi/8, cap=False)
+    if level == 0:
+        # One blind arcade panel in each facet of the pale lantern drum.
+        for k in range(8):
+            a = (k + 1) * math.tau / 8
+            n = Vector((math.cos(a), math.sin(a), 0))
+            u = Vector((-n.y, n.x, 0))
+            origin = Vector((x, y, 0)) + n * (radius * math.cos(math.pi/8) - .014)
 
-                def project(dx, height, push=0):
-                    return origin + dx * u + Vector((0, 0, height)) + n * push
+            def project(dx, height, push=0):
+                return origin + dx * u + Vector((0, 0, height)) + n * push
 
-                h = (top-z)*split
-                arch_panel(mesh, project, 0, z + .16*h, z + .72*h, radius * .15, level)
-        profile = [(split, .99)] + [(h, r) for h, r in profile if h > split]
+            h = (top-z)*split
+            arch_panel(mesh, project, 0, z + .16*h, z + .72*h, radius * .15, level)
+    profile = [(split, .99)] + [(h, r) for h, r in profile if h > split]
     rings(mesh, [(x, y, z + (top-z)*h, radius*r) for h, r in profile],
           METAL, sides=16 if level == 0 else 8, phase=math.pi/8, cap=False)
     if level == 0:
         # Simple wrought cross. Overall tip height retains the LoD2 datum.
+        beam(mesh, (x, y, top - .69), (x, y, top), .085, DARK)
+        beam(mesh, (x, y - .27, top - .20), (x, y + .27, top - .20), .078, DARK)
+
+
+def gate_crown(mesh, roof_faces, level):
+    """Seat the lower bulb on all four surveyed eaves before rounding the profile."""
+    data = np.unique(np.concatenate(roof_faces), axis=0)
+    eaves = data[data[:, 2] < data[:, 2].min() + .10]
+    tip = data[data[:, 2].argmax()]
+    centre = eaves.mean(axis=0)
+    angles = np.arctan2(eaves[:, 1] - centre[1], eaves[:, 0] - centre[0])
+    assert len(eaves) == 4, "Expected four surveyed eave corners for the gate roof"
+    eaves = eaves[np.argsort(angles)]
+    shape = np.concatenate([np.linspace(a, b, (4, 2, 1)[level], endpoint=False)
+                            for a, b in zip(eaves, np.roll(eaves, -1, axis=0))])
+    offsets = shape[:, :2] - centre[:2]
+    directions = offsets / np.linalg.norm(offsets, axis=1)[:, None]
+    round_radius = min(np.linalg.norm(eaves[:, :2] - centre[:2], axis=1)) * .78
+    h = tip[2] - centre[2]
+    profile = BELL if level == 0 else [BELL[i] for i in ((0, 2, 4, 5, 7, 9, 12) if level == 1 else (0, 4, 5, 12))]
+    hoops = []
+    for z, radius, blend in profile:
+        xy = centre[:2] + radius * (offsets * (1-blend) + round_radius * directions * blend)
+        heights = shape[:, 2]*(1-blend) + centre[2]*blend + h*z - .025
+        hoops.append(np.column_stack((xy, heights)))
+    for a, b in zip(hoops, hoops[1:]):
+        for j in range(len(shape)):
+            k = (j+1) % len(shape)
+            mesh.face([a[j], a[k], b[k], b[j]], METAL)
+    if level == 0:
+        x, y = centre[:2]
+        top = tip[2]
         beam(mesh, (x, y, top - .69), (x, y, top), .085, DARK)
         beam(mesh, (x, y - .27, top - .20), (x, y + .27, top - .20), .078, DARK)
 
@@ -252,18 +282,22 @@ def build(mesh, part, geometry, feature, level):
     if part == "gate":
         gate_vault(mesh, geometry, feature, level)
     domes = {}
+    gate_roof = []
     for raw in geometry["Roof"]:
         points = canonical_ring(raw) - [*feature["anchor"], 0]
         z = points[:, 2]
         is_church_helm = part == "church" and z.max() > 26 and z.min() > 24
-        is_gate_helm = part == "gate" and z.min() > 20
-        if (is_church_helm or is_gate_helm) and z.max()-z.min() > 6:
+        if part == "gate" and z.min() > 16:
+            gate_roof.append(points)
+        elif is_church_helm and z.max()-z.min() > 6:
             tip = tuple(points[z.argmax()].round(2))
             domes.setdefault(tip, []).append(points)
         elif not coarse:
             mesh.face(points, METAL if part == "gate" else TILE)
     for tip, group in sorted(domes.items()):
-        crown(mesh, tip, group, tip[2] > 45, part == "gate", level)
+        crown(mesh, tip, group, tip[2] > 45, level)
+    if gate_roof:
+        gate_crown(mesh, gate_roof, level)
 
 
 def export(part, geometry, feature):

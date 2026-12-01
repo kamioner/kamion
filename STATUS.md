@@ -989,3 +989,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · korekta po renderze
 - Obejrzano pierwszy przebieg Unity (16 PNG). Zamknięto otwartą górną elewację bramy, odtworzono profil jej hełmu, poprawiono kamery i dopasowano podłoże podglądu do jezdni. Monaster z murami ma 9 300 / 2 526 / 310 tris.
 - Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` i ponowne porównanie High clear/overcast.
+
+## codex-hero-suprasl-s25 · styk hełmu
+- Drugi przebieg potwierdził zamknięcie elewacji i ciągłość podejścia drogowego. Dosunięto hełm do czterech pomierzonych okapów, dodano kadr cerkwi z dziedzińca i poprawiono kanały materiału wody.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` po odtworzeniu GLB podglądu przez `preview_suprasl.py`.

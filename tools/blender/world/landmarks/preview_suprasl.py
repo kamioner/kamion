@@ -94,7 +94,7 @@ def context(ways, hf, road_parts):
     area = line.buffer(7.5).intersection(shapely.box(*(np.array(BOUNDS) - np.tile(ORIGIN, 2))))
     # Give the flat stand-in water sheet a bank on the same outline without z-fighting with raw NMT cells.
     rr, cc = np.ogrid[:hf.z.shape[0], :hf.z.shape[1]]
-    wet = shapely.intersects_xy(area, hf.x0 + cc, hf.y1 - rr) & ~road_mask
+    wet = shapely.intersects_xy(area.buffer(1.0), hf.x0 + cc, hf.y1 - rr) & ~road_mask
     terrain[wet] = np.minimum(terrain[wet], 121.90)
     shape = terrain[::step, ::step].shape
     rr, cc = np.indices(shape)
@@ -107,8 +107,11 @@ def context(ways, hf, road_parts):
     buf.add("context", "plot_lawn", np.column_stack((coords, terrain[::step, ::step].ravel()-.11)), coords, t)
     # OSM course + orthophoto approximate bank width; preview water level WORKING_VALUE.
     w = PV.triangulate(area, cell=4).reshape(-1, 2)
+    shore = shapely.distance(shapely.points(w), area.boundary)
+    color = np.column_stack((np.clip(shore / 8.0, 0, 1), np.clip(shore / 3.0, 0, 1),
+                             np.full(len(w), .78), np.full(len(w), .32)))
     buf.add("context", "water", np.column_stack((w, np.full(len(w), 122.20))), w,
-            np.arange(len(w)).reshape(-1, 3))
+            np.arange(len(w)).reshape(-1, 3), COL=color)
     return buf
 
 

@@ -5,7 +5,8 @@ try {
     . ./scripts/env.ps1
     $job = 'codex-hero-suprasl-s25'
     $output = Join-Path $root "artifacts/$job"
-    if (-not (Test-Path "$output/preview.glb") -or -not (Test-Path "$output/gis-placement.json")) {
+    if (-not (Test-Path "$output/preview.glb") -or -not (Test-Path "$output/gis-placement.json") -or
+        -not (Test-Path "$output/preview-materials.json")) {
         throw 'Run preview_suprasl.py first.'
     }
     $dir = 'game/Assets/_Generated/GrajewoPreviewTools/Editor'
