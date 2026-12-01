@@ -1053,3 +1053,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · scalenie main
 - Połączono pięć konfliktów, w tym STATUS i licencje. Zachowano oba profile muru, skrzydła bramy Grajewa, ustawienia LOD i cieni oraz cztery wejścia podglądu.
 - Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_grajewo_hero.py tests/gis/test_radule_church.py tests/gis/test_suprasl_hero.py tests/gis/test_beam_bridge_dw678.py`.
+
+## codex-hero-suprasl-s25 · bramki po scaleniu
+- GIS 112/112 w 66,04 s, w tym cztery bramki budżetowe. Obejrzano zachowane plansze A/B Supraśla High clear i overcast z wcześniejszego odbioru.
+- Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_korycin_hero.py` i `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.
