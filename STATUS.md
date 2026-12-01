@@ -852,3 +852,6 @@ Następny krok: git diff -- game/Assets/_Project po zabezpieczeniu dzielnika GI 
 
 Dwie poprawki shaderów: zabezpieczono pow i dzielenie przez długość rzutu normalnej. Dziewiąty komunikat dotyczy siatki HillRamp (log, wiersz 15651).
 Następny krok: Get-Content artifacts/codex-build-warnings-s25/pytest.txt -Tail 10
+
+Raport i dowody skopiowane do artifacts/codex-build-warnings-s25. Testy budżetowe: 63 passed. Build po zmianach: UNVERIFIED.
+Następny krok lidera: git show 25f56dd50 -- game/Assets/_Project
