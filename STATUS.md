@@ -1101,3 +1101,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-review-heroes-s25 · bramki i pierwsze ustalenia
 - Cztery bramki budżetowe i sześć plików regresji hero/landmarków dały 105/105 PASS. Prześledzono wycinanie geometrii regułowej do importu instancji oraz emisję murów i kolizji.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_radule_church.py tests/gis/test_beam_bridge_dw678.py tests/gis/test_materials_freshness.py`.
+
+## codex-review-heroes-s25 · pomiary i kadry
+- Dodatkowe GIS 15/15 PASS. Sprawdzono 13 GLB i obejrzano 9 plansz PNG przed/po w High clear oraz overcast. Audyt odtworzył kolizję Grajewa, duplikat override i pominięcie części MultiPolygon.
+- Następny krok: `git diff --check` po zapisaniu REVIEW.md oraz skopiowaniu WYNIKI.md i dowodów do katalogu zadania.
