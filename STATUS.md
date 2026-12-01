@@ -923,3 +923,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
 
 Pełny PlayMode Win64, exit 1: 245 zaliczonych, 2 niezaliczonych, 17 pominiętych, 0 inconclusive, 264 razem, playmode-20261201-105747.xml.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Błędy przed poprawką: EditMode 1, PlayMode 2. TrailerAssetBuilder.BuildBatch (Win64, exit 0) odtworzył naczepę z brakującym ContactShadowCaster (0 → 1). Odczyt KNAV i route_start.json potwierdza 1200 punktów, 2398,069 m w KNAV i 2398,27 m w JSON; maks. różnica punktu 0,000042 m. Uaktualniono asercje CabScreensTests.
+Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter "NavMap_RegionDataLoads|TrailerContactShadow_CoversFeetAtGroundAndClearsWhenStowed|BootScene_ShowsMenu_AndDrivingLabReturnsToItWithoutRestart"
