@@ -849,3 +849,6 @@ Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 ## codex-maxspeed-etap-s25
 Audyt statyczny etapów 1–6. Graf ustawia 50 km/h bez tagu, a reguły oznakowania mają osobną klasyfikację. Źródłem pomiaru będzie lokalny PBF i geometrie planów.
 Następnie: Get-Content Data/Plans/d67-etap1/szwy.csv
+
+Wyznaczono siedem osi o łącznej długości ok. 169 km bez luk dopasowania geometrii. Najsłabsze pokrycie etapu 6 wynosi 25,36%. Na DK65 cztery krótkie luki leżą między odcinkami 90 km/h.
+Następnie: Import-Csv artifacts/codex-maxspeed-etap-s25/odcinki.csv | Where-Object os -eq '3 DK65'
