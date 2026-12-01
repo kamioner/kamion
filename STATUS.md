@@ -1199,3 +1199,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-monki-nodata-s25 · rozpoznanie
 - Przeczytano reguły, ADR 0002/0209/0231 i raport fali 21. Skorowidz lokalny wskazuje cztery odpowiedniki 2025, w tym dwa już przypięte dla pilota.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/monki_nmt_audit.py` po zapisaniu audytu i pozyskaniu dwóch arkuszy.
+
+## codex-monki-nodata-s25 · diagnoza
+- Wszystkie 979 luk mają surowe -9999 w arkuszach ASC 2022. Dwa arkusze 2025 pokrywają je w rdzeniu: 414 i 565 próbek. Rdzeń ma 110 składowych, po jednej próbce na zachodnim i wschodnim brzegu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.monki_nmt_audit` po przypięciu arkuszy zapasowych do generatora.
