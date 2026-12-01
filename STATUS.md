@@ -845,3 +845,6 @@ Następnie: Get-Content artifacts/codex-review-dawn-fix-s25/po.txt -Tail 10
 
 Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/53 tras z identyczną sekwencją węzłów. Raport i dowody w artifacts/codex-review-dawn-fix-s25.
 Następny krok lidera: git diff main...codex-review-dawn-fix-s25
+### codex-signs-etap-s25 — rozpoznanie
+ADR 0023/0236 i plany etapów 1–6 odczytane. Reguła łącznic i rond sięga po `ref` drogi zamiast jawnego `destination:ref`. Ustalenie skutków wymaga pomiaru na PBF oraz grafach kafli.
+Następny krok: Get-Content tools/worldgen/roadgraph.py | Select-Object -Skip 116 -First 165
