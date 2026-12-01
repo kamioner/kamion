@@ -888,3 +888,8 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -
 
 Końcowy build Boot + DrivingLab Win64: Succeeded, errors=0, warnings=6, 0 ostrzeżeń HillRamp. Powtórzono i obejrzano rendery High clear/overcast z TRAKT. Raport i dowody skopiowano do głównego artifacts/codex-hillramp-s25.
 Następny krok lidera: git diff cf4fa04a5...codex-hillramp-s25
+
+## codex-hero-raduly-s25
+
+Odczytano lokalny obrys BDOT (1107,01 m²), 29 połaci i 40 ścian LoD2 (24,68 m), LoD1 (12,03 m) oraz ortofoto GUGiK 2024. Trzy zdjęcia Commons potwierdzają otwartą dzwonnicę, której nie ma w LoD2, i przeszkloną latarnię. Zapisano surowe pomiary.
+Następny krok: blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_radule_church.py -- --qa artifacts/codex-hero-raduly-s25/blender
