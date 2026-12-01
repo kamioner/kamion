@@ -941,3 +941,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Powtórka GIS i dist po korekcie testów, exit 0: 223 passed in 14.59s
 Następny krok: pwsh scripts/build-windows.ps1
+
+Build Win64 Boot + DrivingLab, exit 0: BUILD_RESULT: Succeeded errors=0 warnings=9 size=307914053 time=119s output=C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-main-verify4-s25/artifacts/codex-main-verify4-s25/win/kamion-0.1.0-f7075d4b6c/Kamion.exe
+Następny krok: pwsh scripts/build-windows.ps1 -SkipBuild -Run -Exe <ścieżka z build.json> -Tier High -NoSysload
