@@ -917,3 +917,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-prg-wave21-s25 · odbiór wejść
 - PRG i paczki 23/23. Budżety 63/63, testy PRG i etapu 3 296/296. Audyt offline nadal zgłasza 10 map CC0 i dwa brakujące arkusze NMT. Raport i dowody w artifacts/codex-prg-wave21-s25.
 - Następny krok lidera po przeniesieniu Data/raw/gugik-wave21, uzupełnieniu wejść i odbiorze fali 20: `pwsh -NoProfile -File artifacts/regen-wave-21-s25/prepare.ps1 -Wave20Accepted`.
+
+## codex-hero-grajewo-s25 · rozpoznanie
+- Kafel docelowy dk65-grajewo-23. Ustalono dwa obrysy BDOT, pomnik po drugiej stronie DK65 oraz przebieg ogrodzenia z bramami. Kafel pozostaje definition_only.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/survey_grajewo.py`.
