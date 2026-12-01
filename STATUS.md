@@ -1207,3 +1207,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-catalog-budget-s25 · odbiór
 - 208 testów GIS PASS w 75,58 s, w tym cztery wymagane bramki budżetowe. Eksporter --check exit 0. Obejrzano cztery archiwalne PNG High clear/overcast przed i po fali 19. Brak kafli do redo z tego zadania.
 - Raport i dowody skopiowano do artifacts/codex-catalog-budget-s25. Następny krok lidera po fali 20: `git log --oneline main..codex-catalog-budget-s25`, potem pomiar rozmiaru wybranego playera #12 przez `build.json.totalBytes`.
+
+## codex-roads-etap7-s25 · rozpoznanie
+- Przeczytano zasady, ADR 0203 i preflight 21–24. Punktem odniesienia jest siatka 2048 m i przypięty PBF 261108. Do sprawdzenia cztery kierunki i miejski zakaz >3,5 t na starym przebiegu DK19.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/pomiar.py`.
