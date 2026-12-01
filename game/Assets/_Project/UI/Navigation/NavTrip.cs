@@ -92,6 +92,7 @@ namespace Game.UI.Navigation
             public double AnchorX, AnchorY;
             /// <summary>Entry / exit point in tile-local metres; HasEntry false for the first tile of the trip.</summary>
             public Vector2 Entry, Exit;
+            public Vector2 EntryPortal, ExitPortal;
             public float EntryHeadingDeg;
             public bool HasEntry;
             public RouteGraph Graph;
@@ -159,8 +160,10 @@ namespace Game.UI.Navigation
                 if (j == null || j.from != data.tiles[i] || j.to != data.tiles[i + 1]) { Failed = true; FailReason = "join " + i + " does not match the tiles"; break; }
                 Vector2 dir = SideDir(j.side);
                 var a = Legs[i]; var b = Legs[i + 1];
-                a.Exit = new Vector2((float)(j.x - a.AnchorX), (float)(j.y - a.AnchorY)) - dir * SeamInsetM;
-                b.Entry = new Vector2((float)(j.x - b.AnchorX), (float)(j.y - b.AnchorY)) + dir * SeamInsetM;
+                a.ExitPortal = new Vector2((float)(j.x - a.AnchorX), (float)(j.y - a.AnchorY));
+                b.EntryPortal = new Vector2((float)(j.x - b.AnchorX), (float)(j.y - b.AnchorY));
+                a.Exit = a.ExitPortal - dir * SeamInsetM;
+                b.Entry = b.EntryPortal + dir * SeamInsetM;
                 b.EntryHeadingDeg = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
                 b.HasEntry = true;
             }
@@ -185,6 +188,23 @@ namespace Game.UI.Navigation
             }
         }
 
+        /// <summary>Each iteration spends at most one leg of planning and yields a completed offer, if any.</summary>
+        public static IEnumerable<NavTrip> PlanOffers(IEnumerable<NavTripData> jobs,
+            Func<NavTripData, NavTrip> create, Vector2 start, float heading)
+        {
+            foreach (var job in jobs)
+            {
+                var trip = create(job);
+                if (trip == null || trip.Failed) continue;
+                bool done;
+                do
+                {
+                    done = trip.StepPlan(start, heading);
+                    yield return done && !trip.Failed ? trip : null;
+                } while (!done);
+            }
+        }
+
         public int IndexOf(string regionId)
         {
             for (int i = 0; i < Legs.Length; i++) if (Legs[i].RegionId == regionId) return i;
@@ -201,6 +221,16 @@ namespace Game.UI.Navigation
         }
 
         int m_From;   // first leg composed: the current one, or the last one the truck was on while off the corridor
+
+        public void ReplanRemaining(TruckLimits limits)
+        {
+            Truck = limits;
+            m_Next = m_From;
+            for (int i = m_From; i < Legs.Length; i++) Legs[i].Planned = false;
+            Combined?.Clear();
+            Failed = false;
+            FailReason = "";
+        }
 
         /// <summary>
         /// Plans the next unplanned leg (one A* in one tile; loads the tile's graph the first time - allocates, a planning
@@ -223,9 +253,9 @@ namespace Game.UI.Navigation
         public bool PlanLeg(int i, Vector2 pos, float headingDeg)
         {
             var leg = Legs[i];
-            if (leg.Graph == null)
+            if (leg.Planner == null)
             {
-                leg.Graph = RouteGraph.Load(leg.RegionId);
+                leg.Graph ??= RouteGraph.Load(leg.RegionId);
                 if (leg.Graph == null) { leg.Status = PlanStatus.NoPath; return false; }
                 leg.Planner = new RoutePlanner(leg.Graph) { AllowTileExit = true, Truck = Truck };   // legs end on the seam (ADR 0302)
                 leg.Path = RoutePath.For(leg.Graph);
@@ -241,7 +271,11 @@ namespace Game.UI.Navigation
             leg.Planner.RelaxTruckLimits = false;
             leg.Planner.Truck = Truck;
             leg.Planner.StrictCargo = Strict;
-            leg.Status = leg.Planner.Plan(start, hd, leg.Exit, leg.Path);
+            bool last = i == Legs.Length - 1;
+            leg.Planner.CargoGoalIsDelivery = last;
+            leg.Status = leg.Planner.Plan(start, hd, leg.Exit, leg.Path,
+                Strict && !fromTruck ? leg.EntryPortal : (Vector2?)null,
+                Strict && !last ? leg.ExitPortal : (Vector2?)null);
             leg.Relaxed = false;
             if (!Strict && leg.Status == PlanStatus.NoPath)
             {
@@ -253,10 +287,34 @@ namespace Game.UI.Navigation
                 leg.Relaxed = leg.Status == PlanStatus.Ok;
             }
             if (leg.Status == PlanStatus.AlreadyThere) { leg.Path.Clear(); leg.Status = PlanStatus.Ok; }   // truck already at the seam
+            if (Strict && leg.Status == PlanStatus.Ok &&
+                ((i > 0 && !fromTruck && Legs[i - 1].Planned && !Joins(Legs[i - 1], leg)) ||
+                 (!last && Legs[i + 1].Planned && !Joins(leg, Legs[i + 1]))))
+                leg.Status = PlanStatus.NoPath;
             leg.PlanMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
             TotalPlanMs += leg.PlanMs;
             leg.Planned = leg.Status == PlanStatus.Ok;
             return leg.Planned;
+        }
+
+        static bool Joins(Leg from, Leg to)
+        {
+            if (from.Path.DirectedCount == 0 || to.Path.DirectedCount == 0 ||
+                from.Path.Count == 0 || to.Path.Count == 0) return false;
+            int a = from.Path.Directed[from.Path.DirectedCount - 1], b = to.Path.Directed[0];
+            var ga = from.Graph; var gb = to.Graph;
+            return SameCut(ga.NodePos[ga.EndNode(a)], gb.NodePos[gb.StartNode(b)], from, to) &&
+                SameCut(from.Path.Points[from.Path.Count - 1], to.Path.Points[0], from, to) &&
+                Vector2.Dot(ga.DirectionAt(a, ga.GeomLength(a >> 1), 1f), gb.DirectionAt(b, 0f, 1f)) > 0.5f;
+        }
+
+        static bool SameCut(Vector2 end, Vector2 start, Leg from, Leg to)
+        {
+            // Same cut through the road, allowing float coordinates in different tile frames (WORKING_VALUE).
+            const double toleranceM = 0.05;
+            double dx = (from.AnchorX - to.AnchorX) + end.x - start.x;
+            double dy = (from.AnchorY - to.AnchorY) + end.y - start.y;
+            return dx * dx + dy * dy <= toleranceM * toleranceM;
         }
 
         ushort Intern(string s)

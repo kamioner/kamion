@@ -150,8 +150,13 @@ def region_inputs(tile):
 
 
 def signature(plan, kind, tiles):
-    paths = config_files(plan)
-    if kind in ("prepare", "pilot"):
+    paths = set() if kind == "anchor" else config_files(plan)
+    if kind == "anchor":
+        tile, = tiles
+        directory = REGIONS / tile
+        paths.update(require(directory / name) for name in
+                     ("roads.graph.json", "route_start.json", "generated/world_manifest.json"))
+    elif kind in ("prepare", "pilot"):
         for tile in tiles:
             directory = REGIONS / tile
             paths.update(directory.glob("*.authored.*"))
@@ -163,14 +168,13 @@ def signature(plan, kind, tiles):
         paths.update((ROOT / "tools/ui").glob("*.py"))
         paths.update(ROOT / name for name in ("scripts/export-route.py", "scripts/import-region.ps1"))
         paths.update(region_inputs(tile))
-        for other, _ in seam_taper.neighbours(tile):
-            folder = REGIONS / other
-            paths.update(folder / name for name in ("region.yaml", "roads.graph.json"))
-            paths.update(folder.glob("overrides*"))
+        for other, _ in seam_taper.neighbours(tile, REGIONS):
+            paths.update(seam_taper.seam_source_files(REGIONS / other))
         anchor_files(tile)
         paths.update(p for subdir in ("world", "textures", "props") for p in (DERIVED / tile / subdir).rglob("*")
                      if p.is_file())
         paths.add(REGIONS / tile / "route_start.json")
+        paths.add(require(REGIONS / tile / "generated/world_manifest.json"))
         paths.add(require(NAV / f"{tile}.bytes"))
         paths.add(require(NAV / f"{tile}_route.bytes"))
         if kind == "tile":
@@ -190,7 +194,7 @@ def main():
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--compare", action="store_true")
     parser.add_argument("--sources-only", action="store_true")
-    parser.add_argument("--kind", choices=("prepare", "pilot", "world", "tile"))
+    parser.add_argument("--kind", choices=("prepare", "pilot", "anchor", "world", "tile"))
     args = parser.parse_args()
     if args.action == "inputs":
         if fetch_osm.cached_pbf() is None:

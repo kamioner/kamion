@@ -148,9 +148,9 @@ namespace Game.UI.Navigation
         public void Open()
         {
             if (m_Nav == null || !m_Nav.Ready) return;
-            m_Nav.RefreshTripChoices?.Invoke();
             s_Open = this;
             SetVisible(true);
+            m_Nav.RefreshTripChoices?.Invoke();
             if (!m_Paused)
             {
                 m_PrevTimeScale = Time.timeScale;
@@ -171,6 +171,7 @@ namespace Game.UI.Navigation
         public void Close()
         {
             SetVisible(false);
+            m_Nav?.StopTripChoiceRefresh?.Invoke();
             if (m_Paused)
             {
                 Time.timeScale = m_PrevTimeScale > 0f ? m_PrevTimeScale : 1f;
@@ -194,6 +195,7 @@ namespace Game.UI.Navigation
 
         void OnDestroy()
         {
+            if (m_Visible) m_Nav?.StopTripChoiceRefresh?.Invoke();
             if (m_Paused) { Time.timeScale = m_PrevTimeScale > 0f ? m_PrevTimeScale : 1f; AudioListener.pause = false; m_Paused = false; }
             m_Canvas?.Dispose(); m_Canvas = null;
             if (s_Open == this) s_Open = null;
@@ -330,9 +332,11 @@ namespace Game.UI.Navigation
             int k = m_Nav.HasPin ? 1 : 0;
             k |= m_Nav.Trip != null ? 1 << 30 : 0;
             k |= m_Nav.TripPlanning ? 1 << 29 : 0;
+            k |= m_Nav.TripChoicesPlanning ? 1 << 28 : 0;
             k |= m_Nav.Path != null && m_Nav.Path.HasRoute ? 2 : 0;
             k |= (int)m_Nav.LastStatus << 2;
-            return k ^ (m_Nav.Path != null ? m_Nav.Path.Version << 8 : 0) ^ (m_Nav.Pin.GetHashCode() << 3);
+            return k ^ (m_Nav.Path != null ? m_Nav.Path.Version << 8 : 0) ^ (m_Nav.Pin.GetHashCode() << 3) ^
+                (m_Nav.TripNotice?.GetHashCode() ?? 0);
         }
 
         /// <summary>Bottom panel text and buttons for the current state; panel width fits the safe area.</summary>
@@ -350,7 +354,8 @@ namespace Game.UI.Navigation
             m_PrimaryAction = null; m_SecondaryAction = null;
             string pl = null, sl = null;
             var st = m_Nav.LastStatus;
-            if (st == PlanStatus.GoalOffRoad) { title = NavText.OffRoad; }
+            if (m_Nav.TripNotice != null) { title = NavText.CargoInterrupted; sub = m_Nav.TripNotice; }
+            else if (st == PlanStatus.GoalOffRoad) { title = NavText.OffRoad; }
             else if (!m_Nav.HasPin) { title = NavText.TapHint; }
             else if (route)
             {
@@ -382,6 +387,7 @@ namespace Game.UI.Navigation
                 m_B.Clear(); NavDraw.AppendDistance(m_B, Vector2.Distance(m_Nav.Position, m_Nav.PinOnRoad));
                 sub = m_B.ToString() + " " + NavText.StraightLine;
                 if (st == PlanStatus.GoalOffReach) sub = NavText.OffReach;
+                else if (m_Nav.TripPlanning) sub = NavText.TripPlanning;
                 else if (st == PlanStatus.NoPath) sub = NavText.NoPath;
                 else if (st == PlanStatus.StartOffRoad) sub = NavText.StartOffRoad;
                 else if (st == PlanStatus.AlreadyThere) sub = NavText.AlreadyThere;
@@ -391,7 +397,8 @@ namespace Game.UI.Navigation
             m_Title.text = title; m_Sub.text = sub;
             bool trips = m_Nav.TripIds != null && m_Nav.TripIds.Length > 0 && m_Nav.RequestTrip != null;
             m_Trip.gameObject.SetActive(trips);
-            if (trips) m_TripLabel.text = NavText.TripButton + ": " + (m_Nav.Trip != null ? m_Nav.Trip.Label : NavText.TripNone);
+            if (trips) m_TripLabel.text = m_Nav.TripChoicesPlanning ? NavText.CargoOfferSearch :
+                NavText.TripButton + ": " + (m_Nav.Trip != null ? m_Nav.Trip.Label : NavText.TripNone);
             bool two = pw >= 900f;   // buttons beside the text, otherwise the text gets the top row
             SetBtn(m_Primary, m_PrimaryLabel, pl, new Vector2(-Margin - 280f, 22f));
             SetBtn(m_Secondary, m_SecondaryLabel, sl, new Vector2(-Margin - 280f - 16f - 240f, 22f));

@@ -941,3 +941,23 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-grajewo-s25 · odbiór izolowany
 - Obejrzano po 16 PNG z Blendera i Unity High PC (clear i overcast). Ostatecznie 7053/2151 tris razem z płotem i płytą, 226 tris dalekiej sylwetki. 98 testów GIS zielonych, w tym 4 wymagane zestawy. Zwolniono slot i przywrócono QualitySettings.
 - Następny krok lidera po integracji fali 21 pod slotem heavy: `cmd /c scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-23`, potem visual-qa High obu dojazdów.
+
+## codex-review-fixes3-s25 · generator, fale 20–24 i katalog
+- Zmieniono odciski wejść szwu i źródeł bazy kotwicy, kolejność zapisu VQA i kontrolę pustych scen. Testy celowane 15/15.
+- Następny krok: `git diff HEAD -- game/Assets/_Project` po poprawkach planera i GPS.
+
+## codex-review-fixes3-s25 · nawigacja przewozów
+- Wprowadzono walidację dostępu i kierunku na szwie, ponowne planowanie po zmianie limitów zestawu, komunikat o przerwaniu z zachowaniem preferencji oraz przyrostową weryfikację ofert.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavTripTests` pod slotem heavy oraz cztery zestawy budżetowe GIS.
+
+## codex-review-fixes3-s25 · pierwsza walidacja PlayMode
+- PlayMode 38/39. Nowe regresje zielone. Jawny test zrzutów Capture_Devices zatrzymał DrivingLab przy VehicleBody.Initialize. Uściślono kontrolę końców polilinii na szwie i odświeżanie statusu kadrów kotwicy.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'NavTripTests;NavStreamFollowTests;NavRestrictionWarning0307Tests'` pod slotem heavy oraz odtworzenie Capture_Devices na wersji bazowej.
+
+## codex-review-fixes3-s25 · odbiór logiki Unity
+- PlayMode celowane 36/36, EditMode 56/56. Capture_Devices odtworzył ten sam błąd inicjalizacji DrivingLab na bazie 94e21db84. Dodano wykaz statusu bazy do odbioru fal i opis decyzji GPS w ADR roboczym.
+- Następny krok: `Get-Content artifacts/codex-review-fixes3-s25/pytest.txt` po zakończeniu bramki budżetowej i zapis raportu.
+
+## codex-review-fixes3-s25 · odbiór końcowy
+- GIS 78/78, w tym budżety 63/63. PlayMode 36/36 i EditMode 56/56. Raport dziewięciu ustaleń w artifacts/codex-review-fixes3-s25/WYNIKI.md. VQA rzeczywistych kafli UNVERIFIED w dozwolonym zakresie.
+- Następny krok lidera po audycie fali 19: `git log --oneline 94e21db84..codex-review-fixes3-s25`, potem `pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted` na gałęzi wykonawczej.

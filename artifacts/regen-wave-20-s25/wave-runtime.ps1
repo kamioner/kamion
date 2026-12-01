@@ -65,15 +65,18 @@ function Test-WaveStamp([string]$File, [string]$Kind, [string[]]$Ids) {
     catch { $false }
 }
 
-function Assert-WavePrepared {
+function Assert-WavePrepared([switch]$ResumeChain) {
     if (!(Test-WaveStamp "$stateDir/prepare.done" 'prepare' ($tiles + $anchors))) {
         throw 'Brak aktualnego prepare.done. Uruchom prepare z aktualnym planem i danymi.'
+    }
+    foreach ($id in $anchors) {
+        if (!(Test-PreparedAnchor $id -ResumeChain:$ResumeChain)) { throw "Kotwica $id zmieniła się od prepare. Ponów prepare." }
     }
 }
 
 function Render-WaveTile([string]$Id, [string]$Phase, [string]$Neighbours = 'none') {
     Assert-WaveDisk "visual-qa $Phase" $Id
-    $scene = "World_${Id}_High"
+    $scene = "$(Get-WaveSceneName $Id)_High"
     $log = "$evidenceDir/logs/vqa-$Id.log"
     Invoke-WaveUnity $waveName $log {
         foreach ($light in 'clear','overcast') {
@@ -88,6 +91,10 @@ function Render-WaveTile([string]$Id, [string]$Phase, [string]$Neighbours = 'non
     }
 }
 
+function Get-WaveSceneName([string]$Id) {
+    if ($Id -ceq 'bialystok-industrial-c') { 'WorldC' } else { "World_$Id" }
+}
+
 function Test-WaveBaseline([string]$Id) {
     try {
         foreach ($light in 'clear','overcast') { $null = Get-WaveCameraSet $Id before $light }
@@ -95,21 +102,79 @@ function Test-WaveBaseline([string]$Id) {
     } catch { $false }
 }
 
+function Test-PreparedAnchor([string]$Id, [switch]$ResumeChain) {
+    $base = "$stateDir/tiles/$Id"
+    if (!(Test-WaveBaseline $Id) -or !(Test-Path -LiteralPath "$base.before-anchor")) { return $false }
+    if (Test-Path -LiteralPath "$base.rebuilding-anchor") { return [bool]$ResumeChain }
+    (Test-WaveStamp "$base.before-anchor" 'anchor' @($Id)) -or
+        (Test-WaveStamp "$base.rebuilt-anchor" 'anchor' @($Id))
+}
+
 function Invoke-RegionalPrepare {
     $guard = Enter-RegionalWave
     try {
         Assert-WaveDisk 'prepare'
         $selected = if ($pilotTiles.Count) { $pilotTiles } else { $tiles }
+        foreach ($id in $anchors) {
+            if (Test-Path -LiteralPath "$stateDir/tiles/$id.rebuilding-anchor") {
+                throw "Przerwany zapis kotwicy $id. Wznów chain z zapisaną bazą."
+            }
+        }
         Assert-WaveInputs $selected
         $current = Test-WaveStamp "$stateDir/prepare.done" 'prepare' ($tiles + $anchors)
         foreach ($id in $anchors) {
-            if ($current -and (Test-WaveBaseline $id)) { continue }
+            if ($current -and (Test-PreparedAnchor $id)) { continue }
+            $source = Get-WaveStamp 'anchor' @($id)
             Assert-WaveDisk 'bazowy import' $id
+            foreach ($file in "$stateDir/tiles/$id.before-anchor","$stateDir/tiles/$id.rebuilt-anchor") {
+                if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file }
+            }
             Import-Tile $id
             Render-WaveTile $id before
+            if (!(Test-WaveBaseline $id)) { throw "Niekompletne kadry kotwicy: $id" }
+            if ($source -cne (Get-WaveStamp 'anchor' @($id))) { throw "Zmiana źródła podczas zapisu bazy: $id" }
+            Set-WaveStamp "$stateDir/tiles/$id.before-anchor" $source
         }
         Set-WaveStamp "$stateDir/prepare.done" (Get-WaveStamp 'prepare' ($tiles + $anchors))
     } finally { Exit-RegionalWave $guard }
+}
+
+function Get-WaveBaselineState([string]$Id) {
+    if ($Id -in $anchors) {
+        if (Test-WaveBaseline $Id) { return 'captured' }
+        throw "Brak bazy kotwicy: $Id"
+    }
+    $file = "$stateDir/tiles/$Id.before"
+    if (!(Test-Path -LiteralPath $file)) { return }
+    $value = (Get-Content -LiteralPath $file -Raw).Trim()
+    if ($value -ceq 'absent' -and $Id -in $tiles) { return $value }
+    if ($value -ceq 'captured' -and (Test-WaveBaseline $Id)) { return $value }
+    throw "Niekompletny dowód bazowy: $Id"
+}
+
+function Save-WaveBaseline([string]$Id) {
+    if (Get-WaveBaselineState $Id) { return }
+    if ((Test-Path -LiteralPath "$stateDir/tiles/$Id.world") -or
+        (Test-Path -LiteralPath "$stateDir/tiles/$Id.done")) {
+        throw "Brak pochodzenia bazy $Id po wcześniejszej generacji. Odzyskaj poprzednią scenę i dowody."
+    }
+    $scene = "$waveRoot/game/Assets/_Generated/World/$Id/$(Get-WaveSceneName $Id)_High.unity"
+    $old = Get-Item -LiteralPath $scene -ErrorAction SilentlyContinue
+    if ($null -eq $old -and $Id -in $tiles) {
+        Write-Host "Brak starszej sceny High dla $Id. Odbiór obejmie kadry po imporcie."
+        Set-WaveStamp "$stateDir/tiles/$Id.before" 'absent'
+        return
+    }
+    if ($null -eq $old) {
+        Invoke-WavePreflight 'dependencies' @($Id)
+        Assert-WaveDisk 'bazowy import sąsiada' $Id
+        Import-Tile $Id
+    } elseif ($old.PSIsContainer -or $old.Length -eq 0) {
+        throw "Uszkodzona starsza scena: $scene"
+    }
+    Render-WaveTile $Id before
+    if (!(Test-WaveBaseline $Id)) { throw "Niekompletne kadry przed zmianą: $Id" }
+    Set-WaveStamp "$stateDir/tiles/$Id.before" 'captured'
 }
 
 function Assert-RegionalTile([string]$Id) {
@@ -123,15 +188,13 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
     $guard = Enter-RegionalWave
     try {
         Assert-WaveDisk 'start kolejki'
-        Assert-WavePrepared
+        Assert-WavePrepared -ResumeChain
         # Prepare verified baseline GLBs. During a retry, an interrupted world write must be rebuilt from source.
         Assert-WaveInputs $Selected -SourcesOnly
         if ($Expand -and !(Test-WaveStamp "$stateDir/pilot.accepted" 'pilot' ($pilotTiles + $anchors))) {
             foreach ($id in $pilotTiles) {
                 Assert-RegionalTile $id
-                foreach ($light in 'clear','overcast') {
-                    if (!(Test-Path "$evidenceDir/vqa/before/$id/$light/cameras.txt")) { throw "Brak PNG pilota: $id/$light" }
-                }
+                if (!(Get-WaveBaselineState $id)) { throw "Brak statusu bazy pilota: $id" }
             }
             Set-WaveStamp "$stateDir/pilot.accepted" (Get-WaveStamp 'pilot' ($pilotTiles + $anchors))
         }
@@ -140,14 +203,8 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
         Invoke-WavePreflight 'dependencies' $existing @('--sources-only')
         Invoke-WavePreflight 'counties' $existing
         Invoke-WavePreflight 'restrictions' $existing
-        foreach ($id in ($existing | Where-Object { $_ -notin $anchors })) {
-            if (!(Test-WaveBaseline $id)) {
-                Invoke-WavePreflight 'dependencies' @($id)
-                Assert-WaveDisk 'bazowy import sąsiada' $id
-                Import-Tile $id
-                Render-WaveTile $id before
-            }
-        }
+        $worlds = @($Selected + $existing | Sort-Object -Unique)
+        foreach ($id in $worlds) { Save-WaveBaseline $id }
         Invoke-WavePreflight 'inputs' $Selected @('--write')
         # Zapis grafów i wysokości dla całej bieżącej fazy poprzedza pierwszą siatkę.
         foreach ($id in $Selected) {
@@ -167,31 +224,43 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
             }
             if ($null -eq $ortho.source_mask -or $ortho.source_mask.missing_pixels -ne 0) { throw "Maska ORTO: $id" }
         }
-        $worlds = @($Selected + $existing | Sort-Object -Unique)
         Invoke-WavePreflight 'restrictions' $worlds @('--compare')
+        # Sąsiedzi czytają te pliki podczas budowy szwu. Ustal wszystkie wejścia przed pierwszym GLB.
         foreach ($id in $worlds) {
-            if (Test-WaveStamp "$stateDir/tiles/$id.world" 'world' @($id)) { continue }
-            Assert-WaveDisk 'build_world' $id
             $log = "$evidenceDir/logs/build-$id.log"
             Invoke-WithHeavySlot $waveName $log {
+                Invoke-WaveStep 'kontekst szwów' $python @('tools/worldgen/roads/build_world.py','--region',$id,'--context-only') $log
+            }
+        }
+        foreach ($id in $worlds) {
+            $base = "$stateDir/tiles/$id"
+            $anchor = $id -in $anchors
+            if (!(Test-Path -LiteralPath "$base.rebuilding-anchor") -and
+                (Test-WaveStamp "$base.world" 'world' @($id))) { continue }
+            Assert-WaveDisk 'build_world' $id
+            $log = "$evidenceDir/logs/build-$id.log"
+            if ($anchor) { Set-WaveStamp "$base.rebuilding-anchor" 'pending' }
+            Invoke-WithHeavySlot $waveName $log {
                 Invoke-WaveStep 'check-route' $python @('tools/worldgen/roads/build_world.py','--region',$id,'--check-route') $log
-                Invoke-WaveBuild $id $waveName $log
+                Invoke-WaveStep 'build_world' $python @('-u','tools/worldgen/roads/build_world.py','--region',$id) $log
                 Invoke-WaveStep 'export-route' $python @('scripts/export-route.py','--region',$id) $log
                 Invoke-WaveStep 'KRTG i audyt OSM' $python @('tools/worldgen/navgraph/build_route_graph.py',
                     '--region',$id,'--strict-restrictions') $log
                 Invoke-WaveNavMap $id $log
                 Invoke-WaveFidelity $id $log
             }
-            Set-WaveStamp "$stateDir/tiles/$id.world" (Get-WaveStamp 'world' @($id))
+            if ($anchor) {
+                Invoke-WavePreflight 'dependencies' @($id)
+                Set-WaveStamp "$base.rebuilt-anchor" (Get-WaveStamp 'anchor' @($id))
+            }
+            Set-WaveStamp "$base.world" (Get-WaveStamp 'world' @($id))
+            if ($anchor) { Remove-Item -LiteralPath "$base.rebuilding-anchor" }
         }
         foreach ($id in $worlds) {
             $current = Test-WaveStamp "$stateDir/tiles/$id.done" 'tile' @($id)
             if (!$current) {
                 Assert-WaveDisk 'import Low+High' $id
                 Import-Tile $id
-            }
-            if ($id -in $Selected -and !(Test-WaveBaseline $id)) {
-                Render-WaveTile $id before
             }
             if (!$current) { Set-WaveStamp "$stateDir/tiles/$id.done" (Get-WaveStamp 'tile' @($id)) }
         }
@@ -220,18 +289,21 @@ function Get-WaveCameraSet([string]$Id, [string]$Phase, [string]$Light) {
     $names = @(Get-Content -LiteralPath "$folder/cameras.txt")
     if (!$names.Count) { throw "Pusty zestaw kamer: $folder" }
     foreach ($name in $names) {
+        if ($name -cnotmatch '^[^/\\]+\.png$') { throw "Nieprawidłowa nazwa kadru: $name" }
         $file = Get-Item -LiteralPath "$folder/$name"
-        if ($file.Length -eq 0) { throw "Pusty PNG: $file" }
+        if ($file.PSIsContainer -or $file.Length -eq 0) { throw "Pusty PNG: $file" }
     }
     $names
 }
 
 function Assert-WaveCameraPairs([string[]]$Ids) {
     foreach ($id in $Ids) {
+        $baseline = Get-WaveBaselineState $id
+        if (!$baseline) { throw "Brak statusu bazy: $id" }
         foreach ($light in 'clear','overcast') {
-            $before = @(Get-WaveCameraSet $id before $light)
             $alone = @(Get-WaveCameraSet $id after-none $light)
             $with = @(Get-WaveCameraSet $id after-neighbours $light)
+            $before = if ($baseline -ceq 'captured') { Get-WaveCameraSet $id before $light } else { $alone }
             if (($before -join ',') -cne ($alone -join ',') -or ($with -join ',') -cne ($alone -join ',')) {
                 throw "Różne zestawy kamer przed/po lub z sąsiadem/bez: $id/$light."
             }
@@ -242,8 +314,13 @@ function Assert-WaveCameraPairs([string[]]$Ids) {
 function Get-VisualStamp([string[]]$Ids, [string[]]$Resources) {
     $files = @($Resources) + @($Ids | ForEach-Object { "$stateDir/tiles/$_.done" })
     foreach ($id in $Ids) {
+        $baseline = Get-WaveBaselineState $id
+        $phases = @('after-none','after-neighbours')
+        if ($baseline -ceq 'captured') { $phases = @('before') + $phases }
+        $baselineFile = if ($id -in $anchors) { "$id.before-anchor" } else { "$id.before" }
+        $files += "$stateDir/tiles/$baselineFile"
         foreach ($light in 'clear','overcast') {
-            foreach ($phase in 'before','after-none','after-neighbours') {
+            foreach ($phase in $phases) {
                 $files += @(Get-WaveCameraSet $id $phase $light | ForEach-Object { "$evidenceDir/vqa/$phase/$id/$light/$_" })
             }
         }
@@ -315,8 +392,11 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
                     Render-WaveTile $id 'after-neighbours' ($neighbours -join ',')
                 }
                 Assert-WaveCameraPairs $qaTiles
+                $qaTiles | ForEach-Object {
+                    [pscustomobject]@{ tile = $_; before = (Get-WaveBaselineState $_) }
+                } | Export-Csv -LiteralPath "$evidenceDir/vqa/baselines.csv" -NoTypeInformation
                 Set-WaveStamp "$stateDir/visual.checked" (Get-VisualStamp $qaTiles $resources)
-                Write-Host "Obejrzyj pary PNG w $evidenceDir/vqa i wywołaj final -VisualAccepted."
+                Write-Host "Sprawdź baselines.csv i obejrzyj PNG w $evidenceDir/vqa, potem wywołaj final -VisualAccepted."
             }
         } finally {
             if (!$published) {

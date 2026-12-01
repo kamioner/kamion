@@ -157,8 +157,8 @@ def register_stage(cat: dict, stage: int) -> None:
         # RegionScenes.ScenePathFor / TileScenePathFor: the build needs the Low scene and streaming needs its tile.
         for suffix in ("", "_Tile"):
             scene = SCENES / rid / f"World_{rid}{suffix}.unity"
-            if not scene.is_file():
-                raise SystemExit(f"{rid}: brak zaimportowanej sceny {scene.name}")
+            if not scene.is_file() or scene.stat().st_size == 0:
+                raise SystemExit(f"{rid}: brak lub pusta zaimportowana scena {scene.name}")
         group = {"S8W": "S8 i DW671", "DK65 N": "DK65"}.get(plan["chain"], plan["chain"])
         fields[rid] = dict(label=row["label"], group=group, description=row["description"], stage=stage)
 
