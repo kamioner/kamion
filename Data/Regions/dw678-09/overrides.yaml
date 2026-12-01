@@ -1,0 +1,26 @@
+# Authored bridge geometry and deck cross-section. Distances are in metres.
+overrides:
+  - id: dw678-bokiny-deck
+    kind: bridge_style
+    target: {osm_way: [87573970]}
+    set:
+      # Lateral offsets from w87573970 to the edges of OSM outline w1040531674.
+      cap_edges_m: {north: 4.20, south: 7.40}
+      cap_surface_south: path_asphalt
+      deck_depth_m: 0.48  # WORKING_VALUE, slab including cornice
+      barrier: wbeam
+      barrier_at_kerb: true
+      join_urban_walk: true
+      lamps: false  # No poles identifiable on the deck in the references.
+  - id: dw678-bokiny-cycle-deck
+    kind: cycleway
+    target: {osm_way: [578730394]}
+    build: false
+    reason: The asphalt cycleway is part of the raised southern cap; its approaches are separate OSM ways.
+  - id: dw678-bokiny-beam
+    kind: beam_bridge
+    target: {osm_way: [87573970]}
+    # PZDW 2012/S 210-345433, theoretical spans on retained pier axes.
+    # WORKING_VALUE: which end of the published sequence is west (OSM + orthophoto).
+    spans_m: [29.60, 30.20, 30.05, 30.00, 29.85, 29.70, 27.78]
+    reference_run_m: 213.23  # OSM / EPSG:2180; PZDW design overall 208.18 m after reconstruction.

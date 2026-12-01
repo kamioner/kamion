@@ -664,6 +664,8 @@ def lamps(pl, net, osm_nodes, origin, report, overrides=None):
         for side in sides:
             sgn = 1.0 if side == "L" else -1.0
             for s in np.arange(s0 + (_h(c.id) % 7), s1, spec["spacing"]):
+                if c.bridge[c.idx(s)] and bridge_style(c).get("lamps") is False:
+                    continue
                 kind, h, w, ext = side_surface_offset(c, side, s)
                 if kind == MEDIAN_RURAL:
                     continue
@@ -2814,7 +2816,8 @@ def guardrails(lin, net, zground, report):
             # ADR 0146: bridge_style `barrier_face_m` (Putry decks: posts ~0.7 m behind the kerb face on 494288)
             face_m = float(bridge_style(c).get("barrier_face_m") or S.BRIDGE_BARRIER_FACE_M)
             edge = kw[br] + S.KERB_TOP_W - (face_m + W_BACK + 0.083)
-            edge = np.where(kw[br] < 1.3, np.maximum(edge, S.BRIDGE_BARRIER_EDGE_MIN_M),
+            edge = np.where((kw[br] < 1.3) | bool(bridge_style(c).get("barrier_at_kerb")),
+                            np.maximum(edge, S.BRIDGE_BARRIER_EDGE_MIN_M),
                             np.clip(edge, S.BRIDGE_BARRIER_EDGE_MIN_M, S.BRIDGE_BARRIER_EDGE_M))
             off[br] = hw[br] + S.KERB_TOP_W + kw[br] - edge + np.where(kinds[br] == BRIDGE, S.BRIDGE_CLEAR_M, 0.0)
             zb[br] = zg[br] + S.BRIDGE_KERB_H
