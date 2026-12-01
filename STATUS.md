@@ -777,3 +777,6 @@ Etap 5 DK8: zdefiniowano 17 kafli do rozjazdu DW671. Dalej: wgpy.cmd -B artifact
 Etap 5 DK8: sprawdzono 33 godła na produkt, sumy sześciu plików i granice DK65. Dalej: wgpy.cmd -m pytest -q tests/gis/test_d67_etap5.py
 
 Etap 5 zakończony: 43 wpisy HGV, 84 testy zielone, raport artifacts/codex-etap5-plan-s25/WYNIKI.md. Dalej (lider): Import-Csv Data/Plans/d67-etap5/arkusze.csv | Where-Object status -eq DO_POZYSKANIA
+
+Diagnoza NMT: 2 izolowane NoData w N-34-107-C-a-2-3. Audyt 58 kafli zapisany w artifacts/codex-nmt-gaps-s25/audit.csv.
+Następny krok: git diff -- tools/worldgen/terrain.py.
