@@ -107,7 +107,7 @@ def test_large_gap_and_missing_sheet():
 
 def test_wave20_requires_accepted_inventory(tmp_path):
     plan = tmp_path / "plan"
-    shutil.copytree(ROOT / "Data/Plans/d67-etap2", plan)
+    shutil.copytree(ROOT / "Data/Plans/d67-etap2", plan, ignore=shutil.ignore_patterns("cache.csv"))
     assert len(rows(plan / "queue.csv")) == 13
     with pytest.raises(FileNotFoundError, match="cache.csv"):
         regional_inputs(tmp_path, plan, write=True)

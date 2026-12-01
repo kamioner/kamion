@@ -84,8 +84,8 @@ namespace Game.Tests
             Assert.NotNull(m, "Resources/CabDisplay/Nav/bialystok-industrial-c.bytes (tools/ui/build_nav_map.py)");
             Assert.Greater(m.RoadCount, 500);
             Assert.Greater(m.BuildingCount, 500);
-            Assert.AreEqual(1202, m.Route.Length);
-            Assert.AreEqual(2402.78f, m.RouteLength, 3f, "route_start.json length_m");
+            Assert.AreEqual(1200, m.Route.Length, "route_start.json points_en count");
+            Assert.AreEqual(2398.27f, m.RouteLength, 3f, "route_start.json length_m");
             Assert.That(Array.IndexOf(m.Names, "Generała Władysława Andersa"), Is.GreaterThan(0));
             int i = m.NearestRouteIndex(m.Route[600] + new Vector2(1.5f, 0f), -1, out float d);
             Assert.AreEqual(600, i, 1);
