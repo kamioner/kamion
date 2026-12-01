@@ -154,9 +154,10 @@ def repair_nmt(z, bbox, sheet_ids, road_footprints):
             if road_footprints is None:
                 raise ValueError("NMT gap requires road footprints")
             roads = road_footprints()
-        for x, y in points:
-            if roads.query(Point(x, y), predicate="intersects").size:
-                raise ValueError(f"NMT gap in road footprint at EPSG:2180 ({x}, {y})")
+        in_road = any(roads.query(Point(x, y), predicate="intersects").size for x, y in points)
+        # In an enclosed 8-connected component only a singleton has eight valid neighbours.
+        if in_road and len(points) != 1:
+            raise ValueError(f"NMT gap in road footprint: {len(points)} samples at {points[0]}")
         # A one-cell ring excludes all other holes and all previously repaired values.
         r0, c0 = rows.start - 1, cols.start - 1
         view = labels[r0:rows.stop+1, c0:cols.stop+1]
@@ -167,7 +168,7 @@ def repair_nmt(z, bbox, sheet_ids, road_footprints):
         for r, c in zip(rr, cc):
             weights = 1.0 / np.hypot(dr-r, dc-c)
             z[r, c] = np.average(z[dr, dc], weights=weights)
-        fills.append({"samples": len(points), "bbox_epsg2180": [
+        fills.append({"method": "IDW", "in_road": in_road, "samples": len(points), "bbox_epsg2180": [
             int(bbox[0]+cc.min()), int(bbox[3]-rr.max()),
             int(bbox[0]+cc.max()), int(bbox[3]-rr.min())]})
     return fills

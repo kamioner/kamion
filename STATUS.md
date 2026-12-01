@@ -784,3 +784,6 @@ Fala 21: 67 testów zaliczonych, final kontroluje również korytarze obu poprze
 
 NMT S25: w cache i manifestach dla N-34-107-C-a-2-3 jest wyłącznie ASC 2022 (76753_1291790). Derived w tym worktree jest katalogiem prywatnym.
 Następny krok: git diff -- tools/worldgen/terrain.py tests/gis/test_wave_offline.py
+
+Pojedynczy brak w jezdni dostaje IDW z 8 oryginalnych sąsiadów. Test obejmuje również pary stykające się bokiem i narożnikiem.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py
