@@ -908,3 +908,6 @@ Następny krok: rg -n 'StrictCargo|DeliveryAvailable|RefreshTripChoices|CurrentT
 
 Audyt ścieżek zleceń wykazał obejście zakazu ciężarówek na krawędzi celu. Katalog zawiera 13 nieodebranych ofert. Budżety GIS 63/63.
 Następny krok: dotnet test tools/nav-runner/Tests/Tests.csproj --nologo
+
+Zapisano REVIEW.md i WYNIKI.md w artifacts/codex-review-jobs-s25 oraz zweryfikowano kopię poza worktree. Wynik: 0 P0, 2 P1, 3 P2, 1 P3. Smart App Control zablokował bibliotekę testów runnera .NET (0 wykonanych); wykonanych testów GIS 63/63.
+Następny krok lidera: git show codex-review-jobs-s25:artifacts/codex-review-jobs-s25/REVIEW.md
