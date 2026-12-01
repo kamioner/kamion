@@ -796,3 +796,7 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Audyt bramki NMT 55/58 → 57/58. Pozostaje dk65-grajewo-01 (składowa na krawędzi). Dowody i WYNIKI.md skopiowane do artifacts/codex-nmt-gaps2-s25 w repo głównym.
 Następny krok lidera po przeglądzie: git cherry-pick 3ea95a864
+
+## codex-route-conn-s25 — diagnoza
+Potwierdzono gałąź, prywatny derived i wyjątek w logu fali 19.
+Następny krok: wgpy.cmd tools/worldgen/build_region.py --region dw669-bacieczki --offline-index
