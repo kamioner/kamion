@@ -849,3 +849,5 @@ Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 B3 s25: potwierdzono bazę #11 dla trzech kabin High. Brak scen świata w lokalnym _Generated. Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-city-b3-s25
 
 Wdrożono próbę B3 dla trzech scen High, włączaną przy imporcie. Następny krok: pwsh scripts/import-region.ps1 -Region bialystok-bojary -BuildTarget Win64 -Tiers High -CityBudget B3
+
+Cztery zestawy GIS: 63 passed. Przygotowano powtarzalny pomiar edytora. Następny krok (pod slotem heavy): pwsh artifacts/codex-city-b3-s25/porownanie.ps1 -Budget B -UseImportedBojary
