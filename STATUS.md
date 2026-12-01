@@ -1195,3 +1195,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-krtg-s25 · poprawka generatora i audytu
 - Regeneracja zachowała 19 relacji i dodała identyfikatory dwóch alejek z tego samego PBF. Audyt wymaga nieobecności alejki w obu grafach oraz dojazdu drugim członkiem do via. Preflight porównuje metadane z PBF.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/navgraph/build_route_graph.py --region bialystok-krywlany --strict-restrictions --out-dir artifacts/codex-w20-krtg-s25/after`.
+
+## codex-w20-krtg-s25 · audyt przeszedł
+- Ścisły KRTG i preflight z `--compare` mają kod 0. KRTG sprzed i po zmianie ma po 41 130 B i identyczny SHA-256. W przebiegu zbiorczym 242/243, test odtwarzalności grafu industrial-c przechodzi samodzielnie przed poprawką i po niej.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz osobny przebieg testów nawigacji.
