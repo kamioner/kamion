@@ -79,14 +79,17 @@ def extract_from_zip(zpath: Path, member_substr: str, out_dir: Path) -> Path:
 
 
 # ---------------------------------------------------------------------------------------------
-def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int = 0) -> tuple[dict, np.ndarray]:
+def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int = 0, road_footprints=None) -> tuple[dict, np.ndarray]:
     sheets = manifest_files(nmt_id)
     if margin:
         x0, y0, x1, y1 = region.bbox
-        expanded = terrain.mosaic_nodes(sheets, (x0 - margin, y0 - margin, x1 + margin, y1 + margin))
-        missing = int(np.count_nonzero(~np.isfinite(expanded)))
-        if missing:
-            raise ValueError(f"{region.id}: {missing} missing NMT samples including {margin} m margin")
+        bounds = (x0 - margin, y0 - margin, x1 + margin, y1 + margin)
+        files = load_manifest(nmt_id)["files"]
+        for record, path in zip(files, sheets):
+            if not path.is_file():
+                raise ValueError(f"Missing NMT sheet {record['godlo']}; acquire sheet")
+        expanded = terrain.mosaic_nodes(sheets, bounds)
+        fills = terrain.repair_nmt(expanded, bounds, {f["godlo"] for f in files}, road_footprints)
         z = expanded[margin:-margin, margin:-margin]
     else:
         z = terrain.mosaic_nodes(sheets, region.bbox)
@@ -115,6 +118,10 @@ def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int
         "missing_samples": missing,
         "sha256_r16": sha_bytes(data),
     }
+    if margin and fills:
+        meta["nmt_gap_fill"] = {"method": "IDW, original 8-connected perimeter", "margin_m": margin,
+                                "samples": sum(f["samples"] for f in fills), "areas": fills}
+        meta["sampling"] = "Exact NMT nodes except recorded NMT gap fills (including margin)."
     return meta, z
 
 
@@ -221,11 +228,6 @@ def main() -> None:
     for tx in region.teryt_powiat_extra:      # ADR 0208: tile across a powiat boundary
         src_ids += [f"gugik-bdot10k-{tx}", f"gugik-lod1-2024-{tx}", f"gugik-lod2-2017-{tx}"]
 
-    # --- terrain
-    print("[build] terrain")
-    tmeta, z = build_terrain(region, out_dir, raw_dir, nmt_id, margin=32 if a.offline_index else 0)
-    hashes["terrain.json"] = write_json(out_dir / "terrain.json", tmeta)
-
     # --- OSM layers
     print("[build] OSM layers")
     layers = osm_extract.load_layers()
@@ -255,6 +257,17 @@ def main() -> None:
     gf = json.loads(gf_path.read_text(encoding="utf-8")) if gf_path.exists() else {}
     graph = roadgraph.build(layers["roads"], layers["points"], region.bbox, bdot_roads=bdot_roads,
                             drop_service=gf.get("drop_service", ()), drop_ways=gf.get("drop_osm_ways", ()))
+    def road_footprints():
+        from roads.network import edge_section
+        # Include roads on the far side of the plan margin, before clipping the final tile.
+        nearby = roadgraph.build(layers["roads"], layers["points"], tile.buffer(50).bounds, bdot_roads=bdot_roads)
+        return shapely.STRtree([shapely.LineString(e["geometry"]).buffer(edge_section(e).width / 2)
+                               for e in nearby["edges"]])
+
+    print("[build] terrain")
+    tmeta, z = build_terrain(region, out_dir, raw_dir, nmt_id, margin=32 if a.offline_index else 0,
+                             road_footprints=road_footprints)
+    hashes["terrain.json"] = write_json(out_dir / "terrain.json", tmeta)
     for n in graph["nodes"]:
         zz = terrain.sample(z, region.bbox, n["x"], n["y"])
         n["z_terrain"] = None if np.isnan(zz) else round(zz, 2)
