@@ -1097,3 +1097,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-goniadz-s25 · rozpoznanie
 - Przeczytano reguły, ADR 0070/0203/0221/0238/0320 i research obiektu 6. Obejrzano cztery referencje Commons oraz ortofoto. Punkt wyjścia to obrys BDOT i wysokości GUGiK.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/survey_goniadz.py`.
+
+## codex-hero-goniadz-s25 · pomiary
+- Zapisano obrys 874,3 m² i bazę LoD1 14,9 m. Zmierzono rozpiętość płaszczyzn LoD2 i położenie osi DW670: 453,64 m od kotwicy, bliżej od krawędzi obrysu.
+- Następny krok: `& 'C:/Users/matma/AppData/Local/Programs/Blender4.2/blender-4.2.9-windows-x64/blender.exe' -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_goniadz.py`.
