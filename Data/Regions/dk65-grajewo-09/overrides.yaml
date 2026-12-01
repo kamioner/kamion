@@ -1,11 +1,14 @@
 # Biebrza crossing. OSM positions / dimensions are in EPSG:2180; heights are PL-EVRF2007-NH.
 overrides:
+  - id: dk65-biebrza-deck-edge-lines
+    target: {osm_way: [58806560]}
+    set: {edge_lines: both}  # WORKING_VALUE from the DK65 reference.
   - id: dk65-biebrza-deck
     kind: bridge_style
     target: {osm_way: [58806560]}
     set:
       cap_edges_m: {north: 5.45, south: 5.45}  # Outline w1039136841, 10.91 m overall.
-      fascia: green
+      fascia: biebrza
       deck_depth_m: 0.54  # WORKING_VALUE, slab including cornice.
       barrier: wbeam
       barrier_at_kerb: true
@@ -17,11 +20,14 @@ overrides:
     spans_m: [21, 33.04, 21]  # WORKING_VALUE from ortho; total 75.04 m from BDOT.
     set:
       abutment_inset_m: 3.735  # Center the BDOT span between the OSM deck ends.
-      girder_material: bridge_concrete
-      railing_material: truss_rail_blue
+      girder_material: bridge_concrete_formed
+      railing_material: biebrza_rail_blue
+      support_material: bridge_concrete_formed
+      revetment_material: bridge_concrete_formed
       railing_post_spacing_m: 1.7  # WORKING_VALUE, estimated from Biebrza.JPG.
       pier_half_width_m: 3.28  # WORKING_VALUE from Biebrza.JPG.
-      wall_pier: {stem_half_width_m: 2.26, footing_top_m: 106.96}
+      # WORKING_VALUE: 0.68 m above the local 106.72 m NMT preview water surface.
+      wall_pier: {stem_half_width_m: 2.26, footing_top_m: 107.40}
       # Concrete revetments traced from the 2025 GUGiK orthophoto, draped on the bank.
       revetments_en:
         - [[741280.21, 630410.08], [741281.38, 630413.88], [741284.44, 630416.50], [741287.50, 630417.08],

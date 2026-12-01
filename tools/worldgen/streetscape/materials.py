@@ -1127,6 +1127,26 @@ M["grajewo_roof_graphite"] = {
     "set_metal": 0.08, "set_smooth": 0.48, "set_tile": True,
     "sky_occ": SKY_OCC_STRUCT, "texture_set": "trapezoid_sheet",
 }
+M["grajewo_plaster"] = {
+    **M["plaster_yellow"], "color": [0.49, 0.365, 0.185],
+    "macro": [16.0, 0.08], "runoff": True, "splash_band": [0.35, 0.85, 1.0], "splash_h": 0.85,
+}
+M["grajewo_lamp_opal"] = {"color": [0.55, 0.51, 0.41], "rough": 0.56}
+
+# Site-specific bridge finishes (WORKING_VALUE from Commons). Keep shared
+# truss, viaduct and guardrail palettes stable.
+M.update({
+    "bokiny_rail_grey": {"color": [0.11, 0.12, 0.12], "rough": 0.82, "metal": 0.18},
+    "bokiny_handrail_oxide": {"color": [0.20, 0.093, 0.042], "rough": 0.86, "metal": 0.06},
+    "bokiny_joint_steel": {"color": [0.205, 0.20, 0.18], "rough": 0.72, "metal": 0.18},
+    "bokiny_joint_gap": {"color": [0.025, 0.024, 0.022], "rough": 0.94},
+    "bridge_concrete_formed": {"color": [0.235, 0.228, 0.214], "rough": 0.88, "surface": "concrete",
+                               "texture_set": "concrete_panels_wall", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+    "bridge_concrete_damp": {"color": [0.125, 0.121, 0.105], "rough": 0.92, "surface": "concrete",
+                              "texture_set": "concrete_panels_wall", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+    "biebrza_rail_blue": {"color": [0.069, 0.126, 0.174], "rough": 0.79, "metal": 0.1},
+    "bridge_fascia_biebrza": {"color": [0.073, 0.12, 0.09], "rough": 0.83, "sky_occ": SKY_OCC_STRUCT},
+})
 
 # Korycin uses the existing tiled PBR sets with site-specific tones (WORKING_VALUE).
 M["korycin_brick"] = {

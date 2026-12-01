@@ -58,7 +58,7 @@ def roads():
 
 
 def world(graph, origin, hf, overrides, *, foot=(), built_up=False):
-    meshing.BRIDGE_STYLES = {str(w): o["set"] for o in overrides if o["kind"] == "bridge_style"
+    meshing.BRIDGE_STYLES = {str(w): o["set"] for o in overrides if o.get("kind") == "bridge_style"
                             for w in o["target"]["osm_way"]}
     net = network.load(graph, origin, overrides)
     net.authored = overrides

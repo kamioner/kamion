@@ -1,5 +1,8 @@
 # Authored bridge geometry and deck cross-section. Distances are in metres.
 overrides:
+  - id: dw678-bokiny-deck-edge-lines
+    target: {osm_way: [87573970]}
+    set: {edge_lines: both}  # WORKING_VALUE, visibility inferred from the reference set.
   - id: dw678-bokiny-deck
     kind: bridge_style
     target: {osm_way: [87573970]}
@@ -24,3 +27,17 @@ overrides:
     # WORKING_VALUE: which end of the published sequence is west (OSM + orthophoto).
     spans_m: [29.60, 30.20, 30.05, 30.00, 29.85, 29.70, 27.78]
     reference_run_m: 213.23  # OSM / EPSG:2180; PZDW design overall 208.18 m after reconstruction.
+    set:
+      railing_material: bokiny_rail_grey
+      handrail_material: bokiny_handrail_oxide  # narew_01, pre-reconstruction colour reference.
+      finger_joint_width_m: 0.40  # WORKING_VALUE based on narew_01.
+      support_material: bridge_concrete_formed
+      # WORKING_VALUE: NMT sample under the river span and visually estimated plinth rise.
+      pier_footing: {water_level_m: 115.01, rise_m: 0.32}
+      revetment_material: bridge_concrete_formed
+      # Traced toe/shoulder of the four revetments on GUGiK orthophoto 2024 (EPSG:2180).
+      revetments_en:
+        - [[763837.5, 583517.5], [763839.0, 583524.0], [763842.3, 583523.0], [763845.0, 583519.0], [763843.0, 583516.8]]
+        - [[763834.5, 583506.5], [763841.5, 583504.5], [763841.0, 583502.0], [763838.4, 583500.0], [763834.2, 583499.7]]
+        - [[764047.0, 583481.0], [764045.0, 583484.0], [764047.5, 583486.2], [764050.0, 583486.0], [764051.0, 583480.4]]
+        - [[764045.5, 583469.0], [764051.2, 583467.7], [764051.0, 583463.3], [764048.4, 583463.8], [764045.6, 583465.5]]

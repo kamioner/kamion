@@ -997,3 +997,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-bridges-s25 · pierwsza seria przed zmianą
 - Unity 6000.3.28f1 wyrenderowało 24 PNG High, clear i overcast. W pierwszej serii użyto lokalnych materiałów zastępczych dla brakujących map PBR. Widać dwa osierocone słupki DK65 oraz mało czytelne dylatacje Bokin. Eksporty bazowe zachowano do ponownego renderu z PBR.
 - Następny krok po wypieku PBR: `pwsh -NoProfile -File tools/blender/world/landmarks/preview-bridge-critique-unity.ps1 -Phase before -ReuseExports`.
+
+## codex-hero-fix-bridges-s25 · geometria przepraw
+- Bokiny mają oddzielny rdzawobrązowy pochwyt, ciemniejszą stal balustrad, dylatacje grzebieniowe po przekroju jezdni i kap, podstawy filarów oraz stożki odrysowane z ortofotomapy. Na DK65 generator wiąże generyczne słupki z zachowanymi przęsłami balustrady, dodaje żebra grodzic i przygasza materiały.
+- Następny krok po bazowym renderze PBR: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_grajewo_church.py`.
