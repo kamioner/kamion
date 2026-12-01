@@ -258,6 +258,36 @@ def dk65_context(rows, roads, signs, settlements):
                    landuse_do_300m=json.dumps(landuse), znaki_do_300m=json.dumps(boundaries))
 
 
+def plot_dk65(axis, rows):
+    """Draw the unchanged road geometry with graph speeds before and after the fills."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    colors = {50: "#be4133", 90: "#136e62"}
+    sites = [row for row in rows if row["osm_way"] in DK65_FILLS]
+    fig, panels = plt.subplots(2, len(sites), figsize=(10, 4.5), layout="constrained")
+    fig.suptitle("Cztery mosty na DK65 · prędkość w grafie")
+    for column, site in enumerate(sites):
+        start, stop = site["od_m"], site["do_m"]
+        span = substring(axis, start - 65, stop + 65)
+        bridge = substring(axis, start, stop)
+        for i, key in enumerate(("graf_przed", "graf_po")):
+            panel = panels[i, column]
+            panel.plot(*span.xy, linewidth=4, color=colors[90])
+            panel.plot(*bridge.xy, linewidth=5, color=colors[site[key]], solid_capstyle="butt")
+            panel.set_aspect("equal", adjustable="datalim")
+            panel.set_xticks([])
+            panel.set_yticks([])
+            panel.set_title(f"w{site['osm_way']} · {site['dl_m']:.0f} m" if i == 0 else "")
+            panel.set_xlabel(f"{site[key]} km/h" + (" · WORKING_VALUE" if i else " · domyślne"))
+            if column == 0:
+                panel.set_ylabel("Po" if i else "Przed")
+    fig.supxlabel("Zielone odcinki sąsiednie · OSM 90 km/h     |     EPSG:2180 · © OpenStreetMap contributors")
+    fig.savefig(OUT / "dk65-przed-po.png", dpi=96)
+    plt.close(fig)
+
+
 def main():
     routes = axes()
     tiles1 = table(DATA / "Plans/d67-etap1/queue.csv")
@@ -308,6 +338,7 @@ def main():
                             E17a_E18a=sum(r["znak"] in {"E-17a", "E-18a"} for r in signs_here)))
         if label == "3 DK65":
             write("dk65-kontekst.csv", list(dk65_context(rows, roads, signs, settlements)))
+            plot_dk65(axis, rows)
     write("odcinki.csv", speed)
     write("znaki.csv", signal)
     write("pokrycie.csv", summary)

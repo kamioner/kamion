@@ -855,3 +855,6 @@ Następnie: Import-Csv artifacts/codex-maxspeed-etap-s25/odcinki.csv | Where-Obj
 
 PBF pokazuje cztery krótkie mosty DK65 pomiędzy odcinkami 90 km/h. Dodano fallback WORKING_VALUE 90 km/h dla tych way i pomijanie syntetycznego B-33 z fallbacku. Budżety przed zmianą: 63 PASS.
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stage_maxspeed.py
+
+Po zmianie przeszło 111 testów GIS, w tym 63 budżetowe. Wzmocniony test odróżnia robocze 90 od wartości OSM w regule B-33 i przechodzi 11/11. Trwa końcowe odtworzenie kartoteki i PNG na przypiętym PBF.
+Następnie: Get-Content artifacts/codex-maxspeed-etap-s25/pokrycie.csv

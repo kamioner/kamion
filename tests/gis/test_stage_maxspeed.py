@@ -14,7 +14,7 @@ DK65 = {"highway": "primary", "ref": "65", "lanes": "2", "bridge": "yes"}
 WAY = 272699573
 
 
-def test_authored_speed_reaches_both_tile_graphs_and_gps():
+def test_authored_speed_reaches_both_tile_graphs_and_gps(monkeypatch):
     roads = gpd.GeoDataFrame([
         dict(DK65, osm_id=WAY, node_ids=[101, 102], service=None,
              geometry=LineString([(0, 100), (240, 100)]))
@@ -36,11 +36,19 @@ def test_authored_speed_reaches_both_tile_graphs_and_gps():
         assert parsed["maxspeed"] == 90 and parsed["maxspeed_src"] == 0
 
         net = network.load(after, (0, 0))
+        # Exercise the speed source guard even if the sampled sign station is off the deck.
+        chain, = net.chains
+        chain.bridge[:] = False
+        monkeypatch.setattr(furniture, "side_surface_offset", lambda *_: ("rural", 0.0, 0.0, 0.0))
+        monkeypatch.setattr(furniture, "sign_assembly", lambda *args, **kwargs: None)
         report, codes = {}, set()
-        # A statutory fallback must never reach the code that places a posted B-33.
         furniture.speed_signs(None, net, report, codes)
         assert report["speed_signs"] == 0
         assert not codes
+        net.sec_list[0].maxspeed_src = "osm"
+        furniture.speed_signs(None, net, report, codes)
+        assert report["speed_signs"] == 2
+        assert codes == {"B-33_90"}
 
 
 @pytest.mark.parametrize(("extra", "expected"), [
