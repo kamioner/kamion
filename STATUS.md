@@ -861,3 +861,5 @@ B31: Bojary 1903556 tris / 1204 DC siatek, Mączka 1574080 / 1062, Mickiewicza 1
 Player próbny: oddzielny import Low po High unieważnił referencje kolizji (NoGround); wyniki pomijamy. Następny krok: pwsh scripts/import-region.ps1 -Region bialystok-bojary -BuildTarget Win64 -Tiers 'Low,High' -CityBudget B31
 
 Player B31: Bojary 5953842/4092, Mączka 6133067/3558, Mickiewicza 6370578/3555. Próba rq_lod=1.35 poprawia wynik; wdrożono 0,9× tylko dla LOD świata trzech kafli, z zachowaniem reguł pojazdów. Następny krok: pwsh artifacts/codex-city-b3-s25/porownanie.ps1 -Budget B
+
+Finalny B zaimportowany dla Low,High; sześć kadrów i SceneStats w final/. Następny krok: pwsh scripts/build-windows.ps1 -Regions 'bialystok-bojary,bialystok-maczka,bialystok-mickiewicza'
