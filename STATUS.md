@@ -836,3 +836,6 @@ Następny krok po pomiarze WCS: cmd /c C:\Users\matma\Documents\Claude\kamion\sc
 
 WFS NMPT EVRF: odczytano roczniki 2019–2026. Dostępnych 40/44 godeł, wszystkie z 2025 r. Pozostałe cztery leżą na dw670-01 i dw670-02, dla obu pobrano cały WCS z marginesem.
 Następny krok po transferze 40 ASC: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/odbior.py
+
+Pobrano i sprawdzono 40 ASC NMPT z 2025 r. EVRF: rdzeń i margines pełne na dw670-03…21, rdzenie 01 i 02 pokryte w 0 i 81,60%. Oficjalny WCS KRON86 zwrócił wysokości w luce.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/nmpt.py --kron86

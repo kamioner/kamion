@@ -21,15 +21,18 @@ out = Path(__file__).parent
 records = Path("Data/SourceManifests")
 base = json.loads((records/"gugik-nmt-2025-s8-05.json").read_text("utf8"))
 manifest = {k:base[k] for k in ("provider","license","license_status","attribution")}
-ident = "gugik-nmpt-wcs-d67-etap6"
-manifest.update(id=ident, product="NMPT", region="d67-etap6", crs="EPSG:2180 + PL-EVRF2007-NH",
+kron="--kron86" in sys.argv
+datum="PL-KRON86-NH" if kron else "PL-EVRF2007-NH"
+endpoint=WCS.replace("PL-EVRF2007-NH",datum)
+ident = "gugik-nmpt-wcs-kron86-d67-etap6" if kron else "gugik-nmpt-wcs-d67-etap6"
+manifest.update(id=ident, product="NMPT", region="d67-etap6", crs="EPSG:2180 + "+datum,
                 resolution_m=1, files=[], used_by=["Data/Plans/d67-etap6"])
 folder = Path("Data/raw/gugik")/ident
 folder.mkdir(exist_ok=True)
 
 def fetch(job):
     tile,x,y,w,h = job
-    url = f"{WCS}&SUBSET=x({x},{x+w})&SUBSET=y({y},{y+h})&SCALEFACTOR=0.5"
+    url = f"{endpoint}&SUBSET=x({x},{x+w})&SUBSET=y({y},{y+h})&SCALEFACTOR=0.5"
     path = folder/f"{tile}_{x}_{y}.npz"
     if not path.exists() and "--tylko-lokalne" in sys.argv:
         return None
@@ -67,12 +70,14 @@ def fetch(job):
 with ThreadPoolExecutor(3) as pool:
     for row in csv.DictReader(open("Data/Plans/d67-etap6/queue.csv",encoding="utf8")):
         tile=row["tile"]
+        if kron and tile not in ("dw670-01","dw670-02"): continue
         a,b,c,d=map(int,REGIONS[tile].bbox)
         jobs=[(tile,x,y,min(704,c+32-x),min(704,d+32-y))
               for x in range(a-32,c+32,704) for y in range(b-32,d+32,704)]
         manifest["files"].extend(record for record in pool.map(fetch,jobs) if record is not None)
-        print(tile,len(jobs),flush=True)
+        print(tile,len([r for r in manifest["files"] if r["tile"]==tile]),flush=True)
 (records/(ident+".json")).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n","utf8")
+
 
 
 

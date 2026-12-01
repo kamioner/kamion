@@ -16,13 +16,15 @@ def measure(out, sources, sheets, coverage, regions, verify):
             if sheet.ring:
                 shapes[sheet.attrs["godlo"]]=Polygon(sheet.ring)
     blocks=defaultdict(list)
+    kron_blocks=defaultdict(list)
     models={}
     for path in sorted(sources.glob("gugik-nmpt-*-d67-etap6.json")):
         manifest=json.loads(path.read_text("utf8"))
         for rec in manifest["files"]:
             source=verify(manifest,rec)
             if "tile" in rec:
-                blocks[rec["tile"]].append((rec,source))
+                group=kron_blocks if "PL-KRON86-NH" in manifest["crs"] else blocks
+                group[rec["tile"]].append((rec,source))
             else:
                 models[rec["godlo"]]=source
     result=[]
@@ -36,6 +38,12 @@ def measure(out, sources, sheets, coverage, regions, verify):
             x,y,X,Y=rec["bbox"]
             with np.load(src) as data:
                 wcs[d+32-Y:d+32-y,x-a+32:X-a+32]=np.isfinite(data["dsm"])
+        kron=np.zeros(shape,bool)
+        for rec,src in kron_blocks[tile]:
+            x,y,X,Y=rec["bbox"]
+            with np.load(src) as data:
+                kron[d+32-Y:d+32-y,x-a+32:X-a+32]=np.isfinite(data["dsm"])
+        region["NMPT_KRON86_proc_bbox"]=round(100*kron[32:-32,32:-32].mean(),2) if kron_blocks[tile] else ""
         valid=wcs.copy()
         requested=[r for r in sheets if r["region"]==tile and r["produkt"]=="NMPT"]
         for row in requested:
@@ -53,8 +61,11 @@ def measure(out, sources, sheets, coverage, regions, verify):
             needed=int(part.sum())
             missing=int((part & ~valid).sum())
             row["status"]=("LOKALNIE" if not missing else "BRAK_POKRYCIA" if missing==needed else "CZESCIOWO")
+            if missing and not (part & ~kron).any():
+                row["status"]="LOKALNIE_KRON86"
             result.append(dict(region=tile,godlo=godlo,komorki_1m=needed,brak=missing,
-                               poprawne_WCS=int((part & wcs).sum()),arkusz_NMPT=godlo in models))
+                               poprawne_KRON86=int((part & kron).sum()),poprawne_WCS=int((part & wcs).sum()),arkusz_NMPT=godlo in models))
         region["NMPT_proc_bbox"]=round(100*valid[32:-32,32:-32].mean(),2)
         print(tile,"NMPT rdzeń",region["NMPT_proc_bbox"],"braki z marginesem",int((~valid).sum()),flush=True)
     return result
+
