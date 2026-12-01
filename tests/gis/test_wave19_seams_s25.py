@@ -9,9 +9,9 @@ from tools.worldgen.qa import seams
 pytestmark = pytest.mark.generated_world
 
 S8_CASES = (
-    (("s8-06", "s8-07"), 251431121, "L", 7.25),
-    (("s8-06", "s8-07"), 536211828, "P", 5.0),
-    (("s8-10", "s8-11"), 536432121, "P", 5.375),
+    (("s8-06", "s8-07"), 251431121, "L", 6.75, "krawężnik (płasko)"),
+    (("s8-06", "s8-07"), 536211828, "P", 4.5, "krawężnik"),
+    (("s8-10", "s8-11"), 536432121, "P", 4.875, "krawężnik"),
 )
 KRYWLANY = "bialystok-krywlany"
 DW_PAIR = (KRYWLANY, "dw669-wiadukt")
@@ -28,25 +28,28 @@ def _roads(report, pair, way):
     return [road for road in match["roads"] if road["osm_way"] == way]
 
 
-@pytest.mark.parametrize("pair,way,side,edge_m", S8_CASES)
-def test_s8_median_matches_at_seam(report, pair, way, side, edge_m):
+@pytest.mark.parametrize("pair,way,side,edge_m,profile", S8_CASES)
+def test_s8_constrained_edge_matches_at_seam(report, pair, way, side, edge_m, profile):
     road, = _roads(report, pair, way)
     rows = {r["param"]: r for r in road["rows"]}
-    for param, expected in ((f"pobocze {side}", "pas dzielący wiejski"),
+    for param, expected in ((f"pobocze {side}", profile),
                             (f"krawędź asfaltu {side} [m od osi]", edge_m)):
         row = rows[param]
         assert row["status"] == "OK"
         assert row["left"] == row["right"] == expected
 
 
-@pytest.mark.parametrize("way", (251389617, 271890047))
-def test_krywlany_road_crosses_seam(report, way):
+@pytest.mark.parametrize("way,crossings", ((251389617, 2), (271890047, 1)))
+def test_krywlany_road_crosses_seam(report, way, crossings):
     roads = _roads(report, DW_PAIR, way)
-    assert roads
+    assert len(roads) == crossings
     for road in roads:
         assert road["chain_left"] and road["chain_right"]
         rows = {row["param"]: row for row in road["rows"]}
-        assert rows["położenie osi na szwie [m]"]["status"] == "OK"
+        assert rows["położenie osi na szwie [m]"]["delta"] == 0
+        for side in ("L", "P"):
+            for param in (f"pobocze {side}", f"krawędź asfaltu {side} [m od osi]"):
+                assert rows[param]["left"] == rows[param]["right"]
 
 
 @pytest.mark.parametrize("way,conflicting_way", ((251389617, 211179100), (271890047, 257258194)))

@@ -576,7 +576,8 @@ def shoulder_at(c, side: str, i: int):
 # generated/streetscape_sources.json; plain network + junctions + the second assign_sides pass on the seam chains),
 # agree on one value per side with a symmetric rule and impose it on their own end:
 #
-#   the median profile takes precedence over a shoulder or a bare kerb if the opposing carriageway is visible on one tile;
+#   a constrained edge takes precedence over a median that would reach onto another carriageway;
+#   a median takes precedence over an open rural shoulder when only one tile sees the opposing carriageway;
 #   otherwise: constrained (another carriageway at the edge: tight kerb / flush strip, never changed) > kerb + sidewalk >
 #         flat edge (yard, h = 0) > kerb > kerbless rural shoulder; equal kinds: the wider sidewalk.
 #
@@ -727,10 +728,12 @@ def agree(a: SideVal | None, b: SideVal | None) -> SideVal | None:
     if a is None or b is None or "other" in (a.cat, b.cat):
         return None
     if "median" in (a.cat, b.cat):
-        # Clipping the opposing carriageway can leave either an open shoulder or a bare kerb.
-        # Preserve positive sidewalk/overlap evidence when the nominal tiles disagree.
+        # Honour the tighter clearance found by either tile. A median that fits in one
+        # clipped network can reach onto an adjacent carriageway visible in the other.
         median, other = (a, b) if a.cat == "median" else (b, a)
-        return median if other.cat in ("rural", "kerb", "flat") else None
+        if other.cat == "constrained":
+            return other
+        return median if other.cat == "rural" else None
     if a.cat == b.cat:
         if a.cat == "constrained":
             return None
@@ -775,7 +778,7 @@ def plan_sides_region(region_id: str, own: tuple | None = None, regions: Path | 
 
 def apply_sides(net: Nw.Network, fixes: list[SideFix]) -> list[dict]:
     """After the last network.assign_sides, before apply_shoulders: the own end takes the agreed seam profile over the
-    run of its own kind (<= SIDE_HOLD_M). Constrained stations, other kinds (median, island) and bridges are kept."""
+    run of its own kind (<= SIDE_HOLD_M). Constrained stations, islands and bridges are kept."""
     by = _chains(net)
     for f in fixes:
         c = by.get(f.chain)
