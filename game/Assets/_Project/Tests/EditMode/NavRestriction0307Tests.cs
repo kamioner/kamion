@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Game.Controls;
 using Game.Core.Navigation;
+using Game.UI.Navigation;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -179,6 +180,44 @@ namespace Game.Tests
             Assert.AreEqual("OGRANICZENIE", HudTexts.Warning(buf[0], other));
             Assert.AreEqual(0, HudWarnings.Collect(default, buf));
             Assert.AreEqual("ABS", HudTexts.Warning(HudWarning.AbsActive, s), "other tiles unchanged");
+        }
+
+        [Test]
+        public void CargoCatalogRequiresSurveyAndAllBuiltTiles()
+        {
+            var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            Assert.NotNull(asset);
+            var jobs = JsonUtility.FromJson<NavTripsData>(asset.text);
+            Assert.AreEqual(14, jobs.requiredTiles.Length);
+            Assert.AreEqual(3, jobs.trips.Length);
+            var job = jobs.Find("dw669-palety");
+            string start = job.tiles[0];
+            Assert.IsFalse(jobs.DeliveryAvailable(job, start, _ => true));
+            job.surveyAccepted = true;
+            job.pickupX = job.pickupY = job.goalX = job.goalY = job.pickupRadiusM = 1;
+            job.joins = new NavTripJoin[job.tiles.Length - 1];
+            Assert.IsFalse(jobs.DeliveryAvailable(job, start, id => id != "s8-12"));
+            Assert.IsTrue(jobs.DeliveryAvailable(job, start, _ => true));
+        }
+
+        [TestCase(371, 1200, PlanStatus.NoPath)]
+        [TestCase(370, 1201, PlanStatus.NoPath)]
+        [TestCase(370, 1200, PlanStatus.Ok)]
+        public void CargoTripChecksBridgeInBothDirections(int height, int weight, PlanStatus expected)
+        {
+            var graph = RouteGraph.Load("tykocin");
+            int bridge = System.Array.IndexOf(graph.EdgeMaxHeightCm, (ushort)370);
+            Assert.GreaterOrEqual(bridge, 0);
+            var a = graph.NodePos[graph.EdgeFrom[bridge]];
+            var b = graph.NodePos[graph.EdgeTo[bridge]];
+            var planner = new RoutePlanner(graph) { StrictCargo = true, AllowTileExit = true };
+            planner.Truck.HeightCm = height;
+            planner.Truck.WeightCt = weight;
+            var path = RoutePath.For(graph);
+            var south = Vector2.Lerp(a, b, 0.25f);
+            var north = Vector2.Lerp(a, b, 0.75f);
+            Assert.AreEqual(expected, planner.Plan(south, float.NaN, north, path));
+            Assert.AreEqual(expected, planner.Plan(north, float.NaN, south, path));
         }
 
         [Test]
