@@ -851,3 +851,6 @@ Następnie: git diff HEAD regen-wave-19-s25 -- artifacts/regen-wave-19-s25
 
 Przegląd fal 20–24: 40/40 plików zgodnych bajtowo z pakietami w main, 35/35 plików skryptowych przeszło parsowanie, 63 testy budżetowe PASS. Pomiar potwierdził brak cache etapu 2 i braki zasięgu PRG etapów 3 oraz 6.
 Następnie: Get-Content artifacts/codex-review-waves-s25/statyczne.txt
+
+Przegląd fal 20–24 zakończony: 7 P1, 6 P2, 2 P3, bez P0. REVIEW.md obejmuje 82 nowe kafle i 92 planowane przejścia. Skrypty fal niezmienione.
+Następny krok lidera: Get-Content artifacts/codex-review-waves-s25/REVIEW.md
