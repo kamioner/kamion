@@ -71,6 +71,7 @@ def test_radule_override_replaces_only_the_render_mesh(site, monkeypatch):
 
 def test_radule_shipping_lods(site):
     _, _, _, glb, meta = site
+    dims = json.loads((glb.parent / "dims.json").read_text())["authored_overrides"]
     raw = glb.read_bytes()
     magic, version, file_size, header_len, kind = struct.unpack_from("<4sIIII", raw)
     assert (magic, version, file_size, kind) == (b"glTF", 2, len(raw), 0x4E4F534A)
@@ -78,13 +79,14 @@ def test_radule_shipping_lods(site):
     accessors = doc["accessors"]
     assert [n["name"] for n in doc["nodes"]] == [PROTOTYPE, PROTOTYPE + ".lod1"]
     counts = []
-    for mesh in doc["meshes"]:
+    for level, mesh in enumerate(doc["meshes"]):
         counts.append(sum(accessors[p["indices"]]["count"] // 3 for p in mesh["primitives"]))
         for p in mesh["primitives"]:
             at = p["attributes"]
             assert {"POSITION", "NORMAL", "TEXCOORD_0"} <= at.keys()
             assert doc["materials"][p["material"]]["name"] in M
-        assert max(accessors[p["attributes"]["POSITION"]]["max"][1] for p in mesh["primitives"]) == pytest.approx(33.225, abs=0.03)
+        height = max(accessors[p["attributes"]["POSITION"]]["max"][1] for p in mesh["primitives"])
+        assert height == pytest.approx(dims["bell_tower"]["height_m"] + (0.025 if level == 0 else 0))
     assert 0 < counts[1] < counts[0] <= 15000 and counts[1] <= 3000
     assert counts == meta["tris"]
     assert instance_ends(PROTOTYPE, len(counts)) == ([70.0, 20000.0], False)
@@ -124,6 +126,16 @@ def test_radule_lantern_has_six_raised_corners_and_lancets_clear_the_cornice(sit
         assert np.diff(np.r_[bearings, bearings[0] + 2 * np.pi]) == pytest.approx([np.pi / 3] * 6, abs=0.01)
 
         glass = positions(mesh, "glass")
-        lancets = glass[(glass[:, 1] > 6.7) & (glass[:, 1] < 16)]
+        sill = dims["lancets"]["sill_m"]
+        lancets = glass[((glass[:, 1] > 6.7) | np.isclose(glass[:, 1], sill)) & (glass[:, 1] < 16)]
         assert len(lancets) == 36
-        assert min(lancets[:, 1]) == pytest.approx(dims["lancets"]["sill_m"])
+        assert min(lancets[:, 1]) == pytest.approx(sill)
+        assert sill > dims["facade"]["cornice_z_m"][1]
+
+        door = positions(mesh, "wood_planks_stain")
+        x0, x1, bottom, top = dims["doors_m"]["37"]
+        assert min(door[:, 1]) == pytest.approx(bottom)
+        assert max(door[:, 1]) == pytest.approx(top)
+        span = np.ptp(door[:, (0, 2)], axis=0)
+        assert np.linalg.norm(span) == pytest.approx(x1 - x0, abs=0.001)
+        assert np.ptp(positions(mesh, "radule_plinth")[:, 1]) > 1.5

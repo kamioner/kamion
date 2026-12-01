@@ -153,6 +153,8 @@ Instancja `landmark_radule_church` ma dwa poziomy i przechodzi na LOD1 po 70 m p
 
 Korekta po recenzji s25 odtwarza sześć naroży wieńca z promieni wierzchołków LoD2 i buduje między nimi ciągłą połać. `dims.json` zapisuje nadwieszenie, osadzenie lancetów, głębokość żeber, układ okien przybudówki i pojedynczą korektę uskoku na styku dachów. Wymiary detali są `WORKING_VALUE`. Paleta tynku i skala próbkowania blachy są lokalne dla obiektu. Eksport ma 1 489 / 995 trójkątów na LOD0 / LOD1.
 
+Po przeglądzie fali 19 oba LOD zachowują lancety nad gzymsem, ciemny cokół, obróbkę skosów, drzwi od dziedzińca i przyciemnioną wnękę dzwonnicy o wysokości nominalnej 32 m. LOD0 dodaje profil cokołu i gzymsu, parapety, szprosy, sześć okien przybudówki i drugi pierścień korony. Eksport ma 3 119 / 1 185 trójkątów. Kamera `radule_church` korzysta z mechanizmu `control_cameras_place.authored.json` (ADR 0196). Widok High w pełnym kaflu czeka na ponowny import `s8-09`.
+
 ## Dopisek s25 — kościół i plac w Grajewie (dk65-grajewo-23)
 
 Kościół i wolnostojąca dzwonnica to dwa gotowe `hero_building` z niezależnym osadzeniem na NMT. Każdy zachowuje maskę i kolizję własnego obrysu BDOT. Kościół ma LOD 2 994 / 856 / 226 trójkątów, dzwonnica 696 / 168. Płot od strony DK65 i ul. Kopernika zastępuje części wskazanych linii OSM. Generator próbkuje grunt dla każdego przęsła, zachowuje przerwę bramy i dodaje siatkę 1 580 / 368 trójkątów do odpowiedniej warstwy budynków.
