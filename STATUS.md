@@ -1183,3 +1183,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - GIS 165/165 z czterema bramkami, ponowienie Grajewa 16/16, EditMode Win64 2/2. Slot heavy zwolniony. Raport i dowody w artifacts/codex-heroes-fix-s25.
 - GLB i położenia 16 instancji zgodne przed/po. Obejrzano archiwum High clear/overcast. Bieżący visual-qa pełnych kafli UNVERIFIED w limicie Unity do testów.
 - Następny krok lidera po integracji: `pwsh scripts/visual-qa.ps1 -Scene World_dk65-grajewo-23_High -BuildTarget Win64 -Pc -Tier High -Lighting clear` oraz analogicznie dla overcast pod slotem heavy.
+
+## codex-w24-prep-s25 · pomiar bazowy
+- PBF potwierdza Biebłę na szwie 07/08 (most 14,39 m), Brzozówkę w 18 (62,84 m) oraz rów pod mostem w 10 (39,86 m). DK8 na rozpatrywanym szwie to way 1442034066, dwupasowy bez tagu oneway.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w24-prep-s25/pomiar.py` i uzupełnić wariant planu oraz szkic linków.
