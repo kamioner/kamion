@@ -849,3 +849,6 @@ Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 ### codex-build-warnings-s25 — inwentaryzacja
 Build #11: licznik 9, osiem jawnych diagnostyk D3D11. Osobno powtarzane komunikaty importu.
 Następny krok: git diff -- game/Assets/_Project po zabezpieczeniu dzielnika GI i podstawy pow.
+
+Dwie poprawki shaderów: zabezpieczono pow i dzielenie przez długość rzutu normalnej. Dziewiąty komunikat dotyczy siatki HillRamp (log, wiersz 15651).
+Następny krok: Get-Content artifacts/codex-build-warnings-s25/pytest.txt -Tail 10
