@@ -1145,3 +1145,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w19-routelinks-s25 · przekazanie
 - Pełny eksport identyczny SHA256 z runtime. check-corridors PASS, 36/36 połączeń pasów do 0,090 m, końcowa powtórka toru i korytarzy 2/2, budżety 65/65. Test niwelety wykrywa 2,453 m na S8 s8-08 → s8-07 (OSM 415473452).
 - Następny krok lidera po scaleniu do fali 19 i poprawce geometrii: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/seam_z.py s8-08:s8-07 --ways 415473452`, potem `pwsh -File artifacts/regen-wave-19-s25/final.ps1`.
+
+## codex-w19-seams-s25 · rozpoznanie
+- Fala 19 ma sześć różnic profilu na S8 oraz dwie drogi wyłączone w Krywlanych przez ADR 0314. Istniejący planer szwów pozostawia parę pas dzielący–krawężnik bez uzgodnienia.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.seams --tiles s8-06,s8-07,s8-10,s8-11,bialystok-krywlany,dw669-wiadukt --md artifacts/codex-w19-seams-s25/seams-before.md`.
