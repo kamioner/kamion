@@ -343,3 +343,4 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | DRAFT | Most belkowy DW678 przez Narew w Bokinach | Propozycja do fali 20 (gałąź `codex-hero-narew-dw678-s25`) | 2026-12-01 | [DRAFT-most-dw678-bokiny.md](DRAFT-most-dw678-bokiny.md) |
 | DRAFT | Przeprawa DK65 i kratownice kolejowe w Osowcu | Propozycja do fali 21 (gałąź `codex-hero-biebrza-s25`) | 2026-12-01 | [DRAFT-most-dk65-biebrza-osowiec.md](DRAFT-most-dk65-biebrza-osowiec.md) |
 | DRAFT | ADR DRAFT (numer nada lider) — D84: pełny model kabiny w każdej scenie jazdy na PC, plastik deski bez skanu skóry | propozycja (gałąź `cabin-pc-s23`), 2026-11-16. Rendery ocenia `visual-critic` — nie autor. | 2026-11-16 | [DRAFT-d84-kabina-pc-jedna-sciezka-instalacji.md](DRAFT-d84-kabina-pc-jedna-sciezka-instalacji.md) |
+| DRAFT | Monaster i most DW676 w Supraślu | Propozycja do fali 22 (gałąź `codex-hero-suprasl-s25`) | 2026-12-01 | [DRAFT-hero-dw676-suprasl.md](DRAFT-hero-dw676-suprasl.md) |

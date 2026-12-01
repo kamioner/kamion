@@ -188,3 +188,48 @@ def test_osowiec_rail_pair_uses_surveyed_axes_and_has_a_bounded_silhouette():
         assert np.isfinite(points).all()
         assert points[:, 2].max() > 119
     assert world.net.overrides_applied == [{"id": row["id"], "targets": ["w1039136843", "w1039136842"]}]
+
+def test_suprasl_tied_arch_matches_osm_deck_and_keeps_clearance():
+    from types import SimpleNamespace
+
+    import numpy as np
+    from roads import meshing, network, pipeline
+    from streetscape import truss_bridge
+
+    region = "dw676-suprasl-08"
+    survey = _json(REPO / "art-source/world/landmarks/suprasl_church/survey.json")
+    way = survey["osm_ways"]["61216958"]
+    xy = way["en"]
+    graph = {
+        "nodes": [{"id": k, "x": p[0], "y": p[1]} for k, p in zip(("S", "N"), (xy[0], xy[-1]))],
+        "edges": [{"id": "w61216958:S-N", "from": "S", "to": "N", "geometry": xy,
+                   "attrs": {k: {"v": v, "src": "osm"} for k, v in (way["tags"] | {"oneway": "no"}).items()},
+                   "osm_way": 61216958}],
+    }
+    origin = pipeline.load_region(region)["origin"]
+    overrides = pipeline.load_overrides(region)
+    net = network.load(graph, (origin["x"], origin["y"]), overrides)
+    network.assign_sides(net, [], built_up=True)
+    chain, = net.chains
+    chain.z = np.linspace(125., 126., len(chain.line.s))
+    chain.e = np.full_like(chain.z, np.nan)
+    world = SimpleNamespace(buf=meshing.MeshBuf(), net=net, bridges=[], stats={})
+    meshing.build_ribbon(world.buf, net, chain)
+    route = [part for part in world.buf.parts if part.layer in ("road", "collision")]
+    result = truss_bridge.apply(world, overrides, lambda e, n: 122.)
+    row, = result["truss_bridges"]
+    assert row["status"] == "applied"
+    assert row["run_m"] == pytest.approx(72.75, abs=.05)
+    assert row["generic_parapet_tris_removed"] > 0
+    assert [p["kind"] for p in row["piers"]] == ["abutment", "abutment"]
+    span, = row["spans"]
+    assert span["arch_m"] == pytest.approx(55., abs=.05)
+    assert (span["hanger_pairs"], span["x_bays"]) == (8, 7)
+    assert span["clearance_lower_bound_m"] >= 4.65
+    assert 0 < row["tris"]["buildings"] <= 12000
+    assert 0 < row["tris"]["buildings_low"] <= 3200
+    assert all(any(part is current for current in world.buf.parts) for part in route)
+    assert {"id": row["id"], "targets": ["w61216958"]} in net.overrides_applied
+    generated = [p for p in world.buf.parts if p.src.startswith("truss:suprasl")]
+    assert generated and all(np.isfinite(p.V).all() for p in generated)
+    assert max(p.V[:, 2].max() for p in generated if p.layer == "collision") < 127.

@@ -981,3 +981,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · próba GIS
 - Izolowany profil DW676 dał bieg 72,48 m, łuk 54,79 m, 8 par wieszaków, 7 pól X i konserwatywną skrajnię 5,52 m. Siedem wpisów hero, bez stale.
 - Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` pod slotem heavy i przegląd 16 kadrów.
+
+## codex-hero-suprasl-s25 · materiały podglądu
+- Podgląd używa katalogu materiałów z manifestu generatora. Uzupełniono katalog tekstur sceny kontrolnej i dodano regresje budżetu, osadzenia oraz skrajni.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` i oględziny kadrów.

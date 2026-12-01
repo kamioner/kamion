@@ -33,8 +33,10 @@ public static class GrajewoPreview
     static void Run(string place, string region, string artifact, string[] before, string[] after)
     {
         string root = EditorTools.RepoRoot;
-        var catalog = Obj(Parse(File.ReadAllText(Path.Combine(root, "art-source/world/materials/streetscape_materials.json"))));
-        catalog["water"] = Obj(Parse("{\"color\":[0.12,0.12,0.115],\"rough\":0.08,\"shader\":\"water\",\"surface\":\"water\"}"));
+        string materials = Path.Combine(root, artifact, "preview-materials.json");
+        if (!File.Exists(materials))
+            materials = Path.Combine(root, "art-source/world/materials/streetscape_materials.json");
+        var catalog = Obj(Parse(File.ReadAllText(materials)));
         var site = JsonUtility.FromJson<Site>(File.ReadAllText(Path.Combine(root, artifact, "gis-placement.json")));
         var stage = GlbReader.Load(Path.Combine(root, artifact, "preview.glb"));
         string stamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
@@ -57,6 +59,7 @@ public static class GrajewoPreview
     {
         string dir = $"Assets/_Generated/GrajewoPreview/{name}";
         Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Materials"));
+        Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Textures"));
         AssetDatabase.Refresh();
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var region = new RegionImporter.Result { Dir = dir, Region = regionId };

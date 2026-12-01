@@ -861,3 +861,7 @@ Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 
 ### Kościół Trójcy Przenajświętszej i Plac Niepodległości w Grajewie (dk65-grajewo-23)
 
 Źródło danych GUGiK (geoportal.gov.pl). Obrysy BDOT10k 2004 i ortofotomapa oraz NMT to dane udostępniane nieodpłatnie. Wysokości LoD2 pochodzą z danych CC BY 4.0. Pozycja pomnika i linie ogrodzenia pochodzą z OSM, © OpenStreetMap contributors, ODbL 1.0. Zdjęcia Horakvlado (CC BY-SA 3.0 PL i 4.0) i Dubelca (domena publiczna) są referencjami kształtu. Zestawy materiałów współdzielone ze światem i odnośniki do fotografii zawiera [rejestr Grajewa](../art-source/world/landmarks/grajewo_church/REFERENCJE.md).
+
+### Monaster Zwiastowania NMP i most DW676 w Supraślu (dw676-suprasl-08)
+
+Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz dane OSM na ODbL 1.0. Zdjęcia Commons oraz ortofotomapa służą do porównania kształtu. Zestawy materiałów współdzielone ze światem i odnośniki do fotografii zawiera [rejestr Supraśla](../art-source/world/landmarks/suprasl_church/REFERENCJE.md).

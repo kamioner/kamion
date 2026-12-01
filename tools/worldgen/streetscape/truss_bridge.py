@@ -534,8 +534,10 @@ def apply(w, overrides, zground, log=lambda *a: None) -> dict:
                 tris[layer] = tris.get(layer, 0) + int(sum(len(it[1]) for it in items))
             acc.flush(w.buf, src)
             w.net.overrides_applied.append({"id": o["id"], "targets": [f"w{x}" for x in _ways(o)]})
+            supports_note = ("tied arch with two abutments" if arch
+                             else "spans from the orthophoto, piers at span joints")
             w.bridges.append({"chain": c.id, "span_m": round(dk.L, 1), "piers": len(piers) - 2, "confidence": "medium",
-                              "note": f"truss_bridge override {o['id']}: spans from the orthophoto, piers at span joints"})
+                              "note": f"truss_bridge override {o['id']}: {supports_note}"})
             rep.append({"id": o["id"], "status": "applied", "chain": c.id, "run_m": round(dk.L, 2),
                         "span_scale": round(scale, 4), "spans": info, "piers": piers, "tris": tris,
                         "generic_parapet_tris_removed": removed, "confidence": o.get("status_note") or o.get("confidence", "WORKING_VALUE")})

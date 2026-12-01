@@ -13,9 +13,8 @@ import shapely
 from survey_suprasl import RAW, REPO, SOURCE
 from preview_grajewo import primitives
 from roads import junctions, markings, meshing, network, pipeline, profile
-from roads.build_world import WATER_MATERIALS
+from roads.build_world import MATERIALS, region_water_materials
 from streetscape import buildings_mesh as BM, furniture as FU, hero_building as HB, paved as PV, truss_bridge as TB
-from streetscape.materials import M
 from terrain_mesh.gltf import GLB
 
 REGION = "dw676-suprasl-08"
@@ -145,12 +144,18 @@ def main():
         line = shapely.LineString(np.array(ways[id_]["en"]) - ORIGIN)
         FU.panel_fence(FU.Lin(before.buf, level), line, "fence_anthracite", "qa:osm:fence")
     HB.apply(after.buf, heroes, instances, report, print)
-    glb = GLB(M | WATER_MATERIALS)
+    materials = MATERIALS | region_water_materials(pipeline.load_region(REGION))
+    glb = GLB(materials)
     preview_mesh(glb, "context", context(ways, hf).parts, {"context"})
     show = {"buildings", "road", "bridge", "markings", "furniture", "verge", "paved"}
     preview_mesh(glb, "before", before.buf.parts, show)
     preview_mesh(glb, "after", after.buf.parts, show)
     (ARTIFACT / "preview.glb").write_bytes(glb.bytes())
+    keys = glb.mat_index.keys() | {"road_asphalt"} | {
+        mat for hero in heroes for mat in hero["meta"]["materials"]
+    }
+    catalog = {key: materials[key] for key in sorted(keys)}
+    (ARTIFACT / "preview-materials.json").write_text(json.dumps(catalog), encoding="utf-8")
     report.update(
         nmt_sheets=sheets,
         cameras=list(cameras(hf)),
