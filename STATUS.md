@@ -1231,3 +1231,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap8-plan-s25 · pomiar i indeksy
 - Pomiar z przypiętego PBF potwierdził 23 nowe komórki i dwie osie na każdym szwie. Pobrano i zarejestrowano zachodni wycinek PRG. Oficjalne indeksy NMT i ORTO pokrywają wszystkie obwiednie z marginesem 32 m.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap8/dane.py download`.
+
+## codex-etap8-plan-s25 · definicje i kolejka
+- Zarejestrowano 23 definicje, 48 wizyt i 23 szwy z dwiema osiami. Zachowano pełne boki 2048 m. Kafel s8-zambrow-17 wymaga kontekstu sąsiadów i nie ma samodzielnego startu. Skrypty fali 26 korzystają z blokady i bramek wspólnego runtime.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.navgraph.build_stage_restrictions --pbf Data/raw/osm/podlaskie-261108.osm.pbf --stages 8`.

@@ -1,0 +1,684 @@
+# WORKING_VALUE: punkty osi OSM. Sprawdzić drogę i punkty na grafie pasów po chain.
+schema: truck-sim-pl/route-links/1
+links:
+- id: w26-tam-01
+  tile: s8-12
+  destination: zambrow-s8
+  start_epsg2180:
+  - 749807.912452
+  - 591942.451016
+  via_epsg2180:
+  - - 749053.478073
+    - 591697.216309
+  end_epsg2180:
+  - 748299.0
+  - 591452.114534
+- id: w26-tam-02
+  tile: s8-zambrow-01
+  destination: zambrow-s8
+  start_epsg2180:
+  - 748299.0
+  - 591452.114534
+  via_epsg2180:
+  - - 747779.056049
+    - 591284.776999
+  end_epsg2180:
+  - 747264.205003
+  - 591103.0
+- id: w26-tam-03
+  tile: s8-zambrow-02
+  destination: zambrow-s8
+  start_epsg2180:
+  - 747264.205003
+  - 591103.0
+  via_epsg2180:
+  - - 746764.336258
+    - 590922.386497
+  end_epsg2180:
+  - 746251.0
+  - 590784.706036
+- id: w26-tam-04
+  tile: s8-zambrow-03
+  destination: zambrow-s8
+  start_epsg2180:
+  - 746251.0
+  - 590784.706036
+  via_epsg2180:
+  - - 745219.875508
+    - 590497.17394
+  end_epsg2180:
+  - 744203.0
+  - 590160.90533
+- id: w26-tam-05
+  tile: s8-zambrow-04
+  destination: zambrow-s8
+  start_epsg2180:
+  - 744203.0
+  - 590160.90533
+  via_epsg2180:
+  - - 743199.37168
+    - 589801.35408
+  end_epsg2180:
+  - 742155.0
+  - 589601.113006
+- id: w26-tam-06
+  tile: s8-zambrow-05
+  destination: zambrow-s8
+  start_epsg2180:
+  - 742155.0
+  - 589601.113006
+  via_epsg2180:
+  - - 741298.819807
+    - 589475.579328
+  end_epsg2180:
+  - 740545.349486
+  - 589055.0
+- id: w26-tam-07
+  tile: s8-zambrow-06
+  destination: zambrow-s8
+  start_epsg2180:
+  - 740545.349486
+  - 589055.0
+  via_epsg2180:
+  - - 740331.64168
+    - 588922.570422
+  end_epsg2180:
+  - 740107.0
+  - 588809.716665
+- id: w26-tam-08
+  tile: s8-zambrow-07
+  destination: zambrow-s8
+  start_epsg2180:
+  - 740107.0
+  - 588809.716665
+  via_epsg2180:
+  - - 739078.917324
+    - 588457.557807
+  end_epsg2180:
+  - 738059.0
+  - 588082.473953
+- id: w26-tam-09
+  tile: s8-zambrow-08
+  destination: zambrow-s8
+  start_epsg2180:
+  - 738059.0
+  - 588082.473953
+  via_epsg2180:
+  - - 737037.278673
+    - 587734.805912
+  end_epsg2180:
+  - 736011.0
+  - 587400.523726
+- id: w26-tam-10
+  tile: s8-zambrow-09
+  destination: zambrow-s8
+  start_epsg2180:
+  - 736011.0
+  - 587400.523726
+  via_epsg2180:
+  - - 735340.09332
+    - 587218.439942
+  end_epsg2180:
+  - 734677.935653
+  - 587007.0
+- id: w26-tam-11
+  tile: s8-zambrow-10
+  destination: zambrow-s8
+  start_epsg2180:
+  - 734677.935653
+  - 587007.0
+  via_epsg2180:
+  - - 734295.147395
+    - 586811.002775
+  end_epsg2180:
+  - 733963.0
+  - 586537.793553
+- id: w26-tam-12
+  tile: s8-zambrow-11
+  destination: zambrow-s8
+  start_epsg2180:
+  - 733963.0
+  - 586537.793553
+  via_epsg2180:
+  - - 733081.344418
+    - 585726.177346
+  end_epsg2180:
+  - 731915.0
+  - 585476.176171
+- id: w26-tam-13
+  tile: s8-zambrow-12
+  destination: zambrow-s8
+  start_epsg2180:
+  - 731915.0
+  - 585476.176171
+  via_epsg2180:
+  - - 731231.011286
+    - 585330.267272
+  end_epsg2180:
+  - 730638.220963
+  - 584959.0
+- id: w26-tam-14
+  tile: s8-zambrow-13
+  destination: zambrow-s8
+  start_epsg2180:
+  - 730638.220963
+  - 584959.0
+  via_epsg2180:
+  - - 730261.020769
+    - 584647.589383
+  end_epsg2180:
+  - 729867.0
+  - 584357.844893
+- id: w26-tam-15
+  tile: s8-zambrow-14
+  destination: zambrow-s8
+  start_epsg2180:
+  - 729867.0
+  - 584357.844893
+  via_epsg2180:
+  - - 729011.000788
+    - 583650.974769
+  end_epsg2180:
+  - 728183.550205
+  - 582911.0
+- id: w26-tam-16
+  tile: s8-zambrow-15
+  destination: zambrow-s8
+  start_epsg2180:
+  - 728183.550205
+  - 582911.0
+  via_epsg2180:
+  - - 728002.281325
+    - 582753.225707
+  end_epsg2180:
+  - 727819.0
+  - 582597.767718
+- id: w26-tam-17
+  tile: s8-zambrow-16
+  destination: zambrow-s8
+  start_epsg2180:
+  - 727819.0
+  - 582597.767718
+  via_epsg2180:
+  - - 726806.480356
+    - 581739.265974
+  end_epsg2180:
+  - 725771.0
+  - 580909.310656
+- id: w26-tam-18
+  tile: s8-zambrow-17
+  destination: zambrow-s8
+  start_epsg2180:
+  - 725771.0
+  - 580909.310656
+  via_epsg2180:
+  - - 725743.668211
+    - 580886.155328
+  end_epsg2180:
+  - 725716.336423
+  - 580863.0
+- id: w26-tam-19
+  tile: s8-zambrow-18
+  destination: zambrow-s8
+  start_epsg2180:
+  - 725716.336423
+  - 580863.0
+  via_epsg2180:
+  - - 724739.642603
+    - 579952.400283
+  end_epsg2180:
+  - 723723.0
+  - 579085.566262
+- id: w26-tam-20
+  tile: s8-zambrow-19
+  destination: zambrow-s8
+  start_epsg2180:
+  - 723723.0
+  - 579085.566262
+  via_epsg2180:
+  - - 723564.037493
+    - 578950.543625
+  end_epsg2180:
+  - 723405.521431
+  - 578815.0
+- id: w26-tam-21
+  tile: s8-zambrow-20
+  destination: zambrow-s8
+  start_epsg2180:
+  - 723405.521431
+  - 578815.0
+  via_epsg2180:
+  - - 722452.45348
+    - 578008.652551
+  end_epsg2180:
+  - 721675.0
+  - 577043.326966
+- id: w26-tam-22
+  tile: s8-zambrow-21
+  destination: zambrow-s8
+  start_epsg2180:
+  - 721675.0
+  - 577043.326966
+  via_epsg2180:
+  - - 721550.233838
+    - 576898.168512
+  end_epsg2180:
+  - 721410.819432
+  - 576767.0
+- id: w26-tam-23
+  tile: s8-zambrow-22
+  destination: zambrow-s8
+  start_epsg2180:
+  - 721410.819432
+  - 576767.0
+  via_epsg2180:
+  - - 720544.730219
+    - 576335.092261
+  end_epsg2180:
+  - 719627.0
+  - 576007.709122
+- id: w26-tam-24
+  tile: s8-zambrow-23
+  destination: zambrow-s8
+  start_epsg2180:
+  - 719627.0
+  - 576007.709122
+  via_epsg2180:
+  - - 719080.082782
+    - 575808.454119
+  end_epsg2180:
+  - 718532.527676
+  - 575610.955535
+- id: w26-powrot-01
+  tile: s8-zambrow-23
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 718532.771989
+  - 575599.816646
+  via_epsg2180:
+  - - 719080.37451
+    - 575796.883791
+  end_epsg2180:
+  - 719627.0
+  - 575996.63741
+- id: w26-powrot-02
+  tile: s8-zambrow-22
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 719627.0
+  - 575996.63741
+  via_epsg2180:
+  - - 720554.49678
+    - 576327.092619
+  end_epsg2180:
+  - 721427.343741
+  - 576767.0
+- id: w26-powrot-03
+  tile: s8-zambrow-21
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 721427.343741
+  - 576767.0
+  via_epsg2180:
+  - - 721557.750725
+    - 576890.436429
+  end_epsg2180:
+  - 721675.0
+  - 577026.485446
+- id: w26-powrot-04
+  tile: s8-zambrow-20
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 721675.0
+  - 577026.485446
+  via_epsg2180:
+  - - 722466.967397
+    - 578000.056239
+  end_epsg2180:
+  - 723434.339381
+  - 578815.0
+- id: w26-powrot-05
+  tile: s8-zambrow-19
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 723434.339381
+  - 578815.0
+  via_epsg2180:
+  - - 723579.029554
+    - 578937.439504
+  end_epsg2180:
+  - 723723.0
+  - 579060.724897
+- id: w26-powrot-06
+  tile: s8-zambrow-18
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 723723.0
+  - 579060.724897
+  via_epsg2180:
+  - - 724753.33156
+    - 579941.213851
+  end_epsg2180:
+  - 725745.831138
+  - 580863.0
+- id: w26-powrot-07
+  tile: s8-zambrow-17
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 725745.831138
+  - 580863.0
+  via_epsg2180:
+  - - 725758.415569
+    - 580873.575003
+  end_epsg2180:
+  - 725771.0
+  - 580884.150006
+- id: w26-powrot-08
+  tile: s8-zambrow-16
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 725771.0
+  - 580884.150006
+  via_epsg2180:
+  - - 726806.110441
+    - 581714.139132
+  end_epsg2180:
+  - 727819.0
+  - 582571.908107
+- id: w26-powrot-09
+  tile: s8-zambrow-15
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 727819.0
+  - 582571.908107
+  via_epsg2180:
+  - - 728016.650032
+    - 582740.212096
+  end_epsg2180:
+  - 728212.132121
+  - 582911.0
+- id: w26-powrot-10
+  tile: s8-zambrow-14
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 728212.132121
+  - 582911.0
+  via_epsg2180:
+  - - 729025.157298
+    - 583638.889716
+  end_epsg2180:
+  - 729867.0
+  - 584333.202055
+- id: w26-powrot-11
+  tile: s8-zambrow-13
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 729867.0
+  - 584333.202055
+  via_epsg2180:
+  - - 730276.197147
+    - 584633.596405
+  end_epsg2180:
+  - 730665.750805
+  - 584959.0
+- id: w26-powrot-12
+  tile: s8-zambrow-12
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 730665.750805
+  - 584959.0
+  via_epsg2180:
+  - - 731247.483757
+    - 585315.949065
+  end_epsg2180:
+  - 731915.0
+  - 585457.374195
+- id: w26-powrot-13
+  tile: s8-zambrow-11
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 731915.0
+  - 585457.374195
+  via_epsg2180:
+  - - 733080.660869
+    - 585703.291325
+  end_epsg2180:
+  - 733963.0
+  - 586510.848175
+- id: w26-powrot-14
+  tile: s8-zambrow-10
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 733963.0
+  - 586510.848175
+  via_epsg2180:
+  - - 734318.815632
+    - 586803.182384
+  end_epsg2180:
+  - 734731.764198
+  - 587007.0
+- id: w26-powrot-15
+  tile: s8-zambrow-09
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 734731.764198
+  - 587007.0
+  via_epsg2180:
+  - - 735367.818689
+    - 587206.200603
+  end_epsg2180:
+  - 736011.0
+  - 587381.188386
+- id: w26-powrot-16
+  tile: s8-zambrow-08
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 736011.0
+  - 587381.188386
+  via_epsg2180:
+  - - 737037.741587
+    - 587715.214642
+  end_epsg2180:
+  - 738059.0
+  - 588065.288649
+- id: w26-powrot-17
+  tile: s8-zambrow-07
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 738059.0
+  - 588065.288649
+  via_epsg2180:
+  - - 739079.136884
+    - 588438.066313
+  end_epsg2180:
+  - 740107.0
+  - 588788.830012
+- id: w26-powrot-18
+  tile: s8-zambrow-06
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 740107.0
+  - 588788.830012
+  via_epsg2180:
+  - - 740349.095586
+    - 588910.093584
+  end_epsg2180:
+  - 740577.835581
+  - 589055.0
+- id: w26-powrot-19
+  tile: s8-zambrow-05
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 740577.835581
+  - 589055.0
+  via_epsg2180:
+  - - 741317.284112
+    - 589462.189941
+  end_epsg2180:
+  - 742155.0
+  - 589582.494629
+- id: w26-powrot-20
+  tile: s8-zambrow-04
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 742155.0
+  - 589582.494629
+  via_epsg2180:
+  - - 743199.38827
+    - 589781.731431
+  end_epsg2180:
+  - 744203.0
+  - 590140.54822
+- id: w26-powrot-21
+  tile: s8-zambrow-03
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 744203.0
+  - 590140.54822
+  via_epsg2180:
+  - - 745219.904394
+    - 590477.212661
+  end_epsg2180:
+  - 746251.0
+  - 590765.472925
+- id: w26-powrot-22
+  tile: s8-zambrow-02
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 746251.0
+  - 590765.472925
+  via_epsg2180:
+  - - 746790.664358
+    - 590910.866076
+  end_epsg2180:
+  - 747315.577926
+  - 591103.0
+- id: w26-powrot-23
+  tile: s8-zambrow-01
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 747315.577926
+  - 591103.0
+  via_epsg2180:
+  - - 747804.641367
+    - 591278.764255
+  end_epsg2180:
+  - 748299.0
+  - 591439.658683
+- id: w26-powrot-24
+  tile: s8-12
+  destination: jezewo-z-s8
+  start_epsg2180:
+  - 748299.0
+  - 591439.658683
+  via_epsg2180:
+  - - 749055.344718
+    - 591685.497882
+  end_epsg2180:
+  - 749811.825842
+  - 591930.919982
+corridors:
+- id: w26-zambrow-s8
+  destination: zambrow-s8
+  tiles:
+  - s8-12
+  - s8-zambrow-01
+  - s8-zambrow-02
+  - s8-zambrow-03
+  - s8-zambrow-04
+  - s8-zambrow-05
+  - s8-zambrow-06
+  - s8-zambrow-07
+  - s8-zambrow-08
+  - s8-zambrow-09
+  - s8-zambrow-10
+  - s8-zambrow-11
+  - s8-zambrow-12
+  - s8-zambrow-13
+  - s8-zambrow-14
+  - s8-zambrow-15
+  - s8-zambrow-16
+  - s8-zambrow-17
+  - s8-zambrow-18
+  - s8-zambrow-19
+  - s8-zambrow-20
+  - s8-zambrow-21
+  - s8-zambrow-22
+  - s8-zambrow-23
+  paths:
+  - link:w26-tam-01
+  - link:w26-tam-02
+  - link:w26-tam-03
+  - link:w26-tam-04
+  - link:w26-tam-05
+  - link:w26-tam-06
+  - link:w26-tam-07
+  - link:w26-tam-08
+  - link:w26-tam-09
+  - link:w26-tam-10
+  - link:w26-tam-11
+  - link:w26-tam-12
+  - link:w26-tam-13
+  - link:w26-tam-14
+  - link:w26-tam-15
+  - link:w26-tam-16
+  - link:w26-tam-17
+  - link:w26-tam-18
+  - link:w26-tam-19
+  - link:w26-tam-20
+  - link:w26-tam-21
+  - link:w26-tam-22
+  - link:w26-tam-23
+  - link:w26-tam-24
+- id: w26-jezewo-z-s8
+  destination: jezewo-z-s8
+  tiles:
+  - s8-zambrow-23
+  - s8-zambrow-22
+  - s8-zambrow-21
+  - s8-zambrow-20
+  - s8-zambrow-19
+  - s8-zambrow-18
+  - s8-zambrow-17
+  - s8-zambrow-16
+  - s8-zambrow-15
+  - s8-zambrow-14
+  - s8-zambrow-13
+  - s8-zambrow-12
+  - s8-zambrow-11
+  - s8-zambrow-10
+  - s8-zambrow-09
+  - s8-zambrow-08
+  - s8-zambrow-07
+  - s8-zambrow-06
+  - s8-zambrow-05
+  - s8-zambrow-04
+  - s8-zambrow-03
+  - s8-zambrow-02
+  - s8-zambrow-01
+  - s8-12
+  paths:
+  - link:w26-powrot-01
+  - link:w26-powrot-02
+  - link:w26-powrot-03
+  - link:w26-powrot-04
+  - link:w26-powrot-05
+  - link:w26-powrot-06
+  - link:w26-powrot-07
+  - link:w26-powrot-08
+  - link:w26-powrot-09
+  - link:w26-powrot-10
+  - link:w26-powrot-11
+  - link:w26-powrot-12
+  - link:w26-powrot-13
+  - link:w26-powrot-14
+  - link:w26-powrot-15
+  - link:w26-powrot-16
+  - link:w26-powrot-17
+  - link:w26-powrot-18
+  - link:w26-powrot-19
+  - link:w26-powrot-20
+  - link:w26-powrot-21
+  - link:w26-powrot-22
+  - link:w26-powrot-23
+  - link:w26-powrot-24

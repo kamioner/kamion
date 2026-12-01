@@ -1,4 +1,4 @@
-# Wspólna kolejka fal 20–24, ze wspólną blokadą dla cache i derived.
+# Wspólna kolejka fal regionalnych, ze wspólną blokadą dla cache i derived.
 function Enter-RegionalWave {
     Initialize-WaveRuntime
     $folder = "$mainRoot/artifacts/locks"
@@ -340,7 +340,7 @@ function Get-VisualStamp([string[]]$Ids, [string[]]$Resources) {
     ((Get-FileHash -LiteralPath $files).Hash -join "`n")
 }
 
-function Invoke-RegionalFinal([bool]$VisualAccepted) {
+function Invoke-RegionalFinal([bool]$VisualAccepted, [string]$PlanTest) {
     $guard = Enter-RegionalWave
     try {
         Assert-WaveDisk 'final'
@@ -356,7 +356,7 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
         $catalog = "$waveRoot/game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json"
         $catalogBytes = [IO.File]::ReadAllBytes($catalog)
         $accepted = (Get-Content -LiteralPath $catalog -Raw | ConvertFrom-Json).regions.stage
-        $stages = @(($accepted + $dependencyStages + $stage) | Where-Object { $_ -in (1..6) } | Sort-Object -Unique)
+        $stages = @(($accepted + $dependencyStages + $stage) | Where-Object { $_ -gt 0 } | Sort-Object -Unique)
         $stagedLinks = "$staging/route_links.json"
         $stagedGraph = "$staging/tile_graph.json"
         Invoke-WaveStep 'linki tras' $python @('-m','tools.worldgen.streaming.route_links','--out',$stagedLinks) $log
@@ -368,6 +368,7 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
         if ($report.main.summary.fail_rows -ne 0) { throw "Niezaliczone szwy. Zobacz $evidenceDir/seams.md." }
         Invoke-WaveStep 'budżety' $python @('-m','pytest','-q','tests/gis/test_budget_0221.py',
             'tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py') $log
+        if ($PlanTest) { Invoke-WaveStep 'plan GIS' $python @('-m','pytest','-q',$PlanTest) $log }
         $qaTiles = $worlds
         $graphTiles = (Get-Content -LiteralPath $stagedGraph -Raw | ConvertFrom-Json).tiles
         $resources = @($stagedLinks, $stagedGraph)

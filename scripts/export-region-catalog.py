@@ -174,7 +174,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
-    mode.add_argument("--register-stage", type=int, choices=range(1, 7))
+    available = sorted(int(p.parent.name.removeprefix("d67-etap")) for p in PLANS.glob("d67-etap[0-9]*/queue.csv")
+                       if p.parent.name.removeprefix("d67-etap").isdigit())
+    mode.add_argument("--register-stage", type=int, choices=available)
     a = ap.parse_args(argv)
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     if a.register_stage is not None:
