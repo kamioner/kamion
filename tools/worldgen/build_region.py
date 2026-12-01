@@ -255,8 +255,10 @@ def main() -> None:
     print("[build] road graph")
     gf_path = out_dir / "graph_filter.authored.json"      # ADR 0204: authored_override, optional per region
     gf = json.loads(gf_path.read_text(encoding="utf-8")) if gf_path.exists() else {}
+    authored_speeds = roadgraph.load_authored_speeds()
     graph = roadgraph.build(layers["roads"], layers["points"], region.bbox, bdot_roads=bdot_roads,
-                            drop_service=gf.get("drop_service", ()), drop_ways=gf.get("drop_osm_ways", ()))
+                            drop_service=gf.get("drop_service", ()), drop_ways=gf.get("drop_osm_ways", ()),
+                            authored_speeds=authored_speeds)
     def road_footprints():
         from roads.network import edge_section
         # Include roads on the far side of the plan margin, before clipping the final tile.

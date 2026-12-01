@@ -923,8 +923,10 @@ def speed_signs(pl, net, report, codes):
                 continue
             # the limit of the section the sign stands on (a chain spans several OSM ways: MA-007 showed 90 where
             # the way under the sign has maxspeed=70)
-            v = c.section(s, net.sec_list).maxspeed
-            if not v or int(v) == 50:
+            sec = c.section(s, net.sec_list)
+            v = sec.maxspeed
+            # Authored speed fallbacks restore a statutory limit; they are not evidence of a posted B-33.
+            if not v or int(v) == 50 or sec.maxspeed_src == "authored_override":
                 continue
             side = "R" if dn > 0 else "L"
             sgn = -1.0 if side == "R" else 1.0
@@ -934,7 +936,7 @@ def speed_signs(pl, net, report, codes):
             t, _ = c.line.frame(s)
             code = f"B-33_{int(v)}"
             sign_assembly(pl, p, -t * dn, [code], f"rule:maxspeed:{c.id}", sidewalk=w > 0.5,
-                          road_cls=c.section(s, net.sec_list).cls)
+                          road_cls=sec.cls)
             codes.add(code)
             n += 1
     report["speed_signs"] = n

@@ -23,6 +23,7 @@ import shapely
 from shapely import wkb
 
 from fetch_osm import REPO_ROOT, download, load_manifest
+from roadgraph import SPEED_OVERRIDE_TAGS
 
 WORK_CRS = "EPSG:2180"
 # Białystok + ring road/S8/S19 surroundings + the DK65 corridor to Knyszyn (ADR 0203/0204), WGS84
@@ -42,6 +43,7 @@ ROAD_TAGS = (
     "maxaxleload", "maxlength", "maxweight:hgv", "hgv:conditional", "maxgvweightrating:hgv",
     # ADR 0272: shoulder of the carriageway (kept in sync with roadgraph.SHOULDER_TAGS)
     "shoulder", "shoulder:width", "shoulder:surface",
+    *SPEED_OVERRIDE_TAGS,
 )
 AREA_KEYS_LANDUSE = {"industrial", "railway", "commercial", "retail", "farmyard", "construction"}
 POINT_KEYS = {

@@ -9,7 +9,7 @@ Every attribute in `edge.attrs` is {"v": value, "src": provenance, "conf": confi
 `edge.low_confidence` lists attribute names whose conf == "low" (= must be checked / photographed).
 
 Defaults (WORKING_VALUE, documented, never silent):
-  maxspeed  50 km/h in built-up area (Prawo o ruchu drogowym art. 20 ust. 1 pkt 1, 05:00–23:00), conf low
+  maxspeed  50 km/h when no speed tag or authored value is available, independent of the built-up zone, conf low
   lanes     1 per direction (oneway: 1; two-way: 2) except trunk/primary two-way = 2, conf low
   surface   asphalt, conf low
   oneway    no (unless implied by junction=roundabout / motorway), conf medium
@@ -21,6 +21,7 @@ import math
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import shapely
@@ -38,11 +39,17 @@ TRUCK_LIMIT_TAGS = ("maxaxleload", "maxlength", "maxweight:hgv", "hgv:conditiona
 # ADR 0272: OSM shoulder tags -> roads.xsec (no kerb on that side, width, paved / ground). Must also be in
 # osm_extract.ROAD_TAGS (tests/gis/test_rural_xsec_0272.py keeps both in sync).
 SHOULDER_TAGS = ("shoulder", "shoulder:width", "shoulder:surface")
+# Retained by osm_extract so an authored fallback yields to later OSM speed evidence.
+SPEED_OVERRIDE_TAGS = ("maxspeed:forward", "maxspeed:backward", "maxspeed:conditional",
+                       "maxspeed:forward:conditional", "maxspeed:backward:conditional",
+                       "maxspeed:type", "maxspeed:source", "source:maxspeed",
+                       "source:maxspeed:forward", "source:maxspeed:backward", "zone:traffic")
 RAW_TAGS = ("name", "ref", "lanes", "lanes:forward", "lanes:backward", "turn:lanes", "turn:lanes:forward",
             "turn:lanes:backward", "maxspeed", "oneway", "junction", "surface", "bridge", "tunnel", "layer",
             "width", "maxweight", "maxheight", "hgv", "access", "service", "destination", "destination:ref", "int_ref",
-            *TRUCK_LIMIT_TAGS, *SHOULDER_TAGS)
+            *TRUCK_LIMIT_TAGS, *SHOULDER_TAGS, *SPEED_OVERRIDE_TAGS)
 GRAPH_SCHEMA = "truck-sim-pl/road-graph/1"
+AUTHORED_SPEEDS = Path(__file__).resolve().parents[2] / "Data/Overrides/maxspeed.authored.json"
 
 # ADR 0219: graph ids, minted only here and parsed only by the helpers below (never `lstrip`, which strips a SET of
 # characters, not a prefix). Two node formats exist in every region (checked over Data/Regions/*/roads.graph.json):
@@ -113,7 +120,14 @@ def _a(v, src, conf):
     return {"v": v, "src": src, "conf": conf}
 
 
-def edge_attrs(tags: dict, length_m: float) -> dict:
+def load_authored_speeds(path=AUTHORED_SPEEDS) -> dict:
+    import json
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {int(way): entry for entry in data["entries"] for way in entry["osm_ways"]}
+
+
+def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None) -> dict:
     hw = tags["highway"]
     a: dict[str, dict] = {"highway": _a(hw, "osm", "high")}
     for k in ("name", "ref"):
@@ -154,6 +168,11 @@ def edge_attrs(tags: dict, length_m: float) -> dict:
         a["maxspeed"] = _a(int(_num(ms)), "osm", "high")
     elif ms:  # e.g. "PL:urban"
         a["maxspeed"] = _a(50 if "urban" in ms else None, "derived", "medium")
+    elif (authored_speed and hw == authored_speed["highway"] and tags.get("ref") == authored_speed["ref"]
+          and tags.get("lanes") == authored_speed["lanes"] and tags.get("bridge") == authored_speed["bridge"]
+          and not one and not tags.get("junction")
+          and not any(tags.get(k) for k in SPEED_OVERRIDE_TAGS)):
+        a["maxspeed"] = _a(authored_speed["kmh"], "authored_override", "low")
     else:
         a["maxspeed"] = _a(50, "default", "low")
     # surface
@@ -177,10 +196,12 @@ def edge_attrs(tags: dict, length_m: float) -> dict:
     return a
 
 
-def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=()) -> dict:
+def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), authored_speeds=None) -> dict:
     """roads: GeoDataFrame from osm_extract (EPSG:2180) with node_ids; points: OSM point layer.
     drop_service / drop_ways (ADR 0204, per-region graph_filter.authored.json): extra `service=*` values and OSM way
-    ids left out of the drivable graph (house driveways mapped every ~12 m break the junction generator)."""
+    ids left out of the drivable graph (house driveways mapped every ~12 m break the junction generator).
+    authored_speeds: speed fallbacks keyed by OSM way id, shared by all tiles."""
+    authored_speeds = authored_speeds or {}
     x0, y0, x1, y1 = bbox
     tile = shapely.box(*bbox)
     drv = roads[roads.highway.isin(DRIVABLE)]
@@ -211,6 +232,7 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=()) -
         for k in RAW_TAGS:
             if k in roads.columns and src[k] is not None and not (isinstance(src[k], float) and math.isnan(src[k])):
                 tags[k] = src[k]
+        authored_speed = authored_speeds.get(int(row.osm_id))
         coords = list(row.geometry.coords)
         nids = row.node_ids
         cut = [0] + [i for i in range(1, len(nids) - 1) if nids[i] in is_graph] + [len(nids) - 1]
@@ -233,7 +255,7 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=()) -
                 add_node(sid, pc[0], **({"osm_node": int(nids[a_i])} if s_inside else {"boundary": True}))
                 add_node(tid, pc[-1], **({"osm_node": int(nids[b_i])} if e_inside else {"boundary": True}))
                 length = piece.length
-                attrs = edge_attrs(tags, length)
+                attrs = edge_attrs(tags, length, authored_speed)
                 edges.append({
                     "id": eid if len(pieces) == 1 else f"{eid}#{k}",
                     "osm_way": int(row.osm_id), "from": sid, "to": tid, "length_m": round(length, 3),

@@ -225,8 +225,11 @@ class Zone:
         """QA record: built-up flag, permitted speed and where they come from."""
         sec = c.section(float(s), self.net.sec_list)
         bu = self.at(c, s)
-        tagged = bool(sec.maxspeed and (getattr(sec, "maxspeed_src", None) or "osm") != "default")
-        return {"built_up": bu, "v_kmh": legal_speed(sec, bu), "v_src": "osm maxspeed" if tagged else "art. 20 PoRD",
+        source = getattr(sec, "maxspeed_src", None) or "osm"
+        speed_source = "art. 20 PoRD"
+        if sec.maxspeed and source != "default":
+            speed_source = {"osm": "osm maxspeed", "authored_override": "authored_override WORKING_VALUE"}.get(source, source)
+        return {"built_up": bu, "v_kmh": legal_speed(sec, bu), "v_src": speed_source,
                 "kerbed": kerbed(c, s)}
 
 
