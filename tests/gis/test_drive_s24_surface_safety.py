@@ -88,7 +88,6 @@ def test_zebra_on_different_deck_is_preserved():
     assert rep['removed_m2'] == 0
 
 
-@lru_cache(maxsize=3)
 def _world(rid):
     # Reuse the established flat-world road-only QA helper; all inputs in Data/Regions.
     from qa.check_piers_vs_roads import flat_world
@@ -110,9 +109,19 @@ def _world(rid):
 _PAINT = {}
 
 
+@pytest.fixture(scope='module')
+def surface_world(reuse_nominal_seams):
+    @lru_cache(maxsize=3)
+    def get(rid):
+        with reuse_nominal_seams():
+            return _world(rid)
+
+    return get
+
+
 @pytest.fixture(scope='module', params=['bialystok-kleeberga', 'knyszyn-w', 'knyszyn'])
-def tile(request):
-    return request.param, _world(request.param)
+def tile(request, surface_world):
+    return request.param, surface_world(request.param)
 
 
 def test_tile_rails_clear_all_carriageways(tile, monkeypatch):
@@ -293,9 +302,9 @@ def _plot_zebras(rid,w,old,new):
         _plot(rid,w,old,new,center,'zebra')
 
 
-def test_neighbor_tile_zebras_do_not_overlap():
+def test_neighbor_tile_zebras_do_not_overlap(surface_world):
     from shapely.affinity import translate
-    worlds = [_world(rid) for rid in ('knyszyn', 'knyszyn-w')]
+    worlds = [surface_world(rid) for rid in ('knyszyn', 'knyszyn-w')]
     global_shapes = []
     for w in worlds:
         rid = w.region['id']
@@ -312,8 +321,8 @@ def test_neighbor_tile_zebras_do_not_overlap():
     assert overlap < 1e-7
 
 
-def test_compact_zebra_paint_above_carriageway():
-    w = _world('knyszyn')
+def test_compact_zebra_paint_above_carriageway(surface_world):
+    w = surface_world('knyszyn')
     if 'knyszyn' not in _PAINT:
         buf = copy.deepcopy(w.buf)
         MK.build_markings(buf,w.net,w.junctions,w.ctx['points'],{})

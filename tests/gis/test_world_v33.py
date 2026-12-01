@@ -18,8 +18,8 @@ LUM = np.array([0.2126, 0.7152, 0.0722])
 
 
 @pytest.fixture(scope="module")
-def manifest():
-    return json.loads((GEN / "world_manifest.json").read_text(encoding="utf-8"))
+def manifest(read_generated_json):
+    return read_generated_json(GEN / "world_manifest.json")
 
 
 @pytest.fixture(scope="module")
@@ -28,13 +28,13 @@ def spec():
 
 
 @pytest.fixture(scope="module")
-def sqa():
-    return json.loads((GEN / "streetscape_qa.json").read_text(encoding="utf-8"))
+def sqa(read_generated_json):
+    return read_generated_json(GEN / "streetscape_qa.json")
 
 
 @pytest.fixture(scope="module")
-def rqa():
-    return json.loads((GEN / "roads_qa.json").read_text(encoding="utf-8"))
+def rqa(read_generated_json):
+    return read_generated_json(GEN / "roads_qa.json")
 
 
 def test_ground_materials_use_spec_sets(manifest, spec):

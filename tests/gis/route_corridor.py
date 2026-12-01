@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 import math
 import struct
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -42,10 +43,20 @@ DRIVABLE = {"collision_asphalt", "collision_curb", "collision_paving", "collisio
 
 
 # ------------------------------------------------------------------------------------------------ GLB
+@lru_cache(maxsize=256)
+def _glb_document(header_json: bytes):
+    return json.loads(header_json)
+
+
 def read_glb(path: Path):
+    """Return the read-only test inputs for a GLB without retaining its BIN chunk.
+
+    Cache the decoded header by contents so a replaced GLB is read correctly.
+    Callers treat the shared document as read-only.
+    """
     data = path.read_bytes()
     jlen, = struct.unpack("<I", data[12:16])
-    doc = json.loads(data[20:20 + jlen])
+    doc = _glb_document(data[20:20 + jlen])
     binoff = 20 + jlen + 8
     return doc, data, binoff
 

@@ -114,7 +114,7 @@ def compare_region(world: Path, mats: dict, min_area=60.0):
     m0, m1 = _raster(R0, x0, y0, nx, ny), _raster(R1, x0, y0, nx, ny)
     m0 = ndimage.binary_closing(m0, iterations=1)
     m1 = ndimage.binary_closing(m1, iterations=1)
-    lab, n = ndimage.label(m0)
+    lab, _ = ndimage.label(m0)
     grown = ndimage.grey_dilation(lab, size=5)          # walls stand on the footprint edge: +2 cells
 
     def cells(c):
@@ -124,27 +124,36 @@ def compare_region(world: Path, mats: dict, min_area=60.0):
 
     w0, w1 = cells(c0), cells(c1)
     out = []
-    for k in range(1, n + 1):
-        b = lab == k
-        if b.sum() * CELL * CELL < min_area:
+    # Two cells of padding preserve the dilation on each side of the building.
+    # Outside this window the mask and its dilation are both empty.
+    radius = 2
+    for k, (ys, xs) in enumerate(ndimage.find_objects(lab), 1):
+        y = slice(max(0, ys.start - radius), min(ny, ys.stop + radius))
+        x = slice(max(0, xs.start - radius), min(nx, xs.stop + radius))
+        b = lab[y, x] == k
+        area = b.sum()
+        if area * CELL * CELL < min_area:
             continue
-        near = ndimage.binary_dilation(b, iterations=2)
+        near = ndimage.binary_dilation(b, iterations=radius)
 
-        b1 = m1 & near
+        lod1 = m1[y, x]
+        b1 = lod1 & near
         iou = (b & b1).sum() / max((b | b1).sum(), 1)
-        core = ndimage.binary_erosion(b, iterations=2)       # drops 1-2 m door canopies / dock shelters of LOD0
+        core = ndimage.binary_erosion(b, iterations=radius)  # drops 1-2 m door canopies / dock shelters of LOD0
         if not core.any():
             core = b
-        cover = (core & m1).sum() / core.sum()
+        cover = (core & lod1).sum() / core.sum()
         jj, ii = np.nonzero(b)
+        jj += y.start
+        ii += x.start
         at = [round(float(x0 + (ii.mean() + 0.5) * CELL), 1), round(float(y0 + (jj.mean() + 0.5) * CELL), 1)]
         s0, s1 = w0 == k, w1 == k
         if not s0.any() or not s1.any():
-            out.append(dict(at=at, area=float(b.sum()), iou=round(float(iou), 3), cover=round(float(cover), 3), rgb0=None, rgb1=None))
+            out.append(dict(at=at, area=float(area), iou=round(float(iou), 3), cover=round(float(cover), 3), rgb0=None, rgb1=None))
             continue
         col0 = (r0[s0] * a0[s0, None]).sum(0) / a0[s0].sum()
         col1 = (r1[s1] * a1[s1, None]).sum(0) / a1[s1].sum()
-        out.append(dict(at=at, area=float(b.sum()), iou=round(float(iou), 3), cover=round(float(cover), 3),
+        out.append(dict(at=at, area=float(area), iou=round(float(iou), 3), cover=round(float(cover), 3),
                         rgb0=col0.round(4).tolist(), rgb1=col1.round(4).tolist()))
     return out
 
