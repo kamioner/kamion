@@ -89,7 +89,10 @@ def shifted_plan(tmp_path_factory):
         target = root / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / path, target)
-    subprocess.run(["git", "apply", str(PLAN / "szew-07-08.patch")], cwd=root, check=True, capture_output=True)
+    patch = str(PLAN / "szew-07-08.patch")
+    applied = subprocess.run(["git", "apply", "--reverse", "--check", patch], cwd=root, capture_output=True)
+    if applied.returncode != 0:
+        subprocess.run(["git", "apply", patch], cwd=root, check=True, capture_output=True)
     return root
 
 

@@ -1191,3 +1191,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w24-prep-s25 · plan i szkic tras
 - Dodano warunkową poprawkę planu 07–09 (+32 m E), opt-in wody w 18 oraz szkic dwóch kierunków z 31 wizytami każdy. Audyt PBF wykrył trzy drogi poza częściowym stykiem 09/11, które wymagają zachowania zapór przed wdrożeniem przesunięcia.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap6.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-w24-prep-s25 · odbiór przygotowania
+- GIS 74/74, w tym 69 testów z czterech bramek. Po korekcie fixture dla już zastosowanej poprawki etap 6 ponownie 5/5. Obejrzano porównanie W19 High clear/overcast. Raport i dowody w artifacts/codex-w24-prep-s25.
+- Następny krok lidera po fali 20: `git log --oneline main..codex-w24-prep-s25`. Po zabezpieczeniu częściowego styku: `git apply --check Data/Plans/d67-etap6/szew-07-08.patch`. Odbiór szwów po fali 21 i po zbudowaniu grafów: `wgpy.cmd -m tools.worldgen.wave_corridors --stages 6`.
