@@ -1,0 +1,35 @@
+{
+ "bbox": [
+  772875.0,
+  591103.0,
+  774923.0,
+  593151.0
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/dw669-starosielce/heightmap_2049.r16",
+  "offset_m": 122.0,
+  "quantisation_step_mm": 0.473,
+  "scale_m_per_unit": 0.0004730296787975891,
+  "span_m": 31.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+ "sha256_r16": "9eeeb195f241105a3e19012865b8fc948b1eaedba663df1661d55fc0fd46054b",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-dw669-starosielce",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 151.04,
+  "mean": 137.227,
+  "min": 123.77
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}

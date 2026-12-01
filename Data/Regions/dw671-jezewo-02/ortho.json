@@ -1,0 +1,27 @@
+{
+ "bounds": [
+  750347.0,
+  595199.0,
+  752395.0,
+  597247.0
+ ],
+ "file": "Data/raw/derived/dw671-jezewo-02/ortho_0p25m.tif",
+ "in_git": false,
+ "res_m": 0.25,
+ "sha256": "7aafa7cffdb7ccd9b0bef87c0ecef5f6a587f29a422d5b45f07dabd42548decc",
+ "size_px": [
+  8192,
+  8192
+ ],
+ "source_crs": [
+  "EPSG:2180"
+ ],
+ "source_manifest": "wave-offline-orto-dw671-jezewo-02",
+ "source_res_m": [
+  [
+   0.25,
+   0.25
+  ]
+ ],
+ "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"
+}

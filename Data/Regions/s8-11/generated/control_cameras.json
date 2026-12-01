@@ -1,0 +1,137 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0154",
+   "look_at": [
+    820.697,
+    592.606,
+    142.143
+   ],
+   "note": "driver eye 2.5 m, control route s = 154 m of 2154 m (unnamed)",
+   "pos": [
+    877.11,
+    613.139,
+    142.825
+   ],
+   "route_s_m": 153.882,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0462",
+   "look_at": [
+    528.148,
+    497.033,
+    142.809
+   ],
+   "note": "driver eye 2.5 m, control route s = 462 m of 2154 m (unnamed)",
+   "pos": [
+    584.561,
+    517.566,
+    144.241
+   ],
+   "route_s_m": 461.647,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0769",
+   "look_at": [
+    235.596,
+    401.467,
+    141.292
+   ],
+   "note": "driver eye 2.5 m, control route s = 769 m of 2154 m (unnamed)",
+   "pos": [
+    292.009,
+    421.999,
+    142.852
+   ],
+   "route_s_m": 769.412,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1077",
+   "look_at": [
+    -56.933,
+    305.835,
+    139.747
+   ],
+   "note": "driver eye 2.5 m, control route s = 1077 m of 2154 m (unnamed)",
+   "pos": [
+    -0.65,
+    326.758,
+    141.296
+   ],
+   "route_s_m": 1077.177,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1385",
+   "look_at": [
+    -349.458,
+    210.186,
+    138.227
+   ],
+   "note": "driver eye 2.5 m, control route s = 1385 m of 2154 m (unnamed)",
+   "pos": [
+    -293.165,
+    231.085,
+    139.784
+   ],
+   "route_s_m": 1384.942,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1693",
+   "look_at": [
+    -642.062,
+    114.782,
+    135.184
+   ],
+   "note": "driver eye 2.5 m, control route s = 1693 m of 2154 m (unnamed)",
+   "pos": [
+    -586.173,
+    136.929,
+    137.241
+   ],
+   "route_s_m": 1692.707,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2000",
+   "look_at": [
+    -934.716,
+    19.529,
+    131.944
+   ],
+   "note": "driver eye 2.5 m, control route s = 2000 m of 2154 m (unnamed)",
+   "pos": [
+    -878.273,
+    39.978,
+    133.508
+   ],
+   "route_s_m": 2000.472,
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 288.844,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "s8-11",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

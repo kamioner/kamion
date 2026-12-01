@@ -1,0 +1,86 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0163",
+   "look_at": [
+    10.091,
+    953.67,
+    113.869
+   ],
+   "note": "driver eye 2.5 m, control route s = 163 m of 1306 m (unnamed)",
+   "pos": [
+    65.752,
+    976.497,
+    115.21
+   ],
+   "route_s_m": 163.234,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0490",
+   "look_at": [
+    -300.569,
+    853.318,
+    115.026
+   ],
+   "note": "driver eye 2.5 m, control route s = 490 m of 1306 m (unnamed)",
+   "pos": [
+    -244.02,
+    873.469,
+    116.108
+   ],
+   "route_s_m": 489.702,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0816",
+   "look_at": [
+    -614.117,
+    762.546,
+    114.297
+   ],
+   "note": "driver eye 2.5 m, control route s = 816 m of 1306 m (unnamed)",
+   "pos": [
+    -556.832,
+    780.5,
+    115.849
+   ],
+   "route_s_m": 816.17,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1143",
+   "look_at": [
+    -925.754,
+    665.439,
+    114.876
+   ],
+   "note": "driver eye 2.5 m, control route s = 1143 m of 1306 m (unnamed)",
+   "pos": [
+    -869.271,
+    685.778,
+    115.837
+   ],
+   "route_s_m": 1142.638,
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 263.904,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "s8-06",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
