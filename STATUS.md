@@ -854,3 +854,6 @@ Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64
 
 Dodano testy bramek pięciu etapów i limitów nacisku na oś 10 i 11,5 t.
 Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64 -Filter StrictCargoChecksAxleLoadOnPickupEdge -Platform EditMode
+
+Win64: EditMode 14/14, PlayMode 15/15, GIS 63/63. Raport i dowody skopiowane do artifacts/codex-jobs-etap26-s25. Brak scen dla wizualnego odbioru korytarzy.
+Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-jobs-etap26-s25/WYNIKI.md
