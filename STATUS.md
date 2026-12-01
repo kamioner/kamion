@@ -1203,3 +1203,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-adr0231-seam-s25 · kontrakt szwu
 - Strażnik sprawdza zachodni szew monki → dk65-grajewo-01 z planem etapu 3: dokładnie jedno przecięcie, ID drogi, odchylenie poniżej 1 mm (precyzja CSV). Nieplanowane przecięcia na pozostałych krawędziach nadal są błędem.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-adr0231-seam-s25/run-gis.py` (pominięcie fixture przebudowujących kafel).
+
+## codex-adr0231-seam-s25 · sprawdzenie regresji
+- ADR 0231 + etap 3: 38 PASS. Graf Mońki potwierdza way 98072434; próby odrzucają brak, zamianę ID, przesunięcie o 0,1 m i dodatkowe przecięcie. Obejrzano archiwum Mońki High clear/overcast z buildu #11.
+- Następny krok: `Get-Content artifacts/codex-adr0231-seam-s25/gis.txt -Tail 35` po zakończeniu bieżącego procesu pytest.
