@@ -253,6 +253,19 @@ def targets(heroes) -> dict:
     return {b: h["spec"]["asset"] for h in heroes for b in h["spec"]["buildings"]}
 
 
+def passage_targets(heroes):
+    return {b for h in heroes if h["spec"]["dims"].get("collision_passage") for b in h["spec"]["buildings"]}
+
+
+def foundation_grade(e, n, z, footprint, floor, grading):
+    """Blend a bounded cut away from a foundation into the existing terrain."""
+    import shapely
+
+    weight = np.clip(1.0 - shapely.distance(shapely.points(e, n), footprint) / grading["shoulder_m"], 0, 1)
+    cut = np.clip(z - (floor - grading["reveal_m"]), 0, grading["max_cut_m"])
+    return z - cut * weight**2 * (3 - 2*weight)
+
+
 def keepout(heroes) -> list:
     """Polygons (region-local) where generated trees must not stand: the fence lines and the shrub row."""
     import shapely
@@ -345,6 +358,14 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
             for width, depth, bottom, top in boxes:
                 M.box(buf, "collision", "collision_building", a[:2], u, width / 2, depth / 2,
                       a[2] + bottom, a[2] + top, f"hero:{o['id']}:prop")
+        if passage := spec["dims"].get("collision_passage"):
+            u = np.asarray(passage["axis_en"], float)
+            u /= np.linalg.norm(u)
+            v = np.array([-u[1], u[0]])
+            centre = np.asarray(a[:2]) + passage["centre_en_m"]
+            for x, y, width, depth, bottom, top in passage["boxes_uv_m"]:
+                M.box(buf, "collision", "collision_building", centre+x*u+y*v, u, width/2, depth/2,
+                      a[2]+bottom, a[2]+top, f"hero:{o['id']}:passage")
         for ln in spec["ground"]["fence"]:
             for p, q in zip(ln[:-1], ln[1:]):
                 p, q = np.array(p), np.array(q)

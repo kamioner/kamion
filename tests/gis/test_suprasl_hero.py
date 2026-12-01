@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import struct
 
+import numpy as np
+
 from conftest import require_lfs
 from roads import pipeline
 from roads.build_world import instance_ends
@@ -50,3 +52,15 @@ def test_suprasl_prototypes_replace_bdot_footprints_and_respect_budget():
         counts[i] += sum(len(p.T) for p in buf.parts if p.layer == layer)
     assert all(n <= cap for n, cap in zip(counts, (14500, 3600, 450)))
     assert sum(row["fence_collision_boxes"] for row in qa["hero_buildings"]["applied"]) > 0
+
+    gate, = (h for h in heroes if h["spec"]["asset"] == "suprasl_gate")
+    assert HB.passage_targets(heroes) == set(gate["spec"]["buildings"])
+    passage = gate["spec"]["dims"]["collision_passage"]
+    centre = np.asarray(gate["spec"]["anchor"][:2]) + passage["centre_en_m"]
+    lateral = np.array([-passage["axis_en"][1], passage["axis_en"][0]])
+    boxes = [p for p in buf.parts if p.layer == "collision" and p.src.endswith(":passage")]
+    assert len(boxes) == 4
+    floor = gate["spec"]["anchor"][2]
+    for box in boxes:
+        width = (box.V[:, :2]-centre) @ lateral
+        assert width.min() >= 1.64 or width.max() <= -1.64 or box.V[:, 2].min() >= floor + 4.44

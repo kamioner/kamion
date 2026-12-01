@@ -1,4 +1,7 @@
 overrides:
+  - id: suprasl-dw676-deck-edge-lines
+    target: {osm_way: [61216958]}
+    set: {edge_lines: both}  # WORKING_VALUE
   - id: suprasl-dw676-tied-arch
     kind: truss_bridge
     target: {osm_way: [61216958]}

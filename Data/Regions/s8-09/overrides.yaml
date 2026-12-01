@@ -8,6 +8,11 @@ overrides:
     osm_way: 224157807
     buildings: ['bdot:2C9A9AB4-4564-0F0D-E053-CA2BA8C04DCD']
     terrain_independent: true
+    foundation_grading:
+      shoulder_m: 5.0
+      reveal_m: 0.12
+      max_cut_m: 0.55
+      confidence: WORKING_VALUE  # Smooth the local NMT ridge along the foundation.
     reason: >-
       Replace the generic LoD1 prism with the GUGiK LoD2 roof envelope and the open bell tower seen from S8.
       Authored facade and bell-tower proportions are WORKING_VALUE.

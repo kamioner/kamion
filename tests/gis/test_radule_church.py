@@ -90,6 +90,15 @@ def test_radule_shipping_lods(site):
     assert instance_ends(PROTOTYPE, len(counts)) == ([70.0, 20000.0], False)
 
 
+def test_radule_foundation_grade_preserves_low_and_distant_ground(site):
+    override, _, _, _, _ = site
+    grading = override["foundation_grading"]
+    ground = np.array([-.4, .8, .8, .8])
+    e = np.array([0, 0, 1 + grading["shoulder_m"] / 2, 1 + grading["shoulder_m"]])
+    graded = HB.foundation_grade(e, np.zeros_like(e), ground, shapely.box(-1, -1, 1, 1), 0, grading)
+    assert graded == pytest.approx(ground - np.array([0, .55, .275, 0]))
+
+
 def test_radule_lantern_has_six_raised_corners_and_lancets_clear_the_cornice(site):
     _, _, _, glb, _ = site
     dims = json.loads((glb.parent / "dims.json").read_text())["authored_overrides"]

@@ -11,3 +11,7 @@
 | [20230916 175706 September 2023 in Podlaskie Voivodeship.jpg](https://commons.wikimedia.org/wiki/File:20230916_175706_September_2023_in_Podlaskie_Voivodeship.jpg) | Rakoon, 2023-09-16 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Widok z S8 od zachodu. Fotografia potwierdza drugi zestaw otworów, blachę dachu i światło między żebrami |
 
 Ortofoto i zdjęcia służą do porównania. Materiały modelu korzystają ze współdzielonych zestawów gry. Oryginały zdjęć, pomniejszenia i wycinek ortofoto są w katalogu dowodów `referencje/`. Detale widoczne na zdjęciach oszacowano proporcjami względem bryły LoD2. Wysokość dzwonnicy 33,2 m, układ dzwonu, wymiary otworów oraz komin są `WORKING_VALUE`. Południowa elewacja i schody pozostają `UNVERIFIED`.
+
+## Osadzenie po rundzie 2
+
+Próbki z arkusza GUGiK NMT 2025 przy wierzchołkach obrysu BDOT10k (najbliższa komórka) dają minimum 142,55 m, medianę 143,49 m i maksimum 145,00 m. Override `foundation_grading` ogranicza lokalne wybrzuszenia przy fundamencie do cięcia 0,55 m z zanikiem w ciągu 5 m od obrysu. Docelowy prześwit cokołu 0,12 m i parametry cięcia są `WORKING_VALUE`. Widoczność za ekranami S8 w pełnej scenie jest `UNVERIFIED`.
