@@ -31,6 +31,7 @@ from shapely.geometry import Polygon, box, mapping, shape
 REPO = Path(__file__).resolve().parents[2]
 BOUNDARIES = REPO / "Data" / "Admin" / "powiaty_prg.geojson"
 BDOT_BOUNDARIES = REPO / "Data" / "Admin" / "powiaty_prg_bdot.geojson"
+SOKOLKA_BOUNDARIES = REPO / "Data" / "Admin" / "powiaty_prg_d67_etap9.geojson"
 MANIFEST = REPO / "Data" / "SourceManifests" / "gugik-prg-powiaty.json"
 WFS = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries"
 LAYER = "ms:A02_Granice_powiatow"
@@ -72,10 +73,22 @@ def _bdot_extension():
     return geometries, shapely.union_all(list(geometries.values()))
 
 
+@lru_cache(maxsize=1)
+def _sokolka_extension():
+    doc = json.loads(SOKOLKA_BOUNDARIES.read_text(encoding="utf-8"))
+    return {f["properties"]["teryt"]: shape(f["geometry"]) for f in doc["features"]}
+
+
 def _extended_shares(b, aoi, boundaries):
     base = box(*aoi)
     remainder = b.difference(base)
     extra, coverage = _bdot_extension()
+    if SOKOLKA_BOUNDARIES.exists() and not remainder.difference(coverage.buffer(SIMPLIFY_M)).is_empty:
+        extra = dict(extra)
+        for code, geom in _sokolka_extension().items():
+            geom = geom.difference(coverage)
+            extra[code] = extra[code].union(geom) if code in extra else geom
+        coverage = shapely.union_all(list(extra.values()))
     # Use the original PRG simplification tolerance for gaps between dated extracts.
     uncovered = remainder.difference(base.union(coverage).buffer(SIMPLIFY_M))
     if not uncovered.is_empty:

@@ -1,0 +1,30 @@
+id: dk19-sokolka-14
+title: DK19 Wasilków – Sokółka, odcinek 14
+status: WORKING_ASSUMPTION (etap 9, ADR 0203, komórka (7, 10))
+candidate: DK19_wasilkow_sokolka_etap9
+definition_only: true
+crs:
+  horizontal: EPSG:2180
+  vertical: PL-EVRF2007-NH (EPSG:9651)
+bbox:
+  xmin: 791307
+  ymin: 615679
+  xmax: 793355
+  ymax: 617727
+  width_m: 2048
+  height_m: 2048
+origin:
+  x: 792331
+  y: 616703
+  z: null
+teryt_powiat: '2011'
+products: {}
+big_products_not_in_git: []
+sources:
+- id: osm-geofabrik-podlaskie
+  license: ODbL 1.0
+  attribution: © OpenStreetMap contributors
+  manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
+  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+rebuild:
+- wgpy.cmd tools/worldgen/build_region.py --region dk19-sokolka-14 --offline-index

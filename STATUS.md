@@ -1225,3 +1225,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok lidera po decyzji o aktualizacji Dobrzyniewa: `git diff 2f005c081..codex-roads-etap7-s25 -- Data/Plans/d67-etap7-propozycje docs/owner`.
 - WIP · Rozpoznanie etapu 9: 21 nowych komórek, kotwica dk8-wasilkow-03, dwa rozdzielone szwy i most 269075493 na granicy. Istniejący PRG kończy się przed wschodnim pierścieniem.
 - Następny krok: & $wgpy Data/Plans/d67-etap9/plan.py <katalog-dowodów>
+- WIP · Wygenerowano 21 definicji, 44 wizyty, 21 szwów i szkic nawigacji. Oficjalny wycinek PRG uzupełnia pierścienie Sokółki. Dobór wskazał 2002, 2011 oraz 2061 (far_field).
+- Następny krok: & $wgpy -u Data/Plans/d67-etap9/pozyskaj.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap9-plan-s25
