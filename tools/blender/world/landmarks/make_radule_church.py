@@ -158,27 +158,34 @@ def bell_tower(mesh, settings, fine):
         p = a + x * u + y * v
         return p.x, p.y, z
 
-    # Deep opposing piers, open bell bay and daylight between the tapered tips.
+    # Deep opposing piers, open bell bay and shallow blades at the top. Keeping
+    # the upper blades shallow preserves the cross-shaped slit in oblique views.
     side = [(-1.72, -1.5), (1.55, -1.5), (1.55, 21.3), (0.25, 21.3),
-            (0.25, 23.45), (1.55, 23.45), (1.55, 26.1), (0.67, top),
-            (0.26, top), (-1.72, 26.0)]
-    for x0, x1 in ((-gap / 2 - 0.46, -gap / 2), (gap / 2, gap / 2 + 0.46)):
+            (0.25, 23.45), (1.55, 23.45), (1.55, 26.05), (-1.72, 26.05)]
+    outer = gap / 2 + 0.46
+    for x0, x1 in ((-outer, -gap / 2), (gap / 2, outer)):
         mesh.extrude([point(x0, y, z) for y, z in side],
                      [point(x1, y, z) for y, z in side], TOWER)
-        # Exposed concrete coping at the centre-facing edge.
+    blade = [(outer, 26.03), (gap / 2, 26.03), (0.34, top), (0.60, top)]
+    for sign in (-1, 1):
+        profile = [(sign * x, z) for x, z in blade[::sign]]
+        mesh.extrude([point(x, 0.43, z) for x, z in profile],
+                     [point(x, 0.70, z) for x, z in profile], TOWER)
         if fine:
             coping = [point(x, y, z + 0.025) for x, y, z in
-                      ((x0, 0.24, top), (x1, 0.24, top), (x1, 0.68, top), (x0, 0.68, top))]
+                      ((sign * 0.34, 0.43, top), (sign * 0.60, 0.43, top),
+                       (sign * 0.60, 0.70, top), (sign * 0.34, 0.70, top))]
             mesh.face(coping, METAL, normal=(0, 0, 1))
 
     def beam(x0, x1, y0, y1, lo, hi, mat):
         ring = [point(x, y, 0)[:2] for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
         mesh.prism(ring, lo, hi, mat)
 
-    for z in (4.4, 10.1, 16.0, 21.1, 23.65):
+    for z in ((4.4, 10.1, 16.0, 21.1, 23.65) if fine else (16.0, 21.1, 23.65)):
         beam(-gap / 2, gap / 2, -1.4, 0.44, z - 0.24, z, BASE)
-    beam(-0.085, 0.085, 0.32, 0.51, 26.1, top - 0.31, METAL)
-    beam(-gap / 2, gap / 2, 0.32, 0.51, top - 1.30, top - 1.13, METAL)
+    beam(-gap / 2, gap / 2, 0.43, 0.70, 25.82, 26.06, BASE)
+    beam(-0.085, 0.085, 0.48, 0.65, 26.06, top - 0.31, METAL)
+    beam(-0.431, 0.431, 0.48, 0.65, top - 1.30, top - 1.13, METAL)
 
     # The simple metal bell profile is visible through the bay at close range.
     if fine:
@@ -229,11 +236,14 @@ def build(data, dims, fine, blockout=False):
         facade(mesh, wall, openings, depth if any(p[2] == 0 for p in wall) else 0, fine)
     for i, roof in enumerate(data["roofs"]):
         if i >= 23 and not blockout:
-            # Raised alternating points on the hexagonal lantern eaves, read from ortho and photos.
-            pts = [(x, y, z + (1.29 if (x, y) in LANTERN_POINTS else -0.37 if z == 24.68 else 0.0))
-                   for x, y, z in roof[:-1]]
-        else:
-            pts = roof[:-1]
+            # The non-planar roof is folded into individually shaded metal triangles.
+            centre = (*roof[0][:2], 24.31)
+            sides = [(x, y, z + (1.29 if (x, y) in LANTERN_POINTS else 0.05)) for x, y, z in roof[1:-1]]
+            for a, b in zip(sides, sides[1:]):
+                normal = (Vector(a) - Vector(centre)).cross(Vector(b) - Vector(centre))
+                mesh.face([centre, a, b], METAL, normal=normal if normal.z > 0 else -normal)
+            continue
+        pts = roof[:-1]
         normal = sum((Vector(p).cross(Vector(q)) for p, q in zip(pts, pts[1:] + pts[:1])), Vector())
         if normal.z < 0:
             normal.negate()
@@ -347,7 +357,7 @@ def qa(out, lods, baseline):
     bpy.ops.object.camera_add()
     cam = bpy.context.object
     scene.camera = cam
-    cam.data.lens = 28
+    cam.data.lens = 26
     bpy.ops.object.light_add(type="SUN")
     sun = bpy.context.object
     sun.rotation_euler = (0.52, -0.60, -0.42)
@@ -372,7 +382,7 @@ def qa(out, lods, baseline):
                 for model in (before, near, far):
                     model.hide_render = model != models[lod]
                 cam.location = pos
-                cam.rotation_euler = (Vector((0, 0, 14)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+                cam.rotation_euler = (Vector((0, 0, 15.5)) - cam.location).to_track_quat("-Z", "Y").to_euler()
                 scene.render.filepath = str(out / f"{stage}-{weather}-{label}.png")
                 bpy.ops.render.render(write_still=True)
 

@@ -160,7 +160,8 @@ namespace Game.World.Import
             // Mirror: tools/worldgen/roads/build_world.py instance_ends() (frame estimate) - keep the two in sync.
             if (e.Length > lodCount) e = new[] { e[0] }.Concat(e.Skip(e.Length - lodCount + 1)).ToArray();
             // A hall shades the yard in front of it, a viaduct the road under it: LOD1 keeps casting (no pop at the LOD switch).
-            int shadows = proto.StartsWith("tree_") || proto.StartsWith("landmark_depot") || proto.StartsWith("landmark_viaduct") ? 0b011 : 0b001;
+            int shadows = proto.StartsWith("tree_") || proto.StartsWith("landmark_depot") ||
+                proto.StartsWith("landmark_viaduct") || proto.StartsWith("landmark_radule_church") ? 0b011 : 0b001;
             return (e.Take(lodCount).ToArray(), shadows);
         }
 
