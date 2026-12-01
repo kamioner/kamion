@@ -18,7 +18,9 @@ How the C tile was chosen (reproducible: `uv run tools/worldgen/regions.py --der
 from __future__ import annotations
 
 import argparse
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -1052,6 +1054,236 @@ REGIONS: dict[str, Region] = {
         status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-10,-7))",
     ),
     # Koniec DW678 etap 2
+    "dk8-korycin-02": Region(
+        id="dk8-korycin-02", title="DK8 — Katrynka → Korycin, odcinek 1", candidate="DK8_etap5",
+        bbox=(774923, 603391, 776971, 605439), origin=(775947, 604415),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-1,4))", water=False,
+    ),
+    "dk8-korycin-03": Region(
+        id="dk8-korycin-03", title="DK8 — Katrynka → Korycin, odcinek 2", candidate="DK8_etap5",
+        bbox=(774923, 605439, 776971, 607487), origin=(775947, 606463),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-1,5))", water=False,
+    ),
+    "dk8-korycin-04": Region(
+        id="dk8-korycin-04", title="DK8 — Katrynka → Korycin, odcinek 3", candidate="DK8_etap5",
+        bbox=(774923, 607487, 776971, 609535), origin=(775947, 608511),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-1,6))", water=False,
+    ),
+    "dk8-korycin-05": Region(
+        id="dk8-korycin-05", title="DK8 — Katrynka → Korycin, odcinek 4", candidate="DK8_etap5",
+        bbox=(772875, 607487, 774923, 609535), origin=(773899, 608511),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,6))", water=False,
+    ),
+    "dk8-korycin-06": Region(
+        id="dk8-korycin-06", title="DK8 — Katrynka → Korycin, odcinek 5", candidate="DK8_etap5",
+        bbox=(772875, 609535, 774923, 611583), origin=(773899, 610559),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,7))", water=False,
+    ),
+    "dk8-korycin-07": Region(
+        id="dk8-korycin-07", title="DK8 — Katrynka → Korycin, odcinek 6", candidate="DK8_etap5",
+        bbox=(772875, 611583, 774923, 613631), origin=(773899, 612607),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,8))", water=False,
+    ),
+    "dk8-korycin-08": Region(
+        id="dk8-korycin-08", title="DK8 — Katrynka → Korycin, odcinek 7", candidate="DK8_etap5",
+        bbox=(772875, 613631, 774923, 615679), origin=(773899, 614655),
+        teryt_powiat="2008", teryt_powiat_extra=('2002',),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,9))", water=False,
+    ),
+    "dk8-korycin-09": Region(
+        id="dk8-korycin-09", title="DK8 — Katrynka → Korycin, odcinek 8", candidate="DK8_etap5",
+        bbox=(772875, 615679, 774923, 617727), origin=(773899, 616703),
+        teryt_powiat="2011", teryt_powiat_extra=('2002', '2008'),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,10))", water=False,
+    ),
+    "dk8-korycin-10": Region(
+        id="dk8-korycin-10", title="DK8 — Katrynka → Korycin, odcinek 9", candidate="DK8_etap5",
+        bbox=(770827, 615679, 772875, 617727), origin=(771851, 616703),
+        teryt_powiat="2008", teryt_powiat_extra=('2011',),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,10))", water=True,
+    ),
+    "dk8-korycin-11": Region(
+        id="dk8-korycin-11", title="DK8 — Katrynka → Korycin, odcinek 10", candidate="DK8_etap5",
+        bbox=(770827, 617727, 772875, 619775), origin=(771851, 618751),
+        teryt_powiat="2008", teryt_powiat_extra=('2011',),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,11))", water=False,
+    ),
+    "dk8-korycin-12": Region(
+        id="dk8-korycin-12", title="DK8 — Katrynka → Korycin, odcinek 11", candidate="DK8_etap5",
+        bbox=(772875, 617727, 774923, 619775), origin=(773899, 618751),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,11))", water=False,
+    ),
+    "dk8-korycin-13": Region(
+        id="dk8-korycin-13", title="DK8 — Katrynka → Korycin, odcinek 12", candidate="DK8_etap5",
+        bbox=(772875, 619775, 774923, 621823), origin=(773899, 620799),
+        teryt_powiat="2011", teryt_powiat_extra=('2008',),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,12))", water=False,
+    ),
+    "dk8-korycin-14": Region(
+        id="dk8-korycin-14", title="DK8 — Katrynka → Korycin, odcinek 13", candidate="DK8_etap5",
+        bbox=(772875, 621823, 774923, 623871), origin=(773899, 622847),
+        teryt_powiat="2011", teryt_powiat_extra=('2008',),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,13))", water=True,
+    ),
+    "dk8-korycin-15": Region(
+        id="dk8-korycin-15", title="DK8 — Katrynka → Korycin, odcinek 14", candidate="DK8_etap5",
+        bbox=(772875, 623871, 774923, 625919), origin=(773899, 624895),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,14))", water=False,
+    ),
+    "dk8-korycin-16": Region(
+        id="dk8-korycin-16", title="DK8 — Katrynka → Korycin, odcinek 15", candidate="DK8_etap5",
+        bbox=(770827, 623871, 772875, 625919), origin=(771851, 624895),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,14))", water=False,
+    ),
+    "dk8-korycin-17": Region(
+        id="dk8-korycin-17", title="DK8 — Katrynka → Korycin, odcinek 16", candidate="DK8_etap5",
+        bbox=(770827, 625919, 772875, 627967), origin=(771851, 626943),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,15))", water=False,
+    ),
+    "dk8-korycin-18": Region(
+        id="dk8-korycin-18", title="DK8 — Katrynka → Korycin, odcinek 17", candidate="DK8_etap5",
+        bbox=(770827, 627967, 772875, 630015), origin=(771851, 628991),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,16))", water=True,
+    ),
+    # DW670 etap 6
+    "dw670-01": Region(
+        id="dw670-01", title="DW670 — Goniądz → okolice Suchowoli, odcinek 1", candidate="L_dw670_etap6",
+        bbox=(744203.0, 630015.0, 746251.0, 632063.0), origin=(745227, 631039),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-16,17))",
+    ),
+    "dw670-02": Region(
+        id="dw670-02", title="DW670 — Goniądz → okolice Suchowoli, odcinek 2", candidate="L_dw670_etap6",
+        bbox=(746251.0, 630015.0, 748299.0, 632063.0), origin=(747275, 631039),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-15,17))",
+    ),
+    "dw670-03": Region(
+        id="dw670-03", title="DW670 — Goniądz → okolice Suchowoli, odcinek 3", candidate="L_dw670_etap6",
+        bbox=(748299.0, 630015.0, 750347.0, 632063.0), origin=(749323, 631039),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-14,17))",
+    ),
+    "dw670-04": Region(
+        id="dw670-04", title="DW670 — Goniądz → okolice Suchowoli, odcinek 4", candidate="L_dw670_etap6",
+        bbox=(748299.0, 632063.0, 750347.0, 634111.0), origin=(749323, 633087),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-14,18))",
+    ),
+    "dw670-05": Region(
+        id="dw670-05", title="DW670 — Goniądz → okolice Suchowoli, odcinek 5", candidate="L_dw670_etap6",
+        bbox=(750347.0, 632063.0, 752395.0, 634111.0), origin=(751371, 633087),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-13,18))",
+    ),
+    "dw670-06": Region(
+        id="dw670-06", title="DW670 — Goniądz → okolice Suchowoli, odcinek 6", candidate="L_dw670_etap6",
+        bbox=(752395.0, 632063.0, 754443.0, 634111.0), origin=(753419, 633087),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-12,18))",
+    ),
+    "dw670-07": Region(
+        id="dw670-07", title="DW670 — Goniądz → okolice Suchowoli, odcinek 7", candidate="L_dw670_etap6",
+        bbox=(752395.0, 634111.0, 754443.0, 636159.0), origin=(753419, 635135),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-12,19))",
+    ),
+    "dw670-08": Region(
+        id="dw670-08", title="DW670 — Goniądz → okolice Suchowoli, odcinek 8", candidate="L_dw670_etap6",
+        bbox=(754443.0, 634111.0, 756491.0, 636159.0), origin=(755467, 635135),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-11,19))",
+    ),
+    "dw670-09": Region(
+        id="dw670-09", title="DW670 — Goniądz → okolice Suchowoli, odcinek 9", candidate="L_dw670_etap6",
+        bbox=(756491.0, 634111.0, 758539.0, 636159.0), origin=(757515, 635135),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,19))",
+    ),
+    "dw670-10": Region(
+        id="dw670-10", title="DW670 — Goniądz → okolice Suchowoli, odcinek 10", candidate="L_dw670_etap6",
+        bbox=(756491.0, 636159.0, 758539.0, 638207.0), origin=(757515, 637183),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,20))",
+    ),
+    "dw670-11": Region(
+        id="dw670-11", title="DW670 — Goniądz → okolice Suchowoli, odcinek 11", candidate="L_dw670_etap6",
+        bbox=(758539.0, 636159.0, 760587.0, 638207.0), origin=(759563, 637183),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-9,20))",
+    ),
+    "dw670-12": Region(
+        id="dw670-12", title="DW670 — Goniądz → okolice Suchowoli, odcinek 12", candidate="L_dw670_etap6",
+        bbox=(760587.0, 636159.0, 762635.0, 638207.0), origin=(761611, 637183),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-8,20))",
+    ),
+    "dw670-13": Region(
+        id="dw670-13", title="DW670 — Goniądz → okolice Suchowoli, odcinek 13", candidate="L_dw670_etap6",
+        bbox=(760587.0, 638207.0, 762635.0, 640255.0), origin=(761611, 639231),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-8,21))",
+    ),
+    "dw670-14": Region(
+        id="dw670-14", title="DW670 — Goniądz → okolice Suchowoli, odcinek 14", candidate="L_dw670_etap6",
+        bbox=(762635.0, 638207.0, 764683.0, 640255.0), origin=(763659, 639231),
+        teryt_powiat="2008", teryt_powiat_extra=('2011',),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-7,21))",
+    ),
+    "dw670-15": Region(
+        id="dw670-15", title="DW670 — Goniądz → okolice Suchowoli, odcinek 15", candidate="L_dw670_etap6",
+        bbox=(762635.0, 640255.0, 764683.0, 642303.0), origin=(763659, 641279),
+        teryt_powiat="2008", teryt_powiat_extra=('2011',),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-7,22))",
+    ),
+    "dw670-16": Region(
+        id="dw670-16", title="DW670 — Goniądz → okolice Suchowoli, odcinek 16", candidate="L_dw670_etap6",
+        bbox=(764683.0, 640255.0, 766731.0, 642303.0), origin=(765707, 641279),
+        teryt_powiat="2011", teryt_powiat_extra=('2008',),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-6,22))",
+    ),
+    "dw670-17": Region(
+        id="dw670-17", title="DW670 — Goniądz → okolice Suchowoli, odcinek 17", candidate="L_dw670_etap6",
+        bbox=(766731.0, 640255.0, 768779.0, 642303.0), origin=(767755, 641279),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-5,22))",
+    ),
+    "dw670-18": Region(
+        id="dw670-18", title="DW670 — Goniądz → okolice Suchowoli, odcinek 18", candidate="L_dw670_etap6",
+        bbox=(766731.0, 642303.0, 768779.0, 644351.0), origin=(767755, 643327),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-5,23))",
+    ),
+    "dw670-19": Region(
+        id="dw670-19", title="DW670 — Goniądz → okolice Suchowoli, odcinek 19", candidate="L_dw670_etap6",
+        bbox=(768779.0, 642303.0, 770827.0, 644351.0), origin=(769803, 643327),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-4,23))",
+    ),
+    "dw670-20": Region(
+        id="dw670-20", title="DW670 — Goniądz → okolice Suchowoli, odcinek 20", candidate="L_dw670_etap6",
+        bbox=(770827.0, 642303.0, 772875.0, 644351.0), origin=(771851, 643327),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-3,23))",
+    ),
+    "dw670-21": Region(
+        id="dw670-21", title="DW670 — Goniądz → okolice Suchowoli, odcinek 21", candidate="L_dw670_etap6",
+        bbox=(770827.0, 644351.0, 772875.0, 646399.0), origin=(771851, 645375),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-3,24))",
+    ),
+    # Koniec DW670 etap 6
 }
 
 TILE_SIZE_M = 2048.0
@@ -1064,8 +1296,6 @@ COMPOUND_CRS = "EPSG:2180+9651"  # no single EPSG code exists for CS92 + EVRF200
 def source_pins(region_id: str) -> dict:
     """ADR 0209: optional authored source pins of a region (Data/Regions/<id>/sources.authored.json), e.g.
     {"nmt_year": "2022"} = take that NMT survey year instead of the newest one. Empty dict when absent."""
-    import json
-    from pathlib import Path
     p = Path(__file__).resolve().parents[2] / "Data" / "Regions" / region_id / "sources.authored.json"
     return json.loads(p.read_text(encoding="utf-8")).get("pins", {}) if p.exists() else {}
 
@@ -1102,9 +1332,20 @@ def main() -> None:
     a = ap.parse_args()
     if a.derive:
         r = get(a.derive)
-        path, coords, _ = route_for(r)
-        xs = [coords[n][0] for n in path]
-        ys = [coords[n][1] for n in path]
+        endpoints = Path(__file__).resolve().parents[2] / "Data/Regions" / r.id / "route_endpoints.json"
+        exported = endpoints.with_name("route_start.json")
+        if exported.is_file():
+            route = json.loads(exported.read_text(encoding="utf8"))
+            points = [(r.origin[0] + e, r.origin[1] + n) for e, n in route["points_en"]]
+            print("route source: exported route_start.json")
+        elif endpoints.is_file():
+            route = json.loads(endpoints.read_text(encoding="utf8"))
+            points = [route["start_epsg2180"], *route.get("via_epsg2180", []), route["end_epsg2180"]]
+            print("route source: authored EPSG:2180 points")
+        else:
+            path, coords, _ = route_for(r)
+            points = [coords[n] for n in path]
+        xs, ys = zip(*points)
         rb = (min(xs), min(ys), max(xs), max(ys))
         bbox, origin = derive_tile(rb)
         print("route bounds", [round(v, 1) for v in rb])

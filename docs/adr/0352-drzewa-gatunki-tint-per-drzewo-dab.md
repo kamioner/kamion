@@ -211,3 +211,7 @@ Eksport próbuje końcowe siatki 1, 2, 4 i 8 m, z maskami dróg, wody i torów o
 Gdy istniejąca podstawa instancji wystaje ponad dolną powierzchnię o więcej niż 0,15 m, eksporter zapisuje opcjonalne `ground_base_extend_m`. Importer zaokrągla długość w górę do wspólnego wariantu siatki o długości 0,125 m razy potęga dwójki w jednostkach prototypu (WORKING_VALUE). Wydłuża wierzchołki podstawy pnia, karty przy gruncie w podszycie i dolny pas impostora. Kotwica, macierz i wysokość korony pozostają na pierwotnym poziomie. Karty klepisk dostają niższe stopy przy tych samych wierzchołkach górnych, z tą samą liczbą trójkątów i tym samym atlasem.
 
 LOD terenu zależy od odległości od chunka, a LOD rośliny od odległości od instancji. Wariant podstawy działa w obu zakresach bez synchronizowania progów i bez podnoszenia siatki, która ma pozostawać pod jezdnią. Warianty współdzielą materiały. Pamięć siatek, koszt importu i dodatkowe partie instancji wymagają pomiaru po imporcie.
+
+### P2 po buildzie 11 — bliskie korony w PC Low
+
+Główna kamera PC Low zachowuje karty typowego drzewa do 40 m (wcześniej 30 m), również z lodBias 0,5. Karty ogrodowe w geometrii działek korzystają w pobliżu kamery z atlasu generowanego przez `tools/worldgen/bake_garden_crowns.py` z własnych wypieków klonu, brzozy i lipy. Między 32 a 40 m shader przechodzi do atlasu działek. Porównanie sześciu par na GTX 1070 w 1080p dało największy wzrost p95 o 0,95%. Kadry i surowe pomiary są w `artifacts/codex-low-trees-s25/`.

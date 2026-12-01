@@ -10,6 +10,7 @@ from shapely.geometry import Point, box
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/worldgen"))
 from regions import REGIONS
+import regions
 
 DATA = ROOT / "Data"
 PLAN = DATA / "Plans/d67-etap3"
@@ -22,6 +23,16 @@ def rows(name):
 
 def route(rid):
     return json.loads((DATA / "Regions" / rid / "route_endpoints.json").read_text("utf8"))
+
+
+def test_derive_uses_authored_route(monkeypatch, capsys):
+    rid = "dk65-grajewo-01"
+    monkeypatch.setattr(sys, "argv", ["regions.py", "--derive", rid])
+    regions.main()
+    endpoints = route(rid)
+    xs, ys = zip(endpoints["start_epsg2180"], *endpoints.get("via_epsg2180", []), endpoints["end_epsg2180"])
+    bounds = [round(v, 1) for v in (min(xs), min(ys), max(xs), max(ys))]
+    assert f"route bounds {bounds}" in capsys.readouterr().out
 
 
 def test_northbound_chain():
@@ -39,6 +50,7 @@ def test_northbound_chain():
         assert (x-776971) % 2048 == (y-595199) % 2048 == 0
         assert all(other.id == rid or not box(*other.bbox).intersection(box(*b.bbox)).area for other in REGIONS.values())
         shared = box(*a.bbox).intersection(box(*b.bbox))
+        assert route(rid)["description"].strip()
         p = Point(route(rid)["start_epsg2180"])
         assert shared.length == 2048 and shared.covers(p)
         assert p.distance(Point(route(prev)["end_epsg2180"])) < 0.051
@@ -64,3 +76,24 @@ def test_procurement_and_hgv():
     assert 34664 < float(segments[-1]["do_m"]) < 34666
     assert all(a["do_m"] == b["od_m"] for a,b in zip(segments,segments[1:]))
     assert all(r["maxaxleload"] == "10" for r in segments)
+
+
+def test_local_procurement():
+    sheets = rows("arkusze.csv")
+    assert all(r["status"] == "LOKALNIE" and r["lata_lokalne"] for r in sheets)
+    local_sheets = set()
+    for pattern in ("gugik-nmt-*.json", "gugik-orto-*-rgb-0p25-*.json"):
+        for path in (DATA / "SourceManifests").glob(pattern):
+            manifest = json.loads(path.read_text("utf8"))
+            for entry in manifest["files"]:
+                local_sheets.add((manifest["product"], entry["godlo"], entry["akt_rok"]))
+    for sheet in sheets:
+        for year in sheet["lata_lokalne"].split():
+            assert (sheet["produkt"], sheet["godło_1_5000"], year) in local_sheets
+    packages = rows("paczki-powiatowe.csv")
+    for package in packages:
+        assert package["status"] == "LOKALNIE"
+        manifest = DATA / "SourceManifests" / f"gugik-{package['paczka']}-{package['teryt']}.json"
+        assert manifest.is_file()
+    for tile in rows("pokrycie.csv"):
+        assert float(tile["NMT_proc_bbox"]) == float(tile["ORTO_proc_bbox"]) == 100

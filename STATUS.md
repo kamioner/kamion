@@ -743,3 +743,37 @@ Skorowidz WFS potwierdził 44 arkusze. HEAD 47 plików: 1 807 413 014 B; C: 248 
 Pozyskano i zweryfikowano SHA-256 47 plików i CRC trzech ZIP. Wszystkie 14 bboxów osiąga 100% pokrycia NMT i ORTO. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap1.py`.
 
 Test etapu 1: 17/17; cztery zestawy budżetowe: 63/63. Dowody: artifacts/codex-gugik-etap1-s25/WYNIKI.md. Następny krok lidera: `git diff --stat codex-gugik-etap1-s25~3 codex-gugik-etap1-s25` i kontrola NoData oraz szwów NMT.
+P1: 58 kafli, uzupełniono 44 opisy na podstawie tytułów regionów. Dodano asercje etapów 2–4. Następny krok: Get-Content game/Assets/_Project/Editor/Audio/VehicleAudioImporter.cs
+P2: jawny import zgłasza wyjątek przy braku manifestu i porównuje SHA-256 WAV. Skrypt placu wymaga wyniku OK. Następny krok: Get-Content tools/worldgen/regions.py -Tail 50
+P3: --derive liczy granice z punktów autorskich; sprawdzono 58 regionów. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py
+P3: dodano test diagnostyki --derive dla DK65. Następny krok: Get-Content artifacts/codex-route-points-s25/pytest.txt -Tail 5
+Weryfikacja: 109 testów + 1 dodatkowy test --derive zaliczone; dowody i WYNIKI.md w artifacts/codex-route-points-s25. Następny krok lidera: git show 559773193
+
+GUGiK etap 4: przed pobraniem brakuje 14 godeł NMT i 14 ORTO. Wszystkie paczki powiatowe oznaczone lokalnie. Następny krok: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/pozyskaj.py
+
+GUGiK etap 4: HEAD potwierdził 28 plików, 1 102 825 295 B. Dodano asercje odbioru danych do testu etapu. Cztery zestawy budżetowe: 63 passed. Po pobraniu: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/weryfikuj.py
+
+Pobrano 28 arkuszy, potwierdzono sumy SHA-256 i CRC sześciu dotychczasowych ZIP. Następny krok: wgpy.cmd C:/Users/matma/Documents/Claude/kamion/artifacts/codex-gugik-etap4-s25/pokrycie.py
+
+GUGiK etap 4 zakończony: 64/64 wiersze arkuszy lokalne, 8/8 bbox z pełnym pokryciem obu produktów, 39/39 wpisów paczek ze sprawdzonym CRC. Test etapu: 11 passed. Dla lidera: git diff ea063910b^..codex-gugik-etap4-s25 --stat
+
+Fala 19/20: odczytano przegląd i kontrakty danych. Potwierdzono wybór ostatniego manifestu ORTO oraz pominięcie braków R16.
+Następny krok: Get-Content Data/Plans/d67-etap1/arkusze.csv
+
+Dodano przypięty wykaz arkuszy, walidację SHA i indeksów dla obu fal, kontrolę próbek z marginesem 32 m oraz bramkę szwów.
+Następny krok: Get-Content scripts/import-region.ps1
+
+Derive korzysta z eksportowanej polilinii. Import przekazuje CityBudget i mierzy kamery całej sceny po ich utworzeniu. Cztery zestawy budżetowe: 63 passed.
+Następny krok: pwsh artifacts/regen-wave-19-s25/chain.ps1 -WhatIf
+
+Fixture pełnego planu: 0→14 indeksów, uszkodzony SHA i indeks odrzucone. Krywlanom derive zwrócił szerokość 438,2 m. Wszystkie 8 podglądów -WhatIf zakończonych kodem 0.
+Następny krok: pwsh artifacts/regen-wave-20-s25/final.ps1 -WhatIf
+
+Odbiór fixture i obu planów: 36 passed. Zapisano WYNIKI.md, dowody i instrukcję redo C.
+Następny krok lidera po integracji: pwsh artifacts/regen-wave-19-s25/chain.ps1 -WhatIf
+
+Etap 5 DK8: zdefiniowano 17 kafli do rozjazdu DW671. Dalej: wgpy.cmd -B artifacts/codex-etap5-plan-s25/arkusze.py
+
+Etap 5 DK8: sprawdzono 33 godła na produkt, sumy sześciu plików i granice DK65. Dalej: wgpy.cmd -m pytest -q tests/gis/test_d67_etap5.py
+
+Etap 5 zakończony: 43 wpisy HGV, 84 testy zielone, raport artifacts/codex-etap5-plan-s25/WYNIKI.md. Dalej (lider): Import-Csv Data/Plans/d67-etap5/arkusze.csv | Where-Object status -eq DO_POZYSKANIA

@@ -10,9 +10,9 @@ Meta leży wewnątrz dw678-13, w punkcie (757689,82; 581964,23). Oś kończy si�
 
 ## Dane przed pierwszą falą
 
-[arkusze.csv](arkusze.csv) przypisuje do kafli godła 1:5000 wyznaczone z siatki geograficznej dla bboxu z marginesem 32 m (WORKING_VALUE). Po deduplikacji występuje 27 godeł dla każdego produktu. Lokalny cache zawiera po jednym, do pozyskania pozostaje po 26 NMT i ortofoto. Potwierdzić dostępność, rocznik, układ wysokościowy NMT i NoData w indeksie GUGiK przed pobraniem. [pokrycie.csv](pokrycie.csv) mierzy część powierzchni kafla pokrytą prostokątami lokalnych rastrów. Tylko dw678-01 ma pokrycie częściowe (30,23% NMT i 30,25% ortofoto).
+[arkusze.csv](arkusze.csv) obejmuje 27 godeł dla każdego produktu, z marginesem 32 m (WORKING_VALUE). Wszystkie 100 przypisań arkuszy do kafli ma status LOKALNIE. [pokrycie.csv](pokrycie.csv) podaje 100,00% powierzchni bboxu dla NMT i ORTO na każdym z 13 kafli, według prostokątów lokalnych rastrów. Sprawdzenie pikseli NoData pozostaje do odbioru.
 
-[paczki-powiatowe.csv](paczki-powiatowe.csv) uwzględnia także zasięg far-field ±4200 m. BDOT10k, LoD1 2024 i LoD2 2017 dla 2002 i 2061 są lokalne. Pozyskać wszystkie trzy produkty dla 2013 przed dw678-10 (tło); dw678-13 obejmuje powiat również wewnątrz kafla. Zweryfikować aktualność brył w otoczeniu nowych zakładów.
+[paczki-powiatowe.csv](paczki-powiatowe.csv) obejmuje także far-field ±4200 m. BDOT10k, LoD1 2024 i LoD2 2017 dla 2002, 2013 i 2061 są lokalne. Wszystkie dziewięć archiwów przeszło kontrolę SHA-256 i CRC. Zweryfikować aktualność brył w otoczeniu nowych zakładów.
 
 ## Zlecenia do rozpoznania
 

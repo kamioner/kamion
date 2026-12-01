@@ -16,6 +16,8 @@ Invoke-WaveStep 'kontrola katalogu' $python @('scripts/export-region-catalog.py'
 $seams = @(Import-Csv "$planDir/szwy.csv")
 $auditTiles = @(($tiles + $seams.z + $seams.do) | Sort-Object -Unique)
 Invoke-WaveStep 'szwy' $python @('-m','tools.worldgen.qa.seams','--tiles',($auditTiles -join ','),'--json',"$evidenceDir/seams.json",'--md',"$evidenceDir/seams.md") $log
+$report = Get-Content "$evidenceDir/seams.json" -Raw | ConvertFrom-Json
+if ($report.main.summary.fail_rows -ne 0) { throw "Niezaliczone szwy. Sprawdź $evidenceDir/seams.md." }
 Invoke-WaveStep 'budżety' $python @('-m','pytest','-q','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py') $log
 foreach ($id in $tiles) { Render-Tile $id after }
 Invoke-WaveStep 'ciągłość korytarzy' $python @("$package/check-corridors.py") $log
