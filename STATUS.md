@@ -1195,3 +1195,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w22-23-seams-s25 · walidacja offline
 - Model osi z PBF: etap 4 z 3 błędów do 16/16 przejść, etap 5 z 1 błędu do 34/34. Testy planów i markerów 33/33. Szerszy zestaw 239 PASS, 1 zastany FAIL limitu katalogu (68 > 57). Cztery pliki testów budżetowych przeszły.
 - Następny krok lidera po eksporcie grafów i linków: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_corridors --stages 4 5`, potem odbiór High clear/overcast.
+
+## codex-catalog-budget-s25 · pochodzenie limitu
+- Historia testu pokazuje 21 → 39 → 54 lub 42 → 57 po połączeniu dwóch gałęzi rozbudowy. ADR 0229 definiuje kompletność katalogu przez dane tras. ADR 0266 i 0309 opisują osobne budżety playera i streamingu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_start_clear_0262.py::test_catalog_has_all_regions`, potem pomiar zbiorów katalogu i konfiguracji etapów.
