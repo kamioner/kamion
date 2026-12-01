@@ -1226,4 +1226,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 ## codex-etap8-plan-s25 · rozpoznanie
 - Przeczytano zasady, ADR-y siatki, wody i powiatów, propozycję etapu 8 oraz preflight fal 21–24. Kotwica to s8-12, a raw/gugik jest współdzielonym junctionem.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap8/plan.py --geometry`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap8/plan.py`.
+
+## codex-etap8-plan-s25 · pomiar i indeksy
+- Pomiar z przypiętego PBF potwierdził 23 nowe komórki i dwie osie na każdym szwie. Pobrano i zarejestrowano zachodni wycinek PRG. Oficjalne indeksy NMT i ORTO pokrywają wszystkie obwiednie z marginesem 32 m.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap8/dane.py download`.
