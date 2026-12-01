@@ -1,7 +1,6 @@
 """Build the Supraśl landmark prototypes from surveyed envelopes and authored profiles."""
 from __future__ import annotations
 
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -10,7 +9,8 @@ import sys
 from mathutils.geometry import tessellate_polygon
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_radule_church import GLB, M, REPO, SurfaceMesh, Vector, clip, np
+from landmark_export import REPO, SurfaceMesh, Vector, export_landmark, np
+from make_radule_church import clip
 from make_grajewo_church import arch_points, beam, box, disc, ring_face, rings
 
 LANDMARKS = REPO / "art-source/world/landmarks"
@@ -557,36 +557,19 @@ def build(mesh, part, geometry, feature, level):
 
 def export(part, geometry, feature):
     name = "suprasl_" + part
-    prototype = "landmark_" + name
     directory = LANDMARKS / name
     d = json.loads((directory / "dims.json").read_text(encoding="utf-8"))
     ring = feature["geometry"]["coordinates"][0][0]
     feature["anchor"] = ORIGIN + d["axis"]["origin_en"]
     feature["storeys"] = feature["properties"]["storeys"]
-    glb = GLB(M)
-    tris, materials = [], set()
-    for level, limit in enumerate(d["budget"]):
+    lods = []
+    for level in range(len(d["budget"])):
         mesh = SurfaceMesh()
         build(mesh, part, geometry, feature, level)
         primitives = list(mesh.primitives(Vector((0, 0, 0))))
-        count = sum(len(p["T"]) for p in primitives)
-        if not 0 < count <= limit:
-            raise ValueError(f"{name} LOD{level}: {count}/{limit}")
-        glb.add_mesh(prototype + (f".lod{level}" if level else ""), primitives)
-        tris.append(count)
-        materials.update(p["mat"] for p in primitives)
-    payload = glb.bytes({"asset": name})
-    (directory / f"{name}.glb").write_bytes(payload)
-    meta = {
-        "prototype": prototype,
-        "glb_sha256": hashlib.sha256(payload).hexdigest(),
-        "dims_sha256": hashlib.sha256(json.dumps(d, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
-        "tris": tris,
-        "materials": sorted(materials),
-        "footprint_local_en": (np.asarray(ring) - ORIGIN).round(3).tolist(),
-    }
-    (directory / f"{name}_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    print(name, tris, flush=True)
+        lods.append(primitives)
+    export_landmark(directory, name, d, lods, d["budget"],
+                    {"footprint_local_en": (np.asarray(ring) - ORIGIN).round(3).tolist()})
 
 
 if __name__ == "__main__":

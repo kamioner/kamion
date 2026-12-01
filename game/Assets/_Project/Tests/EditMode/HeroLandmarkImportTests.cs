@@ -3,10 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Game.World;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Game.Tests
 {
@@ -15,6 +17,7 @@ namespace Game.Tests
         [Test]
         public void ImportedHeroLandmarksKeepTheirLodAndShadowPolicies()
         {
+            const string grajewoMaterial = "grajewo_plaster", supraslMaterial = "suprasl_lime";
             var expected = new Dictionary<string, float[]>
             {
                 ["landmark_radule_church"] = new[] { 70f, 20000f },
@@ -51,6 +54,22 @@ namespace Game.Tests
                 resultType.GetField("Region").SetValue(result, name);
                 resultType.GetField("Dir").SetValue(result, folder);
                 ((IList)resultType.GetField("Chunks").GetValue(result)).Add(Activator.CreateInstance(chunkType));
+                var regionImporter = resultType.DeclaringType;
+                var jsonType = Type.GetType("Game.World.Import.MiniJson, Game.World.Import.Editor", true);
+                string catalogPath = Path.Combine(Application.dataPath, "..", "..", "art-source", "world", "materials", "streetscape_materials.json");
+                var catalog = (Dictionary<string, object>)jsonType.GetMethod("Parse").Invoke(null, new object[] { File.ReadAllText(catalogPath) });
+                var grajewoDef = new Dictionary<string, object>((Dictionary<string, object>)catalog[grajewoMaterial])
+                {
+                    ["cast_shadows"] = false
+                };
+                var definitions = new Dictionary<string, object>
+                {
+                    [grajewoMaterial] = grajewoDef,
+                    [supraslMaterial] = catalog[supraslMaterial],
+                };
+                regionImporter.GetMethod("LoadManifestMaterials", BindingFlags.Static | BindingFlags.NonPublic)
+                    .Invoke(null, new object[] { result, definitions });
+                var regionMaterials = (Dictionary<string, Material>)resultType.GetField("Materials").GetValue(result);
                 var set = (WorldInstanceSet)importer.GetMethod("Build").Invoke(null, new object[] { result, new List<string> { input }, null });
                 Assert.That(set.Count, Is.EqualTo(expected.Count));
                 CollectionAssert.AreEquivalent(expected.Keys, set.prototypes.Select(proto => proto.name));
@@ -62,11 +81,83 @@ namespace Game.Tests
                     int shadowMask = proto.name.StartsWith("landmark_suchowola_", StringComparison.Ordinal) ? 0b001 : 0b011;
                     Assert.That(proto.shadowLodMask, Is.EqualTo(shadowMask), proto.name);
                 }
+                AssertMaterial("landmark_grajewo_church", grajewoMaterial, new[] { 2, 2 }, true, true);
+                AssertMaterial("landmark_suprasl_church", supraslMaterial, new[] { 7, 6 }, false, false);
+
+                void AssertMaterial(string prototypeName, string materialId, int[] submeshes, bool runoff, bool noShadow)
+                {
+                    var prototype = set.prototypes.Single(p => p.name == prototypeName);
+                    for (int lod = 0; lod < submeshes.Length; lod++)
+                    {
+                        var mesh = prototype.lods[lod];
+                        int submesh = submeshes[lod];
+                        Assert.That(submesh, Is.LessThan(mesh.subMeshCount));
+                        Assert.That(mesh.GetIndexCount(submesh), Is.GreaterThan(0));
+                        int slot = prototype.materialStart[lod] + submesh;
+                        Assert.That(set.materials[slot], Is.SameAs(regionMaterials[materialId]));
+                        Assert.That(set.materials[slot].shader.name, Is.EqualTo("Kamion/World PBR"));
+                        Assert.That(set.materials[slot].IsKeywordEnabled("_RUNOFF"), Is.EqualTo(runoff));
+                        Assert.That(mesh.HasVertexAttribute(VertexAttribute.TexCoord0), Is.True);
+                        Assert.That(mesh.HasVertexAttribute(VertexAttribute.TexCoord1), Is.EqualTo(runoff));
+                        Assert.That(set.noShadowMaterials.Contains(slot), Is.EqualTo(noShadow));
+                    }
+                }
+
+                File.WriteAllText(input, "{\"instances\":[{\"p\":\"landmark_test_missing\",\"src\":\"override:test\"}]}");
+                var missing = Assert.Throws<TargetInvocationException>(() =>
+                    importer.GetMethod("Build").Invoke(null, new object[] { result, new List<string> { input }, null }));
+                Assert.That(missing.InnerException, Is.TypeOf<InvalidDataException>());
+                Assert.That(missing.InnerException.Message, Does.Contain("override:test").And.Contain("landmark_test_missing"));
+                Assert.That(AssetDatabase.LoadAssetAtPath<WorldInstanceSet>(folder + "/Instances.asset"), Is.SameAs(set));
             }
             finally
             {
                 File.Delete(input);
                 AssetDatabase.DeleteAsset(folder);
+            }
+        }
+
+        [Test]
+        public void LandmarkPreflightChecksSourceHashAndUniquenessAndIgnoresUnrelatedCorruption()
+        {
+            const string prototype = "landmark_radule_church";
+            var importer = Type.GetType("Game.World.Import.InstanceImporter, Game.World.Import.Editor", true);
+            var validate = importer.GetMethod("ValidateLandmarks", BindingFlags.NonPublic | BindingFlags.Static);
+            string directory = Path.Combine(Application.dataPath, "..", "Library", "HeroPreflight-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            try
+            {
+                string input = Path.Combine(directory, "instances_0_0.json");
+                File.WriteAllText(input, $"{{\"instances\":[{{\"p\":\"{prototype}\",\"src\":\"override:radule\"}}]}}");
+                string original = Path.Combine(Application.dataPath, "..", "..", "art-source", "world", "landmarks",
+                    "radule_church", "radule_church.glb");
+                string other = Path.Combine(Application.dataPath, "..", "..", "art-source", "world", "landmarks",
+                    "grajewo_church", "grajewo_church.glb");
+                string library = Path.Combine(directory, "required.glb");
+                File.Copy(other, library);
+                File.WriteAllText(Path.Combine(directory, "unrelated.glb"), "broken");
+                using var sha = System.Security.Cryptography.SHA256.Create();
+                string hash = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(original))).Replace("-", "").ToLowerInvariant();
+                var requirement = new Dictionary<string, object> { ["file"] = "required.glb", ["sha256"] = hash, ["lod_count"] = 2 };
+                var manifest = new Dictionary<string, object> { [prototype] = requirement };
+                object Check() => validate.Invoke(null, new object[] { "radule-test", new List<string> { input }, directory, manifest });
+                string Error() => Assert.Throws<TargetInvocationException>(() => Check()).InnerException.Message;
+
+                Assert.That(Error(), Does.Contain("missing").And.Contain("radule-test").And.Contain("override:radule").And.Contain("required.glb"));
+                File.Copy(original, library, overwrite: true);
+                Assert.That(((IDictionary)Check()).Contains(prototype), Is.True);
+                requirement["sha256"] = "different";
+                Assert.That(Error(), Does.Contain("SHA-256 mismatch"));
+                requirement["sha256"] = hash;
+                requirement["lod_count"] = 3;
+                Assert.That(Error(), Does.Contain(prototype + ".lod2"));
+                requirement["lod_count"] = 2;
+                File.Copy(original, Path.Combine(directory, "duplicate.glb"));
+                Assert.That(Error(), Does.Contain("duplicate mesh nodes").And.Contain("duplicate.glb").And.Contain("required.glb"));
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
             }
         }
     }

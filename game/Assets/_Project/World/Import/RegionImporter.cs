@@ -169,19 +169,7 @@ namespace Game.World.Import
             LookDevAssets.EnsureAll();
             WorldPbrMaterials.Reset();
             FabMaterials.Reset();
-            var roadAsphalt = Obj(manifest.Get("materials")).Get("road_asphalt") as Dictionary<string, object>;
-            foreach (var kv in Obj(manifest.Get("materials")))
-            {
-                var m = Obj(kv.Value);
-                r.MaterialDefs[kv.Key] = m;
-                r.MaterialSurface[kv.Key] = Str(m.Get("surface"));
-            }
-            foreach (var kv in r.MaterialDefs.ToList())
-            {
-                var m = kv.Value;
-                if (m.Get("collision") is bool col && col) continue;
-                r.Materials[kv.Key] = CreateMaterial(r, kv.Key, m, roadAsphalt);
-            }
+            var roadAsphalt = LoadManifestMaterials(r, Obj(manifest.Get("materials")));
 
             // A chunk can be regenerated before its manifest is published. Use the exported Python
             // definitions only for referenced IDs absent from the manifest, preserving region overrides.
@@ -311,6 +299,24 @@ namespace Game.World.Import
         }
 
         // ------------------------------------------------------------------------------------------------- materials
+        internal static Dictionary<string, object> LoadManifestMaterials(Result r, Dictionary<string, object> materials)
+        {
+            var roadAsphalt = materials.Get("road_asphalt") as Dictionary<string, object>;
+            foreach (var kv in materials)
+            {
+                var m = Obj(kv.Value);
+                r.MaterialDefs[kv.Key] = m;
+                r.MaterialSurface[kv.Key] = Str(m.Get("surface"));
+            }
+            foreach (var kv in r.MaterialDefs.ToList())
+            {
+                var m = kv.Value;
+                if (m.Get("collision") is bool col && col) continue;
+                r.Materials[kv.Key] = CreateMaterial(r, kv.Key, m, roadAsphalt);
+            }
+            return roadAsphalt;
+        }
+
         static Material CreateMaterial(Result r, string id, Dictionary<string, object> m, Dictionary<string, object> roadAsphalt)
         {
             var mat = CreateMaterialCore(r, id, m, roadAsphalt);

@@ -42,7 +42,10 @@ def plan(net, overrides):
                 start = max(float(c.line.s[match[0][0]]), c.t_a)
                 end = min(float(c.line.s[match[0][-1]]), c.length - c.t_b)
                 # WORKING_VALUE: allow sampling at tag boundaries but reject an unrelated bridge run.
-                if c.id not in targets and abs((end - start) / override["reference_run_m"] - 1) <= 0.05:
+                if abs((end - start) / override["reference_run_m"] - 1) <= 0.05:
+                    if c.id in targets:
+                        raise ValueError(f"bridge chain {c.id}: competing replacements "
+                                         f"{targets[c.id][0]['id']} and {override['id']}")
                     # The design span sequence is authored west to east, regardless of chain direction.
                     ends = (start, end) if c.line.point(start)[0] < c.line.point(end)[0] else (end, start)
                     targets[c.id] = (override, ends)

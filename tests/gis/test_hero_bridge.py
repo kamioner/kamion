@@ -236,3 +236,21 @@ def test_suprasl_tied_arch_matches_osm_deck_and_keeps_clearance():
     # The overhead bracing must never contribute any collision geometry.
     collision_top = max(p.V[:, 2].max() for p in generated if p.layer == "collision")
     assert collision_top <= chain.z.max() + 1.10
+
+
+@pytest.mark.parametrize("owners", [("hero", "truss"), ("hero", "beam"), ("truss", "beam"), ("hero", "hero")])
+def test_competing_bridge_replacements_fail_before_emission(owners):
+    from types import SimpleNamespace
+    from roads.build_world import validate_bridge_owners
+
+    heroes, trusses, beams = [], {}, {}
+    for i, kind in enumerate(owners):
+        entry = {"id": f"override-{i}"}
+        if kind == "hero":
+            heroes.append({"override": entry, "chains": [SimpleNamespace(id="chain-a")]})
+        elif kind == "truss":
+            trusses["chain-a"] = entry
+        else:
+            beams["chain-a"] = (entry, (10., 50.))
+    with pytest.raises(ValueError, match=r"chain-a.*override-[01].*override-[01]"):
+        validate_bridge_owners(heroes, trusses, beams)

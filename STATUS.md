@@ -1166,3 +1166,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-heroes-fix-s25 · preflight P1
 - Importer sprawdza wymagane prototypy przed zapisem zasobów regionu, wykrywa duplikaty i wczytuje geometrię wyłącznie referencjonowanych bibliotek.
 - Następny krok: rozszerzyć kontrakt eksportu i testy, następnie `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` pod slotem heavy.
+
+## codex-heroes-fix-s25 · generator, kolizja i testy regresji
+- Wspólny eksport i kontrakt LOD, rejestr profili ogrodzeń i wyłączność zastępstw. Odtworzono 16/16 SHA GLB i 16/16 instancji. W Grajewie emiter dodaje 46 pudełek kolizji.
+- Następny krok: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests` oraz GIS pod slotem heavy.

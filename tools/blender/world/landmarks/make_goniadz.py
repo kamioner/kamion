@@ -1,5 +1,4 @@
 """Build the church of St Agnes, with separate authored silhouettes at each LOD."""
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -8,7 +7,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from make_grajewo_church import arch, box, cross, disc, panel, rect, rings
-from make_radule_church import GLB, M, REPO, SurfaceMesh, Vector, np
+from landmark_export import REPO, SurfaceMesh, Vector, export_landmark, np, rotate_horizontal
 
 ASSET = "goniadz_church"
 PROTOTYPE = f"landmark_{ASSET}"
@@ -210,9 +209,8 @@ def main():
     u /= np.linalg.norm(u)
     rotation = np.array([u, [-u[1], u[0]]])
     design = dims["authored_overrides"]
-    glb = GLB(M)
-    tris, materials = [], set()
-    for level, limit in enumerate(dims["budget"]):
+    lods = []
+    for level in range(len(dims["budget"])):
         mesh = SurfaceMesh()
         body(mesh, design, level)
         for (x, y), eave in zip(design["tower_centres_uv"], design["tower_eaves_m"]):
@@ -220,22 +218,10 @@ def main():
         if level < 2:
             facades(mesh, design, level)
         primitives = list(mesh.primitives(Vector((0, 0, 0))))
-        for prim in primitives:
-            prim["V"][:, :2] = prim["V"][:, :2] @ rotation
-            prim["N"][:, :2] = prim["N"][:, :2] @ rotation
-        count = sum(len(p["T"]) for p in primitives)
-        print(f"{PROTOTYPE} LOD{level}: {count}/{limit}", flush=True)
-        if not 0 < count <= limit:
-            raise ValueError(f"{PROTOTYPE} LOD{level} exceeds its triangle budget")
-        glb.add_mesh(PROTOTYPE + (f".lod{level}" if level else ""), primitives)
-        tris.append(count)
-        materials.update(p["mat"] for p in primitives)
-    payload = glb.bytes({"asset": ASSET})
-    (SOURCE / f"{ASSET}.glb").write_bytes(payload)
-    meta = {"prototype": PROTOTYPE, "glb_sha256": hashlib.sha256(payload).hexdigest(),
-            "dims_sha256": hashlib.sha256(json.dumps(dims, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
-            "footprint_local_en": footprint.tolist(), "tris": tris, "materials": sorted(materials)}
-    (SOURCE / f"{ASSET}_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        rotate_horizontal(primitives, rotation)
+        lods.append(primitives)
+    export_landmark(SOURCE, ASSET, dims, lods, dims["budget"],
+                    {"footprint_local_en": footprint.tolist()})
 
 
 if __name__ == "__main__":

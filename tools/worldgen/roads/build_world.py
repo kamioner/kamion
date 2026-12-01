@@ -1146,18 +1146,19 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         return float(zc[j, i])
     bridge_overrides = pipeline.load_overrides(region_id)
     heroes = HB.plan(w, region_id, bridge_overrides, zc_at, on_ground_road, log)
-    hero_chains = HB.chain_ids(heroes)
     from streetscape import truss_bridge as TB      # ADR 0320: override kind truss_bridge (own piers / abutments)
     truss_chains = TB.chains_for(w.net, bridge_overrides)
     from streetscape import beam_bridge as BB
     beams, beam_report = BB.plan(w.net, bridge_overrides)
+    validate_bridge_owners(heroes, truss_chains, beams)
+    full_replacements = HB.chain_ids(heroes) | truss_chains.keys()
     for c in w.net.chains:
-        if c.id not in hero_chains and c.id not in truss_chains:
+        if c.id not in full_replacements:
             beam = beams.get(c.id)
             M.build_bridge_supports(w.buf, c, w.hf, on_ground_road, w.bridges, skip_run=beam[1] if beam else None)
     hero_tris = HB.apply(w, heroes, st["instances"], log)
     if truss_chains:
-        st["report"].update(TB.apply(w, bridge_overrides, zc_at, log))
+        st["report"].update(TB.apply(w, bridge_overrides, zc_at, log, targets=truss_chains))
     from streetscape.paved import bilinear
 
     def bridge_ground(e, n):
@@ -1420,6 +1421,11 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
                      "yaw [, sz scale z][, h/v/lean/ground_base_extend_m for trees]} of art-source/world/props/street_props.glb and "
                      "art-source/world/vegetation/trees.glb (+ trees_lod2.glb impostors)",
         "lod_policy": LOD_POLICY,
+        "landmark_prototypes": {
+            h["prototype"]: {"file": f"{h['asset']}/{h['asset']}.glb", "sha256": h["glb_sha256"],
+                             "lod_count": len(h["tris"])}
+            for h in st["report"].get("hero_buildings", {}).get("applied", [])
+        },
         "materials": MATERIALS if w.water is None else {**MATERIALS, **region_water_materials(w.region)},
         "chunks": chunks_meta, "sources_sha256": srcs,
         "overrides_applied": w.net.overrides_applied, "overrides_stale": w.net.overrides_stale,
@@ -1530,21 +1536,20 @@ VEHICLE_PREFIX = ("car_", "van_", "tractor_", "trailer_")
 VEHICLE_LOD0_MIN_M = 16.0
 
 
-# Hero landmark assets (art-source/world/landmarks): prototype prefix -> LOD end distances at lodBias 1 (last = never
-# culled). Mirror of InstanceImporter.Policy; one entry per asset family (ADR 0067 viaduct, ADR 0070 fire station).
-HERO_LOD_ENDS = {
-    "landmark_depot": (100.0, 400.0, 20000.0),
-    "landmark_viaduct": (90.0, 300.0, 20000.0),
-    "landmark_fire_station": (150.0, 450.0, 20000.0),
-    "landmark_radule_church": (70.0, 20000.0),
-    "landmark_grajewo_church": (70.0, 280.0, 20000.0),
-    "landmark_grajewo_belfry": (55.0, 450.0),
-    "landmark_grajewo_square": (45.0, 160.0),
-    "landmark_korycin_church": (95.0, 320.0, 20000.0),
-    "landmark_korycin_belfry": (60.0, 220.0, 450.0),
-    "landmark_goniadz_church": (65.0, 240.0, 20000.0),
-    "landmark_suchowola_": (85.0, 300.0, 20000.0),
-}
+def validate_bridge_owners(heroes, trusses, beams):
+    """Reject competing structural replacements before supports or authored spans are emitted."""
+    owners = {}
+    claims = [(c.id, h["override"]["id"]) for h in heroes for c in h["chains"]]
+    claims.extend((chain, override["id"]) for chain, override in trusses.items())
+    claims.extend((chain, override["id"]) for chain, (override, _) in beams.items())
+    for chain, override_id in claims:
+        if chain in owners:
+            raise ValueError(f"bridge chain {chain}: competing replacements {owners[chain]} and {override_id}")
+        owners[chain] = override_id
+
+
+# LODs at lodBias 1 and shadow masks shared with InstanceImporter.
+HERO_LOD_POLICY = json.loads((REPO / "art-source/world/landmarks/lod_policy.json").read_text(encoding="utf-8"))
 
 
 def instance_ends(proto, nlods):
@@ -1562,12 +1567,10 @@ def instance_ends(proto, nlods):
         e = [50.0, 800.0]
     elif proto.startswith(("plate_", "board_", "sign_", "signal_")):
         e = [50.0, 250.0]
-    elif proto.startswith("landmark_suprasl_"):
-        e = [95.0, 310.0, 20000.0]
+    elif proto.startswith(tuple(HERO_LOD_POLICY)):
+        e = next(policy["ends_m"] for prefix, policy in HERO_LOD_POLICY.items() if proto.startswith(prefix))
     elif proto.startswith("bus_shelter") or proto.endswith("_gate"):      # ADR 0162: BKM 5 / 7 / 9 m, black
         e = [60.0, 300.0]
-    elif proto.startswith(tuple(HERO_LOD_ENDS)):      # hero landmark assets: LOD0 / LOD1 / silhouette
-        e = list(next(v for k, v in HERO_LOD_ENDS.items() if proto.startswith(k)))
     elif proto.startswith("landmark_"):
         e = [650.0, 20000.0]
     elif proto.startswith(("car_", "van_")):

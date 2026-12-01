@@ -155,5 +155,3 @@ def test_instance_policy_in_sync():
     from roads import build_world as BW
     ends, _ = BW.instance_ends("landmark_depot_kwadrat_park_04", 3)
     assert list(ends) == HD.DEFAULTS["lod_ends_m"]
-    cs = (REPO / "game/Assets/_Project/World/Import/InstanceImporter.cs").read_text(encoding="utf-8")
-    assert 'proto.StartsWith("landmark_depot")) e = new[] { 100f, 400f, 20000f }' in cs

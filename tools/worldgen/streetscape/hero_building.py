@@ -1,27 +1,16 @@
 """Hero buildings: authored override `kind: hero_building` (ADR 0070).
 
-A generic building (streetscape.buildings_mesh: extruded BDOT footprint with a rule facade) is replaced by an
-authored Blender asset placed as one point instance:
+Spec-based assets (the fire station) sample terrain and write a spec. The
+planner can run Blender when the spec changes. For an initial flat-ground spec:
+    uv run --project tools/worldgen python tools/worldgen/streetscape/hero_building.py --region <id> --override <id>
 
-  1. `plan()`   before the buildings are meshed: writes the *spec* of every hero building
-                (`Data/Regions/<id>/generated/landmarks/<asset>.spec.json`, git): the authored dimensions
-                (`art-source/world/landmarks/<asset>/dims.json`), the BDOT footprints, the floor level and the ground
-                heights of everything that stands on the terrain (fence bays, gate, shrubs, flag poles), sampled from
-                the smoothed NMT. It then checks that the asset (`<asset>.glb` + `<asset>_meta.json`) was built from
-                exactly this spec (sha256). A stale or missing asset is rebuilt with Blender when Blender is available
-                (`KAMION_BLENDER` or `blender` on PATH); otherwise the buildings keep their generic geometry and the
-                override is reported as stale (streetscape QA `hero_buildings`).
-  2. `targets()` ids of the BDOT buildings whose generic mesh is skipped (buildings_mesh.build emits only their
-                collision prism and keeps them in the building mask, so paving, terrain and trees still avoid them).
-  3. `apply()`  adds the instance (prototype `landmark_<asset>`, LOD0/1/2 in the asset GLB), fence collision and
-                returns the triangle counts for the frame estimate.
+Prebuilt terrain-independent shells and hero props validate dimensions, GLB
+hash, ground clearance and, for shells, the primary BDOT polygon. Rebuild them
+with their asset generator and surveyed inputs. The planner reports the inputs
+on a stale override and leaves the rule geometry available.
 
-Standalone (first build of an asset, flat ground from BDOT):
-    uv run --project tools/worldgen python tools/worldgen/streetscape/hero_building.py --region <id> --override <override id>
-
-`kind: hero_prop` reuses the terrain-independent asset check and instance path
-for an authored point with no replaced BDOT footprint. Its origin comes from
-`dims.axis` and optional `collision_boxes_m` are centred on the same origin.
+Approved claims suppress the rule mesh only for the validated polygon. The
+collision prism stays unless the asset supplies an authored passage.
 """
 from __future__ import annotations
 
@@ -40,6 +29,14 @@ KIND = "hero_building"
 PROP_KIND = "hero_prop"
 SCHEMA = "truck-sim-pl/hero-building-spec/1"
 BLENDER_SCRIPTS = {"fire_station_jrg2": REPO / "tools" / "blender" / "world" / "landmarks" / "make_fire_station.py"}
+PREBUILT_GENERATORS = {
+    "radule": ("make_radule_church.py", "radule_church/lod2-bdot.json"),
+    "grajewo": ("make_grajewo_church.py", "grajewo_church/bdot-shells.geojson"),
+    "korycin": ("make_korycin.py", "korycin_church/bdot-shells.geojson"),
+    "suprasl": ("make_suprasl.py", "suprasl_church/survey.json"),
+    "goniadz": ("make_goniadz.py", "goniadz_church/bdot-shells.geojson"),
+    "suchowola": ("make_suchowola.py", "suchowola_church/bdot-shell.geojson"),
+}
 LOD_ENDS_M = [150.0, 450.0, 20000.0]     # at lodBias 1 (InstanceImporter.Policy / build_world.instance_ends)
 
 
@@ -205,15 +202,42 @@ def write_spec(region_id, spec) -> Path:
     return sp
 
 
+def prebuilt_rebuild(asset):
+    generator = PREBUILT_GENERATORS.get(asset.split("_", 1)[0])
+    dims = f"art-source/world/landmarks/{asset}/dims.json"
+    if generator is None:
+        return f"Review {dims} and the asset's generator"
+    script, source = generator
+    return (f"blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/{script} "
+            f"(inputs: {dims}, art-source/world/landmarks/{source})")
+
+
 def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None) -> list:
     """[{override, spec, meta, sha}] of the hero buildings whose asset matches the current spec.
     fc = buildings.geojson feature collection (EPSG:2180), origin = region origin."""
+    from .buildings_mesh import target_sets
+
     out = []
+    owners = {bid: "lod2_shell" for bid, settings in target_sets(overrides).items() if settings.get("lod2_shell")}
     rep = report.setdefault("hero_buildings", {"applied": [], "stale": []})
     ox, oy = origin
-    rings = {f["id"]: [[x - ox, y - oy] for x, y in f["geometry"]["coordinates"][0][0]] for f in fc["features"]}
+    rings = {}
+    unsupported = set()
+    for f in fc["features"]:
+        polygons = f["geometry"]["coordinates"]
+        if not polygons or len(polygons[0]) != 1:
+            unsupported.add(f["id"])
+            continue
+        rings[f["id"]] = [[x - ox, y - oy] for x, y in polygons[0][0]]
     for o in overrides:
         if o.get("kind") not in (KIND, PROP_KIND):
+            continue
+        ids = o.get("buildings", ()) if o["kind"] == KIND else ()
+        if part := next((bid for bid in ids if bid in unsupported), None):
+            rep["stale"].append({"id": o["id"], "why": f"unsupported footprint topology: {part}"})
+            continue
+        if conflict := next((bid for bid in ids if bid in owners), None):
+            rep["stale"].append({"id": o["id"], "why": f"target {conflict} already owned by {owners[conflict]}"})
             continue
         spec = build_spec(region_id, o, rings, zground)
         if spec is None:
@@ -224,10 +248,12 @@ def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None)
         if is_prop or o.get("terrain_independent"):
             meta, why = _terrain_independent_meta(o["asset"], spec, is_prop=is_prop)
             if meta is None:
-                rep["stale"].append({"id": o["id"], "why": f"asset {why}"})
+                rep["stale"].append({"id": o["id"], "why": f"asset {why}",
+                                     "rebuild": prebuilt_rebuild(o["asset"])})
                 log("hero building", o["id"], "STALE:", why, "- generic geometry kept")
             else:
                 out.append({"override": o, "spec": spec, "meta": meta, "sha": sha})
+                owners.update(dict.fromkeys(ids, o["id"]))
             continue
         sp = write_spec(region_id, spec)
         meta, why = _asset_meta(o["asset"], sha)
@@ -241,6 +267,7 @@ def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None)
             log("hero building", o["id"], "STALE:", why, "- generic geometry kept")
             continue
         out.append({"override": o, "spec": spec, "meta": meta, "sha": sha})
+        owners.update(dict.fromkeys(ids, o["id"]))
     # ADR 0116 r3: own EC landmark assets reuse the hero apply/triangle path.
     # They replace no BDOT building and retain the generic chimney if unverified.
     from . import ec_chimneys
@@ -325,6 +352,57 @@ def _masonry_wall(buf, lines, height, src):
     return {"lod0": counts["buildings"], "lod1": counts["buildings_low"]}
 
 
+def _grajewo_fence(buf, ground, src, height):
+    from . import grajewo_fence
+
+    return grajewo_fence.build(buf, ground["fence"], src, ground.get("gate_leaves", ()))
+
+
+def _korycin_fence(buf, ground, src, height):
+    from . import korycin_wall
+
+    return korycin_wall.build(buf, ground["fence"], src, height)
+
+
+def _suprasl_fence(buf, ground, src, height):
+    return _masonry_wall(buf, ground["fence"], height, src)
+
+
+def _fence_boxes(buf, lines, src, half_width, bottom, top):
+    from roads import meshing as M
+
+    count = 0
+    for line in lines:
+        pts = np.asarray(line)
+        for p, q in zip(pts[:-1], pts[1:]):
+            d = q[:2] - p[:2]
+            length = float(np.linalg.norm(d))
+            if length < 0.05:
+                continue
+            M.box(buf, "collision", "collision_fence", (p[:2] + q[:2]) / 2, d / length, length / 2,
+                  half_width, min(p[2], q[2]) + bottom, max(p[2], q[2]) + top, src)
+            count += 1
+    return count
+
+
+def _grajewo_collision(buf, lines, src, height):
+    from . import grajewo_fence as GF
+
+    return (_fence_boxes(buf, lines, src, GF.FOOTING_HALF_WIDTH, -.26, .54)
+            + _fence_boxes(buf, lines, src, .05, .54, height)
+            + GF.pier_collision(buf, lines, src))
+
+
+# Renderer and collision plan for each authored fence profile. The spec-based
+# remiza embeds its fence render in the landmark GLB.
+FENCE_PROFILES = {
+    "grajewo_masonry": (_grajewo_fence, _grajewo_collision),
+    "korycin_fieldstone": (_korycin_fence, .24),
+    "suprasl_masonry": (_suprasl_fence, .05),
+    None: (None, .05),
+}
+
+
 def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
     """Add the instances and the fence collision. Returns {prototype: {tris_lod0, tris_lod1, tris_lod2}}."""
     from roads import meshing as M
@@ -337,21 +415,12 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
         instances.append({"p": name, "e": _r(a[0]), "n": _r(a[1]), "z": _r(a[2]), "yaw": 0.0,
                           "src": f"override:{o['id']}"})
         tris[name] = {f"tris_lod{k}": int(count) for k, count in enumerate(meta["tris"])}
-        nbox = 0
         fence = spec["dims"].get("fence", {})
-        fh = fence.get("h", 1.6)
-        extra = {}
-        if fence.get("profile") == "grajewo_masonry":
-            from . import grajewo_fence
-
-            leaves = spec["ground"].get("gate_leaves", [])
-            extra["site_fence_tris"] = grajewo_fence.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence", leaves)
-        elif fence.get("profile") == "korycin_fieldstone":
-            from . import korycin_wall
-
-            extra["site_fence_tris"] = korycin_wall.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence", fh)
-        elif fence.get("profile") == "suprasl_masonry":
-            extra["site_fence_tris"] = _masonry_wall(buf, spec["ground"]["fence"], fh, f"hero:{o['id']}:fence")
+        height = fence.get("h", 1.6)
+        ground = spec["ground"]
+        src = f"hero:{o['id']}:fence"
+        render, collision = FENCE_PROFILES.get(fence.get("profile"), FENCE_PROFILES[None])
+        extra = {"site_fence_tris": render(buf, ground, src, height)} if render else {}
         if o.get("kind") == PROP_KIND and (boxes := spec["dims"].get("collision_boxes_m")):
             u = np.asarray(spec["dims"]["axis"]["u"], float)
             u /= np.linalg.norm(u)
@@ -366,17 +435,8 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
             for x, y, width, depth, bottom, top in passage["boxes_uv_m"]:
                 M.box(buf, "collision", "collision_building", centre+x*u+y*v, u, width/2, depth/2,
                       a[2]+bottom, a[2]+top, f"hero:{o['id']}:passage")
-        for ln in spec["ground"]["fence"]:
-            for p, q in zip(ln[:-1], ln[1:]):
-                p, q = np.array(p), np.array(q)
-                d = q[:2] - p[:2]
-                L = float(np.linalg.norm(d))
-                if L < 0.05:
-                    continue
-                M.box(buf, "collision", "collision_fence", (p[:2] + q[:2]) / 2, d / L, L / 2,
-                      0.24 if fence.get("profile") == "korycin_fieldstone" else 0.05,
-                      min(p[2], q[2]) - 0.3, max(p[2], q[2]) + fh, f"hero:{o['id']}:fence")
-                nbox += 1
+        nbox = (collision(buf, ground["fence"], src, height) if callable(collision)
+                else _fence_boxes(buf, ground["fence"], src, collision, -.3, height))
         rep["applied"].append({
             "id": o["id"], "asset": spec["asset"], "prototype": name, "spec_sha256": h["sha"],
             "glb_sha256": meta["glb_sha256"], "buildings": spec["buildings"], "anchor": a,
@@ -396,6 +456,8 @@ def main() -> None:
     ap.add_argument("--override", required=True)
     a = ap.parse_args()
     o = next(x for x in pipeline.load_overrides(a.region) if x.get("id") == a.override)
+    if o.get("kind") == PROP_KIND or o.get("terrain_independent"):
+        ap.error(prebuilt_rebuild(o["asset"]))
     reg = pipeline.load_region(a.region)
     ox, oy = reg["origin"]["x"], reg["origin"]["y"]
     fc = json.loads((pipeline.REGIONS / a.region / "buildings.geojson").read_text(encoding="utf-8"))
