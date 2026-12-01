@@ -27,7 +27,9 @@ SITE = {
     "west": "2C9A9AB3-F8A1-0F0D-E053-CA2BA8C04DCD",
     "theologian": "2C9A9AB4-047D-0F0D-E053-CA2BA8C04DCD",
 }
-WAYS = {61216958, 658394270, 542750326, 312183553, 427783635, 427783637}
+WAYS = {61216958, 658394270, 542750326, 312183553, 427783635, 427783637,
+        61216971, 307726267, 815069898, 543377734, 543377740, 307726264,
+        307726265, 307726269, 705264367, 815069899, 815069900}
 
 
 def surveyed():
@@ -58,7 +60,7 @@ def surveyed():
     osm = gpd.GeoDataFrame({"osm_type": [], "osm_id": []}, geometry=[], crs=2180)
     fc = buildings_geojson(B.merge(bdot, lod1, lod2, osm, BOUNDS))
     assert {f["id"][5:].upper() for f in fc["features"]} == set(SITE.values()) == set(surfaces)
-    return {"buildings": fc, "surfaces": {k: surfaces[v] for k, v in SITE.items()}}
+    return {"building_ids": SITE, "buildings": fc, "surfaces": {k: surfaces[v] for k, v in SITE.items()}}
 
 
 def axes():

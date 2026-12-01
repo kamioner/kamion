@@ -973,3 +973,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · most
 - Dodano wariant łukowy do ścieżki `truss_bridge` po OSM w61216958. Cięciwy i wspornikowy chodnik korzystają z krawędzi pomostu. Stężenia są warunkowane prześwitem nad profilem drogi.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_suprasl.py` po dodaniu modelera cerkwi i zabudowań.
+
+## codex-hero-suprasl-s25 · zespół klasztorny
+- Siedem wymienianych obrysów BDOT, siedem prototypów z trzema LOD-ami, profil pięciu hełmów cerkwi i dzwonnicy, otwarta brama i dwa mury terenowe. Suma modeli przed murem 8 668 / 2 254 / 298 tris.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_suprasl.py` po dodaniu kamer i izolowanego podglądu.

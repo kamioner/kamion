@@ -285,6 +285,31 @@ def fence_cut(heroes) -> list:
     return out
 
 
+def _masonry_wall(buf, lines, height, src):
+    """Plastered boundary wall with a ceramic coping, following the sampled terrain."""
+    from .buildings_mesh import Acc
+
+    acc = Acc()
+    up = np.array([0., 0., 1.])
+    for line in lines:
+        for a, b in zip(np.asarray(line)[:-1], np.asarray(line)[1:]):
+            axis = b - a
+            lateral = np.cross(up, axis)
+            if np.linalg.norm(lateral) < .05:
+                continue
+            lateral /= np.linalg.norm(lateral)
+            mid = (a + b) / 2
+            for layer in ("buildings", "buildings_low"):
+                acc.box(layer, "plaster_white", mid + up * (height / 2 - .18),
+                        axis / 2, lateral * .19, up * height / 2, skip=(1,))
+                acc.box(layer, "roof_tiles_red", mid + up * (height - .09),
+                        axis / 2, lateral * .235, up * .09, skip=(1,))
+    counts = {layer: sum(len(p[1]) for (lay, _), items in acc.d.items() if lay == layer for p in items)
+              for layer in ("buildings", "buildings_low")}
+    acc.flush(buf, src)
+    return {"lod0": counts["buildings"], "lod1": counts["buildings_low"]}
+
+
 def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
     """Add the instances and the fence collision. Returns {prototype: {tris_lod0, tris_lod1, tris_lod2}}."""
     from roads import meshing as M
@@ -305,6 +330,8 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
             from . import grajewo_fence
 
             extra["site_fence_tris"] = grajewo_fence.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence")
+        elif fence.get("profile") == "suprasl_masonry":
+            extra["site_fence_tris"] = _masonry_wall(buf, spec["ground"]["fence"], fh, f"hero:{o['id']}:fence")
         if o.get("kind") == PROP_KIND and (boxes := spec["dims"].get("collision_boxes_m")):
             u = np.asarray(spec["dims"]["axis"]["u"], float)
             u /= np.linalg.norm(u)

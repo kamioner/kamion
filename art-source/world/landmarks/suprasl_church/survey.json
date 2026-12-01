@@ -1,4 +1,13 @@
 {
+ "building_ids": {
+  "church": "2C9A9AB4-047E-0F0D-E053-CA2BA8C04DCD",
+  "gate": "2C9A9AB3-D3E0-0F0D-E053-CA2BA8C04DCD",
+  "sw": "2C9A9AB4-B948-0F0D-E053-CA2BA8C04DCD",
+  "palace": "2C9A9AB3-C3A8-0F0D-E053-CA2BA8C04DCD",
+  "north": "2C9A9AB4-8908-0F0D-E053-CA2BA8C04DCD",
+  "west": "2C9A9AB3-F8A1-0F0D-E053-CA2BA8C04DCD",
+  "theologian": "2C9A9AB4-047D-0F0D-E053-CA2BA8C04DCD"
+ },
  "buildings": {
   "type": "FeatureCollection",
   "name": "buildings",
@@ -13211,6 +13220,189 @@
     ]
    ]
   },
+  "61216971": {
+   "tags": {
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "lanes": "2",
+    "maxspeed": "90",
+    "name": "Podsupraśl",
+    "ref": "676",
+    "source:maxspeed": "PL:rural",
+    "surface": "asphalt"
+   },
+   "en": [
+    [
+     789515.594,
+     603230.237
+    ],
+    [
+     789537.306,
+     603259.529
+    ],
+    [
+     789548.669,
+     603273.268
+    ],
+    [
+     789605.054,
+     603351.455
+    ],
+    [
+     789651.377,
+     603415.613
+    ],
+    [
+     789725.379,
+     603518.116
+    ]
+   ]
+  },
+  "307726264": {
+   "tags": {
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "maxspeed": "50",
+    "name": "Białostocka",
+    "oneway": "yes",
+    "parking:both": "no",
+    "ref": "676",
+    "source:maxspeed": "PL:urban",
+    "surface": "asphalt"
+   },
+   "en": [
+    [
+     789360.363,
+     602625.72
+    ],
+    [
+     789376.773,
+     602632.014
+    ],
+    [
+     789381.793,
+     602633.813
+    ],
+    [
+     789385.509,
+     602634.474
+    ],
+    [
+     789390.197,
+     602634.669
+    ]
+   ]
+  },
+  "307726265": {
+   "tags": {
+    "cycleway:right": "separate",
+    "destination": "Białystok",
+    "destination:ref": "676",
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "maxspeed": "50",
+    "name": "Białostocka",
+    "oneway": "yes",
+    "parking:both": "no",
+    "ref": "676",
+    "source:maxspeed": "PL:urban",
+    "surface": "asphalt"
+   },
+   "en": [
+    [
+     789384.773,
+     602645.27
+    ],
+    [
+     789381.678,
+     602642.874
+    ],
+    [
+     789379.25,
+     602641.287
+    ],
+    [
+     789373.903,
+     602638.375
+    ],
+    [
+     789360.771,
+     602633.117
+    ],
+    [
+     789308.086,
+     602612.006
+    ],
+    [
+     789289.367,
+     602601.379
+    ]
+   ]
+  },
+  "307726267": {
+   "tags": {
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Józefa Piłsudskiego",
+    "ref": "676",
+    "source:maxspeed": "PL:urban",
+    "surface": "asphalt"
+   },
+   "en": [
+    [
+     789472.75,
+     603171.445
+    ],
+    [
+     789451.817,
+     603142.647
+    ],
+    [
+     789435.282,
+     603119.916
+    ]
+   ]
+  },
+  "307726269": {
+   "tags": {
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "junction": "roundabout",
+    "maxspeed": "50",
+    "name": "Rondo Aleksandra Chodkiewicza",
+    "oneway": "yes",
+    "source:maxspeed": "PL:urban",
+    "surface": "asphalt"
+   },
+   "en": [
+    [
+     789414.092,
+     602644.63
+    ],
+    [
+     789413.877,
+     602648.944
+    ],
+    [
+     789412.411,
+     602653.015
+    ],
+    [
+     789409.817,
+     602656.483
+    ],
+    [
+     789406.32,
+     602659.047
+    ],
+    [
+     789402.23,
+     602660.472
+    ]
+   ]
+  },
   "312183553": {
    "tags": {
     "barrier": "wall"
@@ -16795,6 +16987,72 @@
     ]
    ]
   },
+  "543377734": {
+   "tags": {
+    "destination": "Krynki",
+    "destination:ref": "676",
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "maxspeed": "50",
+    "name": "Józefa Piłsudskiego",
+    "oneway": "yes",
+    "ref": "676",
+    "source:maxspeed": "PL:urban",
+    "surface": "asphalt"
+   },
+   "en": [
+    [
+     789402.23,
+     602660.472
+    ],
+    [
+     789399.728,
+     602670.904
+    ],
+    [
+     789394.378,
+     602691.648
+    ],
+    [
+     789390.248,
+     602700.989
+    ]
+   ]
+  },
+  "543377740": {
+   "tags": {
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "maxspeed": "50",
+    "name": "Józefa Piłsudskiego",
+    "oneway": "yes",
+    "ref": "676",
+    "source:maxspeed": "PL:urban",
+    "surface": "asphalt"
+   },
+   "en": [
+    [
+     789390.248,
+     602700.989
+    ],
+    [
+     789390.481,
+     602691.422
+    ],
+    [
+     789393.226,
+     602670.476
+    ],
+    [
+     789393.751,
+     602663.805
+    ],
+    [
+     789392.828,
+     602659.165
+    ]
+   ]
+  },
   "658394270": {
    "tags": {
     "bicycle": "designated",
@@ -16815,6 +17073,227 @@
     [
      789521.54,
      603226.026
+    ]
+   ]
+  },
+  "705264367": {
+   "tags": {
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Białostocka",
+    "oneway": "yes",
+    "parking:both": "no",
+    "ref": "676",
+    "smoothness": "excellent",
+    "source:maxspeed": "PL:urban",
+    "surface": "asphalt",
+    "turn:lanes": "left|"
+   },
+   "en": [
+    [
+     789309.972,
+     602606.41
+    ],
+    [
+     789360.363,
+     602625.72
+    ]
+   ]
+  },
+  "815069898": {
+   "tags": {
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Józefa Piłsudskiego",
+    "ref": "676",
+    "source:maxspeed": "PL:urban",
+    "surface": "asphalt"
+   },
+   "en": [
+    [
+     789435.282,
+     603119.916
+    ],
+    [
+     789410.521,
+     603086.793
+    ],
+    [
+     789348.917,
+     603000.842
+    ],
+    [
+     789341.951,
+     602990.961
+    ],
+    [
+     789333.235,
+     602975.955
+    ],
+    [
+     789328.522,
+     602966.01
+    ],
+    [
+     789324.588,
+     602953.949
+    ],
+    [
+     789322.185,
+     602941.479
+    ],
+    [
+     789321.175,
+     602929.216
+    ],
+    [
+     789321.422,
+     602918.859
+    ],
+    [
+     789322.767,
+     602906.862
+    ],
+    [
+     789325.497,
+     602893.978
+    ],
+    [
+     789328.937,
+     602881.762
+    ],
+    [
+     789337.21,
+     602857.873
+    ],
+    [
+     789341.82,
+     602843.698
+    ],
+    [
+     789380.192,
+     602735.5
+    ],
+    [
+     789386.125,
+     602717.178
+    ],
+    [
+     789390.248,
+     602700.989
+    ]
+   ]
+  },
+  "815069899": {
+   "tags": {
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "junction": "roundabout",
+    "maxspeed": "50",
+    "name": "Rondo Aleksandra Chodkiewicza",
+    "oneway": "yes",
+    "source:maxspeed": "PL:urban",
+    "surface": "asphalt"
+   },
+   "en": [
+    [
+     789384.773,
+     602645.27
+    ],
+    [
+     789385.558,
+     602641.269
+    ],
+    [
+     789387.419,
+     602637.646
+    ],
+    [
+     789390.197,
+     602634.669
+    ],
+    [
+     789393.707,
+     602632.562
+    ],
+    [
+     789397.661,
+     602631.509
+    ],
+    [
+     789401.748,
+     602631.578
+    ],
+    [
+     789405.679,
+     602632.776
+    ],
+    [
+     789409.125,
+     602635.015
+    ],
+    [
+     789411.809,
+     602638.112
+    ],
+    [
+     789412.911,
+     602640.153
+    ],
+    [
+     789413.682,
+     602642.341
+    ],
+    [
+     789414.092,
+     602644.63
+    ]
+   ]
+  },
+  "815069900": {
+   "tags": {
+    "highway": "secondary",
+    "highway:category:pl": "2",
+    "junction": "roundabout",
+    "maxspeed": "50",
+    "name": "Rondo Aleksandra Chodkiewicza",
+    "oneway": "yes",
+    "source:maxspeed": "PL:urban",
+    "surface": "asphalt"
+   },
+   "en": [
+    [
+     789402.23,
+     602660.472
+    ],
+    [
+     789399.026,
+     602660.735
+    ],
+    [
+     789395.84,
+     602660.285
+    ],
+    [
+     789392.828,
+     602659.165
+    ],
+    [
+     789388.378,
+     602655.705
+    ],
+    [
+     789385.553,
+     602650.838
+    ],
+    [
+     789384.773,
+     602645.27
     ]
    ]
   }
