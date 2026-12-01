@@ -1191,3 +1191,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w21-data-s25 · paczki 2805
 - Pobrano 3/3 ZIP-y z URL GUGiK, CRC/rozmiary/SHA zgodne z manifestami. Dodano oba junctiony roboczo tylko w bieżącym worktree.
 - Następny krok: `rg -n 'junctions' scripts/new-agent-worktree.ps1` i test planu junctionów.
+
+## codex-w21-data-s25 · junctiony
+- Dodano dwa katalogi cache do new-agent-worktree.ps1. Izolowane wykonanie produkcyjnej pętli utworzyło oba junctiony z prawidłowymi celami.
+- Następny krok: `Get-Content Data/Regions/monki/terrain.json` i rozszerzenie kontroli NoData/IDW przed prepare/chain.
