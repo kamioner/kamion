@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- 01.12 16:48 kontrola s25: redo fali 19 — build_world Krywlany w toku (1/6), slot heavy fali; 150 GB wolne.
 - 01.12 kontrola s25: codex-w19-seams-s25 gotowe (FAIL 8→0 offline, pytest 72/72) — scalone do fali 19; redo 6 kafli (krywlany, dw669-wiadukt, s8-06/07/10/11) + final w tle (artifacts/lead-s25/w19-redo.log).
 - 01.12 kontrola s25: codex-w19-seams-s25 w toku (poprawka seam_taper + world_edge krywlany, test), slot heavy jego; wolne 144 GB.
 - 01.12 15:36 s25: final fali 19 zatrzymany na bramce szwów (8 FAIL: S8 s8-06/07, s8-10/11 krawędź/pobocze; krywlany/dw669-wiadukt brak drogi) → codex-w19-seams-s25 (baza: gałąź fali 19).
