@@ -779,3 +779,5 @@ Etap 5 DK8: sprawdzono 33 godła na produkt, sumy sześciu plików i granice DK6
 Etap 5 zakończony: 43 wpisy HGV, 84 testy zielone, raport artifacts/codex-etap5-plan-s25/WYNIKI.md. Dalej (lider): Import-Csv Data/Plans/d67-etap5/arkusze.csv | Where-Object status -eq DO_POZYSKANIA
 
 Fala 22: cache.csv obejmuje 36 rastrów z SHA-256 sprawdzonym na lokalnych plikach. Następny krok: pwsh artifacts/regen-wave-22-s25/prepare.ps1 -WhatIf.
+
+Fala 22: przygotowano cztery skrypty wykonawcze, kontrolę korytarza i instrukcję. Następny krok: pwsh artifacts/regen-wave-22-s25/final.ps1 -WhatIf
