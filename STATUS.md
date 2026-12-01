@@ -981,3 +981,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-korycin-s25 · korekta po renderze
 - Wydłużono kadry dojazdów o zapas nad krzyżami. Dzwonnica otrzymała szersze obramienia, podział drzwi i niszę nad gzymsem. LOD0 zespołu wzrósł do 7443 tris. Pierwszą próbę Unity zatrzymał brak katalogu tekstur w scenie testowej, naprawiono generator podglądu.
 - Następny krok: `pwsh -NoProfile -File tools/blender/world/landmarks/preview-korycin-unity.ps1`.
+
+## codex-hero-korycin-s25 · materiały i pochodzenie
+- Unity ukończyło pierwszą serię 16 PNG. Katalog PBR wygenerowano z definicji worldgen, a rendery bez lokalnych map zachowano jako próbę techniczną. Zapisano źródła i uzasadnienie wysokości wież.
+- Następny krok po zakończeniu wypieku: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_korycin.py`, potem `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_korycin.py` i `pwsh tools/blender/world/landmarks/preview-korycin-unity.ps1`.
