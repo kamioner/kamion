@@ -1005,3 +1005,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · bramka GIS
 - Pierwsza próba 81/82. Asercja nowej regresji miała sztywną granicę 127,000 m, a krawędź kolizji cięciwy wyszła 127,005 m przez wysokość kapy. Granicę odniesiono do niwelety. Geometria z odbioru Unity jest aktualna.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_suprasl_hero.py tests/gis/test_truss_bridge_0320.py` pod slotem heavy.
+
+## codex-hero-suprasl-s25 · zakończone
+- GIS 82/82 w 63,72 s. Monaster 10 313 / 3 300 / 314 tris, most 4 538 / 2 122 tris. Obejrzano 20 PNG z Unity High PC. Raport i dowody w artifacts/codex-hero-suprasl-s25. Slot zwolniony, kafel pozostaje definition_only.
+- Następny krok lidera po przygotowaniu kafla w fali 22: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dw676-suprasl-08` pod slotem heavy.
