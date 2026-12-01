@@ -1311,3 +1311,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration-s25 · audyt i kolejka redo
 - Po scaleniu: 979 → 0 NoData w Mońkach, 4 198 401 skończonych wysokości przed zapisem. Obejrzano archiwum High w obu pogodach i porównania modeli. Kolejka 57 kafli z 68 manifestów, po fali 20 do ponownego odczytu DW678.
 - Następny krok: Get-Content artifacts/codex-gen-integration-s25/pytest-gis.txt -Tail 30; uzupełnić WYNIKI.md o wynik testów.
+
+## codex-gen-integration-s25 · testy zmian źródłowych
+- 194 PASS w 14 min 28 s, w tym 69 PASS dla czterech bramek. Zebrano 3849 przypadków pełnego GIS. Przebieg integracji wyłącza test idempotencji zapisujący kafel.
+- Następny krok: Get-Content artifacts/codex-gen-integration-s25/pytest-gis.txt -Tail 35
