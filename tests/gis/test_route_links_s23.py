@@ -2,6 +2,7 @@
 routes and route links (Data/Streaming/route_links.yaml -> Resources/WorldStreaming/route_links.json), every join is
 closed to <= PORTAL_TOL_M, every corridor tile is in the d67-full build set (a tile missing from the build = closed seam),
 and the built carriageway matches across the seams the links cross (chunk GLBs; skipped without Data/raw/derived)."""
+import csv
 import json
 import sys
 from collections import deque
@@ -137,11 +138,52 @@ def test_links_stay_in_their_tile_and_use_authored_replacements():
         # bialystok-knyszynska: ADR 0292 (destination s8: Kleeberga straight on south instead of the rondo Kresowian exit)
         # C / wygoda: D81 trip to Dojlidy (ADR 0290); tykocin: ADR 0303 (destination tykocin: the trip ends on the Rynek, the control route runs on to the tile edge)
         # ADR 0315: the Wasilkow link replaces its tile route to close the D94 lane join.
+        # Wave 19 also replaces three S8 control routes and the DW669/DW678 approaches.
         assert L["replacesRoute"] in ("", "knyszyn", "s8-03", "bialystok-knyszynska", "tykocin",
-                                   "bialystok-industrial-c", "bialystok-wygoda", "dk8-wasilkow-01"), L["id"]
+                                   "bialystok-industrial-c", "bialystok-wygoda", "dk8-wasilkow-01",
+                                   "bialystok-krywlany", "dw669-starosielce", "dw669-paderewskiego", "dw669-wiadukt",
+                                   "s8-06", "s8-09", "s8-11"), L["id"]
         assert not L["replacesRoute"] or L["replacesRoute"] == L["tile"], L["id"]
         steps = [((L["e"][i + 1] - L["e"][i]) ** 2 + (L["n"][i + 1] - L["n"][i]) ** 2) ** 0.5 for i in range(len(L["e"]) - 1)]
         assert max(steps) < 2.6, L["id"]                   # no jump (blend never breaks the 2 m sampling)
+
+
+def test_wave19_corridors_follow_each_tile_visit_in_both_directions():
+    with (ROOT / "Data/Plans/d67-etap1/szwy.csv").open(encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    data = _links()
+    corridors = {c["id"]: c for c in data["corridors"]}
+    tiles = {t["id"]: t for t in _graph()["tiles"]}
+    for name, forward, reverse in (
+        ("DW669", "dw669-krywlany", "dw669-knyszynska"),
+        ("S8 W", "s8-loop", "s8-jezewo-east"),
+    ):
+        expected = [(r["z"], r["do"]) for r in rows if r["korytarz"] == name]
+        for id, pairs in ((forward, expected), (reverse, [(b, a) for a, b in reversed(expected)])):
+            c = corridors[id]
+            assert not c["missing"]
+            joins = c["joins"][-len(pairs):]
+            assert [(j["from"], j["to"]) for j in joins] == pairs
+            for j in joins:
+                assert len(j["side"]) == 1 and j["gapM"] <= TG.PORTAL_TOL_M, j
+                assert TG.on_seam([j["x"], j["y"]], tiles[j["from"]], j["side"], eps=RL.JOIN_TOL_M), j
+            assert [j["entry"] for j in joins[:-1]] == [j["exit"] for j in joins[1:]]
+
+    joins = corridors["s8-loop"]["joins"]
+    out = next(j for j in joins if (j["from"], j["to"]) == ("s8-11", "s8-12"))
+    back = next(j for j in joins if (j["from"], j["to"]) == ("s8-12", "s8-11"))
+    assert out["exit"] == "link:s8-11-to-jezewo-ramp" and abs(out["y"] - 592337.843) <= 2
+    assert back["entry"] == "link:s8-11-dw671-n" and abs(back["y"] - 592778.835) <= 2
+    assert joins[-1]["entry"] == "link:tykocin-south-bank"
+    finish = next(link for link in data["links"] if link["id"] == "tykocin-south-bank")
+    assert finish["graphNodes"][-1] == "n1151882590"  # Puchalskiego, south of the main bridge
+    assert "n1123401506" not in finish["graphNodes"]  # southern end of the main Narew bridge
+    wyjscia_dw669 = {j["from"]: j["exit"] for j in corridors["dw669-krywlany"]["joins"]}
+    assert wyjscia_dw669["dw669-starosielce"] == "link:dw669-starosielce-s"
+    assert wyjscia_dw669["dw669-wiadukt"] == "link:dw669-wiadukt-e"
+    for link in data["links"]:
+        if link["id"] in {"dw669-starosielce-s", "dw669-wiadukt-e"}:
+            assert len(link["graphNodes"]) == len(set(link["graphNodes"])), link["id"]
 
 
 def test_knyszyn_links_pass_the_roundabout_not_rynek():

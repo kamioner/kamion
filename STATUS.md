@@ -1129,3 +1129,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w19-routelinks-s25 · rozpoznanie szwów
 - Przypisano węzły i kierunki po obu stronach wszystkich 18 wierszy planu. W Jeżewie przejazd na zachód przecina szew po łącznicy 183381874, powrót na DW671 po way 97647194.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/streaming/route_links.py` po wpisaniu kierunków.
+
+## codex-w19-routelinks-s25 · eksport obu kierunków
+- Dodano jawne odcinki dla 36 kierunkowych przejść, w tym dwie wizyty w s8-11 w każdym kierunku. Pomiar przerw po pierwszej korekcie: maks. 0,090 m. Sprawdzone zapory 180/180 i cztery bramki budżetowe 65/65.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-w19-routelinks-s25/optimize-swept.py s8-09-to-10 tykocin-south-bank tykocin-south-bank-to-jezewo`.
