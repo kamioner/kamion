@@ -787,3 +787,6 @@ Następny krok: git diff -- tools/worldgen/terrain.py tests/gis/test_wave_offlin
 
 Pojedynczy brak w jezdni dostaje IDW z 8 oryginalnych sąsiadów. Test obejmuje również pary stykające się bokiem i narożnikiem.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py
+
+Prywatny build_region Bacieczek z ortofoto: exit 0, 732 węzły, 833 krawędzie, 1112 budynków. Dowód w artifacts/codex-nmt-gaps2-s25/build.log.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
