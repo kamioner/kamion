@@ -218,12 +218,15 @@ def church_wall(mesh, points, level, tower_centres):
     is_nave = lo < .2 and hi > 15 and half > 3.75
     portal = is_nave and abs(normal.x) > .72 and level == 0
     if portal:
-        opening = arch_points(0, -.05, 5.85, 1.28, 12)
+        # WORKING_VALUE: the three treads end at the door threshold. The
+        # west-side NMT samples in the approach are 0.03–0.09 m below the anchor.
+        threshold = .29
+        opening = arch_points(0, threshold, 5.85, 1.28, 12)
         cut_arch(mesh, wall_outline(face, project, normal), project, normal, opening, BRICK)
         reveal(mesh, project, opening, .57, TRIM, WOOD)
-        ring_face(mesh, project, opening, arch_points(0, -.05, 5.85, 1.55, 12), TRIM, .13)
+        ring_face(mesh, project, opening, arch_points(0, threshold, 5.85, 1.55, 12), TRIM, .13)
         for i in range(3):
-            step = [project(x, .16-i*.14, d) for x, d in
+            step = [project(x, threshold-i*.13, d) for x, d in
                     ((-1.62, 0), (-1.62, .46+i*.39), (1.62, .46+i*.39), (1.62, 0))]
             mesh.extrude([p-Vector((0, 0, .28)) for p in step], step, STONE)
     if main_gable:
