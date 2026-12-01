@@ -993,3 +993,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-bridges-s25 · przygotowanie odbioru
 - Przeczytano reguły, opis krytyki i ADR-y mostów. Przygotowano izolowany wycinek Bokin z istniejących danych OSM, GUGiK i produkcyjnego generatora siatek oraz wspólną serię porównawczą dla trzech obiektów.
 - Następny krok: `pwsh -NoProfile -File tools/blender/world/landmarks/preview-bridge-critique-unity.ps1 -Phase before`.
+
+## codex-hero-fix-bridges-s25 · pierwsza seria przed zmianą
+- Unity 6000.3.28f1 wyrenderowało 24 PNG High, clear i overcast. W pierwszej serii użyto lokalnych materiałów zastępczych dla brakujących map PBR. Widać dwa osierocone słupki DK65 oraz mało czytelne dylatacje Bokin. Eksporty bazowe zachowano do ponownego renderu z PBR.
+- Następny krok po wypieku PBR: `pwsh -NoProfile -File tools/blender/world/landmarks/preview-bridge-critique-unity.ps1 -Phase before -ReuseExports`.

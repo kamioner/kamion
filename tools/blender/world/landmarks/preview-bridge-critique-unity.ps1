@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)] [ValidateSet('before', 'after')] [string]$Phase)
+param([Parameter(Mandatory)] [ValidateSet('before', 'after')] [string]$Phase, [switch]$ReuseExports)
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../../../..')).Path
@@ -30,10 +30,13 @@ try {
         foreach ($site in $sites) {
             $dest = Join-Path $output $site.Name
             New-Item -ItemType Directory -Force $dest | Out-Null
-            cmd /c $python "tools/blender/world/landmarks/preview_$($site.Python).py" 2>&1 |
-                Tee-Object -FilePath "$dest/export.log"
-            if ($LASTEXITCODE -ne 0) { throw "QA export failed for $($site.Name)." }
             $path = "artifacts/$($site.Dir)"
+            if (-not $ReuseExports) {
+                cmd /c $python "tools/blender/world/landmarks/preview_$($site.Python).py" 2>&1 |
+                    Tee-Object -FilePath "$dest/export.log"
+                if ($LASTEXITCODE -ne 0) { throw "QA export failed for $($site.Name)." }
+            }
+            if (-not (Test-Path "$path/preview.glb")) { throw "Missing $path/preview.glb." }
             foreach ($file in 'geometry-audit.json', 'gis-placement.json', 'cameras.json', 'materials.json') {
                 if (Test-Path "$path/$file") { Copy-Item "$path/$file" $dest -Force }
             }
