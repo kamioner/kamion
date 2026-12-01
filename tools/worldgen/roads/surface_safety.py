@@ -48,4 +48,4 @@ def own_shoulder(rail_key):
     parts = str(rail_key).rsplit(":", 2)
     if len(parts) != 3 or not parts[0].startswith("c:") or parts[1] not in ("L", "R"):
         return None
-    return re.compile(re.escape(f"{parts[0]}:{parts[1]}") + r"(?::(?:\d+|walk_joint))?$")
+    return re.compile(re.escape(f"{parts[0]}:{parts[1]}") + r"(?::\d+)?$")

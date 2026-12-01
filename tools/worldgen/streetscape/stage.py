@@ -128,7 +128,8 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     blds = BM.load(fc, w.origin, overrides,
                    hero={**HBD.targets(heroes), **KC.hero_targets(rid, fc), **KT.hero_targets(rid, fc),
                          **KMB.hero_targets(rid, fc), **KDK.hero_targets(rid, fc),
-                         **KLM.hero_targets(rid, fc)})
+                         **KLM.hero_targets(rid, fc)},
+                   hero_collision=HBD.passage_targets(heroes))
     yard_src = _yard_src(src, w.origin, overrides)
     yard_union = shapely.union_all([shapely.make_valid(p) for p in yard_src] + [roads_poly])
     brep = {}

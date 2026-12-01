@@ -1692,7 +1692,7 @@ def build_dock_lod1(acc, p, d, nout, u, zy, num, layer="buildings_low"):
 
 
 # ------------------------------------------------------------------------------------------- main
-def load(fc, origin, overrides, hero=None):
+def load(fc, origin, overrides, hero=None, hero_collision=()):
     ox, oy = origin
     ovr = target_sets(overrides)
     datum = lod1_base_datum(overrides)
@@ -1713,7 +1713,7 @@ def load(fc, origin, overrides, hero=None):
             bid = f["id"] if k == 0 else f"{f['id']}#{k}"
             o = ovr.get(f["id"], {})
             if hero and f["id"] in hero:      # replaced by an authored asset (streetscape.hero_building)
-                o = {**o, "hero_asset": hero[f["id"]]}
+                o = {**o, "hero_asset": hero[f["id"]], "hero_collision": f["id"] in hero_collision}
             if o.get("footprint_open_m"):     # ADR 0180: authored straightening of the outline - a morphological
                 d_ = float(o["footprint_open_m"])        # opening drops protrusions narrower than 2 x d (mitred corners)
                 # + steps under 0.15 m; ADR 0200 `footprint_simplify_m`: authored tolerance - near-collinear edges
@@ -2097,6 +2097,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
         if b["ovr"].get("hero_asset"):      # authored asset: only the collision prism of the footprint
             counts[typ] -= 1
             counts["hero_asset"] = counts.get("hero_asset", 0) + 1
+            if b["ovr"].get("hero_collision"):
+                continue
             for a, c_ in ring_edges(poly.exterior):
                 acc.quad("collision", "collision_building", [a[0], a[1], zbot], [c_[0], c_[1], zbot],
                          [c_[0], c_[1], ztop], [a[0], a[1], ztop])

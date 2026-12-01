@@ -1073,3 +1073,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-suprasl-s25 · pierwsza korekta
 - Wyeksportowano 7 GLB Supraśla i 2 GLB Korycina, każde w budżecie LOD. Poprawiono łuki, hełmy, okapy, łączenie W-beam w Z i styk ścieżki z NMT. Przygotowano wycinek Radul z ograniczoną korektą niwelety przy fundamencie.
 - Następny krok: `pwsh -File artifacts/codex-hero-fix-suprasl-s25/run-visual-qa.ps1`.
+
+## codex-hero-fix-suprasl-s25 · kolizja i przypadki regresji
+- Portal Supraśla ma cztery jawne bryły kolizji z przejazdem w osi. Rozszerzono regresje przejazdu, wysokości złącza W-beam i zaniku korekty NMT w Radulach. Uzupełniono ADR-y i proweniencję.
+- Następny krok po zwolnieniu slotu: `pwsh -File artifacts/codex-hero-fix-suprasl-s25/run-visual-qa.ps1 -TestsOnly` oraz bramki GIS.

@@ -67,7 +67,8 @@ def main():
     origin = np.array([region["origin"]["x"], region["origin"]["y"]])
     hf = ground(origin)
     graph, foot = roads(origin)
-    w, beam, _, terrain, _ = world(graph, origin, hf, pipeline.load_overrides(REGION), foot=foot, built_up=True)
+    w, beam, _, terrain, _ = world(graph, origin, hf, pipeline.load_overrides(REGION),
+                                    foot=foot, built_up=True, clamp_decks=True)
     if len(beam) != 1 or beam[0]["status"] != "applied":
         raise ValueError(f"Bokiny override unresolved: {beam}")
     materials = glb_materials(region)

@@ -57,7 +57,7 @@ def roads():
     return {"nodes": list(nodes.values()), "edges": edges}
 
 
-def world(graph, origin, hf, overrides, *, foot=(), built_up=False):
+def world(graph, origin, hf, overrides, *, foot=(), built_up=False, clamp_decks=False):
     meshing.BRIDGE_STYLES = {str(w): o["set"] for o in overrides if o.get("kind") == "bridge_style"
                             for w in o["target"]["osm_way"]}
     net = network.load(graph, origin, overrides)
@@ -79,12 +79,13 @@ def world(graph, origin, hf, overrides, *, foot=(), built_up=False):
     road_z, mask = conform.rasterise(ground_parts, hf)
     zc, _ = conform.conform(hf, road_z, mask, footprint=paved.road_footprint_polygon(ground_parts))
     # Match the production clearance under bridge and transition surfaces.
-    deck = [p for p in w.buf.parts if p.layer == "bridge" and not p.src.endswith(":parapet")]
-    for part in deck:
-        part.footprint = True
-    deck_z, deck_mask = conform.rasterise(deck, hf)
-    zc = conform.clamp_under_decks(zc, deck_z, deck_mask,
-                                    standards.BRIDGE_DECK_THICKNESS + standards.BRIDGE_KERB_H, mask)
+    if clamp_decks:
+        deck = [p for p in w.buf.parts if p.layer == "bridge" and not p.src.endswith(":parapet")]
+        for part in deck:
+            part.footprint = True
+        deck_z, deck_mask = conform.rasterise(deck, hf)
+        zc = conform.clamp_under_decks(zc, deck_z, deck_mask,
+                                      standards.BRIDGE_DECK_THICKNESS + standards.BRIDGE_KERB_H, mask)
     terrain = profile.Heightfield(zc, hf.bbox, origin)
     beam_bridge.apply(w, targets, report, terrain.sample)
     rail = rail_bridge_silhouette.apply(w, overrides, terrain.sample)
