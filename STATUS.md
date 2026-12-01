@@ -1137,3 +1137,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w19-routelinks-s25 · próba toru kół i pomiar GLB
 - Skorygowano tory na S8-09 i w obu kierunkach w Tykocinie. Audyt GLB identyfikuje jezdnię z wybranego węzła grafu, także gdy punkt pasa leży bliżej osi sąsiedniej łącznicy.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py tests/gis/test_tile_graph_0235.py`. Pomiar wykazał uskok niwelety na jezdni wschodniej S8 między s8-08 a s8-07, do odbioru z liderem.
+
+## codex-w19-routelinks-s25 · korekta powrotu z Tykocina
+- Próba całego zestawu ujawniła ostatni punkt poza nawierzchnią przy skręcie na Sokołowską. W powtórce z ponownym próbkowaniem 1,20 m przesunięcia daje 0 punktów poza asfaltem.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py -k test_links_keep_tyres_on_hard_surface`, sprawdzić pełny eksport i przekazać uskok S8.

@@ -178,9 +178,9 @@ def test_wave19_corridors_follow_each_tile_visit_in_both_directions():
     finish = next(link for link in data["links"] if link["id"] == "tykocin-south-bank")
     assert finish["graphNodes"][-1] == "n1151882590"  # Puchalskiego, south of the main bridge
     assert "n1123401506" not in finish["graphNodes"]  # southern end of the main Narew bridge
-    wyjscia_dw669 = {j["from"]: j["exit"] for j in corridors["dw669-krywlany"]["joins"]}
-    assert wyjscia_dw669["dw669-starosielce"] == "link:dw669-starosielce-s"
-    assert wyjscia_dw669["dw669-wiadukt"] == "link:dw669-wiadukt-e"
+    dw669_exits = {j["from"]: j["exit"] for j in corridors["dw669-krywlany"]["joins"]}
+    assert dw669_exits["dw669-starosielce"] == "link:dw669-starosielce-s"
+    assert dw669_exits["dw669-wiadukt"] == "link:dw669-wiadukt-e"
     for link in data["links"]:
         if link["id"] in {"dw669-starosielce-s", "dw669-wiadukt-e"}:
             assert len(link["graphNodes"]) == len(set(link["graphNodes"])), link["id"]
