@@ -1214,3 +1214,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/regen-wave-19-s25/vqa/after' -Recurse -Filter *.png` i porównać kadry obu pogód.
 - Krok 2. Porównano kadry High przed i po w obu pogodach. Zapisano 4 PNG (1280 × 591 px) z katalogu `vqa/after`, obejmujące DW669, S8 i DW671. Kościół w Radulach ma osobny, późniejszy render.
 - Następny krok: `Get-Content docs/owner/BUILD-12.md,docs/owner/ODBIOR-11.md` i spisać jednostronicowy stan w `docs/owner/STAN-01-12.md`.
+- Krok 3. Zapisano jednostronicowy `docs/owner/STAN-01-12.md`, sprawdzono 6 odnośników i wymiary 4 PNG. Cztery bramki budżetowe GIS: 69/69 PASS (76,84 s).
+- Następny krok lidera po przeglądzie: `git merge --no-ff codex-owner-status-s25`.
