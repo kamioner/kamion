@@ -812,3 +812,18 @@ Zakazy etapów 1–6: 0 → 96 plików z bbox region.yaml i lokalnego PBF. Nast�
 Fale 19–22 sprawdzają wejście przed buildem i odbudowują KRTG w final również dla kafli .done. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stage_turn_restrictions.py
 
 Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok lidera po integracji w ukończonej fali 19: pwsh artifacts/regen-wave-19-s25/final.ps1
+
+Etap 5 GUGiK: stan wejściowy to 2/33 godła lokalne na produkt i brak trzech paczek dla 2011. Przeniesiono procedurę etapu 3 i zakres audytu na etap 5.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/pozyskaj.py
+
+GUGiK etap 5: skorowidz i HEAD potwierdzają 65 plików (2 561 624 614 B), w tym 31 brakujących NMT z 2025. Cztery zestawy budżetowe: 63 PASS.
+Następny krok po transferze: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/rejestry.py
+
+GUGiK etap 5: pobrano 65/65 plików i zapisano sześć manifestów. Przy wznowieniu skrypt uwzględnia częściowe pliki i sprawdza zapas przed kolejnym pobraniem.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/rejestry.py
+
+GUGiK etap 5: rejestry po weryfikacji SHA-256 i CRC. Cache wiąże 33 NMT i 33 ORTO z plikami, lokalne 140/140 wpisów arkuszy i 120/120 wpisów paczek.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/audit.py
+
+GUGiK etap 5: audyt 17/17 bez luk przed naprawą; 21 testów etapu i 63 budżetowe PASS. Raport i dowody w artifacts/codex-gugik-etap5-s25.
+Następny krok lidera: git diff --stat d15187556^..codex-gugik-etap5-s25
