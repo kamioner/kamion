@@ -102,3 +102,18 @@ w strome trójkąty chodnika, lica murów z OSM oraz w teren sięgający przed l
   obwiednia wysokości przechodzi w NMT, zachowując węzły nawierzchni, zabudowy i pomostów.
 - Lica używają betonu `retaining_wall_cast` z ADR 0338 z UV0 w metrach i UV1 dla zacieków. Na stromych
   fasetach terenu shader miesza trzy rzuty albedo w metrach, ważone normalną fasety.
+
+## Dopisek po fali 19 (S25): lokalne korekty łat terenu
+
+NMT pod S8 zachował strome ślady przebiegu powierzchni przy przyczółkach, a przy rondzie w s8-12 sam zawierał uskok
+pola. W tych miejscach i przy DDR w Bacieczkach `kind: terrain_grade` określa obrys pełnej korekty w lokalnym E/N,
+`sigma_m` filtru Gaussa i `feather_m` strefy wygaszenia smoothstep. Parametry mają status WORKING_VALUE. Maska drogi,
+pavingu, budynków i ramp oporowych zachowuje rzędne. Wygaszenie przy tej masce chroni otoczenie krawędzi. W pasie
+pod pomostem obowiązuje dotychczasowe ograniczenie do spodu konstrukcji. Opcjonalne `paving: true` wygładza też
+siatkę wysokości dla osobnych nawierzchni w obrysie, przed dopasowaniem terenu do nich. Klasy i geometria granic upraw
+pochodzą dalej z istniejącej mozaiki.
+
+Ruralny zjazd przez pobocze kontroluje zapadnięcia względem profilu pomiędzy rzędną pobocza przy jezdni a siatką
+wysokości płyty za poboczem. Obrzeże używa stacji z brzegu trójkątów kostki i kończy się przed jezdnią oraz na styku z
+płytą. Dno obrzeża dochodzi do widocznego terenu. Wolny terminal W-beam ma płynne przejście w profil belki,
+z korektą wysokości gruntu z próbki u jego końca (ADR 0159).

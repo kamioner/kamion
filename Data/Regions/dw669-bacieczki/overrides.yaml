@@ -1,1 +1,9 @@
-overrides: []
+overrides:
+  - id: bacieczki-route-s1149-verge
+    kind: terrain_grade
+    polygon_en: [[-553, -575], [-540, -577], [-520, -549], [-521, -526], [-536, -529]]
+    sigma_m: 1.5
+    feather_m: 6.0
+    paving: true
+    reason: "W19 route-s1149: garby gruntu w przekroju aleja–DDR i załamanie asfaltu DDR, wskazane promieniami do GLB. Parametry wygładzania WORKING_VALUE."
+    verify: "High clear / overcast, route-s1149 także w ujęciu wzdłuż DDR."

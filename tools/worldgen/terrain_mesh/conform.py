@@ -119,6 +119,45 @@ def clamp_under_decks(z, deck, deck_mask, thickness, ground_mask):
     return np.where(under, np.minimum(z, top - thickness - 0.3), z)
 
 
+def feather_grades(z, hf, overrides, keep, *, paving=False):
+    """Smooth surveyed trouble spots on the 1 m grid, with a continuous fade to adjacent terrain.
+
+    The local polygon defines the full-strength area. Preserve surface nodes and fade up to
+    two metres from them to keep the verge floor and the road/terrain join intact.
+    """
+    import shapely
+
+    out = z
+    for item in overrides:
+        if item.get("kind") != "terrain_grade" or (paving and not item.get("paving")):
+            continue
+        polygon = shapely.Polygon(item["polygon_en"])
+        sigma, fade = float(item["sigma_m"]), float(item["feather_m"])
+        if not polygon.is_valid or polygon.is_empty or not (0 < sigma < fade < np.inf):
+            raise ValueError(f"{item['id']}: invalid terrain grade")
+        x0, y0, x1, y1 = polygon.bounds
+        pad = fade + np.ceil(4 * sigma) + 2
+        lo = np.floor([hf.y1 - y1 - pad, x0 - hf.x0 - pad]).astype(int)
+        hi = np.ceil([hf.y1 - y0 + pad, x1 - hf.x0 + pad]).astype(int) + 1
+        lo, hi = np.maximum(0, lo), np.minimum(z.shape, hi)
+        if np.any(hi <= lo):
+            continue
+        rows, cols = (slice(a, b) for a, b in zip(lo, hi))
+        local = out[rows, cols]
+        jj, ii = np.mgrid[rows, cols]
+        distance = shapely.distance(shapely.points(hf.x0 + ii, hf.y1 - jj), polygon)
+        strength = np.clip(1 - distance / fade, 0, 1)
+        hard = keep[rows, cols]
+        if hard.any():
+            strength *= np.clip((ndimage.distance_transform_edt(~hard) - 1) / 2, 0, 1)
+        strength = strength**2 * (3 - 2 * strength)
+        graded = ndimage.gaussian_filter(local, sigma)
+        if out is z:
+            out = z.copy()
+        out[rows, cols] = local + strength * (graded - local)
+    return out
+
+
 def level_under_walled(z, fill, keep):
     """c-p2-s23 (REVIEW s23 c-p1 P2, g3b_ext34_s1482): ground inside the outline of a walled ramp (`fill`: nodes
     between the two wall lines + margin, build_world.walled_fill_mask) never stands above the nearest ground node

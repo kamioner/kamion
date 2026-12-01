@@ -1219,3 +1219,25 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration-s25 · DW669
 - Scalono mury i wykopy; zachowano historię STATUS obu stron. Bazowy pytest przerwany po wykryciu testu zapisującego produkty; ostatni zapis sprawdzonych produktów sprzed uruchomienia. Pobrano i sprawdzono SHA arkusza Mońki.
 - Następny krok: git merge --no-ff --no-commit codex-terrain-fit-s25
+
+## codex-terrain-fit-s25 · przegląd wejść
+- Przeczytano reguły, ADR 0033/0188/0310/0334 i preflight. Obejrzano po pięć archiwalnych kadrów w clear i overcast. Unity Library nieobecne.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-terrain-fit-s25/probe.py po przygotowaniu sondy geometrii.
+
+## codex-terrain-fit-s25 · poprawki generatorów
+- Próbki GLB/NMT wskazały do 4,61 m różnicy na sąsiednich węzłach stożka i 1,31 m przy polu. Zjazd w Knyszyńskiej to plot BDOT 2C9A9AB3-F067-0F0D-E053-CA2BA8C04DCD.
+- Wprowadzono lokalne wygładzanie terenu i DDR, profil zjazdu na wspólnej rzędnej oraz wygaszenie zakończeń W-beam.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_driveway_crossing_s24.py tests/gis/test_guardrail_overlap.py tests/gis/test_budget_0221.py`.
+
+## codex-terrain-fit-s25 · odbiór offline
+- Pytest 145/145, w tym cztery wymagane bramki budżetowe. Pomiar skoku węzłów przed→po: s8-09 4,610→1,699 m, s8-11 3,773→1,740 m, s8-12 1,310→0,509 m i Bacieczki 0,850→0,570 m.
+- Obejrzano PNG sieci wysokości przed/po i archiwalne kadry W19 High clear/overcast. Szczegóły i lista redo w artifacts/codex-terrain-fit-s25/WYNIKI.md.
+- Następny krok lidera po fali 20: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-terrain-fit-s25-redo`, potem przebudowa pięciu kafli i VQA wg raportu.
+
+## codex-terrain-fit-s25 · domknięcie terminali
+- Wygaszenie dotyczy naziemnych zakończeń W-beam. Potwierdzono ponownie 145/145 testów.
+- Następny krok lidera po fali 20: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-terrain-fit-s25-redo`, potem przebudowa i VQA z WYNIKI.md.
+
+## codex-gen-integration-s25 · połącz dopasowanie terenu z wykopami
+- Wygładzenie nawierzchni wyprzedza ograniczoną siatkę wykopu. Zachowano korekty terenu, zjazdów i terminali oraz oba dopiski ADR.
+- Następny krok: git merge --no-ff --no-commit codex-road-section-s25

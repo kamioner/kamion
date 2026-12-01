@@ -2,6 +2,13 @@
 # Every entry survives a re-import; coordinates are region-local E/N (origin EPSG:2180 749323, 592127)
 # or EPSG:2180 where the key says so.
 overrides:
+  - id: s8-12-roundabout-field-transition
+    kind: terrain_grade
+    polygon_en: [[853, 295], [882, 282], [905, 288], [912, 315], [883, 333], [857, 322]]
+    sigma_m: 2.0
+    feather_m: 8.0
+    reason: "W19 roundabout-05-above: ostry spadek krawędzi pola w NMT 1 m między E 865–903 i N 295–312. Granica uprawy pozostaje na oryginalnym obrysie. Parametry wygładzania WORKING_VALUE."
+    verify: "High clear / overcast, roundabout-05-above i roundabout-06-above."
   # weathering-s24 (ADR 0238 / 0348 addendum, wave 13): roof covering COLOR_0 (dirt runs, moss, odd tiles) and block-fence
   # variants. Opt-in per region, so the Bialystok tiles stay bit-identical (ADR 0238).
   - id: s8-12-weathering-s24

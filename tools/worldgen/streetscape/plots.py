@@ -2012,7 +2012,7 @@ INST_H_M = {"birch": (8.0, 19.0), "linden": (8.0, 18.0), "maple": (7.5, 16.0), "
 OVERGROWTH = {"old": (2, 4), "prl": (1, 3), "new": (0, 1)}      # shrubs through / over the fence per plot (min, max)
 
 
-def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, plant_zf=None):
+def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, plant_zf=None, paving_zf=None):
     """Mesh every plot of the region plan into buf (layer `furniture`, material `plot_kit`; collision quads of the
     fences and closed gates; a paved strip over a grass verge / shoulder where the driveway crosses one).
     zf(xy) -> ground height (lawn / driveway surface), surf_top: furniture.SurfaceTop of the road meshes,
@@ -2084,7 +2084,8 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
             dcol = bool(rp.get("driveway_paving_color"))
             acc = plot.get("access") or {}
             edge = driveway_carriage if acc.get("kind") == RURAL and driveway_carriage is not None else carriage_all
-            vo = _verge_overlay(buf, plot, surf_top, src_id, zf, roads_poly, edge, driveway_color=dcol)
+            vo = _verge_overlay(buf, plot, surf_top, src_id, zf, roads_poly, edge, driveway_color=dcol,
+                                ground_zf=plant_zf, paving_zf=paving_zf)
             rep["verge_overlays"] += vo
             if dcol and vo and plot.get("access") and plot["access"].get("walk") == "sidewalk_paving" and plot["access"].get("kind") == 0:
                 rep["driveway_crossings"] = rep.get("driveway_crossings", 0) + 1
@@ -2458,7 +2459,7 @@ def drive_mat(plot):
 
 def _crossing_edging(buf, poly, V, T, a, carriage, src, mat=DRIVE_MAT, zf=None, apron=None):
     """Sides of a verge crossing (boundary runs parallel to the crossing axis `a`), stopped CROSS_EDGE_ROAD_CLEAR_M short
-    of the carriageway; heights from the nearest crossing vertex. Block paving: concrete edging (top EDGING_H over the
+    of the carriageway; heights from the crossing boundary. Block paving: concrete edging (top EDGING_H over the
     paving, EDGING_W wide) whose outer face runs down to the ground (the crossing ramps over a filled ditch: a culvert
     head instead of a slab edge in the air). Gravel: a battered gravel skirt to the ground (1 : 1.5). UV0 = (metres
     along, metres down) so the faces carry the texture at its scale. apron: the plot's paved drive - no side where the
@@ -2475,22 +2476,31 @@ def _crossing_edging(buf, poly, V, T, a, carriage, src, mat=DRIVE_MAT, zf=None, 
         L = float(np.hypot(*dv))
         if L < 0.5 or abs(float(dv @ a)) / L < CROSS_EDGE_PARALLEL:
             continue
-        nsub = max(1, int(math.ceil(L / 0.5)))
-        P = p0 + dv * (np.arange(nsub + 1) / nsub)[:, None]
-        keep = shapely.distance(shapely.points(P), carriage) > CROSS_EDGE_ROAD_CLEAR_M
-        if apron is not None and not apron.is_empty:      # r3: not where the apron lies beside the side (seam)
-            o_ = np.array([dv[1], -dv[0]]) / L
-            keep &= shapely.distance(shapely.points(P + o_ * 0.3), apron) > 0.25
-        if keep.sum() < 2:
-            continue
-        P = P[keep]
         d = dv / L
         out = np.array([d[1], -d[0]])                       # right of travel = outside for a CCW ring
-        j = np.argmin(((V[None, :, :2] - P[:, None, :]) ** 2).sum(-1), axis=1)
-        z = V[j, 2]
+        ss = (V[:, :2] - p0) @ d
+        transverse = (V[:, :2] - p0) @ out
+        side = (np.abs(transverse) < 0.001) & (ss >= -0.001) & (ss <= L + 0.001)
+        if side.sum() < 2:
+            continue
+        order = np.argsort(ss[side])
+        s0 = np.clip(ss[side][order], 0, L)
+        # Include the surface's actual boundary breaks. Using a nearest 2-D vertex
+        # copied heights from the inside of the strip, producing blocks along its edge.
+        sa = np.unique(s0) if len(T) else np.linspace(0, L, max(1, int(math.ceil(L / 0.5))) + 1)
+        P = p0 + sa[:, None] * d
+        keep = shapely.distance(shapely.points(P), carriage) > CROSS_EDGE_ROAD_CLEAR_M
+        if apron is not None and not apron.is_empty:      # r3: not where the apron lies beside the side (seam)
+            keep &= shapely.distance(shapely.points(P + out * 0.3), apron) > 0.25
+        spans = np.flatnonzero(keep[:-1] & keep[1:] & (np.diff(sa) > 1e-6))
+        if not len(spans):
+            continue
+        used = np.unique(np.concatenate([spans, spans + 1]))
+        spans = np.searchsorted(used, np.column_stack([spans, spans + 1]))
+        P, sa = P[used], sa[used]
+        z = np.interp(sa, s0, V[side, 2][order])
         zg = np.array([zf(q) for q in P]) if zf is not None else z - S.PAVED_FLANGE
         n = len(P)
-        sa = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
         if mat == DRIVE_MAT:
             ew, top = S.EDGING_W, z + S.EDGING_H
             foot = np.minimum(z - S.PAVED_FLANGE, zg - 0.05)
@@ -2502,9 +2512,9 @@ def _crossing_edging(buf, poly, V, T, a, carriage, src, mat=DRIVE_MAT, zf=None, 
             rows = [np.column_stack([P, z]), np.column_stack([P + out * (drop_ * S.EMBANKMENT_SLOPE)[:, None], z - drop_])]
             vv = [np.zeros(n), drop_ * 1.8]
         for r in range(len(rows) - 1):
-            for i in range(n - 1):
-                a0_, b0_ = nb + r * n + i, nb + (r + 1) * n + i
-                Ts += [(a0_, b0_ + 1, a0_ + 1), (a0_, b0_, b0_ + 1)]
+            a0_, b0_ = nb + r * n, nb + (r + 1) * n
+            for i, j in spans:
+                Ts += [(a0_ + i, b0_ + j, a0_ + j), (a0_ + i, b0_ + i, b0_ + j)]
         Vs.append(np.vstack(rows))
         Us.append(np.column_stack([np.tile(sa, len(rows)), np.concatenate(vv)]))
         nb += len(rows) * n
@@ -2546,7 +2556,8 @@ def _contrast_crossing(plot, acc, driveway_color):
     return bool(driveway_color and _paved_footway(acc) and hfloat(str(plot["key"]), "drvcross") < DRIVE_CROSS_SHARE)
 
 
-def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carriage=None, driveway_color=False):
+def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carriage=None, driveway_color=False,
+                   ground_zf=None, paving_zf=None):
     """Between the gate apron (a paved item, cut at the road footprint) and the carriageway the driveway crosses
     whatever the road profile has there: a footway (stays as it is, lowered with the kerb — or paved in contrasting
     `driveway_paving_red` from the gate line to the kerb when `driveway_color` is enabled via `pavement_rules`),
@@ -2673,6 +2684,30 @@ def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carria
                 f = min(max((un[i] - ua) / max(u_out - ua, 0.05), 0.0), 1.0)
                 ring = max(zf(P[i] + d_ * 0.8) for d_ in (a_ax, -a_ax, tt, -tt, 0 * a_ax))
                 Z[i] = max(za + (zb - za) * f, ring + pad)
+        if rural and paving_zf is not None:
+            # Fill the residual dip of the shoulder/ditch profile along each
+            # longitudinal section of the driveway. Anchor it to the actual
+            # gravel at the carriageway and the same grade grid as the apron.
+            side = np.array([-a_ax[1], a_ax[0]])
+            offsets = (P - o_ax) @ side
+            starts = o_ax + offsets[:, None] * side
+            ends = np.array([un.min() - 0.1, un.max() + 0.1])
+            lines = shapely.linestrings(starts[:, None, :] + ends[None, :, None] * a_ax)
+            for i, cut in enumerate(shapely.intersection(lines, poly)):
+                xy = shapely.get_coordinates(cut)
+                if len(xy) < 2 or distance[i] <= 0.03:
+                    continue
+                station = (xy - starts[i]) @ a_ax
+                u0, u1 = station.min(), station.max()
+                if u1 - u0 < 0.05:
+                    continue
+                road_end = surf_top.top(*(starts[i] + u1 * a_ax))
+                if np.isfinite(road_end):
+                    apron = paving_zf(starts[i] + u0 * a_ax)
+                    t = np.clip((un[i] - u0) / (u1 - u0), 0.0, 1.0)
+                    Z[i] = max(Z[i], (1 - t) * apron + t * (road_end + 0.003))
+                    if ground_zf is not None and not on_road[i]:
+                        Z[i] = max(Z[i], ground_zf(P[i]) + 0.02)
         V = np.column_stack([P, Z])
         if dbg:
             zt = np.array([zf(p_) for p_ in P])
@@ -2684,7 +2719,8 @@ def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carria
         tag = ":drive_cross" if cross_drive else ":verge"
         buf.add(GROUND_LAYER, mat, V, P.copy(), T, src=src_id + tag, UV1=np.tile([25.0, 25.0], (len(V), 1)))
         if not footway and not cross_drive:
-            _crossing_edging(buf, poly, V, T, a_ax, carriage, src_id + tag, mat=mat, zf=zf, apron=plot.get("drive"))
+            _crossing_edging(buf, poly, V, T, a_ax, carriage, src_id + tag, mat=mat,
+                             zf=ground_zf or zf, apron=plot.get("drive"))
         done = 1
     return done
 

@@ -2,6 +2,13 @@
 # Every entry survives a re-import; coordinates are region-local E/N (origin EPSG:2180 753419, 594175)
 # or EPSG:2180 where the key says so.
 overrides:
+  - id: s8-09-abutment-batters
+    kind: terrain_grade
+    polygon_en: [[490, -942], [530, -942], [531, -910], [517, -843], [484, -843]]
+    sigma_m: 2.5
+    feather_m: 9.0
+    reason: "W19 route-s0491: zbocza wokół wiaduktu, skoki w NMT i pozostałe zęby przy podstawie stożków. Promienie do siatki GLB i próbki NMT 1 m. Parametry wygładzania WORKING_VALUE."
+    verify: "High clear / overcast, route-s0491."
   - id: radule-church-s25
     kind: hero_building
     asset: radule_church
