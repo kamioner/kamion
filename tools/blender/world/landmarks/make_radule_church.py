@@ -267,6 +267,7 @@ def preview_object(name, primitives):
             bsdf.inputs["Base Color"].default_value = mat.diffuse_color
             bsdf.inputs["Roughness"].default_value = spec["rough"]
             bsdf.inputs["Metallic"].default_value = spec.get("metal", 0)
+            apply_preview_maps(mat, spec, bsdf)
         mat_slots.extend([len(mesh.materials)] * len(p["T"]))
         mesh.materials.append(mat)
         faces.extend(p["T"] + len(vertices))
@@ -281,6 +282,47 @@ def preview_object(name, primitives):
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     return obj
+
+
+def apply_preview_maps(material, spec, bsdf):
+    """Preview shared world bakes with the same metre UVs used by the importer."""
+    name = spec.get("texture_set")
+    if not name:
+        return
+    directory = REPO / "art-source/world/materials" / name / "High"
+    base = directory / f"T_{name}_BaseColor.png"
+    normal = directory / f"T_{name}_Normal.png"
+    mask = directory / f"T_{name}_MaskMap.png"
+    if not all(p.is_file() for p in (base, normal, mask)):
+        return
+    nodes, links = material.node_tree.nodes, material.node_tree.links
+    uv = nodes.new("ShaderNodeTexCoord")
+    scale = nodes.new("ShaderNodeVectorMath")
+    scale.operation = "SCALE"
+    scale.inputs["Scale"].default_value = 0.5 if spec.get("set_tile") else 0.25
+    links.new(uv.outputs["UV"], scale.inputs[0])
+
+    def texture(path, colorspace):
+        tex = nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(str(path), check_existing=True)
+        tex.image.colorspace_settings.name = colorspace
+        links.new(scale.outputs["Vector"], tex.inputs["Vector"])
+        return tex
+
+    tint = nodes.new("ShaderNodeMixRGB")
+    tint.blend_type = "MULTIPLY"
+    tint.inputs[0].default_value = 1.0
+    tint.inputs[2].default_value = tuple(min(c * 2.0, 1.0) for c in spec["color"]) + (1.0,)
+    links.new(texture(base, "sRGB").outputs["Color"], tint.inputs[1])
+    links.new(tint.outputs[0], bsdf.inputs["Base Color"])
+    normals = nodes.new("ShaderNodeNormalMap")
+    links.new(texture(normal, "Non-Color").outputs["Color"], normals.inputs["Color"])
+    links.new(normals.outputs["Normal"], bsdf.inputs["Normal"])
+    rough = nodes.new("ShaderNodeMath")
+    rough.operation = "SUBTRACT"
+    rough.inputs[0].default_value = 1.0
+    links.new(texture(mask, "Non-Color").outputs["Alpha"], rough.inputs[1])
+    links.new(rough.outputs[0], bsdf.inputs["Roughness"])
 
 
 def qa(out, lods, baseline):
@@ -325,6 +367,7 @@ def qa(out, lods, baseline):
             scene.world.node_tree.nodes["Background"].inputs[0].default_value = (*world, 1)
             for label, pos, lod in (
                     ("s8-ne-63m", (33, 54, 2.6), 0),
+                    ("s8-n-68m", (-3, 68, 2.6), 0),
                     ("s8-nw-120m", (-114, 38, 2.6), 1)):
                 for model in (before, near, far):
                     model.hide_render = model != models[lod]

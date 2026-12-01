@@ -1,0 +1,90 @@
+"""Radule hero placement, collision fallback and shipping mesh contract."""
+
+import json
+import struct
+
+import numpy as np
+import pytest
+import shapely
+
+from conftest import require_lfs
+from roads import pipeline
+from roads.build_world import instance_ends
+from roads.meshing import MeshBuf
+from streetscape import buildings_mesh as BM, hero_building as HB
+from streetscape.materials import M
+
+REGION = "s8-09"
+ASSET = "radule_church"
+PROTOTYPE = "landmark_radule_church"
+
+
+@pytest.fixture
+def site():
+    directory, glb, meta = HB.asset_paths(ASSET)
+    require_lfs(glb)
+    data = json.loads((directory / "lod2-bdot.json").read_text())
+    override = next(o for o in pipeline.load_overrides(REGION) if o.get("asset") == ASSET)
+    origin = np.array([753419.0, 594175.0])
+    ring = (np.array(data["footprint_local_en"]) + origin).tolist()
+    fc = {"features": [{"id": override["buildings"][0], "properties": {"height_m": 12.03},
+                        "geometry": {"type": "MultiPolygon", "coordinates": [[ring]]}}]}
+    return override, origin, fc, glb, json.loads(meta.read_text())
+
+
+def test_radule_override_replaces_only_the_render_mesh(site, monkeypatch):
+    override, origin, fc, _, meta = site
+
+    def unexpected_spec(*args):
+        pytest.fail("A terrain-independent asset should not write a generated spec")
+
+    monkeypatch.setattr(HB, "write_spec", unexpected_spec)
+    for z in (142.29, 143.5):
+        report, instances = {}, []
+        plan = HB.plan(REGION, [override], fc, origin, lambda e, n: z, report)
+        assert [p["spec"]["asset"] for p in plan] == [ASSET]
+        assert HB.targets(plan) == {fc["features"][0]["id"]: ASSET}
+        assert not HB.keepout(plan) and not HB.fence_cut(plan)
+        model = BM.load(fc, origin, [override], hero=HB.targets(plan))
+
+        class Ground:
+            def sample(self, e, n):
+                return np.full_like(e, z, dtype=float)
+
+        buf = MeshBuf()
+        ground = Ground()
+        BM.build(buf, model, ground, ground.sample, shapely.Polygon(), None, {})
+        assert {p.layer for p in buf.parts} == {"collision"}
+        assert HB.apply(buf, plan, instances, report) == {
+            PROTOTYPE: {f"tris_lod{k}": n for k, n in enumerate(meta["tris"])}
+        }
+        assert len(instances) == 1
+        assert instances[0]["p"] == PROTOTYPE
+        assert instances[0]["z"] == z and instances[0]["yaw"] == 0
+        assert not report["hero_buildings"]["stale"]
+
+    fc["features"][0]["geometry"]["coordinates"][0][0][1][0] += 1
+    report = {}
+    assert not HB.plan(REGION, [override], fc, origin, lambda e, n: 142.3, report)
+    assert "footprint_changed" in report["hero_buildings"]["stale"][0]["why"]
+
+
+def test_radule_shipping_lods(site):
+    _, _, _, glb, meta = site
+    raw = glb.read_bytes()
+    magic, version, file_size, header_len, kind = struct.unpack_from("<4sIIII", raw)
+    assert (magic, version, file_size, kind) == (b"glTF", 2, len(raw), 0x4E4F534A)
+    doc = json.loads(raw[20:20 + header_len])
+    accessors = doc["accessors"]
+    assert [n["name"] for n in doc["nodes"]] == [PROTOTYPE, PROTOTYPE + ".lod1"]
+    counts = []
+    for mesh in doc["meshes"]:
+        counts.append(sum(accessors[p["indices"]]["count"] // 3 for p in mesh["primitives"]))
+        for p in mesh["primitives"]:
+            at = p["attributes"]
+            assert {"POSITION", "NORMAL", "TEXCOORD_0"} <= at.keys()
+            assert doc["materials"][p["material"]]["name"] in M
+        assert max(accessors[p["attributes"]["POSITION"]]["max"][1] for p in mesh["primitives"]) == pytest.approx(33.225, abs=0.03)
+    assert 0 < counts[1] < counts[0] <= 15000 and counts[1] <= 3000
+    assert counts == meta["tris"]
+    assert instance_ends(PROTOTYPE, len(counts)) == ([70.0, 20000.0], False)

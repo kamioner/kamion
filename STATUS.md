@@ -896,3 +896,6 @@ Następny krok: blender -b --factory-startup --python-exit-code 1 -P tools/blend
 
 Generator Blendera i override s8-09 gotowe. Wariant instancji kotwiczonej do terenu zapisuje LOD0/LOD1 i sprawdza aktualny obrys oraz metadane GLB. Pierwsze rendery odsłoniły ucięty szczyt dzwonnicy, więc rozszerzono kadr i poprawiono cokół oraz dach latarni.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_radule_church.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_hero_building.py
+
+Dodano test dla osadzenia na dwóch poziomach NMT, zachowania kolizji, odrzucenia zmienionego obrysu oraz kontraktu GLB. Dostosowano test istniejących polityk LOD do dowolnej liczby progów. Na lokalnym NMT kościół zakotwiczył się na 143,497 m, a baseline z BM ma 4790/366 trójkątów. Zapisano rejestr licencji i dopisek ADR 0070.
+Następny krok: blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_radule_church.py -- --qa artifacts/codex-hero-raduly-s25/blender
