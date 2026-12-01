@@ -5,19 +5,13 @@ import csv
 import hashlib
 import json
 import math
-import pickle
 import sys
-from collections import defaultdict
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import Patch, Rectangle
 import networkx as nx
 import osmium
 from pyproj import Transformer
-from shapely.geometry import LineString, Point, box
+from shapely.geometry import LineString, Point
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/worldgen"))
@@ -35,7 +29,6 @@ ROAD_CLASSES = {"motorway", "trunk", "primary", "secondary", "tertiary",
                 "unclassified", "residential", "service"}
 LIMITS = ("hgv", "maxweight", "maxgvweightrating", "maxaxleload", "maxheight",
           "maxlength", "maxwidth", "access", "motor_vehicle", "vehicle")
-COLORS = {"S19": "#006e61", "S8": "#8e5700", "DK19N": "#225499", "DK19S": "#a02244"}
 ROUTES = {
     # Points are WGS84 lon/lat and snap only to the route reference or named connector.
     "S19": ("S19", [(22.985, 53.161, "S8"), (22.995, 53.192, "S19"),
@@ -274,14 +267,11 @@ def evaluate(ways, nodes, context, tiles, ref, pins, code):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    assert hashlib.file_digest(PBF.open("rb"), "sha256").hexdigest() == SHA
+    with PBF.open("rb") as file:
+        if hashlib.file_digest(file, "sha256").hexdigest() != SHA:
+            raise ValueError(f"Unexpected PBF checksum: {PBF.name}")
     print("Reading PBF", flush=True)
-    local_dump = OUT / "scratch-osm.pkl"
-    if local_dump.exists():
-        ways, nodes, context = pickle.loads(local_dump.read_bytes())
-    else:
-        ways, nodes, context = load()
-        local_dump.write_bytes(pickle.dumps((ways, nodes, context)))
+    ways, nodes, context = load()
     tiles = existing_tiles()
     routes = {}
     for code, (ref, pins) in ROUTES.items():

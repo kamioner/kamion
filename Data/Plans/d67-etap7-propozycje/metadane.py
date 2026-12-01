@@ -21,9 +21,8 @@ PACKAGES = {
 COUNTIES = {
     "2002": (23.00, 53.21),     # białostocki
     "2003": (23.27, 52.86),     # bielski
-    "2007": (22.36, 53.15),     # łomżyński
     "2011": (23.50, 53.40),     # sokólski
-    "2013": (22.58, 53.09),     # wysokomazowiecki
+    "2013": (22.65948, 53.11229),     # wysokomazowiecki
     "2014": (22.29, 53.02),     # zambrowski
     "2061": (23.17, 53.12),     # Białystok
 }

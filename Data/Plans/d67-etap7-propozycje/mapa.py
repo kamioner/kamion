@@ -1,12 +1,15 @@
 """Draw the planning map and generate the non-executable stage 7 queue."""
 import csv
 import json
-from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.patheffects as effects
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch, Rectangle
 from matplotlib.lines import Line2D
 
-from pomiar import COLORS, FWD, OUT, PLAN, ROOT, T, Patch, Rectangle, bounds, existing_tiles, plt
+from pomiar import FWD, OUT, PLAN, ROOT, T, bounds, existing_tiles
 
 TITLES = {
     "S19": "7 · S19: Białystok Zachód – Krynice",
@@ -14,6 +17,7 @@ TITLES = {
     "DK19N": "9 · DK19: Wasilków – Sokółka",
     "DK19S": "Rezerwa · DK19/S19: Dojlidy – Bielsk Podlaski",
 }
+COLORS = {"S19": "#006e61", "S8": "#8e5700", "DK19N": "#225499", "DK19S": "#a02244"}
 BACKGROUND = "#f4f3ee"
 INK = "#263237"
 PLACES = (
@@ -32,6 +36,7 @@ PLACES = (
     ("Suchowola", 23.105, 53.579, (7, 5)),
     ("Korycin", 23.093, 53.392, (6, 5)),
 )
+
 def display_grid(ax, old_tiles, routes):
     for ij, entries in old_tiles.items():
         stages = [stage for _, stage in entries if stage is not None]

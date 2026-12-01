@@ -1213,5 +1213,9 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/pomiar.py`.
 
 ## codex-roads-etap7-s25 · pomiar czterech tras
-- OSM 261108 i siatka ADR 0203 dały 2 / 23 / 21 / 31 nowych komórek w kolejności S19, S8, DK19 N i DK19 S/S19. Potwierdzono publikację WFS GUGiK i odczytano arkusze dla obu kierunków.
+- OSM 261108 i siatka ADR 0203 dały 2 / 23 / 21 / 32 nowych komórek w kolejności S19, S8, DK19 N i DK19 S/S19. Potwierdzono publikację WFS GUGiK i odczytano arkusze dla obu kierunków.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/mapa.py`, potem porównanie szwów S19 z grafami kotwic.
+
+## codex-roads-etap7-s25 · preflight i dokumenty
+- W Dobrzyniewie brak obu jezdni na szwach dk65-05/06 z powodu nadpisań D65. Opisano cztery korytarze, przygotowano kolejkę 2 nowych kafli i sekcję dla właściciela. WFS pokrywa wszystkie komórki z 2025 r., a WMS potwierdził paczki sześciu powiatów. Bramki GIS: 69 PASS.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/pomiar.py`, potem ponowny zapis mapy, kontrola wyników i kopia dowodów.

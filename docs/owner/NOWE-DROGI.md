@@ -18,3 +18,18 @@ Obecna sieć ma **54 kafle**. Każdy kwadrat na mapie to fragment świata o boku
 ¹ **Łącznie około 10–24 godzin pracy generatora mapy** (WORKING_VALUE). Szacunki pochodzą z wcześniejszych prób budowy podobnych dróg. Dla fal 20 i 24 przeliczono czas dłuższych wariantów proporcjonalnie do liczby nowych kafli. Import do gry, poprawki i jazdy kontrolne wymagają osobnego czasu. Podane długości tras obejmują także wspólne odcinki.
 
 [Plany tras i pomiary](../../Data/Plans/) · [Ograniczenia mostu w Tykocinie](../adr/0307-most-tykocin-znaki-b16-b18-ostrzezenie-gps-hud.md)
+
+## Propozycje dalej
+
+![Zielony łącznik domyka trasę z S8 na DK65. Kolejne trasy prowadzą do Zambrowa i Sokółki. Przerywana linia prowadzi do Bielska Podlaskiego.](kolejne-drogi.png)
+
+| Etap | Gdzie pojedziemy | Co trzeba przygotować |
+|---|---|---|
+| **7** | **S19 z S8 do Krynic**, ok. 13 km z łącznicami. Krótszy dojazd z zachodnich magazynów na drogę do Knyszyna i Grajewa. | Dwa nowe kafle. W Dobrzyniewie trzeba odtworzyć otwarte już jezdnie i sprawdzić styk ze starą drogą. |
+| **8** | **S8 z Jeżewa do Zambrowa**, ok. 36 km. Dłuższy kurs z paletami do zakładu lub magazynu. | 23 nowe kafle. Sprawdzić ciągłość obu jezdni na mostach oraz wjazd na plac dostawy. |
+| **9** | **DK19 z Wasilkowa do Sokółki**, ok. 32 km. Dostawa do zakładu albo przeładunek w pobliżu kolei. | 21 nowych kafli. Sprawdzić wiadukt, przejazdy kolejowe i bramę dostawy. |
+| **Rezerwa** | **Dojlidy – Zabłudów – Bielsk Podlaski**, ok. 50 km i 32 nowe kafle. Dojazd do obwodnicy Bielska. | Tranzyt powyżej 3,5 t omija stary przejazd przez Dojlidy ulicą Kuronia. Przed dodaniem kursu trzeba potwierdzić oznakowanie i nośność mostu na Narwi. |
+
+Jeśli aktualizacja Dobrzyniewa poczeka, można zacząć od S8 do Zambrowa. Dla wszystkich czterech tras Geoportal wskazuje dostępne dane terenu i zdjęcia lotnicze. Dane z okolic budowy S19 są starsze od otwarcia nowych jezdni.
+
+[Pomiar, źródła i szkic kolejki](../../Data/Plans/d67-etap7-propozycje/PROPOZYCJE.md)
