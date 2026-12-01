@@ -88,3 +88,17 @@ maksymalna rozpiętość pionowa). Ratchet dla ścian terenu zachowuje progi z d
 Stopa lica uwzględnia też teren między stacjami uproszczonego obrzeża. Generator sprawdza przecięcia odcinka
 z krawędziami siatki 1 m i obiema możliwymi przekątnymi terenu Fine. Maksymalnym niedoborem zagłębienia obniża
 stopę na obu końcach odcinka, zachowując wspólne wierzchołki sąsiednich lic i dotychczasową liczbę trójkątów.
+
+## Dopisek DW669 po fali 19
+
+Próbki z kadrów `route-s1834`, `route-s1427`, `route-s0525` i `route-s0875` trafiają odpowiednio
+w strome trójkąty chodnika, lica murów z OSM oraz w teren sięgający przed lico. Korekta wykopu działa na
+źródłach wskazanych w `overrides.yaml` przez `kind: road_cutting`.
+
+- Chodnik i DDR korzystają ze wspólnej ograniczonej wysokościowo siatki 1 m. Nawierzchnia i jej kolizja
+  są dzielone wzdłuż krawędzi i przekątnych siatki, a obrzeże korzysta z tych samych wysokości. Limit
+  0,5 m na metr w każdej osi daje maksymalny kąt 35,27° na płaszczyznach tej siatki (`WORKING_VALUE`).
+- U stopy muru teren jest obniżany do ciągłej ławy wyprowadzonej z niższej strony wykopu. Ograniczona
+  obwiednia wysokości przechodzi w NMT, zachowując węzły nawierzchni, zabudowy i pomostów.
+- Lica używają betonu `retaining_wall_cast` z ADR 0338 z UV0 w metrach i UV1 dla zacieków. Na stromych
+  fasetach terenu shader miesza trzy rzuty albedo w metrach, ważone normalną fasety.

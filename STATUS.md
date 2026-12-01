@@ -1187,3 +1187,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-dw669-wall-s25 · diagnoza archiwum fali 19
 - Obejrzano kadry High clear i overcast. Promienie do istniejących GLB przecinają ostre fragmenty `paved/sidewalk_paving` (62–66°), szare lica `furniture/concrete_wall` i skarpę `terrain_lod0/terrain_grass` (do 81° w próbie).
 - Następny krok: `rg -n 'def paved_heights|def retaining|def conform' tools/worldgen` i korekta przejść między tymi powierzchniami.
+
+## codex-dw669-wall-s25 · korekta generatora
+- Dodano stopę muru i siatkę wysokości chodnika/DDR dla jawnych źródeł DW669; beton ADR 0338 z UV w metrach; rzut triplanarny albedo dla stromego terenu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_dw669_cuttings.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

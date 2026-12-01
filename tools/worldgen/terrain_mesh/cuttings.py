@@ -1,0 +1,81 @@
+"""Local grading for mapped retaining walls and paths in road cuttings."""
+
+import numpy as np
+from scipy import ndimage
+from scipy.spatial import cKDTree
+from shapely import LineString
+
+from .chunks import sample_surface
+
+# WORKING_VALUE: 0.5 m per axis metre bounds NW–SE facets at atan(sqrt(2)/2).
+GRADE_PER_AXIS = 0.5
+GRADE_REACH_M = 24
+# The 2 m near terrain can triangulate across a wall from either diagonal.
+WALL_BERM_M = 2 * np.sqrt(2)
+
+
+def lower_envelope(z):
+    """Largest grid below z with adjacent heights at most GRADE_PER_AXIS apart."""
+    out = np.asarray(z, dtype=float).copy()
+    for axis in (0, 1):
+        x = out if axis == 1 else out.T
+        run = GRADE_PER_AXIS * np.arange(x.shape[1])
+        x[:] = np.minimum(np.minimum.accumulate(x - run, axis=1) + run,
+                          np.minimum.accumulate((x + run)[:, ::-1], axis=1)[:, ::-1] - run)
+    return out
+
+
+def window(hf, bounds, pad):
+    west, south, east, north = bounds
+    j0 = max(0, int(np.floor(hf.y1 - north - pad)))
+    i0 = max(0, int(np.floor(west - hf.x0 - pad)))
+    j1 = min(hf.z.shape[0], int(np.ceil(hf.y1 - south + pad)) + 1)
+    i1 = min(hf.z.shape[1], int(np.ceil(east - hf.x0 + pad)) + 1)
+    return np.s_[j0:j1, i0:i1], hf.x0 + i0, hf.y1 - j0
+
+
+def plane_sampler(z, e0, n0):
+    def sample(e, n):
+        return sample_surface(z, e0, n0, e, n)
+    return sample
+
+
+def path_grades(hf, paved, source_ids, heights):
+    """Use one continuous heightfield for both pavement triangles and edge strips."""
+    items = [item for item in paved if item["id"].rsplit("#", 1)[0] in source_ids]
+    if not items:
+        return {}
+    bounds = np.array([item["poly"].bounds for item in items])
+    sub, e0, n0 = window(hf, (*bounds[:, :2].min(axis=0), *bounds[:, 2:].max(axis=0)), GRADE_REACH_M)
+    grade = (sub, e0, n0, lower_envelope(heights[sub]))
+    return {item["id"]: grade for item in items}
+
+
+def grade_wall_toes(z, hf, parts, protected, surface):
+    """Keep 1–2 m terrain triangles meeting the wall on a low, continuous berm.
+
+    Sample both sides before grading so adjacent runs cannot progressively lower
+    one another. The high bank resumes behind the wall as the envelope meets NMT.
+    """
+    out = z.copy()
+    for P in parts:
+        line = LineString(P)
+        sub, e0, n0 = window(hf, line.bounds, GRADE_REACH_M)
+        ht = out[sub]
+        tangent = np.gradient(P, axis=0)
+        length = np.linalg.norm(tangent, axis=1)
+        nrm = np.column_stack([-tangent[:, 1], tangent[:, 0]]) / np.maximum(length[:, None], 1e-9)
+        a = surface(*(P + nrm * 3.0).T)
+        b = surface(*(P - nrm * 3.0).T)
+        low = ndimage.gaussian_filter1d(np.minimum(a, b), 2.0, mode="nearest")
+        jj, ii = np.indices(ht.shape)
+        xy = np.column_stack([(e0 + ii).ravel(), (n0 - jj).ravel()])
+        dist, k = cKDTree(P).query(xy)
+        dist, k = dist.reshape(ht.shape), k.reshape(ht.shape)
+        seed = np.where(dist <= WALL_BERM_M, low[k], np.inf)
+        target = np.minimum(ht, lower_envelope(np.minimum(z[sub], seed)))
+        # Taper the ends so the transition at a wall run or a protected crossing
+        # joins the existing cutting farther away.
+        blend = np.clip((GRADE_REACH_M - dist) / 4.0, 0.0, 1.0)
+        ht[:] = np.where(protected[sub], ht, ht + blend * (target - ht))
+    return out

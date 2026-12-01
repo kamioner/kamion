@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+from types import SimpleNamespace
 
 import numpy as np
 import shapely
@@ -15,6 +16,7 @@ from roads import pipeline
 from roads import standards as S
 from terrain_mesh import conform as CF
 from terrain_mesh import chunks as CH
+from terrain_mesh import cuttings as CT
 
 from . import buildings_mesh as BM
 from . import forest_chm as FCH
@@ -172,7 +174,20 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     plot_plan = getattr(w, "plot_plan", None) or plan_plots(w, rid, blds)
     plot_paved = PLT.paved_items(plot_plan, roads_poly, bpoly, paved)
     pmask = PV.rasterize_polys([p["poly"] for p in paved + plot_paved], hf) & ~rmask
-    pz = PV.paved_heights(hf, road_z, rmask, pmask)
+    cuttings = [o for o in overrides if o.get("kind") == "road_cutting"]
+    wall_ids = {int(i) for o in cuttings for i in o.get("retaining_osm_ways", [])}
+    path_ids = {i for o in cuttings for i in o.get("paved_sources", [])}
+    pz = PV.paved_heights(hf, road_z, rmask, None if path_ids else pmask)
+    path_grades = CT.path_grades(hf, paved, path_ids, pz)
+    if path_ids:
+        pz = np.where(pmask, pz, np.nan)
+    if path_grades:
+        sub, e0, n0, field = next(iter(path_grades.values()))
+        local_grid = SimpleNamespace(z=field, x0=e0, y1=n0)
+        polys = [item["poly"] for item in paved if item["id"] in path_grades]
+        nodes = PV.rasterize_polys(polys, local_grid) & pmask[sub]
+        local_pz = pz[sub]
+        local_pz[nodes] = field[nodes]
     shapely.prepare(roads_poly)
     rep["cycleways"] = cyc_rep
     # ADR 0124 r2: the ground of the house plots reads the ROAD height on the nodes of the road footprint (the yards
@@ -258,12 +273,25 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if sites:
         log("construction sites", rep["construction_sites"])
 
+    bank = None
+    if wall_ids:
+        original = zc
+        bank = CT.plane_sampler(original, hf.x0, hf.y1)
+        surface = CT.plane_sampler(np.where(mask, zjoin, original), hf.x0, hf.y1)
+        cutting_lin = FU.Lin(w.buf, surface)
+        wall_lines = [cutting_lin.dens(line, 1.0) for i, line in FU.retaining_lines(src, origin)
+                      if i in wall_ids and line.length > 1.0]
+        if wall_lines:
+            zc = CT.grade_wall_toes(original, hf, wall_lines, mask | bmask | deck_mask | site_mask | wkeep, surface)
+        rep["road_cutting"] = {"wall_lines": len(wall_lines), "paved_parts": sorted(path_grades),
+                               "terrain_nodes_lowered": int((zc < original - 0.001).sum())}
+
     # The cycle-path batter toe follows the finished ground mesh, while the pavement follows pz.
     occupied = shapely.union_all([surface_outline, bpoly]) if any(p["mat"] in PV.CYCLE_EDGED for p in paved) else None
     if occupied is not None:
         shapely.prepare(occupied)
     PV.build_meshes(w.buf, paved, np.where(np.isfinite(pz), pz, sm), hf, walls=bpoly.boundary, roads_poly=roads_poly,
-                    ground=zc, occupied=occupied)
+                    ground=zc, occupied=occupied, grades=path_grades)
     if cyc_items:
         CY.paint(w.buf, cyc_items, PV.road_footprint_polygon([p for p in road_parts if p.mat.startswith("road_")]), cyc_rep)
     log("cycleways", {k: v for k, v in cyc_rep.items() if k != "bdot_replaced"})
@@ -329,7 +357,8 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     mg_kits = MG.plan(overrides)                 # ADR 0189: brick gate kits; the rule fence is cut at their walls
     FU.fences(lin, src, origin, shapely.union_all([roads_poly] + HBD.fence_cut(heroes) + MG.fence_cut(mg_kits)), frep,
               styles=FU.fence_styles(overrides), net=w.net,
-              decks=[p for p in w.buf.parts if p.layer == "bridge" and p.mat.startswith("road_")])
+              decks=[p for p in w.buf.parts if p.layer == "bridge" and p.mat.startswith("road_")],
+              cutting_walls=wall_ids, bank=bank)
     CS.fences(lin, sites, roads_poly, rep)          # ADR 0214: temporary site fence facing the road
     def znat(e, n):                              # natural ground (NMT, decks removed): embankment height
         return PV.bilinear(hf.z, hf, np.asarray(e, float), np.asarray(n, float))

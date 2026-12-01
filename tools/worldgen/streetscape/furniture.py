@@ -40,7 +40,7 @@ from shapely.geometry import LineString, Point
 from roads import standards as S
 from roads.network import BRIDGE, MAT_FLUSH_ROAD, MEDIAN_RURAL, RURAL, URBAN, side_params, side_extent
 from roads.geom import dp_keep
-from roads.meshing import bridge_cap_w, bridge_style
+from roads.meshing import bridge_cap_w, bridge_style, grid_tris
 
 from . import facade_atlas as FA
 from . import props as PP
@@ -1657,7 +1657,14 @@ def _fence_top(za, zb):                # panel / concrete fence: posts on the gr
     return np.maximum(za, zb) + S.FENCE_H
 
 
-def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=None):
+def retaining_lines(src, origin):
+    """Local source lines indexed by the same OSM id used in authored overrides."""
+    for f in src["osm"]["ways"]:
+        if f["tags"].get("barrier") == "retaining_wall":
+            yield int(f["osm_way"]), LineString(np.asarray(f["geometry"]["coordinates"], float) - origin)
+
+
+def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=None, cutting_walls=(), bank=None):
     """styles: {osm way id: colour material} of the authored fence_style overrides (fence_styles).
     decks: bridge-layer carriageway parts (low_deck_keepout, ADR 0208)."""
     n = {"panel_m": 0.0, "concrete_m": 0.0, "retaining_m": 0.0, "retaining_on_ramp_wall_m": 0.0}
@@ -1693,7 +1700,10 @@ def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=No
                 n["concrete_m"] += part.length
             else:
                 for sub in cut_by(part, ramp_cut):
-                    retaining(lin, lin.dens(sub, 2.0), key)
+                    if int(f["osm_way"]) in cutting_walls:
+                        cutting_wall(lin, lin.dens(sub.simplify(0.05), 1.0), key, bank)
+                    else:
+                        retaining(lin, lin.dens(sub, 2.0), key)
                     n["retaining_m"] += sub.length
                 n["retaining_on_ramp_wall_m"] += part.length - sum(x.length for x in cut_by(part, ramp_cut))
     for f in src["bdot10k"]["OT_BUUO_L"]:
@@ -1725,6 +1735,54 @@ def retaining(lin, P, key):
     lin.posts("steel_galv", rail, 2.0, 0.05, 0.05, S.RAILING_H, zb=top, src=key + ":railing")
     for zr in (S.RAILING_H - 0.05, 0.55):
         lin.slab("steel_galv", rail, top + zr - 0.03, top + zr + 0.03, 0.05, key + ":railing")
+
+
+def cutting_wall(lin, P, key, bank):
+    """Mapped cutting wall with outward faces and metre UVs on each surface."""
+    segment = np.diff(P, axis=0)
+    span = np.linalg.norm(segment, axis=1)
+    if len(span) == 0:
+        return
+    P = P[np.r_[True, span > 0.001]]
+    segment = np.diff(P, axis=0)
+    span = np.linalg.norm(segment, axis=1)
+    if len(span) == 0:
+        return
+    tangent = segment / span[:, None]
+    join = np.vstack([tangent[0], tangent[:-1] + tangent[1:], tangent[-1]])
+    nrm = np.column_stack([-join[:, 1], join[:, 0]])
+    nrm /= np.maximum(np.linalg.norm(nrm, axis=1)[:, None], 1e-9)
+    # Short rounded corners must not fold the coping or reverse a face.
+    half_width = np.minimum(0.175, 0.24 * np.minimum(np.r_[span[0], span], np.r_[span, span[-1]]))
+    right, left = P - nrm * half_width[:, None], P + nrm * half_width[:, None]
+    foot = np.minimum(lin.z(right), lin.z(left)) - 0.4
+    bank_height = np.maximum(bank(*(P + nrm * 2.0).T), bank(*(P - nrm * 2.0).T))
+    top = np.maximum(bank_height + 0.15, foot + 1.0)
+    mat = "retaining_wall"
+    for face, flip in ((right, False), (left, True)):
+        along = np.r_[0., np.cumsum(np.linalg.norm(np.diff(face, axis=0), axis=1))]
+        h = top - foot
+        vb, vt = np.column_stack([face, foot]), np.column_stack([face, top])
+        V = np.stack([vb, vt], axis=1).reshape(-1, 3)
+        uv = np.column_stack([np.repeat(along, 2), np.stack([np.zeros_like(h), h], axis=1).ravel()])
+        runoff = np.column_stack([uv[:, 0], np.stack([1 + h, np.ones_like(h)], axis=1).ravel()])
+        T = grid_tris(len(P), 2, flip=flip)
+        lin.buf.add("furniture", mat, V, uv, T, src=key, UV1=runoff)
+    cap = np.stack([np.column_stack([left, top]), np.column_stack([right, top])], axis=1).reshape(-1, 3)
+    along = np.r_[0., np.cumsum(np.hypot(span, np.diff(top)))]
+    uv = np.column_stack([np.repeat(along, 2), np.stack([np.zeros_like(half_width), 2 * half_width], axis=1).ravel()])
+    T = grid_tris(len(P), 2, flip=True)
+    # At a hairpin even a short averaged offset can collapse. Keep only the
+    # upward triangles of the coping; the vertical faces have their own winding.
+    a, b, c = cap[T]
+    T = T[np.cross(b - a, c - a)[:, 2] > 1e-8]
+    lin.buf.add("furniture", mat, cap, uv, T, src=key)
+    collision = np.stack([np.column_stack([P, foot]), np.column_stack([P, top])], axis=1).reshape(-1, 3)
+    T = grid_tris(len(P), 2)
+    lin.buf.add("collision", "collision_fence", collision, collision[:, :2], np.concatenate([T, T[:, ::-1]]), src=key)
+    lin.posts("steel_galv", P, 2.0, 0.05, 0.05, S.RAILING_H, zb=top, src=key + ":railing")
+    for zr in (S.RAILING_H - 0.05, 0.55):
+        lin.slab("steel_galv", P, top + zr - 0.03, top + zr + 0.03, 0.05, key + ":railing")
 
 
 # ADR 0117 (REVIEW s10-0110 P1-1): the W-beam as the folded sheet it is - 310 mm high, 83 mm deep, two flat crests and
