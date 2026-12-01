@@ -31,3 +31,7 @@ sources:
 rebuild:
 - wgpy.cmd tools/worldgen/ingest.py --region dk65-grajewo-07
 - wgpy.cmd tools/worldgen/build_region.py --region dk65-grajewo-07
+rail:
+  enabled: true
+  sources: Data/Regions/dk65-grajewo-07/generated/rail_sources.json
+  note: OSM railway=rail + railway=level_crossing (ADR 0217)

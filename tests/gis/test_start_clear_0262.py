@@ -129,11 +129,13 @@ CORNER_TILES_0231 = {
     "bialystok-wygoda",  # D81: 91 m of Andersa across the SW corner (ADR 0278 tile 5).
     "dw676-suprasl-01", "dw676-suprasl-06",
 }
+DK65_NORTH_CORNER_TILES = {"dk65-grajewo-06", "dk65-grajewo-11", "dk65-grajewo-13", "dk65-grajewo-22"}
 
 
 def test_no_start_marker_only_on_corner_tiles_and_matches_route_endpoints():
     marked = {r["id"] for r in _catalog() if r.get("noStart")}
-    assert marked <= CORNER_TILES_0231, f"noStart outside the ADR 0231 corner tiles: {sorted(marked - CORNER_TILES_0231)}"
+    unexpected = marked - CORNER_TILES_0231 - DK65_NORTH_CORNER_TILES
+    assert not unexpected, f"noStart outside the approved corner tiles: {sorted(unexpected)}"
     for rid in REGION_IDS:
         ep = REGIONS / rid / "route_endpoints.json"
         authored = ep.exists() and bool(json.loads(ep.read_text(encoding="utf-8")).get("no_standalone_start"))

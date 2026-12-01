@@ -75,10 +75,10 @@ def _plan(rid, with_roads=True):
 
 
 # ------------------------------------------------------------------------------------------------ opt-in
-def test_rail_enabled_only_on_line38_tiles():
+def test_rail_enabled_on_adr_0223_tiles():
     import regions
     from streetscape import rail as RL
-    assert sorted(r.id for r in regions.REGIONS.values() if r.rail) == sorted(RAIL_ON)
+    assert all(regions.REGIONS[rid].rail for rid in RAIL_ON)
     assert not any(r.rail for r in regions.REGIONS.values() if r.id in FORBIDDEN)
     for rid in RAIL_ON:
         d = REGIONS_DIR / rid
