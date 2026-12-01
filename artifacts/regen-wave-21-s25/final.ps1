@@ -21,4 +21,6 @@ $report = Get-Content "$evidenceDir/seams.json" -Raw | ConvertFrom-Json
 if ($report.main.summary.fail_rows -ne 0) { throw "Niezaliczone szwy. Sprawdź $evidenceDir/seams.md." }
 Invoke-WaveStep 'budżety' $python @('-m','pytest','-q','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py') $log
 foreach ($id in $route) { Render-Tile $id after }
-Invoke-WaveStep 'ciągłość korytarzy' $python @("$package/check-corridors.py") $log
+foreach ($wave in 19,20,21) {
+    Invoke-WaveStep "ciągłość korytarzy fali $wave" $python @("$package/../regen-wave-$wave-s25/check-corridors.py") $log
+}
