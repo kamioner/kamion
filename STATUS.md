@@ -1315,3 +1315,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration-s25 · testy zmian źródłowych
 - 194 PASS w 14 min 28 s, w tym 69 PASS dla czterech bramek. Zebrano 3849 przypadków pełnego GIS. Przebieg integracji wyłącza test idempotencji zapisujący kafel.
 - Następny krok: Get-Content artifacts/codex-gen-integration-s25/pytest-gis.txt -Tail 35
+
+## codex-gen-integration-s25 · kontrakt czytania grafu
+- Pełny GIS wykrył niesklasyfikowany odczyt OSM w audycie Moniek. Rejestr i ADR 0274 wskazują graf surowy, bo próba porównuje źródłowe NMT w punkcie przecięcia osi OSM z granicą.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_effective_graph_readers.py
