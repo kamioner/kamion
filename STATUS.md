@@ -806,3 +806,5 @@ Fale 19–22 sprawdzają trasę przed generacją geometrii wspólną funkcją bu
 Następny krok: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-route-conn-s25
 Odtworzono błąd na dawnych via: bramka zwraca 1, po korekcie 0. Zapisano powtarzalny audyt 14 tras.
 Następny krok: Get-Content artifacts/codex-route-conn-s25/world.log -Tail 10
+Prywatny build_world --context Bacieczek zakończony kodem 0, 1755 s. Slot zwolniony.
+Następny krok: wgpy.cmd -m pytest -q tests/gis/test_d67_etap1.py tests/gis/test_budget_0221.py
