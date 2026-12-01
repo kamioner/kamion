@@ -1199,3 +1199,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-catalog-budget-s25 · pochodzenie limitu
 - Historia testu pokazuje 21 → 39 → 54 lub 42 → 57 po połączeniu dwóch gałęzi rozbudowy. ADR 0229 definiuje kompletność katalogu przez dane tras. ADR 0266 i 0309 opisują osobne budżety playera i streamingu.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_start_clear_0262.py::test_catalog_has_all_regions`, potem pomiar zbiorów katalogu i konfiguracji etapów.
+
+## codex-catalog-budget-s25 · kontrakt kompletności
+- Odtworzono FAIL 68 > 57. Katalog ma 68 unikalnych ID i 68 odpowiadających tras. Etapy 2–6 dodają 82 ID netto, do 150 z 151 definicji. Eksporter w trybie --check zwrócił 0.
+- Test ADR 0262 sprawdza teraz unikalność i zgodność ID z trasami. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_start_clear_0262.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
