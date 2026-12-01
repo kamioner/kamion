@@ -2459,7 +2459,7 @@ def drive_mat(plot):
 
 def _crossing_edging(buf, poly, V, T, a, carriage, src, mat=DRIVE_MAT, zf=None, apron=None):
     """Sides of a verge crossing (boundary runs parallel to the crossing axis `a`), stopped CROSS_EDGE_ROAD_CLEAR_M short
-    of the carriageway; heights from the nearest crossing vertex. Block paving: concrete edging (top EDGING_H over the
+    of the carriageway; heights from the crossing boundary. Block paving: concrete edging (top EDGING_H over the
     paving, EDGING_W wide) whose outer face runs down to the ground (the crossing ramps over a filled ditch: a culvert
     head instead of a slab edge in the air). Gravel: a battered gravel skirt to the ground (1 : 1.5). UV0 = (metres
     along, metres down) so the faces carry the texture at its scale. apron: the plot's paved drive - no side where the
@@ -2485,10 +2485,9 @@ def _crossing_edging(buf, poly, V, T, a, carriage, src, mat=DRIVE_MAT, zf=None, 
             continue
         order = np.argsort(ss[side])
         s0 = np.clip(ss[side][order], 0, L)
-        nsub = max(1, int(math.ceil(L / 0.5)))
         # Include the surface's actual boundary breaks. Using a nearest 2-D vertex
         # copied heights from the inside of the strip, producing blocks along its edge.
-        sa = np.unique(np.concatenate([s0, np.linspace(0, L, nsub + 1)]))
+        sa = np.unique(s0) if len(T) else np.linspace(0, L, max(1, int(math.ceil(L / 0.5))) + 1)
         P = p0 + sa[:, None] * d
         keep = shapely.distance(shapely.points(P), carriage) > CROSS_EDGE_ROAD_CLEAR_M
         if apron is not None and not apron.is_empty:      # r3: not where the apron lies beside the side (seam)
@@ -2692,7 +2691,8 @@ def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carria
             side = np.array([-a_ax[1], a_ax[0]])
             offsets = (P - o_ax) @ side
             starts = o_ax + offsets[:, None] * side
-            lines = shapely.linestrings(starts[:, None, :] + np.array([un.min() - 0.1, un.max() + 0.1])[None, :, None] * a_ax)
+            ends = np.array([un.min() - 0.1, un.max() + 0.1])
+            lines = shapely.linestrings(starts[:, None, :] + ends[None, :, None] * a_ax)
             for i, cut in enumerate(shapely.intersection(lines, poly)):
                 xy = shapely.get_coordinates(cut)
                 if len(xy) < 2 or distance[i] <= 0.03:
@@ -2706,6 +2706,8 @@ def _verge_overlay(buf, plot, surf_top, src_id, zf=None, roads_poly=None, carria
                     apron = paving_zf(starts[i] + u0 * a_ax)
                     t = np.clip((un[i] - u0) / (u1 - u0), 0.0, 1.0)
                     Z[i] = max(Z[i], (1 - t) * apron + t * (road_end + 0.003))
+                    if ground_zf is not None and not on_road[i]:
+                        Z[i] = max(Z[i], ground_zf(P[i]) + 0.02)
         V = np.column_stack([P, Z])
         if dbg:
             zt = np.array([zf(p_) for p_ in P])

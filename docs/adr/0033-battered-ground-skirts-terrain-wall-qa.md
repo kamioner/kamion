@@ -88,3 +88,18 @@ maksymalna rozpiętość pionowa). Ratchet dla ścian terenu zachowuje progi z d
 Stopa lica uwzględnia też teren między stacjami uproszczonego obrzeża. Generator sprawdza przecięcia odcinka
 z krawędziami siatki 1 m i obiema możliwymi przekątnymi terenu Fine. Maksymalnym niedoborem zagłębienia obniża
 stopę na obu końcach odcinka, zachowując wspólne wierzchołki sąsiednich lic i dotychczasową liczbę trójkątów.
+
+## Dopisek po fali 19 (S25): lokalne korekty łat terenu
+
+NMT pod S8 zachował strome ślady przebiegu powierzchni przy przyczółkach, a przy rondzie w s8-12 sam zawierał uskok
+pola. W tych miejscach i przy DDR w Bacieczkach `kind: terrain_grade` określa obrys pełnej korekty w lokalnym E/N,
+`sigma_m` filtru Gaussa i `feather_m` strefy wygaszenia smoothstep. Parametry mają status WORKING_VALUE. Maska drogi,
+pavingu, budynków i ramp oporowych zachowuje rzędne. Wygaszenie przy tej masce chroni otoczenie krawędzi. W pasie
+pod pomostem obowiązuje dotychczasowe ograniczenie do spodu konstrukcji. Opcjonalne `paving: true` wygładza też
+siatkę wysokości dla osobnych nawierzchni w obrysie, przed dopasowaniem terenu do nich. Klasy i geometria granic upraw
+pochodzą dalej z istniejącej mozaiki.
+
+Ruralny zjazd przez pobocze kontroluje zapadnięcia względem profilu pomiędzy rzędną pobocza przy jezdni a siatką
+wysokości płyty za poboczem. Obrzeże używa stacji z brzegu trójkątów kostki i kończy się przed jezdnią oraz na styku z
+płytą. Dno obrzeża dochodzi do widocznego terenu. Wolny terminal W-beam ma płynne przejście w profil belki,
+z korektą wysokości gruntu z próbki u jego końca (ADR 0159).
