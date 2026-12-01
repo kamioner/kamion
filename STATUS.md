@@ -808,3 +808,5 @@ Odtworzono błąd na dawnych via: bramka zwraca 1, po korekcie 0. Zapisano powta
 Następny krok: Get-Content artifacts/codex-route-conn-s25/world.log -Tail 10
 Prywatny build_world --context Bacieczek zakończony kodem 0, 1755 s. Slot zwolniony.
 Następny krok: wgpy.cmd -m pytest -q tests/gis/test_d67_etap1.py tests/gis/test_budget_0221.py
+Testy etapów 1–6, budżetów i tras: 148/148. Raport i dowody w artifacts/codex-route-conn-s25.
+Następny krok lidera po integracji: pwsh artifacts/regen-wave-19-s25/chain.ps1
