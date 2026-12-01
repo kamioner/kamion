@@ -1307,3 +1307,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration-s25 · regresja po scaleniu
 - Test wygładzania DDR obejmuje pełną siatkę wysokości przekazywaną do ogranicznika skarp. Pełne zbieranie GIS z wyłączeniem testu zapisującego produkty w drzewie danych.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis --deselect=tests/gis/test_build_idempotence.py::test_build_twice_same_hashes
+
+## codex-gen-integration-s25 · audyt i kolejka redo
+- Po scaleniu: 979 → 0 NoData w Mońkach, 4 198 401 skończonych wysokości przed zapisem. Obejrzano archiwum High w obu pogodach i porównania modeli. Kolejka 57 kafli z 68 manifestów, po fali 20 do ponownego odczytu DW678.
+- Następny krok: Get-Content artifacts/codex-gen-integration-s25/pytest-gis.txt -Tail 30; uzupełnić WYNIKI.md o wynik testów.
