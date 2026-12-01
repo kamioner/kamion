@@ -815,3 +815,4 @@ Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok l
 
 Fala 24 — porównano pakiet 21 i plan etapu 6. Kolejka ma 21 kafli, przejazd 31 wizyt i 30 przejść. Obecny cache.csv jest podsumowaniem bez SHA.
 Następny krok: `Get-Content artifacts/regen-wave-21-s25/chain.ps1` i przygotowanie pakietu DW670.
+Fala 24 — dodano skrypty kolejki, walidację zależności DK65, inwentarza SHA i ciągłości w obu kierunkach. Następny krok: pwsh artifacts/regen-wave-24-s25/prepare.ps1 -WhatIf.
