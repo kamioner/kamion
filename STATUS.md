@@ -917,3 +917,27 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-prg-wave21-s25 · odbiór wejść
 - PRG i paczki 23/23. Budżety 63/63, testy PRG i etapu 3 296/296. Audyt offline nadal zgłasza 10 map CC0 i dwa brakujące arkusze NMT. Raport i dowody w artifacts/codex-prg-wave21-s25.
 - Następny krok lidera po przeniesieniu Data/raw/gugik-wave21, uzupełnieniu wejść i odbiorze fali 20: `pwsh -NoProfile -File artifacts/regen-wave-21-s25/prepare.ps1 -Wave20Accepted`.
+
+## codex-hero-grajewo-s25 · rozpoznanie
+- Kafel docelowy dk65-grajewo-23. Ustalono dwa obrysy BDOT, pomnik po drugiej stronie DK65 oraz przebieg ogrodzenia z bramami. Kafel pozostaje definition_only.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/survey_grajewo.py`.
+
+## codex-hero-grajewo-s25 · pomiary
+- Wycięto obrysy BDOT 651,8 i 41,7 m² oraz ortofoto z siatką EPSG:2180. Domyślne 6 m wariantu regułowego wynika z braku połączenia identyfikatorów BDOT z LoD; wysokości LoD są pomiarami obiektów dopasowanych przestrzennie.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_grajewo_church.py`.
+
+## codex-hero-grajewo-s25 · modele i rejestracja
+- Wyeksportowano trzy GLB. Trójkąty LOD0/1/2 kościoła 2894/856/226, dzwonnicy 745/156, placu 1455/651. Zarejestrowano je z ogrodzeniem próbkowanym z NMT i poligonem nawierzchni w dk65-grajewo-23.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_grajewo.py`.
+
+## codex-hero-grajewo-s25 · próba GIS i kontrola Blender
+- Próba na dwóch arkuszach NMT osadziła 3 prototypy z zachowaniem kolizji. Wariant regułowy ma 3418/514 tris budynków, ogrodzenie hero 1580/368, nawierzchnia 308,94 m² i 80 tris. Po obejrzeniu 16 PNG pogłębiono wnętrze dzwonnicy i dodano arkady na elewacji frontowej.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_grajewo.py`, potem `pwsh tools/blender/world/landmarks/preview-grajewo-unity.ps1`.
+
+## codex-hero-grajewo-s25 · korekta po Unity
+- Unity High PC wyrenderowało 16 PNG. Na pełnym kadrze zauważono odwrócone nakrycia łuków, zbyt refleksyjną blachę iglicy i mało czytelne tarcze zegara. Skorygowano geometrię, materiał i klosze. Podgląd korzysta z jednego WorldInstanceSet, aby licznik obejmował wszystkie modele.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_grajewo.py`, potem `pwsh tools/blender/world/landmarks/preview-grajewo-unity.ps1`.
+
+## codex-hero-grajewo-s25 · odbiór izolowany
+- Obejrzano po 16 PNG z Blendera i Unity High PC (clear i overcast). Ostatecznie 7053/2151 tris razem z płotem i płytą, 226 tris dalekiej sylwetki. 98 testów GIS zielonych, w tym 4 wymagane zestawy. Zwolniono slot i przywrócono QualitySettings.
+- Następny krok lidera po integracji fali 21 pod slotem heavy: `cmd /c scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-23`, potem visual-qa High obu dojazdów.

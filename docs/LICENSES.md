@@ -857,3 +857,7 @@ Tylko dane tekstowe (JSON/MD/CSV), bez obrazów i bez nazw marek (funkcje obiekt
 ### Kościół w Radulach (s8-09)
 
 Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 4.0. Zdjęcia Commons autorstwa Roberta Wielgórskiego (CC BY-SA 3.0) oraz Rakoona (CC0 1.0) i ortofoto GUGiK służą do porównania formy. Model używa istniejących materiałów świata `plaster` i `trapezoid_sheet`. Autorzy zdjęć, licencje i identyfikatory źródeł są w [rejestrze Radul](../art-source/world/landmarks/radule_church/REFERENCJE.md).
+
+### Kościół Trójcy Przenajświętszej i Plac Niepodległości w Grajewie (dk65-grajewo-23)
+
+Źródło danych GUGiK (geoportal.gov.pl). Obrysy BDOT10k 2004 i ortofotomapa oraz NMT to dane udostępniane nieodpłatnie. Wysokości LoD2 pochodzą z danych CC BY 4.0. Pozycja pomnika i linie ogrodzenia pochodzą z OSM, © OpenStreetMap contributors, ODbL 1.0. Zdjęcia Horakvlado (CC BY-SA 3.0 PL i 4.0) i Dubelca (domena publiczna) są referencjami kształtu. Zestawy materiałów współdzielone ze światem i odnośniki do fotografii zawiera [rejestr Grajewa](../art-source/world/landmarks/grajewo_church/REFERENCJE.md).
