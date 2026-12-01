@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import copy
+import csv
 import importlib.util
 import json
 import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 SCRIPT = REPO / "scripts/export-region-catalog.py"
@@ -73,3 +76,68 @@ def test_derived_set_is_regenerated_when_missing_or_stale():
     problems = []
     mod.apply_derived_sets(unchanged, problems)
     assert problems == [] and unchanged == cat
+
+
+def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypatch):
+    mod = _module()
+    path = tmp_path / "region_catalog.json"
+    original = {"regions": [], "sets": []}
+    path.write_text(json.dumps(original), encoding="utf-8")
+    monkeypatch.setattr(mod, "CATALOG", path)
+    monkeypatch.setattr(mod, "REGIONS", tmp_path / "regions")
+    monkeypatch.setattr(mod, "SCENES", tmp_path / "scenes")
+    monkeypatch.setattr(mod, "REPO", tmp_path)
+    monkeypatch.setattr(mod, "DERIVED_SETS", {})
+    mod.REGIONS.mkdir()
+
+    with mod.MENU_TEXT.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == len({row["id"] for row in rows}) == len({row["label"] for row in rows}) == 96
+    expected_sizes = (14, 13, 23, 8, 17, 21)
+    for stage, count in enumerate(expected_sizes, start=1):
+        stage_rows = [row for row in rows if int(row["stage"]) == stage]
+        assert len(stage_rows) == count
+        mocked_transit = stage_rows[0]["id"]
+        last = stage_rows[-1]["id"]
+        before = path.read_bytes()
+        for row in stage_rows:
+            rid = row["id"]
+            scenes = mod.SCENES / rid
+            scenes.mkdir(parents=True)
+            (scenes / f"World_{rid}.unity").touch()
+            if rid != last:
+                (scenes / f"World_{rid}_Tile.unity").touch()
+            folder = mod.REGIONS / rid
+            folder.mkdir()
+            (folder / "roads.graph.json").write_text('{"nodes":[{"id":1,"boundary":true}]}', encoding="utf-8")
+            if rid != last:
+                length = 200 if rid == mocked_transit else 500
+                (folder / "route_start.json").write_text(
+                    json.dumps({"graph_nodes": [1], "length_m": length}), encoding="utf-8")
+        (mod.REGIONS / mocked_transit / "route_endpoints.json").write_text(
+            '{"no_standalone_start":true}', encoding="utf-8")
+
+        args = ["--register-stage", str(stage)]
+        with pytest.raises(SystemExit, match=f"World_{last}_Tile"):
+            mod.main(args)
+        assert path.read_bytes() == before
+        (mod.SCENES / last / f"World_{last}_Tile.unity").touch()
+        with pytest.raises(SystemExit, match="route_start.json"):
+            mod.main(args)
+        assert path.read_bytes() == before
+
+        (mod.REGIONS / last / "route_start.json").write_text('{"graph_nodes":[1],"length_m":500}', encoding="utf-8")
+        assert mod.main(args) == 0
+        after = path.read_bytes()
+        entries = json.loads(after)["regions"][-count:]
+        assert [r["id"] for r in entries] == [r["id"] for r in stage_rows]
+        assert [r["label"] for r in entries] == [r["label"] for r in stage_rows]
+        assert [r["description"] for r in entries] == [r["description"] for r in stage_rows]
+        assert {r["stage"] for r in entries} == {stage}
+        assert {r["group"] for r in entries} == [
+            {"DW669", "S8 i DW671"}, {"DW678"}, {"DK65"}, {"DW676"}, {"DK8"}, {"DW670"}
+        ][stage - 1]
+        assert [r["id"] for r in entries if r.get("noStart")] == [mocked_transit]
+        assert mod.main(args) == 0
+        assert path.read_bytes() == after
+    assert mod.main(["--check"]) == 0

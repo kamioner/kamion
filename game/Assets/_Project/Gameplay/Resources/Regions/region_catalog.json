@@ -1,6 +1,6 @@
 {
   "schema": "truck-sim-pl/region-catalog/1",
-  "note": "ADR 0229. Order = start-menu order (D67 corridor Bialystok -> DK65 -> Knyszyn, then the rest). Labels name streets and places only (no companies). routeLengthM/startS: scripts/export-region-catalog.py.",
+  "note": "ADR 0229. Order = catalog range order (D67 corridor first). Stages 1–6: label/description from Data/Plans/region_menu.authored.csv, stage/group from the queues. Register after scene import with scripts/export-region-catalog.py --register-stage. routeLengthM/startS/noStart come from the route data.",
   "regions": [
     {
       "id": "bialystok-industrial-c",

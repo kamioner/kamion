@@ -54,6 +54,17 @@ trafia do buildu, a menu startowe zna tylko trasy G3-A/G3-B regionu C. Właścic
    polilinia trasy startowej; polilinia jest w scenie (`WorldRoute`) i w `route_start.json`, więc stamtąd bierzemy punkt.
    Wszystko raz na start; pętla jazdy bez zmian (zero alokacji GC).
 
+## Rozszerzenie etapów 1–6
+
+Nazwy i opisy z ręcznie opracowanego pliku `Data/Plans/region_menu.authored.csv` trafiają do katalogu po
+imporcie etapu. Skrypty `catalog.py` fal 19–24 uruchamiają `scripts/export-region-catalog.py --register-stage N`.
+Eksporter porównuje listę z kolejką etapu, sprawdza sceny Low i Tile, odczytuje dane tras i zapisuje pełny katalog.
+Ponowne uruchomienie odświeża teksty z pliku i zachowuje identyfikatory oraz pozycje dotychczasowych wpisów.
+
+Boot wyświetla etap i korytarz nad wyborem odcinka. Górne strzałki zmieniają korytarz, dolne przewijają jego odcinki.
+Wpisy sprzed etapów należą do grupy „Białystok i okolice”. Flaga `noStart` z ADR 0231 wyłącza przycisk startu
+dla odcinka przejazdowego. Odrębny komunikat wskazuje regiony pominięte w danym buildzie.
+
 ## Weryfikacja w chmurze (bez Unity)
 - `RegionSelectTests` (EditMode, 16 testów) skompilowane i uruchomione pod .NET 8 z minimalnymi zaślepkami UnityEngine
   (Vector2/3/4, Mathf, Resources z plików, JsonUtility przez System.Text.Json) razem z prawdziwymi plikami

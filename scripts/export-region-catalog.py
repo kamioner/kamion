@@ -2,6 +2,7 @@
 
     python scripts/export-region-catalog.py            # rewrite routeLengthM / startS from Data/Regions/*/route_start.json
     python scripts/export-region-catalog.py --check    # exit 1 when the catalog is stale or misses a region (CI / review)
+    python scripts/export-region-catalog.py --register-stage 1   # register a complete, imported stage
 
 Catalog: game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json (Resources, loaded by
 Game.Gameplay.RegionCatalog in the Boot menu and read by Game.Editor.Build.RegionBuildList for `-Regions`).
@@ -19,6 +20,7 @@ Standard library only (no uv needed).
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
@@ -26,6 +28,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 CATALOG = REPO / "game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json"
 REGIONS = REPO / "Data/Regions"
+PLANS = REPO / "Data/Plans"
+MENU_TEXT = PLANS / "region_menu.authored.csv"
+SCENES = REPO / "game/Assets/_Generated/World"
 SPAWN_S_M = 12.0       # StartClearance.DefaultStartS: route that starts inside the region
 CLOSURE_SETBACK_M = 60.0   # WorldEdgeBuilder.ClosureSetbackM (ADR 0169): the closure stands at most this far from the edge
 BEHIND_CLOSURE_M = 25.0    # StartClearance.BehindClosureM: tractor origin behind the row (trailer rear end 13.7 m clear) - WORKING_VALUE
@@ -134,11 +139,46 @@ def derived(region_id: str) -> dict:
     return {"routeLengthM": round(length, 2), "startS": round(start, 2)}
 
 
-def main() -> int:
+def register_stage(cat: dict, stage: int) -> None:
+    """Apply the authored menu text in queue order after the whole stage is imported."""
+    with MENU_TEXT.open(encoding="utf-8", newline="") as stream:
+        rows = [row for row in csv.DictReader(stream) if int(row["stage"]) == stage]
+    with (PLANS / f"d67-etap{stage}/queue.csv").open(encoding="utf-8", newline="") as stream:
+        queue = list(csv.DictReader(stream))
+    ids = [row["id"] for row in rows]
+    if not ids or len(ids) != len(set(ids)) or ids != [row["tile"] for row in queue]:
+        raise SystemExit(f"Etap {stage}: region_menu.authored.csv nie odpowiada kolejce")
+
+    fields = {}
+    for row, plan in zip(rows, queue):
+        rid = row["id"]
+        if not row["label"].strip() or not row["description"].strip():
+            raise SystemExit(f"{rid}: brak nazwy lub opisu menu")
+        # RegionScenes.ScenePathFor / TileScenePathFor: the build needs the Low scene and streaming needs its tile.
+        for suffix in ("", "_Tile"):
+            scene = SCENES / rid / f"World_{rid}{suffix}.unity"
+            if not scene.is_file():
+                raise SystemExit(f"{rid}: brak zaimportowanej sceny {scene.name}")
+        group = {"S8W": "S8 i DW671", "DK65 N": "DK65"}.get(plan["chain"], plan["chain"])
+        fields[rid] = dict(label=row["label"], group=group, description=row["description"], stage=stage)
+
+    known = {r["id"]: r for r in cat["regions"]}
+    for rid, metadata in fields.items():
+        if rid not in known:
+            known[rid] = {"id": rid}
+            cat["regions"].append(known[rid])
+        known[rid].update(metadata)
+
+
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true")
-    a = ap.parse_args()
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--register-stage", type=int, choices=range(1, 7))
+    a = ap.parse_args(argv)
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
+    if a.register_stage is not None:
+        register_stage(cat, a.register_stage)
     problems: list[str] = []
     ids = [r["id"] for r in cat["regions"]]
     on_disk = sorted(p.name for p in REGIONS.iterdir() if (p / "route_start.json").exists())
@@ -168,7 +208,13 @@ def main() -> int:
         print(p)
     if a.check:
         return 1 if problems else 0
-    CATALOG.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    data = json.dumps(cat, ensure_ascii=False, indent=2) + "\n"
+    if a.register_stage is None:
+        CATALOG.write_text(data, encoding="utf-8")
+    else:
+        tmp = CATALOG.with_suffix(".tmp")
+        tmp.write_text(data, encoding="utf-8", newline="\n")
+        tmp.replace(CATALOG)
     print(f"wrote {CATALOG.relative_to(REPO)} ({len(ids)} regions)")
     return 0
 

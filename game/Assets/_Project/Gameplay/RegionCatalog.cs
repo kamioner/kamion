@@ -28,6 +28,9 @@ namespace Game.Gameplay
             public string id = "";
             public string label = "";
             public string group = "";
+            public string description = "";
+            public int stage;
+            public string MenuGroup => stage > 0 ? $"Etap {stage} · {group}" : "";
             /// <summary>Length of the start route (route_start.json length_m) [m]; 0 = unknown.</summary>
             public float routeLengthM;
             /// <summary>Spawn distance along the start route [m]; &lt; 0 = <see cref="RegionStart.DefaultStartS"/>.</summary>

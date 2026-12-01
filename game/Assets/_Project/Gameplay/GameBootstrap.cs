@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Linq;
 using Game.Controls;
 using Game.Core;
 using Game.Platform;
@@ -230,20 +231,21 @@ namespace Game.Gameplay
             var list = new System.Collections.Generic.List<BootRegionChoice>();
             if (catalog == null) return list;
             var ci = CultureInfo.InvariantCulture;
-            foreach (var r in catalog.regions)
+            var ordered = catalog.regions.OrderBy(r => r.stage).GroupBy(r => r.MenuGroup).SelectMany(group => group);
+            foreach (var r in ordered)
             {
                 string id = r.id, label = r.label;
                 bool inBuild = Application.CanStreamedLevelBeLoaded(RegionScenes.SceneNameFor(id));
                 float s = RegionStart.ClampStartS(r.startS, r.routeLengthM);
                 string km = (r.routeLengthM / 1000f).ToString("0.0", ci).Replace('.', ',');
-                string detail = r.noStart ? $"{r.group} · odcinek przejazdowy ({km} km)"
-                              : inBuild ? $"{r.group} · trasa {km} km · start na początku" : $"{r.group} · brak w tej wersji";
+                string place = string.IsNullOrEmpty(r.description) ? r.group : r.description;
+                string detail = inBuild ? $"{place} · {km} km" : place;
                 // ADR 0231 §5a: a corner tile has no start behind its entry closure - listed, but not selectable
-                list.Add(new BootRegionChoice(id, label, detail, inBuild && !r.noStart, () =>
+                list.Add(new BootRegionChoice(id, label, detail, inBuild, () =>
                 {
                     StartRequest.SetRegion("region " + id, id, s, options.LightingId);
                     SceneManager.LoadScene(RegionSceneForTier(id));
-                }));
+                }, r.MenuGroup, noStart: inBuild && r.noStart));
             }
             return list;
         }
