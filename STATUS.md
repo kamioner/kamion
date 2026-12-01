@@ -997,3 +997,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · szczyty i latarnie cerkwi
 - Kadr z dziedzińca wyszczególnił styki narożnych hełmów. Wprowadzono dokładne obrysy ich nasad z LoD2 i podział cegła/tynk na szczytach. Monaster z murami ma 10 313 / 3 300 / 314 tris.
 - Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` po odtworzeniu GLB podglądu przez `preview_suprasl.py`.
+
+## codex-hero-suprasl-s25 · odbiór obrazu
+- Unity High PC wyrenderowało 20 PNG, pięć kamer przed i po dla clear i overcast. Sprawdzono zamknięte nasady hełmów, prześwit osi mostu i ciągłość jezdni. Cofnięto efekt uboczny w QualitySettings.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_suprasl_hero.py tests/gis/test_truss_bridge_0320.py` pod slotem heavy.
