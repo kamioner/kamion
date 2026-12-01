@@ -824,3 +824,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 GUGiK etap 5: rejestry po weryfikacji SHA-256 i CRC. Cache wiąże 33 NMT i 33 ORTO z plikami, lokalne 140/140 wpisów arkuszy i 120/120 wpisów paczek.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap5-s25/audit.py
+
+GUGiK etap 5: audyt 17/17 bez luk przed naprawą; 21 testów etapu i 63 budżetowe PASS. Raport i dowody w artifacts/codex-gugik-etap5-s25.
+Następny krok lidera: git diff --stat d15187556^..codex-gugik-etap5-s25
