@@ -160,3 +160,31 @@ def test_materials_and_island(qa):
     assert 0.30 <= lum <= 0.42, lum
     isl = [i for i in qa["plantings"]["islands"] if i["id"].endswith("island1") and i["fill"] == "gravel"]
     assert isl, qa["plantings"]["islands"]
+
+
+def test_osowiec_rail_pair_uses_surveyed_axes_and_has_a_bounded_silhouette():
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from roads import meshing, pipeline
+    from streetscape import rail_bridge_silhouette
+
+    region = "dk65-grajewo-09"
+    origin = pipeline.load_region(region)["origin"]
+    overrides = pipeline.load_overrides(region)
+    world = SimpleNamespace(origin=np.array([origin["x"], origin["y"]]),
+                            buf=meshing.MeshBuf(), net=SimpleNamespace(overrides_applied=[]))
+    row, = rail_bridge_silhouette.apply(world, overrides, lambda e, n: 106.65)
+    spans = row["spans"]
+    assert [s["osm_way"] for s in spans] == ["w1039136843", "w1039136842"]
+    assert [s["length_m"] for s in spans] == pytest.approx([64.32, 63.62], abs=0.02)
+    assert 0 < sum(s["tris"]["buildings"] for s in spans) <= 13000
+    assert 0 < sum(s["tris"]["buildings_low"] for s in spans) <= 800
+    for way, steel in zip(("w1039136843", "w1039136842"), ("truss_steel", "bridge_steel_oxide")):
+        parts = [p for p in world.buf.parts if p.src.endswith(way) and p.mat == steel]
+        assert {p.layer for p in parts} == {"buildings", "buildings_low"}
+        points = np.concatenate([p.V for p in parts])
+        assert np.isfinite(points).all()
+        assert points[:, 2].max() > 119
+    assert world.net.overrides_applied == [{"id": row["id"], "targets": ["w1039136843", "w1039136842"]}]
