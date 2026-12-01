@@ -1,0 +1,103 @@
+{
+  "schema": "truck-sim-pl/cargo-trips/1",
+  "requiredTiles": [
+    "dw669-bacieczki",
+    "dw669-starosielce",
+    "dw669-paderewskiego",
+    "dw669-wiadukt",
+    "s8-06",
+    "s8-07",
+    "s8-08",
+    "s8-09",
+    "s8-10",
+    "s8-11",
+    "s8-12",
+    "dw671-jezewo-01",
+    "dw671-jezewo-02",
+    "dw671-jezewo-03"
+  ],
+  "trips": [
+    {
+      "id": "dw669-palety",
+      "label": "Palety · magazyn Bacieczki → zakład przy węźle Wiadukt",
+      "cargoPreset": "Cargo24t",
+      "surveyAccepted": false,
+      "tiles": [
+        "dw669-bacieczki",
+        "dw669-starosielce",
+        "dw669-paderewskiego",
+        "dw669-wiadukt"
+      ],
+      "goalTile": "dw669-wiadukt",
+      "joins": []
+    },
+    {
+      "id": "jezewo-materialy",
+      "label": "Materiały budowlane · baza C → plac na południe od Narwi",
+      "cargoPreset": "Gross40t",
+      "surveyAccepted": false,
+      "tiles": [
+        "bialystok-industrial-c",
+        "bialystok-maczka",
+        "bialystok-kleeberga",
+        "bialystok-knyszynska",
+        "bialystok-porosly",
+        "dk8-s8-jeroniki",
+        "dk65-01",
+        "s8-01",
+        "s8-02",
+        "s8-03",
+        "s8-04",
+        "s8-05",
+        "s8-06",
+        "s8-07",
+        "s8-08",
+        "s8-09",
+        "s8-10",
+        "s8-11",
+        "s8-12",
+        "s8-11",
+        "dw671-jezewo-01",
+        "dw671-jezewo-02",
+        "dw671-jezewo-03",
+        "tykocin"
+      ],
+      "goalTile": "tykocin",
+      "joins": []
+    },
+    {
+      "id": "jezewo-powrot",
+      "label": "Palety zwrotne · plac na południe od Narwi → baza C",
+      "cargoPreset": "Cargo24t",
+      "surveyAccepted": false,
+      "tiles": [
+        "tykocin",
+        "dw671-jezewo-03",
+        "dw671-jezewo-02",
+        "dw671-jezewo-01",
+        "s8-11",
+        "s8-12",
+        "s8-11",
+        "s8-10",
+        "s8-09",
+        "s8-08",
+        "s8-07",
+        "s8-06",
+        "s8-05",
+        "s8-04",
+        "s8-03",
+        "s8-02",
+        "s8-01",
+        "dk65-01",
+        "dk8-s8-jeroniki",
+        "bialystok-porosly",
+        "bialystok-knyszynska",
+        "bialystok-kleeberga",
+        "bialystok-maczka",
+        "bialystok-industrial-c"
+      ],
+      "goalTile": "bialystok-industrial-c",
+      "joins": []
+    }
+  ]
+}

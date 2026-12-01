@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using Game.UI.CabDisplays;
 using Game.UI.Navigation;
+using Game.Vehicle.Runtime;
+using Game.World;
 using Game.World.Streaming;
 using UnityEngine;
 
@@ -47,6 +49,7 @@ namespace Game.Gameplay
         /// ([NAV] status: tile, leg, remaining, ETA, on route) - allocates a log line, so only when asked.</summary>
         public float logEveryS = -1f;
         NavTripsData m_Trips;
+        NavTripsData m_Jobs;
         public string CurrentTile => nav != null ? nav.regionId : "";
 
         public static NavStreamFollower Install(GameObject host, NavigationService nav, CabScreens screens, Transform vehicle)
@@ -118,9 +121,10 @@ namespace Game.Gameplay
         void AutoStartTrip(WorldStreamer ws)
         {
             var trips = Trips();
-            int n = trips.trips != null ? trips.trips.Length : 0;
-            nav.TripIds = new string[n]; nav.TripLabels = new string[n];
-            for (int i = 0; i < n; i++) { nav.TripIds[i] = trips.trips[i].id; nav.TripLabels[i] = trips.trips[i].label; }
+            var jobs = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            if (jobs != null) m_Jobs = JsonUtility.FromJson<NavTripsData>(jobs.text);
+            nav.RefreshTripChoices = () => RefreshChoices(ws);
+            RefreshChoices(ws);
             nav.RequestTrip = id =>
             {
                 if (string.IsNullOrEmpty(id)) { nav.EndTrip(true); return; }
@@ -130,6 +134,36 @@ namespace Game.Gameplay
             string id = ChooseTrip(System.Environment.GetCommandLineArgs(), PlayerPrefs.GetString(NavigationService.TripPref, ""), ws.routeDestination, trips);
             if (id == null) { Debug.Log("[NAV] trip: none chosen"); return; }
             if (StartTrip(ws, id)) ws.routeDestination = id;
+        }
+
+        void RefreshChoices(WorldStreamer ws)
+        {
+            var ids = new List<string>();
+            var labels = new List<string>();
+            foreach (var t in Trips().trips) { ids.Add(t.id); labels.Add(t.label); }
+            if (m_Jobs?.trips != null)
+                foreach (var job in m_Jobs.trips)
+                    if (PlanJob(ws, job) != null) { ids.Add(job.id); labels.Add(job.label); }
+            nav.TripIds = ids.ToArray();
+            nav.TripLabels = labels.ToArray();
+        }
+
+        NavTrip PlanJob(WorldStreamer ws, NavTripData job)
+        {
+            bool InBuild(string id) => Application.CanStreamedLevelBeLoaded(RegionScenes.TileSceneNameFor(id, ws.contentTier));
+            if (!m_Jobs.DeliveryAvailable(job, nav.regionId, InBuild)) return null;
+            var body = vehicle.GetComponent<VehicleBody>();
+            if (body == null || !body.Coupled || body.Trailer == null ||
+                body.Trailer.Preset.ToString() != job.cargoPreset) return null;
+            var trip = CreateTrip(ws, job, true);
+            var first = trip.Legs[0];
+            double dx = first.AnchorX + nav.Position.x - job.pickupX;
+            double dy = first.AnchorY + nav.Position.y - job.pickupY;
+            if (dx * dx + dy * dy > job.pickupRadiusM * job.pickupRadiusM) return null;
+            trip.SetCurrent(nav.regionId);
+            trip.Truck = nav.CurrentTruckLimits();
+            while (!trip.StepPlan(nav.Position, nav.HeadingDeg)) { }
+            return trip.Failed ? null : trip;
         }
 
         /// <summary>Trip id to start: <c>-route_to</c> / <c>route_to=</c> given, else the remembered choice ("-" = none →
@@ -148,17 +182,25 @@ namespace Game.Gameplay
         /// <summary>Starts trip <paramref name="id"/> from the GPS's current tile (allocates: a planning event).</summary>
         public bool StartTrip(WorldStreamer ws, string id)
         {
-            var data = Trips().Find(id);
+            var job = m_Jobs?.Find(id);
+            var data = job ?? Trips().Find(id);
             var g = ws.Graph;
             int cur = g.IndexOf(nav.regionId);
             if (data == null || cur < 0) { Debug.LogWarning($"[NAV] trip '{id}' not started ({(data == null ? "unknown trip" : "GPS tile not in the tile graph")})"); return false; }
-            var trip = new NavTrip(data, tid =>
+            var trip = job == null ? CreateTrip(ws, data, false) : PlanJob(ws, job);
+            if (trip == null) return false;
+            nav.StartTrip(trip, g.Tiles[cur].anchorX, g.Tiles[cur].anchorY, remember: job == null);
+            return true;
+        }
+
+        static NavTrip CreateTrip(WorldStreamer ws, NavTripData data, bool strict)
+        {
+            var g = ws.Graph;
+            return new NavTrip(data, tid =>
             {
                 int i = g.IndexOf(tid);
                 return i >= 0 ? (true, g.Tiles[i].anchorX, g.Tiles[i].anchorY) : (false, 0.0, 0.0);
-            });
-            nav.StartTrip(trip, g.Tiles[cur].anchorX, g.Tiles[cur].anchorY);
-            return true;
+            }, strict);
         }
 
         /// <summary>Distance [m] of (x, y) inside the tile rectangle (negative = outside).</summary>

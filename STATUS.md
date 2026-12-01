@@ -813,3 +813,4 @@ Fale 19–22 sprawdzają wejście przed buildem i odbudowują KRTG w final równ
 
 Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok lidera po integracji w ukończonej fali 19: pwsh artifacts/regen-wave-19-s25/final.ps1
 Etap 1 · istnieją presety naczepy i trasy NavTrip, brak katalogu ofert. Następny krok: Get-Content tools/ui/build_nav_trips.py
+Dodano 3 definicje, bramkę 14 scen i ścisły GPS z kontrolą rzeczywistej masy. Następny krok: dotnet test tools/nav-runner/NavRunner.sln

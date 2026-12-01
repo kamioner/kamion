@@ -55,6 +55,7 @@ namespace Game.UI.Navigation
         /// <summary>ADR 0302: trips offered in the map UI (ids / labels) and the request to start one (null id = none);
         /// set by the streaming follower (Gameplay), empty without streaming.</summary>
         public string[] TripIds = System.Array.Empty<string>(), TripLabels = System.Array.Empty<string>();
+        public System.Action RefreshTripChoices;
         public System.Action<string> RequestTrip;
 
         /// <summary>ADR 0307 (D91): the combination the road limits are compared with. The weight follows
@@ -454,7 +455,7 @@ namespace Game.UI.Navigation
             if (trip == null) return;
             AnchorX = frameX; AnchorY = frameY;
             m_Trip = trip;
-            if (WeightKgSource != null) Truck.WeightCt = Mathf.Clamp((int)System.Math.Round(WeightKgSource() / 10.0), 0, 65535);
+            Truck = CurrentTruckLimits();
             trip.Truck = Truck;
             m_RestoreAt = -1f;
             m_Path?.Clear();
@@ -473,6 +474,14 @@ namespace Game.UI.Navigation
             Pin = PinOnRoad = m_Trip.GoalIn(AnchorX, AnchorY);
             PinName = m_Trip.LabelName;
             LastStatus = PlanStatus.Ok;
+        }
+
+        public TruckLimits CurrentTruckLimits()
+        {
+            var limits = Truck;
+            if (WeightKgSource != null)
+                limits.WeightCt = Mathf.Clamp((int)System.Math.Ceiling(WeightKgSource() / 10.0), 0, 65535);
+            return limits;
         }
 
         /// <summary>Ends the trip (route and pin gone). <paramref name="forget"/>: also the remembered choice.</summary>
@@ -525,7 +534,13 @@ namespace Game.UI.Navigation
         {
             var t = m_Trip;
             if (t.Current < 0 || m_TripPlanning) return;
-            t.PlanLeg(t.Current, Position, HeadingDeg);
+            t.Truck = CurrentTruckLimits();
+            if (!t.PlanLeg(t.Current, Position, HeadingDeg) && t.Strict)
+            {
+                EndTrip(true);
+                LastStatus = PlanStatus.NoPath;
+                return;
+            }
             LastPlanMs = t.Legs[t.Current].PlanMs;
             LastRerouteTime = Time.unscaledTime; RerouteCount++;
             if (t.Legs[t.Current].Planned) t.Compose(AnchorX, AnchorY);
