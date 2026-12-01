@@ -1085,3 +1085,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-suprasl-s25 · próg portalu i odbiór
 - Próg portalu dopasowano do trzech stopni na podstawie pięciu próbek podejścia NMT. Poprzedni pełny przebieg dał GIS 129/129 i EditMode 1/1. Diagnostyka bez cieni odróżniła cienie mostu i kościoła od geometrii terenu.
 - Następny krok: `pwsh -File artifacts/codex-hero-fix-suprasl-s25/run-visual-qa.ps1 -Retake`, a potem ponownie EditMode i `run-gis.ps1`.
+
+## codex-hero-fix-suprasl-s25 · ościeże cerkwi
+- Powiększenie PNG ujawniło prześwit przy ościeżu. Odwrócono ściany wnęki do środka i połączono je z obramowaniem oraz wrotami. Runda 3 dała GIS 129/129 i EditMode 1/1.
+- Następny krok: `pwsh -File artifacts/codex-hero-fix-suprasl-s25/run-visual-qa.ps1 -SupraslOnly` i końcowy odbiór testów.

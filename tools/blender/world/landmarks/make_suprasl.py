@@ -182,11 +182,11 @@ def gate_crown(mesh, roof_faces, level):
             beam(mesh, frame(-.32, z, .27), frame(.32, z, .27), .065, TRIM)
 
 
-def reveal(mesh, project, inner, depth, masonry, back=None):
+def reveal(mesh, project, inner, depth, masonry, back, *, rim_offset):
     for a, b in zip(inner, inner[1:] + inner[:1]):
-        mesh.face([project(*b), project(*a), project(*a, -depth), project(*b, -depth)], masonry)
-    if back:
-        mesh.face([project(*p, -depth) for p in inner], back)
+        mesh.face([project(*a, rim_offset), project(*b, rim_offset),
+                   project(*b, -depth), project(*a, -depth)], masonry)
+    mesh.face([project(*p, -depth) for p in inner], back)
 
 
 def wall_outline(points, project, normal):
@@ -223,7 +223,7 @@ def church_wall(mesh, points, level, tower_centres):
         threshold = .29
         opening = arch_points(0, threshold, 5.85, 1.28, 12)
         cut_arch(mesh, wall_outline(face, project, normal), project, normal, opening, BRICK)
-        reveal(mesh, project, opening, .57, TRIM, WOOD)
+        reveal(mesh, project, opening, .57, TRIM, WOOD, rim_offset=.13)
         ring_face(mesh, project, opening, arch_points(0, threshold, 5.85, 1.55, 12), TRIM, .13)
         for i in range(3):
             step = [project(x, threshold-i*.13, d) for x, d in
