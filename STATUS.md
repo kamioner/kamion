@@ -1187,3 +1187,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w24-prep-s25 · pomiar bazowy
 - PBF potwierdza Biebłę na szwie 07/08 (most 14,39 m), Brzozówkę w 18 (62,84 m) oraz rów pod mostem w 10 (39,86 m). DK8 na rozpatrywanym szwie to way 1442034066, dwupasowy bez tagu oneway.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w24-prep-s25/pomiar.py` i uzupełnić wariant planu oraz szkic linków.
+
+## codex-w24-prep-s25 · plan i szkic tras
+- Dodano warunkową poprawkę planu 07–09 (+32 m E), opt-in wody w 18 oraz szkic dwóch kierunków z 31 wizytami każdy. Audyt PBF wykrył trzy drogi poza częściowym stykiem 09/11, które wymagają zachowania zapór przed wdrożeniem przesunięcia.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap6.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

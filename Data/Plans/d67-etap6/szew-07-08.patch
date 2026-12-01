@@ -1,0 +1,226 @@
+--- a/Data/Regions/dw670-07/region.yaml
++++ b/Data/Regions/dw670-07/region.yaml
+@@ -1,6 +1,6 @@
+ id: dw670-07
+ title: DW670 — Goniądz → okolice Suchowoli, odcinek 7
+-status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-12,19))
++status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-12,19), +32 m E)
+ candidate: L_dw670_etap6
+ definition_only: true
+ crs:
+@@ -8,14 +8,14 @@
+   vertical: PL-EVRF2007-NH (EPSG:9651)
+   axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+ bbox:
+-  xmin: 752395.0
++  xmin: 752427.0
+   ymin: 634111.0
+-  xmax: 754443.0
++  xmax: 754475.0
+   ymax: 636159.0
+   width_m: 2048
+   height_m: 2048
+ origin:
+-  x: 753419
++  x: 753451
+   y: 635135
+   z: null
+   note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+--- a/Data/Regions/dw670-07/route_endpoints.json
++++ b/Data/Regions/dw670-07/route_endpoints.json
+@@ -2,18 +2,18 @@
+   "description": "DW670 — Goniądz → okolice Suchowoli, odcinek 7",
+   "provenance": "authored_override; pomiary.json DW670, © OpenStreetMap contributors, ODbL 1.0",
+   "start_epsg2180": [
+-    754228.7666666666,
++    754228.76667,
+     634111.0
+   ],
+   "via_epsg2180": [
+     [
+-      754335.8384602625,
+-      634205.6839737031
++      754351.73944,
++      634219.74527
+     ]
+   ],
+   "end_epsg2180": [
+-    754443.0,
+-    634300.2647166362
++    754475.0,
++    634328.16126
+   ],
+   "confidence": "UNVERIFIED — przejazd zestawu po imporcie"
+ }
+--- a/Data/Regions/dw670-08/region.yaml
++++ b/Data/Regions/dw670-08/region.yaml
+@@ -1,6 +1,6 @@
+ id: dw670-08
+ title: DW670 — Goniądz → okolice Suchowoli, odcinek 8
+-status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-11,19))
++status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-11,19), +32 m E)
+ candidate: L_dw670_etap6
+ definition_only: true
+ crs:
+@@ -8,14 +8,14 @@
+   vertical: PL-EVRF2007-NH (EPSG:9651)
+   axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+ bbox:
+-  xmin: 754443.0
++  xmin: 754475.0
+   ymin: 634111.0
+-  xmax: 756491.0
++  xmax: 756523.0
+   ymax: 636159.0
+   width_m: 2048
+   height_m: 2048
+ origin:
+-  x: 755467
++  x: 755499
+   y: 635135
+   z: null
+   note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+--- a/Data/Regions/dw670-08/route_endpoints.json
++++ b/Data/Regions/dw670-08/route_endpoints.json
+@@ -2,18 +2,18 @@
+   "description": "DW670 — Goniądz → okolice Suchowoli, odcinek 8",
+   "provenance": "authored_override; pomiary.json DW670, © OpenStreetMap contributors, ODbL 1.0",
+   "start_epsg2180": [
+-    754443.0,
+-    634300.2647166362
++    754475.0,
++    634328.16126
+   ],
+   "via_epsg2180": [
+     [
+-      755396.5769142392,
+-      635136.949672859
++      755428.74783,
++      635160.22307
+     ]
+   ],
+   "end_epsg2180": [
+-    756491.0,
+-    635778.1624877645
++    756523.0,
++    635796.73175
+   ],
+   "confidence": "UNVERIFIED — przejazd zestawu po imporcie"
+ }
+--- a/Data/Regions/dw670-09/region.yaml
++++ b/Data/Regions/dw670-09/region.yaml
+@@ -1,6 +1,6 @@
+ id: dw670-09
+ title: DW670 — Goniądz → okolice Suchowoli, odcinek 9
+-status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,19))
++status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,19), +32 m E)
+ candidate: L_dw670_etap6
+ definition_only: true
+ crs:
+@@ -8,14 +8,14 @@
+   vertical: PL-EVRF2007-NH (EPSG:9651)
+   axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+ bbox:
+-  xmin: 756491.0
++  xmin: 756523.0
+   ymin: 634111.0
+-  xmax: 758539.0
++  xmax: 758571.0
+   ymax: 636159.0
+   width_m: 2048
+   height_m: 2048
+ origin:
+-  x: 757515
++  x: 757547
+   y: 635135
+   z: null
+   note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+--- a/Data/Regions/dw670-09/route_endpoints.json
++++ b/Data/Regions/dw670-09/route_endpoints.json
+@@ -2,17 +2,17 @@
+   "description": "DW670 — Goniądz → okolice Suchowoli, odcinek 9",
+   "provenance": "authored_override; pomiary.json DW670, © OpenStreetMap contributors, ODbL 1.0",
+   "start_epsg2180": [
+-    756491.0,
+-    635778.1624877645
++    756523.0,
++    635796.73175
+   ],
+   "via_epsg2180": [
+     [
+-      756818.2268394228,
+-      635968.4214078425
++      756834.26741,
++      635977.63611
+     ]
+   ],
+   "end_epsg2180": [
+-    757145.2630997075,
++    757145.2631,
+     636159.0
+   ],
+   "confidence": "UNVERIFIED — przejazd zestawu po imporcie"
+--- a/tools/worldgen/regions.py
++++ b/tools/worldgen/regions.py
+@@ -1196,21 +1196,24 @@
+     ),
+     "dw670-07": Region(
+         id="dw670-07", title="DW670 — Goniądz → okolice Suchowoli, odcinek 7", candidate="L_dw670_etap6",
+-        bbox=(752395.0, 634111.0, 754443.0, 636159.0), origin=(753419, 635135),
+-        teryt_powiat="2008", teryt_powiat_extra=(),
+-        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-12,19))",
++        bbox=(752427.0, 634111.0, 754475.0, 636159.0), origin=(753451, 635135),
++        teryt_powiat="2008", teryt_powiat_extra=(),
++        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-12,19), +32 m E)",
++        water=True,      # Biebła and adjacent water crossing the shifted edge (ADR 0210).
+     ),
+     "dw670-08": Region(
+         id="dw670-08", title="DW670 — Goniądz → okolice Suchowoli, odcinek 8", candidate="L_dw670_etap6",
+-        bbox=(754443.0, 634111.0, 756491.0, 636159.0), origin=(755467, 635135),
+-        teryt_powiat="2008", teryt_powiat_extra=(),
+-        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-11,19))",
++        bbox=(754475.0, 634111.0, 756523.0, 636159.0), origin=(755499, 635135),
++        teryt_powiat="2008", teryt_powiat_extra=(),
++        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-11,19), +32 m E)",
++        water=True,      # Biebła and adjacent water crossing the shifted edge (ADR 0210).
+     ),
+     "dw670-09": Region(
+         id="dw670-09", title="DW670 — Goniądz → okolice Suchowoli, odcinek 9", candidate="L_dw670_etap6",
+-        bbox=(756491.0, 634111.0, 758539.0, 636159.0), origin=(757515, 635135),
+-        teryt_powiat="2008", teryt_powiat_extra=(),
+-        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,19))",
++        bbox=(756523.0, 634111.0, 758571.0, 636159.0), origin=(757547, 635135),
++        teryt_powiat="2008", teryt_powiat_extra=(),
++        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,19), +32 m E)",
++        water=True,      # Biebła and adjacent water crossing the shifted edge (ADR 0210).
+     ),
+     "dw670-10": Region(
+         id="dw670-10", title="DW670 — Goniądz → okolice Suchowoli, odcinek 10", candidate="L_dw670_etap6",
+--- a/Data/Plans/d67-etap6/przejazd.csv
++++ b/Data/Plans/d67-etap6/przejazd.csv
+@@ -14,9 +14,9 @@
+ dw670-04,19330.354,20141.308,749597.63785,632063.0,749967.81741,632222.91499,750347.0,632366.55235
+ dw670-05,20141.308,22330.994,750347.0,632366.55235,751370.82372,632754.44095,752395.0,633141.40578
+ dw670-06,22330.994,24434.631,752395.0,633141.40578,753379.36301,633511.97672,754228.76667,634111.0
+-dw670-07,24434.631,24720.494,754228.76667,634111.0,754335.83846,634205.68397,754443.0,634300.26472
+-dw670-08,24720.494,27257.794,754443.0,634300.26472,755396.57691,635136.94967,756491.0,635778.16249
+-dw670-09,27257.794,28014.833,756491.0,635778.16249,756818.22684,635968.42141,757145.2631,636159.0
++dw670-07,24434.631,24762.947,754228.76667,634111.0,754351.73944,634219.74527,754475.0,634328.16126
++dw670-08,24762.947,27294.792,754475.0,634328.16126,755428.74783,635160.22307,756523.0,635796.73175
++dw670-09,27294.792,28014.833,756523.0,635796.73175,756834.26741,635977.63611,757145.2631,636159.0
+ dw670-10,28014.833,29625.966,757145.2631,636159.0,757842.32388,636562.78508,758539.0,636967.2223
+ dw670-11,29625.966,31994.13,758539.0,636967.2223,759562.79495,637562.10834,760587.0,638156.29111
+ dw670-12,31994.13,32094.999,760587.0,638156.29111,760630.59821,638181.64555,760674.19641,638207.0
+--- a/Data/Plans/d67-etap6/szwy.csv
++++ b/Data/Plans/d67-etap6/szwy.csv
+@@ -14,8 +14,8 @@
+ dw670-04,dw670-05,750347.000000 632366.552345
+ dw670-05,dw670-06,752395.000000 633141.405784
+ dw670-06,dw670-07,754228.766667 634111.000000
+-dw670-07,dw670-08,754443.000000 634300.264717
+-dw670-08,dw670-09,756491.000000 635778.162488
++dw670-07,dw670-08,754475.000000 634328.161261
++dw670-08,dw670-09,756523.000000 635796.731749
+ dw670-09,dw670-10,757145.263100 636159.000000
+ dw670-10,dw670-11,758539.000000 636967.222302
+ dw670-11,dw670-12,760587.000000 638156.291105
