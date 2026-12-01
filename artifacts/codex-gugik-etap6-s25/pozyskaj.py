@@ -59,7 +59,8 @@ def head(j):
 with ThreadPoolExecutor(3) as ex: list(ex.map(head,jobs))
 size=sum(j[1]["size_bytes"] for j in jobs)
 print("preflight",len(jobs),size,shutil.disk_usage(".").free,flush=True)
-assert shutil.disk_usage(".").free-size>=150*10**9
+remaining=sum(f["size_bytes"] for _,f,folder in jobs if not (Path("Data/raw/gugik")/folder/f["name"]).exists())
+assert shutil.disk_usage(".").free-remaining>=150*10**9
 (D/"plan.json").write_text(json.dumps(jobs,indent=2),encoding="utf8")
 def download(j):
     ident,f,folder=j
@@ -67,6 +68,7 @@ def download(j):
     dst.parent.mkdir(exist_ok=True)
     if not dst.exists():
         part=D/(f["name"]+".part")
+        assert shutil.disk_usage(".").free >= 150_000_000_000 + 3 * max(j[1]["size_bytes"] for j in jobs), "rezerwa miejsca C:"
         subprocess.run(["curl.exe","-fsS","--connect-timeout","20","--speed-limit","1024","--speed-time","60","--retry-all-errors","--retry","4","-C","-","-o",str(part),f["url"]],check=True)
         assert part.stat().st_size==f["size_bytes"]
         os.link(part,dst)
@@ -74,17 +76,5 @@ def download(j):
     assert dst.stat().st_size==f["size_bytes"]
     f.update(local_path=dst.as_posix(),sha256=sha256_of(dst),downloaded_utc=now_utc())
 with ThreadPoolExecutor(3) as ex: list(ex.map(download,jobs))
-for ident in sorted({j[0] for j in jobs}):
-    files=[{k:v for k,v in f.items() if k!="name"} for i,f,_ in jobs if i==ident]
-    if ident.endswith(("-2001","-2011")):
-        template=ident[:-4]+"2002"
-    elif "-orto-" in ident: template="gugik-orto-2024-rgb-0p25-s8-05"
-    else: template="gugik-nmt-2025-s8-05"
-    m=json.loads((MANIFEST_DIR/(template+".json")).read_text(encoding="utf8"))
-    for k in ("extent","accuracy","source_survey"): m.pop(k,None)
-    m.update(id=ident,name=ident,region="powiat "+ident[-4:] if ident.endswith(("-2001","-2011")) else "d67-etap6",used_by=["Data/Plans/d67-etap6"],files=files)
-    (MANIFEST_DIR/(ident+".json")).write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
-
-
-
-
+import runpy
+runpy.run_path(str(D/"manifesty.py"))

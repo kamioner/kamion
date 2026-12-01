@@ -39,7 +39,7 @@ def footprints(region, bb):
     for layer in ("OT_SKJZ_L", "OT_SKDR_L"):
         for county in (region["teryt_powiat"], *region.get("teryt_powiat_extra", [])):
             folder = Path(f"Data/raw/gugik/bdot10k-{county}/gpkg")
-            'Locally extracted BDOT layers or the official ZIP via GDAL.'
+            # Czytaj warstwy z oficjalnego ZIP, jeśli nie są rozpakowane.
             path = next(folder.glob(f"*__{layer}.gpkg"), None)
             if path is None:
                 import zipfile
@@ -100,7 +100,8 @@ with (out / "audit.csv").open("w", newline="", encoding="utf8") as stream:
             if n:
                 labels, _ = ndimage.label(~valid, structure=np.ones((3,3)))
                 sizes = np.bincount(labels.ravel())[1:].tolist()
-                for r,c in zip(*np.nonzero(~valid)):
+                # Brak arkusza rozstrzyga FAIL. Pełne skanowanie nazw ma sens przy lukach w dostępnych danych.
+                for r,c in ([] if absent else zip(*np.nonzero(~valid))):
                     godlo = terrain.nmt_sheet(x+c,Y-r)
                     if godlo not in sheets:
                         unlisted.add(godlo)
@@ -132,4 +133,6 @@ with (out / "audit.csv").open("w", newline="", encoding="utf8") as stream:
                     reason = str(exc)
             writer.writerow([stage,tile,n," ".join(absent),coords," ".join(sheets),len(sizes),max(sizes,default=0)," ".join(sorted(unlisted)),before,after,reason])
         print(stage,counts,flush=True)
+
+
 

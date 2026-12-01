@@ -818,3 +818,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Skorowidze i HEAD: 90 plików, 3 665 687 657 B. W planie NMT 40 godeł z 2025 i 4 z 2024. Transfer w toku.
 Następny krok po transferze: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/nmpt.py
+
+66 testów przeszło (4 zestawy budżetowe i etap 6). Przygotowano odbiór częściowy z SHA-256 i CRC na wypadek spadku wolnego miejsca podczas transferu.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/manifesty.py
