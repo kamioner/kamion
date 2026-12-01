@@ -514,7 +514,8 @@ def _route_via_stops(graph, g, coordinates, nearest):
         p = Point(xy)
         n = g.nodes[node]
         node_distance = math.hypot(n["x"] - p.x, n["y"] - p.y)
-        if node_distance == 0:
+        # Authored EPSG:2180 coordinates are rounded to centimetres in the route files.
+        if node_distance <= 0.01:
             stops.append([node])
             continue
         if not lines:
