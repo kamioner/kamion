@@ -848,3 +848,6 @@ Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 
 Landmarki etapu 1: ustalono 14 kafli kolejki i Tykocin jako istniejący cel. Dane wejściowe to przypięty PBF i lokalne referencje. Sprawdzono kontrakt ADR 0320 dla mostu i kościoła w Tykocinie.
 Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-landmarks-etap1-s25/audyt.py`.
+
+Landmarki etapu 1: audyt PBF dał 227 unikalnych ID i 251 dopasowań obiekt–kafel. Obejrzano 10 wycinków ortofoto i 4 zdjęcia Tykocina. Testy budżetowe: 63 PASS.
+Następny krok: `Get-Content artifacts/codex-landmarks-etap1-s25/bdot-dopasowania.json` i zestawienie ze ścieżkami generatora w WYNIKI.md.
