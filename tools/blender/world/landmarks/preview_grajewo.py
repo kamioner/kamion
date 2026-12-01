@@ -24,17 +24,17 @@ BOUNDS = (728149, 647886, 728481, 648271)
 
 
 class Ground:
-    def __init__(self, origin):
+    def __init__(self, origin, bounds=BOUNDS, directory="gugik-nmt-2025-d67-etap3"):
         sources = []
         with ExitStack() as stack:
-            for path in sorted((RAW / "gugik-nmt-2025-d67-etap3").glob("*.asc")):
+            for path in sorted((RAW / directory).glob("*.asc")):
                 src = stack.enter_context(rasterio.open(path))
-                w, s, e, n = BOUNDS
+                w, s, e, n = bounds
                 if src.bounds.left < e and w < src.bounds.right and src.bounds.bottom < n and s < src.bounds.top:
                     sources.append(src)
             if not sources:
-                raise FileNotFoundError("No NMT sheets at Grajewo")
-            data, tr = merge(sources, bounds=BOUNDS, res=1.0, masked=True)
+                raise FileNotFoundError(f"No NMT sheets in {directory} at {bounds}")
+            data, tr = merge(sources, bounds=bounds, res=1.0, masked=True)
             if data.mask.any():
                 raise ValueError(f"NMT gap in preview: {data.mask.sum()} cells")
             self.z = np.asarray(data[0], float)
@@ -71,6 +71,10 @@ def context(buf, ground, origin):
     for mat, half, coords in proxy:
         surface(buf, shapely.LineString(np.asarray(coords) - origin).buffer(half, cap_style="flat"),
                 mat, ground, .052, "context")
+    terrain_surface(buf, ground)
+
+
+def terrain_surface(buf, ground):
     e, n = np.meshgrid(np.arange(ground.x0, ground.x0 + ground.z.shape[1], 3),
                        np.arange(ground.y1, ground.y1 - ground.z.shape[0], -3))
     e, n = e.ravel(), n.ravel()
@@ -99,8 +103,8 @@ def primitives(buf, layer, shift):
         yield {"mat": mat, "V": np.concatenate(points), "T": np.concatenate(indices), "UV": np.concatenate(uv)}
 
 
-def camera_entries(ground, shift):
-    path = pipeline.REGIONS / REGION / "control_cameras_place.authored.json"
+def camera_entries(ground, shift, region=REGION):
+    path = pipeline.REGIONS / region / "control_cameras_place.authored.json"
     for entry in json.loads(path.read_text(encoding="utf-8"))["cameras"]:
         p = np.array(entry["pos_en"])
         h = float(ground.sample(*p)) + entry["eye_m"]

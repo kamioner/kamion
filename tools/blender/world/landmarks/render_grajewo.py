@@ -24,11 +24,11 @@ def world_pose(p):
     return Vector((-p[0], -p[1], p[2]))
 
 
-def nearest_lod(camera, nodes):
+def nearest_lod(camera, nodes, lod_ends):
     position = world_pose(camera["pos"])
     result = []
     for family, options in nodes.items():
-        end = {"church": (105, 420), "belfry": (82.5, 675), "square": (67.5, 240)}[family]
+        end = lod_ends[family]
         distance = (position - options[0].location).length
         lod = sum(distance > d for d in end)
         if lod < len(options):
@@ -36,11 +36,13 @@ def nearest_lod(camera, nodes):
     return result
 
 
-def main():
+def main(artifact=ARTIFACT, site="grajewo", after_nodes=("fence", "paving"), lod_ends=None):
+    if lod_ends is None:
+        lod_ends = {"church": (105, 420), "belfry": (82.5, 675), "square": (67.5, 240)}
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    data = json.loads((ARTIFACT / "gis-placement.json").read_text(encoding="utf-8"))
-    stage = load(ARTIFACT / "preview.glb")
+    data = json.loads((artifact / "gis-placement.json").read_text(encoding="utf-8"))
+    stage = load(artifact / "preview.glb")
     nodes = {}
     for entry in data["preview_instances"]:
         proto = entry["p"]
@@ -48,7 +50,7 @@ def main():
         lods = load(LANDMARKS / asset / f"{asset}.glb")
         for obj in lods.values():
             obj.location = world_pose(entry["pos"])
-        nodes[asset.removeprefix("grajewo_")] = [lods[name] for name in sorted(lods)]
+        nodes[asset.removeprefix(site + "_")] = [lods[name] for name in sorted(lods)]
     for material in bpy.data.materials:
         key = material.name.split(".")[0]
         spec = M.get(key)
@@ -81,7 +83,7 @@ def main():
     fill.data.shape = "DISK"
     fill.data.size = 165
     scene.world.use_nodes = True
-    target = ARTIFACT / "blender"
+    target = artifact / "blender"
     target.mkdir(exist_ok=True)
     meshes = [*stage.values(), *(o for lods in nodes.values() for o in lods)]
     for weather, energy, fill_energy, angle, sky in (
@@ -97,7 +99,7 @@ def main():
             camera.rotation_euler = (world_pose(entry["look_at"]) - camera.location).to_track_quat("-Z", "Y").to_euler()
             camera.data.lens = camera.data.sensor_height / (2 * math.tan(math.radians(entry["fov_deg"]) / 2))
             for mode, shown in (("before", [stage["baseline"], stage["baseline_fence"]]),
-                                ("after", [stage["fence"], stage["paving"], *nearest_lod(entry, nodes)])):
+                                ("after", [*(stage[name] for name in after_nodes), *nearest_lod(entry, nodes, lod_ends)])):
                 for obj in meshes:
                     obj.hide_render = obj != stage["context"] and obj not in shown
                 scene.render.filepath = str(target / f"{mode}-{weather}-{entry['id']}.png")

@@ -973,3 +973,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-korycin-s25 · modele i rejestracja
 - Zarejestrowano kościół (6507/1508/165 tris) i dzwonnicę (550/293/16) w dk8-korycin-17. Mur od DK8 osadza się niezależnie po próbkach NMT. Boczne zdjęcie i historyczna informacja o wieżach 55 m wskazują na korektę względem researchu. Przyjęto 53 m do krzyży jako WORKING_VALUE.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_korycin.py`.
+
+## codex-hero-korycin-s25 · próba GIS
+- Izolowana próba produkcyjnego planowania zastosowała oba wpisy hero bez stale. Wariant regułowy ma 5706/548 tris budynków i 690 tris ogrodzenia. Zespół hero z murem ma 7385/2001/181 tris. Kolizje obrysów BDOT zachowano.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_korycin.py`, następnie `pwsh tools/blender/world/landmarks/preview-korycin-unity.ps1`.
