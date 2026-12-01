@@ -863,3 +863,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Pomiar OSM daje 160 rekordów etapu 2 i 328 etapu 3 po uwzględnieniu osi oraz kontekstu Moniek i Goniądza. Most na Narwi, most na Biebrzy i most na Kanale Rudzkim mają osobne identyfikatory drogi.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-landmarks-etap23-s25/referencje.py
+
+Obejrzano ortofoto 18 z 19 wybranych obiektów i dwa zdjęcia kościoła w Mońkach. W 1468 rekordach lokalnych manifestów Mapillary brak kadrów w promieniu 200 m od którejkolwiek kotwicy.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
