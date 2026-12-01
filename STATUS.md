@@ -953,3 +953,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
 
 Pełny EditMode Win64 po poprawkach, exit 0: 1689 zaliczonych, 0 niezaliczonych, 105 pominiętych, 0 inconclusive, 1794 razem, editmode-20261201-111355.xml.
 Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64
+
+Pełny PlayMode Win64 po poprawkach, exit 0: 247 zaliczonych, 0 niezaliczonych, 17 pominiętych, 0 inconclusive, 264 razem, playmode-20261201-111745.xml.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill,truck-front -Tier High -Pc -Lighting clear -BuildTarget Win64 -OutputDir artifacts/codex-main-verify4-s25/po/clear
