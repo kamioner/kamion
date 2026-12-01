@@ -1319,3 +1319,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration-s25 · kontrakt czytania grafu
 - Pełny GIS wykrył niesklasyfikowany odczyt OSM w audycie Moniek. Rejestr i ADR 0274 wskazują graf surowy, bo próba porównuje źródłowe NMT w punkcie przecięcia osi OSM z granicą.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_effective_graph_readers.py
+
+## codex-gen-integration-s25 · decymacja belki z terminalami
+- Pełny GIS wyłapał limit starego, liniowego profilu. Wygładzony profil wymaga 8 stacji na referencyjnej belce 79 m, a część między terminalami nadal jest jednym przęsłem. Dostrojono test wyłącznie dla tej zamierzonej zmiany geometrii.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_junctions_r4.py tests/gis/test_terrain_fit_s25.py
