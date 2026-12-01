@@ -961,3 +961,31 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-review-fixes3-s25 · odbiór końcowy
 - GIS 78/78, w tym budżety 63/63. PlayMode 36/36 i EditMode 56/56. Raport dziewięciu ustaleń w artifacts/codex-review-fixes3-s25/WYNIKI.md. VQA rzeczywistych kafli UNVERIFIED w dozwolonym zakresie.
 - Następny krok lidera po audycie fali 19: `git log --oneline 94e21db84..codex-review-fixes3-s25`, potem `pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted` na gałęzi wykonawczej.
+
+## codex-hero-korycin-s25 · rozpoznanie
+- Przeczytano przekazanie etapu 5 i zweryfikowano zdjęcia fasady, iglic oraz dzwonnicy. W worktree są dostępne lokalne paczki BDOT, LoD i NMT. Kafel ma status definition_only.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/survey_korycin.py`.
+
+## codex-hero-korycin-s25 · pomiary
+- Wyodrębniono dwa obrysy BDOT z zachowaniem identyfikatorów produkcyjnych. Połączenie LoD1 potwierdziło 17,03 m i 10,53 m w wariancie regułowym. Zapisano lokalny ślad DK8 i przebieg ogrodzenia OSM z przypiętego PBF.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_korycin.py`.
+
+## codex-hero-korycin-s25 · modele i rejestracja
+- Zarejestrowano kościół (6507/1508/165 tris) i dzwonnicę (550/293/16) w dk8-korycin-17. Mur od DK8 osadza się niezależnie po próbkach NMT. Boczne zdjęcie i historyczna informacja o wieżach 55 m wskazują na korektę względem researchu. Przyjęto 53 m do krzyży jako WORKING_VALUE.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_korycin.py`.
+
+## codex-hero-korycin-s25 · próba GIS
+- Izolowana próba produkcyjnego planowania zastosowała oba wpisy hero bez stale. Wariant regułowy ma 5706/548 tris budynków i 690 tris ogrodzenia. Zespół hero z murem ma 7385/2001/181 tris. Kolizje obrysów BDOT zachowano.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_korycin.py`, następnie `pwsh tools/blender/world/landmarks/preview-korycin-unity.ps1`.
+
+## codex-hero-korycin-s25 · korekta po renderze
+- Wydłużono kadry dojazdów o zapas nad krzyżami. Dzwonnica otrzymała szersze obramienia, podział drzwi i niszę nad gzymsem. LOD0 zespołu wzrósł do 7443 tris. Pierwszą próbę Unity zatrzymał brak katalogu tekstur w scenie testowej, naprawiono generator podglądu.
+- Następny krok: `pwsh -NoProfile -File tools/blender/world/landmarks/preview-korycin-unity.ps1`.
+
+## codex-hero-korycin-s25 · materiały i pochodzenie
+- Unity ukończyło pierwszą serię 16 PNG. Katalog PBR wygenerowano z definicji worldgen, a rendery bez lokalnych map zachowano jako próbę techniczną. Zapisano źródła i uzasadnienie wysokości wież.
+- Następny krok po zakończeniu wypieku: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_korycin.py`, potem `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_korycin.py` i `pwsh tools/blender/world/landmarks/preview-korycin-unity.ps1`.
+
+## codex-hero-korycin-s25 · odbiór izolowany
+- Obejrzano po 16 PNG z Unity 6000.3.28f1 High PC i Blendera 4.2.16 z mapami PBR. GIS zastosował 2 wpisy hero i zachował 242 tris kolizji obrysów. Zespół ma 7443/2001/181 tris. 80 testów GIS zielonych, odtworzono identyczne GLB, zwolniono slot heavy. Raport i dowody w artifacts/codex-hero-korycin-s25.
+- Następny krok lidera po przyjęciu pilota fali 23: `pwsh -NoProfile -File artifacts/regen-wave-23-s25/chain.ps1 -PilotAccepted`. Odbiór kamer Korycina na docelowej niwelecie po imporcie kafla.

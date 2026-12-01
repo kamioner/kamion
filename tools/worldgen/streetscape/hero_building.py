@@ -305,6 +305,10 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
             from . import grajewo_fence
 
             extra["site_fence_tris"] = grajewo_fence.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence")
+        elif fence.get("profile") == "korycin_fieldstone":
+            from . import korycin_wall
+
+            extra["site_fence_tris"] = korycin_wall.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence", fh)
         if o.get("kind") == PROP_KIND and (boxes := spec["dims"].get("collision_boxes_m")):
             u = np.asarray(spec["dims"]["axis"]["u"], float)
             u /= np.linalg.norm(u)
@@ -318,7 +322,8 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
                 L = float(np.linalg.norm(d))
                 if L < 0.05:
                     continue
-                M.box(buf, "collision", "collision_fence", (p[:2] + q[:2]) / 2, d / L, L / 2, 0.05,
+                M.box(buf, "collision", "collision_fence", (p[:2] + q[:2]) / 2, d / L, L / 2,
+                      0.24 if fence.get("profile") == "korycin_fieldstone" else 0.05,
                       min(p[2], q[2]) - 0.3, max(p[2], q[2]) + fh, f"hero:{o['id']}:fence")
                 nbox += 1
         rep["applied"].append({

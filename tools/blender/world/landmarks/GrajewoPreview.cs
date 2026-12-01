@@ -27,35 +27,47 @@ public static class GrajewoPreview
 
     public static void Run()
     {
+        RunSite(Artifact, "Grajewo", "dk65-grajewo-23", new[] { "fence", "paving" });
+    }
+
+    public static void RunKorycin()
+    {
+        RunSite("artifacts/codex-hero-korycin-s25", "Korycin", "dk8-korycin-17", new[] { "fence" });
+    }
+
+    static void RunSite(string artifact, string siteName, string regionId, string[] afterNodes)
+    {
         string root = EditorTools.RepoRoot;
         var catalog = Obj(Parse(File.ReadAllText(Path.Combine(root, "art-source/world/materials/streetscape_materials.json"))));
-        var site = JsonUtility.FromJson<Site>(File.ReadAllText(Path.Combine(root, Artifact, "gis-placement.json")));
-        var stage = GlbReader.Load(Path.Combine(root, Artifact, "preview.glb"));
+        var site = JsonUtility.FromJson<Site>(File.ReadAllText(Path.Combine(root, artifact, "gis-placement.json")));
+        var stage = GlbReader.Load(Path.Combine(root, artifact, "preview.glb"));
         string stamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
         int total = 0;
         foreach (bool after in new[] { false, true })
         {
             string tag = after ? "after" : "before";
-            string scene = $"Grajewo_{stamp}_{tag}";
-            Build(scene, stage, site, catalog, after);
+            string scene = $"{siteName}_{stamp}_{tag}";
+            Build(scene, stage, site, catalog, siteName, regionId, afterNodes, after);
             foreach (string preset in new[] { "clear", "overcast" })
-                total += VisualQaRunner.Render(scene, 1280, 720, "High", Path.Combine(root, Artifact, "unity", tag, preset), preset);
+                total += VisualQaRunner.Render(scene, 1280, 720, "High", Path.Combine(root, artifact, "unity", tag, preset), preset);
         }
         if (total != site.cameras.Length * 4)
             throw new InvalidOperationException($"Expected {site.cameras.Length * 4} images, rendered {total}");
-        Debug.Log($"GRAJEWO_QA_RESULT OK rendered={total}");
+        Debug.Log($"{siteName.ToUpperInvariant()}_QA_RESULT OK rendered={total}");
     }
 
-    static void Build(string name, GlbReader stage, Site site, Dictionary<string, object> catalog, bool after)
+    static void Build(string name, GlbReader stage, Site site, Dictionary<string, object> catalog, string siteName,
+                      string regionId, string[] afterNodes, bool after)
     {
-        string dir = $"Assets/_Generated/GrajewoPreview/{name}";
+        string dir = $"Assets/_Generated/{siteName}Preview/{name}";
         Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Materials"));
+        Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Textures"));
         AssetDatabase.Refresh();
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        var region = new RegionImporter.Result { Dir = dir, Region = "dk65-grajewo-23" };
+        var region = new RegionImporter.Result { Dir = dir, Region = regionId };
         WorldPbrMaterials.Reset();
         StaticMesh(stage, "context", region, catalog);
-        foreach (string node in after ? new[] { "fence", "paving" } : new[] { "baseline", "baseline_fence" })
+        foreach (string node in after ? afterNodes : new[] { "baseline", "baseline_fence" })
             StaticMesh(stage, node, region, catalog);
         if (after)
             AddInstances(site.preview_instances, region, catalog);
@@ -137,7 +149,7 @@ public static class GrajewoPreview
                 var mesh = WorldMeshBake.Compact(nodeName, node.Primitives, Channels);
                 AssetDatabase.AddObjectToAsset(mesh, set);
                 meshes.Add(mesh);
-                Debug.Log($"GRAJEWO_MESH {nodeName} slots={mesh.subMeshCount} bounds={mesh.bounds}");
+                Debug.Log($"LANDMARK_MESH {nodeName} slots={mesh.subMeshCount} bounds={mesh.bounds}");
             }
             if (meshes.Count < 2) throw new InvalidDataException($"Missing LOD in {source}");
             var (ends, mask) = ((float[], int))Policy.Invoke(null, new object[] { entry.p, meshes.Count });

@@ -1127,3 +1127,18 @@ M["grajewo_roof_graphite"] = {
     "set_metal": 0.08, "set_smooth": 0.48, "set_tile": True,
     "sky_occ": SKY_OCC_STRUCT, "texture_set": "trapezoid_sheet",
 }
+
+# Korycin uses the existing tiled PBR sets with site-specific tones (WORKING_VALUE).
+M["korycin_brick"] = {
+    **M["brick_red"], "color": [0.38, 0.274, 0.144], "macro": [21.0, 0.11],
+    "rough": 0.89,
+}
+M["korycin_roof_zinc"] = {
+    "color": [0.35, 0.36, 0.37], "metal": 0.15, "rough": 0.58,
+    "set_metal": 0.15, "set_smooth": 0.43, "set_tile": True, "sky_occ": SKY_OCC_STRUCT,
+    "texture_set": "trapezoid_sheet", "tint_linear": True,
+}
+M["korycin_belfry_tiles"] = {
+    "color": [0.135, 0.126, 0.115], "rough": 0.84, "set_tile": True,
+    "sky_occ": SKY_OCC_STRUCT, "texture_set": "roof_zakladkowa", "tint_linear": True,
+}

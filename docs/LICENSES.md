@@ -861,3 +861,7 @@ Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 
 ### Kościół Trójcy Przenajświętszej i Plac Niepodległości w Grajewie (dk65-grajewo-23)
 
 Źródło danych GUGiK (geoportal.gov.pl). Obrysy BDOT10k 2004 i ortofotomapa oraz NMT to dane udostępniane nieodpłatnie. Wysokości LoD2 pochodzą z danych CC BY 4.0. Pozycja pomnika i linie ogrodzenia pochodzą z OSM, © OpenStreetMap contributors, ODbL 1.0. Zdjęcia Horakvlado (CC BY-SA 3.0 PL i 4.0) i Dubelca (domena publiczna) są referencjami kształtu. Zestawy materiałów współdzielone ze światem i odnośniki do fotografii zawiera [rejestr Grajewa](../art-source/world/landmarks/grajewo_church/REFERENCJE.md).
+
+### Kościół i dzwonnica w Korycinie (dk8-korycin-17)
+
+Źródło danych GUGiK (geoportal.gov.pl). Obrysy BDOT10k 2011 i wycinek NMT wykorzystują dane udostępniane nieodpłatnie. Wysokości względne LoD1 i LoD2 pochodzą z danych CC BY 4.0. Przebieg zachodniego muru korzysta z OSM, © OpenStreetMap contributors, ODbL 1.0. W repo zapisano autorską geometrię oraz współdzielone materiały PBR. Odnośniki do fotografii Andrzeja Miecznika i Krzysztofa Kundzicza wraz z ich licencjami zawiera [rejestr Korycina](../art-source/world/landmarks/korycin_church/REFERENCJE.md).
