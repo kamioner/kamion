@@ -863,3 +863,6 @@ Następny krok: Get-Content artifacts/codex-signs-etap-s25/pomiar-po.txt -Tail 1
 ### codex-signs-etap-s25 — pomiar po zmianie
 Audyt wykazał 56 → 52 instancje, w tym 13 → 11 w Jeżewie i 20 → 18 na Wiadukcie. Obejrzano lica PNG. Istniejące asercje koloru i geometrii wróciły do testu normy po wstawieniu nowych regresji. Trwa ostatnia weryfikacja GIS i diagnostyka dwóch wylotów Supraśla.
 Następny krok: Get-Content artifacts/codex-signs-etap-s25/pytest.txt -Tail 8
+### codex-signs-etap-s25 — zakończone
+Audyt 17 kafli: 56 → 52 tablice, 21 → 43 z numerem. W Supraślu dwa wyloty odrzucono przez istniejący znak w promieniu 2 m. GIS 130 zaliczonych, 1 pominięty; wszystkie cztery testy budżetowe zielone. Raport, pomiary i obejrzane PNG w `artifacts/codex-signs-etap-s25` i skopiowane do katalogu artefaktów repo głównego. Odbiór 3D `UNVERIFIED`.
+Następny krok lidera: git diff cbb09d429^..codex-signs-etap-s25
