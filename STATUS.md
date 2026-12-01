@@ -854,3 +854,6 @@ Następnie: Get-Content artifacts/codex-review-waves-s25/statyczne.txt
 
 Przegląd fal 20–24 zakończony: 7 P1, 6 P2, 2 P3, bez P0. REVIEW.md obejmuje 82 nowe kafle i 92 planowane przejścia. Skrypty fal niezmienione.
 Następny krok lidera: Get-Content artifacts/codex-review-waves-s25/REVIEW.md
+
+Zweryfikowano 77 odwołań do plików źródłowych i zgodność kopii dowodów. Usunięto końcowe spacje z logu pomiaru.
+Następny krok lidera: git diff --stat 3eba42d45..codex-review-waves-s25
