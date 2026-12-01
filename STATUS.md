@@ -989,3 +989,15 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-korycin-s25 · odbiór izolowany
 - Obejrzano po 16 PNG z Unity 6000.3.28f1 High PC i Blendera 4.2.16 z mapami PBR. GIS zastosował 2 wpisy hero i zachował 242 tris kolizji obrysów. Zespół ma 7443/2001/181 tris. 80 testów GIS zielonych, odtworzono identyczne GLB, zwolniono slot heavy. Raport i dowody w artifacts/codex-hero-korycin-s25.
 - Następny krok lidera po przyjęciu pilota fali 23: `pwsh -NoProfile -File artifacts/regen-wave-23-s25/chain.ps1 -PilotAccepted`. Odbiór kamer Korycina na docelowej niwelecie po imporcie kafla.
+
+## codex-hero-fix-raduly-s25
+- Obejrzano krytykę, planszę SBS i zdjęcia Commons. Z logu R1 odczytano cel kamery 14 m i FOV 40°. `s8-09` ma status `definition_only`.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_radule_church.py`
+- Pierwszy eksport poprawionego wieńca i elewacji: 1303 / 1000 tris. Lokalne materiały korzystają z istniejących zestawów PBR.
+- Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity.log -Tail 40`
+- Obejrzano 16 klatek iteracji 1. Skorygowano prześwit dzwonnicy, podparcie ażurowej korony i uskok 0,56 m w źródłowym narożniku. Eksport iteracji 2: 1473 / 979 tris.
+- Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity-final.log -Tail 30`
+- Obejrzano 28 klatek iteracji 2, w tym obie jezdnie S8 z osi OSM i niwelety NMT. Dopracowano końce żeber i odcień tynku. Eksport iteracji 3: 1489 / 995 tris.
+- Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity-runda3.log -Tail 30`
+- Obejrzano 28 końcowych PNG Unity PC High clear/overcast. Wynik GIS: 78 zaliczonych. Jakość w pełnym `s8-09` pozostaje do odbioru z ekranami i zielenią. Dowody i raport: `artifacts/codex-hero-fix-raduly-s25/WYNIKI.md`.
+- Następny krok lidera po przygotowaniu danych i zajęciu slotu heavy: `cmd /c scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region s8-09`
