@@ -1113,3 +1113,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suchowola-s25 · korekta detali i źródła
 - Po zbliżeniu poprawiono gzyms, cztery nisze i naczółki zachodniej fasady. Kościół ma 621/286/95 trójkątów. Wersja daleka zachowała 95 trójkątów. Dodano rejestr źródeł i ADR roboczy.
 - Następny krok: `pwsh tools/blender/world/landmarks/preview-suchowola-unity.ps1`, następnie cztery bramki budżetowe przez wgpy.cmd.
+
+## codex-hero-suchowola-s25 · odbiór
+- Obejrzano końcowe 16 PNG Unity Win64 High clear/overcast oraz porównania z Commons. Dwa hełmy czytelne z około 1,07 km w powiększeniach DK8. Szczyt łuku widoczny niemal od końca. LOD2 to 271 trójkątów łącznie.
+- Przeszło 78 testów GIS (60,55 s), w tym cztery wymagane pliki. Slot heavy zwolniony. Raport i dowody w artifacts/codex-hero-suchowola-s25. Pełny przejazd na wygenerowanym kaflu jest UNVERIFIED.
+- Następny krok lidera: `git log --oneline 264f10923..codex-hero-suchowola-s25`. Po integracji fali 24: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-20_High -BuildTarget Win64 -Pc -Tier High -Lighting clear -Cameras suchowola_dk8_forward,suchowola_dk8_right`. Powtórzyć dla overcast pod slotem heavy.
