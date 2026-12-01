@@ -845,3 +845,6 @@ Następnie: Get-Content artifacts/codex-review-dawn-fix-s25/po.txt -Tail 10
 
 Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/53 tras z identyczną sekwencją węzłów. Raport i dowody w artifacts/codex-review-dawn-fix-s25.
 Następny krok lidera: git diff main...codex-review-dawn-fix-s25
+
+Przegląd fal 20–24: ustalono 40 śledzonych plików i wzorzec fali 19 z HEAD oraz poprawkami z commitu 7cba5b7e0, odczytanymi z obiektów Git.
+Następnie: git diff HEAD regen-wave-19-s25 -- artifacts/regen-wave-19-s25
