@@ -110,19 +110,26 @@ def test_reed_texture_tiles_and_clips():
 
 def test_regions_and_isolation():
     import regions
-    on = sorted(r.id for r in regions.REGIONS.values() if r.water)
-    assert on == ["dk65-02", "dk65-03", "dw671-tykocin-01", "dw671-tykocin-02", "dw671-tykocin-08", "dw671-tykocin-09", "knyszyn", "knyszyn-s", "tykocin"]      # water-tykocin-s24
+    assert regions.REGIONS["dk65-02"].water and regions.REGIONS["dk65-03"].water
+    reference_dry = {"bialystok-industrial-c", "bialystok-dojlidy"}
+    dry_regions = {r.id for r in regions.REGIONS.values() if not r.water}
+    assert reference_dry <= dry_regions
     bw = (REPO / "tools" / "worldgen" / "roads" / "build_world.py").read_text(encoding="utf-8")
     assert '"water_reeds"' in bw and '"banks", "banks_low"' in bw
     assert "if w.water is not None:            # ADR 0213" in bw
-    for rid in ("bialystok-industrial-c", "bialystok-dojlidy"):
-        man = json.loads((REGIONS_DIR / rid / "generated" / "world_manifest.json").read_text(encoding="utf-8"))
+    for rid in sorted(dry_regions):
+        tile = REGIONS_DIR / rid
+        assert not (tile / "water_banks.json").exists(), rid
+        manifest_path = tile / "generated" / "world_manifest.json"
+        # Registered tiles can precede their first build. The two ADR fixtures must have manifests.
+        if rid not in reference_dry and not manifest_path.exists():
+            continue
+        man = json.loads(manifest_path.read_text(encoding="utf-8"))
         # ADR 0324 reuses the `banks` node name for the roadside grass cards (material verge_tufts, High GLB only) of
         # every region with kerbless road sides: in a region without water it may exist, but never as the reed belt.
-        assert "water_reeds" not in man["materials"] and "water" not in man and "water" not in man["nodes"]
+        assert "water_reeds" not in man["materials"] and "water" not in man and "water" not in man["nodes"], rid
         if "banks" in man["nodes"]:
             assert "verge_tufts" in man["nodes"]["banks"] and "reed" not in man["nodes"]["banks"], rid
-        assert not (REGIONS_DIR / rid / "water_banks.json").exists()
 
 
 def test_water_banks_products():

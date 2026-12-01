@@ -1187,3 +1187,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-water-test-s25 · reprodukcja na main
 - HEAD i lokalny main wskazywały `d2d82db04`. Test izolacji zwrócił 1 porażkę. Rejestr włącza wodę dla 14 regionów, stara asercja dopuszczała 9.
 - Następny krok po korekcie: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_water_0213.py`.
+
+## codex-water-test-s25 · korekta izolacji
+- Wyłączone regiony pochodzą z `REGIONS`. Sprawdzono 137 wpisów i 59 dostępnych manifestów, w tym obowiązkowe kafle referencyjne. `test_water_0213.py` przeszedł 6/6.
+- Następny krok: `$env:PYTHONPATH = "$(Resolve-Path artifacts/codex-water-test-s25);$env:PYTHONPATH"` i `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no_tile_rebuild -q -ra --tb=long tests/gis`.
