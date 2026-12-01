@@ -821,3 +821,6 @@ Następny krok po transferze: cmd /c C:\Users\matma\Documents\Claude\kamion\scri
 
 66 testów przeszło (4 zestawy budżetowe i etap 6). Przygotowano odbiór częściowy z SHA-256 i CRC na wypadek spadku wolnego miejsca podczas transferu.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/manifesty.py
+
+Odbiór pośredni: przypięto 23/44 NMT i 4/44 ORTO. Sprawdzono CRC 6 lokalnych ZIP. Audyt pośredni: wszystkie 21 kafli z brakującymi arkuszami.
+Następny krok po transferze: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-gugik-etap6-s25/odbior.py
