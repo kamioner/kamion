@@ -1,5 +1,6 @@
 using System;
 using Game.Controls;
+using Game.Gameplay;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
@@ -244,6 +245,68 @@ namespace Game.Tests
             Assert.AreEqual(4.84, t15, 0.45, "0-15 km/h within ±0.45 s of the runner (4.84 s, ADR 0134)");
             Assert.LessOrEqual(shifts, 14, "no gear hunting (runner limit 14 shifts)");
         }
+
+#if UNITY_EDITOR
+        [Test]
+        public void HillRamp_40t_KeepsWheelContactAcrossColliderStrips()
+        {
+            var mesh = UnityEditor.AssetDatabase.LoadAssetAtPath<Mesh>(
+                "Assets/_Project/Environment/DrivingLab/HillRampCollider.asset");
+            Assert.IsNotNull(mesh);
+            var vertices = mesh.vertices;
+            var triangles = mesh.triangles;
+            float longestEdge = 0f;
+            for (int i = 0; i < triangles.Length; i += 3)
+            {
+                for (int j = 0; j < 3; j++)
+                    longestEdge = Mathf.Max(longestEdge,
+                        Vector3.Distance(vertices[triangles[i + j]], vertices[triangles[i + (j + 1) % 3]]));
+            }
+            Assert.That(longestEdge, NUnit.Framework.Is.InRange(0.01f, 50f), "maximum collider triangle edge (m)");
+
+            var collider = m_World.AddComponent<MeshCollider>();
+            m_World.transform.position = O;
+            collider.sharedMesh = mesh;
+            m_World.AddComponent<GroundSurface>().kind = SurfaceKind.DryAsphalt;
+
+            const float grade = DrivingLabLayout.HillGrade;
+            float seam = DrivingLabLayout.HillLength * 0.5f;
+            float start = seam - 15f;
+            var slope = Quaternion.Euler(-Mathf.Atan(grade) * Mathf.Rad2Deg, 0, 0);
+            SpawnCoupled(new Vector3(0, grade * start, start), slope, CargoPreset.Gross40t, false);
+            SetInput(0, 1, 0, GearSelector.Drive);
+            Step(200);
+            AssertWheelContact(m_Body.Model.Wheels, m_Body.Body, grade);
+            AssertWheelContact(m_Trailer.Model.Wheels, m_Trailer.Body, grade);
+
+            SetInput(1, 0, 0, GearSelector.Drive);
+            double rearContact = start;
+            for (int i = 0; i < 2000 && rearContact <= seam; i++)
+            {
+                Step(1);
+                AssertWheelContact(m_Body.Model.Wheels, m_Body.Body, grade);
+                rearContact = AssertWheelContact(m_Trailer.Model.Wheels, m_Trailer.Body, grade);
+            }
+            Assert.Greater(rearContact, seam, "the last trailer wheel must cross the centre strip boundary");
+            Debug.Log($"[TEST] HillRamp: {triangles.Length / 3} triangles, maximum edge {longestEdge:F3} m, " +
+                      $"last trailer wheel at {rearContact:F3} m after crossing the boundary at {seam:F1} m");
+        }
+
+        static double AssertWheelContact(WheelState[] wheels, Rigidbody body, float grade)
+        {
+            Assert.GreaterOrEqual(body.position.y - O.y - grade * body.position.z, -0.10f,
+                "chassis origin must stay above the ramp within 10 cm");
+            double rearContact = double.PositiveInfinity;
+            foreach (var wheel in wheels)
+            {
+                Assert.IsTrue(wheel.Contact, wheel.Name);
+                Assert.Greater(wheel.Fz, 0, wheel.Name);
+                Assert.AreEqual(O.y + grade * wheel.ContactPoint.Z, wheel.ContactPoint.Y, 0.005, wheel.Name);
+                rearContact = Math.Min(rearContact, wheel.ContactPoint.Z);
+            }
+            return rearContact;
+        }
+#endif
 
         /// <summary>Runner brake_80_0_dry_abs_comb: 80 km/h in 11th, coast 0.5 s, full service brake, ABS on.</summary>
         [TestCase(CargoPreset.Empty, 39.0, TestName = "Brake_80_0_Dry_Abs_Empty_WithinTenPercentOfRunner")]

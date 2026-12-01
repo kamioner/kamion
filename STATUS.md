@@ -861,3 +861,6 @@ Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifa
 ### codex-hillramp-s25
 Rozpoznano źródło ostrzeżenia BuildPlayer: generator używa jednej siatki HillRamp do renderowania i fizyki. Istniejący test podjazdu 6% dotyczy innej rampy.
 Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64 -OutputDir artifacts/codex-hillramp-s25/przed/clear
+
+Dodano osobną siatkę kolizji z przekrojami co 25 m i test 40 t obejmujący przejazd obu pojazdów przez środkowy szew. Pierwsze visual-QA zatrzymało się na danych pojazdu, drugi przebieg zbiegł się ze zmianą kodu.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64
