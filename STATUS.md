@@ -929,3 +929,6 @@ Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Fil
 
 PlayMode celowany Win64 3/3, exit 0: KNAV, cień stóp naczepy i Boot → Plac testowy → Boot.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+Bramka budżetów GIS, exit 0: 63 passed in 73.95s (0:01:13)
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py tests/gis/test_route_connectivity.py tests/gis/test_d67_etap2.py tests/gis/test_stage_turn_restrictions.py tests/gis/test_effective_graph_readers.py tests/dist
