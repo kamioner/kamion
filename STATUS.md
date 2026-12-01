@@ -1190,3 +1190,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Krok 2. Dodano preflight i konfigurację playera #12 oraz opcję pełnego reimportu na osobnej gałęzi integracyjnej. Etap 1 ma 68 wpisów. Etap 2 oczekuje na 13 wpisów DW678. `package-windows --dry-run` na odczytanym playerze #11 zwrócił 0 i potwierdził ofertę ODbL.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 3. Bramki GIS 69/69. Test planera reimportu i próba kumulacji katalogu przeszły. Na czterech obejrzanych kadrach źródłowych Starosielc defekt występuje przed i po. Zapisano plan buildu i szkic informacji dla graczy.
+- Następny krok: `git status --short --branch` po zapisaniu i skopiowaniu raportu `WYNIKI.md`.
