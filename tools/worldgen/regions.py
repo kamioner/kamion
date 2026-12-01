@@ -1156,6 +1156,134 @@ REGIONS: dict[str, Region] = {
         teryt_powiat="2011", teryt_powiat_extra=(),
         status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,16))", water=True,
     ),
+    # DW670 etap 6
+    "dw670-01": Region(
+        id="dw670-01", title="DW670 — Goniądz → okolice Suchowoli, odcinek 1", candidate="L_dw670_etap6",
+        bbox=(744203.0, 630015.0, 746251.0, 632063.0), origin=(745227, 631039),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-16,17))",
+    ),
+    "dw670-02": Region(
+        id="dw670-02", title="DW670 — Goniądz → okolice Suchowoli, odcinek 2", candidate="L_dw670_etap6",
+        bbox=(746251.0, 630015.0, 748299.0, 632063.0), origin=(747275, 631039),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-15,17))",
+    ),
+    "dw670-03": Region(
+        id="dw670-03", title="DW670 — Goniądz → okolice Suchowoli, odcinek 3", candidate="L_dw670_etap6",
+        bbox=(748299.0, 630015.0, 750347.0, 632063.0), origin=(749323, 631039),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-14,17))",
+    ),
+    "dw670-04": Region(
+        id="dw670-04", title="DW670 — Goniądz → okolice Suchowoli, odcinek 4", candidate="L_dw670_etap6",
+        bbox=(748299.0, 632063.0, 750347.0, 634111.0), origin=(749323, 633087),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-14,18))",
+    ),
+    "dw670-05": Region(
+        id="dw670-05", title="DW670 — Goniądz → okolice Suchowoli, odcinek 5", candidate="L_dw670_etap6",
+        bbox=(750347.0, 632063.0, 752395.0, 634111.0), origin=(751371, 633087),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-13,18))",
+    ),
+    "dw670-06": Region(
+        id="dw670-06", title="DW670 — Goniądz → okolice Suchowoli, odcinek 6", candidate="L_dw670_etap6",
+        bbox=(752395.0, 632063.0, 754443.0, 634111.0), origin=(753419, 633087),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-12,18))",
+    ),
+    "dw670-07": Region(
+        id="dw670-07", title="DW670 — Goniądz → okolice Suchowoli, odcinek 7", candidate="L_dw670_etap6",
+        bbox=(752395.0, 634111.0, 754443.0, 636159.0), origin=(753419, 635135),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-12,19))",
+    ),
+    "dw670-08": Region(
+        id="dw670-08", title="DW670 — Goniądz → okolice Suchowoli, odcinek 8", candidate="L_dw670_etap6",
+        bbox=(754443.0, 634111.0, 756491.0, 636159.0), origin=(755467, 635135),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-11,19))",
+    ),
+    "dw670-09": Region(
+        id="dw670-09", title="DW670 — Goniądz → okolice Suchowoli, odcinek 9", candidate="L_dw670_etap6",
+        bbox=(756491.0, 634111.0, 758539.0, 636159.0), origin=(757515, 635135),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,19))",
+    ),
+    "dw670-10": Region(
+        id="dw670-10", title="DW670 — Goniądz → okolice Suchowoli, odcinek 10", candidate="L_dw670_etap6",
+        bbox=(756491.0, 636159.0, 758539.0, 638207.0), origin=(757515, 637183),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-10,20))",
+    ),
+    "dw670-11": Region(
+        id="dw670-11", title="DW670 — Goniądz → okolice Suchowoli, odcinek 11", candidate="L_dw670_etap6",
+        bbox=(758539.0, 636159.0, 760587.0, 638207.0), origin=(759563, 637183),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-9,20))",
+    ),
+    "dw670-12": Region(
+        id="dw670-12", title="DW670 — Goniądz → okolice Suchowoli, odcinek 12", candidate="L_dw670_etap6",
+        bbox=(760587.0, 636159.0, 762635.0, 638207.0), origin=(761611, 637183),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-8,20))",
+    ),
+    "dw670-13": Region(
+        id="dw670-13", title="DW670 — Goniądz → okolice Suchowoli, odcinek 13", candidate="L_dw670_etap6",
+        bbox=(760587.0, 638207.0, 762635.0, 640255.0), origin=(761611, 639231),
+        teryt_powiat="2008", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-8,21))",
+    ),
+    "dw670-14": Region(
+        id="dw670-14", title="DW670 — Goniądz → okolice Suchowoli, odcinek 14", candidate="L_dw670_etap6",
+        bbox=(762635.0, 638207.0, 764683.0, 640255.0), origin=(763659, 639231),
+        teryt_powiat="2008", teryt_powiat_extra=('2011',),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-7,21))",
+    ),
+    "dw670-15": Region(
+        id="dw670-15", title="DW670 — Goniądz → okolice Suchowoli, odcinek 15", candidate="L_dw670_etap6",
+        bbox=(762635.0, 640255.0, 764683.0, 642303.0), origin=(763659, 641279),
+        teryt_powiat="2008", teryt_powiat_extra=('2011',),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-7,22))",
+    ),
+    "dw670-16": Region(
+        id="dw670-16", title="DW670 — Goniądz → okolice Suchowoli, odcinek 16", candidate="L_dw670_etap6",
+        bbox=(764683.0, 640255.0, 766731.0, 642303.0), origin=(765707, 641279),
+        teryt_powiat="2011", teryt_powiat_extra=('2008',),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-6,22))",
+    ),
+    "dw670-17": Region(
+        id="dw670-17", title="DW670 — Goniądz → okolice Suchowoli, odcinek 17", candidate="L_dw670_etap6",
+        bbox=(766731.0, 640255.0, 768779.0, 642303.0), origin=(767755, 641279),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-5,22))",
+    ),
+    "dw670-18": Region(
+        id="dw670-18", title="DW670 — Goniądz → okolice Suchowoli, odcinek 18", candidate="L_dw670_etap6",
+        bbox=(766731.0, 642303.0, 768779.0, 644351.0), origin=(767755, 643327),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-5,23))",
+    ),
+    "dw670-19": Region(
+        id="dw670-19", title="DW670 — Goniądz → okolice Suchowoli, odcinek 19", candidate="L_dw670_etap6",
+        bbox=(768779.0, 642303.0, 770827.0, 644351.0), origin=(769803, 643327),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-4,23))",
+    ),
+    "dw670-20": Region(
+        id="dw670-20", title="DW670 — Goniądz → okolice Suchowoli, odcinek 20", candidate="L_dw670_etap6",
+        bbox=(770827.0, 642303.0, 772875.0, 644351.0), origin=(771851, 643327),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-3,23))",
+    ),
+    "dw670-21": Region(
+        id="dw670-21", title="DW670 — Goniądz → okolice Suchowoli, odcinek 21", candidate="L_dw670_etap6",
+        bbox=(770827.0, 644351.0, 772875.0, 646399.0), origin=(771851, 645375),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-3,24))",
+    ),
+    # Koniec DW670 etap 6
 }
 
 TILE_SIZE_M = 2048.0

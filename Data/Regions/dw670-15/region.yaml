@@ -1,0 +1,35 @@
+id: dw670-15
+title: DW670 — Goniądz → okolice Suchowoli, odcinek 15
+status: WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-7,22))
+candidate: L_dw670_etap6
+definition_only: true
+crs:
+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
+  vertical: PL-EVRF2007-NH (EPSG:9651)
+  axes_unity: X = east (EPSG:2180 x), Y = up, Z = north (EPSG:2180 y)  [ADR 0003]
+bbox:
+  xmin: 762635.0
+  ymin: 640255.0
+  xmax: 764683.0
+  ymax: 642303.0
+  width_m: 2048
+  height_m: 2048
+origin:
+  x: 763659
+  y: 641279
+  z: null
+  note: UNVERIFIED — wysokość kotwicy wyznaczy build_region z NMT
+teryt_powiat: '2008'
+products: {}
+big_products_not_in_git: []
+sources:
+- id: osm-geofabrik-podlaskie
+  license: ODbL 1.0
+  attribution: © OpenStreetMap contributors
+  manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
+  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+rebuild:
+- wgpy.cmd tools/worldgen/ingest.py --region dw670-15
+- wgpy.cmd tools/worldgen/build_region.py --region dw670-15
+teryt_powiat_extra:
+- '2011'
