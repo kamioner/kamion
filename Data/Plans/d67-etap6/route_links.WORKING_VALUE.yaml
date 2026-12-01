@@ -1,0 +1,171 @@
+# WORKING_VALUE: szkic wpisów do Data/Streaming/route_links.yaml po zbudowaniu grafów.
+# Współrzędne osi wg przejazd.csv z poprawką szew-07-08.patch. Sprawdzić węzły, pasy i kierunki.
+schema: truck-sim-pl/route-links/1
+links:
+  - {id: w24-08-dk65-grajewo-07, tile: dk65-grajewo-07, destination: suchowola, via_epsg2180: [[743584.44445, 628817.61145]], end_epsg2180: [744203.0, 629824.12793], replaces_route: dk65-grajewo-07, head_from: 'route:dk65-grajewo-06'}
+  - {id: w24-09-dk65-grajewo-06, tile: dk65-grajewo-06, destination: suchowola, start_epsg2180: [744203.0, 629824.12793], via_epsg2180: [[744413.2478, 629919.55546]], end_epsg2180: [744623.48789, 630015.0], head_from: 'link:w24-08-dk65-grajewo-07', tail_to: 'route:dw670-01'}
+  - {id: w24-31-dw670-20, tile: dw670-20, destination: suchowola, start_epsg2180: [772321.35654, 644351.0], via_epsg2180: [[772646.69066, 643439.43078]], end_epsg2180: [772773.19, 642498.34], head_from: 'route:dw670-21'}
+  - {id: w24-r-31-dw670-20, tile: dw670-20, destination: monki-z-suchowoli, start_epsg2180: [772773.19, 642498.34], via_epsg2180: [[772646.69066, 643439.43078]], end_epsg2180: [772321.35654, 644351.0]}
+  - {id: w24-r-30-dw670-21, tile: dw670-21, destination: monki-z-suchowoli, start_epsg2180: [772321.35654, 644351.0], via_epsg2180: [[772111.15914, 644597.06268]], end_epsg2180: [771759.00532, 644351.0]}
+  - {id: w24-r-29-dw670-20, tile: dw670-20, destination: monki-z-suchowoli, start_epsg2180: [771759.00532, 644351.0], via_epsg2180: [[771293.00154, 644024.20037]], end_epsg2180: [770827.0, 643697.39679]}
+  - {id: w24-r-28-dw670-19, tile: dw670-19, destination: monki-z-suchowoli, start_epsg2180: [770827.0, 643697.39679], via_epsg2180: [[769814.39801, 643327.68889]], end_epsg2180: [768779.0, 643005.53976]}
+  - {id: w24-r-27-dw670-18, tile: dw670-18, destination: monki-z-suchowoli, start_epsg2180: [768779.0, 643005.53976], via_epsg2180: [[768033.2796, 642774.92807]], end_epsg2180: [767585.66599, 642303.0]}
+  - {id: w24-r-26-dw670-17, tile: dw670-17, destination: monki-z-suchowoli, start_epsg2180: [767585.66599, 642303.0], via_epsg2180: [[767172.93895, 642013.00716]], end_epsg2180: [766731.0, 641753.50623]}
+  - {id: w24-r-25-dw670-16, tile: dw670-16, destination: monki-z-suchowoli, start_epsg2180: [766731.0, 641753.50623], via_epsg2180: [[765707.02344, 641153.46756]], end_epsg2180: [764683.0, 640553.49786]}
+  - {id: w24-r-24-dw670-15, tile: dw670-15, destination: monki-z-suchowoli, start_epsg2180: [764683.0, 640553.49786], via_epsg2180: [[764428.91231, 640403.96904]], end_epsg2180: [764174.49641, 640255.0]}
+  - {id: w24-r-23-dw670-14, tile: dw670-14, destination: monki-z-suchowoli, start_epsg2180: [764174.49641, 640255.0], via_epsg2180: [[763404.84776, 639803.99769]], end_epsg2180: [762635.0, 639353.33648]}
+  - {id: w24-r-22-dw670-13, tile: dw670-13, destination: monki-z-suchowoli, start_epsg2180: [762635.0, 639353.33648], via_epsg2180: [[761654.79803, 638779.82635]], end_epsg2180: [760674.19641, 638207.0]}
+  - {id: w24-r-21-dw670-12, tile: dw670-12, destination: monki-z-suchowoli, start_epsg2180: [760674.19641, 638207.0], via_epsg2180: [[760630.59821, 638181.64555]], end_epsg2180: [760587.0, 638156.29111]}
+  - {id: w24-r-20-dw670-11, tile: dw670-11, destination: monki-z-suchowoli, start_epsg2180: [760587.0, 638156.29111], via_epsg2180: [[759562.79495, 637562.10834]], end_epsg2180: [758539.0, 636967.2223]}
+  - {id: w24-r-19-dw670-10, tile: dw670-10, destination: monki-z-suchowoli, start_epsg2180: [758539.0, 636967.2223], via_epsg2180: [[757842.32388, 636562.78508]], end_epsg2180: [757145.2631, 636159.0]}
+  - {id: w24-r-18-dw670-09, tile: dw670-09, destination: monki-z-suchowoli, start_epsg2180: [757145.2631, 636159.0], via_epsg2180: [[756834.26741, 635977.63611]], end_epsg2180: [756523.0, 635796.73175]}
+  - {id: w24-r-17-dw670-08, tile: dw670-08, destination: monki-z-suchowoli, start_epsg2180: [756523.0, 635796.73175], via_epsg2180: [[755428.74783, 635160.22307]], end_epsg2180: [754475.0, 634328.16126]}
+  - {id: w24-r-16-dw670-07, tile: dw670-07, destination: monki-z-suchowoli, start_epsg2180: [754475.0, 634328.16126], via_epsg2180: [[754351.73944, 634219.74527]], end_epsg2180: [754228.76667, 634111.0]}
+  - {id: w24-r-15-dw670-06, tile: dw670-06, destination: monki-z-suchowoli, start_epsg2180: [754228.76667, 634111.0], via_epsg2180: [[753379.36301, 633511.97672]], end_epsg2180: [752395.0, 633141.40578]}
+  - {id: w24-r-14-dw670-05, tile: dw670-05, destination: monki-z-suchowoli, start_epsg2180: [752395.0, 633141.40578], via_epsg2180: [[751370.82372, 632754.44095]], end_epsg2180: [750347.0, 632366.55235]}
+  - {id: w24-r-13-dw670-04, tile: dw670-04, destination: monki-z-suchowoli, start_epsg2180: [750347.0, 632366.55235], via_epsg2180: [[749967.81741, 632222.91499]], end_epsg2180: [749597.63785, 632063.0]}
+  - {id: w24-r-12-dw670-03, tile: dw670-03, destination: monki-z-suchowoli, start_epsg2180: [749597.63785, 632063.0], via_epsg2180: [[749114.36921, 631130.26849]], end_epsg2180: [748299.0, 630604.16587]}
+  - {id: w24-r-11-dw670-02, tile: dw670-02, destination: monki-z-suchowoli, start_epsg2180: [748299.0, 630604.16587], via_epsg2180: [[747276.06713, 630617.76469]], end_epsg2180: [746251.0, 630749.72513]}
+  - {id: w24-r-10-dw670-01, tile: dw670-01, destination: monki-z-suchowoli, start_epsg2180: [746251.0, 630749.72513], via_epsg2180: [[745437.23619, 630382.37937]], end_epsg2180: [744623.48789, 630015.0]}
+  - {id: w24-r-09-dk65-grajewo-06, tile: dk65-grajewo-06, destination: monki-z-suchowoli, start_epsg2180: [744623.48789, 630015.0], via_epsg2180: [[744413.2478, 629919.55546]], end_epsg2180: [744203.0, 629824.12793]}
+  - {id: w24-r-08-dk65-grajewo-07, tile: dk65-grajewo-07, destination: monki-z-suchowoli, start_epsg2180: [744203.0, 629824.12793], via_epsg2180: [[743584.44445, 628817.61145]], end_epsg2180: [744203.0, 628008.71688]}
+  - {id: w24-r-07-dk65-grajewo-06, tile: dk65-grajewo-06, destination: monki-z-suchowoli, start_epsg2180: [744203.0, 628008.71688], via_epsg2180: [[744231.49705, 627987.82731]], end_epsg2180: [744260.03962, 627967.0]}
+  - {id: w24-r-06-dk65-grajewo-05, tile: dk65-grajewo-05, destination: monki-z-suchowoli, start_epsg2180: [744260.03962, 627967.0], via_epsg2180: [[745220.92629, 627259.6174]], end_epsg2180: [746251.0, 626657.3271]}
+  - {id: w24-r-05-dk65-grajewo-04, tile: dk65-grajewo-04, destination: monki-z-suchowoli, start_epsg2180: [746251.0, 626657.3271], via_epsg2180: [[746927.45959, 626261.0379]], end_epsg2180: [747630.82294, 625919.0]}
+  - {id: w24-r-04-dk65-grajewo-03, tile: dk65-grajewo-03, destination: monki-z-suchowoli, start_epsg2180: [747630.82294, 625919.0], via_epsg2180: [[747991.46435, 625737.26576]], end_epsg2180: [748299.0, 625470.69958]}
+  - {id: w24-r-03-dk65-grajewo-02, tile: dk65-grajewo-02, destination: monki-z-suchowoli, start_epsg2180: [748299.0, 625470.69958], via_epsg2180: [[749217.64055, 624672.0472]], end_epsg2180: [750134.20397, 623871.0]}
+  - {id: w24-r-02-dk65-grajewo-01, tile: dk65-grajewo-01, destination: monki-z-suchowoli, start_epsg2180: [750134.20397, 623871.0], via_epsg2180: [[750240.60198, 623777.47397]], end_epsg2180: [750347.0, 623683.94796]}
+  - {id: w24-r-01-monki, tile: monki, destination: monki-z-suchowoli, start_epsg2180: [750347.0, 623683.94796], via_epsg2180: [[751295.63031, 622854.31115]], end_epsg2180: [752290.72, 622261.89]}
+corridors:
+- id: w24-monki-suchowola
+  destination: suchowola
+  tiles:
+  - monki
+  - dk65-grajewo-01
+  - dk65-grajewo-02
+  - dk65-grajewo-03
+  - dk65-grajewo-04
+  - dk65-grajewo-05
+  - dk65-grajewo-06
+  - dk65-grajewo-07
+  - dk65-grajewo-06
+  - dw670-01
+  - dw670-02
+  - dw670-03
+  - dw670-04
+  - dw670-05
+  - dw670-06
+  - dw670-07
+  - dw670-08
+  - dw670-09
+  - dw670-10
+  - dw670-11
+  - dw670-12
+  - dw670-13
+  - dw670-14
+  - dw670-15
+  - dw670-16
+  - dw670-17
+  - dw670-18
+  - dw670-19
+  - dw670-20
+  - dw670-21
+  - dw670-20
+  paths:
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - link:w24-08-dk65-grajewo-07
+  - link:w24-09-dk65-grajewo-06
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - route
+  - link:w24-31-dw670-20
+- id: w24-suchowola-monki
+  destination: monki-z-suchowoli
+  tiles:
+  - dw670-20
+  - dw670-21
+  - dw670-20
+  - dw670-19
+  - dw670-18
+  - dw670-17
+  - dw670-16
+  - dw670-15
+  - dw670-14
+  - dw670-13
+  - dw670-12
+  - dw670-11
+  - dw670-10
+  - dw670-09
+  - dw670-08
+  - dw670-07
+  - dw670-06
+  - dw670-05
+  - dw670-04
+  - dw670-03
+  - dw670-02
+  - dw670-01
+  - dk65-grajewo-06
+  - dk65-grajewo-07
+  - dk65-grajewo-06
+  - dk65-grajewo-05
+  - dk65-grajewo-04
+  - dk65-grajewo-03
+  - dk65-grajewo-02
+  - dk65-grajewo-01
+  - monki
+  paths:
+  - link:w24-r-31-dw670-20
+  - link:w24-r-30-dw670-21
+  - link:w24-r-29-dw670-20
+  - link:w24-r-28-dw670-19
+  - link:w24-r-27-dw670-18
+  - link:w24-r-26-dw670-17
+  - link:w24-r-25-dw670-16
+  - link:w24-r-24-dw670-15
+  - link:w24-r-23-dw670-14
+  - link:w24-r-22-dw670-13
+  - link:w24-r-21-dw670-12
+  - link:w24-r-20-dw670-11
+  - link:w24-r-19-dw670-10
+  - link:w24-r-18-dw670-09
+  - link:w24-r-17-dw670-08
+  - link:w24-r-16-dw670-07
+  - link:w24-r-15-dw670-06
+  - link:w24-r-14-dw670-05
+  - link:w24-r-13-dw670-04
+  - link:w24-r-12-dw670-03
+  - link:w24-r-11-dw670-02
+  - link:w24-r-10-dw670-01
+  - link:w24-r-09-dk65-grajewo-06
+  - link:w24-r-08-dk65-grajewo-07
+  - link:w24-r-07-dk65-grajewo-06
+  - link:w24-r-06-dk65-grajewo-05
+  - link:w24-r-05-dk65-grajewo-04
+  - link:w24-r-04-dk65-grajewo-03
+  - link:w24-r-03-dk65-grajewo-02
+  - link:w24-r-02-dk65-grajewo-01
+  - link:w24-r-01-monki

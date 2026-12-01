@@ -1265,6 +1265,7 @@ REGIONS: dict[str, Region] = {
         bbox=(766731.0, 642303.0, 768779.0, 644351.0), origin=(767755, 643327),
         teryt_powiat="2011", teryt_powiat_extra=(),
         status="WORKING_ASSUMPTION (etap 6, ADR 0203, komórka (-5,23))",
+        water=True,      # Brzozówka below DW670 bridge 407755676 (ADR 0210).
     ),
     "dw670-19": Region(
         id="dw670-19", title="DW670 — Goniądz → okolice Suchowoli, odcinek 19", candidate="L_dw670_etap6",
