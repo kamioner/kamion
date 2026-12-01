@@ -10,7 +10,7 @@ import sys
 import networkx as nx
 import osmium
 from pyproj import Transformer
-from shapely import LineString, Point, STRtree, box, union_all
+from shapely import LineString, Point, Polygon, STRtree, box, prepare, union_all
 from shapely.ops import substring
 
 sys.path.insert(0, "tools/worldgen")
@@ -22,6 +22,8 @@ ART = OUT.parent
 DATA = Path("Data")
 MATCH_M = 0.22  # 0.1 m rounding on some plan vertices, plus interpolated seams
 SIGN_M = 25.0  # candidates near the axis, matching the streetscape snap radius
+CONTEXT_M = 300.0  # WORKING_VALUE: look around the four DK65 fills for boundary evidence
+DK65_FILLS = {272699573, 407798961, 58806560, 440562862}
 
 
 def load(path):
@@ -72,23 +74,29 @@ def axes():
 def extract(pbf, area):
     project = Transformer.from_crs(4326, 2180, always_xy=True).transform
     west, south, east, north = Transformer.from_crs(2180, 4326, always_xy=True).transform_bounds(*area.bounds)
-    roads, signs = {}, []
+    roads, signs, settlements = {}, [], {}
+    prepare(area)
     features = osmium.osm.NODE | osmium.osm.WAY
     for obj in osmium.FileProcessor(str(pbf), features).with_locations():
         if isinstance(obj, osmium.osm.Node):
-            raw = obj.tags.get("traffic_sign", "")
-            if not raw or not obj.location.valid() or not (west <= obj.lon <= east and south <= obj.lat <= north):
+            sign_tags = [(key, obj.tags.get(key)) for key in ("traffic_sign", "traffic_sign:forward", "traffic_sign:backward")
+                         if obj.tags.get(key)]
+            if not sign_tags or not obj.location.valid() or not (west <= obj.lon <= east and south <= obj.lat <= north):
                 continue
             tags = dict(obj.tags)
-            codes = parse_traffic_sign(raw, tags)
-            if raw == "city_name":
-                codes = ["E-17a"]
-            codes = [c for c in codes if c.startswith("B-33") or c in {"B-34", "D-42", "D-43", "E-17a", "E-18a"}]
-            if codes:
-                point = Point(project(obj.lon, obj.lat))
-                if area.intersects(point):
-                    signs.append((obj.id, point, codes, tags))
-        elif obj.tags.get("highway") in roadgraph.DRIVABLE:
+            point = Point(project(obj.lon, obj.lat))
+            if not area.intersects(point):
+                continue
+            for key, raw in sign_tags:
+                codes = ["E-17a"] if raw == "city_name" else parse_traffic_sign(raw, tags)
+                codes = [c for c in codes if c.startswith("B-33") or c in {"B-34", "D-42", "D-43", "E-17a", "E-18a"}]
+                if codes:
+                    direction = (tags.get("traffic_sign:direction") or tags.get("direction", "")
+                                 if key == "traffic_sign" else key.split(":")[1])
+                    signs.append((obj.id, point, codes, direction, key, raw))
+        elif obj.tags.get("highway") in roadgraph.DRIVABLE or obj.tags.get("landuse") in {
+            "residential", "farmyard"
+        }:
             nodes = [(n.ref, n.lon, n.lat) for n in obj.nodes if n.location.valid()]
             if len(nodes) != len(obj.nodes) or len(nodes) < 2:
                 continue
@@ -97,9 +105,13 @@ def extract(pbf, area):
                 continue
             x, y = project(lon, lat)
             line = LineString(zip(x, y))
-            if area.intersects(line) and line.length > 0:
+            if not area.intersects(line) or line.length == 0:
+                continue
+            if obj.tags.get("highway") in roadgraph.DRIVABLE:
                 roads[obj.id] = (line, ids, dict(obj.tags))
-    return roads, signs
+            elif line.is_ring:
+                settlements[obj.id] = (obj.tags.get("landuse"), Polygon(line))
+    return roads, signs, settlements
 
 
 def directed_axis(roads, anchors, refs):
@@ -178,14 +190,13 @@ def road_pieces(axis, roads):
 
 
 def sign_rows(label, axis, pieces, roads, signs):
-    for node, point, codes, tags in signs:
+    for node, point, codes, direction, key, raw in signs:
         distance = axis.distance(point)
         if distance > SIGN_M:
             continue
         s = axis.project(point)
         nearby = [p for p in pieces if p[2] is not None and p[0] - 1 <= s <= p[1] + 1]
         attached = [p for p in nearby if node in roads[p[2]][1]]
-        direction = tags.get("traffic_sign:direction") or tags.get("direction", "")
         for code in codes:
             following = []
             for start, stop, way, travel in attached:
@@ -198,16 +209,21 @@ def sign_rows(label, axis, pieces, roads, signs):
             if code.startswith("B-33_") and len(following) == 1 and distance <= MATCH_M:
                 value = following[0][1]
                 finding = "brak limitu za znakiem" if not value else "zgodny" if value == code[5:] else "sprzeczny"
+            if code == "D-42" and len(following) == 1 and distance <= MATCH_M and following[0][1] == "90":
+                finding = "rozjazd granicy D-42 i limitu 90"
             yield dict(os=label, m=round(s, 2), osm_node=node, znak=code, kierunek=direction,
                        E=round(point.x, 2), N=round(point.y, 2), dystans_m=round(distance, 2),
                        way_topologiczny=";".join(str(p[2]) for p in attached),
-                       way_i_limit_za_znakiem=json.dumps(following, ensure_ascii=False), wynik=finding)
+                       way_i_limit_za_znakiem=json.dumps(following, ensure_ascii=False),
+                       tag=key, raw=raw, wynik=finding)
 
 
 def speed_rows(label, axis, pieces, roads):
+    authored = roadgraph.load_authored_speeds() if roadgraph.AUTHORED_SPEEDS.is_file() else {}
     for start, stop, way, direction in pieces:
         tags = roads[way][2] if way is not None else {}
         attr = roadgraph.edge_attrs(tags, stop-start)["maxspeed"] if tags else {}
+        after = roadgraph.edge_attrs(tags, stop-start, authored.get(way))["maxspeed"] if tags else {}
         p, q = axis.interpolate(start), axis.interpolate(stop)
         extras = {k: v for k, v in tags.items() if k.startswith(("maxspeed:", "source:maxspeed", "zone:traffic"))}
         oneway = tags.get("oneway", "yes" if tags.get("highway") in {"motorway", "motorway_link"} or
@@ -218,7 +234,28 @@ def speed_rows(label, axis, pieces, roads):
                    osm_way=way, ref=tags.get("ref", ""), name=tags.get("name", ""), highway=tags.get("highway", ""),
                    oneway=oneway, kierunek_osm=direction, przeciwny_do_oneway=int(wrong_dir), lanes=tags.get("lanes", ""),
                    maxspeed=tags.get("maxspeed", ""), tagi_predkosci=json.dumps(extras, ensure_ascii=False, sort_keys=True),
-                   graf_przed=attr.get("v"), zrodlo_grafu_przed=attr.get("src", ""))
+                   graf_przed=attr.get("v"), zrodlo_grafu_przed=attr.get("src", ""),
+                   graf_po=after.get("v"), zrodlo_grafu_po=after.get("src", ""))
+
+
+def dk65_context(rows, roads, signs, settlements):
+    for i, row in enumerate(rows):
+        way = row["osm_way"]
+        if way not in DK65_FILLS:
+            continue
+        line, ids, tags = roads[way]
+        previous, following = rows[i-1], rows[i+1]
+        neighbors = [roads[r["osm_way"]] for r in (previous, following)]
+        assert all(r["maxspeed"] == "90" and r["highway"] == "primary" and r["oneway"] == "no" and r["lanes"] in {"2", ""}
+                   for r in (previous, following))
+        assert all(set(ids).intersection(other_ids) for _, other_ids, _ in neighbors)
+        landuse = sorted((round(line.distance(p), 2), oid, landuse) for oid, (landuse, p) in settlements.items()
+                         if line.distance(p) <= CONTEXT_M)
+        boundaries = sorted((round(line.distance(p), 2), node, codes) for node, p, codes, *_ in signs
+                            if line.distance(p) <= CONTEXT_M)
+        yield dict(os=row["os"], way=way, od_m=row["od_m"], do_m=row["do_m"], dl_way_m=round(line.length, 2),
+                   przed=previous["osm_way"], po=following["osm_way"], ref=tags["ref"], bridge=tags.get("bridge", ""),
+                   landuse_do_300m=json.dumps(landuse), znaki_do_300m=json.dumps(boundaries))
 
 
 def main():
@@ -230,7 +267,7 @@ def main():
     pbf = DATA / "raw/osm/podlaskie-261108.osm.pbf"
     with pbf.open("rb") as stream:
         assert hashlib.file_digest(stream, "sha256").hexdigest() == manifest["sha256"]
-    roads, signs = extract(pbf, extent)
+    roads, signs, settlements = extract(pbf, extent)
     points669 = [xy for row in tiles1 if row["chain"] == "DW669" for xy in ends(row["tile"])]
     # Adjacent tile definitions round the same crossing independently; follow listed points in order.
     anchors = [xy for i, xy in enumerate(points669) if i == 0 or math.dist(xy, points669[i-1]) > MATCH_M]
@@ -246,18 +283,31 @@ def main():
         speed.extend(rows)
         signal.extend(signs_here)
         lengths = Counter()
+        directional = 0.0
+        wrong_dir = 0.0
+        overridden = 0.0
         for row in rows:
             key = row["zrodlo_grafu_przed"] or "unmatched"
             lengths[key] += row["dl_m"]
+            if row["przeciwny_do_oneway"]:
+                wrong_dir += row["dl_m"]
+            if row["zrodlo_grafu_po"] == "authored_override":
+                overridden += row["dl_m"]
+            if not row["maxspeed"] and {"maxspeed:forward", "maxspeed:backward"} <= json.loads(row["tagi_predkosci"]).keys():
+                directional += row["dl_m"]
         total = axis.length
         summary.append(dict(os=label, m=round(total, 2), osm_m=round(lengths["osm"], 2),
                             derived_m=round(lengths["derived"], 2), bez_tagu_m=round(lengths["default"], 2),
                             niedopasowane_m=round(lengths["unmatched"], 2),
                             pokrycie_pct=round((lengths["osm"]+lengths["derived"])/total*100, 2),
+                            tylko_kierunkowe_m=round(directional, 2), przeciwnie_do_oneway_m=round(wrong_dir, 2),
+                            override_m=round(overridden, 2), fallback_po_m=round(lengths["default"]-overridden, 2),
                             braki_way=len({r["osm_way"] for r in rows if r["zrodlo_grafu_przed"] == "default"}),
                             B33=sum(r["znak"].startswith("B-33") for r in signs_here),
                             D42_D43=sum(r["znak"] in {"D-42", "D-43"} for r in signs_here),
                             E17a_E18a=sum(r["znak"] in {"E-17a", "E-18a"} for r in signs_here)))
+        if label == "3 DK65":
+            write("dk65-kontekst.csv", list(dk65_context(rows, roads, signs, settlements)))
     write("odcinki.csv", speed)
     write("znaki.csv", signal)
     write("pokrycie.csv", summary)

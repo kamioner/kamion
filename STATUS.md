@@ -852,3 +852,6 @@ Następnie: Get-Content Data/Plans/d67-etap1/szwy.csv
 
 Wyznaczono siedem osi o łącznej długości ok. 169 km bez luk dopasowania geometrii. Najsłabsze pokrycie etapu 6 wynosi 25,36%. Na DK65 cztery krótkie luki leżą między odcinkami 90 km/h.
 Następnie: Import-Csv artifacts/codex-maxspeed-etap-s25/odcinki.csv | Where-Object os -eq '3 DK65'
+
+PBF pokazuje cztery krótkie mosty DK65 pomiędzy odcinkami 90 km/h. Dodano fallback WORKING_VALUE 90 km/h dla tych way i pomijanie syntetycznego B-33 z fallbacku. Budżety przed zmianą: 63 PASS.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stage_maxspeed.py
