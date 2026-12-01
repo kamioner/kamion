@@ -1861,37 +1861,39 @@ def guardrail(lin, P, Z, key, tall=None, term=(False, False), term_tall=(False, 
     # middle of the terminal, and runs too short for two 4 m terminals get 2 m ones instead of none.
     if n <= 2 * tl + 4:
         tl = 2 if n >= 8 else 0
+    s_all = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
     term_posts = []
     if tl:
         if term[0] and (term_tall[0] or not tall[:tl + 1].any()):
-            top[:tl + 1] = np.linspace(S.GUARDRAIL_TERMINAL_END_TOP, S.GUARDRAIL_H, tl + 1)
             lo = tl
             if tl >= 4:
                 term_posts.append(tl // 2)
         if term[1] and (term_tall[1] or not tall[-tl - 1:].any()):
-            top[-tl - 1:] = np.linspace(S.GUARDRAIL_H, S.GUARDRAIL_TERMINAL_END_TOP, tl + 1)
             hi = n - tl
             if tl >= 4:
                 term_posts.append(n - 1 - tl // 2)
-    # ADR 0159 (SBS 482392: the terminal of a run on a kerb ended over a verge that falls away from the road): the
-    # foot line of a ground terminal follows the ground under it when that lies lower (up to TERMINAL_GROUND_DROP_M),
-    # fully at the end, not at all at the inner post
+    # Ease the terminal into the rail along the actual station distances. Seat the
+    # tip on the ground, then blend that one correction back to the rail. Sampling
+    # every terminal station made the W-beam kink over the gravel/ditch transition.
     if tl and (lo > 0 or hi < n):
         Z = np.asarray(Z, float).copy()
         try:
             zg_ = np.asarray(lin.z(P), float)
         except Exception:                                   # noqa: BLE001 - a Lin without a ground sampler (tests)
             zg_ = np.full(n, np.nan)
-        for idx, w in ((np.arange(0, lo + 1), np.linspace(1.0, 0.0, lo + 1)) if lo > 0 else (None, None),
-                       (np.arange(hi - 1, n), np.linspace(0.0, 1.0, n - hi + 1)) if hi < n else (None, None)):
-            if idx is None or tall[idx].any():
-                continue
-            dz = np.clip(Z[idx] - zg_[idx], 0.0, TERMINAL_GROUND_DROP_M)
-            Z[idx] -= np.where(np.isfinite(dz), dz, 0.0) * w
+        terminals = ([np.arange(lo + 1)] if lo > 0 else []) + ([np.arange(n - 1, hi - 2, -1)] if hi < n else [])
+        for idx in terminals:
+            tip = idx[0]
+            distance = np.abs(s_all[idx] - s_all[tip])
+            t = distance / max(distance[-1], 1e-9)
+            weight = 1 - t**2 * (3 - 2 * t)
+            top[idx] -= (S.GUARDRAIL_H - S.GUARDRAIL_TERMINAL_END_TOP) * weight
+            if not tall[idx].any() and np.isfinite(zg_[tip]):
+                drop = np.clip(Z[tip] - zg_[tip], 0.0, TERMINAL_GROUND_DROP_M)
+                Z[idx] -= drop * weight
     d = np.gradient(P, axis=0)
     d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-9)[:, None]
     nrm = np.column_stack([-d[:, 1], d[:, 0]])
-    s_all = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
     # posts: one family per run of low / tall points (shared boundary point belongs to the tall run)
     k = lo
     while k < hi:

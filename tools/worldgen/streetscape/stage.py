@@ -172,7 +172,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     plot_plan = getattr(w, "plot_plan", None) or plan_plots(w, rid, blds)
     plot_paved = PLT.paved_items(plot_plan, roads_poly, bpoly, paved)
     pmask = PV.rasterize_polys([p["poly"] for p in paved + plot_paved], hf) & ~rmask
-    pz = PV.paved_heights(hf, road_z, rmask, pmask)
+    pz = PV.paved_heights(hf, road_z, rmask, pmask, overrides)
     shapely.prepare(roads_poly)
     rep["cycleways"] = cyc_rep
     # ADR 0124 r2: the ground of the house plots reads the ROAD height on the nodes of the road footprint (the yards
@@ -223,6 +223,15 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         zc = PV.conform_park_flush(zc, pz, flush_mask, rmask | other_mask | deck_mask)
     bmask = PV.rasterize_polys([b["poly"] for b in blds], hf)
     zc = np.where(bmask & ~mask, np.minimum(zc, sm), zc)        # ground under buildings never above the floor
+    if any(o.get("kind") == "terrain_grade" for o in overrides):
+        grade_keep = mask | bmask
+        for keep in (_wr, _wf):
+            if keep is not None:
+                grade_keep |= keep
+        graded = CF.feather_grades(zc, hf, overrides, grade_keep)
+        # A local grade can remove the LiDAR teeth beside an abutment but must respect the span clearance.
+        capped = CF.clamp_under_decks(graded, deck, deck_mask, thick, grade_keep)
+        zc = np.where(graded != zc, capped, zc)
     for hero in heroes:
         grading = hero["override"].get("foundation_grading")
         if not grading:
@@ -267,7 +276,8 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if cyc_items:
         CY.paint(w.buf, cyc_items, PV.road_footprint_polygon([p for p in road_parts if p.mat.startswith("road_")]), cyc_rep)
     log("cycleways", {k: v for k, v in cyc_rep.items() if k != "bdot_replaced"})
-    PV.build_meshes(w.buf, plot_paved, np.where(np.isfinite(pz), pz, np.where(rmask, road_z, sm)), hf,
+    plot_grid = np.where(np.isfinite(pz), pz, np.where(rmask, road_z, sm))
+    PV.build_meshes(w.buf, plot_paved, plot_grid, hf,
                     walls=bpoly.boundary, roads_poly=roads_poly, road_surface=sidewalk_top)
     zsurf_g = np.where(mask, zjoin, zc)
 
@@ -391,6 +401,9 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     def zgarden(q):
         return float(zground(*q))
 
+    def zpaving(q):
+        return float(PV.bilinear(plot_grid, hf, *q)) + S.PAVED_LIFT
+
     # ADR 0163 (G7): front hedges / shrub strips and broadleaf garden trees of the house plots are planned and meshed
     # by streetscape.plantings; KAMION_GARDENS_0163=0 reproduces the world without them (baseline ablation only)
     gardens_0163 = os.environ.get("KAMION_GARDENS_0163", "1") != "0"
@@ -399,7 +412,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if gardens_0163:
         PT.plan_house_greenery(plot_plan, rep)
     plots = PLT.build(w.buf, plot_plan, zplot, FU.SurfaceTop([p_ for p_ in w.buf.parts if p_.layer == "road"]), rep,
-                      items=pl.items, driveway_carriage=carriage, plant_zf=zgarden)
+                      items=pl.items, driveway_carriage=carriage, plant_zf=zgarden, paving_zf=zpaving)
     if gardens_0163:
         PT.front_gardens(w.buf, plot_plan, zgarden, rep, half=float(w.region["bbox"]["width_m"]) / 2)
         log("garden fronts", {k: v for k, v in rep["garden_fronts"].items() if k != "list"})

@@ -1187,3 +1187,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-terrain-fit-s25 · przegląd wejść
 - Przeczytano reguły, ADR 0033/0188/0310/0334 i preflight. Obejrzano po pięć archiwalnych kadrów w clear i overcast. Unity Library nieobecne.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-terrain-fit-s25/probe.py po przygotowaniu sondy geometrii.
+
+## codex-terrain-fit-s25 · poprawki generatorów
+- Próbki GLB/NMT wskazały do 4,61 m różnicy na sąsiednich węzłach stożka i 1,31 m przy polu. Zjazd w Knyszyńskiej to plot BDOT 2C9A9AB3-F067-0F0D-E053-CA2BA8C04DCD.
+- Wprowadzono lokalne wygładzanie terenu i DDR, profil zjazdu na wspólnej rzędnej oraz wygaszenie zakończeń W-beam.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_driveway_crossing_s24.py tests/gis/test_guardrail_overlap.py tests/gis/test_budget_0221.py`.

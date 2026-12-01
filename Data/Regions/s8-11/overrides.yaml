@@ -2,6 +2,13 @@
 # Every entry survives a re-import; coordinates are region-local E/N (origin EPSG:2180 751371, 592127)
 # or EPSG:2180 where the key says so.
 overrides:
+  - id: s8-11-abutment-batters
+    kind: terrain_grade
+    polygon_en: [[-946, -22], [-897, -22], [-897, 15], [-914, 61], [-954, 61]]
+    sigma_m: 2.5
+    feather_m: 9.0
+    reason: "W19 route-s2000: uskoki NMT po obu stronach wiaduktu. Promienie do siatki GLB i próbki NMT 1 m. Parametry wygładzania WORKING_VALUE."
+    verify: "High clear / overcast, route-s2000."
   # weathering-s24 (ADR 0238 / 0348 addendum, wave 13): roof covering COLOR_0 (dirt runs, moss, odd tiles) and block-fence
   # variants. Opt-in per region, so the Bialystok tiles stay bit-identical (ADR 0238).
   - id: s8-11-weathering-s24

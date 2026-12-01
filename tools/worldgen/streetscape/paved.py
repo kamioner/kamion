@@ -31,7 +31,7 @@ from shapely.geometry import Polygon
 from roads import standards as S
 from streetscape import pavements as PVM
 from terrain_mesh.chunks import fine_surface_profile, sample_surface
-from terrain_mesh.conform import GRASS_STEEP_NZ
+from terrain_mesh.conform import GRASS_STEEP_NZ, feather_grades
 
 # surface -> material (MATERIALS in build_world)
 BDOT_SURFACE = {"kostka prefabrykowana": "yard_paving", "beton": "yard_concrete", "masa bitumiczna": "yard_asphalt",
@@ -275,13 +275,14 @@ def rasterize_polys(polys, hf):
     return features.rasterize(shapes, out_shape=(H, W), transform=tr, all_touched=True).astype(bool)
 
 
-def paved_heights(hf, road_z, road_mask, pmask):
+def paved_heights(hf, road_z, road_mask, pmask, overrides=()):
     """Smoothed NMT inside paved areas, blended into the adjacent road heights (flush joins)."""
     sm = ndimage.gaussian_filter(hf.z, S.PAVED_SMOOTH_M)
     delta = np.where(road_mask, road_z - sm, 0.0)
     d, (jj, ii) = ndimage.distance_transform_edt(~road_mask, return_indices=True)
     w = np.clip(1.0 - d / S.PAVED_BLEND_M, 0.0, 1.0)
     z = sm + delta[jj, ii] * w
+    z = feather_grades(z, hf, overrides, road_mask, paving=True)
     return np.where(pmask, z, np.nan)
 
 
