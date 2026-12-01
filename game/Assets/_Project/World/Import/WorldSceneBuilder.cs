@@ -69,10 +69,16 @@ namespace Game.World.Import
             rootGo.transform.position = new Vector3(0f, (float)-r.AnchorZ, 0f);
             var infos = new List<WorldRegionRoot.ChunkInfo>();
             int colliders = 0;
-            bool denseLod = k_DenseCityTiles.Contains(r.Region) && Game.Editor.Build.EditorTools.Arg("-cityBudget", "B") != "A";
+            string budget = Game.Editor.Build.EditorTools.Arg("-cityBudget", "B");
+            bool denseLod = k_DenseCityTiles.Contains(r.Region) && budget != "A";
+            bool tuned = budget == "B";
+            bool earlyStreetCull = (tuned || budget == "B3" || budget == "B31") && tier == "High" &&
+                (r.Region == "bialystok-bojary" || r.Region == "bialystok-maczka" || r.Region == "bialystok-mickiewicza");
+            // WORKING_VALUE: a 10% shorter world LOD range on the three measured High tiles.
+            float worldLodScale = tuned && earlyStreetCull ? 0.9f : 1f;
             foreach (var ch in r.Chunks)
             {
-                BuildChunk(ch, rootGo.transform, r, tier, denseLod, ref colliders);
+                BuildChunk(ch, rootGo.transform, r, tier, denseLod, earlyStreetCull, earlyStreetCull && (tuned || budget == "B31"), worldLodScale, ref colliders);
                 infos.Add(new WorldRegionRoot.ChunkInfo { id = ch.Id, minEN = ch.Min, maxEN = ch.Max, corridor = ch.Corridor, sha256 = ch.Sha256 });
             }
             root.chunks = infos.ToArray();
@@ -85,7 +91,12 @@ namespace Game.World.Import
             // GPU-instanced props and trees (ADR 0012) - in region-root space, like the chunks.
             // Reload by path: NewScene(Single) unloads unreferenced assets, which turns the in-memory reference fake-null.
             var instances = AssetDatabase.LoadAssetAtPath<WorldInstanceSet>($"{r.Dir}/Instances.asset");
-            if (instances != null) rootGo.AddComponent<WorldInstances>().set = instances;
+            if (instances != null)
+            {
+                var worldInstances = rootGo.AddComponent<WorldInstances>();
+                worldInstances.set = instances;
+                worldInstances.lodRangeScale = worldLodScale;
+            }
             else Debug.LogWarning("[IMPORT] Instances.asset missing - no props or trees in " + scenePath);
             colliders += BuildPropColliders(r, rootGo.transform);
             BuildBarriers(r, rootGo.transform);
@@ -388,7 +399,7 @@ namespace Game.World.Import
         // plots (ADR 0124): kit geometry of the house plots (fences, gates, plants) - LOD0 / LOD1, shadow caster; with
         // plot_ground it is listed in PlotViewCull (shorter range in mirror cameras).
 
-        static void BuildChunk(RegionImporter.Chunk ch, Transform parent, RegionImporter.Result r, string tier, bool denseLod, ref int colliders)
+        static void BuildChunk(RegionImporter.Chunk ch, Transform parent, RegionImporter.Result r, string tier, bool denseLod, bool earlyStreetCull, bool earlyFacades, float worldLodScale, ref int colliders)
         {
             var go = new GameObject("Chunk_" + ch.Id);
             go.transform.SetParent(parent, false);
@@ -421,17 +432,29 @@ namespace Game.World.Import
                 if (denseLod && i == 1)
                     names = names.Where(n => n != "plots" && n != "furniture");
                 Renderer[] Renderers(IEnumerable<string> layers) => layers.Where(byNode.ContainsKey).Select(n => byNode[n]).ToArray();
-                if (denseLod && i == 0 && byNode.ContainsKey("buildings") && byNode.ContainsKey("buildings_lod1"))
+                bool switchBuildings = byNode.ContainsKey("buildings") && byNode.ContainsKey("buildings_lod1");
+                if (denseLod && i == 0 && (switchBuildings || earlyStreetCull))
                 {
-                    // Split only the first building span. Terrain, road paint and crossings keep their original thresholds.
-                    lods.Add(new LOD(H(half + r.LodSwitchM[1] * 0.5f), Renderers(names)));
-                    names = names.Select(n => n == "buildings" ? "buildings_lod1" : n);
+                    // B3 shares the existing mid-span switch with street detail (ADR 0282).
+                    float streetHeight = H(half + r.LodSwitchM[1] * 0.5f);
+                    // The upper storey above the Bojary retaining wall keeps its windows at route_s 612.
+                    bool preserveFacade = worldLodScale < 1f && r.Region == "bialystok-bojary";
+                    if (preserveFacade) streetHeight *= worldLodScale;
+                    float facadeHeight = earlyFacades && switchBuildings && !preserveFacade
+                        ? H(half + r.LodSwitchM[1] / 3f) : streetHeight;
+                    lods.Add(new LOD(facadeHeight, Renderers(names)));
+                    if (switchBuildings)
+                        names = names.Select(n => n == "buildings" ? "buildings_lod1" : n);
+                    if (facadeHeight > streetHeight)
+                        lods.Add(new LOD(streetHeight, Renderers(names)));
+                    if (earlyStreetCull)
+                        names = names.Where(n => n != "plots" && n != "furniture");
                 }
                 float h = i + 1 < table.Length ? H(r.LodSwitchM[i + 1] + half) : 0.0005f;
                 lods.Add(new LOD(h, Renderers(names)));
             }
             lg.SetLODs(lods.ToArray());
-            lg.size = size;
+            lg.size = size * worldLodScale;
             lg.localReferencePoint = new Vector3((ch.Min.x + ch.Max.x) * 0.5f, 140f, (ch.Min.y + ch.Max.y) * 0.5f);
             lg.fadeMode = LODFadeMode.None;
 

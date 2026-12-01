@@ -27,6 +27,8 @@ namespace Game.World
         public WorldInstanceSet set;
         [Tooltip("Multiplier on all switch/cull distances on top of QualitySettings.lodBias")]
         public float distanceScale = 1f;
+        [Tooltip("Region LOD multiplier for trees and props (ADR 0282). Parked vehicles use their own range.")]
+        public float lodRangeScale = 1f;
         [Tooltip("Camera types that receive instances")]
         public bool includeSceneViewCamera = true;
 
@@ -462,7 +464,7 @@ namespace Game.World
             Vector3 cp = cam.transform.position;
             // ADR 0068: extra views (mirrors) use their own LOD scale on the tier bias (Game.Core.ExtraViewLod), whatever
             // the order of the beginCameraRendering handlers.
-            float scale = Mathf.Max(0.05f, ExtraViewLod.EffectiveLodBias(cam) * distanceScale);
+            float scale = Mathf.Max(0.05f, ExtraViewLod.EffectiveLodBias(cam) * distanceScale * lodRangeScale);
             float far = cam.farClipPlane, far2 = far;   // far2: the chunk-merge loop runs before cells (same limit)
             // PC Low uses one card mesh through 40 m (60 m library LOD1 end). Mirrors retain their own LOD scale.
             bool nearCrowns = QualityProfileApplier.UseNearTreeCrowns && !cam.TryGetComponent(out IExtraViewCamera _);
