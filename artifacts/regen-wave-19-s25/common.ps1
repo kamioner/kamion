@@ -57,3 +57,11 @@ function Render-Tile($id,$phase) {
         }
     }
 }
+
+function Assert-TurnRestrictions([string]$Tile) {
+    $file = "$waveRoot/Data/Regions/$Tile/turn_restrictions.json"
+    $doc = Get-Content -LiteralPath $file -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+    if ($doc.schema -cne 'truck-sim-pl/turn-restrictions/1' -or $doc.restrictions -isnot [array]) {
+        throw "Nieprawidłowy schemat zakazów skrętu: $file"
+    }
+}
