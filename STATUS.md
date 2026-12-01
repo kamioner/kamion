@@ -830,3 +830,6 @@ Następny krok lidera: git diff --stat d15187556^..codex-gugik-etap5-s25
 
 Poranny przegląd S25: dodano reprodukcje oferty ODbL, via między jezdniami i wejścia PBF. Dowód w przed.txt.
 Następnie: rg -n 'OpenStreetMap section' scripts/package-windows.py
+
+P1: oferta wymaga widocznej nazwy ZIP w sekcji OSM i w notices. Regresja komentarza przeszła.
+Następnie: Get-Content tools/worldgen/navgraph/build_stage_restrictions.py
