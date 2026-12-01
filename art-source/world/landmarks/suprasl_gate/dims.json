@@ -1,0 +1,54 @@
+{
+  "axis": {
+    "origin_en": [
+      -866.95,
+      375.154
+    ],
+    "u": [
+      1,
+      0
+    ]
+  },
+  "floor_above_ground_m": 0.0,
+  "min_plinth_depth_m": 2.35,
+  "budget": [
+    2400,
+    600,
+    90
+  ],
+  "confidence": {
+    "envelope": "BDOT10k / GUGiK LoD2, heights relative to ground",
+    "authored_overrides": "WORKING_VALUE based on Commons photographs 01–05. NMT ground sampled at build time."
+  },
+  "fence": {
+    "profile": "suprasl_masonry",
+    "h": 2.05,
+    "bay": 3.0,
+    "lines_uv": [
+      [
+        [
+          3.09,
+          6.685
+        ],
+        [
+          2.328,
+          17.246
+        ]
+      ],
+      [
+        [
+          5.504,
+          -19.735
+        ],
+        [
+          5.037,
+          -14.254
+        ],
+        [
+          4.5,
+          -9.044
+        ]
+      ]
+    ]
+  }
+}

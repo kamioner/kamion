@@ -40,20 +40,31 @@ public static class GrajewoPreview
         RunSite("artifacts/codex-hero-korycin-s25", "Korycin", "dk8-korycin-17", new[] { "fence" });
     }
 
-    static void RunSite(string artifact, string siteName, string regionId, string[] afterNodes, bool[] variants = null)
+    public static void RunSuprasl()
+    {
+        RunSite("artifacts/codex-hero-suprasl-s25", "Suprasl", "dw676-suprasl-08", new[] { "after" },
+            beforeNodes: new[] { "before" });
+    }
+
+    static void RunSite(string artifact, string siteName, string regionId, string[] afterNodes,
+                        bool[] variants = null, string[] beforeNodes = null)
     {
         string root = EditorTools.RepoRoot;
-        var catalog = Obj(Parse(File.ReadAllText(Path.Combine(root, "art-source/world/materials/streetscape_materials.json"))));
+        string materials = Path.Combine(root, artifact, "preview-materials.json");
+        if (!File.Exists(materials))
+            materials = Path.Combine(root, "art-source/world/materials/streetscape_materials.json");
+        var catalog = Obj(Parse(File.ReadAllText(materials)));
         var site = JsonUtility.FromJson<Site>(File.ReadAllText(Path.Combine(root, artifact, "gis-placement.json")));
         var stage = GlbReader.Load(Path.Combine(root, artifact, "preview.glb"));
         string stamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
         int total = 0;
         variants ??= new[] { false, true };
+        beforeNodes ??= new[] { "baseline", "baseline_fence" };
         foreach (bool after in variants)
         {
             string tag = after ? "after" : "before";
             string scene = $"{siteName}_{stamp}_{tag}";
-            Build(scene, stage, site, catalog, siteName, regionId, afterNodes, after);
+            Build(scene, stage, site, catalog, siteName, regionId, after ? afterNodes : beforeNodes, after);
             foreach (string preset in new[] { "clear", "overcast" })
                 total += VisualQaRunner.Render(scene, 1280, 720, "High", Path.Combine(root, artifact, "unity", tag, preset), preset);
         }
@@ -64,7 +75,7 @@ public static class GrajewoPreview
     }
 
     static void Build(string name, GlbReader stage, Site site, Dictionary<string, object> catalog, string siteName,
-                      string regionId, string[] afterNodes, bool after)
+                      string regionId, string[] nodes, bool after)
     {
         string dir = $"Assets/_Generated/{siteName}Preview/{name}";
         Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Materials"));
@@ -74,7 +85,7 @@ public static class GrajewoPreview
         var region = new RegionImporter.Result { Dir = dir, Region = regionId };
         WorldPbrMaterials.Reset();
         StaticMesh(stage, "context", region, catalog);
-        foreach (string node in after ? afterNodes : new[] { "baseline", "baseline_fence" })
+        foreach (string node in nodes)
             StaticMesh(stage, node, region, catalog);
         if (after)
             AddInstances(site.preview_instances, region, catalog);

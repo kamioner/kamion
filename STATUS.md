@@ -1001,3 +1001,67 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity-runda3.log -Tail 30`
 - Obejrzano 28 końcowych PNG Unity PC High clear/overcast. Wynik GIS: 78 zaliczonych. Jakość w pełnym `s8-09` pozostaje do odbioru z ekranami i zielenią. Dowody i raport: `artifacts/codex-hero-fix-raduly-s25/WYNIKI.md`.
 - Następny krok lidera po przygotowaniu danych i zajęciu slotu heavy: `cmd /c scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region s8-09`
+
+## codex-hero-suprasl-s25 · rozpoznanie
+- Zweryfikowano ADR 0067, 0070 i 0320, wzorce Grajewa i Bokin oraz referencje Commons, LoD i ortofoto. Kafel 08 ma `definition_only`; odbiór A/B w izolowanej scenie Unity.
+- Następny krok: `rg -n 'def _rings|def _building_record' tools/worldgen` i ekstrakt obrysów, powierzchni LoD2 oraz osi OSM do generatora.
+
+## codex-hero-suprasl-s25 · dane źródłowe
+- Wyodrębniono siedem obrysów BDOT10k z odpowiadającymi powierzchniami LoD2 oraz sześć osi i barier OSM. Cerkiew 51 m, brama 33,43 m w LoD2. Potwierdzono z ortofoto układ krat X.
+- Następny krok: `rg -n 'def _truss|def _footway' tools/worldgen/streetscape/truss_bridge.py` i wariant łukowy dla w61216958.
+
+## codex-hero-suprasl-s25 · most
+- Dodano wariant łukowy do ścieżki `truss_bridge` po OSM w61216958. Cięciwy i wspornikowy chodnik korzystają z krawędzi pomostu. Stężenia są warunkowane prześwitem nad profilem drogi.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_suprasl.py` po dodaniu modelera cerkwi i zabudowań.
+
+## codex-hero-suprasl-s25 · zespół klasztorny
+- Siedem wymienianych obrysów BDOT, siedem prototypów z trzema LOD-ami, profil pięciu hełmów cerkwi i dzwonnicy, otwarta brama i dwa mury terenowe. Suma modeli przed murem 8 668 / 2 254 / 298 tris.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_suprasl.py` po dodaniu kamer i izolowanego podglądu.
+
+## codex-hero-suprasl-s25 · próba GIS
+- Izolowany profil DW676 dał bieg 72,48 m, łuk 54,79 m, 8 par wieszaków, 7 pól X i konserwatywną skrajnię 5,52 m. Siedem wpisów hero, bez stale.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` pod slotem heavy i przegląd 16 kadrów.
+
+## codex-hero-suprasl-s25 · materiały podglądu
+- Podgląd używa katalogu materiałów z manifestu generatora. Uzupełniono katalog tekstur sceny kontrolnej i dodano regresje budżetu, osadzenia oraz skrajni.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` i oględziny kadrów.
+
+## codex-hero-suprasl-s25 · korekta po renderze
+- Obejrzano pierwszy przebieg Unity (16 PNG). Zamknięto otwartą górną elewację bramy, odtworzono profil jej hełmu, poprawiono kamery i dopasowano podłoże podglądu do jezdni. Monaster z murami ma 9 300 / 2 526 / 310 tris.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` i ponowne porównanie High clear/overcast.
+
+## codex-hero-suprasl-s25 · styk hełmu
+- Drugi przebieg potwierdził zamknięcie elewacji i ciągłość podejścia drogowego. Dosunięto hełm do czterech pomierzonych okapów, dodano kadr cerkwi z dziedzińca i poprawiono kanały materiału wody.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` po odtworzeniu GLB podglądu przez `preview_suprasl.py`.
+
+## codex-hero-suprasl-s25 · szczyty i latarnie cerkwi
+- Kadr z dziedzińca wyszczególnił styki narożnych hełmów. Wprowadzono dokładne obrysy ich nasad z LoD2 i podział cegła/tynk na szczytach. Monaster z murami ma 10 313 / 3 300 / 314 tris.
+- Następny krok: `pwsh tools/blender/world/landmarks/preview-suprasl-unity.ps1` po odtworzeniu GLB podglądu przez `preview_suprasl.py`.
+
+## codex-hero-suprasl-s25 · odbiór obrazu
+- Unity High PC wyrenderowało 20 PNG, pięć kamer przed i po dla clear i overcast. Sprawdzono zamknięte nasady hełmów, prześwit osi mostu i ciągłość jezdni. Cofnięto efekt uboczny w QualitySettings.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_suprasl_hero.py tests/gis/test_truss_bridge_0320.py` pod slotem heavy.
+
+## codex-hero-suprasl-s25 · bramka GIS
+- Pierwsza próba 81/82. Asercja nowej regresji miała sztywną granicę 127,000 m, a krawędź kolizji cięciwy wyszła 127,005 m przez wysokość kapy. Granicę odniesiono do niwelety. Geometria z odbioru Unity jest aktualna.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_suprasl_hero.py tests/gis/test_truss_bridge_0320.py` pod slotem heavy.
+
+## codex-hero-suprasl-s25 · zakończone
+- GIS 82/82 w 63,72 s. Monaster 10 313 / 3 300 / 314 tris, most 4 538 / 2 122 tris. Obejrzano 20 PNG z Unity High PC. Raport i dowody w artifacts/codex-hero-suprasl-s25. Slot zwolniony, kafel pozostaje definition_only.
+- Następny krok lidera po przygotowaniu kafla w fali 22: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dw676-suprasl-08` pod slotem heavy.
+
+## codex-hero-suprasl-s25 · scalenie main
+- Połączono pięć konfliktów, w tym STATUS i licencje. Zachowano oba profile muru, skrzydła bramy Grajewa, ustawienia LOD i cieni oraz cztery wejścia podglądu.
+- Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_grajewo_hero.py tests/gis/test_radule_church.py tests/gis/test_suprasl_hero.py tests/gis/test_beam_bridge_dw678.py`.
+
+## codex-hero-suprasl-s25 · bramki po scaleniu
+- GIS 112/112 w 66,04 s, w tym cztery bramki budżetowe. Obejrzano zachowane plansze A/B Supraśla High clear i overcast z wcześniejszego odbioru.
+- Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_korycin_hero.py` i `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.
+
+## codex-hero-suprasl-s25 · asercja muru Korycina
+- Pierwszy przebieg Korycina potwierdził dwa wpisy hero i kolizję muru. Zbiór materiałów obejmował także kolizję, bo używa tego samego identyfikatora co geometria widoczna. Asercja sprawdza teraz oddzielnie materiały obu warstw renderowania.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_korycin_hero.py` pod slotem heavy.
+
+## codex-hero-suprasl-s25 · odbiór scalenia
+- GIS 113/113 w 64,93 s, w tym wszystkie cztery bramki budżetowe. EditMode Win64 1/1, rzeczywisty import 13 prototypów z kontrolą LOD i cieni. Kod podglądu skompilowany w przebiegu EditMode. Slot zwolniony. Raport i dowody w artifacts/codex-hero-suprasl-s25.
+- Następny krok lidera: `git log --oneline 3c27f2c00..codex-hero-suprasl-s25`, a po integracji i przygotowaniu kafli uruchomić ich odbiór Visual QA High clear i overcast.
