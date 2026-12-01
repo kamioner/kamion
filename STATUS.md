@@ -1197,3 +1197,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Pytest 145/145, w tym cztery wymagane bramki budżetowe. Pomiar skoku węzłów przed→po: s8-09 4,610→1,699 m, s8-11 3,773→1,740 m, s8-12 1,310→0,509 m i Bacieczki 0,850→0,570 m.
 - Obejrzano PNG sieci wysokości przed/po i archiwalne kadry W19 High clear/overcast. Szczegóły i lista redo w artifacts/codex-terrain-fit-s25/WYNIKI.md.
 - Następny krok lidera po fali 20: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-terrain-fit-s25-redo`, potem przebudowa pięciu kafli i VQA wg raportu.
+
+## codex-terrain-fit-s25 · domknięcie terminali
+- Wygaszenie dotyczy naziemnych zakończeń W-beam. Potwierdzono ponownie 145/145 testów.
+- Następny krok lidera po fali 20: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-terrain-fit-s25-redo`, potem przebudowa i VQA z WYNIKI.md.

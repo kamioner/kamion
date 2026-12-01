@@ -1884,11 +1884,14 @@ def guardrail(lin, P, Z, key, tall=None, term=(False, False), term_tall=(False, 
         terminals = ([np.arange(lo + 1)] if lo > 0 else []) + ([np.arange(n - 1, hi - 2, -1)] if hi < n else [])
         for idx in terminals:
             tip = idx[0]
-            distance = np.abs(s_all[idx] - s_all[tip])
-            t = distance / max(distance[-1], 1e-9)
-            weight = 1 - t**2 * (3 - 2 * t)
+            on_ground = not tall[idx].any()
+            weight = np.linspace(1.0, 0.0, len(idx))
+            if on_ground:
+                distance = np.abs(s_all[idx] - s_all[tip])
+                t = distance / max(distance[-1], 1e-9)
+                weight = 1 - t**2 * (3 - 2 * t)
             top[idx] -= (S.GUARDRAIL_H - S.GUARDRAIL_TERMINAL_END_TOP) * weight
-            if not tall[idx].any() and np.isfinite(zg_[tip]):
+            if on_ground and np.isfinite(zg_[tip]):
                 drop = np.clip(Z[tip] - zg_[tip], 0.0, TERMINAL_GROUND_DROP_M)
                 Z[idx] -= drop * weight
     d = np.gradient(P, axis=0)
