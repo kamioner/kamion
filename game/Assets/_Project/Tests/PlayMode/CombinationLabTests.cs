@@ -274,28 +274,52 @@ namespace Game.Tests
             float start = seam - 15f;
             var slope = Quaternion.Euler(-Mathf.Atan(grade) * Mathf.Rad2Deg, 0, 0);
             SpawnCoupled(new Vector3(0, grade * start, start), slope, CargoPreset.Gross40t, false);
+            var tractorBoxes = m_Body.GetComponentsInChildren<BoxCollider>();
+            var trailerBoxes = m_Trailer.GetComponentsInChildren<BoxCollider>();
+            Assert.IsNotEmpty(tractorBoxes);
+            Assert.IsNotEmpty(trailerBoxes);
+            Vector3 normal = slope * Vector3.up;
+            float minClearance = float.PositiveInfinity;
+            void CheckClearance(BoxCollider[] boxes)
+            {
+                foreach (var box in boxes)
+                {
+                    var t = box.transform;
+                    Vector3 half = box.size * 0.5f;
+                    float clearance = Vector3.Dot(t.TransformPoint(box.center) - O, normal)
+                        - Mathf.Abs(Vector3.Dot(t.TransformVector(Vector3.right * half.x), normal))
+                        - Mathf.Abs(Vector3.Dot(t.TransformVector(Vector3.up * half.y), normal))
+                        - Mathf.Abs(Vector3.Dot(t.TransformVector(Vector3.forward * half.z), normal));
+                    Assert.GreaterOrEqual(clearance, -0.01f, box.name);
+                    minClearance = Mathf.Min(minClearance, clearance);
+                }
+            }
+
             SetInput(0, 1, 0, GearSelector.Drive);
             Step(200);
-            AssertWheelContact(m_Body.Model.Wheels, m_Body.Body, grade);
-            AssertWheelContact(m_Trailer.Model.Wheels, m_Trailer.Body, grade);
+            AssertWheelContact(m_Body.Model.Wheels, grade);
+            AssertWheelContact(m_Trailer.Model.Wheels, grade);
+            CheckClearance(tractorBoxes);
+            CheckClearance(trailerBoxes);
 
             SetInput(1, 0, 0, GearSelector.Drive);
             double rearContact = start;
             for (int i = 0; i < 2000 && rearContact <= seam; i++)
             {
                 Step(1);
-                AssertWheelContact(m_Body.Model.Wheels, m_Body.Body, grade);
-                rearContact = AssertWheelContact(m_Trailer.Model.Wheels, m_Trailer.Body, grade);
+                AssertWheelContact(m_Body.Model.Wheels, grade);
+                rearContact = AssertWheelContact(m_Trailer.Model.Wheels, grade);
+                CheckClearance(tractorBoxes);
+                CheckClearance(trailerBoxes);
             }
             Assert.Greater(rearContact, seam, "the last trailer wheel must cross the centre strip boundary");
             Debug.Log($"[TEST] HillRamp: {triangles.Length / 3} triangles, maximum edge {longestEdge:F3} m, " +
-                      $"last trailer wheel at {rearContact:F3} m after crossing the boundary at {seam:F1} m");
+                      $"last trailer wheel at {rearContact:F3} m after crossing the boundary at {seam:F1} m, " +
+                      $"minimum chassis collider clearance {minClearance:F3} m");
         }
 
-        static double AssertWheelContact(WheelState[] wheels, Rigidbody body, float grade)
+        static double AssertWheelContact(WheelState[] wheels, float grade)
         {
-            Assert.GreaterOrEqual(body.position.y - O.y - grade * body.position.z, -0.10f,
-                "chassis origin must stay above the ramp within 10 cm");
             double rearContact = double.PositiveInfinity;
             foreach (var wheel in wheels)
             {

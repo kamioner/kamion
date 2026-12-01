@@ -870,3 +870,6 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -
 
 Unity wygenerował HillRampCollider.asset i przypisał go do Ramp_7pct. Pomiar siatek: 8 → 192 trójkąty oraz 601,588 → 48,877 m. Render High przed zmianą zapisany dla clear i overcast.
 Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter HillRamp_40t_KeepsWheelContactAcrossColliderStrips
+
+Visual-QA zapisano przed i po dla obu warunków. W teście sprawdzany jest rzeczywisty prześwit prostokątnych koliderów podwozia i kontakt wszystkich kół.
+Następny krok: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter "HillRamp_40t_KeepsWheelContactAcrossColliderStrips|HillStart_6pct_40t_NoRollback"
