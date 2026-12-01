@@ -1,23 +1,8 @@
-"""Odbiór po eksporcie: sprawdź każde kierunkowe przejście planu."""
-import csv
-import json
-from pathlib import Path
+"""Odbiór korytarzy etapu 3 w obu kierunkach."""
+import sys
 
-from tools.worldgen.streaming.tile_graph import OUT, PORTAL_TOL_M
+from tools.worldgen.wave_corridors import main
 
-
-def main():
-    data = json.loads(OUT.with_name("route_links.json").read_text(encoding="utf-8"))
-    root = Path(__file__).resolve().parents[2]
-    with (root / "Data/Plans/d67-etap3/szwy.csv").open(encoding="utf-8") as stream:
-        rows = list(csv.DictReader(stream))
-    expected = [(row["z"], row["do"]) for row in rows]
-    for corridor in data["corridors"]:
-        joins = [(j["from"], j["to"]) if len(j["side"]) == 1 and j["gapM"] <= PORTAL_TOL_M
-                 else None for j in corridor["joins"]]
-        if not corridor["missing"] and any(joins[i:i + len(expected)] == expected for i in range(len(joins))):
-            return
-    raise SystemExit("Brak ciągłego korytarza Mońki – Grajewo według szwy.csv.")
 
 if __name__ == "__main__":
-    main()
+    main(["--stages", "3", *sys.argv[1:]])

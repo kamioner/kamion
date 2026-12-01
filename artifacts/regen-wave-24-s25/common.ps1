@@ -20,13 +20,7 @@ if (($tiles -join ',') -cne ($expected -join ',') -or
     ($seams.z -join ',') -cne ($route[0..29] -join ',') -or
     ($seams.do -join ',') -cne ($route[1..30] -join ',')) { throw 'Niespójna kolejka, przejazd, szwy lub zestaw regionów etapu 6.' }
 
-function Assert-CacheInventory {
-    $pins = @(Import-Csv "$planDir/cache.csv")
-    if (!$pins.Count -or ($pins | Where-Object { !$_.manifest -or !$_.godlo -or !$_.local_path -or $_.sha256 -notmatch '^[0-9a-f]{64}$' })) {
-        throw 'Brak kompletnego cache.csv z SHA-256. Wymagany odbiór codex-gugik-etap6-s25.'
-    }
-}
-
-function Assert-Prepared {
-    if (!(Test-Path "$stateDir/prepare.done")) { throw 'Najpierw wykonaj prepare po odbiorze fali 23 i danych etapu 6.' }
-}
+$stage = 6
+$dependencyStages = @(1,2,3)
+$pilotTiles = @()
+. "$package/../regen-wave-20-s25/wave-runtime.ps1"

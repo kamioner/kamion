@@ -14,6 +14,8 @@ Meta leży wewnątrz dw678-13, w punkcie (757689,82; 581964,23). Oś kończy si�
 
 [paczki-powiatowe.csv](paczki-powiatowe.csv) obejmuje także far-field ±4200 m. BDOT10k, LoD1 2024 i LoD2 2017 dla 2002, 2013 i 2061 są lokalne. Wszystkie dziewięć archiwów przeszło kontrolę SHA-256 i CRC. Zweryfikować aktualność brył w otoczeniu nowych zakładów.
 
+[cache.csv](cache.csv) przypina 54 pozycje NMT i ORTO, w tym 6 wspólnych pozycji przejętych z inwentarza etapu 1. `prepare` fali 20 sprawdza inwentarz oraz zintegrowane grafy, trasy i GLB Wiaduktu.
+
 ## Zlecenia do rozpoznania
 
 | Proponowana rola | Źródło OSM i punkt EPSG:2180 | Odbiór |

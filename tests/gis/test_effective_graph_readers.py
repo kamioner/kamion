@@ -269,6 +269,7 @@ RAW_OK = {      # ingested graph on purpose (reason in ADR 0274 "Czytniki grafu"
     "tools/worldgen/photolist/build_photo_list.py": "photo list map of region C (no split), OSM reference",
     "tools/worldgen/photolist/photo_cameras.py": "Mapillary pose snap to OSM way (region C, no split)",
     "tools/worldgen/build_region.py": "writes the ingested graph",
+    "tools/worldgen/wave_preflight.py": "GLB provenance, input fingerprints and restriction coverage of the raw OSM ways",
     "tools/refs/veg0163_cameras.py": "one-off reference cameras, region C (no split)",
     "scripts/map-audit-near.py": "one-off audit, region C (no split)",
     "scripts/export-region-catalog.py": "route_start graph_nodes are ingested ids (export-route contract)",
@@ -299,5 +300,6 @@ def test_every_graph_reader_is_classified():
 @pytest.mark.parametrize("rel", sorted(EFFECTIVE))
 def test_effective_readers_use_the_one_loader(rel):
     src = (ROOT / rel).read_text(encoding="utf-8")
-    assert "effective_graph" in src or "load_graph(" in src
+    uses_control_route = rel == "scripts/export-route.py" and "control_route_path(a.region" in src
+    assert "effective_graph" in src or "load_graph(" in src or uses_control_route
     assert "CS.apply(" not in src or rel.endswith("pipeline.py"), "no own copy of the override logic"

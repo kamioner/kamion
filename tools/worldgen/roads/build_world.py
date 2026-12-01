@@ -550,11 +550,11 @@ def _route_via_stops(graph, g, coordinates, nearest):
     return routing, stops
 
 
-def control_route_path(region_id):
+def control_route_path(region_id, stale=None):
     """Resolve the ordered control stops on the effective directed graph."""
     import networkx as nx
     import roadgraph
-    graph = pipeline.effective_graph(region_id)                   # ADR 0274: with the authored carriageway splits
+    graph = pipeline.effective_graph(region_id, stale=stale)       # ADR 0274: with the authored carriageway splits
     re_f = pipeline.REGIONS / region_id / "route_endpoints.json"   # ADR 0166: per-region authored route ends
     if re_f.exists():
         route = json.loads(re_f.read_text(encoding="utf-8"))

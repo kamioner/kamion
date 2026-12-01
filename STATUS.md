@@ -888,3 +888,16 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -
 
 Końcowy build Boot + DrivingLab Win64: Succeeded, errors=0, warnings=6, 0 ostrzeżeń HillRamp. Powtórzono i obejrzano rendery High clear/overcast z TRAKT. Raport i dowody skopiowano do głównego artifacts/codex-hillramp-s25.
 Następny krok lidera: git diff cf4fa04a5...codex-hillramp-s25
+
+### codex-waves-fix-s25
+Przeczytano przegląd i reguły. Odtworzono cache.csv etapu 2 z manifestów etapu 2 i przypięć etapu 1 dla wspólnych arkuszy.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_preflight --help
+
+Dodano wspólną kolejkę fal 20–24, bramki offline, odciski, kontrolę korytarzy, rozdzielenie pilota i publikacji. PRG z lokalnej warstwy BDOT10k uzupełnia 36 z 38 brakujących pierścieni; dwa w Grajewie wymagają danych.
+Następny krok: pwsh -NoProfile -File artifacts/regen-wave-21-s25/chain.ps1 -PilotAccepted -WhatIf
+
+Dodano testy regresji dla przerwanego korytarza, masek ORTO, PRG i audytu zakazów. Zapisano zależności w README fal. Audyt wejść wykrył dwa brakujące arkusze NMT etapu 3 i 10 brakujących plików CC0.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_preflight.py tests/gis/test_effective_graph_readers.py
+
+Weryfikacja końcowa: 30 wywołań -WhatIf, 26 skryptów bez błędu składni, 63 testy budżetowe i 77 testów celowanych. Próba na atrapach potwierdziła kolejność grafy → audyt → siatki → import. Raport i dowody skopiowano do głównego artifacts/codex-waves-fix-s25. Pełny przebieg czeka na wejścia wymienione w WYNIKI.md.
+Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł: pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted
