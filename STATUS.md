@@ -1207,3 +1207,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-monki-nodata-s25 · poprawka źródeł
 - Przypięto dwa arkusze 2025 z SHA-256 i jako authored fallback dla NoData. Audyt: 979 → 0, IDW 0, 2048 → 2049 par szwu Mońki–01, Δ na DK65 0,097 m.
 - Następny krok: `pwsh -NoProfile -File artifacts/regen-wave-21-s25/test-anchor-terrain.ps1` i odbiór testów GIS uruchomionych przez wgpy.cmd.
+
+## codex-monki-nodata-s25 · procedura redo
+- Plan etapu 3 obejmuje odtworzenie kotwicy, blokadę fali, slot heavy, import Win64 i odbiór pierwszego szwu. Oba bloki PowerShell parsują się, prepare i chain pilot przechodzą -WhatIf.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py` po domknięciu testów budżetowych.

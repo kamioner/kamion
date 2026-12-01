@@ -93,6 +93,29 @@ def test_terrain_margin(tmp_path, monkeypatch, hole, road, error):
         assert "nmt_gap_fill" not in meta
 
 
+def test_terrain_fallback_supplies_only_missing_nodes(tmp_path, monkeypatch):
+    header = "ncols 2\nnrows 2\nxllcenter 0\nyllcenter 0\ncellsize 1\nNODATA_value -9999\n"
+    primary = tmp_path / "primary.asc"
+    primary.write_text(header + "101 -9999\n103 104\n", encoding="ascii")
+    fallback = tmp_path / "fallback.asc"
+    fallback.write_text(header + "201 202\n203 204\n", encoding="ascii")
+    sheets = {"primary": primary, "fallback": fallback}
+    digest = hashlib.sha256(fallback.read_bytes()).hexdigest()
+    monkeypatch.setattr(build_region, "manifest_files", lambda ident: [sheets[ident]])
+    monkeypatch.setattr(build_region, "load_manifest", lambda ident: {"files": [{"sha256": digest}]})
+    region = SimpleNamespace(id="fixture", bbox=(0, 0, 1, 1))
+
+    meta, z = build_region.build_terrain(region, tmp_path, tmp_path, "primary", fallback_nmt_id="fallback")
+    assert z.tolist() == [[101, 202], [103, 104]]
+    assert meta["missing_samples"] == 0
+    assert meta["nmt_fallback"] == {"source_manifest": "fallback", "samples": 1, "margin_m": 0}
+    assert "nmt_gap_fill" not in meta
+
+    fallback.write_text(header + "201 222\n203 204\n", encoding="ascii")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        build_region.build_terrain(region, tmp_path, tmp_path, "primary", fallback_nmt_id="fallback")
+
+
 def test_large_gap_and_missing_sheet():
     import numpy as np
     import terrain

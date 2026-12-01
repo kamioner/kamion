@@ -27,7 +27,7 @@ W rdzeniu Moniek 979 węzłów ma wartość `-9999` w każdym obejmującym je AS
 
 ### Redo po odebraniu fali 20
 
-Po integracji poprawki uruchomić poniższe polecenia z katalogu worktree na gałęzi `regen-wave-21-s25`. Zapewnić lokalne surowe arkusze z manifestu. Archiwalny plik `83334_1748311_N-34-94-D-a-3-4.asc` można skopiować z `Data/raw/nmt-monki-2025` worktree zadania do tej samej ścieżki w kolejce lub pobrać z URL z manifestu. Przed przeniesieniem pobranego pliku pod docelową nazwę sprawdzić SHA-256 i rozmiar. Drugi arkusz korzysta z istniejącego cache `Data/raw/nmt-grajewo-2025`.
+Po integracji poprawki uruchomić poniższe polecenia z katalogu worktree na gałęzi `regen-wave-21-s25`. Surowy arkusz `83334_1748311_N-34-94-D-a-3-4.asc` można skopiować z worktree zadania lub pobrać z URL z manifestu, jeśli worktree został usunięty. Przed przeniesieniem pobranego pliku pod docelową nazwę sprawdzić SHA-256 i rozmiar. Drugi arkusz korzysta z istniejącego cache `Data/raw/nmt-grajewo-2025`.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -61,7 +61,27 @@ try {
 }
 ```
 
-W `terrain.json` sprawdzić `missing_samples = 0` i `nmt_fallback.samples = 979`. Porównać PNG przed/po w High clear i overcast. Następnie wykonać `pwsh -File artifacts/regen-wave-21-s25/prepare.ps1 -Wave20Accepted` i `pwsh -File artifacts/regen-wave-21-s25/chain.ps1 -Pilot`. Po udostępnieniu grafów i GLB obu stron odebrać `qa.seams` i wspólne kadry dla szwu z `dk65-grajewo-01`.
+W `terrain.json` sprawdzić `missing_samples = 0` i `nmt_fallback.samples = 979`. Porównać PNG przed/po w High clear i overcast, następnie odebrać pierwszy szew pilota:
+
+```powershell
+Invoke-WaveStep 'prepare' pwsh @('-File',"$wave/prepare.ps1",'-Wave20Accepted') $log
+Invoke-WaveStep 'chain pilot' pwsh @('-File',"$wave/chain.ps1",'-Pilot') $log
+$guard = Enter-RegionalWave
+try {
+    Invoke-WaveStep 'QA szwu DK65' $python @('-m','tools.worldgen.qa.seams','--tiles','monki,dk65-grajewo-01',
+        '--json',"$evidenceDir/seam-monki-01.json",'--md',"$evidenceDir/seam-monki-01.md") $log
+    $seam = Get-Content -Raw "$evidenceDir/seam-monki-01.json" | ConvertFrom-Json
+    if ($seam.main.summary.seams -ne 1 -or $seam.main.summary.fail_rows -ne 0) {
+        throw "Sprawdź $evidenceDir/seam-monki-01.md"
+    }
+    Render-WaveTile 'monki' 'anchor-after-pilot' 'dk65-grajewo-01'
+    Render-WaveTile 'dk65-grajewo-01' 'anchor-after-pilot' 'monki'
+} finally {
+    Exit-RegionalWave $guard
+}
+```
+
+Obejrzeć PNG z obu stron szwu w High clear i overcast i wykonać przejazd kontrolny DK65 w obu kierunkach.
 
 ## Ograniczenia i punkty zleceń
 
