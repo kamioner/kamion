@@ -115,6 +115,13 @@ def test_rule_boards_use_letter_heights_the_norm_allows():
     assert h == pytest.approx(0.54, abs=0.02) and 1.5 < w < 2.6
     a = np.asarray(im.convert("RGB")).astype(int)
     assert tuple(a[a.shape[0] // 2, 12]) == SG.GREEN
+    red = (a[..., 0] > 150) & (a[..., 1] < 80)
+    assert red[:, : a.shape[1] // 3].sum() > 50 * red[:, a.shape[1] // 2:].sum()       # numbers LEFT of the names
+    im, w, h = SG.direction_board(["os. Białostoczek"], [], green=False)
+    assert tuple(np.asarray(im.convert("RGB"))[h and 20, 20]) == SG.WHITE
+    im, w, h = SG.roundabout_diagram([(0.0, ["Augustów", "Kuźnica PL/BY"], ["8", "19"]),
+                                      (-85.0, ["Lublin", "Bobrowniki PL/BY"], ["19", "65"]), (90.0, ["Centrum"], ["675"])])
+    assert 2.5 < w < 6.0 and 1.5 < h < 3.0
 
 
 def _sign_net(*arms):
@@ -177,13 +184,6 @@ def test_roundabout_boards_keep_source_for_later_approaches(monkeypatch):
     assert calls == [(["Goniądz"], ["670"]), (["Kolejowa"], ["671"])]
     assert len(report["roundabout_signs"]["a8"]) == 2
     assert report["roundabout_signs"]["exit_boards"] == 2
-    red = (a[..., 0] > 150) & (a[..., 1] < 80)
-    assert red[:, : a.shape[1] // 3].sum() > 50 * red[:, a.shape[1] // 2:].sum()       # numbers LEFT of the names
-    im, w, h = SG.direction_board(["os. Białostoczek"], [], green=False)
-    assert tuple(np.asarray(im.convert("RGB"))[h and 20, 20]) == SG.WHITE
-    im, w, h = SG.roundabout_diagram([(0.0, ["Augustów", "Kuźnica PL/BY"], ["8", "19"]),
-                                      (-85.0, ["Lublin", "Bobrowniki PL/BY"], ["19", "65"]), (90.0, ["Centrum"], ["675"])])
-    assert 2.5 < w < 6.0 and 1.5 < h < 3.0
 
 
 def test_route_number_plates():

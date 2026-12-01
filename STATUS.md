@@ -860,3 +860,6 @@ Następny krok: Get-Content artifacts/codex-signs-etap-s25/przed.json -Tail 8
 ### codex-signs-etap-s25 — pomiar bazowy i regresje
 Baseline objął 17 kafli i 56 instancji tablic. Pierwsze uruchomienie GIS wykazało problem z fixture ronda: dwie drogi stopnia 2 zostały złożone w jeden łańcuch. Dodano trzecie ramię do fixture i zapisano regułę szwu w ADR 0236. Pomiar po oraz pełna powtórka GIS uruchomione na pierwszym planie.
 Następny krok: Get-Content artifacts/codex-signs-etap-s25/pomiar-po.txt -Tail 10
+### codex-signs-etap-s25 — pomiar po zmianie
+Audyt wykazał 56 → 52 instancje, w tym 13 → 11 w Jeżewie i 20 → 18 na Wiadukcie. Obejrzano lica PNG. Istniejące asercje koloru i geometrii wróciły do testu normy po wstawieniu nowych regresji. Trwa ostatnia weryfikacja GIS i diagnostyka dwóch wylotów Supraśla.
+Następny krok: Get-Content artifacts/codex-signs-etap-s25/pytest.txt -Tail 8
