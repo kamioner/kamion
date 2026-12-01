@@ -856,7 +856,7 @@ Tylko dane tekstowe (JSON/MD/CSV), bez obrazów i bez nazw marek (funkcje obiekt
 
 ### Kościół w Radulach (s8-09)
 
-Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 4.0. Zdjęcia Commons autorstwa Roberta Wielgórskiego (CC BY-SA 3.0) oraz Rakoona (CC0 1.0) i ortofoto GUGiK służą do porównania formy. Model używa istniejących materiałów świata `plaster` i `trapezoid_sheet`. Autorzy zdjęć, licencje i identyfikatory źródeł są w [rejestrze Radul](../art-source/world/landmarks/radule_church/REFERENCJE.md).
+Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 4.0. Zdjęcia Commons autorstwa Roberta Wielgórskiego (CC BY-SA 3.0) i Rakoona (CC0 1.0) oraz ortofoto GUGiK służą do porównania formy. Model używa istniejących zestawów PBR `plaster` (tynk, gzyms, cokół i wnęka dzwonnicy), `trapezoid_sheet` (blacha), `brick` (komin) i `wood_siding` (drzwi). Podstawą tych zestawów są skany CC0 1.0 `painted_plaster_wall`, `corrugated_iron_03`, `red_brick` i `raw_plank_wall` z Poly Haven, opisane w rejestrze CC0 powyżej. Barwy i geometria korony, przeszklenia oraz detale elewacji są autorskie. Identyfikację z OSM i źródło wysokości wieży zapisano w [rejestrze Radul](../art-source/world/landmarks/radule_church/REFERENCJE.md).
 
 ### Kościół Trójcy Przenajświętszej i Plac Niepodległości w Grajewie (dk65-grajewo-23)
 

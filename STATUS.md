@@ -1187,3 +1187,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-radule-hero-s25 · rozpoznanie
 - Obejrzano High clear i overcast z redo s8-09 oraz referencje Commons i ortofoto GUGiK. Manifest wskazuje bieżący hero 1 489 / 995 tris. Opis diecezji podaje 32 m dla dzwonnicy.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py --only plaster,brick,trapezoid_sheet,wood_siding --tier High`
+
+## codex-radule-hero-s25 · hero i kamera
+- Wyeksportowano cokół, gzymsy, dłuższe lancety, stolarkę, patynowaną latarnię i dzwonnicę 32 m. LOD0/1 to 3 119 / 1 185 tris. Obejrzano porównania clear i overcast w Blenderze; kamera `radule_church` obejmuje model z 59,67 m na odczytanym NMT.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_radule_church.py tests/gis/test_unity_streetscape_materials.py`

@@ -22,12 +22,17 @@ from landmark_export import M, REPO, SurfaceMesh, export_landmark
 ASSET = "radule_church"
 PROTOTYPE = "landmark_" + ASSET
 SOURCE = REPO / "art-source/world/landmarks" / ASSET
+CAMERAS = REPO / "Data/Regions/s8-09/control_cameras_place.authored.json"
 WALL, BASE, ROOF, GLASS, METAL = (
-    "radule_lime", "plinth_grey", "radule_sheet", "glass", "hall_flashing",
+    "radule_lime", "radule_plinth", "radule_sheet", "glass", "hall_flashing",
 )
 TRIM = "radule_ochre"
 PATINA = "radule_patina"
 LANTERN_GLASS = "radule_lantern_glass"
+REVEAL = "radule_tower_reveal"
+DOOR = "wood_planks_stain"
+JOINERY = "wood_trim_brown"
+CROWN = "radule_crown_metal"
 BRICK = "chimney_brick"
 LIMITS = (15000, 3000)
 
@@ -45,7 +50,7 @@ def clip(ring, axis, threshold, sign):
     return result
 
 
-def facade(mesh, raw, openings, base_depth, fine, *, lantern=False):
+def facade(mesh, raw, openings, base_depth, fine, *, facade_detail=None, lantern=False, rake=False, door=None):
     pts = [Vector((x, y, -base_depth if z == 0 else z)) for x, y, z in raw[:-1]]
     n = sum((p.cross(q) for p, q in zip(pts, pts[1:] + pts[:1])), Vector()).normalized()
     u = Vector((0, 0, 1)).cross(n).normalized()
@@ -59,69 +64,133 @@ def facade(mesh, raw, openings, base_depth, fine, *, lantern=False):
         if len(poly) >= 3:
             mesh.face([project(p, 0) for p in poly], mat, normal=n, u=u)
 
+    def relief(poly, depth, mat):
+        face = [project(p, depth) for p in poly]
+        mesh.face(face, mat, normal=n, u=u)
+        if fine:
+            back = [project(p, -0.02) for p in poly]
+            for i in range(len(poly)):
+                j = (i + 1) % len(poly)
+                mesh.face([back[i], back[j], face[j], face[i]], mat)
+
+    def ledge(x0, x1, bottom, top, depth, mat):
+        relief([Vector(p) for p in ((x0, bottom), (x1, bottom), (x1, top), (x0, top))], depth, mat)
+
+    def fascia(poly, lo, hi, depth, mat):
+        # Clip each panel before adding the lip so it terminates at the openings.
+        strip = clip(clip(poly, 1, lo, 1), 1, hi, -1)
+        if len(strip) >= 3:
+            relief(strip, depth, mat)
+
     def band(poly):
-        if base_depth:
+        if base_depth and facade_detail:
+            plinth = facade_detail["plinth_top_m"]
+            low, high = facade_detail["cornice_z_m"]
+            panel(clip(poly, 1, plinth, -1), BASE)
+            poly = clip(poly, 1, plinth, 1)
+            panel(clip(poly, 1, low, -1), WALL)
+            fascia(poly, low, high, 0.09 if fine else 0, TRIM)
+            if fine:
+                lip = facade_detail["plinth_lip_m"]
+                fascia(poly, plinth, plinth + lip, 0.08, BASE)
+            poly = clip(poly, 1, high, 1)
+        elif base_depth:
             panel(clip(poly, 1, 0.62, -1), BASE)
             poly = clip(poly, 1, 0.62, 1)
-        if base_depth and fine:
-            panel(clip(poly, 1, 2.61, -1), WALL)
-            poly = clip(poly, 1, 2.61, 1)
-            panel(clip(poly, 1, 2.86, -1), TRIM)
-            poly = clip(poly, 1, 2.86, 1)
         panel(poly, WALL)
 
-    for x0, x1, z0, z1 in openings:
-        border = 0.11 if lantern else 0.13
-        x0, x1, z0, z1 = x0 - border, x1 + border, z0 - border, z1 + border
-        band(clip(ring, 0, x0, -1))
-        strip = clip(clip(ring, 0, x0, 1), 0, x1, -1)
-        band(clip(strip, 1, z0, -1))
-        band(clip(strip, 1, z1, 1))
-        if strip and min(p.y for p in strip) < z1 < max(p.y for p in strip):
-            boundary = [Vector(p) for p in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))]
-            inner = [Vector(p) for p in ((x0 + border, z0 + border), (x1 - border, z0 + border),
-                                        (x1 - border, z1 - border), (x0 + border, z1 - border))]
-            outer = [project(p, 0) for p in boundary]
-            rim = [project(p, 0) for p in inner]
-            inset = [project(p, -0.19) for p in inner]
-            mesh.face(inset, LANTERN_GLASS if lantern and fine else GLASS, normal=n, u=u)
-            for i in range(4):
-                j = (i + 1) % 4
-                mesh.face([outer[i], outer[j], rim[j], rim[i]], TRIM, normal=n, u=u)
-                mesh.face([rim[j], rim[i], inset[i], inset[j]], TRIM)
-            if lantern and fine:
-                xc, zc = (x0 + x1) / 2, (z0 + z1) / 2
-                half = 0.046
-                for lo, hi, bottom, top in (
-                    (xc - half, xc + half, z0 + border, z1 - border),
-                    (x0 + border, xc - half, zc - half, zc + half),
-                    (xc + half, x1 - border, zc - half, zc + half),
-                ):
-                    bar = [project(Vector(p), -0.16) for p in
-                           ((lo, bottom), (hi, bottom), (hi, top), (lo, top))]
-                    mesh.face(bar, TRIM, normal=n, u=u)
-        ring = clip(ring, 0, x1, 1)
+    if rake:
+        for p, q in zip(ring, ring[1:] + ring[:1]):
+            if min(p.y, q.y) <= 0 or abs(p.x - q.x) < 0.02:
+                continue
+            left, right = sorted((p, q), key=lambda point: point.x)
+            bottom = Vector((0, 0.13))
+            profile = (left - bottom, right - bottom, right, left)
+            relief(profile, 0.08, TRIM)
+
+    cuts = [*openings, door] if door else openings
+    for window in sorted(cuts, key=lambda extents: extents[0]):
+        x0, x1, z0, z1 = window
+        is_door = window is door
+        border = 0.11 if lantern or is_door else 0.14
+        left, right, bottom, top = x0 - border, x1 + border, z0 - border, z1 + border
+        band(clip(ring, 0, left, -1))
+        strip = clip(clip(ring, 0, left, 1), 0, right, -1)
+        hole = clip(clip(strip, 1, bottom, 1), 1, top, -1)
+        area = abs(sum(p.x * q.y - q.x * p.y for p, q in zip(hole, hole[1:] + hole[:1]))) / 2
+        if not math.isclose(area, (right - left) * (top - bottom), abs_tol=0.005):
+            raise ValueError(f"Opening {window} lies outside the surveyed facade")
+        band(clip(strip, 1, bottom, -1))
+        band(clip(strip, 1, top, 1))
+        boundary = [Vector(p) for p in ((left, bottom), (right, bottom), (right, top), (left, top))]
+        inner = [Vector(p) for p in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))]
+        lip = 0.055 if fine else 0
+        # A narrow opening needs to read obliquely from both S8 approaches.
+        recess = 0.29 if fine and (lantern or is_door) else 0.17
+        outer = [project(p, 0) for p in boundary]
+        trim = [project(p, lip) for p in boundary]
+        rim = [project(p, lip) for p in inner]
+        inset = [project(p, -recess) for p in inner]
+        glazing = LANTERN_GLASS if lantern and fine else GLASS
+        mesh.face(inset, DOOR if is_door else glazing, normal=n, u=(0, 0, 1) if is_door else u)
+        for i in range(4):
+            j = (i + 1) % 4
+            if fine:
+                mesh.face([outer[i], outer[j], trim[j], trim[i]], TRIM)
+            mesh.face([trim[i], trim[j], rim[j], rim[i]], TRIM, normal=n, u=u)
+            mesh.face([rim[j], rim[i], inset[i], inset[j]], TRIM)
+        if fine:
+            joinery_depth = -recess + 0.025
+            xc = (x0 + x1) / 2
+            bars = []
+            if lantern or is_door:
+                bars.append((xc - 0.043, xc + 0.043, z0, z1))
+            if lantern:
+                zc = (z0 + z1) / 2
+                bars.extend((lo, hi, zc - 0.035, zc + 0.035)
+                            for lo, hi in ((x0, xc - 0.043), (xc + 0.043, x1)))
+            elif z1 - z0 > 3.0:
+                for fraction in (0.32, 0.64):
+                    zc = z0 + (z1 - z0) * fraction
+                    bars.append((x0, x1, zc - 0.035, zc + 0.035))
+            if is_door:
+                for x in (xc - 0.13, xc + 0.13):
+                    handle = [(x - 0.025, z0 + 0.89), (x + 0.025, z0 + 0.89),
+                              (x + 0.025, z0 + 1.13), (x - 0.025, z0 + 1.13)]
+                    mesh.extrude([project(Vector(p), joinery_depth) for p in handle],
+                                 [project(Vector(p), joinery_depth + 0.05) for p in handle], METAL)
+            for lo, hi, start, end in bars:
+                mesh.face([project(Vector(p), joinery_depth) for p in ((lo, start), (hi, start), (hi, end), (lo, end))],
+                          JOINERY, normal=n, u=u)
+            ledge(left, right, z0 - 0.085, z0, 0.20 if not is_door else 0.30, BASE if is_door else TRIM)
+        ring = clip(ring, 0, right, 1)
     band(ring)
 
 
 def bell_tower(mesh, settings, fine):
-    a = Vector(settings["base_en"])
+    anchor = Vector(settings["base_en"])
     v = Vector(settings["outward_en"]).normalized()
     u = Vector((v.y, -v.x))
     gap = settings["gap_m"]
     top = settings["height_m"]
 
     def point(x, y, z):
-        p = a + x * u + y * v
+        p = anchor + x * u + y * v
         return p.x, p.y, z
 
     # Deep opposing piers with a recessed bell bay and tapered upper ribs.
     side = [(-1.72, -1.5), (1.55, -1.5), (1.55, 21.3), (0.25, 21.3),
             (0.25, 23.45), (1.55, 23.45), (1.55, 26.05), (-1.72, 26.05)]
     outer = gap / 2 + 0.46
-    for x0, x1 in ((-outer, -gap / 2), (gap / 2, outer)):
-        mesh.extrude([point(x0, y, z) for y, z in side],
-                     [point(x1, y, z) for y, z in side], WALL)
+    for sign in (-1, 1):
+        x0, x1 = sorted((sign * outer, sign * gap / 2))
+        a = [point(x0, y, z) for y, z in side]
+        b = [point(x1, y, z) for y, z in side]
+        mesh.face(a[::-1], REVEAL if sign == 1 else WALL)
+        mesh.face(b, REVEAL if sign == -1 else WALL)
+        for i in range(len(side)):
+            j = (i + 1) % len(side)
+            mesh.face([a[i], a[j], b[j], b[i]], REVEAL if 2 <= i <= 4 else WALL)
     base = settings["rib_depth_en_m"]
     mid = settings["rib_mid_depth_en_m"]
     tip = settings["rib_top_depth_en_m"]
@@ -144,7 +213,7 @@ def bell_tower(mesh, settings, fine):
         mesh.prism(ring, lo, hi, mat)
 
     for z in ((4.4, 10.1, 16.0, 21.1, 23.65) if fine else (16.0, 21.1, 23.65)):
-        beam(-gap / 2, gap / 2, -0.85, settings["tie_front_m"], z - 0.24, z, WALL)
+        beam(-gap / 2, gap / 2, -0.85, settings["tie_front_m"], z - 0.24, z, REVEAL)
     beam(-gap / 2, gap / 2, 0.13, 0.39, 25.82, 26.06, BASE)
     beam(-0.085, 0.085, 0.48, 0.65, 26.06, top - 0.31, METAL)
     beam(-0.431, 0.431, 0.48, 0.65, top - 1.30, top - 1.13, METAL)
@@ -187,28 +256,32 @@ def lantern_roof(mesh, roofs, settings):
     return centre.xy
 
 
-def crown(mesh, centre, fine):
+def crown(mesh, centre, settings, fine):
     # Open crown above the folded eaves, with small alternating finials.
     x, y = centre
+    crest = settings["crest_m"]
+    rail = crest + settings["crown_clearance_m"]
     sides = 12 if fine else 6
     ring = [Vector((x + 0.64 * math.cos(k * math.tau / sides), y + 0.64 * math.sin(k * math.tau / sides)))
             for k in range(sides)]
     inner = [Vector((x, y)).lerp(p, 0.86) for p in ring]
     for a, b, d, c in zip(ring, ring[1:] + ring[:1], inner[1:] + inner[:1], inner):
-        mesh.prism([a, b, d, c], 25.00, 25.10, TRIM)
+        mesh.prism([a, b, d, c], rail, rail + 0.10, CROWN)
+        if fine:
+            mesh.prism([a, b, d, c], rail + 0.33, rail + 0.40, CROWN)
     for k in range(0, sides, 2 if fine else 1):
         a, b = ring[k]
         radial = (ring[k] - Vector((x, y))).normalized()
         tangent = Vector((-radial.y, radial.x)) * 0.045
         foot = Vector((x, y)) + radial * 0.065
-        mesh.extrude([(*(foot - tangent), 24.61), (*(ring[k] - tangent), 25.02),
-                      (*(ring[k] + tangent), 25.02), (*(foot + tangent), 24.61)],
-                     [(*(foot - tangent), 24.68), (*(ring[k] - tangent), 25.10),
-                      (*(ring[k] + tangent), 25.10), (*(foot + tangent), 24.68)], TRIM)
+        mesh.extrude([(*(foot - tangent), crest - 0.01), (*(ring[k] - tangent), rail + 0.02),
+                      (*(ring[k] + tangent), rail + 0.02), (*(foot + tangent), crest - 0.01)],
+                     [(*(foot - tangent), crest + 0.06), (*(ring[k] - tangent), rail + 0.10),
+                      (*(ring[k] + tangent), rail + 0.10), (*(foot + tangent), crest + 0.06)], CROWN)
         mesh.prism([(a - 0.045, b - 0.045), (a + 0.045, b - 0.045),
-                    (a + 0.045, b + 0.045), (a - 0.045, b + 0.045)], 25.04, 25.62, TRIM)
+                    (a + 0.045, b + 0.045), (a - 0.045, b + 0.045)], rail + 0.04, rail + 0.62, CROWN)
     mesh.prism([(x - 0.07, y - 0.06), (x + 0.07, y - 0.06),
-                (x + 0.07, y + 0.06), (x - 0.07, y + 0.06)], 24.58, 26.02, TRIM)
+                (x + 0.07, y + 0.06), (x - 0.07, y + 0.06)], crest - 0.04, rail + 1.02, CROWN)
 
 
 def align_roof_edge(ring, adjustment):
@@ -222,25 +295,26 @@ def build(data, dims, fine, blockout=False):
     edge = detail["roof_edge_adjustment"]
     depth = dims["min_plinth_depth_m"]
     for i, wall in enumerate(data["walls"]):
-        centre = detail["window_centres_m"].get(str(i))
+        wall_id = str(i)
+        centre = detail["window_centres_m"].get(wall_id)
         lantern = i in (5, 6, 7, 13, 15, 16)
-        if blockout:
-            openings = []
-        elif centre is not None:
+        openings = []
+        if not blockout and centre is not None:
             # Three stepped lancets, modelled as real reveals on both road-facing walls.
-            width = 0.38 if fine else 0.49
             windows = detail["lancets"]
-            openings = [(centre + j * 0.75 - width / 2, centre + j * 0.75 + width / 2,
-                         windows["sill_m"], windows["head_m"] - windows["head_step_m"] * j)
-                        for j in (-1, 0, 1)]
-        elif lantern:
-            openings = [(0.56, 2.35, 20.89, 22.95)]
-        elif fine and str(i) in detail["annex_windows_m"]:
-            openings = detail["annex_windows_m"][str(i)]
-        else:
-            openings = []
+            width = windows["width_m"]
+            openings.extend((centre + j * 0.75 - width / 2, centre + j * 0.75 + width / 2,
+                             windows["sill_m"], windows["head_m"] - windows["head_step_m"] * j)
+                            for j in (-1, 0, 1))
+        if not blockout and lantern:
+            openings.append((0.56, 2.35, 20.89, 22.95))
+        if fine and not blockout:
+            openings.extend(detail["annex_windows_m"].get(wall_id, ()))
         facade(mesh, wall if blockout else align_roof_edge(wall, edge), openings,
-               depth if any(p[2] == 0 for p in wall) else 0, fine, lantern=lantern)
+               depth if any(p[2] == 0 for p in wall) else 0, fine, lantern=lantern,
+               facade_detail=None if blockout else detail["facade"],
+               rake=not blockout and wall_id in detail["facade"]["rake_walls"],
+               door=None if blockout else detail["doors_m"].get(wall_id))
     for i, roof in enumerate(data["roofs"]):
         if i >= 23 and not blockout:
             continue
@@ -254,7 +328,7 @@ def build(data, dims, fine, blockout=False):
     if not blockout:
         bell_tower(mesh, detail["bell_tower"], fine)
         centre = lantern_roof(mesh, data["roofs"][23:], detail["lantern_eaves"])
-        crown(mesh, centre, fine)
+        crown(mesh, centre, detail["lantern_eaves"], fine)
         x, y = detail["chimney_en"]
         square = [(x - 0.46, y - 0.46), (x + 0.46, y - 0.46), (x + 0.46, y + 0.46), (x - 0.46, y + 0.46)]
         height = detail["chimney_height_m"]
@@ -327,7 +401,7 @@ def apply_preview_maps(material, spec, bsdf, tile_m=None):
     tint = nodes.new("ShaderNodeMixRGB")
     tint.blend_type = "MULTIPLY"
     tint.inputs[0].default_value = 1.0
-    tint.inputs[2].default_value = tuple(min(c * 2.0, 1.0) for c in spec["color"]) + (1.0,)
+    tint.inputs[2].default_value = tuple(c * 2.0 for c in spec["color"]) + (1.0,)
     links.new(texture(base, "sRGB").outputs["Color"], tint.inputs[1])
     links.new(tint.outputs[0], bsdf.inputs["Base Color"])
     normals = nodes.new("ShaderNodeNormalMap")
@@ -336,11 +410,15 @@ def apply_preview_maps(material, spec, bsdf, tile_m=None):
     rough = nodes.new("ShaderNodeMath")
     rough.operation = "SUBTRACT"
     rough.inputs[0].default_value = 1.0
-    links.new(texture(mask, "Non-Color").outputs["Alpha"], rough.inputs[1])
+    smoothness = nodes.new("ShaderNodeMath")
+    smoothness.operation = "MULTIPLY"
+    smoothness.inputs[1].default_value = spec.get("set_smooth", 1.0)
+    links.new(texture(mask, "Non-Color").outputs["Alpha"], smoothness.inputs[0])
+    links.new(smoothness.outputs[0], rough.inputs[1])
     links.new(rough.outputs[0], bsdf.inputs["Roughness"])
 
 
-def qa(out, lods, baseline):
+def qa(out, lods, baseline, anchor):
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
     before = preview_object("LoD2 measurement blockout", baseline)
@@ -362,7 +440,18 @@ def qa(out, lods, baseline):
     bpy.ops.object.camera_add()
     cam = bpy.context.object
     scene.camera = cam
-    cam.data.lens = 26
+    authored = next(row for row in json.loads(CAMERAS.read_text(encoding="utf-8"))["cameras"]
+                    if row["id"] == "radule_church")
+    eye = Vector((authored["pos_en"][0] - anchor[0], authored["pos_en"][1] - anchor[1], authored["eye_m"]))
+    heading, pitch = (math.radians(authored[key]) for key in ("heading_deg", "pitch_deg"))
+    look = Vector((math.sin(heading), math.cos(heading), math.tan(pitch)))
+    cameras = (
+        ("s8-ne-59m", (33, 49, 2.6), (0, 0, 15.5), 0, None),
+        ("s8-nw-120m", (-114, 38, 2.6), (0, 0, 15.5), 1, None),
+        ("dziedziniec", (18, -50, 2.6), (6, -6, 12.0), 0, None),
+        ("portal", (8, -19, 2.5), (10, -3, 2.0), 0, None),
+        (authored["id"], eye, eye + look, 0, authored["fov_deg"]),
+    )
     bpy.ops.object.light_add(type="SUN")
     sun = bpy.context.object
     sun.rotation_euler = (0.52, -0.60, -0.42)
@@ -371,7 +460,7 @@ def qa(out, lods, baseline):
     sky_fill.data.shape = "DISK"
     sky_fill.data.size = 95
     out.mkdir(parents=True, exist_ok=True)
-    for stage, models in (("blockout", (before, before)), ("hero", (near, far))):
+    for stage, models in (("hero", (near, far)), ("blockout", (before, before))):
         for weather, energy, fill, angle, world in (
                 ("clear", 2.45, 160000, 0.035, (0.26, 0.40, 0.56)),
                 ("overcast", 0.38, 510000, 0.85, (0.47, 0.51, 0.56))):
@@ -380,14 +469,16 @@ def qa(out, lods, baseline):
             sky_fill.data.energy = fill
             scene.world.use_nodes = True
             scene.world.node_tree.nodes["Background"].inputs[0].default_value = (*world, 1)
-            for label, pos, lod in (
-                    ("s8-ne-63m", (33, 54, 2.6), 0),
-                    ("s8-n-68m", (-3, 68, 2.6), 0),
-                    ("s8-nw-120m", (-114, 38, 2.6), 1)):
+            for label, pos, target, lod, fov in cameras:
                 for model in (before, near, far):
                     model.hide_render = model != models[lod]
+                cam.data.sensor_fit = "VERTICAL" if fov else "AUTO"
+                if fov:
+                    cam.data.angle_y = math.radians(fov)
+                else:
+                    cam.data.lens = 26
                 cam.location = pos
-                cam.rotation_euler = (Vector((0, 0, 15.5)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+                cam.rotation_euler = (Vector(target) - cam.location).to_track_quat("-Z", "Y").to_euler()
                 scene.render.filepath = str(out / f"{stage}-{weather}-{label}.png")
                 bpy.ops.render.render(write_still=True)
 
@@ -404,7 +495,7 @@ def main():
         "axes": "glTF (-E,U,N) relative to dims.axis.origin_en and ground",
     })
     if args.qa:
-        qa(args.qa.resolve(), lods, build(data, dims, False, blockout=True))
+        qa(args.qa.resolve(), lods, build(data, dims, False, blockout=True), dims["axis"]["origin_en"])
 
 
 if __name__ == "__main__":
