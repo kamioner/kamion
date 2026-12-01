@@ -847,3 +847,5 @@ Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/
 Następny krok lidera: git diff main...codex-review-dawn-fix-s25
 codex-gis-speed-s25: potwierdzono gałąź i zakres statyczny. pytest-xdist nie jest dostępny przez wgpy.cmd. test_world_roads.py uruchamia wprost build_world.build i jest poza pomiarem.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest --durations=50 -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+codex-gis-speed-s25: dodano sesyjne cache raportów JSON i nominalnych przekrojów, cache nagłówków GLB oraz lokalne okna rastra w porównaniu LOD. Zmiany dotyczą wyłącznie fixture i pomocników testowych.
+Następny krok po pomiarze bazowym: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -v --durations=50 --color=no @files

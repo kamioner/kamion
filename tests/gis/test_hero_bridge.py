@@ -41,8 +41,8 @@ def meta():
 
 
 @pytest.fixture(scope="module")
-def qa():
-    return _json(GEN / "streetscape_qa.json")
+def qa(read_generated_json):
+    return read_generated_json(GEN / "streetscape_qa.json")
 
 
 def test_asset_matches_spec(spec, meta, qa):
@@ -60,11 +60,11 @@ def test_spec_and_meta_use_lf():
         assert b"\r" not in payload and payload.endswith(b"\n"), path
 
 
-def test_override_applied_not_stale(qa):
+def test_override_applied_not_stale(qa, read_generated_json):
     hb = qa["hero_bridges"]
     assert [a["id"] for a in hb["applied"]] == [OID], hb
     assert hb["stale"] == []
-    man = _json(GEN / "world_manifest.json")
+    man = read_generated_json(GEN / "world_manifest.json")
     assert OID in [o["id"] for o in man["overrides_applied"]]
     assert OID not in man["overrides_stale"]
     a = hb["applied"][0]
