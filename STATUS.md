@@ -1227,3 +1227,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap7-plan-s25 · rozpoznanie
 - Przeczytano reguły, ADR 0203/0207/0214/0215/0210/0219/0278 i preflight 21–24. GDDKiA potwierdza otwarcie 20.10.2026. Ślad ma 10 wizyt tam i 8 z powrotem, więc walidacja odwróconej kolejki nie wystarczy.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7/pozyskaj.py`.
+
+## codex-etap7-plan-s25 · źródła GUGiK
+- Pozyskano dwa arkusze (78 279 434 B), zweryfikowano pozostałe pliki z cache i paczki. Maska NMT (rdzeń + 32 m) i ORTO (rdzeń) ma 0 braków w 9/9 kafli. ORTO 0,25 m z 2024 r.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7/plan.py`.
