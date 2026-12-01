@@ -1054,6 +1054,108 @@ REGIONS: dict[str, Region] = {
         status="WORKING_ASSUMPTION (etap 2, ADR 0203, komórka (-10,-7))",
     ),
     # Koniec DW678 etap 2
+    "dk8-korycin-02": Region(
+        id="dk8-korycin-02", title="DK8 — Katrynka → Korycin, odcinek 1", candidate="DK8_etap5",
+        bbox=(774923, 603391, 776971, 605439), origin=(775947, 604415),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-1,4))", water=False,
+    ),
+    "dk8-korycin-03": Region(
+        id="dk8-korycin-03", title="DK8 — Katrynka → Korycin, odcinek 2", candidate="DK8_etap5",
+        bbox=(774923, 605439, 776971, 607487), origin=(775947, 606463),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-1,5))", water=False,
+    ),
+    "dk8-korycin-04": Region(
+        id="dk8-korycin-04", title="DK8 — Katrynka → Korycin, odcinek 3", candidate="DK8_etap5",
+        bbox=(774923, 607487, 776971, 609535), origin=(775947, 608511),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-1,6))", water=False,
+    ),
+    "dk8-korycin-05": Region(
+        id="dk8-korycin-05", title="DK8 — Katrynka → Korycin, odcinek 4", candidate="DK8_etap5",
+        bbox=(772875, 607487, 774923, 609535), origin=(773899, 608511),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,6))", water=False,
+    ),
+    "dk8-korycin-06": Region(
+        id="dk8-korycin-06", title="DK8 — Katrynka → Korycin, odcinek 5", candidate="DK8_etap5",
+        bbox=(772875, 609535, 774923, 611583), origin=(773899, 610559),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,7))", water=False,
+    ),
+    "dk8-korycin-07": Region(
+        id="dk8-korycin-07", title="DK8 — Katrynka → Korycin, odcinek 6", candidate="DK8_etap5",
+        bbox=(772875, 611583, 774923, 613631), origin=(773899, 612607),
+        teryt_powiat="2002", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,8))", water=False,
+    ),
+    "dk8-korycin-08": Region(
+        id="dk8-korycin-08", title="DK8 — Katrynka → Korycin, odcinek 7", candidate="DK8_etap5",
+        bbox=(772875, 613631, 774923, 615679), origin=(773899, 614655),
+        teryt_powiat="2008", teryt_powiat_extra=('2002',),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,9))", water=False,
+    ),
+    "dk8-korycin-09": Region(
+        id="dk8-korycin-09", title="DK8 — Katrynka → Korycin, odcinek 8", candidate="DK8_etap5",
+        bbox=(772875, 615679, 774923, 617727), origin=(773899, 616703),
+        teryt_powiat="2011", teryt_powiat_extra=('2002', '2008'),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,10))", water=False,
+    ),
+    "dk8-korycin-10": Region(
+        id="dk8-korycin-10", title="DK8 — Katrynka → Korycin, odcinek 9", candidate="DK8_etap5",
+        bbox=(770827, 615679, 772875, 617727), origin=(771851, 616703),
+        teryt_powiat="2008", teryt_powiat_extra=('2011',),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,10))", water=True,
+    ),
+    "dk8-korycin-11": Region(
+        id="dk8-korycin-11", title="DK8 — Katrynka → Korycin, odcinek 10", candidate="DK8_etap5",
+        bbox=(770827, 617727, 772875, 619775), origin=(771851, 618751),
+        teryt_powiat="2008", teryt_powiat_extra=('2011',),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,11))", water=False,
+    ),
+    "dk8-korycin-12": Region(
+        id="dk8-korycin-12", title="DK8 — Katrynka → Korycin, odcinek 11", candidate="DK8_etap5",
+        bbox=(772875, 617727, 774923, 619775), origin=(773899, 618751),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,11))", water=False,
+    ),
+    "dk8-korycin-13": Region(
+        id="dk8-korycin-13", title="DK8 — Katrynka → Korycin, odcinek 12", candidate="DK8_etap5",
+        bbox=(772875, 619775, 774923, 621823), origin=(773899, 620799),
+        teryt_powiat="2011", teryt_powiat_extra=('2008',),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,12))", water=False,
+    ),
+    "dk8-korycin-14": Region(
+        id="dk8-korycin-14", title="DK8 — Katrynka → Korycin, odcinek 13", candidate="DK8_etap5",
+        bbox=(772875, 621823, 774923, 623871), origin=(773899, 622847),
+        teryt_powiat="2011", teryt_powiat_extra=('2008',),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,13))", water=True,
+    ),
+    "dk8-korycin-15": Region(
+        id="dk8-korycin-15", title="DK8 — Katrynka → Korycin, odcinek 14", candidate="DK8_etap5",
+        bbox=(772875, 623871, 774923, 625919), origin=(773899, 624895),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-2,14))", water=False,
+    ),
+    "dk8-korycin-16": Region(
+        id="dk8-korycin-16", title="DK8 — Katrynka → Korycin, odcinek 15", candidate="DK8_etap5",
+        bbox=(770827, 623871, 772875, 625919), origin=(771851, 624895),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,14))", water=False,
+    ),
+    "dk8-korycin-17": Region(
+        id="dk8-korycin-17", title="DK8 — Katrynka → Korycin, odcinek 16", candidate="DK8_etap5",
+        bbox=(770827, 625919, 772875, 627967), origin=(771851, 626943),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,15))", water=False,
+    ),
+    "dk8-korycin-18": Region(
+        id="dk8-korycin-18", title="DK8 — Katrynka → Korycin, odcinek 17", candidate="DK8_etap5",
+        bbox=(770827, 627967, 772875, 630015), origin=(771851, 628991),
+        teryt_powiat="2011", teryt_powiat_extra=(),
+        status="WORKING_ASSUMPTION (etap 5, ADR 0203, komórka (-3,16))", water=True,
+    ),
 }
 
 TILE_SIZE_M = 2048.0
