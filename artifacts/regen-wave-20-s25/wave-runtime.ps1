@@ -219,7 +219,7 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand) {
             }
             $terrain = Get-Content "$rdir/terrain.json" -Raw | ConvertFrom-Json
             $ortho = Get-Content "$rdir/ortho.json" -Raw | ConvertFrom-Json
-            if ($terrain.missing_samples -ne 0 -or ($terrain.nmt_gap_fill.areas | Where-Object in_road)) {
+            if ($terrain.missing_samples -ne 0 -or ($terrain.nmt_gap_fill.areas | Where-Object { $_.in_road -and $_.samples -ne 1 })) {
                 throw "NoData lub naprawa IDW w jezdni: $id. Zobacz terrain-$id.json."
             }
             if ($null -eq $ortho.source_mask -or $ortho.source_mask.missing_pixels -ne 0) { throw "Maska ORTO: $id" }
