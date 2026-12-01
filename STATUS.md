@@ -860,3 +860,6 @@ Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifa
 
 Rozpoznano lokalny PBF, osie planistyczne etapów 2–3 i archiwum referencji Moniek. Dojazd do centrum Goniądza biegnie DW670 poza osią DK65.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-landmarks-etap23-s25/inwentaryzacja.py
+
+Pomiar OSM daje 160 rekordów etapu 2 i 328 etapu 3 po uwzględnieniu osi oraz kontekstu Moniek i Goniądza. Most na Narwi, most na Biebrzy i most na Kanale Rudzkim mają osobne identyfikatory drogi.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-landmarks-etap23-s25/referencje.py
