@@ -781,3 +781,6 @@ Fala 21: przypięto 88 arkuszy NMT/ORTO według planu i manifestów. Następnie:
 Fala 21: pakiet prepare/chain/reimport/final, kontrola kolejki i szwów oraz instrukcja lidera. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/wave_inputs.py Data/Plans/d67-etap3 --write.
 Fala 21: zapisano i sprawdzono 69 indeksów regionalnych, Assert-Inputs i cztery podglądy przeszły. Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap3.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py.
 Fala 21: 67 testów zaliczonych, final kontroluje również korytarze obu poprzednich etapów. Dowody i WYNIKI.md w artifacts/codex-wave21-prep-s25. Lider: git diff 46079b1b8^..codex-wave21-prep-s25.
+
+NMT S25: w cache i manifestach dla N-34-107-C-a-2-3 jest wyłącznie ASC 2022 (76753_1291790). Derived w tym worktree jest katalogiem prywatnym.
+Następny krok: git diff -- tools/worldgen/terrain.py tests/gis/test_wave_offline.py
