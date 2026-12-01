@@ -1127,3 +1127,59 @@ M["grajewo_roof_graphite"] = {
     "set_metal": 0.08, "set_smooth": 0.48, "set_tile": True,
     "sky_occ": SKY_OCC_STRUCT, "texture_set": "trapezoid_sheet",
 }
+M["grajewo_plaster"] = {
+    **M["plaster_yellow"], "color": [0.49, 0.365, 0.185],
+    "macro": [16.0, 0.08], "runoff": True, "splash_band": [0.35, 0.85, 1.0], "splash_h": 0.85,
+}
+M["grajewo_lamp_opal"] = {"color": [0.55, 0.51, 0.41], "rough": 0.56}
+
+# Site-specific bridge finishes (WORKING_VALUE from Commons). Keep shared
+# truss, viaduct and guardrail palettes stable.
+M.update({
+    "bokiny_rail_grey": {"color": [0.11, 0.12, 0.12], "rough": 0.82, "metal": 0.18},
+    "bokiny_handrail_oxide": {"color": [0.20, 0.093, 0.042], "rough": 0.86, "metal": 0.06},
+    "bokiny_joint_steel": {"color": [0.205, 0.20, 0.18], "rough": 0.72, "metal": 0.18},
+    "bokiny_joint_gap": {"color": [0.025, 0.024, 0.022], "rough": 0.94},
+    "bridge_concrete_formed": {"color": [0.235, 0.228, 0.214], "rough": 0.88, "surface": "concrete",
+                               "texture_set": "retaining_wall_cast", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+    "bridge_concrete_damp": {"color": [0.125, 0.121, 0.105], "rough": 0.92, "surface": "concrete",
+                              "texture_set": "retaining_wall_cast", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+    "bridge_concrete_revetment": {"color": [0.23, 0.224, 0.210], "rough": 0.89, "surface": "concrete",
+                                   "texture_set": "concrete_panels_wall", "set_tile": True, "sky_occ": SKY_OCC_STRUCT},
+    "biebrza_rail_blue": {"color": [0.069, 0.126, 0.174], "rough": 0.79, "metal": 0.1},
+    "bridge_fascia_biebrza": {"color": [0.073, 0.12, 0.09], "rough": 0.83, "sky_occ": SKY_OCC_STRUCT},
+})
+
+# Korycin uses the existing tiled PBR sets with site-specific tones (WORKING_VALUE).
+M["korycin_brick"] = {
+    **M["brick_red"], "color": [0.38, 0.274, 0.144], "macro": [21.0, 0.11],
+    "rough": 0.89,
+}
+M["korycin_roof_zinc"] = {
+    "color": [0.35, 0.36, 0.37], "metal": 0.15, "rough": 0.58,
+    "set_metal": 0.15, "set_smooth": 0.43, "set_tile": True, "sky_occ": SKY_OCC_STRUCT,
+    "texture_set": "trapezoid_sheet", "tint_linear": True,
+}
+M["korycin_belfry_tiles"] = {
+    "color": [0.135, 0.126, 0.115], "rough": 0.84, "set_tile": True,
+    "sky_occ": SKY_OCC_STRUCT, "texture_set": "roof_zakladkowa", "tint_linear": True,
+}
+
+# Radule: local tints from the Commons references (WORKING_VALUE).
+M["radule_lime"] = {
+    **M["plaster_light"], "color": [0.76, 0.48, 0.33],
+    "macro": [18.0, 0.09], "runoff_strength": 0.32,
+}
+M["radule_ochre"] = {
+    **M["radule_lime"], "color": [0.43, 0.29, 0.15], "runoff": False,
+}
+M["radule_sheet"] = {
+    **M["grajewo_roof_graphite"], "color": [0.072, 0.079, 0.082],
+    "set_tile_m": [1.6, 2.0], "tint_linear": True,
+}
+M["radule_patina"] = {
+    "color": [0.039, 0.074, 0.058], "rough": 0.76, "metal": 0.17,
+}
+M["radule_lantern_glass"] = {
+    "color": [0.079, 0.061, 0.048], "rough": 0.52, "metal": 0.0,
+}

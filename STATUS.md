@@ -962,6 +962,46 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - GIS 78/78, w tym budżety 63/63. PlayMode 36/36 i EditMode 56/56. Raport dziewięciu ustaleń w artifacts/codex-review-fixes3-s25/WYNIKI.md. VQA rzeczywistych kafli UNVERIFIED w dozwolonym zakresie.
 - Następny krok lidera po audycie fali 19: `git log --oneline 94e21db84..codex-review-fixes3-s25`, potem `pwsh -NoProfile -File artifacts/regen-wave-20-s25/prepare.ps1 -Wave19Accepted` na gałęzi wykonawczej.
 
+## codex-hero-korycin-s25 · rozpoznanie
+- Przeczytano przekazanie etapu 5 i zweryfikowano zdjęcia fasady, iglic oraz dzwonnicy. W worktree są dostępne lokalne paczki BDOT, LoD i NMT. Kafel ma status definition_only.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/survey_korycin.py`.
+
+## codex-hero-korycin-s25 · pomiary
+- Wyodrębniono dwa obrysy BDOT z zachowaniem identyfikatorów produkcyjnych. Połączenie LoD1 potwierdziło 17,03 m i 10,53 m w wariancie regułowym. Zapisano lokalny ślad DK8 i przebieg ogrodzenia OSM z przypiętego PBF.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_korycin.py`.
+
+## codex-hero-korycin-s25 · modele i rejestracja
+- Zarejestrowano kościół (6507/1508/165 tris) i dzwonnicę (550/293/16) w dk8-korycin-17. Mur od DK8 osadza się niezależnie po próbkach NMT. Boczne zdjęcie i historyczna informacja o wieżach 55 m wskazują na korektę względem researchu. Przyjęto 53 m do krzyży jako WORKING_VALUE.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_korycin.py`.
+
+## codex-hero-korycin-s25 · próba GIS
+- Izolowana próba produkcyjnego planowania zastosowała oba wpisy hero bez stale. Wariant regułowy ma 5706/548 tris budynków i 690 tris ogrodzenia. Zespół hero z murem ma 7385/2001/181 tris. Kolizje obrysów BDOT zachowano.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_korycin.py`, następnie `pwsh tools/blender/world/landmarks/preview-korycin-unity.ps1`.
+
+## codex-hero-korycin-s25 · korekta po renderze
+- Wydłużono kadry dojazdów o zapas nad krzyżami. Dzwonnica otrzymała szersze obramienia, podział drzwi i niszę nad gzymsem. LOD0 zespołu wzrósł do 7443 tris. Pierwszą próbę Unity zatrzymał brak katalogu tekstur w scenie testowej, naprawiono generator podglądu.
+- Następny krok: `pwsh -NoProfile -File tools/blender/world/landmarks/preview-korycin-unity.ps1`.
+
+## codex-hero-korycin-s25 · materiały i pochodzenie
+- Unity ukończyło pierwszą serię 16 PNG. Katalog PBR wygenerowano z definicji worldgen, a rendery bez lokalnych map zachowano jako próbę techniczną. Zapisano źródła i uzasadnienie wysokości wież.
+- Następny krok po zakończeniu wypieku: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_korycin.py`, potem `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/render_korycin.py` i `pwsh tools/blender/world/landmarks/preview-korycin-unity.ps1`.
+
+## codex-hero-korycin-s25 · odbiór izolowany
+- Obejrzano po 16 PNG z Unity 6000.3.28f1 High PC i Blendera 4.2.16 z mapami PBR. GIS zastosował 2 wpisy hero i zachował 242 tris kolizji obrysów. Zespół ma 7443/2001/181 tris. 80 testów GIS zielonych, odtworzono identyczne GLB, zwolniono slot heavy. Raport i dowody w artifacts/codex-hero-korycin-s25.
+- Następny krok lidera po przyjęciu pilota fali 23: `pwsh -NoProfile -File artifacts/regen-wave-23-s25/chain.ps1 -PilotAccepted`. Odbiór kamer Korycina na docelowej niwelecie po imporcie kafla.
+
+## codex-hero-fix-raduly-s25
+- Obejrzano krytykę, planszę SBS i zdjęcia Commons. Z logu R1 odczytano cel kamery 14 m i FOV 40°. `s8-09` ma status `definition_only`.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_radule_church.py`
+- Pierwszy eksport poprawionego wieńca i elewacji: 1303 / 1000 tris. Lokalne materiały korzystają z istniejących zestawów PBR.
+- Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity.log -Tail 40`
+- Obejrzano 16 klatek iteracji 1. Skorygowano prześwit dzwonnicy, podparcie ażurowej korony i uskok 0,56 m w źródłowym narożniku. Eksport iteracji 2: 1473 / 979 tris.
+- Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity-final.log -Tail 30`
+- Obejrzano 28 klatek iteracji 2, w tym obie jezdnie S8 z osi OSM i niwelety NMT. Dopracowano końce żeber i odcień tynku. Eksport iteracji 3: 1489 / 995 tris.
+- Następny krok: `Get-Content artifacts/codex-hero-fix-raduly-s25/unity-runda3.log -Tail 30`
+- Obejrzano 28 końcowych PNG Unity PC High clear/overcast. Wynik GIS: 78 zaliczonych. Jakość w pełnym `s8-09` pozostaje do odbioru z ekranami i zielenią. Dowody i raport: `artifacts/codex-hero-fix-raduly-s25/WYNIKI.md`.
+- Następny krok lidera po przygotowaniu danych i zajęciu slotu heavy: `cmd /c scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region s8-09`
+
 ## codex-hero-suprasl-s25 · rozpoznanie
 - Zweryfikowano ADR 0067, 0070 i 0320, wzorce Grajewa i Bokin oraz referencje Commons, LoD i ortofoto. Kafel 08 ma `definition_only`; odbiór A/B w izolowanej scenie Unity.
 - Następny krok: `rg -n 'def _rings|def _building_record' tools/worldgen` i ekstrakt obrysów, powierzchni LoD2 oraz osi OSM do generatora.
@@ -1009,3 +1049,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-suprasl-s25 · zakończone
 - GIS 82/82 w 63,72 s. Monaster 10 313 / 3 300 / 314 tris, most 4 538 / 2 122 tris. Obejrzano 20 PNG z Unity High PC. Raport i dowody w artifacts/codex-hero-suprasl-s25. Slot zwolniony, kafel pozostaje definition_only.
 - Następny krok lidera po przygotowaniu kafla w fali 22: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dw676-suprasl-08` pod slotem heavy.
+
+## codex-hero-suprasl-s25 · scalenie main
+- Połączono pięć konfliktów, w tym STATUS i licencje. Zachowano oba profile muru, skrzydła bramy Grajewa, ustawienia LOD i cieni oraz cztery wejścia podglądu.
+- Następny krok pod slotem heavy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_grajewo_hero.py tests/gis/test_radule_church.py tests/gis/test_suprasl_hero.py tests/gis/test_beam_bridge_dw678.py`.

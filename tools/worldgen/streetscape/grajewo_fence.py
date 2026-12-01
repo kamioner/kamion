@@ -3,11 +3,12 @@ import numpy as np
 
 from roads import meshing as M
 
-FOOTING, PIER, CAP, IRON = "plinth_grey", "plaster_yellow", "grajewo_roof_graphite", "fence_anthracite"
+FOOTING, PIER, CAP, IRON = "fieldstone_plinth", "grajewo_plaster", "grajewo_roof_graphite", "fence_anthracite"
+COPING = "brick_red"
 TRIANGLES = np.array(((0, 1, 2), (0, 2, 3)))
 
 
-def build(buf, lines, src):
+def build(buf, lines, src, gate_leaves=()):
     counts = {}
     for fine, layer in ((True, "buildings"), (False, "buildings_low")):
         start = len(buf.parts)
@@ -35,11 +36,15 @@ def build(buf, lines, src):
                     continue
                 tangent = d[:2] / length
                 lateral = np.r_[-tangent[1], tangent[0], 0]
-                wall_lo, wall_hi = np.array([0, 0, -.26]), np.array([0, 0, .54])
+                wall_lo, wall_hi = np.array([0, 0, -.26]), np.array([0, 0, .46 if fine else .54])
+                coping = np.array([0, 0, .54])
                 left, right = lateral * .20, lateral * -.20
                 face([b+left+wall_lo, a+left+wall_lo, a+left+wall_hi, b+left+wall_hi], FOOTING)
                 face([a+right+wall_lo, b+right+wall_lo, b+right+wall_hi, a+right+wall_hi], FOOTING)
-                face([a+right+wall_hi, b+right+wall_hi, b+left+wall_hi, a+left+wall_hi], FOOTING)
+                face([a+right+coping, b+right+coping, b+left+coping, a+left+coping], COPING)
+                if fine:
+                    face([b+left+wall_hi, a+left+wall_hi, a+left+coping, b+left+coping], COPING)
+                    face([a+right+wall_hi, b+right+wall_hi, b+right+coping, a+right+coping], COPING)
                 if i == 0:
                     face([a+left+wall_lo, a+right+wall_lo, a+right+wall_hi, a+left+wall_hi], FOOTING)
                 if i == len(pts) - 2:
@@ -71,5 +76,14 @@ def build(buf, lines, src):
                     face([base-u+v, base-u-v, ridge-v, ridge+v], CAP)
                     face([base+u+v, base-u+v, ridge+v], PIER)
                     face([base-u-v, base+u-v, ridge-v], PIER)
+        if fine:
+            for hinge, tip in np.asarray(gate_leaves, float):
+                d = tip - hinge
+                length = np.linalg.norm(d[:2])
+                for lo, hi in ((.22, .28), (.76, .81), (1.42, 1.48)):
+                    face([hinge+[0, 0, lo], tip+[0, 0, lo], tip+[0, 0, hi], hinge+[0, 0, hi]], IRON, both=True)
+                for s in np.linspace(.035, .98, 13):
+                    a, b = (hinge + (s + offset / length) * d for offset in (-.025, .025))
+                    face([a+[0, 0, .22], b+[0, 0, .22], b+[0, 0, 1.5], a+[0, 0, 1.5]], IRON, both=True)
         counts[layer] = sum(len(p.T) for p in buf.parts[start:])
     return {"lod0": counts["buildings"], "lod1": counts["buildings_low"]}

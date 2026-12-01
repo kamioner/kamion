@@ -16,6 +16,7 @@ using static Game.World.Import.MiniJson;
 
 public static class GrajewoPreview
 {
+    const string Artifact = "artifacts/codex-hero-grajewo-s25";
     static readonly MethodInfo Factory = typeof(RegionImporter).GetMethod("CreateMaterial", BindingFlags.Static | BindingFlags.NonPublic);
     static readonly MethodInfo Policy = typeof(InstanceImporter).GetMethod("Policy", BindingFlags.Static | BindingFlags.NonPublic);
     static readonly WorldMeshBake.Options Channels = new WorldMeshBake.Options { Uv0 = true, Uv1 = true, Colors = true };
@@ -24,13 +25,29 @@ public static class GrajewoPreview
     [Serializable] public sealed class InstanceEntry { public string p; public float[] pos; }
     [Serializable] public sealed class Site { public CameraEntry[] cameras; public InstanceEntry[] preview_instances; }
 
-    public static void Run() => Run("Grajewo", "dk65-grajewo-23", "artifacts/codex-hero-grajewo-s25",
-        new[] { "baseline", "baseline_fence" }, new[] { "fence", "paving" });
+    public static void Run()
+    {
+        RunSite(Artifact, "Grajewo", "dk65-grajewo-23", new[] { "fence", "paving" });
+    }
 
-    public static void RunSuprasl() => Run("Suprasl", "dw676-suprasl-08", "artifacts/codex-hero-suprasl-s25",
-        new[] { "before" }, new[] { "after" });
+    public static void RunRevision()
+    {
+        RunSite(Artifact, "Grajewo", "dk65-grajewo-23", new[] { "fence", "paving" }, new[] { true });
+    }
 
-    static void Run(string place, string region, string artifact, string[] before, string[] after)
+    public static void RunKorycin()
+    {
+        RunSite("artifacts/codex-hero-korycin-s25", "Korycin", "dk8-korycin-17", new[] { "fence" });
+    }
+
+    public static void RunSuprasl()
+    {
+        RunSite("artifacts/codex-hero-suprasl-s25", "Suprasl", "dw676-suprasl-08", new[] { "after" },
+            beforeNodes: new[] { "before" });
+    }
+
+    static void RunSite(string artifact, string siteName, string regionId, string[] afterNodes,
+                        bool[] variants = null, string[] beforeNodes = null)
     {
         string root = EditorTools.RepoRoot;
         string materials = Path.Combine(root, artifact, "preview-materials.json");
@@ -41,23 +58,26 @@ public static class GrajewoPreview
         var stage = GlbReader.Load(Path.Combine(root, artifact, "preview.glb"));
         string stamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
         int total = 0;
-        foreach (bool revised in new[] { false, true })
+        variants ??= new[] { false, true };
+        beforeNodes ??= new[] { "baseline", "baseline_fence" };
+        foreach (bool after in variants)
         {
-            string tag = revised ? "after" : "before";
-            string scene = $"{place}_{stamp}_{tag}";
-            Build(scene, region, stage, site, catalog, revised ? after : before, revised);
+            string tag = after ? "after" : "before";
+            string scene = $"{siteName}_{stamp}_{tag}";
+            Build(scene, stage, site, catalog, siteName, regionId, after ? afterNodes : beforeNodes, after);
             foreach (string preset in new[] { "clear", "overcast" })
                 total += VisualQaRunner.Render(scene, 1280, 720, "High", Path.Combine(root, artifact, "unity", tag, preset), preset);
         }
-        if (total != site.cameras.Length * 4)
-            throw new InvalidOperationException($"Expected {site.cameras.Length * 4} images, rendered {total}");
-        Debug.Log($"{place.ToUpperInvariant()}_QA_RESULT OK rendered={total}");
+        int expected = site.cameras.Length * variants.Length * 2;
+        if (total != expected)
+            throw new InvalidOperationException($"Expected {expected} images, rendered {total}");
+        Debug.Log($"{siteName.ToUpperInvariant()}_QA_RESULT OK rendered={total}");
     }
 
-    static void Build(string name, string regionId, GlbReader stage, Site site, Dictionary<string, object> catalog,
-        string[] nodes, bool after)
+    static void Build(string name, GlbReader stage, Site site, Dictionary<string, object> catalog, string siteName,
+                      string regionId, string[] nodes, bool after)
     {
-        string dir = $"Assets/_Generated/GrajewoPreview/{name}";
+        string dir = $"Assets/_Generated/{siteName}Preview/{name}";
         Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Materials"));
         Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Textures"));
         AssetDatabase.Refresh();
@@ -147,7 +167,7 @@ public static class GrajewoPreview
                 var mesh = WorldMeshBake.Compact(nodeName, node.Primitives, Channels);
                 AssetDatabase.AddObjectToAsset(mesh, set);
                 meshes.Add(mesh);
-                Debug.Log($"GRAJEWO_MESH {nodeName} slots={mesh.subMeshCount} bounds={mesh.bounds}");
+                Debug.Log($"LANDMARK_MESH {nodeName} slots={mesh.subMeshCount} bounds={mesh.bounds}");
             }
             if (meshes.Count < 2) throw new InvalidDataException($"Missing LOD in {source}");
             var (ends, mask) = ((float[], int))Policy.Invoke(null, new object[] { entry.p, meshes.Count });

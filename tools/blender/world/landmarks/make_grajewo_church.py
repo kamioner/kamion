@@ -13,7 +13,7 @@ from make_radule_church import GLB, M, REPO, SurfaceMesh, Vector, np
 LANDMARKS = REPO / "art-source/world/landmarks"
 ORIGIN = np.array([728843, 647423])
 WALL, TRIM, ROOF, IRON, GLASS, STONE = (
-    "plaster_yellow", "plaster_light", "grajewo_roof_graphite", "fence_anthracite", "glass", "monument_granite",
+    "grajewo_plaster", "plaster_light", "grajewo_roof_graphite", "fence_anthracite", "glass", "monument_granite",
 )
 
 
@@ -48,6 +48,39 @@ def beam(mesh, p, q, width, mat, sides=4):
     section = [width / 2 * (u * math.cos((j + .5) * math.tau / sides) +
                             v * math.sin((j + .5) * math.tau / sides)) for j in range(sides)]
     mesh.extrude([a + p for p in section], [b + p for p in section], mat)
+
+
+def globe(mesh, center, fine):
+    # WORKING_VALUE: 0.48 m opal globe, supported at the south pole.
+    center = Vector(center)
+    segments, bands = (16, 9) if fine else (8, 4)
+    radius = .24
+    for band in range(bands):
+        for j in range(segments):
+            face = []
+            for i, k in ((band, j), (band, j + 1), (band + 1, j + 1), (band + 1, j)):
+                a, b = math.pi * i / bands, math.tau * k / segments
+                p = center + radius * Vector((math.sin(a) * math.cos(b), math.sin(a) * math.sin(b), math.cos(a)))
+                if not face or (p - face[-1]).length > 1e-5:
+                    face.append(p)
+            if (face[0] - face[-1]).length < 1e-5:
+                face.pop()
+            outward = (sum(face, Vector()) / len(face) - center).normalized()
+            mesh.face(face, "grajewo_lamp_opal", normal=outward, smooth_center=center)
+
+
+def lamp_arm(mesh, x, y, sign, fine):
+    # WORKING_VALUE: parabolic sweep with continuous rings and an upturned end.
+    sections = []
+    for t in np.linspace(0, 1, 8 if fine else 4):
+        center = Vector((x, y + sign * .75 * t, 3.34 - .65 * t + .95 * t * t))
+        normal = Vector((0, -(-.65 + 1.90 * t), sign * .75)).normalized()
+        sections.append([center + .039 * (math.cos(a) * Vector((1, 0, 0)) + math.sin(a) * normal)
+                         for a in np.linspace(0, math.tau, 8 if fine else 4, endpoint=False)])
+    for a, b in zip(sections, sections[1:]):
+        for j in range(len(a)):
+            k = (j + 1) % len(a)
+            mesh.face([a[j], b[j], b[k], a[k]], IRON)
 
 
 def cross(mesh, x, y, lo, top, arm, width):
@@ -253,32 +286,37 @@ def belfry(mesh, d, level, footprint):
     x, y = (s / 2 for s in d["size_m"])
     eave = d["eave_m"]
     box(mesh, -x, x, -y, y, -.80, 6.96, WALL)
-    # Recessed inner volume blocks sight through opposite apertures while
-    # retaining the shadowed masonry reveals on the exterior.
-    box(mesh, -x+.64, x-.64, -y+.64, y-.64, 6.80, 10.63, GLASS)
+    thickness = .40  # WORKING_VALUE from the masonry reveals in grajewo_03.
+    segments = 6 if fine else 2
     for nx, ny in ((-1, 0), (1, 0), (0, -1), (0, 1)):
         face = panel(nx * x, ny * y, nx, ny)
         half = y if nx else x
-        # Two actual apertures in each face of the upper stage.
         height, r = 8.83, .69
-        edges = [-half]
+        for inset, sign in ((0, 1), (-thickness, -1)):
+            edge = -half - inset
+            for u in (-1.29, 1.29):
+                lo, hi = u - r, u + r
+                mesh.face([face(t, z, inset) for t, z in
+                           ((edge, 6.95), (lo, 6.95), (lo, eave), (edge, eave))], WALL,
+                          normal=(sign * nx, sign * ny, 0))
+                arc = arch_points(u, 6.95, height, r, segments)[2:]
+                mesh.face([face(t, z, inset) for t, z in [(hi, eave), (lo, eave), *reversed(arc)]],
+                          WALL, normal=(sign * nx, sign * ny, 0))
+                edge = hi
+            mesh.face([face(t, z, inset) for t, z in
+                       ((edge, 6.95), (half + inset, 6.95), (half + inset, eave), (edge, eave))], WALL,
+                      normal=(sign * nx, sign * ny, 0))
         for u in (-1.29, 1.29):
-            lo, hi = u - r, u + r
-            mesh.face([face(t, z) for t, z in ((edges[-1], 6.95), (lo, 6.95), (lo, eave),
-                                              (edges[-1], eave))], WALL)
-            arc = arch_points(u, 6.95, height, r, 6 if fine else 3)[2:]
-            mesh.face([face(hi, eave), face(lo, eave)] + [face(*p) for p in reversed(arc)], WALL)
+            aperture = arch_points(u, 6.95, height, r, segments)
             if fine:
-                aperture = arch_points(u, 6.95, height, r, 6)
                 ring_face(mesh, face, aperture, arch_points(u, 6.82, height, r+.105, 6), WALL, .022)
-                for a, b in zip(aperture, aperture[1:] + aperture[:1]):
-                    mesh.face([face(*b, 0), face(*a, 0), face(*a, -.40), face(*b, -.40)], WALL)
-            edges.append(hi)
-        mesh.face([face(t, z) for t, z in ((edges[-1], 6.95), (half, 6.95), (half, eave),
-                                          (edges[-1], eave))], WALL)
-        oculus(mesh, face, 0, 5.16, .62, fine, TRIM)
+            for a, b in zip(aperture, aperture[1:] + aperture[:1]):
+                mesh.face([face(*a, 0), face(*b, 0), face(*b, -thickness), face(*a, -thickness)], WALL)
         if fine:
+            oculus(mesh, face, 0, 5.16, .62, True, TRIM)
             arch(mesh, face, 0, .23, 2.52, .57, 6, glazing=WALL, trim=.09)
+        else:
+            disc(mesh, face, 0, 5.16, .62, 6, TRIM, .04)
     box(mesh, -x-.10, x+.10, -y-.10, y+.10, eave-.32, eave+.02, TRIM)
     if fine:
         box(mesh, -x-.09, x+.09, -y-.09, y+.09, 4.33, 4.52, TRIM)
@@ -317,11 +355,8 @@ def square(mesh, d, level, footprint):
         rings(mesh, [(x, y, -.30, .11), (x, y, .43, .11), (x, y, .59, .055),
                      (x, y, 3.48, .048)], IRON, sides=8 if fine else 5)
         for sign in (-1, 1):
-            beam(mesh, (x, y, 3.34), (x, y + sign * .42, 3.22), .076, IRON)
-            beam(mesh, (x, y + sign * .42, 3.22), (x, y + sign * .75, 3.64), .076, IRON)
-            globe = ((3.62, .08), (3.70, .195), (3.82, .248), (3.94, .237), (4.04, .152), (4.09, .04)) if fine else (
-                (3.62, .10), (3.82, .25), (4.01, .16), (4.09, .04))
-            rings(mesh, [(x, y + sign * .75, z, r) for z, r in globe], TRIM, sides=12 if fine else 6)
+            lamp_arm(mesh, x, y, sign, fine)
+            globe(mesh, (x, y + sign * .75, 3.86), fine)
     posts = d["bollards_uv"]
     for x, y in posts:
         rings(mesh, [(x, y, -.35, .074), (x, y, .63, .055), (x, y, .69, .092),
@@ -339,6 +374,20 @@ def square(mesh, d, level, footprint):
         disc(mesh, face, 0, 3.66, .24, 12, IRON, .012)
         face = panel(0, .761, 0, 1)
         mesh.face([face(u, z, .012) for u, z in ((-.36, 1.33), (.36, 1.33), (.36, 1.79), (-.36, 1.79))], IRON)
+
+
+def cornice_runoff(primitive, cornices):
+    """Use the world shader's wall-top UVs only on vertical panels below these cornices."""
+    heights = primitive["V"][:, 2]
+    triangles = primitive["T"]
+    tops = heights[triangles].max(axis=1)
+    vertical = np.all(np.abs(primitive["N"][triangles, 2]) < .02, axis=1)
+    uv1 = np.zeros_like(primitive["UV"])
+    for cornice in cornices:
+        indices = triangles[vertical & np.isclose(tops, cornice)].ravel()
+        uv1[indices, 0] = primitive["UV"][indices, 0]
+        uv1[indices, 1] = 1 + (cornice - heights[indices]) / .65  # WORKING_VALUE, length of streaks.
+    return uv1
 
 
 def export(name, build, ring=None):
@@ -360,11 +409,19 @@ def export(name, build, ring=None):
         xy = []
     glb = GLB(M)
     tris, materials = [], set()
+    authored = dims["authored_overrides"]
+    cornices = []
+    if name == "church":
+        cornices = [authored["front_cornice_m"], authored["clock_cornice_m"]]
+    elif name == "belfry":
+        cornices = [authored["eave_m"]]
     for level, limit in enumerate(dims["budget"]):
         mesh = SurfaceMesh()
-        build(mesh, dims["authored_overrides"], level, xy)
+        build(mesh, authored, level, xy)
         primitives = list(mesh.primitives(Vector((0, 0, 0))))
         for prim in primitives:
+            if cornices and prim["mat"] == WALL:
+                prim["UV1"] = cornice_runoff(prim, cornices)
             prim["V"][:, :2] = prim["V"][:, :2] @ rotation
             prim["N"][:, :2] = prim["N"][:, :2] @ rotation
         count = sum(len(p["T"]) for p in primitives)

@@ -24,31 +24,48 @@ public static class BiebrzaPreview
 
     public static void Run()
     {
-        string path = Path.Combine(EditorTools.RepoRoot, Artifact);
+        RunSite(Artifact, "Biebrza", "dk65-grajewo-09", new[] { "before", "after" });
+    }
+
+    public static void RunRevision()
+    {
+        RunSite(Artifact, "Biebrza", "dk65-grajewo-09", new[] { "after" });
+    }
+
+    public static void RunNarew()
+    {
+        RunSite("artifacts/codex-hero-fix-bridges-s25/narew", "Narew", "dw678-09", new[] { "after" });
+    }
+
+    static void RunSite(string artifact, string siteName, string regionId, string[] tags)
+    {
+        string path = Path.Combine(EditorTools.RepoRoot, artifact);
         var catalog = Obj(Parse(File.ReadAllText(Path.Combine(path, "materials.json"))));
         var site = JsonUtility.FromJson<Site>(File.ReadAllText(Path.Combine(path, "cameras.json")));
         var stage = GlbReader.Load(Path.Combine(path, "preview.glb"));
         string stamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
         int total = 0;
-        foreach (string tag in new[] { "before", "after" })
+        foreach (string tag in tags)
         {
-            string scene = $"Biebrza_{stamp}_{tag}";
-            Build(scene, stage, site, catalog, tag);
+            string scene = $"{siteName}_{stamp}_{tag}";
+            Build(scene, stage, site, catalog, regionId, tag);
             foreach (string preset in new[] { "clear", "overcast" })
                 total += VisualQaRunner.Render(scene, 1280, 720, "High", Path.Combine(path, "unity", tag, preset), preset);
         }
-        if (total != site.cameras.Length * 4)
-            throw new InvalidOperationException($"Expected {site.cameras.Length * 4} images, rendered {total}");
-        Debug.Log($"BIEBRZA_QA_RESULT OK rendered={total}");
+        int expected = site.cameras.Length * tags.Length * 2;
+        if (total != expected)
+            throw new InvalidOperationException($"Expected {expected} images, rendered {total}");
+        Debug.Log($"{siteName.ToUpperInvariant()}_QA_RESULT OK rendered={total}");
     }
 
-    static void Build(string name, GlbReader stage, Site site, Dictionary<string, object> catalog, string tag)
+    static void Build(string name, GlbReader stage, Site site, Dictionary<string, object> catalog, string regionId, string tag)
     {
-        string dir = $"Assets/_Generated/BiebrzaPreview/{name}";
+        string dir = $"Assets/_Generated/BridgePreview/{name}";
         Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Materials"));
+        Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, dir, "Textures"));
         AssetDatabase.Refresh();
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        var region = new RegionImporter.Result { Dir = dir, Region = "dk65-grajewo-09" };
+        var region = new RegionImporter.Result { Dir = dir, Region = regionId };
         WorldPbrMaterials.Reset();
         foreach (string layer in new[] { "site_context", tag + "_road", tag + "_bridge", tag + "_markings",
                                          tag + "_buildings", tag + "_furniture" })

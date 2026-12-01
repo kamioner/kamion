@@ -105,6 +105,8 @@ def build_spec(region_id, o, footprints, zground) -> dict | None:
         "gate": [pz(p) for p in _subdivide(fence["gate_parked_uv"], fence.get("bay", 2.5))] if fence.get("gate_parked_uv") else [],
         "flagpoles": [pz(p) for p in dims.get("flagpoles", {}).get("uv", [])],
     }
+    if "gate_leaves_uv" in fence:
+        ground["gate_leaves"] = [[pz(p) for p in leaf] for leaf in fence["gate_leaves_uv"]]
     th = dims.get("thuja")
     shrubs = []
     if th:
@@ -329,7 +331,12 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
         if fence.get("profile") == "grajewo_masonry":
             from . import grajewo_fence
 
-            extra["site_fence_tris"] = grajewo_fence.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence")
+            leaves = spec["ground"].get("gate_leaves", [])
+            extra["site_fence_tris"] = grajewo_fence.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence", leaves)
+        elif fence.get("profile") == "korycin_fieldstone":
+            from . import korycin_wall
+
+            extra["site_fence_tris"] = korycin_wall.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence", fh)
         elif fence.get("profile") == "suprasl_masonry":
             extra["site_fence_tris"] = _masonry_wall(buf, spec["ground"]["fence"], fh, f"hero:{o['id']}:fence")
         if o.get("kind") == PROP_KIND and (boxes := spec["dims"].get("collision_boxes_m")):
@@ -345,7 +352,8 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
                 L = float(np.linalg.norm(d))
                 if L < 0.05:
                     continue
-                M.box(buf, "collision", "collision_fence", (p[:2] + q[:2]) / 2, d / L, L / 2, 0.05,
+                M.box(buf, "collision", "collision_fence", (p[:2] + q[:2]) / 2, d / L, L / 2,
+                      0.24 if fence.get("profile") == "korycin_fieldstone" else 0.05,
                       min(p[2], q[2]) - 0.3, max(p[2], q[2]) + fh, f"hero:{o['id']}:fence")
                 nbox += 1
         rep["applied"].append({

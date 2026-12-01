@@ -1,0 +1,20 @@
+region: dk8-korycin-17
+overrides:
+  - id: korycin-church-s25
+    kind: hero_building
+    asset: korycin_church
+    osm_way: 250614678
+    buildings: ["bdot:2ED380A8-3E12-5AC4-E053-CA2BA8C0AB34"]
+    terrain_independent: true
+    reason: Kościół neogotycki z dwiema ażurowymi iglicami, mur od DK8 z przejściem.
+    sources: [BDOT10k-2011, GUGiK-LoD2-2017, GUGiK-ortofoto-2024, Commons, OSM-w495563771]
+    verify: visual-qa High clear i overcast na dojazdach DK8
+  - id: korycin-belfry-s25
+    kind: hero_building
+    asset: korycin_belfry
+    osm_way: 495563770
+    buildings: ["bdot:2ED380A8-51FE-5AC4-E053-CA2BA8C0AB34"]
+    terrain_independent: true
+    reason: Wolnostojąca dzwonnica z kamienia polnego, prześwity i dach namiotowy.
+    sources: [BDOT10k-2011, GUGiK-LoD1-2024, Commons]
+    verify: visual-qa High clear i overcast od DK8
