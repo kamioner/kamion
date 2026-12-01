@@ -845,3 +845,6 @@ Następnie: Get-Content artifacts/codex-review-dawn-fix-s25/po.txt -Tail 10
 
 Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/53 tras z identyczną sekwencją węzłów. Raport i dowody w artifacts/codex-review-dawn-fix-s25.
 Następny krok lidera: git diff main...codex-review-dawn-fix-s25
+
+## codex-owner-roads-doc-s25 · mapa
+Sprawdzono graf i kolejki, wygenerowano i obejrzano PNG (54 + 96 kafli). Dalej: git diff -- docs/owner.
