@@ -1105,3 +1105,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-review-heroes-s25 · pomiary i kadry
 - Dodatkowe GIS 15/15 PASS. Sprawdzono 13 GLB i obejrzano 9 plansz PNG przed/po w High clear oraz overcast. Audyt odtworzył kolizję Grajewa, duplikat override i pominięcie części MultiPolygon.
 - Następny krok: `git diff --check` po zapisaniu REVIEW.md oraz skopiowaniu WYNIKI.md i dowodów do katalogu zadania.
+
+## codex-review-heroes-s25 · przekazanie
+- REVIEW.md zawiera 0 P0, 1 P1, 4 P2, 2 P3 i plan refaktoryzacji. WYNIKI.md, logi, pomiary i dziewięć plansz w artifacts/codex-review-heroes-s25. Kod i assety bez zmian.
+- Następny krok lidera po poprawce P1 pod slotem heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.HeroLandmarkImportTests`.
