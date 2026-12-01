@@ -927,3 +927,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Krok 3. 99 testów GIS PASS (w tym wszystkie 4 wymagane pliki). Podgląd tego samego wycinka osi OSM, NMT 2025 i ortofoto 2024 przed/po: 12 PNG, clear/overcast, obejrzane oba montaże. Wycinek daje długość 212,88 m i hero 8 508 / 1 968 tris High/Low wraz z dylatacjami.
 - Następny krok: `Get-Content artifacts/codex-hero-narew-dw678-s25/WYNIKI.md`
+
+- Krok 4. Visual-critic PASS dla geometrii podglądu, P2 dla podobnego tonu bariery i balustrady oraz sterylności powierzchni. ADR DRAFT zapisany. Unity High pozostaje do sprawdzenia po imporcie fali 20, ponieważ ten kafel jest definition_only.
+- Następny krok lidera po regeneracji i imporcie fali 20 pod slotem heavy: `foreach ($pogoda in 'clear','overcast') { pwsh scripts/visual-qa.ps1 -Scene World_dw678-09_High -Tier High -Pc -BuildTarget Win64 -Lighting $pogoda -Cameras 'bokiny_cab_east,bokiny_south_bank' -OutputDir "artifacts/codex-hero-narew-dw678-s25/unity/$pogoda" }`
