@@ -13,3 +13,41 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  # ---- BEGIN generated: tools/worldgen/qa/s8_xsec_overrides.py (ADR 0288) - do not edit between the markers ----
+  - id: s8-xsec-w251431127
+    target: {osm_way: 251431127}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  - id: s8-xsec-w251431132
+    target: {osm_way: 251431132}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  - id: s8-xsec-w415473451
+    target: {osm_way: 415473451}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  - id: s8-xsec-w415473452
+    target: {osm_way: 415473452}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  - id: s8-xsec-w415473455
+    target: {osm_way: 415473455}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  - id: s8-xsec-w415473462
+    target: {osm_way: 415473462}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  # ---- END generated: tools/worldgen/qa/s8_xsec_overrides.py ----

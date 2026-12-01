@@ -13,3 +13,12 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: dw671-jezewo-ground-shoulder-w97647194
+    target: {osm_way: 97647194}
+    set: {shoulder: ground}
+    reason: >-
+      Keep the ground shoulder of the approach continuous across the tile seams (ADR 0272).
+      The pinned OSM way has no maxspeed, shoulder or sidewalk tags. Shoulder dimensions use the
+      class rule (WORKING_VALUE), with attached footways still taking precedence.
+    confidence: low
+    verify: visual-qa High clear + overcast; compare the asphalt edge and shoulder to orthophoto

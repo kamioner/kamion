@@ -1187,3 +1187,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-road-section-s25
 - Krok 1. Przeczytano zasady, ADR 0272/0288/0310 i raporty fali 19 oraz preflight 21–24. Obejrzano kadry bazowe clear/overcast. Skan PBF potwierdził 6 węzłów crossing przy DW671 na kaflu -01 i brak zmapowanych barier blisko badanej S8.
 - Następny krok: `git diff -- tools/worldgen/qa/s8_xsec_overrides.py tools/worldgen/roads/network.py tools/worldgen/roads/markings.py`.
+- Krok 2. Rozszerzono generator przekroju ADR 0288 na s8-06..12, zachowując przesunięcia wspólnych dróg z s8-05. Dodano jawne pobocze OSM way 97647194 w czterech przecinanych kaflach. Oznakowanie przecina linie na obwiedni gotowej zebry.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_drive_s24_surface_safety.py tests/gis/test_s8_loop.py tests/gis/test_rural_xsec_0272.py`.
