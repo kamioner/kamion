@@ -851,3 +851,6 @@ Następny krok: Get-Content Data/Plans/d67-etap*/szwy.csv
 
 Dodano 10 propozycji z punktami OSM, szwami planistycznymi i niezależną bramką scen każdego etapu. Budżety GIS: 63 passed.
 Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64
+
+Dodano testy bramek pięciu etapów i limitów nacisku na oś 10 i 11,5 t.
+Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64 -Filter StrictCargoChecksAxleLoadOnPickupEdge -Platform EditMode
