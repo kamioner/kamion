@@ -937,3 +937,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-grajewo-s25 · korekta po Unity
 - Unity High PC wyrenderowało 16 PNG. Na pełnym kadrze zauważono odwrócone nakrycia łuków, zbyt refleksyjną blachę iglicy i mało czytelne tarcze zegara. Skorygowano geometrię, materiał i klosze. Podgląd korzysta z jednego WorldInstanceSet, aby licznik obejmował wszystkie modele.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_grajewo.py`, potem `pwsh tools/blender/world/landmarks/preview-grajewo-unity.ps1`.
+
+## codex-hero-grajewo-s25 · odbiór izolowany
+- Obejrzano po 16 PNG z Blendera i Unity High PC (clear i overcast). Ostatecznie 7053/2151 tris razem z płotem i płytą, 226 tris dalekiej sylwetki. 98 testów GIS zielonych, w tym 4 wymagane zestawy. Zwolniono slot i przywrócono QualitySettings.
+- Następny krok lidera po integracji fali 21 pod slotem heavy: `cmd /c scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region dk65-grajewo-23`, potem visual-qa High obu dojazdów.

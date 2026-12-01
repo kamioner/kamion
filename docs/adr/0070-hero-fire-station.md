@@ -150,3 +150,11 @@ Przegląd `visual-critic`: do zrobienia przez lidera (subagent nie tworzy subage
 `hero_building` przyjmuje `terrain_independent: true` dla gotowej bryły, której położenie pionowe zależy od NMT, a geometria od pomiarów GIS i referencji. Dla Radul generator używa centroidu BDOT10k w lokalnych E/N oraz względnych wysokości GUGiK LoD2. Dzwonnica, przeszklenia i komin są odtwarzalne z `dims.json` i skryptu Blendera. Poziom instancji to mediana wygładzonego gruntu otaczającego obrys. Wstawienie wymaga zgodności obrysu w granicach 2 cm, skrótu wymiarów i skrótu GLB oraz wystarczającej głębokości cokołu. Jeżeli któraś kontrola zawiedzie, generator zapisuje przyczynę w `hero_buildings.stale` i renderuje obiekt regułowy.
 
 Instancja `landmark_radule_church` ma dwa poziomy i przechodzi na LOD1 po 70 m przy `lodBias=1`. Ma UV w metrach i korzysta z istniejących zestawów PBR. Maska zabudowy oraz kolizja wynikają dalej z obrysu BDOT. [Rejestr pomiarów i fotografii](../../art-source/world/landmarks/radule_church/REFERENCJE.md).
+
+## Dopisek s25 — kościół i plac w Grajewie (dk65-grajewo-23)
+
+Kościół i wolnostojąca dzwonnica to dwa gotowe `hero_building` z niezależnym osadzeniem na NMT. Każdy zachowuje maskę i kolizję własnego obrysu BDOT. Kościół ma LOD 2 994 / 856 / 226 trójkątów, dzwonnica 696 / 168. Płot od strony DK65 i ul. Kopernika zastępuje części wskazanych linii OSM. Generator próbkuje grunt dla każdego przęsła, zachowuje przerwę bramy i dodaje siatkę 1 580 / 368 trójkątów do odpowiedniej warstwy budynków.
+
+`hero_prop` korzysta z tej samej walidacji skrótów i księgowania instancji bez powiązania z BDOT. `dims.axis` wskazuje kotwicę próbkowaną na NMT. Opcjonalne `collision_boxes_m` to wycentrowane bryły w osi modelu zapisane w metrach jako `[szerokość, głębokość, dół, góra]`. Prototyp placu ma 1 703 / 679 trójkątów. Kostka jest osobnym `paved_area` z `park_flush`. Materiał dachów w Grajewie używa istniejącej mapy blachy z mniejszym połyskiem.
+
+Końce LOD przy `lodBias=1` wynoszą 70 / 280 / 20 000 m dla kościoła, 55 / 450 m dla dzwonnicy oraz 45 / 160 m dla placu. Polityka Unity i estymator GIS używają tych samych progów. Próba izolowana potwierdza wstawienie trzech instancji. Odbiór dojazdów pozostaje na falę 21. [Rejestr pomiarów i fotografii](../../art-source/world/landmarks/grajewo_church/REFERENCJE.md).
