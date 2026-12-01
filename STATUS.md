@@ -836,3 +836,6 @@ Następnie: Get-Content tools/worldgen/navgraph/build_stage_restrictions.py
 
 P2 PBF: SHA i obecność relacji sprawdzane przed przetwarzaniem kafli. Utrata wszystkich zakazów kafla zatrzymuje zapis całej kolejki.
 Następnie: rg -n 'def control_route_path' tools/worldgen/roads/build_world.py
+
+P2 trasa: via przypisywane do geometrii skierowanej krawędzi. Test obejmuje również odwróconą kolejność via na jednokierunkowej drodze.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_route_connectivity.py tests/gis/test_route_corridor.py tests/gis/test_route_links_s23.py tests/gis/test_stage_turn_restrictions.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

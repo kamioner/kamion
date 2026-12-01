@@ -501,6 +501,54 @@ def merge_verge_into_terrain(terrain, parts, half, col, e0, n0):
 
 
 # --------------------------------------------------------------------------------------------
+def _route_via_stops(graph, g, coordinates, nearest):
+    """Split directed edges at interior via points for routing only."""
+    from shapely.geometry import LineString, Point
+
+    routing = g.copy()
+    lines = {}
+    splits = {}
+    stops = []
+    for xy in coordinates:
+        node = nearest(xy)
+        p = Point(xy)
+        n = g.nodes[node]
+        node_distance = math.hypot(n["x"] - p.x, n["y"] - p.y)
+        if node_distance == 0:
+            stops.append([node])
+            continue
+        if not lines:
+            for edge in graph["edges"]:
+                a, b = edge["from"], edge["to"]
+                geometry = edge.get("geometry") or [(g.nodes[k]["x"], g.nodes[k]["y"]) for k in (a, b)]
+                for u, v in ((a, b), (b, a)):
+                    if g.has_edge(u, v) and g[u][v]["id"] == edge["id"]:
+                        lines[u, v] = LineString(geometry if u == a else geometry[::-1])
+        distances = {edge: line.distance(p) for edge, line in lines.items()}
+        closest = min(distances.values(), default=node_distance)
+        if closest >= node_distance:
+            stops.append([node])
+            continue
+        candidates = []
+        for edge, distance in distances.items():
+            if distance != closest:
+                continue
+            fraction = lines[edge].project(p, normalized=True)
+            if 0 < fraction < 1:
+                marker = (*edge, fraction)
+                splits.setdefault(edge, {})[fraction] = marker
+                candidates.append(marker)
+            else:
+                candidates.append(edge[int(fraction)])
+        stops.append(candidates)
+    for (a, b), markers in splits.items():
+        routing.remove_edge(a, b)
+        points = [(0, a), *sorted(markers.items()), (1, b)]
+        for (start, u), (end, v) in zip(points, points[1:]):
+            routing.add_edge(u, v, length=(end - start) * g[a][b]["length"])
+    return routing, stops
+
+
 def control_route_path(region_id):
     """Resolve the ordered control stops on the effective directed graph."""
     import networkx as nx
@@ -518,14 +566,24 @@ def control_route_path(region_id):
         return min(graph["nodes"], key=lambda n: math.hypot(n["x"] - xy[0], n["y"] - xy[1]))["id"]
     g = roadgraph.to_digraph(graph)
     # ADR 0204: optional via points (authored) - the truck route follows the numbered road, not the shortest street
-    stops = [nearest(p) for p in [route["start_epsg2180"], *route.get("via_epsg2180", []), route["end_epsg2180"]]]
-    path = [stops[0]]
-    labels = ["start", *(f"via[{i + 1}]" for i in range(len(stops) - 2)), "end"]
-    for i, (a, b) in enumerate(zip(stops, stops[1:])):
-        try:
-            path += nx.shortest_path(g, a, b, weight="length")[1:]
-        except nx.NetworkXNoPath as exc:
-            raise ValueError(f"{region_id}: brak ścieżki {labels[i]} ({a}) -> {labels[i + 1]} ({b})") from exc
+    routing, via = _route_via_stops(graph, g, route.get("via_epsg2180", []), nearest)
+    start, end = nearest(route["start_epsg2180"]), nearest(route["end_epsg2180"])
+    paths = {start: (0, [start])}
+    labels = ["start", *(f"via[{i + 1}]" for i in range(len(via))), "end"]
+    for i, candidates in enumerate([*via, [end]]):
+        reachable = {}
+        for a, (cost, prefix) in paths.items():
+            for b in candidates:
+                try:
+                    length, leg = nx.single_source_dijkstra(routing, a, target=b, weight="length")
+                except nx.NetworkXNoPath:
+                    continue
+                if b not in reachable or cost + length < reachable[b][0]:
+                    reachable[b] = cost + length, prefix + leg[1:]
+        if not reachable:
+            raise ValueError(f"{region_id}: brak ścieżki {labels[i]} {list(paths)} -> {labels[i + 1]} {candidates}")
+        paths = reachable
+    path = [node for node in paths[end][1] if node in g]
     if len(path) < 2:
         raise ValueError(f"{region_id}: wszystkie punkty trasy wskazują węzeł {path[0]}")
     return graph, g, path

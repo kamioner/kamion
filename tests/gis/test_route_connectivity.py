@@ -4,6 +4,7 @@ import json
 import math
 
 import networkx as nx
+import pytest
 
 from conftest import REPO
 
@@ -59,6 +60,11 @@ def test_parallel_carriageway_via(tmp_path, monkeypatch):
              for a, b, length in [(1, 2, 100), (3, 4, 50)]]
     monkeypatch.setattr(build_world.pipeline, "effective_graph", lambda _: dict(nodes=nodes, edges=edges))
     monkeypatch.setattr(build_world.pipeline, "REGIONS", tmp_path)
-    (tmp_path / "route_endpoints.json").write_text(json.dumps(dict(start_epsg2180=[0, 0],
-        via_epsg2180=[[50, 0]], end_epsg2180=[100, 0])))
+    endpoints = tmp_path / "route_endpoints.json"
+    route = dict(start_epsg2180=[0, 0], via_epsg2180=[[50, 0], [75, 0]], end_epsg2180=[100, 0])
+    endpoints.write_text(json.dumps(route))
     assert build_world.control_route_path(".")[2] == [1, 2]
+    route["via_epsg2180"].reverse()
+    endpoints.write_text(json.dumps(route))
+    with pytest.raises(ValueError, match=r"brak ścieżki via\[1\].*via\[2\]"):
+        build_world.control_route_path(".")
