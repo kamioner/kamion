@@ -842,3 +842,6 @@ Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.
 
 Porównanie 53 grafów ujawniło objazdy po zaokrągleniu via o milimetry. Zachowano przypisanie do węzła w granicach 1 cm. Porównanie sekwencji w trasy.txt.
 Następnie: Get-Content artifacts/codex-review-dawn-fix-s25/po.txt -Tail 10
+
+Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/53 tras z identyczną sekwencją węzłów. Raport i dowody w artifacts/codex-review-dawn-fix-s25.
+Następny krok lidera: git diff main...codex-review-dawn-fix-s25
