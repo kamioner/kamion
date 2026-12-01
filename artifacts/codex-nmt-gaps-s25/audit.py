@@ -5,6 +5,7 @@ import sys
 from collections import defaultdict, Counter
 from functools import lru_cache
 from pathlib import Path
+from scipy import ndimage
 import numpy as np
 import yaml
 
@@ -30,7 +31,7 @@ for manifest in sorted(Path("Data/SourceManifests").glob("gugik-nmt-*.json")):
 out = Path(__file__).parent
 with (out / "audit.csv").open("w", newline="", encoding="utf8") as stream:
     writer = csv.writer(stream)
-    writer.writerow(["stage","tile","missing_nodes","missing_sheets","first_xy","sheets"])
+    writer.writerow(["stage","tile","missing_nodes","missing_sheets","first_xy","sheets","components","largest_component","unlisted_sheets"])
     for stage in range(1,5):
         plan = Path(f"Data/Plans/d67-etap{stage}")
         selected = {k:max(v)[1] for k,v in catalog.items()}
@@ -59,7 +60,15 @@ with (out / "audit.csv").open("w", newline="", encoding="utf8") as stream:
                     valid[Y-upper:Y-bottom+1,left-x:right-x+1] |= data[top-upper:top-bottom+1,left-sx:right-sx+1]
             n = int(valid.size-valid.sum())
             coords = []
+            sizes = []
+            unlisted = set()
             if n:
+                labels, _ = ndimage.label(~valid, structure=np.ones((3,3)))
+                sizes = np.bincount(labels.ravel())[1:].tolist()
+                for r,c in zip(*np.nonzero(~valid)):
+                    godlo = terrain.nmt_sheet(x+c,Y-r)
+                    if godlo not in sheets:
+                        unlisted.add(godlo)
                 for offset in np.flatnonzero(~valid)[:3]:
                     r,c = divmod(int(offset),valid.shape[1])
                     coords.append((x+c,Y-r))
@@ -71,5 +80,5 @@ with (out / "audit.csv").open("w", newline="", encoding="utf8") as stream:
                         if 0<=r<data.shape[0] and 0<=c<data.shape[1]:
                             print(px,py,sheet,selected[sheet].name,"valid 3x3",data[r-1:r+2,c-1:c+2].astype(int).tolist())
             counts["absent" if absent else "large" if n>16 else "small" if n else "clean"] += 1
-            writer.writerow([stage,tile,n," ".join(absent),coords," ".join(sheets)])
+            writer.writerow([stage,tile,n," ".join(absent),coords," ".join(sheets),len(sizes),max(sizes,default=0)," ".join(sorted(unlisted))])
         print(stage,counts,flush=True)

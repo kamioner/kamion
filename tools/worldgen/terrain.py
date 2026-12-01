@@ -8,6 +8,7 @@ x = xmin + i, y = ymax - j (row 0 = north edge, image order).
 
 from __future__ import annotations
 
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -102,3 +103,71 @@ def sample(z: np.ndarray, bbox, x: float, y: float) -> float:
     a = z[j, i] * (1 - tx) + z[j, i + 1] * tx
     b = z[j + 1, i] * (1 - tx) + z[j + 1, i + 1] * tx
     return float(a * (1 - ty) + b * ty)
+
+@lru_cache(maxsize=1)
+def _to_geographic():
+    from pyproj import Transformer
+    return Transformer.from_crs(2180, 4258, always_xy=True)
+
+
+def nmt_sheet(x, y):
+    """Polish 1:5000 sheet in the geographic IMW subdivision, EPSG:2180 input."""
+    from math import floor
+    lon, lat = _to_geographic().transform(x, y)
+    band = floor(lat / 4)
+    zone = floor((lon + 180) / 6)
+    col = (lon - (zone * 6 - 180)) * 2
+    row = ((band + 1) * 4 - lat) * 3
+    parts = [chr(65 + band), str(zone + 1), str(1 + floor(row) * 12 + floor(col))]
+    for alphabet in ("ABCD", "abcd", "1234", "1234"):
+        col, row = 2 * (col % 1), 2 * (row % 1)
+        parts.append(alphabet[2 * floor(row) + floor(col)])
+    return "-".join(parts)
+
+
+def repair_nmt(z, bbox, sheet_ids, road_footprints):
+    """Fill enclosed 8-connected holes from original finite perimeter samples (IDW)."""
+    from scipy import ndimage
+    from shapely.geometry import Point
+
+    missing = ~np.isfinite(z)
+    if not missing.any():
+        return []
+    kernel = np.ones((3, 3), dtype=bool)
+    labels, _ = ndimage.label(missing, structure=kernel)
+    fills = []
+    roads = None
+    for label, (rows, cols) in enumerate(ndimage.find_objects(labels), 1):
+        rr, cc = np.nonzero(labels[rows, cols] == label)
+        rr += rows.start
+        cc += cols.start
+        points = []
+        for r, c in zip(rr, cc):
+            x, y = int(bbox[0] + c), int(bbox[3] - r)
+            sheet = nmt_sheet(x, y)
+            if sheet not in sheet_ids:
+                raise ValueError(f"Missing NMT sheet {sheet} at EPSG:2180 ({x}, {y}); acquire sheet")
+            points.append((x, y))
+        if len(points) > 16 or rows.start == 0 or cols.start == 0 or rows.stop == z.shape[0] or cols.stop == z.shape[1]:
+            raise ValueError(f"NMT gap too large or not enclosed: {len(points)} samples at {points[0]}")
+        if roads is None:
+            if road_footprints is None:
+                raise ValueError("NMT gap requires road footprints")
+            roads = road_footprints()
+        for x, y in points:
+            if roads.query(Point(x, y), predicate="intersects").size:
+                raise ValueError(f"NMT gap in road footprint at EPSG:2180 ({x}, {y})")
+        # A one-cell ring excludes all other holes and all previously repaired values.
+        r0, c0 = rows.start - 1, cols.start - 1
+        view = labels[r0:rows.stop+1, c0:cols.stop+1]
+        ring = ndimage.binary_dilation(view == label, structure=kernel) & (view == 0)
+        dr, dc = np.nonzero(ring)
+        dr += r0
+        dc += c0
+        for r, c in zip(rr, cc):
+            weights = 1.0 / np.hypot(dr-r, dc-c)
+            z[r, c] = np.average(z[dr, dc], weights=weights)
+        fills.append({"samples": len(points), "bbox_epsg2180": [
+            int(bbox[0]+cc.min()), int(bbox[3]-rr.max()),
+            int(bbox[0]+cc.max()), int(bbox[3]-rr.min())]})
+    return fills

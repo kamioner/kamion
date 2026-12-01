@@ -1,0 +1,16 @@
+[build] OSM layers
+[fetch_osm] cached: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-nmt-gaps-s25\Data\raw\osm\podlaskie-261108.osm.pbf
+[build] road graph
+[build] terrain
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-nmt-gaps-s25\tools\worldgen\build_region.py", line 369, in <module>
+    main()
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-nmt-gaps-s25\tools\worldgen\build_region.py", line 268, in main
+    tmeta, z = build_terrain(region, out_dir, raw_dir, nmt_id, margin=32 if a.offline_index else 0,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-nmt-gaps-s25\tools\worldgen\build_region.py", line 92, in build_terrain
+    fills = terrain.repair_nmt(expanded, bounds, {f["godlo"] for f in files}, road_footprints)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-nmt-gaps-s25\tools\worldgen\terrain.py", line 157, in repair_nmt
+    raise ValueError(f"NMT gap in road footprint at EPSG:2180 ({x}, {y})")
+ValueError: NMT gap in road footprint at EPSG:2180 (772862, 594364)

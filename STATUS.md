@@ -780,3 +780,6 @@ Etap 5 zakończony: 43 wpisy HGV, 84 testy zielone, raport artifacts/codex-etap5
 
 Diagnoza NMT: 2 izolowane NoData w N-34-107-C-a-2-3. Audyt 58 kafli zapisany w artifacts/codex-nmt-gaps-s25/audit.csv.
 Następny krok: git diff -- tools/worldgen/terrain.py.
+
+Generator NMT odróżnia brak arkusza, lukę w jezdni i zamknięte składowe do 16 próbek. 72 testy przeszły. Prywatny build zatrzymał się na jezdni w marginesie.
+Następny krok: Get-Content artifacts/codex-nmt-gaps-s25/build.log -Tail 4
