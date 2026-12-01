@@ -11,6 +11,7 @@ namespace Game.UI.Navigation
     {
         public string schema;
         public string[] requiredTiles;
+        public CargoStage[] stages = Array.Empty<CargoStage>();
         public NavTripData[] trips = Array.Empty<NavTripData>();
 
         public const string ResourcePath = "Nav/nav_trips";
@@ -31,14 +32,22 @@ namespace Game.UI.Navigation
 
         public bool DeliveryAvailable(NavTripData job, string region, Func<string, bool> tileInBuild)
         {
+            var required = job.stage == 0 ? requiredTiles : Array.Find(stages ?? Array.Empty<CargoStage>(), s => s.id == job.stage)?.requiredTiles;
             return job.surveyAccepted && job.tiles != null && job.tiles.Length > 0 &&
                 job.tiles[0] == region && job.goalTile == job.tiles[job.tiles.Length - 1] &&
                 job.joins?.Length == job.tiles.Length - 1 && job.pickupRadiusM > 0 &&
                 job.pickupX > 0 && job.pickupY > 0 && job.goalX > 0 && job.goalY > 0 &&
-                requiredTiles != null && requiredTiles.Length > 0 &&
-                Array.TrueForAll(requiredTiles, id => tileInBuild(id)) &&
+                required != null && required.Length > 0 &&
+                Array.TrueForAll(required, id => tileInBuild(id)) &&
                 Array.TrueForAll(job.tiles, id => tileInBuild(id));
         }
+    }
+
+    [Serializable]
+    public sealed class CargoStage
+    {
+        public int id;
+        public string[] requiredTiles;
     }
 
     [Serializable]
@@ -46,6 +55,7 @@ namespace Game.UI.Navigation
     {
         public string id, label, goalTile;
         public string cargoPreset;
+        public int stage;
         public bool surveyAccepted;
         public double pickupX, pickupY, pickupRadiusM;
         public string[] tiles = Array.Empty<string>();

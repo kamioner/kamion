@@ -97,7 +97,7 @@ namespace Game.Tests
             Assert.NotNull(asset);
             var jobs = JsonUtility.FromJson<NavTripsData>(asset.text);
             Assert.AreEqual(14, jobs.requiredTiles.Length);
-            Assert.AreEqual(3, jobs.trips.Length);
+            Assert.AreEqual(3, System.Array.FindAll(jobs.trips, t => t.stage == 0).Length);
             var job = jobs.Find("dw669-palety");
             string start = job.tiles[0];
             Assert.IsFalse(jobs.DeliveryAvailable(job, start, _ => true));
@@ -108,6 +108,37 @@ namespace Game.Tests
             Assert.IsTrue(jobs.DeliveryAvailable(job, start, _ => true));
         }
 
+        [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(4)]
+        [TestCase(5)]
+        [TestCase(6)]
+        public void CargoOffersRequireTheirOwnCompleteStage(int stage)
+        {
+            var asset = Resources.Load<TextAsset>("Nav/cargo_trips.authored");
+            var catalog = JsonUtility.FromJson<NavTripsData>(asset.text);
+            var required = System.Array.Find(catalog.stages, s => s.id == stage).requiredTiles;
+            var offers = System.Array.FindAll(catalog.trips, t => t.stage == stage);
+            Assert.That(offers.Length, Is.InRange(2, 4));
+            foreach (var job in offers)
+            {
+                string start = job.tiles[0];
+                Assert.IsFalse(catalog.DeliveryAvailable(job, start, _ => true));
+                Assert.AreEqual(job.tiles.Length - 1, job.joins.Length);
+                for (int i = 0; i < job.joins.Length; i++)
+                {
+                    Assert.AreEqual(job.tiles[i], job.joins[i].from);
+                    Assert.AreEqual(job.tiles[i + 1], job.joins[i].to);
+                }
+                job.surveyAccepted = true;
+                job.pickupX = job.pickupY = job.goalX = job.goalY = job.pickupRadiusM = 1;
+                var built = new System.Collections.Generic.HashSet<string>(required);
+                built.UnionWith(job.tiles);
+                Assert.IsTrue(catalog.DeliveryAvailable(job, start, built.Contains));
+                foreach (string missing in required)
+                    Assert.IsFalse(catalog.DeliveryAvailable(job, start, id => id != missing));
+            }
+        }
         [Test]
         public void CargoTripReplanRefusesNewOverweightOnTheBridge()
         {

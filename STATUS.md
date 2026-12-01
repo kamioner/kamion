@@ -845,3 +845,15 @@ Następnie: Get-Content artifacts/codex-review-dawn-fix-s25/po.txt -Tail 10
 
 Wynik końcowy: 261 + 19 testów zaliczonych, 4/4 reprodukcje po poprawkach, 53/53 tras z identyczną sekwencją węzłów. Raport i dowody w artifacts/codex-review-dawn-fix-s25.
 Następny krok lidera: git diff main...codex-review-dawn-fix-s25
+
+Rozpoznano plany etapów 2–6 i wzorzec odbioru z etapu 1. Brak wygenerowanych scen świata w tym worktree.
+Następny krok: Get-Content Data/Plans/d67-etap*/szwy.csv
+
+Dodano 10 propozycji z punktami OSM, szwami planistycznymi i niezależną bramką scen każdego etapu. Budżety GIS: 63 passed.
+Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64
+
+Dodano testy bramek pięciu etapów i limitów nacisku na oś 10 i 11,5 t.
+Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64 -Filter StrictCargoChecksAxleLoadOnPickupEdge -Platform EditMode
+
+Win64: EditMode 14/14, PlayMode 15/15, GIS 63/63. Raport i dowody skopiowane do artifacts/codex-jobs-etap26-s25. Brak scen dla wizualnego odbioru korytarzy.
+Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-jobs-etap26-s25/WYNIKI.md
