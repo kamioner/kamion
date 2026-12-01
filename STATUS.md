@@ -816,3 +816,4 @@ Zakazy etapów: 174 wpisy, 170 unikalnych ID; 165 testów PASS. Następny krok l
 Fala 23: potwierdzono 17 kafli 02–18 i kotwicę 01 w planie etapu 5. Następny krok: `Get-Content artifacts/regen-wave-21-s25/chain.ps1`.
 Dodano pakiet fali 23 z pilotem 02–03, kontrolą kolejki, wejść, grafu i szwów. Następny krok: `pwsh artifacts/regen-wave-23-s25/chain.ps1 -Pilot -WhatIf`.
 Dodano siedem plików wykonawczych pakietu. Następny krok: `pwsh artifacts/regen-wave-23-s25/prepare.ps1 -WhatIf`.
+Weryfikacja: 6 podglądów, 63 testy budżetowe, 11 offline i 17 zakazów przeszło. Cache etapu 5 zatrzymany na NMT kafla 02. Następny krok lidera po integracji: `pwsh artifacts/regen-wave-23-s25/prepare.ps1 -Wave22Accepted`.

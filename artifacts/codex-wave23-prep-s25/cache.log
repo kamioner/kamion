@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-wave23-prep-s25/tools/worldgen/wave_inputs.py", line 85, in <module>
+    regional_inputs(REPO_ROOT, args.plan, args.write)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-wave23-prep-s25/tools/worldgen/wave_inputs.py", line 42, in regional_inputs
+    raise ValueError(f"Brak jednoznacznego odbioru: {tile} {product} {godlo}")
+ValueError: Brak jednoznacznego odbioru: dk8-korycin-02 NMT N-34-107-A-c-2-2
+Brak zaakceptowanych indeksów lub niezgodne SHA: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-wave23-prep-s25/Data/Plans/d67-etap5
