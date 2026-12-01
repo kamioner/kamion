@@ -888,3 +888,7 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -
 
 Końcowy build Boot + DrivingLab Win64: Succeeded, errors=0, warnings=6, 0 ostrzeżeń HillRamp. Powtórzono i obejrzano rendery High clear/overcast z TRAKT. Raport i dowody skopiowano do głównego artifacts/codex-hillramp-s25.
 Następny krok lidera: git diff cf4fa04a5...codex-hillramp-s25
+
+### codex-waves-fix-s25
+Przeczytano przegląd i reguły. Odtworzono cache.csv etapu 2 z manifestów etapu 2 i przypięć etapu 1 dla wspólnych arkuszy.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_preflight --help
