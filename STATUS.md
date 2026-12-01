@@ -1005,3 +1005,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-bridges-s25 · materiały i dylatacje
 - Wybrano beton szalunkowy dla podpór, matowy panel dla stożków i ciągłą szczelinę w strefie grzebienia. Wyeksportowano katalog materiałów importera. Dokumentacja wskazuje źródła, status wymiarów i granicę wycinka.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py --tier High --only retaining_wall_cast,brick`.
+
+## codex-hero-fix-bridges-s25 · modele Grajewa i baza PBR
+- Obejrzano 24 klatki bazowe z mapami PBR. Blender odtworzył kościół 2994/856/226, dzwonnicę 764/244 i plac 2559/711 tris. Ogrodzenie otrzymało kamienną podmurówkę, nakrywę i dwie otwarte bramy skrzydłowe.
+- Następny krok po wypieku dodatkowych map: `pwsh -NoProfile -File tools/blender/world/landmarks/preview-bridge-critique-unity.ps1 -Phase after`.

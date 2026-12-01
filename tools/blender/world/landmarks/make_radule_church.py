@@ -42,7 +42,7 @@ class SurfaceMesh:
     def __init__(self):
         self.parts = defaultdict(list)
 
-    def face(self, pts, mat, *, normal=None, u=None):
+    def face(self, pts, mat, *, normal=None, u=None, smooth_center=None):
         pts = [Vector(p) for p in pts]
         triangles = tessellate_polygon([pts])
         if not triangles:
@@ -64,7 +64,7 @@ class SurfaceMesh:
                 continue
             if area.dot(normal) < 0:
                 b, c = c, b
-            self.parts[mat].append((a, b, c, normal, u, v))
+            self.parts[mat].append((a, b, c, normal, u, v, smooth_center))
 
     def prism(self, ring, lo, hi, mat):
         low = [(x, y, lo) for x, y in ring]
@@ -82,11 +82,11 @@ class SurfaceMesh:
     def primitives(self, anchor):
         for mat, parts in sorted(self.parts.items()):
             vs, ns, uvs = [], [], []
-            for a, b, c, n, u, v in parts:
+            for a, b, c, n, u, v, smooth_center in parts:
                 for p in (a, b, c):
                     relative = p - anchor
                     vs.append(relative)
-                    ns.append(n)
+                    ns.append(n if smooth_center is None else (p - smooth_center).normalized())
                     uvs.append((relative.dot(u), p.dot(v) if abs(n.z) < 0.01 else relative.dot(v)))
             yield {"mat": mat, "V": np.array(vs), "N": np.array(ns),
                    "UV": np.array(uvs), "T": np.arange(len(vs)).reshape(-1, 3)}

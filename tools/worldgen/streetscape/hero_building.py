@@ -105,6 +105,8 @@ def build_spec(region_id, o, footprints, zground) -> dict | None:
         "gate": [pz(p) for p in _subdivide(fence["gate_parked_uv"], fence.get("bay", 2.5))] if fence.get("gate_parked_uv") else [],
         "flagpoles": [pz(p) for p in dims.get("flagpoles", {}).get("uv", [])],
     }
+    if "gate_leaves_uv" in fence:
+        ground["gate_leaves"] = [[pz(p) for p in leaf] for leaf in fence["gate_leaves_uv"]]
     th = dims.get("thuja")
     shrubs = []
     if th:
@@ -304,7 +306,8 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
         if fence.get("profile") == "grajewo_masonry":
             from . import grajewo_fence
 
-            extra["site_fence_tris"] = grajewo_fence.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence")
+            leaves = spec["ground"].get("gate_leaves", [])
+            extra["site_fence_tris"] = grajewo_fence.build(buf, spec["ground"]["fence"], f"hero:{o['id']}:fence", leaves)
         elif fence.get("profile") == "korycin_fieldstone":
             from . import korycin_wall
 
