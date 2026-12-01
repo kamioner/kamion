@@ -914,3 +914,6 @@ Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill,t
 
 Visual-QA przed walidacją, PC High clear, po odtworzeniu TRAKT. Exit 0, PNG: 2.
 Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill,truck-front -Tier High -Pc -Lighting overcast -BuildTarget Win64
+
+Visual-QA przed walidacją, PC High overcast, po odtworzeniu TRAKT. Exit 0, PNG: 2.
+Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
