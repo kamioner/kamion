@@ -11,7 +11,7 @@ Kafle 01 i 06 przecinają oś tylko przy narożnikach i mają `no_standalone_sta
 Pomiar szwów offline z PBF 08.11.2026 i grafu kotwicy:
 
 - Wygoda–01, N 597247. Audyt dopasował 18 z 18 przecięć. Utrzymać oba wpisy Czerwonego Kapturka w319619514 z ADR 0319 (skośne cięcie przy E 780345,81). Wygoda ma też uzgodniony profil wewnętrznych krawędzi Wysockiego przy E 779902,14 i 779920,06 (WORKING_VALUE). Po wygenerowaniu grafu i kontekstu 01 ponownie wygenerować geometrię obu stron. W High clear i overcast obejrzeć te trzy miejsca oraz krótkie ramiona Obłoków, Rycerskiej, Rumcajsa i drugiego przecięcia Czerwonego Kapturka. Na Raginisa przejechać każdą jezdnią z obiema scenami oraz sprawdzić zapory po odłączeniu sąsiada.
-- 01–02. Najbliższa oś ronda Janusza Kochana jest 13,337 m od szwu E 781067. Odbierać rondo z kierunku Wygody w kadrze kierowcy i z góry, z obiema jezdniami załadowanymi. Osobno obejrzeć w1225165150 w rejonie N 597363, zgłoszoną przez audyt jako UWAGA poza trasą.
+- 01–02. Oś ronda Janusza Kochana jest co najmniej 13,337 m od szwu E 781067, a wstęgi jezdni z poboczem i kolizja w pomiarze offline pozostają 10,363 m od szwu. Odbierać rondo z kierunku Wygody w kadrze kierowcy i z góry, z obiema jezdniami załadowanymi. Oś w1225165150 w rejonie N 597363 pozostaje 0,143 m od szwu po stronie 02. Audyt zgłasza UWAGA, bo wyrównany koniec łańcucha wchodzi w tolerancję szwu. Obejrzeć krawędź tej drogi bocznej w kadrze z góry.
 - 05–06–07. Odbierać trzy kafle wspólnie z kabiny i nad narożnikiem E 787211 N 601343. Pomiar planarny wskazał ciągły przekrój jezdni i kolizji na obu szwach oraz brak wejścia siatki w czwartą komórkę. Sprawdzić jeszcze rów, rzędne, oznakowanie i ślad zestawu.
 
 ## Dane do pozyskania

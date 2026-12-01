@@ -1207,3 +1207,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w22-23-risks-s25 · korekta
 - Uzgodniono krawędzie Wysockiego (4 → 0 FAIL) oraz włączono ścinanie 75–78° wyłącznie na dwóch wskazanych drogach. Rondo i granice kafli zachowują geometrię. Zaktualizowano plan odbioru i ADR 0319.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap4.py tests/gis/test_d67_etap5.py tests/gis/test_seam_shear_knw.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-w22-23-risks-s25 · odbiór offline
+- 107 testów GIS PASS (etapy 4/5, ścinanie i cztery bramki budżetowe). Pięć szwów: 4 → 0 FAIL. PBF potwierdza w1225165150 w całości w 02. Zmierzono 10,363 m od szwu do wstęgi ronda i obejrzano PNG przekrojów.
+- Następny krok lidera po fali 20 i eksporcie obu stron: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.seams --tiles "bialystok-wygoda,dw676-suprasl-01,dw676-suprasl-02,dw676-suprasl-05,dw676-suprasl-06,dw676-suprasl-07,dk8-korycin-11,dk8-korycin-12"`. Kadry High clear/overcast zapisano w WYNIKI.md.
