@@ -23,6 +23,7 @@ namespace Game.Tests
                 ["landmark_grajewo_square"] = new[] { 45f, 160f },
                 ["landmark_korycin_church"] = new[] { 95f, 320f, 20000f },
                 ["landmark_korycin_belfry"] = new[] { 60f, 220f, 450f },
+                ["landmark_goniadz_church"] = new[] { 65f, 240f, 20000f },
                 ["landmark_suprasl_church"] = new[] { 95f, 310f, 20000f },
                 ["landmark_suprasl_gate"] = new[] { 95f, 310f, 20000f },
                 ["landmark_suprasl_north"] = new[] { 95f, 310f, 20000f },

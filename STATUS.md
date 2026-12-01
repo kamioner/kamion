@@ -1093,3 +1093,31 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hero-fix-suprasl-s25 · wynik końcowy
 - Obejrzano 42 pary PNG w Unity High clear i overcast. GIS 129/129 w 75,43 s, w tym cztery wymagane bramki budżetowe. EditMode Win64 1/1. Slot heavy zwolniony. Raport i dowody w `artifacts/codex-hero-fix-suprasl-s25`.
 - Następny krok lidera: `git log --oneline f1b30b290..codex-hero-fix-suprasl-s25`, a po integracji odebrać pełne kafle w `pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -Lighting clear` oraz `-Lighting overcast`.
+
+## codex-hero-goniadz-s25 · rozpoznanie
+- Przeczytano reguły, ADR 0070/0203/0221/0238/0320 i research obiektu 6. Obejrzano cztery referencje Commons oraz ortofoto. Punkt wyjścia to obrys BDOT i wysokości GUGiK.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/survey_goniadz.py`.
+
+## codex-hero-goniadz-s25 · pomiary
+- Zapisano obrys 874,3 m² i bazę LoD1 14,9 m. Zmierzono rozpiętość płaszczyzn LoD2 i położenie osi DW670: 453,64 m od kotwicy, bliżej od krawędzi obrysu.
+- Następny krok: `& 'C:/Users/matma/AppData/Local/Programs/Blender4.2/blender-4.2.9-windows-x64/blender.exe' -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_goniadz.py`.
+
+## codex-hero-goniadz-s25 · model
+- Blender 4.2.16 zbudował trzy siatki: 1565 / 1006 / 244 tris. Każda zachowuje oba hełmy, kalenicę, sygnaturkę oraz boczną kaplicę.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/blender/world/landmarks/preview_goniadz.py`.
+
+## codex-hero-goniadz-s25 · rejestracja i próba GIS
+- Override na dw670-02 wskazuje dokładny BDOT. Produkcyjny mesher usunął regułową bryłę i zachował kolizję. Punkt osadzenia to 138,761 m EVRF2007 w próbie NMT.
+- Następny krok: `pwsh -File tools/blender/world/landmarks/preview-goniadz-unity.ps1`.
+
+## codex-hero-goniadz-s25 · pierwsza runda Unity
+- High clear/overcast r1: 16 PNG, test importera 1/1. Ustawiono punkt 300 m poza zasłaniającą bryłą, przesunięto kadr frontu i dodano ciągłość dachu przy sygnaturce.
+- Następny krok: `pwsh -File tools/blender/world/landmarks/preview-goniadz-unity.ps1` (druga runda).
+
+## codex-hero-goniadz-s25 · druga runda Unity
+- Obejrzano komplet 16 PNG przed i po, High clear/overcast. LOD2 z DW670 238 tris, LOD1 z 300 m 1020 tris, LOD0 z bliska 1579 tris. Importer EditMode 1/1, slot zwolniony.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
+
+## codex-hero-goniadz-s25 · przekazanie
+- Cztery bramki GIS 65/65, EditMode Win64 1/1, GLB odtworzony bez różnic. Raport i dowody skopiowane do artifacts/codex-hero-goniadz-s25 w repo głównym. Slot heavy zwolniony.
+- Następny krok lidera po fali 24: `pwsh scripts/visual-qa.ps1 -Scene World_dw670-02_High -Tier High -Lighting clear -Cameras goniadz_dw670` oraz `-Lighting overcast`.

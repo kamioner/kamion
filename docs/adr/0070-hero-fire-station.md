@@ -166,3 +166,9 @@ Końce LOD przy `lodBias=1` wynoszą 70 / 280 / 20 000 m dla kościoła, 55 / 45
 Dwa wpisy `hero_building` osadzają obiekty na NMT z zachowaniem obrysów i kolizji BDOT10k. Zachodni mur na podstawie `w495563771` używa profilu `korycin_fieldstone`. Przebieg jest zadany w `dims.json`, generator próbkuje wysokość i odejmuje zachodni fragment od ogrodzenia regułowego. Szczegóły nadziemne są odtwarzalne z generatora Blendera.
 
 Granice przy `lodBias=1` to 95 / 320 / 20 000 m dla kościoła i 60 / 220 / 450 m dla dzwonnicy. W LOD0 iglice są ażurowe i zachowują prześwity. Przegląd osadzenia na docelowej niwelecie odbędzie się przy fali 23. [Rejestr pomiarów i fotografii](../../art-source/world/landmarks/korycin_church/REFERENCJE.md).
+
+## Dopisek s25 — kościół św. Agnieszki w Goniądzu (dw670-02)
+
+Override `hero_building` zachowuje obrys i kolizję BDOT10k, a osadzenie instancji wyznacza NMT. Trzy autorskie siatki zachowują oba hełmy, kalenicę, sygnaturkę oraz boczną kaplicę. Dwa wyższe LOD-y dodają okulusy i gzymsy, najbliższy także stolarkę oraz cokół. Końce LOD to 65 / 240 / 20 000 m przy `lodBias=1`. Przy High `lodBias=1,5` przejścia wypadają na 97,5 i 360 m. LOD0 i LOD1 rzucają cienie. GIS i Unity używają tych samych progów.
+
+Lokalna próba High clear/overcast potwierdziła 1579 tris z bliska, 1020 tris z 300 m i 238 tris z najbliższego punktu osi DW670 (453,64 m od kotwicy, 433,28 m od obrysu). Widok z docelowego kafla z roślinnością do odbioru w fali 24. [Źródła i polecenia odtworzenia](../../art-source/world/landmarks/goniadz_church/REFERENCJE.md).
