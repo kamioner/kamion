@@ -910,3 +910,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Odtworzono niepełne odciski fal, kolejność renderu `before`, zapis katalogu z pustymi scenami i przenikanie modyfikacji między odczytami cache.
 - Potwierdzono 99,462592% pokrycia way 224157807 przez obrys BDOT w Radulach. Zestaw łączny GIS: 122 PASS, 1 SKIP.
 - Następny krok: `Get-Content artifacts/codex-review-morning2-s25/budzety.txt`.
+
+## codex-review-morning2-s25 — zakończono
+- Zapisano REVIEW.md i WYNIKI.md z 5 ustaleniami. Budżety 63/63 PASS. Dowody skopiowane i porównane po SHA-256.
+- Następny krok lidera: `git show codex-review-morning2-s25:artifacts/codex-review-morning2-s25/REVIEW.md`.
