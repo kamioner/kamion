@@ -851,3 +851,5 @@ B3 s25: potwierdzono bazę #11 dla trzech kabin High. Brak scen świata w lokaln
 Wdrożono próbę B3 dla trzech scen High, włączaną przy imporcie. Następny krok: pwsh scripts/import-region.ps1 -Region bialystok-bojary -BuildTarget Win64 -Tiers High -CityBudget B3
 
 Cztery zestawy GIS: 63 passed. Przygotowano powtarzalny pomiar edytora. Następny krok (pod slotem heavy): pwsh artifacts/codex-city-b3-s25/porownanie.ps1 -Budget B -UseImportedBojary
+
+Wariant bazowy B: zapisano 6/6 kadrów 1920×1080 High i stats.txt. Następny krok: pwsh artifacts/codex-city-b3-s25/porownanie.ps1 -Budget B3
