@@ -857,3 +857,7 @@ Następny krok: pwsh scripts/test.ps1 -BuildTarget Win64 -Filter StrictCargoChec
 
 Win64: EditMode 14/14, PlayMode 15/15, GIS 63/63. Raport i dowody skopiowane do artifacts/codex-jobs-etap26-s25. Brak scen dla wizualnego odbioru korytarzy.
 Następny krok lidera: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-jobs-etap26-s25/WYNIKI.md
+
+### codex-hillramp-s25
+Rozpoznano źródło ostrzeżenia BuildPlayer: generator używa jednej siatki HillRamp do renderowania i fizyki. Istniejący test podjazdu 6% dotyczy innej rampy.
+Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Cameras lab-hill -Tier High -Pc -Lighting clear -BuildTarget Win64 -OutputDir artifacts/codex-hillramp-s25/przed/clear
