@@ -793,3 +793,6 @@ Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\w
 
 Testy syntetyczne i cztery zestawy budżetowe: 74/74. Audyt stosuje repair_nmt do maski pokrycia z oryginalnego audit.py i sprawdza obrys dróg.
 Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-nmt-gaps2-s25/audit.py
+
+Audyt bramki NMT 55/58 → 57/58. Pozostaje dk65-grajewo-01 (składowa na krawędzi). Dowody i WYNIKI.md skopiowane do artifacts/codex-nmt-gaps2-s25 w repo głównym.
+Następny krok lidera po przeglądzie: git cherry-pick 3ea95a864
