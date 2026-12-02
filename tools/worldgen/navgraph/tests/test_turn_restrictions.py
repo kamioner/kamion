@@ -131,6 +131,76 @@ def test_no_u_turn_dual_carriageway_bans_cross_over():
     assert t["restrictions"] == [(0, 1, 1, 0)]
 
 
+def _via_graph():
+    nodes = [{"id": f"n{i}", "x": i * 10, "y": 0} for i in range(7)]
+    # Stored edge 2 is two-way, traversed in reverse; edge 3 has oneway=-1.
+    links = [(0, 1, 10, "yes"), (1, 2, 20, "yes"), (3, 2, 20, "no"),
+             (4, 3, 30, "-1"), (4, 5, 40, "yes"), (2, 6, 50, "yes")]
+    edges = [_edge(f"e{i}", f"n{a}", f"n{b}", [[10 * a, 0], [10 * b, 0]], way,
+                   highway="secondary", oneway=oneway)
+             for i, (a, b, way, oneway) in enumerate(links)]
+    return {"nodes": nodes, "edges": edges}
+
+
+@pytest.mark.parametrize("kind,code", [("no_u_turn", 0), ("only_straight_on", 1)])
+def test_via_way_maps_ordered_members_and_split_edges(kind, code):
+    row = brg.parse_osm_restriction_relation(
+        1, {"type": "restriction:hgv", "restriction": kind},
+        [("w", 10, "from"), ("w", 20, "via"), ("w", 30, "via"), ("w", 40, "to")],
+    )
+    graph = _via_graph()
+    t = brg.build(graph, (0, 0), [row])
+    assert t["restrictions"] == []
+    assert t["unmapped_restrictions"] == []
+    assert t["via_way_restrictions"] == [(code, (0, 2, 5, 6, 8))]
+    encoded = brg.serialize(t)
+    parsed = brg.parse(encoded)
+    assert parsed["version"] == 3 and parsed["via_way_restrictions"] == t["via_way_restrictions"]
+    assert brg.serialize(parsed) == encoded
+    with pytest.raises(ValueError, match="require KRTG v3"):
+        brg.serialize(t, version=2)
+    graph["edges"].reverse()
+    assert brg.serialize(brg.build(graph, (0, 0), [row])) == encoded
+
+
+def test_via_way_unmapped_when_disconnected_wrong_direction_incomplete_or_ambiguous():
+    row = {"id": 1, "restriction": "only_straight_on", "from_way": 10, "via_ways": [20, 30], "to_way": 40}
+    graph = _via_graph()
+    for bad in [dict(row, via_ways=[30, 20]), dict(row, to_ways=[40, 999]),
+                dict(row, restriction="", restriction_conditional="only_straight_on @ (Mo)")]:
+        t = brg.build(graph, (0, 0), [bad])
+        assert t["unmapped_restrictions"] == [1] and t["via_way_restrictions"] == []
+        assert brg.parse(brg.serialize(t))["version"] == 2
+    assert brg.build(graph, (0, 0), [dict(row, hgv_exempt=True)])["unmapped_restrictions"] == []
+    graph["edges"][2]["attrs"]["oneway"]["v"] = "yes"
+    assert brg.build(graph, (0, 0), [row])["unmapped_restrictions"] == [1]
+    graph["edges"].append(_edge("e6", "n1", "n3", [[10, 0], [30, 0]], 20, highway="secondary"))
+    assert brg.build(graph, (0, 0), [row])["via_way_restrictions"] == [(1, (0, 12, 6, 8))]
+    graph["edges"][2]["attrs"]["oneway"]["v"] = "no"
+    assert brg.build(graph, (0, 0), [row])["unmapped_restrictions"] == [1]
+
+
+@pytest.mark.parametrize("kind,path,error", [
+    (2, (0, 2, 4), "kind or length"),
+    (0, (0, 2), "kind or length"),
+    (0, (0, 2, 12), "out of range"),
+    (0, (0, 3, 4), "one-way"),
+    (0, (0, 2, 4), "disconnected"),
+])
+def test_v3_rejects_malformed_sequences(kind, path, error):
+    t = brg.build(_via_graph(), (0, 0), [])
+    t["via_way_restrictions"] = [(kind, path)]
+    with pytest.raises(ValueError, match=error):
+        brg.serialize(t)
+    t["via_way_restrictions"] = []
+    # Forge the tail to check the reader independently from serialization.
+    data = brg.serialize(t, version=3)[:-4] + brg.struct.pack(f"<IBH{len(path)}I", 1, kind, len(path), *path)
+    with pytest.raises(ValueError, match=error):
+        brg.parse(data)
+    with pytest.raises(ValueError, match="truncated"):
+        brg.parse(data[:-1])
+
+
 def test_filter_and_write_turn_restrictions_roundtrip(tmp_path):
     g = _sample_graph()
     r_in = brg.parse_osm_restriction_relation(

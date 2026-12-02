@@ -1,4 +1,4 @@
-"""Routing graph of one region (KRTG v2) for the in-game GPS (ADR 0150).
+"""Routing graph of one region (KRTG v1–v3) for the in-game GPS (ADR 0150).
 
 Inputs (all in git, no network):
   Data/Regions/<id>/roads.graph.json       road graph with provenance (OSM ODbL + BDOT10k), EPSG:2180, read through
@@ -18,14 +18,14 @@ Inputs (all in git, no network):
 Output:
   game/Assets/_Project/UI/Resources/CabDisplay/Nav/<id>_route.bytes  (little endian)
 
-  "KRTG" u16 version (2; 1 = no limit fields, no lane section)
+  "KRTG" u16 version (2 by default; 3 when via-way restrictions are present)
   u16 nNames, nNames x (u16 len, utf8)                     street names (index 0 = "")
   u32 nNodes, nNodes x (f32 e, f32 n, u8 flags)            flags bit0 boundary (edge leaves the region data),
                                                           bit1 off-reach (no directed path to it from the main
                                                           strongly connected component - M27, ADR 0150)
   u32 nEdges, nEdges x (u32 from, u32 to, f32 length_m, u8 class, u8 flags, u16 name, u8 maxspeed_kmh,
                         u8 maxspeed_src, u16 nPts, nPts x (f32 e, f32 n))
-  v2 only, per edge, before nPts: u16 maxweight (0.01 t), u16 maxaxleload (0.01 t), u16 maxheight (cm),
+  version >= 2, per edge, after nPts and before points: u16 maxweight (0.01 t), u16 maxaxleload (0.01 t), u16 maxheight (cm),
                         u16 maxlength (cm); 0 = no limit. Normalised from the OSM tags maxweight:hgv (else
                         maxweight), maxaxleload, maxheight, maxlength ("3.5", "3.5 t", "3500 kg", "4 m",
                         "12'6\""; "none" / "default" / unparsable = no limit).
@@ -33,6 +33,10 @@ Output:
   version >= 2, lanes (only edges with a turn:lanes* / lanes* tag):
   u32 nLanes, nLanes x (u32 edge, u8 nFwd, u8 nBwd, nFwd + nBwd x u8 laneMask)   edges in ascending order;
     masks of the stored forward direction (from -> to, after any oneway=-1 reversal) first, then backward.
+  version 3, after lanes:
+  u32 nViaWay, nViaWay x (u8 kind, u16 nDirected, nDirected x u32 directedEdge)
+    kind 0 = no_*, 1 = only_*; directedEdge = 2 * edge index + (reverse ? 1 : 0).
+    Each connected sequence has at least three edges: one from edge, one or more via edges, one to edge.
 
 Edge flags: bit0 oneway (travel only from -> to; oneway=-1 is reversed here), bit1 roundabout, bit2 no trucks
 (access=no, hgv=no, service=emergency_access), bit3 restricted access (private / destination / customers / delivery,
@@ -46,7 +50,7 @@ listed in the build report (t["hgv_conditional_unparsed"]). The region data has 
 other regions).
 Classes: 0 service / living_street / track, 1 residential / unclassified / tertiary, 2 secondary, 3 trunk / primary.
 maxspeed_src: 0 default (pipeline default, UNVERIFIED), 1 OSM.
-The readers (parse here and RouteGraph.Parse in C#) accept version 1 (no limit fields, no lane section) and 2.
+The readers (parse here and RouteGraph.Parse in C#) accept v1 (no limit fields or lanes), v2 and v3.
 Lane mask bits (OSM Key:turn:lanes, one u8 per lane, leftmost lane first): bit0 left, bit1 slight_left, bit2 through,
 bit3 slight_right, bit4 right, bit5 merge_to_left, bit6 merge_to_right, bit7 reverse; 0 = none / empty / no data.
 Only OSM-sourced tags. One-way: turn:lanes (else :forward) masks, lanes count. Two-way: only turn:lanes:forward /
@@ -70,13 +74,15 @@ import os
 import re
 import struct
 import sys
+from collections import defaultdict
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 OUT_DIR = os.path.join(REPO, "game", "Assets", "_Project", "UI", "Resources", "CabDisplay", "Nav")
 MAGIC = b"KRTG"
 VERSION = 2
 VERSION_V1 = 1
-SUPPORTED_VERSIONS = (1, 2)
+VERSION_VIA_WAY = 3
+SUPPORTED_VERSIONS = (1, 2, 3)
 
 # OSM Key:turn:lanes direction bits (wiki OSM "Key:turn"), one u8 mask per lane, leftmost lane first.
 LANE_BITS = {
@@ -412,6 +418,47 @@ def load_closed_edges(region: str, graph: dict) -> set:
     return closures.construction_edge_ids(graph["edges"], data.get("overrides") or [])
 
 
+def map_via_way(row, from_ways, to_ways, by_way, outgoing):
+    """Find connected directed chains in via-member order on the effective graph."""
+    via_ways = row.get("via_ways") or []
+    if not via_ways or row.get("via_node") is not None or not from_ways or not to_ways:
+        return []
+    if any(way not in by_way for way in (*from_ways, *via_ways, *to_ways)):
+        return []
+
+    chains = {}
+    mapped_from, mapped_to = set(), set()
+    for from_way in from_ways:
+        for first, _, entry in by_way[from_way]:
+            # Each via member can span multiple graph edges. Advance to the next member only
+            # after traversing at least one edge of the current member.
+            stack = [(entry, 0, (first,), {entry})]
+            while stack:
+                node, member, path, visited = stack.pop()
+                if member == len(via_ways):
+                    for to_way in to_ways:
+                        for last, _ in outgoing.get((to_way, node), ()):
+                            if last == (path[-1] ^ 1):
+                                continue
+                            chain = (*path, last)
+                            pair = (first, last)
+                            if chains.setdefault(pair, chain) != chain:
+                                return []  # ambiguous via topology for this approach and departure
+                            mapped_from.add(from_way)
+                            mapped_to.add(to_way)
+                    continue
+                for directed, end in outgoing.get((via_ways[member], node), ()):
+                    if directed == (path[-1] ^ 1) or end in visited:
+                        continue
+                    step = (*path, directed)
+                    seen = visited | {end}
+                    stack.append((end, member, step, seen))
+                    stack.append((end, member + 1, step, seen))
+    if mapped_from != set(from_ways) or mapped_to != set(to_ways):
+        return []
+    return list(chains.values())
+
+
 def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], axes: dict | None = None,
           closed_edges=None, tag_fixes=None) -> dict:
     """Pure transform: road graph JSON -> routing graph tables (lists), deterministic order.
@@ -521,18 +568,40 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
         })
 
     # Turn restrictions: OSM (from way, via node, to way) -> (from edge, via node, to edge) on the split edges.
+    by_way = defaultdict(list)
+    outgoing = defaultdict(list)
+    if any(r.get("via_is_way") or r.get("via_ways") for r in restrictions):
+        for i, e in enumerate(edges):
+            way, a, b = e["osm_way"], e["from"], e["to"]
+            by_way[way].append((2 * i, a, b))
+            outgoing[way, a].append((2 * i, b))
+            if not e["flags"] & F_ONEWAY:
+                by_way[way].append((2 * i + 1, b, a))
+                outgoing[way, b].append((2 * i + 1, a))
     restr = []
+    via_way_restr = []
     unmapped = []
     for r in restrictions:
         if r.get("hgv_exempt"):
             continue
-        via = osm_node_to_idx.get(r.get("via_node"))
-        kind = r.get("restriction", "")
-        if via is None or not (kind.startswith("no_") or kind.startswith("only_")):
+        kind = r.get("restriction") or ""
+        if not (kind.startswith("no_") or kind.startswith("only_")):
             unmapped.append(r.get("id"))
             continue
+        code = 0 if kind.startswith("no_") else 1
         from_ways = r.get("from_ways") or ([r["from_way"]] if r.get("from_way") is not None else [])
         to_ways = r.get("to_ways") or ([r["to_way"]] if r.get("to_way") is not None else [])
+        if r.get("via_is_way") or r.get("via_ways"):
+            paths = map_via_way(r, from_ways, to_ways, by_way, outgoing)
+            if paths:
+                via_way_restr.extend((code, path) for path in paths)
+            else:
+                unmapped.append(r.get("id"))
+            continue
+        via = osm_node_to_idx.get(r.get("via_node"))
+        if via is None:
+            unmapped.append(r.get("id"))
+            continue
         fe = [i for i, e in enumerate(edges) if e["osm_way"] in from_ways and via in (e["from"], e["to"])]
         te = [i for i, e in enumerate(edges) if e["osm_way"] in to_ways and via in (e["from"], e["to"])]
         if not fe or not te:
@@ -548,12 +617,13 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
                 # the cross product.
                 if kind == "no_u_turn" and f != t and edges[f]["osm_way"] == edges[t]["osm_way"]:
                     continue
-                restr.append((f, via, t, 0 if kind.startswith("no_") else 1))
+                restr.append((f, via, t, code))
                 mapped = True
         if not mapped:
             unmapped.append(r.get("id"))
     restr = sorted(set(restr))
-    t = {"names": names, "nodes": nodes, "edges": edges, "restrictions": restr, "unmapped_restrictions": unmapped,
+    t = {"names": names, "nodes": nodes, "edges": edges, "restrictions": restr,
+         "via_way_restrictions": sorted(set(via_way_restr)), "unmapped_restrictions": unmapped,
          "skipped_edges": skipped, "hgv_conditional_unparsed": cond_unparsed, "closed_edges": dropped}
     t["reachability"] = mark_reachability(t)
     return t
@@ -672,11 +742,33 @@ def mark_reachability(t: dict) -> dict:
     }
 
 
-def serialize(t: dict, version: int = VERSION) -> bytes:
-    """version=2 (default): four truck-limit fields per edge + the lane section; version=1: the old layout (limits and
-    lanes dropped; kept to compare against a committed v1 file and to test the readers' backward compatibility)."""
+def validate_via_way(edges, kind, path):
+    if kind not in (0, 1) or not 3 <= len(path) <= 65535:
+        raise ValueError("invalid via-way restriction kind or length")
+    previous_end = None
+    for directed in path:
+        if not 0 <= directed < 2 * len(edges):
+            raise ValueError("via-way directed edge out of range")
+        e = edges[directed // 2]
+        start, end = e["from"], e["to"]
+        if directed & 1:
+            if e["flags"] & F_ONEWAY:
+                raise ValueError("via-way reverses a one-way edge")
+            start, end = end, start
+        if previous_end is not None and previous_end != start:
+            raise ValueError("disconnected via-way restriction")
+        previous_end = end
+
+
+def serialize(t: dict, version: int | None = None) -> bytes:
+    """Keep v2 for graphs without via-way restrictions, unless a version is specified explicitly."""
+    via_way = t.get("via_way_restrictions", ())
+    if version is None:
+        version = VERSION_VIA_WAY if via_way else VERSION
     if version not in SUPPORTED_VERSIONS:
         raise ValueError(f"version {version}")
+    if via_way and version < VERSION_VIA_WAY:
+        raise ValueError("via-way restrictions require KRTG v3")
     out = bytearray()
     out += MAGIC + struct.pack("<H", version)
     if len(t["names"]) > 65535 or len(t["restrictions"]) > 65535:
@@ -708,6 +800,11 @@ def serialize(t: dict, version: int = VERSION) -> bytes:
                 out += struct.pack("<B", m)
             for m in bwd:
                 out += struct.pack("<B", m)
+    if version >= VERSION_VIA_WAY:
+        out += struct.pack("<I", len(via_way))
+        for kind, path in via_way:
+            validate_via_way(t["edges"], kind, path)
+            out += struct.pack(f"<BH{len(path)}I", kind, len(path), *path)
     return bytes(out)
 
 
@@ -761,11 +858,20 @@ def parse(data: bytes) -> dict:
             fwd = [take("<B")[0] for _ in range(nf)]
             bwd = [take("<B")[0] for _ in range(nb)]
             lanes[ei] = (fwd, bwd)
+    via_way = []
+    if ver >= VERSION_VIA_WAY:
+        (count,) = take("<I")
+        for _ in range(count):
+            kind, length = take("<BH")
+            path = take(f"<{length}I")
+            validate_via_way(edges, kind, path)
+            via_way.append((kind, path))
     if o != len(data):
         raise ValueError("trailing bytes")
     for i, e in enumerate(edges):
         e["lanes"] = lanes.get(i, ([], []))
-    return {"names": names, "nodes": nodes, "edges": edges, "restrictions": restr, "lanes": lanes, "version": ver}
+    return {"names": names, "nodes": nodes, "edges": edges, "restrictions": restr,
+            "via_way_restrictions": via_way, "lanes": lanes, "version": ver}
 
 
 def _find_pbf(pbf: str | None = None) -> str:
@@ -966,11 +1072,17 @@ def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None
     hgv_dest = sum(1 for e in t["edges"] if e["flags"] & F_HGV_DESTINATION)
     lane_blocks = sum(1 for e in t["edges"] if e["lanes"][0] or e["lanes"][1])
     lane_dir = sum(1 for e in t["edges"] if any(e["lanes"][0]) or any(e["lanes"][1]))
-    print(f"KRTG v{VERSION} {path}: {len(data) / 1024:.1f} KB, nodes {len(t['nodes'])}, edges {len(t['edges'])} "
+    version = struct.unpack_from("<H", data, len(MAGIC))[0]
+    print(f"KRTG v{version} {path}: {len(data) / 1024:.1f} KB, nodes {len(t['nodes'])}, edges {len(t['edges'])} "
           f"(oneway {oneway}, skipped {t['skipped_edges']}, carriageway-axis geometry {len(axes)}), "
           f"names {len(t['names'])}, "
-          f"restrictions {len(t['restrictions'])} (OSM relations {len(rows)}, unmapped {len(t['unmapped_restrictions'])}), "
+          f"via-node {len(t['restrictions'])}, via-way {len(t['via_way_restrictions'])} "
+          f"(OSM relations {len(rows)}, unmapped {len(t['unmapped_restrictions'])}), "
           f"limit-tagged edges {limited}, hgv=destination {hgv_dest}, lane blocks {lane_blocks} (with turn directions {lane_dir})")
+    missing = set(t["unmapped_restrictions"])
+    missing_via_way = [r["id"] for r in rows if (r.get("via_is_way") or r.get("via_ways")) and r["id"] in missing]
+    if missing_via_way:
+        print(f"UNVERIFIED unmapped via-way restrictions: {missing_via_way}")
     timed = sum(1 for e in t["edges"] if e["flags"] & F_HGV_TIMED)
     if timed or t["hgv_conditional_unparsed"]:
         print(f"hgv:conditional: {timed} edges with simple hour windows (flag only), "

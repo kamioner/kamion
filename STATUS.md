@@ -1239,3 +1239,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-krtg-viaway-s25 · rozpoznanie
 - Przejrzano ADR 0150, 0274 i 0302. W 150 plikach wejściowych jest 27 relacji via-way w 9 kaflach. Osiem ma lokalny graf drogowy.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests` po dodaniu mapowania i formatu v3.
+
+## codex-krtg-viaway-s25 · generator i format
+- Generator mapuje skierowane sekwencje i zapisuje je w KRTG v3. Stare grafy zachowują format v2. Pierwszy przebieg pytest dał 238 PASS i 1 FAIL porównania istniejącego zasobu regionu C z generatorem.
+- Następny krok: `dotnet test tools/nav-runner/NavRunner.sln` po dodaniu odczytu i stanu historii w A*. Porównanie zasobu C powtórzyć na generatorze sprzed zmiany.
