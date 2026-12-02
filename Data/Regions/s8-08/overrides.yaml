@@ -2,6 +2,16 @@
 # Every entry survives a re-import; coordinates are region-local E/N (origin EPSG:2180 755467, 594175)
 # or EPSG:2180 where the key says so.
 overrides:
+  - id: s8-seam-approach-z-w415473452
+    target: {node: "Bw415473452:4165411692-2104266215:0e"}
+    set: {z: 119.889}
+    reason: >-
+      Eastbound S8 at the s8-08 | s8-07 seam (756491.000 E, 594113.435 N, EPSG:2180).
+      Raw NMT gives 119.88876 m on s8-08 and the grounded s8-07 end solves to 119.88860 m EVRF2007.
+      The pass-2 deck cleanup reaches the adjacent at-grade node on s8-08 and lowers its NMT-derived
+      anchor to 117.43357 m. Anchor this approach to the adjoining ground profile.
+    confidence: medium
+    verify: "link_seams: s8-jezewo-east, s8-08 -> s8-07, axis height step <= 0.1 m"
   # weathering-s24 (ADR 0238 / 0348 addendum, wave 13): roof covering COLOR_0 (dirt runs, moss, odd tiles) and block-fence
   # variants. Opt-in per region, so the Bialystok tiles stay bit-identical (ADR 0238).
   - id: s8-08-weathering-s24

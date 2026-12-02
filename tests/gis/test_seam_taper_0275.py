@@ -402,13 +402,16 @@ def test_real_every_seam_road_has_one_width(built):
 
 
 def test_real_transitions_are_mirrored_and_reported(built):
-    rows = {r: st["seam_tapers"] for r, (_n, _g, _o, st) in built.items()}
+    rows = {r: list(zip(net.seam_tapers, st["seam_tapers"], strict=True))
+            for r, (net, _g, _o, st) in built.items()}
     n = 0
     for r, lst in rows.items():
-        for t in lst:
+        for plan, t in lst:
             n += 1
             assert t["neighbour"] in rows and 0 < t["in_tile_m"] <= ST.MAX_LEN_M / 2
-            twin = [x for x in rows[t["neighbour"]] if x["neighbour"] == r and x["length_m"] == t["length_m"]
+            twin = [x for other, x in rows[t["neighbour"]]
+                    if x["chain"] == plan.other_chain and other.other_chain == t["chain"]
+                    and x["neighbour"] == r and x["length_m"] == t["length_m"]
                     and x["width_own"] == t["width_other"] and x["width_other"] == t["width_own"]
                     and x.get("skipped") == t.get("skipped")]
             assert twin, (r, t)

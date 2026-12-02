@@ -127,6 +127,14 @@ checkoutu LF (= kanon, jak dk65-01 na main) → build_region przepisał je dla s
 11. (s24) Przejazd pod S8 w `s8-04` nadal poza grafem (pkt 7) — S8 bez dziury i bez pomostu (render vqa-r8 route-*,
     road_consistency 0).
 
+## Dojazd przy szwie s8-08 / s8-07 po fali 19
+
+W korytarzu `s8-jezewo-east` asfalt w415473452 miał uskok 2,452 m. Dwa linki trafiały w tę samą
+jezdnię z przerwą poziomą 0,029 m. W `s8-08` czyszczenie NMT pod sąsiednim wiaduktem w415473451
+objęło przyczółek i obniżyło kotwicę dojazdu z 119,88876 do 117,43357 m. W `s8-07` profil na gruncie
+daje 119,88860 m. Override w `s8-08/overrides.yaml` ustala rzędną węzła na 119,889 m EVRF2007.
+Po eksporcie sprawdzić oś i pas jazdy na obu połówkach oraz prześwit wiaduktu.
+
 ## Odtworzenie
 ```
 uv run --project tools/worldgen python tools/worldgen/qa/s8_loop_plan.py

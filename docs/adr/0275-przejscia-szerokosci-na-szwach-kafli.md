@@ -5,6 +5,11 @@ Aktualizacja fali 19 (2026-12-01). Gdy po jednej stronie szwu drugi przebieg `as
 odstęp od równoległej jezdni, a po drugiej wyznacza wiejski pas dzielący, wspólny profil przyjmuje wariant
 z ograniczonym odstępem. Reguła zachowuje lokalną ochronę przed wejściem opaski pasa dzielącego na sąsiednią jezdnię.
 
+Na szwie z dwoma blendowalnymi końcami uzgadnia się półszerokości również poniżej 5 mm. Próg 5 mm
+pozostaje dla osi, rozstawu linii i raportowania pominięcia przekroju mierzonego. Korekta szerokości
+poniżej tego progu zachowuje ustawienia `lanes_follow_width` sekcji. Gdy obowiązuje pominięcie ADR 0095,
+obie strony raportują zamienione wartości nominalne, a `width_seam` każdej strony podaje jej własną szerokość.
+
 Powiązane: ADR 0224 (QA szwów, `qa/seams.py` — tym PR wchodzi do gita), 0233 (`lanes_follow_width`), 0272 (pobocze jako
 dane, `roads/xsec.py` — na main od feb542757, scalenie `rail-dk65-s22`), 0214 / 0220 (przekrój K1), 0095 (profil `width`),
 decyzja lidera s23 (HANDOVER 16.11 05:5x: szew `dk65-11` | `knyszyn-s` bez override w `knyszyn-s`, przejście jako osobna poprawka).

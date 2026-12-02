@@ -1243,3 +1243,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-route-height-s25 · przekroje
 - Uzgodniono blendowalne półszerokości poniżej 5 mm. Test lustrzany odróżnia przypadek zachowania przekroju ADR 0095 i sprawdza zamianę nominalnych szerokości stron.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_seam_taper_0275.py`.
+
+## codex-route-height-s25 · rzędna dojazdu
+- Odtworzono zmianę NMT z 119,88876 do 117,43357 m w pasie czyszczenia pod w415473451. Kotwica przyległej drogi w415473452 w s8-08 jest teraz jawnie ustawiona na 119,889 m według uziemionego profilu s8-07 (119,88860 m). Zapisano przyczynę w ADR 0288 i kontrakt szerokości w ADR 0275.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_seam_taper_0275.py tests/gis/test_wave19_seams_s25.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
