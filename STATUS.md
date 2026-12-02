@@ -1318,3 +1318,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce2-s25 · pierwsze rendery Unity
 - Macierz 48 kadrów w scenie testowej wykazała dobrą sylwetkę High, ale wariant Low z ciągłą osłoną był zbyt płaski z 3 m. Unity zapisało QualitySettings, który cofnięto po renderze.
 - Następny krok: `rg -n 'def _spruce_skirt|def _spruce_boughs' tools/worldgen/streetscape/plots.py` i próba pięciu częściowo nachodzących pasm Low.
+
+## codex-b018-spruce2-s25 · końcowe pasma Low i VQA
+- Końcowe Low ma 20 tris w pięciu nakładających się pasmach. Dociągnięto wewnętrzne pędy High do pnia i zwężono pień. Obejrzano cztery plansze końcowego visual-qa Unity (48 PNG). Cofnięto efekt uboczny Unity w QualitySettings.
+- Następny krok: `Get-Content artifacts/codex-b018-spruce2-s25/pytest.log -Tail 10` po ukończeniu końcowego przebiegu, następnie kopia dowodów i raport dla lidera.

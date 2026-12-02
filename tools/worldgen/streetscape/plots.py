@@ -1663,32 +1663,27 @@ def spruce(kit, p, z, h, key, *, close=True):
 
 
 def _spruce_skirt(kit, p, z, h, radius, yaw, sprite):
-    """Closed crown envelope and four radial needle fringes, in 20 triangles."""
+    """Five overlapping crown bands, each with two short cards, in 20 triangles."""
     u0, u1, v0, v1 = PK.sprite(sprite)
-    verts, uv, colors = [], [], []
-    for height, reach in ((0.0, 0.55), (1.0, 0.012)):
-        for i in range(7):
-            corner = i % 6
-            a = yaw + corner * math.tau / 6
+    for band in range(5):
+        bottom = max(0.0, (band - 0.21) / 5)
+        top = min(1.0, (band + 1.24) / 5)
+        for i in range(2):
+            a = yaw + band * 0.69 + i * (math.pi / 2 + 0.16)
             out = np.array([math.cos(a), math.sin(a)])
-            verts.append([*(p + out * radius * reach), z + h * height])
-            uv.append((u0 + (u1 - u0) * i / 6, v0 + (v1 - v0) * height))
-            colors.append(_fol([*out, 0.64 + 0.42 * height], 0.72 + 0.22 * height))
-    faces = [(i, i + 1, i + 8) for i in range(6)] + [(i, i + 8, i + 7) for i in range(6)]
-    kit.tris(verts, uv, faces, colors)
-
-    u0, u1, v0, v1 = PK.spruce_fringe_uv(sprite)
-    for i, (turn, reach) in enumerate(((0.28, 1.0), (1.76, 0.93), (3.15, 0.98), (4.88, 0.90))):
-        a = yaw + turn
-        out = np.array([math.cos(a), math.sin(a)])
-        side = np.array([-out[1], out[0]])
-        root = p + radius * (0.14 * out + 0.08 * side)
-        rim = p + radius * reach * out
-        upper_rim = p + radius * reach * (0.92 * out - 0.14 * side)
-        near = _fol([*out, 0.8], 0.70)
-        tip = _fol([*out, 0.8], 0.95)
-        kit.quad([[*root, z], [*rim, z + 0.035 * (i % 2)], [*upper_rim, z + h], [*p, z + h]],
-                 [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], [near, tip, tip, near])
+            side = np.array([-out[1], out[0]])
+            width = radius * 0.95
+            start = p + radius * (1 - bottom) * (0.12 * out - 0.04 * side)
+            end = p - radius * (1 - top) * (0.06 * out + 0.03 * side)
+            lo, hi = v0 + (v1 - v0) * bottom, v0 + (v1 - v0) * top
+            shades = [_fol([*(out * 0.50 - side), 0.86], 0.88), _fol([*(out * 0.50 + side), 0.86], 0.88)]
+            if (band + i) % 2:
+                left, right = u1, u0
+            else:
+                left, right = u0, u1
+            kit.quad([[*(start - width * side), z + h * bottom], [*(start + width * side), z + h * bottom],
+                      [*(end + width * side), z + h * top], [*(end - width * side), z + h * top]],
+                     [(left, lo), (right, lo), (right, hi), (left, hi)], [*shades, shades[1], shades[0]])
 
 
 def _spruce_twig(kit, uv, root, tip, wing, normal, occ, knee=None):
@@ -1713,7 +1708,7 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
 
     bole = np.array([*p, z])
     up = np.array([0.0, 0.0, 1.0])
-    _stem(kit, bole - 0.10 * up, bole + 0.96 * h * up, min(0.016 * h, 0.16), 0.006, yaw, sides=4)
+    _stem(kit, bole - 0.10 * up, bole + 0.96 * h * up, min(0.012 * h, 0.15), 0.006, yaw, sides=4)
     uv = PK.spruce_spray_uv(sprite)
     # WORKING_VALUE: ~0.5 m pitch, with a shorter lowest skirt and a separate leader.
     skirt = min(0.065 * h, 0.32)
@@ -1765,9 +1760,9 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
             out = np.array([math.cos(a), math.sin(a), 0.0])
             side = np.array([-out[1], out[0], 0.0])
             shift = 0.25 * pitch * (hfloat(key, "inner", level, i) - 0.5)
-            foot = bole + 0.10 * reach * out + min(h * 0.965, height + 0.87 * pitch + shift) * up
-            end = bole + 0.56 * reach * out + max(0.07, height - 0.37 * pitch + shift) * up
-            _spruce_twig(kit, uv, foot, end, 0.37 * reach * side, out + 0.60 * up, 0.64)
+            foot = bole - 0.05 * reach * out + min(h * 0.965, height + 0.95 * pitch + shift) * up
+            end = bole + 0.31 * reach * out + max(0.07, height - 0.44 * pitch + shift) * up
+            _spruce_twig(kit, uv, foot, end, 0.40 * reach * side, out + 0.60 * up, 0.64)
 
     for i in range(2):
         a = yaw + i * math.pi / 2

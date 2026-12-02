@@ -170,7 +170,7 @@ def test_one_card_per_fence_panel_and_foliage_normals():
     ln = np.linalg.norm(nrm, axis=1)
     assert ln.min() >= 0.69 and ln.max() <= 1.00001
     assert (nrm[:, 2] > 0.2).all()                                             # outward AND up
-    assert len([t for t in T if sp[t].all()]) == 20                             # spruce: shell and four fringes
+    assert len([t for t in T if sp[t].all()]) == 20                             # spruce: five two-card bands
     top = V[th][:, 2].max()
     wide = np.ptp(V[th & (V[:, 2] > top - 0.05)][:, 0])
     assert wide > 0.5                                                           # the tip is a card (round in the texture), not a point

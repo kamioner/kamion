@@ -58,19 +58,18 @@ def test_spruce_lite_keeps_its_budget_and_lowers_the_skirt():
     h = 9.0
     kit = PLT.Kit()
     PLT.spruce(kit, np.array([0.0, 0.0]), 0.0, h, "k")
-    V, UV, T, C = kit.out(low=True)
+    V, _, T, C = kit.out(low=True)
     assert len(T) == 20
     foliage = C[:, 3] > 0.5
-    assert foliage.sum() == 30
+    assert foliage.sum() == 40
     assert V[foliage, 2].min() == 0.0 and V[foliage, 2].max() == pytest.approx(h)
     assert np.linalg.norm(V[:, :2], axis=1).max() <= PLT._spruce_radius(h) + 1e-9
-    rings = V[:14].reshape(2, 7, 3)
-    np.testing.assert_array_equal(rings[:, 0], rings[:, -1])
-    np.testing.assert_array_equal(C[:14:7], C[6:14:7])
-    assert np.all(UV[:14:7, 0] < UV[6:14:7, 0])
-    radius = np.linalg.norm(rings[..., :2], axis=2)
-    assert np.all(radius[0] > radius[1])
-    assert [len(t) for t, layer in zip(kit.T, kit.L) if layer == "only"] == [12, 2, 2, 2, 2]
+    cards = V.reshape(5, 2, 4, 3)
+    feet = cards[:, 0, 0, 2]
+    tips = cards[:, 0, 2, 2]
+    assert np.all(feet[1:] < tips[:-1])
+    assert np.max(tips - feet) <= 0.30 * h
+    assert np.all(np.linalg.norm(cards[:, :, :2, :2].mean(axis=2), axis=-1) > 0.05)
 
 
 @pytest.mark.parametrize(("h", "whorls"), ((2.5, 5), (6.0, 11), (10.0, 18), (16.5, 30)))

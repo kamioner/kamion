@@ -96,7 +96,6 @@ SPRITE["tree_a"], SPRITE_ROW["tree_a"], SPRITE_M["tree_a"], _SPR_X["tree_a"] =  
 THUJA_GREEN_U = 0.86         # u < this: live foliage; above: a browned (dead) stretch of the thuja row
 SPRUCE_SILHOUETTE_PX = 258
 SPRUCE_SPRAY_PX = 144
-SPRUCE_WRAP_SHARE = 0.56
 SOURCE = {"conifer": "unset"}
 _RAW = Path(__file__).resolve().parents[3] / "art-source" / "world" / "cc0" / "_raw" / "fir_tree_01"
 
@@ -127,23 +126,13 @@ def sprite(name):
     """(u0, u1, v0, v1) of a plant card."""
     if name in ("spruce_a", "spruce_b"):
         y, _ = ROW_Y["tall"]
-        x, w = _SPR_X[name]
-        split = x + round(w * SPRUCE_WRAP_SHARE)
-        return (SPRITE[name][0], (split - 2) / N, 1 - (y + SPRUCE_SILHOUETTE_PX - 2) / N, 1 - (y + 2) / N)
+        return SPRITE[name] + (1 - (y + SPRUCE_SILHOUETTE_PX - 2) / N, 1 - (y + 2) / N)
     v0, v1 = row(SPRITE_ROW[name], 2.0)
     return SPRITE[name] + (v0, v1)
 
 
-def spruce_fringe_uv(name):
-    """Radial half-bough silhouette for the light crown's outer cards."""
-    _, _, v0, v1 = sprite(name)
-    x, w = _SPR_X[name]
-    split = x + round(w * SPRUCE_WRAP_SHARE)
-    return (split + 2) / N, SPRITE[name][1], v0, v1
-
-
 def spruce_spray_uv(sprite_name):
-    """Local bough sprite below the light crown texture in the same atlas slot."""
+    """Local bough sprite below the corresponding whole-tree silhouette in the same atlas slot."""
     x, w = _SPR_X[sprite_name]
     x += (w - SPRUCE_SPRAY_PX) // 2
     y = ROW_Y["tall"][0] + SPRUCE_SILHOUETTE_PX + 10
@@ -721,37 +710,42 @@ def _thuja_card(rng, h, w, variant):
 
 
 def _spruce_card(rng, h, w):
-    """Needle cover for the light spruce, wrapped round the joined crown sectors."""
+    """Norway spruce silhouette for the overlapping bands: dense inside, separated tips."""
     st = _conifer_stamps(rng)
     c = _rgba(h, w)
-    phase = rng.uniform(0, 3.1)
-    x = (np.arange(w)[None, :] + 0.5) / w
-    y = (np.arange(h)[:, None] + 0.5) / h
-    # Soft shadows under the whorls. The pitch changes slightly around the crown.
-    bands = 9 * y + 0.23 * np.sin(math.tau * x + phase) + 0.13 * np.sin(3 * math.tau * x)
-    shade = 0.85 + 0.15 * np.cos(math.tau * bands)
-    c[..., :3] = shade[..., None] * [20, 33, 18]
-    c[..., 3] = 1.0
+    tiers = 9
+    ph = rng.uniform(0, 3.1)
 
-    stamp = _Stamper(c, st)
-    pal = ((19, 34, 20), (26, 44, 26), (34, 54, 31), (46, 67, 39))
+    def prof(f):
+        tier = (f * tiers + 0.13) % 1.0
+        scallop = max(0.0, 1.0 - abs(tier - 0.31) / (0.29 if tier < 0.31 else 0.51))
+        return (1 - f) ** 1.12 * (0.53 + 0.40 * scallop) + 0.005
+    # Keep a continuous inner silhouette so the narrow tips can disappear in mips without opening the whole crown.
+    body = _body_mask(h, w, lambda f: (1 - f) ** 1.14 * 0.53 + 0.006, rng)
+    # ADR 0159 (REVIEW s16-world-int P1, SBS 1801374 / 182011: "turkusowe polprzezroczyste stozki"): with G = B the
+    # cards read turquoise in sun on Low (palette up to 72 / 96 / 94). Grey-green with a slight blue cast, darker
+    # (a blue spruce among garden trees is a dark cone, not a cyan one). WORKING_VALUE
+    # ADR 0170 (review s17 0163 P2 "blady, sinawy swierk"): G7-P11 / P12 spruces are dark, saturated blue-green
+    # (shade ~ 25 / 40 / 38, lit ~ 55 / 80 / 70 on the photos, WORKING_VALUE); the 0159 palette was greyer and lighter
+    # review s17 0170 P2 ("paleta wpada w turkus", B <= 0.8 G asked): the 0170 palette had B = 0.78-0.83 G and the sky
+    # ambient pushed it to cyan. Dark green with B ~ 0.6 G, as the spruces of G7-P11 / P12 read. WORKING_VALUE
+    c[body, :3] = (14, 24, 15)
+    c[body, 3] = 1.0
+    S = _Stamper(c, st)
+    pal = [(17, 29, 17), (25, 41, 24), (36, 55, 32), (50, 71, 42)]
     n = 2600
+    tl = 0.35 * w / 3.4
     for i in range(n):
         f = rng.uniform(0.02, 0.97) ** 1.15
-        x = rng.uniform(-1, 1)
-        level = min(3, i * 4 // n)
-        col = np.array(pal[level], np.float32) * rng.uniform(0.85, 1.15) * (0.90 + 0.19 * f)
-        pitch = 9 * (1 - f) + 0.23 * math.sin(math.pi * x + phase) - 0.13 * math.sin(3 * math.pi * x)
-        col *= 0.86 + 0.14 * math.cos(math.tau * pitch)
-        angle = math.copysign(1, math.sin(phase + 5 * math.pi * x)) * 2.08 + rng.normal(0, 0.36)
-        idx = int(rng.integers(len(st)))
-        size = 0.34 * w / 3.4 * rng.uniform(0.6, 1.1) * (1 - 0.38 * f)
-        px, py = (x + 1) * w / 2, (1 - f) * h
-        stamp.put(idx, px, py, size, angle, col)
-        if px < size:
-            stamp.put(idx, px + w, py, size, angle, col)
-        if px > w - size:
-            stamp.put(idx, px - w, py, size, angle, col)
+        hwf = prof(f)
+        xo = rng.uniform(-1, 1) * hwf
+        lvl = min(3, int(i / n * 4))
+        edge = abs(xo) / max(hwf, 1e-3)
+        col = np.array(pal[lvl], np.float32) * rng.uniform(0.85, 1.15) * (0.84 + 0.24 * f) * (0.86 + 0.2 * edge)
+        ang = math.copysign(1.0, xo) * (0.6 + 1.65 * edge) + rng.normal(0, 0.30)
+        f = max(0.015, f - abs(xo) * (0.048 + 0.013 * math.sin(ph + f * 23)))
+        S.put(int(rng.integers(len(st))), w / 2 + xo * w / 2, h - f * h, tl * rng.uniform(0.6, 1.1) * (1 - 0.4 * f), ang, col)
+    S.put(0, w / 2, h * 0.035, tl * 0.9, 0.0, np.array(pal[3], np.float32))       # leader
     return c
 
 
@@ -1001,28 +995,16 @@ def _spruce_slot(sub, rng, name, scale):
     from .leaf_textures import spruce_spray
 
     h, w = sub.shape[:2]
-    needles = _spruce_card(rng, h, w)
-    # Cut the silhouette only at the ground. Wrapped U coordinates meet at the back of the light crown.
-    x = np.arange(w) / (w - 1) * math.tau
+    silhouette = _spruce_card(rng, h, w)
+    # Leave uneven gaps between the tips in the low skirt, including where the original texture clipped at its edge.
+    x = np.arange(w) / (w - 1) * 2 - 1
     y = np.arange(h)[:, None] / (h - 1)
     phase = 0.0 if name == "spruce_a" else 1.7
-    foot = 0.989 + 0.020 * np.sin(9 * x + phase) + 0.012 * np.cos(17 * x)
-    needles[..., 3] *= np.clip((foot - y) * h / 3, 0, 1)
+    foot = 0.987 - 0.027 * (0.5 + 0.5 * np.sin(x * 13 + phase)) - 0.014 * np.cos(x * 23)
+    silhouette[..., 3] *= np.clip((foot - y) * h / 3, 0, 1)
     limit = round(SPRUCE_SILHOUETTE_PX * scale)
-    split = round(round(_SPR_X[name][1] * SPRUCE_WRAP_SHARE) * scale)
-    rgba = np.clip(needles * [1, 1, 1, 255], 0, 255).astype(np.uint8)
-    fringe = rgba.copy()
-    radial = x / math.tau
-    f = 1 - y
-    # The tips dip as they leave the dark shell. The coarse alpha gaps survive at road distances.
-    tier = (10 * f + 0.78 * radial + phase) % 1
-    tip = np.clip(1 - np.abs(tier - 0.63) / 0.32, 0, 1)
-    reach = (1 - f) ** 1.18 * (0.25 + 0.70 * tip)
-    edge = (reach - radial + 0.021 * np.sin(83 * f + 74 * radial)) * 55
-    fringe[..., 3] = np.minimum(fringe[..., 3], (255 * np.clip(edge + 0.5, 0, 1)).astype(np.uint8))
-    for image, a, b in ((rgba, 0, split), (fringe, split, w)):
-        sprite_image = Image.fromarray(image).resize((b - a, limit), Image.Resampling.LANCZOS)
-        sub[:limit, a:b] = np.asarray(sprite_image) / np.array([1, 1, 1, 255])
+    rgba = np.clip(silhouette * [1, 1, 1, 255], 0, 255).astype(np.uint8)
+    sub[:limit] = np.asarray(Image.fromarray(rgba).resize((w, limit), Image.Resampling.LANCZOS)) / np.array([1, 1, 1, 255])
 
     n = round(SPRUCE_SPRAY_PX * scale)
     x0 = (w - n) // 2
