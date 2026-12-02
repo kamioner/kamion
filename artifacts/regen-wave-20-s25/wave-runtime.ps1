@@ -381,8 +381,8 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
                 $published = $true
             } else {
                 foreach ($id in $qaTiles) {
-                    $neighbours = @(($seams | Where-Object z -CEQ $id).do +
-                                    ($seams | Where-Object do -CEQ $id).z | Where-Object { $_ } | Sort-Object -Unique)
+                    $neighbours = @(@(($seams | Where-Object z -CEQ $id).do) + @(
+                                    ($seams | Where-Object do -CEQ $id).z) | Where-Object { $_ } | Sort-Object -Unique)
                     if (!$neighbours.Count) {
                         $neighbours = @(($graphTiles | Where-Object id -CEQ $id).neighbors.id |
                             Where-Object { $_ -in $worlds } | Sort-Object -Unique)
