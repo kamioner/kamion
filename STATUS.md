@@ -1346,3 +1346,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b022-merge-s25 · przekazanie
 - Obejrzano porównania przed i po dla Putry i wyspy EC w Blenderze. Wszystkie 10 wygenerowanych PNG ma identyczną zawartość pikseli jak w raportach źródłowych. Przyrost szklenia wynosi 41,6 m, a wyposażenie wyspy ma 254 → 366 trójkątów LOD0.
 - Odbiór Unity High wymaga projektu z zaimportowaną sceną i redo regionu. Następny krok lidera `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022-merge-s25/WYNIKI.md'`.
+## codex-mistral-p2-s25 · rozpoznanie
+- Przeczytano przegląd i ADR 0150, 0319, 0275 oraz 0033. P2-2 potwierdzone: 2/2 pliki NMT zgodne z SHA-256 manifestu, oba katalogi są junctionami. Raport P3-7 jest w Git.
+- Następny krok `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-mistral-p2-s25` i import istniejących produktów DW669-Wiadukt do porównania High clear/overcast przed poprawkami.
