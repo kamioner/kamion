@@ -1293,3 +1293,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b003-barriers-s25 · przekazanie
 - 89 testów zielonych. Audyt aktualnego `streetscape_qa.json` potwierdza 0 wolnych końców i 0 nakładek prowadnic. Obejrzano zachowane kadry High clear i overcast fali 15. B-003 już wdrożone, lista redo pusta.
 - Następny krok lidera: `Get-Content artifacts/codex-b003-barriers-s25/WYNIKI.md` i zamknięcie B-003 po sprawdzeniu dowodów. Komenda kontrolnego renderu jest w raporcie.
+
+## codex-b008-signals-s25 · rozpoznanie
+- ADR 0162 i 0193 pokrywają 12 m żerdzi i tarczę. ADR 0202 ma biało-czerwony słupek 1,10 m. Generator nadal ma boczny słup 4,0 m, za niską głowicę na wysięgniku i brak modeli hydrantu, szafek typowanych i stojaka U.
+- Następny krok: `rg -n 'SIGNAL_MAST_H|street_cabinet|OSM_NODE_KEYS' tools/worldgen` i poprawa wspólnych ścieżek generatora.
