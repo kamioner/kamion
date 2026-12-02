@@ -92,15 +92,18 @@ LAMP_DOOR = (0.60, 0.13)
 LAMP_DOOR_Z = 0.5
 
 
-def lamp(h, bracket, double=False):
+def lamp(h, bracket, double=False, *, footing=True, base_radius=0.085):
     m, l1, col = Mesh(), Mesh(), Mesh()
     m.pole_height = l1.pole_height = h
     for mm, seg in ((m, 12), (l1, 6)):
         # ADR 0102: buried footing, 8 cm cap above the local surface. Same primitive/material budget.
-        mm.box("concrete_base", [0, 0, -0.01], 0.25, 0.25, 0.09)
-        mm.tube("steel_galv", [0, 0, 0.06], [0, 0, h - 0.3], 0.085, 0.040, seg)
+        if footing:
+            mm.box("concrete_base", [0, 0, -0.01], 0.25, 0.25, 0.09)
+        base_z = 0.06 if footing else -0.03
+        mm.tube("steel_galv", [0, 0, base_z], [0, 0, h - 0.3], base_radius, 0.040, seg)
         if seg > 6:                     # ADR 0162: door of the cable recess (same galv material, LOD0 only)
-            r_door = 0.085 - 0.045 * (LAMP_DOOR_Z + LAMP_DOOR[0] / 2 - 0.06) / (h - 0.36)
+            door_fraction = (LAMP_DOOR_Z + LAMP_DOOR[0] / 2 - base_z) / (h - 0.3 - base_z)
+            r_door = base_radius - (base_radius - 0.040) * door_fraction
             mm.box("steel_galv", [0, -r_door + 0.004, LAMP_DOOR_Z + LAMP_DOOR[0] / 2], LAMP_DOOR[1] / 2, 0.008,
                    LAMP_DOOR[0] / 2)
         for sgn in ((1, -1) if double else (1,)):

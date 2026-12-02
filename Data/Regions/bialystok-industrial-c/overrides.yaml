@@ -2863,60 +2863,58 @@ overrides:
     kind: gate3_sign
     photo: ["commons:cm92458760"]
     at_en: [540.13, -743.7]
-    # r2 (bearing 31, square to the generated east carriageway) showed the plates edge-on from the photo pose; on the
-    # photo the 0.9 m triangle back is ~0.6 m wide from bearing 312 -> the plate normal is ~50 deg off the view: faces ~185
     travel_bearing_deg: 5
-    # r4: heights from the photo (resected pose, post 9.07 m away, horizon from the lamp foot): disc 2.58-3.27 m,
-    # triangle 3.56-4.18 m above the ground. The assembly stacks with 5 cm gaps and a 0.9 m triangle -> lower edge 2.7 m
-    # puts the disc at 2.7-3.3 and the triangle at 3.35-4.13 m (r3 had 2.1 m: the triangle sat under the street plate,
-    # on the photo it stands above it). The 2.4 / 3.2 m read off the orthophoto shadows was ~0.6 m low.
-    lower_edge_m: 2.7
-    parts: [{face: A-7}, {face: C-12}]
+    # ADR 0172 §4, estimates from cm92458760. Disc 2.58–3.27 m, triangle 3.56–4.18 m above the island.
+    lower_edge_m: 2.58
+    rear_frame: true
+    parts:
+      - {face: A-7, width_m: 0.72}
+      - {face: C-12, width_m: 0.69, gap_above_m: 0.29, confidence: UNVERIFIED}
     reason: >-
-      Island-side repeater of the A-7 + C-12 pair of the northbound entry (the rule builds only the right-hand one,
-      at E 548.3 N -748.7). The photo shows both backs on one post right of the lamp column; on the orthophoto the
-      post foot is at E 540.13 N -743.7 with two plate shadows 2.4 / 3.2 m up.
+      The photo shows an A-7 triangle and the back of a round plate on one post. C-12 remains a provisional
+      face based on the opposite assembly at the northbound entry. The back alone cannot identify its code.
     confidence: medium
-    verify: owner photo session (roundabout islands)
+    verify: owner photo session (roundabout islands) - front of the round plate
   - id: ec-island-d6
     kind: gate3_sign
     photo: ["commons:cm92458760"]
     at_en: [537.16, -745.26]
-    travel_bearing_deg: 211
-    lower_edge_m: 2.2
-    parts: [{face: D-6}]
+    travel_bearing_deg: 195   # WORKING_VALUE: a ~15° face fits the ~48 px silhouette in the 960 px photo
+    lower_edge_m: 2.10
+    parts:
+      - {face: D-6b}
+      - {face: D-6b-panel, gap_above_m: 0.0, confidence: UNVERIFIED}
     reason: >-
-      Crossing sign on the island at the zebra + cycle crossing of the west carriageway (photo: D-6b with a small
-      plate under it; the project has the D-6 drawing only - WORKING_VALUE). Foot E 537.16 N -745.26, diamond-shaped
-      plate shadow 2.8 m to the NNW.
+      Crossing sign on the island at the zebra + cycle crossing of the west carriageway. The photo shows a
+      blue strip flush underneath the pictograms. Face width 0.60 m and 0.10 m strip height are WORKING_VALUE;
+      the D-6b square starts at 2.20 m. The strip's function and contents are UNVERIFIED.
     confidence: medium
     verify: owner photo session (roundabout islands) - D-6b and its plate
   - id: ec-island-lamp
     kind: gate3_lamp
     photo: ["commons:cm92458760"]
     at_en: [539.7, -742.6]
-    proto: lamp_10m
+    proto: lamp_flush_10m
     arm_bearing_deg: 300
     reason: >-
       Lamp column in the middle of the island (the grey column in the centre of photo cm92458760; orthophoto: column
       leaning 3.8 m from its foot at E 539.7 N -742.6, one luminaire). The lamp rule puts no column on a splitter
-      island. Height 10 m and bracket direction WORKING_VALUE (the top is outside the photo).
+      island. The shaft enters the paving directly and the estimated diameter at the foot is 0.21 m (ADR 0172).
+      Height 10 m and luminaire arm direction WORKING_VALUE (the top is outside the photo).
     confidence: low
     verify: owner photo session (roundabout islands) - column type and height
   - id: ec-island-street-name
     kind: gate3_sign
     photo: ["commons:cm92458760"]
-    at_en: [539.25, -743.15]
+    mount_lamp: ec-island-lamp
+    mount_offset_m: -0.20       # WORKING_VALUE: inner edge 0.20 m from shaft axis, outer edge 1.20 m away
     travel_bearing_deg: 130
     lower_edge_m: 3.1            # r4: plate 3.11-3.33 m on the photo (column 7.9 m away); r3 had 3.3
-    post: galv
+    post: teal
     parts: [{face: street_name, text: "ul. Bitwy Białostockiej"}]
     reason: >-
-      Teal street-name plate "ul. Bitwy Białostockiej" (text read on photo cm92458760; the same name is the OSM name
-      of the street). In reality the plate is cantilevered from the lamp column at ~3.4 m: on the photo (resected
-      pose) it spans 1.2 m to the right of the column, square to the view -> plate line at bearing ~220, face towards
-      ~310 (the relief-displaced teal bar on the orthophoto points to ~194). The sign assembly has a centred post, so
-      it stands on its own galvanised post 0.7 m from the column - WORKING_VALUE until a bracket-mounted plate exists.
+      Teal street-name plate "ul. Bitwy Białostockiej", suspended by two brackets from the lamp column. In the
+      resected cm92458760 photo the assembly spans ~1.2 m from the column axis, along bearing ~220, facing ~310.
     confidence: low
     verify: owner photo session (roundabout islands)
   # ================================================================ ADR 0188 (ddr-0188, M65): cycle tracks

@@ -95,7 +95,7 @@ Ignored), 0 nieudanych; fidelity exit 0; preflight SBS OK; 42 pary × 2 oświetl
 ## 5. Uwaga do par SBS 182011
 Zdjęcie referencyjne w parze `sbs-g3-b-182011943700132.jpg` pochodzi z **2019**; stan z ortofoto **2024** (decyzja właściciela 13.11) to jeden maszt z łukowym wysięgnikiem (2 głowice na wysięgniku + 1 na maszcie) i osobny słupek. Różnica wobec zdjęcia jest zamierzona, nie jest błędem modelu.
 
-## 6. Otwarte (z recenzji s20, nie blokują)
+## 6. Ustalenia recenzji s20
 - P1: nawierzchnia azylu cm924 — szara kostka kwadratowa z widocznym kafelkowaniem; na zdjęciu czerwono-brązowa kostka prostokątna.
 - P1: wyspa ~1–2 m za szeroka w stronę kamery; brak przedniego krawężnika i pasa asfaltu w prawym dolnym rogu kadru.
 - P1: po lewej goły słup ze znakiem bokiem do kamery; na zdjęciu latarnia dwuramienna z D-3 i D-6 frontem; brak latarń dwuramiennych wzdłuż wjazdu.
@@ -111,3 +111,16 @@ Na skrzyżowaniu występuje boczna rozbieżność przebiegu jezdni względem ort
 generowanych jezdni i kotwic tablic z §3 (WORKING_VALUE). Latarnię osadza ten sam mechanizm wyspy co sygnalizatory.
 Odbiór High po regeneracji `bialystok-industrial-c` pozostaje otwarty. Latarnie dwuramienne i lica D-3/D-6 z §6
 pozostają osobnym zakresem.
+
+## 8. B-021 · oznakowanie i ekran akustyczny przy Rondzie Putry
+
+Na północnym podejściu `w257367428` trzy strzałki P-8 i linia zatrzymania P-14 uzupełniają układ sygnalizatorów.
+Strefa szklenia BDOT10k 42E7 i 42E9 używa `noise_glass` nad ciemnym pasem `noise_panel_dark`. Dotychczasowe
+strefy mają pierwszeństwo na odcinkach wspólnych. W modelu generatora przybyło 125 trójkątów farby i 41,6 m szklenia.
+Położenie części strzałek i wysokość ciemnego pasa (1,6 m) to `WORKING_VALUE`. Odbiór Unity High pozostaje otwarty.
+
+## 9. Aktualizacja B-022 — wyposażenie wyspy EC
+
+- Tarcza A-7 ma bok 0,72 m, tarcza okrągła średnicę 0,69 m, a odstęp między nimi 0,29 m według oszacowań z §4. Wymiary zapisano przy częściach tego jednego zestawu. Obie tarcze mają zawinięte brzegi i uchwyty w tym samym materiale. Lico C-12 pozostaje hipotezą `UNVERIFIED` widoczną w raporcie generatora.
+- Zestaw D-6b ma piktogramy rowerzysty i pieszego wg rys. 5.2.6.3 oraz niebieski panel przy dolnej krawędzi, jak na cm92458760. Bok 0,60 m, wysokość panelu 0,10 m i azymut lica 15° są `WORKING_VALUE`. Korekta azymutu daje szerokość 47 px w renderze offline 960 px wobec 36 px przed zmianą i ok. 48 px na zdjęciu. Zawartość i działanie panelu są `UNVERIFIED`. [Dz.U. 2019 poz. 2311, załącznik 1](https://isap.sejm.gov.pl/isap.nsf/download.xsp/WDU20190002311/O/D20192311-c1.pdf#page=198)
+- Tablica ulicy używa punktu posadowienia latarni także po korekcie położenia. Dwa ramiona wychodzą z osi słupa, a zewnętrzna krawędź tablicy jest 1,20 m od osi (`WORKING_VALUE` wg §2 i opisu pozy). Słup Ø0,21 m przy stopie wchodzi bezpośrednio w kostkę. Średnicę przyjęto wg oszacowania z §4. Wysokość i kierunek wysięgnika oprawy nadal są `WORKING_VALUE`.

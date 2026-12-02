@@ -61,7 +61,10 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
 
     props = [o for o in overrides.values() if o["id"].startswith("ec-island-")]
     assert len(props) == 5
-    assert all(outline.buffer(-0.2).contains(Point(*o["at_en"])) for o in props)
+    inner_outline = outline.buffer(-0.2)
+    for prop in props:
+        anchor = overrides[prop["mount_lamp"]] if "mount_lamp" in prop else prop
+        assert inner_outline.contains(Point(*anchor["at_en"]))
     pl = furniture.Placer(lambda e, n: np.full_like(e, 139.0))
     report = {}
     gate3_landmarks.build(pl, None, {"nodes": []}, props, (0, 0), {}, report, carriage=carriage, islands=[island])

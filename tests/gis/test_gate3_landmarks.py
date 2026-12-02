@@ -118,7 +118,7 @@ def test_overrides_are_data_with_provenance():
     ov = [o for o in pipeline.load_overrides("bialystok-industrial-c") if o.get("kind") == "gate3_sign"]
     assert len(ov) >= 7
     for o in ov:
-        assert ("at_en" in o) != ("along" in o), o["id"]
+        assert sum(k in o for k in ("at_en", "along", "mount_lamp")) == 1, o["id"]
         assert "travel_bearing_deg" in o or "along" in o, o["id"]
         # ADR 0172: a non-Mapillary open photo is named under `photo` ("commons:<id>")
         assert (o.get("mapillary") or o.get("photo")) and o.get("reason") and o.get("confidence") and o.get("verify"), o["id"]

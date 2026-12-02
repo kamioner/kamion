@@ -165,6 +165,40 @@ def square(sym):
         d.line([(cx - 6, S * 0.58), (cx + 28, S * 0.72)], fill=BLACK, width=16)
         d.line([(cx - 2, S * 0.46), (cx - 36, S * 0.55)], fill=BLACK, width=12)
         d.line([(cx - 2, S * 0.46), (cx + 30, S * 0.53)], fill=BLACK, width=12)
+    elif sym == "D-6b":
+        # Dz.U. 2019 poz. 2311, rys. 5.2.6.3: cyclist on the left, pedestrian on the right, one white triangle.
+        d.rounded_rectangle([10, 10, S - 11, S - 11], radius=16, outline=WHITE, width=5)
+
+        def points(*xy):
+            return [(x * S, y * S) for x, y in xy]
+
+        def stroke(xy, width):
+            d.line(points(*xy), fill=BLACK, width=round(S * width), joint="curve")
+
+        def circle(x, y, radius, width=0):
+            bounds = [*points((x - radius, y - radius), (x + radius, y + radius))]
+            if width:
+                d.ellipse(bounds, outline=BLACK, width=round(S * width))
+            else:
+                d.ellipse(bounds, fill=BLACK)
+
+        d.polygon(points((0.50, 0.085), (0.945, 0.90), (0.055, 0.90)), fill=WHITE)
+        stroke(((0.15, 0.845), (0.85, 0.845)), 0.018)
+        # Bicycle wheels, frame and fork.
+        circle(0.255, 0.746, 0.066, 0.013)
+        circle(0.48, 0.746, 0.066, 0.013)
+        stroke(((0.48, 0.746), (0.42, 0.65), (0.324, 0.746), (0.48, 0.746)), 0.013)
+        stroke(((0.42, 0.65), (0.293, 0.655), (0.324, 0.746)), 0.014)
+        stroke(((0.255, 0.746), (0.307, 0.625), (0.336, 0.625)), 0.014)
+        circle(0.333, 0.464, 0.026)
+        stroke(((0.33, 0.50), (0.37, 0.608), (0.319, 0.66), (0.339, 0.737)), 0.025)
+        stroke(((0.339, 0.519), (0.345, 0.579), (0.305, 0.626)), 0.019)
+        # Walking figure.
+        circle(0.627, 0.529, 0.030)
+        stroke(((0.635, 0.573), (0.60, 0.714), (0.545, 0.837)), 0.033)
+        stroke(((0.60, 0.714), (0.665, 0.77), (0.706, 0.837)), 0.030)
+        stroke(((0.625, 0.587), (0.56, 0.655), (0.525, 0.673)), 0.021)
+        stroke(((0.634, 0.589), (0.676, 0.645), (0.691, 0.714)), 0.022)
     elif sym == "D-15":
         # ADR 0162: the D-15 pictogram is a bus in side view without lettering (wzór znaku D-15; BKM rack drawing
         # G5-004); the old face had a front view and the word "BUS".
