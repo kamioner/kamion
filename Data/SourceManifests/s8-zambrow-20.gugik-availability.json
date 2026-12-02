@@ -1,0 +1,137 @@
+{
+  "region": "s8-zambrow-20",
+  "datasets": {
+    "NMT": "wave-offline-nmt-s8-zambrow-20",
+    "ORTO": "wave-offline-orto-s8-zambrow-20"
+  },
+  "products": {
+    "NMT": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82687/82687_1711957_N-34-105-D-c-3-2.asc",
+        "godlo": "N-34-105-D-c-3-2",
+        "akt_data": "2025-05-01",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.04",
+        "blad_sr_syt": "0.16",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-09-24",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap8/82687_1711957_N-34-105-D-c-3-2.asc",
+        "size_bytes": 36742535,
+        "sha256": "52a447fc5d121a22b4b78e005c8594e51fb383aa075e9b085bf478e274a9200e",
+        "downloaded_utc": "2026-12-01T23:15:43.247559+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82241/82241_1697952_N-34-105-D-c-3-4.asc",
+        "godlo": "N-34-105-D-c-3-4",
+        "akt_data": "2025-04-26",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.12",
+        "blad_sr_syt": "0.13",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-08-27",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap8/82241_1697952_N-34-105-D-c-3-4.asc",
+        "size_bytes": 36732093,
+        "sha256": "8bd135020ab2212750d378ef5729cfa34c25d7bde78783f92a1b22e4106ae4dc",
+        "downloaded_utc": "2026-12-01T23:17:44.709823+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82687/82687_1711958_N-34-105-D-c-4-1.asc",
+        "godlo": "N-34-105-D-c-4-1",
+        "akt_data": "2025-05-01",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.04",
+        "blad_sr_syt": "0.16",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-09-24",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap8/82687_1711958_N-34-105-D-c-4-1.asc",
+        "size_bytes": 36755862,
+        "sha256": "dfad24b090b179aee5d10b02872fab9335c08fd6f6097692ed58d00dc22b0f8d",
+        "downloaded_utc": "2026-12-01T23:15:24.407108+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/82687/82687_1711960_N-34-105-D-c-4-3.asc",
+        "godlo": "N-34-105-D-c-4-3",
+        "akt_data": "2025-05-01",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.04",
+        "blad_sr_syt": "0.16",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-09-24",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap8/82687_1711960_N-34-105-D-c-4-3.asc",
+        "size_bytes": 36773123,
+        "sha256": "1fe307413670239aa78651a4f8b9cc911c71787eb4264b6b5e9bd8debbdbc372",
+        "downloaded_utc": "2026-12-01T23:14:56.035060+00:00"
+      }
+    ],
+    "ORTO": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81421/81421_1365075_N-34-105-D-c-3-2.tif",
+        "godlo": "N-34-105-D-c-3-2",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-d67-etap8/81421_1365075_N-34-105-D-c-3-2.tif",
+        "size_bytes": 38152228,
+        "sha256": "3d7fcf6bfccd3ee844b22f6bd5001d1a74c2271f423e9eccbfcd7e58cf93b5e5",
+        "downloaded_utc": "2026-12-02T03:11:37.460671+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81421/81421_1365077_N-34-105-D-c-3-4.tif",
+        "godlo": "N-34-105-D-c-3-4",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-d67-etap8/81421_1365077_N-34-105-D-c-3-4.tif",
+        "size_bytes": 38484712,
+        "sha256": "c67a79ce027f98e807d2d9d1ae337bc58cc1655e71ccd672f9e3446d156c6320",
+        "downloaded_utc": "2026-12-02T03:10:39.024603+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81433/81433_1405406_N-34-105-D-c-4-1.tif",
+        "godlo": "N-34-105-D-c-4-1",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-d67-etap8/81433_1405406_N-34-105-D-c-4-1.tif",
+        "size_bytes": 39580302,
+        "sha256": "31ed0fd34074c06846fe9bfd1631bb7d36d322bff30a108fab6904eab256d551",
+        "downloaded_utc": "2026-12-01T23:22:19.307339+00:00"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81433/81433_1405408_N-34-105-D-c-4-3.tif",
+        "godlo": "N-34-105-D-c-4-3",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-d67-etap8/81433_1405408_N-34-105-D-c-4-3.tif",
+        "size_bytes": 36713476,
+        "sha256": "3b683a99af4f9e64d81df9329e052b2e4933f94f642cb6d20e340e68dc178443",
+        "downloaded_utc": "2026-12-01T23:22:14.025918+00:00"
+      }
+    ]
+  }
+}

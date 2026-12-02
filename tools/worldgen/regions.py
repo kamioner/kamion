@@ -1437,6 +1437,138 @@ REGIONS: dict[str, Region] = {
         status="WORKING_ASSUMPTION (etap 9, ADR 0203, komórka (10, 14))",
     ),
     # END d67-etap9
+    # S8 Jeżewo – Zambrów, etap 8
+    "s8-zambrow-01": Region(
+        id="s8-zambrow-01", title="S8 Jeżewo – Zambrów, odcinek 1", candidate="S8_etap8",
+        bbox=(746251.0, 591103.0, 748299.0, 593151.0), origin=(747275.0, 592127.0), teryt_powiat="2002",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-15,-2))", min_route_margin_m=0.0,
+        teryt_powiat_extra=('2013',),
+    ),
+    "s8-zambrow-02": Region(
+        id="s8-zambrow-02", title="S8 Jeżewo – Zambrów, odcinek 2", candidate="S8_etap8",
+        bbox=(746251.0, 589055.0, 748299.0, 591103.0), origin=(747275.0, 590079.0), teryt_powiat="2013",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-15,-3))", min_route_margin_m=0.0,
+        teryt_powiat_extra=('2002',),
+    ),
+    "s8-zambrow-03": Region(
+        id="s8-zambrow-03", title="S8 Jeżewo – Zambrów, odcinek 3", candidate="S8_etap8",
+        bbox=(744203.0, 589055.0, 746251.0, 591103.0), origin=(745227.0, 590079.0), teryt_powiat="2013",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-16,-3))", min_route_margin_m=0.0,
+        water=True,
+    ),
+    "s8-zambrow-04": Region(
+        id="s8-zambrow-04", title="S8 Jeżewo – Zambrów, odcinek 4", candidate="S8_etap8",
+        bbox=(742155.0, 589055.0, 744203.0, 591103.0), origin=(743179.0, 590079.0), teryt_powiat="2013",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-17,-3))", min_route_margin_m=0.0,
+    ),
+    "s8-zambrow-05": Region(
+        id="s8-zambrow-05", title="S8 Jeżewo – Zambrów, odcinek 5", candidate="S8_etap8",
+        bbox=(740107.0, 589055.0, 742155.0, 591103.0), origin=(741131.0, 590079.0), teryt_powiat="2002",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-18,-3))", min_route_margin_m=0.0,
+        teryt_powiat_extra=('2013',),
+        water=True,
+    ),
+    "s8-zambrow-06": Region(
+        id="s8-zambrow-06", title="S8 Jeżewo – Zambrów, odcinek 6", candidate="S8_etap8",
+        bbox=(740107.0, 587007.0, 742155.0, 589055.0), origin=(741131.0, 588031.0), teryt_powiat="2013",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-18,-4))", min_route_margin_m=0.0,
+        teryt_powiat_extra=('2002', '2014'),
+    ),
+    "s8-zambrow-07": Region(
+        id="s8-zambrow-07", title="S8 Jeżewo – Zambrów, odcinek 7", candidate="S8_etap8",
+        bbox=(738059.0, 587007.0, 740107.0, 589055.0), origin=(739083.0, 588031.0), teryt_powiat="2002",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-19,-4))", min_route_margin_m=0.0,
+        teryt_powiat_extra=('2014',),
+    ),
+    "s8-zambrow-08": Region(
+        id="s8-zambrow-08", title="S8 Jeżewo – Zambrów, odcinek 8", candidate="S8_etap8",
+        bbox=(736011.0, 587007.0, 738059.0, 589055.0), origin=(737035.0, 588031.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-20,-4))", min_route_margin_m=0.0,
+        teryt_powiat_extra=('2002',),
+    ),
+    "s8-zambrow-09": Region(
+        id="s8-zambrow-09", title="S8 Jeżewo – Zambrów, odcinek 9", candidate="S8_etap8",
+        bbox=(733963.0, 587007.0, 736011.0, 589055.0), origin=(734987.0, 588031.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-21,-4))", min_route_margin_m=0.0,
+        water=True,
+    ),
+    "s8-zambrow-10": Region(
+        id="s8-zambrow-10", title="S8 Jeżewo – Zambrów, odcinek 10", candidate="S8_etap8",
+        bbox=(733963.0, 584959.0, 736011.0, 587007.0), origin=(734987.0, 585983.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-21,-5))", min_route_margin_m=0.0,
+    ),
+    "s8-zambrow-11": Region(
+        id="s8-zambrow-11", title="S8 Jeżewo – Zambrów, odcinek 11", candidate="S8_etap8",
+        bbox=(731915.0, 584959.0, 733963.0, 587007.0), origin=(732939.0, 585983.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-22,-5))", min_route_margin_m=0.0,
+    ),
+    "s8-zambrow-12": Region(
+        id="s8-zambrow-12", title="S8 Jeżewo – Zambrów, odcinek 12", candidate="S8_etap8",
+        bbox=(729867.0, 584959.0, 731915.0, 587007.0), origin=(730891.0, 585983.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-23,-5))", min_route_margin_m=0.0,
+    ),
+    "s8-zambrow-13": Region(
+        id="s8-zambrow-13", title="S8 Jeżewo – Zambrów, odcinek 13", candidate="S8_etap8",
+        bbox=(729867.0, 582911.0, 731915.0, 584959.0), origin=(730891.0, 583935.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-23,-6))", min_route_margin_m=0.0,
+    ),
+    "s8-zambrow-14": Region(
+        id="s8-zambrow-14", title="S8 Jeżewo – Zambrów, odcinek 14", candidate="S8_etap8",
+        bbox=(727819.0, 582911.0, 729867.0, 584959.0), origin=(728843.0, 583935.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-24,-6))", min_route_margin_m=0.0,
+    ),
+    "s8-zambrow-15": Region(
+        id="s8-zambrow-15", title="S8 Jeżewo – Zambrów, odcinek 15", candidate="S8_etap8",
+        bbox=(727819.0, 580863.0, 729867.0, 582911.0), origin=(728843.0, 581887.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-24,-7))", min_route_margin_m=0.0,
+    ),
+    "s8-zambrow-16": Region(
+        id="s8-zambrow-16", title="S8 Jeżewo – Zambrów, odcinek 16", candidate="S8_etap8",
+        bbox=(725771.0, 580863.0, 727819.0, 582911.0), origin=(726795.0, 581887.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-25,-7))", min_route_margin_m=0.0,
+        water=True,
+        rail=True,
+    ),
+    "s8-zambrow-17": Region(
+        id="s8-zambrow-17", title="S8 Jeżewo – Zambrów, odcinek 17", candidate="S8_etap8",
+        bbox=(723723.0, 580863.0, 725771.0, 582911.0), origin=(724747.0, 581887.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-26,-7))", min_route_margin_m=0.0,
+        rail=True,
+    ),
+    "s8-zambrow-18": Region(
+        id="s8-zambrow-18", title="S8 Jeżewo – Zambrów, odcinek 18", candidate="S8_etap8",
+        bbox=(723723.0, 578815.0, 725771.0, 580863.0), origin=(724747.0, 579839.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-26,-8))", min_route_margin_m=0.0,
+        rail=True,
+    ),
+    "s8-zambrow-19": Region(
+        id="s8-zambrow-19", title="S8 Jeżewo – Zambrów, odcinek 19", candidate="S8_etap8",
+        bbox=(721675.0, 578815.0, 723723.0, 580863.0), origin=(722699.0, 579839.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-27,-8))", min_route_margin_m=0.0,
+    ),
+    "s8-zambrow-20": Region(
+        id="s8-zambrow-20", title="S8 Jeżewo – Zambrów, odcinek 20", candidate="S8_etap8",
+        bbox=(721675.0, 576767.0, 723723.0, 578815.0), origin=(722699.0, 577791.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-27,-9))", min_route_margin_m=0.0,
+    ),
+    "s8-zambrow-21": Region(
+        id="s8-zambrow-21", title="S8 Jeżewo – Zambrów, odcinek 21", candidate="S8_etap8",
+        bbox=(719627.0, 576767.0, 721675.0, 578815.0), origin=(720651.0, 577791.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-28,-9))", min_route_margin_m=0.0,
+        water=True,
+    ),
+    "s8-zambrow-22": Region(
+        id="s8-zambrow-22", title="S8 Jeżewo – Zambrów, odcinek 22", candidate="S8_etap8",
+        bbox=(719627.0, 574719.0, 721675.0, 576767.0), origin=(720651.0, 575743.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-28,-10))", min_route_margin_m=0.0,
+        water=True,
+    ),
+    "s8-zambrow-23": Region(
+        id="s8-zambrow-23", title="S8 Jeżewo – Zambrów, odcinek 23", candidate="S8_etap8",
+        bbox=(717579.0, 574719.0, 719627.0, 576767.0), origin=(718603.0, 575743.0), teryt_powiat="2014",
+        status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-29,-10))", min_route_margin_m=0.0,
+    ),
+    # Koniec etapu 8
 }
 
 TILE_SIZE_M = 2048.0

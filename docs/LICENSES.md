@@ -22,6 +22,8 @@ Każde pobrane źródło danych, zasób graficzny, dźwięk, czcionka i narzędz
 
 ## GUGiK (Główny Urząd Geodezji i Kartografii)
 
+S8 Jeżewo – Zambrów, etap 8. Manifesty [NMT 2025](../Data/SourceManifests/gugik-nmt-2025-d67-etap8.json), [ortofoto RGB 2024](../Data/SourceManifests/gugik-orto-2024-rgb-0p25-d67-etap8.json) i [zachodniego wycinka PRG](../Data/SourceManifests/gugik-prg-powiaty-s8.json) podają źródła, atrybucję i SHA-256. Paczki BDOT10k, LoD1 2024 i LoD2 2017 z powiatów 2002, 2007, 2013 i 2014 mają osobne manifesty. Surowe pliki są poza gitem, a ortofoto służy wyłącznie do referencji i QA. [Spis plików etapu 8](../Data/Plans/d67-etap8/cache.csv)
+
 DW676, etap 4: manifesty [NMT 2025](../Data/SourceManifests/gugik-nmt-2025-d67-etap4.json) i [ortofoto RGB 2024](../Data/SourceManifests/gugik-orto-2024-rgb-0p25-d67-etap4.json) zawierają adresy źródłowe, daty, SHA-256, podstawę udostępnienia oraz atrybucję GUGiK dla 28 arkuszy. Ortofoto służy do referencji i QA.
 
 DK19 Wasilków – Sokółka, etap 9. [Cache etapu](../Data/Plans/d67-etap9/cache.csv) wskazuje źródła i SHA-256 NMT, ortofoto oraz paczek BDOT10k, LoD1 i LoD2. Obowiązują warunki i atrybucja z przypiętych manifestów. Ortofoto służy do referencji i QA. [Manifest uzupełnienia PRG](../Data/SourceManifests/gugik-prg-d67-etap9.json) zawiera adres usługi oraz SHA-256 odpowiedzi WFS i wycinka granic używanego do doboru paczek.

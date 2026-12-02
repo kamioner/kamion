@@ -32,6 +32,7 @@ REPO = Path(__file__).resolve().parents[2]
 BOUNDARIES = REPO / "Data" / "Admin" / "powiaty_prg.geojson"
 BDOT_BOUNDARIES = REPO / "Data" / "Admin" / "powiaty_prg_bdot.geojson"
 SOKOLKA_BOUNDARIES = REPO / "Data" / "Admin" / "powiaty_prg_d67_etap9.geojson"
+S8_BOUNDARIES = REPO / "Data" / "Admin" / "powiaty_prg_s8.geojson"
 MANIFEST = REPO / "Data" / "SourceManifests" / "gugik-prg-powiaty.json"
 WFS = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries"
 LAYER = "ms:A02_Granice_powiatow"
@@ -70,6 +71,13 @@ def powiat_shares(bbox, boundaries: dict | None = None, aoi=None) -> dict[str, f
 def _bdot_extension():
     doc = json.loads(BDOT_BOUNDARIES.read_text(encoding="utf-8"))
     geometries = {f["properties"]["teryt"]: shape(f["geometry"]) for f in doc["features"]}
+    if S8_BOUNDARIES.exists():
+        _, western = load(S8_BOUNDARIES)
+        western_coverage = shapely.union_all(list(western.values()))
+        # Official PRG takes priority where the western extract meets the BDOT supplement.
+        geometries = {code: geom.difference(western_coverage) for code, geom in geometries.items()}
+        for code, geom in western.items():
+            geometries[code] = geometries[code].union(geom) if code in geometries else geom
     return geometries, shapely.union_all(list(geometries.values()))
 
 

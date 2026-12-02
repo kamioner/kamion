@@ -132,6 +132,7 @@ CORNER_TILES_0231 = {
     "dk65-monki-03", "dk65-monki-05", "monki-e", "dw671-tykocin-02",
     "bialystok-wygoda",  # D81: 91 m of Andersa across the SW corner (ADR 0278 tile 5).
     "dw676-suprasl-01", "dw676-suprasl-06",
+    "s8-zambrow-17", "s8-zambrow-19", "s8-zambrow-21",
 }
 DK65_NORTH_CORNER_TILES = {"dk65-grajewo-06", "dk65-grajewo-11", "dk65-grajewo-13", "dk65-grajewo-22"}
 

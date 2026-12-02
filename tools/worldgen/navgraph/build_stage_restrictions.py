@@ -16,7 +16,8 @@ from tools.worldgen.navgraph import build_route_graph as route
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pbf", required=True, type=Path)
-    parser.add_argument("--stages", nargs="+", type=int, default=range(1, 7))
+    parser.add_argument("--stages", nargs="+", type=int, default=list(range(1, 7)),
+                        help="stages to write (default: 1–6)")
     args = parser.parse_args()
     data = Path(route.REPO) / "Data"
     manifest = json.loads((data / "SourceManifests/osm-geofabrik-podlaskie.json").read_text("utf-8"))
