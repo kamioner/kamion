@@ -448,13 +448,14 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
                              "mapillary": o.get("mapillary", []),
                              **({"r2": o["r2"]} if o.get("r2") else {})})
     _signals(pl, overrides, rep, carriage, islands)
-    _lamps(pl, overrides, rep, carriage)
+    _lamps(pl, overrides, rep, carriage, islands)
     report["gate3_landmarks"] = rep
     return rep
 
 
-def _lamps(pl, overrides, rep, carriage):
-    """ADR 0172: `gate3_lamp` overrides - one existing lamp_* prototype at a measured point (never on a carriageway)."""
+def _lamps(pl, overrides, rep, carriage, islands):
+    """ADR 0172: place authored lamps on a verge or on the top of an authored island."""
+    from shapely.geometry import Point
     for o in overrides:
         if o.get("kind") != KIND_LAMP:
             continue
@@ -463,11 +464,16 @@ def _lamps(pl, overrides, rep, carriage):
         except KeyError as e:
             rep["stale"].append(f"{o['id']}: {e}")
             continue
-        q = off_carriageway(carriage, p) if carriage is not None else p
+        isl = next((i for i in islands if i.poly.contains(Point(*p))), None)
+        q = off_carriageway(carriage, p) if isl is None and carriage is not None else p
         if q is None or not proto.startswith("lamp_"):
             rep["stale"].append(f"{o['id']}: on a carriageway or not a lamp prototype ({proto})")
             continue
-        z = pl.add(proto, q, PP_yaw(arm), src=f"override:{o['id']}")
+        z = pl.add(proto, q, PP_yaw(arm), z=isl.top_z(p) if isl is not None else None, src=f"override:{o['id']}")
+        if isl is not None:
+            if not hasattr(pl, "on_authored_island"):
+                pl.on_authored_island = set()
+            pl.on_authored_island.add(tuple(round(round(float(v), 3), 2) for v in p))
         rep.setdefault("lamps", []).append({"id": o["id"], "proto": proto, "at": [round(float(v), 1) for v in q],
                                             "z": round(float(z), 2), "snapped_m": round(float(np.hypot(*(q - p))), 2)})
 

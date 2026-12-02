@@ -2449,17 +2449,29 @@ overrides:
       reference only) and the orthophoto (crops hr_cm924.png, hr_klomb.png, hr_refuge.png): (1) a lens-shaped kerbed
       lawn island between the slip road and the footway with one mass of low red-brown shrubs in its middle
       (traced, +-0.4 m; on the photo flowering, ~0.5 m high - the berberis band of the other beds of this roundabout
-      is the nearest existing plant, WORKING_VALUE); (2) the refuge between the two carriageways of the south arm,
-      which both zebras and the red cycle crossing run over, is paved with grey blocks - the generator left it as
-      lawn inside a kerb ring.
+      is the nearest existing plant, WORKING_VALUE).
     confidence: medium
     verify: owner photo session (roundabout islands)
     beds:
       - {name: EC1, plant: berberis_red, rim_m: 0.3, ring: [[778544.5, 595474.2], [778547.0, 595475.3], [778551.0, 595475.5], [778555.0, 595474.8], [778558.0, 595473.2], [778560.5, 595471.4], [778558.0, 595470.8], [778554.0, 595470.1], [778550.0, 595469.7], [778546.5, 595470.2], [778544.8, 595472.0]]}
-    # ADR 0161 -> OFF after visual-critic s17 0161 (P1: from the pose of confidence C the paved refuge read as a podium).
-    # ADR 0172: back ON with the resected pose of cm92458760 (confidence B): the photo foreground IS this paved island
-    # with the sign cluster on it. Still no dropped kerb at the crossings (generated kerb ring) - open.
-    islands: [{name: ec-refuge, at: [778531.5, 595479.0], fill: paving}]
+  - id: ec-refuge-roadbed
+    kind: paved_gore
+    reason: >-
+      B-020: replace the old carriageway-bounded refuge with asphalt before laying the authored EC refuge.
+      The point and radius enclose the old kerb ring measured in chunk_6_6. The close radius spans the gap.
+    at_en: [538.0, -749.0]
+    radius_m: 12.0
+    close_m: 4.5
+  - id: ec-refuge
+    kind: traffic_island
+    reason: >-
+      B-020, cm92458760 (Rakoon, CC BY 3.0, reference only): red-brown running-bond pavers.
+      WORKING_VALUE outline: trim the east edge of the generated refuge by about 1.5 m and shorten the north tip.
+      Keep the established sign and lamp seats. GUGiK 2024 shows a lateral offset of the surrounding carriageways;
+      the ring is fitted to the generated roads and needs a joint road survey for exact orthophoto alignment.
+    surface: sidewalk_paving_red
+    polygon_en: [[531.5, -755.2], [534.9, -746.4], [537.7, -740.5], [538.5, -740.0], [539.3, -740.0],
+                 [543.7, -741.2], [534.6, -758.5], [531.8, -756.7], [531.5, -756.0]]
   - id: kwadrat-exit-carriageway-width
     target: {edge: "w194536287:1882887381-1882954023"}
     reason: >-
