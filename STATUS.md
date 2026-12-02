@@ -1358,3 +1358,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b010-greenery-s25 · kontrola danych
 - Cztery zestawy budżetowe przeszły. Nowy test układu złapał błąd separatora dziesiętnego przy eksporcie punktów do YAML. Poprawiono zapis wszystkich 42 współrzędnych i wymiarów.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b010-greenery-s25/stage_audit.py` — drogi i streetscape w pamięci, eksport wyłącznie dowodów.
+
+## codex-b010-greenery-s25 · decyzja i odbiór
+- ADR 0187 uzupełniono o dane B-010, istniejącą skarpę i użycie wspólnego atlasu. Przygotowano odbiór na kamerach przy pasie zieleni i przed skarpą.
+- Następny krok: `blender -b --factory-startup -P artifacts/codex-b010-greenery-s25/render.py` po ukończeniu pomiaru geometrii w pamięci.

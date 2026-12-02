@@ -1493,6 +1493,7 @@ def plan_staked_trees(overrides, hard_surface, carriage, occupied, deck_at, repo
     """Keep authored saplings only where the supports and the low crown have clearance."""
     plan = []
     skipped = []
+    placed = 0
     for spec in overrides:
         if spec.get("kind") != "tree_groups" or spec.get("crown_model") != "staked":
             plan.append(spec)
@@ -1506,9 +1507,9 @@ def plan_staked_trees(overrides, hard_surface, carriage, occupied, deck_at, repo
                 skipped.append({"id": spec["id"], "e": e, "n": n})
             else:
                 accepted.append(row)
+        placed += len(accepted)
         plan.append({**spec, "points_en": accepted})
-    report["staked_tree_plan"] = {"placed": sum(len(o["points_en"]) for o in plan if o.get("crown_model") == "staked"),
-                                  "skipped": skipped}
+    report["staked_tree_plan"] = {"placed": placed, "skipped": skipped}
     return plan
 
 
@@ -1534,7 +1535,8 @@ def authored_trees(buf, overrides, zf, report, half=1024.0):
     multi-lobed plot-kit plants on every tier (not as instances of the region's tree library, whose crowns of 3-6
     leaf clumps on a bare stem read as saplings at 10 m; review s19 0179 P1, review B-r3 P1-3). Species from `q[4]`
     if given, else drawn per stem from `species` weights; crown base 0.21 H (`crown_base_m` overrides). May open a
-    plot-kit group in a chunk that has none (one draw call): the trees are authored, they are never left out."""
+    plot-kit group in a chunk that has none (one draw call). The B-010 `staked` model adds supports to a
+    small garden crown after `plan_staked_trees` checks the sites."""
     rep = {"trees": 0, "tris_high": 0, "tris_low": 0, "skipped": {}, "list": []}
     groups = None
     shapes = crown_shapes(overrides, rep)
@@ -1577,8 +1579,7 @@ def authored_trees(buf, overrides, zf, report, half=1024.0):
                 _authored_kit_plant(kit, p, z, r, H, cb, sp, key, lite=False)
             kit.low = "only"
             if crown_model in ("linden_study_r3", "garden_trial", "staked"):
-                # Study keeps the previous Low mesh exactly; its High/Low crown
-                # silhouettes differ and the switch still needs visual QA.
+                # The simplified crown uses the same dimensions and anchor on Low.
                 garden_tree(kit, p, z, r, H, cb, sp, key, lite=True, cards=2, core=True)
             else:
                 _authored_kit_plant(kit, p, z, r, H, cb, sp, key, lite=True)
