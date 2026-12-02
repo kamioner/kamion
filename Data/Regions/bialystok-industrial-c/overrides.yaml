@@ -923,6 +923,18 @@ overrides:
     reason: Same assembly on the median side (behind the guardrail), R2-077.
     confidence: low
     verify: station on site / orthophoto
+  # Earlier than the photographed Andersa zones so their authored dimensions and materials take precedence.
+  - id: putry-ring-s-noise-barrier-glazed
+    kind: noise_barrier_style
+    zones:
+      - {center_epsg2180: [777486.0, 596278.0], radius_m: 46.0, style: glazed, band_m: 1.6, post_mat: noise_post_dark}
+    mapillary: ["182011943700132"]
+    reason: >-
+      B-021, review s20 ADR 0172. The screen to the right of the northbound approach has clear greenish panels
+      above a dark band and a narrow concrete footing. Fill the unstyled ends of BDOT10k 42E7 / 42E9
+      (OSM 319142226 / 319142223) between the existing glazed zones. Band height is a WORKING_VALUE.
+    confidence: medium
+    verify: High clear and overcast at SBS 182011 and the Andersa link
   - id: andersa-ne-noise-barrier-glazed
     kind: noise_barrier_style
     zones:
@@ -2386,6 +2398,42 @@ overrides:
     reason: "P-8 pair 5 of the link to Rondo Putry, see putry-link-p8-0l."
     confidence: high
     verify: owner drive
+  - id: putry-ring-s-stop
+    kind: painted_line
+    line: P-14
+    polyline_en: [[-542.35, 36.55], [-531.75, 34.18]]
+    reason: >-
+      B-021, south approach w257367428. The stop row is broken into rectangles on the 0.08 m GUGiK orthophoto
+      (c_03_08.jpg, EPSG:2180; working trace of the row centre, approx. ±0.3 m). Use the standard P-14 pattern.
+    confidence: high
+  - id: putry-ring-s-p8-left
+    kind: painted_arrow
+    at_en: [-538.60, 25.40]
+    heading_deg: 98
+    turns: [left]
+    long: true
+    reason: >-
+      B-021, tail traced on GUGiK c_03_08.jpg, tip near E -540.1 N 30.9. Mapillary 182011943700132
+      and OSM w257367428 turn:lanes confirm the directions of the three lanes.
+    confidence: high
+  - id: putry-ring-s-p8-middle
+    kind: painted_arrow
+    at_en: [-535.45, 24.75]
+    heading_deg: 101
+    turns: [through, left]
+    reason: >-
+      B-021, GUGiK c_03_08.jpg. Cars hide parts of the glyph. Tail aligned with the visible left arrow
+      across the lanes (WORKING_VALUE). Directions from OSM w257367428 and Mapillary 182011943700132.
+    confidence: medium
+  - id: putry-ring-s-p8-right
+    kind: painted_arrow
+    at_en: [-532.20, 24.10]
+    heading_deg: 101
+    turns: [through]
+    reason: >-
+      B-021, GUGiK c_03_08.jpg. Vehicles obscure the glyph, so the tail follows the row and lane centre
+      (WORKING_VALUE). Direction from OSM w257367428 and Mapillary 182011943700132.
+    confidence: medium
   - id: putry-ring-s-approach-signal-mast
     kind: gate3_signal
     # real pole E -532.5 N 37.9; the generated northbound carriageway is ~1 m wider and the link ~3 m further SW
