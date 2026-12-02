@@ -1247,3 +1247,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-frame-budget-s25 · B+C dla DW669
 - Starosielce i Wiadukt korzystają z istniejącego B w scenach High/Low. C rozpoznaje trzy miejskie kafle DW669 na podstawie ich lokalizacji i liczby budynków. Macierz PC Low używa 0,5 / 900 m. Jeżewo zachowuje próg wiejski.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_city_budget_s25.py`.
+
+## codex-frame-budget-s25 · bramki i kandydat Jeżewo
+- Przebieg 143 PASS i 2 FAIL. Pięć plików obejmuje cztery zielone bramki i zieloną macierz GLB. Legacy nadal zgłasza Starosielce Low 1 588 805 i Jeżewo High 2 102 182. Zapisano odtwarzalny pomiar zakresów kart i obejrzano cztery plansze High clear/overcast przed i po fali 19.
+- Następny krok: zweryfikować `git diff --check` i przekazać WYNIKI.md z komendami do importu A/B i odbioru z kabiny.
