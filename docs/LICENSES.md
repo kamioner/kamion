@@ -22,6 +22,10 @@ Każde pobrane źródło danych, zasób graficzny, dźwięk, czcionka i narzędz
 
 ## GUGiK (Główny Urząd Geodezji i Kartografii)
 
+B-017 (ADR 0187, dopisek): położenie dwóch koron przy wiadukcie Andersa wyznaczono z ortofotomapy GUGiK z 2024 r.
+i modelu NMPT − NMT dla `bialystok-industrial-c` (metoda i atrybucja z ADR 0339). W repo pozostają dwa punkty i
+wysokości. Zdjęcie referencyjne 454716650857984 (kino, Mapillary, CC BY-SA 4.0) służy wyłącznie do porównania.
+
 ### Etapy D67 1–9
 Uzupełnienie NoData kotwicy `monki` korzysta z dwóch otwartych arkuszy NMT 1 m PL-EVRF2007-NH GUGiK z 2025 r. [Manifest uzupełnienia](../Data/SourceManifests/gugik-nmt-2025-monki-gap-fill.json) zawiera URL, daty nalotów, SHA-256 i atrybucję. ASC są poza gitem. Ich wartości trafiają do heightmapy i wysokości terenu w grafie według reguły zapisanej w [planie etapu 3](../Data/Plans/d67-etap3/PLAN.md).
 

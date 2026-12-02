@@ -64,6 +64,13 @@ SKIRT_H_VAR = (0.55, 1.25)
 # parallax when driving past); corners step down further and over two segments.
 TOP_VAR = (0.82, 1.14)
 TOP_NOISE_M = 16.0
+# B-017: broadleaf edge bake. At alpha >= 0.5 the 90th percentile of opaque column tops is V=0.572.
+# Crop the lower, bole-heavy rows. These ranges and the shorter height variation are WORKING_VALUE.
+CROWN_BAND_V = (0.34, 0.60)
+CROWN_BAND_TOP_V = 0.572
+CROWN_BAND_VARIATION = (0.77, 1.18)
+CROWN_BAND_NOISE_M = 11.0
+CROWN_BAND_SHEET_SCALE = 0.64
 BACK_OFF_M = 6.0
 BACK_H = (1.04, 1.22)
 CANOPY_EDGE_M = 5.0        # canopy vertices this close to an outer stand edge are lowered ...
@@ -380,13 +387,16 @@ def cell_box(ci, cj, half):
     return box(e0, n1 - CELL_M, e0 + CELL_M, n1)
 
 
-def build(trees, forests, no_forest, zground, half, report, chm=None):
+def build(trees, forests, no_forest, zground, half, report, chm=None, crown_bands=()):
     """trees: instance dicts (forest trees carry "fk": mix); forests: [(polygon, mix)];
     no_forest: geometry where no stand can be (roads, yards, buildings + clearance); zground(e, n) -> ground z.
     Returns {cell id: {"chunk": (ci, cj), "bbox": [e0, n0, e1, n1], "prims": [...], "tris": int, "trees": int}}
     and tags the trees of every HLOD cell with "fc". chm (ADR 0339): streetscape.forest_chm.Chm or None."""
     fh = bake_info()
     r2 = chm is not None and _r2()
+    crown_band = shapely.union_all([poly.buffer(1.6) for poly in crown_bands]) if crown_bands else None
+    if crown_band is not None:
+        shapely.prepare(crown_band)
     canopy_k = CHM_CANOPY_K if r2 else 0.80
     ft = [t for t in trees if t.get("fk")]
     if not ft or not forests:
@@ -492,6 +502,7 @@ def build(trees, forests, no_forest, zground, half, report, chm=None):
         piece = shapely.make_valid(piece.simplify(0.5))
         mix = max(fu, key=lambda m: shapely.intersection(fu[m], cb).area)
         edge_info = fh[mix]["edge"]
+        crown_cell = mix == "broadleaf" and crown_band is not None and crown_band.intersects(cb)
         Wt = fh[mix]["canopy"]["w_m"]
         prims = []
         # canopy
@@ -504,6 +515,10 @@ def build(trees, forests, no_forest, zground, half, report, chm=None):
         T2 = np.concatenate(T2)
         XY, inv = np.unique(np.round(T2.reshape(-1, 2), 3), axis=0, return_inverse=True)
         Z = canopy_z(XY, mix)
+        if crown_cell:
+            crown = shapely.contains_xy(crown_band, XY[:, 0], XY[:, 1])
+            ground = zground(XY[crown, 0], XY[crown, 1])
+            Z[crown] = ground + CROWN_BAND_SHEET_SCALE * (Z[crown] - ground)
         # ADR 0324: the canopy surface rolls off at a real stand edge (not at a cell border: the neighbour cell
         # continues it) - a cell seen from the side or from above was a box with a flat lid and vertical faces
         outer_b = piece.boundary.difference(cb.exterior.buffer(0.1))
@@ -593,6 +608,7 @@ def build(trees, forests, no_forest, zground, half, report, chm=None):
             hw *= np.array([tv[0] + (tv[1] - tv[0]) * _vnoise2(p[0], p[1], TOP_NOISE_M) for p in pts])
             if chm is not None:
                 hw *= np.array([1.0 + CHM_TOP_JITTER * (2.0 * _hash01(f"tj:{p[0]:.1f}:{p[1]:.1f}") - 1.0) for p in pts])
+            untrimmed = hw.copy() if crown_cell else None
             # ADR 0187: where the outer stand edge turns sharply (end of a belt, corner of a block) the wall steps
             # down, so a stand seen end-on does not finish in a full-height vertical cut ("theatre flat")
             if nseg >= 2:
@@ -619,16 +635,31 @@ def build(trees, forests, no_forest, zground, half, report, chm=None):
                 if closed:
                     hw[-1] = hw[0] = min(hw[0], hw[-1])
 
+            crown_segments = np.zeros(nseg, bool)
+            if crown_cell:
+                midpoints = (pts[:-1] + pts[1:]) / 2
+                crown_segments = shapely.contains_xy(crown_band, midpoints[:, 0], midpoints[:, 1])
             # strips of consecutive segments of the same class and facing share their vertices
             i = 0
             while i < nseg:
                 j = i
-                while j + 1 < nseg and inner[j + 1] == inner[i] and face[j + 1] == face[i]:
+                while (j + 1 < nseg and inner[j + 1] == inner[i] and face[j + 1] == face[i]
+                       and crown_segments[j + 1] == crown_segments[i]):
                     j += 1
                 idx = np.arange(i, j + 2)                      # point indices of the strip
                 # full height on inner borders too: from the road the inner wall IS the stand edge (the neighbour
                 # cell is drawn as trees); a cut wall showed the canopy above it as a smooth hill (v3.1 render r1)
-                wtop = zg[idx] + hw[idx]
+                heights = hw[idx]
+                v0, vm = 0.0, edge_v_main(edge_info)
+                if crown_segments[i]:
+                    v0, vm = CROWN_BAND_V
+                    # Preserve a corner drop without multiplying the two independent height variations.
+                    corner = np.clip(heights / untrimmed[idx], 0.78, 1.0)
+                    height_scale = (vm - v0) / (CROWN_BAND_TOP_V - v0)
+                    lo, hi = CROWN_BAND_VARIATION
+                    heights = np.array([h_local(p) * (lo + (hi - lo) * _vnoise2(*p, CROWN_BAND_NOISE_M, "crown"))
+                                        for p in pts[idx]]) * height_scale * corner
+                wtop = zg[idx] + heights
                 nrm = np.zeros((len(idx), 2))
                 nrm[:-1] += outw[i:j + 1]
                 nrm[1:] += outw[i:j + 1]
@@ -647,8 +678,8 @@ def build(trees, forests, no_forest, zground, half, report, chm=None):
                 us = u0 + s[idx] / Wt
                 if chm is not None:         # ADR 0339: the picture keeps its proportions (see CHM_U_SCALE)
                     us = u0 + s[idx] / (Wt * float(np.clip(np.median(hw[idx]) / edge_info["h_m"], *CHM_U_SCALE)))
-                vm = edge_v_main(edge_info)
-                UVw += [[u, 0.0] for u in us] + [[u, vm * (t - zg[p]) / hw[p]] for u, p, t in zip(us, idx, wtop)]
+                UVw += [[u, v0] for u in us] + [[u, v0 + (vm - v0) * (t - zg[p]) / h]
+                                                for u, p, t, h in zip(us, idx, wtop, heights)]
                 Nw += list(n3b) + list(n3t)
                 for m_ in range(k - 1):
                     b0, b1, t0, t1 = base + m_, base + m_ + 1, base + k + m_, base + k + m_ + 1
@@ -660,9 +691,9 @@ def build(trees, forests, no_forest, zground, half, report, chm=None):
                     # ADR 0324: back wall (see BACK_OFF_M)
                     qb = pts[idx] - nrm * BACK_OFF_M
                     zb_ = zground(qb[:, 0], qb[:, 1]) + edge_info["z0_m"]
-                    hb_ = hw[idx] * np.array([BACK_H[0] + (BACK_H[1] - BACK_H[0]) * _vnoise2(a[0], a[1], TOP_NOISE_M * 0.6, "b")
+                    hb_ = heights * np.array([BACK_H[0] + (BACK_H[1] - BACK_H[0]) * _vnoise2(a[0], a[1], TOP_NOISE_M * 0.6, "b")
                                               for a in qb])
-                    if chm is not None:     # ADR 0339: the back wall has the measured tops of its own line
+                    if chm is not None and not crown_segments[i]:
                         for kb, a in enumerate(qb):
                             hm = wall_h(a, edge_info, mix, measured_only=True)
                             if hm is not None:
@@ -672,7 +703,7 @@ def build(trees, forests, no_forest, zground, half, report, chm=None):
                     base = len(Vw)
                     Vw += [[a[0], a[1], z_] for a, z_ in zip(qb, zb_)] + [[a[0], a[1], z_ + h_] for a, z_, h_ in zip(qb, zb_, hb_)]
                     usb = us + 0.53
-                    UVw += [[u, 0.0] for u in usb] + [[u, vm] for u in usb]
+                    UVw += [[u, v0] for u in usb] + [[u, vm] for u in usb]
                     Nw += list(n3b) + list(n3t)
                     for m_ in range(k - 1):
                         b0, b1, t0, t1 = base + m_, base + m_ + 1, base + k + m_, base + k + m_ + 1
@@ -691,7 +722,7 @@ def build(trees, forests, no_forest, zground, half, report, chm=None):
                     base = len(Vw)
                     Vw += [[a[0], a[1], z_] for a, z_ in zip(q, zq)] + [[a[0], a[1], z_ + h_] for a, z_, h_ in zip(q, zq, hq)]
                     us2 = us + 0.37
-                    UVw += [[u, 1.0] for u in us2] + [[u, vm] for u in us2]
+                    UVw += [[u, 1.0] for u in us2] + [[u, edge_v_main(edge_info)] for u in us2]
                     Nw += list(n3b) + list(n3t)
                     for m_ in range(k - 1):
                         if not _skirt_keep(pts[idx[m_]], pts[idx[m_ + 1]]):

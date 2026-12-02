@@ -66,3 +66,22 @@ Status: przyjęty (scalony do main 2026-11-15, `33ee4f985`; status zaktualizowan
 - Ortofoto GUGiK z 2024-05-27 i przegląd s17 P10 wskazują pasy trawy i młode palikowane drzewa na przebudowanej alei. Wpis `tysiaclecia-staked-saplings` w C opisuje nieregularne nasadzenia na pasie rozdziału i wschodnim poboczu. Pozycje, wymiary, proporcje gatunków i rozstaw są `WORKING_VALUE`. Przebadanie odcinków P10-301–312 szacuje zagęszczenie na podstawie koron, wśród których mogą być również krzewy.
 - `tree_groups` z `form: kit` i `crown_model: staked` wykorzystuje młode korony ogrodowe i istniejący atlas `plot_kit`. Trzy drewniane paliki z poprzeczkami i wiązaniem są częścią tej samej siatki na High i Low. Plan nasadzeń przed meshowaniem uwzględnia jezdnię, utwardzenia, budynki, wyposażenie i pomosty. Pominięte pozycje są zapisywane w `staked_tree_plan`.
 - Zadrzewiona skarpa na północ od bloków ma już źródłowy poligon BDOT10k `2BE4B432-6B88-1BF0-E053-CC2BA8C0D140` i instancje drzewostanu. Widok obsługują także istniejące instancje kratowych słupów WN. Rozmieszczenie grup na Andersa opiera się na odczycie kadrów przy p26. Historyczna inwentaryzacja gatunków z 2011 r. opisuje dłuższy odcinek tej ulicy.
+
+## Dopisek B-017 · okap pasa 6BC0, sezon 25
+
+Punkt z s21 był zamknięty warunkowo. Płaszcz z ADR 0187 i warstwy ściany z ADR 0324 pomogły ogólnie, ale dla
+6BC0 nadal używany był pełny obraz krawędzi. Model koron z ADR 0339 dla C pozostał kandydatem. Reguła standardowego
+HLOD skaluje ścianę medianą wysokości drzew w sąsiedztwie i medianą całego wypieku. Górna krawędź obrazu
+wypada wtedy powyżej okapu, a dolne wiersze pokazują pnie.
+
+- `forest_stand.hlod_crown_band` uruchamia w poligonie 6BC0, po odjęciu prześwitów, kadrowanie ścian bocznych
+  i tylnych do V 0,34–0,60 istniejącej tekstury `forest_edge_broadleaf`. Wypiek ma p90 wierzchołków pikseli
+  kryjących na V 0,572 (alfa ≥ 0,5). Skala ściany odnosi ten wierzchołek do lokalnej wysokości drzew. Profil
+  moduluje się w oknie 11 m, ze współczynnikiem 0,77–1,18. Siatka czaszy w tym pasie schodzi do 0,64 swojej
+  wysokości nad gruntem, żeby nie wychodziła płaską krawędzią ponad karty. Te nastawy są WORKING_VALUE.
+- Dwie osobne topole mają wysokości 22,5 m i 18,5 m z maksimum swoich komórek 4 m z modelu C (NMPT − NMT).
+  Punkty leżą przy drodze na wschód od 6BC0. Zdjęcie i ortofoto pozwalają zestawić dwie wąskie korony, ale
+  wybór komórek odpowiadających tym samym pniom i gatunek pozostają WORKING_VALUE. Jawne `tree_groups` używają
+  istniejących prototypów z ADR 0308. Dzięki osobnym instancjom wierzchołki nie podnoszą siatki czaszy.
+- A/B offline wykorzystuje archiwalne instancje, teren oraz maskę odtworzoną z geometrii High. Dla 13 komórek
+  to 2134 → 2134 trójkąty i 26 → 26 prymitywów. Odbiór Unity High clear/overcast po ponownym eksporcie C.

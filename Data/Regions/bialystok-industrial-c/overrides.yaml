@@ -1072,8 +1072,18 @@ overrides:
     height_m: [6.5, 11.0]
     spacing_m: 4.5
     mix: {birch: 0.40, maple: 0.28, alder: 0.24, linden: 0.08}
-    # no `emergent`: a lone 14-19 m tree lifts the HLOD canopy into a tent (render 303305, build 1 of ADR 0170); the
-    # poplars of the photo stand in the roadside row, not in this stand
+    hlod_crown_band: true
+  - id: andersa-rail-viaduct-skyline-poplars
+    kind: tree_groups
+    species: {poplar: 1.0}
+    points_en: [[338, -654, 22.5], [318, -642, 18.5]]
+    reason: >-
+      B-017, Mapillary 454716650857984: two narrow crowns above the tree belt on the left of the Andersa viaduct.
+      Working stem positions are the 4 m cell centres of two separate high crowns outside 6BC0 on the GUGiK
+      orthophoto (2024-05-27) and the C candidate canopy height model (ADR 0339). Heights are the cell maxima.
+      These trees are individual instances so their crowns stay separate from the HLOD canopy surface.
+    confidence: medium
+    verify: match the two stems and species from the Andersa viaduct footway (WORKING_VALUE)
   # ---------------------------------------------------------------- gaps between carriageways (roads/gores.py, ADR 0077)
   # Rule: a gap between carriageways is a kerbed island only where OSM or the orthophoto shows one. OSM has no
   # area:highway / traffic_island objects in this tile, so places the GUGiK orthophoto (WMS HighResolution 0.08 m,

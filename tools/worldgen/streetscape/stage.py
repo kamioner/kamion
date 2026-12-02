@@ -490,13 +490,14 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     trees, forests = VG.place(src, origin, hf, zc, blocked, vrep, overrides, hard=mask | bmask, tree_rows=tree_rows,
                               field_plants_on=not str(rid).startswith("bialystok-"), chm=chm)
     forest_mix = vrep.pop("_forest_mix")
+    crown_bands = vrep.pop("_forest_crown_bands")
     forest_cleared = vrep.pop("_forest_cleared", [])
     rep["vegetation"] = vrep
     log("trees", vrep["trees"])
     # forest HLOD cells (canopy + edge walls) replacing far stands
     no_forest = shapely.union_all([roads_poly, bpoly] + [p["poly"] for p in paved] + [s_["poly"] for s_ in sites]).buffer(2.5)
     half = w.region["bbox"]["width_m"] / 2
-    hlod = FH.build(trees, forest_mix, no_forest, zground, half, vrep, chm=chm)
+    hlod = FH.build(trees, forest_mix, no_forest, zground, half, vrep, chm=chm, crown_bands=crown_bands)
     log("forest hlod", vrep["forest_hlod"])
     col = VG.ground_masks(src, origin, hf, dist, forests, forest_cleared, report=vrep)
     col = PLT.lawn_mask(col, plots["lawns"], hf, PV.rasterize_polys)     # no grit strip around the lawns (ADR 0114)

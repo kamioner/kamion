@@ -2,7 +2,9 @@
 spruce core. Synthetic inputs only (no region data)."""
 import numpy as np
 import pytest
+import shapely
 
+from streetscape import forest_hlod as FH
 from streetscape import plantings as PG
 from streetscape import plot_kit as PK
 from streetscape import plots as PLT
@@ -46,6 +48,31 @@ def test_broadleaf_stands_have_no_pine():
     src["bdot10k"]["OT_PTLZ_A"][0]["props"]["rodzaj"] = "zadrzewienie"      # no understorey (young pine) in this class
     trees, _, _ = _place(src, [])
     assert not [t for t in trees if t["p"] == "tree_pine" and t["src"] == "bdot:F1:0"]
+
+
+def test_crown_band_reuses_the_edge_batch_and_keeps_authored_poplars_separate():
+    src = _forest_src("F1:0", RING)
+    src["bdot10k"]["OT_PTLZ_A"][0]["props"].update(kategoria="liściasty", rodzaj="zadrzewienie")
+    stand = {"kind": "forest_stand", "id": "young", "target": {"bdot": "F1"}, "height_m": [6.5, 11.0]}
+    poplar = {"kind": "tree_groups", "id": "tall", "points_en": [[100, 100, 18.5]], "species": {"poplar": 1}}
+
+    def build(overrides):
+        trees, _, report = _place(src, overrides)
+        cells = FH.build(trees, report["_forest_mix"], shapely.Polygon(), lambda e, n: np.zeros_like(e),
+                         256, report, crown_bands=report["_forest_crown_bands"])
+        return trees, cells
+
+    _, before = build([stand])
+    trees, after = build([{**stand, "hlod_crown_band": True}, poplar])
+    assert before.keys() == after.keys()
+    for cell, old in before.items():
+        new = after[cell]
+        assert old["tris"] == new["tris"]
+        assert [p["mat"] for p in old["prims"]] == [p["mat"] for p in new["prims"]]
+        assert new["prims"][-1]["UV"][:, 1].min() == pytest.approx(FH.CROWN_BAND_V[0])
+    tall, = [t for t in trees if t["p"] == "tree_poplar"]
+    assert tall["v"] < VG.NVAR["poplar"] and tall["h"] == 18.5
+    assert "fc" not in tall and "fk" not in tall
 
 
 def test_thuja_wall_clears_the_fences():
