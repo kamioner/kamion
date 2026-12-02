@@ -1352,3 +1352,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-mistral-p2-s25 · poprawki
 - Dodano budżet DFS per relacja, liczniki rdzenia i marginesu NMT, diagnostykę brakujących wayów wykopu, OR sekcji dla skośnych szwów oraz deduplikację raportu (po 4 → 1). Dodano testy regresji i uzupełniono kontrakty.
 - Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests tests/gis/test_nmt_fallback.py tests/gis/test_seam_shear_knw.py tests/gis/test_dw669_cuttings.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+## codex-mistral-p2-s25 · testy
+- 162/162 PASS z czterema bramkami budżetowymi, navgraph, NMT rdzeń/margines, skośnym szwem i wykopami DW669. Pierwszą próbę Unity przerwano w fazie rozwiązywania pakietów przed importem sceny.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-mistral-p2-s25/porownanie.py` i ponowienie Unity High dla istniejących danych po uzupełnieniu cache.
