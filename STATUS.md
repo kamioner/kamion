@@ -1354,3 +1354,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce3-s25 · korekta po regresjach
 - Pierwsze testy: 86 PASS, 2 FAIL w regresjach modeli. Tolerancja numeryczna zachowuje limit 30% wysokości pasma. Krótkie odrosty najwyższych pięter obniżono, gdy zbliżają się do końca przewodnika małego drzewa.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b018-spruce3-s25/test-b018.ps1` i porównanie SHA-256 siatek sceny 6 m przed/po korekcie.
+
+## codex-b018-spruce3-s25 · przekazanie
+- Końcowe testy: 88 PASS w 102,54 s, w tym wszystkie cztery wskazane pliki bramek. Korekta małych drzew zachowała SHA-256 atlasu i dwóch siatek kontrolnych 6 m. Kopie 64 końcowych PNG zgodne SHA-256.
+- Następny krok lidera: `git diff --stat codex-b018-spruce2-s25..codex-b018-spruce3-s25`, potem baseline, regeneracja i odbiór WorldC według WYNIKI.md.
