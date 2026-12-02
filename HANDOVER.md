@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- 02.12 12:18 kontrola s25: fala 20 chain2 — dw669-wiadukt build_world (od 11:17); C: 100 GB; bez push.
 - 02.12 11:48 kontrola s25: fala 20 chain2 — kotwica dw669-wiadukt (od 11:17, ~1,5 h), potem 01/11/13 i final; C: 100 GB; bez push.
 - 02.12 11:18 kontrola s25: fala 20 chain2 — kotwica dw669-paderewskiego (od 10:59); C: 100 GB; bez push.
 - 02.12 10:48 kontrola s25: fala 20 prepare2 OK (10 min); chain2 znów przebudowuje kotwice (Krywlany od 10:35, potem paderewskiego, wiadukt ~1,5 h) i 01/11/13; potem final. C: 100 GB; bez push.
