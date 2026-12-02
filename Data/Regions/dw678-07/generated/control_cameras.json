@@ -1,0 +1,154 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0146",
+   "look_at": [
+    851.43,
+    -138.196,
+    142.46
+   ],
+   "note": "driver eye 2.5 m, control route s = 146 m of 2333 m (unnamed)",
+   "pos": [
+    900.879,
+    -104.178,
+    143.563
+   ],
+   "route_s_m": 145.81,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0437",
+   "look_at": [
+    606.753,
+    -296.863,
+    147.531
+   ],
+   "note": "driver eye 2.5 m, control route s = 437 m of 2333 m (unnamed)",
+   "pos": [
+    656.197,
+    -262.834,
+    148.568
+   ],
+   "route_s_m": 437.429,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0729",
+   "look_at": [
+    354.967,
+    -443.858,
+    143.448
+   ],
+   "note": "driver eye 2.5 m, control route s = 729 m of 2333 m (Białostocka)",
+   "pos": [
+    406.27,
+    -412.702,
+    144.992
+   ],
+   "route_s_m": 729.049,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1021",
+   "look_at": [
+    101.646,
+    -588.324,
+    139.035
+   ],
+   "note": "driver eye 2.5 m, control route s = 1021 m of 2333 m (Białostocka)",
+   "pos": [
+    152.949,
+    -557.168,
+    141.355
+   ],
+   "route_s_m": 1020.668,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1312",
+   "look_at": [
+    -151.75,
+    -732.659,
+    134.797
+   ],
+   "note": "driver eye 2.5 m, control route s = 1312 m of 2333 m (Białostocka)",
+   "pos": [
+    -100.402,
+    -701.576,
+    136.901
+   ],
+   "route_s_m": 1312.287,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1604",
+   "look_at": [
+    -407.783,
+    -871.13,
+    130.967
+   ],
+   "note": "driver eye 2.5 m, control route s = 1604 m of 2333 m (Białostocka)",
+   "pos": [
+    -353.695,
+    -846.1,
+    133.044
+   ],
+   "route_s_m": 1603.907,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1896",
+   "look_at": [
+    -695.614,
+    -855.614,
+    131.021
+   ],
+   "note": "driver eye 2.5 m, control route s = 1896 m of 2333 m (Białostocka)",
+   "pos": [
+    -637.762,
+    -870.345,
+    131.617
+   ],
+   "route_s_m": 1895.526,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s2187",
+   "look_at": [
+    -938.276,
+    -698.315,
+    130.988
+   ],
+   "note": "driver eye 2.5 m, control route s = 2187 m of 2333 m (Lipowa)",
+   "pos": [
+    -882.742,
+    -720.441,
+    131.274
+   ],
+   "route_s_m": 2187.146,
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 286.455,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dw678-07",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

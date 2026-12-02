@@ -1,0 +1,137 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0147",
+   "look_at": [
+    816.84,
+    -702.207,
+    128.31
+   ],
+   "note": "driver eye 2.5 m, control route s = 147 m of 2061 m (Lipowa)",
+   "pos": [
+    876.787,
+    -699.016,
+    130.662
+   ],
+   "route_s_m": 147.21,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0442",
+   "look_at": [
+    522.469,
+    -707.543,
+    123.542
+   ],
+   "note": "driver eye 2.5 m, control route s = 442 m of 2061 m (Lipowa)",
+   "pos": [
+    582.414,
+    -704.723,
+    125.315
+   ],
+   "route_s_m": 441.631,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0736",
+   "look_at": [
+    228.095,
+    -712.786,
+    121.687
+   ],
+   "note": "driver eye 2.5 m, control route s = 736 m of 2061 m (Lipowa)",
+   "pos": [
+    288.055,
+    -710.045,
+    123.383
+   ],
+   "route_s_m": 736.052,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1030",
+   "look_at": [
+    -66.277,
+    -718.135,
+    121.127
+   ],
+   "note": "driver eye 2.5 m, control route s = 1030 m of 2061 m (Lipowa)",
+   "pos": [
+    -6.317,
+    -715.396,
+    122.339
+   ],
+   "route_s_m": 1030.473,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1325",
+   "look_at": [
+    -357.415,
+    -677.985,
+    121.144
+   ],
+   "note": "driver eye 2.5 m, control route s = 1325 m of 2061 m (Lipowa)",
+   "pos": [
+    -297.973,
+    -686.302,
+    122.405
+   ],
+   "route_s_m": 1324.894,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1619",
+   "look_at": [
+    -647.691,
+    -628.753,
+    120.937
+   ],
+   "note": "driver eye 2.5 m, control route s = 1619 m of 2061 m (Lipowa)",
+   "pos": [
+    -588.257,
+    -637.147,
+    122.307
+   ],
+   "route_s_m": 1619.314,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1914",
+   "look_at": [
+    -938.006,
+    -579.755,
+    120.989
+   ],
+   "note": "driver eye 2.5 m, control route s = 1914 m of 2061 m (Lipowa)",
+   "pos": [
+    -878.568,
+    -588.112,
+    122.216
+   ],
+   "route_s_m": 1913.735,
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 269.872,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dw678-08",
+ "schema": "truck-sim-pl/control-cameras/1"
+}

@@ -1,0 +1,169 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0149",
+   "look_at": [
+    817.532,
+    -530.398,
+    121.397
+   ],
+   "note": "driver eye 2.5 m, control route s = 149 m of 2091 m (Lipowa)",
+   "pos": [
+    876.969,
+    -538.755,
+    122.202
+   ],
+   "route_s_m": 149.388,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0448",
+   "look_at": [
+    522.936,
+    -480.589,
+    123.283
+   ],
+   "note": "driver eye 2.5 m, control route s = 448 m of 2091 m (Lipowa)",
+   "pos": [
+    582.367,
+    -489.001,
+    124.17
+   ],
+   "route_s_m": 448.164,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0747",
+   "look_at": [
+    228.408,
+    -430.385,
+    122.51
+   ],
+   "note": "driver eye 2.5 m, control route s = 747 m of 2091 m (Lipowa)",
+   "pos": [
+    287.824,
+    -438.904,
+    123.881
+   ],
+   "route_s_m": 746.94,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1046",
+   "look_at": [
+    -66.179,
+    -380.534,
+    122.549
+   ],
+   "note": "driver eye 2.5 m, control route s = 1046 m of 2091 m (unnamed)",
+   "pos": [
+    -6.7,
+    -388.648,
+    124.187
+   ],
+   "route_s_m": 1045.717,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1344",
+   "look_at": [
+    -360.915,
+    -331.566,
+    125.09
+   ],
+   "note": "driver eye 2.5 m, control route s = 1344 m of 2091 m (unnamed)",
+   "pos": [
+    -301.455,
+    -339.757,
+    125.133
+   ],
+   "route_s_m": 1344.493,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1643",
+   "look_at": [
+    -653.567,
+    -363.041,
+    131.23
+   ],
+   "note": "driver eye 2.5 m, control route s = 1643 m of 2091 m (unnamed)",
+   "pos": [
+    -596.777,
+    -343.61,
+    131.31
+   ],
+   "route_s_m": 1643.269,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1942",
+   "look_at": [
+    -938.751,
+    -452.13,
+    130.354
+   ],
+   "note": "driver eye 2.5 m, control route s = 1942 m of 2091 m (unnamed)",
+   "pos": [
+    -881.979,
+    -432.644,
+    132.215
+   ],
+   "route_s_m": 1942.045,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 58.0,
+   "id": "bokiny_cab_east",
+   "look_at": [
+    295.252,
+    -443.521,
+    121.662
+   ],
+   "note": "photo match narew_01_most_dw678_poklad (heading 99.73 deg: west end of OSM w87573970 looking east; driver-height framing)",
+   "pos": [
+    196.69,
+    -426.62,
+    124.281
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 48.0,
+   "id": "bokiny_south_bank",
+   "look_at": [
+    290.706,
+    -426.811,
+    123.971
+   ],
+   "note": "place camera: southern floodplain, bridge bearings and shared path in view",
+   "pos": [
+    278.0,
+    -526.0,
+    118.73
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 271.715,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dw678-09",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
