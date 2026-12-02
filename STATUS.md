@@ -1394,3 +1394,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Budżet geometrii U-4a przeszedł. Ten sam test wykrył współrzędną UV poniżej zera o około 1e-16 po zaokrągleniu naroży. Dodano ograniczenie do zakresu atlasu.
 - Następny krok: ponowić zestaw pytest z wpisu „generator”, potem wykonać eksport offline i spis kafli.
+
+## codex-b001-signs-s25 · przekazanie
+
+- 151 testów zaliczonych, w tym cztery wymagane bramki budżetowe. Obejrzano cztery kadry Blender clear i overcast. U-4a 28/16 → 38/32 trójkątów, jeden materiał. Geometria do redo w 38 kaflach z odczytanych danych, U-4a w C w chunku 3_4.
+- Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b001-signs-s25/WYNIKI.md'` i odbiór High po odtworzeniu C.
