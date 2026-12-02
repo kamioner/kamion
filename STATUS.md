@@ -1235,3 +1235,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-wt-ext-drive-s25 · odbiór
 - Próby C:/D:/E: PASS. Cztery bramki GIS dały 69 PASS w 108,78 s. Obejrzano cztery archiwalne kadry High clear/overcast przed i po fali 19. Świeży WorldC ma status UNVERIFIED, ponieważ scena nie jest dostępna w tym worktree.
 - Następny krok lidera po integracji: `$env:KAMION_WT_DRIVE = 'E'` przed `pwsh scripts/cli-jobs/start-job.ps1 -Name <nazwa> -Tool codex`. Dowody w `artifacts/codex-wt-ext-drive-s25/WYNIKI.md`.
+
+## codex-rigid-tests-s25 · wznowienie i pomiar bazowy
+- Na HEAD 1a93accc5 odtworzono 5 porażek, 18 testów przeszło. Szew ADR 0231 jest już zgodny z CSV etapu 3 po 7ae72c00c.
+- Rejestr ma 151 regionów, w tym 28 wielopowiatowych i 15 z wodą. Migawka budżetu ADR 0278 zawiera dokładnie ID historycznego pola built.
+- Następny krok po korektach: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/map_plan_0278.py`.
