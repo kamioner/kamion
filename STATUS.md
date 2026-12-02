@@ -1380,3 +1380,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b016-towerlod-s25/export_tower.py aktualny` i render obu poziomów.
 - Krok 2. Porównano oba LOD-y w Blenderze (clear/overcast, trzy kamery) i zweryfikowano ich UV. NW: 6 grup × 11 pięter. Szczyty: SW 10 i NE 11 okien z wariantem 2 w obu LOD-ach. Testy GIS: 107 passed.
 - Następny krok: `git diff --check 740699dde` i zapisać WYNIKI.md z instrukcją kontroli po imporcie.
+- Krok 3. PASS offline po audycie B-016. Zapisano WYNIKI.md oraz 12 obejrzanych zestawień w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b016-towerlod-s25/`. Kod i generowane kafle pozostawiono na stanie bazowym.
+- Następny krok dla lidera po redo rundy 2 (region `bialystok-industrial-c`, chunk `6_6`): `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b016-towerlod-s25/UNITY-QA.md`.
