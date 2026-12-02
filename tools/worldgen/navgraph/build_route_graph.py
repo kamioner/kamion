@@ -121,6 +121,22 @@ def osm_attr(e: dict, key: str):
     return attr(e, key) if attr_src(e, key) == "osm" else None
 
 
+def legal_limit_attr(e: dict, key: str):
+    """Only tagged or explicitly authored regulatory limits enter KRTG."""
+    return attr(e, key) if attr_src(e, key) in ("osm", "authored_override") else None
+
+
+def edge_maxweight_t(e: dict):
+    """Authority first, then prefer the HGV-specific tag within one source."""
+    for source in ("authored_override", "osm"):
+        for key in ("maxweight:hgv", "maxweight"):
+            if attr_src(e, key) == source:
+                weight = parse_weight_t(attr(e, key))
+                if weight is not None or source == "authored_override":
+                    return weight
+    return None
+
+
 def edge_lanes(e: dict, oneway: bool, reversed_way: bool):
     """(fwdMasks, bwdMasks) for the stored edge direction (fwd = from -> to after any oneway=-1 reversal).
 
@@ -459,6 +475,7 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
     edges = []
     skipped = 0
     cond_unparsed: list = []
+    truck_access_unverified: list = []
     for e in sorted(graph["edges"], key=lambda e: e["id"]):
         hw = attr(e, "highway", "service")
         cls = CLASS.get(hw)
@@ -487,12 +504,16 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
         fwd_lanes, bwd_lanes = edge_lanes(e, bool(flags & F_ONEWAY), ow == "-1")
         access = str(attr(e, "access", "") or "")
         hgv = str(attr(e, "hgv", "") or "")
-        if access in NO_TRUCK_ACCESS or hgv == "no" or attr(e, "service") == "emergency_access":
+        goods = attr(e, "goods")
+        # A delivery exception inferred from OSM must not reopen an authored HGV ban or a general closure.
+        delivery_exception = hgv == "no" and goods == "delivery" and attr_src(e, "hgv") != "authored_override"
+        hard_closure = access in NO_TRUCK_ACCESS or attr(e, "service") == "emergency_access"
+        if hard_closure or (hgv == "no" and not delivery_exception):
             flags |= F_NO_TRUCK
         elif access in RESTRICTED_ACCESS or attr(e, "service") == "driveway":
             flags |= F_RESTRICTED
-        if hgv == "destination":
-            flags |= F_HGV_DESTINATION   # trucks may enter only to reach a destination on this edge
+        if hgv == "destination" or (delivery_exception and not hard_closure):
+            flags |= F_HGV_DESTINATION   # strict cargo requires a delivery on this edge
         if hw.endswith("_link"):
             flags |= F_LINK
         ms = attr(e, "maxspeed", 0) or 0
@@ -507,16 +528,16 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
                 flags |= F_HGV_TIMED
             else:
                 cond_unparsed.append((e["id"], str(cond)))
-        mw = parse_weight_t(osm_attr(e, "maxweight:hgv"))
-        if mw is None:
-            mw = parse_weight_t(osm_attr(e, "maxweight"))
+        mw = edge_maxweight_t(e)
+        if hgv == "no" and (delivery_exception or mw is not None):
+            truck_access_unverified.append((e["id"], hgv, goods, mw))
         length = round(polyline_length(geom_pts), 3)   # A* cost: OSM polyline length, not the shifted axis length
         edges.append({
             "id": e["id"], "osm_way": e.get("osm_way"), "from": a, "to": b, "length": length, "class": cls,
             "flags": flags, "name": name_id(attr(e, "name", "") or ""), "maxspeed": max(0, min(255, ms)),
             "maxspeed_src": ms_src, "pts": pts, "lanes": (fwd_lanes, bwd_lanes),
             "maxweight_c": to_c(mw, 100.0), "maxaxleload_c": to_c(parse_weight_t(fixed_attr(tag_fixes, e, "maxaxleload", osm_attr(e, "maxaxleload"))), 100.0),
-            "maxheight_cm": to_c(parse_length_m(osm_attr(e, "maxheight")), 100.0),
+            "maxheight_cm": to_c(parse_length_m(legal_limit_attr(e, "maxheight")), 100.0),
             "maxlength_cm": to_c(parse_length_m(osm_attr(e, "maxlength")), 100.0),
         })
 
@@ -554,7 +575,8 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
             unmapped.append(r.get("id"))
     restr = sorted(set(restr))
     t = {"names": names, "nodes": nodes, "edges": edges, "restrictions": restr, "unmapped_restrictions": unmapped,
-         "skipped_edges": skipped, "hgv_conditional_unparsed": cond_unparsed, "closed_edges": dropped}
+         "skipped_edges": skipped, "hgv_conditional_unparsed": cond_unparsed, "closed_edges": dropped,
+         "truck_access_unverified": truck_access_unverified}
     t["reachability"] = mark_reachability(t)
     return t
 
@@ -978,6 +1000,8 @@ def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None
         for eid, val in t["hgv_conditional_unparsed"]:
             print(f"  UNPARSED hgv:conditional {eid}: {val!r}")
     r = t["reachability"]
+    for eid, hgv, goods, weight_t in t["truck_access_unverified"]:
+        print(f"  UNVERIFIED truck access {eid}: hgv={hgv}, goods={goods}, maxweight_t={weight_t}")
     print(f"reachability: {r['components']} strongly connected components (directed, one-way respected); "
           f"main component {r['main_nodes']} nodes / {r['main_edges']} edges; "
           f"off-reach (not drivable to from the main component) {r['off_nodes']} nodes / {r['off_edges']} edges "

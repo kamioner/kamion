@@ -153,15 +153,18 @@ def test_region_limit_tag_counts():
     assert n_axle in (0, 89), n_axle
     assert counts == {"maxweight": 0, "maxweight:hgv": 0, "maxheight": 2, "maxlength": 0, "hgv:conditional": 0}
     assert hgv_vals == {"no": 6} and mh_vals == {"default": 2}
-    # In the built graph: hgv=no (and access=no / emergency_access) -> F_NO_TRUCK, maxheight=default -> no limit
-    # stored, no hgv=destination.
+    # B-009: regenerated graphs carry goods=delivery on Bitwy Białostockiej.
     def attrv(e, k):
         a = e.get("attrs", {}).get(k)
         return a.get("v") if isinstance(a, dict) else None
-    expect_no_truck = sum(1 for e in graph["edges"]
-                          if attrv(e, "access") == "no" or attrv(e, "hgv") == "no" or attrv(e, "service") == "emergency_access")
+    def hard_closure(e):
+        return attrv(e, "access") == "no" or attrv(e, "service") == "emergency_access"
+    expect_no_truck = sum(hard_closure(e) or (attrv(e, "hgv") == "no" and attrv(e, "goods") != "delivery")
+                          for e in graph["edges"])
+    expect_delivery = sum(not hard_closure(e) and attrv(e, "hgv") == "no" and attrv(e, "goods") == "delivery"
+                          for e in graph["edges"])
     assert sum(1 for e in t["edges"] if e["flags"] & brg.F_NO_TRUCK) == expect_no_truck
-    assert sum(1 for e in t["edges"] if e["flags"] & brg.F_HGV_DESTINATION) == 0
+    assert sum(1 for e in t["edges"] if e["flags"] & brg.F_HGV_DESTINATION) == expect_delivery
     assert all(e["maxweight_c"] == 0 and e["maxheight_cm"] == 0 and e["maxlength_cm"] == 0 for e in t["edges"])
     axle = [e["maxaxleload_c"] for e in t["edges"] if e["maxaxleload_c"]]
     assert len(axle) == n_axle and set(axle) <= {1150}, "maxaxleload=11.5 == the truck's parameter: no route effect"

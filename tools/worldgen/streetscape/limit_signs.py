@@ -3,7 +3,7 @@
 Rule: every run of a chain on a structure (`bridge` / `tunnel` edge) whose graph edge carries `maxheight` and / or
 `maxweight:hgv` (else `maxweight`) gets one post per direction of travel, BEFORE_M before the structure, on the right,
 facing the traffic: B-16_<m> on top (Z1 pkt 3.2.17 "zakaz wjazdu pojazdów o wysokości ponad ... m"), B-18_<t> below
-(pkt 3.2.19). Values are the OSM values of the edge (same parsers as the GPS graph, navgraph.build_route_graph), so
+(pkt 3.2.19). Values are the sourced limits of the edge (same selection as in navgraph.build_route_graph), so
 the sign, the GPS warning and the cab warning read one source.
 
 Scope on purpose: structures only. A `maxweight` on an ordinary street (e.g. the 6 t / 12 t streets of Tykocin) is
@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from navgraph.build_route_graph import parse_length_m, parse_weight_t
+from navgraph.build_route_graph import edge_maxweight_t, legal_limit_attr, parse_length_m
 
 from . import built_up as BU
 
@@ -43,11 +43,8 @@ def edge_limits(attrs):
     """(height m | None, weight t | None) of a graph edge on a structure, else (None, None)."""
     if not (_v(attrs, "bridge") or _v(attrs, "tunnel")):
         return None, None
-    h = parse_length_m(_v(attrs, "maxheight"))
-    w = parse_weight_t(_v(attrs, "maxweight:hgv"))
-    if w is None:
-        w = parse_weight_t(_v(attrs, "maxweight"))
-    return h, w
+    edge = {"attrs": attrs}
+    return parse_length_m(legal_limit_attr(edge, "maxheight")), edge_maxweight_t(edge)
 
 
 def plates_for(h, w):

@@ -25,6 +25,8 @@ Pliki: `manifest.csv` (29 pozycji), `sources.md`, `files/` (uchwała LI/794/18 P
 
 ## Najważniejsze ustalenia
 
+Korekta B-009 (Dz.U. 2019 poz. 2310 § 21). B-20 oznacza STOP i obowiązek ustąpienia pierwszeństwa. Ograniczenia wysokości, masy rzeczywistej i nacisku osi oznaczają odpowiednio B-16, B-18 i B-19 (§ 20). Według § 80 Dz.U. 2022 poz. 1518 minimum projektowe skrajni drogi wynosi 5,00 m dla A/S i 4,50 m dla pozostałych klas. Wartość 4,0 m w PoRD odnosi się do wysokości pojazdu z ładunkiem. [Znaki drogowe](https://eli.gov.pl/api/acts/DU/2019/2310/text.html) · [Przepisy techniczno-budowlane](https://eli.gov.pl/api/acts/DU/2022/1518/text.html)
+
 1. **Dojlidy (DK19 stary przebieg)**: zakaz > 3,5 t na ul. Dojlidy Fabryczne i ks. Suchowolca; tranzyt przeniesiony na Kuronia – Dywizjonu 303 – Ciołkowskiego (komunikaty UM 2025-11-19, 2025-12-01). OSM ma `maxweight=3.5` + `hgv=no` na 10 + 5 way, kończąc dokładnie na węźle Plażowa/Kuronia. **Zgodne**. Zastrzeżenia: zakres słowny w źródłach się rozjeżdża (Meyera–Plażowa vs Plażowa–Ciołkowskiego), wyjątki dostaw nieznane, `hgv=no` blokuje dostawy.
 2. **Mickiewicza (Kuronia–Ciołkowskiego) > 8 t**: nowość listopada 2025 (Radio JARD). OSM `maxweight=8` na 14 way od węzła Kuronia do węzła Ciołkowskiego, 2 krótkie way bez tagu. **Zgodne**.
 3. **Plan 2018 UM (s. 23 uchwały LI/794/18)**: miasto ma zhierarchizowane klasy tonażowe: 3,5 t (żółte, śródmieście), 12 t (zielone, większość ulic osiedlowych i miejskich), 40 t dla wszystkich (czerwone: Andersa, Maczka, Ciołkowskiego, Wasilkowska, Suchowolca/Dojlidy Fabryczne wtedy), 40 t z zaopatrzeniem (czerwone przerywane). W OSM praktycznie **brakuje** klas 12 t i strefy 3,5 t w centrum (**BRAK**). Plan jest z 2018 i część ulic zaostrzono po nim (Dojlidy, Mickiewicza), więc nie traktować go jako stanu aktualnego.
@@ -42,7 +44,7 @@ Pliki: `manifest.csv` (29 pozycji), `sources.md`, `files/` (uchwała LI/794/18 P
 | 1 | G10-001/002 Dojlidy Fabryczne i Suchowolca > 3,5 t | zgodne z OSM; wzorcowy override: wyjątek dostaw UNVERIFIED |
 | 2 | G10-005 Mickiewicza 8 t (Kuronia–Ciołkowskiego) | zgodne z OSM |
 | 3 | G10-004 trasa Kuronia–Dywizjonu 303–Ciołkowskiego | w OSM bez wskazania; dodać preferencję routingu (authored) |
-| 4 | G10-013 Rondo Putry i wiadukty Andersa `maxheight=default` | brak znaku; skrajnia UNVERIFIED, ustawowo 4,0 m |
+| 4 | G10-013 Rondo Putry i wiadukty Andersa `maxheight=default` | brak potwierdzonego znaku B-16, skrajnia rzeczywista UNVERIFIED, minimum projektowe 4,50 m |
 | 5 | G10-012 `maxaxleload=11.5` na 83 way kafla | luka potoku (roadgraph whitelist); dziś bez skutku |
 | 6 | G10-014 Bitwy Białostockiej `hgv=no` | OSM-only, w kaflu, ryzyko fałszywej blokady |
 | 7 | G10-015 Sokólska `hgv=no` | OSM-only, w kaflu |

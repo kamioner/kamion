@@ -38,7 +38,7 @@ BBOX_WGS84 = (22.19, 52.96, 23.65, 53.66)
 ROAD_TAGS = (
     "highway", "name", "ref", "lanes", "lanes:forward", "lanes:backward", "maxspeed",
     "turn:lanes", "turn:lanes:forward", "turn:lanes:backward", "oneway", "junction",
-    "surface", "bridge", "tunnel", "layer", "maxweight", "maxheight", "hgv", "access",
+    "surface", "bridge", "tunnel", "layer", "maxweight", "maxheight", "hgv", "goods", "toll:hgv", "access",
     "width", "sidewalk", "lit", "destination", "destination:ref", "int_ref", "service",
     # ADR 0164: truck limits (kept in sync with roadgraph.TRUCK_LIMIT_TAGS)
     "maxaxleload", "maxlength", "maxweight:hgv", "hgv:conditional", "maxgvweightrating:hgv",

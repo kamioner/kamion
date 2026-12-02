@@ -1306,3 +1306,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b009-clearance-s25 · audyt
 - ADR 0164 i 0307 obsługują liczbowe `maxheight` w KRTG i B-16 na konstrukcjach. Graf nie zapisuje skrajni projektowej ani `goods`/`toll:hgv`. KRTG v3 na `codex-gen-integration2-s25` zachowuje pole `maxheight_cm` i ma komplet zajętych bitów flag.
 - Następny krok: `Get-Content Data/Overrides/osm_tag_fixes.yaml; rg -n 'CLEARANCE_BY_CLASS|def road_class' tools/worldgen/roads/standards.py`.
+
+## codex-b009-clearance-s25 · generator
+- Dodano skrajnię projektową § 80, rozstrzyganie zakazu HGV i dostaw, źródła limitu oraz e-TOLL w grafie. Ewidencja S8 obejmuje 329 płatnych i 4 bezpłatne ways jezdni głównej w PBF. KRTG zachowuje dotychczasowe pole wysokości.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_truck_clearance_b009.py tests/gis/test_limit_signs_0307.py tools/worldgen/navgraph/tests`.

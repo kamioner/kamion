@@ -290,7 +290,7 @@ def main() -> None:
     authored_speeds = roadgraph.load_authored_speeds()
     graph = roadgraph.build(layers["roads"], layers["points"], region.bbox, bdot_roads=bdot_roads,
                             drop_service=gf.get("drop_service", ()), drop_ways=gf.get("drop_osm_ways", ()),
-                            authored_speeds=authored_speeds)
+                            authored_speeds=authored_speeds, authored_truck_access=roadgraph.load_authored_truck_access())
     def road_footprints():
         from roads.network import edge_section
         # Include roads on the far side of the plan margin, before clipping the final tile.
