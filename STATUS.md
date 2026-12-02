@@ -1289,3 +1289,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b003-barriers-s25 · rozpoznanie
 - ADR 0159 i 0169 wdrożone. Importer rozwiązuje konflikty zapór, oba testy GIS mają zwykłe asercje, a niezależny przegląd s17 potwierdza usunięcie nakładek edge-west.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_barrier_ends.py tests/gis/test_barriers_0159.py`.
+
+## codex-b003-barriers-s25 · przekazanie
+- 89 testów zielonych. Audyt aktualnego `streetscape_qa.json` potwierdza 0 wolnych końców i 0 nakładek prowadnic. Obejrzano zachowane kadry High clear i overcast fali 15. B-003 już wdrożone, lista redo pusta.
+- Następny krok lidera: `Get-Content artifacts/codex-b003-barriers-s25/WYNIKI.md` i zamknięcie B-003 po sprawdzeniu dowodów. Komenda kontrolnego renderu jest w raporcie.
