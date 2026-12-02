@@ -1322,3 +1322,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b021-arrows-s25 · kontrola zakresu
 - Produkcyjny etap oznakowania w pamięci zbudował 3 P-8 i P-14, razem 125 trójkątów. Nowa strefa szklenia ma niższe pierwszeństwo niż istniejące strefy, żeby zachować ich wysokość i materiał. Regresja sprawdza część wspólną.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b021-arrows-s25/audit.py`, następnie render Blender i oględziny PNG.
+
+## codex-b021-arrows-s25 · bramki GIS
+- 75/75 testów przeszło, w tym 2 regresje B-021 i wszystkie cztery wskazane zestawy budżetowe.
+- Następny krok: `blender -b -t 4 --python-exit-code 1 --python artifacts/codex-b021-arrows-s25/render.py -- after` po odświeżeniu geometrii przez audit.py. Obejrzeć clear i overcast.
