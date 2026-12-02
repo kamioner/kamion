@@ -1,10 +1,12 @@
 # Rozbudowa świata — nowe drogi
 
-Obecna sieć ma **54 kafle**. Każdy kwadrat na mapie to fragment świata o boku około 2 km. W sześciu kolejnych etapach zaplanowano **96 nowych kafli**, co da łącznie **150**. Najpierw kierowca dostanie dwie trasy z zachodniego Białegostoku, później dłuższe kursy do Grajewa i Korycina.
+Punktem wyjścia są **54 kafle**. Każdy kwadrat na mapie to fragment świata o boku około 2 km. Etapy 1–6 dodają w planie **96 kafli**, a etapy 7–9 kolejne **46**. Po zbudowaniu wszystkich dziewięciu etapów sieć ma liczyć **196 kafli**. [Stan na 2 grudnia](STAN-02-12.md)
 
 ![Szare kafle pokazują obecną sieć wokół Białegostoku. Sześć kolorów wskazuje kierunki rozbudowy opisane w tabeli.](nowe-drogi.png)
 
-**Stan przygotowań.** Dla wszystkich sześciu etapów są już plany tras, dane wysokościowe i zdjęcia lotnicze. Numer fali oznacza partię budowy mapy. Zaproponowane zlecenia będzie można uruchomić po sprawdzeniu przejazdu trasą, wjazdu na plac i miejsca do zawracania.
+## Etapy 1–6
+
+Dla tych etapów są już plany tras, dane wysokościowe i zdjęcia lotnicze. Numer fali oznacza partię budowy mapy. Zaproponowane zlecenia będzie można uruchomić po sprawdzeniu przejazdu trasą, wjazdu na plac i miejsca do zawracania.
 
 | Etap / fala | Trasa i długość | Nowe kafle | Co zyska kierowca i na co uważać | Czas budowy¹ |
 |---|---|---:|---|---:|
@@ -19,17 +21,38 @@ Obecna sieć ma **54 kafle**. Każdy kwadrat na mapie to fragment świata o boku
 
 [Plany tras i pomiary](../../Data/Plans/) · [Ograniczenia mostu w Tykocinie](../adr/0307-most-tykocin-znaki-b16-b18-ostrzezenie-gps-hud.md)
 
-## Propozycje dalej
+## Etapy 7–9
 
-![Zielony łącznik domyka trasę z S8 na DK65. Kolejne trasy prowadzą do Zambrowa i Sokółki. Przerywana linia prowadzi do Bielska Podlaskiego.](kolejne-drogi.png)
+Plany są scalone. Budowa ma iść po kolei, od fali **25** przez **26** do **27**. Długości zmierzono po osiach dróg w danych OpenStreetMap, od początku do końca planowanego przejazdu. Przejezdność w grze, wjazdy na place i ograniczenia dla ciężarówek wymagają jeszcze sprawdzenia. Czas budowy fal 25–27 jest `UNVERIFIED`.
 
-| Etap | Gdzie pojedziemy | Co trzeba przygotować |
-|---|---|---|
-| **7** | **S19 z S8 do Krynic**, ok. 13 km z łącznicami. Krótszy dojazd z zachodnich magazynów na drogę do Knyszyna i Grajewa. | Dwa nowe kafle. W Dobrzyniewie trzeba odtworzyć otwarte już jezdnie i sprawdzić styk ze starą drogą. |
-| **8** | **S8 z Jeżewa do Zambrowa**, ok. 36 km. Dłuższy kurs z paletami do zakładu lub magazynu. | 23 nowe kafle. Sprawdzić ciągłość obu jezdni na mostach oraz wjazd na plac dostawy. |
-| **9** | **DK19 z Wasilkowa do Sokółki**, ok. 32 km. Dostawa do zakładu albo przeładunek w pobliżu kolei. | 21 nowych kafli. Sprawdzić wiadukt, przejazdy kolejowe i bramę dostawy. |
-| **Rezerwa** | **Dojlidy – Zabłudów – Bielsk Podlaski**, ok. 50 km i 32 nowe kafle. Dojazd do obwodnicy Bielska. | Tranzyt powyżej 3,5 t omija stary przejazd przez Dojlidy ulicą Kuronia. Przed dodaniem kursu trzeba potwierdzić oznakowanie i nośność mostu na Narwi. |
+### Etap 7 · fala 25 · S19 Białystok Zachód–Krynice
 
-Jeśli aktualizacja Dobrzyniewa poczeka, można zacząć od S8 do Zambrowa. Dla wszystkich czterech tras Geoportal wskazuje dostępne dane terenu i zdjęcia lotnicze. Dane z okolic budowy S19 są starsze od otwarcia nowych jezdni.
+**13,34 km do Krynic, 12,80 km w stronę S8 · 2 nowe kafle.** Kierowca pojedzie z S8 przez Jeroniki i nowe jezdnie w Dobrzyniewie do DK65. To krótszy dojazd z zachodniego Białegostoku w stronę Knyszyna i Grajewa.
+
+Zdjęcia lotnicze i dane terenu są sprzed otwarcia S19. Trzeba sprawdzić wysokość jezdni i przebieg pasów, przejechać krótką łącznicą w Jeronikach oraz potwierdzić, że nadal działa stara trasa przez Fasty. [Plan etapu 7](../../Data/Plans/d67-etap7/PLAN.md) · [Decyzja o otwarciu jezdni w grze](../adr/0357-etap7-otwarcie-s19.md)
+
+![S19 między S8 a DK65, z dwoma nowymi kaflami i zaznaczoną łącznicą w Jeronikach.](mapa-etap7.png)
+
+### Etap 8 · fala 26 · S8 Jeżewo–Zambrów
+
+**36,15 km w każdą stronę · 23 nowe kafle.** Z Jeżewa kierowca pojedzie dwujezdniową S8 do wschodniego wjazdu do Zambrowa. Na trasie minie wiadukt nad koleją i most nad Dębem. Plan zakłada kurs z paletami. Miejsce postoju i brama dostawy są do ustalenia.
+
+Granice kafli przecinają oba pomosty nad koleją i nad Dębem. Trzeba obejrzeć te miejsca z wczytanymi sąsiednimi kaflami, sprawdzić ciągłość obu jezdni i zachować dotychczasowe połączenie z DW671 w Jeżewie. [Plan etapu 8](../../Data/Plans/d67-etap8/PLAN.md)
+
+![S8 z Jeżewa do Zambrowa. Dolny rysunek pokazuje przecięcia pomostów z granicami kafli.](mapa-etap8.png)
+
+### Etap 9 · fala 27 · DK19 Wasilków–Sokółka
+
+**32,28 km do Sokółki, 32,27 km w powrocie · 21 nowych kafli.** Kierowca pojedzie przez Czarną Białostocką, Sokołdę i Kamionkę do ul. Grodzieńskiej w Sokółce. Plan przewiduje dostawę palet lub przeładunek przy kolei. Wjazd ciężarówki na plac wymaga potwierdzenia.
+
+Najpierw próba na trzech nowych kaflach przy Wasilkowie. Na wiadukcie przeciętym granicą kafli trzeba sprawdzić ciągłość jezdni i upewnić się, że pod pomostem nie powstanie dodatkowa podpora. Dalej do odbioru są przejazdy kolejowe i dojazd do dostawy. [Plan etapu 9](../../Data/Plans/d67-etap9/PLAN.md)
+
+![DK19 przez Czarną Białostocką do Sokółki, z zaznaczonym wiaduktem i krótkim odcinkiem w narożniku kafla 20.](mapa-etap9.png)
+
+Dane map etapów 7–9 © OpenStreetMap contributors, ODbL 1.0.
+
+## Trasa w rezerwie
+
+**Dojlidy–Zabłudów–Bielsk Podlaski, ok. 50 km i 32 nowe kafle.** Plan prowadzi do obwodnicy Bielska. Tranzyt powyżej 3,5 t omija stary przejazd przez Dojlidy ulicą Kuronia. Przed dodaniem kursu trzeba potwierdzić oznakowanie i nośność mostu na Narwi.
 
 [Pomiar, źródła i szkic kolejki](../../Data/Plans/d67-etap7-propozycje/PROPOZYCJE.md)
