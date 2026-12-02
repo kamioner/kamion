@@ -68,3 +68,21 @@ promienia kamer w r2, `auto-r1/` = stan r1).
   zaczyna się wyładowywać (> 700 m z tyłu, promień 400 + histereza 300 m). Możliwa poprawka w grze (osobny ADR):
   renderer zamknięcia ukryty, gdy sąsiad jest w drodze (Loading/Activating) i pojazd > ~250 m od szlabanu; collider zostaje.
   Nie wdrożone — wymaga pomiaru, czy w ogóle jest zauważalne.
+
+## Dopisek z fali 20 — prześwit kamer
+
+Dla kafli korzystających z ogólnego generatora cztery kamery `edge-*` powstają z przecięć sieci dróg z granicą własnego
+kafla. Na krawędzi bez odpowiedniej drogi generator szuka prześwitu wzdłuż szwu. Sprawdza wysokość terenu po konformowaniu,
+przecięcie siatek zabudowy, mostów i wyposażenia oraz obwiednie koron z profili ADR 0347, z poszerzeniem dla drzew ogrodowych
+High. Kamera trasowa lub widok ronda zachowuje pozycję, gdy test przechodzi. W razie przeszkody generator próbuje przesunięć,
+podniesienia i korekty celu. Pole `clearance.unresolved` sygnalizuje brak bezpiecznego rozwiązania w przeszukanym zakresie.
+Odległości i rezerwa 0,35 m mają status WORKING_VALUE.
+
+Importer dodatkowo uwzględnia pojazd startowy i kolidery zapór. Przykład z fali 20: `dw678-02/route-s0084` wypada
+ok. 1,05 m za punktem odniesienia ciągnika, na osi naczepy. Chase i chase-hud wybierają wspólny punkt nad przebiegiem
+trasy za pojazdem i sprawdzają widoczność końców zestawu. Kamera celuje w środek kąta między dołem naczepy i górą kabiny.
+Własne kadry Industrial C i ręcznie zapisane kamery zachowują dotychczasowe pozycje.
+
+`qa.control_cameras --region <id> --out artifacts/<id>/control_cameras.json` powtarza kontrolę na wyeksportowanych siatkach
+High, bez przebudowy kafla. Importer przyjmuje taki plik przez `-ControlCameras` w `scripts/import-region.ps1`. Sąsiedni
+kafel nadal ładuje harness VQA według ADR 0353. Eksport pozycji sprawdza geometrię własnego kafla do granicy.

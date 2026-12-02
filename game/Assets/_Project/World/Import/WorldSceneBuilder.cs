@@ -569,7 +569,11 @@ namespace Game.World.Import
                     float ground = RouteHeight(candidate.x, candidate.z, pos.y - 2.5f);
                     if (float.IsNaN(ground)) continue;
                     candidate.y = Mathf.Max(candidate.y, ground + 2.5f);
-                    if (Clear(candidate)) return candidate;
+                    if (Clear(candidate))
+                    {
+                        Debug.Log($"[IMPORT] VQA {id}: moved {Vector3.Distance(pos, candidate):F2} m for clearance");
+                        return candidate;
+                    }
                 }
             Debug.LogWarning($"[IMPORT] VQA {id}: unresolved clearance around spawn or closures");
             return pos;
@@ -582,19 +586,37 @@ namespace Game.World.Import
             // Frame the actual combination. Test the road-height route behind the spawn and the sightlines
             // to both ends of the vehicle. The straight extension of the spawn tangent can be off the carriageway.
             Vector3 rear = trailer.TransformPoint(new Vector3(cargo.center.x, cargo.center.y, cargo.min.z));
+            Vector3 rearBottom = trailer.TransformPoint(new Vector3(cargo.center.x, cargo.min.y, cargo.min.z));
             Vector3 cab = truck.TransformPoint(new Vector3(tractor.center.x, tractor.max.y, tractor.max.z));
-            Vector3 look = Vector3.Lerp(rear, cab, 0.55f);
-            foreach (float lift in new[] { 7.5f, 10f, 14f, 20f, 28f }) // WORKING_VALUE for VQA framing.
+            foreach (float lift in new[] { 10f, 14f, 20f, 28f }) // WORKING_VALUE for a view over the rear of the trailer.
                 foreach (float behind in new[] { 26f, 22f, 18f, 32f })
                 {
-                    Vector3 onRoad = route.PointAt(spawnS - behind);
+                    float station = spawnS - behind;
+                    Vector3 onRoad = route.PointAt(station);
+                    if (station < 0f)
+                    {
+                        // A control route can start inside a road. Extend it only over a verified paved/gravel surface.
+                        onRoad += route.TangentAt(0f) * station;
+                        var hits = Physics.RaycastAll(onRoad + Vector3.up * 3f, Vector3.down, 6f, ~0,
+                            QueryTriggerInteraction.Ignore);
+                        var road = hits.Where(h => h.collider.transform.IsChildOf(world) && h.normal.y > 0.6f &&
+                                h.collider.TryGetComponent<GroundSurface>(out var surface) && surface.kind != SurfaceKind.Grass)
+                            .OrderBy(h => Mathf.Abs(h.point.y - onRoad.y)).ToArray();
+                        if (road.Length == 0) continue;
+                        onRoad = road[0].point;
+                    }
                     if (Vector3.Dot(rear - onRoad, truck.forward) < 3f) continue;
                     Vector3 pos = onRoad + Vector3.up * lift;
                     if (!ClearWorldView(world, pos, rear) || !ClearWorldView(world, pos, cab)) continue;
-                    var rotation = Quaternion.LookRotation(look - pos, Vector3.up);
+                    // Bisect the angular span, so a close, elevated view still includes the bottom of the trailer.
+                    var lower = (rearBottom - pos).normalized;
+                    var upper = (cab - pos).normalized;
+                    if (Vector3.Angle(lower, upper) > 46f) continue; // WORKING_VALUE: leave margin in the 50-degree lens.
+                    var rotation = Quaternion.LookRotation(lower + upper, Vector3.up);
                     var group = truck.Find(DrivingLabLayout.VehicleCameraGroup);
                     group.Find("QA_chase").SetPositionAndRotation(pos, rotation);
                     group.Find("QA_chase-hud").SetPositionAndRotation(pos, rotation);
+                    Debug.Log($"[IMPORT] VQA chase: route_s {station:F2} m, eye {lift:F1} m above carriageway");
                     return;
                 }
             Debug.LogWarning("[IMPORT] VQA chase: no clear view of the combination from the start route");

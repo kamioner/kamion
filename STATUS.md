@@ -1328,3 +1328,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Nastepny krok: rg -n 'AddEdgeCameras|AddControlCameras|route_polyline' tools/worldgen game/Assets/_Project
 - Krok 2. Dodano sprawdzanie siatek, NMT i profili koron dla kamer generowanych oraz korekte kadrow przy zestawie i chase w importerze. Bazowe PNG High clear/overcast zapisane i obejrzane. Pierwsze uruchomienie pytest: 79 zielonych, poprawiono fixture testu przypadku nierozwiazanego.
 - Nastepny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_control_camera_clearance.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Krok 3. Audyt 16 kafli wave 20: 208 pozycji w JSON, w tym 64 kamery edge, 0 nierozwiazanych. W dw678-02 stara kamera wypada ~1,05 m za punktem odniesienia ciagnika na osi naczepy. Doprecyzowano kadrowanie chase i profil koron High.
+- Nastepny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-vqa-cams-s25/prepare_preview.py

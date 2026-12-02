@@ -55,6 +55,13 @@ def test_terrain_blocks_sightline_between_clear_endpoints():
     assert clearance.blocked([15, 30, 2], [30, 30, 2]) == "terrain"
 
 
+def test_high_only_garden_canopy_width_is_included():
+    tree = {"p": "tree_linden", "e": 25, "n": 20, "z": 0, "h": 12, "garden_canopy_width": 1.5}
+    pos, target = [32, 20, 7], [50, 20, 7]
+    assert scene(instances=[tree]).blocked(pos, target) is None
+    assert scene(instances=[dict(tree, tier="high")]).blocked(pos, target) == "canopy"
+
+
 def test_edge_prefers_real_crossing_and_slides_away_from_tree():
     graph = {"edges": [{"id": "road", "attrs": {"highway": {"v": "secondary"}}, "geometry": [[0, 20], [80, 20]]}]}
     clearance = scene(instances=[{"p": "tree_linden", "e": 38, "n": 20, "z": 0, "h": 12}])

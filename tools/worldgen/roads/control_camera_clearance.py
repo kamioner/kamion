@@ -102,8 +102,11 @@ def camera_chunk(primitives, instances):
             continue
         proto = crowns.proto_name(name[5:], item.get("v", 0))
         if proto is not None:
+            width = item.get("garden_canopy_width", 1.0)
+            if item.get("tier") != "high" or not 1 <= width <= 1.5:
+                width = 1.0
             trees.setdefault(proto, []).append([item["e"], item["n"], item["z"],
-                                                crowns.scale_for(proto, item["h"]), abs(item.get("lean", 0))])
+                                                crowns.scale_for(proto, item["h"]), abs(item.get("lean", 0)), width])
     return (Mesh(np.concatenate(solids) if solids else []), Mesh(np.concatenate(roofs) if roofs else []),
             {name: np.asarray(rows) for name, rows in trees.items()})
 
@@ -114,14 +117,14 @@ def canopy_hit(trees, samples):
     for name, rows in trees.items():
         entry = profile["protos"][name]
         radii = np.asarray(entry["r_cum"])
-        reach = rows[:, 3] * (radii[-1] + len(radii) * profile["step_m"] * rows[:, 4]) + LENS_M
+        reach = rows[:, 3] * (radii[-1] * rows[:, 5] + len(radii) * profile["step_m"] * rows[:, 4]) + LENS_M
         near = np.all((rows[:, :2] + reach[:, None] >= lo[:2]) &
                       (rows[:, :2] - reach[:, None] <= hi[:2]), axis=1)
-        e, n, z, scale, lean = rows[near].T[:, :, None]
+        e, n, z, scale, lean, width = rows[near].T[:, :, None]
         height = samples[:, 2] - z + crowns.SUNK_M
         model_z = (height + LENS_M) / scale
         bins = np.clip(np.ceil(model_z / profile["step_m"]).astype(int) - 1, 0, len(radii) - 1)
-        radius = radii[bins] * scale + np.maximum(height, 0) * lean + LENS_M
+        radius = radii[bins] * scale * width + np.maximum(height, 0) * lean + LENS_M
         if np.any((model_z >= 0) & (height - LENS_M <= scale * len(radii) * profile["step_m"]) &
                   (np.hypot(samples[:, 0] - e, samples[:, 1] - n) <= radius)):
             return True
@@ -183,21 +186,31 @@ def edge_views(graph, origin, clearance, skip=()):
             for s in (38, 24, 14):
                 if s <= stations[-1]:
                     seeds.append((np.array([np.interp(s, stations, col) for col in points.T]), seam))
-        for offset in (0, -60, 60, -120, 120, -240, 240):
+        half_span = (bounds[1, 1 - axis] - bounds[0, 1 - axis]) / 2
+        for offset in (0, -60, 60, -120, 120, -240, 240, -0.5 * half_span, 0.5 * half_span,
+                       -0.75 * half_span, 0.75 * half_span, -0.9 * half_span, 0.9 * half_span):
             seam = middle + offset * lateral
             seam[axis] = border
-            seam = np.clip(seam, *bounds)
+            seam = np.clip(seam, bounds[0] + LENS_M, bounds[1] - LENS_M)
+            seam[axis] = border
             seeds.append((seam + inward * 38, seam))
         camera = {"id": f"edge-{side}", "type": "persp", "fov_deg": 60.0, "note": f"View of the {side} seam."}
         for lift in (2.5, 5, 9, 15, 25, 40):
+            found = False
             for xy, seam in seeds:
                 aim = seam + inward
-                candidate = pose([*xy, clearance.ground(xy) + lift], [*aim, clearance.ground(aim) + 2.5])
-                if not clearance.blocked(candidate["pos"], candidate["look_at"], distance=100):
+                eye, ground = clearance.ground(xy) + lift, clearance.ground(aim)
+                for target_height in (2.5, 6, 12, 20):
+                    if target_height > 2.5 and ground + target_height > eye:
+                        continue
+                    candidate = pose([*xy, eye], [*aim, ground + target_height])
+                    if not clearance.blocked(candidate["pos"], candidate["look_at"], distance=100):
+                        found = True
+                        break
+                if found:
                     break
-            else:
-                continue
-            break
+            if found:
+                break
         else:
             camera["clearance"] = {"unresolved": "seam"}
         yield {**camera, **candidate}
