@@ -17,6 +17,7 @@ Defaults (WORKING_VALUE, documented, never silent):
 
 from __future__ import annotations
 
+import json
 import math
 import re
 from collections import defaultdict
@@ -26,6 +27,8 @@ from pathlib import Path
 import numpy as np
 import shapely
 from shapely.geometry import LineString
+
+from roads import standards
 
 DRIVABLE = {
     "motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link",
@@ -47,9 +50,10 @@ SPEED_OVERRIDE_TAGS = ("maxspeed:forward", "maxspeed:backward", "maxspeed:condit
 RAW_TAGS = ("name", "ref", "lanes", "lanes:forward", "lanes:backward", "turn:lanes", "turn:lanes:forward",
             "turn:lanes:backward", "maxspeed", "oneway", "junction", "surface", "bridge", "tunnel", "layer",
             "width", "maxweight", "maxheight", "hgv", "access", "service", "destination", "destination:ref", "int_ref",
-            *TRUCK_LIMIT_TAGS, *SHOULDER_TAGS, *SPEED_OVERRIDE_TAGS)
+            "goods", "toll:hgv", *TRUCK_LIMIT_TAGS, *SHOULDER_TAGS, *SPEED_OVERRIDE_TAGS)
 GRAPH_SCHEMA = "truck-sim-pl/road-graph/1"
 AUTHORED_SPEEDS = Path(__file__).resolve().parents[2] / "Data/Overrides/maxspeed.authored.json"
+AUTHORED_TRUCK_ACCESS = AUTHORED_SPEEDS.with_name("truck_access.authored.json")
 
 # ADR 0219: graph ids, minted only here and parsed only by the helpers below (never `lstrip`, which strips a SET of
 # characters, not a prefix). Two node formats exist in every region (checked over Data/Regions/*/roads.graph.json):
@@ -121,13 +125,24 @@ def _a(v, src, conf):
 
 
 def load_authored_speeds(path=AUTHORED_SPEEDS) -> dict:
-    import json
-
     data = json.loads(path.read_text(encoding="utf-8"))
     return {int(way): entry for entry in data["entries"] for way in entry["osm_ways"]}
 
 
-def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None) -> dict:
+def load_authored_truck_access(path=AUTHORED_TRUCK_ACCESS) -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    by_way = defaultdict(dict)
+    for entry in data["entries"]:
+        tag = entry["tag"]
+        for way in entry["osm_ways"]:
+            if tag in by_way[way]:
+                raise ValueError(f"duplicate truck override for OSM way {way}, tag {tag}")
+            by_way[way][tag] = entry
+    return dict(by_way)
+
+
+def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None,
+               authored_truck_access: dict | None = None) -> dict:
     hw = tags["highway"]
     a: dict[str, dict] = {"highway": _a(hw, "osm", "high")}
     for k in ("name", "ref"):
@@ -189,19 +204,31 @@ def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None) 
         a["layer"] = _a(int(_num(tags["layer"])), "osm", "high")
     if tags.get("width") and _num(tags["width"]):
         a["width"] = _a(_num(tags["width"]), "osm", "medium")
-    for k in ("junction", "maxweight", "maxheight", "hgv", "access", "service", "destination", "destination:ref",
+    for k in ("junction", "maxweight", "maxheight", "hgv", "goods", "access", "service", "destination", "destination:ref",
               *TRUCK_LIMIT_TAGS, *SHOULDER_TAGS):
         if tags.get(k):
             a[k] = _a(tags[k], "osm", "high")
+    # PTB2022 design minimum for the road being driven. It is never a measured clearance or a posted limit.
+    cls = standards.road_class(hw)
+    if hw in ("trunk", "trunk_link") and re.search(r"(?:^|;)\s*S[0-9]+\s*(?:;|$)", tags.get("ref") or ""):
+        cls = "S"
+    a["design_clearance_m"] = _a(standards.clearance_height(cls), "default", "low")
+    if tags.get("toll:hgv"):
+        a["toll:hgv:osm"] = _a(tags["toll:hgv"], "osm", "high")
+    for tag, entry in (authored_truck_access or {}).items():
+        a[tag] = {**_a(entry["value"], "authored_override", entry["confidence"]), "override": entry["id"]}
     return a
 
 
-def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), authored_speeds=None) -> dict:
+def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), authored_speeds=None,
+          authored_truck_access=None) -> dict:
     """roads: GeoDataFrame from osm_extract (EPSG:2180) with node_ids; points: OSM point layer.
     drop_service / drop_ways (ADR 0204, per-region graph_filter.authored.json): extra `service=*` values and OSM way
     ids left out of the drivable graph (house driveways mapped every ~12 m break the junction generator).
-    authored_speeds: speed fallbacks keyed by OSM way id, shared by all tiles."""
+    authored_speeds: speed fallbacks keyed by OSM way id, shared by all tiles.
+    authored_truck_access: restrictions and tolls keyed by OSM way id, shared by all tiles."""
     authored_speeds = authored_speeds or {}
+    authored_truck_access = authored_truck_access or {}
     x0, y0, x1, y1 = bbox
     tile = shapely.box(*bbox)
     drv = roads[roads.highway.isin(DRIVABLE)]
@@ -233,6 +260,7 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), a
             if k in roads.columns and src[k] is not None and not (isinstance(src[k], float) and math.isnan(src[k])):
                 tags[k] = src[k]
         authored_speed = authored_speeds.get(int(row.osm_id))
+        truck_access = authored_truck_access.get(int(row.osm_id))
         coords = list(row.geometry.coords)
         nids = row.node_ids
         cut = [0] + [i for i in range(1, len(nids) - 1) if nids[i] in is_graph] + [len(nids) - 1]
@@ -255,7 +283,7 @@ def build(roads, points, bbox, bdot_roads=None, drop_service=(), drop_ways=(), a
                 add_node(sid, pc[0], **({"osm_node": int(nids[a_i])} if s_inside else {"boundary": True}))
                 add_node(tid, pc[-1], **({"osm_node": int(nids[b_i])} if e_inside else {"boundary": True}))
                 length = piece.length
-                attrs = edge_attrs(tags, length, authored_speed)
+                attrs = edge_attrs(tags, length, authored_speed, truck_access)
                 edges.append({
                     "id": eid if len(pieces) == 1 else f"{eid}#{k}",
                     "osm_way": int(row.osm_id), "from": sid, "to": tid, "length_m": round(length, 3),

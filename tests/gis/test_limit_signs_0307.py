@@ -40,7 +40,8 @@ def _placer():
     return FU.Placer(lambda e, n: np.zeros(np.shape(e)))
 
 
-TYKOCIN = {"bridge": {"v": "yes"}, "layer": {"v": 1}, "maxheight": {"v": "3.7"}, "maxweight:hgv": {"v": "12 ton"}}
+TYKOCIN = {"bridge": {"v": "yes"}, "layer": {"v": 1}, "maxheight": {"v": "3.7", "src": "osm"},
+           "maxweight:hgv": {"v": "12 ton", "src": "osm"}}
 
 
 def test_faces_and_codes():
@@ -55,9 +56,10 @@ def test_faces_and_codes():
 
 def test_edge_limits_only_on_structures():
     assert LS.edge_limits(TYKOCIN) == (3.7, 12.0)
-    assert LS.edge_limits({"maxweight": {"v": "12"}}) == (None, None)                 # ordinary street: not this rule
-    assert LS.edge_limits({"bridge": {"v": "yes"}, "maxheight": {"v": "default"}}) == (None, None)
-    assert LS.edge_limits({"tunnel": {"v": "yes"}, "maxheight": {"v": "3,5 m"}, "maxweight": {"v": "3500 kg"}}) == (3.5, 3.5)
+    assert LS.edge_limits({"maxweight": {"v": "12", "src": "osm"}}) == (None, None)
+    assert LS.edge_limits({"bridge": {"v": "yes"}, "maxheight": {"v": "default", "src": "osm"}}) == (None, None)
+    assert LS.edge_limits({"tunnel": {"v": "yes"}, "maxheight": {"v": "3,5 m", "src": "osm"},
+                           "maxweight": {"v": "3500 kg", "src": "osm"}}) == (3.5, 3.5)
 
 
 def test_both_entries_signed_right_side_facing_traffic():
