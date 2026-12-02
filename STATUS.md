@@ -1263,3 +1263,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap8-plan-s25 · rejestracja etapu
 - Szersza regresja miała jeden błąd testu katalogu, który zakładał 96 wpisów. Rozszerzono go o 23 kafle i grupę S8 etapu 8 oraz test rejestracji z wymaganymi scenami i trasą. Przypadek zaliczony po korekcie.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py tests/gis/test_d67_etap8.py` i sprawdzenie pełnego logu regresji.
+
+## codex-etap8-plan-s25 · przekazanie
+- 240/240 testów GIS PASS, w tym 62 budżetowe. Ujednolicono zakończenie linii GeoJSON PRG i potwierdzono sumę w manifeście. Raport i dowody w `artifacts/codex-etap8-plan-s25`. Pętla wizualna obejmuje archiwalne pary kotwicy. Render bieżącej fali należy do odbioru po wygenerowaniu świata.
+- Następny krok lidera po integracji i odbiorze etapu 7: `pwsh artifacts/regen-wave-26-s25/prepare.ps1` w worktree fali 26.

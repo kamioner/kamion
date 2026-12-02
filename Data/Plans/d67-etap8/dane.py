@@ -57,7 +57,8 @@ def prg():
     path = ROOT / f"Data/Admin/{name}.geojson"
     doc = {"type": "FeatureCollection", "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:EPSG::2180"}},
            "aoi_epsg2180": PRG_AOI, "features": features}
-    path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":"))+"\n", encoding="utf-8")
+    path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n",
+                    encoding="utf-8", newline="\n")
     template = manifest("gugik-prg-powiaty")
     ident = "gugik-prg-powiaty-s8"
     template.update(id=ident, name="GUGiK PRG — zachodni wycinek S8", aoi_epsg2180=PRG_AOI,
