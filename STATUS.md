@@ -1318,3 +1318,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-redo-queue-s25 · próby runnera
 - Prepare WhatIf 3/4 przeszły, każdy plan zawiera 81 kafli i 89 zależności szwów. Wejścia runnera obecne, 10/10 przypięć NMT zgodne, bez kolizji RunId. C: 83,35/101,47 GiB, E: 452,32/271,13 lub 348,17 GiB. Szacunek dla zimnych scen około 24 h lub 23 h.
 - Następny krok: `Get-Content artifacts/codex-redo-queue-s25/preflight.json` i przekazanie komendy z przypiętą rewizją w WYNIKI.md.
+
+## codex-redo-queue-s25 · przekazanie
+- Kolejkę i dowody skopiowano do głównych artifacts. Raport zawiera pełny SHA bazy, oba plany i komendę startu N=4. Odbiór świeżych renderów po redo, Unity nie uruchamiano.
+- Następny krok lidera po zwolnieniu miejsca na C: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -Base ae1289b728ad7776bc898747f1f7cbc30c76ddac -Queue artifacts/lead-s25/redo-runner/queue-build12.csv -RunId build12-redo -Lanes 4`.
