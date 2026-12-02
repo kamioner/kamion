@@ -1259,3 +1259,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-owner-docs-etapy-s25 · mapy
 - Skopiowano i obejrzano trzy mapy. Etap 8 zmniejszono z 1500 × 1125 do 1280 × 960 px. Etapy 7 i 9 mają 858 × 946 i 960 × 960 px.
 - Następny krok po redakcji dokumentów: `git diff --check` i sprawdzenie odsyłaczy oraz liczby kafli z kolejkami.
+
+## codex-owner-docs-etapy-s25 · dokumenty
+- Dopisano etapy 7–9 i stan o 05:00 z kolejką sześciu gałęzi, przebudową 58 kafli oraz planem buildu #12.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
