@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/worldgen/qa"))
-from city_budget_analysis import classify_tile
+from city_budget_analysis import PROFILES, classify_tile
 
 CATALOG = ROOT / "game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json"
 REGIONS = [entry["id"] for entry in json.loads(CATALOG.read_text(encoding="utf8"))["regions"]]
@@ -23,6 +23,22 @@ def test_catalog_covers_generated_tiles():
     reports = (ROOT / "Data/Regions").glob("*/generated/streetscape_qa.json")
     assert len(REGIONS) == len(set(REGIONS)) >= 54
     assert set(REGIONS) == {path.parents[1].name for path in reports}
+
+
+@pytest.mark.parametrize(("region", "buildings", "kind"), [
+    ("dw669-starosielce", 2192, "city_dense"),
+    ("dw669-wiadukt", 2097, "city_dense"),
+    ("dw669-bacieczki", 1101, "city_outer"),
+    ("dw669-paderewskiego", 1600, "rural_corridor"),
+    ("dw671-jezewo-02", 100, "rural_corridor"),
+])
+def test_corridor_tiles_use_land_use_budget(region, buildings, kind):
+    assert classify_tile(region, buildings) == kind
+
+
+def test_pc_low_chunk_budget_uses_owner_profile_c():
+    low = PROFILES["pc_low"]
+    assert (low.lod_bias, low.far_clip) == (0.5, 900.0)
 
 
 @pytest.mark.parametrize("region", REGIONS)

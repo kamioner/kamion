@@ -1243,3 +1243,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-frame-budget-s25 · rozkład GLB i archiwum
 - GLB potwierdza dominację dróg, terenu i fasad DW669. Sam krawężnik drogowy i utwardzeń to 393 631 / 359 976 tris w dwóch miejskich klatkach. Jeżewo ma 1 021 884 tris kart drzew LOD0+1 w GIS, a całe banks ma 5727.
 - Następny krok po obejrzeniu plansz: zastosować istniejące B dla Starosielc i Wiaduktu, sklasyfikować trzy miejskie kafle DW669 w C i uaktualnić PC Low w macierzy. Potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_city_budget_s25.py`.
+
+## codex-frame-budget-s25 · B+C dla DW669
+- Starosielce i Wiadukt korzystają z istniejącego B w scenach High/Low. C rozpoznaje trzy miejskie kafle DW669 na podstawie ich lokalizacji i liczby budynków. Macierz PC Low używa 0,5 / 900 m. Jeżewo zachowuje próg wiejski.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_city_budget_s25.py`.
