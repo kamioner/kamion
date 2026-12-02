@@ -1235,3 +1235,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-wt-ext-drive-s25 · odbiór
 - Próby C:/D:/E: PASS. Cztery bramki GIS dały 69 PASS w 108,78 s. Obejrzano cztery archiwalne kadry High clear/overcast przed i po fali 19. Świeży WorldC ma status UNVERIFIED, ponieważ scena nie jest dostępna w tym worktree.
 - Następny krok lidera po integracji: `$env:KAMION_WT_DRIVE = 'E'` przed `pwsh scripts/cli-jobs/start-job.ps1 -Name <nazwa> -Tool codex`. Dowody w `artifacts/codex-wt-ext-drive-s25/WYNIKI.md`.
+
+## codex-krtg-viaway-s25 · rozpoznanie
+- Przejrzano ADR 0150, 0274 i 0302. W 150 plikach wejściowych jest 27 relacji via-way w 9 kaflach. Osiem ma lokalny graf drogowy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests` po dodaniu mapowania i formatu v3.
