@@ -1397,3 +1397,23 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · scal main
 - Włączono main 4f6e0aab7, zachowując obie listy atrybucji GUGiK i historię STATUS.
 - Następny krok: git merge --no-ff --no-commit codex-radule2-s25
+
+## codex-radule2-s25 · rozpoznanie
+- Obejrzano korektę rundy 1 oraz zdjęcie Commons. Zapisano bazowy GLB 3 119 / 1 185 tris. W świeżym worktree brakuje wypieczonych map High. Poprzedni podgląd Blendera przy braku map milcząco używał płaskich kolorów. Przekroje wnęk i dach zachowano jako podstawę rozbudowy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd art-source/world/materials/_src/build_all.py --only plaster,brick,trapezoid_sheet,wood_siding,fieldstone,concrete_precast,paving_20x10_grey,parapet_runoff --tier High`
+
+## codex-radule2-s25 · generator i materiały
+- Eksport GLB zawiera głębsze oprawy, szprosy, stalowe obróbki, daszek i schody, dojście i ogrodzenie. Cokół ma materiał kamienia, a elewacja UV1 dla zacieków. Budżet eksportera 12 000 / 3 000, zmierzono 11 480 / 2 834 trójkąty. Mapy PBR High wypieczono lokalnie.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/world/landmarks/make_radule_church.py -- --qa artifacts/codex-radule2-s25/blender --baseline artifacts/codex-radule2-s25/runda1.glb`
+
+## codex-radule2-s25 · porównanie w Blenderze
+- Obejrzano sześć par PNG z tych samych kamer na NMT w clear i overcast. Poprawiono kadrowanie dzwonnicy, dodano okna przy portalu oraz rąbki blachy. Końcowy eksport 11 673 / 2 922 tris. Trzy kamery porównawcze dopisano do źródeł kontroli s8-09.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_radule_church.py tests/gis/test_unity_streetscape_materials.py tests/gis/test_grajewo_hero.py`
+
+## codex-radule2-s25 · odbiór i przekazanie
+- 90/90 pytest przez wgpy.cmd, w tym cztery wymagane pliki budżetowe. Reeksport Blendera odtworzył SHA-256 GLB. Dowody i WYNIKI.md w artifacts/codex-radule2-s25.
+- Do redo wyłącznie s8-09. Po integracji i fali 20: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-radule2-s25`, następnie `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/roads/build_world.py --region s8-09`. Import i VQA High według raportu.
+
+## codex-gen-integration2-s25 · scal drugą rundę Radul
+- Model rundy 2 zastąpił plik GLB rundy 1. Zachowano podstawową kamerę i dodano trzy kadry.
+- Następny krok: git merge --no-ff --no-commit codex-w22-23-risks-s25

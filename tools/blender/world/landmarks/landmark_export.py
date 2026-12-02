@@ -21,7 +21,7 @@ class SurfaceMesh:
     def __init__(self):
         self.parts = defaultdict(list)
 
-    def face(self, pts, mat, *, normal=None, u=None, smooth_center=None, vertex_normal=None):
+    def face(self, pts, mat, *, normal=None, u=None, smooth_center=None, vertex_normal=None, uv1=None):
         pts = [Vector(p) for p in pts]
         triangles = tessellate_polygon([pts])
         if not triangles:
@@ -43,7 +43,7 @@ class SurfaceMesh:
                 continue
             if area.dot(normal) < 0:
                 b, c = c, b
-            self.parts[mat].append((a, b, c, normal, u, v, smooth_center, vertex_normal))
+            self.parts[mat].append((a, b, c, normal, u, v, smooth_center, vertex_normal, uv1))
 
     def prism(self, ring, lo, hi, mat):
         low = [(x, y, lo) for x, y in ring]
@@ -60,8 +60,9 @@ class SurfaceMesh:
 
     def primitives(self, anchor):
         for mat, parts in sorted(self.parts.items()):
-            vs, ns, uvs = [], [], []
-            for a, b, c, n, u, v, smooth_center, vertex_normal in parts:
+            vs, ns, uvs, secondary = [], [], [], []
+            has_uv1 = any(part[-1] is not None for part in parts)
+            for a, b, c, n, u, v, smooth_center, vertex_normal, uv1 in parts:
                 for p in (a, b, c):
                     relative = p - anchor
                     vs.append(relative)
@@ -70,8 +71,11 @@ class SurfaceMesh:
                     else:
                         ns.append(n if smooth_center is None else (p - smooth_center).normalized())
                     uvs.append((relative.dot(u), p.dot(v) if abs(n.z) < 0.01 else relative.dot(v)))
+                    if has_uv1:
+                        secondary.append(uv1(p) if uv1 is not None else (0, 0))
             yield {"mat": mat, "V": np.array(vs), "N": np.array(ns),
-                   "UV": np.array(uvs), "T": np.arange(len(vs)).reshape(-1, 3)}
+                   "UV": np.array(uvs), "T": np.arange(len(vs)).reshape(-1, 3),
+                   **({"UV1": np.array(secondary)} if has_uv1 else {})}
 
 
 def rotate_horizontal(primitives, rotation):
