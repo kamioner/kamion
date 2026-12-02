@@ -1279,3 +1279,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-preflight-25-27-s25 · bramki statyczne
 - 88 testów planu i budżetów oraz 2 testy definicji i noStart przeszły. Uzupełniono listę trzech krótkich kafli etapu 9 w regresji ADR 0231. Wszystkie bramki inputs w trybie odczytu i 11 wywołań WhatIf przeszły.
 - Skan OSM wykrył lokalne ryzyka strict KRTG w falach 25–27. Następny krok: `Get-Content artifacts/codex-preflight-25-27-s25/audyt.log -Tail 40` i sporządzenie raportu lidera.
+
+## codex-preflight-25-27-s25 · przekazanie
+- Preflight zamknięty. Raport w artifacts/lead-s25/w25-27-preflight.md, podsumowanie, logi i obejrzane PNG w artifacts/codex-preflight-25-27-s25; kopie w głównym katalogu artifacts zweryfikowane.
+- Następny krok lidera po rozwiązaniu strict KRTG i przeniesieniu uzupełnień do worktree fali 25: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`. Odbiór etapu 7 odblokowuje falę 26.
