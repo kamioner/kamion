@@ -1392,3 +1392,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-b006-putry-s25/render.py`, następnie powtórzyć pytest.
 - Pełny P7-004 wykazał dwusłupową bramownicę E-1 przed p40. GUGiK potwierdził belkę, odczytano rozstaw 11,3 m. W zastępstwie p37 zapisano portal z zachowanym schematem. Wymiary z kadru oznaczono WORKING_VALUE.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b006-putry-s25/placement.py`, potem rendery High i pytest.
+- Generator w pamięci umieścił portal i lico bez stale. W chunku 2_4 są cztery nowe instancje w miejsce trzech. Osie stóp leżą 1,194 m i 1,799 m od archiwalnego obrysu jezdni. Geometria 452/124 → 904/240 trójkątów LOD0/LOD1.
+- Następny krok: `blender -b -t 10 --factory-startup --python-exit-code 1 -P artifacts/codex-b006-putry-s25/render.py` i testy GIS.
