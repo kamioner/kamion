@@ -1403,3 +1403,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b046-doors-s25
 - Audyt: ADR 0242, pkt 4, zamyka B-046. HEAD `e00e173cc` zawiera aktywną regułę Dojlid, wywołanie generatora i test regresji.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_dojlidy_0242.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Odbiór: 84 passed (ADR 0242 i cztery zestawy GIS). Obejrzano Blender clear i overcast; próg w przypadku testowym 1,54 → 0,15 m nad wyższym ościeżem. Manifest fali 18 i sześć zgodnych SHA GLB hali; redo brak.
+- Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b046-doors-s25/UNITY-QA.md'` — kontrola High kamery photo_P11-094 po imporcie i zamknięcie B-046.
