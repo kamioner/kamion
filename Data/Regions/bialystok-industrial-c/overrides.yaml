@@ -923,6 +923,18 @@ overrides:
     reason: Same assembly on the median side (behind the guardrail), R2-077.
     confidence: low
     verify: station on site / orthophoto
+  # Earlier than the photographed Andersa zones so their authored dimensions and materials take precedence.
+  - id: putry-ring-s-noise-barrier-glazed
+    kind: noise_barrier_style
+    zones:
+      - {center_epsg2180: [777486.0, 596278.0], radius_m: 46.0, style: glazed, band_m: 1.6, post_mat: noise_post_dark}
+    mapillary: ["182011943700132"]
+    reason: >-
+      B-021, review s20 ADR 0172. The screen to the right of the northbound approach has clear greenish panels
+      above a dark band and a narrow concrete footing. Fill the unstyled ends of BDOT10k 42E7 / 42E9
+      (OSM 319142226 / 319142223) between the existing glazed zones. Band height is a WORKING_VALUE.
+    confidence: medium
+    verify: High clear and overcast at SBS 182011 and the Andersa link
   - id: andersa-ne-noise-barrier-glazed
     kind: noise_barrier_style
     zones:
@@ -955,17 +967,6 @@ overrides:
       of zones 4-6 reaching ~40 % of the 4 m wall; band 1.0 -> 1.8 m (WORKING_VALUE, read against the posts).
     confidence: medium
     verify: style change station and band heights on site
-  - id: putry-ring-s-noise-barrier-glazed
-    kind: noise_barrier_style
-    zones:
-      - {center_epsg2180: [777486.0, 596278.0], radius_m: 46.0, style: glazed, band_m: 1.6, post_mat: noise_post_dark}
-    mapillary: ["182011943700132"]
-    reason: >-
-      B-021, review s20 ADR 0172. The screen to the right of the northbound approach has clear greenish panels
-      above a dark band and a narrow concrete footing. Fill the unstyled ends of BDOT10k 42E7 / 42E9
-      (OSM 319142226 / 319142223) between the existing glazed zones. Band height is a WORKING_VALUE.
-    confidence: medium
-    verify: High clear and overcast at SBS 182011 and the Andersa link
   - id: andersa-p26-tree-groups
     kind: tree_groups
     lines:

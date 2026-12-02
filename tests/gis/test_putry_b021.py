@@ -68,14 +68,21 @@ def test_putry_glazing_has_a_dark_base_and_spares_other_noise_walls():
     buf = MeshBuf()
     lin = furniture.Lin(buf, lambda e, n: np.zeros_like(e))
     report = {}
-    furniture.noise_barriers(lin, src, origin, None, report, overrides=[rule])
-    assert report["noise_barriers"]["zones_stale"] == []
+    styles = [o for o in overrides if o["id"] in {rule["id"], "andersa-ne-noise-barrier-glazed"}]
+    furniture.noise_barriers(lin, src, origin, None, report, overrides=styles)
+    assert rule["id"] not in report["noise_barriers"]["zones_stale"]
     for ident in affected:
         parts = [p for p in buf.parts if p.src == f"bdot:{ident}"]
         glass = [p for p in parts if p.mat == "noise_glass"]
-        assert glass and all(p.V[:, 2].min() == pytest.approx(1.6) for p in glass)
+        assert any(p.V[:, 2].min() == pytest.approx(1.6) for p in glass)
         assert any(p.mat == "noise_panel_dark" and p.V[:, 2].max() == pytest.approx(1.6) for p in parts)
         assert any(p.layer == "collision" and p.V[:, 2].max() == pytest.approx(standards.NOISE_BARRIER_H) for p in parts)
+        if ident == EAST_WALL:
+            assert any(p.V[:, 2].max() == pytest.approx(5.2) for p in glass)
+            zones, _ = furniture._noise_style_overrides(styles, origin)
+            inside_overlap = np.array([[-529.5, 80.0], [-529.4, 81.0]])
+            _, style = furniture._noise_runs(inside_overlap, zones, {})[0]
+            assert style["height_m"] == 5.2
 
     tinted = materials.M["noise_glass"]
     r, g, b = tinted["color"]
