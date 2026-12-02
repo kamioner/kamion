@@ -1396,3 +1396,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `blender -b -t 10 --factory-startup --python-exit-code 1 -P artifacts/codex-b006-putry-s25/render.py` i testy GIS.
 - Obejrzano cztery kadry Blender A/B w pogodzie overcast i lowsun oraz trzy lica. Uzupełniono pochodzenie lica E-1 w LICENSES. Najcięższy kadr High: 1 966 378 → 1 966 482 trójkątów według estymacji.
 - Następny krok: `blender -b -t 10 --factory-startup --python-exit-code 1 -P artifacts/codex-b006-putry-s25/render.py -- clear`, potem raport i kopia dowodów.
+- Blender High clear i overcast: obejrzano oba zestawienia przed/po. Pytest przez wgpy: 163 zaliczone, w tym cztery wymagane zestawy budżetowe, jeden historyczny test ADR 0236 pominięty.
+- Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b006-putry-s25/UNITY-QA.md'` — redo `bialystok-industrial-c`, instancje w chunku `2_4`, import i kadry Unity.
