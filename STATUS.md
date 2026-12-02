@@ -1305,3 +1305,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b008-signals-s25 · walidacja generatora
 - Asercje siatek, kolizji, odświeżenia węzłów i skrajni (również pod dwiema głowicami oraz po przesunięciu masztu). Pierwszy pełny przebieg: 183 zielone, w tym cztery bramki budżetowe. Po nim dodano ponowne dopasowanie przed kontrolą pomostu i asercję idempotencji.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b008-signals-s25/export-probes.py after` i render A/B w Blenderze.
+
+## codex-b008-signals-s25 · pierwsze kadry i lista redo
+- Kadry A/B wykazały szczelinę nad tarczą. Dodano uchwyt mieszczący się w osi ramienia z 6 trójkątów na LOD, w istniejącym slocie obudowy. W odczytanym cache 81 gotowych kafli zawiera zmieniane obiekty albo nowe kotwice.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_furniture_b008.py tests/gis/test_signal_head_0193.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i ponowny render.

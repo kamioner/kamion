@@ -701,6 +701,11 @@ def _signal_head(lit, n=3, d=0.30, plate=True, order=("red", "yellow", "green"),
             m.box("signal_housing", [sx * (d / 2 + 0.03), yc, z + d * 0.12], t_ / 2, L / 2 * 0.85, d / 2 * 0.85 + 0.01)
     _tilt_mesh_down(m, tilt_deg)
     _tilt_mesh_down(l1, tilt_deg)
+    if plate:
+        # WORKING_VALUE: bracket reaches the arm axis; the housing tilts independently of the bracket.
+        for mm in (m, l1):
+            mm.tube("signal_housing", [0, 0, hh - 0.08], [0, 0, S.SIGNAL_HEAD_ARM_OFFSET_M],
+                    0.035, seg=3, cap=False)
     return m, l1, None
 
 

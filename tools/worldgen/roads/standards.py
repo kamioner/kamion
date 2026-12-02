@@ -321,7 +321,8 @@ LAMP_OFFSET = 0.80          # WORKING_VALUE: column axis behind the kerb face (s
 SIGNAL_POLE_H = 4.3         # B-008 WORKING_VALUE: HY pole, P9 Wrocław proxy
 SIGNAL_MAST_H = 7.5         # B-008 WORKING_VALUE: nominal cantilever mast, adjusted for road elevation
 SIGNAL_ARM_DROP_M = 0.40                    # arm axis below the nominal mast height
-SIGNAL_HEAD_CENTER_H = SIGNAL_MAST_H - 1.25  # nominal centre below the arm (ADR 0172 mounting offset)
+SIGNAL_HEAD_ARM_OFFSET_M = 0.85             # arm axis to head centre (ADR 0172 mounting offset)
+SIGNAL_HEAD_CENTER_H = SIGNAL_MAST_H - SIGNAL_ARM_DROP_M - SIGNAL_HEAD_ARM_OFFSET_M
 SIGNAL_HEAD_CLEARANCE_M = 5.50               # B-008 design target for the lower edge (P9 proxy)
 SIGNAL_CANTILEVER_LANES = 2 # WORKING_VALUE: approaches with >= 2 lanes get a cantilever head (ADR 0069: Mapillary
                             # p42 / p45 / p47 show curved mast arms over the 2-lane entries of Rondo Putry; was 3)
