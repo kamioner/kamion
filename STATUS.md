@@ -1395,3 +1395,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-black-building-s25 · poprawka Cycles
 - Kontrolne A/B clear potwierdziło, że podniesienie transparent_max_bounces z 8 do 128 usuwa sylwetkę. Wspólny preset Cycles używa teraz limitu zgodnego z wypiekiem drzew.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-black-building-s25/layers_render.py` — odbiór finalnego presetu w obu pogodach.
+
+## codex-black-building-s25 · odbiór i przekazanie
+- Cycles High clear i overcast, oględziny 4 PNG: w oknie sylwetki prawie czarne piksele 485 → 0 i 482 → 0. Oba obrazy przed są identyczne pikselowo z B-017 „po”. Archiwalne ujęcia Unity tej kamery nie pokazują bryły. Redo: brak.
+- Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-black-building-s25/UNITY-QA.md'` — kontrola High clear/overcast w aktualnym imporcie.
