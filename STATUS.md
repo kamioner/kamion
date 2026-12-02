@@ -1247,3 +1247,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - WIP · Zapisano WYNIKI.md i dowody w worktree oraz głównym katalogu artifacts/codex-etap9-plan-s25. Plan i dane gotowe. Budowa, Unity i aktualny odbiór High przed/po są zakresem następnego kroku.
 - Następny krok lidera: pwsh -File artifacts/regen-wave-27-s25/prepare.ps1 (po integracji i falach 25–26, w worktree fali 27).
+
+- WIP · Ujednolicono zakończenia linii wycinka PRG, potwierdzono ponownie SHA odpowiedzi i wycinka oraz 6/6 testów etapu 9 po odtworzeniu.
+- Następny krok lidera po integracji i falach 25–26: pwsh -File artifacts/regen-wave-27-s25/prepare.ps1

@@ -76,7 +76,8 @@ def extend_prg(out, areas):
     target = ROOT / "Data/Admin/powiaty_prg_d67_etap9.geojson"
     doc = {"type": "FeatureCollection", "crs": {"type": "name", "properties": {"name": "EPSG:2180"}},
            "features": features}
-    target.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf8")
+    target.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n",
+                      encoding="utf8", newline="\n")
     json_write(ROOT / "Data/SourceManifests/gugik-prg-d67-etap9.json", {
         "id": "gugik-prg-d67-etap9", "product": "PRG", "index_service": powiaty.WFS,
         "request": params, "source_response_sha256": sha256_of(raw),
