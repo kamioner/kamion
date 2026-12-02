@@ -1310,3 +1310,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b023-sidewalk-s25 · przekazanie
 - 77 testów zielonych. W obejrzanych kadrach High clear i overcast fali 19 obrzeże kostki styka się ze skarpą. Przekrój offline z regresji pokazuje zmianę geometrii lica 0,50 → 0,06 m, przy wysięgu skarpy 0,88 m.
 - B-023 gotowe od s23. Lista redo jest pusta. Następny krok lidera: `Get-Content artifacts/codex-b023-sidewalk-s25/WYNIKI.md` i zamknięcie B-023.
+
+## codex-b022-signs-s25 · rozpoznanie
+- ADR 0172 i recenzja s20 potwierdzają zakres wyspy EC. Aktualne overrides i prototypy nadal zawierają A-7 0,90 m, domniemane C-12, D-6, osobny słupek tablicy ulicy i cokół latarni. Na zdjęciu Rakoon widać niebieski panel przy dolnej krawędzi D-6b.
+- Następny krok po wdrożeniu: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_p1b_0172.py tests/gis/test_b022_signs.py`.
