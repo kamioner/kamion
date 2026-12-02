@@ -1390,3 +1390,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b017-horizon-s25 · korekta po clear
 - Pierwsze porównanie odsłoniło fragmenty płaskiej czaszy nad zbyt niskimi kartami. Obniżono czaszę i rozdzielono modulację korony od obniżenia narożników. 90 testów w pierwszym przebiegu, ponowna walidacja po korekcie.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b017-horizon-s25/offline.py`, potem render obu ustawień światła.
+
+## codex-b017-horizon-s25 · przekazanie
+- Zaliczone 90 testów wraz z czterema wymaganymi zestawami budżetowymi. Obejrzano cztery końcowe PNG High clear/overcast przed i po. Dwie korony wystają nad niższym pasem, przez który widać więcej bloków. W prześwitach po lewej pozostały ostre krawędzie kart do kontroli w Unity.
+- Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b017-horizon-s25/WYNIKI.md'` i redo `bialystok-industrial-c` oraz odbiór High w obu pogodach według raportu.
