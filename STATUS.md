@@ -1293,3 +1293,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce-s25 · generator
 - Dodano geometryczne konary i gałązki dla High przy jezdni oraz lżejszą spódnicę Low/Medium i odległego High. Pierwsza para renderów ujawniła zbyt rzadkie okółki, więc dodano ukośne odrosty. Przejście grupy G7 wraca do istniejącego lekkiego wariantu, jeśli nowa geometria wymagałaby dodatkowej grupy.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b018-spruce-s25/preview_b018.py po --bake-asset`; sprawdzić PNG i ponowić testy po korekcie.
+
+## codex-b018-spruce-s25 · atlas i kontrola offline
+- W obejrzanych kadrach są widoczne konary zamiast osi trzech kart na High. Wariant bliski ma 392 tris (było 20), lekki 20. Siatki źródłowe C wskazują 80/168 kandydatów i konserwatywny szacunek 1 996 138 tris/klatkę przed integracją.
+- Atlas LFS 2048 × 2048 RGBA. Porównanie pikseli potwierdza zmianę wyłącznie w dwóch polach świerka. Dodano DRAFT ADR i pochodzenie gałązek do LICENSES.
+- Następny krok: `Get-Content artifacts/codex-b018-spruce-s25/pytest-final.log,artifacts/codex-b018-spruce-s25/pytest-swierk.log -Tail 10`; uzupełnić WYNIKI.md o recenzję offline i skopiować dowody do artifacts lidera.

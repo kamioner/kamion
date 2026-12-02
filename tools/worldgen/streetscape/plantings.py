@@ -896,11 +896,11 @@ def _kit_group_failure(outs, groups, half):
         tri = o[0][o[2]]
         centers = tri.mean(axis=1)
         tc = np.floor(np.column_stack((centers[:, 0] + half, half - centers[:, 1])) / CHUNK_M).astype(int)
-        for cell in set(map(tuple, tc)):
-            bounds = groups.get((layer, *cell))
-            if bounds is None:
-                return "new_renderer_group"
-            lo, hi = bounds
+        cells = set(map(tuple, tc))
+        if any((layer, *cell) not in groups for cell in cells):
+            return "new_renderer_group"
+        for cell in cells:
+            lo, hi = groups[(layer, *cell)]
             V = tri[np.all(tc == cell, axis=1)].reshape(-1, 3)
             if np.any(V[:, :2].min(axis=0) < lo[:2] - GROUP_GROW_M) or np.any(V[:, :2].max(axis=0) > hi[:2] + GROUP_GROW_M):
                 return "group_bounds_growth"
@@ -909,16 +909,18 @@ def _kit_group_failure(outs, groups, half):
 
 def _emit(buf, kit, groups, half, src, rep, strict=True, fallback=None):
     """Add the kit's High / Low variants to the plot layers, merged into the chunk groups the plots already have.
-    strict: geometry that would open a new (chunk, layer) group - one more draw call - is not built."""
+    strict: geometry that would open a new (chunk, layer) group or grow its bounds too far is not built.
+    fallback: factory for the lightweight spruce when its detailed geometry cannot fit."""
     high, low = kit.out(), kit.out(low=True)
     outs = [(PLT.KIT_LAYER, high), (PLT.KIT_LAYER_LOW, low)]
     failure = _kit_group_failure(outs, groups, half) if strict else None
     if failure:
-        if fallback is not None and _emit(buf, fallback(), groups, half, src, rep):
-            rep["spruce_bough_fallbacks"] = rep.get("spruce_bough_fallbacks", 0) + 1
-            return True
-        if fallback is None:
-            rep["skipped"][failure] = rep["skipped"].get(failure, 0) + 1
+        if fallback is not None:
+            kept = _emit(buf, fallback(), groups, half, src, rep)
+            if kept:
+                rep["spruce_bough_fallbacks"] = rep.get("spruce_bough_fallbacks", 0) + 1
+            return kept
+        rep["skipped"][failure] = rep["skipped"].get(failure, 0) + 1
         return False
     for layer, o in outs:
         if o is not None:

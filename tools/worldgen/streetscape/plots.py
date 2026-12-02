@@ -1635,27 +1635,31 @@ def fruit_tree_lite(kit, p, z, h, key, r=None):
         kit.uv1 = prev_uv1
 
 
+def _spruce_radius(h):
+    return 0.20 * h + 0.45
+
+
 def spruce_near_road(p, h, carriage):
     """Reserve branch geometry for crowns within 4 m of a drivable surface (horizontal, conservative)."""
-    return carriage is not None and bool(shapely.dwithin(carriage, Point(*p), 4.0 + 0.20 * h + 0.45))
+    return carriage is not None and bool(shapely.dwithin(carriage, Point(*p), 4.0 + 1.10 * _spruce_radius(h)))
 
 
 def spruce(kit, p, z, h, key, *, close=True):
     """Garden spruce. Close High gets individual boughs, Low/Medium and distant High use the skirt silhouette."""
     p = np.asarray(p, float)
     sp = "spruce_a" if hfloat(key, "ss") < 0.5 else "spruce_b"
-    W = 0.40 * h + 0.9
+    radius = _spruce_radius(h)
     a0 = hfloat(key, "sa") * math.pi
     tier = kit.low
     try:
         if close and tier != "only":
             kit.low = False
-            _spruce_boughs(kit, p, z, h, W / 2, a0, sp, key)
+            _spruce_boughs(kit, p, z, h, radius, a0, sp, key)
         if not close or tier is not False:
             kit.low = "only" if close else tier
             kit.box(p, np.array([1.0, 0.0]), 0.07, 0.07, z - 0.10, z + h * 0.08, PK.SWATCH["trunk"], top=False)
             for i in range(3):
-                card(kit, p, z, sp, W, h * 1.035, a0 + i * math.pi / 3, z_off=-0.035 * h, occ_mid=0.43, mid=0.31)
+                card(kit, p, z, sp, 2 * radius, h * 1.035, a0 + i * math.pi / 3, z_off=-0.035 * h, occ_mid=0.43, mid=0.31)
     finally:
         kit.low = tier
 
@@ -1684,35 +1688,55 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
             droop = h * ((0.108 - 0.13 * height) + (hfloat(seed, "droop") - 0.5) * 0.095)
             tip = root + out * length - [0, 0, droop]
             tip[2] = np.clip(tip[2], z + 0.015, z + h)
-            wing = side * length * (0.43 + 0.10 * hfloat(seed, "width"))
+            roll = (hfloat(seed, "roll") - 0.5) * 1.65
+            wing = (side * math.cos(roll) + [0, 0, math.sin(roll)]) * length * 0.5
             sag = min(length * 0.36, (root[2] - z) * 0.62, (tip[2] - z) * 1.7)
             spread = np.array([0.0, 0.0, sag])
             # A folded spray gives the bough thickness and a profile from above and from the side.
-            corners = [root - wing - spread, root, root + wing - spread,
-                       tip - wing - spread * 0.45, tip, tip + wing - spread * 0.45]
+            foot = root + 0.10 * (tip - root)
+            corners = np.array([foot - wing * 0.63 - spread, foot, foot + wing * 0.76 - spread,
+                                tip - wing - spread * 0.35, tip, tip + wing - spread * 0.55])
+            corners[:, 2] = np.clip(corners[:, 2], z - 0.06, z + h)
             colours = [_fol(out - side * 0.5 + [0, 0, 0.55], 0.81), _fol(out + [0, 0, 1], 0.72),
                        _fol(out + side * 0.5 + [0, 0, 0.55], 0.81),
                        _fol(out - side * 0.5 + [0, 0, 0.72]), _fol(out + [0, 0, 1], 0.93),
                        _fol(out + side * 0.5 + [0, 0, 0.72])]
             kit.tris(corners, [(u0, v0), (uc, v0), (u1, v0), (u0, v1), (uc, v1), (u1, v1)],
                      [(0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4)], colours)
-            # Tapered woody branch, mostly exposed on the inside. Three faces share a tip.
-            stem = tip - (tip - root) * 0.26
-            r = trunk_r * (0.42 - 0.26 * height)
-            kit.tris([root + side * r, root - side * r, root + [0, 0, r], stem], [bark] * 4,
-                     [(0, 1, 3), (1, 2, 3), (2, 0, 3)])
-            # The oblique side spray fills the gap to the next whorl, with some tips turned up and others hanging.
-            offshoot = root + 0.17 * (tip - root)
-            tilt = (0.55 + 0.45 * hfloat(seed, "tilt")) * (1 if hfloat(seed, "side") < 0.5 else -1)
-            end = root + length * (out * 0.71 + side * tilt * 0.40)
-            end[2] = min(z + h * 0.985, root[2] + h * (0.055 + 0.105 * hfloat(seed, "lift")))
-            loft = min(h * 0.064, (z + h - end[2]) * 0.95)
-            edge = side * length * 0.25 + [0, 0, loft]
-            foot_edge = edge * 0.68
-            kit.quad([offshoot - foot_edge, offshoot + foot_edge, end + edge, end - edge],
+            # Exposed woody scaffold in the lower crown. Fine upper twigs are in the spray texture.
+            if level < 4:
+                stem = tip - (tip - root) * 0.26
+                r = trunk_r * (0.42 - 0.26 * height)
+                kit.tris([root + side * r, root - side * r, root + [0, 0, r], stem], [bark] * 4,
+                         [(0, 1, 3), (1, 2, 3), (2, 0, 3)])
+            # A rolled offshoot fills part of the gap between whorls along its length.
+            offshoot = root + (0.19 + 0.12 * hfloat(seed, "fork")) * (tip - root)
+            handed = 1 if hfloat(seed, "side") < 0.5 else -1
+            end = root + length * (out * 0.90 + side * handed * 0.30)
+            end[2] = np.clip(tip[2] + h * (0.013 + 0.068 * hfloat(seed, "lift")), z + 0.02, z + h * 0.985)
+            loft = min(h * 0.14, length * 0.59, z + h - end[2])
+            edge = side * length * handed * 0.22 + [0, 0, loft]
+            foot_edge = edge * 0.84
+            tips = np.array([offshoot - foot_edge, offshoot + foot_edge, end + edge, end - edge])
+            tips[:, 2] = np.clip(tips[:, 2], z - 0.06, z + h)
+            kit.quad(tips,
                      [(u0, v0), (u1, v0), (u1, v1), (u0, v1)],
                      [_fol(out - side * 0.48 + [0, 0, 0.42], 0.75), _fol(out + side * 0.48 + [0, 0, 0.58], 0.75),
                       _fol(out + side * 0.48 + [0, 0, 0.58]), _fol(out - side * 0.48 + [0, 0, 0.42], 0.92)])
+        # Short inner shoots overlap the whorl above and break up the view through to the trunk.
+        for i in range(3):
+            a = rotation + 0.52 + i * math.tau / 3
+            out = np.array([math.cos(a), math.sin(a), 0.0])
+            side = np.array([-out[1], out[0], 0.0])
+            width = radius * (0.09 + 0.32 * reach)
+            foot_h = height - 0.06 + 0.05 * hfloat(key, "inner", level, i)
+            foot = bole + radius * reach * 0.09 * out + [0, 0, h * foot_h]
+            apex = foot + radius * reach * 0.34 * out + [0, 0, h * min(0.23, 1 - foot_h)]
+            across = side * width
+            kit.quad([foot - across * 0.66, foot + across * 0.66, apex + across, apex - across],
+                     [(u0, v0), (u1, v0), (u1, v1), (u0, v1)],
+                     [_fol(out - side * 0.55 + [0, 0, 0.45], 0.75), _fol(out + side * 0.55 + [0, 0, 0.45], 0.75),
+                      _fol(out + side * 0.55 + [0, 0, 0.65], 0.89), _fol(out - side * 0.55 + [0, 0, 0.65], 0.89)])
 
 
 def big_tree(kit, p, z, h, key):
