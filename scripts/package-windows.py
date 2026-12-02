@@ -62,7 +62,6 @@ DATA_DIR = "Kamion_Data"           # Unity: <ProjectName>_Data next to the exe
 ABOUT_RESOURCES = REPO / "game/Assets/_Project/UI/Resources"
 ATTRIBUTIONS = ABOUT_RESOURCES / "About/attributions.txt"
 ODBL_ZIP = "kamion-nav-odbl.zip"
-ODBL_OFFER = f"Baza nawigacji tego wydania (ODbL 1.0) znajduje się w pliku {ODBL_ZIP} w katalogu głównym paczki."
 README_TEMPLATE = REPO / "dist/windows/README.txt.in"
 COLLECT_LOGS = REPO / "scripts/collect-logs.ps1"
 PROJECT_SETTINGS = REPO / "game/ProjectSettings/ProjectSettings.asset"
@@ -394,9 +393,9 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
 def render_notices(attributions: Path = ATTRIBUTIONS, resources: Path = ABOUT_RESOURCES, *, offer: bool = True) -> str:
     """Plain-text THIRD_PARTY_NOTICES from the in-game "Informacje" document (same format as AttributionDocument)."""
     out = ["KAMION — informacje o licencjach i atrybucje (THIRD_PARTY_NOTICES)",
-           "Ten sam tekst co ekran „Informacje” w menu gry.", ""]
+           "Na podstawie tekstu ekranu „Informacje” w menu gry.", ""]
     for line in attributions.read_text(encoding="utf-8-sig").splitlines():
-        if line.startswith("#") or (not offer and line == ODBL_OFFER):
+        if line.startswith("#") or (not offer and ODBL_ZIP in line):
             continue
         if line.startswith("@include "):
             inc = resources / (line[len("@include "):].strip() + ".txt")

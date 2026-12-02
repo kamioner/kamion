@@ -1,6 +1,5 @@
 # Ekran „Informacje” — tekst atrybucji i licencji (PL). Ładowany z Resources: About/attributions.
-# Źródła: docs/owner/ATTRIBUTION-SCREEN-DRAFT.md (blok „DO WKLEJENIA”), docs/reports/LICENSES-AUDIT-S20.md,
-# docs/LICENSES.md (tabela zbiorcza). Format (parser: Game.Core.About.AttributionDocument):
+# Źródła: docs/LICENSES.md i docs/LICENSES-ETAPY.md. Format (parser: Game.Core.About.AttributionDocument):
 #   # ...        komentarz, nie jest pokazywany (uwagi UNVERIFIED / WARUNKOWO zostają tylko tutaj)
 #   = Tytuł      nagłówek sekcji
 #   == Tytuł     nagłówek pozycji
@@ -15,12 +14,12 @@
 Dane map, dróg, nazw ulic i budynków: © OpenStreetMap contributors.
 Gra zawiera informacje z bazy OpenStreetMap, udostępnione na licencji Open Database License (ODbL) 1.0.
 www.openstreetmap.org/copyright · opendatacommons.org/licenses/odbl/1-0/
-Dane pochodne użyte w grze (sieć dróg i nawigacja) są udostępnione na licencji ODbL 1.0.
-
-Baza nawigacji tego wydania (ODbL 1.0) znajduje się w pliku kamion-nav-odbl.zip w głównym folderze paczki z grą.
+Źródło danych etapów D67: wycinek Geofabrik z 8 listopada 2026 r.
+Baza nawigacji wydania Windows (ODbL 1.0) jest dostępna w pliku kamion-nav-odbl.zip dołączonym do paczki wydania.
 
 == Główny Urząd Geodezji i Kartografii
-Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl) — numeryczny model terenu, ortofotomapa (pomiary), Baza Danych Obiektów Topograficznych BDOT10k.
+Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl) — numeryczny model terenu (NMT), ortofotomapa (pomiary), Baza Danych Obiektów Topograficznych BDOT10k.
+Państwowy Rejestr Granic (PRG) posłużył do doboru danych powiatowych. Numeryczny model pokrycia terenu (NMPT) wykorzystano w pomiarach przygotowawczych.
 Modele 3D budynków LoD1 (2024) i LoD2 (2017). Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), licencja CC BY 4.0 (creativecommons.org/licenses/by/4.0/legalcode.pl). Dane zostały przetworzone (wysokości i kształty dachów przeniesione do własnych modeli budynków).
 
 == Bank Danych o Lasach
@@ -46,7 +45,11 @@ Wzory znaków drogowych według rozporządzenia Ministra Infrastruktury w sprawi
 
 == Poly Haven
 Skany materiałów, niebo i gałązki drzew: Poly Haven (polyhaven.com), licencja CC0 1.0 (creativecommons.org/publicdomain/zero/1.0/). Autorzy: Amal Kumar, Charlotte Baglioni, Dario Barresi, Dimitrios Savva, Greg Zaal, Jan Burghardt, Jarod Guest, Jenelle van Heerden, Rico Cilliers, Rob Tuytel, Sergej Majboroda.
+Skany nawierzchni z kostki: Cobblestone 03 (Charlotte Baglioni) oraz Cobblestone Floor 08 (Rob Tuytel).
 # Atrybucja dobrowolna — CC0 jej nie wymaga.
+
+== Kościół w Radulach
+Materiały kościoła opracowano w projekcie z użyciem skanów tynku i blachy z Poly Haven (CC0 1.0). Zdjęcia referencyjne: Robert Wielgórski (CC BY-SA 3.0, creativecommons.org/licenses/by-sa/3.0/) oraz Rakoon (CC0 1.0), Wikimedia Commons.
 
 == Wikimedia Commons
 Szczegóły tekstury asfaltu opracowano na podstawie zdjęcia „Worn cracked asphalt pavement” — John Harvey, Wikimedia Commons, domena publiczna.
