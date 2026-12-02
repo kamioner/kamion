@@ -1374,3 +1374,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b010-greenery-s25 · przekazanie
 - 93 testy zaliczone, w tym cztery wymagane zestawy budżetowe. Gotowe kadry, pomiar z archiwalnego High, kamery kontroli oraz raport. Redo po fali 20: bialystok-industrial-c, chunki 1_3, 1_4, 1_5, 2_6, 2_7.
 - Następny krok lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b010-greenery-s25/WYNIKI.md'` i odbiór High clear/overcast po odtworzeniu C.
+
+## codex-b017-horizon-s25 · audyt
+- ADR 0187 i 0324 poprawiły ścianę lasu, ale 6BC0 nadal ma 0 emergentów w zapisie QA, a model koron z ADR 0339 nie został włączony dla C. Ustalenie położenia topoli wymaga kontroli zdjęcia i ortofoto.
+- Następny krok: `Get-Content Data/Regions/bialystok-industrial-c/g3_poses.json` i pomiar atlasu oraz dostępnych źródeł GUGiK.
