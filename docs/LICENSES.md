@@ -120,6 +120,8 @@ zabudowy balkonów, stolarka). Atlasy `facade_atlas`, `facade_far` i `fence_conc
 
 Jasne okna wieżowca Andersa (B-013) są malowane w tym samym generatorze. Wygląd sprawdzono na już zapisanych
 referencjach Mapillary richlv 177786140912399 i 178689077481862 (CC BY-SA 4.0) oraz w recenzji M57.
+Runda 2 korzysta z tych samych referencji i komórek obu atlasów. Chłodniejsze rolety są malowane kodem.
+Witryna i markiza SW powstają z geometrii i materiałów projektu. Fotografie służą wyłącznie do porównań.
 
 ## Zdjęcia uliczne Mapillary (referencja, D42, ADR 0065)
 

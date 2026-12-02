@@ -113,7 +113,7 @@ def test_tower_se_band_cells_are_the_light_variants_on_both_lods():
             normal = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
             on_wall = (normal[:, :2] @ n > 0) & (np.abs(tri[:, :, :2] @ n - wall).max(1) < 0.005)
             for coords, tx in zip(tri[on_wall], uv[on_wall]):
-                if abs(np.ptp(coords[:, 2]) - 1.3) > 1e-6:
+                if abs(np.ptp(coords[:, 2]) - 1.55) > 1e-6:
                     continue
                 cell = tuple(np.round(tx.min(0), 5))
                 bright = cell in (near if layer == "buildings" else far)
@@ -125,7 +125,7 @@ def test_tower_se_band_cells_are_the_light_variants_on_both_lods():
         counts[layer] = panes
     assert counts["buildings"] == counts["buildings_low"]
     bright = list(counts["buildings"].values())
-    assert len(bright) == 21 * 11 and 0.85 < sum(bright) / len(bright) < 1
+    assert len(bright) == 19 * 11 and 0.80 < sum(bright) / len(bright) < 1
 
     # A stronger dark share exercises the cap independently of this building's seed or pane count.
     lights = FR.band_lights("cap", 400, (50, 0, 50), bright_blinds=True)
@@ -159,6 +159,35 @@ def test_tower_gable_windows_are_white_framed_clear_glass_with_a_shallow_reveal(
     assert sorted(set(np.round(units[:, :, 2].max(1), 6))) == pytest.approx(sorted(sills[3:5] - 0.12))
     tangent = np.array([n[1], -n[0]])
     assert np.mean(units[:, :, :2] @ tangent) == pytest.approx(np.mean(panes[:, :, :2] @ tangent))
+
+
+def test_tower_sw_storefront_uses_the_same_footprint_and_awning_on_both_lods():
+    FR = _fr()
+    b = _loaded({TOWER})[TOWER]
+    buf = _build(b)
+    normal, wall = _normal(b, SW)
+    bearing = float(np.arctan2(normal[0], normal[1]))
+    tangent = np.array([normal[1], -normal[0]])
+    widths = []
+    for layer, glass, offset in (("buildings", FR.GLASS, -FR.GLASS_DEPTH),
+                                 ("buildings_low", FR.FRAME, FR.LOD1_PANE_PROUD_M)):
+        panes = _on_wall(buf, layer, glass, bearing, wall - 0.2)
+        panes = panes[(panes[:, :, 2].max(1) < 103.4)
+                      & np.all(np.isclose(panes[:, :, :2] @ normal - wall, offset, atol=0.005), axis=1)]
+        widths.append(np.ptp(panes[:, :, :2] @ tangent))
+        assert panes[:, :, 2].min() == pytest.approx(100.2)
+        assert panes[:, :, 2].max() == pytest.approx(102.75)
+        trim = _on_wall(buf, layer, FR.FRAME, bearing, wall - 0.2)
+        trim_offset = -0.07 if layer == "buildings" else FR.LOD1_PANE_PROUD_M + 0.01
+        assert ((np.ptp(trim[:, :, 2], axis=1) > 1.95) & (trim[:, :, 2].max(1) < 103)
+                & np.all(np.isclose(trim[:, :, :2] @ normal - wall, trim_offset, atol=0.005), axis=1)).sum() == 14
+        shade = np.concatenate([p.V[p.T] for p in buf.parts if p.layer == layer and p.mat == FR.FRAME])
+        shade = shade[(shade[:, :, :2] @ normal).max(1) > wall + 1.7]
+        assert len(shade) == 6 and (shade[:, :, :2] @ normal).max() - wall == pytest.approx(1.75)
+        assert shade[:, :, 2].max() == pytest.approx(103.27)
+    assert widths[0] == pytest.approx(widths[1]) and 13 < widths[0] < 15
+    with pytest.raises(ValueError, match="storefront"):
+        _rule(windows="column", storefront={"awning_depth_m": 1.75})
 
 
 def test_roof_mast_specs_are_validated():
