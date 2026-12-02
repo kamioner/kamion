@@ -434,6 +434,9 @@ def load_closed_edges(region: str, graph: dict) -> set:
     return closures.construction_edge_ids(graph["edges"], data.get("overrides") or [])
 
 
+VIA_WAY_SEARCH_LIMIT = 4096
+
+
 def map_via_way(row, from_ways, to_ways, by_way, outgoing):
     """Find connected directed chains in via-member order on the effective graph."""
     via_ways = row.get("via_ways") or []
@@ -444,16 +447,26 @@ def map_via_way(row, from_ways, to_ways, by_way, outgoing):
 
     chains = {}
     mapped_from, mapped_to = set(), set()
+    # Share one budget across all approaches. Charge states and candidate scans, including
+    # rejected edges, before allocating more paths. Partial results could misencode only_*.
+    remaining = VIA_WAY_SEARCH_LIMIT
     for from_way in from_ways:
         for first, entry in by_way[from_way]:
             # Each via member can span multiple graph edges. Advance to the next member only
             # after traversing at least one edge of the current member.
             stack = [(entry, 0, (first,), {entry})]
             while stack:
+                remaining -= 1
+                if remaining < 0:
+                    return []
                 node, member, path, visited = stack.pop()
                 if member == len(via_ways):
                     for to_way in to_ways:
-                        for last, _ in outgoing.get((to_way, node), ()):
+                        departures = outgoing.get((to_way, node), ())
+                        remaining -= 1 + len(departures)
+                        if remaining < 0:
+                            return []
+                        for last, _ in departures:
                             if last == (path[-1] ^ 1):
                                 continue
                             chain = (*path, last)
@@ -463,7 +476,11 @@ def map_via_way(row, from_ways, to_ways, by_way, outgoing):
                             mapped_from.add(from_way)
                             mapped_to.add(to_way)
                     continue
-                for directed, end in outgoing.get((via_ways[member], node), ()):
+                continuations = outgoing.get((via_ways[member], node), ())
+                remaining -= len(continuations)
+                if remaining < 0:
+                    return []
+                for directed, end in continuations:
                     if directed == (path[-1] ^ 1) or end in visited:
                         continue
                     step = (*path, directed)
@@ -1132,7 +1149,7 @@ def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None
         if non_routable:
             print(f"{region}: OSM restrictions on excluded parking aisles: {non_routable}")
         if via_way:
-            print(f"{region}: via-way OSM restrictions not encoded by KRTG v2 (UNVERIFIED): {via_way}")
+            print(f"{region}: unmapped via-way OSM restrictions (UNVERIFIED): {via_way}")
         print(f"{region}: unmapped OSM restrictions: local={local}, clipped references={clipped}")
         if local:
             return 1

@@ -94,15 +94,19 @@ def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int
             if not path.is_file():
                 raise ValueError(f"Missing NMT sheet {record['godlo']}; acquire sheet")
     z = terrain.mosaic_nodes(sheets, bounds)
+    core_slice = slice(margin, -margin) if margin else slice(None)
+    core = z[core_slice, core_slice]
     if fallback_nmt_id:
         fallback_paths = manifest_files(fallback_nmt_id)
         for record, path in zip(load_manifest(fallback_nmt_id)["files"], fallback_paths):
             if not path.is_file() or sha256_of(path) != record["sha256"]:
                 raise ValueError(f"NMT fallback missing or SHA-256 mismatch: {path}")
+        core_valid_before = int(np.count_nonzero(np.isfinite(core)))
         source_fills = terrain.fill_nmt_from_sheets(z, bounds, fallback_paths)
+        core_fills = int(np.count_nonzero(np.isfinite(core))) - core_valid_before
     if margin:
         fills = terrain.repair_nmt(z, bounds, {f["godlo"] for f in files}, road_footprints)
-        z = z[margin:-margin, margin:-margin]
+    z = core
     missing = int(np.isnan(z).sum())
     if fallback_nmt_id and missing:
         raise ValueError(f"{region.id}: {missing} missing NMT nodes after applying {fallback_nmt_id}")
@@ -131,7 +135,8 @@ def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int
         "sha256_r16": sha_bytes(data),
     }
     if fallback_nmt_id:
-        meta["nmt_fallback"] = {"source_manifest": fallback_nmt_id, "samples": source_fills, "margin_m": margin}
+        meta["nmt_fallback"] = {"source_manifest": fallback_nmt_id, "samples": core_fills,
+                                "margin_samples": source_fills - core_fills, "margin_m": margin}
     if margin and fills:
         meta["nmt_gap_fill"] = {"method": "IDW, original 8-connected perimeter", "margin_m": margin,
                                 "samples": sum(f["samples"] for f in fills), "areas": fills}

@@ -32,8 +32,8 @@ knyszyn center_offset 0,25 dla 300808749 i 98072226 (to samo przesunięcie D94 c
 
 ## Uzupełnienie dla fal 22 i 23
 
-`steep_seam_shear: true` w `set` przekroju pozwala użyć tej samej rampy i klipu dla końca
-łańcucha na wskazanym wayu aż do |k| = 5,0 (78,69°, WORKING_VALUE). Pozostałe odcinki
-stosują próg 2,5. Wpis jest po obu stronach cięcia dla Czerwonego Kapturka w319619514
+`steep_seam_shear: true` w `set` przekroju pozwala użyć tej samej rampy i klipu aż do
+|k| = 5,0 (78,69°, WORKING_VALUE) na końcach łańcucha zawierającego sekcję wskazanego wayu.
+Pozostałe łańcuchy stosują próg 2,5. Wpis jest po obu stronach cięcia dla Czerwonego Kapturka w319619514
 (78,42°) i DK8 w269734470 (75,08°). Bez wpisu oba kafle układały na linii szwu
 przeciwległe połówki przekroju. Odbiór obejmuje asfalt, pobocze, kolizję i końce oznakowania.

@@ -84,10 +84,11 @@ def test_steep_authored_cut_meets_both_tiles_without_folding(monkeypatch):
     monkeypatch.setattr(M, "side_params", lambda c, sd, s: ())
     monkeypatch.setattr(M, "side_extent", lambda *a: 2.0)
     c, st, T, N = _chain(255.08, L=60.0)
-    c.sec_idx = np.zeros(len(st), dtype=int)
+    c.sec_idx = (st == 30.0).astype(int)
+    unflagged = SimpleNamespace(steep_seam_shear=False)
     section = SimpleNamespace(steep_seam_shear=False)
     nodes = {"j": {"boundary": False}, "seam": {"boundary": True, "seam_u": np.array([0.0, 1.0])}}
-    net = SimpleNamespace(nodes=nodes, sec_list=[section])
+    net = SimpleNamespace(nodes=nodes, sec_list=[unflagged, section])
     hw = np.full(len(st), 4.25)
     left, right, clip = M.seam_shear(net, c, st, T, N, hw)
     assert left is N and right is N and not clip

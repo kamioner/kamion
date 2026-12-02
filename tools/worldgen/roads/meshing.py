@@ -133,7 +133,7 @@ def seam_shear(net, c, st, T, N, hw):
         k = float(m @ T[i])
         if abs(k) < 1e-3 or abs(k) > SEAM_SHEAR_AUTHORED_MAX_K:
             continue
-        if abs(k) > SEAM_SHEAR_MAX_K and not net.sec_list[c.sec_idx[0 if end == "a" else -1]].steep_seam_shear:
+        if abs(k) > SEAM_SHEAR_MAX_K and not any(net.sec_list[i].steep_seam_shear for i in c.sec_idx):
             continue
         other = c.node_b if end == "a" else c.node_a
         on = net.nodes.get(other) or {}

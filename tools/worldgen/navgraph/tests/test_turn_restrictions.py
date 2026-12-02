@@ -163,6 +163,44 @@ def test_via_way_maps_ordered_members_and_split_edges(kind, code):
     assert brg.serialize(brg.build(graph, (0, 0), [row])) == encoded
 
 
+def test_long_via_way_maps_until_search_budget_is_exhausted(monkeypatch):
+    links = [(i, i + 1, 20) for i in range(1, 257)]
+    links.extend([(0, 1, 10), (257, 258, 40)])
+    graph = {
+        "nodes": [{"id": f"n{i}", "x": i * 10, "y": 0} for i in range(259)],
+        "edges": [_edge(f"e{i:03}", f"n{a}", f"n{b}", [[10 * a, 0], [10 * b, 0]], way,
+                        highway="secondary", oneway="yes") for i, (a, b, way) in enumerate(links)],
+    }
+    row = {"id": 1, "restriction": "only_straight_on", "from_way": 10, "via_ways": [20], "to_way": 40}
+    mapped = brg.build(graph, (0, 0), [row])
+    assert mapped["unmapped_restrictions"] == []
+    assert mapped["via_way_restrictions"] == [(1, (512, *range(0, 512, 2), 514))]
+    encoded = brg.serialize(mapped)
+    graph["edges"].reverse()
+    assert brg.serialize(brg.build(graph, (0, 0), [row])) == encoded
+
+    monkeypatch.setattr(brg, "VIA_WAY_SEARCH_LIMIT", 600)
+    limited = brg.build(graph, (0, 0), [row])
+    assert limited["unmapped_restrictions"] == [1]
+    assert limited["via_way_restrictions"] == []
+
+
+def test_branching_via_way_discards_even_a_chain_found_before_the_limit():
+    edges = [(1, 3), (1, 2)]  # LIFO explores the valid route to node 2 first.
+    start = 3
+    for _ in range(16):
+        left, right, join = start + 1, start + 2, start + 3
+        edges.extend([(start, left), (start, right), (left, join), (right, join)])
+        start = join
+    outgoing = {(40, 2): [(2, 0)]}
+    for i, (a, b) in enumerate(edges, 2):
+        outgoing.setdefault((20, a), []).append((2 * i, b))
+    by_way = {10: [(0, 1)], 20: [], 40: [(2, 0)]}
+    row = {"via_ways": [20]}
+    assert brg.map_via_way(row, [10], [40], by_way, {(20, 1): [(6, 2)], (40, 2): [(2, 0)]}) == [(0, 6, 2)]
+    assert brg.map_via_way(row, [10], [40], by_way, outgoing) == []
+
+
 def test_via_way_unmapped_when_disconnected_wrong_direction_incomplete_or_ambiguous():
     row = {"id": 1, "restriction": "only_straight_on", "from_way": 10, "via_ways": [20, 30], "to_way": 40}
     graph = _via_graph()
