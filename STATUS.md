@@ -1399,3 +1399,16 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-black-building-s25 · odbiór i przekazanie
 - Cycles High clear i overcast, oględziny 4 PNG: w oknie sylwetki prawie czarne piksele 485 → 0 i 482 → 0. Oba obrazy przed są identyczne pikselowo z B-017 „po”. Archiwalne ujęcia Unity tej kamery nie pokazują bryły. Redo: brak.
 - Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-black-building-s25/UNITY-QA.md'` — kontrola High clear/overcast w aktualnym imporcie.
+
+## codex-b029-piers-s25 · audyt kodu
+- Commity 45a9fe467 i 0da85f293 zawierają rzędy podpór Putry dla obu pomostów. Istniejące testy ADR 0198 ograniczają maksymalne przęsło obu pomostów do poniżej 35 m.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_piers_vs_roads_0198.py tests/gis/test_putry_ring_0226.py tests/gis/test_viaduct_underdeck.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b029-piers-s25 · spec kafla i porównanie offline
+- Spec sprzed ADR (ea4ba1281) i po fali 18 (483f63428): SW 5 → 8 rzędów, 94,78 → 32,47 m. NE 7 → 8 rzędów, 48,78 → 33,74 m. Obejrzano cztery kadry Blender Cycles w pogodzie clear i overcast.
+- Pełny raport kafla flaguje trzy kolumny SW w masce wykluczenia. Wszystkie są obecne w specu. Do weryfikacji w scenie są stacje 39,938 / 108,881 / 135,366 m.
+- Następny krok: `Get-Content artifacts/codex-b029-piers-s25/pytest.txt` — odczytać wynik testów regresji i budżetów po zakończeniu pytest.
+
+## codex-b029-piers-s25 · przekazanie
+- Pytest przez wgpy.cmd: 115 passed (305,90 s), w tym regresja rozpiętości i cztery wymagane zestawy budżetowe. B-029 jest już w eksporcie; redo niepotrzebne. Bez zmian generatora i bez Unity.
+- Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b029-piers-s25/UNITY-QA.md'` — porównać High clear i overcast oraz zweryfikować trzy flagi maski SW.
