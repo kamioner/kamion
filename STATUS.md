@@ -1342,3 +1342,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b022-merge-s25 · walidacja GIS
 - 121 testów zaliczonych, w tym cztery bramki budżetowe. Pominięto historyczne porównanie ADR 0236 po przebudowie świata. Sceny `WorldC_High` brak w tym worktree.
 - Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b022-merge-s25/putry/audit.py`, potem eksport wyspy EC i porównania Blender clear oraz overcast.
+
+## codex-b022-merge-s25 · przekazanie
+- Obejrzano porównania przed i po dla Putry i wyspy EC w Blenderze. Wszystkie 10 wygenerowanych PNG ma identyczną zawartość pikseli jak w raportach źródłowych. Przyrost szklenia wynosi 41,6 m, a wyposażenie wyspy ma 254 → 366 trójkątów LOD0.
+- Odbiór Unity High wymaga projektu z zaimportowaną sceną i redo regionu. Następny krok lidera `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022-merge-s25/WYNIKI.md'`.
