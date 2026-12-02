@@ -1386,3 +1386,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b017-horizon-s25 · pomiar offline
 - Na geometrii archiwalnej porównano 13 komórek HLOD. Obie wersje mają 2134 trójkąty i 26 prymitywów. Nowe punkty leżą 20,82 m i 19,82 m od archiwalnych powierzchni wykluczenia. Reguła 1,8 m zastępuje jedną lipę.
 - Następny krok: `blender -b --factory-startup -P artifacts/codex-b017-horizon-s25/render.py` i oględziny High w dwóch pogodach.
+
+## codex-b017-horizon-s25 · korekta po clear
+- Pierwsze porównanie odsłoniło fragmenty płaskiej czaszy nad zbyt niskimi kartami. Obniżono czaszę i rozdzielono modulację korony od obniżenia narożników. 90 testów w pierwszym przebiegu, ponowna walidacja po korekcie.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b017-horizon-s25/offline.py`, potem render obu ustawień światła.

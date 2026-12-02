@@ -70,7 +70,7 @@ CROWN_BAND_V = (0.34, 0.60)
 CROWN_BAND_TOP_V = 0.572
 CROWN_BAND_VARIATION = (0.77, 1.18)
 CROWN_BAND_NOISE_M = 11.0
-CROWN_BAND_SHEET_SCALE = 0.84
+CROWN_BAND_SHEET_SCALE = 0.64
 BACK_OFF_M = 6.0
 BACK_H = (1.04, 1.22)
 CANOPY_EDGE_M = 5.0        # canopy vertices this close to an outer stand edge are lowered ...
@@ -608,6 +608,7 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
             hw *= np.array([tv[0] + (tv[1] - tv[0]) * _vnoise2(p[0], p[1], TOP_NOISE_M) for p in pts])
             if chm is not None:
                 hw *= np.array([1.0 + CHM_TOP_JITTER * (2.0 * _hash01(f"tj:{p[0]:.1f}:{p[1]:.1f}") - 1.0) for p in pts])
+            untrimmed = hw.copy() if crown_cell else None
             # ADR 0187: where the outer stand edge turns sharply (end of a belt, corner of a block) the wall steps
             # down, so a stand seen end-on does not finish in a full-height vertical cut ("theatre flat")
             if nseg >= 2:
@@ -652,12 +653,12 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
                 v0, vm = 0.0, edge_v_main(edge_info)
                 if crown_segments[i]:
                     v0, vm = CROWN_BAND_V
-                    # Preserve the corner drop while measuring the opaque crown top in the cropped picture.
-                    nominal = np.array([wall_h(p, edge_info, mix) for p in pts[idx]])
+                    # Preserve a corner drop without multiplying the two independent height variations.
+                    corner = np.clip(heights / untrimmed[idx], 0.78, 1.0)
                     height_scale = (vm - v0) / (CROWN_BAND_TOP_V - v0)
                     lo, hi = CROWN_BAND_VARIATION
                     heights = np.array([h_local(p) * (lo + (hi - lo) * _vnoise2(*p, CROWN_BAND_NOISE_M, "crown"))
-                                        for p in pts[idx]]) * height_scale * np.minimum(1.0, heights / nominal)
+                                        for p in pts[idx]]) * height_scale * corner
                 wtop = zg[idx] + heights
                 nrm = np.zeros((len(idx), 2))
                 nrm[:-1] += outw[i:j + 1]
