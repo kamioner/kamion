@@ -1322,3 +1322,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b020-island-s25 · walidacja
 - Przebieg dróg w pamięci zbudował asfalt pod azylem i nową wyspę. Przekrój 6,06 → 4,52 m, obrys 129,9 → 94,6 m². Obejrzano cztery kadry Blender clear/overcast i dwa archiwalne Unity High. Próbki nie wykazały wystającego starego krawężnika na odzyskanym pasie.
 - 83 testy zielone, w tym cztery zestawy budżetowe. Następny krok: `Get-Content artifacts/codex-b020-island-s25/WYNIKI.md` i redo C po fali 20 z kontrolą High kadru cm92458760.
+
+## codex-vqa-cams-s25
+- Krok 1. Przeczytano zasady, ADR 0010/0353 i przeglad fali 20. Potwierdzono brak testu przeszkod w cameras_generic oraz stale pozycje edge i chase w importerze.
+- Nastepny krok: rg -n 'AddEdgeCameras|AddControlCameras|route_polyline' tools/worldgen game/Assets/_Project
