@@ -1408,3 +1408,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Spec sprzed ADR (ea4ba1281) i po fali 18 (483f63428): SW 5 → 8 rzędów, 94,78 → 32,47 m. NE 7 → 8 rzędów, 48,78 → 33,74 m. Obejrzano cztery kadry Blender Cycles w pogodzie clear i overcast.
 - Pełny raport kafla flaguje trzy kolumny SW w masce wykluczenia. Wszystkie są obecne w specu. Do weryfikacji w scenie są stacje 39,938 / 108,881 / 135,366 m.
 - Następny krok: `Get-Content artifacts/codex-b029-piers-s25/pytest.txt` — odczytać wynik testów regresji i budżetów po zakończeniu pytest.
+
+## codex-b029-piers-s25 · przekazanie
+- Pytest przez wgpy.cmd: 115 passed (305,90 s), w tym regresja rozpiętości i cztery wymagane zestawy budżetowe. B-029 jest już w eksporcie; redo niepotrzebne. Bez zmian generatora i bez Unity.
+- Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b029-piers-s25/UNITY-QA.md'` — porównać High clear i overcast oraz zweryfikować trzy flagi maski SW.
