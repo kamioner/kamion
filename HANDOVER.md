@@ -529,6 +529,7 @@ aw\derived\<kafel> /MIR` dla każdego przebudowanego kafla; przed reimportem spr
 - 22.11 01:2x (s24) :17 — 4 agentów wznowionych po limicie pracuje.
 - 22.11 :xx (s24) **Scalony monuments-s24 (ADR 0325)**: figura Zygmunta Augusta (2380 tris, kryza/korona/łańcuchy/płaszcz bez rąk — jak rzeźba; twarz toporna, w cieniu ciemna), bruk Placu Czarnieckiego: granit w romby z czerwonymi pasami (krata 2,255 m / 53,75° z ortofoto), tekstury +16,6 MB High; EditMode 1412/0. Kafle NIE synchronizowane (fala 6 przebudowuje bez tego kodu → knyszyn/tykocin do przebudowy po fali). Do usunięcia ręcznie: C:\artifacts\monuments-s24 (rendery Blendera poza repo, blokada zabezpieczeń). Pozostali: regen-wave-6, road-surface, banks-verges.
 - 22.11 :17 (s24) — 3 agentów w toku (fala 6/build #4, road-surface, banks-verges).
+- 02.12 04:20 s25: Codex limit wrócił 04:09 — codex-resume.sh wznowił 7 zleceń; ręcznie start codex-krtg-viaway-s25 (E:). Fala 20 stanęła na fidelity dw678-01: brak overrides.yaml w nowych kaflach → dodane domyślne (reguły wiejskie fali 13) dla 75 kafli etapów 2–6 (main + fala 20); chain wznowiony. Codex aktywne 8.
 - 02.12 03:48 kontrola s25: Codex nadal spend cap; fala 20 — kotwice gotowe, pierwszy nowy kafel DW678 w build_world (od 03:26); dysk 95 GB; bez push.
 - 02.12 03:18 kontrola s25: Codex nadal spend cap; fala 20 — dw669-wiadukt przeszło KRTG (strict) i jest na fidelity; dysk 95 GB; bez push.
 - 02.12 02:48 kontrola s25: Codex nadal spend cap (2h20 od 00:25; test co 10 min), fala 20 build_world dw669-wiadukt (od 01:58), dysk 95 GB; bez push.
