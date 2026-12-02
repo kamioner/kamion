@@ -1,24 +1,28 @@
-"""Offline completeness, provenance and row types for the six D67 stage queues."""
+"""Offline completeness, provenance and row types for the D67 stage queues."""
 import csv
 import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 DATA = Path(__file__).resolve().parents[2] / "Data"
 SOURCE = json.loads((DATA / "SourceManifests/osm-geofabrik-podlaskie.json").read_text("utf-8"))
 
 
-def stage_tiles():
+def stage_tiles(stages, expected_count):
     tiles = []
-    for stage in range(1, 7):
+    for stage in stages:
         with (DATA / f"Plans/d67-etap{stage}/queue.csv").open(encoding="utf-8-sig", newline="") as stream:
             tiles.extend(row["tile"] for row in csv.DictReader(stream))
-    assert len(tiles) == len(set(tiles)) == 96
+    assert len(tiles) == len(set(tiles)) == expected_count
     return tiles
 
 
-@pytest.mark.parametrize("tile", stage_tiles())
+PREFLIGHT_TILES = stage_tiles(range(7, 10), 46)
+
+
+@pytest.mark.parametrize("tile", stage_tiles(range(1, 7), 96) + PREFLIGHT_TILES)
 def test_restrictions(tile):
     doc = json.loads((DATA / "Regions" / tile / "turn_restrictions.json").read_text("utf-8"))
     assert doc["schema"] == "truck-sim-pl/turn-restrictions/1"
@@ -42,6 +46,12 @@ def test_restrictions(tile):
                 assert isinstance(row[key], list) and row[key]
                 assert all(type(value) is int and value > 0 for value in row[key])
         assert row["via_is_way"] == bool(row.get("via_ways"))
+
+
+@pytest.mark.parametrize("tile", PREFLIGHT_TILES)
+def test_fidelity_overrides_input(tile):
+    path = DATA / "Regions" / tile / "overrides.yaml"
+    assert isinstance(yaml.safe_load(path.read_text("utf-8"))["overrides"], list)
 
 
 @pytest.mark.parametrize("pinned", [False, True])

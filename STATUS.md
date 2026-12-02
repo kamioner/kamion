@@ -1271,3 +1271,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-preflight-25-27-s25 · rozpoznanie
 - Przeczytano zasady, plany, powiązane ADR-y i preflight 21–24. Na bazie 5c95cd8e4 brakuje overrides.yaml w 46 nowych kaflach; wszystkie mają turn_restrictions.json.
 - Następny krok: `rg -n 'overrides.yaml|turn_restrictions' tools/worldgen tests/gis` i kontrola danych wejściowych oraz zależności fal.
+
+## codex-preflight-25-27-s25 · komplet danych authored
+- Dodano 46 minimalnych overrides.yaml wymaganych przez fidelity (0/46 → 46/46). Zakazy skrętu pozostają 46/46. Kontrola wejść i schematu: 188 pozytywnych przypadków.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap7.py tests/gis/test_d67_etap8.py tests/gis/test_d67_etap9.py` oraz odczyt cache, kotwic i PBF.
