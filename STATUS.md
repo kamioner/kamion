@@ -1374,3 +1374,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b010-greenery-s25 · przekazanie
 - 93 testy zaliczone, w tym cztery wymagane zestawy budżetowe. Gotowe kadry, pomiar z archiwalnego High, kamery kontroli oraz raport. Redo po fali 20: bialystok-industrial-c, chunki 1_3, 1_4, 1_5, 2_6, 2_7.
 - Następny krok lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b010-greenery-s25/WYNIKI.md'` i odbiór High clear/overcast po odtworzeniu C.
+
+## codex-b004-trees-s25 · rozpoznanie
+- ADR 0347 wdrożył filtr skrajni dla instancji, ale walidator B-004 nadal traktuje źródłowe korony i punkty drzew jako obiekty na wstędze grafu. Dostępny obrys asfaltu i wyeksportowane instancje C.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b004-trees-s25/audit.py`.
