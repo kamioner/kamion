@@ -1416,3 +1416,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-backlog-audit-s25 · zakres
 - Baza audytu `d9f184715`. Przeczytano zasady, standard grafiki oraz zakres backlogu: 133 wiersze historyczne, z czego 99 objęto zleceniem.
 - Następny krok: `git log --first-parent --merges --oneline -150` i porównanie z `HANDOVER.md`, ADR oraz `artifacts/codex-b*/WYNIKI.md`.
+
+## codex-backlog-audit-s25 · klasyfikacja
+- Uzupełniono 99 statusów i TOP-15. Potwierdzono późniejsze scalenia B-024/B-046/B-088 z lokalnej migawki `58ce9d38a` przez odczyt Git w tym worktree.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, kontrola tabeli i raport.
