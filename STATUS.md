@@ -1529,3 +1529,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · zapisz wstępny raport integracji
 - Raport i dowody skopiowano do katalogu zadania. Pełny GIS pracuje na pierwszym planie, ostatni wynik w logu.
 - Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30
+
+## codex-gen-integration2-s25 · sprawdź przyszłe scalenie po fali 20
+- Próba merge-tree względem 4bb201693 zgłasza trzy konflikty. Opisano rozwiązanie utrzymujące audyt alejek, KRTG v3 i bramkę NoData.
+- Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30
