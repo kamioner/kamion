@@ -1293,3 +1293,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b012-markings-s25 · generator i geometria
 - `painted_line` obsługuje P-3a/P-3b/P-5/P-6. P-14 w trybie autorskim zachowuje pełne prostokąty na końcu. Testy mierzą siatkę oznakowania podłużnego i poprzecznego.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_markings_pl_standards.py tests/gis/test_signs_p1_0279.py tests/gis/test_signs_audit_0279.py tests/gis/test_roundabout_0274.py tests/gis/test_lane_edges.py` i sprawdzenie bramek budżetu.
+
+## codex-b012-markings-s25 · przekazanie
+- Końcowy pytest przez wgpy.cmd: 213 zaliczonych, w tym 69 przypadków z czterech plików budżetowych. Obejrzano cztery PNG offline. Slot heavy zwolniony. Raport i dowody: artifacts/codex-b012-markings-s25/.
+- Lista redo dla obecnych danych: pusta. Po dodaniu potwierdzonego wpisu w C następny krok lidera po zajęciu slotu: `pwsh scripts/import-region.ps1 -Region bialystok-industrial-c -Build`, następnie High clear/overcast według WYNIKI.md.
