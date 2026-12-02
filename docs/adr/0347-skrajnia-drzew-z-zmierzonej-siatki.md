@@ -63,3 +63,7 @@ w graniastosłup „jezdnia + 1,5 m, 0–4,7 m” (kafel bez `road_carriage.wkt`
 ## Do przebudowy (kafle korytarza, lista dla lidera)
 Wszystkie kafle korytarza `tykocin` (trip `tykocin` w `nav_trips.json`), pilnie `knyszyn-w`, `dw671-tykocin-01` (miejsce klatki t=2260),
 szpalery DK65 `dk65-01…11`; reszta przy najbliższej regeneracji (generator nie zmienia nic poza instancjami drzew).
+
+## Dopisek B-004 — kontrola pni w wyeksportowanym świecie
+
+Walidator M37 zachowuje punkty OSM, BDOT i środki koron z ortofoto przy wstędze grafu jako wpisy informacyjne o danych wejściowych. Domyślne wykonanie oznacza pozycje drzew w świecie jako `UNVERIFIED`. Opcja `--check-built-trees` weryfikuje sumy SHA-256 eksportów instancji z manifestem regionu i sprawdza, czy środek pnia leży wewnątrz `road_carriage.wkt`. Wynik dotyczy rzutu poziomego prototypów `tree_*` poza pokrywą `tree_floor`. Zakres pomiaru skrajni koron pozostaje opisany w pkt 2 i 4. Geometria wypieczona w siatkach `plot_kit` oraz różnica wysokości dróg wielopoziomowych wymagają osobnej kontroli.

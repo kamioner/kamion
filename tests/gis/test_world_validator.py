@@ -8,6 +8,7 @@ region data (skipped when the committed files are missing).
 
 from __future__ import annotations
 
+import hashlib
 import json
 
 import pytest
@@ -52,6 +53,42 @@ def test_mutation_pole_in_carriageway_detected():
     fs = overlaps.check(w)
     hit = [f for f in fs if f.category == "object_in_carriageway" and f.id == "osm:node/1"]
     assert hit and hit[0].severity == "error" and hit[0].extra["depth_m"] > 2.0
+
+
+def test_source_trees_in_graph_ribbon_are_informational():
+    w = synth_world()
+    w.trees.append({"id": "canopy:1", "e": 0.0, "n": 0.0, "r": 3.0})
+    w.points.append({"id": "osm:node/1", "kind": "tree", "e": 10.0, "n": 0.0})
+    w.points.append({"id": "bdot:tree", "kind": "tree", "e": 20.0, "n": 3.7})
+
+    fs = overlaps.check(w)
+    assert {(f.id, f.category, f.severity) for f in fs} == {
+        ("canopy:1", "tree_source_in_carriageway", "info"),
+        ("osm:node/1", "tree_source_in_carriageway", "info"),
+        ("bdot:tree", "tree_source_near_carriageway", "info"),
+    }
+
+
+def test_built_trees_use_asphalt_footprint_and_matching_instance_export(tmp_path):
+    w = synth_world()
+    # The asphalt is offset from the graph ribbon. Only the final trunk at N=8 is on asphalt.
+    (tmp_path / "road_carriage.wkt").write_text("POLYGON ((-10 5, 10 5, 10 11, -10 11, -10 5))", encoding="utf-8")
+    data = json.dumps({"instances": [
+        {"p": "tree_linden", "e": 0.0, "n": 0.0},
+        {"p": "tree_maple", "e": 1.0, "n": 8.0},
+        {"p": "tree_floor", "e": 2.0, "n": 8.0},
+        {"p": "tree_pine", "e": 3.0, "n": 5.0},
+    ]}).encode("utf-8")
+    path = tmp_path / "instances_0_0.json"
+    path.write_bytes(data)
+    w.manifest["chunks"][0]["instances"] = {"sha256": hashlib.sha256(data).hexdigest()}
+
+    hit, = overlaps.check_built_trees(w, tmp_path)
+    assert (hit.id, hit.category, hit.severity) == ("instance:0_0:1", "object_in_carriageway", "error")
+    assert hit.extra["depth_m"] == 3.0
+    path.write_bytes(data + b"\n")
+    with pytest.raises(ValueError, match="does not match the region manifest"):
+        overlaps.check_built_trees(w, tmp_path)
 
 
 def test_overhead_gantry_board_is_not_in_carriageway():

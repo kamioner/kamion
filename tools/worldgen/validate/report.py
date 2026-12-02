@@ -21,6 +21,12 @@ CAMERA_SCHEMA = "truck-sim-pl/world-validator-cameras/1"
 TOP_N = 20
 
 
+def _tree_check_status(w: World) -> str:
+    if w.built_tree_check:
+        return "Sprawdzono środki pni wyeksportowanych instancji względem obrysu asfaltu w rzucie poziomym."
+    return "Pozycje drzew w świecie: UNVERIFIED. Kontrola eksportu wymaga --check-built-trees."
+
+
 def _tile_link(w: World, chunk: str | None) -> str:
     if not chunk:
         return "-"
@@ -73,7 +79,7 @@ def write_md(w: World, findings: list[Finding], out: Path, runtime_s: float | No
              f"warn {s['by_severity'].get('warn', 0)}, info {s['by_severity'].get('info', 0)}), "
              f"z czego na trasie G3 (±60 m): **{sum(s['on_route_by_category'].values())}**"
              + (f", czas walidatora: {runtime_s:.1f} s" if runtime_s else ""),
-             "",
+             "", _tree_check_status(w), "",
              "## Liczby wg kategorii", "",
              "| kategoria | liczba | na trasie G3 |", "|---|---|---|"]
     for cat, n in s["by_category"].items():
@@ -103,6 +109,7 @@ padding:2px 6px}}th{{background:#eee}}</style></head><body>
 <p>Znaleziska: <b>{s['count']}</b> (error {s['by_severity'].get('error', 0)},
 warn {s['by_severity'].get('warn', 0)}, info {s['by_severity'].get('info', 0)});
 na trasie G3 (±60 m): <b>{sum(s['on_route_by_category'].values())}</b>. Lokalne E/N (m), lat/lon WGS84.</p>
+<p>{_tree_check_status(w)}</p>
 <table><tr><th>#</th><th>kategoria</th><th>severity</th><th>E</th><th>N</th><th>lat</th><th>lon</th><th>id</th>
 <th>szczegół</th><th>kafelek</th></tr>
 {rows}</table></body></html>"""
@@ -116,7 +123,7 @@ def write_json(w: World, findings: list[Finding], out: Path, runtime_s: float | 
     s = summarize(findings)
     doc = {"schema": SCHEMA, "region": w.region_id,
            "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84; chunk = 256 m tile",
-           "params": PARAMS, "runtime_s": runtime_s, "summary": s,
+           "params": PARAMS, "runtime_s": runtime_s, "summary": s, "built_tree_check": w.built_tree_check,
            "findings": [f.as_dict() for f in findings]}
     if prev is not None:
         doc["diff_vs_prev"] = diff(prev, doc)

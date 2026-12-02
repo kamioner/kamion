@@ -106,6 +106,7 @@ class World:
     consistency_qa: dict = field(default_factory=dict)     # road_consistency_qa.json (existing, not duplicated)
     manifest: dict = field(default_factory=dict)          # world_manifest.json
     overrides: list[dict] = field(default_factory=list)   # overrides.yaml entries
+    built_tree_check: bool = False                       # checked exported trunk centres vs asphalt footprint
 
     def to_abs(self, e: float, n: float) -> tuple[float, float]:
         return (e + self.origin[0], n + self.origin[1])

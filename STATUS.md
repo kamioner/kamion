@@ -1378,3 +1378,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b004-trees-s25 · rozpoznanie
 - ADR 0347 wdrożył filtr skrajni dla instancji, ale walidator B-004 nadal traktuje źródłowe korony i punkty drzew jako obiekty na wstędze grafu. Dostępny obrys asfaltu i wyeksportowane instancje C.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b004-trees-s25/audit.py`.
+
+## codex-b004-trees-s25 · pomiar i poprawka
+- Historyczny i bieżący walidator wskazały te same 53 środki koron. 52 leżą na asfaltowym obrysie, a żaden pień ze 133 759 wyeksportowanych instancji C na nim nie stoi. Najbliższy asfaltowi pień ma odstęp 2,22 m.
+- Walidator opisuje pokrycie danych źródłowych jako informację i sprawdza faktyczne pozycje przez opcję `--check-built-trees`. Następny krok: `blender -b --factory-startup -P artifacts/codex-b004-trees-s25/render.py`.
