@@ -53,7 +53,8 @@ REGIONS = REPO / "Data" / "Regions"
 RATIO = 100.0          # ESTIMATED: transition length per metre of edge step (edge skew 1:100 on average, 1:67 at most)
 MIN_LEN_M = 20.0       # ESTIMATED
 MAX_LEN_M = 80.0       # ESTIMATED
-MIN_STEP_M = 0.005     # steps below this are left alone (float noise of two builds of the same data)
+MIN_STEP_M = 0.005     # practical threshold for axis, marking and non-blendable width differences
+WIDTH_EPS_M = 1e-10   # blendable widths must agree at the cut, to numerical precision
 SEAM_EPS_M = 0.05      # a chain end lies on the seam line within this distance
 MATCH_M = 0.5          # the two halves of a road cut at the seam: same OSM way, ends within this distance
 MIN_RAMP_HALF_M = 0.5  # an in-chain shoulder step with less room than this on a side stays a step
@@ -337,7 +338,7 @@ def plan_pair(e: End, x: End, neighbour: str | None = None) -> Taper | None:
         offset = math.hypot(vx, vy)
         step = max(step, e.hw - hw_seam, x.hw - hw_seam, offset)
         skipped = None
-    if step < MIN_STEP_M and not skipped:
+    if step < MIN_STEP_M and not skipped and not (blend_hw and abs(dhw) >= WIDTH_EPS_M):
         return None
     length = min(max(RATIO * step, MIN_LEN_M), MAX_LEN_M, 2.0 * limit)
     return Taper(chain=e.chain, end=e.end, length=float(length), hw_own=e.hw, hw_other=x.hw,
@@ -454,16 +455,18 @@ def apply_widths(net: Nw.Network, tapers: list[Taper]) -> list[dict]:
             prev = c.meta.get("center_offset")
             c.meta["center_offset"] = lat if prev is None or len(prev) != len(lat) else prev + lat
         dhw = t.hw_seam - t.hw_own
-        if t.skipped or abs(dhw) < MIN_STEP_M / 2:
+        if t.skipped or abs(dhw) < WIDTH_EPS_M / 2:
             continue
         c.hw = c.hw + dhw * k
-        for i in np.unique(c.sec_idx[k > 0]):
-            sec = net.sec_list[int(i)]
-            if t.d94:
-                sec.lane_edges_follow_width = True
-            elif not sec.lane_follow and not sec.lane_edges:
-                sec.lane_follow = True                    # lanes share the local width inside the transition
-                sec.provenance["lanes_follow_width"] = "derived:seam_taper (ADR 0275)"
+        # A millimetric edge correction does not change lane layout along the entire section.
+        if t.d94 or abs(dhw) >= MIN_STEP_M / 2:
+            for i in np.unique(c.sec_idx[k > 0]):
+                sec = net.sec_list[int(i)]
+                if t.d94:
+                    sec.lane_edges_follow_width = True
+                elif not sec.lane_follow and not sec.lane_edges:
+                    sec.lane_follow = True                # lanes share the local width inside the transition
+                    sec.provenance["lanes_follow_width"] = "derived:seam_taper (ADR 0275)"
         m = max(2, int(math.ceil(2 * float(c.hw.max()) / 1.75)))
         c.m_lat = m + (m % 2)
     for t in tapers:

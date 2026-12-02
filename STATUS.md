@@ -1239,3 +1239,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-route-height-s25 · rozpoznanie
 - Wznowienie z czystego `1a93accc5`. Odczyt GLB potwierdza skok na w415473452 między pomostem s8-08 i drogą s8-07. Linki wskazują właściwe przecięcie grafu. Zmiana fali 19 dotyczyła profili bocznych.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-route-height-s25/probe.py` z PYTHONPATH tools/worldgen, wraz z porównaniem niwelety i NMT.
+
+## codex-route-height-s25 · przekroje
+- Uzgodniono blendowalne półszerokości poniżej 5 mm. Test lustrzany odróżnia przypadek zachowania przekroju ADR 0095 i sprawdza zamianę nominalnych szerokości stron.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_seam_taper_0275.py`.
