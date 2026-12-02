@@ -9,3 +9,11 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: dw678-03-production-hall-ribbon
+    target: {building: "bdot:2C9A9AB3-7AC6-0F0D-E053-CA2BA8C04DCD"}
+    set: {hall_facade: ribbon}
+    reason: W20 route-s0158. Production hall in BDOT10k. Facade layout WORKING_VALUE.
+  - id: dw678-03-warehouse-grouped
+    target: {building: "bdot:96c3e470-d5fe-11e8-a630-f01faf546c5e"}
+    set: {hall_facade: grouped}
+    reason: W20 route-s0158. Warehouse in BDOT10k. Facade layout WORKING_VALUE.

@@ -9,3 +9,9 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: dw678-02-chase-utility-hall
+    target: {building: "osm:way/1370878459"}
+    set: {typology: hall, hall_facade: grouped, wall_material: hall_wall_profiled_silver}
+    reason: >-
+      W20 chase. OSM building=yes and a 250 m² rectangular footprint. Compact industrial
+      appearance is a visual WORKING_VALUE; actual use and position of openings are UNVERIFIED.

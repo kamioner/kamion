@@ -20,3 +20,9 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: dw678-01-west-edge-outbuilding
+    target: {building: "bdot:2C9A9AB4-BFC9-0F0D-E053-CA2BA8C04DCD"}
+    set: {rural_outbuilding: true, wall_material: hall_wall_silver}
+    reason: >-
+      W20 edge-west. BDOT10k identifies an outbuilding with a flat LoD2 roof (1000).
+      Reuse the rural openings and plinth at the scale of the outbuilding.
