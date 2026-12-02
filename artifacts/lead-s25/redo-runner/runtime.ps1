@@ -280,7 +280,12 @@ function Build-RedoTile([string]$Tile, [string]$Log) {
     if ([Convert]::ToHexString($header) -cne '4B4E41560200') { throw "Nieprawidłowy nagłówek KNAV v2: $bin" }
     $asset = Get-RedoNavAsset $Tile
     Copy-Item -LiteralPath $bin -Destination $asset -Force
-    Invoke-RedoStep 'fidelity' $python @('tools/worldgen/fidelity/run.py','--region',$Tile,'--art',"$run/fidelity/$Tile") $Log
+    # s25: fidelity/run.py wymaga --art wewnątrz worktree (relative_to) — piszemy w torze, kopiujemy do stanu przebiegu.
+    $artLocal = "artifacts/redo-fidelity/$Tile"
+    Invoke-RedoStep 'fidelity' $python @('tools/worldgen/fidelity/run.py','--region',$Tile,'--art',$artLocal) $Log
+    $artRun = "$run/fidelity/$Tile"
+    New-Item -ItemType Directory -Force $artRun | Out-Null
+    Copy-Item -Path "$artLocal/*" -Destination $artRun -Recurse -Force
 }
 
 function Get-RedoNavAsset([string]$Tile) {
