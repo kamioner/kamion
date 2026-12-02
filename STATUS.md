@@ -1293,3 +1293,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b003-barriers-s25 · przekazanie
 - 89 testów zielonych. Audyt aktualnego `streetscape_qa.json` potwierdza 0 wolnych końców i 0 nakładek prowadnic. Obejrzano zachowane kadry High clear i overcast fali 15. B-003 już wdrożone, lista redo pusta.
 - Następny krok lidera: `Get-Content artifacts/codex-b003-barriers-s25/WYNIKI.md` i zamknięcie B-003 po sprawdzeniu dowodów. Komenda kontrolnego renderu jest w raporcie.
+
+## codex-b011-roofs-s25 · rozpoznanie
+
+- ADR 0238 wdraża dachy z OSM i reguł oraz paletę bloków ESTIMATED. Reguła 12% w ADR 0295 nadal dodaje drewniane domy bez wpisu autorskiego.
+- Następny krok: `rg -n 'wooden =|dom_drewniany' tools/worldgen/streetscape/buildings_mesh.py tests/gis` i ograniczenie wyboru do jawnych wpisów.
