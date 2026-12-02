@@ -1382,3 +1382,20 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `git diff --check 740699dde` i zapisać WYNIKI.md z instrukcją kontroli po imporcie.
 - Krok 3. PASS offline po audycie B-016. Zapisano WYNIKI.md oraz 12 obejrzanych zestawień w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b016-towerlod-s25/`. Kod i generowane kafle pozostawiono na stanie bazowym.
 - Następny krok dla lidera po redo rundy 2 (region `bialystok-industrial-c`, chunk `6_6`): `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b016-towerlod-s25/UNITY-QA.md`.
+
+## codex-black-building-s25 · audyt źródła
+- B-017 zmieniał las 6BC0. Jego render offline importuje chunki i instancje, a pomija GLB pierścienia far-field. W High clear po B-017 sylwetka nadal jest widoczna.
+- Następny krok: `blender -b --factory-startup -P artifacts/codex-black-building-s25/identify.py` — przypisać piksele do prymitywu.
+
+## codex-black-building-s25 · identyfikacja
+- Odtworzono High clear B-017 piksel w piksel (AE 0). Siedem promieni z czarnej bryły trafia w karty `trees_tree_linden_0.lod2`, a żaden w siatkę budynków. Atlas lipy ma poprawne RGB i przezroczystość. W archiwalnym far-field minimum liniowego Y to 0,054372 Low i 0,055079 High.
+- Dodano kontrolę albedo obu GLB. Pytest z czterema zestawami budżetowymi: 97 passed.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-black-building-s25/layers_render.py` — porównać granicę przejść przezroczystych Cycles w obu pogodach.
+
+## codex-black-building-s25 · poprawka Cycles
+- Kontrolne A/B clear potwierdziło, że podniesienie transparent_max_bounces z 8 do 128 usuwa sylwetkę. Wspólny preset Cycles używa teraz limitu zgodnego z wypiekiem drzew.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-black-building-s25/layers_render.py` — odbiór finalnego presetu w obu pogodach.
+
+## codex-black-building-s25 · odbiór i przekazanie
+- Cycles High clear i overcast, oględziny 4 PNG: w oknie sylwetki prawie czarne piksele 485 → 0 i 482 → 0. Oba obrazy przed są identyczne pikselowo z B-017 „po”. Archiwalne ujęcia Unity tej kamery nie pokazują bryły. Redo: brak.
+- Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-black-building-s25/UNITY-QA.md'` — kontrola High clear/overcast w aktualnym imporcie.

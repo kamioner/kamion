@@ -248,6 +248,34 @@ def test_generated_far_field_skyline_budget():
     assert len(qa["tiers"]["Low"]["skyline"]["landmark_stack_proxies"]) == 2
 
 
+@pytest.mark.parametrize("tier", ["Low", "High"])
+def test_generated_far_field_albedo(tier):
+    """Check exported linear material factors and vertex RGB, independently of window-mode alpha."""
+    from route_corridor import _acc, read_glb
+
+    qa = json.loads((REGION_DIR / "generated" / "far_field_qa.json").read_text(encoding="utf-8"))
+    path = REPO / qa["tiers"][tier]["file"]
+    if not path.is_file():
+        pytest.skip(f"Generated far-field GLB unavailable: {path.name}")
+
+    doc, data, offset = read_glb(path)
+    luma = (0.2126, 0.7152, 0.0722)
+    # WORKING_VALUE: a guard against near-black exported swatches, not a calibration of lighting.
+    min_albedo = 0.01
+    for mesh in doc["meshes"]:
+        for primitive in mesh["primitives"]:
+            material = doc["materials"][primitive["material"]]
+            rgb = np.asarray(material["pbrMetallicRoughness"]["baseColorFactor"][:3])
+            if material.get("extras", {}).get("vertex_color"):
+                colors = _acc(doc, data, offset, primitive["attributes"]["COLOR_0"])
+                vertex_rgb = colors[:, :3]
+                if np.issubdtype(colors.dtype, np.integer):
+                    vertex_rgb = vertex_rgb / np.iinfo(colors.dtype).max
+                rgb = rgb * vertex_rgb
+            minimum = np.min(rgb @ luma)
+            assert minimum >= min_albedo, f"{tier}/{mesh['name']}/{material['name']}: Y={minimum:g}"
+
+
 def test_stand_wrapping_a_tile_corner_is_split_by_sector_0308():
     """A forest around the NE corner went whole to the sector of its centroid (east) and stood in the north neighbour."""
     from shapely.geometry import Polygon, Point

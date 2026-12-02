@@ -1302,6 +1302,9 @@ def setup_world(scene, engine, samples, res, light):
         scene.render.engine = "CYCLES"
         scene.cycles.samples = samples
         scene.cycles.use_denoising = True
+        # Match the tree baker's transparent depth. Rays along rows of impostor
+        # cards can reach the default limit while still passing through empty texels.
+        scene.cycles.transparent_max_bounces = 128
     else:
         scene.render.engine = "BLENDER_EEVEE_NEXT"
         scene.eevee.taa_render_samples = samples
