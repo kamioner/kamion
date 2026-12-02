@@ -1513,3 +1513,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · scal KRTG v3
 - Włączono via-way w eksporcie oraz routingu C# z obsługą wcześniejszych formatów.
 - Następny krok: dotnet test tools/nav-runner/NavRunner.sln
+
+## codex-gen-integration2-s25 · zweryfikuj nawigację
+- Navgraph 73/73 i nav-runner 119/119. GIS pominie 12 testów wymagających przebudowy kafla i zapisu produktów.
+- Następny krok: pwsh -NoProfile -File artifacts/codex-gen-integration2-s25/test-gis.ps1
