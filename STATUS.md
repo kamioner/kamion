@@ -1302,3 +1302,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - 109/109 testów. Raport C zawiera 586 drzew liściastych w Low, 34/90 frontów z żywopłotem oraz 7,07 / 11,67 drzewa na 100 m w pasach 8 / 12 m. Obejrzano PNG offline i archiwalne clear oraz overcast.
 - Implementacja B-005 obecna od ADR 0163 i rozwinięta w 0170, 0308 i 0352. Lista redo pusta. Odbiór A16 UNVERIFIED.
 - Następny krok lidera: `Get-Content artifacts/codex-b005-greenery-s25/WYNIKI.md` i render kontrolny G7 z podanej komendy.
+
+## codex-b009-clearance-s25 · audyt
+- ADR 0164 i 0307 obsługują liczbowe `maxheight` w KRTG i B-16 na konstrukcjach. Graf nie zapisuje skrajni projektowej ani `goods`/`toll:hgv`. KRTG v3 na `codex-gen-integration2-s25` zachowuje pole `maxheight_cm` i ma komplet zajętych bitów flag.
+- Następny krok: `Get-Content Data/Overrides/osm_tag_fixes.yaml; rg -n 'CLEARANCE_BY_CLASS|def road_class' tools/worldgen/roads/standards.py`.
