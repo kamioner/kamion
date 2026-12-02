@@ -1255,3 +1255,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-owner-docs-etapy-s25 · rozpoznanie
 - Sprawdzono plany fal 25–27, ADR 0357 i 0282, HANDOVER do 05:00 oraz zakres buildu #12. Kolejki etapów 7–9 zawierają 2, 23 i 21 nowych kafli. Wszystkie trzy mapy są dostępne.
 - Następny krok: `magick C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap8-plan-s25/mapa-etap8.png -resize '1280x1280>' docs/owner/mapa-etap8.png`, potem zaktualizować oba dokumenty właściciela.
+
+## codex-owner-docs-etapy-s25 · mapy
+- Skopiowano i obejrzano trzy mapy. Etap 8 zmniejszono z 1500 × 1125 do 1280 × 960 px. Etapy 7 i 9 mają 858 × 946 i 960 × 960 px.
+- Następny krok po redakcji dokumentów: `git diff --check` i sprawdzenie odsyłaczy oraz liczby kafli z kolejkami.
