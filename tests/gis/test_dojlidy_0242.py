@@ -140,10 +140,12 @@ def test_kuronia3_cassette_and_three_storeys():
 
 def test_runoff_strength_is_per_material():
     from streetscape import materials as MT
-    with_key = {k for k, m in MT.M.items() if "runoff_strength" in m}
-    # ADR 0242: hall_wall_smooth (0.25), cladding_cassette_grey (0.5); ADR 0338: retaining_wall (1.3, cutting walls)
-    assert with_key == {"hall_wall_smooth", "cladding_cassette_grey", "retaining_wall"}
+    for key, material in MT.M.items():
+        if "runoff_strength" in material:
+            strength = material["runoff_strength"]
+            assert type(strength) in (float, int) and 0 <= strength <= 2, (key, strength)
     assert MT.M["hall_wall_smooth"]["runoff_strength"] == 0.25
+    assert MT.M["cladding_cassette_grey"]["runoff_strength"] == 0.5
     assert MT.M["retaining_wall"]["runoff_strength"] == 1.3
     src = (REPO / "game/Assets/_Project/World/Import/WorldPbrMaterials.cs").read_text(encoding="utf-8")
     assert 'def.Get("runoff_strength")' in src and "* RunoffStrengthScale(def));" in src

@@ -65,8 +65,9 @@ def test_extract_has_categories_not_names():
 
 
 def test_budget_snapshot_and_classes():
-    ids = {b["id"] for b in BUDGET["tiles"]}
-    assert len(ids) >= 21 and ids <= set(MP.built_regions())
+    ids = [b["id"] for b in BUDGET["tiles"]]
+    assert len(ids) == len(set(ids)) >= 21
+    assert set(ids) == set(PLAN["built"]) <= set(regions.REGIONS)
     cls = PLAN["budget_classes"]
     assert sum(len(c["tiles"]) for c in cls.values()) == len(BUDGET["tiles"])
     for c in cls.values():
@@ -112,10 +113,21 @@ def test_no_overlap_with_built_ring_or_each_other():
     for a, b in combinations(allr, 2):
         assert a.bbox != b.bbox, (a.id, b.id)
         assert box(*a.bbox).intersection(box(*b.bbox)).area == 0.0, (a.id, b.id)
-    taken = set(MP.built_regions().values()) | set(MP.RING_0231.values())
+    taken = {tuple(ij) for ij in PLAN["built"].values()} | set(MP.RING_0231.values())
     cells = [tuple(t["ij"]) for t in PLAN["candidates"]]
     assert len(cells) == len(set(cells)) and not set(cells) & taken
     assert not set(NEW) & set(MP.RING_0231)
+    replacements = PLAN["superseded_by"]
+    assert replacements.keys() <= CAND.keys() and not replacements.keys() & set(NEW)
+    for tid, tile in CAND.items():
+        bbox = tuple(tile["bbox"])
+        if tid in regions.REGIONS:
+            assert regions.get(tid).bbox == bbox
+        overlaps = [r for r in allr if r.id != tid and box(*bbox).intersection(box(*r.bbox)).area > 0]
+        if tid in replacements:
+            assert [(r.id, r.bbox) for r in overlaps] == [(replacements[tid], bbox)], tid
+        else:
+            assert not overlaps, (tid, [r.id for r in overlaps])
 
 
 def test_existing_entries_unchanged():

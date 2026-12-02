@@ -1240,3 +1240,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Na HEAD 1a93accc5 odtworzono 5 porażek, 18 testów przeszło. Szew ADR 0231 jest już zgodny z CSV etapu 3 po 7ae72c00c.
 - Rejestr ma 151 regionów, w tym 28 wielopowiatowych i 15 z wodą. Migawka budżetu ADR 0278 zawiera dokładnie ID historycznego pola built.
 - Następny krok po korektach: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/map_plan_0278.py`.
+
+## codex-rigid-tests-s25 · korekty kontraktów GIS
+- Plan 0278 odzyskuje 21 bazowych kafli z migawki budżetu, a jedyną zmianą JSON jest mapa 6 zastąpionych kandydatów. Testy powiatów, materiałów i wody sprawdzają odpowiednio specyfikację kafla, zakres importera i flagi rejestru.
+- Następny krok: `$env:PYTHONPATH = "$(Resolve-Path artifacts/codex-rigid-tests-s25);$env:PYTHONPATH"; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no_tile_rebuild -q -ra --tb=short tests/gis`.

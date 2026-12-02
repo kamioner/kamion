@@ -67,16 +67,21 @@ def test_tile_lies_between_kleeberga_and_dk65_01_and_matches_the_plan():
 
 
 def test_two_powiaty_and_single_powiat_regions_are_unchanged():
+    from powiaty import powiaty_for_bbox
+
     k = regions.get(RID)
     assert k.powiaty == ("2061", "2002")
-    multi = {RID, "dk65-10", "dk65-11"}        # ADR 0214: the DK65 tiles on the białostocki / moniecki boundary
-    multi |= {"bialystok-porosly", "bialystok-dojlidy-gorne"}   # ADR 0278: tiles on the city / powiat białostocki boundary
-    multi |= {"dw671-tykocin-08", "dw671-tykocin-09", "tykocin"}   # ADR 0231: DW671 tiles on the same boundary
-    multi |= {"dk8-wasilkow-01"}   # ADR 0315: DK8 north of C crosses the city limit (2002 57.8 % + 2061)
-    assert all(r.powiaty == (r.teryt_powiat,) for i, r in regions.REGIONS.items() if i not in multi)
     assert regions.get("dk65-10").powiaty == ("2002", "2008") and regions.get("dk65-11").powiaty == ("2008", "2002")
-    reg = yaml.safe_load((RDIR / "region.yaml").read_text(encoding="utf-8"))
-    assert reg["teryt_powiat"] == "2061" and reg["teryt_powiat_extra"] == ["2002"]
+    for rid, region in regions.REGIONS.items():
+        path = RDIR.parent / rid / "region.yaml"
+        if path.exists():
+            spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+            expected = (str(spec["teryt_powiat"]), *(str(p) for p in spec.get("teryt_powiat_extra", [])))
+            if spec.get("definition_only"):
+                assert expected == powiaty_for_bbox(region.bbox), rid
+        else:
+            expected = powiaty_for_bbox(region.bbox)
+        assert region.powiaty == expected, rid
 
 
 def test_both_seams_have_the_same_roads_on_both_sides():

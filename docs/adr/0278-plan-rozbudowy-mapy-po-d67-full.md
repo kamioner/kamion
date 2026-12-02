@@ -95,6 +95,13 @@ odpowiadały (reset połączenia), więc dane OSM pochodzą z API 0.6 w małych 
 - Styk z pierścieniem 0231: brak (kafle planu leżą w Białymstoku). Kafle zablokowane (knyszynska, dk65-01, Dojlidy):
   nic po ich stronie nie zmienione.
 
+## Aktualizacja po rejestracji etapów 1–6
+
+Pierwotna kolejka i szwy w `map_plan_0278.json` dokumentują decyzję z 2026-11-16. Zbiór `built` pochodzi
+z migawki budżetu tego ADR. Pole `superseded_by` wskazuje kandydatów, których całą komórkę zajmuje obecnie
+kafel o innym ID w rejestrze. Dla tych komórek obowiązują definicje aktualnych kafli. Kandydatów o zachowanym
+ID można powiązać bezpośrednio z rejestrem.
+
 ## Walidacja
 - `tests/gis/test_map_plan_0278.py` (26 testów, dane w gicie): plan deterministyczny == json, SHA256 wycinka == manifest,
   brak nazw/marek w celach, UA generyczny, wpisy == plan, kafel 2048 m na siatce, brak nakładania z 24 regionami i
