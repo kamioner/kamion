@@ -133,6 +133,7 @@ CORNER_TILES_0231 = {
     "bialystok-wygoda",  # D81: 91 m of Andersa across the SW corner (ADR 0278 tile 5).
     "dw676-suprasl-01", "dw676-suprasl-06",
     "s8-zambrow-17", "s8-zambrow-19", "s8-zambrow-21",
+    "dk19-sokolka-02", "dk19-sokolka-18", "dk19-sokolka-20",
 }
 DK65_NORTH_CORNER_TILES = {"dk65-grajewo-06", "dk65-grajewo-11", "dk65-grajewo-13", "dk65-grajewo-22"}
 

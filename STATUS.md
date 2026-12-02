@@ -1275,3 +1275,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-preflight-25-27-s25 · komplet danych authored
 - Dodano 46 minimalnych overrides.yaml wymaganych przez fidelity (0/46 → 46/46). Zakazy skrętu pozostają 46/46. Kontrola wejść i schematu: 188 pozytywnych przypadków.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap7.py tests/gis/test_d67_etap8.py tests/gis/test_d67_etap9.py` oraz odczyt cache, kotwic i PBF.
+
+## codex-preflight-25-27-s25 · bramki statyczne
+- 88 testów planu i budżetów oraz 2 testy definicji i noStart przeszły. Uzupełniono listę trzech krótkich kafli etapu 9 w regresji ADR 0231. Wszystkie bramki inputs w trybie odczytu i 11 wywołań WhatIf przeszły.
+- Skan OSM wykrył lokalne ryzyka strict KRTG w falach 25–27. Następny krok: `Get-Content artifacts/codex-preflight-25-27-s25/audyt.log -Tail 40` i sporządzenie raportu lidera.
