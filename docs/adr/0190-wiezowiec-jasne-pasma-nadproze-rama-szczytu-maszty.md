@@ -150,3 +150,20 @@ Na SW `wall_tint: [0.91, 0.98, 0.98]` moduluje tynk na obu LOD-ach (WORKING_VALU
 `ac_from_top: [4, 5]` umieszcza dwa klimatyzatory na osi kolumny pod czwartym i piątym oknem od góry, zgodnie
 z recenzjami s20 i M57. Oświetlenie Unity i rozstrzygnięcie sprzecznych referencji tynku SE pozostają do odbioru
 po integracji. Układ NW i dach są opisane w ADR 0200.
+
+## 7. S25 · runda 2 pasm okien
+
+Pasma SE na każdej z 11 kondygnacji mają nadal krótki i długi odcinek, zgodnie ze zdjęciem. Wysokość otworu
+wzrasta z 1,30 do 1,55 m (WORKING_VALUE). Wspólny plan obu LOD-ów zawiera 4 i 15 okien dwuskrzydłowych na odcinek.
+W istniejących komórkach atlasów symetryczne połówki i chłodniejsze jasne rolety oddzielają szklenie od ciepłego
+tynku. Modulatory SE i SW są miejscowe (WORKING_VALUE). Na NW na każdym piętrze widać sześć grup z ADR 0200.
+Na SW i NE górne kondygnacje mają po jednej kolumnie okien. Pas po oznaczeniu firmy jest pusty.
+
+Override SW dodaje `storefront`: 14,00 m szerokości z siedmioma polami, środkowym wejściem pod nadświetlem i markizą
+o projekcji 1,75 m (WORKING_VALUE). LOD0 ma cofnięte szkło, a LOD1 używa uproszczonej płyciny z tym samym podziałem.
+W obu LOD-ach markiza korzysta z barwienia wierzchołków materiału `hall_flashing`.
+
+Harness ADR 0238 zmierzył 5900 → 5758 trójkątów LOD0 i 1886 → 1856 LOD1. W modelu na płaskiej podstawie całkowita
+powierzchnia pasm SE wzrosła z 456,06 do 543,76 m². Sześć porównań offline i niezależna ocena PASS są w
+`artifacts/codex-tower2-s25/WYNIKI.md`. Kontrola materiałów i osadzenia w Unity High przypada po redo
+`bialystok-industrial-c`, z geometrią zmienioną w chunku `6_6`.

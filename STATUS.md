@@ -1358,3 +1358,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-tower2-s25 · pomiar
 - Zaliczone 41 testów wieżowca i budynków. W harnessie GIS 5900 → 5758 trójkątów LOD0 i 1886 → 1856 LOD1. Zapisano tylko sygnaturę wieżowca. Limity regionu, kamer i materiałów pozostały na poziomie bazowym.
 - Następny krok `blender -b -t 8 --python-exit-code 1 -P artifacts/codex-tower2-s25/render_tower.py -- przed po`.
+
+## codex-tower2-s25 · przekazanie
+- Obejrzano sześć par PNG z trzech kamer w clear i overcast. Niezależna recenzja PASS offline. Cztery bramki budżetowe wśród 117 zaliczonych testów. Pasma SE zyskały 87,70 m² powierzchni szklenia.
+- Redo po fali 20 obejmuje `bialystok-industrial-c`, chunk `6_6`, oraz atlasy `facade_atlas` i `facade_far`. Następny krok lidera `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-tower2-s25/UNITY-QA.md'`.

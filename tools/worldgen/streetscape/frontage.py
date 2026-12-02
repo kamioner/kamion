@@ -693,7 +693,8 @@ def roof_masts(acc, specs, edges, zroof):
 # whose length range holds the wall applies; other walls keep the hashed rule and the building's wall colour. Both
 # LODs read the same rectangles (facade_windows): LOD0 cuts them as openings with facade-atlas cells, LOD1 draws them
 # as quads of the far-row atlas inside the plain strip of the same <wall>__far_<kind> material (no opening geometry),
-# so a rule needs no material the generic office does not have.
+# so a rule needs no material the generic office does not have. An optional storefront uses frontage glazing
+# fields (span, z, pitch_m, transom_m) and an awning_depth_m. It occupies the ground floor below the window plan.
 FACADE_WINDOWS = ("ribbon", "column", "blank")
 FACADE_GROUP = {"ribbon": "ribbon", "column": "office"}        # <wall>__far_<kind> material of the LOD1 wall; also the
 # far-row group the windows are read from, except `glazing: light` bands: white-framed windows of the `office` rows
