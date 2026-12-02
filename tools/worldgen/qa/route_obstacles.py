@@ -40,7 +40,7 @@ VISUAL_NODES = ("furniture", "bridge", "buildings", "plots")
 VISUAL_SKIP = ("road_asphalt", "shoulder_gravel", "sidewalk_paving", "verge_grass", "bridge_soffit")
 
 
-def read_glb(path):
+def read_glb(path, nodes=None):
     """[(node name, material name, V (n,3) in region-local E, N, Z, T (m,3))] of a world chunk GLB (exporter axes
     (x, y, z) = (-E, U, N), terrain_mesh.gltf)."""
     b = Path(path).read_bytes()
@@ -60,7 +60,7 @@ def read_glb(path):
             return raw[:, :dt.itemsize * comps].copy().view(dt).reshape(-1, comps)
         return np.frombuffer(b, dt, count=a["count"] * comps, offset=off).reshape(-1, comps)
     for node in js["nodes"]:
-        if "mesh" not in node:
+        if "mesh" not in node or (nodes is not None and node.get("name") not in nodes):
             continue
         tr = np.array(node.get("translation", [0, 0, 0]), float)
         for prim in js["meshes"][node["mesh"]]["primitives"]:

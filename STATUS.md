@@ -1326,3 +1326,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-vqa-cams-s25
 - Krok 1. Przeczytano zasady, ADR 0010/0353 i przeglad fali 20. Potwierdzono brak testu przeszkod w cameras_generic oraz stale pozycje edge i chase w importerze.
 - Nastepny krok: rg -n 'AddEdgeCameras|AddControlCameras|route_polyline' tools/worldgen game/Assets/_Project
+- Krok 2. Dodano sprawdzanie siatek, NMT i profili koron dla kamer generowanych oraz korekte kadrow przy zestawie i chase w importerze. Bazowe PNG High clear/overcast zapisane i obejrzane. Pierwsze uruchomienie pytest: 79 zielonych, poprawiono fixture testu przypadku nierozwiazanego.
+- Nastepny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_control_camera_clearance.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

@@ -40,7 +40,7 @@ namespace Game.World.Import
             {
                 string region = EditorTools.Arg("-region", "bialystok-industrial-c");
                 string only = EditorTools.Arg("-tiers", "Low,High");
-                var r = Import(region, only.Split(','));
+                var r = Import(region, only.Split(','), EditorTools.Arg("-controlCameras", ""));
                 foreach (var t in r.TiersBuilt) WorldSceneBuilder.Build(r, t);
                 WorldSkyBake.Bake(region);   // ADR 0064: ground sky visibility + far sun shadows, attached to the scenes
                 Game.Editor.Setup.BuildScenes.Apply();
@@ -122,7 +122,7 @@ namespace Game.World.Import
         public const float LowBuildingsLod0M = 60f;
 
         // ------------------------------------------------------------------------------------------------- import
-        public static Result Import(string region, string[] tiers)
+        public static Result Import(string region, string[] tiers, string controlCameras = "")
         {
             string repo = EditorTools.RepoRoot;
             string regionDir = Path.Combine(repo, "Data", "Regions", region);
@@ -148,8 +148,17 @@ namespace Game.World.Import
                 r.RouteLimits = Arr(route.Get("maxspeed_kmh")).Select(v => v == null ? 0f : (float)Num(v)).ToArray();
             }
             else Debug.LogWarning($"[IMPORT] {routePath} missing: run `uv run --project tools/worldgen python scripts/export-route.py --region {region}`");
-            string camPath = Path.Combine(regionDir, "generated", "control_cameras.json");
-            if (File.Exists(camPath)) r.ControlCameras = Arr(Obj(Parse(File.ReadAllText(camPath))).Get("cameras"));
+            string camPath = string.IsNullOrEmpty(controlCameras)
+                ? Path.Combine(regionDir, "generated", "control_cameras.json")
+                : Path.GetFullPath(Path.Combine(repo, controlCameras));
+            if (File.Exists(camPath) || !string.IsNullOrEmpty(controlCameras))
+            {
+                var cameraDoc = Obj(Parse(File.ReadAllText(camPath)));
+                if (!string.IsNullOrEmpty(controlCameras) &&
+                    (Str(cameraDoc.Get("region")) != region || Str(cameraDoc.Get("schema")) != "truck-sim-pl/control-cameras/1"))
+                    throw new InvalidDataException($"[IMPORT] {camPath}: invalid camera schema or region (expected {region})");
+                r.ControlCameras = Arr(cameraDoc.Get("cameras"));
+            }
 
             string srcDir = Path.Combine(repo, "Data", "raw", "derived", region, "world");
             var chunkDefs = Arr(manifest.Get("chunks"));
