@@ -1366,3 +1366,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b010-greenery-s25 · korekta trasowania
 - W archiwalnym High jedna lokalizacja była przy utwardzeniu, a druga wymagała mniejszej korony, by uzyskać odstęp od jezdni. W YAML zostało 41 punktów.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b010-greenery-s25/archive_audit.py`, potem porównania Blender.
+
+## codex-b010-greenery-s25 · odbiór offline
+- Archiwalny High zaakceptował 41/41 punktów. Zmierzono 4,42 drzewa/100 m na 928 m, +4130/+3526 trójkątów High/Low i 0 nowych grup plot_kit w pięciu chunkach. Obejrzano osiem PNG clear/overcast przed i po.
+- Następny krok: `Get-Content artifacts/codex-b010-greenery-s25/pytest.log`, następnie przekazać WYNIKI.md i kamery liderowi po zakończeniu testów.
