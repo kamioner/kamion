@@ -428,6 +428,102 @@ links:
 # prefix of tiles present in Data/Regions (main: up to dw671-tykocin-01; the ring branch world2-s23 adds
 # dw671-tykocin-02..09 and tykocin) and checks every consecutive pair: edge neighbours (N/E/S/W) and a route join
 # (route exit / link end of A == route entry / link start of B within PORTAL_TOL_M).
+  # Etap 2 DW678: końce jezdni z przypiętego grafu OSM, EPSG:2180.
+  - id: bialystok-krywlany-to-lupianka
+    tile: bialystok-krywlany
+    destination: dw678-to-lupianka
+    start_epsg2180: [777842.047, 590305.256]
+    end_epsg2180: [776971.0, 589744.393]
+  - id: dw669-wiadukt-to-lupianka
+    tile: dw669-wiadukt
+    destination: dw678-to-lupianka
+    start_epsg2180: [776971.0, 589744.393]
+    end_epsg2180: [775907.803, 589055.0]
+  - id: dw678-13-to-krywlany
+    tile: dw678-13
+    destination: dw678-to-krywlany
+    start_epsg2180: [757689.82, 581964.23]
+    end_epsg2180: [758539.0, 582188.788195]
+  - id: dw678-12-to-krywlany
+    tile: dw678-12
+    destination: dw678-to-krywlany
+    start_epsg2180: [758539.0, 582188.788195]
+    end_epsg2180: [760587.0, 582814.504922]
+  - id: dw678-11-to-krywlany
+    tile: dw678-11
+    destination: dw678-to-krywlany
+    start_epsg2180: [760587.0, 582814.504922]
+    end_epsg2180: [760893.002182, 582911.0]
+  - id: dw678-10-to-krywlany
+    tile: dw678-10
+    destination: dw678-to-krywlany
+    start_epsg2180: [760893.002182, 582911.0]
+    end_epsg2180: [762635.0, 583455.982708]
+  - id: dw678-09-to-krywlany
+    tile: dw678-09
+    destination: dw678-to-krywlany
+    start_epsg2180: [762635.0, 583455.982708]
+    end_epsg2180: [764683.0, 583369.755886]
+  - id: dw678-08-to-krywlany
+    tile: dw678-08
+    destination: dw678-to-krywlany
+    start_epsg2180: [764683.0, 583369.755886]
+    end_epsg2180: [766731.0, 583237.170879]
+  - id: dw678-07-to-krywlany
+    tile: dw678-07
+    destination: dw678-to-krywlany
+    start_epsg2180: [766731.0, 583237.170879]
+    end_epsg2180: [768779.0, 583908.956087]
+  - id: dw678-06-to-krywlany
+    tile: dw678-06
+    destination: dw678-to-krywlany
+    start_epsg2180: [768779.0, 583908.956087]
+    end_epsg2180: [770827.0, 584388.623]
+  - id: dw678-05-to-krywlany
+    tile: dw678-05
+    destination: dw678-to-krywlany
+    start_epsg2180: [770827.0, 584388.623]
+    end_epsg2180: [772142.395, 584959.0]
+  - id: dw678-04-to-krywlany
+    tile: dw678-04
+    destination: dw678-to-krywlany
+    start_epsg2180: [772142.395, 584959.0]
+    end_epsg2180: [772875.0, 585649.547]
+    # OSM w624108582: prawy pas slight_right, korytarz DW678 prowadzi prosto.
+    swing:
+      - near_epsg2180: [772875.0, 585649.547]
+        left_m: 3.625
+        half_m: 60
+    cut_at_tile: true
+  - id: dw678-03-to-krywlany
+    tile: dw678-03
+    destination: dw678-to-krywlany
+    start_epsg2180: [772875.0, 585649.547]
+    end_epsg2180: [774556.862, 587007.0]
+    head_from: link:dw678-04-to-krywlany
+  - id: dw678-02-to-krywlany
+    tile: dw678-02
+    destination: dw678-to-krywlany
+    start_epsg2180: [774556.862, 587007.0]
+    end_epsg2180: [774923.0, 587261.275]
+  - id: dw678-01-to-krywlany
+    tile: dw678-01
+    destination: dw678-to-krywlany
+    start_epsg2180: [774923.0, 587261.275]
+    end_epsg2180: [775922.328, 589055.0]
+  - id: dw669-wiadukt-to-krywlany
+    tile: dw669-wiadukt
+    destination: dw678-to-krywlany
+    start_epsg2180: [775922.328, 589055.0]
+    end_epsg2180: [776971.0, 589730.175]
+    cut_at_tile: true
+  - id: bialystok-krywlany-to-krywlany
+    tile: bialystok-krywlany
+    destination: dw678-to-krywlany
+    start_epsg2180: [776971.0, 589730.175]
+    end_epsg2180: [777847.826, 590294.72]
+    head_from: link:dw669-wiadukt-to-krywlany
+
 corridors:
   - id: bialystok-tykocin
     destination: tykocin
@@ -606,3 +702,71 @@ corridors:
       - link:s8-07-e
       - link:s8-06-e
       - link:s8-05-e
+  - id: dw678-to-lupianka
+    destination: dw678-to-lupianka
+    tiles:
+      - bialystok-krywlany
+      - dw669-wiadukt
+      - dw678-01
+      - dw678-02
+      - dw678-03
+      - dw678-04
+      - dw678-05
+      - dw678-06
+      - dw678-07
+      - dw678-08
+      - dw678-09
+      - dw678-10
+      - dw678-11
+      - dw678-12
+      - dw678-13
+    paths:
+      - link:bialystok-krywlany-to-lupianka
+      - link:dw669-wiadukt-to-lupianka
+      - route
+      - route
+      - route
+      - route
+      - route
+      - route
+      - route
+      - route
+      - route
+      - route
+      - route
+      - route
+      - route
+  - id: dw678-to-krywlany
+    destination: dw678-to-krywlany
+    tiles:
+      - dw678-13
+      - dw678-12
+      - dw678-11
+      - dw678-10
+      - dw678-09
+      - dw678-08
+      - dw678-07
+      - dw678-06
+      - dw678-05
+      - dw678-04
+      - dw678-03
+      - dw678-02
+      - dw678-01
+      - dw669-wiadukt
+      - bialystok-krywlany
+    paths:
+      - link:dw678-13-to-krywlany
+      - link:dw678-12-to-krywlany
+      - link:dw678-11-to-krywlany
+      - link:dw678-10-to-krywlany
+      - link:dw678-09-to-krywlany
+      - link:dw678-08-to-krywlany
+      - link:dw678-07-to-krywlany
+      - link:dw678-06-to-krywlany
+      - link:dw678-05-to-krywlany
+      - link:dw678-04-to-krywlany
+      - link:dw678-03-to-krywlany
+      - link:dw678-02-to-krywlany
+      - link:dw678-01-to-krywlany
+      - link:dw669-wiadukt-to-krywlany
+      - link:bialystok-krywlany-to-krywlany

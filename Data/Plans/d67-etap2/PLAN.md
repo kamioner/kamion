@@ -6,6 +6,8 @@ Decyzja właściciela z 30 listopada 2026 r. Do kolejki po etapie 1 wchodzi 13 k
 
 [queue.csv](queue.csv) ustala kolejność od węzła Wiadukt. [szwy.csv](szwy.csv) podaje 14 przecięć osi z granicami, wraz z wejściem z Krywlan w kafel DW669. Wspólny kafel ma już własną trasę kontrolną DW669. Dla DW678 trzeba w nim przetestować przejazd od krawędzi wschodniej do południowej. Na węźle potwierdzić kierunki jezdni i łącznic. Synteza używała grafu nieskierowanego. Oś planistyczna i jej punkty via służą do doboru kafli; trasę kierunkową należy odebrać po imporcie w obu kierunkach.
 
+Na siedmiu szwach po ukośniku zapisano przecięcie drugiej jezdni z granicą kafla, zmierzone na przypiętym grafie OSM. Pierwszy punkt nadal pochodzi z osi syntezy. Korytarze `dw678-to-lupianka` i `dw678-to-krywlany` wskazują trasę lub link dla każdego kafla. Na powrocie wyjścia z `dw678-04` i `dw669-wiadukt` przycięto do granicy kafla i dopasowano do nich początek kolejnego linku. W `dw678-04` korekta o szerokość jednego pasa prowadzi z pasa oznaczonego `slight_right` na pas do jazdy prosto. Korektę rozłożono na 60 m (`WORKING_VALUE`). Po imporcie trzeba sprawdzić te połączenia na jezdni.
+
 Meta leży wewnątrz dw678-13, w punkcie (757689,82; 581964,23). Oś kończy się 337 m od punktu miejscowości użytego w syntezie. Dojazd do konkretnej bramy wymaga osobnego odbioru. Przedłużenia do Łap i Wysokiego Mazowieckiego pozostają poza zakresem tej kolejki.
 
 ## Dane przed pierwszą falą

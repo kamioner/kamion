@@ -1203,3 +1203,35 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-krtg-s25 · odbiór i przekazanie
 - Budżety 69/69. Nawigacja i preflight 173 zdane, jeden błąd odtwarzalności industrial-c, odtworzony w tym samym przebiegu na bazie (172 zdane, ten sam błąd). Obejrzano archiwalne PNG High clear i overcast. WYNIKI.md w głównym katalogu dowodów zadania.
 - Następny krok lidera po przeniesieniu commitów na falę 20, w jej worktree: `pwsh -NoProfile -File .\artifacts\regen-wave-20-s25\chain.ps1`.
+
+## codex-w20-tiles-check-s25 · inwentarz
+- Baza 4bb201693, komplet 13 grafów i metadanych. W planie szwów 14 przejść, w route_links.yaml brak DW678.
+- Następny krok: uruchom strict KRTG dla dw678-01..13 z --out-dir artifacts/codex-w20-tiles-check-s25/krtg oraz cztery testy budżetowe przez wgpy.cmd.
+
+## codex-w20-tiles-check-s25 · pierwsze pomiary
+- 13/13 strict KRTG i PBF --compare, 69/69 testów budżetowych. Plan szwów prowadzi na jezdnię jednokierunkową w obu kierunkach, różnica osi do 45 m już na dw678-02/03.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w20-tiles-check-s25/probe.py (kierunki i lokalizacja węzłów szwów).
+
+## codex-w20-tiles-check-s25 · dane dwóch kierunków
+- Odtworzono błąd final bez korytarza. Dodano dwie trasy, 17 linków, 7 punktów drugiej jezdni i usunięto 3 via powodujące nawroty lub objazd. Pomiar surowych łączeń wykazał 3,625 m na powrocie dw678-04 → 03.
+- Następny krok: wyeksportuj route_start dla dw678-01, dw678-11, dw678-13 skryptem scripts/export-route.py i uruchom tools.worldgen.streaming.route_links --out artifacts/codex-w20-tiles-check-s25/after-route-links.json przez wgpy.cmd.
+
+## codex-w20-tiles-check-s25 · eksport i testy
+- Po zmianie 84/84 testy planu i budżetów. Długości wyeksportowanych tras dw678-01 3275,62→2104,10 m, dw678-11 963,86→320,86 m, dw678-13 1299,05→794,13 m. Preflight PBF z sąsiadami 16/16, graf kafli zbudowany offline.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_corridors --links artifacts/codex-w20-tiles-check-s25/after-route-links.json --stages 1 2 oraz odczytaj artifacts/codex-w20-tiles-check-s25/seams.json.
+
+## codex-w20-tiles-check-s25 · początek w Krywlanach
+- Oba etapy zaakceptowały pierwszą wersję linków. Dopasowano dwa końce w Krywlanach do punktu pomiaru etapu 2. Próby pojedynczych linków dały 1036,69 i 1043,83 m po DW678.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.streaming.route_links --out artifacts/codex-w20-tiles-check-s25/after-route-links.json, potem sprawdź etapy 1 i 2.
+
+## codex-w20-tiles-check-s25 · pas na powrocie
+- OSM w624108582 ma prawy pas slight_right. Korekta linku dw678-04 o 3,625 m sprowadza wyjście na pas na wprost. Odstęp po przycięciu przed dopasowaniem głowy spadł z 4,447 do 0,124 m.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.streaming.route_links --out artifacts/codex-w20-tiles-check-s25/final-route-links.json, potem check-corridors.py i audyt korytarzy.
+
+## codex-w20-tiles-check-s25 · szwy i KNAV
+- Po zmianie audyt szwów offline: 16 szwów, 127 przecięć, 0 FAIL, 45 wierszy przejść. KNAV 13/13, prawidłowe nagłówki. Gotowy patch siedmiu plików do worktree fali.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/regen-wave-20-s25/check-corridors.py --links artifacts/codex-w20-tiles-check-s25/final-route-links.json, potem skopiuj WYNIKI.md i dowody.
+
+## codex-w20-tiles-check-s25 · przekazanie
+- Final offline: etapy 1 i 2 OK, DW678 14+14 połączeń, maksimum 0,070 m do Łupianki i 0,482 m do Krywlan. Szwy 0 FAIL, testy 84/84. Raport i zweryfikowany patch w głównym katalogu dowodów.
+- Następny krok lidera po zakończeniu bieżącego procesu fali i zabezpieczeniu bazy VQA: git apply --3way C:/Users/matma/Documents/Claude/kamion/artifacts/codex-w20-tiles-check-s25/dw678-wave20.patch, potem prepare i chain według WYNIKI.md.
