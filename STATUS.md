@@ -1247,3 +1247,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-redo-runner-s25 · bramki i baza fali 20
 - GIS 69 PASS w 73,97 s. Plany 2–4 torów zweryfikowane dla 58 kafli. Preflight stanu 4bb201693 wykrył brak manifestu dw678-01 przed utworzeniem worktree.
 - Następny krok: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -RunId w21-redo-proba -WhatIf -Tiles monki,dk65-monki-07`.
+
+## codex-redo-runner-s25 · przekazanie
+- Dodano audyt i przygotowanie kotwicy NMT Moniek, KRTG i instrukcję lidera. Dry-run obu kafli, parser PowerShell i porównanie pełnych planów 2–4 torów przeszły. Dowody w `artifacts/codex-redo-runner-s25/WYNIKI.md`.
+- Następny krok lidera po odebraniu fali 20: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -Base <pełny-SHA> -RunId w21-redo -Lanes 3`.

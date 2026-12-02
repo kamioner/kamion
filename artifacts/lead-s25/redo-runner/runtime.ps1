@@ -11,6 +11,10 @@ function Enter-RedoLock([string]$Path) {
 function Get-LaneName([int]$Number) { "redo-$RunId-$Number" }
 function Get-LaneRoot([int]$Number) { "E:/kamion-wt/$(Get-LaneName $Number)" }
 
+function Get-MonkiAscSource {
+    "$mainRoot/artifacts/codex-gen-integration-s25/nmt-monki-2025/83334_1748311_N-34-94-D-a-3-4.asc"
+}
+
 function Get-TreeBytes([string]$Path) {
     if (Test-Path -LiteralPath $Path -PathType Container) {
         [long](Get-ChildItem -LiteralPath $Path -File -Recurse -Force | Measure-Object Length -Sum).Sum
@@ -82,7 +86,7 @@ function Update-RedoProgress($Plan, [string]$Tile, [string]$Status, [string]$Fai
 }
 
 function Assert-RedoInputs($Plan) {
-    $files = @(git -C $sourceRoot ls-tree -r --name-only $Plan.revision -- Data/Regions)
+    $files = @(git -C $sourceRoot ls-tree -r --name-only $Plan.revision -- Data/Regions tools/worldgen/qa)
     if ($LASTEXITCODE) { throw 'Nie udało się odczytać plików wejściowych rewizji bazowej.' }
     $paths = [Collections.Generic.HashSet[string]]::new([string[]]$files, [StringComparer]::Ordinal)
     $missing = @(foreach ($row in $Plan.rows) {
@@ -94,6 +98,11 @@ function Assert-RedoInputs($Plan) {
         $chunk = "$mainRoot/Data/raw/derived/$id/world/chunk_0_0.glb"
         if (!(Test-Path -LiteralPath $chunk -PathType Leaf)) { $chunk }
     })
+    foreach ($path in 'tools/worldgen/qa/monki_nmt_audit.py', 'Data/Regions/monki/sources.authored.json') {
+        if (!$paths.Contains($path)) { $missing += "$($Plan.revision):$path" }
+    }
+    $ascSource = Get-MonkiAscSource
+    if (!(Test-Path -LiteralPath $ascSource -PathType Leaf)) { $missing += $ascSource }
     if ($missing.Count) { throw "Brak danych bazowych po fali 20:$([Environment]::NewLine)$($missing -join [Environment]::NewLine)" }
 }
 
@@ -149,10 +158,10 @@ function Invoke-RedoStep([string]$Name, [string]$Program, [string[]]$Arguments, 
 }
 
 function Invoke-RedoSlot([string]$Pool, [string]$Owner, [string]$Log, [scriptblock]$Work) {
-    $args = @('-NoProfile','-File',"$sourceRoot/scripts/unity-slot.ps1",'-Pool',$Pool,'-Owner',$Owner)
-    Invoke-RedoStep "slot $Pool acquire" 'pwsh' ($args + '-Acquire') $Log
+    $slotArguments = @('-NoProfile','-File',"$sourceRoot/scripts/unity-slot.ps1",'-Pool',$Pool,'-Owner',$Owner)
+    Invoke-RedoStep "slot $Pool acquire" 'pwsh' ($slotArguments + '-Acquire') $Log
     try { & $Work }
-    finally { Invoke-RedoStep "slot $Pool release" 'pwsh' ($args + '-Release') $Log }
+    finally { Invoke-RedoStep "slot $Pool release" 'pwsh' ($slotArguments + '-Release') $Log }
 }
 
 function Invoke-RedoUnity([string]$Owner, [string]$Log, [scriptblock]$Work) {
@@ -225,7 +234,8 @@ function Render-RedoTile([string]$Tile, [string]$Phase, [string]$Log) {
         $out = "$run/vqa/$Phase/$Tile/$light"
         $start = [datetime]::UtcNow
         Invoke-RedoStep "VQA $Phase $Tile $light" 'pwsh' @('-NoProfile','-File','scripts/visual-qa.ps1',
-            '-Scene',$scene,'-Pc','-BuildTarget','Win64','-Tier','High','-Lighting',$light,'-OutputDir',$out) $Log
+            '-Scene',$scene,'-Pc','-BuildTarget','Win64','-Tier','High','-Lighting',$light,
+            '-Width','1920','-Height','1080','-OutputDir',$out) $Log
         if (!(Get-ChildItem -LiteralPath $out -Filter '*.png' | Where-Object LastWriteTimeUtc -ge $start)) {
             throw "Brak świeżego PNG: $out."
         }
@@ -235,6 +245,19 @@ function Render-RedoTile([string]$Tile, [string]$Phase, [string]$Log) {
 function Build-RedoTile([string]$Tile, [string]$Log) {
     $region = "Data/Regions/$Tile"
     $generator = 'tools/worldgen/roads/build_world.py'
+    if ($Tile -ceq 'monki') {
+        $asc = Get-MonkiAscSource
+        $local = 'Data/raw/nmt-monki-2025'
+        New-Item -ItemType Directory -Force $local | Out-Null
+        Assert-PlainDirectory $local
+        Copy-Item -LiteralPath $asc -Destination $local -Force
+        Invoke-RedoStep 'audyt źródeł NMT Moniek' $python @('-m','tools.worldgen.qa.monki_nmt_audit') $Log
+        Invoke-RedoStep 'build_region monki' $python @('tools/worldgen/build_region.py','--region',$Tile) $Log
+        $terrain = Get-Content -LiteralPath "$region/terrain.json" -Raw | ConvertFrom-Json
+        if ($null -eq $terrain.missing_samples -or $terrain.missing_samples -ne 0 -or $terrain.nmt_fallback.samples -ne 979) {
+            throw 'Kotwica monki wymaga 0 brakujących próbek i 979 próbek uzupełnionych według przyjętego audytu NMT.'
+        }
+    }
     Invoke-RedoStep 'check-route' $python @($generator,'--region',$Tile,'--check-route') $Log
     $doc = Get-Content -LiteralPath "$region/turn_restrictions.json" -Raw | ConvertFrom-Json
     if ($doc.schema -cne 'truck-sim-pl/turn-restrictions/1' -or $doc.restrictions -isnot [array]) {
@@ -243,6 +266,7 @@ function Build-RedoTile([string]$Tile, [string]$Log) {
     Invoke-RedoStep 'build_world' $python @('-u',$generator,'--region',$Tile,'--context') $Log
     Invoke-RedoStep 'export-route' $python @('scripts/export-route.py','--region',$Tile) $Log
     Invoke-RedoStep 'far_field po eksporcie trasy' $python @('tools/worldgen/streetscape/far_field.py','--region',$Tile) $Log
+    Invoke-RedoStep 'KRTG' $python @('tools/worldgen/navgraph/build_route_graph.py','--region',$Tile) $Log
 
     $stage = "$run/knav/$Tile"
     New-Item -ItemType Directory -Force $stage | Out-Null
@@ -268,7 +292,8 @@ function Sync-RedoContext($Plan, $Row) {
         $other = $Plan.rows | Where-Object tile -CEQ $id
         if ($other.lane -eq $Row.lane) { continue }
         $from = Get-LaneRoot $other.lane
-        foreach ($file in 'route_start.json','forest_chm.json','forest_chm.png') {
+        foreach ($file in 'route_start.json','roads.graph.json','generated/osm_context.json',
+                'generated/streetscape_sources.json','forest_chm.json','forest_chm.png') {
             $relative = "Data/Regions/$id/$file"
             if (Test-Path -LiteralPath "$from/$relative" -PathType Leaf) {
                 Copy-Item -LiteralPath "$from/$relative" -Destination $relative -Force

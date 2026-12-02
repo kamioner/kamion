@@ -17,7 +17,8 @@ function Get-RegionGeometry([string]$Revision, [string]$Tile) {
     }
     $box = $sections.bbox
     $origin = $sections.origin
-    if ($box.xmin -ge $box.xmax -or $box.ymin -ge $box.ymax -or
+    if ($box.Count -lt 4 -or (@('xmin','xmax','ymin','ymax') | Where-Object { !$box.ContainsKey($_) }) -or
+        $box.xmin -ge $box.xmax -or $box.ymin -ge $box.ymax -or
         !$origin.ContainsKey('x') -or !$origin.ContainsKey('y') -or
         $origin.x -lt $box.xmin -or $origin.x -gt $box.xmax -or
         $origin.y -lt $box.ymin -or $origin.y -gt $box.ymax) {
