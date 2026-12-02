@@ -1338,3 +1338,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce3-s25 · korekta środka
 - W podglądzie próby pierwszej z 7,5 m widać było jasny pas pnia. Nachylono trzy karty wokół pnia i zarezerwowano dodatkowy krótki odrost na okółek dla średnio wysokich drzew. Podgląd po zmianie zasłania jasny pas.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b018-spruce3-s25/preview_b018.py runda3 --fixture-only` po wyjściu edytora, potem ponowić render.
+
+## codex-b018-spruce3-s25 · pierwsza pętla Unity i pomiar
+- Pierwszy render Unity zapisał 64/64 kadry. Obejrzano próbę High: korona pełniejsza, ale z 7,5 m został pionowy odcinek pnia. W podglądzie korekty zamknięte prześwity High w dolnych 2/3 korony z 7,5 m spadły z 1021 do 51 pikseli wobec rundy 2. Próba końcowa dla 6 m ma 386 / 20 tris.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b018-spruce3-s25/test-b018.ps1` po zakończeniu końcowego renderu Unity i ułożeniu plansz.
