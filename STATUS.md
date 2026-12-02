@@ -1374,3 +1374,11 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b010-greenery-s25 · przekazanie
 - 93 testy zaliczone, w tym cztery wymagane zestawy budżetowe. Gotowe kadry, pomiar z archiwalnego High, kamery kontroli oraz raport. Redo po fali 20: bialystok-industrial-c, chunki 1_3, 1_4, 1_5, 2_6, 2_7.
 - Następny krok lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b010-greenery-s25/WYNIKI.md'` i odbiór High clear/overcast po odtworzeniu C.
+
+## codex-b016-towerlod-s25
+- Krok 1. Audyt HEAD `740699dde`, ADR 0180/0184/0190/0200 i raportów. Oba LOD-y już korzystają z jednego planu pasm NW i kolumn szczytowych. Raport rundy 2 pokazał tylko obrazy LOD0.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b016-towerlod-s25/export_tower.py aktualny` i render obu poziomów.
+- Krok 2. Porównano oba LOD-y w Blenderze (clear/overcast, trzy kamery) i zweryfikowano ich UV. NW: 6 grup × 11 pięter. Szczyty: SW 10 i NE 11 okien z wariantem 2 w obu LOD-ach. Testy GIS: 107 passed.
+- Następny krok: `git diff --check 740699dde` i zapisać WYNIKI.md z instrukcją kontroli po imporcie.
+- Krok 3. PASS offline po audycie B-016. Zapisano WYNIKI.md oraz 12 obejrzanych zestawień w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b016-towerlod-s25/`. Kod i generowane kafle pozostawiono na stanie bazowym.
+- Następny krok dla lidera po redo rundy 2 (region `bialystok-industrial-c`, chunk `6_6`): `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b016-towerlod-s25/UNITY-QA.md`.
