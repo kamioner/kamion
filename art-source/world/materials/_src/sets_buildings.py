@@ -306,6 +306,15 @@ def _resid(p, i, kind):
                sky_refl=True, glass_h=-0.058, frame_r=0.58 if i == 3 else 0.40, wood_grain=(i == 3))
 
 
+def _bright_office(p, i):
+    # B-013: pale roller blinds behind glazing, with a frame and a central mullion at each light.
+    # Reference photos inform the appearance only. Colours are WORKING_VALUE.
+    blind = ((0.91, 0.91, 0.89), (0.84, 0.86, 0.86))[i]
+    interior(p, (0.025, p.w - 0.025, 0.02, p.h - 0.02), "roller", col=blind, k=i)
+    window(p, (0, p.w, 0, p.h), [1.3, 1], frame=lin(222, 222, 218), fw=0.027, sw=0.022,
+           handle=False, dirt=0.05, sky_refl=True, glass_h=-0.018)
+
+
 def _office(p, i, kind):
     R = (0, p.w, 0, p.h)
     G = (0.09, p.w - 0.09, 0.09, p.h - 0.09)
@@ -606,6 +615,9 @@ def paint_cell(kind, i, px):
         if kind.startswith("sw_"):
             p = P(A.SWATCH_M, A.SWATCH_M, px, A.hint(kind) % 100000)
             _swatch(p, kind[3:])
+        elif kind == A.BRIGHT_OFFICE:
+            p = P(*A.BRIGHT_OFFICE_SIZE, px, A.hint(kind, i) % 100000)
+            _bright_office(p, i)
         else:
             w, h, _ = A.KINDS[kind]
             p = P(w, h, px, A.hint(kind, i) % 100000)
@@ -637,16 +649,16 @@ def facade_atlas(nx=4096):
 
 
 # ------------------------------------------------------------------------------------------- LOD1 rows
-def _far_paste(dst_a, dst_r, px, x, y, p):
+def _far_paste(dst_a, dst_r, px, x, y, p, pad=0):
     """Paste a painted cell with its lower-left corner at (x, y) metres of the row canvas (y up)."""
     ny = dst_a.shape[0]
-    c0 = int(round(x / px))
-    r0 = ny - int(round(y / px)) - p.ny
-    r1, c1 = r0 + p.ny, c0 + p.nx
+    c0 = int(round(x / px)) - pad
+    r0 = ny - int(round(y / px)) - p.ny - pad
+    r1, c1 = r0 + p.ny + 2 * pad, c0 + p.nx + 2 * pad
     if r0 < 0 or c0 < 0 or r1 > ny or c1 > dst_a.shape[1]:
         return
-    dst_a[r0:r1, c0:c1] = p.alb
-    dst_r[r0:r1, c0:c1] = p.rgh
+    dst_a[r0:r1, c0:c1] = np.pad(p.alb, ((pad, pad), (pad, pad), (0, 0)), mode="edge") if pad else p.alb
+    dst_r[r0:r1, c0:c1] = np.pad(p.rgh, pad, mode="edge") if pad else p.rgh
 
 
 def facade_far(nx=2048):
@@ -690,6 +702,8 @@ def facade_far(nx=2048):
                 ca, cb = int(round((xc - p.w / 2 - 0.04) / px)), int(round((xc + p.w / 2 + 0.04) / px))
                 alb[r0:r0 + max(1, int(0.04 / px)), ca:cb] = 0.36
                 alb[r0 + max(1, int(0.04 / px)):r0 + int(0.5 / px), ca:cb] *= 0.965
+    for i, (x, y) in enumerate(A.BRIGHT_OFFICE_FAR):
+        _far_paste(alb, rough, px, x, y, paint_cell(A.BRIGHT_OFFICE, i, px), pad=round(A.GUTTER / px))
     wall = (rough > 0.85) & (np.abs(alb[..., 0] - 0.5) < 0.02)
     alb = np.where(wall[..., None], alb, np.clip(alb * k_alb, 0.01, 0.95))
     n1 = K.noise(c, 1, 0.3, 4.0, beta=1.0)

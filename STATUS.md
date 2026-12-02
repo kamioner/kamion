@@ -1306,3 +1306,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b013-tower-s25 · rozpoznanie
 - ADR 0200 realizuje B-015 oraz dach B-014. Otwarte są jasność i rytm pasm SE, ton SW i dwa klimatyzatory pod kolumną. Czynny generator to `tools/worldgen/streetscape`, a wejściem jest override kafla C.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_tower_0190.py tests/gis/test_tower_0200.py` oraz zapis geometrii przed korektą.
+
+## codex-b013-tower-s25 · generator
+- Dodano jasne komórki pasm SE w istniejących atlasach, ograniczenie kolejnych ciemnych świateł, tint SW i dwa klimatyzatory. W pomiarze harnessu C model 6164 → 5900 trójkątów na LOD0, 1886 → 1886 na LOD1.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_buildings_0167.py tests/gis/test_buildings_0180.py tests/gis/test_tower_0190.py tests/gis/test_tower_0200.py` i kontrola PNG Blender.

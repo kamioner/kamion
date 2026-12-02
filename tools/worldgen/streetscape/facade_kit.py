@@ -565,12 +565,14 @@ def balcony(acc, a, d, nout, u, w, zf, depth=1.15, variant=0, key="", inner=True
             acc.box(L0, "downpipe", q1, t * 0.03, upv * 0.03, nd * 0.045, skip=(1,))
 
 
-def window_kit(acc, a, d, nout, o, key, p_ac):
+def window_kit(acc, a, d, nout, o, key, p_ac, centered=False):
     """Facade equipment at a window (ADR 0081): an AC outdoor unit on two brackets below the sill (share p_ac)."""
     if hfloat(key, "ac") >= p_ac:
         return
     d3, n3 = np.append(d, 0.0), np.append(nout, 0.0)
     um = o[0] + 0.45 if hfloat(key, "acs") < 0.5 else o[1] - 0.45
+    if centered:
+        um = (o[0] + o[1]) / 2
     c = v3(a + d * um + nout * 0.20, o[2] - 0.42)
     _abox(acc, c, d3 * 0.425, n3 * 0.15, [0, 0, 0.30], front=FA.uv_rect("ac", int(hfloat(key, "acv") * 97)), skip=(0,))
     for sg in (-1, 1):

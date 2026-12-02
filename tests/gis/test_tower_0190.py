@@ -65,7 +65,8 @@ def test_far_uv_crop_cuts_the_bottom_of_the_window():
 def test_rule_fields_are_validated():
     r = _rule(windows="ribbon", glazing="light", lintel_m=0.15, reveal_m=0.06)
     assert r["lintel_m"] == 0.15 and r["reveal_m"] == 0.06 and _rule(windows="ribbon")["lintel_m"] == 0.0
-    for bad in ({"lintel_m": 0.8}, {"reveal_m": 0.0}, {"lintel_m": -0.1}):
+    for bad in ({"lintel_m": 0.8}, {"reveal_m": 0.01}, {"lintel_m": -0.1},
+                {"bright_blinds": True}, {"wall_tint": [0.8, 0.8]}, {"ac_from_top": [4, 5]}):
         with pytest.raises(ValueError):
             _rule(windows="ribbon", **bad)
     FR = _fr()
@@ -97,35 +98,40 @@ def test_tower_se_wall_has_a_dark_lintel_over_every_band_on_both_lods():
 
 def test_tower_se_band_cells_are_the_light_variants_on_both_lods():
     from streetscape import facade_atlas as FA
-    buf = _build(_loaded({TOWER})[TOWER])
-    cells = {v: FA.cell("off", v) for v in range(5)}
-    cells["blind"] = FA.cell(*_fr().BLIND_CELL[:2])
-    seen = set()
-    for p in buf.parts:
-        if p.layer != "buildings" or p.mat != "facade_atlas":
-            continue
-        tri, uv = p.V[p.T], p.UV[p.T]
-        nn = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
-        nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-12)
-        sel = (nn[:, :2] @ np.array([np.sin(SE), np.cos(SE)]) > 0.97) & (np.abs(np.ptp(tri[:, :, 2], axis=1) - 1.3) < 1e-6)
-        for t in uv[sel]:
-            c = t.mean(0)
-            seen |= {v for v, (u0, v0, w, h) in cells.items() if u0 <= c[0] <= u0 + w and v0 <= c[1] <= v0 + h}
-    assert seen == {2, 4, "blind"}, seen                           # no beige blinds, no anthracite frames
-    # LOD1: the same windows = office rows; cropped lights start above the dark glass of the cell
-    v0, vb = FA.far_row_v("office", 0), FA.far_row_v("balcony_1", 0)
-    n_off = n_blind = 0
-    for p in buf.parts:
-        if p.layer == "buildings_low" and p.mat == "plaster_white__far_ribbon":
-            for q in p.UV[p.T]:
-                lo = float(q[:, 1].min())
-                if lo >= v0:
-                    assert round((lo - v0) % FA.FAR_ROW_H - 0.9, 3) == 0.0
-                    n_off += 1
-                elif lo >= vb:                               # blind lights: inside the balustrade front of bay 0
-                    assert vb + 0.1 < lo and float(q[:, 1].max()) < vb + 1.0 and float(q[:, 0].max()) < 2.8
-                    n_blind += 1
-    assert n_blind > n_off > 0, (n_blind, n_off)
+    FR = _fr()
+    b = _loaded({TOWER})[TOWER]
+    buf = _build(b)
+    near = {FA.cell(FA.BRIGHT_OFFICE, i)[:2] for i in range(2)}
+    far = set(FA.BRIGHT_OFFICE_FAR)
+    dark_near = FA.cell("off", 2)[:2]
+    n, wall = _normal(b, SE)
+    counts = {}
+    for layer, material in (("buildings", "facade_atlas"), ("buildings_low", "plaster_white__far_ribbon")):
+        panes = {}
+        for p in (p for p in buf.parts if p.layer == layer and p.mat == material):
+            tri, uv = p.V[p.T], p.UV[p.T]
+            normal = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+            on_wall = (normal[:, :2] @ n > 0) & (np.abs(tri[:, :, :2] @ n - wall).max(1) < 0.005)
+            for coords, tx in zip(tri[on_wall], uv[on_wall]):
+                if abs(np.ptp(coords[:, 2]) - 1.3) > 1e-6:
+                    continue
+                cell = tuple(np.round(tx.min(0), 5))
+                bright = cell in (near if layer == "buildings" else far)
+                if layer == "buildings":
+                    assert bright or cell == dark_near, cell
+                elif not bright:
+                    assert cell[1] >= FA.far_row_v("office", 0), cell
+                panes[tuple(np.round(coords.min(0), 5))] = bright
+        counts[layer] = panes
+    assert counts["buildings"] == counts["buildings_low"]
+    bright = list(counts["buildings"].values())
+    assert len(bright) == 21 * 11 and 0.85 < sum(bright) / len(bright) < 1
+
+    # A stronger dark share exercises the cap independently of this building's seed or pane count.
+    lights = FR.band_lights("cap", 400, (50, 0, 50), bright_blinds=True)
+    dark = [row != FR.BRIGHT_BLIND_ROW for row, _, _ in lights]
+    assert 20 < sum(dark) < 200
+    assert not any(a and b and c for a, b, c in zip(dark, dark[1:], dark[2:]))
 
 
 def test_tower_gable_windows_are_white_framed_clear_glass_with_a_shallow_reveal():
@@ -138,12 +144,21 @@ def test_tower_gable_windows_are_white_framed_clear_glass_with_a_shallow_reveal(
     panes = tri[np.abs(np.ptp(tri[:, :, 2], axis=1) - 1.6) < 1e-6]
     assert len(panes) == 20 and np.allclose(panes[:, :, :2] @ n, wall - 0.06, atol=5e-3)
     u0, v0, w, h = FA.cell("off", 2)
+    units = []
     for p in buf.parts:
         if p.layer == "buildings" and p.mat == "facade_atlas":
             t, uv = p.V[p.T], p.UV[p.T]
             sel = (np.abs(np.ptp(t[:, :, 2], axis=1) - 1.6) < 1e-6) & (np.abs((t[:, :, :2] @ n).mean(1) - (wall - 0.06)) < 5e-3)
             c = uv[sel].mean(1)
             assert ((c[:, 0] > u0) & (c[:, 0] < u0 + w) & (c[:, 1] > v0) & (c[:, 1] < v0 + h)).all()
+            front = t[np.abs((t[:, :, :2] @ n).mean(1) - (wall + 0.35)) < 5e-3]
+            units.extend(front[np.isclose(np.ptp(front[:, :, 2], axis=1), 0.60)])
+    units = np.asarray(units)
+    assert len(units) == 4  # two faces, two triangles each
+    sills = np.unique(np.round(panes[:, :, 2].min(1), 6))[::-1]
+    assert sorted(set(np.round(units[:, :, 2].max(1), 6))) == pytest.approx(sorted(sills[3:5] - 0.12))
+    tangent = np.array([n[1], -n[0]])
+    assert np.mean(units[:, :, :2] @ tangent) == pytest.approx(np.mean(panes[:, :, :2] @ tangent))
 
 
 def test_roof_mast_specs_are_validated():

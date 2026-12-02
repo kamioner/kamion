@@ -108,7 +108,7 @@ def test_lod1_facade_tiles_the_wall_without_overlap():
         def __init__(self):
             self.q = []
 
-        def quad(self, layer, mat, a, b, c, d, uv=None):
+        def quad(self, layer, mat, a, b, c, d, uv=None, col=None):
             self.q.append((layer, mat, np.array([a, b, c, d]), uv))
     r = _rule(windows="ribbon", spans=[[0.0, 0.4], [0.6, 1.0]])
     wins = FR.facade_windows(r, 20.0, 0.0, 0.45, 3.5, 12.0, 3, "k")
@@ -125,7 +125,8 @@ def test_lod1_facade_tiles_the_wall_without_overlap():
 
 def test_tower_gable_is_blank_with_one_stair_column():
     b = _loaded({TOWER})[TOWER]
-    assert len(b["ovr"]["facades"]) == 3 and b["ovr"]["wall_material"] == "plaster_beige"      # ADR 0200: + NW
+    assert {r["facing"] for r in b["ovr"]["facades"]} == {"SW", "NE", "SE", "NW"}
+    assert b["ovr"]["wall_material"] == "plaster_beige"
     buf = _build(b)
     # LOD0: the atlas panes on the SW gable (16.09 m) form ONE column, one window per storey (11)
     g = _panes(_on_wall(buf, "buildings", "facade_atlas", SW, 238.0), 1.6)
@@ -214,7 +215,7 @@ def test_light_band_is_one_office_window_per_light_on_lod1():
         def __init__(self):
             self.q = []
 
-        def quad(self, layer, mat, a, b, c, d, uv=None):
+        def quad(self, layer, mat, a, b, c, d, uv=None, col=None):
             self.q.append(uv)
     r = _rule(windows="ribbon", glazing="light")
     assert r["group"] == "office" and r["far"] == "plaster_white__far_ribbon"

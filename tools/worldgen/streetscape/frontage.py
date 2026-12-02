@@ -718,6 +718,7 @@ RIBBON_END_M = 0.4
 BAND_LIGHTS = ((62, None, 0.0), (28, 4, 0.0), (10, 2, 0.0))
 BLIND_CELL = ("balf", 1, (0.14, 0.78), 1.2)
 BLIND_ROW = -1                         # `row` of a blind light in band_lights (bay = which piece of the sheet)
+BRIGHT_BLIND_ROW = -2                  # bay selects one of the bright office cells
 LINTEL_PROUD_M = (0.08, 0.06)          # dark lintel line above a band: LOD0 box / LOD1 quad, proud of the wall face
 LINTEL_MAT = FRAME                     # dark sheet, drawn by every building chunk on both LODs (coping)
 
@@ -761,10 +762,24 @@ def facade_rules(spec, wall, materials=None):
                     "lintel_m": float(r.get("lintel_m", 0.0)), "reveal_m": float(r.get("reveal_m", 0.12)),
                     "light_m": float(r.get("light_m", RIBBON_LIGHT_M)), "sashes": int(r.get("light_sashes", 2)),
                     "mix": tuple(int(x) for x in r["light_mix"]) if r.get("light_mix") else None,
+                    "bright_blinds": r.get("bright_blinds", False),
+                    "wall_tint": tuple(float(x) for x in r.get("wall_tint", ())),
+                    "ac_from_top": tuple(r["ac_from_top"]) if "ac_from_top" in r else None,
                     # ADR 0200: authored entrance - True: this wall carries the door, False: it never does (the
                     # entrance is in an annex); None: the door goes to the main facade (edge nearest a road)
                     "door": None if r.get("door") is None else bool(r["door"])})
         light = r.get("glazing", "dark") == "light" and kind == "ribbon"
+        rule = out[-1]
+        if not isinstance(rule["bright_blinds"], bool) or (
+                rule["bright_blinds"] and (not light or rule["sashes"] != 2 or not rule["mix"] or rule["mix"][0] <= 0)):
+            raise ValueError("facades bright_blinds needs a light ribbon with two sashes and a positive blind share")
+        if "wall_tint" in r and (not w.startswith("plaster_") or len(rule["wall_tint"]) != 3 or
+                                 not all(0.0 < x <= 2.0 for x in rule["wall_tint"])):
+            raise ValueError("facades wall_tint needs three linear multipliers in (0, 2] on plaster")
+        floors = rule["ac_from_top"]
+        if floors is not None and (kind != "column" or any(type(i) is not int or i < 1 for i in floors) or
+                                   len(set(floors)) != len(floors)):
+            raise ValueError("facades ac_from_top needs distinct positive floor numbers on a window column")
         if r.get("far_kind"):                # ADR 0200: far-row material of the LOD1 wall (every __far_* maps the
             far = f"{w}__far_{r['far_kind']}"            # same atlas) - one the chunk draws already costs no draw
             if not light or far not in materials:
@@ -776,9 +791,10 @@ def facade_rules(spec, wall, materials=None):
                                                 or min(out[-1]["mix"]) < 0)):
             raise ValueError(f"facades light_m / light_sashes / light_mix {r}: `glazing: light` bands only; "
                              "0.6..2.5 m, 1 or 2 sashes, three shares (blind, blind 2/3 down, clear glass) = 100")
-        if not 0.0 <= out[-1]["lintel_m"] <= 0.5 or not 0.02 <= out[-1]["reveal_m"] <= 0.4:
+        reveal = rule["reveal_m"]
+        if not 0.0 <= rule["lintel_m"] <= 0.5 or not (reveal == 0.0 or 0.02 <= reveal <= 0.4):
             raise ValueError(f"facades lintel_m / reveal_m {out[-1]['lintel_m']} / {out[-1]['reveal_m']}: "
-                             "expected 0..0.5 / 0.02..0.4")
+                             "expected 0..0.5 / 0 or 0.02..0.4")
         if r.get("glazing", "dark") not in ("dark", "light"):
             raise ValueError(f"facades glazing {r.get('glazing')!r}: expected dark or light")
         if kind != "blank" and not _bays(out[-1]["group"], out[-1]["variants"]):
@@ -829,7 +845,7 @@ def facade_runs(rule, L):
     return []
 
 
-def band_lights(key, n, mix=None, sashes=2):
+def band_lights(key, n, mix=None, sashes=2, bright_blinds=False):
     """The n lights of one `glazing: light` band (ADR 0190): [(row, bay, crop)] - the office-row bay whose window the
     light shows and the fraction of that window cut off at the bottom (BAND_LIGHTS), hashed per light. mix: authored
     shares of the three kinds of light (rule `light_mix`, ADR 0200) instead of those of BAND_LIGHTS. sashes 1 (rule
@@ -839,12 +855,19 @@ def band_lights(key, n, mix=None, sashes=2):
         pairs = band_lights(key, (n + 1) // 2, mix)
         return [pairs[i // 2] for i in range(n)]
     out = []
+    dark_run = 0
     for i in range(n):
         h, top = FA.hint(key, "light", i) % 100, 0
         for k, (share, var, crop) in enumerate(BAND_LIGHTS):
             top += mix[k] if mix else share
             if h < top:
                 break
+        if bright_blinds:
+            if var is None or dark_run == 2:
+                out.append((BRIGHT_BLIND_ROW, FA.hint(key, "lbay", i) % len(FA.BRIGHT_OFFICE_NEAR), 0.0))
+                dark_run = 0
+                continue
+            dark_run += 1
         if var is None:
             out.append((BLIND_ROW, FA.hint(key, "lbay", i) % 2, crop))
             continue
@@ -895,7 +918,7 @@ def facade_windows(rule, L, zref, zbase, sh, zt, storeys, key, door=False):
                 break
             row, off = bays[FA.hint(key, i, s, "bay") % len(bays)]      # a window: that bay; a band: its first light
             lights = (band_lights(f"{key}:{i}:{s}", ribbon_lights(u1 - u0, rule.get("light_m", RIBBON_LIGHT_M)),
-                                  rule.get("mix"), rule.get("sashes", 2))
+                                  rule.get("mix"), rule.get("sashes", 2), rule.get("bright_blinds", False))
                       if rule["windows"] == "ribbon" and g == "office" else None)
             out.append((u0, u1, z0 + rule["sill_m"], z0 + rule["head_m"], g, row, off, lights))
     return out
@@ -930,6 +953,12 @@ def far_uv(win, crop=0.0, half=None):
     return [[x0, v0], [x1, v0], [x1, v1], [x0, v1]]
 
 
+def bright_blind_far_uv(bay):
+    x, y = FA.BRIGHT_OFFICE_FAR[bay]
+    w, h = FA.BRIGHT_OFFICE_SIZE
+    return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]
+
+
 def lod1_facade(acc, rule, wins, a, d, L, z0, zt):
     """LOD1 of an authored wall above the plinth (z0..zt) in the <wall>__far_<kind> material: columns from left to
     right - plain wall (the plain strip of the far-row atlas), then per window run a stack of plain piece / window
@@ -938,11 +967,13 @@ def lod1_facade(acc, rule, wins, a, d, L, z0, zt):
     pu0, pu1 = FA.FAR_PLAIN_U          # ADR 0184: a bay without a balcony slab edge
     plain = [[pu0, pv0], [pu1, pv0], [pu1, pv1], [pu0, pv1]]
     mat = rule["far"]
+    tint = (*[x / 2 for x in rule["wall_tint"]], 1.0) if rule.get("wall_tint") else None
 
     def q(u0, u1, za, zb, uv=plain):
         if u1 - u0 < 0.02 or zb - za < 0.02:
             return 0
-        acc.quad(FK.L1, mat, [*(a + d * u0), za], [*(a + d * u1), za], [*(a + d * u1), zb], [*(a + d * u0), zb], uv=uv)
+        acc.quad(FK.L1, mat, [*(a + d * u0), za], [*(a + d * u1), za], [*(a + d * u1), zb], [*(a + d * u0), zb],
+                 uv=uv, col=tint if uv is plain else None)
         return 1
     n, u = 0, 0.0
     for u0, u1 in sorted({w[:2] for w in wins}):
@@ -957,6 +988,7 @@ def lod1_facade(acc, rule, wins, a, d, L, z0, zt):
                     row, bay, crop = w[7][i]
                     j = min(i + step, k)
                     n += q(u0 + (u1 - u0) * i / k, u0 + (u1 - u0) * j / k, w[2], w[3],
+                           bright_blind_far_uv(bay) if row == BRIGHT_BLIND_ROW else
                            blind_far_uv(bay) if row == BLIND_ROW else
                            far_uv((*w[:5], row, bay), crop, 0 if step == 2 and j - i == 1 else None))
             else:

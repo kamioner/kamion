@@ -1548,6 +1548,9 @@ def authored_openings(rule, wins, L, zref, key, door):
         elif lights:                                                # light band (ADR 0190): one office-row window
             rects = []                                              # per light, cropped as on LOD1 (FR.band_lights)
             for li_, (lrow, lbay, crop) in enumerate(lights):
+                if lrow == FR.BRIGHT_BLIND_ROW:
+                    rects.append(FA.cell(FA.BRIGHT_OFFICE, lbay))
+                    continue
                 if lrow == FR.BLIND_ROW:
                     rects.append(FR.blind_rect(lbay))
                     continue
@@ -2597,6 +2600,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                                      cp if str(mat_).startswith("plinth") else (
                                          _storey_col_val(k_, ec, z0_, z1_, zf0_, sh_)
                                          if (str(mat_).startswith("plaster_") or mat_ == "panel_concrete") else None))
+                if rule and rule["wall_tint"]:
+                    edge_col = (*[x / 2 for x in rule["wall_tint"]], 1.0)
+                    urb_col_z = None
                 cols = [(0.0, L, zt)]
                 aw = None
                 if wooden:
@@ -2686,9 +2692,18 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                         elif o[5] == "door":
                             FK.canopy(acc, a, d, nout, (o[0] + o[1]) / 2, 2.6, o[3] + 0.3, 1.4, mat="balcony_slab")
                 elif typ == "office":
+                    ac_floors = rule["ac_from_top"] if rule else None
+                    ac_sills = set()
+                    if ac_floors:
+                        sills_from_top = sorted((o[2] for o in ops if o[5] == "window"), reverse=True)
+                        ac_sills = {sills_from_top[i - 1] for i in ac_floors if i <= len(sills_from_top)}
                     for o in ops:
                         if o[5] == "window":
-                            FK.window_kit(acc, a, d, nout, o, f"{key}:{ei}:{o[0]:.1f}:{o[2]:.1f}", 0.10)
+                            okey = f"{key}:{ei}:{o[0]:.1f}:{o[2]:.1f}"
+                            if ac_floors is None:
+                                FK.window_kit(acc, a, d, nout, o, okey, 0.10)
+                            elif o[2] in ac_sills:
+                                FK.window_kit(acc, a, d, nout, o, okey, 1.0, centered=True)
                         if o[5] == "door":
                             FK.canopy(acc, a, d, nout, (o[0] + o[1]) / 2, 3.2, o[3] + 0.45, 1.6, posts=False)
                             if not signed and zt - zref > 4.0:

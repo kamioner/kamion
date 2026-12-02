@@ -137,3 +137,16 @@ napis na szczycie (marka) nie jest odtwarzany; wysoki maszt na zdjęciu ma odci�
 - Komentarz override `g3a-office-tower-colour` w `overrides.yaml` przypisuje „ramę po jednej stronie” ościeżu —
   to hipoteza, nie ustalenie; poprawić przy najbliższej regeneracji (zmiana pliku zmienia `sources_sha256` manifestu).
 - SE w cieniu w oświetleniu clear, ton szczytu (Δ ≤ 11 / kanał) — bez zmian, jak w ADR 0180.
+
+## 7. Uzupełnienie s25 · B-013 i B-014
+
+Odcinki i ciemne nadproża SE zachowują układ z ADR 0180 i 0190. SE jawnie wybiera `bright_blinds` i proporcje
+`[94, 0, 6]` (WORKING_VALUE). Oba LOD-y używają tego samego deterministycznego rozkładu, z maksymalnie dwoma
+ciemniejszymi światłami obok siebie w obrębie odcinka. Dwa nowe pola z malowaną ramą, słupkiem i jasną roletą
+zajmują wolne miejsce w istniejących atlasach. Wymiary atlasów i UV dotychczasowych komórek są takie same.
+`reveal_m: 0.0` osadza okna SE w licu ściany pod wystającym nadprożem i usuwa osobną geometrię wnęk oraz parapetów.
+
+Na SW `wall_tint: [0.91, 0.98, 0.98]` moduluje tynk na obu LOD-ach (WORKING_VALUE z porównania sRGB w §1).
+`ac_from_top: [4, 5]` umieszcza dwa klimatyzatory na osi kolumny pod czwartym i piątym oknem od góry, zgodnie
+z recenzjami s20 i M57. Oświetlenie Unity i rozstrzygnięcie sprzecznych referencji tynku SE pozostają do odbioru
+po integracji. Układ NW i dach są opisane w ADR 0200.
