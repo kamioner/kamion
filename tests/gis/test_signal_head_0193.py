@@ -57,7 +57,13 @@ def test_variant_geometry(var, lit):
     # exactly one chamber lit when lit != off and colour exists in order
     assert sum(k.endswith("_on") for k in lens) == (1 if (lit != "off" and lit in order) else 0)
 
-    H = _untilt(pr["signal_housing"]["V"], tilt_deg)
+    H0, H1 = [mesh.prims["signal_housing"][0] for mesh in (m, l1)]
+    if plate:
+        for bracket in (H0[-1], H1[-1]):
+            assert bracket[:, 2].max() == pytest.approx(props.S.SIGNAL_HEAD_ARM_OFFSET_M)
+            assert np.linalg.norm(bracket[:, :2], axis=1).max() < 0.050  # fits within the thinnest arm end
+        H0, H1 = H0[:-1], H1[:-1]
+    H = _untilt(np.concatenate(H0), tilt_deg)
     zspan = H[:, 2].max() - H[:, 2].min()
     assert zspan >= n * (d + 0.06) - 1e-6
     assert abs(H[:, 2].max() + H[:, 2].min()) < 0.2
@@ -66,7 +72,7 @@ def test_variant_geometry(var, lit):
     assert H[:, 1].max() == pytest.approx(0.200 + props.SIGNAL_VISOR_L_M, abs=1e-6)
     assert props.SIGNAL_VISOR_L_M == pytest.approx(0.22, abs=1e-6)
 
-    H1 = _untilt({p["mat"]: p for p in l1.out()}["signal_housing"]["V"], tilt_deg)
+    H1 = _untilt(np.concatenate(H1), tilt_deg)
     assert np.ptp(H1[:, 1]) == pytest.approx(0.280, abs=1e-6)
 
     if plate:

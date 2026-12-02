@@ -16,6 +16,7 @@ from shapely.geometry import Polygon, box
 from conftest import REGION_DIR
 
 from roads import pipeline
+from streetscape import furniture as FU
 from streetscape import gate3_landmarks as G3
 from streetscape import materials as MT
 from streetscape import paved as PV
@@ -57,16 +58,12 @@ def test_unpaved_area_that_removes_nothing_is_stale():
     assert sum(p["poly"].area for p in out) == pytest.approx(800.0, abs=5.0)
 
 
-class _Pl:
-    def __init__(self):
-        self.items = []
-        self.zsurf = lambda e, n: np.full(len(e), 140.0)
-        self.zground = None
+def _placer():
+    return FU.Placer(lambda e, n: np.full_like(e, 140.0, dtype=float))
 
-    def add(self, proto, p, yaw, z=None, src=""):
-        z = 140.0 if z is None else z
-        self.items.append((proto, [round(float(v), 2) for v in p], round(float(yaw), 4), z, src))
-        return z
+
+def _placements(pl):
+    return [(it["p"], [round(it["e"], 2), round(it["n"], 2)], it["yaw"], it["z"]) for it in pl.items]
 
 
 def test_gate3_signal_mast_and_post():
@@ -74,13 +71,14 @@ def test_gate3_signal_mast_and_post():
     ov = [{"id": "m", "kind": "gate3_signal", "at_en": [10.0, 0.0], "travel_bearing_deg": 0, "arm_bearing_deg": 270},
           {"id": "p", "kind": "gate3_signal", "at_en": [0.0, 0.0], "travel_bearing_deg": 0, "lit": "green"},
           {"id": "bad", "kind": "gate3_signal", "at_en": [0.0, 0.0]}]
-    pl, rep = _Pl(), {}
+    pl, rep = _placer(), {}
     G3.build(pl, None, {"nodes": []}, ov, (0, 0), {}, rep)
-    protos = [i[0] for i in pl.items]
+    placements = _placements(pl)
+    protos = [i[0] for i in placements]
     assert protos == ["signal_mast", "signal_head_red", "signal_head_side_red", "signal_pole", "signal_head_side_green"]
-    mast, high, low = pl.items[:3]
+    mast, high, low = placements[:3]
     assert high[1] == [5.0, 0.0]                                       # 5 m along the arm (west)
-    assert high[3] == pytest.approx(140.0 + G3.S.SIGNAL_MAST_H - 1.25) and low[3] == pytest.approx(142.9)
+    assert high[3] == pytest.approx(140.0 + G3.S.SIGNAL_HEAD_CENTER_H) and low[3] == pytest.approx(142.9)
     assert mast[2] == pytest.approx(G3.PP_yaw(G3._bearing_vec(270)), abs=1e-3)
     assert high[2] == low[2] == pytest.approx(G3.PP_yaw(-G3._bearing_vec(0)), abs=1e-3)   # lenses face the drivers
     assert low[1] == [10.0, -0.15]
@@ -91,7 +89,7 @@ def test_gate3_signal_mast_and_post():
 def test_signal_on_a_carriageway_is_snapped_or_stale():
     ov = [{"id": "near", "kind": "gate3_signal", "at_en": [1.0, 5.0], "travel_bearing_deg": 0},
           {"id": "mid", "kind": "gate3_signal", "at_en": [20.0, 20.0], "travel_bearing_deg": 0}]
-    pl, rep = _Pl(), {}
+    pl, rep = _placer(), {}
     G3.build(pl, None, {"nodes": []}, ov, (0, 0), {}, rep, carriage=box(0, 0, 40, 40))
     g = rep["gate3_landmarks"]
     assert [s["id"] for s in g["signals"]] == ["near"] and g["signals"][0]["snapped_m"] == pytest.approx(1.6, abs=0.01)

@@ -701,6 +701,11 @@ def _signal_head(lit, n=3, d=0.30, plate=True, order=("red", "yellow", "green"),
             m.box("signal_housing", [sx * (d / 2 + 0.03), yc, z + d * 0.12], t_ / 2, L / 2 * 0.85, d / 2 * 0.85 + 0.01)
     _tilt_mesh_down(m, tilt_deg)
     _tilt_mesh_down(l1, tilt_deg)
+    if plate:
+        # WORKING_VALUE: bracket reaches the arm axis; the housing tilts independently of the bracket.
+        for mm in (m, l1):
+            mm.tube("signal_housing", [0, 0, hh - 0.08], [0, 0, S.SIGNAL_HEAD_ARM_OFFSET_M],
+                    0.035, seg=3, cap=False)
     return m, l1, None
 
 
@@ -714,7 +719,7 @@ def signal_pole(h=S.SIGNAL_POLE_H, arm=0.0):
     bends over in a ~1.5 m radius into a horizontal arm; the arm is at h - 0.4). Arm along local +y."""
     m, l1, col = Mesh(), Mesh(), Mesh()
     R = S.SIGNAL_MAST_BEND_R
-    za = h - 0.4                                        # arm axis height
+    za = h - S.SIGNAL_ARM_DROP_M                          # arm axis height
     for mm, seg, nb in ((m, 10, 6), (l1, 5, 2)):
         if not arm:
             mm.tube("steel_galv", [0, 0, -0.1], [0, 0, h], 0.07, 0.06, seg)
@@ -1162,7 +1167,8 @@ def power_pole():
     H = S.GROUND_PROP_H["power_pole"]
     m, l1, col = Mesh(), Mesh(), Mesh()
     for mm, seg in ((m, 8), (l1, 4)):
-        mm.tube("concrete_pole", [0, 0, -0.5], [0, 0, H], 0.16, 0.09, seg)
+        # E 12/6 and E 12/12 catalogue profile (M50), used as a proxy for the local series.
+        mm.tube("concrete_pole", [0, 0, -0.5], [0, 0, H], 0.398 / 2, 0.218 / 2, seg)
         mm.box("steel_galv", [0, 0, H - 0.5], 0.9, 0.05, 0.05)
         for x in (-0.8, 0, 0.8):
             mm.tube("insulator", [x, 0, H - 0.45], [x, 0, H - 0.15], 0.04, 0.04, 6)
@@ -1273,11 +1279,52 @@ def waste_bin():
     return m, l1, None
 
 
-def street_cabinet():
-    m, col = Mesh(), Mesh()
-    m.box("cabinet_grey", [0, 0, 0.7], 0.45, 0.2, 0.7)
-    col.box("collision_steel", [0, 0, 0.7], 0.45, 0.2, 0.7)
-    return m, m, col
+def street_cabinet(proto="street_cabinet", width=0.90, depth=0.40):
+    """P9 cabinet envelopes. Untyped OSM cabinets keep the generic envelope."""
+    m, l1, col = Mesh(), Mesh(), Mesh()
+    h = S.GROUND_PROP_H[proto]
+    for mm, mat in ((l1, "cabinet_grey"), (col, "collision_steel")):
+        mm.box(mat, [0, 0, h / 2], width / 2, depth / 2, h / 2)
+    if proto == "street_cabinet":
+        return l1, l1, col
+    door_depth, gap = 0.012, 0.015  # WORKING_VALUE: inset door and edge reveal
+    m.box("cabinet_grey", [0, -door_depth / 2, h / 2], width / 2, (depth - door_depth) / 2, h / 2)
+    m.box("cabinet_grey", [0, (depth - door_depth) / 2, h / 2],
+          width / 2 - gap, door_depth / 2, h / 2 - gap)
+    return m, l1, col
+
+
+def fire_hydrant():
+    """P9 above-ground DN80 proxy, 0.65 m high with an Ø101.6 mm column."""
+    m, l1, col = Mesh(), Mesh(), Mesh()
+    h = S.GROUND_PROP_H["fire_hydrant"]
+    for mm, seg in ((m, 12), (l1, 6)):
+        # Fittings and paint appearance are WORKING_VALUE. Reuse the existing red street paint.
+        mm.tube("paint_ral3020", [0, 0, -0.08], [0, 0, h - 0.08], 0.1016 / 2, seg=seg, cap=False)
+        mm.tube("paint_ral3020", [0, 0, h - 0.08], [0, 0, h - 0.025], 0.077, 0.065, seg)
+        mm.tube("paint_ral3020", [0, 0, h - 0.025], [0, 0, h], 0.027, seg=6)
+        mm.tube("paint_ral3020", [0, 0, h - 0.19], [0, 0.12, h - 0.19], 0.043, seg=seg)
+    col.box("collision_steel", [0, 0.02, h / 2], 0.077, 0.10, h / 2)
+    return m, l1, col
+
+
+def bike_rack():
+    """Białystok ZMK/M50 inverted U, 0.80 × 0.80 m outside, Ø48.3 mm stainless tube."""
+    m, l1, col = Mesh(), Mesh(), Mesh()
+    r = 0.0483 / 2
+    w, h = 0.80 / 2 - r, S.GROUND_PROP_H["bike_rack"] - r
+    bend = 0.10  # WORKING_VALUE: centre-line bend radius
+    for mm, mat, seg, steps in ((m, "steel_galv", 8, 4), (l1, "steel_galv", 4, 2),
+                                (col, "collision_steel", 4, 2)):
+        points = [(w, 0, -0.1)]
+        for x, start in ((w - bend, 0.0), (-w + bend, math.pi / 2)):
+            points.extend((x + bend * math.cos(a), 0, h - bend + bend * math.sin(a))
+                          for a in np.linspace(start, start + math.pi / 2, steps + 1))
+            if x > 0:
+                points.append((0, 0, h))
+        points.append((-w, 0, -0.1))
+        _sweep(mm, mat, points, r, seg=seg)
+    return m, l1, col
 
 
 def build_all(sign_codes, boards):
@@ -1324,6 +1371,10 @@ def build_all(sign_codes, boards):
     P["bench"] = bench()
     P["waste_bin"] = waste_bin()
     P["street_cabinet"] = street_cabinet()
+    P["street_cabinet_gas"] = street_cabinet("street_cabinet_gas", 0.60, 0.25)
+    P["street_cabinet_telecom"] = street_cabinet("street_cabinet_telecom", 0.865, 0.66)
+    P["fire_hydrant"] = fire_hydrant()
+    P["bike_rack"] = bike_rack()
     from . import life_props as LP
     P.update(LP.build_all())
     P.update(LP.build_registered())

@@ -11,7 +11,7 @@ OSM (© OpenStreetMap contributors, ODbL 1.0):
          natural=tree_row, highway=footway/cycleway/path (for set-back sidewalks)
   nodes  highway=street_lamp|traffic_signals|bus_stop|crossing|give_way|stop|speed_camera,
          traffic_sign=*, natural=tree, barrier=gate|lift_gate|bollard, power=pole|tower,
-         man_made=street_cabinet, amenity=* (bench, waste_basket, ...)
+         man_made=street_cabinet, emergency=fire_hydrant, amenity=* (bench, waste_basket, bicycle_parking, ...)
 BDOT10k (GUGiK, version 2024-09-23):
   OT_PTPL_A plac (MATERIALNAWIERZCHNI), OT_KUKO_A parking / fuel station, OT_PTKM_A road land,
   OT_SKRP_L footpaths/cycle paths (aleja lub pasaż, droga dla rowerów), OT_OIKM_L noise barriers,
@@ -41,7 +41,8 @@ OSM_NODE_KEYS = {
     "natural": {"tree"},
     "power": {"pole", "tower"},
     "man_made": {"street_cabinet", "flagpole", "mast", "advertising"},
-    "amenity": {"bench", "waste_basket", "parking_entrance", "post_box", "recycling", "vending_machine"},
+    "amenity": {"bench", "waste_basket", "parking_entrance", "post_box", "recycling", "vending_machine", "bicycle_parking"},
+    "emergency": {"fire_hydrant"},
     "advertising": None,
     "traffic_sign": None,
 }
@@ -60,12 +61,17 @@ OSM_AREA_KEYS = {
     "highway": None,           # only with area=yes
     "parking": None,
 }
+FURNITURE_NODE_KEYS = {
+    "man_made": {"street_cabinet"},
+    "emergency": {"fire_hydrant"},
+    "amenity": {"bicycle_parking"},
+}
 KEEP_TAGS = ("amenity", "area:highway", "landuse", "natural", "leisure", "highway", "parking", "surface", "name",
              "barrier", "fence_type", "material", "height", "traffic_sign", "direction", "traffic_signals",
              "crossing", "power", "man_made", "operator", "access", "area", "access", "support", "lamp_mount",
              "light:count", "maxspeed", "ref", "shelter", "bench", "bin", "public_transport", "covered", "leaf_type",
              "genus", "species", "leaf_cycle", "denotation", "layer", "location", "advertising", "wall", "bus",
-             "cables", "voltage", "circuits", "line",
+             "cables", "voltage", "circuits", "line", "emergency", "fire_hydrant:type", "street_cabinet", "bicycle_parking",
              # ADR 0279 P1 (D25): value of B-18 (node maxweight, e.g. Knyszyn osm:node/3047681870 maxweight=10 in the
              # OSM API 2026-11-16) and the direction key signs_route.osm_signs already reads
              "maxweight", "maxheight", "traffic_sign:direction")
@@ -143,7 +149,7 @@ def _clip_osm_way(way_id: int, tags: dict, line, tile) -> list[dict]:
     return out
 
 
-def extract_osm(bbox, pbf: Path) -> dict:
+def extract_osm(bbox, pbf: Path, *, node_keys=None) -> dict:
     import osmium
     from pyproj import Transformer
     tr = Transformer.from_crs("EPSG:4326", "EPSG:2180", always_xy=True)
@@ -156,19 +162,25 @@ def extract_osm(bbox, pbf: Path) -> dict:
     def proj(g):
         return shapely.transform(g, lambda xy: np.column_stack(tr.transform(xy[:, 0], xy[:, 1])))
 
-    keys = sorted(set(OSM_NODE_KEYS) | set(OSM_WAY_KEYS) | set(OSM_AREA_KEYS))
-    wkbf = osmium.geom.WKBFactory()
     nodes, ways, areas = [], [], []
-    fp = (osmium.FileProcessor(str(pbf)).with_locations()
-          .with_areas(osmium.filter.KeyFilter(*OSM_AREA_KEYS.keys()))
-          .with_filter(osmium.filter.KeyFilter(*keys)))
+    fp = osmium.FileProcessor(str(pbf))
+    if node_keys is None:
+        node_spec = OSM_NODE_KEYS
+        keys = sorted(set(node_spec) | set(OSM_WAY_KEYS) | set(OSM_AREA_KEYS))
+        wkbf = osmium.geom.WKBFactory()
+        fp = fp.with_locations().with_areas(osmium.filter.KeyFilter(*OSM_AREA_KEYS.keys()))
+    else:
+        node_spec = node_keys
+        keys = sorted(node_spec)
+        fp = fp.with_filter(osmium.filter.EntityFilter(osmium.osm.NODE))
+    fp = fp.with_filter(osmium.filter.KeyFilter(*keys))
     for obj in fp:
         t = obj.tags
         if obj.is_node():
             loc = obj.location
             if not loc.valid() or not (lo[0] <= loc.lon <= hi[0] and lo[1] <= loc.lat <= hi[1]):
                 continue
-            if not _match(t, OSM_NODE_KEYS):
+            if not _match(t, node_spec):
                 continue
             g = proj(shapely.Point(loc.lon, loc.lat))
             if tile.contains(g):
@@ -321,17 +333,37 @@ def refresh_power_ways(region: dict, data: dict) -> dict:
     return {**data, "schema": SCHEMA, "osm": {**data["osm"], "ways": ways}}
 
 
+def refresh_furniture_nodes(region: dict, data: dict, pbf: Path) -> dict:
+    """Update B-008 OSM inputs while retaining unrelated OSM and BDOT entries."""
+    b = region["bbox"]
+    bbox = (b["xmin"], b["ymin"], b["xmax"], b["ymax"])
+    fresh = extract_osm(bbox, pbf, node_keys=FURNITURE_NODE_KEYS)["nodes"]
+    nodes = {nd["osm_node"]: nd for nd in data["osm"]["nodes"]
+             if not _match(nd["tags"], FURNITURE_NODE_KEYS)}
+    nodes.update((nd["osm_node"], nd) for nd in fresh)
+    return {**data, "osm": {**data["osm"], "nodes": [nodes[k] for k in sorted(nodes)]}}
+
+
 def main():
     import argparse
     import sys
     sys.path.insert(0, str(REPO / "tools" / "worldgen"))
     from roads import pipeline
     ap = argparse.ArgumentParser(description="Extract or refresh streetscape_sources.json")
-    ap.add_argument("--refresh-power", action="store_true", help="Refresh OSM power ways in existing files")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--refresh-power", action="store_true", help="Refresh OSM power ways in existing files")
+    mode.add_argument("--refresh-furniture", action="store_true", help="Refresh cabinet, hydrant and bicycle parking nodes")
     ap.add_argument("--regions", nargs="*")
     a = ap.parse_args()
     rids = a.regions or sorted(d.name for d in pipeline.REGIONS.iterdir() if (d / "region.yaml").exists())
-    if a.refresh_power:
+    if a.refresh_furniture:
+        from fetch_osm import download
+        pbf = download()
+        for rid in rids:
+            path = pipeline.REGIONS / rid / "generated" / "streetscape_sources.json"
+            if path.exists():
+                write(rid, refresh_furniture_nodes(pipeline.load_region(rid), load(rid), pbf))
+    elif a.refresh_power:
         regs = {rid: pipeline.load_region(rid) for rid in rids
                 if (pipeline.REGIONS / rid / "generated" / "streetscape_sources.json").exists()}
         bboxes = {rid: (r["bbox"]["xmin"], r["bbox"]["ymin"], r["bbox"]["xmax"], r["bbox"]["ymax"])

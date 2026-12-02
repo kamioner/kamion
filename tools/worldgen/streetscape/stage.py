@@ -341,8 +341,10 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     PT.osm_hedges(w.buf, src, origin, roads_poly, zground, rep)
 
     # furniture
+    has_signals = any(j.signalized for j in w.junctions) or any(o.get("kind") == G3.KIND_SIGNAL for o in overrides)
+    signal_road = FU.SurfaceTop([p for p in road_parts if p.mat.startswith("road_")]) if has_signals else None
     pl = FU.Placer(zsurf, zground_col, surf=FU.SurfaceTop(w.buf.parts),
-                   col=FU.SurfaceTop(w.buf.parts, collision=True), zvis=zground)
+                   col=FU.SurfaceTop(w.buf.parts, collision=True), zvis=zground, road_surface=signal_road)
     codes, boards = set(), {}
     frep = {}
     graph = json.loads((pipeline.REGIONS / rid / "roads.graph.json").read_text(encoding="utf-8"))
@@ -410,9 +412,11 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if mg_kits:
         MG.build(pl, mg_kits, boards, frep, carriage=carriage)
     FU.clear_carriageway(pl, carriage, zsurf, frep)
+    pl.refit_moved_signal_masts()
     FU.clear_narrow_islands(pl, w.buf.parts, w.net, frep)        # ADR 0093: no lamp on a separation < ~2 m
     FU.clear_under_decks(pl, w.buf.parts, frep)
     FU.clear_level_carriageways(pl, w.buf.parts, frep)
+    pl.refit_moved_signal_masts()
     FU.lamp_rows(pl, w.buf.parts, pipeline.REGIONS / rid / "lamp_rows.json", frep)   # ADR 0133: authored rows
     CB.apply(pl, overrides, origin, frep)                        # ADR 0183: authored rows of chain posts
     frep["poles_reseated"] = pl.reseated

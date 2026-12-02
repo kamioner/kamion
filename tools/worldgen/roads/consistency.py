@@ -40,7 +40,8 @@ OBSTACLE = {"curb_concrete": "kerb", "sidewalk_paving": "sidewalk", "verge_grass
 DRIVABLE = ["carriageway", "yard", "apron"]     # a lane may run onto a flush yard or a roundabout apron
 PAINT = ("lane", "centre", "P-4", "P-7b", "P-8", "P-10", "P-13", "P-14")
 GROUND_PROPS = ("lamp_", "sign_post", "signal_pole", "signal_mast", "signal_rail", "power_pole", "pylon", "bollard", "bus_shelter",
-                "bench", "waste_bin", "gantry_footing")
+                "bench", "waste_bin", "fire_hydrant", "bike_rack", "street_cabinet_gas", "street_cabinet_telecom",
+                "gantry_footing")
 LANE_INSET_M = 0.45        # lane band = centre +- (lane_w / 2 - inset): a 2.55 m truck in a 3.5 m lane has 0.47 m
 STATION_M = 2.0            # lane band sampling along chains
 DZ_M = 0.8                 # surface height window (bridges / underpasses are further apart)
@@ -454,6 +455,8 @@ def check(w, instances, region_id, pipeline, report_extra=None):
         ring5 = [np.array([0.0, 0.0])] + ring
         for b, it in enumerate(names):
             h = S.ground_prop_height(it["p"])
+            if it["p"] in S.SIGNAL_MAST_ARMS:
+                h *= it.get("sz", 1.0)
             lv = idx.carriageway_levels(np.column_stack([P[b, :2] + np.array(ring5), np.full(5, P[b, 2])]))
             hit = [z for zs in lv for z in zs if P[b, 2] + 0.5 < z < P[b, 2] + h]
             if hit:
