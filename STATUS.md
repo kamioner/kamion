@@ -1521,3 +1521,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · zapisz kolejkę redo v2
 - 58 → 66 pozycji. Runner potwierdził plan dla całej unii i 58 pozycji z kompletem bieżących wejść. Faza 9 to pierwsze eksporty, fazy 10–11 dotyczą KRTG.
 - Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30
+
+## codex-gen-integration2-s25 · zapisz bramki budżetowe i przegląd kadrów
+- 69/69 w czterech bramkach. Obejrzano archiwalne Unity High przed zmianą i przed/po w Blenderze dla Radul w clear i overcast. W pełnym kaflu po imporcie status UNVERIFIED.
+- Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30
