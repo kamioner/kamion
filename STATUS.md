@@ -1322,3 +1322,19 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b020-island-s25 · walidacja
 - Przebieg dróg w pamięci zbudował asfalt pod azylem i nową wyspę. Przekrój 6,06 → 4,52 m, obrys 129,9 → 94,6 m². Obejrzano cztery kadry Blender clear/overcast i dwa archiwalne Unity High. Próbki nie wykazały wystającego starego krawężnika na odzyskanym pasie.
 - 83 testy zielone, w tym cztery zestawy budżetowe. Następny krok: `Get-Content artifacts/codex-b020-island-s25/WYNIKI.md` i redo C po fali 20 z kontrolą High kadru cm92458760.
+
+## codex-b022-signs-s25 · rozpoznanie
+- ADR 0172 i recenzja s20 potwierdzają zakres wyspy EC. Aktualne overrides i prototypy nadal zawierają A-7 0,90 m, domniemane C-12, D-6, osobny słupek tablicy ulicy i cokół latarni. Na zdjęciu Rakoon widać niebieski panel przy dolnej krawędzi D-6b.
+- Następny krok po wdrożeniu: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_p1b_0172.py tests/gis/test_b022_signs.py`.
+
+## codex-b022-signs-s25 · implementacja
+- Ustawiono wymiary wyspy EC i zapisano niepewność C-12 oraz dolnego panelu D-6b w QA. Dodano uchwyty tarcz, wariant latarni bez cokołu i mocowanie tablicy do rzeczywistej pozycji latarni. Testy ukierunkowane 26/26.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_p1b_0172.py tests/gis/test_b022_signs.py tests/gis/test_gate3_landmarks.py tests/gis/test_direction_signs_0236.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b022-signs-s25 · weryfikacja i przekazanie
+- Po korekcie azymutu D-6b ma 47 px w kadrze 960 px wobec 36 px bazy i ok. 48 px na zdjęciu. Blender LOD0 clear i overcast obejrzane, niezależna ocena PASS offline. Cztery bramki budżetowe wśród 118 zaliczonych testów. Jedno warunkowe pominięcie dotyczy historycznego porównania ADR 0236.
+- Redo po fali 20: `bialystok-industrial-c`, instancje chunku `6_6` i biblioteka wyposażenia C. Unity High oraz teren po imporcie do odbioru. Następny krok lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022-signs-s25/WYNIKI.md'`.
+
+## codex-b022-merge-s25 · integracja
+- Połączono main z B-022 w gałęzi zadaniowej. Lampa jest osadzana raz na powierzchni azylu, tablica korzysta z jej końcowej pozycji, a test azylu uwzględnia wspólną kotwicę. ADR 0172 opisuje B-020, B-021 i B-022.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_putry_b021.py tests/gis/test_ec_refuge_b020.py tests/gis/test_p1b_0172.py tests/gis/test_b022_signs.py tests/gis/test_gate3_landmarks.py tests/gis/test_direction_signs_0236.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
