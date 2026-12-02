@@ -1415,3 +1415,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b024-wallseam-s25 · podgląd rzędu drzew
 - W podglądzie lica paliki dominowały nad pniami. Wariant `sapling` korzysta z istniejących koron i tego samego filtra położenia. Na zdjęciach widać smukłe, wolne pnie. Pomiar końcowy w `2_4`: 13/13, 396 trójkątów High i 208 Low.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-b024-wallseam-s25/render.py -- po` — ponowny podgląd końcowych nasadzeń po obu stronach warunków oświetlenia.
+
+## codex-b024-wallseam-s25 · odbiór i przekazanie
+- Obejrzano 12 PNG Blender High clear/overcast przed i po. Lico i rząd drzew czytelne z łącznicy, przejście muru w skarpę widoczne od strony klina. Oryginalny kadr s1482 w podglądzie offline przesłaniają słupki. 102 testy przeszły przez wgpy.cmd, w tym wszystkie cztery testy budżetowe.
+- Do redo wyłącznie `bialystok-industrial-c`. Następny krok lidera po fali 20: `pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b024-wallseam-s25/odbior-unity.ps1 -Phase before`, a po integracji tej gałęzi ta sama komenda z `-Phase after`.
