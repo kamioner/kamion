@@ -1251,3 +1251,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-frame-budget-s25 · bramki i kandydat Jeżewo
 - Przebieg 143 PASS i 2 FAIL. Pięć plików obejmuje cztery zielone bramki i zieloną macierz GLB. Legacy nadal zgłasza Starosielce Low 1 588 805 i Jeżewo High 2 102 182. Zapisano odtwarzalny pomiar zakresów kart i obejrzano cztery plansze High clear/overcast przed i po fali 19.
 - Następny krok: zweryfikować `git diff --check` i przekazać WYNIKI.md z komendami do importu A/B i odbioru z kabiny.
+
+## codex-frame-budget-s25 · przekazanie do odbioru
+- Zapisano WYNIKI.md, logi, skrypt pomiaru i cztery obejrzane plansze w artifacts/codex-frame-budget-s25 lokalnie i w katalogu lidera. Reimport B dla dwóch miejskich kafli, Jeżewo A/B z rq_card=1.25 i pomiary PC Low C pozostają do odbioru po fali 20.
+- Następny krok lidera: `git log --oneline 1a93accc5..codex-frame-budget-s25`, potem eksport z poprawkami murów i kukurydzy zgodnie z kolejką redo z WYNIKI.md.
