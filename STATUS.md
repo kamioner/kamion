@@ -1303,3 +1303,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Domy dostają deskowanie przez jawne `typology: dom_drewniany` lub `wall_material: wood_planks*`. Kod i ADR 0295 zaktualizowane; 4 przypadki regresji przeszły.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py` oraz pomiar przed/po i lista redo.
+
+## codex-b011-roofs-s25 · korekta budżetu
+
+- Pomiar bazowy C: 958445 / 99502 tris LOD0 / LOD1. Pierwsza próba dodała 10 tris LOD1 przez komin B52F. Wybór komina zachowano osobno od materiału ściany.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b011-roofs-s25/budget.py` i aktualizacja podpisów tylko trzech zmienionych domów.

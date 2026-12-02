@@ -2827,8 +2827,12 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                         if poly.exterior.distance(shapely.Point(*wp)) < 0.2:
                             FK.downpipe(acc_g, ea - ne * RF.OVERHANG, de, ne, ue, zbot + 0.4, ze - 0.3, hopper=False)
             nch = 1 + int(storeys >= 2 and FK.hfloat(key, "chim2") < 0.5)
-            if (wooden and FK.hfloat(key, "wchim") >= 0.8) or typ != "house":      # ADR 0238: no rule chimney on a
-                nch = 0                                                             # pitched block / office
+            # Keep the existing chimney distribution on small houses after B-011 changes their walls.
+            compact_chimney_rule = (typ == "house" and storeys == 1 and poly.area < 120
+                                    and not (b["ovr"].get("typology") or b["ovr"].get("wall_material"))
+                                    and FK.hfloat(key, "wood") < 0.12)
+            if typ != "house" or ((wooden or compact_chimney_rule) and FK.hfloat(key, "wchim") >= 0.8):
+                nch = 0
             chims = RF.chimney_spots(roof, poly, lambda salt: FK.hfloat(key, salt), nch)
             for cp in chims:
                 FK.chimney(acc, cp, roof.eu, float(roof.z(cp)) - 0.25, max(roof.zridge + 0.45, float(roof.z(cp)) + 0.9),
