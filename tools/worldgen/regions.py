@@ -1378,16 +1378,19 @@ REGIONS: dict[str, Region] = {
         bbox=(725771.0, 580863.0, 727819.0, 582911.0), origin=(726795.0, 581887.0), teryt_powiat="2014",
         status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-25,-7))", min_route_margin_m=0.0,
         water=True,
+        rail=True,
     ),
     "s8-zambrow-17": Region(
         id="s8-zambrow-17", title="S8 Jeżewo – Zambrów, odcinek 17", candidate="S8_etap8",
         bbox=(723723.0, 580863.0, 725771.0, 582911.0), origin=(724747.0, 581887.0), teryt_powiat="2014",
         status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-26,-7))", min_route_margin_m=0.0,
+        rail=True,
     ),
     "s8-zambrow-18": Region(
         id="s8-zambrow-18", title="S8 Jeżewo – Zambrów, odcinek 18", candidate="S8_etap8",
         bbox=(723723.0, 578815.0, 725771.0, 580863.0), origin=(724747.0, 579839.0), teryt_powiat="2014",
         status="WORKING_ASSUMPTION (etap 8, ADR 0203, komórka (-26,-8))", min_route_margin_m=0.0,
+        rail=True,
     ),
     "s8-zambrow-19": Region(
         id="s8-zambrow-19", title="S8 Jeżewo – Zambrów, odcinek 19", candidate="S8_etap8",

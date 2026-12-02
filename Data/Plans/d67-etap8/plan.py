@@ -15,6 +15,14 @@ OUT = ROOT / "artifacts/codex-etap8-plan-s25"
 sys.path.insert(0, str(PLAN.with_name("d67-etap7-propozycje")))
 import pomiar as osm
 
+# Węzły po klipie produkcyjnym. Punkty pomiarowe wewnątrz ways zlewają się
+# w grafie w jeden łuk i przypinały obie wizyty pod Zambrowem do obcej drogi.
+ZAMBROW_ROUTE_OVERRIDES = {
+    "w26-tam-24": {"end_epsg2180": [717928.758, 575339.440]},  # OSM n2012727867
+    "w26-powrot-01": {"start_epsg2180": [717923.121, 575322.376]},  # OSM n2012727861
+}
+RAIL_TILES = {"s8-zambrow-16", "s8-zambrow-17", "s8-zambrow-18"}  # OSM w672037204
+
 
 def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -109,6 +117,7 @@ def definitions(data):
             via = vias[0] if vias else xy(line.interpolate(middle).coords[0])
             ident = f"w26-{direction}-{n:02}"
             path = dict(start_epsg2180=start, via_epsg2180=vias, end_epsg2180=end)
+            path.update(ZAMBROW_ROUTE_OVERRIDES.get(ident, {}))
             link = dict(id=ident, tile=tile, destination=destination, **path)
             if direction == "tam" and n == 1:
                 # The measured itinerary starts inside Jeżewo. The playable approach
@@ -202,6 +211,8 @@ def definitions(data):
             entries.append(f"        teryt_powiat_extra={tuple(extra)!r},")
         if use_water:
             entries.append("        water=True,")
+        if tile_id in RAIL_TILES:
+            entries.append("        rail=True,")
         entries.append("    ),")
         region = ROOT / "Data/Regions" / tile_id
         region.mkdir(parents=True, exist_ok=True)
@@ -218,16 +229,21 @@ def definitions(data):
             doc["teryt_powiat_extra"] = extra
         if use_water:
             doc["water"] = {"enabled": True}
+        if tile_id in RAIL_TILES:
+            doc["rail"] = {"enabled": True}
         (region / "region.yaml").write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
         fwd = visits["tam"][n]
-        back = visits["powrot"][-1-n]
         endpoints = dict(description=title, provenance="authored_override; OSM PBF 261108, © OpenStreetMap contributors",
                          **fwd["path"], confidence="UNVERIFIED — przejazd zestawu po imporcie")
-        if min(fwd["length"], back["length"]) < 173:
-            endpoints.update(no_standalone_start=True, no_standalone_start_note="ADR 0231 — krótki odcinek, tylko streaming",
-                             needs_neighbour_context=True, neighbour_context_reason="Pomost przecięty dwiema krawędziami")
+        # ADR 0231 §5a: 90 m do startu, 300 m wolnego odcinka, 60 m do zapory.
+        if fwd["length"] < 450:
+            endpoints.update(no_standalone_start=True,
+                             no_standalone_start_note="ADR 0231 — krótki odcinek, tylko streaming")
+        if tile_id == "s8-zambrow-17":
+            endpoints.update(needs_neighbour_context=True, neighbour_context_reason="Pomost przecięty dwiema krawędziami")
         write_json(region / "route_endpoints.json", endpoints)
-        description = "Narożnik z wiaduktem, tylko przejazd" if "no_standalone_start" in endpoints else "Korytarz S8 w kierunku Zambrowa"
+        description = ("Krótki odcinek S8, tylko przejazd" if "no_standalone_start" in endpoints
+                       else "Korytarz S8 w kierunku Zambrowa")
         menu.append((8, tile_id, title, description))
     menu_path = PLAN.parent / "region_menu.authored.csv"
     with menu_path.open(encoding="utf-8", newline="") as stream:

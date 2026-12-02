@@ -1255,3 +1255,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap8-plan-s25 · pokrycie rastrów
 - Maski w 23/23 kaflach dały 0 NoData NMT z marginesem 32 m i 0 NoData ORTO w rdzeniu. Rzędne na 22 nowych szwach są identyczne, maksymalna różnica na boku kotwicy to 0,221 mm. Preflight wejść i zależności etapu 1 zakończył się kodem 0.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap8/odbior.py --graf-osm` po korekcie terminali.
+
+## codex-etap8-plan-s25 · graf i starty
+- Audyt klipu produkcyjnego OSM: 44/46 → 46/46 ścieżek S8 po dobraniu właściwych węzłów terminalowych. Największe przypięcie 0,615 mm. Zgodność 37 wystąpień relacji zakazów. Tor 672037204 w 16/17/18. Kafle 17/19/21 tylko do przejazdu według progu ADR 0231.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_d67_etap8.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

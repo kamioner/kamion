@@ -122,6 +122,73 @@ def audit_heights(data, boundary):
                                  "abs_dz_oś_tam_m", "abs_dz_oś_powrót_m"), values)
 
 
+def audit_osm_paths(data):
+    """Dry OSM topology only, using the production clip in memory and saving only the audit."""
+    import geopandas as gpd
+    import networkx as nx
+    from shapely.geometry import LineString, box
+    import yaml
+
+    from plan import osm
+    from tools.worldgen import osm_extract, roadgraph
+    from tools.worldgen.navgraph import build_route_graph
+    from tools.worldgen.streetscape.rail import extract_osm
+
+    with osm.PBF.open("rb") as stream:
+        assert hashlib.file_digest(stream, "sha256").hexdigest() == osm.SHA
+    extracted = osm_extract._parse(osm.PBF)
+    roads = gpd.GeoDataFrame(extracted["roads"], crs="EPSG:4326").to_crs("EPSG:2180")
+    points = gpd.GeoDataFrame(extracted["points"], crs="EPSG:4326").to_crs("EPSG:2180")
+    relations = build_route_graph.read_pbf_restrictions(str(osm.PBF))
+    draft = yaml.safe_load((PLAN / "route_links.WORKING_VALUE.yaml").read_text(encoding="utf-8"))
+    extents = [tile["bbox"] for tile in data["tiles"][1:]]
+    area = [min(bb[0] for bb in extents), min(bb[1] for bb in extents),
+            max(bb[2] for bb in extents), max(bb[3] for bb in extents)]
+    tracks = [(way["osm_way"], LineString(way["coords"])) for way in extract_osm(area, osm.PBF)["ways"]
+              if way["tags"].get("railway") == "rail"]
+    rail = {}
+    report = []
+    failures = []
+    for tile in data["tiles"][1:]:
+        rid, extent = tile["id"], tile["bbox"]
+        polygon = box(*extent)
+        rail[rid] = {way: round(length, 2) for way, line in tracks
+                     if (length := line.intersection(polygon).length) >= 1}
+        graph = roadgraph.build(roads, points, extent)
+        expected = build_route_graph.filter_restrictions_for_graph(relations, graph)
+        authored = read(ROOT / f"Data/Regions/{rid}/turn_restrictions.json")["restrictions"]
+        assert sorted(authored, key=lambda row: row["id"]) == expected, rid
+        route = roadgraph.to_digraph(graph)
+        by_edge = {e["id"]: e for e in graph["edges"]}
+        mainline = {e["id"] for e in graph["edges"] if e["attrs"].get("ref", {}).get("v") == "S8"
+                    and e["attrs"]["highway"]["v"] == "motorway"}
+        mainline_nodes = {by_edge[e][end] for e in mainline for end in ("from", "to")}
+        for link in (link for link in draft["links"] if link["tile"] == rid):
+            requested = [link["start_epsg2180"], *link["via_epsg2180"], link["end_epsg2180"]]
+            nodes = [min(graph["nodes"], key=lambda n: np.hypot(n["x"]-x, n["y"]-y)) for x, y in requested]
+            ids = [node["id"] for node in nodes]
+            try:
+                parts = [nx.shortest_path(route, a, b, weight="length") for a, b in zip(ids, ids[1:])]
+                path = [ids[0], *(node for part in parts for node in part[1:])]
+                edges = [by_edge[route[a][b]["id"]] for a, b in zip(path, path[1:])]
+                if not edges or any(edge["id"] not in mainline for edge in edges):
+                    raise ValueError("Ścieżka poza trasą główną S8")
+            except (nx.NetworkXNoPath, ValueError) as error:
+                candidates = [sorted((n for n in graph["nodes"] if n["id"] in mainline_nodes),
+                                     key=lambda n: np.hypot(n["x"]-x, n["y"]-y))[:4] for x, y in requested]
+                failures.append(dict(region=rid, link=link["id"], requested=requested, nodes=ids,
+                                     error=str(error), nearest_s8=candidates))
+                continue
+            offsets = [float(np.hypot(n["x"]-x, n["y"]-y)) for n, (x, y) in zip(nodes, requested, strict=True)]
+            report.append(dict(region=rid, link=link["id"], nodes=ids, offsets_m=offsets,
+                               length_m=round(sum(e["length_m"] for e in edges), 3),
+                               ways=[e["osm_way"] for e in edges]))
+    write_json(OUT / "graf-osm.json", dict(paths=report, failures=failures))
+    write_json(OUT / "kolej-osm.json", {tile: ways for tile, ways in rail.items() if ways})
+    if failures:
+        raise ValueError(f"{len(failures)} ścieżek wymaga korekty. Zobacz graf-osm.json.")
+
+
 def map_plan(data):
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
@@ -163,11 +230,15 @@ def map_plan(data):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raster", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--raster", action="store_true")
+    modes.add_argument("--graf-osm", action="store_true")
     args = parser.parse_args()
     data = read(OUT / "geometria.json")
     if args.raster:
         coverage(data)
+    elif args.graf_osm:
+        audit_osm_paths(data)
     else:
         audit_anchor(data)
         map_plan(data)

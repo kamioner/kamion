@@ -33,3 +33,5 @@ rebuild:
 - wgpy.cmd tools/worldgen/build_region.py --region s8-zambrow-16 --offline-index
 water:
   enabled: true
+rail:
+  enabled: true

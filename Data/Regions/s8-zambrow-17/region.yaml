@@ -31,3 +31,5 @@ sources:
 rebuild:
 - wgpy.cmd tools/worldgen/ingest.py --region s8-zambrow-17
 - wgpy.cmd tools/worldgen/build_region.py --region s8-zambrow-17 --offline-index
+rail:
+  enabled: true

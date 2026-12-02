@@ -98,6 +98,8 @@ def test_draft_links_have_a_path_for_each_visit_and_keep_anchor_approach():
     draft = yaml.safe_load(path.read_text(encoding="utf-8"))
     links = {f'link:{r["id"]}': r for r in draft["links"]}
     assert len(links) == len(draft["links"]) == 48
+    zambrow_nodes = {"link:w26-tam-24": [717928.758, 575339.440],
+                     "link:w26-powrot-01": [717923.121, 575322.376]}
     used = set()
     for corridor, direction in zip(draft["corridors"], ("tam", "powrot"), strict=True):
         visits = [v for v in rows(PLAN / "przejazd.csv") if v["kierunek"] == direction]
@@ -112,8 +114,12 @@ def test_draft_links_have_a_path_for_each_visit_and_keep_anchor_approach():
                 assert link["head_from"] == "route:s8-11"
                 assert link["start_epsg2180"] == read(DATA / "Regions/s8-11/route_endpoints.json")["end_epsg2180"]
             else:
-                assert link["start_epsg2180"] == point(visit, "start")
-            assert link["end_epsg2180"] == point(visit, "koniec")
+                start = zambrow_nodes[ref] if ref == "link:w26-powrot-01" else point(visit, "start")
+                assert link["start_epsg2180"] == start
+            end = zambrow_nodes[ref] if ref == "link:w26-tam-24" else point(visit, "koniec")
+            assert link["end_epsg2180"] == end
+            if ref == "link:w26-tam-24":
+                assert read(DATA / "Regions" / TILES[-1] / "route_endpoints.json")["end_epsg2180"] == end
             via = link["via_epsg2180"]
             assert not via or via == [point(visit, "via")]
     assert used == links.keys()
@@ -127,8 +133,9 @@ def test_bridge_corner_and_oblique_seams_are_explicit():
     assert float(seams[(TILES[8], TILES[9])]["kąt_powrót_deg"]) == pytest.approx(70.9, abs=0.1)
     for tile in TILES:
         authored = read(DATA / "Regions" / tile / "route_endpoints.json")
-        assert bool(authored.get("no_standalone_start")) == (tile == TILES[16])
+        assert bool(authored.get("no_standalone_start")) == (tile in {TILES[16], TILES[18], TILES[20]})
     assert read(DATA / "Regions" / TILES[16] / "route_endpoints.json")["needs_neighbour_context"]
+    assert {tile for tile in TILES if regions.REGIONS[tile].rail} == set(TILES[15:18])
     assert all(regions.REGIONS[rid].water for rid in TILES[20:22])
 
 
