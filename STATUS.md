@@ -1211,3 +1211,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-tiles-check-s25 · pierwsze pomiary
 - 13/13 strict KRTG i PBF --compare, 69/69 testów budżetowych. Plan szwów prowadzi na jezdnię jednokierunkową w obu kierunkach, różnica osi do 45 m już na dw678-02/03.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w20-tiles-check-s25/probe.py (kierunki i lokalizacja węzłów szwów).
+
+## codex-w20-tiles-check-s25 · dane dwóch kierunków
+- Odtworzono błąd final bez korytarza. Dodano dwie trasy, 17 linków, 7 punktów drugiej jezdni i usunięto 3 via powodujące nawroty lub objazd. Pomiar surowych łączeń wykazał 3,625 m na powrocie dw678-04 → 03.
+- Następny krok: wyeksportuj route_start dla dw678-01, dw678-11, dw678-13 skryptem scripts/export-route.py i uruchom tools.worldgen.streaming.route_links --out artifacts/codex-w20-tiles-check-s25/after-route-links.json przez wgpy.cmd.
