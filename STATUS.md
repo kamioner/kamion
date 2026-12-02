@@ -1315,3 +1315,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Audyt offline obejmuje 68 grafów i 15 584 krawędzie. Obejrzano PNG przed/po oraz archiwalne kadry High clear i overcast. Kod generatora przechodzi próbne połączenie z generatorem v3 w pliku tymczasowym i round-trip v2/v3.
 - Test odtwarzalności używa szerokości z produkcji również przy łącznym uruchomieniu z GIS. Test ekstrakcji OSM przekierowano do tmp po wykryciu zapisu jednego pliku cache we współdzielonym `derived`.
 - Następny krok: `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~NavTruckLimitsTests`.
+
+## codex-b009-clearance-s25 · przekazanie
+- 155 testów w przebiegu odbiorowym (cztery bramki budżetowe), 20 testów B-009 po dodaniu przypadku S8, 11/11 NavTruckLimits. Dwa testy na PBF przeszły we wcześniejszych przebiegach.
+- Liczby przed i po, obejrzane PNG, 21 kafli priorytetowych oraz pełna lista 68 grafów do redo są w raporcie. Świeże kadry High i regeneracja pozostają etapem odbioru po scaleniu.
+- Następny krok lidera: `Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b009-clearance-s25\INTEGRACJA.md'`.
