@@ -1461,3 +1461,35 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · scal budżety DW669
 - Włączono domyślną regułę LOD B w Starosielcach i na Wiadukcie oraz klasyfikację C.
 - Następny krok: git merge --no-ff --no-commit codex-route-height-s25
+
+## codex-route-height-s25 · rozpoznanie
+- Wznowienie z czystego `1a93accc5`. Odczyt GLB potwierdza skok na w415473452 między pomostem s8-08 i drogą s8-07. Linki wskazują właściwe przecięcie grafu. Zmiana fali 19 dotyczyła profili bocznych.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-route-height-s25/probe.py` z PYTHONPATH tools/worldgen, wraz z porównaniem niwelety i NMT.
+
+## codex-route-height-s25 · przekroje
+- Uzgodniono blendowalne półszerokości poniżej 5 mm. Test lustrzany odróżnia przypadek zachowania przekroju ADR 0095 i sprawdza zamianę nominalnych szerokości stron.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_seam_taper_0275.py`.
+
+## codex-route-height-s25 · rzędna dojazdu
+- Odtworzono zmianę NMT z 119,88876 do 117,43357 m w pasie czyszczenia pod w415473451. Kotwica przyległej drogi w415473452 w s8-08 jest teraz jawnie ustawiona na 119,889 m według uziemionego profilu s8-07 (119,88860 m). Zapisano przyczynę w ADR 0288 i kontrakt szerokości w ADR 0275.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_seam_taper_0275.py tests/gis/test_wave19_seams_s25.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-route-height-s25 · bramki GIS
+- 101/101 w testach ADR 0275, regresjach fali 19 i czterech bramkach budżetowych. Obejrzano zachowane kadry High clear i overcast. Przygotowano kamery skierowane wzdłuż i w poprzek w415473452.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-route-height-s25/width-impact.py` z PYTHONPATH tools/worldgen, potem profil po korekcie i odczyt zachowanych GLB.
+
+## codex-route-height-s25 · zasięg redo
+- Skan 68 regionów w D94 potwierdził zmianę szerokości tylko na przecięciu w536432108. Półszerokości 4,752359 / 4,750000 m przechodzą w 4,751180 / 4,751180 m. Redo: s8-08, s8-11, s8-12.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-route-height-s25/profile-after.py` z PYTHONPATH tools/worldgen, a potem test linków na dostępnych GLB.
+
+## codex-route-height-s25 · profil po korekcie
+- Pomiar w pamięci na NMT po czyszczeniu potwierdził 2,45503 → 0,00040 m różnicy rzędnych i 4,34 → 1,84% maksymalnego spadku łańcucha s8-08. Dowód w profile-after.log.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous` na dostępnych GLB.
+
+## codex-route-height-s25 · odbiór i przekazanie
+- 101 GIS PASS, w tym testy 0275 i cztery bramki budżetowe. W zestawie linków 3 PASS i 1 FAIL na dostępnych GLB, gdzie wciąż jest uskok 2,452 m. Odbiór świeżych GLB i Unity pozostaje po redo s8-08, s8-11 i s8-12.
+- Następny krok lidera po fali 20: `git log --oneline 1a93accc5..codex-route-height-s25`. Po redo: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous`. Komendy importu i kamer High clear/overcast w artifacts/codex-route-height-s25/WYNIKI.md.
+
+## codex-gen-integration2-s25 · scal rzędną i szerokości na S8
+- Override rzędnej s8-08 zachowano obok rozszerzonego przekroju S8. Do sprawdzenia zintegrowane przypadki 05/06 i 11/12.
+- Następny krok: git merge --no-ff --no-commit codex-krtg-viaway-s25
