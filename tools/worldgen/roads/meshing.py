@@ -811,16 +811,14 @@ def bridge_cap_w(c):
 
 def _strip(buf, layer, mat, A, B, src, both=True, v_abs=False):
     """Vertical strip between polylines A (bottom) and B (top), both windings (thin decorative parts).
-    v_abs: v = absolute height (courses of a block wall stay level, c-p1-s23 / REVIEW s20 gate3-phone P2-10:
-    measured from the ground-following foot they tilted with the NMT; CC BY-SA Mapillary 209622370971977)."""
+    v_abs: v = absolute height, so the horizontal joints stay level as the ground rises."""
     n = len(A)
     V = np.concatenate([A, B])
     T = [(k, k + 1, n + k + 1) for k in range(n - 1)] + [(k, n + k + 1, n + k) for k in range(n - 1)]
     T = np.array(T)
     s_ = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(A[:, :2], axis=0).T))])
     if v_abs:
-        z0 = math.floor(float(np.min(A[:, 2])))
-        UV = np.column_stack([np.tile(s_, 2), np.concatenate([A[:, 2] - z0, B[:, 2] - z0])])
+        UV = np.column_stack([np.tile(s_, 2), V[:, 2]])
     else:
         UV = np.column_stack([np.tile(s_, 2), np.concatenate([np.zeros(n), B[:, 2] - A[:, 2]])])
     buf.add(layer, mat, V, UV, T, src=src)
@@ -1003,13 +1001,12 @@ def build_bridge_extras(buf, c, st, P, N, hw, br):
                         vtop[:, 2] -= FASCIA_BAND_H - 0.02
                     vbot = bot.copy()
                     vbot[:, 2] = np.minimum(vbot[:, 2], vtop[:, 2] - 0.05)
-                    # ADR 0159 after4: bridge_style `wall_mat` (Biezenstwa ramps: large smooth precast panels,
-                    # Mapillary 751431972202262; the split-face blocks are those of the Putry ramps)
-                    for layer, mat in (("bridge", style.get("wall_mat") or "ramp_wall_blocks"),
-                                       ("collision", "collision_fence")):
+                    wall_mat = style.get("wall_mat") or "ramp_wall_blocks"
+                    for layer, mat in (("bridge", wall_mat), ("collision", "collision_fence")):
                         vis = layer == "bridge"
                         _strip(buf, layer, mat, (vbot if vis else bot) + off, (vtop if vis else top) + off,
-                               c.id + ":ramp_wall", both=False, v_abs=vis and mat == "ramp_wall_blocks")
+                               c.id + ":ramp_wall", both=False,
+                               v_abs=vis and mat in {"ramp_wall_blocks", "ramp_wall_panels"})
                         if sgn > 0:
                             buf.parts[-1].T = buf.parts[-1].T[:, [0, 2, 1]]
                     # c-p2-s23 (REVIEW s23 c-p1 P2, g3b_ext34_s1482): where the wall ends beside a rural shoulder the

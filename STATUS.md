@@ -1403,3 +1403,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b024-wallseam-s25 · audyt
 - `68d55c46a` i `538ccaad6` usuwają zieloną czapę, panel bez słupka i przecinanie korony przez teren. REVIEW s23 potwierdza zamknięcie P1, pozostawia lico i zieleń przy murze. Scalenie DW669 dotyczy murów z danych i skarp wykopów, a nie lica rampy Andersa.
 - Następny krok: `Get-Content research/gate3-spots-s21/README.md` i porównać archiwalne lico oraz pas nasadzeń z referencjami G3.
+
+## codex-b024-wallseam-s25 · lico i nasadzenia
+- Styl Putry używa istniejącego `ramp_wall_panels`. Spoiny paneli dostają UV w metrach, z wysokością bezwzględną. W chunku archiwalnym `2_4` filtr zaakceptował 13/13 palikowanych drzew. Przyrost 1306 trójkątów High i 1118 Low, bez nowej grupy materiału w chunku.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-b024-wallseam-s25/render.py` — porównać koronę muru i nasadzenia w High clear/overcast.
