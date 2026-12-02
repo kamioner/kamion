@@ -1263,3 +1263,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-owner-docs-etapy-s25 · dokumenty
 - Dopisano etapy 7–9 i stan o 05:00 z kolejką sześciu gałęzi, przebudową 58 kafli oraz planem buildu #12.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-owner-docs-etapy-s25 · odbiór
+- Wszystkie odsyłacze działają, stan ma 241 słów, GIS 69 PASS w 65,68 s. Obejrzano trzy mapy i cztery archiwalne ujęcia s8-12 High przed i po w obu pogodach. Świeże rendery etapów 7–9 pozostają UNVERIFIED.
+- Następny krok lidera: `git diff 4f6e0aab7..codex-owner-docs-etapy-s25 -- docs/owner STATUS.md`. Dowody w `artifacts/codex-owner-docs-etapy-s25/WYNIKI.md`.
