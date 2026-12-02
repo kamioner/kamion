@@ -1244,3 +1244,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - WIP · Odbiór masek 21/21: 100% wg WFS, 0 NoData NMT w rdzeniu i marginesie 32 m oraz 0 NoData ORTO w rdzeniu. Surowy PRG i wycinek mają zgodne SHA. Preflight wszystkich wejść i 63 indeksów offline zaliczony. Etap 9: 6/6 testów. Budżety i etapy 4–6: 106/106.
 - Następny krok: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap9-plan-s25/WYNIKI.md
+
+- WIP · Zapisano WYNIKI.md i dowody w worktree oraz głównym katalogu artifacts/codex-etap9-plan-s25. Plan i dane gotowe. Budowa, Unity i aktualny odbiór High przed/po są zakresem następnego kroku.
+- Następny krok lidera: pwsh -File artifacts/regen-wave-27-s25/prepare.ps1 (po integracji i falach 25–26, w worktree fali 27).
