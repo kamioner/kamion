@@ -1775,6 +1775,10 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
                 end = tip - (0.19 + 0.28 * j) * length * out + 0.20 * length * handed * side
                 end[2] = max(z + 0.025, end[2] + (0.23 + 0.36 * j) * pitch)
                 wing = min(0.23 * length, 0.56 * pitch) * (up + 0.44 * handed * side)
+                # On short trees the upper whorls are close to the leader.
+                excess = max(0.0, max(fork[2], end[2]) + wing[2] - (z + 0.99 * h))
+                fork[2] -= excess
+                end[2] -= excess
                 _spruce_twig(kit, uv, fork, end, wing, out + 0.46 * up, 0.69)
 
     for i in range(2):

@@ -68,7 +68,7 @@ def test_spruce_lite_keeps_its_budget_and_lowers_the_skirt():
     feet = cards[:, 0, 0, 2]
     tips = cards[:, 0, 2, 2]
     assert np.all(feet[1:] < tips[:-1])
-    assert np.max(tips - feet) <= 0.30 * h
+    assert np.max(tips - feet) <= 0.30 * h + 1e-9
     assert np.all(np.linalg.norm(cards[:, :, :2, :2].mean(axis=2), axis=-1) > 0.05)
 
 

@@ -1350,3 +1350,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce3-s25 · niezależna recenzja
 - Visual-critic PASS dla celu rundy 3 w izolowanej scenie. Uwagi P2: krawędzie kart z 3–3,8 m i uskok przy przejściu korony w przewodnik.
 - Następny krok: `Get-Content artifacts/codex-b018-spruce3-s25/pytest.log -Tail 10` i kopia dowodów po zakończeniu bramek.
+
+## codex-b018-spruce3-s25 · korekta po regresjach
+- Pierwsze testy: 86 PASS, 2 FAIL w regresjach modeli. Tolerancja numeryczna zachowuje limit 30% wysokości pasma. Krótkie odrosty najwyższych pięter obniżono, gdy zbliżają się do końca przewodnika małego drzewa.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b018-spruce3-s25/test-b018.ps1` i porównanie SHA-256 siatek sceny 6 m przed/po korekcie.
