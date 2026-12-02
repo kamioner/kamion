@@ -1533,3 +1533,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · sprawdź przyszłe scalenie po fali 20
 - Próba merge-tree względem 4bb201693 zgłasza trzy konflikty. Opisano rozwiązanie utrzymujące audyt alejek, KRTG v3 i bramkę NoData.
 - Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30
+
+## codex-gen-integration2-s25 · uzgodnij test zacieków po zmianie Radul
+- Pełny GIS wykrył trzyelementową listę dozwolonych mnożników. Test sprawdza cztery wartości, w tym 1,65 dla radule_lime, i izolację regionu C.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dojlidy_0242.py::test_runoff_strength_is_per_material
