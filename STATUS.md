@@ -1293,3 +1293,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b003-barriers-s25 · przekazanie
 - 89 testów zielonych. Audyt aktualnego `streetscape_qa.json` potwierdza 0 wolnych końców i 0 nakładek prowadnic. Obejrzano zachowane kadry High clear i overcast fali 15. B-003 już wdrożone, lista redo pusta.
 - Następny krok lidera: `Get-Content artifacts/codex-b003-barriers-s25/WYNIKI.md` i zamknięcie B-003 po sprawdzeniu dowodów. Komenda kontrolnego renderu jest w raporcie.
+
+## codex-b005-greenery-s25 · rozpoznanie
+- ADR 0163 włączył zieleń posesji na Low i zastąpił korony parasolowe pokrojami lipy i klonu. ADR 0170, 0308 i 0352 rozwijają tę ścieżkę. Recenzja s17 0163 potwierdza zmianę w kadrach G7.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_house_greenery_0163.py tests/gis/test_horizon_0170.py tests/gis/test_small_trees_0352.py`.
