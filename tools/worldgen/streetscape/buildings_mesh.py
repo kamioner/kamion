@@ -1366,7 +1366,7 @@ def hall_facade_openings(L, ground, wall_top, key, profile, access, docks, windo
     if access and not docks:
         for u, w, h, depth, infill in (
             (L * 0.25, 1.0, 2.10, 0.08, cells("door_steel", FA.hint(key, "pd"))),
-            (L * 0.72, 4.0, 4.20, 0.16, "garage_door"),
+            (L * 0.72, 3.5 if L < 20 else 4.0, 3.4 if L < 20 else 4.2, 0.16, "garage_door"),
         ):
             ua, ub = u - w / 2, u + w / 2
             z = max(ground(t) for t in (ua, u, ub)) + 0.04
@@ -2167,7 +2167,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             if wall not in HOUSE_WALL_OVERRIDES:
                 raise ValueError(f"building {b['id']}: unsupported house wall_material {wall!r}")
         elif typ == "shed":
-            wall = (rural_shed_pick(key, RURAL_SHED_WALLS, "rswall") if rural_shed          # ADR 0238 d. props-fix-s24
+            wall = ((b["ovr"].get("wall_material") or rural_shed_pick(key, RURAL_SHED_WALLS, "rswall")) if rural_shed
                     else hpick(key, ["plaster_grey", "plaster_light", "brick_red", "hall_wall_silver"]))
         else:
             wall = b["ovr"].get("wall_material") or hpick(key, TY.PAVILION_WALLS if sub == "pawilon" else OFFICE_WALLS)
@@ -2241,7 +2241,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
         dist = [roads_poly.distance(shapely.Point(*(0.5 * (a + c_)))) if roads_poly is not None else 0 for a, c_ in edges]
         main = int(np.argmin(dist)) if dist else 0
         lens = [float(np.linalg.norm(c_ - a)) for a, c_ in edges]
-        access_edge = min((i for i, length in enumerate(lens) if length >= 12), key=dist.__getitem__, default=None) if hall_facade else None
+        access_edge = None
+        if hall_facade:
+            access_edge = min((i for i, length in enumerate(lens) if length >= 12), key=dist.__getitem__, default=None)
         # ADR 0238 d. props-fix r2 (neon-outbuildings2-s24): a Polish rural barn puts its wide double doors on the long
         # eave wall (and drive-through barns >= 12 m / >= 120 m2 have them on both long walls), even when a gable end is
         # marginally closer to a side road.

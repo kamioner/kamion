@@ -346,6 +346,9 @@ M = {
     # under an overcast sky next to a wall of 140, a graphite one 24 ("black sail", review s9 P1-4)
     "soffit_boards": {"color": [0.55, 0.54, 0.51], "rough": 0.85, "sky_occ": [0.0, 0.0]},
     "gutter": {"color": [0.30, 0.31, 0.31], "rough": 0.45, "metal": 0.7},
+    # DW678: silver hall palette on vertical profiled sheet. Sheet module is a WORKING_VALUE.
+    "hall_wall_profiled_silver": {"color": [0.40, 0.42, 0.43], "rough": 0.45, "metal": 0.4,
+                                 "texture_set": "trapezoid_sheet", "panel_m": [1.0, 6.0]},
     "hall_wall_graphite": {"color": [0.08, 0.085, 0.09], "rough": 0.5, "metal": 0.3, "texture_set": "trapezoid_sheet"},
     "hall_wall_accent_blue": {"color": [0.06, 0.12, 0.20], "rough": 0.5, "metal": 0.3, "texture_set": "trapezoid_sheet"},
     "hall_wall_accent_red": {"color": [0.22, 0.05, 0.04], "rough": 0.5, "metal": 0.3, "texture_set": "trapezoid_sheet"},
@@ -1109,7 +1112,7 @@ M["field_bale"] = {"color": [1.0, 1.0, 1.0], "rough": 0.80, "texture": "field_ba
 for _hk in ("hall_wall_grey", "hall_wall_silver", "hall_wall_white", "hall_wall_ivory"):
     M[_hk].update({"set_tile": True, "panel_m": [6.0, 1.0], "macro": [32.0, 0.16],
                    "splash_h": 1.15, "splash_band": [0.38, 0.85, 1.0], "facade_tint": True})
-for _hk in ("hall_wall_graphite", "hall_wall_accent_blue", "hall_wall_accent_red", "hall_wall_accent_green"):
+for _hk in ("hall_wall_profiled_silver", "hall_wall_graphite", "hall_wall_accent_blue", "hall_wall_accent_red", "hall_wall_accent_green"):
     M[_hk].update({"set_tile": True, "macro": [28.0, 0.14],
                    "splash_h": 1.0, "splash_band": [0.38, 0.78, 1.0], "facade_tint": True})
 M["hall_plinth"].update({"splash_h": 0.75, "splash_band": [0.35, 0.88, 1.0], "facade_tint": True})

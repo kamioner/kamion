@@ -291,6 +291,31 @@ def test_halls_sheds_and_plain_types_build():
     assert {"roof_membrane"} <= buf.mats("buildings") and "showroom_glass" not in buf.mats("buildings")
 
 
+@pytest.mark.parametrize("profile", ["ribbon", "grouped"])
+def test_industrial_hall_facade_keeps_sectional_gate_whole_at_both_lods(profile):
+    buf, _ = _build(_b(HALL, w=60.0, d=30.0, ovr={"hall_facade": profile}))
+    for layer in ("buildings", "buildings_low"):
+        assert {"facade_atlas", "hall_plinth", "garage_door"} <= buf.mats(layer)
+        gate = [p for p in buf.parts if p.layer == layer and p.mat == "garage_door"]
+        assert sum(len(p.T) for p in gate) == 2
+        assert np.unique(gate[0].V[:, 2]) == pytest.approx([100.04, 104.24])
+
+
+def test_industrial_hall_openings_fit_the_wall_and_follow_its_grade():
+    from streetscape import buildings_mesh as BM
+
+    def ground(u):
+        return 100 + 0.015 * u
+
+    ops = BM.hall_facade_openings(24, ground, 107, "test", "ribbon", True, False, True)
+    assert {o[5] for o in ops} == {"door", "ribbon"}
+    for ua, ub, za, zb, _, kind, _ in ops:
+        assert 0 < ua < ub < 24 and za < zb < 107
+        if kind == "door":
+            assert za == pytest.approx(ground(ub) + 0.04)
+    assert BM.hall_facade_openings(24, ground, 106, "test", "grouped", True, True, False) == []
+
+
 # ------------------------------------------------------------------------------------------- data in git
 SUBTYPES = {
     "bialystok-industrial-c": {"biurowiec": 67, "dom": 270, "gospodarczy": 121, "hala": 78, "kamienica": 1,
