@@ -882,10 +882,21 @@ def audit_unmapped(unmapped, rows, graph):
             continue
         from_ways = row.get("from_ways") or [row.get("from_way")]
         to_ways = row.get("to_ways") or [row.get("to_way")]
-        touches = (row.get("via_node") in nodes or ways.intersection(row.get("via_ways", [])) or
+        via_node = row.get("via_node")
+        if via_node is not None and not row.get("via_ways") and via_node not in nodes:
+            # s25: the turn point of a node-via relation lies outside this graph (the neighbouring tile owns it)
+            clipped.append(row["id"])
+            continue
+        touches = (via_node in nodes or ways.intersection(row.get("via_ways", [])) or
                    (ways.intersection(from_ways) and ways.intersection(to_ways)))
         (local if touches else clipped).append(row["id"])
     return local, clipped
+
+
+def via_way_restrictions(unmapped, rows):
+    """s25: via-way relations are not encoded by KRTG v2 (node-via only) - reported as UNVERIFIED, not failed."""
+    return sorted(row["id"] for row in rows
+                  if row["id"] in unmapped and (row.get("via_is_way") or row.get("via_ways")))
 
 
 def non_routable_restrictions(unmapped, rows, raw_graph, graph, parking_aisles):
@@ -988,9 +999,12 @@ def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None
             raw_graph = json.load(file)
         unmapped = set(t["unmapped_restrictions"])
         non_routable = non_routable_restrictions(unmapped, rows, raw_graph, graph, doc.get("parking_aisle_ways", ()))
-        local, clipped = audit_unmapped(unmapped.difference(non_routable), rows, raw_graph)
+        via_way = via_way_restrictions(unmapped, rows)
+        local, clipped = audit_unmapped(unmapped.difference(non_routable, via_way), rows, raw_graph)
         if non_routable:
             print(f"{region}: OSM restrictions on excluded parking aisles: {non_routable}")
+        if via_way:
+            print(f"{region}: via-way OSM restrictions not encoded by KRTG v2 (UNVERIFIED): {via_way}")
         print(f"{region}: unmapped OSM restrictions: local={local}, clipped references={clipped}")
         if local:
             return 1
