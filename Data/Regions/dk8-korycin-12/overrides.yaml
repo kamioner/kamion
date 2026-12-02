@@ -9,3 +9,10 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+
+  - id: korycin-12-dk8-steep-seam
+    target: {osm_way: 269734470}
+    set: {steep_seam_shear: true}
+    reason: Cięcie osi pod kątem 75,08° od normalnej na szwie W (ADR 0319).
+    confidence: medium
+    verify: Szew E 772875 N 618064,30 w High clear i overcast.

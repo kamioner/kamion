@@ -96,6 +96,7 @@ def lat_fracs(c, coarse=False):
 
 
 SEAM_SHEAR_MAX_K = 2.5       # seam-knw-s24: |tan| of the seam cut against the square cut (68 deg); steeper = left square
+SEAM_SHEAR_AUTHORED_MAX_K = 5.0  # WORKING_VALUE, see ADR 0319
 SEAM_SHEAR_RAMP_SAFETY = 1.15  # ramp length >= this x (outer side extent x |k|), so no station row overtakes the next
 SEAM_SHEAR_MIN_RAMP_M = 4.0
 
@@ -130,7 +131,9 @@ def seam_shear(net, c, st, T, N, hw):
             continue
         m = u / un                              # along the seam, m . N = 1
         k = float(m @ T[i])
-        if abs(k) < 1e-3 or abs(k) > SEAM_SHEAR_MAX_K:
+        if abs(k) < 1e-3 or abs(k) > SEAM_SHEAR_AUTHORED_MAX_K:
+            continue
+        if abs(k) > SEAM_SHEAR_MAX_K and not net.sec_list[c.sec_idx[0 if end == "a" else -1]].steep_seam_shear:
             continue
         other = c.node_b if end == "a" else c.node_a
         on = net.nodes.get(other) or {}

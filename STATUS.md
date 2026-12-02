@@ -1417,3 +1417,23 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · scal drugą rundę Radul
 - Model rundy 2 zastąpił plik GLB rundy 1. Zachowano podstawową kamerę i dodano trzy kadry.
 - Następny krok: git merge --no-ff --no-commit codex-w22-23-risks-s25
+
+## codex-w22-23-risks-s25 · rozpoznanie
+- Plan zawiera już drugie jezdnie i blokadę startu w 01/06. ADR 0319 ogranicza ścinanie siatki na szwie do ok. 68°, więc sam audyt osi nie wystarcza dla 75–78°.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w22-23-risks-s25/pomiar.py przed` (grafy i siatki dróg w pamięci, po zapisaniu skryptu).
+
+## codex-w22-23-risks-s25 · pomiar bazowy
+- Okno 120 m z przypiętego PBF, graf Wygody z repo. Wygoda–01: 18/18 dopasowanych przejść, 4 FAIL na Wysockiego i skośne cięcie Czerwonego Kapturka. DK8 11–12 dzieli przekrój asfaltu i kolizji wzdłuż osi. Rondo 13,337 m od szwu, narożnik DW676 bez siatki poza trzema kaflami w zmierzonym oknie.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w22-23-risks-s25/pomiar.py po --window` po wprowadzeniu ograniczonych korekt.
+
+## codex-w22-23-risks-s25 · korekta
+- Uzgodniono krawędzie Wysockiego (4 → 0 FAIL) oraz włączono ścinanie 75–78° wyłącznie na dwóch wskazanych drogach. Rondo i granice kafli zachowują geometrię. Zaktualizowano plan odbioru i ADR 0319.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap4.py tests/gis/test_d67_etap5.py tests/gis/test_seam_shear_knw.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-w22-23-risks-s25 · odbiór offline
+- 107 testów GIS PASS (etapy 4/5, ścinanie i cztery bramki budżetowe). Pięć szwów: 4 → 0 FAIL. PBF potwierdza w1225165150 w całości w 02. Zmierzono 10,363 m od szwu do wstęgi ronda i obejrzano PNG przekrojów.
+- Następny krok lidera po fali 20 i eksporcie obu stron: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.qa.seams --tiles "bialystok-wygoda,dw676-suprasl-01,dw676-suprasl-02,dw676-suprasl-05,dw676-suprasl-06,dw676-suprasl-07,dk8-korycin-11,dk8-korycin-12"`. Kadry High clear/overcast zapisano w WYNIKI.md.
+
+## codex-gen-integration2-s25 · scal geometrię szwów fal 22 i 23
+- W trzech plikach YAML jedna lista łączy weathering z autorskim ścinaniem końców dróg. Zachowano korekty Wygody.
+- Następny krok: git merge --no-ff --no-commit codex-frame-budget-s25

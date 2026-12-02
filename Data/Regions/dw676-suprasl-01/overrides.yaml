@@ -9,3 +9,10 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+
+  - id: suprasl-01-czerwonego-kapturka-steep-seam
+    target: {osm_way: 319619514}
+    set: {steep_seam_shear: true}
+    reason: Cięcie osi pod kątem 78,42° od normalnej na szwie S (ADR 0319).
+    confidence: medium
+    verify: Szew E 780345,81 N 597247 w High clear i overcast.
