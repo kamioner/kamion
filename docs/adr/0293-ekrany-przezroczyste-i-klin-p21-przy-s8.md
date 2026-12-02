@@ -87,3 +87,17 @@ w ekran (kamera do poprawy, nie zmienia wniosku).
 - Otwarte: łącznice A (`motorway_link` 60 km/h) dalej mają krawężniki poza pasem P-21 (`xsec_rules.yaml open_road:
   min_speed_kmh 70`) — na S8 to błąd przekroju, osobne zadanie; ortofoto 2024 nie pokazuje jeszcze węzła S8 ×
   Szosa Knyszyńska (budowa), więc długości klina nie da się zmierzyć.
+
+### Uzupełnienie s25 — zachodni ekran w Kleosinie (`dw678-01`)
+
+Kadr `route-s1353` z fali 20 patrzy wzdłuż zachodniego ekranu. OSM 778008190 i 778008191 mają tylko
+`barrier=wall` i `wall=noise_barrier` w wyciągu `podlaskie-261108`. Reguła drogowa wybrała kasety pełnej wysokości.
+`noise_barrier_style.osm_ways` pozwala wskazać lokalny wariant na wypadek braku rozpoznanego `material`.
+Nie uruchamia reguły `audited region`. Kopia BDOT może odziedziczyć wariant, jeśli cały jej fragment mieści się
+w istniejącym buforze deduplikacji wskazanej linii. Dotychczasowe strefy zdjęciowe zachowują kolejność i pierwszeństwo.
+W Kleosinie użyto istniejących zielonkawych paneli i ciemnego pasa `glazed` spójnego z B-021
+(`WORKING_VALUE`, wykończenie wskazanych odcinków w terenie `UNVERIFIED`).
+
+Ingest zachowuje `colour`. Nazwane zielone odcienie dobierają istniejącą kasetę `noise_panel` dla wariantu pełnego.
+Rozpoznany materiał nieprzezroczysty pozostaje pełny. Warianty przeszklone korzystają z istniejącego lekkiego
+zielonego zabarwienia. Pozostałe wartości `colour` zachowują paletę wybranego wariantu.

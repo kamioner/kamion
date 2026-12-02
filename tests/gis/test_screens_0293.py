@@ -18,6 +18,7 @@ from roads import gores as GO  # noqa: E402
 from roads import meshing as M  # noqa: E402
 from roads import standards as S  # noqa: E402
 from streetscape import furniture as FU  # noqa: E402
+from streetscape import sources  # noqa: E402
 
 
 class _Lin(FU.Lin):
@@ -32,6 +33,29 @@ def test_material_tag_decides_first():
     assert FU.noise_material_style({"material": "wood"}) == "solid"
     assert FU.noise_material_style({"barrier": "wall", "wall": "noise_barrier"}) is None
     assert FU.noise_material_style({"material": "unknown_stuff"}) is None
+
+
+def test_targeted_glazing_is_local_and_yields_to_osm_material():
+    def way(ident, y, **tags):
+        return {"osm_way": ident, "part": 0, "tags": {"barrier": "noise_barrier", **tags},
+                "geometry": {"type": "LineString", "coordinates": [[0, y], [24, y]]}}
+
+    glazed = way(1, 0)
+    tagged = way(2, 20, **sources._tags({"material": "metal", "colour": "Green"}))
+    other = way(3, 40)
+    bdot = dict(tagged, id="B")
+    data = {"osm": {"ways": [glazed, tagged, other]}, "bdot10k": {"OT_OIKM_L": [bdot]}}
+    override = {"kind": "noise_barrier_style", "id": "test", "osm_ways": [1, 2],
+                "style": "glazed", "post_mat": "noise_post_dark"}
+    lin = _Lin()
+    report = {}
+    FU.noise_barriers(lin, data, np.zeros(2), None, report, overrides=[override],
+                      net=SimpleNamespace(chains=[]))
+    mats = lambda src: {p.mat for p in lin.buf.parts if p.src == src}
+    assert {"noise_glass", "noise_post_dark", "noise_panel_dark"} <= mats("osm:way/1:0")
+    assert "noise_panel" in mats("bdot:B") and "noise_glass" not in mats("bdot:B")
+    assert "noise_panel_dark" in mats("osm:way/3:0")
+    assert report["noise_barriers"]["style_rule_m"] == {"override:test": 24, "osm material": 24, "no road": 24}
 
 
 def test_clear_style_is_glass_from_the_plinth_in_light_frames():

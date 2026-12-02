@@ -1,5 +1,16 @@
 # Authored overrides of region dw678-01 (ADR 0288, owner D82/D63: drivable first). s25: default rural rules as in wave 13.
 overrides:
+  - id: dw678-01-kleosin-west-noise-screen
+    kind: noise_barrier_style
+    osm_ways: [778008190, 778008191]
+    style: glazed
+    post_mat: noise_post_dark
+    reason: >-
+      Wave 20 review, dw678-01 route-s1353. The OSM ways on the right in this view have no material or colour.
+      Use the existing greenish glazing and dark cassette band as a local visual fallback (WORKING_VALUE).
+      Geometry comes from OSM. The installed panel finish at these ways is UNVERIFIED.
+    confidence: low
+    verify: visual-qa High clear and overcast at route-s1353
   - id: dw678-01-weathering-s24
     kind: facade_rules
     roof_weathering: true

@@ -3396,6 +3396,12 @@ def noise_material_style(tags):
     return None
 
 
+def _noise_tags(tags):
+    """Keep the panel colour separate from its construction: green can be painted metal or glazing."""
+    colour = str(tags.get("colour") or "").strip().lower()
+    return noise_material_style(tags), colour in {"green", "darkgreen", "dark_green"}
+
+
 class _NoiseRoadContext:
     """ADR 0293 (3): the carriageways within NOISE_CTX_M of a barrier decide its style (WORKING_VALUE rule)."""
 
@@ -3443,21 +3449,27 @@ def noise_barriers(lin, src, origin, roads_poly, report, overrides=None, pl=None
     zones, extra = _noise_style_overrides(overrides, np.asarray(origin, float))
     default = dict(NOISE_STYLES[NOISE_DEFAULT_STYLE], name=NOISE_DEFAULT_STYLE)
     bdot = [LineString(np.asarray(f["geometry"]["coordinates"], float) - origin) for f in src["bdot10k"]["OT_OIKM_L"]]
-    feats = [(ln, f"bdot:{f['id']}", "bdot", S.NOISE_BARRIER_H, None) for ln, f in zip(bdot, src["bdot10k"]["OT_OIKM_L"])]
+    feats = [(ln, f"bdot:{f['id']}", "bdot", S.NOISE_BARRIER_H, (None, False, None))
+             for ln, f in zip(bdot, src["bdot10k"]["OT_OIKM_L"])]
     near_bdot = shapely.union_all([b.buffer(NOISE_DEDUP_M) for b in bdot]) if bdot else None
-    osm_mat = []                     # ADR 0293: (line, style) of OSM ways with a material=* tag (also styles BDOT copies)
+    # A fallback for named OSM ways does not turn the whole tile into an audited region (unlike photo zones).
+    targets = {str(way): o for o in overrides or [] if o.get("kind") == "noise_barrier_style"
+               for way in o.get("osm_ways", [])}
+    osm_looks = []
     for f in src["osm"]["ways"]:
         if not is_noise_wall(f["tags"]):
             continue
         ln = LineString(np.asarray(f["geometry"]["coordinates"], float) - origin)
-        mst = noise_material_style(f["tags"])
-        if mst is not None:
-            osm_mat.append((ln, mst))
+        mst, green = _noise_tags(f["tags"])
+        target = targets.get(str(f["osm_way"]))
+        look = (mst, green, target)
+        if any(look):
+            osm_looks.append((ln, look))     # The BDOT copy can inherit the same panel appearance.
         for part in cut_by(ln, near_bdot):
             if part.length > 6.0:
-                feats.append((part, f"osm:way/{f['osm_way']}:{f['part']}", "osm", S.NOISE_BARRIER_H, mst))
+                feats.append((part, f"osm:way/{f['osm_way']}:{f['part']}", "osm", S.NOISE_BARRIER_H, look))
     for ln, style, H, key in extra:
-        feats.append((ln, key, "override", H, style))
+        feats.append((ln, key, "override", H, (style, False, None)))
     audited = bool(zones)            # ADR 0293 (2): a region with authored style zones keeps `solid` elsewhere
     if os.environ.get("WORLDGEN_NOISE_RULE_OFF"):        # A/B switch for the "before" renders (ADR 0293)
         audited = True
@@ -3470,22 +3482,32 @@ def noise_barriers(lin, src, origin, roads_poly, report, overrides=None, pl=None
         cutter = on_deck if cutter is None else cutter.union(on_deck)
     m_on_deck = sum(f[0].intersection(on_deck).length for f in feats if f[2] != "override") if on_deck is not None else 0.0
     dk = DeckKeepout(lin, decks)
-    for line, key, kind, H, fst in feats:
+    for line, key, kind, H, look in feats:
         def top(za, zb, H=H):                     # posts stand 0.1 m over the panels (noise_wall)
             return np.maximum(za, zb) + H + 0.1
         for part in (y for x in cut_by(line, cutter) for y in dk.cut(x, top)):
             walls.append(part)
             P = lin.dens(part, 2.0)
             Z = lin.z(P)
-            name, reason = fst, ("override" if kind == "override" else "osm material") if fst else None
-            if name is None and kind == "bdot":
-                name = next((m for ln_, m in osm_mat if ln_.distance(part) <= NOISE_DEDUP_M), None)
-                reason = "osm material" if name else None
+            name, green, target = look
+            if kind == "bdot":
+                matches = [(ln_, candidate) for ln_, candidate in osm_looks if ln_.distance(part) <= NOISE_DEDUP_M]
+                tagged = next((candidate for _, candidate in matches if candidate[0]), None)
+                matched_target = next((candidate for ln_, candidate in matches if candidate[2] is not None
+                                       and ln_.buffer(NOISE_DEDUP_M).covers(part)), None)
+                name, green, target = tagged or matched_target or (None, any(a[1] for _, a in matches), None)
+            appearance = {}
+            reason = "override" if kind == "override" else "osm material"
+            if name is None and target is not None:
+                name, reason = target["style"], f"override:{target['id']}"
+                appearance = {k: target[k] for k in ("post_mat", "band_m") if k in target}
             if name is None:
                 name, reason = (NOISE_DEFAULT_STYLE, "audited region") if audited else (
                     ctx.style(part) if ctx is not None else (NOISE_DEFAULT_STYLE, "no network"))
             why[reason] = why.get(reason, 0.0) + part.length
-            dflt = dict(NOISE_STYLES[name], name=name)
+            dflt = dict(NOISE_STYLES[name], name=name, **appearance)
+            if green and name == "solid":
+                dflt["panel"] = "noise_panel"
             for sl, st in _noise_runs(P, zones, dflt):
                 noise_wall(lin, P[sl], Z[sl], st, st.get("height_m", H), key, end_post=sl.stop >= len(P))
                 seg = float(np.sum(np.hypot(*np.diff(P[sl], axis=0).T)))
