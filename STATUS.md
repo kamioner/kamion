@@ -1346,3 +1346,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b022-merge-s25 · przekazanie
 - Obejrzano porównania przed i po dla Putry i wyspy EC w Blenderze. Wszystkie 10 wygenerowanych PNG ma identyczną zawartość pikseli jak w raportach źródłowych. Przyrost szklenia wynosi 41,6 m, a wyposażenie wyspy ma 254 → 366 trójkątów LOD0.
 - Odbiór Unity High wymaga projektu z zaimportowaną sceną i redo regionu. Następny krok lidera `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022-merge-s25/WYNIKI.md'`.
+
+## codex-b010-greenery-s25 · audyt
+- B-010 częściowo wdrożone. ADR 0170 opisuje osobny zagajnik przy torach, a 0187 dostarcza mechanizm dla skarpy. C ma 26 słupów według QA i grupy lip oraz klonów przy Andersa, ale nie ma palikowanych nasadzeń alei ani autorskiego drzewostanu skarpy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b010-greenery-s25/audit.py` — zestawić ortofoto i rozkład bazowy.
