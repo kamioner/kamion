@@ -9,28 +9,25 @@ from shapely.geometry import box
 
 from roads import pipeline
 from roads import standards as S
+from streetscape import furniture as FU
 from streetscape import gate3_landmarks as G3
 from streetscape import props as PP
 
 REGION = "bialystok-industrial-c"
 
 
-class _Pl:
-    def __init__(self):
-        self.items = []
-        self.zsurf = lambda e, n: np.full(len(e), 140.0)
-        self.zground = None
+def _placer():
+    return FU.Placer(lambda e, n: np.full_like(e, 140.0, dtype=float))
 
-    def add(self, proto, p, yaw, z=None, src=""):
-        z = 140.0 if z is None else z
-        self.items.append((proto, [round(float(v), 2) for v in p], round(float(yaw), 4), z, src))
-        return z
+
+def _placements(pl):
+    return [(it["p"], [round(it["e"], 2), round(it["n"], 2)], it["yaw"], it["z"]) for it in pl.items]
 
 
 def _build(ov, **kw):
-    pl, rep = _Pl(), {}
+    pl, rep = _placer(), {}
     G3.build(pl, None, {"nodes": []}, ov, (0, 0), {}, rep, **kw)
-    return pl, rep["gate3_landmarks"]
+    return _placements(pl), rep["gate3_landmarks"]
 
 
 def test_long_mast_prototype_reaches_its_arm_length():
@@ -48,21 +45,21 @@ def test_mast_with_two_arm_heads_and_pole_head():
            "arm_m": 8.8, "arm_heads_m": [5.5, 8.3]},
           {"id": "nopole", "kind": "gate3_signal", "at_en": [50.0, 0.0], "travel_bearing_deg": 0, "arm_bearing_deg": 270,
            "pole_head": False}]
-    pl, g = _build(ov)
-    assert [i[0] for i in pl.items] == ["signal_mast_9m", "signal_head_red", "signal_head_red", "signal_head_side_red",
+    placements, g = _build(ov)
+    assert [i[0] for i in placements] == ["signal_mast_9m", "signal_head_red", "signal_head_red", "signal_head_side_red",
                                         "signal_mast", "signal_head_red"]
-    assert [i[1] for i in pl.items[1:4]] == [[4.5, 0.0], [1.7, 0.0], [10.0, -0.15]]
-    assert pl.items[1][3] == pl.items[2][3] == pytest.approx(140.0 + S.SIGNAL_MAST_H - 1.25)
-    assert pl.items[5][1] == [45.0, 0.0]                                 # default head 5.0 m out, no pole head
+    assert [i[1] for i in placements[1:4]] == [[4.5, 0.0], [1.7, 0.0], [10.0, -0.15]]
+    assert placements[1][3] == placements[2][3] == pytest.approx(140.0 + S.SIGNAL_HEAD_CENTER_H)
+    assert placements[5][1] == [45.0, 0.0]                                 # default head 5.0 m out, no pole head
     assert g["signals"][0]["arm_heads_m"] == [5.5, 8.3] and g["stale"] == []
 
 
 @pytest.mark.parametrize("extra", [{"arm_m": 7.0}, {"arm_m": 8.8, "arm_heads_m": [9.5]}, {"arm_heads_m": [0.5]},
                                    {"arm_heads_m": []}])
 def test_bad_arm_is_stale_not_dropped_silently(extra):
-    pl, g = _build([{"id": "m", "kind": "gate3_signal", "at_en": [0, 0], "travel_bearing_deg": 0,
+    placements, g = _build([{"id": "m", "kind": "gate3_signal", "at_en": [0, 0], "travel_bearing_deg": 0,
                      "arm_bearing_deg": 270, **extra}])
-    assert pl.items == [] and g["stale"][0].startswith("m: arm_m")
+    assert placements == [] and g["stale"][0].startswith("m: arm_m")
 
 
 def test_new_faces_f10_ls_and_c12():
@@ -93,8 +90,8 @@ def test_gate3_lamp_is_placed_or_reported():
           {"id": "road", "kind": "gate3_lamp", "at_en": [20.0, 20.0], "proto": "lamp_10m", "arm_bearing_deg": 90},
           {"id": "notlamp", "kind": "gate3_lamp", "at_en": [50.0, 9.0], "proto": "bench", "arm_bearing_deg": 90},
           {"id": "nokey", "kind": "gate3_lamp", "at_en": [50.0, 9.0]}]
-    pl, g = _build(ov, carriage=box(0, 0, 40, 40))
-    assert [i[0] for i in pl.items] == ["lamp_10m"] and pl.items[0][2] == pytest.approx(G3.PP_yaw(np.array([1.0, 0.0])), abs=1e-3)
+    placements, g = _build(ov, carriage=box(0, 0, 40, 40))
+    assert [i[0] for i in placements] == ["lamp_10m"] and placements[0][2] == pytest.approx(G3.PP_yaw(np.array([1.0, 0.0])), abs=1e-3)
     assert [x["id"] for x in g["lamps"]] == ["ok"] and sorted(s.split(":")[0] for s in g["stale"]) == ["nokey", "notlamp", "road"]
 
 

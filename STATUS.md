@@ -1301,3 +1301,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b008-signals-s25 · generator
 - Ustawiono słupek 4,30 m i wspólną funkcję skrajni dla reguły oraz override. Dodano hydrant, stojak U, dwie szafki typowane i odświeżanie ich węzłów OSM. Zachowano potwierdzony słupek czerwono-biały U-12b.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_furniture_b008.py tests/gis/test_p1_0161.py tests/gis/test_p1b_0172.py`.
+
+## codex-b008-signals-s25 · walidacja generatora
+- Asercje siatek, kolizji, odświeżenia węzłów i skrajni (również pod dwiema głowicami oraz po przesunięciu masztu). Pierwszy pełny przebieg: 183 zielone, w tym cztery bramki budżetowe. Po nim dodano ponowne dopasowanie przed kontrolą pomostu i asercję idempotencji.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b008-signals-s25/export-probes.py after` i render A/B w Blenderze.

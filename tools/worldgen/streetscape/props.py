@@ -1315,6 +1315,8 @@ def bike_rack():
         for x, start in ((w - bend, 0.0), (-w + bend, math.pi / 2)):
             points.extend((x + bend * math.cos(a), 0, h - bend + bend * math.sin(a))
                           for a in np.linspace(start, start + math.pi / 2, steps + 1))
+            if x > 0:
+                points.append((0, 0, h))
         points.append((-w, 0, -0.1))
         _sweep(mm, mat, points, r, seg=seg)
     return m, l1, col

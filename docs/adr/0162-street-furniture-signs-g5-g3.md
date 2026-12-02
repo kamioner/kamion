@@ -122,3 +122,10 @@ rural_shelters: true` (`furniture.shelter_variant(q, rural)`, deterministyczny z
 brąz 20 / ocynk 34 % (po ocenie krytyka czarny za ciemny), WORKING_VALUE). Polityka LOD instancji bez zmian (prefiks `bus_shelter` → 60 / 300 m).
 **Wartości WORKING_VALUE:** wymiary i kolory wiejskiej wiaty (zdjęcia Commons / klatki właściciela, bez inwentarza przystanków);
 testy `tests/gis/test_rural_outbuildings_props_fix_s24.py` (jeden slot, obwiednia wysokości, UV w atlasie, determinizm wyboru).
+
+## Dopisek B-008 (s25) — wymiary P9/M50
+
+- Słup sygnalizatora bocznego ma 4,30 m (P9, maszt HY, WORKING_VALUE/proxy). Warianty wysięgnika mają 6,0 i 8,8 m według ADR 0172. Generator podnosi maszt i głowice razem, jeśli dolny obrys tarczy z ADR 0193 nie osiąga 5,50 m względem najwyższego punktu siatki jezdni pod obrysem głowicy. To cel projektowy z P9. Poza siatką drogową punktem odniesienia jest wysokość z rastra powierzchni. Odsunięcie głowic od osi ramienia pozostaje takie jak w ADR 0172.
+- Żerdź pozostaje na 12,0 m nad gruntem. Przekroje końcowe siatki używają średnic 398/218 mm z M50 (wariant katalogowy E 12/6 i 12/12, lokalny wariant UNVERIFIED). Biało-czerwone słupki U-12b Dojlid zachowują trzon 1,10 m i pasy z ADR 0202.
+- P9: hydrant nadziemny 0,65 m nad gruntem, kolumna Ø101,6 mm (ESTIMATED/proxy). Szafka gazowa 0,60 × 0,25 × 0,60 m, telekomunikacyjna 0,865 × 0,66 × 1,523 m (szer. × gł. × wys.; WORKING_VALUE/proxy). M50: stojak U o obrysie 0,80 × 0,80 m, rura Ø48,3 mm (ZMK Białystok). Wykończenie i detale są przybliżone istniejącymi materiałami.
+- Węzły OSM uruchamiają warianty na podstawie `street_cabinet=gas|telecom`, `fire_hydrant:type=pillar` oraz `bicycle_parking=stands`. Szafka bez rozpoznanego podtypu używa dotychczasowej bryły. Polecenie `streetscape/sources.py --refresh-furniture --regions …` odświeża te węzły w istniejących cache. Testy: `tests/gis/test_furniture_b008.py`. Źródła: `research/gptpro/p9-street-furniture-2/README.md`, `research/mistral/p9-furniture-3/README.md` i recenzje P9/M50.

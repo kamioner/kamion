@@ -373,9 +373,11 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if mg_kits:
         MG.build(pl, mg_kits, boards, frep, carriage=carriage)
     FU.clear_carriageway(pl, carriage, zsurf, frep)
+    pl.refit_moved_signal_masts()
     FU.clear_narrow_islands(pl, w.buf.parts, w.net, frep)        # ADR 0093: no lamp on a separation < ~2 m
     FU.clear_under_decks(pl, w.buf.parts, frep)
     FU.clear_level_carriageways(pl, w.buf.parts, frep)
+    pl.refit_moved_signal_masts()
     FU.lamp_rows(pl, w.buf.parts, pipeline.REGIONS / rid / "lamp_rows.json", frep)   # ADR 0133: authored rows
     CB.apply(pl, overrides, origin, frep)                        # ADR 0183: authored rows of chain posts
     frep["poles_reseated"] = pl.reseated

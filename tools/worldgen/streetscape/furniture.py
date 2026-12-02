@@ -31,8 +31,8 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from functools import lru_cache
 import os
+from functools import lru_cache
 
 import numpy as np
 import shapely
@@ -127,6 +127,24 @@ class SurfaceTop:
                 return float("nan")
         return float(z.max())
 
+    def max_over(self, corners):
+        """Maximum elevation on the intersection of ground triangles and a plan polygon."""
+        footprint = shapely.Polygon(corners)
+        lo = np.floor(corners.min(axis=0) / self.CELL).astype(int)
+        hi = np.floor(corners.max(axis=0) / self.CELL).astype(int)
+        ids = {i for e in range(lo[0], hi[0] + 1) for n in range(lo[1], hi[1] + 1)
+               for i in self.grid.get((e, n), ())}
+        top = -math.inf
+        for i in ids:
+            a, b, c = self.A[i]
+            xy = self.A[i, :, :2]
+            overlap = shapely.get_coordinates(footprint.intersection(shapely.Polygon(xy)))
+            if len(overlap):
+                edges = np.stack((b - a, c - a))
+                grade = np.linalg.solve(edges[:, :2], edges[:, 2])
+                top = max(top, float((a[2] + (overlap - a[:2]) @ grade).max()))
+        return top
+
 
 # footing radius per pole/prop family (m): the part of the footprint that must stand on the surface
 FOOT_R = {"lamp_arc_": 0.28, "lamp_old_concrete_": 0.15, "lamp_old_steel_": 0.20, "lamp_heritage_": 0.18,
@@ -147,6 +165,7 @@ class Placer:
         self.seat_log = []
         self.support_moves = []
         self.pts = {}
+        self.signal_masts = []
 
     def _low_z(self, e, n):
         zfn = self.zvis if self.zvis is not None else self.zsurf
@@ -263,25 +282,59 @@ class Placer:
         """Seat the mast and raise the whole assembly together to clear the road under every head."""
         z = self.add(proto, p, yaw_of(arm), z=z, src=src)
         mast = self.items[-1]
+        start = len(self.items)
+        for head in heads:
+            self.add(f"signal_head_{lit}", head, yaw_of(face), z=z + S.SIGNAL_HEAD_CENTER_H, src=src)
+        head_items = self.items[start:]
+        self.fit_signal_mast(mast, head_items, face)
+        self.signal_masts.append((mast, head_items, face, (mast["e"], mast["n"], mast["z"])))
+        return z
+
+    def fit_signal_mast(self, mast, heads, face):
         lo, hi = overhead_head_bounds()
         right = np.array([face[1], -face[0]])
+        # Expand by 1 mm to include instance coordinate rounding.
+        footprint = np.array([x * right + y * face for x, y in (
+            (lo[0] - 0.001, lo[1] - 0.001), (hi[0] + 0.001, lo[1] - 0.001),
+            (hi[0] + 0.001, hi[1] + 0.001), (lo[0] - 0.001, hi[1] + 0.001))])
         arm_axis = S.SIGNAL_MAST_H - S.SIGNAL_ARM_DROP_M
-        clearance_z = z + S.SIGNAL_HEAD_CENTER_H + lo[2]
+        clearance_z = mast["z"] + S.SIGNAL_HEAD_CENTER_H + lo[2]
         road_z = -math.inf
         for head in heads:
-            samples = [self.road_surface.top(*(head + x * right + y * face))
-                       for x in (lo[0], 0.0, hi[0]) for y in (lo[1], 0.0, hi[1])] if self.road_surface else []
-            valid = [value for value in samples if math.isfinite(value)]
-            below = max(valid) if valid else float(self.zsurf(head[:1], head[1:])[0])
+            p = np.array([head["e"], head["n"]])
+            below = self.road_surface.max_over(p + footprint) if self.road_surface else -math.inf
+            if not math.isfinite(below):
+                below = float(self.zsurf(p[:1], p[1:])[0])
             road_z = max(road_z, below)
         rise = road_z + S.SIGNAL_HEAD_CLEARANCE_M + 0.001 - clearance_z  # 1 mm for instance Z rounding
         stretch_steps = max(0, math.ceil(1000 * rise / arm_axis))
         if stretch_steps:
             mast["sz"] = 1.0 + stretch_steps / 1000
-        head_z = z + S.SIGNAL_HEAD_CENTER_H + arm_axis * stretch_steps / 1000
+        else:
+            mast.pop("sz", None)
+        head_z = mast["z"] + S.SIGNAL_HEAD_CENTER_H + arm_axis * stretch_steps / 1000
         for head in heads:
-            self.add(f"signal_head_{lit}", head, yaw_of(face), z=head_z, src=src)
-        return z
+            head["z"] = round(head_z, 3)
+
+    def refit_moved_signal_masts(self):
+        """Keep overhead heads attached after carriageway and deck cleanup."""
+        if not self.signal_masts:
+            return
+        live = {id(it) for it in self.items}
+        drop = set()
+        for i, (mast, heads, face, old) in enumerate(self.signal_masts):
+            if id(mast) not in live:
+                drop.update(id(it) for it in heads)
+                continue
+            current = (mast["e"], mast["n"], mast["z"])
+            if current != old:
+                de, dn = current[0] - old[0], current[1] - old[1]
+                for head in heads:
+                    head["e"], head["n"] = round(head["e"] + de, 3), round(head["n"] + dn, 3)
+                self.fit_signal_mast(mast, heads, face)
+                self.signal_masts[i] = (mast, heads, face, current)
+        if drop:
+            self.items[:] = [it for it in self.items if id(it) not in drop]
 
 
 @lru_cache(maxsize=1)
@@ -1156,8 +1209,6 @@ def signals(pl, net, juncs, report):
             s = float(a.s(d))
             if c.bridge[c.idx(s)]:
                 continue
-            side = "L" if a.end == "a" else "R"
-            kind, h, w, ext = side_surface_offset(c, side, s)
             p = a.gutter(d, +1, extra=S.KERB_TOP_W + 0.6)
             face = a.direction(d)
             lit = "red" if (_h(j.id) + k) % 2 == 0 else "green"
