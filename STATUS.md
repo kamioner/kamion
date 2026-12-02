@@ -1322,3 +1322,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b020-island-s25 · walidacja
 - Przebieg dróg w pamięci zbudował asfalt pod azylem i nową wyspę. Przekrój 6,06 → 4,52 m, obrys 129,9 → 94,6 m². Obejrzano cztery kadry Blender clear/overcast i dwa archiwalne Unity High. Próbki nie wykazały wystającego starego krawężnika na odzyskanym pasie.
 - 83 testy zielone, w tym cztery zestawy budżetowe. Następny krok: `Get-Content artifacts/codex-b020-island-s25/WYNIKI.md` i redo C po fali 20 z kontrolą High kadru cm92458760.
+
+## codex-hall-typology-s25 · rozpoznanie
+- Reguły hal mają już cokół, sporadyczne małe okna, drzwi i bramy. Brakuje oszczędnego wariantu pasm okien na wskazanych fasadach DW678. Przegląd fali 20 potwierdza defekt.
+- Następny krok: `Get-Content Data/Regions/dw678-02/generated/control_cameras.json` i pomiar siatek generatora dla wskazanych kamer.
