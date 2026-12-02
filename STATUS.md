@@ -1412,3 +1412,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b029-piers-s25 · przekazanie
 - Pytest przez wgpy.cmd: 115 passed (305,90 s), w tym regresja rozpiętości i cztery wymagane zestawy budżetowe. B-029 jest już w eksporcie; redo niepotrzebne. Bez zmian generatora i bez Unity.
 - Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b029-piers-s25/UNITY-QA.md'` — porównać High clear i overcast oraz zweryfikować trzy flagi maski SW.
+
+## codex-backlog-audit-s25 · zakres
+- Baza audytu `d9f184715`. Przeczytano zasady, standard grafiki oraz zakres backlogu: 133 wiersze historyczne, z czego 99 objęto zleceniem.
+- Następny krok: `git log --first-parent --merges --oneline -150` i porównanie z `HANDOVER.md`, ADR oraz `artifacts/codex-b*/WYNIKI.md`.
