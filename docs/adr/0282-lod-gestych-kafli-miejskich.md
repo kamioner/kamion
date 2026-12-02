@@ -136,3 +136,9 @@ Domyślny import B skraca zasięg LOD świata do 0,9 poprzedniej wartości na ka
 B3 odcina plots i furniture w połowie pierwszego zakresu manifestu. B31 dodatkowo przełącza fasady na buildings_lod1 po jednej trzeciej zakresu (40 m dla 120 m przed marginesem chunka, skalowaniem i ograniczeniem wysokości ekranowej). Oba warianty są dostępne do izolacji efektu. B łączy te zmiany z mnożnikiem 0,9. Na Bojarach kompensuje mnożnik w pierwszym progu i zachowuje zasięg fasad jak w #11. Na wycinku 1:1 wcześniejsze przełączenie zabierało okna z górnej kondygnacji nad prawym murem. B11 odtwarza poprzedni B, A wyłącza dostrojenie gęstych kafli.
 
 Win64, lokalny build trzech regionów, High 1920×1080, 60 FPS, p95 tris / DC: Bojary 5 449 275 / 3826, Mączka 5 500 436 / 3421, Mickiewicza 5 467 965 / 3450. Wszystkie trzy spełniają 6 mln / 4000. Próg 2800 DC Bojar pozostaje przekroczony o 1026. [Raport zadania i dowody](../../artifacts/codex-city-b3-s25/WYNIKI.md).
+
+## 2.12.2026 – miejskie odcinki DW669
+
+C klasyfikuje Starosielce (2192 budynki) i Wiadukt (2097) jako gęste miejskie, a Bacieczki (1101) jako obrzeża miasta. Odcinek Paderewskiego ma klasę korytarza. Starosielce i Wiadukt dostają podstawową regułę B dla fasad i detalu ulicznego w scenach High, Low i streamingowych. Macierz GLB szacuje maksima High A → B na 2 689 866 → 2 370 322 oraz 1 954 197 → 1 780 082 trójkątów. Odbiór z kabiny po reimporcie i integracji poprawki murów ma status `UNVERIFIED`.
+
+Macierz używa PC Low C z ADR 0269 (lodBias 0,5 i far clip 900 m). Klasyfikacja i macierz pozostają odrębnymi pomiarami. Historyczny `frame_estimate` liczy wszystkie drogi w swoim klinie na Low, także te za zasięgiem PC Low. Starosielce wciąż przekraczają w nim limit Low przy `route_s2242` (1 588 805 wobec 1 550 000). Próg diagnostyczny pozostaje w teście. [Rozkład warstw, wyniki i plan odbioru](../../artifacts/codex-frame-budget-s25/WYNIKI.md).

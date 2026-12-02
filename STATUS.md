@@ -1437,3 +1437,27 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · scal geometrię szwów fal 22 i 23
 - W trzech plikach YAML jedna lista łączy weathering z autorskim ścinaniem końców dróg. Zachowano korekty Wygody.
 - Następny krok: git merge --no-ff --no-commit codex-frame-budget-s25
+
+## codex-frame-budget-s25 · wznowienie i baza
+- Gałąź była czysta na 1a93accc5, bez wcześniejszego wpisu zadania. Odtworzono cztery wskazane klatki z raportów JSON. Dwa miejskie kafle DW669 mają 2192 i 2097 budynków, a klasyfikator przypisuje im profil wiejski. Przeczytano ADR 0221, 0269 i 0282 oraz raporty kukurydzy i murów.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-frame-budget-s25/pomiar.py` po przygotowaniu odczytu GLB i danych kamer.
+
+## codex-frame-budget-s25 · rozkład GLB i archiwum
+- GLB potwierdza dominację dróg, terenu i fasad DW669. Sam krawężnik drogowy i utwardzeń to 393 631 / 359 976 tris w dwóch miejskich klatkach. Jeżewo ma 1 021 884 tris kart drzew LOD0+1 w GIS, a całe banks ma 5727.
+- Następny krok po obejrzeniu plansz: zastosować istniejące B dla Starosielc i Wiaduktu, sklasyfikować trzy miejskie kafle DW669 w C i uaktualnić PC Low w macierzy. Potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_city_budget_s25.py`.
+
+## codex-frame-budget-s25 · B+C dla DW669
+- Starosielce i Wiadukt korzystają z istniejącego B w scenach High/Low. C rozpoznaje trzy miejskie kafle DW669 na podstawie ich lokalizacji i liczby budynków. Macierz PC Low używa 0,5 / 900 m. Jeżewo zachowuje próg wiejski.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_city_budget_s25.py`.
+
+## codex-frame-budget-s25 · bramki i kandydat Jeżewo
+- Przebieg 143 PASS i 2 FAIL. Pięć plików obejmuje cztery zielone bramki i zieloną macierz GLB. Legacy nadal zgłasza Starosielce Low 1 588 805 i Jeżewo High 2 102 182. Zapisano odtwarzalny pomiar zakresów kart i obejrzano cztery plansze High clear/overcast przed i po fali 19.
+- Następny krok: zweryfikować `git diff --check` i przekazać WYNIKI.md z komendami do importu A/B i odbioru z kabiny.
+
+## codex-frame-budget-s25 · przekazanie do odbioru
+- Zapisano WYNIKI.md, logi, skrypt pomiaru i cztery obejrzane plansze w artifacts/codex-frame-budget-s25 lokalnie i w katalogu lidera. Reimport B dla dwóch miejskich kafli, Jeżewo A/B z rq_card=1.25 i pomiary PC Low C pozostają do odbioru po fali 20.
+- Następny krok lidera: `git log --oneline 1a93accc5..codex-frame-budget-s25`, potem eksport z poprawkami murów i kukurydzy zgodnie z kolejką redo z WYNIKI.md.
+
+## codex-gen-integration2-s25 · scal budżety DW669
+- Włączono domyślną regułę LOD B w Starosielcach i na Wiadukcie oraz klasyfikację C.
+- Następny krok: git merge --no-ff --no-commit codex-route-height-s25

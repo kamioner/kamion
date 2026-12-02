@@ -103,7 +103,7 @@ def rows():
 
 DENSE = {"bialystok-" + tile for tile in (
     "bojary", "wygoda", "mickiewicza", "maczka", "kleeberga", "krywlany", "knyszynska", "porosly", "dojlidy", "industrial-c"
-)}
+)} | {"dw669-starosielce", "dw669-wiadukt"}
 
 if __name__ == "__main__":
     writer = csv.writer(sys.stdout, lineterminator="\n")
