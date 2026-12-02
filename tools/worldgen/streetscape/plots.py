@@ -1657,86 +1657,110 @@ def spruce(kit, p, z, h, key, *, close=True):
             _spruce_boughs(kit, p, z, h, radius, a0, sp, key)
         if not close or tier is not False:
             kit.low = "only" if close else tier
-            kit.box(p, np.array([1.0, 0.0]), 0.07, 0.07, z - 0.10, z + h * 0.08, PK.SWATCH["trunk"], top=False)
-            for i in range(3):
-                card(kit, p, z, sp, 2 * radius, h * 1.035, a0 + i * math.pi / 3, z_off=-0.035 * h, occ_mid=0.43, mid=0.31)
+            _spruce_skirt(kit, p, z, h, radius, a0, sp)
     finally:
         kit.low = tier
+
+
+def _spruce_skirt(kit, p, z, h, radius, yaw, sprite):
+    """Five kinked silhouette panels around the crown in 20 triangles."""
+    u0, u1, v0, v1 = PK.sprite(sprite)
+    for i in range(5):
+        a = yaw + i * math.tau / 5
+        verts, uv, colors = [], [], []
+        for f, turn, depth, width in ((0.0, -0.22, 0.56, 1.03), (0.46, 0.20, 0.36, 0.97), (1.0, 0.0, 0.0, 0.64)):
+            out = np.array([math.cos(a + turn), math.sin(a + turn)])
+            side = np.array([-out[1], out[0]])
+            center = p + radius * depth * out
+            wing = radius * width * side
+            verts.extend([[*(center - wing), z + h * f], [*(center + wing), z + h * f]])
+            v = v0 + (v1 - v0) * f
+            uv.extend([(u1, v), (u0, v)] if i % 2 else [(u0, v), (u1, v)])
+            colors.extend([_fol([*(out - 0.65 * side), 0.84], 0.85),
+                           _fol([*(out + 0.65 * side), 0.84], 0.85)])
+        kit.tris(verts, uv, [(0, 1, 3), (0, 3, 2), (2, 3, 5), (2, 5, 4)], colors)
+
+
+def _spruce_twig(kit, uv, root, tip, wing, normal, occ, knee=None):
+    """One narrow needle spray; a knee folds the main spray along the branch."""
+    u0, u1, v0, v1 = uv
+    axis = [(root, 0.82, v0, occ), (tip, 0.80, v1, min(1.0, occ + 0.21))]
+    if knee is not None:
+        axis.insert(1, (knee, 1.0, (v0 + v1) / 2, min(1.0, occ + 0.11)))
+    verts, uvs, colors = [], [], []
+    normal_side = 0.2 * wing / np.linalg.norm(wing)
+    for point, width, v, shade in axis:
+        verts.extend([point - wing * width, point + wing * width])
+        uvs.extend([(u0, v), (u1, v)])
+        colors.extend([_fol(normal - normal_side, shade), _fol(normal + normal_side, shade)])
+    faces = [(j, j + 1, j + 3) for j in range(0, len(verts) - 2, 2)]
+    faces += [(j, j + 3, j + 2) for j in range(0, len(verts) - 2, 2)]
+    kit.tris(verts, uvs, faces, colors)
 
 
 def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
     from .small_trees import _stem
 
-    bark = PK.SWATCH["trunk"]
     bole = np.array([*p, z])
-    trunk_r = min(0.018 * h, 0.16)
-    _stem(kit, bole - [0, 0, 0.10], bole + [0, 0, 0.97 * h], trunk_r, 0.006, yaw, sides=4)
-    u0, u1, v0, v1 = PK.spruce_spray_uv(sprite)
-    uc = (u0 + u1) / 2
-    # Stagger the root heights and clock each whorl independently. Fractions are WORKING_VALUE.
-    for level, (height, reach, count) in enumerate(((0.12, 0.96, 7), (0.25, 0.93, 7), (0.38, 0.83, 6),
-                                                     (0.51, 0.76, 6), (0.64, 0.62, 5), (0.76, 0.48, 5),
-                                                     (0.87, 0.29, 4), (0.95, 0.13, 3))):
-        rotation = yaw + level * 2.4 + hfloat(key, "whorl", level) * 0.5
+    up = np.array([0.0, 0.0, 1.0])
+    _stem(kit, bole - 0.10 * up, bole + 0.96 * h * up, min(0.016 * h, 0.16), 0.006, yaw, sides=4)
+    uv = PK.spruce_spray_uv(sprite)
+    # WORKING_VALUE: ~0.5 m pitch, with a shorter lowest skirt and a separate leader.
+    levels = max(5, round(0.84 * h / 0.50) + 1)
+    pitch = h * 0.84 / (levels - 1)
+    # At larger heights spend the same budget on more whorls. Every bough gets
+    # a drooping main spray. The lower whorls get additional hanging sprays.
+    inner_count = 4 if levels <= 16 else 3 if levels <= 22 else 2
+    foliage_budget = 392 - 8 - 4 - 2 * inner_count * levels  # minus the stem, leader and inner cards
+    counts = [2 + round(5 * (1 - i / (levels - 1))) for i in range(levels)]
+    while 4 * sum(counts) > foliage_budget:
+        i = max(range(levels), key=lambda j: (counts[j] - 0.45 * j / levels))
+        counts[i] -= 1
+    hanging = (foliage_budget - 4 * sum(counts)) // 2
+
+    for level, count in enumerate(counts):
+        f = level / (levels - 1)
+        height = h * 0.065 + pitch * level
+        rotation = yaw + 2.40 * level + 0.32 * hfloat(key, "whorl", level)
+        reach = radius * (1 - 0.89 * f) ** 1.06
         for i in range(count):
             seed = (key, level, i)
-            a = rotation + i * math.tau / count + (hfloat(seed, "az") - 0.5) * 0.40
+            a = rotation + i * math.tau / count + (hfloat(seed, "az") - 0.5) * 0.27
             out = np.array([math.cos(a), math.sin(a), 0.0])
             side = np.array([-out[1], out[0], 0.0])
-            length = radius * reach * (0.75 + 0.25 * hfloat(seed, "reach"))
-            root = bole + [0, 0, h * (height + (hfloat(seed, "height") - 0.5) * (0.10 - 0.045 * height))]
-            droop = h * ((0.108 - 0.13 * height) + (hfloat(seed, "droop") - 0.5) * 0.095)
-            tip = root + out * length - [0, 0, droop]
-            tip[2] = np.clip(tip[2], z + 0.015, z + h)
-            roll = (hfloat(seed, "roll") - 0.5) * 1.65
-            wing = (side * math.cos(roll) + [0, 0, math.sin(roll)]) * length * 0.5
-            sag = min(length * 0.36, (root[2] - z) * 0.62, (tip[2] - z) * 1.7)
-            spread = np.array([0.0, 0.0, sag])
-            # A folded spray gives the bough thickness and a profile from above and from the side.
-            foot = root + 0.10 * (tip - root)
-            corners = np.array([foot - wing * 0.63 - spread, foot, foot + wing * 0.76 - spread,
-                                tip - wing - spread * 0.35, tip, tip + wing - spread * 0.55])
-            corners[:, 2] = np.clip(corners[:, 2], z - 0.06, z + h)
-            colours = [_fol(out - side * 0.5 + [0, 0, 0.55], 0.81), _fol(out + [0, 0, 1], 0.72),
-                       _fol(out + side * 0.5 + [0, 0, 0.55], 0.81),
-                       _fol(out - side * 0.5 + [0, 0, 0.72]), _fol(out + [0, 0, 1], 0.93),
-                       _fol(out + side * 0.5 + [0, 0, 0.72])]
-            kit.tris(corners, [(u0, v0), (uc, v0), (u1, v0), (u0, v1), (uc, v1), (u1, v1)],
-                     [(0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4)], colours)
-            # Exposed woody scaffold in the lower crown. Fine upper twigs are in the spray texture.
-            if level < 4:
-                stem = tip - (tip - root) * 0.26
-                r = trunk_r * (0.42 - 0.26 * height)
-                kit.tris([root + side * r, root - side * r, root + [0, 0, r], stem], [bark] * 4,
-                         [(0, 1, 3), (1, 2, 3), (2, 0, 3)])
-            # A rolled offshoot fills part of the gap between whorls along its length.
-            offshoot = root + (0.19 + 0.12 * hfloat(seed, "fork")) * (tip - root)
-            handed = 1 if hfloat(seed, "side") < 0.5 else -1
-            end = root + length * (out * 0.90 + side * handed * 0.30)
-            end[2] = np.clip(tip[2] + h * (0.013 + 0.068 * hfloat(seed, "lift")), z + 0.02, z + h * 0.985)
-            loft = min(h * 0.14, length * 0.59, z + h - end[2])
-            edge = side * length * handed * 0.22 + [0, 0, loft]
-            foot_edge = edge * 0.84
-            tips = np.array([offshoot - foot_edge, offshoot + foot_edge, end + edge, end - edge])
-            tips[:, 2] = np.clip(tips[:, 2], z - 0.06, z + h)
-            kit.quad(tips,
-                     [(u0, v0), (u1, v0), (u1, v1), (u0, v1)],
-                     [_fol(out - side * 0.48 + [0, 0, 0.42], 0.75), _fol(out + side * 0.48 + [0, 0, 0.58], 0.75),
-                      _fol(out + side * 0.48 + [0, 0, 0.58]), _fol(out - side * 0.48 + [0, 0, 0.42], 0.92)])
-        # Short inner shoots overlap the whorl above and break up the view through to the trunk.
-        for i in range(3):
-            a = rotation + 0.52 + i * math.tau / 3
+            length = reach * (0.89 + 0.15 * hfloat(seed, "reach"))
+            root = bole + out * 0.035 + up * (height + pitch * 0.17 * (hfloat(seed, "height") - 0.5))
+            knee = root + 0.53 * length * out + min(0.07 * length, 0.11 * pitch) * up
+            drop = min(0.34 * length, pitch * (0.53 + 0.30 * hfloat(seed, "droop")))
+            tip = root + length * out - drop * up
+            tip[2] = max(z + 0.028, tip[2])
+            roll = hfloat(seed, "roll") - 0.5
+            wing = length * 0.24 * (side + roll * up)
+            _spruce_twig(kit, uv, root, tip, wing, out + up, 0.64, knee)
+            if hanging:
+                hanging -= 1
+                fork = root + 0.20 * length * out
+                handed = 1 if hfloat(seed, "side") < 0.5 else -1
+                end = tip - 0.08 * length * out + 0.14 * length * handed * side - 0.16 * pitch * up
+                end[2] = max(z + 0.022, end[2])
+                wing = min(0.16 * length, 0.38 * pitch) * (up + 0.20 * handed * side)
+                _spruce_twig(kit, uv, fork, end, wing, out + 0.42 * up, 0.81)
+        # Upright, overlapping needles occupy the interior of each tier.
+        # Their roots are staggered so the inner foliage has no common card axis.
+        for i in range(inner_count):
+            a = rotation + 0.64 + i * math.tau / inner_count
             out = np.array([math.cos(a), math.sin(a), 0.0])
             side = np.array([-out[1], out[0], 0.0])
-            width = radius * (0.09 + 0.32 * reach)
-            foot_h = height - 0.06 + 0.05 * hfloat(key, "inner", level, i)
-            foot = bole + radius * reach * 0.09 * out + [0, 0, h * foot_h]
-            apex = foot + radius * reach * 0.34 * out + [0, 0, h * min(0.23, 1 - foot_h)]
-            across = side * width
-            kit.quad([foot - across * 0.66, foot + across * 0.66, apex + across, apex - across],
-                     [(u0, v0), (u1, v0), (u1, v1), (u0, v1)],
-                     [_fol(out - side * 0.55 + [0, 0, 0.45], 0.75), _fol(out + side * 0.55 + [0, 0, 0.45], 0.75),
-                      _fol(out + side * 0.55 + [0, 0, 0.65], 0.89), _fol(out - side * 0.55 + [0, 0, 0.65], 0.89)])
+            shift = 0.25 * pitch * (hfloat(key, "inner", level, i) - 0.5)
+            foot = bole + 0.12 * reach * out + max(0.0, height - 0.66 * pitch + shift) * up
+            apex = bole + 0.66 * reach * out + min(h * 0.982, height + 1.24 * pitch + shift) * up
+            _spruce_twig(kit, uv, foot, apex, 0.43 * reach * side, out + 0.60 * up, 0.64)
+
+    for i in range(2):
+        a = yaw + i * math.pi / 2
+        side = np.array([math.cos(a), math.sin(a), 0.0])
+        _spruce_twig(kit, uv, bole + 0.86 * h * up - 0.02 * side, bole + h * up,
+                     min(0.105 * radius, 0.14) * side, side + up, 0.83)
 
 
 def big_tree(kit, p, z, h, key):

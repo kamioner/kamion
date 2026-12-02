@@ -710,18 +710,19 @@ def _thuja_card(rng, h, w, variant):
 
 
 def _spruce_card(rng, h, w):
-    """Silhouette card of a blue spruce (świerk kłujący): whorls of boughs reaching out and slightly down, tips turned
-    up, a scalloped outline with gaps between the whorls, a pointed leader."""
+    """Norway spruce half-silhouettes: a dense interior and descending, separated tips."""
     st = _conifer_stamps(rng)
     c = _rgba(h, w)
     tiers = 9
     ph = rng.uniform(0, 3.1)
 
     def prof(f):
-        return max((1 - f) ** 0.92 * 0.90 * (0.70 + 0.30 * abs(math.sin(f * tiers * math.pi + ph))) * (1 + 0.08 * math.sin(f * 23 + ph)) + 0.012, 0.0)
+        tier = (f * tiers + 0.13) % 1.0
+        scallop = max(0.0, 1.0 - abs(tier - 0.31) / (0.29 if tier < 0.31 else 0.51))
+        return (1 - f) ** 1.12 * (0.53 + 0.40 * scallop) + 0.005
     # ADR 0170: opaque body out to 0.74 of the outline (was 0.62: the thin scalloped rim lost its alpha coverage in the
     # mips and the cone read half-transparent from 40 m on)
-    body = _body_mask(h, w, lambda f: prof(f) * 0.74 + 0.01, rng)
+    body = _body_mask(h, w, lambda f: (1 - f) ** 1.14 * 0.53 + 0.006, rng)
     # ADR 0159 (REVIEW s16-world-int P1, SBS 1801374 / 182011: "turkusowe polprzezroczyste stozki"): with G = B the
     # cards read turquoise in sun on Low (palette up to 72 / 96 / 94). Grey-green with a slight blue cast, darker
     # (a blue spruce among garden trees is a dark cone, not a cyan one). WORKING_VALUE
@@ -734,7 +735,7 @@ def _spruce_card(rng, h, w):
     S = _Stamper(c, st)
     pal = [(17, 29, 17), (25, 41, 24), (36, 55, 32), (50, 71, 42)]
     n = 2600
-    tl = 0.42 * w / 3.4
+    tl = 0.35 * w / 3.4
     for i in range(n):
         f = rng.uniform(0.02, 0.97) ** 1.15
         hwf = prof(f)
@@ -742,9 +743,10 @@ def _spruce_card(rng, h, w):
         lvl = min(3, int(i / n * 4))
         edge = abs(xo) / max(hwf, 1e-3)
         col = np.array(pal[lvl], np.float32) * rng.uniform(0.85, 1.15) * (0.84 + 0.24 * f) * (0.86 + 0.2 * edge)
-        ang = math.copysign(1.0, xo) * (0.5 + 1.5 * edge - 0.5 * f) + rng.normal(0, 0.45)     # boughs reach out and droop
+        ang = math.copysign(1.0, xo) * (0.6 + 1.65 * edge) + rng.normal(0, 0.30)
+        f = max(0.015, f - abs(xo) * (0.048 + 0.013 * math.sin(ph + f * 23)))
         S.put(int(rng.integers(len(st))), w / 2 + xo * w / 2, h - f * h, tl * rng.uniform(0.6, 1.1) * (1 - 0.4 * f), ang, col)
-    S.put(0, w / 2, h * 0.07, tl * 0.9, 0.0, np.array(pal[3], np.float32))       # leader
+    S.put(0, w / 2, h * 0.035, tl * 0.9, 0.0, np.array(pal[3], np.float32))       # leader
     return c
 
 
@@ -1008,7 +1010,7 @@ def _spruce_slot(sub, rng, name, scale):
     n = round(SPRUCE_SPRAY_PX * scale)
     x0 = (w - n) // 2
     y0 = limit + round(10 * scale)
-    spray = np.asarray(spruce_spray(106 if name == "spruce_a" else 107, n), dtype=np.float32)
+    spray = np.asarray(spruce_spray(106 if name == "spruce_a" else 107, n, slender=True), dtype=np.float32)
     spray[..., 3] /= 255
     sub[y0:y0 + n, x0:x0 + n] = spray
 

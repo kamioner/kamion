@@ -59,38 +59,52 @@ def test_spruce_lite_keeps_its_budget_and_lowers_the_skirt():
     kit = PLT.Kit()
     PLT.spruce(kit, np.array([0.0, 0.0]), 0.0, h, "k")
     V, _, T, C = kit.out(low=True)
-    assert len(T) == 4 * 2 + 3 * 4, "trunk + three cards of four triangles"
+    assert len(T) == 20
     foliage = C[:, 3] > 0.5
-    assert foliage.sum() == 15
-    assert V[foliage, 2].min() < 0.0 and V[foliage, 2].max() == pytest.approx(h)
-    occ = np.linalg.norm(C[foliage, :3].reshape(3, 5, 3) * 2 - 1, axis=2)
-    assert occ[:, :4].min() > 0.9 and np.allclose(occ[:, 4], 0.43)
+    assert foliage.sum() == 30
+    assert V[foliage, 2].min() == 0.0 and V[foliage, 2].max() == pytest.approx(h)
+    occ = np.linalg.norm(C[foliage, :3].reshape(5, 3, 2, 3) * 2 - 1, axis=3)
+    assert np.allclose(occ, 0.85)
+    for vertices, layer in zip(kit.V, kit.L):
+        if layer == "only":
+            assert np.linalg.matrix_rank(vertices[1:] - vertices[0]) == 3
+            assert np.linalg.norm(vertices[:2, :2].mean(axis=0)) > 0.1
 
 
-def test_spruce_near_road_uses_local_boughs_with_a_ground_skirt():
+@pytest.mark.parametrize("h", (2.5, 6.0, 10.0, 16.5))
+def test_spruce_near_road_uses_local_boughs_with_a_ground_skirt(h):
     from shapely import box
 
-    h = 6.0
+    radius = PLT._spruce_radius(h)
+    p = (4 + 1.05 * radius, 0)
     carriage = box(-50.0, -50.0, 0.0, 50.0)
-    assert PLT.spruce_near_road((5.5, 0.0), h, carriage)
-    assert not PLT.spruce_near_road((6.0, 0.0), h, carriage)
+    assert PLT.spruce_near_road(p, h, carriage)
+    assert not PLT.spruce_near_road((4 + 1.15 * radius, 0), h, carriage)
     kit = PLT.Kit()
-    PLT.spruce(kit, (5.5, 0.0), 0.0, h, "k")
+    PLT.spruce(kit, p, 0.0, h, "k")
     V, UV, T, C = kit.out()
     fol = C[:, 3] > 0.5
-    assert 20 < len(T) <= 400
-    assert V[fol, 2].min() <= 0.07 and V[fol, 2].max() <= h + 1e-6
-    assert np.max(np.ptp(V[fol, :2], axis=0)) > 2.0
+    assert 20 < len(T) <= 392
+    assert V[fol, 2].min() <= 0.07 and V[fol, 2].max() == pytest.approx(h)
+    assert np.max(np.ptp(V[fol, :2], axis=0)) > 1.30 * radius
     assert fol.any() and (~fol).any()
     u0, u1, v0, v1 = PK.spruce_spray_uv("spruce_a" if PLT.hfloat("k", "ss") < 0.5 else "spruce_b")
     assert ((u0 <= UV[fol, 0]) & (UV[fol, 0] <= u1) & (v0 <= UV[fol, 1]) & (UV[fol, 1] <= v1)).all()
+    root_heights = []
     for P, faces, colour, layer in zip(kit.V, kit.T, kit.C, kit.L):
         if layer is False and colour[0, 3] > 0.5:
             assert len(faces) in (2, 4)
             if len(faces) == 4:
                 assert np.linalg.matrix_rank(P[1:] - P[0]) == 3
+                root, knee, tip = P.reshape(3, 2, 3).mean(axis=1)
+                assert root[2] < knee[2] and tip[2] < knee[2]
+                root_heights.append(root[2])
+    gaps = np.diff(sorted(root_heights))
+    gaps = gaps[gaps > 0.25]
+    assert len(gaps) == max(5, round(0.84 * h / 0.5) + 1) - 1
+    assert 0.4 <= np.mean(gaps) <= 0.6
     far = PLT.Kit()
-    PLT.spruce(far, (5.5, 0.0), 0.0, h, "k", close=False)
+    PLT.spruce(far, p, 0.0, h, "k", close=False)
     for a, b in zip(kit.out(low=True), far.out()):
         np.testing.assert_array_equal(a, b)
 

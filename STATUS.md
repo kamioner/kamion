@@ -1306,3 +1306,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce2-s25 · rozpoznanie
 - Baza rundy 1 to 283205d58. Oryginał generatora i atlasu są zgodne z main 92013967a. Worktree nie ma zaimportowanego WorldC.
 - Następny krok: `rg -n 'def spruce|def _spruce_slot' tools/worldgen/streetscape` i zmiana geometrii oraz obu pól atlasu.
+
+## codex-b018-spruce2-s25 · okółki i atlas
+- Po dwóch iteracjach podglądu model High 6 m ma 11 okółków, osobny przewodnik, krótkie iglaste odrosty i zagęszczony środek. High 392 i Low 20 tris. W Low pięć łamanych paneli opiera się na obwodzie korony.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b018-spruce2-s25/render-kontrolny.ps1`.
