@@ -331,7 +331,7 @@ def test_new_gantry_boards_build_from_the_override():
 
 
 def test_putry_boards_follow_the_2024_layout():
-    gantries = {o["id"]: o for o in _overrides() if o["kind"] == "sign_gantry"}
+    gantries = {o["id"]: o for o in _overrides() if o.get("kind") == "sign_gantry"}
     assert "andersa-putry-cantilever-p37" not in gantries
     left, right = gantries["andersa-putry-approach-gantry"]["boards"]
     assert left["lanes"] == [0, 1] and left["arrow"] == "up2"
