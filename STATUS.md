@@ -1285,3 +1285,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok lidera po rozwiązaniu strict KRTG i przeniesieniu uzupełnień do worktree fali 25: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`. Odbiór etapu 7 odblokowuje falę 26.
 
 - Dowód WhatIf zapisany z wyjścia procesu PowerShell. Kontrola logu: 11/11 faz. Następny krok lidera po poprawce strict KRTG: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`.
+
+## codex-b019-thuja-s25 · rozpoznanie
+- ADR 0187, 0308 i 0352 poprawiły prototypy podszytu, liściastych koron i małych drzew działek. Generator G7 nadal rysuje regularne czubki i wachlarz czoła z UV ścian bocznych. R5 podaje dwa pokroje i pomiary rozstawu młodego rzędu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b019-thuja-s25/porownanie.py before`.
