@@ -1545,3 +1545,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · uzgodnij test zacieków z późniejszym main
 - Przyjęto identyczną asercję ogólną jak na e5be1c993, a wartość 1,65 sprawdzono w istniejącym teście Radul. Ponowienie 5/5 PASS. Kolejność sześciu scaleń zachowana.
 - Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30
+
+## codex-gen-integration2-s25 · domknij pełny GIS i przekazanie
+- 3919 zebranych, 12 wyłączeń zapisu, 3888 PASS, 11 FAIL, 6 SKIP, 2 XFAIL. Po ponowieniu testu zacieków: 3889 PASS i 10 znanych FAIL. Raport i kolejka gotowe.
+- Następny krok: git merge --no-ff codex-gen-integration2-s25 po odbiorze fali 20
