@@ -60,3 +60,9 @@ Status: przyjęty (scalony do main 2026-11-15, `33ee4f985`; status zaktualizowan
 - `far_field._corridor_taper` ma stałe osi dróg regionu C także dla innych regionów (nie ruszane).
 - Recenzja 0170 P1-2 (świerk kitu ogrodowego 2–3 m od kamery: szew osi, karta nie sięga gruntu) i P2-1/2 (tuja) — poza tym ADR (atlas `plot_kit`), nadal otwarte. Topola wystająca w pasie 6BC0 (`emergent`): UNVERIFIED, nie dodana.
 - Telefon (A16 Low): nie mierzony.
+
+## Uzupełnienie B-010 — Al. Tysiąclecia
+
+- Ortofoto GUGiK z 2024-05-27 i przegląd s17 P10 wskazują pasy trawy i młode palikowane drzewa na przebudowanej alei. Wpis `tysiaclecia-staked-saplings` w C opisuje nieregularne nasadzenia na pasie rozdziału i wschodnim poboczu. Pozycje, wymiary, proporcje gatunków i rozstaw są `WORKING_VALUE`. Przebadanie odcinków P10-301–312 szacuje zagęszczenie na podstawie koron, wśród których mogą być również krzewy.
+- `tree_groups` z `form: kit` i `crown_model: staked` wykorzystuje młode korony ogrodowe i istniejący atlas `plot_kit`. Trzy drewniane paliki z poprzeczkami i wiązaniem są częścią tej samej siatki na High i Low. Plan nasadzeń przed meshowaniem uwzględnia jezdnię, utwardzenia, budynki, wyposażenie i pomosty. Pominięte pozycje są zapisywane w `staked_tree_plan`.
+- Zadrzewiona skarpa na północ od bloków ma już źródłowy poligon BDOT10k `2BE4B432-6B88-1BF0-E053-CC2BA8C0D140` i instancje drzewostanu. Widok obsługują także istniejące instancje kratowych słupów WN. Rozmieszczenie grup na Andersa opiera się na odczycie kadrów przy p26. Historyczna inwentaryzacja gatunków z 2011 r. opisuje dłuższy odcinek tej ulicy.

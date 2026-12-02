@@ -465,6 +465,15 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if getattr(w, "rail", None) is not None:       # ADR 0217: no trees on the track bed / in the clearance
         blocked |= w.rail.blocked(hf)
     blocked |= site_mask                          # ADR 0214: no trees on a construction site
+    staked = [o for o in overrides if o.get("kind") == "tree_groups" and o.get("crown_model") == "staked"]
+    if staked:
+        points = shapely.MultiPoint([q[:2] for o in staked for q in o["points_en"]])
+        bounds = points.buffer(2).bounds
+        hard_road = PV.road_footprint_polygon([p for p in road_parts if p.mat != "verge_grass"], bounds)
+        hard_surface = shapely.union_all([hard_road, bpoly, *plant_blocked,
+                                         *(p["poly"] for p in paved + plot_paved)])
+        occupied = shapely.MultiPoint([(p["e"], p["n"]) for p in pl.items])
+        overrides = PT.plan_staked_trees(overrides, hard_surface, carriage, occupied, deck_at, rep)
     vrep = {}
     tree_rows = TRW.region_plan(rid, overrides, src, graph, origin)     # ADR 0222: None unless the region opts in
     # ADR 0334: baulk / fallow plants of the field mosaic on rural tiles only (BDOT grassland inside Białystok = lawns

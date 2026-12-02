@@ -1346,3 +1346,31 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b022-merge-s25 · przekazanie
 - Obejrzano porównania przed i po dla Putry i wyspy EC w Blenderze. Wszystkie 10 wygenerowanych PNG ma identyczną zawartość pikseli jak w raportach źródłowych. Przyrost szklenia wynosi 41,6 m, a wyposażenie wyspy ma 254 → 366 trójkątów LOD0.
 - Odbiór Unity High wymaga projektu z zaimportowaną sceną i redo regionu. Następny krok lidera `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022-merge-s25/WYNIKI.md'`.
+
+## codex-b010-greenery-s25 · audyt
+- B-010 częściowo wdrożone. ADR 0170 opisuje osobny zagajnik przy torach, a 0187 dostarcza mechanizm dla skarpy. C ma 26 słupów według QA i grupy lip oraz klonów przy Andersa, ale nie ma palikowanych nasadzeń alei ani autorskiego drzewostanu skarpy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b010-greenery-s25/audit.py` — zestawić ortofoto i rozkład bazowy.
+
+## codex-b010-greenery-s25 · nasadzenia
+- Na ortofoto i odczycie bazy potwierdzono istniejący drzewostan skarpy BDOT 6B88 i odwzorowanie słupów WN. Rozpisano punkty B-010 na pasach trawy, z przerwami przy skrzyżowaniach. Istniejący atlas plot_kit obsługuje młode korony, trzy paliki i wiązanie.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_greenery_b010.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b010-greenery-s25 · kontrola danych
+- Cztery zestawy budżetowe przeszły. Nowy test układu złapał błąd separatora dziesiętnego przy eksporcie punktów do YAML. Poprawiono zapis wszystkich 42 współrzędnych i wymiarów.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b010-greenery-s25/stage_audit.py` — drogi i streetscape w pamięci, eksport wyłącznie dowodów.
+
+## codex-b010-greenery-s25 · decyzja i odbiór
+- ADR 0187 uzupełniono o dane B-010, istniejącą skarpę i użycie wspólnego atlasu. Przygotowano odbiór na kamerach przy pasie zieleni i przed skarpą.
+- Następny krok: `blender -b --factory-startup -P artifacts/codex-b010-greenery-s25/render.py` po ukończeniu pomiaru geometrii w pamięci.
+
+## codex-b010-greenery-s25 · korekta trasowania
+- W archiwalnym High jedna lokalizacja była przy utwardzeniu, a druga wymagała mniejszej korony, by uzyskać odstęp od jezdni. W YAML zostało 41 punktów.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b010-greenery-s25/archive_audit.py`, potem porównania Blender.
+
+## codex-b010-greenery-s25 · odbiór offline
+- Archiwalny High zaakceptował 41/41 punktów. Zmierzono 4,42 drzewa/100 m na 928 m, +4130/+3526 trójkątów High/Low i 0 nowych grup plot_kit w pięciu chunkach. Obejrzano osiem PNG clear/overcast przed i po.
+- Następny krok: `Get-Content artifacts/codex-b010-greenery-s25/pytest.log`, następnie przekazać WYNIKI.md i kamery liderowi po zakończeniu testów.
+
+## codex-b010-greenery-s25 · przekazanie
+- 93 testy zaliczone, w tym cztery wymagane zestawy budżetowe. Gotowe kadry, pomiar z archiwalnego High, kamery kontroli oraz raport. Redo po fali 20: bialystok-industrial-c, chunki 1_3, 1_4, 1_5, 2_6, 2_7.
+- Następny krok lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b010-greenery-s25/WYNIKI.md'` i odbiór High clear/overcast po odtworzeniu C.

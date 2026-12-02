@@ -1486,13 +1486,57 @@ def crown_shapes(overrides, rep=None):
     return out
 
 
+STAKE_RADIUS_M = 0.58
+
+
+def plan_staked_trees(overrides, hard_surface, carriage, occupied, deck_at, report):
+    """Keep authored saplings only where the supports and the low crown have clearance."""
+    plan = []
+    skipped = []
+    placed = 0
+    for spec in overrides:
+        if spec.get("kind") != "tree_groups" or spec.get("crown_model") != "staked":
+            plan.append(spec)
+            continue
+        accepted = []
+        for row in spec["points_en"]:
+            e, n, _, diameter = row[:4]
+            p = Point(e, n)
+            if (hard_surface.distance(p) <= STAKE_RADIUS_M or occupied.distance(p) <= 0.9
+                    or carriage.distance(p) <= 0.7 * diameter or deck_at(e, n)):
+                skipped.append({"id": spec["id"], "e": e, "n": n})
+            else:
+                accepted.append(row)
+        placed += len(accepted)
+        plan.append({**spec, "points_en": accepted})
+    report["staked_tree_plan"] = {"placed": placed, "skipped": skipped}
+    return plan
+
+
+def _tree_stakes(kit, p, z, zf, key):
+    """Three timber stakes with transverse braces and a dark tie to the stem."""
+    angle = PLT.hfloat(key, "stake_yaw") * math.tau
+    axis = np.array([math.cos(angle), math.sin(angle)])
+    corners = [p + 0.48 * np.array([math.cos(a), math.sin(a)])
+               for a in (angle, angle + math.tau / 3, angle + 2 * math.tau / 3)]
+    wood, tie = (PLT.PK.SWATCH[k] for k in ("wood_grey", "steel_black"))
+    kit.low = True
+    for a, b in zip(corners, corners[1:] + corners[:1]):
+        kit.box(a, axis, 0.038, 0.038, zf(a) - 0.12, z + 1.65, wood)
+        edge = b - a
+        length = np.linalg.norm(edge)
+        kit.box((a + b) / 2, edge / length, length / 2, 0.022, z + 1.48, z + 1.54, wood)
+    kit.box((p + corners[0]) / 2, axis, 0.24, 0.021, z + 1.53, z + 1.56, tie)
+
+
 def authored_trees(buf, overrides, zf, report, half=1024.0):
     """ADR 0186: grown broadleaf trees and corner shrubs of an authored `kind: tree_groups` with `form: kit` -
     `points_en` rows `[E, N, height m, crown diameter m[, species]]` traced from the orthophoto / a photo, meshed as
     multi-lobed plot-kit plants on every tier (not as instances of the region's tree library, whose crowns of 3-6
     leaf clumps on a bare stem read as saplings at 10 m; review s19 0179 P1, review B-r3 P1-3). Species from `q[4]`
     if given, else drawn per stem from `species` weights; crown base 0.21 H (`crown_base_m` overrides). May open a
-    plot-kit group in a chunk that has none (one draw call): the trees are authored, they are never left out."""
+    plot-kit group in a chunk that has none (one draw call). The B-010 `staked` model adds supports to a
+    small garden crown after `plan_staked_trees` checks the sites."""
     rep = {"trees": 0, "tris_high": 0, "tris_low": 0, "skipped": {}, "list": []}
     groups = None
     shapes = crown_shapes(overrides, rep)
@@ -1500,7 +1544,7 @@ def authored_trees(buf, overrides, zf, report, half=1024.0):
         if o.get("kind") != "tree_groups" or o.get("form") != "kit":
             continue
         crown_model = o.get("crown_model", "kit")
-        if crown_model not in ("kit", "garden_trial", "linden_study_r3"):
+        if crown_model not in ("kit", "garden_trial", "linden_study_r3", "staked"):
             raise ValueError(f"tree_groups {o['id']}: unknown crown_model {crown_model!r}")
         spw = o.get("species") or {"maple": 1.0}
         if any(s not in KIT_SPECIES for s in spw):
@@ -1509,7 +1553,7 @@ def authored_trees(buf, overrides, zf, report, half=1024.0):
             if len(q) < 4:
                 raise ValueError(f"tree_groups {o['id']}: form kit needs [E, N, height m, crown diameter m]")
             p, H, r = np.asarray(q[:2], float), float(q[2]), float(q[3]) / 2.0
-            key = ("authored-tree", o["id"], k)
+            key = ("authored-tree", o["id"], tuple(q[:2]) if crown_model == "staked" else k)
             sp = str(q[4]) if len(q) >= 5 and q[4] else PLT._pick_w(sorted(spw.items()), key, "sp")
             shape = shapes.get((o["id"], sp))
             if shape is not None:
@@ -1518,8 +1562,8 @@ def authored_trees(buf, overrides, zf, report, half=1024.0):
                 r = H / shape / 2.0
             if sp not in KIT_SPECIES:
                 raise ValueError(f"tree_groups {o['id']}: unknown species {sp!r}, knows {sorted(KIT_SPECIES)}")
-            if crown_model == "garden_trial" and sp not in HABIT:
-                raise ValueError(f"tree_groups {o['id']}: garden_trial does not support species {sp!r}")
+            if crown_model in ("garden_trial", "staked") and sp not in HABIT:
+                raise ValueError(f"tree_groups {o['id']}: {crown_model} does not support species {sp!r}")
             if crown_model == "linden_study_r3" and sp != "linden":
                 raise ValueError(f"tree_groups {o['id']}: linden_study_r3 requires linden")
             cb = float(o.get("crown_base_m", (0.0 if sp == "berberis_red" else 0.08 if sp in ("shrub", "fruit") else 0.21) * H))
@@ -1529,17 +1573,18 @@ def authored_trees(buf, overrides, zf, report, half=1024.0):
             kit.low = False
             if crown_model == "linden_study_r3":
                 _linden_study_r3(kit, p, z, H, 2*r, low=False)
-            elif crown_model == "garden_trial":
+            elif crown_model in ("garden_trial", "staked"):
                 garden_tree(kit, p, z, r, H, cb, sp, key, lite=False, cards=3)
             else:
                 _authored_kit_plant(kit, p, z, r, H, cb, sp, key, lite=False)
             kit.low = "only"
-            if crown_model in ("linden_study_r3", "garden_trial"):
-                # Study keeps the previous Low mesh exactly; its High/Low crown
-                # silhouettes differ and the switch still needs visual QA.
+            if crown_model in ("linden_study_r3", "garden_trial", "staked"):
+                # The simplified crown uses the same dimensions and anchor on Low.
                 garden_tree(kit, p, z, r, H, cb, sp, key, lite=True, cards=2, core=True)
             else:
                 _authored_kit_plant(kit, p, z, r, H, cb, sp, key, lite=True)
+            if crown_model == "staked":
+                _tree_stakes(kit, p, z, zf, key)
             if groups is None:
                 groups = _garden_groups(buf, half)
             _emit(buf, kit, groups, half, f"override:{o['id']}:kit", rep, strict=False)
