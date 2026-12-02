@@ -1379,3 +1379,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - PR #24 reguluje kwadrat, romb i B-20. B-022 dotyczy zestawów wyspy EC z wymiarami fotograficznymi. U-4a i szerokości T-1 wymagają porównania z rysunkami, a folia wymaga audytu importera.
 - Następny krok: `rg -n 'FurnitureSign|gain' game/Assets/_Project/World/Import/WorldPbrMaterials.cs` i odczyt rys. 5.3.1 zał. 4 oraz rys. 9.7.1 zał. 1.
+
+## codex-b001-signs-s25 · generator
+
+- Wdrożono U-4a wg rys. 2.4.1(a), szerokość T-1 z napisu, żółte lico i dwuwierszowe Stop. Eksport biblioteki podaje klasyfikację obowiązkowej folii typu 2 importowi, z osobną nastawą nocną WORKING_VALUE.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_signs_pl_audit.py tests/gis/test_b022_signs.py tests/gis/test_gate3_landmarks.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

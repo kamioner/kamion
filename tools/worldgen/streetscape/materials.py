@@ -7,6 +7,8 @@ texture set of the engine material (art-source/world/textures, procedural, see d
 The Blender control renders build equivalent procedural shaders (tools/blender/world/render_control.py).
 """
 
+from .sign_norms import FOIL_TYPE_2_WHITE_RATIO
+
 
 def _set_mean(name, default):
     """Mean linear albedo of a generated texture set (materials_spec.json), so a calibrated set gets tint 1."""
@@ -940,6 +942,7 @@ M["pier_yellow"].update(_underdeck_pier_weather())
 # ADR0120 r2: explicit road-sign assembly recipe; face IDs come from current props metadata.
 M["plate_back"] = {**M["plate_back"], "furniture_sign_fronts": {
     "gain": 800.0,  # uncalibrated display coefficient, WORKING_VALUE
+    "type_2_gain": 800.0 * FOIL_TYPE_2_WHITE_RATIO,  # WORKING_VALUE, ratio of white minima at one test angle
 }}
 
 # ADR0118 r2: material-only road aliases; geometry belongs to roads/ (Claude).

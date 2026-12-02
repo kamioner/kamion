@@ -968,37 +968,37 @@ def d42(end=False):
 
 
 def t1(dist_m, stop=False):
-    """Tabliczka T-1 (rys. 9.7.1): white plate, black frame, the distance in metres (to 10 m, pkt 2.1.3); with
-    stop=True the plate under the A-7 that precedes a B-20 ("Stop" + distance, pkt 3.2.21)."""
-    w, h = _t1_px(stop)
+    """Yellow T-1 or a two-line advance Stop plate (rys. 2.1.3.1, 2.2.8.2 and 9.7.1)."""
+    distance = _t1_distance(dist_m)
+    w_mm, h_mm = SN.t1_size_mm(distance, stop=stop)
+    scale = S / w_mm
+    w, h = S, round(h_mm * scale)
+    r, c = round(SN.T1_R_MM * scale), round(SN.T1_C_MM * scale)
     im = _img(w, h)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=14, fill=BLACK)
-    d.rounded_rectangle([7, 7, w - 8, h - 8], radius=10, fill=WHITE)
-    txt = f"{'Stop ' if stop else ''}{int(round(float(dist_m) / 10.0)) * 10} m"
-    f = _font(int(h * 0.62))
-    tw = d.textlength(txt, font=f)
-    if tw > w - 40:
-        f = _font(int(h * 0.62 * (w - 40) / tw))
-        tw = d.textlength(txt, font=f)
-    bb = d.textbbox((0, 0), txt, font=f)
-    d.text(((w - tw) / 2, (h - (bb[3] - bb[1])) / 2 - bb[1]), txt, font=f, fill=BLACK)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=r, fill=BLACK)
+    d.rounded_rectangle([c, c, w - c - 1, h - c - 1], radius=r - c, fill=YELLOW)
+    layout = _Norm(SN.T1_D_MM / 1000, scale * 1000)
+    if stop:
+        y = (SN.T1_L_MM + SN.T1_D_MM / 2) * scale
+        layout.text(im, (w - layout.text_w("Stop")) / 2, y, "Stop", BLACK)
+    y = (h_mm - SN.T1_L_MM - SN.T1_D_MM / 2) * scale if stop else h / 2
+    gap = SN.T1_G_MM * scale
+    start = (w - layout.text_w(distance) - gap - layout.text_w("m")) / 2
+    end = layout.text(im, start, y, distance, BLACK)
+    layout.text(im, end + gap, y, "m", BLACK)
     return im
 
 
-T1_MM = {False: (650, 250), True: (900, 250)}   # h 250 mm: Tabela 9.7.1 (średnie i małe), SOURCED; width follows the
-                                                # text of rys. 9.7.1 (g + digits + g) - WORKING_VALUE
-
-
-def _t1_px(stop):
-    w_mm, h_mm = T1_MM[bool(stop)]
-    return S, int(round(S * h_mm / w_mm))
+def _t1_distance(dist_m):
+    return str(round(float(dist_m) / 10) * 10)  # pkt 2.1.3, accuracy 10 m
 
 
 def rect_size(code):
     """(width, height) m of a rectangular plate, also for parametric codes (T-1_<m>, T-1S_<m>)."""
-    if code.startswith("T-1S_") or code.startswith("T-1_"):
-        w_mm, h_mm = T1_MM[code.startswith("T-1S_")]
+    if code.startswith(("T-1S_", "T-1_")):
+        kind, distance = code.split("_", 1)
+        w_mm, h_mm = SN.t1_size_mm(_t1_distance(distance), stop=kind == "T-1S")
         return w_mm / 1000.0, h_mm / 1000.0
     return RECT[code]
 

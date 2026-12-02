@@ -71,8 +71,8 @@ GALV = (150, 153, 154)
 BACK = SG.GREY_BACK
 FLUO = (238, 208, 0)          # yellow of warning signs / T plates
 # face code -> (shape, width m, height m). Triangle side 0.9 m and D-1 0.6 m = standards.SIGN_SIZE (medium group,
-# Tabela 1.1 / Tabela 5.1 of Dz.U. 2019 poz. 2311 zał. 1); D-3 0.6 m, U-4a 0.75 x 1.35 m, plates 0.6 x 0.45 m
-# and the street-name plate 1.0 x 0.25 m are WORKING_VALUE read off the photos against the Ø60 mm post.
+# Tabela 1.1 / Tabela 5.1 of Dz.U. 2019 poz. 2311 zał. 1). The generic warning plate and street-name plate
+# dimensions are WORKING_VALUE read off the photos against the Ø60 mm post.
 FACE_DIM = {
     "A-30": ("tri_up", S.SIGN_SIZE["triangle"], S.SIGN_SIZE["triangle"] * math.sqrt(3) / 2),
     # ADR 0160: give-way where a slip merges without an acceleration lane (no OSM give_way node, so the junction rule
@@ -83,7 +83,7 @@ FACE_DIM = {
     "D-6": ("rect", 0.60, 0.60),
     "D-6b": ("rect", 0.60, 0.60),
     "D-6b-panel": ("rect", 0.60, 0.10),   # WORKING_VALUE: blue strip ~1/6 of the square in cm92458760
-    "U-4a": ("rect", 0.75, 1.35),
+    "U-4a": ("rounded_rect", 0.60, 1.20),  # Dz.U. 2019 poz. 2311, zał. 4, rys. 2.4.1(a)
     # ADR 0144: 2-lane F-10 read off Mapillary 482392746429891 (plate 140 x 85 px beside its own posts 12 px wide; with
     # the 60 mm post that is ~0.7 m, a real post of this board is thicker): 0.90 x 0.55 m WORKING_VALUE
     "F-10": ("rect", 0.90, 0.55),
@@ -165,18 +165,14 @@ def draw_face(code, w_px, h_px, text=None):
         d.rectangle([m, m, w_px - m - 1, h_px - m - 1], fill=FLUO)
         _fit_text(d, (m, m, w_px - m, h_px - m), text or "", SG.BLACK, int(h_px * 0.36))
         return im
-    if code == "U-4a":                                   # separating board: red chevrons pointing up on white
-        im = Image.new("RGB", (w_px, h_px), SG.WHITE)
+    if code == "U-4a":                                   # rys. 2.4.1(a): two white chevrons on red
+        im = Image.new("RGB", (w_px, h_px), SG.RED)
         d = ImageDraw.Draw(im)
-        m = int(0.035 * w_px)
-        n, band = 3, h_px / 3.0
-        t = band * 0.42                                  # chevron stroke (vertical thickness)
-        rise = band * 0.50
-        for k in range(n):
-            yb = h_px - k * band - band * 0.04
-            d.polygon([(m, yb), (w_px / 2, yb - rise), (w_px - m, yb), (w_px - m, yb - t), (w_px / 2, yb - rise - t),
-                       (m, yb - t)], fill=SG.RED)
-        d.rectangle([0, 0, w_px - 1, h_px - 1], outline=SG.RED, width=max(2, m // 2))
+        band = h_px / 4
+        for top in (0, 2 * band):
+            d.polygon([(0, top + band), (w_px / 2, top), (w_px - 1, top + band),
+                       (w_px - 1, top + 2 * band), (w_px / 2, top + band), (0, top + 2 * band)],
+                      fill=SG.WHITE)
         return im
     if code == "D-3":                                    # one-way road: white arrow up on blue
         im = Image.new("RGB", (w_px, h_px), SG.WHITE)
@@ -296,6 +292,8 @@ def atlas(parts, post):
     W = int(round(wmax * PX_M)) + SWATCH_PX
     H = sum(int(round(d[4] * PX_M)) for d in dims)
     im = Image.new("RGB", (W, H), BACK)
+    if any(code in SN.FOIL_TYPE_2_FACES for code, *_ in dims):
+        im.info["retroreflective_type"] = 2
     cells, y = [], 0
     for code, text, shape, w, h in dims:
         wp, hp = int(round(w * PX_M)), int(round(h * PX_M))
@@ -321,6 +319,12 @@ def _outline(shape, w, h):
         return [(-w / 2, 0.0), (0.0, h / 2), (w / 2, 0.0), (0.0, -h / 2)]
     if shape == "disc":                                  # ADR 0172: 16-gon, clockwise from the left
         return [(-w / 2 * math.cos(2 * math.pi * k / 16), h / 2 * math.sin(2 * math.pi * k / 16)) for k in range(16)]
+    if shape == "rounded_rect":
+        r = min(0.030, w / 2, h / 2)  # R30, rys. 2.4.1(a)
+        corners = [(-1, 1, math.pi), (1, 1, math.pi / 2), (1, -1, 0), (-1, -1, -math.pi / 2)]
+        return [(sx * (w / 2 - r) + r * math.cos(start - k * math.pi / 4),
+                 sz * (h / 2 - r) + r * math.sin(start - k * math.pi / 4))
+                for sx, sz, start in corners for k in range(3)]
     return [(-w / 2, -h / 2), (-w / 2, h / 2), (w / 2, h / 2), (w / 2, -h / 2)]
 
 
