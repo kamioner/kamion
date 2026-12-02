@@ -975,7 +975,7 @@ def preview_trees(region_id, w, zc, mask, out: Path):
 
 # --------------------------------------------------------------------------------------------
 def _route_graph_step(region_id: str, enabled: bool, log) -> None:
-    """GPS routing graph (KRTG v2) as a build_world step, right after the road export (ADR 0150 / M27):
+    """GPS routing graph (KRTG) as a build_world step, right after the road export (ADR 0150 / M27):
     rebuilds game/Assets/_Project/UI/Resources/CabDisplay/Nav/<region>_route.bytes from roads.graph.json,
     incl. the reachability flags (off-reach components of the directed graph). Disabled by --no-route-graph."""
     if not enabled:

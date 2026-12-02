@@ -521,8 +521,9 @@ namespace Game.Tests
 
         // ------------------------------------------------------------------ lanes (KRTG v2, OSM turn:lanes)
 
-        /// <summary>Serializes a graph to KRTG bytes (v1/v2) the way the Python generator does - for parser tests.</summary>
-        static byte[] SerializeKrtg(RouteGraph g, int version, byte[][] fwdLanes, byte[][] bwdLanes)
+        /// <summary>Serializes a graph to KRTG bytes (v1–v3) the way the Python generator does - for parser tests.</summary>
+        static byte[] SerializeKrtg(RouteGraph g, int version, byte[][] fwdLanes, byte[][] bwdLanes,
+            params (byte kind, int[] path)[] viaWay)
         {
             var ms = new MemoryStream();
             var w = new BinaryWriter(ms, Encoding.UTF8);
@@ -558,12 +559,22 @@ namespace Game.Tests
                     if (b != null) foreach (var m in b) w.Write(m);
                 }
             }
+            if (version == 3)
+            {
+                w.Write((uint)viaWay.Length);
+                foreach (var (kind, path) in viaWay)
+                {
+                    w.Write(kind);
+                    w.Write((ushort)path.Length);
+                    foreach (int d in path) w.Write((uint)d);
+                }
+            }
             w.Flush();
             return ms.ToArray();
         }
 
         [Test]
-        public void Parse_KrtgV2LaneBlocks_V1Empty_V3Rejected()
+        public void Parse_KrtgV2AndV3LaneBlocks_V1Empty_V4Rejected()
         {
             var g = Square(0);
             var fwd = new byte[g.EdgeCount][]; var bwd = new byte[g.EdgeCount][];
@@ -579,7 +590,83 @@ namespace Game.Tests
             Assert.AreEqual(550, Region_().NodeCount, "the committed v1 file still loads");
             var g1 = RouteGraph.Parse(SerializeKrtg(g, 1, fwd, bwd));
             Assert.AreEqual(0, g1.LaneCount(0, false), "v1 file: no lane section");
-            Assert.Throws<System.FormatException>(() => RouteGraph.Parse(SerializeKrtg(g, 3, fwd, bwd)));
+            var g3 = RouteGraph.Parse(SerializeKrtg(g, 3, fwd, bwd, (0, new[] { 0, 2, 4 })));
+            Assert.AreEqual(3, g3.Version);
+            Assert.AreEqual(3, g3.LaneCount(0, false));
+            Assert.Throws<System.FormatException>(() => RouteGraph.Parse(SerializeKrtg(g, 4, fwd, bwd)));
+        }
+
+        static RouteGraph ViaWayGraph()
+        {
+            const byte one = RouteGraph.FlagOneway;
+            return Build(new[]
+            {
+                new Vector2(-200, 0), new Vector2(0, 0), new Vector2(200, 0), new Vector2(400, 0),
+                new Vector2(600, 0), new Vector2(0, -200), new Vector2(-200, -200),
+                new Vector2(200, 200), new Vector2(400, 200),
+            }, new (int, int, byte, string)[]
+            {
+                (0, 1, one, "From"), (2, 1, 0, "Via"), (2, 3, one, "Via"), (3, 4, one, "To"),
+                (1, 5, one, "Loop"), (5, 6, one, "Loop"), (6, 1, one, "Loop"),
+                (2, 7, one, "Via exit"), (3, 8, one, "Other exit"),
+            });
+        }
+
+        [Test]
+        public void ViaWayNo_UsesSecondHistoryOnSameEdge_AndAllowsStartingOnVia()
+        {
+            var raw = ViaWayGraph();
+            var g = RouteGraph.Parse(SerializeKrtg(raw, 3, null, null, (0, new[] { 0, 3, 4, 6 })));
+            var planner = new RoutePlanner(g);
+            var p = RoutePath.For(g);
+            var start = new Vector2(-100, 0);
+            var goal = new Vector2(500, 0);
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(start, 90f, goal, p));
+            CollectionAssert.AreEqual(new[] { 0, 8, 10, 12, 3, 4, 6 }, p.Directed[..p.DirectedCount]);
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(new Vector2(100, 0), 90f, goal, p));
+            CollectionAssert.AreEqual(new[] { 3, 4, 6 }, p.Directed[..p.DirectedCount]);
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(start, 90f, new Vector2(200, 100), p));
+            CollectionAssert.AreEqual(new[] { 0, 3, 14 }, p.Directed[..p.DirectedCount]);
+            GcAllocCounter.AssertZero(() =>
+            {
+                for (int i = 0; i < 10; i++) planner.Plan(start, 90f, goal, p);
+            }, message: "re-planning with via-way history allocates nothing");
+        }
+
+        [Test]
+        public void ViaWayOnly_RejectsEarlyExits_AndAcceptsBothListedContinuations()
+        {
+            var g = RouteGraph.Parse(SerializeKrtg(ViaWayGraph(), 3, null, null,
+                (1, new[] { 0, 3, 4, 6 }), (1, new[] { 0, 3, 4, 16 })));
+            var planner = new RoutePlanner(g);
+            var p = RoutePath.For(g);
+            var start = new Vector2(-100, 0);
+            Assert.AreEqual(PlanStatus.NoPath, planner.Plan(start, 90f, new Vector2(0, -100), p));
+            Assert.AreEqual(PlanStatus.NoPath, planner.Plan(start, 90f, new Vector2(200, 100), p));
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(start, 90f, new Vector2(300, 0), p));
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(start, 90f, new Vector2(500, 0), p));
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(start, 90f, new Vector2(400, 100), p));
+            Assert.AreEqual(PlanStatus.Ok, planner.Plan(new Vector2(100, 0), 90f, new Vector2(200, 100), p));
+        }
+
+        [Test]
+        public void ViaWayNo_ChecksOverlappingShorterBan()
+        {
+            var g = RouteGraph.Parse(SerializeKrtg(ViaWayGraph(), 3, null, null,
+                (0, new[] { 0, 3, 4, 6 }), (0, new[] { 3, 4, 16 })));
+            var planner = new RoutePlanner(g) { RelaxTruckLimits = true };
+            Assert.AreEqual(PlanStatus.NoPath, planner.Plan(new Vector2(-100, 0), 90f, new Vector2(400, 100), RoutePath.For(g)));
+        }
+
+        [Test]
+        public void Parse_KrtgV3RejectsInvalidSequencesAndTruncation()
+        {
+            var g = ViaWayGraph();
+            foreach (var path in new[] { new[] { 0, 3 }, new[] { 0, 3, 18 }, new[] { 1, 3, 4 }, new[] { 0, 2, 4 } })
+                Assert.Throws<System.FormatException>(() => RouteGraph.Parse(SerializeKrtg(g, 3, null, null, (0, path))));
+            var bytes = SerializeKrtg(g, 3, null, null, (0, new[] { 0, 3, 4, 6 }));
+            Assert.Throws<System.FormatException>(() => RouteGraph.Parse(bytes[..^1]));
+            Assert.Throws<System.FormatException>(() => RouteGraph.Parse(SerializeKrtg(g, 3, null, null, (2, new[] { 0, 3, 4 }))));
         }
 
         [Test]
