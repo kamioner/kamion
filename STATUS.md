@@ -1358,3 +1358,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-mistral-p2-s25 · porównanie KRTG i korekta NMT
 - 81/81 KRTG identycznych bajtowo, 26 → 26 sekwencji via-way i 39 → 39 niezmapowanych relacji. Audyt rzeczywistych danych wykrył licznik NumPy nieobsługiwany przez zapis JSON. Zmieniono go na `int` i objęto testem zapisu `terrain.json`.
 - Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-mistral-p2-s25/porownanie.py nmt overrides` i ponowne testy GIS/navgraph.
+## codex-mistral-p2-s25 · porównanie wyjść
+- Mońki przy 32 m: 1005 łącznie → 979 w rdzeniu i 26 w marginesie. R16 i PNG identyczne przy marginesach 0 i 32 m. Wygoda: 7 łańcuchów objętych flagą, 0 różnic w ścinaniu. DW669: 17/17 wayów wykopów ma źródło. Trzy przyszłe kafle z flagą szwu nie mają jeszcze grafów.
+- Następny krok `pwsh -File artifacts/codex-mistral-p2-s25/visual-proba.ps1` po końcowym pytest, następnie oględziny dostępnych PNG i raport końcowy.
