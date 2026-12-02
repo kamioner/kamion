@@ -2,13 +2,30 @@
  "cameras": [
   {
    "fov_deg": 60.0,
+   "id": "route_s0053",
+   "look_at": [
+    -826.266,
+    990.032,
+    127.15
+   ],
+   "note": "driver eye 2.5 m, control route s = 53 m of 321 m (unnamed)",
+   "pos": [
+    -769.504,
+    1009.543,
+    128.608
+   ],
+   "route_s_m": 53.477,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
    "id": "route_s0160",
    "look_at": [
     -928.248,
     957.803,
     127.104
    ],
-   "note": "driver eye 2.5 m, control route s = 160 m of 963 m (unnamed)",
+   "note": "driver eye 2.5 m, control route s = 160 m of 321 m (unnamed)",
    "pos": [
     -871.534,
     977.452,
@@ -19,36 +36,19 @@
   },
   {
    "fov_deg": 60.0,
-   "id": "route_s0481",
+   "id": "route_s0267",
    "look_at": [
-    -813.818,
-    993.937,
-    127.127
+    -1024.0,
+    927.507,
+    127.39
    ],
-   "note": "driver eye 2.5 m, control route s = 481 m of 963 m (unnamed)",
+   "note": "driver eye 2.5 m, control route s = 267 m of 321 m (unnamed)",
    "pos": [
-    -870.553,
-    974.354,
-    128.343
+    -973.505,
+    945.188,
+    128.645
    ],
-   "route_s_m": 481.29,
-   "type": "persp"
-  },
-  {
-   "fov_deg": 60.0,
-   "id": "route_s0802",
-   "look_at": [
-    -928.248,
-    957.803,
-    127.104
-   ],
-   "note": "driver eye 2.5 m, control route s = 802 m of 963 m (unnamed)",
-   "pos": [
-    -871.534,
-    977.452,
-    128.343
-   ],
-   "route_s_m": 802.151,
+   "route_s_m": 267.384,
    "type": "persp"
   },
   {

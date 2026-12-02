@@ -20,7 +20,7 @@
  "inputs_sha256": {
   "overrides.yaml": "5e34d09cb1bb1b17f82f46587d7c93374689132cd7d49b35a6a9e9182e5f943b",
   "roads.graph.json": "a79b0c8dd832e52b93b9d0f7baf801bb8c6d634a8ca6ff6dfc9bfeb86e0b9b14",
-  "route_start.json": "cd42aebb246b8a470e8512cc8650370f4756a52edaa1b2d288fdf2d6791f3b93",
+  "route_start.json": "3d45a04efc837540d916b2645d6db27f10230ad379caf9b051e0c0ba08c0092b",
   "tools/worldgen/roads/__init__.py": "0c26fa3038394a956286b47576ce1d6a0725f8dc0a2e7682901a055d264a6e40",
   "tools/worldgen/roads/aprons.py": "c56504b4c5d673419f802d357511e1495a3292027811e4b27cb72c4a3a813f03",
   "tools/worldgen/roads/authored_paint.py": "cfa394a6e9c34275a8e07176ac76336a035d50acd959c11a530b55ab1508451e",
@@ -114,22 +114,6 @@
   }
  ],
  "route_node_arms": [
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "Bw204689506:3426400003-258050418:0s",
-   "osm_degree": null,
-   "osm_way": 204689506,
-   "skipped": "tile_boundary"
-  },
-  {
-   "gen_arms_at_node": null,
-   "junction": null,
-   "node": "Bw204689506:3426400003-258050418:0e",
-   "osm_degree": null,
-   "osm_way": 204689506,
-   "skipped": "tile_boundary"
-  },
   {
    "gen_arms_at_node": null,
    "junction": null,

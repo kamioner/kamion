@@ -6178,7 +6178,7 @@
  ],
  "far_field": {
   "High": {
-   "bytes": 6686864,
+   "bytes": 6684008,
    "file": "Data/raw/derived/dw678-06/world/far_field.glb",
    "power_lod": {
     "pylons": 45,
@@ -6206,12 +6206,12 @@
     },
     "far_south": {
      "by_material": {
-      "far_field_buildings": 2908,
+      "far_field_buildings": 2880,
       "forest_edge_mixed_far_atlas": 19804
      },
      "submeshes": 2,
-     "triangles": 22712,
-     "vertices": 33872
+     "triangles": 22684,
+     "vertices": 33816
     },
     "far_west": {
      "by_material": {
@@ -6223,7 +6223,7 @@
      "vertices": 19328
     }
    },
-   "sha256": "1c078a5d1078b5804761c2c386c33d343a04ef74d0e35788db21ad6f61fd97c7",
+   "sha256": "cfd9e2f95b8b40dd4a545c6187e0ea6c82401a9dd9da87df845fd371b22bc780",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -6232,11 +6232,11 @@
     "submeshes": 1,
     "triangles": 60
    },
-   "total_triangles": 97001,
-   "total_vertices": 146543
+   "total_triangles": 96973,
+   "total_vertices": 146487
   },
   "Low": {
-   "bytes": 578812,
+   "bytes": 577720,
    "file": "Data/raw/derived/dw678-06/world/far_field.low.glb",
    "power_lod": {
     "pylons": 29,
@@ -6264,12 +6264,12 @@
     },
     "far_south": {
      "by_material": {
-      "far_field_buildings": 564,
+      "far_field_buildings": 550,
       "forest_edge_mixed_far_atlas": 1950
      },
      "submeshes": 2,
-     "triangles": 2514,
-     "vertices": 3688
+     "triangles": 2500,
+     "vertices": 3660
     },
     "far_west": {
      "by_material": {
@@ -6281,7 +6281,7 @@
      "vertices": 2177
     }
    },
-   "sha256": "7fb75ccd209938f8f349c26410c97fc845f32fcf7d951ffbfe7886cc01a622fb",
+   "sha256": "b3002894148263b0d4aeeadf36b7b8fc0369a25304d18d4ede4633d1be07c236",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -6290,8 +6290,8 @@
     "submeshes": 1,
     "triangles": 40
    },
-   "total_triangles": 10704,
-   "total_vertices": 15168
+   "total_triangles": 10690,
+   "total_vertices": 15140
   }
  },
  "field_crops": {
