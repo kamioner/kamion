@@ -40,6 +40,11 @@ Deski, lisice i listwy w materiale ściany biorą **jeden rząd desek** zestawu 
 Reguła wyboru domu drewnianego bez zmian (nadpisanie `typology: dom_drewniany` / ściana `wood_planks*`, albo reguła
 obrysu). OSM `building:material` nie trafia do `buildings.geojson` — otwarte (build_region).
 
+**Aktualizacja B-011 (s25).** Dom drewniany wymaga autorskiego wpisu dla budynku w `overrides.yaml` z
+`typology: dom_drewniany` lub `wall_material: wood_planks*`. Usunięto losowanie deskowania domów z obrysu.
+Jawny wpis Domu Klattów nadal wybiera deskowanie. Reguła deskowania budynków gospodarczych należy do
+`rural_outbuildings` z ADR 0238.
+
 ### 2. Powtarzalność desek (P1-2)
 - Ściana dzielona lisicami na **przebiegi krótsze niż kafel** (6,0 m); każdy przebieg i szczyt ma własną fazę UV
   (`wood_phase`: dowolne przesunięcie wzdłuż desek, całe rzędy desek w poprzek — rzędy sąsiednich przebiegów zostają na

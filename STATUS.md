@@ -1298,3 +1298,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - ADR 0238 wdraża dachy z OSM i reguł oraz paletę bloków ESTIMATED. Reguła 12% w ADR 0295 nadal dodaje drewniane domy bez wpisu autorskiego.
 - Następny krok: `rg -n 'wooden =|dom_drewniany' tools/worldgen/streetscape/buildings_mesh.py tests/gis` i ograniczenie wyboru do jawnych wpisów.
+
+## codex-b011-roofs-s25 · generator
+
+- Domy dostają deskowanie przez jawne `typology: dom_drewniany` lub `wall_material: wood_planks*`. Kod i ADR 0295 zaktualizowane; 4 przypadki regresji przeszły.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_typology_0238.py` oraz pomiar przed/po i lista redo.

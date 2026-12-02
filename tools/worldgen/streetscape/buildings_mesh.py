@@ -2150,12 +2150,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             docks = hero_h["docks"] if hero_h else docks_for(b, poly, yard_union, b["ovr"] if hero else None, zsample)
             all_docks += docks
         storeys, sh, zbase = storey_plan(typ, h, p, sub)
-        wooden = typ == "house" and storeys == 1 and poly.area < 120 and FK.hfloat(key, "wood") < 0.12
-        if typ == "house" and (b["ovr"].get("typology") or b["ovr"].get("wall_material")):
-            # authored (knyszyn-look-s23): `typology: dom_drewniany` or a boarding wall = wooden; any other authored
-            # house subtype / wall = not wooden, whatever the footprint rule says
-            wooden = (b["ovr"].get("typology") == "dom_drewniany"
-                      or str(b["ovr"].get("wall_material", "")).startswith("wood_planks"))
+        # B-011: a Podlasie wooden house requires an explicit building override.
+        wooden = typ == "house" and (b["ovr"].get("typology") == "dom_drewniany"
+                                    or str(b["ovr"].get("wall_material", "")).startswith("wood_planks"))
         if rural_shed and str(wall).startswith("wood_planks"):
             wooden = True                    # ADR 0238 d. props-fix-s24: boarded outbuilding uses the board-wall generator
         if wooden and not rural_shed:
