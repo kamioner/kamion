@@ -1541,3 +1541,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · potwierdź kontrakt zacieków
 - Ponowienie testu po aktualizacji listy materiałów: 1/1 PASS. Pełny przebieg zarejestrował wcześniejszą wersję asercji.
 - Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30
+
+## codex-gen-integration2-s25 · uzgodnij test zacieków z późniejszym main
+- Przyjęto identyczną asercję ogólną jak na e5be1c993, a wartość 1,65 sprawdzono w istniejącym teście Radul. Ponowienie 5/5 PASS. Kolejność sześciu scaleń zachowana.
+- Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30

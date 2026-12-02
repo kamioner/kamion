@@ -71,6 +71,8 @@ def test_radule_override_replaces_only_the_render_mesh(site, monkeypatch):
 
 def test_radule_shipping_lods(site):
     _, _, _, glb, meta = site
+    assert M["radule_lime"]["runoff"] is True
+    assert M["radule_lime"]["runoff_strength"] == 1.65
     dims = json.loads((glb.parent / "dims.json").read_text())["authored_overrides"]
     raw = glb.read_bytes()
     magic, version, file_size, header_len, kind = struct.unpack_from("<4sIIII", raw)
