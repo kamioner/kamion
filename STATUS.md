@@ -1382,3 +1382,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `git diff --check 740699dde` i zapisać WYNIKI.md z instrukcją kontroli po imporcie.
 - Krok 3. PASS offline po audycie B-016. Zapisano WYNIKI.md oraz 12 obejrzanych zestawień w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b016-towerlod-s25/`. Kod i generowane kafle pozostawiono na stanie bazowym.
 - Następny krok dla lidera po redo rundy 2 (region `bialystok-industrial-c`, chunk `6_6`): `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b016-towerlod-s25/UNITY-QA.md`.
+
+## codex-b006-putry-s25
+- Audyt 35aab8df5, ADR 0139/0162/0236 i recenzji P7: bramownica A i portal N/C mają układ z 2024. Wysięgnik B nadal jest aktywny jako `andersa-putry-cantilever-p37` (zgodne klucze zdjęć 2018/2020).
+- Następny krok: `rg -n 'cantilever-p37|drop_rule_diagrams_near_gantries' Data/Regions/bialystok-industrial-c/overrides.yaml tests/gis tools/worldgen`, potem usunąć wpis p37 i sprawdzić wpływ na diagramy regułowe.
