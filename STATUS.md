@@ -1247,3 +1247,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap8-plan-s25 · pełne pobranie
 - Wspólny cache GUGiK ma 104 zweryfikowane pliki z SHA-256. Dla tej fali pobrano 94 pliki (3 474 069 744 B), wykorzystano 10 plików z wcześniejszego cache (379 291 075 B). Zapisano arkusze i paczki czterech powiatów.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_inputs Data/Plans/d67-etap8 --write` i audyt rastrów.
+
+## codex-etap8-plan-s25 · indeksy offline
+- Weryfikacja plików przez `wave_inputs --write` zakończona. Zapisano 69 indeksów i manifestów regionalnych dla 23 kafli. Cztery wejścia PowerShell przeszły `-WhatIf`. Obejrzano mapę oraz archiwalne PNG kotwicy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap8/odbior.py --raster` i zapis pokrycia.
