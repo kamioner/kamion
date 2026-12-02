@@ -1259,3 +1259,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap8-plan-s25 · graf i starty
 - Audyt klipu produkcyjnego OSM: 44/46 → 46/46 ścieżek S8 po dobraniu właściwych węzłów terminalowych. Największe przypięcie 0,615 mm. Zgodność 37 wystąpień relacji zakazów. Tor 672037204 w 16/17/18. Kafle 17/19/21 tylko do przejazdu według progu ADR 0231.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_d67_etap8.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-etap8-plan-s25 · rejestracja etapu
+- Szersza regresja miała jeden błąd testu katalogu, który zakładał 96 wpisów. Rozszerzono go o 23 kafle i grupę S8 etapu 8 oraz test rejestracji z wymaganymi scenami i trasą. Przypadek zaliczony po korekcie.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py tests/gis/test_d67_etap8.py` i sprawdzenie pełnego logu regresji.
