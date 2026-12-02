@@ -489,6 +489,11 @@ links:
     destination: dw678-to-krywlany
     start_epsg2180: [772142.395, 584959.0]
     end_epsg2180: [772875.0, 585649.547]
+    # OSM w624108582: prawy pas slight_right, korytarz DW678 prowadzi prosto.
+    swing:
+      - near_epsg2180: [772875.0, 585649.547]
+        left_m: 3.625
+        half_m: 60
     cut_at_tile: true
   - id: dw678-03-to-krywlany
     tile: dw678-03

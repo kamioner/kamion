@@ -1223,3 +1223,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-tiles-check-s25 · początek w Krywlanach
 - Oba etapy zaakceptowały pierwszą wersję linków. Dopasowano dwa końce w Krywlanach do punktu pomiaru etapu 2. Próby pojedynczych linków dały 1036,69 i 1043,83 m po DW678.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.streaming.route_links --out artifacts/codex-w20-tiles-check-s25/after-route-links.json, potem sprawdź etapy 1 i 2.
+
+## codex-w20-tiles-check-s25 · pas na powrocie
+- OSM w624108582 ma prawy pas slight_right. Korekta linku dw678-04 o 3,625 m sprowadza wyjście na pas na wprost. Odstęp po przycięciu przed dopasowaniem głowy spadł z 4,447 do 0,124 m.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.streaming.route_links --out artifacts/codex-w20-tiles-check-s25/final-route-links.json, potem check-corridors.py i audyt korytarzy.
