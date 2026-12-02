@@ -91,9 +91,12 @@ def test_registered_definitions_match_prg_rings_and_osm_window():
         }
         if tile == ANCHOR:
             continue
+        assert all(box(*reg.bbox).intersection(box(*other.bbox)).area == 0
+                   for other in REGIONS.values() if other.id != tile)
         folder = REGION_DIR / tile
         definition = yaml.safe_load((folder / "region.yaml").read_text(encoding="utf-8"))
-        assert definition["definition_only"]
+        if not (folder / "roads.graph.json").exists():
+            assert definition["definition_only"]
         assert tuple(definition["bbox"][k] for k in ("xmin", "ymin", "xmax", "ymax")) == reg.bbox
         assert reg.powiaty == powiaty.powiaty_for_bbox(reg.bbox)
         assert source_pins(tile)["nmt_year"] == "2025"
@@ -135,6 +138,7 @@ def test_route_links_draft_accounts_for_each_visit():
 
 def test_cache_pins_and_mask_inventory():
     pins = rows("cache.csv")
+    assert len({(p["manifest"], p["godlo"], p["local_path"]) for p in pins}) == len(pins)
     manifests = {p["manifest"]: json_doc(MANIFESTS / f"{p['manifest']}.json") for p in pins}
     for pin in pins:
         entry = manifests[pin["manifest"]]["files"]
@@ -145,5 +149,11 @@ def test_cache_pins_and_mask_inventory():
         gods = {r["godło_1_5000"] for r in sheets}
         assert len(gods) == 41
         assert gods == {r["godlo"] for r in pins if r["manifest"].startswith(f"gugik-{product.lower()}-")}
-    assert len(rows("pokrycie.csv")) == 21
-    assert all(r["NMT_NoData_rdzen"] == r["ORTO_NoData_rdzen"] == "0" for r in rows("pokrycie.csv"))
+    county_manifests = {f"gugik-{r['paczka']}-{r['teryt']}" for r in rows("paczki-powiatowe.csv")}
+    assert {(p["manifest"], p["local_path"]) for p in pins if p["manifest"] in county_manifests} == {
+        (ident, r["local_path"]) for ident in county_manifests
+        for r in json_doc(MANIFESTS / f"{ident}.json")["files"]
+    }
+    coverage = rows("pokrycie.csv")
+    assert [r["region"] for r in coverage] == [r["tile"] for r in rows("queue.csv")]
+    assert all(r["NMT_NoData_rdzen"] == r["ORTO_NoData_rdzen"] == "0" for r in coverage)

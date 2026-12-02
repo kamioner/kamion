@@ -1232,3 +1232,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - WIP · Wznowiono odbiór fali 27. Zapisano manifest 41 arkuszy NMT i audyt obu portali kotwicy do dk8-wasilkow-02 (odstęp osi 0 m w zapisanych grafach). Transfer ortofoto wznawia się z istniejących TIFF.
 - Następny krok: & $wgpy -u Data/Plans/d67-etap9/pozyskaj.py $d
+
+- WIP · Usunięto zależność renderu pilota od starego grafu streamingu. pilot-qa generuje aktualny graf i przywraca poprzedni po renderze. Rozszerzono test planu o kolizje definicji, kompletność paczek i zgodność masek z kolejką. Siedem wejść fali przeszło -WhatIf.
+- Następny krok: & $wgpy -m tools.worldgen.wave_inputs Data/Plans/d67-etap9 --write
