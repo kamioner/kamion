@@ -1235,3 +1235,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-wt-ext-drive-s25 · odbiór
 - Próby C:/D:/E: PASS. Cztery bramki GIS dały 69 PASS w 108,78 s. Obejrzano cztery archiwalne kadry High clear/overcast przed i po fali 19. Świeży WorldC ma status UNVERIFIED, ponieważ scena nie jest dostępna w tym worktree.
 - Następny krok lidera po integracji: `$env:KAMION_WT_DRIVE = 'E'` przed `pwsh scripts/cli-jobs/start-job.ps1 -Name <nazwa> -Tool codex`. Dowody w `artifacts/codex-wt-ext-drive-s25/WYNIKI.md`.
+
+## codex-frame-budget-s25 · wznowienie i baza
+- Gałąź była czysta na 1a93accc5, bez wcześniejszego wpisu zadania. Odtworzono cztery wskazane klatki z raportów JSON. Dwa miejskie kafle DW669 mają 2192 i 2097 budynków, a klasyfikator przypisuje im profil wiejski. Przeczytano ADR 0221, 0269 i 0282 oraz raporty kukurydzy i murów.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-frame-budget-s25/pomiar.py` po przygotowaniu odczytu GLB i danych kamer.
