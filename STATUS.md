@@ -1238,3 +1238,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - WIP · Powtórne wygenerowanie planu zachowało definicje. Dodano strażnik przed nadpisaniem zbudowanych kafli, odsyłacze licencyjne i test obu kierunków dojazdu DK8 w zapisanych grafach. Geometria 5/5, preflight obu istniejących kafli DK8 zaliczony.
 - Następny krok: & $wgpy Data/Plans/d67-etap9/kotwica.py $d --z-cache
+
+- WIP · Zweryfikowano SHA 91 wejść i zapisano 63 indeksy offline. W obu przebiegach pobrano 76 arkuszy (2 947 705 118 B), użyto ponownie 6 arkuszy i 9 paczek. Na 2049 próbkach szwu kotwicy 0 NoData, maks. delta 0,267 mm. Obejrzano mapę i ortofoto wiaduktu.
+- Następny krok po zapisie pokrycie.csv: & $wgpy -m pytest -q tests/gis/test_d67_etap9.py

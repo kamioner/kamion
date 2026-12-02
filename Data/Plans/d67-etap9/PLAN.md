@@ -7,6 +7,7 @@ Fala 27 obejmuje obecną DK19 w przypiętym PBF `podlaskie-261108.osm.pbf`. Pomi
 - [Kolejka](queue.csv) zawiera `dk19-sokolka-01…21`. Kotwica jest w `d67-full`. [Obwiednie](obwiednie.csv) podają bbox i pierścień ±4200 m każdego regionu. Łącznie 22 komórki, po 22 wizyty w każdą stronę, bez powtórnej wizyty w jednym przejeździe.
 - Pilotaż to `01–03` z kotwicą. Po odbiorze pilota kolejka przechodzi przez Czarną Białostocką w `09`, Sokołdę w `13`, Kamionkę w `15` i kończy się w Sokółce w `21`. Etykiety `02`, `18` i `20` wyłączają samodzielny start według progu 450 m z ADR 0231. Pomiar w obu kierunkach wynosi odpowiednio 291,38/269,34 m, 199,71/199,71 m i 99,05/99,05 m.
 - Wschodni węzeł kotwicy `Bw703484277:2181277825-9429481778:0e` leży 0,000021 m od przecięcia osi. Zapisany R16 zgodny z SHA-256 ma 0 brakujących próbek, a rzędna gruntu na szwie wynosi 123,323 m. Celem odbioru jest między innymi drugie przecięcie wschodniej granicy w grafie kotwicy, way `305194000`, oraz otwieranie tylko rzeczywiście podłączonych wylotów.
+- Porównanie całej krawędzi wschodniej kotwicy z NMT kafla `01` dało 2049 wspólnych próbek, 0 NoData i maks. różnicę 0,267 mm. W punkcie DK19 różnica wynosi −0,105 mm. Wynik dotyczy surowego gruntu. Przy odbiorze trzeba porównać docelowe rzędne jezdni po wpasowaniu.
 - [Przejazd](przejazd.csv) dokumentuje oś propozycji. [Szkic linków](route_links.WORKING_VALUE.yaml) prowadzi dalej przez rozdział DK8/DK19 w kotwicy aż do południowej granicy z `dk8-wasilkow-02`. Zapisany graf dał 3110,717 m od portalu DK8 do szwu z `01` i 3740,878 m w drugą stronę. Przejazdy przez węzeł `1154987355` są zgodne odpowiednio z relacjami OSM `3598661` i `9256199`. Oba korytarze mają odrębne listy `paths`. Po eksporcie linii jazdy trzeba dopasować portale na obu kierunkach DK8 i zachować dotychczasową trasę DK8 w katalogu.
 
 ## Szwy, wiadukt, tory
@@ -18,7 +19,7 @@ Fala 27 obejmuje obecną DK19 w przypiętym PBF `podlaskie-261108.osm.pbf`. Pomi
 
 ## Dane i kolejność wykonania
 
-- [Arkusze](arkusze.csv) obejmują rdzeń i margines 32 m (`WORKING_VALUE`). Przypięto NMT 1 m EVRF2007 z 2025 r. jak w kotwicy oraz ortofoto RGB 0,25 m. [Pokrycie](pokrycie.csv) rozróżnia pomiar powierzchni z indeksu WFS i rzeczywiste maski. [Cache](cache.csv) wiąże pliki z manifestem, ścieżką i SHA-256.
+- [Arkusze](arkusze.csv) obejmują rdzeń i margines 32 m (`WORKING_VALUE`). Przypięto 41 arkuszy NMT 1 m EVRF2007 z 2025 r. jak w kotwicy oraz 41 arkuszy ortofoto RGB 0,25 m z 2024 r. [Pokrycie](pokrycie.csv) rozróżnia pomiar powierzchni z indeksu WFS i rzeczywiste maski. [Cache](cache.csv) wiąże pliki z manifestem, ścieżką i SHA-256.
 - [Paczki powiatowe](paczki-powiatowe.csv) obejmują BDOT10k GPKG, LoD1 2024 i LoD2 2017 z 2002, 2011 oraz 2061. Powiat 2061 dotyczy pierścieni kotwicy i pobliskich kafli. Przy Sokółce pierścień przekracza dawną granicę PRG na E 800000. Obszar uzupełnia oficjalny WFS PRG z własnym manifestem, zachowując istniejący wycinek dla pozostałych fal. Zasięg OSM rozszerzono na wschód do 23,65°E, z kluczem cache zależnym od bbox.
 - [Procedura fali 27](../../../artifacts/regen-wave-27-s25/README.md) prowadzi od preflightu przez pilotaż do odbioru High clear i overcast, kontroli nawigacji, szwów i budżetów. Przy wprowadzaniu ręcznych korekt zapisać je jako `authored_overrides`.
 
@@ -33,5 +34,6 @@ $d = 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap9-plan-s25'
 & $wgpy -m tools.worldgen.navgraph.build_stage_restrictions --pbf Data/raw/osm/podlaskie-261108.osm.pbf --stages 9
 & $wgpy Data/Plans/d67-etap9/pozyskaj.py $d
 & $wgpy -m tools.worldgen.wave_inputs Data/Plans/d67-etap9 --write
-& $wgpy Data/Plans/d67-etap9/mapa.py $d
+& $wgpy Data/Plans/d67-etap9/kotwica.py $d --z-cache
+& $wgpy Data/Plans/d67-etap9/mapa.py $d --ortofoto
 ```
