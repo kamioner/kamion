@@ -1231,3 +1231,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-tiles-check-s25 · szwy i KNAV
 - Po zmianie audyt szwów offline: 16 szwów, 127 przecięć, 0 FAIL, 45 wierszy przejść. KNAV 13/13, prawidłowe nagłówki. Gotowy patch siedmiu plików do worktree fali.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/regen-wave-20-s25/check-corridors.py --links artifacts/codex-w20-tiles-check-s25/final-route-links.json, potem skopiuj WYNIKI.md i dowody.
+
+## codex-w20-tiles-check-s25 · przekazanie
+- Final offline: etapy 1 i 2 OK, DW678 14+14 połączeń, maksimum 0,070 m do Łupianki i 0,482 m do Krywlan. Szwy 0 FAIL, testy 84/84. Raport i zweryfikowany patch w głównym katalogu dowodów.
+- Następny krok lidera po zakończeniu bieżącego procesu fali i zabezpieczeniu bazy VQA: git apply --3way C:/Users/matma/Documents/Claude/kamion/artifacts/codex-w20-tiles-check-s25/dw678-wave20.patch, potem prepare i chain według WYNIKI.md.
