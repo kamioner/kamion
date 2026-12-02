@@ -1255,3 +1255,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-route-height-s25 · zasięg redo
 - Skan 68 regionów w D94 potwierdził zmianę szerokości tylko na przecięciu w536432108. Półszerokości 4,752359 / 4,750000 m przechodzą w 4,751180 / 4,751180 m. Redo: s8-08, s8-11, s8-12.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-route-height-s25/profile-after.py` z PYTHONPATH tools/worldgen, a potem test linków na dostępnych GLB.
+
+## codex-route-height-s25 · profil po korekcie
+- Pomiar w pamięci na NMT po czyszczeniu potwierdził 2,45503 → 0,00040 m różnicy rzędnych i 4,34 → 1,84% maksymalnego spadku łańcucha s8-08. Dowód w profile-after.log.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous` na dostępnych GLB.
