@@ -20,7 +20,7 @@ Dane map, dróg, nazw ulic i budynków: © OpenStreetMap contributors.
 Gra zawiera informacje z bazy OpenStreetMap, udostępnione na licencji Open Database License (ODbL) 1.0.
 www.openstreetmap.org/copyright · opendatacommons.org/licenses/odbl/1-0/
 Źródło danych etapów D67: wycinek Geofabrik z 8 listopada 2026 r.
-Baza nawigacji wydania Windows (ODbL 1.0) jest dostępna w pliku kamion-nav-odbl.zip dołączonym do paczki wydania.
+Baza nawigacji wydania Windows (ODbL 1.0) jest dostępna w pliku kamion-nav-odbl.zip obok Kamion.exe w paczce wydania.
 
 **Główny Urząd Geodezji i Kartografii**
 Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl) — numeryczny model terenu (NMT), ortofotomapa (pomiary), Baza Danych Obiektów Topograficznych BDOT10k.

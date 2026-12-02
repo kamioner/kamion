@@ -32,6 +32,12 @@ PRG dostarcza granice do selekcji powiatów. W etapie 3 uwzględniono wycinek Gr
 
 Build #12 obejmuje etapy 1 i 2 oraz bazę `d67-full`. `THIRD_PARTY_NOTICES.txt` jest generowany z tekstu ekranu „Informacje” w migawce buildu. Wariant B decyzji właściciela z 29.11.2026 umieszcza `kamion-nav-odbl.zip` obok EXE. Zakres bazy pochodnej, dane mieszane i warunki dostępu podlegają odbiorowi dla hashy konkretnego wydania. [Zakres #12](owner/BUILD-12.md) · [Odbiór ODbL](owner/ODBL-PRZEGLAD.md)
 
+| Materiał dla właściciela | Pochodzenie i atrybucja |
+|---|---|
+| `docs/owner/nowe-drogi.png` | Projektowy schemat obwiedni kafli z grafu regionów i kolejek etapów 1–6. Generator `artifacts/codex-owner-roads-doc-s25/mapa.py`. |
+| `docs/owner/kolejne-drogi.png` | Mapa etapów 7–9 z planów i lokalnego PBF. © OpenStreetMap contributors, ODbL 1.0, podpis na mapie. Generator `Data/Plans/d67-etap7-propozycje/mapa.py`. |
+| `docs/owner/stan-01-12/dw669-starosielce.png`, `docs/owner/stan-01-12/dw669-wiadukt.png`, `docs/owner/stan-01-12/dw671-jezewo.png`, `docs/owner/stan-01-12/s8-zachod.png` | Kadry kontrolne projektu z fali 19. Wykorzystują dane © OpenStreetMap contributors (ODbL 1.0) oraz dane Głównego Urzędu Geodezji i Kartografii (Geoportal). [Atrybucja przy kadrach](owner/STAN-01-12.md) |
+
 Zbiory pobrane 2026-11-09 przez `tools/worldgen/ingest.py --region bialystok-industrial-c`. Surowe pliki leżą w `Data/raw/gugik/` (poza gitem). Pełna lista plików z SHA256, datą pobrania, arkuszem i datą aktualności jest w manifestach. Tabela nie powtarza SHA256 plików, bo są ich dziesiątki: autorytatywne są manifesty JSON. Dostępność i źródła zasad licencyjnych: `docs/map-decisions.md` (sekcja „Dane GUGiK”).
 
 | ID (manifest) | Zbiór | URL | Pliki / rozmiar | Licencja | Atrybucja | W gicie? | Użycie |

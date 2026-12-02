@@ -1259,3 +1259,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-licenses-etap-s25 · rejestr i pakowanie
 - Indeks etapów obejmuje 248 manifestów, w tym przypięte źródła offline, dane powiatowe, PRG i NMPT. Zaktualizowano ekran, źródła Radul i instrukcję ODbL. Sprawdzono SHA-256 lokalnego PBF oraz bbox i czas replikacji z nagłówka.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/licenses/tests tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz `package-windows.py --dry-run` na fiksturze z migawką.
+
+## codex-licenses-etap-s25 · szerszy audyt
+- Pełny przebieg wykrył sześć ilustracji właściciela bez wpisu. Dodano ich udokumentowane pochodzenie i podpis źródeł pod kadrami fali 19. Ponowne zliczenie skryptem daje 249 manifestów, w tym 166 offline, oraz 630 wierszy cache.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/licenses/tests tests/dist` oraz dry-run pakowania z migawką.
