@@ -303,8 +303,10 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     PT.osm_hedges(w.buf, src, origin, roads_poly, zground, rep)
 
     # furniture
+    has_signals = any(j.signalized for j in w.junctions) or any(o.get("kind") == G3.KIND_SIGNAL for o in overrides)
+    signal_road = FU.SurfaceTop([p for p in road_parts if p.mat.startswith("road_")]) if has_signals else None
     pl = FU.Placer(zsurf, zground_col, surf=FU.SurfaceTop(w.buf.parts),
-                   col=FU.SurfaceTop(w.buf.parts, collision=True), zvis=zground)
+                   col=FU.SurfaceTop(w.buf.parts, collision=True), zvis=zground, road_surface=signal_road)
     codes, boards = set(), {}
     frep = {}
     graph = json.loads((pipeline.REGIONS / rid / "roads.graph.json").read_text(encoding="utf-8"))

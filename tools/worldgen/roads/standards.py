@@ -318,8 +318,11 @@ LAMP = {"GP": {"h": 11.0, "spacing": 36.0, "bracket": 1.5},
 LAMP_OFFSET = 0.80          # WORKING_VALUE: column axis behind the kerb face (skrajnia >= 0.5 m)
 # Traffic signals: S-1 three-aspect heads, Ø300 mm lenses (załącznik nr 3 of the 2003 regulation).
 # Placement -> WORKING_VALUE until read.
-SIGNAL_POLE_H = 4.0         # WORKING_VALUE
-SIGNAL_MAST_H = 6.8         # WORKING_VALUE: cantilever mast, head >= 5.0 m over the carriageway
+SIGNAL_POLE_H = 4.3         # B-008 WORKING_VALUE: HY pole, P9 Wrocław proxy
+SIGNAL_MAST_H = 7.5         # B-008 WORKING_VALUE: nominal cantilever mast, adjusted for road elevation
+SIGNAL_ARM_DROP_M = 0.40                    # arm axis below the nominal mast height
+SIGNAL_HEAD_CENTER_H = SIGNAL_MAST_H - 1.25  # nominal centre below the arm (ADR 0172 mounting offset)
+SIGNAL_HEAD_CLEARANCE_M = 5.50               # B-008 design target for the lower edge (P9 proxy)
 SIGNAL_CANTILEVER_LANES = 2 # WORKING_VALUE: approaches with >= 2 lanes get a cantilever head (ADR 0069: Mapillary
                             # p42 / p45 / p47 show curved mast arms over the 2-lane entries of Rondo Putry; was 3)
 SIGNAL_MAST_BEND_R = 1.5    # WORKING_VALUE: bend radius of the mast arm, read off p42 against the 0.36 m head
@@ -463,7 +466,8 @@ def surface_material(chain, sec):
 # ADR 0162: power_pole 10 -> 12 m = the one height of props.power_pole (mesh, wires and this check; UNVERIFIED series).
 GROUND_PROP_H = {"signal_mast": SIGNAL_MAST_H, "signal_pole": SIGNAL_POLE_H, "sign_post": 3.6, "power_pole": 12.0,
                  "pylon": 30.0, "bollard": 1.0, "bus_shelter": 2.8, "bench": 0.9, "waste_bin": 1.0,
-                 "street_cabinet": 1.4, "gantry_footing": 1.0}
+                 "street_cabinet_gas": 0.60, "street_cabinet_telecom": 1.523, "street_cabinet": 1.4,
+                 "fire_hydrant": 0.65, "bike_rack": 0.80, "gantry_footing": 1.0}
 
 
 def ground_prop_height(proto: str) -> float:

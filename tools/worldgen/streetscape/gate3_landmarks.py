@@ -511,9 +511,7 @@ def _signals(pl, overrides, rep, carriage, islands):
                                     f"{sorted(S.SIGNAL_MAST_ARMS.values())}, heads between the bend and the tip)")
                 continue
             arm = _bearing_vec(o["arm_bearing_deg"])
-            z = pl.add(proto, p, PP_yaw(arm), src=src, **zkw)
-            for d in heads:
-                pl.add(f"signal_head_{lit}", p + arm * d, PP_yaw(face), z=z + S.SIGNAL_MAST_H - 1.25, src=src)
+            z = pl.add_signal_mast(proto, p, arm, face, [p + arm * d for d in heads], lit, src, **zkw)
         else:
             z = pl.add("signal_pole", p, PP_yaw(face), src=src, **zkw)
         if o.get("pole_head", True) or not mast:

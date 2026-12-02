@@ -31,6 +31,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from functools import lru_cache
 import os
 
 import numpy as np
@@ -134,11 +135,12 @@ FOOT_R = {"lamp_arc_": 0.28, "lamp_old_concrete_": 0.15, "lamp_old_steel_": 0.20
 
 
 class Placer:
-    def __init__(self, zsurf, zground=None, surf=None, col=None, zvis=None):
+    def __init__(self, zsurf, zground=None, surf=None, col=None, zvis=None, road_surface=None):
         self.col = col                  # SurfaceTop of the collision surfaces (coarser: may lie under the visual top)
         self.zground = zground          # conformed terrain / 4 m terrain_lod2 collider (for tall poles)
         self.zvis = zvis                # visible 1 m conformed terrain (for low street props outside road meshes)
         self.surf = surf                # SurfaceTop of the generated ground meshes (exact kerb / island tops)
+        self.road_surface = road_surface
         self.items = []
         self.zsurf = zsurf
         self.reseated = 0
@@ -257,6 +259,37 @@ class Placer:
             self.pts.setdefault(group, []).append((p[0], p[1]))
         return z
 
+    def add_signal_mast(self, proto, p, arm, face, heads, lit, src, z=None):
+        """Seat the mast and raise the whole assembly together to clear the road under every head."""
+        z = self.add(proto, p, yaw_of(arm), z=z, src=src)
+        mast = self.items[-1]
+        lo, hi = overhead_head_bounds()
+        right = np.array([face[1], -face[0]])
+        arm_axis = S.SIGNAL_MAST_H - S.SIGNAL_ARM_DROP_M
+        clearance_z = z + S.SIGNAL_HEAD_CENTER_H + lo[2]
+        road_z = -math.inf
+        for head in heads:
+            samples = [self.road_surface.top(*(head + x * right + y * face))
+                       for x in (lo[0], 0.0, hi[0]) for y in (lo[1], 0.0, hi[1])] if self.road_surface else []
+            valid = [value for value in samples if math.isfinite(value)]
+            below = max(valid) if valid else float(self.zsurf(head[:1], head[1:])[0])
+            road_z = max(road_z, below)
+        rise = road_z + S.SIGNAL_HEAD_CLEARANCE_M + 0.001 - clearance_z  # 1 mm for instance Z rounding
+        stretch_steps = max(0, math.ceil(1000 * rise / arm_axis))
+        if stretch_steps:
+            mast["sz"] = 1.0 + stretch_steps / 1000
+        head_z = z + S.SIGNAL_HEAD_CENTER_H + arm_axis * stretch_steps / 1000
+        for head in heads:
+            self.add(f"signal_head_{lit}", head, yaw_of(face), z=head_z, src=src)
+        return z
+
+
+@lru_cache(maxsize=1)
+def overhead_head_bounds():
+    # All four light states share geometry. Measure the tilted ADR 0193 mesh across both LODs.
+    vertices = np.concatenate([p["V"] for mesh in PP.signal_head("red")[:2] for p in mesh.out()])
+    return vertices.min(axis=0), vertices.max(axis=0)
+
 
 def side_surface_offset(c, side, s):
     kind, h, w, depth, mat = side_params(c, side, s)
@@ -265,7 +298,7 @@ def side_surface_offset(c, side, s):
 
 # ------------------------------------------------------------------------------------------- carriageway check
 GROUND_PROPS = ("lamp_", "sign_post", "signal_pole", "signal_mast", "signal_rail", "bollard", "waste_bin", "bench", "power_pole",
-                "street_cabinet", "bus_shelter", "pylon")
+                "street_cabinet", "fire_hydrant", "bike_rack", "bus_shelter", "pylon")
 
 
 def clear_carriageway(pl, carriage, zsurf, report):
@@ -338,6 +371,8 @@ def clear_under_decks(pl, parts, report):
             continue
         b = min(base, key=lambda it: it["z"])
         h = S.ground_prop_height(b["p"])
+        if b["p"] in S.SIGNAL_MAST_ARMS:
+            h *= b.get("sz", 1.0)
         r = 0.6
         zs = [deck.top(e + dx, n + dy) for dx, dy in ((0, 0), (r, 0), (-r, 0), (0, r), (0, -r))]
         zs = [z for z in zs if math.isfinite(z)]
@@ -1132,9 +1167,7 @@ def signals(pl, net, juncs, report):
             lanes_in = S.signal_lanes_in(sec, a.end)
             right = np.array([face[1], -face[0]])                # from the right kerb toward the carriageway
             if S.signal_overhead(sec, a.end, emerg):
-                z = pl.add("signal_mast", p, yaw_of(right), src=f"rule:signal:{j.id}")
-                head = p + right * 5.0
-                pl.add(f"signal_head_{lit}", head, yaw_of(face), z=z + S.SIGNAL_MAST_H - 1.25, src=f"rule:signal:{j.id}")
+                z = pl.add_signal_mast("signal_mast", p, right, face, [p + right * 5.0], lit, f"rule:signal:{j.id}")
             else:
                 z = pl.add("signal_pole", p, yaw_of(face), src=f"rule:signal:{j.id}")
             pl.add(f"signal_head_side_{lit}", p + face * S.SIGNAL_HEAD_FWD, yaw_of(face), z=z + 2.9, src=f"rule:signal:{j.id}")
@@ -1244,7 +1277,12 @@ def misc_points(pl, net, src, origin, report, codes, overrides=None):
         elif t.get("amenity") == "waste_basket":
             proto = "waste_bin"
         elif t.get("man_made") == "street_cabinet":
-            proto = "street_cabinet"
+            proto = {"gas": "street_cabinet_gas", "telecom": "street_cabinet_telecom"}.get(
+                t.get("street_cabinet"), "street_cabinet")
+        elif t.get("emergency") == "fire_hydrant" and t.get("fire_hydrant:type") == "pillar":
+            proto = "fire_hydrant"
+        elif t.get("amenity") == "bicycle_parking" and t.get("bicycle_parking") == "stands":
+            proto = "bike_rack"
         if not proto:
             continue
         yaw = 0.0
@@ -1255,7 +1293,8 @@ def misc_points(pl, net, src, origin, report, codes, overrides=None):
                 report.setdefault("gates_dropped_on_carriageway", []).append(nd["osm_node"])
                 continue
             p, yaw = pose
-        if pl.near(proto, p, 3.0):
+        # Mapped individual racks can stand closer than the general point deduplication radius.
+        if pl.near(proto, p, 0.1 if proto == "bike_rack" else 3.0):
             continue
         pl.add(proto, p, yaw, src=f"osm:node/{nd['osm_node']}", group=proto)
         cnt[proto] = cnt.get(proto, 0) + 1
