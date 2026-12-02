@@ -227,14 +227,18 @@ DASH = {                            # (dash, gap)
     "P-1a": (4.0, 8.0),             # rys. 2.2.1.1, roads > 70 km/h
     "P-1b": (2.0, 4.0),             # rys. 2.2.1.2, roads <= 70 km/h
     "P-1d": (1.0, 1.0),             # rys. 2.2.1.4, guiding through junctions
+    "P-3a": (4.0, 2.0),             # rys. 2.2.1.8: broken half of the long one-sided line
+    "P-3b": (1.0, 1.0),             # rys. 2.2.1.9: broken half of the short one-sided line
+    "P-5": (4.0, 2.0),              # rys. 2.2.1.11: both stripes of each reversible-lane boundary
     "P-7a": (1.0, 1.0),             # rys. 2.2.2.2
     "P-6": (4.0, 2.0),              # ADR 0279: rys. 2.2.1.12 (zał. 2 PDF s. 16 = Dz.U. s. 541) linia ostrzegawcza
 }
 # ADR 0279 (pkt 2.2.1.12, s. 541): P-6 before P-2a / P-3a / P-4 at least 50 m (v <= 70) / 100 m (v > 70); in a
-# built-up area P-6 may be omitted (P-4 straight after P-1b). Not painted by markings.py yet (leader task, ADR 0279).
+# built-up area P-6 may be omitted (P-4 straight after P-1b). Automatic placement remains a task under ADR 0279.
 P6_MIN_LEN = {"le70": 50.0, "gt70": 100.0}
 P1A_MIN_LEN, P1B_MIN_LEN = 120.0, 50.0   # pkt 2.2.1.1 / 2.2.1.2 (s. 533)
-P4_LINE_GAP = 0.12                  # rys. 2.2.1.10 (s. 540): 0.12 line + 0.12 gap + 0.12 line
+DOUBLE_LINE_GAP = 0.12              # rys. 2.2.1.8–2.2.1.11: gap between the two 0.12 m stripes
+P4_LINE_GAP = DOUBLE_LINE_GAP
 P2A_MIN_LEN = 20.0                  # pkt 2.2.1.6: P-2a at least 20 m
 P10_STRIPE = 0.50                   # rys. 4.2.1.1: stripes 0.5 m, gaps 0.5 m, <= 0.5 m from the edge
 P10_GAP = 0.50

@@ -3,7 +3,8 @@
 Wartości przepisowe:
   [ZNAKI-Z2]  załącznik nr 2 do rozporządzenia MI z 3.07.2003 (t.j. Dz.U. 2019 poz. 2311):
               pkt 2.2.1 (linie podziału pasów, szerokość 0,12 m, P-1a 4/8 m, P-1b 2/4 m, P-2a >= 20 m,
-              5,80 m), pkt 2.2.2 (P-7a/P-7b szerokie 0,24 m), pkt 3.2.1 + rys. 3.2.1.2 (P-8: krótka 5 m,
+              5,80 m), rys. 2.2.1.8–2.2.1.12 (P-3a, P-3b, P-5, P-6), pkt 2.2.2 (P-7a/P-7b szerokie 0,24 m),
+              pkt 3.2.1 + rys. 3.2.1.2 (P-8: krótka 5 m,
               długa 7,5 m, odstępy 15/30 m), pkt 4.2.1 + rys. 4.2.1.1 (P-10: s = 4,0 m, pasy 0,5/0,5 m),
               pkt 4.2.2 (P-11), pkt 4.2.3 + rys. 4.2.3.1 (P-12: 0,50 m), pkt 4.2.4 + rys. 4.2.4.1
               (P-13: trójkąty 0,50 x 0,70 m, odstęp 0,25 m), pkt 4.2.5 + rys. 4.2.5.1 (P-14: prostokąty
@@ -15,8 +16,7 @@ Wartości przepisowe:
               A/S, 4,50 m pozostałe). WT 1999 § 43 ust. 5: krawężnik 6-16 cm ponad jezdnię.
 
 Uwaga: testy przypinają stałe do tych samych liczb co raport docs/reports/AUDIT-MARKINGS-PL-2026-11-12-mistral.md,
-więc pilnują regresji, a nie są niezależną weryfikacją przepisu. Część wymiarów (P-10 max 16 m, P-13 h = 0,70 m,
-progi 70 km/h) i numery paragrafów są UNVERIFIED (źródła wtórne) — do sprawdzenia z PDF ISAP.
+więc pilnują regresji. Wymiary B-012 pochodzą z etykiet rysunków zał. 2, por. ADR 0279 i audyt M52.
 
 Uruchomienie: uv run --project tools/worldgen pytest tests/gis/test_markings_pl_standards.py -q
 """
@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -83,6 +84,52 @@ def test_dash_patterns():
     assert S.DASH["P-1a"] == (4.0, 8.0)   # rys. 2.2.1.1, V > 70 km/h
     assert S.DASH["P-1b"] == (2.0, 4.0)   # rys. 2.2.1.2, V <= 70 km/h
     assert S.DASH["P-1d"] == (1.0, 1.0)   # rys. 2.2.1.4, prowadząca wąska na skrzyżowaniach
+
+
+@pytest.mark.parametrize("name,width,dash,gap,stripes,reverse", [
+    ("P-3a", 0.12, 4.0, 2.0, ("solid", "broken"), False),
+    ("P-3b", 0.12, 1.0, 1.0, ("solid", "broken"), False),
+    ("P-3b", 0.12, 1.0, 1.0, ("solid", "broken"), True),
+    ("P-5", 0.12, 4.0, 2.0, ("broken", "broken"), False),
+    ("P-6", 0.12, 4.0, 2.0, ("broken",), False),
+    ("P-14", 0.50, 0.75, 0.25, ("broken",), False),
+])
+def test_authored_line_mesh(name, width, dash, gap, stripes, reverse):
+    """Measure the emitted paint, including synchronized P-5 dashes and the handedness of P-3."""
+    from roads.markings import build_markings
+    from roads.meshing import MeshBuf
+
+    length = 14.5  # Short enough to catch a truncated last dash on P-3a, P-5, P-6 and P-14.
+    buf = MeshBuf()
+    road = np.array([[-1, -2, 0], [16, -2, 0], [16, 2, 0], [-1, 2, 0]], float)
+    buf.add("road", "road_asphalt", road, road[:, :2], [[0, 1, 2], [0, 2, 3]])
+    trace = [[0, 0], [length, 0]]
+    override = {"kind": "painted_line", "line": name, "id": "test", "polyline_en": trace[::-1] if reverse else trace}
+    net = SimpleNamespace(sec_list=[], chains=[], authored=[override], overrides_applied=[], overrides_stale=[])
+    build_markings(buf, net, [], [], {})
+    assert not net.overrides_stale and len(net.overrides_applied) == 1
+
+    spans_by_stripe = {}
+    for part in buf.parts:
+        if part.src != f"AP-{name}@test":
+            continue
+        x, y = part.V[np.unique(part.T), :2].T
+        assert np.ptp(y) == pytest.approx(width)
+        stripe = round(float(y.mean()), 5)
+        spans_by_stripe.setdefault(stripe, []).append((x.min(), x.max()))
+
+    starts = np.arange(gap / 2, length - dash + 1e-6, dash + gap)
+    dashes = [(s, s + dash) for s in starts]
+    if reverse:
+        dashes = [(length - end, length - start) for start, end in reversed(dashes)]
+    # Left-to-right looking along the trace; the two-stripe axis distance is 0.24 m.
+    centres = [0.0] if len(stripes) == 1 else [0.12, -0.12]
+    if reverse:
+        centres.reverse()
+    assert set(spans_by_stripe) == set(centres)
+    for centre, stripe_kind in zip(centres, stripes):
+        expected = [(0, length)] if stripe_kind == "solid" else dashes
+        assert np.array(sorted(spans_by_stripe[centre])) == pytest.approx(np.array(expected))
 
 
 def test_p2a_min_len():

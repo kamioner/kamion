@@ -4,8 +4,12 @@ The generator derives markings from OSM tags (lanes, turn:lanes, crossings). Whe
 painted (the ring of a turbo roundabout, lines across a wide junction plate, the dashed edge of a bay, a lane line
 that is solid for part of an edge) the paint is listed in `overrides.yaml` with the evidence, in region-local E/N:
 
-  kind: painted_line   polyline_en: [[E, N], ...]   line: P-1 | P-1e | P-2 | P-4 | P-7a | P-7b | P-12 | P-13 | P-14
+  kind: painted_line   polyline_en: [[E, N], ...]
+                       line: P-1 | P-1a | P-1d | P-1e | P-2 | P-2b | P-3a | P-3b | P-5 | P-6 | P-7a | P-7b | P-12 | P-13 | P-14
                        (optional width_m, dash_m: [dash, gap], smooth: false)
+                       For P-3a/P-3b/P-5, trace the axis between the two stripes. For P-3a/P-3b, the solid stripe
+                       is on the left looking along the trace; reverse the point order to put it on the right.
+                       A reversible lane takes two P-5 traces, one on each boundary.
   kind: painted_arrow  at_en: [E, N] (tail of the glyph)  heading_deg (0 = east, counter-clockwise)
                        turns: [through, left, right, slight_left, slight_right]   long: bool
   kind: painted_crossing  line_en: [[E, N], [E, N]] (the walking line across the carriageway, kerb to kerb)
@@ -38,11 +42,17 @@ LINES = {
     "P-1e": (S.LINE_W_WIDE, (1.0, 1.0)),
     "P-2": (S.LINE_W_NARROW, None),
     "P-2b": (S.LINE_W_WIDE, None),
+    "P-3a": (S.LINE_W_NARROW, S.DASH["P-3a"]),
+    "P-3b": (S.LINE_W_NARROW, S.DASH["P-3b"]),
+    "P-5": (S.LINE_W_NARROW, S.DASH["P-5"]),
+    "P-6": (S.LINE_W_NARROW, S.DASH["P-6"]),
     "P-7a": (S.LINE_W_WIDE, S.DASH["P-7a"]),
     "P-7b": (S.LINE_W_WIDE, None),
     "P-12": (S.P12_W, None),
     "P-14": (S.P14_DEPTH, (S.P14_LEN, S.P14_GAP)),
 }
+ONE_SIDED_LINES = ("P-3a", "P-3b")
+DOUBLE_LINES = (*ONE_SIDED_LINES, "P-5")
 AUTHORED_PREFIX = "AP-"
 
 
@@ -183,7 +193,13 @@ def paint(buf, overrides, report, applied, stale):
                 if "dash_m" in o:
                     pat = tuple(float(v) for v in o["dash_m"]) if o["dash_m"] else None
                 total = float(np.sum(np.hypot(*np.diff(Q, axis=0).T)))
-                n = _line(buf, top, Q, w, pat, src, None)
+                if name in DOUBLE_LINES:
+                    half_spacing = (w + S.DOUBLE_LINE_GAP) / 2
+                    left_pattern = None if name in ONE_SIDED_LINES else pat
+                    n = _line(buf, top, Q, w, left_pattern, src, None, offset=half_spacing, full_dashes=True)
+                    n += _line(buf, top, Q, w, pat, src, None, offset=-half_spacing, full_dashes=True)
+                else:
+                    n = _line(buf, top, Q, w, pat, src, None, full_dashes=name in ("P-6", "P-14"))
                 lost = 0 if n else 1
                 rep.append({"id": o["id"], "built": bool(n), "line": name, "len_m": round(total, 1), "tris": n})
                 (applied.append({"id": o["id"], "targets": [f"line@{Q[0][0]:.0f},{Q[0][1]:.0f}"]}) if n
