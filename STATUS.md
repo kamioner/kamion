@@ -1251,3 +1251,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap8-plan-s25 · indeksy offline
 - Weryfikacja plików przez `wave_inputs --write` zakończona. Zapisano 69 indeksów i manifestów regionalnych dla 23 kafli. Cztery wejścia PowerShell przeszły `-WhatIf`. Obejrzano mapę oraz archiwalne PNG kotwicy.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap8/odbior.py --raster` i zapis pokrycia.
+
+## codex-etap8-plan-s25 · pokrycie rastrów
+- Maski w 23/23 kaflach dały 0 NoData NMT z marginesem 32 m i 0 NoData ORTO w rdzeniu. Rzędne na 22 nowych szwach są identyczne, maksymalna różnica na boku kotwicy to 0,221 mm. Preflight wejść i zależności etapu 1 zakończył się kodem 0.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap8/odbior.py --graf-osm` po korekcie terminali.
