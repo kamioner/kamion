@@ -1306,3 +1306,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b023-sidewalk-s25 · rozpoznanie
 - B-023 odpowiada P1-1 zamkniętemu w recenzji s23. Merge 68d55c46a jest przodkiem gałęzi, a build_world nadal wywołuje back_flange_batter. Raport terrain-fit obejmuje inne miejsca.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_c_p1_s23_edges.py` oraz kontrola archiwalnych PNG.
+
+## codex-b023-sidewalk-s25 · przekazanie
+- 77 testów zielonych. W obejrzanych kadrach High clear i overcast fali 19 obrzeże kostki styka się ze skarpą. Przekrój offline z regresji pokazuje zmianę geometrii lica 0,50 → 0,06 m, przy wysięgu skarpy 0,88 m.
+- B-023 gotowe od s23. Lista redo jest pusta. Następny krok lidera: `Get-Content artifacts/codex-b023-sidewalk-s25/WYNIKI.md` i zamknięcie B-023.
