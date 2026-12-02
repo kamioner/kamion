@@ -105,4 +105,5 @@ def test_overrides_of_0172_are_data():
     assert [p["face"] for p in ov["ec-island-a7-c12"]["parts"]] == ["A-7", "C-12"]
     # the cluster stands within 3 m of the lamp column, as on the orthophoto
     lamp = np.array(ov["ec-island-lamp"]["at_en"])
-    assert all(np.hypot(*(np.array(o["at_en"]) - lamp)) < 3.8 for o in isl)
+    assert all(np.hypot(*(np.array(o["at_en"]) - lamp)) < 3.8 for o in isl if "at_en" in o)
+    assert ov["ec-island-street-name"]["mount_lamp"] == ov["ec-island-lamp"]["id"]

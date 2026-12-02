@@ -7,6 +7,7 @@ must recognise the route). Everything is data in Data/Regions/<id>/overrides.yam
                         {face: A-7}                       give way (triangle point down), ADR 0160
                         {face: U-4a}                      red / white chevron board on a traffic-island nose
                         {face: D-3} / {face: D-6} / {face: D-1}
+                        {face: D-6b} / {face: D-6b-panel}  crossing sign and its site-specific lower panel
                         {face: F-10}                      lane directions before a junction (straight | right), two posts
                         {face: F-10-ls}                   upright lane board (left turn | straight), two posts, ADR 0172
                         {face: C-12}                      roundabout disc (under an A-7 on a splitter island), ADR 0172
@@ -19,6 +20,9 @@ must recognise the route). Everything is data in Data/Regions/<id>/overrides.yam
                       other way) is required with at_en and optional with along (default: the chain's travel).
                       `lower_edge_m` (default 2.0 m, Tabl. 1.11 [ZNAKI-Z1]; U-4a boards stand lower), `mapillary` ids
                       or `photo` (ADR 0172: other open photos, "commons:<id>").
+                      Parts can override `width_m` (preserves aspect ratio), `gap_above_m`, `confidence`.
+                      `rear_frame` adds folded edges and post clamps. A `mount_lamp` id and signed
+                      `mount_offset_m` attach a street-name plate from the lamp axis along the plate line.
 
   kind: gate3_signal  traffic signals that the junction rule does not produce (ADR 0161: the rule skips ring arms, so
                       the signalised approaches inside the Rondo Putry ring had none). Existing prototypes only
@@ -76,6 +80,8 @@ FACE_DIM = {
     "D-1": ("diamond", S.SIGN_SIZE["diamond"], S.SIGN_SIZE["diamond"]),
     "D-3": ("rect", 0.60, 0.60),
     "D-6": ("rect", 0.60, 0.60),
+    "D-6b": ("rect", 0.60, 0.60),
+    "D-6b-panel": ("rect", 0.60, 0.10),   # WORKING_VALUE: blue strip ~1/6 of the square in cm92458760
     "U-4a": ("rect", 0.75, 1.35),
     # ADR 0144: 2-lane F-10 read off Mapillary 482392746429891 (plate 140 x 85 px beside its own posts 12 px wide; with
     # the 60 mm post that is ~0.7 m, a real post of this board is thicker): 0.90 x 0.55 m WORKING_VALUE
@@ -218,8 +224,18 @@ def draw_face(code, w_px, h_px, text=None):
         d.rectangle([0.24 * w_px, yb - st / 2, x0 - st / 2, yb + st / 2], fill=SG.WHITE)
         d.polygon([(0.09 * w_px, yb), (0.25 * w_px, yb - 0.085 * h_px), (0.25 * w_px, yb + 0.085 * h_px)], fill=SG.WHITE)
         return im
-    if code in ("D-6", "D-1", "C-12"):                   # reuse the project's own drawings (streetscape.signs)
-        src = SG.square("D-6") if code == "D-6" else SG.d1() if code == "D-1" else SG.c12()
+    if code == "D-6b-panel":
+        im = Image.new("RGB", (w_px, h_px), SG.BLUE)
+        d = ImageDraw.Draw(im)
+        d.rectangle([2, 0, w_px - 3, h_px - 3], outline=SG.WHITE, width=2)
+        d.line([(4, 1), (w_px - 5, 1)], fill=SG.BLUE, width=3)
+        # cm92458760: two inset windows. The display content and operating state are UNVERIFIED.
+        for left, right in ((0.51, 0.61), (0.76, 0.90)):
+            d.rounded_rectangle([left * w_px, 0.20 * h_px, right * w_px, 0.78 * h_px], radius=3,
+                                fill=(26, 47, 68))
+        return im
+    if code in ("D-6", "D-6b", "D-1", "C-12"):            # reuse the project's own drawings (streetscape.signs)
+        src = SG.square(code) if code.startswith("D-6") else SG.d1() if code == "D-1" else SG.c12()
         bg = Image.new("RGBA", src.size, (*(SG.YELLOW if code == "D-1" else SG.BLUE), 255))
         return Image.alpha_composite(bg, src.convert("RGBA")).convert("RGB").resize((w_px, h_px), Image.LANCZOS)
     if code in ("E-15", "E-16"):                         # ADR 0236: route number plates, our own drawing by the norm
@@ -240,27 +256,41 @@ def draw_face(code, w_px, h_px, text=None):
 
 
 def _norm_parts(parts):
-    """[{face, plate?, text?}] -> [(code, text)] top first; an A-30 `plate` text becomes its own plate part."""
+    """Top-first parts, expanding the legacy A-30 `plate` text into its own part."""
     out = []
     for p in parts:
         code = p["face"]
         if code not in FACE_DIM or code == "plate":
             raise KeyError(f"gate3_sign: unknown face {code!r}")
-        out.append((code, p.get("text")))
+        out.append(p)
         if p.get("plate"):
-            out.append(("plate", str(p["plate"])))
+            out.append({"face": "plate", "text": str(p["plate"])})
     return out
 
 
-def assembly_key(parts, post, lower):
-    return "G3" + hashlib.sha1(repr((_norm_parts(parts), post, round(float(lower), 2))).encode()).hexdigest()[:8]
+def assembly_key(parts, post, lower, *, mount_offset=None, rear_frame=False):
+    normalized = _norm_parts(parts)
+    key = ([(p["face"], p.get("text")) for p in normalized], post, round(float(lower), 2))
+    geometry = [(p.get("width_m"), p.get("gap_above_m")) for p in normalized]
+    if mount_offset is not None or rear_frame or any(g != (None, None) for g in geometry):
+        key += (geometry, mount_offset, rear_frame)
+    return "G3" + hashlib.sha1(repr(key).encode()).hexdigest()[:8]
 
 
 def atlas(parts, post):
     """(image, cells): faces stacked top to bottom, post / back swatches in a strip on the right.
     cells = [(code, w_m, h_m, shape, (x0, y0, x1, y1) px)], swatch pixel centres under "post" / "back"."""
-    P = _norm_parts(parts)
-    dims = [(c, t) + face_dim(c, t) for c, t in P]
+    dims = []
+    for p in _norm_parts(parts):
+        code, text = p["face"], p.get("text")
+        shape, width, height = face_dim(code, text)
+        if "width_m" in p:
+            authored_width = float(p["width_m"])
+            if not math.isfinite(authored_width) or authored_width <= 0:
+                raise ValueError(f"{code}: invalid width_m")
+            height *= authored_width / width
+            width = authored_width
+        dims.append((code, text, shape, width, height))
     wmax = max(d[3] for d in dims)
     W = int(round(wmax * PX_M)) + SWATCH_PX
     H = sum(int(round(d[4] * PX_M)) for d in dims)
@@ -293,46 +323,80 @@ def _outline(shape, w, h):
     return [(-w / 2, -h / 2), (-w / 2, h / 2), (w / 2, h / 2), (w / 2, -h / 2)]
 
 
-def assembly_mesh(parts, post="galv", lower=2.0):
+def assembly_mesh(parts, post="galv", lower=2.0, *, mount_offset=None, rear_frame=False):
     """(lod0, lod1, collision) of one sign: Ø60 mm post, faces stacked from `lower` (lowest part's lower edge) with
     5 cm gaps, grey backs. Local frame as every prop: +y = the face normal, z up, origin at the ground.
     Returns also the atlas image and the overall (width, height) for the `boards` registry."""
     im, cells, sw = atlas(parts, post)
     W, H = im.size
-    key = assembly_key(parts, post, lower)
+    key = assembly_key(parts, post, lower, mount_offset=mount_offset, rear_frame=rear_frame)
     mat = f"sign_{key}"
     centres, z = [], float(lower)
-    for cell in reversed(cells):
+    for cell, part in zip(reversed(cells), reversed(_norm_parts(parts))):
         centres.append((cell, z + cell[2] / 2))
-        z += cell[2] + 0.05
+        gap = float(part.get("gap_above_m", 0.05))
+        if not math.isfinite(gap) or gap < 0:
+            raise ValueError(f"{cell[0]}: invalid gap_above_m")
+        z += cell[2] + gap
     top = z
     r = S.SIGN_POST_D / 2
+    mounted = mount_offset is not None
+    if mounted:
+        if len(cells) != 1 or cells[0][0] != "street_name" or not math.isfinite(mount_offset) or mount_offset == 0:
+            raise ValueError("lamp mount requires one street_name face and a finite nonzero mount_offset_m")
+        plate_x = mount_offset + math.copysign(cells[0][1] / 2, mount_offset)
+    else:
+        plate_x = 0.0
+    yf = 0.015 if mounted else r + 0.012 + 0.025
+    yb = yf - 0.025
     out = []
-    for seg, backs in ((8, True), (4, True)):
+    for seg in (8, 4):
         m = PP.Mesh()
         pm = PP.Mesh()
-        wide = max((c[1] for c in cells if c[0] in TWO_POSTS), default=0.0)
-        for xp in ((-0.3 * wide, 0.3 * wide) if wide else (0.0,)):
-            pm.tube("p", [xp, 0, -0.03], [xp, 0, top], r, None, seg)
+        if mounted:
+            (_, _, h, _, _), zc = centres[0]
+            reach = mount_offset + math.copysign(0.03, mount_offset)
+            for z_arm in (zc - 0.30 * h, zc + 0.30 * h):
+                pm.box("p", [reach / 2, yb, z_arm], abs(reach) / 2, 0.015, 0.012)
+        else:
+            wide = max((c[1] for c in cells if c[0] in TWO_POSTS), default=0.0)
+            for xp in ((-0.3 * wide, 0.3 * wide) if wide else (0.0,)):
+                pm.tube("p", [xp, 0, -0.03], [xp, 0, top], r, None, seg)
+                if rear_frame:
+                    for (_, _, h, shape, _), zc in centres:
+                        z_offsets = (0.18 * h,) if shape == "tri_down" else (-0.22 * h, 0.22 * h)
+                        for dz in z_offsets:
+                            pm.box("p", [xp, 0.009, zc + dz], 0.047, yb - 0.008, 0.016)
         Vs, Ts, UVs = pm.prims["p"]
         off = 0
         for V, T in zip(Vs, Ts):                         # Mesh.add offsets T by the vertices added before
             m.add(mat, V, np.asarray(T) - off, np.tile(sw["post"], (len(V), 1)))
             off += len(V)
-        yf = r + 0.012 + 0.025
         for (code, w, h, shape, (x0, y0, x1, y1)), zc in centres:
             pts = _outline(shape, w, h)
-            V = [[x, yf, zc + zz] for x, zz in pts]
+            V = [[plate_x + x, yf, zc + zz] for x, zz in pts]
             # u mirrored like props.plate / props.board (seen from +y in Unity, local +x is on the viewer's left)
             UV = [((x0 + (0.5 - x / w) * (x1 - x0)) / W, 1 - (y0 + (0.5 - zz / h) * (y1 - y0)) / H) for x, zz in pts]
             n = len(pts)
             m.add(mat, V, [(0, k, k + 1) for k in range(1, n - 1)], UV)
-            if backs:
-                Vb = [[x, yf - 0.025, zc + zz] for x, zz in pts]
-                m.add(mat, Vb, [(0, k + 1, k) for k in range(1, n - 1)], np.tile(sw["back"], (n, 1)))
+            inset = 0.94 if rear_frame else 1.0
+            Vb = [[plate_x + x * inset, yb, zc + zz * inset] for x, zz in pts]
+            m.add(mat, Vb, [(0, k + 1, k) for k in range(1, n - 1)], np.tile(sw["back"], (n, 1)))
+            if rear_frame or mounted:
+                uv_back = (sw["back"],) * 4
+                rim = [[plate_x + x, yb - 0.012, zc + zz] for x, zz in pts]
+                for k in range(n):
+                    j = (k + 1) % n
+                    if rear_frame:
+                        m.quad(mat, V[k], rim[k], rim[j], V[j], uv_back)
+                        m.quad(mat, rim[k], Vb[k], Vb[j], rim[j], uv_back)
+                    else:
+                        m.quad(mat, V[k], Vb[k], Vb[j], V[j], uv_back)
         out.append(m)
-    col = PP.Mesh()
-    col.tube("collision_steel", [0, 0, 0], [0, 0, min(top, 2.6)], 0.05, None, 4)
+    col = None
+    if not mounted:
+        col = PP.Mesh()
+        col.tube("collision_steel", [0, 0, 0], [0, 0, min(top, 2.6)], 0.05, None, 4)
     wmax = max(c[1] for c in cells)
     return out[0], out[1], col, im, (wmax + SWATCH_PX / PX_M, H / PX_M), key, top
 
@@ -402,16 +466,23 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
     from shapely.geometry import Point
     rep = {"signs": [], "stale": []}
     nodes = {n["id"]: n for n in graph["nodes"]}
+    lamps = _lamps(pl, overrides, rep, carriage, islands)
     for o in overrides:
         if o.get("kind") != KIND:
             continue
         try:
             parts, post, lower = o["parts"], o.get("post", "galv"), float(o.get("lower_edge_m", S.SIGN_H_MIN))
-            lod0, lod1, col, im, (wm, hm), key, top = assembly_mesh(parts, post, lower)
-        except KeyError as e:
+            lamp = lamps[o["mount_lamp"]] if "mount_lamp" in o else None
+            mount_offset = float(o["mount_offset_m"]) if lamp is not None else None
+            lod0, lod1, col, im, (wm, hm), key, top = assembly_mesh(
+                parts, post, lower, mount_offset=mount_offset, rear_frame=o.get("rear_frame", False))
+        except (KeyError, TypeError, ValueError) as e:
             rep["stale"].append(f"{o['id']}: {e}")
             continue
-        if "along" in o:
+        if lamp is not None:
+            p = np.array([lamp["e"], lamp["n"]])
+            travel = _bearing_vec(o["travel_bearing_deg"])
+        elif "along" in o:
             hit = _locate_along(net, nodes, origin, o["along"])
             if hit is None:
                 rep["stale"].append(f"{o['id']}: along not found")
@@ -424,9 +495,7 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
             travel = _bearing_vec(o["travel_bearing_deg"])
         moved = 0.0
         isl = next((i for i in islands if i.poly.contains(Point(float(p[0]), float(p[1])))), None)
-        if isl is not None:
-            z_isl = isl.top_z(p)
-        elif carriage is not None:
+        if lamp is None and isl is None and carriage is not None:
             q = off_carriageway(carriage, p)
             if q is None:
                 rep["stale"].append(f"{o['id']}: on a carriageway at {[round(float(v), 1) for v in p]}")
@@ -435,26 +504,38 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
         proto = f"sign_g3_{key}"
         PROTOS[proto] = (lod0, lod1, col)
         boards[key] = (round(wm, 3), round(hm, 3), im)
-        # under a viaduct the top surface at (E, N) is the deck: stand on the ground unless the entry says on_deck
-        zs = float(pl.zsurf(np.array([p[0]]), np.array([p[1]]))[0])
-        zg = float(pl.zground(np.array([p[0]]), np.array([p[1]]))[0]) if pl.zground is not None else zs
-        under = (zs - zg) > UNDER_DECK_M and not o.get("on_deck")
-        z = pl.add(proto, p, PP_yaw(-travel), z=z_isl if isl is not None else (zg if under else zs), src=f"override:{o['id']}")
+        under = False
+        if lamp is not None:
+            base_z = lamp["z"]
+        elif isl is not None:
+            base_z = isl.top_z(p)
+        else:
+            # A bridge deck can be the top surface: stand on the ground unless the entry says on_deck.
+            zs = float(pl.zsurf(np.array([p[0]]), np.array([p[1]]))[0])
+            zg = float(pl.zground(np.array([p[0]]), np.array([p[1]]))[0]) if pl.zground is not None else zs
+            under = (zs - zg) > UNDER_DECK_M and not o.get("on_deck")
+            base_z = zg if under else zs
+        z = pl.add(proto, p, PP_yaw(-travel), z=base_z, src=f"override:{o['id']}")
+        face_confidence = {part["face"]: part["confidence"] for part in parts if "confidence" in part}
         rep["signs"].append({"id": o["id"], "proto": proto, "at": [round(float(v), 1) for v in p], "z": round(float(z), 2),
-                             "faces": [c for c, _ in _norm_parts(parts)], "top_m": round(top, 2),
+                             "faces": [part["face"] for part in _norm_parts(parts)], "top_m": round(top, 2),
+                             **({"face_confidence": face_confidence} if face_confidence else {}),
+                             **({"mount_lamp": o["mount_lamp"]} if lamp is not None else {}),
                              "snapped_m": round(moved, 2), "under_deck": bool(under),
                              **({"island": isl.id} if isl is not None else {}),
                              "travel_bearing_deg": round(math.degrees(math.atan2(travel[0], travel[1])) % 360, 1),
                              "mapillary": o.get("mapillary", []),
+                             **({"photo": o["photo"]} if o.get("photo") else {}),
                              **({"r2": o["r2"]} if o.get("r2") else {})})
     _signals(pl, overrides, rep, carriage, islands)
-    _lamps(pl, overrides, rep, carriage)
     report["gate3_landmarks"] = rep
     return rep
 
 
-def _lamps(pl, overrides, rep, carriage):
+def _lamps(pl, overrides, rep, carriage, islands):
     """ADR 0172: `gate3_lamp` overrides - one existing lamp_* prototype at a measured point (never on a carriageway)."""
+    from shapely.geometry import Point
+    placed = {}
     for o in overrides:
         if o.get("kind") != KIND_LAMP:
             continue
@@ -463,13 +544,21 @@ def _lamps(pl, overrides, rep, carriage):
         except KeyError as e:
             rep["stale"].append(f"{o['id']}: {e}")
             continue
-        q = off_carriageway(carriage, p) if carriage is not None else p
+        isl = next((i for i in islands if i.poly.contains(Point(*p))), None)
+        q = off_carriageway(carriage, p) if carriage is not None and isl is None else p
         if q is None or not proto.startswith("lamp_"):
             rep["stale"].append(f"{o['id']}: on a carriageway or not a lamp prototype ({proto})")
             continue
-        z = pl.add(proto, q, PP_yaw(arm), src=f"override:{o['id']}")
-        rep.setdefault("lamps", []).append({"id": o["id"], "proto": proto, "at": [round(float(v), 1) for v in q],
-                                            "z": round(float(z), 2), "snapped_m": round(float(np.hypot(*(q - p))), 2)})
+        z = pl.add(proto, q, PP_yaw(arm), z=isl.top_z(q) if isl is not None else None, src=f"override:{o['id']}")
+        item = placed[o["id"]] = pl.items[-1]
+        if isl is not None:
+            if not hasattr(pl, "on_authored_island"):
+                pl.on_authored_island = set()
+            pl.on_authored_island.add((round(item["e"], 2), round(item["n"], 2)))
+        rep.setdefault("lamps", []).append({"id": o["id"], "proto": proto, "at": [round(item[k], 1) for k in ("e", "n")],
+                                            "z": round(float(z), 2), "snapped_m": round(math.hypot(
+                                                item["e"] - p[0], item["n"] - p[1]), 2)})
+    return placed
 
 
 def _signals(pl, overrides, rep, carriage, islands):

@@ -101,3 +101,9 @@ Zdjęcie referencyjne w parze `sbs-g3-b-182011943700132.jpg` pochodzi z **2019**
 - P1: po lewej goły słup ze znakiem bokiem do kamery; na zdjęciu latarnia dwuramienna z D-3 i D-6 frontem; brak latarń dwuramiennych wzdłuż wjazdu.
 - P1: 182011 — brak strzałek na pasach i linii zatrzymania; ekran akustyczny czarny zamiast przezroczystego.
 - P2: A-7 za duży (0,9 vs ~0,72 m); C-12 widziany od tyłu = kod UNVERIFIED; D-6 zamiast D-6b i ~30 % za mały; tablica ulicy na własnym słupku (5 pionów zamiast 4); latarnia na cokole; tyły tarcz bez ramy/obejm; rabata jak murek z cegły; spód wiaduktu prawie czarny.
+
+## 7. Aktualizacja B-022 — wyposażenie wyspy EC
+
+- Tarcza A-7 ma bok 0,72 m, tarcza okrągła średnicę 0,69 m, a odstęp między nimi 0,29 m według oszacowań z §4. Wymiary zapisano przy częściach tego jednego zestawu. Obie tarcze mają zawinięte brzegi i uchwyty w tym samym materiale. Lico C-12 pozostaje hipotezą `UNVERIFIED` widoczną w raporcie generatora.
+- Zestaw D-6b ma piktogramy rowerzysty i pieszego wg rys. 5.2.6.3 oraz niebieski panel przy dolnej krawędzi, jak na cm92458760. Bok 0,60 m i wysokość panelu 0,10 m są `WORKING_VALUE`. Zawartość i działanie panelu są `UNVERIFIED`. [Dz.U. 2019 poz. 2311, załącznik 1](https://isap.sejm.gov.pl/isap.nsf/download.xsp/WDU20190002311/O/D20192311-c1.pdf#page=198)
+- Tablica ulicy używa punktu posadowienia latarni także po korekcie położenia. Dwa ramiona wychodzą z osi słupa, a zewnętrzna krawędź tablicy jest 1,20 m od osi (`WORKING_VALUE` wg §2 i opisu pozy). Słup Ø0,21 m przy stopie wchodzi bezpośrednio w kostkę. Średnicę przyjęto wg oszacowania z §4. Wysokość i kierunek wysięgnika oprawy nadal są `WORKING_VALUE`.
