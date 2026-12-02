@@ -190,6 +190,8 @@ namespace Game.World.Import
 
             // ---------------- control cameras ----------------
             var qa = new GameObject("ControlCameras").transform;
+            Bounds tractorBounds = VehicleBounds(truck.transform);
+            Bounds trailerBounds = VehicleBounds(trailerGo.transform);
             float az = (float)r.AnchorZ;
             foreach (var co in r.ControlCameras)
             {
@@ -198,7 +200,14 @@ namespace Game.World.Import
                 var p = Arr(c.Get("pos")); var l = Arr(c.Get("look_at"));
                 var pos = new Vector3((float)Num(p[0]), (float)Num(p[2]) - az, (float)Num(p[1]));
                 var look = new Vector3((float)Num(l[0]), (float)Num(l[2]) - az, (float)Num(l[1]));
-                Qa(qa, Str(c.Get("id")).Replace('_', '-'), pos, look, (float)Num(c.Get("fov_deg")), Str(c.Get("note")));
+                string id = Str(c.Get("id")).Replace('_', '-');
+                string note = Str(c.Get("note"));
+                // The exported tile does not contain the starter combination or the Unity closures.
+                if (id.StartsWith("route-s", System.StringComparison.Ordinal) &&
+                    note.StartsWith("driver eye", System.StringComparison.Ordinal))
+                    pos = ClearRouteCamera(id, pos, look, rootGo.transform,
+                        truck.transform, tractorBounds, trailerGo.transform, trailerBounds);
+                Qa(qa, id, pos, look, (float)Num(c.Get("fov_deg")), note);
             }
             // The tractor at the gate (truck on the imported ground, contact shadows) and the cab view down the access road.
             Vector3 side = Vector3.Cross(Vector3.up, spawnFwd);
@@ -209,6 +218,7 @@ namespace Game.World.Import
             AddEdgeCameras(qa);
 
             TruckAssetBuilder.AddControlCameras(truck.transform);
+            PlaceChase(route, spawnS, rootGo.transform, truck.transform, tractorBounds, trailerGo.transform, trailerBounds);
 
             // ADR 0282: mesh-only camera estimates for every imported tile, with the PC tier's lens range and LOD bias.
             var pc = PcTierTable.Get(tier == "High" ? PcTier.High : PcTier.Low);
@@ -497,6 +507,119 @@ namespace Game.World.Import
                 colliders++;
             }
             return colliders;
+        }
+
+        static Bounds VehicleBounds(Transform body)
+        {
+            var result = new Bounds(Vector3.zero, Vector3.zero);
+            foreach (var renderer in body.GetComponentsInChildren<MeshRenderer>())
+            {
+                var bounds = renderer.localBounds;
+                var toBody = body.worldToLocalMatrix * renderer.localToWorldMatrix;
+                for (int corner = 0; corner < 8; corner++)
+                {
+                    var sign = new Vector3((corner & 1) == 0 ? -1 : 1, (corner & 2) == 0 ? -1 : 1, (corner & 4) == 0 ? -1 : 1);
+                    result.Encapsulate(toBody.MultiplyPoint3x4(bounds.center + Vector3.Scale(bounds.extents, sign)));
+                }
+            }
+            return result;
+        }
+
+        static bool HitsVehicle(Vector3 from, Vector3 to, Transform body, Bounds bounds)
+        {
+            const float lensClearance = 0.35f; // WORKING_VALUE, shared concept with the offline camera check.
+            bounds.Expand(2f * lensClearance);
+            Vector3 a = body.InverseTransformPoint(from);
+            Vector3 d = body.InverseTransformPoint(to) - a;
+            return bounds.Contains(a) || bounds.IntersectRay(new Ray(a, d.normalized), out float hit) && hit <= d.magnitude;
+        }
+
+        static bool ClearWorldView(Transform world, Vector3 from, Vector3 to)
+        {
+            const float radius = 0.35f;
+            var direction = to - from;
+            foreach (var collider in Physics.OverlapSphere(from, radius, ~0, QueryTriggerInteraction.Ignore))
+                if (collider.transform.IsChildOf(world)) return false;
+            foreach (var hit in Physics.SphereCastAll(from, radius, direction.normalized, direction.magnitude,
+                         ~0, QueryTriggerInteraction.Ignore))
+                if (hit.collider.transform.IsChildOf(world)) return false;
+            return true;
+        }
+
+        static Vector3 ClearRouteCamera(string id, Vector3 pos, Vector3 look, Transform world,
+            Transform truck, Bounds tractor, Transform trailer, Bounds cargo)
+        {
+            Vector3 direction = look - pos;
+            direction.y = 0f;
+            direction.Normalize();
+
+            bool Clear(Vector3 eye)
+            {
+                Vector3 near = Vector3.MoveTowards(eye, look, 16f);
+                return !HitsVehicle(eye, near, truck, tractor) && !HitsVehicle(eye, near, trailer, cargo) &&
+                    ClearWorldView(world, eye, near);
+            }
+
+            if (Clear(pos)) return pos;
+            foreach (float lift in new[] { 0f, 1.5f, 3f, 6f, 10f })
+                foreach (float advance in new[] { 0f, 4f, 8f, 12f, 16f, 24f, 32f })
+                {
+                    Vector3 candidate = pos + direction * advance + Vector3.up * lift;
+                    if (Vector3.Dot(look - candidate, direction) < 4f) continue;
+                    float ground = RouteHeight(candidate.x, candidate.z, pos.y - 2.5f);
+                    if (float.IsNaN(ground)) continue;
+                    candidate.y = Mathf.Max(candidate.y, ground + 2.5f);
+                    if (Clear(candidate))
+                    {
+                        Debug.Log($"[IMPORT] VQA {id}: moved {Vector3.Distance(pos, candidate):F2} m for clearance");
+                        return candidate;
+                    }
+                }
+            Debug.LogWarning($"[IMPORT] VQA {id}: unresolved clearance around spawn or closures");
+            return pos;
+        }
+
+        static void PlaceChase(WorldRoute route, float spawnS, Transform world,
+            Transform truck, Bounds tractor, Transform trailer, Bounds cargo)
+        {
+            if (route.points.Length < 2) return;
+            // Frame the actual combination. Test the road-height route behind the spawn and the sightlines
+            // to both ends of the vehicle. The straight extension of the spawn tangent can be off the carriageway.
+            Vector3 rear = trailer.TransformPoint(new Vector3(cargo.center.x, cargo.center.y, cargo.min.z));
+            Vector3 rearBottom = trailer.TransformPoint(new Vector3(cargo.center.x, cargo.min.y, cargo.min.z));
+            Vector3 cab = truck.TransformPoint(new Vector3(tractor.center.x, tractor.max.y, tractor.max.z));
+            foreach (float lift in new[] { 10f, 14f, 20f, 28f }) // WORKING_VALUE for a view over the rear of the trailer.
+                foreach (float behind in new[] { 26f, 22f, 18f, 32f })
+                {
+                    float station = spawnS - behind;
+                    Vector3 onRoad = route.PointAt(station);
+                    if (station < 0f)
+                    {
+                        // A control route can start inside a road. Extend it only over a verified paved/gravel surface.
+                        onRoad += route.TangentAt(0f) * station;
+                        var hits = Physics.RaycastAll(onRoad + Vector3.up * 3f, Vector3.down, 6f, ~0,
+                            QueryTriggerInteraction.Ignore);
+                        var road = hits.Where(h => h.collider.transform.IsChildOf(world) && h.normal.y > 0.6f &&
+                                h.collider.TryGetComponent<GroundSurface>(out var surface) && surface.kind != SurfaceKind.Grass)
+                            .OrderBy(h => Mathf.Abs(h.point.y - onRoad.y)).ToArray();
+                        if (road.Length == 0) continue;
+                        onRoad = road[0].point;
+                    }
+                    if (Vector3.Dot(rear - onRoad, truck.forward) < 3f) continue;
+                    Vector3 pos = onRoad + Vector3.up * lift;
+                    if (!ClearWorldView(world, pos, rear) || !ClearWorldView(world, pos, cab)) continue;
+                    // Bisect the angular span, so a close, elevated view still includes the bottom of the trailer.
+                    var lower = (rearBottom - pos).normalized;
+                    var upper = (cab - pos).normalized;
+                    if (Vector3.Angle(lower, upper) > 46f) continue; // WORKING_VALUE: leave margin in the 50-degree lens.
+                    var rotation = Quaternion.LookRotation(lower + upper, Vector3.up);
+                    var group = truck.Find(DrivingLabLayout.VehicleCameraGroup);
+                    group.Find("QA_chase").SetPositionAndRotation(pos, rotation);
+                    group.Find("QA_chase-hud").SetPositionAndRotation(pos, rotation);
+                    Debug.Log($"[IMPORT] VQA chase: route_s {station:F2} m, eye {lift:F1} m above carriageway");
+                    return;
+                }
+            Debug.LogWarning("[IMPORT] VQA chase: no clear view of the combination from the start route");
         }
 
         static void AddEdgeCameras(Transform qa)

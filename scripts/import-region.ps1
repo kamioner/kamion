@@ -31,18 +31,23 @@ param(
     # Editor platform of the run. A checkout whose Library is imported for Win64 (scripts/build-windows.ps1) must import
     # with Win64, otherwise Unity switches back to Android and re-imports every asset (ADR 0261).
     [ValidateSet('Android', 'Win64')] [string]$BuildTarget = 'Android',
-    [ValidateSet('A','B','B11','B3','B31')] [string]$CityBudget = 'B'
+    [ValidateSet('A','B','B11','B3','B31')] [string]$CityBudget = 'B',
+    [string]$ControlCameras = ''
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/env.ps1"
 
 $glbDir = Join-Path $RepoRoot "Data/raw/derived/$Region/world"
+if ($ControlCameras -and ($Build -or -not (Test-Path (Join-Path $glbDir 'chunk_0_0.glb')))) {
+    throw '-ControlCameras requires existing world chunks and cannot be combined with -Build'
+}
 if ($Build -or -not (Test-Path (Join-Path $glbDir 'chunk_0_0.glb'))) {
     Write-Host "world chunks missing or -Build: running the generator"
     & uv run --project (Join-Path $RepoRoot 'tools/worldgen') (Join-Path $RepoRoot 'tools/worldgen/roads/build_world.py') --region $Region
     if ($LASTEXITCODE -ne 0) { throw "build_world.py failed ($LASTEXITCODE)" }
 }
 $route = Join-Path $RepoRoot "Data/Regions/$Region/route_start.json"
+if ($ControlCameras -and -not (Test-Path $route)) { throw "-ControlCameras requires an existing $route" }
 if ($Build -or -not (Test-Path $route)) {
     & uv run --project (Join-Path $RepoRoot 'tools/worldgen') python (Join-Path $RepoRoot 'scripts/export-route.py') --region $Region
     if ($LASTEXITCODE -ne 0) { throw "export-route.py failed ($LASTEXITCODE)" }
@@ -78,6 +83,7 @@ if ($check -eq 3) {
 if ($LASTEXITCODE -ne 0) { exit 2 }
 $log = Join-Path $LogsDir "import-region-$Region-$(Get-Timestamp).log"
 $unityArgs = @('-executeMethod', 'Game.World.Import.RegionImporter.ImportBatch', '-region', $Region, '-tiers', $Tiers, '-materialTier', $MaterialTier, '-cityBudget', $CityBudget.ToUpperInvariant())
+if ($ControlCameras) { $unityArgs += @('-controlCameras', (Resolve-Path -LiteralPath $ControlCameras).Path) }
 $code = Invoke-UnityBatch -LogFile $log -Arguments $unityArgs -BuildTarget $BuildTarget
 $result = Select-String -Path $log -Pattern 'IMPORT_RESULT:.*' | Select-Object -Last 1
 if ($code -ne 0 -or -not $result -or $result.Line -notmatch 'IMPORT_RESULT: OK') {

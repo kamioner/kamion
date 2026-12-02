@@ -1488,6 +1488,20 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     qa = qa_report(w, mk_report, mask)
     write_json(gen / "roads_qa.json", qa)
     cams = cameras(region_id, w)
+    if region_id != SHARED_LIBRARY_REGION:
+        from roads.control_camera_clearance import Clearance, camera_chunk, place
+
+        def camera_geometry(i, j):
+            layers = roads.get((i, j), {})
+            meshes = ((layer, p["V"], p["T"]) for layer, prims in layers.items() for p in prims)
+            return camera_chunk(meshes, inst_by_chunk.get((i, j), ()))
+
+        bb = w.region["bbox"]
+        bounds = np.array([[bb["xmin"], bb["ymin"]], [bb["xmax"], bb["ymax"]]]) - w.origin
+        cams = place(cams, pipeline.effective_graph(region_id), w.origin, Clearance(bounds, zc, camera_geometry))
+        unresolved = [c["id"] for c in cams if "unresolved" in c.get("clearance", {})]
+        if unresolved:
+            log("WARNING: unresolved VQA camera clearance:", ", ".join(unresolved))
     write_json(gen / "control_cameras.json", {"schema": "truck-sim-pl/control-cameras/1", "region": region_id,
                                               "frame": "local E,N,U (U absolute EVRF2007)", "cameras": cams})
     budget = mesh_budget(chunks_meta, inst_by_chunk, props_meta, cams)
