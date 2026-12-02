@@ -22,6 +22,6 @@ Porównanie main, rundy 1 i rundy 2 używa tego samego drzewa o wysokości 6 m, 
 
 ## Runda 3
 
-Lider zaakceptował stożek, ostry wierzchołek i opadające okółki rundy 2. Prześwity między nimi z 7,5 i 20 m wymagały gęstszej okrywy. W High krótkie pędy drugiego rzędu są rozdzielone po wszystkich okółkach. Szersze karty mają kryjący podszyt igliwia pod rysunkiem pojedynczych igieł. Trzy przesunięte karty z ciemną teksturą korony osłaniają środek za konarami. Wariant lekkiej korony ma większe pokrycie alfy między piętrami i większą zakładkę pasm.
+Lider zaakceptował stożek, ostry wierzchołek i opadające okółki rundy 2. Prześwity między nimi z 7,5 i 20 m wymagały gęstszej okrywy. W High krótkie pędy drugiego rzędu są rozdzielone po wszystkich okółkach. Szersze karty mają kryjący podszyt igliwia pod rysunkiem pojedynczych igieł. Trzy nachylone karty z ciemną teksturą korony przykrywają pień z trzech stron za konarami. Wariant lekkiej korony ma większe pokrycie alfy między piętrami i większą zakładkę pasm.
 
 Limity pozostają 392 trójkąty dla bliskiego High i 20 dla wariantu lekkiego. Dwa pola świerka w atlasie nadal obsługuje wspólny materiał `plot_kit`. Proporcje i odcienie to `WORKING_VALUE`. Dowody porównania main / runda 2 / runda 3 w `artifacts/codex-b018-spruce3-s25/WYNIKI.md`.

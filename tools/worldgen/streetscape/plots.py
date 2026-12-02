@@ -1704,15 +1704,15 @@ def _spruce_twig(kit, uv, root, tip, wing, normal, occ, knee=None):
 
 
 def _spruce_core(kit, p, z, h, radius, yaw, sprite):
-    """Offset crossing cards of shadowed foliage underneath the radial sprays."""
+    """Three inclined cards of shadowed foliage shelter the bole from all sides."""
     u0, u1, v0, v1 = PK.sprite(sprite)
     for i in range(3):
-        a = yaw + 0.49 + i * math.pi / 3
+        a = yaw + 0.49 + i * math.tau / 3
         out = np.array([math.cos(a), math.sin(a)])
         side = np.array([-out[1], out[0]])
-        bottom = p + (i - 1) * 0.046 * radius * out
-        top = p - 0.045 * radius * side
-        wing = 0.86 * radius * side
+        bottom = p + radius * (0.25 * out + (i - 1) * 0.036 * side)
+        top = p + radius * (0.058 * out - 0.045 * side)
+        wing = 0.90 * radius * side
         shades = [_fol([*(out - 0.38 * side), 0.62], 0.55),
                   _fol([*(out + 0.38 * side), 0.62], 0.55)]
         kit.quad([[*(bottom - wing), z + 0.012 * h], [*(bottom + wing), z + 0.012 * h],
@@ -1734,10 +1734,11 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
     levels = min(31, max(5, round(span / 0.50) + 1))
     pitch = span / (levels - 1)
     counts = [2 + round(5 * (1 - i / (levels - 1))) for i in range(levels)]
-    # Keep the previous budget for small trees too. Reserve two short sprays
+    # Keep the previous budget for small trees too. Reserve short sprays
     # for every whorl before spending the balance on the larger lower whorls.
     budget = min(392, 12 + 8 * levels + 6 * sum(counts))
-    foliage_budget = budget - 8 - 4 - 6 - 4 * levels  # stem, leader, core and two sprays per tier
+    min_fills = 3 if levels <= 24 else 2
+    foliage_budget = budget - 8 - 4 - 6 - 2 * min_fills * levels  # stem, leader, core, reserved sprays
     while 4 * sum(counts) > foliage_budget:
         i = max(range(levels), key=lambda j: (counts[j] - 0.45 * j / levels))
         counts[i] -= 1
@@ -1749,8 +1750,8 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
         height = skirt + pitch * level
         rotation = yaw + 2.40 * level + 0.32 * hfloat(key, "whorl", level)
         reach = radius * (1 - 0.89 * f) ** 1.06
-        fills = min(2 * count, 2 + round(extra * count / boughs))
-        extra -= fills - 2
+        fills = min(2 * count, min_fills + round(extra * count / boughs))
+        extra -= fills - min_fills
         boughs -= count
         for i in range(count):
             seed = (key, level, i)

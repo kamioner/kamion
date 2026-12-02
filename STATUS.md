@@ -1334,3 +1334,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce3-s25 · generator i atlas
 - Rozdzielono krótkie odrosty po wszystkich okółkach, dodano trzy ciemne karty wewnętrzne, zagęszczono krycie igliwia i połączono pasma wariantu lekkiego większą zakładką. Wypieczono dwa pola atlasu.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b018-spruce3-s25/render-kontrolny.ps1` po wygenerowaniu fixture, potem porównanie czterech plansz i bramki budżetowe.
+
+## codex-b018-spruce3-s25 · korekta środka
+- W podglądzie próby pierwszej z 7,5 m widać było jasny pas pnia. Nachylono trzy karty wokół pnia i zarezerwowano dodatkowy krótki odrost na okółek dla średnio wysokich drzew. Podgląd po zmianie zasłania jasny pas.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b018-spruce3-s25/preview_b018.py runda3 --fixture-only` po wyjściu edytora, potem ponowić render.
