@@ -71,13 +71,17 @@ def _region():
     return graph, brg.build(graph, brg.read_origin(RDIR), rows)
 
 
-def test_region_file_is_reproducible():
+def test_region_file_is_reproducible(monkeypatch):
     """The committed game file equals a fresh build exactly as main() writes it (carriageway axes M28 + reachability
     flags M27, at the file's own format version) - no hand edits.
 
     Integration r5: until the leader regenerates the .bytes, the committed file predates M27/M28, so the legacy
     variant (raw OSM axes, M27 bits masked) is accepted too; after regeneration only the full variant matches
     (remove the legacy branch then)."""
+    from roads import standards
+
+    # GIS suites use measured widths in a session fixture. The shipped bytes use gameplay widths.
+    monkeypatch.setattr(standards, "GAMEPLAY_LANE_WIDEN_M", standards.GAMEPLAY_LANE_WIDEN_DEFAULT_M)
     graph, t_osm = _region()
     committed = open(os.path.join(brg.OUT_DIR, REGION + "_route.bytes"), "rb").read()
     (ver,) = struct.unpack_from("<H", committed, 4)

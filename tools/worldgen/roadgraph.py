@@ -210,7 +210,7 @@ def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None,
             a[k] = _a(tags[k], "osm", "high")
     # PTB2022 design minimum for the road being driven. It is never a measured clearance or a posted limit.
     cls = standards.road_class(hw)
-    if hw in ("trunk", "trunk_link") and re.search(r"(?:^|;)\s*S[0-9]+\s*(?:;|$)", tags.get("ref", "")):
+    if hw in ("trunk", "trunk_link") and re.search(r"(?:^|;)\s*S[0-9]+\s*(?:;|$)", tags.get("ref") or ""):
         cls = "S"
     a["design_clearance_m"] = _a(standards.clearance_height(cls), "default", "low")
     if tags.get("toll:hgv"):

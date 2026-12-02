@@ -132,10 +132,11 @@ def _pbf():
 
 
 @pytest.mark.skipif(not os.path.exists(_pbf()), reason="raw OSM extract not present")
-def test_real_osm_andersa_axle_load_reaches_krtg():
+def test_real_osm_andersa_axle_load_reaches_krtg(tmp_path, monkeypatch):
     """way 249640399 (Andersa, maxaxleload=11.5, G10) through osm_extract -> roadgraph.build -> KRTG."""
     import osm_extract
     import regions
+    monkeypatch.setattr(osm_extract, "CACHE_DIR", tmp_path)
     region = regions.get(REGION)
     layers = osm_extract.load_layers()
     graph = roadgraph.build(layers["roads"], layers["points"], region.bbox)

@@ -233,7 +233,8 @@ namespace NavRunner.Tests
                 Assert.True(RoutePlanner.EdgeAllowed(g, e, true) || (g.EdgeFlags[e] & RouteGraph.FlagHgvDestination) != 0);
             }
             Assert.True(limited == 0 || limited == 89, $"limit-tagged edges: 0 (old data) or 89 (maxaxleload=11.5), got {limited}");
-            Assert.Equal(0, hgvDest);
+            Assert.True(hgvDest == 0 || hgvDest == 5,
+                $"B-009: expected old data or five delivery edges on Bitwy Białostockiej, got {hgvDest}");
             var planner = new RoutePlanner(g);
             var p = RoutePath.For(g);
             int sa = g.Snap(new Vector2(-1.7f, -897.8f), RoutePlanner.SnapStartM, out _, out _, out _);

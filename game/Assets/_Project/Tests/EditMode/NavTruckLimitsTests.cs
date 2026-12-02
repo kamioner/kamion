@@ -227,7 +227,7 @@ namespace Game.Tests
                 Assert.IsTrue(g.EdgeMaxAxleLoadC[e] == 0 || g.EdgeMaxAxleLoadC[e] == RoutePlanner.TruckMaxAxleLoadCt, "edge " + e + " axle " + g.EdgeMaxAxleLoadC[e]);
             }
             Assert.IsTrue(limited == 0 || limited == 89, "limit-tagged edges: 0 (old data) or 89 (maxaxleload=11.5), got " + limited);
-            Assert.AreEqual(0, hgvDest, "no hgv=destination in this region's OSM data");
+            Assert.That(hgvDest, Is.EqualTo(0).Or.EqualTo(5), "B-009: five delivery edges after regenerating Bitwy Białostockiej");
             // hgv=no edges (6) plus access=no / emergency_access are no-truck; routing still works on the rest.
             var planner = new RoutePlanner(g);
             var p = RoutePath.For(g);

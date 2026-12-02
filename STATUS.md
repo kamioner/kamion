@@ -1310,3 +1310,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b009-clearance-s25 · generator
 - Dodano skrajnię projektową § 80, rozstrzyganie zakazu HGV i dostaw, źródła limitu oraz e-TOLL w grafie. Ewidencja S8 obejmuje 329 płatnych i 4 bezpłatne ways jezdni głównej w PBF. KRTG zachowuje dotychczasowe pole wysokości.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_truck_clearance_b009.py tests/gis/test_limit_signs_0307.py tools/worldgen/navgraph/tests`.
+
+## codex-b009-clearance-s25 · weryfikacja
+- Audyt offline obejmuje 68 grafów i 15 584 krawędzie. Obejrzano PNG przed/po oraz archiwalne kadry High clear i overcast. Kod generatora przechodzi próbne połączenie z generatorem v3 w pliku tymczasowym i round-trip v2/v3.
+- Test odtwarzalności używa szerokości z produkcji również przy łącznym uruchomieniu z GIS. Test ekstrakcji OSM przekierowano do tmp po wykryciu zapisu jednego pliku cache we współdzielonym `derived`.
+- Następny krok: `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~NavTruckLimitsTests`.

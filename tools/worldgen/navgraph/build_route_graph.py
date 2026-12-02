@@ -575,9 +575,9 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
             unmapped.append(r.get("id"))
     restr = sorted(set(restr))
     t = {"names": names, "nodes": nodes, "edges": edges, "restrictions": restr, "unmapped_restrictions": unmapped,
-         "skipped_edges": skipped, "hgv_conditional_unparsed": cond_unparsed, "closed_edges": dropped,
-         "truck_access_unverified": truck_access_unverified}
+         "skipped_edges": skipped, "hgv_conditional_unparsed": cond_unparsed, "closed_edges": dropped}
     t["reachability"] = mark_reachability(t)
+    t["truck_access_unverified"] = truck_access_unverified
     return t
 
 
