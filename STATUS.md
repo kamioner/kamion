@@ -1248,3 +1248,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-rigid-tests-s25 · bramki i archiwum wizualne
 - Zestaw porównawczy 23/23, szersza próba 147/147 wraz z czterema bramkami. Obejrzano cztery kadry High clear/overcast przed i po fali 19 dla dw669-wiadukt. Zapisano raport roboczy i logi.
 - Następny krok po zakończeniu bieżącego procesu: `Get-Content artifacts/codex-rigid-tests-s25/gis.log -Tail 100`.
+
+## codex-rigid-tests-s25 · odbiór
+- Pełny GIS: 3826 przypadków, 3798 PASS, 8 zastanych FAIL, 18 SKIP (w tym 12 wymagających przebudowy), 2 XFAIL. Cztery bramki 69/69. Czysty worktree po przywróceniu końców linii artefaktu testu. 0 kafli do redo z tego zadania.
+- Następny krok lidera po fali 20: `git log --oneline 1a93accc5..codex-rigid-tests-s25`. Raport z listą porażek i dowodami w `artifacts/codex-rigid-tests-s25/WYNIKI.md`.
