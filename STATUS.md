@@ -1326,3 +1326,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce2-s25 · przekazanie
 - Końcowy przebieg: 88 PASS w 105,84 s, 48 kadrów Unity i cztery obejrzane plansze. Low przy 3 m nadal ma widoczne krawędzie poszczególnych pasm. Dowody i WYNIKI.md są w katalogu zadania, SHA-256 kopii 48 PNG są zgodne.
 - Następny krok lidera: `git diff --stat codex-b018-spruce-s25..codex-b018-spruce2-s25`, potem baseline, regeneracja i odbiór WorldC według WYNIKI.md.
+
+## codex-b018-spruce3-s25 · rozpoznanie
+- Baza rundy 2 c4c498b21. Sprawdzono czyste worktree, ADR 0170 i DRAFT B-018 oraz zachowano plansze przed zmianą. Model i atlas baseline z rundy 2 odpowiadają main 25caceb81.
+- Następny krok: `rg -n 'def _spruce_(boughs|skirt|slot)' tools/worldgen/streetscape` i zagęszczenie korony w limitach 392 / 20 tris.
