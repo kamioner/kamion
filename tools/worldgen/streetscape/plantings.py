@@ -701,6 +701,7 @@ G7 = {
     "thuja_h_m": (2.4, 3.6),
     "thuja_corner_h_m": 4.0,        # 19: taller on the corners, rounded (was 3.0 m)
     "thuja_w_m": (0.8, 1.2),        # 19
+    "thuja_untrimmed_share": 0.25,  # WORKING_VALUE: R5 distinguishes rows and walls, with no pruning census
     "hedge_gap_m": (0.3, 0.6),      # 19: 0.3-1.0 m behind the fence line (skin of the hedge, not its axis)
     "broadleaf_h_m": (1.2, 1.5),    # 20 (0.8-1.5 m) cut to the part that counts as a hedge >= 1.2 m (# 15)
     "broadleaf_w_m": (0.5, 0.8),    # 20
@@ -732,7 +733,7 @@ CARD_STRETCH = (0.80, 1.30)       # a crown card is drawn at most this far off i
 # (~14 triangles / m). WORKING_VALUE (G7 # 19: plants 0.8-1.2 m wide)
 THUJA_PITCH_M = (1.0, 1.1)
 THUJA_WALL_PITCH_M = (2.0, 3.2)   # station pitch of the wall body: High, Low (Low as before ADR 0170); High 1.5 m left stretch_04 84 tris under 2 M
-THUJA_TIP_LOW_M = (0.50, 0.60)    # the wall's crest stands this far below the nominal height; the tips rise this far above it + 0.25
+THUJA_CREST_DROP_M = 0.39        # WORKING_VALUE: shallow relief above the clipped shoulder
 # cross-section of a clipped thuja wall per side, foot -> shoulder: (half-thickness factor, height factor, normal out,
 # normal up, occlusion); the crest (centre line, full height) closes it. Photos G7-P11 / P12: battered sides, a
 # rounded top, a dark foot.
@@ -748,35 +749,68 @@ _THUJA_PROFILE_LOW = ((0.86, 0.00, 0.95, 0.05, 0.45), (0.99, 0.36, 1.00, 0.08, 0
 def _fold(v, step, lo, hi, d):
     """next value of a ping-pong walk in [lo, hi]: adjacent stretches of a row mirror at the vertex, so a row that
     does not tile never shows a seam"""
-    if not lo <= v + d * step <= hi:
-        d = -d
-    return min(max(v + d * step, lo), hi), d
+    along = min(max(v + d * step, lo), hi)
+    back = min(max(v - d * step, lo), hi)
+    if abs(back - v) > abs(along - v) + 1e-9:
+        return back, -d
+    return along, d
 
 
-def thuja_hedge(kit, a, b, n, zf, h, key, thick=1.0, low=False, raise_ends=(0.0, 0.0)):
+def _thuja_corner_height(s, length, raise_ends):
+    return (raise_ends[0] * max(0.0, 1.0 - s / 4.0) ** 0.7
+            + raise_ends[1] * max(0.0, 1.0 - (length - s) / 4.0) ** 0.7)
+
+
+def _untrimmed_thujas(kit, a, t, n, zf, length, h, key, thick, low, raise_ends):
+    # R5: 0.9–1.4 m for young rows; combine separate, ground-reaching crowns with
+    # deterministic differences in height, spacing and spread on both tiers.
+    count = max(1, round(length / 1.15))
+    pitch = length / count
+    angle = math.atan2(t[1], t[0])
+    for i in range(count):
+        s = (i + 0.32 + 0.36 * PLT.hfloat(key, "row-s", i)) * pitch
+        axis = a + t * s
+        offset = 0.18 * thick * (PLT.hfloat(key, "row-n", i) - 0.5)
+        p = axis + n * offset
+        height = h * (0.84 + 0.24 * PLT.hfloat(key, "row-h", i))
+        height = min(height + _thuja_corner_height(s, length, raise_ends), h + max(raise_ends) + 0.18)
+        spread = pitch * (1.05 + 0.37 * PLT.hfloat(key, "row-width", i))
+        yaw = 0.36 * (PLT.hfloat(key, "row-yaw", i) - 0.5)
+        variant = "thuja_b" if PLT.hfloat(key, "row-sprite", i) < 0.5 else "thuja_a"
+        ground = zf(p)
+        for rot in (yaw, yaw + math.pi / 2):
+            width = min(spread, 2 * min(s, length - s) / max(abs(math.cos(rot)), 1e-6),
+                        (thick - 2 * abs(offset)) / max(abs(math.sin(rot)), 1e-6))
+            PLT.card(kit, p, ground - 0.05, variant, width, height, angle + rot,
+                     occ_mid=None if low else 0.72)
+
+
+def thuja_hedge(kit, a, b, n, zf, h, key, thick=1.0, low=False, raise_ends=(0.0, 0.0), untrimmed=False):
     """Clipped thuja wall a -> b (n: unit normal towards the street), G7 # 19, photos G7-P11 / P12: the foliage row of
     the kit atlas (`thuja`, 1 m of twigs in v, drawn 1 : 1 on High), a battered side with a rounded top, stations whose
     height / thickness / axis wander, ends narrowed and capped. raise_ends: extra height (m) at a / b that fades over
-    4 m - the taller, rounded corner plants. Returns the length built (m)."""
+    4 m - the taller, rounded corner plants. Untrimmed fronts use separate crowns. Returns the length built (m)."""
     L = float(np.hypot(*(b - a)))
     if L < 1.5:
         return 0.0
     t = (b - a) / L
+    if untrimmed:
+        _untrimmed_thujas(kit, a, t, n, zf, L, h, key, thick, low, raise_ends)
+        return L
     prof = _THUJA_PROFILE_LOW if low else _THUJA_PROFILE
     npl = max(1, int(round(L / THUJA_PITCH_M[1 if low else 0])))              # plants
     pitch = L / npl
     nw = max(2, int(round(L / THUJA_WALL_PITCH_M[1 if low else 0])))         # stations (s, noise index, kind)
-    st = [(L * k / nw, k, "end" if k in (0, nw) else "wall") for k in range(nw + 1)]
-    nb = len(st) - 1
 
-    def crest(s):                                            # nominal top of the wall at s, without the per-plant noise
-        return h + raise_ends[0] * max(0.0, 1.0 - s / 4.0) ** 0.7 + raise_ends[1] * max(0.0, 1.0 - (L - s) / 4.0) ** 0.7             + 0.07 * math.sin(ph0 + s * 0.8) - THUJA_TIP_LOW_M[0]
+    def crest(s):
+        return h + _thuja_corner_height(s, L, raise_ends) + 0.13 * math.sin(ph0 + s * 0.8) - THUJA_CREST_DROP_M
+
     v0, v1 = PLT.PK.row("thuja")
     dv = v1 - v0
     row_m = PLT.PK.ROW_H_M["thuja"]
     ulo, uhi = 0.02, PLT.PK.THUJA_GREEN_U - 0.03             # the live stretch of the row
     ph0, ph1 = PLT.hfloat(key, "tp0") * 6.2832, PLT.hfloat(key, "tp1") * 6.2832
-    hb = h - THUJA_TIP_LOW_M[0]                              # the body under the tip cards: its twig row is drawn ~1 : 1
+    hb = h - THUJA_CREST_DROP_M                               # the body under the tip cards: its twig row is drawn ~1 : 1
     pts = [(thick / 2 * kw, hb * kh) for kw, kh, *_ in prof] + [(0.0, hb)]
     vs, vv, dd = [0.04], 0.04, 1
     for i in range(1, len(pts)):
@@ -787,14 +821,17 @@ def thuja_hedge(kit, a, b, n, zf, h, key, thick=1.0, low=False, raise_ends=(0.0,
     V, UV, C = [], [], []
     us = [[ulo + (uhi - ulo) * PLT.hfloat(key, "tu", sd), 1] for sd in range(2)]
     s_prev = 0.0
-    for k, (s, ip, kind) in enumerate(st):
-        endf = 0.62 if kind == "end" else 1.0
-        c = a + t * s + n * (0.05 * (PLT.hfloat(key, "to", k) * 2 - 1))
+    for k in range(nw + 1):
+        s = L * k / nw
+        end = k in (0, nw)
+        endf = 0.72 if end else 1.0
+        offset = 0.035 * thick * (PLT.hfloat(key, "to", k) * 2 - 1)
+        c = a + t * s + n * offset
         zz = zf(a + t * s) - 0.03
         # height: the wall's slow wander + the plant's own + a little per shoulder (no flat tops)
-        hh = (crest(s) + (0.06 if low else 0.09) * (PLT.hfloat(key, "th", ip) * 2 - 1)) * (0.94 if kind == "end" else 1.0)
-        w = thick / 2 * (1.0 + 0.08 * math.sin(ph1 + s * 1.1) + 0.06 * (PLT.hfloat(key, "tw", k) * 2 - 1)) * endf
-        dip, og = 0.0, 1.0
+        hh = (crest(s) + 0.10 * (PLT.hfloat(key, "th", k) * 2 - 1)) * (0.96 if end else 1.0)
+        w = (thick / 2 - abs(offset)) * endf
+        w *= 0.94 + 0.04 * math.sin(ph1 + s * 1.1) + 0.02 * (PLT.hfloat(key, "tw", k) * 2 - 1)
         du, s_prev = (s - s_prev) / PLT.PK.KIT_M, s
         for sd, sg in enumerate((1.0, -1.0)):
             if k:
@@ -805,39 +842,61 @@ def thuja_hedge(kit, a, b, n, zf, h, key, thick=1.0, low=False, raise_ends=(0.0,
                 else:
                     kw, kh, no, nu, occ = 0.0, 1.0, 0.0, 1.0, 1.0
                 q = c + n * (sg * w * kw)
-                # the dip takes the top of the wall down (shoulder and crest), not its foot
-                V.append([q[0], q[1], zz + hh * kh - dip * min(kh / 0.7, 1.0)])
+                V.append([q[0], q[1], zz + hh * kh])
                 UV.append([us[sd][0], v0 + dv * vs[i]])
-                C.append(PLT._fol([n[0] * sg * no, n[1] * sg * no, nu], occ * og))
+                C.append(PLT._fol([n[0] * sg * no, n[1] * sg * no, nu], occ))
     m = 2 * mp
     T = []
-    for k in range(nb):
+    for k in range(nw):
         for sd in range(2):
             b0, b1 = k * m + sd * mp, (k + 1) * m + sd * mp
             for i in range(mp - 1):
                 q = (b0 + i, b1 + i, b1 + i + 1, b0 + i + 1)
                 T += [(q[0], q[1], q[2]), (q[0], q[2], q[3])] if sd == 0 else [(q[1], q[0], q[3]), (q[1], q[3], q[2])]
-    for o, flip in ((0, False), (nb * m, True)):             # end caps: a fan over the two half profiles
-        ring = [o + i for i in range(mp)] + [o + mp + i for i in range(mp - 2, -1, -1)]
-        for i in range(1, len(ring) - 1):
-            T.append((ring[0], ring[i + 1], ring[i]) if not flip else (ring[0], ring[i], ring[i + 1]))
+    # Each end has its own UVs: U across the actual width in metres, V up
+    # the same bands as the wall. Reusing the side UVs collapsed the U span.
+    for o, flip in ((0, False), (nw * m, True)):
+        base = len(V)
+        centre = np.asarray(V[o + mp - 1][:2])
+        u_mid = 0.25 + 0.30 * PLT.hfloat(key, "end-u", flip)
+        cap_v, direction = [0.04], 1
+        for i in range(1, mp):
+            rise = V[o + i][2] - V[o + i - 1][2]
+            vv, direction = _fold(cap_v[-1], min(rise / row_m, 0.90), 0.04, 0.96, direction)
+            cap_v.append(vv)
+        face = t if flip else -t
+        for i in range(m - 1):
+            level = i % mp
+            point = V[o + i]
+            V.append(point)
+            u = u_mid + float((np.asarray(point[:2]) - centre) @ n) / PLT.PK.KIT_M
+            UV.append([u, v0 + dv * cap_v[level]])
+            kh, occ = (prof[level][1], prof[level][4]) if level < len(prof) else (1.0, 1.0)
+            C.append(PLT._fol([*face, 0.18 + 0.6 * kh], occ))
+        for i in range(mp - 2):
+            quad = (base + i, base + i + 1, base + mp + i + 1, base + mp + i)
+            if flip:
+                quad = quad[::-1]
+            T.extend(((quad[0], quad[1], quad[2]), (quad[0], quad[2], quad[3])))
+        tip = (base + mp - 2, base + mp - 1, base + m - 2)
+        T.append(tip[::-1] if flip else tip)
     kit.tris(V, UV, T, C)
     # the plants' tips: the top of a thuja silhouette card per plant, standing in the wall's axis with its cut
     # lower edge inside the body - a scalloped line of round, ragged tips instead of a ruled top (2 triangles a plant)
     for i in range(npl):
-        s = (i + 0.5 + 0.2 * (PLT.hfloat(key, "cs", i) - 0.5)) * pitch
-        wc = pitch * (1.38 + 0.14 * PLT.hfloat(key, "cw", i))       # the card's column is 0.72 of its width: tips touch
-        hc_ = 0.45 + THUJA_TIP_LOW_M[1] + 0.25 * PLT.hfloat(key, "ch", i)
-        c = a + t * s + n * (0.10 * (PLT.hfloat(key, "cn", i) * 2 - 1))
+        s = (i + 0.5 + 0.42 * (PLT.hfloat(key, "cs", i) - 0.5)) * pitch
+        wc = min(pitch * (1.10 + 0.40 * PLT.hfloat(key, "cw", i)), 2 * min(s, L - s))
+        hc_ = 0.45 + 0.23 + 0.46 * PLT.hfloat(key, "ch", i)
+        c = a + t * s + n * (0.10 * thick * (PLT.hfloat(key, "cn", i) * 2 - 1))
         z0 = zf(a + t * s) - 0.03 + crest(s) - 0.45                # the cut edge: 0.45 m under the wall's crest
         u0, u1, sv0, sv1 = PLT.PK.sprite("thuja_a" if PLT.hfloat(key, "cp", i) < 0.5 else "thuja_b")
         if PLT.hfloat(key, "cf", i) < 0.5:
             u0, u1 = u1, u0
-        vb = sv1 - (sv1 - sv0) * 0.42                    # the round top of the card (squashed to ~0.75 : 1)
+        vb = sv1 - (sv1 - sv0) * (0.36 + 0.14 * PLT.hfloat(key, "cv", i))
         A, B = c - t * (wc / 2), c + t * (wc / 2)
         kit.quad([[*A, z0], [*B, z0], [*B, z0 + hc_], [*A, z0 + hc_]], [[u0, vb], [u1, vb], [u1, sv1], [u0, sv1]],
-                 [PLT._fol([-t[0] * 0.5, -t[1] * 0.5, 0.7], 0.92), PLT._fol([t[0] * 0.5, t[1] * 0.5, 0.7], 0.92),
-                  PLT._fol([t[0] * 0.3, t[1] * 0.3, 0.9]), PLT._fol([-t[0] * 0.3, -t[1] * 0.3, 0.9])])
+                 [PLT._fol([-t[0] * 0.5, -t[1] * 0.5, 0.7], 0.74), PLT._fol([t[0] * 0.5, t[1] * 0.5, 0.7], 0.74),
+                  PLT._fol([t[0] * 0.3, t[1] * 0.3, 0.9], 0.86), PLT._fol([-t[0] * 0.3, -t[1] * 0.3, 0.9], 0.86)])
     return L
 
 
@@ -924,7 +983,7 @@ def _emit(buf, kit, groups, half, src, rep, strict=True):
 
 def front_gardens(buf, rp, zf, report, half=1024.0):
     """ADR 0163 (replaces the ADR 0154 fronts): the planned front greenery of the house plots (plan_house_greenery) -
-    clipped thuja walls 2.0-2.5 m (3 m on corners), low broadleaf hedges, strips of low shrubs - merged into the plots'
+    thuja walls or untrimmed rows, low broadleaf hedges, strips of low shrubs - merged into the plots'
     own chunk groups on both chunk variants (High, and Low / Medium: the mass at eye level A16 was missing).
     Gates, wickets, driveways, door zones and the house are keep-outs; nothing is built outside the plot."""
     kinds = rp.get("front_green") or {}
@@ -951,6 +1010,7 @@ def front_gardens(buf, rp, zf, report, half=1024.0):
         if kind == "thuja":
             h = G7["thuja_h_m"][0] + (G7["thuja_h_m"][1] - G7["thuja_h_m"][0]) * PLT.hfloat(key, "g7-th")
             thick = G7["thuja_w_m"][0] + (G7["thuja_w_m"][1] - G7["thuja_w_m"][0]) * PLT.hfloat(key, "g7-tw")
+            untrimmed = PLT.hfloat(key, "g7-thuja-habit") < G7["thuja_untrimmed_share"]
         elif kind == "broadleaf":
             h = G7["broadleaf_h_m"][0] + (G7["broadleaf_h_m"][1] - G7["broadleaf_h_m"][0]) * PLT.hfloat(key, "g7-bh")
             thick = G7["broadleaf_w_m"][0] + (G7["broadleaf_w_m"][1] - G7["broadleaf_w_m"][0]) * PLT.hfloat(key, "g7-bw")
@@ -982,9 +1042,9 @@ def front_gardens(buf, rp, zf, report, half=1024.0):
                     ends = (extra if corner[0] and np.linalg.norm(q0 - e0) < 0.5 else 0.0,
                             extra if corner[1] and np.linalg.norm(q1 - e1) < 0.5 else 0.0)
                     kit.tag, kit.low = "g7_thuja_hedge", False
-                    length = thuja_hedge(kit, q0, q1, normal, zf, h, hk, thick=thick, raise_ends=ends)
+                    length = thuja_hedge(kit, q0, q1, normal, zf, h, hk, thick=thick, raise_ends=ends, untrimmed=untrimmed)
                     kit.low = "only"
-                    thuja_hedge(kit, q0, q1, normal, zf, h, hk, thick=thick, low=True, raise_ends=ends)
+                    thuja_hedge(kit, q0, q1, normal, zf, h, hk, thick=thick, low=True, raise_ends=ends, untrimmed=untrimmed)
                     kit.low = True
                     rep["m"]["thuja"] += length
                 elif kind == "broadleaf":
@@ -1024,8 +1084,11 @@ def front_gardens(buf, rp, zf, report, half=1024.0):
         if kind != "low":
             rep["heights_m"].append(round(h, 2))
             rep["widths_m"].append(round(thick, 2))
-        rep["list"].append({"plot": plot["id"], "kind": kind, "m": round(built, 1), "front_m": round(front_m, 1),
-                            "h_m": round(h, 2), "w_m": round(thick, 2)})
+        entry = {"plot": plot["id"], "kind": kind, "m": round(built, 1), "front_m": round(front_m, 1),
+                 "h_m": round(h, 2), "w_m": round(thick, 2)}
+        if kind == "thuja":
+            entry["habit"] = "untrimmed" if untrimmed else "clipped"
+        rep["list"].append(entry)
     rep["m"] = {k: round(v, 1) for k, v in rep["m"].items()}
     rep["front_m"] = round(rep["front_m"], 1)
     report["garden_fronts"] = rep

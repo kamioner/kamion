@@ -128,6 +128,37 @@ def test_corner_plants_are_taller_but_never_above_three_metres():
     assert V[V[:, 0] > 8.0][:, 2].max() < 2.2 + 0.45                              # the plants' tip cards (ADR 0170)
 
 
+@pytest.mark.parametrize("low", [False, True])
+def test_thuja_end_uvs_cover_the_width_at_the_same_scale_as_the_long_side(low):
+    a, b, n = np.array([0., 0.]), np.array([24., 0.]), np.array([0., -1.])
+    kit = PLT.Kit()
+    PT.thuja_hedge(kit, a, b, n, lambda q: 0.02 * q[0], 3.6, "cap", low=low, raise_ends=(0.4, 0.))
+    vertices, uv, triangles = kit.V[0], kit.UV[0], kit.T[0]
+    for end in (a[0], b[0]):
+        cap = triangles[np.isclose(vertices[triangles, 0], end).all(axis=1)]
+        assert len(cap) == (7 if low else 9)
+        points = vertices[cap]
+        mapped = uv[cap]
+        assert np.ptp(mapped[:, :, 0]) * PK.KIT_M == pytest.approx(np.ptp(points[:, :, 1]))
+        d1, d2 = mapped[:, 1] - mapped[:, 0], mapped[:, 2] - mapped[:, 0]
+        assert (np.abs(d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) > 1e-5).all()
+
+
+@pytest.mark.parametrize("low", [False, True])
+def test_untrimmed_thuja_varies_plant_sizes_inside_the_same_footprint(low):
+    a, b, n = np.array([0., 0.]), np.array([16., 0.]), np.array([0., -1.])
+    kits = [PLT.Kit(), PLT.Kit()]
+    for kit, untrimmed in zip(kits, (False, True)):
+        PT.thuja_hedge(kit, a, b, n, lambda q: 0.0, 3.0, "row", low=low, untrimmed=untrimmed)
+    clipped, natural = kits
+    vertices = natural.out()[0]
+    assert vertices[:, 0].min() >= -1e-6 and vertices[:, 0].max() <= 16.0 + 1e-6
+    assert np.abs(vertices[:, 1]).max() <= 0.5 + 1e-6
+    assert all(v[:, 2].min() < 0 for v in natural.V)
+    assert np.ptp([v[:, 2].max() for v in natural.V]) > 0.3
+    assert sum(map(len, natural.T)) < sum(map(len, clipped.T))
+
+
 def test_front_hedge_keeps_gate_free_stays_in_the_plot_and_is_on_low_too():
     key, rp = _key_of_kind("thuja")
     buf = _buf()
