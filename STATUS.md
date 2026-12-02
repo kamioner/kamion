@@ -1243,3 +1243,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-krtg-viaway-s25 · generator i format
 - Generator mapuje skierowane sekwencje i zapisuje je w KRTG v3. Stare grafy zachowują format v2. Pierwszy przebieg pytest dał 238 PASS i 1 FAIL porównania istniejącego zasobu regionu C z generatorem.
 - Następny krok: `dotnet test tools/nav-runner/NavRunner.sln` po dodaniu odczytu i stanu historii w A*. Porównanie zasobu C powtórzyć na generatorze sprzed zmiany.
+
+## codex-krtg-viaway-s25 · czytnik i A*
+- Czytnik C# obsługuje v1–v3. A* rozróżnia dojazdy z inną historią via-way, także przy wspólnej krawędzi. .NET 119 PASS. Audyt w pamięci zakodował 26 sekwencji w 8 kaflach, a dotychczasowe sekcje wyszły bajt w bajt.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests tests/gis/test_stage_turn_restrictions.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

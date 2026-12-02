@@ -17,8 +17,8 @@ namespace Game.Core.Navigation
     }
 
     /// <summary>
-    /// A* over directed edges of a <see cref="RouteGraph"/> (edge-based, so OSM turn restrictions and the no-U-turn rule
-    /// of a 16.5 m combination are exact). Cost = travel time of a truck; all buffers are allocated once per graph, so a
+    /// A* over directed edges of a <see cref="RouteGraph"/> and active via-way restriction prefixes.
+    /// Cost = travel time of a truck; all buffers are allocated once per graph, so a
     /// plan or a re-plan after leaving the route allocates nothing (EditMode test). Typical cost on this region: see ADR 0150.
     /// All speeds and penalties are WORKING_VALUES (no measured truck travel times in the project yet).
     /// </summary>
@@ -93,7 +93,7 @@ namespace Game.Core.Navigation
         readonly float[] m_Cost;
         readonly int[] m_Parent, m_Stamp;
         readonly bool[] m_Closed;
-        readonly int[] m_HeapItem;
+        readonly int[] m_HeapItem, m_HeapPosition;
         readonly float[] m_HeapKey;
         int m_HeapCount, m_Gen;
 
@@ -104,12 +104,11 @@ namespace Game.Core.Navigation
         public RoutePlanner(RouteGraph g)
         {
             m_G = g;
-            int n = g.DirectedCount + 1;
+            int n = g.SearchStateCount + 1;
             m_Cost = new float[n]; m_Parent = new int[n]; m_Stamp = new int[n]; m_Closed = new bool[n];
-            int cap = n * 8 + 64;
-            m_HeapItem = new int[cap]; m_HeapKey = new float[cap];
-            m_EdgeFirstPoint = new int[2 * g.EdgeCount + 8];
-            m_EdgeLastPoint = new int[2 * g.EdgeCount + 8];
+            m_HeapItem = new int[n]; m_HeapPosition = new int[n]; m_HeapKey = new float[n];
+            m_EdgeFirstPoint = new int[n + 7];
+            m_EdgeLastPoint = new int[n + 7];
             m_Scratch = RoutePath.For(g);
         }
 
@@ -147,21 +146,26 @@ namespace Game.Core.Navigation
 
         void Push(int item, float key)
         {
-            if (m_HeapCount >= m_HeapItem.Length) return;   // cannot happen with the capacity above; drop rather than allocate
-            int i = m_HeapCount++;
+            // Decrease key when the state is already queued. A position from a previous plan
+            // is valid only when the current heap actually contains this item there.
+            int i = m_HeapPosition[item];
+            if (i < 0 || i >= m_HeapCount || m_HeapItem[i] != item) i = m_HeapCount++;
             while (i > 0)
             {
                 int p = (i - 1) >> 1;
                 if (m_HeapKey[p] <= key) break;
                 m_HeapItem[i] = m_HeapItem[p]; m_HeapKey[i] = m_HeapKey[p];
+                m_HeapPosition[m_HeapItem[i]] = i;
                 i = p;
             }
             m_HeapItem[i] = item; m_HeapKey[i] = key;
+            m_HeapPosition[item] = i;
         }
 
         int Pop()
         {
             int top = m_HeapItem[0];
+            m_HeapPosition[top] = -1;
             int last = --m_HeapCount;
             if (last > 0)
             {
@@ -174,9 +178,11 @@ namespace Game.Core.Navigation
                     if (c + 1 < last && m_HeapKey[c + 1] < m_HeapKey[c]) c++;
                     if (m_HeapKey[c] >= key) break;
                     m_HeapItem[i] = m_HeapItem[c]; m_HeapKey[i] = m_HeapKey[c];
+                    m_HeapPosition[m_HeapItem[i]] = i;
                     i = c;
                 }
                 m_HeapItem[i] = item; m_HeapKey[i] = key;
+                m_HeapPosition[item] = i;
             }
             return top;
         }
@@ -282,7 +288,7 @@ namespace Game.Core.Navigation
             bool startInTrap = g.EdgeNoReturnMask[se] || g.NodeNoReturnMask[g.EdgeFrom[se]];
 
             int gen = Gen();
-            int goalState = g.DirectedCount;
+            int goalState = g.SearchStateCount;
             m_HeapCount = 0;
             float hInv = 3.6f / MaxTruckKmh;
             int goalPrev = -1, goalVia = -1;   // goalVia = directed edge that reaches the goal point; goalPrev = its predecessor (-1: start)
@@ -310,8 +316,9 @@ namespace Game.Core.Navigation
                 }
                 if (StrictCargo && se == ge && (g.EdgeFlags[se] & RouteGraph.FlagHgvDestination) != 0) continue;
                 float cost = pen + (seLen - along) / v;
-                m_Stamp[d] = gen; m_Cost[d] = cost; m_Parent[d] = -1; m_Closed[d] = false;
-                Push(d, cost + Vector2.Distance(g.NodePos[g.EndNode(d)], gPt) * hInv);
+                int seed = g.AdvanceSearchState(-1, d);
+                m_Stamp[seed] = gen; m_Cost[seed] = cost; m_Parent[seed] = -1; m_Closed[seed] = false;
+                Push(seed, cost + Vector2.Distance(g.NodePos[g.EndNode(d)], gPt) * hInv);
             }
             if (goalVia >= 0) Push(goalState, goalCost);
 
@@ -325,8 +332,9 @@ namespace Game.Core.Navigation
                 LastExpanded++;
                 if (key > goalCost) break;
                 float gs = m_Cost[s];
-                int node = g.EndNode(s), inE = s >> 1;
-                bool deadEnd = g.ChoicesAt(node, s) == 0;
+                int incoming = g.SearchDirected(s);
+                int node = g.EndNode(incoming), inE = incoming >> 1;
+                bool deadEnd = g.ChoicesAt(node, incoming) == 0;
                 for (int k = g.OutStart[node]; k < g.OutStart[node + 1]; k++)
                 {
                     int d = g.OutDirected[k], e = d >> 1;
@@ -339,8 +347,10 @@ namespace Game.Core.Navigation
                     else
                     {
                         if (!g.TurnAllowed(inE, node, e)) continue;
-                        extra = TurnCost(s, d);
+                        extra = TurnCost(incoming, d);
                     }
+                    int next = g.AdvanceSearchState(s, d);
+                    if (next < 0) continue;
                     if ((g.EdgeFlags[e] & RouteGraph.FlagNoTruck) != 0 && e != ge) continue;
                     if (!startInTrap && !AllowTileExit && g.EdgeNoReturnMask[e]) continue;   // ADR 0168: never route into the no-return zone
                     if (StrictCargo)
@@ -364,10 +374,10 @@ namespace Game.Core.Navigation
                     }
                     if (StrictCargo && (g.EdgeFlags[e] & RouteGraph.FlagHgvDestination) != 0) continue;
                     float nc = gs + extra + len / v;
-                    if (nc < CostOf(d))
+                    if (nc < CostOf(next))
                     {
-                        m_Stamp[d] = gen; m_Cost[d] = nc; m_Parent[d] = s; m_Closed[d] = false;
-                        Push(d, nc + Vector2.Distance(g.NodePos[g.EndNode(d)], gPt) * hInv);
+                        m_Stamp[next] = gen; m_Cost[next] = nc; m_Parent[next] = s; m_Closed[next] = false;
+                        Push(next, nc + Vector2.Distance(g.NodePos[g.EndNode(d)], gPt) * hInv);
                     }
                 }
             }
@@ -382,7 +392,7 @@ namespace Game.Core.Navigation
             path.DirectedCount = n + 1;
             path.Directed[n] = goalVia;
             int idx = n - 1;
-            if (goalPrev >= 0) for (int s = goalPrev; s >= 0; s = m_Parent[s]) path.Directed[idx--] = s;
+            if (goalPrev >= 0) for (int s = goalPrev; s >= 0; s = m_Parent[s]) path.Directed[idx--] = g.SearchDirected(s);
 
             path.Destination = gPt;
             path.DestinationName = g.EdgeName[ge];
