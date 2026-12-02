@@ -700,37 +700,30 @@ overrides:
   # ---------------------------------------------------------------- road furniture after Mapillary (ADR 0069)
   # Mapillary photos (CC BY-SA 4.0, D42, ADR 0065) are references only: positions and forms read off them, no pixels.
   # `mapillary` lists the image ids (Data/raw/mapillary/<region>/manifest.jsonl: author, date, lat/lon, compass).
-  - id: andersa-putry-cantilever-p37
+  - id: andersa-putry-e1-link-portal
     kind: sign_gantry
-    form: cantilever
-    column_side: L
-    osm_way: 173956083
-    before_node: n1852129066
-    distance_m: 100.0
-    # ADR 0236 (research R2-081, KartaView 3686129 / 313, 2021-06-23, CC BY-SA 4.0: content only, our own face): the
-    # board on this arm is an E-1 with a crossroads diagram - 8 E67 Warszawa / 65 Ełk above the vertical road, 675
-    # Centrum on the left arm (crossed out with tape in 2021, signed again on the 2024 portal p40: kept), 8 E67
-    # Augustów / 19 Kuźnica PL BY on the right arm. Until now a 5-row list board from the OSM destination tags at the
-    # WORKING_VALUE 0.62 m row (4.6 x 3.3 m). size_m WORKING_VALUE: width as before (2020 frame), height from the
-    # 2.5 : 1 proportion of the R2-068 frame (seen ~35 deg off axis); letters then 173 mm (group V-VI, Tabela 1.9).
+    osm_way: 606396463
+    before_node: n2840742310
+    distance_m: 2.4
+    columns_en: [[-386.2, -102.9], [-377.7, -95.5]]
+    beam_depth_m: 0.5
     boards:
       - lanes: [0, 1]
-        size_m: [4.6, 1.85]
+        size_m: [4.1, 2.2]
         style: e1_cross
         top: [[["8", E67], Warszawa], [["65"], Ełk]]
         left: [[["675"], Centrum]]
         right: [[["8", E67], Augustów], [["19"], Kuźnica PL BY]]
-    mapillary: ["995780104564541", "1240467703063612"]
+    mapillary: ["1019514999852746", "995780104564541"]
     r2: [R2-081, R2-068]
+    orthophoto: "GUGiK WMS ORTO HighResolution, bbox 777575,596111,777623,596159 (EPSG:2180)"
     reason: >-
-      Mapillary 995780104564541 (richlv, 2020-08-15) shows one lattice column in the gore left of the link to Rondo
-      Putry (after the ramp to the viaduct splits off) and a lattice arm over both lanes carrying one direction board
-      (Warszawa / Ełk, Augustów / Kuźnica, Centrum); 1240467703063612 (2018) is taken under the arm. OSM has no
-      gantry; destinations and refs come from the OSM destination / destination:ref tags of the target ways; DK8 /
-      E67 (route relations, not in the road graph) are refs_extra. Station ~18 m after the split (100 m before node
-      1852129066) read off the photos, WORKING_VALUE. The board is our schematic drawing, not the real diagram board.
-    confidence: low
-    verify: station of the column and the board layout on site
+      B-006: P7-004 (kino, 2024-07-26) shows the E-1 diagram on a two-column portal with the p40 portal behind
+      it. Replace the single-column p37 model. Column axes from the GUGiK crop; station from their midpoint
+      projected on the road graph. Board size and beam depth are WORKING_VALUE, scaled from the photo by the
+      11.3 m column spacing. Diagram content from P7-003 and R2-081, drawn by the existing generator.
+    confidence: medium
+    verify: footing clearance and board height in the imported world
   - id: andersa-putry-portal-p40
     kind: sign_gantry
     osm_way: 173956083
