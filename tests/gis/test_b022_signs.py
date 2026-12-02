@@ -53,6 +53,7 @@ def test_crossing_face_has_both_symbols_and_a_flush_panel():
     sign = next(s for s in report["signs"] if s["id"] == "ec-island-d6")
     assert sign["faces"] == ["D-6b", "D-6b-panel"]
     assert sign["face_confidence"] == {"D-6b-panel": "UNVERIFIED"}
+    assert sign["travel_bearing_deg"] == 195
     for lod in G3.prototypes()[sign["proto"]][:2]:
         low, high = _face_bounds(lod)
         assert low[2] == pytest.approx(2.10)

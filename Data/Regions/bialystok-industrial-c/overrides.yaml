@@ -2819,7 +2819,7 @@ overrides:
     kind: gate3_sign
     photo: ["commons:cm92458760"]
     at_en: [537.16, -745.26]
-    travel_bearing_deg: 211
+    travel_bearing_deg: 195   # WORKING_VALUE: a ~15° face fits the ~48 px silhouette in the 960 px photo
     lower_edge_m: 2.10
     parts:
       - {face: D-6b}

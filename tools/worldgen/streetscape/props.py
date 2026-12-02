@@ -1335,8 +1335,6 @@ def build_all(sign_codes, boards):
     P = {}
     for cls, d in S.LAMP.items():
         P[f"lamp_{int(d['h'])}m"] = lamp(d["h"], d["bracket"])
-    # B-022, EC island: ~210 mm shaft at the paving (ADR 0172), without a projecting concrete cap.
-    P["lamp_flush_10m"] = lamp(S.LAMP["G"]["h"], S.LAMP["G"]["bracket"], footing=False, base_radius=0.105)
     for kind, hh in LAMP_OLD:
         P[f"lamp_old_{kind}_{hh}m"] = lamp_old(float(hh), kind)
         P[f"lamp_old_{kind}_led_{hh}m"] = lamp_old(float(hh), kind, led=True)     # ADR 0216: LED retrofit of the family

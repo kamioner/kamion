@@ -63,6 +63,7 @@ from . import signs as SG
 KIND = "gate3_sign"
 KIND_SIGNAL = "gate3_signal"      # ADR 0161
 KIND_LAMP = "gate3_lamp"          # ADR 0172
+FLUSH_LAMP = "lamp_flush_10m"     # B-022, EC island
 PX_M = 420                    # texture resolution of a face, px per metre (before export resamples to 512 px width)
 SWATCH_PX = 24                # post / back colour swatches, right of the faces
 TEAL = (0, 126, 122)          # Białystok street-name plates and their posts (Mapillary 504348097385466, read by eye)
@@ -549,6 +550,9 @@ def _lamps(pl, overrides, rep, carriage, islands):
         if q is None or not proto.startswith("lamp_"):
             rep["stale"].append(f"{o['id']}: on a carriageway or not a lamp prototype ({proto})")
             continue
+        if proto == FLUSH_LAMP:
+            d = S.LAMP["G"]
+            PROTOS[proto] = PP.lamp(d["h"], d["bracket"], footing=False, base_radius=0.105)
         z = pl.add(proto, q, PP_yaw(arm), z=isl.top_z(q) if isl is not None else None, src=f"override:{o['id']}")
         item = placed[o["id"]] = pl.items[-1]
         if isl is not None:
