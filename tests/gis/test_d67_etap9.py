@@ -136,6 +136,23 @@ def test_route_links_draft_accounts_for_each_visit():
     assert used == links.keys()
 
 
+def test_dk8_approach_is_pinned_to_existing_portals():
+    draft = yaml.safe_load((PLAN / "route_links.WORKING_VALUE.yaml").read_text(encoding="utf-8"))
+    neighbour = json_doc(REGION_DIR / "dk8-wasilkow-02" / "roads.graph.json")
+    anchor = json_doc(REGION_DIR / ANCHOR / "roads.graph.json")
+    south = REGIONS[ANCHOR].bbox[1]
+    for destination, endpoint, way, anchor_edge, neighbour_edge in (
+        ("sokolka-dk19", "start_epsg2180", 703487195, "from", "to"),
+        ("wasilkow-dk19", "end_epsg2180", 703487196, "to", "from"),
+    ):
+        planned = next(r[endpoint] for r in draft["links"] if r["tile"] == ANCHOR and r["destination"] == destination)
+        for graph, endpoint_key in ((anchor, anchor_edge), (neighbour, neighbour_edge)):
+            ids = {e[endpoint_key] for e in graph["edges"] if e["osm_way"] == way}
+            actual = [(n["x"], n["y"]) for n in graph["nodes"]
+                      if n["id"] in ids and n.get("boundary") and n["y"] == south]
+            assert actual and min(math.dist(planned, point) for point in actual) < 0.001
+
+
 def test_cache_pins_and_mask_inventory():
     pins = rows("cache.csv")
     assert len({(p["manifest"], p["godlo"], p["local_path"]) for p in pins}) == len(pins)

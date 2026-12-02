@@ -24,6 +24,8 @@ Każde pobrane źródło danych, zasób graficzny, dźwięk, czcionka i narzędz
 
 DW676, etap 4: manifesty [NMT 2025](../Data/SourceManifests/gugik-nmt-2025-d67-etap4.json) i [ortofoto RGB 2024](../Data/SourceManifests/gugik-orto-2024-rgb-0p25-d67-etap4.json) zawierają adresy źródłowe, daty, SHA-256, podstawę udostępnienia oraz atrybucję GUGiK dla 28 arkuszy. Ortofoto służy do referencji i QA.
 
+DK19 Wasilków – Sokółka, etap 9. [Cache etapu](../Data/Plans/d67-etap9/cache.csv) wskazuje źródła i SHA-256 NMT, ortofoto oraz paczek BDOT10k, LoD1 i LoD2. Obowiązują warunki i atrybucja z przypiętych manifestów. Ortofoto służy do referencji i QA. [Manifest uzupełnienia PRG](../Data/SourceManifests/gugik-prg-d67-etap9.json) zawiera adres usługi oraz SHA-256 odpowiedzi WFS i wycinka granic używanego do doboru paczek.
+
 Zbiory pobrane 2026-11-09 przez `tools/worldgen/ingest.py --region bialystok-industrial-c`. Surowe pliki leżą w `Data/raw/gugik/` (poza gitem). Pełna lista plików z SHA256, datą pobrania, arkuszem i datą aktualności jest w manifestach. Tabela nie powtarza SHA256 plików, bo są ich dziesiątki: autorytatywne są manifesty JSON. Dostępność i źródła zasad licencyjnych: `docs/map-decisions.md` (sekcja „Dane GUGiK”).
 
 | ID (manifest) | Zbiór | URL | Pliki / rozmiar | Licencja | Atrybucja | W gicie? | Użycie |

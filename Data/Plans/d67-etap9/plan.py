@@ -100,6 +100,9 @@ def generate(measurement, out):
     if cells != [tuple(row["ij"]) for row in reversed(reverse)] or len(cells) != len(set(cells)):
         raise ValueError("Zmiana kolejności lub powtórne wizyty wymagają dopasowania obu list szwów")
     tiles = dict(zip(cells, [ANCHOR, *(f"dk19-sokolka-{i:02}" for i in range(1, len(cells)))], strict=True))
+    for tile in tiles.values():
+        if tile != ANCHOR and (ROOT / "Data/Regions" / tile / "roads.graph.json").exists():
+            raise ValueError(f"{tile}: odtwarzanie definicji etapu 9 wymaga worktree sprzed budowy fali 27")
     boxes = {tiles[cell]: bbox(cell) for cell in cells}
     origins = {tile: (area[0]+1024, area[1]+1024) for tile, area in boxes.items()}
     rings = {tile: powiaty.ring_bbox(origin) for tile, origin in origins.items()}

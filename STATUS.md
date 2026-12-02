@@ -1235,3 +1235,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - WIP · Usunięto zależność renderu pilota od starego grafu streamingu. pilot-qa generuje aktualny graf i przywraca poprzedni po renderze. Rozszerzono test planu o kolizje definicji, kompletność paczek i zgodność masek z kolejką. Siedem wejść fali przeszło -WhatIf.
 - Następny krok: & $wgpy -m tools.worldgen.wave_inputs Data/Plans/d67-etap9 --write
+
+- WIP · Powtórne wygenerowanie planu zachowało definicje. Dodano strażnik przed nadpisaniem zbudowanych kafli, odsyłacze licencyjne i test obu kierunków dojazdu DK8 w zapisanych grafach. Geometria 5/5, preflight obu istniejących kafli DK8 zaliczony.
+- Następny krok: & $wgpy Data/Plans/d67-etap9/kotwica.py $d --z-cache
