@@ -1,0 +1,220 @@
+{
+  "revision": "ae1289b728ad7776bc898747f1f7cbc30c76ddac",
+  "head": "e521bece06748d8ab5100ce2c9a2a8b94198f60e",
+  "main_ref": "583e218c9f3a9e1d2b965ab77f972c99027cf949",
+  "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+  "cores": 6,
+  "threads": 12,
+  "ram_total_bytes": 68637036544,
+  "ram_free_bytes": 48963829760,
+  "copy_sizes_bytes": {
+    "Data/raw/cc0": 18277190,
+    "art-source/world/cc0/_raw": 203990167,
+    "art-source/world/megascans": 803250003,
+    "game/Assets/_Generated": 91879566,
+    "art-source/truck/interior/export": 69274686,
+    "game/Library": 2091039121,
+    "Data/raw/derived": 66561961621
+  },
+  "copy_per_lane_bytes": 69839672354.0,
+  "publish_bytes": 66000533103.0,
+  "nmt_asc": "C:\\Users\\matma\\Documents\\Claude\\kamion/artifacts/codex-gen-integration-s25/nmt-monki-2025/83334_1748311_N-34-94-D-a-3-4.asc",
+  "requested_run_path_exists": false,
+  "requested_lane_paths_exist": [],
+  "requested_lane_branches": [],
+  "plans": [
+    {
+      "lanes": 3,
+      "rows": 81,
+      "lane_counts": [
+        33,
+        24,
+        24
+      ],
+      "serial_seconds": 109376.0,
+      "makespan_seconds": 54596.0,
+      "input_error": null,
+      "disk_errors": [
+        "Za mało miejsca na C. Wolne 83,35 GiB, potrzeba 101,47 GiB."
+      ],
+      "disks": [
+        {
+          "drive": "C",
+          "free_bytes": 89494478848,
+          "required_bytes": 108950206063.0
+        },
+        {
+          "drive": "E",
+          "free_bytes": 485677817856,
+          "required_bytes": 291123395686.0
+        }
+      ],
+      "seam_dependencies": 89
+    },
+    {
+      "lanes": 4,
+      "rows": 81,
+      "lane_counts": [
+        18,
+        20,
+        20,
+        23
+      ],
+      "serial_seconds": 109376.0,
+      "makespan_seconds": 50383.0,
+      "input_error": null,
+      "disk_errors": [
+        "Za mało miejsca na C. Wolne 83,35 GiB, potrzeba 101,47 GiB."
+      ],
+      "disks": [
+        {
+          "drive": "C",
+          "free_bytes": 89494396928,
+          "required_bytes": 108950206063.0
+        },
+        {
+          "drive": "E",
+          "free_bytes": 485677817856,
+          "required_bytes": 373847969928.0
+        }
+      ],
+      "seam_dependencies": 89
+    }
+  ],
+  "invalid_turn_restrictions": [],
+  "nmt_inputs": [
+    {
+      "manifest": "gugik-nmt-2022-monki",
+      "path": "Data/raw/gugik/gugik-nmt-2022-monki/76753_1293333_N-34-94-D-a-3-3.asc",
+      "matches_pin": true
+    },
+    {
+      "manifest": "gugik-nmt-2022-monki",
+      "path": "Data/raw/gugik/gugik-nmt-2022-monki/76753_1293334_N-34-94-D-a-3-4.asc",
+      "matches_pin": true
+    },
+    {
+      "manifest": "gugik-nmt-2022-monki",
+      "path": "Data/raw/gugik/gugik-nmt-2022-monki/76753_1293355_N-34-94-D-c-1-1.asc",
+      "matches_pin": true
+    },
+    {
+      "manifest": "gugik-nmt-2022-monki",
+      "path": "Data/raw/gugik/gugik-nmt-2022-monki/76753_1293356_N-34-94-D-c-1-2.asc",
+      "matches_pin": true
+    },
+    {
+      "manifest": "gugik-nmt-2025-monki-gap-fill",
+      "path": "Data/raw/nmt-grajewo-2025/83184_1736695_N-34-94-D-a-3-3.asc",
+      "matches_pin": true
+    },
+    {
+      "manifest": "gugik-nmt-2025-monki-gap-fill",
+      "path": "Data/raw/nmt-monki-2025/83334_1748311_N-34-94-D-a-3-4.asc",
+      "matches_pin": true
+    },
+    {
+      "manifest": "wave-offline-nmt-dk65-grajewo-01",
+      "path": "Data/raw/gugik/gugik-nmt-2025-d67-etap3/83184_1736674_N-34-94-C-b-4-4.asc",
+      "matches_pin": true
+    },
+    {
+      "manifest": "wave-offline-nmt-dk65-grajewo-01",
+      "path": "Data/raw/gugik/gugik-nmt-2025-d67-etap3/83184_1736684_N-34-94-C-d-2-2.asc",
+      "matches_pin": true
+    },
+    {
+      "manifest": "wave-offline-nmt-dk65-grajewo-01",
+      "path": "Data/raw/nmt-grajewo-2025/83184_1736695_N-34-94-D-a-3-3.asc",
+      "matches_pin": true
+    },
+    {
+      "manifest": "wave-offline-nmt-dk65-grajewo-01",
+      "path": "Data/raw/nmt-grajewo-2025/83334_1748312_N-34-94-D-c-1-1.asc",
+      "matches_pin": true
+    }
+  ],
+  "missing_baseline_scenes": [
+    "monki",
+    "dk65-monki-07",
+    "monki-e",
+    "bialystok-krywlany",
+    "dw669-wiadukt",
+    "bialystok-porosly",
+    "bialystok-knyszynska",
+    "bialystok-industrial-c",
+    "bialystok-wygoda",
+    "dk8-wasilkow-01",
+    "dk8-korycin-01",
+    "dw669-bacieczki",
+    "dk65-01",
+    "dk65-monki-06",
+    "dk8-s8-jeroniki",
+    "dk8-wasilkow-02",
+    "dk8-wasilkow-03",
+    "dw678-01",
+    "bialystok-bojary",
+    "bialystok-dojlidy",
+    "bialystok-kleeberga",
+    "bialystok-maczka",
+    "dw669-paderewskiego",
+    "dw669-starosielce",
+    "s8-01",
+    "dk65-02",
+    "dk65-monki-05",
+    "bialystok-mickiewicza",
+    "dw678-02",
+    "s8-02",
+    "dk65-03",
+    "dk65-monki-04",
+    "dw678-03",
+    "s8-03",
+    "dk65-04",
+    "dk65-monki-03",
+    "dw678-04",
+    "s8-04",
+    "dk65-05",
+    "dk65-monki-02",
+    "dw678-05",
+    "s8-05",
+    "dk65-06",
+    "dk65-monki-01",
+    "dw678-06",
+    "s8-06",
+    "dk65-07",
+    "knyszyn-w",
+    "dw671-jasionowka-01",
+    "dw678-07",
+    "s8-07",
+    "dw671-tykocin-01",
+    "dk65-08",
+    "dw678-08",
+    "knyszyn",
+    "s8-08",
+    "dw671-tykocin-02",
+    "dk65-09",
+    "knyszyn-s",
+    "dw678-09",
+    "s8-09",
+    "dw671-tykocin-03",
+    "dk65-10",
+    "dk65-11",
+    "dw678-10",
+    "s8-10",
+    "dw671-jezewo-01",
+    "dw671-tykocin-04",
+    "dw678-11",
+    "s8-11",
+    "dw671-jezewo-02",
+    "dw671-tykocin-05",
+    "dw678-12",
+    "s8-12",
+    "dw671-jezewo-03",
+    "dw671-tykocin-06",
+    "dw678-13",
+    "tykocin",
+    "dw671-tykocin-07",
+    "dw671-tykocin-08",
+    "dw671-tykocin-09"
+  ]
+}

@@ -1314,3 +1314,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-redo-queue-s25 · kolejka i odciski
 - Unia raportów 85 identyfikatorów, w tym 4 bez manifestu i GLB. Kolejka 81/81 zbudowanych kafli buildu #12. Zapisane odciski wskazują 15 lokalnych rozbieżności wejść, a porównanie z falą 20 obejmuje 23 kafle z własnymi lub sąsiednimi zmianami. Produkty z manifestów zgodne według SHA.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-redo-queue-s25/preflight.ps1`.
+
+## codex-redo-queue-s25 · próby runnera
+- Prepare WhatIf 3/4 przeszły, każdy plan zawiera 81 kafli i 89 zależności szwów. Wejścia runnera obecne, 10/10 przypięć NMT zgodne, bez kolizji RunId. C: 83,35/101,47 GiB, E: 452,32/271,13 lub 348,17 GiB. Szacunek dla zimnych scen około 24 h lub 23 h.
+- Następny krok: `Get-Content artifacts/codex-redo-queue-s25/preflight.json` i przekazanie komendy z przypiętą rewizją w WYNIKI.md.
