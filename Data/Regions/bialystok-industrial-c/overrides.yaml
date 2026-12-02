@@ -2689,10 +2689,15 @@ overrides:
       footprint_simplify_m: 0.3
       machine_rooms: false
       facades:
-        - {facing: [SW, NE], min_len_m: 8.0, windows: column, u: 0.52, window_w_m: 2.0, sill_m: 0.9, head_m: 2.5,
+        # B-013 / B-014: SW measured towards olive (WORKING_VALUE tint); two AC units on the window axis (M57).
+        - {facing: SW, min_len_m: 8.0, windows: column, u: 0.52, window_w_m: 2.0, sill_m: 0.9, head_m: 2.5,
+           variants: [2], reveal_m: 0.06, wall_tint: [0.91, 0.98, 0.98], ac_from_top: [4, 5]}
+        - {facing: NE, min_len_m: 8.0, windows: column, u: 0.52, window_w_m: 2.0, sill_m: 0.9, head_m: 2.5,
            variants: [2], reveal_m: 0.06}
+        # Glazed pale roller blinds and intermittent dark panes. Shares are WORKING_VALUE.
         - {facing: SE, min_len_m: 30.0, windows: ribbon, glazing: light, sill_m: 1.0, head_m: 2.3, lintel_m: 0.15,
-           wall_material: plaster_white, spans: [[0.03, 0.20], [0.30, 1.0]], door: false}
+           wall_material: plaster_white, spans: [[0.03, 0.20], [0.30, 1.0]], door: false,
+           bright_blinds: true, light_mix: [94, 0, 6], reveal_m: 0.0}
         - {facing: NW, min_len_m: 30.0, windows: ribbon, glazing: light, sill_m: 1.0, head_m: 2.3, light_m: 0.96,
            light_sashes: 1, light_mix: [10, 20, 70], far_kind: office,
            spans: [[0.01, 0.14], [0.17, 0.30], [0.33, 0.47], [0.51, 0.64], [0.67, 0.81], [0.84, 0.99]]}

@@ -141,7 +141,7 @@ def test_tower_far_materials_and_se_wall_are_unchanged():
                                                                         "plaster_white__far_ribbon"}
     se = next(r for r in b["ovr"]["facades"] if r["facing"] == "SE")
     assert se["wall_material"] == "plaster_white" and se["spans"] == [[0.03, 0.20], [0.30, 1.0]]     # colour: open
-    assert "light_m" not in se and "light_mix" not in se
+    assert "light_m" not in se and se["light_mix"] == [94, 0, 6]
     n, off = _normal(b, SE)
     assert len(_on_wall(buf, "buildings", "plaster_white", float(np.arctan2(n[0], n[1])), off - 0.4)) > 100
 
@@ -207,7 +207,7 @@ def test_se_annex_is_a_one_storey_part_at_the_bdot_protrusion():
     ar = FR.facade_rules(got[ANNEX]["ovr"]["facades"], "plaster_beige")
     assert ar[0]["door"] is True and ar[0]["facing"] == "SE" and ar[1]["door"] is False
     tr = FR.facade_rules(got[TOWER]["ovr"]["facades"], "plaster_beige")
-    assert [r["door"] for r in tr] == [None, False, None]
+    assert {r["facing"]: r["door"] for r in tr} == {"SW": None, "NE": None, "SE": False, "NW": None}
     assert _rule(windows="blank")["door"] is None
     buf = _build(got[ANNEX])
     n, off = _normal(got[ANNEX], SE)

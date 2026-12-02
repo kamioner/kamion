@@ -20,6 +20,13 @@ import hashlib
 ATLAS_M = (16.0, 16.0)
 GUTTER = 0.05
 
+# Bright office windows occupy reserved space above the last shelves and below the far rows.
+# Keep the existing cells, rows and tiling periods at their original coordinates.
+BRIGHT_OFFICE = "off_bright"
+BRIGHT_OFFICE_SIZE = (1.5, 0.68)
+BRIGHT_OFFICE_NEAR = ((5.0, 15.0), (7.0, 15.0))
+BRIGHT_OFFICE_FAR = ((9.75, 0.10), (15.75, 0.10))
+
 # kind: (width m, height m, variants)
 KINDS = {
     "w2": (1.5, 1.45, 10),        # two-sash PVC window (block, 3.0 m bay)
@@ -71,9 +78,13 @@ def _pack():
 
 
 CELLS = _pack()
+for _i, (_u, _v) in enumerate(BRIGHT_OFFICE_NEAR):
+    CELLS[(BRIGHT_OFFICE, _i)] = (_u, _v, *BRIGHT_OFFICE_SIZE)
 
 
 def cell(kind, variant=0):
+    if kind == BRIGHT_OFFICE:
+        return CELLS[(kind, variant % len(BRIGHT_OFFICE_NEAR))]
     return CELLS[(kind, variant % KINDS[kind][2])] if kind in KINDS else CELLS[(kind, 0)]
 
 

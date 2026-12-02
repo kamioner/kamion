@@ -118,6 +118,9 @@ zabudowy balkonów, stolarka). Atlasy `facade_atlas`, `facade_far` i `fence_conc
 (`art-source/world/materials/_src/sets_buildings.py`); `fence_concrete` bierze mikrodetal ze skanu CC0
 `concrete_floor_worn_001` (Poly Haven, wpis w tabeli skanów ADR 0063). Żadne zdjęcie nie trafia do tekstur ani do buildu.
 
+Jasne okna wieżowca Andersa (B-013) są malowane w tym samym generatorze. Wygląd sprawdzono na już zapisanych
+referencjach Mapillary richlv 177786140912399 i 178689077481862 (CC BY-SA 4.0) oraz w recenzji M57.
+
 ## Zdjęcia uliczne Mapillary (referencja, D42, ADR 0065)
 
 Źródło: Mapillary Graph API v4, licencja CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Pobierane narzędziem `tools/refs/mapillary_fetch.py` do `Data/raw/mapillary/` (poza gitem, nie trafiają do buildu). Użycie wyłącznie jako referencja (wzór, dopasowanie kadru, kalibracja koloru); piksele w teksturze zrobiłyby z niej pochodną CC BY-SA (ADR 0065). Autorzy zdjęć faktycznie użytych: [docs/ATTRIBUTION-mapillary.md](ATTRIBUTION-mapillary.md) (generowany; pojawi się po pierwszym `--use ... --attribution`).
