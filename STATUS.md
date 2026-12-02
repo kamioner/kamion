@@ -1310,3 +1310,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b023-sidewalk-s25 · przekazanie
 - 77 testów zielonych. W obejrzanych kadrach High clear i overcast fali 19 obrzeże kostki styka się ze skarpą. Przekrój offline z regresji pokazuje zmianę geometrii lica 0,50 → 0,06 m, przy wysięgu skarpy 0,88 m.
 - B-023 gotowe od s23. Lista redo jest pusta. Następny krok lidera: `Get-Content artifacts/codex-b023-sidewalk-s25/WYNIKI.md` i zamknięcie B-023.
+
+## codex-b021-arrows-s25 · rozpoznanie
+- ADR 0161 ma P-8 na odrębnej łącznicy w173956083. ADR 0172 osadził sygnalizatory podejścia północnego i odnotował brak P-8/P-12 przy 182011. Istnieją strefy szklenia w sąsiedztwie, do sprawdzenia na odcinku z kadru.
+- Następny krok: `Get-Content Data/Regions/bialystok-industrial-c/region.yaml` i pomiar wycinka GUGiK w lokalnych E/N.
