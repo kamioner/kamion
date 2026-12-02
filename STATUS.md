@@ -1374,3 +1374,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b010-greenery-s25 · przekazanie
 - 93 testy zaliczone, w tym cztery wymagane zestawy budżetowe. Gotowe kadry, pomiar z archiwalnego High, kamery kontroli oraz raport. Redo po fali 20: bialystok-industrial-c, chunki 1_3, 1_4, 1_5, 2_6, 2_7.
 - Następny krok lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b010-greenery-s25/WYNIKI.md'` i odbiór High clear/overcast po odtworzeniu C.
+
+## codex-b001-signs-s25 · audyt bazowy
+
+- PR #24 reguluje kwadrat, romb i B-20. B-022 dotyczy zestawów wyspy EC z wymiarami fotograficznymi. U-4a i szerokości T-1 wymagają porównania z rysunkami, a folia wymaga audytu importera.
+- Następny krok: `rg -n 'FurnitureSign|gain' game/Assets/_Project/World/Import/WorldPbrMaterials.cs` i odczyt rys. 5.3.1 zał. 4 oraz rys. 9.7.1 zał. 1.
