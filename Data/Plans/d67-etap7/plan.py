@@ -104,7 +104,10 @@ def write_regions(measure, pbf, sha):
             (directory / "region.yaml").write_text(yaml.safe_dump(region, sort_keys=False, allow_unicode=True),
                                                    encoding="utf-8", newline="\n")
         if tile in bounds:
-            graph = build(roads, points, bounds[tile].bounds)
+            filter_path = directory / "graph_filter.authored.json"
+            rules = json.loads(filter_path.read_bytes()) if filter_path.is_file() else {}
+            graph = build(roads, points, bounds[tile].bounds,
+                          drop_service=rules.get("drop_service", ()), drop_ways=rules.get("drop_osm_ways", ()))
             restrictions = filter_restrictions_for_graph(rels, graph)
             dump(directory / "turn_restrictions.json", build_restrictions_doc(pbf.name, sha, restrictions), indent=1)
             if tile in WAYS_OPEN:
@@ -117,6 +120,36 @@ def write_regions(measure, pbf, sha):
         possible = filter_restrictions_for_graph(rels, {"edges": [{"osm_way": wid} for wid in way_ids]})
         dump(PROOF / f"relacje-{key}.json", possible)
     return graphs
+
+
+def audit_legacy_routes(graphs):
+    """Check the existing Fasty control path against the reopened in-memory topology."""
+    report = []
+    for tile in UPDATE:
+        directory = REGIONS / tile
+        old = effective_graph(tile)
+        new = graphs[tile]
+        endpoints = json.loads((directory / "route_endpoints.json").read_bytes())
+        paths = []
+        for graph in (old, new):
+            g = to_digraph(graph)
+            stops = [endpoints["start_epsg2180"], *endpoints.get("via_epsg2180", ()), endpoints["end_epsg2180"]]
+            nodes = [min(graph["nodes"], key=lambda n: (n["x"] - x)**2 + (n["y"] - y)**2)["id"]
+                     for x, y in stops]
+            edges = {edge["id"]: edge["osm_way"] for edge in graph["edges"]}
+            path = []
+            length = 0.0
+            for start, end in zip(nodes, nodes[1:]):
+                part = nx.shortest_path(g, start, end, weight="length")
+                for a, b in zip(part, part[1:]):
+                    edge = g[a][b]
+                    path.append(edges[edge["id"]])
+                    length += edge["length"]
+            paths.append((list(dict.fromkeys(path)), round(length, 3)))
+        if paths[0] != paths[1]:
+            raise ValueError(f"{tile}: zmiana przebiegu trasy przez Fasty: {paths}")
+        report.append(dict(region=tile, ways=paths[0][0], before_m=paths[0][1], after_m=paths[1][1]))
+    dump(PROOF / "fasty-przed-po.json", report)
 
 
 def controls(visit, segments, graph, name, first, last):
@@ -269,6 +302,7 @@ def main():
                          [s for s in measure["seams"] if s["direction"] == side])
                   for side, prefix in (("tam", ""), ("powrot", "back_"))}
     graphs = write_regions(measure, pbf, sha)
+    audit_legacy_routes(graphs)
     trip(directions, graphs)
     audit_anchors(directions)
     dump(PROOF / "slad-s19.json", measure)

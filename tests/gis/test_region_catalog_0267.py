@@ -92,8 +92,8 @@ def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypat
 
     with mod.MENU_TEXT.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
-    assert len(rows) == len({row["id"] for row in rows}) == len({row["label"] for row in rows}) == 96
-    expected_sizes = (14, 13, 23, 8, 17, 21)
+    expected_sizes = (14, 13, 23, 8, 17, 21, 2)
+    assert len(rows) == len({row["id"] for row in rows}) == len({row["label"] for row in rows}) == sum(expected_sizes)
     for stage, count in enumerate(expected_sizes, start=1):
         stage_rows = [row for row in rows if int(row["stage"]) == stage]
         assert len(stage_rows) == count
@@ -141,7 +141,7 @@ def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypat
         assert [r["description"] for r in entries] == [r["description"] for r in stage_rows]
         assert {r["stage"] for r in entries} == {stage}
         assert {r["group"] for r in entries} == [
-            {"DW669", "S8 i DW671"}, {"DW678"}, {"DK65"}, {"DW676"}, {"DK8"}, {"DW670"}
+            {"DW669", "S8 i DW671"}, {"DW678"}, {"DK65"}, {"DW676"}, {"DK8"}, {"DW670"}, {"S19"}
         ][stage - 1]
         assert [r["id"] for r in entries if r.get("noStart")] == [mocked_transit]
         assert mod.main(args) == 0

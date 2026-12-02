@@ -123,12 +123,12 @@ function Test-PreparedAnchor([string]$Id, [switch]$ResumeChain) {
         (Test-WaveStamp "$base.rebuilt-anchor" 'anchor' @($Id))
 }
 
-function Invoke-RegionalPrepare([switch]$CheckAnchorTerrain) {
+function Invoke-RegionalPrepare([switch]$CheckAnchorTerrain, [string[]]$UpdateTiles = @()) {
     $guard = Enter-RegionalWave
     try {
         if ($CheckAnchorTerrain) { Assert-WaveTerrain $anchors }
         Assert-WaveDisk 'prepare'
-        $selected = if ($pilotTiles.Count) { $pilotTiles } else { $tiles + @($updatedAnchors | Where-Object { $_ }) }
+        $selected = if ($pilotTiles.Count) { $pilotTiles } else { $tiles + $UpdateTiles }
         foreach ($id in $anchors) {
             if (Test-Path -LiteralPath "$stateDir/tiles/$id.rebuilding-anchor") {
                 throw "Przerwany zapis kotwicy $id. Wznów chain z zapisaną bazą."

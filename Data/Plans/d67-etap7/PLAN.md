@@ -22,6 +22,8 @@ Na szwie s8-02 → s8-01 automatyczny wybór prawego pasa dawał rozjazd 3,75 m,
 
 W dk65-05 odblokowano 1151531612, 1151531613 i 1151531608. W dk65-06 odblokowano 1151531608, 1151531613, 1557884361 i 1557884362. Nadpisania placu budowy pomijają te osie. Pozostałe osie robót na północnym zachodzie dk65-06 dotyczą dalszego odcinka. Oba grafy wymagają odtworzenia razem z obiema nowymi definicjami przed siatkami oraz ponownego odbioru Ełckiej/Studziennej i DK65 przez rondo. Zmiana stanu jest zapisana w [ADR 0357](../../../docs/adr/0357-etap7-otwarcie-s19.md).
 
+W grafie OSM przeliczonym w pamięci wariant A zachował kolejność dróg i długość osi w obu kotwicach. Zmierzono 2201,164 m w dk65-05 i 1704,163 m w dk65-06 przed i po. Bramka `linki.py` ponownie sprawdzi połączenia pasów po budowie, od dk65-04 do dk65-07. Skrypty fali przebudują także tych dwóch sąsiadów na potrzeby szwów.
+
 ## GUGiK i bramki
 
 [Arkusze](arkusze.csv) obejmują 9/9 kafli z marginesem 32 m (WORKING_VALUE). Wybrano 17 arkuszy NMT 1 m PL-EVRF2007-NH z 25.05.2025 oraz 17 ORTO RGB 0,25 m z 27.05.2024. [Pokrycie](pokrycie.csv) ma 0 brakujących próbek NMT w rdzeniu i marginesie oraz 0 brakujących pikseli maski ORTO w rdzeniu. Zapisany stan siedmiu kotwic ma po 0 brakujących próbek NMT. Oba roczniki rastrowe pochodzą sprzed otwarcia. Szczegóły niwelety, robót ziemnych, skrajni i końców pasów podlegają odbiorowi późniejszemu. Ortofoto służy do QA i dopasowania geometrii.

@@ -1239,3 +1239,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap7-plan-s25 · plan i testy
 - Domknięto PLAN, ADR 0357, manifesty dostępności kotwic i testy planu. GIS planu, regresje DK65 i cztery bramki budżetowe: 120/120 PASS. Pięć wywołań PowerShell z `-WhatIf` potwierdza zakres fali.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-etap7-plan-s25/dowody.py` i zapis raportu.
+
+## codex-etap7-plan-s25 · regresja i odbiór statyczny
+- Powtórzono generator planu na PBF bez budowy kafli. Drogi i długość wariantu A w obu kotwicach zgodne przed/po: 2201,164 m i 1704,163 m. Osiem szwów istniejących pasów po korekcie ma maks. 0,017 m rozjazdu. Obejrzano mapę PNG.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_d67_etap7.py tests/gis/test_region_catalog_0267.py` i publikacja dowodów.

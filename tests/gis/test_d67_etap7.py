@@ -149,7 +149,7 @@ def test_pinned_input_inventory_and_masks():
 def test_local_source_bytes():
     if not (REPO / "Data/raw/gugik").is_dir():
         pytest.skip("Lokalny cache GUGiK jest poza repo")
-    regional_inputs(REPO, PLAN, check_indexes=False)
+    regional_inputs(REPO, PLAN)
 
 
 def test_merge_keeps_earlier_links_and_is_idempotent():
