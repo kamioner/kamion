@@ -1243,3 +1243,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap8-plan-s25 · bramki i opis
 - 74 testy geometrii i budżetów PASS, jeden test rastrów czeka na zakończenie pobierania. Obejrzano mapę korytarza i archiwalną parę High clear/overcast przed i po dla s8-12.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_inputs Data/Plans/d67-etap8 --write`.
+
+## codex-etap8-plan-s25 · pełne pobranie
+- Wspólny cache GUGiK ma 104 zweryfikowane pliki z SHA-256. Dla tej fali pobrano 94 pliki (3 474 069 744 B), wykorzystano 10 plików z wcześniejszego cache (379 291 075 B). Zapisano arkusze i paczki czterech powiatów.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_inputs Data/Plans/d67-etap8 --write` i audyt rastrów.
