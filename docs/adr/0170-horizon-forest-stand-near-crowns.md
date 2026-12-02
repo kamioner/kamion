@@ -140,3 +140,21 @@ P2 tuja jako rząd roślin (High stacje, Low karty czubków), świerk ciemnoziel
 - Koniec ulic (`g7_front_broadleaf_1`, `st_skidelska_2`): drzewostany iglaste / mieszane nadal z prototypów sosny.
 - Low: przekrój tui rozciąga wiersz gałązek w pionie do ~2,8× (było ~1,9×) — bez dodatkowych trójkątów.
 - Telefon (A16 Low): nie mierzony.
+
+## Dopisek B-019 · fronty G7, sezon 25
+
+P2-1 i P2-2 z recenzji s20 nadal obowiązywały po ADR 0187. Fronty G7 używały płaskiej bryły z prawie równymi
+czubkami, a czoło dziedziczyło współrzędne UV obu ścian bocznych. ADR 0187 poprawił odsłonięte pnie w młodniku,
+podszycie i na skraju lasu. ADR 0308 i 0352 przebudowały korony liściaste i małe drzewa działek.
+
+- Strzyżone fronty zachowują rzadkie stacje i jedną kartę na czubek. Czubki różnią się wysokością, szerokością,
+  odległością oraz zakresem próbkowania atlasu. Mają ciemniejszą podstawę, osadzoną w podniesionym korpusie.
+  Czoło jest siatką pasów z osobnymi UV. U jest liczone z fizycznej szerokości czoła, a V z wysokości pasów.
+  Odbicie UV korzysta z kierunku, który mieści większą część kroku w wierszu, aby ograniczyć rozciąganie.
+- Niestrzyżone fronty mają osobne korony od gruntu z rozstawem nominalnym 1,15 m (WORKING_VALUE w zakresie
+  pomiarów R5 dla młodych rzędów 0,9–1,4 m). Dwie krzyżujące się karty na roślinę mają ten sam obrys na obu
+  poziomach detalu. High ma dodatkowy zacieniony wierzchołek wewnątrz każdej karty.
+- Forma jest deterministyczna dla całej posesji i zapisywana jako `garden_fronts.list[].habit`. Udział 25%
+  niestrzyżonych to WORKING_VALUE, ponieważ G7 i R5 nie zawierają pomiaru udziału. Oba warianty respektują
+  przycięcie odcinka przy furtkach i wjazdach, używają bieżącego atlasu i trafiają do istniejących partii siatki.
+- Kontrola materiału i przełączenia LOD w scenie WorldC pozostaje częścią odbioru po regeneracji lidera.

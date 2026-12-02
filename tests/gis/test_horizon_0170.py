@@ -91,17 +91,20 @@ def test_near_lite_garden_tree_has_a_shaded_middle_and_no_core_body():
 
 
 def test_thuja_wall_low_has_a_tip_card_per_plant():
-    """review s17 0170 P2: on Low the wall keeps its sparse stations and every plant's round tip is a silhouette card."""
+    """Low keeps the sparse wall and varies the tips across its clipped crest."""
     kit = PLT.Kit()
     PG.thuja_hedge(kit, np.array([0.0, 0.0]), np.array([22.0, 0.0]), np.array([0.0, -1.0]), lambda q: 0.0, 3.0, "h", low=True)
     cards = [(V, UV) for V, UV in zip(kit.V[1:], kit.UV[1:])]
     assert len(cards) == 20                                                   # 22 m at 1.1 m
     wall_top = kit.V[0][:, 2].max()
-    assert 3.0 - 0.75 <= wall_top <= 3.0 - 0.3
+    assert 3.0 - 0.65 <= wall_top <= 3.0 - 0.15
     u0, u1, v0, v1 = PK.sprite("thuja_a")
+    heights = []
     for V, UV in cards:
-        assert V[:, 2].min() < wall_top - 0.2 and 3.0 <= V[:, 2].max() <= 3.0 + 0.45
-        assert UV[:, 1].max() == pytest.approx(v1) and UV[:, 1].min() > v0 + 0.5 * (v1 - v0)   # the top of the sprite
+        assert V[:, 2].min() < wall_top - 0.2 and 2.65 <= V[:, 2].max() <= 3.45
+        assert UV[:, 1].max() == pytest.approx(v1) and UV[:, 1].min() >= v0 + 0.5 * (v1 - v0)
+        heights.append(V[:, 2].max())
+    assert np.ptp(heights) >= 0.30
 
 
 def test_spruce_card_is_green_not_turquoise():
