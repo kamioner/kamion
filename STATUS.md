@@ -1227,3 +1227,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-tiles-check-s25 · pas na powrocie
 - OSM w624108582 ma prawy pas slight_right. Korekta linku dw678-04 o 3,625 m sprowadza wyjście na pas na wprost. Odstęp po przycięciu przed dopasowaniem głowy spadł z 4,447 do 0,124 m.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.streaming.route_links --out artifacts/codex-w20-tiles-check-s25/final-route-links.json, potem check-corridors.py i audyt korytarzy.
+
+## codex-w20-tiles-check-s25 · szwy i KNAV
+- Po zmianie audyt szwów offline: 16 szwów, 127 przecięć, 0 FAIL, 45 wierszy przejść. KNAV 13/13, prawidłowe nagłówki. Gotowy patch siedmiu plików do worktree fali.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/regen-wave-20-s25/check-corridors.py --links artifacts/codex-w20-tiles-check-s25/final-route-links.json, potem skopiuj WYNIKI.md i dowody.
