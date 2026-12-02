@@ -1203,3 +1203,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-krtg-s25 · odbiór i przekazanie
 - Budżety 69/69. Nawigacja i preflight 173 zdane, jeden błąd odtwarzalności industrial-c, odtworzony w tym samym przebiegu na bazie (172 zdane, ten sam błąd). Obejrzano archiwalne PNG High clear i overcast. WYNIKI.md w głównym katalogu dowodów zadania.
 - Następny krok lidera po przeniesieniu commitów na falę 20, w jej worktree: `pwsh -NoProfile -File .\artifacts\regen-wave-20-s25\chain.ps1`.
+
+## codex-w20-tiles-check-s25 · inwentarz
+- Baza 4bb201693, komplet 13 grafów i metadanych. W planie szwów 14 przejść, w route_links.yaml brak DW678.
+- Następny krok: uruchom strict KRTG dla dw678-01..13 z --out-dir artifacts/codex-w20-tiles-check-s25/krtg oraz cztery testy budżetowe przez wgpy.cmd.
