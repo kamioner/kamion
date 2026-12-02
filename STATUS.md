@@ -1314,3 +1314,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b020-island-s25 · rozpoznanie
 - ADR 0172 przywrócił wypełnienie generowanego azylu, ale w kodzie i danych nadal obowiązuje szare `fill: paving`. ADR 0237 dostarcza czerwoną kostkę cegiełkową na istniejącym skanie CC0.
 - Następny krok: `Get-ChildItem Data/raw/derived/bialystok-industrial-c/world` i pomiar obrysu względem ortofoto GUGiK 2024.
+
+## codex-b020-island-s25 · poprawka WIP
+- Zastąpiłem szare wypełnienie azylu parą autorskich wpisów `ec-refuge-roadbed` i `ec-refuge`. Nowy obrys odsuwa wschodni krawężnik o około 1,5 m. Kostka i fizyka korzystają z materiałów projektu. Ustawienie istniejącej latarni uwzględnia wyniesioną wyspę.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_ec_refuge_b020.py tests/gis/test_p1b_0172.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
