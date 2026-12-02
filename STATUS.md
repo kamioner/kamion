@@ -1302,3 +1302,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - 109/109 testów. Raport C zawiera 586 drzew liściastych w Low, 34/90 frontów z żywopłotem oraz 7,07 / 11,67 drzewa na 100 m w pasach 8 / 12 m. Obejrzano PNG offline i archiwalne clear oraz overcast.
 - Implementacja B-005 obecna od ADR 0163 i rozwinięta w 0170, 0308 i 0352. Lista redo pusta. Odbiór A16 UNVERIFIED.
 - Następny krok lidera: `Get-Content artifacts/codex-b005-greenery-s25/WYNIKI.md` i render kontrolny G7 z podanej komendy.
+
+## codex-b023-sidewalk-s25 · rozpoznanie
+- B-023 odpowiada P1-1 zamkniętemu w recenzji s23. Merge 68d55c46a jest przodkiem gałęzi, a build_world nadal wywołuje back_flange_batter. Raport terrain-fit obejmuje inne miejsca.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_c_p1_s23_edges.py` oraz kontrola archiwalnych PNG.
