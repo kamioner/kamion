@@ -1219,3 +1219,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-tiles-check-s25 · eksport i testy
 - Po zmianie 84/84 testy planu i budżetów. Długości wyeksportowanych tras dw678-01 3275,62→2104,10 m, dw678-11 963,86→320,86 m, dw678-13 1299,05→794,13 m. Preflight PBF z sąsiadami 16/16, graf kafli zbudowany offline.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_corridors --links artifacts/codex-w20-tiles-check-s25/after-route-links.json --stages 1 2 oraz odczytaj artifacts/codex-w20-tiles-check-s25/seams.json.
+
+## codex-w20-tiles-check-s25 · początek w Krywlanach
+- Oba etapy zaakceptowały pierwszą wersję linków. Dopasowano dwa końce w Krywlanach do punktu pomiaru etapu 2. Próby pojedynczych linków dały 1036,69 i 1043,83 m po DW678.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.streaming.route_links --out artifacts/codex-w20-tiles-check-s25/after-route-links.json, potem sprawdź etapy 1 i 2.
