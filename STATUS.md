@@ -1399,3 +1399,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-black-building-s25 · odbiór i przekazanie
 - Cycles High clear i overcast, oględziny 4 PNG: w oknie sylwetki prawie czarne piksele 485 → 0 i 482 → 0. Oba obrazy przed są identyczne pikselowo z B-017 „po”. Archiwalne ujęcia Unity tej kamery nie pokazują bryły. Redo: brak.
 - Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-black-building-s25/UNITY-QA.md'` — kontrola High clear/overcast w aktualnym imporcie.
+
+## codex-b046-doors-s25
+- Audyt: ADR 0242, pkt 4, zamyka B-046. HEAD `e00e173cc` zawiera aktywną regułę Dojlid, wywołanie generatora i test regresji.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_dojlidy_0242.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
