@@ -2632,9 +2632,9 @@
     1
    ],
    "length_m": 3.1,
-   "max_grade": 0.0396,
+   "max_grade": 0.0379,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.027,
+   "profile_rms_vs_nmt_m": 0.122,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.75
@@ -4336,8 +4336,8 @@
    "lanes": [
     2
    ],
-   "length_m": 25.5,
-   "max_grade": 0.0495,
+   "length_m": 25.4,
+   "max_grade": 0.0494,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
@@ -11795,7 +11795,7 @@
     2
    ],
    "length_m": 5.3,
-   "max_grade": 0.0331,
+   "max_grade": 0.0329,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.5,
@@ -19407,8 +19407,8 @@
    "corner 4-5: kerb chamfer 1:4 over 6.8 m (width step 3.55 m)"
   ],
   "j:n1919090104": [
-   "corner 0-1: arms touch (gap -5.38 m) -> no nose",
-   "corner 1-2: kerb chamfer 1:4 over 4.0 m (width step 0.99 m)"
+   "corner 0-1: arms touch (gap -4.83 m) -> no nose",
+   "corner 1-2: kerb chamfer 1:4 over 4.6 m (width step 1.16 m)"
   ],
   "j:n1932138197": [
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
@@ -19793,7 +19793,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 1121461,
+  "footprint_nodes": 1121449,
   "fork_abreast": [
    {
     "beside": "c:w525178667:1919089957-1919090104",
@@ -21607,6 +21607,18 @@
   },
   "seam_tapers": [
    {
+    "axis_offset_m": 0.125,
+    "chain": "c:w1131744629:7856808622-7856808624",
+    "end": "a",
+    "in_tile_m": 13.15,
+    "length_m": 26.3,
+    "neighbour": "dw678-01",
+    "step_m": 0.263,
+    "width_other": 4.526,
+    "width_own": 4.25,
+    "width_seam": 4.388
+   },
+   {
     "chain": "c:w1472755371:2377860451-2370286274",
     "end": "a",
     "in_tile_m": 12.5,
@@ -21616,6 +21628,17 @@
     "width_other": 8.5,
     "width_own": 8.0,
     "width_seam": 8.25
+   },
+   {
+    "chain": "c:w181492567:1919089957-1919090104",
+    "end": "a",
+    "in_tile_m": 3.07,
+    "length_m": 6.13,
+    "neighbour": "dw678-01",
+    "step_m": 0.75,
+    "width_other": 4.25,
+    "width_own": 5.75,
+    "width_seam": 5.0
    },
    {
     "axis_offset_m": 0.25,
@@ -21648,6 +21671,18 @@
     "in_tile_m": 12.5,
     "length_m": 25.0,
     "neighbour": "bialystok-krywlany",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w217584863:13617947022-3008642524#0",
+    "end": "a",
+    "in_tile_m": 12.42,
+    "length_m": 24.85,
+    "neighbour": "dw678-01",
     "step_m": 0.25,
     "width_other": 5.5,
     "width_own": 5.5,
@@ -21711,6 +21746,30 @@
    },
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w438422450:7856808617-4408194642",
+    "end": "a",
+    "in_tile_m": 0.03,
+    "length_m": 0.06,
+    "neighbour": "dw678-01",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w525178667:1919089957-1919090104",
+    "end": "a",
+    "in_tile_m": 3.91,
+    "length_m": 7.81,
+    "neighbour": "dw678-01",
+    "step_m": 0.5,
+    "width_other": 7.0,
+    "width_own": 7.5,
+    "width_seam": 7.25
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w537416627:2370286256-2374659906",
     "end": "a",
     "in_tile_m": 12.5,
@@ -21720,6 +21779,18 @@
     "width_other": 8.0,
     "width_own": 8.0,
     "width_seam": 8.0
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w55801511:4862134877-2430630275",
+    "end": "a",
+    "in_tile_m": 5.29,
+    "length_m": 10.57,
+    "neighbour": "dw678-01",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
    },
    {
     "axis_offset_m": 0.25,
@@ -21735,9 +21806,9 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 6307,
-   "parts": 901,
-   "side_tris": 1028
+   "kerb_tris": 6297,
+   "parts": 888,
+   "side_tris": 1021
   },
   "signalised_junctions": 12,
   "through_lines": {
@@ -21752,7 +21823,7 @@
   },
   "verge_strips": {
    "chunks": 58,
-   "tris": 130937
+   "tris": 130919
   },
   "walled_ramps": [
    {

@@ -207,6 +207,11 @@
      "id": "bialystok-mickiewicza",
      "side": "NE",
      "seamM": 0.0
+    },
+    {
+     "id": "dw678-01",
+     "side": "SW",
+     "seamM": 0.0
     }
    ]
   },
@@ -1206,6 +1211,16 @@
      "id": "dw669-starosielce",
      "side": "N",
      "seamM": 2048.0
+    },
+    {
+     "id": "dw678-02",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-01",
+     "side": "SE",
+     "seamM": 0.0
     }
    ]
   },
@@ -1265,6 +1280,11 @@
      "seamM": 2048.0
     },
     {
+     "id": "dw678-01",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
      "id": "dw669-paderewskiego",
      "side": "W",
      "seamM": 2048.0
@@ -1272,6 +1292,11 @@
     {
      "id": "dw669-starosielce",
      "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "dw678-02",
+     "side": "SW",
      "seamM": 0.0
     }
    ]
@@ -1726,6 +1751,419 @@
      "id": "dw671-tykocin-07",
      "side": "NE",
      "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-01",
+   "needsNeighbourContext": false,
+   "xmin": 774923.0,
+   "ymin": 587007.0,
+   "xmax": 776971.0,
+   "ymax": 589055.0,
+   "anchorX": 775947.0,
+   "anchorY": 588031.0,
+   "anchorZ": 138.57,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw669-wiadukt",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-02",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "bialystok-krywlany",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "dw669-paderewskiego",
+     "side": "NW",
+     "seamM": 0.0
+    },
+    {
+     "id": "dw678-03",
+     "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-02",
+   "needsNeighbourContext": false,
+   "xmin": 772875.0,
+   "ymin": 587007.0,
+   "xmax": 774923.0,
+   "ymax": 589055.0,
+   "anchorX": 773899.0,
+   "anchorY": 588031.0,
+   "anchorZ": 146.19,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-01",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw669-paderewskiego",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-03",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw669-wiadukt",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "dw678-04",
+     "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-03",
+   "needsNeighbourContext": false,
+   "xmin": 772875.0,
+   "ymin": 584959.0,
+   "xmax": 774923.0,
+   "ymax": 587007.0,
+   "anchorX": 773899.0,
+   "anchorY": 585983.0,
+   "anchorZ": 138.75,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-02",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-04",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-01",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "dw678-05",
+     "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-04",
+   "needsNeighbourContext": false,
+   "xmin": 770827.0,
+   "ymin": 584959.0,
+   "xmax": 772875.0,
+   "ymax": 587007.0,
+   "anchorX": 771851.0,
+   "anchorY": 585983.0,
+   "anchorZ": 131.56,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-03",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-05",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-02",
+     "side": "NE",
+     "seamM": 0.0
+    },
+    {
+     "id": "dw678-06",
+     "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-05",
+   "needsNeighbourContext": false,
+   "xmin": 770827.0,
+   "ymin": 582911.0,
+   "xmax": 772875.0,
+   "ymax": 584959.0,
+   "anchorX": 771851.0,
+   "anchorY": 583935.0,
+   "anchorZ": 152.33,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-04",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-06",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-03",
+     "side": "NE",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-06",
+   "needsNeighbourContext": false,
+   "xmin": 768779.0,
+   "ymin": 582911.0,
+   "xmax": 770827.0,
+   "ymax": 584959.0,
+   "anchorX": 769803.0,
+   "anchorY": 583935.0,
+   "anchorZ": 137.91,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-05",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-07",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-04",
+     "side": "NE",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-07",
+   "needsNeighbourContext": false,
+   "xmin": 766731.0,
+   "ymin": 582911.0,
+   "xmax": 768779.0,
+   "ymax": 584959.0,
+   "anchorX": 767755.0,
+   "anchorY": 583935.0,
+   "anchorZ": 142.59,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-06",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-08",
+     "side": "W",
+     "seamM": 2048.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-08",
+   "needsNeighbourContext": false,
+   "xmin": 764683.0,
+   "ymin": 582911.0,
+   "xmax": 766731.0,
+   "ymax": 584959.0,
+   "anchorX": 765707.0,
+   "anchorY": 583935.0,
+   "anchorZ": 115.77,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-07",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-09",
+     "side": "W",
+     "seamM": 2048.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-09",
+   "needsNeighbourContext": false,
+   "xmin": 762635.0,
+   "ymin": 582911.0,
+   "xmax": 764683.0,
+   "ymax": 584959.0,
+   "anchorX": 763659.0,
+   "anchorY": 583935.0,
+   "anchorZ": 120.37,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-08",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-10",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-11",
+     "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-10",
+   "needsNeighbourContext": false,
+   "xmin": 760587.0,
+   "ymin": 582911.0,
+   "xmax": 762635.0,
+   "ymax": 584959.0,
+   "anchorX": 761611.0,
+   "anchorY": 583935.0,
+   "anchorZ": 120.44,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-09",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-11",
+     "side": "S",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-12",
+     "side": "SW",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-11",
+   "needsNeighbourContext": false,
+   "xmin": 760587.0,
+   "ymin": 580863.0,
+   "xmax": 762635.0,
+   "ymax": 582911.0,
+   "anchorX": 761611.0,
+   "anchorY": 581887.0,
+   "anchorZ": 115.17,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-10",
+     "side": "N",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-12",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-09",
+     "side": "NE",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-12",
+   "needsNeighbourContext": false,
+   "xmin": 758539.0,
+   "ymin": 580863.0,
+   "xmax": 760587.0,
+   "ymax": 582911.0,
+   "anchorX": 759563.0,
+   "anchorY": 581887.0,
+   "anchorZ": 142.19,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-11",
+     "side": "E",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-13",
+     "side": "W",
+     "seamM": 2048.0
+    },
+    {
+     "id": "dw678-10",
+     "side": "NE",
+     "seamM": 0.0
+    }
+   ]
+  },
+  {
+   "id": "dw678-13",
+   "needsNeighbourContext": false,
+   "xmin": 756491.0,
+   "ymin": 580863.0,
+   "xmax": 758539.0,
+   "ymax": 582911.0,
+   "anchorX": 757515.0,
+   "anchorY": 581887.0,
+   "anchorZ": 133.56,
+   "worldMemoryMB": 252.4,
+   "worldMemoryHighMB": 622.4,
+   "memorySource": "UNKNOWN: conservative default",
+   "neighbors": [
+    {
+     "id": "dw678-12",
+     "side": "E",
+     "seamM": 2048.0
     }
    ]
   },
@@ -2681,6 +3119,102 @@
    "gapM": 0.0
   },
   {
+   "from": "dw678-01",
+   "to": "dw678-02",
+   "side": "W",
+   "x": 774923.0,
+   "y": 587280.278,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-02",
+   "to": "dw678-03",
+   "side": "S",
+   "x": 774511.419,
+   "y": 587007.0,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-03",
+   "to": "dw678-04",
+   "side": "W",
+   "x": 772875.0,
+   "y": 585662.386,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-04",
+   "to": "dw678-05",
+   "side": "S",
+   "x": 772126.962,
+   "y": 584959.0,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-05",
+   "to": "dw678-06",
+   "side": "W",
+   "x": 770827.0,
+   "y": 584402.695,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-06",
+   "to": "dw678-07",
+   "side": "W",
+   "x": 768779.0,
+   "y": 583908.956,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-07",
+   "to": "dw678-08",
+   "side": "W",
+   "x": 766731.0,
+   "y": 583237.171,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-08",
+   "to": "dw678-09",
+   "side": "W",
+   "x": 764683.0,
+   "y": 583369.756,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-09",
+   "to": "dw678-10",
+   "side": "W",
+   "x": 762635.0,
+   "y": 583455.983,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-10",
+   "to": "dw678-11",
+   "side": "S",
+   "x": 760893.002,
+   "y": 582911.0,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-11",
+   "to": "dw678-12",
+   "side": "W",
+   "x": 760587.0,
+   "y": 582814.505,
+   "gapM": 0.0
+  },
+  {
+   "from": "dw678-12",
+   "to": "dw678-13",
+   "side": "W",
+   "x": 758539.0,
+   "y": 582188.788,
+   "gapM": 0.0
+  },
+  {
    "from": "knyszyn-s",
    "to": "knyszyn",
    "side": "N",
@@ -2877,6 +3411,24 @@
     "dw671-tykocin-08",
     "dw671-tykocin-09",
     "tykocin"
+   ]
+  },
+  {
+   "id": "dw678-01..dw678-13",
+   "tiles": [
+    "dw678-01",
+    "dw678-02",
+    "dw678-03",
+    "dw678-04",
+    "dw678-05",
+    "dw678-06",
+    "dw678-07",
+    "dw678-08",
+    "dw678-09",
+    "dw678-10",
+    "dw678-11",
+    "dw678-12",
+    "dw678-13"
    ]
   },
   {

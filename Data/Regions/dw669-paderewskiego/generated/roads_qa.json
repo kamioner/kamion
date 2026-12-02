@@ -3816,9 +3816,9 @@
     2
    ],
    "length_m": 16.8,
-   "max_grade": 0.006,
+   "max_grade": 0.0062,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.012,
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
     8.0
@@ -5386,7 +5386,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 368376,
+  "footprint_nodes": 368368,
   "fork_abreast": [],
   "fork_shifts": [
    {
@@ -5549,14 +5549,13 @@
   "grade_over_limit": [],
   "junction_patches": {
    "delaunay": 9,
-   "polar": 86,
-   "repaired": 9
+   "polar": 87,
+   "repaired": 8
   },
   "junctions": 104,
   "junctions_earclip": [],
   "junctions_repaired": [
    "j:n12035893750",
-   "j:n2377860450",
    "j:n1930878302",
    "j:n2618873644",
    "j:n442584075",
@@ -5623,6 +5622,17 @@
     "width_seam": 10.25
    },
    {
+    "chain": "c:w1472755371:2377860451-2370286274",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-wiadukt",
+    "step_m": 0.25,
+    "width_other": 8.0,
+    "width_own": 8.5,
+    "width_seam": 8.25
+   },
+   {
     "axis_offset_m": 0.246,
     "chain": "c:w228641549:2370286272-2284375182",
     "end": "a",
@@ -5635,6 +5645,17 @@
     "width_seam": 8.5
    },
    {
+    "chain": "c:w229156295:2377860450-2377860387",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-wiadukt",
+    "step_m": 0.25,
+    "width_other": 5.25,
+    "width_own": 5.75,
+    "width_seam": 5.5
+   },
+   {
     "axis_offset_m": 0.25,
     "chain": "c:w37745832:443191258-442584075",
     "end": "a",
@@ -5645,6 +5666,18 @@
     "width_other": 5.5,
     "width_own": 5.5,
     "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w601364223:2377860450-2370286256",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-wiadukt",
+    "step_m": 0.25,
+    "width_other": 8.0,
+    "width_own": 8.0,
+    "width_seam": 8.0
    },
    {
     "axis_offset_m": 0.375,
@@ -5660,6 +5693,18 @@
    },
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w667842763:6539674234-2377860445",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-wiadukt",
+    "step_m": 0.25,
+    "width_other": 7.5,
+    "width_own": 7.5,
+    "width_seam": 7.5
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w812884344:6207726366-443051250",
     "end": "a",
     "in_tile_m": 8.3,
@@ -5672,9 +5717,9 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 551,
-   "parts": 104,
-   "side_tris": 41
+   "kerb_tris": 558,
+   "parts": 113,
+   "side_tris": 59
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -5688,7 +5733,7 @@
   },
   "verge_strips": {
    "chunks": 38,
-   "tris": 41765
+   "tris": 41811
   },
   "walled_ramps": []
  }

@@ -43,10 +43,13 @@ def test_queue_seams_and_scope():
     seams = rows("szwy.csv")
     assert [(r["z"],r["do"]) for r in seams] == list(zip(chain,chain[1:]))
     for row in seams:
-        point = Point(list(map(float,row["przecięcia_EPSG2180"].split())))
-        for key in ("z","do"):
-            assert box(*REGIONS[row[key]].bbox).boundary.distance(point) < 1e-5
-        assert axis.distance(point) < 1e-5
+        axis_point, *other_carriageways = (
+            Point(tuple(map(float, xy.split()))) for xy in row["przecięcia_EPSG2180"].split("/")
+        )
+        for point in (axis_point, *other_carriageways):
+            for key in ("z", "do"):
+                assert box(*REGIONS[row[key]].bbox).boundary.distance(point) < 1e-5
+        assert axis.distance(axis_point) < 1e-5
 
 
 @pytest.mark.parametrize("index,rid",list(enumerate(tiles)))
@@ -58,7 +61,12 @@ def test_region_and_route(index,rid):
     x,y = 776971+2048*i,595199+2048*j
     assert reg.bbox == tuple(conf["bbox"][k] for k in ("xmin","ymin","xmax","ymax")) == (x,y,x+2048,y+2048)
     assert reg.origin == (conf["origin"]["x"],conf["origin"]["y"]) == (x+1024,y+1024)
-    assert conf["definition_only"] and conf["id"] == rid and not conf["products"]
+    assert conf["id"] == rid
+    if conf.get("definition_only"):
+        assert not conf["products"]
+    else:
+        assert {"buildings.geojson", "ortho.json", "roads.graph.json", "terrain.json"} <= conf["products"].keys()
+        assert all((ROOT / path).is_file() for path in conf["products"].values())
     assert reg.powiaty == (conf["teryt_powiat"],*conf.get("teryt_powiat_extra",[])) == powiaty_for_bbox(reg.bbox)
     piece = axis.intersection(box(*reg.bbox))
     endpoints = read_json(folder / "route_endpoints.json")
@@ -67,7 +75,7 @@ def test_region_and_route(index,rid):
     expected_start = (775907.803, 589055.0) if rid == "dw678-01" else piece.coords[0]
     assert endpoints["start_epsg2180"] == pytest.approx(expected_start,abs=1e-6,rel=0)
     assert endpoints["end_epsg2180"] == pytest.approx(piece.coords[-1],abs=1e-6,rel=0)
-    assert all(piece.distance(Point(p)) < 1e-6 for p in endpoints["via_epsg2180"])
+    assert all(piece.distance(Point(p)) < 1e-6 for p in endpoints.get("via_epsg2180", []))
     assert {r["produkt"] for r in rows("arkusze.csv") if r["region"] == rid} == {"NMT","ORTO"}
     assert {r["teryt"] for r in rows("paczki-powiatowe.csv")
             if r["region"] == rid and "kafel" in r["zasięg"]} == set(reg.powiaty)

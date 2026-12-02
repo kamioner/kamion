@@ -9,6 +9,7 @@
 .NOTES
   Output: artifacts/visual-qa/<Scene>/<camera-id>.png. Rendering does not work with -nographics,
   so Unity runs batchmode with the GPU. Look at every PNG yourself (skill visual-qa).
+  Includes SHA-256 manifests for imported world materials when any are present.
 #>
 param(
     [string]$Scene = 'Boot',
@@ -72,6 +73,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/env.ps1"
+. "$PSScriptRoot/visual-qa-materials.ps1"
 
 if (-not $OutputDir) { $OutputDir = Join-Path $ArtifactsDir "visual-qa/$Scene" }
 $OutputDir = [IO.Path]::GetFullPath($OutputDir, (Get-Location).Path)
@@ -105,8 +107,16 @@ if ($CabViewAudit) { $qaArgs += @('-qaCabViewAudit', [IO.Path]::GetFullPath($Cab
 if ($SteerDeg -ne '') { $qaArgs += @('-qaSteerDeg', $SteerDeg) }
 if ($PSBoundParameters.ContainsKey('WiperPhase')) { $qaArgs += @('-qaWiperPhase', $WiperPhase.ToString([cultureinfo]::InvariantCulture)) }
 if ($Neighbours -ne 'auto') { $qaArgs += @('-qaNeighbours', $(if ($Neighbours) { $Neighbours } else { 'none' })) }
+$worldDirectory = Join-Path $ProjectPath 'Assets/_Generated/World'
+$materialsBefore = @(Get-VisualQaMaterialHashes $worldDirectory)
 $runStart = Get-Date
-$code = Invoke-UnityBatch -LogFile $log -Arguments $qaArgs -BuildTarget $BuildTarget
+try {
+    $code = Invoke-UnityBatch -LogFile $log -Arguments $qaArgs -BuildTarget $BuildTarget
+}
+finally {
+    $materialsAfter = @(Get-VisualQaMaterialHashes $worldDirectory)
+    Assert-VisualQaMaterialHashes $materialsBefore $materialsAfter $OutputDir
+}
 
 $result = Select-String -Path $log -Pattern 'VISUALQA_RESULT:.*' | Select-Object -Last 1
 

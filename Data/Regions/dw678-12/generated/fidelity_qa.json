@@ -1,0 +1,662 @@
+{
+ "adr": "0075",
+ "connectivity": {
+  "missing_in_graph": [],
+  "osm_drivable_ways_in_tile": 8
+ },
+ "inputs_sha256": {
+  "overrides.yaml": "385ede818c72f401955d8c6abd9bdd770657229ab6fee12a2a87de4a80f9d1fe",
+  "roads.graph.json": "2e2449dbee7769fbfa89ca0104127162a0fbee6b7276b4e950b59183a6a21955",
+  "route_start.json": "1253716866ff828c02fcaa9b9fcda9ffb8eb17ab593d7c550898f885260a48f9",
+  "tools/worldgen/roads/__init__.py": "0c26fa3038394a956286b47576ce1d6a0725f8dc0a2e7682901a055d264a6e40",
+  "tools/worldgen/roads/aprons.py": "c56504b4c5d673419f802d357511e1495a3292027811e4b27cb72c4a3a813f03",
+  "tools/worldgen/roads/authored_paint.py": "cfa394a6e9c34275a8e07176ac76336a035d50acd959c11a530b55ab1508451e",
+  "tools/worldgen/roads/barrier_audit.py": "786d6dfd30de7dd51f60c793136839d43fcd9d214e103f392d613b68f1b18103",
+  "tools/worldgen/roads/build_world.py": "f0e8d0b4bdb6a2083091add12cd50b3b14da22d33b8874fecb5e32867cf62143",
+  "tools/worldgen/roads/carriageway_split.py": "c79e82ddcf05d4363e231b4546f25dc37ada97e8d9cfe2f3974a91f2fe1b603d",
+  "tools/worldgen/roads/closures.py": "96fdbd2a3556d2bfc031a32107925f93efca27e94adfe15f8effbb5215d52617",
+  "tools/worldgen/roads/compact_roundabout.py": "b57e8ea73574bb272763ae5c4e7584118e6326fb0035beda7e4656aae4bf15ac",
+  "tools/worldgen/roads/consistency.py": "5e7a95e1de498898b7c03fcc26a74dc74a735fb78ae2ff1bc6ab3724c2639424",
+  "tools/worldgen/roads/context.py": "90f3a943cc21d0be5c46f4346c01c02dfa52ef7abb3d850c0fbe20f31fe37aa2",
+  "tools/worldgen/roads/decals.py": "255861e53b5610ac13caa94de30d0011d24d608ce96e48052f1ed0075c266644",
+  "tools/worldgen/roads/geom.py": "8f9f732d90273b92cf23f00f65c6a2c7eed6d1f9a0b3cc211679a908f2788e21",
+  "tools/worldgen/roads/gores.py": "1ccf6b59bbedef843e9237e56985b660e326e6056d1c70c53a0972c2bd273b1b",
+  "tools/worldgen/roads/junctions.py": "1dfa6f56d1d9ed801aa6c71cca9f3f1ed9deb9ebacfaa192a94c9b4e6c1efa93",
+  "tools/worldgen/roads/markings.py": "083509083cfa2a6375a52057e860decfd31973bcf6b1663058c6678b6a02ebc5",
+  "tools/worldgen/roads/meshing.py": "5d85542f1cefbf5c227806690fc930313892eb35710521ae25768d2085b1e75d",
+  "tools/worldgen/roads/network.py": "882a27520cd257aa0238d34373cb52de351c04c554af0327460f50c9edf52ffa",
+  "tools/worldgen/roads/p21_hatch.py": "f6d6fedc2efd1ae6bb8acb390ac44e8a50ccff02b6c6b7dba5d30029d2e2bddb",
+  "tools/worldgen/roads/pipeline.py": "cb56af456115111e75dbc5ab446b5bf01082e674daac2aca34759084f5b183e5",
+  "tools/worldgen/roads/profile.py": "a4b2ab8d5eeb3eb902300e332b5d4e4b087a6d2557cef450032530da675ba3a4",
+  "tools/worldgen/roads/qa_ortho.py": "6e32d52950954922afceae3ee2f0aa379b8d42467c2d294b7e951750d39f3e6b",
+  "tools/worldgen/roads/route.py": "e8bb7cd40bd2bf4dfef526aff16bafda35e2b8e68d64f2a8fb576818a453c5b4",
+  "tools/worldgen/roads/route_km.py": "4e961cd1608d6265c3fd27edd2690830628bffec0ec8f65bec44659b06143086",
+  "tools/worldgen/roads/seam_p2a.py": "56835afa4136a1648aa3a9bb69d8bb0381d5951c4a7922c146de313ab5162c4f",
+  "tools/worldgen/roads/seam_taper.py": "d6f2491103aab9fcf2c931cd0a86e5c46616dca3505a7d538ab6fad9e53e71c7",
+  "tools/worldgen/roads/standards.py": "7e96014b4ac7394ed39b0b024a2b346341f27726bc4832a8be467af9d721959a",
+  "tools/worldgen/roads/surface_safety.py": "d39f7e8692575193f6571a88e0634bffd9f753b7c60ee2ed30da20b4f71fb851",
+  "tools/worldgen/roads/swept_path.py": "0112cbd81b02fd3c5930d385e6ba918b607011d4f6dd5f7a80809c0d62ae2d05",
+  "tools/worldgen/roads/through_lines.py": "7edea57ac1f11f77157d3e8ed163c4c7d5da15491b440f9eb2c59afd5b33bd98",
+  "tools/worldgen/roads/tunnels.py": "fb69183f1b4224dbd805e441ef965d680c078cc7be1b1448718fe49dedc5c41c",
+  "tools/worldgen/roads/xsec.py": "df88d8f332b8ec24ab2645c7039f3a55832c2e844056637a08b45b648dee7805"
+ },
+ "lane_into_island": [
+  {
+   "chain": "c:w1316507836:9624577276-9624577278",
+   "dist_m": 10.5,
+   "junction": "j:n9624577276",
+   "lane_index_from_left": 0,
+   "lane_start_xy": [
+    -393.9,
+    411.29
+   ],
+   "on_route": false,
+   "ortho_green_frac": 0.0,
+   "ortho_road_frac": 0.086,
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "turn": null,
+   "verdict": "real_island_lane_must_turn",
+   "xy": [
+    -402.92,
+    416.66
+   ]
+  }
+ ],
+ "lane_issues_tile": {},
+ "ortho_hr_cells": 0,
+ "region": "dw678-12",
+ "roundabouts": [],
+ "route_edges": [
+  {
+   "axis": {
+    "max": 0.0,
+    "n": 86,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "edge": "w204689506:258050409-258050418",
+   "edges": {
+    "all_sides": {
+     "max": 0.625,
+     "n": 50,
+     "p50": 0.375,
+     "p95": 0.625
+    },
+    "detected_sides": 50,
+    "max": 0.375,
+    "n": 3,
+    "p50": 0.375,
+    "p95": 0.375,
+    "signed_p50": -0.375,
+    "stations": 25,
+    "valid_sides": 3
+   },
+   "lanes": {
+    "edge": "w204689506:258050409-258050418",
+    "gen": {
+     "bwd": 1,
+     "fwd": 1,
+     "lane_w": 3.25,
+     "lanes": 2,
+     "oneway": false,
+     "turn_bwd": null,
+     "turn_fwd": null,
+     "width": 7.0,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    },
+    "highway": "secondary",
+    "issues": [],
+    "length_m": 84.6,
+    "match": true,
+    "name": null,
+    "ortho": null,
+    "ortho_vs_osm": null,
+    "osm": {
+     "extra": {},
+     "lanes": "2"
+    },
+    "truth": 2,
+    "truth_src": "osm",
+    "way": 204689506
+   }
+  },
+  {
+   "axis": {
+    "max": 0.0,
+    "n": 528,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "edge": "w1315293822:258050418-2897266330",
+   "edges": {
+    "all_sides": {
+     "max": 3.625,
+     "n": 480,
+     "p50": 0.375,
+     "p95": 0.875
+    },
+    "detected_sides": 480,
+    "max": 0.875,
+    "n": 53,
+    "p50": 0.625,
+    "p95": 0.875,
+    "signed_p50": -0.625,
+    "stations": 240,
+    "valid_sides": 53
+   },
+   "lanes": {
+    "edge": "w1315293822:258050418-2897266330",
+    "gen": {
+     "bwd": 1,
+     "fwd": 1,
+     "lane_w": 3.25,
+     "lanes": 2,
+     "oneway": false,
+     "turn_bwd": null,
+     "turn_fwd": null,
+     "width": 7.0,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    },
+    "highway": "secondary",
+    "issues": [],
+    "length_m": 527.5,
+    "match": true,
+    "name": null,
+    "ortho": null,
+    "ortho_vs_osm": null,
+    "osm": {
+     "extra": {},
+     "lanes": "2"
+    },
+    "truth": 2,
+    "truth_src": "osm",
+    "way": 1315293822
+   }
+  },
+  {
+   "axis": {
+    "max": 0.006,
+    "n": 914,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "edge": "w1315293822:2897266330-9624577272",
+   "edges": {
+    "all_sides": {
+     "max": 5.375,
+     "n": 851,
+     "p50": 0.375,
+     "p95": 2.875
+    },
+    "detected_sides": 851,
+    "max": 5.375,
+    "n": 572,
+    "p50": 0.375,
+    "p95": 3.125,
+    "signed_p50": -0.125,
+    "stations": 443,
+    "valid_sides": 572
+   },
+   "lanes": {
+    "edge": "w1315293822:2897266330-9624577272",
+    "gen": {
+     "bwd": 1,
+     "fwd": 1,
+     "lane_w": 3.25,
+     "lanes": 2,
+     "oneway": false,
+     "turn_bwd": null,
+     "turn_fwd": null,
+     "width": 7.0,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    },
+    "highway": "secondary",
+    "issues": [],
+    "length_m": 913.8,
+    "match": true,
+    "name": null,
+    "ortho": null,
+    "ortho_vs_osm": null,
+    "osm": {
+     "extra": {},
+     "lanes": "2"
+    },
+    "truth": 2,
+    "truth_src": "osm",
+    "way": 1315293822
+   }
+  },
+  {
+   "axis": {
+    "max": 0.027,
+    "n": 617,
+    "p50": 0.0,
+    "p95": 0.004
+   },
+   "edge": "w1315293822:9624577272-1841361545",
+   "edges": {
+    "all_sides": {
+     "max": 3.125,
+     "n": 596,
+     "p50": 0.375,
+     "p95": 0.875
+    },
+    "detected_sides": 596,
+    "max": 2.125,
+    "n": 280,
+    "p50": 0.375,
+    "p95": 0.638,
+    "signed_p50": -0.125,
+    "stations": 298,
+    "valid_sides": 280
+   },
+   "lanes": {
+    "edge": "w1315293822:9624577272-1841361545",
+    "gen": {
+     "bwd": 1,
+     "fwd": 1,
+     "lane_w": 3.25,
+     "lanes": 2,
+     "oneway": false,
+     "turn_bwd": null,
+     "turn_fwd": null,
+     "width": 7.0,
+     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    },
+    "highway": "secondary",
+    "issues": [],
+    "length_m": 615.9,
+    "match": true,
+    "name": null,
+    "ortho": null,
+    "ortho_vs_osm": null,
+    "osm": {
+     "extra": {},
+     "lanes": "2"
+    },
+    "truth": 2,
+    "truth_src": "osm",
+    "way": 1315293822
+   }
+  }
+ ],
+ "route_node_arms": [
+  {
+   "gen_arms_at_node": null,
+   "junction": null,
+   "node": "Bw204689506:258050409-258050418:0s",
+   "osm_degree": null,
+   "osm_way": 204689506,
+   "skipped": "tile_boundary"
+  },
+  {
+   "gen_arms_at_node": 4,
+   "junction": "j:n258050418",
+   "node": "n258050418",
+   "osm_degree": 4
+  },
+  {
+   "gen_arms_at_node": 3,
+   "junction": "j:n2897266330",
+   "node": "n2897266330",
+   "osm_degree": 3
+  },
+  {
+   "gen_arms_at_node": 3,
+   "junction": "j:n9624577272",
+   "node": "n9624577272",
+   "osm_degree": 3
+  },
+  {
+   "gen_arms_at_node": null,
+   "junction": null,
+   "node": "Bw1315293822:9624577272-1841361545:0e",
+   "osm_degree": null,
+   "osm_way": 1315293822,
+   "skipped": "tile_boundary"
+  }
+ ],
+ "schema": "kamion/fidelity/1",
+ "sites": [
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    712,
+    -412
+   ],
+   "gen_islands": [],
+   "half_m": 55,
+   "id": "01_gate",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "Brama Kwadrat Park (start)",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/01_gate.jpg",
+   "stop_lines": []
+  },
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    612,
+    -612
+   ],
+   "gen_islands": [],
+   "half_m": 55,
+   "id": "02_s230_approach",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "Dojazd do Ronda Bieżeństwa (s 230-300)",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/02_s230_approach.jpg",
+   "stop_lines": []
+  },
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    555,
+    -705
+   ],
+   "gen_islands": [],
+   "half_m": 120,
+   "id": "03_rondo_biezenstwa",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "Rondo Pamięci Bieżeństwa (dwupoziomowe)",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/03_rondo_biezenstwa.jpg",
+   "stop_lines": []
+  },
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    322,
+    -578
+   ],
+   "gen_islands": [],
+   "half_m": 60,
+   "id": "04_s610_ramps",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "Andersa: łącznice przy s 610",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/04_s610_ramps.jpg",
+   "stop_lines": []
+  },
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    62,
+    -442
+   ],
+   "gen_islands": [],
+   "half_m": 70,
+   "id": "05_s900",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "Andersa s 900 (n1881569071)",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/05_s900.jpg",
+   "stop_lines": []
+  },
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    -88,
+    -348
+   ],
+   "gen_islands": [],
+   "half_m": 60,
+   "id": "06_s1060_merge",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "Andersa s 1060-1130 (włączenie)",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/06_s1060_merge.jpg",
+   "stop_lines": []
+  },
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    -221,
+    -234
+   ],
+   "gen_islands": [],
+   "half_m": 55,
+   "id": "07_s1270",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "Andersa s 1270 (n10015785253)",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/07_s1270.jpg",
+   "stop_lines": []
+  },
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    -322,
+    -172
+   ],
+   "gen_islands": [],
+   "half_m": 70,
+   "id": "08_signals",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "Skrzyżowanie z sygnalizacją s 1355-1415",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/08_signals.jpg",
+   "stop_lines": []
+  },
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    -463,
+    -11
+   ],
+   "gen_islands": [],
+   "half_m": 55,
+   "id": "09_s1600",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "Andersa s 1600 (przed Rondem Putry)",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/09_s1600.jpg",
+   "stop_lines": []
+  },
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    -548,
+    62
+   ],
+   "gen_islands": [],
+   "half_m": 125,
+   "id": "10_rondo_putry",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "Rondo Putry (dwupoziomowe)",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/10_rondo_putry.jpg",
+   "stop_lines": []
+  },
+  {
+   "area_diffs_top": [],
+   "arrows": [],
+   "center_en": [
+    -556,
+    215
+   ],
+   "gen_islands": [],
+   "half_m": 100,
+   "id": "11_dk8",
+   "iou": {
+    "gen_m2": 0.0,
+    "iou": 0.0,
+    "ortho_m2": 0.0
+   },
+   "lane_into_island": [],
+   "name": "DK8/DK19 za Rondem Putry (s 1780-1950)",
+   "ortho_islands_missing_in_gen": [],
+   "ortho_src": "sheet_0.25_2024-05-27",
+   "overlay": "artifacts/regen-wave-20-s25/fidelity/dw678-12/overlays/11_dk8.jpg",
+   "stop_lines": []
+  }
+ ],
+ "summary": {
+  "osm_sha256": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d",
+  "osm_snapshot": "261108",
+  "route": {
+   "arrows_checked": 0,
+   "arrows_not_on_ortho": 0,
+   "axis_vs_osm_m": {
+    "max": 0.027,
+    "n": 2143,
+    "p50": 0.0,
+    "p95": 0.001
+   },
+   "edge_vs_ortho_m": {
+    "all_sides": {
+     "max": 5.375,
+     "n": 1977,
+     "p50": 0.375,
+     "p95": 1.875
+    },
+    "detected_sides": 1977,
+    "max": 5.375,
+    "n": 908,
+    "p50": 0.375,
+    "p95": 2.625,
+    "signed_p50": -0.125,
+    "stations": 1006,
+    "valid_sides": 908
+   },
+   "edges": 4,
+   "gen_islands_absent_on_ortho": 0,
+   "gen_islands_absent_on_ortho_windows": 0,
+   "lane_into_island": 0,
+   "lane_into_island_generator_bug": 0,
+   "lanes": {
+    "match": 4,
+    "mismatch": [],
+    "segments": 4,
+    "unverified": [],
+    "verified": 4
+   },
+   "ortho_islands_missing_in_gen": 0,
+   "sites_iou": {
+    "01_gate": 0.0,
+    "02_s230_approach": 0.0,
+    "03_rondo_biezenstwa": 0.0,
+    "04_s610_ramps": 0.0,
+    "05_s900": 0.0,
+    "06_s1060_merge": 0.0,
+    "07_s1270": 0.0,
+    "08_signals": 0.0,
+    "09_s1600": 0.0,
+    "10_rondo_putry": 0.0,
+    "11_dk8": 0.0
+   },
+   "stop_lines_checked": 0,
+   "stop_lines_not_on_ortho": 0
+  },
+  "tile": {
+   "axis_vs_osm_m": {
+    "max": 0.731,
+    "n": 12,
+    "p50": 0.041,
+    "p95": 0.726
+   },
+   "edge_vs_ortho_m": {
+    "all_sides": {
+     "max": 1.875,
+     "n": 300,
+     "p50": 0.875,
+     "p95": 1.375
+    },
+    "detected_sides": 300,
+    "max": 1.625,
+    "n": 38,
+    "p50": 0.375,
+    "p95": 1.375,
+    "signed_p50": -0.125,
+    "stations": 153,
+    "valid_sides": 38
+   },
+   "graph_vs_fresh_osm_max_m": {
+    "max": 0.001,
+    "n": 12,
+    "p50": 0.0,
+    "p95": 0.001
+   },
+   "junction_iou": {
+    "n": 0
+   },
+   "junction_windows": 0,
+   "lane_into_island": 1,
+   "lane_issue_counts": {
+    "lanes_default": 8
+   },
+   "osm_drivable_ways_missing_in_graph": 0
+  }
+ },
+ "tile_sites": []
+}

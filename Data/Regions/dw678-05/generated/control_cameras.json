@@ -1,0 +1,199 @@
+{
+ "cameras": [
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0145",
+   "look_at": [
+    106.495,
+    911.129,
+    146.651
+   ],
+   "note": "driver eye 2.5 m, control route s = 145 m of 1451 m (unnamed)",
+   "pos": [
+    159.912,
+    938.277,
+    147.068
+   ],
+   "route_s_m": 145.081,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0435",
+   "look_at": [
+    -169.148,
+    852.583,
+    144.639
+   ],
+   "note": "driver eye 2.5 m, control route s = 435 m of 1451 m (unnamed)",
+   "pos": [
+    -111.28,
+    867.755,
+    146.363
+   ],
+   "route_s_m": 435.242,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s0725",
+   "look_at": [
+    -445.661,
+    770.713,
+    149.099
+   ],
+   "note": "driver eye 2.5 m, control route s = 725 m of 1451 m (unnamed)",
+   "pos": [
+    -392.482,
+    798.62,
+    149.718
+   ],
+   "route_s_m": 725.403,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1016",
+   "look_at": [
+    -689.584,
+    613.665,
+    146.474
+   ],
+   "note": "driver eye 2.5 m, control route s = 1016 m of 1451 m (unnamed)",
+   "pos": [
+    -640.194,
+    647.766,
+    147.634
+   ],
+   "route_s_m": 1015.564,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "route_s1306",
+   "look_at": [
+    -947.145,
+    481.678,
+    147.123
+   ],
+   "note": "driver eye 2.5 m, control route s = 1306 m of 1451 m (unnamed)",
+   "pos": [
+    -897.259,
+    515.108,
+    148.703
+   ],
+   "route_s_m": 1305.725,
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_01_above",
+   "look_at": [
+    -66.142,
+    840.104,
+    144.337
+   ],
+   "note": "roundabout from ~40 m: ring_c:w624108579:5893210369-5893210375",
+   "pos": [
+    3.858,
+    920.104,
+    186.337
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_02_above",
+   "look_at": [
+    -56.545,
+    845.188,
+    144.517
+   ],
+   "note": "roundabout from ~40 m: ring_c:w624108579:5893210375-5893213388",
+   "pos": [
+    13.455,
+    925.188,
+    186.517
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_03_above",
+   "look_at": [
+    -83.225,
+    841.648,
+    144.075
+   ],
+   "note": "roundabout from ~40 m: ring_c:w624108579:5893210380-5893210369",
+   "pos": [
+    -13.225,
+    921.648,
+    186.075
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_04_above",
+   "look_at": [
+    -971.956,
+    434.197,
+    145.791
+   ],
+   "note": "roundabout from ~40 m: ring_c:w693341713:6509083273-6509108291",
+   "pos": [
+    -901.956,
+    514.197,
+    187.791
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_05_above",
+   "look_at": [
+    -994.716,
+    414.137,
+    145.406
+   ],
+   "note": "roundabout from ~40 m: ring_c:w693341713:6509083278-6509108293",
+   "pos": [
+    -924.716,
+    494.137,
+    187.406
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 55.0,
+   "id": "roundabout_06_above",
+   "look_at": [
+    -978.514,
+    421.831,
+    145.611
+   ],
+   "note": "roundabout from ~40 m: ring_c:w693341713:6509108293-6509083273",
+   "pos": [
+    -908.514,
+    501.831,
+    187.611
+   ],
+   "type": "persp"
+  },
+  {
+   "center": [
+    0.0,
+    0.0
+   ],
+   "height": 297.249,
+   "id": "ortho_tile",
+   "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
+   "size_m": 2048.0,
+   "type": "ortho"
+  }
+ ],
+ "frame": "local E,N,U (U absolute EVRF2007)",
+ "region": "dw678-05",
+ "schema": "truck-sim-pl/control-cameras/1"
+}
