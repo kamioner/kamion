@@ -1382,3 +1382,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b004-trees-s25 · pomiar i poprawka
 - Historyczny i bieżący walidator wskazały te same 53 środki koron. 52 leżą na asfaltowym obrysie, a żaden pień ze 133 759 wyeksportowanych instancji C na nim nie stoi. Najbliższy asfaltowi pień ma odstęp 2,22 m.
 - Walidator opisuje pokrycie danych źródłowych jako informację i sprawdza faktyczne pozycje przez opcję `--check-built-trees`. Następny krok: `blender -b --factory-startup -P artifacts/codex-b004-trees-s25/render.py`.
+
+## codex-b004-trees-s25 · odbiór i przekazanie
+- 99 testów walidatora i budżetów oraz 9 testów ADR 0347 zaliczonych. Obejrzano osiem PNG Blender High clear/overcast przed i po. Brak kafli do redo.
+- Następny krok lidera po fali 20: `pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b004-trees-s25/render-control.ps1` w projekcie z zaimportowaną sceną WorldC_High.
