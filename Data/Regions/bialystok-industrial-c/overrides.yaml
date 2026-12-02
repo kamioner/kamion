@@ -700,7 +700,30 @@ overrides:
   # ---------------------------------------------------------------- road furniture after Mapillary (ADR 0069)
   # Mapillary photos (CC BY-SA 4.0, D42, ADR 0065) are references only: positions and forms read off them, no pixels.
   # `mapillary` lists the image ids (Data/raw/mapillary/<region>/manifest.jsonl: author, date, lat/lon, compass).
-  # B-006: p37 (cantilever B) is historical. Keep the 2024 layout from P7-004, without this arm.
+  - id: andersa-putry-e1-link-portal
+    kind: sign_gantry
+    osm_way: 606396463
+    before_node: n2840742310
+    distance_m: 2.4
+    columns_en: [[-386.2, -102.9], [-377.7, -95.5]]
+    beam_depth_m: 0.5
+    boards:
+      - lanes: [0, 1]
+        size_m: [4.1, 2.2]
+        style: e1_cross
+        top: [[["8", E67], Warszawa], [["65"], Ełk]]
+        left: [[["675"], Centrum]]
+        right: [[["8", E67], Augustów], [["19"], Kuźnica PL BY]]
+    mapillary: ["1019514999852746", "995780104564541"]
+    r2: [R2-081, R2-068]
+    orthophoto: "GUGiK WMS ORTO HighResolution, bbox 777575,596111,777623,596159 (EPSG:2180)"
+    reason: >-
+      B-006: P7-004 (kino, 2024-07-26) shows the E-1 diagram on a two-column portal with the p40 portal behind
+      it. Replace the single-column p37 model. Column axes from the GUGiK crop; station from their midpoint
+      projected on the road graph. Board size and beam depth are WORKING_VALUE, scaled from the photo by the
+      11.3 m column spacing. Diagram content from P7-003 and R2-081, drawn by the existing generator.
+    confidence: medium
+    verify: footing clearance and board height in the imported world
   - id: andersa-putry-portal-p40
     kind: sign_gantry
     osm_way: 173956083

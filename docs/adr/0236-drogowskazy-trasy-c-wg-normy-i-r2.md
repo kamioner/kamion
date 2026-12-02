@@ -106,8 +106,10 @@ Relacja `route=road` stanowi dowód przebiegu drogi w audycie. Treść tablicy u
 
 ## Epoka 2024 · B-006
 
-Usunięto override `andersa-putry-cantilever-p37` (wysięgnik B) wraz z jego tablicą i stopą. Klucze zdjęć
-995780104564541 i 1240467703063612 wiążą p37 z obiektem B opisanym w recenzji P7. Kadr P7-004 (2024-07-26,
-Mapillary kino 1019514999852746) wspiera przyjęty układ bez wysięgnika. Dokładna data demontażu pozostaje UNVERIFIED.
+Override `andersa-putry-cantilever-p37` zastąpiono dwusłupową bramownicą `andersa-putry-e1-link-portal`.
+Pełny kadr P7-004 (2024-07-26, Mapillary kino 1019514999852746) pokazuje bramownicę E-1 i drugi portal p40 w głębi.
+Położenie dwóch słupów odczytano z ortofotomapy GUGiK WMS HighResolution (rozstaw 11,3 m, pomiar z obrazu).
+Wymiary tablicy 4,1 × 2,2 m i głębokość belki 0,5 m wyliczono z proporcji w kadrze (WORKING_VALUE).
+Historia konstrukcji przed 2024 r. pozostaje UNVERIFIED. Treść schematu E-1 z P7-003 i R2-081 zachowano.
 Na bramownicy A zostaje prawa tablica z trzecim wierszem „675 Centrum”, a na portalu N/C osobna tablica „↑ 675 Centrum”
 (G3-P005). Portal p40 na łącznicy zachowuje układ czterech paneli z G3-P001..P004 i nadal zastępuje regułowy E-1.

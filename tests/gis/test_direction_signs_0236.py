@@ -263,7 +263,7 @@ def test_region_c_board_texts_have_no_brands():
 
 # --------------------------------------------------------------------------------------------- region C overrides
 R2_ENTRIES = {
-    "andersa-putry-e1-advance-gantry": "sign_gantry",
+    "andersa-putry-e1-advance-gantry": "sign_gantry", "andersa-putry-e1-link-portal": "sign_gantry",
     "tysiaclecia-n-putry-e15-right": "gate3_sign", "tysiaclecia-n-putry-e15-left": "gate3_sign",
     "andersa-biezenstwa-e15-right": "gate3_sign", "andersa-biezenstwa-e15-left": "gate3_sign",
 }
@@ -333,6 +333,11 @@ def test_new_gantry_boards_build_from_the_override():
 def test_putry_boards_follow_the_2024_layout():
     gantries = {o["id"]: o for o in _overrides() if o.get("kind") == "sign_gantry"}
     assert "andersa-putry-cantilever-p37" not in gantries
+    link = gantries["andersa-putry-e1-link-portal"]
+    assert link.get("form", "portal") == "portal" and len(link["columns_en"]) == 2
+    diagram, = link["boards"]
+    assert diagram["style"] == "e1_cross" and diagram["lanes"] == [0, 1]
+    assert diagram["left"] == [[["675"], "Centrum"]]
     left, right = gantries["andersa-putry-approach-gantry"]["boards"]
     assert left["lanes"] == [0, 1] and left["arrow"] == "up2"
     assert right["lanes"] == [2] and right["arrow"] == "up_right"
