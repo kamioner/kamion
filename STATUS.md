@@ -1251,3 +1251,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-redo-runner-s25 · przekazanie
 - Dodano audyt i przygotowanie kotwicy NMT Moniek, KRTG i instrukcję lidera. Dry-run obu kafli, parser PowerShell i porównanie pełnych planów 2–4 torów przeszły. Dowody w `artifacts/codex-redo-runner-s25/WYNIKI.md`.
 - Następny krok lidera po odebraniu fali 20: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -Base <pełny-SHA> -RunId w21-redo -Lanes 3`.
+
+## codex-owner-docs-etapy-s25 · rozpoznanie
+- Sprawdzono plany fal 25–27, ADR 0357 i 0282, HANDOVER do 05:00 oraz zakres buildu #12. Kolejki etapów 7–9 zawierają 2, 23 i 21 nowych kafli. Wszystkie trzy mapy są dostępne.
+- Następny krok: `magick C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap8-plan-s25/mapa-etap8.png -resize '1280x1280>' docs/owner/mapa-etap8.png`, potem zaktualizować oba dokumenty właściciela.
