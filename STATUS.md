@@ -1420,3 +1420,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-backlog-audit-s25 · klasyfikacja
 - Uzupełniono 99 statusów i TOP-15. Potwierdzono późniejsze scalenia B-024/B-046/B-088 z lokalnej migawki `58ce9d38a` przez odczyt Git w tym worktree.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, kontrola tabeli i raport.
+
+## codex-backlog-audit-s25 · weryfikacja
+- Wszystkie 133 historyczne wiersze zachowane. Sprawdzono 99 statusów i 15 zleceń w TOP-15. Cztery bramki budżetowe GIS: 76 passed w 58,98 s. Obejrzano cztery archiwalne PNG B-024 w High clear/overcast przed i po (Blender).
+- Następny krok dla lidera: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-audit-s25/WYNIKI.md'` i wybór kolejnego zlecenia z TOP-15 oraz uzgodnienie redo z kolejką wydania.
