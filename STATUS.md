@@ -1283,3 +1283,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-preflight-25-27-s25 · przekazanie
 - Preflight zamknięty. Raport w artifacts/lead-s25/w25-27-preflight.md, podsumowanie, logi i obejrzane PNG w artifacts/codex-preflight-25-27-s25; kopie w głównym katalogu artifacts zweryfikowane.
 - Następny krok lidera po rozwiązaniu strict KRTG i przeniesieniu uzupełnień do worktree fali 25: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`. Odbiór etapu 7 odblokowuje falę 26.
+
+- Dowód WhatIf zapisany z wyjścia procesu PowerShell. Kontrola logu: 11/11 faz. Następny krok lidera po poprawce strict KRTG: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`.
