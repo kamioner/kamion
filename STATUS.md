@@ -1354,3 +1354,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-tower2-s25 · generator
 - Pasma SE zyskały wyższe przeszklenie, chłodniejszą roletę i jednakowe połówki. Tynki SE i SW mają cieplejszy odcień, a szczyt SW dostał witrynę z markizą generowaną z danych autorskich na obu LOD-ach.
 - Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-tower2-s25/audit_budget.py --update-signature`.
+
+## codex-tower2-s25 · pomiar
+- Zaliczone 41 testów wieżowca i budynków. W harnessie GIS 5900 → 5758 trójkątów LOD0 i 1886 → 1856 LOD1. Zapisano tylko sygnaturę wieżowca. Limity regionu, kamer i materiałów pozostały na poziomie bazowym.
+- Następny krok `blender -b -t 8 --python-exit-code 1 -P artifacts/codex-tower2-s25/render_tower.py -- przed po`.

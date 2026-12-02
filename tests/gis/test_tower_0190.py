@@ -178,7 +178,9 @@ def test_tower_sw_storefront_uses_the_same_footprint_and_awning_on_both_lods():
         assert panes[:, :, 2].min() == pytest.approx(100.2)
         assert panes[:, :, 2].max() == pytest.approx(102.75)
         trim = _on_wall(buf, layer, FR.FRAME, bearing, wall - 0.2)
-        assert ((np.ptp(trim[:, :, 2], axis=1) > 2.0) & (trim[:, :, 2].max(1) < 103)).sum() == 14
+        trim_offset = -0.07 if layer == "buildings" else FR.LOD1_PANE_PROUD_M + 0.01
+        assert ((np.ptp(trim[:, :, 2], axis=1) > 1.95) & (trim[:, :, 2].max(1) < 103)
+                & np.all(np.isclose(trim[:, :, :2] @ normal - wall, trim_offset, atol=0.005), axis=1)).sum() == 14
         shade = np.concatenate([p.V[p.T] for p in buf.parts if p.layer == layer and p.mat == FR.FRAME])
         shade = shade[(shade[:, :, :2] @ normal).max(1) > wall + 1.7]
         assert len(shade) == 6 and (shade[:, :, :2] @ normal).max() - wall == pytest.approx(1.75)
