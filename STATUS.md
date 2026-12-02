@@ -1361,3 +1361,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-mistral-p2-s25 · porównanie wyjść
 - Mońki przy 32 m: 1005 łącznie → 979 w rdzeniu i 26 w marginesie. R16 i PNG identyczne przy marginesach 0 i 32 m. Wygoda: 7 łańcuchów objętych flagą, 0 różnic w ścinaniu. DW669: 17/17 wayów wykopów ma źródło. Trzy przyszłe kafle z flagą szwu nie mają jeszcze grafów.
 - Następny krok `pwsh -File artifacts/codex-mistral-p2-s25/visual-proba.ps1` po końcowym pytest, następnie oględziny dostępnych PNG i raport końcowy.
+
+## codex-mistral-p2-s25 · przekazanie
+- Końcowe pytest 162/162. Unity zaimportowało 64 chunki DW669-Wiadukt. Obejrzano 8 PNG High PC clear/overcast na istniejącym eksporcie, cztery pary identyczne bajtowo. Slot heavy zwolniony. Odbiór nowych szwów po pierwszym eksporcie pozostaje otwarty.
+- Następny krok lidera `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-mistral-p2-s25/WYNIKI.md'` i włączenie gałęzi do kolejnej regeneracji.
