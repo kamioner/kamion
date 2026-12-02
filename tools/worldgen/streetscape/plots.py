@@ -1635,19 +1635,84 @@ def fruit_tree_lite(kit, p, z, h, key, r=None):
         kit.uv1 = prev_uv1
 
 
-def spruce(kit, p, z, h, key):
-    """Blue spruce (świerk kłujący, refs P02 / P17 / P18). ADR 0124: three crossed silhouette cards of photographed
-    twigs (whorls, scalloped outline) and a trunk - 20 triangles (ADR 0114: up to 108 in drooping skirts that showed
-    their construction from above)."""
+def spruce_near_road(p, h, carriage):
+    """Reserve branch geometry for crowns within 4 m of a drivable surface (horizontal, conservative)."""
+    return carriage is not None and bool(shapely.dwithin(carriage, Point(*p), 4.0 + 0.20 * h + 0.45))
+
+
+def spruce(kit, p, z, h, key, *, close=True):
+    """Garden spruce. Close High gets individual boughs, Low/Medium and distant High use the skirt silhouette."""
+    p = np.asarray(p, float)
     sp = "spruce_a" if hfloat(key, "ss") < 0.5 else "spruce_b"
     W = 0.40 * h + 0.9
-    a0 = hfloat(key, "sa") * 3.1416
-    kit.box(np.asarray(p, float), np.array([1.0, 0.0]), 0.07, 0.07, z - 0.1, z + h * 0.14, PK.SWATCH["trunk"], top=False)
-    # ADR 0170 (reviews s16b P2 / s17 0163 P1-P2: "half-transparent pale cone" far away, "flat wall of cards" beside
-    # the camera): the cards darken towards the bole (occ_mid; + 6 triangles). Build 2 had a dark 4-sided cone inside
-    # the cards instead: next to the camera it stood out as a dark striped seam (review s17 0170 P1, g7_p03_a).
-    for i in range(3):
-        card(kit, p, z, sp, W, h * 0.96, a0 + i * math.pi / 3, z_off=h * 0.04, occ_mid=0.46 + 0.10 * hfloat(key, "so", i), mid=0.36)
+    a0 = hfloat(key, "sa") * math.pi
+    tier = kit.low
+    try:
+        if close and tier != "only":
+            kit.low = False
+            _spruce_boughs(kit, p, z, h, W / 2, a0, sp, key)
+        if not close or tier is not False:
+            kit.low = "only" if close else tier
+            kit.box(p, np.array([1.0, 0.0]), 0.07, 0.07, z - 0.10, z + h * 0.08, PK.SWATCH["trunk"], top=False)
+            for i in range(3):
+                card(kit, p, z, sp, W, h * 1.035, a0 + i * math.pi / 3, z_off=-0.035 * h, occ_mid=0.43, mid=0.31)
+    finally:
+        kit.low = tier
+
+
+def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
+    from .small_trees import _stem
+
+    bark = PK.SWATCH["trunk"]
+    bole = np.array([*p, z])
+    trunk_r = min(0.018 * h, 0.16)
+    _stem(kit, bole - [0, 0, 0.10], bole + [0, 0, 0.97 * h], trunk_r, 0.006, yaw, sides=4)
+    u0, u1, v0, v1 = PK.spruce_spray_uv(sprite)
+    uc = (u0 + u1) / 2
+    # Stagger the root heights and clock each whorl independently. Fractions are WORKING_VALUE.
+    for level, (height, reach, count) in enumerate(((0.12, 0.96, 7), (0.25, 0.93, 7), (0.38, 0.83, 6),
+                                                     (0.51, 0.76, 6), (0.64, 0.62, 5), (0.76, 0.48, 5),
+                                                     (0.87, 0.29, 4), (0.95, 0.13, 3))):
+        rotation = yaw + level * 2.4 + hfloat(key, "whorl", level) * 0.5
+        for i in range(count):
+            seed = (key, level, i)
+            a = rotation + i * math.tau / count + (hfloat(seed, "az") - 0.5) * 0.40
+            out = np.array([math.cos(a), math.sin(a), 0.0])
+            side = np.array([-out[1], out[0], 0.0])
+            length = radius * reach * (0.75 + 0.25 * hfloat(seed, "reach"))
+            root = bole + [0, 0, h * (height + (hfloat(seed, "height") - 0.5) * (0.10 - 0.045 * height))]
+            droop = h * ((0.108 - 0.13 * height) + (hfloat(seed, "droop") - 0.5) * 0.095)
+            tip = root + out * length - [0, 0, droop]
+            tip[2] = np.clip(tip[2], z + 0.015, z + h)
+            wing = side * length * (0.43 + 0.10 * hfloat(seed, "width"))
+            sag = min(length * 0.36, (root[2] - z) * 0.62, (tip[2] - z) * 1.7)
+            spread = np.array([0.0, 0.0, sag])
+            # A folded spray gives the bough thickness and a profile from above and from the side.
+            corners = [root - wing - spread, root, root + wing - spread,
+                       tip - wing - spread * 0.45, tip, tip + wing - spread * 0.45]
+            colours = [_fol(out - side * 0.5 + [0, 0, 0.55], 0.81), _fol(out + [0, 0, 1], 0.72),
+                       _fol(out + side * 0.5 + [0, 0, 0.55], 0.81),
+                       _fol(out - side * 0.5 + [0, 0, 0.72]), _fol(out + [0, 0, 1], 0.93),
+                       _fol(out + side * 0.5 + [0, 0, 0.72])]
+            kit.tris(corners, [(u0, v0), (uc, v0), (u1, v0), (u0, v1), (uc, v1), (u1, v1)],
+                     [(0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4)], colours)
+            # Tapered woody branch, mostly exposed on the inside. Three faces share a tip.
+            stem = tip - (tip - root) * 0.26
+            r = trunk_r * (0.42 - 0.26 * height)
+            kit.tris([root + side * r, root - side * r, root + [0, 0, r], stem], [bark] * 4,
+                     [(0, 1, 3), (1, 2, 3), (2, 0, 3)])
+            # The oblique side spray fills the gap to the next whorl, with some tips turned up and others hanging.
+            offshoot = root + 0.17 * (tip - root)
+            tilt = (0.55 + 0.45 * hfloat(seed, "tilt")) * (1 if hfloat(seed, "side") < 0.5 else -1)
+            end = root + length * (out * 0.71 + side * tilt * 0.40)
+            end[2] = min(z + h * 0.985, root[2] + h * (0.055 + 0.105 * hfloat(seed, "lift")))
+            loft = min(h * 0.064, (z + h - end[2]) * 0.95)
+            edge = side * length * 0.25 + [0, 0, loft]
+            foot_edge = edge * 0.68
+            kit.quad([offshoot - foot_edge, offshoot + foot_edge, end + edge, end - edge],
+                     [(u0, v0), (u1, v0), (u1, v1), (u0, v1)],
+                     [_fol(out - side * 0.48 + [0, 0, 0.42], 0.75), _fol(out + side * 0.48 + [0, 0, 0.58], 0.75),
+                      _fol(out + side * 0.48 + [0, 0, 0.58]), _fol(out - side * 0.48 + [0, 0, 0.42], 0.92)])
 
 
 def big_tree(kit, p, z, h, key):
@@ -2253,7 +2318,8 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
                         if cnt["spruce"] >= 5:
                             continue
                         kit.tag = "spruce"
-                        spruce(kit, p, plant_zf(p), min(3.2 + 3.4 * cr_, 15.0) * (0.9 + 0.2 * hfloat(kk, "h")), kk)
+                        h = min(3.2 + 3.4 * cr_, 15.0) * (0.9 + 0.2 * hfloat(kk, "h"))
+                        spruce(kit, p, plant_zf(p), h, kk, close=spruce_near_road(p, h, carriage_all))
                         cnt["spruce"] += 1
                         rep["spruces"] += 1
                     elif con_:
@@ -2331,7 +2397,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
                         if p is not None:
                             hh = (2.5 + 2.5 * hfloat(key, "sprh", k)) if age == "new" else (4.0 + 6.0 * hfloat(key, "sprh", k))
                             kit.tag = "spruce"
-                            spruce(kit, p, plant_zf(p), hh, (key, "spr", k))
+                            spruce(kit, p, plant_zf(p), hh, (key, "spr", k), close=spruce_near_road(p, hh, carriage_all))
                             rep["spruces"] += 1
                 if hfloat(key, "tree") < FRUIT_SHARE[age] and poly.area > 250.0:
                     for k in range(1 + int(hfloat(key, "ntree") * (4 if age == "old" else 3))):

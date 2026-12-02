@@ -889,31 +889,37 @@ def _corner_ends(run, runs):
 GROUP_GROW_M = 8.0                # a plot-kit group may grow this far (E / N) past the plot geometry it already holds
 
 
-def _emit(buf, kit, groups, half, src, rep, strict=True):
+def _kit_group_failure(outs, groups, half):
+    for layer, o in outs:
+        if o is None:
+            continue
+        tri = o[0][o[2]]
+        centers = tri.mean(axis=1)
+        tc = np.floor(np.column_stack((centers[:, 0] + half, half - centers[:, 1])) / CHUNK_M).astype(int)
+        for cell in set(map(tuple, tc)):
+            bounds = groups.get((layer, *cell))
+            if bounds is None:
+                return "new_renderer_group"
+            lo, hi = bounds
+            V = tri[np.all(tc == cell, axis=1)].reshape(-1, 3)
+            if np.any(V[:, :2].min(axis=0) < lo[:2] - GROUP_GROW_M) or np.any(V[:, :2].max(axis=0) > hi[:2] + GROUP_GROW_M):
+                return "group_bounds_growth"
+    return None
+
+
+def _emit(buf, kit, groups, half, src, rep, strict=True, fallback=None):
     """Add the kit's High / Low variants to the plot layers, merged into the chunk groups the plots already have.
     strict: geometry that would open a new (chunk, layer) group - one more draw call - is not built."""
     high, low = kit.out(), kit.out(low=True)
     outs = [(PLT.KIT_LAYER, high), (PLT.KIT_LAYER_LOW, low)]
-    if strict:
-        for layer, o in outs:
-            if o is None:
-                continue
-            centers = o[0][o[2]].mean(axis=1)
-            cells = set(map(tuple, np.floor(np.column_stack((centers[:, 0] + half, half - centers[:, 1])) / CHUNK_M).astype(int)))
-            if any((layer, *cell) not in groups for cell in cells):
-                rep["skipped"]["new_renderer_group"] = rep["skipped"].get("new_renderer_group", 0) + 1
-                return False
-            # ... nor geometry that stretches a group's bounds far beyond the plots it holds: the group would then
-            # pass the frustum test of cameras that never saw it (route frames g3b_rondo_put_approach /
-            # g3b_ext34_s1658: +1 draw from a tree 90 m off the plots of its chunk)
-            tri = o[0][o[2]]
-            tc = np.floor(np.column_stack((centers[:, 0] + half, half - centers[:, 1])) / CHUNK_M).astype(int)
-            for cell in cells:
-                lo, hi = groups[(layer, *cell)]
-                V = tri[np.all(tc == cell, axis=1)].reshape(-1, 3)
-                if np.any(V[:, :2].min(axis=0) < lo[:2] - GROUP_GROW_M) or np.any(V[:, :2].max(axis=0) > hi[:2] + GROUP_GROW_M):
-                    rep["skipped"]["group_bounds_growth"] = rep["skipped"].get("group_bounds_growth", 0) + 1
-                    return False
+    failure = _kit_group_failure(outs, groups, half) if strict else None
+    if failure:
+        if fallback is not None and _emit(buf, fallback(), groups, half, src, rep):
+            rep["spruce_bough_fallbacks"] = rep.get("spruce_bough_fallbacks", 0) + 1
+            return True
+        if fallback is None:
+            rep["skipped"][failure] = rep["skipped"].get(failure, 0) + 1
+        return False
     for layer, o in outs:
         if o is not None:
             uv1 = kit.out_uv1(low=(layer == PLT.KIT_LAYER_LOW))
@@ -1745,6 +1751,7 @@ def garden_trees(buf, rp, zf, report, half=1024.0, region_trees=None):
             rep["skipped"]["region_tree_within_2.5m"] = rep["skipped"].get("region_tree_within_2.5m", 0) + 1
             continue
         kit = PLT.Kit()
+        fallback = None
         z = zf(p)
         columnar = bool(t.get("columnar"))
         if columnar:                                         # Thuja occidentalis 'Smaragd' left to grow: a dark column
@@ -1760,8 +1767,14 @@ def garden_trees(buf, rp, zf, report, half=1024.0, region_trees=None):
         else:
             kit.tag = "g7_spruce"
             h = min(3.2 + 3.4 * r, 14.0) * (0.9 + 0.2 * PLT.hfloat(key, "h"))
-            PLT.spruce(kit, p, z, h, key)
-        if _emit(buf, kit, groups, half, f"plot:{t['plot']}:g7-trees", rep, strict=not t.get("authored")):
+            close = PLT.spruce_near_road(p, h, rp.get("carriage"))
+            PLT.spruce(kit, p, z, h, key, close=close)
+            if close:
+                def fallback():
+                    lite = PLT.Kit()
+                    PLT.spruce(lite, p, z, h, key, close=False)
+                    return lite
+        if _emit(buf, kit, groups, half, f"plot:{t['plot']}:g7-trees", rep, strict=not t.get("authored"), fallback=fallback):
             rep["conifers"].append({"e": round(float(p[0]), 2), "n": round(float(p[1]), 2), "r_m": round(r, 2), "h_m": round(h, 1),
                                     "kind": "thuja" if columnar else "spruce", "claimed": bool(t.get("claimed")),
                                     "converted": bool(t.get("converted"))})

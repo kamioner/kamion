@@ -1289,3 +1289,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce-s25 · rozpoznanie
 - B-018 dotyczy świerka działkowego `plots.spruce` (20 tris w obu profilach), a nie biblioteki leśnej ADR 0187/0308. Przegląd 0170 dokumentuje szew, odcięty dół i płaską koronę. Dane kafli pozostają tylko do odczytu.
 - Następny krok: `rg -n 'spruce_spray|def spruce|def atlas' tools/worldgen/streetscape` i przygotowanie wariantów High oraz Low w istniejącym materiale.
+
+## codex-b018-spruce-s25 · generator
+- Dodano geometryczne konary i gałązki dla High przy jezdni oraz lżejszą spódnicę Low/Medium i odległego High. Pierwsza para renderów ujawniła zbyt rzadkie okółki, więc dodano ukośne odrosty. Przejście grupy G7 wraca do istniejącego lekkiego wariantu, jeśli nowa geometria wymagałaby dodatkowej grupy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b018-spruce-s25/preview_b018.py po --bake-asset`; sprawdzić PNG i ponowić testy po korekcie.

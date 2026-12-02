@@ -94,6 +94,8 @@ assert max(_xs.values()) <= N
 # `tree_a` (plots.big_tree, the rule path of regions without an orthophoto canopy) now shows the round crown
 SPRITE["tree_a"], SPRITE_ROW["tree_a"], SPRITE_M["tree_a"], _SPR_X["tree_a"] =     SPRITE["crown_round"], "tall", SPRITE_M["crown_round"], _SPR_X["crown_round"]
 THUJA_GREEN_U = 0.86         # u < this: live foliage; above: a browned (dead) stretch of the thuja row
+SPRUCE_SILHOUETTE_PX = 258
+SPRUCE_SPRAY_PX = 144
 SOURCE = {"conifer": "unset"}
 _RAW = Path(__file__).resolve().parents[3] / "art-source" / "world" / "cc0" / "_raw" / "fir_tree_01"
 
@@ -122,8 +124,19 @@ def uspan(name, m0, m1, mirror=False):
 
 def sprite(name):
     """(u0, u1, v0, v1) of a plant card."""
+    if name in ("spruce_a", "spruce_b"):
+        y, _ = ROW_Y["tall"]
+        return SPRITE[name] + (1 - (y + SPRUCE_SILHOUETTE_PX - 2) / N, 1 - (y + 2) / N)
     v0, v1 = row(SPRITE_ROW[name], 2.0)
     return SPRITE[name] + (v0, v1)
+
+
+def spruce_spray_uv(sprite_name):
+    """Local bough sprite below the corresponding whole-tree silhouette in the same atlas slot."""
+    x, w = _SPR_X[sprite_name]
+    x += (w - SPRUCE_SPRAY_PX) // 2
+    y = ROW_Y["tall"][0] + SPRUCE_SILHOUETTE_PX + 10
+    return x / N, (x + SPRUCE_SPRAY_PX) / N, 1 - (y + SPRUCE_SPRAY_PX) / N, 1 - y / N
 
 
 def _swatch_uv(name):
@@ -971,10 +984,33 @@ def _tall(rng, h, w):
         if name.startswith("thuja"):
             sub[...] = _thuja_card(rng, h, wpx, "abc".index(name[-1]))
         elif name.startswith("spruce"):
-            sub[...] = _spruce_card(rng, h, wpx)
+            _spruce_slot(sub, rng, name, s)
         else:
             sub[...] = _crown_card(rng, h, wpx, name[6:])
     return c
+
+
+def _spruce_slot(sub, rng, name, scale):
+    from .leaf_textures import spruce_spray
+
+    h, w = sub.shape[:2]
+    silhouette = _spruce_card(rng, h, w)
+    # Leave uneven gaps between the tips in the low skirt, including where the original texture clipped at its edge.
+    x = np.arange(w) / (w - 1) * 2 - 1
+    y = np.arange(h)[:, None] / (h - 1)
+    phase = 0.0 if name == "spruce_a" else 1.7
+    foot = 0.987 - 0.027 * (0.5 + 0.5 * np.sin(x * 13 + phase)) - 0.014 * np.cos(x * 23)
+    silhouette[..., 3] *= np.clip((foot - y) * h / 3, 0, 1)
+    limit = round(SPRUCE_SILHOUETTE_PX * scale)
+    rgba = np.clip(silhouette * [1, 1, 1, 255], 0, 255).astype(np.uint8)
+    sub[:limit] = np.asarray(Image.fromarray(rgba).resize((w, limit), Image.Resampling.LANCZOS)) / np.array([1, 1, 1, 255])
+
+    n = round(SPRUCE_SPRAY_PX * scale)
+    x0 = (w - n) // 2
+    y0 = limit + round(10 * scale)
+    spray = np.asarray(spruce_spray(106 if name == "spruce_a" else 107, n), dtype=np.float32)
+    spray[..., 3] /= 255
+    sub[y0:y0 + n, x0:x0 + n] = spray
 
 
 def _hedge(rng, h, w):

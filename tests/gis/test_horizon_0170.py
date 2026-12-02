@@ -54,16 +54,45 @@ def test_thuja_wall_clears_the_fences():
     assert lo - max(PLT.PK.ROW_H_M[k] for k in ("picket", "boards_brown", "concrete", "lamella")) >= 0.59
 
 
-def test_spruce_cards_darken_towards_the_bole_and_there_is_no_core_body():
-    """review s17 0170 P1 (g7_p03_a): the dark cone of build 2 stood out as a seam beside the camera."""
+def test_spruce_lite_keeps_its_budget_and_lowers_the_skirt():
     h = 9.0
     kit = PLT.Kit()
     PLT.spruce(kit, np.array([0.0, 0.0]), 0.0, h, "k")
-    assert sum(len(t) for t in kit.T) == 4 * 2 + 3 * 4, "trunk + three cards of four triangles"
-    for V, C in zip(kit.V[-3:], kit.C[-3:]):
-        occ = np.linalg.norm(C[:, :3] * 2 - 1, axis=1)
-        assert len(V) == 5 and occ[:4].min() > 0.9 and 0.4 <= occ[4] <= 0.6
-        assert np.hypot(V[4, 0], V[4, 1]) < 1e-6 and 0.3 * h < V[4, 2] < 0.45 * h
+    V, _, T, C = kit.out(low=True)
+    assert len(T) == 4 * 2 + 3 * 4, "trunk + three cards of four triangles"
+    foliage = C[:, 3] > 0.5
+    assert foliage.sum() == 15
+    assert V[foliage, 2].min() < 0.0 and V[foliage, 2].max() == pytest.approx(h)
+    occ = np.linalg.norm(C[foliage, :3].reshape(3, 5, 3) * 2 - 1, axis=2)
+    assert occ[:, :4].min() > 0.9 and np.allclose(occ[:, 4], 0.43)
+
+
+def test_spruce_near_road_uses_local_boughs_with_a_ground_skirt():
+    from shapely import box
+
+    h = 6.0
+    carriage = box(-50.0, -50.0, 0.0, 50.0)
+    assert PLT.spruce_near_road((5.5, 0.0), h, carriage)
+    assert not PLT.spruce_near_road((6.0, 0.0), h, carriage)
+    kit = PLT.Kit()
+    PLT.spruce(kit, (5.5, 0.0), 0.0, h, "k")
+    V, UV, T, C = kit.out()
+    fol = C[:, 3] > 0.5
+    assert 20 < len(T) <= 400
+    assert V[fol, 2].min() <= 0.07 and V[fol, 2].max() <= h + 1e-6
+    assert np.max(np.ptp(V[fol, :2], axis=0)) > 2.0
+    assert fol.any() and (~fol).any()
+    u0, u1, v0, v1 = PK.spruce_spray_uv("spruce_a" if PLT.hfloat("k", "ss") < 0.5 else "spruce_b")
+    assert ((u0 <= UV[fol, 0]) & (UV[fol, 0] <= u1) & (v0 <= UV[fol, 1]) & (UV[fol, 1] <= v1)).all()
+    for P, faces, colour, layer in zip(kit.V, kit.T, kit.C, kit.L):
+        if layer is False and colour[0, 3] > 0.5:
+            assert len(faces) in (2, 4)
+            if len(faces) == 4:
+                assert np.linalg.matrix_rank(P[1:] - P[0]) == 3
+    far = PLT.Kit()
+    PLT.spruce(far, (5.5, 0.0), 0.0, h, "k", close=False)
+    for a, b in zip(kit.out(low=True), far.out()):
+        np.testing.assert_array_equal(a, b)
 
 
 def test_near_lite_garden_tree_has_a_shaded_middle_and_no_core_body():
