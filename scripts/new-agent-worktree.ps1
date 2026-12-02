@@ -2,7 +2,7 @@
 .SYNOPSIS
   Create an agent worktree from main with the standard data layout (AGENT-RULES):
   copies of Data/raw/cc0, art-source/world/cc0/_raw, art-source/world/megascans, game/Assets/_Generated,
-  game/Library; junctions Data/raw/{derived,gugik,osm,refs,mapillary,fab,nmt-grajewo-2025,gugik-wave21} -> main.
+  game/Library; junctions Data/raw/{derived,gugik,osm,refs,mapillary,fab,nmt-grajewo-2025,gugik-wave21,nmt-monki-2025} -> main.
   Data/raw/derived is a junction (D43, 16.11): a world built in the worktree lands in main and is not lost when the
   worktree is removed; -CopyDerived restores the old private copy (then copy derived/<region> back to main before
   removal: robocopy <wt>\Data\raw\derived\<region> <main>\Data\raw\derived\<region> /E /MT:16).
@@ -57,7 +57,7 @@ $copies = @('Data/raw/cc0', 'art-source/world/cc0/_raw', 'art-source/world/megas
             'art-source/truck/interior/export')
 if (-not $NoLibrary) { $copies += 'game/Library' }
 if ($CopyDerived) { $copies += 'Data/raw/derived' }
-$junctions = @('gugik', 'osm', 'refs', 'mapillary', 'fab', 'nmt-grajewo-2025', 'gugik-wave21')
+$junctions = @('gugik', 'osm', 'refs', 'mapillary', 'fab', 'nmt-grajewo-2025', 'gugik-wave21', 'nmt-monki-2025')
 if (-not $CopyDerived) { $junctions = @('derived') + $junctions }
 foreach ($c in $copies) {
     $src = Join-Path $root $c
