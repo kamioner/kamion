@@ -183,7 +183,7 @@ def interior(p, R, kind, col=None, frac=1.0, plants=0, k=0):
 
 
 def window(p, R, sashes=2, frame=WHITE_PVC, fw=0.062, sw=0.052, handle=True, transom=None, muntins=None, dirt=0.25,
-           bottom=None, mw=0.012, sky_refl=False, glass_h=-0.040, frame_r=0.42, wood_grain=False):
+           bottom=None, mw=0.012, sky_refl=False, glass_h=-0.040, frame_r=0.42, wood_grain=False, glass_t=GLASS_T):
     """Frame, sashes and glass state over an interior already painted in R. sashes: number or list of relative widths.
     transom: relative height of a horizontal bar; muntins: (nx, ny) glazing bars per sash (mw = half-width m);
     bottom: height of a solid lower panel (doors); sky_refl: outer-pane vertical sky reflection gradient (ADR 0348)."""
@@ -191,7 +191,7 @@ def window(p, R, sashes=2, frame=WHITE_PVC, fw=0.062, sw=0.052, handle=True, tra
     frame = np.asarray(frame, F32)
     m = p.rect(x0, x1, y0, y1)
     # glass: tint, dust towards the bottom edge, depth
-    p.alb *= 1 - m[..., None] * (1 - GLASS_T)
+    p.alb *= 1 - m[..., None] * (1 - glass_t)
     v = np.clip((p.Y - y0) / (y1 - y0), 0, 1)
     u = np.clip((p.X - x0) / (x1 - x0), 0, 1)
     if sky_refl:
@@ -309,10 +309,10 @@ def _resid(p, i, kind):
 def _bright_office(p, i):
     # B-013: pale roller blinds behind glazing, with a frame and a central mullion at each light.
     # Reference photos inform the appearance only. Colours are WORKING_VALUE.
-    blind = ((0.91, 0.91, 0.89), (0.84, 0.86, 0.86))[i]
+    blind = ((0.98, 0.97, 0.94), (0.92, 0.94, 0.94))[i]
     interior(p, (0.025, p.w - 0.025, 0.02, p.h - 0.02), "roller", col=blind, k=i)
     window(p, (0, p.w, 0, p.h), [1.3, 1], frame=lin(222, 222, 218), fw=0.027, sw=0.022,
-           handle=False, dirt=0.05, sky_refl=True, glass_h=-0.018)
+           handle=False, dirt=0.05, sky_refl=True, glass_h=-0.018, glass_t=np.array([0.94, 0.95, 0.96], F32))
 
 
 def _office(p, i, kind):

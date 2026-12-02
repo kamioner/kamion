@@ -1310,3 +1310,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b013-tower-s25 · generator
 - Dodano jasne komórki pasm SE w istniejących atlasach, ograniczenie kolejnych ciemnych świateł, tint SW i dwa klimatyzatory. W pomiarze harnessu C model 6164 → 5900 trójkątów na LOD0, 1886 → 1886 na LOD1.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_buildings_0167.py tests/gis/test_buildings_0180.py tests/gis/test_tower_0190.py tests/gis/test_tower_0200.py` i kontrola PNG Blender.
+
+## codex-b013-tower-s25 · walidacja i przekazanie
+- 109/109 testów przed i po. Obejrzano cztery pary PNG Cycles. Mediana różnicy Y′ ściana SE−okna 14,9 → 3,5 clear i 19,1 → 5,1 overcast. Wypiek obu atlasów High/Medium/Low przeszedł.
+- Redo dla lidera: `bialystok-industrial-c/6_6`, z ponownym generowaniem atlasów. Jasność SE w Unity clear i odczyt na A16 są UNVERIFIED.
+- Następny krok lidera po fali 20: `Get-Content C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b013-tower-s25\WYNIKI.md` i wykonanie komend odbioru z raportu.

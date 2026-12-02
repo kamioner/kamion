@@ -138,7 +138,7 @@ napis na szczycie (marka) nie jest odtwarzany; wysoki maszt na zdjęciu ma odci�
   to hipoteza, nie ustalenie; poprawić przy najbliższej regeneracji (zmiana pliku zmienia `sources_sha256` manifestu).
 - SE w cieniu w oświetleniu clear, ton szczytu (Δ ≤ 11 / kanał) — bez zmian, jak w ADR 0180.
 
-## 7. Uzupełnienie s25 · B-013 i B-014
+## 6. Uzupełnienie s25 · B-013 i B-014
 
 Odcinki i ciemne nadproża SE zachowują układ z ADR 0180 i 0190. SE jawnie wybiera `bright_blinds` i proporcje
 `[94, 0, 6]` (WORKING_VALUE). Oba LOD-y używają tego samego deterministycznego rozkładu, z maksymalnie dwoma
