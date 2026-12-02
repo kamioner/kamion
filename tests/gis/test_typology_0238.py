@@ -263,6 +263,26 @@ def test_house_roof_follows_override_and_osm_shape():
     assert list(rep["house_roofs"]) == ["mono:lod1"]
 
 
+@pytest.mark.parametrize(("ovr", "wooden"), [
+    ({}, False),
+    ({"roof_shape": "gable"}, False),
+    ({"typology": "dom_drewniany"}, True),
+    ({"wall_material": "wood_planks_white"}, True),
+])
+def test_wooden_house_requires_an_explicit_override(monkeypatch, ovr, wooden):
+    from streetscape import buildings_mesh as BM
+    hfloat = BM.FK.hfloat
+    # Force the old footprint rule to select this small, one-storey house.
+    monkeypatch.setattr(BM.FK, "hfloat", lambda *key: 0.0 if key[-1] == "wood" else hfloat(*key))
+    b = _b({**HOUSE, "height_m": 5.0, "storeys": 1, "roof_shape_osm": "gabled"}, w=10.0, d=8.0, ovr=ovr)
+    buf, rep = _build(b)
+    assert rep["subtypes"] == {"dom_drewniany" if wooden else "dom": 1}
+    for layer in ("buildings", "buildings_low"):
+        assert any(mat.startswith("wood_planks") for mat in buf.mats(layer)) == wooden
+    assert (BM.WOOD_TRIM_MAT in buf.mats("buildings")) == wooden
+    assert next(iter(rep["house_roofs"])).startswith("gable")
+
+
 def test_halls_sheds_and_plain_types_build():
     buf, rep = _build(_b(HALL, w=60.0, d=30.0, bid="t:h"), _b(SHED, w=6.0, d=5.0, bid="t:s"), _b(OFFICE, bid="t:o"),
                       _b(BLOCK, w=48.0, d=12.0, bid="t:b"))
@@ -339,6 +359,8 @@ def test_authored_and_untouched_buildings_are_bit_identical(budget):
     """Regression of ADR 0184 / 0185 / 0190 / 0196 and every other authored facade: a building with an override set,
     every hall, house, shed and canopy has the same triangles per (layer, material) as before; flat-roofed blocks keep
     their triangle counts (only the hashed wall colour may differ)."""
+    # B-011 updates only the C per-building signatures of AF04, AFD2 and B52F
+    # after removing automatic boarding. The regional and camera ceilings still use the old counts.
     rid, base, res, _ = budget
     _, blds = _load(rid)
     seen = set()

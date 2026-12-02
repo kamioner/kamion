@@ -2150,12 +2150,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             docks = hero_h["docks"] if hero_h else docks_for(b, poly, yard_union, b["ovr"] if hero else None, zsample)
             all_docks += docks
         storeys, sh, zbase = storey_plan(typ, h, p, sub)
-        wooden = typ == "house" and storeys == 1 and poly.area < 120 and FK.hfloat(key, "wood") < 0.12
-        if typ == "house" and (b["ovr"].get("typology") or b["ovr"].get("wall_material")):
-            # authored (knyszyn-look-s23): `typology: dom_drewniany` or a boarding wall = wooden; any other authored
-            # house subtype / wall = not wooden, whatever the footprint rule says
-            wooden = (b["ovr"].get("typology") == "dom_drewniany"
-                      or str(b["ovr"].get("wall_material", "")).startswith("wood_planks"))
+        # B-011: a Podlasie wooden house requires an explicit building override.
+        wooden = typ == "house" and (b["ovr"].get("typology") == "dom_drewniany"
+                                    or str(b["ovr"].get("wall_material", "")).startswith("wood_planks"))
         if rural_shed and str(wall).startswith("wood_planks"):
             wooden = True                    # ADR 0238 d. props-fix-s24: boarded outbuilding uses the board-wall generator
         if wooden and not rural_shed:
@@ -2830,8 +2827,12 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                         if poly.exterior.distance(shapely.Point(*wp)) < 0.2:
                             FK.downpipe(acc_g, ea - ne * RF.OVERHANG, de, ne, ue, zbot + 0.4, ze - 0.3, hopper=False)
             nch = 1 + int(storeys >= 2 and FK.hfloat(key, "chim2") < 0.5)
-            if (wooden and FK.hfloat(key, "wchim") >= 0.8) or typ != "house":      # ADR 0238: no rule chimney on a
-                nch = 0                                                             # pitched block / office
+            # Keep the existing chimney distribution on small houses after B-011 changes their walls.
+            compact_chimney_rule = (typ == "house" and storeys == 1 and poly.area < 120
+                                    and not (b["ovr"].get("typology") or b["ovr"].get("wall_material"))
+                                    and FK.hfloat(key, "wood") < 0.12)
+            if typ != "house" or ((wooden or compact_chimney_rule) and FK.hfloat(key, "wchim") >= 0.8):
+                nch = 0
             chims = RF.chimney_spots(roof, poly, lambda salt: FK.hfloat(key, salt), nch)
             for cp in chims:
                 FK.chimney(acc, cp, roof.eu, float(roof.z(cp)) - 0.25, max(roof.zridge + 0.45, float(roof.z(cp)) + 0.9),

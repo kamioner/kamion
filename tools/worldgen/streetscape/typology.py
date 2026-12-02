@@ -32,7 +32,7 @@ SUBTYPES = {
     "biurowiec": "office",       # office / public service building
     "pawilon": "office",         # single-storey trade / service pavilion
     "dom": "house",              # single-family house
-    "dom_drewniany": "house",    # wooden Podlasie house (boarding), chosen in buildings_mesh.build (footprint rule)
+    "dom_drewniany": "house",    # wooden Podlasie house (boarding), selected by an authored building override
     "hala": "hall",              # warehouse / production hall / large retail box
     "gospodarczy": "shed",       # outbuilding, garage, transformer station
     "wiata": "roof",             # canopy on columns (OSM building=roof)
