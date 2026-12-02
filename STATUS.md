@@ -1310,3 +1310,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b023-sidewalk-s25 · przekazanie
 - 77 testów zielonych. W obejrzanych kadrach High clear i overcast fali 19 obrzeże kostki styka się ze skarpą. Przekrój offline z regresji pokazuje zmianę geometrii lica 0,50 → 0,06 m, przy wysięgu skarpy 0,88 m.
 - B-023 gotowe od s23. Lista redo jest pusta. Następny krok lidera: `Get-Content artifacts/codex-b023-sidewalk-s25/WYNIKI.md` i zamknięcie B-023.
+
+## codex-b020-island-s25 · rozpoznanie
+- ADR 0172 przywrócił wypełnienie generowanego azylu, ale w kodzie i danych nadal obowiązuje szare `fill: paving`. ADR 0237 dostarcza czerwoną kostkę cegiełkową na istniejącym skanie CC0.
+- Następny krok: `Get-ChildItem Data/raw/derived/bialystok-industrial-c/world` i pomiar obrysu względem ortofoto GUGiK 2024.
