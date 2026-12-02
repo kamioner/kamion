@@ -1406,3 +1406,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Obejrzano dwa PNG z rzutu aktualnych prototypów LOD0. W modelu ADR 0240 powierzchnia cienia wysięgnika po biasie rośnie z 33,1% do 80,2%. Latarnia przechodzi z 19,3% do 0% po wyłączeniu castera.
 - Następny krok: `Get-Content artifacts/codex-b088-shadows-s25/pytest.log -Tail 10`, po zakończeniu testów skopiować dowody i raport do katalogu zadania.
+
+- Wcześniejszy Unity A/B w s23 potwierdza 19 → 5 wywołań rysowania casterów w g3a_eye_s0412 i zniknięcie porwanych plam latarni. Cztery wymagane zestawy pytest: 76 zaliczonych. Brak nowych buildów i kafli do redo.
+- Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b088-shadows-s25/WYNIKI.md'`; przejrzeć archiwalne A/B i uruchomić kontrolne kadry według raportu.
