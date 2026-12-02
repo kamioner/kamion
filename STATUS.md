@@ -1318,3 +1318,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b020-island-s25 · poprawka WIP
 - Zastąpiłem szare wypełnienie azylu parą autorskich wpisów `ec-refuge-roadbed` i `ec-refuge`. Nowy obrys odsuwa wschodni krawężnik o około 1,5 m. Kostka i fizyka korzystają z materiałów projektu. Ustawienie istniejącej latarni uwzględnia wyniesioną wyspę.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_ec_refuge_b020.py tests/gis/test_p1b_0172.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b020-island-s25 · walidacja
+- Przebieg dróg w pamięci zbudował asfalt pod azylem i nową wyspę. Przekrój 6,06 → 4,52 m, obrys 129,9 → 94,6 m². Obejrzano cztery kadry Blender clear/overcast i dwa archiwalne Unity High. Próbki nie wykazały wystającego starego krawężnika na odzyskanym pasie.
+- 83 testy zielone, w tym cztery zestawy budżetowe. Następny krok: `Get-Content artifacts/codex-b020-island-s25/WYNIKI.md` i redo C po fali 20 z kontrolą High kadru cm92458760.

@@ -1,5 +1,7 @@
 """B-020: the narrower red refuge and the seats of its existing street furniture."""
 
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 from shapely.geometry import LineString, Point, Polygon
@@ -8,7 +10,7 @@ from roads import consistency, gores, meshing, pipeline
 from streetscape import furniture, gate3_landmarks, materials
 
 
-def test_ec_refuge_surface_outline_and_furniture():
+def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
     overrides = {o["id"]: o for o in pipeline.load_overrides("bialystok-industrial-c")}
     spec = overrides["ec-refuge"]
     assert spec["kind"] == "traffic_island"
@@ -29,12 +31,28 @@ def test_ec_refuge_surface_outline_and_furniture():
     assert materials.M[surface]["surface"] == "paving_stones"
 
     class FlatRoad:
+        def __init__(self, _):
+            pass
+
+        def same_direction(self, _):
+            return False
+
         def z(self, p, *args, **kwargs):
             return 139.0
 
+    carriage = old_outline.buffer(10)
+    monkeypatch.setattr(gores, "carriageway_union", lambda *_: carriage.difference(old_outline))
+    monkeypatch.setattr(gores, "_ChainSurface", FlatRoad)
+    monkeypatch.setattr(gores, "_MeshSurface", FlatRoad)
+    net = SimpleNamespace(chains=[])
+    plan = gores.plan(net, [], [overrides["ec-refuge-roadbed"], spec], (0, 0))
     buf = meshing.MeshBuf()
-    island = gores.Island(spec["id"], outline, surface)
-    gores._build_island(buf, island, FlatRoad(), FlatRoad())
+    gores.build(buf, net, plan)
+    assert not plan.overrides_stale
+    asphalt = next(g for g in plan.gores if g.why == "override:ec-refuge-roadbed")
+    assert asphalt.built
+    assert old_outline.difference(asphalt.poly).area < 0.1
+    island, = plan.islands
     assert island.built
     paving = next(p for p in buf.parts if p.mat == surface)
     collider = next(p for p in buf.parts if p.mat == "collision_paving")
@@ -44,7 +62,6 @@ def test_ec_refuge_surface_outline_and_furniture():
     props = [o for o in overrides.values() if o["id"].startswith("ec-island-")]
     assert len(props) == 5
     assert all(outline.buffer(-0.2).contains(Point(*o["at_en"])) for o in props)
-    carriage = outline.buffer(10)
     pl = furniture.Placer(lambda e, n: np.full_like(e, 139.0))
     report = {}
     gate3_landmarks.build(pl, None, {"nodes": []}, props, (0, 0), {}, report, carriage=carriage, islands=[island])

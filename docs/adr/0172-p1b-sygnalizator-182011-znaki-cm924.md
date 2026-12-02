@@ -101,3 +101,13 @@ Zdjęcie referencyjne w parze `sbs-g3-b-182011943700132.jpg` pochodzi z **2019**
 - P1: po lewej goły słup ze znakiem bokiem do kamery; na zdjęciu latarnia dwuramienna z D-3 i D-6 frontem; brak latarń dwuramiennych wzdłuż wjazdu.
 - P1: 182011 — brak strzałek na pasach i linii zatrzymania; ekran akustyczny czarny zamiast przezroczystego.
 - P2: A-7 za duży (0,9 vs ~0,72 m); C-12 widziany od tyłu = kod UNVERIFIED; D-6 zamiast D-6b i ~30 % za mały; tablica ulicy na własnym słupku (5 pionów zamiast 4); latarnia na cokole; tyły tarcz bez ramy/obejm; rabata jak murek z cegły; spód wiaduktu prawie czarny.
+
+## 7. B-020 · nawierzchnia i obrys azylu EC
+
+`ec-refuge-roadbed` wypełnia dawną lukę między jezdniami asfaltem. `ec-refuge` korzysta z istniejącego generatora
+`traffic_island` (ADR 0077) i odtwarza mniejszą wyspę z nowym krawężnikiem oraz kolizją `collision_paving`.
+`sidewalk_paving_red` korzysta z prostokątnego skanu w wiązaniu cegiełkowym `paving_20x10_tint` (ADR 0237).
+Na skrzyżowaniu występuje boczna rozbieżność przebiegu jezdni względem ortofoto GUGiK 2024. Obrys dopasowano do
+generowanych jezdni i kotwic tablic z §3 (WORKING_VALUE). Latarnię osadza ten sam mechanizm wyspy co sygnalizatory.
+Odbiór High po regeneracji `bialystok-industrial-c` pozostaje otwarty. Latarnie dwuramienne i lica D-3/D-6 z §6
+pozostają osobnym zakresem.
