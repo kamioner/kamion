@@ -1354,3 +1354,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b010-greenery-s25 · nasadzenia
 - Na ortofoto i odczycie bazy potwierdzono istniejący drzewostan skarpy BDOT 6B88 i odwzorowanie słupów WN. Rozpisano punkty B-010 na pasach trawy, z przerwami przy skrzyżowaniach. Istniejący atlas plot_kit obsługuje młode korony, trzy paliki i wiązanie.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_greenery_b010.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b010-greenery-s25 · kontrola danych
+- Cztery zestawy budżetowe przeszły. Nowy test układu złapał błąd separatora dziesiętnego przy eksporcie punktów do YAML. Poprawiono zapis wszystkich 42 współrzędnych i wymiarów.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b010-greenery-s25/stage_audit.py` — drogi i streetscape w pamięci, eksport wyłącznie dowodów.
