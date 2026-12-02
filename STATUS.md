@@ -1309,3 +1309,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b008-signals-s25 · pierwsze kadry i lista redo
 - Kadry A/B wykazały szczelinę nad tarczą. Dodano uchwyt mieszczący się w osi ramienia z 6 trójkątów na LOD, w istniejącym slocie obudowy. W odczytanym cache 81 gotowych kafli zawiera zmieniane obiekty albo nowe kotwice.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_furniture_b008.py tests/gis/test_signal_head_0193.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i ponowny render.
+
+## codex-b008-signals-s25 · przekazanie
+- Końcowe 183 testy zielone, w tym cztery bramki budżetowe. Obejrzane PNG A/B clear i overcast, niezależna ocena offline PASS. Audyt zawiera 81 gotowych kafli do redo. Bez generowania świata i Unity.
+- Następny krok lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b008-signals-s25/WYNIKI.md`, następnie odświeżenie źródeł, redo C i Dojlid oraz kontrola High według raportu.
