@@ -1362,3 +1362,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b010-greenery-s25 · decyzja i odbiór
 - ADR 0187 uzupełniono o dane B-010, istniejącą skarpę i użycie wspólnego atlasu. Przygotowano odbiór na kamerach przy pasie zieleni i przed skarpą.
 - Następny krok: `blender -b --factory-startup -P artifacts/codex-b010-greenery-s25/render.py` po ukończeniu pomiaru geometrii w pamięci.
+
+## codex-b010-greenery-s25 · korekta trasowania
+- W archiwalnym High jedna lokalizacja była przy utwardzeniu, a druga wymagała mniejszej korony, by uzyskać odstęp od jezdni. W YAML zostało 41 punktów.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b010-greenery-s25/archive_audit.py`, potem porównania Blender.
