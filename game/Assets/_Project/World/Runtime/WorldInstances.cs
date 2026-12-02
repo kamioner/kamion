@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Game.Core;
@@ -213,13 +214,14 @@ namespace Game.World
                     if (m != null && m.HasProperty("_AlphaToMask") && m.IsKeywordEnabled("_ALPHATEST_ON")) m.SetFloat("_AlphaToMask", on ? 1f : 0f);
             if (m_Mats != null)
                 foreach (var m in m_Mats)
-                    if (m != null && m.shader == m_FoliageShader && (Application.isPlaying || Array.IndexOf(set.materials, m) < 0))
+                    if (m != null && m.shader == m_FoliageShader &&
+                        (Application.isPlaying || (m_SimpleFoliage && m_FoliageShader.isSupported && m_OwnedMaterials.Contains(m))))
                         m.SetFloat("_AlphaToMask", on ? 1f : 0f);
         }
 
-        // Materials actually drawn (set.materials, or runtime copies on Kamion/Vegetation for leaf cards / impostors on
-        // tiers with simpleFoliage). The generated asset is never modified.
+        // Materials actually submitted to the render pipeline. Edit-mode draws use transient copies.
         Material[] m_Mats;
+        readonly HashSet<Material> m_OwnedMaterials = new HashSet<Material>();
         bool m_SimpleFoliage;
         bool m_HeroLeafHigh;
         Shader m_FoliageShader;
@@ -238,7 +240,7 @@ namespace Game.World
             if (src == null) { m_Mats = Array.Empty<Material>(); return; }
             m_Mats = (Material[])src.Clone();
             // Street lamp glass: per-instance-set copies that StreetLamps lights at dusk (review r4 L3, rendering-perf).
-            var lampCopies = new System.Collections.Generic.Dictionary<Material, Material>();
+            var lampCopies = new Dictionary<Material, Material>();
             for (int i = 0; i < m_Mats.Length; i++)
             {
                 var m = m_Mats[i];
@@ -246,6 +248,7 @@ namespace Game.World
                 if (!lampCopies.TryGetValue(m, out var c))
                 {
                     c = new Material(m) { name = m.name, hideFlags = HideFlags.DontSave };
+                    m_OwnedMaterials.Add(c);
                     StreetLamps.RegisterGlass(c);
                     lampCopies[m] = c;
                 }
@@ -254,8 +257,36 @@ namespace Game.World
             var qp = QualityProfile.Load();
             var template = qp != null ? qp.foliageMaterial : null;
             m_FoliageShader = template != null ? template.shader : null;
-            if (!simple || m_FoliageShader == null || !m_FoliageShader.isSupported) return;
-            var copies = new System.Collections.Generic.Dictionary<Material, Material>();
+            if (simple && m_FoliageShader != null && m_FoliageShader.isSupported)
+            {
+                BuildFoliageMaterials(template);
+                SetFadeEnds();
+            }
+            if (!Application.isPlaying) CopySharedEditorMaterials();
+        }
+
+        void CopySharedEditorMaterials()
+        {
+            // RenderMeshInstanced also runs in Edit Mode for QA. Keep imported prop materials (including
+            // emissive traffic lenses and transparent car dirt) out of the editor render path.
+            var copies = new Dictionary<Material, Material>();
+            for (int i = 0; i < m_Mats.Length; i++)
+            {
+                var source = m_Mats[i];
+                if (source == null || m_OwnedMaterials.Contains(source)) continue;
+                if (!copies.TryGetValue(source, out var copy))
+                {
+                    copy = new Material(source) { name = source.name, hideFlags = HideFlags.DontSave };
+                    copies.Add(source, copy);
+                    m_OwnedMaterials.Add(copy);
+                }
+                m_Mats[i] = copy;
+            }
+        }
+
+        void BuildFoliageMaterials(Material template)
+        {
+            var copies = new Dictionary<Material, Material>();
             for (int i = 0; i < m_Mats.Length; i++)
             {
                 var m = m_Mats[i];
@@ -289,9 +320,9 @@ namespace Game.World
                     c.SetFloat("_CrownShade", 0f);
                 }
                 Game.Rendering.ForestFastPath.Register(c);   // ADR 0113: HLOD edge one-pass state, A/B
+                m_OwnedMaterials.Add(c);
                 m_Mats[i] = c;
             }
-            SetFadeEnds();
         }
 
         /// <summary>crown-lod-s24: LOD1 end (m at scale 1) of a tree prototype whose last LOD is an impostor, else 0.</summary>
@@ -333,14 +364,14 @@ namespace Game.World
 
         void ReleaseMaterials()
         {
-            if (m_Mats == null || set == null || set.materials == null) { m_Mats = null; return; }
-            foreach (var m in m_Mats)
-                if (m != null && Array.IndexOf(set.materials, m) < 0)
-                {
-                    StreetLamps.UnregisterGlass(m);
-                    Game.Rendering.ForestFastPath.Unregister(m);
-                    if (Application.isPlaying) Destroy(m); else DestroyImmediate(m);
-                }
+            foreach (var m in m_OwnedMaterials)
+            {
+                if (m == null) continue;
+                StreetLamps.UnregisterGlass(m);
+                Game.Rendering.ForestFastPath.Unregister(m);
+                if (Application.isPlaying) Destroy(m); else DestroyImmediate(m);
+            }
+            m_OwnedMaterials.Clear();
             m_Mats = null;
         }
 

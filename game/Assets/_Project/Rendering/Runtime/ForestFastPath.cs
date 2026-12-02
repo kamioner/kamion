@@ -72,6 +72,11 @@ namespace Game.Rendering
         {
             s_Edges.Remove(m);
             s_Foliage.Remove(m);
+            if (s_Canopy.Remove(m, out var canopy) && canopy != null)
+            {
+                if (Application.isPlaying) UnityEngine.Object.Destroy(canopy);
+                else UnityEngine.Object.DestroyImmediate(canopy);
+            }
         }
 
         static void SetEdge(Material m, bool onePass)
