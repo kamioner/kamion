@@ -1285,3 +1285,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok lidera po rozwiązaniu strict KRTG i przeniesieniu uzupełnień do worktree fali 25: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`. Odbiór etapu 7 odblokowuje falę 26.
 
 - Dowód WhatIf zapisany z wyjścia procesu PowerShell. Kontrola logu: 11/11 faz. Następny krok lidera po poprawce strict KRTG: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`.
+
+## codex-b018-spruce-s25 · rozpoznanie
+- B-018 dotyczy świerka działkowego `plots.spruce` (20 tris w obu profilach), a nie biblioteki leśnej ADR 0187/0308. Przegląd 0170 dokumentuje szew, odcięty dół i płaską koronę. Dane kafli pozostają tylko do odczytu.
+- Następny krok: `rg -n 'spruce_spray|def spruce|def atlas' tools/worldgen/streetscape` i przygotowanie wariantów High oraz Low w istniejącym materiale.
