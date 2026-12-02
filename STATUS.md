@@ -1346,3 +1346,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce3-s25 · końcowe plansze Unity
 - Końcowy render Win64 zakończył się kodem 0, 64 PNG. Obejrzano cztery macierze main / runda 2 / runda 3 i dwie z lekką geometrią w High. Zwarta sylwetka High przy 7,5 i 20 m, widoczne krawędzie kart w lekkim wariancie z bliska. Cofnięto QualitySettings.
 - Następny krok: `Get-Content artifacts/codex-b018-spruce3-s25/pytest.log -Tail 10` po zakończeniu bieżącego procesu i zebranie recenzji wizualnej.
+
+## codex-b018-spruce3-s25 · niezależna recenzja
+- Visual-critic PASS dla celu rundy 3 w izolowanej scenie. Uwagi P2: krawędzie kart z 3–3,8 m i uskok przy przejściu korony w przewodnik.
+- Następny krok: `Get-Content artifacts/codex-b018-spruce3-s25/pytest.log -Tail 10` i kopia dowodów po zakończeniu bramek.
