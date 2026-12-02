@@ -1302,3 +1302,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - 109/109 testów. Raport C zawiera 586 drzew liściastych w Low, 34/90 frontów z żywopłotem oraz 7,07 / 11,67 drzewa na 100 m w pasach 8 / 12 m. Obejrzano PNG offline i archiwalne clear oraz overcast.
 - Implementacja B-005 obecna od ADR 0163 i rozwinięta w 0170, 0308 i 0352. Lista redo pusta. Odbiór A16 UNVERIFIED.
 - Następny krok lidera: `Get-Content artifacts/codex-b005-greenery-s25/WYNIKI.md` i render kontrolny G7 z podanej komendy.
+
+## codex-b013-tower-s25 · rozpoznanie
+- ADR 0200 realizuje B-015 oraz dach B-014. Otwarte są jasność i rytm pasm SE, ton SW i dwa klimatyzatory pod kolumną. Czynny generator to `tools/worldgen/streetscape`, a wejściem jest override kafla C.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_tower_0190.py tests/gis/test_tower_0200.py` oraz zapis geometrii przed korektą.
