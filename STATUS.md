@@ -1394,3 +1394,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b006-putry-s25/placement.py`, potem rendery High i pytest.
 - Generator w pamięci umieścił portal i lico bez stale. W chunku 2_4 są cztery nowe instancje w miejsce trzech. Osie stóp leżą 1,194 m i 1,799 m od archiwalnego obrysu jezdni. Geometria 452/124 → 904/240 trójkątów LOD0/LOD1.
 - Następny krok: `blender -b -t 10 --factory-startup --python-exit-code 1 -P artifacts/codex-b006-putry-s25/render.py` i testy GIS.
+- Obejrzano cztery kadry Blender A/B w pogodzie overcast i lowsun oraz trzy lica. Uzupełniono pochodzenie lica E-1 w LICENSES. Najcięższy kadr High: 1 966 378 → 1 966 482 trójkątów według estymacji.
+- Następny krok: `blender -b -t 10 --factory-startup --python-exit-code 1 -P artifacts/codex-b006-putry-s25/render.py -- clear`, potem raport i kopia dowodów.
