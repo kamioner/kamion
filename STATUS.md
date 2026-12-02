@@ -1326,3 +1326,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b021-arrows-s25 · bramki GIS
 - 75/75 testów przeszło, w tym 2 regresje B-021 i wszystkie cztery wskazane zestawy budżetowe.
 - Następny krok: `blender -b -t 4 --python-exit-code 1 --python artifacts/codex-b021-arrows-s25/render.py -- after` po odświeżeniu geometrii przez audit.py. Obejrzeć clear i overcast.
+
+## codex-b021-arrows-s25 · przekazanie
+- Obejrzano 4 PNG Blender clear/overcast przed i po oraz obie nakładki ortofoto. P-8 0→3, P-14 0→1, 125 trójkątów farby, szklenie +41,6 m. 75 testów zielonych. Dowody i WYNIKI.md skopiowane do artifacts głównego repo.
+- Redo tylko bialystok-industrial-c (zmiana w chunkach 1_3 i 2_3). Następny krok lidera po fali 20: `Get-Content artifacts/codex-b021-arrows-s25/WYNIKI.md`, po redo i imporcie `pwsh -File artifacts/codex-b021-arrows-s25/kontrola-lidera.ps1`.
