@@ -1346,3 +1346,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b022-merge-s25 · przekazanie
 - Obejrzano porównania przed i po dla Putry i wyspy EC w Blenderze. Wszystkie 10 wygenerowanych PNG ma identyczną zawartość pikseli jak w raportach źródłowych. Przyrost szklenia wynosi 41,6 m, a wyposażenie wyspy ma 254 → 366 trójkątów LOD0.
 - Odbiór Unity High wymaga projektu z zaimportowaną sceną i redo regionu. Następny krok lidera `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022-merge-s25/WYNIKI.md'`.
+
+## codex-tower2-s25 · rozpoznanie
+- ADR 0180/0190/0200 i obrazy rundy pierwszej potwierdzają sześć grup NW oraz dwa odcinki SE. Liczba przeszkleń SE jest większa niż sugeruje obraz. Jasne rolety mają zbyt mały kontrast z tynkiem. Brakuje witryny SW.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-tower2-s25/export_tower.py przed`.
