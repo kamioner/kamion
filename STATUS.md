@@ -1326,3 +1326,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-noise-barrier-s25 · rozpoznanie
 - B-021 modyfikuje ekran przy rondzie Putry w `bialystok-industrial-c`. Archiwalne High clear i overcast fali 20 potwierdzają ciemne kasety w osobnym kadrze DW678. Raport kafla podaje 250 m stylu solid i 97 m clear.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-noise-barrier-s25/audit.py before` — przypisanie ekranu do OSM i zapis geometrii z etapu wyposażenia w pamięci.
+
+## codex-noise-barrier-s25 · wariant ekranu
+- Potwierdzono brak material i colour w PBF dla OSM 778008190/191. Dodano miejscowy fallback glazed z ciemnym pasem, obsługę zielonej kasety z colour i regresję priorytetu danych OSM.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_screens_0293.py tests/gis/test_putry_b021.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

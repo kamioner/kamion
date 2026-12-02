@@ -67,7 +67,7 @@ FURNITURE_NODE_KEYS = {
     "amenity": {"bicycle_parking"},
 }
 KEEP_TAGS = ("amenity", "area:highway", "landuse", "natural", "leisure", "highway", "parking", "surface", "name",
-             "barrier", "fence_type", "material", "height", "traffic_sign", "direction", "traffic_signals",
+             "barrier", "fence_type", "material", "colour", "height", "traffic_sign", "direction", "traffic_signals",
              "crossing", "power", "man_made", "operator", "access", "area", "access", "support", "lamp_mount",
              "light:count", "maxspeed", "ref", "shelter", "bench", "bin", "public_transport", "covered", "leaf_type",
              "genus", "species", "leaf_cycle", "denotation", "layer", "location", "advertising", "wall", "bus",
