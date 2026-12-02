@@ -1322,3 +1322,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b020-island-s25 · walidacja
 - Przebieg dróg w pamięci zbudował asfalt pod azylem i nową wyspę. Przekrój 6,06 → 4,52 m, obrys 129,9 → 94,6 m². Obejrzano cztery kadry Blender clear/overcast i dwa archiwalne Unity High. Próbki nie wykazały wystającego starego krawężnika na odzyskanym pasie.
 - 83 testy zielone, w tym cztery zestawy budżetowe. Następny krok: `Get-Content artifacts/codex-b020-island-s25/WYNIKI.md` i redo C po fali 20 z kontrolą High kadru cm92458760.
+
+## codex-noise-barrier-s25 · rozpoznanie
+- B-021 modyfikuje ekran przy rondzie Putry w `bialystok-industrial-c`. Archiwalne High clear i overcast fali 20 potwierdzają ciemne kasety w osobnym kadrze DW678. Raport kafla podaje 250 m stylu solid i 97 m clear.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-noise-barrier-s25/audit.py before` — przypisanie ekranu do OSM i zapis geometrii z etapu wyposażenia w pamięci.
