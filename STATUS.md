@@ -1235,3 +1235,19 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-wt-ext-drive-s25 · odbiór
 - Próby C:/D:/E: PASS. Cztery bramki GIS dały 69 PASS w 108,78 s. Obejrzano cztery archiwalne kadry High clear/overcast przed i po fali 19. Świeży WorldC ma status UNVERIFIED, ponieważ scena nie jest dostępna w tym worktree.
 - Następny krok lidera po integracji: `$env:KAMION_WT_DRIVE = 'E'` przed `pwsh scripts/cli-jobs/start-job.ps1 -Name <nazwa> -Tool codex`. Dowody w `artifacts/codex-wt-ext-drive-s25/WYNIKI.md`.
+
+## codex-redo-runner-s25 · rozpoznanie
+- Wzorzec fali 19 i ADR 0273/0353 sprawdzone. Far field czyta CHM i trasy sąsiadów, a import wymaga adaptera wgpy.
+- Następny krok: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -WhatIf -Tiles monki,dk65-monki-07`.
+
+## codex-redo-runner-s25 · implementacja i próba planu
+- Runner planuje 58 kafli. `Prepare -WhatIf` przypisał monki i dk65-monki-07 do dwóch torów, a drugi kafel czeka na pierwszy. Nie utworzono worktree ani stanu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
+
+## codex-redo-runner-s25 · bramki i baza fali 20
+- GIS 69 PASS w 73,97 s. Plany 2–4 torów zweryfikowane dla 58 kafli. Preflight stanu 4bb201693 wykrył brak manifestu dw678-01 przed utworzeniem worktree.
+- Następny krok: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -RunId w21-redo-proba -WhatIf -Tiles monki,dk65-monki-07`.
+
+## codex-redo-runner-s25 · przekazanie
+- Dodano audyt i przygotowanie kotwicy NMT Moniek, KRTG i instrukcję lidera. Dry-run obu kafli, parser PowerShell i porównanie pełnych planów 2–4 torów przeszły. Dowody w `artifacts/codex-redo-runner-s25/WYNIKI.md`.
+- Następny krok lidera po odebraniu fali 20: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -Base <pełny-SHA> -RunId w21-redo -Lanes 3`.
