@@ -14,8 +14,8 @@ try {
     try {
         Copy-Item -LiteralPath $stagedGraph -Destination $runtimeGraph
         foreach ($id in $ids) {
-            $neighbours = @(($seams | Where-Object z -CEQ $id).do +
-                            ($seams | Where-Object do -CEQ $id).z |
+            $neighbours = @(@(($seams | Where-Object z -CEQ $id).do) + @(
+                            ($seams | Where-Object do -CEQ $id).z) |
                             Where-Object { $_ -in $ids })
             Render-WaveTile $id 'pilot-neighbours' ($neighbours -join ',')
         }
