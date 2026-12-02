@@ -429,7 +429,7 @@ def map_via_way(row, from_ways, to_ways, by_way, outgoing):
     chains = {}
     mapped_from, mapped_to = set(), set()
     for from_way in from_ways:
-        for first, _, entry in by_way[from_way]:
+        for first, entry in by_way[from_way]:
             # Each via member can span multiple graph edges. Advance to the next member only
             # after traversing at least one edge of the current member.
             stack = [(entry, 0, (first,), {entry})]
@@ -573,10 +573,10 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
     if any(r.get("via_is_way") or r.get("via_ways") for r in restrictions):
         for i, e in enumerate(edges):
             way, a, b = e["osm_way"], e["from"], e["to"]
-            by_way[way].append((2 * i, a, b))
+            by_way[way].append((2 * i, b))
             outgoing[way, a].append((2 * i, b))
             if not e["flags"] & F_ONEWAY:
-                by_way[way].append((2 * i + 1, b, a))
+                by_way[way].append((2 * i + 1, a))
                 outgoing[way, b].append((2 * i + 1, a))
     restr = []
     via_way_restr = []

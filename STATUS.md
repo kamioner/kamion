@@ -1247,3 +1247,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-krtg-viaway-s25 · czytnik i A*
 - Czytnik C# obsługuje v1–v3. A* rozróżnia dojazdy z inną historią via-way, także przy wspólnej krawędzi. .NET 119 PASS. Audyt w pamięci zakodował 26 sekwencji w 8 kaflach, a dotychczasowe sekcje wyszły bajt w bajt.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests tests/gis/test_stage_turn_restrictions.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-krtg-viaway-s25 · odbiór
+- Nawigacja Python 73 PASS, GIS 167 PASS (w tym 69 bramek), .NET 119 PASS. Zbiorczy test odtwarzalności zasobu regionu C odtworzono także na wersji bazowej. Testy EditMode dodane. Uruchomienie Unity i PNG High clear/overcast przed i po mają status UNVERIFIED w tym worktree.
+- Następny krok lidera po integracji to uruchomienie generatora KRTG dla ośmiu kafli według komendy w `artifacts/codex-krtg-viaway-s25/WYNIKI.md`. Sam generator dla przykładowego kafla: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/navgraph/build_route_graph.py --region dw669-wiadukt`.

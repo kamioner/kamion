@@ -527,6 +527,10 @@ namespace NavRunner.Tests
             Assert.Equal(new[] { 3, 4, 6 }, p.Directed[..p.DirectedCount]);
             Assert.Equal(PlanStatus.Ok, planner.Plan(start, 90f, new Vector2(200, 100), p));
             Assert.Equal(new[] { 0, 3, 14 }, p.Directed[..p.DirectedCount]);
+            long before = System.GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < 10; i++) planner.Plan(start, 90f, goal, p);
+            long bytes = System.GC.GetAllocatedBytesForCurrentThread() - before;
+            Assert.Equal(0L, bytes);
         }
 
         [Fact]

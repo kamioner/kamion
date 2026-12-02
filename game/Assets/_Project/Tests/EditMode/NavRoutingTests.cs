@@ -521,7 +521,7 @@ namespace Game.Tests
 
         // ------------------------------------------------------------------ lanes (KRTG v2, OSM turn:lanes)
 
-        /// <summary>Serializes a graph to KRTG bytes (v1/v2) the way the Python generator does - for parser tests.</summary>
+        /// <summary>Serializes a graph to KRTG bytes (v1–v3) the way the Python generator does - for parser tests.</summary>
         static byte[] SerializeKrtg(RouteGraph g, int version, byte[][] fwdLanes, byte[][] bwdLanes,
             params (byte kind, int[] path)[] viaWay)
         {
@@ -627,6 +627,10 @@ namespace Game.Tests
             CollectionAssert.AreEqual(new[] { 3, 4, 6 }, p.Directed[..p.DirectedCount]);
             Assert.AreEqual(PlanStatus.Ok, planner.Plan(start, 90f, new Vector2(200, 100), p));
             CollectionAssert.AreEqual(new[] { 0, 3, 14 }, p.Directed[..p.DirectedCount]);
+            GcAllocCounter.AssertZero(() =>
+            {
+                for (int i = 0; i < 10; i++) planner.Plan(start, 90f, goal, p);
+            }, message: "re-planning with via-way history allocates nothing");
         }
 
         [Test]

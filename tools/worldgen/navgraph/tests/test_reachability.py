@@ -57,7 +57,7 @@ def test_off_reach_flags_marked_and_roundtrip():
     assert off_edges == [6, 7]
     assert all(not (e["flags"] & brg.F_OFF_REACH) for e in t["edges"] if e["osm_way"] in (1, 2, 3, 4, 5))
     assert r["off_streets"] == ["Buska"]
-    # flags survive the serialize/parse round-trip in both format versions (plain flag bits, no version change)
+    # Flags survive the serialize/parse round-trip in every supported format version.
     for ver in brg.SUPPORTED_VERSIONS:
         p = brg.parse(brg.serialize(t, version=ver))
         assert ver == p["version"]

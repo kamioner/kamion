@@ -201,6 +201,21 @@ def test_v3_rejects_malformed_sequences(kind, path, error):
         brg.parse(data[:-1])
 
 
+def test_dw669_wiadukt_median_u_turn_maps_to_three_directed_edges():
+    region = "dw669-wiadukt"
+    rdir = os.path.join(brg.REPO, "Data", "Regions", region)
+    graph = brg.load_graph(region)
+    with open(os.path.join(rdir, "turn_restrictions.json"), encoding="utf-8") as file:
+        rows = json.load(file)["restrictions"]
+    t = brg.build(graph, brg.read_origin(rdir), rows, closed_edges=brg.load_closed_edges(region, graph))
+    data = brg.parse(brg.serialize(t))
+    assert 20192390 not in t["unmapped_restrictions"]
+    [(kind, path)] = data["via_way_restrictions"]
+    assert kind == 0
+    assert [t["edges"][d // 2]["osm_way"] for d in path] == [712664054, 712664052, 744634768]
+    assert data["restrictions"] == t["restrictions"]
+
+
 def test_filter_and_write_turn_restrictions_roundtrip(tmp_path):
     g = _sample_graph()
     r_in = brg.parse_osm_restriction_relation(
