@@ -719,9 +719,9 @@ def _spruce_card(rng, h, w):
     def prof(f):
         tier = (f * tiers + 0.13) % 1.0
         scallop = max(0.0, 1.0 - abs(tier - 0.31) / (0.29 if tier < 0.31 else 0.51))
-        return (1 - f) ** 1.12 * (0.53 + 0.40 * scallop) + 0.005
+        return (1 - f) ** 1.12 * (0.65 + 0.28 * scallop) + 0.005
     # Keep a continuous inner silhouette so the narrow tips can disappear in mips without opening the whole crown.
-    body = _body_mask(h, w, lambda f: (1 - f) ** 1.14 * 0.53 + 0.006, rng)
+    body = _body_mask(h, w, lambda f: prof(f) * 0.89, rng)
     # ADR 0159 (REVIEW s16-world-int P1, SBS 1801374 / 182011: "turkusowe polprzezroczyste stozki"): with G = B the
     # cards read turquoise in sun on Low (palette up to 72 / 96 / 94). Grey-green with a slight blue cast, darker
     # (a blue spruce among garden trees is a dark cone, not a cyan one). WORKING_VALUE
@@ -1009,7 +1009,7 @@ def _spruce_slot(sub, rng, name, scale):
     n = round(SPRUCE_SPRAY_PX * scale)
     x0 = (w - n) // 2
     y0 = limit + round(10 * scale)
-    spray = np.asarray(spruce_spray(106 if name == "spruce_a" else 107, n, slender=True), dtype=np.float32)
+    spray = np.asarray(spruce_spray(106 if name == "spruce_a" else 107, n, garden=True), dtype=np.float32)
     spray[..., 3] /= 255
     sub[y0:y0 + n, x0:x0 + n] = spray
 

@@ -89,8 +89,15 @@ def test_spruce_near_road_uses_local_boughs_with_a_ground_skirt(h, whorls):
     assert V[fol, 2].min() <= 0.07 and V[fol, 2].max() == pytest.approx(h)
     assert np.max(np.ptp(V[fol, :2], axis=0)) > 1.30 * radius
     assert fol.any() and (~fol).any()
-    u0, u1, v0, v1 = PK.spruce_spray_uv("spruce_a" if PLT.hfloat("k", "ss") < 0.5 else "spruce_b")
-    assert ((u0 <= UV[fol, 0]) & (UV[fol, 0] <= u1) & (v0 <= UV[fol, 1]) & (UV[fol, 1] <= v1)).all()
+    sprite = "spruce_a" if PLT.hfloat("k", "ss") < 0.5 else "spruce_b"
+    u0, u1, v0, v1 = PK.sprite(sprite)
+    core = fol & (u0 <= UV[:, 0]) & (UV[:, 0] <= u1) & (v0 <= UV[:, 1]) & (UV[:, 1] <= v1)
+    assert core.sum() == 12
+    assert len(T[core[T].all(axis=1)]) == 6
+    assert np.min(V[core, 2]) < 0.02 * h and np.max(V[core, 2]) >= 0.8 * h
+    u0, u1, v0, v1 = PK.spruce_spray_uv(sprite)
+    spray = fol & ~core
+    assert ((u0 <= UV[spray, 0]) & (UV[spray, 0] <= u1) & (v0 <= UV[spray, 1]) & (UV[spray, 1] <= v1)).all()
     root_heights = []
     tip_heights = []
     for P, faces, colour, layer in zip(kit.V, kit.T, kit.C, kit.L):

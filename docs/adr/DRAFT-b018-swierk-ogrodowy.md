@@ -19,3 +19,9 @@ Lider odrzucił pokrój rundy 1. Przy 7,5 m szerokie odrosty zlewały się w nie
 Wariant bliski High mieści się w 392 trójkątach. Generator ogranicza liczbę kart na okółek wraz ze wzrostem liczby okółków. Low, Medium i dalszy High używają pięciu zachodzących na siebie pasm korony (20 trójkątów). Każde pasmo ma dwie krótkie karty. Kolejne pasma obracają i przesuwają osie kart. Alfa wycina piętra na obrzeżu i nieregularny dół. Każdy wariant używa tego samego materiału `plot_kit`. Wypieczono ponownie dwa istniejące pola świerka.
 
 Porównanie main, rundy 1 i rundy 2 używa tego samego drzewa o wysokości 6 m, kamer 3 / 3,8 / 7,5 / 20 m, High i Low oraz presetów clear i overcast. Dowody i komendy odtworzenia w `artifacts/codex-b018-spruce2-s25/WYNIKI.md`. Lider regeneruje kafle według listy kandydatów `kafle-redo.csv` z rundy 1, wykonuje import Win64 i sprawdza `g7_p03_a`, `g7_p11_a`, `g7_p07_b` w produkcyjnym WorldC.
+
+## Runda 3
+
+Lider zaakceptował stożek, ostry wierzchołek i opadające okółki rundy 2. Prześwity między nimi z 7,5 i 20 m wymagały gęstszej okrywy. W High krótkie pędy drugiego rzędu są rozdzielone po wszystkich okółkach. Szersze karty mają kryjący podszyt igliwia pod rysunkiem pojedynczych igieł. Trzy przesunięte karty z ciemną teksturą korony osłaniają środek za konarami. Wariant lekkiej korony ma większe pokrycie alfy między piętrami i większą zakładkę pasm.
+
+Limity pozostają 392 trójkąty dla bliskiego High i 20 dla wariantu lekkiego. Dwa pola świerka w atlasie nadal obsługuje wspólny materiał `plot_kit`. Proporcje i odcienie to `WORKING_VALUE`. Dowody porównania main / runda 2 / runda 3 w `artifacts/codex-b018-spruce3-s25/WYNIKI.md`.

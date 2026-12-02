@@ -35,11 +35,11 @@ COL = {"birch": (100, 116, 50), "alder": (52, 68, 34), "maple": (70, 92, 40), "l
        "spruce": (36, 56, 38)}
 
 
-def spruce_spray(seed, n=512, *, slender=False):
+def spruce_spray(seed, n=512, *, garden=False):
     """ADR 0187: one Norway spruce bough seen from above: axis from the bottom centre (v = 0, at the stem) to the
     tip (v = 1), forward-pointing side twigs that get shorter towards the tip, short dense needles on both sides
     of every twig. make_trees.py uses the whole card as the flat bough and its right half (axis on the edge) as the
-    hanging curtain of twigs under the bough. The plot kit uses a sparser, narrower garden spray."""
+    hanging curtain of twigs under the bough. The plot kit uses a denser garden spray."""
     rng = np.random.default_rng(seed)
     S = 2                                    # supersampling
     N = n * S
@@ -62,18 +62,26 @@ def spruce_spray(seed, n=512, *, slender=False):
                 d.line([(x, y), (x + L * math.cos(b), y + L * math.sin(b))], fill=(*c, 255), width=S + 1)
 
     y0, y1 = N * 0.985, N * 0.03             # stem end, tip (image y grows downwards)
-    steps = 23 if slender else 34
+    if garden:
+        # Shadowed overlapping needles under the drawn twigs keep coverage after mip filtering.
+        for y in range(round(y1), round(y0) + 1):
+            t = (y0 - y) / (y0 - y1)
+            half = N * 0.39 * (0.50 + 0.50 * min(1.0, t / 0.17)) * max(0.0, 1 - t) ** 0.68
+            left = half * (0.90 + 0.07 * math.sin(t * 133.0))
+            right = half * (0.90 + 0.07 * math.sin(t * 157.0 + 1.6))
+            d.line([(cx - left, y), (cx + right, y)], fill=(23, 38, 22, 255))
+    steps = 34
     for i in range(steps):
         t = (i + 0.5) / steps                # 0 at the stem, 1 at the tip
         y = y0 + (y1 - y0) * t
-        env = N * (0.42 if slender else 0.47) * (0.35 + 0.65 * min(1.0, t / 0.22)) * (1 - t) ** 0.62
+        env = N * 0.47 * (0.35 + 0.65 * min(1.0, t / 0.22)) * (1 - t) ** 0.62
         for sgn in (-1, 1):
             a = -math.pi / 2 + sgn * rng.uniform(0.78, 1.05)                        # forward-pointing twig
             L = env / max(abs(math.cos(a)), 0.3) * rng.uniform(0.82, 1.0)
             q = (cx + L * math.cos(a), y + L * math.sin(a))
             d.line([(cx, y), q], fill=(58, 44, 30, 255), width=S + 1)
             shade = 0.72 + 0.4 * min(1.0, L / (N * 0.3))                           # lighter at the outer ends
-            needles((cx, y), q, N * (0.027 if slender else 0.022), shade)
+            needles((cx, y), q, N * (0.027 if garden else 0.022), shade)
             for j in range(int(L / (N * 0.07))):                                    # second-order twigs
                 u = (j + rng.uniform(0.3, 1.0)) / max(1, int(L / (N * 0.07)))
                 bx, by = cx + (q[0] - cx) * u, y + (q[1] - y) * u

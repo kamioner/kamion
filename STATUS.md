@@ -1330,3 +1330,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce3-s25 · rozpoznanie
 - Baza rundy 2 c4c498b21. Sprawdzono czyste worktree, ADR 0170 i DRAFT B-018 oraz zachowano plansze przed zmianą. Model i atlas baseline z rundy 2 odpowiadają main 25caceb81.
 - Następny krok: `rg -n 'def _spruce_(boughs|skirt|slot)' tools/worldgen/streetscape` i zagęszczenie korony w limitach 392 / 20 tris.
+
+## codex-b018-spruce3-s25 · generator i atlas
+- Rozdzielono krótkie odrosty po wszystkich okółkach, dodano trzy ciemne karty wewnętrzne, zagęszczono krycie igliwia i połączono pasma wariantu lekkiego większą zakładką. Wypieczono dwa pola atlasu.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b018-spruce3-s25/render-kontrolny.ps1` po wygenerowaniu fixture, potem porównanie czterech plansz i bramki budżetowe.

@@ -1666,8 +1666,8 @@ def _spruce_skirt(kit, p, z, h, radius, yaw, sprite):
     """Five overlapping crown bands, each with two short cards, in 20 triangles."""
     u0, u1, v0, v1 = PK.sprite(sprite)
     for band in range(5):
-        bottom = max(0.0, (band - 0.21) / 5)
-        top = min(1.0, (band + 1.24) / 5)
+        bottom = max(0.0, (band - 0.25) / 5)
+        top = min(1.0, (band + 1.25) / 5)
         for i in range(2):
             a = yaw + band * 0.69 + i * (math.pi / 2 + 0.16)
             out = np.array([math.cos(a), math.sin(a)])
@@ -1687,7 +1687,7 @@ def _spruce_skirt(kit, p, z, h, radius, yaw, sprite):
 
 
 def _spruce_twig(kit, uv, root, tip, wing, normal, occ, knee=None):
-    """One narrow needle spray; a knee folds the main spray along the branch."""
+    """One needle spray; a knee folds the main spray along the branch."""
     u0, u1, v0, v1 = uv
     axis = [(root, 0.82, v0, occ), (tip, 0.80, v1, min(1.0, occ + 0.21))]
     if knee is not None:
@@ -1703,6 +1703,23 @@ def _spruce_twig(kit, uv, root, tip, wing, normal, occ, knee=None):
     kit.tris(verts, uvs, faces, colors)
 
 
+def _spruce_core(kit, p, z, h, radius, yaw, sprite):
+    """Offset crossing cards of shadowed foliage underneath the radial sprays."""
+    u0, u1, v0, v1 = PK.sprite(sprite)
+    for i in range(3):
+        a = yaw + 0.49 + i * math.pi / 3
+        out = np.array([math.cos(a), math.sin(a)])
+        side = np.array([-out[1], out[0]])
+        bottom = p + (i - 1) * 0.046 * radius * out
+        top = p - 0.045 * radius * side
+        wing = 0.86 * radius * side
+        shades = [_fol([*(out - 0.38 * side), 0.62], 0.55),
+                  _fol([*(out + 0.38 * side), 0.62], 0.55)]
+        kit.quad([[*(bottom - wing), z + 0.012 * h], [*(bottom + wing), z + 0.012 * h],
+                  [*(top + wing), z + 0.87 * h], [*(top - wing), z + 0.87 * h]],
+                 [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], [*shades, shades[1], shades[0]])
+
+
 def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
     from .small_trees import _stem
 
@@ -1710,26 +1727,31 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
     up = np.array([0.0, 0.0, 1.0])
     _stem(kit, bole - 0.10 * up, bole + 0.96 * h * up, min(0.012 * h, 0.15), 0.006, yaw, sides=4)
     uv = PK.spruce_spray_uv(sprite)
+    _spruce_core(kit, p, z, h, radius, yaw, sprite)
     # WORKING_VALUE: ~0.5 m pitch, with a shorter lowest skirt and a separate leader.
     skirt = min(0.065 * h, 0.32)
     span = 0.905 * h - skirt
-    levels = min(31, max(5, round(span / 0.50) + 1))  # two main boughs and two inner cards must fit per tier
+    levels = min(31, max(5, round(span / 0.50) + 1))
     pitch = span / (levels - 1)
-    # At larger heights spend the same budget on more whorls. Every bough gets
-    # a drooping main spray. The lower whorls get additional hanging sprays.
-    inner_count = 4 if levels <= 16 else 3 if levels <= 22 else 2
-    foliage_budget = 392 - 8 - 4 - 2 * inner_count * levels  # minus the stem, leader and inner cards
     counts = [2 + round(5 * (1 - i / (levels - 1))) for i in range(levels)]
+    # Keep the previous budget for small trees too. Reserve two short sprays
+    # for every whorl before spending the balance on the larger lower whorls.
+    budget = min(392, 12 + 8 * levels + 6 * sum(counts))
+    foliage_budget = budget - 8 - 4 - 6 - 4 * levels  # stem, leader, core and two sprays per tier
     while 4 * sum(counts) > foliage_budget:
         i = max(range(levels), key=lambda j: (counts[j] - 0.45 * j / levels))
         counts[i] -= 1
-    hanging = (foliage_budget - 4 * sum(counts)) // 2
+    extra = (foliage_budget - 4 * sum(counts)) // 2
+    boughs = sum(counts)
 
     for level, count in enumerate(counts):
         f = level / (levels - 1)
         height = skirt + pitch * level
         rotation = yaw + 2.40 * level + 0.32 * hfloat(key, "whorl", level)
         reach = radius * (1 - 0.89 * f) ** 1.06
+        fills = min(2 * count, 2 + round(extra * count / boughs))
+        extra -= fills - 2
+        boughs -= count
         for i in range(count):
             seed = (key, level, i)
             a = rotation + i * math.tau / count + (hfloat(seed, "az") - 0.5) * 0.27
@@ -1743,26 +1765,16 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
             if level == 0:
                 tip[2] = z + 0.024 + 0.044 * hfloat(seed, "hem")
             roll = hfloat(seed, "roll") - 0.5
-            wing = length * 0.21 * (side + roll * up)
+            wing = length * 0.25 * (side + roll * up)
             _spruce_twig(kit, uv, root, tip, wing, out + up, 0.64, knee)
-            if hanging:
-                hanging -= 1
-                fork = root + 0.20 * length * out
-                handed = 1 if hfloat(seed, "side") < 0.5 else -1
-                end = tip - 0.08 * length * out + 0.14 * length * handed * side - 0.16 * pitch * up
-                end[2] = max(z + 0.022, end[2])
-                wing = min(0.16 * length, 0.38 * pitch) * (up + 0.20 * handed * side)
-                _spruce_twig(kit, uv, fork, end, wing, out + 0.42 * up, 0.81)
-        # Downward, overlapping sprays occupy the interior of each tier.
-        # Their roots are staggered so the inner foliage has no common card axis.
-        for i in range(inner_count):
-            a = rotation + 0.64 + i * math.tau / inner_count
-            out = np.array([math.cos(a), math.sin(a), 0.0])
-            side = np.array([-out[1], out[0], 0.0])
-            shift = 0.25 * pitch * (hfloat(key, "inner", level, i) - 0.5)
-            foot = bole - 0.05 * reach * out + min(h * 0.965, height + 0.95 * pitch + shift) * up
-            end = bole + 0.31 * reach * out + max(0.07, height - 0.44 * pitch + shift) * up
-            _spruce_twig(kit, uv, foot, end, 0.40 * reach * side, out + 0.60 * up, 0.64)
+            fill_count = (i + 1) * fills // count - i * fills // count
+            for j in range(fill_count):
+                handed = 1 if (level + i + j) % 2 else -1
+                fork = root + (0.32 - 0.14 * j) * length * out + (0.14 + 0.30 * j) * pitch * up
+                end = tip - (0.19 + 0.28 * j) * length * out + 0.20 * length * handed * side
+                end[2] = max(z + 0.025, end[2] + (0.23 + 0.36 * j) * pitch)
+                wing = min(0.23 * length, 0.56 * pitch) * (up + 0.44 * handed * side)
+                _spruce_twig(kit, uv, fork, end, wing, out + 0.46 * up, 0.69)
 
     for i in range(2):
         a = yaw + i * math.pi / 2
