@@ -1244,3 +1244,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-rigid-tests-s25 · korekty kontraktów GIS
 - Plan 0278 odzyskuje 21 bazowych kafli z migawki budżetu, a jedyną zmianą JSON jest mapa 6 zastąpionych kandydatów. Testy powiatów, materiałów i wody sprawdzają odpowiednio specyfikację kafla, zakres importera i flagi rejestru.
 - Następny krok: `$env:PYTHONPATH = "$(Resolve-Path artifacts/codex-rigid-tests-s25);$env:PYTHONPATH"; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -p no_tile_rebuild -q -ra --tb=short tests/gis`.
+
+## codex-rigid-tests-s25 · bramki i archiwum wizualne
+- Zestaw porównawczy 23/23, szersza próba 147/147 wraz z czterema bramkami. Obejrzano cztery kadry High clear/overcast przed i po fali 19 dla dw669-wiadukt. Zapisano raport roboczy i logi.
+- Następny krok po zakończeniu bieżącego procesu: `Get-Content artifacts/codex-rigid-tests-s25/gis.log -Tail 100`.
