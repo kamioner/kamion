@@ -94,6 +94,8 @@ assert max(_xs.values()) <= N
 # `tree_a` (plots.big_tree, the rule path of regions without an orthophoto canopy) now shows the round crown
 SPRITE["tree_a"], SPRITE_ROW["tree_a"], SPRITE_M["tree_a"], _SPR_X["tree_a"] =     SPRITE["crown_round"], "tall", SPRITE_M["crown_round"], _SPR_X["crown_round"]
 THUJA_GREEN_U = 0.86         # u < this: live foliage; above: a browned (dead) stretch of the thuja row
+SPRUCE_SILHOUETTE_PX = 258
+SPRUCE_SPRAY_PX = 144
 SOURCE = {"conifer": "unset"}
 _RAW = Path(__file__).resolve().parents[3] / "art-source" / "world" / "cc0" / "_raw" / "fir_tree_01"
 
@@ -122,8 +124,19 @@ def uspan(name, m0, m1, mirror=False):
 
 def sprite(name):
     """(u0, u1, v0, v1) of a plant card."""
+    if name in ("spruce_a", "spruce_b"):
+        y, _ = ROW_Y["tall"]
+        return SPRITE[name] + (1 - (y + SPRUCE_SILHOUETTE_PX - 2) / N, 1 - (y + 2) / N)
     v0, v1 = row(SPRITE_ROW[name], 2.0)
     return SPRITE[name] + (v0, v1)
+
+
+def spruce_spray_uv(sprite_name):
+    """Local bough sprite below the corresponding whole-tree silhouette in the same atlas slot."""
+    x, w = _SPR_X[sprite_name]
+    x += (w - SPRUCE_SPRAY_PX) // 2
+    y = ROW_Y["tall"][0] + SPRUCE_SILHOUETTE_PX + 10
+    return x / N, (x + SPRUCE_SPRAY_PX) / N, 1 - (y + SPRUCE_SPRAY_PX) / N, 1 - y / N
 
 
 def _swatch_uv(name):
@@ -697,18 +710,18 @@ def _thuja_card(rng, h, w, variant):
 
 
 def _spruce_card(rng, h, w):
-    """Silhouette card of a blue spruce (świerk kłujący): whorls of boughs reaching out and slightly down, tips turned
-    up, a scalloped outline with gaps between the whorls, a pointed leader."""
+    """Norway spruce silhouette for the overlapping bands: dense inside, separated tips."""
     st = _conifer_stamps(rng)
     c = _rgba(h, w)
     tiers = 9
     ph = rng.uniform(0, 3.1)
 
     def prof(f):
-        return max((1 - f) ** 0.92 * 0.90 * (0.70 + 0.30 * abs(math.sin(f * tiers * math.pi + ph))) * (1 + 0.08 * math.sin(f * 23 + ph)) + 0.012, 0.0)
-    # ADR 0170: opaque body out to 0.74 of the outline (was 0.62: the thin scalloped rim lost its alpha coverage in the
-    # mips and the cone read half-transparent from 40 m on)
-    body = _body_mask(h, w, lambda f: prof(f) * 0.74 + 0.01, rng)
+        tier = (f * tiers + 0.13) % 1.0
+        scallop = max(0.0, 1.0 - abs(tier - 0.31) / (0.29 if tier < 0.31 else 0.51))
+        return (1 - f) ** 1.12 * (0.65 + 0.28 * scallop) + 0.005
+    # Keep a continuous inner silhouette so the narrow tips can disappear in mips without opening the whole crown.
+    body = _body_mask(h, w, lambda f: prof(f) * 0.89, rng)
     # ADR 0159 (REVIEW s16-world-int P1, SBS 1801374 / 182011: "turkusowe polprzezroczyste stozki"): with G = B the
     # cards read turquoise in sun on Low (palette up to 72 / 96 / 94). Grey-green with a slight blue cast, darker
     # (a blue spruce among garden trees is a dark cone, not a cyan one). WORKING_VALUE
@@ -721,7 +734,7 @@ def _spruce_card(rng, h, w):
     S = _Stamper(c, st)
     pal = [(17, 29, 17), (25, 41, 24), (36, 55, 32), (50, 71, 42)]
     n = 2600
-    tl = 0.42 * w / 3.4
+    tl = 0.35 * w / 3.4
     for i in range(n):
         f = rng.uniform(0.02, 0.97) ** 1.15
         hwf = prof(f)
@@ -729,9 +742,10 @@ def _spruce_card(rng, h, w):
         lvl = min(3, int(i / n * 4))
         edge = abs(xo) / max(hwf, 1e-3)
         col = np.array(pal[lvl], np.float32) * rng.uniform(0.85, 1.15) * (0.84 + 0.24 * f) * (0.86 + 0.2 * edge)
-        ang = math.copysign(1.0, xo) * (0.5 + 1.5 * edge - 0.5 * f) + rng.normal(0, 0.45)     # boughs reach out and droop
+        ang = math.copysign(1.0, xo) * (0.6 + 1.65 * edge) + rng.normal(0, 0.30)
+        f = max(0.015, f - abs(xo) * (0.048 + 0.013 * math.sin(ph + f * 23)))
         S.put(int(rng.integers(len(st))), w / 2 + xo * w / 2, h - f * h, tl * rng.uniform(0.6, 1.1) * (1 - 0.4 * f), ang, col)
-    S.put(0, w / 2, h * 0.07, tl * 0.9, 0.0, np.array(pal[3], np.float32))       # leader
+    S.put(0, w / 2, h * 0.035, tl * 0.9, 0.0, np.array(pal[3], np.float32))       # leader
     return c
 
 
@@ -971,10 +985,33 @@ def _tall(rng, h, w):
         if name.startswith("thuja"):
             sub[...] = _thuja_card(rng, h, wpx, "abc".index(name[-1]))
         elif name.startswith("spruce"):
-            sub[...] = _spruce_card(rng, h, wpx)
+            _spruce_slot(sub, rng, name, s)
         else:
             sub[...] = _crown_card(rng, h, wpx, name[6:])
     return c
+
+
+def _spruce_slot(sub, rng, name, scale):
+    from .leaf_textures import spruce_spray
+
+    h, w = sub.shape[:2]
+    silhouette = _spruce_card(rng, h, w)
+    # Leave uneven gaps between the tips in the low skirt, including where the original texture clipped at its edge.
+    x = np.arange(w) / (w - 1) * 2 - 1
+    y = np.arange(h)[:, None] / (h - 1)
+    phase = 0.0 if name == "spruce_a" else 1.7
+    foot = 0.987 - 0.027 * (0.5 + 0.5 * np.sin(x * 13 + phase)) - 0.014 * np.cos(x * 23)
+    silhouette[..., 3] *= np.clip((foot - y) * h / 3, 0, 1)
+    limit = round(SPRUCE_SILHOUETTE_PX * scale)
+    rgba = np.clip(silhouette * [1, 1, 1, 255], 0, 255).astype(np.uint8)
+    sub[:limit] = np.asarray(Image.fromarray(rgba).resize((w, limit), Image.Resampling.LANCZOS)) / np.array([1, 1, 1, 255])
+
+    n = round(SPRUCE_SPRAY_PX * scale)
+    x0 = (w - n) // 2
+    y0 = limit + round(10 * scale)
+    spray = np.asarray(spruce_spray(106 if name == "spruce_a" else 107, n, garden=True), dtype=np.float32)
+    spray[..., 3] /= 255
+    sub[y0:y0 + n, x0:x0 + n] = spray
 
 
 def _hedge(rng, h, w):

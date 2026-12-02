@@ -159,19 +159,18 @@ def test_one_card_per_fence_panel_and_foliage_normals():
     assert np.allclose(C[:, 3], 0.0) and np.allclose(C[:, :3], 0.4)            # hard surface, tint 0.8 / 2
     kit = PL.Kit()
     PL.thuja(kit, np.array([0.0, 0.0]), 0.0, 3.0, 0.45, "t")
-    PL.spruce(kit, np.array([5.0, 0.0]), 0.0, 6.0, "s")
+    PL.spruce(kit, np.array([5.0, 0.0]), 0.0, 6.0, "s", close=False)
     V, UV, T, C = kit.out()
     fol = C[:, 3] > 0.5
     assert fol.sum() > 40
-    nrm = C[fol][:, :3] * 2 - 1
-    ln = np.linalg.norm(nrm, axis=1)
-    core = ln < 0.6                                     # ADR 0170: the axis vertex of each spruce card (occ_mid 0.46-0.56)
-    assert core.sum() == 3 and (ln[core] <= 0.57).all() and (nrm[core][:, 2] > 0.99 * ln[core]).all()  # up, no dark cone (build 2)
-    assert np.allclose(ln[~core], 1.0, atol=0.02) and (nrm[~core][:, 2] > 0.2).all()                  # outward AND up
     th = V[:, 0] < 2.5
     assert len([t for t in T if th[t].all()]) <= 40                             # thuja: core + two cards (ADR 0114: 36-60)
     sp = (V[:, 0] > 2.5) & (V[:, 0] < 7.5)
-    assert len([t for t in T if sp[t].all()]) <= 28                             # spruce: three cards + trunk, cards fanned at the axis (ADR 0170: 20; was <= 108)
+    nrm = C[fol][:, :3] * 2 - 1
+    ln = np.linalg.norm(nrm, axis=1)
+    assert ln.min() >= 0.69 and ln.max() <= 1.00001
+    assert (nrm[:, 2] > 0.2).all()                                             # outward AND up
+    assert len([t for t in T if sp[t].all()]) == 20                             # spruce: five two-card bands
     top = V[th][:, 2].max()
     wide = np.ptp(V[th & (V[:, 2] > top - 0.05)][:, 0])
     assert wide > 0.5                                                           # the tip is a card (round in the texture), not a point

@@ -1635,19 +1635,157 @@ def fruit_tree_lite(kit, p, z, h, key, r=None):
         kit.uv1 = prev_uv1
 
 
-def spruce(kit, p, z, h, key):
-    """Blue spruce (świerk kłujący, refs P02 / P17 / P18). ADR 0124: three crossed silhouette cards of photographed
-    twigs (whorls, scalloped outline) and a trunk - 20 triangles (ADR 0114: up to 108 in drooping skirts that showed
-    their construction from above)."""
+def _spruce_radius(h):
+    return 0.20 * h + 0.45
+
+
+def spruce_near_road(p, h, carriage):
+    """Reserve branch geometry for crowns within 4 m of a drivable surface (horizontal, conservative)."""
+    return carriage is not None and bool(shapely.dwithin(carriage, Point(*p), 4.0 + 1.10 * _spruce_radius(h)))
+
+
+def spruce(kit, p, z, h, key, *, close=True):
+    """Garden spruce. Close High gets individual boughs, Low/Medium and distant High use the skirt silhouette."""
+    p = np.asarray(p, float)
     sp = "spruce_a" if hfloat(key, "ss") < 0.5 else "spruce_b"
-    W = 0.40 * h + 0.9
-    a0 = hfloat(key, "sa") * 3.1416
-    kit.box(np.asarray(p, float), np.array([1.0, 0.0]), 0.07, 0.07, z - 0.1, z + h * 0.14, PK.SWATCH["trunk"], top=False)
-    # ADR 0170 (reviews s16b P2 / s17 0163 P1-P2: "half-transparent pale cone" far away, "flat wall of cards" beside
-    # the camera): the cards darken towards the bole (occ_mid; + 6 triangles). Build 2 had a dark 4-sided cone inside
-    # the cards instead: next to the camera it stood out as a dark striped seam (review s17 0170 P1, g7_p03_a).
+    radius = _spruce_radius(h)
+    a0 = hfloat(key, "sa") * math.pi
+    tier = kit.low
+    try:
+        if close and tier != "only":
+            kit.low = False
+            _spruce_boughs(kit, p, z, h, radius, a0, sp, key)
+        if not close or tier is not False:
+            kit.low = "only" if close else tier
+            _spruce_skirt(kit, p, z, h, radius, a0, sp)
+    finally:
+        kit.low = tier
+
+
+def _spruce_skirt(kit, p, z, h, radius, yaw, sprite):
+    """Five overlapping crown bands, each with two short cards, in 20 triangles."""
+    u0, u1, v0, v1 = PK.sprite(sprite)
+    for band in range(5):
+        bottom = max(0.0, (band - 0.25) / 5)
+        top = min(1.0, (band + 1.25) / 5)
+        for i in range(2):
+            a = yaw + band * 0.69 + i * (math.pi / 2 + 0.16)
+            out = np.array([math.cos(a), math.sin(a)])
+            side = np.array([-out[1], out[0]])
+            width = radius * 0.95
+            start = p + radius * (1 - bottom) * (0.12 * out - 0.04 * side)
+            end = p - radius * (1 - top) * (0.06 * out + 0.03 * side)
+            lo, hi = v0 + (v1 - v0) * bottom, v0 + (v1 - v0) * top
+            shades = [_fol([*(out * 0.50 - side), 0.86], 0.88), _fol([*(out * 0.50 + side), 0.86], 0.88)]
+            if (band + i) % 2:
+                left, right = u1, u0
+            else:
+                left, right = u0, u1
+            kit.quad([[*(start - width * side), z + h * bottom], [*(start + width * side), z + h * bottom],
+                      [*(end + width * side), z + h * top], [*(end - width * side), z + h * top]],
+                     [(left, lo), (right, lo), (right, hi), (left, hi)], [*shades, shades[1], shades[0]])
+
+
+def _spruce_twig(kit, uv, root, tip, wing, normal, occ, knee=None):
+    """One needle spray; a knee folds the main spray along the branch."""
+    u0, u1, v0, v1 = uv
+    axis = [(root, 0.82, v0, occ), (tip, 0.80, v1, min(1.0, occ + 0.21))]
+    if knee is not None:
+        axis.insert(1, (knee, 1.0, (v0 + v1) / 2, min(1.0, occ + 0.11)))
+    verts, uvs, colors = [], [], []
+    normal_side = 0.2 * wing / np.linalg.norm(wing)
+    for point, width, v, shade in axis:
+        verts.extend([point - wing * width, point + wing * width])
+        uvs.extend([(u0, v), (u1, v)])
+        colors.extend([_fol(normal - normal_side, shade), _fol(normal + normal_side, shade)])
+    faces = [(j, j + 1, j + 3) for j in range(0, len(verts) - 2, 2)]
+    faces += [(j, j + 3, j + 2) for j in range(0, len(verts) - 2, 2)]
+    kit.tris(verts, uvs, faces, colors)
+
+
+def _spruce_core(kit, p, z, h, radius, yaw, sprite):
+    """Three inclined cards of shadowed foliage shelter the bole from all sides."""
+    u0, u1, v0, v1 = PK.sprite(sprite)
     for i in range(3):
-        card(kit, p, z, sp, W, h * 0.96, a0 + i * math.pi / 3, z_off=h * 0.04, occ_mid=0.46 + 0.10 * hfloat(key, "so", i), mid=0.36)
+        a = yaw + 0.49 + i * math.tau / 3
+        out = np.array([math.cos(a), math.sin(a)])
+        side = np.array([-out[1], out[0]])
+        bottom = p + radius * (0.25 * out + (i - 1) * 0.036 * side)
+        top = p + radius * (0.058 * out - 0.045 * side)
+        wing = 0.90 * radius * side
+        shades = [_fol([*(out - 0.38 * side), 0.62], 0.55),
+                  _fol([*(out + 0.38 * side), 0.62], 0.55)]
+        kit.quad([[*(bottom - wing), z + 0.012 * h], [*(bottom + wing), z + 0.012 * h],
+                  [*(top + wing), z + 0.87 * h], [*(top - wing), z + 0.87 * h]],
+                 [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], [*shades, shades[1], shades[0]])
+
+
+def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
+    from .small_trees import _stem
+
+    bole = np.array([*p, z])
+    up = np.array([0.0, 0.0, 1.0])
+    _stem(kit, bole - 0.10 * up, bole + 0.96 * h * up, min(0.012 * h, 0.15), 0.006, yaw, sides=4)
+    uv = PK.spruce_spray_uv(sprite)
+    _spruce_core(kit, p, z, h, radius, yaw, sprite)
+    # WORKING_VALUE: ~0.5 m pitch, with a shorter lowest skirt and a separate leader.
+    skirt = min(0.065 * h, 0.32)
+    span = 0.905 * h - skirt
+    levels = min(31, max(5, round(span / 0.50) + 1))
+    pitch = span / (levels - 1)
+    counts = [2 + round(5 * (1 - i / (levels - 1))) for i in range(levels)]
+    # Keep the previous budget for small trees too. Reserve short sprays
+    # for every whorl before spending the balance on the larger lower whorls.
+    budget = min(392, 12 + 8 * levels + 6 * sum(counts))
+    min_fills = 3 if levels <= 24 else 2
+    foliage_budget = budget - 8 - 4 - 6 - 2 * min_fills * levels  # stem, leader, core, reserved sprays
+    while 4 * sum(counts) > foliage_budget:
+        i = max(range(levels), key=lambda j: (counts[j] - 0.45 * j / levels))
+        counts[i] -= 1
+    extra = (foliage_budget - 4 * sum(counts)) // 2
+    boughs = sum(counts)
+
+    for level, count in enumerate(counts):
+        f = level / (levels - 1)
+        height = skirt + pitch * level
+        rotation = yaw + 2.40 * level + 0.32 * hfloat(key, "whorl", level)
+        reach = radius * (1 - 0.89 * f) ** 1.06
+        fills = min(2 * count, min_fills + round(extra * count / boughs))
+        extra -= fills - min_fills
+        boughs -= count
+        for i in range(count):
+            seed = (key, level, i)
+            a = rotation + i * math.tau / count + (hfloat(seed, "az") - 0.5) * 0.27
+            out = np.array([math.cos(a), math.sin(a), 0.0])
+            side = np.array([-out[1], out[0], 0.0])
+            length = reach * (0.89 + 0.15 * hfloat(seed, "reach"))
+            root = bole + out * 0.035 + up * (height + pitch * 0.17 * (hfloat(seed, "height") - 0.5))
+            knee = root + 0.53 * length * out + min(0.07 * length, 0.11 * pitch) * up
+            drop = min(0.34 * length, pitch * (0.53 + 0.30 * hfloat(seed, "droop")))
+            tip = root + length * out - drop * up
+            if level == 0:
+                tip[2] = z + 0.024 + 0.044 * hfloat(seed, "hem")
+            roll = hfloat(seed, "roll") - 0.5
+            wing = length * 0.25 * (side + roll * up)
+            _spruce_twig(kit, uv, root, tip, wing, out + up, 0.64, knee)
+            fill_count = (i + 1) * fills // count - i * fills // count
+            for j in range(fill_count):
+                handed = 1 if (level + i + j) % 2 else -1
+                fork = root + (0.32 - 0.14 * j) * length * out + (0.14 + 0.30 * j) * pitch * up
+                end = tip - (0.19 + 0.28 * j) * length * out + 0.20 * length * handed * side
+                end[2] = max(z + 0.025, end[2] + (0.23 + 0.36 * j) * pitch)
+                wing = min(0.23 * length, 0.56 * pitch) * (up + 0.44 * handed * side)
+                # On short trees the upper whorls are close to the leader.
+                excess = max(0.0, max(fork[2], end[2]) + wing[2] - (z + 0.99 * h))
+                fork[2] -= excess
+                end[2] -= excess
+                _spruce_twig(kit, uv, fork, end, wing, out + 0.46 * up, 0.69)
+
+    for i in range(2):
+        a = yaw + i * math.pi / 2
+        side = np.array([math.cos(a), math.sin(a), 0.0])
+        _spruce_twig(kit, uv, bole + 0.86 * h * up - 0.02 * side, bole + h * up,
+                     min(0.105 * radius, 0.14) * side, side + up, 0.83)
 
 
 def big_tree(kit, p, z, h, key):
@@ -2254,7 +2392,8 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
                         if cnt["spruce"] >= 5:
                             continue
                         kit.tag = "spruce"
-                        spruce(kit, p, plant_zf(p), min(3.2 + 3.4 * cr_, 15.0) * (0.9 + 0.2 * hfloat(kk, "h")), kk)
+                        h = min(3.2 + 3.4 * cr_, 15.0) * (0.9 + 0.2 * hfloat(kk, "h"))
+                        spruce(kit, p, plant_zf(p), h, kk, close=spruce_near_road(p, h, carriage_all))
                         cnt["spruce"] += 1
                         rep["spruces"] += 1
                     elif con_:
@@ -2332,7 +2471,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
                         if p is not None:
                             hh = (2.5 + 2.5 * hfloat(key, "sprh", k)) if age == "new" else (4.0 + 6.0 * hfloat(key, "sprh", k))
                             kit.tag = "spruce"
-                            spruce(kit, p, plant_zf(p), hh, (key, "spr", k))
+                            spruce(kit, p, plant_zf(p), hh, (key, "spr", k), close=spruce_near_road(p, hh, carriage_all))
                             rep["spruces"] += 1
                 if hfloat(key, "tree") < FRUIT_SHARE[age] and poly.area > 250.0:
                     for k in range(1 + int(hfloat(key, "ntree") * (4 if age == "old" else 3))):
