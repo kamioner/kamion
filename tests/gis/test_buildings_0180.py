@@ -144,12 +144,12 @@ def test_tower_gable_is_blank_with_one_stair_column():
     assert all(FA.FAR_ROWS["office"][r][b_][1] == 2 for r, b_ in FR._bays("office", [2])) and FR._bays("office", [2])
 
 
-def test_tower_long_wall_has_one_band_per_storey_on_white():
+def test_tower_se_wall_has_two_glazed_runs_per_storey():
     b = _loaded({TOWER})[TOWER]
     buf = _build(b)
     for layer, mat in (("buildings", "plaster_white"), ("buildings_low", "plaster_white__far_ribbon")):
         assert len(_on_wall(buf, layer, mat, SE, -1e9)) > 0, (layer, mat)
-    g = _panes(_on_wall(buf, "buildings", "facade_atlas", SE, -1e9), 1.3)                  # bands 1.3 m high
+    g = _panes(_on_wall(buf, "buildings", "facade_atlas", SE, -1e9), 1.55)
     z = sorted({round(float(t[:, 2].min()), 2) for t in g})
     assert len(z) == 11 and all(abs((b_ - a_) - (z[1] - z[0])) < 0.02 for a_, b_ in zip(z, z[1:]))    # 11 storeys
     d = np.array([-np.cos(SE), np.sin(SE)])

@@ -2404,6 +2404,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 door_ = ei == main if rule.get("door") is None else rule["door"]      # ADR 0200: authored entrance
                 lod1_wins = FR.facade_windows(rule, L, zref, zbase, sh, zt, storeys, f"{key}:{ei}", door=door_)
                 ops = authored_openings(rule, lod1_wins, L, zref, f"{key}:{ei}", door_)
+                if rule["storefront"]:
+                    ops.extend(FR.facade_storefront(acc, rule["storefront"], a, d, nout, L, zref, zt, lod1_wins))
                 n3_ = np.array([nout[0], nout[1], 0.0])
                 for lu0, lu1, lz0, lz1 in FR.facade_lintels(rule, lod1_wins):       # ADR 0190: dark lintel line
                     lu0, lu1 = max(lu0, 0.0), min(lu1, L)

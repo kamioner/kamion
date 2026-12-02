@@ -770,6 +770,20 @@ def facade_rules(spec, wall, materials=None):
                     "door": None if r.get("door") is None else bool(r["door"])})
         light = r.get("glazing", "dark") == "light" and kind == "ribbon"
         rule = out[-1]
+        rule["storefront"] = None
+        if "storefront" in r:
+            shop = r["storefront"]
+            depth = float(shop.get("awning_depth_m", 0))
+            if rule["from_storey"] < 2 or rule["door"] is not False or not 0.5 <= depth <= 3.0:
+                raise ValueError("facades storefront needs from_storey >= 2, door: false and awning_depth_m in 0.5..3.0")
+            spec = plan({"glass_lod1": FRAME, "glazing": [dict(shop, facing=fac)]}, materials)
+            run = spec["glazing"][0]
+            transom = run["transom_m"]
+            if not (0 <= run["span"][0] < run["span"][1] <= 1 and
+                    0 <= run["z"][0] < run["z"][1] and 0.6 <= run["pitch_m"] <= 4.0 and
+                    (transom is None or run["z"][0] + 0.4 < transom < run["z"][1] - 0.4)):
+                raise ValueError("facades storefront needs ordered span and z ranges and pitch_m in 0.6..4.0")
+            rule["storefront"] = spec, depth
         if not isinstance(rule["bright_blinds"], bool) or (
                 rule["bright_blinds"] and (not light or rule["sashes"] != 2 or not rule["mix"] or rule["mix"][0] <= 0)):
             raise ValueError("facades bright_blinds needs a light ribbon with two sashes and a positive blind share")
@@ -927,6 +941,49 @@ def facade_windows(rule, L, zref, zbase, sh, zt, storeys, key, door=False):
 def facade_door_u(rule, L):
     """Axis of the entrance on an authored wall: under the stair column, else the middle of the wall."""
     return _column_u(rule, L)[0] if rule["windows"] == "column" else L / 2
+
+
+def facade_storefront(acc, storefront, a, d, nout, L, zref, zt, windows):
+    """Recessed ground-floor glass on LOD0, a flat shopfront on LOD1, and a sloping awning on both."""
+    spec, projection = storefront
+
+    def point(u, z, offset):
+        return [*(a + d * u + nout * offset), z]
+
+    ops = openings(spec, nout, L, zref, zt)
+    for u0, u1, z0, z1, _, _, _, g in ops:
+        if any(z1 + 0.55 > w[2] for w in windows):
+            raise ValueError("facades storefront and awning must end below the upper-storey windows")
+        # A stand-in for the darker glass at distance, proud of the uncut LOD1 wall.
+        p = LOD1_PANE_PROUD_M
+        acc.quad(FK.L1, spec["glass_lod1"], point(u0, z0, p), point(u1, z0, p), point(u1, z1, p), point(u0, z1, p))
+        bays = max(1, round((u1 - u0) / g["pitch_m"]))
+        trim = [(u - 0.04, u + 0.04, z0, z1)
+                for u in (u0 + (u1 - u0) * i / bays for i in range(1, bays))]
+        if g["transom_m"] is not None:
+            transom = zref + g["transom_m"]
+            trim.append((u0, u1, transom - 0.04, transom + 0.04))
+            if bays % 2:
+                # The middle bay reads as a double-leaf glazed entrance below the transom.
+                u = (u0 + u1) / 2
+                trim.append((u - 0.025, u + 0.025, z0, transom - 0.04))
+        for layer, offset, color in ((FK.L0, -0.07, None), (FK.L1, p + 0.01, (0.85, 0.85, 0.85, 1.0))):
+            for left, right, bottom, top in trim:
+                # A shallower offset for the horizontal transom avoids coplanar intersections with the mullions.
+                off = offset + (0.003 if right - left > 0.1 else 0)
+                acc.quad(layer, FRAME, point(left, bottom, off), point(right, bottom, off),
+                         point(right, top, off), point(left, top, off), col=color)
+
+        u0, u1 = max(0, u0 - 0.20), min(L, u1 + 0.20)
+        rear = [point(u, z1 + 0.52, -0.02) for u in (u0, u1)]
+        front = [point(u, z1 + 0.14, projection) for u in (u0, u1)]
+        hem = [point(u, z1 - 0.03, projection) for u in (u0, u1)]
+        fabric = (0.95, 0.22, 0.14, 1.0)
+        for layer in (FK.L0, FK.L1):
+            acc.quad(layer, FRAME, *rear, *front[::-1], col=fabric)
+            acc.quad(layer, FRAME, *front, *rear[::-1], col=fabric)
+            acc.quad(layer, FRAME, *hem, *front[::-1], col=fabric)
+    return ops
 
 
 def sash_half(i, sashes):

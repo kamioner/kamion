@@ -309,9 +309,9 @@ def _resid(p, i, kind):
 def _bright_office(p, i):
     # B-013: pale roller blinds behind glazing, with a frame and a central mullion at each light.
     # Reference photos inform the appearance only. Colours are WORKING_VALUE.
-    blind = ((0.98, 0.97, 0.94), (0.92, 0.94, 0.94))[i]
+    blind = ((0.73, 0.78, 0.81), (0.64, 0.70, 0.75))[i]
     interior(p, (0.025, p.w - 0.025, 0.02, p.h - 0.02), "roller", col=blind, k=i)
-    window(p, (0, p.w, 0, p.h), [1.3, 1], frame=lin(222, 222, 218), fw=0.027, sw=0.022,
+    window(p, (0, p.w, 0, p.h), 2, frame=lin(222, 222, 218), fw=0.032, sw=0.038,
            handle=False, dirt=0.05, sky_refl=True, glass_h=-0.018, glass_t=np.array([0.94, 0.95, 0.96], F32))
 
 

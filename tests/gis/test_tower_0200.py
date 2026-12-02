@@ -134,14 +134,15 @@ def test_tower_nw_wall_has_six_groups_of_about_five_sashes_per_storey_on_both_lo
     assert not any(p.mat.endswith("__far_office_d") for p in buf.parts)
 
 
-def test_tower_far_materials_and_se_wall_are_unchanged():
+def test_tower_se_wall_uses_the_existing_far_material_with_a_sand_tint():
     b = _loaded({TOWER})[TOWER]
     buf = _build(b)
     assert {m for m in buf.mats("buildings_low") if "__far_" in m} == {"plaster_beige__far_office",
                                                                         "plaster_white__far_ribbon"}
     se = next(r for r in b["ovr"]["facades"] if r["facing"] == "SE")
-    assert se["wall_material"] == "plaster_white" and se["spans"] == [[0.03, 0.20], [0.30, 1.0]]     # colour: open
-    assert "light_m" not in se and se["light_mix"] == [94, 0, 6]
+    assert se["wall_material"] == "plaster_white" and se["spans"] == [[0.03, 0.20], [0.30, 1.0]]
+    assert se["wall_tint"][0] > se["wall_tint"][1] > se["wall_tint"][2]
+    assert se["light_mix"] == [90, 0, 10]
     n, off = _normal(b, SE)
     assert len(_on_wall(buf, "buildings", "plaster_white", float(np.arctan2(n[0], n[1])), off - 0.4)) > 100
 
@@ -207,7 +208,7 @@ def test_se_annex_is_a_one_storey_part_at_the_bdot_protrusion():
     ar = FR.facade_rules(got[ANNEX]["ovr"]["facades"], "plaster_beige")
     assert ar[0]["door"] is True and ar[0]["facing"] == "SE" and ar[1]["door"] is False
     tr = FR.facade_rules(got[TOWER]["ovr"]["facades"], "plaster_beige")
-    assert {r["facing"]: r["door"] for r in tr} == {"SW": None, "NE": None, "SE": False, "NW": None}
+    assert {r["facing"]: r["door"] for r in tr} == {"SW": False, "NE": None, "SE": False, "NW": None}
     assert _rule(windows="blank")["door"] is None
     buf = _build(got[ANNEX])
     n, off = _normal(got[ANNEX], SE)

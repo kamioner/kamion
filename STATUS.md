@@ -1350,3 +1350,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-tower2-s25 · rozpoznanie
 - ADR 0180/0190/0200 i obrazy rundy pierwszej potwierdzają sześć grup NW oraz dwa odcinki SE. Liczba przeszkleń SE jest większa niż sugeruje obraz. Jasne rolety mają zbyt mały kontrast z tynkiem. Brakuje witryny SW.
 - Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-tower2-s25/export_tower.py przed`.
+
+## codex-tower2-s25 · generator
+- Pasma SE zyskały wyższe przeszklenie, chłodniejszą roletę i jednakowe połówki. Tynki SE i SW mają cieplejszy odcień, a szczyt SW dostał witrynę z markizą generowaną z danych autorskich na obu LOD-ach.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-tower2-s25/audit_budget.py --update-signature`.
