@@ -1332,3 +1332,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - JUnit urwanego przebiegu zawiera 3728 wykonanych przypadków. Dopełnienie obejmuje 109 pozostałych i ponawia pięć modułów po poprawkach. Wyłączono 12 przypadków zapisujących produkty kafli, w tym 11 używających sesyjnego generatora world.
 - Log fali 20 potwierdza 768 kart kukurydzy w dw678-01. Kafel dopisano do kolejki z oszacowaniem 43 min. Obejrzano ponownie archiwalne PNG High clear i overcast.
 - Następny krok: Get-Content artifacts/codex-gen-integration-s25/pytest-gis-dokonczenie.txt -Tail 30
+
+## codex-gen-integration-s25 · przekazanie po walidacji
+- Dopełnienie 162/162 PASS, w tym trzy poprawione przekroje S8. Z 3849 zebranych testów rozliczono 3837: 3814 PASS, 15 FAIL, 6 SKIP, 2 XFAIL. Wyłączono 12 zapisujących kafle. Testy sześciu gałęzi 194/194, cztery wymagane bramki budżetowe 69/69.
+- Zgłoszenia GIS pozostawione do odbioru opisano w WYNIKI.md. Link S8 wymaga odświeżenia po eksporcie trasy. Redo obejmuje 58 kafli (~22 godz. 46 min WORKING_VALUE), w tym dw678-01. Pozostałe manifesty DW678 do odczytu po odbiorze fali 20.
+- Następny krok lidera po odbiorze fali 20: git merge --no-ff codex-gen-integration-s25; następnie wykonać plan redo Moniek w Data/Plans/d67-etap3/PLAN.md.
