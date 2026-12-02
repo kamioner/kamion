@@ -1334,3 +1334,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-noise-barrier-s25 · próba offline
 - W generatorze wyposażenia uruchomionym w pamięci 128,5 m kaset pełnych zastąpił wariant glazed. Siatki wyświetlane 1130 → 2170 trójkątów, kolizja 130 → 130 z tym samym skrótem geometrii. Obejrzano cztery kadry Blender oraz dwa archiwalne Unity High.
 - Następny krok: odczytać wynik `Get-Content artifacts/codex-noise-barrier-s25/pytest.txt`, skopiować dowody do głównego artifacts. Po scaleniu lider uruchamia `pwsh -File artifacts/codex-noise-barrier-s25/kontrola-lidera.ps1`.
+
+## codex-noise-barrier-s25 · walidacja i przekazanie
+- 83 testy zielone przez wgpy.cmd, w tym cztery bramki budżetowe, ADR 0293 i B-021. Dwa archiwalne PNG High i cztery PNG Blender sprawdzone. Nie wykonywano rebuild ani importu.
+- Następny krok lidera po scaleniu fali 20: `pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\codex-noise-barrier-s25\kontrola-lidera.ps1` — redo i High clear/overcast dla `dw678-01`.
