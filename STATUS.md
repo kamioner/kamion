@@ -1330,3 +1330,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-noise-barrier-s25 · wariant ekranu
 - Potwierdzono brak material i colour w PBF dla OSM 778008190/191. Dodano miejscowy fallback glazed z ciemnym pasem, obsługę zielonej kasety z colour i regresję priorytetu danych OSM.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_screens_0293.py tests/gis/test_putry_b021.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-noise-barrier-s25 · próba offline
+- W generatorze wyposażenia uruchomionym w pamięci 128,5 m kaset pełnych zastąpił wariant glazed. Siatki wyświetlane 1130 → 2170 trójkątów, kolizja 130 → 130 z tym samym skrótem geometrii. Obejrzano cztery kadry Blender oraz dwa archiwalne Unity High.
+- Następny krok: odczytać wynik `Get-Content artifacts/codex-noise-barrier-s25/pytest.txt`, skopiować dowody do głównego artifacts. Po scaleniu lider uruchamia `pwsh -File artifacts/codex-noise-barrier-s25/kontrola-lidera.ps1`.
