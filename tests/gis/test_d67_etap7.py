@@ -149,7 +149,15 @@ def test_pinned_input_inventory_and_masks():
 def test_local_source_bytes():
     if not (REPO / "Data/raw/gugik").is_dir():
         pytest.skip("Lokalny cache GUGiK jest poza repo")
-    regional_inputs(REPO, PLAN)
+    regional_inputs(REPO, PLAN, tiles=NEW)
+    # Chain switches the reopened anchors from historical WFS inventories to offline indexes.
+    regional_inputs(REPO, PLAN, tiles=REOPENED, check_indexes=False)
+    for tile in REOPENED:
+        for product in ("nmt", "orto"):
+            manifest = read(DATA / "SourceManifests" / f"wave-offline-{product}-{tile}.json")
+            planned = {row["godło_1_5000"] for row in rows(PLAN / "arkusze.csv")
+                       if row["region"] == tile and row["produkt"] == product.upper()}
+            assert {file["godlo"] for file in manifest["files"]} == planned
 
 
 def test_merge_keeps_earlier_links_and_is_idempotent():

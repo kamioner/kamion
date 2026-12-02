@@ -1243,3 +1243,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap7-plan-s25 · regresja i odbiór statyczny
 - Powtórzono generator planu na PBF bez budowy kafli. Drogi i długość wariantu A w obu kotwicach zgodne przed/po: 2201,164 m i 1704,163 m. Osiem szwów istniejących pasów po korekcie ma maks. 0,017 m rozjazdu. Obejrzano mapę PNG.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_d67_etap7.py tests/gis/test_region_catalog_0267.py` i publikacja dowodów.
+
+## codex-etap7-plan-s25 · przekazanie
+- 146 celowanych GIS (62/62 budżetowe), dodatkowa kontrola indeksów i katalogu po korekcie 2/2. Sprawdzono rzeczywiste SHA-256 i rozmiar 43/43 plików GUGiK. Potwierdzono kotwice i paczki. Raport i dowody skopiowano do głównego `artifacts/codex-etap7-plan-s25/`.
+- Następny krok lidera: `git diff --stat f9e917d14..codex-etap7-plan-s25`, po integracji `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1` w worktree fali 25.
