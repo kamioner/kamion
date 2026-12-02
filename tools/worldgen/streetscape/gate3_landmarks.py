@@ -385,7 +385,8 @@ def assembly_mesh(parts, post="galv", lower=2.0, *, mount_offset=None, rear_fram
             # u mirrored like props.plate / props.board (seen from +y in Unity, local +x is on the viewer's left)
             UV = [((x0 + (0.5 - x / w) * (x1 - x0)) / W, 1 - (y0 + (0.5 - zz / h) * (y1 - y0)) / H) for x, zz in pts]
             n = len(pts)
-            m.add(mat, V, [(0, k, k + 1) for k in range(1, n - 1)], UV)
+            # Trigonometry at rounded corners can put an atlas-edge coordinate just outside [0, 1].
+            m.add(mat, V, [(0, k, k + 1) for k in range(1, n - 1)], np.clip(UV, 0.0, 1.0))
             inset = 0.94 if rear_frame else 1.0
             Vb = [[plate_x + x * inset, yb, zc + zz * inset] for x, zz in pts]
             m.add(mat, Vb, [(0, k + 1, k) for k in range(1, n - 1)], np.tile(sw["back"], (n, 1)))

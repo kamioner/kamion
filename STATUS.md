@@ -1389,3 +1389,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Pierwsze uruchomienie: 150 zaliczonych, 1 porażka. Test ADR 0125 wykrył 44 trójkąty LOD0 przy limicie 40. U-4a zachowuje R30 i jeden materiał, słupek ma 6 boków w LOD0. Uzupełniono ADR 0125/0279 i pochodzenie lic.
 - Następny krok: powtórzyć pytest komendą z poprzedniego wpisu, potem `blender -b --factory-startup -P artifacts/codex-b001-signs-s25/render_signs.py -- after` po eksporcie porównania.
+
+## codex-b001-signs-s25 · kontrola UV
+
+- Budżet geometrii U-4a przeszedł. Ten sam test wykrył współrzędną UV poniżej zera o około 1e-16 po zaokrągleniu naroży. Dodano ograniczenie do zakresu atlasu.
+- Następny krok: ponowić zestaw pytest z wpisu „generator”, potem wykonać eksport offline i spis kafli.
