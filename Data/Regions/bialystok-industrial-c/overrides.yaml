@@ -700,37 +700,7 @@ overrides:
   # ---------------------------------------------------------------- road furniture after Mapillary (ADR 0069)
   # Mapillary photos (CC BY-SA 4.0, D42, ADR 0065) are references only: positions and forms read off them, no pixels.
   # `mapillary` lists the image ids (Data/raw/mapillary/<region>/manifest.jsonl: author, date, lat/lon, compass).
-  - id: andersa-putry-cantilever-p37
-    kind: sign_gantry
-    form: cantilever
-    column_side: L
-    osm_way: 173956083
-    before_node: n1852129066
-    distance_m: 100.0
-    # ADR 0236 (research R2-081, KartaView 3686129 / 313, 2021-06-23, CC BY-SA 4.0: content only, our own face): the
-    # board on this arm is an E-1 with a crossroads diagram - 8 E67 Warszawa / 65 Ełk above the vertical road, 675
-    # Centrum on the left arm (crossed out with tape in 2021, signed again on the 2024 portal p40: kept), 8 E67
-    # Augustów / 19 Kuźnica PL BY on the right arm. Until now a 5-row list board from the OSM destination tags at the
-    # WORKING_VALUE 0.62 m row (4.6 x 3.3 m). size_m WORKING_VALUE: width as before (2020 frame), height from the
-    # 2.5 : 1 proportion of the R2-068 frame (seen ~35 deg off axis); letters then 173 mm (group V-VI, Tabela 1.9).
-    boards:
-      - lanes: [0, 1]
-        size_m: [4.6, 1.85]
-        style: e1_cross
-        top: [[["8", E67], Warszawa], [["65"], Ełk]]
-        left: [[["675"], Centrum]]
-        right: [[["8", E67], Augustów], [["19"], Kuźnica PL BY]]
-    mapillary: ["995780104564541", "1240467703063612"]
-    r2: [R2-081, R2-068]
-    reason: >-
-      Mapillary 995780104564541 (richlv, 2020-08-15) shows one lattice column in the gore left of the link to Rondo
-      Putry (after the ramp to the viaduct splits off) and a lattice arm over both lanes carrying one direction board
-      (Warszawa / Ełk, Augustów / Kuźnica, Centrum); 1240467703063612 (2018) is taken under the arm. OSM has no
-      gantry; destinations and refs come from the OSM destination / destination:ref tags of the target ways; DK8 /
-      E67 (route relations, not in the road graph) are refs_extra. Station ~18 m after the split (100 m before node
-      1852129066) read off the photos, WORKING_VALUE. The board is our schematic drawing, not the real diagram board.
-    confidence: low
-    verify: station of the column and the board layout on site
+  # B-006: p37 (cantilever B) is historical. Keep the 2024 layout from P7-004, without this arm.
   - id: andersa-putry-portal-p40
     kind: sign_gantry
     osm_way: 173956083

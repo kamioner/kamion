@@ -263,7 +263,7 @@ def test_region_c_board_texts_have_no_brands():
 
 # --------------------------------------------------------------------------------------------- region C overrides
 R2_ENTRIES = {
-    "andersa-putry-e1-advance-gantry": "sign_gantry", "andersa-putry-cantilever-p37": "sign_gantry",
+    "andersa-putry-e1-advance-gantry": "sign_gantry",
     "tysiaclecia-n-putry-e15-right": "gate3_sign", "tysiaclecia-n-putry-e15-left": "gate3_sign",
     "andersa-biezenstwa-e15-right": "gate3_sign", "andersa-biezenstwa-e15-left": "gate3_sign",
 }
@@ -328,8 +328,21 @@ def test_new_gantry_boards_build_from_the_override():
     assert (w, h) == pytest.approx(tuple(bd["size_m"]), abs=0.01)
     ca, cb = (np.asarray(v, float) for v in o["columns_en"])
     assert 12.0 < np.hypot(*(cb - ca)) < 15.0
-    p37 = next(x for x in _overrides() if x["id"] == "andersa-putry-cantilever-p37")["boards"][0]
-    assert p37["style"] == "e1_cross" and SG._rows(p37["top"])[0] == (["8", "E67"], "Warszawa")
+
+
+def test_putry_boards_follow_the_2024_layout():
+    gantries = {o["id"]: o for o in _overrides() if o["kind"] == "sign_gantry"}
+    assert "andersa-putry-cantilever-p37" not in gantries
+    left, right = gantries["andersa-putry-approach-gantry"]["boards"]
+    assert left["lanes"] == [0, 1] and left["arrow"] == "up2"
+    assert right["lanes"] == [2] and right["arrow"] == "up_right"
+    assert right["rows"] == [[["8", "E67"], "Augustów"], [["19"], "Kuźnica PL BY"], [["675"], "Centrum"]]
+    assert "panels" not in right
+    north = gantries["tysiaclecia-s-putry-portal"]["boards"]
+    assert [b["lanes"] for b in north] == [[0], [1], [2]]
+    assert north[1]["arrow"] == "up" and north[1]["rows"] == [[["675"], "Centrum"]]
+    p40 = gantries["andersa-putry-portal-p40"]["boards"]
+    assert len(p40) == 2 and p40[0]["panels"][1] == {"arrow": "left", "rows": [[["675"], "Centrum"]]}
 
 
 # ------------------------------------------------------------------------------------------------ rule E-1 dedupe
@@ -366,11 +379,12 @@ def test_sign_meshes_cost_less_than_before():
     old = {"sign_gantry_14_61_b6": (1008, 480), "sign_gantry_10_72": (1072, 480), "sign_cantilever_L8_86": (528, 240)}
     if any(k not in meta or (meta[k]["tris_lod0"], meta[k]["tris_lod1"]) != v for k, v in old.items()):
         # library rebuilt with ADR 0236 (c-regen2-s23): the prototypes are renamed by their new size, so the comparison
-        # is against the committed library itself - gantry 14 m and 10 m, the 8 m cantilever
+        # is against the committed library itself for the portals
         new = {k: (m["tris_lod0"], m["tris_lod1"]) for k, m in meta.items() if k.startswith(("sign_gantry_", "sign_cantilever_"))}
         assert new["sign_gantry_14_62_b6"] == (792, 208) and new["sign_gantry_10_72"] == (840, 208)
         assert all(a < 1008 and b <= 256 for a, b in new.values()), new
-        assert new["sign_cantilever_L8_72"][0] < 528 and new["sign_cantilever_L8_72"][1] < 240
+        l0, l1, _ = LP.sign_cantilever(8.0, 7.2, mirror=True)
+        assert _tris(l0) < 528 and _tris(l1) < 240
         return
     l0, l1, _ = LP.sign_gantry(14.0, 6.1, 0.6)
     assert (_tris(l0), _tris(l1)) == (792, 208)
@@ -408,6 +422,8 @@ def frame_delta():
                "tysiaclecia-s-putry-e1-portal": ((960, 444), (756, 196)), "tysiaclecia-its-vms-gantry": ((1200, 624), (936, 256)),
                "tysiaclecia-s-putry-portal": ((1040, 504), (816, 216)), "andersa-putry-cantilever-p37": ((528, 240), (412, 108))}
     for gid, (o, n) in old_new.items():
+        if gid == "andersa-putry-cantilever-p37" and gid not in g:
+            continue  # historical ADR 0236 comparison on data regenerated after B-006
         inst.append((P, g[gid]["at"], o, n))
         for _ in g[gid]["boards"]:
             inst.append(("board_OB_x", g[gid]["at"], (28, 28), (28, 4)))

@@ -103,3 +103,11 @@ Tablice regułowe E-2, E-2a i E-1 używają `destination:ref` przed `ref` drogi.
 Na łącznicy generator odczytuje tagi na początku w kierunku ruchu. Początek utworzony przez przecięcie drogi granicą kafla
 nie uruchamia reguły E-2. Dotyczy m.in. tych samych łącznic w `s8-11` i `s8-12` przy węźle Jeżewo.
 Relacja `route=road` stanowi dowód przebiegu drogi w audycie. Treść tablicy ustalają tagi kierunku albo `authored_overrides`.
+
+## Epoka 2024 · B-006
+
+Usunięto override `andersa-putry-cantilever-p37` (wysięgnik B) wraz z jego tablicą i stopą. Klucze zdjęć
+995780104564541 i 1240467703063612 wiążą p37 z obiektem B opisanym w recenzji P7. Kadr P7-004 (2024-07-26,
+Mapillary kino 1019514999852746) wspiera przyjęty układ bez wysięgnika. Dokładna data demontażu pozostaje UNVERIFIED.
+Na bramownicy A zostaje prawa tablica z trzecim wierszem „675 Centrum”, a na portalu N/C osobna tablica „↑ 675 Centrum”
+(G3-P005). Portal p40 na łącznicy zachowuje układ czterech paneli z G3-P001..P004 i nadal zastępuje regułowy E-1.

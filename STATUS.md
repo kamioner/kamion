@@ -1386,3 +1386,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b006-putry-s25
 - Audyt 35aab8df5, ADR 0139/0162/0236 i recenzji P7: bramownica A i portal N/C mają układ z 2024. Wysięgnik B nadal jest aktywny jako `andersa-putry-cantilever-p37` (zgodne klucze zdjęć 2018/2020).
 - Następny krok: `rg -n 'cantilever-p37|drop_rule_diagrams_near_gantries' Data/Regions/bialystok-industrial-c/overrides.yaml tests/gis tools/worldgen`, potem usunąć wpis p37 i sprawdzić wpływ na diagramy regułowe.
+- Usunięto p37 z autorskich danych i dodano regresję dla A, N/C i p40. Archiwalny QA wskazuje, że p37 nie zastępował żadnego diagramu regułowego. Trzy instancje p37 znaleziono w chunku `2_4`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_direction_signs_0236.py tests/gis/test_street_r9.py tests/gis/test_streetscape.py`, następnie Blender A/B.

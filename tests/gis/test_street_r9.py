@@ -99,8 +99,7 @@ def test_tree_groups_are_clumps_not_a_row():
 
 
 def test_generated_qa_street_r9():
-    """After build_world: noise barriers from OSM + BDOT with the authored glazed zones in use, the two Mapillary
-    gantries placed, no stale ADR 0069 overrides."""
+    """After build_world: noise barriers from OSM + BDOT, the authored glazed zones and the p40 portal."""
     p = REGION_DIR / "generated" / "streetscape_qa.json"
     q = json.loads(p.read_text(encoding="utf-8"))
     nb = q["furniture"].get("noise_barriers")
@@ -109,9 +108,8 @@ def test_generated_qa_street_r9():
     assert nb["m_by_style"].get("glazed", 0) > 80 and nb["m_by_style"].get("solid", 0) > 500
     assert nb["zones_stale"] == []
     g = {x["id"]: x for x in q["furniture"]["landmarks"]["gantries"]}
-    assert g["andersa-putry-cantilever-p37"]["form"] == "cantilever"
     assert g["andersa-putry-portal-p40"]["form"] == "portal"
-    rows = [r for b in g["andersa-putry-cantilever-p37"]["boards"] for r in b["rows"]]
+    rows = g["andersa-putry-portal-p40"]["boards"][0]["rows"]
     assert [r[1] for r in rows][:2] == ["Warszawa", "Ełk"]
     assert not [s for s in q["furniture"]["landmarks"]["stale"] if "p37" in s or "p40" in s]
     vg = q.get("vegetation", {}).get("tree_groups", {})
