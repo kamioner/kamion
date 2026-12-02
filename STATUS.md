@@ -1537,3 +1537,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · uzgodnij test zacieków po zmianie Radul
 - Pełny GIS wykrył trzyelementową listę dozwolonych mnożników. Test sprawdza cztery wartości, w tym 1,65 dla radule_lime, i izolację regionu C.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dojlidy_0242.py::test_runoff_strength_is_per_material
+
+## codex-gen-integration2-s25 · potwierdź kontrakt zacieków
+- Ponowienie testu po aktualizacji listy materiałów: 1/1 PASS. Pełny przebieg zarejestrował wcześniejszą wersję asercji.
+- Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30
