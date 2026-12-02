@@ -653,6 +653,8 @@ M = {
     # ADR 0159 after4: reinforced-earth facing panels of the Biezenstwa ramps (bridge_style `wall_mat`): smooth light
     # precast concrete (Mapillary 751431972202262, sunlit: lighter than the split blocks). Colour WORKING_VALUE.
     "ramp_wall_panels": {"color": [0.42, 0.42, 0.40], "rough": 0.85, "texture_set": "concrete_panels_wall", "set_tile": True},
+    "ramp_wall_putry": {"color": [0.36, 0.36, 0.34], "rough": 0.87, "texture_set": "concrete_panels_putry",
+                       "set_tile": True},
     # ADR 0338: cast-in-place retaining walls of road cuttings / cut-and-cover tunnels (roads/tunnels.py WALL_MAT).
     # UV0 = metres (u along, v up from the footing): the set carries dylatacje co 6 m, weep stains, the damp foot
     # band; TEXCOORD_1 = (u m, 1 + m below the wall top) feeds _RUNOFF (zacieki pod krawędzią / pod płytą),

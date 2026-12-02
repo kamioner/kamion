@@ -263,3 +263,9 @@ Not done: an independent visual-critic review (a subagent may not start one); a 
 - PR #38: the review comment is in `artifacts/barriers-0159/pr38-comment.md`, not posted (owner's consent needed).
 - The SW-edge dots "every ~1.4 m" of the first draft of this ADR were a misreading (they are the 2.0 m posts of the
   SW barrier, §2).
+
+### B-024 — lico od strony łącznicy i nasadzenia
+
+Klatki 810525063224609 i 209622370971977 pokazują regularne pionowe spoiny i niskie poziome rzędy prefabrykatów o płytkiej, odciśniętej fakturze. Dla stylu Putry używamy osobnego materiału `ramp_wall_putry`. Powtarzalny moduł 1,50 × 0,55 m i relief to WORKING_VALUE. UV liczone po długości i od wspólnej wysokości utrzymuje poziome spoiny, także gdy teren przy podstawie opada. Na łącznicy widoczny jest pionowy czerwony gzyms, a od góry korona opisana w ADR 0146 i referencjach G3-013/014.
+
+Rząd 13 młodych drzew powstał w `overrides.yaml` na podstawie zdjęć i śladów w ortofoto GUGiK. Pozycje skorygowano do pasa trawy wygenerowanej trasy i przepuszczono przez filtr B-010. Położenie, wielkość, palikowanie i gatunki są WORKING_VALUE.

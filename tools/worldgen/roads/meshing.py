@@ -1006,7 +1006,7 @@ def build_bridge_extras(buf, c, st, P, N, hw, br):
                         vis = layer == "bridge"
                         _strip(buf, layer, mat, (vbot if vis else bot) + off, (vtop if vis else top) + off,
                                c.id + ":ramp_wall", both=False,
-                               v_abs=vis and mat in {"ramp_wall_blocks", "ramp_wall_panels"})
+                               v_abs=vis and mat in {"ramp_wall_blocks", "ramp_wall_putry"})
                         if sgn > 0:
                             buf.parts[-1].T = buf.parts[-1].T[:, [0, 2, 1]]
                     # c-p2-s23 (REVIEW s23 c-p1 P2, g3b_ext34_s1482): where the wall ends beside a rural shoulder the

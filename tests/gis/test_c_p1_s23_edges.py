@@ -165,6 +165,13 @@ def test_ramp_wall_courses_level():
     # v - z is constant over all vertices -> courses level
     d = p.UV[:, 1] - p.V[:, 2]
     assert np.allclose(d, d[0])
+    # If two sections of a tiled precast wall have different lowest ground
+    # levels, the phase of the horizontal joints must still agree.
+    M._strip(buf, "bridge", "ramp_wall_putry", A[:2], B[:2], "x:ramp_wall", both=False, v_abs=True)
+    M._strip(buf, "bridge", "ramp_wall_putry", A[[0, 2]], B[[0, 2]],
+             "x:ramp_wall", both=False, v_abs=True)
+    for wall in buf.parts[-2:]:
+        assert np.allclose(wall.UV[:, 1] - wall.V[:, 2], d[0])
     M._strip(buf, "bridge", "ramp_wall_blocks", A, B, "x:ramp_wall", both=False)
     q = buf.parts[-1]
     assert np.allclose(q.UV[:3, 1], 0.0)                 # default unchanged (v from the foot)
