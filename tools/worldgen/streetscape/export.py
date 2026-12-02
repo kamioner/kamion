@@ -27,6 +27,7 @@ from . import chain_bollards as CB
 from . import field_bales as FB
 from . import furniture_textures as FT
 from . import plot_kit as PKT
+from . import sign_norms as SN
 from .materials import M
 
 REPO = Path(__file__).resolve().parents[3]
@@ -267,7 +268,10 @@ def export(codes, boards, out_dir=None):
         del glb_tris
     data = glb.bytes({"library": "street_props", "frame": "x right, y front, z up (glTF: x=-x, y=z, z=y)"})
     (out_dir / "street_props.glb").write_bytes(data)
-    text = json.dumps({"prototypes": meta, "boards_m": {c: [w, h] for c, (w, h, _) in boards.items()}},
+    type_2 = sorted((set(codes) & SN.FOIL_TYPE_2_FACES)
+                    | {c for c, (_, _, im) in boards.items() if im.info.get("retroreflective_type") == 2})
+    text = json.dumps({"prototypes": meta, "boards_m": {c: [w, h] for c, (w, h, _) in boards.items()},
+                       "retroreflective_type_2": type_2},
                       indent=1, sort_keys=True) + "\n"
     (out_dir / "props_meta.json").write_text(text, encoding="utf-8", newline="\n")
     return meta

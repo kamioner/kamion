@@ -284,6 +284,23 @@ def warning_recommended_m(v_kmh: float) -> tuple[float, float]:
 # --- pkt 2.2.8 (s. 64), 3.2.21 (s. 126), 4.2.12 (s. 170): A-7 / B-20 / C-12 at junctions
 A7_MAX_FROM_JUNCTION_M = {"fast": 50.0, "slow": 25.0}    # v_dop > 60 / other roads
 A7_ADVANCE_T1_RANGE_M = (150.0, 300.0)                   # v_dop > 60: A-7 + T-1 before it (also "Stop" board before B-20)
+FOIL_TYPE_2_FACES = frozenset({"A-7", "B-2", "B-20", "D-6", "D-6a", "D-6b"})  # Tabela 1.2, footnote (*)
+FOIL_TYPE_2_WHITE_RATIO = 250.0 / 70.0  # Tabele 1.5–1.6, white, new faces, alpha 0.20°, beta1 5°
+
+# Tabela 9.7.1, rys. 9.7.1 (s. 487), grupa średnie i małe. All values in mm.
+T1_H_MM, T1_D_MM, T1_C_MM, T1_R_MM, T1_L_MM, T1_G_MM = 250, 132, 10, 30, 49, 65
+
+
+def t1_size_mm(distance: str, *, stop: bool = False) -> tuple[float, int]:
+    """Width from the inscription, the two inner margins and the gap before 'm'."""
+    digits_mm = text_len_gr(distance) * T1_D_MM / GR_PER_D
+    unit_mm = LETTER_W_GR["m"] * T1_D_MM / GR_PER_D
+    text_mm = digits_mm + T1_G_MM + unit_mm
+    # Rys. 2.2.8.2 shows a separate Stop line. Two D-high lines with 3 L margins are WORKING_VALUE.
+    height_mm = 2 * T1_D_MM + 3 * T1_L_MM if stop else T1_H_MM
+    if stop:
+        text_mm = max(text_mm, text_len_gr("Stop") * T1_D_MM / GR_PER_D)
+    return text_mm + 2 * (T1_G_MM + T1_C_MM), height_mm
 B20_MAX_FROM_JUNCTION_BUILT_UP_M = 25.0
 C12_MAX_FROM_JUNCTION_M = 25.0
 D6_MAX_FROM_CROSSING_EDGE_M = 0.5        # pkt 5.2.6 (s. 198); repeated on the left of one-way carriageways

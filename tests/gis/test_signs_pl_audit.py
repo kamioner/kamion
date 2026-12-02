@@ -16,10 +16,13 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
 import pytest
 
 from roads import standards as S
 from streetscape import gate3_landmarks as G3
+from streetscape import props as PP
+from streetscape import sign_norms as SN
 from streetscape import signs as SG
 
 pytestmark = pytest.mark.unit
@@ -161,8 +164,45 @@ def test_gate3_face_dims():
     # D-3/D-6 0,60 m — zgodne z Tabelą 5.1 (str. 173); D-1 przez SIGN_SIZE["diamond"] (przekątna, bok 0,60 m)
     assert G3.FACE_DIM["D-3"][1:] == (0.60, 0.60)
     assert G3.FACE_DIM["D-6"][1:] == (0.60, 0.60)
-    # U-4a 0,75 x 1,35 m: załącznik nr 4 (poza zał. 1) — UNVERIFIED
-    assert G3.FACE_DIM["U-4a"][1:] == (0.75, 1.35)
+
+
+def test_u4a_mesh_and_pattern():
+    # Zał. 4, rys. 2.4.1(a): 600 × 1200, R30, dwa białe groty na czerwonym tle.
+    lod0, lod1, _, im, _, _, _ = G3.assembly_mesh([{"face": "U-4a"}], lower=0.9)
+    for lod in (lod0, lod1):
+        primitive, = lod.out()
+        vertices = primitive["V"][primitive["UV"][:, 0] < 0.94]
+        assert np.ptp(vertices[:, [0, 2]], axis=0) == pytest.approx((0.6, 1.2))
+        assert vertices[:, 2].min() == pytest.approx(0.9)
+        assert not any(np.isclose(np.abs(vertices[:, 0]), 0.3) & np.isclose(vertices[:, 2], 2.1))
+    center = round(0.30 * G3.PX_M)
+    assert [im.getpixel((center, round(h * G3.PX_M))) for h in (0.15, 0.45, 0.75, 1.05)] == [
+        SG.WHITE, SG.RED, SG.WHITE, SG.RED]
+
+
+@pytest.mark.parametrize(("code", "width", "height"), [
+    ("T-1_150", 0.58394, 0.250),
+    ("T-1_200", 0.62310, 0.250),
+    ("T-1S_200", 0.62310, 0.411),
+])
+def test_t1_mesh_matches_the_inscription(code, width, height):
+    _, im = SG.face(code)
+    assert SG.rect_size(code) == pytest.approx((width, height))
+    assert im.height == round(im.width * height / width)
+    assert im.getpixel((im.width // 2, 20))[:3] == SG.YELLOW
+    for lod in PP.plate(code)[:2]:
+        face = next(p for p in lod.out() if p["mat"] == f"sign_{code}")
+        assert np.ptp(face["V"][:, [0, 2]], axis=0) == pytest.approx((width, height))
+
+
+def test_type_2_foil_includes_the_regulated_signs_and_photo_assemblies():
+    assert SN.FOIL_TYPE_2_FACES == {"A-7", "B-2", "B-20", "D-6", "D-6a", "D-6b"}
+    assert SN.FOIL_TYPE_2_WHITE_RATIO == pytest.approx(250 / 70)
+    for faces in (["A-7", "C-12"], ["D-6b", "D-6b-panel"]):
+        im, _, _ = G3.atlas([{"face": face} for face in faces], "galv")
+        assert im.info["retroreflective_type"] == 2
+    im, _, _ = G3.atlas([{"face": "D-3"}], "galv")
+    assert "retroreflective_type" not in im.info
 
 
 def test_direction_boards_return_physical_size():

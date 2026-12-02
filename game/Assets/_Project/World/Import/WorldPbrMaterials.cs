@@ -795,7 +795,10 @@ namespace Game.World.Import
         static void FurnitureSignFronts(RegionImporter.Result r, Dictionary<string, object> settings)
         {
             string meta = WorldLibrary.Resolve(r.Region, "props", "props_meta.json");
-            var prototypes = Obj(Obj(Parse(File.ReadAllText(meta))).Get("prototypes"));
+            var library = Obj(Parse(File.ReadAllText(meta)));
+            var prototypes = Obj(library.Get("prototypes"));
+            var type2 = new HashSet<string>(library.Get("retroreflective_type_2") is List<object> facesType2
+                ? facesType2.OfType<string>() : Enumerable.Empty<string>(), StringComparer.Ordinal);
             var faces = new HashSet<string>(StringComparer.Ordinal);
             foreach (var proto in prototypes.Values)
                 foreach (var material in Arr(Obj(proto).Get("materials")))
@@ -806,13 +809,16 @@ namespace Game.World.Import
             {
                 // An explicitly authored material definition from another domain retains ownership.
                 if (r.MaterialDefs.ContainsKey(name)) continue;
+                string code = name.Substring(5);
+                bool usesType2 = type2.Contains(code);
+                double gain = Num((usesType2 ? settings.Get("type_2_gain") : null) ?? settings.Get("gain"));
                 var face = new Dictionary<string, object> {
                     { "color", new List<object> { 1.0, 1.0, 1.0 } }, { "rough", 0.45 },
-                    { "furniture_sign_face", name.Substring(5) },
-                    { "furniture_sign_retro", new Dictionary<string, object> { { "gain", Num(settings.Get("gain")) } } }
+                    { "furniture_sign_face", code },
+                    { "furniture_sign_retro", new Dictionary<string, object> { { "gain", gain } } }
                 };
                 r.MaterialDefs[name] = face;
-                r.Materials[name] = FurnitureSign(r, name, face, name.Substring(5), $"{r.Dir}/Materials/M_{name}.mat");
+                r.Materials[name] = FurnitureSign(r, name, face, code, $"{r.Dir}/Materials/M_{name}.mat");
             }
         }
 
