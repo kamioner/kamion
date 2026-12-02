@@ -123,12 +123,12 @@ function Test-PreparedAnchor([string]$Id, [switch]$ResumeChain) {
         (Test-WaveStamp "$base.rebuilt-anchor" 'anchor' @($Id))
 }
 
-function Invoke-RegionalPrepare([switch]$CheckAnchorTerrain) {
+function Invoke-RegionalPrepare([switch]$CheckAnchorTerrain, [string[]]$UpdateTiles = @()) {
     $guard = Enter-RegionalWave
     try {
         if ($CheckAnchorTerrain) { Assert-WaveTerrain $anchors }
         Assert-WaveDisk 'prepare'
-        $selected = if ($pilotTiles.Count) { $pilotTiles } else { $tiles }
+        $selected = if ($pilotTiles.Count) { $pilotTiles } else { $tiles + $UpdateTiles }
         foreach ($id in $anchors) {
             if (Test-Path -LiteralPath "$stateDir/tiles/$id.rebuilding-anchor") {
                 throw "Przerwany zapis kotwicy $id. Wznów chain z zapisaną bazą."
@@ -225,6 +225,9 @@ function Invoke-RegionalChain([string[]]$Selected, [bool]$Expand, [switch]$Check
         foreach ($id in $Selected) {
             Assert-WaveDisk 'build_region' $id
             $log = "$evidenceDir/logs/build-$id.log"
+            if ($id -in $anchors) {
+                Set-WaveStamp "$stateDir/tiles/$id.rebuilding-anchor" 'pending'
+            }
             Invoke-WithHeavySlot $waveName $log {
                 Invoke-WaveStep 'build_region' $python @('tools/worldgen/build_region.py','--region',$id,'--offline-index') $log
             }

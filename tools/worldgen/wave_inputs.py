@@ -35,7 +35,13 @@ def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
         if verified[path] != digest or path.stat().st_size != int(record["size_bytes"]):
             raise ValueError(f"Niezgodny cache: {path}")
 
-    for entry in rows(plan / "queue.csv"):
+    entries = rows(plan / "queue.csv")
+    updates = plan / "odswiezane.csv"
+    if updates.is_file():
+        entries += rows(updates)
+    if len({entry["tile"] for entry in entries}) != len(entries):
+        raise ValueError(f"Powtórzony kafel w kolejce lub aktualizacji: {plan}")
+    for entry in entries:
         tile = entry["tile"]
         if tiles and tile not in tiles:
             continue

@@ -99,6 +99,7 @@ def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypat
         4: (8, {"DW676"}),
         5: (17, {"DK8"}),
         6: (21, {"DW670"}),
+        7: (2, {"S19"}),
         8: (23, {"S8"}),
     }
     assert len(rows) == len({row["id"] for row in rows}) == len({row["label"] for row in rows})
