@@ -1315,3 +1315,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_wood_house_p1_s24.py tests/gis/test_rural_outbuildings_props_fix_s24.py`.
 
 - Zapisano trzy wpisy w JSON. Następny krok: `git diff 295fdb62a --check` oraz pełny zestaw bramek GIS.
+
+## codex-b011-roofs-s25 · dowody offline
+
+- Obejrzano arkusze Blender clear i overcast. AF04 i B52F mają tynk oraz dotychczasowe sylwetki dachów. Dom Klattów ma 0 różniących się pikseli w obu porównaniach. Skan 68 wejść budynków wskazał 366 kandydatów w 54 kaflach.
+- Następny krok: `Get-Content artifacts/codex-b011-roofs-s25/pytest.log -Tail 10` po końcowym przebiegu GIS, następnie zapisać `WYNIKI.md` i listę redo.
