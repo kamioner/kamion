@@ -1267,3 +1267,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-licenses-etap-s25 · przekazanie
 - Audyt pokrywa 4502/4502 zasobów, 114 testów licencji i dystrybucji oraz 69 GIS przeszło. Dry-run wariantu B dodał ZIP i notices na fiksturze z aktualnym ekranem, a szkic odbioru zablokował wydanie kodem 3. Dowody i WYNIKI.md skopiowane do artifacts zadania.
 - Następny krok lidera z gotowym #12: `& $py scripts/package-windows.py $b --dry-run`, następnie `& $py scripts/prepare-odbl-review.py $b $d` według docs/owner/ODBL-PRZEGLAD.md.
+
+## codex-preflight-25-27-s25 · rozpoznanie
+- Przeczytano zasady, plany, powiązane ADR-y i preflight 21–24. Na bazie 5c95cd8e4 brakuje overrides.yaml w 46 nowych kaflach; wszystkie mają turn_restrictions.json.
+- Następny krok: `rg -n 'overrides.yaml|turn_restrictions' tools/worldgen tests/gis` i kontrola danych wejściowych oraz zależności fal.
