@@ -1320,3 +1320,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Obejrzano arkusze Blender clear i overcast. AF04 i B52F mają tynk oraz dotychczasowe sylwetki dachów. Dom Klattów ma 0 różniących się pikseli w obu porównaniach. Skan 68 wejść budynków wskazał 366 kandydatów w 54 kaflach.
 - Następny krok: `Get-Content artifacts/codex-b011-roofs-s25/pytest.log -Tail 10` po końcowym przebiegu GIS, następnie zapisać `WYNIKI.md` i listę redo.
+
+## codex-b011-roofs-s25 · przekazanie
+
+- Końcowe testy GIS: 98 przeszło, 1 opcjonalne porównanie atlasu pominięte (`wood_siding/High` nie było zbudowane). Wszystkie cztery bramki budżetowe zielone. Dowody i lista redo w artifacts zadania.
+- Następny krok lidera po fali 20: `Get-Content artifacts/codex-b011-roofs-s25/WYNIKI.md`, następnie kontrolny import i High clear/overcast dla C i Knyszyna pod slotem heavy.
