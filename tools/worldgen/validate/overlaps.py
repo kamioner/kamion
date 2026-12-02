@@ -1,7 +1,9 @@
 """Check 1 (M37): overlaps visible to the driver.
 
-  object_in_carriageway   a sign / lamp / pole / tree / bus stop / crossing whose footprint circle reaches into
-                          the carriageway ribbon of the road graph;
+  object_in_carriageway   an obstacle centred in the road-graph ribbon, or an exported tree trunk centred
+                          in the generated asphalt footprint;
+  tree_source_in_carriageway / tree_source_near_carriageway
+                          a crown centre or mapped tree point near the graph ribbon (source QA);
   object_on_kerb          same object standing in the kerb band just outside the carriageway edge
                           (< kerb_zone_m from the edge, footprint included);
   object_in_object        two distinct ground objects closer than min_obj_separation_m;
@@ -9,12 +11,15 @@
                           building footprint;
   building_in_carriageway a building footprint intersecting a carriageway ribbon by > building_road_area_m2.
 
-Not duplicated with roads/consistency.py: that one tests the generated mesh props against mesh surfaces;
-this one tests the source object positions (OSM/BDOT/ortho + generated route_signs/lamp_rows JSON) against
-the road-graph ribbons, so it catches placement errors before/independently of meshing.
+The source checks use OSM/BDOT/ortho and route_signs/lamp_rows against graph ribbons.
+The optional built-tree check uses exported instance positions and road_carriage.wkt (ADR 0347).
 """
 
 from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
 
 import numpy as np
 import shapely
@@ -69,10 +74,21 @@ def check(w: World) -> list[Finding]:
     # ---- objects vs carriageway / kerb band (only true obstacles; road features excluded).
     # Signed distance s from the carriageway edge: s > 0 = centre inside the carriageway (in the lane),
     # -skrajnia_m < s <= 0 = closer to the edge than the required clearance (on the kerb).
-    for o in _objects(w):
+    objects = _objects(w)
+    for o in objects:
         if o["kind"] not in OBSTACLE_KINDS or union is None:
             continue
         pt = Point(o["e"], o["n"])
+        if o["kind"] == "tree":
+            inside = union.covers(pt)
+            distance = (union.boundary if inside else union).distance(pt)
+            if inside or distance < SKRAJNIA_M:
+                category = "tree_source_in_carriageway" if inside else "tree_source_near_carriageway"
+                findings.append(Finding(category, o["e"], o["n"], o["id"],
+                                        f"tree source point {distance:.2f} m from graph ribbon edge; "
+                                        "placement UNVERIFIED by source data",
+                                        severity="info", extra={"kind": "tree", "evidence": "source_graph"}))
+            continue
         if union.covers(pt):
             s = float(union.boundary.distance(pt))
             findings.append(Finding("object_in_carriageway", o["e"], o["n"], o["id"],
@@ -89,7 +105,7 @@ def check(w: World) -> list[Finding]:
                                         extra={"kind": o["kind"], "dist_to_edge_m": round(abs(s), 2)}))
 
     # ---- objects in each other (true obstacles only)
-    objs = [o for o in _objects(w) if o["kind"] in OBSTACLE_KINDS]
+    objs = [o for o in objects if o["kind"] in OBSTACLE_KINDS]
     if len(objs) > 1:
         circles = [Point(o["e"], o["n"]).buffer(o["r"] + MIN_OBJ_SEPARATION_M) for o in objs]
         otree = shapely.STRtree(circles)
@@ -152,4 +168,35 @@ def check(w: World) -> list[Finding]:
                 findings.append(Finding("building_in_carriageway", c.x, c.y, b["id"],
                                         f"building footprint intersects the carriageway by {hit:.1f} m2",
                                         severity="error", extra={"area_m2": round(hit, 2)}))
+    return findings
+
+
+def check_built_trees(w: World, world_dir: Path) -> list[Finding]:
+    """Test exported trunk centres in plan against the generated asphalt footprint (ADR 0347)."""
+    road = shapely.from_wkt((world_dir / "road_carriage.wkt").read_text(encoding="utf-8"))
+    if road.geom_type not in {"Polygon", "MultiPolygon"} or not road.is_valid:
+        raise ValueError(f"{world_dir}: invalid asphalt footprint")
+    shapely.prepare(road)
+    chunks = w.manifest.get("chunks")
+    if not chunks:
+        raise ValueError(f"{w.region_id}: world manifest has no chunks")
+    findings = []
+    for chunk in chunks:
+        chunk_id = chunk["id"]
+        path = world_dir / f"instances_{chunk_id}.json"
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != chunk["instances"]["sha256"]:
+            raise ValueError(f"{path}: instance export does not match the region manifest")
+        trees = [(i, t) for i, t in enumerate(json.loads(data)["instances"])
+                 if t["p"].startswith("tree_") and t["p"] != "tree_floor"]
+        if not trees:
+            continue
+        points = shapely.points([(t["e"], t["n"]) for _, t in trees])
+        for (i, t), point, inside in zip(trees, points, shapely.contains(road, points)):
+            if inside:
+                depth = road.boundary.distance(point)
+                findings.append(Finding("object_in_carriageway", t["e"], t["n"], f"instance:{chunk_id}:{i}",
+                                        f"tree trunk centre {depth:.2f} m inside generated asphalt in plan",
+                                        severity="error", extra={"kind": "tree", "depth_m": round(depth, 2),
+                                                                 "evidence": "built_instance", "prototype": t["p"]}))
     return findings

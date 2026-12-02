@@ -1,7 +1,7 @@
 """CLI for the world validator (M37).
 
     uv run --project tools/worldgen tools/worldgen/validate/run.py --region bialystok-industrial-c \
-        [--out docs/reports/world-validator/bialystok-industrial-c] [--prev <world_validator.json>]
+        [--out docs/reports/world-validator/bialystok-industrial-c] [--prev <world_validator.json>] [--check-built-trees]
 
 Reads Data/Regions/<region>/** (read-only), writes report.md / report.html / world_validator.json /
 control_cameras.json into --out. Exit code 0 always (it is a report, not a gate); --fail-on-error makes
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from validate import buildings, common, continuity, overlaps, report, signs, terrain  # noqa: E402
 
 
-def run(region_id: str, out_dir: Path, prev_path: Path | None = None) -> dict:
+def run(region_id: str, out_dir: Path, prev_path: Path | None = None, *, check_built_trees: bool = False) -> dict:
     t0 = time.perf_counter()
     w = common.load_world(region_id)
     checks = [
@@ -37,6 +37,12 @@ def run(region_id: str, out_dir: Path, prev_path: Path | None = None) -> dict:
         fs = fn(w)
         per_check[name] = len(fs)
         findings.extend(fs)
+    if check_built_trees:
+        world_dir = common.REPO_ROOT / "Data" / "raw" / "derived" / region_id / "world"
+        fs = overlaps.check_built_trees(w, world_dir)
+        per_check["built_trees"] = len(fs)
+        findings.extend(fs)
+        w.built_tree_check = True
     findings = common.finalize(w, findings)
     runtime_s = time.perf_counter() - t0
 
@@ -64,9 +70,11 @@ def main() -> int:
     ap.add_argument("--out", default=None, help="output dir (default docs/reports/world-validator/<region>)")
     ap.add_argument("--prev", default=None, help="previous world_validator.json for the (b) diff")
     ap.add_argument("--fail-on-error", action="store_true")
+    ap.add_argument("--check-built-trees", action="store_true",
+                    help="check trunk centres against asphalt in the local world export matching the manifest")
     a = ap.parse_args()
     out = Path(a.out) if a.out else common.REPO_ROOT / "docs" / "reports" / "world-validator" / a.region
-    res = run(a.region, out, Path(a.prev) if a.prev else None)
+    res = run(a.region, out, Path(a.prev) if a.prev else None, check_built_trees=a.check_built_trees)
     s = res["summary"]
     print(f"region {a.region}: {s['count']} findings in {res['runtime_s']:.1f} s "
           f"(error {s['by_severity'].get('error', 0)}, warn {s['by_severity'].get('warn', 0)}, "
