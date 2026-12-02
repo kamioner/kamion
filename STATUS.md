@@ -1525,3 +1525,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · zapisz bramki budżetowe i przegląd kadrów
 - 69/69 w czterech bramkach. Obejrzano archiwalne Unity High przed zmianą i przed/po w Blenderze dla Radul w clear i overcast. W pełnym kaflu po imporcie status UNVERIFIED.
 - Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30
+
+## codex-gen-integration2-s25 · zapisz wstępny raport integracji
+- Raport i dowody skopiowano do katalogu zadania. Pełny GIS pracuje na pierwszym planie, ostatni wynik w logu.
+- Następny krok: Get-Content artifacts/codex-gen-integration2-s25/pytest-gis.txt -Tail 30
