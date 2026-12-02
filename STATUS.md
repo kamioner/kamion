@@ -1386,3 +1386,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-black-building-s25 · audyt źródła
 - B-017 zmieniał las 6BC0. Jego render offline importuje chunki i instancje, a pomija GLB pierścienia far-field. W High clear po B-017 sylwetka nadal jest widoczna.
 - Następny krok: `blender -b --factory-startup -P artifacts/codex-black-building-s25/identify.py` — przypisać piksele do prymitywu.
+
+## codex-black-building-s25 · identyfikacja
+- Odtworzono High clear B-017 piksel w piksel (AE 0). Siedem promieni z czarnej bryły trafia w karty `trees_tree_linden_0.lod2`, a żaden w siatkę budynków. Atlas lipy ma poprawne RGB i przezroczystość. W archiwalnym far-field minimum liniowego Y to 0,054372 Low i 0,055079 High.
+- Dodano kontrolę albedo obu GLB. Pytest z czterema zestawami budżetowymi: 97 passed.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-black-building-s25/layers_render.py` — porównać granicę przejść przezroczystych Cycles w obu pogodach.
