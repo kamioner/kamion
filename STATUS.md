@@ -1355,3 +1355,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-mistral-p2-s25 · testy
 - 162/162 PASS z czterema bramkami budżetowymi, navgraph, NMT rdzeń/margines, skośnym szwem i wykopami DW669. Pierwszą próbę Unity przerwano w fazie rozwiązywania pakietów przed importem sceny.
 - Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-mistral-p2-s25/porownanie.py` i ponowienie Unity High dla istniejących danych po uzupełnieniu cache.
+## codex-mistral-p2-s25 · porównanie KRTG i korekta NMT
+- 81/81 KRTG identycznych bajtowo, 26 → 26 sekwencji via-way i 39 → 39 niezmapowanych relacji. Audyt rzeczywistych danych wykrył licznik NumPy nieobsługiwany przez zapis JSON. Zmieniono go na `int` i objęto testem zapisu `terrain.json`.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-mistral-p2-s25/porownanie.py nmt overrides` i ponowne testy GIS/navgraph.

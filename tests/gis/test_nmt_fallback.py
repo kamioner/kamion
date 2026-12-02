@@ -26,6 +26,7 @@ def test_nmt_fallback_counts_core_and_margin_separately(tmp_path, monkeypatch, m
     assert meta["missing_samples"] == 0
     assert meta["nmt_fallback"] == {"source_manifest": "fallback", "samples": 1,
                                     "margin_samples": margin, "margin_m": margin}
+    build_region.write_json(tmp_path / "terrain.json", meta)
     expected = np.full((3, 3), 100)
     expected[-1, 0] = 120
     np.testing.assert_array_equal(heights, expected)

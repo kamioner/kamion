@@ -101,9 +101,9 @@ def build_terrain(region, out_dir: Path, raw_dir: Path, nmt_id: str, margin: int
         for record, path in zip(load_manifest(fallback_nmt_id)["files"], fallback_paths):
             if not path.is_file() or sha256_of(path) != record["sha256"]:
                 raise ValueError(f"NMT fallback missing or SHA-256 mismatch: {path}")
-        core_valid_before = np.count_nonzero(np.isfinite(core))
+        core_valid_before = int(np.count_nonzero(np.isfinite(core)))
         source_fills = terrain.fill_nmt_from_sheets(z, bounds, fallback_paths)
-        core_fills = np.count_nonzero(np.isfinite(core)) - core_valid_before
+        core_fills = int(np.count_nonzero(np.isfinite(core))) - core_valid_before
     if margin:
         fills = terrain.repair_nmt(z, bounds, {f["godlo"] for f in files}, road_footprints)
     z = core
