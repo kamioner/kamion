@@ -288,12 +288,16 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         bank = CT.plane_sampler(original, hf.x0, hf.y1)
         surface = CT.plane_sampler(np.where(mask, zjoin, original), hf.x0, hf.y1)
         cutting_lin = FU.Lin(w.buf, surface)
-        wall_lines = [cutting_lin.dens(line, 1.0) for i, line in FU.retaining_lines(src, origin)
-                      if i in wall_ids and line.length > 1.0]
+        matched_walls = [(i, line) for i, line in FU.retaining_lines(src, origin)
+                         if i in wall_ids and line.length > 1.0]
+        wall_lines = [cutting_lin.dens(line, 1.0) for _, line in matched_walls]
         if wall_lines:
             zc = CT.grade_wall_toes(original, hf, wall_lines, mask | bmask | deck_mask | site_mask | wkeep, surface)
         rep["road_cutting"] = {"wall_lines": len(wall_lines), "paved_parts": sorted(path_grades),
                                "terrain_nodes_lowered": int((zc < original - 0.001).sum())}
+        unmatched_ways = sorted(wall_ids.difference(i for i, _ in matched_walls))
+        if unmatched_ways:
+            rep["road_cutting"]["unmatched_ways"] = unmatched_ways
 
     # The cycle-path batter toe follows the finished ground mesh, while the pavement follows pz.
     occupied = shapely.union_all([surface_outline, bpoly]) if any(p["mat"] in PV.CYCLE_EDGED for p in paved) else None

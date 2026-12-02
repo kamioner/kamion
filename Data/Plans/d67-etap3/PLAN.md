@@ -76,7 +76,7 @@ try {
 }
 ```
 
-W `terrain.json` sprawdzić `missing_samples = 0` i `nmt_fallback.samples = 979`. Porównać PNG przed/po w High clear i overcast, następnie odebrać pierwszy szew pilota:
+W `terrain.json` sprawdzić `missing_samples = 0` i `nmt_fallback.samples = 979` dla rdzenia. `nmt_fallback.margin_samples` podaje osobno wypełnienia z arkuszy 2025 poza rdzeniem. Porównać PNG przed/po w High clear i overcast, następnie odebrać pierwszy szew pilota:
 
 ```powershell
 Invoke-WaveStep 'prepare' pwsh @('-File',"$wave/prepare.ps1",'-Wave20Accepted') $log

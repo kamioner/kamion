@@ -1349,3 +1349,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-mistral-p2-s25 · rozpoznanie
 - Przeczytano przegląd i ADR 0150, 0319, 0275 oraz 0033. P2-2 potwierdzone: 2/2 pliki NMT zgodne z SHA-256 manifestu, oba katalogi są junctionami. Raport P3-7 jest w Git.
 - Następny krok `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-mistral-p2-s25` i import istniejących produktów DW669-Wiadukt do porównania High clear/overcast przed poprawkami.
+## codex-mistral-p2-s25 · poprawki
+- Dodano budżet DFS per relacja, liczniki rdzenia i marginesu NMT, diagnostykę brakujących wayów wykopu, OR sekcji dla skośnych szwów oraz deduplikację raportu (po 4 → 1). Dodano testy regresji i uzupełniono kontrakty.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests tests/gis/test_nmt_fallback.py tests/gis/test_seam_shear_knw.py tests/gis/test_dw669_cuttings.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
