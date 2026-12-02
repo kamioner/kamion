@@ -1263,3 +1263,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-licenses-etap-s25 · szerszy audyt
 - Pełny przebieg wykrył sześć ilustracji właściciela bez wpisu. Dodano ich udokumentowane pochodzenie i podpis źródeł pod kadrami fali 19. Ponowne zliczenie skryptem daje 249 manifestów, w tym 166 offline, oraz 630 wierszy cache.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/licenses/tests tests/dist` oraz dry-run pakowania z migawką.
+
+## codex-licenses-etap-s25 · przekazanie
+- Audyt pokrywa 4502/4502 zasobów, 114 testów licencji i dystrybucji oraz 69 GIS przeszło. Dry-run wariantu B dodał ZIP i notices na fiksturze z aktualnym ekranem, a szkic odbioru zablokował wydanie kodem 3. Dowody i WYNIKI.md skopiowane do artifacts zadania.
+- Następny krok lidera z gotowym #12: `& $py scripts/package-windows.py $b --dry-run`, następnie `& $py scripts/prepare-odbl-review.py $b $d` według docs/owner/ODBL-PRZEGLAD.md.
