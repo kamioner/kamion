@@ -1251,3 +1251,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-redo-runner-s25 · przekazanie
 - Dodano audyt i przygotowanie kotwicy NMT Moniek, KRTG i instrukcję lidera. Dry-run obu kafli, parser PowerShell i porównanie pełnych planów 2–4 torów przeszły. Dowody w `artifacts/codex-redo-runner-s25/WYNIKI.md`.
 - Następny krok lidera po odebraniu fali 20: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -Base <pełny-SHA> -RunId w21-redo -Lanes 3`.
+
+## codex-licenses-etap-s25 · rozpoznanie
+- Ustalono, że notices powstają z zasobu gry, a wariant B wiąże archiwum z kopią Assets danego buildu. Wskazanie ZIP w zasobie rozjechało się z filtrem paczki testowej.
+- Następny krok: `Import-Csv Data/Plans/d67-etap1/cache.csv | Group-Object manifest` i porównanie cache, paczek powiatowych oraz wejść worldgen z manifestami.
