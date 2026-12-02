@@ -283,6 +283,26 @@ def concrete_panels_wall(n=1024):
     return _finish("concrete_panels_wall", c, lum, h, rough, tone, joint)
 
 
+def concrete_panels_putry(n=1024):
+    """ADR 0159 / B-024: aligned shallow precast courses with a lightly moulded face."""
+    pw, ph = 1.5, 0.55  # WORKING_VALUE, estimated against the screen in 810525 / 209622
+    ny = 4 * round(n * ph / (4 * pw))  # divisible by every texture tier's downsample factor
+    c = Ctx(n, ny, 2 * pw, 2 * ph, seed=240)
+    X, Y = c.xy()
+    u, v = X % pw, (c.Ly - Y) % ph
+    d = np.minimum(np.minimum(u, pw - u), np.minimum(v, ph - v))
+    joint = sstep(0.012, 0.005, d)
+    arris = sstep(0.026, 0.012, d) * (1 - joint)
+    panel = np.floor(X / pw).astype(int) + 2 * np.floor((c.Ly - Y) / ph).astype(int)
+    tone = hash01(panel, 1)
+    relief = noise(c, 2, 0.04, 0.22, beta=1.1)
+    grain = noise(c, 1, c.px * 2, 0.012, beta=0.4)
+    lum = (1 + 0.08 * (tone - 0.5) + 0.06 * relief + 0.02 * grain)
+    lum = lum * (1 - 0.09 * arris) * (1 - joint) + joint * 0.42
+    h = (0.0014 * relief + 0.0002 * grain) * (1 - joint) - 0.005 * joint - 0.001 * arris
+    return _finish("concrete_panels_putry", c, lum, h, 0.87 + 0.06 * joint, tone, joint)
+
+
 def retaining_wall_cast(n=2048):
     """ADR 0338: cast-in-place reinforced-concrete retaining wall of a road cutting (mur oporowy żelbetowy,
     roads/tunnels.py WALL_MAT; critic s24 build #5 pkt 8: the ~150 m of the DK8 cutting under rondo Szymańskiego
@@ -992,6 +1012,8 @@ FACADE_SETS = {
         note="Split-face concrete blocks 1.0 x 0.5 m, half-bond, dark recessed joints (ramp retaining walls, ADR 0159)."),
     "concrete_panels_wall": dict(fn=concrete_panels_wall, tile_m=[3.0, 3.0], slots=["ramp_wall_panels"],
         note="Precast facing panels 1.5 x 1.5 m in columns shifted by half a panel, open joints (Biezenstwa ramp walls, ADR 0159)."),
+    "concrete_panels_putry": dict(fn=concrete_panels_putry, tile_m=[3.0, 1.1], slots=["ramp_wall_putry"],
+        note="Putry ramp: aligned 1.5 x 0.55 m courses with a shallow moulded concrete face (B-024, WORKING_VALUE)."),
     "retaining_wall_cast": dict(fn=retaining_wall_cast, tile_m=[12.0, 8.0], slots=["retaining_wall"],
         note="ADR 0338: cast-in-place cutting retaining wall (roads/tunnels.py): dylatacje every 6 m, weep-hole stains, "
              "damp foot band, formwork seams + tie holes, chips. Tile 12 x 8 m; run-off streaks from the top come from "

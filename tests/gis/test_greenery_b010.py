@@ -7,9 +7,10 @@ from streetscape import plantings, vegetation
 
 
 @pytest.mark.unit
-def test_staked_trees_are_filtered_before_meshing():
+@pytest.mark.parametrize("model, stake_vertices", [("staked", 120), ("sapling", 0)])
+def test_roadside_saplings_are_filtered_before_meshing(model, stake_vertices):
     rows = [[e, 0, 3.2, 1.8, "maple"] for e in (0, 5, 10, 15, 20)]
-    spec = {"id": "test", "kind": "tree_groups", "form": "kit", "crown_model": "staked",
+    spec = {"id": "test", "kind": "tree_groups", "form": "kit", "crown_model": model,
             "crown_base_m": 1.65, "points_en": rows}
     report = {}
     plan = plantings.plan_staked_trees(
@@ -25,16 +26,18 @@ def test_staked_trees_are_filtered_before_meshing():
     buf = meshing.MeshBuf()
     qa = plantings.authored_trees(buf, plan, lambda p: 100 + 0.1 * (p[0] - 20), report)
     assert qa["trees"] == 1
-    assert qa["tris_high"] > qa["tris_low"] > 70
+    assert qa["tris_high"] > qa["tris_low"] > 0
     assert {p.mat for p in buf.parts} == {"plot_kit"}
     wood = plantings.PLT.PK.SWATCH["wood_grey"]
     for part in buf.parts:
         stake = part.V[np.all(np.isclose(part.UV, wood), axis=1)]
         # Six wooden boxes: three footings and three braces. Each footing
         # penetrates the local sloped surface, and the braces stay level.
-        assert len(stake) == 120
-        assert np.count_nonzero(stake[:, 2] < 100) == 24
-        assert stake[:, 2].max() == pytest.approx(101.65)
+        assert len(stake) == stake_vertices
+        if stake_vertices:
+            assert qa["tris_low"] > 70
+            assert np.count_nonzero(stake[:, 2] < 100) == 24
+            assert stake[:, 2].max() == pytest.approx(101.65)
 
 
 @pytest.mark.unit
