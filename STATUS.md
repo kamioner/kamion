@@ -1327,3 +1327,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration-s25 · przekroje szwów S8
 - Odtworzono trzy przekroje szwów w pamięci. Pas dzielący wiejski i odsunięcie krawędzi 7,225 / 5,475 / 5,475 m są identyczne po obu stronach. Uaktualniono wartości referencyjne bez osłabiania kontroli równości.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave19_seams_s25.py tests/gis/test_s8_loop.py
+
+## codex-gen-integration-s25 · wznowienie GIS i fala 20
+- JUnit urwanego przebiegu zawiera 3728 wykonanych przypadków. Dopełnienie obejmuje 109 pozostałych i ponawia pięć modułów po poprawkach. Wyłączono 12 przypadków zapisujących produkty kafli, w tym 11 używających sesyjnego generatora world.
+- Log fali 20 potwierdza 768 kart kukurydzy w dw678-01. Kafel dopisano do kolejki z oszacowaniem 43 min. Obejrzano ponownie archiwalne PNG High clear i overcast.
+- Następny krok: Get-Content artifacts/codex-gen-integration-s25/pytest-gis-dokonczenie.txt -Tail 30
