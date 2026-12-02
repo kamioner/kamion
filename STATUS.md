@@ -1251,3 +1251,19 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-redo-runner-s25 · przekazanie
 - Dodano audyt i przygotowanie kotwicy NMT Moniek, KRTG i instrukcję lidera. Dry-run obu kafli, parser PowerShell i porównanie pełnych planów 2–4 torów przeszły. Dowody w `artifacts/codex-redo-runner-s25/WYNIKI.md`.
 - Następny krok lidera po odebraniu fali 20: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -Base <pełny-SHA> -RunId w21-redo -Lanes 3`.
+
+## codex-licenses-etap-s25 · rozpoznanie
+- Ustalono, że notices powstają z zasobu gry, a wariant B wiąże archiwum z kopią Assets danego buildu. Wskazanie ZIP w zasobie rozjechało się z filtrem paczki testowej.
+- Następny krok: `Import-Csv Data/Plans/d67-etap1/cache.csv | Group-Object manifest` i porównanie cache, paczek powiatowych oraz wejść worldgen z manifestami.
+
+## codex-licenses-etap-s25 · rejestr i pakowanie
+- Indeks etapów obejmuje 248 manifestów, w tym przypięte źródła offline, dane powiatowe, PRG i NMPT. Zaktualizowano ekran, źródła Radul i instrukcję ODbL. Sprawdzono SHA-256 lokalnego PBF oraz bbox i czas replikacji z nagłówka.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/licenses/tests tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz `package-windows.py --dry-run` na fiksturze z migawką.
+
+## codex-licenses-etap-s25 · szerszy audyt
+- Pełny przebieg wykrył sześć ilustracji właściciela bez wpisu. Dodano ich udokumentowane pochodzenie i podpis źródeł pod kadrami fali 19. Ponowne zliczenie skryptem daje 249 manifestów, w tym 166 offline, oraz 630 wierszy cache.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/licenses/tests tests/dist` oraz dry-run pakowania z migawką.
+
+## codex-licenses-etap-s25 · przekazanie
+- Audyt pokrywa 4502/4502 zasobów, 114 testów licencji i dystrybucji oraz 69 GIS przeszło. Dry-run wariantu B dodał ZIP i notices na fiksturze z aktualnym ekranem, a szkic odbioru zablokował wydanie kodem 3. Dowody i WYNIKI.md skopiowane do artifacts zadania.
+- Następny krok lidera z gotowym #12: `& $py scripts/package-windows.py $b --dry-run`, następnie `& $py scripts/prepare-odbl-review.py $b $d` według docs/owner/ODBL-PRZEGLAD.md.

@@ -1,7 +1,8 @@
-# Przegląd ODbL przed wydaniem wersji nr 11
+# Przegląd ODbL przed wydaniem Windows
 
-Wydanie `kamion-0.1.0-11a8220e84-regions`
+Wariant B decyzji właściciela z 29.11.2026 umieszcza `kamion-nav-odbl.zip` obok EXE. Każdy build przechodzi osobny odbiór. Dla #12 sprawdź wersję obejmującą bazę `d67-full` i etapy 1–2. [Zakres #12](BUILD-12.md) · [Manifesty i atrybucje etapów](../LICENSES-ETAPY.md)
 
+- Wydanie __________
 - Osoba odbierająca __________
 - Data __________
 - Decyzja __________
@@ -12,9 +13,10 @@ Wydanie `kamion-0.1.0-11a8220e84-regions`
 Uruchom poniższe polecenia w PowerShellu z katalogu roboczego tej gałęzi. Do każdej próby wybierz nowy katalog wynikowy. Skrypt sprawdza, czy pliki gotowej gry odpowiadają zapisanej kopii zasobów (`Assets`), i odtwarza ofertę udostępnienia danych tym samym kodem, który przygotowuje paczkę Windows.
 
 ```powershell
-$b = '../regen-wave-18-s25/artifacts/win/kamion-0.1.0-11a8220e84-regions'
-$d = 'artifacts/codex-odbl-review-prep-s25/odbior'
+$b = '<katalog bieżącego buildu z Kamion.exe i odbl-assets>'
+$d = 'artifacts/build12-s25/odbl-odbior'
 $py = 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
+& $py scripts/package-windows.py $b --dry-run
 & $py scripts/prepare-odbl-review.py $b $d
 ```
 
@@ -22,8 +24,8 @@ $py = 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 
 - [ ] Otwórz końcową paczkę Windows. W katalogu obok gry znajdź `kamion-nav-odbl.zip` i `THIRD_PARTY_NOTICES.txt`. Porównaj oba pliki z kopiami z katalogu odbioru (PowerShell: `Get-FileHash <plik>`). Pole `odblZipSha256` zawiera sumę kontrolną archiwum nawigacji. Pole `contentSha256` zawiera sumę kontrolną danych gry zapisaną w `build-id.json`.
 - [ ] Otwórz archiwum nawigacji. Sprawdź manifest, opis formatów, tekst licencji ODbL i wykaz plików. Dla regionów tego wydania sprawdź drogi, obrysy OSM, trasę startową, grafy KRTG i JSON. Oceń też zależności grafów, pozostałe warstwy świata i trasę zapisaną w scenie (`WorldRoute`). Zapisz, dlaczego oferta obejmuje cały wymagany zakres. To podstawa pola `derivativeScopeReviewed`.
-- [ ] Otwórz plik `THIRD_PARTY_NOTICES.txt` oraz ekran **Informacje** w uruchomionej grze w wersji nr 11. Zapisz identyfikator wersji i zrób zrzut ekranu. W obu miejscach odszukaj „© OpenStreetMap contributors”, ODbL 1.0, odsyłacz do licencji i nazwę dołączonego archiwum. Sprawdź czytelność i możliwość odnalezienia pliku według tej informacji.
-- [ ] W obu miejscach sprawdź pełną nazwę Głównego Urzędu Geodezji i Kartografii, Geoportal oraz wskazanie NMT, ortofotomapy i BDOT10k. Przy modelach LoD1/LoD2 sprawdź CC BY 4.0, adres licencji i opis przetworzenia.
+- [ ] Otwórz plik `THIRD_PARTY_NOTICES.txt` oraz ekran **Informacje** w uruchomionej grze. Zapisz identyfikator wersji i zrób zrzut ekranu. W obu miejscach odszukaj „© OpenStreetMap contributors”, ODbL 1.0, źródło wycinka, odsyłacz do licencji i nazwę dołączonego archiwum. Sprawdź czytelność i możliwość odnalezienia pliku według tej informacji.
+- [ ] W obu miejscach sprawdź pełną nazwę Głównego Urzędu Geodezji i Kartografii, Geoportal oraz wskazanie NMT, ortofotomapy, BDOT10k i PRG. Przy modelach LoD1/LoD2 sprawdź CC BY 4.0, adres licencji i opis przetworzenia.
 - [ ] **R-P1-1**. W manifeście KNAV sprawdź źródła rekordów. Eksport zachowuje rekordy OSM i rekordy mieszane, a pomija obrysy pochodzące wyłącznie z BDOT10k. Ustal i zapisz podstawę udostępnienia mieszanych danych OSM/GUGiK w tej bazie oraz wnioski dla KRTG, scen i LoD. Samo bezpłatne pobranie danych GUGiK nie rozstrzyga warunków dalszego udostępnienia. Dopóki ocena jest otwarta, pozostaw `mixedDataReviewed` na `false`.
 - [ ] Sprawdź z perspektywy odbiorcy, czy może bezpłatnie i bez ograniczeń pobrać dokładnie to archiwum. Jeśli dostęp do paczki jest ograniczony, sprawdź osobną możliwość bezpłatnego pobrania, sumę kontrolną pobranego pliku i odsyłacz w informacjach o wydaniu. Zapisz sposób dostępu jako podstawę `freeUnrestrictedAccess`.
 

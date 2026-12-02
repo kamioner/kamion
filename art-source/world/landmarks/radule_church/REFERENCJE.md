@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Obrys BDOT10k `2C9A9AB4-4564-0F0D-E053-CA2BA8C04DCD` | GUGiK, powiat 2002, wersja 2024-09-23, `PL.PZGiK.335.BDOT10k.2002__OT_BUBD_A.gpkg` | Dane otwarte GUGiK, zasady w `docs/LICENSES.md` | Identyfikator, 1 107,01 m² i kotwica w centroidzie |
 | LoD2, 2017, `2002_N-34-106-D-a-1-4.gml` | GUGiK, `Data/SourceManifests/gugik-lod2-2017-2002.json` | CC BY 4.0 | Lokalne powierzchnie względem podstawy modelu. Najniższa połać 6,00 m, kalenica główna 20,75 m, latarnia 24,68 m |
-| LoD1, 2024 i NMT 2025 | GUGiK, `2002_lod1_2024.zip`, `83184_1736193_N-34-106-D-a-1-4.asc` | Dane otwarte GUGiK | Wariant bazowy 12,03 m, osadzenie kontrolne na NMT |
+| LoD1, 2024 i NMT 2025 | GUGiK, `2002_lod1_2024.zip`, `83184_1736193_N-34-106-D-a-1-4.asc` | LoD1: CC BY 4.0. NMT: dane otwarte GUGiK | Wariant bazowy 12,03 m, osadzenie kontrolne na NMT |
 | Ortofoto RGB, 2024, 0,25 m | GUGiK, `81425_1380337_N-34-106-D-a-1-4.tif` z zestawu D67 etap 1 | Dane otwarte GUGiK | Jasnoszary dach, sześcioboczna latarnia z rozchylonymi narożami, położenie otwartej dzwonnicy przy północno-zachodnim narożu |
 | [Radule kościół.JPG](https://commons.wikimedia.org/wiki/File:Radule_ko%C5%9Bci%C3%B3%C5%82.JPG) | Robert Wielgórski, 2014-05-17 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Dzwonnica, krzyż między zwężającymi się żebrami, trzy wąskie otwory od drogi. Miniatura dowodowa pomniejszona i z zachowaniem tej licencji |
 | [8017 February 2022 in Podlaskie Voivodeship.jpg](https://commons.wikimedia.org/wiki/File:8017_February_2022_in_Podlaskie_Voivodeship.jpg) | Rakoon, 2022-02-15 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Dzwonnica i korona latarni od wschodu. Miniatura Commons 960 px |

@@ -22,11 +22,21 @@ Każde pobrane źródło danych, zasób graficzny, dźwięk, czcionka i narzędz
 
 ## GUGiK (Główny Urząd Geodezji i Kartografii)
 
-S8 Jeżewo – Zambrów, etap 8. Manifesty [NMT 2025](../Data/SourceManifests/gugik-nmt-2025-d67-etap8.json), [ortofoto RGB 2024](../Data/SourceManifests/gugik-orto-2024-rgb-0p25-d67-etap8.json) i [zachodniego wycinka PRG](../Data/SourceManifests/gugik-prg-powiaty-s8.json) podają źródła, atrybucję i SHA-256. Paczki BDOT10k, LoD1 2024 i LoD2 2017 z powiatów 2002, 2007, 2013 i 2014 mają osobne manifesty. Surowe pliki są poza gitem, a ortofoto służy wyłącznie do referencji i QA. [Spis plików etapu 8](../Data/Plans/d67-etap8/cache.csv)
+### Etapy D67 1–9
 
-DW676, etap 4: manifesty [NMT 2025](../Data/SourceManifests/gugik-nmt-2025-d67-etap4.json) i [ortofoto RGB 2024](../Data/SourceManifests/gugik-orto-2024-rgb-0p25-d67-etap4.json) zawierają adresy źródłowe, daty, SHA-256, podstawę udostępnienia oraz atrybucję GUGiK dla 28 arkuszy. Ortofoto służy do referencji i QA.
+[Rejestr manifestów i atrybucji etapów 1–9](LICENSES-ETAPY.md) wiąże NMT i ortofoto z arkuszami, BDOT10k i LoD1/LoD2 z kodami TERYT oraz PRG z doborem paczek. NMT jest przetwarzany na teren, ortofoto służy do pomiarów i QA, a dane LoD są przetwarzane na modele i parametry zabudowy. Wpis CC BY 4.0 dla LoD zachowuje warunki przypiętych manifestów. Strona Geoportalu opisuje możliwość dowolnego wykorzystania modeli. [Geoportal – modele 3D budynków](https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/)
 
-DK19 Wasilków – Sokółka, etap 9. [Cache etapu](../Data/Plans/d67-etap9/cache.csv) wskazuje źródła i SHA-256 NMT, ortofoto oraz paczek BDOT10k, LoD1 i LoD2. Obowiązują warunki i atrybucja z przypiętych manifestów. Ortofoto służy do referencji i QA. [Manifest uzupełnienia PRG](../Data/SourceManifests/gugik-prg-d67-etap9.json) zawiera adres usługi oraz SHA-256 odpowiedzi WFS i wycinka granic używanego do doboru paczek.
+PRG dostarcza granice do selekcji powiatów. W etapie 3 uwzględniono wycinek Grajewo 22–23, w etapie 8 zachodnie uzupełnienie, a w etapie 9 uzupełnienie przy Sokółce. NMPT z etapu 6 jest źródłem pomiarów przygotowawczych. [Geoportal – Państwowy Rejestr Granic](https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/)
+
+Źródłem OSM etapów 1–9 jest przypięty PBF Geofabrik z 8.11.2026 (czas replikacji z nagłówka 21:21 UTC). Bbox nagłówka PBF w kolejności W, S, E, N to `(21.58465, 52.27112, 24.31467, 55.08646)`. Okno ekstrakcji worldgen w tej samej kolejności, w WGS84, to `(22.19, 52.96, 23.65, 53.66)`. Atrybucja „© OpenStreetMap contributors”, ODbL 1.0. [Manifest PBF](../Data/SourceManifests/osm-geofabrik-podlaskie.json) · [Konfiguracja ekstrakcji](../tools/worldgen/osm_extract.py) · [Licencja ODbL](https://opendatacommons.org/licenses/odbl/1-0/)
+
+Build #12 obejmuje etapy 1 i 2 oraz bazę `d67-full`. `THIRD_PARTY_NOTICES.txt` jest generowany z tekstu ekranu „Informacje” w migawce buildu. Wariant B decyzji właściciela z 29.11.2026 umieszcza `kamion-nav-odbl.zip` obok EXE. Zakres bazy pochodnej, dane mieszane i warunki dostępu podlegają odbiorowi dla hashy konkretnego wydania. [Zakres #12](owner/BUILD-12.md) · [Odbiór ODbL](owner/ODBL-PRZEGLAD.md)
+
+| Materiał dla właściciela | Pochodzenie i atrybucja |
+|---|---|
+| `docs/owner/nowe-drogi.png` | Projektowy schemat obwiedni kafli z grafu regionów i kolejek etapów 1–6. Generator `artifacts/codex-owner-roads-doc-s25/mapa.py`. |
+| `docs/owner/kolejne-drogi.png` | Mapa etapów 7–9 z planów i lokalnego PBF. © OpenStreetMap contributors, ODbL 1.0, podpis na mapie. Generator `Data/Plans/d67-etap7-propozycje/mapa.py`. |
+| `docs/owner/stan-01-12/dw669-starosielce.png`, `docs/owner/stan-01-12/dw669-wiadukt.png`, `docs/owner/stan-01-12/dw671-jezewo.png`, `docs/owner/stan-01-12/s8-zachod.png` | Kadry kontrolne projektu z fali 19. Wykorzystują dane © OpenStreetMap contributors (ODbL 1.0) oraz dane Głównego Urzędu Geodezji i Kartografii (Geoportal). [Atrybucja przy kadrach](owner/STAN-01-12.md) |
 
 Zbiory pobrane 2026-11-09 przez `tools/worldgen/ingest.py --region bialystok-industrial-c`. Surowe pliki leżą w `Data/raw/gugik/` (poza gitem). Pełna lista plików z SHA256, datą pobrania, arkuszem i datą aktualności jest w manifestach. Tabela nie powtarza SHA256 plików, bo są ich dziesiątki: autorytatywne są manifesty JSON. Dostępność i źródła zasad licencyjnych: `docs/map-decisions.md` (sekcja „Dane GUGiK”).
 
@@ -489,7 +499,7 @@ Jedno źródło = jeden wiersz; szczegóły (URL, SHA256, autorzy per plik) w se
 | 20 | Katalogi producentów, sklepy, prasa, artykuły naukowe (m.in. Ebben, ENEA, EMKA, portale) | © właścicieli; użyte tylko fakty, plików nie pobrano | nie (fakty) | wymiary, gatunki, wysokości kominów | pośrednio (liczby) | research/g7-street-greenery/manifest.csv (G7-S01…S12); docs/LICENSES.md:349-351; ADR 0280 §4 (karty 2 producentów naczep: rozstaw sworzeń–tridem, rozstaw osi — tylko liczby, w repo bez marek, URL w ADR; PDF-y poza repo) |
 | 21 | Zdjęcia wklejone przez właściciela w czacie (UM Białystok, stocki) | © autorów | — | tylko opis obserwacji; plików brak | nie | docs/refs/owner-aerials-2026-11-10.md:3 |
 | 22 | Poly Haven (skany, HDRI nieba, skóra, gałązki) | CC0 1.0 | nie (podajemy dobrowolnie) | nawierzchnie, fasady, meble, kora, igły, niebo, skóra kabiny | **tak** (przetworzone) | docs/LICENSES.md:80-100, :179, :185-186, :262, :301-305, :309; art-source/world/cc0/cc0_manifest.json |
-| 23 | ambientCG | CC0 1.0 | nie | dopuszczony (D40), **nieużyty** | nie | docs/LICENSES.md:82 |
+| 23 | ambientCG | CC0 1.0 | nie | dopuszczony (D40), brak pozycji w `cc0_manifest.json` | nie | [Licencja ambientCG](https://docs.ambientcg.com/license/) |
 | 24 | Fab — Quixel Megascans (19 pozycji) | Fab Standard License (pełny EULA `LEGAL_REVIEW_REQUIRED`) | nie | krawężniki, kratki, trawa, krzewy, kora, kamienie (import lokalny, poza gitem) | **tak, jeśli** pliki lokalne są obecne przy buildzie (publiczny klon buduje bez nich) | docs/LICENSES.md:203-258; Data/SourceManifests/fab-megascans-2026-11-10.json |
 | 25 | ElevenLabs Sound Effects v3 (konto właściciela, plan płatny) | ToS ElevenLabs: plan płatny = użytek komercyjny; Service-Specific Terms SFX `UNVERIFIED` | nie | pętle silnika, pneumatyka, opony, turbo | **tak** | docs/LICENSES.md:123-133 |
 | 26 | Synteza dźwięku własna (numpy/scipy) | własna | nie | silnik, SFX, warstwy, sygnał zegarów | **tak** | docs/LICENSES.md:110-121, :131, :134-135 |
@@ -860,7 +870,7 @@ Tylko dane tekstowe (JSON/MD/CSV), bez obrazów i bez nazw marek (funkcje obiekt
 
 ### Kościół w Radulach (s8-09)
 
-Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 4.0. Zdjęcia Commons autorstwa Roberta Wielgórskiego (CC BY-SA 3.0) oraz Rakoona (CC0 1.0) i ortofoto GUGiK służą do porównania formy. Model używa istniejących materiałów świata `plaster` i `trapezoid_sheet`. Autorzy zdjęć, licencje i identyfikatory źródeł są w [rejestrze Radul](../art-source/world/landmarks/radule_church/REFERENCJE.md).
+Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 4.0. Zdjęcia Commons autorstwa Roberta Wielgórskiego (CC BY-SA 3.0) oraz Rakoona (CC0 1.0) i ortofoto GUGiK służą do porównania formy i barw. Projektowe warianty PBR `radule_lime` i `radule_ochre` używają zestawu `plaster` ze skanu `painted_plaster_wall`, a `radule_sheet` używa generowanego zestawu `trapezoid_sheet` ze skanem `corrugated_iron_03`. Oba skany są z Poly Haven na CC0 1.0. `radule_patina` i `radule_lantern_glass` mają własne parametry materiału. [Rejestr referencji Radul](../art-source/world/landmarks/radule_church/REFERENCJE.md) · [Definicje materiałów](../tools/worldgen/streetscape/materials.py) · [Generator zestawów](../art-source/world/materials/_src/sets_scan.py)
 
 ### Kościół Trójcy Przenajświętszej i Plac Niepodległości w Grajewie (dk65-grajewo-23)
 

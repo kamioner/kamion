@@ -205,9 +205,14 @@ def test_notices_from_attributions(tmp_path):
 
 def test_real_notices_render_and_have_core_attributions():
     text = pw.render_notices()
-    for must in ("OpenStreetMap", "ODbL", "Główny Urząd Geodezji i Kartografii", "SIL Open Font License", "Apache License"):
+    for must in ("OpenStreetMap", "ODbL", "Główny Urząd Geodezji i Kartografii", "SIL Open Font License", "Apache License",
+                 "Państwowy Rejestr Granic", "Geofabrik z 8 listopada 2026 r.", "Cobblestone 03", "Cobblestone Floor 08",
+                 "Kościół w Radulach", pw.ODBL_ZIP):
         assert must in text, must
     assert "UNVERIFIED" not in text  # '#' comment lines stay out of the shipped notices
+    internal = pw.render_notices(offer=False)
+    assert pw.ODBL_ZIP not in internal
+    assert pw.odbl.ATTRIBUTION in internal
 
 
 def test_release_mode_blocks_on_open_licence_items(tmp_path):
@@ -242,7 +247,8 @@ def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, a
     resources = snapshot / pw.ABOUT_RESOURCES.relative_to(pw.REPO / "game/Assets")
     attribution = resources / "About/attributions.txt"
     attribution.parent.mkdir(parents=True)
-    attribution.write_text(f"== OpenStreetMap\n{pw.odbl.ATTRIBUTION}\n{pw.odbl.LICENSE_URL}\n\n{pw.ODBL_OFFER}"
+    offer = f"Baza nawigacji (ODbL 1.0) jest dostępna w dołączonym pliku {pw.ODBL_ZIP}."
+    attribution.write_text(f"== OpenStreetMap\n{pw.odbl.ATTRIBUTION}\n{pw.odbl.LICENSE_URL}\n\n{offer}"
                            f"\n\n== GUGiK\n{pw.odbl.BDOT_ATTRIBUTION}\n", encoding="utf-8")
     entries = pw.postbuild.data_manifest(b)
     stamp = snapshot.parent / pw.postbuild.ODBL_PLAYER_HASH
@@ -270,7 +276,7 @@ def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, a
     with zipfile.ZipFile(out / (zname(b) + ".zip")) as player:
         root = zname(b) + "/"
         assert not any(p.startswith(root + pw.postbuild.ODBL_ASSETS) for p in player.namelist())
-        assert pw.ODBL_OFFER in player.read(root + "THIRD_PARTY_NOTICES.txt").decode("utf-8-sig")
+        assert offer in player.read(root + "THIRD_PARTY_NOTICES.txt").decode("utf-8-sig")
         assert player.namelist().count(root + pw.ODBL_ZIP) == 1
         assert player.read(root + pw.ODBL_ZIP) == archive
         assert receipt["odblZipSha256"] in player.read(root + "SHA256SUMS.txt").decode("ascii")
