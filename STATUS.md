@@ -1302,3 +1302,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce-s25 · przekazanie
 - Końcowy kod: 69/69 bramek wymaganych i 3/3 testy świerka. Visual-critic potwierdził PASS offline dla High. Low zachowuje efekt skrzyżowania kart z bliska. WYNIKI.md, PNG i lista 68 kafli skopiowane, SHA-256 kopii zgodne.
 - Następny krok lidera po fali 20: `pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b018-spruce-s25\render-kontrolny.ps1 -Faza przed -Dowody C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b018-spruce-s25`, potem przebudowa i import C według WYNIKI.md oraz powtórzenie z `-Faza po`.
+
+## codex-b018-spruce2-s25 · rozpoznanie
+- Baza rundy 1 to 283205d58. Oryginał generatora i atlasu są zgodne z main 92013967a. Worktree nie ma zaimportowanego WorldC.
+- Następny krok: `rg -n 'def spruce|def _spruce_slot' tools/worldgen/streetscape` i zmiana geometrii oraz obu pól atlasu.
