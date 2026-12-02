@@ -1285,3 +1285,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok lidera po rozwiązaniu strict KRTG i przeniesieniu uzupełnień do worktree fali 25: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`. Odbiór etapu 7 odblokowuje falę 26.
 
 - Dowód WhatIf zapisany z wyjścia procesu PowerShell. Kontrola logu: 11/11 faz. Następny krok lidera po poprawce strict KRTG: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`.
+
+## codex-b012-markings-s25 · audyt
+- P-12/P-13/P-14 mają wymiary z zał. 2. P-6 figuruje w tabeli ADR 0279, lecz nie powstaje jako oznakowanie. P-3a/P-3b/P-5 nie mają obsługi generatora.
+- Następny krok: `Get-Content tools/worldgen/roads/through_lines.py` i dodanie wymiarowanych wzorów dla jawnych `painted_line`.
