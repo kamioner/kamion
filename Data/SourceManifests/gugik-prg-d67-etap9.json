@@ -1,0 +1,25 @@
+{
+  "id": "gugik-prg-d67-etap9",
+  "product": "PRG",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries",
+  "request": {
+    "SERVICE": "WFS",
+    "VERSION": "2.0.0",
+    "REQUEST": "GetFeature",
+    "TYPENAMES": "ms:A02_Granice_powiatow",
+    "SRSNAME": "EPSG:2180",
+    "BBOX": "618647.0,800000.0,629095.0,802675.0,urn:ogc:def:crs:EPSG::2180"
+  },
+  "source_response_sha256": "bf2b3d306b7b212c5eb2633a4357ca2b49b2baea603e09333785819eb9cab765",
+  "source_response_local_path": "Data/raw/gugik/gugik-prg-d67-etap9/PRG.xml",
+  "crs": "EPSG:2180",
+  "license": "GUGiK open data (jak gugik-prg-powiaty.json)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii",
+  "files": [
+    {
+      "local_path": "Data/Admin/powiaty_prg_d67_etap9.geojson",
+      "sha256": "b85bfadfc9635410775ea28ffc10c9efa9bf730f89e03e08a0967025493a68aa",
+      "size_bytes": 421
+    }
+  ]
+}

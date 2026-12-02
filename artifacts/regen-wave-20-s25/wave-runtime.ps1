@@ -356,7 +356,7 @@ function Invoke-RegionalFinal([bool]$VisualAccepted) {
         $catalog = "$waveRoot/game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json"
         $catalogBytes = [IO.File]::ReadAllBytes($catalog)
         $accepted = (Get-Content -LiteralPath $catalog -Raw | ConvertFrom-Json).regions.stage
-        $stages = @(($accepted + $dependencyStages + $stage) | Where-Object { $_ -in (1..6) } | Sort-Object -Unique)
+        $stages = @(($accepted + $dependencyStages + $stage) | Where-Object { $_ -gt 0 } | Sort-Object -Unique)
         $stagedLinks = "$staging/route_links.json"
         $stagedGraph = "$staging/tile_graph.json"
         Invoke-WaveStep 'linki tras' $python @('-m','tools.worldgen.streaming.route_links','--out',$stagedLinks) $log
