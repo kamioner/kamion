@@ -1215,3 +1215,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-tiles-check-s25 · dane dwóch kierunków
 - Odtworzono błąd final bez korytarza. Dodano dwie trasy, 17 linków, 7 punktów drugiej jezdni i usunięto 3 via powodujące nawroty lub objazd. Pomiar surowych łączeń wykazał 3,625 m na powrocie dw678-04 → 03.
 - Następny krok: wyeksportuj route_start dla dw678-01, dw678-11, dw678-13 skryptem scripts/export-route.py i uruchom tools.worldgen.streaming.route_links --out artifacts/codex-w20-tiles-check-s25/after-route-links.json przez wgpy.cmd.
+
+## codex-w20-tiles-check-s25 · eksport i testy
+- Po zmianie 84/84 testy planu i budżetów. Długości wyeksportowanych tras dw678-01 3275,62→2104,10 m, dw678-11 963,86→320,86 m, dw678-13 1299,05→794,13 m. Preflight PBF z sąsiadami 16/16, graf kafli zbudowany offline.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m tools.worldgen.wave_corridors --links artifacts/codex-w20-tiles-check-s25/after-route-links.json --stages 1 2 oraz odczytaj artifacts/codex-w20-tiles-check-s25/seams.json.
