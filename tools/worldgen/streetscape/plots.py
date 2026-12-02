@@ -1663,22 +1663,32 @@ def spruce(kit, p, z, h, key, *, close=True):
 
 
 def _spruce_skirt(kit, p, z, h, radius, yaw, sprite):
-    """Five kinked silhouette panels around the crown in 20 triangles."""
+    """Closed crown envelope and four radial needle fringes, in 20 triangles."""
     u0, u1, v0, v1 = PK.sprite(sprite)
-    for i in range(5):
-        a = yaw + i * math.tau / 5
-        verts, uv, colors = [], [], []
-        for f, turn, depth, width in ((0.0, -0.22, 0.56, 1.03), (0.46, 0.20, 0.36, 0.97), (1.0, 0.0, 0.0, 0.64)):
-            out = np.array([math.cos(a + turn), math.sin(a + turn)])
-            side = np.array([-out[1], out[0]])
-            center = p + radius * depth * out
-            wing = radius * width * side
-            verts.extend([[*(center - wing), z + h * f], [*(center + wing), z + h * f]])
-            v = v0 + (v1 - v0) * f
-            uv.extend([(u1, v), (u0, v)] if i % 2 else [(u0, v), (u1, v)])
-            colors.extend([_fol([*(out - 0.65 * side), 0.84], 0.85),
-                           _fol([*(out + 0.65 * side), 0.84], 0.85)])
-        kit.tris(verts, uv, [(0, 1, 3), (0, 3, 2), (2, 3, 5), (2, 5, 4)], colors)
+    verts, uv, colors = [], [], []
+    for height, reach in ((0.0, 0.55), (1.0, 0.012)):
+        for i in range(7):
+            corner = i % 6
+            a = yaw + corner * math.tau / 6
+            out = np.array([math.cos(a), math.sin(a)])
+            verts.append([*(p + out * radius * reach), z + h * height])
+            uv.append((u0 + (u1 - u0) * i / 6, v0 + (v1 - v0) * height))
+            colors.append(_fol([*out, 0.64 + 0.42 * height], 0.72 + 0.22 * height))
+    faces = [(i, i + 1, i + 8) for i in range(6)] + [(i, i + 8, i + 7) for i in range(6)]
+    kit.tris(verts, uv, faces, colors)
+
+    u0, u1, v0, v1 = PK.spruce_fringe_uv(sprite)
+    for i, (turn, reach) in enumerate(((0.28, 1.0), (1.76, 0.93), (3.15, 0.98), (4.88, 0.90))):
+        a = yaw + turn
+        out = np.array([math.cos(a), math.sin(a)])
+        side = np.array([-out[1], out[0]])
+        root = p + radius * (0.14 * out + 0.08 * side)
+        rim = p + radius * reach * out
+        upper_rim = p + radius * reach * (0.92 * out - 0.14 * side)
+        near = _fol([*out, 0.8], 0.70)
+        tip = _fol([*out, 0.8], 0.95)
+        kit.quad([[*root, z], [*rim, z + 0.035 * (i % 2)], [*upper_rim, z + h], [*p, z + h]],
+                 [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], [near, tip, tip, near])
 
 
 def _spruce_twig(kit, uv, root, tip, wing, normal, occ, knee=None):
@@ -1738,7 +1748,7 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
             if level == 0:
                 tip[2] = z + 0.024 + 0.044 * hfloat(seed, "hem")
             roll = hfloat(seed, "roll") - 0.5
-            wing = length * 0.24 * (side + roll * up)
+            wing = length * 0.21 * (side + roll * up)
             _spruce_twig(kit, uv, root, tip, wing, out + up, 0.64, knee)
             if hanging:
                 hanging -= 1
@@ -1748,16 +1758,16 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
                 end[2] = max(z + 0.022, end[2])
                 wing = min(0.16 * length, 0.38 * pitch) * (up + 0.20 * handed * side)
                 _spruce_twig(kit, uv, fork, end, wing, out + 0.42 * up, 0.81)
-        # Upright, overlapping needles occupy the interior of each tier.
+        # Downward, overlapping sprays occupy the interior of each tier.
         # Their roots are staggered so the inner foliage has no common card axis.
         for i in range(inner_count):
             a = rotation + 0.64 + i * math.tau / inner_count
             out = np.array([math.cos(a), math.sin(a), 0.0])
             side = np.array([-out[1], out[0], 0.0])
             shift = 0.25 * pitch * (hfloat(key, "inner", level, i) - 0.5)
-            foot = bole + 0.12 * reach * out + max(0.0, height - 0.66 * pitch + shift) * up
-            apex = bole + 0.66 * reach * out + min(h * 0.982, height + 1.24 * pitch + shift) * up
-            _spruce_twig(kit, uv, foot, apex, 0.43 * reach * side, out + 0.60 * up, 0.64)
+            foot = bole + 0.10 * reach * out + min(h * 0.965, height + 0.87 * pitch + shift) * up
+            end = bole + 0.56 * reach * out + max(0.07, height - 0.37 * pitch + shift) * up
+            _spruce_twig(kit, uv, foot, end, 0.37 * reach * side, out + 0.60 * up, 0.64)
 
     for i in range(2):
         a = yaw + i * math.pi / 2

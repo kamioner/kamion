@@ -1314,3 +1314,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce2-s25 · spódnica w pełnej skali
 - Audyt siatki wykrył podniesioną spódnicę wysokich drzew. Zakotwiczono końcówki najniższego okółka nad gruntem i rozszerzono regresję do wysokości 2,5–16,5 m. Atlas zmienia 134 671 pikseli w dwóch polach. Uzupełniono ADR i pochodzenie tekstur.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b018-spruce2-s25/test-b018.ps1` po ukończeniu renderu kontrolnego oraz powtórzenie ujęć końcowej geometrii.
+
+## codex-b018-spruce2-s25 · pierwsze rendery Unity
+- Macierz 48 kadrów w scenie testowej wykazała dobrą sylwetkę High, ale wariant Low z ciągłą osłoną był zbyt płaski z 3 m. Unity zapisało QualitySettings, który cofnięto po renderze.
+- Następny krok: `rg -n 'def _spruce_skirt|def _spruce_boughs' tools/worldgen/streetscape/plots.py` i próba pięciu częściowo nachodzących pasm Low.

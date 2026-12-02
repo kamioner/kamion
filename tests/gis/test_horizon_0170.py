@@ -58,17 +58,19 @@ def test_spruce_lite_keeps_its_budget_and_lowers_the_skirt():
     h = 9.0
     kit = PLT.Kit()
     PLT.spruce(kit, np.array([0.0, 0.0]), 0.0, h, "k")
-    V, _, T, C = kit.out(low=True)
+    V, UV, T, C = kit.out(low=True)
     assert len(T) == 20
     foliage = C[:, 3] > 0.5
     assert foliage.sum() == 30
     assert V[foliage, 2].min() == 0.0 and V[foliage, 2].max() == pytest.approx(h)
-    occ = np.linalg.norm(C[foliage, :3].reshape(5, 3, 2, 3) * 2 - 1, axis=3)
-    assert np.allclose(occ, 0.85)
-    for vertices, layer in zip(kit.V, kit.L):
-        if layer == "only":
-            assert np.linalg.matrix_rank(vertices[1:] - vertices[0]) == 3
-            assert np.linalg.norm(vertices[:2, :2].mean(axis=0)) > 0.1
+    assert np.linalg.norm(V[:, :2], axis=1).max() <= PLT._spruce_radius(h) + 1e-9
+    rings = V[:14].reshape(2, 7, 3)
+    np.testing.assert_array_equal(rings[:, 0], rings[:, -1])
+    np.testing.assert_array_equal(C[:14:7], C[6:14:7])
+    assert np.all(UV[:14:7, 0] < UV[6:14:7, 0])
+    radius = np.linalg.norm(rings[..., :2], axis=2)
+    assert np.all(radius[0] > radius[1])
+    assert [len(t) for t, layer in zip(kit.T, kit.L) if layer == "only"] == [12, 2, 2, 2, 2]
 
 
 @pytest.mark.parametrize(("h", "whorls"), ((2.5, 5), (6.0, 11), (10.0, 18), (16.5, 30)))
