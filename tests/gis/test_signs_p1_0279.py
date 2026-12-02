@@ -143,7 +143,6 @@ def _arm_station(j, part):
 def test_p12_with_b20_not_p13():
     """(3) highway=stop near the junction: B-20 on the minor approach (furniture) -> P-12 (zał. 1 pkt 3.2.21,
     zał. 2 pkt 4.2.3), one continuous 0.50 m line; without the stop node the same approach keeps P-13."""
-    from roads import standards as S
     stop = [{"kind": "highway=stop", "e": 0.0, "n": -12.0, "osm_node": 7}]
     juncs, buf, rep = _mark(_junction_net(), stop)
     assert juncs[0].stop
@@ -151,10 +150,20 @@ def test_p12_with_b20_not_p13():
     assert len(p12) == 1 and not _parts(buf, "P-13")
     v = p12[0].V
     depth = np.ptp(v[:, 1])                                 # minor road runs north-south: depth along n
-    assert depth == pytest.approx(S.P12_W, abs=1e-6)
+    assert depth == pytest.approx(0.50, abs=1e-6)
     assert np.ptp(v[:, 0]) > 2.0                            # across the inbound lane(s)
     juncs, buf, _ = _mark(_junction_net(), [])
-    assert not juncs[0].stop and not _parts(buf, "P-12") and len(_parts(buf, "P-13")) >= 1
+    triangles = _parts(buf, "P-13")
+    assert not juncs[0].stop and not _parts(buf, "P-12") and len(triangles) >= 2
+    spans = []
+    for tri in triangles:
+        x, y = tri.V[np.unique(tri.T), :2].T
+        assert np.ptp(x) == pytest.approx(0.50)
+        assert np.ptp(y) == pytest.approx(0.70)
+        assert x[y.argmin()] == pytest.approx((x.min() + x.max()) / 2)
+        spans.append((x.min(), x.max()))
+    spans.sort()
+    assert np.subtract([start for start, _ in spans[1:]], [end for _, end in spans[:-1]]) == pytest.approx(0.25)
 
 
 @pytest.mark.parametrize("main_lanes,overhead", [(2, False), (4, True)])
@@ -170,8 +179,13 @@ def test_p14_before_signal_2m_side_8m_overhead(main_lanes, overhead):
     p14 = _parts(buf, "P-14")
     assert p14
     seen = set()
+    spans_by_chain = {}
     for p in p14:
         a, d = _arm_station(j, p)
+        stations, offsets = np.array([a.chain.line.project(v) for v in p.V[:, :2]]).T
+        assert np.ptp(stations) == pytest.approx(0.50)
+        assert np.ptp(offsets) == pytest.approx(0.75)
+        spans_by_chain.setdefault(a.chain.id, []).append((offsets.min(), offsets.max()))
         i = j.arms.index(a)
         post = j.trims[i] + S.SIGNAL_AFTER_TRIM
         sec = a.chain.section(float(a.s(post)), net.sec_list)
@@ -182,6 +196,10 @@ def test_p14_before_signal_2m_side_8m_overhead(main_lanes, overhead):
         assert d >= need - 0.05, (a.chain.id, d, need)
         seen.add((a.chain.id, ov))
     assert any(ov is overhead for _, ov in seen)
+    for spans in spans_by_chain.values():
+        spans.sort()
+        assert len(spans) >= 2
+        assert np.subtract([start for start, _ in spans[1:]], [end for _, end in spans[:-1]]) == pytest.approx(0.25)
 
 
 # ------------------------------------------------------------------------------------------------ (4) OSM tags

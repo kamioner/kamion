@@ -114,14 +114,14 @@ def _bezier(pa, ta, pb, tb):
     return (1 - u) ** 3 * pa + 3 * (1 - u) ** 2 * u * p1 + 3 * (1 - u) * u ** 2 * p2 + u ** 3 * pb
 
 
-def _emit(buf, top, Q, w, src, zref, uv1x=0.5, exposure=0.0):
+def _emit(buf, top, Q, w, src, zref, uv1x=0.5, exposure=0.0, *, offset=0.0):
     """Ribbon of width w along polyline Q (n, 2), draped; segments with a vertex off the carriageway are dropped."""
     if len(Q) < 2:
         return 0
     d = np.gradient(Q, axis=0)
     d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-9)[:, None]
     nrm = np.column_stack([-d[:, 1], d[:, 0]])
-    A, B = Q - nrm * (w / 2), Q + nrm * (w / 2)
+    A, B = Q + nrm * (offset - w / 2), Q + nrm * (offset + w / 2)
     za, zb = top.z(A, zref), top.z(B, zref)
     ok = np.isfinite(za) & np.isfinite(zb)
     s = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(Q, axis=0).T))])
@@ -147,15 +147,16 @@ def _resample(Q, s0, s1):
     return np.column_stack([np.interp(u, s, Q[:, 0]), np.interp(u, s, Q[:, 1])])
 
 
-def _line(buf, top, Q, w, pattern, src, zref):
+def _line(buf, top, Q, w, pattern, src, zref, *, offset=0.0, full_dashes=False):
     total = float(np.sum(np.hypot(*np.diff(Q, axis=0).T)))
     if pattern is None:
-        return _emit(buf, top, Q, w, src, zref)
+        return _emit(buf, top, Q, w, src, zref, offset=offset)
     dash, gap = pattern
     n = 0
     s = gap / 2
-    while s < total - 0.2:
-        n += _emit(buf, top, _resample(Q, s, min(s + dash, total)), w, src, zref)
+    last_start = total - dash + 1e-6 if full_dashes else total - 0.2
+    while s < last_start:
+        n += _emit(buf, top, _resample(Q, s, min(s + dash, total)), w, src, zref, offset=offset)
         s += dash + gap
     return n
 

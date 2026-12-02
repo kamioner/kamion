@@ -1289,3 +1289,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b012-markings-s25 · audyt
 - P-12/P-13/P-14 mają wymiary z zał. 2. P-6 figuruje w tabeli ADR 0279, lecz nie powstaje jako oznakowanie. P-3a/P-3b/P-5 nie mają obsługi generatora.
 - Następny krok: `Get-Content tools/worldgen/roads/through_lines.py` i dodanie wymiarowanych wzorów dla jawnych `painted_line`.
+
+## codex-b012-markings-s25 · generator i geometria
+- `painted_line` obsługuje P-3a/P-3b/P-5/P-6. P-14 w trybie autorskim zachowuje pełne prostokąty na końcu. Testy mierzą siatkę oznakowania podłużnego i poprzecznego.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_markings_pl_standards.py tests/gis/test_signs_p1_0279.py tests/gis/test_signs_audit_0279.py tests/gis/test_roundabout_0274.py tests/gis/test_lane_edges.py` i sprawdzenie bramek budżetu.
