@@ -64,3 +64,14 @@ No change in `signs.py`, `signs_route.py`, `fab_details.py`; `signs.square / d1 
 
 `artifacts/gate3-signs/` : `baseline/` and `after/` (renders, `stats-*.txt`, sheets), `STATUS.md`.
 Tests: `tests/gis/test_gate3_landmarks.py`.
+
+## B-001 · aktualizacja U-4a i folii
+
+U-4a ma 600 × 1200 mm, naroża R30 i dwa białe groty na czerwonym tle. Geometria mieści się w limicie
+40 trójkątów LOD0 dzięki sześciokątnemu przekrojowi słupka. Zapis przy Andersa nadal opisuje historyczny
+obiekt o niepewnym oznaczeniu. Dolna krawędź pozostaje 0,90 m nad wyspą jako `UNVERIFIED`. Dla instalacji
+U-4a przepis przewiduje 0,50 m nad jezdnią. [Dz.U. 2019 poz. 2311, zał. 4, pkt 2.4 i rys. 2.4.1(a)](https://www.gov.pl/attachment/6bb9e6f2-e41a-4e48-8b99-596ed78ae7ad#page=300)
+
+Eksport oznacza materiał atlasu jako typ 2, jeśli zawiera A-7, B-2, B-20, D-6, D-6a lub D-6b.
+Importer stosuje jedną nastawę odblasku dla wspólnego materiału, w tym dla pozostałych lic i próbek atlasu.
+Zachowuje to jeden materiał na zestaw. Odbiór nocny opisano w ADR 0279.

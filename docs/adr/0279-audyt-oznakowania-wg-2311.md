@@ -4,6 +4,20 @@ Raport z pełną tabelą i listą zadań dla lidera: `docs/reports/SIGNS-AUDIT-2
 Powiązane: ADR 0236 (znaki E, `sign_norms.py`), 0268 (dojazdy do przejazdów), 0217 (urządzenia przejazdów), research R1
 (`research/cloud2/traffic-signs-catalog`).
 
+## B-001 · tabliczki i folia typu 2
+
+- T-1 przy średnim A-7 ma wysokość 250 mm. Szerokość wynika z wymiarów liter i cyfr, odstępu 65 mm przed jednostką,
+  dwóch marginesów po 65 mm oraz dwóch krawędzi po 10 mm. Żółte lico i odstęp przed jednostką odtworzono z rysunków.
+  Układ dwuwierszowy tabliczki wyprzedzającej B-20 pochodzi z rys. 2.2.8.2. Jej wysokość 411 mm to
+  `WORKING_VALUE` (dwa wiersze po 132 mm i trzy odstępy po 49 mm). Kroje glifów nadal bazują na DejaVu Sans Bold.
+  [Zał. 1, tab. 9.7.1 i rys. 9.7.1](https://www.gov.pl/attachment/9a372081-6a9b-4843-9a39-8b38da07436d#page=487)
+- Eksport `props_meta.json` przekazuje importerowi wymagania typu 2 dla sześciu kodów z przypisu (*) tabeli 1.2
+  i dla atlasów, które je zawierają. Dla tej grupy zastosowano współczynnik obrazu `800 × 250/70` jako
+  `WORKING_VALUE`, z proporcji minimów białego lica pod jednym kątem pomiarowym. Pozostałe materiały
+  korzystają z wcześniejszej nastawy 800. Odbiór nocny w Unity ma sprawdzić czytelność, także dla atlasów
+  mieszanych B-022. Dobór materiału wg klasy i położenia pozostałych znaków pozostaje poza tym przeliczeniem.
+  [Zał. 1, tab. 1.2 oraz 1.5–1.6](https://eli.gov.pl/api/acts/DU/2019/2311/text/O/D20192311-c1.pdf#page=10)
+
 ## Źródła (przeczytane 2026-11-16, PDF z API ELI; strony = strona pliku PDF)
 | Akt | Plik | sha256 | Zakres użyty |
 |---|---|---|---|

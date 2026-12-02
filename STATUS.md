@@ -1384,3 +1384,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Wdrożono U-4a wg rys. 2.4.1(a), szerokość T-1 z napisu, żółte lico i dwuwierszowe Stop. Eksport biblioteki podaje klasyfikację obowiązkowej folii typu 2 importowi, z osobną nastawą nocną WORKING_VALUE.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_signs_pl_audit.py tests/gis/test_b022_signs.py tests/gis/test_gate3_landmarks.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b001-signs-s25 · korekta budżetu U-4a
+
+- Pierwsze uruchomienie: 150 zaliczonych, 1 porażka. Test ADR 0125 wykrył 44 trójkąty LOD0 przy limicie 40. U-4a zachowuje R30 i jeden materiał, słupek ma 6 boków w LOD0. Uzupełniono ADR 0125/0279 i pochodzenie lic.
+- Następny krok: powtórzyć pytest komendą z poprzedniego wpisu, potem `blender -b --factory-startup -P artifacts/codex-b001-signs-s25/render_signs.py -- after` po eksporcie porównania.

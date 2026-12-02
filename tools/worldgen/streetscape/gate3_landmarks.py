@@ -355,7 +355,9 @@ def assembly_mesh(parts, post="galv", lower=2.0, *, mount_offset=None, rear_fram
     yf = 0.015 if mounted else r + 0.012 + 0.025
     yb = yf - 0.025
     out = []
-    for seg in (8, 4):
+    # U-4a trades two sides of the short post for rounded corners on the face and back (ADR 0125's 40-tri budget).
+    post_segments = (6, 4) if any(cell[3] == "rounded_rect" for cell in cells) else (8, 4)
+    for seg in post_segments:
         m = PP.Mesh()
         pm = PP.Mesh()
         if mounted:
