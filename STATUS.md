@@ -1247,3 +1247,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-etap7-plan-s25 · przekazanie
 - 146 celowanych GIS (62/62 budżetowe), dodatkowa kontrola indeksów i katalogu po korekcie 2/2. Sprawdzono rzeczywiste SHA-256 i rozmiar 43/43 plików GUGiK. Potwierdzono kotwice i paczki. Raport i dowody skopiowano do głównego `artifacts/codex-etap7-plan-s25/`.
 - Następny krok lidera: `git diff --stat f9e917d14..codex-etap7-plan-s25`, po integracji `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1` w worktree fali 25.
+
+## codex-etap7-plan-s25 · dodatkowa regresja istniejących tras
+- Starszy przebieg: 181 PASS, 2 FAIL. Zmienione oczekiwanie katalogu przeszło powtórkę. Pozostały FAIL na istniejącym szwie etapu 1 S8 08 → 07 (2,452 m w pionie, próg 0,1 m). Kafle, linki i metoda pomiaru zgodne z bazą. Raport uzupełniono.
+- Następny krok lidera po integracji: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`.
