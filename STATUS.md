@@ -1382,3 +1382,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `git diff --check 740699dde` i zapisać WYNIKI.md z instrukcją kontroli po imporcie.
 - Krok 3. PASS offline po audycie B-016. Zapisano WYNIKI.md oraz 12 obejrzanych zestawień w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b016-towerlod-s25/`. Kod i generowane kafle pozostawiono na stanie bazowym.
 - Następny krok dla lidera po redo rundy 2 (region `bialystok-industrial-c`, chunk `6_6`): `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b016-towerlod-s25/UNITY-QA.md`.
+
+## codex-black-building-s25 · audyt źródła
+- B-017 zmieniał las 6BC0. Jego render offline importuje chunki i instancje, a pomija GLB pierścienia far-field. W High clear po B-017 sylwetka nadal jest widoczna.
+- Następny krok: `blender -b --factory-startup -P artifacts/codex-black-building-s25/identify.py` — przypisać piksele do prymitywu.
