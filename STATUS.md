@@ -1314,3 +1314,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b021-arrows-s25 · rozpoznanie
 - ADR 0161 ma P-8 na odrębnej łącznicy w173956083. ADR 0172 osadził sygnalizatory podejścia północnego i odnotował brak P-8/P-12 przy 182011. Istnieją strefy szklenia w sąsiedztwie, do sprawdzenia na odcinku z kadru.
 - Następny krok: `Get-Content Data/Regions/bialystok-industrial-c/region.yaml` i pomiar wycinka GUGiK w lokalnych E/N.
+
+## codex-b021-arrows-s25 · oznakowanie i ekran
+- Dodano trzy P-8 na w257367428 i rząd P-14 według wycinka GUGiK 0,08 m. Strefa szklenia w istniejącym generatorze obejmuje końce 42E7/42E9. Dodano regresje drapowania i doboru materiału.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_putry_b021.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
