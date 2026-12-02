@@ -88,3 +88,32 @@ maksymalna rozpiętość pionowa). Ratchet dla ścian terenu zachowuje progi z d
 Stopa lica uwzględnia też teren między stacjami uproszczonego obrzeża. Generator sprawdza przecięcia odcinka
 z krawędziami siatki 1 m i obiema możliwymi przekątnymi terenu Fine. Maksymalnym niedoborem zagłębienia obniża
 stopę na obu końcach odcinka, zachowując wspólne wierzchołki sąsiednich lic i dotychczasową liczbę trójkątów.
+
+## Dopisek DW669 po fali 19
+
+Próbki z kadrów `route-s1834`, `route-s1427`, `route-s0525` i `route-s0875` trafiają odpowiednio
+w strome trójkąty chodnika, lica murów z OSM oraz w teren sięgający przed lico. Korekta wykopu działa na
+źródłach wskazanych w `overrides.yaml` przez `kind: road_cutting`.
+
+- Chodnik i DDR korzystają ze wspólnej ograniczonej wysokościowo siatki 1 m. Nawierzchnia i jej kolizja
+  są dzielone wzdłuż krawędzi i przekątnych siatki, a obrzeże korzysta z tych samych wysokości. Limit
+  0,5 m na metr w każdej osi daje maksymalny kąt 35,27° na płaszczyznach tej siatki (`WORKING_VALUE`).
+- U stopy muru teren jest obniżany do ciągłej ławy wyprowadzonej z niższej strony wykopu. Ograniczona
+  obwiednia wysokości przechodzi w NMT, zachowując węzły nawierzchni, zabudowy i pomostów.
+- Lica używają betonu `retaining_wall_cast` z ADR 0338 z UV0 w metrach i UV1 dla zacieków. Na stromych
+  fasetach terenu shader miesza trzy rzuty albedo w metrach, ważone normalną fasety.
+
+## Dopisek po fali 19 (S25): lokalne korekty łat terenu
+
+NMT pod S8 zachował strome ślady przebiegu powierzchni przy przyczółkach, a przy rondzie w s8-12 sam zawierał uskok
+pola. W tych miejscach i przy DDR w Bacieczkach `kind: terrain_grade` określa obrys pełnej korekty w lokalnym E/N,
+`sigma_m` filtru Gaussa i `feather_m` strefy wygaszenia smoothstep. Parametry mają status WORKING_VALUE. Maska drogi,
+pavingu, budynków i ramp oporowych zachowuje rzędne. Wygaszenie przy tej masce chroni otoczenie krawędzi. W pasie
+pod pomostem obowiązuje dotychczasowe ograniczenie do spodu konstrukcji. Opcjonalne `paving: true` wygładza też
+siatkę wysokości dla osobnych nawierzchni w obrysie, przed dopasowaniem terenu do nich. Klasy i geometria granic upraw
+pochodzą dalej z istniejącej mozaiki.
+
+Ruralny zjazd przez pobocze kontroluje zapadnięcia względem profilu pomiędzy rzędną pobocza przy jezdni a siatką
+wysokości płyty za poboczem. Obrzeże używa stacji z brzegu trójkątów kostki i kończy się przed jezdnią oraz na styku z
+płytą. Dno obrzeża dochodzi do widocznego terenu. Wolny terminal W-beam ma płynne przejście w profil belki,
+z korektą wysokości gruntu z próbki u jego końca (ADR 0159).

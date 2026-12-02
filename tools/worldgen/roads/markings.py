@@ -367,7 +367,7 @@ def build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
     from . import aprons as APR
     APR.apply(buf, getattr(net, "authored", None) or [], report, net.overrides_applied, net.overrides_stale)
     first = len(buf.parts)
-    _build_markings(buf, net, juncs, ctx_points, report)
+    zebras = _build_markings(buf, net, juncs, ctx_points, report)
     report["overlap_removed_tris"] = drop_overlapping(buf, net, first)
     # ADR 0093: lines carried through the junction patches, authored P-21 zones (after the overlap pass: these are
     # draped on the generated surface and belong to no single chain)
@@ -386,7 +386,12 @@ def build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
                               "area_m2": round(sum(z.get("area_m2", 0.0) for z in rep_g.get("painted_zones", [])), 1),
                               "paint_erased_tris": rep_g.get("paint_erased_in_zones_tris", 0)}
     AP.paint(buf, authored, report, net.overrides_applied, net.overrides_stale)
+    authored_zebras = {}
+    for p in buf.parts:
+        if p.layer == "markings" and p.src.startswith("AP-P-10@"):
+            authored_zebras.setdefault(p.src, []).append(p)
     report["zebra_safety"] = clip_zebras(buf)
+    report["zebra_paint_cut_parts"] = clear_zebra_paint(buf, [*zebras, *authored_zebras.values()])
 
 
 FRAGMENT_MIN_M = 2.0        # ADR 0093: a line cut by the overlap pass to less than this is removed
@@ -448,6 +453,7 @@ def drop_overlapping(buf, net, first):
 
 
 def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
+    zebras = []
     secs = net.sec_list
     _SECS[:] = secs
     arm_info = arm_infos(juncs, secs)
@@ -767,11 +773,13 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
                     report.setdefault("crossings_skipped", []).append(osm)
                 continue
             half = S.P10_WIDTH / 2
+            first_stripe = len(buf.parts)
             if s_c - half < s0 + 0.5 or s_c + half > s1 - 0.5:
                 # inside a junction patch (wide signalised mouths, roundabout entries: Mapillary p40 / p42 show the
                 # zebra right at the mouth, REFS-MAPILLARY #5): drape it on the generated patch at its OSM station
                 # (ADR 0069); only where that fails move it onto the ribbon if close, else skip
                 if _drape_crossing(buf, c, s_c, hw, s0, s1, top_of):
+                    zebras.append(buf.parts[first_stripe:])
                     cnt("P-10 crossing")
                     cnt("P-10 crossing in junction")
                     report.setdefault("crossings_in_junction", []).append(osm)
@@ -791,6 +799,7 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
             for k_ in range(n):
                 lat = start + k_ * (S.P10_STRIPE + S.P10_GAP) + S.P10_STRIPE / 2
                 strip(buf, c, s_c - half, s_c + half, lat, S.P10_STRIPE, "P-10")
+            zebras.append(buf.parts[first_stripe:])
             cnt("P-10 crossing")
             c.meta.setdefault("crossings", []).append(round(float(s_c), 2))
 
@@ -859,7 +868,13 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
                     polygon_mark(buf, c, tri, s_base, x + S.P13_BASE / 2, fwd, 1.0, "P-13")
                     x += S.P13_BASE + S.P13_GAP
             cnt(kind)
+    first_roundabout_mark = len(buf.parts)
     cr_rep = CR.build_markings(buf, net, juncs, report)
+    roundabout_zebras = {}
+    for p in buf.parts[first_roundabout_mark:]:
+        if p.src.startswith("P-10@"):
+            roundabout_zebras.setdefault(p.src, []).append(p)
+    zebras.extend(roundabout_zebras.values())
     for k in ("P-10", "P-13"):
         if cr_rep[k]:
             cnt(f"{k} at compact roundabout", cr_rep[k])
@@ -896,6 +911,7 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
                     xl += S.P14_LEN + S.P14_GAP
                 cnt("P-14 level crossing")
     report["markings"] = counts
+    return zebras
 
 
 # A zebra is draped on a junction patch only this far from the node (m): closer, it would cross the other arms.
@@ -1184,35 +1200,90 @@ def clip_zebras(buf):
         if allowed.covers(area):
             before += float(shapely.area(shapely.polygons(p.V[p.T, :2])).sum())
             continue
-        vertices, weights, triangles = [], [], []
-        for idx in p.T:
-            xyz = p.V[idx]
-            pg = Polygon(xyz[:, :2])
-            before += pg.area
-            cut = pg.intersection(allowed)
-            removed += max(0.0, pg.area - cut.area)
-            if cut.is_empty or cut.area < 1e-10:
-                continue
-            # Every result lies inside this original triangle, so barycentric
-            # interpolation retains height, UV/UV1 and optional vertex colour.
-            basis = np.vstack([xyz[:, :2].T, np.ones(3)])
-            for tri in shapely.get_parts(shapely.constrained_delaunay_triangles(cut)):
-                if tri.area < 1e-10 or not cut.covers(tri):
-                    continue
-                xy = np.asarray(tri.exterior.coords)[:3]
-                w = np.linalg.solve(basis, np.vstack([xy.T, np.ones(3)])).T
-                if (xy[1, 0]-xy[0, 0])*(xy[2, 1]-xy[0, 1]) - (xy[1, 1]-xy[0, 1])*(xy[2, 0]-xy[0, 0]) < 0:
-                    w = w[[0, 2, 1]]
-                base = len(vertices)
-                vertices.extend(w @ xyz)
-                weights.extend((idx, ww) for ww in w)
-                triangles.append((base, base + 1, base + 2))
-        for field in ("UV", "UV1", "COL"):
-            old = getattr(p, field)
-            if old is not None:
-                setattr(p, field, np.asarray([w @ old[idx] for idx, w in weights]).reshape(-1, old.shape[1]))
-        p.V = np.asarray(vertices).reshape(-1, 3)
-        p.T = np.asarray(triangles, dtype=np.int64).reshape(-1, 3)
+        before += float(shapely.area(shapely.polygons(p.V[p.T, :2])).sum())
+        removed += _clip_paint_part(p, allowed, keep_inside=True)
+
     buf.parts[:] = [p for p in buf.parts if len(p.T)]
     return {"removed_m2": round(removed, 4), "before_m2": round(before, 4)}
+
+
+def _clip_paint_part(part, shape, *, keep_inside=False, height=None):
+    """Clip plan triangles, retaining original vertices of uncut triangles and interpolating new ones."""
+    polygons = shapely.polygons(part.V[part.T, :2])
+    affected = ~shapely.covers(shape, polygons) if keep_inside else shapely.intersects(shape, polygons)
+    if height is not None:
+        z = part.V[part.T, 2]
+        affected &= (z.min(1) <= height[1] + OVERLAP_DZ_M) & (z.max(1) >= height[0] - OVERLAP_DZ_M)
+    if not affected.any():
+        return 0.0
+    kept = part.T[~affected]
+    new_vertices, new_triangles = [], []
+    removed = 0.0
+    for idx, pg in zip(part.T[affected], polygons[affected]):
+        cut = pg.intersection(shape) if keep_inside else pg.difference(shape)
+        removed += max(0.0, pg.area - cut.area)
+        if cut.area < 1e-10:
+            continue
+        xyz = part.V[idx]
+        basis = np.vstack([xyz[:, :2].T, np.ones(3)])
+        for tri in shapely.get_parts(shapely.constrained_delaunay_triangles(cut)):
+            if tri.area < 1e-10 or not cut.covers(tri):
+                continue
+            xy = np.asarray(shapely.orient_polygons(tri).exterior.coords)[:3]
+            weight = np.linalg.solve(basis, np.vstack([xy.T, np.ones(3)])).T
+            base = len(part.V) + len(new_vertices)
+            new_vertices.extend((idx, row) for row in weight)
+            new_triangles.append((base, base + 1, base + 2))
+    if new_vertices:
+        for name in ("V", "UV", "UV1", "COL"):
+            old = getattr(part, name)
+            if old is not None:
+                setattr(part, name, np.vstack([old, [w @ old[idx] for idx, w in new_vertices]]))
+        kept = np.vstack([kept, new_triangles])
+    # Export and QA also consume V directly, so discard vertices that no longer belong to paint.
+    used, remapped = np.unique(kept, return_inverse=True)
+    for name in ("V", "UV", "UV1", "COL"):
+        old = getattr(part, name)
+        if old is not None:
+            setattr(part, name, old[used])
+    part.T = remapped.reshape(-1, 3)
+    return removed
+
+
+def clear_zebra_paint(buf, zebras):
+    """Interrupt longitudinal paint across each built P-10, including gaps between its stripes."""
+    footprints, heights = [], []
+    for group in zebras:
+        xyz = [p.V[p.T].reshape(-1, 3) for p in group if len(p.T)]
+        if xyz:
+            vertices = np.concatenate(xyz)
+            footprints.append(shapely.MultiPoint(vertices[:, :2]).convex_hull)
+            heights.append((float(vertices[:, 2].min()), float(vertices[:, 2].max())))
+    if not footprints:
+        return 0
+    tree = shapely.STRtree(footprints)
+    lines = {"centre", "centre-P-2a", "lane", "lane-P-2a", "P-4", "TL-lane", "TL-P-4",
+             "AP-P-1", "AP-P-1a", "AP-P-1d", "AP-P-1e", "AP-P-2", "AP-P-2b"}
+    arrows = {"P-8", "AP-P-8"}
+    cut_parts = 0
+    for p in buf.parts:
+        kind = p.src.partition("@")[0]
+        if p.layer != "markings" or kind not in lines | arrows or not len(p.T):
+            continue
+        lo, hi = p.V.min(axis=0), p.V.max(axis=0)
+        hits = tree.query(box(lo[0], lo[1], hi[0], hi[1]), predicate="intersects")
+        same_level = [i for i in hits
+                      if heights[i][0] <= hi[2] + OVERLAP_DZ_M and heights[i][1] >= lo[2] - OVERLAP_DZ_M]
+        if not same_level:
+            continue
+        if kind in arrows:
+            polygons = shapely.polygons(p.V[p.T, :2])
+            if any(shapely.intersects(footprints[i], polygons).any() for i in same_level):
+                p.T = p.T[:0]
+                cut_parts += 1
+        else:
+            removed = sum(_clip_paint_part(p, footprints[i], height=heights[i]) for i in same_level if len(p.T))
+            cut_parts += int(removed > 1e-10)
+    buf.parts[:] = [p for p in buf.parts if len(p.T)]
+    return cut_parts
 

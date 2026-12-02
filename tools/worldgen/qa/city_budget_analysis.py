@@ -144,8 +144,8 @@ PROFILES = {
     "pc_low": RuntimeProfile(
         name="PC Player Low (PcTierTable)",
         tier="Low",
-        lod_bias=1.0,
-        far_clip=1500.0,
+        lod_bias=0.5,
+        far_clip=900.0,
         aspect=1920 / 1080,
         band_fine=0.30,
         tree_card_scale=0.5,
@@ -582,8 +582,11 @@ def simulate_variant_legacy(
     return out
 
 
+DW669_CITY_TILES = {"dw669-bacieczki", "dw669-starosielce", "dw669-wiadukt"}
+
+
 def classify_tile(region_id: str, total_buildings: int) -> str:
-    if region_id.startswith("bialystok-"):
+    if region_id.startswith("bialystok-") or region_id in DW669_CITY_TILES:
         if total_buildings >= 1500:
             return "city_dense"
         return "city_outer"

@@ -12,3 +12,10 @@ Indeks STRtree filtruje zakresy wysokości trójkątów z tolerancją 1 m, dzię
 
 ## Uzupełnienie (21.11.2026, c-regress-cli)
 Wyjątek `own_shoulder` (`tools/worldgen/roads/surface_safety.py`): przy przycinaniu barier z reguły asfaltowe pobocze **tej samej strony tej samej drogi** nie jest traktowane jak jezdnia (bariera stoi 0,25 m za nim). Pasy ruchu, inne drogi i bariery authored zachowują pełny bufor 0,47 m. Bez wyjątku ucinało przejścia most→dojazd (wolne końce barier mostowych).
+
+## Uzupełnienie s25 — przerwy w oznakowaniu podłużnym na P-10
+
+Po przycięciu zebry do nawierzchni wypełniamy obrys między jej zachowanymi pasami. W tym obrysie na tym
+samym poziomie wycinamy linie podłużne pasa i osi, także prowadzone przez łaty skrzyżowań. Z obrysu
+usuwamy też kolidujące strzałki P-8 w całości. P-11, linie krawędziowe i poprzeczne zachowują własne reguły.
+Przecięcia używają tej samej interpolacji wierzchołków co przycinanie P-10.

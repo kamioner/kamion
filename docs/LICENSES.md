@@ -23,6 +23,9 @@ Każde pobrane źródło danych, zasób graficzny, dźwięk, czcionka i narzędz
 ## GUGiK (Główny Urząd Geodezji i Kartografii)
 
 ### Etapy D67 1–9
+Uzupełnienie NoData kotwicy `monki` korzysta z dwóch otwartych arkuszy NMT 1 m PL-EVRF2007-NH GUGiK z 2025 r. [Manifest uzupełnienia](../Data/SourceManifests/gugik-nmt-2025-monki-gap-fill.json) zawiera URL, daty nalotów, SHA-256 i atrybucję. ASC są poza gitem. Ich wartości trafiają do heightmapy i wysokości terenu w grafie według reguły zapisanej w [planie etapu 3](../Data/Plans/d67-etap3/PLAN.md).
+
+S8 Jeżewo – Zambrów, etap 8. Manifesty [NMT 2025](../Data/SourceManifests/gugik-nmt-2025-d67-etap8.json), [ortofoto RGB 2024](../Data/SourceManifests/gugik-orto-2024-rgb-0p25-d67-etap8.json) i [zachodniego wycinka PRG](../Data/SourceManifests/gugik-prg-powiaty-s8.json) podają źródła, atrybucję i SHA-256. Paczki BDOT10k, LoD1 2024 i LoD2 2017 z powiatów 2002, 2007, 2013 i 2014 mają osobne manifesty. Surowe pliki są poza gitem, a ortofoto służy wyłącznie do referencji i QA. [Spis plików etapu 8](../Data/Plans/d67-etap8/cache.csv)
 
 [Rejestr manifestów i atrybucji etapów 1–9](LICENSES-ETAPY.md) wiąże NMT i ortofoto z arkuszami, BDOT10k i LoD1/LoD2 z kodami TERYT oraz PRG z doborem paczek. NMT jest przetwarzany na teren, ortofoto służy do pomiarów i QA, a dane LoD są przetwarzane na modele i parametry zabudowy. Wpis CC BY 4.0 dla LoD zachowuje warunki przypiętych manifestów. Strona Geoportalu opisuje możliwość dowolnego wykorzystania modeli. [Geoportal – modele 3D budynków](https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/)
 
@@ -871,6 +874,7 @@ Tylko dane tekstowe (JSON/MD/CSV), bez obrazów i bez nazw marek (funkcje obiekt
 ### Kościół w Radulach (s8-09)
 
 Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 4.0. Zdjęcia Commons autorstwa Roberta Wielgórskiego (CC BY-SA 3.0) oraz Rakoona (CC0 1.0) i ortofoto GUGiK służą do porównania formy i barw. Projektowe warianty PBR `radule_lime` i `radule_ochre` używają zestawu `plaster` ze skanu `painted_plaster_wall`, a `radule_sheet` używa generowanego zestawu `trapezoid_sheet` ze skanem `corrugated_iron_03`. Oba skany są z Poly Haven na CC0 1.0. `radule_patina` i `radule_lantern_glass` mają własne parametry materiału. [Rejestr referencji Radul](../art-source/world/landmarks/radule_church/REFERENCJE.md) · [Definicje materiałów](../tools/worldgen/streetscape/materials.py) · [Generator zestawów](../art-source/world/materials/_src/sets_scan.py)
+Obrys i powierzchnie LoD2 — © GUGiK, dane otwarte BDOT10k oraz LoD2 na CC BY 4.0. Zdjęcia Commons autorstwa Roberta Wielgórskiego (CC BY-SA 3.0) i Rakoona (CC0 1.0) oraz ortofoto GUGiK służą do porównania formy. Model używa zestawów PBR `plaster` (tynk, gzyms i wnęki), `trapezoid_sheet` (blacha), `brick` (komin), `wood_siding` (drzwi), `concrete_precast` (stopnie) i `paving_20x10_grey` (dojście). Zestawy korzystają ze skanów Poly Haven CC0 1.0 `painted_plaster_wall`, `corrugated_iron_03`, `red_brick`, `raw_plank_wall`, `concrete_floor_worn_001` i `pavement_04` opisanych w rejestrze CC0. Zestaw `fieldstone` cokołu i maska `parapet_runoff` są generowane proceduralnie przez istniejący kod projektu. Barwy i geometria korony, przeszklenia oraz detale elewacji i dziedzińca są autorskie. Identyfikację z OSM i źródło wysokości wieży zapisano w [rejestrze Radul](../art-source/world/landmarks/radule_church/REFERENCJE.md).
 
 ### Kościół Trójcy Przenajświętszej i Plac Niepodległości w Grajewie (dk65-grajewo-23)
 

@@ -139,7 +139,9 @@ def test_maize_cards_stand_on_the_rows_of_maize_strips_at_summer_height():
     V = mz[0].V.reshape(-1, 4, 3)
     assert len(V) == rep["field_crops"]["maize"]["row_cards"] > 100
     h = V[:, 2:, 2].mean(1) - V[:, :2, 2].mean(1)
-    assert h.min() >= FC.MAIZE_H[0] and h.max() <= FC.MAIZE_H[1] + FC.MAIZE_SINK_M + 1e-6      # 2-2.5 m (WORKING_VALUE)
+    # 2-2.5 m (WORKING_VALUE) x the growth of the place (corn-s25: patches of weaker growth, MAIZE_GROWTH)
+    assert h.min() >= FC.MAIZE_H[0] * FC.MAIZE_GROWTH[0]
+    assert h.max() <= FC.MAIZE_H[1] * FC.MAIZE_GROWTH[1] + FC.MAIZE_SINK_M + 1e-6
     assert 2.0 <= FC.MAIZE_H[0] and FC.MAIZE_H[1] <= 2.5
     mid = V[:, :2, :2].mean(1)
     L = VG.field_layout(mid[:, 0] + o[0], mid[:, 1] + o[1])
@@ -152,7 +154,7 @@ def test_maize_cards_stand_on_the_rows_of_maize_strips_at_summer_height():
     rowc = rx * np.cos(L["th"]) + ry * np.sin(L["th"]) + L["wob"]
     pitch = FC.MAIZE_ROW_M * FC.MAIZE_CARD_ROWS
     assert np.abs(rowc / pitch - np.rint(rowc / pitch)).max() * pitch < 0.10
-    assert np.allclose(np.hypot(*(V[:, 1, :2] - V[:, 0, :2]).T), FC.MAIZE_CARD_L, atol=0.08)
+    assert np.allclose(np.hypot(*(V[:, 1, :2] - V[:, 0, :2]).T), FC.MAIZE_CARD_L + FC.MAIZE_CARD_LAP_M, atol=0.08)
     uv = mz[0].UV.reshape(-1, 4, 2)
     assert uv[..., 1].min() >= VA.V_MAIZE[0] and uv[..., 1].max() <= VA.V_MAIZE[1]
     assert np.allclose(np.abs(uv[:, 1, 0] - uv[:, 0, 0]), 2.0 / VA.N_MAIZE)

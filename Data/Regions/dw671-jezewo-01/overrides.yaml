@@ -13,3 +13,13 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: dw671-jezewo-ground-shoulder-w97647194
+    target: {osm_way: 97647194}
+    set: {shoulder: {kind: ground, ditch_m: 0.2}}
+    reason: >-
+      Keep the ground shoulder of the approach continuous across the tile seams (ADR 0272).
+      Ortho GUGiK shows the separated path and an unpaved road edge near Jezewo. The pinned OSM
+      way has no maxspeed, shoulder or sidewalk tags. Use class dimensions and the ADR 0272 shallow swale (WORKING_VALUE); an
+      attached footway still takes precedence.
+    confidence: low
+    verify: visual-qa High clear + overcast; compare the asphalt edge and shoulder to orthophoto

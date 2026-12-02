@@ -127,6 +127,14 @@ checkoutu LF (= kanon, jak dk65-01 na main) → build_region przepisał je dla s
 11. (s24) Przejazd pod S8 w `s8-04` nadal poza grafem (pkt 7) — S8 bez dziury i bez pomostu (render vqa-r8 route-*,
     road_consistency 0).
 
+## Dojazd przy szwie s8-08 / s8-07 po fali 19
+
+W korytarzu `s8-jezewo-east` asfalt w415473452 miał uskok 2,452 m. Dwa linki trafiały w tę samą
+jezdnię z przerwą poziomą 0,029 m. W `s8-08` czyszczenie NMT pod sąsiednim wiaduktem w415473451
+objęło przyczółek i obniżyło kotwicę dojazdu z 119,88876 do 117,43357 m. W `s8-07` profil na gruncie
+daje 119,88860 m. Override w `s8-08/overrides.yaml` ustala rzędną węzła na 119,889 m EVRF2007.
+Po eksporcie sprawdzić oś i pas jazdy na obu połówkach oraz prześwit wiaduktu.
+
 ## Odtworzenie
 ```
 uv run --project tools/worldgen python tools/worldgen/qa/s8_loop_plan.py
@@ -148,3 +156,16 @@ pwsh scripts/visual-qa.ps1 -Scene World_s8-0x_High -Tier High -Pc -Width 1920 -H
 ## Dowody
 `artifacts/s8-loop-s23/` (main): `run/*.exit` + logi kroków, `vqa/` (przed zmianą przekroju), `vqa-r3/` (po zmianie),
 `seams/` (qa.seams). Uzupełnienie liczb po przebudowie: STATUS.md gałęzi `s8-loop-s23`.
+
+## Uzupełnienie s25 — zachodnia S8 i dojazd do Jeżewa
+
+Fala 19 zbudowała `s8-06`–`s8-12` bez bloków przekroju z pkt 3. Od tego wydania generator nakłada ten sam profil
+na główne jezdnie S8 także w tych kaflach. Na szwie z `s8-05` wspólny way zachowuje wcześniejszy offset. Nowe
+waye dostają bazowe przesunięcie 0,25 m (WORKING_VALUE). Lokalny ortoraster GUGiK 0,25 m/px pokazuje prowadnicę
+w pasie dzielącym na kontrolnych odcinkach `s8-06`, `s8-07`, `s8-10`. PBF 261108 nie mapuje tam prowadnicy.
+Barierę nadal dobiera i przycina generator wg geometrii pasa dzielącego (ADR 0310).
+
+W Jeżewie way 97647194 nie ma `maxspeed`, `shoulder` ani `sidewalk`. Domyślne 50 km/h tworzyło krawężnik przy
+oddzielonej drodze pieszo-rowerowej. Jawne pobocze gruntowe z płytką muldą 0,20 m (WORKING_VALUE) stosuje profil ADR 0272 we wszystkich czterech
+kaflach przeciętych przez way. Lokalny ortoraster potwierdza oddzielenie ścieżki i grunt przy asfalcie w próbie
+`dw671-jezewo-01/route-s0455`. Szerokość pobocza jest WORKING_VALUE i wymaga pomiaru lokalnego.

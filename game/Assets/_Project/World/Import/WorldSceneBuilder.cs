@@ -392,7 +392,8 @@ namespace Game.World.Import
         {
             "bialystok-bojary", "bialystok-wygoda", "bialystok-mickiewicza", "bialystok-maczka",
             "bialystok-kleeberga", "bialystok-krywlany", "bialystok-knyszynska", "bialystok-porosly",
-            "bialystok-dojlidy", "bialystok-industrial-c"
+            "bialystok-dojlidy", "bialystok-industrial-c",
+            "dw669-starosielce", "dw669-wiadukt"
         };
 
         static readonly HashSet<string> k_ShadowCasters = new HashSet<string> { "bridge", "buildings", "buildings_lod1", "furniture", "plots" };

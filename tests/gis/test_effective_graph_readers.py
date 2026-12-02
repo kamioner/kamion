@@ -230,6 +230,7 @@ RAW_OK = {      # ingested graph on purpose (reason in ADR 0274 "Czytniki grafu"
     "tools/worldgen/roads/seam_p2a.py": "neighbour P-2a approaches at the shared tile edge (seams-fix-s23, ADR 0289): the same plain network as seam_taper",
     "tools/worldgen/qa/seams.py": "seam QA of neighbour tiles: boundary ends, ids unchanged",
     "tools/worldgen/qa/ring_0231_plan.py": "plan of the ring tiles: boundary nodes of built neighbours (ADR 0231)",
+    "tools/worldgen/qa/monki_nmt_audit.py": "samples the source NMT sheets at the ingested DK65 crossing of the tile edge",
     "tools/worldgen/streaming/link_seams.py": "boundary nodes / end edges at tile seams: ids and seam ends unchanged",
     "tools/worldgen/roads/build_world.py": "graph_name (names by edge id) and tunnels (edge ids): ids unchanged",
     "tools/worldgen/streetscape/stage.py": "edge attrs by id + sign_gantry before_node (authored ingested node ids)",

@@ -136,6 +136,17 @@ def test_equal_sections_are_untouched():
         assert not nets[k].sec_list[0].lane_follow
 
 
+def test_blendable_widths_meet_even_below_the_placement_threshold():
+    ts = _pair(a_kw={"set_": {"width": 9.004}}, b_kw={"set_": {"width": 9.0}})
+    nets = _nets(ts)
+    for tile in ts:
+        net = nets[tile.id]
+        chain, _, end = _seam_view(net)
+        assert chain.hw[end] == pytest.approx(4.501, abs=1e-9)
+        (taper,) = net.seam_tapers
+        assert taper.length == ST.MIN_LEN_M
+
+
 def test_deterministic_and_independent_of_tile_order():
     n1, n2, n3 = _nets(_pair()), _nets(_pair()), _nets(list(reversed(_pair())))
     for k in n1:
@@ -391,15 +402,23 @@ def test_real_every_seam_road_has_one_width(built):
 
 
 def test_real_transitions_are_mirrored_and_reported(built):
-    rows = {r: st["seam_tapers"] for r, (_n, _g, _o, st) in built.items()}
+    rows = {r: list(zip(net.seam_tapers, st["seam_tapers"], strict=True))
+            for r, (net, _g, _o, st) in built.items()}
     n = 0
     for r, lst in rows.items():
-        for t in lst:
+        for plan, t in lst:
             n += 1
             assert t["neighbour"] in rows and 0 < t["in_tile_m"] <= ST.MAX_LEN_M / 2
-            twin = [x for x in rows[t["neighbour"]] if x["neighbour"] == r and x["width_seam"] == t["width_seam"]
-                    and x["length_m"] == t["length_m"] and x["width_own"] == t["width_other"]]
+            twin = [x for other, x in rows[t["neighbour"]]
+                    if x["chain"] == plan.other_chain and other.other_chain == t["chain"]
+                    and x["neighbour"] == r and x["length_m"] == t["length_m"]
+                    and x["width_own"] == t["width_other"] and x["width_other"] == t["width_own"]
+                    and x.get("skipped") == t.get("skipped")]
             assert twin, (r, t)
+            if t.get("skipped"):
+                assert t["width_seam"] == t["width_own"], (r, t)
+            else:
+                assert any(x["width_seam"] == t["width_seam"] for x in twin), (r, t)
     assert n % 2 == 0
 
 

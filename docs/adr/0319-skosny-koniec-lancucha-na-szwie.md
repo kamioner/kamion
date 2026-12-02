@@ -29,3 +29,11 @@ Dotyczy wszystkich kafli przy następnej przebudowie (każdy skośny szew). Znac
 prostopadle przy punkcie osi; leżą na asfalcie, bo asfalt obu kafli pokrywa teraz pełny pas szwu.
 Overrides (authored, przeżywają reimport): knyszyn-w w1478765548 2 pasy / 11,25 m / asphalt_new (jak D95 w knyszyn);
 knyszyn center_offset 0,25 dla 300808749 i 98072226 (to samo przesunięcie D94 co w knyszyn-w).
+
+## Uzupełnienie dla fal 22 i 23
+
+`steep_seam_shear: true` w `set` przekroju pozwala użyć tej samej rampy i klipu dla końca
+łańcucha na wskazanym wayu aż do |k| = 5,0 (78,69°, WORKING_VALUE). Pozostałe odcinki
+stosują próg 2,5. Wpis jest po obu stronach cięcia dla Czerwonego Kapturka w319619514
+(78,42°) i DK8 w269734470 (75,08°). Bez wpisu oba kafle układały na linii szwu
+przeciwległe połówki przekroju. Odbiór obejmuje asfalt, pobocze, kolizję i końce oznakowania.

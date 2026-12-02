@@ -10,3 +10,15 @@ overrides:
       dla kafli miejskich Bialegostoku.
     confidence: high
     verify: none
+  - id: wygoda-czerwonego-kapturka-steep-seam
+    target: {osm_way: 319619514}
+    set: {steep_seam_shear: true}
+    reason: Cięcie osi pod kątem 78,42° od normalnej na szwie N (ADR 0319).
+    confidence: medium
+    verify: Szew E 780345,81 N 597247 w High clear i overcast.
+  - id: wygoda-wysockiego-north-median
+    target: {osm_way: [264218019, 1174569458]}
+    set: {side_left: median_rural}
+    reason: Uzgadnia wewnętrzny profil dwóch jezdni z kaflem dw676-suprasl-01 (WORKING_VALUE).
+    confidence: medium
+    verify: Porównać obie krawędzie pasa dzielącego na szwie N i w ortofoto.

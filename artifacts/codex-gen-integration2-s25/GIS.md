@@ -1,0 +1,19 @@
+# Rozliczenie GIS
+
+| Test | Klasyfikacja | Przyczyna i dowód |
+| --- | --- | --- |
+| test_city_budget_s25.py · dw669-starosielce | Zastany na gałęzi frame-budget | Przebieg legacy High przechodzi po klasyfikacji C. W Low kadr route_s2242 ma 1 588 805 przy limicie 1 550 000. Ten sam błąd jest w [logu źródłowym](../codex-frame-budget-s25/pytest.txt). |
+| test_city_budget_s25.py · dw671-jezewo-02 | Zastany w v1 i na gałęzi frame-budget | Legacy High route_s0743 ma 2 102 182 przy limicie 2 000 000. [Log źródłowy](../codex-frame-budget-s25/pytest.txt). |
+| test_dojlidy_0242.py · test_runoff_strength_is_per_material | Nowa niezgodność asercji po rundzie 2 Radul, zamknięta | Zamknięta lista trzech materiałów pomijała nowy wpis radule_lime. Asercja ogólna sprawdza każdą skalę i zachowuje wartości istniejących materiałów, a test Radul sprawdza aktywność efektu i wartość 1,65. [Ponowienie 5/5](pytest-poprawki-final.txt). |
+| test_knyszynska_0208.py · test_two_powiaty_and_single_powiat_regions_are_unchanged | Zastany w v1 | Sztywna lista wyjątków pomija wielopowiatowe kafle etapów planu. [Reprodukcja bazowa](../codex-gen-integration-s25/pytest-rejestr-bazowy.txt). |
+| test_map_plan_0278.py · test_plan_is_deterministic_and_matches_git | Zastany w v1 | Plan historyczny używa rejestru bieżących kafli, który zmienia zbiór sąsiedztw i komórek względem zapisanej migawki. [Reprodukcja bazowa](../codex-gen-integration-s25/pytest-rejestr-bazowy.txt). |
+| test_map_plan_0278.py · test_no_overlap_with_built_ring_or_each_other | Zastany w v1 | Komórki kandydatów ADR 0278 pokrywają się z później zdefiniowanymi kaflami o innych ID. Asercja rozłączności rzeczywistych bboxów przechodzi. [Reprodukcja bazowa](../codex-gen-integration-s25/pytest-rejestr-bazowy.txt). |
+| test_rail_0217.py · test_stage_is_opt_in | Zastany na przypiętym main | Lista pomija dk19-sokolka-09, dk19-sokolka-21 oraz s8-zambrow-16/-17/-18. Identyczna asercja zawodzi na rejestrze 4f6e0aab7 bez zmian generatorów v2. [Reprodukcja](pytest-rail-main.txt). |
+| test_road_fidelity.py · test_report_not_stale | Zastany w v1, produkt wymaga odświeżenia | Zapisane odciski modułów drogowych są nieaktualne już w v1. Ponowić fidelity dla bialystok-industrial-c po integracji. [Odciski](../codex-gen-integration-s25/odcisk-fidelity.txt). |
+| test_route_links_s23.py · test_links_json_fresh | Znany z v1, produkt wymaga odświeżenia | Zapisany JSON trzyma poprzedni blendM na łączu S8. Ponowić eksport tras i linków po redo. [Porównanie](../codex-gen-integration-s25/link-s8-przyczyna.txt). |
+| test_route_links_s23.py · test_link_seams_route_and_height_continuous | Zastany w v1, produkt wymaga odświeżenia | Na zapisanych GLB odcinek s8-08 → s8-07 ma uskok 2,452 m przy limicie 0,1 m. Korektę źródłową zweryfikowano pomiarem w pamięci na gałęzi route-height. [Pomiar](../codex-route-height-s25/WYNIKI.md). |
+| test_water_0210.py · test_stage_is_opt_in | Zastany w v1 | Sztywna lista dziewięciu regionów z wodą pomija później włączone kafle. [Reprodukcja bazowa](../codex-gen-integration-s25/pytest-woda-bazowa.txt). |
+
+Przebieg z przypiętym main 4f6e0aab7 wykonał 3907 z 3919 zebranych przypadków w 1:05:38. Wynik surowy to 3888 PASS, 11 FAIL, 6 SKIP i 2 XFAIL. Po zaliczeniu skorygowanej asercji zacieków wynik rozliczony to 3889 PASS, 10 FAIL, 6 SKIP i 2 XFAIL. Wynik rozliczony łączy przebieg pełny z pomiarem kontrolnym pięciu przypadków. Test szwów szerokości s8-11/12 i kontrola lustrzanych wpisów ADR 0275 są zielone. [Przebieg](pytest-gis.txt) · [JUnit](pytest-gis.xml) · [12 wyłączeń](pytest-gis-exclusions.txt)
+
+Cztery niezgodności z wierszy Knyszyńska, plan mapy i woda są objęte poprawkami, które trafiły na main po przypięciu 4f6e0aab7. Ich pełna walidacja w przyszłym scaleniu pozostaje otwarta. [Raport testów na późniejszym main](../codex-rigid-tests-s25/WYNIKI.md)

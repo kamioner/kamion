@@ -2,6 +2,16 @@
 # Every entry survives a re-import; coordinates are region-local E/N (origin EPSG:2180 755467, 594175)
 # or EPSG:2180 where the key says so.
 overrides:
+  - id: s8-seam-approach-z-w415473452
+    target: {node: "Bw415473452:4165411692-2104266215:0e"}
+    set: {z: 119.889}
+    reason: >-
+      Eastbound S8 at the s8-08 | s8-07 seam (756491.000 E, 594113.435 N, EPSG:2180).
+      Raw NMT gives 119.88876 m on s8-08 and the grounded s8-07 end solves to 119.88860 m EVRF2007.
+      The pass-2 deck cleanup reaches the adjacent at-grade node on s8-08 and lowers its NMT-derived
+      anchor to 117.43357 m. Anchor this approach to the adjoining ground profile.
+    confidence: medium
+    verify: "link_seams: s8-jezewo-east, s8-08 -> s8-07, axis height step <= 0.1 m"
   # weathering-s24 (ADR 0238 / 0348 addendum, wave 13): roof covering COLOR_0 (dirt runs, moss, odd tiles) and block-fence
   # variants. Opt-in per region, so the Bialystok tiles stay bit-identical (ADR 0238).
   - id: s8-08-weathering-s24
@@ -13,3 +23,41 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  # ---- BEGIN generated: tools/worldgen/qa/s8_xsec_overrides.py (ADR 0288) - do not edit between the markers ----
+  - id: s8-xsec-w251431127
+    target: {osm_way: 251431127}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  - id: s8-xsec-w251431132
+    target: {osm_way: 251431132}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  - id: s8-xsec-w415473451
+    target: {osm_way: 415473451}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  - id: s8-xsec-w415473452
+    target: {osm_way: 415473452}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  - id: s8-xsec-w415473455
+    target: {osm_way: 415473455}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  - id: s8-xsec-w415473462
+    target: {osm_way: 415473462}
+    reason: "S8 carriageway, 2 lanes (OSM): class S section instead of the class A rule centred on the OSM way - see tools/worldgen/qa/s8_xsec_overrides.py (QA 2026-11-16 rows 78, 81, 82; PTB2022 § 17, § 23). WORKING_VALUE: base ADR 0288 section, pending local orthophoto calibration."
+    confidence: "low (local width and lateral position UNVERIFIED)"
+    verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
+    set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
+  # ---- END generated: tools/worldgen/qa/s8_xsec_overrides.py ----

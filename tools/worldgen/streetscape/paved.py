@@ -31,7 +31,7 @@ from shapely.geometry import Polygon
 from roads import standards as S
 from streetscape import pavements as PVM
 from terrain_mesh.chunks import fine_surface_profile, sample_surface
-from terrain_mesh.conform import GRASS_STEEP_NZ
+from terrain_mesh.conform import GRASS_STEEP_NZ, feather_grades
 
 # surface -> material (MATERIALS in build_world)
 BDOT_SURFACE = {"kostka prefabrykowana": "yard_paving", "beton": "yard_concrete", "masa bitumiczna": "yard_asphalt",
@@ -275,14 +275,15 @@ def rasterize_polys(polys, hf):
     return features.rasterize(shapes, out_shape=(H, W), transform=tr, all_touched=True).astype(bool)
 
 
-def paved_heights(hf, road_z, road_mask, pmask):
+def paved_heights(hf, road_z, road_mask, pmask, overrides=()):
     """Smoothed NMT inside paved areas, blended into the adjacent road heights (flush joins)."""
     sm = ndimage.gaussian_filter(hf.z, S.PAVED_SMOOTH_M)
     delta = np.where(road_mask, road_z - sm, 0.0)
     d, (jj, ii) = ndimage.distance_transform_edt(~road_mask, return_indices=True)
     w = np.clip(1.0 - d / S.PAVED_BLEND_M, 0.0, 1.0)
     z = sm + delta[jj, ii] * w
-    return np.where(pmask, z, np.nan)
+    z = feather_grades(z, hf, overrides, road_mask, paving=True)
+    return z if pmask is None else np.where(pmask, z, np.nan)
 
 
 def conform_park_flush(zc, pz, flush_mask, hard_mask, blend_m=3.0, under_m=0.03):
@@ -314,12 +315,13 @@ def bilinear(grid, hf, e, n):
 
 
 # ------------------------------------------------------------------------------------------- mesh
-def triangulate(poly, cell=CELL):
+def triangulate(poly, cell=CELL, plane_grid=None):
     """Triangles (m, 3, 2) covering the polygon, split on a world-aligned grid so the surface can
     follow the ground (vertices at least every `cell` metres)."""
     x0, y0, x1, y1 = poly.bounds
-    gx = np.arange(math.floor(x0 / cell) * cell, x1, cell)
-    gy = np.arange(math.floor(y0 / cell) * cell, y1, cell)
+    ox, oy = plane_grid if plane_grid is not None else (0., 0.)
+    gx = np.arange(ox + math.floor((x0 - ox) / cell) * cell, x1, cell)
+    gy = np.arange(oy + math.floor((y0 - oy) / cell) * cell, y1, cell)
     X, Y = np.meshgrid(gx, gy)
     boxes = shapely.box(X.ravel(), Y.ravel(), X.ravel() + cell, Y.ravel() + cell)
     shapely.prepare(poly)
@@ -327,10 +329,20 @@ def triangulate(poly, cell=CELL):
     out = []
     for b in boxes[inside]:
         bx0, by0, bx1, by1 = b.bounds
-        out.append([[bx0, by0], [bx1, by0], [bx1, by1]])
-        out.append([[bx0, by0], [bx1, by1], [bx0, by1]])
+        if plane_grid is not None:
+            out.append([[bx0, by0], [bx1, by0], [bx0, by1]])
+            out.append([[bx1, by0], [bx1, by1], [bx0, by1]])
+        else:
+            out.append([[bx0, by0], [bx1, by0], [bx1, by1]])
+            out.append([[bx0, by0], [bx1, by1], [bx0, by1]])
     edge = boxes[~inside]
     edge = edge[shapely.intersects(poly, edge)]
+    if plane_grid is not None:
+        # Match the NW–SE diagonal of chunks.grid_mesh exactly. A skinny
+        # intersection across two height planes can otherwise become a fin.
+        xy = shapely.bounds(edge)[:, :2]
+        corners = xy[:, None, :] + cell * np.array([[0, 0], [1, 0], [1, 1], [0, 1]])
+        edge = shapely.polygons(np.concatenate([corners[:, [0, 1, 3]], corners[:, [1, 2, 3]]]))
     pieces = shapely.intersection(poly, edge)
     for pc in pieces:
         for g in getattr(pc, "geoms", [pc]):
@@ -355,7 +367,8 @@ def dominant_angle(poly):
     return math.atan2(d[k, 1], d[k, 0])
 
 
-def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surface=None, ground=None, occupied=None):
+def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surface=None, ground=None, occupied=None,
+                 grades=None):
     """Paved surface parts (layer 'paved', footprint) + edging / flange strips + collision."""
     # ADR 0281 (K4a): the NaN-filled grids are the same for every item / ring - built once per call (lazily, so an
     # empty `paved` costs nothing), not 748 + 818 times over the full 2049^2 grid
@@ -363,7 +376,15 @@ def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surfac
     road_edge = roads_poly.boundary if road_surface is not None and roads_poly is not None else None
     for item in paved:
         poly, mat = item["poly"], item["mat"]
-        T2 = triangulate(poly)
+        grade = (grades or {}).get(item["id"])
+        if grade is None:
+            T2 = triangulate(poly)
+            sample = None
+        else:
+            from terrain_mesh.cuttings import plane_sampler
+            _, e0, n0, field = grade
+            sample = plane_sampler(field, e0, n0)
+            T2 = triangulate(poly, cell=1.0, plane_grid=(e0, n0))
         if not len(T2):
             continue
         P = T2.reshape(-1, 2)
@@ -372,7 +393,7 @@ def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surfac
         P = P[first]
         if zfill is None:
             zfill = np.nan_to_num(zgrid, nan=np.nanmean(zgrid[np.isfinite(zgrid)]) if np.isfinite(zgrid).any() else 0)
-        Z = bilinear(zfill, hf, P[:, 0], P[:, 1]) + S.PAVED_LIFT
+        Z = (bilinear(zfill, hf, *P.T) if sample is None else sample(*P.T)) + S.PAVED_LIFT
         if item.get("join_road") and road_edge is not None:
             x0, y0, x1, y1 = poly.bounds
             edge = shapely.clip_by_rect(road_edge, x0 - 0.01, y0 - 0.01, x1 + 0.01, y1 + 0.01)
@@ -388,6 +409,9 @@ def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surfac
                         break
         V = np.column_stack([P, Z])
         T = inv.ravel().reshape(-1, 3)
+        if sample is not None:
+            a, b, c = V[T].transpose(1, 0, 2)
+            T = T[np.cross(b - a, c - a)[:, 2] > 2e-6]
         if item.get("uv_frame") is not None:           # ADR 0325: authored frame (pattern anchored in the world)
             ox, oy, a = item["uv_frame"]
             Q = P - [ox, oy]
@@ -404,7 +428,7 @@ def build_meshes(buf, paved, zgrid, hf, walls=None, roads_poly=None, road_surfac
         buf.add("collision", "collision_" + (SETT_SURFACE.get(mat) or S.SURFACE_OF.get(mat, "asphalt")), V, UV, T, src=item["id"])
         if zf0 is None:
             zf0 = np.nan_to_num(zgrid, nan=0.0)
-        _edges(buf, item, zgrid, hf, roads_poly, zf=zf0, ground=ground, occupied=occupied)
+        _edges(buf, item, zgrid, hf, roads_poly, zf=zf0, ground=ground, occupied=occupied, sample=sample)
 
 
 EDGE_TOL_XY_M = 0.002       # ADR 0221: an edge vertex may be dropped when it lies this close to the chord in plan
@@ -618,7 +642,7 @@ def _cycle_edge_support(buf, layer, src, lip, toe, faces, s, ground, hf):
             src=src + CYCLE_EDGE_WALL_SUFFIX, UV1=uv1)
 
 
-def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied=None):
+def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied=None, sample=None):
     """Outer edge: concrete edging strip (paving blocks) or flush flange (concrete / asphalt)."""
     if item.get("park_flush") is True:
         return
@@ -661,7 +685,7 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied
         nout = np.column_stack([d[:, 1], -d[:, 0]])        # right of travel = outside for CCW ring
         if zf is None:
             zf = np.nan_to_num(zgrid, nan=0.0)
-        Z = bilinear(zf, hf, P[:, 0], P[:, 1]) + S.PAVED_LIFT
+        Z = (bilinear(zf, hf, *P.T) if sample is None else sample(*P.T)) + S.PAVED_LIFT
         n = len(P)
         s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
         if edged:

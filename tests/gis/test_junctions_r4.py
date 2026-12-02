@@ -149,8 +149,10 @@ def test_guardrail_free_ends_are_turned_down_and_the_beam_is_decimated():
     # ADR 0159: the end is sunk - beam top GUARDRAIL_TERMINAL_END_TOP, its bottom edge below the foot line
     assert np.isclose((ends[:, 2] - 10.0).max(), S.GUARDRAIL_TERMINAL_END_TOP)
     assert (ends[:, 2] - 10.0).min() < -0.15
-    # 79 m straight: terminals + one straight piece, not 79 cells (12 rows x 4 kept stations at most 6)
-    assert len(beam.V) <= 12 * 6
+    # The eased terminals need extra stations. The long straight section is still one span.
+    assert len(beam.V) <= 12 * 8
+    stations = np.unique(beam.V[:, 0])
+    assert np.diff(stations).max() >= 79 - 2 * S.GUARDRAIL_TERMINAL_M
     posts = _posts(parts)[0]
     assert posts.V[:, 0].min() >= S.GUARDRAIL_TERMINAL_M - 0.2        # full-height posts start behind the terminal
     # ADR 0159: one short post in the middle of each terminal (the beam does not hang 4 m without a support)

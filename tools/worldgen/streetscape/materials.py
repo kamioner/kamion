@@ -1173,18 +1173,34 @@ M["korycin_belfry_tiles"] = {
 
 # Radule: local tints from the Commons references (WORKING_VALUE).
 M["radule_lime"] = {
-    **M["plaster_light"], "color": [0.76, 0.48, 0.33],
-    "macro": [18.0, 0.09], "runoff_strength": 0.32,
+    **M["plaster_light"], "color": [0.62, 0.505, 0.363],
+    "set_tile": True, "macro": [14.0, 0.22], "runoff": True, "runoff_strength": 1.65,
+    "splash_h": 1.65, "splash_band": [1.46, 0.68, 0.8],
 }
 M["radule_ochre"] = {
-    **M["radule_lime"], "color": [0.43, 0.29, 0.15], "runoff": False,
+    **M["plaster_light"], "color": [0.31, 0.215, 0.129], "set_tile": True, "runoff": False,
+}
+M["radule_plinth"] = {
+    **M["fieldstone_plinth"], "color": [0.17, 0.151, 0.125], "splash_band": [0.42, 0.85, 0.9],
+}
+M["radule_tower_reveal"] = {
+    **M["plaster_light"], "color": [0.245, 0.195, 0.135], "set_tile": True, "runoff": False,
 }
 M["radule_sheet"] = {
-    **M["grajewo_roof_graphite"], "color": [0.072, 0.079, 0.082],
-    "set_tile_m": [1.6, 2.0], "tint_linear": True,
+    **M["grajewo_roof_graphite"], "color": [0.22, 0.228, 0.229], "set_smooth": 0.56,
+    "set_tile": True, "tint_linear": True,
+}
+M["radule_flashing"] = {"color": [0.096, 0.109, 0.112], "rough": 0.53, "metal": 0.38}
+M["radule_window_frame"] = {"color": [0.142, 0.102, 0.060], "rough": 0.63}
+M["radule_iron"] = {"color": [0.037, 0.045, 0.043], "rough": 0.64, "metal": 0.20}
+M["radule_steps"] = {
+    "color": [0.29, 0.272, 0.246], "rough": 0.89, "texture_set": "concrete_precast", "set_tile": True,
 }
 M["radule_patina"] = {
-    "color": [0.039, 0.074, 0.058], "rough": 0.76, "metal": 0.17,
+    "color": [0.033, 0.078, 0.064], "rough": 0.72, "metal": 0.24,
+}
+M["radule_crown_metal"] = {
+    "color": [0.46, 0.31, 0.09], "rough": 0.58, "metal": 0.27,
 }
 M["radule_lantern_glass"] = {
     "color": [0.079, 0.061, 0.048], "rough": 0.52, "metal": 0.0,

@@ -71,8 +71,8 @@ namespace Game.Core.Navigation
             ManLanesAllowed = new uint[m]; ManLanesRec = new uint[m];
         }
 
-        /// <summary>Capacity that fits any simple route of <paramref name="g"/> (every point of every edge in both directions).</summary>
-        public static RoutePath For(RouteGraph g) => new RoutePath(2 * (g.Points.Length + g.EdgeCount) + 16, 2 * g.EdgeCount + 4);
+        /// <summary>Capacity for a path through distinct search states, including repeated edges with different via-way histories.</summary>
+        public static RoutePath For(RouteGraph g) => new RoutePath(g.SearchPointCapacity, g.SearchStateCount + 4);
 
         public void Clear()
         {

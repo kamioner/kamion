@@ -111,6 +111,7 @@ class EdgeSection:
     # the OSM shoulder=* / shoulder:width / shoulder:surface tags of the edge (roads.xsec.resolve)
     shoulder: dict | None = None
     osm_shoulder: dict | None = None
+    steep_seam_shear: bool = False  # authored opt-in for a measured oblique tile cut (ADR 0319)
     construction: bool = False      # authored (ADR 0215, owner D65 p.6): carriageway not open to traffic - no markings,
                                     # no lamps, no route-graph edge (roads.closures)
     truck_apron: dict | None = None  # authored (ADR 0218 + 0226): {width_m, height_m, material, code} - strip between
@@ -608,6 +609,8 @@ def apply_edge_overrides(net: Network, edges, overrides):
                     sec.lanes_fwd = sec.lanes
             if st.get("lamps") is False:
                 sec.provenance["no_lamps"] = ov["id"]      # ADR 0204: unlit rural road (streetscape.furniture.lamps)
+            if "steep_seam_shear" in st:
+                sec.steep_seam_shear = st["steep_seam_shear"] is True
             if "lane_width" in st:
                 sec.lane_w = float(st["lane_width"])
             if "edge_strip" in st:
