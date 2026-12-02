@@ -1342,3 +1342,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce3-s25 · pierwsza pętla Unity i pomiar
 - Pierwszy render Unity zapisał 64/64 kadry. Obejrzano próbę High: korona pełniejsza, ale z 7,5 m został pionowy odcinek pnia. W podglądzie korekty zamknięte prześwity High w dolnych 2/3 korony z 7,5 m spadły z 1021 do 51 pikseli wobec rundy 2. Próba końcowa dla 6 m ma 386 / 20 tris.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b018-spruce3-s25/test-b018.ps1` po zakończeniu końcowego renderu Unity i ułożeniu plansz.
+
+## codex-b018-spruce3-s25 · końcowe plansze Unity
+- Końcowy render Win64 zakończył się kodem 0, 64 PNG. Obejrzano cztery macierze main / runda 2 / runda 3 i dwie z lekką geometrią w High. Zwarta sylwetka High przy 7,5 i 20 m, widoczne krawędzie kart w lekkim wariancie z bliska. Cofnięto QualitySettings.
+- Następny krok: `Get-Content artifacts/codex-b018-spruce3-s25/pytest.log -Tail 10` po zakończeniu bieżącego procesu i zebranie recenzji wizualnej.
