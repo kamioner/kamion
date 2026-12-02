@@ -1259,3 +1259,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-route-height-s25 · profil po korekcie
 - Pomiar w pamięci na NMT po czyszczeniu potwierdził 2,45503 → 0,00040 m różnicy rzędnych i 4,34 → 1,84% maksymalnego spadku łańcucha s8-08. Dowód w profile-after.log.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous` na dostępnych GLB.
+
+## codex-route-height-s25 · odbiór i przekazanie
+- 101 GIS PASS, w tym testy 0275 i cztery bramki budżetowe. W zestawie linków 3 PASS i 1 FAIL na dostępnych GLB, gdzie wciąż jest uskok 2,452 m. Odbiór świeżych GLB i Unity pozostaje po redo s8-08, s8-11 i s8-12.
+- Następny krok lidera po fali 20: `git log --oneline 1a93accc5..codex-route-height-s25`. Po redo: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous`. Komendy importu i kamer High clear/overcast w artifacts/codex-route-height-s25/WYNIKI.md.
