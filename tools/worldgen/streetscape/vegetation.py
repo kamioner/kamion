@@ -561,6 +561,7 @@ def forest_stands(overrides):
                  0.6 factor on this range)
       mix        {species: weight} (replaces MIX[kategoria])
       spacing_m  jittered grid step (replaces SPACING[rodzaj])
+      hlod_crown_band  use the crown rows of the broadleaf edge bake for this stand (B-017)
       emergent   {share, height_m: [lo, hi]}: a few taller trees standing above the canopy (chosen by position hash)
       young_edge {width_m, height_m: [lo, hi], facing}: young regrowth belt along one facing edge (M68)
     Keyed by the BDOT id like forest_clearing; a target missing from the source data is reported as stale."""
@@ -578,6 +579,8 @@ def forest_stands(overrides):
             prm["mix"] = [float(o["mix"].get(k, 0.0)) for k in SPECIES]
         if "spacing_m" in o:
             prm["spacing_m"] = float(o["spacing_m"])
+        if o.get("hlod_crown_band"):
+            prm["hlod_crown_band"] = True
         if "emergent" in o:
             prm["emergent"] = (float(o["emergent"]["share"]), tuple(float(v) for v in o["emergent"]["height_m"]))
         if "young_edge" in o:
@@ -699,6 +702,7 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
 
     forests = []
     forest_mix = []
+    crown_bands = []
     n_floor = 0
     clear = forest_clearings(overrides, origin)
     crep = {"applied": [], "stale": []}
@@ -745,6 +749,8 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
                 poly = shapely.make_valid(poly.difference(gaps))
         forests.append(poly)
         forest_mix.append((poly, fk))
+        if st and st.get("hlod_crown_band") and fk == "broadleaf":
+            crown_bands.append(poly)
         P = _scatter(full, st.get("spacing_m", SPACING.get(rodzaj, 4.5)) if st else SPACING.get(rodzaj, 4.5), rng)
         sp = pick(rng, st.get("mix", MIX.get(kat, MIX[None])) if st else MIX.get(kat, MIX[None]), len(P))
         if use_chm and len(P):
@@ -1027,7 +1033,7 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
             for (x, y), zz, h0, g in zip(P, zc[j, i], hs, free):
                 lo, hi = hr if hr and sp != "shrub" else HEIGHT[sp]
                 h = h0 if h0 is not None else float(rng.uniform(lo, hi))
-                v = int(rng.integers(0, 3))
+                v = int(rng.integers(0, NVAR.get(sp, 3)))
                 yaw = float(rng.uniform(0, 6.2832))
                 lean = float(rng.uniform(0, 0.05))
                 if not g:
@@ -1126,6 +1132,7 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
     report["forest_floor"] = sum(1 for t in out if t["src"].endswith(":floor"))
     report["forest_mantle"] = sum(1 for t in out if t["src"].endswith(":edge"))
     report["_forest_mix"] = forest_mix
+    report["_forest_crown_bands"] = crown_bands
     return out, forests
 
 
