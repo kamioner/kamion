@@ -1382,3 +1382,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b017-horizon-s25 · generator
 - Dodano zakres UV koron w istniejącej ścianie HLOD i dwa jawne punkty topól nad skrajem. CHM 6BC0 ma p50 7 m i p90 11 m, a wybrane komórki przy torach 22,5 m i 18,5 m.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_horizon_0170.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b017-horizon-s25 · pomiar offline
+- Na geometrii archiwalnej porównano 13 komórek HLOD. Obie wersje mają 2134 trójkąty i 26 prymitywów. Nowe punkty leżą 20,82 m i 19,82 m od archiwalnych powierzchni wykluczenia. Reguła 1,8 m zastępuje jedną lipę.
+- Następny krok: `blender -b --factory-startup -P artifacts/codex-b017-horizon-s25/render.py` i oględziny High w dwóch pogodach.
