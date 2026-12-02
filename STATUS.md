@@ -1322,3 +1322,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce2-s25 · końcowe pasma Low i VQA
 - Końcowe Low ma 20 tris w pięciu nakładających się pasmach. Dociągnięto wewnętrzne pędy High do pnia i zwężono pień. Obejrzano cztery plansze końcowego visual-qa Unity (48 PNG). Cofnięto efekt uboczny Unity w QualitySettings.
 - Następny krok: `Get-Content artifacts/codex-b018-spruce2-s25/pytest.log -Tail 10` po ukończeniu końcowego przebiegu, następnie kopia dowodów i raport dla lidera.
+
+## codex-b018-spruce2-s25 · przekazanie
+- Końcowy przebieg: 88 PASS w 105,84 s, 48 kadrów Unity i cztery obejrzane plansze. Low przy 3 m nadal ma widoczne krawędzie poszczególnych pasm. Dowody i WYNIKI.md są w katalogu zadania, SHA-256 kopii 48 PNG są zgodne.
+- Następny krok lidera: `git diff --stat codex-b018-spruce-s25..codex-b018-spruce2-s25`, potem baseline, regeneracja i odbiór WorldC według WYNIKI.md.
