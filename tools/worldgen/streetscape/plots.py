@@ -1706,8 +1706,10 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
     _stem(kit, bole - 0.10 * up, bole + 0.96 * h * up, min(0.016 * h, 0.16), 0.006, yaw, sides=4)
     uv = PK.spruce_spray_uv(sprite)
     # WORKING_VALUE: ~0.5 m pitch, with a shorter lowest skirt and a separate leader.
-    levels = max(5, round(0.84 * h / 0.50) + 1)
-    pitch = h * 0.84 / (levels - 1)
+    skirt = min(0.065 * h, 0.32)
+    span = 0.905 * h - skirt
+    levels = min(31, max(5, round(span / 0.50) + 1))  # two main boughs and two inner cards must fit per tier
+    pitch = span / (levels - 1)
     # At larger heights spend the same budget on more whorls. Every bough gets
     # a drooping main spray. The lower whorls get additional hanging sprays.
     inner_count = 4 if levels <= 16 else 3 if levels <= 22 else 2
@@ -1720,7 +1722,7 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
 
     for level, count in enumerate(counts):
         f = level / (levels - 1)
-        height = h * 0.065 + pitch * level
+        height = skirt + pitch * level
         rotation = yaw + 2.40 * level + 0.32 * hfloat(key, "whorl", level)
         reach = radius * (1 - 0.89 * f) ** 1.06
         for i in range(count):
@@ -1733,7 +1735,8 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
             knee = root + 0.53 * length * out + min(0.07 * length, 0.11 * pitch) * up
             drop = min(0.34 * length, pitch * (0.53 + 0.30 * hfloat(seed, "droop")))
             tip = root + length * out - drop * up
-            tip[2] = max(z + 0.028, tip[2])
+            if level == 0:
+                tip[2] = z + 0.024 + 0.044 * hfloat(seed, "hem")
             roll = hfloat(seed, "roll") - 0.5
             wing = length * 0.24 * (side + roll * up)
             _spruce_twig(kit, uv, root, tip, wing, out + up, 0.64, knee)

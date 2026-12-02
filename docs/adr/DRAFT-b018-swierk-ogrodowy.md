@@ -10,4 +10,12 @@ Konary są zwężone i osadzone w pniu na różnej wysokości. Każdy niesie za�
 
 Obie wersje używają istniejącego atlasu i materiału `plot_kit`. Nowe UV dotyczą dwóch pól świerka. Kafle z wyeksportowanym wcześniej GLB czytają własne, osadzone tekstury, więc migracja odbywa się wraz z ich przebudową. Kanały i wymiary atlasu oraz UV pozostałych roślin i płotów zachowano.
 
-Dowody i testy w `artifacts/codex-b018-spruce-s25/`. Kontrola w scenie produkcyjnej po integracji. Lider regeneruje kafle według `kafle-redo.csv`, wykonuje import Win64 i porównuje `g7_p03_a`, `g7_p11_a`, `g7_p07_b` w High clear i overcast.
+Dowody rundy 1 w `artifacts/codex-b018-spruce-s25/`.
+
+## Runda 2
+
+Lider odrzucił pokrój rundy 1. Przy 7,5 m szerokie odrosty zlewały się w nieregularne kępy i zacierały piętra. Nowa korona ma zwężający się obrys świerka pospolitego. W High okółki mają projektowy rozstaw około 0,5 m. Obrót między nimi i drobny rozrzut położenia pędów różnicują kontur. Konar lekko się wznosi przy pniu, a za załamaniem opada. Osobne krótkie karty wypełniają środek, dolne końce schodzą tuż nad grunt, a przewodnik zamyka stożek. Rozstaw, zasięg korony i odcienie to `WORKING_VALUE`.
+
+Wariant bliski High mieści się w 392 trójkątach. Generator ogranicza liczbę kart na okółek wraz ze wzrostem liczby okółków. Low, Medium i dalszy High używają pięciu łamanych paneli wokół korony (20 trójkątów). Panele podpierają się na obwodzie i załamują w połowie wysokości, więc ich krawędzie nie zbiegają się w pionowy szew przy pniu. Każdy wariant używa tego samego materiału `plot_kit`. Wypieczono ponownie dwa istniejące pola świerka.
+
+Porównanie main, rundy 1 i rundy 2 używa tego samego drzewa o wysokości 6 m, kamer 3 / 3,8 / 7,5 / 20 m, High i Low oraz presetów clear i overcast. Dowody i komendy odtworzenia w `artifacts/codex-b018-spruce2-s25/WYNIKI.md`. Lider regeneruje kafle według listy kandydatów `kafle-redo.csv` z rundy 1, wykonuje import Win64 i sprawdza `g7_p03_a`, `g7_p11_a`, `g7_p07_b` w produkcyjnym WorldC.

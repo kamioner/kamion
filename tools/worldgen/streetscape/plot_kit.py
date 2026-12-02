@@ -720,8 +720,7 @@ def _spruce_card(rng, h, w):
         tier = (f * tiers + 0.13) % 1.0
         scallop = max(0.0, 1.0 - abs(tier - 0.31) / (0.29 if tier < 0.31 else 0.51))
         return (1 - f) ** 1.12 * (0.53 + 0.40 * scallop) + 0.005
-    # ADR 0170: opaque body out to 0.74 of the outline (was 0.62: the thin scalloped rim lost its alpha coverage in the
-    # mips and the cone read half-transparent from 40 m on)
+    # Keep a continuous inner silhouette so the narrow tips can disappear in mips without opening the whole crown.
     body = _body_mask(h, w, lambda f: (1 - f) ** 1.14 * 0.53 + 0.006, rng)
     # ADR 0159 (REVIEW s16-world-int P1, SBS 1801374 / 182011: "turkusowe polprzezroczyste stozki"): with G = B the
     # cards read turquoise in sun on Low (palette up to 72 / 96 / 94). Grey-green with a slight blue cast, darker

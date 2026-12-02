@@ -1310,3 +1310,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b018-spruce2-s25 · okółki i atlas
 - Po dwóch iteracjach podglądu model High 6 m ma 11 okółków, osobny przewodnik, krótkie iglaste odrosty i zagęszczony środek. High 392 i Low 20 tris. W Low pięć łamanych paneli opiera się na obwodzie korony.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b018-spruce2-s25/render-kontrolny.ps1`.
+
+## codex-b018-spruce2-s25 · spódnica w pełnej skali
+- Audyt siatki wykrył podniesioną spódnicę wysokich drzew. Zakotwiczono końcówki najniższego okółka nad gruntem i rozszerzono regresję do wysokości 2,5–16,5 m. Atlas zmienia 134 671 pikseli w dwóch polach. Uzupełniono ADR i pochodzenie tekstur.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b018-spruce2-s25/test-b018.ps1` po ukończeniu renderu kontrolnego oraz powtórzenie ujęć końcowej geometrii.

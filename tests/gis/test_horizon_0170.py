@@ -71,8 +71,8 @@ def test_spruce_lite_keeps_its_budget_and_lowers_the_skirt():
             assert np.linalg.norm(vertices[:2, :2].mean(axis=0)) > 0.1
 
 
-@pytest.mark.parametrize("h", (2.5, 6.0, 10.0, 16.5))
-def test_spruce_near_road_uses_local_boughs_with_a_ground_skirt(h):
+@pytest.mark.parametrize(("h", "whorls"), ((2.5, 5), (6.0, 11), (10.0, 18), (16.5, 30)))
+def test_spruce_near_road_uses_local_boughs_with_a_ground_skirt(h, whorls):
     from shapely import box
 
     radius = PLT._spruce_radius(h)
@@ -91,6 +91,7 @@ def test_spruce_near_road_uses_local_boughs_with_a_ground_skirt(h):
     u0, u1, v0, v1 = PK.spruce_spray_uv("spruce_a" if PLT.hfloat("k", "ss") < 0.5 else "spruce_b")
     assert ((u0 <= UV[fol, 0]) & (UV[fol, 0] <= u1) & (v0 <= UV[fol, 1]) & (UV[fol, 1] <= v1)).all()
     root_heights = []
+    tip_heights = []
     for P, faces, colour, layer in zip(kit.V, kit.T, kit.C, kit.L):
         if layer is False and colour[0, 3] > 0.5:
             assert len(faces) in (2, 4)
@@ -99,10 +100,12 @@ def test_spruce_near_road_uses_local_boughs_with_a_ground_skirt(h):
                 root, knee, tip = P.reshape(3, 2, 3).mean(axis=1)
                 assert root[2] < knee[2] and tip[2] < knee[2]
                 root_heights.append(root[2])
+                tip_heights.append(tip[2])
     gaps = np.diff(sorted(root_heights))
     gaps = gaps[gaps > 0.25]
-    assert len(gaps) == max(5, round(0.84 * h / 0.5) + 1) - 1
+    assert len(gaps) == whorls - 1
     assert 0.4 <= np.mean(gaps) <= 0.6
+    assert 0.02 <= min(tip_heights) <= 0.07
     far = PLT.Kit()
     PLT.spruce(far, p, 0.0, h, "k", close=False)
     for a, b in zip(kit.out(low=True), far.out()):
