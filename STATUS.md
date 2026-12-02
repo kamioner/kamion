@@ -1251,3 +1251,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-route-height-s25 · bramki GIS
 - 101/101 w testach ADR 0275, regresjach fali 19 i czterech bramkach budżetowych. Obejrzano zachowane kadry High clear i overcast. Przygotowano kamery skierowane wzdłuż i w poprzek w415473452.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-route-height-s25/width-impact.py` z PYTHONPATH tools/worldgen, potem profil po korekcie i odczyt zachowanych GLB.
+
+## codex-route-height-s25 · zasięg redo
+- Skan 68 regionów w D94 potwierdził zmianę szerokości tylko na przecięciu w536432108. Półszerokości 4,752359 / 4,750000 m przechodzą w 4,751180 / 4,751180 m. Redo: s8-08, s8-11, s8-12.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-route-height-s25/profile-after.py` z PYTHONPATH tools/worldgen, a potem test linków na dostępnych GLB.
