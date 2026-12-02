@@ -1,0 +1,53 @@
+# PRZEGLĄD — gałąź `mistral-review-integration2-s25` (integracja generatorów v2, tylko odczyt)
+
+Przeglądający: mistral-review-integration2-s25. Zakres: diff gałęzi vs baza (treść diffu z zadania) — przegląd kodu pod kątem błędów logicznych, regresji, niedeterminizmu, szwów między kaflami i zgodności KRTG v3 (writer Python ↔ czytnik C#). **Kodu nie zmieniano.**
+
+Weryfikacja wykonana lokalnie (tylko odczyt repo): bramki budżetowe `test_budget_0221 / test_typology_0238 / test_world_v31 / test_hero_bridge` → **69/69 PASS**; `tools/worldgen/navgraph/tests` → **73/73 PASS**; `dotnet test tools/nav-runner/NavRunner.sln` → **119/119 PASS**; zestaw zmienionych/nowych testów GIS (szwy, cuttings, terrain_fit, kukurydza, wave_offline, s8_loop, dojlidy, city_budget, effective_graph, surface_safety, fields r3/r4, junctions, wave19 seams, radule) → **237 passed, 2 failed** — oba FAIL-e to dokładnie zastane przypadki opisane w `artifacts/codex-gen-integration2-s25/GIS.md` (`test_city_budget_s25::test_tile_frame_budget[dw669-starosielce]` Low 1 588 805 > 1 550 000 i `[dw671-jezewo-02]` High 2 102 182 > 2 000 000; oba reprodukowane na gałęziach źródłowych wg GIS.md).
+
+## Werdykt ogólny
+
+Brak blokera P1. KRTG v3 jest bajtowo zgodny między generatorem a oboma czytnikami C# (gra + nav-runner kompiluje te same pliki przez `Sim.csproj`), a A* po stanach via-way (trie + suffix links) czyta się poprawnie — KMP-suffixy linkowane BFS-owo, zobowiązania krótszych sufiksów egzekwowane, `Forbidden`/`HasOnly`/`OnlyStep` zgodne z ADR 0150 dopiskiem. Determinizm: wszystkie zmienione generatory są deterministyczne (atlas `verge_atlas` seed 334; wzrost kukurydzy to hash-noise pozycji EPSG:2180 — zgoda na szwie; skrypt Blendera Radul bez RNG; wszystkie wyjścia z setów posortowane). Szwy: `steep_seam_shear` bramkowany per way (ADR 0319), taper szerokości poniżej 5 mm zgodny z ADR 0275, kotwica z s8-08 podpięta przez istniejący mechanizm `node override {z}` (`profile.py:71`).
+
+## Uwagi
+
+### P2
+
+1. **`tools/worldgen/navgraph/build_route_graph.py:421-460` (`map_via_way`) — nieograniczone DFS po ścieżkach.** Stos `(end, member, step, seen)` rozgałęzia się "zostań w członku / przejdź do następnego" na każdej krawędzi via-way; `visited` blokuje tylko powrót do węzła, więc liczba prostych ścieżek może być wykładnicza względem liczby krawędzi jednego via-way (długa droga rozwidlona na setki krawędzi). Brak limitu liczby eksplorowanych ścieżek i liczby `chains` — przy patologicznej relacji OSM generator może się zawiesić lub zjeść pamięć. Determinizm wyniku jest zachowany (stos LIFO, listy deterministyczne, wynik sortowany), ale czas/pamięć nie są ograniczone. *Propozycja:* limit np. 4096 eksplorowanych ścieżek na relację; przy przekroczeniu → relacja do `unmapped` (diagnostyka `UNVERIFIED` już drukuje się w `_run_region`, linia ~1083).
+
+2. **`tools/worldgen/build_region.py:97-108` + `Data/SourceManifests/gugik-nmt-2025-monki-gap-fill.json` — arkusz fallback nie jest w repo, świeży build `monki` się wywala.** `Data/raw/nmt-monki-2025/83334_1748311_N-34-94-D-a-3-4.asc` istnieje tylko w `artifacts/codex-gen-integration-s25/nmt-monki-2025/` (sprawdzone w worktree: katalog nie istnieje w `Data/raw`, które jest junctionem do main). `build_terrain` z `fallback_nmt_id` rzuca `ValueError` przy braku pliku lub niezgodności SHA — czyli na czystym checkoutcie gałęzi `build_region --region monki` kończy się błędem, dopóki ktoś ręcznie nie skopiuje pliku wg procedury redo w `Data/Plans/d67-etap3/PLAN.md` (URL + SHA są przypięte, więc odtworzenie z sieci jest możliwe). *Propozycja:* dodać do `build_region`/loadera manifestów krok "pobierz + zweryfikuj SHA, gdy `in_git: false` i plik brakuje" (tak jak inne surowe źródła), albo jawny preflight fali 21, który blokuje start bez tego pliku.
+
+3. **`tools/worldgen/build_region.py:134` — `nmt_fallback.samples` liczy wypełnienia na pełnym bounds (z marginesem 32 m), a plan akceptuje 979 dla rdzenia.** `fill_nmt_from_sheets` działa na `bounds` = bbox + margin, więc jeśli w marginesie są węzły NoData 2022 pokryte arkuszami 2025, `samples` będzie > 979 i nie zgadza się z kryterium odbioru w `PLAN.md` ("`nmt_fallback.samples = 979`"). `missing_samples` jest liczone po przycięciu do rdzenia — niespójne z `samples`. *Propozycja:* zapisać oba liczniki (rdzeń / pełne bounds) albo uściślić PLAN.md, że 979 dotyczy rdzenia.
+
+### P3
+
+4. **`tools/worldgen/streetscape/stage.py:291-295` — ciche pominięcie `road_cutting`, gdy id nie pasuje do źródła.** `wall_lines` budowane tylko z `FU.retaining_lines(src, origin)` (waye z `barrier=retaining_wall`); jeśli `retaining_osm_ways` z override'u nie ma odpowiednika w `src`, wynik to `wall_lines: 0` w raporcie i brak wpisu o stale/niezastosowanym override (mechanizm `overrides_stale` łapie tylko override'y sieci drogowej). *Propozycja:* dopisać niepasujące id do raportu (`road_cutting.unmatched_ways`) jak `overrides_stale`.
+
+5. **`tools/worldgen/roads/meshing.py:136` — bramka `steep_seam_shear` czytana tylko z sekcji końcowej łańcucha.** `net.sec_list[c.sec_idx[0 / -1]].steep_seam_shear` — dziś OK, bo override `osm_way` ustawia flagę na wszystkich sekcjach tego waya (`network.py:612`), ale gdyby łańcuch kończył się sekcją innego waya, decyduje tylko ona. *Propozycja:* OR po wszystkich sekcjach końca łańcucha (`any(...)`).
+
+6. **Zmiany kontraktów w testach (z dokumentacją, do akceptacji lidera):** `tests/gis/test_fields_r4_0334.py:169` krycie komórki ściany `> 0.85` → `(0.60, 0.88)` (corn-s25: karta nie może być wypełnionym prostokątem); `tests/gis/test_junctions_r4.py:152` limit stacji belki `12*6` → `12*8` (wygaszane terminale potrzebują więcej stacji; nadal asercja pojedynczego długiego przęsła). Obie zmiany zamierzone i opisane w komentarzach/ADR; nie są regresją.
+
+7. **`artifacts/codex-gen-integration2-s25/WYNIKI.md` — sekcje „Redo" i „DW678" powtórzone 5×** (wynik scalenia). Higiena raportu, nie kod. *Propozycja:* deduplikacja przed przekazaniem liderowi.
+
+8. **KRTG v3 — dwie drobne obserwacje (nie blokują):** (a) C# `RouteGraph.Parse` akceptuje v3 z `count == 0` (`ReadViaWay` wychodzi wcześniej), czego writer nigdy nie emituje — nieszkodliwe; (b) `RoutePlanner.Push` nie ma już strażnika `m_HeapCount >= m_HeapItem.Length` — bezpieczne, bo długość sterty = liczba stanów (`SearchStateCount + 1`), więc przepełnienie nie może wystąpić, ale komentarz "cannot happen" zniknął wraz z guardem. *Propozycja:* zostawić komentarz przy nowym `m_HeapPosition`.
+
+## Co sprawdziłem pozytywnie (bez uwag)
+
+- **KRTG v3 format**: kolejność sekcji (names → nodes → edges z limitami po `nPts` przed punktami → restrictions → lanes → via-way) zgodna bajt-w-bajt między `serialize`/`parse` (Python) a `RouteGraph.Parse`/`ReadViaWay` (C#); walidacje identyczne (kind 0/1, len ≥ 3, zakres `directed < 2*edges`, zakaz odwrócenia oneway, spójność `StartNode(d) == previousEnd`, trailing bytes). Wersjonowanie: v3 tylko gdy są via-way, v1/v2 nadal czytalne; nav-runner używa tych samych plików gry (`Sim.csproj` linkuje `game/Assets/_Project/Core/Navigation/*.cs`). Zweryfikowane wykonaniem: navgraph 73/73, nav-runner 119/119.
+- **A\* po stanach via-way**: trie + suffix-links (BFS, prefiksy krótsze przed dłuższymi), `AdvanceSearchState` egzekwuje wszystkie pasujące sufiksy, `next` = najdłuższy prefiks; pojemności `RoutePath.For`/`SearchPointCapacity` policzone z `m_ViaWayExtraPoints` — testy zero-alloc przechodzą. Start trasy przez `AdvanceSearchState(-1, d)` zgodny z ADR 0150 ("start zna tylko krawędź startową").
+- **Szwy**: `seam_shear` (kąt do 78,69° tylko z `steep_seam_shear: true` na wskazanym wayu, ADR 0319), `seam_taper` (blendowalne półszerokości uzgadniane poniżej 5 mm z `WIDTH_EPS_M`, `lanes_follow_width` dopiero od 2,5 mm — zgodne z ADR 0275), `s8_xsec_overrides --check` obejmuje teraz `WEST_TILES` i test `test_s8_loop.py` pilnuje identycznych `set` na wspólnych wayach między kaflami; kotwica z `s8-08` (węzeł `Bw415473452:...`, z = 119,889) korzysta z istniejącego `node_heights` (`profile.py:71-74`).
+- **Determinizm**: brak nieposianego RNG w zmienionych generatorach; `maize_growth` = funkcja pozycji EPSG:2180 (test zgodności na szwie w `test_maize_silhouette_s25.py`); wszystkie wyjścia z setów sortowane (`sorted(set(...))` w KRTG, `sorted(path_grades)`, sortowanie taperów).
+- **Fallback NMT Mońki**: `fill_nmt_from_sheets` wypełnia tylko węzły NaN pierwotnego rastra (istniejące próbki nietknięte — audyt to asercuje), SHA-256 arkuszy weryfikowane przed użyciem, resztki NoData po fallbackzie → twardy błąd (`build_region.py:107-108`); kolejność: fallback przed IDW-repair marginesu, więc w marginesie też wygrywa pomiar 2025.
+- **DW669**: klasyfikacja C (`city_budget_analysis.py:585`, `city_chunk_budget.py:103`) i `k_DenseCityTiles` w `WorldSceneBuilder.cs:391` spójne ze sobą i z ADR 0282 (Bacieczki = city_outer, nie w zbiorze dense). Shader: `cross(dy, dx)` to refaktor bez zmiany wartości; blok triplanarny skarp działa tylko dla `terrain_grass` (`_GROUNDMASKS`, `WorldPbrMaterials.cs:468`) — zgodne z opisem ADR 0033 (ściany oporowe mają własne UV0 w metrach).
+- **Markowania**: `clear_zebra_paint` wycina linie podłużne (w tym między pasami zebry — hull) i strzałki P-8 tylko na tym samym poziomie (`OVERLAP_DZ_M`), zebry nie tną samych siebie; testy jednostkowe pokrywają wszystkie kindy.
+
+## Czego nie zrobiłem
+
+- Nie uruchamiałem Unity / build_world / visual-qa (poza zakresem przeglądu odczytowego; slot heavy niepotrzebny) — odbiór High clear/overcast nowych produktów (Radule zza ekranów S8, wykopy DW669, szwy 22/23, s8-08/07) pozostaje `UNVERIFIED` i czeka na lidera po fali 20, zgodnie z WYNIKI.md.
+- Nie weryfikowałem wizualnie atlasu kukurydzy ani GLB Radul (brak rendera w tym środowisku) — oparłem się na testach kontraktowych (silhouette, LOD, UV1) i raporcie gałęzi.
+- Nie sprawdzałem zawartości binarnej `radule_church.glb` poza metadanymi (SHA w `radule_church_meta.json` zgodny z LFS pointerem).
+- Pełny GIS (3919 przypadków) nie był tu przeprowadzany — mój podzbiór 237+2 plus bramki 69/69 i nawigacja 73+119; pełny wynik wg raportu Codexa to 3889 PASS / 10 znanych FAIL (wszystkie zastane, sklasyfikowane w GIS.md).
+
+## Następny krok dla lidera
+
+1. Rozstrzygnąć P2-1 (limit DFS w `map_via_way`) i P2-2 (automatyczne pobieranie arkusza fallback lub preflight fali 21) przed scaleniem.
+2. Po odbiorze fali 20: `git merge --no-ff mistral-review-integration2-s25` (uwzględnić znane konflikty STATUS.md / LICENSES.md / wave-runtime.ps1 / ADR 0150 opisane w WYNIKI.md), potem procedura redo Mońki z `Data/Plans/d67-etap3/PLAN.md` i kolejka 66 pozycji z `artifacts/codex-gen-integration2-s25/redo.csv`.

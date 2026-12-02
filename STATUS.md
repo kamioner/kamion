@@ -1549,3 +1549,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-gen-integration2-s25 · domknij pełny GIS i przekazanie
 - 3919 zebranych, 12 wyłączeń zapisu, 3888 PASS, 11 FAIL, 6 SKIP, 2 XFAIL. Po ponowieniu testu zacieków: 3889 PASS i 10 znanych FAIL. Raport i kolejka gotowe.
 - Następny krok: git merge --no-ff codex-gen-integration2-s25 po odbiorze fali 20
+
+## mistral-review-integration2-s25 · przegląd read-only gałęzi integracji
+- Przeczytano CLAUDE.md, AGENT-RULES, docs/06, raport Codexa. Przegląd kodu: KRTG v3 zgodny bajtowo (navgraph 73/73, nav-runner 119/119), bramki budżetowe 69/69, podzbiór GIS 237 PASS + 2 znane zastane FAIL (zgodne z GIS.md). Determinizm OK. Uwagi: 3×P2 (limit DFS w map_via_way, brak arkusza fallback monki w repo, samples liczony z marginesem), 5×P3 — szczegóły w artifacts/mistral-review-integration2-s25/PRZEGLAD.md.
+- Następny krok lidera: rozstrzygnąć P2 przed scaleniem; po fali 20 `git merge --no-ff mistral-review-integration2-s25`, potem redo Mońki wg Data/Plans/d67-etap3/PLAN.md.
