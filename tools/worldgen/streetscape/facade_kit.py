@@ -87,11 +87,13 @@ def safe_u(u, ops, L):
     return u if 0.3 < u < L - 0.3 else None
 
 
-def wall_pieces(wwo, acc, a, d, nout, L, zb, zt, ops, u_acc, vref, zsplits, usplits, mat_fn, layer=L0, col_fn=None, **kw):
+def wall_pieces(wwo, acc, a, d, nout, L, zb, zt, ops, u_acc, vref, zsplits, usplits, mat_fn, layer=L0, col_fn=None,
+                continuous_openings=False, **kw):
     """Wall split into rectangles (u ranges x z ranges) of different materials; openings are clipped to every
     piece (splits are moved off the openings beforehand, so no fake jambs or sills appear)."""
     zs = [zb] + sorted({z for z in zsplits if z is not None and zb + 0.05 < z < zt - 0.05}) + [zt]
     us = [0.0] + sorted({u for u in usplits if u is not None and 0.05 < u < L - 0.05}) + [L]
+    wall_kw = dict(kw, draw_infill=False) if continuous_openings else kw
     for u0, u1 in zip(us, us[1:]):
         for z0, z1 in zip(zs, zs[1:]):
             mat = mat_fn(u0, u1, z0, z1)
@@ -108,9 +110,16 @@ def wall_pieces(wwo, acc, a, d, nout, L, zb, zt, ops, u_acc, vref, zsplits, uspl
                     pc.append((ua - u0, ub - u0, va, vb, o[4], o[5], m, *o[7:]))     # o[7:]: barn tint (ADR 0238 d. r3)
             if col_fn is not None:
                 wwo(acc, layer, mat, a + d * u0, d, nout, u1 - u0, z0, z1, pc, u0=u_acc + u0, vref=vref,
-                    col=col_fn(u0, u1, z0, z1, mat), **kw)
+                    col=col_fn(u0, u1, z0, z1, mat), **wall_kw)
             else:
-                wwo(acc, layer, mat, a + d * u0, d, nout, u1 - u0, z0, z1, pc, u0=u_acc + u0, vref=vref, **kw)
+                wwo(acc, layer, mat, a + d * u0, d, nout, u1 - u0, z0, z1, pc, u0=u_acc + u0, vref=vref, **wall_kw)
+    if continuous_openings:
+        # Generate jambs and infill once so a material seam cannot split a gate or restart its UVs.
+        for ua, ub, va, vb, *detail in ops:
+            va, vb = max(va, zb), min(vb, zt)
+            if vb - va > 0.05:
+                wwo(acc, layer, mat_fn(ua, ub, va, vb), a + d * ua, d, nout, ub - ua, va, vb,
+                    [(0.0, ub - ua, va, vb, *detail)], u0=u_acc + ua, vref=vref, **kw)
 
 
 # ------------------------------------------------------------------------------------------- details

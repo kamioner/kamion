@@ -791,7 +791,7 @@ def _house_frame_3d(acc, layer, A, B, C, D, back, d3, n3, w, h, rect):
 
 def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0, vref=0.0, runoff=None, reveal=None,
                        ground=None, sills=None, bold_sill=False, col=None, frame_3d=False, sill_mat=None,
-                       col_z=None, sill_single=False, reveal_ao=False):
+                       col_z=None, sill_single=False, reveal_ao=False, draw_infill=True):
     """Wall rectangle [0, L] x [zb, zt] in the vertical plane through p0 along d, minus rectangular
     openings [(ua, ub, va, vb, depth, kind, mat_in)]. Adds reveals and the recessed infill.
     runoff = (z_top, u_offset, length_scale): the wall face gets TEXCOORD_1 = (u_offset + u, 1 + (z_top - z) /
@@ -885,6 +885,8 @@ def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0
                 acc.quad(layer, mat, P(c0, z0_), P(c1, z0_), P(c1, z1_), P(c0, z1_),
                          uv=[[u0 + c0, z0_ - va_], [u0 + c1, z0_ - vb_], [u0 + c1, z1_ - vb_], [u0 + c0, z1_ - va_]],
                          uv1=uv1, col=qcol)
+    if not draw_infill:
+        return
     n3 = np.append(nout[:2], 0.0)
     d3 = np.append(d[:2], 0.0)
     for (ua, ub, va, vb, depth, kind, mat_in), o_tint in [(o[:7], o[7] if (o[5] == "barn_door" and len(o) > 7) else None)
@@ -1356,6 +1358,37 @@ def _house_rows(zref, zbase, sh, storeys, ztop):
             break
         n += 1
     return n
+
+
+def hall_facade_openings(L, ground, wall_top, key, profile, access, docks, windows):
+    """Industrial elevation for a single wall. Dimensions and layout are WORKING_VALUE."""
+    ops = []
+    if access and not docks:
+        for u, w, h, depth, infill in (
+            (L * 0.25, 1.0, 2.10, 0.08, cells("door_steel", FA.hint(key, "pd"))),
+            (L * 0.72, 4.0, 4.20, 0.16, "garage_door"),
+        ):
+            ua, ub = u - w / 2, u + w / 2
+            z = max(ground(t) for t in (ua, u, ub)) + 0.04
+            h = min(h, wall_top - z - 0.35)
+            if h >= (2.0 if w == 1.0 else 3.0):
+                ops.append((ua, ub, z, z + h, depth, "door", infill))
+    if not windows or L < 10:
+        return ops
+    z = wall_top - (1.45 if profile == "ribbon" else 1.70)
+    if z < max(ground(t) for t in (0, L / 2, L)) + 2.5:
+        return ops
+    # One or two grouped runs, with atlas mullions rather than individual recessed openings.
+    centers = (0.32, 0.68) if L >= 30 else (0.5,)
+    panes = min(5, max(2, int(L * (0.23 if len(centers) == 2 else 0.52) / 2)))
+    width = panes * (2.0 if profile == "ribbon" else 1.6)
+    for i, t in enumerate(centers):
+        ua, ub = L * t - width / 2, L * t + width / 2
+        if any(ua < o[1] + 0.15 and ub > o[0] - 0.15 and z < o[3] + 0.15 for o in ops):
+            continue
+        lights = cells("hallw", *(FA.hint(key, "ribbon", i, j) for j in range(panes)))
+        ops.append((ua, ub, z, z + 0.85, 0.10, "ribbon", lights))
+    return ops
 
 
 def facade_openings(typ, L, zref, ztop, storeys, key, is_main, docks_here, variant=None, sh=None, zbase=0.3):
@@ -2080,7 +2113,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
     for b in blds:
         poly, p, typ = b["poly"], b["props"], b["typ"]
         st_mode = bool(b.get("small_town"))
-        rural_shed = typ == "shed" and bool(b.get("rural_outbuilding"))      # ADR 0238 d. props-fix-s24
+        rural_shed = typ == "shed" and bool(b["ovr"].get("rural_outbuilding", b.get("rural_outbuilding")))
         sub = b.get("sub") or TY.DEFAULT_SUBTYPE.get(typ, typ)
         counts[typ] = counts.get(typ, 0) + 1
         ring = np.asarray(poly.exterior.coords)
@@ -2140,6 +2173,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             wall = b["ovr"].get("wall_material") or hpick(key, TY.PAVILION_WALLS if sub == "pawilon" else OFFICE_WALLS)
         # ADR 0126: authored frontage of a trade pavilion (override `frontage`): its own walls on both LODs
         front = FR.plan(b["ovr"].get("frontage")) if typ in ("office", "hall", "shed") else None
+        hall_facade = b["ovr"].get("hall_facade") if typ == "hall" and not front else None
+        if hall_facade is not None and hall_facade not in ("ribbon", "grouped"):
+            raise ValueError(f"building {key}: unsupported hall_facade {hall_facade!r}")
         if front:
             wall = front["wall"]
             frontages += 1
@@ -2205,6 +2241,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
         dist = [roads_poly.distance(shapely.Point(*(0.5 * (a + c_)))) if roads_poly is not None else 0 for a, c_ in edges]
         main = int(np.argmin(dist)) if dist else 0
         lens = [float(np.linalg.norm(c_ - a)) for a, c_ in edges]
+        access_edge = min((i for i, length in enumerate(lens) if length >= 12), key=dist.__getitem__, default=None) if hall_facade else None
         # ADR 0238 d. props-fix r2 (neon-outbuildings2-s24): a Polish rural barn puts its wide double doors on the long
         # eave wall (and drive-through barns >= 12 m / >= 120 m2 have them on both long walls), even when a gable end is
         # marginally closer to a side road.
@@ -2375,6 +2412,14 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     acc.quad("buildings", FR.LINTEL_MAT, c0_, c1_, c1_ + p0_, c0_ + p0_)                 # soffit
                     acc.quad("buildings", FR.LINTEL_MAT, c0_ + p0_ + up_, c1_ + p0_ + up_, c1_ + up_, c0_ + up_)
                     acc.quad("buildings_low", FR.LINTEL_MAT, c0_ + p1_, c1_ + p1_, c1_ + p1_ + up_, c0_ + p1_ + up_)
+            elif hall_facade:
+                def grade(u):
+                    q = a + d * u
+                    return float(hf.sample(np.array([q[0]]), np.array([q[1]]))[0])
+
+                ops = hall_facade_openings(L, grade, zt - 0.4, f"{key}:{ei}", hall_facade,
+                                           ei == access_edge, dk is not None or bool(gates_b),
+                                           variant.get("hall_windows", True))
             else:
                 ops = facade_openings(typ, L, zref, zt, storeys, f"{key}:{ei}", is_main, dk is not None,
                                       dict(variant, balcony=bal_group if ei in bal_edges else False, main=ei == main,
@@ -2387,6 +2432,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     ops, lambda u, a=a, d=d: hf.sample(np.array([a[0] + d[0] * u]), np.array([a[1] + d[1] * u]))[0], zt)
             if dk:
                 zf = dk["yard_z"] + S.DOCK_FLOOR_H
+                if hall_facade:
+                    ops = [o for o in ops if o[2] >= zf + S.DOCK_DOOR_H + 0.15 or o[5] == "gate"]
                 for dock in dk["docks"]:
                     ops.append((dock["u"] - S.DOCK_DOOR_W / 2, dock["u"] + S.DOCK_DOOR_W / 2, zf, zf + S.DOCK_DOOR_H,
                                 0.25, "dock", "dock_door"))
@@ -2420,6 +2467,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             elif typ == "hall":
                 # plinth (concrete, up to dock floor) + cladding scheme + coping on top
                 zpl = (dk["yard_z"] + S.DOCK_FLOOR_H) if dk else zref + 0.6
+                if hall_facade and not dk:
+                    zpl = max(grade(u) for u in (0, L / 2, L)) + 0.60
+                    zpl = min(zpl, zt - 1.0, *(o[2] - 0.15 for o in ops if o[5] == "ribbon"))
                 # ADR 0185: authored plinth top (m, height datum) of a hall on a slope - the rule plinth is 0.6 m
                 # above the MEDIAN ground of the outline, i.e. 2-3 m of dark wall on the low side of a large hall
                 if not dk and b["ovr"].get("hall_plinth_z") is not None:
@@ -2455,17 +2505,22 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
 
                 FK.wall_pieces(wall_with_openings, acc, a, d, nout, L, zbot, zt - 0.4, ops, u_acc, zref,
                                [zpl, zlow, ztopb], [], hall_mat, runoff=ro, col_fn=hall_col_fn, ground=hall_ground,
-                               sill_single=True, reveal_ao=True)
+                               sill_single=True, reveal_ao=True, continuous_openings=bool(hall_facade))
 
                 # LOD1 hall wall (HANDOVER pkt 7): the same plinth height, colour bands and dock doors as LOD0
                 # (dock doors as recessed openings, ~10 triangles each; windows / personnel doors stay LOD0
                 # detail), so Low and High show the same hall. Before: one ivory band, the red top band of this
                 # hall and every dock existed on High only.
+                lod1_ops = [o for o in ops if o[5] in ("dock", "gate") or
+                            (hall_facade and (o[5] == "ribbon" or o[6] == "garage_door"))]
+                if hall_facade:
+                    lod1_ops = [(*o[:4], 0.0, *o[5:]) if o[5] == "ribbon" else o for o in lod1_ops]
+
                 def lod1_pieces(lay, a=a, d=d, nout=nout, L=L, zt=zt, hall_mat=hall_mat, zs=[zpl, zlow, ztopb],
-                                dock_ops=[o for o in ops if o[5] in ("dock", "gate")], ro=lod1_ro, hcf=hall_col_fn):
-                    FK.wall_pieces(wall_with_openings, acc, a, d, nout, L, zbot, zt, dock_ops, u_acc, zref, zs, [],
+                                ops=lod1_ops, ro=lod1_ro, hcf=hall_col_fn):
+                    FK.wall_pieces(wall_with_openings, acc, a, d, nout, L, zbot, zt, ops, u_acc, zref, zs, [],
                                    hall_mat, layer=lay, runoff=ro, reveal=FK.L1_MAT["reveal_hall"], col_fn=hcf,
-                                   ground=hall_ground)
+                                   ground=hall_ground, continuous_openings=bool(hall_facade))
                 P3 = lambda q, z: [q[0], q[1], z]
                 acc.quad("buildings", "hall_flashing", P3(a + nout * 0.03, zt - 0.4), P3(c_ + nout * 0.03, zt - 0.4),
                          P3(c_ + nout * 0.03, zt), P3(a + nout * 0.03, zt))

@@ -1326,3 +1326,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hall-typology-s25 · rozpoznanie
 - Reguły hal mają już cokół, sporadyczne małe okna, drzwi i bramy. Brakuje oszczędnego wariantu pasm okien na wskazanych fasadach DW678. Przegląd fali 20 potwierdza defekt.
 - Następny krok: `Get-Content Data/Regions/dw678-02/generated/control_cameras.json` i pomiar siatek generatora dla wskazanych kamer.
+
+## codex-hall-typology-s25 · generator i dane
+- Warianty `ribbon` i `grouped` używają atlasu oraz istniejącej bramy segmentowej. Próg wejść uwzględnia lokalny teren. Otwory omijają podział ościeży na wysokości cokołu. Dwa budynki gospodarcze dostają istniejący wariant wiejski zgodnie z klasą BDOT10k.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
