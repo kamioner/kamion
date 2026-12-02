@@ -1310,3 +1310,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-redo-queue-s25 · bramki budżetowe
 - Cztery zestawy GIS przeszły 73/73 w 60,46 s. Slot heavy zwolniony. Audyt zapisuje odciski i porównuje produkty w trybie odczytu.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-redo-queue-s25/preflight.ps1` po wygenerowaniu CSV przez `audit.py`.
+
+## codex-redo-queue-s25 · kolejka i odciski
+- Unia raportów 85 identyfikatorów, w tym 4 bez manifestu i GLB. Kolejka 81/81 zbudowanych kafli buildu #12. Zapisane odciski wskazują 15 lokalnych rozbieżności wejść, a porównanie z falą 20 obejmuje 23 kafle z własnymi lub sąsiednimi zmianami. Produkty z manifestów zgodne według SHA.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-redo-queue-s25/preflight.ps1`.

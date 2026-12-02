@@ -1,0 +1,67 @@
+{
+  "base": "ae1289b728ad7776bc898747f1f7cbc30c76ddac",
+  "accepted_wave": "2529464d2",
+  "input_manifest_changes": {
+    "overrides.yaml": 15
+  },
+  "tiles_with_manifest_input_changes": 15,
+  "tiles_with_local_or_seam_changes": 23,
+  "manifest_count": 81,
+  "build_counts": {
+    "d67-full": 54,
+    "d67-etap1": 68,
+    "d67-etap2": 68
+  },
+  "build_union": 81,
+  "build_missing_manifests": [],
+  "lists_counts": {
+    "integration": 66,
+    "B-008": 81,
+    "B-011": 54,
+    "B-019": 68
+  },
+  "list_union": 85,
+  "listed_without_manifest": [
+    "dk65-grajewo-19",
+    "dk8-korycin-11",
+    "dk8-korycin-12",
+    "dw676-suprasl-01"
+  ],
+  "built_without_list": [],
+  "derived_with_glb_without_manifest": [],
+  "world_product_issue_count": 0,
+  "world_product_issue_tiles": [],
+  "exact_anchor_stamps": 81,
+  "stamp_failures": {},
+  "accepted_code_signature": "76ff139540b116333f41df8a7e76c7fe8ba035ebcb1d68ba6f0844053e9cac89",
+  "current_code_signature": "a220daea858717a75f33accae0b3fba2a8eb3143800a852e971854189429a48c",
+  "code_changes": [
+    "tools/worldgen/build_region.py",
+    "tools/worldgen/navgraph/build_route_graph.py",
+    "tools/worldgen/roads/authored_paint.py",
+    "tools/worldgen/roads/build_world.py",
+    "tools/worldgen/roads/consistency.py",
+    "tools/worldgen/roads/markings.py",
+    "tools/worldgen/roads/meshing.py",
+    "tools/worldgen/roads/network.py",
+    "tools/worldgen/roads/seam_taper.py",
+    "tools/worldgen/roads/standards.py",
+    "tools/worldgen/roads/through_lines.py",
+    "tools/worldgen/streetscape/buildings_mesh.py",
+    "tools/worldgen/streetscape/field_crops.py",
+    "tools/worldgen/streetscape/furniture.py",
+    "tools/worldgen/streetscape/gate3_landmarks.py",
+    "tools/worldgen/streetscape/materials.py",
+    "tools/worldgen/streetscape/paved.py",
+    "tools/worldgen/streetscape/plantings.py",
+    "tools/worldgen/streetscape/plots.py",
+    "tools/worldgen/streetscape/props.py",
+    "tools/worldgen/streetscape/sources.py",
+    "tools/worldgen/streetscape/stage.py",
+    "tools/worldgen/streetscape/typology.py",
+    "tools/worldgen/streetscape/verge_atlas.py",
+    "tools/worldgen/terrain.py",
+    "tools/worldgen/terrain_mesh/conform.py",
+    "tools/worldgen/terrain_mesh/cuttings.py"
+  ]
+}
