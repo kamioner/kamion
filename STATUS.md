@@ -1378,3 +1378,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b016-towerlod-s25
 - Krok 1. Audyt HEAD `740699dde`, ADR 0180/0184/0190/0200 i raportów. Oba LOD-y już korzystają z jednego planu pasm NW i kolumn szczytowych. Raport rundy 2 pokazał tylko obrazy LOD0.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b016-towerlod-s25/export_tower.py aktualny` i render obu poziomów.
+- Krok 2. Porównano oba LOD-y w Blenderze (clear/overcast, trzy kamery) i zweryfikowano ich UV. NW: 6 grup × 11 pięter. Szczyty: SW 10 i NE 11 okien z wariantem 2 w obu LOD-ach. Testy GIS: 107 passed.
+- Następny krok: `git diff --check 740699dde` i zapisać WYNIKI.md z instrukcją kontroli po imporcie.
