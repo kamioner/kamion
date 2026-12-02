@@ -1298,3 +1298,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - W obejrzanych kadrach są widoczne konary zamiast osi trzech kart na High. Wariant bliski ma 392 tris (było 20), lekki 20. Siatki źródłowe C wskazują 80/168 kandydatów i konserwatywny szacunek 1 996 138 tris/klatkę przed integracją.
 - Atlas LFS 2048 × 2048 RGBA. Porównanie pikseli potwierdza zmianę wyłącznie w dwóch polach świerka. Dodano DRAFT ADR i pochodzenie gałązek do LICENSES.
 - Następny krok: `Get-Content artifacts/codex-b018-spruce-s25/pytest-final.log,artifacts/codex-b018-spruce-s25/pytest-swierk.log -Tail 10`; uzupełnić WYNIKI.md o recenzję offline i skopiować dowody do artifacts lidera.
+
+## codex-b018-spruce-s25 · przekazanie
+- Końcowy kod: 69/69 bramek wymaganych i 3/3 testy świerka. Visual-critic potwierdził PASS offline dla High. Low zachowuje efekt skrzyżowania kart z bliska. WYNIKI.md, PNG i lista 68 kafli skopiowane, SHA-256 kopii zgodne.
+- Następny krok lidera po fali 20: `pwsh -File C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b018-spruce-s25\render-kontrolny.ps1 -Faza przed -Dowody C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b018-spruce-s25`, potem przebudowa i import C według WYNIKI.md oraz powtórzenie z `-Faza po`.
