@@ -1293,3 +1293,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b019-thuja-s25 · generator i próba A/B
 - Wykonano rendery bazowe i pierwszą iterację obu pokrojów. Czoła mają własne UV, a zmienione czubki zachowują koszt siatki. Niestrzyżony szpaler ma osobne korony od gruntu. Pierwszy przebieg dał 102 pozytywne testy i jedną asercję zakładającą jednolitą wysokość czubków.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_house_greenery_0163.py tests/gis/test_horizon_0170.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b019-thuja-s25 · przekazanie liderowi
+- 107 testów GIS zaliczonych, w tym cztery wymagane pliki budżetowe. Osobny test frontu z bramą zaliczył obie formy. Obejrzano rendery offline High i Low w clear i overcast, zestawione ze stanem bazowym i zdjęciami G7.
+- Próbka 16 m, strzyżony High 210 → 210 trójkątów, Low 124 → 124. Lista 68 kafli redo i WYNIKI.md w artifacts. Nie uruchamiano Unity ani build_world.
+- Następny krok lidera po fali 20: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b019-integracja`, potem A/B dla bialystok-industrial-c jak w WYNIKI.md i `pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner b019-integracja`.

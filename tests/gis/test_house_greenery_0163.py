@@ -159,8 +159,10 @@ def test_untrimmed_thuja_varies_plant_sizes_inside_the_same_footprint(low):
     assert sum(map(len, natural.T)) < sum(map(len, clipped.T))
 
 
-def test_front_hedge_keeps_gate_free_stays_in_the_plot_and_is_on_low_too():
-    key, rp = _key_of_kind("thuja")
+@pytest.mark.parametrize("habit, share", [("clipped", 0.0), ("untrimmed", 1.0)])
+def test_front_hedge_keeps_gate_free_stays_in_the_plot_and_is_on_low_too(monkeypatch, habit, share):
+    monkeypatch.setitem(PT.G7, "thuja_untrimmed_share", share)
+    _, rp = _key_of_kind("thuja")
     buf = _buf()
     rep = PT.front_gardens(buf, rp, lambda q: 140.0, {})
     mine = [p for p in buf.parts if p.src == "plot:t:g7-front"]
@@ -171,7 +173,8 @@ def test_front_hedge_keeps_gate_free_stays_in_the_plot_and_is_on_low_too():
         assert part.V[:, 1].max() <= -20.0 + 0.6 + 1.2 + 0.1                               # gap + width (G7 # 19)
         assert 2.4 - 0.2 <= part.V[:, 2].max() - 140.0 <= 4.0 + 0.2                        # ADR 0170: 2.4-3.6 m, corner <= 4.0
     row = next(x for x in rep["list"] if x["plot"] == "t")
-    assert row["kind"] == "thuja" and 2.4 <= row["h_m"] <= 3.6 and 0.8 <= row["w_m"] <= 1.2
+    assert row["kind"] == "thuja" and row["habit"] == habit
+    assert 2.4 <= row["h_m"] <= 3.6 and 0.8 <= row["w_m"] <= 1.2
     assert 0.6 <= row["m"] / row["front_m"] <= 0.92                              # G7 # 21: ~80 % of the front
     assert 0 < rep["tris_low"] < rep["tris_high"]
 
