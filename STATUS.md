@@ -1267,3 +1267,21 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-licenses-etap-s25 · przekazanie
 - Audyt pokrywa 4502/4502 zasobów, 114 testów licencji i dystrybucji oraz 69 GIS przeszło. Dry-run wariantu B dodał ZIP i notices na fiksturze z aktualnym ekranem, a szkic odbioru zablokował wydanie kodem 3. Dowody i WYNIKI.md skopiowane do artifacts zadania.
 - Następny krok lidera z gotowym #12: `& $py scripts/package-windows.py $b --dry-run`, następnie `& $py scripts/prepare-odbl-review.py $b $d` według docs/owner/ODBL-PRZEGLAD.md.
+
+## codex-preflight-25-27-s25 · rozpoznanie
+- Przeczytano zasady, plany, powiązane ADR-y i preflight 21–24. Na bazie 5c95cd8e4 brakuje overrides.yaml w 46 nowych kaflach; wszystkie mają turn_restrictions.json.
+- Następny krok: `rg -n 'overrides.yaml|turn_restrictions' tools/worldgen tests/gis` i kontrola danych wejściowych oraz zależności fal.
+
+## codex-preflight-25-27-s25 · komplet danych authored
+- Dodano 46 minimalnych overrides.yaml wymaganych przez fidelity (0/46 → 46/46). Zakazy skrętu pozostają 46/46. Kontrola wejść i schematu: 188 pozytywnych przypadków.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap7.py tests/gis/test_d67_etap8.py tests/gis/test_d67_etap9.py` oraz odczyt cache, kotwic i PBF.
+
+## codex-preflight-25-27-s25 · bramki statyczne
+- 88 testów planu i budżetów oraz 2 testy definicji i noStart przeszły. Uzupełniono listę trzech krótkich kafli etapu 9 w regresji ADR 0231. Wszystkie bramki inputs w trybie odczytu i 11 wywołań WhatIf przeszły.
+- Skan OSM wykrył lokalne ryzyka strict KRTG w falach 25–27. Następny krok: `Get-Content artifacts/codex-preflight-25-27-s25/audyt.log -Tail 40` i sporządzenie raportu lidera.
+
+## codex-preflight-25-27-s25 · przekazanie
+- Preflight zamknięty. Raport w artifacts/lead-s25/w25-27-preflight.md, podsumowanie, logi i obejrzane PNG w artifacts/codex-preflight-25-27-s25; kopie w głównym katalogu artifacts zweryfikowane.
+- Następny krok lidera po rozwiązaniu strict KRTG i przeniesieniu uzupełnień do worktree fali 25: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`. Odbiór etapu 7 odblokowuje falę 26.
+
+- Dowód WhatIf zapisany z wyjścia procesu PowerShell. Kontrola logu: 11/11 faz. Następny krok lidera po poprawce strict KRTG: `pwsh -File artifacts/regen-wave-25-s25/prepare.ps1`.
