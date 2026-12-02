@@ -1403,3 +1403,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b088-shadows-s25 · audyt wdrożenia
 - B-088 jest zaimplementowane w bazie e00e173cc przez PR #110 i ADR 0240 (merge 3d4144f9e). Runtime Low wyłącza cienkie castery. Wysięgnik signal_mast zachowuje cień z biasem 0,4/0,3.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Sprawdzić dowody integracji i przygotować raport.
+
+- Obejrzano dwa PNG z rzutu aktualnych prototypów LOD0. W modelu ADR 0240 powierzchnia cienia wysięgnika po biasie rośnie z 33,1% do 80,2%. Latarnia przechodzi z 19,3% do 0% po wyłączeniu castera.
+- Następny krok: `Get-Content artifacts/codex-b088-shadows-s25/pytest.log -Tail 10`, po zakończeniu testów skopiować dowody i raport do katalogu zadania.
