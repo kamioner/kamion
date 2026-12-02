@@ -1334,3 +1334,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-hall-typology-s25 · porównanie elewacji
 - Obejrzano Blender clear i overcast na pięciu obrysach. Po pierwszym przebiegu rozjaśniono profilowaną okładzinę na `dw678-02` i przywrócono dotychczasową blachę na `dw678-01`. Dodano regresje dla spójnego ościeża bramy w obu LOD i osadzenia na pochyłym gruncie.
 - Następny krok: `Get-Content artifacts/codex-hall-typology-s25/pytest.log` oraz odczyt `dw678-*-after.json` zapisanych przez `tools/worldgen/qa/typology_budget.py`.
+
+## codex-hall-typology-s25 · walidacja zakończona
+- 76 testów zaliczonych. Pięć zmienionych obrysów. Pomiar czterech kafli wykazał 2 012 559 → 2 011 937 trójkątów LOD0 i 306 019 → 306 221 LOD1. Obejrzane arkusze clear i overcast, raport oraz surowe pomiary są w głównym `artifacts/codex-hall-typology-s25`.
+- Następny krok dla lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-hall-typology-s25/WYNIKI.md` i regeneracja `dw678-01`, `dw678-02`, `dw678-03`, `dw678-08` zgodnie z komendami w raporcie.
