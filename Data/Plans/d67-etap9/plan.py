@@ -14,7 +14,7 @@ from shapely.geometry import LineString, Point, mapping
 from pozyskaj import PLAN, ROOT, write_rows
 from kotwica import ANCHOR, audit
 from tools.worldgen import powiaty
-from tools.worldgen.sources import sha256_of
+from tools.worldgen.sources import atomic_output, sha256_of
 
 CANDIDATE = "DK19_wasilkow_sokolka_etap9"
 PRODUCTS = ("bdot10k", "lod1-2024", "lod2-2017")
@@ -47,26 +47,40 @@ def extend_prg(out, areas):
               "TYPENAMES": powiaty.LAYER, "SRSNAME": "EPSG:2180",
               "BBOX": f"{y},{x},{north},{east},urn:ogc:def:crs:EPSG::2180"}
     xml = out / "PRG.xml"
-    if not xml.exists():
+    raw = ROOT / "Data/raw/gugik/gugik-prg-d67-etap9/PRG.xml"
+    if raw.is_file():
+        payload = raw.read_bytes()
+        if xml.is_file() and xml.read_bytes() != payload:
+            raise ValueError("Odpowiedź PRG w cache i w dowodach różni się")
+    elif xml.is_file():
+        payload = xml.read_bytes()
+    else:
         response = requests.get(powiaty.WFS, params=params,
                                 headers={"User-Agent": powiaty.USER_AGENT}, timeout=120)
         response.raise_for_status()
-        xml.write_bytes(response.content)
+        payload = response.content
     features = []
-    for row in sorted(powiaty.parse_gml(xml.read_bytes()), key=lambda record: record["teryt"]):
+    for row in sorted(powiaty.parse_gml(payload), key=lambda record: record["teryt"]):
         area = set_precision(make_valid(row["geometry"]).intersection(remainder), 0.1)
         if area.area > 0:
             features.append({"type": "Feature", "properties": {"teryt": row["teryt"], "name": row["name"]},
                              "geometry": mapping(area)})
     if not features:
         raise ValueError("Pusta odpowiedź PRG dla wschodniego pierścienia")
+    if not raw.is_file():
+        raw.parent.mkdir(exist_ok=True)
+        with atomic_output(raw) as tmp:
+            tmp.write_bytes(payload)
+    if not xml.is_file():
+        xml.write_bytes(payload)
     target = ROOT / "Data/Admin/powiaty_prg_d67_etap9.geojson"
     doc = {"type": "FeatureCollection", "crs": {"type": "name", "properties": {"name": "EPSG:2180"}},
            "features": features}
     target.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf8")
     json_write(ROOT / "Data/SourceManifests/gugik-prg-d67-etap9.json", {
         "id": "gugik-prg-d67-etap9", "product": "PRG", "index_service": powiaty.WFS,
-        "request": params, "source_response_sha256": sha256_of(xml), "crs": "EPSG:2180",
+        "request": params, "source_response_sha256": sha256_of(raw),
+        "source_response_local_path": raw.relative_to(ROOT).as_posix(), "crs": "EPSG:2180",
         "license": "GUGiK open data (jak gugik-prg-powiaty.json)",
         "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii",
         "files": [{"local_path": target.relative_to(ROOT).as_posix(), "sha256": sha256_of(target),

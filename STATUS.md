@@ -1241,3 +1241,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - WIP · Zweryfikowano SHA 91 wejść i zapisano 63 indeksy offline. W obu przebiegach pobrano 76 arkuszy (2 947 705 118 B), użyto ponownie 6 arkuszy i 9 paczek. Na 2049 próbkach szwu kotwicy 0 NoData, maks. delta 0,267 mm. Obejrzano mapę i ortofoto wiaduktu.
 - Następny krok po zapisie pokrycie.csv: & $wgpy -m pytest -q tests/gis/test_d67_etap9.py
+
+- WIP · Odbiór masek 21/21: 100% wg WFS, 0 NoData NMT w rdzeniu i marginesie 32 m oraz 0 NoData ORTO w rdzeniu. Surowy PRG i wycinek mają zgodne SHA. Preflight wszystkich wejść i 63 indeksów offline zaliczony. Etap 9: 6/6 testów. Budżety i etapy 4–6: 106/106.
+- Następny krok: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap9-plan-s25/WYNIKI.md

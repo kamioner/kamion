@@ -173,4 +173,5 @@ def test_cache_pins_and_mask_inventory():
     }
     coverage = rows("pokrycie.csv")
     assert [r["region"] for r in coverage] == [r["tile"] for r in rows("queue.csv")]
-    assert all(r["NMT_NoData_rdzen"] == r["ORTO_NoData_rdzen"] == "0" for r in coverage)
+    assert all(r["NMT_NoData_rdzen"] == r["NMT_NoData_z_marginesem"] == r["ORTO_NoData_rdzen"] == "0"
+               for r in coverage)
