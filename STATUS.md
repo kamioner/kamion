@@ -1337,3 +1337,63 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Dopełnienie 162/162 PASS, w tym trzy poprawione przekroje S8. Z 3849 zebranych testów rozliczono 3837: 3814 PASS, 15 FAIL, 6 SKIP, 2 XFAIL. Wyłączono 12 zapisujących kafle. Testy sześciu gałęzi 194/194, cztery wymagane bramki budżetowe 69/69.
 - Zgłoszenia GIS pozostawione do odbioru opisano w WYNIKI.md. Link S8 wymaga odświeżenia po eksporcie trasy. Redo obejmuje 58 kafli (~22 godz. 46 min WORKING_VALUE), w tym dw678-01. Pozostałe manifesty DW678 do odczytu po odbiorze fali 20.
 - Następny krok lidera po odbiorze fali 20: git merge --no-ff codex-gen-integration-s25; następnie wykonać plan redo Moniek w Data/Plans/d67-etap3/PLAN.md.
+
+## codex-catalog-budget-s25 · pochodzenie limitu
+- Historia testu pokazuje 21 → 39 → 54 lub 42 → 57 po połączeniu dwóch gałęzi rozbudowy. ADR 0229 definiuje kompletność katalogu przez dane tras. ADR 0266 i 0309 opisują osobne budżety playera i streamingu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_start_clear_0262.py::test_catalog_has_all_regions`, potem pomiar zbiorów katalogu i konfiguracji etapów.
+
+## codex-catalog-budget-s25 · kontrakt kompletności
+- Odtworzono FAIL 68 > 57. Katalog ma 68 unikalnych ID i 68 odpowiadających tras. Etapy 2–6 dodają 82 ID netto, do 150 z 151 definicji. Eksporter w trybie --check zwrócił 0.
+- Test ADR 0262 sprawdza teraz unikalność i zgodność ID z trasami. Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_start_clear_0262.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-catalog-budget-s25 · odbiór
+- 208 testów GIS PASS w 75,58 s, w tym cztery wymagane bramki budżetowe. Eksporter --check exit 0. Obejrzano cztery archiwalne PNG High clear/overcast przed i po fali 19. Brak kafli do redo z tego zadania.
+- Raport i dowody skopiowano do artifacts/codex-catalog-budget-s25. Następny krok lidera po fali 20: `git log --oneline main..codex-catalog-budget-s25`, potem pomiar rozmiaru wybranego playera #12 przez `build.json.totalBytes`.
+
+## codex-roads-etap7-s25 · rozpoznanie
+- Przeczytano zasady, ADR 0203 i preflight 21–24. Punktem odniesienia jest siatka 2048 m i przypięty PBF 261108. Do sprawdzenia cztery kierunki i miejski zakaz >3,5 t na starym przebiegu DK19.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/pomiar.py`.
+
+## codex-roads-etap7-s25 · pomiar czterech tras
+- OSM 261108 i siatka ADR 0203 dały 2 / 23 / 21 / 32 nowych komórek w kolejności S19, S8, DK19 N i DK19 S/S19. Potwierdzono publikację WFS GUGiK i odczytano arkusze dla obu kierunków.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/mapa.py`, potem porównanie szwów S19 z grafami kotwic.
+
+## codex-roads-etap7-s25 · preflight i dokumenty
+- W Dobrzyniewie brak obu jezdni na szwach dk65-05/06 z powodu nadpisań D65. Opisano cztery korytarze, przygotowano kolejkę 2 nowych kafli i sekcję dla właściciela. WFS pokrywa wszystkie komórki z 2025 r., a WMS potwierdził paczki sześciu powiatów. Bramki GIS: 69 PASS.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd Data/Plans/d67-etap7-propozycje/pomiar.py`, potem ponowny zapis mapy, kontrola wyników i kopia dowodów.
+
+## codex-roads-etap7-s25 · odbiór researchu
+- Pomiar i mapa powtórzone z przypiętego PBF. Potwierdzono 88 komórek w obu indeksach GUGiK i 18 odpowiedzi WMS dla paczek. Etapy 7–9 proponują 46 nowych kafli, z 150 do 196. W rezerwie 32. Obejrzano mapę i archiwalny High clear/overcast przed i po fali 19 dla kotwicy s8-12.
+- Następny krok lidera po decyzji o aktualizacji Dobrzyniewa: `git diff 2f005c081..codex-roads-etap7-s25 -- Data/Plans/d67-etap7-propozycje docs/owner`.
+
+## codex-wt-ext-drive-s25 · rozpoznanie
+- D: i E: są dostępne jako NTFS. Launcher otwiera ścieżkę `.claude/worktrees/<nazwa>`, a dotychczasowe `rmwt` czyści katalog przez lustro robocopy. Projekt rozwiązania wykorzystuje fizyczną ścieżkę z rejestru Git i odpinanie linków przed usunięciem.
+- Następny krok po wdrożeniu: `pwsh -NoProfile -File tests/scripts/test-agent-worktree.ps1 -Drive E`.
+
+## codex-wt-ext-drive-s25 · implementacja i próby NTFS
+- `-Drive D` oraz `KAMION_WT_DRIVE=E` przeszły próby na osobnych sztucznych repozytoriach. Na każdy dysk trafiło 6 kopii i 8 junctionów do danych fixture na C:. Launcher wszedł przez alias, a `rmwt` odrzucił błędny alias, potwierdził plan odpięcia 10 linków i pozostawił 14 plików kontrolnych.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-wt-ext-drive-s25 · odbiór
+- Próby C:/D:/E: PASS. Cztery bramki GIS dały 69 PASS w 108,78 s. Obejrzano cztery archiwalne kadry High clear/overcast przed i po fali 19. Świeży WorldC ma status UNVERIFIED, ponieważ scena nie jest dostępna w tym worktree.
+- Następny krok lidera po integracji: `$env:KAMION_WT_DRIVE = 'E'` przed `pwsh scripts/cli-jobs/start-job.ps1 -Name <nazwa> -Tool codex`. Dowody w `artifacts/codex-wt-ext-drive-s25/WYNIKI.md`.
+
+## codex-redo-runner-s25 · rozpoznanie
+- Wzorzec fali 19 i ADR 0273/0353 sprawdzone. Far field czyta CHM i trasy sąsiadów, a import wymaga adaptera wgpy.
+- Następny krok: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -WhatIf -Tiles monki,dk65-monki-07`.
+
+## codex-redo-runner-s25 · implementacja i próba planu
+- Runner planuje 58 kafli. `Prepare -WhatIf` przypisał monki i dk65-monki-07 do dwóch torów, a drugi kafel czeka na pierwszy. Nie utworzono worktree ani stanu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
+
+## codex-redo-runner-s25 · bramki i baza fali 20
+- GIS 69 PASS w 73,97 s. Plany 2–4 torów zweryfikowane dla 58 kafli. Preflight stanu 4bb201693 wykrył brak manifestu dw678-01 przed utworzeniem worktree.
+- Następny krok: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -RunId w21-redo-proba -WhatIf -Tiles monki,dk65-monki-07`.
+
+## codex-redo-runner-s25 · przekazanie
+- Dodano audyt i przygotowanie kotwicy NMT Moniek, KRTG i instrukcję lidera. Dry-run obu kafli, parser PowerShell i porównanie pełnych planów 2–4 torów przeszły. Dowody w `artifacts/codex-redo-runner-s25/WYNIKI.md`.
+- Następny krok lidera po odebraniu fali 20: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -Base <pełny-SHA> -RunId w21-redo -Lanes 3`.
+
+## codex-gen-integration2-s25 · scal main
+- Włączono main 4f6e0aab7, zachowując obie listy atrybucji GUGiK i historię STATUS.
+- Następny krok: git merge --no-ff --no-commit codex-radule2-s25

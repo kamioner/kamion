@@ -1,0 +1,27 @@
+{
+  "id": "gugik-lod2-2017-2014",
+  "name": "gugik-lod2-2017-2014",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "Budynki3D LoD2",
+  "region": "powiat 2014",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/FOTO/WMS/ModeleBudynkow3D (layer Modele_3D_budynkow_LoD2_2017)",
+  "format": "CityGML 2.0 in ZIP",
+  "crs": "EPSG:2180 + PL-KRON86-NH heights (srsName urn:ogc:def:crs,crs:EPSG::2180,crs:PL-KRON86-NH in files)",
+  "license": "CC BY 4.0 (stated in GUGiK WMS GetFeatureInfo download panel, checked 2026-11-09); geoportal.gov.pl: 'dostępne bezpłatnie i możliwe do dowolnego wykorzystania'",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode.pl",
+  "license_status": "VERIFIED_FROM_PROVIDER_UI (attribution required by CC BY 4.0)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl), CC BY 4.0",
+  "used_by": [
+    "Data/Plans/d67-etap8"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/2014_gml.zip",
+      "local_path": "Data/raw/gugik/lod2-2017-2014/2014_gml.zip",
+      "size_bytes": 9149179,
+      "sha256": "754b8174548d5eeb9206ce4d5a5e85fc02c48f13f99f217de7928157eee75d9d",
+      "downloaded_utc": "2026-12-02T03:12:37.974209+00:00"
+    }
+  ]
+}

@@ -16,6 +16,8 @@ from tools.worldgen.navgraph import build_route_graph as route
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pbf", required=True, type=Path)
+    parser.add_argument("--stages", nargs="+", type=int, default=list(range(1, 7)),
+                        help="stages to write (default: 1–6)")
     args = parser.parse_args()
     data = Path(route.REPO) / "Data"
     manifest = json.loads((data / "SourceManifests/osm-geofabrik-podlaskie.json").read_text("utf-8"))
@@ -38,7 +40,7 @@ def main():
         geometries[way.id] = LineString([project.transform(n.lon, n.lat) for n in way.nodes])
 
     pending = {}
-    for stage in range(1, 7):
+    for stage in args.stages:
         queue = data / "Plans" / f"d67-etap{stage}" / "queue.csv"
         with queue.open(encoding="utf-8-sig", newline="") as stream:
             tiles = [r["tile"] for r in csv.DictReader(stream)]

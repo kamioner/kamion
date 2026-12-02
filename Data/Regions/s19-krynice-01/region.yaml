@@ -1,0 +1,31 @@
+id: s19-krynice-01
+title: S19 — na północ od Fast
+status: WORKING_ASSUMPTION (etap 7, ADR 0203, komórka (-4,2))
+candidate: L_s19_etap7
+definition_only: true
+crs:
+  horizontal: EPSG:2180 (ETRF2000-PL / CS92)
+  vertical: PL-EVRF2007-NH (EPSG:9651)
+  axes_unity: X = east, Y = up, Z = north [ADR 0003]
+bbox:
+  xmin: 768779.0
+  ymin: 599295.0
+  xmax: 770827.0
+  ymax: 601343.0
+  width_m: 2048
+  height_m: 2048
+origin:
+  x: 769803
+  y: 600319
+  z: null
+teryt_powiat: '2002'
+products: {}
+big_products_not_in_git: []
+sources:
+- id: osm-geofabrik-podlaskie
+  license: ODbL 1.0
+  attribution: © OpenStreetMap contributors
+  manifest: Data/SourceManifests/osm-geofabrik-podlaskie.json
+  manifest_sha256: 3a63ebb442f2e09904c18a62cbf1eec9bce2fccf8c8d0dfd6264bef37843b3c0
+rebuild:
+- wgpy.cmd tools/worldgen/build_region.py --region s19-krynice-01 --offline-index

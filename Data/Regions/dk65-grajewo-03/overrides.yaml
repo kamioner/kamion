@@ -1,0 +1,11 @@
+# Authored overrides of region dk65-grajewo-03 (ADR 0288, owner D82/D63: drivable first). s25: default rural rules as in wave 13.
+overrides:
+  - id: dk65-grajewo-03-weathering-s24
+    kind: facade_rules
+    roof_weathering: true
+    block_fence_variants: true
+    reason: >-
+      Critic s24 wave 11 (artifacts/critic-s24-wave11/CRITIC.md): spotless roofs with no moss, runs or odd tiles; grey block
+      fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
+    confidence: medium
+    verify: visual-qa High clear + overcast on the rural control cameras of the tile

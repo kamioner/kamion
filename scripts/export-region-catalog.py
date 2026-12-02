@@ -141,9 +141,11 @@ def derived(region_id: str) -> dict:
 
 def register_stage(cat: dict, stage: int) -> None:
     """Apply the authored menu text in queue order after the whole stage is imported."""
-    with MENU_TEXT.open(encoding="utf-8", newline="") as stream:
+    plan_dir = PLANS / f"d67-etap{stage}"
+    menu = plan_dir / MENU_TEXT.name
+    with (menu if menu.is_file() else MENU_TEXT).open(encoding="utf-8", newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if int(row["stage"]) == stage]
-    with (PLANS / f"d67-etap{stage}/queue.csv").open(encoding="utf-8", newline="") as stream:
+    with (plan_dir / "queue.csv").open(encoding="utf-8", newline="") as stream:
         queue = list(csv.DictReader(stream))
     ids = [row["id"] for row in rows]
     if not ids or len(ids) != len(set(ids)) or ids != [row["tile"] for row in queue]:
@@ -174,7 +176,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
-    mode.add_argument("--register-stage", type=int, choices=range(1, 7))
+    stages = [int(suffix) for path in sorted(PLANS.glob("d67-etap*/queue.csv"))
+              if (suffix := path.parent.name.removeprefix("d67-etap")).isdigit()]
+    mode.add_argument("--register-stage", type=int, choices=stages)
     a = ap.parse_args(argv)
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     if a.register_stage is not None:

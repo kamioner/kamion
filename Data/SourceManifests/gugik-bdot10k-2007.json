@@ -1,0 +1,27 @@
+{
+  "id": "gugik-bdot10k-2007",
+  "name": "gugik-bdot10k-2007",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "BDOT10k",
+  "region": "powiat 2007",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/BDOT/WMS/PobieranieBDOT10k (GetFeatureInfo, layer Powiaty)",
+  "format": "GeoPackage in ZIP",
+  "crs": "EPSG:2180 (PL-1992)",
+  "scale": "1:10 000",
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "Data/Plans/d67-etap8"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/20/2007_GPKG.zip",
+      "local_path": "Data/raw/gugik/bdot10k-2007/2007_GPKG.zip",
+      "size_bytes": 80587588,
+      "sha256": "5b05e8c0b57467217a03d5d506276fb4af8c06cad9236a8fcdb1f4841979729b",
+      "downloaded_utc": "2026-12-02T03:12:22.805054+00:00"
+    }
+  ]
+}

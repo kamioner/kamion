@@ -1,0 +1,35 @@
+{
+  "id": "gugik-prg-powiaty-s8",
+  "name": "GUGiK PRG — zachodni wycinek S8",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "PRG",
+  "request": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRG/WFS/AdministrativeBoundaries?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms%3AA02_Granice_powiatow&SRSNAME=EPSG%3A2180&BBOX=571000%2C714000%2C598000%2C740000%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A2180",
+  "crs": "EPSG:2180 (PL-1992); GML axis order northing, easting -> stored as x = E, y = N",
+  "aoi_epsg2180": [
+    714000,
+    571000,
+    740000,
+    598000
+  ],
+  "processing": "clip to AOI; precision 0.1 m",
+  "license": "GUGiK open data (PRG): free of charge, Pgik art. 40a ust. 2 pkt 1 — LEGAL_REVIEW_REQUIRED",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "tools/worldgen/powiaty.py (far_field, lod2_extract, water — ADR 0219)"
+  ],
+  "in_git": true,
+  "response_sha256": "e6d5fa5d1f157afa8a6342d764c7af05d4406d71b1e0e9cad32e0f65da74f2b3",
+  "files": [
+    {
+      "local_path": "Data/Admin/powiaty_prg_s8.geojson",
+      "sha256": "50a7141505231d7553e0cb86b0ae7dd429c3f99ed98c155f99f5c20e4ceb1aaf",
+      "downloaded_utc": "2026-12-01T23:10:33.950960+00:00"
+    }
+  ],
+  "powiaty": {
+    "2002": "powiat białostocki",
+    "2007": "powiat łomżyński",
+    "2013": "powiat wysokomazowiecki",
+    "2014": "powiat zambrowski"
+  }
+}

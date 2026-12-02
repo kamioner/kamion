@@ -1,0 +1,99 @@
+{
+ "schema": "truck-sim-pl/turn-restrictions/1",
+ "source": "podlaskie-261108.osm.pbf",
+ "source_sha256": "0ff26cd42f175a5711c69b6d3087a9dcd3bb93367eda16809c75a11ce6c3869d",
+ "license": "ODbL 1.0, © OpenStreetMap contributors",
+ "note": "OSM type=restriction relations touching the region's ways. Turns without a relation are NOT verified (UNVERIFIED): absence in OSM does not mean the turn is legal.",
+ "restrictions": [
+  {
+   "id": 12093887,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 688412906,
+   "to_way": 296987200,
+   "via_node": 2916233584,
+   "via_is_way": false
+  },
+  {
+   "id": 12093888,
+   "restriction": "no_u_turn",
+   "hgv_only": false,
+   "from_way": 688412902,
+   "to_way": 688412901,
+   "via_node": 2916233578,
+   "via_is_way": false
+  },
+  {
+   "id": 12093889,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 688412900,
+   "to_way": 1349630464,
+   "via_node": 598631890,
+   "via_is_way": false
+  },
+  {
+   "id": 12093890,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 688412905,
+   "to_way": 288082579,
+   "via_node": 2916233610,
+   "via_is_way": false
+  },
+  {
+   "id": 12093891,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 288082577,
+   "to_way": 288082579,
+   "via_node": 5952335725,
+   "via_is_way": false
+  },
+  {
+   "id": 12093892,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 688411438,
+   "to_way": 630340723,
+   "via_node": 5952335727,
+   "via_is_way": false
+  },
+  {
+   "id": 12093893,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 688411436,
+   "to_way": 288082598,
+   "via_node": 2916233525,
+   "via_is_way": false
+  },
+  {
+   "id": 12093894,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 688411442,
+   "to_way": 288082573,
+   "via_node": 2916233531,
+   "via_is_way": false
+  },
+  {
+   "id": 12093895,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 688411434,
+   "to_way": 407679884,
+   "via_node": 2916233542,
+   "via_is_way": false
+  },
+  {
+   "id": 12093896,
+   "restriction": "only_straight_on",
+   "hgv_only": false,
+   "from_way": 288082574,
+   "to_way": 630340723,
+   "via_node": 2916233507,
+   "via_is_way": false
+  }
+ ]
+}
