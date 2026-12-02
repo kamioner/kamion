@@ -1,75 +1,2459 @@
 {
-  "region": "dk65-05",
-  "datasets": {
-    "NMT": "wave-offline-nmt-dk65-05",
-    "ORTO": "wave-offline-orto-dk65-05"
-  },
-  "products": {
-    "NMT": [
-      {
-        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83184/83184_1736141_N-34-106-B-d-2-4.asc",
-        "godlo": "N-34-106-B-d-2-4",
-        "akt_data": "2025-05-25",
-        "akt_rok": "2025",
-        "char_przestrz": "1.00 m",
-        "uklad_xy": "PL-1992",
-        "uklad_h": "PL-EVRF2007-NH",
-        "blad_sr_wys": "0.07",
-        "blad_sr_syt": "0.14",
-        "format": "ARC/INFO ASCII GRID",
-        "dt_pzgik": "2025-11-12",
-        "local_path": "Data/raw/gugik/gugik-nmt-2025-dk65-04/83184_1736141_N-34-106-B-d-2-4.asc",
-        "size_bytes": 37178217,
-        "sha256": "f9b796ccfd39ed667176e6f09d83660910f50944a4c3cef8140d2a92fb97d818",
-        "downloaded_utc": "2026-11-15T00:47:28+00:00"
-      },
-      {
-        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83184/83184_1736288_N-34-107-A-c-1-3.asc",
-        "godlo": "N-34-107-A-c-1-3",
-        "akt_data": "2025-05-25",
-        "akt_rok": "2025",
-        "char_przestrz": "1.00 m",
-        "uklad_xy": "PL-1992",
-        "uklad_h": "PL-EVRF2007-NH",
-        "blad_sr_wys": "0.07",
-        "blad_sr_syt": "0.14",
-        "format": "ARC/INFO ASCII GRID",
-        "dt_pzgik": "2025-11-12",
-        "local_path": "Data/raw/gugik/gugik-nmt-2025-dk65-04/83184_1736288_N-34-107-A-c-1-3.asc",
-        "size_bytes": 37192953,
-        "sha256": "04a41872b6581e53afe2129216a9b74d25c9eea9cb075fd093d7a15d778d9774",
-        "downloaded_utc": "2026-11-15T00:47:49+00:00"
-      }
+ "region": "dk65-05",
+ "bbox_epsg2180": [
+  766731.0,
+  601343.0,
+  768779.0,
+  603391.0
+ ],
+ "queried_utc": "2026-11-15T00:49:00+00:00",
+ "method": "WFS 1.0.0 GetFeature, BBOX in EPSG:2180, one request per product-year layer",
+ "services": {
+  "NMT": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze",
+  "NMPT": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelPokryciaTerenuEVRF2007/WFS/Skorowidze",
+  "LIDAR": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/DanePomiaroweLidarEVRF2007/WFS/Skorowidze",
+  "ORTO": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WFS/Skorowidze"
+ },
+ "products": {
+  "NMT": [
+   {
+    "product": "NMT",
+    "layer": "gugik:SkorowidzNMT2020",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2020",
+    "akt_data": "2020-04-06",
+    "char_przestrz": "1.00 m",
+    "format": "ASCII XYZ GRID",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.60",
+    "blad_sr_syt": "0.75",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73866/73866_1050738_N-34-106-B-d-2-4.xyz.zip",
+    "dt_pzgik": "2021-01-21",
+    "modul_archiwizacji": "1:5000",
+    "asortyment": "NMT",
+    "zrodlo_danych": "Zdj. lotnicze",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
     ],
-    "ORTO": [
-      {
-        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393285_N-34-106-B-d-2-4.tif",
-        "godlo": "N-34-106-B-d-2-4",
-        "akt_data": "2024-05-27",
-        "akt_rok": "2024",
-        "piksel": "0.25",
-        "kolor": "RGB",
-        "uklad_xy": "PL-1992",
-        "dt_pzgik": "2025-04-09",
-        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-dk65-04/81427_1393285_N-34-106-B-d-2-4.tif",
-        "size_bytes": 40047880,
-        "sha256": "3c9a2dd9af2886176cf39c468768a80bd6e1b2736e4b86b56b8d1684d3d28457",
-        "downloaded_utc": "2026-11-15T00:48:15+00:00"
-      },
-      {
-        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393350_N-34-107-A-c-1-3.tif",
-        "godlo": "N-34-107-A-c-1-3",
-        "akt_data": "2024-05-27",
-        "akt_rok": "2024",
-        "piksel": "0.25",
-        "kolor": "RGB",
-        "uklad_xy": "PL-1992",
-        "dt_pzgik": "2025-04-09",
-        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-dk65-04/81427_1393350_N-34-107-A-c-1-3.tif",
-        "size_bytes": 42960394,
-        "sha256": "aaa3525d78f5f07e73684a554e6104e402e27b4d4953246af754f2d650d17bac",
-        "downloaded_utc": "2026-11-15T00:48:41+00:00"
-      }
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
     ]
-  }
+   },
+   {
+    "product": "NMT",
+    "layer": "gugik:SkorowidzNMT2020",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2020",
+    "akt_data": "2020-04-07",
+    "char_przestrz": "1.00 m",
+    "format": "ASCII XYZ GRID",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.60",
+    "blad_sr_syt": "0.75",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/73866/73866_1050865_N-34-107-A-c-1-3.xyz.zip",
+    "dt_pzgik": "2021-01-21",
+    "modul_archiwizacji": "1:5000",
+    "asortyment": "NMT",
+    "zrodlo_danych": "Zdj. lotnicze",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   },
+   {
+    "product": "NMT",
+    "layer": "gugik:SkorowidzNMT2022",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2022",
+    "akt_data": "2022-07-29",
+    "char_przestrz": "1.00 m",
+    "format": "ARC/INFO ASCII GRID",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.60",
+    "blad_sr_syt": "0.60",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/76753/76753_1291512_N-34-106-B-d-2-4.asc",
+    "dt_pzgik": "2023-02-08",
+    "modul_archiwizacji": "1:5000",
+    "asortyment": "NMT",
+    "zrodlo_danych": "Zdj. lotnicze",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
+    ],
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
+    ]
+   },
+   {
+    "product": "NMT",
+    "layer": "gugik:SkorowidzNMT2022",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2022",
+    "akt_data": "2022-07-29",
+    "char_przestrz": "1.00 m",
+    "format": "ARC/INFO ASCII GRID",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.60",
+    "blad_sr_syt": "0.60",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/76753/76753_1291670_N-34-107-A-c-1-3.asc",
+    "dt_pzgik": "2023-02-08",
+    "modul_archiwizacji": "1:5000",
+    "asortyment": "NMT",
+    "zrodlo_danych": "Zdj. lotnicze",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   },
+   {
+    "product": "NMT",
+    "layer": "gugik:SkorowidzNMT2024",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2024",
+    "akt_data": "2024-05-27",
+    "char_przestrz": "1.00 m",
+    "format": "ARC/INFO ASCII GRID",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.50",
+    "blad_sr_syt": "0.50",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81449/81449_1657993_N-34-106-B-d-2-4.asc",
+    "dt_pzgik": "2025-04-09",
+    "modul_archiwizacji": "1:5000",
+    "asortyment": "NMT",
+    "zrodlo_danych": "Zdj. lotnicze",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
+    ],
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
+    ]
+   },
+   {
+    "product": "NMT",
+    "layer": "gugik:SkorowidzNMT2024",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2024",
+    "akt_data": "2024-05-27",
+    "char_przestrz": "5.00 m",
+    "format": "ARC/INFO ASCII GRID",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.50",
+    "blad_sr_syt": "0.50",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81450/81450_1660257_N-34-107-A-c-1-3.asc",
+    "dt_pzgik": "2025-04-09",
+    "modul_archiwizacji": "1:5000",
+    "asortyment": "NMT",
+    "zrodlo_danych": "Zdj. lotnicze",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   },
+   {
+    "product": "NMT",
+    "layer": "gugik:SkorowidzNMT2025",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "char_przestrz": "1.00 m",
+    "format": "ARC/INFO ASCII GRID",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.07",
+    "blad_sr_syt": "0.14",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83184/83184_1736141_N-34-106-B-d-2-4.asc",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:5000",
+    "asortyment": "NMT",
+    "zrodlo_danych": "Skaning laserowy",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
+    ],
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
+    ]
+   },
+   {
+    "product": "NMT",
+    "layer": "gugik:SkorowidzNMT2025",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "char_przestrz": "1.00 m",
+    "format": "ARC/INFO ASCII GRID",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.07",
+    "blad_sr_syt": "0.14",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83184/83184_1736288_N-34-107-A-c-1-3.asc",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:5000",
+    "asortyment": "NMT",
+    "zrodlo_danych": "Skaning laserowy",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   }
+  ],
+  "NMPT": [
+   {
+    "product": "NMPT",
+    "layer": "gugik:SkorowidzNMPT2025",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "char_przestrz": "1.00 m",
+    "format": "ARC/INFO ASCII GRID",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.07",
+    "blad_sr_syt": "0.14",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/83183/83183_1735366_N-34-106-B-d-2-4.asc",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:5000",
+    "asortyment": "NMPT",
+    "zrodlo_danych": "Skaning laserowy",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
+    ],
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
+    ]
+   },
+   {
+    "product": "NMPT",
+    "layer": "gugik:SkorowidzNMPT2025",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "char_przestrz": "1.00 m",
+    "format": "ARC/INFO ASCII GRID",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.07",
+    "blad_sr_syt": "0.14",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/83183/83183_1735513_N-34-107-A-c-1-3.asc",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:5000",
+    "asortyment": "NMPT",
+    "zrodlo_danych": "Skaning laserowy",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   }
+  ],
+  "LIDAR": [
+   {
+    "product": "LIDAR",
+    "layer": "gugik:SkorowidzDanychPomiarowychLIDAR2025",
+    "godlo": "N-34-106-B-d-2-4-2",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "char_przestrz": "4 p/m2",
+    "format": "LAZ",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.07",
+    "blad_sr_syt": "0.14",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/DanePomiaroweLAZ/83181/83181_1733188_N-34-106-B-d-2-4-2.laz",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:2500",
+    "asortyment": "chmura punktow",
+    "zrodlo_danych": "Skaning laserowy",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     765834.41,
+     602245.44,
+     766941.25,
+     603461.29
+    ],
+    "ring": [
+     [
+      765866.69,
+      602824.34
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766420.12,
+      602274.54
+     ],
+     [
+      765898.99,
+      602245.44
+     ],
+     [
+      765866.69,
+      602824.34
+     ]
+    ]
+   },
+   {
+    "product": "LIDAR",
+    "layer": "gugik:SkorowidzDanychPomiarowychLIDAR2025",
+    "godlo": "N-34-106-B-d-2-4-4",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "char_przestrz": "4 p/m2",
+    "format": "LAZ",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.07",
+    "blad_sr_syt": "0.14",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/DanePomiaroweLAZ/83181/83181_1733190_N-34-106-B-d-2-4-4.laz",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:2500",
+    "asortyment": "chmura punktow",
+    "zrodlo_danych": "Skaning laserowy",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     765898.99,
+     601087.84,
+     767006.08,
+     602303.7
+    ],
+    "ring": [
+     [
+      765931.28,
+      601666.53
+     ],
+     [
+      765898.99,
+      602245.44
+     ],
+     [
+      766420.12,
+      602274.54
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765931.28,
+      601666.53
+     ]
+    ]
+   },
+   {
+    "product": "LIDAR",
+    "layer": "gugik:SkorowidzDanychPomiarowychLIDAR2025",
+    "godlo": "N-34-107-A-c-1-3-1",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "char_przestrz": "4 p/m2",
+    "format": "LAZ",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.07",
+    "blad_sr_syt": "0.14",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/DanePomiaroweLAZ/83181/83181_1733727_N-34-107-A-c-1-3-1.laz",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:2500",
+    "asortyment": "chmura punktow",
+    "zrodlo_danych": "Skaning laserowy",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     602303.7,
+     767983.51,
+     603519.77
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      767950.96,
+      602941.08
+     ],
+     [
+      767983.51,
+      602362.18
+     ],
+     [
+      767462.38,
+      602332.91
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   },
+   {
+    "product": "LIDAR",
+    "layer": "gugik:SkorowidzDanychPomiarowychLIDAR2025",
+    "godlo": "N-34-107-A-c-1-3-2",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "char_przestrz": "4 p/m2",
+    "format": "LAZ",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.07",
+    "blad_sr_syt": "0.14",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/DanePomiaroweLAZ/83181/83181_1733728_N-34-107-A-c-1-3-2.laz",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:2500",
+    "asortyment": "chmura punktow",
+    "zrodlo_danych": "Skaning laserowy",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     767918.41,
+     602362.18,
+     769025.76,
+     603578.48
+    ],
+    "ring": [
+     [
+      767950.96,
+      602941.08
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      768504.63,
+      602391.51
+     ],
+     [
+      767983.51,
+      602362.18
+     ],
+     [
+      767950.96,
+      602941.08
+     ]
+    ]
+   },
+   {
+    "product": "LIDAR",
+    "layer": "gugik:SkorowidzDanychPomiarowychLIDAR2025",
+    "godlo": "N-34-107-A-c-1-3-3",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "char_przestrz": "4 p/m2",
+    "format": "LAZ",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.07",
+    "blad_sr_syt": "0.14",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/DanePomiaroweLAZ/83181/83181_1733729_N-34-107-A-c-1-3-3.laz",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:2500",
+    "asortyment": "chmura punktow",
+    "zrodlo_danych": "Skaning laserowy",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766941.25,
+     601146.1,
+     768048.59,
+     602362.18
+    ],
+    "ring": [
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      767462.38,
+      602332.91
+     ],
+     [
+      767983.51,
+      602362.18
+     ],
+     [
+      768016.05,
+      601783.28
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ]
+    ]
+   },
+   {
+    "product": "LIDAR",
+    "layer": "gugik:SkorowidzDanychPomiarowychLIDAR2025",
+    "godlo": "N-34-107-A-c-1-3-4",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "char_przestrz": "4 p/m2",
+    "format": "LAZ",
+    "uklad_xy": "PL-1992",
+    "uklad_h": "PL-EVRF2007-NH",
+    "blad_sr_wys": "0.07",
+    "blad_sr_syt": "0.14",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/NumDaneWys/DanePomiaroweLAZ/83181/83181_1733730_N-34-107-A-c-1-3-4.laz",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:2500",
+    "asortyment": "chmura punktow",
+    "zrodlo_danych": "Skaning laserowy",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     767983.51,
+     601204.6,
+     769091.09,
+     602420.9
+    ],
+    "ring": [
+     [
+      768016.05,
+      601783.28
+     ],
+     [
+      767983.51,
+      602362.18
+     ],
+     [
+      768504.63,
+      602391.51
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      768016.05,
+      601783.28
+     ]
+    ]
+   }
+  ],
+  "ORTO": [
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2020",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2020",
+    "akt_data": "2020-04-06",
+    "piksel": "0.25",
+    "uklad_xy": "PL-1992",
+    "kolor": "RGB",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/73864/73864_951072_N-34-106-B-d-2-4.tif",
+    "wlk_pliku_mb": "40",
+    "dt_pzgik": "2021-01-21",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
+    ],
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2020",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2020",
+    "akt_data": "2020-04-07",
+    "piksel": "0.25",
+    "uklad_xy": "PL-1992",
+    "kolor": "RGB",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/73864/73864_952643_N-34-107-A-c-1-3.tif",
+    "wlk_pliku_mb": "37",
+    "dt_pzgik": "2021-01-21",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2022",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2022",
+    "akt_data": "2022-07-29",
+    "piksel": "0.25",
+    "uklad_xy": "PL-1992",
+    "kolor": "RGB",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/76751/76751_1151179_N-34-106-B-d-2-4.tif",
+    "wlk_pliku_mb": "47",
+    "dt_pzgik": "2023-02-08",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
+    ],
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2022",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2022",
+    "akt_data": "2022-07-29",
+    "piksel": "0.25",
+    "uklad_xy": "PL-1992",
+    "kolor": "RGB",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/76751/76751_1151520_N-34-107-A-c-1-3.tif",
+    "wlk_pliku_mb": "47",
+    "dt_pzgik": "2023-02-08",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2022",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2022",
+    "akt_data": "2022-07-29",
+    "piksel": "0.25",
+    "uklad_xy": "PL-1992",
+    "kolor": "CIR",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/76752/76752_1151180_N-34-106-B-d-2-4.tif",
+    "wlk_pliku_mb": "46",
+    "dt_pzgik": "2023-02-08",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
+    ],
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2022",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2022",
+    "akt_data": "2022-07-29",
+    "piksel": "0.25",
+    "uklad_xy": "PL-1992",
+    "kolor": "CIR",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/76752/76752_1151521_N-34-107-A-c-1-3.tif",
+    "wlk_pliku_mb": "47",
+    "dt_pzgik": "2023-02-08",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2024",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2024",
+    "akt_data": "2024-05-27",
+    "piksel": "0.25",
+    "uklad_xy": "PL-1992",
+    "kolor": "CIR",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/81426/81426_1389682_N-34-106-B-d-2-4.tif",
+    "wlk_pliku_mb": "38",
+    "dt_pzgik": "2025-04-09",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
+    ],
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2024",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2024",
+    "akt_data": "2024-05-27",
+    "piksel": "0.25",
+    "uklad_xy": "PL-1992",
+    "kolor": "CIR",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/81426/81426_1389747_N-34-107-A-c-1-3.tif",
+    "wlk_pliku_mb": "41",
+    "dt_pzgik": "2025-04-09",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2024",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2024",
+    "akt_data": "2024-05-27",
+    "piksel": "0.25",
+    "uklad_xy": "PL-1992",
+    "kolor": "RGB",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393285_N-34-106-B-d-2-4.tif",
+    "wlk_pliku_mb": "38",
+    "dt_pzgik": "2025-04-09",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
+    ],
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2024",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2024",
+    "akt_data": "2024-05-27",
+    "piksel": "0.25",
+    "uklad_xy": "PL-1992",
+    "kolor": "RGB",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393350_N-34-107-A-c-1-3.tif",
+    "wlk_pliku_mb": "40",
+    "dt_pzgik": "2025-04-09",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2025",
+    "godlo": "N-34-106-B-d-2-4",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "piksel": "0.1",
+    "uklad_xy": "PL-1992",
+    "kolor": "RGB",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/83186/83186_1484244_N-34-106-B-d-2-4.tif",
+    "wlk_pliku_mb": "257",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     764792.39,
+     601029.8,
+     767006.08,
+     603461.29
+    ],
+    "ring": [
+     [
+      764824.55,
+      602766.31
+     ],
+     [
+      764792.39,
+      603345.01
+     ],
+     [
+      765313.4,
+      603374.0
+     ],
+     [
+      765834.41,
+      603403.04
+     ],
+     [
+      766355.41,
+      603432.13
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766484.82,
+      601116.94
+     ],
+     [
+      765963.56,
+      601087.84
+     ],
+     [
+      765442.3,
+      601058.79
+     ],
+     [
+      764921.04,
+      601029.8
+     ],
+     [
+      764888.89,
+      601608.5
+     ],
+     [
+      764856.72,
+      602187.41
+     ],
+     [
+      764824.55,
+      602766.31
+     ]
+    ]
+   },
+   {
+    "product": "ORTO",
+    "layer": "gugik:SkorowidzOrtofomapy2025",
+    "godlo": "N-34-107-A-c-1-3",
+    "akt_rok": "2025",
+    "akt_data": "2025-05-25",
+    "piksel": "0.1",
+    "uklad_xy": "PL-1992",
+    "kolor": "RGB",
+    "url_do_pobrania": "https://opendata.geoportal.gov.pl/ortofotomapa/83186/83186_1484276_N-34-107-A-c-1-3.tif",
+    "wlk_pliku_mb": "263",
+    "dt_pzgik": "2025-11-12",
+    "modul_archiwizacji": "1:5000",
+    "zrodlo_danych": "Zdj. cyfrowe",
+    "czy_ark_wypelniony": "TAK",
+    "ring_bounds": [
+     766876.41,
+     601146.1,
+     769091.09,
+     603578.48
+    ],
+    "ring": [
+     [
+      766908.83,
+      602882.6
+     ],
+     [
+      766876.41,
+      603461.29
+     ],
+     [
+      767397.41,
+      603490.5
+     ],
+     [
+      767918.41,
+      603519.77
+     ],
+     [
+      768439.41,
+      603549.1
+     ],
+     [
+      768960.41,
+      603578.48
+     ],
+     [
+      768993.08,
+      602999.8
+     ],
+     [
+      769025.76,
+      602420.9
+     ],
+     [
+      769058.43,
+      601842.0
+     ],
+     [
+      769091.09,
+      601263.32
+     ],
+     [
+      768569.84,
+      601233.93
+     ],
+     [
+      768048.59,
+      601204.6
+     ],
+     [
+      767527.33,
+      601175.32
+     ],
+     [
+      767006.08,
+      601146.1
+     ],
+     [
+      766973.67,
+      601724.79
+     ],
+     [
+      766941.25,
+      602303.7
+     ],
+     [
+      766908.83,
+      602882.6
+     ]
+    ]
+   }
+  ]
+ }
 }

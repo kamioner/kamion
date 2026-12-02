@@ -56,7 +56,7 @@ def audit(stage, data, tiles=None, regions=links.REGIONS):
         groups[row.get("korytarz", str(stage)), direction].append((row["z"], row["do"], points))
     if not groups:
         raise ValueError(f"Etap {stage}: szwy.csv bez przejść")
-    for (name, direction), expected in groups.items():
+    for name, direction in groups:
         if direction:
             if (name, "") in groups or any((name, d) not in groups for d in ("tam", "powrot")):
                 raise ValueError(f"Etap {stage}, {name}: wymagane dwa jawne kierunki")

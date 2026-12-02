@@ -36,8 +36,8 @@ WAYS_OPEN = {UPDATE[0]: {1151531612, 1151531613, 1151531608},
              UPDATE[1]: {1151531613, 1151531608, 1557884361, 1557884362}}
 
 
-def dump(path, payload):
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+def dump(path, payload, indent=2):
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8", newline="\n")
 
 
 def table(name, header, rows):
@@ -106,7 +106,7 @@ def write_regions(measure, pbf, sha):
         if tile in bounds:
             graph = build(roads, points, bounds[tile].bounds)
             restrictions = filter_restrictions_for_graph(rels, graph)
-            dump(directory / "turn_restrictions.json", build_restrictions_doc(pbf.name, sha, restrictions))
+            dump(directory / "turn_restrictions.json", build_restrictions_doc(pbf.name, sha, restrictions), indent=1)
             if tile in WAYS_OPEN:
                 assert WAYS_OPEN[tile] <= {edge["osm_way"] for edge in graph["edges"]}
         else:
@@ -147,6 +147,13 @@ def controls(visit, segments, graph, name, first, last):
     directed = to_digraph(graph)
     allowed_ways = {row["way"] for row in segments if row["end"] >= visit["start"]
                     and row["start"] <= visit["end"]}
+    # Coordinates are resolved again by the runtime, so reject ambiguous equal-distance snaps.
+    first_at = {}
+    for node, point in xy.items():
+        first_at.setdefault(tuple(point), node)
+    for node in nodes:
+        if first_at[tuple(xy[node])] != node:
+            raise ValueError(f"{name}: wieloznaczne współrzędne węzła {node}")
     path = []
     for a, b in zip(nodes, nodes[1:]):
         path.extend(nx.shortest_path(directed, a, b, weight="length")[:-1])
@@ -173,8 +180,13 @@ def trip(directions, graphs):
             points, node_path, way_path = controls(visit, segments, graphs[tile], ident,
                                                    number == 1, number == len(visits))
             via = points[1:-1]
-            links.append(dict(id=ident, tile=tile, destination=name,
-                              start_epsg2180=points[0], via_epsg2180=via, end_epsg2180=points[-1]))
+            link = dict(id=ident, tile=tile, destination=name,
+                        start_epsg2180=points[0], via_epsg2180=via, end_epsg2180=points[-1])
+            if ident == "w25-tam-02-s8-01":
+                # The through path in s8-01 chooses the lane left of the exit lane.
+                link.update(head_from=paths[-1],
+                            note="authored_override: przejście na pas zasadniczy S8 przed węzłem Choroszcz")
+            links.append(link)
             checks.append(dict(id=ident, nodes=node_path, ways=way_path, start=points[0], end=points[-1]))
             paths.append(f"link:{ident}")
             tiles.append(tile)
@@ -240,7 +252,8 @@ def audit_anchors(directions):
 
 
 def main():
-
+    if any((REGIONS / tile / "roads.graph.json").is_file() for tile in NEW):
+        raise ValueError("Generator planu służy do przygotowania definicji przed budową etapu 7.")
     manifest = json.loads((ROOT / "Data/SourceManifests/osm-geofabrik-podlaskie.json").read_bytes())
     pbf = ROOT / manifest["local_path"]
     sha = sha256_of(pbf)
