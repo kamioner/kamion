@@ -1243,3 +1243,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-redo-runner-s25 · implementacja i próba planu
 - Runner planuje 58 kafli. `Prepare -WhatIf` przypisał monki i dk65-monki-07 do dwóch torów, a drugi kafel czeka na pierwszy. Nie utworzono worktree ani stanu.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
+
+## codex-redo-runner-s25 · bramki i baza fali 20
+- GIS 69 PASS w 73,97 s. Plany 2–4 torów zweryfikowane dla 58 kafli. Preflight stanu 4bb201693 wykrył brak manifestu dw678-01 przed utworzeniem worktree.
+- Następny krok: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -RunId w21-redo-proba -WhatIf -Tiles monki,dk65-monki-07`.

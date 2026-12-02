@@ -81,7 +81,24 @@ function Update-RedoProgress($Plan, [string]$Tile, [string]$Status, [string]$Fai
     finally { $guard.Dispose() }
 }
 
+function Assert-RedoInputs($Plan) {
+    $files = @(git -C $sourceRoot ls-tree -r --name-only $Plan.revision -- Data/Regions)
+    if ($LASTEXITCODE) { throw 'Nie udało się odczytać plików wejściowych rewizji bazowej.' }
+    $paths = [Collections.Generic.HashSet[string]]::new([string[]]$files, [StringComparer]::Ordinal)
+    $missing = @(foreach ($row in $Plan.rows) {
+        $id = $row.tile
+        foreach ($file in 'roads.graph.json','terrain.json','generated/world_manifest.json','turn_restrictions.json') {
+            $path = "Data/Regions/$id/$file"
+            if (!$paths.Contains($path)) { "$($Plan.revision):$path" }
+        }
+        $chunk = "$mainRoot/Data/raw/derived/$id/world/chunk_0_0.glb"
+        if (!(Test-Path -LiteralPath $chunk -PathType Leaf)) { $chunk }
+    })
+    if ($missing.Count) { throw "Brak danych bazowych po fali 20:$([Environment]::NewLine)$($missing -join [Environment]::NewLine)" }
+}
+
 function Initialize-RedoRun($Plan) {
+    Assert-RedoInputs $Plan
     New-Item -ItemType Directory -Force "$run/tiles", "$run/logs", "$mainRoot/artifacts/locks" | Out-Null
     $guard = Enter-RedoLock "$run/prepare.lock"
     try {
@@ -237,10 +254,13 @@ function Build-RedoTile([string]$Tile, [string]$Log) {
     try { $stream.ReadExactly($header) }
     finally { $stream.Dispose() }
     if ([Convert]::ToHexString($header) -cne '4B4E41560200') { throw "Nieprawidłowy nagłówek KNAV v2: $bin" }
-    $asset = "game/Assets/_Project/UI/Resources/CabDisplay/Nav/$Tile.bytes"
-    if (!(Test-Path -LiteralPath "$asset.meta" -PathType Leaf)) { throw "Brak metadanych KNAV: $asset.meta" }
+    $asset = Get-RedoNavAsset $Tile
     Copy-Item -LiteralPath $bin -Destination $asset -Force
     Invoke-RedoStep 'fidelity' $python @('tools/worldgen/fidelity/run.py','--region',$Tile,'--art',"$run/fidelity/$Tile") $Log
+}
+
+function Get-RedoNavAsset([string]$Tile) {
+    "game/Assets/_Project/UI/Resources/CabDisplay/Nav/$Tile.bytes"
 }
 
 function Sync-RedoContext($Plan, $Row) {
@@ -283,6 +303,11 @@ function Invoke-RedoTile($Plan, $Row, [string]$Owner) {
         Assert-Disk 'E' ($Plan.reserve_e_bytes + $Plan.growth_per_lane_bytes)
         if (!(Test-Path -LiteralPath "$prefix.before")) {
             Update-RedoProgress $Plan $id 'visual-before'
+            if (!(Test-Path -LiteralPath "Data/Regions/$id/route_start.json" -PathType Leaf)) {
+                Invoke-RedoSlot 'heavy' $Owner $log {
+                    Invoke-RedoStep 'export-route dla sceny bazowej' $python @('scripts/export-route.py','--region',$id) $log
+                }
+            }
             Invoke-RedoUnity $Owner $log {
                 try { Assert-RedoScenes $id }
                 catch { Import-RedoTile $id $log }
@@ -299,6 +324,8 @@ function Invoke-RedoTile($Plan, $Row, [string]$Owner) {
         Update-RedoProgress $Plan $id 'import-and-visual-after'
         Invoke-RedoUnity $Owner $log {
             Import-RedoTile $id $log
+            $asset = Get-RedoNavAsset $id
+            if (!(Test-Path -LiteralPath "$asset.meta" -PathType Leaf)) { throw "Unity nie utworzyło metadanych KNAV: $asset.meta" }
             Render-RedoTile $id 'after' $log
         }
         New-Item -ItemType File -Path "$prefix.done" | Out-Null
