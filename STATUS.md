@@ -1308,3 +1308,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Pomiar bazowy C: 958445 / 99502 tris LOD0 / LOD1. Pierwsza próba dodała 10 tris LOD1 przez komin B52F. Wybór komina zachowano osobno od materiału ściany.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b011-roofs-s25/budget.py` i aktualizacja podpisów tylko trzech zmienionych domów.
+
+## codex-b011-roofs-s25 · pomiar C
+
+- Kafel C po korekcie: LOD0 958445 → 957245, LOD1 99502 → 99502, 0 kamer z dodatnią zmianą. Zaktualizowano trzy podpisy domów w teście zgodności, zachowując pułapy regionalne i kamer.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_wood_house_p1_s24.py tests/gis/test_rural_outbuildings_props_fix_s24.py`.

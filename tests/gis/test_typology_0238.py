@@ -359,6 +359,8 @@ def test_authored_and_untouched_buildings_are_bit_identical(budget):
     """Regression of ADR 0184 / 0185 / 0190 / 0196 and every other authored facade: a building with an override set,
     every hall, house, shed and canopy has the same triangles per (layer, material) as before; flat-roofed blocks keep
     their triangle counts (only the hashed wall colour may differ)."""
+    # B-011 updates only the C per-building signatures of AF04, AFD2 and B52F
+    # after removing automatic boarding. The regional and camera ceilings still use the old counts.
     rid, base, res, _ = budget
     _, blds = _load(rid)
     seen = set()
