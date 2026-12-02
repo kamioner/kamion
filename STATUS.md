@@ -1229,3 +1229,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: & $wgpy -u Data/Plans/d67-etap9/pozyskaj.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-etap9-plan-s25
 - WIP · Zakazy OSM przygotowane dla 21 kafli. Zweryfikowano trasę kotwicy przez dwie relacje only_straight_on, NoData = 0. Mapa GIS obejrzana, test geometrii 4/4, siedem wywołań fali 27 w trybie WhatIf.
 - Następny krok: & $wgpy -m tools.worldgen.wave_inputs Data/Plans/d67-etap9 --write po zakończeniu transferu GUGiK i audytu masek.
+
+- WIP · Wznowiono odbiór fali 27. Zapisano manifest 41 arkuszy NMT i audyt obu portali kotwicy do dk8-wasilkow-02 (odstęp osi 0 m w zapisanych grafach). Transfer ortofoto wznawia się z istniejących TIFF.
+- Następny krok: & $wgpy -u Data/Plans/d67-etap9/pozyskaj.py $d
