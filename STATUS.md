@@ -1207,3 +1207,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-w20-tiles-check-s25 · inwentarz
 - Baza 4bb201693, komplet 13 grafów i metadanych. W planie szwów 14 przejść, w route_links.yaml brak DW678.
 - Następny krok: uruchom strict KRTG dla dw678-01..13 z --out-dir artifacts/codex-w20-tiles-check-s25/krtg oraz cztery testy budżetowe przez wgpy.cmd.
+
+## codex-w20-tiles-check-s25 · pierwsze pomiary
+- 13/13 strict KRTG i PBF --compare, 69/69 testów budżetowych. Plan szwów prowadzi na jezdnię jednokierunkową w obu kierunkach, różnica osi do 45 m już na dw678-02/03.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-w20-tiles-check-s25/probe.py (kierunki i lokalizacja węzłów szwów).
