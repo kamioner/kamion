@@ -1239,3 +1239,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-redo-runner-s25 · rozpoznanie
 - Wzorzec fali 19 i ADR 0273/0353 sprawdzone. Far field czyta CHM i trasy sąsiadów, a import wymaga adaptera wgpy.
 - Następny krok: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -WhatIf -Tiles monki,dk65-monki-07`.
+
+## codex-redo-runner-s25 · implementacja i próba planu
+- Runner planuje 58 kafli. `Prepare -WhatIf` przypisał monki i dk65-monki-07 do dwóch torów, a drugi kafel czeka na pierwszy. Nie utworzono worktree ani stanu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.

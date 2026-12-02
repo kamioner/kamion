@@ -1,0 +1,372 @@
+function Enter-RedoLock([string]$Path) {
+    while ($true) {
+        try { return [IO.File]::Open($Path, 'OpenOrCreate', 'ReadWrite', 'None') }
+        catch [IO.IOException] {
+            if (($_.Exception.HResult -band 0xffff) -notin 32, 33) { throw }
+            Start-Sleep -Seconds 5
+        }
+    }
+}
+
+function Get-LaneName([int]$Number) { "redo-$RunId-$Number" }
+function Get-LaneRoot([int]$Number) { "E:/kamion-wt/$(Get-LaneName $Number)" }
+
+function Get-TreeBytes([string]$Path) {
+    if (Test-Path -LiteralPath $Path -PathType Container) {
+        [long](Get-ChildItem -LiteralPath $Path -File -Recurse -Force | Measure-Object Length -Sum).Sum
+    } else { 0L }
+}
+
+function Assert-Disk([string]$Drive, [long]$Required) {
+    $free = [IO.DriveInfo]::new($Drive).AvailableFreeSpace
+    if ($free -lt $Required) {
+        throw ('Za mało miejsca na {0}. Wolne {1:N2} GiB, potrzeba {2:N2} GiB.' -f $Drive, ($free / 1GB), ($Required / 1GB))
+    }
+}
+
+function Assert-PlainDirectory([string]$Path) {
+    $item = Get-Item -LiteralPath $Path -Force
+    if (!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw "Oczekiwano zwykłego katalogu: $Path"
+    }
+}
+
+function Assert-LaneRoot($Plan, [int]$Number) {
+    $root = Get-LaneRoot $Number
+    foreach ($path in 'E:/kamion-wt', $root, "$root/Data", "$root/Data/raw", "$root/Data/raw/derived") {
+        Assert-PlainDirectory $path
+    }
+    $actual = @(git -C $root rev-parse --path-format=absolute --show-toplevel HEAD --git-common-dir)
+    if ($LASTEXITCODE -or $actual.Count -ne 3 -or $actual[0] -ne $root -or
+        $actual[1] -cne $Plan.revision -or $actual[2] -ne $gitCommon -or
+        (git -C $root branch --show-current) -cne (Get-LaneName $Number)) {
+        throw "Nieprawidłowy checkout toru $Number. Oczekiwano $root i $($Plan.revision)."
+    }
+}
+
+function Write-RedoJson([string]$Path, $Value) {
+    $Value | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath "$Path.tmp"
+    [IO.File]::Move("$Path.tmp", $Path, $true)
+}
+
+function Get-RedoProgress($Plan) {
+    foreach ($row in $Plan.rows) {
+        $prefix = "$run/tiles/$($row.tile)"
+        $state = if (Test-Path -LiteralPath "$prefix.json") {
+            Get-Content -LiteralPath "$prefix.json" -Raw | ConvertFrom-Json
+        }
+        $status = if (Test-Path -LiteralPath "$prefix.published") { 'published' }
+        elseif (Test-Path -LiteralPath "$prefix.done") { 'done' }
+        elseif ($state) { $state.status }
+        else { 'pending' }
+        [pscustomobject][ordered]@{
+            order=$row.order; tile=$row.tile; lane=$row.lane; estimate_seconds=$row.estimate_seconds
+            wait_for=$row.wait_for -join ','; status=$status
+            updated_utc=$state.updated_utc; error=$state.error
+        }
+    }
+}
+
+function Update-RedoProgress($Plan, [string]$Tile, [string]$Status, [string]$Failure) {
+    $guard = Enter-RedoLock "$run/progress.lock"
+    try {
+        if ($Tile) {
+            Write-RedoJson "$run/tiles/$Tile.json" @{
+                status=$Status; updated_utc=[datetime]::UtcNow.ToString('o'); error=$Failure
+            }
+        }
+        Get-RedoProgress $Plan | Export-Csv -LiteralPath "$run/progress.csv.tmp"
+        [IO.File]::Move("$run/progress.csv.tmp", "$run/progress.csv", $true)
+    }
+    finally { $guard.Dispose() }
+}
+
+function Initialize-RedoRun($Plan) {
+    New-Item -ItemType Directory -Force "$run/tiles", "$run/logs", "$mainRoot/artifacts/locks" | Out-Null
+    $guard = Enter-RedoLock "$run/prepare.lock"
+    try {
+        if (Test-Path -LiteralPath $manifest) {
+            $saved = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
+            if (($saved | ConvertTo-Json -Depth 10 -Compress) -cne ($Plan | ConvertTo-Json -Depth 10 -Compress)) {
+                throw 'Kolejka, baza lub ustawienia różnią się od zapisanego planu. Użyj innego -RunId.'
+            }
+        }
+        else { Write-RedoJson $manifest $Plan }
+        $pending = @(1..$Plan.lanes | Where-Object { !(Test-Path -LiteralPath "$run/lane-$_.ready") })
+        $copies = 'Data/raw/cc0','art-source/world/cc0/_raw','art-source/world/megascans',
+            'game/Assets/_Generated','art-source/truck/interior/export','game/Library','Data/raw/derived'
+        Assert-PlainDirectory "$mainRoot/Data/raw/derived"
+        $copyBytes = if ($pending.Count) {
+            [long]($copies | ForEach-Object { Get-TreeBytes "$mainRoot/$_" } | Measure-Object -Sum).Sum
+        } else { 0L }
+        $publishBytes = [long]($Plan.rows | ForEach-Object {
+            Get-TreeBytes "$mainRoot/Data/raw/derived/$($_.tile)"
+        } | Measure-Object -Sum).Sum
+        Assert-Disk 'C' ($Plan.reserve_c_bytes + $publishBytes)
+        Assert-Disk 'E' ($Plan.reserve_e_bytes + $pending.Count * ($copyBytes + $Plan.growth_per_lane_bytes))
+        foreach ($number in 1..$Plan.lanes) {
+            $root = Get-LaneRoot $number
+            if ($number -in $pending) {
+                if (Test-Path -LiteralPath $root) { throw "Worktree istnieje bez znacznika gotowości: $root. Sprawdź instrukcję wznowienia." }
+                & pwsh -NoProfile -File "$sourceRoot/scripts/new-agent-worktree.ps1" -Name (Get-LaneName $number) -Base $Plan.revision -Drive E -CopyDerived
+                if ($LASTEXITCODE) { throw "Nie udało się przygotować toru $number." }
+                Assert-LaneRoot $Plan $number
+                New-Item -ItemType File -Path "$run/lane-$number.ready" | Out-Null
+            }
+            else { Assert-LaneRoot $Plan $number }
+        }
+        Update-RedoProgress $Plan
+        New-Item -ItemType File -Force -Path "$run/prepared" | Out-Null
+    }
+    finally { $guard.Dispose() }
+}
+
+function Invoke-RedoStep([string]$Name, [string]$Program, [string[]]$Arguments, [string]$Log) {
+    Write-Host "[$(Get-Date -Format s)] $Name ($Log)"
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    Add-Content -LiteralPath $Log -Value "[$(Get-Date -Format o)] BEGIN $Name"
+    & $Program @Arguments *>> $Log
+    $code = $LASTEXITCODE
+    Add-Content -LiteralPath $Log -Value "[$(Get-Date -Format o)] END $Name exit=$code seconds=$([math]::Round($clock.Elapsed.TotalSeconds, 1))"
+    if ($code -ne 0) { throw "$Name zakończył się kodem $code. Log: $Log" }
+}
+
+function Invoke-RedoSlot([string]$Pool, [string]$Owner, [string]$Log, [scriptblock]$Work) {
+    $args = @('-NoProfile','-File',"$sourceRoot/scripts/unity-slot.ps1",'-Pool',$Pool,'-Owner',$Owner)
+    Invoke-RedoStep "slot $Pool acquire" 'pwsh' ($args + '-Acquire') $Log
+    try { & $Work }
+    finally { Invoke-RedoStep "slot $Pool release" 'pwsh' ($args + '-Release') $Log }
+}
+
+function Invoke-RedoUnity([string]$Owner, [string]$Log, [scriptblock]$Work) {
+    $guard = Enter-RedoLock "$mainRoot/artifacts/locks/redo-runner-unity.lock"
+    $protected = @('game/ProjectSettings','game/Packages',':(glob)**/*.asmdef',
+        'game/Assets/_Project/Rendering/Settings/Lighting/M_Sky.mat','game/Assets/Resources','game/Assets/Resources.meta')
+    $restore = @('game/ProjectSettings/QualitySettings.asset','game/ProjectSettings/ProjectSettings.asset',
+        'game/ProjectSettings/EditorBuildSettings.asset','game/Assets/_Project/Rendering/Settings/Lighting/M_Sky.mat')
+    try {
+        if (git status --porcelain -- @protected) { throw 'Worktree ma zmiany w chronionych ścieżkach Unity.' }
+        $unityWork = $Work
+        Invoke-RedoSlot 'heavy' $Owner $Log {
+            Invoke-RedoSlot 'unity' $Owner $Log {
+                $editorLock = 'game/Temp/UnityLockfile'
+                if (Test-Path -LiteralPath $editorLock) {
+                    [IO.File]::Open($editorLock, 'Open', 'Read', 'None').Dispose()
+                }
+                try { & $unityWork }
+                finally {
+                    foreach ($path in $restore) {
+                        git diff --quiet -- $path
+                        if ($LASTEXITCODE -eq 1) {
+                            git restore --worktree -- $path
+                            if ($LASTEXITCODE) { throw "Nie udało się odtworzyć $path." }
+                        }
+                    }
+                    if (git status --porcelain -- @protected) { throw 'Unity zmieniło chronioną ścieżkę. Sprawdź git status.' }
+                }
+            }
+        }
+    }
+    finally { $guard.Dispose() }
+}
+
+function Get-RedoScene([string]$Tile) {
+    if ($Tile -ceq 'bialystok-industrial-c') { 'WorldC' } else { "World_$Tile" }
+}
+
+function Assert-RedoScenes([string]$Tile) {
+    $scene = Get-RedoScene $Tile
+    $folder = "game/Assets/_Generated/World/$Tile"
+    foreach ($file in "$folder.meta", "$folder/Instances.asset", "$folder/Instances.asset.meta") {
+        if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Brak wyniku importu: $file" }
+    }
+    foreach ($suffix in '', '_Tile', '_High', '_High_Tile') {
+        foreach ($ext in '.unity','.unity.meta') {
+            $file = "$folder/$scene$suffix$ext"
+            if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Brak wyniku importu: $file" }
+        }
+    }
+}
+
+function Import-RedoTile([string]$Tile, [string]$Log) {
+    foreach ($file in "Data/raw/derived/$Tile/world/chunk_0_0.glb", "Data/Regions/$Tile/route_start.json") {
+        if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Brak wejścia importu: $file" }
+    }
+    $oldPath = $env:PATH
+    try {
+        $env:PATH = "$PSScriptRoot/shim;$oldPath"
+        Invoke-RedoStep "import $Tile Win64 Low+High" 'pwsh' @('-NoProfile','-File','scripts/import-region.ps1',
+            '-Region',$Tile,'-BuildTarget','Win64','-Tiers','Low,High','-MaterialTier','High') $Log
+    }
+    finally { $env:PATH = $oldPath }
+    Assert-RedoScenes $Tile
+}
+
+function Render-RedoTile([string]$Tile, [string]$Phase, [string]$Log) {
+    $scene = "$(Get-RedoScene $Tile)_High"
+    foreach ($light in 'clear', 'overcast') {
+        $out = "$run/vqa/$Phase/$Tile/$light"
+        $start = [datetime]::UtcNow
+        Invoke-RedoStep "VQA $Phase $Tile $light" 'pwsh' @('-NoProfile','-File','scripts/visual-qa.ps1',
+            '-Scene',$scene,'-Pc','-BuildTarget','Win64','-Tier','High','-Lighting',$light,'-OutputDir',$out) $Log
+        if (!(Get-ChildItem -LiteralPath $out -Filter '*.png' | Where-Object LastWriteTimeUtc -ge $start)) {
+            throw "Brak świeżego PNG: $out."
+        }
+    }
+}
+
+function Build-RedoTile([string]$Tile, [string]$Log) {
+    $region = "Data/Regions/$Tile"
+    $generator = 'tools/worldgen/roads/build_world.py'
+    Invoke-RedoStep 'check-route' $python @($generator,'--region',$Tile,'--check-route') $Log
+    $doc = Get-Content -LiteralPath "$region/turn_restrictions.json" -Raw | ConvertFrom-Json
+    if ($doc.schema -cne 'truck-sim-pl/turn-restrictions/1' -or $doc.restrictions -isnot [array]) {
+        throw "Nieprawidłowy schemat zakazów skrętu: $region/turn_restrictions.json"
+    }
+    Invoke-RedoStep 'build_world' $python @('-u',$generator,'--region',$Tile,'--context') $Log
+    Invoke-RedoStep 'export-route' $python @('scripts/export-route.py','--region',$Tile) $Log
+    Invoke-RedoStep 'far_field po eksporcie trasy' $python @('tools/worldgen/streetscape/far_field.py','--region',$Tile) $Log
+
+    $stage = "$run/knav/$Tile"
+    New-Item -ItemType Directory -Force $stage | Out-Null
+    $bin = "$stage/$Tile.bytes"
+    if (Test-Path -LiteralPath $bin) { Remove-Item -LiteralPath $bin }
+    Invoke-RedoStep 'KNAV v2' $python @('-u','tools/ui/build_nav_map.py','--region',$Tile,'--out-dir',$stage) $Log
+    $header = [byte[]]::new(6)
+    $stream = [IO.File]::OpenRead($bin)
+    try { $stream.ReadExactly($header) }
+    finally { $stream.Dispose() }
+    if ([Convert]::ToHexString($header) -cne '4B4E41560200') { throw "Nieprawidłowy nagłówek KNAV v2: $bin" }
+    $asset = "game/Assets/_Project/UI/Resources/CabDisplay/Nav/$Tile.bytes"
+    if (!(Test-Path -LiteralPath "$asset.meta" -PathType Leaf)) { throw "Brak metadanych KNAV: $asset.meta" }
+    Copy-Item -LiteralPath $bin -Destination $asset -Force
+    Invoke-RedoStep 'fidelity' $python @('tools/worldgen/fidelity/run.py','--region',$Tile,'--art',"$run/fidelity/$Tile") $Log
+}
+
+function Sync-RedoContext($Plan, $Row) {
+    foreach ($id in $Row.context) {
+        $other = $Plan.rows | Where-Object tile -CEQ $id
+        if ($other.lane -eq $Row.lane) { continue }
+        $from = Get-LaneRoot $other.lane
+        foreach ($file in 'route_start.json','forest_chm.json','forest_chm.png') {
+            $relative = "Data/Regions/$id/$file"
+            if (Test-Path -LiteralPath "$from/$relative" -PathType Leaf) {
+                Copy-Item -LiteralPath "$from/$relative" -Destination $relative -Force
+            }
+        }
+    }
+}
+
+function Assert-Prepared($Plan) {
+    if (!(Test-Path -LiteralPath "$run/prepared")) { throw 'Najpierw ukończ -Action Prepare.' }
+    foreach ($number in 1..$Plan.lanes) { Assert-LaneRoot $Plan $number }
+}
+
+function Invoke-RedoTile($Plan, $Row, [string]$Owner) {
+    $id = $Row.tile
+    $prefix = "$run/tiles/$id"
+    $log = "$run/logs/$id.log"
+    if (Test-Path -LiteralPath "$prefix.done") { return }
+    Update-RedoProgress $Plan $id 'waiting'
+    try {
+        foreach ($dep in $Row.wait_for) {
+            while (!(Test-Path -LiteralPath "$run/tiles/$dep.done")) {
+                $stateFile = "$run/tiles/$dep.json"
+                if ((Test-Path -LiteralPath $stateFile) -and
+                    (Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json).status -eq 'failed') {
+                    throw "Najpierw wznów tor zależnego kafla $dep."
+                }
+                Start-Sleep -Seconds 10
+            }
+        }
+        Assert-Disk 'C' $Plan.reserve_c_bytes
+        Assert-Disk 'E' ($Plan.reserve_e_bytes + $Plan.growth_per_lane_bytes)
+        if (!(Test-Path -LiteralPath "$prefix.before")) {
+            Update-RedoProgress $Plan $id 'visual-before'
+            Invoke-RedoUnity $Owner $log {
+                try { Assert-RedoScenes $id }
+                catch { Import-RedoTile $id $log }
+                Render-RedoTile $id 'before' $log
+            }
+            New-Item -ItemType File -Path "$prefix.before" | Out-Null
+        }
+        if (!(Test-Path -LiteralPath "$prefix.generated")) {
+            Update-RedoProgress $Plan $id 'generating'
+            Sync-RedoContext $Plan $Row
+            Invoke-RedoSlot 'heavy' $Owner $log { Build-RedoTile $id $log }
+            New-Item -ItemType File -Path "$prefix.generated" | Out-Null
+        }
+        Update-RedoProgress $Plan $id 'import-and-visual-after'
+        Invoke-RedoUnity $Owner $log {
+            Import-RedoTile $id $log
+            Render-RedoTile $id 'after' $log
+        }
+        New-Item -ItemType File -Path "$prefix.done" | Out-Null
+        Update-RedoProgress $Plan $id 'done'
+    }
+    catch {
+        if (!(Test-Path -LiteralPath "$prefix.done")) { Update-RedoProgress $Plan $id 'failed' $_.Exception.Message }
+        throw
+    }
+}
+
+function Invoke-RedoLane($Plan, [int]$Number) {
+    Assert-Prepared $Plan
+    if (!(Test-Path -LiteralPath $python -PathType Leaf)) { throw "Brak $python." }
+    $guard = Enter-RedoLock "$run/lane-$Number.lock"
+    Push-Location -LiteralPath (Get-LaneRoot $Number)
+    try {
+        $env:KAMION_REDO_WGPY = $python
+        $env:PYTHONPATH = (Get-Location).Path
+        $env:PYTHONIOENCODING = 'utf-8'
+        $env:KAMION_OFFLINE = '1'
+        $env:KAMION_ARTIFACTS_DIR = $run
+        $owner = Get-LaneName $Number
+        foreach ($row in $Plan.rows | Where-Object lane -EQ $Number) {
+            Invoke-RedoTile $Plan $row $owner
+        }
+        Update-RedoProgress $Plan
+    }
+    finally {
+        Pop-Location
+        $guard.Dispose()
+    }
+}
+
+function Publish-RedoRun($Plan) {
+    Assert-Prepared $Plan
+    $guard = Enter-RedoLock "$mainRoot/artifacts/locks/redo-runner-publish.lock"
+    try {
+        $pending = @($Plan.rows | Where-Object { !(Test-Path -LiteralPath "$run/tiles/$($_.tile).done") })
+        if ($pending.Count) { throw "Brak zakończonych kafli: $($pending.tile -join ', ')." }
+        $mainDerived = "$mainRoot/Data/raw/derived"
+        Assert-PlainDirectory $mainDerived
+        $rows = @($Plan.rows | Where-Object { !(Test-Path -LiteralPath "$run/tiles/$($_.tile).published") })
+        $bytes = 0L
+        foreach ($row in $rows) {
+            $id = $row.tile
+            $origin = "$(Get-LaneRoot $row.lane)/Data/raw/derived/$id"
+            Assert-PlainDirectory $origin
+            if (!(Test-Path -LiteralPath "$origin/world/chunk_0_0.glb" -PathType Leaf)) { throw "Brak GLB w $origin." }
+            $directories = @($origin)
+            if (Test-Path -LiteralPath "$mainDerived/$id") { $directories += "$mainDerived/$id" }
+            foreach ($directory in $directories) {
+                Assert-PlainDirectory $directory
+                if (Get-ChildItem -LiteralPath $directory -Attributes ReparsePoint -Recurse -Force | Select-Object -First 1) {
+                    throw "Pliki kafla nie mogą zawierać dowiązań: $directory"
+                }
+            }
+            $bytes += Get-TreeBytes $origin
+        }
+        Assert-Disk 'C' ($Plan.reserve_c_bytes + $bytes)
+        foreach ($row in $rows) {
+            $id = $row.tile
+            $origin = "$(Get-LaneRoot $row.lane)/Data/raw/derived/$id"
+            & robocopy $origin "$mainDerived/$id" /E /MT:16 /XJ /R:2 /W:2 /IS /IT *>> "$run/logs/publish-$id.log"
+            if ($LASTEXITCODE -ge 8) { throw "Błąd kopiowania $id (robocopy $LASTEXITCODE)." }
+            New-Item -ItemType File -Path "$run/tiles/$id.published" | Out-Null
+            Update-RedoProgress $Plan $id 'published'
+        }
+    }
+    finally { $guard.Dispose() }
+}
