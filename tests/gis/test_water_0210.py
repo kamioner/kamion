@@ -18,17 +18,28 @@ REGIONS_DIR = REPO / "Data" / "Regions"
 def test_stage_is_opt_in():
     import regions
     from streetscape import water as WT
-    on = sorted(r.id for r in regions.REGIONS.values() if r.water)
-    # ADR 0213: + dk65-03; water-tykocin-s24: + tykocin (Narew), DW671 corridor and Knyszyn tiles with water in BDOT/OSM
-    assert on == ["dk65-02", "dk65-03", "dw671-tykocin-01", "dw671-tykocin-02", "dw671-tykocin-08", "dw671-tykocin-09", "knyszyn", "knyszyn-s", "tykocin"]
+    for rid, region in regions.REGIONS.items():
+        path = REGIONS_DIR / rid / "region.yaml"
+        if not path.exists():
+            continue
+        ry = yaml.safe_load(path.read_text(encoding="utf-8"))
+        # build_region writes the water section for opted-in definitions on their first build.
+        if region.water and ry.get("definition_only") and "water" not in ry:
+            continue
+        assert WT.enabled(ry) == region.water, rid
+        if not region.water:
+            assert "water" not in ry, rid
+        elif not ry.get("definition_only"):
+            assert (path.parent / "generated" / "water_sources.json").exists(), rid
     for rid in ("bialystok-industrial-c", "bialystok-dojlidy"):
+        assert not regions.get(rid).water, rid
         ry = yaml.safe_load((REGIONS_DIR / rid / "region.yaml").read_text(encoding="utf-8"))
         assert "water" not in ry and not WT.enabled(ry)
         assert not (REGIONS_DIR / rid / "generated" / "water_sources.json").exists()
         man = json.loads((REGIONS_DIR / rid / "generated" / "world_manifest.json").read_text(encoding="utf-8"))
         assert "water" not in man["materials"] and "water" not in man["nodes"] and "water" not in man
     ry = yaml.safe_load((REGIONS_DIR / "dk65-02" / "region.yaml").read_text(encoding="utf-8"))
-    assert WT.enabled(ry)
+    assert regions.get("dk65-02").water and WT.enabled(ry)
 
 
 def test_stage_hooks_guarded():

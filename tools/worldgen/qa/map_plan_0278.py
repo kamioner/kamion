@@ -174,17 +174,15 @@ def dump(obj) -> str:
     return json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=True) + "\n"
 
 
-def built_regions() -> dict[str, tuple[int, int]]:
-    """Regions of regions.py as lattice indices, without the tiles this plan defines (they are candidates)."""
+def built_regions(budget: dict) -> dict[str, tuple[int, int]]:
+    """The original built tiles of ADR 0278, identified by its budget snapshot."""
     out = {}
-    for r in regions.REGIONS.values():
-        i, j = (r.bbox[0] - X0) / T, (r.bbox[1] - Y0) / T
-        # ADR 0288 (D82) registered the loop tiles after this plan: they stay the plan's "podlasie" corridor, not "built";
-        # ADR 0315 (s8-north-s24) built the plan cells (0,1)..(0,4) = dk8-dk19-pn-01 / -jurowce / dk8-sochonie /
-        # dk8-woroszyly under the ids dk8-wasilkow-01..03 / dk8-korycin-01: same cells, the plan stays as committed
-        if (i == int(i) and j == int(j) and r.id not in CANDIDATES and r.id not in RING_0231
-                and "ADR 0288" not in r.status and "s8-north-s24" not in r.status):
-            out[r.id] = (int(i), int(j))
+    for row in budget["tiles"]:
+        r = regions.get(row["id"])
+        ij = ij_of(*r.bbox[:2])
+        if r.bbox != tile_bbox(*ij):
+            raise ValueError(f"{r.id}: ADR {ADR} budget tile is off the lattice: {r.bbox}")
+        out[r.id] = ij
     return out
 
 
@@ -606,7 +604,7 @@ def budget_classes(budget: dict) -> dict:
 
 def build_plan(extract: dict, gugik: dict, budget: dict) -> dict:
     L = lines(extract)
-    built = built_regions()
+    built = built_regions(budget)
     classes = budget_classes(budget)
     everyone = {**built, **RING_0231, **{t: tuple(v["ij"]) for t, v in CANDIDATES.items()}}
     tiles = []
@@ -684,6 +682,12 @@ def build_plan(extract: dict, gugik: dict, budget: dict) -> dict:
         "dojlidy-to-dk19-south": corridor_route(extract, L, (781067.0, 590366.0),
                                                 (dg["exit"]["x"], dg["exit"]["y"]) if dg["found"] else (783115.0, 589000.0)),
     }
+    registered_by_bbox = {r.bbox: r.id for r in regions.REGIONS.values()}
+    superseded_by = {}
+    for tile in tiles:
+        replacement = registered_by_bbox.get(tuple(tile["bbox"]))
+        if replacement is not None and replacement != tile["id"]:
+            superseded_by[tile["id"]] = replacement
     return {
         "adr": ADR, "crs": regions.WORK_CRS, "tile_size_m": T,
         "lattice": {"x0": X0, "y0": Y0, "anchor_region": C.id, "rule": "x = x0 + 2048*i, y = y0 + 2048*j (ADR 0203)"},
@@ -693,6 +697,7 @@ def build_plan(extract: dict, gugik: dict, budget: dict) -> dict:
         "built": {k: list(v) for k, v in sorted(built.items())},
         "ring_0231": {k: list(v) for k, v in sorted(RING_0231.items())},
         "budget_classes": classes, "candidates": tiles, "order": order, "defined": defined, "seams_defined": seams,
+        "superseded_by": superseded_by,
         "corridor_routes": routes, "podlasie": podlasie(extract, classes),
         "rules": {
             "target_score": "halls >= 1000 m2 + warehouses + works + 2 x fuel_hgv + 2 x truck_parking + industrial ha / 10 (WORKING_VALUE weights)",
@@ -826,13 +831,11 @@ WORLD_MEMORY = {
 }
 
 
-def build_budget_snapshot() -> dict:
+def build_budget_snapshot(budget: dict) -> dict:
     rows = []
-    for rid in sorted(built_regions()):
+    for rid in sorted(built_regions(budget)):
         d = REG / rid
         q = d / "generated" / "streetscape_qa.json"
-        if not q.exists():
-            continue
         mb = json.loads(q.read_text(encoding="utf-8"))["mesh_budget"]
         fe = mb["frame_estimate"]
         wmp = d / "generated" / "world_manifest.json"
@@ -1007,12 +1010,13 @@ def main() -> None:
     if a.gugik:
         GUGIK.write_text(dump(build_gugik(json.loads(a.gugik.read_text(encoding="utf-8")))), encoding="utf-8", newline="\n")
         print("gugik", GUGIK.relative_to(REPO))
+    bu = json.loads(BUDGET.read_text(encoding="utf-8"))
     if a.budget_snapshot:
-        BUDGET.write_text(dump(build_budget_snapshot()), encoding="utf-8", newline="\n")
+        bu = build_budget_snapshot(bu)
+        BUDGET.write_text(dump(bu), encoding="utf-8", newline="\n")
         print("budget", BUDGET.relative_to(REPO))
     ex = json.loads(EXTRACT.read_text(encoding="utf-8"))
     gg = json.loads(GUGIK.read_text(encoding="utf-8"))
-    bu = json.loads(BUDGET.read_text(encoding="utf-8"))
     plan = build_plan(ex, gg, bu)
     PLAN.write_text(dump(plan), encoding="utf-8", newline="\n")
     print("plan", PLAN.relative_to(REPO), [o["id"] for o in plan["order"]])
