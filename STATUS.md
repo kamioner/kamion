@@ -1411,3 +1411,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b024-wallseam-s25 · dopasowanie prefabrykatów do zdjęć
 - Podgląd zdjęć 810525/209622 wykazał niskie, wyrównane spoiny i płytką fakturę. Zastąpiono wysoką mijankę z Bieżeństwa osobnym proceduralnym zestawem Putry i zweryfikowano wypiek High/Medium/Low. Audyt arkusza GLB wykazał 205/205 pionowych trójkątów czerwonego gzymsu w wycinku lica oraz 7/7 przy stopie.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_c_p1_s23_edges.py tests/gis/test_c_p2_s23_wall_ends.py tests/gis/test_greenery_b010.py`.
+
+## codex-b024-wallseam-s25 · podgląd rzędu drzew
+- W podglądzie lica paliki dominowały nad pniami. Wariant `sapling` korzysta z istniejących koron i tego samego filtra położenia. Na zdjęciach widać smukłe, wolne pnie. Pomiar końcowy w `2_4`: 13/13, 396 trójkątów High i 208 Low.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-b024-wallseam-s25/render.py -- po` — ponowny podgląd końcowych nasadzeń po obu stronach warunków oświetlenia.

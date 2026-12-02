@@ -268,4 +268,4 @@ Not done: an independent visual-critic review (a subagent may not start one); a 
 
 Klatki 810525063224609 i 209622370971977 pokazują regularne pionowe spoiny i niskie poziome rzędy prefabrykatów o płytkiej, odciśniętej fakturze. Dla stylu Putry używamy osobnego materiału `ramp_wall_putry`. Powtarzalny moduł 1,50 × 0,55 m i relief to WORKING_VALUE. UV liczone po długości i od wspólnej wysokości utrzymuje poziome spoiny, także gdy teren przy podstawie opada. Na łącznicy widoczny jest pionowy czerwony gzyms, a od góry korona opisana w ADR 0146 i referencjach G3-013/014.
 
-Rząd 13 młodych drzew powstał w `overrides.yaml` na podstawie zdjęć i śladów w ortofoto GUGiK. Pozycje skorygowano do pasa trawy wygenerowanej trasy i przepuszczono przez filtr B-010. Położenie, wielkość, palikowanie i gatunki są WORKING_VALUE.
+Rząd 13 młodych drzew powstał w `overrides.yaml` na podstawie zdjęć i śladów w ortofoto GUGiK. Pozycje skorygowano do pasa trawy wygenerowanej trasy i przepuszczono przez filtr B-010. Wariant `sapling` odwzorowuje widoczne na zdjęciach smukłe, wolne pnie. Położenie, wielkość i gatunki są WORKING_VALUE.

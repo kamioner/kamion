@@ -469,9 +469,10 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if getattr(w, "rail", None) is not None:       # ADR 0217: no trees on the track bed / in the clearance
         blocked |= w.rail.blocked(hf)
     blocked |= site_mask                          # ADR 0214: no trees on a construction site
-    staked = [o for o in overrides if o.get("kind") == "tree_groups" and o.get("crown_model") == "staked"]
-    if staked:
-        points = shapely.MultiPoint([q[:2] for o in staked for q in o["points_en"]])
+    saplings = [o for o in overrides if o.get("kind") == "tree_groups"
+                and o.get("crown_model") in PT.ROADSIDE_SAPLING_MODELS]
+    if saplings:
+        points = shapely.MultiPoint([q[:2] for o in saplings for q in o["points_en"]])
         bounds = points.buffer(2).bounds
         hard_road = PV.road_footprint_polygon([p for p in road_parts if p.mat != "verge_grass"], bounds)
         hard_surface = shapely.union_all([hard_road, bpoly, *plant_blocked,

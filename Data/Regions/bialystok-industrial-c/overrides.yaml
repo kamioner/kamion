@@ -967,13 +967,13 @@ overrides:
   - id: andersa-putry-wall-saplings
     kind: tree_groups
     form: kit
-    crown_model: staked
+    crown_model: sapling
     crown_base_m: 1.65
     reason: >-
       B-024: young trees between the NW ramp and the NE slip road (s20 review, Mapillary
       810525063224609 and 209622370971977, references only). The visible grass strip and
       row of shadows in the GUGiK orthophoto guide placement. Stems follow the grass strip
-      in the generated road geometry. Positions, dimensions, supports and species are WORKING_VALUE.
+      in the generated road geometry. Positions, dimensions and species are WORKING_VALUE.
     confidence: medium
     verify: High clear/overcast from the slip road at s1482 and s1532
     points_en:
