@@ -212,7 +212,7 @@ namespace Game.World
             if (Application.isPlaying)   // never edit the assets in the editor (the runtime copies below are safe)
                 foreach (var m in set.materials)
                     if (m != null && m.HasProperty("_AlphaToMask") && m.IsKeywordEnabled("_ALPHATEST_ON")) m.SetFloat("_AlphaToMask", on ? 1f : 0f);
-            if (m_Mats != null)
+            if (m_Mats != null && m_FoliageShader != null)
                 foreach (var m in m_Mats)
                     if (m != null && m.shader == m_FoliageShader &&
                         (Application.isPlaying || (m_SimpleFoliage && m_FoliageShader.isSupported && m_OwnedMaterials.Contains(m))))
@@ -276,7 +276,12 @@ namespace Game.World
                 if (source == null || m_OwnedMaterials.Contains(source)) continue;
                 if (!copies.TryGetValue(source, out var copy))
                 {
-                    copy = new Material(source) { name = source.name, hideFlags = HideFlags.DontSave };
+                    copy = new Material(source)
+                    {
+                        name = source.name,
+                        hideFlags = HideFlags.DontSave,
+                        enableInstancing = source.enableInstancing
+                    };
                     copies.Add(source, copy);
                     m_OwnedMaterials.Add(copy);
                 }
