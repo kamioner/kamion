@@ -1,5 +1,6 @@
 using System;
 using UnityEditor;
+using UnityEngine.Rendering;
 
 namespace Game.Editor.Build
 {
@@ -19,15 +20,23 @@ namespace Game.Editor.Build
         {
             if (!mode.HasValue) return build();
 
-            var previous = PlayerSettings.Android.blitType;
+            const BuildTarget target = BuildTarget.Android;
+            var previousBlit = PlayerSettings.Android.blitType;
+            var previousAutomatic = PlayerSettings.GetUseDefaultGraphicsAPIs(target);
+            var previousApis = PlayerSettings.GetGraphicsAPIs(target);
             try
             {
+                // Unity ignores AndroidBlitType on Vulkan.
+                PlayerSettings.SetUseDefaultGraphicsAPIs(target, false);
+                PlayerSettings.SetGraphicsAPIs(target, new[] { GraphicsDeviceType.OpenGLES3 });
                 PlayerSettings.Android.blitType = mode.Value;
                 return build();
             }
             finally
             {
-                PlayerSettings.Android.blitType = previous;
+                PlayerSettings.Android.blitType = previousBlit;
+                PlayerSettings.SetGraphicsAPIs(target, previousApis);
+                PlayerSettings.SetUseDefaultGraphicsAPIs(target, previousAutomatic);
             }
         }
     }

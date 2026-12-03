@@ -20,6 +20,7 @@
     - thermal status >= 2 after the run, missing frame log, the autopilot / control camera did not start,
     - the game did not log "[GPUAB] ... abtag=<variant>" (the APK was built before ADR 0241 or the arguments did not
       arrive) - skip this check with -NoTagCheck only for catalogue variants made of pre-0241 switches.
+    - for the blit pair, the tagged game log must confirm OpenGLES3, even with -NoTagCheck.
 
   Uses the PHONE_RUN lock of the main checkout (as gate12-phone.ps1). Do not run while Unity builds/tests run on this
   PC (Unity restarts the adb daemon).
@@ -28,7 +29,7 @@
   pwsh scripts/gpu-ab-a16.ps1 -Apk artifacts/apk/kamion-0.1.0-<sha>.apk          # default variants, G3-A + G3-B, 3 repeats, 30 FPS cap
   pwsh scripts/gpu-ab-a16.ps1 -Variants scale-070,lod-030,far-720 -Segments B -Uncapped
   pwsh scripts/gpu-ab-a16.ps1 -Mode Camera -Cameras g3b_eye_s1282 -Variants msaa-1,depthtex-on,opaquetex-on -Uncapped
-  pwsh scripts/gpu-ab-a16.ps1 -Apk <file-blit0.apk> -BlitAutoApk <file-blit2.apk>   # paired APKs, alternating A/B and B/A
+  pwsh scripts/gpu-ab-a16.ps1 -Apk <file-gles3-blit0.apk> -BlitAutoApk <file-gles3-blit2.apk>   # alternating A/B and B/A
   pwsh scripts/gpu-ab-a16.ps1 -Report artifacts/gpu-ab/<ts>                      # rebuild the table of an existing session
 .NOTES
   Exit: 0 ok; 2 plan/prerequisite error; 4 install failed; 5 phone locked/asleep; 6 no valid run; 7 too hot / battery low.
@@ -110,10 +111,10 @@ if ($BlitAutoApk) {
     if (-not $Apk -or $Catalog -or $Variants.Count -or $AllVariants) {
         throw '-BlitAutoApk requires -Apk and uses the dedicated blit catalogue.'
     }
-    if ($Apk -notmatch '-blit0\.apk$' -or $BlitAutoApk -notmatch '-blit2\.apk$' -or
-        ((Split-Path $Apk -Leaf) -replace '-blit0\.apk$', '') -ne ((Split-Path $BlitAutoApk -Leaf) -replace '-blit2\.apk$', '') -or
+    if ($Apk -notmatch '-gles3-blit0\.apk$' -or $BlitAutoApk -notmatch '-gles3-blit2\.apk$' -or
+        ((Split-Path $Apk -Leaf) -replace '-gles3-blit0\.apk$', '') -ne ((Split-Path $BlitAutoApk -Leaf) -replace '-gles3-blit2\.apk$', '') -or
         (Split-Path $Apk -Leaf) -match '-dirty(?:-|\.)') {
-        throw 'Use the clean -blit0.apk and -blit2.apk pair built from the same commit, with the same build options.'
+        throw 'Use the clean -gles3-blit0.apk and -gles3-blit2.apk pair built from the same commit, with the same build options.'
     }
     $Catalog = Join-Path $RepoRoot 'tools/perf/gpu-ab-blit.json'
     if (-not $Lighting) { $Lighting = 'clear' }
@@ -182,6 +183,7 @@ $overhead = 25   # s per run: launch, pull, screencap, dumpsys (WORKING_VALUE, n
 $totalS = ($plan | ForEach-Object { $_.place.seconds + $overhead } | Measure-Object -Sum).Sum
 Write-Host "== gpu-ab: $($tests.Count) variant(s) + baseline, $($places.Count) place(s) [$(($places | ForEach-Object id) -join ', ')], $Repeats repeat(s), tier $Tier, cap $fpsLabel, mode $Mode"
 if ($Lighting) { Write-Host "   lighting: $Lighting (all runs)" }
+if ($BlitAutoApk) { Write-Host '   graphics API: OpenGLES3 (blit diagnostic)' }
 Write-Host "   $($plan.Count) runs, about $([Math]::Round($totalS / 60)) min without cool-down waits (per run: place seconds + ~$overhead s)"
 if ($DryRun) {
     Write-Host 'DRY RUN - plan only, nothing executed:'
@@ -211,6 +213,13 @@ function Read-BlitApk([string]$path, [string]$aapt) {
         versionCode = $package.Matches[0].Groups[2].Value
         path = $path
     }
+}
+
+function Get-RunGraphicsApi([string]$logPath, [string]$variant) {
+    $tag = [regex]::Escape($variant)
+    $apis = @(Select-String -Path $logPath -CaseSensitive -Pattern ("\[GPUAB\] api=(\w+) .*\babtag=" + $tag + '(\s|$)') |
+        ForEach-Object { $_.Matches[0].Groups[1].Value } | Sort-Object -Unique)
+    if ($apis.Count -eq 1) { return $apis[0] }
 }
 
 $blitApks = @{}
@@ -329,7 +338,10 @@ try {
         places = @($places | ForEach-Object id); variants = @($baselineId) + $tests; apk = $apkInfo
         catalog = $Catalog; repoHead = (Get-GitShortSha); plannedRuns = $plan.Count
     }
-    if ($BlitAutoApk) { $session.apkAuto = $blitApks['blit-auto'] }
+    if ($BlitAutoApk) {
+        $session.apkAuto = $blitApks['blit-auto']
+        $session.requiredGraphicsApi = 'OpenGLES3'
+    }
     $session | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutDir 'session.json') -Encoding utf8
 
     # ------------------------------------------------------------ runs
@@ -369,6 +381,7 @@ try {
         if ($stop -eq 0) {
             $run.batteryTempBeforeC = $temp
             & $Adb -s $Serial logcat -c
+            $logCleared = $LASTEXITCODE -eq 0
             # The variant label is always sent: the game logs "[GPUAB] ... abtag=<id>" and the run is checked against it.
             $kv = @("rq_abtag=$($r.variant)")
             foreach ($k in $extras.Keys) { $kv += "$k=$($extras[$k])" }
@@ -391,6 +404,7 @@ try {
             $code = Invoke-Child (Join-Path $PSScriptRoot 'device-metrics.ps1') $dm
             $logRun = Join-Path $runDir 'logcat-run.txt'
             & $Adb -s $Serial logcat -d -v threadtime -s Unity:V AndroidRuntime:E DEBUG:E libc:F | Set-Content $logRun -Encoding utf8
+            $logCaptured = $LASTEXITCODE -eq 0
             $readyAfter = Test-PhoneReady "after $name"
             $newDir = Get-ChildItem $devRoot -Directory -ErrorAction SilentlyContinue | Where-Object { $before -notcontains $_.Name } | Sort-Object Name | Select-Object -Last 1
             if ($newDir) { Copy-Item (Join-Path $newDir.FullName '*') $runDir -Recurse -Force; $run.deviceDir = $newDir.FullName }
@@ -411,6 +425,11 @@ try {
                 $lightingLogged = Select-String -Path $logRun -SimpleMatch "[CONTROLS] session lighting=$Lighting tier=" -List
                 $lightingFailed = Select-String -Path $logRun -SimpleMatch "[LAB] lighting=${Lighting}: no such preset" -List
                 if (-not $lightingLogged -or $lightingFailed) { $reasons += "lighting preset $Lighting was not confirmed by the game" }
+            }
+            if ($logCleared -and $logCaptured) { $run.graphicsApi = Get-RunGraphicsApi $logRun $r.variant }
+            if ($BlitAutoApk -and $run.graphicsApi -cne $session.requiredGraphicsApi) {
+                $api = if ($run.graphicsApi) { $run.graphicsApi } else { 'missing or ambiguous' }
+                $reasons += "blit requires OpenGLES3 in the tagged game log (API: $api)"
             }
             if ($m -and $null -ne $m.thermalStatus -and $m.thermalStatus -ge 2) { $reasons += "thermal status $($m.thermalStatus) >= 2 after the run" }
             $run.valid = ($reasons.Count -eq 0)

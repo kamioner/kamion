@@ -59,7 +59,8 @@ namespace Game.Rendering
                 s_OwnsHlodPart = HlodPart.HasValue;
             }
             // One line per launch so a measurement run can prove which variant the APK really applied (gpu-ab-a16.ps1).
-            if (Any || Tag != null) UnityEngine.Debug.Log("[GPUAB]" + Describe());
+            if (Any || Tag != null)
+                UnityEngine.Debug.Log($"[GPUAB] api={UnityEngine.SystemInfo.graphicsDeviceType}" + Describe());
         }
 
         /// <summary>Text of the "[GPUAB]" log line ("" when nothing was given).</summary>

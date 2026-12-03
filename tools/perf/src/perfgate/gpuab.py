@@ -37,6 +37,7 @@ from .metrics import percentile
 SCHEMA_CATALOG = "truck-sim-pl/gpu-ab-variants/1"
 DEFAULT_CATALOG = Path(__file__).resolve().parents[2] / "gpu-ab-variants.json"
 BLIT_CATALOG = DEFAULT_CATALOG.with_name("gpu-ab-blit.json")
+BLIT_GRAPHICS_API = "OpenGLES3"
 EST_STATUSES = ("REFERENCE", "ESTIMATED", "UNVERIFIED")
 ROLES = ("baseline", "lever", "ceiling", "control", "diagnostic")
 AB_SETTLE_S = 0.75  # ExtraViewCostMonitor: klatki 0,75 s po przełączeniu A/B nie są liczone
@@ -185,6 +186,7 @@ class RunResult:
     thermal_status: int | None = None
     ab_delta_gpu_p50: float | None = None
     extras: dict = field(default_factory=dict)
+    graphics_api: str | None = None
 
 
 def split_ab(rows: list[FrameRow], settle_s: float = AB_SETTLE_S) -> AbSplit | None:
@@ -237,7 +239,7 @@ def analyse_frames(rows: list[FrameRow], warmup_s: float) -> dict:
     return out
 
 
-def load_run(run_dir: Path) -> RunResult:
+def load_run(run_dir: Path, required_graphics_api: str | None = None) -> RunResult:
     run_dir = Path(run_dir)
     meta_path = run_dir / "run.json"
     if not meta_path.exists():
@@ -256,9 +258,14 @@ def load_run(run_dir: Path) -> RunResult:
         reject_reason=str(meta.get("rejectReason") or ""),
         battery_before_c=meta.get("batteryTempBeforeC"),
         extras=dict(meta.get("extras") or {}),
+        graphics_api=meta.get("graphicsApi"),
     )
     if not res.valid:
         res.reject_reason = res.reject_reason or "oznaczony jako nieważny w run.json"
+        return res
+    if required_graphics_api and res.graphics_api != required_graphics_api:
+        actual = res.graphics_api or "brak potwierdzenia"
+        res.valid, res.reject_reason = False, f"wymagane API {required_graphics_api}, w przebiegu: {actual}"
         return res
     csv_path = run_dir / "frametimes.csv"
     if not csv_path.exists():
@@ -282,11 +289,15 @@ def load_run(run_dir: Path) -> RunResult:
     return res
 
 
-def load_session(session_dir: Path) -> list[RunResult]:
+def load_session(session_dir: Path, required_graphics_api: str | None = None) -> list[RunResult]:
     runs_dir = Path(session_dir) / "runs"
     if not runs_dir.is_dir():
         raise GpuAbError(f"{session_dir}: brak katalogu runs/")
-    runs = [load_run(d) for d in sorted(runs_dir.iterdir()) if d.is_dir() and (d / "run.json").exists()]
+    runs = [
+        load_run(d, required_graphics_api)
+        for d in sorted(runs_dir.iterdir())
+        if d.is_dir() and (d / "run.json").exists()
+    ]
     if not runs:
         raise GpuAbError(f"{session_dir}: brak przebiegów (runs/*/run.json)")
     return runs
@@ -330,7 +341,9 @@ def _med(vals):
     return round(statistics.median(vals), 3) if vals else None
 
 
-def summarise(runs: list[RunResult], catalog: dict | None = None, baseline: str | None = None) -> list[SummaryRow]:
+def summarise(
+    runs: list[RunResult], catalog: dict | None = None, baseline: str | None = None, *, assess_budget: bool = True
+) -> list[SummaryRow]:
     baseline = baseline or (catalog or {}).get("baseline") or "baseline"
     by_id = {v["id"]: v for v in (catalog or {}).get("variants", [])}
     groups: dict[tuple[str, str], list[RunResult]] = {}
@@ -366,7 +379,7 @@ def summarise(runs: list[RunResult], catalog: dict | None = None, baseline: str 
             th = [r.thermal_status for r in ok if r.thermal_status is not None]
             row.thermal_max = max(th) if th else None
             row.ab_delta_gpu_p50 = _med(r.ab_delta_gpu_p50 for r in ok)
-            if row.gpu_p95_max is not None:
+            if assess_budget and row.gpu_p95_max is not None:
                 row.gpu_p95_within_budget = "TAK" if row.gpu_p95_max <= BUDGET_GPU_P95_MS else "NIE"
         base_ok = [r for r in groups.get((baseline, segment), []) if r.valid and r.gpu_p50_ms is not None]
         if base_ok:
@@ -405,6 +418,7 @@ RESULT_COLUMNS = [
     "name", "variant", "segment", "repeat", "block", "valid", "reject_reason", "samples", "mean_fps", "p50_ms", "p95_ms", "p99_ms",
     "max_ms", "over33", "over40", "gpu_p50_ms", "gpu_p95_ms", "gpu_p99_ms", "gpu_samples", "cpu_p50_ms", "cpu_p95_ms",
     "render_scale_min", "render_scale_max", "pss_mb", "battery_before_c", "battery_after_c", "thermal_status", "ab_delta_gpu_p50", "extras",
+    "graphics_api",
 ]
 
 
@@ -447,7 +461,9 @@ def _md(v, signed=False):
     return str(v)
 
 
-def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict | None = None) -> str:
+def render_report(
+    runs: list[RunResult], rows: list[SummaryRow], session: dict | None = None, *, blit_session: bool = False
+) -> str:
     s = session or {}
     lines = ["# A/B GPU — tabela wariantów (ADR 0241)", ""]
     if s:
@@ -468,6 +484,7 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
         f"- Przebiegi: {len(ok)} ważnych, {len(runs) - len(ok)} odrzuconych. Percentyle: nearest-rank po rozgrzewce, jak `device-metrics.ps1`.",
         "- Δ = wariant − baza z tego samego bloku pomiarowego (mediana par; ujemna = mniej ms GPU). „Istotne” = wszystkie pary mają ten sam "
         "znak, ≥ 3 pary i |mediana| > rozrzut bazy (max − min GPU p50 bazy na tym odcinku).",
+        "- Diagnostyka blitu OpenGLES3. Bramka A16 Low/30 wymaga osobnego pomiaru na Vulkanie." if blit_session else
         f"- Budżet: GPU p95 ≤ {BUDGET_GPU_P95_MS} ms (kolumna „p95 ≤ budżet” liczona z NAJGORSZEGO powtórzenia; ma sens tylko przy limicie 30 FPS).",
         "- Kolumna „szacunek” to liczba SPRZED pomiaru (katalog wariantów: ESTIMATED / UNVERIFIED ze źródłem), nie wynik tej sesji.",
         "",
@@ -511,14 +528,16 @@ def report(session_dir: Path, catalog_path: Path | None = None, baseline: str | 
     session_dir = Path(session_dir)
     sj = session_dir / "session.json"
     session = json.loads(sj.read_text(encoding="utf-8-sig")) if sj.exists() else None
-    if catalog_path is None and session and session.get("apkAuto"):
+    blit_session = bool(session and session.get("apkAuto"))
+    if catalog_path is None and blit_session:
         catalog_path = BLIT_CATALOG
+    blit_session = blit_session or (catalog_path is not None and Path(catalog_path).resolve() == BLIT_CATALOG.resolve())
     catalog = load_catalog(catalog_path)
-    runs = load_session(session_dir)
-    rows = summarise(runs, catalog, baseline)
+    runs = load_session(session_dir, BLIT_GRAPHICS_API if blit_session else None)
+    rows = summarise(runs, catalog, baseline, assess_budget=not blit_session)
     write_results_csv(runs, session_dir / "results.csv")
     write_summary_csv(rows, session_dir / "summary.csv")
-    (session_dir / "REPORT.md").write_text(render_report(runs, rows, session), encoding="utf-8")
+    (session_dir / "REPORT.md").write_text(render_report(runs, rows, session, blit_session=blit_session), encoding="utf-8")
     return {"runs": len(runs), "valid": sum(1 for r in runs if r.valid), "rows": len(rows)}
 
 

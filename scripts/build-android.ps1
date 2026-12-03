@@ -7,7 +7,7 @@
   pwsh scripts/build-android.ps1 -Install -AllDevices -Run -LogcatSeconds 60
   pwsh scripts/build-android.ps1 -SkipBuild -Install -Serial RFGL34SJYDZ -Run -Tier Low -Fps 60
   pwsh scripts/build-android.ps1 -WorldHigh                # also ship the High world content (WorldC_High, ADR 0012)
-  pwsh scripts/build-android.ps1 -AndroidBlit 2            # ADR 0241: diagnostic APK with Auto blit
+  pwsh scripts/build-android.ps1 -AndroidBlit 2            # ADR 0241: GLES3-only diagnostic APK with Auto blit
   pwsh scripts/build-android.ps1 -Regions d67 -Install -Run                       # + region scenes of the D67 corridor (ADR 0229)
   pwsh scripts/build-android.ps1 -Regions 'c,dojlidy,dk65-01..dk65-11,knyszyn'    # ids, aliases, set names, ranges
   pwsh scripts/build-android.ps1 -RegionsFile Data/build_regions.json [-RegionsAllowMissing]
@@ -42,7 +42,7 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/env.ps1"
 if ($AndroidBlit -and $SkipBuild) { throw '-AndroidBlit requires a build. Use -SkipBuild -Apk <file> to install a variant.' }
 if ($ExtraUnityArgs -contains '-androidBlit') { throw 'Use -AndroidBlit 0 or 2 so the variant has a distinct APK name.' }
-$blitSuffix = if ($AndroidBlit) { "-blit$AndroidBlit" } else { '' }
+$blitSuffix = if ($AndroidBlit) { "-gles3-blit$AndroidBlit" } else { '' }
 $ts = "$(Get-Timestamp)$blitSuffix"
 $apkDir = Join-Path $ArtifactsDir $(if ($AndroidBlit) { 'apk/blit' } else { 'apk' })
 New-Item -ItemType Directory -Force $LogsDir, $apkDir | Out-Null
