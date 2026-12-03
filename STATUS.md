@@ -1449,3 +1449,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-trailer-merge-s25 · rozpoznanie
 - Baza B-062: c7cfd9340. Źródła i dowody według ADR 0175 i ADR 0197. Porównanie „przed” używa eksportu B-062.
 - Następny krok: `git merge --no-ff main` po zebraniu kadrów bazowych. Rozwiązać generator i wypiec od nowa FBX oraz atlasy naczepy.
+
+## codex-trailer-merge-s25 · kadry bazowe
+- B-062: Blender High i Low clear/overcast oraz Unity DrivingLab PC High clear/overcast (po trzy kamery). Unity zapisało prefab ciągnika przed awarią przy zamykaniu. Import naczepy i obie sesje renderowania zakończyły się poprawnie. Cofnięto efekt uboczny w QualitySettings.asset.
+- Następny krok: `git merge --no-ff main`.
