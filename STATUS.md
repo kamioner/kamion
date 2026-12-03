@@ -1440,3 +1440,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b077-curb-s25 · bramka before/after
 - Pierwsze A/B dało identyczne wyniki. Przełączniki ADR 0228 modyfikowały wspólną pamięć podręczną, instancja scenariusza odczytywała prywatny zestaw. Runner przekazuje teraz osobne definicje z nadpisaniami; domyślne pomiary są odseparowane.
 - Następny krok: `pwsh artifacts/codex-b077-curb-s25/repro-runner.ps1` i `dotnet test -c Release tools/physics-runner/Tests`.
+
+## codex-b077-curb-s25 · bramki fizyki
+- Runner 159/159 i 987/987 kontroli, xUnit 338/338. Złożenie 40 t: 91,749 → 118,593°, siła 0 → 238,64 kN. Krawężnik: 161,33 → 66,92 kN; Unity 257,71 kN. Widziano wykresy A/B.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
