@@ -1983,3 +1983,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Scalenie codex-b203-s25 w 6e2812094. Zachowano historię STATUS.md z bieżącej gałęzi i sekcje TOP-20 rund 6–10. W tabeli głównej przyjęto bieżący wynik źródłowy dla B-203.
 - Następny krok. git merge --no-ff --no-commit codex-b205-s25
+
+## codex-docs-merge-s25 · B-205
+
+- Scalenie codex-b205-s25 w 3bc0fd6ac. Zachowano historię STATUS.md z bieżącej gałęzi i sekcje TOP-20 rund 6–10. W tabeli głównej przyjęto bieżący wynik źródłowy dla B-205.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/weather tests/scripts/test_doctor_offline.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
