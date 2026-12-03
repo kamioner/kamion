@@ -1770,3 +1770,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sekcja zawiera 10 pozycji (wcześniej 0). Kontrola wykazała identyczną pozostałą treść backlogu i brak zmian poza `BACKLOG-S21.md` i `STATUS.md`. Cztery zestawy GIS zaliczone, 77/77. Raport i dowód w `artifacts/codex-backlog-r5-s25/`.
 - Następny krok dla lidera: `git diff 49ca2f38c codex-backlog-r5-s25 -- docs/owner/BACKLOG-S21.md` i zlecenie próby spójności paczki #12.
+
+## codex-b097b-loop-s25
+- Krok 1. Audyt `580591d1b`, ADR 0156/0232 i poprzedniego pakietu B-097: pomiar jednorazowy jest dostępny. Brakuje regresji pytest zaniku linii oraz powtarzalnego zjazdu 2100→1500 w narzędziu repozytorium.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_b097_cab_ab.py` po dodaniu narzędzia i prób syntetycznych.
