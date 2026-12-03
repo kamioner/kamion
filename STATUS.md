@@ -1878,3 +1878,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
 - Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
+
+## codex-b162-s25 · rozpoznanie
+
+- B-162 jest otwarte. Panel zapisuje proponowany tryb przy „Zastosuj”, a „Zachowaj” tylko zamyka dialog. HANDOVER i wcześniejsze raporty opisują odporność odczytu pliku i układ panelu.
+- Następny krok. `dotnet run --project tools/pc-settings-runner/PcSettingsRunner.csproj -- before artifacts/codex-b162-s25` — odtworzyć zapis propozycji po przerwaniu procesu .NET.
