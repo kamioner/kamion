@@ -1948,3 +1948,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe GIS 77/77 w 73,89 s. WYNIKI.md zawiera listy node ID, JUnit, logi, obejrzane PNG i wyniki pomiaru syntetycznego. Brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git diff e02541328..codex-b202-s25 -- .github/workflows/ci.yml docs/owner/BACKLOG-S21.md STATUS.md` i weryfikacja dwóch kroków zadania GIS na pierwszym przebiegu CI po integracji.
+
+## codex-review-held4-s25 · zakres
+
+- Przeczytano reguły, wcześniejszą recenzję, HANDOVER i indeks raportów. Raporty autorów dokumentują wykonanie zadań. Nie znaleziono recenzji tego zestawu 15 głów. Przypięto HEAD i merge-base każdej gałęzi.
+- Następny krok: `git diff codex-b194-s25...main -- tools/worldgen; git diff main...codex-b194-s25 -- tools/worldgen` i analogicznie dla reszty zestawu.
