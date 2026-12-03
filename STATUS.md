@@ -1907,3 +1907,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Mapa zapisuje kandydatów dopuszczonych przez `DeliveryAvailable` dla kafla i presetu. Planowanie i porównanie granic używają tego zbioru. Przy wyborze kwalifikacja jest sprawdzana ponownie. .NET 153/153, w tym 1/1 nowej regresji.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b156fix-s25 · przekazanie
+
+- GIS 77/77 w 67,79 s, .NET 153/153. Obejrzano PNG przed i po oraz potwierdzono sumy SHA-256 ośmiu kopii w `artifacts/codex-b156fix-s25/`. Kafle do odświeżenia: brak. Unity i High clear/overcast do odbioru przez lidera.
+- Następny krok lidera po publikacji #12. `git diff 387549b08..codex-b156fix-s25`. Plan połączenia z B-154 oraz komendy odbioru w `artifacts/codex-b156fix-s25/WYNIKI.md`.
