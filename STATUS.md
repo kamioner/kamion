@@ -1924,3 +1924,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Wspólny repertuar dla mapy, minimapy i nawigacji kabinowej. Cache skrótów przygotowuje NFC przed skróceniem, podstawia spację za pozostałe białe znaki i `?` za nieobsługiwany punkt kodowy. Dane KNAV i KRTG zachowują oryginalną pisownię.
 - Nawigacja .NET 153/153. Porównanie eksportów wykazuje trzy braki przed zmianą i zero po niej. Obejrzano offline oba PNG, Inter Regular i SemiBold mają komplet sprawdzonych wpisów cmap.
 - Następny krok. Sprawdzić wynik czterech testów GIS w `Get-Content artifacts/codex-b193-s25/pytest-gis.log` i uzupełnić ADR, backlog i WYNIKI.md.
+
+## codex-b193-s25 · przekazanie
+
+- GIS 77/77 przez wgpy.cmd, .NET 153/153. Oba wiersze backlogu i ADR 0150 opisują odbiór offline. Raport i obejrzane PNG są w `artifacts/codex-b193-s25/`. Kafle do odświeżenia z powodu B-193: brak. Kontrola atlasu w Unity pozostaje do wykonania po #12.
+- Następny krok lidera po publikacji #12. `git diff bcf9690c5..codex-b193-s25`, następnie po zajęciu slotu wykonać `pwsh scripts/visual-qa.ps1 -Scene WorldC -Tier High -Pc -BuildTarget Win64 -Lighting clear -OutputDir artifacts/codex-b193-s25/unity-after-clear` i analogiczną próbę overcast według WYNIKI.md.
