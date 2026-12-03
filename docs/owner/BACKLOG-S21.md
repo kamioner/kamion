@@ -99,7 +99,7 @@ Stan bazowy `c584bd190`. Priorytety i rozmiary są szacunkami `WORKING_VALUE`. K
 | 17 | B-147 | Na syntetycznym JSON sprawdzić migrację identycznej akcji przy minifikacji, wcięciach, tabulatorze i złamaniu linii. Zachować identyfikator wiązania i inne wartości tekstowe. |
 | 18 | B-152 | Wygenerować wycinek kładki i brzegu z istniejących danych lub fixture. Zmierzyć zakończenie balustrady i profil obu skarp przed/po. Wzorzec to archiwalne ujęcia znad rzeki oraz z kabiny. |
 | 19 | B-153 | Zmierzyć światło pod lewą kapą na przekroju zachodnim DK65 i sprawdzić sąsiedni tor względem lokalnej geometrii. Wykazać zachowaną skrajnię i budżet na wycinku. Zakres osprzętu kolejowego potwierdzić na dostępnych materiałach lokalnych. |
-| 20 | B-139 | Odtworzyć dwa niepowodzenia testów ADR 0186. Doprecyzować zakres asercji dla chronionego narożnika i ustalić pochodzenie wpisu bez `confidence`. Test odrzuca faktycznie nieopisany override i przepuszcza niezależne, opisane nasadzenia. |
+| 20 | B-139 | **Wykonano offline.** Odtworzono oba błędy ADR 0186. Test pilnuje siedmiu wpisów narożnika P11-063, przepuszcza trzy opisane nasadzenia w C i wykrywa brak `reason` lub `confidence`. Wpis HLOD z B-052 (`566167efd`) ma `confidence: medium`. |
 
 ## Kolejka z rundy 5 w zamrożeniu
 

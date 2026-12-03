@@ -9,6 +9,8 @@ overrides:
       B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell.
       The atlas scaling from its understorey-weighted median overstates the crown height near the airfield
       and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.
+    confidence: medium
+    verify: ADR 0187 B-052 offline comparison; confirm the P11-056 silhouette and HLOD transitions in PC Low after redo
 
   # ---------------------------------------------------------------- landmarks P0 (photo P11-001, P11-063)
   - id: kuronia3-office-block
@@ -186,9 +188,11 @@ overrides:
     verify: High clear and overcast after import
   - id: krywlany-runway-meadow
     kind: mown_meadow
-    # Same full ring in bialystok-krywlany. Estimated extent of maintained sward from K64-015, ±10 m.
     polygon_epsg2180: [[778535.0, 589763.0], [779970.0, 589801.0], [779971.0, 589978.0], [778535.0, 589940.0]]
     feather_m: 22.0
+    reason: >-
+      B-055 / K64-015: estimated extent of maintained sward (±10 m). Use the same full ring in
+      bialystok-krywlany to keep the mown meadow continuous across the tile boundary.
     confidence: medium
     verify: High clear and overcast after import
   - id: krywlany-open-meadow

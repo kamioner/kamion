@@ -1,7 +1,7 @@
 """ADR 0186 - greenery of the frame P11-063 (Mickiewicza / Kuronia, region bialystok-dojlidy): the `thicket` shrub
 mass, traced tree stems (`points_en`), the node override `signalized` and the camera of the frame.
 
-Everything is opt-in: region C has no such data, so its output cannot change (asserted on the data)."""
+The P11-063 overrides are local to Dojlidy. Other regions can use the same opt-in features."""
 import json
 import math
 import sys
@@ -19,6 +19,15 @@ sys.path.insert(0, str(REPO / "tools" / "worldgen"))
 DOJ = REPO / "Data" / "Regions" / "bialystok-dojlidy"
 C = REPO / "Data" / "Regions" / "bialystok-industrial-c"
 SHRUB_STRIP = "mickiewicza-kuronia-shrub-strip-no-rule-trees"
+CORNER_OVERRIDE_IDS = {
+    "mickiewicza-kuronia-shrub-band",
+    "mickiewicza-kuronia-shrub-strip-ground",
+    "mickiewicza-kuronia-corner-trees",
+    "mickiewicza-u-turn-not-signalised",
+    "mickiewicza-kuronia-median-signal-mast",
+    SHRUB_STRIP,
+    "kuronia-north-park-skyline-trees",
+}
 
 
 def _ov(d):
@@ -34,12 +43,28 @@ class _Buf:
         self.V.append(np.asarray(V, float))
 
 
-def test_region_c_uses_none_of_it():
-    ov = _ov(C)
-    assert not [o["id"] for o in ov if o.get("kind") == "tree_groups" and o.get("points_en")]
-    assert not [o["id"] for o in ov if "signalized" in (o.get("set") or {})]
-    assert not [o["id"] for o in ov if o.get("kind") == "plantings"
-                and any(b.get("plant") == "thicket" for b in o.get("beds", []))]
+def _assert_documented_override(override):
+    for field in ("reason", "confidence"):
+        value = override.get(field)
+        assert isinstance(value, str) and value.strip(), f"{override['id']}: missing {field}"
+
+
+def test_p11_063_overrides_are_local_to_dojlidy():
+    dojlidy_ids = {o["id"] for o in _ov(DOJ)}
+    region_c = _ov(C)
+    assert CORNER_OVERRIDE_IDS <= dojlidy_ids
+    assert CORNER_OVERRIDE_IDS.isdisjoint(o["id"] for o in region_c)
+    for override in region_c:
+        if override.get("kind") == "tree_groups" and override.get("points_en"):
+            _assert_documented_override(override)
+
+
+@pytest.mark.parametrize("field", ["reason", "confidence"])
+def test_undocumented_override_is_rejected(field):
+    override = {"id": "example-tree-group", "reason": "Traced from orthophoto", "confidence": "medium"}
+    del override[field]
+    with pytest.raises(AssertionError, match=f"example-tree-group: missing {field}"):
+        _assert_documented_override(override)
 
 
 def test_thicket_is_a_closed_mass_on_the_ground():
@@ -120,7 +145,7 @@ def test_dojlidy_data_and_report():
     assert strip["kind"] == "open_ground"
     assert ov["mickiewicza-u-turn-not-signalised"]["set"] == {"signalized": False}
     for o in ov.values():
-        assert o.get("reason") and o.get("confidence"), o["id"]
+        _assert_documented_override(o)
     rep = json.loads((DOJ / "generated" / "streetscape_qa.json").read_text(encoding="utf-8"))
     at = rep["authored_trees"]
     kit_n = sum(len(o["points_en"]) for o in ov.values() if o.get("kind") == "tree_groups" and o.get("form") == "kit")

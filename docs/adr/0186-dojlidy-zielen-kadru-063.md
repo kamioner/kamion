@@ -48,8 +48,10 @@ krawędzi. Przyczyny znalezione w danych, nie w wyglądzie:
    - **P1-2 (Czarne poziome pasy cienia własnego na `thicket` w High)**: w `SPECIES["thicket"]` oraz `hedge_mass()` zmniejszono rozmiar i zagęszczenie luźnych kart pędów (`sprig=0.70`, `sprig_wh=((0.42, 0.75), (0.38, 0.68))`, `top_sprigs=0.40`) oraz ustawiono bardziej strome pochylenie kart bocznych (`side_tilt=(0.35, 0.80)`, `side_share=0.18`), eliminując poziome „półki” rzucające czarne pasy cienia na High przy zachowaniu pełnej szczelności dolnych 2 m.
    - **P1-3 (Drzewa i krzewy narożnika `mickiewicza-kuronia-corner-trees`, szew `"X"` na Low i kant karty na High)**: w `overrides.yaml` zastąpiono trzy powtarzalne `6,0–6,5 m` drzewka na gołych pniach po lewej stronie krzewami i niskimi formami schodzącymi do gruntu (`[-12.5, 387.8, 2.8, 4.5, berberis_red]` — bordowo-czerwony krzew przy wejściu ścieżki widoczny na `P11-063.jpg`, `[0.6, 381.0, 4.2, 4.2, shrub]` oraz `[-3.2, 378.8, 5.2, 4.4, fruit]`). Dla dojrzałych drzew (`9,2 m` i `10,5 m` `ash` oraz `14,0–15,0 m` `kuronia-north-park-skyline-trees`) w `authored_trees` (`_authored_kit_plant` / `_kit_quad`) zastosowano wielopłatowe, ażurowe korony z 2-trójkątnymi kartami bez wachlarza `occ_mid` `[0,0,1]` i z bocznymi kartami głębi cofniętymi za przednie płaty (`-0.42 r f`), co całkowicie usuwa jasny/ciemny szew `"X"` na Low i pionową kreskę karty ustawionej kantem na High (`authored_trees`: `trees: 8`, `tris_low: 100`, `tris_high: 300`, `rule_trees_at_kit_stems: 3`).
 
-Region C: żadnego z tych wpisów nie ma w jego danych (`test_region_c_uses_none_of_it`), kod bez wpisu idzie starą
-ścieżką.
+Siedem wpisów narożnika P11-063 należy do Dojlid (`test_p11_063_overrides_are_local_to_dojlidy`). Region C może używać
+tych samych mechanizmów z własnymi identyfikatorami. Jego niezależne nasadzenia `points_en` wymagają `reason`
+i `confidence`, podobnie jak wszystkie nadpisania Dojlid. Kontrola pasa bez drzew regułowych korzysta z jego
+poligonu w Dojlidach (`test_dojlidy_shrub_strip_has_no_rule_tree_instances`).
 
 ## Budżet i pamięć (Low + High, A/B)
 ### `WORLD_MEMORY` po imporcie (`-Tiers Low,High`, `materialTier Medium`)
