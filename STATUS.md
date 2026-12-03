@@ -1582,3 +1582,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'LampRegulationTests|TruckLampEncodingTests|TruckLampLensTests|TruckRegulationLampTests|NightTruck0297Tests'
 - Krok 12. Po poprawce sondy wszystkie 74 EditMode przeszły, w tym odczyt GPU i test ramki. PC High/Low potwierdziły G środka okna 97 → 78 clear oraz 86 → 66 overcast. Uzupełniono ADR 0059 i 0181. Slot po testach zwolniony.
 - Następny krok: Get-Content artifacts/codex-b063-lamps-s25/trailer-repack.log -Tail 12
+- Krok 13. Drugi wypiek naczepy ukończony w 551 s. Walidator FBX PASS z 88 984 / 24 498 / 7 849 trójkątami. Obejrzano cztery końcowe pary Blendera. Zapisano nowe FBX i atlasy. Trwa import i matryca PC od Low.
+- Następny krok: Get-ChildItem artifacts/codex-b063-lamps-s25/after -Recurse -Filter '*.png'
