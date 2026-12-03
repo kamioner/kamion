@@ -1893,3 +1893,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - CLI odrzuca zbieżne ścieżki kodem 2 przed utworzeniem paczki, również w `--dry-run`. Wspólna kontrola obejmuje pliki buildu, dodatki i wewnętrzną listę sum oraz konflikt pliku z katalogiem. Odbiór B-173: 17/17 prób. Uzupełniono ADR 0271 i oba wiersze backlogu.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b173-s25 · przekazanie
+
+- Testy 176/176 (dystrybucja 99, GIS 77). Obejrzano cztery PNG. Raport i 11 plików dowodowych skopiowano do wspólnego katalogu `artifacts/codex-b173-s25/`, sprawdzając SHA-256 wszystkich kopii. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b173-s25`. Pakowanie kopii buildu, kontrola odmowy na kopii z `readme.TXT` i polecenia wizualne są w `artifacts/codex-b173-s25/WYNIKI.md`.
