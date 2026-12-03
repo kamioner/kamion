@@ -102,3 +102,17 @@ cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tests/ph
 Analiza czyta bazowy `$out/raw` z tej rundy. Zapisuje `win64-vs-runner.csv` (player − runner), `win64-pilot-vs-timeline.csv` (pilot − skrypt w obu środowiskach i różnica obu przyrostów) oraz osiem nakładek PNG. Jeżeli lider odświeża bazę po integracji, najpierw uruchamia ten sam skrypt z `$out` bez `--player-csv`. Wyniki CSV są diagnostyczne. Pasma terenowe dla żwiru pozostają `UNVERIFIED`.
 
 Wizualnie wykonać pary przed/po pod slotem heavy dla High `clear` i `overcast` w DrivingLab komendą z rundy 1. W dostępnym imporcie WorldC można dodatkowo skontrolować wyspę poleceniem `pwsh scripts/visual-qa.ps1 -Scene WorldC -BuildTarget Win64 -Pc -Tier High -Lighting <pogoda> -Cameras 'biezenstwa_above,photo_biezenstwa_ground' -OutputDir <katalog>`. Obejrzeć PNG przy tej samej pozie i pogodzie. **Kafle do redo z rundy 2: brak.**
+
+## Runda 3 · kompletność CSV
+
+Analizator wymaga próbki bezpośrednio przed pierwszym poleceniem hamowania, kolejnych próbek w kroku 0,01 s i próbki postoju przy |v| < 0,05 m/s. Wymaga kolumn położenia, prędkości, polecenia hamowania, czasu i co najmniej jednej kolumny poślizgu. W porównaniu z runnerem sprawdza oznaczenie `WindowsPlayer` w każdym wierszu pliku playera oraz czas próbki wejściowej 0,50 s w obu plikach. Błędy podają ścieżkę, a błędy pola lub odstępu między próbkami także numer wiersza.
+
+Regresja pokrywa cztery pary skrypt/pilot. W syntetycznej próbie wejście obu sterowań to 72 km/h, a wyniki skrypt → pilot wynoszą 40 → 49,9998 m, 5 → 4 m/s² MFDD i 0,4 → 0,6 maks. |κ|. Różnice pilot − skrypt mają odpowiednio znaki +, −, +. Usunięcie jednej próbki z pikiem poślizgu zaniżało wynik z 0,4 do 0,1. Po zmianie taki CSV jest odrzucany z podaniem miejsca luki.
+
+```powershell
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics/test_b079_grip.py
+```
+
+Pytest zaliczył 10 prób B-079 i 77 kontroli GIS. Ponowne odczytanie 39 zarchiwizowanych plików runnera z rundy 2 dało identyczne metryki i punkty wykresów. Wykresy offline i logi są w `artifacts/codex-b079c-csv-s25/`.
+
+Pomiary testowego playera Win64 i kadry kontrolne High w pogodzie `clear` i `overcast` pozostają do odbioru po przebudowie #12 według procedury z rundy 2. Kafle do redo z rundy 3: brak.

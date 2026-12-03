@@ -30,6 +30,8 @@ PLAYER_CASES = {
 }
 DRIVERS = ("timeline", "pilot")
 METRICS = ("brake_start_kmh", "stop_distance_m", "mfdd_ms2", "max_abs_slip")
+SAMPLE_INTERVAL_S = 0.01  # Base scenario dt and CombinationLabTests.B079_BrakeComparison.
+STOP_SPEED_MS = 0.05
 
 
 def player_case_id(scenario, driver):
@@ -78,35 +80,83 @@ def build_scenarios(directory):
     return tests
 
 
+def _read_samples(path, platform):
+    rows = []
+    try:
+        with path.open(newline="", encoding="utf-8-sig") as file:
+            reader = csv.DictReader(file, strict=True)
+            header = reader.fieldnames
+            if not header:
+                raise ValueError(f"{path}: missing CSV header")
+            if len(set(header)) != len(header):
+                raise ValueError(f"{path}: duplicate CSV column")
+            cols = ["t", "x", "y", "z", "v_fwd", "brake_in"]
+            required = cols if platform is None else [*cols, "platform"]
+            missing = [key for key in required if key not in header]
+            if missing:
+                raise ValueError(f"{path}: missing columns: {', '.join(missing)}")
+            slips = [key for key in header if key.endswith("_slip")]
+            if not slips:
+                raise ValueError(f"{path}: missing wheel slip columns")
+            numeric_cols = cols + slips
+
+            for row in reader:
+                location = f"{path}:{reader.line_num}"
+                if None in row or None in row.values():
+                    raise ValueError(f"{location}: expected {len(header)} columns")
+                if platform is not None and row["platform"] != platform:
+                    raise ValueError(f"{location}: expected runtime platform {platform}, got {row['platform']!r}")
+                sample = {}
+                for key in numeric_cols:
+                    try:
+                        value = float(row[key])
+                    except ValueError as error:
+                        raise ValueError(f"{location}: invalid numeric value in {key}: {row[key]!r}") from error
+                    if not math.isfinite(value):
+                        raise ValueError(f"{location}: non-finite value in {key}")
+                    sample[key] = value
+                if rows and not math.isclose(sample["t"] - rows[-1]["t"], SAMPLE_INTERVAL_S, abs_tol=1e-6):
+                    raise ValueError(f"{location}: expected a {SAMPLE_INTERVAL_S:g} s step "
+                                     f"from t={rows[-1]['t']:g} to t={sample['t']:g}")
+                rows.append(sample)
+    except (csv.Error, UnicodeError) as error:
+        raise ValueError(f"{path}: invalid CSV: {error}") from error
+    return rows, slips
+
+
 def measure(path, platform=None):
-    with path.open(newline="", encoding="utf-8") as file:
-        reader = csv.DictReader(file)
-        cols = ["t", "x", "y", "z", "v_fwd", "brake_in"]
-        slips = [key for key in reader.fieldnames if key.endswith("_slip")]
-        rows = []
-        for row in reader:
-            if platform is not None and row.get("platform") != platform:
-                raise ValueError(f"{path}: expected runtime platform {platform}")
-            rows.append({key: float(row[key]) for key in cols + slips})
-        if not slips or not all(math.isfinite(value) for row in rows for value in row.values()):
-            raise ValueError(f"{path}: missing wheel slip or non-finite telemetry")
-    start = next(i for i, row in enumerate(rows) if row["brake_in"] > 0) - 1
-    entry = rows[start]
+    rows, slips = _read_samples(path, platform)
+    first_brake = next((i for i, row in enumerate(rows) if row["brake_in"] > 0), None)
+    if first_brake is None:
+        raise ValueError(f"{path}: no braking command")
+    if first_brake == 0:
+        raise ValueError(f"{path}: missing sample before braking")
+    entry = rows[first_brake - 1]
     speed = abs(entry["v_fwd"])
-    brake = rows[start + 1:]
-    stop = next(i for i, row in enumerate(brake) if abs(row["v_fwd"]) < 0.05)
-    a = next(row for row in brake[:stop + 1] if abs(row["v_fwd"]) <= 0.8 * speed)
-    e = next(row for row in brake[:stop + 1] if abs(row["v_fwd"]) <= 0.1 * speed)
+    if speed < STOP_SPEED_MS:
+        raise ValueError(f"{path}: vehicle already stopped before braking")
+    stop = next((i for i in range(first_brake, len(rows)) if abs(rows[i]["v_fwd"]) < STOP_SPEED_MS), None)
+    if stop is None:
+        raise ValueError(f"{path}: no stop sample (|v_fwd| < {STOP_SPEED_MS:g} m/s)")
+    brake = rows[first_brake:stop + 1]
+    a = next((row for row in brake if abs(row["v_fwd"]) <= 0.8 * speed), None)
+    e = next((row for row in brake if abs(row["v_fwd"]) <= 0.1 * speed), None)
+    if a is None or e is None:
+        raise ValueError(f"{path}: missing MFDD samples at 80% and 10% of entry speed")
 
     def distance(first, last):
         return math.dist([first[k] for k in "xyz"], [last[k] for k in "xyz"])
 
+    mfdd_distance = distance(a, e)
+    if not math.isfinite(mfdd_distance) or mfdd_distance <= 0:
+        raise ValueError(f"{path}: invalid MFDD distance between the 80% and 10% samples")
+
     trace = [
         (row["t"] - entry["t"], abs(row["v_fwd"]) * 3.6, distance(entry, row),
          max(abs(row[k]) for k in slips))
-        for row in [entry] + brake[:stop + 1]
+        for row in [entry] + brake
     ]
-    mfdd = (a["v_fwd"] ** 2 - e["v_fwd"] ** 2) / (2 * distance(a, e))
+    mfdd = (a["v_fwd"] ** 2 - e["v_fwd"] ** 2) / (2 * mfdd_distance)
     return trace, (entry["t"], speed * 3.6, trace[-1][2], mfdd, max(row[3] for row in trace[1:]))
 
 
@@ -139,12 +189,13 @@ def compare_player(runner_raw, player_raw, out):
         curves = []
         for driver in DRIVERS:
             name = player_case_id(scenario, driver)
-            runner_trace, (runner_start, *runner) = measure(runner_raw / f"{name}.csv")
-            player_trace, (player_start, *player) = measure(
-                player_raw / f"{scenario}_{driver}@laden40.csv", "WindowsPlayer"
-            )
-            if any(not math.isclose(start, 0.5, abs_tol=1e-6) for start in (runner_start, player_start)):
-                raise ValueError(f"{name}: expected braking onset at t = 0.50 s")
+            runner_path = runner_raw / f"{name}.csv"
+            player_path = player_raw / f"{scenario}_{driver}@laden40.csv"
+            runner_trace, (runner_start, *runner) = measure(runner_path)
+            player_trace, (player_start, *player) = measure(player_path, "WindowsPlayer")
+            for path, start in ((runner_path, runner_start), (player_path, player_start)):
+                if not math.isclose(start, 0.5, abs_tol=1e-6):
+                    raise ValueError(f"{path}: expected pre-brake sample at t = 0.50 s, got {start:g} s")
             by_driver[driver] = (runner, player)
             curves.append((driver, runner_trace, player_trace))
             for metric, ref, actual in zip(METRICS, runner, player):
