@@ -110,6 +110,7 @@ def test_postbuild_launchers_reach_the_zip_with_readme(tmp_path, capsys):
     b = make_build(tmp_path, CORRIDOR_LOG)
     assert pb.main([str(b), "--log", str(tmp_path / "build-win.log"), "--git-sha", SHA]) == 0
     capsys.readouterr()
+    (tmp_path / "build-win.log").unlink()
     plan = pw.plan_package(b)
     shipped = {f.as_posix() for f in plan.files}
     for n in ("Kamion-okno.cmd", "Kamion-d3d12.cmd", "Kamion-korytarz.cmd", "Kamion-korytarz-d3d12.cmd",
@@ -123,11 +124,12 @@ def test_postbuild_launchers_reach_the_zip_with_readme(tmp_path, capsys):
     assert "Zbierz-logi.cmd" in ex and "collect-logs.ps1" in ex
 
 
-def test_corridor_launcher_left_out_of_zip_when_knyszyn_not_built(tmp_path, capsys):
-    b = make_build(tmp_path, CORRIDOR_LOG)
+def test_stale_corridor_launcher_left_out_of_zip_when_tile_not_built(tmp_path, capsys):
+    b = make_build(tmp_path, NO_TILE_LOG)
+    pb.write_launchers(b, ["knyszyn-s", "knyszyn"], tiles=["knyszyn-s"])
     assert pb.main([str(b), "--log", str(tmp_path / "build-win.log"), "--git-sha", SHA]) == 0
     capsys.readouterr()
-    (tmp_path / "build-win.log").write_text(log_line(region_scenes("dk65-11", False)), encoding="utf-8")
+    (tmp_path / "build-win.log").write_text(CORRIDOR_LOG, encoding="utf-8")
     plan = pw.plan_package(b)
     assert "Kamion-korytarz.cmd" in plan.excluded and "Kamion-korytarz-d3d12.cmd" in plan.excluded
     assert "Kamion-d3d12.cmd" in {f.as_posix() for f in plan.files}

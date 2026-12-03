@@ -23,8 +23,8 @@ Two builds of one commit normally get different hashes (build_info.json carries 
 build, it is not a reproducibility proof.
 
 Launchers: Kamion-okno.cmd (menu in a resizable 1600x900 window) and Kamion-<region>.cmd for every region whose Low
-scene is in the build (read from the "[BUILD] Windows x64 -> ... scenes=[...]" line of the build log, i.e. after the
-expansion of sets / aliases / ranges by RegionBuildList and after -RegionsAllowMissing). A region launcher passes only
+scene is in the build. The final "[BUILD] Windows x64 -> ... scenes=[...]" list (after -RegionsAllowMissing) is stored
+as scenePaths in build-id.json so packaging can use it without the original log. A region launcher passes only
 -scene <region id> (GameBootstrap: region id or alias -> the region scene of the active tier) and no -screen-* argument:
 the screen mode comes from the PC settings file, else from PlayerSettings (borderless full screen at the native
 resolution, resizable window, Alt+Enter switches; ProjectSetup.ApplyStandaloneWindowSettings).
@@ -159,8 +159,11 @@ def snapshot_matches_player(build_dir: Path, content_sha: str) -> bool:
     return stamp.is_file() and stamp.read_bytes().strip() == content_sha.encode("ascii")
 
 
-def write_build_id(build_dir: Path, entries: list[tuple[str, str, int]], git_sha: str | None) -> dict:
+def write_build_id(build_dir: Path, entries: list[tuple[str, str, int]], git_sha: str | None,
+                   scenes: list[str] | None = None) -> dict:
     doc = build_id(entries, git_sha)
+    if scenes is not None:
+        doc["scenePaths"] = scenes
     if snapshot_matches_player(build_dir, doc["contentSha256"]):
         doc["odblAssetsSha256"] = content_sha256(data_manifest(build_dir, ODBL_ASSETS))
     elif (build_dir / ODBL_ASSETS).is_dir():
@@ -172,13 +175,21 @@ def write_build_id(build_dir: Path, entries: list[tuple[str, str, int]], git_sha
 
 # ---------------------------------------------------------------- regions / launchers
 
-def regions_from_log(log_text: str) -> list[str]:
-    """Region ids whose Low scene is in the build, in build order (last '[BUILD] Windows x64' line of the log)."""
+def scenes_from_log(log_text: str) -> list[str]:
+    """Final scene paths passed to the successful Windows build, in build order."""
     found = SCENES_RE.findall(log_text)
     if not found:
         raise PostBuildError("no '[BUILD] Windows x64 ... scenes=[...]' line in the build log")
+    scenes = [s.strip() for s in found[-1].split(",") if s.strip()]
+    if not scenes or not all(s.startswith("Assets/") and s.endswith(".unity") for s in scenes):
+        raise PostBuildError("invalid scene paths in the Windows build log")
+    return scenes
+
+
+def regions_from_scenes(scenes: list[str]) -> list[str]:
+    """Region ids whose Low scene is in the build, in build order."""
     ids: list[str] = []
-    for scene in (s.strip() for s in found[-1].split(",")):
+    for scene in scenes:
         m = REGION_SCENE_RE.match(scene)
         if not m:
             continue
@@ -190,13 +201,14 @@ def regions_from_log(log_text: str) -> list[str]:
     return ids
 
 
-def tile_regions_from_log(log_text: str) -> list[str]:
+def regions_from_log(log_text: str) -> list[str]:
+    return regions_from_scenes(scenes_from_log(log_text))
+
+
+def tile_regions_from_scenes(scenes: list[str]) -> list[str]:
     """Region ids whose Low streamed tile scene (World_<id>_Tile / WorldC_Tile, ADR 0235) is in the build."""
-    found = SCENES_RE.findall(log_text)
-    if not found:
-        raise PostBuildError("no '[BUILD] Windows x64 ... scenes=[...]' line in the build log")
     ids: list[str] = []
-    for scene in (s.strip() for s in found[-1].split(",")):
+    for scene in scenes:
         m = TILE_SCENE_RE.match(scene)
         if not m:
             continue
@@ -204,6 +216,10 @@ def tile_regions_from_log(log_text: str) -> list[str]:
         if name in ("WorldC_Tile", f"World_{rid}_Tile") and rid not in ids:
             ids.append(rid)
     return ids
+
+
+def tile_regions_from_log(log_text: str) -> list[str]:
+    return tile_regions_from_scenes(scenes_from_log(log_text))
 
 
 def launcher_text(extra_args: str = "", windowed: bool = False) -> str:
@@ -252,7 +268,7 @@ def write_launchers(build_dir: Path, regions: list[str], tiles: list[str] | None
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("build_dir", type=Path)
-    ap.add_argument("--log", type=Path, help="Unity build log (region launchers); without it only Kamion-okno.cmd")
+    ap.add_argument("--log", type=Path, help="Unity build log (scene paths and region launchers)")
     ap.add_argument("--git-sha", help="git sha of the build (written to build-id.json)")
     ap.add_argument("--check", action="store_true", help="recompute and compare with build-id.json; write nothing")
     a = ap.parse_args(argv)
@@ -269,10 +285,10 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"ok": ok, "contentHash": now["contentHash"], "recorded": doc["contentHash"],
                               "gitSha": doc.get("gitSha")}))
             return 0 if ok else 1
-        doc = write_build_id(b, entries, a.git_sha)
-        log_text = a.log.read_text(encoding="utf-8", errors="replace") if a.log else None
-        regions = regions_from_log(log_text) if log_text is not None else []
-        tiles = tile_regions_from_log(log_text) if log_text is not None else []
+        scenes = scenes_from_log(a.log.read_text(encoding="utf-8-sig", errors="replace")) if a.log else None
+        doc = write_build_id(b, entries, a.git_sha, scenes)
+        regions = regions_from_scenes(scenes or [])
+        tiles = tile_regions_from_scenes(scenes or [])
         written, skipped = write_launchers(b, regions, tiles)
         if all(r in regions for r in CORRIDOR_NEEDS) and CORRIDOR_LAUNCHER not in written:
             print(f"WARNING: {CORRIDOR_LAUNCHER} not written - tile scene of {', '.join(CORRIDOR_TILES)} not in the build "

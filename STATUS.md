@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `0d7d0e871`. W kodzie, HANDOVER i raportach nie znaleziono zamknięcia B-169. Na syntetycznym ZIP po utracie logu paker przepuścił 2 skróty regionów, w tym 1 do pominiętej sceny. Komenda okna jest w ZIP.
 - Następny krok. Zapisać listę scen w artefakcie tożsamości buildu i przetestować `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`.
+
+## codex-b169-s25 · zapis scen i pakowanie
+
+- Postbuild zapisuje `scenePaths` w `build-id.json`. Paker wymaga dowodu obecności scen, a skrót korytarza wymaga sceny kafla. Dodano regresję sprawdzającą spakowane polecenie okna i usunięcie niepotwierdzonego skrótu z ZIP.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`, następnie cztery bramki GIS.

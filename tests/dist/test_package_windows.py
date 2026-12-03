@@ -343,18 +343,23 @@ def test_region_launcher_left_out_when_region_not_in_build(tmp_path):
     assert "Kamion-knyszyn.cmd" in excluded
 
 
-def test_region_launcher_set_d67_has_no_knyszyn_w(tmp_path):
-    # Data/build_regions.json style: set d67 (region_catalog.json) holds knyszyn but not knyszyn-w
+def test_legacy_region_request_is_not_proof_of_shipping(tmp_path):
+    # d67 requests knyszyn, but old build metadata without a log cannot confirm it.
     b = _with_launchers(make_build(tmp_path, build_json={"version": "0.1.0", "sha": SHA, "regions": "d67", "regionsFile": ""}))
     shipped, excluded = _plan_names(b)
-    assert "Kamion-knyszyn-w.cmd" in excluded
-    # int-h3-s23 (leader): was a developer shortcut (ADR 0271 §2); now the knyszyn start for testers when knyszyn is built
-    assert "Kamion-knyszyn.cmd" in shipped
+    assert {"Kamion-knyszyn.cmd", "Kamion-knyszyn-w.cmd"} <= set(excluded)
+    assert "Kamion-okno.cmd" in shipped
+
+
+def _record_scenes(build: Path, *scenes: str) -> None:
+    pb = pw.postbuild
+    pb.write_build_id(build, pb.data_manifest(build), SHA, list(scenes))
 
 
 def test_region_launcher_ships_when_region_in_build(tmp_path):
     # int-h3-s23 (leader): no developer-only exception any more - Kamion-knyszyn.cmd ships when knyszyn is in the build.
     b = _with_launchers(make_build(tmp_path, build_json={"version": "0.1.0", "sha": SHA, "regions": "d67,knyszyn-w"}))
+    _record_scenes(b, pw.WORLD_ROOT + "knyszyn/World_knyszyn.unity", pw.WORLD_ROOT + "knyszyn-w/World_knyszyn-w.unity")
     shipped, excluded = _plan_names(b)
     assert "Kamion-knyszyn-w.cmd" in shipped and "Kamion-okno.cmd" in shipped
     assert "Kamion-knyszyn.cmd" in shipped
@@ -363,10 +368,12 @@ def test_region_launcher_ships_when_region_in_build(tmp_path):
 def test_other_scene_launcher_ships_only_when_region_in_build(tmp_path):
     # ADR 0271 s23 rule still guards any other root *.cmd with -scene <x>.
     b = make_build(tmp_path / "in", build_json={"version": "0.1.0", "sha": SHA, "regions": "d67,knyszyn-w"})
+    _record_scenes(b, pw.WORLD_ROOT + "knyszyn-w/World_knyszyn-w.unity")
     (b / "Start-knyszyn-w.cmd").write_bytes(_launcher("knyszyn-w"))
     shipped, _ = _plan_names(b)
     assert "Start-knyszyn-w.cmd" in shipped
     c = make_build(tmp_path / "out", build_json={"version": "0.1.0", "sha": SHA, "regions": "d67"})
+    _record_scenes(c, pw.WORLD_ROOT + "knyszyn-w/World_knyszyn-w_Tile.unity")
     (c / "Start-knyszyn-w.cmd").write_bytes(_launcher("knyszyn-w"))
     shipped, excluded = _plan_names(c)
     assert "Start-knyszyn-w.cmd" in excluded and "Start-knyszyn-w.cmd" not in shipped
@@ -381,7 +388,44 @@ def test_region_launcher_build_log_wins(tmp_path):
     b = _with_launchers(make_build(tmp_path, build_json={"version": "0.1.0", "sha": SHA, "regions": "knyszyn,knyszyn-w",
                                                          "log": str(log)}))
     shipped, excluded = _plan_names(b)
+    assert "Kamion-knyszyn.cmd" in shipped
     assert "Kamion-knyszyn-w.cmd" in excluded
+
+
+def test_package_regions_allow_missing_without_build_log(tmp_path):
+    log = tmp_path / "build-win.log"
+    scenes = ["Assets/_Project/Core/Scenes/Boot.unity", pw.WORLD_ROOT + "knyszyn/World_knyszyn.unity"]
+    log.write_text(f"[BUILD] Windows x64 -> Kamion.exe (development=False, worldHigh=True) scenes=[{', '.join(scenes)}]\n",
+                   encoding="utf-8")
+    meta = {"version": "0.1.0", "sha": SHA, "regions": "knyszyn,knyszyn-w", "log": str(log)}
+    b = _with_launchers(make_build(tmp_path, build_json=meta))
+    pb = pw.postbuild
+    assert pb.main([str(b), "--log", str(log), "--git-sha", SHA]) == 0
+    assert pb.read_build_id(b)["scenePaths"] == scenes
+    log.unlink()
+
+    out = tmp_path / "zip"
+    assert pw.main([str(b), "--out", str(out)]) == 0
+    with zipfile.ZipFile(next(out.glob("*.zip"))) as archive:
+        commands = {Path(p).name: archive.read(p) for p in archive.namelist()
+                    if Path(p).name.startswith("Kamion-") and p.endswith(".cmd")}
+        assert set(commands) == {"Kamion-okno.cmd", "Kamion-d3d12.cmd", "Kamion-knyszyn.cmd"}
+        assert commands["Kamion-okno.cmd"] == (
+            b'@echo off\r\nstart "" "%~dp0Kamion.exe" -screen-fullscreen 0 -screen-width 1600 -screen-height 900 %*\r\n'
+        )
+
+
+def test_malformed_recorded_scenes_omit_scene_launchers(tmp_path):
+    b = _with_launchers(make_build(tmp_path))
+    _record_scenes(b, pw.WORLD_ROOT + "knyszyn/World_knyszyn.unity")
+    pb = pw.postbuild
+    identity = pb.read_build_id(b)
+    identity["scenePaths"].append(None)
+    (b / pb.BUILD_ID).write_text(json.dumps(identity), encoding="utf-8")
+    plan = pw.plan_package(b)
+    assert "Kamion-knyszyn.cmd" in plan.excluded
+    assert Path("Kamion-okno.cmd") in plan.files
+    assert any("invalid build-id.json scenePaths" in w for w in plan.warnings)
 
 
 def test_region_launcher_unknown_build_content(tmp_path):
