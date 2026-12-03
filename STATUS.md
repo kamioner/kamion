@@ -1747,3 +1747,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. Pytest 180 zaliczonych, 6 pominiętych przez warunek POSIX. Wszystkie cztery zestawy budżetowe zielone. Odtworzenie póz z overrides ma maks. odchylenie poniżej 0,05 mm i 8/8 poprawnych powiązań SHA.
 - Następny krok lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b032-sbs-s25/UNITY-QA.md`. B-032 nie wymaga redo kafli.
+
+## codex-owner-stan-s25 · 03.12
+
+- Krok 1. Porównano HANDOVER, backlog i ADR-y decyzji z migawką `progress.csv`: 30/81 gotowych, 2 przy imporcie i odbiorze obrazu, 49 w kolejce. Migawka w `artifacts/codex-owner-stan-s25/`.
+- Następny krok: `New-Item -ItemType Directory -Force docs/owner/stan-03-12` i przygotować plansze przed i po dla obu pogód.
