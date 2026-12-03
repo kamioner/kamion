@@ -1479,3 +1479,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Końcowy pytest przez wgpy.cmd: 97 passed, 1 skipped (lokalny brak wygenerowanej tekstury z testu ADR 0196). Obejrzano końcowe pary Blender clear i overcast. Udział jasnego tynku w widocznej okładzinie w tym kadrze wzrósł z 32,4% do 37,8%. Raport i dowody zapisano w artifacts/codex-b056b-colors-s25.
 - Następny krok dla lidera po fali 20: git merge --no-ff codex-b056b-colors-s25. Pod slotem heavy odtworzyć bialystok-dojlidy (chunk 4_2) i sprawdzić WorldC_High według WYNIKI.md.
+
+## B-087 · noc w Kwadrat Park
+
+- Audyt ADR 0191/0192 i recenzji s20. Parkowane auta ze świata już korzystają z pul. `TruckExterior` nie ma pętli świateł dodatkowych ani pul. Łukowa latarnia dostała stożek w s20, ale nie odcinają go analityczne pule materiału słupa. Plac ma autorskie łaty behatonu o trzech albedach.
+- Następny krok: `rg -n 'KamionLampPools|UniversalFragmentPBR|decal_yard_patch' game/Assets/_Project tools/worldgen/streetscape`.
