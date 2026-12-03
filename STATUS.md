@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `50d38a12b`. W `HANDOVER.md` i 477 raportach `WYNIKI.md` nie znaleziono dowodu odbioru B-223. W tej bazie `MarkDrivingReady()` ma tylko deklarację, a logi menu i placu pochodzą z inicjalizacji.
 - Następny krok. `git diff -- docs/owner/BACKLOG-S21.md tools/pcperf` po zapisie kontraktu i próby syntetycznej.
+
+## codex-b223-s25 · kontrakt i ślad
+
+- ADR 0266 i oba wiersze backlogu opisują pięć zdarzeń na wspólnej osi. Walidator odtworzył dwa kompletne przebiegi i zwrócił `INCOMPLETE` z czasem `null` bez jazdy. Testy celowane 5/5.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
