@@ -2003,3 +2003,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - NavVoicePackTests 3/3. PlanBand zwrócił 98 unikalnych kluczy. Manifest ma 100 wpisów, 100 sygnatur RIFF/WAVE i 100 zgodnych SHA-256. Kopie 99 i 101 wpisów wykryły odpowiednio brak i duplikat GPS_B02_01.
 - Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj`, potem `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b233-s25 · odbiór i przekazanie
+
+- .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
