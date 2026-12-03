@@ -62,6 +62,7 @@ namespace Game.UI.Settings
         readonly List<Action> m_Refresh = new List<Action>();
         readonly List<Selectable[]> m_Rows = new List<Selectable[]>();
         Button m_ApplyButton;
+        Selectable m_OpenTab;
         Text m_Hint;
         GameObject m_Dialog;
         Text m_DialogCountdown;
@@ -167,7 +168,6 @@ namespace Game.UI.Settings
             Pending = Applied.Clone();
             Debug.Log("[SETTINGS] display reverted");
             CloseConfirm();
-            RefreshAll();
         }
 
         /// <summary>Opens tab <paramref name="index"/> (pending edits of every tab are kept).</summary>
@@ -292,6 +292,7 @@ namespace Game.UI.Settings
             var keys = Label(panel, "Keys", T.HintKeys, 20, TextAnchor.MiddleLeft, P.InkMuted, new Vector2(Pad, panelH - HeaderH - TabsH - HelpH), new Vector2(m_ColW, HelpH));
             keys.horizontalOverflow = HorizontalWrapMode.Wrap; keys.resizeTextForBestFit = true; keys.resizeTextMinSize = 14; keys.resizeTextMaxSize = 20;
             m_Rows.Add(tabRow);
+            m_OpenTab = tabRow[Tab];
 
             // ---- content viewport
             m_Viewport = Rect("Viewport", panel);
@@ -339,12 +340,10 @@ namespace Game.UI.Settings
                 if (m_Hint != null) { m_Hint.text = dirty ? T.HintDirty : T.HintClean; m_Hint.color = dirty ? P.Accent : P.InkMuted; }
             });
 
-            WireNavigation(m_Rows);
-            if (FirstItem == null) FirstItem = tabRow[Tab].gameObject;
+            RefreshAll();
             // The first item of the tab content (or the open tab) gets the selection: the pad / keyboard user lands where the
             // settings are. This screen owns the focus while open (start menu below does not take it back, review #136 P2-2).
             UiFocus.Push(this, FirstItem, false);
-            RefreshAll();
             if (Confirm.Pending) OpenConfirm();   // rebuilt while the countdown runs (window resized by the new mode)
             else if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(FirstItem);
         }
@@ -515,7 +514,23 @@ namespace Game.UI.Settings
 
         void OnDestroy() => UiFocus.Pop(this, true);   // the pad selection goes back to the start menu below
 
-        void RefreshAll() { foreach (var r in m_Refresh) r(); }
+        void RefreshAll()
+        {
+            var es = EventSystem.current;
+            var selected = es != null ? es.currentSelectedGameObject : null;
+            foreach (var refresh in m_Refresh) refresh();
+            WireNavigation(m_Rows);
+            var previousFirst = FirstItem;
+            FirstItem = PcSettingsNavigation.Entry(m_Rows, m_OpenTab, IsFocusable)?.gameObject;
+
+            if (m_Dialog != null || !UiFocus.IsTop(this)) return;
+            if (FirstItem != previousFirst) UiFocus.Push(this, FirstItem, false);
+
+            // Disabling an interactable control can clear Unity's selection during refresh.
+            if (selected != null && selected.transform.IsChildOf(PanelRect)
+                && !IsFocusable(selected.GetComponent<Selectable>()))
+                es.SetSelectedGameObject(FirstItem);
+        }
 
         // ------------------------------------------------------------------ values
 
@@ -606,7 +621,6 @@ namespace Game.UI.Settings
         void AddRow(params Selectable[] items)
         {
             m_Rows.Add(items);
-            if (FirstItem == null && items.Length > 0) FirstItem = items[0].gameObject;
         }
 
         /// <summary>"Label   [−]  value  [+]"; <paramref name="step"/> null = read-only value; <paramref name="enabled"/> null = always.</summary>
@@ -665,32 +679,21 @@ namespace Game.UI.Settings
 
         // ------------------------------------------------------------------ navigation + focus
 
-        /// <summary>Explicit navigation: up / down to the nearest item of the previous / next row (by position in the row),
-        /// left / right inside the row (tabs row first, footer last). No wrap.</summary>
-        public static void WireNavigation(IReadOnlyList<Selectable[]> rows)
-        {
-            for (int r = 0; r < rows.Count; r++)
-            {
-                var row = rows[r];
-                for (int i = 0; i < row.Length; i++)
-                {
-                    // UnityEngine.UI.Navigation spelled out: inside Game.UI.* the simple name is the namespace Game.UI.Navigation (CS0118).
-                    var nav = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.Explicit };
-                    nav.selectOnLeft = i > 0 ? row[i - 1] : null;
-                    nav.selectOnRight = i < row.Length - 1 ? row[i + 1] : null;
-                    nav.selectOnUp = r > 0 ? Pick(rows[r - 1], i, row.Length) : null;
-                    nav.selectOnDown = r < rows.Count - 1 ? Pick(rows[r + 1], i, row.Length) : null;
-                    row[i].navigation = nav;
-                }
-            }
-        }
+        /// <summary>Explicit navigation between available controls, skipping empty rows and without wrapping.</summary>
+        public static void WireNavigation(IReadOnlyList<Selectable[]> rows) =>
+            PcSettingsNavigation.Wire(rows, IsFocusable, SetNavigation);
 
-        static Selectable Pick(Selectable[] row, int i, int fromCount)
-        {
-            if (row.Length == 0) return null;
-            int j = fromCount <= 1 ? 0 : Mathf.RoundToInt(i * (row.Length - 1) / (float)(fromCount - 1));
-            return row[Mathf.Clamp(j, 0, row.Length - 1)];
-        }
+        static bool IsFocusable(Selectable item) => item != null && item.IsActive() && item.IsInteractable();
+
+        static void SetNavigation(Selectable item, Selectable left, Selectable right, Selectable up, Selectable down) =>
+            item.navigation = new UnityEngine.UI.Navigation
+            {
+                mode = UnityEngine.UI.Navigation.Mode.Explicit,
+                selectOnLeft = left,
+                selectOnRight = right,
+                selectOnUp = up,
+                selectOnDown = down,
+            };
 
         // ------------------------------------------------------------------ confirm dialog
 
@@ -715,15 +718,20 @@ namespace Game.UI.Settings
             var keep = TextButton(box, T.ConfirmKeep, new Vector2(820f - Pad - bw, 30f), new Vector2(bw, 72f), KeepDisplay).GetComponent<Button>();
             WireNavigation(new[] { new Selectable[] { revert, keep } });
             // Default = revert: Enter / pad A pressed out of habit must not keep a mode the monitor may not show.
-            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(revert.gameObject);
+            UiFocus.SelectFirst(revert.gameObject, true);
         }
 
         void CloseConfirm()
         {
-            if (m_Dialog != null) Destroy(m_Dialog);
+            if (m_Dialog != null)
+            {
+                m_Dialog.SetActive(false);
+                Destroy(m_Dialog);
+            }
             m_Dialog = null;
             m_DialogCountdown = null;
-            if (EventSystem.current != null && m_ApplyButton != null) EventSystem.current.SetSelectedGameObject(FirstItem);
+            RefreshAll();
+            if (UiFocus.IsTop(this)) UiFocus.Push(this, FirstItem, true);
         }
 
         // ------------------------------------------------------------------ helpers

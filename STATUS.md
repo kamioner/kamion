@@ -1898,3 +1898,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono B-188, HANDOVER, raporty i ADR 0265, 0270, 0283. Bieżące `WireNavigation` łączy także wyłączone przyciski, a `RefreshAll` nie aktualizuje grafu. Brak wcześniejszego odbioru B-188 w sprawdzonych materiałach.
 - Następny krok: `dotnet test tools/hud-runner/Tests/HudTests.csproj` po podłączeniu modelu dostępnych kontrolek i dodaniu prób nawigacji.
+
+- Krok 2. Panel odświeża jawne przejścia po zmianie dostępności. Cztery próby B-188 przechodzą w .NET. Pełny runner zgłosił błąd istniejącego testu `Prefs`, do porównania z bazą.
+- Następny krok: `dotnet test tools/hud-runner/Tests/HudTests.csproj --filter FullyQualifiedName~PcSettingsNavigationTests` i zapisać obrazy oraz raport.
