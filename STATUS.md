@@ -1662,3 +1662,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-097 gotowy. Cztery bramki GIS 76/76 i testy audio 111/111 w osobnych przebiegach. Porównanie Git potwierdziło identyczne nagrania przed i po ADR 0232. Kafle do redo: brak.
 - Następny krok dla lidera po przebudowie #12, pod slotem heavy: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter ElevenLabsEngineAudioTests`. Następnie odsłuch Win64 zgodnie z WYNIKI.md.
+
+## codex-b079-grip-s25
+
+- Audyt backlogu, ADR 0082/0195 i kodu wykazał rozbieżne mnożniki kostki, żwiru i trawy między Unity a runnerem. Scenariusz mokry bez ABS istnieje, lecz steruje nim wyłącznie `timeline`.
+- Następny krok: `dotnet test -c Release tools/physics-runner/PhysicsRunner.sln --filter FullyQualifiedName~StraightRunTests` po dodaniu próby hamowania autopilotem z tej samej prędkości i prób z tabelą DrivingLab.
