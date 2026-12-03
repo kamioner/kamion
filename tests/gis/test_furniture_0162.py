@@ -121,10 +121,11 @@ def test_dojlidy_explicit_no_shelter_preserves_the_stop():
     assert {node["osm_node"]: node["tags"].get("shelter") for node in nodes} == {
         3000011324: "no", 3248052263: "yes",
     }
-    data = {"bbox": list(region["bbox"][key] for key in ("xmin", "ymin", "xmax", "ymax")),
+    data = {"bbox": [region["bbox"][key] for key in ("xmin", "ymin", "xmax", "ymax")],
             "osm": {"nodes": nodes, "ways": []}, "bdot10k": {"OT_OIKM_P": [], "OT_BUWT_P": []}}
     results = []
-    for policy in ([], overrides):
+    baseline = [o for o in overrides if o.get("kind") != "bus_stop_rules"]
+    for policy in (baseline, overrides):
         placer, report, codes = FU.Placer(lambda e, _n: np.zeros_like(e)), {}, set()
         FU.misc_points(placer, net, data, origin, report, codes, policy)
         assert report["points"]["bus_stop"] == 2
@@ -134,7 +135,7 @@ def test_dojlidy_explicit_no_shelter_preserves_the_stop():
     after, report, codes = results[1]
     assert old_codes == set() and codes == {"D-15"}
     assert report["bus_stops_without_shelter"] == [3000011324]
-    assert [item["p"] for item in after if item["src"] == "osm:node/3000011324"] == ["sign_post", "plate_D-15"]
+    assert [item["p"] for item in after if item["src"] == "bus_stop:osm:node/3000011324"] == ["sign_post", "plate_D-15"]
     assert sum(item["p"].startswith("bus_shelter") for item in before) == 2
     assert sum(item["p"].startswith("bus_shelter") for item in after) == 1
     assert [item for item in before if item["p"] == "waste_bin"] == [item for item in after if item["p"] == "waste_bin"]

@@ -1367,7 +1367,7 @@ def misc_points(pl, net, src, origin, report, codes, overrides=None):
         proto = shelter_variant(q, rural_shelters)
         if respect_shelter_no and node is not None and node["tags"].get("shelter") == "no":
             # B-042: OSM confirms the stop and explicitly rules out the roof. Keep D-15 facing approaching buses.
-            source = f"osm:node/{node['osm_node']}"
+            source = f"bus_stop:osm:node/{node['osm_node']}"
             codes.update(sign_assembly(pl, p, t * sgn, ["D-15"], source, sidewalk=w > 0.5))
             report.setdefault("bus_stops_without_shelter", []).append(node["osm_node"])
         else:

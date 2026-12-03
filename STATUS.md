@@ -1724,3 +1724,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Inwentarz potwierdził 23 latarnie Y, 24 wiaty i brak A-11a w 64 zgodnych z manifestem chunkach. Wszystkie 8 pozycji P12-072 leży na północ od granicy regionu. Reguła Dojlid zastępuje jedną wiatę z `shelter=no` przez słupek D-15. Testy wyposażenia wraz z kontrolą płotu: 20/20.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b042-dojlidy-s25/replay-stop.py` i render przed/po.
+
+- Odtworzono pozycję Żurawia/Borsucza NŻ na sieci dróg bez eksportu regionu. Słupek stoi 3,199 m od jezdni. Dodano kamerę `b042_zurawia_borsucza` i zachowano kolejność kotwic detali ulicznych przy zastąpieniu wiaty przez słupek.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_furniture_0162.py tests/gis/test_fab_details.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_pavements_0237.py`.

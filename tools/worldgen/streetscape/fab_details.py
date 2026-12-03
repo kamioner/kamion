@@ -362,10 +362,16 @@ def props(pl, net, assets, roads_poly, bpoly, paved, park_polys, route, report, 
             if it["p"] == "waste_bin":
                 it["p"] = key("trash-can")
                 counts["trash-can"] = counts.get("trash-can", 0) + 1
-    anchors = [it for it in pl.items if it["p"].startswith("bus_shelter") or it["p"] in ("gatehouse", "waste_bin", key("trash-can"))]
+    anchors = [it for it in pl.items if it["p"].startswith("bus_shelter")
+               or it["p"] in ("gatehouse", "waste_bin", key("trash-can"))
+               or (it["p"] == "sign_post" and it.get("src", "").startswith("bus_stop:osm:"))]
     for i, it in enumerate(anchors):
+        source = it.get("src", "")
+        # A stop with a pole in place of its shelter retains its decoration anchor and seed.
+        if source.startswith("bus_stop:osm:"):
+            source = "bus_stop"
         for aid, radius in (("trash-bag-pack", 0.45), ("urban-trash", 0.5)):
-            theta = hf(it.get("src", ""), i, aid) * 2 * math.pi
+            theta = hf(source, i, aid) * 2 * math.pi
             centre = np.array([it["e"], it["n"]])
             distance = occupied_radius(it["p"]) + footprint_radius(aid, radius) + 0.3
             for j in range(4):
