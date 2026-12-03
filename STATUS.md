@@ -1978,3 +1978,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Uzupełniono oba wiersze B-225. Obejrzano PNG przebiegu syntetycznego i dwa archiwalne zestawienia High (clear, overcast). Ślad #12 oraz reakcja gracza pozostają do zebrania przez lidera.
 - Następny krok. `Get-Content artifacts/codex-b225-s25/pytest-budzety.txt -Tail 10`, po czym przekazać WYNIKI.md z planem odbioru #12.
+
+## codex-b225-s25 · przekazanie
+
+- .NET 80/80, cztery bramki budżetowe GIS 77/77 (86,06 s). WYNIKI.md zawiera macierz, obejrzane PNG i próbę odbioru #12. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b225-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`, następnie sprawdzenie startów w playerze według WYNIKI.md.
