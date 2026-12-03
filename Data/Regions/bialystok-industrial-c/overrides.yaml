@@ -1803,6 +1803,7 @@ overrides:
     confidence: medium
     verify: owner drive
     set:
+      lanes_follow_width: true  # B-030: the sole lane takes the local width of this edge, including its wear UVs
       center_offset: [[0.0, -8.4], [0.05, -6.97], [0.1, -2.45], [0.15, -0.07], [0.154, -0.13], [0.194, -0.14], [0.237, 0.27],
                       [0.28, 0.46], [0.322, 0.33], [0.365, 0.34], [0.407, 0.41], [0.45, 0.48], [0.492, 0.5], [0.534, 0.53],
                       [0.577, 0.55], [0.619, 0.54], [0.661, 0.52], [0.704, 0.51], [0.75, 0.45], [1.0, 0.2]]
@@ -1816,7 +1817,7 @@ overrides:
     stripe_w_m: 0.3
     stripe_gap_m: 0.25
     border_edges: [0, 1, 2, 3]
-    polygon_en: [[-386.6, -98.1], [-371.3, -110.1], [-359.4, -120.9], [-353.4, -128.4], [-344.6, -136.4],
+    polygon_en: [[-386.6, -98.1], [-371.3, -110.1], [-359.4, -120.9], [-353.4, -128.4], [-346.0, -135.4],
                  [-346.6, -137.9], [-354.2, -130.8], [-363.9, -120.0], [-376.3, -109.2]]
     reason: >-
       P-21 band on the left side of the link beside the paved separator with the barrier, from the tip E -386.6
@@ -1825,7 +1826,8 @@ overrides:
       the direction of travel (xsec/fork_link_raw.png). ADR 0100: on the 1 m grid crop artifacts/junctions-r3/trace/
       s1440_band.jpg the band is parallel stripes (not chevrons) about 29 deg clockwise from the axis, 0.3 m wide,
       ~0.55 m pitch, hanging from ONE border line on the NE side (no border at the separator kerb); the NE edge was
-      1.3 m too far out (moved SW).
+      1.3 m too far out (moved SW). B-030: end the band at the start of the nose's chevrons, leaving the band axis
+      fixed so its stripes keep the same phase.
     confidence: high
     verify: owner drive
   - id: putry-link-fork-nose

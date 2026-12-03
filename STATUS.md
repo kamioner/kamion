@@ -1655,3 +1655,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b030-putry-s25
 - Krok 1. Przeczytano zasady, backlog rundy 3 i ADR-y. Zatoka i nos mają istniejące korekty, a B-021 dotyczy wlotu, podczas gdy MA-010 obejmuje też pierścień. Weryfikacja geometrii jest nadal potrzebna.
 - Następny krok: `git diff 2f20369dc -- Data/Regions/bialystok-industrial-c/overrides.yaml` po pomiarze bazowym i sprawdzeniu dostępnych ujęć referencyjnych.
+- Krok 2. Próba z NMT potwierdziła dwa pasy na w180144451 i trzy na wlocie B-021. Generator buduje oba fartuchy zatoki (62,3 i 12,6 m²) oraz nos mediany (31,9 m²). Pola P-21 przy rozwidleniu zachodzą na siebie na 1,84 m²; współrzędne zużycia dziedziczyły układ dwóch pasów na jednopasowym odcinku.
+- Krok 3. Rozdzielono pola P-21 po ich wspólnej granicy i włączono lokalną szerokość zużycia na jednopasowym odcinku w606396463. Dodano regresje dla obu przypadków.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_putry_b030.py tests/gis/test_putry_b021.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

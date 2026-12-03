@@ -250,6 +250,44 @@ def clip_parts_to_box(buf: MeshBuf, box, pred, tol=1e-3) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------
+LANE_WEAR_BLEND_M = 10.0  # WORKING_VALUE: feather the UV phase where an authored single lane meets a wider section.
+
+
+def _follow_single_lane_wear(c, sections, st, lat, coord):
+    """Keep the wheel paths in the single lane of an authored width profile on a mixed chain."""
+    local = [i for i in np.unique(c.sec_idx)
+             if sections[i].lane_follow and sections[i].oneway and sections[i].lanes == 1
+             and not sections[i].lane_edges]
+    if not local:
+        return coord
+    result = coord.reshape(lat.shape).copy()
+    boundaries = np.r_[0, np.flatnonzero(np.diff(c.sec_idx)) + 1, len(c.sec_idx)]
+    for a, b in zip(boundaries[:-1], boundaries[1:]):
+        index = c.sec_idx[a]
+        if index not in local:
+            continue
+        start = 0.5 * (c.line.s[a - 1] + c.line.s[a]) if a else 0.0
+        end = 0.5 * (c.line.s[b - 1] + c.line.s[b]) if b < len(c.sec_idx) else c.length
+        rows = (st >= start) & (st <= end)
+        if not rows.any():
+            continue
+        stations = st[rows]
+        weight = np.ones_like(stations)
+        if a:
+            weight = np.minimum(weight, (stations - start) / LANE_WEAR_BLEND_M)
+        if b < len(c.sec_idx):
+            weight = np.minimum(weight, (end - stations) / LANE_WEAR_BLEND_M)
+        weight = weight * weight * (3.0 - 2.0 * weight)
+        hw = c.hw_at(stations)
+        section = sections[index]
+        # frac(UV1.x) repeats per lane. Use the same integer phase as the nearest old lane during the blend.
+        center = result[rows, lat.shape[1] // 2]
+        lane = np.floor(np.median(center))
+        target = lane + section.lane_coord(lat[rows], hw[:, None])
+        result[rows] += (target - result[rows]) * weight[:, None]
+    return result.ravel()
+
+
 def build_ribbon(buf: MeshBuf, net, c, coarse=False):
     if c.meta.get("absorbed"):
         return
@@ -295,6 +333,7 @@ def build_ribbon(buf: MeshBuf, net, c, coarse=False):
                 lanec = (latv + hwv - sec_mid.edge_strip) / lw
             else:
                 lanec = np.abs(latv) / lw
+            lanec = _follow_single_lane_wear(c, net.sec_list, st, lat, lanec)
             UV1 = np.column_stack([lanec, hwv - np.abs(latv)])
     # split carriageway into ground / bridge parts so bridges are not rasterised into the terrain
     tri_station = np.minimum(T.min(1) // len(q), len(st) - 2)      # station row of each quad
