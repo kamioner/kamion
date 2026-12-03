@@ -1903,3 +1903,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Bramka wymaga nazwy z produkcyjnego typu `CargoPreset` i zgłasza pole z ID oferty. Zachowano typ w tym samym module, a runner kompiluje jego źródło z gry.
 - Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj -c Release`, następnie cztery bramki GIS przez `wgpy.cmd`.
+
+## codex-b158fix-s25 · odbiór offline
+
+- .NET 161/161, katalog 8/17 przed poprawką i 17/17 po poprawce. Zapis `Cargo24T` daje 0 → 1 błąd. Produkcyjne 13 wpisów i 116 kontroli oczekujących przechodzi bramkę bez błędów. GIS 77/77 w 73,62 s.
+- Obejrzano PNG diagnostyki oraz archiwalne High clear i overcast. Kafle do odświeżenia: brak. Próby callbacku i nowe kadry w Unity pozostają do odbioru.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b158fix-s25`. Komendy odbioru i dowody w `artifacts/codex-b158fix-s25/WYNIKI.md`.
