@@ -1933,3 +1933,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Profiler zapisuje ścieżki etapów, czas włączny i własny, konfigurację oraz stany etapów. Atrapa 20 s dała dla rodzica 12 s włącznie i 7 s własnych. Błąd oraz przerwanie zachowały częściowy JSON.
 - Następny krok. `git diff --check e02541328` i dołączyć dowody PNG oraz uzupełnić oba wiersze B-200. Testy profilera i GIS 81/81.
+
+## codex-b200-s25 · przekazanie
+
+- Zaktualizowano oba wiersze B-200 i opis formatu w ADR 0281. Obejrzano wykresy PNG przed i po. Dowody i raport w `artifacts/codex-b200-s25/`. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff e02541328..codex-b200-s25` i `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/tests/test_profile_build_world.py`.
