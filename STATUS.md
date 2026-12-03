@@ -1571,3 +1571,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 before Truck`, potem te same polecenia z `Player`, `Profile` i `Visual`.
 - Bazowy player Win64 Development zaliczył 3/3 testy. Profiler zmierzył 1860 B na odświeżenie ze stałą treścią i 2996 B przy zmiennym skręcie. Próbki między odświeżeniami oraz przy telemetrii wyłączonej miały 0 B. Zapisano dwa kadry DrivingLab PC High.
 - Następny krok: wdrożyć buforowane formatowanie i uruchomić `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 after Player`.
+- Wdrożono formatowanie w buforze dla telemetrii, sprzęgania i nakładki F3. Testy obejmują limit alokacji, treść etykiet i puste dane F3. W próbie offline 476 porównań formatów oraz tekst całego panelu zgadzają się przed i po.
+- Następny krok: `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 after Player`, potem `Profile`, `Visual` i `Budgets`.

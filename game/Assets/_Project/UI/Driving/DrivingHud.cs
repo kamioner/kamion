@@ -141,6 +141,7 @@ namespace Game.UI.Driving
         Image m_RpmBar, m_RecImage, m_DriveBtn, m_NeutralBtn, m_ReverseBtn, m_ParkBtn, m_ManualBtn;
         int m_LastSpeed = int.MinValue, m_LastRpmBucket = int.MinValue, m_LastGyroKey = int.MinValue;
         string m_LastGear, m_LastTelemetry;
+        string m_TelemetryFilePath, m_TelemetryFileName;
         float m_NextTelemetry;
         readonly StringBuilder m_Sb = new StringBuilder(2048);
         static readonly string[] k_SpeedStrings = BuildNumbers(200);
@@ -1042,7 +1043,7 @@ namespace Game.UI.Driving
                 if (TelemetryVisible)
                 {
                     BuildTelemetry(m_Sb);
-                    if (!SbEquals(m_Sb, m_LastTelemetry)) { m_LastTelemetry = m_Sb.ToString(); m_Telemetry.text = m_LastTelemetry; }
+                    if (!m_Sb.ContentEquals(m_LastTelemetry)) { m_LastTelemetry = m_Sb.ToString(); m_Telemetry.text = m_LastTelemetry; }
                 }
             }
             if (m_RecImage != null) m_RecImage.color = m_Ctx.Recorder != null && m_Ctx.Recorder.IsRecording ? new Color(0.55f, 0.16f, 0.14f, 0.95f) : k_Button;
@@ -1151,35 +1152,35 @@ namespace Game.UI.Driving
             }
             var m = v.Model;
             var inp = v.Input;
-            sb.Append("TELEMETRIA  t=").Append(m.Time.ToString("F1", ci)).Append(" s\n");
-            sb.Append("v ").Append(v.SpeedKmh.ToString("F1", ci)).Append(" km/h   a_x ").Append(m.LocalAcceleration.z.ToString("F2", ci))
-              .Append("  a_y ").Append(m.LocalAcceleration.x.ToString("F2", ci)).Append(" m/s²   obrót ").Append((m.YawRate * MathUtil.Rad2Deg).ToString("F1", ci)).Append(" °/s\n");
-            sb.Append("silnik ").Append(m.Engine.Rpm.ToString("F0", ci)).Append(" obr/min  M ").Append(m.EngineTorque.ToString("F0", ci))
-              .Append(" Nm  bieg ").Append(m.Amt.Gear).Append(' ').Append(m.Amt.State switch
+            sb.Append("TELEMETRIA  t=").AppendNumber(m.Time, "F1", ci).Append(" s\n");
+            sb.Append("v ").AppendNumber(v.SpeedKmh, "F1", ci).Append(" km/h   a_x ").AppendNumber(m.LocalAcceleration.z, "F2", ci)
+              .Append("  a_y ").AppendNumber(m.LocalAcceleration.x, "F2", ci).Append(" m/s²   obrót ").AppendNumber(m.YawRate * MathUtil.Rad2Deg, "F1", ci).Append(" °/s\n");
+            sb.Append("silnik ").AppendNumber(m.Engine.Rpm, "F0", ci).Append(" obr/min  M ").AppendNumber(m.EngineTorque, "F0", ci)
+              .Append(" Nm  bieg ").AppendNumber(m.Amt.Gear).Append(' ').Append(m.Amt.State switch
               {
                   Game.Vehicle.Physics.AmtState.Idle => "postój",
                   Game.Vehicle.Physics.AmtState.Launch => "ruszanie",
                   Game.Vehicle.Physics.AmtState.Drive => "jazda",
                   _ => "zmiana biegu"
-              }).Append("  sprzęgło ").Append(m.Amt.ClutchCommand.ToString("F2", ci)).Append('\n');
-            sb.Append("gaz ").Append(inp.Throttle.ToString("F2", ci)).Append("→").Append(m.ThrottleDemand.ToString("F2", ci))
-              .Append("  hamulec ").Append(inp.Brake.ToString("F2", ci)).Append("→").Append(m.BrakeDemand.ToString("F2", ci))
-              .Append("  skręt ").Append(inp.Steer.ToString("+0.00;-0.00", ci)).Append(" (koło kier. ").Append(m.Steering.HandwheelDeg.ToString("F0", ci)).Append("°)\n");
-            sb.Append("powietrze ").Append(m.Air.Front.ToString("F1", ci)).Append('/').Append(m.Air.Rear.ToString("F1", ci))
-              .Append(" bar  postojowy ").Append(m.ParkingBrakeState.ToString("F2", ci)).Append(m.HillHoldActive ? "  HSA" : "")
-              .Append("  dźwignia ").Append(inp.RetarderLever).Append("  HS ").Append(m.Engine.EngineBrakeTorque.ToString("F0", ci))
-              .Append(" Nm  ret ").Append(m.Retarder.Torque.ToString("F0", ci)).Append(" Nm\n");
+              }).Append("  sprzęgło ").AppendNumber(m.Amt.ClutchCommand, "F2", ci).Append('\n');
+            sb.Append("gaz ").AppendNumber(inp.Throttle, "F2", ci).Append("→").AppendNumber(m.ThrottleDemand, "F2", ci)
+              .Append("  hamulec ").AppendNumber(inp.Brake, "F2", ci).Append("→").AppendNumber(m.BrakeDemand, "F2", ci)
+              .Append("  skręt ").AppendNumber(inp.Steer, "+0.00;-0.00", ci).Append(" (koło kier. ").AppendNumber(m.Steering.HandwheelDeg, "F0", ci).Append("°)\n");
+            sb.Append("powietrze ").AppendNumber(m.Air.Front, "F1", ci).Append('/').AppendNumber(m.Air.Rear, "F1", ci)
+              .Append(" bar  postojowy ").AppendNumber(m.ParkingBrakeState, "F2", ci).Append(m.HillHoldActive ? "  HSA" : "")
+              .Append("  dźwignia ").AppendNumber(inp.RetarderLever).Append("  HS ").AppendNumber(m.Engine.EngineBrakeTorque, "F0", ci)
+              .Append(" Nm  ret ").AppendNumber(m.Retarder.Torque, "F0", ci).Append(" Nm\n");
             if (v.Trailer != null)
             {
                 var fw = v.Combination.FifthWheel;
                 var tm = v.Trailer.Model;
-                sb.Append("naczepa ").Append((tm.Mass / 1000).ToString("F1", ci)).Append(" t  ").Append(fw.Coupled ? HudTexts.TrailerCoupled : HudTexts.TrailerParked)
-                  .Append("  przegub ").Append((fw.Articulation * MathUtil.Rad2Deg).ToString("+0.0;-0.0", ci)).Append("°  siodło Fz ")
-                  .Append((fw.KingpinLoadLocal.y / 1000).ToString("F0", ci)).Append(" kN Fx ").Append((fw.KingpinLoadLocal.z / 1000).ToString("F0", ci))
-                  .Append(" kN  błąd ").Append((fw.PositionError * 1000).ToString("F2", ci)).Append(" mm\n");
+                sb.Append("naczepa ").AppendNumber(tm.Mass / 1000, "F1", ci).Append(" t  ").Append(fw.Coupled ? HudTexts.TrailerCoupled : HudTexts.TrailerParked)
+                  .Append("  przegub ").AppendNumber(fw.Articulation * MathUtil.Rad2Deg, "+0.0;-0.0", ci).Append("°  siodło Fz ")
+                  .AppendNumber(fw.KingpinLoadLocal.y / 1000, "F0", ci).Append(" kN Fx ").AppendNumber(fw.KingpinLoadLocal.z / 1000, "F0", ci)
+                  .Append(" kN  błąd ").AppendNumber(fw.PositionError * 1000, "F2", ci).Append(" mm\n");
                 double tl = 0; foreach (var tw in tm.Wheels) tl += tw.Fz;
-                sb.Append("  osie naczepy ").Append((tl / 1000).ToString("F0", ci)).Append(" kN  podpory ").Append((tm.LandingGearLoad / 1000).ToString("F0", ci))
-                  .Append(" kN  zbiornik ").Append(tm.Brakes.Reservoir.ToString("F1", ci)).Append(" bar").Append(tm.Brakes.Emergency ? "  HAM. AWARYJNE" : "")
+                sb.Append("  osie naczepy ").AppendNumber(tl / 1000, "F0", ci).Append(" kN  podpory ").AppendNumber(tm.LandingGearLoad / 1000, "F0", ci)
+                  .Append(" kN  zbiornik ").AppendNumber(tm.Brakes.Reservoir, "F1", ci).Append(" bar").Append(tm.Brakes.Emergency ? "  HAM. AWARYJNE" : "")
                   .Append(tm.Brakes.AbsAnyActive ? "  ABS" : "").Append('\n');
             }
             sb.Append("koło    Fz kN   poślizg  znos [°]  ugięcie  nawierzchnia\n");
@@ -1187,19 +1188,19 @@ namespace Game.UI.Driving
             for (int i = 0; i < ws.Length; i++)
             {
                 var w = ws[i];
-                sb.Append(w.Name.PadRight(8)).Append((w.Fz / 1000).ToString("F1", ci).PadLeft(6))
-                  .Append((w.SlipRatio).ToString("+0.000;-0.000", ci).PadLeft(9))
-                  .Append((w.SlipAngle * MathUtil.Rad2Deg).ToString("+0.0;-0.0", ci).PadLeft(7))
-                  .Append((w.Compression * 100).ToString("+0.0;-0.0", ci).PadLeft(7)).Append(" cm  ")
+                sb.Append(w.Name).Append(' ', Math.Max(0, 8 - w.Name.Length)).AppendNumber(w.Fz / 1000, "F1", ci, 6)
+                  .AppendNumber(w.SlipRatio, "+0.000;-0.000", ci, 9)
+                  .AppendNumber(w.SlipAngle * MathUtil.Rad2Deg, "+0.0;-0.0", ci, 7)
+                  .AppendNumber(w.Compression * 100, "+0.0;-0.0", ci, 7).Append(" cm  ")
                   .Append(w.Contact ? SurfaceTable.DisplayNamePl(w.SurfaceId) : "brak styku").Append('\n');
             }
-            sb.Append("krok fizyki ").Append(v.LastStepMicros.ToString("F0", ci)).Append(" µs (śr. ").Append(v.AverageStepMicros.ToString("F0", ci)).Append(")");
+            sb.Append("krok fizyki ").AppendNumber(v.LastStepMicros, "F0", ci).Append(" µs (śr. ").AppendNumber(v.AverageStepMicros, "F0", ci).Append(")");
             var s = m_Ctx.Sampler;
             if (s != null && s.Snapshot.Frames.Samples > 0)
             {
                 var f = s.Snapshot.Frames;
-                sb.Append("   klatka p50 ").Append(f.P50Ms.ToString("F1", ci)).Append(" · p95 ").Append(f.P95Ms.ToString("F1", ci))
-                  .Append(" · p99 ").Append(f.P99Ms.ToString("F1", ci)).Append(" ms");
+                sb.Append("   klatka p50 ").AppendNumber(f.P50Ms, "F1", ci).Append(" · p95 ").AppendNumber(f.P95Ms, "F1", ci)
+                  .Append(" · p99 ").AppendNumber(f.P99Ms, "F1", ci).Append(" ms");
             }
             sb.Append('\n');
             if (m_Ctx.Mixer != null)
@@ -1210,16 +1211,16 @@ namespace Game.UI.Driving
                     "koło" => "kierownica dotykowa",
                     _ => m_Ctx.Mixer.SteeringSource
                 });
-            if (m_Ctx.Recorder != null && m_Ctx.Recorder.IsRecording) sb.Append("   Zapis: ").Append(System.IO.Path.GetFileName(m_Ctx.Recorder.CurrentFile));
-        }
-
-        /// <summary>Char-by-char comparison of a StringBuilder with a string — no allocation (Text has no char[] API, so the
-        /// new string is built only when the displayed content actually changed).</summary>
-        static bool SbEquals(StringBuilder sb, string s)
-        {
-            if (s == null || sb.Length != s.Length) return false;
-            for (int i = 0; i < sb.Length; i++) if (sb[i] != s[i]) return false;
-            return true;
+            if (m_Ctx.Recorder != null && m_Ctx.Recorder.IsRecording)
+            {
+                string path = m_Ctx.Recorder.CurrentFile;
+                if (!ReferenceEquals(path, m_TelemetryFilePath))
+                {
+                    m_TelemetryFilePath = path;
+                    m_TelemetryFileName = System.IO.Path.GetFileName(path);
+                }
+                sb.Append("   Zapis: ").Append(m_TelemetryFileName);
+            }
         }
 
         void RefreshLabels()

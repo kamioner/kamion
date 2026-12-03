@@ -1,6 +1,9 @@
 using System.Collections;
 using System.Reflection;
 using Game.Cameras;
+using Game.Core;
+using Game.Telemetry;
+using Game.UI;
 using Game.UI.Driving;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
@@ -23,6 +26,8 @@ namespace Game.Tests
         DrivingHud m_Hud;
         RenderTexture m_Mirror;
         GameObject m_Tractor;
+        GameObject m_DiagnosticsFixture;
+        DiagnosticsOverlay m_DiagnosticsOverlay;
         bool m_Capturing;
 
         [TearDown]
@@ -38,6 +43,8 @@ namespace Game.Tests
             if (m_Hud != null) Object.Destroy(m_Hud.gameObject);
             if (m_Mirror != null) { m_Mirror.Release(); Object.Destroy(m_Mirror); }
             if (m_Tractor != null) Object.Destroy(m_Tractor);
+            if (m_DiagnosticsFixture != null) Object.Destroy(m_DiagnosticsFixture);
+            if (m_DiagnosticsOverlay != null) Object.Destroy(m_DiagnosticsOverlay.gameObject);
         }
 
         [UnityTest]
@@ -95,8 +102,55 @@ namespace Game.Tests
                     yield return null;
                 }
                 Debug.Log($"B-098 visible={visible} samples={samples} GC.Alloc unchanged={unchanged} changing={changing} between={between}");
+                Assert.That(unchanged, Is.Zero);
                 Assert.That(between, Is.Zero);
+                Assert.That(changing, Is.LessThanOrEqualTo(visible ? samples : 0));
             }
+        }
+
+        [UnityTest]
+        public IEnumerator DiagnosticsOverlay_KeepsTextAndReusesStableLabel()
+        {
+            m_DiagnosticsFixture = new GameObject("Diagnostics snapshot");
+            m_DiagnosticsFixture.SetActive(false);   // Set a snapshot without starting the sampler or writing its CSV.
+            var sampler = m_DiagnosticsFixture.AddComponent<DiagnosticsSampler>();
+            var snapshot = new DiagnosticsSnapshot
+            {
+                Frames = new FrameTimeSummary(120, 16f, 16.26f, 18.5f, 23.75f, 27f),
+                BatteryTempC = 26.75f,
+                ThermalStatus = 2,
+                ThermalHeadroom = 0.125f,
+                PssKb = 128 * 1024,
+                UnityAllocatedBytes = 256L << 20,
+                UnityReservedBytes = 512L << 20,
+                SessionSeconds = 12f
+            };
+            var snapshotField = typeof(DiagnosticsSampler).GetField("m_Snapshot", BindingFlags.Instance | BindingFlags.NonPublic);
+            snapshotField.SetValue(sampler, snapshot);
+
+            var root = new GameObject("Diagnostics camera");
+            root.transform.SetParent(m_DiagnosticsFixture.transform, false);
+            var overlay = m_DiagnosticsOverlay = DiagnosticsOverlay.Create(root.AddComponent<Camera>(), null, sampler);
+            overlay.OverrideScreen(new Vector2(1920, 1080), new Rect(0, 0, 1920, 1080), 96, desktop: true);
+            overlay.SetVisible(true);
+            overlay.RefreshNow();
+
+            var label = overlay.PanelRect.Find("Body").GetComponent<Text>();
+            string stable = label.text;
+            StringAssert.Contains("p50 16,3 · p95 18,5", stable);
+            StringAssert.Contains("Pamięć PSS: 128 MB  ·  Unity: zajęte 256 / zarezerwowane 512 MB", stable);
+            StringAssert.Contains("stan termiczny: umiarkowany", stable);
+            yield return null;
+            GcAllocCounter.AssertZero(() =>
+            {
+                for (int i = 0; i < 32; i++) overlay.RefreshNow();
+            });
+            Assert.AreSame(stable, label.text);
+
+            snapshotField.SetValue(sampler, default(DiagnosticsSnapshot));
+            overlay.RefreshNow();
+            StringAssert.Contains("Akumulator brak danych", label.text);
+            StringAssert.Contains("Pamięć PSS: brak danych", label.text);
         }
 
         static System.Action Profile(string name, System.Action refresh)
