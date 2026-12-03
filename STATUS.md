@@ -1651,3 +1651,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - CSV porównano z pomiarami źródłowymi B-077/B-071/B-074/B-080. Wspólne porównywane wartości są identyczne. Krawężnik 27 cm przy 42 km/h i 40 t ponownie dał Δv 0,20917 m/s. Dowody i WYNIKI.md w artifacts/codex-b077c-merge-s25.
 - Obejrzano archiwalne plansze B-077 r2 High clear i overcast. Bieżące sprawdzenie objęło .NET i GIS. Odbiór integracji w Unity pozostaje po stronie lidera. Kafle do redo z B-077: brak.
 - Następny krok dla lidera: `git merge --no-ff codex-b077c-merge-s25`, potem pod slotem heavy `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KerbStrikeParityTests`.
+
+## codex-b030-putry-s25
+- Krok 1. Przeczytano zasady, backlog rundy 3 i ADR-y. Zatoka i nos mają istniejące korekty, a B-021 dotyczy wlotu, podczas gdy MA-010 obejmuje też pierścień. Weryfikacja geometrii jest nadal potrzebna.
+- Następny krok: `git diff 2f20369dc -- Data/Regions/bialystok-industrial-c/overrides.yaml` po pomiarze bazowym i sprawdzeniu dostępnych ujęć referencyjnych.
