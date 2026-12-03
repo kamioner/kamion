@@ -393,8 +393,12 @@ def limit_wall_crown_height(vertices, uv, wall_top_v, mix, tree_heights):
     if len(tree_heights) < MIN_TREES:
         return False
     bases = {(x, y, u): z for (x, y, z), (u, v) in zip(vertices, uv) if v == 0.0}
-    pairs = [(i, bases[(x, y, u)]) for i, ((x, y, _), (u, v)) in enumerate(zip(vertices, uv))
-             if v == wall_top_v and (x, y, u) in bases]
+    pairs = []
+    for i in np.flatnonzero(np.abs(uv[:, 1] - wall_top_v) < 1e-8):
+        x, y = vertices[i, :2]
+        base = bases.get((x, y, uv[i, 0]))
+        if base is not None:
+            pairs.append((i, base))
     if not pairs:
         return False
     indices, ground = map(np.asarray, zip(*pairs))
@@ -449,6 +453,7 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
     top = np.array([t["z"] + t["h"] for t in ft])[tall]
     H = np.array([t["h"] for t in ft])[tall]
     kd = cKDTree(Pc)
+    match_wall_height = match_wall_height and chm is None
     canopy_ids = {id(t) for t, is_canopy in zip(ft, tall) if is_canopy} if match_wall_height else set()
     matched_cells = []
 
@@ -796,7 +801,7 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
                             Tw += [[b0, b1, t1], [b0, t1, t0]]
         if Tw:
             vertices, uv = np.array(Vw), np.array(UVw)
-            if match_wall_height and chm is None and not crown_cell:
+            if match_wall_height and not crown_cell:
                 heights = [t["h"] for t in by_cell[(ci, cj)] if id(t) in canopy_ids]
                 if limit_wall_crown_height(vertices, uv, edge_v_main(edge_info), mix, heights):
                     matched_cells.append(f"{ci}_{cj}")

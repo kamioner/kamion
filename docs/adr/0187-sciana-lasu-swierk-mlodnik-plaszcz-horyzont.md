@@ -61,6 +61,18 @@ Status: przyjęty (scalony do main 2026-11-15, `33ee4f985`; status zaktualizowan
 - Recenzja 0170 P1-2 (świerk kitu ogrodowego 2–3 m od kamery: szew osi, karta nie sięga gruntu) i P2-1/2 (tuja) — poza tym ADR (atlas `plot_kit`), nadal otwarte. Topola wystająca w pasie 6BC0 (`emergent`): UNVERIFIED, nie dodana.
 - Telefon (A16 Low): nie mierzony.
 
+## Dopisek B-052 · wysokość ścian HLOD w Dojlidach
+
+- W Dojlidach bez CHM reguła klasowa używa mediany wysokości wypieku z podszytem. Na zapisanym eksporcie komórki
+  22_19 przy Krywlanach wysokość ściany po przeliczeniu przez górny profil alfy atlasu wynosi 44,4 m (p90), a
+  wysokość zastępowanych drzew okapu 28,7 m (p90).
+- Jawne nadpisanie `forest_hlod_match_wall_height` w Dojlidach ogranicza p90 wysokości obu ścian do 110% p90
+  zastępowanych drzew okapu danej komórki. 10% to tolerancja WORKING_VALUE oparta na amplitudzie z M68. Ściany
+  skalują się względem własnych stóp. Względny przebieg, UV, czasza, dodatkowy pas krzewów i podział na komórki
+  zachowują eksportowaną geometrię. Warunek co najmniej ośmiu drzew okapu chroni oszacowanie na małej próbie.
+- Odbiór PC Low w ruchu po odtworzeniu Dojlid jest osobną bramką. CAD/Blender porównuje istniejącą geometrię i
+  przybliżony efekt przełączenia, a odczyt p90 z atlasu to wskaźnik wysokości, nie pomiar zrzutu z silnika.
+
 ## Uzupełnienie B-010 — Al. Tysiąclecia
 
 - Ortofoto GUGiK z 2024-05-27 i przegląd s17 P10 wskazują pasy trawy i młode palikowane drzewa na przebudowanej alei. Wpis `tysiaclecia-staked-saplings` w C opisuje nieregularne nasadzenia na pasie rozdziału i wschodnim poboczu. Pozycje, wymiary, proporcje gatunków i rozstaw są `WORKING_VALUE`. Przebadanie odcinków P10-301–312 szacuje zagęszczenie na podstawie koron, wśród których mogą być również krzewy.

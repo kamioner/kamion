@@ -136,7 +136,7 @@ def test_skirt_wall_reuses_the_edge_primitive():
 def test_dojlidy_canopy_limit_preserves_the_skirt_and_wall_bases():
     vertices = np.array([[0., 0., 5.], [1., 0., 7.], [0., 0., 35.], [1., 0., 37.],
                          [0., 0., 5.], [0., 0., 9.]])
-    uv = np.array([[0., 0.], [1., 0.], [0., 0.75], [1., 0.75], [0.37, 1.], [0.37, 0.75]])
+    uv = np.array([[0., 0.], [1., 0.], [0., 0.75], [1., 0.75 - 1e-12], [0.37, 1.], [0.37, 0.75]])
     assert FH.limit_wall_crown_height(vertices, uv, 0.75, "broadleaf", [10.] * FH.MIN_TREES)
     assert np.array_equal(vertices[:, :2], [[0, 0], [1, 0], [0, 0], [1, 0], [0, 0], [0, 0]])
     assert np.array_equal(vertices[[0, 1, 4, 5], 2], [5., 7., 5., 9.])

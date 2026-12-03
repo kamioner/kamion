@@ -1487,3 +1487,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Archiwalne siatki Dojlid potwierdzają przewyższenie ściany. P90 przykładowej komórki 22_19 wynosi 44,4 m po uwzględnieniu alfy i 28,7 m w instancjach. Dodano jawne nadpisanie Dojlid i test utrzymania stóp ścian oraz płaszcza.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_forest_0187.py tests/gis/test_forest_chm_0339.py`.
+
+- Pierwszy zestaw pytest przez wgpy.cmd: 107 passed. Uodporniono wykrycie szczytowych UV ściany na błąd zaokrąglenia po dodaniu rzędnej gruntu, zapisano regułę w ADR 0187.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b052-forestedge-s25/measure.py`.
