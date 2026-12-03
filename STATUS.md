@@ -1901,3 +1901,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### B-174 · implementacja
 - WorldInstances rejestruje lokalne pozycje i osie per komponent. Wyłączenie usuwa jednego właściciela. Rejestr odczytuje wszystkie bieżące translacje rootów przed wyborem świateł i odświeża halo w przesuniętym układzie.
 - Następny krok: dodać fixture A/B do `tools/lamp-check`, następnie `dotnet test tools/lamp-check`.
+
+### B-174 · regresja .NET
+- 190/190 testów. Fixture sprawdza obie kolejności, rebase w trzech osiach, odłączenie A, ponowne dołączenie i opróżnienie rejestru. W każdej operacji porównuje pary pozycji i osi oraz wybór spotów i pul. 1000 synchronizacji i wyborów w stanie ustalonym: 0 B alokacji na wątku fixture.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
