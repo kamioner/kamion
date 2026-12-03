@@ -2,7 +2,8 @@
 .SYNOPSIS
   Create an agent worktree from main with the standard data layout (AGENT-RULES):
   copies of Data/raw/cc0, art-source/world/cc0/_raw, art-source/world/megascans, game/Assets/_Generated,
-  game/Library; junctions Data/raw/{derived,gugik,osm,refs,mapillary,fab,nmt-grajewo-2025,gugik-wave21} -> main.
+  game/Library, generated world material PNGs and artifacts/sbs-gate3/rectified;
+  junctions Data/raw/{derived,gugik,osm,refs,mapillary,fab,nmt-grajewo-2025,gugik-wave21} -> main.
   Data/raw/derived is a junction (D43, 16.11): a world built in the worktree lands in main and is not lost when the
   worktree is removed; -CopyDerived restores the old private copy (then copy derived/<region> back to main before
   removal: robocopy <wt>\Data\raw\derived\<region> <main>\Data\raw\derived\<region> /E /MT:16).
@@ -54,7 +55,7 @@ if ($Drive) {
 # art-source/truck/interior/export: SM_CabInterior_LOD0.fbx is gitignored (size) but TruckAssetBuilder/build-lab and
 # region imports need it - s24 agents (fields, monument2, mirror-res) each failed until copying it by hand.
 $copies = @('Data/raw/cc0', 'art-source/world/cc0/_raw', 'art-source/world/megascans', 'game/Assets/_Generated',
-            'art-source/truck/interior/export')
+            'art-source/truck/interior/export', 'artifacts/sbs-gate3/rectified')
 if (-not $NoLibrary) { $copies += 'game/Library' }
 if ($CopyDerived) { $copies += 'Data/raw/derived' }
 $junctions = @('gugik', 'osm', 'refs', 'mapillary', 'fab', 'nmt-grajewo-2025', 'gugik-wave21')
@@ -67,6 +68,28 @@ foreach ($c in $copies) {
     if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE): $c" }
     "copied $c"
 }
+
+# ADR 0190: seed ignored PBR outputs, leaving the base branch's generators and spec in place.
+# Copy-Item preserves the source write time used by build_all.py --check.
+$materials = 'art-source/world/materials'
+$materialSource = Join-Path $root $materials
+$materialCount = 0
+if (Test-Path -LiteralPath $materialSource -PathType Container) {
+    foreach ($set in Get-ChildItem -LiteralPath $materialSource -Directory) {
+        if ($set.Name -in '_src', '_renders') { continue }
+        foreach ($tier in Get-ChildItem -LiteralPath $set.FullName -Directory) {
+            if ($tier.Name -notin 'High', 'Medium', 'Low') { continue }
+            $pngs = @(Get-ChildItem -LiteralPath $tier.FullName -File -Filter '*.png')
+            if (-not $pngs.Count) { continue }
+            $dst = Join-Path $wt "$materials/$($set.Name)/$($tier.Name)"
+            New-Item -ItemType Directory -Force -Path $dst | Out-Null
+            Copy-Item -LiteralPath $pngs.FullName -Destination $dst
+            $materialCount += $pngs.Count
+        }
+    }
+}
+"copied $materialCount material PNGs"
+
 # test-hygiene-s24: main's copied _Generated can carry a prefab .meta from before the D84 GUID pin (trailer cac16030...
 # instead of ab5e5ba6..., 18.11); fix it as text before Unity ever opens the worktree (ArtPrefabs_HavePinnedGuids).
 & (Join-Path $PSScriptRoot 'repin-generated-guids.ps1') -Root $wt

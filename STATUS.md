@@ -1819,3 +1819,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File tests/scripts/test-agent-worktree.ps1 -Local` z próbą regresji na syntetycznym repozytorium.
 - Krok 2. Próba syntetyczna potwierdziła regresję (`B-133 missing copy`, exit 1), a `adr_index.py --check` wykazał nieaktualny indeks przy 347 plikach ADR. Test uruchamia się także z aliasu worktree na D:.
 - Następny krok: wdrożyć kopie w `scripts/new-agent-worktree.ps1`, następnie `pwsh -NoProfile -File tests/scripts/test-agent-worktree.ps1 -Local`.
+- Krok 3. Launcher kopiuje PNG do prywatnych katalogów tierów oraz drzewo `rectified`. Test `-Local` przeszedł: 5/5 kopii z zachowaniem skrótów i dat modyfikacji, 5/5 plików spoza zakresu pominiętych.
+- Następny krok: `uv run --no-project python tools/docs/adr_index.py`, ponownie ta sama komenda i `uv run --no-project python tools/docs/adr_index.py --check`.
