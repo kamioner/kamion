@@ -15,7 +15,7 @@ def test_unloaded_1800_rpm_distinguishes_octave_from_firing_line(fundamental, oc
     assert measured["firing_hz"] == 90
     assert measured["yin_hz"] == pytest.approx(fundamental, abs=1)
     assert measured["line_db"] > 8  # the line at 90 Hz alone would approve both loops
-    assert measured["half_octave_candidate"] is octave_low
+    assert measured["octave_low_candidate"] is octave_low
     assert measured["octave_low"] is octave_low
 
 

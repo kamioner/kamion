@@ -29,7 +29,7 @@ FIXED = (1500, 1800, 2100)
 RAMP_START, RAMP_END, DURATION = 1.0, 13.0, 14.0  # ADR 0156 timing, applied to this rpm range
 WINDOW_S, HOP_S = 0.5, 0.25
 LINE_MIN_DB = 8.0  # WORKING_VALUE: prominence above the local spectral floor
-HALF_OCTAVE_RATIO = (0.45, 0.55)  # WORKING_VALUE: report even when YIN confidence is low
+OCTAVE_LOW_RATIO = (0.45, 0.55)  # WORKING_VALUE: report even when YIN confidence is low
 
 
 def serialized_field(path: Path, field: str) -> str:
@@ -105,10 +105,10 @@ def coast_rpm(t):
 
 def fixed_metrics(audio: np.ndarray, rpm: int, playback_rpm: float) -> dict:
     octave = octave_metrics(audio, FS, playback_rpm / 20)
-    near_half = HALF_OCTAVE_RATIO[0] <= octave["yin_ratio"] <= HALF_OCTAVE_RATIO[1]
+    near_half = OCTAVE_LOW_RATIO[0] <= octave["yin_ratio"] <= OCTAVE_LOW_RATIO[1]
     return {"firing_hz": playback_rpm / 20, "line_db": line_db(np.tile(audio, 2), playback_rpm / 20),
             "rms_dbfs": rms_db(audio), "lufs": lufs(audio, FS), "rpm": rpm,
-            "half_octave_candidate": near_half, **octave}
+            "octave_low_candidate": near_half, **octave}
 
 
 def coast_windows(audio: np.ndarray) -> list[dict]:
@@ -221,7 +221,7 @@ def main():
     result = {"sample_rate": FS, "load": 0.0, "rpm_start": 2100, "rpm_end": 1500,
               "ramp_start_s": RAMP_START, "ramp_end_s": RAMP_END, "duration_s": DURATION,
               "window_s": WINDOW_S, "hop_s": HOP_S, "line_min_db_working_value": LINE_MIN_DB,
-              "half_octave_ratio_working_value": HALF_OCTAVE_RATIO,
+              "octave_low_ratio_working_value": OCTAVE_LOW_RATIO,
               "export_gain_db": db(gain), "banks": {label: bank[2] for label, bank in data.items()}}
     (out / "pomiary.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     plot_spectra(out, data, sweeps)

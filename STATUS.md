@@ -1778,3 +1778,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/audio/b097_cab_ab.py --output-dir artifacts/codex-b097b-loop-s25` z lokalnym `soundfile` w PYTHONPATH.
 - Krok 3. Oba banki zostały odczytane po GUID-ach. Skorygowano odczyt wcięć list Unity. Pierwsze offline PNG obejrzane. Nagranie 1800 obr/min daje YIN 45,45 Hz, z wysoką aperiodycznością 0,55, więc raport rozróżnia kandydata na pół częstotliwości od potwierdzonego alarmu YIN.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests` i osobno cztery bramki GIS.
+- Krok 4. Pytest audio 114/114, GIS 77/77. Dwa eksporty dały zgodne SHA-256 wszystkich 5 plików. Odczytano oba WAV-y PCM16 48 kHz mono po 14 s. Bloby trzech nagrań zgodne z 81ab77881 i lokalnymi WAV.
+- Następny krok: `Get-Content artifacts/codex-b097b-loop-s25/WYNIKI.md` po zapisaniu raportu, potem porównać kopie artefaktów w katalogu przekazania.
