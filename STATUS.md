@@ -1784,3 +1784,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b079c-csv-s25
 - Krok 1. Audyt BACKLOG-S21, raportu B-079 r2, ADR 0082/0195 i obu eksporterów. Istnieje analiza oraz próba Win64, ale analizator nie sprawdza próbki wejściowej, kompletności zapisu ani odstępów próbek. Brak regresji syntetycznych.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics/test_b079_grip.py (po dodaniu przypadków).
+- Krok 2. Próba bazowa na nowej regresji. Poprawna para potwierdza metryki, a uszkodzone zapisy ujawniają brak walidacji lub błędy bez ścieżki.
+- Następny krok: zabezpieczyć odczyt i ponowić cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics/test_b079_grip.py.
