@@ -528,7 +528,7 @@ def _stage_package(plan: Plan, zip_path: Path, extra: dict[str, bytes], compress
                 digest = hashlib.sha256(src).hexdigest()
             sums.append((digest, arc))
             entries.append({"path": arc, "bytes": size, "sha256": digest})
-        listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("ascii", "backslashreplace")
+        listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("utf-8")
         zf.writestr(_zinfo(f"{root}/SHA256SUMS.txt", len(listing)), listing)
     zip_sha = _sha256_file(zip_path)
     zip_path.with_suffix(".zip.sha256").write_text(f"{zip_sha}  {zip_path.name}\n", encoding="ascii", newline="\n")

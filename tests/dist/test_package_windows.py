@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import re
 import shutil
 import sys
 import zipfile
@@ -115,7 +116,7 @@ def test_sha256_sidecar_and_sums(tmp_path):
     assert side == f"{hashlib.sha256(zp.read_bytes()).hexdigest()}  {zp.name}\n"
     with zipfile.ZipFile(zp) as z:
         root = f"{zname(b)}/"
-        sums = z.read(root + "SHA256SUMS.txt").decode()
+        sums = z.read(root + "SHA256SUMS.txt").decode("utf-8")
         lines = dict(reversed(l.split("  ", 1)) for l in sums.splitlines())
         assert hashlib.sha256(z.read(root + "Kamion.exe")).hexdigest() == lines["Kamion.exe"]
         assert z.testzip() is None
@@ -324,6 +325,40 @@ def test_cleanup_failure_preserves_result_and_allows_retry(tmp_path, monkeypatch
         assert archive.read(f"{zname(build)}/README.txt") == b"new payload"
 
 
+def test_unicode_sums_verify_literal_extracted_path(tmp_path):
+    build = make_build(tmp_path)
+    relative = "Kamion_Data/Zażółć gęślą/Łódź  [1].txt"
+    source = build / relative
+    source.parent.mkdir()
+    payload = b"original file"
+    source.write_bytes(payload)
+    out = tmp_path / "dist"
+    assert pw.main([str(build), "--out-dir", str(out)]) == 0
+    zip_path, = out.glob("*.zip")
+    with zipfile.ZipFile(zip_path) as package:
+        package.extractall(tmp_path / "extracted")
+    extracted = tmp_path / "extracted" / zip_path.stem
+    assert (extracted / relative).read_bytes() == payload
+
+    listing = (extracted / "SHA256SUMS.txt").read_bytes()
+    assert not listing.startswith(b"\xef\xbb\xbf")
+    assert b"\r" not in listing and listing.endswith(b"\n")
+    entries = dict(reversed(line.split("  ", 1))
+                   for line in listing.decode("utf-8").removesuffix("\n").split("\n"))
+    assert relative in entries
+    digest = entries[relative]
+    manifest = json.loads(zip_path.with_suffix(".json").read_text(encoding="utf-8"))
+    assert {"path": relative, "bytes": len(payload), "sha256": digest} in manifest["entries"]
+
+    def mismatches():
+        return {name for name, expected in entries.items()
+                if hashlib.sha256((extracted / name).read_bytes()).hexdigest() != expected}
+
+    assert mismatches() == set()
+    (extracted / relative).write_bytes(b"replaced file")
+    assert mismatches() == {relative}
+
+
 @pytest.mark.parametrize("pinned", [False, True], ids=["default", "pinned"])
 def test_reproducible(tmp_path, monkeypatch, record_property, pinned):
     b = make_build(tmp_path)
@@ -514,7 +549,7 @@ def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, a
         assert offer in player.read(root + "THIRD_PARTY_NOTICES.txt").decode("utf-8-sig")
         assert player.namelist().count(root + pw.ODBL_ZIP) == 1
         assert player.read(root + pw.ODBL_ZIP) == archive
-        assert receipt["odblZipSha256"] in player.read(root + "SHA256SUMS.txt").decode("ascii")
+        assert receipt["odblZipSha256"] in player.read(root + "SHA256SUMS.txt").decode("utf-8")
         with zipfile.ZipFile(io.BytesIO(archive)) as inner:
             assert inner.testzip() is None
     attribution.write_text("changed after the build", encoding="utf-8")
@@ -535,7 +570,7 @@ def test_release_rejects_snapshot_from_before_player_binding(tmp_path, assets):
 def test_readme_has_requirements_and_no_placeholders(tmp_path):
     plan = pw.plan_package(make_build(tmp_path))
     text = pw.render_readme(plan)
-    assert "{" not in text
+    assert not re.search(r"\{[a-z]+\}", text)
     for must in ("i5-6400", "Ryzen 3 1200", "GTX 660", "RX 460", "HD 630", "8 GB", "i5-9600", "Ryzen 5 3600",
                  "GTX 1660", "RX 590", "12 GB", "25 GB", "WORKING_VALUE", zname(make_build(tmp_path / "n")),
                  f"dane {content(make_build(tmp_path / 'n2'))}", "-NoCrashes",
@@ -866,7 +901,7 @@ def _unpack_build12(build, regions, out):
     payload = {path.relative_to(unpacked).as_posix(): path.read_bytes()
                for path in unpacked.rglob("*") if path.is_file() and path.name != "SHA256SUMS.txt"}
     hashes = {name: hashlib.sha256(data).hexdigest() for name, data in payload.items()}
-    sums = (unpacked / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines()
+    sums = (unpacked / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
     assert sorted(sums) == sorted(f"{digest}  {name}" for name, digest in hashes.items())
     assert manifest["files"] == len(payload)
     assert sorted((row["path"], row["bytes"], row["sha256"]) for row in manifest["entries"]) == sorted(

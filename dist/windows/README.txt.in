@@ -15,9 +15,23 @@ URUCHOMIENIE
    z Direct3D 12 — tylko do porównań albo gdy autor o to poprosi. Jeśli na Direct3D 12 gra się zamyka albo
    pokazuje błąd grafiki (w Player.log „d3d12” / „Device failed”), wróć do zwykłego startu i napisz o tym w zgłoszeniu.
 3. Windows może pokazać „System Windows ochronił ten komputer” (SmartScreen) — gra nie jest podpisana
-   certyfikatem. Sprawdź, czy plik pochodzi od autora (suma SHA256 poniżej), wybierz „Więcej informacji”
-   i „Uruchom mimo to”.
-4. Sumy kontrolne wszystkich plików są w SHA256SUMS.txt.
+   certyfikatem. Porównaj sumę pobranego ZIP-a z plikiem .zip.sha256 udostępnionym przez autora.
+   Następnie wybierz „Więcej informacji” i „Uruchom mimo to”.
+
+WERYFIKACJA PO ROZPAKOWANIU
+SHA256SUMS.txt zapisano jako UTF-8 bez BOM. Każdy wiersz zawiera 64 znaki sumy SHA-256,
+dwie spacje i dosłowną ścieżkę względną z separatorem /, zakończoną znakiem LF.
+Otwórz PowerShell w folderze z SHA256SUMS.txt i wklej poniższy blok. Blok zgłasza
+pierwszy brakujący plik lub pierwszą niezgodność sumy.
+
+& {
+    foreach ($line in (Get-Content -LiteralPath 'SHA256SUMS.txt' -Encoding UTF8 -ErrorAction Stop)) {
+        $relative = $line.Substring(66)
+        $actual = (Get-FileHash -LiteralPath $relative -Algorithm SHA256 -ErrorAction Stop).Hash
+        if ($actual -ne $line.Substring(0, 64)) { throw "Niezgodna suma SHA-256: $relative" }
+    }
+    'Sumy SHA-256 są zgodne.'
+}
 
 WYMAGANIA SPRZĘTOWE (wstępne — WORKING_VALUE, jeszcze niezmierzone na tych klasach sprzętu)
                  Minimalne                                 Zalecane

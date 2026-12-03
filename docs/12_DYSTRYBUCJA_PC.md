@@ -89,6 +89,13 @@ Paczka dokłada `kamion-nav-odbl.zip` i `THIRD_PARTY_NOTICES.txt` z zasobów kon
 atrybucji widnieje na ekranie „Informacje”. Pozostałe dodatki to `README.txt` z wymaganiami D74, instrukcją
 uruchomienia i logów, `SHA256SUMS.txt`, `collect-logs.ps1` oraz `Zbierz-logi.cmd`.
 
+Wewnętrzna lista `SHA256SUMS.txt` używa UTF-8 bez BOM i końców linii LF. Wiersz ma format
+`<64 małe cyfry szesnastkowe SHA-256><dwie spacje><dosłowna ścieżka względna>`. Ścieżki są
+względne wobec folderu z listą, z separatorem `/` i zachowanymi spacjami oraz znakami Unicode.
+Lista obejmuje pliki paczki z wyjątkiem samej listy. Polecenia PowerShell w `README.txt`
+czytają ją po rozpakowaniu przez `Get-Content -Encoding UTF8` i używają `Get-FileHash -LiteralPath`.
+Zewnętrzny plik `.zip.sha256` zawiera sumę całego archiwum.
+
 Skrypt: `scripts/package-windows.py` (stdlib, Python ≥ 3.10). Wpisy ZIP są posortowane i mają stałe uprawnienia
 oraz znacznik czasu 2000-01-01. Opcjonalne `--package-date RRRR-MM-DD` wpisuje do `README.txt` datę podaną
 przez pakującego. Domyślnie pole daty jest pomijane. Do odtworzenia ZIP-a użyj tych samych wejść i opcji,
