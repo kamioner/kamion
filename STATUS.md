@@ -1938,3 +1938,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wpisano wyniki do obu wierszy B-207, dodano kryterium ochrony kratownic i porównano PNG planu oraz archiwalne kadry B-153 High clear i overcast. CSV odtworzony bajt w bajt.
 - Następny krok. `Get-Content artifacts/codex-b207-s25/pytest.log -Tail 10`, a następnie zapis WYNIKI.md i przekazanie dowodów.
+
+## codex-b207-s25 · przekazanie
+
+- Budżety 77/77. Rozszerzenie GIS 107 PASS, 1 FAIL w bazowym `test_stage_is_opt_in` przez wcześniejsze włączenia torów na pięciu kaflach poza B-207. Kopię WYNIKI.md, tabeli, pomiarów, logu i czterech obejrzanych PNG zapisano pod wspólnym artifacts.
+- Następny krok lidera po publikacji #12. `git diff e02541328..codex-b207-s25`; potem odbiór szwów 07→08 i 08→09 oraz kratownic według `Data/Plans/d67-etap3/PLAN.md`.
