@@ -240,10 +240,16 @@ def test_failed_rollback_retains_backup(tmp_path, monkeypatch):
 
     with monkeypatch.context() as patch:
         patch.setattr(Path, "replace", blocked_zip)
-        with pytest.raises(pw.PackageError, match="rollback incomplete"):
+        with pytest.raises(pw.PackageError, match="rollback incomplete") as error:
             pw.write_package(plan, out, extra)
-    assert (lock / zip_path.name).read_bytes() == old_zip
-    assert not list(out.glob(".pack-*"))
+    stage, = out.glob(".pack-*")
+    backups = stage / "previous"
+    assert str(backups) in str(error.value)
+    assert str(lock) in str(error.value)
+    assert (backups / zip_path.name).read_bytes() == old_zip
+    with pytest.raises(pw.PackageError, match="publication locked"):
+        pw.write_package(plan, out, extra)
+    assert list(out.glob(".pack-*")) == [stage]
 
 
 def test_cli_reports_publication_io_error(tmp_path, capsys):

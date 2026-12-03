@@ -121,6 +121,10 @@ class PackageError(Exception):
         self.code = code
 
 
+class PackageRecoveryError(PackageError):
+    """Keep the staging directory and publication lock for manual recovery."""
+
+
 def is_excluded_dir(name: str) -> bool:
     return any(fnmatch.fnmatchcase(name, g) for g in EXCLUDED_DIR_GLOBS)
 
@@ -551,7 +555,7 @@ def _stage_package(plan: Plan, zip_path: Path, extra: dict[str, bytes], compress
     }
 
 
-def _publish_package(staged: tuple[Path, ...], out_dir: Path, lock: Path) -> None:
+def _publish_package(staged: tuple[Path, ...], out_dir: Path, lock: Path, backups: Path) -> None:
     """Serialize writers for this name and keep the previous files until every replacement succeeds."""
     try:
         lock.mkdir()
@@ -562,7 +566,7 @@ def _publish_package(staged: tuple[Path, ...], out_dir: Path, lock: Path) -> Non
     try:
         for source in staged:
             target = out_dir / source.name
-            backup = lock / target.name
+            backup = backups / target.name
             if target.is_dir():
                 raise IsADirectoryError(f"package output is a directory: {target}")
             try:
@@ -577,32 +581,50 @@ def _publish_package(staged: tuple[Path, ...], out_dir: Path, lock: Path) -> Non
             target = out_dir / source.name
             try:
                 try:
-                    (lock / target.name).replace(target)
+                    (backups / target.name).replace(target)
                 except FileNotFoundError:
                     if not source.exists():  # The staged file moved into place without a predecessor.
                         target.unlink()
             except OSError as e:
                 rollback_errors.append(str(e))
         if rollback_errors:
-            raise PackageError(f"package rollback incomplete; recovery directory {lock}: " + "; ".join(rollback_errors))
+            raise PackageRecoveryError(
+                f"package rollback incomplete; recovery directory {backups} (lock retained at {lock}): "
+                + "; ".join(rollback_errors)
+            )
         keep_backups = False
         raise
     finally:
         if not keep_backups:
-            shutil.rmtree(lock)
+            try:
+                lock.rmdir()
+            except OSError as e:
+                print(f"WARNING: cannot release publication lock {lock}: {e}", file=sys.stderr)
 
 
 def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compresslevel: int = 6) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".pack-", dir=out_dir) as directory:
-        stage = Path(directory)
+    stage = Path(tempfile.mkdtemp(prefix=".pack-", dir=out_dir))
+    keep_stage = False
+    try:
         zip_path = stage / f"{plan.name}.zip"
         manifest_path = stage / f"{plan.name}.json"
         manifest = _stage_package(plan, zip_path, extra, compresslevel)
         manifest_path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        backups = stage / "previous"
+        backups.mkdir()
         _publish_package((zip_path, zip_path.with_suffix(".zip.sha256"), manifest_path),
-                         out_dir, out_dir / f".{plan.name}.publish-lock")
+                         out_dir, out_dir / f".{plan.name}.publish-lock", backups)
         return manifest
+    except PackageRecoveryError:
+        keep_stage = True
+        raise
+    finally:
+        if not keep_stage:
+            try:
+                shutil.rmtree(stage)
+            except OSError as e:
+                print(f"WARNING: cannot clean package staging directory {stage}: {e}", file=sys.stderr)
 
 
 def extras(plan: Plan, notices: str | None = None) -> dict[str, bytes]:

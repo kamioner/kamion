@@ -82,15 +82,21 @@ Burst do `artifacts/win/symbols/` — zrobione w ADR 0276.
 
 Paker przygotowuje ZIP, sumę i manifest w unikalnym katalogu tymczasowym na woluminie docelowym. Po przygotowaniu
 kompletu blokada katalogowa `.<nazwa>.publish-lock` dopuszcza jednego publikującego pod daną nazwą. Równoległe
-wywołanie, które zastanie blokadę, kończy się kodem 2 i można je ponowić. Podczas podmiany blokada przechowuje
-poprzednie pliki przeniesione w obrębie woluminu, dzięki czemu rozmiar istniejącego ZIP-a nie zwiększa kosztu kopii.
-Po błędzie publikacji paker przywraca poprzednie pliki i sprząta pliki tymczasowe. Jeśli także przywrócenie zawiedzie,
-komunikat wskazuje katalog blokady z zachowanymi kopiami do odzyskania.
+wywołanie, które zastanie blokadę, kończy się kodem 2 i można je ponowić. Blokada jest pustym katalogiem.
+Poprzednie pliki są przenoszone do `previous` w unikalnym katalogu `.pack-*` na tym samym woluminie,
+dzięki czemu rozmiar istniejącego ZIP-a nie zwiększa kosztu kopii.
+
+Po podmianie kompletu albo przywróceniu poprzedniego stanu paker zwalnia blokadę przed sprzątaniem `.pack-*`.
+Błąd sprzątania zgłasza ostrzeżenie z lokalizacją pozostałości. Udana publikacja zachowuje kod 0, a po udanym
+przywróceniu CLI zgłasza pierwotny błąd publikacji. W obu przypadkach ponowienie używa nowego katalogu roboczego.
+Gdy przywrócenie zawiedzie, paker zostawia blokadę i katalog z kopiami oraz podaje obie ścieżki w błędzie.
 
 Trzy publiczne ścieżki są podmieniane kolejno. Pobieranie i wysyłkę zestawu należy rozpoczynać po pomyślnym
 zakończeniu pakera. Po wymuszonym zakończeniu procesu lub błędzie przywracania lider ustala, czy publikujący
-jeszcze działa, a następnie sprawdza ZIP i oba metadane. Odzyskuje zachowane pliki z katalogu blokady lub odtwarza
-cały zestaw. Przed ponowieniem przenosi pozostałą blokadę poza katalog publikacji.
+jeszcze działa, a następnie sprawdza ZIP i oba metadane. Odzyskuje zachowane pliki z odpowiedniego katalogu
+`.pack-*/previous` lub odtwarza cały zestaw. Starsza wersja pakera trzymała kopie w katalogu blokady.
+Jeśli pozostała blokada, również po osobnym błędzie jej usunięcia, lider przenosi ją poza katalog publikacji
+po sprawdzeniu stanu zestawu i przed ponowieniem.
 
 ## Otwarte
 - R-P0-2 (właściciel) — bloker publicznego wydania; R-P1-3/4/5 (Unity pakiety, ElevenLabs SFX, Fab EULA) przed sprzedażą.
