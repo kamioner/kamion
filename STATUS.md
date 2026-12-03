@@ -1692,3 +1692,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Rozdzielono cel obrotów ruszania od ograniczenia momentu ASR. Prognoza niskiego skip-shiftu na podjeździe używa prędkości drogowej i odcinka z otwartym sprzęgłem. TRAKT ma osobne tłumienie pochylenia kabiny.
 - Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --only launch_6pct_uphill_comb@laden40 --update-golden --out artifacts/codex-truck-merge-s25/golden`.
+
+- Po poprawce wszystkie bramki scenariuszy przeszły. Jedyna porażka xUnit dotyczyła referencji ruszania 40 t na +6%. Wygenerowano ją runnerem po zaliczeniu 11/11 bramek. Zmiany zaczynają się po zwolnieniu hamulca.
+- Następny krok: `dotnet test -c Release tools/physics-runner/PhysicsRunner.sln`.
