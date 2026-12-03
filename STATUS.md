@@ -1703,3 +1703,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b093-tint-s25 — audyt wejścia
 - B-090 jest w bazie zadania. ADR 0086 rozstrzyga `_Tint`, ADR 0108/0299 rozdzielają mobilny FSR od PC High, ADR 0092 ogranicza korektę cienia do `kp_wall`.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz kontrola A/B offline.
+
+## codex-b093-tint-s25 — próby offline
+- Cztery bramki GIS przez `wgpy.cmd`: 76 testów zaliczonych (73,31 s). Obejrzano arkusze A/B i archiwalne ujęcia High clear/overcast z C i Dojlid.
+- Następny krok: `git diff --check` i przekazanie liderowi skryptu kontroli High, wyników oraz WYNIKI.md.
