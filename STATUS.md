@@ -1780,3 +1780,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - Krok 4. Próba zakresu #12 potwierdziła 68 i 81 kafli. Pytest 159/159 (82 dist, 77 GIS). Odbiór offline zapisany w docs/owner/ODBIOR-12.md, PNG przed i po obejrzane, ZIP-y syntetyczne i WYNIKI.md w katalogu dowodów. Lista redo pusta.
 - Następny krok (lider po integracji, w projekcie buildu): uv run --no-project python -B scripts/build12-scope.py --stage 2 --mode scenes --log <log-buildu> (dla wariantu 68 wybierz --stage 1), następnie uv run --no-project python -B scripts/package-windows.py <katalog-buildu> --dry-run
+
+## codex-b051-s25 · rozpoznanie
+
+- B-051 figuruje jako zrobione. ADR 0196 (`5eb18d59e`, w historii HEAD) rozdzielił Kuronia 2 na halę i pięć `building_part`. Dane wysokości z ADR 0242 i obie korekty B-056 są w gałęzi.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_dojind_0196.py -k kuronia2` oraz cztery bramki budżetowe i przegląd archiwalnych kadrów.
