@@ -561,6 +561,8 @@ namespace Game.World.Import
                 bg = new Color((float)Num(rc[0]), (float)Num(rc[1]), (float)Num(rc[2]));
             }
             var mat = LookDevAssets.WorldMaterial(path, surface, albedo, rough, metal, decal, bg);
+            if (mat.HasProperty("_StreetLampDirect"))
+                mat.SetFloat("_StreetLampDirect", m.Get("street_lamp_direct") == null ? 1f : Mathf.Clamp01((float)Num(m.Get("street_lamp_direct"))));
             // Terrain reads the generator's ground masks from COLOR_0 (forest floor, unmown grass, bare soil).
             if (mat.HasProperty("_GroundMasks")) mat.SetFloat("_GroundMasks", id == "terrain_grass" ? 1f : 0f);
             if (id == "roof_membrane")

@@ -1484,3 +1484,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt ADR 0191/0192 i recenzji s20. Parkowane auta ze świata już korzystają z pul. `TruckExterior` nie ma pętli świateł dodatkowych ani pul. Łukowa latarnia dostała stożek w s20, ale nie odcinają go analityczne pule materiału słupa. Plac ma autorskie łaty behatonu o trzech albedach.
 - Następny krok: `rg -n 'KamionLampPools|UniversalFragmentPBR|decal_yard_patch' game/Assets/_Project tools/worldgen/streetscape`.
+
+- Wpięto analityczne światło dyfuzyjne do `TruckExterior`, ograniczono bezpośrednią odpowiedź specjalnego materiału łuku do 0,25 i zbliżono tony łat do behatonu. Geometria prototypu pozostaje taka sama.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_depot_yard.py tests/gis/test_yard_wear.py`.

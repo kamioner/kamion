@@ -151,6 +151,7 @@ Shader "Kamion/Truck Exterior"
             #define _NORMALMAP 1
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "KamionLampPools.hlsl"
             #include "Assets/_Project/Rendering/Shaders/KamionAtmosphere.hlsl"   // ADR 0080 height haze, Low tone toe, wetness
             #include "KamionVehicleEnv.hlsl"
             #include "KamionToeParity.hlsl"
@@ -639,6 +640,7 @@ Shader "Kamion/Truck Exterior"
                 //   the reverse / fog lenses turned black at dusk (after3); the lens keeps the URP probe reflection.
                 if (glossTrim > 0.001) s.occlusion = m.r * (1.0 - glossTrim);
                 half4 col = UniversalFragmentPBR(input, s);
+                col.rgb += KamionStreetLampDiffuse(input.positionWS, input.normalWS) * s.albedo * (0.96h * (1.0h - s.metallic));
                 if (glossTrim > 0.001)
                 {
                     half3 v = input.viewDirectionWS;

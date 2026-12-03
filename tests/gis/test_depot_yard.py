@@ -20,6 +20,7 @@ from roads import pipeline
 from streetscape import depot_yard as DY
 from streetscape import life_props as LP
 from streetscape import props as PP
+from streetscape.materials import M
 
 WORLD = REPO / "Data" / "raw" / "derived" / REGION_DIR.name / "world"
 
@@ -55,6 +56,10 @@ def test_prototypes():
     for name in ("lamp_arc_9m", "lamp_arc_9m_double"):
         m, l1, col = P[name]
         assert col is not None and m is not l1
+        for mesh in (m, l1):
+            assert set(mesh.prims) == {"concrete_base", "steel_lamp_arc", "luminaire_old", "lamp_glass_sodium"}
+    assert 0 < M["steel_lamp_arc"]["street_lamp_direct"] < 1
+    assert "street_lamp_direct" not in M["steel_galv"]
     base, base1, bcol = LP.barrier_base()
     boom, boom1, _ = LP.barrier_boom()
     assert bcol is not None and LP.BOOM_L == pytest.approx(5.85)

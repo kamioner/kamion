@@ -47,6 +47,7 @@ Shader "Kamion/World Surface"
         _SkyOcc ("Sky occlusion: x down-facing ambient, y horizon reflection (0 = off; ADR 0060)", Vector) = (0, 0, 0, 0)
         _ArchitecturalGlass ("Architectural glass shadow receiver (ADR0098)", Float) = 0
         _Emission ("Emission luminance (cd/m2, linear; street lamp glass)", Color) = (0, 0, 0, 0)
+        _StreetLampDirect ("Direct street-lamp response", Range(0, 1)) = 1
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull (lamp glass: Off - the generator's glass quad faces up)", Float) = 2
         [Toggle] _GroundMasks ("Terrain ground masks from COLOR_0 (R road distance/20 m, G forest floor, B unmown, A bare soil)", Float) = 0
         _FurnitureMap ("Marked fence-board scan (mean 0.5 linear)", 2D) = "grey" {}
@@ -72,7 +73,7 @@ Shader "Kamion/World Surface"
             float4 _GlassColor;
             float4 _Emission;
             float4 _SkyOcc;
-            float _ArchitecturalGlass;
+            float _ArchitecturalGlass, _StreetLampDirect;
             float4 _FurnitureDetail;
         CBUFFER_END
         float _KamionStreetLamps, _KamionLampLights, _KamionExposure;
@@ -439,7 +440,7 @@ Shader "Kamion/World Surface"
                 half3 env = GlossyEnvironmentReflection(R, perceptualRoughness, _Occlusion * giK) * lerp(specColor, grazing.xxx, fresnel) / (r2 + 1.0);
                 env *= 1.0 - _SkyOcc.y * (1.0 - smoothstep(0.05, 0.45, R.y));
                 color += ambient + env;
-                color += KamionLampPoolsLit(i.positionWS, n, V, r, r2, albedo * (1.0 - 0.04), specColor);   // ADR 0062, 0191
+                color += KamionLampPoolsLit(i.positionWS, n, V, r, r2, albedo * (1.0 - 0.04), specColor, _StreetLampDirect);
                 color += _Emission.rgb * (_KamionStreetLamps * _KamionExposure);
 
                 color = KamionMixFog(color, i.fogFactor);
