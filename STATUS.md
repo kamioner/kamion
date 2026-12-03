@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runner .NET kompiluje źródłowy `DrivingActions.cs` z atrapami Input System. Stan bazowy 3/8 PASS. Po ostatnim odłączeniu mapa nadal wyłączona, a zasymulowane późne zakończenie zapisuje oczekującego kandydata. Backspace podczas nasłuchu pada zostawia mapę wyłączoną.
 - Następny krok. Po poprawce uruchomić `dotnet run --project tests/rebinding/RebindingTests.csproj` i porównać liczbę wywołań oraz zapisów.
+
+## codex-b189-s25 · poprawka i test .NET
+
+- Pad anuluje nasłuch po odłączeniu ostatniego urządzenia albo urządzenia aktualnego kandydata. Backspace działa na obu kartach. Mapa wraca do poprzedniego stanu, subskrypcje są odpinane przy każdym zakończeniu, a panel zapisuje po udanym przypisaniu. Runner 8/8 PASS.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
