@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Aktywne lustra przenoszą poprzednią próbkę pozycji o offset przekazany przez `FloatingOrigin.Moved`. Powiązano subskrypcję z cyklem życia komponentu i uzupełniono ADR 0068.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-b177-s25/odbior.ps1` po przygotowaniu próby .NET na źródłach sprzed poprawki i po niej.
+
+## codex-b177-s25 · odbiór i przekazanie
+
+- .NET High, 96 klatek. Rozbieżności postoju po samym rebase 38 → 0, rozbieżności zestawu renderowanych luster 52 → 0. Przemieszczenie i obrót w klatce rebase dezaktywują postój. GIS przez `wgpy.cmd` 77/77. Obejrzano wykres próby i archiwalne PNG High clear/overcast.
+- Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b177-s25 -- game/Assets/_Project/Vehicle/Runtime/RenderTextureMirror.cs docs/adr/0068-mirror-capture-shadow-pass-cost.md STATUS.md`. Przebieg Win64, warunki odbioru i ścieżki dowodów opisano w `artifacts/codex-b177-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
