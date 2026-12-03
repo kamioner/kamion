@@ -53,6 +53,7 @@ param(
     [ValidateRange(1, 20)] [int]$Repeats = 3,
     [ValidateRange(1, 50)] [int]$BaselineEvery = 4,
     [ValidateSet('Low', 'Medium', 'High', 'Ultra')] [string]$Tier = 'Low',
+    [ValidateSet('', 'clear', 'overcast')] [string]$Lighting = '',
     # Frame cap of the runs. 30 = the condition of the gate numbers (B-113). -Uncapped (fps 240) removes the cap so the
     # Mali governor does not stretch the GPU time (ADR 0106 / 0136: use it to rank elements, the cap to check the budget).
     [int]$Fps = 30,
@@ -73,6 +74,8 @@ param(
     [switch]$NoTagCheck,
     # Only rebuild results.csv / summary.csv / REPORT.md of an existing session directory.
     [string]$Report = '',
+    # Optional Python launcher with the perf dependencies already installed (e.g. wgpy.cmd on Windows).
+    [string]$ReportPython = '',
     [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
@@ -83,8 +86,18 @@ function Invoke-Report([string]$dir) {
     $catArg = @()
     if ($Catalog) { $catArg = @('--catalog', $Catalog) }
     # Output goes to the host, not the pipeline: the function must return the exit code only.
-    & uv run --project (Join-Path $RepoRoot 'tools/perf') python -m perfgate.gpuab report $dir @catArg 2>&1 | ForEach-Object { Write-Host $_ }
-    return $LASTEXITCODE
+    if (-not $ReportPython) {
+        & uv run --project (Join-Path $RepoRoot 'tools/perf') python -m perfgate.gpuab report $dir @catArg 2>&1 | ForEach-Object { Write-Host $_ }
+        return $LASTEXITCODE
+    }
+
+    $previousPath = $env:PYTHONPATH
+    try {
+        $paths = @((Join-Path $RepoRoot 'tools/perf/src'), $previousPath) | Where-Object { $_ }
+        $env:PYTHONPATH = $paths -join [IO.Path]::PathSeparator
+        & $ReportPython -m perfgate.gpuab report $dir @catArg 2>&1 | ForEach-Object { Write-Host $_ }
+        return $LASTEXITCODE
+    } finally { $env:PYTHONPATH = $previousPath }
 }
 if ($Report) {
     if (-not (Test-Path $Report)) { Write-Host "no such session: $Report" -ForegroundColor Red; exit 2 }
@@ -102,6 +115,7 @@ if ($BlitAutoApk) {
         throw 'Use the clean -blit0.apk and -blit2.apk pair built from the same commit, with the same build options.'
     }
     $Catalog = Join-Path $RepoRoot 'tools/perf/gpu-ab-blit.json'
+    if (-not $Lighting) { $Lighting = 'clear' }
 }
 if (-not $Catalog) { $Catalog = Join-Path $RepoRoot 'tools/perf/gpu-ab-variants.json' }
 if (-not (Test-Path $Catalog)) { Write-Host "missing catalogue $Catalog" -ForegroundColor Red; exit 2 }
@@ -293,7 +307,8 @@ try {
         if (-not [IO.Path]::IsPathRooted($Apk)) { $Apk = Join-Path $RepoRoot $Apk }
         if (-not (Test-Path $Apk)) { L "-Apk not found: $Apk"; exit 2 }
         $Apk = (Resolve-Path $Apk).Path
-        $meta = (& python (Join-Path $PSScriptRoot 'gate3_meta.py') apk --apk $Apk --repo $RepoRoot) -join "`n" | ConvertFrom-Json
+        $python = if ($ReportPython) { $ReportPython } else { 'python' }
+        $meta = (& $python (Join-Path $PSScriptRoot 'gate3_meta.py') apk --apk $Apk --repo $RepoRoot) -join "`n" | ConvertFrom-Json
         $apkInfo = [ordered]@{ file = $meta.apkFile; sha256 = $meta.apkSha256; builtFromSha = $meta.gitSha; dirty = $meta.dirty; path = $Apk }
         L "installing $($meta.apkFile) sha256 $($meta.apkSha256) built from $($meta.gitSha)$(if ($meta.dirty) { ' (DIRTY - not gate evidence)' })"
         $code = Invoke-Child (Join-Path $PSScriptRoot 'build-android.ps1') @('-Install', '-Serial', $Serial, '-SkipBuild', '-Apk', "`"$Apk`"")
@@ -308,6 +323,7 @@ try {
     $session = [ordered]@{
         schema = 'truck-sim-pl/gpu-ab-session/1'; timestamp = $ts; serial = $Serial; device = $props; tier = $Tier
         fps = $(if ($Uncapped) { 240 } else { $Fps }); fpsLabel = $fpsLabel; mode = $Mode; region = $Region; repeats = $Repeats
+        lighting = $Lighting
         baselineEvery = $BaselineEvery; warmupSeconds = $places[0].warmup; speedKmh = $SpeedKmh; maxBatteryC = $MaxBatteryC
         places = @($places | ForEach-Object id); variants = @($baselineId) + $tests; apk = $apkInfo
         catalog = $Catalog; repoHead = (Get-GitShortSha); plannedRuns = $plan.Count
@@ -354,6 +370,7 @@ try {
             & $Adb -s $Serial logcat -c
             # The variant label is always sent: the game logs "[GPUAB] ... abtag=<id>" and the run is checked against it.
             $kv = @("rq_abtag=$($r.variant)")
+            if ($Lighting) { $kv += "lighting=$Lighting" }
             foreach ($k in $extras.Keys) { $kv += "$k=$($extras[$k])" }
             $dm = @('-Serial', $Serial, '-Launch', '-DurationSeconds', "$($pl.seconds)", '-WarmupSeconds', "$($pl.warmup)", '-Tier', $Tier, '-Scene', 'WorldC')
             if ($Uncapped) { $dm += '-Uncapped' } else { $dm += @('-Fps', "$Fps") }
@@ -412,7 +429,7 @@ try {
 if ($validRuns -gt 0) {
     $rc = Invoke-Report $OutDir
     if ($rc -ne 0) {
-        L "report failed (exit $rc): uv run --project tools/perf python -m perfgate.gpuab report $OutDir"
+        L "report failed (exit $rc): rerun this script with -Report $OutDir and the same Python launcher"
         if ($exit -eq 0) { $exit = $rc }
     }
     else { L "table: $(Join-Path $OutDir 'REPORT.md')" }

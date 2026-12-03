@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Ten sam plan sesji obsługuje parę APK. DryRun dał 16 przebiegów, z A/B i B/A w kolejnych powtórzeniach. Zła para została odrzucona. Domyślna sesja runtime nadal planuje 60 przebiegów. Testy C# skompilowały się offline z 0 błędów i 0 ostrzeżeń (PlayMode z kontraktami typów projektu).
 - Następny krok. `Get-Content artifacts/codex-b113-s25/pytest.log -Tail 30` i dopisać wykonanie P8, RenderDoc i visual-QA do ADR 0241.
+
+## codex-b113-s25 · odbiór offline
+
+- Pytest 96/96 (77 GIS + 19 GPU A/B), ponowny przebieg katalogu GPU 19/19. PowerShell parsuje oba skrypty i odrzuca złą parę oraz `-AndroidBlit` z `-SkipBuild`. `-ReportPython` z `wgpy.cmd` odtworzył raport danych syntetycznych. Obejrzano archiwalne pary ADR 0113 clear i overcast. APK pomiarowe trafiają do `artifacts/apk/blit/`.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b113-s25`, potem według ADR 0241 `pwsh scripts/test.ps1 -Platform EditMode -Filter Game.Tests.AndroidBlitBuildOverrideTests`. B-113 otwarte do P8, pomiaru A16 i przeglądu kadrów. Kafle do odświeżenia: brak.

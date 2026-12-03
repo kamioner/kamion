@@ -14,6 +14,7 @@
 .NOTES
   Exit code 0 = everything requested succeeded. Build log: artifacts/logs/build-<ts>.log.
   APK: artifacts/apk/kamion-<version>-<sha>.apk (+ .sha256). Missing devices are skipped with a warning.
+  -AndroidBlit APKs live under artifacts/apk/blit/ so -SkipBuild never auto-selects an experiment.
   -Regions / -RegionsFile (ADR 0229): region scenes added for this build only (EditorBuildSettings in git unchanged);
   names from game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json; the APK name gets '-regions'.
   A listed region whose scene was not imported fails the build (exit 4 in the log) unless -RegionsAllowMissing.
@@ -43,7 +44,8 @@ if ($AndroidBlit -and $SkipBuild) { throw '-AndroidBlit requires a build. Use -S
 if ($ExtraUnityArgs -contains '-androidBlit') { throw 'Use -AndroidBlit 0 or 2 so the variant has a distinct APK name.' }
 $blitSuffix = if ($AndroidBlit) { "-blit$AndroidBlit" } else { '' }
 $ts = "$(Get-Timestamp)$blitSuffix"
-New-Item -ItemType Directory -Force $LogsDir, (Join-Path $ArtifactsDir 'apk') | Out-Null
+$apkDir = Join-Path $ArtifactsDir $(if ($AndroidBlit) { 'apk/blit' } else { 'apk' })
+New-Item -ItemType Directory -Force $LogsDir, $apkDir | Out-Null
 
 $apkArg = $Apk  # PowerShell names are case-insensitive: $apk below would overwrite the -Apk parameter
 $version = (Select-String -Path "$ProjectPath/ProjectSettings/ProjectSettings.asset" -Pattern '^\s*bundleVersion:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
@@ -63,7 +65,7 @@ if ($RegionsFile) {
     if (-not $rf) { throw "-RegionsFile not found: $RegionsFile (current directory $(Get-Location), repo root $RepoRoot)" }
     $RegionsFile = (Resolve-Path -LiteralPath $rf).Path
 }
-$apk = Join-Path $ArtifactsDir "apk/kamion-$version-$sha$(if ($WorldHigh) { '-high' })$(if ($regionSpec -or $RegionsFile) { '-regions' })$(if ($Development) { '-dev' })$blitSuffix.apk"
+$apk = Join-Path $apkDir "kamion-$version-$sha$(if ($WorldHigh) { '-high' })$(if ($regionSpec -or $RegionsFile) { '-regions' })$(if ($Development) { '-dev' })$blitSuffix.apk"
 
 # ---------------------------------------------------------------- build
 if (-not $SkipBuild) {
