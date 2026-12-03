@@ -1473,3 +1473,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obrazy High LOD0 offline przed i po dla clear i overcast. Sprawdzono zgodność siatek szyb i ram oraz pokrycia czerwonych powierzchni. W harnessie Dojlid ubyły 24 trójkąty na każdy LOD w 4_2. Zaktualizowano sześć sygnatur oraz listę dwóch materiałów w istniejącym teście.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojlidy_0242.py tests/gis/test_dojind_0196.py
+
+- Pierwszy pytest dał 96 passed, 1 skipped i 1 failed. Test ADR 0242 wykazał zbyt mały kontrast ramy i hali (1,22). Skorygowano albedo blachy do kontrastu 1,56 i zachowano próg testu.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b056b-colors-s25/prepare.py po
