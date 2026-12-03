@@ -148,7 +148,7 @@ namespace Game.World.Streaming
         readonly double[] m_Score;      // distance used for ordering (min of point and look-ahead distance)
         readonly double[] m_Dist;       // distance from the vehicle to the tile rectangle
         readonly bool[] m_Wanted;
-        readonly bool[] m_Unavailable;  // tile scene not in this build: never wanted (its seam stays closed)
+        readonly bool[] m_Unavailable;  // additive scene cannot be loaded from the active source
         readonly int[] m_Order;         // candidate indices sorted by score
 
         public int Current { get; private set; } = -1;
@@ -186,9 +186,25 @@ namespace Game.World.Streaming
             Current = tile;
         }
 
-        /// <summary>Marks a tile whose scene is not in the build: never loaded, never counted.</summary>
+        /// <summary>Registers the loaded base scene and records which tiles can be loaded additively.</summary>
+        public void InitResident(int tile, ITileSceneSource source, string contentTier)
+        {
+            InitResident(tile);
+            for (int i = 0; i < Graph.Count; i++)
+                SetUnavailable(i, !source.IsAvailable(Graph.Tiles[i].id, contentTier));
+        }
+
+        /// <summary>Marks whether the additive scene can be loaded, including failures reported by the streamer.</summary>
         public void SetUnavailable(int tile, bool unavailable = true) => m_Unavailable[tile] = unavailable;
         public bool IsUnavailable(int tile) => m_Unavailable[tile];
+
+        /// <summary>Whether the tile is ready now or can be loaded from the active source.</summary>
+        public bool IsTileAvailable(string region)
+        {
+            int tile = Graph.IndexOf(region);
+            return tile >= 0 && (StateOf(tile) == TileState.Ready || !IsUnavailable(tile));
+        }
+
 
         public bool IsResident(int tile) => m_State[tile] != TileState.Unloaded;
 
@@ -284,7 +300,7 @@ namespace Game.World.Streaming
             int m = 0;
             for (int i = 0; i < n; i++)
             {
-                if (!m_Wanted[i] || m_State[i] != TileState.Unloaded) continue;
+                if (!m_Wanted[i] || m_Unavailable[i] || m_State[i] != TileState.Unloaded) continue;
                 int p = m;
                 while (p > 0 && m_Score[m_Order[p - 1]] > m_Score[i]) { m_Order[p] = m_Order[p - 1]; p--; }
                 m_Order[p] = i;

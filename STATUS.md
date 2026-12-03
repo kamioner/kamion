@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-154 jest otwarte. W `NavStreamFollower.CanStartJob` potwierdzono osobne sprawdzanie sceny `_Tile`, również dla załadowanej sceny bazowej. Raport `agy-review-jobs-s25` i HANDOVER nie zawierają odbioru poprawki. Sprawdzono kontrakt streamingu z ADR 0235, 0273, 0302 i projektu ADR przewozów.
 - Następny krok po wdrożeniu. `dotnet test tools/nav-runner --nologo -v minimal --filter FullyQualifiedName~CargoSceneAvailabilityTests`.
+
+## codex-b154-s25 · wspólna bramka scen
+
+- Kwalifikacja oferty i jej ponowna kontrola używają `StreamingPolicy`. Scena bazowa liczy się w stanie Ready. Po wyładowaniu powrót zależy od addytywnej sceny w faktycznie wybranym tierze, a awaria wczytania wyłącza dostępność. Pierwszy odczyt .NET 7/7 na syntetycznych scenach.
+- Następny krok. `dotnet test tools/nav-runner --nologo -v minimal` oraz `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

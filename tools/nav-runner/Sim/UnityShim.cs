@@ -147,6 +147,15 @@ namespace UnityEngine
     }
 }
 
+namespace UnityEngine.SceneManagement
+{
+    public static class SceneUtility
+    {
+        // The offline runner has no Unity build settings. Tests supply the source or its scene lookup.
+        public static int GetBuildIndexByScenePath(string path) => -1;
+    }
+}
+
 namespace UnityEngine.Profiling
 {
     /// <summary>
