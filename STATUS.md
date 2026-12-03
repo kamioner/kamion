@@ -1565,3 +1565,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PcHudGc0244Tests` pod slotem heavy dla pomiaru bazowego.
 - Rozszerzono próbę o licznik bajtów z kontrolną alokacją, żeby rozróżnić wynik zerowy od niedostępnego licznika w Mono.
 - Następny krok: odczytać XML i linie `B-098` z logu bazowego: `rg "B-098" artifacts/codex-b098-hudalloc-s25/before`.
+- Przygotowano pomiar bajtów w samodzielnym playerze Win64 z kontrolnym `GC.Alloc` oraz licznikami dla sześciu stanów HUD-u. Próba offline x64 Mono potwierdza zgodność etykiet i spadek ze 4732 B do 1856 B dla zmienionej treści.
+- Następny krok: `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 before Player`, po zwolnieniu slotu przez import i próbę edytorową.

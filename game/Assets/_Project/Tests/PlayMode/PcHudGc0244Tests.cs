@@ -6,6 +6,7 @@ using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Profiling;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -22,10 +23,18 @@ namespace Game.Tests
         DrivingHud m_Hud;
         RenderTexture m_Mirror;
         GameObject m_Tractor;
+        bool m_Capturing;
 
         [TearDown]
         public void TearDown()
         {
+            if (m_Capturing)
+            {
+                Profiler.enabled = false;
+                Profiler.enableBinaryLog = false;
+                Profiler.logFile = "";
+                m_Capturing = false;
+            }
             if (m_Hud != null) Object.Destroy(m_Hud.gameObject);
             if (m_Mirror != null) { m_Mirror.Release(); Object.Destroy(m_Mirror); }
             if (m_Tractor != null) Object.Destroy(m_Tractor);
@@ -47,10 +56,21 @@ namespace Game.Tests
             System.Action refresh = m_Hud.RefreshNow;
             yield return null;
 
+            string profile = System.Environment.GetEnvironmentVariable("KAMION_HUD_PROFILE");
+            if (!Application.isEditor && !string.IsNullOrEmpty(profile))
+            {
+                Profiler.logFile = profile;
+                Profiler.enableBinaryLog = true;
+                Profiler.enabled = true;
+                m_Capturing = true;
+                yield return null;
+                Profiler.BeginSample("B-098.Control");
+                System.GC.KeepAlive(new byte[64]);
+                Profiler.EndSample();
+                yield return null;
+            }
+
             const int samples = 32;
-            long controlStart = System.GC.GetAllocatedBytesForCurrentThread();
-            System.GC.KeepAlive(new byte[64]);
-            long controlBytes = System.GC.GetAllocatedBytesForCurrentThread() - controlStart;
             foreach (bool visible in new[] { false, true })
             {
                 m_Hud.SetTelemetryVisible(visible);
@@ -59,35 +79,71 @@ namespace Game.Tests
                 refresh();
                 if (visible) StringAssert.Contains("skręt +0,13", label.text);
                 int unchanged = 0, changing = 0, between = 0;
-                long unchangedBytes = 0, changingBytes = 0, betweenBytes = 0;
+                string prefix = visible ? "B-098.On." : "B-098.Off.";
+                System.Action sameSample = Profile(prefix + "Unchanged", refresh);
+                System.Action changeSample = Profile(prefix + "Changing", refresh);
+                System.Action frameSample = Profile(prefix + "Between", refresh);
                 for (int i = 0; i < samples; i++)
                 {
                     nextRefresh.SetValue(m_Hud, 0f);
-                    unchanged += GcAllocCounter.Count(refresh);
-                    between += GcAllocCounter.Count(refresh);
-                    nextRefresh.SetValue(m_Hud, 0f);
-                    long start = System.GC.GetAllocatedBytesForCurrentThread();
-                    refresh();
-                    long end = System.GC.GetAllocatedBytesForCurrentThread();
-                    unchangedBytes += end - start;
-                    refresh();
-                    betweenBytes += System.GC.GetAllocatedBytesForCurrentThread() - end;
+                    unchanged += GcAllocCounter.Count(sameSample);
+                    between += GcAllocCounter.Count(frameSample);
                     tractor.Input.Steer = -tractor.Input.Steer;
                     nextRefresh.SetValue(m_Hud, 0f);
-                    changing += GcAllocCounter.Count(refresh);
-                    tractor.Input.Steer = -tractor.Input.Steer;
-                    nextRefresh.SetValue(m_Hud, 0f);
-                    start = System.GC.GetAllocatedBytesForCurrentThread();
-                    refresh();
-                    changingBytes += System.GC.GetAllocatedBytesForCurrentThread() - start;
+                    changing += GcAllocCounter.Count(changeSample);
                     if (visible) StringAssert.Contains(tractor.Input.Steer < 0 ? "skręt -0,13" : "skręt +0,13", label.text);
                     yield return null;
                 }
                 Debug.Log($"B-098 visible={visible} samples={samples} GC.Alloc unchanged={unchanged} changing={changing} between={between}");
-                Debug.Log($"B-098 visible={visible} samples={samples} bytes unchanged={unchangedBytes} changing={changingBytes} between={betweenBytes} control={controlBytes}");
                 Assert.That(between, Is.Zero);
             }
         }
+
+        static System.Action Profile(string name, System.Action refresh)
+        {
+            var marker = new Unity.Profiling.ProfilerMarker(name);
+            return () =>
+            {
+                using (marker.Auto()) refresh();
+            };
+        }
+
+#if UNITY_EDITOR
+        // Batchmode entry point for the opt-in Win64 test capture.
+        public static void ExportHudProfile()
+        {
+            string path = System.Environment.GetEnvironmentVariable("KAMION_HUD_PROFILE");
+            if (!UnityEditorInternal.ProfilerDriver.LoadProfile(path, false))
+                throw new System.InvalidOperationException("Could not load the HUD capture");
+
+            var samples = new System.Collections.Generic.Dictionary<string, (int count, long bytes)>();
+            for (int frame = UnityEditorInternal.ProfilerDriver.firstFrameIndex; frame <= UnityEditorInternal.ProfilerDriver.lastFrameIndex; frame++)
+            {
+                using var data = UnityEditorInternal.ProfilerDriver.GetRawFrameDataView(frame, 0);
+                if (!data.valid) continue;
+                int alloc = data.GetMarkerId("GC.Alloc");
+                for (int i = 0; i < data.sampleCount; i++)
+                {
+                    string name = data.GetSampleName(i);
+                    if (!name.StartsWith("B-098.", System.StringComparison.Ordinal)) continue;
+                    samples.TryGetValue(name, out var total);
+                    total.count++;
+                    int end = i + data.GetSampleChildrenCountRecursive(i);
+                    while (i < end)
+                    {
+                        if (data.GetSampleMarkerId(++i) == alloc)
+                            total.bytes += data.GetSampleMetadataAsLong(i, 0);
+                    }
+                    samples[name] = total;
+                }
+            }
+            if (!samples.TryGetValue("B-098.Control", out var control) || control.bytes < 64 || samples.Count != 7)
+                throw new System.InvalidOperationException("Incomplete HUD capture or inactive allocation counter");
+            using var output = System.IO.File.CreateText(System.IO.Path.ChangeExtension(path, ".csv"));
+            output.WriteLine("marker,calls,total_bytes");
+            foreach (var sample in samples) output.WriteLine($"{sample.Key},{sample.Value.count},{sample.Value.bytes}");
+        }
+#endif
 
         [UnityTest]
         public IEnumerator DesktopHud_MirrorWindows_500Refreshes_ZeroGcAlloc()
