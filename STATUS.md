@@ -1716,3 +1716,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline gotowy. Pytest 90/90, obejrzane PNG clear/overcast i rzut AD8A. CSV obejmuje 209 stref wejść, w tym B2D9 bez dopasowania w siatce, oraz 98 stref z utwardzeniem blisko stóp stopni. Artefakty WYNIKI.md i UNITY-QA.md zawierają punkty do odbioru.
 - Następny krok dla lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25/UNITY-QA.md`. Redo dotyczy `bialystok-industrial-c`.
+
+## codex-b042-dojlidy-s25
+
+- Audyt wejściowy na ffb2fd3e6 potwierdził rząd latarni Y Kuronii z ADR 0179 w istniejącym eksporcie Dojlid. Warianty wiat losuje reguła 0162, a generator nie emituje progu. P12-072 wymaga sprawdzenia liczby i położenia fizycznych progów osobno od znaków.
+- Następny krok: `Get-Content Data/Regions/bialystok-dojlidy/control_cameras_photo.authored.json` i porównanie pięciu kamer z instancjami oraz źródłami P11/P12.
+
+- Inwentarz potwierdził 23 latarnie Y, 24 wiaty i brak A-11a w 64 zgodnych z manifestem chunkach. Wszystkie 8 pozycji P12-072 leży na północ od granicy regionu. Reguła Dojlid zastępuje jedną wiatę z `shelter=no` przez słupek D-15. Testy wyposażenia wraz z kontrolą płotu: 20/20.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b042-dojlidy-s25/replay-stop.py` i render przed/po.
+
+- Odtworzono pozycję Żurawia/Borsucza NŻ na sieci dróg bez eksportu regionu. Słupek stoi 3,199 m od jezdni. Dodano kamerę `b042_zurawia_borsucza` i zachowano kolejność kotwic detali ulicznych przy zastąpieniu wiaty przez słupek.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_furniture_0162.py tests/gis/test_fab_details.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_pavements_0237.py`.
+
+- Odbiór offline B-042 zakończony. Bramki GIS, wyposażenie, Fab i nawierzchnie: 164/164. Obejrzano pięć par P11 oraz przystanek przed/po w Blenderze clear i overcast. Review niezależny potwierdził czytelność D-15. Osiem pozycji P12-072 jest poza kaflem, sześć punktów OSM w Dojlidach wymaga pomiaru profilu i oznakowania.
+- Następny krok lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b042-dojlidy-s25/UNITY-QA.md`. Redo regionu `bialystok-dojlidy`, bezpośrednia zmiana `5_1`.

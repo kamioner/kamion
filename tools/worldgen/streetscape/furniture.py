@@ -1337,6 +1337,8 @@ def shelter_variant(q, rural=False):
 def misc_points(pl, net, src, origin, report, codes, overrides=None):
     cnt = {}
     rural_shelters = rural_shelters_enabled(overrides)
+    respect_shelter_no = any(o.get("kind") == "bus_stop_rules" and o.get("respect_shelter_no")
+                             for o in overrides or [])
     authored_gates = {int(o["osm_node"]) for o in overrides or [] if o.get("kind") == "open_sliding_gate"}
     # JSON-safe source metadata only. Actual road/whole-footprint validation happens before decal emission.
     report["bus_stop_wear_candidates"] = [
@@ -1345,13 +1347,13 @@ def misc_points(pl, net, src, origin, report, codes, overrides=None):
          "half_m": (src["bbox"][2] - src["bbox"][0]) * .5}
         for nd in src["osm"]["nodes"] if nd["tags"].get("public_transport") == "stop_position"
     ]
-    stops = [np.asarray(nd["geometry"]["coordinates"]) - origin for nd in src["osm"]["nodes"]
+    stops = [(np.asarray(nd["geometry"]["coordinates"]) - origin, nd) for nd in src["osm"]["nodes"]
              if nd["tags"].get("highway") == "bus_stop"]
     for f in src["bdot10k"]["OT_OIKM_P"]:
         q = np.asarray(f["geometry"]["coordinates"]) - origin
-        if all(np.hypot(*(q - s)) > 30 for s in stops):
-            stops.append(q)
-    for q in stops:
+        if all(np.hypot(*(q - s)) > 30 for s, _ in stops):
+            stops.append((q, None))
+    for q, node in stops:
         hit = nearest_chain(net, q, 20.0)
         if not hit:
             continue
@@ -1363,14 +1365,20 @@ def misc_points(pl, net, src, origin, report, codes, overrides=None):
         t, nn = c.line.frame(s)
         p = c.line.offset_point(s, sgn * (hw + max(ext, 2.2) + 1.0))
         proto = shelter_variant(q, rural_shelters)
-        pl.add(proto, p, yaw_of(-nn * sgn), src="bus_stop")
-        cnt[proto] = cnt.get(proto, 0) + 1
+        if respect_shelter_no and node is not None and node["tags"].get("shelter") == "no":
+            # B-042: OSM confirms the stop and explicitly rules out the roof. Keep D-15 facing approaching buses.
+            source = f"bus_stop:osm:node/{node['osm_node']}"
+            codes.update(sign_assembly(pl, p, t * sgn, ["D-15"], source, sidewalk=w > 0.5))
+            report.setdefault("bus_stops_without_shelter", []).append(node["osm_node"])
+        else:
+            # ADR 0162: D-15 is built into the shelter rack.
+            pl.add(proto, p, yaw_of(-nn * sgn), src="bus_stop")
+            cnt[proto] = cnt.get(proto, 0) + 1
         half = (PP.RURAL_SHELTER_HALF_M if proto in PP.RURAL_SHELTERS
                 else PP.SHELTER_MODULES.get(proto, 3) * PP.SHELTER_MODULE_M / 2 + PP.SHELTER_SIDE_OVERHANG_M)
         pb = c.line.offset_point(s + (half + 0.6) * (1 if _h(f"{q[0]:.1f},{q[1]:.1f}:bin") % 2 else -1),
                                  sgn * (hw + max(ext, 2.2) + 0.4))
         pl.add("waste_bin", pb, yaw_of(-nn * sgn), src="bus_stop:bin")
-        # ADR 0162: the D-15 stands on the shelter's own rack (BKM zał. 07c, props.bus_shelter_bkm), no extra post
         cnt["bus_stop"] = cnt.get("bus_stop", 0) + 1
     for nd in src["osm"]["nodes"]:
         t = nd["tags"]
