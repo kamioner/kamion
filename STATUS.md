@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - W §2.5 instrukcji PC dodano trzy ścieżki diagnostyczne. Próba .NET potwierdziła etykiety gazu, D i postojowego dla dwóch remapów, w tym pusty pierwszy slot gazu z działającym drugim slotem w modelu. Rzeczywisty mikser z atrapą wejścia przepuścił jazdę i ponowienie polecenia, a zablokował panel otwarty i próbkę zamknięcia.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem obejrzenie PNG i raport.
+
+## codex-b219-s25 · odbiór i przekazanie
+
+- Odbiór offline zaliczony. Dwa remapy, cztery próbki bramki wejścia, 77/77 testów GIS w 80,73 s. Obejrzano PNG instrukcji przed i po oraz archiwalne PC High clear i overcast. WYNIKI.md i dowody skopiowano do katalogu zadania. Brak kafli do odświeżenia.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b219-s25 -- docs/owner/JAK-GRAC-PC.md docs/owner/BACKLOG-S21.md STATUS.md`, potem próba trzech przypadków w playerze według WYNIKI.md.
