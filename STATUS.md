@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0266, parser, recorder, HANDOVER i raport rundy 10 potwierdzają lukę. W audycie trzy przebiegi po 600 próbek przechodzą kontrolę ważności, w tym zapis z rozpiętością 9,983 s i zapis z luką 74,917 s.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py -k coverage` po przygotowaniu przypadków pełnego, uciętego i poszatkowanego CSV.
+
+## codex-b224-s25 · próba przed poprawką
+
+- Trzy syntetyczne CSV mają po 900 wierszy danych, w tym 600 po rozgrzewce. Stary CLI zaakceptował oba wadliwe wejścia, a pełny zapis wolnych klatek poprawnie otrzymał FAIL budżetu. Regresja wykazała 2 błędy i 1 poprawny wynik.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests` po dodaniu walidacji czasu i ciągłości.
