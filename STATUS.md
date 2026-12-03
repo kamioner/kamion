@@ -1923,3 +1923,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Liczba wpisów 193 → 213, wszystkie wcześniejsze wiersze zachowane. Budżety GIS 77/77. Dodatkowe testy 33 PASS, 1 FAIL w historycznym wzorcu tekstur ADR 0281 (brakuje field_bale_atlas). Zawężono B-207/B-209/B-211 po sprawdzeniu dowodów i potwierdzono stary bbox mozaiki ORTO. Raport i dowody w artifacts/codex-backlog-r9-s25, brak kafli do odświeżenia po audycie.
 - Następny krok lidera po publikacji #12. `git diff bcf9690c5..codex-backlog-r9-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Unity opisano w WYNIKI.md.
+
+## codex-b205-s25
+- Krok 1. Audyt B-205 w backlogu, ADR 0281, HANDOVER i raportach. ADR nadal ma status Proposed, mimo scalenia #155 w `bbfe256a0`. Raport #160 dowodzi pomiaru prototypu K3b, a HANDOVER podaje decyzję warunkową.
+- Następny krok: `git log --oneline -G 'clip_by_rect|cut_of|static_u|ray.intersection' -- tools/worldgen/streetscape/plots.py`
