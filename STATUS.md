@@ -1818,3 +1818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `c584bd190`. Przeczytano zasady, aktualny backlog, raporty poprzednich rund i wpisy s25 w HANDOVER. B-120–B-133 są zajęte, więc nowe ID zaczynają się od B-134. W głównym katalogu dowodów odnaleziono 342 raporty s25.
 - Następny krok. `git log --first-parent --oneline -70` i porównanie ustaleń raportów z bieżącym kodem oraz stanem odbioru.
+
+## codex-backlog-r6-s25 · backlog i odbiór offline
+
+- Dodano B-134–B-153 oraz TOP-20 z kryteriami CLI. Uaktualniono 20 istniejących statusów. Testy budżetowe GIS 77/77. Obejrzano archiwalne pary High clear i overcast dla P11-063 i naczepy, zbliżenie tarcz Low oraz maskę wycieraczek.
+- Następny krok lidera po publikacji #12. `git diff c584bd190..codex-backlog-r6-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Firmowe dane buildu pozostają bez zmian. Kroki integracyjne i dowody w `artifacts/codex-backlog-r6-s25/WYNIKI.md`.
