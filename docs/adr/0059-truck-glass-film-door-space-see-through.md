@@ -1,7 +1,5 @@
 # ADR 0059: szyby TRAKT — film wycieraczek od zewnętrznej strony, szyba drzwi we własnej przestrzeni, dalsza szyba z zewnątrz (r7 N-16, N-3, N-8, D31)
 
-**B-063.** Na nowszych kadrach DrivingLab High z odbioru `codex-cab-critic2-s25` nadal widać jasny prostokąt przeciwległego okna. Oba warianty shadera stosują maskę otwartego prześwitu do światła przechodzącego i do światła dodawanego przez daleką szybę. Materiały drzwi używają wartości 0,16 (WORKING_VALUE). Maska działa tylko na wewnętrznej stronie szyby widocznej z kamery zewnętrznej. Odbiór porównuje `truck-34` i `cab-driver` na PC Low i High.
-
 Status: przyjęty (rendering-perf), 2026-11-10. Źródło: `docs/reports/visual/REVIEW-2026-11-10-r7.md` §10–§14 (pkt 4 i 8),
 `REVIEW-2026-11-10-r8.md` §8 (nowa miara N-16). Uzupełnia ADR 0045, 0048, 0056. Dowody: `artifacts/glass-r8/`
 (edytor, WorldC, Low/High × overcast/lowsun/dusk; telefon NIE mierzony).
@@ -99,3 +97,7 @@ z obu stron. Absorpcja, Fresnel, odbicie kabiny, opcjonalna tekstura brudu i atm
 Bez nowych materiałów, wariantów lub zmian generatora. Raport i ograniczenia dowodu:
 `docs/reports/cab-haze-cli-s24.md`. Obejrzano wejściowe PNG; wynik po poprawce i kompilacja shadera wymagają
 weryfikacji w buildzie (w tej sesji zakaz uruchamiania Unity i buildów).
+
+## B-063 — przeciwległa szyba widziana przez kabinę
+
+Na aktualnym zestawie w DrivingLab nadal był widoczny jasny prostokąt przeciwległego okna. Oba warianty shadera stosują maskę otwartego prześwitu do światła przechodzącego i do światła dodawanego przez daleką szybę. Materiały drzwi używają wartości 0,16 (WORKING_VALUE). Maska działa tylko na wewnętrznej stronie szyby widocznej z kamery zewnętrznej. Na PC High i Low wartość kanału G w środku okna spadła z 97 do 78 przy `clear` i z 86 do 66 przy `overcast`. W sąsiedniej próbce kabiny wartości wynoszą odpowiednio 59 oraz 49 na High i 47 na Low. W pogodzie `overcast` nadal można rozpoznać przyciemniony obrys okna. Pozycje próbek i porównania `truck-34` oraz `cab-driver` są w `artifacts/codex-b063-lamps-s25/WYNIKI.md`.

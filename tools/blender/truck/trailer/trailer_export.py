@@ -337,8 +337,7 @@ def unwrap_atlases(pieces):
         # lathe UVs of the wheel rim / tyre (cylindrical_atlas): they lay at the atlas origin under chassis islands
         # (red rims, review s23 P1). Margin: 4 px of the High atlas (the old 0.004 / 0.007 was never applied; at
         # 0.004 the thin islands - straps, nuts, rails - are mostly margin: Metal 308 -> 151 px/m).
-        # B-063: contrasting tape, lenses and dark carriers need two texels of padding at Low.
-        # Keep the original density for the other slots, where we did not see colour bleed.
+        # B-063: give contrasting tape, lenses and dark carriers two texels of padding at Low.
         margin_px = 8 if slot in ("Trim", "Lights") else PACK_MARGIN_PX
         margin = margin_px / ATLAS_RES[slot]
         bpy.ops.uv.select_all(action="SELECT")

@@ -1580,3 +1580,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py -- --manifest artifacts/codex-b063-lamps-s25/repack-trailer/trailer_manifest.json
 - Krok 11. Pierwszy EditMode dał 28 niepowodzeń sondy GPU przez zastaną względną ścieżkę KamionLampPools.hlsl po relokacji shadera testowego. Poprawiono przepisywanie ścieżki w TruckPaintProbe. Pierwsze 32 kadry PO zachowano osobno do porównania atlasów.
 - Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'LampRegulationTests|TruckLampEncodingTests|TruckLampLensTests|TruckRegulationLampTests|NightTruck0297Tests'
+- Krok 12. Po poprawce sondy wszystkie 74 EditMode przeszły, w tym odczyt GPU i test ramki. PC High/Low potwierdziły G środka okna 97 → 78 clear oraz 86 → 66 overcast. Uzupełniono ADR 0059 i 0181. Slot po testach zwolniony.
+- Następny krok: Get-Content artifacts/codex-b063-lamps-s25/trailer-repack.log -Tail 12
