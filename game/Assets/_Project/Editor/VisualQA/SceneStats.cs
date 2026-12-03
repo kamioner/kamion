@@ -40,10 +40,10 @@ namespace Game.Editor.VisualQA
             long tris = 0;
             foreach (var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
             {
-                if (!r.enabled || !r.gameObject.activeInHierarchy) continue;
+                if (!r.enabled || !r.gameObject.activeInHierarchy || r.forceRenderingOff) continue;
                 if (inLodGroup.Contains(r) && !selected.Contains(r)) continue;
                 if ((cam.cullingMask & (1 << r.gameObject.layer)) == 0) continue;
-                if (Game.World.PlotViewCull.HiddenFor(cam, r)) continue;   // ADR 0124: house plots beyond 70 m in mirror cameras
+                if (Game.World.PlotViewCull.HiddenFor(cam, r)) continue;   // ADR 0124: house plots outside their extra-view range
                 var mf = r.GetComponent<MeshFilter>();
                 if (mf == null || mf.sharedMesh == null) continue;
                 var b = r.bounds;

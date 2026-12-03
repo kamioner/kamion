@@ -50,19 +50,11 @@ namespace Game.Editor.VisualQA
                     {
                         mirror.RenderNow(); mirror.RenderNow();
                         // Capture regular estimates while the actual mirror culling and LOD bias are in force.
-                        // SceneStats does not inspect forceRenderingOff, so mask those renderers for the estimate only.
                         string estimate = "UNVERIFIED";
                         void CaptureBudget(UnityEngine.Rendering.ScriptableRenderContext context, Camera camera)
                         {
                             if (camera != mirror.GetComponent<Camera>()) return;
-                            var hidden = UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)
-                                .Where(r => r.forceRenderingOff && r.enabled).ToArray();
-                            try
-                            {
-                                foreach (var renderer in hidden) renderer.enabled = false;
-                                estimate = SceneStats.Estimate(camera, 0f, 1, mirror.name);
-                            }
-                            finally { foreach (var renderer in hidden) renderer.enabled = true; }
+                            estimate = SceneStats.Estimate(camera, 0f, 1, mirror.name);
                         }
                         UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering += CaptureBudget;
                         try { mirror.RenderNow(); }

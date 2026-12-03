@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -24,14 +26,12 @@ namespace Game.World
         /// <summary>Editor / profiler switch: false = plots drawn in extra views as in the main view (ADR 0114 behaviour).</summary>
         public static bool Enabled = true;
 
-        static PlotViewCull s_Active;
-        bool[] m_Off = new bool[0];
-        bool m_Dirty;
+        static readonly HashSet<PlotViewCull> s_Active = new();
+        readonly List<Renderer> m_Off = new();
 
         void OnEnable()
         {
-            s_Active = this;
-            if (m_Off.Length != renderers.Length) m_Off = new bool[renderers.Length];
+            s_Active.Add(this);
             RenderPipelineManager.beginCameraRendering += OnBegin;
             RenderPipelineManager.endCameraRendering += OnEnd;
         }
@@ -41,44 +41,51 @@ namespace Game.World
             RenderPipelineManager.beginCameraRendering -= OnBegin;
             RenderPipelineManager.endCameraRendering -= OnEnd;
             Restore();
-            if (s_Active == this) s_Active = null;
+            s_Active.Remove(this);
         }
 
-        /// <summary>True when <paramref name="r"/> is a plot node this component hides for <paramref name="cam"/> (also used
-        /// by the editor's draw estimate, which does not render).</summary>
+        /// <summary>True when any active region culls this plot node for the given camera.</summary>
         public static bool HiddenFor(Camera cam, Renderer r)
         {
-            var a = s_Active != null ? s_Active : FindAnyObjectByType<PlotViewCull>();
-            if (!Enabled || a == null || cam == null || r == null || !cam.TryGetComponent(out IExtraViewCamera _)) return false;
-            if (System.Array.IndexOf(a.renderers, r) < 0) return false;
-            float range = a.extraViewRangeM;
-            return r.bounds.SqrDistance(cam.transform.position) > range * range;
+            if (r == null || !UsesPlotCull(cam)) return false;
+            Vector3 position = cam.transform.position;
+            foreach (var root in s_Active)
+            {
+                float range = root.extraViewRangeM;
+                if (Array.IndexOf(root.renderers, r) >= 0 && IsOutOfRange(r, position, range * range))
+                    return true;
+            }
+            return false;
         }
+
+        static bool UsesPlotCull(Camera cam) => Enabled && cam != null && cam.TryGetComponent(out IExtraViewCamera _);
+
+        static bool IsOutOfRange(Renderer r, Vector3 position, float rangeSquared) =>
+            r.bounds.SqrDistance(position) > rangeSquared;
 
         void OnBegin(ScriptableRenderContext ctx, Camera cam)
         {
-            if (m_Dirty) Restore();
-            if (!Enabled || !cam.TryGetComponent(out IExtraViewCamera _)) return;
-            Vector3 p = cam.transform.position;
-            float r2 = extraViewRangeM * extraViewRangeM;
-            for (int i = 0; i < renderers.Length; i++)
+            Restore();
+            if (!UsesPlotCull(cam)) return;
+            // The scene builder can assign renderers after OnEnable. Reserve space once for this array size.
+            if (m_Off.Capacity < renderers.Length) m_Off.Capacity = renderers.Length;
+            Vector3 position = cam.transform.position;
+            float rangeSquared = extraViewRangeM * extraViewRangeM;
+            foreach (var r in renderers)
             {
-                var r = renderers[i];
-                if (r == null || r.forceRenderingOff) continue;
-                if (r.bounds.SqrDistance(p) > r2) { r.forceRenderingOff = true; m_Off[i] = true; m_Dirty = true; }
+                if (r == null || r.forceRenderingOff || !IsOutOfRange(r, position, rangeSquared)) continue;
+                m_Off.Add(r);
+                r.forceRenderingOff = true;
             }
         }
 
-        void OnEnd(ScriptableRenderContext ctx, Camera cam)
-        {
-            if (m_Dirty) Restore();
-        }
+        void OnEnd(ScriptableRenderContext ctx, Camera cam) => Restore();
 
         void Restore()
         {
-            for (int i = 0; i < m_Off.Length && i < renderers.Length; i++)
-                if (m_Off[i]) { if (renderers[i] != null) renderers[i].forceRenderingOff = false; m_Off[i] = false; }
-            m_Dirty = false;
+            foreach (var r in m_Off)
+                if (r != null) r.forceRenderingOff = false;
+            m_Off.Clear();
         }
     }
 }
