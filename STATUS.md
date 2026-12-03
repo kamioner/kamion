@@ -1721,3 +1721,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zebrano raporty 15 wskazanych pozycji i potwierdzono ich scalenia na lokalnym `main` (`213b49da8`). B-078 wymaga odczytu razem z późniejszym odbiorem B-070, a B-038 wymaga importu scen zamiast eksportu worldgen.
 - Następny krok: `git diff --stat 3f82eb7df..main -- docs/adr tools/worldgen game/Assets` i aktualizacja statusów oraz kolejki rundy 4 na podstawie raportów.
+
+- Zaktualizowano 15 wskazanych i 5 zaległych statusów, dodano TOP-15, decyzje i zakres redo. Bilans 99 wpisów: 42 zrobione, 33 czeka na redo lub import, 23 częściowe, 1 decyzja.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
