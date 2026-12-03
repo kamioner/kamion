@@ -1,4 +1,4 @@
-"""B-020: the narrower red refuge and the seats of its existing street furniture."""
+"""B-020: the surveyed EC refuge, crossings and attached street furniture."""
 
 from types import SimpleNamespace
 
@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from shapely.geometry import LineString, Point, Polygon
 
-from roads import consistency, gores, meshing, pipeline
+from roads import consistency, gores, meshing, pipeline, standards
 from streetscape import furniture, gate3_landmarks, materials
 
 
@@ -17,13 +17,13 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
     assert not overrides["ec-access-plantings"].get("islands")
     outline = Polygon(spec["polygon_en"])
     assert outline.is_valid
-    # Same cross-section in the old High GLB and in the authored ring, perpendicular to
-    # the east edge of the old island. Preserve the opposite edge near the D-6 post.
-    section = LineString([(528.0, -751.0), (547.0, -761.05)])
+    # Ortho transect through the cycle crossing, between its two lowered kerbs.
+    section = LineString([(531.13, -748.29), (540.85, -753.64)])
     old_outline = Polygon([(531.5, -755.27), (534.81, -746.46), (537.68, -740.18), (538.37, -739.31),
                            (539.2, -739.08), (540.03, -739.34), (545.12, -741.89), (535.87, -759.29),
                            (531.72, -756.87), (531.42, -756.1)])
-    assert old_outline.intersection(section).length - outline.intersection(section).length == pytest.approx(1.5, abs=0.25)
+    assert outline.intersection(section).length == pytest.approx(3.1, abs=0.3)
+    assert outline.area < old_outline.area
 
     surface = spec["surface"]
     assert surface == "sidewalk_paving_red"
@@ -40,8 +40,9 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
         def z(self, p, *args, **kwargs):
             return 139.0
 
-    carriage = old_outline.buffer(10)
-    monkeypatch.setattr(gores, "carriageway_union", lambda *_: carriage.difference(old_outline))
+    gap = outline.buffer(1)
+    carriage = gap.buffer(10)
+    monkeypatch.setattr(gores, "carriageway_union", lambda *_: carriage.difference(gap))
     monkeypatch.setattr(gores, "_ChainSurface", FlatRoad)
     monkeypatch.setattr(gores, "_MeshSurface", FlatRoad)
     net = SimpleNamespace(chains=[])
@@ -51,13 +52,25 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
     assert not plan.overrides_stale
     asphalt = next(g for g in plan.gores if g.why == "override:ec-refuge-roadbed")
     assert asphalt.built
-    assert old_outline.difference(asphalt.poly).area < 0.1
+    assert gap.difference(asphalt.poly).area < 0.1
     island, = plan.islands
     assert island.built
-    paving = next(p for p in buf.parts if p.mat == surface)
-    collider = next(p for p in buf.parts if p.mat == "collision_paving")
-    assert np.array_equal(paving.V, collider.V)
-    assert np.array_equal(paving.T, collider.T)
+    paving = [p for p in buf.parts if p.mat == surface]
+    colliders = [p for p in buf.parts if p.mat == "collision_paving"]
+    assert len(paving) == len(colliders) == 5
+    for visual, collider in zip(paving, colliders):
+        assert np.array_equal(visual.V, collider.V)
+        assert np.array_equal(visual.T, collider.T)
+    drop = island.kerb_drop
+    assert island.top_z(drop.center) == pytest.approx(139.02)
+    assert island.top_z([539.1, -741.6]) == pytest.approx(139.0 + standards.KERB_HEIGHT)
+    face = next(p for p in buf.parts if p.mat == "curb_concrete")
+    kerb = next(p for p in buf.parts if p.mat == "collision_curb")
+    assert np.array_equal(face.V, kerb.V)
+    assert np.array_equal(face.T, kerb.T)
+    lowered = np.isclose(island.ring_top, 139.02)
+    assert np.any(lowered & (island.ring[:, 0] < drop.center[0]))
+    assert np.any(lowered & (island.ring[:, 0] > drop.center[0]))
 
     props = [o for o in overrides.values() if o["id"].startswith("ec-island-")]
     assert len(props) == 5
@@ -76,3 +89,25 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
     assert [lamp["e"], lamp["n"]] == overrides["ec-island-lamp"]["at_en"]
     assert lamp["z"] == pytest.approx(island.top_z([lamp["e"], lamp["n"]]))
     assert consistency.SurfaceIndex(buf.parts).classify([[lamp["e"], lamp["n"], lamp["z"]]])[0] == "sidewalk"
+
+
+def test_y_row_has_two_heads_per_column_and_a_single_mounted_sign_stack():
+    rows = [o for o in pipeline.load_overrides("bialystok-industrial-c") if o["id"].startswith("ec-access-y-")]
+    pl = furniture.Placer(lambda e, n: np.full_like(e, 139.0))
+    pl.add("lamp_10m", (563, -749), 0.0, src="rule:approach")
+    pl.add("lamp_10m", (580, -742), 0.0, src="rule:other-road")
+    rep = gate3_landmarks.build(pl, None, {"nodes": []}, rows, (0, 0), {}, {})
+    assert not rep["stale"]
+    assert len(rep["lamps"]) == 3
+    assert sum(o["rule_lamps_removed"] for o in rep["lamps"]) == 1
+    assert any(p["src"] == "rule:other-road" for p in pl.items)
+    assert {o["proto"] for o in rep["lamps"]} == {"lamp_double_10m"}
+    row_xy = np.array([o["at"] for o in rep["lamps"]])
+    assert np.linalg.norm(np.diff(row_xy, axis=0), axis=1) == pytest.approx([29.5, 30.2], abs=0.1)
+    sign, = rep["signs"]
+    assert sign["faces"] == ["D-3", "D-6"]
+    first = next(p for p in pl.items if p["src"] == "override:ec-access-y-1")
+    plate = next(p for p in pl.items if p["p"] == sign["proto"])
+    assert [first[k] for k in ("e", "n", "z")] == [plate[k] for k in ("e", "n", "z")]
+    *_, collision = gate3_landmarks.prototypes()[sign["proto"]]
+    assert collision is None

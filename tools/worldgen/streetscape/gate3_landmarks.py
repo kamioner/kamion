@@ -22,7 +22,8 @@ must recognise the route). Everything is data in Data/Regions/<id>/overrides.yam
                       or `photo` (ADR 0172: other open photos, "commons:<id>").
                       Parts can override `width_m` (preserves aspect ratio), `gap_above_m`, `confidence`.
                       `rear_frame` adds folded edges and post clamps. A `mount_lamp` id and signed
-                      `mount_offset_m` attach a street-name plate from the lamp axis along the plate line.
+                      `mount_offset_m` attach a street-name plate beside the shaft, or a stack directly in front
+                      of the shaft when the offset is zero.
 
   kind: gate3_signal  traffic signals that the junction rule does not produce (ADR 0161: the rule skips ring arms, so
                       the signalised approaches inside the Rondo Putry ring had none). Existing prototypes only
@@ -346,13 +347,14 @@ def assembly_mesh(parts, post="galv", lower=2.0, *, mount_offset=None, rear_fram
     top = z
     r = S.SIGN_POST_D / 2
     mounted = mount_offset is not None
-    if mounted:
-        if len(cells) != 1 or cells[0][0] != "street_name" or not math.isfinite(mount_offset) or mount_offset == 0:
-            raise ValueError("lamp mount requires one street_name face and a finite nonzero mount_offset_m")
+    side_mounted = mounted and mount_offset != 0
+    if side_mounted:
+        if len(cells) != 1 or cells[0][0] != "street_name" or not math.isfinite(mount_offset):
+            raise ValueError("side lamp mount requires one street_name face and a finite mount_offset_m")
         plate_x = mount_offset + math.copysign(cells[0][1] / 2, mount_offset)
     else:
         plate_x = 0.0
-    yf = 0.015 if mounted else r + 0.012 + 0.025
+    yf = 0.015 if side_mounted else (0.13 if mounted else r + 0.012 + 0.025)
     yb = yf - 0.025
     out = []
     # U-4a trades two sides of the short post for rounded corners on the face and back (ADR 0125's 40-tri budget).
@@ -360,11 +362,15 @@ def assembly_mesh(parts, post="galv", lower=2.0, *, mount_offset=None, rear_fram
     for seg in post_segments:
         m = PP.Mesh()
         pm = PP.Mesh()
-        if mounted:
+        if side_mounted:
             (_, _, h, _, _), zc = centres[0]
             reach = mount_offset + math.copysign(0.03, mount_offset)
             for z_arm in (zc - 0.30 * h, zc + 0.30 * h):
                 pm.box("p", [reach / 2, yb, z_arm], abs(reach) / 2, 0.015, 0.012)
+        elif mounted:
+            for (_, _, h, _, _), zc in centres:
+                for dz in (-0.22 * h, 0.22 * h):
+                    pm.box("p", [0.0, yb / 2, zc + dz], 0.055, yb / 2, 0.016)
         else:
             wide = max((c[1] for c in cells if c[0] in TWO_POSTS), default=0.0)
             for xp in ((-0.3 * wide, 0.3 * wide) if wide else (0.0,)):
@@ -562,12 +568,22 @@ def _lamps(pl, overrides, rep, carriage, islands):
             PROTOS[proto] = PP.lamp(d["h"], d["bracket"], footing=False, base_radius=0.105)
         z = pl.add(proto, q, PP_yaw(arm), z=isl.top_z(q) if isl is not None else None, src=f"override:{o['id']}")
         item = placed[o["id"]] = pl.items[-1]
+        replace_radius = float(o.get("replace_rule_within_m", 0))
+        removed = 0
+        if replace_radius > 0:
+            count = len(pl.items)
+            pl.items[:] = [it for it in pl.items if not (
+                it["p"].startswith("lamp_") and it["src"].startswith("rule:")
+                and math.hypot(it["e"] - item["e"], it["n"] - item["n"]) < replace_radius)]
+            removed = count - len(pl.items)
         if isl is not None:
             if not hasattr(pl, "on_authored_island"):
                 pl.on_authored_island = set()
             pl.on_authored_island.add((round(item["e"], 2), round(item["n"], 2)))
         rep.setdefault("lamps", []).append({"id": o["id"], "proto": proto, "at": [round(item[k], 1) for k in ("e", "n")],
-                                            "z": round(float(z), 2), "snapped_m": round(math.hypot(
+                                            "z": round(float(z), 2),
+                                            **({"rule_lamps_removed": removed} if replace_radius else {}),
+                                            "snapped_m": round(math.hypot(
                                                 item["e"] - p[0], item["n"] - p[1]), 2)})
     return placed
 

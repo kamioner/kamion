@@ -1531,3 +1531,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Na nakładce WMS azyl jest krótszy od dotychczasowego obrysu, a przy południowej części ma przesunięcie na wschód. Wyznaczono położenie przejść i rozpoznano pierwsze trzy słupy Y po południowej stronie jezdni pod wiaduktem.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b020b-island-s25/survey.py after
+
+- Krok 3. Zapisano obrys 59,54 m², profile obu jezdni, rampy w siatkach wizualnych i kolizji oraz trzy latarnie Y z zestawem D-3/D-6. Nakładka po zmianie potwierdza lepsze dopasowanie przy przejściach. Przebieg w pamięci sprawdzi ciągłość podbudowy i znaki B-022.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b020b-island-s25/export_offline.py before after

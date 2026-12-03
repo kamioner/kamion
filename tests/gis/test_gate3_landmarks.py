@@ -142,6 +142,10 @@ def test_every_gate3_sign_is_placed(qa):
     if "diagrams_replaced" not in qa["furniture"].get("roundabout_signs", {}):
         pytest.skip("world not rebuilt with ADR 0236 (four E-15 gate3_sign overrides added)")
     ids = {o["id"] for o in pipeline.load_overrides("bialystok-industrial-c") if o.get("kind") == "gate3_sign"}
+    roads = json.loads((REGION_DIR / "generated" / "roads_qa.json").read_text(encoding="utf-8"))
+    islands = roads.get("gores", {}).get("islands", [])
+    if not any(i["id"] == "ec-refuge" and "kerb_drop_m" in i for i in islands):
+        ids.remove("ec-access-y-crossing-signs")    # the archived world predates the new EC approach
     stale = {x.split(":")[0] for x in rep["stale"]}
     # ADR 0128: the kerbed nose at the northern slip of Rondo Bieżeństwa is an authored traffic island now, D-3 / D-6
     # stand on it (was: carriageway, stale); nothing may be stale.
