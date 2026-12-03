@@ -211,12 +211,22 @@ namespace Game.UI.Navigation
             return -1;
         }
 
-        /// <summary>Sets the current leg (tile the GPS measures in). Legs before it are not shown any more.</summary>
+        /// <summary>
+        /// Matches the tile from the last known leg onward, including that leg after a detour.
+        /// If all occurrences are earlier, use the first one, as when starting without progress.
+        /// Off the corridor, keep the last known leg as the start of the displayed route.
+        /// </summary>
         public void SetCurrent(string regionId)
         {
             if (Current >= 0 && Legs[Current].RegionId == regionId) return;
-            Current = m_From + 1 < Legs.Length && Legs[m_From + 1].RegionId == regionId
-                ? m_From + 1 : IndexOf(regionId);
+            for (int i = m_From; i < Legs.Length; i++)
+            {
+                if (Legs[i].RegionId != regionId) continue;
+                Current = m_From = i;
+                return;
+            }
+
+            Current = IndexOf(regionId);
             if (Current >= 0) m_From = Current;
         }
 

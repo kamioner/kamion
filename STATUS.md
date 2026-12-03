@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Osiem syntetycznych prób `SetCurrent` i `Compose`: 6 zaliczonych, 2 odtwarzają wybór indeksu 1 po objeździe. Powrót na drugą wizytę B wydłuża resztę do 380 m zamiast 180 m. Przy pominięciu jednego odcinka kandydat w przyszłości daje 480 m zamiast 180 m.
 - Następny krok. Po zmianie selektora uruchomić `dotnet test tools/nav-runner/Tests/Tests.csproj --nologo --logger 'console;verbosity=detailed'`.
+
+## codex-b157-s25 · wybór wystąpienia kafla
+
+- `SetCurrent` szuka od ostatniego znanego indeksu włącznie. Gdy wszystkie wystąpienia są przed nim, nadal bierze pierwsze. `Compose` zachowuje resztę trasy poza korytarzem. ADR 0302 i oba wpisy B-157 opisują kontrakt i wynik.
+- .NET 152/152, w tym B-157 8/8. Następny krok. `Get-Content artifacts/codex-b157-s25/pytest-gis.txt` po zakończeniu pytest, porównać schematy offline z logami i zweryfikować kopie dowodów.
