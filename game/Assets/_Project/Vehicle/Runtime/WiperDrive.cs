@@ -18,11 +18,12 @@ namespace Game.Vehicle.Runtime
         public float Phase { get; private set; }
         public int Starts { get; private set; }
         public int Parks { get; private set; }
-        public float SecondsSincePark { get; private set; } = float.PositiveInfinity;
+        public float SecondsSincePark => (float)m_SecondsSincePark;
         public float PreviousCycleSeconds { get; private set; }
 
         WiperMode m_CycleMode;
-        float m_Elapsed, m_Wait;
+        double m_Elapsed, m_Wait;
+        double m_SecondsSincePark = double.PositiveInfinity;
         bool m_Moving;
 
         public void CycleMode() => Mode = (WiperMode)(((int)Mode + 1) % 4);
@@ -34,40 +35,52 @@ namespace Game.Vehicle.Runtime
 
         public void Step(float dt)
         {
-            if (dt <= 0f) return;
-            SecondsSincePark += dt;
-            if (m_Moving)
+            if (!(dt > 0f) || float.IsInfinity(dt)) return;
+
+            // Apply the selected mode at the start of the interval when parked.
+            // Consume any time past a park contact or dwell in the following state.
+            double remaining = dt;
+            m_SecondsSincePark += remaining;
+            while (true)
             {
-                m_Elapsed += dt;
-                if (m_Elapsed < CycleSeconds)
+                if (!m_Moving)
                 {
-                    Phase = m_Elapsed / CycleSeconds;
+                    if (Mode == WiperMode.Intermittent && m_Wait > 0.0)
+                    {
+                        if (remaining < m_Wait)
+                        {
+                            m_Wait -= remaining;
+                            return;
+                        }
+                        remaining -= m_Wait;
+                    }
+
+                    m_Wait = 0.0;
+                    if (Mode == WiperMode.Off) return;
+                    m_CycleMode = Mode;
+                    CycleSeconds = Mode == WiperMode.Fast ? FastSeconds : SlowSeconds;
+                    m_Moving = true;
+                    m_Elapsed = 0.0;
+                    Starts++;
+                }
+
+                double untilPark = CycleSeconds - m_Elapsed;
+                if (remaining < untilPark)
+                {
+                    m_Elapsed += remaining;
+                    Phase = (float)(m_Elapsed / CycleSeconds);
                     return;
                 }
+
+                remaining -= untilPark;
                 m_Moving = false;
                 Phase = 0f;
                 Parks++;
                 PreviousCycleSeconds = CycleSeconds;
-                SecondsSincePark = m_Elapsed - CycleSeconds;
+                m_SecondsSincePark = remaining;
                 if (Mode == WiperMode.Intermittent && m_CycleMode == Mode)
-                {
-                    m_Wait = IntermittentPause - SecondsSincePark;
-                    return;
-                }
+                    m_Wait = IntermittentPause;
             }
-            else if (Mode == WiperMode.Intermittent && m_Wait > 0f)
-            {
-                m_Wait -= dt;
-                if (m_Wait > 0f) return;
-            }
-
-            m_Wait = 0f;
-            if (Mode == WiperMode.Off) return;
-            m_CycleMode = Mode;
-            CycleSeconds = Mode == WiperMode.Fast ? FastSeconds : SlowSeconds;
-            m_Moving = true;
-            m_Elapsed = 0f;
-            Starts++;
         }
     }
 }

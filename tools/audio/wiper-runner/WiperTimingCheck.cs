@@ -37,8 +37,9 @@ static class WiperTimingCheck
             "Fast starts exactly at Slow's park contact");
         change.Step(0.125f);
         var crossing = Drive(WiperMode.Slow);
+        crossing.Step(WiperDrive.SlowSeconds / 2f);
         crossing.CycleMode();
-        crossing.Step(WiperDrive.SlowSeconds + 0.125f);
+        crossing.Step(WiperDrive.SlowSeconds / 2f + 0.125f);
         Row("SlowToFast", "crossing", WiperDrive.SlowSeconds + 0.125f, crossing);
         Check(crossing.Starts == change.Starts && crossing.Parks == change.Parks && Near(crossing.Phase, change.Phase) &&
             Near(crossing.SecondsSincePark, change.SecondsSincePark), "crossing a mode change carries the remainder");

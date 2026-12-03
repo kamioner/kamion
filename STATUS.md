@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba .NET z kodem produkcyjnym zakończyła się oczekiwanym `FAIL` (17 asercji). Dane z krokiem inicjalnym, pojedynczym krokiem i zmianą trybu zapisano do `timing-before.csv` i `timing-before.log`.
 - Następny krok. Poprawić integrację czasu w `WiperDrive.Step`, potem wykonać `dotnet run --project tools/audio/wiper-runner -- --check-timing`.
+
+## codex-b181-s25 · korekta zegara
+
+- `WiperDrive.Step` rozlicza cały dodatni krok w suwie, przerwie i postoju. Przy 12 s wszystkie trzy podziały mają zgodny wynik Slow (10/9) i Fast (15/14). Próba .NET oraz dotychczasowy eksport zdarzeń przeszły.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
