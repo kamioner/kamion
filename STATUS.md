@@ -1449,3 +1449,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Krok 4. Weryfikacja końcowa przez wgpy.cmd: 78/78. Pomiar A/B: partery 11/161 → 0/161, budynki z zasłoniętym otworem 49 → 13, identyczny SHA-256 siatek, LOD0 952 518 i LOD1 99 267 trójkątów po obu stronach. Obejrzano PNG Blender clear/overcast przed i po. Raport i kamera kontrolna w artifacts/codex-b035b-floors-s25.
 - Następny krok dla lidera po fali 20: git merge --no-ff codex-b035b-floors-s25. Pod slotem heavy odtworzyć tylko bialystok-industrial-c i wykonać High clear/overcast według WYNIKI.md.
+
+## B-056 · audyt źródeł
+ADR 0242 zamyka wysokości NMPT. Okna `frontage`, linia, daszek i kalibracja kadru nadal wymagają pracy. P11-005 dostępne lokalnie.
+Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 299`.
