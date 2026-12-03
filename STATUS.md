@@ -1838,3 +1838,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `load_run` odrzuca wadliwy `frame_ms` oraz niepoprawne lub cofające się `t_s` przed rozgrzewką i statystykami. CLI zwraca 2 z numerem wiersza i kolumną. Równe `t_s` pozostają dopuszczalne z uwagi na zapis F4.
 - Jeden przebieg offline zaliczył 146 testów (69 pcperf i 77 GIS). Następny krok po przygotowaniu dowodów. `Get-Content artifacts/codex-b148-s25/WYNIKI.md`.
+
+## codex-b148-s25 · przekazanie
+
+- Obejrzano PNG przed i po. Poprawna próbka z niedostępnymi licznikami nadal ma 666 klatek po rozgrzewce, p50/p95/p99 po 15 ms oraz `INCOMPLETE` z kodem 0. Dowody i raport są w `artifacts/codex-b148-s25/`. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b148-s25`. Kontrolny pomiar High/60 na playerze Windows opisano w WYNIKI.md.
