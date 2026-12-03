@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `50d38a12b`. HANDOVER i raport rundy 10 potwierdzają zlecenie. Wcześniejszy audyt odporności startu ma testy migracji, ale arkusz trzech startów #12 pozostaje do przygotowania.
 - Następny krok. `rg -n 'ResolveSpawn|SpawnPref|ApplyAtStartup|ChooseTrip' game/Assets/_Project` i spisanie trzech przypadków z rozdzieleniem danych PC, PlayerPrefs i argumentów.
+
+## codex-b214-s25 · arkusz odbioru
+
+- Dodano tabelę pierwszeństwa i trzy próby A/B/C. Odbiór #12 odsyła do arkusza, a oba wiersze backlogu wskazują stan offline i otwartą próbę playera.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_postbuild_windows.py` i przegląd archiwalnych PNG Boot.
