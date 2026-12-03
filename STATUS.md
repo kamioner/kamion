@@ -1863,3 +1863,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - W próbie P2 liczba wpisów 1 → 0. Na DK65 w `knyszyn` i `knyszyn-w` 0 → 0. W Krypnie `dw671-tykocin-03` 15 → 14, a `dw671-tykocin-04` 2 → 2. Zmiany w propozycjach DW671 są do odrębnego odbioru przed zapisem.
 - Następny krok. `Get-Content artifacts/codex-b137fix-s25/pytest.log -Tail 10`, zapisać końcowy raport i kontrolę dla lidera.
+
+## codex-b137fix-s25 · odbiór offline
+
+- 160/160 testów w 225,18 s, wszystkie cztery wymagane zestawy budżetowe zielone. Obejrzano PNG próby ORTO i porównania Krypna. Raport i dowody w `artifacts/codex-b137fix-s25/`.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b137fix-s25`, odświeżenie `knyszyn` i `knyszyn-w` oraz odbiór High clear/overcast według WYNIKI.md.
