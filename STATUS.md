@@ -1581,3 +1581,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja odtwarza 3 przypadki montażu z trójkątów istniejącego eksportu i 2 kombinacje lic taxi. Wynik 5/5. Przejrzano plansze porównawcze oraz zakres korekty przy nachyleniu tarczy.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_signs_b027.py tests/gis/test_signs_pl_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` — powtórzyć bramkę po poprawkach i zapisać raport.
+
+- Odbiór offline B-027: 255 testów zaliczonych, 1 pominięty, cztery bramki budżetowe zielone. Izolowany eksport D-19 potwierdził oba materiały i 64/32 tris; raport, CSV i obejrzane PNG przekazano w artifacts/codex-b027-signs-s25.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b027-signs-s25`, potem redo bialystok-industrial-c i kontrola PC High clear/overcast według WYNIKI.md.
