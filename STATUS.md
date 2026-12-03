@@ -1818,3 +1818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0241 i PR #111 dostarczyły przełączniki runtime oraz raport A/B. W HANDOVER, kodzie i lokalnych raportach nie znaleziono zamknięcia P1/P8 ani werdyktu RenderDoc. Optymalizacje lasu i szyby z ADR 0106/0113/0136 są już w projekcie.
 - Następny krok. `Get-Content game/Assets/_Project/Editor/Build/BuildCommands.cs, scripts/build-android.ps1` i dodać przełącznik blitu ograniczony do czasu budowania APK.
+
+## codex-b113-s25 · warianty APK
+
+- Dodano budowanie `-AndroidBlit 0|2` z osobnymi nazwami plików i przywracaniem ustawienia po buildzie. `ProjectSetup.ApplyAll` rejestruje dotychczasową bazę Always. Dodano przypadki EditMode i PlayMode.
+- Następny krok. `Get-Content scripts/gpu-ab-a16.ps1` i rozszerzyć plan sesji o przeplataną parę APK.
