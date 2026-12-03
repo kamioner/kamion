@@ -1998,3 +1998,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0270, 0328 i 0329, HANDOVER oraz raporty nie wykazują wcześniejszego odbioru B-232. W bazie `NavVoicePlayer.Step` tłumi miks przy UI 0 tak samo jak przy UI dodatnim. Zakres rundy 10 obejmuje audyt offline z porównaniem obwiedni.
 - Następny krok. `dotnet run --project artifacts/codex-b232-s25/proba/Proba.csproj -- artifacts/codex-b232-s25`
+
+## codex-b232-s25 · próba .NET
+
+- Skompilowano rzeczywiste klasy odtwarzacza i miksu z atrapami odtwarzania i banku. Próba potwierdza identyczny ducking przy UI 0% i 50%, zwolnienie po wyłączeniu GPS i krótki spadek przy brakującym klipie. Dowody CSV w artifacts/codex-b232-s25.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
