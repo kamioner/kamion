@@ -78,10 +78,15 @@ def test_dojlidy_buildings_after_overrides():
     fc = json.loads((DOJ / "buildings.geojson").read_text(encoding="utf-8"))
     blds = {b["id"]: b for b in BM.load(fc, (780043.0, 590079.0), _ov(DOJ))}
     hall, wing, k3 = blds[ROSTI], blds["override:rosti-west-wing"], blds["override:kuronia3-office-block"]
-    # the main hall keeps the BDOT10k id (one piece) and both sets (0179 colour entry + 0185 cladding entry)
-    assert not [i for i in blds if i.startswith(ROSTI + "#cut")]
+    # B-044: the northern hall keeps the BDOT10k id; the detached older roof keeps the LoD1 height.
+    older_roof = blds[ROSTI + "#cut1"]
+    link = blds["override:rosti-south-link"]
+    assert hall["poly"].intersection(link["poly"]).is_empty and older_roof["poly"].intersection(link["poly"]).is_empty
+    assert BM.roof_height(older_roof, 152.06) == pytest.approx(18.92)
+    assert 152.06 + BM.roof_height(link, 152.06) - 0.30 == pytest.approx(165.08)
     assert hall["ovr"] == {"wall_material": "hall_wall_smooth", "hall_bands": False, "hall_windows": False,
-                           "hall_sign": False, "hall_plinth_z": 152.9}      # ADR 0242: 16.9 withdrawn (NMPT = LoD1)
+                           "hall_sign": False, "hall_plinth_z": 153.45, "hall_trim_m": 0.12,
+                           "hall_panel_courses": 16, "downpipes": False, "hall_louvres": False}
     assert hall["poly"].intersection(wing["poly"]).area < 0.5
     assert wing["poly"].area == pytest.approx(3234, rel=0.02) and wing["typ"] == "hall"
     # wing roof 5.7 m under the hall roof (ADR 0242, GUGiK NMPT: LoD1 base 152.06 + 18.92 LoD1 / + 13.2)
@@ -94,10 +99,38 @@ def test_dojlidy_buildings_after_overrides():
     assert BM.storey_plan("office", 15.4, k3["props"])[0] == 3                         # ADR 0242: storeys_fixed
     from streetscape import frontage as FR
     rules = FR.facade_rules(k3["ovr"]["facades"], k3["ovr"]["wall_material"])
-    assert [r["windows"] for r in rules] == ["ribbon", "blank"]
-    assert FR.facade_rule(rules, [-1.0, 0.0], 12.6)["windows"] == "blank"              # west gable
+    west = FR.facade_rule(rules, [-1.0, 0.0], 12.6)
+    assert west["glazed_frontage"] and not west["door"]                              # B-043: west end
     assert FR.facade_rule(rules, [0.0, -1.0], 46.8)["windows"] == "ribbon"             # long south wall
     assert FR.facade_rule(rules, [0.0, 1.0], 5.6)["windows"] == "blank"
+
+
+def test_rosti_cladding_courses_and_trim_in_both_lods():
+    from types import SimpleNamespace
+    import numpy as np
+    from streetscape import buildings_mesh as BM, materials as MT
+
+    fc = json.loads((DOJ / "buildings.geojson").read_text(encoding="utf-8"))
+    hall = next(b for b in BM.load(fc, (780043.0, 590079.0), _ov(DOJ)) if b["id"] == ROSTI)
+    assert len(hall["gates"]) == 2  # both north-wall gates still snap after the footprint cut
+    meshes = {}
+
+    def add(layer, mat, vertices, uv, tris, **kw):
+        if mat == "hall_wall_smooth":
+            meshes[layer] = (vertices, uv, kw["COL"])
+
+    hf = SimpleNamespace(sample=lambda e, n: np.full_like(e, 152.6))
+    BM.build(SimpleNamespace(add=add), [hall], hf, hf.sample, None, None, {}, sign_out=[])
+    assert MT.M["hall_wall_smooth"]["facade_tint"]
+    for lod in ("buildings", "buildings_low"):
+        vertices, uv, colors = meshes[lod]
+        fascia = colors[:, 3] == 1
+        assert vertices[fascia, 2].min() == pytest.approx(170.86)
+        assert vertices[fascia, 2].max() == pytest.approx(170.98)
+        assert all(colors[fascia, 0] == 0.45)
+        assert vertices[~fascia, 2].min() == pytest.approx(153.45)
+        assert uv[~fascia, 1].min() == pytest.approx(0)
+        assert uv[~fascia, 1].max() == pytest.approx(16 * 1.15)
 
 
 def test_materials_and_sets():

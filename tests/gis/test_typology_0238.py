@@ -320,7 +320,7 @@ def test_industrial_hall_openings_fit_the_wall_and_follow_its_grade():
 SUBTYPES = {
     "bialystok-industrial-c": {"biurowiec": 67, "dom": 270, "gospodarczy": 121, "hala": 78, "kamienica": 1,
                                "pawilon": 43, "wiata": 14, "wielka_plyta": 50},
-    "bialystok-dojlidy": {"biurowiec": 90, "dom": 172, "gospodarczy": 76, "hala": 41, "pawilon": 21, "wiata": 3,
+    "bialystok-dojlidy": {"biurowiec": 90, "dom": 172, "gospodarczy": 76, "hala": 43, "pawilon": 21, "wiata": 3,
                           "wielka_plyta": 12},
 }
 
@@ -339,7 +339,8 @@ def test_subtype_distribution_of_the_regions(rid):
     qa = json.loads((REPO / "Data" / "Regions" / rid / "generated" / "streetscape_qa.json").read_text(encoding="utf-8"))
     old = dict(qa["buildings"]["typologies"])
     hero = old.pop("hero_asset", 0)
-    assert sum(cls.values()) == sum(old.values()) + hero
+    expected_gap = {0, 2} if rid == "bialystok-dojlidy" else {0}  # B-044 adds two parts before the next tile build
+    assert sum(cls.values()) - (sum(old.values()) + hero) in expected_gap
     assert {k: cls[k] for k in ("block", "house", "office", "roof")} == {k: old[k] for k in ("block", "house", "office", "roof")}
 
 
@@ -386,6 +387,8 @@ def test_authored_and_untouched_buildings_are_bit_identical(budget):
     their triangle counts (only the hashed wall colour may differ)."""
     # B-011 updates only the C per-building signatures of AF04, AFD2 and B52F
     # after removing automatic boarding. The regional and camera ceilings still use the old counts.
+    # Dojlidy B-043/B-044: typology_budget.py on the merged generator refreshes the K3 and three hall signatures.
+    # The existing regional and camera ceilings still apply.
     rid, base, res, _ = budget
     _, blds = _load(rid)
     seen = set()

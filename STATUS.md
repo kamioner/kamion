@@ -1479,3 +1479,48 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Końcowy pytest przez wgpy.cmd: 97 passed, 1 skipped (lokalny brak wygenerowanej tekstury z testu ADR 0196). Obejrzano końcowe pary Blender clear i overcast. Udział jasnego tynku w widocznej okładzinie w tym kadrze wzrósł z 32,4% do 37,8%. Raport i dowody zapisano w artifacts/codex-b056b-colors-s25.
 - Następny krok dla lidera po fali 20: git merge --no-ff codex-b056b-colors-s25. Pod slotem heavy odtworzyć bialystok-dojlidy (chunk 4_2) i sprawdzić WorldC_High według WYNIKI.md.
+
+## Dojlidy · integracja B-044 i B-043
+
+- Stan wyjściowy main d5e99ad4a. Zapisano eksporty obu budynków do porównania w Blenderze oraz pomiar wejściowy typologii Dojlid.
+- Następny krok: git merge --no-ff codex-b044-rosti-s25
+
+## codex-b044-rosti-s25
+- Krok 1. Audyt ADR 0179/0185/0196/0242 i kodu Dojlid. Okładzina i wyłączenie okienek są wdrożone. Recenzja 0185 opisuje czarną obróbkę jako wadę renderu. Południowy uskok wymaga pomiaru NMPT.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/dsm_roof_levels.py --region bialystok-dojlidy --bbox-en 600 205 755 395 --cache artifacts/codex-b044-rosti-s25/nmpt.asc
+- Krok 2. Zestawiono zdjęcie P11-094 (Rakoon, CC0) z raportem i siatką NMPT 0,5 m. Południowy łącznik ma medianę NMPT 165,08 m. Zapisano bazową siatkę samych brył z generatora na NMT, 9232 / 1714 trójkątów LOD0 / LOD1.
+- Następny krok: wdrożyć opt-in w generatorze i uruchomić cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b044-rosti-s25/export.py after
+- Krok 3. Wdrożono podział bryły, cokół, wspólną obróbkę obu LOD-ów i wyrównanie 16 pasów. Pomiar siatek A/B na NMT: 9232 → 7732 oraz 1714 → 1468 trójkątów, 12/6 materiałów po obu stronach. Harness poniżej starych limitów we wszystkich kamerach. Uaktualniono wyłącznie trzy sygnatury hali w testach.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojbld_0185.py tests/gis/test_dojlidy_0242.py tests/gis/test_dojind_0196.py
+- Krok 4. Pierwsze rendery pokazały zbędne kratki przy narożniku. Wyłączono je dla głównej hali, ograniczono maskę przyciemnienia do obróbki. Siatki 9232 → 7582 / 1714 → 1468 trójkątów. W teście budżetowym kamera P11-094 pozostaje 1746 / 392 trójkąty poniżej limitów dla budynków.
+- Następny krok: blender -b --factory-startup --threads 12 --python-exit-code 1 --python artifacts/codex-b044-rosti-s25/render.py
+- Krok 5. Końcowy pytest GIS przez wgpy.cmd: 104 zaliczone, 1 pominięty z powodu lokalnego braku gotowej mapy parapet_runoff. Obejrzano osiem PNG Blender High clear/overcast przed i po. Raport i dowody w artifacts/codex-b044-rosti-s25.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b044-rosti-s25. Pod slotem heavy przebudować bialystok-dojlidy (hala w 5_3, 6_2, 6_3), zaimportować i odtworzyć visual-qa High clear/overcast zgodnie z WYNIKI.md.
+
+- Scalono B-044, zachowując regułę main dla profilowanych rur spustowych. Baseline Dojlid do przeliczenia po drugim scaleniu.
+- Następny krok: git merge --no-ff codex-b043-k3-s25
+
+## codex-b043-k3-s25
+- Krok 1. Audyt 0179/0185/0242 i kodu na fb624f4bb potwierdza istniejące kasety oraz ślepy szczyt. CC0 P11-001 pokazuje zachodnie krótkie pasma i pion klatki.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/typology_budget.py --region bialystok-dojlidy --out artifacts/codex-b043-k3-s25/budget-before.json
+
+- Krok 2. Zapisano zachodni szczyt jako regułę per elewacja z dwiema wstęgami, trzema polami szybu i płaskimi podziałami w LOD1. Pomiar izolowanej bryły: 1123 → 963 oraz 163 → 153 trójkątów. Kadr kontrolny kuronia3_west w danych autorskich.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/typology_budget.py --region bialystok-dojlidy --baseline artifacts/codex-b043-k3-s25/budget-before.json --out artifacts/codex-b043-k3-s25/budget-after.json
+
+- Krok 3. Zbliżenie P11-001 pozwoliło skorygować pasma do czterech pól i odtworzyć podział w górze klatki. Ostateczna izolowana siatka: LOD0 1123 → 999, LOD1 163 → 157. Podpis K3 uaktualniono bez zmiany limitów ADR 0238.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojlidy_0242.py tests/gis/test_dojbld_0185.py
+
+- Krok 4. Pytest 92/92 i 46/46. Obejrzano PNG Blender clear/overcast przed i po dla P11-001 i kuronia3_west, w tym LOD1 szczytu. Dojlidy do redo: tylko chunki 5_1 i 5_2. WYNIKI.md i dowody skopiowane do artifacts/codex-b043-k3-s25 w repo głównym.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b043-k3-s25. Pod slotem heavy odtworzyć bialystok-dojlidy i odebrać High clear/overcast zgodnie z WYNIKI.md.
+
+- Połączono B-043 z B-044 oraz z zachowaniem wnęk, balustrad i kamery B-056. Zachodni szczyt otrzymuje osobne przeszklenie, a pozostałe reguły mogą dalej korzystać z frontu budynku.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/typology_budget.py --region bialystok-dojlidy --baseline artifacts/codex-dojlidy-merge-s25/budget-before.json --out artifacts/codex-dojlidy-merge-s25/budget-after.json
+
+- Harness typologii na scalonym kodzie zmierzył Dojlidy 494 832 → 493 108 (LOD0) i 67 073 → 66 821 (LOD1). Zmieniono tylko cztery zmierzone sygnatury hali i K3. Wszystkie kamery mieszczą się w dotychczasowych limitach.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojbld_0185.py tests/gis/test_dojlidy_0242.py tests/gis/test_dojind_0196.py
+
+- Pytest obu gałęzi, dodatkowe regresje elewacji/kamer, B-035, B-047 i cztery bramki budżetowe: 155 zaliczonych, 1 pominięty (brak lokalnej wygenerowanej mapy parapet_runoff).
+- Następny krok: blender -b --factory-startup --threads 12 --python-exit-code 1 --python artifacts/codex-dojlidy-merge-s25/rosti/render.py
+
+- Obejrzano 7 plansz Blender High/LOD0 clear i overcast, detale oraz LOD1 K3. Niezależny przegląd: PASS offline; P2 w URP do odbioru to ciemniejsza szyba LOD1 i subtelne fugi hali pod chmurami.
+- Następny krok dla lidera: git merge --no-ff codex-dojlidy-merge-s25. Potem na swoim checkoutcie odtworzyć Dojlidy i odebrać kamery w Unity High zgodnie z raportem WYNIKI.md.
