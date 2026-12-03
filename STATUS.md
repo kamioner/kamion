@@ -1518,3 +1518,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Harness typologii na scalonym kodzie zmierzył Dojlidy 494 832 → 493 108 (LOD0) i 67 073 → 66 821 (LOD1). Zmieniono tylko cztery zmierzone sygnatury hali i K3. Wszystkie kamery mieszczą się w dotychczasowych limitach.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojbld_0185.py tests/gis/test_dojlidy_0242.py tests/gis/test_dojind_0196.py
+
+- Pytest obu gałęzi, dodatkowe regresje elewacji/kamer, B-035, B-047 i cztery bramki budżetowe: 155 zaliczonych, 1 pominięty (brak lokalnej wygenerowanej mapy parapet_runoff).
+- Następny krok: blender -b --factory-startup --threads 12 --python-exit-code 1 --python artifacts/codex-dojlidy-merge-s25/rosti/render.py
