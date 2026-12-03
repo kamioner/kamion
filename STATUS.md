@@ -1901,3 +1901,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/blender/test_cab_export.py` (próby na kopii manifestu).
 - Regresje. Sześć prób na kopiach manifestu w Blenderze (6/6) i cztery wymagane pliki testów GIS (77/77). Kontrakt i pochodzenie artefaktów opisano w dokumentacji A6 i LICENSES.
 - Następny krok: `Get-Content artifacts/codex-b180-s25/proby-po.txt` i porównanie tych samych wejść z bazowym walidatorem; zapis i obejrzenie PNG przed/po.
+- Odbiór offline. Stary walidator dopuścił 6/6 prób. Nowy poprawnie dopuścił 2/6 wejść i odrzucił 4/6. Podmiana bajtów RGBA pod kanoniczną nazwą przechodzi i jest opisana jako `UNVERIFIED`. Obejrzano obie plansze PNG. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py`; następnie plan Unity pod slotem heavy z `artifacts/codex-b180-s25/WYNIKI.md`.
