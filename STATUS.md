@@ -1780,3 +1780,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Planer waży odcinki długością KRTG i proporcją geometryczną. Heurystyka uwzględnia węzły i koszt końcówki. Porównanie 36 tras wykazało zgodne krawędzie i długości. Dodano regresje wyboru trasy, błędnych długości i obu kierunków.
 - Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` oraz cztery bramki GIS przez `wgpy.cmd`.
+
+- Odbiór offline B-100. xUnit 129/129, GIS 77/77. A* i wyszukiwanie bez heurystyki dały identyczne koszty 36/36 tras. Obejrzano PNG G22. Maksymalna różnica czasu 1,072 s przy identycznej polilinii.
+- Następny krok lidera po fali 20 i integracji B-101. `git merge --no-ff codex-b100-cost-s25`, potem `dotnet test -c Release tools/nav-runner/NavRunner.sln` i kontrola High według `artifacts/codex-b100-cost-s25/WYNIKI.md`. B-100 nie wymaga redo kafli.
