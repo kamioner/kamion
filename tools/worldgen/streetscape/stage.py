@@ -511,7 +511,9 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     # forest HLOD cells (canopy + edge walls) replacing far stands
     no_forest = shapely.union_all([roads_poly, bpoly] + [p["poly"] for p in paved] + [s_["poly"] for s_ in sites]).buffer(2.5)
     half = w.region["bbox"]["width_m"] / 2
-    hlod = FH.build(trees, forest_mix, no_forest, zground, half, vrep, chm=chm, crown_bands=crown_bands)
+    match_wall_height = any(o.get("kind") == "forest_hlod_match_wall_height" for o in overrides)
+    hlod = FH.build(trees, forest_mix, no_forest, zground, half, vrep, chm=chm, crown_bands=crown_bands,
+                    match_wall_height=match_wall_height)
     log("forest hlod", vrep["forest_hlod"])
     col = VG.ground_masks(src, origin, hf, dist, forests, forest_cleared, report=vrep)
     col = PLT.lawn_mask(col, plots["lawns"], hf, PV.rasterize_polys)     # no grit strip around the lawns (ADR 0114)
