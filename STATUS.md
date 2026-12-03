@@ -1909,3 +1909,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - PlotViewCull rejestruje wszystkie aktywne rooty i współdzieli regułę odległości z estymatorem. SceneStats respektuje forceRenderingOff, a CabMirrorAudit korzysta z tego bez zmiany renderer.enabled. Przywracane są dokładnie renderery przełączone przez callback.
 - Sonda .NET po zmianie zgodna w 16/16 próbach kamer. Przypisanie rendererów po OnEnable i przywrócenie przy wyłączeniu w trakcie renderowania również przeszły.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b176-s25 · odbiór i przekazanie
+
+- .NET 16/16 zgodności i PASS późnego przypisania. GIS 77/77 (79,23 s). Obejrzano PNG przed/po z sondy oraz archiwalne referencje High clear i overcast. Raport i dowody skopiowane do wspólnego artifacts/codex-b176-s25 z kontrolą SHA-256. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b176-s25`. Sceny High z dwoma rootami, kontrolę głównej i lustra oraz visual-QA clear/overcast opisano w WYNIKI.md.
