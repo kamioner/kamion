@@ -1928,3 +1928,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `e02541328`. Workflow zbiera `tests/gis`. Raport rundy 9 potwierdza brak `field_bale_atlas` we wzorcu ADR 0281. W HANDOVER i raportach nie znaleziono wdrożonej bramki B-201.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/tests/test_determinism_0173.py tools/worldgen/tests/test_perf_0281.py tools/worldgen/tests/test_profile_build_world.py`.
+
+## codex-b201-s25 · bramka worldgen
+
+- Przed zmianą GIS zebrał 4263 testy i 0 z trzech wskazanych modułów. Osobny przebieg dał 19 PASS i 1 FAIL (brak atlasu we wzorcu). Dodano job `worldgen-tests`, jawny atlas i dwie syntetyczne tekstury w katalogu pytest.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/tests/test_determinism_0173.py tools/worldgen/tests/test_perf_0281.py tools/worldgen/tests/test_profile_build_world.py` przed i po kontrolowanym usunięciu atlasu z eksportu.

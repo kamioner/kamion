@@ -1,7 +1,7 @@
 """ADR 0281: build_world speed-ups that must not change a byte of the output (K1b, K1c, K2, K4a, K5).
 
 Each test pins the equivalence the change relies on; the whole-build proof (sha256 of every output file before /
-after on the same synthetic-NMT input) is in docs/adr/0281-build-world-perf-no-byte-change.md.
+after on the same synthetic-NMT input) is in docs/adr/0281-build-world-perf-bez-zmiany-bajtow.md.
 
     uv run --project tools/worldgen python -m pytest tools/worldgen/tests/test_perf_0281.py -q
 """
@@ -15,6 +15,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 import shapely
+from PIL import Image
 
 WG = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WG))
@@ -153,8 +154,19 @@ def test_build_meshes_fills_nan_grid_once(monkeypatch):
 
 
 # ------------------------------------------------------------------------------------------- K5
-def test_textures_cached_and_equal_to_the_single_literal():
+def test_textures_cached_and_equal_to_the_single_literal(tmp_path, monkeypatch):
     from streetscape import export as EX
+    from streetscape.field_bales import atlas_image
+
+    # Keep the two disk reads in the test without relying on LFS objects in CI.
+    texture_dir = tmp_path / "textures"
+    texture_dir.mkdir()
+    steel = EX.SG.png_bytes(Image.new("RGB", (1, 1), (64, 64, 64)))
+    alpha = EX.SG.png_bytes(Image.new("RGBA", (1, 1), (255, 255, 255, 128)))
+    (texture_dir / "viaduct_steel.png").write_bytes(steel)
+    (texture_dir / "fire_station_alpha.png").write_bytes(alpha)
+    monkeypatch.setattr(EX, "ART", tmp_path)
+
     a = EX.textures()
     b = EX.textures()
     assert a is not b and list(a) == list(b) and all(a[k] is b[k] for k in a if k not in ("viaduct_steel",
@@ -164,11 +176,12 @@ def test_textures_cached_and_equal_to_the_single_literal():
            "plate_back": EX.SG.png_bytes(EX.SG.plate_back()), "car_dirt": EX.SG.png_bytes(EX.car_dirt_png()),
            "car_plates": EX.SG.png_bytes(EX.LC.plate_atlas()),
            "car_tyre": EX.SG.png_bytes(EX.LC.tyre_texture()),
-           "viaduct_steel": (EX.ART / "textures" / "viaduct_steel.png").read_bytes(),
-           "fire_station_alpha": (EX.ART / "textures" / "fire_station_alpha.png").read_bytes(),
+           "viaduct_steel": steel,
+           "fire_station_alpha": alpha,
            **{k: EX.SG.png_bytes(im) for k, im in EX.HT.textures().items()},
            **{k: EX.SG.png_bytes(im) for k, im in EX.PKT.textures().items()},
-           **{k: EX.SG.png_bytes(im) for k, im in EX.CB.textures().items()}}
+           **{k: EX.SG.png_bytes(im) for k, im in EX.CB.textures().items()},
+           "field_bale_atlas": EX.SG.png_bytes(atlas_image())}
     assert list(a) == list(ref)
     assert all(a[k] == ref[k] for k in ref)
 
