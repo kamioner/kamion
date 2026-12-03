@@ -5,7 +5,8 @@ param(
     [switch]$Local
 )
 $ErrorActionPreference = 'Stop'
-$repo = Join-Path $PSScriptRoot '../..'
+$repo = git -C $PSScriptRoot rev-parse --show-toplevel
+if ($LASTEXITCODE -ne 0) { throw 'Cannot locate the repository for the fixture' }
 $name = 'wt-drive-test-' + [guid]::NewGuid().ToString('N').Substring(0, 12)
 $fixture = [IO.Path]::GetFullPath((Join-Path $repo "artifacts/$name"))
 $alias = Join-Path $fixture ".claude/worktrees/$name"
@@ -19,6 +20,21 @@ function Invoke-Git {
 
 $copies = 'Data/raw/cc0', 'art-source/world/cc0/_raw', 'art-source/world/megascans',
           'art-source/truck/interior/export', 'game/Assets/_Generated', 'game/Library'
+$materialRoot = 'art-source/world/materials'
+$materialPngs = @(
+    "$materialRoot/set-a/High/T_BaseColor.png"
+    "$materialRoot/set-a/Medium/T_BaseColor.png"
+    "$materialRoot/set-b/Low/T_Normal.png"
+)
+$rectifiedRoot = 'artifacts/sbs-gate3/rectified'
+$b133Copies = $materialPngs + @("$rectifiedRoot/frame.png", "$rectifiedRoot/nested/frame.jpg")
+$b133Excluded = @(
+    "$materialRoot/set-a/High/local.txt"
+    "$materialRoot/set-a/High/nested/unrelated.png"
+    "$materialRoot/set-a/Preview/unrelated.png"
+    "$materialRoot/_renders/unrelated.png"
+    'artifacts/sbs-gate3/unrelated.png'
+)
 $shared = 'derived', 'gugik', 'osm', 'refs', 'mapillary', 'fab', 'nmt-grajewo-2025', 'gugik-wave21'
 New-Item -ItemType Directory -Path "$fixture/scripts/cli-jobs" | Out-Null
 try {
@@ -44,6 +60,11 @@ try {
     foreach ($path in $copies + @($shared | ForEach-Object { "Data/raw/$_" })) {
         New-Item -ItemType Directory -Path "$fixture/$path" | Out-Null
         Set-Content -LiteralPath "$fixture/$path/probe.txt" -Value $path
+    }
+    foreach ($path in $b133Copies + $b133Excluded) {
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent "$fixture/$path") | Out-Null
+        Set-Content -LiteralPath "$fixture/$path" -Value $path
+        (Get-Item -LiteralPath "$fixture/$path").LastWriteTimeUtc = [datetime]::UnixEpoch.AddYears(50)
     }
     $job = "$fixture/artifacts/$name"
     New-Item -ItemType Directory -Path $job | Out-Null
@@ -92,6 +113,22 @@ try {
     foreach ($path in $copies) {
         if ((Get-Content -LiteralPath "$physical/$path/probe.txt") -ne $path) { throw "Missing copy: $path" }
     }
+    foreach ($path in $b133Copies) {
+        if (-not (Test-Path -LiteralPath "$physical/$path" -PathType Leaf)) { throw "B-133 missing copy: $path" }
+        $source = Get-Item -LiteralPath "$fixture/$path"
+        $dest = Get-Item -LiteralPath "$physical/$path"
+        if ($source.LastWriteTimeUtc -ne $dest.LastWriteTimeUtc -or
+            (Get-FileHash -LiteralPath $source.FullName).Hash -ne (Get-FileHash -LiteralPath $dest.FullName).Hash) {
+            throw "B-133 copy changed content or timestamp: $path"
+        }
+        Set-Content -LiteralPath $dest.FullName -Value 'worktree edit'
+        if ((Get-Content -LiteralPath $source.FullName) -ne $path) { throw "B-133 source changed: $path" }
+        "B-133 copied privately: $path"
+    }
+    foreach ($path in $b133Excluded) {
+        if (Test-Path -LiteralPath "$physical/$path") { throw "B-133 copied unrelated file: $path" }
+    }
+    "B-133 excluded $($b133Excluded.Count) unrelated files"
     foreach ($path in $shared) {
         $link = Get-Item -LiteralPath "$physical/Data/raw/$path"
         $target = [IO.Path]::GetFullPath((Join-Path $fixture "Data/raw/$path"))
@@ -134,6 +171,9 @@ try {
     }
     foreach ($path in $copies + @($shared | ForEach-Object { "Data/raw/$_" })) {
         if ((Get-Content -LiteralPath "$fixture/$path/probe.txt") -ne $path) { throw "Primary data changed: $path" }
+    }
+    foreach ($path in $b133Copies + $b133Excluded) {
+        if ((Get-Content -LiteralPath "$fixture/$path") -ne $path) { throw "B-133 primary data changed: $path" }
     }
     "PASS: $($copies.Count) copies, $($shared.Count) shared junctions, nested junction, dry-run, launcher and removal"
 } finally {

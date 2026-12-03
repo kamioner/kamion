@@ -1817,3 +1817,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b133-s25
 - Krok 1. ADR 0190, 0141 i 0169 oraz raport `codex-adr-index-s25` potwierdzają wcześniejszy audyt indeksu. W launcherze nadal brak obu kopii z ADR 0190. W głównym checkoucie nie znaleziono obecnie żadnego katalogu `<set>/<tier>` ani `artifacts/sbs-gate3/rectified`.
 - Następny krok: `pwsh -NoProfile -File tests/scripts/test-agent-worktree.ps1 -Local` z próbą regresji na syntetycznym repozytorium.
+- Krok 2. Próba syntetyczna potwierdziła regresję (`B-133 missing copy`, exit 1), a `adr_index.py --check` wykazał nieaktualny indeks przy 347 plikach ADR. Test uruchamia się także z aliasu worktree na D:.
+- Następny krok: wdrożyć kopie w `scripts/new-agent-worktree.ps1`, następnie `pwsh -NoProfile -File tests/scripts/test-agent-worktree.ps1 -Local`.
