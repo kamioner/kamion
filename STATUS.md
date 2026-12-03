@@ -1524,3 +1524,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano 7 plansz Blender High/LOD0 clear i overcast, detale oraz LOD1 K3. Niezależny przegląd: PASS offline; P2 w URP do odbioru to ciemniejsza szyba LOD1 i subtelne fugi hali pod chmurami.
 - Następny krok dla lidera: git merge --no-ff codex-dojlidy-merge-s25. Potem na swoim checkoutcie odtworzyć Dojlidy i odebrać kamery w Unity High zgodnie z raportem WYNIKI.md.
+
+## codex-b020b-island-s25
+- Krok 1. Audyt ADR 0160/0172 i B-020/B-022 potwierdza kostkę oraz istniejące mocowanie tablicy. Otwarte są jezdnie i obrys, latarnie Y, D-3/D-6 i obniżenia.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b020b-island-s25/survey.py before
