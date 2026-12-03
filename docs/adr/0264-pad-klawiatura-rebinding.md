@@ -119,3 +119,9 @@ Na karcie Klawiatura części kompozytu kierownicy mają wiersze „Kierownica w
 ## Odporność odczytu przy starcie
 
 Walidacja startu sprawdza cały dokument oraz zagnieżdżony JSON nadpisań. Uszkodzony plik dostaje kopię `.bad`. Jeśli błąd dotyczy tylko nadpisań, zachowane strojenie odczytuje się także przy następnym starcie. Wariant bez pola `schema` zachowuje zapisane strojenie. Nadal obsługiwany jest też schemat 0 z listą `bindings`.
+
+## Odłączenie pada podczas zmiany przypisania (B-189)
+
+Backspace anuluje nasłuch na obu kartach. Na karcie Pad działa również środkowy prawy przycisk (`<Gamepad>/start`). Usunięcie ostatniego pada lub pada, od którego pochodzi aktualny kandydat, anuluje przypisanie. Gdy odłączony pad nie dostarczył aktualnego kandydata i nadal jest dostępny drugi pad, można dokończyć nasłuch.
+
+Zakończenie operacji odpina subskrypcje, zwalnia operację i odtwarza stan mapy sprzed nasłuchu przed powiadomieniem panelu. Panel zapisuje ustawienia tylko po udanym przypisaniu. Odbiór offline uruchamia `dotnet run --project tests/rebinding/RebindingTests.csproj`. Sprawdzenie fizycznego odłączenia urządzenia w playerze Win64 pozostaje do odbioru.

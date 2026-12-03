@@ -1,5 +1,7 @@
 using System;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using GamepadDevice = UnityEngine.InputSystem.Gamepad;
 
 namespace Game.Controls
 {
@@ -70,6 +72,7 @@ namespace Game.Controls
         public InputActionAsset Asset { get; private set; }
         public DrivingActionSet Keyboard { get; private set; }
         public DrivingActionSet Gamepad { get; private set; }
+        InputActionRebindingExtensions.RebindingOperation m_Rebind;
 
         public DrivingActions()
         {
@@ -87,6 +90,7 @@ namespace Game.Controls
         public void Dispose()
         {
             if (Asset == null) return;
+            m_Rebind?.Cancel();
             Asset.Disable();
             if (UnityEngine.Application.isPlaying) UnityEngine.Object.Destroy(Asset); else UnityEngine.Object.DestroyImmediate(Asset);
             Asset = null;
@@ -166,24 +170,80 @@ namespace Game.Controls
         }
 
         /// <summary>
-        /// Starts interactive rebinding of one binding (settings screen). The map is disabled while waiting. Escape is
-        /// reserved for the menu and never bound; Backspace or the pad's start button cancel; 10 s without input cancels.
+        /// Starts interactive rebinding of one binding. Backspace cancels on either page. The pad's start button and
+        /// removal of the last pad (or the pad providing the current candidate) also cancel a gamepad rebind.
         /// The caller saves the overrides in <paramref name="done"/> (true = changed).
         /// </summary>
         public InputActionRebindingExtensions.RebindingOperation StartRebind(InputAction action, int bindingIndex, bool gamepad, Action<bool> done)
         {
+            m_Rebind?.Cancel();
             var map = action.actionMap;
             bool wasEnabled = map.enabled;
             map.Disable();
-            var op = action.PerformInteractiveRebinding(bindingIndex)
-                .WithControlsExcluding("<Keyboard>/escape")
-                .WithCancelingThrough(gamepad ? "<Gamepad>/start" : "<Keyboard>/backspace")
-                .WithTimeout(10f)
-                .OnMatchWaitForAnother(0.1f);
-            op = op.WithControlsHavingToMatchPath(gamepad ? "<Gamepad>" : "<Keyboard>");   // keys also fit Axis actions (Key is a Button is an Axis)
-            op.OnComplete(o => { o.Dispose(); if (wasEnabled) map.Enable(); done?.Invoke(true); })
-              .OnCancel(o => { o.Dispose(); if (wasEnabled) map.Enable(); done?.Invoke(false); });
-            return op.Start();
+            InputActionRebindingExtensions.RebindingOperation op = null;
+            try
+            {
+                op = action.PerformInteractiveRebinding(bindingIndex);
+                op.WithControlsExcluding("<Keyboard>/escape")
+                    .WithCancelingThrough(gamepad ? "<Gamepad>/start" : "<Keyboard>/backspace")
+                    .WithTimeout(10f)
+                    .OnMatchWaitForAnother(0.1f)
+                    .WithControlsHavingToMatchPath(gamepad ? "<Gamepad>" : "<Keyboard>")
+                    .OnComplete(o => Finish(o, true))
+                    .OnCancel(o => Finish(o, false));
+
+                m_Rebind = op;
+                if (gamepad)
+                {
+                    // RebindingOperation accepts one cancel path. Keep Start and listen for Backspace separately.
+                    InputSystem.onEvent += OnKeyboardEvent;
+                    InputSystem.onDeviceChange += OnDeviceChange;
+                }
+                return op.Start();
+            }
+            catch
+            {
+                Cleanup();
+                throw;
+            }
+
+            void OnKeyboardEvent(InputEventPtr input, InputDevice device)
+            {
+                if (m_Rebind != op || input.handled || !(device is Keyboard keyboard) ||
+                    (!input.IsA<StateEvent>() && !input.IsA<DeltaStateEvent>()) ||
+                    !keyboard.backspaceKey.ReadValueFromEvent(input, out float value) || value <= 0f)
+                    return;
+
+                input.handled = true;
+                op.Cancel();
+            }
+
+            void OnDeviceChange(InputDevice device, InputDeviceChange change)
+            {
+                // Input System has already updated Gamepad.all before sending Removed.
+                if (m_Rebind == op && change == InputDeviceChange.Removed && device is GamepadDevice &&
+                    (GamepadDevice.all.Count == 0 || op.selectedControl?.device == device))
+                    op.Cancel();
+            }
+
+            void Finish(InputActionRebindingExtensions.RebindingOperation operation, bool changed)
+            {
+                if (m_Rebind != operation) return;
+                Cleanup();
+                done?.Invoke(changed);
+            }
+
+            void Cleanup()
+            {
+                m_Rebind = null;
+                if (gamepad)
+                {
+                    InputSystem.onEvent -= OnKeyboardEvent;
+                    InputSystem.onDeviceChange -= OnDeviceChange;
+                }
+                op?.Dispose();
+                if (wasEnabled) map.Enable();
+            }
         }
     }
 }

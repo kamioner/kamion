@@ -342,7 +342,7 @@ namespace Game.UI
         void BeginRebind(InputAction action, int index)
         {
             CancelRebind();
-            m_Status = m_GamepadPage ? "Naciśnij przycisk pada (środkowy prawy = anuluj)…" : "Naciśnij klawisz (Backspace = anuluj)…";
+            m_Status = m_GamepadPage ? "Naciśnij przycisk pada. Anuluj klawiszem Backspace lub środkowym prawym przyciskiem pada." : "Naciśnij klawisz (Backspace = anuluj)…";
             m_OpAction = action; m_OpIndex = index;
             m_Op = m_Actions.StartRebind(action, index, m_GamepadPage, changed =>
             {
