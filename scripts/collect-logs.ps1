@@ -16,7 +16,7 @@
   Privacy: the Windows user name and the computer name are replaced by <user> / <pc> in every text file;
   nothing is uploaded anywhere — the tester sends the zip manually. Crash dumps (*.dmp) are binary and are NOT
   anonymized (they can contain the Windows user name in paths); -NoCrashes leaves them out (review #134 P2-2).
-  The build identity (build-id.json next to the exe, ADR 0276: git sha + content hash) goes into system.txt.
+  system.txt identifies the collector package separately from each Player log's own [BOOT] build identity (ADR 0276).
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File collect-logs.ps1
   powershell -NoProfile -ExecutionPolicy Bypass -File collect-logs.ps1 -DxDiag -OutDir D:\
@@ -41,7 +41,7 @@ Set-StrictMode -Version 2
 $ts = Get-Date -Format 'yyyyMMdd-HHmmss'
 if (-not $OutDir) { $OutDir = [Environment]::GetFolderPath('Desktop') }
 if (-not (Test-Path $OutDir)) { $OutDir = $env:TEMP }
-$stage = Join-Path $env:TEMP "kamion-logs-$ts"
+$stage = Join-Path $env:TEMP "kamion-logs-$ts-$([guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Force $stage | Out-Null
 
 $logDir = Join-Path $env:USERPROFILE "AppData\LocalLow\$Company\$Product"
@@ -56,6 +56,24 @@ function Copy-IfExists([string]$src, [string]$dst) {
     }
     $notes.Add("missing $src")
     return $false
+}
+
+function Get-PlayerLogIdentity([string]$path) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return 'missing' }
+    $identity = $null
+    try {
+        foreach ($line in [IO.File]::ReadLines($path)) {
+            if ($line -cnotmatch '^\[BOOT\] Kamion(?:\s|$)') { continue }
+            if ($line -notmatch '^\[BOOT\] Kamion \S+ \(([0-9a-f]{7,40})(?:-dirty)?\) content=([0-9a-f]{12})(?:\s|$)') {
+                return 'unknown (incomplete or invalid [BOOT] identity)'
+            }
+            $candidate = "git $($Matches[1].ToLowerInvariant()) content $($Matches[2].ToLowerInvariant())"
+            if ($identity -and $identity -ne $candidate) { return 'unknown (conflicting [BOOT] identities)' }
+            $identity = $candidate
+        }
+    } catch { return 'unknown (log unreadable)' }
+    if ($identity) { return $identity }
+    return 'unknown (no [BOOT] identity)'
 }
 
 # ---------------------------------------------------------------- logs
@@ -118,17 +136,49 @@ try {
     }
 } catch { $sys.Add("DISK     unavailable") }
 $exe = Join-Path $PSScriptRoot 'Kamion.exe'
+$collectorIdentity = $null
+$collectorIdentityNote = 'unknown (build-id.json missing)'
 if (Test-Path -LiteralPath $exe) {
-    $sys.Add("GAME     $PSScriptRoot")
-    $sys.Add("EXE      SHA256 $((Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash.ToLower())")
+    $sys.Add("COLLECTOR_DIR   $PSScriptRoot")
+    $sys.Add("COLLECTOR_EXE   SHA256 $((Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash.ToLowerInvariant())")
     $buildId = Join-Path $PSScriptRoot 'build-id.json'
     if (Test-Path -LiteralPath $buildId) {
-        try { $bid = Get-Content -LiteralPath $buildId -Raw | ConvertFrom-Json; $sys.Add("BUILD    git $($bid.gitSha) content $($bid.contentHash)") }
-        catch { $sys.Add("BUILD    build-id.json unreadable") }
+        try {
+            $bid = Get-Content -LiteralPath $buildId -Raw | ConvertFrom-Json
+            if ($bid.schema -ne 'kamion/build-id/1' -or
+                $bid.contentHash -isnot [string] -or $bid.contentHash -notmatch '^[0-9a-f]{12}\z' -or
+                $bid.gitSha -isnot [string] -or $bid.gitSha -notmatch '^([0-9a-f]{7,40})(?:-dirty)?\z') {
+                throw 'Invalid build-id.json identity'
+            }
+            $collectorIdentity = "git $($Matches[1].ToLowerInvariant()) content $($bid.contentHash.ToLowerInvariant())"
+            $collectorIdentityNote = $collectorIdentity
+        } catch { $collectorIdentityNote = 'unknown (build-id.json unreadable or invalid)' }
     }
     $readme = Join-Path $PSScriptRoot 'README.txt'
-    if (Test-Path -LiteralPath $readme) { $sys.Add("PACKAGE  $((Get-Content -LiteralPath $readme -TotalCount 2)[1])") }
-} else { $sys.Add("GAME     collect-logs.ps1 is not next to Kamion.exe ($PSScriptRoot)") }
+    if (Test-Path -LiteralPath $readme) { $sys.Add("COLLECTOR_PACKAGE  $((Get-Content -LiteralPath $readme -TotalCount 2)[1])") }
+} else { $collectorIdentityNote = 'unknown (no Kamion.exe next to collect-logs.ps1)' }
+$sys.Add("COLLECTOR_BUILD $collectorIdentityNote")
+
+foreach ($f in 'Player.log', 'Player-prev.log') {
+    $identity = Get-PlayerLogIdentity (Join-Path $logOut $f)
+    if ($identity.StartsWith('git ')) {
+        $relation = 'collector build unknown'
+        if ($collectorIdentity) {
+            if ($identity -eq $collectorIdentity) { $relation = 'matches collector' }
+            else { $relation = 'differs from collector' }
+        }
+        $identity = "$identity ($relation)"
+    }
+    $sys.Add("FILE_BUILD logs/$f : $identity")
+}
+# The shared diagnostic and crash directories provide no reliable link to either Player log.
+# List every copied attachment before adding system.txt and dxdiag.txt, which describe the PC.
+Get-ChildItem -LiteralPath $stage -Recurse -File | ForEach-Object {
+    $relative = $_.FullName.Substring($stage.Length + 1).Replace('\', '/')
+    if ($relative -notin 'logs/Player.log', 'logs/Player-prev.log') {
+        $sys.Add("FILE_BUILD ${relative} : unknown (no verified link to a Player log)")
+    }
+}
 $sys.Add('')
 $sys.AddRange($notes)
 $sys | Set-Content -LiteralPath (Join-Path $stage 'system.txt') -Encoding UTF8

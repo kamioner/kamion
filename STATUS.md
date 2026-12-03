@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza 50d38a12b. Brak dowodu zamknięcia w HANDOVER i raportach WYNIKI.md. Kolektor wypisuje jedną tożsamość z build-id.json obok skryptu, a oba logi kopiuje ze wspólnego LocalLow.
 - Następny krok. Sprawdzić format startu poleceniem rg -n -F '[BOOT] Kamion' game/Assets/_Project/Gameplay/GameBootstrap.cs i odczytać identyfikatory z kopii poszczególnych logów.
+
+## codex-b227-s25 · implementacja
+
+- Kolektor opisuje paczkę i logi osobnymi wpisami. Czyta [BOOT] z kopii przeznaczonej do ZIP, sprawdza pełną parę SHA i skrót treści oraz oznacza brak, sprzeczność i pliki bez powiązania.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist/test_collect_logs.py
