@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `d47519bc8`. Runda 8, HANDOVER i raporty nie wskazują wdrożenia B-177. `WorldStreamer.Rebase` przesuwa scenę przed `FloatingOrigin.Notify`, ale `RenderTextureMirror.SampleMotion` porównuje pozycje z dwóch układów odniesienia.
 - Następny krok. `git diff -- game/Assets/_Project/Vehicle/Runtime/RenderTextureMirror.cs` po podłączeniu `FloatingOrigin.Moved` i pomiar porównawczy w .NET.
+
+## codex-b177-s25 · poprawka
+
+- Aktywne lustra przenoszą poprzednią próbkę pozycji o offset przekazany przez `FloatingOrigin.Moved`. Powiązano subskrypcję z cyklem życia komponentu i uzupełniono ADR 0068.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-b177-s25/odbior.ps1` po przygotowaniu próby .NET na źródłach sprzed poprawki i po niej.

@@ -66,3 +66,10 @@ cascades. Also an A16 Low run with `rq_mirror_lod 0.5` (Low keeps 1 here).
 `World/Runtime/WorldInstances.cs` (one line, world-builder FYI), `Rendering/Runtime/{ExtraViewTag,ExtraViewCostMonitor,
 RenderOverrides,QualityProfileApplier}.cs`, `Rendering/Runtime/Truck/VehicleReflectionCapture.cs`,
 `Telemetry/DiagnosticsSampler.cs`, `Editor/VisualQA/MirrorCostProfiler.cs`, `Tests/EditMode/MirrorCostTests.cs`.
+
+## Uzupełnienie B-177 — postój przy przesunięciu origin
+
+`WorldStreamer` powiadamia przez `FloatingOrigin.Moved` po przesunięciu sceny (ADR 0235). Aktywne lustro dodaje
+otrzymany offset do poprzedniej próbki pozycji, jeśli już ją ma. Dzięki temu następne `SampleMotion` liczy ruch
+kamery w bieżącym układzie świata i zachowuje ciągłość pomiaru czasu postoju. Zmiana kierunku nadal trafia do pomiaru.
+Subskrypcja jest powiązana z `OnEnable` i `OnDisable` lustra.
