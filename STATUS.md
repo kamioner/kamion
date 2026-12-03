@@ -1818,3 +1818,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt S20 i rejestr obejmują zasadę wyłącznie referencyjnego użycia zdjęć. W `research/mistral/p10-greenery-3/sources.md:18` pozostało `CC BY 4.0` dla KartaView. W rejestrze starsze wpisy bez potwierdzenia u źródła poprzedzają udokumentowany odczyt regulaminu w audycie 142 plików.
 - Następny krok. `rg -n 'KartaView|refs-panoramax|113 wycinków' docs/LICENSES.md research/mistral/p10-greenery-3/sources.md` i ujednolicić zapisy z sekcją audytu 142 plików.
+
+- Ujednolicono licencję zdjęć KartaView w rejestrze i pakiecie P10. Dopisano wspólną zasadę referencyjnego użycia zdjęć i wycinków CC BY-SA z trzech serwisów.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

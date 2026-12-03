@@ -114,7 +114,7 @@ Razem z **G7-P01…P12** (wiosna 2024, ulice osiedla: Wołkowyska, Kowieńska, G
 
 ## Errata lidera (s20, 2026-11-14, `docs/reports/REVIEW-2026-11-14-s20-mistral-m51-fix2.md`)
 - JPG w ZIP v3 mają 1920 px (dokumenty piszą 1600).
-- `sources.md` nieaktualny: KartaView = CC BY-SA (nie CC BY); liczniki licencji 65/4 (nie 51/3); seed samokontroli z FIX-2.
+- W B-119 ujednolicono licencję KartaView w `sources.md` do CC BY-SA 4.0. Pozostałe korekty dotyczą liczników licencji 65/4 oraz seeda samokontroli z FIX-2.
 - `hedge_viewings.json`: wiążące pole `zywoplot_m51_fix2` (stare `zywoplot` historyczne).
 - Losowa samokontrola 20 % nie powtórzona po FIX-2 (zmienione wiersze obejrzane osobno). Próg żywopłotów 13/20 niespełniony (zgłoszone uczciwie).
 - Dla gry: klasa „rabata przyblokowa” i typy żywopłotu = WORKING_VALUE (ADR 0163); `filter_nonveg.py` do przeniesienia do worldgen (0170). Kafel przy Al. Tysiąclecia — dla Dojlid tylko metoda/typologia.

@@ -15,7 +15,9 @@ Data dostępu: **2026-11-13** (UTC), chyba że zaznaczono inaczej. Zakaz Google 
   - **2023-07-29 10:53** — aleja (4 kadry, CC0),
   - **2024-06-26 10:33** — aleja przy wlocie Łańcuckiej (5 kadrów, CC0).
 
-### KartaView (OpenStreetCam) — licencja wg zasad serwisu (CC BY 4.0)
+### KartaView (OpenStreetCam) — CC BY-SA 4.0, wyłącznie referencja
+
+- Licencja zdjęć ulicznych wynika z regulaminu serwisu. Sposób jej weryfikacji opisuje [rejestr licencji](../../../docs/LICENSES.md#pakiety-research-cloud2-s21s22--pliki-śledzone-w-repo-rejestr-per-plik-d10).
 - API: POST `https://api.kartaview.org/1.0/list/nearby-photos/` (lat, lng, radius) → `current_page`/`total_items`; POST `https://api.kartaview.org/1.0/sequence/photo-list/` (sequenceId) → pełne metadane (shot_date, Heading, lat/lng, lth_name 1280 px).
 - Obrazy: `https://storageN.openstreetcam.org/files/photo/…/lth/…jpg` (1280 px, ~300 KB).
 - **storage7.openstreetcam.org → HTTP 502** (outage; test 2026-11-13 14:45 UTC i 15:2x UTC) — dotyczy 142 kadrów sekwencji 1155711 z 23.03.2018 (wloty wszystkich 9 ulic, azymut Heading z API = SOURCED); metadane zachowane (`kv_wloty_test.json`, `seq_1155711.json` w ZIP).
