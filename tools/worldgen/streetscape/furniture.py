@@ -1213,8 +1213,10 @@ def direction_boards(pl, net, graph_attrs, report, boards):
             (c.node_a, c.edges[0], True), (c.node_b, c.edges[-1], False)
         ):
             section = net.sections[edge_id]
-            if section.highway != "service":
-                incident.setdefault(node, []).append((c, section, reversed_edge == at_start))
+            access = (graph_attrs.get(edge_id, {}).get("access") or {}).get("v")
+            if section.highway == "service" and access in ("no", "private"):
+                continue
+            incident.setdefault(node, []).append((c, section, reversed_edge == at_start))
 
     n = 0
     for c in net.chains:

@@ -164,14 +164,15 @@ def test_link_board_uses_signed_routes_before_way_ref(monkeypatch, oneway, entry
 
 
 @pytest.mark.parametrize("oneway", ["yes", "-1"])
-@pytest.mark.parametrize("branch, next_way, next_ref, first_x, expected", [
-    ("service", 1, "669", -60, ["w1:1-2"]),
-    ("service", 2, "669", -60, ["w1:1-2", "w2:2-3"]),
-    ("secondary", 1, "669", -60, ["w1:1-2", "w1:2-3"]),
-    ("service", 1, "678", -60, ["w1:1-2", "w1:2-3"]),
-    ("service", 1, "669", -4, ["w1:2-3"]),
+@pytest.mark.parametrize("branch, access, next_way, next_ref, first_x, expected", [
+    ("service", "no", 1, "669", -60, ["w1:1-2"]),
+    ("service", "no", 2, "669", -60, ["w1:1-2", "w2:2-3"]),
+    ("secondary", "yes", 1, "669", -60, ["w1:1-2", "w1:2-3"]),
+    ("service", "yes", 1, "669", -60, ["w1:1-2", "w1:2-3"]),
+    ("service", "no", 1, "678", -60, ["w1:1-2", "w1:2-3"]),
+    ("service", "no", 1, "669", -4, ["w1:2-3"]),
 ])
-def test_direction_boards_distinguish_link_continuation(oneway, branch, next_way, next_ref, first_x, expected):
+def test_direction_boards_distinguish_link_continuation(oneway, branch, access, next_way, next_ref, first_x, expected):
     coords = {"z": [first_x, 0], "m": [0, 0], "a": [60, 0], "b": [0, 40]}
     nodes = [{"id": name, "x": xy[0], "y": xy[1]} for name, xy in coords.items()]
     edges = []
@@ -180,7 +181,7 @@ def test_direction_boards_distinguish_link_continuation(oneway, branch, next_way
                              "destination": "Warszawa;Ełk", "destination:ref": "669;669"}),
         (next_way, "2-3", "m", "a", {"highway": "primary_link", "oneway": oneway, "lanes": 1,
                                      "destination": "Warszawa; Ełk", "destination:ref": next_ref}),
-        (3, "2-4", "m", "b", {"highway": branch, "oneway": "no", "lanes": 2}),
+        (3, "2-4", "m", "b", {"highway": branch, "access": access, "oneway": "no", "lanes": 2}),
     ]:
         if tags["oneway"] == "-1":
             start, end = end, start

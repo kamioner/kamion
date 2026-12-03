@@ -1843,3 +1843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest zakończył się wynikiem 107 zaliczonych i 1 istniejącego pominięcia w ADR 0236 po przebudowie trasy C. Wszystkie cztery zestawy budżetowe zaliczone. Przesiew 81 grafów wskazał trzy kafle z możliwą kontynuacją przy drodze serwisowej.
 - Następny krok. `Get-Content artifacts/codex-b136-s25/audyt.json` po emisji w pamięci, następnie obejrzeć `przed.png` i `po.png` oraz zapisać kolejkę redo.
+
+## codex-b136-s25 · rozróżnienie dostępu serwisowego
+
+- Zawężono pomijanie do dróg serwisowych z `access=no/private`. `w623402538` na Wiadukcie ma `access=no`; droga serwisowa w Bojarach nie ma jawnego ograniczenia. Dodano regresję przejezdnego wlotu serwisowego.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b136-s25/audyt.py` i powtórzenie GIS na końcowym diffie.
