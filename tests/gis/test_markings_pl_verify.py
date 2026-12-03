@@ -1,9 +1,7 @@
 """Weryfikacja M10/M25 z zrodel pierwotnych: stale oznakowania poziomego vs rozporzadzenie (zadania 18, 25).
 
 P-11 zostalo skorygowane w zadaniu 25 (M25) do wartosci z rys. 4.2.2.1 - test przechodzi.
-Pozostale testy xfail(strict=True) dokumentuja rozbieznosc miedzy wartoscia w generatorze
-a wartoscia z rozporzadzenia (cytat ze zrodla pierwotnego) do czasu decyzji wlasciciela
-(p21_hatch / P-21 czeka na decyzje wlasciciela - NIE zmieniac).
+Oba warianty P-21 sprawdzamy na generowanej geometrii po decyzji właściciela B-002.
 
 Zrodlo pierwotne: zalacznik nr 2 do rozporzadzenia Ministra Infrastruktury z dnia
 3 lipca 2003 r. w sprawie szczegolowych warunkow technicznych dla znakow i sygnalow
@@ -19,6 +17,7 @@ Uruchomienie: uv run --project tools/worldgen pytest tests/gis/test_markings_pl_
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,16 +37,24 @@ def test_p11_square_and_gap_vs_rys_4_2_2_1():
     assert S.P11_GAP == 0.50
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "NIEZGODNE: p21_hatch.py:28-29 STRIPE_W_M/STRIPE_GAP_M = 0.5/1.0 m, a pkt 5.2.7.1 "
-        "(zal. nr 2, Dz.U. 2019 poz. 2311, str. 587): \"Szerokosc linii wewnetrznych oraz "
-        "odstep miedzy nimi... wynosza odpowiednio: - 0,24 m z odstepem 0,39 m - na drogach "
-        "o dopuszczalnej predkosci do 70 km/h (liniowanie waskie) - znak P-21a, - 0,60 m "
-        "z odstepem 0,98 m - na pozostalych drogach (liniowanie szerokie) - znak P-21b.\" "
-        "Obramowanie P-7b 0,24 m (BORDER_W_M) jest zgodne."
-    ),
-)
-def test_p21_hatch_vs_pkt_5_2_7_1():
-    assert (p21_hatch.STRIPE_W_M, p21_hatch.STRIPE_GAP_M) in {(0.24, 0.39), (0.60, 0.98)}
+@pytest.mark.parametrize(("spec", "width", "gap"), [
+    ({}, 0.24, 0.39),
+    ({"p21_variant": "P-21a"}, 0.24, 0.39),
+    ({"p21_variant": "P-21b"}, 0.60, 0.98),
+    ({"p21_variant": "P-21a", "stripe_w_m": 0.28, "stripe_gap_m": 0.28}, 0.28, 0.28),
+])
+def test_p21_hatch_vs_pkt_5_2_7_1(spec, width, gap):
+    # Zał. nr 2, Dz.U. 2019 poz. 2311, str. 587. Szerokość i odstęp mierzone prostopadle do pasów.
+    geometry = p21_hatch.hatch({
+        "polygon_en": [[0, 0], [20, 0], [20, 4], [0, 4]],
+        "axis": [[0, 2], [20, 2]],
+        **spec,
+    })
+    normal = np.array([-1.0, 1.0]) / np.sqrt(2.0)  # pasy pod 45°
+    spans = sorted((min(q @ normal), max(q @ normal)) for q in geometry["stripes"])
+    assert len(spans) > 2
+    for lo, hi in spans:
+        assert hi - lo == pytest.approx(width)
+    for (_, prev_hi), (lo, _) in zip(spans, spans[1:]):
+        assert lo - prev_hi == pytest.approx(gap)
+    assert geometry["border"][0][2:, 1] == pytest.approx([0.24, 0.24])

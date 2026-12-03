@@ -35,8 +35,8 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
         def __init__(self, _):
             pass
 
-        def same_direction(self, _):
-            return False
+        def parallel_sections(self, _):
+            return ()
 
         def z(self, p, *args, **kwargs):
             return 139.0

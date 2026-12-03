@@ -31,7 +31,7 @@ YELLOW = (250, 196, 0)
 BLUE = (0, 84, 160)
 WHITE = (245, 245, 242)
 BLACK = (24, 24, 24)
-GREEN = (0, 112, 72)
+GREEN = (0, 120, 90)  # ADR 0236 / B-026: sRGB near corner 2 of Dz.U. table 1.3
 GREY_BACK = (150, 152, 152)
 S = 512   # texture size (square plates)
 

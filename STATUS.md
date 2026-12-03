@@ -1603,3 +1603,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt na `3e87f0c55`: geometria P-21 nadal domyślnie 0,50/1,00 m, test strict xfail; zieleń znaków nadal sRGB (0,112,72). ADR 0100/0293 opisują geometrię, ADR 0236 i recenzja R1 dokumentują pole barwy. Obie poprawki są potrzebne.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_markings_pl_verify.py tests/gis/test_p21_hatch.py tests/gis/test_signs_pl_audit.py` po wdrożeniu i zapisaniu próbek porównawczych.
+
+- Wdrożenie i ADR: dwa warianty P-21 z pomiarem szerokości, przerwy i ramki. Dla klinów A/S wariant wynika z limitu jezdni głównej. Zielone pola znaków sRGB (0,120,90) bez wyjątku w audycie barw. Pierwsza próba: 204 PASS, 1 skip, 1 FAIL poza zakresem (D-19 w test_world_v34.py).
+- Następny krok: `blender -b --factory-startup --threads 4 --python-exit-code 1 --python artifacts/codex-owner-dec-world-s25/render_offline.py` i powtórzenie czterech bramek budżetowych przez wgpy.cmd.

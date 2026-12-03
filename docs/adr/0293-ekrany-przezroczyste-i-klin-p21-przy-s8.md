@@ -51,7 +51,9 @@ Przełącznik A/B (do renderów „przed”): `WORLDGEN_NOISE_RULE_OFF=1` = zach
    krawężnika przy dowolnej długości; sprawdzana i budowana w kawałkach po 12 m (`EXPRESS_CHUNK_M`), więc kawałek z
    niezgodną wysokością (koniec pasa przy węźle z wysokością z NMT) zostaje z krawężnikiem, a reszta pasa jest malowana.
 3. **Malowanie:** zbudowane kawałki jednego pasa łączone w jedną strefę `painted_zone` (`gores.p21_zones`), bez ramki
-   (ramką są linie krawędziowe P-7a obu jezdni), ukośne pasy P-21 jak w ADR 0100 (`p21_hatch`, 0,5 / 1,0 m, 45°);
+   (ramką są linie krawędziowe P-7a obu jezdni), ukośne pasy P-21 jak w ADR 0100 (`p21_hatch`, 45°).
+   Po decyzji właściciela B-002 z 2026-12-03 limit na jezdni głównej do 70 km/h daje P-21a (0,24 / 0,39 m).
+   Wyższy lub niewskazany limit na A/S daje P-21b (0,60 / 0,98 m).
    raport `roads_qa.json` → `summary.markings.gore_p21`. Reguła miejska ADR 0093 (brak farby z reguły) bez zmian —
    dotyczy tylko jezdni, które nie są A/S.
 
