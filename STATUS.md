@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba .NET z fragmentami `BootMenu.cs` porównała stan przed i wariant pamięci kursora. Zaliczono 58 asercji. Przy powrocie do dwóch grup 2 dodatkowe zmiany odcinka przy zawijaniu spadają do 0 w propozycji. Obejrzano oba diagramy PNG. Uzupełniono wpis B-216 i kolejkę rundy 10.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b216-s25 · odbiór i przekazanie
+
+- Cztery testy budżetowe GIS 77/77 w 74,19 s. Opublikowano WYNIKI.md, źródła próby, logi i dwa obejrzane PNG w `artifacts/codex-b216-s25/` wewnątrz worktree oraz w głównym katalogu dowodów. Potwierdzono sumy SHA-256 kopii. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b216-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`, a następnie kontrola powrotu między DW669 i S8 w playerze zgodnie z raportem.
