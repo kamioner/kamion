@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zapisano trzy powroty DrivingLab → Boot, dwa ślady syntetyczne o identycznych szczytach oraz analizę median z czterech okien. W launcherze dodano UTC początku osi `process.csv`.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i oględziny PNG.
+
+## codex-b226-s25 · kontrola CLI i wykresów
+
+- Analiza obu CSV przeszła przy przekierowaniu do pliku na Windows po użyciu znaków zgodnych z CP1250 w tabeli CLI. Obejrzano oba wykresy PNG. Składnia skryptu PowerShell i zapis UTC przeszły kontrolę statyczną.
+- Następny krok. `Get-Content artifacts/codex-b226-s25/pytest.log -Tail 10`, po zakończeniu opisać wynik w WYNIKI.md.

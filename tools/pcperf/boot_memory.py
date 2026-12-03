@@ -88,13 +88,13 @@ def main():
     except (OSError, KeyError, TypeError, ValueError) as error:
         parser.exit(2, f"{error}\n")
     print(f"Próg WORKING_VALUE: {THRESHOLD_MIB} MiB")
-    print("Licznik | Boot 0 | Boot 1 | Boot 2 | Boot 3 | Δ 0→1 | Δ 1→2 | Δ 2→3 | Wzorzec")
+    print("Licznik | Boot 0 | Boot 1 | Boot 2 | Boot 3 | Zmiana 0-1 | Zmiana 1-2 | Zmiana 2-3 | Wzorzec")
     for key, levels in levels_by_metric.items():
         deltas = [
             right - left if left is not None and right is not None else None
             for left, right in zip(levels, levels[1:])
         ]
-        values = ["–" if value is None else f"{value:g}" for value in levels + deltas]
+        values = ["-" if value is None else f"{value:g}" for value in levels + deltas]
         print(" | ".join([key, *values, classify(levels)]))
 
 
