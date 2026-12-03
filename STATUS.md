@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `0d7d0e871`. ADR 0270, HANDOVER i raport `codex-review-night-fix-s25` potwierdzają zachowanie przyszłych pól przy zwykłym zapisie. W B-163 `Save` nadal zastępuje dobrą kopię uszkodzonym głównym plikiem po odmowie `File.Replace`.
 - Następny krok. `dotnet test tools/settings-runner/Tests/SettingsTests.csproj` po dodaniu próby z wymuszoną awarią wymiany i końcowego przeniesienia.
+
+## codex-b163-s25 · odtworzenie
+
+- .NET 31/33 przed poprawką. W przypadku uszkodzonego głównego pliku wykonano 1 odmowę wymiany i 1 odmowę końcowego przeniesienia. Kolejny odczyt wybrał domyślne 60 FPS zamiast kopii ze schematem 9 i 75 FPS. Udana wymiana również nadpisywała dobrą kopię.
+- Następny krok. `dotnet test tools/settings-runner/Tests/SettingsTests.csproj --no-restore` po rozdzieleniu rotacji prawidłowych ustawień od kwarantanny uszkodzonego pliku.

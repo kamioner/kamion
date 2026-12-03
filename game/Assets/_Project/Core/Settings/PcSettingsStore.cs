@@ -160,7 +160,9 @@ namespace Game.Core.Settings
         }
 
         /// <summary>Sanitizes a copy and writes it atomically. Throws on I/O errors (caller logs; the old file stays intact).</summary>
-        public void Save(PcSettingsData data)
+        public void Save(PcSettingsData data) => Save(data, File.Replace, File.Move);
+
+        internal void Save(PcSettingsData data, Action<string, string, string, bool> replace, Action<string, string> move)
         {
             var copy = data.Clone().Sanitize();
             string json = PcSettingsJson.ToJson(copy);
@@ -191,14 +193,14 @@ namespace Game.Core.Settings
             }
             if (File.Exists(FilePath))
             {
-                try { File.Replace(TempPath, FilePath, BackupPath, true); return; }
+                try { replace(TempPath, FilePath, BackupPath, true); return; }
                 catch (PlatformNotSupportedException) { }
                 catch (IOException) { }
                 // Fallback (file systems without Replace): keep the old file as .bak, then move the new one in.
                 if (File.Exists(BackupPath)) File.Delete(BackupPath);
-                File.Move(FilePath, BackupPath);
+                move(FilePath, BackupPath);
             }
-            File.Move(TempPath, FilePath);
+            move(TempPath, FilePath);
         }
 
         // Compare the older game's sanitized views, leaving unchanged fields in their original, possibly newer format.
