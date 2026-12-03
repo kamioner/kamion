@@ -3,6 +3,13 @@
 # 2024 0.25 m (Data/raw/derived/bialystok-dojlidy/ortho_0p25m.tif), BDOT10k, LoD1 2024, CC0 photos Commons / Rakoon
 # (P11-001, P11-063, P11-056, P11-094; REVIEW-2026-11-13-s17-mistral-r8-p11-p12 par. 4). No lettering, no brands.
 overrides:
+  - id: krywlany-hlod-match-wall-height
+    kind: forest_hlod_match_wall_height
+    reason: >-
+      B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell.
+      The atlas scaling from its understorey-weighted median overstates the crown height near the airfield
+      and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.
+
   # ---------------------------------------------------------------- landmarks P0 (photo P11-001, P11-063)
   - id: kuronia3-office-block
     kind: building_part

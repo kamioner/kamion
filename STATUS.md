@@ -1484,3 +1484,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0187 domknął historyczny horyzont P11-056 na Low. Recenzja zachowała otwarte narożniki HLOD, a w Dojlidach nie ma pliku CHM dla reguły ADR 0339. Brakuje odbioru aktualnego PC Low w ruchu.
 - Następny krok: `Get-ChildItem Data/raw/derived/bialystok-dojlidy/world` i odczyt archiwalnych siatek oraz instancji do porównania sylwety wokół progu HLOD.
+
+- Archiwalne siatki Dojlid potwierdzają przewyższenie ściany. P90 przykładowej komórki 22_19 wynosi 44,4 m po uwzględnieniu alfy i 28,7 m w instancjach. Dodano jawne nadpisanie Dojlid i test utrzymania stóp ścian oraz płaszcza.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_forest_0187.py tests/gis/test_forest_chm_0339.py`.

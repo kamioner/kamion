@@ -89,6 +89,7 @@ CHM_TRUST_M = 3.0
 # height of ALL plants of the picture (h_median_m 10.9-13.9 m incl. the understorey), which puts the crown line of a
 # broadleaf stand at ~1.5 x the height of its trees - tiles with a height model no longer have that step.
 CHM_WALL_TOP_FRAC = {"conifer": 0.888, "mixed": 0.833, "broadleaf": 0.766}
+WALL_CROWN_TOLERANCE = 1.10  # B-052, M68: allow the upper crown silhouette to vary around the stand height
 CHM_BACK_VAR = (0.97, 1.06)   # second wall: the measured tops 6 m further in x this (class rule: BACK_H x the front)
 CHM_CANOPY_K = 0.74        # canopy sheet under the crown tops: it only closes the stand from above, the ribs carry the tops
 #                            (0.80 until round 2: the rib crowns now dip to CHM_LINE_FLOOR x the dominant height and the
@@ -387,7 +388,26 @@ def cell_box(ci, cj, half):
     return box(e0, n1 - CELL_M, e0 + CELL_M, n1)
 
 
-def build(trees, forests, no_forest, zground, half, report, chm=None, crown_bands=()):
+def limit_wall_crown_height(vertices, uv, wall_top_v, mix, tree_heights):
+    """Reduce overshoot of the two main walls against the canopy instances they replace."""
+    if len(tree_heights) < MIN_TREES:
+        return False
+    bases = {(x, y, u): z for (x, y, z), (u, v) in zip(vertices, uv) if v == 0.0}
+    pairs = [(i, bases[(x, y, u)]) for i, ((x, y, _), (u, v)) in enumerate(zip(vertices, uv))
+             if v == wall_top_v and (x, y, u) in bases]
+    if not pairs:
+        return False
+    indices, ground = map(np.asarray, zip(*pairs))
+    heights = vertices[indices, 2] - ground
+    crown_height = np.percentile(heights, 90) * CHM_WALL_TOP_FRAC[mix]
+    limit = np.percentile(tree_heights, 90) * WALL_CROWN_TOLERANCE
+    if crown_height <= limit:
+        return False
+    vertices[indices, 2] = ground + heights * (limit / crown_height)
+    return True
+
+
+def build(trees, forests, no_forest, zground, half, report, chm=None, crown_bands=(), match_wall_height=False):
     """trees: instance dicts (forest trees carry "fk": mix); forests: [(polygon, mix)];
     no_forest: geometry where no stand can be (roads, yards, buildings + clearance); zground(e, n) -> ground z.
     Returns {cell id: {"chunk": (ci, cj), "bbox": [e0, n0, e1, n1], "prims": [...], "tris": int, "trees": int}}
@@ -429,6 +449,8 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
     top = np.array([t["z"] + t["h"] for t in ft])[tall]
     H = np.array([t["h"] for t in ft])[tall]
     kd = cKDTree(Pc)
+    canopy_ids = {id(t) for t, is_canopy in zip(ft, tall) if is_canopy} if match_wall_height else set()
+    matched_cells = []
 
     def canopy_z(Q, mix=None):
         Q = np.asarray(Q, float).reshape(-1, 2)
@@ -773,7 +795,12 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
                             b0, b1, t0, t1 = base + m_, base + m_ + 1, base + k + 1 + m_, base + k + 2 + m_
                             Tw += [[b0, b1, t1], [b0, t1, t0]]
         if Tw:
-            prims.append({"V": np.array(Vw), "T": np.array(Tw), "UV": np.array(UVw), "N": np.array(Nw),
+            vertices, uv = np.array(Vw), np.array(UVw)
+            if match_wall_height and chm is None and not crown_cell:
+                heights = [t["h"] for t in by_cell[(ci, cj)] if id(t) in canopy_ids]
+                if limit_wall_crown_height(vertices, uv, edge_v_main(edge_info), mix, heights):
+                    matched_cells.append(f"{ci}_{cj}")
+            prims.append({"V": vertices, "T": np.array(Tw), "UV": uv, "N": np.array(Nw),
                           "mat": f"forest_edge_{mix}"})
         if not prims:
             continue
@@ -790,4 +817,6 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
     report["forest_hlod"] = {"cells": len(cells), "cell_m": CELL_M, "triangles": n_tris,
                              "trees_replaced_far": int(sum(c["trees"] for c in cells.values())),
                              "forest_trees": len(ft)}
+    if match_wall_height:
+        report["forest_hlod"]["wall_height_matched_cells"] = matched_cells
     return cells
