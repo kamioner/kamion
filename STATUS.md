@@ -1752,3 +1752,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Porównano HANDOVER, backlog i ADR-y decyzji z migawką `progress.csv`: 30/81 gotowych, 2 przy imporcie i odbiorze obrazu, 49 w kolejce. Migawka w `artifacts/codex-owner-stan-s25/`.
 - Następny krok: `New-Item -ItemType Directory -Force docs/owner/stan-03-12` i przygotować plansze przed i po dla obu pogód.
+
+- Krok 2. Złożono i obejrzano trzy plansze PNG. Każda zawiera kadry przed i po dla clear i overcast, dłuższy bok ma 1280 px.
+- Następny krok: `Get-Content docs/owner/BACKLOG-S21.md -TotalCount 22` i zapisać jednostronicowy `docs/owner/STAN-03-12.md`.
