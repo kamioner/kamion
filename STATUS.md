@@ -1918,3 +1918,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zapisano warunki dla zajętego wlotu ronda, postoju za P-12 i kolejki za P-14. Ślad ma 25 próbek. Model referencyjny jest testem dokumentacji, zgodnie z D101.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/traffic/test_b187_scenarios.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b187-s25 · dowody offline
+
+- Obejrzano obrazy `przed.png` i `po.png`. Ślad z modelu zawiera 6 zezwoleń oraz 19 decyzji o czekaniu, w tym 8 z powodu utraty danych. Na rondzie styk tyłu zestawu z granicą nadal blokuje wjazd.
+- Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-b187-s25/pytest.log -Tail 10` i weryfikacja kopii raportu w katalogu lidera.
