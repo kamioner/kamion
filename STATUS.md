@@ -1835,3 +1835,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### Reprodukcja P2
 - Nowy test offline na bazie przerywa po 1 z 20 startów, bez sprawdzenia stanu i bez odczekania. Log zapisano w `artifacts/codex-b116fix-s25/przed/powershell.log`.
 - Następny krok po poprawce. `pwsh -NoProfile -File tests/scripts/test-phone-tools.ps1 -OutDir artifacts/codex-b116fix-s25/po/proby`
+### Poprawka P2
+- Wait-Device loguje przyczyny i ponawia po błędzie startu, timeoutach i stanach innych niż `device`. Po ostatniej z 20 prób zgłasza jej przyczynę bez zbędnego oczekiwania. 12/12 prób PowerShell PASS, w tym 3 nowe.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

@@ -52,7 +52,7 @@ foreach ($startError in 'adb start-server failed (exit 1)', 'adb start-server ti
     function Start-Sleep { param($Seconds) $sleeps.Add($Seconds) }
     function L($m) { $messages.Add($m) }
     $failure = try { & $waitDevice } catch { $_.Exception.Message }
-    if ($starts.Count -ne 20 -or $sleeps.Count -ne 19 -or $sleeps -contains 0 -or
+    if ($starts.Count -ne 20 -or $sleeps.Count -ne 19 -or @($sleeps | Where-Object { $_ -ne 30 }).Count -ne 0 -or
         $messages.Count -ne 20 -or $failure -notmatch 'failure 20$' -or
         $messages[-1] -notmatch 'failure 20' -or $messages[-1] -match 'retry') {
         throw "Incorrect retry exhaustion: $($starts.Count) starts, $($sleeps.Count) sleeps, $($messages.Count) log entries, [$failure]"
