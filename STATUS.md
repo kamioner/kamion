@@ -1448,3 +1448,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b077-curb-s25 · pytest
 - Wspólny przebieg Python: 110 passed, 1 failed. Cztery wymagane pakiety budżetowe GIS zaliczone. Jedyna czerwona asercja: tor jazdy na rondzie Bieżeństwa (`test_swept_path_gate3.py`), −0,45 m przy wymaganiu poniżej −0,50 m.
 - Następny krok: `pwsh artifacts/codex-b077-curb-s25/repro-visual-qa.ps1` — High clear i overcast pod slotem heavy.
+
+## codex-b077-curb-s25 · przekazanie
+- Obejrzano 3 PNG High clear i 3 High overcast w DrivingLab oraz 3 wykresy A/B. Do podglądu potrzebna była domyślna definicja pojazdu. Cofnięto efekt Unity w QualitySettings. Brak kafli do redo.
+- Następny krok dla lidera: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b077-curb-s25/WYNIKI.md'` i decyzja o podatnym kontakcie PhysX dla D58. Złożenie spełnia ADR 0228, luka 27 cm w adapterze pozostaje otwarta.
