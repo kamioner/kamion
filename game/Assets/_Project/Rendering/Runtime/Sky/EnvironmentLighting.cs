@@ -99,6 +99,7 @@ namespace Game.Rendering
         // ADR 0080: atmosphere globals before every frame; a changed owner A/B override (exposure bias, look variant)
         // rebuilds the model / curve once.
         Color m_FogExposed;
+        internal float LookWhiteClipExposed { get; private set; }
         float m_AppliedEvBias, m_AppliedCct = -1f;
         int m_AppliedLook = -1;
         void OnBeginRendering(ScriptableRenderContext ctx, System.Collections.Generic.List<Camera> cams)
@@ -117,6 +118,7 @@ namespace Game.Rendering
             if (Instance == this)
             {
                 Instance = null;
+                WorldAtmosphere.ClearLook();
                 // lamp-test-s23: the region's LED colour (ADR 0216) is static StreetLamps state written by Apply(); give it
                 // back with the region, or the next scene / test inherits it (an older env disabled after a newer one
                 // enabled is not Instance and leaves the newer region's colour alone).
@@ -339,7 +341,10 @@ namespace Game.Rendering
             m_Master?.Release();
             m_LumSat?.Release();
             WorldAtmosphere.ResolveLook(p, out float toe, out float toeP, out float pivot);   // ADR 0080 contrast variant
-            m_Master = new TextureCurve(LookGrading.MasterCurveKeys(p.lookBlackLevel, p.lookWhiteClip, toe, toeP, pivot), 0f, false, new Vector2(0f, 1f));
+            var masterKeys = LookGrading.MasterCurveKeys(p.lookBlackLevel, p.lookWhiteClip, toe, toeP, pivot);
+            float clip = masterKeys[masterKeys.Length - 2].time;
+            LookWhiteClipExposed = clip / (1f - clip); // Undo FastTonemap; the key already includes the contrast toe.
+            m_Master = new TextureCurve(masterKeys, 0f, false, new Vector2(0f, 1f));
             m_LumSat = new TextureCurve(LookGrading.HighlightDesaturationKeys(p.lookHighlightDesaturation, p.lookWhiteClip), 0.5f, false, new Vector2(0f, 1f));
             m_Curves.master.Override(m_Master);
             m_Curves.lumVsSat.Override(m_LumSat);

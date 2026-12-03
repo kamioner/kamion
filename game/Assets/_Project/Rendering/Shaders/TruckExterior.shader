@@ -726,6 +726,24 @@ Shader "Kamion/Truck Exterior"
                     half3 direct = CoatDirect(L, nCoat, v, coatRough, 0.04) * coat;
                     col.rgb = col.rgb * (1.0 - Fc) + env * Fc + direct;
                 }
+                // B-066: compress the cab roof's exposed highlights before the D23 LUT. Use the shell pivot
+                // (1.15 m above the road in all LODs) and geometric normal; the feather follows the cab.
+                // All thresholds are WORKING_VALUE. Physical reflection capture bypasses the display correction.
+                if ((renderingLayer & (1u << 12)) != 0u && _IsPaint > 0.5 && _KamionTone.w > 0.0 && _KamionSkyCapOff < 0.5)
+                {
+                    float roofHeight = TransformWorldToObject(i.positionWS).y;
+                    float roofUp = TransformWorldToObjectDir(i.normalWS).y;
+                    float roof = smoothstep(2.25, 2.50, roofHeight) * smoothstep(0.10, 0.65, roofUp) * m.b;
+                    float palePaint = smoothstep(0.28, 0.50, min(_PaintColor.r, min(_PaintColor.g, _PaintColor.b)));
+                    float clip = _KamionTone.w;
+                    Light sun = GetMainLight();
+                    float sunPeak = max(sun.color.r, max(sun.color.g, sun.color.b));
+                    float strongSun = smoothstep(0.25, 0.55, sun.direction.y) * smoothstep(0.5, 1.1, sunPeak);
+                    // Set back the whole sunlit range before the soft ceiling, so the LUT's flat tip
+                    // cannot turn the roof into a uniform patch.
+                    float3 compressed = TruckLampHueLimit(col.rgb * 0.62, 0.65 * clip, 0.95 * clip);
+                    col.rgb = lerp((float3)col.rgb, compressed, roof * palePaint * strongSun);
+                }
                 // Cab view (review r4 L1): the A-pillars, door frames and mirror housings seen from the driver's seat get the
                 // same local shadow lift as the interior (Kamion/Cab Interior); zero outside the cab view.
                 half yl = dot(col.rgb, half3(0.2126, 0.7152, 0.0722));

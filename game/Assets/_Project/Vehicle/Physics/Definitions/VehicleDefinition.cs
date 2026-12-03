@@ -335,6 +335,8 @@ namespace Game.Vehicle.Physics
         public double rollFrequencyHz = 1.4;
         public double heaveFrequencyHz = 1.8;
         public double dampingRatio = 0.35;
+        /// <summary>Pitch damping override. A negative value uses dampingRatio on all axes.</summary>
+        public double pitchDampingRatio = -1;
         /// <summary>Angular acceleration per unit chassis acceleration [rad/s^2 per m/s^2] = h / r_g^2
         /// (cab CoG height above mounts over squared radius of gyration).</summary>
         public double accelGain = 0.55;

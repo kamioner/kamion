@@ -1599,6 +1599,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline: 109 testów GIS, w tym cztery bramki budżetowe, farba B-021, uchwyty B-022 i berberys. Ponowna próba klasyfikacji: 18/18. Obejrzano Blender clear/overcast przed i po oraz archiwalne plansze rabaty. Niezależny visual-critic: PASS offline. Mediana luminancji spodu w próbce sRGB 8 bit: clear 9,43 → 29,36, overcast 10,43 → 34,57.
 - Następny krok dla lidera: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022b-viaduct-s25/kontrola-lidera.ps1 -Stage Before`, potem po fali 20 `git merge --no-ff codex-b022b-viaduct-s25` i ten sam skrypt z `-Stage After`. Redo: `bialystok-industrial-c` (części Putry w `1_3`, `1_4`, `2_3`, `2_4`). WYNIKI.md w katalogu dowodów zadania.
 
+## 03.12.2026 · B-066 i B-070
+
+- Audyt: ADR 0016, 0059, 0061, 0072, 0083, 0087 i propozycja P5/P10. N-17 dotyczy korony kabiny. Bieżące clear ma globalny klip 1,8, overcast 0,7. Brak lokalnej korekty N-17; skrzynia nadal 4 / 4000 Nm.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --out artifacts/codex-owner-dec-truck-s25/physics-before` po dodaniu mocy poślizgu do CSV.
+
+- B-066: generator prefabu oznacza powłokę kabiny we wszystkich LOD. Shader kompresuje najjaśniejsze partie lakieru na koronie przed LUT. Próg wejściowy pochodzi z bieżącej krzywej D23 po uwzględnieniu toe.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-owner-dec-truck-s25/render_roof.py`.
+
+- B-066: po iteracji ograniczono korektę do jasnego lakieru w ostrym słońcu. Blender na 65 345 pikselach korony: clear p99–p50 2,99 → 6,54 p.p., luma ≥97% 33,84% → 0%. Overcast 5,56 p.p. w obu wariantach.
+- Następny krok: `pwsh -File artifacts/codex-owner-dec-truck-s25/downhill.ps1` i porównać energię poślizgu na trzech profilach drogi.
+
+- B-070: limit 4 → 2 w definicji i wartości domyślnej, moment zostaje 4000 Nm (WORKING_VALUE). Porównano 4/4000, 2/4000 i 2/3400 na 0%, +6%, −6%. Przykład 40 t, +6%: 308,03 → 193,28 kJ przy zmianie biegu, a 3400 Nm daje 188,04 kJ. Runner zachował cztery zgłoszenia regresji przy 2/4000.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only launch_0_80_flat --update-golden --no-multi --out artifacts/codex-owner-dec-truck-s25/golden-flat` i analogicznie dla `launch_6pct_uphill_comb@laden40`; następnie pełne `dotnet test` oraz cztery bramki GIS.
+
+- Dokumentacja: aneksy właściciela z 03.12 w ADR 0072 i 0004, odnotowane B w BACKLOG-S21 i OD-016. Runner odświeżył dwa golden CSV ruszania. Bramki GIS 76/76.
+- Następny krok: `Get-Content artifacts/codex-owner-dec-truck-s25/dotnet-test.log -Tail 30`, sprawdzić różnice i skopiować dowody do wspólnego katalogu.
+
+- Odbiór offline: xUnit 340/340 przed, 336/340 po, cztery bramki ruszania pozostawione z dotychczasowymi progami. W siedmiu goldenach odnotowano nową sekwencję startu lub samą preselekcję 4 → 2 przy hamowaniu. GIS 76/76.
+- Następny krok dla lidera po fali 20: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-owner-dec-truck-s25/kontrola-lidera.ps1 -Stage Before`, następnie wariant After z nowym prefabem i próby jazdy z WYNIKI.md. Kafle do redo: brak.
+
 ## B-077 r2 — audyt wejściowy
 - fb624f4bb mierzy 0,629 m/s w Unity i 0,209 m/s w runnerze. Kod Unity nadal używa sztywnego kontaktu PhysX. ADR 0158/0165/0228 oraz kryteria backlogu przeczytane. Kafle do redo: brak.
 - Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Phase before -Visual -Platform PlayMode
@@ -1662,3 +1682,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-097 gotowy. Cztery bramki GIS 76/76 i testy audio 111/111 w osobnych przebiegach. Porównanie Git potwierdziło identyczne nagrania przed i po ADR 0232. Kafle do redo: brak.
 - Następny krok dla lidera po przebudowie #12, pod slotem heavy: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter ElevenLabsEngineAudioTests`. Następnie odsłuch Win64 zgodnie z WYNIKI.md.
+
+## codex-truck-merge-s25
+- Scalono lokalny main 31ed416e7. Zachowano oba wpisy STATUS i wszystkie kolumny telemetrii w uzgodnionej kolejności.
+- Następny krok: `dotnet test -c Release tools/physics-runner/PhysicsRunner.sln`.
+
+- Po scaleniu: xUnit 336/340, odtworzono cztery bramki znane z B-078. CSV i logi w artifacts/codex-truck-merge-s25/before.
+- Następny krok: `dotnet build -c Release tools/physics-runner/Runner`, następnie trzy scenariusze launch dla obu mas.
+
+- Rozdzielono cel obrotów ruszania od ograniczenia momentu ASR. Prognoza niskiego skip-shiftu na podjeździe używa prędkości drogowej i odcinka z otwartym sprzęgłem. TRAKT ma osobne tłumienie pochylenia kabiny.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --only launch_6pct_uphill_comb@laden40 --update-golden --out artifacts/codex-truck-merge-s25/golden`.
+
+- Po poprawce wszystkie bramki scenariuszy przeszły. Jedyna porażka xUnit dotyczyła referencji ruszania 40 t na +6%. Wygenerowano ją runnerem po zaliczeniu 11/11 bramek. Zmiany zaczynają się po zwolnieniu hamulca.
+- Następny krok: `dotnet test -c Release tools/physics-runner/PhysicsRunner.sln`.
+
+- Odbiór offline: xUnit 340/340, sześć scenariuszy ruszania 65/65 kontroli, budżety GIS 76/76. Zweryfikowano kolejność i liczbę kolumn CSV we wszystkich próbkach oraz obejrzano trzy wykresy A/B.
+- Próba 3400 Nm na prywatnych definicjach 65/65. Pozostawiono 4000 Nm WORKING_VALUE. Na +6% energia poślizgu po poprawce wynosi 52,03 kJ dla pustego i 219,74 kJ dla 40 t.
+- Następny krok dla lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-truck-merge-s25/WYNIKI.md`. Odbiór Unity Win64 pod slotem heavy.
