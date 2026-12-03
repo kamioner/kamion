@@ -2517,7 +2517,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 wall_top = zt - (hall_trim_m or 0.4)
                 low_wall_top = wall_top if hall_trim_m else zt
                 vref, v_scale = zref, 1.0
-                if hall_courses and not dk:
+                if hall_trim_m and hall_courses and not dk:
                     vref = zpl
                     v_scale = hall_courses * MT.M[wall]["panel_m"][1] / (wall_top - zpl)
                 continuous_openings = bool(hall_facade or hall_trim_m)
@@ -2531,6 +2531,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     h_main, h_sec, col_plinth = urb_shades
                     edge_col = h_sec if ei != main and ei % 2 == 1 else h_main
                     def hall_col_fn(u0, u1, z0, z1, mat_, ec=edge_col, cp=col_plinth):
+                        if hall_trim_m and mat_ == wall:
+                            return None  # preserve the panel's base tone; only its trim receives the tint
                         return cp if mat_ == "hall_plinth" else ec
                 def hall_ground(u):
                     q = a + d * (u - u_acc)
@@ -2560,7 +2562,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     # Reuse the wall material in both LODs so the slim painted trim needs no material slot.
                     for layer in ("buildings", "buildings_low"):
                         acc.quad(layer, wall, P3(a, wall_top), P3(c_, wall_top), P3(c_, zt), P3(a, zt),
-                                 uv=[(3.0, 0.56), (3.02, 0.56), (3.02, 0.59), (3.0, 0.59)],
+                                 uv=[(3.0, 1.71), (3.02, 1.71), (3.02, 1.74), (3.0, 1.74)],
                                  col=(0.45, 0.45, 0.45, 1.0))
                 else:
                     acc.quad("buildings", "hall_flashing", P3(a + nout * 0.03, wall_top), P3(c_ + nout * 0.03, wall_top),
@@ -2575,7 +2577,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     for u in FK.downpipe_positions(L, ops, f"{key}:{ei}", spacing):
                         FK.downpipe(acc, a, d, nout, u, zbot + 0.4, pipe_top, hopper=not gutter)
                 # ADR 0081 hall kit: wall louvres (half of the dockless walls), one caged roof ladder per bigger hall
-                if not dk and L > 14 and zt - zref > 5.0 and FK.hfloat(key, ei, "louvre") < 0.5:
+                if (b["ovr"].get("hall_louvres", True) and not dk and L > 14 and zt - zref > 5.0
+                        and FK.hfloat(key, ei, "louvre") < 0.5):
                     for j in range(1 + int(L > 40)):
                         u = FK.safe_u(2.6 if j == 0 else L - 2.6, [(o[0] - 0.7, o[1] + 0.7, *o[2:]) for o in ops], L)
                         if u is not None:

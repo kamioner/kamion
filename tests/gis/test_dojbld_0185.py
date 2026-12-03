@@ -86,7 +86,7 @@ def test_dojlidy_buildings_after_overrides():
     assert 152.06 + BM.roof_height(link, 152.06) - 0.30 == pytest.approx(165.08)
     assert hall["ovr"] == {"wall_material": "hall_wall_smooth", "hall_bands": False, "hall_windows": False,
                            "hall_sign": False, "hall_plinth_z": 153.45, "hall_trim_m": 0.12,
-                           "hall_panel_courses": 16, "downpipes": False}
+                           "hall_panel_courses": 16, "downpipes": False, "hall_louvres": False}
     assert hall["poly"].intersection(wing["poly"]).area < 0.5
     assert wing["poly"].area == pytest.approx(3234, rel=0.02) and wing["typ"] == "hall"
     # wing roof 5.7 m under the hall roof (ADR 0242, GUGiK NMPT: LoD1 base 152.06 + 18.92 LoD1 / + 13.2)
