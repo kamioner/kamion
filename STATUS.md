@@ -1923,3 +1923,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Liczba wpisów 193 → 213, wszystkie wcześniejsze wiersze zachowane. Budżety GIS 77/77. Dodatkowe testy 33 PASS, 1 FAIL w historycznym wzorcu tekstur ADR 0281 (brakuje field_bale_atlas). Zawężono B-207/B-209/B-211 po sprawdzeniu dowodów i potwierdzono stary bbox mozaiki ORTO. Raport i dowody w artifacts/codex-backlog-r9-s25, brak kafli do odświeżenia po audycie.
 - Następny krok lidera po publikacji #12. `git diff bcf9690c5..codex-backlog-r9-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Unity opisano w WYNIKI.md.
+
+## codex-b204-s25 · rozpoznanie
+
+- ADR 0291 i HANDOVER potwierdzają wdrożoną kolejność D3D11 → D3D12. W docs/02 nadal przypisano D3D12 do aktualnego stosu i do opisu maszyny deweloperskiej. W planie #12 pomiary porównawcze zaplanowano na D3D11.
+- Następny krok. `rg -n 'WindowsGraphicsApis|D3D12_ARG|D3D12_LAUNCHER' game/Assets/_Project/Editor/Setup/ProjectSetup.cs scripts/postbuild-windows.py`.
