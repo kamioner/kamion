@@ -197,14 +197,11 @@ Shader "Kamion/Sky"
                     // Reflection captures explicitly bypass display compression, as the analytic dome does.
                     if (_KamionSkyCapOff > 0.5)
                         cloudY = _SkyZenith.w * (1.0 + 2.0 * max(d.y, 0.0)) / 3.0 * clearCloud.y;
-                    // haze-s24 (ADR 0332): aerial perspective of the cloud instead of a linear 0..10 deg ramp to the flat
-                    // fog colour (that ramp erased every cloud shape in the lowest 10 deg: a featureless grey "fog wall").
-                    // Beer-Lambert with the terrain's own Koschmieder beta (_KamionHaze.x) over the slant path through a
-                    // ground haze veil of height kCloudVeilM: T = exp(-beta * h / sin(el)). The photograph already holds
-                    // the haze of its capture day, so only this residual veil is added (WORKING_VALUE 300 m).
-                    // Transmission reduces the contrast alongside the elevation-dependent opacity in CloudDeck.
-                    const float kCloudVeilM = 300.0;
-                    float cloudT = exp(-_KamionHaze.x * kCloudVeilM / max(d.y, 1e-3));
+                    // ADR 0332: Beer-Lambert through the residual cloud veil. Its zenith optical depth
+                    // was calibrated at 300 m with 20 km visibility. Keep that calibration as the
+                    // summer ground visibility changes so the bright low cloud bank stays subdued.
+                    const float kCloudVeilTau = 3.912 * 300.0 / 20000.0; // WORKING_VALUE
+                    float cloudT = exp(-kCloudVeilTau / max(d.y, 1e-3));
                     // agy-clouds-s24 (ADR 0332 addendum 3): shaded cloud undersides catch cool sky scatter while sunlit
                     // tops stay warm-white (unit-luma tints so exposure stays anchored; D100 sky saturation x2 above is
                     // untouched). Soft wispy opacity curve removes the sharp cotton-sprite contour at zero extra fetches.

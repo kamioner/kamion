@@ -1556,3 +1556,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b061-wallgates-s25/offline_qa.py after`.
 - Odbiór offline: obejrzano elewacje testowe i halę przed/po, `ortho_tile` oraz pięć zbliżeń dróg. W czterech bramkach budżetowych 76/76, razem 100 zaliczonych i 1 pominięty. Raport i PNG w `artifacts/codex-b061-wallgates-s25/` w worktree i w katalogu nadrzędnym.
 - Następny krok dla lidera: `git show 6280cade2`, następnie wspólne redo `bialystok-dojlidy` i High clear/overcast na `photo-P11-094` według `WYNIKI.md`.
+
+## B-089 — horyzont i widzialność
+
+- Audyt: ADR 0199 zamyka koralowy pas zmierzchu, a 0332 usuwa szary pas chmur Clear. W bieżących presetach nadal jest 20 km Clear oraz 8 km i przyziemny welon Overcast.
+- Następny krok: `uv run --no-project python artifacts/codex-b089-sky-s25/qa.py` — porównać presety w tych samych kadrach offline oraz zmierzyć kontrast wzorców.
+
+- Wdrożenie: Clear 40 km, Overcast 41 km bez aktywnego welonu przyziemnego. Zachowano skalibrowaną głębokość optyczną welonu chmur Clear oraz test działania warstwy z 0080.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline: cztery bramki budżetowe 76/76. Stałe EV100 15 i dwa kierunki. Na 2 km zachowany kontrast 67,62 → 82,23% Clear, 7,78 → 82,63% Overcast. Próbki kopuły Overcast w paśmie ±0,1° zachowują przewagę B nad R.
+- Następny krok dla lidera: `git merge --no-ff codex-b089-sky-s25` po fali 20, po kontroli PC High clear/overcast przed i po według WYNIKI.md. Kafle do redo: brak.
+
+- Przegląd `visual-critic`: PASS offline. Obejrzano cztery arkusze A/B i dwa archiwalne kadry 0332. Pozostaje odbiór rzeczywistej krawędzi terenu i pokładu chmur w URP.
+- Następny krok dla lidera: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b089-sky-s25`, potem próby PC High z WYNIKI.md.
