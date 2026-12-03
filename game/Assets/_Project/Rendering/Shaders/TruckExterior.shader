@@ -734,9 +734,15 @@ Shader "Kamion/Truck Exterior"
                     float roofHeight = TransformWorldToObject(i.positionWS).y;
                     float roofUp = TransformWorldToObjectDir(i.normalWS).y;
                     float roof = smoothstep(2.25, 2.50, roofHeight) * smoothstep(0.10, 0.65, roofUp) * m.b;
+                    float palePaint = smoothstep(0.28, 0.50, min(_PaintColor.r, min(_PaintColor.g, _PaintColor.b)));
                     float clip = _KamionTone.w;
-                    float3 compressed = TruckLampHueLimit(col.rgb, 0.45 * clip, 0.95 * clip);
-                    col.rgb = lerp((float3)col.rgb, compressed, roof);
+                    Light sun = GetMainLight();
+                    float sunPeak = max(sun.color.r, max(sun.color.g, sun.color.b));
+                    float strongSun = smoothstep(0.25, 0.55, sun.direction.y) * smoothstep(0.5, 1.1, sunPeak);
+                    // Set back the whole sunlit range before the soft ceiling, so the LUT's flat tip
+                    // cannot turn the roof into a uniform patch.
+                    float3 compressed = TruckLampHueLimit(col.rgb * 0.62, 0.65 * clip, 0.95 * clip);
+                    col.rgb = lerp((float3)col.rgb, compressed, roof * palePaint * strongSun);
                 }
                 // Cab view (review r4 L1): the A-pillars, door frames and mirror housings seen from the driver's seat get the
                 // same local shadow lift as the interior (Kamion/Cab Interior); zero outside the cab view.

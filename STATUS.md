@@ -1606,3 +1606,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-066: generator prefabu oznacza powłokę kabiny we wszystkich LOD. Shader kompresuje najjaśniejsze partie lakieru na koronie przed LUT. Próg wejściowy pochodzi z bieżącej krzywej D23 po uwzględnieniu toe.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-owner-dec-truck-s25/render_roof.py`.
+
+- B-066: po iteracji ograniczono korektę do jasnego lakieru w ostrym słońcu. Blender na 65 345 pikselach korony: clear p99–p50 2,99 → 6,54 p.p., luma ≥97% 33,84% → 0%. Overcast 5,56 p.p. w obu wariantach.
+- Następny krok: `pwsh -File artifacts/codex-owner-dec-truck-s25/downhill.ps1` i porównać energię poślizgu na trzech profilach drogi.
