@@ -1562,3 +1562,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Implementacja aktualizuje istniejące subassety siatek i przenosi zapisane fileID na obiekty o tej samej tożsamości w scenie i prefabach. Zebrano sześć kadrów bazowych High clear/overcast.
 - Następny krok: `pwsh artifacts/codex-b068-drivinglab-s25/run-fixed.ps1 -Visual -Tests`.
+
+- Po korekcie błędu składni dwie generacje Win64 zakończyły się `DRIVINGLAB_RESULT: OK`. Porównanie wykazało 0 różnic w 80 plikach oraz 0 nierozwiązanych lokalnych PPtr w scenie, siatkach i prefabach.
+- Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter 'DrivingLabSceneTests|StraightRunAutopilotTests'` w trwającym przebiegu odbioru. Porównać PNG dla obu wariantów High.

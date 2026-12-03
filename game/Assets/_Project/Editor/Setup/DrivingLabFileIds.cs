@@ -45,12 +45,22 @@ namespace Game.Editor.Setup
                     throw new IOException("Could not save " + path);
                 if (prior == null) return;
 
-                if (RestoreIds(path, prior, Capture(path, scene.GetRootGameObjects(), sceneObjects: true)))
-                    EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                var current = Capture(path, scene.GetRootGameObjects(), sceneObjects: true);
+                string stable = RestoreIds(prior, current);
+                if (stable == current.Text) return;
+
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                ReplaceAssetText(path, stable);
+                EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             }
             catch
             {
-                RestoreOriginal(path, prior);
+                if (prior != null)
+                {
+                    EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                    ReplaceAssetText(path, prior.Text);
+                    EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                }
                 throw;
             }
         }
@@ -63,14 +73,18 @@ namespace Game.Editor.Setup
             {
                 var saved = PrefabUtility.SaveAsPrefabAsset(root, path);
                 if (saved == null) throw new IOException("Could not save " + path);
-                if (prior == null || !RestoreIds(path, prior, Capture(path, new[] { saved }, sceneObjects: false)))
-                    return saved;
+                if (prior == null) return saved;
 
+                var current = Capture(path, new[] { saved }, sceneObjects: false);
+                string stable = RestoreIds(prior, current);
+                if (stable == current.Text) return saved;
+
+                ReplaceAssetText(path, stable);
                 return AssetDatabase.LoadAssetAtPath<GameObject>(path);
             }
             catch
             {
-                RestoreOriginal(path, prior);
+                if (prior != null) ReplaceAssetText(path, prior.Text);
                 throw;
             }
         }
@@ -89,11 +103,6 @@ namespace Game.Editor.Setup
             {
                 File.Delete(staging);
             }
-        }
-        static void RestoreOriginal(string path, Snapshot prior)
-        {
-            if (prior == null) return;
-            ReplaceFile(path, prior.Text);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
         }
 
@@ -109,8 +118,8 @@ namespace Game.Editor.Setup
                 GlobalObjectId.GetGlobalObjectIdsSlow(items, ids);
                 for (int i = 0; i < items.Length; i++)
                 {
-                    'long id = unchecked((long)(items[i] is GameObject go && PrefabUtility.IsAnyPrefabInstanceRoot(go)
-                        ? ids[i].targetPrefabId : ids[i].targetObjectId));'
+                    long id = unchecked((long)(items[i] is GameObject go && PrefabUtility.IsAnyPrefabInstanceRoot(go)
+                        ? ids[i].targetPrefabId : ids[i].targetObjectId));
                     if (id != 0) keys.Add(id, objects[items[i]]);
                 }
             }
@@ -134,7 +143,6 @@ namespace Game.Editor.Setup
                 string path = FormattableString.Invariant($"{parent}/{go.name.Length}:{go.name}[{occurrence}]");
                 if (sceneObjects && PrefabUtility.IsAnyPrefabInstanceRoot(go))
                     objects.Add(go, path + "/PrefabInstance");
-
                 else if (!sceneObjects || PrefabUtility.GetCorrespondingObjectFromSource(go) == null)
                     objects.Add(go, path + "/GameObject");
 
@@ -177,8 +185,8 @@ namespace Game.Editor.Setup
 
             var text = new StringBuilder(generated.Text.Substring(0, newDocuments[0].Offset));
             // Keep the former serialization order for surviving objects.
-            'var order = oldDocuments.Select(doc => doc.Id).Concat(newDocuments.Select(doc => remapped[doc.Id]))
-                .Distinct().Where(id => id != long.MaxValue).Append(long.MaxValue);'
+            var order = oldDocuments.Select(doc => doc.Id).Concat(newDocuments.Select(doc => remapped[doc.Id]))
+                .Distinct().Where(id => id != long.MaxValue).Append(long.MaxValue);
             foreach (long id in order)
             {
                 if (!byId.TryGetValue(id, out var doc)) continue;
@@ -192,11 +200,7 @@ namespace Game.Editor.Setup
                 }));
             }
 
-            string result = text.ToString();
-            if (result == generated.Text) return false;
-            ReplaceFile(path, result);
-            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
-            return true;
+            return text.ToString();
         }
 
         sealed class Document
@@ -227,9 +231,14 @@ namespace Game.Editor.Setup
                 {
                     var instance = PrefabInstance.Match(body);
                     var source = PrefabSource.Match(body);
-                    if (!instance.Success || !source.Success ||
-                        !snapshot.Keys.TryGetValue(ParseId(instance.Groups[1].Value), out var instanceKey))
-                        throw new InvalidDataException("Missing identity for a stripped DrivingLab prefab object.");
+                    if (!instance.Success || !source.Success)
+                        throw new InvalidDataException("Invalid stripped DrivingLab prefab object.");
+                    if (!snapshot.Keys.TryGetValue(ParseId(instance.Groups[1].Value), out var instanceKey))
+                    {
+                        if (!allowMissingObjects)
+                            throw new InvalidDataException("Missing identity for a stripped DrivingLab prefab object.");
+                        instanceKey = "MissingPrefab/" + instance.Groups[1].Value;
+                    }
                     key = instanceKey + "/" + type + "/" + source.Groups[1].Value;
                 }
                 else if (snapshot.Keys.TryGetValue(id, out var hierarchy))
@@ -239,9 +248,12 @@ namespace Game.Editor.Setup
                 else
                 {
                     // Scene settings and SceneRoots have engine-owned anchors.
-                    if (type != "29" && type != "104" && type != "157" && type != "196" && type != "1660057539")
+                    if (type == "29" || type == "104" || type == "157" || type == "196" || type == "1660057539")
+                        key = type;
+                    else if (allowMissingObjects)
+                        key = type + "/MissingObject/" + header.Groups[2].Value;
+                    else
                         throw new InvalidDataException("Missing DrivingLab hierarchy identity for " + type + " &" + id);
-                    key = type;
                 }
                 docs.Add(new Document { Id = id, Class = type, Key = key, Body = body, Offset = header.Index, Stripped = stripped });
             }
