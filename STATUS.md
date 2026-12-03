@@ -1556,3 +1556,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Test odtworzył raporty `hero_building`, `hero_depot` i `hero_bridge`, wywołał `landmark_prototypes` i sprawdził 21 GLB. Wszystkie dane prototypów zgodne z metadanymi, progami i rzeczywistą liczbą trójkątów. Nowy test, cztery bramki budżetowe i test EC razem: 137 passed.
 - Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-landmark-meta-audit-s25/render-audit.py` i sprawdzenie manifestów C.
+
+- Krok 3. Obejrzano oba PNG offline. Historyczny manifest EC 3 → 2 dla obu kominów, bez zmian GLB. Eksport próbny w katalogu tymczasowym potwierdził możliwość powrotu błędu. Końcowe 137 testów pod slotem heavy, slot zwolniony. Jedyny kafel do redo to bialystok-industrial-c.
+- Następny krok dla lidera po fali 20 `git merge --no-ff codex-landmark-meta-audit-s25` i kontrola manifestu C oraz render High clear/overcast według WYNIKI.md.
