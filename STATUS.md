@@ -1570,3 +1570,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przegląd `visual-critic`: PASS offline. Obejrzano cztery arkusze A/B i dwa archiwalne kadry 0332. Pozostaje odbiór rzeczywistej krawędzi terenu i pokładu chmur w URP.
 - Następny krok dla lidera: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b089-sky-s25`, potem próby PC High z WYNIKI.md.
+
+## B-085 — oświetlenie belki i jezdni
+
+- Audyt: ADR 0182 przewiduje osobną poprawkę światła na otoczeniu. ADR 0297 mierzy poświatę na ekranie. `TruckLights` zasila emisję kloszy i halo, a standardowe shadery odbiorników uwzględniają pule uliczne i światło przednie. Wdrożenia B-085 ani próbki RGB z odbiorników nie znaleziono.
+- Następny krok: `blender -b --factory-startup --python artifacts/codex-b085-lampbeam-s25/offline_qa.py` — użyć eksportu FBX i porównać światło bez halo.
