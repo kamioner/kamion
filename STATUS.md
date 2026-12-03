@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównano kod, HANDOVER i raporty B-158 oraz recenzji. Zatwierdzony wpis z `Cargo24T` przeszedł bramkę z 0 błędów i 0 kontroli oczekujących. Próby katalogu przed poprawką 8/17, wszystkie 9 prób odrzucenia zawiodło.
 - Następny krok po wdrożeniu kontroli zapisu. `dotnet test tools/nav-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~CargoCatalog`.
+
+## codex-b158fix-s25 · walidacja presetu
+
+- Bramka wymaga nazwy z produkcyjnego typu `CargoPreset` i zgłasza pole z ID oferty. Zachowano typ w tym samym module, a runner kompiluje jego źródło z gry.
+- Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj -c Release`, następnie cztery bramki GIS przez `wgpy.cmd`.

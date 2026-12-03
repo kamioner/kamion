@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Game.UI.Navigation;
+using Game.Vehicle.Runtime;
 using Game.World.Streaming;
 
 namespace Game.Editor.Build
@@ -44,6 +45,12 @@ namespace Game.Editor.Build
                 void Error(string field, string reason) => error($"{context}.{field}: {reason}");
                 void Incomplete(string field, string reason) =>
                     (trip.surveyAccepted ? error : pending)($"{context}.{field}: {reason}");
+
+                // CanStartJob compares the exact enum name to the catalog value.
+                if (string.IsNullOrWhiteSpace(trip.cargoPreset))
+                    Error("cargoPreset", "required preset name is missing");
+                else if (!Enum.IsDefined(typeof(CargoPreset), trip.cargoPreset))
+                    Error("cargoPreset", $"unknown preset '{trip.cargoPreset}', expected {string.Join(", ", Enum.GetNames(typeof(CargoPreset)))} (case-sensitive)");
 
                 if (trip.tiles == null || trip.tiles.Length == 0)
                 {
