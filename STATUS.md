@@ -1908,3 +1908,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Uzupełniono oba wiersze B-178. WYNIKI.md i obejrzane wykresy PNG przed/po są w `artifacts/codex-b178-s25/`. Graf ma 81 całkowitych kotwic poziomych. Kafle do odświeżenia z powodu B-178: brak.
 - Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b178-s25` i kontrola istniejącego szwu. `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.WorldStreamingPlayModeTests.Dk65_03_To_04_RouteAutopilot_LoadsTheNeighbourAdditively`.
+
+## codex-b192-s25 · rozpoznanie
+
+- ADR 0264, HANDOVER i raport polskich etykiet potwierdzają wspólny katalog nazw wierszy. B-192 pozostaje otwarte: monit pada w tej bazie skraca etykietę. Raport B-189 dokumentuje osobną zmianę obsługi anulowania na gałęzi oczekującej na integrację.
+- Następny krok. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj -c Release` po dodaniu próby zgodności etykiety, ścieżki i monitu.
