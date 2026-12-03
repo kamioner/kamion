@@ -35,6 +35,9 @@ stanów. Przy `-SkipDevBuild -DevApk <apk>` sprawdza flagę debuggable w manife�
 `-TraceFrom`) wymaga wpisów logcat potwierdzających Development, Vulkan, Low oraz zapis niepustej kolekcji dla każdego
 odcinka. Przed przejazdami zamknij edytory Unity i poczekaj na zwolnienie slotów Unity. `PHONE_RUN` wstrzymuje nowe
 przydziały na czas pomiaru.
+`phone-p99.ps1` wykonuje do 20 prób połączenia z telefonem, z 30 s przerwy między próbami. Błąd lub przekroczenie
+limitu czasu `adb start-server` zużywa jedną próbę. Log przejazdu zawiera przyczyny nieudanych prób, a po ich
+wyczerpaniu skrypt zwraca ostatnią przyczynę.
 
 ## Wyniki przed/po (A16, Low 30 FPS, okno od 25 s; dowody `artifacts/perf-p99-0177/{s17-probe,trace,ab}`)
 Nowe kolekcje (build Development `7208ebff1a`, świat s17): g3a 85 wariantów / 159 stanów (stare 78/140), g3b 78/154 (stare 67/134)

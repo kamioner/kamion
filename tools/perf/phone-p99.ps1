@@ -39,13 +39,22 @@ New-Item -ItemType Directory -Force $OutDir | Out-Null
 $log = Join-Path $OutDir 'phone-p99.log'
 function L($m) { $s = "$(Get-Date -Format 'HH:mm:ss') $m"; Write-Host $s; Add-Content $log $s }
 function Wait-Device {
-    for ($i = 0; $i -lt 20; $i++) {
-        Start-AdbServer
-        $st = "$((& $adb -s $Serial get-state) 2>&1)"
-        if ($st -match '^device') { return }
-        L "A16 not online ($st), retry in 30 s"; Start-Sleep -Seconds 30
+    $maxAttempts = 20
+    for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+        try {
+            Start-AdbServer
+            $state = "$((& $adb -s $Serial get-state) 2>&1)".Trim()
+            if ($state -eq 'device') { return }
+            $reason = "adb get-state returned '$state'"
+        } catch {
+            $reason = $_.Exception.Message
+        }
+        L "A16 not online on attempt $attempt/$maxAttempts ($reason)"
+        if ($attempt -lt $maxAttempts) {
+            Start-Sleep -Seconds 30
+        }
     }
-    throw 'A16 offline for 10 min'
+    throw "A16 not online after $maxAttempts attempts. Last failure: $reason"
 }
 function Test-Unlocked { Test-DeviceUnlocked $Serial }
 
@@ -60,8 +69,8 @@ $adbReady = $false
 try {
     L "lock taken ($Owner)"
     Assert-PhoneRunReady $lock
-    $adbReady = $true
     Wait-Device
+    $adbReady = $true
     if ($Apk) {
         L "install $Apk"
         & $adb -s $Serial install -r $Apk | Out-Null

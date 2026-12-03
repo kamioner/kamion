@@ -9,6 +9,57 @@ $OutDir = (Resolve-Path -LiteralPath $OutDir).Path
 $gate = Join-Path $repo 'scripts/gate12-phone.ps1'
 $ps = (Get-Process -Id $PID).Path
 
+# Load just Wait-Device. Running the phone script would take the shared lock.
+$phoneAst = [System.Management.Automation.Language.Parser]::ParseFile(
+    "$repo/tools/perf/phone-p99.ps1", [ref]$null, [ref]$null)
+$waitDevice = $phoneAst.Find({
+    param($node)
+    $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Wait-Device'
+}, $false).Body.GetScriptBlock()
+
+foreach ($startError in 'adb start-server failed (exit 1)', 'adb start-server timed out') {
+    & {
+        $events = [System.Collections.Generic.List[string]]::new()
+        $messages = [System.Collections.Generic.List[string]]::new()
+        $adb = 'Invoke-TestAdb'
+        $Serial = 'fixture'
+        function Start-AdbServer {
+            $events.Add('start-server')
+            if ($events.Count -eq 1) { throw $startError }
+        }
+        function Invoke-TestAdb { $events.Add($args -join ' '); 'device' }
+        function Start-Sleep { param($Seconds) $events.Add("sleep $Seconds") }
+        function L($m) { $messages.Add($m) }
+        try { & $waitDevice }
+        catch { throw "Wait-Device aborted after [$($events -join ', ')]: $($_.Exception.Message)" }
+        if (($events -join ', ') -ne 'start-server, sleep 30, start-server, -s fixture get-state' -or
+            $messages.Count -ne 1 -or -not $messages[0].Contains($startError)) {
+            throw "Incorrect recovery from ${startError}: [$($events -join ', ')] [$messages]"
+        }
+        Write-Host "PASS Wait-Device recovers after $startError (2 starts, 1 state check, 1 sleep)"
+    }
+}
+& {
+    $starts = [System.Collections.Generic.List[int]]::new()
+    $sleeps = [System.Collections.Generic.List[int]]::new()
+    $messages = [System.Collections.Generic.List[string]]::new()
+    $adb = 'Invoke-TestAdb'
+    function Start-AdbServer {
+        $starts.Add($starts.Count + 1)
+        throw "adb start-server failure $($starts.Count)"
+    }
+    function Invoke-TestAdb { throw 'get-state was called after a failed start' }
+    function Start-Sleep { param($Seconds) $sleeps.Add($Seconds) }
+    function L($m) { $messages.Add($m) }
+    $failure = try { & $waitDevice } catch { $_.Exception.Message }
+    if ($starts.Count -ne 20 -or $sleeps.Count -ne 19 -or @($sleeps | Where-Object { $_ -ne 30 }).Count -ne 0 -or
+        $messages.Count -ne 20 -or $failure -notmatch 'failure 20$' -or
+        $messages[-1] -notmatch 'failure 20' -or $messages[-1] -match 'retry') {
+        throw "Incorrect retry exhaustion: $($starts.Count) starts, $($sleeps.Count) sleeps, $($messages.Count) log entries, [$failure]"
+    }
+    Write-Host 'PASS Wait-Device reports the last cause after 20 starts, 19 sleeps and 20 log entries'
+}
+
 # Every Gate12 invocation is a DryRun, including tests of invalid arguments.
 $null = & $ps -NoProfile -File $gate -SkipInstall -Only s080_solo_1,s080_40t -DryRun -OutDir "$OutDir/file"
 if ($LASTEXITCODE) { throw 'Gate12 -File failed' }
