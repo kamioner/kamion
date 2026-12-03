@@ -1928,3 +1928,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. ADR 0173 i raport rundy 9 potwierdzają różnicę między SHA manifestu a preflightem. Regresja na fikcyjnej kotwicy przed poprawką daje 4 PASS i 1 FAIL (CRLF).
 - Następny krok: uzgodnić SHA grafu z zapisem manifestu i ponowić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -v tests/gis/test_wave_preflight.py`.
+- Krok 2. Zapis manifestu świata i weryfikacja grafu kotwicy używają wspólnego SHA po normalizacji LF według ADR 0173. Porównanie rozmiaru i surowego SHA GLB jest zachowane.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_preflight.py tools/worldgen/tests/test_determinism_0173.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

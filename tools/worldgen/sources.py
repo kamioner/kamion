@@ -36,6 +36,11 @@ def sha256_of(path: Path) -> str:
     return h.hexdigest()
 
 
+def sha256_text_lf(path: Path) -> str:
+    """Hash text with CRLF normalised to LF for world manifests (ADR 0173)."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 @contextmanager
 def atomic_output(path: Path):
     """Write in the destination directory and publish only a completed file."""

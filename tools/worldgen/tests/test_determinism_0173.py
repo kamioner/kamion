@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from qa.compare_world import compare  # noqa: E402
+from sources import sha256_text_lf  # noqa: E402
 from streetscape.far_field import _sha256  # noqa: E402
 
 
@@ -21,6 +22,7 @@ def test_source_hash_ignores_crlf(tmp_path):
     lf.write_bytes(b"x: 1\ny: [2, 3]\n")
     crlf.write_bytes(b"x: 1\r\ny: [2, 3]\r\n")
     assert _sha256(lf) == _sha256(crlf)
+    assert sha256_text_lf(lf) == sha256_text_lf(crlf) == _sha256(lf)
     g1, g2 = tmp_path / "a.geojson", tmp_path / "b.geojson"
     g1.write_bytes(b'{"a":\n1}')
     g2.write_bytes(b'{"a":\r\n1}')
@@ -29,7 +31,7 @@ def test_source_hash_ignores_crlf(tmp_path):
 
 def test_build_world_hashes_lf_normalised():
     src = (Path(__file__).resolve().parents[1] / "roads" / "build_world.py").read_text(encoding="utf-8")
-    assert 'sha(p.read_bytes().replace(b"\\r\\n", b"\\n"))' in src
+    assert "srcs[k] = sha256_text_lf(p) if p.exists() else None" in src
 
 
 def _place(blocked):
