@@ -374,7 +374,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     FU.fences(lin, src, origin, shapely.union_all([roads_poly] + HBD.fence_cut(heroes) + MG.fence_cut(mg_kits)), frep,
               styles=FU.fence_styles(overrides), net=w.net,
               decks=[p for p in w.buf.parts if p.layer == "bridge" and p.mat.startswith("road_")],
-              cutting_walls=wall_ids, bank=bank)
+              cutting_walls=wall_ids, bank=bank, overrides=overrides)
     CS.fences(lin, sites, roads_poly, rep)          # ADR 0214: temporary site fence facing the road
     def znat(e, n):                              # natural ground (NMT, decks removed): embankment height
         return PV.bilinear(hf.z, hf, np.asarray(e, float), np.asarray(n, float))
