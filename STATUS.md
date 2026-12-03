@@ -1993,3 +1993,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez współdzielony wgpy.cmd: 94/94 w 62,44 s (pogoda 11, doctor 6, budżety GIS 77). Rzeczywisty doctor -Offline zwrócił 0. Tabela 233 → 233 unikalne ID, TOP-20 rund 6–10 zgodne z bazą. Obejrzano PNG przed i po. Unity i generowanie kafli pozostawiono poza przebiegiem; lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. W katalogu integracyjnym: git log --first-parent --oneline e59425015..codex-docs-merge-s25 i git diff --stat e59425015..codex-docs-merge-s25, następnie własna integracja i pwsh -NoProfile -File scripts/doctor.ps1 -Offline. Dowody i zakres przyszłego odbioru Unity w artifacts/codex-docs-merge-s25/WYNIKI.md.
+
+## codex-b232-s25 · rozpoznanie
+
+- ADR 0270, 0328 i 0329, HANDOVER oraz raporty nie wykazują wcześniejszego odbioru B-232. W bazie `NavVoicePlayer.Step` tłumi miks przy UI 0 tak samo jak przy UI dodatnim. Zakres rundy 10 obejmuje audyt offline z porównaniem obwiedni.
+- Następny krok. `dotnet run --project artifacts/codex-b232-s25/proba/Proba.csproj -- artifacts/codex-b232-s25`
