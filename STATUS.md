@@ -1798,3 +1798,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b092fix-s25/pytest-po.txt` po zakończeniu regresji i bramek GIS, potem zapisać odbiór i sprawdzić PNG.
 - Potwierdzono, że sama podmiana PNG przy zachowanym `stats.txt` przechodziła po walidacji stanu. Powiązano wpis audytu z bajtami zapisanego kadru przez SHA-256 i dodano regresję.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/scripts/test_b092_light_metrics.py` po dołączeniu skrótu PNG.
+- Odbiór offline zakończony: regresja 5/16 → 16/16, GIS 77/77, łącznie 93 zaliczenia. Obejrzano archiwalne PNG Clear, Overcast i LowSun. Raport i dowody skopiowano do katalogu zadania. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b092fix-s25/ODBIOR.md` i odbiór Win64, PC High Clear/Overcast oraz osobnej pary SSAO.
