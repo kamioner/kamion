@@ -1890,3 +1890,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b167-s25 — weryfikacja offline i dokumentacja
 - Pełny runner .NET 352/352, cztery zestawy GIS 77/77. Zapisano wyniki B-167 w obu wierszach backlogu oraz ADR 0020.
 - Następny krok: `dotnet test tools/physics-runner/Tests -c Release --filter FullyQualifiedName~CabDistanceTests --logger 'console;verbosity=detailed'` i zapis porównania PNG w katalogu dowodów.
+
+### codex-b167-s25 — przekazanie
+- Próba celowana po zmianach 5/5. Próbki .NET przed i po zgodne. Obejrzano oba PNG z wykresami. Raport i dowody: `artifacts/codex-b167-s25/WYNIKI.md`.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b167-s25`, potem kontrola kabiny Win64 i High clear/overcast według raportu. Kafle do odświeżenia: brak.
