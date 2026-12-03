@@ -1,9 +1,13 @@
 using System.Collections;
+using System.Reflection;
 using Game.Cameras;
 using Game.UI.Driving;
+using Game.Vehicle.Physics;
+using Game.Vehicle.Runtime;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace Game.Tests
 {
@@ -17,12 +21,55 @@ namespace Game.Tests
     {
         DrivingHud m_Hud;
         RenderTexture m_Mirror;
+        GameObject m_Tractor;
 
         [TearDown]
         public void TearDown()
         {
             if (m_Hud != null) Object.Destroy(m_Hud.gameObject);
             if (m_Mirror != null) { m_Mirror.Release(); Object.Destroy(m_Mirror); }
+            if (m_Tractor != null) Object.Destroy(m_Tractor);
+        }
+
+        [UnityTest]
+        public IEnumerator DesktopTelemetry_AllocationAndText()
+        {
+            m_Tractor = new GameObject("Telemetry tractor");
+            var tractor = m_Tractor.AddComponent<VehicleBody>();
+            tractor.Initialize(VehicleDataAsset.LoadDefault());
+            tractor.enabled = false;
+            m_Tractor.GetComponent<Rigidbody>().isKinematic = true;
+            m_Hud = DrivingHud.Create(null, new DrivingHudContext { Vehicle = tractor, DevDiagnostics = true }, overlay: true);
+            m_Hud.enabled = false;
+            m_Hud.OverrideScreen(new Vector2(1920, 1080), new Rect(0, 0, 1920, 1080), 96, desktop: true);
+            var label = m_Hud.transform.Find("SafeArea/Telemetry/Body").GetComponent<Text>();
+            var nextRefresh = typeof(DrivingHud).GetField("m_NextTelemetry", BindingFlags.Instance | BindingFlags.NonPublic);
+            System.Action refresh = m_Hud.RefreshNow;
+            yield return null;
+
+            const int samples = 32;
+            foreach (bool visible in new[] { false, true })
+            {
+                m_Hud.SetTelemetryVisible(visible);
+                tractor.Input = new DriverInput { Steer = 0.134f };
+                nextRefresh.SetValue(m_Hud, 0f);
+                refresh();
+                if (visible) StringAssert.Contains("skręt +0,13", label.text);
+                int unchanged = 0, changing = 0, between = 0;
+                for (int i = 0; i < samples; i++)
+                {
+                    nextRefresh.SetValue(m_Hud, 0f);
+                    unchanged += GcAllocCounter.Count(refresh);
+                    between += GcAllocCounter.Count(refresh);
+                    tractor.Input.Steer = -tractor.Input.Steer;
+                    nextRefresh.SetValue(m_Hud, 0f);
+                    changing += GcAllocCounter.Count(refresh);
+                    if (visible) StringAssert.Contains(tractor.Input.Steer < 0 ? "skręt -0,13" : "skręt +0,13", label.text);
+                    yield return null;
+                }
+                Debug.Log($"B-098 visible={visible} samples={samples} GC.Alloc unchanged={unchanged} changing={changing} between={between}");
+                Assert.That(between, Is.Zero);
+            }
         }
 
         [UnityTest]

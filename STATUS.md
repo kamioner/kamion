@@ -1561,3 +1561,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: ADR 0244 i obecny kod potwierdzają alokacje przejściowe w HUD-zie telemetrii, wierszu sprzęgania i nakładce F3. Testy PC mierzą dotąd ścieżkę bez aktywnej telemetrii.
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PcHudGc0244Tests` pod slotem heavy, po dodaniu próby A/B dla telemetrii.
+- Dodano próbę PlayMode z fizycznym modelem ciągnika, zmiennym skrętem i kontrolą polskiego formatu. Pokrywa odświeżenia wymuszone oraz klatki pomiędzy nimi.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PcHudGc0244Tests` pod slotem heavy dla pomiaru bazowego.
