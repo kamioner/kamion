@@ -2086,3 +2086,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ2-s25 · kontrola scaleń
 - Potwierdzono 39 scaleń. Uzupełniono siedem wierszy kryteriów odbioru z gałęzi źródłowych. Paket testów dystrybucji 131/131.
 - Następny krok. pwsh -NoProfile -File artifacts/codex-post12-integ2-s25/testy.ps1 -SzerokiGis.
+
+## codex-post12-integ2-s25 · bramki i Blender
+- Dystrybucja 131/131, cztery bramki budżetowe GIS 77/77. Blender 4.2.16 odtworzył B-141: lewy 64,86 → 13,04 mm, prawy 14,65 → 6,06 mm. Obejrzano nowe PNG próby oraz archiwum High w obu pogodach.
+- Następny krok. Get-Content artifacts/codex-post12-integ2-s25/exit-codes.txt po zakończeniu bieżącego zestawu testów offline.
