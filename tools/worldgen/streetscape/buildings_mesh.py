@@ -20,6 +20,7 @@ materials; 'collision' gets the LOD1 prism as material 'collision_building'.
 from __future__ import annotations
 
 import hashlib
+import logging
 import math
 
 import numpy as np
@@ -1197,7 +1198,8 @@ def ring_edges(ring):
     return [(c[i], c[(i + 1) % len(c)]) for i in range(len(c))]
 
 
-def roof_flat(acc, layer, poly, z, mat="roof_membrane", attic=0.3, skylights=False, key="", covering_col=None):
+def roof_flat(acc, layer, poly, z, mat="roof_membrane", attic=0.3, skylights=False, key="", covering_col=None,
+              glazed_area=None):
     if covering_col is not None:
         ang = _angle(poly)
         ca, sa = math.cos(ang), math.sin(ang)
@@ -1209,19 +1211,27 @@ def roof_flat(acc, layer, poly, z, mat="roof_membrane", attic=0.3, skylights=Fal
     for g in getattr(inner, "geoms", [inner]):
         if g.geom_type != "Polygon":
             continue
-        tri = shapely.constrained_delaunay_triangles(g)
-        T = np.array([np.asarray(t.exterior.coords)[:3] for t in tri.geoms])
-        if not len(T):
-            continue
-        cr = (T[:, 1, 0] - T[:, 0, 0]) * (T[:, 2, 1] - T[:, 0, 1]) - (T[:, 1, 1] - T[:, 0, 1]) * (T[:, 2, 0] - T[:, 0, 0])
-        T[cr < 0] = T[cr < 0][:, [0, 2, 1]]
-        V = np.concatenate([T.reshape(-1, 2), np.full((len(T) * 3, 1), z - attic)], axis=1)
-        uv = V[:, :2]
-        col = None
-        if covering_col is not None:
-            uv = (uv - center) @ axes
-            col = np.tile(covering_col, (len(V), 1))
-        acc.add(layer, mat, V, np.arange(len(V)).reshape(-1, 3), uv, COL=col)
+        surfaces = [(g, mat, covering_col)]
+        if glazed_area is not None:
+            surfaces = [(g.difference(glazed_area), mat, covering_col),
+                        (g.intersection(glazed_area), "skylight", None)]
+        for surface, material, color in surfaces:
+            for part in getattr(surface, "geoms", [surface]):
+                if part.geom_type != "Polygon" or part.is_empty:
+                    continue
+                tri = shapely.constrained_delaunay_triangles(part)
+                T = np.array([np.asarray(t.exterior.coords)[:3] for t in tri.geoms])
+                if not len(T):
+                    continue
+                cr = (T[:, 1, 0] - T[:, 0, 0]) * (T[:, 2, 1] - T[:, 0, 1]) - (T[:, 1, 1] - T[:, 0, 1]) * (T[:, 2, 0] - T[:, 0, 0])
+                T[cr < 0] = T[cr < 0][:, [0, 2, 1]]
+                V = np.concatenate([T.reshape(-1, 2), np.full((len(T) * 3, 1), z - attic)], axis=1)
+                uv = V[:, :2]
+                col = None
+                if color is not None:
+                    uv = (uv - center) @ axes
+                    col = np.tile(color, (len(V), 1))
+                acc.add(layer, material, V, np.arange(len(V)).reshape(-1, 3), uv, COL=col)
         if attic > 0:   # attic: inner faces + cap
             for ring in [g.exterior, *g.interiors]:
                 cc = np.asarray(ring.coords)
@@ -1804,29 +1814,35 @@ def load(fc, origin, overrides, hero=None, hero_collision=()):
 
 
 GATE_SNAP_M = 2.0              # an authored gate point may lie this far from the wall line it belongs to
+_LOG = logging.getLogger(__name__)
 
 
 def wall_gates(blds, overrides):
     """ADR 0196: authored sectional gates on hall walls (override `kind: wall_gates`, `gates: [{at_en: [E, N], width_m,
     height_m}]`). A gate is positional - it goes to the hall wall nearest to its point (within GATE_SNAP_M), so it
-    survives a re-cut of the footprint by `building_part` overrides. Plain sectional door, no lettering. A gate with
-    no hall wall in reach is an authoring error (never silently dropped)."""
+    survives a re-cut of the footprint by `building_part` overrides. If the attachment is lost, warn and skip only
+    the affected gate (B-061)."""
     for o in overrides:
         if o.get("kind") != "wall_gates":
             continue
         for k, g in enumerate(o.get("gates") or []):
-            pt = shapely.Point(*[float(x) for x in g["at_en"]])
+            gate_id = f"{o['id']}:{k}"
+            point = [float(x) for x in g["at_en"]]
+            pt = shapely.Point(*point)
+            gate = {"p": np.array(pt.coords[0]), "w": float(g.get("width_m", 4.0)),
+                    "h": float(g.get("height_m", 4.5)), "id": gate_id}
             best = None
             for b in blds:
-                if b["typ"] != "hall" or b["ovr"].get("hero_asset") or b["ovr"].get("frontage"):
+                if b["typ"] != "hall" or any(b["ovr"].get(key) for key in ("hero_asset", "frontage", "lod2_shell")):
                     continue
                 dd = b["poly"].exterior.distance(pt)
                 if dd <= GATE_SNAP_M and (best is None or dd < best[0]):
                     best = (dd, b)
             if best is None:
-                raise ValueError(f"wall_gates {o['id']} gate {k}: no hall wall within {GATE_SNAP_M} m of {g['at_en']}")
-            best[1].setdefault("gates", []).append({"p": np.array(pt.coords[0]), "w": float(g.get("width_m", 4.0)),
-                                                    "h": float(g.get("height_m", 4.5)), "id": f"{o['id']}:{k}"})
+                _LOG.warning("wall_gates %s skipped at local E/N %s: no hall wall within %.1f m",
+                             gate_id, point, GATE_SNAP_M)
+                continue
+            best[1].setdefault("gates", []).append(gate)
 
 
 def gate_openings(gates, a, d, L, zref, zt, ops):
@@ -2869,7 +2885,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 acc, front, edges, lambda e_, n_: float(hf.sample(np.array([e_]), np.array([n_]))[0]))]
         for g_ in gates_b:
             if not g_.get("done"):
-                raise ValueError(f"wall gate {g_['id']}: does not fit the wall it snaps to (building {key})")
+                _LOG.warning("wall_gates %s skipped at local E/N %s: does not fit the wall of building %s",
+                             g_["id"], g_["p"].tolist(), key)
         if typ == "hall" and not hall_trim_m and not front and len(edges) >= 3:         # corner flashings
             for i, (a, c_) in enumerate(edges):
                 FK.corner_trim(acc, a, nouts[i - 1], nouts[i], zref + 0.6, zeave - 0.4)
@@ -2971,11 +2988,17 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             if rural_shed and "roof_material" not in b["ovr"]:
                 age, _, seed = roof_weather(b, key, "roof_membrane", wooden, rural_shed)
                 felt_col = (age, seed, 64.0 / 255.0, 1.0)      # _ROOF_FELT marker, distinct from missing vertex colour
+            glazed_area = None
+            if "glazed_roof_en" in b["ovr"]:
+                glazed_area = Polygon(b["ovr"]["glazed_roof_en"])
+                if glazed_area.is_empty or not glazed_area.is_valid or glazed_area.intersection(poly).area <= 0:
+                    raise ValueError(f"building {key}: glazed_roof_en must be a valid polygon intersecting the roof")
             roof_flat(acc, "buildings", poly, zeave, attic=0.3 if typ in ("hall", "office", "block") else 0.15,
-                      skylights=typ == "hall" and not front, key=key, covering_col=felt_col)
+                      skylights=typ == "hall" and not front and glazed_area is None, key=key,
+                      covering_col=felt_col, glazed_area=glazed_area)
             # LOD1 roof stays one flat polygon (an attic inset is invisible from the road and cost 1.3 MiB in Low);
             # the coping ledge (5 cm above the roof) reads as the attic rim
-            roof_flat(acc, "buildings_low", poly, zeave, attic=0.0, covering_col=felt_col)
+            roof_flat(acc, "buildings_low", poly, zeave, attic=0.0, covering_col=felt_col, glazed_area=glazed_area)
             # lift / plant rooms break the box top; ADR 0200: authored `machine_rooms: false` - the photographed
             # roof has none (masts and cable trays only)
             tall_office = typ == "office" and storeys >= 5 and b["ovr"].get("machine_rooms", True)

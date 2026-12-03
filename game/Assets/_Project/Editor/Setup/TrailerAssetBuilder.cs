@@ -421,7 +421,8 @@ namespace Game.Editor.Setup
                 };
 
                 // ADR 0297: veiling-glare halo of the red rear lamps (tail / stop chambers, markers, rear fog).
-                int halos = TruckLampHaloBuilder.Attach(lodRenderers[0], Root + "/Meshes", TruckLampHaloBuilder.EnsureMaterial(MatDir), "Trailer");
+                int halos = TruckLampHaloBuilder.Attach(lodRenderers[0], Root + "/Meshes", TruckLampHaloBuilder.EnsureMaterial(MatDir), "Trailer",
+                    out rig.rearEmitters);
                 Debug.Log($"[TRAILER] lamp halo quads {halos}");
 
                 foreach (var t in root.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;

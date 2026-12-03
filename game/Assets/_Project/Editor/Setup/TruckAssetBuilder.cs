@@ -446,7 +446,8 @@ namespace Game.Editor.Setup
                     // ADR 0341: the dirt mask and the mirrored-eye cab image are windscreen-plane data
                     dg.SetTexture("_GrimeMask", null); dg.SetVector("_GrimeLayers", Vector4.zero);
                     dg.SetTexture("_CabReflection", null); dg.SetFloat("_CabReflectionGain", 0f);
-                    dg.SetFloat("_ExteriorTransmission", 0.42f); // keep ADR0059 side/far-pane clutter calibration
+                    dg.SetFloat("_ExteriorTransmission", 0.42f); // ADR 0059: near side pane, as seen from outside
+                    dg.SetFloat("_SeeThroughClutter", 0.16f); // WORKING_VALUE: the opposite door viewed through the cab
                     dg.renderQueue = (int)RenderQueue.Transparent;
                     Add("MI_Ext_DoorGlass" + side, dg);
                 }
@@ -946,7 +947,8 @@ namespace Game.Editor.Setup
                     new[] { (td.FrontFaceZ - td.CabRearZ, 0.38f, 0.95f, 2), (0f, 0.55f, 0.85f, 3) });
                 root.AddComponent<VehicleReflectionCapture>();
                 // ADR 0297: veiling-glare halo of the red rear lamps (tail+stop chamber, rear markers, rear fog).
-                int halos = TruckLampHaloBuilder.Attach(exteriorLods[0], Root + "/Meshes", TruckLampHaloBuilder.EnsureMaterial(MatDir), "Truck");
+                int halos = TruckLampHaloBuilder.Attach(exteriorLods[0], Root + "/Meshes", TruckLampHaloBuilder.EnsureMaterial(MatDir), "Truck",
+                    out lamps.rearEmitters);
                 Debug.Log($"[TRUCK] lamp halo quads {halos}");
 
                 SetLayer(root, UnityGroundQuery.ResolveVehicleLayer());

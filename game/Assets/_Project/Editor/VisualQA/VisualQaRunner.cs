@@ -357,22 +357,34 @@ namespace Game.Editor.VisualQA
                 // ADR 0175 evidence: -qaTruckLamps rearfog,hazard,low forces lamp groups on for the render (default: solver state).
                 // ADR 0178 lamp-hue check: "brake" lights the stop lamps; KAMION_QA_LAMPS (env) is accepted as the same list.
                 string lampSet = EditorTools.Arg("-qaTruckLamps", "") + "," + (System.Environment.GetEnvironmentVariable("KAMION_QA_LAMPS") ?? "");
-                foreach (var tl in UnityEngine.Object.FindObjectsByType<TruckLights>(FindObjectsSortMode.None))
+                var truckLights = UnityEngine.Object.FindObjectsByType<TruckLights>(FindObjectsSortMode.None);
+                var lampFlags = lampSet.Split(',');
+                foreach (var tl in truckLights)
                 {
                     if (lampSet.Contains("low") || lampSet.Contains("rearfog")) tl.forceLowBeam = true;
                     if (lampSet.Contains("rearfog")) tl.rearFog = true;
                     if (lampSet.Contains("brake")) tl.forceBrake = true;
                     if (lampSet.Contains("reverse")) tl.forceReverse = true;   // ADR 0299: reversing-lamp halo
                     if (lampSet.Contains("hazard")) { tl.indicatorLever = 2; tl.flasherLit = true; }
+                    tl.forceRearOff = lampFlags.Contains("rearoff");
                     tl.Refresh();
                 }
                 // ADR 0181 r2 (review s20 P1-3): camera ids ending in "-bobtail" show the tractor without its trailer (the
                 // tractor's rear plate and plate lamp sit under the coupled trailer); its renderers are restored after the frame.
                 var bobtailHidden = new System.Collections.Generic.List<Renderer>();
-                if (qa.id.EndsWith("-bobtail", StringComparison.Ordinal))
+                bool bobtail = qa.id.EndsWith("-bobtail", StringComparison.Ordinal);
+                if (bobtail)
                     foreach (var tb in UnityEngine.Object.FindObjectsByType<TrailerBody>(FindObjectsSortMode.None))
                         foreach (var r in tb.GetComponentsInChildren<Renderer>())
                             if (r.enabled) { r.enabled = false; bobtailHidden.Add(r); }
+                if (lampFlags.Contains("nohalo"))
+                    foreach (var r in UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+                        if (r.enabled && r.name == "LampHalo") { r.enabled = false; bobtailHidden.Add(r); }
+                var rearTrailer = bobtail || EditorTools.Arg("-qaParkedTrailer", "") == "1"
+                    ? null : UnityEngine.Object.FindAnyObjectByType<TrailerVisualRig>();
+                foreach (var tl in truckLights) tl.RefreshRearSpill(rearTrailer);
+                if (lampFlags.Contains("nohalo"))
+                    Debug.Log($"[VISUALQA] {qa.id}: rear material emitters={Shader.GetGlobalVector("_KamionRearMin").w:F0}");
                 // Live cab screens (cluster, navigation, DIN) drawn from the (parked) vehicle state for this light.
                 foreach (var vb in UnityEngine.Object.FindObjectsByType<VehicleBody>(FindObjectsSortMode.None))
                 {

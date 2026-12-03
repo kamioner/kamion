@@ -97,7 +97,9 @@ namespace PhysicsRunner.Sim
                 string n = wh.Name;
                 _sb.Append($"{n}_fz,{n}_fx,{n}_fy,{n}_slip,{n}_alpha_deg,{n}_comp,{n}_omega,{n}_brake_t,{n}_abs,{n}_drive_t,{n}_tire_defl,{n}_contact,{n}_p_bar,");
             }
-            _sb.Append("axle0_load,axle1_load,trailer_axles_load,body_pen_tractor_m,body_pen_trailer_m,body_contacts,body_deep_corner_tractor,body_deep_corner_trailer,coupling_contacts,coupling_pen_m,coupling_force_kn,tractor_ang_rate_dps,trailer_ang_rate_dps,step_us,config_id,commit,body_ground_force_tractor_kn,body_ground_force_trailer_kn,body_ground_torque_tractor_knm,body_ground_torque_trailer_knm,delta_v_step_ms");
+            _sb.Append("axle0_load,axle1_load,trailer_axles_load,body_pen_tractor_m,body_pen_trailer_m,body_contacts,body_deep_corner_tractor,body_deep_corner_trailer,coupling_contacts,coupling_pen_m,coupling_force_kn,tractor_ang_rate_dps,trailer_ang_rate_dps,step_us,config_id,commit,body_ground_force_tractor_kn,body_ground_force_trailer_kn");
+            _sb.Append(",speed_limiter_factor,overrun_brake_active");
+            _sb.Append(",body_ground_torque_tractor_knm,body_ground_torque_trailer_knm,delta_v_step_ms");
             _w.WriteLine(_sb.ToString());
         }
 
@@ -146,6 +148,8 @@ namespace PhysicsRunner.Sim
             _sb.Append(_configId); _sb.Append(','); _sb.Append(_commit); _sb.Append(',');
             F((s.TractorContact?.Force.Magnitude ?? 0) / 1000);
             F((s.TrailerContact?.Force.Magnitude ?? 0) / 1000);
+            F(m.SpeedLimiterFactor);
+            F(m.OverrunBrakeActive ? 1 : 0);
             F((s.TractorContact?.Torque.Magnitude ?? 0) / 1000);
             F((s.TrailerContact?.Torque.Magnitude ?? 0) / 1000);
             _sb.Append((b.Velocity - _previousVelocity).Magnitude.ToString("G6", Inv));

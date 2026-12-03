@@ -289,6 +289,13 @@ Shader "Kamion/Truck Glass"
                 return water * half2(0.21h, drop);
             }
 
+            // ADR 0059: the far pane and the scenery behind it occupy the same open sightline.
+            // Apply the cabin occlusion to its reflected/scattered light as well as its transmission.
+            half FarPaneOpenFraction(half glazing, half innerFace)
+            {
+                return lerp(1.0, saturate(_SeeThroughClutter), glazing * innerFace * saturate(_KamionCamOutside));
+            }
+
         #if defined(_KAMION_GLASS_FAST)
             half SweepH(half2 p, half4 pivot, half2 sweepDeg)
             {
@@ -345,7 +352,8 @@ Shader "Kamion/Truck Glass"
                 half trans = (1.0 - F) * tAbs * (1.0 - saturate(grime * 0.25));
                 half glazing = hasFrame ? step(1.6, h) * step(h, 3.2) : 0.0;
                 trans *= lerp(1.0, saturate(_ExteriorTransmission), glazing * (1.0 - i.inside));
-                trans *= lerp(1.0, saturate(_SeeThroughClutter), glazing * i.inside * saturate(_KamionCamOutside));
+                half openFraction = FarPaneOpenFraction(glazing, i.inside);
+                trans *= openFraction;
                 half3 glare = L.color * saturate(dot(nOut, L.direction)) * phase;
                 half3 dirtAdd; half dirtKeep;
                 half cosScatter = dot(-L.direction, V);   // fast path: phase comes from the vertex stage, the dirt cone needs it here
@@ -354,7 +362,7 @@ Shader "Kamion/Truck Glass"
                 dirtAdd += water.y * (amb * 0.09h + min(glare * 0.12h, amb * 0.3h));
                 half3 body = i.tint * amb * (1.0 - tAbs) * 0.25 * (1.0 - i.inside)
                            + (grime * amb + grime * glare) * 0.18 + dirtAdd;
-                half3 col = body + env * lerp(F, F1, i.inside) + L.color * spec * (1.0 - i.inside * 0.7);
+                half3 col = (body + env * lerp(F, F1, i.inside) + L.color * spec * (1.0 - i.inside * 0.7)) * openFraction;
                 [branch] if (_KamionGlassDebug == 3.0) return half4(dirt, 1);
                 [branch] if (_KamionGlassDebug == 4.0) return half4(water.x * 4, water.y, 0, 1);
                 // ADR 0115: premultiplied glass contributes only its coverage share of atmospheric in-scatter.
@@ -454,12 +462,8 @@ Shader "Kamion/Truck Glass"
                 // their reflectors / LEDs (headlamps ~1 m, roof marker lamps ~3.7 m).
                 half glazing = hasFrame ? step(1.6, h) * step(h, 3.2) : 0.0;
                 trans *= lerp(1.0, saturate(_ExteriorTransmission), glazing * (1.0 - i.inside));
-                // ADR 0059 (r7/r8 N-8): seen from OUTSIDE the cab (CabInteriorLighting: _KamionCamOutside), an inside face is the far pane at the end of
-                // the path through the cab: the eye looked across the empty cab and out of the opposite door glass at the
-                // lit hall - the sharp bright "rectangle" in the windscreen. Seats, headrests, the passenger and the bunk
-                // curtain block most of that path in a real cab (WORKING_VALUE 0.35: from the 3/4 front view the passenger
-                // seat back, headrest and B-pillar trim cover roughly two thirds of the far door glass).
-                trans *= lerp(1.0, saturate(_SeeThroughClutter), glazing * i.inside * saturate(_KamionCamOutside));
+                half openFraction = FarPaneOpenFraction(glazing, i.inside);
+                trans *= openFraction;
                 // Body colour (the tint the blend cannot apply to the transmitted scene) - outside face only, small: from
                 // the cab it reads as a milky veil over the road (r4 E2). Grime / film haze lit by sun and sky on both faces.
                 // ADR 0059 (r7 N-16): the road film sits on the OUTER surface, so it is lit with the outward normal on both
@@ -481,7 +485,7 @@ Shader "Kamion/Truck Glass"
                 [branch] if (_KamionGlassDebug == 4.0) return half4(water.x * 4, water.y, 0, 1);
                 // From the cab only the first surface carries the dash reflection (no ghost from the outer face: docs/06,
                 // r4 E2 "no double reflection"); from outside both surfaces mirror the sky.
-                half3 col = body + env * lerp(F, F1, i.inside) + L.color * spec * (1.0 - i.inside * 0.7);
+                half3 col = (body + env * lerp(F, F1, i.inside) + L.color * spec * (1.0 - i.inside * 0.7)) * openFraction;
                 half alpha = saturate(1.0 - trans);
                 // Premultiplied glass adds only its alpha share of in-scatter: the transmitted scene already
                 // contains fog. Full opaque in-scatter here added an extra grey veil over that background.

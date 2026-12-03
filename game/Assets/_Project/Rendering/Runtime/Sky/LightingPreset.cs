@@ -25,7 +25,7 @@ namespace Game.Rendering
         [Range(1.7f, 8f)] public float turbidity = 2.5f;
         [Tooltip("0 = clear sky (Preetham), 1 = CIE standard overcast (no direct sun)")]
         [Range(0f, 1f)] public float overcast;
-        [Tooltip("Meteorological visibility (km); fog density = 3.912 / V (Koschmieder)")]
+        [Tooltip("Visibility at 2% remaining contrast (km); fog density = 3.912 / V (Koschmieder)")]
         public float visibilityKm = 30f;
         [Tooltip("Diffuse albedo of the surrounding ground for the lower hemisphere of the ambient probe")]
         public Color groundAlbedo = new Color(0.15f, 0.155f, 0.135f);   // yard: asphalt/concrete + verge grass (r4 L2: was olive 0.16/0.17/0.12)
@@ -131,7 +131,8 @@ namespace Game.Rendering
         {
             var p = CreateInstance<LightingPreset>();
             p.name = "LP_Clear";
-            p.sunElevationDeg = 42f; p.sunAzimuthDeg = 200f; p.turbidity = 2.5f; p.overcast = 0f; p.visibilityKm = 20f;
+            // B-089: summer Clear, 40 km at 2% contrast (30.6 km WMO MOR). WORKING_VALUE.
+            p.sunElevationDeg = 42f; p.sunAzimuthDeg = 200f; p.turbidity = 2.5f; p.overcast = 0f; p.visibilityKm = 40f;
             // ADR 0108 r1 WORKING_VALUE: measured 1.2/1.8 ablation removes the white-van plateau
             // above the fixed asphalt/mid-grey anchors, without changing exposure.
             p.lookWhiteClip = 1.8f;
@@ -149,13 +150,12 @@ namespace Game.Rendering
             p.name = "LP_Overcast";
             // ADR 0080: sun at 41 deg / 200 deg (within 3 deg of the baked LP_Clear sun, so the ADR 0064 far ground shadows
             // carry the faint leaked-beam shadows beyond the realtime distance), a thin stratocumulus deck.
-            p.sunElevationDeg = 41f; p.sunAzimuthDeg = 200f; p.turbidity = 4f; p.overcast = 1f; p.visibilityKm = 8f;
+            // B-089: summer Overcast, 31.4 km WMO MOR = about 41 km at 2% contrast. WORKING_VALUE.
+            p.sunElevationDeg = 41f; p.sunAzimuthDeg = 200f; p.turbidity = 4f; p.overcast = 1f; p.visibilityKm = 41f;
             p.overcastDirectional = 0.6f; p.overcastSunLeak = 0.05f;
             p.cloudContrast = 0.21f;
-            // r11: denser and shallower ground layer (was 1.6 / 60 m): the tree line at 100-500 m lifts toward the sky
-            // (15 / 39 / 55 % horizon colour at 100 / 300 / 500 m at eye height) while tall distant objects, above the
-            // layer, change little. Ground-level visibility ~2.4 km, a damp overcast day. WORKING_VALUE.
-            p.hazeGroundFactor = 2.4f; p.hazeScaleHeightM = 40f;
+            // The ADR 0080 ground veil is dormant in summer. Keep its scale height for diagnostic overrides.
+            p.hazeScaleHeightM = 40f;
             // ADR 0080 r11: the dome is slightly cool against the fixed daylight white balance (reference photos: sky
             // B - R +7..+16). WORKING_VALUE, tuned on the control cameras against those photos.
             p.overcastCctK = 6800f;

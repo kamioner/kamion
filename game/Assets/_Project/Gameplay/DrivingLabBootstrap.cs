@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using Game.Cameras;
 using Game.Controls;
 using Game.Platform;
@@ -577,9 +578,16 @@ namespace Game.Gameplay
         /// <summary>Spawn pose at route distance s: ground height from the road collision when present (else the route's own y).</summary>
         public static void RouteSpawnPose(Game.World.WorldRoute route, float s, IList<Transform> ignore, out Vector3 pos, out Quaternion rot)
         {
+            TryRouteSpawnPose(route, s, ignore, out pos, out rot);
+        }
+
+        static bool TryRouteSpawnPose(Game.World.WorldRoute route, float s, IList<Transform> ignore, out Vector3 pos, out Quaternion rot)
+        {
             pos = route.PointAt(s);
-            if (Gate3Cameras.TryGroundY(pos.x, pos.z, pos.y + 3f, ignore, out float gy)) pos.y = gy;
+            bool grounded = Gate3Cameras.TryGroundY(pos.x, pos.z, pos.y + 3f, ignore, out float gy);
+            if (grounded) pos.y = gy;
             rot = Quaternion.LookRotation(route.TangentAt(s), Vector3.up);
+            return grounded;
         }
 
         /// <summary>
@@ -766,6 +774,29 @@ namespace Game.Gameplay
             Touch.BrakeRaw = 0f;
             ShowStatus(message, 6f);
             m_InputLog.Event(Time.unscaledTime, "safety-reset");
+        }
+
+        /// <summary>Uses the scene's directed route start and checks clearance again after leaving the map.</summary>
+        internal bool RecoverFromEdge(Game.World.WorldBoundary boundary, string message)
+        {
+            if (route == null || route.points == null || route.points.Length < 2) return false;
+            float requested = spawnPoint != null ? NearestRouteS(route, spawnPoint.position) : RegionStart.DefaultStartS;
+            LastStart = SpawnSafety.Resolve(route, boundary, requested, m_IgnoreRoots, out string blocker);
+            if (LastStart.outcome == StartOutcome.NoSpace)
+            {
+                string reason = StartSearch.Describe(LastStart.reasons, LastStart.firstBlock, blocker);
+                Debug.LogError(SpawnSafety.NoSpaceLog(LastStart, reason));
+                FailStart();
+                return true;
+            }
+            if (!TryRouteSpawnPose(route, LastStart.s, m_IgnoreRoots, out Vector3 pos, out Quaternion heading))
+            {
+                Debug.LogError("[SAFETY] no ground at the resolved route start; the combination is not placed");
+                FailStart();
+                return true;
+            }
+            RecoverTo(pos, heading, message);
+            return true;
         }
 
         /// <summary>Recovery when no safe pose is known yet: the scene spawn (route start or spawn point).</summary>
@@ -985,6 +1016,9 @@ namespace Game.Gameplay
 
         bool MirrorInsetsOn => Controls != null && Controls.mirrorInsets && m_Rig != null && m_Rig.mode == CameraMode.Cab;
 
+        readonly StringBuilder m_CouplingText = new StringBuilder(160);
+        string m_LastCouplingText;
+
         string CouplingStatus()
         {
             if (vehicle.Trailer == null || !vehicle.Initialized) return "";
@@ -992,20 +1026,39 @@ namespace Game.Gameplay
             var t = vehicle.Trailer.Model;
             var lg = t.Def.landingGear;
             float legs = Mathf.Clamp01((float)((t.LandingGearFootY - lg.raisedFootY) / (lg.loweredFootY - lg.raisedFootY)));
-            string legsTxt = legs >= 0.99f ? "opuszczone" : legs <= 0.01f ? "podniesione" : (legs * 100f).ToString("F0", ci) + " %";
+
+            var text = m_CouplingText;
+            text.Clear();
             var c = vehicle.Combination;
             if (c.Coupled)
-                return "Naczepa podpięta · przegub " + (c.FifthWheel.Articulation * MathUtil.Rad2Deg).ToString("+0;-0", ci) + "° · podpory " + legsTxt;
-            // Kingpin relative to the jaw in the tractor frame (x right, z forward).
-            Vector3 jaw = vehicle.transform.TransformPoint(vehicle.Model.Def.fifthWheel.position.ToUnity());
-            Vector3 kp = vehicle.Trailer.transform.TransformPoint(t.KingpinLocal.ToUnity());
-            Vector3 d = vehicle.transform.InverseTransformDirection(kp - jaw);
-            // While the jaw is armed the core reports the kingpin offset it actually guides on (R5 throat).
-            var oj = c.FifthWheel.OpenJawOffset;
-            if (c.CouplingArmed && (oj.x != 0 || oj.y != 0 || oj.z != 0)) d = oj.ToUnity();
-            string side = Mathf.Abs(d.x) < 0.005f ? "na osi" : (Mathf.Abs(d.x) * 100f).ToString("F0", ci) + " cm " + (d.x > 0 ? "w prawo" : "w lewo");
-            string dist = d.z < 0 ? (-d.z).ToString("F2", ci) + " m za siodłem" : d.z.ToString("F2", ci) + " m przed siodłem";
-            return "Naczepa odpięta (podpory " + legsTxt + ") · sworzeń " + dist + ", " + side + ", wys. " + (d.y * 100f).ToString("+0;-0", ci) + " cm · szczęki " + (c.CouplingArmed ? "GOTOWE" : "nieaktywne");
+                text.Append("Naczepa podpięta · przegub ").AppendNumber(c.FifthWheel.Articulation * MathUtil.Rad2Deg, "+0;-0", ci)
+                    .Append("° · podpory ");
+            else
+                text.Append("Naczepa odpięta (podpory ");
+
+            if (legs >= 0.99f) text.Append("opuszczone");
+            else if (legs <= 0.01f) text.Append("podniesione");
+            else text.AppendNumber(legs * 100f, "F0", ci).Append(" %");
+
+            if (!c.Coupled)
+            {
+                // Kingpin relative to the jaw in the tractor frame (x right, z forward).
+                Vector3 jaw = vehicle.transform.TransformPoint(vehicle.Model.Def.fifthWheel.position.ToUnity());
+                Vector3 kp = vehicle.Trailer.transform.TransformPoint(t.KingpinLocal.ToUnity());
+                Vector3 d = vehicle.transform.InverseTransformDirection(kp - jaw);
+                // While armed, use the offset the fifth wheel actually guides on (R5 throat).
+                var oj = c.FifthWheel.OpenJawOffset;
+                if (c.CouplingArmed && (oj.x != 0 || oj.y != 0 || oj.z != 0)) d = oj.ToUnity();
+                text.Append(") · sworzeń ").AppendNumber(d.z < 0 ? -d.z : d.z, "F2", ci)
+                    .Append(d.z < 0 ? " m za siodłem" : " m przed siodłem").Append(", ");
+                if (Mathf.Abs(d.x) < 0.005f) text.Append("na osi");
+                else text.AppendNumber(Mathf.Abs(d.x) * 100f, "F0", ci).Append(d.x > 0 ? " cm w prawo" : " cm w lewo");
+                text.Append(", wys. ").AppendNumber(d.y * 100f, "+0;-0", ci)
+                    .Append(" cm · szczęki ").Append(c.CouplingArmed ? "GOTOWE" : "nieaktywne");
+            }
+
+            if (!text.ContentEquals(m_LastCouplingText)) m_LastCouplingText = text.ToString();
+            return m_LastCouplingText;
         }
 
         void OnApplicationPause(bool paused)

@@ -1538,6 +1538,67 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Obejrzano po 2 kadry Blender High przed/po dla każdego odcinka w clear, overcast i night. Przygotowano pomiary rozstawu i przekroju jezdni; 17/17 podstaw ma jezdnię z obu stron. Ponowne pytest po korekcie: 82/82.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b094-lamps-s25`. Do odtworzenia `bialystok-industrial-c` i `bialystok-maczka`. Komendy oraz pozy kontrolne są w WYNIKI.md.
 
+## B-073 — tara naczepy i sztywność radialna
+
+- Krok 1. Audyt potwierdził promień toczny 0,524 m, naciski solo 73/27 % bez paliwa oraz 7000 kg z pięciu elementów aktualnego JSON. ADR 0280 zmienia położenie tridemu na 7,63 m. W VRD brakuje porównania tary z wyposażeniem i sztywności 1,0e6 N/m z R3-125.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only park_flat_5min_comb --out artifacts/codex-b073-tyre-s25/runner` oraz weryfikacja kart źródłowych R3 i ADR 0280.
+
+- Krok 2. Karta z ADR 0280 §7 podaje ok. 6160 kg standardowej firanki z rozstawem 7,63 m. R3-125 potwierdza 880,3 kN/m przy 850 kPa, a S7 daje warunkową sieczną ok. 1006 kN/m. Uzupełniono VRD i zakończono cztery bramki budżetowe (76/76).
+- Następny krok: `dotnet run -c Release --project artifacts/codex-b073-tyre-s25/harness "-p:KamionRoot=$((Get-Location).Path)" -- artifacts/codex-b073-tyre-s25 (git rev-parse --short HEAD)` — porównać obecną konfigurację z wariantami 6500 kg i 880300 N/m.
+
+- Krok 3. Runner .NET: bieżące dane, 6500 kg, 880300 N/m i oba parametry łącznie po 13/13 scenariuszy i 90/90 kontroli. xUnit 338/338. Dane gry pozostają wartościami roboczymi. Obejrzano oba wykresy PNG offline. Raport i dowody skopiowano do głównego katalogu artifacts. Brak kafli do redo.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b073-tyre-s25`. Kontrolę PC High clear/overcast w DrivingLab wykonać pod slotem heavy poleceniami z WYNIKI.md.
+
+## codex-b061-wallgates-s25
+- Audyt zakresu: ADR 0196 i 0242 oraz kod potwierdzają przerwanie przy utracie ściany. ADR 0174 podaje pięć historycznych punktów. Bieżące QA ma trzy zgłoszenia w pasie trasy.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dojind_0196.py -k wall_gate`.
+- Implementacja: dwa przypadki utraty mocowania kończą się ostrzeżeniem z ID i lokalizacją. Testy bram 4/4. Przed zmianą oba przypadki przerwały generację modelu w pamięci.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b061-wallgates-s25/offline_qa.py after`.
+- Odbiór offline: obejrzano elewacje testowe i halę przed/po, `ortho_tile` oraz pięć zbliżeń dróg. W czterech bramkach budżetowych 76/76, razem 100 zaliczonych i 1 pominięty. Raport i PNG w `artifacts/codex-b061-wallgates-s25/` w worktree i w katalogu nadrzędnym.
+- Następny krok dla lidera: `git show 6280cade2`, następnie wspólne redo `bialystok-dojlidy` i High clear/overcast na `photo-P11-094` według `WYNIKI.md`.
+
+## B-089 — horyzont i widzialność
+
+- Audyt: ADR 0199 zamyka koralowy pas zmierzchu, a 0332 usuwa szary pas chmur Clear. W bieżących presetach nadal jest 20 km Clear oraz 8 km i przyziemny welon Overcast.
+- Następny krok: `uv run --no-project python artifacts/codex-b089-sky-s25/qa.py` — porównać presety w tych samych kadrach offline oraz zmierzyć kontrast wzorców.
+
+- Wdrożenie: Clear 40 km, Overcast 41 km bez aktywnego welonu przyziemnego. Zachowano skalibrowaną głębokość optyczną welonu chmur Clear oraz test działania warstwy z 0080.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline: cztery bramki budżetowe 76/76. Stałe EV100 15 i dwa kierunki. Na 2 km zachowany kontrast 67,62 → 82,23% Clear, 7,78 → 82,63% Overcast. Próbki kopuły Overcast w paśmie ±0,1° zachowują przewagę B nad R.
+- Następny krok dla lidera: `git merge --no-ff codex-b089-sky-s25` po fali 20, po kontroli PC High clear/overcast przed i po według WYNIKI.md. Kafle do redo: brak.
+
+- Przegląd `visual-critic`: PASS offline. Obejrzano cztery arkusze A/B i dwa archiwalne kadry 0332. Pozostaje odbiór rzeczywistej krawędzi terenu i pokładu chmur w URP.
+- Następny krok dla lidera: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b089-sky-s25`, potem próby PC High z WYNIKI.md.
+
+## B-027 — wymiary D-19/D-20 i wysokość znaków
+
+- Audyt: katalog R1 podaje 620 × 300 mm, ale generator nie rejestruje D-19/D-20. Montaż zwykłych zestawów używa przekroju drogi i wysokości stopy, a F-10 z override używa rzędnej rastra. Brakuje pomiaru nad gotowym chodnikiem.
+- Następny krok: `rg -n 'sign_assembly|SurfaceTop|lower_edge_m' tools/worldgen/streetscape` — prześledzić montaż i wybrać kotwice do porównania offline.
+
+- Wdrożenie: generator ma oba lica taxi na jednej płycie 620 × 300 mm. Zestawy reguł sprawdzają projekcję tarcz po przesunięciach, a F-10 używa rzędnej siatki pod tablicą. Przegląd 81 dostępnych migawek OSM bez D-19/D-20 i F. Dwa F-10 zapisano ręcznie w kaflu C.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_signs_pl_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` — dodać regresję z siatką i pomiary z archiwum.
+
+- Regresja odtwarza 3 przypadki montażu z trójkątów istniejącego eksportu i 2 kombinacje lic taxi. Wynik 5/5. Przejrzano plansze porównawcze oraz zakres korekty przy nachyleniu tarczy.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_signs_b027.py tests/gis/test_signs_pl_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` — powtórzyć bramkę po poprawkach i zapisać raport.
+
+- Odbiór offline B-027: 255 testów zaliczonych, 1 pominięty, cztery bramki budżetowe zielone. Izolowany eksport D-19 potwierdził oba materiały i 64/32 tris; raport, CSV i obejrzane PNG przekazano w artifacts/codex-b027-signs-s25.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b027-signs-s25`, potem redo bialystok-industrial-c i kontrola PC High clear/overcast według WYNIKI.md.
+
+## B-022 · rabata i spód wiaduktu
+
+- Audyt: rabaty Bieżeństwa (w tym EC1) mają już profil krzewów z `agy-berberis-p1-s25` i skorygowany materiał z `877103cb3`. Putry nadal używa `bridge_soffit` bez `ground_bounce`. ADR 0144 stosuje odbicie od gruntu na wiadukcie Bieżeństwa.
+- Następny krok: `rg -n 'bridge_soffit|ground_bounce' tools/worldgen game/Assets/_Project/World/Import/RegionImporter.cs` i wdrożyć odbicie tylko na spodzie przy Putry.
+
+- Wdrożenie: autorski wybór `bridge_soffit_putry` w danych Putry. Istniejący beton dostaje odbicie od gruntu z ADR 0144. Regresja porównuje każdą siatkę przed i po oraz sprawdza odziedziczone parametry materiału.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_viaduct_underdeck.py tests/gis/test_b022_signs.py tests/gis/test_putry_b021.py tests/gis/test_streetscape_r6.py`.
+
+- Kontrola użyć materiału: dodano wariant Putry do dwóch istniejących list pomijania spodu w audycie obwiedni i generatorze ścian terenu. Próba z dwoma specyfikacjami pomostów potwierdziła 4104/1448 trójkątów widoku/kolizji w obu wariantach.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-b022b-viaduct-s25/render_offline.py`.
+
+- Odbiór offline: 109 testów GIS, w tym cztery bramki budżetowe, farba B-021, uchwyty B-022 i berberys. Ponowna próba klasyfikacji: 18/18. Obejrzano Blender clear/overcast przed i po oraz archiwalne plansze rabaty. Niezależny visual-critic: PASS offline. Mediana luminancji spodu w próbce sRGB 8 bit: clear 9,43 → 29,36, overcast 10,43 → 34,57.
+- Następny krok dla lidera: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022b-viaduct-s25/kontrola-lidera.ps1 -Stage Before`, potem po fali 20 `git merge --no-ff codex-b022b-viaduct-s25` i ten sam skrypt z `-Stage After`. Redo: `bialystok-industrial-c` (części Putry w `1_3`, `1_4`, `2_3`, `2_4`). WYNIKI.md w katalogu dowodów zadania.
+
 ## B-077 r2 — audyt wejściowy
 - fb624f4bb mierzy 0,629 m/s w Unity i 0,209 m/s w runnerze. Kod Unity nadal używa sztywnego kontaktu PhysX. ADR 0158/0165/0228 oraz kryteria backlogu przeczytane. Kafle do redo: brak.
 - Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Phase before -Visual -Platform PlayMode
@@ -1572,3 +1633,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór B-077 r2 zakończony. WindowsPlayer Δv 0,20970 m/s przy bramce 0,35 m/s. W oknie uderzenia pionowe obciążenie siodła 47,44–58,19 kN, runner 48,93–58,23 kN.
 - Testy: xUnit fizyki 338/338, runner 159 scenariuszy i 991 kontroli, nav-runner 119/119, cztery bramki budżetowe GIS 76/76. Obejrzano PNG High clear/overcast przed i po oraz wykres offline.
 - Następny krok dla lidera po fali 20: git merge --no-ff codex-b077b-contact-s25. Kafle do redo: brak. Dowody w artifacts/codex-b077b-contact-s25/WYNIKI.md.
+
+## B-077 r2 — integracja z main
+
+- Rozwiązano konflikty Telemetry.cs i STATUS.md po scaleniu lokalnego main 3e87f0c55. Kolejność kolumn main zachowana, momenty kontaktu i Δv dopisane na końcu. Obie historie STATUS zachowane.
+- Następny krok: `dotnet build -c Release tools/physics-runner/PhysicsRunner.sln`, potem `dotnet test -c Release --no-build tools/physics-runner/PhysicsRunner.sln`.

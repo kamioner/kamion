@@ -65,6 +65,17 @@ def _h(key):
     return int(hashlib.sha1(key.encode()).hexdigest()[:8], 16)
 
 
+SIGN_FACE_DEPTH = S.SIGN_POST_D / 2 + 0.012 + 0.025
+
+
+def sign_footprint(p, yaw, width):
+    """Conservative projection from the post axis to the front of a roadside plate."""
+    right = np.array([math.cos(yaw), math.sin(yaw)])
+    front = np.array([-right[1], right[0]]) * SIGN_FACE_DEPTH
+    half = right * (width / 2)
+    return np.array([p - half, p + half, p + half + front, p - half + front])
+
+
 def yaw_of(f):
     """Yaw (rad) that turns local +y onto direction f (E, N)."""
     return math.atan2(f[1], f[0]) - math.pi / 2
@@ -154,12 +165,14 @@ FOOT_R = {"lamp_arc_": 0.28, "lamp_old_concrete_": 0.15, "lamp_old_steel_": 0.20
 
 
 class Placer:
-    def __init__(self, zsurf, zground=None, surf=None, col=None, zvis=None, road_surface=None):
+    def __init__(self, zsurf, zground=None, surf=None, col=None, zvis=None, road_surface=None, sidewalk_surface=None):
         self.col = col                  # SurfaceTop of the collision surfaces (coarser: may lie under the visual top)
         self.zground = zground          # conformed terrain / 4 m terrain_lod2 collider (for tall poles)
         self.zvis = zvis                # visible 1 m conformed terrain (for low street props outside road meshes)
         self.surf = surf                # SurfaceTop of the generated ground meshes (exact kerb / island tops)
         self.road_surface = road_surface
+        self.sidewalk_surface = sidewalk_surface
+        self.sign_assemblies = []
         self.items = []
         self.zsurf = zsurf
         self.reseated = 0
@@ -167,6 +180,47 @@ class Placer:
         self.support_moves = []
         self.pts = {}
         self.signal_masts = []
+
+    def refit_sign_clearance(self):
+        """Raise the stack and extend its post when a plate projects over a higher footway."""
+        if self.sidewalk_surface is None:
+            return
+        live = {id(it) for it in self.items}
+        for post, plates in self.sign_assemblies:
+            if id(post) not in live:
+                continue
+            p = np.array([post["e"], post["n"]])
+            tx, ty = map(math.radians, post["tilt"])
+            sx, cx, sy, cy = math.sin(tx), math.cos(tx), math.sin(ty), math.cos(ty)
+            boxes = []
+            for plate, width, height, bottom in plates:
+                # Importer rotates the whole stack about the foot: Z(-tx) then X(ty) in Unity.
+                v = sign_footprint(np.zeros(2), plate["yaw"], width)
+                u = plate["pivot_dy"] - bottom
+                e, n = np.tile(v, (2, 1)).T
+                h = np.repeat([u, u + height], len(v))
+                across = e * cx + h * sx
+                up = -e * sx + h * cx
+                along = n * cy + up * sy
+                hull = shapely.MultiPoint(p + np.column_stack((across, along))).convex_hull
+                low = plate["z"] - plate["pivot_dy"] + min(up * cy - n * sy)
+                boxes.append((np.asarray(hull.exterior.coords), low))
+            direction = np.array([sx, cx * sy])
+            vertical = cx * cy
+            rise = 0.0
+            while True:
+                # The lean moves a raised plate sideways as well. Check the new projection after each rise.
+                deficit = max((self.sidewalk_surface.max_over(corners + rise * direction)
+                               + S.SIGN_H_SIDEWALK + 0.001 - (low + rise * vertical)
+                               for corners, low in boxes), default=-math.inf)
+                if deficit <= 1e-8:
+                    break
+                rise += math.ceil(1000 * deficit / vertical) / 1000
+            if rise > 0:
+                post["sz"] = round(post["sz"] + rise, 3)
+                for plate, *_ in plates:
+                    plate["z"] = round(plate["z"] + rise, 3)
+                    plate["pivot_dy"] = round(plate["pivot_dy"] + rise, 3)
 
     def _low_z(self, e, n):
         zfn = self.zvis if self.zvis is not None else self.zsurf
@@ -924,7 +978,9 @@ def sign_assembly(pl, p, face, plates, src, z=None, sidewalk=False, road_cls=Non
             zcen = zc + 2 * size / 3
         elif shape == "triangle_up":           # upright triangle (A-8): centroid 1/3 from the bottom edge
             zcen = zc + size / 3
-        centres.append((code, zcen, shape))
+        width = SG.rect_size(code)[0] if shape == "rect" else S.SIGN_SIZE[
+            "triangle" if shape == "triangle_up" else shape]
+        centres.append((code, zcen, width, size, zcen - zc))
         top_plate_top = zc + size
         top_clamp_min = zcen + 0.22 * size + 0.04
         top_shape = shape
@@ -934,18 +990,21 @@ def sign_assembly(pl, p, face, plates, src, z=None, sidewalk=False, road_cls=Non
     top_inset = 0.14 if top_shape in ("diamond", "triangle_up") else 0.04
     post_top = max(top_clamp_min, top_plate_top - top_inset)
     post_item["sz"] = round(max(post_top - zb, 0.5), 3)
-    for idx, (code, zcen, _shape) in enumerate(centres):
+    fitted = []
+    for idx, (code, zcen, width, height, bottom) in enumerate(centres):
         pl.add(f"plate_{code}", p, yaw, z=zcen, src=src)
         it = pl.items[-1]
         it["tilt"] = tilt_xy
         it["pivot_dy"] = round(zcen - zb, 3)
+        fitted.append((it, width, height, bottom))
         if idx == 0:
             it["wear"] = plate_wear
         else:
             pw = list(plate_wear)
             pw[3] = round((pw[3] + 0.37 * idx) % 1.0, 3)
             it["wear"] = pw
-    return [c for c, _, _ in centres]
+    pl.sign_assemblies.append((post_item, fitted))
+    return [c for c, *_ in centres]
 
 
 def junction_signs(pl, net, juncs, ctx_points, report, codes):

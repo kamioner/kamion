@@ -1,4 +1,5 @@
 using System.Collections;
+using System.IO;
 using System.Text.RegularExpressions;
 using Game.Gameplay;
 using Game.Vehicle.Runtime;
@@ -94,6 +95,64 @@ namespace Game.Tests
             boot.Spawn(DrivingLabBootstrap.LabSpawn.Gross40t);
             yield return new WaitForFixedUpdate();
             ready(boot, body, trailer, route);
+        }
+
+        [UnityTest]
+        public IEnumerator EdgeRecovery_UsesTheClearedRouteAndItsHeading()
+        {
+            DrivingLabBootstrap boot = null; VehicleBody body = null; TrailerBody trailer = null; WorldRoute route = null;
+            yield return LoadLab((b, v, t, r) => { boot = b; body = v; trailer = t; route = r; });
+            var boundary = MakeBoundary(route, 60f, 240f);
+            boundary.minEN = new Vector2(-520f, -520f);
+            boundary.maxEN = new Vector2(-280f, -280f);
+            var region = boundary.gameObject.AddComponent<WorldRegionRoot>();
+            var road = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            road.transform.SetPositionAndRotation(route.PointAt(150f) + Vector3.down * 0.5f,
+                Quaternion.LookRotation(route.TangentAt(150f)));
+            road.transform.localScale = new Vector3(7f, 1f, 180f);
+            boot.spawnPoint = SpawnPointAt(route, StartClearance.DefaultStartS);
+            var net = boundary.gameObject.AddComponent<WorldSafetyNet>();
+            net.bootstrap = boot;
+            net.vehicle = body;
+            net.region = region;
+            net.boundary = boundary;
+            net.checkInterval = 1000f; // The test drives Check explicitly.
+            yield return null;
+
+            var backwards = Quaternion.LookRotation(-route.TangentAt(120f));
+            net.SafePoses.Record(Time.time - net.safeMinAge - 1f, route.PointAt(120f), backwards.eulerAngles.y);
+            body.SetPose(new Vector3(-525f, 1f, -525f), backwards);
+            Physics.SyncTransforms();
+            Vector3 from = body.Body.position;
+            Vector3 before = body.Body.rotation * Vector3.forward;
+            net.Check(Time.fixedDeltaTime);
+            Vector3 direction = route.TangentAt(boot.LastStart.s);
+            Vector3 heading = body.Body.rotation * Vector3.forward;
+            Vector3 trailerHeading = trailer.Body.rotation * Vector3.forward;
+            float alignment = Vector3.Dot(direction, heading);
+            float trailerAlignment = Vector3.Dot(direction, trailerHeading);
+            float expectedS = 60f + Behind;
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts", "codex-b080-limiter-s25"));
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "edge-recovery.csv"),
+                "sample,x,z,route_s,heading_dot,trailer_heading_dot,resets,reason\n" +
+                System.FormattableString.Invariant($"edge,{from.x:F3},{from.z:F3},,{Vector3.Dot(before, direction):F4},,0,None\n") +
+                System.FormattableString.Invariant($"recovered,{body.Body.position.x:F3},{body.Body.position.z:F3},{boot.LastStart.s:F3},{alignment:F4},{trailerAlignment:F4},{net.ResetCount},{net.LastReason}\n"));
+
+            Assert.AreEqual(1, net.ResetCount);
+            Assert.AreEqual(WorldExitReason.OutOfBounds, net.LastReason);
+            Assert.AreEqual(expectedS, boot.LastStart.s, 1e-3f);
+            Assert.Less(Mathf.Abs(Along(body.transform, route, expectedS)), 0.1f);
+            Assert.Greater(alignment, 0.99f);
+            Assert.Greater(trailerAlignment, 0.99f);
+            Assert.IsTrue(body.Coupled);
+            Assert.Less(body.Body.linearVelocity.magnitude, 1e-3f);
+            Assert.Less(trailer.Body.linearVelocity.magnitude, 1e-3f);
+            Assert.AreEqual(WorldSafetyNet.MsgOutOfBounds, boot.StatusText);
+            yield return new WaitForFixedUpdate();
+            Assert.IsTrue(body.Input.ParkingBrake);
+            net.Check(Time.fixedDeltaTime);
+            Assert.AreEqual(1, net.ResetCount);
         }
 
         /// <summary>P2-5: a scene baked before ADR 0262 (spawn point at the old 12 m, outside the entry closure), started

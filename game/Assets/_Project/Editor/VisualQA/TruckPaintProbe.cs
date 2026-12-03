@@ -41,9 +41,9 @@ namespace Game.Editor.VisualQA
         {
             string original = Path.Combine(Application.dataPath, "_Project/Rendering/Shaders/TruckExterior.shader");
             string text = File.ReadAllText(original).Replace("Cull Back", "Cull Off");
-            text = text.Replace("Shader \"Kamion/Truck Exterior\"", "Shader \"Hidden/Kamion/TruckPaintReadback\"")
-                .Replace("../../Rendering/Shaders/KamionLampPools.hlsl", "Assets/_Project/Rendering/Shaders/KamionLampPools.hlsl");
-            text = text.Replace("\"KamionVehicleEnv.hlsl\"", "\"Assets/_Project/Rendering/Shaders/KamionVehicleEnv.hlsl\"").Replace("\"KamionToeParity.hlsl\"", "\"Assets/_Project/Rendering/Shaders/KamionToeParity.hlsl\"");
+            text = text.Replace("Shader \"Kamion/Truck Exterior\"", "Shader \"Hidden/Kamion/TruckPaintReadback\"");
+            foreach (string include in new[] { "KamionLampPools.hlsl", "KamionVehicleEnv.hlsl", "KamionToeParity.hlsl" })
+                text = text.Replace($"\"{include}\"", $"\"Assets/_Project/Rendering/Shaders/{include}\"");
             int declaration = text.IndexOf("half4 frag(", StringComparison.Ordinal);
             if (declaration < 0) throw new InvalidOperationException("Truck Exterior fragment declaration changed");
             int body = text.IndexOf('{', declaration);

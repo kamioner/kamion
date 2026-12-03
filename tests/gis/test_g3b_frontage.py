@@ -328,6 +328,42 @@ def test_heights_and_storeys_come_from_gugik(region_blds):
     assert blds[IDS["block"]]["props"]["storeys"] == 4
 
 
+def test_glazed_showroom_roof_partitions_both_visual_lods(region_blds):
+    import shapely
+    from shapely.geometry import Polygon
+
+    b = region_blds[0][IDS["glazed"]]
+    buf, _, _ = _build(b["ovr"], poly=b["poly"], props=b["props"])
+    baseline, _, _ = _build({k: v for k, v in b["ovr"].items() if k != "glazed_roof_en"},
+                            poly=b["poly"], props=b["props"])
+    authored = Polygon(b["ovr"]["glazed_roof_en"])
+    for layer, roof in (("buildings", b["poly"].buffer(-0.25, join_style="mitre")), ("buildings_low", b["poly"])):
+        cover = {}
+        for mat in ("skylight", "roof_membrane"):
+            triangles = [Polygon(p.V[t, :2]) for p in buf.parts if p.layer == layer and p.mat == mat for t in p.T]
+            cover[mat] = shapely.union_all(triangles)
+        assert cover["skylight"].symmetric_difference(roof.intersection(authored)).area < 1e-6
+        assert cover["skylight"].intersection(cover["roof_membrane"]).area < 1e-6
+        assert cover["skylight"].union(cover["roof_membrane"]).symmetric_difference(roof).area < 1e-6
+    assert buf.tris("collision") == baseline.tris("collision")
+
+
+def test_showroom_sign_is_front_facing_and_uses_larger_letters(region_blds):
+    from streetscape import life_props as LP
+
+    spec = region_blds[0][IDS["cars"]]["ovr"]["frontage"]["sign"]
+    code = spec["code"]
+    high, low, _ = LP.facade_sign(code)
+    for lod in (high, low):
+        face = next(p for p in lod.out() if p["mat"] == f"sign_facade_{code}")
+        a, b, c = face["V"][face["T"][:, :3]].transpose(1, 0, 2)
+        assert (np.cross(b - a, c - a)[:, 1] > 0).all()
+        assert face["V"][face["UV"][:, 0] == 0, 0].min() > 0
+    ink_rows = lambda name: (np.asarray(LP.sign_texture(name))[:, :, 0] < 128).any(axis=1).sum()
+    assert LP.sign_size(code) == LP.sign_size("serwis")
+    assert ink_rows(code) > ink_rows("serwis")
+
+
 def test_props_clear_of_buildings_and_at_the_orthophoto_spots(region_blds):
     """Mast / flags / totem stand where their shadows start on the orthophoto 2024-05-27 (+-2 m) and in no building."""
     from streetscape import buildings_mesh as BM

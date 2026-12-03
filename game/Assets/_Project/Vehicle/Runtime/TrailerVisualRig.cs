@@ -30,6 +30,7 @@ namespace Game.Vehicle.Runtime
         [Tooltip("-1 = follow QualitySettings")] public int forceLevel = -1;
         [Tooltip("Trailer geometric tyre radius (contact plane, ADR 0201) from the physics definition (m); the wheel meshes (free radius 0.536 m) are flattened at it. 0 = off")]
         public float tyreFlatRadius;
+        [HideInInspector] public TruckLights.RearEmitter[] rearEmitters;
 
         [Header("Moving parts")]
         [Tooltip("Landing-gear inner leg driven by TrailerVisuals (local y = foot height)")] public Transform leg;

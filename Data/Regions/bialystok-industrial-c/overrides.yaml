@@ -2327,7 +2327,7 @@ overrides:
         glazing:
           - {facing: NE, span: [0.0, 1.0], z: [0.25, 3.7], pitch_m: 2.4, transom_m: 2.5}
           - {facing: NW, span: [0.0, 0.4], z: [0.25, 3.7], pitch_m: 2.4, transom_m: 2.5, min_len_m: 20.0}
-        sign: {code: serwis, facing: NE, u: 0.5, z_m: 4.9, scale: 1.6}
+        sign: {code: serwis_frontage, facing: NE, u: 0.5, z_m: 4.9, scale: 1.6}
         props:
           - {kind: sign_mast, facing: NE, u: 1.05, out_m: 7.7, height_m: 10.0, board_w_m: 4.6, board_h_m: 1.3,
              board_dir: out, material: bin_plastic_blue}
@@ -2357,15 +2357,18 @@ overrides:
     reason: >-
       Second showroom of the row. Photo strudel 1395903477772426 (2024-08-15): dark grey fascia over full-height
       glazing with narrow vertical profiles; the orthophoto 2024-05-27 shows a glazed roof over its NE half. Height
-      LoD1 2024 7.02 m; glazing 0.3-4.2 m read off the photo (WORKING_VALUE).
+      LoD1 2024 7.02 m; glazing 0.3-4.2 m read off the photo (WORKING_VALUE). The roof glazing ring is traced
+      against the NE roof edge in the 0.25 m orthophoto (WORKING_VALUE, region-local E/N).
+      The glazing uses a 1.75 m nominal mullion pitch (WORKING_VALUE) to offset the roof partition in both LODs.
     confidence: low
     verify: owner photo session (frontage of the G3-B stretch)
     set:
+      glazed_roof_en: [[-167.75, -352.75], [-148.25, -367.5], [-154.5, -375.25], [-174.25, -364.0]]
       frontage:
         wall: plaster_accent_grey
         fascia: {material: hall_flashing, height_m: 0.5}
         glazing:
-          - {facing: [NE, NW], span: [0.0, 1.0], z: [0.3, 4.2], pitch_m: 1.5, min_len_m: 8.0}
+          - {facing: [NE, NW], span: [0.0, 1.0], z: [0.3, 4.2], pitch_m: 1.75, min_len_m: 8.0}
   - id: g3b-frontage-block-by-the-road
     target: {building: "bdot:d0f4dd2c-c040-439e-aece-8fe13f9d3046"}
     reason: >-
@@ -2592,21 +2595,58 @@ overrides:
   - id: ec-refuge-roadbed
     kind: paved_gore
     reason: >-
-      B-020: replace the old carriageway-bounded refuge with asphalt before laying the authored EC refuge.
-      The point and radius enclose the old kerb ring measured in chunk_6_6. The close radius spans the gap.
-    at_en: [538.0, -749.0]
+      B-020: fill the inter-carriageway gap beneath and around the traced refuge; the adjoining painted nose is asphalt.
+    at_en: [537.0, -746.0]
     radius_m: 12.0
     close_m: 4.5
   - id: ec-refuge
     kind: traffic_island
     reason: >-
       B-020, cm92458760 (Rakoon, CC BY 3.0, reference only): red-brown running-bond pavers.
-      WORKING_VALUE outline: trim the east edge of the generated refuge by about 1.5 m and shorten the north tip.
-      Keep the established sign and lamp seats. GUGiK 2024 shows a lateral offset of the surrounding carriageways;
-      the ring is fitted to the generated roads and needs a joint road survey for exact orthophoto alignment.
+      Kerb traced on GUGiK ORTO HighResolution (EPSG:2180 / local EN), rounded to 0.1 m.
+      The lowered passage spans the pedestrian and cycle markings. The 2 cm kerb follows ADR 0237;
+      the 1 m transitions are WORKING_VALUE, actual heights are UNVERIFIED.
     surface: sidewalk_paving_red
-    polygon_en: [[531.5, -755.2], [534.9, -746.4], [537.7, -740.5], [538.5, -740.0], [539.3, -740.0],
-                 [543.7, -741.2], [534.6, -758.5], [531.8, -756.7], [531.5, -756.0]]
+    polygon_en: [[537.4, -740.4], [538.2, -740.1], [541.6, -741.9], [542.1, -742.3], [541.8, -743.2],
+                 [535.9, -754.1], [535.1, -755.4], [534.4, -755.8], [533.6, -755.4], [533.2, -754.6],
+                 [533.4, -753.4], [534.1, -750.6], [534.7, -748.3], [536.2, -744.1]]
+    kerb_drop:
+      center_en: [536.05, -750.0]
+      axis_bearing_deg: 27
+      half_width_m: 3.8
+      ramp_m: 1.0
+      height_m: 0.02
+      landings_en: [[527.7, -746.7], [543.7, -754.0]]
+      landing_radius_m: 5.5    # WORKING_VALUE: select the two outside kerbs as they curve into the junction
+  - id: ec-west-carriageway-ortho
+    target: {edge: "w177903961:1882953821-1883043017"}
+    reason: >-
+      GUGiK ORTO HighResolution, measured between visible outer and refuge kerbs at the EC crossing.
+      The exit widens toward the access junction. Profiles interpolated to the edge ends (WORKING_VALUE).
+    confidence: medium
+    verify: High visual QA at cm92458760 after import
+    set:
+      width: [[0.0, 5.45], [0.35, 5.9], [0.65, 6.6], [1.0, 7.25]]
+      center_offset: [[0.0, 0.0], [0.35, 0.1], [0.65, 0.30], [1.0, 0.40]]
+      lanes_follow_width: true
+  - id: ec-east-carriageway-ortho
+    target: {edge: "w177903962:1883043012-1882953792"}
+    reason: >-
+      GUGiK ORTO HighResolution: move the inner lane toward the measured refuge kerb through the crossing.
+      Blend into the existing roundabout and service-road junctions (WORKING_VALUE).
+    confidence: medium
+    verify: High visual QA at cm92458760 after import
+    set:
+      width: [[0.0, 6.5], [0.40, 8.0], [0.70, 8.15], [1.0, 7.5]]
+      center_offset: [[0.0, 0.0], [0.3, 0.8], [0.6, 1.0], [1.0, 0.0]]
+      lanes_follow_width: true
+  - id: ec-east-cycle-crossing-clear
+    kind: paint_clear
+    polygon_en: [[535, -750], [539, -748], [547, -752], [545, -758], [536, -754]]
+    source_prefixes: ["P-13@c:w177903962:1883043012-1882953792"]
+    reason: >-
+      The junction generator puts give-way triangles inside the red P-11 after the road fit.
+      Remove the affected automatic triangles. The red field and the white cycling squares stay clear on GUGiK ortho.
   - id: kwadrat-exit-carriageway-width
     target: {edge: "w194536287:1882887381-1882954023"}
     reason: >-
@@ -3005,6 +3045,47 @@ overrides:
       resected cm92458760 photo the assembly spans ~1.2 m from the column axis, along bearing ~220, facing ~310.
     confidence: low
     verify: owner photo session (roundabout islands)
+  - id: ec-access-y-1
+    kind: gate3_lamp
+    photo: ["commons:cm92458760"]
+    at_en: [562.2, -749.6]
+    proto: lamp_double_10m
+    arm_bearing_deg: 28
+    replace_rule_within_m: 12
+    reason: >-
+      First Y column on the south side of the road alongside the viaduct. The three bases and arm axes come
+      from the exposed shafts and shadows on GUGiK ORTO HighResolution, with the Y silhouette from cm92458760.
+      Existing Y prototype shared with Putry; height, arm size and exact footing are WORKING_VALUE.
+  - id: ec-access-y-2
+    kind: gate3_lamp
+    photo: ["commons:cm92458760"]
+    at_en: [588.2, -763.6]
+    proto: lamp_double_10m
+    arm_bearing_deg: 28
+    replace_rule_within_m: 12
+    reason: Second Y column visible in cm92458760. Base and arm axis estimated on GUGiK ORTO HighResolution.
+  - id: ec-access-y-3
+    kind: gate3_lamp
+    photo: ["commons:cm92458760"]
+    at_en: [614.7, -778.0]
+    proto: lamp_double_10m
+    arm_bearing_deg: 28
+    replace_rule_within_m: 12
+    reason: Third Y column visible in cm92458760. Base and arm axis estimated on GUGiK ORTO HighResolution.
+  - id: ec-access-y-crossing-signs
+    kind: gate3_sign
+    photo: ["commons:cm92458760"]
+    mount_lamp: ec-access-y-1
+    mount_offset_m: 0.0
+    replaces_crossing_sign_node: 1882953780
+    travel_bearing_deg: 110
+    lower_edge_m: 2.15
+    parts: [{face: D-3}, {face: D-6}]
+    reason: >-
+      D-3 and D-6 facing the EC approach on the first Y column per review s20-0172, replacing the rule D-6.
+      Facing and lower edge are WORKING_VALUE from the photo.
+    confidence: medium
+    verify: owner photo session (EC approach) - stack and mounting height
   # ================================================================ ADR 0188 (ddr-0188, M65): cycle tracks
   - id: rondo-putry-andersa-red-ddr
     kind: cycleway

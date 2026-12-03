@@ -53,7 +53,7 @@ def test_underdeck_envelope_lod_batching_and_ground_contact():
     w, hero = fixture()
     H._apply_underdeck(w, hero)
     parts = [p for p in w.buf.parts if ":underdeck0105" in p.src]
-    assert {p.mat for p in parts} <= {"bridge_concrete", "bridge_soffit", "pier_yellow", "collision_building"}
+    assert {p.mat for p in parts} <= {"bridge_concrete", "bridge_soffit_putry", "pier_yellow", "collision_building"}
     for p in parts:
         assert np.isfinite(p.V).all() and np.isfinite(p.UV).all()
         assert p.T.min() >= 0 and p.T.max() < len(p.V)
@@ -69,6 +69,33 @@ def test_underdeck_envelope_lod_batching_and_ground_contact():
     assert any(p.src.endswith(":downpipe") for p in parts)
     assert any(p.src.endswith(":joint_runoff") for p in parts)
     assert w.stats["hero_bridges"]["applied"] == []  # existing ADR 0067 report contract
+
+
+def test_putry_bounce_replaces_only_its_soffit_material():
+    from roads.build_world import MATERIALS, glb_materials
+
+    before, legacy = fixture()
+    legacy["override"].pop("soffit_material")
+    after, authored = fixture()
+    M.box(after.buf, "bridge", "bridge_soffit", [60, 0], [1, 0], 8, 5, 8.8, 10., "other:soffit")
+    H._apply_underdeck(before, legacy)
+    H._apply_underdeck(after, authored)
+    assert next(p for p in after.buf.parts if p.src == "other:soffit").mat == "bridge_soffit"
+    parts = [p for p in after.buf.parts if p.src != "other:soffit"]
+    for old, new in zip(before.buf.parts, parts, strict=True):
+        assert (new.src, new.layer) == (old.src, old.layer)
+        assert new.mat == ("bridge_soffit_putry" if ":underdeck0105:" in old.src
+                           and old.mat == "bridge_soffit" else old.mat)
+        for field in ("V", "UV", "T", "UV1", "COL"):
+            np.testing.assert_array_equal(getattr(new, field), getattr(old, field))
+    old_mat = MATERIALS["bridge_soffit"]
+    new_mat = glb_materials()["bridge_soffit_putry"]
+    assert "ground_bounce" not in old_mat
+    assert all(0 < channel < 1 for channel in new_mat["ground_bounce"])
+    assert new_mat["sky_occ"] == [0, 0]
+    assert {key: new_mat[key] for key in ("texture_set", "color", "uv", "rough")} == {
+        key: old_mat[key] for key in ("texture_set", "color", "uv", "rough")
+    }
 
 
 def test_all_underside_faces_point_out_of_the_box():
@@ -201,7 +228,8 @@ def test_generated_specs_have_grounded_stair_flights_and_unchanged_decks():
     assert flights > 0 if enabled else flights == 0
     for report in qa['hero_bridges']['underdeck']:
         assert report['deck_before_sha256'] == report['deck_after_sha256']
-        assert report['new_materials'] == []
+        expected = [cfg["soffit_material"]] if "soffit_material" in report else []
+        assert report['new_materials'] == expected
 
 
 def test_production_columns_have_one_pigment_and_no_unconfirmed_paint_patch():

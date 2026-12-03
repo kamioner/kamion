@@ -1,9 +1,17 @@
 using System.Collections;
+using System.Reflection;
 using Game.Cameras;
+using Game.Core;
+using Game.Telemetry;
+using Game.UI;
 using Game.UI.Driving;
+using Game.Vehicle.Physics;
+using Game.Vehicle.Runtime;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Profiling;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace Game.Tests
 {
@@ -17,13 +25,179 @@ namespace Game.Tests
     {
         DrivingHud m_Hud;
         RenderTexture m_Mirror;
+        GameObject m_Tractor;
+        GameObject m_DiagnosticsFixture;
+        DiagnosticsOverlay m_DiagnosticsOverlay;
+        bool m_Capturing;
 
         [TearDown]
         public void TearDown()
         {
+            if (m_Capturing)
+            {
+                Profiler.enabled = false;
+                Profiler.enableBinaryLog = false;
+                Profiler.logFile = "";
+                m_Capturing = false;
+            }
             if (m_Hud != null) Object.Destroy(m_Hud.gameObject);
             if (m_Mirror != null) { m_Mirror.Release(); Object.Destroy(m_Mirror); }
+            if (m_Tractor != null) Object.Destroy(m_Tractor);
+            if (m_DiagnosticsFixture != null) Object.Destroy(m_DiagnosticsFixture);
+            if (m_DiagnosticsOverlay != null) Object.Destroy(m_DiagnosticsOverlay.gameObject);
         }
+
+        [UnityTest]
+        public IEnumerator DesktopTelemetry_AllocationAndText()
+        {
+            m_Tractor = new GameObject("Telemetry tractor");
+            var tractor = m_Tractor.AddComponent<VehicleBody>();
+            tractor.Initialize(VehicleDataAsset.LoadDefault());
+            tractor.enabled = false;
+            m_Tractor.GetComponent<Rigidbody>().isKinematic = true;
+            m_Hud = DrivingHud.Create(null, new DrivingHudContext { Vehicle = tractor, DevDiagnostics = true }, overlay: true);
+            m_Hud.enabled = false;
+            m_Hud.OverrideScreen(new Vector2(1920, 1080), new Rect(0, 0, 1920, 1080), 96, desktop: true);
+            var label = m_Hud.transform.Find("SafeArea/Telemetry/Body").GetComponent<Text>();
+            var nextRefresh = typeof(DrivingHud).GetField("m_NextTelemetry", BindingFlags.Instance | BindingFlags.NonPublic);
+            System.Action refresh = m_Hud.RefreshNow;
+            yield return null;
+
+            string profile = System.Environment.GetEnvironmentVariable("KAMION_HUD_PROFILE");
+            if (!Application.isEditor && !string.IsNullOrEmpty(profile))
+            {
+                Profiler.logFile = profile;
+                Profiler.enableBinaryLog = true;
+                Profiler.enabled = true;
+                m_Capturing = true;
+                yield return null;
+                Profiler.BeginSample("B-098.Control");
+                System.GC.KeepAlive(new byte[64]);
+                Profiler.EndSample();
+                yield return null;
+            }
+
+            const int samples = 32;
+            foreach (bool visible in new[] { false, true })
+            {
+                m_Hud.SetTelemetryVisible(visible);
+                tractor.Input = new DriverInput { Steer = 0.134f };
+                nextRefresh.SetValue(m_Hud, 0f);
+                refresh();
+                if (visible) StringAssert.Contains("skręt +0,13", label.text);
+                int unchanged = 0, changing = 0, between = 0;
+                string prefix = visible ? "B-098.On." : "B-098.Off.";
+                System.Action sameSample = Profile(prefix + "Unchanged", refresh);
+                System.Action changeSample = Profile(prefix + "Changing", refresh);
+                System.Action frameSample = Profile(prefix + "Between", refresh);
+                for (int i = 0; i < samples; i++)
+                {
+                    nextRefresh.SetValue(m_Hud, 0f);
+                    unchanged += GcAllocCounter.Count(sameSample);
+                    between += GcAllocCounter.Count(frameSample);
+                    tractor.Input.Steer = -tractor.Input.Steer;
+                    nextRefresh.SetValue(m_Hud, 0f);
+                    changing += GcAllocCounter.Count(changeSample);
+                    if (visible) StringAssert.Contains(tractor.Input.Steer < 0 ? "skręt -0,13" : "skręt +0,13", label.text);
+                    yield return null;
+                }
+                Debug.Log($"B-098 visible={visible} samples={samples} GC.Alloc unchanged={unchanged} changing={changing} between={between}");
+                Assert.That(unchanged, Is.Zero);
+                Assert.That(between, Is.Zero);
+                Assert.That(changing, Is.LessThanOrEqualTo(visible ? samples : 0));
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator DiagnosticsOverlay_KeepsTextAndReusesStableLabel()
+        {
+            m_DiagnosticsFixture = new GameObject("Diagnostics snapshot");
+            m_DiagnosticsFixture.SetActive(false);   // Set a snapshot without starting the sampler or writing its CSV.
+            var sampler = m_DiagnosticsFixture.AddComponent<DiagnosticsSampler>();
+            var snapshot = new DiagnosticsSnapshot
+            {
+                Frames = new FrameTimeSummary(120, 16f, 16.26f, 18.5f, 23.75f, 27f),
+                BatteryTempC = 26.75f,
+                ThermalStatus = 2,
+                ThermalHeadroom = 0.125f,
+                PssKb = 128 * 1024,
+                UnityAllocatedBytes = 256L << 20,
+                UnityReservedBytes = 512L << 20,
+                SessionSeconds = 12f
+            };
+            var snapshotField = typeof(DiagnosticsSampler).GetField("m_Snapshot", BindingFlags.Instance | BindingFlags.NonPublic);
+            snapshotField.SetValue(sampler, snapshot);
+
+            var root = new GameObject("Diagnostics camera");
+            root.transform.SetParent(m_DiagnosticsFixture.transform, false);
+            var overlay = m_DiagnosticsOverlay = DiagnosticsOverlay.Create(root.AddComponent<Camera>(), null, sampler);
+            overlay.OverrideScreen(new Vector2(1920, 1080), new Rect(0, 0, 1920, 1080), 96, desktop: true);
+            overlay.SetVisible(true);
+            overlay.RefreshNow();
+
+            var label = overlay.PanelRect.Find("Body").GetComponent<Text>();
+            string stable = label.text;
+            StringAssert.Contains("p50 16,3 · p95 18,5", stable);
+            StringAssert.Contains("Pamięć PSS: 128 MB  ·  Unity: zajęte 256 / zarezerwowane 512 MB", stable);
+            StringAssert.Contains("stan termiczny: umiarkowany", stable);
+            yield return null;
+            GcAllocCounter.AssertZero(() =>
+            {
+                for (int i = 0; i < 32; i++) overlay.RefreshNow();
+            });
+            Assert.AreSame(stable, label.text);
+
+            snapshotField.SetValue(sampler, default(DiagnosticsSnapshot));
+            overlay.RefreshNow();
+            StringAssert.Contains("Akumulator brak danych", label.text);
+            StringAssert.Contains("Pamięć PSS: brak danych", label.text);
+        }
+
+        static System.Action Profile(string name, System.Action refresh)
+        {
+            var marker = new Unity.Profiling.ProfilerMarker(name);
+            return () =>
+            {
+                using (marker.Auto()) refresh();
+            };
+        }
+
+#if UNITY_EDITOR
+        // Batchmode entry point for the opt-in Win64 test capture.
+        public static void ExportHudProfile()
+        {
+            string path = System.Environment.GetEnvironmentVariable("KAMION_HUD_PROFILE");
+            if (!UnityEditorInternal.ProfilerDriver.LoadProfile(path, false))
+                throw new System.InvalidOperationException("Could not load the HUD capture");
+
+            var samples = new System.Collections.Generic.Dictionary<string, (int count, long bytes)>();
+            for (int frame = UnityEditorInternal.ProfilerDriver.firstFrameIndex; frame <= UnityEditorInternal.ProfilerDriver.lastFrameIndex; frame++)
+            {
+                using var data = UnityEditorInternal.ProfilerDriver.GetRawFrameDataView(frame, 0);
+                if (!data.valid) continue;
+                int alloc = data.GetMarkerId("GC.Alloc");
+                for (int i = 0; i < data.sampleCount; i++)
+                {
+                    string name = data.GetSampleName(i);
+                    if (!name.StartsWith("B-098.", System.StringComparison.Ordinal)) continue;
+                    samples.TryGetValue(name, out var total);
+                    total.count++;
+                    int end = i + data.GetSampleChildrenCountRecursive(i);
+                    while (i < end)
+                    {
+                        if (data.GetSampleMarkerId(++i) == alloc)
+                            total.bytes += data.GetSampleMetadataAsLong(i, 0);
+                    }
+                    samples[name] = total;
+                }
+            }
+            if (!samples.TryGetValue("B-098.Control", out var control) || control.bytes < 64 || samples.Count != 7)
+                throw new System.InvalidOperationException("Incomplete HUD capture or inactive allocation counter");
+            using var output = System.IO.File.CreateText(System.IO.Path.ChangeExtension(path, ".csv"));
+            output.WriteLine("marker,calls,total_bytes");
+            foreach (var sample in samples) output.WriteLine($"{sample.Key},{sample.Value.count},{sample.Value.bytes}");
+        }
+#endif
 
         [UnityTest]
         public IEnumerator DesktopHud_MirrorWindows_500Refreshes_ZeroGcAlloc()

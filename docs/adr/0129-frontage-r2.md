@@ -88,3 +88,18 @@ dimensions are `WORKING_VALUE` read off the 2024 photos and the orthophoto.
 - White plot-kit fence of the neighbouring plot (not OSM ways 344253283 / 913217348) still reads white by the mast.
 - SERWIS board contrast; flag row bearing and all heights are WORKING_VALUE until the owner photo session.
 - Promoting the 2024 frames into the gate sheets (#21 / #22) is the SBS stream's call.
+
+## B-034 — kontrola offline po s25
+
+Oba LOD elewacji salonów nadal używają `showroom_glass`. Dla salonu `bdot:3c5cd1c0…` override
+`glazed_roof_en` zawiera obrys przeszklenia z ortofotomapy GUGiK 2024-05-27 w lokalnych E/N.
+Generator dzieli poszycie dachu na dwie przylegające powierzchnie i przypisuje przeszkleniu istniejący materiał
+`skylight`. Zachowuje rzędne obu LOD, attykę oraz siatkę kolizji. Rozstaw szprosów fasady 1,50 → 1,75 m
+finansuje podział poszycia w dotychczasowym budżecie trójkątów. Obrys i rozstaw mają status WORKING_VALUE.
+W salonie z masztem wariant `serwis_frontage` kieruje lico do drogi i wykorzystuje więcej wysokości istniejącej tablicy na litery.
+
+W odczytanych eksportach `chunk_3_5` High i Low najbliższa masztu siatka ogrodzenia ma materiał
+`fence_anthracite_mesh` (środek najbliższego trójkąta 2,41 m od pozycji masztu według ADR 0126).
+Najbliższy materiał `plot_kit` według tej samej metody jest 298,02 m od masztu.
+Zdjęcia #21/#22 z 2024 r. pozostają przypisane do kamer kontrolnych.
+Odbiór PC High/Low po imporcie czeka na regenerację kafla `bialystok-industrial-c`.

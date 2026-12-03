@@ -184,3 +184,9 @@ manifestów. Pary przed i po wykorzystują te same zaimportowane sceny.
 
 Gates po zmianie. EditMode Win64 1517 passed, 0 failed i 116 skipped. Z tego Sky/Cloud i powiązane fixtury
 41 passed i 1 skipped. Cztery wskazane pliki testów budżetowych GIS dały 62 passed.
+
+## Dopisek B-089 — widzialność latem (D65/D68)
+
+Clear ma 40 km, Overcast 41 km przy progu 2% kontrastu. Są to wartości robocze odpowiadające odpowiednio 30,63 i 31,40 km MOR (WMO, próg 5%). R7 podaje mediany V–VIII 32,9 km przy N ≤ 2 i 31,4 km przy N ≥ 7. Szczegóły danych są w `research/cloud2/sky-weather-bialystok/README.md`. Przyziemna warstwa 0080, używana wcześniej przez Overcast (8 km, mnożnik 2,4 i skala 40 m), jest wyłączona w letnim presecie. Mechanizm oraz skala 40 m są dostępne do prób z nadpisaniem parametru. Azymut zmierzchu pozostaje 300° zgodnie z D68.
+
+Welon chmur Clear utrzymuje głębokość optyczną 0,05868 w zenicie, wynikającą z wcześniejszej kalibracji 300 m przy 20 km (wartość robocza). Użycie nowego beta terenu z dawną wysokością 300 m dałoby efekt odrzuconego tu wariantu 150 m. Profil barwy samego nieba Overcast pozostaje chłodny w próbie offline. W arkuszach ze stałą ekspozycją EV100 15 obiekt wzorcowy na 2 km zachowuje 67,62 → 82,23% kontrastu Clear i 7,78 → 82,63% Overcast. Wynik przy 2700 m nadal silnie zależy od wygaszenia przy far clip. Dalsza kontrola URP według raportu `artifacts/codex-b089-sky-s25/WYNIKI.md`. Aktualizacja dotyczy runtime i nie wymaga redo kafli.

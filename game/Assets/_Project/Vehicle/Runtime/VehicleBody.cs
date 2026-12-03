@@ -64,6 +64,8 @@ namespace Game.Vehicle.Runtime
         public double SimTime => Model != null ? Model.Time : 0;
 
         public float SpeedKmh => Model != null ? (float)(Model.SpeedForward * 3.6) : 0f;
+        public const int MaxHudSpeedKmh = 199;
+        public int HudSpeedKmh => Mathf.Clamp(Mathf.RoundToInt(Mathf.Abs(SpeedKmh)), 0, MaxHudSpeedKmh);
 
         /// <summary>Assigns the data asset without initialising (editor prefab builder; Awake initialises at play).</summary>
         public void SetDataForBuilder(VehicleDataAsset d) => data = d;

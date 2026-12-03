@@ -1263,8 +1263,9 @@ def rear_lamps_and_rup():
             else:
                 a, b = la + edge, la + edge + w
             edge += w
-            box_mm(f"rear_lens_{nm}_{sd}", a, b, yo - 0.056, yo - 0.048, za, zb, mname, bev=0.0015, seg=1)
-            nx, nz = max(3, int(round(8 * w / (W * 0.25)))), 6
+            # One outward optical surface per chamber; the dark housing lip is its backing.
+            # The shader builds the emitters. Stacked coloured walls and discs can leak around the lip.
+            nx, nz = 4, 4
             rows = []
             for iz in range(nz + 1):
                 tz = iz / nz
@@ -1273,16 +1274,9 @@ def rear_lamps_and_rup():
                     x = a + (b - a) * ix / nx
                     tx = min(1.0, max(0.0, (x - la) / W))  # continuous crown; clamp endpoint rounding
                     crown = 0.004 * math.sin(math.pi * tx) ** 0.6 * math.sin(math.pi * tz) ** 0.6
-                    # ADR 0181 r2 (review s20 P1-2): 1.5 mm proud of the lens box front (yo - 0.056). At 0.2 mm the sheet
-                    # z-fought the box face near its edges: two lens frames interleaved (lumpy LED cups on Low) and the
-                    # neighbouring box bevel showed through (red wedge in the amber chamber).
-                    row.append(V((x, yo - 0.0575 - crown, za + 0.002 + (zb - za - 0.004) * tz)))
+                    row.append(V((x, yo - 0.0575 - crown, za + (zb - za) * tz)))
                 rows.append(row)
-            sheet(f"rear_lens_{nm}_{sd}_face", rows, mname, flip=False, smooth=True)
-            # LED emitters seen through the lens
-            for j in range(3):
-                zz = zc - 0.04 + 0.04 * j
-                cyl(f"rear_led_{nm}_{sd}_{j}", ((a + b) / 2, yo - 0.0545, zz), 0.010, 0.002, mname, axis="Y", seg=12)
+            sheet(f"rear_lens_{nm}_{sd}", rows, mname, flip=False, smooth=True)
         # triangular retro-reflector (red, apex up) under the lamp. ADR 0175: outer corner 150 mm from the side
         # (R48 6.15.4: <= 400 mm; it was 660 mm, inboard of the lamp), top 0.83 m (<= 0.90 m; it was 0.95 m)
         xt = s * 1.05
@@ -1291,13 +1285,15 @@ def rear_lamps_and_rup():
                      normal_sign=-1).data.shade_flat()
     # number plate (fictional PL trailer plate) + plate lamp
     part("CHASSIS", "rear")
-    box_mm("plate_holder", -0.29, 0.29, yo + 0.026, yo + 0.034, 0.79, 0.96, "trl_chassis", bev=0.004)
+    carrier = box_mm("plate_holder", -0.29, 0.29, yo + 0.026, yo + 0.034, 0.79, 0.96, "trl_chassis", bev=0.004)
     pl = box_mm("plate_rear", -0.26, 0.26, yo + 0.018, yo + 0.026, 0.81, 0.924, "plate")
     G.plate_uv(pl, facing=-1)
     part("CHASSIS", "lamps")
     # ADR 0181: LED strip plate lamp 230 mm wide (was 90 mm: a 520 mm plate cannot be lit evenly from a 90 mm source)
     box_mm("plate_lamp_body", -0.13, 0.13, yo - 0.02, yo + 0.026, 0.94, 0.975, "lamp_body", bev=0.006)
-    box_mm("plate_lamp_lens", -0.115, 0.115, yo - 0.012, yo + 0.01, 0.936, 0.940, "lens_white_o")
+    lamp_bottom = 0.936
+    box_mm("plate_lamp_lens", -0.115, 0.115, yo - 0.012, yo + 0.01, lamp_bottom, 0.940, "lens_white_o")
+    carrier["plate_lamp_z"] = lamp_bottom
     # side marker lamps (amber LED) on the rail. ADR 0175: spacing <= 3 m (R48 6.18.4.3; -4.1 -> axle 2 was 3.6 m),
     # first 0.65 m from the front (<= 3 m), last 0.45 m from the rear (<= 1 m); the two in the bogie sit between
     # the tyres. Each unit carries an amber retro-reflector beside the lens (R48 6.17: side reflectors mandatory,

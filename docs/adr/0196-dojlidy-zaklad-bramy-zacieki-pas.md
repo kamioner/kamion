@@ -112,13 +112,19 @@ ortofoto), `chain.ps1 -Tag rN` (build → import → render), `sbs.sh`, `tests.p
   okładzina kasetonowa bloków (teraz blacha trapezowa `hall_wall_graphite`).
 - Oznaczenie „27 L” na pasie; pas trawiasty 09L/27R bez wyróżnienia w trawie (koszona murawa); asfalt pasa z łatami
   `asphalt_worn` (osobny, czystszy zestaw = nowy materiał → decyzja lidera).
-- `wall_gates` przerywa build, gdy ściana pod bramą przestanie być halą (np. `building_part` 0185 z `frontage` na
-  ścianie N hali północnej) — po scaleniu z 0185 sprawdzić build; bramy są pozycyjne, więc zwykłe przecięcie obrysu
-  ich nie psuje.
+- Utrata ściany pod bramą po zmianie obrysu lub typologii jest obsłużona w uzupełnieniu B-061 poniżej.
 - `game/Assets/_Project/UI/Resources/CabDisplay/Nav/bialystok-dojlidy_route.bytes(.meta)` powstaje przy build_world,
   nie jest w gicie (tak jak po 0179) — decyzja lidera.
 - `runoff_shuffle` w regionie C: jeden wpis `facade_rules` w `overrides.yaml` C przy najbliższej regeneracji lidera
   (zmieni chunki z halami > 24 m).
+
+## Uzupełnienie B-061 · utrata przypięcia bramy
+
+Jeżeli w zasięgu 2 m zabraknie ściany obsługiwanej przez generator bram albo otwór przestanie mieścić się na
+przypiętej ścianie, generator pomija tę bramę i kontynuuje. Ostrzeżenie zawiera identyfikator wpisu z indeksem bramy
+od zera, lokalny punkt E/N, przyczynę oraz identyfikator budynku, jeśli ściana została dopasowana. Ściany zastąpione
+przez gotowy zasób, `frontage` lub powłokę LoD2 są pomijane przy szukaniu ściany pod otwór. Prawidłowo przypięte
+bramy w tej samej hali nadal trafiają do LOD0 i LOD1.
 
 ## Uzupełnienie B-056 · front Kuronia 2
 

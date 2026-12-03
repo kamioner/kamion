@@ -320,7 +320,8 @@ def build_ribbon(buf: MeshBuf, net, c, coarse=False):
         buf.add("collision" if coarse else "bridge", mat, V, UV, T[sel & on_bridge], footprint=False, src=c.id, UV1=uv1)
     # sides
     for side, sgn in (("L", 1.0), ("R", -1.0)):
-        build_side_strip(buf, c, st, side, sgn, P, NL if sgn > 0 else NR, hw, br, coarse)
+        build_side_strip(buf, c, st, side, sgn, P, NL if sgn > 0 else NR, hw, br, coarse,
+                         kerb_landings=getattr(net, "kerb_landings", ()))
     if not coarse:
         build_bridge_extras(buf, c, st, P, N, hw, br)
     # dead-end skirts (not at tile-boundary cuts)
@@ -347,7 +348,17 @@ def _profile_rows(kind, h, w, depth, mat, coarse, driveway):
     return prof
 
 
-def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse):
+def _lower_crossing_landings(G, params, landings):
+    """Apply the same crossing grade to ground kerbs on ribbons and junction corners."""
+    for drop in landings:
+        near = np.any(np.linalg.norm(G[:, None] - drop.landings, axis=2) < drop.landing_radius, axis=1)
+        for i in np.flatnonzero(near):
+            kind, h, width, depth, mat = params[i]
+            if kind == URBAN and mat != MAT_FLUSH_ROAD:
+                params[i] = (kind, min(h, drop.height_at(G[i])), width, depth, mat)
+
+
+def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse, *, kerb_landings=()):
     params = [side_params(c, side, s) for s in st]
     driveway = np.zeros(len(st))
     for mid, half, run in c.side[side].get("driveway_ramps", ()):
@@ -361,6 +372,7 @@ def build_side_strip(buf, c, st, side, sgn, P, N, hw, br, coarse):
     kap = c.line.curvature(st) * sgn
     zg = c.crossfall_z(st, sgn * hw)
     G = P + N * (sgn * hw)[:, None]
+    _lower_crossing_landings(G, params, kerb_landings)
     # flush edge shared with another carriageway (asphalt, no kerb): its own strip, like a profile family
     if not coarse and c.side[side].get("verge") is not None:
         vg = c.side[side]["verge"]
@@ -1827,6 +1839,7 @@ def _outward(j, p, tag, nxt_tag=None):
 
 def build_corner_strips(buf, net, j, bnd, zb, coarse, outline=None):
     n = len(bnd)
+    landings = getattr(net, "kerb_landings", ())
     # indices of arm end-left (start of corner) and next arm end-right (end of corner)
     starts = [k for k, (_, t) in enumerate(bnd) if t[0] == "end" and t[2] == 1.0]
     for k0 in starts:
@@ -1898,6 +1911,8 @@ def build_corner_strips(buf, net, j, bnd, zb, coarse, outline=None):
         params = [(URBAN, float(r), float(g), p[3], MAT_FLUSH_ROAD) if (p[0] == URBAN and np.isfinite(g)) else
                   ((p[0], 0.0, p[2], p[3], p[4]) if (p[0] == URBAN and p[4] == MAT_FLUSH_ROAD) else p)
                   for p, g, r in zip(params, gaps, rise)]
+        if landings and not _patch_on_bridge(j):
+            _lower_crossing_landings(G, params, landings)
         cr_mixed = getattr(j, "compact", None) is not None and cv is not None and len({p[0] for p in params}) > 1
         if cr_mixed:
             # ADR 0227 D41 (e): a corner of a compact roundabout between a rural and a kerbed arm becomes one kerbed

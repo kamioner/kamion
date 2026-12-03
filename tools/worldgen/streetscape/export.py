@@ -183,7 +183,8 @@ def export(codes, boards, out_dir=None):
         d.mkdir(parents=True, exist_ok=True)
     mats = dict(glb_materials())
     sign_png = {}
-    for c in sorted(codes):
+    reverse_faces = {SG.TAXI_REVERSE[c] for c in codes if c in SG.TAXI_REVERSE}
+    for c in sorted(set(codes) | reverse_faces):
         _, im = SG.face(c)
         sign_png[c] = SG.png_bytes(SG.weather(im.resize((256, 256), SG.Image.LANCZOS), c))
         mats[f"sign_{c}"] = {"color": [1, 1, 1], "rough": 0.45, "texture_png": sign_png[c], "alpha_cutoff": 0.5}

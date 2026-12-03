@@ -206,6 +206,11 @@ MATERIALS = {
 from streetscape.materials import M as _SM   # noqa: E402
 from streetscape import fab_details as FD
 from streetscape import forest_hlod as FH     # noqa: E402
+# ADR 0172: Putry's mixed asphalt and gravel below the deck provide diffuse fill.
+# Reuse the precast texture and tint. Ground bounce is a WORKING_VALUE (ADR 0144).
+MATERIALS["bridge_soffit_putry"] = {
+    **MATERIALS["bridge_soffit"], "sky_occ": [0.0, 0.0], "ground_bounce": [0.30, 0.29, 0.27],
+}
 MATERIALS.update(_SM)
 MATERIALS.update(FH.materials())
 MATERIALS.update(FD.materials())
