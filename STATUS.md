@@ -1953,3 +1953,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raporty etapu 6 i fali 24 potwierdzają obwiednie arkuszy oraz wcześniejszy audyt bazowego NMT. Brak odbioru masek ORTO i doboru paczek po przesunięciu 07–09. `git apply --check` przeszedł na bazie.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/dw670_seam_inputs.py --output artifacts/codex-b210-s25` po dodaniu audytu.
+
+## codex-b210-s25 · pomiar masek i PRG
+
+- NMT, ORTO RGB i NMPT EVRF mają po 0 braków w każdym rdzeniu i z marginesem 32 m przed i po. Brak plików KRON86 dla badanego obszaru. Selekcja PRG zwróciła 2008 i zero luk poza tolerancją 2 m. Zestawy wejść zgodne. Po obejrzeniu pierwszych PNG poprawiono odstęp i opis liczników.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_d67_etap6.py` po ponownym audycie z finalnymi PNG.
