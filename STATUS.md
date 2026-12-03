@@ -1908,3 +1908,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Obejrzano wykres czterech przejść i archiwalne PNG High clear/overcast z ADR 0332. Wpis i kolejka B-182 oznaczone jako odebrane offline.
 - Następny krok. `Get-Content artifacts/codex-b182-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować dowody do współdzielonego katalogu zadania i zweryfikować SHA-256.
+
+## codex-b182-s25 · przekazanie
+
+- Raport, wykres, CSV, dwa logi i dwa obrazy archiwalne zapisano lokalnie i w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b182-s25/`. SHA-256 zgodny dla 7/7 plików. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b182-s25 -- tools/rendering/cloud-tile-runner docs/owner/BACKLOG-S21.md STATUS.md`, następnie plan Unity High clear/overcast z `WYNIKI.md`.
