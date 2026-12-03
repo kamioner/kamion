@@ -1800,3 +1800,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Drugi wariant przeszedł walidator: 60/60 otworów, 7852/8000 trójkątów i 0 wspólnych tekseli Metal/Trim między kołami a resztą siatki. Podniesiono cel z 7850 do 7910 w granicach limitu 8000, aby zachować pierwotny podział trójkątów poza tarczami.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b066b-discs-s25/export-probe.py -- --no-renders --out D:/kamion-wt/codex-b066b-discs-s25/artifacts/codex-b066b-discs-s25/final`.
+
+- Zapisano FBX LOD2 i jego metadane. Wynik 7909/8000, 60/60 otworów i mostków. Porównanie siatek i UV potwierdziło identyczne 10/10 obiektów poza kołami. Testy GIS 77/77.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py`, kontrola finalnych PNG i przekazanie raportu.

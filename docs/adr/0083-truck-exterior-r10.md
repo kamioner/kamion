@@ -123,10 +123,14 @@ curtain; High overcast, same build otherwise). B is exported with `KAMION_LIVERY
 ## Open
 1. `visual-critic` review; phone frames (A16 Low, S24+ High) of `chase`, `truck-side`, `trailer-side`.
 2. (closed by D47: no band, skirts stay.)
-3. Low tier: trailer LOD2 wheel discs are visibly broken by decimation (present before r10, not touched).
+3. Low tier: B-066 wheel discs passed offline acceptance (see the addendum below). The Win64 render is pending.
 4. Tractor lens colours are flat saturated tiles in daylight (shader / Lights slot, not geometry).
 5. Cab side below the window is still a plain pressed panel (no crease); cab shell shape is owner-approved (D28 / D29)
    and was not touched.
 6. Shader: the Curtain slot ignores the baked dirt mask everywhere, so the dirt slider does not change the roof
    (rendering-perf, if a washed roof is ever wanted).
 7. `LICENSES.md`: no new asset, texture or third-party data in this round (procedural only).
+
+## Aneks B-066 · tarcze naczepy Low
+
+LOD2 dziedziczy przednią powierzchnię i ścianki otworów tarczy z tej samej siatki i atlasu co wyższe LOD-y. Generator usuwa wewnętrzną blachę schowaną za obręczą i piastą, po czym upraszcza tarczę wzorcową i powiela ją na sześć kół. Do tarcz przydzielono 60 trójkątów z rezerwy LOD2. Po odczycie FBX wynik wynosi 7 909 / 8 000 trójkątów, 60 / 60 otworów spełnia próbę prześwitu i 60 / 60 mostków pozostaje obecnych. Walidator sprawdza mocowania, sloty i rozdzielenie atlasu kół od reszty naczepy. Klatki Blendera i wyniki pomiarów są w `artifacts/codex-b066b-discs-s25/`.
