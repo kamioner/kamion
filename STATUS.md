@@ -1813,3 +1813,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Navgraph 74/75. Jedyny błąd `test_region_file_is_reproducible` powtarza się osobno. Wejścia testu są zgodne z main. Lokalny KRTG v2 i eksport obliczony w pamięci różnią się punktami krawędzi 136 i 139 przy ul. Bitwy Białostockiej. Redo kafli dla zmiany kodu jest puste. Dowody zapisano w `artifacts/codex-b100b-merge-s25/`.
 - Następny krok lidera po fali 20. `git merge --no-ff codex-b100b-merge-s25`. Po publikacji KRTG #12 uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests` i odebrać ujęcia High zgodnie z WYNIKI.md.
+
+## codex-b124-s25 · rozpoznanie B-124
+
+- M51-FIX i M51-FIX-2 są obecne na gałęzi. Przeglądy s17, s19 i s20 dokumentują korektę N–S, osobną warstwę drzewostanu i odrzucenie 14 fałszywych trafień. ADR 0170 dokumentuje źródło produkcyjnej warstwy lasu.
+- Następny krok. `git log --oneline -- research/mistral/p10-greenery-3/crowns.geojson` oraz kontrola plików GeoJSON i PNG przed raportem.
