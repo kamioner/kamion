@@ -114,9 +114,10 @@ Relacja `route=road` stanowi dowód przebiegu drogi w audycie. Treść tablicy u
 
 `streetscape/furniture.py` rozpoznaje ciągłość po wspólnym węźle, kierunku ruchu i identyfikatorze OSM way.
 Jeśli poza drogami serwisowymi oznaczonymi `access=no/private` węzeł łączy tylko dwa fragmenty tej samej
-jednokierunkowej łącznicy, a na poprzednim odcinku mieści się E-2 z takimi samymi widocznymi wierszami
-i numerami tras, generator pomija tablicę za węzłem. Osobny wlot, dodatkowa droga bez takiego ograniczenia
-i zmiana widocznej treści zachowują własną tablicę.
+jednokierunkowej łącznicy, generator pomija kolejne tablice o tych samych widocznych wierszach i numerach
+tras, zaczynając od odcinka zakwalifikowanego do emisji w tym kaflu. Sam początek przy szwie nie kwalifikuje
+odcinka do emisji. Jeśli dalszy odcinek za wlotem serwisowym spełnia warunki, dostaje tablicę. Osobny wlot,
+dodatkowa droga bez takiego ograniczenia i zmiana widocznej treści zachowują własną tablicę.
 W `dw669-wiadukt` boczna droga `w623402538` (`service=driveway`, `access=no`) dzieli `w598865197`
 w węźle `n5887401131`.
 Druga łącznica `w318135586` dochodzi osobnym wlotem do wspólnego wylotu w `n6063790965`.

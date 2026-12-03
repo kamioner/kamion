@@ -164,15 +164,17 @@ def test_link_board_uses_signed_routes_before_way_ref(monkeypatch, oneway, entry
 
 
 @pytest.mark.parametrize("oneway", ["yes", "-1"])
-@pytest.mark.parametrize("branch, access, next_way, next_ref, first_x, expected", [
-    ("service", "no", 1, "669", -60, ["w1:1-2"]),
-    ("service", "no", 2, "669", -60, ["w1:1-2", "w2:2-3"]),
-    ("secondary", "yes", 1, "669", -60, ["w1:1-2", "w1:2-3"]),
-    ("service", "yes", 1, "669", -60, ["w1:1-2", "w1:2-3"]),
-    ("service", "no", 1, "678", -60, ["w1:1-2", "w1:2-3"]),
-    ("service", "no", 1, "669", -4, ["w1:2-3"]),
+@pytest.mark.parametrize("branch, access, next_way, next_ref, first_x, at_seam, expected", [
+    ("service", "no", 1, "669", -60, False, ["w1:1-2"]),
+    ("service", "no", 2, "669", -60, False, ["w1:1-2", "w2:2-3"]),
+    ("secondary", "yes", 1, "669", -60, False, ["w1:1-2", "w1:2-3"]),
+    ("service", "yes", 1, "669", -60, False, ["w1:1-2", "w1:2-3"]),
+    ("service", "no", 1, "678", -60, False, ["w1:1-2", "w1:2-3"]),
+    ("service", "no", 1, "669", -4, False, ["w1:2-3"]),
+    pytest.param("service", "no", 1, "669", -60, True, ["w1:2-3"], id="seam-fallback"),
 ])
-def test_direction_boards_distinguish_link_continuation(oneway, branch, access, next_way, next_ref, first_x, expected):
+def test_direction_boards_distinguish_link_continuation(oneway, branch, access, next_way, next_ref, first_x,
+                                                        at_seam, expected):
     coords = {"z": [first_x, 0], "m": [0, 0], "a": [60, 0], "b": [0, 40]}
     nodes = [{"id": name, "x": xy[0], "y": xy[1]} for name, xy in coords.items()]
     edges = []
@@ -189,6 +191,8 @@ def test_direction_boards_distinguish_link_continuation(oneway, branch, access, 
                       "geometry": [coords[start], coords[end]], "attrs": {k: {"v": v} for k, v in tags.items()}})
     net = network.load({"nodes": nodes, "edges": edges}, (0, 0))
     network.assign_sides(net, [], built_up=False)
+    if at_seam:
+        net.nodes["z"]["boundary"] = True
     attrs = {edge["id"]: edge["attrs"] for edge in edges}
     pl, report = FU.Placer(lambda e, n: np.zeros_like(e)), {}
     FU.direction_boards(pl, net, attrs, report, {})

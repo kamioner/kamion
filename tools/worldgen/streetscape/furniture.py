@@ -1199,12 +1199,7 @@ def direction_boards(pl, net, graph_attrs, report, boards):
     from . import brand_filter as BF
     import streetscape.signs as SG
 
-    def content(attrs):
-        dest = (attrs.get("destination") or {}).get("v") or ""
-        names, _ = BF.neutral_destinations([x.strip() for x in dest.split(";") if x.strip()])
-        return dest, names, SG.direction_refs(attrs)
-
-    # Endpoint sections are in travel orientation even when the chain runs backwards.
+    # Keep all traversable approaches in the topology, including chains that cannot emit a board.
     incident = {}
     for c in net.chains:
         if c.meta.get("absorbed"):
@@ -1218,36 +1213,58 @@ def direction_boards(pl, net, graph_attrs, report, boards):
                 continue
             incident.setdefault(node, []).append((c, section, reversed_edge == at_start))
 
-    n = 0
+    candidates = {}
     for c in net.chains:
         if c.meta.get("absorbed"):
             continue
         fwd = (c.dirn > 0).mean() >= 0.5
         entry = c.node_a if fwd else c.node_b
         if net.nodes[entry]["boundary"]:
-            continue                        # an OSM way cut by the tile seam is already signed at its actual start
+            continue                        # the clipped edge may not be the actual start of the OSM way
         start = c.t_a + 1 if fwd else c.length - c.t_b - 1
         sec = c.section(start, net.sec_list)
         if not sec.highway.endswith("_link") or not sec.oneway:
             continue
-        a = graph_attrs.get(sec.edge_id, {})
-        dest, names, refs = content(a)
+        attrs = graph_attrs.get(sec.edge_id, {})
+        dest = (attrs.get("destination") or {}).get("v") or ""
+        names, _ = BF.neutral_destinations([x.strip() for x in dest.split(";") if x.strip()])
         if not names:
             continue
-        # A service access can split a ramp into two chains without adding another signed approach.
-        others = [(prev, section, arrives) for prev, section, arrives in incident.get(entry, ()) if prev is not c]
-        if sec.osm_way is not None and len(others) == 1:
-            prev, upstream, arrives = others[0]
-            if arrives and upstream.oneway and upstream.osm_way == sec.osm_way and upstream.highway.endswith("_link"):
-                prev_start = not bool((prev.dirn > 0).mean() >= 0.5)
-                trim = prev.t_b if prev_start else prev.t_a
-                prev_sec = prev.section(prev.length - trim - 1 if prev_start else trim + 1, net.sec_list)
-                _, prev_names, prev_refs = content(graph_attrs.get(prev_sec.edge_id, {}))
-                if (prev.length > trim + 6 and prev_sec.osm_way == sec.osm_way
-                        and prev_names[:3] == names[:3] and prev_refs[:2] == refs[:2]):
-                    continue
         s = c.t_a + 6 if fwd else c.length - c.t_b - 6
         if not (0 < s < c.length):
+            continue
+        candidates[c.id] = (c, fwd, entry, sec, s, dest, names, SG.direction_refs(attrs))
+
+    successors = {}
+    has_predecessor = set()
+    for chain_id, (c, _, entry, sec, _, _, names, refs) in candidates.items():
+        # A service access can split a ramp into two chains without adding another signed approach.
+        others = [(prev, section, arrives) for prev, section, arrives in incident.get(entry, ()) if prev is not c]
+        if sec.osm_way is None or len(others) != 1:
+            continue
+        prev, upstream, arrives = others[0]
+        previous = candidates.get(prev.id)
+        if not (previous and arrives and upstream.oneway and upstream.highway.endswith("_link")
+                and upstream.osm_way == sec.osm_way):
+            continue
+        _, _, prev_entry, prev_sec, _, _, prev_names, prev_refs = previous
+        if (prev_entry != entry and prev_sec.osm_way == sec.osm_way
+                and prev_names[:3] == names[:3] and prev_refs[:2] == refs[:2]):
+            successors.setdefault(prev.id, []).append(chain_id)
+            has_predecessor.add(chain_id)
+
+    # Only a run with a board at its start can suppress its downstream copies.
+    # Keep candidates in a closed cycle, where there is no confirmed start.
+    pending = [chain_id for chain_id in candidates if chain_id not in has_predecessor]
+    duplicates = set()
+    while pending:
+        following = successors.get(pending.pop(), ())
+        duplicates.update(following)
+        pending.extend(following)
+
+    n = 0
+    for chain_id, (c, fwd, _, sec, s, dest, names, refs) in candidates.items():
+        if chain_id in duplicates:
             continue
         dn = 1 if fwd else -1
         sgn = -1.0 if fwd else 1.0
