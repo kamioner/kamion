@@ -1928,3 +1928,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kod `load_layers`, HANDOVER i raporty fal 24 i 27 potwierdzają SHA PBF, tagi i bbox w kluczu. Wersji schematu brak. Atomowa publikacja cache już istnieje.
 - Następny krok po dodaniu próby. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_osm_extract_cache.py`.
+
+## codex-b206-s25 · regresja przed zmianą
+
+- Syntetyczny pomiar potwierdził 2 trafienia i 0 parsowań przy zmianie wyłącznie wersji. Niezależne zmiany tagów dróg i budynków dały po 1 trafieniu i 1 parsowaniu. Oczekiwany FAIL zapisany w `artifacts/codex-b206-s25/pytest-before.log`.
+- Następny krok po wersjonowaniu nazwy cache. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_osm_extract_cache.py`.
