@@ -1716,3 +1716,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline gotowy. Pytest 90/90, obejrzane PNG clear/overcast i rzut AD8A. CSV obejmuje 209 stref wejść, w tym B2D9 bez dopasowania w siatce, oraz 98 stref z utwardzeniem blisko stóp stopni. Artefakty WYNIKI.md i UNITY-QA.md zawierają punkty do odbioru.
 - Następny krok dla lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25/UNITY-QA.md`. Redo dotyczy `bialystok-industrial-c`.
+
+## codex-backlog-r4-s25
+
+- Zebrano raporty 15 wskazanych pozycji i potwierdzono ich scalenia na lokalnym `main` (`213b49da8`). B-078 wymaga odczytu razem z późniejszym odbiorem B-070, a B-038 wymaga importu scen zamiast eksportu worldgen.
+- Następny krok: `git diff --stat 3f82eb7df..main -- docs/adr tools/worldgen game/Assets` i aktualizacja statusów oraz kolejki rundy 4 na podstawie raportów.
