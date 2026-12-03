@@ -1908,3 +1908,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt zachował kontrolę każdej pary FBX–manifest i porównuje pozycje kotwic LOD1/LOD2 z LOD0, z tolerancją 1 mm na oś. Eksport 8/8 zgodny, fixture +25,000095 mm odrzucony wyłącznie między LOD, brak deklaracji H_POINT w LOD2 również odrzucony. GIS 77/77.
 - Następny krok. `Get-Content artifacts/codex-b179-s25/after-clean.log,artifacts/codex-b179-s25/after-shifted.log` i przygotowanie dowodów PNG oraz raportu dla lidera.
+
+## codex-b179-s25 · przekazanie
+
+- Obejrzano PNG przed/po audytu i archiwalne kadry PC High clear/overcast. Raport, pomiary, logi i działający fixture w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b179-s25/`. Unity odłożone do odbioru po #12. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b179-s25` i `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py`. Kontrola Win64 i visual QA według WYNIKI.md.
