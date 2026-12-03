@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano dwa przypadki po 10 000 pętli na kodzie źródłowym gry. Spawn-runner 53/53. Dane syntetyczne ujawniły dryf cache trasy i pozy 1220,718 mm przy kotwicach ułamkowych, a kafel dołączony przy B osiągnął najwyżej 0,047363 mm błędu.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b178-s25 · przekazanie
+
+- GIS 77/77. Uzupełniono oba wiersze B-178. WYNIKI.md i obejrzane wykresy PNG przed/po są w `artifacts/codex-b178-s25/`. Graf ma 81 całkowitych kotwic poziomych. Kafle do odświeżenia z powodu B-178: brak.
+- Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b178-s25` i kontrola istniejącego szwu. `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.WorldStreamingPlayModeTests.Dk65_03_To_04_RouteAutopilot_LoadsTheNeighbourAdditively`.
