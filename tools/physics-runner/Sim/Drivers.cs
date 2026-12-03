@@ -66,6 +66,8 @@ namespace PhysicsRunner.Sim
     /// <summary>PI speed controller (throttle / brake).</summary>
     public sealed class SpeedController
     {
+        const double ProportionalGain = 0.25;
+        const double IntegralGain = 0.06;
         double _integral;
         public double TargetMs;
         public SpeedController(double targetMs) { TargetMs = targetMs; }
@@ -74,9 +76,20 @@ namespace PhysicsRunner.Sim
         {
             double e = TargetMs - v;
             _integral = MathUtil.Clamp(_integral + e * dt, -5, 10);
-            throttle = MathUtil.Clamp01(0.25 * e + 0.06 * _integral);
+            throttle = MathUtil.Clamp01(ProportionalGain * e + IntegralGain * _integral);
             brake = e < -0.5 ? MathUtil.Clamp01(-0.15 * (e + 0.5)) : 0;
             if (brake > 0) { throttle = 0; _integral = Math.Min(_integral, 0); }
+        }
+
+        public void UpdateWithBrakeHold(double v, double dt, out double throttle, out double brake)
+        {
+            double error = TargetMs - v;
+            double nextIntegral = MathUtil.Clamp(_integral + error * dt, -5, 10);
+            double effort = ProportionalGain * error + IntegralGain * nextIntegral;
+            // Integrate while unsaturated or while the error drives the demand out of saturation.
+            if (Math.Abs(effort) <= 1 || effort * error < 0) _integral = nextIntegral;
+            throttle = MathUtil.Clamp01(effort);
+            brake = MathUtil.Clamp01(-effort);
         }
     }
 
@@ -96,7 +109,13 @@ namespace PhysicsRunner.Sim
         public DriverInput Update(double t, double dt, SimContext s)
         {
             double v = Math.Abs(s.Tractor.SpeedForward);
-            _sc.Update(v, dt, out double th, out double br);
+            double th, br;
+            // Backing down a ramp needs sustained brake pedal demand even near the
+            // target. Signed feedback also distinguishes backing from rolling forward.
+            if (_sel == GearSelector.Reverse && !_d.enduranceOnly && _d.pumpPeriod <= 0)
+                _sc.UpdateWithBrakeHold(-s.Tractor.SpeedForward, dt, out th, out br);
+            else
+                _sc.Update(v, dt, out th, out br);
             int lever = _d.retarderLever;
             double cruise = 0;
             if (_d.enduranceOnly)

@@ -377,15 +377,17 @@ sc("reverse_dock_s_maneuver_comb",
    variants=COMB)
 
 sc("reverse_grade6pct_comb",
-   "Reversing the combination up a 6% ramp (dock approach) at 4 km/h target",
+   "Reversing the combination down a 6% ramp at a 4 km/h target",
    "docs/04 s6.10", 40,
    {"type": "speedhold", "targetKmh": 4, "steer": 0, "selector": "R"},
-   [chk("min_speed_kmh", mn=-12, source="ramp reversing speed bounded: SpeedFwd < 0 in reverse, |v| <= 12 km/h means min_speed_kmh >= -12"),
+   [chk("min_speed_kmh", mn=-5.5, source="B-071: launch overshoot <= 1.5 km/h (measured 1.20 km/h at 40 t)"),
+    chk("min_speed_kmh", mn=-4.5, frm=8, source="B-071: after the launch transient, allow 0.5 km/h overspeed (measured 0.40 km/h at 40 t)"),
+    chk("max_speed_kmh", mx=-3.5, frm=8, source="B-071: after 8 s, keep reversing within 0.5 km/h of target; signed speed rejects rolling forward or stopping"),
     chk("stalled", mx=0, source="engine must not stall"),
     chk("min_rpm", mn=550, source="engine stays above idle (idle 600 rpm; bound 550 guards lugging/stall)"),
-    chk("drift_m", mn=8, source="makes progress up the ramp: >= 8 m displacement in 40 s at 4 km/h target (4 km/h x 40 s = 44 m theoretical, minus ramp-up)"),
-    chk("final_z_m", mx=-5, source="heading 0, grade rises towards +z: reversing up the ramp means z decreases by >= 5 m"),
-    chk("max_articulation_deg", mx=20, source="trailer stays aligned in straight reverse: articulation << mechanical stop +/-90 deg"),
+    chk("drift_m", mn=8, source="makes progress along the ramp: >= 8 m displacement in 40 s"),
+    chk("final_z_m", mx=-5, source="heading 0, grade rises towards +z: reversing downhill decreases z"),
+    chk("max_articulation_deg", mx=20, source="trailer stays aligned in straight reverse"),
     chk("wheel_lift", mx=0, source="no wheel lift on the ramp")] + stable,
    variants=COMB, ground={"gradePercent": 6, "surface": "dry_asphalt"}, initial={"parkingBrake": True})
 

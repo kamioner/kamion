@@ -1531,3 +1531,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Runner na e15a13af7: 18/18 starych bramek. Maksima 4,727 i 5,927 km/h. W 40 t regulator przez większość próby nie hamuje, bo jego próg wynosi cel + 1,8 km/h.
 - Następny krok: dotnet run -c Release --project tools/physics-runner/Runner -- --only reverse_grade6pct_comb --no-multi --out artifacts/codex-b071-reverse-s25/after
+
+- Krok 3. Regulator PI w runnerze na R używa znakowanej prędkości i steruje także pedałem hamulca. W oknie od 8 s maksimum 40 t spadło z 5,922 do 4,394 km/h. Generator sprawdza każdą próbkę w paśmie 3,5–4,5 km/h oraz szczyt startowy do 5,5 km/h.
+- Następny krok: dotnet run -c Release --project tools/physics-runner/Runner -- --only reverse_grade6pct_comb --no-multi --out artifacts/codex-b071-reverse-s25/after
