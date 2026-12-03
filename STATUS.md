@@ -1583,3 +1583,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/run.ps1 -ResumeFarField seed-1-run-1`.
 - Przebieg 1/1 zakończony po wznowieniu dalekiego planu. Zapisano SHA-256 dla 1270 ścieżek, w tym 64 chunki High, 64 Low i pliki instancji. Pytest 88/88, w tym wszystkie cztery bramki budżetowe.
 - Następny krok: po zakończeniu bieżącego procesu odczytać `Get-Content artifacts/codex-b039-determinism-s25/matrix/matrix.json`.
+- Para dla `PYTHONHASHSEED=1` gotowa. Porównanie kopii 1/1 i 1/2 dało 1270/1270 zgodnych ścieżek, w tym 197/197 plików świata. Do końca pozostały dwa przebiegi seedu 42.
+- Następny krok po zapisie macierzy: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1`.
