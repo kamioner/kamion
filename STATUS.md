@@ -1785,3 +1785,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-036 jest wdrożone w `7d4463285`. Baza `5df6d5e67` używa `FAR_PLAIN_U` w regule ogólnej i w autorskich elewacjach. ADR 0184 i HANDOVER dokumentują wynik historycznej kontroli Unity.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b036-s25 · odbiór
+
+- 77/77 testów GIS. Obejrzano PNG obu ścian LOD1 przed i po. Gładkie marginesy przy V ≈ 0,90 spadły z 206,00 do 186,44 sRGB przy 14 → 14 trójkątach na ścianę. B-036 już wdrożone, bez zmian generatora i bez kafli do redo.
+- Następny krok dla lidera. `Get-Content 'C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b036-s25\WYNIKI.md'`. Raport zawiera kontrolę Unity do wykonania po publikacji #12.
