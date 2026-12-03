@@ -1753,3 +1753,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po poprawce. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_ec_chimneys.py -k manifest`.
 - Krok 2. Eksport zapisuje po jednym liczniku trójkątów na węzeł. `hero_buildings.applied` przekazuje `lod_nodes`, a manifest sprawdza jego zgodność z `tris`. Starsze raporty bez pola korzystają z długości `tris`.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_ec_chimneys.py tests/gis/test_landmark_prototypes.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Zestaw GIS zakończył się wynikiem 141/141. Świeże GLB porównane na tej samej specyfikacji są bajtowo identyczne. Obejrzano PNG offline `clear` i `overcast`. Wyniki i dowody są w `artifacts/codex-ecchimney-gen-s25/`.
+- Następny krok dla lidera po przebudowie #12. `git merge --no-ff codex-ecchimney-gen-s25`, następnie ponowna generacja kafla `bialystok-industrial-c` i kontrola manifestu przed importem.
