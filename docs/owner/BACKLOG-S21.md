@@ -331,7 +331,7 @@ Kolejność uwzględnia najpierw P1, potem P2, z pierwszeństwem dla zachowania 
 | B-100 | UI | Planer C# liczy koszt z `GeomLength`, nie `length_m` (różnica do 5,64 m/krawędź) | R:s16-mistral-r5:88-89 | P2* | otwarte | S | bez zmian | — |
 | B-101 | UI | `hgv=destination` nie zwalnia krawędzi startowej; `hgv:conditional` nieobsługiwane (0 w regionie C) | R:s16-mistral-r4:78-79 | P2* | otwarte (dotyczy kolejnych regionów) | S | bez zmian | — |
 | B-102 | UI | Nawigacja: `HasExit` liczy wszystkie wyloty ronda; `RouteTracker.Update` ETA O(n) co klatkę (koszt na telefonie niezmierzony); 6 komunikatów głosowych na manewr do oceny na ucho; brak raportu NAV-RUNNER | R:s16-mistral-r6:110-114; A:0168:64-68; A:0150:72 | P2* | otwarte | M | bez zmian | — |
-| B-103 | UI | Przystanki: 52 węzły OSM ↔ kody GTFS (nazwy/numery słupków) | R:s16-research-pack-02:220 | P2* | otwarte | S | bez zmian | — |
+| B-103 | UI | Przystanki: 52 węzły OSM ↔ kody GTFS (nazwy/numery słupków) | R:s16-research-pack-02:220 | P2* | otwarte | S | bez zmian | **zrobione offline** — audyt ADR 0162, `tools/worldgen/qa/bus_stop_audit.py` i raport `artifacts/codex-b103-s25/WYNIKI.md`. Potwierdzono 52/52 kodów, w tym 4 węzły poza granicą bbox zwrócone jako elementy dróg. Dwie literówki w OSM opisano w raporcie. Lista redo jest pusta. |
 | B-104 | UI | Nawigacja: brak ostrzeżenia o punkcie bez powrotu w jeździe swobodnej, czasy wyprzedzenia komunikatów WORKING_VALUE (nie strojone w kabinie), zakazy godzinowe bez zegara gry, 26 dróg `maxaxleload=10` przy rozszerzeniu regionu, GPS na placu testowym bez regionu | A:0168:64-68; A:0164:84-86; A:0150:71 | P2* | otwarte | M | bez zmian | — |
 
 ### perf (14)

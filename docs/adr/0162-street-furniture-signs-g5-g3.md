@@ -92,7 +92,12 @@ Andersa/Putry (−2 draw na tablicę).
 - Kadry P1 (Panoramax CC BY-SA, tylko referencja): P1-110 (Tysiąclecia, 2019) i P1-096 / P1-132 (Maczka) — latarnie
   dwuramienne „Y” w pasie dzielącym, białe/jasnoszare; zgodne z `lamp_double_10m` i rzędem z ortofoto. Wiat ani
   tablic w tych kadrach brak. P9-401 (OSM↔GTFS przystanki, ≤ 30 m) — przystanki 1000-lecia PP są w danych OSM
-  regionu; nieużyte do zmian (UNVERIFIED paczka).
+  regionu; przy wdrożeniu 0162 tabela pozostała nieużyta (UNVERIFIED paczka). Audyt B-103 z 2026-12-03
+  odtworzył 52 pary z zapytania P9. W odpowiedzi API OSM 48 węzłów leży w bbox, a 4 poza nim należą do
+  zwróconych dróg. Każdy `highway=bus_stop` miał unikatowe `ref` równe `stop_code` i odległość ≤ 30 m w EPSG:2180
+  (0,55–28,92 m). 50 nazw jest zgodnych po zdjęciu sufiksu GTFS z kodem. Dla 472 i 477 OSM ma
+  „Elektociepłownia/Pętla”, a BKM „Elektrociepłownia/Pętla”. Wyniki mają charakter referencyjny. Audyt działa
+  na plikach lokalnych i zapisuje CSV, skróty źródeł oraz PNG w podanym katalogu. Zob. `tools/worldgen/qa/bus_stop_audit.py`.
 - 1801374: rząd latarni z ortofoto jest w świecie, ale kamera sbs ma inną pozę/odchylenie niż zdjęcie i latarnia
   z x ≈ 0,68 zdjęcia nie trafia w ten sam punkt kadru gry — do sprawdzenia po korekcie póz kamer (0161), OTWARTE.
 - Recenzja s17 (`docs/reports/visual/REVIEW-2026-11-13-s17-0162.md`, SCAL warunkowo) — poprawki i sondy r3/r4

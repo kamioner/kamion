@@ -121,17 +121,17 @@ def render_maps(out, bbox, rows):
                                              colors="#9b3c18", linewidths=1))
             ax.scatter(*zip(*targets), s=23, facecolors="none", edgecolors="#9b3c18",
                        label=f"Potwierdzone kody GTFS ({len(matched)})")
-            review = [(point, row) for point, row in matched if row["name_status"] == "review"]
-            for point, row in review:
-                ax.annotate(row["osm_ref"], point, xytext=(6, 4), textcoords="offset points", fontsize=8)
+            review = [point for point, row in matched if row["name_status"] == "review"]
+            if review:
+                ax.scatter(*zip(*review), s=70, facecolors="none", edgecolors="#bc851c",
+                           label=f"Różnica w nazwie ({len(review)})")
         plot_extent = points + targets + [(x - ox, y - oy) for x, y in outline]
+        attribution = "© OpenStreetMap contributors (ODbL 1.0)" + (" • GTFS BKM" if after else "")
         ax.set(xlim=(min(x for x, _ in plot_extent) - 100, max(x for x, _ in plot_extent) + 100),
                ylim=(min(y for _, y in plot_extent) - 100, max(y for _, y in plot_extent) + 100),
-               xlabel="Wschód [m]", ylabel="Północ [m]", aspect="equal")
+               xlabel=f"Wschód [m]\n{attribution}", ylabel="Północ [m]", aspect="equal")
         ax.grid(alpha=0.15)
         ax.legend(loc="upper left")
-        fig.text(0.5, 0.01, "© OpenStreetMap contributors (ODbL 1.0)" + (" • GTFS BKM" if after else ""),
-                 ha="center", fontsize=8)
         fig.savefig(out / ("po.png" if after else "przed.png"), dpi=120)
         plt.close(fig)
 
