@@ -1923,3 +1923,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Liczba wpisów 193 → 213, wszystkie wcześniejsze wiersze zachowane. Budżety GIS 77/77. Dodatkowe testy 33 PASS, 1 FAIL w historycznym wzorcu tekstur ADR 0281 (brakuje field_bale_atlas). Zawężono B-207/B-209/B-211 po sprawdzeniu dowodów i potwierdzono stary bbox mozaiki ORTO. Raport i dowody w artifacts/codex-backlog-r9-s25, brak kafli do odświeżenia po audycie.
 - Następny krok lidera po publikacji #12. `git diff bcf9690c5..codex-backlog-r9-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Unity opisano w WYNIKI.md.
+
+## codex-b200-s25 · rozpoznanie
+
+- Baza `e02541328`. HANDOVER i raporty nie potwierdzają wykonania B-200. Kod zapisuje wyłącznie włączne czasy etapów i pomija `skip_far_field` w JSON.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/tests/test_profile_build_world.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
