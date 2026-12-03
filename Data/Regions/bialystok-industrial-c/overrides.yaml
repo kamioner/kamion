@@ -2633,6 +2633,13 @@ overrides:
       width: [[0.0, 6.5], [0.40, 8.0], [0.70, 8.15], [1.0, 7.5]]
       center_offset: [[0.0, 0.0], [0.3, 0.8], [0.6, 1.0], [1.0, 0.0]]
       lanes_follow_width: true
+  - id: ec-east-cycle-crossing-clear
+    kind: paint_clear
+    polygon_en: [[535, -750], [539, -748], [547, -752], [545, -758], [536, -754]]
+    source_prefixes: ["P-13@c:w177903962:1883043012-1882953792"]
+    reason: >-
+      The junction generator puts give-way triangles inside the red P-11 after the road fit.
+      Remove the affected automatic triangles. The red field and the white cycling squares stay clear on GUGiK ortho.
   - id: kwadrat-exit-carriageway-width
     target: {edge: "w194536287:1882887381-1882954023"}
     reason: >-

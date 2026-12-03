@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from shapely import intersection, polygons
 from shapely.geometry import LineString, Point, Polygon
 
 from roads import consistency, gores, meshing, pipeline, standards
@@ -55,6 +56,12 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
     assert gap.difference(asphalt.poly).area < 0.1
     island, = plan.islands
     assert island.built
+    assert island.asphalt_tris_cut > 0
+    inner_roadbed = outline.buffer(-0.03)
+    for part in buf.parts:
+        if part.mat in ("road_asphalt", "collision_asphalt"):
+            triangles = polygons(part.V[part.T, :2])
+            assert all(p.area < 1e-6 for p in intersection(inner_roadbed, triangles))
     paving = [p for p in buf.parts if p.mat == surface]
     colliders = [p for p in buf.parts if p.mat == "collision_paving"]
     assert len(paving) == len(colliders) == 5

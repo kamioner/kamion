@@ -56,6 +56,7 @@ GORE_OVERRIDE_CLOSE_M = 3.5    # authored paved_gore: default closing radius (ga
 GORE_KERB_DROP_M = 0.06        # kerb top this far below the surface along a paved gore (hidden under the fill)
 GORE_OVERLAP_M = 0.06          # fill reaches this far under the neighbouring carriageways (no cracks)
 GORE_VISUAL_DZ = -0.004        # fill this much below the carriageway where they overlap (no z-fighting)
+ISLAND_ASPHALT_OVERLAP_M = 0.02  # keep the asphalt under the kerb face, up to 2 cm inside its outline
 GORE_SURFACES = {"sett": "road_sett", "paving": "road_paving", "concrete": "road_concrete"}   # paved_gore `surface:`
 CARRIAGEWAY_MATS = {"road_asphalt", "road_asphalt_new", "road_concrete", "road_paving", "road_sett", "road_cobble", "road_gravel"}
 
@@ -108,6 +109,7 @@ class Island:
     ring_top: object = None
     kerb_drop: IslandKerbDrop | None = None
     ring_base: object = None
+    asphalt_tris_cut: int = 0
 
     def top_z(self, p):
         """Height of the island top at p (kerb top at the nearest kerb-line vertex), None before the island is built."""
@@ -546,6 +548,8 @@ def build(buf, net, gp: GorePlan):
             and any(isl.kerb_drop is not None for isl in gp.islands) else None)
     for isl in gp.islands:
         _build_island(buf, isl, ms, cs, fill=fill if isl.kerb_drop else None)
+        if isl.built and isl.kerb_drop:
+            isl.asphalt_tris_cut = _cut_asphalt_under_island(buf, isl)
 
 
 GRAVEL_NOSE_GRIME = 1.0             # ADR 0144: COLOR_0.r of the gravel top of an authored traffic island
@@ -640,9 +644,10 @@ def _build_island(buf, isl: Island, ms, cs, fill=None):
                     COL = np.zeros((len(Vb), 4))
                     COL[:, 0] = GRAVEL_NOSE_GRIME
                     COL[:, 1] = np.clip(1.0 - dedge / GRAVEL_WEED_REACH_M, 0.0, 1.0)
-                    buf.add("road", mat, np.column_stack([Vb, zb]), Vb.copy(), Tb, src="island:" + isl.id, COL=COL)
+                    buf.add("road", mat, np.column_stack([Vb, zb]), Vb.copy(), Tb, src="island:" + isl.id, COL=COL,
+                            footprint=bool(cuts))
             return
-        buf.add("road", mat, np.column_stack([V, z]), V.copy(), Tt, src="island:" + isl.id)
+        buf.add("road", mat, np.column_stack([V, z]), V.copy(), Tt, src="island:" + isl.id, footprint=bool(cuts))
 
     if inner_pg.is_empty or inner_pg.area < 0.5:
         top(Polygon(ring), "curb_concrete", "collision_curb", 0.0)
@@ -665,12 +670,13 @@ def _build_island(buf, isl: Island, ms, cs, fill=None):
     isl.note = f"z {zmean:.2f}"
 
 
-def _clip_tris(p, idx, zone):
+def _clip_tris(p, idx, zone, *, constrained=False):
     """Parts of the triangles p.T[idx] outside `zone`, re-triangulated; new vertices (position, UV, UV1, COL
     interpolated in the plane of their triangle) are appended to the part. Returns the new triangle rows."""
     out = []
     V, UV, UV1, COL = [p.V], [p.UV], [p.UV1], [p.COL]
     nv = len(p.V)
+    triangulate = shapely.constrained_delaunay_triangles if constrained else shapely.delaunay_triangles
     for i in idx:
         t = p.T[i]
         A = p.V[t]
@@ -686,7 +692,7 @@ def _clip_tris(p, idx, zone):
         for piece in _parts(rest):
             if piece.area < 1e-4:
                 continue
-            for tri in shapely.get_parts(shapely.delaunay_triangles(piece)):
+            for tri in shapely.get_parts(triangulate(piece)):
                 if not piece.contains(tri.representative_point()) or tri.area < 1e-6:
                     continue
                 q = np.asarray(tri.exterior.coords)[:3]
@@ -708,6 +714,35 @@ def _clip_tris(p, idx, zone):
         if p.COL is not None:
             p.COL = np.concatenate(COL)
     return np.array(out, dtype=p.T.dtype).reshape(-1, 3)
+
+
+def _cut_asphalt_under_island(buf, isl):
+    """Keep the original asphalt and its collider outside a low refuge. Across the centre the paved top replaces
+    both surfaces, since a 2 cm lip alone cannot hide their crown or differences across the underlying junction."""
+    zone = isl.poly.buffer(-ISLAND_ASPHALT_OVERLAP_M)
+    if zone.is_empty:
+        return 0
+    shapely.prepare(zone)
+    lo, hi = np.array(zone.bounds).reshape(2, 2)
+    bottom, top = isl.ring_base.min() - 0.5, isl.ring_top.max() + 0.5
+    n = 0
+    for p in buf.parts:
+        if not len(p.T) or not ((p.layer == "road" and p.mat in CARRIAGEWAY_MATS)
+                               or (p.layer == "collision" and p.mat == "collision_asphalt")):
+            continue
+        if np.any(p.V[:, :2].max(0) < lo) or np.any(p.V[:, :2].min(0) > hi):
+            continue
+        tri = p.V[p.T]
+        near = np.all(tri[:, :, :2].max(1) >= lo, axis=1) & np.all(tri[:, :, :2].min(1) <= hi, axis=1)
+        near &= (tri[:, :, 2].min(1) <= top) & (tri[:, :, 2].max(1) >= bottom)
+        ids = np.flatnonzero(near)
+        hit = ids[shapely.intersects(zone, shapely.polygons(tri[ids, :, :2]))]
+        if len(hit):
+            outside = _clip_tris(p, hit, zone, constrained=True)
+            p.T = np.concatenate([np.delete(p.T, hit, axis=0), outside])
+            n += len(hit)
+    buf.parts[:] = [p for p in buf.parts if len(p.T)]
+    return n
 
 
 def _drop_verge_in_islands(buf, gp: GorePlan) -> int:
@@ -823,6 +858,8 @@ def report(gp: GorePlan) -> dict:
             "gores": [{"why": g.why, "area_m2": round(g.area, 1), "built": g.built, "hatch": g.hatch, "note": g.note,
                        "xy": [round(v, 1) for v in g.poly.centroid.coords[0]]} for g in gp.gores],
             "islands": [{"id": i.id, "area_m2": round(i.poly.area, 1), "surface": i.surface, "built": i.built,
-                         "note": i.note, **({"kerb_drop_m": i.kerb_drop.height} if i.kerb_drop else {})}
+                         "note": i.note,
+                         **({"kerb_drop_m": i.kerb_drop.height, "asphalt_tris_cut": i.asphalt_tris_cut}
+                            if i.kerb_drop else {})}
                         for i in gp.islands],
             "rejected": gp.rejected}
