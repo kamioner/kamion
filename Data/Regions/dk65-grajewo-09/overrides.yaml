@@ -47,6 +47,9 @@ overrides:
     height_m: 8.4
     panels: 10
     spans:
+      # Active track and approaches: OSM w97087559, w97087551 and w1529391757.
+      # Commons biebrza_04/06 show ballast and overhead-line equipment.
+      # WORKING_VALUE: local extent, mast positions and contact wire height.
       - {osm_way: 1039136843, ends_en: [[741256.03, 630330.01], [741313.14, 630300.42]],
          width_m: 6.62, deck_z_m: [111.25, 111.35], steel: truss_steel,
          track: {osm_way: 97087559, gauge_m: 1.435, voltage_v: 3000,
