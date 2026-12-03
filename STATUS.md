@@ -1428,3 +1428,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b047-fence-s25 · audyt
 - ADR 0179/0185/0242 i stan kodu potwierdzają istniejący zjazd z kostki i przerwę materiałową DDR. Brakuje skrzydła przesuwnego K3 i nadpisania słupków hali.
 - Następny krok: `git grep -n fence_style -- tools/worldgen/streetscape Data/Regions/bialystok-dojlidy` i pomiar wejść OSM względem zjazdu.
+
+## codex-b047-fence-s25 · generator
+- Wprowadzono otwarcie ogrodzenia OSM 1302100366 i wyłączono prototyp węzła 5499951769. Skrzydło stoi przy płocie. Słupki OSM 702465389 używają stalowego szarego materiału.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_kuronia_fence_b047.py`

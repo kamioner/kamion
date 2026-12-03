@@ -833,10 +833,41 @@ overrides:
       Photo P11-001 and GUGiK 0.25 m 2024 orthophoto (research M65 §2.2 node 2226186747 / C65-170): the block-paved
       industrial driveway to the west gate of Kuronia 3 (OSM way 553106095, tagged service=parking_aisle so excluded
       from roads.graph.json) cuts across the segregated path of Kuronia (way 212811563) between the carriageway kerb
-      and the plot gate (node 2226186752). The DDR asphalt, concrete divider and white lines break at the driveway
+      and the plot gate (node 5499951769 in the 2026-11-08 extract). The DDR asphalt, concrete divider and white lines break at the driveway
       edges with P-23 bicycle symbols on both sides and no red crossing carpet.
     confidence: high
     verify: none
+  # ---------------------------------------------------------------- B-047: Kuronia 3 entrance and hall fence
+  - id: kuronia3-fence-frontage
+    kind: fence_style
+    osm_way: [1302100366]
+    colour: anthracite
+    height_m: 1.65
+    sources: ["OSM way 1302100366", "P11-001 (Wikimedia Commons, CC0, Rakoon, 2024-06-23)"]
+    reason: Graphite fence along the Kuronia frontage. Height 1.65 m WORKING_VALUE within the 1.5–1.8 m photo estimate.
+    confidence: medium
+    verify: Owner photo with scale.
+  - id: kuronia3-west-open-gate
+    kind: open_sliding_gate
+    osm_way: 1302100366
+    osm_node: 5499951769
+    opening_epsg2180: [[780305.3, 590560.4], [780312.5, 590561.6]]
+    setback_m: 0.25
+    sources: ["OSM way 1302100366 and node 5499951769", "GUGiK orthophoto 2024 0.25 m", "P11-001 (CC0, Rakoon)"]
+    reason: >-
+      Align the jambs with the orthophoto and the block-paved driveway; project onto the surveyed OSM fence.
+      The graphite picket leaf is parked east of the opening, on the yard side. Parking side, setback and
+      section dimensions are WORKING_VALUE. The fixed open pose keeps the driveway usable.
+    confidence: medium
+    verify: High clear/overcast and a truck manoeuvre at the imported gate.
+  - id: kuronia-hall-grey-fence-posts
+    kind: fence_style
+    osm_way: [702465389]
+    post_material: steel_painted_grey
+    sources: ["OSM way 702465389", "P11-094 (Wikimedia Commons, CC0, Rakoon, 2023-09-03)"]
+    reason: The posts below the hall are neutral grey in P11-094. The wire retains the source fence material.
+    confidence: high
+    verify: P11-094 High clear/overcast after import.
   # ---------------------------------------------------------------- ADR 0216b: LED heads on the city LED tender streets
   - id: lamp-policy-led-tender-0216b
     kind: lamp_policy

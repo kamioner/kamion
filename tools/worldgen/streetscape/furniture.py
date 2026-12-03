@@ -37,11 +37,12 @@ from functools import lru_cache
 import numpy as np
 import shapely
 from shapely.geometry import LineString, Point
+from shapely.ops import substring
 
 from roads import standards as S
 from roads.network import BRIDGE, MAT_FLUSH_ROAD, MEDIAN_RURAL, RURAL, URBAN, side_params, side_extent
 from roads.geom import dp_keep
-from roads.meshing import bridge_cap_w, bridge_style, grid_tris
+from roads.meshing import box, bridge_cap_w, bridge_style, grid_tris
 
 from . import facade_atlas as FA
 from . import props as PP
@@ -1277,6 +1278,7 @@ def shelter_variant(q, rural=False):
 def misc_points(pl, net, src, origin, report, codes, overrides=None):
     cnt = {}
     rural_shelters = rural_shelters_enabled(overrides)
+    authored_gates = {int(o["osm_node"]) for o in overrides or [] if o.get("kind") == "open_sliding_gate"}
     # JSON-safe source metadata only. Actual road/whole-footprint validation happens before decal emission.
     report["bus_stop_wear_candidates"] = [
         {"osm_node": nd["osm_node"], "ref": nd["tags"].get("ref"), "bus": nd["tags"].get("bus"),
@@ -1339,6 +1341,8 @@ def misc_points(pl, net, src, origin, report, codes, overrides=None):
         yaw = 0.0
         p = q
         if proto in ("lift_gate", "sliding_gate"):
+            if int(nd["osm_node"]) in authored_gates:
+                continue
             pose = gate_pose(net, proto, q)
             if pose is None:
                 report.setdefault("gates_dropped_on_carriageway", []).append(nd["osm_node"])
@@ -1534,7 +1538,7 @@ class PanelPlinthDetail:
         self.lin.buf.add(layer, mat, V, UV, T, COL=colors, **kwargs)
 
 
-def panel_fence(lin, line, col, key, flexible=False):
+def panel_fence(lin, line, col, key, flexible=False, *, height_m=S.FENCE_H, post_material=None):
     """ADR0120: standard support spacing, low stepped boards and grade-following mesh.
 
     Splitting a board on a bank must not create another steel post. The continuous mesh is supported
@@ -1604,7 +1608,7 @@ def panel_fence(lin, line, col, key, flexible=False):
         else:
             offset = np.zeros(len(stations))
         Q = a + (b-a)*stations[:,None] + lateral*offset[:,None]
-        upper = np.interp(stations, [0,1], Z[i:i+2]+S.FENCE_H)
+        upper = np.interp(stations, [0,1], Z[i:i+2]+height_m)
         if flexible:
             upper -= np.sin(stations*np.pi)*.045
         upper = np.maximum(upper, bottom+.4)
@@ -1641,7 +1645,7 @@ def panel_fence(lin, line, col, key, flexible=False):
                          [(k,count+k+1,count+k) for k in range(count-1)])
         lin.buf.add("furniture",f"{col}_mesh",V,UV,T,src=key)
         lin.buf.add("furniture",f"{col}_mesh",V,UV,T[:,[0,2,1]],src=key)
-    lin.posts(col,P,None,.06,.04,S.FENCE_H+.05,zb=Z,src=key,ground_feet=True,top=False)
+    lin.posts(post_material or col,P,None,.06,.04,height_m+.05,zb=Z,src=key,ground_feet=True,top=False)
 
 
 FENCE_COLOURS = ("fence_green", "fence_anthracite", "fence_galv")
@@ -1652,7 +1656,7 @@ def fence_styles(overrides):
     the rule hashes it; ADR 0129)."""
     out = {}
     for o in overrides or []:
-        if o.get("kind") != "fence_style":
+        if o.get("kind") != "fence_style" or "colour" not in o:
             continue
         col = f"fence_{o['colour']}"
         if col not in FENCE_COLOURS:
@@ -1661,6 +1665,44 @@ def fence_styles(overrides):
         for w in o["osm_way"]:
             out[int(w)] = col
     return out
+
+
+def sliding_gate_opening(line, gate, origin):
+    """Project the authored jamb positions onto this part of the OSM fence."""
+    jambs = [Point(q) for q in np.asarray(gate["opening_epsg2180"], float) - origin]
+    if any(line.distance(q) > 0.5 for q in jambs):
+        return None
+    stations = [line.project(q) for q in jambs]
+    low, high = sorted(stations)
+    if high - low <= 1.0 or high - low > jambs[0].distance(jambs[1]) + 0.5:
+        raise ValueError(f"{gate['id']}: gate jambs do not bound a single straight opening")
+    runs = [substring(line, start, end) for start, end in [(0, low), (high, line.length)] if end > start]
+    points = np.array([line.interpolate(s).coords[0] for s in stations])
+    return runs, points
+
+
+def open_sliding_gate(lin, jambs, gate, height_m, material):
+    """A fixed open leaf parked beyond the second jamb, with collision only where the leaf sits."""
+    delta = jambs[1] - jambs[0]
+    span = np.linalg.norm(delta)
+    along = delta / span
+    inward = np.array([-along[1], along[0]])
+    # Rail and picket dimensions are WORKING_VALUE. Leave the leading edge clear of the jamb.
+    start = jambs[1] + along * 0.12 + inward * float(gate["setback_m"])
+    end = start + along * (span + 0.20)
+    ground = lin.z(lin.dens(LineString([start, end]), 0.5))
+    sill = float(ground.max()) + 0.06
+    top = sill + height_m - 0.06
+    key = f"override:{gate['id']}"
+    for z in (sill, top - 0.06):
+        lin.slab(material, np.array([start, end]), np.full(2, z), np.full(2, z + 0.06), 0.07, key)
+    for station in np.linspace(0.03, span + 0.17, math.ceil(span / 0.12) + 1):
+        box(lin.buf, "furniture", material, start + along * station, along, 0.013, 0.017,
+            sill + 0.06, top - 0.06, key)
+    for point in (start + along * 0.035, end - along * 0.035):
+        box(lin.buf, "furniture", material, point, along, 0.035, 0.035, sill, top, key)
+    box(lin.buf, "collision", "collision_fence", (start + end) / 2, along, (span + 0.20) / 2,
+        0.035, float(ground.min()) - 0.1, top, key)
 
 
 def ramp_wall_keepout(net, r=2.5):
@@ -1754,32 +1796,51 @@ def retaining_lines(src, origin):
             yield int(f["osm_way"]), LineString(np.asarray(f["geometry"]["coordinates"], float) - origin)
 
 
-def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=None, cutting_walls=(), bank=None):
+def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=None, cutting_walls=(), bank=None,
+           *, overrides=()):
     """styles: {osm way id: colour material} of the authored fence_style overrides (fence_styles).
     decks: bridge-layer carriageway parts (low_deck_keepout, ADR 0208)."""
     n = {"panel_m": 0.0, "concrete_m": 0.0, "retaining_m": 0.0, "retaining_on_ramp_wall_m": 0.0}
     ramp_cut = ramp_wall_keepout(net) if net is not None else None
     styles = styles or {}
+    profiles = {int(way): o for o in overrides if o.get("kind") == "fence_style" for way in o["osm_way"]}
+    gates = {int(o["osm_way"]): o for o in overrides if o.get("kind") == "open_sliding_gate"}
+    opened = {}
     seen = set()
     cutter = roads_poly.buffer(0.3) if roads_poly is not None else None
     dk = DeckKeepout(lin, decks)
 
     def road_cut(line, top):           # the road cut, then the deck carriageways the wall would stand in (ADR 0208)
         return [y for x in cut_by(line, cutter) for y in dk.cut(x, top)]
+    styled = styles.keys() | profiles.keys()
     for f in src["osm"]["ways"]:
         b = f["tags"].get("barrier")
         if b not in ("fence", "yes", "wall", "retaining_wall") or is_noise_wall(f["tags"]):
             continue                         # noise walls: noise_barriers() (ADR 0069)
         line = LineString(np.asarray(f["geometry"]["coordinates"], float) - origin)
         key = f"osm:way/{f['osm_way']}:{f['part']}"
-        for part in road_cut(line, _retaining_top if b == "retaining_wall" else _fence_top):
+        way = int(f["osm_way"])
+        gate = gates.get(way)
+        profile = profiles.get(way, {})
+        height_m = float(profile.get("height_m", S.FENCE_H))
+        lines = [line]
+        if gate and b in ("fence", "yes") and way not in opened:
+            opening = sliding_gate_opening(line, gate, origin)
+            if opening is not None:
+                lines, jambs = opening
+                open_sliding_gate(lin, jambs, gate, height_m, styles.get(way, "fence_anthracite"))
+                opened[way] = round(float(np.linalg.norm(jambs[1] - jambs[0])), 3)
+        top = _retaining_top if b == "retaining_wall" else _fence_top
+        if height_m != S.FENCE_H and b in ("fence", "yes"):
+            top = lambda za, zb: np.maximum(za, zb) + height_m + 0.05
+        for part in (part for run in lines for part in road_cut(run, top)):
             P = lin.dens(part, 2.0)              # 2 m: the Low terrain band is 2 m, posts sample the ground themselves
             if b in ("fence", "yes"):
-                col = FENCE_COLOURS[_h(key) % 3]
-                if int(f["osm_way"]) in styles:
-                    col = styles[int(f["osm_way"])]
-                    seen.add(int(f["osm_way"]))
-                panel_fence(lin, part, col, key, flexible=f["tags"].get("fence_type") in ("chain_link", "wire"))
+                col = styles.get(way, FENCE_COLOURS[_h(key) % 3])
+                if way in styled:
+                    seen.add(way)
+                panel_fence(lin, part, col, key, flexible=f["tags"].get("fence_type") in ("chain_link", "wire"),
+                            height_m=height_m, post_material=profile.get("post_material"))
                 n["panel_m"] += part.length
             elif b == "wall":
                 cc = np.asarray(part.simplify(0.15).coords)            # bays run corner to corner
@@ -1806,9 +1867,12 @@ def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=No
     if dk.cut_m > 0:
         n["cut_on_deck_carriageway_m"] = dk.cut_m
     report["fences"] = {k: round(v) for k, v in n.items()}
-    if styles:      # a styled way that is no longer in the data is reported, never silently dropped
+    if styled:      # a styled way that is no longer in the data is reported, never silently dropped
         report["fences"]["styled_ways"] = sorted(seen)
-        report["fences"]["style_stale"] = sorted(set(styles) - seen)
+        report["fences"]["style_stale"] = sorted(styled - seen)
+    if gates:
+        report["fences"]["gate_opening_m"] = {gates[way]["id"]: width for way, width in opened.items()}
+        report["fences"]["gate_stale"] = sorted(gates[way]["id"] for way in gates.keys() - opened.keys())
 
 
 def retaining(lin, P, key):
