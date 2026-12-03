@@ -1913,3 +1913,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0263, HANDOVER i raporty potwierdzają wcześniejsze próby na osobnych warstwach. Brakuje sprawdzianu .NET od JSON ustawień i profilu do wyniku obu osi. Sprawdzę również liczby skończone na granicach typu `float`.
 - Następny krok po dodaniu fixture. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj`.
+
+## codex-b191-s25 · próba przed poprawką
+
+- Dodano dziesięć kombinacji JSON ustawień i profilu do istniejącego runnera. Siedem przeszło, trzy skrajne zapisy dały `ArithmeticException`. Pełny runner ma też sześć starszych niezgodności schematu 5/6. Dowody w `artifacts/codex-b191-s25/`.
+- Następny krok po poprawce. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj --filter FullyQualifiedName~WheelCalibrationTests`.
