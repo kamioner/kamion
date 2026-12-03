@@ -1873,3 +1873,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez `wgpy.cmd` 113/113, runner nawigacji .NET 144/144. Cztery problemy pakera odtworzone na syntetycznej paczce (B-170–B-173). Sprawdzono numerację 153 → 173 i obejrzano archiwalne kadry High clear i overcast. B-168 zawężono do granicy 1/2 min i ETA po potwierdzeniu istniejących testów zegara.
 - Następny krok. `Get-Content artifacts/codex-backlog-r7-s25/kontrola-backlogu.txt` i publikacja zweryfikowanego raportu oraz dowodów w katalogu artefaktów zadania.
+
+## codex-backlog-r7-s25 · przekazanie
+
+- Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
+- Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
