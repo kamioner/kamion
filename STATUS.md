@@ -1821,3 +1821,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b130-s25 · errata w źródłach
 - Zmieniono 2 opisy P11 oraz powiązane wpisy README, audytu i przeglądu M47. Obejrzano oba zdjęcia CC0. Cztery bramki budżetowe GIS dały 77/77.
 - Następny krok. `git diff cac13f3e0 HEAD -- research/mistral/p11-dojlidy-photos` i walidacja CSV z JSON, następnie zapis porównań PNG i raportu WYNIKI.md.
+
+## codex-b130-s25 · przekazanie
+- Walidacja wykazała 154 rekordy CSV przed i po oraz 2 zmienione pola. GIS 77/77. Obejrzano obrazy przed i po, wycinki źródłowe, rysunki C-1/C-2 i archiwum High w obu pogodach. WYNIKI.md z dowodami skopiowano do wspólnego katalogu zadania.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b130-s25`. Lista kafli do odświeżenia pusta. Komendy odbioru Dojlid są w WYNIKI.md.
