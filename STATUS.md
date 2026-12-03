@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `e59425015`. Raporty potwierdzają wykonanie czterech zadań źródłowych. Żaden z czterech wierzchołków gałęzi nie jest przodkiem `HEAD`, a główna tabela zawiera stare wpisy dla tych zadań. Przed scaleniem tabela ma 233 wiersze z 233 unikalnymi ID.
 - Następny krok. `git merge --no-ff --no-commit codex-b161-s25`, zachować `STATUS.md` z bieżącej gałęzi i przenieść wynik B-161 do tabeli głównej.
+
+## codex-docs-merge-s25 · B-161
+
+- Scalenie codex-b161-s25 w b760f1e09. Zachowano historię STATUS.md z bieżącej gałęzi i sekcje TOP-20 rund 6–10. W tabeli głównej przyjęto bieżący wynik źródłowy dla B-161.
+- Następny krok. git merge --no-ff --no-commit codex-b183-s25
