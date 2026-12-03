@@ -1710,3 +1710,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dopisek ADR 0081 dokumentuje kodowanie UV1 i pełny rzut kubłów. Shader ogranicza próbkowanie LOD1 do głębokości maski. Obejrzano archiwalne pary B-035 i B-016 dla clear i overcast. Audyt C odtwarza pierwszy przebieg dróg w pamięci, z planem zjazdów przed eksportem.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b033-lod-s25/render.py` po zapisaniu tabel z audytu.
+
+- Audyt C daje 148 elewacji z maską LOD1 i 0 dodatkowych trójkątów zabudowy. Próbna reguła pełnego rzutu dopuszczała sześć wcześniej pustych posesji, więc zachowano dotychczasową kwalifikację rzędów. Odtworzenie na zapisanych kandydatach: 13 → 12 rzędów, 31 → 29 kubłów, 2 → 0 nałożenia na dojście lub utwardzenie.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_buildings_b033.py tests/gis/test_buildings_r8.py tests/gis/test_buildings_0171.py`.

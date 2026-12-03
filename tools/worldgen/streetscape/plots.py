@@ -2560,19 +2560,19 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
         g = lay["gate"] or lay["wicket"]
         if g is not None and hfloat(key, "bins") < 0.8:
             sx = 1.0 if hfloat(key, "bins_s") < 0.5 else -1.0
-            if rp.get("bin_clearance"):
+            t = g["t"] * sx
+            p = g["m"] + t * (g["w"] / 2 + 2 * g["ph"] + 0.45) - g["n"] * 0.55
+            inner = poly.buffer(-0.3)
+            ok = inner.contains(Point(*p)) and inner.contains(Point(*(p + t * 1.4)))
+            position = (p, t) if ok and not hard_u.buffer(-0.3).contains(Point(*p)) else None
+            if position is not None and rp.get("bin_clearance"):
+                # Repair existing rows without adding bins to previously empty yards.
                 blocked = shapely.unary_union(hard + [zones, foot])
                 faces = kit.V[:fence_faces]
                 count = bin_count(key)
                 position = bin_row_position(g, sx, count, poly, blocked, faces, col)
                 if position is None:
                     position = bin_row_position(g, -sx, count, poly, blocked, faces, col)
-            else:
-                t = g["t"] * sx
-                p = g["m"] + t * (g["w"] / 2 + 2 * g["ph"] + 0.45) - g["n"] * 0.55
-                inner = poly.buffer(-0.3)
-                ok = inner.contains(Point(*p)) and inner.contains(Point(*(p + t * 1.4)))
-                position = (p, t) if ok and not hard_u.buffer(-0.3).contains(Point(*p)) else None
             if position is not None:
                 p, t = position
                 kit.tag = "bins"
