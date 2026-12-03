@@ -1547,3 +1547,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Udokumentowano B-074 w `docs/PHYSICS_VALIDATION.md` oraz obejrzano oba wykresy PNG z telemetrii. Wykresy potwierdzają załączone sprzęgło przy pedale w próbie 72→0 i niezmieniony przebieg 60→0.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics/test_scenario_strictness.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Odbiór offline: 160 przebiegów / 997 kontroli PASS; wszystkie 991 poprzednich wierszy kontroli identyczne. Pytest 81/81, w tym cztery zestawy budżetowe; xUnit 339/339. Źródło stosowania nastawy ogranicznika jako vmax: UN R13 zał. 4 pkt 1.4.3.1. Raport i dowody w artifacts/codex-b074-brake-s25. Kafle do redo: brak.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b074-brake-s25`, potem `dotnet run -c Release --project tools/physics-runner/Runner -- --only brake_72_0_engine_connected`. Komenda opcjonalnego renderu kontrolnego DrivingLab pod slotem heavy jest w WYNIKI.md.

@@ -141,13 +141,14 @@ History: the Stage 2 table (2026-11-09, `artifacts/physics/stage2-final`) had 0�
 
 For N3 with the engine connected, UN R13 Annex 4 §2.1.1 uses `v = min(0.80 × vmax, 90 km/h)`,
 `s ≤ 0.15v + v²/103.5` (v in km/h, s in m), and `MFDD ≥ 4.0 m/s²`.
-The 72 km/h game gate uses the 90 km/h speed-limiter setpoint in
+Annex 4 §1.4.3.1 uses the limiter speed as `vmax` for vehicles with a speed limiter.
+The 72 km/h game gate therefore uses the 90 km/h setpoint in
 [`tractor_4x2_generic.vehicle.json`](../game/Assets/_Project/Vehicle/Physics/Definitions/Data/tractor_4x2_generic.vehicle.json)
 as nominal `vmax`, following the [R3 review](reports/REVIEW-2026-11-14-s20-cloud2-r3.md) and VRD S5/S9.
 The flat-road `top_speed_flat_comb@laden40` settles at 89.17 km/h in the runner with the fuel taper.
 The resulting maximum stopping distance at nominal 72 km/h is 60.887 m (60.9 m rounded).
 See [UN R13 Rev.3, Annex 4](https://digitallibrary.un.org/record/237462/files/E_ECE_324_Rev.1_Add.12_Rev.3_E_ECE_TRANS_505_Rev.1_Add.12_Rev.3-EN.pdf#page=43)
-and [UN R13 [2026/746], Annex 4](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202600746#page=78).
+and [UN R13 [2026/746], Annex 4 §1.4.3.1](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202600746#page=70).
 
 `brake_72_0_engine_connected@laden40` applies full service brake on flat, dry asphalt with ABS and the
 selector in Drive. The clutch command is 1.0 at the first braking step, with subsequent AMT operation left
