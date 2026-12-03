@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Tabela zawiera 8 prób, w tym ponowienie przed i po restarcie oraz dwa momenty przerwania zapisu. Kwota i waluta są decyzjami właściciela. Oba wiersze backlogu wskazują projekt.
 - Następny krok. `Get-Content artifacts/codex-b161-s25/pytest.txt, artifacts/codex-b161-s25/dotnet-nav.txt` po zakończeniu bramek i kontrola źródeł tabeli.
+
+## codex-b161-s25 · odbiór offline i przekazanie
+
+- Cztery bramki GIS przez `wgpy.cmd` 77/77, runner nawigacji .NET 144/144. Sprawdzono 8 prób w projekcie, 9 odsyłaczy i oba wiersze backlogu. Obejrzano wycinki backlogu przed i po oraz archiwalne kadry High clear i overcast. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-b161-s25 -- docs/owner/BACKLOG-S21.md docs/owner/B-161-ODBIOR-DOSTAWY.md STATUS.md`. Plan prób Unity jest w WYNIKI.md.
