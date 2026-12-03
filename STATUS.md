@@ -2106,3 +2106,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ2-s25 · pozostałe próby offline
 - Audio 119/119, Recorder 12/12, LampCheck 190/190, rebinding 8/8, culling bez błędów, streaming 6/6, PC Settings 4/4. Sprawdzono siedem nowych plików .meta i ich GUID-y. Szeroki GIS działa w trybie pierwszoplanowym.
 - Następny krok. pwsh -NoProfile -File artifacts/codex-post12-integ2-s25/porownaj-gis.ps1 po zakończeniu bieżącego procesu.
+
+## codex-post12-integ2-s25 · przekazanie po szerokim GIS
+- GIS: 4267 zaliczeń, 15 znanych niepowodzeń, 6 pominięć, 1 xfail, 12 wyłączeń. W partii 1 było 4242 zaliczeń i 18 niepowodzeń. Bez nowych przypadków względem partii 1. Przywrócono LF jednego pliku metadanych po teście.
+- Raport WYNIKI.md, logi, PNG i plan odbioru są w artifacts/codex-post12-integ2-s25/. Następny krok lidera po publikacji #12. git merge --no-ff codex-post12-integ2-s25.
