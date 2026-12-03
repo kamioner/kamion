@@ -80,6 +80,7 @@ namespace Game.UI
         int m_LastFpsTarget = int.MinValue;
         int m_LastTierLevel = int.MinValue;
         string m_LastBody;
+        string m_TierLabel;
         bool? m_LastHideLabel;
 
         public static DiagnosticsOverlay Create(Camera camera, IPlatformServices platform, DiagnosticsSampler sampler)
@@ -306,7 +307,8 @@ namespace Game.UI
             if (m_LastTierLevel != tierLevel)
             {
                 m_LastTierLevel = tierLevel;
-                m_TierButtonLabel.text = "Jakość: " + Settings.PcSettingsTexts.GraphicsTierLabel(QualityTiers.Current);
+                m_TierLabel = Settings.PcSettingsTexts.GraphicsTierLabel(QualityTiers.Current);
+                m_TierButtonLabel.text = "Jakość: " + m_TierLabel;
             }
             bool hidden = !m_UserShowPanel;
             if (m_LastHideLabel != hidden)
@@ -321,44 +323,46 @@ namespace Game.UI
             var sb = m_Sb;
             sb.Clear();
             sb.Append(m_Header).Append('\n');
-            sb.Append("Ekran: ").Append(Screen.width).Append('×').Append(Screen.height)
-              .Append(" · ").Append(Screen.currentResolution.refreshRateRatio.value.ToString("F0", ci)).Append(" Hz")
-              .Append("  ·  obszar bezpieczny ").Append(Screen.safeArea.width.ToString("F0", ci)).Append('×').Append(Screen.safeArea.height.ToString("F0", ci))
-              .Append("  ·  jakość ").Append(Settings.PcSettingsTexts.GraphicsTierLabel(QualityTiers.Current))
-              .Append("  ·  cel ").Append(targetFps > 0 ? targetFps.ToString(ci) : "auto").Append(" FPS\n");
+            sb.Append("Ekran: ").AppendNumber(Screen.width).Append('×').AppendNumber(Screen.height)
+              .Append(" · ").AppendNumber(Screen.currentResolution.refreshRateRatio.value, "F0", ci).Append(" Hz")
+              .Append("  ·  obszar bezpieczny ").AppendNumber(Screen.safeArea.width, "F0", ci).Append('×').AppendNumber(Screen.safeArea.height, "F0", ci)
+              .Append("  ·  jakość ").Append(m_TierLabel)
+              .Append("  ·  cel ");
+            if (targetFps > 0) sb.AppendNumber(targetFps, ci);
+            else sb.Append("auto");
+            sb.Append(" FPS\n");
             if (f.Samples > 0)
             {
-                sb.Append("FPS ").Append(f.MeanFps.ToString("F1", ci))
-                  .Append("   klatka p50 ").Append(f.P50Ms.ToString("F1", ci))
-                  .Append(" · p95 ").Append(f.P95Ms.ToString("F1", ci))
-                  .Append(" · p99 ").Append(f.P99Ms.ToString("F1", ci))
-                  .Append(" ms  (").Append(f.Samples).Append(" klatek)\n");
+                sb.Append("FPS ").AppendNumber(f.MeanFps, "F1", ci)
+                  .Append("   klatka p50 ").AppendNumber(f.P50Ms, "F1", ci)
+                  .Append(" · p95 ").AppendNumber(f.P95Ms, "F1", ci)
+                  .Append(" · p99 ").AppendNumber(f.P99Ms, "F1", ci)
+                  .Append(" ms  (").AppendNumber(f.Samples).Append(" klatek)\n");
             }
             else
             {
                 sb.Append("FPS —   klatka p50 — · p95 — · p99 — ms\n");
             }
-            sb.Append("Akumulator ").Append(snap.BatteryTempC.HasValue ? snap.BatteryTempC.Value.ToString("F1", ci) + " °C" : "brak danych")
-              .Append("  ·  stan termiczny: ").Append(snap.ThermalStatus switch
+            sb.Append("Akumulator ");
+            if (snap.BatteryTempC.HasValue) sb.AppendNumber(snap.BatteryTempC.Value, "F1", ci).Append(" °C");
+            else sb.Append("brak danych");
+            sb.Append("  ·  stan termiczny: ").Append(snap.ThermalStatus switch
               {
                   0 => "normalny", 1 => "lekki", 2 => "umiarkowany", 3 => "poważny",
                   4 => "krytyczny", 5 => "awaryjny", 6 => "wyłączenie",
                   _ => "brak danych"
               })
-              .Append("  ·  wskaźnik termiczny ").Append(snap.ThermalHeadroom.HasValue ? snap.ThermalHeadroom.Value.ToString("F2", ci) : "brak danych").Append('\n');
-            sb.Append("Pamięć PSS: ").Append(snap.PssKb.HasValue ? (snap.PssKb.Value / 1024).ToString(ci) + " MB" : "brak danych")
-              .Append("  ·  Unity: zajęte ").Append((snap.UnityAllocatedBytes >> 20).ToString(ci))
-              .Append(" / zarezerwowane ").Append((snap.UnityReservedBytes >> 20).ToString(ci)).Append(" MB")
-              .Append("  ·  sesja ").Append(snap.SessionSeconds.ToString("F0", ci)).Append(" s");
-            if (!SbEquals(sb, m_LastBody)) { m_LastBody = sb.ToString(); m_Body.text = m_LastBody; }
-        }
-
-        /// <summary>Char-by-char comparison of a StringBuilder with a string — no allocation; Text.text is set only when the displayed content changed.</summary>
-        static bool SbEquals(StringBuilder sb, string s)
-        {
-            if (s == null || sb.Length != s.Length) return false;
-            for (int i = 0; i < sb.Length; i++) if (sb[i] != s[i]) return false;
-            return true;
+              .Append("  ·  wskaźnik termiczny ");
+            if (snap.ThermalHeadroom.HasValue) sb.AppendNumber(snap.ThermalHeadroom.Value, "F2", ci);
+            else sb.Append("brak danych");
+            sb.Append('\n');
+            sb.Append("Pamięć PSS: ");
+            if (snap.PssKb.HasValue) sb.AppendNumber(snap.PssKb.Value / 1024, ci).Append(" MB");
+            else sb.Append("brak danych");
+            sb.Append("  ·  Unity: zajęte ").AppendNumber(snap.UnityAllocatedBytes >> 20, ci)
+              .Append(" / zarezerwowane ").AppendNumber(snap.UnityReservedBytes >> 20, ci).Append(" MB")
+              .Append("  ·  sesja ").AppendNumber(snap.SessionSeconds, "F0", ci).Append(" s");
+            if (!sb.ContentEquals(m_LastBody)) { m_LastBody = sb.ToString(); m_Body.text = m_LastBody; }
         }
     }
 }
