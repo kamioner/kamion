@@ -2008,3 +2008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery wskazane zestawy pytest przez wgpy.cmd: 77 zaliczonych w 78,90 s.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b232-s25/wykresy.py`
+
+## codex-b232-s25 · przekazanie
+
+- Odbiór offline zaliczony, 858 asercji .NET i 77/77 testów GIS. Przy UI 0% oraz 50% miks 1 → 0,5 → 1. Po wyłączeniu GPS w trakcie komunikatu zatrzymanie i powrót w ok. 400 ms. Obejrzano oba wykresy. WYNIKI.md, źródła próby i dowody skopiowane do katalogu zadania w głównych artefaktach. 0 kafli do odświeżenia.
+- Następny krok lidera po publikacji #12. `git show --stat codex-b232-s25`, następnie odsłuch #12 według WYNIKI.md. Przed zaplanowanym EditMode `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b232-odbior`.
