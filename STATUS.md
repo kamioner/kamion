@@ -2102,3 +2102,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ2-s25 · próby streamingu i czasu cyklu
 - SpawnRunner korzysta z rzeczywistego kontraktu źródła scen B-154 oraz atrapy indeksu Unity (53/53). WiperRunner kompiluje osie B-141, zalicza B-181 i zapisuje zdarzenia. PhysicsRunner 375/375. Szeroki GIS w toku.
 - Następny krok. Get-Content artifacts/codex-post12-integ2-s25/gis.log -Tail 30 po zakończeniu bieżącego procesu.
+
+## codex-post12-integ2-s25 · pozostałe próby offline
+- Audio 119/119, Recorder 12/12, LampCheck 190/190, rebinding 8/8, culling bez błędów, streaming 6/6, PC Settings 4/4. Sprawdzono siedem nowych plików .meta i ich GUID-y. Szeroki GIS działa w trybie pierwszoplanowym.
+- Następny krok. pwsh -NoProfile -File artifacts/codex-post12-integ2-s25/porownaj-gis.ps1 po zakończeniu bieżącego procesu.
