@@ -19,6 +19,9 @@ param(
     [string]$OutputDir,
     [ValidateSet('', 'clear', 'overcast', 'lowsun', 'dusk', 'night')] [string]$Lighting = '',
     [string]$Cameras = '',
+    # B-092: point exactly one control camera at compass yaw and elevation (degrees), with only the skybox visible.
+    [string]$SkyView = '',
+    [switch]$LightingAudit,
     [ValidateSet('', 'on', 'off')] [string]$WideGlass = '',
     # Optional CPU-estimate detail for one camera; writes one TSV row per visible submesh.
     [string]$StatsDetailCamera = '',
@@ -83,6 +86,8 @@ $qaArgs = @(
     '-qaScene', $Scene, '-qaWidth', $Width, '-qaHeight', $Height, '-qaTier', $Tier, '-qaOutput', $OutputDir)
 if ($Lighting) { $qaArgs += @('-qaLighting', $Lighting) }
 if ($Cameras) { $qaArgs += @('-qaCameras', $Cameras) }
+if ($SkyView) { $qaArgs += @('-qaSkyView', $SkyView) }
+if ($LightingAudit -or $SkyView) { $qaArgs += @('-qaLightingAudit', '1') }
 if ($WideGlass) { $qaArgs += @('-qaWideGlass', $WideGlass) }
 if ([bool]$StatsDetailCamera -ne [bool]$StatsDetailPath) { throw 'Specify both -StatsDetailCamera and -StatsDetailPath.' }
 if ($StatsDetailCamera) { $qaArgs += @('-qaStatsDetailCamera', $StatsDetailCamera, '-qaStatsDetailPath', [IO.Path]::GetFullPath($StatsDetailPath, (Get-Location).Path)) }
