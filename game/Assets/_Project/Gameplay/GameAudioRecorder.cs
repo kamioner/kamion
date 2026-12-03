@@ -49,8 +49,6 @@ namespace Game.Gameplay
         float m_NextFollow, m_NextStatus;
         bool m_FirstLogged, m_Closed;
         int m_Rate;
-        int? m_ChangedRate;
-        string m_StopReason;
 
         public static bool Active => s_On;
 
@@ -102,7 +100,7 @@ namespace Game.Gameplay
             try
             {
                 Begin(m_Path, m_Rate, ch, m_Format, Time.realtimeSinceStartupAsDouble);
-                m_Writer = new WavStreamWriter(m_Path, m_Rate, ch, m_Format, s_Ring) { OnCheckpoint = w => WriteSync(w, false) };
+                m_Writer = new WavStreamWriter(m_Path, m_Rate, ch, m_Format, s_Ring) { OnCheckpoint = w => WriteSync(w) };
                 m_Writer.StartThread();
                 Debug.Log(string.Format(CultureInfo.InvariantCulture,
                     "[RECORD] audio -> '{0}' rate={1} ch={2} format={3} dsp={4} ring={5:F1}s utc0={6:o} realtime0={7:F4}",
@@ -265,8 +263,7 @@ namespace Game.Gameplay
             int rate = AudioSettings.outputSampleRate;
             if (rate != m_Rate)
             {
-                m_ChangedRate = rate;
-                Close("sampleRateChanged");
+                Close("sampleRateChanged", rate);
                 Debug.LogWarning($"[RECORD] mixer sample rate changed from {m_Rate} Hz to {rate} Hz (device={deviceWasChanged}); WAV recording ended");
                 return;
             }
@@ -274,7 +271,7 @@ namespace Game.Gameplay
             Debug.LogWarning($"[RECORD] audio configuration changed (device={deviceWasChanged}) rate={rate} speakers={cfg.speakerMode}: blocks with another channel count are skipped");
         }
 
-        void WriteSync(WavStreamWriter w, bool closed)
+        void WriteSync(WavStreamWriter w, string stopReason = null, int? changedRate = null)
         {
             // writer thread (checkpoints) or main thread (close): small JSON, temp file + move so a crash never leaves half a file
             long first = Interlocked.Read(ref s_FirstTicks), last = Volatile.Read(ref s_LastTicks);
@@ -300,14 +297,14 @@ namespace Game.Gameplay
             sb.Append("  \"gaps\": ").Append(Gaps.ToString(ci)).Append(",\n");
             sb.Append("  \"gapFrames\": ").Append(GapFrames.ToString(ci)).Append(",\n");
             sb.Append("  \"full\": ").Append(w.Full ? "true" : "false").Append(",\n");
-            if (closed)
+            if (stopReason != null)
             {
-                sb.Append("  \"stopReason\": \"").Append(m_StopReason).Append("\",\n");
-                if (m_ChangedRate.HasValue)
-                    sb.Append("  \"changedSampleRate\": ").Append(m_ChangedRate.Value.ToString(ci)).Append(",\n");
+                sb.Append("  \"stopReason\": \"").Append(stopReason).Append("\",\n");
+                if (changedRate.HasValue)
+                    sb.Append("  \"changedSampleRate\": ").Append(changedRate.Value.ToString(ci)).Append(",\n");
             }
             sb.Append("  \"checkpointUtc\": \"").Append(DateTime.UtcNow.ToString("o", ci)).Append("\",\n");
-            sb.Append("  \"closed\": ").Append(closed ? "true" : "false").Append('\n');
+            sb.Append("  \"closed\": ").Append(stopReason != null ? "true" : "false").Append('\n');
             sb.Append("}\n");
             string target = w.Path + ".sync.json", tmp = target + ".tmp";
             File.WriteAllText(tmp, sb.ToString());
@@ -315,11 +312,10 @@ namespace Game.Gameplay
             else File.Move(tmp, target);
         }
 
-        void Close(string why)
+        void Close(string why, int? changedRate = null)
         {
             if (m_Closed) return;
             m_Closed = true;
-            m_StopReason = why;
             End();
             AudioSettings.OnAudioConfigurationChanged -= OnConfigChanged;
             if (m_Writer == null) return;
@@ -327,7 +323,7 @@ namespace Game.Gameplay
             {
                 m_Writer.OnCheckpoint = null;
                 m_Writer.Stop();
-                WriteSync(m_Writer, true);
+                WriteSync(m_Writer, why, changedRate);
                 Debug.Log(string.Format(CultureInfo.InvariantCulture,
                     "[RECORD] closed ({0}): '{1}' {2:F1} s, frames={3} dropped={4} zeroFilled={5} mismatch={6} full={7} gaps={9} ({10:F2} s){8}",
                     why, m_Path, m_Writer.SecondsWritten, m_Writer.FramesWritten, s_Ring.DroppedSamples, m_Writer.ZeroFilledSamples,

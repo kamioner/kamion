@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Rejestrator kończy nagranie przy zmianie częstotliwości miksera, domyka WAV i zapisuje przyczynę w sidecarze. Dodano regresję .NET z kodem produkcyjnym i atrapą zdarzenia konfiguracyjnego.
 - Następny krok. `dotnet test tools/audio/recorder-runner/RecorderTests.csproj --logger 'console;verbosity=detailed'` oraz porównanie wyniku z kodem bazowym.
+
+## codex-b165-s25 · pomiar przed i po
+
+- Dwie regresje .NET czerwone na `0d7d0e871`. WAV przed/po ma 1881/960 klatek dla 48→44,1 kHz i 1803/882 dla 44,1→48 kHz. Po zmianie powstaje od razu spójny sidecar. Obejrzano oba wykresy PNG.
+- Następny krok. `dotnet test tools/audio/recorder-runner/RecorderTests.csproj --logger 'console;verbosity=detailed'` po uproszczeniu przekazywania metadanych i zapis raportu po zakończeniu pytest GIS.
