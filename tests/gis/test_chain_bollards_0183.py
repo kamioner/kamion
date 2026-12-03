@@ -56,7 +56,7 @@ def test_library_has_both_prototypes_with_one_material():
 def test_triangle_budget():
     bay0, bay1, _ = CB.bay()
     post0, post1, _ = CB.post()
-    # r4: every chain quad two-faced (270 / 79); LOD1 strips vertical + horizontal
+    # B-058: both LODs have crossed opaque strips within the original 270 / 79 triangles.
     assert _tris(bay0) <= 280 and _tris(bay1) <= 80
     assert _tris(post0) <= 80 and _tris(post1) <= 16
     assert _tris(bay1) < _tris(bay0) / 3
@@ -75,6 +75,19 @@ def test_chain_quads_are_two_faced():
         for k in range(len(n)):
             twin = (np.abs(cen - cen[k]).max(1) <= 0.006) & ((n @ n[k]) < -0.99)
             assert twin.any(), (lod, k)
+
+
+def test_b058_lod0_keeps_opaque_chain_in_both_planes():
+    p = CB.bay()[0].out()[0]
+    vertices, uv = p["V"][p["T"]], p["UV"][p["T"]]
+    for solid_uv in CB.UV_STRIP.values():
+        core = vertices[np.isclose(uv, solid_uv).all(axis=(1, 2))]
+        # Inspect the sections meeting at midspan, away from the tube and eyelets.
+        core = core[np.isclose(core[:, :, 0], CB.BAY_M / 2).any(axis=1)]
+        normals = np.cross(core[:, 1] - core[:, 0], core[:, 2] - core[:, 0])
+        normals /= np.linalg.norm(normals, axis=1)[:, None]
+        assert np.any(abs(normals[:, 1]) > .95)  # vertical strip
+        assert np.any(abs(normals[:, 2]) > .95)  # horizontal strip
 
 
 def test_post_dimensions():

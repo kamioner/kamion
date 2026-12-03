@@ -1484,3 +1484,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt B-058: ADR 0183/0202 rozwiązały położenie rzędu i część problemów z czytelnością. Nadal brak pomiaru zaniku na PC Low przy przejściu LOD. Generator ma nieprzezroczysty rdzeń LOD0 tylko w jednej płaszczyźnie. Jedyny wpis `chain_bollards` w danych autorskich to Dojlidy P11-063 (8 słupków, 7 przęseł).
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b058-chain-s25/prepare.py przed
+
+- Wyeksportowano referencyjne prototypy przed zmianą. LOD0 otrzymał skrzyżowany rdzeń 16 mm (WORKING_VALUE) oraz sześć odcinków krzywej. Prototypy zachowały 270/79 trójkątów na przęsło. Dodano regresję sprawdzającą obie płaszczyzny litego rdzenia.
+- Następny krok: blender -b -t 12 --python-exit-code 1 --python artifacts/codex-b058-chain-s25/render.py -- przed

@@ -11,8 +11,8 @@ draw per prototype and LOD):
                      +x to the next post
   bollard_rw_chain_b the same bay with the colours swapped (upper white, lower red); a row alternates the two
   bollard_rw         the post alone (closes a row; rows with `chain: false`)
-LOD0 = 10-sided post, eyelets, chains as crossed alpha cards with a link texture; LOD1 = 5-sided post, each chain one
-narrow opaque strip. Collision: one low box per bay.
+LOD0 = 10-sided post, eyelets, crossed link cards and crossed opaque cores. LOD1 = 5-sided post and crossed opaque
+strips. Collision: one low box per bay.
 
 Placement: override `kind: chain_bollards` in Data/Regions/<id>/overrides.yaml (authored, survives every regeneration):
   - id: <unique>
@@ -76,7 +76,8 @@ LINK_WIRE_M = 0.008
 LINK_PITCH_M = 0.042
 LINK_W_M = 0.030
 CARD_W_M = 0.034           # LOD0 card (link width + alpha margin)
-CORE_OFFSET_M = 0.0025     # LOD0 opaque core ribbon beside the link card (r3b), both sides
+CORE_W_M = 0.016           # B-058 WORKING_VALUE: silhouette when mip filtering drops link coverage
+CORE_OFFSET_M = 0.0025     # LOD0 opaque core outside the link card copies to avoid z-fighting
 CARD_EPS_M = 0.001         # r4: front / back copies of every chain quad, 1 mm off the chain axis
 STRIP_W_M = 0.022          # LOD1 opaque strip: the apparent width in P11-063 (0.021-0.032 m), lower bound
 EYELET_M = (0.014, 0.008, 0.020)
@@ -190,24 +191,22 @@ def _chains(m, n, lod0, paint):
         up = np.column_stack([-slope / tl, np.zeros(n + 1), 1 / tl])        # in the chain plane, across the chain
         side = np.tile([0.0, 1.0, 0.0], (n + 1, 1))
         v = s * vscale
+        solid_width = (CORE_W_M if lod0 else STRIP_W_M) / 2
+        solid_offset = CORE_OFFSET_M if lod0 else CARD_EPS_M
+        solid_uv = np.tile(UV_STRIP[red], (4, 1))
         for j in range(n):
-            w = (CARD_W_M if lod0 else STRIP_W_M) / 2
             if lod0:
+                w = CARD_W_M / 2
                 u0, u1 = U_LINK[red][0] + _PX, U_LINK[red][1] - _PX
                 for d, dv in ((up, 0.0), (side, 1.0 / PITCHES_PER_V)):
                     _quad2(m, [P[j] - d[j] * w, P[j] + d[j] * w, P[j + 1] + d[j + 1] * w, P[j + 1] - d[j + 1] * w],
                            [[u0, v[j] + dv], [u1, v[j] + dv], [u1, v[j + 1] + dv], [u0, v[j + 1] + dv]], CARD_EPS_M)
-                # r3b opaque core (wire width, solid patch) on both sides, outside the card copies (no z-fight): the
-                # hollow link card alone covers ~46 % and a chain 13 m away faded into light paving
-                wc = LINK_WIRE_M / 2
-                _quad2(m, [P[j] - up[j] * wc, P[j] + up[j] * wc, P[j + 1] + up[j + 1] * wc, P[j + 1] - up[j + 1] * wc],
-                       np.tile(UV_STRIP[red], (4, 1)), CORE_OFFSET_M)
-            else:
-                # opaque strips, one solid texel patch: vertical + horizontal (r4, review P1-5: seen along the row the
-                # vertical strip alone is edge-on and the chain vanished on Low)
-                for d in (up, side):
-                    _quad2(m, [P[j] - d[j] * w, P[j] + d[j] * w, P[j + 1] + d[j + 1] * w, P[j + 1] - d[j + 1] * w],
-                           np.tile(UV_STRIP[red], (4, 1)), CARD_EPS_M)
+            # The solid atlas patch has no link-shaped holes. Crossing both strips keeps an opaque silhouette
+            # in oblique views even when the vertical strip is edge-on and the link cards lose alpha coverage.
+            w = solid_width
+            for d in (up, side):
+                _quad2(m, [P[j] - d[j] * w, P[j] + d[j] * w, P[j + 1] + d[j + 1] * w, P[j + 1] - d[j + 1] * w],
+                       solid_uv, solid_offset)
 
 
 def bay(proto=PROTO_BAY):
@@ -215,7 +214,8 @@ def bay(proto=PROTO_BAY):
     proto: PROTO_BAY (upper chain red, lower white) or PROTO_BAY_B (swapped)."""
     m, l1, col = PP.Mesh(), PP.Mesh(), PP.Mesh()
     _post(m, 10, True)
-    _chains(m, 8, True, CHAIN_PAINT[proto])
+    # Six spans leave room for the second opaque strip at the original 270 triangles per bay.
+    _chains(m, 6, True, CHAIN_PAINT[proto])
     _post(l1, 5, False)
     _chains(l1, 4, False, CHAIN_PAINT[proto])
     col.box("collision_steel", [BAY_M / 2, 0, POST_H_M / 2], BAY_M / 2 + 0.04, 0.04, POST_H_M / 2)
