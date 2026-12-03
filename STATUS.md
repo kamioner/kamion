@@ -1948,3 +1948,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `17fe8e7a9`, ADR 0166/0173/0219 i raport recenzji potwierdzają niezależny płaski cache pierścienia. Stemple obejmują całe drzewo Python, a zmiana ich kontraktu wymaga zaplanowanej migracji fali.
 - Następny krok po dodaniu próby syntetycznej. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bdot_zip_cache.py`.
+
+## codex-b195fix-s25 · regresja przed zmianą
+
+- Próba na syntetycznym ZIP-ie dała 3 FAIL, 4 PASS. Płaski cache rozdziela odczyt rdzenia i pierścienia oraz przesłania brak manifestu lub archiwum. Log `artifacts/codex-b195fix-s25/przed.txt`.
+- Następny krok po ujednoliceniu czytników. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bdot_zip_cache.py tests/gis/test_qa_tools_0219.py`.
