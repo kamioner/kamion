@@ -34,6 +34,8 @@ FRAMES_HEADER = ["frame", "t_s", "frame_ms", "cpu_main_ms", "gpu_ms", "draw_call
 MEMORY_HEADER = ["t_s", "allocated_mb", "reserved_mb", "mono_used_mb", "mono_heap_mb", "gfx_driver_mb", "gc_count"]
 PROCESS_HEADER = ["t_s", "working_set_mb", "private_mb", "gpu_dedicated_mb", "gpu_shared_mb", "gpu_temp_c", "gpu_util_pct"]
 REPORT_THRESHOLDS_MS = (16.7, 33.3, 50.0, 66.7, 100.0)
+TIMESTAMP_RESOLUTION_S = 0.0001  # t_s zapisane jako F4
+MAX_UNEXPLAINED_GAP_S = 1.0  # WORKING_VALUE: zegar Update i frame_ms mogą się różnić
 DEFAULT_BUDGET = Path(__file__).resolve().parent / "budgets" / "pc-budgets.json"
 DEFAULT_MACHINES = Path(__file__).resolve().parent / "budgets" / "pc-machines.json"
 MEASUREMENT_KINDS = ("reference", "emulation", "informational")
@@ -302,6 +304,50 @@ def effective_limit(check: dict[str, Any], lim: float, display: dict[str, Any] |
     return max(lim, round(period * (1.0 + CAP_TOLERANCE), 3))
 
 
+def coverage_reasons(r: Run, warmup_s: float) -> list[str]:
+    duration = (r.run.get("options") or {}).get("seconds")
+    if type(duration) not in (int, float) or not math.isfinite(duration) or duration <= warmup_s:
+        return ["run.json: options.seconds musi opisywać skończony czas pomiaru dłuższy od rozgrzewki"]
+    if not r.frames:
+        return ["frames.csv: brak próbek pokrywających okno pomiaru"]
+
+    reasons = []
+    end = r.frames[-1]["t_s"]
+    if end + TIMESTAMP_RESOLUTION_S < duration:
+        reasons.append(f"frames.csv: za krótki zapis, ostatnia próbka {end:.4f} s, koniec okna {duration:g} s")
+    start = (r.run.get("recording") or {}).get("windowStartRealtime_s")
+    load_ends = [
+        load["firstFrameEnd_s"] - start
+        for load in r.run.get("loads") or []
+        if isinstance(start, (int, float)) and isinstance(load.get("firstFrameEnd_s"), (int, float))
+        and load["firstFrameEnd_s"] >= start
+    ]
+
+    previous = None
+    for frame in r.frames:
+        t = frame["t_s"]
+        if t >= warmup_s:
+            if previous is not None:
+                # Recorder celowo opuszcza pierwszy Update po załadowaniu sceny.
+                step = frame["frame"] - previous["frame"]
+                if step == 2 and frame["scene"] != previous["scene"] and any(
+                    abs(t - load_end) <= TIMESTAMP_RESOLUTION_S for load_end in load_ends
+                ):
+                    previous = frame
+                    continue
+                if step != 1:
+                    reasons.append(f"frames.csv: nieciągłe numery klatek {previous['frame']:g} → {frame['frame']:g} przy {t:.4f} s")
+                    break
+            left = max(warmup_s, previous["t_s"]) if previous is not None else warmup_s
+            gap = t - left - frame["frame_ms"] / 1000
+            if gap > MAX_UNEXPLAINED_GAP_S:
+                reasons.append(f"frames.csv: luka czasowa {gap:.4f} s bez próbki między {left:.4f} i {t:.4f} s "
+                               f"(limit {MAX_UNEXPLAINED_GAP_S:g} s, WORKING_VALUE)")
+                break
+        previous = frame
+    return reasons
+
+
 def validity(r: Run, a: dict[str, Any], budget: dict[str, Any] | None) -> list[str]:
     """Powody, dla których pomiar jest nieważny (pusta lista = ważny)."""
     reasons = []
@@ -318,6 +364,8 @@ def validity(r: Run, a: dict[str, Any], budget: dict[str, Any] | None) -> list[s
         reasons.append(f"bufor klatek przepełniony ({rec.get('droppedFrames')} klatek pominiętych) — zwiększ -metricsMaxFps")
     if run.get("endReason") not in ("duration",):
         reasons.append(f"run nie zakończył się po zadanym czasie (endReason={run.get('endReason')})")
+    else:
+        reasons.extend(coverage_reasons(r, a["warmup_s"]))
     return reasons
 
 
@@ -563,6 +611,9 @@ def render_md(rep: dict[str, Any]) -> str:
     L.append("## Klatki")
     ft = m.get("frame_ms") or {}
     L.append(f"Okno: {m['frames_window']} klatek po rozgrzewce {_f(m['warmup_s'], 1)} s, {_f(m['span_s'], 1)} s, średnio {_f(m['mean_fps'], 1)} FPS.")
+    duration = (rep.get("options") or {}).get("seconds")
+    if type(duration) in (int, float) and math.isfinite(duration) and duration > m["warmup_s"]:
+        L.append(f"Deklarowane okno po rozgrzewce: {_f(duration - m['warmup_s'], 1)} s.")
     L.append("")
     L.append("| | p50 | p95 | p99 | max |")
     L.append("|---|---|---|---|---|")

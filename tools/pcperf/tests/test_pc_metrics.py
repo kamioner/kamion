@@ -306,6 +306,53 @@ def test_coverage_equal_sample_counts(tmp_path, case, verdict, code, reason):
         assert not rep["invalid_reasons"]
 
 
+def test_coverage_missing_row_detected_even_in_short_gap(tmp_path):
+    d = make_run(tmp_path, steady(610, 16.667), warmup=0)
+    p = d / "frames.csv"
+    rows = p.read_text(encoding="utf-8").splitlines()
+    del rows[300]
+    p.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    rep = pm.evaluate(pm.load_run(d), pm.load_budget(BUDGET), "zalecany")
+    assert rep["verdict"] == "INVALID"
+    assert any("nieciągłe numery klatek" in reason for reason in rep["invalid_reasons"])
+
+
+@pytest.mark.parametrize("accounted,verdict", [(True, "FAIL"), (False, "INVALID")])
+def test_coverage_long_frame_vs_missing_samples(tmp_path, accounted, verdict):
+    run = pm.load_run(make_coverage_run(tmp_path, "gapped"))
+    if accounted:
+        run.frames[600]["frame_ms"] = (run.frames[600]["t_s"] - run.frames[599]["t_s"]) * 1000
+    rep = pm.evaluate(run, pm.load_budget(BUDGET), "zalecany")
+    assert rep["verdict"] == verdict
+
+
+@pytest.mark.parametrize("recorded_load,expected_valid", [(True, True), (False, False)])
+def test_coverage_scene_change_only_excuses_recorded_skip(tmp_path, recorded_load, expected_valid):
+    run = pm.load_run(make_coverage_run(tmp_path, "gapped"))
+    for frame in run.frames[600:]:
+        frame["scene"] += 1
+        frame["frame"] += 1
+    if recorded_load:
+        run.run["loads"][0]["firstFrameEnd_s"] = run.run["recording"]["windowStartRealtime_s"] + run.frames[600]["t_s"]
+    rep = pm.evaluate(run, pm.load_budget(BUDGET), "zalecany")
+    assert (not rep["invalid_reasons"]) is expected_valid
+
+
+def test_coverage_missing_start_and_rounded_end(tmp_path):
+    run = pm.load_run(make_coverage_run(tmp_path, "full"))
+    run.run["options"]["seconds"] = 90.00004
+    assert not pm.coverage_reasons(run, 5)
+    del run.frames[:320]
+    assert any("luka czasowa" in item for item in pm.coverage_reasons(run, 5))
+
+
+@pytest.mark.parametrize("duration", [None, "90", float("nan"), 5])
+def test_coverage_requires_declared_duration(tmp_path, duration):
+    run = pm.load_run(make_coverage_run(tmp_path, "full"))
+    run.run["options"]["seconds"] = duration
+    assert any("options.seconds" in reason for reason in pm.coverage_reasons(run, 5))
+
+
 def test_context_mismatch_invalid_unless_allowed(tmp_path):
     d = make_run(tmp_path, steady(6000, 15.0), width=2560, height=1440, tier="Ultra")
     budget = pm.load_budget(BUDGET)

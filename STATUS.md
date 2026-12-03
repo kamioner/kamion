@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Trzy syntetyczne CSV mają po 900 wierszy danych, w tym 600 po rozgrzewce. Stary CLI zaakceptował oba wadliwe wejścia, a pełny zapis wolnych klatek poprawnie otrzymał FAIL budżetu. Regresja wykazała 2 błędy i 1 poprawny wynik.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests` po dodaniu walidacji czasu i ciągłości.
+
+## codex-b224-s25 · walidacja pokrycia
+
+- Zaimplementowano sprawdzenie końca okna, numerów klatek i niewyjaśnionej przerwy czasowej z uwzględnieniem udokumentowanego ładowania scen. Testy PC oraz wznowienia pomiaru 83/83. Wymagania i oba wiersze backlogu zaktualizowano.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawienie dowodów przed i po.

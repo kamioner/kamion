@@ -120,3 +120,9 @@ raport informacyjny”) i odpowiada na pierwsze pytanie z „Otwarte” (rozbie�
   — rozdzielczość, tier, FPS, VSync, tryb ekranu; GPU niepasujące, w tym „RTX 5070 Ti”; wpis `reference`; stary
   `referenceMachines`; niepełny `run.json`; CLI z `--machines`; schemat i spójność `pc-machines.json` z `pc-budgets.json`).
   `pc-budgets.json` niezmieniony. pwsh / player nieuruchomione (chmura, Linux).
+
+## Uzupełnienie s25 — pokrycie czasowe `frames.csv` (B-224)
+
+- Przy `endReason=duration` parser wymaga liczbowego `options.seconds` większego od rozgrzewki. Ostatnie `t_s` musi dojść do deklarowanego końca z tolerancją 0,0001 s wynikającą z zapisu F4. Raport MD podaje deklarowaną długość okna obok zmierzonej rozpiętości próbek po rozgrzewce.
+- Od końca rozgrzewki znikający lub powtarzający się numer klatki oznacza `INVALID`. Skok o dwa jest dopuszczalny przy zmianie sceny potwierdzonej w `loads[]` przez `firstFrameEnd_s` przeliczone względem `windowStartRealtime_s`. Recorder celowo opuszcza pierwszy Update nowej sceny.
+- Jeśli odstęp od poprzedniego `t_s` lub końca rozgrzewki, po odjęciu czasu zarejestrowanej klatki, przekracza 1 s (`WORKING_VALUE`), zapis również dostaje `INVALID` i kod 2. Czas zapisanej wolnej klatki dalej wchodzi do budżetu. Próg kompensuje możliwe różnice zegara Update i `frame_ms`. Pomiar progu w playerze jest `UNVERIFIED`.
