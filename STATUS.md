@@ -1544,3 +1544,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano generowany `brake_72_0_engine_connected@laden40` oraz pomiar prędkości i sprzęgła przy naciśnięciu pedału. Próba wstępna: 71,81 km/h, sprzęgło 1, 33,710 m, MFDD 6,9592 m/s². Baza: 159 scenariuszy i 991 kontroli PASS.
 - Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-b074-brake-s25/after`
+
+- Udokumentowano B-074 w `docs/PHYSICS_VALIDATION.md` oraz obejrzano oba wykresy PNG z telemetrii. Wykresy potwierdzają załączone sprzęgło przy pedale w próbie 72→0 i niezmieniony przebieg 60→0.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics/test_scenario_strictness.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
