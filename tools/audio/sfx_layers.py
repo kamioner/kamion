@@ -228,7 +228,12 @@ def compressor_loop(seconds: float = 2.0, seed: int = 63, rate_hz: float = 14.0)
         _add_circ(x, i0 + int(0.011 * FS), tick, 0.30 * a)
         _add_circ(x, i0 + int(0.026 * FS), clack, 0.20 * a)
     hum = _pf(rng, n, chain(hp(45.0), lp(260.0, 0.8), peak(120.0, 1.5, 4.0))) * 0.25
-    return _unit(x) + hum
+    loop = _unit(x) + hum
+    loop -= loop.mean()
+    # Cut late in the stroke interval, away from the first valve attack.
+    # A circular shift preserves every stroke and also sets the phase of the cab render.
+    cut = round(0.825 * n / max(n_p, 1))  # WORKING_VALUE, selected on the default ext/cab pair
+    return np.roll(loop, -cut)
 
 
 # =========================================================================== PNEUMATIC ONE-SHOTS

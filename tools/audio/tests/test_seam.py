@@ -6,6 +6,7 @@ import numpy as np
 import el_analyze as ea
 import el_prepare as ep
 import engine_synth as eng
+import sfx_layers as layers
 from synth_helpers import FS, harmonic_engine
 
 
@@ -48,3 +49,15 @@ def test_rendered_engine_loop_seam_is_continuous():
     loops, _geo = eng.render_loop(1500, 1.0, target_s=4.0, seed=7)
     s = ea.seam(loops["ext"], FS)
     assert s["seam_jump_ratio"] < 0.5, s
+
+
+def test_compressor_pair_has_no_dc_or_valve_attack_at_loop_cut():
+    ext = layers.compressor_loop()
+    cab = layers.cab_filter(ext, True, "mech")
+    for loop in (ext, cab):
+        assert len(loop) == 2 * FS
+        assert abs(loop.mean()) < 1 / 32768
+        metrics = ea.seam(loop, FS)
+        assert abs(metrics["seam_level_step_db"]) < 3.0, metrics
+        assert metrics["seam_hf_spike_db"] < 6.0, metrics
+        assert metrics["seam_jump_ratio"] < 1.0, metrics
