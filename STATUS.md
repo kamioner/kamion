@@ -1993,3 +1993,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez współdzielony wgpy.cmd: 94/94 w 62,44 s (pogoda 11, doctor 6, budżety GIS 77). Rzeczywisty doctor -Offline zwrócił 0. Tabela 233 → 233 unikalne ID, TOP-20 rund 6–10 zgodne z bazą. Obejrzano PNG przed i po. Unity i generowanie kafli pozostawiono poza przebiegiem; lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. W katalogu integracyjnym: git log --first-parent --oneline e59425015..codex-docs-merge-s25 i git diff --stat e59425015..codex-docs-merge-s25, następnie własna integracja i pwsh -NoProfile -File scripts/doctor.ps1 -Offline. Dowody i zakres przyszłego odbioru Unity w artifacts/codex-docs-merge-s25/WYNIKI.md.
+
+## codex-backlog-r11-s25 · rozpoznanie
+
+- Przeczytano reguły i ADR-y, sprawdzono stan backlogu B-001–B-233 i HANDOVER z 04.12 00:50. Zgodnie z ostatnią dyspozycją propozycja rundy 11 trafi do WYNIKI.md.
+- Następny krok. `rg -n '^(#|.*--scenario)' docs/PHYSICS_VALIDATION.md` i audyt źródeł SBS, GIS oraz `tools/pcperf`.
