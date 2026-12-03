@@ -1963,3 +1963,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Budżety GIS 77/77. Zachowano 213 wierszy, dodano 20 unikalnych ID i odpowiadających zleceń. Katalog ma 13 deklaracji i 0 zatwierdzonych pomiarów. Próba walidatora PC przepuszcza wstępną kontrolę ważności przy uciętej próbie i luce 74,917 s. Obejrzano archiwalne PNG High clear i overcast, opisano kontrolę playera i Unity w WYNIKI.md.
 - Następny krok lidera po publikacji #12. `git diff d58acb6d8..codex-backlog-r10-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Kafle do odświeżenia po tym audycie: brak.
+
+## codex-b223-s25 · rozpoznanie
+
+- Baza `50d38a12b`. W `HANDOVER.md` i 477 raportach `WYNIKI.md` nie znaleziono dowodu odbioru B-223. W tej bazie `MarkDrivingReady()` ma tylko deklarację, a logi menu i placu pochodzą z inicjalizacji.
+- Następny krok. `git diff -- docs/owner/BACKLOG-S21.md tools/pcperf` po zapisie kontraktu i próby syntetycznej.
