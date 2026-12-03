@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `50d38a12b`. Backlog, HANDOVER i raport rundy 10 potwierdzają lukę: instrukcja podaje przypisania, odbiór #12 kończy próbę placu na starcie, a kod dostarcza sygnały postojowego, biegu i prędkości.
 - Następny krok. `rg -n 'ParkingBrake|SelectDrive|SelectNeutral|Speed' game/Assets/_Project/Input/DrivingActionCatalog.cs game/Assets/_Project/UI/Driving` i dopisanie sześciu kroków w instrukcji oraz próby A/B w odbiorze #12.
+
+## codex-b218-s25 · samouczek
+
+- Dodano sześć kroków w JAK-GRAC-PC, dwanaście obserwacji w odbiorze #12 oraz źródła i kryterium offline w obu wierszach B-218.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

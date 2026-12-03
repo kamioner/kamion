@@ -6,6 +6,7 @@ Przy każdym kroku zapisz `OK` albo `BŁĄD`. Przy błędzie opisz miejsce, kier
 
 1. **Rozpakowanie i start.** Rozpakuj paczkę do osobnego katalogu i uruchom `Kamion-okno.cmd`. Zapisz konfigurację PC, wersję sterownika oraz `gitSha` i `contentHash` z `build-id.json`. W **Informacje → OpenStreetMap** sprawdź dopisek o bazie nawigacji **ODbL 1.0**. Otwórz `kamion-nav-odbl.zip` znajdujący się obok `Kamion.exe`.
 2. **Menu i dostępne starty.** Sprawdź uruchomienie Placu testowego oraz startów DW669, S8 i DW671 wskazanych przez lidera. Przy paczce 81 kafli sprawdź też start dla DW678. Zapisz nazwę wybranego startu i miejsce, w którym pojawił się zestaw. Dla Paderewskiego sprawdź stronę jezdni, kierunek i kolizję przy starcie.
+   - **Pierwsza jazda na placu (B-218).** Wykonaj [sześć kroków samouczka](JAK-GRAC-PC.md#pierwsza-jazda-na-placu) na domyślnych przypisaniach, najpierw klawiaturą, potem padem. Przed drugą próbą wróć do menu i ponownie wejdź na plac z tym samym wariantem sprzęgniętego zestawu. Zapisz `OK` albo `BŁĄD` osobno dla każdego kroku i urządzenia. Cała próba jest zaliczona, gdy wszystkie 12 obserwacji ma `OK`.
 3. **Przejazdy z naczepą.** Jedź w obu kierunkach na odcinkach z tabeli. Na każdym styku zwróć uwagę na uskoki, skoki naczepy, zapory, chwilowy zanik drogi, opóźnione doczytanie i zacięcie obrazu. Jeśli droga jest zamknięta zgodnie z mapą odbioru, sprawdź oznakowanie i objazd.
 4. **Nawigacja ciężarowa.** Wyznacz cel za stykiem kafli, przekrocz styk i sprawdź, czy prowadzenie i głos działają dalej. Zjedź raz z trasy i sprawdź przeliczenie. Przejedź wskazane przez lidera manewry objęte zakazem lub nakazem OSM, również z odcinkiem pośrednim. Sprawdź prowadzenie przez dostępny objazd, ograniczenia HGV i właściwą łącznicę. Przy błędzie zapisz początek, cel, trasę wybraną przez GPS i oznakowanie w miejscu manewru.
 5. **Powtórka odbioru #11.** Wykonaj kroki 2–11 poprzedniej listy oraz odsłuch w kabinie. Obejmują zapis sterowania i wyłączenia dolnych lusterek, obraz klasy II i IV w High, kamerę cofania, klakson, las w ruchu, wycieraczki, hamowanie i naczepę. Sprawdź także głos nawigacji na trasie ze skrętami. [Lista odbioru #11](ODBIOR-11.md)
@@ -24,6 +25,7 @@ Przy każdym kroku zapisz `OK` albo `BŁĄD`. Przy błędzie opisz miejsce, kier
 |---|---|
 | Wariant, rewizja, hash treści i SHA paczki oraz oferty ODbL | `UNVERIFIED` |
 | Komplet scen w logu playera, sucha próba pakowania i próba rozpakowania | `UNVERIFIED` |
+| B-218, pierwsza jazda na placu. Wynik sześciu kroków dla klawiatury i sześciu dla pada | `UNVERIFIED` |
 | Szwy, ciągłość korytarzy, KRTG i cztery bramki budżetowe na danych końcowych | `UNVERIFIED` |
 | High clear/overcast przed i po, lista kamer i oceny | `UNVERIFIED` |
 | 34 przebiegi porównawcze #11 i dodatkowe przejazdy #12. Podać sprzęt, klasyfikację i liczbę PASS/FAIL/INVALID. | `UNVERIFIED` |
