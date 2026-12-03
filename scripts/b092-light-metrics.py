@@ -2,6 +2,8 @@
 
 import argparse
 import csv
+import hashlib
+import io
 import json
 import math
 import sys
@@ -11,15 +13,47 @@ import numpy as np
 from PIL import Image
 
 LUMA = (0.2126, 0.7152, 0.0722)
+PRESETS = {"clear": (200, 0), "overcast": (200, 0), "lowsun": (60, 0.5)}
+GROUND_TRANSITIONS = (("off", "ambient"), ("ambient", "baked"))
+PAIR_PLAN = {
+    (f"ground-{preset}-{start}", f"ground-{preset}-{end}"): (preset, start, end)
+    for preset in PRESETS for start, end in GROUND_TRANSITIONS
+}
+PAIR_PLAN["ground-overcast-ambient", "ground-overcast-wet"] = ("overcast", "ambient", "wet")
+PAIR_PLAN["ssao-overcast-0", "ssao-overcast-1"] = ("overcast", "ssao-0", "ssao-1")
 
 
-def capture(directory):
+def capture(directory, preset, wb, *, wet=0, ssao=0, ground=None):
     rows = (directory / "stats.txt").read_text(encoding="utf-8-sig").splitlines()
-    audit, = (dict(item.split("=", 1) for item in row.split()[1:])
-              for row in rows if row.startswith("[LIGHTING] "))
-    if not math.isclose(float(audit["ev"]), 15, abs_tol=0.005):
-        raise ValueError(f"{directory}: oczekiwano EV100 15, zapisano {audit['ev']}")
-    with Image.open(directory / f"{audit['camera']}.png") as image:
+    records = [row for row in rows if row.startswith("[LIGHTING] ")]
+    if len(records) != 1:
+        raise ValueError(f"{directory}: wymagany jeden wpis [LIGHTING], zapisano {len(records)}")
+    fields = [item.split("=", 1) for item in records[0].split()[1:]]
+    audit = dict(fields)
+    if len(audit) != len(fields):
+        raise ValueError(f"{directory}: powtórzone pole we wpisie [LIGHTING]")
+    active = audit.get("preset", "")
+    if active.lower().removeprefix("lp_") != preset:
+        raise ValueError(f"{directory}: preset={active or '<brak>'}, oczekiwano {preset}")
+
+    expected = dict(ev=15, wb=wb, wet=wet, ssao=ssao)
+    if ground is not None:
+        if audit.get("mapScene", "none") == "none":
+            raise ValueError(f"{directory}: w scenie nie ma aktywnej mapy gruntu")
+        expected.update(gi=int(ground != "off"), sunG=int(preset == "lowsun"),
+                        sunB=int(preset in ("clear", "overcast")), farSun=int(ground == "baked"))
+    for key, value in expected.items():
+        actual = audit.get(key, "nan")
+        try:
+            matches = math.isclose(float(actual), value, rel_tol=0, abs_tol=0.005 if key == "ev" else 0)
+        except ValueError:
+            matches = False
+        if not matches:
+            raise ValueError(f"{directory}: {key}={audit.get(key, '<brak>')}, oczekiwano {value}")
+    png = (directory / f"{audit['camera']}.png").read_bytes()
+    if hashlib.sha256(png).hexdigest() != audit.get("pngSha256"):
+        raise ValueError(f"{directory}: pngSha256 nie odpowiada plikowi PNG")
+    with Image.open(io.BytesIO(png)) as image:
         pixels = np.asarray(image.convert("RGB"), dtype=np.float64)
     return audit, pixels
 
@@ -33,10 +67,11 @@ def chroma(pixels):
 def sky(root):
     rows = []
     position = None
-    for preset, sun in (("clear", 200), ("overcast", 200), ("lowsun", 60)):
+    for preset, (sun, default_wb) in PRESETS.items():
         offsets = (0, 90, 180, "180-wb0") if preset == "lowsun" else (0, 90, 180)
         for offset in offsets:
-            audit, rgb = capture(root / f"sky-{preset}-{offset}")
+            wb = 0 if offset == "180-wb0" else default_wb
+            audit, rgb = capture(root / f"sky-{preset}-{offset}", preset, wb)
             pose = (audit["camera"], audit["pos"], audit["vfov"], rgb.shape)
             if position is None:
                 position = pose
@@ -63,7 +98,7 @@ def sky(root):
                 if preset == "lowsun" and yaw == 240 and angle <= 10:
                     accepted = result["b_minus_r"] >= 0 or result["adr0043_margin"] >= 0
                 rows.append(dict(preset=preset, offset=offset, yaw=yaw, elevation=angle, ev=audit["ev"],
-                                 x=col, y=row, adr0043_pass=accepted, **result))
+                                 wb=audit["wb"], x=col, y=row, adr0043_pass=accepted, **result))
     for row in rows:
         baseline = next(other for other in rows if other["preset"] == row["preset"]
                         and other["elevation"] == row["elevation"] and other["offset"] == 0)
@@ -74,20 +109,19 @@ def sky(root):
 
 
 def pair(before, after, rois):
-    audits, images = zip(capture(before), capture(after))
+    plan = PAIR_PLAN.get((before.name, after.name))
+    if plan is None:
+        raise ValueError(f"Para poza planem B-092: {before.name} → {after.name}")
+    preset, start, end = plan
+    ssao_trial = start == "ssao-0"
+    audits, images = zip(*(capture(path, preset, PRESETS[preset][1], wet=int(variant == "wet"),
+                                  ssao=int(variant == "ssao-1"), ground=None if ssao_trial else variant)
+                          for path, variant in ((before, start), (after, end))))
     if images[0].shape != images[1].shape or any(audits[0][key] != audits[1][key]
             for key in ("camera", "pos", "dir", "vfov", "mapScene")):
         raise ValueError("Para wymaga tej samej kamery, pozycji, orientacji, mapy i rozdzielczości")
-    for path, audit in zip((before, after), audits):
-        if path.name.startswith("ground-"):
-            if audit["mapScene"] == "none":
-                raise ValueError(f"{path}: w scenie nie ma aktywnej mapy gruntu")
-            _, preset, variant = path.name.split("-")
-            expected = (0 if variant == "off" else 1, int(preset == "lowsun"),
-                        int(preset in ("clear", "overcast")), int(variant == "baked"))
-            actual = tuple(float(audit[key]) for key in ("gi", "sunG", "sunB", "farSun"))
-            if expected != actual:
-                raise ValueError(f"{path}: gi/G/B/farSun = {actual}, oczekiwano {expected}")
+    if ssao_trial and any(audits[0][key] != audits[1][key] for key in ("gi", "sunG", "sunB", "farSun")):
+        raise ValueError("Para SSAO wymaga tego samego stanu oświetlenia gruntu")
     height, width, _ = images[0].shape
     results = {}
     for roi in rois:
@@ -108,7 +142,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     sky_command = commands.add_parser("sky", help="CSV z pełnej serii -Mode Sky")
     sky_command.add_argument("root", type=Path)
-    pair_command = commands.add_parser("pair", help="JSON z porównania dwóch kadrów i tych samych pól")
+    pair_command = commands.add_parser("pair", help="JSON z porównania planowanej pary -Mode Ground lub Ssao")
     pair_command.add_argument("before", type=Path)
     pair_command.add_argument("after", type=Path)
     pair_command.add_argument("--roi", action="append", required=True, metavar="NAME=X,Y,W,H")

@@ -610,8 +610,7 @@ namespace Game.Editor.VisualQA
                 var prevTarget = cam.targetTexture;
                 cam.enabled = true;
                 var world = RenderToPixels(cam, width, height, out _, null, msaa, scale);
-                if (lightingAudit)
-                    stats.AppendLine(LightingQa.Describe(cam, qa.id, env));
+                string lightingState = lightingAudit ? LightingQa.Describe(cam, qa.id, env) : null;
                 RestoreDiagPreset();
                 string detailCamera = EditorTools.Arg("-qaStatsDetailCamera", null);
                 string detailPath = EditorTools.Arg("-qaStatsDetailPath", null);
@@ -686,7 +685,10 @@ namespace Game.Editor.VisualQA
                 tex.Apply();
 
                 string file = Path.Combine(outDir, qa.id + ".png");
-                File.WriteAllBytes(file, tex.EncodeToPNG());
+                byte[] png = tex.EncodeToPNG();
+                File.WriteAllBytes(file, png);
+                if (lightingState != null)
+                    stats.AppendLine($"{lightingState} pngSha256={LightingQa.PngSha256(png)}");
                 Debug.Log($"[VISUALQA] {qa.id} → {file}");
                 rendered++;
                 // -qaEnvDump 1 (ADR 0056): the vehicle reflection cube used for this frame -> <id>_envcube.png (6 faces).
