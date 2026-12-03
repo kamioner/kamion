@@ -20,6 +20,33 @@ Po decyzjach właściciela z 03.12.2026 i odbiorze offline B-002/B-026 dwa kolej
 
 Lokalny `main` `213b49da8` zawiera scalenia wszystkich 15 wskazanych pozycji. Zweryfikowano też pięć zaległych aktualizacji po wcześniejszych scaleniach: B-022, B-034, B-039, B-063 i B-077. W 99 aktualnych wierszach jest **42 zrobione**, **33 czekają na redo lub ponowny import**, **23 są częściowe**, **0 otwartych** i **1 wymaga decyzji właściciela**. Odbiory właścicielskie mogą pozostawać otwarte również przy pozycji częściowej.
 
+## TOP-20 do zlecenia (runda 10)
+
+Baza audytu `d58acb6d8`. Zakres to pierwsza sesja w paczce Windows #12. Kolejność, priorytety i rozmiary to `WORKING_VALUE`. Każde zlecenie ma odbiór offline na kodzie, danych wersjonowanych, archiwalnych dowodach albo lokalnej próbce syntetycznej. Przed podjęciem porównaj kod i najnowszy raport z HANDOVER. Pomiary w rzeczywistym playerze uzupełnia lider i przypina do `gitSha` oraz `contentHash` paczki.
+
+| # | ID | Zadanie offline i kryterium odbioru |
+| ---: | --- | --- |
+| 1 | B-214 | Przygotować arkusz czysty profil Windows / profil po #11, z tabelą pierwszeństwa flag, ustawień i wartości domyślnych. Trzy przypadki wejściowe mają dać jednoznaczne oczekiwania bez kasowania danych testera. |
+| 2 | B-215 | Przygotować kopię skrótu i lokalny atrapowy EXE. Sprawdzić ścieżkę ze spacjami i polskimi znakami, obcy cwd, brak EXE i natychmiastowy błąd; zapisać stdout, kod i to, co może zauważyć tester. |
+| 3 | B-218 | Przygotować krótki samouczek tekstowy: rozpoznaj postojowy, zwolnij, rusz, skręć, zatrzymaj i zabezpiecz zestaw. Dla każdego kroku zapisać wskazanie zwrotne i warunek zaliczenia na klawiaturze i padzie. |
+| 4 | B-220 | Zestawić 68/81 z kandydatami przewozów, wymaganymi scenami, konfiguracją zestawu i statusem zgody. Dla paczki bez zatwierdzonej oferty przygotować odbiór zwykłego celu korytarza z jasną informacją dla testera. |
+| 5 | B-227 | Na dwóch syntetycznych buildach i parze logów sprawdzić zgodne, mieszane i nieidentyfikowalne zgłoszenie. Oddać regułę, która przypisuje tożsamość per plik lub jawnie zgłasza jej brak. |
+| 6 | B-229 | Na sztucznym katalogu porównać awarię z tekstem i DMP, tylko z DMP oraz bez artefaktów. Spisać oczekiwane pliki trybu bez binariów i sposób oznaczenia braku materiału. |
+| 7 | B-223 | Zdefiniować znaczniki procesu, widocznego menu i gotowości do jazdy oraz format CSV. Użyć syntetycznego śladu z zimnym i ponownym startem; przypadek bez gotowości oznaczyć jako niekompletny. |
+| 8 | B-224 | Zbudować syntetyczne `frames.csv` z równą liczbą próbek w pełnym, uciętym i poszatkowanym przebiegu. Porównać rozpiętość z deklarowanym oknem i wskazać warunki odrzucenia. |
+| 9 | B-225 | Ułożyć wejścia klasy zalecanej D74, graniczne VRAM oraz GPU zintegrowane. Wyprowadzić oczekiwany tier z tabeli i porównać ścieżki `auto`, zapisane Low oraz flaga High. Oznaczyć sprzęt i progi jako `WORKING_VALUE`. |
+| 10 | B-230 | Wyliczyć obszary ostrzeżeń z solvera dla 1280×720 i najniższego wspieranego okna, przy obu końcach skali. Rozpisać próbę wielu komunikatów naraz i warunek widoczności etykiety. |
+| 11 | B-221 | Ułożyć tablicę stanów dla braku ofert w paczce, złego zestawu, pozycji poza placem i szukania trasy. Rozpisać widoczny tekst i kolejne działanie dla każdego przypadku oraz dla dostępnej oferty. |
+| 12 | B-217 | Zestawić z katalogu i zakresów 68/81 ścieżki do startów DW669, S8, DW671 i DW678 przy domyślnej obsłudze klawiaturą i padem. Podać liczbę kroków oraz niedostępne i przejazdowe wpisy po drodze. |
+| 13 | B-216 | Rozpisać sekwencje dwóch grup z pierwszym kaflem przejazdowym i startem dalej. Porównać bieżące wskazanie po powrocie z propozycją zapamiętania kursora w ramach sesji. |
+| 14 | B-219 | Oddać tabelę objaw → sygnał → działanie dla N, postojowego i otwartych ustawień. Wersję podpowiedzi sprawdzić na dwóch syntetycznych przypisaniach, w tym po usunięciu jednego klawisza. |
+| 15 | B-222 | Przygotować tabelę wyczyszczenia celu lokalnego i międzykaflowego, ze zwykłym zamknięciem i przerwaniem procesu przed zapisem. Rozliczyć, która preferencja może zostać odczytana przy ponownym starcie. |
+| 16 | B-228 | Na sztucznym katalogu dać trzy przypadki: domyślny log, jawny `-logFile`, brak obu. W arkuszu odbioru wskazać, który plik ma trafić do zgłoszenia i jak zweryfikować jego aktualność. |
+| 17 | B-226 | Rozpisać ślad Boot → ukończone ładowanie placu → Boot → powtórka. Na syntetycznym CSV odróżnić rozgrzanie cache od skoków utrzymujących się po każdym powrocie. Próg oznaczyć jako `WORKING_VALUE`. |
+| 18 | B-231 | Porównać klucze i widoczny tekst dla dwóch stanów tej samej trasy o różnej odległości, np. podczas toczenia. Dodać przypadek zmiany trasy oraz przypadek bez zmiany wyświetlanej jednostki. |
+| 19 | B-232 | Rozpisać i porównać obwiednie z kodu dla UI 0, UI > 0 oraz wyłączenia GPS w połowie komunikatu. Oddać oczekiwane odzyskanie głośności i warunek dla niesłyszalnej zapowiedzi. |
+| 20 | B-233 | Wyliczyć klucze dla skrętów, ronda, zawracania i dojazdu, porównać z manifestem i sygnaturami WAV. Zademonstrować wykrycie brakującego lub zdublowanego klucza na kopii danych. |
+
 ## TOP-20 do zlecenia (runda 9)
 
 Baza audytu `bcf9690c5`. Kolejność, priorytety i rozmiary to `WORKING_VALUE`. Przed zleceniem sprawdź świeży HANDOVER, raport i kod. Jeśli przypadek ma już dowód odbioru, wpisz go i zamknij pozycję. Poniższe kryteria są wykonalne na lokalnych wejściach w trybie odczytu lub na syntetycznych kopiach we własnym worktree. Python worldgen i pytest uruchamiaj przez `wgpy.cmd`. Odbiór Unity i odświeżanie świata należą do lidera po publikacji #12.
@@ -592,6 +619,33 @@ Porównano kod, HANDOVER i raporty tasków. B-039 ma już próbę seedów, ADR 0
 | B-212 | fala 26 / streaming | Przy wiaduktach nad torem plan wymaga trzech sąsiadujących kafli równocześnie. Krótka wizyta w 17 daje mało czasu na aktywację kolejnego. Nie ma śladu odbioru na syntetycznej osi z opóźnioną aktywacją dla obu kierunków. | `Data/Plans/d67-etap8/{PLAN.md,przejazd.csv}`, ADR 0235, raport `codex-etap8-plan-s25` | P2* | M |
 | B-213 | fala 27 / zapory | Kotwica Wasilków 03 ma drugie przecięcie wschodniej granicy, way 305194000. Plan wskazuje selektywne otwieranie wylotów, ale brak tabeli stanów dla rzeczywistego portalu DK19 i drugiej drogi. | `Data/Plans/d67-etap9/{PLAN.md,szwy.csv}`, raport `codex-etap9-plan-s25`, ADR 0235 | P2* | S |
 
+
+### Nowe luki s25 (runda 10)
+
+Ustalenia źródłowe i luki odbiorowe. Skutki w rzeczywistym playerze #12 mają status `UNVERIFIED`. `ODBIOR-12` odnosi się do [listy odbioru](ODBIOR-12.md), a `BUILD-12` do [planu wydania](BUILD-12.md). Raporty `WYNIKI.md` są w `artifacts/`.
+
+| ID | Obszar | Brak | Podstawa | P | T |
+| --- | --- | --- | --- | --- | --- |
+| B-214 | pierwszy start / profil | Rozpakowanie nowego ZIP-u nie tworzy czystego profilu. Odbiór #12 nie wymaga osobnego ID profilu ani stanu początkowego; zachowane preferencje mogą przysłonić domyślną jakość, sterowanie, GPS i naczepę. | ODBIOR-12 §1–2, JAK-GRAC-PC §5.1, `StartMenuOptions` | P1* | S |
+| B-215 | start z ZIP / błąd przed Boot | Skrót okienkowy uruchamia proces przez `start`; dotychczasowe próby ZIP sprawdzają treść skrótu i zgodność scen. Brak dowodu jak dwuklik sygnalizuje brak pliku playera lub jego wczesny niezerowy kod. | `postbuild-windows.py` `launcher_text`, `test_package_windows.py`, `codex-pack12-s25/WYNIKI.md` | P1* | S |
+| B-216 | menu / powrót między grupami | Przy zmianie grupy `StepRegionGroup` zawsze ustawia pierwszy wpis. Ostatni faktycznie wybrany start jest używany przy inicjalizacji, ale przełączenie grup tam i z powrotem nie zachowuje wskazania per grupa. | `BootMenu.StepRegionGroup/InitialRegionIndex`, `StartMenuFlowTests` | P2* | S |
+| B-217 | menu / wybór dostępnego startu | Wskaźnik wyboru w Boot obejmuje wpisy wyłączone, a komunikat rozróżnia niedostępność od odcinka przejazdowego. Odbiór #12 nie podaje, ile kroków z domyślnego fokusu wymaga odnalezienie startu danej grupy w obu wariantach. | `BootMenu.StepRegion/RefreshRegion`, `region_catalog.json`, ODBIOR-12 §2 | P2* | S |
+| B-218 | samouczek / ruszenie z placu | Plac spawnuje zestaw z włączonym postojowym i selektorem D. Instrukcja ma tabelę sterowania, a odbiór sprawdza samo uruchomienie placu. Brakuje prowadzonej ścieżki od postoju do pierwszego zatrzymania. | `DrivingLabBootstrap.Spawn`, JAK-GRAC-PC §2.1, ODBIOR-12 §2 | P1* | S |
+| B-219 | samouczek / korekta pomyłek | Tabela sterowania wymienia D/N/R i warianty sterowania. Brakuje przykładów odróżniających brak reakcji gazu w N, włączony postojowy i przejęcie wejścia przez ustawienia, również po remapie. | JAK-GRAC-PC §2.1/2.5, `DrivingLabBootstrap.ApplyCommands`, `DrivingActionCatalog` | P2* | S |
+| B-220 | pierwsza dostawa / status wydania | Katalog ma `surveyAccepted=false` przy kandydatach, instrukcja opisuje warunki, a lista odbioru #12 nie ma decyzji, którą ofertę zademonstrować. Brakuje przypiętej do zawartości paczki decyzji o ścieżce pierwszej jazdy. | `cargo_trips.authored.json`, JAK-GRAC-PC §2.7, `codex-review-jobs-s25/WYNIKI.md`, ODBIOR-12 | P1* | S |
+| B-221 | pierwsza dostawa / informacja w grze | Oferty niespełniające warunków są pomijane, a zwykłe cele pozostają. Instrukcja §2.7 opisuje przyczyny, lecz w menu mapy brak osobnego uzasadnienia dla pustej listy ofert. | `NavStreamFollower.CanStartJob/StepChoices`, `FullMapView`, JAK-GRAC-PC §2.7, B-159 | P2* | S |
+| B-222 | nawigacja / anulowanie | `ClearRoute` usuwa lokalną pinezkę przez `DeleteKey`; ustawienie celu zapisuje ją natychmiast. Trwałość anulowania przy natychmiastowym zakończeniu procesu ma osobny brak dowodu względem odbioru powrotu do zapisanego celu B-160. | `NavigationService.ClearRoute/SaveDestination/EndTrip`, JAK-GRAC-PC §5.1 | P2* | S |
+| B-223 | wydajność PC / czas do jazdy | Macierz 34 prób mierzy regiony i kadry. Rejestrator ma osobny znacznik `MarkDrivingReady` bez wywołania w bootstrapie. Odbiór nie definiuje osi czasu od startu skrótu do obsługi menu i od wyboru placu do pierwszego sterowalnego obrazu w zimnym i ponownym starcie. | BUILD-12 §Pomiary, `PcFrameMetricsRecorder`, `GameBootstrap`, `[LAB] DrivingLab ready` | P1* | S |
+| B-224 | wydajność PC / przerwy w próbkach | Parser odrzuca cofnięcie czasu, a ważność opiera m.in. na liczbie klatek i `endReason`. Same te warunki pozwalają ocenić gęsty początek przebiegu mimo brakującego ogona lub przerwy wewnątrz CSV. | `pc_metrics.load_run/validity/analyze`, ADR 0266 | P1* | S |
+| B-225 | wydajność PC / dobór jakości | Macierz #12 wymusza High/60 i Low/30. Brakuje odbioru pierwszego uruchomienia z `auto` i raportu reakcji gracza na wynik na klasie zalecanej, w tym po powrocie z wymuszonej sesji. | `PcTierTable`, `PcSettingsRuntime.ApplyAtStartup`, ADR 0266/0270, BUILD-12 §Pomiary | P1* | S |
+| B-226 | wydajność PC / powrót do menu | Macierz zawiera przejazdy i stany A/B, a brak kryterium wzrostu RAM/VRAM po powtórzeniu wejścia do tej samej sceny i powrotu do Boot w jednej sesji. B-175 dotyczy anulowania w toku ładowania. | BUILD-12 §Pomiary, `pc_metrics.analyze`, ADR 0266, B-175 | P2* | S |
+| B-227 | crash / tożsamość zgłoszenia | Kolektor opisuje build z katalogu skryptu, ale pobiera wspólne `Player.log` i `Player-prev.log` z LocalLow. Po użyciu dwóch paczek metadane mogą dotyczyć innego startu niż log. | `collect-logs.ps1` `GAME/BUILD` i kopiowanie logów, ADR 0276 | P1* | S |
+| B-228 | crash / własny log launchera | Instrukcja pozwala przekazać `-logFile`, a kolektor bierze dwa domyślne pliki i `diag`. Zebrany ZIP może zawierać log poprzedniej sesji, gdy właściwy log zapisano pod niestandardową ścieżką. | JAK-GRAC-PC §1.3/5, `collect-logs.ps1`, ODBIOR-12 | P2* | S |
+| B-229 | crash / awaria natychmiast po starcie | `-NoCrashes` pomija całe katalogi raportów Unity i zrzuty WER. Przy braku Player.log również dostępny tekst raportu Unity przepada z paczki; komunikat skrótu opisuje ten tryb jako „Bez zrzutów”. | `collect-logs.ps1` `NoCrashes`, `package-windows.py` `Zbierz-logi.cmd`, `CRASH-2026-11-16-d3d12.md` | P1* | S |
+| B-230 | HUD / kontrolki ostrzeżeń | Historyczny odbiór P3 mierzy minimapę i napis klaksonu. Brakuje mierzalnego odbioru kontrolek postojowego i niskiego ciśnienia razem z migaczem w pomniejszonym oknie i na skrajach skali HUD. | `DrivingHud.Desktop` `DesktopTelltales`, `DesktopHudLayout`, `codex-hud-p3-s25/WYNIKI.md` | P1* | S |
+| B-231 | HUD / aktualność ETA korytarza | `FullMapView.Relayout` odczytuje dynamiczne ETA i pozostały dystans, ale `StateKey` nie obejmuje tych wartości. Otwarta mapa może odświeżyć rysunek bez ponownego złożenia tekstu, jeśli trasa i pinezka się nie zmieniły. | `FullMapView.StateKey/LateUpdate/Relayout`, `RouteTracker`, ADR 0302 | P2* | S |
+| B-232 | audio / suwak UI a głos GPS | Głos używa głośności UI, a ducking wynika z kolejki i aktualnego odtwarzania. Przy UI ustawionym na zero kod nadal może ściszać silnik i otoczenie, mimo zerowego poziomu głosu. Próba #11 obejmuje słyszalną zapowiedź. | `NavVoicePlayer.Step`, `AudioMixLevels`, `NavVoicePlayer0328Tests`, ODBIOR-11 §dźwięk | P2* | S |
+| B-233 | audio / kompletność zapowiedzi | Importer tworzy bank z listy manifestu, a runtime pomija brakujący klip i zwiększa `Missing`. Raport odsłuchu sprawdza konkretną parę skrętów, a brak porównania wszystkich kluczy emitowanych przez nawigację z manifestem i WAV w migawce #12. | `NavVoice.cs`, `NavVoicePlayer.Step`, `GpsVoiceImporter`, `gps_manifest.json`, ODBIOR-11 §dźwięk | P2* | S |
 
 ## Historyczny TOP-15 z s21
 

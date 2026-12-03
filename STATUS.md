@@ -1948,3 +1948,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe GIS 77/77 w 73,89 s. WYNIKI.md zawiera listy node ID, JUnit, logi, obejrzane PNG i wyniki pomiaru syntetycznego. Brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git diff e02541328..codex-b202-s25 -- .github/workflows/ci.yml docs/owner/BACKLOG-S21.md STATUS.md` i weryfikacja dwóch kroków zadania GIS na pierwszym przebiegu CI po integracji.
+
+## codex-backlog-r10-s25 · rozpoznanie
+
+- Baza `d58acb6d8`. Przejrzano zasady, plan i odbiór #12, HANDOVER, backlog 1–9 oraz raporty paczki, HUD, audio i przewozów. Próba syntetyczna pakowania oraz wcześniejsza poprawka minimapy mają własne dowody. Pomiar #11 ma osobną klasyfikację informacyjną.
+- Następny krok. `rg -n 'Active|Muted|Clear|Complete|Arriv|Warmup|Player-prev' game/Assets/_Project/UI/Navigation game/Assets/_Project/Core/Navigation scripts/collect-logs.ps1 tools/pcperf/pc_metrics.py` i sprawdzenie nowych przypadków przed wpisaniem kolejki.
+
+## codex-backlog-r10-s25 · kolejka
+
+- Dodano B-214–B-233 i TOP-20 z warunkami offline. Rozdzielono pierwszą jazdę, dostępność przewozu i sygnały diagnostyczne. Działanie playera #12 pozostaje `UNVERIFIED`.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a po nim kontrola numeracji i PNG HUD.
+
+## codex-backlog-r10-s25 · odbiór i przekazanie
+
+- Budżety GIS 77/77. Zachowano 213 wierszy, dodano 20 unikalnych ID i odpowiadających zleceń. Katalog ma 13 deklaracji i 0 zatwierdzonych pomiarów. Próba walidatora PC przepuszcza wstępną kontrolę ważności przy uciętej próbie i luce 74,917 s. Obejrzano archiwalne PNG High clear i overcast, opisano kontrolę playera i Unity w WYNIKI.md.
+- Następny krok lidera po publikacji #12. `git diff d58acb6d8..codex-backlog-r10-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Kafle do odświeżenia po tym audycie: brak.
