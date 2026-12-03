@@ -17,6 +17,7 @@
     <IsTestProject>true</IsTestProject>
     <RollForward>Major</RollForward>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,6 +26,8 @@
     <Compile Include="../../../game/Assets/_Project/Input/Display/DesktopHudLayout.cs" LinkBase="Input" />
     <Compile Include="../../../game/Assets/_Project/Input/Display/HudModel.cs" LinkBase="Input" />
     <Compile Include="../../../game/Assets/_Project/Input/Display/MenuCommandMap.cs" LinkBase="Input" />
+    <Compile Include="../../../game/Assets/_Project/Input/Display/MenuNavGrid.cs" LinkBase="Input" />
+    <Compile Include="../../../game/Assets/_Project/UI/Settings/PcSettingsNavigation.cs" LinkBase="UI" />
     <Compile Include="../../../game/Assets/_Project/Input/Display/HudScaleModel.cs" LinkBase="Input" />
     <Compile Include="../../../game/Assets/_Project/Input/DrivingActionCatalog.cs" LinkBase="Input" />
     <Compile Include="*.cs" />
