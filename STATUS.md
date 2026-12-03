@@ -1738,3 +1738,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Archiwalne kadry High i siatka C pozwoliły odtworzyć słabą czytelność obrzeża żwiru. Dodano autorski pas osadu wyłącznie na wyspie centralnej, z istniejącym materiałem i geometrią.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_drive_s24_surface_safety.py tests/gis/test_patch_kinds_0335.py`.
+
+- Odbiór offline: 110/110 testów GIS. W siatce wyspy `6_6` pas osadu zmienia COLOR_0.r w 205/512 wierzchołkach, bez zmiany 909 trójkątów. Obejrzano PNG clear i overcast. Macierz sześciu punktów, logi i skrypty pomiaru w raporcie B-025.
+- Następny krok lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b025-zebra-s25/UNITY-QA.md`. Redo regionu `bialystok-industrial-c`, bezpośrednio chunk `6_6`.
