@@ -1893,3 +1893,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Backlog 173 → 193, wcześniejsze wiersze identyczne 173/173. Próba źródłowego `WiperDrive` potwierdza zależność fazy Fast od kroków. Po 12 s fazy 0,78125 i 0,859375 przy 13 parkowaniach w obu próbach. Raport i dowody w `artifacts/codex-backlog-r8-s25/`. Kafle do odświeżenia po audycie: brak.
 - Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-backlog-r8-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Plan odbioru Win64 i VQA High clear/overcast w `WYNIKI.md`.
+
+## codex-b189-s25 · rozpoznanie
+
+- Baza `d47519bc8`. ADR 0264, HANDOVER i dotychczasowe raporty nie zawierają odbioru odłączenia ostatniego pada podczas otwartego nasłuchu. `StartRebind` ma po jednej ścieżce anulowania dla każdej karty i przywraca mapę po zakończeniu operacji.
+- Następny krok. `dotnet run --project tests/rebinding/RebindingTests.csproj` po przygotowaniu atrap. Najpierw zarejestrować wynik na kodzie bazowym.
