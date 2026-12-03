@@ -1476,3 +1476,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pierwszy pytest dał 96 passed, 1 skipped i 1 failed. Test ADR 0242 wykazał zbyt mały kontrast ramy i hali (1,22). Skorygowano albedo blachy do kontrastu 1,56 i zachowano próg testu.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b056b-colors-s25/prepare.py po
+
+- Końcowy pytest przez wgpy.cmd: 97 passed, 1 skipped (lokalny brak wygenerowanej tekstury z testu ADR 0196). Obejrzano końcowe pary Blender clear i overcast. Udział jasnego tynku w widocznej okładzinie w tym kadrze wzrósł z 32,4% do 37,8%. Raport i dowody zapisano w artifacts/codex-b056b-colors-s25.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b056b-colors-s25. Pod slotem heavy odtworzyć bialystok-dojlidy (chunk 4_2) i sprawdzić WorldC_High według WYNIKI.md.
