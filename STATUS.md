@@ -1882,3 +1882,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b167-s25 — rozpoznanie
 - B-167 wymaga próby na wspólnym przebiegu czasu i prędkości. HANDOVER i raporty nie wykazały wcześniejszego odbioru B-167. B-142 sprawdza paliwo przy jednym rytmie odczytu.
 - Następny krok: `dotnet test tools/physics-runner/Tests -c Release --filter FullyQualifiedName~CabDistanceTests` po dołączeniu rzeczywistego źródła wskazań do runnera.
+
+### codex-b167-s25 — próba .NET i pomiar bazowy
+- Runner kompiluje rzeczywisty CabDisplaySource i odtwarza wspólny profil solvera. Testy celowane 5/5. Wynik przy 100/20/5 Hz: 120,10/120,50/122,00 m dla profilu 120,10 m.
+- Następny krok: `dotnet test tools/physics-runner/Tests -c Release` oraz cztery wskazane zestawy pytest przez `wgpy.cmd`.

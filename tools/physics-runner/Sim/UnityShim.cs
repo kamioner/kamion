@@ -1,6 +1,4 @@
-// Minimal UnityEngine stand-in so the game's steering-input sources (Game.Controls: TouchSteeringWheel, SteeringColumn,
-// SteeringMath, DriverIntent) compile in the .NET runner unchanged (ADR 0149). Only what those files use; semantics copied
-// from the Unity scripting reference (Mathf.Sign(0) = 1, MoveTowards, DeltaAngle, Repeat). Not used by the physics core.
+// Minimal UnityEngine stand-in for steering-input and cab-display sources compiled unchanged in the .NET runner.
 using System;
 using System.Reflection;
 using System.Text.Json;
@@ -19,6 +17,7 @@ namespace UnityEngine
         public static float Exp(float f) => (float)Math.Exp(f);
         public static float Atan2(float y, float x) => (float)Math.Atan2(y, x);
         public static float Atan(float f) => (float)Math.Atan(f);
+        public static float Asin(float f) => (float)Math.Asin(f);
         public static float Pow(float f, float p) => (float)Math.Pow(f, p);
         public static float Clamp(float v, float lo, float hi) => v < lo ? lo : v > hi ? hi : v;
         public static float Clamp01(float v) => v < 0f ? 0f : v > 1f ? 1f : v;
@@ -52,7 +51,19 @@ namespace UnityEngine
     {
         public float x, y, z;
         public Vector3(float x, float y, float z) { this.x = x; this.y = y; this.z = z; }
+        public static Vector3 operator -(Vector3 v) => new Vector3(-v.x, -v.y, -v.z);
     }
+
+    // The trip-computer replay supplies no scene, transform or lights.
+    public class Transform
+    {
+        public Vector3 forward, position;
+        public Vector3 InverseTransformPoint(Vector3 _) => throw new NotSupportedException();
+        public Vector3 InverseTransformDirection(Vector3 _) => throw new NotSupportedException();
+    }
+
+    public class Light { public Transform transform; }
+    public static class RenderSettings { public static Light sun; }
 
     public class Object { }
     public class TextAsset : Object { public string text = ""; }
@@ -93,6 +104,16 @@ namespace UnityEngine
                 }
             }
         }
+    }
+}
+
+namespace Game.Vehicle.Runtime
+{
+    public class TruckLights
+    {
+        public int indicatorLever;
+        public bool flasherLit, LowBeamOn, highBeam;
+        public float autoLowBeamSunDeg;
     }
 }
 
