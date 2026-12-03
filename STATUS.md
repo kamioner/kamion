@@ -1774,3 +1774,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-pack12-s25
 - Krok 1. Audyt backlogu, planu #12, ADR i testów dystrybucji. Obecne testy pokrywają osobno identyfikację danych, launchery i migawkę ODbL. Brak wspólnej próby rozpakowania obu wariantów i odrzucenia oferty z drugiego buildu.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist
+- Krok 2. Baza dystrybucji 76/76. Dodana próba obu wariantów przeszła, ale cztery rozbieżności metadanych zostały błędnie przyjęte (4 FAIL / 1 PASS).
+- Następny krok: poprawić walidację, następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist
