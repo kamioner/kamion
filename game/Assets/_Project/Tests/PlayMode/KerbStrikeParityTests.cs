@@ -153,6 +153,7 @@ namespace Game.Tests
         {
             public double FzRatio, TractorAirtime, AllAirtime, FrontAxleAirtime, PitchMaxDeg, MaxDv;
             public int BodyContacts;
+            public double PhysXForcePeakKn;
             public double RoadForcePeakKn, RoadTorquePeakKnm, RoadPenetration, KingpinMinKn, KingpinPeakKn, KingpinError;
             public string FirstContact;
             public override string ToString() =>
@@ -172,6 +173,8 @@ namespace Game.Tests
             void Note(Collision c)
             {
                 StepImpulse += c.impulse;
+                // Contact modification can leave an event with no surviving contact points.
+                if (c.contactCount == 0) return;
                 var contact = c.GetContact(0);
                 string pair = $"{contact.thisCollider.name} x {contact.otherCollider.name}";
                 StepPairs = StepPairs.Length == 0 ? pair : $"{StepPairs} | {pair}";
@@ -201,6 +204,7 @@ namespace Game.Tests
             var rb = m_Body.Body;
             Vector3 prevV = rb.linearVelocity;
             int groundContactsAfterSpawn = 0;
+            double physXForce = 0;
             double roadForce = 0, roadTorque = 0, roadPenetration = 0;
             double kingpinMin = double.PositiveInfinity, kingpinPeak = double.NegativeInfinity, kingpinError = 0;
 
@@ -254,6 +258,7 @@ namespace Game.Tests
                 frontRun = fl && fr ? frontRun + 1 : 0;
                 bestFront = Math.Max(bestFront, frontRun);
 
+                physXForce = Math.Max(physXForce, Math.Max(cc.StepImpulse.magnitude, tcc.StepImpulse.magnitude) / (Dt * 1000));
                 var fw = m_Body.Combination.FifthWheel;
                 Vector3 tp = m_Trailer.Body.position;
                 double tractorForceKn = m_Body.RoadContactForce.Magnitude / 1000;
@@ -299,6 +304,7 @@ namespace Game.Tests
             {
                 FzRatio = fzRatio, TractorAirtime = bestT * Dt, AllAirtime = bestAll * Dt, FrontAxleAirtime = bestFront * Dt,
                 PitchMaxDeg = pitchMax, MaxDv = maxDv, BodyContacts = cc.Count + tcc.Count - groundContactsAfterSpawn,
+                PhysXForcePeakKn = physXForce,
                 RoadForcePeakKn = roadForce, RoadTorquePeakKnm = roadTorque, RoadPenetration = roadPenetration,
                 KingpinMinKn = kingpinMin, KingpinPeakKn = kingpinPeak, KingpinError = kingpinError,
                 FirstContact = cc.First + (tcc.First.Length > 0 ? " | trailer: " + tcc.First : ""),
@@ -358,7 +364,7 @@ namespace Game.Tests
             Assert.Greater(m.RoadTorquePeakKnm, 0, "the bumper force has a lever arm");
             Assert.Greater(m.RoadPenetration, 0, "the bumper contact is compliant");
             Assert.LessOrEqual(m.RoadPenetration, 0.05, "ADR 0165 bumper penetration");
-            Assert.AreEqual(0, m.BodyContacts, "PhysX must not duplicate road impulses");
+            Assert.AreEqual(0, m.PhysXForcePeakKn, "PhysX must not duplicate road impulses");
             Assert.AreEqual(Step27KingpinMin, m.KingpinMinKn, KingpinToleranceKn, "minimum vertical kingpin load [kN]");
             Assert.AreEqual(Step27KingpinPeak, m.KingpinPeakKn, KingpinToleranceKn, "peak vertical kingpin load [kN]");
             Assert.LessOrEqual(m.KingpinError, 0.005, "kingpin error");

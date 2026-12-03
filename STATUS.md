@@ -1556,3 +1556,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odniesienie próby 27 cm używa aktywnego kontaktu nadwozia. Runner zmierzył 0,32 s najdłuższego odciążenia koła ciągnika zamiast 0,33 s z poprzedniego wariantu bez kontaktu.
 - Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform PlayMode
+
+- Pierwsze PlayMode po zmianie: krawężnik Δv 0,210 m/s, pionowy nacisk siodła 47,44–58,19 kN, wnikanie 14,57 mm. Zrzut 0,5 m oddał 38,7% energii i nie wznowił lotu. Rejestrator pomija listę punktów po wygaszeniu kontaktu, nadal mierzy impuls PhysX.
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform EditMode
