@@ -2030,3 +2030,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ2-s25 · codex-b165-s25
 - Scalono codex-b165-s25 (7ac9ae9422583453ddaf41b30a31fe4f0a127f19). Zachowano integracyjny STATUS.md.
 - Następny krok. git merge --no-ff codex-b167-s25.
+
+## codex-post12-integ2-s25 · codex-b167-s25
+- Scalono codex-b167-s25 (b7f127bf1a944e71b6dd5adfb200190669d72452). Zachowano integracyjny STATUS.md.
+- Następny krok. git merge --no-ff codex-b168-s25.

@@ -8,3 +8,9 @@ Consequences: zero GC per refresh (PlayMode test with `Is.Not.AllocatingGCMemory
 ## Uzupełnienie B-142 · odcięcie paliwa
 
 Licznik kabiny odczytuje `Engine.FuelCutActive` z ostatniego podkroku solvera. Sygnał obejmuje odcięcie przez hamulec silnikowy, w tym synchronizację w górę opisaną w ADR 0134, oraz zerową efektywną dawkę powyżej obrotów jałowych o ponad 100 obr/min. Margines 100 obr/min jest `WORKING_VALUE`. W stanie odcięcia przepływ paliwa i pochodne dozowanie AUS 32 wynoszą w liczniku zero. Po powrocie dawki lub do strefy jałowej licznik wraca do estymacji BSFC z podłogą biegu jałowego. Próbę offline zapewnia `CabFuelTests` w `tools/physics-runner`.
+
+## Próba offline licznika drogi B-167
+
+`CabDistanceTests` kompiluje faktyczny `CabDisplaySource` w runnerze .NET. Zadaje prędkość w stanie podwozia i używa `VehicleModel.Time`, tak jak widok z aktywnym solverem. Wspólny profil 120,10 m obejmuje rozpędzanie i jazdę ze stałą prędkością. Licznik zarejestrował 120,10 m przy 100 Hz, 120,50 m przy 20 Hz i 122,00 m przy 5 Hz. Dodatnia różnica bierze się z użycia prędkości na końcu przedziału odczytu.
+
+Cofanie zwiększa oba liczniki drogi, a kolejne odczyty przy tym samym czasie solvera dają zerowy przyrost. Przy przerwie odczytu 2,50 s licznik uwzględnia 1 s. Przy restarcie zegara do zera bieżący krok daje zerowy przyrost i zachowuje sumy w używanej instancji. Nowa instancja zaczyna pomiar od swojego pierwszego odczytu. Raport i dane są w `artifacts/codex-b167-s25/WYNIKI.md`.
