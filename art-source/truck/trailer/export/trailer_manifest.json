@@ -705,8 +705,8 @@
    "tris_total": 88984,
    "tris_before_decimation": 107082,
    "decimate_area_budget_k": 434.05,
-   "file_bytes": 9340828,
-   "build_s": 8.2
+   "file_bytes": 9336540,
+   "build_s": 8.8
   },
   "LOD1": {
    "file": "art-source/truck/trailer/export/SM_Trailer_LOD1.fbx",
@@ -1388,8 +1388,8 @@
    "tris_total": 24498,
    "tris_before_decimation": 93014,
    "decimate_area_budget_k": 63.72,
-   "file_bytes": 2714844,
-   "build_s": 6.7
+   "file_bytes": 2715116,
+   "build_s": 12.7
   },
   "LOD2": {
    "file": "art-source/truck/trailer/export/SM_Trailer_LOD2.fbx",
@@ -2066,8 +2066,8 @@
    "tris_total": 7849,
    "tris_before_decimation": 73706,
    "decimate_area_budget_k": 3.18,
-   "file_bytes": 1057100,
-   "build_s": 3.9
+   "file_bytes": 1054588,
+   "build_s": 4.2
   }
  },
  "units": "metres",
@@ -2560,7 +2560,7 @@
   "name": "Kamion/TruckExterior (same contract as the tractor; Curtain is a second tinted slot)",
   "uv0 'Atlas'": "unique atlas UV per slot; the 6 wheels share the UVs of WHEEL_1L (right side mirrored)",
   "uv1 'Decal'": "unused (0.002, 0.002) - kept for layout parity with the tractor",
-  "uv2 'Data'": "x = light group id (light_groups), y = emissive mask (1 on lamp lenses)",
+  "uv2 'Data'": "x = light group id (light_groups), y = emissive mask (1 on lamp lenses, -1 on moulded lamp housings)",
   "color 'Col'": "white",
   "textures": "T_Trl_<Slot>_C (RGB albedo sRGB, A roughness), _N (tangent normal, OpenGL +Y), _M (R AO, G dirt mask at full strength, B metallic; Paint/Curtain: B = tint mask)",
   "albedo": "C.rgb; Paint: lerp(1, _PaintColor, M.b) * C.rgb; Curtain: lerp(1, _CurtainColor, M.b) * C.rgb; then lerp(albedo, _DirtColor, saturate(M.g * _Dirt))",
@@ -2713,11 +2713,11 @@
    },
    "Trim": {
     "area_m2": 269.19,
-    "uv_coverage": 0.425,
+    "uv_coverage": 0.564,
     "px_per_m": {
-     "High": 163,
-     "Medium": 81,
-     "Low": 41
+     "High": 188,
+     "Medium": 94,
+     "Low": 47
     }
    },
    "Metal": {
@@ -2731,11 +2731,11 @@
    },
    "Lights": {
     "area_m2": 1.93,
-    "uv_coverage": 0.391,
+    "uv_coverage": 0.596,
     "px_per_m": {
-     "High": 461,
-     "Medium": 230,
-     "Low": 115
+     "High": 569,
+     "Medium": 284,
+     "Low": 142
     }
    }
   },

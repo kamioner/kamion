@@ -227,8 +227,8 @@ def to_game_piece(o, gm):
         emit = gi if sl == "Lights" or grp == "REFLEX" else 0
         if style == "PLATE_FRAME" and p.normal.y >= -0.5:
             emit = 0
+        weight = -1.0 if mn == "lamp_body" else float(bool(emit) and grp != "REFLEX")
         for li in p.loop_indices:
-            weight = -1.0 if mn == "lamp_body" else float(bool(emit) and grp != "REFLEX")
             me.uv_layers["Data"].data[li].uv = (emit, weight)
             me.uv_layers["Decal"].data[li].uv = pack(me.vertices[me.loops[li].vertex_index].co, style) \
                 if pack and sl == "Lights" and A.lens_face(style, p.normal[thin]) \

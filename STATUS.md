@@ -1586,3 +1586,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-ChildItem artifacts/codex-b063-lamps-s25/after -Recurse -Filter '*.png'
 - Krok 14. Porównanie r2 Low odrzuciło zwiększony odstęp wysp z powodu rozmycia tablicy i utrzymującego się nalotu przy taśmie. Przywrócono margines 4 px, dodano rezerwację UV dawnej wyspy uchwytu w Trim i znacznik autorskiej barwy ciemnego korpusu. Wypiek r3 uruchomiony.
 - Następny krok: Get-Content artifacts/codex-b063-lamps-s25/trailer-final-export.log -Tail 16
+- Krok 15. Końcowy wypiek r3 w 575 s, walidacja FBX PASS z 88 984 / 24 498 / 7 849 trójkątami. Średnia różnica RGB atlasu Trim Low względem bazy 8,99 (r1) → 0,08 (r3), przy 28,81 w odrzuconym r2. Zainstalowano końcowy eksport, rusza matryca PC i EditMode.
+- Następny krok: Get-ChildItem artifacts/codex-b063-lamps-s25/after -Recurse -Filter '*.png'
