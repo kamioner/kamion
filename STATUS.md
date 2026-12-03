@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `50d38a12b`. HANDOVER i raporty potwierdzają wcześniejszy przegląd przewozów oraz zakresy #12. Brakuje wyboru pierwszej jazdy przypisanego do obu wariantów. `build12-scope.py --mode scope` rozwiązuje oba zakresy.
 - Następny krok. `Get-Content artifacts/codex-b220-s25/scope-1.json,artifacts/codex-b220-s25/scope-2.json` i porównanie wymaganych scen katalogu przewozów z oboma zakresami.
+
+## codex-b220-s25 · decyzja offline
+
+- Zaktualizowano oba wiersze B-220. Macierz daje 3/13 kandydatów z kompletem regionów w 68 i 5/13 w 81, w obu wariantach 0 zatwierdzonych. Zwykła trasa S8 ma 12/12 kafli. Obejrzano archiwalne pary DW669 High clear i overcast.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
