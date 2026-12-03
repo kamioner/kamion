@@ -1927,3 +1927,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b196-s25
 - Krok 1. Sprawdzono zasady, raport audytu rundy 9, HANDOVER i kod. `build_ortho` pomija bbox oraz wersję ustawień w sygnaturze. Audyt potwierdza zwrot starego zasięgu po przesunięciu bbox o 1 m.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_preflight.py -k ortho` po dodaniu próby regresji na dwóch rastrach.
+- Krok 2. Próba bazowa na dwóch rastrach wykazała 2 błędy: brak przeliczenia po zmianie bbox i akceptację starego formatu znacznika. Zmiany SHA manifestu oraz trybu maski już wymuszały przeliczenie (2 PASS).
+- Następny krok: wdrożyć wersjonowaną sygnaturę i uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_ortho_cache.py`.
