@@ -1565,3 +1565,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Po korekcie błędu składni dwie generacje Win64 zakończyły się `DRIVINGLAB_RESULT: OK`. Porównanie wykazało 0 różnic w 80 plikach oraz 0 nierozwiązanych lokalnych PPtr w scenie, siatkach i prefabach.
 - Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter 'DrivingLabSceneTests|StraightRunAutopilotTests'` w trwającym przebiegu odbioru. Porównać PNG dla obu wariantów High.
+
+- Obejrzano sześć par PNG z visual QA PC High clear/overcast. Statystyki obiektów, trójkątów i szacowanych draw calli są identyczne. EditMode 18/18. Uzupełniono ADR 0195 o sposób zachowania fileID.
+- Następny krok: odebrać trwający XML PlayMode i ponowić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
