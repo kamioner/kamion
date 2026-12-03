@@ -398,13 +398,17 @@ def pts(frame, z, x):
 
 
 # ------------------------------------------------------------------------------------------------ analysis
-def analyse(P, cat, lo, props, ss_win, Q, ss):
-    tract, trail, kp_err, dirn = frames(P)
+def surface_distances(cat):
     ok = (cat == CAT["carriageway"]) | (cat == CAT["apron"])
     cw = cat == CAT["carriageway"]
-    d_in = ndimage.distance_transform_edt(ok) * RES
-    d_out = ndimage.distance_transform_edt(~ok) * RES
-    d_cw_out = ndimage.distance_transform_edt(~cw) * RES   # distance from apron cells to carriageway
+    return (ndimage.distance_transform_edt(ok) * RES,
+            ndimage.distance_transform_edt(~ok) * RES,
+            ndimage.distance_transform_edt(~cw) * RES)
+
+
+def analyse(P, cat, lo, props, ss_win, Q, ss, *, distances=None):
+    tract, trail, kp_err, dirn = frames(P)
+    d_in, d_out, d_cw_out = surface_distances(cat) if distances is None else distances
     ny, nx = cat.shape
 
     def sample(arr, p):
@@ -624,12 +628,13 @@ def _run_verified(out, build, route, segments, meshes, instances, props_file):
     overhead = []
     props = props_near(instances, props_file, lo, hi, zb, overhead)
     summary["props_overhead_skipped"] = overhead
+    distances = surface_distances(cat)
     ring_of = {"G3-A": "bieżeństwa", "G3-B": "putry", "RING-B": "bieżeństwa"}
     for (seg, ln), (ss, Q, w) in lines.items():
         for var in VARIANTS:
             var = f"{ln}-{var}"
             P = load_poses(out / f"swept_{seg}_{var}.csv")
-            res, tracks, body_pts, st, win = analyse(P, cat, lo, props, w, Q, ss)
+            res, tracks, body_pts, st, win = analyse(P, cat, lo, props, w, Q, ss, distances=distances)
             summary["segments"][f"{seg}_{var}"] = res
             # ring window plot
             rname = ring_of[seg]
@@ -666,8 +671,9 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=None)
     ap.add_argument("--revision", default="HEAD", help="Git revision containing the route and world manifest")
     ap.add_argument("--input-root", type=Path, default=REPO, help="directory containing the copied route and segments")
-    ap.add_argument("--world-dir", type=Path, help="directory containing the manifest's GLBs and instance JSONs")
-    ap.add_argument("--props", type=Path, help="path to the prop prototype GLB for that revision")
+    ap.add_argument("--world-dir", type=lambda p: Path(p).resolve(),
+                    help="directory containing the manifest's GLBs and instance JSONs")
+    ap.add_argument("--props", type=lambda p: Path(p).resolve(), help="path to the prop prototype GLB for that revision")
     a = ap.parse_args()
     out = Path(a.out) if a.out else REPO / "artifacts" / "swept" / datetime.now().strftime("%Y%m%d-%H%M%S")
     try:

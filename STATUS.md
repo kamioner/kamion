@@ -1838,3 +1838,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba G3 sprawdza trasę, segmenty, GLB High, instancje i bibliotekę propów względem jednej rewizji Git. Rastr liczy ponownie z zatwierdzonych wejść. Audyt potwierdził zgodność 64/64 GLB i 64/64 plików instancji dla każdego z dwóch eksportów (420461c7c oraz 666a5f973).
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/physics/test_swept_snapshot.py` i uruchomienie obu prób na kopiach wejść.
+
+## codex-b150-s25 · próby odrzucenia i koszt analizy
+
+- Dwie mieszane pary zakończyły się kodem 2 przed klasyfikacją. Test regresji 3/3. Na pierwszej migawce raster poprawnie wyliczono, a transformację odległości przeniesiono poza pętlę wariantów po ustaleniu, że każdy wariant liczył ją z tej samej macierzy.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tests/physics/swept_path_gate3.py --help` i pełna próba dwóch snapshotów z osobnymi katalogami wyjścia.
