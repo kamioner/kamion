@@ -1670,3 +1670,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b031-barrier-s25 · przekrój H
 - Domknięto środnik i dodano drugą półkę ekranu Putry w obrysie 0,188 m, z tym samym materiałem i położeniem szyby. Wymiary blach to WORKING_VALUE.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b031-barrier-s25/audyt.py`.
+
+## codex-b031-barrier-s25 · pomiary offline
+- 109 testów GIS zaliczonych. Bieżące dane C: 364 słupki, 7 280 → 10 920 trójkątów, chunki 1_3, 1_4 i 2_4. Obejrzano Blender clear i overcast, nakładkę GUGiK i trzy przekroje HR.
+- Następny krok: `Get-Content artifacts/codex-b031-barrier-s25/route-obstacles.log`, zapisać wynik audytu tras i skopiować raport do katalogu dowodów.

@@ -176,3 +176,8 @@ removed doubled barrier / wall).
 - Terrain walls 4 instead of 3 (new yard skirt at E 486.1 N -1024.0, 0.317 m), see r5.
 - The generated files of this branch are regenerated on main 700517b22; a later merge of main with generator
   changes needs one more regeneration (`--ours` + `build_world`).
+### B-031 · korekta przekroju słupków pomostowych Putry
+
+Klatka Mapillary 494288258686575 jest referencją dla stylu łączącego przezroczyste panele z ciemnymi słupkami. Siatka z §2 zawierała jedną półkę i odsunięty środnik. Wypełnienie szczeliny i druga półka dają profil H o obrysie 220 × 188 mm (jak przed korektą). Półki mają 16 mm, a środnik 12 mm. To WORKING_VALUE. Szyba i słupki zachowują położenie, rozstaw i materiał.
+
+Porównanie siatek z generatora na danych C dało 364 → 364 słupki i 7 280 → 10 920 trójkątów słupków. Zmiana trafia do chunków 1_3, 1_4 i 2_4. Pozostałe części emitowane przez `build_bridge_extras` na obu odcinkach przeszły porównanie skrótów geometrii. Odbiór importu URP oraz budżetu renderowania w scenie pozostaje po redo.
