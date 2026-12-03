@@ -1659,3 +1659,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runner otrzymał opcję `--max-launch-gear` do porównania na prywatnych definicjach, z zapisem parametru w podsumowaniu i bez możliwości nadpisania goldenów w tym trybie.
 - Następny krok: `dotnet build -c Release tools/physics-runner/PhysicsRunner.sln`, następnie uruchomić scenariusze z limitem 4 i 2.
+
+- Build Release udany. Te same trzy scenariusze (pusty i 40 t) z limitem 4: 6/6 PASS, 65 kontroli. Limit 2: 61/65 kontroli PASS, odtworzono dokładnie cztery regresje opisane przez B-070.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tests/physics/amt_feel.py artifacts/codex-b078-amt-s25` po dodaniu analizy CSV.
