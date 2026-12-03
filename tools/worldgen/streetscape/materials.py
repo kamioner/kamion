@@ -40,6 +40,9 @@ M = {
     "yard_asphalt": {"color": [0.081, 0.08, 0.079], "rough": 0.9, "surface": "asphalt", "texture_set": "asphalt_worn"},
     "yard_gravel": {"color": [0.20, 0.19, 0.17], "rough": 0.95, "surface": "gravel", "texture_set": "gravel_compacted"},
     "path_asphalt": {"color": [0.081, 0.08, 0.079], "rough": 0.9, "surface": "asphalt", "texture_set": "asphalt_worn"},
+    # B-055 / K64-002–004: the runway has no visible repair patches. Linear tint is a WORKING_VALUE.
+    "runway_asphalt": {"color": [0.12, 0.119, 0.116], "rough": 0.88, "surface": "asphalt",
+                       "texture_set": "asphalt_sma_fresh"},
     "cycle_red": {"color": [0.20, 0.06, 0.05], "rough": 0.88, "surface": "asphalt", "texture_set": "paving_red"},
     # ADR 0188 (updated M65): asphalt surfaces of cycle tracks (DDR). Set `asphalt_tint` = the asphalt_worn scan as a
     # neutral modulation map (engine albedo = 2 x colour x map): the normal, roughness, cracks and grime are those of

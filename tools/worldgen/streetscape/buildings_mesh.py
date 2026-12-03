@@ -341,7 +341,7 @@ def wood_paint(key):
 def house_roof_material(building, default):
     """Opt-in roof colour for a sourced building with a pitched roof; preserve the rule palette otherwise."""
     material = building.get("ovr", {}).get("roof_material", default)
-    if material not in ROOF_OVERRIDES:
+    if material not in ROOF_OVERRIDES and not (building.get("typ") == "hall" and material == "roof_membrane"):
         raise ValueError(f"building {building['id']}: unsupported roof_material {material!r}")
     return material
 HOUSE_NEAR_M = 40.0
@@ -2217,6 +2217,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             near = [blds[j]["poly"] for j in btree.query(poly.buffer(0.6)) if blds[j] is not b]
             shp = rshape or (None if p.get("roof_type_lod2") else ("gable" if poly.area >= 36 else "mono"))
             roof = RF.plan(poly, p, h, zref, lambda salt: FK.hfloat(key, salt), near, False, shape=shp)
+        elif typ == "hall" and b["ovr"].get("roof_shape") in ("gable", "mono", "hip") and not front:
+            near = [blds[j]["poly"] for j in btree.query(poly.buffer(0.6)) if blds[j] is not b]
+            roof = RF.plan(poly, p, h, zref, lambda salt: FK.hfloat(key, salt), near, shape=rshape, max_area=poly.area)
         elif typ in ("block", "office") and rshape in ("gable", "hip", "mono") and not front and not facades:
             near = [blds[j]["poly"] for j in btree.query(poly.buffer(0.6)) if blds[j] is not b]
             roof = RF.plan(poly, p, h, zref, lambda salt: FK.hfloat(key, salt), near, False, shape=rshape,
@@ -2686,7 +2689,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                         wall_top_fill(acc, "buildings_low", wall, a, d, prof, lambda u, zt=zt: zt, u_acc, zref)
                     cols = []
                 elif pitched:
-                    aw = (None if rural_shed else
+                    aw = (None if rural_shed or typ == "hall" else
                           attic_window(prof, zt, zref, zbase, sh, storeys, f"{key}:{ei}",
                                        small_town=st_mode, joinery=st_joinery, wooden=False))
                     base_z = lambda u, zt=zt: zt
