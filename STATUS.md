@@ -1528,3 +1528,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b020b-island-s25
 - Krok 1. Audyt ADR 0160/0172 i B-020/B-022 potwierdza kostkę oraz istniejące mocowanie tablicy. Otwarte są jezdnie i obrys, latarnie Y, D-3/D-6 i obniżenia.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b020b-island-s25/survey.py before
+
+- Krok 2. Na nakładce WMS azyl jest krótszy od dotychczasowego obrysu, a przy południowej części ma przesunięcie na wschód. Wyznaczono położenie przejść i rozpoznano pierwsze trzy słupy Y po południowej stronie jezdni pod wiaduktem.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b020b-island-s25/survey.py after
