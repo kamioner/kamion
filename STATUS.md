@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Blender 4.2.16 przyjął eksport i kopię z `EYE_POINT_LOD1` przesuniętym o +25 mm w FBX i w manifeście. Oba `CHECK PASS`, kod 0. Fixture zachowuje rozmiar i pozostałe właściwości FBX.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py -- --manifest artifacts/codex-b179-s25/fixture/cab_interior_manifest.json` po dodaniu kontroli względem LOD0.
+
+## codex-b179-s25 · walidator między LOD
+
+- Audyt zachował kontrolę każdej pary FBX–manifest i porównuje pozycje kotwic LOD1/LOD2 z LOD0, z tolerancją 1 mm na oś. Eksport 8/8 zgodny, fixture +25,000095 mm odrzucony wyłącznie między LOD, brak deklaracji H_POINT w LOD2 również odrzucony. GIS 77/77.
+- Następny krok. `Get-Content artifacts/codex-b179-s25/after-clean.log,artifacts/codex-b179-s25/after-shifted.log` i przygotowanie dowodów PNG oraz raportu dla lidera.
