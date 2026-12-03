@@ -1566,3 +1566,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/exterior/a6_export.py -- --no-renders
 - Krok 4. GIS 76/76 przez wgpy.cmd, fotometria CPU przed zmianą shadera 187/187. Obejrzano cztery referencyjne kadry High z wcześniejszych odbiorów. Prostokąt przeciwległego okna widoczny w clear i overcast. Dwie próby startu Unity utknęły przy początkowym odświeżaniu i rozwiązywaniu pakietów.
 - Następny krok: dotnet test tools/lamp-check --no-restore
+- Krok 5. Wypiek naczepy ukończony w 597 s. Walidator FBX PASS. Trójkąty LOD0 88 996 → 88 984, LOD1 24 499 → 24 498, LOD2 7 850 → 7 849. Zweryfikowany zestaw pakietów Unity jest uzupełniany w lokalnej Library po trzech blokadach UPM.
+- Następny krok: pwsh artifacts/codex-b063-lamps-s25/unity-qa.ps1 -Stage before
