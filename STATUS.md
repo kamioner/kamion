@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kod, HANDOVER i raporty potwierdzają obsługę przewozów w GPS. Instrukcja PC w bazie `0d7d0e871` pomija wybór przewozu i przyczyny braku oferty.
 - Następny krok. `git diff -- docs/owner/JAK-GRAC-PC.md` po uzupełnieniu sekcji o jeździe ciągłej i obsłudze mapy.
+
+## codex-b159-s25 · instrukcja
+
+- Dodano odsyłacz w §1.4 i instrukcję w §2.7: pełna mapa, wybór celu, warunki widoczności i reakcja na przerwany przewóz. Dostępność w #12 oznaczono jako `UNVERIFIED`.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz próba syntetyczna .NET.
