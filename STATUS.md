@@ -1967,9 +1967,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b229-s25 · rozpoznanie
 
 - Baza `50d38a12b`. B-229 pozostaje otwarte: kolektor pomija cały katalog Unity w trybie `-NoCrashes`; HANDOVER opisuje wcześniejsze zbieranie WER, a raporty nie potwierdzają zachowania tekstu bez DMP.
-- Następny krok. `pwsh -NoProfile -File artifacts/codex-b229-s25/proba.ps1` po przygotowaniu trzech syntetycznych przypadków i zachowaniu skryptu bazowego.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b229-s25/proba.py przed` po przygotowaniu trzech syntetycznych przypadków i zachowaniu skryptu bazowego.
 
 ## codex-b229-s25 · implementacja
 
 - Syntetyczna baza: 1/1/1 plik w ZIP-ach z tekstem i DMP, tylko z DMP oraz bez artefaktów. Kolektor zachowuje teraz tekst z raportów Unity i odnotowuje pominięcia. Skrót i instrukcja opisują ten tryb.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist`, potem próba ZIP i cztery testy GIS.
+
+## codex-b229-s25 · odbiór ZIP offline
+
+- Windows PowerShell i testy dystrybucji 88/88. Rozmiary zestawów plików w trzech ZIP-ach `-NoCrashes` przed → po: 1 → 3, 1 → 1, 1 → 1. Tekst raportu jest zanonimizowany, a pominięty DMP i brak źródeł mają osobne wpisy. Obejrzano PNG przed i po. Uzupełniono oba wiersze backlogu.
+- Następny krok. `Get-Content artifacts/codex-b229-s25/pytest-budzety.txt -Tail 10` po zakończeniu biegu, a następnie publikacja WYNIKI.md.
