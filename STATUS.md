@@ -1928,3 +1928,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - HANDOVER i raport `codex-wave22-prep-s25` potwierdzają 17 arkuszy RGB z 2024 i jeden z 2022. Dotychczasowy dowód obejmuje inwentarz i obwiednie, pomiar masek i osi pozostaje otwarty.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/dw676_ortho_year_seam.py --help` po przygotowaniu audytu tylko do odczytu.
+
+## codex-b208-s25 · narzędzie pomiarowe
+
+- Dodano audyt masek ORTO z kontrolą SHA-256, obu osi, strefy wspólnego pokrycia i wyjść do porównania offline. Próba odczytu potwierdziła deklarację `all_valid` arkuszy oraz nakładkę obwiedni 2022/2024.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/dw676_ortho_year_seam.py --pilot C:/Users/matma/Documents/Claude/kamion/artifacts/codex-road-dw-local-s25/korytarze-pomiar.json --out artifacts/codex-b208-s25`
