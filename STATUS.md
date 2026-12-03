@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-158 jest otwarte. Weryfikacja kodu, HANDOVER i raportów etapów potwierdziła 13 szkiców, 0 odebranych ofert i brak bramki katalogu. Graf streamingu zawiera obecne kafle, a część szkiców etapów 3–6 wskazuje definicje przyszłych kafli.
 - Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~CargoCatalog` po dodaniu walidatora w edytorze i prób z fixture.
+
+## codex-b158-s25 · walidator i fixture
+
+- Dodano bramkę Unity przed buildem oraz współdzielone źródło walidacji w runnerze .NET. Pierwsza próba celowana 5/5, katalog 13 definicji, 0 błędów, 116 jawnych braków pomiaru lub grafu.
+- Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj -p:NuGetAudit=false` i cztery testy GIS przez `wgpy.cmd`.
