@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import importlib.util
 import io
@@ -14,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
-from test_export_odbl_derivative import assets
+from test_export_odbl_derivative import GRAPH_PATH, MAP_PATH, NAV, assets
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -149,8 +150,11 @@ def test_pix_dll_marks_dev_even_without_flag(tmp_path):
         pw.plan_package(b)
 
 
-def test_dirty_refused_unless_allowed(tmp_path):
+@pytest.mark.parametrize("recorded", [False, True])
+def test_dirty_refused_unless_allowed(tmp_path, recorded):
     b = make_build(tmp_path, name=f"kamion-0.1.0-{SHA}-dirty-regions", build_json={})
+    if recorded:
+        pw.postbuild.write_build_id(b, pw.postbuild.data_manifest(b), f"{SHA}-dirty")
     assert pw.main([str(b), "--out-dir", str(tmp_path / "d")]) == 2
     assert pw.main([str(b), "--out-dir", str(tmp_path / "d"), "--allow-dirty"]) == 0
     assert (tmp_path / "d" / f"{zname(b, '-regions-dirty')}.zip").is_file()
@@ -463,3 +467,179 @@ def test_hidden_offer(tmp_path, assets):
     pw.postbuild.write_build_id(build, entries, SHA)
     with pytest.raises(ValueError, match="OpenStreetMap section"):
         pw.navigation_offer(pw.plan_package(build))
+
+
+def _build12_fixture(root, stage, assets):
+    queues = ["artifacts/regen-wave-18-s25/queue-full.csv"]
+    queues += [f"Data/Plans/d67-etap{number}/queue.csv" for number in range(1, stage + 1)]
+    regions = []
+    for queue in queues:
+        with (REPO / queue).open(encoding="utf-8-sig", newline="") as stream:
+            regions.extend(row["tile"] for row in csv.DictReader(stream))
+    assert len(regions) == len(set(regions)) == {1: 68, 2: 81}[stage]
+
+    region_scenes = []
+    for region in regions:
+        name = "WorldC" if region == "bialystok-industrial-c" else f"World_{region}"
+        region_scenes.extend(f"Assets/_Generated/World/{region}/{name}{suffix}.unity"
+                             for suffix in ("", "_High", "_Tile", "_High_Tile"))
+    assert len(set(region_scenes)) == {1: 272, 2: 324}[stage]
+    scenes = pw._base_scenes() + region_scenes
+    root.mkdir()
+    log = root / "unity-build.log"
+    log.write_text(f"[BUILD] Windows x64 → C:/player/Kamion.exe (development=False, worldHigh=True) "
+                   f"scenes=[{', '.join(scenes)}]\n", encoding="utf-8")
+    stage1_file = REPO / "Data/build_regions.d67-etap1.json"
+    stage1_tokens = json.loads(stage1_file.read_text(encoding="utf-8-sig"))["regions"]
+    meta = {"version": "0.1.0", "sha": SHA, "log": str(log), "worldHigh": True, "development": False,
+            "regions": ",".join(stage1_tokens) if stage == 2 else "",
+            "regionsFile": str(REPO / f"Data/build_regions.d67-etap{stage}.json")}
+    build = make_build(root, build_json=meta)
+    (build / "Kamion_Data/data.unity3d").write_text("\n".join(scenes), encoding="utf-8", newline="\n")
+    source, inputs = assets
+    snapshot = build / pw.postbuild.ODBL_ASSETS
+    snapshot_assets = snapshot / "Assets"
+    shutil.copytree(source, snapshot_assets, ignore=shutil.ignore_patterns("tile*.bytes*"))
+    for region in regions:
+        (snapshot_assets / NAV / f"{region}.bytes").write_bytes(inputs[MAP_PATH])
+        (snapshot_assets / NAV / f"{region}_route.bytes").write_bytes(inputs[GRAPH_PATH])
+    attr = snapshot_assets / pw.ABOUT_RESOURCES.relative_to(REPO / "game/Assets") / "About/attributions.txt"
+    attr.parent.mkdir(parents=True)
+    attr.write_text(f"== OpenStreetMap\n{pw.odbl.ATTRIBUTION}\n{pw.odbl.LICENSE_URL}\n{pw.ODBL_ZIP}\n"
+                    f"\n== GUGiK\n{pw.odbl.BDOT_ATTRIBUTION}\n", encoding="utf-8")
+    pb = pw.postbuild
+    stamp = pb.content_sha256(pb.data_manifest(build))
+    (snapshot / pb.ODBL_PLAYER_HASH).write_text(stamp, encoding="ascii")
+    assert pb.main([str(build), "--git-sha", SHA, "--log", str(log)]) == 0
+    identity = pb.read_build_id(build)
+    meta.update({key: identity[key] for key in ("contentHash", "contentSha256", "contentFiles", "contentBytes")})
+    meta["regionIds"] = pb.regions_from_log(log.read_text(encoding="utf-8"))
+    assert set(meta["regionIds"]) == set(regions)
+    (build / "build.json").write_text(json.dumps(meta), encoding="utf-8-sig")
+    return build, regions
+
+
+def _unpack_build12(build, regions, out):
+    assert pw.main([str(build), "--out-dir", str(out), "--dry-run"]) == 0
+    assert not out.exists()
+    assert pw.main([str(build), "--out-dir", str(out)]) == 0
+    zip_path, = out.glob("*.zip")
+    zip_sha = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+    assert zip_path.with_suffix(".zip.sha256").read_text(encoding="ascii") == f"{zip_sha}  {zip_path.name}\n"
+    manifest = json.loads(zip_path.with_suffix(".json").read_text(encoding="utf-8"))
+    assert manifest["zip"] == zip_path.name and manifest["zipSha256"] == zip_sha
+    assert manifest["zipBytes"] == zip_path.stat().st_size
+    with zipfile.ZipFile(zip_path) as package:
+        assert package.testzip() is None
+        package.extractall(out / "unpacked")
+
+    unpacked = out / "unpacked" / zip_path.stem
+    identity = json.loads((unpacked / "build-id.json").read_text(encoding="utf-8"))
+    assert identity == pw.postbuild.read_build_id(build)
+    meta = json.loads((build / "build.json").read_text(encoding="utf-8-sig"))
+    assert meta["sha"] == manifest["sha"] == identity["gitSha"]
+    assert meta["contentHash"] == manifest["contentHash"] == identity["contentHash"]
+    assert zip_path.stem == f"kamion-{meta['version']}-{meta['sha']}-regions-{meta['contentHash']}-win64"
+    data_manifest = (build / "Kamion_Data.sha256").read_bytes()
+    assert hashlib.sha256(data_manifest).hexdigest() == meta["contentSha256"] == identity["contentSha256"]
+    assert pw.postbuild.main([str(unpacked), "--check"]) == 0
+    assert not (unpacked / "odbl-assets").exists()
+    assert not (unpacked / "build.json").exists()
+
+    payload = {path.relative_to(unpacked).as_posix(): path.read_bytes()
+               for path in unpacked.rglob("*") if path.is_file() and path.name != "SHA256SUMS.txt"}
+    hashes = {name: hashlib.sha256(data).hexdigest() for name, data in payload.items()}
+    sums = (unpacked / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines()
+    assert sorted(sums) == sorted(f"{digest}  {name}" for name, digest in hashes.items())
+    assert manifest["files"] == len(payload)
+    assert sorted((row["path"], row["bytes"], row["sha256"]) for row in manifest["entries"]) == sorted(
+        (name, len(data), hashes[name]) for name, data in payload.items())
+    assert manifest["payloadBytes"] == sum(map(len, payload.values()))
+    assert {name for name in payload if name.startswith("Kamion-") and name.endswith(".cmd")} == {
+        "Kamion-okno.cmd", "Kamion-d3d12.cmd", "Kamion-korytarz.cmd", "Kamion-korytarz-d3d12.cmd",
+        *(f"Kamion-{region}.cmd" for region in regions),
+    }
+    for region in regions:
+        assert f'Kamion.exe" -scene {region} %*' in payload[f"Kamion-{region}.cmd"].decode("ascii")
+    assert pw.ODBL_ZIP in payload["THIRD_PARTY_NOTICES.txt"].decode("utf-8-sig")
+    with zipfile.ZipFile(unpacked / pw.ODBL_ZIP) as offer:
+        assert offer.testzip() is None
+        export = json.loads(offer.read("manifest.json"))
+        for kind, suffix in (("KNAV", ""), ("KRTG", "_route")):
+            assert {row["path"] for row in export["files"] if row["format"] == kind} == {
+                f"Assets/{NAV.as_posix()}/{region}{suffix}.bytes" for region in regions
+            }
+        snapshot_assets = build / pw.postbuild.ODBL_ASSETS
+        for row in export["files"]:
+            data = offer.read(row["path"])
+            assert len(data) == row["size"]
+            assert hashlib.sha256(data).hexdigest() == row["sha256"]
+            source = (snapshot_assets / row["path"]).read_bytes()
+            if row["format"] == "KNAV":
+                assert hashlib.sha256(source).hexdigest() == row["input_sha256"]
+            else:
+                assert data == source
+    return identity["contentSha256"], hashes[pw.ODBL_ZIP], zip_sha
+
+
+def test_build12_packages_and_cross_rejects_odbl(tmp_path, assets, capsys, record_property):
+    builds = {}
+    hashes = {}
+    for stage, foreign in ((1, "dw678-01"), (2, "outside-build12")):
+        build, regions = _build12_fixture(tmp_path / f"etap{stage}", stage, assets)
+        builds[stage] = build
+        (build / f"Kamion-{foreign}.cmd").write_bytes(_launcher(foreign))
+        hashes[stage] = _unpack_build12(build, regions, tmp_path / f"dist{stage}")
+        for key, value in zip(("contentSha256", "odblZipSha256", "zipSha256"), hashes[stage]):
+            record_property(f"etap{stage}.{key}", value)
+
+    assert (builds[1] / "Kamion.exe").read_bytes() == (builds[2] / "Kamion.exe").read_bytes()
+    assert all(first != second for first, second in zip(hashes[1], hashes[2]))
+    review_path = tmp_path / "synthetic-review.json"
+    for stage, other in ((1, 2), (2, 1)):
+        build = builds[stage]
+        content_sha, offer_sha, _ = hashes[stage]
+        foreign_content, foreign_offer, _ = hashes[other]
+        review = {"contentSha256": content_sha, "odblZipSha256": offer_sha, "mixedDataReviewed": True,
+                  "derivativeScopeReviewed": True, "freeUnrestrictedAccess": True}
+        args = [str(build), "--release", "--odbl-review", str(review_path), "--dry-run"]
+        review_path.write_text(json.dumps(review), encoding="utf-8")
+        assert pw.main(args) == 0
+        for patch in ({"contentSha256": foreign_content}, {"odblZipSha256": foreign_offer},
+                      {"contentSha256": foreign_content, "odblZipSha256": foreign_offer}):
+            review_path.write_text(json.dumps({**review, **patch}), encoding="utf-8")
+            capsys.readouterr()
+            assert pw.main(args) == 3
+            assert "review does not confirm all conditions for this build and ZIP" in capsys.readouterr().err
+
+    snapshot_name = pw.postbuild.ODBL_ASSETS
+    first, second = (builds[stage] / snapshot_name for stage in (1, 2))
+    parked = tmp_path / "parked-snapshot"
+    first.rename(parked)
+    second.rename(first)
+    parked.rename(second)
+    for build in builds.values():
+        capsys.readouterr()
+        assert pw.main([str(build), "--dry-run"]) == 2
+        assert "no ODbL Assets snapshot bound" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(("filename", "key", "value"), [
+    ("build.json", "contentSha256", "0" * 64),
+    ("build.json", "contentHash", "0" * 12),
+    ("build-id.json", "contentHash", "0" * 12),
+    ("build-id.json", "gitSha", "0" * 10),
+])
+def test_package_rejects_conflicting_build_metadata(tmp_path, capsys, filename, key, value):
+    build = make_build(tmp_path)
+    identity = pw.postbuild.write_build_id(build, pw.postbuild.data_manifest(build), SHA)
+    meta = {"version": "0.1.0", "sha": SHA, "contentSha256": identity["contentSha256"],
+            "contentHash": identity["contentHash"]}
+    (build / "build.json").write_text(json.dumps(meta), encoding="utf-8")
+    path = build / filename
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    path.write_text(json.dumps({**doc, key: value}), encoding="utf-8")
+    out = tmp_path / "dist"
+    assert pw.main([str(build), "--out-dir", str(out)]) == 2
+    assert f"{filename}: {key}" in capsys.readouterr().err
+    assert not out.exists()

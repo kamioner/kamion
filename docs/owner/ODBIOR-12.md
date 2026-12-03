@@ -29,3 +29,26 @@ Przy każdym kroku zapisz `OK` albo `BŁĄD`. Przy błędzie opisz miejsce, kier
 | 34 przebiegi porównawcze #11 i dodatkowe przejazdy #12. Podać sprzęt, klasyfikację i liczbę PASS/FAIL/INVALID. | `UNVERIFIED` |
 
 Procedura integracji, komendy i warunki pomiaru są w [planie buildu #12](BUILD-12.md).
+
+## Próba offline · spójność paczki
+
+Próba używa dwóch syntetycznych buildów Win64 z tą samą rewizją i identycznym `Kamion.exe`. Listy regionów pochodzą z kolejek bazowej, DW669/S8/DW671 i DW678. Plik `Kamion_Data/data.unity3d` zawiera sztuczną treść, a migawka nawigacji po jednej parze KNAV v2 i KRTG v2 na region.
+
+| Pozycja | Wariant 68 kafli | Wariant 81 kafli |
+|---|---|---|
+| Zakres z plików konfiguracji `scripts/build12-scope.py --mode scope` | `OK`, 68 | `OK`, 81 |
+| Sucha próba, pakowanie i rozpakowanie | `OK`, zgodne SHA ZIP, `SHA256SUMS.txt`, manifest paczki i dane na dysku | `OK`, te same kontrole |
+| `build.json` → `build-id.json` w ZIP, ponowne liczenie hasha rozpakowanych danych | `OK`, dane `81509d8274c3` | `OK`, dane `dd5941621468` |
+| Skróty startowe zgodne z syntetycznym logiem scen | `OK`, 68 skrótów regionów, 272 sceny regionów, odrzucony skrót `dw678-01` | `OK`, 81 skrótów regionów, 324 sceny regionów, odrzucony skrót spoza zakresu |
+| Oferta w rozpakowanej paczce, pliki i sumy z manifestu oferty | `OK`, 68 par KNAV/KRTG i wzmianka w notices | `OK`, 81 par KNAV/KRTG i wzmianka w notices |
+| Podmiana migawki ODbL i testowe potwierdzenie odbioru z drugiej paczki | `OK`, migawka odrzucona kodem 2, obcy hash treści lub oferty kodem 3 | `OK`, te same kontrole |
+
+Przed poprawką paker akceptował cztery rozbieżności `build.json` lub `build-id.json`. Po poprawce wszystkie cztery próby kończą się kodem 2 bez utworzenia paczki. Argument `--sha` musi się zgadzać z rewizją zapisaną w `build-id.json`, jeśli plik ją podaje.
+
+Polecenie weryfikacji offline z katalogu repozytorium:
+
+```powershell
+& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/dist/test_package_windows.py
+```
+
+Wyniki odnoszą się do syntetycznej próby. Odbiór rzeczywistego playera i jego oferty ODbL jest `UNVERIFIED`. Dla wybranego wariantu lider sprawdza log scen, zgodność sum po rozpakowaniu, starty i ekran **Informacje → OpenStreetMap**. Pełne hashe z próby są w `artifacts/codex-pack12-s25/pack12-after.xml`.

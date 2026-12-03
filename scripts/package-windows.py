@@ -351,9 +351,17 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
     elif recorded.get("contentSha256") != current["contentSha256"]:
         raise PackageError(f"{postbuild.DATA_DIR}/ changed after the build: {postbuild.BUILD_ID} says "
                            f"{recorded.get('contentHash')}, the folder hashes to {current['contentHash']} - rebuild")
+    elif recorded["contentHash"] != current["contentHash"]:
+        raise PackageError(f"{postbuild.BUILD_ID}: contentHash does not match {postbuild.DATA_DIR}/")
+    elif recorded.get("gitSha") and recorded["gitSha"] not in (s, f"{s}-dirty" if dirty else s):
+        raise PackageError(f"{postbuild.BUILD_ID}: gitSha does not match the package revision")
+    info = read_build_json(build_dir)
+    for key in ("contentHash", "contentSha256"):
+        if key in info and info[key] != current[key]:
+            raise PackageError(f"build.json: {key} does not match {postbuild.DATA_DIR}/")
     plan.content = current["contentHash"]
     plan.recorded_id = recorded
-    scenes = build_scenes(build_dir, read_build_json(build_dir), plan.warnings)
+    scenes = build_scenes(build_dir, info, plan.warnings)
 
     for p in sorted(build_dir.rglob("*")):
         rel = p.relative_to(build_dir)
@@ -575,7 +583,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("build_dir", type=Path, help="folder with Kamion.exe (artifacts/win/kamion-<ver>-<sha>...)")
     ap.add_argument("--out-dir", type=Path, default=REPO / "artifacts/dist")
     ap.add_argument("--version", help="override version (default: build.json / folder name / ProjectSettings)")
-    ap.add_argument("--sha", help="override git sha (default: build.json / folder name)")
+    ap.add_argument("--sha", help="override git sha (must agree with build-id.json when it records a revision)")
     ap.add_argument("--allow-dev", action="store_true", help="pack a Development build (testers only)")
     ap.add_argument("--allow-dirty", action="store_true", help="pack a build from a dirty checkout (testers only)")
     ap.add_argument("--release", action="store_true", help="public release: fail on dev/dirty and on open licence blockers")
