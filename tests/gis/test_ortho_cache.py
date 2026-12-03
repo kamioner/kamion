@@ -11,7 +11,7 @@ import build_region
 import sources
 
 
-@pytest.mark.parametrize("change", ["bbox", "manifest_sha", "mask", "legacy_stamp"])
+@pytest.mark.parametrize("change", ["bbox", "manifest_sha", "mask", "version", "legacy_stamp"])
 def test_ortho_cache_follows_request_and_reuses_identical_result(tmp_path, monkeypatch, change):
     rasters = []
     for left, color in [(20, (60, 110, 150)), (22, (150, 100, 50))]:
@@ -52,6 +52,8 @@ def test_ortho_cache_follows_request_and_reuses_identical_result(tmp_path, monke
         manifest.write_text(json.dumps({"files": rasters, "revision": 2}), encoding="utf-8")
     elif change == "mask":
         audit = True
+    elif change == "version":
+        monkeypatch.setattr(build_region, "ORTHO_CACHE_VERSION", build_region.ORTHO_CACHE_VERSION + 1)
     elif change == "legacy_stamp":
         stamp_copy.write_text(sources.sha256_of(manifest), encoding="utf-8")
     stamp.write_bytes(stamp_copy.read_bytes())

@@ -1929,3 +1929,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_preflight.py -k ortho` po dodaniu próby regresji na dwóch rastrach.
 - Krok 2. Próba bazowa na dwóch rastrach wykazała 2 błędy: brak przeliczenia po zmianie bbox i akceptację starego formatu znacznika. Zmiany SHA manifestu oraz trybu maski już wymuszały przeliczenie (2 PASS).
 - Następny krok: wdrożyć wersjonowaną sygnaturę i uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_ortho_cache.py`.
+- Krok 3. Cache ORTO zapisuje wersjonowaną sygnaturę i publikuje znacznik po gotowym TIFF. Pytest: 94 PASS, w tym 5 prób cache, testy preflight oraz wszystkie cztery wskazane zestawy budżetowe.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b196-s25/render-proby.py` po przygotowaniu odczytu GeoTIFF z obu przebiegów.
