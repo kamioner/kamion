@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
+
+## codex-b150-s25 · rozpoznanie
+
+- Raport fizyki porównał dwie trasy na jednym rastrze i wykazał rozjazd SHA GLB. W kodzie próby G3 brak bramki pochodzenia przed obliczeniami. Archiwum `budget-w7-s24` i bieżący eksport zawierają fragmenty C o skrótach znalezionych w manifestach Git.
+- Następny krok. `git show 420461c7c:Data/Regions/bialystok-industrial-c/generated/world_manifest.json` i porównanie pełnych list SHA przed podłączeniem bramki do G3.
