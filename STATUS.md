@@ -1931,3 +1931,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: wdrożyć wersjonowaną sygnaturę i uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_ortho_cache.py`.
 - Krok 3. Cache ORTO zapisuje wersjonowaną sygnaturę i publikuje znacznik po gotowym TIFF. Pytest: 94 PASS, w tym 5 prób cache, testy preflight oraz wszystkie cztery wskazane zestawy budżetowe.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b196-s25/render-proby.py` po przygotowaniu odczytu GeoTIFF z obu przebiegów.
+- Krok 4. Zamknięto B-196 w obu tabelach backlogu. Obejrzano PNG rastrów: przy żądanym bbox [21, 28, 23, 30] statyczny niebieski wycinek zastąpiła mozaika obu źródeł. Oba wyniki mają 8 × 8 px. Raport i dowody: `artifacts/codex-b196-s25/WYNIKI.md`.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b196-s25`. Po zatwierdzeniu wariantu fali 24 odświeżyć ORTO dla `dw670-07`, `dw670-08` i `dw670-09` przy ich planowej generacji.
