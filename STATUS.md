@@ -1674,3 +1674,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b031-barrier-s25 · pomiary offline
 - 109 testów GIS zaliczonych. Bieżące dane C: 364 słupki, 7 280 → 10 920 trójkątów, chunki 1_3, 1_4 i 2_4. Obejrzano Blender clear i overcast, nakładkę GUGiK i trzy przekroje HR.
 - Następny krok: `Get-Content artifacts/codex-b031-barrier-s25/route-obstacles.log`, zapisać wynik audytu tras i skopiować raport do katalogu dowodów.
+
+## codex-b031-barrier-s25 · przekazanie
+- Audyt istniejących eksportów C: 0 przeszkód na czterech trasach. Kapa pozostaje 1,00 m. Odczyt HR wykazał przesunięcie południowej krawędzi pomostu, które wymaga wspólnej oceny osi drogi i szerokości.
+- Następny krok dla lidera: `pwsh -File artifacts/codex-b031-barrier-s25/kontrola-lidera.ps1 -Phase before`, a po fali 20 i scaleniu `pwsh -File artifacts/codex-b031-barrier-s25/kontrola-lidera.ps1 -Phase after`.
