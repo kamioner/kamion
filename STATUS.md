@@ -1730,3 +1730,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-042 zakończony. Bramki GIS, wyposażenie, Fab i nawierzchnie: 164/164. Obejrzano pięć par P11 oraz przystanek przed/po w Blenderze clear i overcast. Review niezależny potwierdził czytelność D-15. Osiem pozycji P12-072 jest poza kaflem, sześć punktów OSM w Dojlidach wymaga pomiaru profilu i oznakowania.
 - Następny krok lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b042-dojlidy-s25/UNITY-QA.md`. Redo regionu `bialystok-dojlidy`, bezpośrednia zmiana `5_1`.
+
+### codex-b028-trees-s25 — rozpoznanie
+- Baza 4bcdeaf8d zawiera B-010 i B-019. D68 ustanawia lato, a daty 5 XI–20 IV są propozycją R5.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b028-trees-s25/audit.py`.
