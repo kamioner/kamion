@@ -1712,3 +1712,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przebieg dla lidera zaplanowany na 40 wywołań Visual QA. `-Plan` potwierdził 18 stanów na tier w dusk oraz po dwie klatki stanów High w clear i overcast. Próbka kontrolna czerwieni skryptu ROI dała Y=0,212600.
 - Następny krok: `git diff --check f34f666c8..HEAD`
+
+- Krok 5. Sprawdzono diff i przygotowano raport z dowodami Blender/CPU oraz instrukcję pomiaru PNG. Unity i player nie były uruchamiane. Kafle do redo: brak.
+- Następny krok lidera po fali 20: `pwsh -NoProfile -File tools/lamp-check/b067-unity.ps1 -OutputDir 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b067-lights-s25/unity'`
