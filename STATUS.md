@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
+
+## codex-b138-s25
+
+- Krok 1. Przejrzano backlog, plany, HANDOVER i raporty. Istnieją bramka maski ORTO, próba czerni i 13 wyników fali 20. Nie ma kompletu 23 wyników etapu 3.
+- Następny krok `git grep -n ortho_mask_coverage` i odtworzenie pomiaru dla obu etapów z przypiętych plików.
