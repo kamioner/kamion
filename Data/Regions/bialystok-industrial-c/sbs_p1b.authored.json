@@ -1,0 +1,417 @@
+{
+  "schema": "kamion/sbs-p1b/1",
+  "pairs": [
+    {
+      "id": "P1B-003",
+      "camera": {
+        "id": "p1b-003",
+        "kind": "photo_match",
+        "seat": "file",
+        "type": "persp",
+        "pos": [
+          976.905,
+          -934.651,
+          139.7366
+        ],
+        "look_at": [
+          943.0209,
+          -913.4722,
+          141.5594
+        ],
+        "fov_deg": 46.69213,
+        "segment": "P1B",
+        "pose_confidence": "C",
+        "pose_reason": "B-007: KartaView, powierzchnia jezdni GLB i punkt zbiegu",
+        "note": "Fotografia historyczna do geometrii. Wysokość referencji i pole widzenia WORKING_VALUE."
+      },
+      "reference": {
+        "photo": "research/mistral/p1-route-photos-2/files/P1B-003.jpg",
+        "source_id": "993061046",
+        "page_url": "https://api.kartaview.org/2.0/photo/?id=993061046",
+        "author": "gpsmapper999",
+        "license": "CC BY-SA 4.0",
+        "captured_at": "2019-08-25",
+        "width": 1280,
+        "height": 720,
+        "sha256": "f89aba92e34c24d890d4c3b5821789eb618c38df519d219eada3be977453c6d8",
+        "epoch": "geometry_only_historical",
+        "lat": 53.149631,
+        "lon": 23.17361,
+        "heading_grid_deg": 298.128,
+        "camera": "p1b-003",
+        "segment": "P1B"
+      },
+      "calibration": {
+        "nearest_adr0246_pose": "sbs-g3-a-309664504075286",
+        "distance_to_nearest_adr0246_pose_m": 454.72,
+        "reference_eye_height_status": "WORKING_VALUE",
+        "driver_eye_height_m": 2.5,
+        "reference_eye_height_m": 0.8,
+        "reference_eye_height_basis": "skala z szerokości pasa z grafu",
+        "road_surface_u_m": 138.9366,
+        "road_grade": 0.02164,
+        "road_tangent_grid_deg": 299.17,
+        "osm_way": 560802661,
+        "gps_shift_m": 3.5,
+        "reprojection_error_px": 11.0,
+        "baseline_error_px": 43.1,
+        "error_basis": "odległość punktu zbiegu kierunku drogi od osobnego odczytu na zdjęciu 960×540"
+      },
+      "authored_overrides": {
+        "tangent": 299.17,
+        "way": 560802661,
+        "vp": [
+          449,
+          285
+        ],
+        "check": [
+          460,
+          286
+        ],
+        "lane_y": 340,
+        "lane_x": [
+          327,
+          543
+        ],
+        "lane_m": 3.3333333333333335,
+        "en": [
+          976.905,
+          -934.651
+        ],
+        "hfov_deg": 75,
+        "fov_status": "WORKING_VALUE"
+      }
+    },
+    {
+      "id": "P1B-007",
+      "camera": {
+        "id": "p1b-007",
+        "kind": "photo_match",
+        "seat": "file",
+        "type": "persp",
+        "pos": [
+          -690.8594,
+          622.8033,
+          144.4763
+        ],
+        "look_at": [
+          -664.0964,
+          593.1969,
+          147.1608
+        ],
+        "fov_deg": 46.69213,
+        "segment": "P1B",
+        "pose_confidence": "C",
+        "pose_reason": "B-007: KartaView, powierzchnia jezdni GLB i punkt zbiegu",
+        "note": "Fotografia historyczna do geometrii. Wysokość referencji i pole widzenia WORKING_VALUE."
+      },
+      "reference": {
+        "photo": "research/mistral/p1-route-photos-2/files/P1B-007.jpg",
+        "source_id": "219381787",
+        "page_url": "https://api.kartaview.org/2.0/photo/?id=219381787",
+        "author": "telenavdrives",
+        "license": "CC BY-SA 4.0",
+        "captured_at": "2018-03-23",
+        "width": 1280,
+        "height": 720,
+        "sha256": "4d64afb771764af98e517fb773e5864690ed40557216fc9724895c35ea5e5268",
+        "epoch": "geometry_only_historical",
+        "lat": 53.164496,
+        "lon": 23.150108,
+        "heading_grid_deg": 138.676,
+        "camera": "p1b-007",
+        "segment": "P1B"
+      },
+      "calibration": {
+        "nearest_adr0246_pose": "sbs-g3-b-1801374876712141",
+        "distance_to_nearest_adr0246_pose_m": 551.11,
+        "reference_eye_height_status": "WORKING_VALUE",
+        "driver_eye_height_m": 2.5,
+        "reference_eye_height_m": 1.3,
+        "reference_eye_height_basis": "skala z szerokości pasa z grafu",
+        "road_surface_u_m": 143.1763,
+        "road_grade": -0.00777,
+        "road_tangent_grid_deg": 140.17,
+        "osm_way": 197904073,
+        "gps_shift_m": 0.0,
+        "reprojection_error_px": 21.2,
+        "baseline_error_px": 56.9,
+        "error_basis": "odległość punktu zbiegu kierunku drogi od osobnego odczytu na zdjęciu 960×540"
+      },
+      "authored_overrides": {
+        "tangent": 140.17,
+        "way": 197904073,
+        "vp": [
+          505,
+          317
+        ],
+        "check": [
+          525,
+          324
+        ],
+        "lane_y": 450,
+        "lane_x": [
+          284,
+          649
+        ],
+        "lane_m": 3.5,
+        "hfov_deg": 75,
+        "fov_status": "WORKING_VALUE"
+      }
+    },
+    {
+      "id": "P1B-010",
+      "camera": {
+        "id": "p1b-010",
+        "kind": "photo_match",
+        "seat": "file",
+        "type": "persp",
+        "pos": [
+          617.25,
+          -743.32,
+          146.2106
+        ],
+        "look_at": [
+          585.3408,
+          -720.8748,
+          155.0433
+        ],
+        "fov_deg": 46.69213,
+        "segment": "P1B",
+        "pose_confidence": "C",
+        "pose_reason": "B-007: KartaView, powierzchnia jezdni GLB i punkt zbiegu",
+        "note": "Fotografia historyczna do geometrii. Wysokość referencji i pole widzenia WORKING_VALUE."
+      },
+      "reference": {
+        "photo": "research/mistral/p1-route-photos-2/files/P1B-010.jpg",
+        "source_id": "1326673621",
+        "page_url": "https://api.kartaview.org/2.0/photo/?id=1326673621",
+        "author": "TMishaaa",
+        "license": "CC BY-SA 4.0",
+        "captured_at": "2021-06-23",
+        "width": 1280,
+        "height": 720,
+        "sha256": "badb3e6a57c45f49df289f30f562b304dfe38b3303f34e2f2b089687dc7711ab",
+        "epoch": "geometry_only_historical",
+        "lat": 53.151587,
+        "lon": 23.168466,
+        "heading_grid_deg": 299.832,
+        "camera": "p1b-010",
+        "segment": "P1B"
+      },
+      "calibration": {
+        "nearest_adr0246_pose": "sbs-g3-a-309664504075286",
+        "distance_to_nearest_adr0246_pose_m": 47.44,
+        "reference_eye_height_status": "WORKING_VALUE",
+        "driver_eye_height_m": 2.5,
+        "reference_eye_height_m": 1.1,
+        "reference_eye_height_basis": "skala z szerokości pasa z grafu",
+        "road_surface_u_m": 145.1106,
+        "road_grade": 0.02666,
+        "road_tangent_grid_deg": 298.77,
+        "osm_way": 177895177,
+        "gps_shift_m": 3.34,
+        "reprojection_error_px": 13.0,
+        "baseline_error_px": 148.1,
+        "error_basis": "odległość punktu zbiegu kierunku drogi od osobnego odczytu na zdjęciu 960×540"
+      },
+      "authored_overrides": {
+        "tangent": 298.77,
+        "way": 177895177,
+        "vp": [
+          409,
+          395
+        ],
+        "check": [
+          422,
+          394
+        ],
+        "lane_y": 480,
+        "lane_x": [
+          254,
+          555
+        ],
+        "lane_m": 4.0,
+        "en": [
+          617.25,
+          -743.32
+        ],
+        "hfov_deg": 75,
+        "fov_status": "WORKING_VALUE"
+      }
+    },
+    {
+      "id": "P1B-027",
+      "camera": {
+        "id": "p1b-027",
+        "kind": "photo_match",
+        "seat": "file",
+        "type": "persp",
+        "pos": [
+          -309.127,
+          -862.412,
+          128.5823
+        ],
+        "look_at": [
+          -299.8004,
+          -901.2346,
+          130.9953
+        ],
+        "fov_deg": 46.69213,
+        "segment": "P1B",
+        "pose_confidence": "C",
+        "pose_reason": "B-007: KartaView, powierzchnia jezdni GLB i punkt zbiegu",
+        "note": "Fotografia historyczna do geometrii. Wysokość referencji i pole widzenia WORKING_VALUE."
+      },
+      "reference": {
+        "photo": "research/mistral/p1-route-photos-2/files/P1B-027.jpg",
+        "source_id": "219382079",
+        "page_url": "https://api.kartaview.org/2.0/photo/?id=219382079",
+        "author": "telenavdrives",
+        "license": "CC BY-SA 4.0",
+        "captured_at": "2018-03-23",
+        "width": 1280,
+        "height": 720,
+        "sha256": "b91c709a3d8c2963b3ca8f23d9da622989eda2ab10ce5a00d60e74d33a487366",
+        "epoch": "geometry_only_historical",
+        "lat": 53.150993,
+        "lon": 23.154613,
+        "heading_grid_deg": 156.673,
+        "camera": "p1b-027",
+        "segment": "P1B"
+      },
+      "calibration": {
+        "nearest_adr0246_pose": "sbs-g3-b-381800493259507",
+        "distance_to_nearest_adr0246_pose_m": 604.86,
+        "reference_eye_height_status": "WORKING_VALUE",
+        "driver_eye_height_m": 2.5,
+        "reference_eye_height_m": 1.3,
+        "reference_eye_height_basis": "P1B-007, ta sama sekwencja 1155711",
+        "road_surface_u_m": 127.2823,
+        "road_grade": -0.01119,
+        "road_tangent_grid_deg": 161.57,
+        "osm_way": 946729184,
+        "gps_shift_m": 6.71,
+        "reprojection_error_px": 14.0,
+        "baseline_error_px": 128.0,
+        "error_basis": "odległość punktu zbiegu kierunku drogi od osobnego odczytu na zdjęciu 960×540"
+      },
+      "authored_overrides": {
+        "tangent": 161.57,
+        "way": 946729184,
+        "vp": [
+          426,
+          315
+        ],
+        "check": [
+          413,
+          320
+        ],
+        "en": [
+          -309.127,
+          -862.412
+        ],
+        "hfov_deg": 75,
+        "fov_status": "WORKING_VALUE"
+      }
+    }
+  ],
+  "outside_world": [
+    {
+      "id": "P1B-018",
+      "reference": {
+        "photo": "research/mistral/p1-route-photos-2/files/P1B-018.jpg",
+        "source_id": "219382223",
+        "page_url": "https://api.kartaview.org/2.0/photo/?id=219382223",
+        "author": "telenavdrives",
+        "license": "CC BY-SA 4.0",
+        "captured_at": "2018-03-23",
+        "width": 1280,
+        "height": 720,
+        "sha256": "d3a2c05e91cf62cb359bdfd9fbd33b36aee58c8e842f498e09a3e1973577923d",
+        "epoch": "geometry_only_historical",
+        "lat": 53.14571,
+        "lon": 23.157239,
+        "heading_grid_deg": 171.671
+      },
+      "calibration": {
+        "nearest_adr0246_pose": "sbs-g3-a-cm92458760",
+        "distance_to_nearest_adr0246_pose_m": 939.86,
+        "reference_eye_height_status": "WORKING_VALUE",
+        "driver_eye_height_m": 2.5,
+        "reference_eye_height_m": 1.3,
+        "reference_eye_height_basis": "P1B-007, ta sama sekwencja 1155711",
+        "status": "outside_world_coverage",
+        "reprojection_error_px": null
+      },
+      "local_en_m": [
+        -93.178,
+        -1437.183
+      ]
+    },
+    {
+      "id": "P1B-019",
+      "reference": {
+        "photo": "research/mistral/p1-route-photos-2/files/P1B-019.jpg",
+        "source_id": "219382353",
+        "page_url": "https://api.kartaview.org/2.0/photo/?id=219382353",
+        "author": "telenavdrives",
+        "license": "CC BY-SA 4.0",
+        "captured_at": "2018-03-23",
+        "width": 1280,
+        "height": 720,
+        "sha256": "888e7f97510632b338a3ec1813239a9f11416e1038a6d951f72919e9c60d47f1",
+        "epoch": "geometry_only_historical",
+        "lat": 53.142291,
+        "lon": 23.157583,
+        "heading_grid_deg": 173.671
+      },
+      "calibration": {
+        "nearest_adr0246_pose": "sbs-g3-a-cm92458760",
+        "distance_to_nearest_adr0246_pose_m": 1225.68,
+        "reference_eye_height_status": "WORKING_VALUE",
+        "driver_eye_height_m": 2.5,
+        "reference_eye_height_m": 1.3,
+        "reference_eye_height_basis": "P1B-007, ta sama sekwencja 1155711",
+        "status": "outside_world_coverage",
+        "reprojection_error_px": null
+      },
+      "local_en_m": [
+        -48.094,
+        -1815.796
+      ]
+    },
+    {
+      "id": "P1B-020",
+      "reference": {
+        "photo": "research/mistral/p1-route-photos-2/files/P1B-020.jpg",
+        "source_id": "219382359",
+        "page_url": "https://api.kartaview.org/2.0/photo/?id=219382359",
+        "author": "telenavdrives",
+        "license": "CC BY-SA 4.0",
+        "captured_at": "2018-03-23",
+        "width": 1280,
+        "height": 720,
+        "sha256": "a10ac323dbc94c3fafcaa901a0ca3de89ee8ef987fb2b0e3b8ead7ef63fcd7a2",
+        "epoch": "geometry_only_historical",
+        "lat": 53.142129,
+        "lon": 23.157632,
+        "heading_grid_deg": 161.671
+      },
+      "calibration": {
+        "nearest_adr0246_pose": "sbs-g3-a-cm92458760",
+        "distance_to_nearest_adr0246_pose_m": 1239.37,
+        "reference_eye_height_status": "WORKING_VALUE",
+        "driver_eye_height_m": 2.5,
+        "reference_eye_height_m": 1.3,
+        "reference_eye_height_basis": "P1B-007, ta sama sekwencja 1155711",
+        "status": "outside_world_coverage",
+        "reprojection_error_px": null
+      },
+      "local_en_m": [
+        -43.773,
+        -1833.608
+      ]
+    }
+  ]
+}

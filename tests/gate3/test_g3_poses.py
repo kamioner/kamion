@@ -44,7 +44,8 @@ def test_every_pose_equals_its_photo_pair_camera():
     cams = load(paths["cameras"])["cameras"]
     refs = {r["camera"]: r for r in load(paths["references"])["references"]}
     assert doc["schema"] == gp.SCHEMA
-    assert doc["count"] == len(doc["poses"]) == len(cams) == 42
+    assert len(cams) == 42
+    assert doc["count"] == len(doc["poses"]) == 46
     for i, (p, c) in enumerate(zip(doc["poses"], cams)):
         assert p["index"] == i + 1
         assert p["source"]["cameras_index"] == i
@@ -55,6 +56,28 @@ def test_every_pose_equals_its_photo_pair_camera():
         assert p["out_width"] == 1280
         assert p["out_height"] == round(1280 * r["height"] / r["width"])
     assert doc["inputs"][gp.rel(paths["cameras"])] == gp.sha256(paths["cameras"])
+
+
+def test_p1b_appends_only_in_world_pairs_with_separate_eye_heights():
+    paths = gp.data_paths(REGION)
+    doc = load(paths["resource_out"])
+    p1b = load(paths["p1b"])
+    assert doc["inputs"][gp.rel(paths["p1b"])] == gp.sha256(paths["p1b"])
+    selected = gp.select(doc, "p1b")
+    assert [p["id"] for p in selected] == ["p1b-003", "p1b-007", "p1b-010", "p1b-027"]
+    assert {p["id"] for p in p1b["outside_world"]} == {"P1B-018", "P1B-019", "P1B-020"}
+    for i, (p, pair) in enumerate(zip(selected, p1b["pairs"], strict=True)):
+        assert p["source"]["cameras_file"] == p["source"]["references_file"] == gp.rel(paths["p1b"])
+        assert p["source"]["cameras_index"] == i
+        assert p["index"] == 43 + i
+        assert p["seat"] == "file"
+        assert p["pos"] == pair["camera"]["pos"]
+        assert p["look_at"] == pair["camera"]["look_at"]
+        assert p["reference"]["source_id"] == pair["reference"]["source_id"]
+        assert pair["reference"]["epoch"] == "geometry_only_historical"
+        cal = pair["calibration"]
+        assert p["pos"][2] - cal["road_surface_u_m"] == pytest.approx(cal["reference_eye_height_m"])
+        assert cal["driver_eye_height_m"] == 2.5
 
 
 def test_filter_rule_matches_the_game():
@@ -89,7 +112,7 @@ def test_win_args_one_process_for_all_poses():
     assert (d["-scene"], d["-tier"], d["-lighting"]) == ("WorldC", "High", "overcast")
     assert (d["-g3pose"], d["-g3pose_run"], d["-g3pose_width"], d["-g3pose_quit"]) == ("1", "20261116-101500-overcast", "1280", "1")
     assert d["-g3pose_dir"].endswith(r"\overcast")
-    assert "-g3pose_only" not in d and "-fps" not in d            # all 42 poses, player default frame cap
+    assert "-g3pose_only" not in d and "-fps" not in d            # all poses, player default frame cap
     assert "-shot" not in d and "-quit_t" not in d                 # DesktopAutoShot is not used: the runner quits itself
     cs = (REPO / "game/Assets/_Project/Gameplay/G3Poses/G3PoseArgs.cs").read_text(encoding="utf-8")
     for k in d:
@@ -214,7 +237,7 @@ def test_cli_winargs_and_verify(tmp_path, capsys):
     capsys.readouterr()
     assert gp.main(["verify", "--dir", str(tmp_path), "--log", str(tmp_path / "none.log"), "--run", "r", "--lighting", "overcast"]) == 6
     v = json.loads(capsys.readouterr().out)
-    assert v["planned"] == 42 and len(v["missing"]) == 42 and "player log missing" in v["problems"][0]
+    assert v["planned"] == 46 and len(v["missing"]) == 46 and "player log missing" in v["problems"][0]
 
 
 # ---------------------------------------------------------------- scripts/g3-poses.ps1 -Exe against a stand-in player
@@ -241,7 +264,7 @@ def run_ps(tmp_path: Path, mode: str, *extra: str, exe: bool = True):
 def test_ps1_dry_run_needs_no_exe(tmp_path):
     r, root = run_ps(tmp_path, "ok", "-DryRun", exe=False)
     assert r.returncode == 0, r.stdout + r.stderr
-    assert "WINDOWS player" in r.stdout and "42/42 poses, tier High" in r.stdout
+    assert "WINDOWS player" in r.stdout and "46/46 poses, tier High" in r.stdout
     assert r.stdout.count("would run [") == 2 and "-lighting overcast" in r.stdout and "-lighting clear" in r.stdout
     assert root is None                                           # a dry run writes nothing
     r, _ = run_ps(tmp_path, "ok", "-DryRun", "-Lighting", "dusk", exe=False)
@@ -253,14 +276,14 @@ def test_ps1_dry_run_needs_no_exe(tmp_path):
 
 
 @needs_pwsh
-def test_ps1_full_run_collects_42_frames_per_lighting(tmp_path):
+def test_ps1_full_run_collects_all_frames_per_lighting(tmp_path):
     r, root = run_ps(tmp_path, "ok")
     assert r.returncode == 0, r.stdout + r.stderr
     res = json.loads((root / "g3poses-result.json").read_text(encoding="utf-8-sig"))
-    assert res["valid"] is True and res["platform"] == "windows" and res["tier"] == "High" and res["posesPlanned"] == 42
+    assert res["valid"] is True and res["platform"] == "windows" and res["tier"] == "High" and res["posesPlanned"] == 46
     assert [x["status"] for x in res["runs"]] == ["DONE", "DONE"]
     for light in ("overcast", "clear"):
-        assert len(list((root / light).glob("*.png"))) == 42
+        assert len(list((root / light).glob("*.png"))) == 46
         assert (root / light / "manifest.json").is_file() and (root / f"Player-{light}.log").is_file()
     assert (root / "overcast" / "07_sbs-g3-a-1406533339711789_overcast.png").is_file() or \
         any(f.name.startswith("07_") for f in (root / "overcast").glob("*.png"))

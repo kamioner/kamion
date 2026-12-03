@@ -1738,3 +1738,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zestawiono wszystkie siedem zdjęć i odczytano ich kotwice geometryczne. Pokrycie danych C: 003, 007, 010, 027. Kadry 018, 019 i 020 są także poza pozostałymi wersjonowanymi regionami Białegostoku. P1B-010 jest na górnym pomoście Andersa, poza pozami B-032. W KartaView brak użytecznej wysokości zdjęcia i FOV.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b007-cams-s25/calibrate.py`.
+
+- Dopisano cztery pozy P1B do eksportu ADR 0246 na indeksach 43–46. Zapisano osobne wysokości i epoki oraz kandydatów poza pokryciem w sbs_p1b.authored.json. Blender pokazał oba pomosty z poziomu górnej jezdni; po pierwszym porównaniu przesunięto 003 o 3,50 m do prawego pasa. Obejrzano PNG clear i overcast.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3/test_g3_poses.py`.
