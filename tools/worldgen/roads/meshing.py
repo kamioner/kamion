@@ -1017,15 +1017,17 @@ def build_bridge_extras(buf, c, st, P, N, hw, br):
                 for s_p in s_posts:
                     pi = np.interp(s_p, ss, np.arange(len(ss)))
                     p3 = np.array([np.interp(pi, np.arange(len(ss)), e[:, d]) for d in range(3)])
-                    # ADR 0146 (REVIEW s14-0139 P2-2): H-section, not a deep square box - road-side flange
-                    # SCREEN_POST_W wide + web behind it. The 0.18 m deep box showed its dark side through the glass
-                    # (a ~30 px band behind every near post on 494288). Two boxes, 20 triangles per post.
                     t_p, n_p = c.line.frame(s_p)
                     pm = style.get("screen_post_mat") or "barrier_steel"
                     z0p, z1p = p3[2] - 0.05, p3[2] + style["screen_h"] + 0.1
-                    box(buf, "bridge", pm, p3[:2] - n_p * sgn * 0.03, t_p, SCREEN_POST_W / 2, 0.008, z0p, z1p,
-                        c.id + ":screen")
-                    box(buf, "bridge", pm, p3[:2] + n_p * sgn * 0.06, t_p, 0.006, 0.09, z0p, z1p, c.id + ":screen")
+                    # B-031: complete the H-section from ADR 0146 (frame 494288258686575).
+                    # Keep the existing 0.188 m envelope relative to the glass.
+                    # The 16 mm flanges and 12 mm web are WORKING_VALUE.
+                    for offset, half_l, half_w in ((-0.030, SCREEN_POST_W / 2, 0.008),
+                                                   (0.056, 0.006, 0.078),
+                                                   (0.142, SCREEN_POST_W / 2, 0.008)):
+                        box(buf, "bridge", pm, p3[:2] + n_p * sgn * offset, t_p, half_l, half_w, z0p, z1p,
+                            c.id + ":screen")
         # retaining walls of a walled ramp (profile.mark_walled_ramps): block-faced wall from the deck edge down to
         # 0.5 m below the NMT beside it, facing outward; also a collision wall
         wl = c.meta.get("walled")
