@@ -1568,3 +1568,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: dotnet test tools/lamp-check --no-restore
 - Krok 5. Wypiek naczepy ukończony w 597 s. Walidator FBX PASS. Trójkąty LOD0 88 996 → 88 984, LOD1 24 499 → 24 498, LOD2 7 850 → 7 849. Zweryfikowany zestaw pakietów Unity jest uzupełniany w lokalnej Library po trzech blokadach UPM.
 - Następny krok: pwsh artifacts/codex-b063-lamps-s25/unity-qa.ps1 -Stage before
+- Krok 6. Blender High i Low × clear/overcast przed i po, 8 PNG obejrzanych w czterech parach. FBX naczepy zachowuje 106,480 mm odstępu STOP–przeciwmgłowe i górną krawędź 973,499 mm w każdym LOD. Macierz wyposażenia 171/171. Pakiety w lokalnej Library rozwiązane po skopiowaniu pięciu wersji zgodnych z lockiem.
+- Następny krok: Get-Content artifacts/codex-b063-lamps-s25/logs/before-Truck-import.log -Tail 30

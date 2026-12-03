@@ -97,3 +97,11 @@ overcast+mijania+stop+awaryjne, kamery `lamp-trailer`, `lamp-truck`, `plate-trai
 - Stop vs pozycyjne (P2-5) — do ADR 0178.
 - P2-6 rozlew światła tablicy na ramkę, P2-7 pomarańczowe kreski krawędzi obudowy (sprzed 0181) — nie ruszane.
 - Brak profilu „noc”; brak zdjęć referencyjnych lamp; czas GPU na telefonie UNVERIFIED.
+
+## B-063 — klosze i ramki tablic po eksporcie B-062/B-064
+
+- Każda komora tylnej lampy naczepy ma jedno wypukłe lico. Ciemny korpus pełni funkcję podkładu. Generator zachowuje po 32 trójkąty lica na komorę we wszystkich LOD. Poprzednie kolorowe pudełka i dyski LED tworzyły dodatkowe powierzchnie przy krawędzi. Wzór emiterów nadal pochodzi z ADR 0181.
+- W FBX LOD2 suma pól rzutów trójkątów kolorowych komór na tył spadła z 1733,16 do 885,96 cm². Po zmianie odpowiada polu dwóch kloszy 414 × 107 mm i jest taka sama we wszystkich LOD. Najmniejszy odstęp STOP–przeciwmgłowe wynosi 106,480 mm, a górna krawędź przeciwmgłowego 973,499 mm.
+- Wcięcie próbek atlasu komory zachowuje gradienty oryginalnego UV, żeby piksele z przeciwnych krawędzi nie wymuszały wspólnego, zbyt zgrubnego mipa. Odbicie z gładkiego dielektryka czyta kostkę pojazdu z Fresnelem, a AO wciąż osłabia światło rozproszone w komorze. Czysta chropowatość 0,2 to WORKING_VALUE. Film drogowy nadal poszerza odbicie.
+- Styl 6 `PLATE_FRAME` oznacza skierowaną do tyłu część uchwytu każdej tylnej tablicy. Jego ramka w UV1 ma 240 mm wysokości i górną krawędź 60 mm nad spodem listwy. Stan PLATE zasila światło rozproszone poza tablicą. Pas emisji ma miękką granicę 12 mm poniżej listwy, a mnożnik 0,6 przybliża osłonięcie w zagłębieniu (WORKING_VALUE). Lico tablicy zachowuje styl 5 i kalibrację ADR 0197.
+- Odbiór obejmuje PC Low i High w DrivingLab, `clear` i `overcast` dla lamp oraz nocną parę `plate-trailer` i `plate-truck-bobtail`. Dowody i ograniczenia przebiegu są w `artifacts/codex-b063-lamps-s25/WYNIKI.md`.

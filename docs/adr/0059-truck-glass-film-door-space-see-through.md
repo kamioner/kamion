@@ -1,5 +1,7 @@
 # ADR 0059: szyby TRAKT — film wycieraczek od zewnętrznej strony, szyba drzwi we własnej przestrzeni, dalsza szyba z zewnątrz (r7 N-16, N-3, N-8, D31)
 
+**B-063.** Na nowszych kadrach DrivingLab High z odbioru `codex-cab-critic2-s25` nadal widać jasny prostokąt przeciwległego okna. Oba warianty shadera stosują maskę otwartego prześwitu do światła przechodzącego i do światła dodawanego przez daleką szybę. Materiały drzwi używają wartości 0,16 (WORKING_VALUE). Maska działa tylko na wewnętrznej stronie szyby widocznej z kamery zewnętrznej. Odbiór porównuje `truck-34` i `cab-driver` na PC Low i High.
+
 Status: przyjęty (rendering-perf), 2026-11-10. Źródło: `docs/reports/visual/REVIEW-2026-11-10-r7.md` §10–§14 (pkt 4 i 8),
 `REVIEW-2026-11-10-r8.md` §8 (nowa miara N-16). Uzupełnia ADR 0045, 0048, 0056. Dowody: `artifacts/glass-r8/`
 (edytor, WorldC, Low/High × overcast/lowsun/dusk; telefon NIE mierzony).
