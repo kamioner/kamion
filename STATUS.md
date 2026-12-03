@@ -1575,3 +1575,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: ADR 0096 opisuje seedy 4 i 9. K3b porównuje 0 i 31337 na płaskim NMT bez dalekiego planu (228/228 plików). Bieżące testy obejmują etap drogowy i jednostki, brak pełnej macierzy z powtórzeniami każdej konfiguracji.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b039-determinism-s25`, potem uruchomić macierz 1/42 przez `wgpy.cmd` wyłącznie w kopiach pod `artifacts/codex-b039-determinism-s25/`.
+- Przygotowano procedurę kopiującą wejścia do osobnych katalogów i zapisującą SHA-256 eksportu, QA, manifestów oraz biblioteki art-source. Macierz uruchamia jeden proces naraz.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/run.ps1`.
