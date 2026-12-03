@@ -1838,3 +1838,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Podłączono wspólną strefę do przekroju jezdni, nominalnych szwów i pomiaru ORTO. Regresja sprawdza D-43 wewnątrz kafla oraz jawne nadpisania przekroju, szerokości i typu nawierzchni.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b137-s25/proba.py przed`, potem analogicznie `po` i porównanie PNG oraz szwów.
+
+## codex-b137-s25 · regresja i budżety
+
+- Pytest przez `wgpy.cmd`: 230/230, w tym cztery wymagane zestawy budżetowe. W próbie D-43 koniec profilu po obu stronach zmienił się z 253,75 m na 165,25 m (środek przedziału próbkowania), a 140 m² płyt z nadpisania zostało zachowane. Obejrzano PNG.
+- Następny krok. `Get-Content artifacts/codex-b137-s25/porownanie.json -Raw` po próbie na danych Knyszyna, następnie zapisać listę redo i komendy odbioru.
