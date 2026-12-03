@@ -230,6 +230,12 @@ namespace Game.Editor.VisualQA
             var cams = UnityEngine.Object.FindObjectsByType<ControlCamera>(FindObjectsInactive.Include, FindObjectsSortMode.None)
                 .Where(c => filter == null || filter.Any(f => Game.Gameplay.Gate3Cameras.Norm(f) == Game.Gameplay.Gate3Cameras.Norm(c.id)))
                 .OrderBy(c => c.id, StringComparer.Ordinal).ToArray();
+            string skyView = EditorTools.Arg("-qaSkyView", "");
+            if (skyView.Length > 0 && (cams.Length != 1 || cams[0].GetComponent<Camera>().orthographic ||
+                cams[0].includeDiagnosticsOverlay || cams[0].includeDrivingHud))
+                throw new ArgumentException("-qaSkyView requires exactly one perspective control camera without UI.");
+            var skyRotation = skyView.Length > 0 ? LightingQa.ParseSkyView(skyView) : (Quaternion?)null;
+            bool lightingAudit = EditorTools.Arg("-qaLightingAudit", "0") == "1";
             int msaa = 1; float scale = 1f;
             if (hasTier)
             {
@@ -284,6 +290,8 @@ namespace Game.Editor.VisualQA
             foreach (var qa in cams)
             {
                 var cam = qa.GetComponent<Camera>();
+                var previousRotation = cam.transform.rotation;
+                var previousClearFlags = cam.clearFlags;
                 bool wasActive = qa.gameObject.activeSelf;
                 bool wasEnabled = cam.enabled;
                 qa.gameObject.SetActive(true);
@@ -523,6 +531,12 @@ namespace Game.Editor.VisualQA
                     ud.renderPostProcessing = false; ud.renderShadows = false; ud.antialiasing = AntialiasingMode.None;
                     cam.cullingMask = prevMask & ~(1 << 5);
                 }
+                if (skyRotation.HasValue)
+                {
+                    cam.transform.rotation = skyRotation.Value;
+                    cam.clearFlags = CameraClearFlags.Skybox;
+                    cam.cullingMask = 0;
+                }
 
                 DiagnosticsOverlay overlay = null;
                 if (qa.includeDiagnosticsOverlay)
@@ -596,6 +610,8 @@ namespace Game.Editor.VisualQA
                 var prevTarget = cam.targetTexture;
                 cam.enabled = true;
                 var world = RenderToPixels(cam, width, height, out _, null, msaa, scale);
+                if (lightingAudit)
+                    stats.AppendLine(LightingQa.Describe(cam, qa.id, env));
                 RestoreDiagPreset();
                 string detailCamera = EditorTools.Arg("-qaStatsDetailCamera", null);
                 string detailPath = EditorTools.Arg("-qaStatsDetailPath", null);
@@ -687,6 +703,11 @@ namespace Game.Editor.VisualQA
                 foreach (var r in bobtailHidden) r.enabled = true;
                 foreach (var (t, rot) in savedSteer) if (t != null) t.localRotation = rot;
                 cam.cullingMask = prevMask;
+                if (skyRotation.HasValue)
+                {
+                    cam.transform.rotation = previousRotation;
+                    cam.clearFlags = previousClearFlags;
+                }
                 if (uiCam != null) UnityEngine.Object.DestroyImmediate(uiCam.gameObject);
                 qa.gameObject.SetActive(wasActive);
                 UnityEngine.Object.DestroyImmediate(tex);
