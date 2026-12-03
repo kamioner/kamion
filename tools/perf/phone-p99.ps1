@@ -3,8 +3,8 @@
   ADR 0177: A16 (RFGL34SJYDZ) Low 30 FPS gate-3 drives for the p99 / frames>40 ms analysis and PSO recording.
 .DESCRIPTION
   Takes artifacts/locks/PHONE_RUN in the MAIN repo for the whole batch (content: owner + time), removes it at the end (also on
-  error). Does NOT wait for running Unity processes to exit (they may keep running; the lock only stops new ones), but
-  retries adb when the daemon is restarted by Unity and the phone drops offline. Never types a PIN; a locked phone
+  error). Rejects a run while any Unity slot or Unity process is active and retries adb if the phone is offline.
+  Never types a PIN; a locked phone
   (keyguard) rejects the run. Never touches the S24+.
   Each run: optional install, thermal gate, device-metrics.ps1 drive of G3-A or G3-B (route autopilot 30 km/h, trailer 40 t),
   logcat (Unity tag) copied next to the CSV. -PullPso pulls pso_Vulkan_Low_<tag>.graphicsstate files afterwards.
@@ -40,7 +40,7 @@ $log = Join-Path $OutDir 'phone-p99.log'
 function L($m) { $s = "$(Get-Date -Format 'HH:mm:ss') $m"; Write-Host $s; Add-Content $log $s }
 function Wait-Device {
     for ($i = 0; $i -lt 20; $i++) {
-        & $adb start-server 2>&1 | Out-Null
+        Start-AdbServer
         $st = "$((& $adb -s $Serial get-state) 2>&1)"
         if ($st -match '^device') { return }
         L "A16 not online ($st), retry in 30 s"; Start-Sleep -Seconds 30
@@ -56,8 +56,11 @@ while ($true) {
     L "waiting for PHONE_RUN: $(Get-Content $lock -ErrorAction SilentlyContinue)"
     Start-Sleep -Seconds 60
 }
-L "lock taken ($Owner)"
+$adbReady = $false
 try {
+    L "lock taken ($Owner)"
+    Assert-PhoneRunReady $lock
+    $adbReady = $true
     Wait-Device
     if ($Apk) {
         L "install $Apk"
@@ -78,36 +81,48 @@ try {
             if ($t -lt $CoolBelowC) { break }
             L "cooling: battery $t C"; & $adb -s $Serial shell am force-stop $pkg | Out-Null; Start-Sleep -Seconds 60
         }
-        if (-not (Test-Unlocked)) { L "REJECTED ${name}: phone locked (keyguard) - unlock the A16"; continue }
+        if (-not (Test-Unlocked)) { throw "REJECTED ${name}: phone locked (keyguard) - unlock the A16" }
         $extra = @('telemetry=1', "route_end=$($seg.s_end_m)")
         if ($seg.s_start_m -gt 30) { $extra += "route_s=$($seg.s_start_m)" }
         if ($ex) { $extra += ($ex -split ' ' | Where-Object { $_ }) }
         L "run $name G3-$segId ($dur s): $($extra -join ',') battery=$t C"
         & $adb -s $Serial logcat -c
-        $dm = @('-NoProfile', '-File', (Join-Path $wt 'scripts/device-metrics.ps1'), '-Serial', $Serial, '-Launch', '-DurationSeconds', "$dur",
-            '-WarmupSeconds', '25', '-Tier', $Tier, '-Scene', 'WorldC', '-Autopilot', 'route', '-Speed', '30', '-Trailer', '40',
-            '-Extra', ($extra -join ','), '-Fps', "$Fps")
-        $devRoot = Join-Path $wt "artifacts/device/$Serial"
+        $dm = @{
+            Serial = $Serial; Launch = $true; DurationSeconds = $dur; WarmupSeconds = 25
+            Tier = $Tier; Scene = 'WorldC'; Autopilot = 'route'; Speed = 30; Trailer = '40'
+            Extra = $extra; Fps = $Fps
+        }
+        $devRoot = Join-Path $ArtifactsDir "device/$Serial"
         $before = @(Get-ChildItem $devRoot -Directory -ErrorAction SilentlyContinue | ForEach-Object Name)
-        & pwsh @dm | Out-Null
+        $dmScript = Join-Path $wt 'scripts/device-metrics.ps1'
+        & $dmScript @dm
+        if ($LASTEXITCODE -ne 0) { throw "device-metrics failed for $name (exit $LASTEXITCODE)" }
         $new = Get-ChildItem $devRoot -Directory -ErrorAction SilentlyContinue | Where-Object { $before -notcontains $_.Name } | Sort-Object Name | Select-Object -Last 1
         $dst = Join-Path $OutDir $name
         New-Item -ItemType Directory -Force $dst | Out-Null
-        if ($new) { Copy-Item "$($new.FullName)\*" $dst -Recurse -Force }
+        if (-not $new) { throw "device-metrics produced no output for $name" }
+        Copy-Item "$($new.FullName)\*" $dst -Recurse -Force
         & $adb -s $Serial logcat -d -v threadtime -s Unity:V | Set-Content (Join-Path $dst 'logcat.txt') -Encoding utf8
-        if (-not (Test-Unlocked)) { L "WARNING ${name}: keyguard showing after the run - measurement REJECTED"; 'REJECTED keyguard' | Set-Content (Join-Path $dst 'REJECTED.txt') }
+        if (-not (Test-Unlocked)) {
+            'REJECTED keyguard' | Set-Content (Join-Path $dst 'REJECTED.txt')
+            throw "REJECTED ${name}: keyguard showing after the run"
+        }
         & $adb -s $Serial shell am force-stop $pkg | Out-Null
         L "done $name -> $dst"
     }
     foreach ($tag in ($PullPso -join ',' -split ',' | Where-Object { $_ })) {
         $f = "pso_Vulkan_$($Tier)_$tag.graphicsstate"
         & $adb -s $Serial pull "/sdcard/Android/data/$pkg/files/$f" (Join-Path $OutDir $f) | Out-Null
-        L "pull $f -> $(Test-Path (Join-Path $OutDir $f))"
+        if ($LASTEXITCODE -ne 0) { throw "adb pull failed for $f (exit $LASTEXITCODE)" }
+        L "pulled $f"
     }
 }
-catch { L "ERROR $_" }
+catch { L "ERROR $_"; throw }
 finally {
-    & $adb -s $Serial shell am force-stop $pkg 2>&1 | Out-Null
-    Remove-Item $lock -Force -ErrorAction SilentlyContinue
-    L 'lock released'
+    try {
+        if ($adbReady) { & $adb -s $Serial shell am force-stop $pkg 2>&1 | Out-Null }
+    } finally {
+        Remove-Item -LiteralPath $lock -Force
+        L 'lock released'
+    }
 }

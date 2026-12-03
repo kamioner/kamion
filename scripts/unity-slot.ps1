@@ -70,7 +70,11 @@ if ($Acquire) {
     $myTicks = if (Test-Path $ticket) { [long](Get-Content $ticket -Raw).Trim() } else { (Get-Date).Ticks }
     try {
         while ($true) {
-            if (Test-Path $mine) { (Get-Item $mine).LastWriteTime = Get-Date; Remove-Item $ticket -Force -ErrorAction SilentlyContinue; "slot already held by $safe (refreshed)"; exit 0 }
+            if ((Test-Path $mine) -and ($Pool -ne 'unity' -or -not (Test-Path $phone))) {
+                (Get-Item $mine).LastWriteTime = Get-Date
+                "slot already held by $safe (refreshed)"
+                exit 0
+            }
             "$myTicks" | Set-Content $ticket
             $live = @(Get-LiveSlots)
             $resBy = $null
@@ -96,7 +100,7 @@ if ($Acquire) {
             if (-not $phoneBlocks -and -not $blockedByReserve -and $free -gt 0 -and $ahead -lt $free) {
                 "$safe $(Get-Date -Format o)" | Set-Content $mine
                 Start-Sleep -Milliseconds (Get-Random -Minimum 200 -Maximum 900)   # settle a race between two acquirers
-                if (@(Get-LiveSlots).Count -le $MaxSlots) {
+                if (@(Get-LiveSlots).Count -le $MaxSlots -and ($Pool -ne 'unity' -or -not (Test-Path $phone))) {
                     if ($resBy -eq $safe) { Remove-Item $reserve -Force -ErrorAction SilentlyContinue }
                     Remove-Item $ticket -Force -ErrorAction SilentlyContinue
                     "acquired slot $safe ($($live.Count + 1)/$MaxSlots)"; exit 0 }

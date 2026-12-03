@@ -35,6 +35,17 @@ function Start-AdbServer {
     $null = $p.Handle; [void]$p.WaitForExit(30000)
 }
 
+# Call after taking PHONE_RUN. Unity jobs reserve their slot before starting
+# and check PHONE_RUN again after publishing the reservation.
+function Assert-PhoneRunReady([string]$PhoneLock) {
+    $slotDir = Join-Path (Split-Path $PhoneLock) 'unity-slots'
+    $slots = @(Get-ChildItem -LiteralPath $slotDir -Filter '*.slot' -File -ErrorAction SilentlyContinue)
+    $unity = @(Get-Process -Name Unity -ErrorAction SilentlyContinue)
+    if ($slots.Count -or $unity.Count) {
+        throw "Phone run blocked: $($slots.Count) Unity slot(s), $($unity.Count) Unity process(es). Retry after Unity jobs finish and release their slots."
+    }
+}
+
 function Get-AdbDevices {
     if (-not (Test-Path $Adb)) { return @() }
     Start-AdbServer

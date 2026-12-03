@@ -10,8 +10,8 @@
     4. Release APK with the new collections (Unity slot).
     5. A16 before/after x2, interleaved (before A,B / after A,B / before A,B / after A,B), then tools/perf/p99_spikes.py --summary.
   Phone runs use tools/perf/phone-p99.ps1 (PHONE_RUN lock, adb retry, keyguard reject). The A16 must be unlocked.
-  Unity must not be running a build on this project; other agents' Unity processes may run, but the PHONE_RUN lock is held only
-  during the phone steps. Outputs: artifacts/perf-p99-0177/refresh-<ts>/ (logs, pulled collections, runs, summary.txt).
+  Finish active Unity jobs before starting the phone steps. The PHONE_RUN lock is held only during those steps.
+  Outputs: artifacts/perf-p99-0177/refresh-<ts>/ (logs, pulled collections, runs, summary.txt).
   Commit afterwards: the two .graphicsstate files (and nothing from ProjectSettings).
 .EXAMPLE
   pwsh tools/perf/pso-refresh.ps1 -BeforeApk artifacts/apk/kamion-0.1.0-<sha>.apk
@@ -30,10 +30,9 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path (Split-Path $PSScriptRoot)
 Set-Location $repo
-$main = 'C:\Users\matma\Documents\Claude\kamion'
+. (Join-Path $repo 'scripts/env.ps1')
 $ts = Get-Date -Format 'yyyyMMdd-HHmmss'
-$out = Join-Path $main "artifacts/perf-p99-0177/refresh-$ts"
-New-Item -ItemType Directory -Force $out | Out-Null
+$out = Join-Path $ArtifactsDir "perf-p99-0177/refresh-$ts"
 $log = Join-Path $out 'refresh.log'
 function L($m) { $s = "$(Get-Date -Format 'HH:mm:ss') $m"; Write-Host $s; Add-Content $log $s }
 function Abs($p) { if ([IO.Path]::IsPathRooted($p)) { $p } else { Join-Path $repo $p } }
@@ -41,28 +40,47 @@ $BeforeApk = Abs $BeforeApk
 if (-not (Test-Path $BeforeApk)) { throw "missing $BeforeApk" }
 $psoDir = Join-Path $repo 'game/Assets/_Project/Rendering/Resources/Pso'
 
+function Assert-DevelopmentApk([string]$Path) {
+    if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw 'Pass an existing Development APK via -DevApk, or omit -SkipDevBuild to build it.'
+    }
+    $aapt = Get-ChildItem (Join-Path $AndroidSdk 'build-tools/*/aapt.exe') -File |
+        Sort-Object DirectoryName -Descending | Select-Object -First 1
+    if (-not $aapt) { throw "aapt.exe not found in $AndroidSdk/build-tools" }
+    $badging = & $aapt.FullName dump badging $Path
+    if ($LASTEXITCODE -ne 0) { throw "Could not read the APK manifest: $Path (aapt exit $LASTEXITCODE)" }
+    if ($badging -notcontains 'application-debuggable') {
+        throw "PSO tracing requires a Development APK. The manifest is not debuggable: $Path. Omit -SkipDevBuild or provide a Development APK."
+    }
+}
+
+if (-not $TraceFrom -and $SkipDevBuild) {
+    if ($DevApk) { $DevApk = Abs $DevApk }
+    Assert-DevelopmentApk $DevApk
+}
+New-Item -ItemType Directory -Force $out | Out-Null
+
 function Build([string]$tag, [switch]$Dev) {
-    $before = @(Get-ChildItem (Join-Path $repo 'artifacts/apk') -Filter *.apk | ForEach-Object FullName)
+    $buildLog = Join-Path $out "build-$tag.log"
     pwsh -NoProfile -File scripts/unity-slot.ps1 -Acquire -Owner $Owner | Out-Null
     try {
         $a = @('-NoProfile', '-File', 'scripts/build-android.ps1', '-Tier', 'Low')
         if ($Dev) { $a += '-Development' }
-        & pwsh @a *> (Join-Path $out "build-$tag.log")
+        & pwsh @a *> $buildLog
         if ($LASTEXITCODE -ne 0) { throw "build $tag failed (exit $LASTEXITCODE), see build-$tag.log" }
     }
     finally { pwsh -NoProfile -File scripts/unity-slot.ps1 -Release -Owner $Owner | Out-Null }
     git checkout -- game/Assets/_Project/Rendering/Settings game/ProjectSettings 2>$null
-    $apk = Get-ChildItem (Join-Path $repo 'artifacts/apk') -Filter *.apk | Where-Object { $before -notcontains $_.FullName } |
-        Sort-Object LastWriteTime | Select-Object -Last 1
-    if (-not $apk) { throw "build $tag produced no new APK" }
-    L "build $tag -> $($apk.FullName)"
-    return $apk.FullName
+    $apkLine = Select-String -LiteralPath $buildLog -Pattern '^APK\s+(.+\.apk) \(' | Select-Object -Last 1
+    if (-not $apkLine) { throw "build $tag did not report an APK path in $buildLog" }
+    $apk = $apkLine.Matches[0].Groups[1].Value
+    if (-not (Test-Path -LiteralPath $apk -PathType Leaf)) { throw "build $tag APK is missing: $apk" }
+    L "build $tag -> $apk"
+    return $apk
 }
 function Phone([string]$apk, [string]$dir, [string]$runs, [string[]]$pull = @()) {
-    $a = @('-NoProfile', '-File', 'tools/perf/phone-p99.ps1', '-Apk', $apk, '-OutDir', (Join-Path $out $dir), '-Runs', $runs, '-Owner', $Owner)
-    if ($pull.Count) { $a += @('-PullPso', ($pull -join ',')) }
-    # Start-Process without a pipe: an adb server spawned by the child would otherwise hold the pipe open forever
-    Start-Process pwsh -ArgumentList $a -Wait -WindowStyle Hidden
+    # phone-p99 starts adb in a separate console and throws if a measurement fails.
+    & "$PSScriptRoot/phone-p99.ps1" -Apk $apk -OutDir (Join-Path $out $dir) -Runs $runs -Owner $Owner -PullPso $pull
 }
 
 if ($TraceFrom) {
@@ -73,17 +91,23 @@ if ($TraceFrom) {
 }
 # 1. development APK
 if (-not $TraceFrom) {
-if (-not $SkipDevBuild) { $DevApk = Build 'dev' -Dev } else { $DevApk = Abs $DevApk }
-if (-not (Test-Path $DevApk)) { throw "missing dev APK $DevApk" }
-
-# 2. trace on the phone
-L "trace with $DevApk"
-Phone $DevApk 'trace' 'traceA=A:pso_trace=90 pso_tag=g3a;traceB=B:pso_trace=95 pso_tag=g3b' @('g3a', 'g3b')
+    if (-not $SkipDevBuild) {
+        $DevApk = Build 'dev' -Dev
+        Assert-DevelopmentApk $DevApk
+    }
+    # 2. trace on the phone
+    L "trace with $DevApk"
+    Phone $DevApk 'trace' 'traceA=A:pso_trace=90 pso_tag=g3a;traceB=B:pso_trace=95 pso_tag=g3b' @('g3a', 'g3b')
 }
 foreach ($tag in 'g3a', 'g3b') {
     $f = Join-Path $out "trace/pso_Vulkan_Low_$tag.graphicsstate"
     if (-not (Test-Path $f) -or (Get-Item $f).Length -lt 4096) { throw "trace $tag missing or empty ($f) - is the APK a Development build?" }
-    $saved = Select-String -Path (Join-Path $out "trace/trace$($tag.Substring(2).ToUpper())/logcat.txt") -Pattern '\[PSO\] trace saved' -ErrorAction SilentlyContinue | Select-Object -First 1
+    $traceLog = Join-Path $out "trace/trace$($tag.Substring(2).ToUpper())/logcat.txt"
+    $start = Select-String -LiteralPath $traceLog -Pattern "\[PSO\] trace start ok=True dev=True .* api=Vulkan quality=Low tag=${tag}\s*$" -ErrorAction SilentlyContinue | Select-Object -First 1
+    $saved = Select-String -LiteralPath $traceLog -Pattern "\[PSO\] trace saved=True .*pso_Vulkan_Low_${tag}\.graphicsstate variants=[1-9]\d* states=[1-9]\d*" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $start -or -not $saved -or $saved.LineNumber -le $start.LineNumber) {
+        throw "Trace $tag lacks a successful Development/Vulkan/Low capture with states. See $traceLog."
+    }
     L "trace ${tag}: $((Get-Item $f).Length) B; $($saved.Line)"
 }
 

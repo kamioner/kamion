@@ -1818,3 +1818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Baza c584bd190: zrzut po pobraniu CSV już wdrożony (232a54029), a pso-refresh ma obejście potoku (29b692f2d). Brak zakończonego B-116 w WYNIKI.md.
 - DryRun z pwsh -File i dwiema nazwami rozdzielonymi przecinkiem zaplanował 0 przejazdów. Gate12 i phone-p99 nadal uruchamiają adb start-server przez potok i dopuszczają konflikt z aktywnym Unity.
 - Następny krok po poprawkach: pwsh -NoProfile -File scripts/gate12-phone.ps1 -SkipInstall -Only s080_solo_1,s080_40t -DryRun -OutDir artifacts/codex-b116-s25/po
+
+### Poprawki skryptów B-116
+- Gate12 normalizuje przecinki i przyjmuje tablice PowerShell. DryRun przez -File wybiera 2/2 wskazane scenariusze, parser PowerShell 5/5.
+- Gate12 i phone-p99 wykonują pomiar po sprawdzeniu PHONE_RUN i zajętych slotów Unity. PSO sprawdza manifest APK i potwierdzony zapis stanów w logu.
+- Następny krok: pwsh -NoProfile -File tests/scripts/test-phone-tools.ps1

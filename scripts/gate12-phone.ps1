@@ -29,6 +29,7 @@
   pwsh scripts/gate12-phone.ps1 -Apk artifacts/apk/kamion-0.1.0-<sha>.apk -UseExistingLock            # A16 only
   pwsh scripts/gate12-phone.ps1 -Apk artifacts/apk/kamion-0.1.0-<sha>.apk -UseExistingLock -IncludeS24 # + S24+ (short set)
   pwsh scripts/gate12-phone.ps1 -SkipInstall -UseExistingLock -Only c50_40t                           # one run, installed APK
+  pwsh -File scripts/gate12-phone.ps1 -SkipInstall -Only s080_solo_1,s080_40t -DryRun
 #>
 param(
     [string]$Apk = '',
@@ -82,7 +83,16 @@ $S24Runs = @(
 $plan = @()
 if (-not $S24Only) { $plan += , @{ serial = $A16; tier = $A16Tier; fps = $A16Fps; runs = $A16Runs; cool = 34.0; owner = $false } }
 if ($IncludeS24 -or $S24Only) { $plan += , @{ serial = $S24; tier = $S24Tier; fps = $S24Fps; runs = $S24Runs; cool = 36.0; owner = $true } }
-if ($Only.Count) { foreach ($p in $plan) { $p.runs = @($p.runs | Where-Object { $Only -contains $_.n }) } }
+if ($PSBoundParameters.ContainsKey('Only')) {
+    # pwsh -File passes a comma-separated argument as a single string.
+    $selected = @($Only -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    if (-not $selected.Count) { throw '-Only requires at least one run name' }
+    $available = @($plan | ForEach-Object { $_.runs } | ForEach-Object { $_.n })
+    $unknown = @($selected | Where-Object { $_ -notin $available })
+    if ($unknown.Count) { throw "Unknown -Only run(s) for the selected devices: $($unknown -join ', ')" }
+    foreach ($p in $plan) { $p.runs = @($p.runs | Where-Object { $_.n -in $selected }) }
+    $plan = @($plan | Where-Object { $_.runs.Count })
+}
 
 # APK identity (clean build required for gate evidence).
 $apkInfo = [ordered]@{ path = $Apk; sha256 = $null; dirty = $null; shaFileMatch = $null }
@@ -127,12 +137,12 @@ if ($UseExistingLock) {
     }
     L "PHONE_RUN taken ($Owner)"
 }
-$unity = @(Get-Process -Name Unity -ErrorAction SilentlyContinue)
-if ($unity.Count) { L "WARNING: $($unity.Count) Unity process(es) running - Unity restarts the adb daemon; phones may drop offline" }
-
-$results = [ordered]@{ schema = 'truck-sim-pl/gate12-phone/1'; timestamp = $ts; apk = $apkInfo; gitHead = (Get-GitShortSha); devices = @() }
+$results = [ordered]@{ schema = 'truck-sim-pl/gate12-phone/1'; timestamp = $ts; apk = $apkInfo; gitHead = $null; devices = @() }
+$preparedDevices = @()
 try {
-    & $Adb start-server | Out-Null
+    Assert-PhoneRunReady $lock
+    $results.gitHead = Get-GitShortSha
+    Start-AdbServer
     foreach ($p in $plan) {
         $s = $p.serial
         $dev = [ordered]@{ serial = $s; tier = $p.tier; fps = $p.fps; runs = @(); stopped = $null }
@@ -146,6 +156,7 @@ try {
             & $Adb -s $s install -r $Apk | Out-Null
             if ($LASTEXITCODE -ne 0) { $dev.stopped = 'install failed'; L "$s install FAILED (exit $LASTEXITCODE)"; continue }
         }
+        $preparedDevices += $s
         foreach ($r in $p.runs) {
             if (-not (Wait-Online $s)) { $dev.stopped = 'offline mid-run'; break }
             for ($i = 0; $i -lt 20; $i++) {
@@ -164,16 +175,17 @@ try {
             # Clear old telemetry so the pulled CSV belongs to this run.
             & $Adb -s $s shell rm -f "/sdcard/Android/data/$PackageName/files/telemetry/drive-*.csv" 2>&1 | Out-Null
             & $Adb -s $s logcat -c
-            $dm = @('-NoProfile', '-File', (Join-Path $PSScriptRoot 'device-metrics.ps1'), '-Serial', $s, '-Launch', '-DurationSeconds', "$($r.s)",
-                '-WarmupSeconds', "$($r.w)", '-Tier', $p.tier, '-Fps', "$($p.fps)")
-            if ($r.scene) { $dm += @('-Scene', $r.scene) }
-            if ($r.ap) { $dm += @('-Autopilot', $r.ap, '-Speed', "$($r.v)") }
-            if ($r.tr) { $dm += @('-Trailer', $r.tr) }
-            if ($r.scene) { $dm += @('-Extra', 'telemetry=1') }
+            $dm = @{
+                Serial = $s; Launch = $true; DurationSeconds = $r.s; WarmupSeconds = $r.w
+                Tier = $p.tier; Fps = $p.fps; Scene = $r.scene; Autopilot = $r.ap; Speed = $r.v; Trailer = $r.tr
+            }
+            if ($r.scene) { $dm.Extra = 'telemetry=1' }
             $devRoot = Join-Path $ArtifactsDir "device/$s"
             $before = @(Get-ChildItem $devRoot -Directory -ErrorAction SilentlyContinue | ForEach-Object Name)
             L "$s run $($r.n) ($($r.s) s) scene=$($r.scene) ap=$($r.ap) v=$($r.v) trailer=$($r.tr)"
-            & pwsh @dm | Out-Null
+            $dmScript = Join-Path $PSScriptRoot 'device-metrics.ps1'
+            & $dmScript @dm
+            if ($LASTEXITCODE -ne 0) { $rr.reasons += "device-metrics exit $LASTEXITCODE" }
             # HOME -> OnApplicationPause flushes the telemetry CSV, then pull it.
             & $Adb -s $s shell input keyevent KEYCODE_HOME | Out-Null
             Start-Sleep -Seconds 3
@@ -205,10 +217,14 @@ try {
 }
 catch { L "ERROR $_"; $results.error = "$_" }
 finally {
-    foreach ($p in $plan) { & $Adb -s $p.serial shell am force-stop $PackageName 2>&1 | Out-Null }
-    if ($ownLock) { Remove-Item $lock -Force -ErrorAction SilentlyContinue; L 'PHONE_RUN released' }
+    try {
+        foreach ($s in $preparedDevices) { & $Adb -s $s shell am force-stop $PackageName 2>&1 | Out-Null }
+    } finally {
+        if ($ownLock) { Remove-Item -LiteralPath $lock -Force; L 'PHONE_RUN released' }
+    }
     $results | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $OutDir 'gate12-runs.json') -Encoding utf8
 }
 L "next: uv run --project tools/perf python scripts/gate12_telemetry.py $OutDir"
 $anyInvalid = @($results.devices | ForEach-Object { $_.runs } | Where-Object { -not $_.valid }).Count
-exit $(if ($results.error) { 3 } elseif ($anyInvalid) { 4 } else { 0 })
+$anyStopped = @($results.devices | Where-Object { $_.stopped }).Count
+exit $(if ($results.error) { 3 } elseif ($anyInvalid -or $anyStopped) { 4 } else { 0 })
