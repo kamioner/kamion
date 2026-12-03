@@ -1737,3 +1737,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zmierzono 54 młode nasadzenia C. Filtr na archiwalnym High przyjął 54/54. Maczka: najbliższa zmapowana linia BDOT jest 43,22 m od osi nazwanej drogi.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_greenery_b010.py tests/gis/test_c_p1_s23_edges.py tests/gis/test_trees_0352.py`.
+
+- Odbiór offline B-028: 194/194 testów, obejrzane pary PNG Blender High clear/overcast. Brak zmian generatorów. Raport zawiera udziały, pomiary odsadzeń, werdykt dla D68 i warunkowe redo C.
+- Następny krok lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b028-trees-s25/UNITY-QA.md`.
