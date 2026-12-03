@@ -40,8 +40,8 @@ OBJECTS = {
         "openverse": ["Kwadrat Park Białystok", "Białystok magazyn Andersa"],
         "ortho_windows": [(400, "ogolny"), (160, "kompleks"), (70, "brama-rampy")],
         "plan_radius": 220,
-        "footer": ["LUKA: w otwartych zrodlach nie znaleziono zdjec samego Kwadrat Parku (hale, brama, portiernia, rampy) - KartaView/Panoramax 0 trafien "
-                   "w promieniu 120 m od 5 punktow (teren prywatny), Commons: tylko otoczenie (droga dojazdowa, wiadukt, sasiednie obiekty).",
+        "footer": ["ADR 0071: dwa zdjecia Rakoon (CC0) pokazuja fragmenty hali od drogi dojazdowej i z dystansu. "
+                   "Zrodla: docs/REFERENCES.md. Zblizenia szlabanu, portierni i ramp pozostaja UNVERIFIED.",
                    "Geometria: ortofotomapa GUGiK (okna 400/160/70 m, 0,5/0,2/0,09 m/px) i plan_budynki.jpg (BDOT10k + LoD1/LoD2). Detale (bramy segmentowe, odbojniki, "
                    "portiernia) pozostaja UNVERIFIED do czasu zrodla; tekstury: wlasne proceduralne."],
     },
@@ -70,6 +70,8 @@ OBJECTS = {
                            "Białystok night street", "Białystok dusk", "Białystok oświetlenie uliczne", "Białystok zachód słońca ulica"],
         "openverse": ["Białystok noc", "Białystok wieczór ulica", "Białystok zmierzch", "Bialystok night"],
         "ortho_windows": [], "plan_radius": 0,
+        "footer": ["B-131: uzupełniające kadry CC0 z M60 (C60-064, C60-065, C60-071) są wskazane w docs/REFERENCES.md. "
+                   "Typ opraw i fotometria na trasie C pozostają UNVERIFIED."],
     },
 }
 

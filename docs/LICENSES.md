@@ -138,7 +138,9 @@ Witryna i markiza SW powstają z geometrii i materiałów projektu. Fotografie s
 
 ## Zdjęcia uliczne Mapillary (referencja, D42, ADR 0065)
 
-Źródło: Mapillary Graph API v4, licencja CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Pobierane narzędziem `tools/refs/mapillary_fetch.py` do `Data/raw/mapillary/` (poza gitem, nie trafiają do buildu). Użycie wyłącznie jako referencja (wzór, dopasowanie kadru, kalibracja koloru); piksele w teksturze zrobiłyby z niej pochodną CC BY-SA (ADR 0065). Autorzy zdjęć faktycznie użytych: [docs/ATTRIBUTION-mapillary.md](ATTRIBUTION-mapillary.md) (generowany; pojawi się po pierwszym `--use ... --attribution`).
+Źródło: Mapillary Graph API v4, licencja CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Pobierane narzędziem `tools/refs/mapillary_fetch.py` do `Data/raw/mapillary/` (poza gitem, nie trafiają do buildu). Użycie wyłącznie jako referencja (wzór, dopasowanie kadru, kalibracja koloru); piksele w teksturze zrobiłyby z niej pochodną CC BY-SA (ADR 0065). Wykaz zdjęć oznaczonych jako użyte w regionie C generuje `mapillary_fetch.py --attribution`. [Wykaz atrybucji regionu C](ATTRIBUTION-mapillary.md)
+
+W ADR 0073 zdjęcia wykorzystano jako wzór proporcji samochodów. Autor **kino** (2024-07-26): [1523897771888181](https://www.mapillary.com/app/?pKey=1523897771888181), [364149059846390](https://www.mapillary.com/app/?pKey=364149059846390). Autor **richlv** (2020-08-15): [513486983365569](https://www.mapillary.com/app/?pKey=513486983365569). Dane autorów pochodzą z lokalnego manifestu, a licencja wszystkich trzech zdjęć to [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Most DW671 w Tykocinie (ADR 0307, weryfikacja znaków B-16 / B-18): Mapillary `Data/raw/mapillary/tykocin-bridge/` (autorzy grobin, picturehoover; manifest z ID i sha256) oraz Wikimedia Commons „Tykocin Most drogowy 01–09.jpg” (autor Zala, 2025-09-20, CC BY-SA 4.0; `Data/raw/refs/tykocin-bridge-commons/LICENSES.json`). Wyłącznie odczyt treści znaków — żaden piksel nie trafia do tekstur, repo ani buildu; twarze znaków są rysowane w kodzie (`tools/worldgen/streetscape/signs.py`).
 
@@ -311,6 +313,8 @@ Pobierane do `Data/raw/refs/` (poza gitem, nie trafiaja do buildu). Manifest z a
 | `refs-gugik-ortho` | GUGiK Geoportal WMS ORTO HighResolution | dane otwarte GUGiK (art. 40a ust. 2 pkt 1 Pgik); atrybucja: Zrodlo danych: Glowny Urzad Geodezji i Kartografii | nie | referencja i dopasowanie ukladu; rozdzielczosc mozaiki WMS UNVERIFIED |
 | `refs-bialystok-open-data` | Miasto Bialystok, publiczne uslugi ArcGIS Online | **brak licencji przy danych; warunki BIP wymagaja niemodyfikowania tresci** — sekcja „Dane Miasta Białystok — status licencyjny (ADR 0230)” | nie | kontrola pozycji obiektow (np. straz pozarna); **nie do buildu** — zamienniki OSM/GUGiK w tej sekcji |
 | `refs-object-sheets` | `tools/refs/object_refs.py` -> `artifacts/refs/{kwadrat-park,fire-station,dusk-sodium}/` (INDEX.md z autorem, licencja, URL per plik) | kompilacja powyzszych; plan_budynki.jpg: ODbL/GUGiK (nasze dane regionu) | nie | przeglad, nie do builda |
+
+B-131 wykorzystuje trzy kadry Rakoon (CC0) do jakościowego porównania zmierzchu i nocnych plam światła. Autor, daty i źródła są w [indeksie referencji](REFERENCES.md#zmierzch-i-oświetlenie-ulic-b-131) i manifeście M60. Dwa podglądy Openverse autorstwa Cezarego Borysiuka są dowodem ponowienia wyszukiwania. [Sunset clouds, CC0 wg Openverse](https://www.flickr.com/photos/37209452@N02/4061841226) · [Smoke, CC BY 2.0 wg Openverse](https://www.flickr.com/photos/37209452@N02/4061843114)
 
 ## Quixel Megascans z Fab (decyzja D45, 2026-11-10)
 

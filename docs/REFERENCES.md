@@ -88,14 +88,26 @@ Bez zdjec wlasnych (D43) referencje trasy C pochodza wylacznie z otwartych zrode
 | Openverse | CC0/BY/BY-SA (filtr + ponowna kontrola) | zapytania tekstowe; API czesto 504/wolne | `Data/raw/refs/openverse/` | j.w. |
 | GUGiK ortofotomapa (WMS) | GUGiK open data (art. 40a Pgik) | kadry 160 m na 55 ujec + okna obiektow | `artifacts/refs/gugik-ortho/`, `.../<obiekt>/ortho/` | referencja i dopasowanie |
 | GUGiK LoD1/LoD2, BDOT10k | j.w. | wysokosci i obrysy w `buildings.geojson`; plan 2D `plan_budynki.jpg` | `artifacts/refs/<obiekt>/plan_budynki.jpg` | dane |
-| Miasto Bialystok (ArcGIS) | dane otwarte miasta | 11 warstw (m.in. straz_pozarna, parki, monitoring) | `Data/raw/refs/bialystok-open-data/` | kontrola pozycji |
+| Miasto Bialystok (ArcGIS) | bez deklaracji licencji, `LEGAL_REVIEW_REQUIRED` (ADR 0230) | 11 warstw (m.in. straz_pozarna, parki, monitoring) | `Data/raw/refs/bialystok-open-data/` | kontrola pozycji poza grą |
 
 ### Referencje per obiekt (`python tools/refs/object_refs.py --object ...`)
 | Obiekt | Folder | Zawartosc / luki |
 |---|---|---|
-| Kwadrat Park | `artifacts/refs/kwadrat-park/INDEX.md` | 11 zdjec Commons (okolica: droga dojazdowa, wiadukt, mokry asfalt, sasiednie obiekty) + 3 ortofoto (400/160/70 m) + plan budynkow. LUKA: zadnych otwartych zdjec hal/bramy/ramp/portierni (teren prywatny; KartaView/Panoramax 0 trafien) - detale UNVERIFIED |
+| Kwadrat Park | `artifacts/refs/kwadrat-park/INDEX.md`, ADR 0071 i 0092 | Wstępny indeks ma 11 zdjęć otoczenia, 3 ortofoto i plan. Dwa dodatkowe kadry Rakoon (CC0) pokazują pas okien i okładzinę przy drodze dojazdowej oraz sylwetkę hali z dystansu. Szczegóły ramp, szlabanu, portierni i oznakowania pozostają `UNVERIFIED`. [Kadr 2021](https://commons.wikimedia.org/wiki/File:20210904_101250_September_2021_in_Bia%C5%82ystok.jpg) · [Kadr 2024](https://commons.wikimedia.org/wiki/File:20241222_122132_December_2024_in_Bia%C5%82ystok.jpg) |
 | Straz pozarna (JRG nr 2, Andersa; OSM way/211035271, 53.157322, 23.156306) | `artifacts/refs/fire-station/INDEX.md` | 17 zdjec (KartaView z Andersa, Commons) + 2 ortofoto + plan; kontrola z danymi miasta (Andersa 46) |
-| Zmierzch / swiatla sodowe | `artifacts/refs/dusk-sodium/INDEX.md` | stan 2026-11-10: 0 obrazow (INDEX pusty; Openverse 504, Commons 429) - OTWARTE, ponowic `object_refs.py --object dusk-sodium`; barwa i kontrast swiatel sodowych: UNVERIFIED |
+| Zmierzch / światła sodowe | [Indeks B-131](#zmierzch-i-oświetlenie-ulic-b-131) | Trzy kadry CC0 z M60. Technologia opraw i fotometria trasy C pozostają `UNVERIFIED`. |
+
+### Zmierzch i oświetlenie ulic (B-131)
+
+Kadry Rakoon, Wikimedia Commons, CC0. Wysokości Słońca są obliczeniami z czasu zdjęcia w [manifeście M60](../research/cloud/p17-dusk-lighting/manifest.csv). Kadry służą do oceny jakościowej. Automatyczna ekspozycja, balans bieli i różne nawierzchnie uniemożliwiają odczyt CCT, luminancji i liczbowego kontrastu, a pomarańczowa barwa sama nie potwierdza typu źródła.
+
+| Kadr | Obserwacja | Źródło |
+|---|---|---|
+| C60-064 · 2022-01-14 | Wysockiego, bezchmurnie, Słońce −5,4°. Zapalona biała oprawa, jasny horyzont i słabo odróżnialna plama na chodniku. | [Commons](https://commons.wikimedia.org/wiki/File:20220114_161403_January_2022_in_Bia%C5%82ystok.jpg) |
+| C60-065 · 2022-03-15 | Lipowa, noc. Ciepłopomarańczowe światło i łagodne przejścia jasności na suchych płytach. | [Commons](https://commons.wikimedia.org/wiki/File:20220315_204923_March_2022_in_Bia%C5%82ystok.jpg) |
+| C60-071 · 2021-11-08 | Śródmieście, zachmurzenie, Słońce −7,9°. Pomarańczowe światło na chodniku, odbicia na mokrej jezdni i ciemnogranatowe niebo. | [Commons](https://commons.wikimedia.org/wiki/File:20211108_163345_November_2021_in_Bia%C5%82ystok.jpg) |
+
+Ponowienie Openverse 2026-12-03 zakończyło się odpowiedzią na wszystkie cztery zapytania. Pobrano dwa podglądy zachodu słońca bez oświetlenia ulicznego. Trzeci kandydat (nocna Lipowa) był osiągalny w indeksie Openverse, ale host pliku zwrócił HTTP 429 po ponowieniach. Dane przebiegu są w `artifacts/codex-b131-s25/`.
 
 ## Zdjęcia właściciela — centrum Białegostoku (dodane 2026-11-10, s7) — `Data/photos/owner-2026-11-10-centrum/` (poza gitem)
 10 zdjęć własnych właściciela (prawa: właściciel). Rynek Kościuszki, Lipowa, katedra; 8 × Galaxy S24+ 2025-08-04 ok. 13:33–13:41 (dzień, chmury cumulus), 2 × Xiaomi 2022-04-14 ok. 20:02 (niebieska godzina, latarnie).
