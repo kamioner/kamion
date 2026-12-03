@@ -1479,3 +1479,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Końcowy pytest przez wgpy.cmd: 97 passed, 1 skipped (lokalny brak wygenerowanej tekstury z testu ADR 0196). Obejrzano końcowe pary Blender clear i overcast. Udział jasnego tynku w widocznej okładzinie w tym kadrze wzrósł z 32,4% do 37,8%. Raport i dowody zapisano w artifacts/codex-b056b-colors-s25.
 - Następny krok dla lidera po fali 20: git merge --no-ff codex-b056b-colors-s25. Pod slotem heavy odtworzyć bialystok-dojlidy (chunk 4_2) i sprawdzić WorldC_High według WYNIKI.md.
+
+## B-052 · audyt skraju lasu Krywlany
+
+- ADR 0187 domknął historyczny horyzont P11-056 na Low. Recenzja zachowała otwarte narożniki HLOD, a w Dojlidach nie ma pliku CHM dla reguły ADR 0339. Brakuje odbioru aktualnego PC Low w ruchu.
+- Następny krok: `Get-ChildItem Data/raw/derived/bialystok-dojlidy/world` i odczyt archiwalnych siatek oraz instancji do porównania sylwety wokół progu HLOD.
