@@ -1730,3 +1730,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-042 zakończony. Bramki GIS, wyposażenie, Fab i nawierzchnie: 164/164. Obejrzano pięć par P11 oraz przystanek przed/po w Blenderze clear i overcast. Review niezależny potwierdził czytelność D-15. Osiem pozycji P12-072 jest poza kaflem, sześć punktów OSM w Dojlidach wymaga pomiaru profilu i oznakowania.
 - Następny krok lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b042-dojlidy-s25/UNITY-QA.md`. Redo regionu `bialystok-dojlidy`, bezpośrednia zmiana `5_1`.
+
+## codex-b032-sbs-s25
+
+- Audyt na 4bcdeaf8d: ADR 0140/0143/0161/0172 i eksport ADR 0246 dostarczają pozy wejściowe. Ocena D51 pochodzi z s16 i wymaga odświeżenia. Sprawdzę kalibrację na istniejących eksportach C i zdjęciach z cache.
+- Następny krok: `blender -b --python artifacts/codex-b032-sbs-s25/render.py -- przed`.
