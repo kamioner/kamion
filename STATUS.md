@@ -1547,3 +1547,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wspólny solver ADR 0165 i adapter Unity przekazują siłę oraz moment z poprzedniego kroku do siodła. Filtr PhysX działa tylko na próbkowanych punktach podparcia dla danej pary pudełko–jezdnia.
 - Następny krok: dotnet test -c Release tools/physics-runner/Tests
+
+- Próby obejmują 27 cm/42 km/h/40 t, pionowe obciążenie siodła, siłę i moment obu brył, teleportację oraz zrzut ADR 0228 i pionową ścianę.
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform EditMode

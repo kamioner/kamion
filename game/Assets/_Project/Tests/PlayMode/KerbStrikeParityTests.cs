@@ -153,6 +153,7 @@ namespace Game.Tests
         {
             public double FzRatio, TractorAirtime, AllAirtime, FrontAxleAirtime, PitchMaxDeg, MaxDv;
             public int BodyContacts;
+            public double RoadForcePeakKn, RoadTorquePeakKnm, RoadPenetration, KingpinMinKn, KingpinPeakKn, KingpinError;
             public string FirstContact;
             public override string ToString() =>
                 string.Format(CultureInfo.InvariantCulture,
@@ -200,12 +201,14 @@ namespace Game.Tests
             var rb = m_Body.Body;
             Vector3 prevV = rb.linearVelocity;
             int groundContactsAfterSpawn = 0;
+            double roadForce = 0, roadTorque = 0, roadPenetration = 0;
+            double kingpinMin = double.PositiveInfinity, kingpinPeak = double.NegativeInfinity, kingpinError = 0;
 
             var csv = new StringBuilder();
             csv.Append("t,x,z,speed_kmh,pitch_deg,roll_deg,cab_pitch_deg,articulation_deg,kingpin_fz,trailer_x,trailer_z");
             foreach (var w in tw) csv.Append(',').Append(w.Name).Append("_fz,").Append(w.Name).Append("_comp,").Append(w.Name).Append("_tire_defl,").Append(w.Name).Append("_contact");
             foreach (var w in trw) csv.Append(',').Append(w.Name).Append("_fz,").Append(w.Name).Append("_comp,").Append(w.Name).Append("_tire_defl,").Append(w.Name).Append("_contact");
-            csv.Append(",body_force_tractor_kn,body_force_trailer_kn,body_pairs_tractor,body_pairs_trailer,delta_v_step_ms");
+            csv.Append(",body_force_tractor_kn,body_force_trailer_kn,body_pairs_tractor,body_pairs_trailer,delta_v_step_ms,road_contact_tractor_kn,road_contact_trailer_kn,road_contact_tractor_knm,road_contact_trailer_knm,road_pen_tractor_m,road_pen_trailer_m,ext_tractor_kn,ext_trailer_kn,ext_tractor_knm,ext_trailer_knm,fifth_wheel_err_mm,kingpin_fx,kingpin_fy");
             csv.Append('\n');
             var inv = CultureInfo.InvariantCulture;
 
@@ -219,7 +222,10 @@ namespace Game.Tests
                 if (i == 1) { groundContactsAfterSpawn = cc.Count + tcc.Count; }
                 cc.StepImpulse = tcc.StepImpulse = Vector3.zero;
                 cc.StepPairs = tcc.StepPairs = "";
+                Vec3 previousForce = m_Body.RoadContactForce, previousTorque = m_Body.RoadContactTorque;
                 m_Body.Tick(Dt);
+                Assert.AreEqual(previousForce, m_Body.Combination.ExternalTractorForce, "fifth wheel contact force");
+                Assert.AreEqual(previousTorque, m_Body.Combination.ExternalTractorTorque, "fifth wheel contact torque");
                 Physics.Simulate(Dt);
                 vis.Capture(Dt);
                 tvis.Capture(Dt);
@@ -250,6 +256,17 @@ namespace Game.Tests
 
                 var fw = m_Body.Combination.FifthWheel;
                 Vector3 tp = m_Trailer.Body.position;
+                double tractorForceKn = m_Body.RoadContactForce.Magnitude / 1000;
+                double tractorTorqueKnm = m_Body.RoadContactTorque.Magnitude / 1000;
+                roadForce = Math.Max(roadForce, tractorForceKn);
+                roadTorque = Math.Max(roadTorque, tractorTorqueKnm);
+                roadPenetration = Math.Max(roadPenetration, m_Body.RoadContactPenetration);
+                kingpinError = Math.Max(kingpinError, fw.PositionError);
+                if (i + 1 >= KingpinFirstStep && i + 1 <= KingpinLastStep)
+                {
+                    kingpinMin = Math.Min(kingpinMin, fw.KingpinLoadLocal.y / 1000);
+                    kingpinPeak = Math.Max(kingpinPeak, fw.KingpinLoadLocal.y / 1000);
+                }
                 csv.AppendFormat(inv, "{0:F2},{1:F4},{2:F4},{3:F4},{4:F4},{5:F4},{6:F4},{7:F4},{8:F1},{9:F4},{10:F4}",
                     m_Body.Model.Time, rb.position.x - O.x, rb.position.z - O.z, m_Body.Model.SpeedForward * 3.6, pitch,
                     Math.Asin(Mathf.Clamp(right.y, -1f, 1f)) * MathUtil.Rad2Deg, m_Body.Model.Cab.Pitch * MathUtil.Rad2Deg,
@@ -261,12 +278,20 @@ namespace Game.Tests
                 }
                 // PhysX reports the impulse of the collision event, including friction. Compare the
                 // net body impulse over the step with the runner's net chassis-ground contact force.
-                csv.AppendFormat(inv, ",{0:F4},{1:F4},{2},{3},{4:F5}\n",
+                csv.AppendFormat(inv, ",{0:F4},{1:F4},{2},{3},{4:F5}",
                     cc.StepImpulse.magnitude / (Dt * 1000), tcc.StepImpulse.magnitude / (Dt * 1000),
                     cc.StepPairs, tcc.StepPairs, dv);
+                var combo = m_Body.Combination;
+                csv.AppendFormat(inv, ",{0:F4},{1:F4},{2:F4},{3:F4},{4:F5},{5:F5},{6:F4},{7:F4},{8:F4},{9:F4},{10:F4},{11:F1},{12:F1}\n",
+                    tractorForceKn, m_Trailer.RoadContactForce.Magnitude / 1000,
+                    tractorTorqueKnm, m_Trailer.RoadContactTorque.Magnitude / 1000,
+                    m_Body.RoadContactPenetration, m_Trailer.RoadContactPenetration,
+                    combo.ExternalTractorForce.Magnitude / 1000, combo.ExternalTrailerForce.Magnitude / 1000,
+                    combo.ExternalTractorTorque.Magnitude / 1000, combo.ExternalTrailerTorque.Magnitude / 1000,
+                    fw.PositionError * 1000, fw.KingpinLoadLocal.z, fw.KingpinLoadLocal.x);
             }
 
-            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts", "physics", "unity-kerb"));
+            string dir = Environment.GetEnvironmentVariable("KAMION_PHYSICS_TEST_OUTPUT") ?? Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts", "physics", "unity-kerb"));
             Directory.CreateDirectory(dir);
             File.WriteAllText(Path.Combine(dir, csvName + ".csv"), csv.ToString());
 
@@ -274,6 +299,8 @@ namespace Game.Tests
             {
                 FzRatio = fzRatio, TractorAirtime = bestT * Dt, AllAirtime = bestAll * Dt, FrontAxleAirtime = bestFront * Dt,
                 PitchMaxDeg = pitchMax, MaxDv = maxDv, BodyContacts = cc.Count + tcc.Count - groundContactsAfterSpawn,
+                RoadForcePeakKn = roadForce, RoadTorquePeakKnm = roadTorque, RoadPenetration = roadPenetration,
+                KingpinMinKn = kingpinMin, KingpinPeakKn = kingpinPeak, KingpinError = kingpinError,
                 FirstContact = cc.First + (tcc.First.Length > 0 ? " | trailer: " + tcc.First : ""),
             };
         }
@@ -302,22 +329,39 @@ namespace Game.Tests
             AssertClose(pitch, m.PitchMaxDeg, 0.20, 0.2, "pitch peak");
             Assert.Less(m.MaxDv, 0.35, "max |dv| per step (runner limit)");
             Assert.AreEqual(0, m.BodyContacts, "no PhysX body contact with a 14 cm kerb");
+            Assert.AreEqual(0, m.RoadForcePeakKn, "no compliant contact of the body with a 14 cm kerb");
         }
 
         /// <summary>
         /// Phone event reconstruction: 27 cm effective step, 42 km/h, 40 t (DEVICE-RUN r3: Fz 35 → 239 kN = 6.8×, both front
         /// wheels unloaded ~0.4 s, pitch +8°). The WorldKerb mesh itself only contacts the wheel rays; the body can still hit
-        /// the flat road. Runner reference for the wheel/pitch comparison (kerb_step_27cm_42kmh_comb@laden40, body contact off,
-        /// first 6 s, 2026-11-18): Fz/static 6.03, tractor 0.33 s, pitch max 3.54°. Before (2026-11-09,
+        /// the flat road. Runner reference (kerb_step_27cm_42kmh_comb@laden40, compliant body contact,
+        /// first 6 s): Fz/static 6.03, pitch max 3.54°. Before (2026-11-09,
         /// no bump-stop hysteresis): 6.50, 0.42 s, 6.36°. The phone event (no hysteresis then) needed a ~27 cm step.
         /// </summary>
         const double Step27Fz = 6.03, Step27Tractor = 0.33, Step27Pitch = 3.54;
+        // The bumper event is at 2.84–2.87 s in the runner. Include the three preceding samples
+        // to allow for phase differences between the rigid-body integrators.
+        const int KingpinFirstStep = 281, KingpinLastStep = 287;
+        const double Step27KingpinMin = 48.93, Step27KingpinPeak = 58.23;
+        // WORKING_VALUE: 10 kN covers the largest one-step change (7.2 kN) in the runner event.
+        const double KingpinToleranceKn = 10;
 
         [Test]
         public void KerbStep27cm42_40t_Mesh_MatchesRunnerAndPhone()
         {
             var m = Run(CargoPreset.Gross40t, KerbKind.MeshKerbLayer, 0.27f, 42f, 6.0, "kerb27_42_Gross40t_Mesh");
             Debug.Log($"[TEST] kerb 27 cm 42 km/h 40 t mesh: Unity {m} | runner Fz/static {Step27Fz:F2}, tractor {Step27Tractor:F2} s, pitch {Step27Pitch:F2}° | phone 6.8×, ~0.4 s, +8°");
+            Debug.Log(FormattableString.Invariant($"[B-077] player={Application.platform} Δv={m.MaxDv:F3} m/s; body peak={m.RoadForcePeakKn:F2} kN / {m.RoadTorquePeakKnm:F2} kNm; penetration={m.RoadPenetration * 1000:F2} mm; kingpin={m.KingpinMinKn:F2}–{m.KingpinPeakKn:F2} kN; error={m.KingpinError * 1000:F2} mm"));
+            Assert.LessOrEqual(m.MaxDv, 0.35, "ADR 0165 velocity change per step");
+            Assert.Greater(m.RoadForcePeakKn, 0, "the bumper must touch the road");
+            Assert.Greater(m.RoadTorquePeakKnm, 0, "the bumper force has a lever arm");
+            Assert.Greater(m.RoadPenetration, 0, "the bumper contact is compliant");
+            Assert.LessOrEqual(m.RoadPenetration, 0.05, "ADR 0165 bumper penetration");
+            Assert.AreEqual(0, m.BodyContacts, "PhysX must not duplicate road impulses");
+            Assert.AreEqual(Step27KingpinMin, m.KingpinMinKn, KingpinToleranceKn, "minimum vertical kingpin load [kN]");
+            Assert.AreEqual(Step27KingpinPeak, m.KingpinPeakKn, KingpinToleranceKn, "peak vertical kingpin load [kN]");
+            Assert.LessOrEqual(m.KingpinError, 0.005, "kingpin error");
             AssertClose(Step27Fz, m.FzRatio, 0.20, 0, "Fz / static");
             AssertClose(Step27Tractor, m.TractorAirtime, 0.20, 0.03, "tractor single-wheel unload");
             AssertClose(Step27Pitch, m.PitchMaxDeg, 0.20, 0.2, "pitch peak");
