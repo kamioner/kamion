@@ -56,6 +56,4 @@
 - LOD2 (Low od 42,5 m) pozostał pierwszą, pudełkową bryłą (≤ 60 trójkątów) w nowych wymiarach.
 - Film drogowy i kurz na szybach są na prototyp, nie na instancję (bez zmian).
 - Koszt na A16 / S24+ niezmierzony (UNVERIFIED); trójkątów LOD0 jest mniej niż w r8, rysowań tyle samo lub mniej.
-- Atrybucja Mapillary dla zdjęć użytych jako wzór proporcji (1523897771888181, 513486983365569, 364149059846390):
-  `uv run --project tools/refs python tools/refs/mapillary_fetch.py --region bialystok-industrial-c --use <id>… --attribution`
-  (wymaga `Data/raw/mapillary` z main) — do wykonania przez lidera.
+- Atrybucja trzech zdjęć Mapillary użytych jako wzór proporcji została zapisana w B-131 na podstawie lokalnego manifestu. [Rejestr licencji](../LICENSES.md#zdjęcia-uliczne-mapillary-referencja-d42-adr-0065) · [Wykaz regionu C](../ATTRIBUTION-mapillary.md)

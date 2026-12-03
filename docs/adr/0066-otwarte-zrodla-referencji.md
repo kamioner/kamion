@@ -70,3 +70,9 @@ Otwarte:
 - Kwadrat Park: brak otwartych zdjęć hal, bramy, ramp i portierni (teren prywatny); detale `UNVERIFIED`.
 - Dane Miasta Białystok: brak licencji w metadanych, tylko kontrola pozycji do przeglądu prawnego.
 - Lider: scalenie, kopia `artifacts/refs` z worktree jest już w głównym `artifacts/refs`; przed usunięciem worktree odpiąć junction `Data/raw`.
+
+## Aktualizacja B-131 (2026-12-03)
+
+- ADR 0230 rozstrzyga rolę danych miasta jako referencji poza grą. Audyt licencji #76 (`2045dfe81`) i PR #103 (`db3678f60`) zostały scalone.
+- Próba Openverse zwróciła odpowiedzi na cztery zapytania i dwa pobrane podglądy zachodu bez widocznego oświetlenia ulic. Dla fotografii nocnej Lipowej host pliku zwrócił HTTP 429 po ponowieniach.
+- Trzy kadry M60 (CC0) uzupełniają odniesienia do zmierzchu i wyglądu nocnego oświetlenia. ADR 0071 cytuje dwa zdjęcia hali (CC0). Nadal brakuje potwierdzonych danych o oprawach i fotometrii trasy C oraz zbliżeń szlabanu, portierni i ramp. [Indeks źródeł](../REFERENCES.md#otwarte-zrodla-referencji-d43-adr-0066)
