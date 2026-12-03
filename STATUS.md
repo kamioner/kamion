@@ -1858,3 +1858,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 146,09 s. Obejrzano oba PNG z próby offline; raport z logami i obrazami skopiowano do wspólnego katalogu artefaktów i sprawdzono SHA-256. Kod gry ma identyczne obiekty Git przed i po. Brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b143-s25`. Odbiór High clear i overcast na desce przy zadanym progu jest opisany w `artifacts/codex-b143-s25/WYNIKI.md`.
+
+## codex-backlog-r7-s25 · rozpoznanie
+
+- Baza `dd68625e4`, 153 identyfikatory. Przeczytano reguły, backlog rundy 6, HANDOVER, ADR oraz raporty startu, zleceń i pakowania. Zapis gry pozostaje w zakresie decyzji dla #11 z HANDOVER, więc temat obejmie wyłącznie dokumentację kontraktu.
+- Następny krok. `rg -n 'PlanJob|EndTrip|DeliveryAvailable|WritePackage|write_package' game/Assets/_Project scripts tests/dist` i weryfikacja kandydatów w bieżącym kodzie oraz testach.
