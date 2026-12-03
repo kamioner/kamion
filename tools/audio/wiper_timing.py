@@ -148,8 +148,8 @@ def plot_fast(path, cycle, sweeps, clicks, apply_pitch):
             ax.axvline(event.ms, color=color, linestyle="--", linewidth=1)
         ax.spines[["top", "right"]].set_visible(False)
     for event, label in zip(cycle, ("start", "nawrót", "park")):
-        axes[0].text(event.ms + 8, 0.95, f"{label} {event.ms:g} ms",
-                     transform=axes[0].get_xaxis_transform(), va="top", fontsize=9)
+        axes[0].text(event.ms + 8, 1.03, f"{label} {event.ms:g} ms",
+                     transform=axes[0].get_xaxis_transform(), va="bottom", fontsize=9)
     fig.savefig(path)
     plt.close(fig)
 
