@@ -1943,3 +1943,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Klucz to SHA-256 ZIP i offset wpisu. `atomic_output` publikuje plik po pełnej ekstrakcji. Regresja 4/4 PASS, log w `artifacts/codex-b195-s25/po.txt`.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b195fix-s25 · rozpoznanie
+
+- Baza `17fe8e7a9`, ADR 0166/0173/0219 i raport recenzji potwierdzają niezależny płaski cache pierścienia. Stemple obejmują całe drzewo Python, a zmiana ich kontraktu wymaga zaplanowanej migracji fali.
+- Następny krok po dodaniu próby syntetycznej. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bdot_zip_cache.py`.
