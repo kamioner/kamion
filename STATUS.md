@@ -1776,3 +1776,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: dotnet test -c Release tools/nav-runner/NavRunner.sln
 - Krok 2. Baza nav-runner: 119/119. Ostrzeżenie podłączono do próbkowania drogi i paska minimapy. Dodano 4 przypadki xUnit, w tym ponowny wjazd i prowadzenie. Czas wyświetlania 5 s to WORKING_VALUE.
 - Następny krok: dotnet test -c Release tools/nav-runner/NavRunner.sln
+- Krok 3. Nav-runner 119/119 przed i 123/123 po, bramki GIS 77/77. Obejrzano oba schematy offline 760 × 425. ADR 0168 opisuje stan po B-104.
+- Następny krok lidera po fali 20: git merge --no-ff codex-b104-noreturn-s25. Odbiór Win64 High clear i overcast według WYNIKI.md w katalogu dowodów. Lista kafli do redo jest pusta.
