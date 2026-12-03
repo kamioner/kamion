@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0266 i oba wiersze backlogu opisują pięć zdarzeń na wspólnej osi. Walidator odtworzył dwa kompletne przebiegi i zwrócił `INCOMPLETE` z czasem `null` bez jazdy. Testy celowane 5/5.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b223-s25 · odbiór i przekazanie
+
+- Regresja 151/151, w tym 77/77 budżetów GIS. CLI zwraca 0 dla kompletnych prób i 2 dla urwanej. Obejrzano PNG przed/po. WYNIKI.md zawiera dowody i próbę playera High clear/overcast dla lidera. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b223-s25`.
