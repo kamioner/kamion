@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeszło 80 stanów dla 10 syntetycznych konfiguracji. Na zapisanym Low sekwencja to Low → High → High po powrocie do Boot w tej samej sesji → Low po restarcie bez flagi. Porównano też niezmienione bajty pliku w obu stanach z flagą.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b225-s25 · backlog i materiały odbioru
+
+- Uzupełniono oba wiersze B-225. Obejrzano PNG przebiegu syntetycznego i dwa archiwalne zestawienia High (clear, overcast). Ślad #12 oraz reakcja gracza pozostają do zebrania przez lidera.
+- Następny krok. `Get-Content artifacts/codex-b225-s25/pytest-budzety.txt -Tail 10`, po czym przekazać WYNIKI.md z planem odbioru #12.
