@@ -122,6 +122,8 @@ def seam_shear(net, c, st, T, N, hw):
     add = {1.0: None, -1.0: None}
     clip = False
     for end, node, i in (("a", c.node_a, 0), ("b", c.node_b, len(st) - 1)):
+        if (getattr(c, "id", None), 0 if end == "a" else -1) in getattr(net, "bridge_seams", {}):
+            continue                     # a matched deck uses a common square cut through its axis
         nd = net.nodes.get(node) or {}
         u = nd.get("seam_u")
         if u is None or not nd.get("boundary") or abs((s0 if end == "a" else c.length - s1)) > 0.05:
@@ -298,6 +300,10 @@ def build_ribbon(buf: MeshBuf, net, c, coarse=False):
     layer = "collision" if coarse else "road"
     P = c.line.point(st)
     Tn, N = c.line.frame(st)
+    for i, trim in ((0, c.t_a), (-1, c.t_b)):
+        join = getattr(net, "bridge_seams", {}).get((c.id, i))
+        if join is not None and trim == 0.0:
+            P[i], N[i] = join.xy, join.normal
     hw = c.hw_at(st)
     NL, NR, seam_clip = seam_shear(net, c, st, Tn, N, hw)
     if seam_clip:
@@ -966,6 +972,8 @@ def build_bridge_extras(buf, c, st, P, N, hw, br):
         if not hero:
             buf.add("bridge", "bridge_soffit", V, V[:, :2], Ts, src=c.id + ":soffit")
         tt0, nn0 = c.line.frame(ss)
+        if c.meta.get("bridge_cuts"):
+            nn0 = N[sel]                  # the cap, fascia and rail share the deck's joint
         for side, sgn in (("L", 1.0), ("R", -1.0)):
             if not active[side][run[0]]:
                 continue
@@ -1076,7 +1084,7 @@ def build_bridge_extras(buf, c, st, P, N, hw, br):
                                     src=c.id + ":wall_cone")
         # balustrade on both cap edges (WORKING_VALUE geometry, low confidence): open steel railing =
         # handrail band at 1.0-1.1 m + mid rail at 0.45-0.60 m + posts every 2 m, set 0.15 m in from the edge
-        tt, nn = c.line.frame(ss)
+        nn = nn0
         # ADR 0110: no balustrade where a noise screen stands on the same edge (the screen is the edge protection; with
         # the barrier-railing that made three rail systems side by side, REVIEW s10-0100 P1-6 p0_lamp_w1101181473_eye)
         scr = screen_sides(c, style)                 # ADR 0125: an edge without a screen keeps its railing
@@ -1232,7 +1240,7 @@ def box(buf, layer, mat, center_xy, along, half_l, half_w, z0, z1, src):
 
 
 def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None):
-    """Abutments at both ends of each bridge run and piers every <= BRIDGE_PIER_SPACING (low confidence)."""
+    """Abutments at physical ends and piers every <= BRIDGE_PIER_SPACING (low confidence)."""
     if not c.bridge.any() or c.meta.get("absorbed"):
         return
     s = c.line.s
@@ -1243,14 +1251,18 @@ def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None
     runs = np.split(idx, np.where(np.diff(idx) > 1)[0] + 1)
     for run in runs:
         sa, sb = s[run[0]], s[run[-1]]
+        cuts = c.meta.get("bridge_cuts", ())
+        cut_a = run[0] == 0 and 0 in cuts
+        cut_b = run[-1] == len(s) - 1 and -1 in cuts
         if skip_run is not None and sa <= max(skip_run) and sb >= min(skip_run):
             continue
-        if sb - sa < 4:
+        if sb - sa < 4 and not (cut_a or cut_b):
             continue
         hwmax = float(c.hw[run].max())
         width = 2 * (hwmax + S.KERB_TOP_W + bridge_cap_w(c))
         style = bridge_style(c)
-        for s_end in (sa, sb):
+        ends = [s_end for s_end, cut in ((sa, cut_a), (sb, cut_b)) if not cut]
+        for s_end in ends:
             p = c.line.point(s_end)
             t, _ = c.line.frame(s_end)
             zt = float(c.zc(s_end)) - S.BRIDGE_DECK_THICKNESS
@@ -1263,6 +1275,8 @@ def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None
             s0 = sa + span * k / (npier + 1)
             for shift in (0, 4, -4, 8, -8, 12, -12):
                 sp_ = s0 + shift
+                if (cut_a or cut_b) and not sa < sp_ < sb:
+                    continue
                 p = c.line.point(sp_)
                 t, nn = c.line.frame(sp_)
                 cols = [p + nn * f * hwmax * 0.6 for f in (-1, 1)]
@@ -1275,7 +1289,8 @@ def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None
                         cylinder(buf, "bridge", style["pier_mat"], q, style["pier_r"], zg - 0.5, zt, c.id + ":pier")
                 placed += 1
                 break
-        report.append({"chain": c.id, "span_m": round(span, 1), "piers": placed, "confidence": "low",
+        report.append({"chain": c.id, "span_m": round(span, 1), "piers": placed, "abutments": len(ends),
+                       "cut_ends": int(cut_a) + int(cut_b), "confidence": "low",
                        "note": "deck height interpolated between abutments; piers placed by rule (no data)"})
 
 

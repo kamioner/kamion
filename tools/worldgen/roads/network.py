@@ -407,6 +407,10 @@ def load(graph: dict, origin, overrides: list | None = None) -> Network:
         if any(eid in seam_stubs for eid, _ in c.edges):
             c.meta["seam_stub"] = True
         prepare_chain(c, net, sec_index)
+        cuts = tuple(i for i, nid in ((0, c.node_a), (-1, c.node_b))
+                     if nid in cut_nodes and c.bridge[i])
+        if cuts:
+            c.meta["bridge_cuts"] = cuts
     from . import compact_roundabout as CR_          # ADR 0274: designed lanes of kerb-mode compact roundabouts
     CR_.lay_lanes(net)
     return net
@@ -1786,6 +1790,10 @@ def structure_sides(c: Chain, mask: np.ndarray, net=None, index=None):
         d["mat"][mask] = MAT_BRIDGE_ASPHALT if asphalt else 2
         raw["depth"][mask] = float(style.get("deck_depth_m", S.BRIDGE_DECK_THICKNESS)) + S.BRIDGE_KERB_H
         d["h"], d["w"], d["depth"] = smooth_1d(raw["h"], sig), smooth_1d(raw["w"], sig), smooth_1d(raw["depth"], sig)
+        for i in c.meta.get("bridge_cuts", ()):
+            if mask[i] and (c.id, i) in getattr(net, "bridge_seams", {}):
+                for dim in ("h", "w", "depth"):
+                    d[dim][i] = raw[dim][i]
         if limits is not None:
             old = d.get("structure_limit", np.full(len(c.hw), np.inf))
             old[mask] = limits[side][mask]

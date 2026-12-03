@@ -1833,3 +1833,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-134 pozostaje otwarte: HANDOVER i raporty fal 26–27 opisują ryzyko, a `build_bridge_supports` emituje dwa przyczółki na każdy odcinek. ADR 0319 dotyczy głównie szwu jezdni; spód pomostu używa odrębnych kierunków przekrojów.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_bridge_seams_b134.py` po dodaniu odtwarzalnych przypadków cięcia.
+
+## codex-b134-s25 · generator i próby syntetyczne
+
+- Model rozpoznaje cięcia z grafu. Pas renderowany, kolizja i spód używają wspólnego przekroju na dopasowanym końcu. Pięć prób syntetycznych przeszło, w tym odwrócone kierunki, dwa boki narożnika i prawdziwy koniec na granicy.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_bridge_seams_b134.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

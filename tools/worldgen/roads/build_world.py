@@ -1062,7 +1062,7 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
             rail_attach.update(RA.attach(net, rail0))
             log("rail crossings attached:", rail_attach)
         return n_drops
-    w = pipeline.build(region_id, hf=hf, side_edit=_plot_side_edit)
+    w = pipeline.build(region_id, hf=hf, side_edit=_plot_side_edit, bridge_seams=w0.net.bridge_seams)
     w.plot_plan = plot_plan
     log(f"kerb drops applied: {w.stats.get('side_edit')}")
     w.stats["nmt_replaced_under_decks"] = int(bad.sum())
@@ -1846,6 +1846,7 @@ def qa_report(w, mk_report, mask):
             "fork_tapers": w.stats.get("fork_tapers", []),
             "fork_abreast": w.stats.get("fork_abreast", []),
             "seam_tapers": w.stats.get("seam_tapers", []),             # ADR 0275
+            "bridge_seams": w.stats.get("bridge_seams", []),
             "seam_shoulders": w.stats.get("seam_shoulders", {}),
             "sides_on_carriageway_culled": w.stats.get("sides_on_carriageway_culled", {}),
             # review s23 D18 P1: `built` / `notes` of every compact roundabout (ADR 0218 5c, 0274) - a silent failure of
