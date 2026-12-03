@@ -95,6 +95,7 @@ Masy: pusty zestaw 14,5 t / 40 t. Tam, gdzie są dwie liczby, pierwsza dotyczy p
 | 8 | `lane_change_80` | przegub 0,84 / 0,81°, RA 0,992 / 0,997, bez oderwania kół | RA 0,8–1,6; ≤ 6° | W |
 | 9 | `jackknife_wet_curve_noabs` / `_retarder_noabs` (pusty) | przegub **87,44°** / 92,65° | ≥ 30° (musi być możliwy) | W; stan przed ADR 0228 / PR #113 |
 | 9 | `jackknife_wet_curve_abs_50/_100` | 7,67 / 4,55° (pusty), 5,16 / 5,16° (40 t) | ≤ 10° | W |
+| 10 | `reverse_grade6pct_comb` | szczyt 4,73 / 5,20 km/h (pusty / 40 t), od 8 s odpowiednio 4,00–4,27 / 3,99–4,39 km/h | szczyt ≤ 5,5 km/h, od 8 s 3,5–4,5 km/h wstecz | W (B-071, regulator runnera, zjazd po analitycznej rampie 6%) |
 | 11 | `curb_15cm_left_comb` | Fz maks. 3,25 / 2,95 × statyczne, przechył naczepy 2,79 / 3,39° | ≤ 4×; ≤ 8° | W (kontakt analityczny) |
 | 11 | `kerb_step_27cm_42kmh_comb` (40 t, z koliderami, D58) | Fz 6,03×, oderwanie osi 0,39 s, zgniot zderzaka 0,036 m | 5,2–7,5×; ≤ 0,5 s; ≤ 0,05 m | W (ADR 0165) |
 | 12 | dt 50/60/100/120 Hz; podkroki 2/4/8 | maks. odchyłka 0,63 % (0–60 40 t); podkroki 0,56 % | ≤ 5 % | W |

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "reverse_grade6pct_comb",
-  "description": "Reversing the combination up a 6% ramp (dock approach) at 4 km/h target",
+  "description": "Reversing the combination down a 6% ramp at a 4 km/h target",
   "spec": "docs/04 s6.10",
   "variants": [
     "empty",
@@ -25,8 +25,22 @@
     {
       "metric": "min_speed_kmh",
       "status": "WORKING_VALUE",
-      "source": "ramp reversing speed bounded: SpeedFwd < 0 in reverse, |v| <= 12 km/h means min_speed_kmh >= -12",
-      "min": -12
+      "source": "B-071: launch overshoot <= 1.5 km/h (measured 1.20 km/h at 40 t)",
+      "min": -5.5
+    },
+    {
+      "metric": "min_speed_kmh",
+      "status": "WORKING_VALUE",
+      "source": "B-071: after the launch transient, allow 0.5 km/h overspeed (measured 0.40 km/h at 40 t)",
+      "min": -4.5,
+      "from": 8
+    },
+    {
+      "metric": "max_speed_kmh",
+      "status": "WORKING_VALUE",
+      "source": "B-071: after 8 s, keep reversing within 0.5 km/h of target; signed speed rejects rolling forward or stopping",
+      "max": -3.5,
+      "from": 8
     },
     {
       "metric": "stalled",
@@ -43,19 +57,19 @@
     {
       "metric": "drift_m",
       "status": "WORKING_VALUE",
-      "source": "makes progress up the ramp: >= 8 m displacement in 40 s at 4 km/h target (4 km/h x 40 s = 44 m theoretical, minus ramp-up)",
+      "source": "makes progress along the ramp: >= 8 m displacement in 40 s",
       "min": 8
     },
     {
       "metric": "final_z_m",
       "status": "WORKING_VALUE",
-      "source": "heading 0, grade rises towards +z: reversing up the ramp means z decreases by >= 5 m",
+      "source": "heading 0, grade rises towards +z: reversing downhill decreases z",
       "max": -5
     },
     {
       "metric": "max_articulation_deg",
       "status": "WORKING_VALUE",
-      "source": "trailer stays aligned in straight reverse: articulation << mechanical stop +/-90 deg",
+      "source": "trailer stays aligned in straight reverse",
       "max": 20
     },
     {
