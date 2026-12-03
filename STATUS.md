@@ -1853,3 +1853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 6/6 prób B-143 w runnerze fizyki. Równowagi 86/94°C, wejście na próg termostatu po 999/333 s od 7°C, stygnięcie z 94°C do 7,216°C po 6 h. Zadane 105°C daje ostrzeżenie, a po 1 s pełnego obciążenia daje 104,758°C. Błąd CS0246 w zastanym runnerze sterowania dotyczy typu UnityEngine.Color w podglądzie lusterka.
 - Następny krok. `Get-Content artifacts/codex-b143-s25/dotnet-po.txt` do przygotowania wykresów z logu i raportu; następnie sprawdzić wynik pytest GIS.
+
+## codex-b143-s25 · przekazanie
+
+- GIS 77/77 w 146,09 s. Obejrzano oba PNG z próby offline; raport z logami i obrazami skopiowano do wspólnego katalogu artefaktów i sprawdzono SHA-256. Kod gry ma identyczne obiekty Git przed i po. Brak kafli do odświeżenia.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b143-s25`. Odbiór High clear i overcast na desce przy zadanym progu jest opisany w `artifacts/codex-b143-s25/WYNIKI.md`.
