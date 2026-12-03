@@ -1953,3 +1953,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Plan fali 26 i raport planisty zawierają długości i szwy, a HANDOVER potwierdza integrację planu. W kodzie działa prefetch narożny z jednym slotem. Brakuje śladu nominalnego i próby opóźnienia dla obu jezdni.
 - Następny krok. `git show HEAD:game/Assets/_Project/World/Runtime/Streaming/StreamingPolicy.cs` i przygotowanie próby offline na kopii danych planu.
+
+## codex-b212-s25 · symulacja offline
+
+- Próba używa produkcyjnych klas StreamingPolicy, TileGraph i EdgeClosureRules pod .NET. Pierwszy przebieg przy 90 km/h pokazał Ready 68,193 m po początku pomostu w stronę Zambrowa przy nominalnych czasach ADR. Opóźnienie aktywacji o 12 s wymusiło postój w obu kierunkach.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_d67_etap8.py`
