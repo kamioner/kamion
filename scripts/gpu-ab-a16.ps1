@@ -49,6 +49,8 @@ param(
     [ValidateRange(1, 20)] [int]$Repeats = 3,
     [ValidateRange(1, 50)] [int]$BaselineEvery = 4,
     [ValidateSet('Low', 'Medium', 'High', 'Ultra')] [string]$Tier = 'Low',
+    # Apply the same optional lighting preset to the baseline and all variants.
+    [ValidateSet('', 'clear', 'overcast')] [string]$Lighting = '',
     # Frame cap of the runs. 30 = the condition of the gate numbers (B-113). -Uncapped (fps 240) removes the cap so the
     # Mali governor does not stretch the GPU time (ADR 0106 / 0136: use it to rank elements, the cap to check the budget).
     [int]$Fps = 30,
@@ -148,6 +150,7 @@ $fpsLabel = if ($Uncapped) { 'uncapped (fps 240)' } else { "$Fps" }
 $overhead = 25   # s per run: launch, pull, screencap, dumpsys (WORKING_VALUE, not measured)
 $totalS = ($plan | ForEach-Object { $_.place.seconds + $overhead } | Measure-Object -Sum).Sum
 Write-Host "== gpu-ab: $($tests.Count) variant(s) + baseline, $($places.Count) place(s) [$(($places | ForEach-Object id) -join ', ')], $Repeats repeat(s), tier $Tier, cap $fpsLabel, mode $Mode"
+if ($Lighting) { Write-Host "   lighting: $Lighting (all runs)" }
 Write-Host "   $($plan.Count) runs, about $([Math]::Round($totalS / 60)) min without cool-down waits (per run: place seconds + ~$overhead s)"
 if ($DryRun) {
     Write-Host 'DRY RUN - plan only, nothing executed:'
@@ -251,7 +254,7 @@ try {
     foreach ($p in 'ro.product.model', 'ro.soc.model', 'ro.build.version.release', 'ro.hardware.egl') { $props[$p] = (& $Adb -s $Serial shell getprop $p).Trim() }
     $session = [ordered]@{
         schema = 'truck-sim-pl/gpu-ab-session/1'; timestamp = $ts; serial = $Serial; device = $props; tier = $Tier
-        fps = $(if ($Uncapped) { 240 } else { $Fps }); fpsLabel = $fpsLabel; mode = $Mode; region = $Region; repeats = $Repeats
+        fps = $(if ($Uncapped) { 240 } else { $Fps }); fpsLabel = $fpsLabel; mode = $Mode; region = $Region; repeats = $Repeats; lighting = $Lighting
         baselineEvery = $BaselineEvery; warmupSeconds = $places[0].warmup; speedKmh = $SpeedKmh; maxBatteryC = $MaxBatteryC
         places = @($places | ForEach-Object id); variants = @($baselineId) + $tests; apk = $apkInfo
         catalog = $Catalog; repoHead = (Get-GitShortSha); plannedRuns = $plan.Count
@@ -284,6 +287,7 @@ try {
             # The variant label is always sent: the game logs "[GPUAB] ... abtag=<id>" and the run is checked against it.
             $kv = @("rq_abtag=$($r.variant)")
             foreach ($k in $extras.Keys) { $kv += "$k=$($extras[$k])" }
+            if ($Lighting) { $kv += "lighting=$Lighting" }
             $dm = @('-Serial', $Serial, '-Launch', '-DurationSeconds', "$($pl.seconds)", '-WarmupSeconds', "$($pl.warmup)", '-Tier', $Tier, '-Scene', 'WorldC')
             if ($Uncapped) { $dm += '-Uncapped' } else { $dm += @('-Fps', "$Fps") }
             if ($Mode -eq 'Drive') {
@@ -318,6 +322,11 @@ try {
             if ($code -ne 0 -or -not $m -or -not $m.frameTime) { $reasons += "frame log missing (device-metrics exit $code)" }
             if (-not $started) { $reasons += $(if ($Mode -eq 'Drive') { 'autopilot did not start (no [LAB] DrivingLab ready ... autopilot=route)' } else { "control camera $($pl.camera) not active" }) }
             if (-not $tagged -and -not $NoTagCheck) { $reasons += "no '[GPUAB] ... abtag=$($r.variant)' in logcat: APK without ADR 0241 switches or arguments not delivered" }
+            if ($Lighting) {
+                $lightingLogged = Select-String -Path $logRun -SimpleMatch "[CONTROLS] session lighting=$Lighting tier=" -List
+                $lightingFailed = Select-String -Path $logRun -SimpleMatch "[LAB] lighting=${Lighting}: no such preset" -List
+                if (-not $lightingLogged -or $lightingFailed) { $reasons += "lighting preset $Lighting was not confirmed by the game" }
+            }
             if ($m -and $null -ne $m.thermalStatus -and $m.thermalStatus -ge 2) { $reasons += "thermal status $($m.thermalStatus) >= 2 after the run" }
             $run.valid = ($reasons.Count -eq 0)
             $run.rejectReason = $reasons -join '; '

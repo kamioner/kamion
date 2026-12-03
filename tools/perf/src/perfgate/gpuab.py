@@ -448,7 +448,7 @@ def _md(v, signed=False):
 
 def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict | None = None) -> str:
     s = session or {}
-    lines = ["# A/B GPU — tabela wariantów (ADR 0241, B-113)", ""]
+    lines = ["# A/B GPU — tabela wariantów (ADR 0241)", ""]
     if s:
         apk = s.get("apk") or {}
         lines += [
@@ -457,6 +457,8 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
             f"powtórzeń: {s.get('repeats', '?')}, rozgrzewka {s.get('warmupSeconds', '?')} s.",
             f"- APK: `{apk.get('file', '?')}` sha256 `{apk.get('sha256', '?')}`.",
         ]
+        if s.get("lighting"):
+            lines.append(f"- Oświetlenie sesji: `{s['lighting']}`.")
     ok = [r for r in runs if r.valid]
     lines += [
         f"- Przebiegi: {len(ok)} ważnych, {len(runs) - len(ok)} odrzuconych. Percentyle: nearest-rank po rozgrzewce, jak `device-metrics.ps1`.",

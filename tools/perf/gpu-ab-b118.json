@@ -1,0 +1,119 @@
+{
+  "schema": "truck-sim-pl/gpu-ab-variants/1",
+  "adr": "docs/adr/0241-gpu-ab-a16-low.md",
+  "note": "B-118: diagnostyka A16 Low. Koszty do pomiaru na aktualnym APK.",
+  "tier": "Low",
+  "baseline": "baseline",
+  "variants": [
+    {
+      "id": "baseline",
+      "extras": {},
+      "role": "baseline",
+      "default": true,
+      "est_gpu_ms": [0, 0],
+      "est_status": "REFERENCE",
+      "est_source": "Bieżący profil Low na tym samym APK.",
+      "visual": "Profil wysyłkowy."
+    },
+    {
+      "id": "worldgi-off",
+      "extras": {"rq_worldgi": "0"},
+      "role": "ceiling",
+      "default": true,
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "ADR 0064 § Consequences / open.",
+      "visual": "Diagnostyka wypalonej widoczności nieba i cieni świata."
+    },
+    {
+      "id": "clouds-flat",
+      "extras": {"rq_clouds": "-1"},
+      "role": "ceiling",
+      "default": true,
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "ADR 0080, WorldAtmosphere.CloudOverride.",
+      "visual": "Płaska kopuła zamiast domyślnego modelu nieba."
+    },
+    {
+      "id": "haze-off",
+      "extras": {"rq_haze": "0"},
+      "role": "ceiling",
+      "default": true,
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "ADR 0080, WorldAtmosphere.HazeOverride.",
+      "visual": "Mgła bez warstwy przyziemnej."
+    },
+    {
+      "id": "toe-off",
+      "extras": {"rq_look": "0"},
+      "role": "ceiling",
+      "default": true,
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "ADR 0080, WorldAtmosphere.ResolveLook.",
+      "visual": "Wariant A krzywej cieni. Efekt sprawdzić w danym presecie Low."
+    },
+    {
+      "id": "vehicle-range-45",
+      "extras": {"rq_vehcull": "45"},
+      "role": "ceiling",
+      "default": true,
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "ADR 0041 opisuje oryginalny zakres LOD2, ADR 0136 opisuje nowszy cull w Low.",
+      "visual": "Za 45 m znikają pojazdy instancjonowane i ich plamy kontaktowe."
+    },
+    {
+      "id": "parked-cars-off",
+      "extras": {"rq_ab": "pp:car_/van_"},
+      "role": "ceiling",
+      "default": false,
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "ADR 0136 r2, przeplatane okna. Czytać deltę B − A wewnątrz przebiegu.",
+      "visual": "W oknach B znikają prototypy car_* i van_*. Plamy kontaktowe nadal są widoczne."
+    },
+    {
+      "id": "vehicle-lod-half",
+      "extras": {"rq_ab": "vl:0.5"},
+      "role": "diagnostic",
+      "default": false,
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "ADR 0136 r2 oraz WorldInstances.Draw dla zmiany progów.",
+      "visual": "W oknach B progi przełączeń LOD pojazdów i podłoga LOD0 są mnożone przez 0,5."
+    },
+    {
+      "id": "parked-glass-off",
+      "extras": {"rq_ab": "off:m.car_glass_tint"},
+      "role": "ceiling",
+      "default": false,
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "ADR 0041 i materiał car_glass_tint w streetscape/materials.py.",
+      "visual": "W oknach B szyby LOD0 aut tracą przebieg ForwardLit razem z warstwą kurzu na szkle."
+    },
+    {
+      "id": "parked-carpaint-off",
+      "extras": {"rq_ab": "kwoff:m.car_paint_:_carpaint"},
+      "role": "ceiling",
+      "default": false,
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "ADR 0078 i 0089, lokalny keyword WorldPBR oraz warunek car_paint_ w WorldPbrMaterials.",
+      "visual": "W oknach B auto ma bazowy materiał World PBR. Różnica obejmuje także film na lakierze w gałęzi _CARPAINT."
+    },
+    {
+      "id": "plot-kit-off",
+      "extras": {"rq_ab": "off:m.plot_kit"},
+      "role": "ceiling",
+      "default": false,
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "ADR 0114 i 0124, WorldPlotKit oraz przełącznik materiałów z ADR 0136.",
+      "visual": "W oknach B wyłączone są przebiegi materiałów plot_kit. Siatki pozostają w danych."
+    }
+  ]
+}
