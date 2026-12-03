@@ -1821,3 +1821,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b118-s25 — katalog i narzędzie pomiarowe
 - Dodano katalog osobny od B-113: 5 wariantów domyślnych i 5 opcjonalnych (okna A/B). Runner wymusza i potwierdza wspólny preset oświetlenia, jeśli podano -Lighting.
 - Pierwsze dry-run clear/overcast po 42 przebiegi. Następny krok: `pwsh scripts/gpu-ab-a16.ps1 -DryRun -Catalog tools/perf/gpu-ab-b118.json -Mode Camera -Variants parked-glass-off,parked-carpaint-off,plot-kit-off` i instrukcja odbioru po #12.
+
+### codex-b118-s25 — odbiór offline
+- Testy przez wgpy.cmd: GIS 77/77, perfgate 62/62. Dry-run: 42 przejazdy clear, 42 próby kamer overcast i 21 prób w planie materiałowym. Obejrzano cztery archiwalne pary PNG.
+- Procedura po #12: docs/reports/perf/B-118-plan.md. Następny krok lidera: `pwsh scripts/gpu-ab-a16.ps1 -DryRun -Catalog tools/perf/gpu-ab-b118.json -Segments A,B -Lighting clear`.
