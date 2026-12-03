@@ -1893,3 +1893,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 152/152 z asercją publikacji dopiero po drugim odcinku. GIS 77/77 w 106,19 s. Obejrzano oba PNG, zweryfikowano SHA-256 ośmiu kopii raportu i dowodów. Brak kafli do odświeżenia.
 - Następny krok lidera po #12. `git diff 0d7d0e871..codex-b156-s25` i odbiór z `artifacts/codex-b156-s25/WYNIKI.md`.
+## codex-b156fix-s25 · rozpoznanie P2
+
+- Baza `387549b08`. Odczytano HANDOVER, raport autora, recenzję held3, raport integracji oraz ADR 0300, 0302, 0307 i projekt ADR przewozów. Kod zadania i integracja partii 2 nadal uwzględniają granicę oferty bez wymaganych scen.
+- Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj --nologo --filter FullyQualifiedName~CrossingUnavailablePickupBoundaryKeepsSearch` po dodaniu próby regresji do istniejącego zestawu.
