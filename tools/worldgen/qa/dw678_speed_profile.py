@@ -33,10 +33,34 @@ SITES = {
 DIRECTIONS = {"dw678-to-lupianka": "Łupianka Stara", "dw678-to-krywlany": "Krywlany"}
 SIGN_CODES = {"D-42", "D-43", "B-34"}
 LIPOWA_SIGN = 12184867233
+EXPORT_COLUMNS = (
+    "kafel", "plik", "kod", "identyfikator", "kierunek_trasy", "kierunek_wg_wezla",
+    "yaw_rad", "iloczyn_skalar", "osm_way", "krawedz", "graf", "zrodlo_grafu",
+    "dystans_m", "stacja_m", "os_m", "okna", "E", "N", "teren", "graf_sha256",
+    "plik_sha256", "status_eksportu",
+)
 
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def graph_inputs(tile):
+    root = DATA / "Regions" / tile
+    inputs = {}
+    for name in ("roads.graph.json", "overrides.yaml", *pipeline.GENERATED_OVERRIDES):
+        try:
+            data = (root / name).read_bytes()
+        except FileNotFoundError:
+            inputs[name] = None
+        else:
+            # Match the world manifest's CRLF-independent input hashes (ADR 0173).
+            inputs[name] = sha256(data.replace(b"\r\n", b"\n"))
+    return inputs
 
 
 def link_path(tile, link):
@@ -74,7 +98,7 @@ def terminal_segment(directed, edges, nodes, point, returning):
     return pieces[0]
 
 
-def route_edges(terminal):
+def route_edges(terminal, graphs):
     cfg = yaml.safe_load((DATA / "Streaming/route_links.yaml").read_text(encoding="utf-8"))
     links = {link["id"]: link for link in cfg["links"]}
     for corridor in cfg["corridors"]:
@@ -83,10 +107,15 @@ def route_edges(terminal):
         direction = DIRECTIONS[corridor["id"]]
         station = 0.0
         for tile, source in zip(corridor["tiles"], corridor["paths"], strict=True):
+            inputs = graph_inputs(tile)
             if source == "route":
                 graph, directed, nodes = control_route_path(tile)
             else:
                 graph, directed, nodes = link_path(tile, links[source.removeprefix("link:")])
+            graph_id = sha256(json.dumps(graph, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+            snapshot = {"effective_sha256": graph_id, "inputs_sha256": inputs}
+            if inputs != graph_inputs(tile) or graphs.setdefault(tile, snapshot) != snapshot:
+                raise ValueError(f"{tile}: graph inputs changed during the audit")
             edges = {e["id"]: e for e in graph["edges"]}
             path = [oriented_edge(directed, edges, u, v) for u, v in zip(nodes, nodes[1:])]
             if tile == "dw678-13":
@@ -125,7 +154,7 @@ def extract_pbf(way_ids, area):
                 signs.extend((obj.id, Point(to_xy.transform(obj.lon, obj.lat)), code, direction, raw) for code in relevant)
     if way_ids - ways.keys():
         raise ValueError(f"Missing PBF ways: {sorted(way_ids - ways.keys())}")
-    return ways, signs
+    return ways, signs, {"file": source["local_path"], "sha256": source["sha256"]}
 
 
 def projected_sites(axis, line):
@@ -180,7 +209,81 @@ def mapped_signs(profile, route, ways, signs):
                        osm_za=row["limit_osm"] if after else "", teren="UNVERIFIED")
 
 
-def exported_signs(profile, route, axis, boundary):
+def cached_instances(tile, graph_inputs_sha256, origin):
+    """Compare one read of each cached chunk with the checkout's world manifest."""
+    manifest_path = DATA / "Regions" / tile / "generated/world_manifest.json"
+    world = DATA / "raw/derived" / tile / "world"
+    issues, expected, files, plates = [], {}, {}, []
+    manifest_sha = None
+    try:
+        manifest_bytes = manifest_path.read_bytes()
+        manifest_sha = sha256(manifest_bytes)
+        manifest = json.loads(manifest_bytes)
+        if manifest["region"] != tile or not manifest["chunks"]:
+            raise ValueError("wrong region or empty chunk list")
+        for chunk in manifest["chunks"]:
+            name, metadata = f"instances_{chunk['id']}.json", chunk["instances"]
+            if metadata["file"] != f"Data/raw/derived/{tile}/world/{name}" or name in expected:
+                raise ValueError("unexpected or repeated instance path")
+            expected[name] = metadata
+        if manifest.get("origin_epsg2180") != {"x": origin["x"], "y": origin["y"]}:
+            issues.append("origin_mismatch")
+        sources = manifest["sources_sha256"]
+        for name, actual in graph_inputs_sha256.items():
+            if name in sources and sources[name] != actual:
+                issues.append(f"graph_input_mismatch:{name}")
+            elif name == "roads.graph.json" and not sources.get(name):
+                issues.append(f"graph_input_unrecorded:{name}")
+    except FileNotFoundError:
+        issues.append("missing_manifest")
+    except (ValueError, KeyError, TypeError):
+        issues.append("invalid_manifest")
+        expected.clear()
+
+    present = {path.name for path in world.glob("instances_*.json")}
+    missing, extra = sorted(expected.keys() - present), sorted(present - expected.keys())
+    if not present:
+        issues.append("no_instance_files")
+    if missing:
+        issues.append("missing_chunks")
+    if extra and expected:
+        issues.append("unexpected_chunks")
+
+    # Keep observations from readable files even when their provenance is unresolved.
+    # When a manifest lists chunks, stale files from outside that export are excluded.
+    names = sorted(expected.keys() & present) if expected else sorted(present)
+    for name in names:
+        metadata = expected.get(name, {})
+        record = files[name] = {"sha256": None, "expected_sha256": metadata.get("sha256")}
+        try:
+            data = (world / name).read_bytes()
+            record["sha256"] = sha256(data)
+            items = json.loads(data)["instances"]
+            if not isinstance(items, list):
+                raise ValueError("instances is not a list")
+            chunk_plates = [item for item in items if item["p"] in {"plate_D-42", "plate_D-43"}]
+            for item in chunk_plates:
+                if not all(math.isfinite(item[key]) for key in ("e", "n", "yaw")) or not isinstance(item["src"], str):
+                    raise ValueError("invalid plate position, orientation or source")
+        except (OSError, ValueError, KeyError, TypeError):
+            issues.append(f"unreadable_chunk:{name}")
+            continue
+        plates.extend((name, item) for item in chunk_plates)
+        if metadata and record["sha256"] != record["expected_sha256"]:
+            issues.append(f"chunk_sha256_mismatch:{name}")
+        if metadata and len(items) != metadata.get("count"):
+            issues.append(f"chunk_count_mismatch:{name}")
+
+    return plates, {
+        "status": "UNVERIFIED" if issues else "manifest_match",
+        "issues": issues, "manifest_sha256": manifest_sha,
+        "expected_chunks": len(expected) if expected else None,
+        "missing_files": missing, "unexpected_files": extra if expected else [],
+        "files": files,
+    }
+
+
+def exported_signs(profile, route, axis, boundary, graphs, exports):
     """Survey cached sign instances. Distance and facing only identify candidates off the centreline."""
     expected = {"D-42": next(s["kierunek_trasy"] for s in boundary
                             if s["osm_node"] == LIPOWA_SIGN and s["dotyczy"] == "tak"),
@@ -192,48 +295,50 @@ def exported_signs(profile, route, axis, boundary):
             near_route.setdefault(row["kafel"], []).append((row, record[-1]))
     for tile, edges in near_route.items():
         origin = pipeline.load_region(tile)["origin"]
-        for path in sorted((DATA / "raw/derived" / tile / "world").glob("instances_*.json")):
-            for item in load(path)["instances"]:
-                if item["p"] not in {"plate_D-42", "plate_D-43"}:
+        graph = graphs[tile]
+        candidates, export = cached_instances(tile, graph["inputs_sha256"], origin)
+        exports[tile] = export
+        for name, item in candidates:
+            point = Point(origin["x"] + item["e"], origin["y"] + item["n"])
+            station = axis.project(point)
+            sites = ";".join(site for site, (_, _, a, b) in SITES.items() if a <= station <= b)
+            if not sites:
+                continue
+            face = (-math.sin(item["yaw"]), math.cos(item["yaw"]))
+            matches = []
+            for row, line in edges:
+                distance = line.distance(point)
+                if distance > 15.0:  # Existing OSM sign snap radius, used here to shortlist candidates.
                     continue
-                point = Point(origin["x"] + item["e"], origin["y"] + item["n"])
-                station = axis.project(point)
-                sites = ";".join(name for name, (_, _, a, b) in SITES.items() if a <= station <= b)
-                if not sites:
-                    continue
-                face = (-math.sin(item["yaw"]), math.cos(item["yaw"]))
-                matches = []
-                for row, line in edges:
-                    distance = line.distance(point)
-                    if distance > 15.0:  # Existing OSM sign snap radius, used here to shortlist candidates.
-                        continue
-                    along = line.project(point)
-                    a = line.interpolate(max(0, along - 1))
-                    b = line.interpolate(min(line.length, along + 1))
-                    dot = ((b.x - a.x) * face[0] + (b.y - a.y) * face[1]) / a.distance(b)
-                    if dot <= -math.sqrt(0.5):  # WORKING_VALUE: candidate faces approaching traffic within 45°.
-                        matches.append((distance, row, along, dot))
-                if matches:
-                    distance, row, along, dot = min(matches, key=lambda match: match[0])
-                    code = item["p"].removeprefix("plate_")
-                    expected_direction = expected[code] if item["src"].startswith(f"osm:node/{LIPOWA_SIGN}") else "UNVERIFIED"
-                    yield dict(kafel=tile, plik=path.name, kod=code,
-                               identyfikator=item["src"], kierunek_trasy=row["kierunek"],
-                               kierunek_wg_wezla=expected_direction, yaw_rad=item["yaw"], iloczyn_skalar=round(dot, 5),
-                               osm_way=row["osm_way"], krawedz=row["krawedz"], graf=row["graf_kmh"],
-                               zrodlo_grafu=row["graf_zrodlo"], dystans_m=round(distance, 3),
-                               stacja_m=round(row["od_m"] + along, 3), os_m=round(station, 3), okna=sites,
-                               E=round(point.x, 3), N=round(point.y, 3), teren="UNVERIFIED")
+                along = line.project(point)
+                a = line.interpolate(max(0, along - 1))
+                b = line.interpolate(min(line.length, along + 1))
+                dot = ((b.x - a.x) * face[0] + (b.y - a.y) * face[1]) / a.distance(b)
+                if dot <= -math.sqrt(0.5):  # WORKING_VALUE: candidate faces approaching traffic within 45°.
+                    matches.append((distance, row, along, dot))
+            if matches:
+                distance, row, along, dot = min(matches, key=lambda match: match[0])
+                code = item["p"].removeprefix("plate_")
+                expected_direction = expected[code] if item["src"].startswith(f"osm:node/{LIPOWA_SIGN}") else "UNVERIFIED"
+                yield dict(kafel=tile, plik=name, kod=code,
+                           identyfikator=item["src"], kierunek_trasy=row["kierunek"],
+                           kierunek_wg_wezla=expected_direction, yaw_rad=item["yaw"], iloczyn_skalar=round(dot, 5),
+                           osm_way=row["osm_way"], krawedz=row["krawedz"], graf=row["graf_kmh"],
+                           zrodlo_grafu=row["graf_zrodlo"], dystans_m=round(distance, 3),
+                           stacja_m=round(row["od_m"] + along, 3), os_m=round(station, 3), okna=sites,
+                           E=round(point.x, 3), N=round(point.y, 3), teren="UNVERIFIED",
+                           graf_sha256=graph["effective_sha256"], plik_sha256=export["files"][name]["sha256"],
+                           status_eksportu=export["status"])
 
 
-def write_csv(path, rows):
+def write_csv(path, rows, columns=None):
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+        writer = csv.DictWriter(stream, fieldnames=columns or list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
 
-def plot(out, axis, profile, route, boundary, plates):
+def plot(out, axis, profile, route, boundary, plates, exports):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -275,7 +380,12 @@ def plot(out, axis, profile, route, boundary, plates):
                 actual = next((p["kod"] for p in plates if p["kierunek_trasy"] == direction
                                and p["identyfikator"].startswith(f"osm:node/{LIPOWA_SIGN}")), "")
                 expected_label = "OSM: D-42" if sign["dotyczy"] == "tak" else "para: D-43"
-                label = f"{expected_label}\neksport: {actual}" if actual else expected_label
+                label = expected_label
+                if exports is not None:
+                    status = exports[sign["kafel"]]["status"]
+                    label += f"\neksport: {actual or 'brak kandydata'}"
+                    if status == "UNVERIFIED":
+                        label += "\nUNVERIFIED"
                 panel.annotate(label, (x, 27), xytext=(3, 0), textcoords="offset points", fontsize=7)
             panel.set(xlim=sorted((chainage(a), chainage(b))), ylim=(20, 111), yticks=[30, 50, 70, 90, 100])
             panel.locator_params(axis="x", nbins=3)
@@ -286,7 +396,11 @@ def plot(out, axis, profile, route, boundary, plates):
                 panel.set_title(name)
             if col == 0:
                 panel.set_ylabel(f"{direction}\nkm/h", fontsize=9)
-    fig.suptitle("Po audycie B-135 · wartości grafu na obu przejazdach")
+    title = "Audyt B-135 · wartości grafu na obu przejazdach"
+    if exports is not None:
+        matched = sum(export["status"] == "manifest_match" for export in exports.values())
+        title += f"\nEksport zgodny z manifestem w {matched}/{len(exports)} badanych kafli"
+    fig.suptitle(title)
     fig.supxlabel("km od początku przejazdu · niebieski: tag OSM · rdzawy: brak tagu · © OpenStreetMap contributors", fontsize=8)
     fig.savefig(out / "po.png", dpi=96)
     plt.close(fig)
@@ -299,22 +413,36 @@ def main():
     args = parser.parse_args()
     plan = load(REPO / "artifacts/codex-road-synthesis-s25/pomiary.json")
     axis = LineString(next(row["point_chain"] for row in plan["routes"] if row["label"] == "DW678"))
-    route = list(route_edges(Point(axis.coords[-1])))
-    ways, signs = extract_pbf({row[-2]["osm_way"] for row in route}, axis.buffer(25))
+    graphs = {}
+    route = list(route_edges(Point(axis.coords[-1]), graphs))
+    ways, signs, pbf = extract_pbf({row[-2]["osm_way"] for row in route}, axis.buffer(25))
     profile = list(graph_profile(route, ways, axis))
+    for row in profile:
+        row["graf_sha256"] = graphs[row["kafel"]]["effective_sha256"]
     boundary = list(mapped_signs(profile, route, ways, signs))
     if {r["kierunek_trasy"] for r in boundary if r["osm_node"] == LIPOWA_SIGN} != set(DIRECTIONS.values()):
         raise ValueError("Lipowa city_limit missing from the directional profile")
     args.output.mkdir(parents=True, exist_ok=True)
     write_csv(args.output / "profil.csv", profile)
     write_csv(args.output / "znaki-pbf.csv", boundary)
-    plates = []
+    plates, exports, lipowa_codes = [], None, None
     if args.cached_signs:
-        plates = list(exported_signs(profile, route, axis, boundary))
-        if {r["kod"] for r in plates if f"osm:node/{LIPOWA_SIGN}" in r["identyfikator"]} != {"D-42", "D-43"}:
-            raise ValueError("Lipowa D-42/D-43 pair missing from derived instances")
-        write_csv(args.output / "znaki-eksport.csv", plates)
-    plot(args.output, axis, profile, route, boundary, plates)
+        exports = {}
+        plates = list(exported_signs(profile, route, axis, boundary, graphs, exports))
+        write_csv(args.output / "znaki-eksport.csv", plates, EXPORT_COLUMNS)
+        for tile, export in exports.items():
+            if export["issues"]:
+                print(f"{tile}: UNVERIFIED ({', '.join(export['issues'])})", file=sys.stderr)
+        lipowa_codes = sorted({r["kod"] for r in plates if f"osm:node/{LIPOWA_SIGN}" in r["identyfikator"]})
+        if lipowa_codes != ["D-42", "D-43"]:
+            print("Lipowa: D-42/D-43 pair incomplete in the audited export", file=sys.stderr)
+    provenance = {
+        "pbf": pbf, "graphs": graphs, "cached_exports": exports, "lipowa_export_codes": lipowa_codes,
+        "pbf_export_link": "UNVERIFIED",  # World manifests do not record a PBF hash.
+    }
+    (args.output / "pochodzenie.json").write_text(
+        json.dumps(provenance, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    plot(args.output, axis, profile, route, boundary, plates, exports)
     for direction in DIRECTIONS.values():
         rows = [r for r in profile if r["kierunek"] == direction]
         print(f"{direction}: {len(rows)} edges, {rows[-1]['do_m']:.3f} m")
