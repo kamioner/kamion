@@ -1699,3 +1699,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline: xUnit 340/340, sześć scenariuszy ruszania 65/65 kontroli, budżety GIS 76/76. Zweryfikowano kolejność i liczbę kolumn CSV we wszystkich próbkach oraz obejrzano trzy wykresy A/B.
 - Próba 3400 Nm na prywatnych definicjach 65/65. Pozostawiono 4000 Nm WORKING_VALUE. Na +6% energia poślizgu po poprawce wynosi 52,03 kJ dla pustego i 219,74 kJ dla 40 t.
 - Następny krok dla lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-truck-merge-s25/WYNIKI.md`. Odbiór Unity Win64 pod slotem heavy.
+
+## codex-b037-cars-s25
+- Audyt: ADR 0078 wdrożył profil LOD2, lampy i lakier. e9e85f1c4 dodał zróżnicowanie materiału. Ekstraktor OSM i rozmieszczenie aut nadal nie obsługują tagów parkowania na osi ulicy.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/car_preview.py --lod 2 --out artifacts/codex-b037-cars-s25/before/lod2`.
