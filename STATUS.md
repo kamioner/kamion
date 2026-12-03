@@ -1878,3 +1878,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
 - Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
+
+## codex-b164-s25 · rozpoznanie
+
+- B-164 nadal wymaga pomiaru. Kod rozsuwa czasy obu źródeł, także po `Rephase()`. W HANDOVER i raportach WYNIKI.md brak odbioru B-164. Kontrolą będzie rzeczywista para REGEN-03 TyreScrub i ten sam klip zewnętrzny po wymuszeniu braku klipu kabiny.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/audio/b164_perspective_ab.py --output-dir artifacts/codex-b164-s25`.
