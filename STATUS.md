@@ -1983,3 +1983,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-215 zapisano w `artifacts/codex-b215-s25/WYNIKI.md`. Dystrybucja 82/82 i GIS 77/77. Brak kafli do odświeżenia. Dwuklik i rzeczywisty Boot #12 czekają na lidera.
 - Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b215-s25 -- docs/owner/BACKLOG-S21.md STATUS.md artifacts/codex-b215-s25`, potem odbiór rozpakowanej paczki według WYNIKI.md.
+
+## codex-b215-s25 · publikacja dowodów
+
+- Skopiowano 12 plików do głównego `artifacts/codex-b215-s25` i porównano SHA-256 każdej kopii.
+- Następny krok lidera po publikacji #12. `Get-Content artifacts/codex-b215-s25/WYNIKI.md` i odbiór startu z paczki w osobnym katalogu.
