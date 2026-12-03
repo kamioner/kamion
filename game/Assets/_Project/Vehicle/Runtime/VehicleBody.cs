@@ -6,7 +6,7 @@ namespace Game.Vehicle.Runtime
 {
     /// <summary>
     /// Unity adapter for the pure C# <see cref="VehicleModel"/> (docs/PHYSICS_VALIDATION.md §2).
-    /// PhysX owns the rigid body (integration, gravity, chassis–world collisions); the model owns wheels,
+    /// PhysX integrates the body and handles solid obstacles; the model owns compliant road contact, wheels,
     /// suspension, tires, driveline and brakes and returns forces at world contact points, which are applied
     /// here with <see cref="Rigidbody.AddForceAtPosition(Vector3, Vector3, ForceMode)"/>.
     ///
@@ -19,7 +19,7 @@ namespace Game.Vehicle.Runtime
     /// - Stage 2: with a <see cref="TrailerBody"/> connected, the step runs the whole <see cref="CombinationModel"/>
     ///   (tractor, trailer, fifth-wheel constraint) and applies the resulting force + torque pair to each Rigidbody
     ///   (docs/PHYSICS_VALIDATION.md §2). There is no PhysX joint between the bodies. Solo keeps the Stage 1 path
-    ///   (forces at the contact points), so solo results are unchanged.
+    ///   (wheel forces at the contact points). Both routes apply the road-contact wrench to the rigid body.
     /// </summary>
     [DefaultExecutionOrder(-50)]
     [RequireComponent(typeof(Rigidbody))]
@@ -31,6 +31,7 @@ namespace Game.Vehicle.Runtime
 
         Rigidbody m_Rb;
         UnityGroundQuery m_Ground;
+        UnityBodyContact m_Road;
         long m_StepTicks;
         double m_StepMicrosAvg;
 
@@ -44,6 +45,9 @@ namespace Game.Vehicle.Runtime
         public VehicleDataAsset Data => data;
         public bool Initialized => Model != null;
         public UnityGroundQuery Ground => m_Ground;
+        public Vec3 RoadContactForce => m_Road?.Force ?? Vec3.Zero;
+        public Vec3 RoadContactTorque => m_Road?.Torque ?? Vec3.Zero;
+        public double RoadContactPenetration => m_Road?.Penetration ?? 0;
         public WiperDrive Wipers { get; } = new WiperDrive();
 
         void Update() => Wipers.Step(Time.deltaTime);
@@ -70,6 +74,14 @@ namespace Game.Vehicle.Runtime
             if (data != null && Model == null) Initialize(data);
         }
 
+        void OnDisable()
+        {
+            m_Road?.Clear();
+            if (Trailer != null) Trailer.ClearRoadContact();
+        }
+
+        void OnDestroy() => m_Road?.Dispose();
+
         /// <summary>Builds the solver and configures the Rigidbody. Safe to call again (resets the vehicle state).</summary>
         public void Initialize(VehicleDataAsset d)
         {
@@ -80,7 +92,14 @@ namespace Game.Vehicle.Runtime
             Model.Gravity = UnityEngine.Physics.gravity.ToCore();   // the model's predictors must use the host's gravity
             Model.InitParking(true);                      // spawn parked: spring brakes applied, no initial lag
             Combination = new CombinationModel(Model, null, false) { Gravity = Model.Gravity };
+            if (Trailer != null)
+            {
+                Trailer.ClearRoadContact();
+                SetCollisionIgnored(Trailer, false);
+            }
             Trailer = null;
+            m_Road?.Dispose();
+            m_Road = new UnityBodyContact(m_Rb, Model.Def.bodyBoxes);
 
             var mp = Model.MassProps;
             m_Rb.mass = (float)mp.Mass;
@@ -119,6 +138,7 @@ namespace Game.Vehicle.Runtime
         /// <summary>Teleports the vehicle (at rest) without resetting the solver (static placement after connecting a trailer).</summary>
         public void SetPose(Vector3 position, Quaternion rotation)
         {
+            m_Road?.Clear();
             m_Rb.linearVelocity = Vector3.zero;
             m_Rb.angularVelocity = Vector3.zero;
             m_Rb.position = position;
@@ -139,7 +159,12 @@ namespace Game.Vehicle.Runtime
             // the previous trailer, ignore it for the new one. The tractor-trailer body contact is solved in the core
             // (ADR 0228, CouplingContact in the fifth-wheel PGS, same as the .NET runner), so PhysX must not add a second
             // one. Allocates (collider lists) only on connect, never per step.
-            if (Trailer != null && Trailer != trailer) SetCollisionIgnored(Trailer, false);
+            if (Trailer != null && Trailer != trailer)
+            {
+                Trailer.ClearRoadContact();
+                SetCollisionIgnored(Trailer, false);
+            }
+            if (trailer != null && Trailer != trailer) trailer.ClearRoadContact();
             if (trailer != null) SetCollisionIgnored(trailer, true);
             Trailer = trailer;
             // R7: swap the trailer inside the existing combination (no rebuild of the tractor model / combination).
@@ -202,9 +227,16 @@ namespace Game.Vehicle.Runtime
                 LinearVelocity = m_Rb.linearVelocity.ToCore(),
                 AngularVelocity = m_Rb.angularVelocity.ToCore(),
             };
+            // Same split as the .NET runner: the current wrench moves the rigid bodies this step,
+            // and the previous wrench feeds the fifth-wheel prediction (without re-applying it).
+            Combination.ExternalTractorForce = RoadContactForce;
+            Combination.ExternalTractorTorque = RoadContactTorque;
+            Combination.ExternalTrailerForce = Trailer != null ? Trailer.RoadContactForce : Vec3.Zero;
+            Combination.ExternalTrailerTorque = Trailer != null ? Trailer.RoadContactTorque : Vec3.Zero;
             if (Trailer == null)
             {
                 Model.Step(dt, state, Input, m_Ground);
+                m_Road.Apply(dt, state, Model.MassProps, Model.TotalForce, Model.TotalTorque);
                 var forces = Model.Forces;
                 for (int i = 0; i < Model.ForceCount; i++)
                     m_Rb.AddForceAtPosition(forces[i].Force.ToUnity(), forces[i].Point.ToUnity(), ForceMode.Force);
@@ -214,6 +246,8 @@ namespace Game.Vehicle.Runtime
                 var trb = Trailer.Body;
                 var tState = Trailer.State;
                 Combination.Step(dt, state, tState, Input, m_Ground);
+                m_Road.Apply(dt, state, Model.MassProps, Combination.TractorForce, Combination.TractorTorque);
+                Trailer.ApplyRoadContact(dt, tState, Combination.TrailerForce, Combination.TrailerTorque);
                 // Force + pure torque about each centre of mass (the coupling is inside these totals).
                 m_Rb.AddForce(Combination.TractorForce.ToUnity(), ForceMode.Force);
                 m_Rb.AddTorque(Combination.TractorTorque.ToUnity(), ForceMode.Force);

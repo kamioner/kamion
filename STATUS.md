@@ -1544,3 +1544,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Własny przebieg bazowy Win64 PlayMode: 22/22. Odtworzono Δv 0,62909 m/s, wypadkową impulsu / krok 257,71 kN i szczyt pionowego nacisku siodła 72,11 kN w oknie 2,81–2,87 s.
 - Następny krok: dotnet test -c Release tools/physics-runner/Tests
+
+- Wspólny solver ADR 0165 i adapter Unity przekazują siłę oraz moment z poprzedniego kroku do siodła. Filtr PhysX działa tylko na próbkowanych punktach podparcia dla danej pary pudełko–jezdnia.
+- Następny krok: dotnet test -c Release tools/physics-runner/Tests
