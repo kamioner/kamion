@@ -1946,3 +1946,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `a2f8a3a28` zawiera optymalizację B-199 i jej pomiary. Recenzja oraz sprawdzenie kodu potwierdzają współdzielenie SHA-256 pomiędzy etapami na podstawie metadanych. W HANDOVER i raportach brak późniejszej poprawki tej granicy.
 - Następny krok po dodaniu przypadku nadpisania archiwum. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_wave_preflight.py -k in_place --basetemp artifacts/codex-b199fix-s25/tmp-before`.
+
+## codex-b199fix-s25 · próba przed poprawką
+
+- Windows: po nadpisaniu 4096 B w miejscu i przywróceniu mtime pięć pól odcisku pozostało identycznych, choć zmienił się SHA-256. `inputs --write` nie zgłosił błędu (1 FAIL, 3 PASS). Przy zgodnych wejściach 5 otwarć i 7936 B, zapisano trzy skróty indeksów.
+- Następny krok po ograniczeniu cache do jednego etapu. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_wave_preflight.py -k overlap --basetemp artifacts/codex-b199fix-s25/tmp-after`.

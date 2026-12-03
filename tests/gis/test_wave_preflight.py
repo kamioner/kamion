@@ -2,10 +2,12 @@ from collections import Counter
 from contextlib import contextmanager
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -20,7 +22,7 @@ from tools.worldgen.regions import get
 from tools.worldgen.wave_corridors import matches
 
 
-@pytest.mark.parametrize("conflict", [None, "sha256", "size_bytes"])
+@pytest.mark.parametrize("conflict", [None, "sha256", "size_bytes", "in_place"])
 def test_inputs_overlap(tmp_path, monkeypatch, conflict):
     plan = tmp_path / "plan"
     plan.mkdir()
@@ -49,7 +51,7 @@ def test_inputs_overlap(tmp_path, monkeypatch, conflict):
     manifest("gugik-lod1-2024-2061", payload("lod1.zip", b"1" * 2048))
     manifest("gugik-lod2-2017-2061", payload("lod2.zip", b"2" * 1024))
     packages = "pilot,bdot10k,2061,LOKALNIE\n"
-    if conflict:
+    if conflict in ("sha256", "size_bytes"):
         bad_pin = dict(package)
         bad_pin[conflict] = "0" * 64 if conflict == "sha256" else package["size_bytes"] + 1
         manifest("gugik-bdot10k-2002", bad_pin)
@@ -74,7 +76,32 @@ def test_inputs_overlap(tmp_path, monkeypatch, conflict):
     monkeypatch.setattr(wave, "MANIFESTS", manifests)
     monkeypatch.setattr(wave.powiaty, "powiaty_for_bbox", lambda _: ["2061"])
     monkeypatch.setattr(wave.fetch_osm, "cached_pbf", lambda: tmp_path / "unused.pbf")
-    monkeypatch.setattr(wave, "restrictions", lambda _: None)
+    def restrictions(_):
+        if conflict != "in_place":
+            return
+        path = tmp_path / package["local_path"]
+        before = path.stat()
+        replacement = b"x" * package["size_bytes"]
+        assert hashlib.sha256(replacement).hexdigest() != package["sha256"]
+        path.write_bytes(replacement)
+        os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
+        fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+        # Windows reports creation time in st_ctime_ns. Model it on POSIX.
+        original_stat = Path.stat
+        if sys.platform != "win32":
+            def windows_stat(file, *args, **kwargs):
+                result = original_stat(file, *args, **kwargs)
+                if file != path:
+                    return result
+                metadata = {field: getattr(result, field) for field in (*fields, "st_mode")}
+                metadata["st_ctime_ns"] = before.st_ctime_ns
+                return SimpleNamespace(**metadata)
+
+            monkeypatch.setattr(Path, "stat", windows_stat)
+        after = path.stat()
+        assert all(getattr(before, field) == getattr(after, field) for field in fields)
+
+    monkeypatch.setattr(wave, "restrictions", restrictions)
     monkeypatch.setattr(regions, "source_pins", lambda _: {})
     monkeypatch.setattr(sys, "argv", ["wave_preflight", "inputs", str(plan), "--tiles", "pilot", "--write"])
 
@@ -107,9 +134,12 @@ def test_inputs_overlap(tmp_path, monkeypatch, conflict):
         with pytest.raises(ValueError, match=r"Niezgodny cache: .*bdot\.zip"):
             wave.main()
         assert not list(manifests.glob("wave-offline-*.json"))
+        assert not (manifests / "pilot.gugik-availability.json").exists()
     else:
         wave.main()
         assert (manifests / "pilot.gugik-availability.json").is_file()
+        for index in sorted((*manifests.glob("wave-offline-*.json"), manifests / "pilot.gugik-availability.json")):
+            print(f"{index.name}: {hashlib.sha256(index.read_bytes()).hexdigest()}")
     print(f"{conflict or 'compatible'}: {opens.total()} opens, {bytes_read.total()} bytes; "
           f"{dict(opens)}, {dict(bytes_read)}")
     assert opens == {path.name: 1 for path in payloads}
