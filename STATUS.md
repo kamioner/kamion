@@ -1735,3 +1735,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt wejściowy na `4bcdeaf8d`: `f34f666c8` i `docs/reports/B-079-GRIP.md` pokrywają 33 próby runnera, ale brak porównywalnego CSV Win64, a `ring-centre` nadal mapuje żwir na `Grass` z ADR 0082. ADR 0195 opisuje inną próbę 0–80–0.
 - Następny krok: `Get-Content game/Assets/_Project/Tests/PlayMode/CombinationLabTests.cs` i przygotowanie pomiaru adaptera oraz zestawienia różnic z runnerem.
+
+- Dodano osiem przypadków pomiarowych dla zestawu 40 t w `CombinationLabTests` i analizę różnic z runnerem. Kontrolowany start to 80 km/h, bieg 11 i hamulec po 0,50 s; zapis obejmuje pozycję, prędkość wzdłużną i poślizg każdego koła.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tests/physics/b079_grip.py artifacts/codex-b079b-gravel-s25`.
