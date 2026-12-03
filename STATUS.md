@@ -1933,3 +1933,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Poprawiono dwa fragmenty docs/02 oraz oba wiersze B-204. Zapisano domyślne D3D11, dwa launchery D3D12 i rozróżnienie archiwum s22 od matrycy #12.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_postbuild_windows.py tests/dist/test_build_hygiene.py`.
+
+## codex-b204-s25 · weryfikacja offline
+
+- Wymagane cztery pliki GIS i dwa pliki testów dystrybucji zakończone wynikiem 100/100. Sprawdzono implementację, archiwalny log playera oraz obejrzano oba PNG z fragmentami docs/02. Kafle do odświeżenia po B-204: brak.
+- Następny krok. `git diff --check e02541328`, zapisać WYNIKI.md i przekazać dowody liderowi.
