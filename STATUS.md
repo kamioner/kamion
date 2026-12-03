@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt rundy 8 potwierdza rozjazd fazy Fast (0,78125 / 0,859375). Bieżący `WiperDrive.Step` gubi resztę kroku przy przejściu do następnego cyklu. Raporty maski B-141 i dźwięku B-145 opisują osobne odbiory.
 - Następny krok. `dotnet run --project tools/audio/wiper-runner -- artifacts/codex-b181-s25/events-before.csv` i rozszerzenie próby o kryteria B-181.
+
+## codex-b181-s25 · próba bazowa
+
+- Próba .NET z kodem produkcyjnym zakończyła się oczekiwanym `FAIL` (17 asercji). Dane z krokiem inicjalnym, pojedynczym krokiem i zmianą trybu zapisano do `timing-before.csv` i `timing-before.log`.
+- Następny krok. Poprawić integrację czasu w `WiperDrive.Step`, potem wykonać `dotnet run --project tools/audio/wiper-runner -- --check-timing`.

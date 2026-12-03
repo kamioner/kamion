@@ -7,6 +7,12 @@ if (args.Length != 1)
     throw new ArgumentException("Expected a path for the event CSV.");
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+if (args[0] == "--check-timing")
+{
+    Environment.ExitCode = WiperTimingCheck.Run(Console.Out);
+    return;
+}
+
 using var output = new StreamWriter(args[0]);
 output.WriteLine("scenario,event,t_ms,phase,cycle_ms");
 Record("Off", 0, false);
