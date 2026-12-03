@@ -1818,3 +1818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - M51-FIX i M51-FIX-2 są obecne na gałęzi. Przeglądy s17, s19 i s20 dokumentują korektę N–S, osobną warstwę drzewostanu i odrzucenie 14 fałszywych trafień. ADR 0170 dokumentuje źródło produkcyjnej warstwy lasu.
 - Następny krok. `git log --oneline -- research/mistral/p10-greenery-3/crowns.geojson` oraz kontrola plików GeoJSON i PNG przed raportem.
+
+## codex-b124-s25 · kontrola danych i obrazów
+
+- Audyt GeoJSON: 5259 → 5258 → 5244 koron, 771 poligonów zwartej zieleni, 5254/5258 dopasowań w 1 m po odwróceniu starych koron w obrębie kafli. Różnica zbiorów potwierdza usunięcie 14 obiektów, w tym C01782. Obejrzano mapę przed/po i cztery istniejące nakładki M51-FIX-2.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
