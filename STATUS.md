@@ -1553,3 +1553,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. `39c0df434` jest już w bazie i poprawia oba JSON-y EC. Ogólny test kontraktu jeszcze nie istnieje. `streetscape/ec_chimneys.py` nadal powiela ostatnie `tris` przy ponownym eksporcie. Zakres zmian ograniczony do danych i testów.
 - Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_landmark_prototypes.py` po dodaniu audytu GLB i manifestu.
+
+- Krok 2. Test odtworzył raporty `hero_building`, `hero_depot` i `hero_bridge`, wywołał `landmark_prototypes` i sprawdził 21 GLB. Wszystkie dane prototypów zgodne z metadanymi, progami i rzeczywistą liczbą trójkątów. Nowy test, cztery bramki budżetowe i test EC razem: 137 passed.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-landmark-meta-audit-s25/render-audit.py` i sprawdzenie manifestów C.
