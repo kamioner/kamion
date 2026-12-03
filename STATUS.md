@@ -1913,3 +1913,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zweryfikowano zdarzenia i kolejność Removed w kodzie z paczki Unity Input System 1.20.1. Dodatkowy nasłuch Backspace pomija zdarzenia konfiguracji urządzenia i obsługuje zdarzenia stanu oraz delty. Próba .NET 8/8 PASS.
 - Następny krok. `Get-Content artifacts/codex-b189-s25/pytest-gis.txt` po zakończeniu biegu i porównanie obrazów przed/po.
+
+## codex-b189-s25 · odbiór i przekazanie
+
+- .NET 3/8 przed i 8/8 po, GIS 77/77. Obejrzano PNG z wyników oraz archiwalne ujęcia panelu i DrivingLab High clear/overcast. Świeże kadry i próba pada w playerze Win64 czekają na lidera. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b189-s25`, potem próba Win64 według `artifacts/codex-b189-s25/WYNIKI.md`.
