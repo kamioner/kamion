@@ -34,6 +34,7 @@ Nieznane kolumny w `frametimes.csv` → błąd z komunikatem (żadnych cichych p
 | `metrics.json` | v1 | wyjście `scripts/device-metrics.ps1` (serial, timestamp, device, pssMb, batteryTempC, thermalStatus, frameTime, gpuMs, cpuMainMs, gameSummary) |
 | `summary.json` | v1 | wyjście diagnostyki gry (build, qualityTier, targetFps, meanFps, p50Ms..., pssKb, renderScale, capFallback) |
 | `diag-logcat.txt` / `logcat.txt` / `logcat-run.txt` | v1 | `adb logcat -v threadtime`; linie `[BOOT] k=v ...` i `[DIAG] t=3s ... temp=27.5C thermal=0 headroom=0.50 pss=889MB scale=0.75 ...` (wartości z jednostkami typu `27.5C`, `889MB`, `3s` — parser bierze wiodącą liczbę; `gpu=-` = brak) |
+| `display-size.txt` | v1 | `adb shell wm size` w trakcie zbierania dowodów; rozdzielczość klatki gry zapisuje `summary.json` |
 | `battery.txt` | v1 | `dumpsys battery`: `level:` [%], `temperature:` [0.1 °C] — dzielone przez 10 |
 | `thermal.txt` | v1 | `dumpsys thermalservice`: `Thermal Status: N`, `Temperature{mValue=°C, mType=, mName=, mStatus=}` (mStatus = throttling czujnika) |
 | `meminfo.txt` | v1 | `dumpsys meminfo <pkg>`: wiersz `TOTAL PSS: <kB>` lub `TOTAL <kB> ...` (pierwsza liczba = PSS total) |

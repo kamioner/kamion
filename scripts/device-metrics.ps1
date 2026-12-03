@@ -94,7 +94,16 @@ foreach ($d in $devices) {
     & $Adb -s $d shell dumpsys battery | Set-Content (Join-Path $out 'battery.txt')
     & $Adb -s $d shell dumpsys gfxinfo $PackageName | Set-Content (Join-Path $out 'gfxinfo.txt')
     & $Adb -s $d shell wm size | Set-Content (Join-Path $out 'display-size.txt')
-    & $Adb -s $d logcat -d -v threadtime -s Unity:V | Select-String '\[BOOT\]|\[DIAG\]' | ForEach-Object Line | Set-Content (Join-Path $out 'diag-logcat.txt')
+    # Scope the diagnostics to the current process so a preceding A/B or thermal run cannot pollute the report.
+    $gameProcessId = ((& $Adb -s $d shell pidof $PackageName 2>$null) -join ' ').Trim().Split(' ')[0]
+    if ($gameProcessId -match '^\d+$') {
+        & $Adb -s $d logcat -d "--pid=$gameProcessId" -v threadtime -s Unity:V |
+            Select-String '\[BOOT\]|\[DIAG\]|\[PERF\]|RenderPass|\[GATE3\] segment done' |
+            ForEach-Object Line | Set-Content (Join-Path $out 'diag-logcat.txt')
+    } else {
+        Write-Warning "$d : game process absent; logcat samples unavailable"
+        if ($Launch) { $exit = 2 }
+    }
 
     $pssKb = $null
     $m = Select-String -Path (Join-Path $out 'meminfo.txt') -Pattern 'TOTAL PSS:\s+(\d+)' | Select-Object -First 1

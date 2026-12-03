@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Perf 63/63, GIS 77/77, PowerShell PASS i G3-A High/30 DryRun. .NET wykonał 120 klatek harmonogramu High z sześcioma widocznymi lustrami i limitem 2 na klatkę. Obejrzano wykres przed/po i archiwalne PNG High clear/overcast.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b115-s25`, potem pomiary i Unity według `artifacts/codex-b115-s25/POMIARY.md`. Kafle do odświeżenia: brak.
+
+## codex-b115-s25 · przekazanie
+
+- Zapis logcat ograniczono do procesu pomiaru, z wpisami fallbacku i błędami RenderPass. WYNIKI.md zawiera dowody offline, a POMIARY.md procedurę Unity, S24+ i Fold wraz z kryteriami. Artefakty przekazane do katalogu zadania.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b115-s25`, potem `Get-Content artifacts/codex-b115-s25/POMIARY.md`.
