@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-161 jest zleceniem dokumentacyjnym. Audyt HANDOVER, raportów z przewozów i konsumentów `Arrived` ujawnił obsługę dojazdu GPS i brak projektu odbioru rozliczenia.
 - Następny krok. `git diff -- docs/owner/BACKLOG-S21.md docs/owner/B-161-ODBIOR-DOSTAWY.md` po opisaniu scenariuszy ukończenia, restartu i duplikatu.
+
+## codex-b161-s25 · projekt odbioru
+
+- Tabela zawiera 8 prób, w tym ponowienie przed i po restarcie oraz dwa momenty przerwania zapisu. Kwota i waluta są decyzjami właściciela. Oba wiersze backlogu wskazują projekt.
+- Następny krok. `Get-Content artifacts/codex-b161-s25/pytest.txt, artifacts/codex-b161-s25/dotnet-nav.txt` po zakończeniu bramek i kontrola źródeł tabeli.
