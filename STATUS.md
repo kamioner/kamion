@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Ustalono 16 gałęzi i zachowano przypięte HEAD-y, merge-base oraz wykazy plików. Istnieją raporty autorów wszystkich 16 gałęzi. Raport poprzedniej partii obejmuje inny zestaw, a HANDOVER w tym worktree nie wymienia tej drugiej recenzji.
 - Następny krok. `git diff main...codex-b134-s25 -- tools/worldgen/roads` i analogiczny przegląd pozostałych 15 diffów, bez przełączania gałęzi.
+
+## codex-review-held2-s25 · przegląd kodu
+
+- Przejrzano szesnaście diffów, wywołania C# w pełnym drzewie Git i ADR-y z gałęzi. Potwierdzono obejście potwierdzenia przewozu przez kliknięcie mapy. Wytypowano dodatkowe próby dla postbuild, sprzątania publikacji i doboru odcinka GPS.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u artifacts/codex-review-held2-s25/proby.py`, potem obejrzeć archiwalne PNG i zestawić wyniki w WYNIKI.md.
