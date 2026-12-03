@@ -1866,3 +1866,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ-s25 · B-103
 - Scalono $branch. W backlogu zachowano wcześniejsze wpisy i zastosowano aktualizację zadania. Zachowano integracyjny STATUS.md.
 - Następny krok. $next
+
+## codex-post12-integ-s25 · B-106
+- Scalono $branch. Konflikt STATUS.md rozwiązano wersją integracyjną.
+- Następny krok. $next

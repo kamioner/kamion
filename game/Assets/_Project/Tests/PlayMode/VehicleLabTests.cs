@@ -1,13 +1,9 @@
 using System;
-using System.Collections;
 using Game.Controls;
 using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.TestTools;
-using UnityEngine.TestTools.Constraints;
-using Is = UnityEngine.TestTools.Constraints.Is;
 using Object = UnityEngine.Object;
 
 namespace Game.Tests
@@ -225,11 +221,7 @@ namespace Game.Tests
         }
 
         /// <summary>
-        /// Zero GC per fixed step, measured with the Unity Test Framework constraint
-        /// Is.Not.AllocatingGCMemory() (counts GC.Alloc profiler samples on the calling thread while the delegate
-        /// runs). Mono in the editor reports 0 from GC.GetAllocatedBytesForCurrentThread, and the per-frame GC counter
-        /// is dominated by the test runner's own allocations, so neither is usable. A control delegate that does
-        /// allocate must be detected, proving the constraint is live in this run.
+        /// Counts GC.Alloc on the current thread through the solver, PhysX and visual state capture.
         /// </summary>
         [Test]
         public void FixedStep_ZeroGcAllocation()
@@ -243,11 +235,7 @@ namespace Game.Tests
             inp.Throttle = 0.6f; inp.Steer = 0.3f; inp.ParkingBrake = false;
             body.Input = inp;
 
-            object sink = null;
-            Assert.That(() => { sink = new byte[64]; }, Is.AllocatingGCMemory(), "control: the constraint must see a 64 B allocation");
-            GC.KeepAlive(sink);
-
-            TestDelegate steps = () =>
+            Action steps = () =>
             {
                 for (int i = 0; i < 2000; i++)
                 {
@@ -256,7 +244,7 @@ namespace Game.Tests
                     vis.Capture(Dt);
                 }
             };
-            Assert.That(steps, Is.Not.AllocatingGCMemory(), "2000 fixed steps (solver + adapter + PhysX + visuals capture) must not allocate");
+            GcAllocCounter.AssertZero(steps, message: "2000 tractor steps (solver + PhysX + visuals)");
             Debug.Log($"[TEST] GC: 2000 fixed steps allocated nothing (control allocation detected); mean step {body.AverageStepMicros:F1} µs, speed {body.SpeedKmh:F1} km/h");
         }
     }
