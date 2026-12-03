@@ -68,7 +68,17 @@ namespace Game.Controls
             Release();
         }
 
-        void OnDeviceChange(InputDevice device, InputDeviceChange change) => m_DevicesDirty = true;
+        void OnDeviceChange(InputDevice device, InputDeviceChange change)
+        {
+            if (Device == null)
+            {
+                if (device is Joystick) m_DevicesDirty = true;
+                return;
+            }
+
+            if (device == Device && (change == InputDeviceChange.Removed || change == InputDeviceChange.Disconnected))
+                Rebind();
+        }
 
         /// <summary>Forget the device (settings changed → re-resolve on the next sample).</summary>
         public void Rebind() { Release(); m_DevicesDirty = true; }
@@ -78,14 +88,19 @@ namespace Game.Controls
             Device = null; Profile = null;
             m_Steer = m_Throttle = m_Brake = m_Clutch = m_Combined = null;
             m_Reverse = m_RangeHeld = m_PaddleUp = m_PaddleDown = null;
+            m_Gates = Array.Empty<ButtonControl>();
+            m_ActionButtons = Array.Empty<ButtonControl>();
+            m_RangeHigh = false;
+            Shifter.Reset();
             m_HasPrevDeg = false;
-            DeviceRateDegS = 0f;
+            DeviceDeg = DeviceRateDegS = 0f;
+            RawSteer = RawThrottle = RawBrake = RawClutch = 0f;
         }
 
         public void Sample(float dt, in VehicleFeedback fb, ref DriverIntent intent)
         {
             if (!m_Subscribed) { InputSystem.onDeviceChange += OnDeviceChange; m_Subscribed = true; }   // not in the ctor (MonoBehaviour field init)
-            if (!Settings.enabled) { if (Device != null) Release(); Idle(ref intent); return; }
+            if (!Settings.enabled) { if (Device != null) Rebind(); Idle(ref intent); return; }
             if (m_DevicesDirty || (Device != null && !Device.added)) { m_DevicesDirty = false; FindDevice(); }
             if (Device == null || m_Steer == null) { Idle(ref intent); return; }
 
@@ -147,6 +162,11 @@ namespace Game.Controls
             if (m_Throttle != null) RawThrottle = m_Throttle.ReadValue();
             if (m_Brake != null) RawBrake = m_Brake.ReadValue();
             if (m_Clutch != null) RawClutch = m_Clutch.ReadValue();
+            SyncButtonEdges();
+        }
+
+        void SyncButtonEdges()
+        {
             m_Edges.Pressed(0, IsDown(m_PaddleUp));
             m_Edges.Pressed(1, IsDown(m_PaddleDown));
             for (int i = 0; i < m_ActionButtons.Length; i++) m_Edges.Pressed(2 + i, IsDown(m_ActionButtons[i]));
@@ -168,8 +188,7 @@ namespace Game.Controls
 
         void Idle(ref DriverIntent intent)
         {
-            intent.SteerActive = false; intent.DirectSteer = false;
-            intent.Throttle = 0f; intent.Brake = 0f; intent.Clutch = 0f;
+            intent = default;
             DeviceRateDegS = 0f;
         }
 
@@ -255,13 +274,14 @@ namespace Game.Controls
             m_Reverse = Button(d, p.shifterReverse);
             m_RangeHeld = Button(d, p.shifterRange);
             Shifter.GatesPerRange = Math.Max(1, g);
-            Shifter.Reset();
             m_PaddleUp = Button(d, p.paddleUp);
             m_PaddleDown = Button(d, p.paddleDown);
             int nb = p.buttons?.Length ?? 0;
             m_ActionButtons = new ButtonControl[nb]; m_Actions = new WheelAction[nb];
             for (int i = 0; i < nb; i++) { m_ActionButtons[i] = Button(d, p.buttons[i]?.control); m_Actions[i] = p.buttons[i]?.Parse() ?? WheelAction.None; }
             m_Edges = new ButtonEdges(2 + nb);
+            // A button already held on the new device has no rising edge until it is released and pressed again.
+            SyncButtonEdges();
             return true;
         }
 

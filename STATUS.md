@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runner z kodem produkcyjnym i symulowanym HID. Próby B-190: 0/3. Bez HID gaz = 0, ale przy podłączeniu B oraz powrocie A przytrzymany przycisk i łopatka generują po jednym fałszywym impulsie. Zdarzenie od innego urządzenia ponownie wiąże aktywną kierownicę.
 - Następny krok. Po poprawce `dotnet test tools/controls-runner/Tests/ControlsTests.csproj --logger "console;verbosity=detailed"`.
+
+## codex-b190-s25 · poprawka wejścia
+
+- Wiązanie zapamiętuje aktualny stan przycisków, odłączenie resetuje stan urządzenia, a obce zdarzenia HID nie zrywają aktywnego wiązania. Runner B-190 3/3, cały runner 16/16 po dopasowaniu historycznych asercji schematu do ControlSettings.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
