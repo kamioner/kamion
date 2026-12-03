@@ -1833,3 +1833,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - BACKLOG i raporty potwierdzają zaległe TODO #158. Chodniki domniemane czytają osobną maskę BDOT, a znaki korzystają z `Zone`. Regułę włączają `knyszyn`, `knyszyn-w` i `knyszyn-s`.
 - Następny krok. `rg -n 'assign_sides\(|side_inputs\(|zone_for\(' tools/worldgen` i podłączenie wspólnej strefy wraz z próbą granicy wewnątrz kafla.
+
+## codex-b137-s25 · generator
+
+- Podłączono wspólną strefę do przekroju jezdni, nominalnych szwów i pomiaru ORTO. Regresja sprawdza D-43 wewnątrz kafla oraz jawne nadpisania przekroju, szerokości i typu nawierzchni.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b137-s25/proba.py przed`, potem analogicznie `po` i porównanie PNG oraz szwów.

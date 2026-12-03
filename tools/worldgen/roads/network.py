@@ -1371,7 +1371,7 @@ def abreast_forks(net: Network, report: list | None = None):
 
 # --------------------------------------------------------------------------------------------
 def assign_sides(net: Network, footways: list, built_up: bool = True, walkways: list | None = None,
-                 yards=None, trims: bool = False, only: set | None = None):
+                 yards=None, trims: bool = False, only: set | None = None, *, streetscape_src=None):
     """Per-station side profile parameters for every chain (left 'L' and right 'R' of chain direction). `only`: chain
     ids to assign (seam_taper nominal sides at the seam ends); the others keep what they have. A chain's profile depends
     on the geometry of the others, never on their profiles, so a subset gives the same values as the full pass."""
@@ -1387,7 +1387,7 @@ def assign_sides(net: Network, footways: list, built_up: bool = True, walkways: 
     ft_tree = shapely.STRtree(footways) if footways else None
     wk_tree = shapely.STRtree(walkways) if walkways else ft_tree
     from streetscape import pavements as PV          # ADR 0237 D38: implied sidewalks (opt-in per region)
-    implied = PV.implied_plan(net)
+    implied = PV.implied_plan(net, streetscape_src)
     implied_m = 0.0
 
     for c in net.chains:
@@ -1446,6 +1446,11 @@ def assign_sides(net: Network, footways: list, built_up: bool = True, walkways: 
         c.meta["shoulder_src"] = sh_src
         c.meta["rural"] = {k: round(float(v.mean()), 2) for k, v in rural_d.items()}
         c.meta["rural_path"] = {k: round(float(v.mean()), 2) for k, v in path_d.items()}
+        if implied is not None and not c.roundabout:
+            rules, zone = implied
+            in_zone = np.array([zone.at(c, s) for s in c.line.s], dtype=bool)
+        else:
+            in_zone = None
         for side, sgn in (("L", 1.0), ("R", -1.0)):
             walk = np.zeros(len(idx))
             median = np.zeros(len(idx))
@@ -1483,7 +1488,7 @@ def assign_sides(net: Network, footways: list, built_up: bool = True, walkways: 
             med_s = np.array([median[max(0, j - win):j + win + 1].mean() for j in range(len(idx))]) > 0.45
             walk_d = np.interp(np.arange(n), idx, walk_s.astype(float)) > 0.5
             med_d = np.interp(np.arange(n), idx, med_s.astype(float)) > 0.5
-            if implied is not None and not c.roundabout:
+            if in_zone is not None:
                 def _sec_of(i, side=side):
                     sec_ = net.sec_list[int(c.sec_idx[i])]
                     os_ = {"L": "left", "R": "right"}[side]
@@ -1491,7 +1496,7 @@ def assign_sides(net: Network, footways: list, built_up: bool = True, walkways: 
                         os_ = {"left": "right", "right": "left"}[os_]
                     return sec_, os_
                 # an open-road edge (rural, ADR 0272) and a median keep their profile, even with sidewalk=yes
-                imp, _imp_yes, _imp_no = PV.implied_mask(c, sgn, idx, _sec_of, implied[0], implied[1], wk_tree,
+                imp, _imp_yes, _imp_no = PV.implied_mask(c, sgn, idx, _sec_of, rules, in_zone, wk_tree,
                                                          med_d | rural_d[side])
                 add = imp & ~walk_d
                 walk_d = walk_d | imp

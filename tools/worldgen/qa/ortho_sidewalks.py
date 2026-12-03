@@ -20,8 +20,8 @@ through the axis (GAP_CELLS of noise tolerated) gives the left / right extent; t
 nominal carriageway width (roads.network.edge_section: BDOT10k SZEROKOSCNAWIERZCHNI clamped to PTB2022 § 17, before
 the D94 gameplay widening). A station is valid when the run covers >= 0.8 of the carriageway and its lane core is not
 darker than the sunlit asphalt of its OSM way (p85 of the cores) by SHADOW. Side with a sidewalk: extra >=
-MIN_EXTRA_M at >= SHARE of the valid stations (>= MIN_STATIONS) of an edge lying in the BDOT10k built-up area
-(streetscape.pavements.built_up_area); width = median extra - kerb, rounded to 0.25 m, clamped to WIDTH_RANGE.
+MIN_EXTRA_M at >= SHARE of the valid stations (>= MIN_STATIONS) of an edge lying in the sign zone (ADR 0279);
+width = median extra - kerb, rounded to 0.25 m, clamped to WIDTH_RANGE.
 A short edge with fewer valid stations takes the pooled result of its OSM way in the tile when its own stations do
 not contradict it, else the sidewalk the measured edges at both its ends share (fill_from_neighbours).
 A connected run of edges gets one width per side (even_runs: weighted median of the per-edge widths). Pass the
@@ -165,18 +165,21 @@ def select_edges(graph, highways, ref):
 
 
 def measure_region(region_id: str, highways=DEFAULT_HIGHWAYS, ref=None, step=10.0, strips: Path | None = None) -> dict:
-    import shapely
     from roads import network as Nw
-    from streetscape import pavements as PV
+    from roads import pipeline
+    from streetscape import built_up
     ortho = Ortho(region_id)
     rdir = REGIONS / region_id
     graph = json.loads((rdir / "roads.graph.json").read_text(encoding="utf-8"))
-    origin = (ortho.region["origin"]["x"], ortho.region["origin"]["y"])
     ss = rdir / "generated" / "streetscape_sources.json"
-    area = PV.built_up_area(json.loads(ss.read_text(encoding="utf-8")) if ss.exists() else None, origin)
+    src = json.loads(ss.read_text(encoding="utf-8")) if ss.exists() else {}
+    net, _, _, _ = pipeline.build_network(region_id, graph)
+    zone = built_up.zone_for(net, src, net.origin)
+    chains_by_edge = {eid: chain for chain in net.chains for eid, _ in chain.edges}
     half_cols = int(round(ALONG_M / 0.5))
     edges = []
     for e in select_edges(graph, highways, ref):
+        chain = chains_by_edge.get(e["id"])
         sec = Nw.edge_section(e)
         hw = sec.width / 2
         img, lat, st, x, y = straighten(ortho, e["geometry"])
@@ -188,9 +191,13 @@ def measure_region(region_id: str, highways=DEFAULT_HIGHWAYS, ref=None, step=10.
             if col >= img.shape[1]:
                 break
             left, right, off, seen, core = paved_extent(*station_profile(img, lat, col, half_cols), lat)
+            in_zone = False
+            if chain is not None:
+                station, _ = chain.line.project(np.array([x[col], y[col]]) - net.origin)
+                in_zone = zone.at(chain, station)
             rows.append({"s": round(s, 1), "left_m": round(left, 2), "right_m": round(right, 2), "axis_off_m": round(off, 2),
                          "centre_line": seen, "core": round(core, 1), "valid": bool(left + right >= 0.8 * sec.width),
-                         "built_up": bool(area.contains(shapely.Point(x[col] - origin[0], y[col] - origin[1])))})
+                         "built_up": in_zone})
             s += step
         if strips is not None:
             from PIL import Image

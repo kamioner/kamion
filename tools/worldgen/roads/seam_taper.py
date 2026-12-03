@@ -670,7 +670,8 @@ def nominal_sides(graph: dict, origin, overrides: list, ctx: dict | None, ss: di
     o = np.asarray(origin, float)
     J.build_junctions(net, [dict(p, e=p["x"] - o[0], n=p["y"] - o[1]) for p in (ctx or {}).get("points", [])])
     foot, walk, yards = side_inputs(ctx, ss, overrides, origin)
-    Nw.assign_sides(net, foot, built_up=True, walkways=walk, yards=yards, trims=True, only={e.chain for e in own})
+    Nw.assign_sides(net, foot, built_up=True, walkways=walk, yards=yards, trims=True, only={e.chain for e in own},
+                    streetscape_src=ss)
     by = _chains(net)
     out = {}
     for e in own:
