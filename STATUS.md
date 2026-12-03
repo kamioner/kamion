@@ -1933,3 +1933,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Workflow wybiera unit i not unit w dwóch krokach, a oba wypisują 10 najwolniejszych operacji. Drugi krok nadal egzekwuje KAMION_LFS_REQUIRED i zależy od sukcesu pierwszego.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-b202-s25/proba.ps1` po przygotowaniu fixture i porównaniu list node ID.
+
+## codex-b202-s25 · kolekcja pytest
+
+- Kolekcja rzeczywistej suites GIS przez wgpy.cmd: unit 313, pełna 4263, not unit 3950. Porównanie list rozróżnia wielkość liter i potwierdza pełne pokrycie po podziale i 313 powtórzeń przed.
+- Następny krok. `Get-Content artifacts/codex-b202-s25/porownanie.txt` po próbie skipów, LFS i błędów oraz ukończeniu czterech bramek budżetowych.
