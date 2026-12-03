@@ -69,11 +69,10 @@ Burst do `artifacts/win/symbols/` — zrobione w ADR 0276.
 - Reguła §2 rozszerzona (gałąź `docs-fixes-s23`): `Kamion-knyszyn.cmd` zostaje skrótem deweloperskim (`DEV_LAUNCHERS`);
   każdy inny `*.cmd` w katalogu głównym z `-scene <x>` trafia do paczki tylko, gdy `<x>` (id/alias regionu jak
   `RegionCatalog.ResolveId` albo nazwa sceny) jest w buildzie. Lista scen: (1) linia `[BUILD] Windows x64 … scenes=[…]`
-  z logu buildu wskazanego w `build.json` → `log` (`BuildCommands.cs:195`, `build-windows.ps1:103`) — prawdziwa lista,
-  także przy `-RegionsAllowMissing`; (2) bez logu: `build.json` `regions` + `regionsFile` (`build-windows.ps1:102`)
-  rozwinięte katalogiem `region_catalog.json` (te same reguły co `RegionCatalog.Resolve`) na liście z
-  `EditorBuildSettings.asset` (ostrzeżenie: region pominięty przez `-RegionsAllowMissing` nie jest wtedy widoczny);
-  (3) bez `build.json` — wszystkie launchery z `-scene` poza paczką (ostrzeżenie). `Kamion-okno.cmd` (bez `-scene`)
+  z logu wskazanego przez `build.json` → `log`, z uwzględnieniem `-RegionsAllowMissing`. Od B-169 postbuild utrwala
+  tę listę w `build-id.json` jako `scenePaths` i paker stosuje ją w pierwszej kolejności. Dla starszych buildów źródłem
+  jest zachowany log, gdy ostatnia lista scen i odpowiadający jej udany `BUILD_RESULT` wskazują pakowany EXE.
+  Gdy brak potwierdzonej listy, paker pomija skróty z `-scene` i ostrzega. `Kamion-okno.cmd` (bez `-scene`)
   zawsze w paczce. `Kamion.content.json` nie nadaje się do tego: klucze `world/…` gubią id regionu (`BuildCommands.cs:278`).
 - Walidacja: `uv run --no-project --with pytest pytest tests/dist -q` → 20 passed (6 nowych testów launcherów i
   rozwijania regionów, sztuczny folder buildu). Prawdziwego buildu Windows nie pakowano (brak w chmurze).

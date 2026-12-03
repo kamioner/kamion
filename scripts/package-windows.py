@@ -218,54 +218,26 @@ def _base_scenes(path: Path = EDITOR_BUILD_SETTINGS) -> list[str]:
     return scenes
 
 
-def build_scenes(build_dir: Path, info: dict, warnings: list[str]) -> list[str] | None:
-    """Scene paths in this player build, None when they cannot be told (then every scene launcher stays out).
-
-    1. the "[BUILD] Windows x64 ... scenes=[...]" line of the build log named in build.json "log" (the real list, also
-       with -RegionsAllowMissing); 2. else build.json "regions" / "regionsFile" resolved with the region catalog on top of
-       EditorBuildSettings (as RegionBuildList does; a region skipped by -RegionsAllowMissing is not visible here).
-    """
+def build_scenes(build_dir: Path, recorded: dict | None, info: dict, warnings: list[str]) -> list[str]:
+    """Use scene paths saved with the verified build identity, or the log for older builds."""
+    if recorded is not None and "scenePaths" in recorded:
+        scenes = recorded["scenePaths"]
+        if postbuild.valid_scene_paths(scenes):
+            return scenes
+        warnings.append("invalid build-id.json scenePaths: scene launchers (-scene) left out")
+        return []
     log = info.get("log")
     if log:
         try:
-            hits = BUILD_LOG_SCENES_RE.findall(Path(log).read_text(encoding="utf-8-sig", errors="replace"))
-            if hits:
-                return [x.strip() for x in hits[-1].split(",") if x.strip()]
-        except OSError:
-            pass
-    if not info:
-        warnings.append("no build.json: scenes of the build unknown, scene launchers (-scene) left out")
-        return None
-    try:
-        spec = info.get("regions") or ""
-        rf = info.get("regionsFile") or ""
-        if rf:
-            p = Path(rf) if Path(rf).is_absolute() else REPO / rf
-            doc = json.loads(p.read_text(encoding="utf-8-sig"))
-            spec = ",".join(x for x in (spec, ",".join(doc.get("regions", []))) if x)
-        errors: list[str] = []
-        regions = resolve_regions(_catalog(), spec, errors) if spec.strip() else []
-        if errors:
-            warnings.append("regions of build.json not resolvable (" + "; ".join(errors) + "): scene launchers left out")
-            return None
-        scenes = _base_scenes()
-    except (OSError, ValueError, KeyError) as e:
-        warnings.append(f"scenes of the build unknown ({e}): scene launchers (-scene) left out")
-        return None
-    high = info.get("worldHigh") is not False
-    for r in regions:
-        name = "WorldC" if r == "bialystok-industrial-c" else "World_" + r      # RegionScenes.SceneNameFor
-        for n in (name, name + "_High") if high else (name,):
-            path = f"{WORLD_ROOT}{r}/{n}.unity"
-            if path not in scenes:
-                scenes.append(path)
-    if regions:
-        warnings.append("region scenes taken from build.json regions/regionsFile (build log not found): "
-                        "a region skipped by -RegionsAllowMissing would not be noticed")
-    return scenes
+            return postbuild.scenes_from_log(Path(log).read_text(encoding="utf-8-sig", errors="replace"),
+                                             expected_exe=build_dir / EXE_NAME)
+        except (OSError, postbuild.PostBuildError) as e:
+            warnings.append(f"build log unusable: {e}")
+    warnings.append("no recorded scene list or usable build log: scene launchers (-scene) left out")
+    return []
 
 
-def launcher_ships(rel: Path, build_dir: Path, scenes: list[str] | None) -> bool:
+def launcher_ships(rel: Path, build_dir: Path, scenes: list[str], regions: list[str], corridor: bool) -> bool:
     """A root *.cmd with "-scene <x>" ships only if <x> (region id / alias / scene name, as GameBootstrap.LaunchSceneFor)
     is in the build; Kamion-okno.cmd and other launchers without -scene always ship."""
     try:
@@ -274,15 +246,15 @@ def launcher_ships(rel: Path, build_dir: Path, scenes: list[str] | None) -> bool
         return False
     if not m:
         return True
-    if scenes is None:
-        return False
+    if rel.name.lower() in (postbuild.CORRIDOR_LAUNCHER.lower(), postbuild.CORRIDOR_D3D12_LAUNCHER.lower()):
+        return corridor
     token = m.group(1)
     try:
         rid = resolve_region_id(_catalog(), token)
     except (OSError, ValueError):
         rid = None
     if rid is not None:
-        return any(s.startswith(f"{WORLD_ROOT}{rid}/") for s in scenes)
+        return rid in regions
     return any(Path(s).stem.lower() == token.lower() for s in scenes)
 
 
@@ -361,7 +333,9 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
             raise PackageError(f"build.json: {key} does not match {postbuild.DATA_DIR}/")
     plan.content = current["contentHash"]
     plan.recorded_id = recorded
-    scenes = build_scenes(build_dir, info, plan.warnings)
+    scenes = build_scenes(build_dir, recorded, info, plan.warnings)
+    regions = postbuild.regions_from_scenes(scenes)
+    corridor = postbuild.corridor_ready(regions, postbuild.tile_regions_from_scenes(scenes))
 
     for p in sorted(build_dir.rglob("*")):
         rel = p.relative_to(build_dir)
@@ -380,7 +354,7 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
             plan.excluded.append(rel.as_posix())
             continue
         if len(rel.parts) == 1 and rel.suffix.lower() == ".cmd" and (
-                not launcher_ships(rel, build_dir, scenes)):
+                not launcher_ships(rel, build_dir, scenes, regions, corridor)):
             plan.excluded.append(rel.as_posix())
             continue
         if len(rel.parts) == 1 and rel.name in DEV_MARKERS:

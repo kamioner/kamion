@@ -61,7 +61,13 @@ odróżnia dwóch buildów; (c) skróty `Kamion-knyszyn.cmd` / `Kamion-knyszyn-w
 9. **Do paczki testera: `Kamion-okno.cmd` zawsze, a `Kamion-<region>.cmd` regionów, które są w buildzie** (zmienione przy
    integracji int-h3-s23, decyzja lidera). Pierwotnie #142 wykluczał wszystkie `Kamion-*.cmd` poza `Kamion-okno.cmd`; to przeczyło
    celowi skrótów per region dla testerów. Obowiązuje reguła ADR 0271 (uzupełnienie s23): launcher z `-scene <x>` trafia do zipa,
-   gdy scena/region `<x>` jest w buildzie (log buildu, inaczej `build.json` + katalog regionów). Wyjątek deweloperski
+   gdy scena/region `<x>` jest w buildzie. Postbuild zapisuje końcową listę z logu jako `scenePaths` w `build-id.json`,
+   gdy zarówno wpis scen, jak i następujący po nim udany `BUILD_RESULT` wskazują docelowy EXE. Ponowienie postbuild bez
+   logu zachowuje poprawną listę oraz domyślną rewizję tylko przy zgodności pełnego SHA-256 `Kamion_Data`.
+   Paker sprawdza tożsamość zawartości `Kamion_Data` przed użyciem listy. Dla starszych buildów sprawdza ścieżki EXE
+   w zachowanym logu tak samo jak postbuild. Przy braku potwierdzonej listy w paczce pozostają skróty bez `-scene`.
+   Korytarz wymaga również sceny Low kafla `knyszyn-s`.
+   Wyjątek deweloperski
    `DEV_LAUNCHERS` (`Kamion-knyszyn.cmd`) usunięty: skrót startuje region knyszyn i testerzy dostają go, gdy knyszyn jest w buildzie.
 10. `build-windows.ps1`: krok po buildzie przez Python (uv, w razie braku `python`/`python3`/`py -3`); błąd kroku = exit 5
     (player zbudowany, ale bez identyfikacji). Nowe `-Package [-PackageArgs …]` (propozycja ADR 0271) i przenoszenie
