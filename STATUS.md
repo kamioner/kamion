@@ -1803,3 +1803,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zapisano FBX LOD2 i jego metadane. Wynik 7909/8000, 60/60 otworów i mostków. Porównanie siatek i UV potwierdziło identyczne 10/10 obiektów poza kołami. Testy GIS 77/77.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py`, kontrola finalnych PNG i przekazanie raportu.
+
+- Obejrzano cztery końcowe pary PNG. Finalny FBX w repozytorium i wyrenderowana próbka mają identyczny SHA-256. Walidator eksportu na domyślnym manifeście PASS. Raport i dowody przekazane do wspólnego katalogu; redo kafli: brak.
+- Następny krok dla lidera po fali 20: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b066b-integracja`, `Game.Editor.Setup.TrailerAssetBuilder.BuildBatch` i pary `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier Low -Lighting overcast -Cameras 'trailer-side,trailer-34' -OutputDir artifacts/codex-b066b-discs-s25/Unity-Low-overcast`; po próbach `pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner b066b-integracja`.
