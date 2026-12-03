@@ -1424,3 +1424,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-backlog-audit-s25 · weryfikacja
 - Wszystkie 133 historyczne wiersze zachowane. Sprawdzono 99 statusów i 15 zleceń w TOP-15. Cztery bramki budżetowe GIS: 76 passed w 58,98 s. Obejrzano cztery archiwalne PNG B-024 w High clear/overcast przed i po (Blender).
 - Następny krok dla lidera: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-audit-s25/WYNIKI.md'` i wybór kolejnego zlecenia z TOP-15 oraz uzgodnienie redo z kolejką wydania.
+
+## codex-b047-fence-s25 · audyt
+- ADR 0179/0185/0242 i stan kodu potwierdzają istniejący zjazd z kostki i przerwę materiałową DDR. Brakuje skrzydła przesuwnego K3 i nadpisania słupków hali.
+- Następny krok: `git grep -n fence_style -- tools/worldgen/streetscape Data/Regions/bialystok-dojlidy` i pomiar wejść OSM względem zjazdu.
