@@ -1933,3 +1933,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Syntetyczny pomiar potwierdził 2 trafienia i 0 parsowań przy zmianie wyłącznie wersji. Niezależne zmiany tagów dróg i budynków dały po 1 trafieniu i 1 parsowaniu. Oczekiwany FAIL zapisany w `artifacts/codex-b206-s25/pytest-before.log`.
 - Następny krok po wersjonowaniu nazwy cache. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_osm_extract_cache.py`.
+
+## codex-b206-s25 · wersjonowanie cache
+
+- Dodano `EXTRACT_SCHEMA_VERSION` do nazwy ekstraktu. Regresja 1/1. Zmiana samego schematu oraz każda niezależna zmiana tagów daje 1 parsowanie i 1 trafienie przy dwóch odczytach.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
