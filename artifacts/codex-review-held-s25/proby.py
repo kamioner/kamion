@@ -1,5 +1,5 @@
 import importlib.util
-import shutil
+import subprocess
 import sys
 from pathlib import Path
 import numpy as np
@@ -7,21 +7,24 @@ from PIL import Image
 
 repo = Path.cwd()
 out = Path(__file__).parent.resolve()
-source = out / "sources"
+revisions = {line.split()[0]: line.split()[1] for line in (out / "refs.txt").read_text(encoding="utf-8").splitlines()}
 sys.path.insert(0, str(repo / "tools/worldgen"))
 
-def load(name, path):
-    spec = importlib.util.spec_from_file_location(name, path)
+def load(name, branch, path):
+    source = subprocess.check_output(["git", "show", f"{revisions[branch]}:{path}"], cwd=repo)
+    spec = importlib.util.spec_from_loader(name, loader=None, origin=path)
     module = importlib.util.module_from_spec(spec)
+    module.__file__ = str(repo / path)
     sys.modules[name] = module
-    spec.loader.exec_module(module)
+    exec(compile(source, module.__file__, "exec"), module.__dict__)
     return module
+
 
 from roads import network as net_main
 from streetscape import furniture as furniture_main
-root = source / "codex-b136-s25/tools/worldgen"
-net_after = load("roads.review_network", root / "roads/network.py")
-furniture_after = load("streetscape.review_furniture", root / "streetscape/furniture.py")
+branch = "codex-b136-s25"
+net_after = load("roads.review_network", branch, "tools/worldgen/roads/network.py")
+furniture_after = load("streetscape.review_furniture", branch, "tools/worldgen/streetscape/furniture.py")
 coords = {"z": [-60, 0], "m": [0, 0], "a": [60, 0], "b": [0, 40]}
 nodes = [{"id": name, "x": xy[0], "y": xy[1]} for name, xy in coords.items()]
 tags = {"highway": "primary_link", "oneway": "yes", "lanes": 1, "destination": "Ełk", "destination:ref": "669"}
@@ -57,9 +60,6 @@ for name in ("ground-overcast-off", "ground-overcast-ambient"):
         f"[LIGHTING] camera=sample pos=0,0,0 dir=0,0,1 vfov=60 ev=15 mapScene=World gi={gi} sunG=0 sunB=1 farSun=0\n"
     )
     Image.new("RGB", (4, 4), (90, 100, 110)).save(path / "sample.png")
-metrics = load("lighting_metrics_review", source / "codex-b092-s25/scripts/b092-light-metrics.py")
-print("B-092: parser accepted two Clear captures in Overcast folders if no exception follows")
+metrics = load("lighting_metrics_review", "codex-b092-s25", "scripts/b092-light-metrics.py")
+print("B-092: parser accepted two Clear captures in Overcast folders (result below)")
 metrics.pair(root / "ground-overcast-off", root / "ground-overcast-ambient", ["sample=0,0,4,4"])
-
-
-

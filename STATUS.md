@@ -1868,3 +1868,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git diff --stat HEAD; zakończyć raport WYNIKI.md i opublikować kopię dowodów w katalogu lidera.
 - Zakończono niezależną recenzję 10 gałęzi. WYNIKI.md zawiera 2 P1, 2 P2 i 1 P3, wyniki offline, obejrzane PNG B-136 i procedurę odbioru po #12.
 - Następny krok lidera po #12: git show codex-review-held-s25:artifacts/codex-review-held-s25/WYNIKI.md; poprawić P1 przed integracją B-113 i B-136.
+- Skrypt odtworzenia pobiera przypięte źródła z Git. Skopiowano i porównano sumy dowodów w katalogu lidera.
+- Komenda odtworzenia: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-review-held-s25/proby.py.

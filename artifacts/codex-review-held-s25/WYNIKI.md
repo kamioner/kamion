@@ -38,6 +38,8 @@ Przejrzano `git diff main...<gałąź>` dla 10 gałęzi względem `main` z dnia 
 
 ![Wiadukt po zmianie, dwie tablice](b136-po.png)
 
+Próby B-092 i B-136 można powtórzyć z katalogu worktree przez `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-review-held-s25/proby.py`.
+
 ## Przekazanie po publikacji #12
 
 1. Najpierw poprawić P1 w B-113 i B-136. Przy integracji B-113 połączyć logikę B-118 w trzech wspólnych plikach. Zweryfikować także nakładające się edycje rejestru licencji i backlogu. [Wspólne ścieżki z main](integracja.txt)
