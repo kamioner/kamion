@@ -62,7 +62,7 @@ namespace Game.UI.Navigation
         Text m_PrimaryLabel, m_SecondaryLabel;
         System.Action m_PrimaryAction, m_SecondaryAction;
 
-        readonly TextBuffer m_B = new TextBuffer(48);
+        readonly TextBuffer m_B = new TextBuffer(64);
         int[] m_RoadOrder;
         NavMapData m_LabelMap;
         Vector4[] m_Placed = new Vector4[128];
@@ -320,9 +320,14 @@ namespace Game.UI.Navigation
         void LateUpdate()
         {
             if (!m_Visible) return;
-            if (m_View.Refresh()) { EnsureCanvas(); Relayout(); }
+            bool viewportChanged = m_View.Refresh();
+            if (viewportChanged) EnsureCanvas();
             int key = StateKey();
-            if (key != m_StateKey) { m_StateKey = key; Relayout(); }
+            if (viewportChanged || key != m_StateKey || TripProgressChanged())
+            {
+                m_StateKey = key;
+                Relayout();
+            }
             m_RedrawT += Time.unscaledDeltaTime;
             if (m_Dirty || m_RedrawT > 0.5f) DrawNow();
         }
@@ -337,6 +342,30 @@ namespace Game.UI.Navigation
             k |= (int)m_Nav.LastStatus << 2;
             return k ^ (m_Nav.Path != null ? m_Nav.Path.Version << 8 : 0) ^ (m_Nav.Pin.GetHashCode() << 3) ^
                 (m_Nav.TripNotice?.GetHashCode() ?? 0);
+        }
+
+        void AppendTripProgress()
+        {
+            // ADR 0302: the tracker supplies remaining distance and NavEta supplies the travel time.
+            var g = m_Nav.Guidance;
+            int minutes = Mathf.Max(1, Mathf.RoundToInt(g.RemainingSeconds / 60f));
+            m_B.Clear().Append(NavText.Remaining).Append(' ');
+            NavDraw.AppendDistance(m_B, g.RemainingM);
+            m_B.Append(" · ").Append(NavText.About).Append(' ').Append(minutes).Append(' ').Append(NavText.Minutes);
+        }
+
+        bool TripProgressChanged()
+        {
+            if (m_Nav.Trip == null || m_Nav.Path?.HasRoute != true || !m_Nav.HasPin ||
+                m_Nav.TripNotice != null || m_Nav.LastStatus == PlanStatus.GoalOffRoad) return false;
+
+            // Compare the rendered prefix in place. Planning and restriction notices may follow it.
+            AppendTripProgress();
+            string displayed = m_Sub.text;
+            if (displayed.Length < m_B.Length) return true;
+            for (int i = 0; i < m_B.Length; i++)
+                if (displayed[i] != m_B.Chars[i]) return true;
+            return false;
         }
 
         /// <summary>Bottom panel text and buttons for the current state; panel width fits the safe area.</summary>
@@ -362,11 +391,8 @@ namespace Game.UI.Navigation
                 title = NavText.Destination + ": " + NavLayout.Abbreviate(dest);
                 if (m_Nav.Trip != null)
                 {
-                    // ADR 0302: remaining along the multi-tile route (tracker), ETA from the speed limits (NavEta)
-                    var g = m_Nav.Guidance;
-                    m_B.Clear(); NavDraw.AppendDistance(m_B, g.RemainingM);
-                    int tm = Mathf.Max(1, Mathf.RoundToInt(g.RemainingSeconds / 60f));
-                    sub = NavText.Remaining + " " + m_B.ToString() + " · " + NavText.About + " " + tm + " " + NavText.Minutes;
+                    AppendTripProgress();
+                    sub = m_B.ToString();
                     if (m_Nav.TripPlanning) sub += " · " + NavText.TripPlanning;
                     else if (m_Nav.Path.RestrCount > 0)   // ADR 0307: say which limit, not only that there is one
                         sub += " · " + NavText.Restriction.ToLowerInvariant() + ": " + NavText.Describe(m_Nav.Path.Restr[0]);

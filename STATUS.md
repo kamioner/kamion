@@ -1967,3 +1967,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b231-s25
 - Krok 1. Przeczytano zasady, backlog i ADR 0302. Na `50d38a12b` kod nadal pomija dystans i ETA w kluczu pełnej mapy. Raporty i HANDOVER nie potwierdzają odbioru B-231.
 - Następny krok: `git diff -- game/Assets/_Project/UI/Navigation tools/nav-runner` po poprawce i dodaniu prób offline.
+- Krok 2. Pełna mapa porównuje sformatowany dystans i ETA z aktualnym tekstem panelu. Porównanie korzysta z istniejącego bufora i formatera. Zmiana układu, wersji trasy lub widocznych wartości wywołuje jedno Relayout w klatce.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b231-s25/check-offline.ps1`.
