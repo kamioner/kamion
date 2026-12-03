@@ -1818,3 +1818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-127 figuruje jako zamknięte. Scalenie R9 `5644c5c32` jest przodkiem gałęzi, recenzja potwierdza 4/4 FIX, a repo zawiera trzy manifesty GUGiK powiatu 2002. Zakres kontroli to istniejące dowody.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b127-s25 · przekazanie
+
+- Zapisano audyt zamkniętego B-127. Manifest 371 → 401, Commons 24/24 po FIX, trzy manifesty GUGiK 2002, GIS 77/77. Obejrzano PNG przed/po i trzy kadry Commons. WYNIKI.md z dowodami zapisano w katalogu zadania.
+- Następny krok lidera po publikacji #12. `git merge-base --is-ancestor 5644c5c32 HEAD`. B-127 nie wymaga odświeżenia kafli.
