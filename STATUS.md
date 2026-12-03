@@ -1790,3 +1790,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano archiwum redo #12 High clear/overcast przed i po oraz historyczny kadr sprzed ADR 0189. Eksport potwierdza 0 → 1 zestaw, 576 trójkątów i 1 zastąpiony szlaban. Dowody w `artifacts/codex-b053-s25/`.
 - Następny krok po zakończeniu bieżącego pytest: `Get-Content artifacts/codex-b053-s25/pytest.log -Tail 5`, uzupełnić WYNIKI.md i opublikować dowody w katalogu artefaktów zadania.
+
+## codex-b053-s25 · odbiór
+
+- Pytest przez `wgpy.cmd`: **87/87** (ADR 0189 i cztery zestawy budżetowe). B-053 już obecne w `35aecd6f1`. Bez zmian kodu i danych świata, bez uruchamiania Unity.
+- Następny krok dla lidera przy odbiorze #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b053-s25/WYNIKI.md`. Lista dodatkowego redo jest pusta.
