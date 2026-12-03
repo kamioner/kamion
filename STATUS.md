@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `50d38a12b`. B-159 wyjaśnia przewozy w instrukcji, B-220 dokumentuje dostępność w paczce. `FullMapView` sygnalizuje skan, lecz po pustym wyniku wraca do etykiety celu. HANDOVER i wcześniejsze raporty nie zawierają tablicy B-221.
 - Następny krok. `git diff -- docs/owner/BACKLOG-S21.md` po zapisaniu tablicy stanów i kryterium odbioru.
+
+## codex-b221-s25 · tablica stanów
+
+- Zapisano osiem stanów, teksty i kolejne działania w B-221. Doprecyzowano kolejność dla wielu ofert i pozostawiono obsługę zwykłych celów podczas skanu.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz próba syntetyczna i PNG offline.
