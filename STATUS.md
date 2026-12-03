@@ -1787,3 +1787,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Obejrzano zachowane PNG build12-redo High clear i overcast przed i po odświeżeniu Dojlid oraz kadr 0196 r4 sprzed poprawki. W obu ustawieniach maszt jest po prawej, a zwarty szpaler zasłania parking.
 - Następny krok: `Get-Content artifacts/codex-b049-s25/pytest.log -Tail 30` po zakończeniu bieżącego pytest, następnie zapisać wynik w WYNIKI.md.
+
+- Krok 3. Pytest przez wgpy.cmd: 77 PASS w czterech plikach budżetowych, łącznie 82 PASS / 2 FAIL. Oba błędy są w szerokich asercjach ADR 0186 o danych regionu C i metadanych wpisu B-052.
+- Następny krok dla lidera przy następnym imporcie Dojlid: `pwsh scripts/visual-qa.ps1 -Scene World_bialystok-dojlidy -BuildTarget Win64 -Tier High -Lighting overcast -Cameras photo_P11-063` (oraz clear po zajęciu slotu heavy). B-049 nie dodaje kafla do kolejki regeneracji.
