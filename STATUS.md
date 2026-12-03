@@ -1537,3 +1537,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano po 2 kadry Blender High przed/po dla każdego odcinka w clear, overcast i night. Przygotowano pomiary rozstawu i przekroju jezdni; 17/17 podstaw ma jezdnię z obu stron. Ponowne pytest po korekcie: 82/82.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b094-lamps-s25`. Do odtworzenia `bialystok-industrial-c` i `bialystok-maczka`. Komendy oraz pozy kontrolne są w WYNIKI.md.
+
+## B-074 — bramka 72→0
+- Audyt: osobnej próby brak. Definicja ciągnika ma ogranicznik 90 km/h. UN R13 zał. 4 pkt 2.1.1 oraz R3-142 wskazują próbę z podłączonym silnikiem przy 80% vmax (do 90 km/h), więc projektowa prędkość próby to 72 km/h.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-b074-brake-s25/before`
