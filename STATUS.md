@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
+
+## codex-b140-s25 · rozpoznanie
+
+- Raport B-100b wykazał dwa odchylenia geometrii KRTG C. Raport fali 20 wskazuje, że próba z `PYTHONHASHSEED=0` przechodziła. HANDOVER potwierdza włączenie obsługi v3 i oczekiwanie na redo #12.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_route_graph.py -k test_region_file_is_reproducible` w oddzielnych procesach z różnymi `PYTHONHASHSEED`.
