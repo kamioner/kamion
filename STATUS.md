@@ -1550,3 +1550,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próby obejmują 27 cm/42 km/h/40 t, pionowe obciążenie siodła, siłę i moment obu brył, teleportację oraz zrzut ADR 0228 i pionową ścianę.
 - Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform EditMode
+
+- Dopasowano pola geometrii do BodyBoxDefinition po pierwszej kompilacji .NET. CSV runnera zawiera moment kontaktowy obu brył i Δv z kroku 10 ms.
+- Następny krok: dotnet test -c Release tools/physics-runner/Tests

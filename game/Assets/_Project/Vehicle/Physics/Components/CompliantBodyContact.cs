@@ -49,7 +49,7 @@ namespace Game.Vehicle.Physics
                 for (int sx = -1; sx <= 1; sx += 2)
                     for (int sy = -1; sy <= 1; sy += 2)
                         for (int sz = -1; sz <= 1; sz += 2)
-                            _cornersLocal[k++] = b.Center + new Vec3(sx * 0.5 * b.Size.x, sy * 0.5 * b.Size.y, sz * 0.5 * b.Size.z);
+                            _cornersLocal[k++] = b.center + new Vec3(sx * 0.5 * b.size.x, sy * 0.5 * b.size.y, sz * 0.5 * b.size.z);
             }
             int n = _cornersLocal.Length;
             _r = new Vec3[n]; _n = new Vec3[n]; _t1 = new Vec3[n]; _t2 = new Vec3[n];
