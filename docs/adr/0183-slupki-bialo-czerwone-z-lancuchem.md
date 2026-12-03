@@ -177,3 +177,9 @@ lasu `25_16` w instancjach industrial-c na wspólnym `Data/raw` — dane innego 
 - Telefon: koszt nie mierzony na A16 (bez adb w zadaniu).
 - Kolizja przęsła jest sztywna (ciężarówka nie zerwie łańcucha) — jak wszystkie meble; fizyka zrywania poza zakresem.
 - Rozstawienie w Dojlidach i korekta pozy `photo_P11-063` — 0179 / lider.
+
+## B-058 (s25) — czytelność rdzenia LOD0 na jasnym bruku
+
+ADR 0202 jest punktem odniesienia dla wymiarów i położenia rzędu. W LOD0 dodano drugą, poziomą taśmę z litej łaty atlasu. Obie taśmy mają po 16 mm szerokości (`WORKING_VALUE`). Rdzeń utrzymuje ciągły profil, gdy filtracja ogranicza pokrycie kart z ogniwami. Sześć odcinków krzywej pozwala zachować 270 trójkątów na przęsło LOD0. LOD1 nadal ma 79 trójkątów. Wspólna tekstura i materiał pozostają takie jak w ADR 0202.
+
+Porównanie offline na jasnych płytach wykazało zmianę mediany kontrastu czerwonego na 14,8 m z −72,1% na −83,3%. Biały przy tych samych ustawieniach przekraczał próg różnicy jasności 10% w 98,4% próbek przed zmianą i 100% po niej. Na 15,2 m biały osiągał 91,8% już w LOD1. Wyniki dotyczą kontrolnego przęsła w Blenderze. Pomiar przejścia i migotania w rzeczywistym ustawieniu PC Low pozostaje do odbioru po eksporcie Dojlid (`3_2`). Ujęcia i dane są w `artifacts/codex-b058-chain-s25/`.
