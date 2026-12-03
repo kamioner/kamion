@@ -23,7 +23,6 @@ import hashlib
 import math
 
 import numpy as np
-from .foundation_grade import OPENING_KINDS
 import shapely
 from shapely.geometry import Polygon
 
@@ -34,6 +33,7 @@ from . import facade_kit as FK
 from . import frontage as FR
 from . import roofs as RF
 from . import typology as TY
+from .foundation_grade import OPENING_KINDS
 
 HALL_FUNCS = {"magazyn", "produkcyjny", "warsztat remontowo-naprawczy", "elektrociepłownia", "spalarnia śmieci",
               "industrial", "warehouse", "silos", "stacja pomp", "straż pożarna", "construction"}
@@ -1011,6 +1011,7 @@ class _WoodUV:
 
     def __init__(self, acc, du=0.0, dv=0.0, swap=False):
         self.acc, self.off, self.swap = acc, np.array([du, dv]), swap
+        self.foundation, self.footing = acc.foundation, acc.footing
 
     def _uv(self, mat, uv):
         if uv is None or not str(mat).startswith("wood_planks"):

@@ -1443,3 +1443,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Krok 2. Pomiar rundy 1 odtworzył 15/161 parterów i 64 budynki z zasłoniętym otworem na NMT. Zapisany conform daje 11/161 i 49 budynków, bez nowych przypadków budynkowych. Pierwsza wersja korekty uwzględnia posadzkę i rzeczywiste progi po podziale ścian.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b035b-floors-s25/measure.py
+
+- Krok 3. Próba na zapisanym conform z ochroną nawierzchni z GLB daje 0/161 parterów i 13 budynków z zasłoniętym otworem. Dodano testy granic cięcia i zgodności z siatką. Pierwszy pytest wykrył brak przekazania danych przez proxy ścian drewnianych; przywrócono obsługę i uruchomiono komplet ponownie.
+- Następny krok: blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b035b-floors-s25/render.py
