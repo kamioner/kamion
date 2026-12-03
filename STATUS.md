@@ -1568,3 +1568,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano sześć par PNG z visual QA PC High clear/overcast. Statystyki obiektów, trójkątów i szacowanych draw calli są identyczne. EditMode 18/18. Uzupełniono ADR 0195 o sposób zachowania fileID.
 - Następny krok: odebrać trwający XML PlayMode i ponowić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór Win64 zakończony. EditMode 18/18, PlayMode 11/11, ponowne bramki budżetowe GIS 76/76. Przywrócono scenę i ustawienia po kontroli. Slot zwolniony, kafli do redo brak.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b068-drivinglab-s25`, potem `pwsh artifacts/codex-b068-drivinglab-s25/run-fixed.ps1 -Visual -Tests` w checkoutcie integracyjnym.
