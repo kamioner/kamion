@@ -1908,3 +1908,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wiązanie zapamiętuje aktualny stan przycisków, odłączenie resetuje stan urządzenia, a obce zdarzenia HID nie zrywają aktywnego wiązania. Runner B-190 3/3, cały runner 16/16 po dopasowaniu historycznych asercji schematu do ControlSettings.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b190-s25 · odbiór offline
+
+- Budżety GIS 77/77. Obejrzano oba PNG z próby na zmierzonych danych. Fałszywe impulsy na dwóch podłączeniach spadły z 4 do 0, przy braku HID gaz wynosi 0 w obu przebiegach. Logi, CSV, PNG i WYNIKI.md w katalogu artefaktów B-190.
+- Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b190-s25`. Po integracji i zajęciu slotu heavy `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PcWheel`, następnie próba HID w Windows Playerze według WYNIKI.md. Kafle do odświeżenia: brak.
