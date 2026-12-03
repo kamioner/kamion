@@ -1790,3 +1790,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery wskazane zestawy GIS przez `wgpy.cmd` zakończyły się wynikiem 77/77. Wyniki w `artifacts/codex-b101-exit-s25/gis.log`.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-b101-exit-s25/render-schemat.ps1`, następnie przegląd PNG i skopiowanie dowodów do katalogu odbioru.
+
+## codex-b101-exit-s25 · przekazanie
+
+- Obejrzano cztery PNG offline z grafem testowym przed/po. Dowody i raport w artifacts/codex-b101-exit-s25/. B-101 nie wymaga redo kafli. Odbiór High clear/overcast w buildzie #12 pozostaje po stronie lidera.
+- Następny krok dla lidera po fali 20. `git merge --no-ff codex-b101-exit-s25` i próba B-101 na ul. Bitwy Białostockiej z opublikowanym grafem dostaw z B-009.
