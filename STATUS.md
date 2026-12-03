@@ -1863,3 +1863,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG przed i po. Porównano 384/384 pliki instancji z manifestami. SHA instancji zgodne, ale `overrides.yaml` różni się w `dw678-01` i `dw678-08`. Zarejestrowano audyt DW678 w klasyfikacji czytników ADR 0274.
 - Następny krok. Sprawdzić `Get-Content artifacts/codex-b135fix-s25/testy.txt` i powtórzyć test klasyfikacji po rejestracji, jeśli był wykonany ze starszym stanem testu.
+
+## codex-b135fix-s25 · przekazanie po testach
+
+- GIS 127/127 w 113,71 s, w tym 77 testów budżetowych i 4 regresje P3. Oba PNG obejrzano. Raport i 10 dowodów skopiowano do wspólnego katalogu i sprawdzono ich SHA-256. Poprawka audytu nie wymaga odświeżenia kafli.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b135fix-s25`, potem audyt na spójnych danych i odbiór obu kierunków Lipowej według WYNIKI.md.
