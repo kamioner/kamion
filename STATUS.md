@@ -1699,3 +1699,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline: xUnit 340/340, sześć scenariuszy ruszania 65/65 kontroli, budżety GIS 76/76. Zweryfikowano kolejność i liczbę kolumn CSV we wszystkich próbkach oraz obejrzano trzy wykresy A/B.
 - Próba 3400 Nm na prywatnych definicjach 65/65. Pozostawiono 4000 Nm WORKING_VALUE. Na +6% energia poślizgu po poprawce wynosi 52,03 kJ dla pustego i 219,74 kJ dla 40 t.
 - Następny krok dla lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-truck-merge-s25/WYNIKI.md`. Odbiór Unity Win64 pod slotem heavy.
+
+## codex-b067-lights-s25
+- Krok 1. Audyt bazy f34f666c8. B-063 i B-085 są zintegrowane. ADR 0197/0297/0299 i raporty potwierdzają limiter oraz pojedyncze próby, lecz nie domykają matrycy kombinacji o zmierzchu na aktualnym zestawie.
+- Następny krok: `rg -n 'qaTruckLamps|LowBeamOn|TruckLampHueLimitRef' game/Assets/_Project`
