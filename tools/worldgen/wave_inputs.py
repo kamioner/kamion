@@ -15,7 +15,19 @@ def rows(path):
         return list(csv.DictReader(stream))
 
 
-def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
+def verify_cache_file(path, record, file_hashes):
+    info = path.stat()
+    # Recheck if the source was replaced or edited during this preflight.
+    fingerprint = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+    cached_fingerprint, digest = file_hashes.get(path, (None, None))
+    if cached_fingerprint != fingerprint:
+        digest = sha256_of(path)
+        file_hashes[path] = (fingerprint, digest)
+    if digest != record["sha256"] or info.st_size != int(record["size_bytes"]):
+        raise ValueError(f"Niezgodny cache: {record['local_path']}")
+
+
+def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True, *, file_hashes=None):
     if __package__:
         from .regions import source_pins
     else:
@@ -25,15 +37,11 @@ def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
     sheets = rows(plan / "arkusze.csv")
     counties = rows(plan / "paczki-powiatowe.csv")
     expected = {}
-    verified = {}
+    if file_hashes is None:
+        file_hashes = {}
 
     def verify(record):
-        path = root / record["local_path"]
-        digest = record["sha256"]
-        if path not in verified:
-            verified[path] = sha256_of(path)
-        if verified[path] != digest or path.stat().st_size != int(record["size_bytes"]):
-            raise ValueError(f"Niezgodny cache: {path}")
+        verify_cache_file(root / record["local_path"], record, file_hashes)
 
     entries = rows(plan / "queue.csv")
     updates = plan / "odswiezane.csv"

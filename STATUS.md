@@ -1931,3 +1931,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba bazowa na 5 plikach GUGiK. We wszystkich 3 przypadkach 6 otwarć i 12 032 B, w tym 2 odczyty BDOT. Konflikty SHA-256 i rozmiaru odrzucono przed zapisem indeksów. Test wykrył nadmiarowy odczyt w `e02541328`.
 - Następny krok po współdzieleniu skrótów. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_wave_preflight.py -k overlap --basetemp artifacts/codex-b199-s25/tmp-after`.
+
+## codex-b199-s25 · poprawka
+
+- Wspólny cache SHA-256 w `inputs`, porównanie każdego przypięcia i ponowne haszowanie po zmianie metadanych pliku. Pomiar 6 → 5 otwarć i 12 032 → 7 936 B. Konflikty odrzucone, SHA-256 indeksów zgodne 3/3. Obejrzano oba wykresy PNG i uzupełniono dwa wiersze backlogu.
+- Następny krok. Sprawdzić wynik pytest w `Get-Content artifacts/codex-b199-s25/po.txt -Tail 10`, przygotować WYNIKI.md i skopiować dowody do wspólnego katalogu artefaktów.
