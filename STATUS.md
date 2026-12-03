@@ -1786,3 +1786,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics/test_b079_grip.py (po dodaniu przypadków).
 - Krok 2. Próba bazowa na nowej regresji. Poprawna para potwierdza metryki, a uszkodzone zapisy ujawniają brak walidacji lub błędy bez ścieżki.
 - Następny krok: zabezpieczyć odczyt i ponowić cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics/test_b079_grip.py.
+- Krok 3. Baza: 4 zaliczone, 6 niezaliczonych. Analizator sprawdza format, platformę, odstępy 0,01 s i cały odcinek od próbki wejściowej do postoju. Błędy wskazują ścieżkę, a błędy odczytu próbki także numer wiersza.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b079c-csv-s25/dowody.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b079b-gravel-s25/raw
