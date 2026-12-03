@@ -1823,3 +1823,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt GeoJSON: 5259 → 5258 → 5244 koron, 771 poligonów zwartej zieleni, 5254/5258 dopasowań w 1 m po odwróceniu starych koron w obrębie kafli. Różnica zbiorów potwierdza usunięcie 14 obiektów, w tym C01782. Obejrzano mapę przed/po i cztery istniejące nakładki M51-FIX-2.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b124-s25 · przekazanie
+
+- B-124 zamknięte przez istniejące M51-FIX/M51-FIX-2. Cztery wskazane zestawy GIS: 77/77 w 91,79 s. Tylko status i dowody offline. Lista kafli do odświeżenia pusta.
+- Następny krok lidera po publikacji #12. `Get-Content artifacts/codex-b124-s25/WYNIKI.md` w katalogu głównym i zamknięcie B-124 w backlogu.
