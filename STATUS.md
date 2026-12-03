@@ -1706,3 +1706,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Generator: LOD2 zachowuje zaokrąglenie maski i większą szybę kabiny vana. Drugi jasny kolor floty zmieniono na niebieskoszary z zachowaniem ID. Ekstraktor OSM i rozmieszczenie używają jawnych, równoległych zatok street_side poza jezdnią. Testy celowane 17/17.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline: 139/139 testów GIS z czterema bramkami, wcześniej 17/17 prób celowanych. LOD2 86–90 → 90–94 tris i 2 → 2 podsiatki. Obejrzano PNG dla 18/45/135 m. W C 0 nowych instancji z osi, trzy odcinki lane z Bojar i Tykocina świadomie pozostają poza rozmieszczeniem.
+- Następny krok dla lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b037-cars-s25/WYNIKI.md`. Raport zawiera kolejność regeneracji bibliotek i odbioru High clear/overcast po imporcie.
