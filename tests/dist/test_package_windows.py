@@ -126,6 +126,75 @@ def test_sha256_sidecar_and_sums(tmp_path):
     assert "UnityPlayer.pdb" in manifest["excluded"]
 
 
+@pytest.mark.parametrize("existing", [False, True], ids=["fresh", "replace"])
+@pytest.mark.parametrize("failure", ["zip-write", "sum-write", "manifest-write",
+                                    "zip-publish", "sum-publish", "manifest-publish"])
+def test_package_write_failure_and_retry(tmp_path, monkeypatch, existing, failure):
+    build = make_build(tmp_path)
+    plan = pw.plan_package(build)
+    out = tmp_path / "dist"
+    out.mkdir()
+    extra = pw.extras(plan)
+    payload = "README.txt"
+    if existing:
+        pw.write_package(plan, out, {**extra, payload: b"old payload"})
+    before = {path.name: path.read_bytes() for path in out.iterdir()}
+    extra[payload] = b"new payload"
+
+    zip_name = f"{plan.name}.zip"
+    target_names = {"zip": zip_name, "sum": f"{zip_name}.sha256", "manifest": f"{plan.name}.json"}
+    kind, phase = failure.split("-")
+    target = target_names[kind]
+    original_writestr = zipfile.ZipFile.writestr
+    original_write_text = Path.write_text
+    original_replace = Path.replace
+    publish_failed = False
+
+    def fail_zip(self, entry, data, *args, **kwargs):
+        original_writestr(self, entry, data, *args, **kwargs)
+        if entry.filename == f"{plan.name}/{payload}":
+            raise OSError("injected ZIP write failure")
+
+    def fail_metadata(self, data, *args, **kwargs):
+        if self.name == target:
+            original_write_text(self, data[:7], *args, **kwargs)
+            raise OSError("injected metadata write failure")
+        return original_write_text(self, data, *args, **kwargs)
+
+    def fail_publish(self, destination):
+        nonlocal publish_failed
+        if destination == out / target and not publish_failed:
+            publish_failed = True
+            raise OSError("injected publish failure")
+        return original_replace(self, destination)
+
+    with monkeypatch.context() as patch:
+        if phase == "publish":
+            patch.setattr(Path, "replace", fail_publish)
+        elif kind == "zip":
+            patch.setattr(zipfile.ZipFile, "writestr", fail_zip)
+        else:
+            patch.setattr(Path, "write_text", fail_metadata)
+        with pytest.raises(OSError, match="injected"):
+            pw.write_package(plan, out, extra)
+
+    assert sorted(path.name for path in out.iterdir()) == sorted(before)
+    assert {path.name: path.read_bytes() for path in out.iterdir()} == before
+
+    manifest = pw.write_package(plan, out, extra)
+    assert sorted(path.name for path in out.iterdir()) == sorted(target_names.values())
+    zip_path = out / zip_name
+    digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+    assert (out / target_names["sum"]).read_text(encoding="ascii") == f"{digest}  {zip_name}\n"
+    assert json.loads((out / target_names["manifest"]).read_text(encoding="utf-8")) == manifest
+    assert (manifest["zipSha256"], manifest["zipBytes"]) == (digest, zip_path.stat().st_size)
+    with zipfile.ZipFile(zip_path) as archive:
+        assert archive.testzip() is None
+        assert archive.read(f"{plan.name}/{payload}") == extra[payload]
+        listing = archive.read(f"{plan.name}/SHA256SUMS.txt").decode("ascii")
+        assert f"{hashlib.sha256(extra[payload]).hexdigest()}  {payload}\n" in listing
+
+
 def test_reproducible(tmp_path):
     b = make_build(tmp_path)
     a, c = tmp_path / "a", tmp_path / "c"
