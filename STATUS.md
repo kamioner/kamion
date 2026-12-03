@@ -1570,3 +1570,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przegląd `visual-critic`: PASS offline. Obejrzano cztery arkusze A/B i dwa archiwalne kadry 0332. Pozostaje odbiór rzeczywistej krawędzi terenu i pokładu chmur w URP.
 - Następny krok dla lidera: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b089-sky-s25`, potem próby PC High z WYNIKI.md.
+
+## B-027 — wymiary D-19/D-20 i wysokość znaków
+
+- Audyt: katalog R1 podaje 620 × 300 mm, ale generator nie rejestruje D-19/D-20. Montaż zwykłych zestawów używa przekroju drogi i wysokości stopy, a F-10 z override używa rzędnej rastra. Brakuje pomiaru nad gotowym chodnikiem.
+- Następny krok: `rg -n 'sign_assembly|SurfaceTop|lower_edge_m' tools/worldgen/streetscape` — prześledzić montaż i wybrać kotwice do porównania offline.
