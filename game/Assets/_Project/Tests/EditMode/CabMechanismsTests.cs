@@ -15,11 +15,10 @@ namespace Game.Tests
             drive.Step(3f);
             Assert.AreEqual(0, drive.Starts);
             drive.CycleMode();
-            drive.Step(0.01f);
+            drive.Step(WiperDrive.SlowSeconds / 2f);
             Assert.AreEqual(WiperMode.Intermittent, drive.Mode);
             Assert.AreEqual(1, drive.Starts);
 
-            drive.Step(WiperDrive.SlowSeconds / 2f);
             Assert.AreEqual(0.5f, drive.Phase, 1e-5f);
             var left = WiperDrive.Rotation(drive.Phase, left: true);
             var right = WiperDrive.Rotation(drive.Phase, left: false);
@@ -30,9 +29,9 @@ namespace Game.Tests
             Assert.Greater((right * Vector3.forward).x, 0f);
             drive.Step(WiperDrive.SlowSeconds / 2f);
             Assert.AreEqual(1, drive.Parks);
-            drive.Step(WiperDrive.IntermittentPause - 0.01f);
+            drive.Step(WiperDrive.IntermittentPause - 0.125f);
             Assert.AreEqual(1, drive.Starts);
-            drive.Step(0.02f);
+            drive.Step(0.125f);
             Assert.AreEqual(2, drive.Starts);
 
             drive.CycleMode();
@@ -43,7 +42,7 @@ namespace Game.Tests
             Assert.AreEqual(WiperMode.Fast, drive.Mode);
             drive.Step(WiperDrive.FastSeconds);
             Assert.AreEqual(3, drive.Starts, "the active slow stroke still has time left");
-            drive.Step(WiperDrive.SlowSeconds - WiperDrive.FastSeconds + 0.01f);
+            drive.Step(WiperDrive.SlowSeconds - WiperDrive.FastSeconds);
             Assert.AreEqual(4, drive.Starts);
             Assert.AreEqual(WiperDrive.FastSeconds, drive.CycleSeconds);
             drive.Step(WiperDrive.FastSeconds / 2f);
@@ -81,16 +80,16 @@ namespace Game.Tests
             var drive = new WiperDrive();
             Assert.IsTrue(float.IsPositiveInfinity(drive.SecondsSincePark));
             drive.CycleMode();
-            drive.Step(0.01f);
+            drive.Step(0.125f);
             drive.CycleMode();
             drive.CycleMode();
-            drive.Step(WiperDrive.SlowSeconds + 0.05f);
-            Assert.That(drive.Phase, Is.Zero);
+            drive.Step(WiperDrive.SlowSeconds - 0.125f + 0.0625f);
+            Assert.That(drive.Phase, Is.EqualTo(0.0625f / WiperDrive.FastSeconds).Within(1e-6f));
             Assert.That(drive.CycleSeconds, Is.EqualTo(WiperDrive.FastSeconds));
             Assert.That(drive.PreviousCycleSeconds, Is.EqualTo(WiperDrive.SlowSeconds));
-            Assert.That(drive.SecondsSincePark, Is.EqualTo(0.05f).Within(1e-6f));
+            Assert.That(drive.SecondsSincePark, Is.EqualTo(0.0625f).Within(1e-6f));
             drive.Step(0.10f);
-            Assert.That(drive.SecondsSincePark, Is.EqualTo(0.15f).Within(1e-6f));
+            Assert.That(drive.SecondsSincePark, Is.EqualTo(0.1625f).Within(1e-6f));
         }
 
         [Test]
