@@ -2098,3 +2098,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ2-s25 · runnery .NET
 - NavRunner po B-154/B-158 używa jednej definicji TileGraph (182/182). Fixture HUD używa domyślnej flagi lustra w próbie sanizacji (15/15).
 - Następny krok. pwsh -NoProfile -File artifacts/codex-post12-integ2-s25/testy.ps1 -SzerokiGis.
+
+## codex-post12-integ2-s25 · próby streamingu i czasu cyklu
+- SpawnRunner korzysta z rzeczywistego kontraktu źródła scen B-154 oraz atrapy indeksu Unity (53/53). WiperRunner kompiluje osie B-141, zalicza B-181 i zapisuje zdarzenia. PhysicsRunner 375/375. Szeroki GIS w toku.
+- Następny krok. Get-Content artifacts/codex-post12-integ2-s25/gis.log -Tail 30 po zakończeniu bieżącego procesu.

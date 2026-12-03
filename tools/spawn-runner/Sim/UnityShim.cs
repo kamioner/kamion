@@ -78,6 +78,14 @@ namespace Game.World
     }
 }
 
+namespace UnityEngine.SceneManagement
+{
+    public static class SceneUtility
+    {
+        public static int GetBuildIndexByScenePath(string path) => -1;
+    }
+}
+
 namespace UnityEngine
 {
     public sealed class TextAsset { public string text; }

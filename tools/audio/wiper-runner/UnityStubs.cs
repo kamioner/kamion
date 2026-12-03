@@ -9,8 +9,26 @@ namespace UnityEngine
     }
 
     // Rotation is compiled with WiperDrive but unused by the timing probe.
-    public struct Vector3
+    public readonly struct Vector3
     {
+        public readonly float x, y, z;
+
+        public Vector3(float x, float y, float z)
+        {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+        }
+
+        public Vector3 normalized
+        {
+            get
+            {
+                float length = MathF.Sqrt(x * x + y * y + z * z);
+                return length > 1e-5f ? new Vector3(x / length, y / length, z / length) : default;
+            }
+        }
+
         public static Vector3 up => throw new NotSupportedException();
     }
 
