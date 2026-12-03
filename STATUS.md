@@ -1783,3 +1783,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-100. xUnit 129/129, GIS 77/77. A* i wyszukiwanie bez heurystyki dały identyczne koszty 36/36 tras. Obejrzano PNG G22. Maksymalna różnica czasu 1,072 s przy identycznej polilinii.
 - Następny krok lidera po fali 20 i integracji B-101. `git merge --no-ff codex-b100-cost-s25`, potem `dotnet test -c Release tools/nav-runner/NavRunner.sln` i kontrola High według `artifacts/codex-b100-cost-s25/WYNIKI.md`. B-100 nie wymaga redo kafli.
+
+## codex-b100b-merge-s25 · rozpoznanie
+
+- B-100 jest na gałęzi zadania (`6783d6aac`). Lokalny `main` (`ecde02435`) zawiera B-101 i B-104, lecz kod planera nadal waży krawędzie długością geometrii. Przejrzano ADR 0164 i 0358 oraz oba raporty offline.
+- Następny krok. `git merge --no-ff main` na `codex-b100b-merge-s25`, potem rozwiązać konflikt planera z zachowaniem obu zachowań.
