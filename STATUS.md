@@ -1777,3 +1777,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt 81 zasobów KRTG v2 objął 17 439 krawędzi. Różnica przekracza 1 m dla 1 439 krawędzi, maksimum 9,25 m w dw669-starosielce. Stan bazowy xUnit 119/119 i zapis 36 tras wzorcowych.
 - Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln --filter FullyQualifiedName~GraphLength` po dodaniu przypadków regresji.
+
+- Planer waży odcinki długością KRTG i proporcją geometryczną. Heurystyka uwzględnia węzły i koszt końcówki. Porównanie 36 tras wykazało zgodne krawędzie i długości. Dodano regresje wyboru trasy, błędnych długości i obu kierunków.
+- Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` oraz cztery bramki GIS przez `wgpy.cmd`.

@@ -95,13 +95,17 @@ namespace Game.Core.Navigation
         readonly bool[] m_Closed;
         readonly int[] m_HeapItem, m_HeapPosition;
         readonly float[] m_HeapKey;
+        readonly float m_SecondsPerChordMeter;
         int m_HeapCount, m_Gen;
 
         public RouteGraph Graph => m_G;
         /// <summary>States expanded by the last plan (diagnostics / tests).</summary>
         public int LastExpanded { get; private set; }
 
-        public RoutePlanner(RouteGraph g)
+        public RoutePlanner(RouteGraph g) : this(g, true) { }
+
+        /// <summary>Set useHeuristic to false to run the same search with zero heuristic.</summary>
+        public RoutePlanner(RouteGraph g, bool useHeuristic)
         {
             m_G = g;
             int n = g.SearchStateCount + 1;
@@ -110,7 +114,23 @@ namespace Game.Core.Navigation
             m_EdgeFirstPoint = new int[n + 7];
             m_EdgeLastPoint = new int[n + 7];
             m_Scratch = RoutePath.For(g);
+            if (useHeuristic)
+            {
+                // Axis endpoints can differ from their graph nodes, and a KRTG length can be shorter than the node chord.
+                // Bound the rate using every full edge at the maximum possible speed.
+                float invMaxSpeed = 3.6f / MaxTruckKmh;
+                float rate = invMaxSpeed;
+                for (int e = 0; e < g.EdgeCount; e++)
+                {
+                    float chord = Vector2.Distance(g.NodePos[g.EdgeFrom[e]], g.NodePos[g.EdgeTo[e]]);
+                    if (chord > 0f) rate = Mathf.Min(rate, g.CostLength(e) / chord * invMaxSpeed);
+                }
+                m_SecondsPerChordMeter = rate;
+            }
         }
+
+        static float PartialTime(float edgeTime, float along, float geomLength) =>
+            geomLength > 0f ? edgeTime * Mathf.Clamp01(along / geomLength) : 0f;
 
         /// <summary>Effective truck speed on an edge [m/s] for the cost model.</summary>
         public static float SpeedMs(RouteGraph g, int e)
@@ -290,10 +310,30 @@ namespace Game.Core.Navigation
             int gen = Gen();
             int goalState = g.SearchStateCount;
             m_HeapCount = 0;
-            float hInv = 3.6f / MaxTruckKmh;
             int goalPrev = -1, goalVia = -1;   // goalVia = directed edge that reaches the goal point; goalPrev = its predecessor (-1: start)
             float goalCost = float.MaxValue;
             float seLen = g.GeomLength(se), geLen = g.GeomLength(ge);
+            float startTime = g.CostLength(se) / SpeedMs(g, se);
+            float goalTime = g.CostLength(ge) / SpeedMs(g, ge);
+            float goalForwardTime = PartialTime(goalTime, gAlong, geLen);
+            float goalReverseTime = PartialTime(goalTime, geLen - gAlong, geLen);
+            int goalFrom = g.EdgeFrom[ge], goalTo = g.EdgeTo[ge];
+            bool goalForward = exitDirection < 0 || !RouteGraph.Reversed(exitDirection);
+            bool goalReverse = !g.IsOneway(ge) && (exitDirection < 0 || RouteGraph.Reversed(exitDirection));
+
+            // Bound the journey to a graph endpoint, then add the exact partial cost to the pin.
+            // This also works when the snapped geometry and the graph node are offset.
+            float Heuristic(int node)
+            {
+                if (m_SecondsPerChordMeter == 0f) return 0f;
+                Vector2 pos = g.NodePos[node];
+                float forward = goalForward
+                    ? Vector2.Distance(pos, g.NodePos[goalFrom]) * m_SecondsPerChordMeter + goalForwardTime
+                    : float.PositiveInfinity;
+                return goalReverse
+                    ? Mathf.Min(forward, Vector2.Distance(pos, g.NodePos[goalTo]) * m_SecondsPerChordMeter + goalReverseTime)
+                    : forward;
+            }
 
             for (int dir = 0; dir < 2; dir++)
             {
@@ -303,22 +343,21 @@ namespace Game.Core.Navigation
                 float along = dir == 0 ? sAlong : seLen - sAlong;   // distance from the directed start to the truck
                 float pen = 0f;
                 if (heading != Vector2.zero && Vector2.Dot(g.DirectionAt(d, along, 8f), heading) < -0.2f) pen = AgainstHeadingS;
-                float v = SpeedMs(g, se);
                 // Goal on the start edge, ahead in this direction.
                 if (ge == se && (exitDirection < 0 || d == exitDirection))
                 {
                     float goalAlong = dir == 0 ? gAlong : geLen - gAlong;
                     if (goalAlong >= along - 0.5f)
                     {
-                        float c = pen + (goalAlong - along) / v;
+                        float c = pen + PartialTime(startTime, goalAlong - along, seLen);
                         if (c < goalCost) { goalCost = c; goalVia = d; goalPrev = -2; }   // -2: direct, no full edge
                     }
                 }
                 if (StrictCargo && se == ge && (g.EdgeFlags[se] & RouteGraph.FlagHgvDestination) != 0) continue;
-                float cost = pen + (seLen - along) / v;
+                float cost = pen + PartialTime(startTime, seLen - along, seLen);
                 int seed = g.AdvanceSearchState(-1, d);
                 m_Stamp[seed] = gen; m_Cost[seed] = cost; m_Parent[seed] = -1; m_Closed[seed] = false;
-                Push(seed, cost + Vector2.Distance(g.NodePos[g.EndNode(d)], gPt) * hInv);
+                Push(seed, cost + Heuristic(g.EndNode(d)));
             }
             if (goalVia >= 0) Push(goalState, goalCost);
 
@@ -365,19 +404,17 @@ namespace Game.Core.Navigation
                         m_UsedRelaxed = true;
                     }
                     if ((g.EdgeFlags[e] & RouteGraph.FlagRestricted) != 0 && e != ge && e != se) extra += RestrictedS;
-                    float v = SpeedMs(g, e), len = g.GeomLength(e);
                     if (e == ge && (exitDirection < 0 || d == exitDirection))
                     {
-                        float goalAlong = RouteGraph.Reversed(d) ? len - gAlong : gAlong;
-                        float c = gs + extra + goalAlong / v;
+                        float c = gs + extra + (RouteGraph.Reversed(d) ? goalReverseTime : goalForwardTime);
                         if (c < goalCost) { goalCost = c; goalVia = d; goalPrev = s; Push(goalState, c); }
                     }
                     if (StrictCargo && (g.EdgeFlags[e] & RouteGraph.FlagHgvDestination) != 0) continue;
-                    float nc = gs + extra + len / v;
+                    float nc = gs + extra + g.CostLength(e) / SpeedMs(g, e);
                     if (nc < CostOf(next))
                     {
                         m_Stamp[next] = gen; m_Cost[next] = nc; m_Parent[next] = s; m_Closed[next] = false;
-                        Push(next, nc + Vector2.Distance(g.NodePos[g.EndNode(d)], gPt) * hInv);
+                        Push(next, nc + Heuristic(g.EndNode(d)));
                     }
                 }
             }
