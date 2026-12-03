@@ -636,5 +636,130 @@
       ]
     }
   ],
-  "note": "Częściowa przeocena 5 kadrów (494288, 482392, 320326, 297817, 275528) po integracji świata s16; pozostałe kadry zachowują ocenę z history (powiązanie po skrótach pikseli). gate_result FAIL do pełnej oceny bramki."
+  "note": "Częściowa przeocena 5 kadrów (494288, 482392, 320326, 297817, 275528) po integracji świata s16; pozostałe kadry zachowują ocenę z history (powiązanie po skrótach pikseli). gate_result FAIL do pełnej oceny bramki.",
+  "offline_review": {
+    "task": "B-032",
+    "review_date": "2026-12-03",
+    "reviewed_state": "Blender · istniejące meshe High · clear i overcast",
+    "gate_result": "UNVERIFIED",
+    "source_review": "artifacts/codex-b032-sbs-s25/WYNIKI.md",
+    "world_manifest_sha256": "2a995e3485709d5fd50510d02a9c4b4f4cb9c8680ae09b51a4da9ad7e120fe4c",
+    "cameras_sha256": "bb814586968d0214aa1aece176e89987fa2509cf2c7636c4fef612347e17aa17",
+    "assessments": [
+      {
+        "camera": "sbs-g3-a-1259231227807789",
+        "source_id": "1259231227807789",
+        "photo_epoch": "2020",
+        "result": "PARTIAL",
+        "reason": "Styk przyczółka z pomostem bliżej odniesienia. Skala prześwitu i wysokość bariery w kadrze nadal się różnią.",
+        "captures": {
+          "clear": {
+            "render_sha256": "f79bfb6fd2b10478ab477919617df63b6545abf3b667c9d439e9eeaa103257ed",
+            "sheet_sha256": "8ec6de026644f0d9e276441a004232028f1f168b225e603e8055e610992b386c",
+            "comparison_sha256": "1f7691c6ac20d5add46544142e4a708fb78f1531d1947fc7579cf031eb8eba21"
+          },
+          "overcast": {
+            "render_sha256": "5a70cfc22ec843fd084841287094ab07fe4b80ec149f21d7928bcb8e121e4695",
+            "sheet_sha256": "4d4c6ec3d0ae89db6a0ccb29974fcd57bd8a6c36ed91fdc66543b532ab448143",
+            "comparison_sha256": "1f7691c6ac20d5add46544142e4a708fb78f1531d1947fc7579cf031eb8eba21"
+          }
+        }
+      },
+      {
+        "camera": "sbs-g3-b-182011943700132",
+        "source_id": "182011943700132",
+        "photo_epoch": "2019",
+        "result": "PARTIAL",
+        "reason": "Zbliżyły się wlot w oddali i koniec ekranu. Spód pomostu zakrywa większy fragment kadru. Jeden maszt w świecie wynika z wyboru epoki 2024 w ADR 0172.",
+        "captures": {
+          "clear": {
+            "render_sha256": "69187bb5831401811fe10ef264898e084e446abab6a24c51fa69191b889856a2",
+            "sheet_sha256": "6c778f09f465e74313a64a7aae03ee65d78223b6deb7d761f72b26c055c158df",
+            "comparison_sha256": "7a6f9b0012fc75fcdc34c7b8a5efe0b255f510984a0cf7a947d7b5b79235aa3b"
+          },
+          "overcast": {
+            "render_sha256": "1870a7cc1974f27882c4a98d6a23b1d999c7c889bc9ee515c6fcef583d58d2f8",
+            "sheet_sha256": "b89f6b609148a326ae91b8fe9da96b2e0ce1ccdfa297c4acb6c72e33be8fd526",
+            "comparison_sha256": "7a6f9b0012fc75fcdc34c7b8a5efe0b255f510984a0cf7a947d7b5b79235aa3b"
+          }
+        }
+      },
+      {
+        "camera": "sbs-g3-b-3678296072299092",
+        "source_id": "3678296072299092",
+        "photo_epoch": "2019",
+        "result": "PARTIAL",
+        "reason": "Oś drogi i układ ekranu są czytelne. Szczyt słupa WN nadal jest wyżej niż na zdjęciu, jego ramiona słabiej widoczne, a zdjęcie wykonano o zachodzie.",
+        "captures": {
+          "clear": {
+            "render_sha256": "025c3562cd92dfdab7a6e07ac11c13f84438f7dd750d43c9f14437a4535485c4",
+            "sheet_sha256": "de69eafd227d2fc4ae6a26e61df08f9bbc413a5ce7dc6c30e78f27c9935ed7e4",
+            "comparison_sha256": "d543e0ab31a4482c075c44b8bd6382a9c9cd7802c16fd892a820ae47a03f8afa"
+          },
+          "overcast": {
+            "render_sha256": "f5f72306a25fee44d80adb923a008c530f3fe47bd84d26f076f2276a908a5f96",
+            "sheet_sha256": "aae80126e237038fabee8dedf15a90eea9e68dec04c7c1fb4c3e814d60dd558a",
+            "comparison_sha256": "d543e0ab31a4482c075c44b8bd6382a9c9cd7802c16fd892a820ae47a03f8afa"
+          }
+        }
+      },
+      {
+        "camera": "sbs-g3-b-810896133189484",
+        "source_id": "810896133189484",
+        "photo_epoch": "2020",
+        "result": "PARTIAL",
+        "reason": "Dwie latarnie są bliżej pozycji ze zdjęcia. Koniec ekranu i trasa bariery zostają rozbieżne. Kadr pozostaje diagnostyczny.",
+        "captures": {
+          "clear": {
+            "render_sha256": "a7c3afaf31ea478ca5c8a6fd10dbddcc568a3e220715bb181fa464943ebfa4da",
+            "sheet_sha256": "9c5625d0cdd0c7dad2cefc27b4fa4843e2b1062bdc946b98b954bbd390aca6b6",
+            "comparison_sha256": "1b7b5c70d7ddcd7fe130caaf83ecce53bc72af26630659e85a7042641a3dfda6"
+          },
+          "overcast": {
+            "render_sha256": "98f85aff10e80d82faa00dfe971ab7a49bfdb84c98288b81049af80780763b2f",
+            "sheet_sha256": "ae73865dbca78e7650bcddf80159a20cdf0b56803357f661ffc2836c72b2c63d",
+            "comparison_sha256": "1b7b5c70d7ddcd7fe130caaf83ecce53bc72af26630659e85a7042641a3dfda6"
+          }
+        }
+      },
+      {
+        "camera": "sbs-g3-a-149248627179406",
+        "source_id": "149248627179406",
+        "photo_epoch": "2020",
+        "result": "RECOGNISABLE",
+        "reason": "Pomost i zakręt identyfikują miejsce. Bliższa tablica ma w offline ok. 55 px szerokości, dalsza ok. 17 px, a widoczny fragment lica na zdjęciu ok. 8 px przy szerokości obrazu 720 px. Przypisanie sfotografowanej tablicy do instancji jest UNVERIFIED.",
+        "captures": {
+          "clear": {
+            "render_sha256": "f8fdd8a7afc950665440a655bce059c48b7ac90f2ec044d0bd84e5a351ed18b2",
+            "sheet_sha256": "5d6aef1aa5f71c27a63852951e2fae4f81a4c1d45f5585caa5951f4a9d6a1ad6",
+            "comparison_sha256": "6f92ec21d233062320d4819caffb33d14416f5a8e526057b017f8a26eb4dfb8d"
+          },
+          "overcast": {
+            "render_sha256": "bf603581d582aefe7a71f3749ee9fe2ab7622fd5befc466cb57d497c2a261db8",
+            "sheet_sha256": "22652f1b4e201f3b809ef4570d40d652a09e3397b24333fc515d3a481a2a3f96",
+            "comparison_sha256": "6f92ec21d233062320d4819caffb33d14416f5a8e526057b017f8a26eb4dfb8d"
+          }
+        }
+      },
+      {
+        "camera": "sbs-g3-b-4312632558767412",
+        "source_id": "4312632558767412",
+        "photo_epoch": "2020",
+        "result": "PARTIAL",
+        "reason": "Lico D-1 jest widoczne. Obwiednia ok. 20×36 px w Blenderze i ok. 30×64 px na zdjęciu przy 720 px szerokości. Tarcza nadal wypada mniejsza i niżej w kadrze. Obrót 295° pochodzi z ADR 0161.",
+        "captures": {
+          "clear": {
+            "render_sha256": "6e9e4d147d2dc9ea3bcd406fce5c2bf4f5587ee6efaaeca4edabc6aefa1a91f5",
+            "sheet_sha256": "e457bd2115cec7c9f6548038503b5feede3ce2d6af1503488efa37dae460871c",
+            "comparison_sha256": "f9f0871258ad3edd732d79f6236862218a6a2da663cfffc318efd0fbe8a7580e"
+          },
+          "overcast": {
+            "render_sha256": "341e503ac753f040e8e8773ea10aed6248537da82ea5d418bf731cb3dba6aa2c",
+            "sheet_sha256": "7ebec455a95525df776f161cb6897da8936207490648a895cbc4168a0c3c9b88",
+            "comparison_sha256": "f9f0871258ad3edd732d79f6236862218a6a2da663cfffc318efd0fbe8a7580e"
+          }
+        }
+      }
+    ]
+  }
 }
