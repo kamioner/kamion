@@ -1908,3 +1908,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Uzupełniono oba wiersze B-178. WYNIKI.md i obejrzane wykresy PNG przed/po są w `artifacts/codex-b178-s25/`. Graf ma 81 całkowitych kotwic poziomych. Kafle do odświeżenia z powodu B-178: brak.
 - Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b178-s25` i kontrola istniejącego szwu. `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.WorldStreamingPlayModeTests.Dk65_03_To_04_RouteAutopilot_LoadsTheNeighbourAdditively`.
+
+## codex-b187-s25 · rozpoznanie
+
+- Baza `bcf9690c5`. BACKLOG, HANDOVER, raport rundy 8 i kod nie wykazały wcześniejszego odbioru B-187. Zakres ruchu i sygnalizacji jest w Etapie 5, a Etap 4 opisuje przygotowanie świata. ADR 0172/0193 potwierdzają geometrię oznakowania i warianty głowic. D101 odracza wdrożenie ruchu.
+- Następny krok po zapisaniu scenariuszy. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/traffic/test_b187_scenarios.py`.
