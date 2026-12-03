@@ -1843,3 +1843,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG przed i po. Poprawna próbka z niedostępnymi licznikami nadal ma 666 klatek po rozgrzewce, p50/p95/p99 po 15 ms oraz `INCOMPLETE` z kodem 0. Dowody i raport są w `artifacts/codex-b148-s25/`. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b148-s25`. Kontrolny pomiar High/60 na playerze Windows opisano w WYNIKI.md.
+
+## codex-b143-s25 · audyt modelu i historii
+
+- `HANDOVER.md` i dotychczasowe `WYNIKI.md` nie dokumentują odbioru B-143. EditMode ma ogólne próby nagrzewania, obciążenia i stygnięcia, a runner .NET nie kompiluje jeszcze `CabInstrumentModels.cs`. Weryfikuję kontrakt istniejącego modelu bez zmiany kalibracji.
+- Następny krok. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj` jako pomiar bazowy, potem dopisać próby równowagi i granicy kontrolki.
+
+## codex-b143-s25 · próby .NET
+
+- 6/6 prób B-143 w runnerze fizyki. Równowagi 86/94°C, wejście na próg termostatu po 999/333 s od 7°C, stygnięcie z 94°C do 7,216°C po 6 h. Zadane 105°C daje ostrzeżenie, a po 1 s pełnego obciążenia daje 104,758°C. Błąd CS0246 w zastanym runnerze sterowania dotyczy typu UnityEngine.Color w podglądzie lusterka.
+- Następny krok. `Get-Content artifacts/codex-b143-s25/dotnet-po.txt` do przygotowania wykresów z logu i raportu; następnie sprawdzić wynik pytest GIS.
+
+## codex-b143-s25 · przekazanie
+
+- GIS 77/77 w 146,09 s. Obejrzano oba PNG z próby offline; raport z logami i obrazami skopiowano do wspólnego katalogu artefaktów i sprawdzono SHA-256. Kod gry ma identyczne obiekty Git przed i po. Brak kafli do odświeżenia.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b143-s25`. Odbiór High clear i overcast na desce przy zadanym progu jest opisany w `artifacts/codex-b143-s25/WYNIKI.md`.
