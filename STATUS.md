@@ -1589,3 +1589,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: ADR 0129 rozjaśnił szyby pionowe na Low i wskazał referencje 2024 dla #21/#22. W bieżących override'ach dach drugiego salonu widnieje w opisie, a kontrast SERWIS i płot plot-kit przy maszcie pozostają do sprawdzenia.
 - Następny krok: `rg -n 'roof_flat|sign_texture|plot_fence' tools/worldgen/streetscape` — powiązać referencje, geometrię i materiały w próbie offline.
+
+- Wdrożenie: obrys dachu z ortofotomapy dzieli poszycie obu LOD. Tablica salonu używa wariantu SERWIS z licem skierowanym ku drodze. Eksporty obu tierów: najbliższy płot przy maszcie to antracyt, plot-kit zaczyna się ok. 298 m dalej od masztu.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_g3b_frontage.py` — potwierdzić geometrię, budżety i przygotować porównanie obrazów.

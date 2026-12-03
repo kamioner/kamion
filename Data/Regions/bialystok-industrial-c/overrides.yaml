@@ -2327,7 +2327,7 @@ overrides:
         glazing:
           - {facing: NE, span: [0.0, 1.0], z: [0.25, 3.7], pitch_m: 2.4, transom_m: 2.5}
           - {facing: NW, span: [0.0, 0.4], z: [0.25, 3.7], pitch_m: 2.4, transom_m: 2.5, min_len_m: 20.0}
-        sign: {code: serwis, facing: NE, u: 0.5, z_m: 4.9, scale: 1.6}
+        sign: {code: serwis_frontage, facing: NE, u: 0.5, z_m: 4.9, scale: 1.6}
         props:
           - {kind: sign_mast, facing: NE, u: 1.05, out_m: 7.7, height_m: 10.0, board_w_m: 4.6, board_h_m: 1.3,
              board_dir: out, material: bin_plastic_blue}
@@ -2357,10 +2357,12 @@ overrides:
     reason: >-
       Second showroom of the row. Photo strudel 1395903477772426 (2024-08-15): dark grey fascia over full-height
       glazing with narrow vertical profiles; the orthophoto 2024-05-27 shows a glazed roof over its NE half. Height
-      LoD1 2024 7.02 m; glazing 0.3-4.2 m read off the photo (WORKING_VALUE).
+      LoD1 2024 7.02 m; glazing 0.3-4.2 m read off the photo (WORKING_VALUE). The roof glazing ring is traced
+      against the NE roof edge in the 0.25 m orthophoto (WORKING_VALUE, region-local E/N).
     confidence: low
     verify: owner photo session (frontage of the G3-B stretch)
     set:
+      glazed_roof_en: [[-167.75, -352.75], [-148.25, -367.5], [-154.5, -375.25], [-174.25, -364.0]]
       frontage:
         wall: plaster_accent_grey
         fascia: {material: hall_flashing, height_m: 0.5}
