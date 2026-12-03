@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba używa fragmentów `StreetLamps` i `StreetLampOptics` z bieżącego checkoutu. Na postoju wymiana wystąpiła w 16/16 przejść dla obu oscylacji. PC High, 16 pul: na siatce jezdni 0 lx różnicy. Low, 4 pule: na niemal dokładnej granicy podłoga skacze o 0,04953 lx clear i 0,04085 lx overcast.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b185-s25 · odbiór i przekazanie
+
+- 1028 próbek .NET zgodnych z niezależnym sortowaniem. Po skoku 580 m wymiana 16/16 w pierwszym odświeżeniu PC High. Testy GIS 77/77, .NET LampCheck 187/187. Obejrzano wykresy PNG przed i po przekroczeniu granicy puli.
+- Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b185-s25 -- docs/owner/BACKLOG-S21.md tools/lamp-check STATUS.md`. Kontrola Unity High clear/overcast i noc oraz porównanie czterech pul opisane w `artifacts/codex-b185-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
