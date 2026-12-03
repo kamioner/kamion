@@ -514,7 +514,11 @@ def plate(code):
         # ADR0120: one 1 m atlas width, with the same normalised clamp heights for every shape.
         # The 0.6 vertical inset keeps the A-7 centroid-based triangle inside the texture.
         UVb = [(0.5, 0.5)] + [(0.5 - x, 0.5 + 0.6 * z / hh) for x, z in pts2]
-        mm.add("plate_back", Vb, [(0, 1 + (k + 1) % k_, 1 + k) for k in range(k_)], UVb)
+        rear_code = SG.TAXI_REVERSE.get(code)
+        if rear_code:
+            UVb = [uvc] + uvs
+        mm.add(f"sign_{rear_code}" if rear_code else "plate_back",
+               Vb, [(0, 1 + (k + 1) % k_, 1 + k) for k in range(k_)], UVb)
         if full:                                    # folded rim (outward normals)
             Vr, Tr, UVr = [], [], []
             for k in range(k_):

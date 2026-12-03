@@ -478,6 +478,7 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
     `islands` = built roads.gores.Island objects: authored kerbed islands lie ON the carriageway footprint, a sign
     whose authored position is on one stands there, on the island top (ADR 0128)."""
     from shapely.geometry import Point
+    from .furniture import sign_footprint
     rep = {"signs": [], "stale": []}
     nodes = {n["id"]: n for n in graph["nodes"]}
     lamps = _lamps(pl, overrides, rep, carriage, islands)
@@ -515,9 +516,6 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
                 rep["stale"].append(f"{o['id']}: on a carriageway at {[round(float(v), 1) for v in p]}")
                 continue
             moved, p = float(np.hypot(*(q - p))), q
-        proto = f"sign_g3_{key}"
-        PROTOS[proto] = (lod0, lod1, col)
-        boards[key] = (round(wm, 3), round(hm, 3), im)
         under = False
         if lamp is not None:
             base_z = lamp["z"]
@@ -529,7 +527,29 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
             zg = float(pl.zground(np.array([p[0]]), np.array([p[1]]))[0]) if pl.zground is not None else zs
             under = (zs - zg) > UNDER_DECK_M and not o.get("on_deck")
             base_z = zg if under else zs
-        z = pl.add(proto, p, PP_yaw(-travel), z=base_z, src=f"override:{o['id']}")
+        yaw = PP_yaw(-travel)
+        clearance = {}
+        if lamp is None and any(part["face"] in TWO_POSTS for part in parts):
+            footprint = sign_footprint(np.round(p, 3), round(yaw, 4), wm - SWATCH_PX / PX_M)
+            walk_z = pl.sidewalk_surface.max_over(footprint) if pl.sidewalk_surface is not None else -math.inf
+            surface_z = pl.surf.max_over(footprint) if pl.surf is not None else -math.inf
+            if math.isfinite(walk_z):
+                surface_z, minimum = walk_z, S.SIGN_H_SIDEWALK
+            else:
+                surface_z, minimum = max(base_z, surface_z), S.SIGN_H_MIN
+                if pl.zvis is not None:
+                    surface_z = max(surface_z, float(np.max(pl.zvis(*footprint.T))))
+            need = surface_z + minimum - round(base_z, 3)
+            if need > lower + 1e-8:
+                lower = math.ceil(need * 100) / 100  # assembly key quantizes lower edge to centimetres
+                lod0, lod1, col, im, (wm, hm), key, top = assembly_mesh(
+                    parts, post, lower, rear_frame=o.get("rear_frame", False))
+            clearance = {"surface_z": round(surface_z, 3), "minimum_m": minimum,
+                         "lower_edge_z": round(round(base_z, 3) + lower, 3)}
+        proto = f"sign_g3_{key}"
+        PROTOS[proto] = (lod0, lod1, col)
+        boards[key] = (round(wm, 3), round(hm, 3), im)
+        z = pl.add(proto, p, yaw, z=base_z, src=f"override:{o['id']}")
         replace_crossing = o.get("replaces_crossing_sign_node")
         if replace_crossing is not None:
             src = f"osm:node/{replace_crossing}"
@@ -546,7 +566,7 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
                              "travel_bearing_deg": round(math.degrees(math.atan2(travel[0], travel[1])) % 360, 1),
                              "mapillary": o.get("mapillary", []),
                              **({"photo": o["photo"]} if o.get("photo") else {}),
-                             **({"r2": o["r2"]} if o.get("r2") else {})})
+                             **({"r2": o["r2"]} if o.get("r2") else {}), **clearance})
     _signals(pl, overrides, rep, carriage, islands)
     report["gate3_landmarks"] = rep
     return rep

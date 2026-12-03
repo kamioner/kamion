@@ -212,6 +212,7 @@ SIGN_DIM_MM = {
     "mini": {"A": 600, "B": 400, "C": 400, "D": 400},
 }
 D1_REPEAT_SIDE_MM = 400        # pkt 5.2.1.1 (s. 185): D-1 repeated along the priority road, side 400 mm
+D19_D20_MM = (620, 300)       # pkt 5.2.19–20, Dz.U. 2022 poz. 2377, § 1 pkt 1 lit. b
 D42_MM = (1200, 700)           # pkt 5.2.48.1 (s. 244): D-42 / D-43 1200 x 700 (530 high on powiat / gmina roads;
                                # Dz.U. 2022 poz. 2377 later fixed the reduced height at 600 - R1 sec. 3.1)
 T27_SIDE_MM = 450              # pkt 5.2.6 (s. 199)

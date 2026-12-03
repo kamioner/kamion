@@ -1570,3 +1570,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przegląd `visual-critic`: PASS offline. Obejrzano cztery arkusze A/B i dwa archiwalne kadry 0332. Pozostaje odbiór rzeczywistej krawędzi terenu i pokładu chmur w URP.
 - Następny krok dla lidera: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b089-sky-s25`, potem próby PC High z WYNIKI.md.
+
+## B-027 — wymiary D-19/D-20 i wysokość znaków
+
+- Audyt: katalog R1 podaje 620 × 300 mm, ale generator nie rejestruje D-19/D-20. Montaż zwykłych zestawów używa przekroju drogi i wysokości stopy, a F-10 z override używa rzędnej rastra. Brakuje pomiaru nad gotowym chodnikiem.
+- Następny krok: `rg -n 'sign_assembly|SurfaceTop|lower_edge_m' tools/worldgen/streetscape` — prześledzić montaż i wybrać kotwice do porównania offline.
+
+- Wdrożenie: generator ma oba lica taxi na jednej płycie 620 × 300 mm. Zestawy reguł sprawdzają projekcję tarcz po przesunięciach, a F-10 używa rzędnej siatki pod tablicą. Przegląd 81 dostępnych migawek OSM bez D-19/D-20 i F. Dwa F-10 zapisano ręcznie w kaflu C.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_signs_pl_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` — dodać regresję z siatką i pomiary z archiwum.
+
+- Regresja odtwarza 3 przypadki montażu z trójkątów istniejącego eksportu i 2 kombinacje lic taxi. Wynik 5/5. Przejrzano plansze porównawcze oraz zakres korekty przy nachyleniu tarczy.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_signs_b027.py tests/gis/test_signs_pl_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` — powtórzyć bramkę po poprawkach i zapisać raport.
+
+- Odbiór offline B-027: 255 testów zaliczonych, 1 pominięty, cztery bramki budżetowe zielone. Izolowany eksport D-19 potwierdził oba materiały i 64/32 tris; raport, CSV i obejrzane PNG przekazano w artifacts/codex-b027-signs-s25.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b027-signs-s25`, potem redo bialystok-industrial-c i kontrola PC High clear/overcast według WYNIKI.md.

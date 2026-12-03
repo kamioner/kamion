@@ -951,6 +951,26 @@ def _houses(d, x0, x1, yb, h, col):
             d.polygon([(a - 4, top + h * 0.22), ((a + b) / 2, top), (b + 4, top + h * 0.22)], fill=col)
 
 
+TAXI_REVERSE = {"D-19": "D-20", "D-20": "D-19"}
+
+
+def taxi(end=False):
+    """Original schematic artwork for the plate in Z1 pkt 5.2.19–20 (2 px/mm)."""
+    w, h = (mm * 2 for mm in SN.D19_D20_MM)
+    im = _img(w, h)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=60, fill=BLUE, outline=WHITE, width=20)
+    font = _font(512)
+    box = font.getbbox("TAXI")
+    glyph = Image.new("L", (box[2] - box[0], box[3] - box[1]))
+    ImageDraw.Draw(glyph).text((-box[0], -box[1]), "TAXI", font=font, fill=255)
+    glyph = glyph.resize((min(w - 80, round(glyph.width * 420 / glyph.height)), 420), Image.Resampling.LANCZOS)
+    im.paste(WHITE, ((w - glyph.width) // 2, (h - glyph.height) // 2), glyph)
+    if end:
+        d.line((32, h - 32, w - 32, 32), fill=RED, width=60)
+    return im
+
+
 def d42(end=False):
     """D-42 "obszar zabudowany" / D-43 "koniec obszaru zabudowanego": white board 1200 x 700 mm (pkt 5.2.48.1) with a
     black frame and a black row of buildings; D-43 crossed by a red diagonal band."""
@@ -1190,6 +1210,7 @@ RECT.update({"D-42": (SN.D42_MM[0] / 1000.0, SN.D42_MM[1] / 1000.0),
              "D-43": (SN.D42_MM[0] / 1000.0, SN.D42_MM[1] / 1000.0),
              # D-51: Tabela 5.1 [ZNAKI-Z1] l = 600, h = 600 + 150*1 = 750 mm (S/M); D-52: 900 x 420 mm (rys. 9.4.78)
              "D-51": (0.60, 0.75), "D-52": (0.90, 0.42)})
+RECT.update({code: tuple(mm / 1000 for mm in SN.D19_D20_MM) for code in TAXI_REVERSE})
 
 
 FACES = {"A-7": ("triangle", a7), "B-20": ("octagon", b20), "C-12": ("disc", c12), "D-1": ("diamond", d1),
@@ -1207,6 +1228,7 @@ FACES = {"A-7": ("triangle", a7), "B-20": ("octagon", b20), "C-12": ("disc", c12
          "A-11a": ("triangle_up", a11a), "A-12a": ("triangle_up", a12a),
          "A-17": ("triangle_up", a17), "B-21": ("disc", b21), "B-31": ("disc", b31), "B-35": ("disc", b35),
          "D-4a": ("square", lambda: square("D-4a")), "D-5": ("square", lambda: square("D-5")),
+         "D-19": ("rect", taxi), "D-20": ("rect", lambda: taxi(True)),
          "D-51": ("rect", d51), "D-52": ("rect", d52)}
 KNOWN = set(FACES)
 # parametric faces: B-33_<km/h>, B-18_<t>, T-1_<m>, T-1S_<m> ("Stop <m>")
