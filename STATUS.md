@@ -1853,3 +1853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba .NET uruchomiła źródłowy `WiperDrive` z krokiem 1 ms. Pierwsze nawroty wykryto przy 601 ms (przerywany i 1) oraz 401 ms (2). Po wyłączeniu w 200 ms tryb 2 nadal kończy suwy i parkuje przy 801 ms.
 - Następny krok po dodaniu analizy WAV. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/audio/wiper_timing.py artifacts/codex-b145-s25/phase-events.csv artifacts/codex-b145-s25`.
+
+## codex-b145-s25 · pomiar WAV
+
+- Zmierzono sześć źródłowych WAV wraz z SHA-256. Minimum obwiedni tarcia przypada 16,0/0,7 ms przed nawrotem w trybach przerywanym i 1 oraz 11,0/0,8 ms przed nawrotem w trybie 2 (sucho/mokro). Szczyt stuku w obu perspektywach wypada 2,75 ms po parkowaniu w projekcji offline.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/audio/tests/test_wiper_timing.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
