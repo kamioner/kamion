@@ -1744,3 +1744,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano 12 zestawień obu pogód. Zapisano adnotacje związane z SHA oraz 6 ocen offline w rejestrze SBS. Tablica 149248 nadal zbyt szeroka w kadrze. D-1 obrócony według ADR 0161 i widoczny, z mniejszym rzutem lica niż na zdjęciu.
 - Następny krok: `Get-Content artifacts/codex-b032-sbs-s25/pytest.log -Tail 30`, następnie przekazać WYNIKI.md i kontrolę High liderowi.
+
+- Odbiór offline zakończony. Pytest 180 zaliczonych, 6 pominiętych przez warunek POSIX. Wszystkie cztery zestawy budżetowe zielone. Odtworzenie póz z overrides ma maks. odchylenie poniżej 0,05 mm i 8/8 poprawnych powiązań SHA.
+- Następny krok lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b032-sbs-s25/UNITY-QA.md`. B-032 nie wymaga redo kafli.
