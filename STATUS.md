@@ -1462,3 +1462,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Wgpy.cmd pod slotem heavy: 97 passed, 1 skipped (opcjonalna wygenerowana tekstura ADR 0196). Obejrzano Blender LOD0 i porównania PNG clear/overcast przed i po. Raport WYNIKI.md w katalogu dowodów zadania.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b056-kuronia2-s25`, potem redo bialystok-dojlidy z chunkami 4_2 i kontrola WorldC_High wg raportu.
+
+## B-056 · paleta elewacji, runda 2
+
+- Audyt d2b05441c i PNG rundy 1. Geometria i kamera są scalone. Hala ma nadal ciemny materiał, a attyka narożnika zasłania jasny bok od SW. Na P11-005 tylny pas hali jest ciemniejszy od elewacji biur, lecz odczytuje się jako szary. Przygotowano powtarzalny podgląd offline.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b056b-colors-s25/prepare.py przed
+
+- Dodano lokalne materiały blachy i tynku Kuronia 2 oraz jasny bok SW narożnika. Wygenerowano bazową siatkę przed zmianą z NMT (5 457 trójkątów LOD0, 1 645 LOD1).
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b056b-colors-s25/prepare.py po
+
+- Obejrzano obrazy High LOD0 offline przed i po dla clear i overcast. Sprawdzono zgodność siatek szyb i ram oraz pokrycia czerwonych powierzchni. W harnessie Dojlid ubyły 24 trójkąty na każdy LOD w 4_2. Zaktualizowano sześć sygnatur oraz listę dwóch materiałów w istniejącym teście.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojlidy_0242.py tests/gis/test_dojind_0196.py
+
+- Pierwszy pytest dał 96 passed, 1 skipped i 1 failed. Test ADR 0242 wykazał zbyt mały kontrast ramy i hali (1,22). Skorygowano albedo blachy do kontrastu 1,56 i zachowano próg testu.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b056b-colors-s25/prepare.py po
+
+- Końcowy pytest przez wgpy.cmd: 97 passed, 1 skipped (lokalny brak wygenerowanej tekstury z testu ADR 0196). Obejrzano końcowe pary Blender clear i overcast. Udział jasnego tynku w widocznej okładzinie w tym kadrze wzrósł z 32,4% do 37,8%. Raport i dowody zapisano w artifacts/codex-b056b-colors-s25.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b056b-colors-s25. Pod slotem heavy odtworzyć bialystok-dojlidy (chunk 4_2) i sprawdzić WorldC_High według WYNIKI.md.

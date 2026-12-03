@@ -133,3 +133,12 @@ balustrady. Czerwone elementy korzystają z istniejącego `paint_ral3020`. LOD1 
 przeszklenia i daszek, a pomija drobne podziały i balustrady. Profil rur spustowych głównej hali składa się z dwóch
 płaszczyzn w obu LOD-ach, z zachowaniem przebiegu, szerokości i rzędnej wylotu. Reguła jest włączona tylko dla tej hali.
 To pozwala utrzymać limity trójkątów ADR 0238 przy dodatkowej geometrii wejścia i stolarki.
+
+### B-056 · paleta elewacji, runda 2
+
+P11-005 pokazuje jasny krem przybudówki od Kuronii i skrzydła biurowego, ciemny parter, ciemną ramę od NW i jasny
+bok narożnika od SW. Widoczny za przybudówką pas blachy hali pozostaje ciemniejszy od jasnej elewacji.
+Lokalne materiały `plaster_kuronia_ivory` i `hall_wall_kuronia_grey` korzystają z istniejących zestawów
+`plaster` i `trapezoid_sheet`. Albedo RGB w liniowej przestrzeni barw to odpowiednio 0,85 / 0,76 / 0,58
+i 0,132 / 0,135 / 0,127 (`WORKING_VALUE`, dobór względem P11-005 i kontrast ramy z ADR 0242). Czerwony pas i daszek korzystają
+z `paint_ral3020`. Zmiana dotyczy sześciu brył Kuronia 2 w chunku `4_2`.
