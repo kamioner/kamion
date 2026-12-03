@@ -1548,3 +1548,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Runner .NET: bieżące dane, 6500 kg, 880300 N/m i oba parametry łącznie po 13/13 scenariuszy i 90/90 kontroli. xUnit 338/338. Dane gry pozostają wartościami roboczymi. Obejrzano oba wykresy PNG offline. Raport i dowody skopiowano do głównego katalogu artifacts. Brak kafli do redo.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b073-tyre-s25`. Kontrolę PC High clear/overcast w DrivingLab wykonać pod slotem heavy poleceniami z WYNIKI.md.
+
+## codex-b061-wallgates-s25
+- Audyt zakresu: ADR 0196 i 0242 oraz kod potwierdzają przerwanie przy utracie ściany. ADR 0174 podaje pięć historycznych punktów. Bieżące QA ma trzy zgłoszenia w pasie trasy.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dojind_0196.py -k wall_gate`.
