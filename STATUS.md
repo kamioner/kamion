@@ -1818,3 +1818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0168 i kod pokrywają politykę zjazdów, trzy pasma głosu i ETA co sekundę. W HANDOVER i raportach brak dowodu na eksport bieżącego runnera. Zakres odbioru B-102 to raport z tych samych tras po obu stronach publikacji #12.
 - Następny krok. `dotnet run -c Release --project tools/nav-runner/Runner` jako baza, następnie zapisać wyniki runnera w JSON.
+
+## codex-b102-s25 · implementacja i regresje
+
+- Dodano `--report` z SHA-256, wynikami tras, stanu grafu i próby CPU/GC oraz `--krtg` do podania migawki regionu C. xUnit 142 → 144 zielone. Cztery bramki GIS 77/77. Runner bazowy zaplanował 36 tras, 0 rozbieżności, 0 B GC.
+- Następny krok. `dotnet run -c Release --no-build --project tools/nav-runner/Runner -- --report artifacts/codex-b102-s25/raport-a.json`, powtórzyć do `raport-b.json` i sprawdzić zmienioną kopię wzorców.

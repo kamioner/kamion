@@ -1,0 +1,81 @@
+using System;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text.Json.Nodes;
+using Game.Core.Navigation;
+using UnityEngine;
+using Xunit;
+
+namespace NavRunner.Tests
+{
+    public sealed class RunnerReportTests : IDisposable
+    {
+        readonly string directory = Directory.CreateTempSubdirectory("nav-runner-").FullName;
+        readonly string golden = Path.Combine(AppContext.BaseDirectory, "golden_routes.json");
+
+        [Fact]
+        public void RepeatedRunsMatchApartFromElapsedTime()
+        {
+            const string region = "bialystok-industrial-c";
+            var bytes = Resources.Load<TextAsset>(RouteGraph.ResourceFolder + region + RouteGraph.ResourceSuffix).bytes;
+            string frozenGraph = Path.Combine(directory, "frozen.bytes");
+            File.WriteAllBytes(frozenGraph, bytes);
+            string first = Path.Combine(directory, "first.json");
+            string second = Path.Combine(directory, "second.json");
+            Assert.Equal(0, Program.Main(new[] { golden, "--report", first }));
+            Assert.Equal(0, Program.Main(new[] { "--krtg", frozenGraph, "--report", second, golden }));
+
+            var a = Read(first);
+            var b = Read(second);
+            Assert.Equal(1, (int)a["schemaVersion"]);
+            Assert.Equal(RouteGraph.Parse(bytes).Version, (int)a["graph"]["version"]);
+            Assert.Equal(Hash(bytes), (string)a["graph"]["sha256"]);
+            Assert.Equal(Hash(File.ReadAllBytes(golden)), (string)a["golden"]["sha256"]);
+            Assert.Equal(Read(golden)["routes"].AsArray().Count, (int)a["golden"]["planned"]);
+            Assert.Equal(0, (int)a["golden"]["mismatches"]);
+            Assert.Equal(0L, (long)a["timing"]["allocatedBytes"]);
+            Assert.True((bool)a["passed"]);
+            foreach (var report in new[] { a, b })
+            {
+                var timing = report["timing"].AsObject();
+                Assert.True((double)timing["msPerPlan"] >= 0);
+                timing.Remove("msPerPlan");
+            }
+            Assert.True(JsonNode.DeepEquals(a, b));
+        }
+
+        [Fact]
+        public void ChangedExpectationsAreRecordedAndFailTheRun()
+        {
+            var doc = Read(golden);
+            var expected = doc["routes"][0];
+            string id = (string)expected["id"];
+            double changedLength = (double)expected["lengthM"] + (double)doc["lengthTolM"] + 100;
+            expected["lengthM"] = changedLength;
+            expected["maneuvers"][0]["type"] = "ChangedExpectation";
+            string changed = Path.Combine(directory, "changed.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(changed, doc.ToJsonString());
+
+            Assert.Equal(2, Program.Main(new[] { changed, "--report", output }));
+
+            var report = Read(output);
+            Assert.False((bool)report["passed"]);
+            Assert.Equal(1, (int)report["golden"]["mismatches"]);
+            Assert.Equal(Hash(File.ReadAllBytes(changed)), (string)report["golden"]["sha256"]);
+            var actual = report["golden"]["routes"][0];
+            Assert.Equal(id, (string)actual["id"]);
+            Assert.Equal("Ok", (string)actual["planStatus"]);
+            Assert.False((bool)actual["lengthMatches"]);
+            Assert.False((bool)actual["maneuversMatch"]);
+            Assert.Equal(changedLength, (double)actual["expectedLengthM"]);
+            Assert.Equal("ChangedExpectation", (string)actual["expectedManeuvers"][0]["type"]);
+            Assert.NotEqual("ChangedExpectation", (string)actual["maneuvers"][0]["type"]);
+        }
+
+        static JsonNode Read(string file) => JsonNode.Parse(File.ReadAllText(file));
+        static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+
+        public void Dispose() => Directory.Delete(directory, recursive: true);
+    }
+}

@@ -1,0 +1,35 @@
+# Raport nav-runnera
+
+Z katalogu głównego repozytorium:
+
+```powershell
+dotnet run -c Release --project tools/nav-runner/Runner -- --report raport.json
+```
+
+Opcjonalny argument pozycyjny wskazuje plik wzorców tras. Domyślnie runner
+używa `tools/nav-runner/Golden/golden_routes.json`. Opcja `--krtg` wskazuje
+migawkę grafu regionu `bialystok-industrial-c`. Domyślnie graf pochodzi
+z zasobów aktualnego checkoutu. Katalog raportu musi istnieć, a sama nazwa
+pliku musi być wolna. Bez `--report` wyniki są dostępne w konsoli.
+
+Do porównania przed i po publikacji uruchom ten sam runner na dwóch
+migawkach KRTG i tej samej kopii wzorców:
+
+```powershell
+dotnet run -c Release --project tools/nav-runner/Runner -- golden.json --krtg przed.bytes --report przed.json
+dotnet run -c Release --project tools/nav-runner/Runner -- golden.json --krtg po.bytes --report po.json
+```
+
+Sprawdź zgodność `golden.sha256`. Sekcja `graph` zawiera wersję i skrót
+SHA-256 bajtów odczytanych z KRTG. Zestaw trasy po `id` i porównaj
+`golden.mismatches`, statusy planowania, długości, koszty, manewry
+i wyniki sprawdzeń. Pomiar `timing.msPerPlan` może się różnić przy dwóch
+przebiegach na identycznych plikach. Kąt i pozycja manewru są zapisywane
+do porównania. Warunek zgodności runnera obejmuje tolerancję długości
+oraz liczbę, typ, numer zjazdu i ulicę manewrów. Tolerancję kąta sprawdza
+osobny test xUnit.
+
+Kod wyjścia 0 oznacza zaliczone sprawdzenia. Kod 2 oznacza problem ze
+wzorcami tras lub niezaliczoną próbę czasu i alokacji. W obu przypadkach
+`--report` zapisuje wynik. Kod 1 oznacza błąd użycia albo odczytu grafu
+lub zapisu raportu.

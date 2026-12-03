@@ -1,7 +1,9 @@
-// nav-runner console: graph quality report, golden route dump (for review/CI), scenario + timing numbers.
-// Exit code 0 = all scenario checks passed.
+// nav-runner console: graph quality, golden routes, timing and GC checks.
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
+using System.Security.Cryptography;
 using System.Text.Json;
 using Game.Core.Navigation;
 using NavRunner.Sim;
@@ -11,74 +13,195 @@ namespace NavRunner
 {
     public static class Program
     {
+        const string Region = "bialystok-industrial-c";
+        const string DefaultGoldenFile = "tools/nav-runner/Golden/golden_routes.json";
+
+        sealed record Maneuver(string Type, float TurnDeg, int Exit, float AtM, string Street);
+
         public static int Main(string[] args)
         {
-            const string region = "bialystok-industrial-c";
-            var g = RouteGraph.Load(region);
-            if (g == null) { Console.WriteLine("FAIL: region graph not loaded"); return 1; }
-            // --write-golden [file]: re-record length, cost and manoeuvres of every golden pair from the C# planner (after a
-            // graph regeneration); ids, endpoints and justifications stay. Review the diff before committing.
+            // Re-record only after a graph regeneration. Review the diff before committing.
             if (args.Length > 0 && args[0] == "--write-golden")
-                return GoldenWriter.Write(g, args.Length > 1 ? args[1] : "tools/nav-runner/Golden/golden_routes.json");
-            Console.WriteLine($"region {region}: v{g.Version}, {g.NodeCount} nodes, {g.EdgeCount} edges, {g.RestrFrom.Length} restrictions");
+            {
+                var graph = RouteGraph.Load(Region);
+                if (graph == null) { Console.WriteLine("FAIL: region graph not loaded"); return 1; }
+                return GoldenWriter.Write(graph, args.Length > 1 ? args[1] : DefaultGoldenFile);
+            }
+
+            string goldenFile = null, reportFile = null, graphFile = null;
+            for (int i = 0; i < args.Length; i++)
+            {
+                string arg = args[i];
+                bool hasValue = i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal);
+                if (arg == "--report" && reportFile == null && hasValue)
+                    reportFile = args[++i];
+                else if (arg == "--krtg" && graphFile == null && hasValue)
+                    graphFile = args[++i];
+                else if (!arg.StartsWith("--", StringComparison.Ordinal) && goldenFile == null)
+                    goldenFile = arg;
+                else
+                {
+                    Console.Error.WriteLine("Usage: nav-runner [golden.json] [--krtg region_route.bytes] [--report report.json]");
+                    return 1;
+                }
+            }
+            goldenFile ??= DefaultGoldenFile;
+
+            try
+            {
+                return Run(goldenFile, graphFile, reportFile);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException or ArgumentException)
+            {
+                Console.Error.WriteLine("FAIL: " + ex.Message);
+                return 1;
+            }
+        }
+
+        static int Run(string goldenFile, string graphFile, string reportFile)
+        {
+            // Hash the same bytes that the planner uses, including when a frozen graph is supplied.
+            byte[] graphBytes = graphFile == null
+                ? Resources.Load<TextAsset>(RouteGraph.ResourceFolder + Region + RouteGraph.ResourceSuffix)?.bytes
+                : File.ReadAllBytes(graphFile);
+            if (graphBytes == null) { Console.WriteLine("FAIL: region graph not loaded"); return 1; }
+            var g = RouteGraph.Parse(graphBytes);
+            Console.WriteLine($"region {Region}: v{g.Version}, {g.NodeCount} nodes, {g.EdgeCount} edges, {g.RestrFrom.Length} restrictions");
 
             Console.WriteLine("--- graph quality report ---");
-            Console.Write(GraphReport.Scan(g).ToText(g));
+            var graphQuality = GraphReport.Scan(g);
+            Console.Write(graphQuality.ToText(g));
 
             Console.WriteLine("--- golden routes (dump for review) ---");
             var planner = new RoutePlanner(g);
             var p = RoutePath.For(g);
-            string goldenFile = args.Length > 0 ? args[0] : "tools/nav-runner/Golden/golden_routes.json";   // CI runs from the repo root
+            var routes = new List<object>();
+            string goldenSha256 = null, goldenError = null;
             int checkedRoutes = 0, failed = 0;
             try
             {
-                using var doc = JsonDocument.Parse(System.IO.File.ReadAllText(goldenFile));
+                byte[] goldenBytes = File.ReadAllBytes(goldenFile);
+                goldenSha256 = Sha256(goldenBytes);
+                using var goldenReader = new StreamReader(new MemoryStream(goldenBytes));
+                using var doc = JsonDocument.Parse(goldenReader.ReadToEnd());
+                double lenTol = doc.RootElement.GetProperty("lengthTolM").GetDouble();
                 foreach (var r in doc.RootElement.GetProperty("routes").EnumerateArray())
                 {
-                    var from = r.GetProperty("from"); var to = r.GetProperty("to");
+                    var from = r.GetProperty("from");
+                    var to = r.GetProperty("to");
                     var a = new Vector2(from[0].GetSingle(), from[1].GetSingle());
                     var b = new Vector2(to[0].GetSingle(), to[1].GetSingle());
-                    var st = planner.Plan(a, float.NaN, b, p);
                     string id = r.GetProperty("id").GetString();
-                    if (st != PlanStatus.Ok) { Console.WriteLine($"{id} {r.GetProperty("label").GetString()}: PLAN {st}"); failed++; continue; }
-                    checkedRoutes++;
-                    double lenTol = doc.RootElement.GetProperty("lengthTolM").GetDouble();
-                    bool lenOk = Math.Abs(p.Length - r.GetProperty("lengthM").GetDouble()) <= lenTol;
-                    var mans = r.GetProperty("maneuvers").EnumerateArray();
-                    int mk = 0; bool manOk = p.ManCount == r.GetProperty("maneuvers").GetArrayLength();
-                    foreach (var m in mans)
+                    string label = r.GetProperty("label").GetString();
+                    var st = planner.Plan(a, float.NaN, b, p);
+                    if (st != PlanStatus.Ok)
                     {
-                        if (mk >= p.ManCount || p.ManType[mk].ToString() != m.GetProperty("type").GetString()
-                            || p.ManExit[mk] != m.GetProperty("exit").GetInt32()
-                            || g.Names[p.ManName[mk]] != m.GetProperty("street").GetString()) manOk = false;
-                        mk++;
+                        Console.WriteLine($"{id} {label}: PLAN {st}");
+                        routes.Add(new { id, label, planStatus = st.ToString(), matches = false });
+                        failed++;
+                        continue;
                     }
-                    Console.WriteLine($"{id} {r.GetProperty("label").GetString()}: {p.Length:F1} m ({(lenOk ? "OK" : "LEN-MISMATCH")}), {p.ManCount} man ({(manOk ? "OK" : "MAN-MISMATCH")}), cost {p.CostSeconds:F0} s, expanded {planner.LastExpanded}");
-                    if (!lenOk || !manOk) failed++;
+
+                    checkedRoutes++;
+                    double expectedLengthM = r.GetProperty("lengthM").GetDouble();
+                    var expectedManeuvers = r.GetProperty("maneuvers");
+                    bool lengthMatches = Math.Abs(p.Length - expectedLengthM) <= lenTol;
+                    int expectedCount = expectedManeuvers.GetArrayLength();
+                    bool maneuversMatch = p.ManCount == expectedCount;
+                    var maneuvers = new Maneuver[p.ManCount];
                     for (int k = 0; k < p.ManCount; k++)
-                        Console.WriteLine($"    {p.ManType[k]} {p.ManTurn[k]:F0}° exit {p.ManExit[k]} at {p.S[p.ManPoint[k]]:F0} m -> {g.Names[p.ManName[k]]}");
+                    {
+                        var m = new Maneuver(p.ManType[k].ToString(), p.ManTurn[k], p.ManExit[k],
+                            p.S[p.ManPoint[k]], g.Names[p.ManName[k]]);
+                        maneuvers[k] = m;
+                        if (k >= expectedCount ||
+                            m.Type != expectedManeuvers[k].GetProperty("type").GetString() ||
+                            m.Exit != expectedManeuvers[k].GetProperty("exit").GetInt32() ||
+                            m.Street != expectedManeuvers[k].GetProperty("street").GetString())
+                            maneuversMatch = false;
+                    }
+
+                    bool matches = lengthMatches && maneuversMatch;
+                    if (!matches) failed++;
+                    routes.Add(new
+                    {
+                        id, label, planStatus = st.ToString(), matches, lengthMatches, maneuversMatch,
+                        lengthM = p.Length, costSeconds = p.CostSeconds, expanded = planner.LastExpanded,
+                        maneuvers, expectedLengthM, lengthToleranceM = lenTol,
+                        expectedManeuvers = expectedManeuvers.Clone()
+                    });
+                    Console.WriteLine($"{id} {label}: {p.Length:F1} m ({(lengthMatches ? "OK" : "LEN-MISMATCH")}), {p.ManCount} man ({(maneuversMatch ? "OK" : "MAN-MISMATCH")}), cost {p.CostSeconds:F0} s, expanded {planner.LastExpanded}");
+                    foreach (var m in maneuvers)
+                        Console.WriteLine($"    {m.Type} {m.TurnDeg:F0}° exit {m.Exit} at {m.AtM:F0} m -> {m.Street}");
                 }
             }
-            catch (Exception ex) { Console.WriteLine("golden dump failed: " + ex.Message); failed++; }
+            catch (Exception ex)
+            {
+                goldenError = ex.Message;
+                Console.WriteLine("golden dump failed: " + goldenError);
+            }
             Console.WriteLine($"golden: {checkedRoutes} planned, {failed} mismatches");
 
             Console.WriteLine("--- timing / GC ---");
+            var timing = Measure(planner, p);
+            bool passed = failed == 0 && goldenError == null && timing.AllocatedBytes == 0;
+
+            if (reportFile != null)
+            {
+                // Create a fresh file so a mistyped output path cannot overwrite an input or prior evidence.
+                using var output = File.Open(reportFile, FileMode.CreateNew);
+                JsonSerializer.Serialize(output, new
+                {
+                    schemaVersion = 1,
+                    graph = new { region = Region, version = g.Version, sha256 = Sha256(graphBytes), g.NodeCount, g.EdgeCount },
+                    graphQuality,
+                    golden = new { sha256 = goldenSha256, planned = checkedRoutes, mismatches = failed, error = goldenError, routes },
+                    timing,
+                    passed
+                }, new JsonSerializerOptions
+                {
+                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                    IncludeFields = true,
+                    WriteIndented = true
+                });
+            }
+            Console.WriteLine(passed ? "ALL OK" : "FAILURES PRESENT");
+            return passed ? 0 : 2;
+        }
+
+        static string Sha256(byte[] input) => Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant();
+
+        sealed record Timing(string ForwardStatus, string ReverseStatus, double? MsPerPlan, int? Expanded, long? AllocatedBytes);
+
+        static Timing Measure(RoutePlanner planner, RoutePath p)
+        {
+            const int plans = 20, updates = 2000;
             var tr = new RouteTracker();
             var gd = new NavGuidance();
-            Vector2 A = new Vector2(-1.7f, -897.8f), B = new Vector2(-172f, -298f);
-            planner.Plan(A, float.NaN, B, p);
+            var a = new Vector2(-1.7f, -897.8f);
+            var b = new Vector2(-172f, -298f);
+            var reverse = planner.Plan(b, float.NaN, a, p);
+            bool reverseUsable = reverse == PlanStatus.Ok && p.Count >= 2;
+            var forward = planner.Plan(a, float.NaN, b, p);
+            if (!reverseUsable || forward != PlanStatus.Ok || p.Count < 2)
+            {
+                Console.WriteLine($"timing unavailable: unusable probe route (forward {forward}, reverse {reverse})");
+                return new Timing(forward.ToString(), reverse.ToString(), null, null, null);
+            }
+
             for (int i = 0; i < 50; i++) tr.Update(p, p.Points[i % p.Count], 0f, 10f, 0.02f, ref gd);
-            var sw = new Stopwatch();   // created outside the measured window (a Stopwatch is a 40 B object)
+            var sw = new Stopwatch();
             long before = GC.GetAllocatedBytesForCurrentThread();
             sw.Start();
-            for (int i = 0; i < 20; i++) planner.Plan(i % 2 == 0 ? A : B, float.NaN, i % 2 == 0 ? B : A, p);
+            for (int i = 0; i < plans; i++)
+                planner.Plan(i % 2 == 0 ? a : b, float.NaN, i % 2 == 0 ? b : a, p);
             sw.Stop();
-            for (int i = 0; i < 2000; i++) tr.Update(p, p.Points[(i / 3) % p.Count] + new Vector2(1f, 0f), i * 0.5f, 10f, 0.02f, ref gd);
+            for (int i = 0; i < updates; i++)
+                tr.Update(p, p.Points[(i / 3) % p.Count] + new Vector2(1f, 0f), i * 0.5f, 10f, 0.02f, ref gd);
             long bytes = GC.GetAllocatedBytesForCurrentThread() - before;
-            Console.WriteLine($"plan: {sw.Elapsed.TotalMilliseconds / 20.0:F3} ms/plan, expanded {planner.LastExpanded}; 10 plans + 2000 updates: {bytes} B GC");
-
-            Console.WriteLine(failed == 0 && bytes == 0 ? "ALL OK" : "FAILURES PRESENT");
-            return failed == 0 && bytes == 0 ? 0 : 2;
+            double msPerPlan = sw.Elapsed.TotalMilliseconds / plans;
+            Console.WriteLine($"plan: {msPerPlan:F3} ms/plan, expanded {planner.LastExpanded}; {plans} plans + {updates} updates: {bytes} B GC");
+            return new Timing(forward.ToString(), reverse.ToString(), msPerPlan, planner.LastExpanded, bytes);
         }
     }
 }
