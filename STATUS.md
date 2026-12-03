@@ -1978,3 +1978,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wczesny powrót z odczytu pozostawiał uchwyt w przypadku niepełnej lub sprzecznej tożsamości. Strumień jest zamykany w finally. Fixture pozwala każdemu PowerShellowi wyznaczyć własną ścieżkę modułów po błędzie autoload Get-FileHash w 5.1.
 - Następny krok. Ponowić cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist/test_collect_logs.py i porównać rzeczywiste system.txt z obu wersji.
+
+## codex-b227-s25 · odbiór testowy
+
+- Pytest przez wgpy.cmd: 169/169, w tym 10 prób kolektora w Windows PowerShell 5.1 i PowerShell 7 oraz 77 bramek GIS. Zaktualizowano oba wiersze backlogu.
+- Następny krok. Porównać gałąź z bazą komendą git diff 50d38a12b..HEAD -- scripts/collect-logs.ps1 i zrzucić wybrane pola system.txt sprzed zmiany oraz po zmianie.
