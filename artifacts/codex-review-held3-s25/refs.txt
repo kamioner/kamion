@@ -1,0 +1,150 @@
+main bcf9690c51d99c520a82d76ced801e026235b83d
+worktree d5f51eee77994ac587b35858968b41622e7b69da
+codex-b174-s25 00dc9dd4d211bd260baaebab66137242dc3b2e1b d47519bc8ec28d12fe0f4fe965c9cf447574d90d
+ 10 files changed, 352 insertions(+), 45 deletions(-)
+M	STATUS.md
+M	docs/adr/0235-streaming-kafli-addytywny.md
+M	docs/owner/BACKLOG-S21.md
+M	game/Assets/_Project/Rendering/Runtime/Sky/LampGlare.cs
+A	game/Assets/_Project/Rendering/Runtime/Sky/LampHeadRegistry.cs
+A	game/Assets/_Project/Rendering/Runtime/Sky/LampHeadRegistry.cs.meta
+M	game/Assets/_Project/Rendering/Runtime/Sky/StreetLamps.cs
+M	game/Assets/_Project/World/Runtime/WorldInstances.cs
+M	tools/lamp-check/LampCheck.csproj
+A	tools/lamp-check/LampHeadRegistryTests.cs
+codex-b175-s25 0f2425092a7331679953bf2818be441309bc25fb d47519bc8ec28d12fe0f4fe965c9cf447574d90d
+ 11 files changed, 495 insertions(+), 71 deletions(-)
+M	STATUS.md
+M	docs/adr/0235-streaming-kafli-addytywny.md
+M	game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs
+A	game/Assets/_Project/World/Runtime/Streaming/TileSceneLifetime.cs
+A	game/Assets/_Project/World/Runtime/Streaming/TileSceneLifetime.cs.meta
+A	game/Assets/_Project/World/Runtime/Streaming/TileSceneOperation.cs
+A	game/Assets/_Project/World/Runtime/Streaming/TileSceneOperation.cs.meta
+M	game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
+A	tools/streaming-runner/Program.cs
+A	tools/streaming-runner/SceneDoubles.cs
+A	tools/streaming-runner/StreamingRunner.csproj
+codex-b176-s25 95af472b1f7453f562484267f715683a3ea1b000 d47519bc8ec28d12fe0f4fe965c9cf447574d90d
+ 7 files changed, 314 insertions(+), 39 deletions(-)
+M	STATUS.md
+M	game/Assets/_Project/Editor/VisualQA/CabMirrorAudit.cs
+M	game/Assets/_Project/Editor/VisualQA/SceneStats.cs
+M	game/Assets/_Project/World/Runtime/PlotViewCull.cs
+A	tests/plot-view-cull/PlotViewCullProbe.csproj
+A	tests/plot-view-cull/Program.cs
+A	tests/plot-view-cull/UnityStubs.cs
+codex-b177-s25 b5d1c4c4eb038913536256244dd5d4c279e03333 d47519bc8ec28d12fe0f4fe965c9cf447574d90d
+ 3 files changed, 30 insertions(+)
+M	STATUS.md
+M	docs/adr/0068-mirror-capture-shadow-pass-cost.md
+M	game/Assets/_Project/Vehicle/Runtime/RenderTextureMirror.cs
+codex-b181-s25 884ed1d3c50be231b8be10a9ace95132aa1a10dd d47519bc8ec28d12fe0f4fe965c9cf447574d90d
+ 7 files changed, 188 insertions(+), 37 deletions(-)
+M	STATUS.md
+M	docs/adr/0355-wycieraczki-i-pisk-hamulca-serwisowego.md
+M	game/Assets/_Project/Tests/EditMode/CabMechanismsTests.cs
+M	game/Assets/_Project/Tests/PlayMode/CabMechanismsPlayModeTests.cs
+M	game/Assets/_Project/Vehicle/Runtime/WiperDrive.cs
+M	tools/audio/wiper-runner/Program.cs
+A	tools/audio/wiper-runner/WiperTimingCheck.cs
+codex-b188-s25 760a6e758efa869c0a24db4e00544fb0053584cb d47519bc8ec28d12fe0f4fe965c9cf447574d90d
+ 7 files changed, 230 insertions(+), 36 deletions(-)
+M	STATUS.md
+M	docs/owner/BACKLOG-S21.md
+A	game/Assets/_Project/UI/Settings/PcSettingsNavigation.cs
+A	game/Assets/_Project/UI/Settings/PcSettingsNavigation.cs.meta
+M	game/Assets/_Project/UI/Settings/PcSettingsPanel.cs
+M	tools/hud-runner/Tests/HudTests.csproj
+A	tools/hud-runner/Tests/PcSettingsNavigationTests.cs
+codex-b189-s25 e931d65c4cb0fc3e6bdbff13d78015e971122ded d47519bc8ec28d12fe0f4fe965c9cf447574d90d
+ 7 files changed, 563 insertions(+), 12 deletions(-)
+M	STATUS.md
+M	docs/adr/0264-pad-klawiatura-rebinding.md
+M	game/Assets/_Project/Input/DrivingActions.cs
+M	game/Assets/_Project/UI/InputBindingsPanel.cs
+A	tests/rebinding/InputSystemFake.cs
+A	tests/rebinding/Program.cs
+A	tests/rebinding/RebindingTests.csproj
+codex-b190-s25 2177e58b5b4030e08317163906e6a1967c92cc72 d47519bc8ec28d12fe0f4fe965c9cf447574d90d
+ 9 files changed, 319 insertions(+), 15 deletions(-)
+M	STATUS.md
+M	docs/adr/0263-kierownica-pedaly-ffb.md
+M	docs/owner/BACKLOG-S21.md
+M	game/Assets/_Project/Input/HidWheelDriverInput.cs
+M	tools/controls-runner/Tests/Controls0243RunnerTests.cs
+M	tools/controls-runner/Tests/ControlsTests.csproj
+A	tools/controls-runner/Tests/InputSystemShim.cs
+M	tools/controls-runner/Tests/UnityShim.cs
+A	tools/controls-runner/Tests/WheelHotplugRunnerTests.cs
+codex-b161-s25 fc1c123f5c9cbba674418c62e743e8f67f603f39 0d7d0e8711d69f01a7526b359db10583595f7eb5
+ 3 files changed, 51 insertions(+), 2 deletions(-)
+M	STATUS.md
+A	docs/owner/B-161-ODBIOR-DOSTAWY.md
+M	docs/owner/BACKLOG-S21.md
+codex-b165-s25 7ac9ae9422583453ddaf41b30a31fe4f0a127f19 0d7d0e8711d69f01a7526b359db10583595f7eb5
+ 7 files changed, 266 insertions(+), 15 deletions(-)
+M	STATUS.md
+M	docs/adr/0345-nagranie-przejazdu-dzwiek-gry-wav.md
+M	game/Assets/_Project/Core/Recording/WavStreamWriter.cs
+M	game/Assets/_Project/Gameplay/GameAudioRecorder.cs
+A	tools/audio/recorder-runner/RecorderTests.csproj
+A	tools/audio/recorder-runner/SampleRateTests.cs
+A	tools/audio/recorder-runner/UnityStubs.cs
+codex-b167-s25 b7f127bf1a944e71b6dd5adfb200190669d72452 0d7d0e8711d69f01a7526b359db10583595f7eb5
+ 7 files changed, 219 insertions(+), 6 deletions(-)
+M	STATUS.md
+M	docs/adr/0020-cab-screens-command-buffer-canvas.md
+M	docs/owner/BACKLOG-S21.md
+M	tools/physics-runner/Sim/Sim.csproj
+M	tools/physics-runner/Sim/UnityShim.cs
+A	tools/physics-runner/Tests/CabDistanceTests.cs
+M	tools/physics-runner/Tests/Tests.csproj
+codex-b168-s25 7515c14d55c858f3b61b0ad48340e0f2e393463b 0d7d0e8711d69f01a7526b359db10583595f7eb5
+ 6 files changed, 101 insertions(+), 6 deletions(-)
+M	STATUS.md
+M	docs/owner/BACKLOG-S21.md
+M	game/Assets/_Project/UI/CabDisplays/NavLayout.cs
+M	game/Assets/_Project/UI/CabDisplays/TextBuffer.cs
+A	tools/physics-runner/Tests/GameClockEtaTests.cs
+M	tools/physics-runner/Tests/Tests.csproj
+codex-b170-s25 87a72e1b39713f650990949f87248391e2d8e263 0d7d0e8711d69f01a7526b359db10583595f7eb5
+ 6 files changed, 92 insertions(+), 18 deletions(-)
+M	STATUS.md
+M	dist/windows/README.txt.in
+M	docs/12_DYSTRYBUCJA_PC.md
+M	docs/adr/0271-dystrybucja-pc.md
+M	scripts/package-windows.py
+M	tests/dist/test_package_windows.py
+codex-b172-s25 404b0dac05c0ce81aeaff0c96b75cde087ef375d 0d7d0e8711d69f01a7526b359db10583595f7eb5
+ 5 files changed, 80 insertions(+), 8 deletions(-)
+M	STATUS.md
+M	dist/windows/README.txt.in
+M	docs/12_DYSTRYBUCJA_PC.md
+M	scripts/package-windows.py
+M	tests/dist/test_package_windows.py
+codex-b173-s25 4e82a93460813733d28d941c44d51c2a76a66bbe 0d7d0e8711d69f01a7526b359db10583595f7eb5
+ 5 files changed, 103 insertions(+), 6 deletions(-)
+M	STATUS.md
+M	docs/adr/0271-dystrybucja-pc.md
+M	docs/owner/BACKLOG-S21.md
+M	scripts/package-windows.py
+M	tests/dist/test_package_windows.py
+codex-b156-s25 387549b08212c82d616129bc2e828378b0b7f820 0d7d0e8711d69f01a7526b359db10583595f7eb5
+ 6 files changed, 225 insertions(+), 21 deletions(-)
+M	STATUS.md
+M	docs/adr/DRAFT-etap1-zlecenia.md
+M	docs/owner/BACKLOG-S21.md
+M	game/Assets/_Project/Gameplay/NavStreamFollower.cs
+M	game/Assets/_Project/UI/Navigation/NavTrip.cs
+A	tools/nav-runner/Tests/NavOfferPoseTests.cs
+codex-b158-s25 e00b6156eec4aeb5dfecb87877e006587103f5e4 0d7d0e8711d69f01a7526b359db10583595f7eb5
+ 8 files changed, 379 insertions(+)
+M	STATUS.md
+M	docs/adr/DRAFT-etap1-zlecenia.md
+A	game/Assets/_Project/Editor/Build/CargoCatalogBuildCheck.cs
+A	game/Assets/_Project/Editor/Build/CargoCatalogBuildCheck.cs.meta
+A	game/Assets/_Project/Editor/Build/CargoCatalogValidator.cs
+A	game/Assets/_Project/Editor/Build/CargoCatalogValidator.cs.meta
+A	tools/nav-runner/Tests/CargoCatalogTests.cs
+M	tools/nav-runner/Tests/Tests.csproj
