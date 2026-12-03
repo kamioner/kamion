@@ -1788,3 +1788,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: zabezpieczyć odczyt i ponowić cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics/test_b079_grip.py.
 - Krok 3. Baza: 4 zaliczone, 6 niezaliczonych. Analizator sprawdza format, platformę, odstępy 0,01 s i cały odcinek od próbki wejściowej do postoju. Błędy wskazują ścieżkę, a błędy odczytu próbki także numer wiersza.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b079c-csv-s25/dowody.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b079b-gravel-s25/raw
+- Krok 4. Pytest 87/87 (10 B-079, 77 GIS), ponowna próba B-079 10/10. Odczyt wszystkich 39 CSV runnera r2 dał identyczne metryki i punkty. Obejrzano oba wykresy offline. Odbiór Win64 oraz kadry High clear i overcast pozostają do wykonania po #12. Kafle do redo: brak.
+- Następny krok lidera po fali 20: `Get-Content docs/reports/B-079-GRIP.md` i wykonanie procedury z rundy 2 po przebudowie #12.
