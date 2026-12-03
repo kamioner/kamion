@@ -1785,3 +1785,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-053 już wdrożone w `35aecd6f1`, obecnym w historii gałęzi. ADR 0189, dane Dojlid i zapis eksportu potwierdzają bramę, komplet znaków i zabudowę tła. Niepotrzebna zmiana implementacji.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_masonry_gate_0189.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i przegląd archiwalnych kadrów P11-129.
+
+## codex-b053-s25 · dowody wizualne i dane
+
+- Obejrzano archiwum redo #12 High clear/overcast przed i po oraz historyczny kadr sprzed ADR 0189. Eksport potwierdza 0 → 1 zestaw, 576 trójkątów i 1 zastąpiony szlaban. Dowody w `artifacts/codex-b053-s25/`.
+- Następny krok po zakończeniu bieżącego pytest: `Get-Content artifacts/codex-b053-s25/pytest.log -Tail 5`, uzupełnić WYNIKI.md i opublikować dowody w katalogu artefaktów zadania.
