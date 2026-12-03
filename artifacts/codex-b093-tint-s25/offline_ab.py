@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 import numpy as np
@@ -147,6 +148,22 @@ def main():
             for name, material in materials.items()
             if name == 'kp_wall' or name.startswith(('hall_wall_', 'cladding_vertical_grey'))
         }
+
+        world = Path('Data/raw/derived') / region / 'world'
+        chunks = sorted(world.glob('chunk_*.glb'))
+        usage = {name: [] for name in metrics['material_manifests'][region]}
+        for chunk in chunks:
+            if chunk.name.endswith('.low.glb'):
+                continue
+            with chunk.open('rb') as glb:
+                tag, _, _, json_size, json_tag = struct.unpack('<4sIII4s', glb.read(20))
+                if tag != b'glTF' or json_tag != b'JSON':
+                    raise ValueError(f'Cannot read GLB header: {chunk}')
+                names = {m.get('name') for m in json.loads(glb.read(json_size)).get('materials', [])}
+            for name in names.intersection(usage):
+                usage[name].append(chunk.stem)
+        for name, material in metrics['material_manifests'][region].items():
+            material['high_chunks'] = usage[name]
 
     probe = json.loads((args.archives / "tint-gamma-r1/tint-probe.json").read_text(encoding="utf-8-sig"))
     samples = probe["samples"]

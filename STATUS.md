@@ -1707,3 +1707,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b093-tint-s25 — próby offline
 - Cztery bramki GIS przez `wgpy.cmd`: 76 testów zaliczonych (73,31 s). Obejrzano arkusze A/B i archiwalne ujęcia High clear/overcast z C i Dojlid.
 - Następny krok: `git diff --check` i przekazanie liderowi skryptu kontroli High, wyników oraz WYNIKI.md.
+
+## codex-b093-tint-s25 — przekazanie
+- Raport i dowody: `artifacts/codex-b093-tint-s25/WYNIKI.md`. Brak zmian produkcyjnych i brak redo. Właściwy odbiór obrazu pozostaje do kontroli po #12.
+- Następny krok lidera po fali 20: `pwsh -NoProfile -File artifacts/codex-b093-tint-s25/odbior-unity.ps1 -Exe <Kamion.exe>`.
