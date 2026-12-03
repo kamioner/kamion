@@ -1905,3 +1905,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### B-174 · regresja .NET
 - 190/190 testów. Fixture sprawdza obie kolejności, rebase w trzech osiach, odłączenie A, ponowne dołączenie i opróżnienie rejestru. W każdej operacji porównuje pary pozycji i osi oraz wybór spotów i pul. 1000 synchronizacji i wyborów w stanie ustalonym: 0 B alokacji na wątku fixture.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### B-174 · odbiór offline
+- Cztery wymagane bramki GIS: 77/77. Obejrzano PNG przed/po z fixture. W lokalnym eksporcie do 60 m od portalu Maczka–Kleeberga jest odpowiednio 6 i 4 słupy.
+- Następny krok dla lidera po publikacji #12: `git diff 5a8077fbf..codex-b174-s25`, integracja i odbiór w Win64 na szwie Maczka–Kleeberga według WYNIKI.md. Kafle do odświeżenia: brak.

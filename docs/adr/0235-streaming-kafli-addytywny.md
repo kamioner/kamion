@@ -124,6 +124,12 @@ field, a scena zawiera też słońce, wolumen, kamerę, ciężarówkę i bootstr
 - Otwarte bez zmian: P2-3 (`StreetLamps.SetHeads` globalne), P2-5 (GPS tylko region startowy), pomiar szwu z dwoma kaflami
   High w C (recenzja #114 P1-1), baza pamięci procesu Windows.
 
+## B-174 (s25), oprawy aktywnych kafli
+
+- `WorldInstances` wyprowadza pozycje i osie opraw zgodnie z ADR 0191 w układzie kafla i rejestruje je według właściciela. Wyłączenie komponentu wyrejestrowuje jego oprawy.
+- `StreetLamps` przed wyborem świateł czyta położenia wszystkich aktywnych rootów. Zmiana składu lub translacji wywołuje natychmiastowe odświeżenie w `LateUpdate`, także dla halo. Odbudowa siatki halo zeruje translację roota siatki, ponieważ wierzchołki już leżą w przesuniętym układzie.
+- Regresja .NET sprawdza obie kolejności, rebase, odłączenie i ponowne dołączenie A oraz limity wyboru. Raport `artifacts/codex-b174-s25/WYNIKI.md`. Kontrola szwu w Win64 po publikacji #12.
+
 ## Uzupełnienie 2026-11-19 — harmonogram po analizie pauz DK65-10
 
 - Slot `maxConcurrentLoads` obejmuje Loading **i Activating**, do końca gotowania i aktywacji chunków.
