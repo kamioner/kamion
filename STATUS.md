@@ -1446,3 +1446,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Krok 3. Próba na zapisanym conform z ochroną nawierzchni z GLB daje 0/161 parterów i 13 budynków z zasłoniętym otworem. Dodano testy granic cięcia i zgodności z siatką. Pierwszy pytest wykrył brak przekazania danych przez proxy ścian drewnianych; przywrócono obsługę i uruchomiono komplet ponownie.
 - Następny krok: blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b035b-floors-s25/render.py
+
+- Krok 4. Weryfikacja końcowa przez wgpy.cmd: 78/78. Pomiar A/B: partery 11/161 → 0/161, budynki z zasłoniętym otworem 49 → 13, identyczny SHA-256 siatek, LOD0 952 518 i LOD1 99 267 trójkątów po obu stronach. Obejrzano PNG Blender clear/overcast przed i po. Raport i kamera kontrolna w artifacts/codex-b035b-floors-s25.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b035b-floors-s25. Pod slotem heavy odtworzyć tylko bialystok-industrial-c i wykonać High clear/overcast według WYNIKI.md.
