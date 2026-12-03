@@ -1,6 +1,42 @@
 # doctor.ps1 - verify the development environment for TRUCK SIM PL.
 # Usage: pwsh scripts/doctor.ps1   (exit code 0 = all required checks green)
+#        pwsh scripts/doctor.ps1 -Offline   (GIS wrapper and imports only)
+[CmdletBinding()]
+param([switch]$Offline)
+
 $ErrorActionPreference = 'Continue'
+
+if ($Offline) {
+    $wrapper = Join-Path $PSScriptRoot 'cli-jobs/wgpy.cmd'
+    if (-not (Test-Path -LiteralPath $wrapper -PathType Leaf)) {
+        Write-Host '[FAIL] GIS: missing wrapper scripts/cli-jobs/wgpy.cmd'
+        exit 1
+    }
+
+    $probe = Join-Path $PSScriptRoot 'cli-jobs/doctor-gis.py'
+    Push-Location -LiteralPath (Join-Path $PSScriptRoot '..')
+    try {
+        # Native processes may print paths or arbitrary diagnostics. Report only known results.
+        $LASTEXITCODE = $null
+        $output = @(& $wrapper -B $probe 2>&1)
+        $probeExitCode = $LASTEXITCODE
+    } finally {
+        Pop-Location
+    }
+
+    $result = @($output | Where-Object { "$_" -cmatch '^doctor-gis:(ok|cwd|rasterio|osmium)$' })
+    if ($probeExitCode -ne 0 -or $result.Count -ne 1) {
+        Write-Host '[FAIL] GIS: wgpy.cmd could not run the Python probe'
+        exit 1
+    }
+    switch -CaseSensitive ($result[0]) {
+        'doctor-gis:ok' { Write-Host '[ OK ] GIS: worktree cwd and rasterio/osmium imports'; exit 0 }
+        'doctor-gis:cwd' { Write-Host '[FAIL] GIS: Python cwd does not match the doctor worktree root' }
+        default { Write-Host "[FAIL] GIS: cannot import $($result[0].Split(':')[1]) through wgpy.cmd" }
+    }
+    exit 1
+}
+
 . "$PSScriptRoot/env.ps1"
 
 $fail = 0
