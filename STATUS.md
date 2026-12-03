@@ -1765,3 +1765,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano dziesięć pozycji z plikami, zakresem i kryteriami offline. B-101 i B-100 mają wspólny plik planera, więc kolejka ustala ich kolejność.
 - Następny krok: `git diff --check 49ca2f38c HEAD` i zapis wyniku czterech bramek GIS do raportu.
+
+## codex-backlog-r5-s25 · odbiór i przekazanie
+
+- Sekcja zawiera 10 pozycji (wcześniej 0). Kontrola wykazała identyczną pozostałą treść backlogu i brak zmian poza `BACKLOG-S21.md` i `STATUS.md`. Cztery zestawy GIS zaliczone, 77/77. Raport i dowód w `artifacts/codex-backlog-r5-s25/`.
+- Następny krok dla lidera: `git diff 49ca2f38c codex-backlog-r5-s25 -- docs/owner/BACKLOG-S21.md` i zlecenie próby spójności paczki #12.
