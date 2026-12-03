@@ -1453,3 +1453,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b044-rosti-s25
 - Krok 1. Audyt ADR 0179/0185/0196/0242 i kodu Dojlid. Okładzina i wyłączenie okienek są wdrożone. Recenzja 0185 opisuje czarną obróbkę jako wadę renderu. Południowy uskok wymaga pomiaru NMPT.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/dsm_roof_levels.py --region bialystok-dojlidy --bbox-en 600 205 755 395 --cache artifacts/codex-b044-rosti-s25/nmpt.asc
+- Krok 2. Zestawiono zdjęcie P11-094 (Rakoon, CC0) z raportem i siatką NMPT 0,5 m. Południowy łącznik ma medianę NMPT 165,08 m. Zapisano bazową siatkę samych brył z generatora na NMT, 9232 / 1714 trójkątów LOD0 / LOD1.
+- Następny krok: wdrożyć opt-in w generatorze i uruchomić cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b044-rosti-s25/export.py after
