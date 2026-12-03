@@ -1540,3 +1540,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Bazowy Drivers.cs przy nowych bramkach: 40 t FAIL dla szczytu i okna od 8 s, pusty PASS. Przywrócono poprawkę i ponownie skompilowano runner z 0 błędów i 0 ostrzeżeń. CSV oraz PNG skopiowano do docelowego katalogu artifacts.
 - Następny krok po zakończeniu bieżącego pytest: Get-Content artifacts/codex-b071-reverse-s25/pytest.log -Tail 10
+
+- Krok 6. Wymagane cztery pliki GIS: 76/76. Łączny pytest: 112 PASS, 1 FAIL w dodatkowym teście Gate 3. Dla Bieżeństwa 8070 wierszy telemetrii z kodem bazowym i bieżącym było identycznych (poza czasem obliczeń i SHA). Odstęp −0,45 m w obu; próg testu < −0,50 m.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b071-reverse-s25. Kafle do redo: brak. Render DrivingLab High PC clear/overcast według WYNIKI.md.
