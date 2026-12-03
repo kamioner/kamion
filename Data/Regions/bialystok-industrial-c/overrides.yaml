@@ -706,7 +706,13 @@ overrides:
       # 201270605169291 and 1398898753813071 (richlv, CC BY-SA 4.0, reference only) it rises from the paved rim behind
       # the kerb and hides the pier feet from a car-roof camera. Rim 1.6 m, slope 1:5, crest 0.7 m: WORKING_VALUE
       # (read off the photos, no survey).
-      - {name: ring-centre, at: [778549.7, 595506.5], fill: gravel, mound: {setback_m: 1.6, slope: 0.2, max_m: 0.7}}
+      # B-025: sediment by the kerb gives the light aggregate a readable rim in clear and overcast.
+      # Reach and blend strength are WORKING_VALUE; review from the High approach and overhead cameras.
+      - name: ring-centre
+        at: [778549.7, 595506.5]
+        fill: gravel
+        mound: {setback_m: 1.6, slope: 0.2, max_m: 0.7}
+        gravel_rim_grime: {reach_m: 2.4, strength: 0.65}
   # ---------------------------------------------------------------- road furniture after Mapillary (ADR 0069)
   # Mapillary photos (CC BY-SA 4.0, D42, ADR 0065) are references only: positions and forms read off them, no pixels.
   # `mapillary` lists the image ids (Data/raw/mapillary/<region>/manifest.jsonl: author, date, lat/lon, compass).

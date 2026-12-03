@@ -247,11 +247,12 @@
       "north_delta_m": -5.0603,
       "eye_height_m": 0.9,
       "pose_confidence": "C",
-      "pose_reason": "ADR 0161 (s16): probe sbs-p161-12592312-s85; anchors: viaduct pier row, link edge barrier",
+      "pose_reason": "B-032: dopasowanie offline, styk przyczółka z pomostem, stopa narożnika przyczółka nad barierą, prześwit pod pomostem przy bliższej podporze",
       "photometric_use": false,
       "photometric_reason": "Vehicle hood/semantic masks not yet validated; no aggregate photometric verdict",
-      "heading_delta_deg": 14.454,
-      "rectified_horizon_y_fraction": 0.76
+      "heading_delta_deg": 18.547271,
+      "rectified_horizon_y_fraction": 0.697083,
+      "absolute_u_m": 140.7155
     },
     "sbs-g3-a-751431972202262": {
       "horizon_y_fraction": 0.7,
@@ -387,12 +388,14 @@
       "pose_status": "WORKING_VALUE",
       "note": "Manual vanishing-point/horizon estimate from contact sheet, fraction from top; +/-0.04. FOV, eye height, lens distortion and roll need photo/render calibration. Not a verified pose. ADR 0140: pitch only: rectified horizon 0.585 -> 0.559; position unchanged. WORKING_VALUE, not surveyed.",
       "pose_confidence": "B",
-      "pose_reason": "ADR 0140 (s13): probe sbs-p140-367829-s0; anchors: near-road vanishing point y 384 px photo vs 403 px render before (x within 6 px)",
+      "pose_reason": "B-032: dopasowanie offline, szczyt słupa WN, łączenie ramion najbliższej latarni Y, portal w oddali",
       "photometric_use": false,
       "photometric_reason": "Sunset/backlit exposure",
       "east_delta_m": 0.0,
       "north_delta_m": 0.0,
-      "rectified_horizon_y_fraction": 0.559
+      "rectified_horizon_y_fraction": 0.57431175,
+      "absolute_u_m": 132.7372,
+      "heading_delta_deg": -0.002061
     },
     "sbs-g3-b-962702164479831": {
       "horizon_y_fraction": 0.69,
@@ -428,11 +431,12 @@
       "north_delta_m": -2.3277,
       "eye_height_m": 1.0,
       "pose_confidence": "C",
-      "pose_reason": "ADR 0143 (s14): probe sbs-p143-810896-m0; anchors: photo = car on SE-bound Andersa looking ~51 deg left of the road (kerb vanishing point x ~1440 px), kerb 2.5 x eye height left of the camera, guardrail top below the horizon (eye ~1.0 m)",
+      "pose_reason": "B-032: dopasowanie offline, rozwidlenie najbliższej latarni Y, oprawa latarni przy ekranie",
       "photometric_use": false,
       "photometric_reason": "Vehicle hood/semantic masks not yet validated; no aggregate photometric verdict",
       "absolute_u_m": 133.657,
-      "heading_delta_deg": 0.001
+      "heading_delta_deg": 1.625732,
+      "rectified_horizon_y_fraction": 0.72629175
     },
     "sbs-g3-b-810525063224609": {
       "horizon_y_fraction": 0.7,
@@ -526,13 +530,15 @@
       "pose_status": "WORKING_VALUE",
       "note": "Manual vanishing-point/horizon estimate from contact sheet, fraction from top; +/-0.04. FOV, eye height, lens distortion and roll need photo/render calibration. Not a verified pose. ADR 0161: ring N-bound position chosen from r1+r2 probe sheets; WORKING_VALUE, not surveyed. ADR 0172: review s17 'camera one lane to the left': moved 3 m east into the middle lane and 2.5 m south to stay under the deck edge (r1 / r2 probe sheets, 8 candidates); WORKING_VALUE, not surveyed.",
       "pose_confidence": "C",
-      "pose_reason": "ADR 0172 (s18): probe sbs-p172-18201194-s1; anchors: deck corner top-left, carriageway across the whole foreground, nose island on the right; signals differ by epoch (photo 2019 = two short masts, world = orthophoto 2024, owner decision 2026-11-13)",
+      "pose_reason": "B-032: dopasowanie offline, lewy koniec narożnika krawężnika pierścienia, jezdnia na wysokości końca ekranu, wlot drogi w oddali. Zdjęcie z 2019, sygnalizacja świata według ortofoto 2024 (ADR 0172).",
       "photometric_use": false,
       "photometric_reason": "Vehicle hood/semantic masks not yet validated; no aggregate photometric verdict",
       "east_delta_m": 6.1402,
       "north_delta_m": -11.9286,
       "eye_height_m": 1.2,
-      "heading_delta_deg": -0.396
+      "heading_delta_deg": -4.459668,
+      "absolute_u_m": 135.4327,
+      "rectified_horizon_y_fraction": 0.58012542
     },
     "sbs-g3-b-1801374876712141": {
       "horizon_y_fraction": 0.62,

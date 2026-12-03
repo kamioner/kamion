@@ -365,6 +365,95 @@ namespace Game.Tests
             Assert.Less(maxArt, 3.0, "straight-line stop, no trailer swing");
         }
 
+        // B-079 r2: reproduce the runner start and braking commands through the PhysX adapter.
+        [TestCase("wet_noabs", SurfaceKind.WetAsphalt, false, false)]
+        [TestCase("wet_noabs", SurfaceKind.WetAsphalt, false, true)]
+        [TestCase("wet_abs", SurfaceKind.WetAsphalt, true, false)]
+        [TestCase("wet_abs", SurfaceKind.WetAsphalt, true, true)]
+        [TestCase("gravel_lab", SurfaceKind.Gravel, true, false)]
+        [TestCase("gravel_lab", SurfaceKind.Gravel, true, true)]
+        [TestCase("grass_lab", SurfaceKind.Grass, true, false)]
+        [TestCase("grass_lab", SurfaceKind.Grass, true, true)]
+        public void B079_BrakeComparison(string scenario, SurfaceKind surface, bool absEnabled, bool autopilot)
+        {
+            Flat(surface);
+            SpawnCoupled(new Vector3(0, 0, -300f), Quaternion.identity, CargoPreset.Gross40t, false);
+            var tractor = m_Body.Model;
+            var trailer = m_Trailer.Model;
+            tractor.Air.AbsEnabled = absEnabled;
+            trailer.Brakes.AbsEnabled = absEnabled;
+            m_Body.SetMoving(80f / 3.6f, 11);
+            Physics.SyncTransforms();
+            SetInput(0, 0, 0, GearSelector.Drive);
+            Step(50);
+
+            var pilot = new StraightRunPilot
+            {
+                Wheelbase = tractor.Def.axles[0].positionZ - tractor.Def.axles[1].positionZ,
+                MaxRoadWheelAngle = tractor.Steering.MaxAngle,
+            };
+            if (autopilot)
+            {
+                Vector3 p = m_Body.Body.position;
+                Vector3 f = m_Body.Body.rotation * Vector3.forward;
+                pilot.BeginBraking(p.x, p.z, f.x, f.z, Dt, tractor.SpeedForward);
+            }
+
+            string directory = Environment.GetEnvironmentVariable("KAMION_B079_PLAYER_CSV");
+            if (string.IsNullOrEmpty(directory))
+                directory = Path.Combine(Application.persistentDataPath, "b079-brake");
+            Directory.CreateDirectory(directory);
+            string driver = autopilot ? "pilot" : "timeline";
+            string path = Path.Combine(directory, $"{scenario}_{driver}@laden40.csv");
+            var csv = new StringBuilder("t,x,y,z,v_fwd,brake_in,platform");
+            for (int i = 0; i < tractor.Wheels.Length; i++) csv.Append($",tractor_{i}_slip");
+            for (int i = 0; i < trailer.Wheels.Length; i++) csv.Append($",trailer_{i}_slip");
+            csv.AppendLine();
+
+            void Record(int step)
+            {
+                Vector3 p = m_Body.Body.position;
+                csv.Append(FormattableString.Invariant(
+                    $"{step / 100.0:F2},{p.x:R},{p.y:R},{p.z:R},{tractor.SpeedForward:R},{m_Body.Input.Brake:R},{Application.platform}"));
+                foreach (var wheel in tractor.Wheels)
+                    csv.Append(FormattableString.Invariant($",{wheel.SlipRatio:R}"));
+                foreach (var wheel in trailer.Wheels)
+                    csv.Append(FormattableString.Invariant($",{wheel.SlipRatio:R}"));
+                csv.AppendLine();
+            }
+
+            Assert.AreEqual(40000.0, tractor.MassProps.Mass + trailer.MassProps.Mass, 1.0);
+            Assert.AreEqual(4, tractor.Settings.substeps);
+            foreach (var wheel in tractor.Wheels)
+                Assert.IsTrue(wheel.Contact && wheel.SurfaceId == (int)surface, wheel.Name);
+            foreach (var wheel in trailer.Wheels)
+                Assert.IsTrue(wheel.Contact && wheel.SurfaceId == (int)surface, wheel.Name);
+            Record(50);
+            bool stopped = false;
+            for (int step = 51; step <= 2000; step++)
+            {
+                if (autopilot)
+                {
+                    Vector3 p = m_Body.Body.position;
+                    Vector3 f = m_Body.Body.rotation * Vector3.forward;
+                    var input = new DriverInput();
+                    pilot.Step(Dt, p.x, p.z, f.x, f.z, tractor.SpeedForward, ref input);
+                    m_Body.Input = input;
+                }
+                else SetInput(0, 1, 0, GearSelector.Drive);
+                Step(1);
+                Record(step);
+                if (Math.Abs(tractor.SpeedForward) < 0.05)
+                {
+                    stopped = true;
+                    break;
+                }
+            }
+            File.WriteAllText(path, csv.ToString());
+            Debug.Log($"[B079] {Application.platform}: {path}");
+            Assert.IsTrue(stopped, "The combination must stop within the scenario duration.");
+        }
+
         /// <summary>
         /// ADR 0082 (owner recording 2026-11-10, 108-114 s: 90 -> 94 km/h at full throttle while changing lanes): the
         /// speed limiter holds the set speed in the two-body Unity adapter too, straight and through lane changes, on

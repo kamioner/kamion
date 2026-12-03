@@ -162,6 +162,27 @@ def test_materials_and_island(qa):
     assert isl, qa["plantings"]["islands"]
 
 
+def test_biezenstwa_gravel_rim_does_not_tint_the_centre():
+    import numpy as np
+    from shapely.geometry import box
+
+    from roads.pipeline import load_overrides
+    from streetscape.plantings import gravel_colors
+
+    overrides = load_overrides(REGION)
+    plantings = next(o for o in overrides if o["id"] == "biezenstwa-plantings")
+    island = next(i for i in plantings["islands"] if i["name"] == "ring-centre")
+    rim = island["gravel_rim_grime"]
+    points = np.column_stack(([0.0, rim["reach_m"] / 2, 8.0], np.full(3, 5.0)))
+    boundary = box(0.0, 0.0, 20.0, 10.0).boundary
+
+    colors = gravel_colors(points, boundary, [10.0, 5.0], rim)
+    assert 0.0 < colors[1, 0] < colors[0, 0] <= rim["strength"]
+    assert not colors[2].any()
+    assert not colors[:, 1:].any()
+    assert not gravel_colors(points, boundary, [10.0, 5.0], None).any()
+
+
 def test_osowiec_rail_pair_uses_surveyed_axes_and_has_a_bounded_silhouette():
     from types import SimpleNamespace
 
