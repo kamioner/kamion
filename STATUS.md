@@ -1843,3 +1843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Bez `ec-west-carriageway-ortho` i `ec-east-carriageway-ortho` w pamięci obecny eksporter odtwarza zapisane 56 358 B i SHA-256 `00234fd8…`. Nadpisania weszły w B-020 (`8191d29b7`). Obejrzano PNG obu osi. Cztery bramki GIS 77/77. Uaktualniono oba wiersze backlogu.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b140-s25/pytest-kandydat.py` oraz odczyt raportów nav-runnera dla obu plików.
+
+## codex-b140-s25 · przekazanie
+
+- Navgraph z kandydatem poza Assets 75/75. Ścisłe CLI potwierdziło SHA-256 kandydata i 0 niemapowanych relacji. NavRunner 36/36 tras wzorcowych przed i po, 0 rozbieżności. Raport i oglądany PNG w `artifacts/codex-b140-s25/`.
+- Następny krok lidera po publikacji #12. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/navgraph/build_route_graph.py --region bialystok-industrial-c --strict-restrictions --out-dir artifacts/codex-b140-s25/odbior-12`. Porównać SHA-256 z zasobem #12 i wykonać kontrolę High clear/overcast z WYNIKI.md.
