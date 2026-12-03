@@ -1969,3 +1969,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- game/Assets/_Project/UI/Navigation tools/nav-runner` po poprawce i dodaniu prób offline.
 - Krok 2. Pełna mapa porównuje sformatowany dystans i ETA z aktualnym tekstem panelu. Porównanie korzysta z istniejącego bufora i formatera. Zmiana układu, wersji trasy lub widocznych wartości wywołuje jedno Relayout w klatce.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b231-s25/check-offline.ps1`.
+- Krok 3. Próba .NET przed/po: 10 stanów, ruch oraz zmiana samych minut ETA 0 → 1 przebudowa, ten sam napis 0 → 0, zmiana wersji trasy 1 → 1. Nav runner 144/144, cztery bramki GIS 77/77. Obejrzano PNG offline. Raport i dowody w `artifacts/codex-b231-s25/`.
+- Następny krok dla lidera po publikacji #12: `git diff 50d38a12b..codex-b231-s25` i kontrola Unity według `WYNIKI.md`. Kafle do odświeżenia: brak.
