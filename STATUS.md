@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zaktualizowano oba wiersze B-220. Macierz daje 3/13 kandydatów z kompletem regionów w 68 i 5/13 w 81, w obu wariantach 0 zatwierdzonych. Zwykła trasa S8 ma 12/12 kafli. Obejrzano archiwalne pary DW669 High clear i overcast.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b220-s25 · odbiór i przekazanie
+
+- Zweryfikowano wszystkie 13 kandydatur z opublikowaną macierzą. Bramki GIS 77/77 w 70,60 s. WYNIKI.md i dowody są w `artifacts/codex-b220-s25/`. Zero kafli do odświeżenia. Odbiór rzeczywistej paczki pozostaje `UNVERIFIED`.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b220-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`, następnie odbiór zwykłego celu S8 z aktualnej paczki i zapis jej `gitSha` oraz `contentHash`.
