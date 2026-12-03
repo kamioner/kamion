@@ -1556,3 +1556,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b061-wallgates-s25/offline_qa.py after`.
 - Odbiór offline: obejrzano elewacje testowe i halę przed/po, `ortho_tile` oraz pięć zbliżeń dróg. W czterech bramkach budżetowych 76/76, razem 100 zaliczonych i 1 pominięty. Raport i PNG w `artifacts/codex-b061-wallgates-s25/` w worktree i w katalogu nadrzędnym.
 - Następny krok dla lidera: `git show 6280cade2`, następnie wspólne redo `bialystok-dojlidy` i High clear/overcast na `photo-P11-094` według `WYNIKI.md`.
+
+## codex-b063-lamps-s25
+- Krok 1. Przeczytano zasady, backlog, ADR 0181/0197/0297 i raport wspólnego eksportu B-062/B-064. Odbiór pięciu usterek pozostaje otwarty. Baza e9237a38d.
+- Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting overcast -Cameras 'truck-34,lamp-truck,lamp-trailer,plate-trailer,plate-truck-bobtail' -OutputDir artifacts/codex-b063-lamps-s25/before/High-overcast
