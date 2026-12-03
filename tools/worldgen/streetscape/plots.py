@@ -45,7 +45,7 @@ import math
 import numpy as np
 import shapely
 import shapely.ops
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import LineString, MultiPoint, Point, Polygon
 
 from . import plot_kit as PK
 from .facade_kit import hfloat, hpick
@@ -2021,14 +2021,39 @@ def flower_bed(kit, a, b, zf, key):
     return cnt
 
 
+BIN_PITCH_M = 0.62
+BIN_LID_HALF_M = (0.26, 0.29)
+
+
+def bin_count(key):
+    return 2 + int(hfloat(key, "bn") * 2)
+
+
+def bin_row_position(gate, side, count, poly, blocked, fence_faces, collision):
+    t = gate["t"] * side
+    p = gate["m"] + t * (gate["w"] / 2 + 2 * gate["ph"] + 0.45) - gate["n"] * 0.55
+    half_length, half_width = BIN_LID_HALF_M
+    a = p - t * half_length
+    b = p + t * (BIN_PITCH_M * (count - 1) + half_length)
+    across = gate["n"] * half_width
+    row = Polygon([a - across, b - across, b + across, a + across])
+    if not poly.covers(row) or row.intersects(blocked):
+        return None
+    if any(row.intersects(LineString([a, b])) for a, b, _, _ in collision):
+        return None
+    if any(row.intersects(MultiPoint(face[:, :2]).convex_hull) for face in fence_faces):
+        return None
+    return p, t
+
+
 def bins(kit, p, t, z, key):
     """Two or three wheelie bins in a row along t."""
-    cnt = 2 + int(hfloat(key, "bn") * 2)
+    cnt = bin_count(key)
     for k in range(cnt):
-        q = p + t * (k * 0.62)
+        q = p + t * (k * BIN_PITCH_M)
         hh = 0.94 if k < 2 else 1.06
         kit.box(q, t, 0.24, 0.27, z, z + hh, PK.SWATCH["bin_dark"], top=False)
-        kit.box(q, t, 0.26, 0.29, z + hh, z + hh + 0.05, PK.SWATCH[["bin_dark", "lid_yellow", "lid_brown"][k]])
+        kit.box(q, t, *BIN_LID_HALF_M, z + hh, z + hh + 0.05, PK.SWATCH[["bin_dark", "lid_yellow", "lid_brown"][k]])
     return cnt
 
 
@@ -2214,6 +2239,7 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
             else:
                 rep["gates"] += 1
                 rep["sliding_gates"] += g["kind"] == "slide"
+        fence_faces = len(kit.V)
         hard = [q for q in (plot.get("hard"),) if q is not None and not q.is_empty]
         hard_u = shapely.unary_union(hard + [zones]).buffer(0.35) if (hard or not zones.is_empty) else Polygon()
         keepout += hard
@@ -2534,11 +2560,23 @@ def build(buf, rp, zf, surf_top, report, items=None, driveway_carriage=None, pla
         g = lay["gate"] or lay["wicket"]
         if g is not None and hfloat(key, "bins") < 0.8:
             sx = 1.0 if hfloat(key, "bins_s") < 0.5 else -1.0
-            p = g["m"] + g["t"] * (sx * (g["w"] / 2 + 2 * g["ph"] + 0.45)) - g["n"] * 0.55
-            ok = poly.buffer(-0.3).contains(Point(*p)) and poly.buffer(-0.3).contains(Point(*(p + g["t"] * sx * 1.4)))
-            if ok and not hard_u.buffer(-0.3).contains(Point(*p)):
+            t = g["t"] * sx
+            p = g["m"] + t * (g["w"] / 2 + 2 * g["ph"] + 0.45) - g["n"] * 0.55
+            inner = poly.buffer(-0.3)
+            ok = inner.contains(Point(*p)) and inner.contains(Point(*(p + t * 1.4)))
+            position = (p, t) if ok and not hard_u.buffer(-0.3).contains(Point(*p)) else None
+            if position is not None and rp.get("bin_clearance"):
+                # Repair existing rows without adding bins to previously empty yards.
+                blocked = shapely.unary_union(hard + [zones, foot])
+                faces = kit.V[:fence_faces]
+                count = bin_count(key)
+                position = bin_row_position(g, sx, count, poly, blocked, faces, col)
+                if position is None:
+                    position = bin_row_position(g, -sx, count, poly, blocked, faces, col)
+            if position is not None:
+                p, t = position
                 kit.tag = "bins"
-                rep["bins"] += bins(kit, p, g["t"] * sx, zf(p), key)
+                rep["bins"] += bins(kit, p, t, zf(p), key)
         o = kit.out()
         if o is not None:
             uv1 = kit.out_uv1()

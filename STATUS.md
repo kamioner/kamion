@@ -1699,3 +1699,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline: xUnit 340/340, sześć scenariuszy ruszania 65/65 kontroli, budżety GIS 76/76. Zweryfikowano kolejność i liczbę kolumn CSV we wszystkich próbkach oraz obejrzano trzy wykresy A/B.
 - Próba 3400 Nm na prywatnych definicjach 65/65. Pozostawiono 4000 Nm WORKING_VALUE. Na +6% energia poślizgu po poprawce wynosi 52,03 kJ dla pustego i 219,74 kJ dla 40 t.
 - Następny krok dla lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-truck-merge-s25/WYNIKI.md`. Odbiór Unity Win64 pod slotem heavy.
+
+## codex-b033-lod-s25
+
+- Audyt odbioru B-033 na f34f666c8. B-035 r2 i reguły dojść ADR 0124 są w kodzie. Zacieki tynku nadal mają UV1 wyłącznie w LOD0, a miejsce na rząd kubłów jest sprawdzane punktowo.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Włączono w C wspólne współrzędne zacieków spod attyki w LOD0 i LOD1 oraz kontrolę pełnego rzutu rzędu kubłów. Bez nowych tekstur i przebudowy kafli. Bramki GIS wraz z ADR 0124 i 0171: 88/88, regresje B-033: 2/2.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b033-lod-s25/audit.py` i oględziny obrazów offline.
+
+- Dopisek ADR 0081 dokumentuje kodowanie UV1 i pełny rzut kubłów. Shader ogranicza próbkowanie LOD1 do głębokości maski. Obejrzano archiwalne pary B-035 i B-016 dla clear i overcast. Audyt C odtwarza pierwszy przebieg dróg w pamięci, z planem zjazdów przed eksportem.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b033-lod-s25/render.py` po zapisaniu tabel z audytu.
+
+- Audyt C daje 148 elewacji z maską LOD1 i 0 dodatkowych trójkątów zabudowy. Próbna reguła pełnego rzutu dopuszczała sześć wcześniej pustych posesji, więc zachowano dotychczasową kwalifikację rzędów. Odtworzenie na zapisanych kandydatach: 13 → 12 rzędów, 31 → 29 kubłów, 2 → 0 nałożenia na dojście lub utwardzenie.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_buildings_b033.py tests/gis/test_buildings_r8.py tests/gis/test_buildings_0171.py`.
+
+- Odbiór offline gotowy. Pytest 90/90, obejrzane PNG clear/overcast i rzut AD8A. CSV obejmuje 209 stref wejść, w tym B2D9 bez dopasowania w siatce, oraz 98 stref z utwardzeniem blisko stóp stopni. Artefakty WYNIKI.md i UNITY-QA.md zawierają punkty do odbioru.
+- Następny krok dla lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25/UNITY-QA.md`. Redo dotyczy `bialystok-industrial-c`.

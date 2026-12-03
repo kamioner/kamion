@@ -77,3 +77,11 @@ kwiaty, różne balustrady, zabudowy balkonów, anteny, pranie.
   (World/Import) — zmiana to 12 linii, do przejrzenia.
 - Zacieki na tynku znikają na LOD1 (możliwy „pop” przy przełączeniu LOD); kamera `r10_hall_3` stoi pod terenem
   (błąd generatora kamer, nie zabudowy).
+
+## Dopisek B-033 (s25)
+
+Reguła `facade_rules.lod1_parapet_runoff` w C przenosi układ zacieków spod attyki płaskodachowych biur i bloków na istniejące czworokąty LOD1. UV0 nadal adresuje pasy kondygnacji atlasu. UV1 zachowuje fazę, odsunięcie i skalę spływu LOD0. Ujemny znacznik V daje attyce własną przestrzeń współrzędnych na ścianach wyższych od zakresu starszych znaczników parapetowych. Shader pomija próbkę LOD1 poza głębokością czterech metrów w przestrzeni maski. Maska gładkości atlasu stopniowo redukuje osad na stolarce w przedziale 0,15–0,30 (`WORKING_VALUE`). Pod oknami LOD1 korzysta z istniejącego lekkiego śladu w albedo atlasu.
+
+Reguła `facade_rules.bin_clearance` w C uzupełnia ADR 0124. W działkach zakwalifikowanych do ustawienia kubłów pełny rzut rzędu z pokrywami musi zmieścić się poza śladem domu, utwardzeniem, strefą drzwi, rzutem paneli i bram oraz osiami kolizji. Generator sprawdza najpierw stronę z hasza, potem drugą stronę tego samego wejścia. Gdy oba miejsca są zajęte, pomija rząd. Bramki furtki i bramy zachowują kolizje przewidziane dla ich zamkniętego położenia.
+
+Dowody offline i procedura High clear/overcast po imporcie są w `artifacts/codex-b033-lod-s25/WYNIKI.md`.
