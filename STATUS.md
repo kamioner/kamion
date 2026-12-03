@@ -1833,3 +1833,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest 96/96 (77 GIS + 19 GPU A/B), ponowny przebieg katalogu GPU 19/19. PowerShell parsuje oba skrypty i odrzuca złą parę oraz `-AndroidBlit` z `-SkipBuild`. `-ReportPython` z `wgpy.cmd` odtworzył raport danych syntetycznych. Obejrzano archiwalne pary ADR 0113 clear i overcast. APK pomiarowe trafiają do `artifacts/apk/blit/`.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b113-s25`, potem według ADR 0241 `pwsh scripts/test.ps1 -Platform EditMode -Filter Game.Tests.AndroidBlitBuildOverrideTests`. B-113 otwarte do P8, pomiaru A16 i przeglądu kadrów. Kafle do odświeżenia: brak.
+
+## codex-b113fix-s25 — B-113 po niezależnej recenzji
+- Raporty autora, recenzji i integracji po #12 oraz HANDOVER potwierdzają otwarte P1. Unity 6.3 ignoruje AndroidBlitType na Vulkanie, a bieżący wrapper buduje oba warianty z domyślną listą API.
+- Następny krok: `git diff -- game/Assets/_Project/Editor/Build scripts/gpu-ab-a16.ps1 tools/perf` po dodaniu GLES3 w buildzie, dowodu API z logcat i regresji raportu.
