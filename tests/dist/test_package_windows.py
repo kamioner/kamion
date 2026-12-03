@@ -195,6 +195,68 @@ def test_package_write_failure_and_retry(tmp_path, monkeypatch, existing, failur
         assert f"{hashlib.sha256(extra[payload]).hexdigest()}  {payload}\n" in listing
 
 
+def test_same_package_publishers_use_separate_staging(tmp_path, monkeypatch):
+    plan = pw.plan_package(make_build(tmp_path))
+    out = tmp_path / "dist"
+    extra = pw.extras(plan)
+    original_replace = Path.replace
+    zip_name = f"{plan.name}.zip"
+    lock = out / f".{plan.name}.publish-lock"
+
+    def interleave(self, destination):
+        if destination == out / zip_name:
+            assert lock.is_dir()
+            with pytest.raises(pw.PackageError, match="publication locked"):
+                pw.write_package(plan, out, {**extra, "README.txt": b"second publisher"})
+            assert set(out.iterdir()) == {lock, self.parent}
+            with zipfile.ZipFile(self) as archive:
+                assert archive.read(f"{plan.name}/README.txt") == extra["README.txt"]
+        return original_replace(self, destination)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "replace", interleave)
+        first = pw.write_package(plan, out, extra)
+
+    second = pw.write_package(plan, out, {**extra, "README.txt": b"second publisher"})
+    assert first["zipSha256"] != second["zipSha256"]
+    assert hashlib.sha256((out / zip_name).read_bytes()).hexdigest() == second["zipSha256"]
+    assert len(list(out.iterdir())) == 3
+
+
+def test_failed_rollback_retains_backup(tmp_path, monkeypatch):
+    plan = pw.plan_package(make_build(tmp_path))
+    out = tmp_path / "dist"
+    extra = pw.extras(plan)
+    pw.write_package(plan, out, extra)
+    zip_path = out / f"{plan.name}.zip"
+    old_zip = zip_path.read_bytes()
+    lock = out / f".{plan.name}.publish-lock"
+    original_replace = Path.replace
+
+    def blocked_zip(self, destination):
+        if destination == zip_path:
+            raise PermissionError("injected ZIP replacement and restore failure")
+        return original_replace(self, destination)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "replace", blocked_zip)
+        with pytest.raises(pw.PackageError, match="rollback incomplete"):
+            pw.write_package(plan, out, extra)
+    assert (lock / zip_path.name).read_bytes() == old_zip
+    assert not list(out.glob(".pack-*"))
+
+
+def test_cli_reports_publication_io_error(tmp_path, capsys):
+    build = make_build(tmp_path)
+    out = tmp_path / "dist"
+    out.mkdir()
+    collision = out / f"{zname(build)}.json"
+    collision.mkdir()
+    assert pw.main([str(build), "--out-dir", str(out)]) == 2
+    assert "cannot publish package" in capsys.readouterr().err
+    assert list(out.iterdir()) == [collision]
+
+
 def test_reproducible(tmp_path):
     b = make_build(tmp_path)
     a, c = tmp_path / "a", tmp_path / "c"

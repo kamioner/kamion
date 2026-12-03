@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raporty rundy 7 i `codex-pack12-s25` oraz bieżący paker potwierdzają otwarte B-171. Na Windows czerwone 12/12 prób z wstrzyknięciem awarii dla nowej oraz istniejącej paczki.
 - Następny krok. Wdrożyć przygotowanie ZIP, sumy i manifestu w katalogu tymczasowym oraz odtworzenie poprzednich plików po błędzie publikacji. Ponowić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k test_package_write_failure_and_retry`.
+
+## codex-b171-s25 · publikacja i ponowienie
+
+- Paker przygotowuje komplet w unikalnym katalogu, blokuje równoległą publikację pod tą samą nazwą i przywraca poprzednie pliki przy obsłużonej awarii. Dodano procedurę odzyskania w ADR 0271. Próby celowane 15/15.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

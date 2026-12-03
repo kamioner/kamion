@@ -78,6 +78,20 @@ Burst do `artifacts/win/symbols/` — zrobione w ADR 0276.
 - Walidacja: `uv run --no-project --with pytest pytest tests/dist -q` → 20 passed (6 nowych testów launcherów i
   rozwijania regionów, sztuczny folder buildu). Prawdziwego buildu Windows nie pakowano (brak w chmurze).
 
+## Uzupełnienie s25 (B-171, publikacja zestawu plików)
+
+Paker przygotowuje ZIP, sumę i manifest w unikalnym katalogu tymczasowym na woluminie docelowym. Po przygotowaniu
+kompletu blokada katalogowa `.<nazwa>.publish-lock` dopuszcza jednego publikującego pod daną nazwą. Równoległe
+wywołanie, które zastanie blokadę, kończy się kodem 2 i można je ponowić. Podczas podmiany blokada przechowuje
+poprzednie pliki przeniesione w obrębie woluminu, dzięki czemu rozmiar istniejącego ZIP-a nie zwiększa kosztu kopii.
+Po błędzie publikacji paker przywraca poprzednie pliki i sprząta pliki tymczasowe. Jeśli także przywrócenie zawiedzie,
+komunikat wskazuje katalog blokady z zachowanymi kopiami do odzyskania.
+
+Trzy publiczne ścieżki są podmieniane kolejno. Pobieranie i wysyłkę zestawu należy rozpoczynać po pomyślnym
+zakończeniu pakera. Po wymuszonym zakończeniu procesu lub błędzie przywracania lider ustala, czy publikujący
+jeszcze działa, a następnie sprawdza ZIP i oba metadane. Odzyskuje zachowane pliki z katalogu blokady lub odtwarza
+cały zestaw. Przed ponowieniem przenosi pozostałą blokadę poza katalog publikacji.
+
 ## Otwarte
 - R-P0-2 (właściciel) — bloker publicznego wydania; R-P1-3/4/5 (Unity pakiety, ElevenLabs SFX, Fab EULA) przed sprzedażą.
 - Limit rozmiaru pliku na itch.io (liczba `UNVERIFIED`), stawka Valve, warunki GOG/Epic — `UNVERIFIED`.
