@@ -1595,3 +1595,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kontrola użyć materiału: dodano wariant Putry do dwóch istniejących list pomijania spodu w audycie obwiedni i generatorze ścian terenu. Próba z dwoma specyfikacjami pomostów potwierdziła 4104/1448 trójkątów widoku/kolizji w obu wariantach.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-b022b-viaduct-s25/render_offline.py`.
+
+- Odbiór offline: 109 testów GIS, w tym cztery bramki budżetowe, farba B-021, uchwyty B-022 i berberys. Ponowna próba klasyfikacji: 18/18. Obejrzano Blender clear/overcast przed i po oraz archiwalne plansze rabaty. Niezależny visual-critic: PASS offline. Mediana luminancji spodu w próbce sRGB 8 bit: clear 9,43 → 29,36, overcast 10,43 → 34,57.
+- Następny krok dla lidera: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022b-viaduct-s25/kontrola-lidera.ps1 -Stage Before`, potem po fali 20 `git merge --no-ff codex-b022b-viaduct-s25` i ten sam skrypt z `-Stage After`. Redo: `bialystok-industrial-c` (części Putry w `1_3`, `1_4`, `2_3`, `2_4`). WYNIKI.md w katalogu dowodów zadania.
