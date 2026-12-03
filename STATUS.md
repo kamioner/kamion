@@ -1537,3 +1537,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próba montażu dała trzy Y i cztery istniejące elementy oznakowania B-022 bez zsuwania z kotwic. P-10 i P-11 pojawiły się także na wschodniej jezdni. W skrzyżowaniu dodano wspólny profil najazdu dla zewnętrznych krawężników. Lampy na wiadukcie są poza zakresem usuwania lamp regułowych.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b020b-island-s25/export_offline.py after
+
+- Krok 5. Siatki krawężników dojścia zachodniego i wschodniego mają po 2 cm w pasie przejścia, także w kolizji. Zestaw na pierwszym Y zastępuje regułowy słupek D-6 z węzła 1882953780. Dane 2024 i nowsza mozaika WMS pokazują zgodny układ przejść.
+- Następny krok: blender -b --factory-startup --threads 10 --python-exit-code 1 --python artifacts/codex-b020b-island-s25/render_offline.py

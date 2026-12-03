@@ -22,7 +22,7 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
     old_outline = Polygon([(531.5, -755.27), (534.81, -746.46), (537.68, -740.18), (538.37, -739.31),
                            (539.2, -739.08), (540.03, -739.34), (545.12, -741.89), (535.87, -759.29),
                            (531.72, -756.87), (531.42, -756.1)])
-    assert outline.intersection(section).length == pytest.approx(3.1, abs=0.3)
+    assert outline.intersection(section).length == pytest.approx(3.39, abs=0.1)
     assert outline.area < old_outline.area
 
     surface = spec["surface"]
@@ -104,6 +104,8 @@ def test_y_row_has_two_heads_per_column_and_a_single_mounted_sign_stack():
     pl.add("lamp_10m", (563, -749), 0.0, src="rule:approach")
     pl.add("lamp_10m", (580, -742), 0.0, src="rule:other-road")
     pl.add("lamp_10m", (563, -749), 0.0, z=145, src="rule:overpass")
+    pl.add("sign_post", (568, -752), 0.0, src="osm:node/1882953780")
+    pl.add("plate_D-6", (568, -752), 0.0, src="osm:node/1882953780")
     rep = gate3_landmarks.build(pl, None, {"nodes": []}, rows, (0, 0), {}, {})
     assert not rep["stale"]
     assert len(rep["lamps"]) == 3
@@ -115,6 +117,8 @@ def test_y_row_has_two_heads_per_column_and_a_single_mounted_sign_stack():
     assert np.linalg.norm(np.diff(row_xy, axis=0), axis=1) == pytest.approx([29.5, 30.2], abs=0.1)
     sign, = rep["signs"]
     assert sign["faces"] == ["D-3", "D-6"]
+    assert sign["replaces_crossing_sign_node"] == 1882953780
+    assert not any(p["src"] == "osm:node/1882953780" for p in pl.items)
     first = next(p for p in pl.items if p["src"] == "override:ec-access-y-1")
     plate = next(p for p in pl.items if p["p"] == sign["proto"])
     assert [first[k] for k in ("e", "n", "z")] == [plate[k] for k in ("e", "n", "z")]

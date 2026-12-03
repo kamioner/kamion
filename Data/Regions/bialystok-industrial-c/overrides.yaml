@@ -3063,11 +3063,12 @@ overrides:
     photo: ["commons:cm92458760"]
     mount_lamp: ec-access-y-1
     mount_offset_m: 0.0
+    replaces_crossing_sign_node: 1882953780
     travel_bearing_deg: 110
     lower_edge_m: 2.15
     parts: [{face: D-3}, {face: D-6}]
     reason: >-
-      D-3 and D-6 facing the EC approach on the first Y column per review s20-0172.
+      D-3 and D-6 facing the EC approach on the first Y column per review s20-0172, replacing the rule D-6.
       Facing and lower edge are WORKING_VALUE from the photo.
     confidence: medium
     verify: owner photo session (EC approach) - stack and mounting height

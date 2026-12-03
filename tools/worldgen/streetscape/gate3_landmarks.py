@@ -530,11 +530,17 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
             under = (zs - zg) > UNDER_DECK_M and not o.get("on_deck")
             base_z = zg if under else zs
         z = pl.add(proto, p, PP_yaw(-travel), z=base_z, src=f"override:{o['id']}")
+        replace_crossing = o.get("replaces_crossing_sign_node")
+        if replace_crossing is not None:
+            src = f"osm:node/{replace_crossing}"
+            pl.items[:] = [it for it in pl.items if not (
+                it["src"] == src and it["p"] in ("sign_post", "plate_D-6"))]
         face_confidence = {part["face"]: part["confidence"] for part in parts if "confidence" in part}
         rep["signs"].append({"id": o["id"], "proto": proto, "at": [round(float(v), 1) for v in p], "z": round(float(z), 2),
                              "faces": [part["face"] for part in _norm_parts(parts)], "top_m": round(top, 2),
                              **({"face_confidence": face_confidence} if face_confidence else {}),
                              **({"mount_lamp": o["mount_lamp"]} if lamp is not None else {}),
+                             **({"replaces_crossing_sign_node": replace_crossing} if replace_crossing is not None else {}),
                              "snapped_m": round(moved, 2), "under_deck": bool(under),
                              **({"island": isl.id} if isl is not None else {}),
                              "travel_bearing_deg": round(math.degrees(math.atan2(travel[0], travel[1])) % 360, 1),
