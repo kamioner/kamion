@@ -360,9 +360,16 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     # furniture
     has_signals = any(j.signalized for j in w.junctions) or any(o.get("kind") == G3.KIND_SIGNAL for o in overrides)
     signal_road = FU.SurfaceTop([p for p in road_parts if p.mat.startswith("road_")]) if has_signals else None
+    walk_bdot = {"bdot:" + f["id"] for f in src["bdot10k"].get("OT_SKRP_L", [])
+                 if f["props"].get("rodzaj") != "droga dla rowerów"}
+    sidewalk = FU.SurfaceTop([
+        p for p in w.buf.parts if p.mat.startswith("sidewalk_")
+        or (p.mat == "path_asphalt" and
+            (p.layer == "road" or p.src.split("#", 1)[0] in walk_bdot or ":foot#" in p.src))
+    ])
     pl = FU.Placer(zsurf, zground_col, surf=FU.SurfaceTop(w.buf.parts),
                    col=FU.SurfaceTop(w.buf.parts, collision=True), zvis=zground, road_surface=signal_road,
-                   sidewalk_surface=FU.SurfaceTop([p for p in w.buf.parts if p.mat.startswith("sidewalk_")]))
+                   sidewalk_surface=sidewalk)
     codes, boards = set(), {}
     frep = {}
     graph = json.loads((pipeline.REGIONS / rid / "roads.graph.json").read_text(encoding="utf-8"))

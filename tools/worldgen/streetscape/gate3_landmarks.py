@@ -537,6 +537,8 @@ def build(pl, net, graph, overrides, origin, boards, report, carriage=None, isla
                 surface_z, minimum = walk_z, S.SIGN_H_SIDEWALK
             else:
                 surface_z, minimum = max(base_z, surface_z), S.SIGN_H_MIN
+                if pl.zvis is not None:
+                    surface_z = max(surface_z, float(np.max(pl.zvis(*footprint.T))))
             need = surface_z + minimum - round(base_z, 3)
             if need > lower + 1e-8:
                 lower = math.ceil(need * 100) / 100  # assembly key quantizes lower edge to centimetres

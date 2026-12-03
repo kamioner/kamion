@@ -192,22 +192,31 @@ class Placer:
             p = np.array([post["e"], post["n"]])
             tx, ty = map(math.radians, post["tilt"])
             sx, cx, sy, cy = math.sin(tx), math.cos(tx), math.sin(ty), math.cos(ty)
-            rise = 0.0
+            boxes = []
             for plate, width, height, bottom in plates:
                 # Importer rotates the whole stack about the foot: Z(-tx) then X(ty) in Unity.
                 v = sign_footprint(np.zeros(2), plate["yaw"], width)
-                u = plate["z"] - post["z"] - bottom
+                u = plate["pivot_dy"] - bottom
                 e, n = np.tile(v, (2, 1)).T
                 h = np.repeat([u, u + height], len(v))
                 across = e * cx + h * sx
                 up = -e * sx + h * cx
                 along = n * cy + up * sy
                 hull = shapely.MultiPoint(p + np.column_stack((across, along))).convex_hull
-                surface = self.sidewalk_surface.max_over(np.asarray(hull.exterior.coords))
-                low = post["z"] + min(up * cy - n * sy)
-                rise = max(rise, surface + S.SIGN_H_SIDEWALK + 0.001 - low)
+                low = plate["z"] - plate["pivot_dy"] + min(up * cy - n * sy)
+                boxes.append((np.asarray(hull.exterior.coords), low))
+            direction = np.array([sx, cx * sy])
+            vertical = cx * cy
+            rise = 0.0
+            while True:
+                # The lean moves a raised plate sideways as well. Check the new projection after each rise.
+                deficit = max((self.sidewalk_surface.max_over(corners + rise * direction)
+                               + S.SIGN_H_SIDEWALK + 0.001 - (low + rise * vertical)
+                               for corners, low in boxes), default=-math.inf)
+                if deficit <= 1e-8:
+                    break
+                rise += math.ceil(1000 * deficit / vertical) / 1000
             if rise > 0:
-                rise = math.ceil(1000 * rise / (cx * cy)) / 1000
                 post["sz"] = round(post["sz"] + rise, 3)
                 for plate, *_ in plates:
                     plate["z"] = round(plate["z"] + rise, 3)
