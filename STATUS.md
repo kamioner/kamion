@@ -1978,3 +1978,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zaimplementowano sprawdzenie końca okna, numerów klatek i niewyjaśnionej przerwy czasowej z uwzględnieniem udokumentowanego ładowania scen. Testy PC oraz wznowienia pomiaru 83/83. Wymagania i oba wiersze backlogu zaktualizowano.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawienie dowodów przed i po.
+
+## codex-b224-s25 · odbiór i przekazanie
+
+- Budżety GIS 77/77. Zweryfikowano 38 plików dowodowych w worktree i w katalogu wspólnym. Obejrzano oba PNG z pokryciem okna, a WYNIKI.md zawiera liczby, wnioski i zakres odbioru. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b224-s25`, a po integracji `pwsh scripts/pc-metrics.ps1 -Exe <ścieżka-do-Kamion.exe> -Scene knyszyn-w -Tier High -Fps 60 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 90 -Class zalecany`.
