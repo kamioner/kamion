@@ -15,7 +15,7 @@ namespace Game.UI.CabDisplays
     public sealed class CabDisplaySource
     {
         // ---- trip computer constants (no fuel model in the solver; display-side estimate) ----
-        // Fuel flow: FuelFlowModel (BSFC map over load, idle floor); coolant: CoolantModel (first-order warm-up); clock: GameClock.
+        // Fuel flow: solver fuel cut and FuelFlowModel (BSFC map over load, idle floor); coolant: CoolantModel; clock: GameClock.
         // All WORKING_VALUE, documented in Game.Controls.CabInstrumentModels.
         /// <summary>Diesel exhaust fluid (AUS 32, ISO 22241) dosing as a share of fuel volume. WORKING_VALUE (SCR Euro VI, typical 3-6 %).</summary>
         public const double ScrFluidShare = 0.045;
@@ -102,7 +102,8 @@ namespace Game.UI.CabDisplays
                 {
                     double powerKw = Math.Max(0, model.EngineTorque * model.Engine.Omega) / 1000.0;
                     load = model.EngineTorque / Math.Max(1.0, PeakTorque(model.Engine.Def));
-                    litres = FuelFlowModel.LitresPerHour(powerKw, load) * dt / 3600.0;
+                    if (!model.Engine.FuelCutActive)
+                        litres = FuelFlowModel.LitresPerHour(powerKw, load) * dt / 3600.0;
                 }
                 CoolantC = CoolantModel.Step(CoolantC, dt, !model.Engine.Stalled, load, OutsideTempC);
                 FuelLitres = Math.Max(0, FuelLitres - litres);

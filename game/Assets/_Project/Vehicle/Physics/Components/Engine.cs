@@ -14,11 +14,15 @@ namespace Game.Vehicle.Physics
         public double Boost;          // 0..1 boost state (turbo lag)
         public double LastTorque;     // net indicated torque applied this substep [N m]
         public double LastLoad;       // effective fuel demand 0..1
+        /// <summary>Fuel was cut in the last solver substep (engine brake or zero demand above idle).</summary>
+        public bool FuelCutActive { get; private set; }
         public bool Stalled;
         /// <summary>Engine brake activation state 0..1 and the retarding torque it adds beyond the motoring drag [N m].</summary>
         public double EngineBrakeState;
         public double EngineBrakeTorque;
 
+        // WORKING_VALUE: retain the idle estimate within 100 rpm above the idle governor setpoint.
+        const double OverrunIdleMarginRpm = 100;
         readonly double _idleOmega, _govStart, _maxOmega, _stallOmega;
 
         public Engine(EngineDefinition def)
@@ -85,6 +89,7 @@ namespace Game.Vehicle.Physics
             EngineBrakeTorque = 0;
             if (Stalled)
             {
+                FuelCutActive = false;
                 LastLoad = 0;
                 LastTorque = Omega > 0 ? -DragTorque(Omega) : 0;
                 return LastTorque;
@@ -112,7 +117,8 @@ namespace Game.Vehicle.Physics
             if (Omega >= _maxOmega) effLoad = 0;
 
             double retard = drag;
-            if (EngineBrakeState > 0 && effLoad < 0.02 && (targetOmega <= 0 || SyncBrakeActive))
+            bool engineBrakeCut = EngineBrakeState > 0 && effLoad < 0.02 && (targetOmega <= 0 || SyncBrakeActive);
+            if (engineBrakeCut)
             {
                 // Fuel cut while the engine brake is active (also above a rev-matching target: AMT up-shift sync, ADR 0134).
                 double total = EngineBrakeTotal(Omega);
@@ -121,6 +127,8 @@ namespace Game.Vehicle.Physics
                 effLoad = 0;
             }
 
+            FuelCutActive = engineBrakeCut ||
+                (effLoad == 0 && Omega > _idleOmega + OverrunIdleMarginRpm * MathUtil.RpmToRadS);
             LastLoad = effLoad;
             LastTorque = full * effLoad - retard;
             return LastTorque;
@@ -136,6 +144,7 @@ namespace Game.Vehicle.Physics
         public void Restart()
         {
             Stalled = false;
+            FuelCutActive = false;
             if (Omega < _idleOmega) Omega = _idleOmega;
         }
     }

@@ -24,6 +24,8 @@
     <!-- PC pad / keyboard chain (ADR 0264) for the input-feel evidence (drive-feel-s24): same sources as Unity. -->
     <Compile Include="../../../game/Assets/_Project/Input/PadKeyboardFeel.cs;../../../game/Assets/_Project/Input/PadSteeringMath.cs;../../../game/Assets/_Project/Input/PadSteerFilter.cs;../../../game/Assets/_Project/Input/KeyboardAxisRamp.cs;../../../game/Assets/_Project/Input/InputBindingsStore.cs" LinkBase="Controls" />
     <Compile Include="../../../game/Assets/_Project/Core/Settings/UserJson.cs" LinkBase="Controls" />
+    <Compile Include="../../../game/Assets/_Project/Input/CabInstrumentModels.cs" LinkBase="Controls" />
+    <Compile Include="../../../game/Assets/_Project/UI/CabDisplays/CabDisplaySource.cs;../../../game/Assets/_Project/UI/CabDisplays/CabDisplayState.cs;../../../game/Assets/_Project/UI/CabDisplays/SolarClock.cs" LinkBase="CabDisplays" />
     <Compile Include="*.cs" />
   </ItemGroup>
 
