@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `0d7d0e871`. Przejrzano backlog, HANDOVER, raporty i testy. Istnieją próby zmiany presetu, północy oraz czasu pozostałego na trasie. Brak dowodu dla granicy 1/2 min i godziny przyjazdu po dłuższej jeździe.
 - Następny krok. `dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~GameClockEtaTests` po dodaniu próby korzystającej z kodu zegara i formatowania ETA.
+
+## codex-b168-s25 · próba .NET
+
+- Osiem prób granicy i ETA przeszło. Po 45 min 30 s symulacji skok o 1 min kotwicy daje 0 min zmiany wyświetlanej, a o 2 min daje cofnięcie zegara i godziny przyjazdu o 43 min lub 47 min. Obie ścieżki NavLayout korzystają z tego samego formatowania w TextBuffer.
+- Następny krok. `dotnet test tools/physics-runner/Tests/Tests.csproj --logger 'console;verbosity=detailed'` oraz zapis PNG ze zmierzonych par przed i po zmianie kotwicy.

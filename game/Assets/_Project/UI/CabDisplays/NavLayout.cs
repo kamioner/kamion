@@ -202,8 +202,7 @@ namespace Game.UI.CabDisplays
                 // ADR 0302: the tracker's ETA (OSM limits + truck profile, NavEta) - the same number as the full map;
                 // the planner's cost share only until the first ETA sample
                 float remS = g.RemainingSeconds > 0f ? g.RemainingSeconds : path.CostSeconds * frac;
-                int eta = s.ClockMinutes + Mathf.CeilToInt(remS / 60f);
-                m_B.Clear().Append(T.Arrive).Append(' ').AppendClock(eta);
+                m_B.Clear().Append(T.Arrive).Append(' ').AppendArrivalClock(s.ClockMinutes, remS / 60f);
                 d.Text(m_B, 470f, by - 2f, 32f, pal.BarSub);
                 string dest = Live.NameOf(path.DestinationName);
                 if (dest.Length > 0) d.Text(Abbreviate(dest), Width - 30f, by - 2f, 30f, pal.BarSub, DisplayCanvas.Align.Right);
@@ -511,8 +510,7 @@ namespace Game.UI.CabDisplays
             AppendDistance(m_B, remainingM);
             d.Text(m_B, 220f, by, 44f, pal.BarText);
             // Arrival: remaining distance at the route's speed limits would need a speed profile; urban average 30 km/h. WORKING_VALUE.
-            int eta = s.ClockMinutes + Mathf.CeilToInt(remainingM / 1000f / 30f * 60f);
-            m_B.Clear().Append(T.Arrive).Append(' ').AppendClock(eta);
+            m_B.Clear().Append(T.Arrive).Append(' ').AppendArrivalClock(s.ClockMinutes, remainingM / 1000f / 30f * 60f);
             d.Text(m_B, 470f, by - 2f, 32f, pal.BarSub);
             ushort last = LastName(m_Map);
             string dest = last < m_Map.Names.Length ? m_Map.Names[last] : "";
