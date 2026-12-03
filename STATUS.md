@@ -1933,3 +1933,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano `doctor.ps1 -Offline` i sondę przez `wgpy.cmd`. Rzeczywisty wrapper OK, 6/6 regresji na atrapach. Uzupełniono oba wiersze B-203 w backlogu.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b203-s25 · przekazanie
+
+- Odbiór offline zaliczony. 6/6 regresji na atrapach, rzeczywisty wrapper OK, budżety GIS 77/77 bez pominięć. Raport i obejrzane PNG przed/po w `artifacts/codex-b203-s25/`. Kafle do odświeżenia: 0. Kontrola Unity nie dotyczy skryptu.
+- Następny krok lidera po publikacji #12. `git diff e02541328..codex-b203-s25`, a po integracji `pwsh -NoProfile -File scripts/doctor.ps1 -Offline`.
