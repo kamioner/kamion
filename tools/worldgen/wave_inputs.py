@@ -17,7 +17,7 @@ def rows(path):
 
 def verify_cache_file(path, record, file_hashes):
     info = path.stat()
-    # Recheck if the source was replaced or edited during this preflight.
+    # Metadata can detect some edits within a stage. Start each stage with a fresh cache.
     fingerprint = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
     cached_fingerprint, digest = file_hashes.get(path, (None, None))
     if cached_fingerprint != fingerprint:
@@ -27,7 +27,7 @@ def verify_cache_file(path, record, file_hashes):
         raise ValueError(f"Niezgodny cache: {record['local_path']}")
 
 
-def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True, *, file_hashes=None):
+def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
     if __package__:
         from .regions import source_pins
     else:
@@ -37,8 +37,7 @@ def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True, *, fi
     sheets = rows(plan / "arkusze.csv")
     counties = rows(plan / "paczki-powiatowe.csv")
     expected = {}
-    if file_hashes is None:
-        file_hashes = {}
+    file_hashes = {}
 
     def verify(record):
         verify_cache_file(root / record["local_path"], record, file_hashes)

@@ -76,6 +76,7 @@ def test_inputs_overlap(tmp_path, monkeypatch, conflict):
     monkeypatch.setattr(wave, "MANIFESTS", manifests)
     monkeypatch.setattr(wave.powiaty, "powiaty_for_bbox", lambda _: ["2061"])
     monkeypatch.setattr(wave.fetch_osm, "cached_pbf", lambda: tmp_path / "unused.pbf")
+
     def restrictions(_):
         if conflict != "in_place":
             return
@@ -142,8 +143,8 @@ def test_inputs_overlap(tmp_path, monkeypatch, conflict):
             print(f"{index.name}: {hashlib.sha256(index.read_bytes()).hexdigest()}")
     print(f"{conflict or 'compatible'}: {opens.total()} opens, {bytes_read.total()} bytes; "
           f"{dict(opens)}, {dict(bytes_read)}")
-    assert opens == {path.name: 1 for path in payloads}
-    assert bytes_read == {path.name: size for path, size in payloads.items()}
+    assert opens == {path.name: 1 for path in payloads} | {"bdot.zip": 2}
+    assert bytes_read == {path.name: size for path, size in payloads.items()} | {"bdot.zip": 2 * package["size_bytes"]}
 
 
 @pytest.fixture

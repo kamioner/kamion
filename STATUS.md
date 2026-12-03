@@ -1951,3 +1951,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Windows: po nadpisaniu 4096 B w miejscu i przywróceniu mtime pięć pól odcisku pozostało identycznych, choć zmienił się SHA-256. `inputs --write` nie zgłosił błędu (1 FAIL, 3 PASS). Przy zgodnych wejściach 5 otwarć i 7936 B, zapisano trzy skróty indeksów.
 - Następny krok po ograniczeniu cache do jednego etapu. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_wave_preflight.py -k overlap --basetemp artifacts/codex-b199fix-s25/tmp-after`.
+
+## codex-b199fix-s25 · poprawka i testy
+
+- Cache SHA-256 jest lokalny dla każdego etapu. Po nadpisaniu paczki preflight odrzuca ją przed publikacją (3 → 0 indeksów). Dla zgodnych wejść SHA-256 indeksów zgodne 3/3, a kosztem kontroli jest 5 → 6 otwarć i 7936 → 12 032 B. Pytest 93/93, w tym 77/77 testów budżetowych. Obejrzano PNG obu prób.
+- Następny krok. Sprawdzić na bazie dodatkowy błąd `test_terrain_fallback_supplies_only_missing_nodes` z `tests/gis/test_wave_offline.py` i zapisać `artifacts/codex-b199fix-s25/WYNIKI.md`.

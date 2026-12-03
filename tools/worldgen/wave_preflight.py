@@ -70,11 +70,10 @@ def dependencies(stages, anchors, *, sources_only=False):
             anchor_files(tile, verify=True)
 
 
-def counties(tiles, *, file_hashes=None):
+def counties(tiles):
     errors = []
     checked = set()
-    if file_hashes is None:
-        file_hashes = {}
+    file_hashes = {}
     for tile in tiles:
         data = yaml.safe_load((REGIONS / tile / "region.yaml").read_text(encoding="utf-8"))
         origin = data["origin"]
@@ -205,10 +204,9 @@ def main():
     if args.action == "inputs":
         if fetch_osm.cached_pbf() is None:
             raise ValueError("Brak lokalnego PBF z SHA zgodnym z manifestem")
-        file_hashes = {}
-        counties(args.tiles, file_hashes=file_hashes)
+        counties(args.tiles)
         restrictions(args.tiles)
-        regional_inputs(ROOT, args.plan, args.write, args.tiles, check_indexes=args.write, file_hashes=file_hashes)
+        regional_inputs(ROOT, args.plan, args.write, args.tiles, check_indexes=args.write)
     elif args.action == "counties":
         counties(args.tiles)
     elif args.action == "dependencies":
