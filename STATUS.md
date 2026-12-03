@@ -1908,3 +1908,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Uzupełniono oba wiersze B-178. WYNIKI.md i obejrzane wykresy PNG przed/po są w `artifacts/codex-b178-s25/`. Graf ma 81 całkowitych kotwic poziomych. Kafle do odświeżenia z powodu B-178: brak.
 - Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b178-s25` i kontrola istniejącego szwu. `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.WorldStreamingPlayModeTests.Dk65_03_To_04_RouteAutopilot_LoadsTheNeighbourAdditively`.
+
+## codex-review-held3-s25 · zakres
+
+- Ustalono referencje 17 gałęzi i bazę main. HANDOVER i raporty opisują zadania autorów oraz wcześniejsze rundy recenzji. Katalog tej rundy zawierał wyłącznie pliki uruchomienia zlecenia.
+- Następny krok. `git diff main...codex-b174-s25 -- game` i analogiczna kontrola pozostałych 16 diffów według refs.txt.
