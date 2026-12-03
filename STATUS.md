@@ -1644,3 +1644,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - xUnit Release 340/340, bez pominiętych. Cztery wskazane bramki budżetowe GIS 76/76 przez wgpy.cmd.
 - Następny krok: `dotnet run -c Release --no-build --project tools/physics-runner/Runner -- --no-multi --out artifacts/codex-b077c-merge-s25/runner`.
+
+- Pełny przebieg scenariuszy physics-runner: 161/161, 999 kontroli, w tym B-077, B-071, B-074 i B-080.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b077c-merge-s25/sprawdz-csv.py` i zapis WYNIKI.md.
