@@ -35,11 +35,12 @@ namespace UnityEngine.InputSystem.LowLevel
     // Copies of the real event pointer share its handled state.
     public sealed class InputEventPtr
     {
-        public readonly IReadOnlyDictionary<string, float> Values;
+        public readonly string Path;
+        public readonly float Value;
         public bool handled;
         readonly Type eventType;
-        public InputEventPtr(IReadOnlyDictionary<string, float> values, Type eventType) =>
-            (Values, this.eventType) = (values, eventType);
+        public InputEventPtr(string path, float value, Type eventType) =>
+            (Path, Value, this.eventType) = (path, value, eventType);
         public bool IsA<T>() => eventType == typeof(T);
     }
 }
@@ -67,11 +68,8 @@ namespace UnityEngine.InputSystem
             if (input.IsA<StateEvent>()) pressedKeys.Clear();
             else if (!input.IsA<DeltaStateEvent>()) return;
 
-            foreach (var (path, value) in input.Values)
-            {
-                if (value > 0f) pressedKeys.Add(path);
-                else pressedKeys.Remove(path);
-            }
+            if (input.Value > 0f) pressedKeys.Add(input.Path);
+            else pressedKeys.Remove(input.Path);
         }
     }
 
@@ -83,7 +81,9 @@ namespace UnityEngine.InputSystem
         public bool ReadValueFromEvent(InputEventPtr input, out float value)
         {
             if (!input.IsA<StateEvent>() && !input.IsA<DeltaStateEvent>()) throw new ArgumentException();
-            return input.Values.TryGetValue(Path, out value) || input.IsA<StateEvent>();
+            bool included = input.Path == Path;
+            value = included ? input.Value : 0f;
+            return included || input.IsA<StateEvent>();
         }
     }
 
@@ -109,11 +109,9 @@ namespace UnityEngine.InputSystem
             onDeviceChange?.Invoke(pad, InputDeviceChange.Disconnected);
         }
 
-        public static InputEventPtr Send(InputDevice device, string path, float value = 1f, Type eventType = null) =>
-            Dispatch(device, new InputEventPtr(new Dictionary<string, float> { [path] = value }, eventType ?? typeof(StateEvent)));
-
-        static InputEventPtr Dispatch(InputDevice device, InputEventPtr input)
+        public static InputEventPtr Send(InputDevice device, string path, float value = 1f, Type eventType = null)
         {
+            var input = new InputEventPtr(path, value, eventType ?? typeof(StateEvent));
             onEvent?.Invoke(input, device);
             if (!input.handled && device is Keyboard keyboard) keyboard.Apply(input);
             return input;
@@ -229,18 +227,15 @@ namespace UnityEngine.InputSystem
 
             void OnEvent(InputEventPtr input, InputDevice device)
             {
-                if (!Started || input.handled) return;
+                if (!Started || input.handled || input.Value <= 0f) return;
                 if (!input.IsA<StateEvent>() && !input.IsA<DeltaStateEvent>()) return;
-                if (input.Values.TryGetValue(cancelPath, out float value) && value > 0f)
+                if (input.Path == cancelPath)
                 {
                     input.handled = true;
                     Cancel();
-                    return;
                 }
-
-                foreach (var (path, magnitude) in input.Values)
-                    if (magnitude > 0f && path != excluded && path.StartsWith(matching, StringComparison.Ordinal))
-                        selectedControl = new InputControl(path, device);
+                else if (input.Path != excluded && input.Path.StartsWith(matching, StringComparison.Ordinal))
+                    selectedControl = new InputControl(input.Path, device);
             }
 
             public void Complete()

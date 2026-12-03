@@ -1928,3 +1928,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runner .NET z obsługą pełnego stanu klawiatury odtwarza błąd. Wynik 7/9. Anulowanie przywraca mapę i zgłasza jeden wynik bez zapisu, ale delta Backspace ginie, a pełna próbka pozostawia K wciśnięty. Log `artifacts/codex-b189fix-s25/przed.txt`.
 - Następny krok po przepuszczeniu zdarzenia. `dotnet run --project tests/rebinding/RebindingTests.csproj`
+
+## codex-b189fix-s25 · poprawka i testy
+
+- Anulowanie Backspace na karcie Pad przepuszcza próbkę klawiatury. Runner 9/9. K przechodzi ze stanu wciśniętego do zwolnionego, z jednym anulowaniem, zerem zapisów i przywróconą mapą. Dodano próbę EditMode na `KeyboardState`, jej wykonanie czeka na lidera.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
