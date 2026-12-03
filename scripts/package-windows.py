@@ -15,8 +15,8 @@ recomputed here and must match build-id.json from the build (else exit 2: Kamion
 without build-id.json (before ADR 0276) gets one generated here.
 
 The zip is reproducible for identical input: sorted entries, fixed timestamp, fixed permissions.
-Stdlib only (Python >= 3.10). Exit codes: 0 ok, 2 bad input (missing exe/data, dev or dirty build without the
-allow flag), 3 --release and a licence blocker is still open.
+Stdlib only (Python >= 3.10). Exit codes: 0 ok, 2 bad input or publication failure, 3 --release and a licence
+blocker is still open.
 
 What does NOT ship (Unity names its debug output so that it says so itself; see docs/12_DYSTRYBUCJA_PC.md §2):
   *_BurstDebugInformation_DoNotShip/, *_BackUpThisFolder_ButDontShipItWithYourGame/, *.pdb, plus the build
@@ -39,6 +39,7 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 import zipfile
 from dataclasses import dataclass, field
 from datetime import date
@@ -118,6 +119,10 @@ class PackageError(Exception):
     def __init__(self, msg: str, code: int = 2):
         super().__init__(msg)
         self.code = code
+
+
+class PackageRecoveryError(PackageError):
+    """Keep the staging directory and publication lock for manual recovery."""
 
 
 def is_excluded_dir(name: str) -> bool:
@@ -489,14 +494,11 @@ def _zinfo(arcname: str, size: int) -> zipfile.ZipInfo:
     return zi
 
 
-def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compresslevel: int = 6) -> dict:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    zip_path = out_dir / f"{plan.name}.zip"
-    tmp = zip_path.with_suffix(".zip.part")
+def _stage_package(plan: Plan, zip_path: Path, extra: dict[str, bytes], compresslevel: int) -> dict:
     root = plan.name
     sums: list[tuple[str, str]] = []
     entries: list[dict] = []
-    with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=compresslevel, allowZip64=True) as zf:
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=compresslevel, allowZip64=True) as zf:
         items: list[tuple[str, Path | bytes]] = [(rel.as_posix(), plan.build_dir / rel) for rel in plan.files]
         items += list(extra.items())
         for arc, src in sorted(items, key=lambda t: t[0]):
@@ -517,17 +519,86 @@ def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compressle
             entries.append({"path": arc, "bytes": size, "sha256": digest})
         listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("ascii", "backslashreplace")
         zf.writestr(_zinfo(f"{root}/SHA256SUMS.txt", len(listing)), listing)
-    shutil.move(tmp, zip_path)
     zip_sha = _sha256_file(zip_path)
-    (out_dir / f"{zip_path.name}.sha256").write_text(f"{zip_sha}  {zip_path.name}\n", encoding="ascii", newline="\n")
-    manifest = {
+    zip_path.with_suffix(".zip.sha256").write_text(f"{zip_sha}  {zip_path.name}\n", encoding="ascii", newline="\n")
+    return {
         "name": plan.name, "version": plan.version, "sha": plan.sha, "contentHash": plan.content, "dirty": plan.dirty,
         "low": plan.low, "regions": plan.regions, "development": plan.dev, "zip": zip_path.name, "zipSha256": zip_sha, "zipBytes": zip_path.stat().st_size,
         "files": len(entries), "payloadBytes": sum(e["bytes"] for e in entries),
         "excluded": plan.excluded, "warnings": plan.warnings, "entries": entries,
     }
-    (out_dir / f"{plan.name}.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    return manifest
+
+
+def _publish_package(staged: tuple[Path, ...], out_dir: Path, lock: Path, backups: Path) -> None:
+    """Serialize writers for this name and keep the previous files until every replacement succeeds."""
+    try:
+        lock.mkdir()
+    except FileExistsError as e:
+        raise PackageError(f"package publication locked: {lock}; retry after the current publisher finishes") from e
+
+    keep_backups = False
+    try:
+        for source in staged:
+            target = out_dir / source.name
+            backup = backups / target.name
+            if target.is_dir():
+                raise IsADirectoryError(f"package output is a directory: {target}")
+            try:
+                target.replace(backup)
+            except FileNotFoundError:
+                pass  # First publication or a missing file from an older package.
+            source.replace(target)
+    except BaseException:
+        keep_backups = True
+        rollback_errors = []
+        for source in reversed(staged):
+            target = out_dir / source.name
+            try:
+                try:
+                    (backups / target.name).replace(target)
+                except FileNotFoundError:
+                    if not source.exists():  # The staged file moved into place without a predecessor.
+                        target.unlink()
+            except OSError as e:
+                rollback_errors.append(str(e))
+        if rollback_errors:
+            raise PackageRecoveryError(
+                f"package rollback incomplete; recovery directory {backups} (lock retained at {lock}): "
+                + "; ".join(rollback_errors)
+            )
+        keep_backups = False
+        raise
+    finally:
+        if not keep_backups:
+            try:
+                lock.rmdir()
+            except OSError as e:
+                print(f"WARNING: cannot release publication lock {lock}: {e}", file=sys.stderr)
+
+
+def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compresslevel: int = 6) -> dict:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=".pack-", dir=out_dir))
+    keep_stage = False
+    try:
+        zip_path = stage / f"{plan.name}.zip"
+        manifest_path = stage / f"{plan.name}.json"
+        manifest = _stage_package(plan, zip_path, extra, compresslevel)
+        manifest_path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        backups = stage / "previous"
+        backups.mkdir()
+        _publish_package((zip_path, zip_path.with_suffix(".zip.sha256"), manifest_path),
+                         out_dir, out_dir / f".{plan.name}.publish-lock", backups)
+        return manifest
+    except PackageRecoveryError:
+        keep_stage = True
+        raise
+    finally:
+        if not keep_stage:
+            try:
+                shutil.rmtree(stage)
+            except OSError as e:
+                print(f"WARNING: cannot clean package staging directory {stage}: {e}", file=sys.stderr)
 
 
 def extras(plan: Plan, notices: str | None = None) -> dict[str, bytes]:
@@ -600,7 +671,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  WARNING {w}")
         if a.dry_run:
             return 0
-        m = write_package(plan, a.out_dir, ex, a.compresslevel)
+        try:
+            m = write_package(plan, a.out_dir, ex, a.compresslevel)
+        except OSError as e:
+            raise PackageError(f"cannot publish package in {a.out_dir}: {e}") from e
         print(f"ZIP    {a.out_dir / m['zip']}  {m['zipBytes'] / 2**20:,.1f} MB, {m['files']} files")
         print(f"SHA256 {m['zipSha256']}")
         return 0

@@ -126,6 +126,203 @@ def test_sha256_sidecar_and_sums(tmp_path):
     assert "UnityPlayer.pdb" in manifest["excluded"]
 
 
+@pytest.mark.parametrize("existing", [False, True], ids=["fresh", "replace"])
+@pytest.mark.parametrize("failure", ["zip-write", "sum-write", "manifest-write",
+                                    "zip-publish", "sum-publish", "manifest-publish"])
+def test_package_write_failure_and_retry(tmp_path, monkeypatch, existing, failure):
+    build = make_build(tmp_path)
+    plan = pw.plan_package(build)
+    out = tmp_path / "dist"
+    out.mkdir()
+    extra = pw.extras(plan)
+    payload = "README.txt"
+    if existing:
+        pw.write_package(plan, out, {**extra, payload: b"old payload"})
+    before = {path.name: path.read_bytes() for path in out.iterdir()}
+    extra[payload] = b"new payload"
+
+    zip_name = f"{plan.name}.zip"
+    target_names = {"zip": zip_name, "sum": f"{zip_name}.sha256", "manifest": f"{plan.name}.json"}
+    kind, phase = failure.split("-")
+    target = target_names[kind]
+    original_writestr = zipfile.ZipFile.writestr
+    original_write_text = Path.write_text
+    original_replace = Path.replace
+    publish_failed = False
+
+    def fail_zip(self, entry, data, *args, **kwargs):
+        original_writestr(self, entry, data, *args, **kwargs)
+        if entry.filename == f"{plan.name}/{payload}":
+            raise OSError("injected ZIP write failure")
+
+    def fail_metadata(self, data, *args, **kwargs):
+        if self.name == target:
+            original_write_text(self, data[:7], *args, **kwargs)
+            raise OSError("injected metadata write failure")
+        return original_write_text(self, data, *args, **kwargs)
+
+    def fail_publish(self, destination):
+        nonlocal publish_failed
+        if destination == out / target and not publish_failed:
+            publish_failed = True
+            raise OSError("injected publish failure")
+        return original_replace(self, destination)
+
+    with monkeypatch.context() as patch:
+        if phase == "publish":
+            patch.setattr(Path, "replace", fail_publish)
+        elif kind == "zip":
+            patch.setattr(zipfile.ZipFile, "writestr", fail_zip)
+        else:
+            patch.setattr(Path, "write_text", fail_metadata)
+        with pytest.raises(OSError, match="injected"):
+            pw.write_package(plan, out, extra)
+
+    assert sorted(path.name for path in out.iterdir()) == sorted(before)
+    assert {path.name: path.read_bytes() for path in out.iterdir()} == before
+
+    manifest = pw.write_package(plan, out, extra)
+    assert sorted(path.name for path in out.iterdir()) == sorted(target_names.values())
+    zip_path = out / zip_name
+    digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+    assert (out / target_names["sum"]).read_text(encoding="ascii") == f"{digest}  {zip_name}\n"
+    assert json.loads((out / target_names["manifest"]).read_text(encoding="utf-8")) == manifest
+    assert (manifest["zipSha256"], manifest["zipBytes"]) == (digest, zip_path.stat().st_size)
+    with zipfile.ZipFile(zip_path) as archive:
+        assert archive.testzip() is None
+        assert archive.read(f"{plan.name}/{payload}") == extra[payload]
+        listing = archive.read(f"{plan.name}/SHA256SUMS.txt").decode("ascii")
+        assert f"{hashlib.sha256(extra[payload]).hexdigest()}  {payload}\n" in listing
+
+
+def test_same_package_publishers_use_separate_staging(tmp_path, monkeypatch):
+    plan = pw.plan_package(make_build(tmp_path))
+    out = tmp_path / "dist"
+    extra = pw.extras(plan)
+    original_replace = Path.replace
+    zip_name = f"{plan.name}.zip"
+    lock = out / f".{plan.name}.publish-lock"
+
+    def interleave(self, destination):
+        if destination == out / zip_name:
+            assert lock.is_dir()
+            with pytest.raises(pw.PackageError, match="publication locked"):
+                pw.write_package(plan, out, {**extra, "README.txt": b"second publisher"})
+            assert set(out.iterdir()) == {lock, self.parent}
+            with zipfile.ZipFile(self) as archive:
+                assert archive.read(f"{plan.name}/README.txt") == extra["README.txt"]
+        return original_replace(self, destination)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "replace", interleave)
+        first = pw.write_package(plan, out, extra)
+
+    second = pw.write_package(plan, out, {**extra, "README.txt": b"second publisher"})
+    assert first["zipSha256"] != second["zipSha256"]
+    assert hashlib.sha256((out / zip_name).read_bytes()).hexdigest() == second["zipSha256"]
+    assert len(list(out.iterdir())) == 3
+
+
+def test_failed_rollback_retains_backup(tmp_path, monkeypatch):
+    plan = pw.plan_package(make_build(tmp_path))
+    out = tmp_path / "dist"
+    extra = pw.extras(plan)
+    pw.write_package(plan, out, extra)
+    zip_path = out / f"{plan.name}.zip"
+    old_zip = zip_path.read_bytes()
+    lock = out / f".{plan.name}.publish-lock"
+    original_replace = Path.replace
+
+    def blocked_zip(self, destination):
+        if destination == zip_path:
+            raise PermissionError("injected ZIP replacement and restore failure")
+        return original_replace(self, destination)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "replace", blocked_zip)
+        with pytest.raises(pw.PackageError, match="rollback incomplete") as error:
+            pw.write_package(plan, out, extra)
+    stage, = out.glob(".pack-*")
+    backups = stage / "previous"
+    assert str(backups) in str(error.value)
+    assert str(lock) in str(error.value)
+    assert (backups / zip_path.name).read_bytes() == old_zip
+    with pytest.raises(pw.PackageError, match="publication locked"):
+        pw.write_package(plan, out, extra)
+    assert list(out.glob(".pack-*")) == [stage]
+
+
+def test_cli_reports_publication_io_error(tmp_path, capsys):
+    build = make_build(tmp_path)
+    out = tmp_path / "dist"
+    out.mkdir()
+    collision = out / f"{zname(build)}.json"
+    collision.mkdir()
+    assert pw.main([str(build), "--out-dir", str(out)]) == 2
+    assert "cannot publish package" in capsys.readouterr().err
+    assert list(out.iterdir()) == [collision]
+
+
+@pytest.mark.parametrize("rollback", [False, True], ids=["published", "rolled-back"])
+def test_cleanup_failure_preserves_result_and_allows_retry(tmp_path, monkeypatch, capsys, rollback):
+    build = make_build(tmp_path)
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    assert pw.main(args) == 0
+    before = {path.name: path.read_bytes() for path in out.iterdir()}
+    capsys.readouterr()
+
+    original_extras = pw.extras
+    original_replace = Path.replace
+    original_rmtree = shutil.rmtree
+    manifest_path = out / f"{zname(build)}.json"
+    lock = out / f".{zname(build)}.publish-lock"
+    fail_promotion = rollback
+    blocked_cleanup = []
+
+    def replace(self, destination):
+        nonlocal fail_promotion
+        if destination == manifest_path and fail_promotion:
+            fail_promotion = False
+            raise OSError("injected manifest promotion failure")
+        return original_replace(self, destination)
+
+    def rmtree(path, *args, **kwargs):
+        path = Path(path)
+        if path.parent == out and (path == lock or path.name.startswith(".pack-")) and not blocked_cleanup:
+            blocked_cleanup.append(path)
+            raise PermissionError("injected cleanup failure")
+        return original_rmtree(path, *args, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(pw, "extras", lambda *args: {**original_extras(*args), "README.txt": b"new payload"})
+        patch.setattr(Path, "replace", replace)
+        patch.setattr(shutil, "rmtree", rmtree)
+        result = pw.main(args)
+        messages = capsys.readouterr()
+        after = {name: (out / name).read_bytes() for name in before}
+        assert result == (2 if rollback else 0)
+        assert sum(after[name] != before[name] for name in before) == (0 if rollback else 3)
+        assert "WARNING" in messages.err and "injected cleanup failure" in messages.err
+        if rollback:
+            assert "ERROR:" in messages.err and "injected manifest promotion failure" in messages.err
+        else:
+            assert "ERROR:" not in messages.err
+        assert len(blocked_cleanup) == 1 and blocked_cleanup[0].is_dir()
+        assert not lock.exists()
+        assert pw.main(args) == 0
+
+    assert not lock.exists()
+    assert set(out.iterdir()) == {blocked_cleanup[0], *(out / name for name in before)}
+    zip_path = manifest_path.with_suffix(".zip")
+    digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+    assert zip_path.with_suffix(".zip.sha256").read_text(encoding="ascii") == f"{digest}  {zip_path.name}\n"
+    assert json.loads(manifest_path.read_text(encoding="utf-8"))["zipSha256"] == digest
+    with zipfile.ZipFile(zip_path) as archive:
+        assert archive.testzip() is None
+        assert archive.read(f"{zname(build)}/README.txt") == b"new payload"
+
+
 def test_reproducible(tmp_path):
     b = make_build(tmp_path)
     a, c = tmp_path / "a", tmp_path / "c"
