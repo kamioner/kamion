@@ -1432,3 +1432,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b077-curb-s25 · telemetria
 - Dodano rejestrację siły kontaktu nadwozia w runnerze i impulsów PhysX w istniejącej próbie 27 cm. Dodano próbę PlayMode Win64 odtwarzającą profil cofania 40 t z ADR 0228.
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'KerbStrikeParityTests|CombinationLabTests'` po pobraniu slotu heavy.
+
+## codex-b077-curb-s25 · Unity Win64
+- EditMode 4/4, PlayMode 22/22. Złożenie 40 t: 118,594°, 238,64 kN, wnikanie 45,65 mm, siodło 0,689 mm. Próg 27 cm: PhysX zderzak × jezdnia 257,71 kN, Δv 0,629 m/s.
+- Następny krok: `pwsh artifacts/codex-b077-curb-s25/repro-runner.ps1` — bieżące bramki ADR i warianty odniesienia.
