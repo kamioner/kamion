@@ -1853,3 +1853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 109 zaliczonych, 1 istniejące pominięcie, cztery zestawy budżetowe zaliczone. Przesiano 81 grafów i odtworzono emisję na dwóch kandydatach: `dw669-wiadukt` 8→7 oraz `bialystok-porosly` 19→18. Na Wiadukcie oba odrębne wloty zachowały po jednej E-2 [669]. Obejrzano schematy przed i po.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b136-s25`, potem odświeżenie obu kafli i High clear/overcast według `artifacts/codex-b136-s25/WYNIKI.md`.
+
+## codex-b136fix-s25 · odtworzenie P1
+
+- Raport recenzji, ADR 0236 i graf syntetyczny potwierdzają utratę E-2: 0 tablic przy oczekiwanej 1 w obydwu orientacjach (2 czerwone próby).
+- Następny krok. Po powiązaniu deduplikacji z kwalifikacją do emisji uruchom `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_direction_signs_0236.py -k direction_boards`.
