@@ -1938,3 +1938,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wymagane cztery pliki GIS i dwa pliki testów dystrybucji zakończone wynikiem 100/100. Sprawdzono implementację, archiwalny log playera oraz obejrzano oba PNG z fragmentami docs/02. Kafle do odświeżenia po B-204: brak.
 - Następny krok. `git diff --check e02541328`, zapisać WYNIKI.md i przekazać dowody liderowi.
+
+## codex-b204-s25 · przekazanie
+
+- WYNIKI.md, logi i PNG przed/po są w artifacts/codex-b204-s25 w obu lokalizacjach. Kopie mają zgodne SHA256. Kontrola playera #12 opisana w raporcie.
+- Następny krok lidera po publikacji #12. `git diff e02541328..codex-b204-s25 -- docs/02_STACK_SRODOWISKO_NARZEDZIA.md docs/owner/BACKLOG-S21.md STATUS.md`.
