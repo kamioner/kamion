@@ -7,7 +7,8 @@ Checks per LOD: file exists; every manifest object is present with the same tria
 UV sets UVMap/Bake/Data0/Data1 and vertex colours exist on every mesh; LOD0 <= 120k, LOD1 <= 45k,
 LOD2 <= 22k triangles; empties (EYE_POINT, ...) land where the manifest says (re-imported with the same axis
 settings; compared in raw FBX space = Unity with X negated). Texture checks cover manifest paths, PNG
-channel layouts and power-of-two square sizes, including AO. Exit code 1 on any failure.
+channel layouts and power-of-two square sizes, including AO. Each exported LOD must reproduce the LOD0 anchors
+in cab-local space, within 1 mm on each axis. Exit code 1 on any failure.
 """
 import argparse
 import json
@@ -20,6 +21,10 @@ import bpy
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
 LIMIT = {"LOD0": 120000, "LOD1": 45000, "LOD2": 22000}
 ANCHOR_TOLERANCE_M = 1e-3
+TIERS = ("High", "Medium", "Low")
+OPAQUE_SLOTS = ("Plastic", "Leather", "Fabric", "Rubber", "Metal")
+PNG_LAYOUTS = {0: "grayscale (1 channel)", 2: "RGB (3 channels)", 3: "indexed",
+               4: "grayscale + alpha (2 channels)", 6: "RGBA (4 channels)"}
 
 
 def compare_anchors(anchors_by_lod, reference_names):
@@ -52,13 +57,7 @@ def compare_anchors(anchors_by_lod, reference_names):
     return errors
 
 
-TIERS = ("High", "Medium", "Low")
-OPAQUE_SLOTS = ("Plastic", "Leather", "Fabric", "Rubber", "Metal")
-PNG_LAYOUTS = {0: "grayscale (1 channel)", 2: "RGB (3 channels)", 3: "indexed",
-               4: "grayscale + alpha (2 channels)", 6: "RGBA (4 channels)"}
-
-
-def check_texture(label, path, size, expected, layouts, errors):
+def check_texture(label, path, size, expected, layouts, errors, *, allow_missing_size=False):
     if not isinstance(path, str) or not path:
         errors.append(f"{label}: missing or invalid path; expected {expected}")
         return False
@@ -88,7 +87,7 @@ def check_texture(label, path, size, expected, layouts, errors):
         w, h = image.size
         if not w or w != h or w & (w - 1):
             errors.append(f"{label}: {path}: texture not a power-of-two square: {w}x{h}")
-        elif w != size:
+        elif w != size and (size is not None or not allow_missing_size):
             errors.append(f"{label}: {path}: image is {w}x{h}; manifest size is {size!r}")
     finally:
         bpy.data.images.remove(image)
@@ -110,11 +109,12 @@ def check_textures(manifest, errors):
         for tier in TIERS:
             entry = textures.get(tier, {})
             for role, (name, layouts) in channels.items():
-                # The manifest may omit grime. The Unity builder loads its canonical file separately.
-                if role == "grime" and role not in entry:
-                    continue
-                count += check_texture(f"{slot}/{tier}/{role}", entry.get(role), entry.get("size"),
-                                       root / tier / name, layouts, errors)
+                expected = root / tier / name
+                # Unity loads the canonical grime file even when the manifest omits its entry.
+                implicit_grime = role == "grime" and role not in entry
+                path = str(expected) if implicit_grime else entry.get(role)
+                count += check_texture(f"{slot}/{tier}/{role}", path, entry.get("size"),
+                                       expected, layouts, errors, allow_missing_size=implicit_grime)
     for lod, info in sorted(manifest["lods"].items()):
         for tier in TIERS:
             entry = info.get("ao_atlas", {}).get(tier, {})

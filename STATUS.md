@@ -2038,3 +2038,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zintegrowano codex-b180-s25 z c9efdf99d. Zachowano historię STATUS.md z gałęzi integracyjnej.
 - Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/blender -k missing_grime
+
+## codex-docs-merge2-s25 · poprawka P2 B-180
+
+- Przed poprawką Blender przepuszczał brak pliku bez wpisu oraz błędny format pliku domyślnego (7/9 testów). Ścieżka domyślna teraz przechodzi ten sam odczyt i walidację, a brak wpisu pozostaje dozwolony.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tools/pcperf/tests tests/blender tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

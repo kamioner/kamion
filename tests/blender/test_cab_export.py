@@ -45,12 +45,16 @@ def cab_export(tmp_path):
 
 
 @pytest.mark.skipif(BLENDER is None, reason="Blender is required for the cab export check")
-@pytest.mark.parametrize("case", ["valid", "wrong_channels", "wrong_role", "wrong_ao", "absent_grime", "absent_detail"])
+@pytest.mark.parametrize("case", [
+    "valid", "wrong_channels", "wrong_role", "wrong_ao", "missing_grime_entry",
+    "missing_grime_file", "missing_grime_entry_and_file", "wrong_implicit_grime_channels", "absent_detail",
+])
 def test_cab_export_texture_contract(cab_export, tmp_path, case):
     manifest = cab_export
     materials = manifest["materials"]
     plastic = materials["MI_Cab_Plastic"]["textures"]["High"]
     rubber = materials["MI_Cab_Rubber"]["textures"]["High"]
+    glass = materials["MI_Cab_Glass"]
     expected_error = None
     if case == "wrong_channels":
         # Rename the RGB normal as Detail, preserving the filename and square size under test.
@@ -63,9 +67,20 @@ def test_cab_export_texture_contract(cab_export, tmp_path, case):
         ao = manifest["lods"]["LOD2"]["ao_atlas"]["Medium"]["path"]
         shutil.copyfile(plastic["detail"], ao)
         expected_error = ("LOD2/Medium/ao_atlas", "T_Cab_AO_LOD2.png", "RGBA (4 channels); expected 8-bit grayscale")
-    elif case == "absent_grime":
-        for entry in materials["MI_Cab_Glass"].pop("textures").values():
-            Path(entry["grime"]).unlink()
+    elif case == "missing_grime_entry":
+        glass.pop("textures")
+    elif case in ("missing_grime_file", "missing_grime_entry_and_file", "wrong_implicit_grime_channels"):
+        entry = glass["textures"]["High"]
+        path = Path(entry["grime"])
+        if case == "wrong_implicit_grime_channels":
+            entry.pop("grime")
+            Image.new("RGB", (8, 8), (96, 182, 63)).save(path)
+            expected_error = ("MI_Cab_Glass/High/grime", path.name, "RGB (3 channels); expected 8-bit RGBA")
+        else:
+            if case == "missing_grime_entry_and_file":
+                entry.pop("grime")
+            path.unlink()
+            expected_error = ("MI_Cab_Glass/High/grime", path.name, "No such file")
     elif case == "absent_detail":
         plastic.pop("detail")
         expected_error = ("MI_Cab_Plastic/High/detail", "T_Cab_Plastic_Detail.png", "missing or invalid path")

@@ -157,6 +157,8 @@ Importer kopiuje PNG z katalogów profili i przypina je po kanonicznych nazwach 
 
 `UNVERIFIED` obejmuje podmianę zawartości pod kanoniczną nazwą przy zgodnym układzie kanałów, zamianę składowych wewnątrz RGBA, kierunek normalnej i zgodność wartości R/G/B atlasu AO. Walidacja formatu nie dowodzi znaczenia pikseli.
 
+Gdy manifest pomija `grime`, walidator sprawdza kanoniczny `<textures_root>/<tier>/T_Cab_GlassGrime.png` w każdym tierze. Plik musi być kwadratowym PNG 8-bit RGBA o boku będącym potęgą dwójki i zgodnym z rozmiarem, jeżeli manifest go podaje.
+
 ## Pętla visual QA: iteracje
 
 1. **Iteracja 1** (kierownica i kaptur): test linii wzroku zaliczony, ale klawisze na ramionach wchodziły w piastę, a kaptur zasłaniał rząd kontrolek przy ruchu głowy o 2 cm (test to wyłapał). Poprawiłem spód kaptura i położenie panelu klawiszy.
