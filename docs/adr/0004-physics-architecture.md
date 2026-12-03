@@ -100,3 +100,9 @@ Proof (loops of `dotnet test tools/physics-runner/Tests -c Release`, 4 vCPU, .NE
   as in CI): before the fix **198 / 200** iterations failed (`fuzz_flat_wet_laden40` DIFFERS); after the fix **0 / 200**.
 - `RobustnessTests` alone: 0 / 200 before and 0 / 200 after. On its own the class does not show the bug, which is why CI saw it only rarely.
 - Full suite (as in CI): 0 / 30 before (287 tests; the CI rate is a few failures over about 100 runs) and 0 / 30 after (289 tests).
+
+## Aneks 2026-12-03 · B-070
+
+Właściciel wybrał **wariant B** dla AMT. `maxLaunchGear` wynosi 2 w danych TRAKT i w wartości domyślnej definicji. `clutchMaxTorque` pozostaje przy 4000 Nm jako `WORKING_VALUE` po porównaniu z 3400 Nm (P5). Przy 4000 Nm przejście z limitu 4 na 2 obniżyło energię poślizgu 40 t z 329,39 do 141,47 kJ na płaskim, z 308,03 do 193,28 kJ pod +6% i z 279,62 do 128,37 kJ na −6%. Przy limicie 2 zmiana 4000 → 3400 Nm oszczędziła 3,47–5,24 kJ dla 40 t i dodała 2,36–7,00 kJ dla pustego zestawu. Próba 3400 Nm skróciła start pustego zestawu na +6% do 15 km/h z 6,76 do 4,89 s i usunęła zarejestrowaną redukcję. Maksymalne polecenie sprzęgła na etapie ruszania w tych próbach wyniosło 0,51 przy 4000 Nm i 0,61 przy 3400 Nm. Symulacja obejmuje pojedyncze starty na suchym, do pierwszego wejścia AMT w `Drive`. Pojemność cieplna i tolerancje odczucia jazdy wymagają osobnego odbioru.
+
+Przy 2/4000 cztery dotychczasowe bramki runnera zgłosiły regresje. Pusty zestaw ma jedną redukcję na +6% oraz większą amplitudę kołysania przy zmianie biegu na płaskim, odpowiednio 4,38° przy pełnym pedale (limit 4,0°) i 4,14° przy 60% (limit 3,8°). Zestaw 40 t na +6% osiąga 15 km/h po 5,97 s wobec 4,97 s i dotychczasowej bramki 4,39–5,29 s. Wymaga to kontroli jazdy lidera według ADR 0024 i 0134. CSV runnera zawiera `clutch_slip_power_w` z solvera. Dane i metoda pomiaru są w `artifacts/codex-owner-dec-truck-s25`.

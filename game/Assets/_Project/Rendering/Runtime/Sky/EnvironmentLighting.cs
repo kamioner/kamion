@@ -118,6 +118,7 @@ namespace Game.Rendering
             if (Instance == this)
             {
                 Instance = null;
+                WorldAtmosphere.ClearLook();
                 // lamp-test-s23: the region's LED colour (ADR 0216) is static StreetLamps state written by Apply(); give it
                 // back with the region, or the next scene / test inherits it (an older env disabled after a newer one
                 // enabled is not Instance and leaves the newer region's colour alone).

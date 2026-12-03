@@ -115,10 +115,12 @@ namespace Game.Rendering
         // Zero is reserved for legacy serialized assets that predate this optional field.
         static float SkyDisplayGain(LightingPreset p) => p.skyDisplayGain > 0f ? Mathf.Clamp(p.skyDisplayGain, 0.001f, 1f) : 1f;
 
+        internal static void ClearLook() => Shader.SetGlobalVector(k_Tone, Vector4.zero);
+
         public static void Push(EnvironmentLighting env, Color fogExposed)
         {
             var p = env.Active;
-            if (p == null) { KamionHeadlamps.Reset(); return; }
+            if (p == null) { KamionHeadlamps.Reset(); ClearLook(); return; }
             Shader.SetGlobalFloat(k_DimColourDesat,Mathf.Clamp01(p.dimColourDesaturation));   // ADR 0244: cached id
             bool hasTier = QualityProfileApplier.HasCurrent;
             var t = hasTier ? QualityProfileApplier.Current : default;

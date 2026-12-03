@@ -1612,3 +1612,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-070: limit 4 → 2 w definicji i wartości domyślnej, moment zostaje 4000 Nm (WORKING_VALUE). Porównano 4/4000, 2/4000 i 2/3400 na 0%, +6%, −6%. Przykład 40 t, +6%: 308,03 → 193,28 kJ przy zmianie biegu, a 3400 Nm daje 188,04 kJ. Runner zachował cztery zgłoszenia regresji przy 2/4000.
 - Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only launch_0_80_flat --update-golden --no-multi --out artifacts/codex-owner-dec-truck-s25/golden-flat` i analogicznie dla `launch_6pct_uphill_comb@laden40`; następnie pełne `dotnet test` oraz cztery bramki GIS.
+
+- Dokumentacja: aneksy właściciela z 03.12 w ADR 0072 i 0004, odnotowane B w BACKLOG-S21 i OD-016. Runner odświeżył dwa golden CSV ruszania. Bramki GIS 76/76.
+- Następny krok: `Get-Content artifacts/codex-owner-dec-truck-s25/dotnet-test.log -Tail 30`, sprawdzić różnice i skopiować dowody do wspólnego katalogu.

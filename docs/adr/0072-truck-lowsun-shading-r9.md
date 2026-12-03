@@ -71,5 +71,13 @@ the field `exteriorToeParity` (component on the truck) – off = previous behavi
 1. Grille 0-cluster target: LOD2 louvre lips or LOD0 louvres on Low (truck-artist) / look decision on an exterior
    shadow lift; then re-measure both tiers.
 2. D44 σ ≥ 8 at sun (capture without instanced trees/props, no driver; ADR 0059 Open).
-3. N-17 vs D23 white clip: owner decision.
+3. N-17 oczekuje na odbiór w Unity według aneksu poniżej.
 4. Phone frames (A16 Low truck-34 / truck-front lowsun), `visual-critic` review.
+
+## Aneks 2026-12-03 · B-066
+
+Właściciel wybrał **wariant B**. Jasny dach TRAKT w ostrym słońcu ma zachować modelunek mimo krzywej D23. W starszym pomiarze N-17 globalny próg wynosił 0,7. Aktualny clear ma 1,8 według ADR 0108, a overcast zachowuje 0,7. Korekta działa na jasnym lakierze korony przed LUT. Generator oznacza powłokę kabiny we wszystkich trzech LOD. Maska wygasza korektę na bokach i dolnej części powłoki na podstawie wysokości i normalnej w układzie kabiny. Korekta uwzględnia siłę i kierunek światła głównego oraz działa na tierach z post-processingiem. Przechwytywanie odbić ją pomija.
+
+Wartości robocze (`WORKING_VALUE`) to mnożnik jasnych partii 0,62 i miękka kompresja od 65% do 95% bieżącego progu wejściowego LUT. Pomiar proxy w Blenderze na geometrii produkcyjnego FBX, 65 345 pikseli maski korony. W clear udział luminancji ≥97% spadł z 33,84% do 0%, a p99–p50 wzrosło z 2,99 do 6,54 p.p. W overcast p99–p50 wyniosło 5,56 p.p. w obu wariantach.
+
+Odbiór PC High pozostaje `UNVERIFIED`. Lider ma odtworzyć przed/po dla `truck-34` i `truck-front` w clear i overcast, z tym samym pojazdem i maską korony. Zmierzyć luminancję ≥97% oraz p99–p50 i porównać z progiem D35 z ADR 0087 (10 p.p. na High). Dowody offline znajdują się w `artifacts/codex-owner-dec-truck-s25`.

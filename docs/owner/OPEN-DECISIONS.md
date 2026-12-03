@@ -290,14 +290,14 @@ Razem otwarte: **P1 = 0, P2 = 19, P3 = 23** (42 pozycje). Rozstrzygnięte w s23 
 - **Zdjęcia / pomiar właściciela:** po feel teście.
 
 ### OD-016 · P2 · fizyka — bieg ruszania i moment sprzęgła
+- **Rozstrzygnięcie 03.12.2026.** Właściciel wybrał B. Limit 2 wdrożono. Po pomiarze zachowano 4000 Nm jako `WORKING_VALUE`. Wyniki i dalszy odbiór jazdy opisuje ADR 0004.
 - **Pytanie:** Czy AMT ma ruszać maksymalnie z 4. czy z 2. biegu (`maxLaunchGear`) i czy zostaje `clutchMaxTorque`
   4000 Nm (źródła nie rozstrzygają)?
 - **Opcje:**
   - **A — Zostaje 4 / 4000 Nm, ocena w feel teście:** bez zmian do OD-002.
   - **B — Bieg 2:** wolniejsze, „ciężkie” ruszanie z 40 t. Zmienia golden telemetry 0–80.
   - **C — Zależnie od masy:** 2 przy 40 t, 4 solo. Wymaga ADR fizyki.
-- **Rekomendacja:** A. Decyzja feelingowa, więc rozstrzyga ją feel test.
-- **Źródło:** `docs/owner/BACKLOG-S21.md:108` (B-070).
+- **Źródło:** B-070 w `docs/owner/BACKLOG-S21.md` oraz aneks z 03.12.2026 w ADR 0004.
 - **Zdjęcia / pomiar właściciela:** po feel teście.
 
 ### OD-017 · P2 · świat / zieleń — gatunki szpalerów DK65 (UNVERIFIED)
