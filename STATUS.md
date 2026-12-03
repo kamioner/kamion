@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
+
+## codex-b149-s25 · audyt bazy
+
+- `259fbf8ba` jest przodkiem bazy `fe71042b3`. ADR 0282 i raport codex-frame-budget-s25 opisują scalony importer i sumy obu estymatorów. Do odbioru B-149 doprecyzowuję rozkład warstw GLB i legacy w tych samych dwóch klatkach.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b149-s25/pomiar.py`.
