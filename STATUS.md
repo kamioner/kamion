@@ -1784,3 +1784,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b048-s25
 - Audyt potwierdził zamknięcie B-048. ADR 0188 (`5a5ee9166`), regen4 (`80345541c`) i poprawka obrzeży (`0d53b08e3`) są w historii gałęzi.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_cycleways_0188.py tests/gis/test_markings_pl_standards.py tests/gis/test_pavements_0237.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Odbiór offline. 170/170 testów GIS, w tym cztery wskazane bramki. Obejrzano archiwalne PNG High clear i overcast sprzed i po redo #12 dla Dojlid i Putry. Lista dodatkowych kafli do odświeżenia jest pusta.
+- Następny krok dla lidera przy odbiorze #12: `Get-Content artifacts/codex-b048-s25/WYNIKI.md`.
