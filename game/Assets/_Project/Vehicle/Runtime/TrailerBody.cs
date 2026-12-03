@@ -43,6 +43,7 @@ namespace Game.Vehicle.Runtime
         [SerializeField] VehicleDataAsset data;
 
         Rigidbody m_Rb;
+        UnityBodyContact m_Road;
 
         public TrailerModel Model { get; private set; }
         public Rigidbody Body => m_Rb != null ? m_Rb : (m_Rb = GetComponent<Rigidbody>());
@@ -50,6 +51,18 @@ namespace Game.Vehicle.Runtime
         public bool Initialized => Model != null;
         public CargoDefinition Cargo { get; private set; }
         public CargoPreset Preset { get; private set; }
+        public Vec3 RoadContactForce => m_Road?.Force ?? Vec3.Zero;
+        public Vec3 RoadContactTorque => m_Road?.Torque ?? Vec3.Zero;
+        public double RoadContactPenetration => m_Road?.Penetration ?? 0;
+
+        internal void ClearRoadContact() => m_Road?.Clear();
+
+        internal void ApplyRoadContact(float dt, in ChassisState state, Vec3 force, Vec3 torque) =>
+            m_Road.Apply(dt, state, Model.MassProps, force, torque);
+
+        void OnDisable() => ClearRoadContact();
+
+        void OnDestroy() => m_Road?.Dispose();
 
         public void SetDataForBuilder(VehicleDataAsset d) => data = d;
 
@@ -66,6 +79,8 @@ namespace Game.Vehicle.Runtime
             Cargo = CargoPresets.Create(preset, tractorMassKg > 0 ? tractorMassKg : MassProperties.Compute(data.Vehicle.massElements).Mass, data.Trailer);
             Model = data.CreateTrailer(Cargo, settings);
             var rb = Body;
+            m_Road?.Dispose();
+            m_Road = new UnityBodyContact(rb, Model.Def.bodyBoxes);
             ApplyMassProps();
             rb.useGravity = true;
             rb.linearDamping = 0f;
@@ -108,6 +123,7 @@ namespace Game.Vehicle.Runtime
         /// <summary>Teleports the trailer (at rest) to a pose. Call <see cref="Physics.SyncTransforms"/> before raycasting.</summary>
         public void SetPose(Vector3 position, Quaternion rotation)
         {
+            ClearRoadContact();
             var rb = Body;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;

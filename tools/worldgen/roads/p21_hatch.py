@@ -25,8 +25,8 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString, Polygon
 
-STRIPE_W_M = 0.5          # WORKING_VALUE: read off the 0.08 m orthophoto (ADR 0077)
-STRIPE_GAP_M = 1.0        # WORKING_VALUE: same source
+# Dz.U. 2019 poz. 2311, zał. 2, pkt 5.2.7.1: (stripe width, clear gap), in metres.
+STRIPE_DIMENSIONS_M = {"P-21a": (0.24, 0.39), "P-21b": (0.60, 0.98)}
 BORDER_W_M = 0.24         # = standards.LINE_W_WIDE
 STRIPE_REL_DEG = 45.0     # WORKING_VALUE: stripe angle to the axis (traffic direction); orthophoto reads 40-50 deg
 STRIPE_MIN_M = 0.35       # a stripe piece shorter than this on either edge is a fragment at a tip -> dropped
@@ -81,7 +81,7 @@ def _axis_line(axis):
         np.vstack([A[0] - d0 * 500.0, A[-1] + d1 * 500.0])
 
 
-def _pieces_quads(region, direction, origin, w=STRIPE_W_M, gap=STRIPE_GAP_M, min_len=STRIPE_MIN_M):
+def _pieces_quads(region, direction, origin, w, gap, min_len=STRIPE_MIN_M):
     """Analytic stripe quads of stripes running along `direction`, spaced from `origin`, clipped to `region`."""
     if region.is_empty:
         return []
@@ -129,7 +129,9 @@ def _pieces_quads(region, direction, origin, w=STRIPE_W_M, gap=STRIPE_GAP_M, min
 def hatch(o):
     """Geometry of a painted_zone override: {"border": [quads], "stripes": [quads], "fields": [(dir_deg, n)], "mode"}.
 
-    Raises ValueError on a bad polygon (the caller turns it into overrides_stale)."""
+    Authored city zones default to P-21a. Use `p21_variant` for P-21b or explicit
+    `stripe_w_m` / `stripe_gap_m` for dimensions measured from imagery.
+    Raises ValueError on invalid input (the caller turns it into overrides_stale)."""
     P = np.asarray(o.get("polygon_en") or [], float)
     if P.ndim != 2 or len(P) < 3:
         raise ValueError("polygon_en needs >= 3 points")
@@ -145,7 +147,11 @@ def hatch(o):
         inner = pg.buffer(-bw, join_style=2)
     inner = inner.intersection(pg)
     rel = float(o.get("stripe_rel_deg", STRIPE_REL_DEG))
-    sw, sg_ = float(o.get("stripe_w_m", STRIPE_W_M)), float(o.get("stripe_gap_m", STRIPE_GAP_M))
+    variant = o.get("p21_variant", "P-21a")
+    if variant not in STRIPE_DIMENSIONS_M:
+        raise ValueError(f"unknown P-21 variant: {variant}")
+    width, gap = STRIPE_DIMENSIONS_M[variant]
+    sw, sg_ = float(o.get("stripe_w_m", width)), float(o.get("stripe_gap_m", gap))
     smin = float(o.get("stripe_min_m", STRIPE_MIN_M))    # ADR 0110: small dense fields keep shorter stripes at the tip
     # chevrons: the apex of every V points to `chevron_apex` (tip = first axis point, nose = last), read off the
     # orthophoto per zone (DK8 E -782: nose; s 1440 diverge: tip)

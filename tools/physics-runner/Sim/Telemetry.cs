@@ -77,12 +77,14 @@ namespace PhysicsRunner.Sim
         readonly StringBuilder _sb = new StringBuilder(8192);
         static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
         readonly string _configId, _commit;
+        Vec3 _previousVelocity;
 
         public CsvTelemetry(string path, SimContext s, string configId, string commit)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             _w = new StreamWriter(path, false, new UTF8Encoding(false));
             _configId = configId; _commit = commit;
+            _previousVelocity = s.Body.Velocity;
             _sb.Append("t,x,y,z,speed_kmh,v_fwd,a_long,a_lat,yaw_rate_dps,heading_deg,pitch_deg,roll_deg,");
             _sb.Append("throttle_in,brake_in,steer_in,parking_in,retarder_lever,throttle_eff,brake_demand,parking_state,hill_hold,park_warning,park_interlock,");
             _sb.Append("rpm,gear,amt_state,clutch_cmd,engine_torque,clutch_torque,boost,asr_factor,clutch_temp_c,");
@@ -96,7 +98,8 @@ namespace PhysicsRunner.Sim
                 _sb.Append($"{n}_fz,{n}_fx,{n}_fy,{n}_slip,{n}_alpha_deg,{n}_comp,{n}_omega,{n}_brake_t,{n}_abs,{n}_drive_t,{n}_tire_defl,{n}_contact,{n}_p_bar,");
             }
             _sb.Append("axle0_load,axle1_load,trailer_axles_load,body_pen_tractor_m,body_pen_trailer_m,body_contacts,body_deep_corner_tractor,body_deep_corner_trailer,coupling_contacts,coupling_pen_m,coupling_force_kn,tractor_ang_rate_dps,trailer_ang_rate_dps,step_us,config_id,commit,body_ground_force_tractor_kn,body_ground_force_trailer_kn");
-            _sb.Append(",speed_limiter_factor,overrun_brake_active,clutch_slip_power_w");
+            _sb.Append(",speed_limiter_factor,overrun_brake_active");
+            _sb.Append(",body_ground_torque_tractor_knm,body_ground_torque_trailer_knm,delta_v_step_ms,clutch_slip_power_w");
             _w.WriteLine(_sb.ToString());
         }
 
@@ -147,6 +150,10 @@ namespace PhysicsRunner.Sim
             F((s.TrailerContact?.Force.Magnitude ?? 0) / 1000);
             F(m.SpeedLimiterFactor);
             F(m.OverrunBrakeActive ? 1 : 0);
+            F((s.TractorContact?.Torque.Magnitude ?? 0) / 1000);
+            F((s.TrailerContact?.Torque.Magnitude ?? 0) / 1000);
+            F((b.Velocity - _previousVelocity).Magnitude);
+            _previousVelocity = b.Velocity;
             _sb.Append(m.ClutchSlipPower.ToString("G6", Inv));
             _w.WriteLine(_sb.ToString());
         }

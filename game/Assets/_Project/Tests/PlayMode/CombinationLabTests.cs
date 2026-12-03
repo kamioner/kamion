@@ -432,6 +432,84 @@ namespace Game.Tests
             Assert.GreaterOrEqual(maxArt, 30.0, "jackknife must be possible (runner check ≥ 30°)");
         }
 
+        [Test]
+        public void LandingFromHalfMetre_Laden40_DampsFirstRebound()
+        {
+            Flat();
+            SpawnCoupled(new Vector3(0, 0.5f, 0), Quaternion.identity, CargoPreset.Gross40t, false);
+            var height = new double[600];
+            int landing = -1, relaunchSteps = 0;
+            bool previousAir = true;
+            double maxError = 0;
+            double maxPenetration = 0;
+            for (int i = 0; i < height.Length; i++)
+            {
+                Step(1);
+                var a = m_Body.Body;
+                var b = m_Trailer.Body;
+                // Mass-weighted height relative to the test origin. Gravity cancels in the energy ratio.
+                height[i] = a.mass * (double)(a.worldCenterOfMass.y - O.y) + b.mass * (double)(b.worldCenterOfMass.y - O.y);
+                bool air = !Array.Exists(m_Body.Model.Wheels, w => w.Contact) &&
+                           !Array.Exists(m_Trailer.Model.Wheels, w => w.Contact) &&
+                           m_Body.RoadContactForce.SqrMagnitude == 0 && m_Trailer.RoadContactForce.SqrMagnitude == 0;
+                if (landing < 0 && !air) landing = i;
+                if (landing >= 0 && air && previousAir) relaunchSteps++;
+                previousAir = air;
+                maxError = Math.Max(maxError, Fw.PositionError);
+                maxPenetration = Math.Max(maxPenetration, Math.Max(m_Body.RoadContactPenetration, m_Trailer.RoadContactPenetration));
+            }
+
+            Assert.That(landing, NUnit.Framework.Is.InRange(20, height.Length - 1), "initial ballistic drop");
+            int bottom = landing;
+            for (int i = landing; i <= Math.Min(landing + 150, height.Length - 1); i++)
+                if (height[i] < height[bottom]) bottom = i;
+            double apex = height[bottom], settled = height[height.Length - 1];
+            for (int i = bottom; i <= Math.Min(bottom + 150, height.Length - 1); i++)
+                apex = Math.Max(apex, height[i]);
+            double rebound = (apex - settled) / (height[0] - settled);
+            Debug.Log(FormattableString.Invariant($"[B-077] drop 0.5 m, 40 t: rebound={rebound:P1}, relaunch={relaunchSteps * Dt:F2} s, kingpin error={maxError * 1000:F2} mm"));
+            Assert.Greater(height[0], settled, "landing ends below the initial height");
+            Assert.LessOrEqual(rebound, 0.45, "ADR 0228 energy returned at the first rebound");
+            Assert.LessOrEqual(relaunchSteps, 10, "ADR 0228 relaunch at most 0.10 s");
+            Assert.LessOrEqual(maxPenetration, 0.05, "ADR 0165 body penetration");
+            Assert.LessOrEqual(maxError, 0.015, "ADR 0228 kingpin error for the drop");
+        }
+
+        [Test]
+        public void TrailerSideContact_PropagatesWrench_AndClearsOnTeleport()
+        {
+            Flat();
+            SpawnParkedTrailer(new Vector3(0, 0, -20), CargoPreset.Gross40t, 3f);
+            m_Trailer.SetPose(O + new Vector3(0, 1.24f, -20), Quaternion.Euler(0, 0, 90));
+            Physics.SyncTransforms();
+            Step(1);
+            Vec3 force = m_Trailer.RoadContactForce, torque = m_Trailer.RoadContactTorque;
+            Assert.Greater(force.y, 0, "side contact supports the trailer");
+            Assert.Greater(torque.Magnitude, 0, "side contact acts off-centre");
+            Step(1);
+            Assert.AreEqual(force, m_Body.Combination.ExternalTrailerForce);
+            Assert.AreEqual(torque, m_Body.Combination.ExternalTrailerTorque);
+
+            m_Trailer.SetPose(O + new Vector3(0, 5, -20), Quaternion.identity);
+            Physics.SyncTransforms();
+            Step(1);
+            Assert.AreEqual(Vec3.Zero, m_Body.Combination.ExternalTrailerForce);
+            Assert.AreEqual(Vec3.Zero, m_Body.Combination.ExternalTrailerTorque);
+        }
+
+        [Test]
+        public void VerticalFaceOfTaggedKerb_RemainsSolidForBody()
+        {
+            Flat();
+            Box("Barrier", new Vector3(0, 2.5f, 8), new Vector3(8, 5, 0.5f), Quaternion.identity);
+            SpawnCoupled(Vector3.zero, Quaternion.identity, CargoPreset.Gross40t, false);
+            m_Body.SetMoving(5f, 0);
+            Step(110);
+
+            // The nose hits well before the tractor origin can reach the barrier.
+            Assert.Less(m_Body.Body.position.z, 7.5f - (float)m_Body.Model.Def.axles[0].positionZ);
+        }
+
         /// <summary>Adapter reproduction of jackknife_fold_120_reverse_comb@laden40 (ADR 0228).</summary>
         [Test]
         public void Jackknife_Reverse40t_ReachesCabContact()
@@ -460,7 +538,7 @@ namespace Game.Tests
                     m_Body.Model.Time, ArticulationDeg, force / 1000, Fw.ContactPenetration, Fw.PositionError * 1000, dv);
             }
 
-            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts", "physics", "unity-kerb"));
+            string dir = Environment.GetEnvironmentVariable("KAMION_PHYSICS_TEST_OUTPUT") ?? Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts", "physics", "unity-kerb"));
             Directory.CreateDirectory(dir);
             File.WriteAllText(Path.Combine(dir, "jackknife_fold_120_reverse_laden40.csv"), csv.ToString());
             double firstContact = CouplingContact.FirstContactArticulationDeg(m_Body.Model.Def, m_Trailer.Model.Def);

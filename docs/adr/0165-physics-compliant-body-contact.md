@@ -98,3 +98,33 @@ najgorszy bieg polowania (laden40, 50 km/h), penetracja nadwozia w czasie.
 - Brak kontaktu ciągnik–naczepa przy złożeniu ≥ 90° (kabina vs ściana czołowa) w obu implementacjach.
 - Jedno źródło geometrii koliderów (runner kopiuje stałe z builderów Unity, ADR 0158).
 - Nie ruszano zawieszenia ani odbojów (Mistral M40).
+
+## Aktualizacja s25 — B-077 r2, adapter Unity
+
+`CompliantBodyContact` jest wspólnym solverem Unity i runnera .NET. Zostają
+parametry ADR 0165 (4 Hz, ζ = 1, μ = 0,6, WORKING_VALUE), narożniki pudełek
+`bodyBoxes` z flagą `ground` i predykcja prędkości zgodna z hostem. Runner
+zachowuje własną predykcję żyroskopową i wyprowadzaną geometrię starszych
+definicji. Unity pozostawia PhysX obsługę starszej geometrii bez pasujących
+pudełek, a płaskie i nachylone podparcie nadwozia oblicza na statycznych
+koliderach oznaczonych `GroundSurface`. Warstwa `WorldKerb` służy kołom.
+
+`Physics.ContactModifyEvent` wygasza punkty podparcia PhysX dla pary
+pudełko–jezdnia z próbką z tego kroku. Kwalifikują się normalne skierowane
+w górę w stronę nadwozia z n.y ≥ 0,5 (WORKING_VALUE) oraz separacja w zasięgu
+głębokości pomiaru (0,5 m z ADR 0165). Pionowe ściany, obiekty ruchome
+i niespróbkowane powierzchnie zachowują odpowiedź PhysX. Callback odczytuje
+identyfikatory zapisane przed symulacją. Raycasty i dostęp do komponentów
+odbywają się na głównym wątku.
+
+Oba hosty stosują aktualną siłę i moment względem środka masy raz przy
+integracji. W kolejnym kroku przekazują tę parę przez `External{Tractor,Trailer}{Force,Torque}`
+do predykcji siodła. Teleportacja i zmiana naczepy czyszczą zapamiętane
+obciążenie odpowiedniej bryły. Powierzchnie pozostające w PhysX są poza
+wspólnym modelem ADR 0165.
+
+Próba 27 cm/42 km/h/40 t sprawdza Δv ≤ 0,35 m/s, wnikanie ≤ 50 mm,
+błąd siodła ≤ 5 mm i pionowy nacisk siodła w oknie 2,81–2,87 s.
+Tolerancja ±10 kN (WORKING_VALUE) pokrywa zmianę nacisku w jednym kroku
+po stronie runnera (7,2 kN) i różnice fazy między integratorami. Próba
+xUnit odświeża odniesienie z rzeczywistego przebiegu runnera z kontaktem.

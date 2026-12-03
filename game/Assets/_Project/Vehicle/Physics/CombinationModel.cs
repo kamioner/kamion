@@ -29,7 +29,7 @@ namespace Game.Vehicle.Physics
         /// Body (chassis) contact forces the host applies OUTSIDE this model — world, about each CoM — fed in by the host
         /// before <see cref="Step"/> (ADR 0165). Used only by the fifth-wheel solve so the coupling anticipates them
         /// (the host applies them itself; they are NOT added to <see cref="TractorForce"/>/<see cref="TrailerForce"/>).
-        /// Runner: the previous step's BodyGroundContact force; Unity: the previous step's PhysX collision impulses / dt.
+        /// Both hosts feed the compliant road-contact force and moment computed on the preceding step.
         /// Zero when there is no body contact.
         /// </summary>
         public Vec3 ExternalTractorForce, ExternalTractorTorque, ExternalTrailerForce, ExternalTrailerTorque;

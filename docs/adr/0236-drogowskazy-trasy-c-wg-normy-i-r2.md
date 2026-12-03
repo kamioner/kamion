@@ -95,7 +95,13 @@ obok siebie mają wspólny szary podkład 30 mm. Sceny 3D, kamery kontrolne i `v
 4. `gate3_sign` po lewej stronie (pas dzielący): jeśli generator nie ma tam pasa, wpis trafi do `stale`
    (`test_every_gate3_sign_is_placed`) — wtedy `at_en` z ortofoto.
 5. LOD1 kratownicy na Low (25–400 m): do oceny na kamerze `driver_andersa_to_putry` Low (portal 73 m).
-6. Barwa zielona poza polem tolerancji (R1 §3.3) — bez zmian, osobna decyzja.
+
+## Decyzja właściciela 2026-12-03 · B-026, wariant A
+
+`streetscape/signs.py` stosuje sRGB (0,120,90) zamiast (0,112,72) na zielonych licach i polach numerów tras.
+Konwersja CIE 1931 D65 z recenzji R1 daje (x,y) ≈ (0,2468; 0,4085) tuż przy narożniku 2 pola zieleni
+z tab. 1.3 załącznika nr 1 do Dz.U. 2019 poz. 2311. Margines względem tabelarycznej granicy jest rzędu
+0,0002. Jest to wybór koloru tekstury sRGB. Parametry rzeczywistej folii odblaskowej wymagają pomiaru.
 
 ## Audyt etapów D67 1–6 (codex-signs-etap-s25)
 
