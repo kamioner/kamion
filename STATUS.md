@@ -1707,3 +1707,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Włączono w C wspólne współrzędne zacieków spod attyki w LOD0 i LOD1 oraz kontrolę pełnego rzutu rzędu kubłów. Bez nowych tekstur i przebudowy kafli. Bramki GIS wraz z ADR 0124 i 0171: 88/88, regresje B-033: 2/2.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b033-lod-s25/audit.py` i oględziny obrazów offline.
+
+- Dopisek ADR 0081 dokumentuje kodowanie UV1 i pełny rzut kubłów. Shader ogranicza próbkowanie LOD1 do głębokości maski. Obejrzano archiwalne pary B-035 i B-016 dla clear i overcast. Audyt C odtwarza pierwszy przebieg dróg w pamięci, z planem zjazdów przed eksportem.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b033-lod-s25/render.py` po zapisaniu tabel z audytu.

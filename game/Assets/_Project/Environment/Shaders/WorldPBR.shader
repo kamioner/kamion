@@ -1630,7 +1630,8 @@ Shader "Kamion/World PBR"
                 // 24 x 4 m layer, faded to 0 in its last 0.4 m.
                 // Strength varies along the wall and between halls with the macro map (no two halls alike).
             #if defined(_RUNOFF)
-                if (abs(i.uv.w) > 0.5)
+                // LOD1 uses a continuous coordinate across the entire facade. Skip sampling beyond the layer's 4 m depth.
+                if (i.uv.w > 0.5 || (i.uv.w < -0.5 && i.uv.w > -5.0))
                 {
                     // PNG row 0 (right under the coping) is texture v = 1 in Unity: v = 1 - depth / 4 m. Before
                     // (G3 wires-streaks-v2) v = depth / 4 sampled the faded last rows at the top and drew the streaks

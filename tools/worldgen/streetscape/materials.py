@@ -701,13 +701,12 @@ for _k, _v in M.items():
             _v["facade_tint"] = True
 
 # ADR 0081 (r10 r2): run-off streaks under the attic coping also on the render / panel walls of flat-roofed blocks
-# and offices (LOD0 only; the wall-top TEXCOORD_1 comes from buildings_mesh, the importer enables _RUNOFF)
+# and offices (the wall-top TEXCOORD_1 comes from buildings_mesh, the importer enables _RUNOFF).
 for _k, _v in M.items():
     if (_k.startswith("plaster_") or _k == "panel_concrete") and "texture_set" in _v:
         _v["runoff"] = True
 
-# LOD1 far facade materials <wall>__far_<kind> (buildings_mesh.lod1_wall): the wall colour + a window grid the
-# shader draws from TEXCOORD_1 (one unit = one window bay x one storey; extras.window_grid in those units).
+# LOD1 far facade materials <wall>__far_<kind> (buildings_mesh.lod1_wall): the wall colour modulates the window atlas.
 # Keep in sync with buildings_mesh.FAR_GRID / BLOCK_WALLS / OFFICE_WALLS (test_far_facade_materials).
 SKY_OCC_STRUCT_X = 0.5
 FAR_GRID = {"block": {"pitch_m": 3.0, "win_w": 0.50, "sill": 0.32, "head": 0.84},
