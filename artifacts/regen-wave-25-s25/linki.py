@@ -36,6 +36,16 @@ def merge(source, proposal):
     return source
 
 
+def audit_fasty(data):
+    legacy = next(c for c in data["corridors"] if c["id"] == "bialystok-tykocin")
+    joins = {(j["from"], j["to"]): j for j in legacy["joins"]}
+    fasty = ("dk65-04", "dk65-05", "dk65-06", "dk65-07")
+    for a, b in zip(fasty, fasty[1:]):
+        gate = joins.get((a, b))
+        if not gate or len(gate["side"]) != 1 or gate["gapM"] > PORTAL_TOL_M:
+            raise ValueError(f"Regresja przejazdu przez Fasty: {a} → {b}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true")
@@ -49,12 +59,7 @@ def main():
         source.write_text(candidate, encoding="utf-8")
         data = route_links.build(source)
     audit(7, data)
-    legacy = next(c for c in data["corridors"] if c["id"] == "bialystok-tykocin")
-    joins = {(j["from"], j["to"]): j for j in legacy["joins"]}
-    for a, b in zip(("dk65-04", "dk65-05", "dk65-06"), ("dk65-05", "dk65-06", "dk65-07")):
-        gate = joins.get((a, b))
-        if not gate or len(gate["side"]) != 1 or gate["gapM"] > PORTAL_TOL_M:
-            raise ValueError(f"Regresja przejazdu przez Fasty: {a} → {b}")
+    audit_fasty(data)
     if args.apply:
         with atomic_output(base) as tmp:
             tmp.write_text(candidate, encoding="utf-8", newline="\n")

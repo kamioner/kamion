@@ -1953,3 +1953,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - HANDOVER, raport planu etapu 7 i audyt rundy 9 potwierdzają istniejącą próbę dwóch kierunków. Brakuje trzech mutacji Jeronik oraz wspólnej kontroli z wariantem A. Przeczytano ADR 0357, 0292 i 0203.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_d67_etap7.py`.
+
+## codex-b211-s25 · próby korytarza
+
+- Etap 7 przeszedł 7/7 przed zmianą i 12/12 po zmianie. Audyt odrzucił trzy mutacje oraz brak powrotu. Poprawny ślad i trzy istniejące szwy wariantu A przeszły. Zaktualizowano oba wiersze backlogu.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

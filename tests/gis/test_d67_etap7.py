@@ -10,11 +10,14 @@ from shapely.geometry import Point, box
 
 from conftest import REPO
 from tools.worldgen import regions, wave_corridors
+from tools.worldgen.streaming import route_links
+from tools.worldgen.streaming.tile_graph import PORTAL_TOL_M
 from tools.worldgen.wave_inputs import regional_inputs, rows
 
 DATA = REPO / "Data"
 PLAN = DATA / "Plans/d67-etap7"
 REGIONS = DATA / "Regions"
+WAVE_LINKS = REPO / "artifacts/regen-wave-25-s25/linki.py"
 NEW = ("s19-krynice-01", "s19-krynice-02")
 REOPENED = {"dk65-05": {1151531612, 1151531613, 1151531608},
             "dk65-06": {1151531613, 1151531608, 1557884361, 1557884362}}
@@ -97,30 +100,73 @@ def test_directional_visits_have_distinct_paths_and_seam_points():
     assert "dk8-s8-jeroniki" not in direction_tiles["powrot"]
 
 
-def test_corridor_audit_uses_both_explicit_directions(monkeypatch):
+@pytest.fixture
+def planned_corridors():
     scheme = proposal()
-    files = rows(PLAN / "szwy.csv")
-    portals = {}
-    directions = []
-    for direction, corridor in zip(("tam", "powrot"), scheme["corridors"], strict=True):
-        leg = [row for row in files if row["kierunek"] == direction]
-        joins = []
-        destination = corridor["destination"]
-        for index, row in enumerate(leg):
-            a, b = row["z"], row["do"]
-            xy = list(map(float, row["punkt_kierunku_EPSG2180"].split()))
-            exit_link, entry_link = corridor["paths"][index:index + 2]
-            portals.setdefault((a, destination), ({}, {}))[1][exit_link] = xy
-            portals.setdefault((b, destination), ({}, {}))[0][entry_link] = xy
-            side, _ = wave_corridors.tg.side_of(tile_bounds(a), tile_bounds(b))
-            joins.append({"from": a, "to": b, "side": side, "gapM": 0, "exit": exit_link, "entry": entry_link})
-        directions.append(dict(corridor, missing=[], joins=joins))
-    monkeypatch.setattr(wave_corridors.links, "_ends",
-                        lambda tile, _, links, dest: tuple(p.items() for p in portals[tile, dest]))
-    tiles = {tile: tile_bounds(tile) for corridor in directions for tile in corridor["tiles"]}
-    wave_corridors.audit(7, dict(links=[], corridors=directions), tiles, REGIONS)
-    with pytest.raises(ValueError, match="dk65-06 → s8-02"):
-        wave_corridors.audit(7, dict(links=[], corridors=directions[:1]), tiles, REGIONS)
+    # Use the authored link endpoints, independently of the seam CSV used by audit().
+    links = {
+        "link:" + row["id"]: dict(id=row["id"], tile=row["tile"], destination=row["destination"],
+                                 replacesRoute="", startX=row["start_epsg2180"][0],
+                                 startY=row["start_epsg2180"][1], endX=row["end_epsg2180"][0],
+                                 endY=row["end_epsg2180"][1])
+        for row in scheme["links"]
+    }
+    return scheme["corridors"], links
+
+
+@pytest.mark.parametrize(("variant", "rejected"), [
+    ("correct", None),
+    ("missing-return", "dk65-06 → s8-02"),
+    ("swapped-portals", "s8-02 → dk65-06"),
+    ("swapped-dk65-01-links", "s8-02 → dk65-06"),
+    ("shortcut", "s8-02 → dk65-06"),
+])
+def test_corridor_audit_uses_both_explicit_directions(planned_corridors, variant, rejected):
+    (outbound, inbound), links = planned_corridors
+    visits, paths = outbound["tiles"], outbound["paths"]
+    assert visits[2:5] == ["dk65-01", "dk8-s8-jeroniki", "dk65-01"]
+    before, ramp, after = (links[path] for path in paths[2:5])
+    if variant == "swapped-portals":
+        # Move both sides of each join so the gap check alone accepts the exchange.
+        for axis in ("X", "Y"):
+            start_key, end_key = "start" + axis, "end" + axis
+            ramp[start_key], ramp[end_key] = ramp[end_key], ramp[start_key]
+            before[end_key], after[start_key] = ramp[start_key], ramp[end_key]
+    elif variant == "swapped-dk65-01-links":
+        paths[2], paths[4] = paths[4], paths[2]
+    elif variant == "shortcut":
+        # Join the outer endpoints with one synthetic visit, bypassing the ramp.
+        before["endX"], before["endY"] = after["endX"], after["endY"]
+        del visits[3:5], paths[3:5]
+    specs = [outbound] if variant == "missing-return" else [outbound, inbound]
+    tiles = {tile: tile_bounds(tile) for spec in specs for tile in spec["tiles"]}
+    exported_links = list(links.values())
+    corridors = [route_links.corridor(spec, tiles, exported_links, REGIONS) for spec in specs]
+    outbound_joins = corridors[0]["joins"]
+    if variant in ("swapped-portals", "shortcut"):
+        assert all(join["gapM"] <= PORTAL_TOL_M for join in outbound_joins)
+    elif variant == "swapped-dk65-01-links":
+        assert any(join["gapM"] > PORTAL_TOL_M for join in outbound_joins)
+    data = dict(links=exported_links, corridors=corridors)
+    if rejected is None:
+        wave_corridors.audit(7, data, tiles, REGIONS)
+    else:
+        with pytest.raises(ValueError, match=f"brak ciągłego przejazdu po punktach szwów {rejected}"):
+            wave_corridors.audit(7, data, tiles, REGIONS)
+
+
+def test_fasty_keeps_existing_joins_with_wave25_links(planned_corridors):
+    _, links = planned_corridors
+    authored = yaml.safe_load(route_links.SRC.read_text(encoding="utf-8"))
+    legacy = next(c for c in authored["corridors"] if c["id"] == "bialystok-tykocin")
+    start = legacy["tiles"].index("dk65-04")
+    fasty = legacy["tiles"][start:start + 4]
+    spec = dict(legacy, tiles=fasty)
+    tiles = {tile: tile_bounds(tile) for tile in fasty}
+    baseline = route_links.corridor(spec, tiles, [], REGIONS)
+    expanded = route_links.corridor(spec, tiles, list(links.values()), REGIONS)
+    assert expanded == baseline
+    run_path(str(WAVE_LINKS))["audit_fasty"]({"corridors": [expanded]})
 
 
 def tile_bounds(tile):
@@ -161,8 +207,7 @@ def test_local_source_bytes():
 
 
 def test_merge_keeps_earlier_links_and_is_idempotent():
-    script = REPO / "artifacts/regen-wave-25-s25/linki.py"
-    merge = run_path(str(script))["merge"]
+    merge = run_path(str(WAVE_LINKS))["merge"]
     source = (DATA / "Streaming/route_links.yaml").read_text(encoding="utf-8")
     new = merge(source, proposal())
     before = yaml.safe_load(source)
