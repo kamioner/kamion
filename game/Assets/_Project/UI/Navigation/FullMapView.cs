@@ -271,12 +271,12 @@ namespace Game.UI.Navigation
 
         MapXf Xf() => MapXf.Make(m_Centre, 0f, m_Zoom, m_DesignSize.x * 0.5f, m_DesignSize.y * 0.5f);
 
-        /// <summary>Tap at design px: sets the destination pin on the nearest road.</summary>
+        /// <summary>Tap at design px: sets a destination pin when cargo guidance is inactive.</summary>
         public void TapAt(Vector2 design)
         {
             Vector2 w = Xf().ToWorld(design);
             m_TripSelection.Reset();
-            m_Nav.SetPin(w);   // failure shows the "too far from a road" message
+            m_Nav.SetPin(w);
             m_StateKey = int.MinValue;
             m_Dirty = true;
         }

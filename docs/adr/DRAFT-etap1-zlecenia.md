@@ -10,6 +10,8 @@ GPS sprawdza każdy odcinek od punktu odbioru do placu rzeczywistą masą zestaw
 
 Pełna mapa pokazuje nazwę aktywnego przewozu na podstawie bieżącego prowadzenia, również poza promieniem odbioru i podczas odświeżania ofert. „Zmień cel trasy” pokazuje kolejno dostępne cele, pomijając aktywny przewóz. „Zastąp trasę” zatwierdza wyświetlony cel przez istniejący mechanizm startu, a „Wyczyść trasę” jawnie kończy prowadzenie. Ponowne otwarcie mapy i zniknięcie proponowanego celu zamykają jego podgląd.
 
+Podczas aktywnego przewozu ustawianie pinezki jest zablokowane. Aby wybrać punkt na mapie, kierowca najpierw używa „Wyczyść trasę”. Ta reguła dotyczy zarówno kliknięcia myszą, jak i dotknięcia mapy.
+
 Zmiana limitów zestawu unieważnia trasę od bieżącego odcinka. GPS wyświetla nowe prowadzenie po sprawdzeniu wszystkich pozostałych odcinków. Jeśli nie ma dozwolonej trasy albo zestaw opuścił korytarz, pełna mapa pokazuje przyczynę przerwania, a zwykły cel zapisany w `nav.trip` pozostaje dostępny po restarcie.
 
 Trzy definicje mają nieodebrane place i szwy. Przed ustawieniem surveyAccepted zmierzyć pickupX, pickupY, pickupRadiusM, goalX i goalY oraz wpisać joins w formacie NavTrip (from, to, side, x, y). Dla powrotu zmierzyć szwy po właściwej jezdni. W Tykocinie wymagany jest przejazdowy wyjazd lub zawrotka na południowym brzegu bez cofania na DW671. Odebrać graf z limitami way 96942026 w obu kierunkach (3,7 m i 12 t, masa WORKING_VALUE). Współrzędne południowego przyczółka nie wyznaczają placu.

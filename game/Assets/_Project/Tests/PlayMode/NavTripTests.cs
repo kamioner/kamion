@@ -7,7 +7,9 @@ using Game.UI.Navigation;
 using Game.World.Streaming;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace Game.Tests
 {
@@ -192,7 +194,7 @@ namespace Game.Tests
         {
             var offer = new NavTripData
             {
-                id = "cargo", tiles = new[] { A, B }, goalTile = B, goalX = 175,
+                id = "cargo", tiles = new[] { A, B }, goalTile = B, goalX = 175, pickupRadiusM = 5,
                 joins = new[] { new NavTripJoin { from = A, to = B, side = "E", x = 100 } },
             };
             var trip = new NavTrip(offer, id => (true, id == A ? 0d : 100d, 0d), strict: true);
@@ -536,6 +538,64 @@ namespace Game.Tests
             Assert.IsNull(NavStreamFollower.ChooseTrip(new[] { "Kamion.exe" }, "-", "tykocin", trips));
             Assert.AreEqual("tykocin", NavStreamFollower.ChooseTrip(new[] { "Kamion.exe" }, "", "tykocin", trips));
             Assert.AreEqual("tykocin", NavStreamFollower.ChooseTrip(System.Array.Empty<string>(), "", null, trips));
+        }
+
+        [TestCase(-1, false)]
+        [TestCase(-1, true)]
+        [TestCase(1, false)]
+        [TestCase(1, true)]
+        public void MapTapOutsidePickupKeepsTheCargoUntilExplicitClear(int pointerId, bool offRoad)
+        {
+            var nav = Setup(Graph(), out _, out _, out _, out _);
+            var road = Eastbound();
+            nav.SetGraphForTest(road);
+            nav.SetPoseForTest(new Vector2(25, 0), 90, 0);
+            PlayerPrefs.SetString(NavigationService.TripPref, "monki");
+            var trip = SyntheticCargo(road, Eastbound());
+            nav.StartTrip(trip, 0, 0, remember: false);
+            Assert.AreEqual(2, nav.StepTripForTest());
+            var path = nav.Path;
+            Assert.IsTrue(path.HasRoute);
+            int version = path.Version;
+            Vector2 cargoPin = nav.Pin;
+
+            var full = FullMapView.Create(nav);
+            m_Go.Add(full.gameObject);
+            full.Open();
+            Canvas.ForceUpdateCanvases();
+            var gestures = full.GetComponentInChildren<MapGestures>();
+            var rect = (RectTransform)gestures.transform;
+            Vector2 target = new Vector2(75, offRoad ? 2 * RoutePlanner.SnapGoalM : 0);
+            Vector2 local = rect.rect.center + Vector2.Scale((target - full.Centre) * full.Zoom,
+                new Vector2(rect.rect.width / full.MapCanvas.DesignWidth, rect.rect.height / full.MapCanvas.DesignHeight));
+            var press = new PointerEventData(EventSystem.current)
+            {
+                pointerId = pointerId,
+                position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(local)),
+            };
+            void Tap()
+            {
+                gestures.OnPointerDown(press);
+                gestures.OnPointerUp(press);
+            }
+
+            Tap();
+            Assert.AreSame(trip, nav.Trip);
+            Assert.AreSame(path, nav.Path);
+            Assert.AreEqual(version, nav.Path.Version);
+            Assert.IsTrue(nav.HasPin);
+            Assert.AreEqual(cargoPin, nav.Pin);
+            Assert.AreEqual(PlanStatus.Ok, nav.LastStatus);
+            Assert.AreEqual("monki", PlayerPrefs.GetString(NavigationService.TripPref));
+
+            full.GetComponentsInChildren<Button>().Single(b => b.name == "Secondary").onClick.Invoke();
+            Assert.IsNull(nav.Trip);
+            Assert.IsFalse(nav.HasPin);
+            Assert.IsFalse(nav.Path.HasRoute);
+            Tap();
+            Assert.AreEqual(!offRoad, nav.HasPin);
+            Assert.AreEqual(offRoad ? PlanStatus.GoalOffRoad : PlanStatus.Ok, nav.LastStatus);
+            full.Close();
         }
 
         [Test]
