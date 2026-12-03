@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
+
+## codex-b135-s25 · rozpoznanie
+
+- Audyt etapu 2 opisuje jedną oś planistyczną i węzeł 12184867233. Pierwsze 3,456 km tej osi biegną przeciwnie do `oneway`. W HANDOVER i raportach brak odbioru B-135 w dwóch kierunkach.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/dw678_speed_profile.py --output artifacts/codex-b135-s25` po dodaniu skryptu.
