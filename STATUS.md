@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-164 nadal wymaga pomiaru. Kod rozsuwa czasy obu źródeł, także po `Rephase()`. W HANDOVER i raportach WYNIKI.md brak odbioru B-164. Kontrolą będzie rzeczywista para REGEN-03 TyreScrub i ten sam klip zewnętrzny po wymuszeniu braku klipu kabiny.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/audio/b164_perspective_ab.py --output-dir artifacts/codex-b164-s25`.
+
+## codex-b164-s25 · pomiar PCM
+
+- Generator odtwarza `Rephase` i equal-power na istniejących pętlach TyreScrub. Wspólny WAV dla startów oddalonych o 2,22 s daje −0,032 dB w środku względem końców oraz tłumienie −89,98 dB w prążku 308,33 Hz. Obejrzano PNG obwiedni i widma.
+- Następny krok. `Get-Content artifacts/codex-b164-s25/pomiary.json` i wpisanie wyniku odbioru do raportu oraz obu wierszy B-164.
