@@ -71,6 +71,13 @@ namespace Game.Vehicle.Physics
             };
         }
 
+        /// <summary>Starts the emergency-stop phase from a rolling state with the current heading as reference.</summary>
+        public void BeginBraking(double x, double z, double fwdX, double fwdZ, double fixedDt, double vFwd)
+        {
+            Begin(x, z, fwdX, fwdZ, fixedDt);
+            StartBraking(x, z, Math.Abs(vFwd), 0);
+        }
+
         /// <summary>Distance along the start line [m] (signed).</summary>
         public double Along(double x, double z) => (x - _ox) * _dx + (z - _oz) * _dz;
         /// <summary>Lateral offset from the start line [m], + = right of the line.</summary>
@@ -126,9 +133,7 @@ namespace Game.Vehicle.Physics
                     if (_holdT > 0) { _holdSum += kmh; _holdSq += kmh * kmh; _holdN++; }
                     if (_holdT >= HoldSeconds - 1e-9)
                     {
-                        Enter(StraightRunPhase.Brake);
-                        _bx = x; _bz = z; _v0 = v; _tBrake = Time - dt; _s = 0;
-                        Result.BrakeSpeedKmh = kmh;
+                        StartBraking(x, z, v, Time - dt);
                         if (_holdN > 0)
                         {
                             Result.HoldSpeedMean = _holdSum / _holdN;
@@ -187,6 +192,13 @@ namespace Game.Vehicle.Physics
         }
 
         void Enter(StraightRunPhase p) { Phase = p; _phaseT = 0; }
+
+        void StartBraking(double x, double z, double speed, double time)
+        {
+            Enter(StraightRunPhase.Brake);
+            _bx = x; _bz = z; _v0 = speed; _tBrake = time; _s = 0;
+            Result.BrakeSpeedKmh = speed * 3.6;
+        }
 
         void PushSpeed(double v)
         {

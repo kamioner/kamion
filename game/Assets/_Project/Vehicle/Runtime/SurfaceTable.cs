@@ -27,10 +27,8 @@ namespace Game.Vehicle.Runtime
     /// Provenance (all WORKING_VALUE, see docs/VEHICLE_REFERENCE_DATA.md):
     /// - dry asphalt 1.0 / 1.0, wet asphalt 0.625 / 1.05, concrete 1.0 / 0.95: copied from the physics runner
     ///   (tools/physics-runner/Sim/AnalyticGround.cs, SurfaceProps.FromName) so Unity and the runner agree.
-    /// - cobbles, gravel, grass: placeholders chosen by the Stage 1 integration agent for the driving lab,
-    ///   ordering only (cobbles &lt; asphalt, gravel &lt; cobbles, grass lowest; rolling resistance rising),
-    ///   no source checked. Owner vehicle-physics should replace them with sourced values and move the table
-    ///   into the core (request in docs/plan/STAGE-1.md).
+    /// - cobbles, gravel, grass: Stage 1 estimates. See docs/reports/B-079-GRIP.md for the comparison with runner
+    ///   settings, evidence from other test vehicles and open calibration work.
     /// </summary>
     public static class SurfaceTable
     {

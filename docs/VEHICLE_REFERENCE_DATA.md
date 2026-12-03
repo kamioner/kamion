@@ -65,7 +65,7 @@ Literature quoted in check rationales but **not opened** (UNVERIFIED): static ro
 | Rolling resistance coefficient | 0.0055 | – | WORKING_VALUE | Plausible for C3 long-haul tires. The EU tyre-label class limits (Reg. (EU) 2020/740) were not verified. |
 | Pneumatic trail at zero slip | 0.06 | m | WORKING_VALUE | Used for the steering-feedback estimate only |
 
-Wet asphalt friction scale: **0.625**, so peak μ ≈ 0.5. Status: WORKING_VALUE (`AnalyticGround.SurfaceProps`, runner only. In Unity it will come from the surface table).
+Wet asphalt friction scale: **0.625**, so nominal peak μ = 0.5. Status: WORKING_VALUE in both `AnalyticGround` and Unity's `SurfaceTable`. See [B-079](reports/B-079-GRIP.md) for the application of these tables, surface references, and matched stop tests.
 
 ## Suspension
 

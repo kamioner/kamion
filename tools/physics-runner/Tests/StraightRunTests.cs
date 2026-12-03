@@ -49,6 +49,23 @@ namespace PhysicsRunner.Tests
         }
 
         [Fact]
+        public void RollingWetBrake_MatchesTimelineEntry()
+        {
+            var scenario = Suites.Find("brake_80_0_wet_noabs_comb@laden40");
+            var timeline = ScenarioRunner.Run(scenario);
+            scenario.driver.type = "straightrun";
+            scenario.driver.brakeAt = scenario.driver.keys[1].t;
+            var autopilot = ScenarioRunner.Run(scenario);
+            var result = ((StraightRunDriver)autopilot.Driver).Pilot.Result;
+
+            Assert.True(result.Complete);
+            Assert.True(double.IsNaN(result.TimeTo80));
+            Assert.Equal(timeline.Metric("brake_start_speed_kmh"), result.BrakeSpeedKmh, 8);
+            Assert.InRange(result.StopDistance, timeline.Metric("stop_distance_m") - 0.1, timeline.Metric("stop_distance_m") + 0.1);
+            Assert.InRange(result.Mfdd, timeline.Metric("mfdd_ms2") - 0.05, timeline.Metric("mfdd_ms2") + 0.05);
+        }
+
+        [Fact]
         public void DtVariation_IsConsistent()
         {
             foreach (var (metric, arg) in new[] { ("time_to_kmh", 80.0), ("stop_distance_m", 0.0) })
