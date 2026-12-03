@@ -93,6 +93,7 @@ namespace Game.Vehicle.Runtime
             }
             m_LastHash = uint.MaxValue;
             Refresh();
+            RefreshRearSpill(null);
         }
 
         void OnDisable()
@@ -152,7 +153,7 @@ namespace Game.Vehicle.Runtime
                 if (e.frame == null || (uint)e.group >= m_Px.Length || e.area <= 0f) continue;
                 // WORKING_VALUE: use the same source state as the lens, before the screen limiter.
                 // The effective aperture gain accounts for the housing and an unmeasured angular distribution.
-                float intensity = m_Px[e.group].r * NitsPerEncodedUnit * e.area * 0.18f;
+                float intensity = m_Px[e.group].r * NitsPerEncodedUnit * e.area * 0.12f;
                 if (intensity <= 0f) continue;
                 Vector3 pos = e.frame.TransformPoint(e.centre);
                 Vector3 axis = e.frame.TransformDirection(e.axis);

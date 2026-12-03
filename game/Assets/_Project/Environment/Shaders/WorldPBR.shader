@@ -1913,7 +1913,7 @@ Shader "Kamion/World PBR"
                 env *= 1.0 - _SkyOcc.y * (1.0 - smoothstep(0.05, 0.45, R.y));
                 color += ambient + env;
                 color += KamionLampPoolsLit(pw, nw, V, r, r2, diffColor, specColor);   // street-lamp pools (ADR 0062, 0191)
-                color += KamionRearLampsLit(pw, nw, V, r, diffColor, specColor, _KamionExposure, false);
+                color.r += KamionRearLampsRed(pw, nw, V, r, diffColor.r, specColor.r, _KamionExposure, false);
 
             #if defined(_NIGHTWIN)
                 {

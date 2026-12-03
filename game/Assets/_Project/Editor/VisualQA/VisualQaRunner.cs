@@ -383,6 +383,8 @@ namespace Game.Editor.VisualQA
                 var rearTrailer = bobtail || EditorTools.Arg("-qaParkedTrailer", "") == "1"
                     ? null : UnityEngine.Object.FindAnyObjectByType<TrailerVisualRig>();
                 foreach (var tl in truckLights) tl.RefreshRearSpill(rearTrailer);
+                if (lampFlags.Contains("nohalo"))
+                    Debug.Log($"[VISUALQA] {qa.id}: rear material emitters={Shader.GetGlobalVector("_KamionRearMin").w:F0}");
                 // Live cab screens (cluster, navigation, DIN) drawn from the (parked) vehicle state for this light.
                 foreach (var vb in UnityEngine.Object.FindObjectsByType<VehicleBody>(FindObjectsSortMode.None))
                 {

@@ -42,49 +42,52 @@ float4 _KamionRearPos[KAMION_REAR_CAPACITY];
 float4 _KamionRearAxis[KAMION_REAR_CAPACITY];
 float4 _KamionRearBounce[KAMION_REAR_CAPACITY];
 
-float3 KamionRearLampsLit(float3 p, float3 n, float3 v, float r, float3 diffuse, float3 specular,
+float KamionRearLampsRed(float3 p, float3 n, float3 v, float r, float diffuse, float specular,
     float exposure, bool vehicle)
 {
     int count = (int)_KamionRearMin.w;
-    if (count == 0 || any(p < _KamionRearMin.xyz) || any(p > _KamionRearMax.xyz)) return 0.0;
-
-    float3 light = 0.0;
-    [loop] for (int i = 0; i < count; ++i)
+    float light = 0.0;
+    // Broaden the specular response of the point approximation to a finite lens (WORKING_VALUE).
+    float specRoughness = max(r, 0.20);
+    float specRoughness2 = specRoughness * specRoughness;
+    [branch] if (count > 0 && all(p >= _KamionRearMin.xyz) && all(p <= _KamionRearMax.xyz))
     {
-        float4 source = _KamionRearPos[i];
-        float3 delta = source.xyz - p;
-        float d2 = dot(delta, delta);
-        const float range2 = KAMION_REAR_RANGE * KAMION_REAR_RANGE;
-        if (d2 >= range2) continue;
-
-        float3 l = delta * rsqrt(max(d2, 1e-6));
-        float4 axis = _KamionRearAxis[i];
-        float window = 1.0 - d2 / range2;
-        float e = saturate(dot(-l, axis.xyz)) * saturate(dot(n, l)) * window * window / max(d2 + axis.w, 1e-6);
-        float3 reflected = e * diffuse;
-        if (_KamionLampSpec > 0.5 && e > 0.0)
+        [loop] for (int i = 0; i < count; ++i)
         {
-            float3 h = SafeNormalize(l + v);
-            float noH = saturate(dot(n, h)), loH = saturate(dot(l, h));
-            float r2 = r * r;
-            float dd = noH * noH * (r2 - 1.0) + 1.00001;
-            reflected += e * specular * (r2 / ((dd * dd) * max(0.1, loH * loH) * (r * 4.0 + 2.0)));
-        }
+            float4 source = _KamionRearPos[i];
+            float3 delta = source.xyz - p;
+            float d2 = dot(delta, delta);
+            const float range2 = KAMION_REAR_RANGE * KAMION_REAR_RANGE;
+            if (d2 >= range2) continue;
 
-        if (vehicle)
-        {
-            // First diffuse bounce from the nearby road patch: one broad, weak return towards the
-            // bumper and guard. Approximate patch placement in the lamp frame (flat road, no shadow map).
-            float3 bounce = _KamionRearBounce[i].xyz - p;
-            float b2 = dot(bounce, bounce);
-            float3 bl = bounce * rsqrt(max(b2, 1e-6));
-            float bw = saturate(1.0 - b2 / 2.25);
-            float be = 0.025 * saturate(dot(n, bl)) * saturate(-bl.y) * bw * bw / (b2 + 0.25);
-            reflected += be * diffuse;
+            float3 l = delta * rsqrt(max(d2, 1e-6));
+            float4 axis = _KamionRearAxis[i];
+            float window = 1.0 - d2 / range2;
+            float e = saturate(dot(-l, axis.xyz)) * saturate(dot(n, l)) * window * window / max(d2 + axis.w, 1e-6);
+            float reflected = e * diffuse;
+            if (_KamionLampSpec > 0.5 && e > 0.0)
+            {
+                float3 h = SafeNormalize(l + v);
+                float noH = saturate(dot(n, h)), loH = saturate(dot(l, h));
+                float dd = noH * noH * (specRoughness2 - 1.0) + 1.00001;
+                reflected += e * specular * (specRoughness2 / ((dd * dd) * max(0.1, loH * loH) * (specRoughness * 4.0 + 2.0)));
+            }
+
+            if (vehicle)
+            {
+                // First diffuse bounce from the nearby road patch: one broad, weak return towards the
+                // bumper and guard. Approximate patch placement in the lamp frame (flat road, no shadow map).
+                float3 bounce = _KamionRearBounce[i].xyz - p;
+                float b2 = dot(bounce, bounce);
+                float3 bl = bounce * rsqrt(max(b2, 1e-6));
+                float bw = saturate(1.0 - b2 / 2.25);
+                float be = 0.04 * saturate(dot(n, bl)) * saturate(-bl.y) * bw * bw / (b2 + 0.25);
+                reflected += be * diffuse;
+            }
+            light += source.w * reflected;
         }
-        light += source.w * reflected;
     }
-    return light * float3(1.0, 0.0, 0.0) * (exposure * (1.0 / PI));
+    return light * (exposure * (1.0 / PI));
 }
 
 // Footprint radii in mounting heights (ADR 0191, WORKING_VALUE; mirrored in StreetLampOptics.cs).
