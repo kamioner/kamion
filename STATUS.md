@@ -1638,3 +1638,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Rozwiązano konflikty Telemetry.cs i STATUS.md po scaleniu lokalnego main 3e87f0c55. Kolejność kolumn main zachowana, momenty kontaktu i Δv dopisane na końcu. Obie historie STATUS zachowane.
 - Następny krok: `dotnet build -c Release tools/physics-runner/PhysicsRunner.sln`, potem `dotnet test -c Release --no-build tools/physics-runner/PhysicsRunner.sln`.
+
+- Build Release całego PhysicsRunner.sln zakończył się bez błędów. Kompilator zgłosił jedno istniejące ostrzeżenie xUnit1031 w RobustnessTests.cs.
+- Następny krok: `dotnet test -c Release --no-build tools/physics-runner/PhysicsRunner.sln`.
