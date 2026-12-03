@@ -89,9 +89,10 @@ def test_catalogue_covers_the_requested_switch_families():
     assert by["shadows-off"]["extras"] == {"rq_shadow": "0"}
 
 
-def test_every_catalogue_key_is_read_by_the_game_sources():
+@pytest.mark.parametrize("catalog", [gpuab.DEFAULT_CATALOG, REPO / "tools/perf/gpu-ab-b118.json"], ids=["default", "b118"])
+def test_every_catalogue_key_is_read_by_the_game_sources(catalog):
     src = REPO / "game" / "Assets" / "_Project"
-    assert gpuab.unknown_catalog_keys(gpuab.load_catalog(), src) == []
+    assert gpuab.unknown_catalog_keys(gpuab.load_catalog(catalog), src) == []
 
 
 def test_every_estimate_has_status_and_source():
