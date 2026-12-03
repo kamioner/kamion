@@ -1651,3 +1651,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - CSV porównano z pomiarami źródłowymi B-077/B-071/B-074/B-080. Wspólne porównywane wartości są identyczne. Krawężnik 27 cm przy 42 km/h i 40 t ponownie dał Δv 0,20917 m/s. Dowody i WYNIKI.md w artifacts/codex-b077c-merge-s25.
 - Obejrzano archiwalne plansze B-077 r2 High clear i overcast. Bieżące sprawdzenie objęło .NET i GIS. Odbiór integracji w Unity pozostaje po stronie lidera. Kafle do redo z B-077: brak.
 - Następny krok dla lidera: `git merge --no-ff codex-b077c-merge-s25`, potem pod slotem heavy `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KerbStrikeParityTests`.
+
+## B-078 — ruszanie AMT i przerwa momentu (s25)
+
+- Audyt: ADR 0134/0201b oraz drive-feel-s24 nie zawierają pełnej telemetrii B-078 po decyzji B-070. W bazie 2f20369dc limit to 4, w 9dc1d8e89 na gałęzi właściciela to 2/4000 Nm. Aneks B-070 już wskazuje cztery regresje i pomiary energii sprzęgła.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --max-launch-gear 2 --only launch_flat_comb --out artifacts/codex-b078-amt-s25/after/full` po dodaniu opcji diagnostycznej.
