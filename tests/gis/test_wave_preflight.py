@@ -1,3 +1,5 @@
+import hashlib
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -51,6 +53,55 @@ def test_anchor_baseline_signature_follows_import_sources(wave_files, name):
     before = wave.signature(wave_files, "anchor", ["a"])
     (wave_files / "regions/a" / name).write_text("new verified anchor", encoding="utf-8")
     assert wave.signature(wave_files, "anchor", ["a"]) != before
+
+
+_GRAPH_LF = b'{\n  "nodes": [1, 2]\n}\n'
+_CHUNK_BYTES = b"glTF\r\n\n"
+
+
+@pytest.fixture
+def verified_anchor(wave_files):
+    region = wave_files / "regions/a"
+    (region / "route_start.json").write_text(
+        json.dumps({"region": "a", "points_en": [[0, 0], [1, 0]]}), encoding="utf-8"
+    )
+    chunks = []
+    for name in ("chunk_0_0.glb", "chunk_0_0.low.glb"):
+        chunk = wave_files / "derived/a/world" / name
+        chunk.write_bytes(_CHUNK_BYTES)
+        chunks.append({
+            "file": chunk.relative_to(wave_files).as_posix(),
+            "bytes": len(_CHUNK_BYTES),
+            "sha256": hashlib.sha256(_CHUNK_BYTES).hexdigest(),
+        })
+    high, low = chunks
+    (region / "generated/world_manifest.json").write_text(json.dumps({
+        "sources_sha256": {"roads.graph.json": hashlib.sha256(_GRAPH_LF).hexdigest()},
+        "chunks": [dict(high, low=low)],
+    }), encoding="utf-8")
+    graph = region / "roads.graph.json"
+    graph.write_bytes(_GRAPH_LF)
+    return graph
+
+
+@pytest.mark.parametrize("line_ending", [b"\n", b"\r\n"], ids=["LF", "CRLF"])
+def test_anchor_accepts_equivalent_graph_line_endings(verified_anchor, line_ending):
+    verified_anchor.write_bytes(_GRAPH_LF.replace(b"\n", line_ending))
+    wave.anchor_files("a", verify=True)
+
+
+def test_anchor_rejects_changed_graph_content(verified_anchor):
+    verified_anchor.write_bytes(_GRAPH_LF.replace(b"2", b"3"))
+    with pytest.raises(ValueError, match="GLB z innego grafu"):
+        wave.anchor_files("a", verify=True)
+
+
+@pytest.mark.parametrize("name", ["chunk_0_0.glb", "chunk_0_0.low.glb"], ids=["High", "Low"])
+def test_anchor_rejects_changed_binary_sha_at_same_size(verified_anchor, wave_files, name):
+    # Moving CR preserves size and would be invisible to a newline-normalised digest.
+    (wave_files / "derived/a/world" / name).write_bytes(b"glTF\n\r\n")
+    with pytest.raises(ValueError, match=f"GLB niezgodny z manifestem: {name}"):
+        wave.anchor_files("a", verify=True)
 
 
 @pytest.mark.skipif(shutil.which("pwsh") is None, reason="PowerShell 7 required")
