@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - HEAD `7ac9ae942`, ADR 0345, raport B-165 i recenzja held3 potwierdzają jedno otwarte P2: zmiana częstotliwości podczas jazdy czeka w `Join()` na wątek zapisu (~6 s w próbie recenzenta).
 - Następny krok po dodaniu próby: `dotnet test tools/audio/recorder-runner/RecorderTests.csproj --filter RateChange_DoesNotWaitForCheckpoint`.
+
+## codex-b165fix-s25 · odtworzenie
+
+- Nowa próba celowo wstrzymuje checkpoint .NET. Na bazie zdarzenie zmiany częstotliwości nie wróciło przez 1014,9 ms, do zwolnienia checkpointu przez test. WAV po zwolnieniu miał 960 klatek.
+- Następny krok po przeniesieniu finalizacji na wątek zapisu: `dotnet test tools/audio/recorder-runner/RecorderTests.csproj`.
