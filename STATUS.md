@@ -1567,3 +1567,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: odczytać XML i linie `B-098` z logu bazowego: `rg "B-098" artifacts/codex-b098-hudalloc-s25/before`.
 - Przygotowano pomiar bajtów w samodzielnym playerze Win64 z kontrolnym `GC.Alloc` oraz licznikami dla sześciu stanów HUD-u. Próba offline x64 Mono potwierdza zgodność etykiet i spadek ze 4732 B do 1856 B dla zmienionej treści.
 - Następny krok: `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 before Player`, po zwolnieniu slotu przez import i próbę edytorową.
+- Bazowy PlayMode z celem Win64: 3/3. HUD otwarty: 1888 zdarzeń GC przy 32 odświeżeniach bez zmiany tekstu i 1920 przy zmieniającym się skręcie. HUD wyłączony i klatki pomiędzy odświeżeniami: 0 zdarzeń.
+- Następny krok: `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 before Truck`, potem te same polecenia z `Player`, `Profile` i `Visual`.
