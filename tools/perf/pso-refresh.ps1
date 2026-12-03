@@ -63,6 +63,7 @@ New-Item -ItemType Directory -Force $out | Out-Null
 function Build([string]$tag, [switch]$Dev) {
     $buildLog = Join-Path $out "build-$tag.log"
     pwsh -NoProfile -File scripts/unity-slot.ps1 -Acquire -Owner $Owner | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "could not acquire a Unity slot (exit $LASTEXITCODE)" }
     try {
         $a = @('-NoProfile', '-File', 'scripts/build-android.ps1', '-Tier', 'Low')
         if ($Dev) { $a += '-Development' }
@@ -129,4 +130,5 @@ for ($i = 1; $i -le $Repeats; $i++) {
 }
 $dirs = Get-ChildItem (Join-Path $out 'runs') -Directory | Sort-Object Name | ForEach-Object FullName
 python tools/perf/p99_spikes.py --summary @dirs | Tee-Object (Join-Path $out 'summary.txt')
+if ($LASTEXITCODE -ne 0) { throw "p99 summary failed (exit $LASTEXITCODE)" }
 L "done: $out (commit game/Assets/_Project/Rendering/Resources/Pso/*.graphicsstate)"

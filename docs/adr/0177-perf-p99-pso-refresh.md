@@ -30,6 +30,12 @@ Bramka 3, A16 (SM-A165F, Mali-G57 MC2, Vulkan), Low 30 FPS, odcinki G3-A i G3-B:
    `Rendering/Resources/Pso/`, build release, przed/po ×2 przeplatane, podsumowanie).
 3. Narzędzia: `tools/perf/phone-p99.ps1` (przejazdy A16 z blokadą PHONE_RUN), `tools/perf/p99_spikes.py` (rozkład skoków).
 
+**Obsługa po B-116.** APK wydania podaj przez `-BeforeApk`. Domyślnie skrypt buduje osobny APK Development do nagrania
+stanów. Przy `-SkipDevBuild -DevApk <apk>` sprawdza flagę debuggable w manifeście przez `aapt`. Nagranie (także z
+`-TraceFrom`) wymaga wpisów logcat potwierdzających Development, Vulkan, Low oraz zapis niepustej kolekcji dla każdego
+odcinka. Przed przejazdami zamknij edytory Unity i poczekaj na zwolnienie slotów Unity. `PHONE_RUN` wstrzymuje nowe
+przydziały na czas pomiaru.
+
 ## Wyniki przed/po (A16, Low 30 FPS, okno od 25 s; dowody `artifacts/perf-p99-0177/{s17-probe,trace,ab}`)
 Nowe kolekcje (build Development `7208ebff1a`, świat s17): g3a 85 wariantów / 159 stanów (stare 78/140), g3b 78/154 (stare 67/134)
 — +19/+20 stanów nieobjętych prewarmem = hipoteza potwierdzona. Warm-up obu: 2,8 s w czasie ładowania.

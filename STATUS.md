@@ -1823,3 +1823,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Gate12 normalizuje przecinki i przyjmuje tablice PowerShell. DryRun przez -File wybiera 2/2 wskazane scenariusze, parser PowerShell 5/5.
 - Gate12 i phone-p99 wykonują pomiar po sprawdzeniu PHONE_RUN i zajętych slotów Unity. PSO sprawdza manifest APK i potwierdzony zapis stanów w logu.
 - Następny krok: pwsh -NoProfile -File tests/scripts/test-phone-tools.ps1
+
+### Weryfikacja offline B-116
+- 9 kontroli test-phone-tools.ps1 PASS, pytest czterech wskazanych modułów GIS: 77 passed w 103,50 s. Slot heavy zwolniony.
+- Obejrzano PNG planu Gate12 (0/2 → 2/2). Brak kafli do odświeżenia. A16, Unity i rendery High clear/overcast do lidera po buildzie #12.
+- Następny krok lidera po integracji: pwsh -File scripts/gate12-phone.ps1 -Apk <czysty-APK> -Only s080_solo_1,s080_solo_2,s080_solo_3,s080_empty,s080_40t
