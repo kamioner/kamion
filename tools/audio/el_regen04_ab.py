@@ -45,11 +45,11 @@ def grid(root: Path) -> rs.LayerGrid:
     return ed.load_grid_el(man, "engine", "cab", 6)
 
 
-def render(g: rs.LayerGrid, rpm_of_t, dur: float) -> np.ndarray:
+def render(g: rs.LayerGrid, rpm_of_t, dur: float, gain: float = EL_CAB_SCALE) -> np.ndarray:
     n = int(FS / rs.FRAME_HZ)
     out = []
     for i in range(int(dur * rs.FRAME_HZ)):
-        g.update(rpm_of_t(i / rs.FRAME_HZ), 0.0, EL_CAB_SCALE)
+        g.update(rpm_of_t(i / rs.FRAME_HZ), 0.0, gain)
         out.append(g.render(n, FS))
     return np.concatenate(out)
 
