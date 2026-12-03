@@ -84,6 +84,9 @@ Używane tylko w pipeline, nie są dystrybuowane w buildzie: osmium (pyosmium, B
 
 ## Zasoby gry generowane kodem i wbudowane (Etap 1)
 
+Kadry porównawcze B-069 wykonano w Blenderze z własnej sceny kabiny `tools/blender/truck/interior/build_interior.py`
+i jej proceduralnych map z `make_textures.py`. Ponownie wygenerowane mapy służyły wyłącznie renderowi offline.
+
 | Zasób | Pochodzenie | Licencja | Użycie |
 |---|---|---|---|
 | Tekstury placu `Environment/DrivingLab/Textures/T_*.png` (asfalt, beton, kostka, żwir, trawa), siatki, materiały | generowane proceduralnie przez `DrivingLabSceneBuilder.cs` (szum z hasha, bez zewnętrznych zdjęć) | własne (repo) | DrivingLab |
