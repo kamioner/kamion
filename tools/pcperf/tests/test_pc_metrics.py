@@ -201,10 +201,47 @@ def test_missing_process_csv_is_incomplete_not_fail(tmp_path):
 
 def test_counters_unavailable_are_no_data(tmp_path):
     d = make_run(tmp_path, steady(6000, 15.0), draws=-1, tris=-1)
+    p = d / "frames.csv"
+    lines = p.read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(lines[1:], start=1):
+        fields = line.split(",")
+        fields[3:5] = ["0.000", "0.000"]
+        lines[i] = ",".join(fields)
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
     rep = pm.evaluate(pm.load_run(d), pm.load_budget(BUDGET), "zalecany")
-    assert rep["metrics"]["draw_calls"] is None
+    assert rep["verdict"] == "INCOMPLETE"
+    assert pm.exit_code(rep) == 0
+    assert not rep["invalid_reasons"]
+    assert rep["metrics"]["frame_ms"]["p99"] == 15.0
+    for metric in ("cpu_main_ms", "gpu_ms", "draw_calls", "tris"):
+        assert rep["metrics"][metric] is None
     st = {c["metric"]: c["status"] for c in rep["checks"]}
     assert st["draw_calls.p95"] == "NO_DATA" and st["tris.p95"] == "NO_DATA"
+
+
+@pytest.mark.parametrize("column,value", [
+    ("frame_ms", "NaN"), ("frame_ms", "+Inf"), ("frame_ms", "-Inf"),
+    ("frame_ms", "0"), ("frame_ms", "-1"), ("frame_ms", ""),
+    ("t_s", "NaN"), ("t_s", "Inf"), ("t_s", "-1"), ("t_s", "0.0100"),
+])
+def test_invalid_frame_timing_rejected_before_warmup(tmp_path, capsys, column, value):
+    d = make_run(tmp_path, steady(1000, 15.0))
+    p = d / "frames.csv"
+    lines = p.read_text(encoding="utf-8").splitlines()
+    fields = lines[3].split(",")  # t_s = 0.0300, poprzedni = 0.0150
+    fields[pm.FRAMES_HEADER.index(column)] = value
+    lines[3] = ",".join(fields)
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == pm.EXIT_INVALID
+    assert f"frames.csv: wiersz 4: {column}" in capsys.readouterr().err
+    assert not (d / "pc-report.json").exists()
+
+
+def test_equal_frame_timestamps_allowed_after_rounding(tmp_path):
+    d = make_run(tmp_path, steady(2, 15.0), fps_dt=0.00004)
+    run = pm.load_run(d)
+    assert [frame["t_s"] for frame in run.frames] == [0.0, 0.0]
 
 
 @pytest.mark.parametrize("kw,needle", [

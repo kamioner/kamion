@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
+
+## codex-b148-s25 · reprodukcja offline
+
+- Audyt `load_run`, `HANDOVER.md` i `artifacts/*/WYNIKI.md` nie wykazał wdrożenia B-148. Fixture dała 59 zaliczonych i 10 niezaliczonych testów. W 9 przypadkach wadliwy czas kończył się `PASS`, w 1 puste pole odrzucono bez wskazania kolumny i wiersza.
+- Następny krok po wdrożeniu walidacji. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/pcperf/tests`.
