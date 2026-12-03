@@ -1771,6 +1771,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Sekcja zawiera 10 pozycji (wcześniej 0). Kontrola wykazała identyczną pozostałą treść backlogu i brak zmian poza `BACKLOG-S21.md` i `STATUS.md`. Cztery zestawy GIS zaliczone, 77/77. Raport i dowód w `artifacts/codex-backlog-r5-s25/`.
 - Następny krok dla lidera: `git diff 49ca2f38c codex-backlog-r5-s25 -- docs/owner/BACKLOG-S21.md` i zlecenie próby spójności paczki #12.
 
+## codex-pack12-s25
+- Krok 1. Audyt backlogu, planu #12, ADR i testów dystrybucji. Obecne testy pokrywają osobno identyfikację danych, launchery i migawkę ODbL. Brak wspólnej próby rozpakowania obu wariantów i odrzucenia oferty z drugiego buildu.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist
+- Krok 2. Baza dystrybucji 76/76. Dodana próba obu wariantów przeszła, ale cztery rozbieżności metadanych zostały błędnie przyjęte (4 FAIL / 1 PASS).
+- Następny krok: poprawić walidację, następnie cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist
+- Krok 3. Paker sprawdza oba hashe deklarowane w build.json, krótki hash build-id.json i zgodność rewizji z paczką. Dodano przebieg kompatybilności z dopiskiem -dirty.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Krok 4. Próba zakresu #12 potwierdziła 68 i 81 kafli. Pytest 159/159 (82 dist, 77 GIS). Odbiór offline zapisany w docs/owner/ODBIOR-12.md, PNG przed i po obejrzane, ZIP-y syntetyczne i WYNIKI.md w katalogu dowodów. Lista redo pusta.
+- Następny krok (lider po integracji, w projekcie buildu): uv run --no-project python -B scripts/build12-scope.py --stage 2 --mode scenes --log <log-buildu> (dla wariantu 68 wybierz --stage 1), następnie uv run --no-project python -B scripts/package-windows.py <katalog-buildu> --dry-run
+
 ## codex-b100-cost-s25 · rozpoznanie WIP
 - B-100 nadal otwarte w kodzie bazowym f44664ced. Planer waży pełne i częściowe odcinki geometrią, a parser już udostępnia długość KRTG. Odczytano ADR 0164 i 0358 oraz źródłową recenzję M28.
 - Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i pomiar rzeczywistych plików KRTG.
@@ -1788,3 +1798,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-100 jest na gałęzi zadania (`6783d6aac`). Lokalny `main` (`ecde02435`) zawiera B-101 i B-104, lecz kod planera nadal waży krawędzie długością geometrii. Przejrzano ADR 0164 i 0358 oraz oba raporty offline.
 - Następny krok. `git merge --no-ff main` na `codex-b100b-merge-s25`, potem rozwiązać konflikt planera z zachowaniem obu zachowań.
+
+## codex-b100b-merge-s25 · scalenie WIP
+
+- Zachowano obie sekcje STATUS oraz wyjątek B-101 i kierunek startu w `RoutePlanner.cs`. Koszt startu pozostał proporcjonalny do długości KRTG. Próba wyjazdu z 200-metrowej polilinii o długości KRTG 80 m sprawdza teraz także koszt jej połowy.
+- Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

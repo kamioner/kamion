@@ -159,7 +159,8 @@ namespace Game.UI.Navigation
             float laneBar = route && g.OnRoute && !g.Arrived && g.Next >= 0 && g.NextLaneCount > 0 && g.NextLanesAllowed != 0 ? LaneBarH : 0f;
             var restr = m_Nav.Restriction;                      // ADR 0307: limit below the combination within 500 m
             float restrH = restr.Active ? RestrH : 0f;
-            float top = (route ? BannerH + laneBar : 0f) + restrH;
+            bool noReturn = m_Nav.ShowNoReturnWarning;
+            float top = (route ? BannerH + laneBar : 0f) + restrH + (noReturn ? StreetH : 0f);
             float mapH = H - top - StreetH;
 
             float kmh = Mathf.Abs(m_Nav.SpeedMs) * 3.6f;
@@ -197,6 +198,12 @@ namespace Game.UI.Navigation
             if (street.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(street), W * 0.5f, H - 11f, 19f, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
 
             if (route) Banner(d, g, path, W, laneBar, pal);
+            if (noReturn)
+            {
+                d.Rect(0f, 0f, W, StreetH, pal.Bar);
+                d.Rect(0f, 0f, 5f, StreetH, pal.Limit);
+                NavDraw.FitText(d, m_Fit, NavText.PointOfNoReturn, 16f, StreetH - 11f, 19f, W - 32f, pal.BarText);
+            }
             if (restr.Active) NavDraw.RestrictionStrip(d, m_B, 0f, top - restrH, W, restrH, 15f, 21f, 15f, restr, pal);
             d.End(terrain.Bg);
 

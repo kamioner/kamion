@@ -112,6 +112,84 @@ namespace NavRunner.Tests
         }
 
         [Fact]
+        public void B101_CargoCanLeaveOccupiedDestinationEdge()
+        {
+            var g = Highway(extraFlags: RouteGraph.FlagHgvDestination | RouteGraph.FlagOneway);
+            g.EdgeLength[1] = 80f;
+            var planner = new RoutePlanner(g) { StrictCargo = true, CargoGoalIsDelivery = false };
+            var path = RoutePath.For(g);
+
+            Assert.Equal(PlanStatus.Ok, planner.Plan(new Vector2(300, 0), 90f, new Vector2(550, 0), path));
+            Assert.Equal(new[] { 2, 10 }, path.Directed.AsSpan(0, path.DirectedCount).ToArray());
+            Assert.Equal(250f, path.Length);
+            Assert.Equal(40f / RoutePlanner.SpeedMs(g, 1) + 150f / RoutePlanner.SpeedMs(g, 5), path.CostSeconds, 4);
+        }
+
+        [Fact]
+        public void B101_CargoCannotLeaveOccupiedOneWayEdgeAgainstTraffic()
+        {
+            var g = Highway(extraFlags: RouteGraph.FlagHgvDestination | RouteGraph.FlagOneway);
+            var planner = new RoutePlanner(g) { StrictCargo = true };
+            var path = RoutePath.For(g);
+
+            Assert.Equal(PlanStatus.NoPath, planner.Plan(new Vector2(300, 0), 270f, new Vector2(550, 0), path));
+            Assert.Equal(PlanStatus.NoPath, planner.Plan(new Vector2(300, 0), 270f, new Vector2(350, 0), path));
+        }
+
+        [Fact]
+        public void B101_CargoCanReachDeliveryButCannotUseTheEdgeForTransit()
+        {
+            var g = Highway(extraFlags: RouteGraph.FlagHgvDestination | RouteGraph.FlagOneway);
+            var planner = new RoutePlanner(g) { StrictCargo = true };
+            var path = RoutePath.For(g);
+            var start = new Vector2(50, 0);
+            var delivery = new Vector2(350, 0);
+
+            Assert.Equal(PlanStatus.Ok, planner.Plan(start, float.NaN, delivery, path));
+            Assert.Equal(new[] { 0, 2 }, path.Directed.AsSpan(0, path.DirectedCount).ToArray());
+            Assert.Equal(300f, path.Length);
+
+            Assert.Equal(PlanStatus.Ok, planner.Plan(start, float.NaN, new Vector2(550, 0), path));
+            Assert.Equal(new[] { 1, 4, 6, 8, 10 }, path.Directed.AsSpan(0, path.DirectedCount).ToArray());
+            Assert.Equal(1000f, path.Length);
+
+            planner.CargoGoalIsDelivery = false;
+            Assert.Equal(PlanStatus.NoPath, planner.Plan(start, float.NaN, delivery, path));
+            Assert.Equal(PlanStatus.NoPath, planner.Plan(new Vector2(300, 0), 90f, delivery, path));
+        }
+
+        [Fact]
+        public void B101_CargoCannotUsePortalAsOccupiedDestinationEdge()
+        {
+            var g = Highway(extraFlags: RouteGraph.FlagHgvDestination | RouteGraph.FlagOneway);
+            g.NodeFlags[1] = g.NodeFlags[2] = RouteGraph.FlagNodeBoundary;
+            var planner = new RoutePlanner(g) { StrictCargo = true, AllowTileExit = true };
+            var path = RoutePath.For(g);
+
+            Assert.Equal(PlanStatus.NoPath, planner.Plan(new Vector2(300, 0), 90f, new Vector2(550, 0), path,
+                entryPortal: k_Nodes[1]));
+            Assert.Equal(PlanStatus.NoPath, planner.Plan(new Vector2(50, 0), 90f, new Vector2(350, 0), path,
+                exitPortal: k_Nodes[2]));
+        }
+
+        [Theory]
+        [InlineData(RouteGraph.FlagNoTruck, 0, 0, 0, 0)]
+        [InlineData(0, 3999, 0, 0, 0)]
+        [InlineData(0, 0, 1149, 0, 0)]
+        [InlineData(0, 0, 0, 399, 0)]
+        [InlineData(0, 0, 0, 0, 1646)]
+        public void B101_CargoExceptionNeverOverridesHardRestrictions(int flags, int mw, int mal, int mh, int ml)
+        {
+            var g = Highway((ushort)mw, (ushort)mal, (ushort)mh, (ushort)ml,
+                (byte)(RouteGraph.FlagHgvDestination | flags));
+            var planner = new RoutePlanner(g) { StrictCargo = true, RelaxTruckLimits = true };
+            var path = RoutePath.For(g);
+
+            Assert.Equal(PlanStatus.NoPath, planner.Plan(new Vector2(300, 0), 90f, new Vector2(550, 0), path));
+            Assert.Equal(PlanStatus.NoPath, planner.Plan(new Vector2(50, 0), 90f, new Vector2(350, 0), path));
+        }
+
+        [Fact]
         public void EdgeAllowed_MatchesTruckProfile()
         {
             var g = Highway(mw: 3999);
