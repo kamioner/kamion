@@ -150,8 +150,11 @@ def test_pix_dll_marks_dev_even_without_flag(tmp_path):
         pw.plan_package(b)
 
 
-def test_dirty_refused_unless_allowed(tmp_path):
+@pytest.mark.parametrize("recorded", [False, True])
+def test_dirty_refused_unless_allowed(tmp_path, recorded):
     b = make_build(tmp_path, name=f"kamion-0.1.0-{SHA}-dirty-regions", build_json={})
+    if recorded:
+        pw.postbuild.write_build_id(b, pw.postbuild.data_manifest(b), f"{SHA}-dirty")
     assert pw.main([str(b), "--out-dir", str(tmp_path / "d")]) == 2
     assert pw.main([str(b), "--out-dir", str(tmp_path / "d"), "--allow-dirty"]) == 0
     assert (tmp_path / "d" / f"{zname(b, '-regions-dirty')}.zip").is_file()
