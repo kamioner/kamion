@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 31/33 przed poprawką. W przypadku uszkodzonego głównego pliku wykonano 1 odmowę wymiany i 1 odmowę końcowego przeniesienia. Kolejny odczyt wybrał domyślne 60 FPS zamiast kopii ze schematem 9 i 75 FPS. Udana wymiana również nadpisywała dobrą kopię.
 - Następny krok. `dotnet test tools/settings-runner/Tests/SettingsTests.csproj --no-restore` po rozdzieleniu rotacji prawidłowych ustawień od kwarantanny uszkodzonego pliku.
+
+## codex-b163-s25 · poprawka
+
+- Zapis kieruje uszkodzony plik główny do `.bad`, a backup obraca wyłącznie z poprawnego pliku głównego. .NET 33/33. Po obu awariach odczyt odzyskał 75 FPS i schemat 9, kopia była identyczna bajtowo, a ponowienie zapisało 120 FPS.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

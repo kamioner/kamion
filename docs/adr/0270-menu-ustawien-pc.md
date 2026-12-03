@@ -110,3 +110,5 @@ Stan `origin/main` `0d91ee7db`. W §4 „auto = High jak ADR 0261” jest nieakt
 ## Odporność odczytu przy starcie
 
 Przed odczytem ustawień gra sprawdza składnię całego obiektu JSON. Znane pola nakłada na model z wartościami domyślnymi. Dotychczasowa kolejność odzyskiwania pozostaje w mocy.
+
+Do `.bak` trafia wyłącznie poprawny plik główny. Gdy plik główny jest uszkodzony, zapis kieruje go do `.bad` i zachowuje dotychczasową kopię, również gdy `File.Replace` wymaga przejścia na przenoszenie plików. Jeśli końcowe przeniesienie się nie powiedzie, odczyt odzyska ustawienia z `.bak`. Ponowienie zapisu nadpisze plik tymczasowy.
