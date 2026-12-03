@@ -1878,3 +1878,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
 - Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
+
+## codex-backlog-r8-s25 · rozpoznanie
+
+- Baza `0d7d0e871`, 173 pozycje po rundzie 7. Sprawdzono reguły, ADR streamingu, grafiki i sterowania, HANDOVER oraz raporty m.in. polskich nazw klawiszy, lusterek i nocnego B-087. D101 odracza ruch AI do czasu odbioru ciężarówki.
+- Następny krok. `rg -n 'Rebase|HiddenFor|LateUpdate|FixedUpdate|OnDeviceChange' game/Assets/_Project` i sprawdzenie nowych luk w ścieżkach wykonania oraz istniejących testach.
