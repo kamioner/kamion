@@ -1432,3 +1432,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/trailer_export.py -- --no-renders
 - Krok 3. Wyeksportowano komplet naczepy i zweryfikowano FBX-y (check_export PASS). Obejrzano cztery porównania High/Low × clear/overcast. Minimalny odstęp stop–przeciwmgłowe po eksporcie 105,85 mm.
 - Następny krok: dotnet test tools/lamp-check
+- Krok 4. Fotometria CPU: 187/187 w dotnet test tools/lamp-check.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
