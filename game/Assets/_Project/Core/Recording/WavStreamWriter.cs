@@ -7,8 +7,8 @@ namespace Game.Core.Recording
     /// <summary>
     /// Streams an <see cref="AudioRingBuffer"/> into a WAV file on its own background thread (ADR 0345). The header is
     /// rewritten with the current sizes and the file flushed to disk every <see cref="CheckpointSeconds"/>, so a crash or
-    /// a killed process leaves a valid file up to the last checkpoint; <see cref="Stop"/> drains the ring, writes the
-    /// final header and closes. Samples of blocks the ring dropped are written as silence (file length = audio clock).
+    /// a killed process leaves a valid file up to the last checkpoint. After <see cref="RequestStop"/>, the writer
+    /// drains the ring, writes the final header and closes. Dropped samples are written as silence (file length = audio clock).
     /// <see cref="Pump"/> and <see cref="Checkpoint"/> are public so tests can drive the writer synchronously
     /// (<see cref="Open"/> without <see cref="StartThread"/>).
     /// </summary>
@@ -20,15 +20,16 @@ namespace Game.Core.Recording
         public readonly WavSampleFormat Format;
         public float CheckpointSeconds = 2f;
         /// <summary>Called on the writer thread after every checkpoint (sidecar sync file); exceptions are swallowed.</summary>
-        public Action<WavStreamWriter> OnCheckpoint;
+        public volatile Action<WavStreamWriter> OnCheckpoint;
 
+        static readonly Action<WavStreamWriter> s_StopWithoutCallback = _ => { };
         readonly AudioRingBuffer m_Ring;
         readonly float[] m_Chunk;
         readonly byte[] m_Bytes;
         readonly byte[] m_Header;
         FileStream m_File;
         Thread m_Thread;
-        volatile bool m_Stop;
+        Action<WavStreamWriter> m_Finish;
         long m_DataBytes, m_ZeroFilled, m_DropHandled;
         int m_Checkpoints;
         bool m_Full;
@@ -62,26 +63,45 @@ namespace Game.Core.Recording
             string dir = System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(Path));
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
             m_File = new FileStream(Path, FileMode.Create, FileAccess.Write, FileShare.Read, 1 << 16);
-            WavFormat.WriteHeader(m_Header, Format, SampleRate, Channels, 0);
-            m_File.Write(m_Header, 0, WavFormat.HeaderSize(Format));
-            m_File.Flush(true);
+            try
+            {
+                WavFormat.WriteHeader(m_Header, Format, SampleRate, Channels, 0);
+                m_File.Write(m_Header, 0, WavFormat.HeaderSize(Format));
+                m_File.Flush(true);
+            }
+            catch
+            {
+                DisposeFile();
+                throw;
+            }
         }
 
-        public void StartThread()
+        public void StartThread(Action waitForProducer = null)
         {
+            if (m_Thread != null && m_Thread.IsAlive) throw new InvalidOperationException("WAV writer is already running.");
             if (m_File == null) Open();
-            m_Stop = false;
-            m_Thread = new Thread(Run) { Name = "WavStreamWriter", IsBackground = true, Priority = ThreadPriority.BelowNormal };
-            m_Thread.Start();
+            m_Finish = null;
+            try
+            {
+                var thread = new Thread(() => Run(waitForProducer)) { Name = "WavStreamWriter", IsBackground = true, Priority = ThreadPriority.BelowNormal };
+                thread.Start();
+                m_Thread = thread;
+            }
+            catch
+            {
+                DisposeFile();
+                throw;
+            }
         }
 
-        void Run()
+        void Run(Action waitForProducer)
         {
             var sw = System.Diagnostics.Stopwatch.StartNew();
             double next = CheckpointSeconds;
             try
             {
-                while (!m_Stop)
+                Action<WavStreamWriter> finish;
+                while ((finish = Volatile.Read(ref m_Finish)) == null)
                 {
                     Pump();
                     if (sw.Elapsed.TotalSeconds >= next)
@@ -91,8 +111,15 @@ namespace Game.Core.Recording
                     }
                     Thread.Sleep(20);
                 }
+                waitForProducer?.Invoke();
+                CloseFile(notifyCheckpoint: finish == s_StopWithoutCallback);
+                finish(this);
             }
-            catch (Exception e) { LastError = e.Message; }
+            catch (Exception e)
+            {
+                LastError = e.Message;
+                try { DisposeFile(); } catch { /* Preserve the original write error. */ }
+            }
         }
 
         /// <summary>Moves everything the ring holds into the file (plus silence for dropped blocks). Returns samples moved.</summary>
@@ -133,7 +160,9 @@ namespace Game.Core.Recording
         }
 
         /// <summary>Rewrites the header with the current sizes and flushes the file to disk.</summary>
-        public void Checkpoint()
+        public void Checkpoint() => Checkpoint(notifyCheckpoint: true);
+
+        void Checkpoint(bool notifyCheckpoint)
         {
             if (m_File == null) return;
             long pos = m_File.Position;
@@ -143,27 +172,51 @@ namespace Game.Core.Recording
             m_File.Seek(pos, SeekOrigin.Begin);
             m_File.Flush(true);
             m_Checkpoints++;
-            try { OnCheckpoint?.Invoke(this); } catch (Exception e) { LastError = e.Message; }
+            if (notifyCheckpoint)
+            {
+                try { OnCheckpoint?.Invoke(this); } catch (Exception e) { LastError = e.Message; }
+            }
         }
 
-        /// <summary>Stops the thread, drains the ring, writes the final header and closes the file. Idempotent.</summary>
+        /// <summary>Requests a threaded stop. The first request owns the callback, run after a successful WAV close.</summary>
+        public void RequestStop(Action<WavStreamWriter> onClosed = null) =>
+            Interlocked.CompareExchange(ref m_Finish, onClosed ?? s_StopWithoutCallback, null);
+
+        /// <summary>Waits for the writer, including its close callback. A timeout leaves file ownership with the writer.</summary>
+        public bool WaitForStop(int millisecondsTimeout)
+        {
+            var thread = m_Thread;
+            return thread == null || (thread != Thread.CurrentThread && thread.Join(millisecondsTimeout));
+        }
+
+        /// <summary>Closes a manually pumped file, or requests and waits for a threaded close.</summary>
         public void Stop()
         {
-            m_Stop = true;
-            // The final drain and sidecar must never race a checkpoint still on the writer thread.
-            if (m_Thread != null && m_Thread.IsAlive && Thread.CurrentThread != m_Thread) m_Thread.Join();
-            m_Thread = null;
+            if (m_Thread != null)
+            {
+                RequestStop();
+                WaitForStop(Timeout.Infinite);
+                return;
+            }
+            CloseFile(notifyCheckpoint: true);
+        }
+
+        void CloseFile(bool notifyCheckpoint)
+        {
             if (m_File == null) return;
             try
             {
                 Pump();
-                Checkpoint();
+                Checkpoint(notifyCheckpoint);
             }
-            finally
-            {
-                m_File.Dispose();
-                m_File = null;
-            }
+            finally { DisposeFile(); }
+        }
+
+        void DisposeFile()
+        {
+            var file = m_File;
+            m_File = null;
+            file?.Dispose();
         }
 
         public void Dispose() => Stop();

@@ -31,7 +31,10 @@ Sprawdzone na tej maszynie (24.11, GTX 1070, sterownik 582.78):
      ciszą, więc długość pliku = zegar karty dźwiękowej (zgranie z wideo nie ucieka).
    - Wątek zapisu `WavStreamWriter` (BelowNormal): co 20 ms opróżnia pierścień do pliku, co 2 s przepisuje nagłówek z
      aktualnymi rozmiarami i robi `Flush(true)` — po upadku gry plik jest poprawny do ostatniego punktu kontrolnego.
-     `OnApplicationQuit` / `OnDestroy`: opróżnienie, końcowy nagłówek, zamknięcie. Float32: fmt 18 B + chunk `fact`
+     Po zleceniu zakończenia ten sam wątek czeka na przyjęty blok audio, opróżnia bufor, utrwala nagłówek, zamyka WAV
+     i publikuje końcowy JSON. Przy wyjściu `OnApplicationQuit` / `OnDestroy` czekają łącznie najwyżej 2 s
+     (`WORKING_VALUE`). Po timeout pliki nadal należą do wątku zapisu. Jeśli proces zakończy się przed finalizacją,
+     punktem odzyskiwania pozostaje ostatni ukończony checkpoint. Float32: fmt 18 B + chunk `fact`
      (nagłówek 58 B), PCM16: 44 B. Limit RIFF 4 GiB (float stereo 48 kHz ≈ 3,1 h) — po nim próbki są pomijane (`full`).
    - Synchronizacja: przy starcie para (Stopwatch, `DateTime.UtcNow`, `Time.realtimeSinceStartupAsDouble`); wątek audio
      zapisuje znacznik Stopwatch pierwszego bloku i każdego kolejnego. Log: `[RECORD] audio -> ... utc0= realtime0=`,
@@ -40,7 +43,8 @@ Sprawdzone na tej maszynie (24.11, GTX 1070, sterownik 582.78):
      `lastPushFramesStart`, `framesWritten`, `droppedSamples`, `zeroFilledSamples`, `channelMismatchBlocks`, `closed`.
    - Wyłączone: jedno przejrzenie argumentów przy starcie i jeden odczyt `volatile bool` na blok DSP w szynie kabiny.
    - Zmiana konfiguracji audio w trakcie: `OnAudioConfigurationChanged` porównuje częstotliwość miksera z nagłówkiem
-     WAV. Przy różnicy rejestrator kończy nagranie, opróżnia bufor i zapisuje końcowy plik synchronizacji z
+     WAV. Przy różnicy od razu blokuje przyjmowanie nowych próbek i zleca finalizację bez czekania na dysk.
+     Wątek zapisu kończy nagranie i zapisuje plik synchronizacji z
      `closed: true`, `stopReason: "sampleRateChanged"` i `changedSampleRate` (nowa częstotliwość w Hz).
      `sampleRate` i liczniki opisują dotychczasowy WAV. Nagranie kończy się również przy zachowanej liczbie kanałów
      i wymaga ponownego uruchomienia gry z `-record_audio`, aby zacząć nowy plik. Przy tej samej częstotliwości

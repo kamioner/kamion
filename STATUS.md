@@ -1908,3 +1908,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Nowa próba celowo wstrzymuje checkpoint .NET. Na bazie zdarzenie zmiany częstotliwości nie wróciło przez 1014,9 ms, do zwolnienia checkpointu przez test. WAV po zwolnieniu miał 960 klatek.
 - Następny krok po przeniesieniu finalizacji na wątek zapisu: `dotnet test tools/audio/recorder-runner/RecorderTests.csproj`.
+
+## codex-b165fix-s25 · implementacja i próba .NET
+
+- Zdarzenie odcina przechwytywanie i zleca finalizację. Wątek zapisu czeka na przyjęty blok, opróżnia bufor, utrwala WAV i publikuje JSON. Wyjście czeka najwyżej raz, z limitem 2000 ms (`WORKING_VALUE`).
+- .NET 13/13. W próbie blokady zdarzenie wróciło po 1,1 ms, próba wyjścia i zniszczenia po 2003,4 ms. Po zwolnieniu checkpointu WAV miał 960 klatek i końcowy JSON `sampleRateChanged`. Obejrzano oba wykresy PNG.
+- Następny krok: odebrać wynik `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, zapisać raport.

@@ -30,6 +30,8 @@ namespace Game.Gameplay
         public const float RingSeconds = 20f;
         /// <summary>A pause longer than this between blocks is filled with silence (WORKING_VALUE; one DSP block is ~10.7 ms).</summary>
         public const float GapSeconds = 0.25f;
+        // WORKING_VALUE: max time to finalize when Unity is already shutting down.
+        const int ShutdownWaitMilliseconds = 2000;
 
         static volatile bool s_On;
         static int s_Pushing;
@@ -47,7 +49,8 @@ namespace Game.Gameplay
         AudioListener m_Listener;
         GameAudioRecorderTap m_Tap;
         float m_NextFollow, m_NextStatus;
-        bool m_FirstLogged, m_Closed;
+        bool m_FirstLogged, m_Finalized, m_CloseLogged, m_ShutdownWaited;
+        string m_StopReason;
         int m_Rate;
 
         public static bool Active => s_On;
@@ -100,8 +103,9 @@ namespace Game.Gameplay
             try
             {
                 Begin(m_Path, m_Rate, ch, m_Format, Time.realtimeSinceStartupAsDouble);
-                m_Writer = new WavStreamWriter(m_Path, m_Rate, ch, m_Format, s_Ring) { OnCheckpoint = w => WriteSync(w) };
-                m_Writer.StartThread();
+                var writer = new WavStreamWriter(m_Path, m_Rate, ch, m_Format, s_Ring) { OnCheckpoint = w => WriteSync(w) };
+                writer.StartThread(WaitForAudioProducer);
+                m_Writer = writer;
                 Debug.Log(string.Format(CultureInfo.InvariantCulture,
                     "[RECORD] audio -> '{0}' rate={1} ch={2} format={3} dsp={4} ring={5:F1}s utc0={6:o} realtime0={7:F4}",
                     m_Path, m_Rate, ch, m_Format, cfg.dspBufferSize, (double)s_Ring.Capacity / (m_Rate * ch), s_Utc0, s_Rt0));
@@ -134,6 +138,11 @@ namespace Game.Gameplay
         public static void End()
         {
             s_On = false;
+            WaitForAudioProducer();
+        }
+
+        static void WaitForAudioProducer()
+        {
             var wait = new SpinWait();
             while (Volatile.Read(ref s_Pushing) != 0) wait.SpinOnce();
         }
@@ -222,7 +231,12 @@ namespace Game.Gameplay
 
         void Update()
         {
-            if (!s_On) return;
+            if (!s_On)
+            {
+                if (m_StopReason != null && !m_CloseLogged && m_Writer != null && m_Writer.WaitForStop(0))
+                    LogClose();
+                return;
+            }
             float t = Time.realtimeSinceStartup;
             // no listener (it died with its scene): look every frame, so the gap (filled with silence) stays short
             if (t >= m_NextFollow || m_Listener == null)
@@ -263,8 +277,8 @@ namespace Game.Gameplay
             int rate = AudioSettings.outputSampleRate;
             if (rate != m_Rate)
             {
-                Close("sampleRateChanged", rate);
-                Debug.LogWarning($"[RECORD] mixer sample rate changed from {m_Rate} Hz to {rate} Hz (device={deviceWasChanged}); WAV recording ended");
+                RequestClose("sampleRateChanged", rate);
+                Debug.LogWarning($"[RECORD] mixer sample rate changed from {m_Rate} Hz to {rate} Hz (device={deviceWasChanged}); finalizing WAV");
                 return;
             }
             var cfg = AudioSettings.GetConfiguration();
@@ -273,7 +287,7 @@ namespace Game.Gameplay
 
         void WriteSync(WavStreamWriter w, string stopReason = null, int? changedRate = null)
         {
-            // writer thread (checkpoints) or main thread (close): small JSON, temp file + move so a crash never leaves half a file
+            // Writer thread: temp file + replace so a crash never leaves half a JSON file.
             long first = Interlocked.Read(ref s_FirstTicks), last = Volatile.Read(ref s_LastTicks);
             var sb = new StringBuilder(640);
             var ci = CultureInfo.InvariantCulture;
@@ -312,29 +326,47 @@ namespace Game.Gameplay
             else File.Move(tmp, target);
         }
 
-        void Close(string why, int? changedRate = null)
+        void RequestClose(string why, int? changedRate = null)
         {
-            if (m_Closed) return;
-            m_Closed = true;
-            End();
+            if (m_StopReason != null) return;
+            m_StopReason = why;
+            s_On = false;
             AudioSettings.OnAudioConfigurationChanged -= OnConfigChanged;
-            if (m_Writer == null) return;
-            try
+            m_Writer?.RequestStop(w =>
             {
-                m_Writer.OnCheckpoint = null;
-                m_Writer.Stop();
-                WriteSync(m_Writer, why, changedRate);
-                Debug.Log(string.Format(CultureInfo.InvariantCulture,
-                    "[RECORD] closed ({0}): '{1}' {2:F1} s, frames={3} dropped={4} zeroFilled={5} mismatch={6} full={7} gaps={9} ({10:F2} s){8}",
-                    why, m_Path, m_Writer.SecondsWritten, m_Writer.FramesWritten, s_Ring.DroppedSamples, m_Writer.ZeroFilledSamples,
-                    ChannelMismatchBlocks, m_Writer.Full, m_Writer.LastError != null ? " error=" + m_Writer.LastError : "", Gaps, (double)GapFrames / m_Rate));
-            }
-            catch (Exception e) { Debug.LogWarning("[RECORD] close failed: " + e.Message); }
+                WriteSync(w, why, changedRate);
+                m_Finalized = true;
+            });
         }
 
-        void OnApplicationQuit() => Close("quit");
+        void LogClose()
+        {
+            m_CloseLogged = true;
+            if (!m_Finalized)
+            {
+                Debug.LogWarning("[RECORD] close failed: " + m_Writer.LastError);
+                return;
+            }
+            Debug.Log(string.Format(CultureInfo.InvariantCulture,
+                    "[RECORD] closed ({0}): '{1}' {2:F1} s, frames={3} dropped={4} zeroFilled={5} mismatch={6} full={7} gaps={9} ({10:F2} s){8}",
+                    m_StopReason, m_Path, m_Writer.SecondsWritten, m_Writer.FramesWritten, s_Ring.DroppedSamples, m_Writer.ZeroFilledSamples,
+                    ChannelMismatchBlocks, m_Writer.Full, m_Writer.LastError != null ? " error=" + m_Writer.LastError : "", Gaps, (double)GapFrames / m_Rate));
+        }
 
-        void OnDestroy() => Close("destroy");
+        void CloseOnShutdown(string why)
+        {
+            RequestClose(why);
+            if (m_Writer == null || m_CloseLogged || m_ShutdownWaited) return;
+            m_ShutdownWaited = true;
+            if (m_Writer.WaitForStop(ShutdownWaitMilliseconds))
+                LogClose();
+            else
+                Debug.LogWarning($"[RECORD] shutdown timed out after {ShutdownWaitMilliseconds} ms waiting for WAV finalization");
+        }
+
+        void OnApplicationQuit() => CloseOnShutdown("quit");
+
+        void OnDestroy() => CloseOnShutdown("destroy");
     }
 
     /// <summary>Own tap on the AudioListener object when it has no <see cref="CabinBusFilter"/> (ADR 0345).</summary>
