@@ -36,6 +36,14 @@ def dominant(x: np.ndarray, fs: int, near: float) -> float:
     return float(f[k][np.argmax(pr[k])])
 
 
+def octave_metrics(x: np.ndarray, fs: int, expected_hz: float) -> dict:
+    """ADR 0138: compare the periodic pitch with the nominal firing line."""
+    f_y, ap = yin_f0(x, fs)
+    ratio = f_y / expected_hz
+    return {"yin_hz": f_y, "yin_ratio": ratio, "yin_aperiodicity": ap,
+            "octave_low": bool(ap < 0.35 and ratio < 0.7)}
+
+
 def band_levels(x: np.ndarray, fs: int) -> np.ndarray:
     """1/3-octave band levels 50 Hz-12.5 kHz (dB) after removing the broadband level (mean over bands)."""
     f, p = signal.welch(x, fs, nperseg=1 << 14)
@@ -90,9 +98,7 @@ def main() -> int:
             r["dom_hz"], r["expected_hz"], r["pitch_err_pct"] = fd, f_exp, 100 * (fd - f_exp) / f_exp
             # octave check (ADR 0138, report only): period of the cell vs the grid line; ratio ~0.5 at low
             # aperiodicity = the loop is heard an octave below its neighbours
-            f_y, ap = yin_f0(x, fs)
-            r["yin_ratio"], r["yin_aperiodicity"] = f_y / f_exp, ap
-            r["octave_low"] = bool(ap < 0.35 and f_y / f_exp < 0.7)
+            r.update(octave_metrics(x, fs, f_exp))
         fail = (abs(r.get("pitch_err_pct", 0)) > 4 or s["seam_jump_ratio"] >= 1 or s["seam_hf_spike_db"] >= 6
                 or r["peak_dbfs"] > -1)
         r["pass"] = not fail
