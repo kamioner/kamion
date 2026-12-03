@@ -1832,3 +1832,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b116fix-s25 · rozpoznanie P2
 - Baza cf043f9e5. Raporty B-116, recenzji i integracji po #12 oraz HANDOVER nie wykazują wcześniejszej poprawki tej regresji. W kodzie wyjątek Start-AdbServer nadal przerywa Wait-Device przed sprawdzeniem stanu.
 - Następny krok. `pwsh -NoProfile -File tests/scripts/test-phone-tools.ps1 -OutDir artifacts/codex-b116fix-s25/przed/proby` po dodaniu próby z atrapą adb.
+### Reprodukcja P2
+- Nowy test offline na bazie przerywa po 1 z 20 startów, bez sprawdzenia stanu i bez odczekania. Log zapisano w `artifacts/codex-b116fix-s25/przed/powershell.log`.
+- Następny krok po poprawce. `pwsh -NoProfile -File tests/scripts/test-phone-tools.ps1 -OutDir artifacts/codex-b116fix-s25/po/proby`
