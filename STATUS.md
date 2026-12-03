@@ -1543,3 +1543,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. W pierwszych kadrach przy obniżeniach ujawnił się asfalt na kostce i trójkąty P-13 na wschodnim P-11. Generator przycina siatkę oraz kolizję asfaltu pod azylem. Eraser ograniczono do kolidującego źródła P-13.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b020b-island-s25/export_offline.py before after
+
+- Krok 7. Obejrzano osiem końcowych PNG. Niezależny visual-critic dał PASS offline. Dwa testy raportu porównywały nowe wpisy z historycznym eksportem C. Dodano sprawdzenie wersji raportu oraz test zastosowania profili w generatorze. Naprawiono wejście w ścieżkę najazdów w uproszczonej geometrii bez najazdów EC.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_ec_refuge_b020.py tests/gis/test_b022_signs.py tests/gis/test_gate3_landmarks.py tests/gis/test_p1b_0172.py tests/gis/test_gores.py tests/gis/test_pavements_0237.py tests/gis/test_driveway_crossing_s24.py tests/gis/test_junction_paint.py

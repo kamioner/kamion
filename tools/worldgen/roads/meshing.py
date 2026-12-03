@@ -1839,6 +1839,7 @@ def _outward(j, p, tag, nxt_tag=None):
 
 def build_corner_strips(buf, net, j, bnd, zb, coarse, outline=None):
     n = len(bnd)
+    landings = getattr(net, "kerb_landings", ())
     # indices of arm end-left (start of corner) and next arm end-right (end of corner)
     starts = [k for k, (_, t) in enumerate(bnd) if t[0] == "end" and t[2] == 1.0]
     for k0 in starts:
@@ -1910,8 +1911,8 @@ def build_corner_strips(buf, net, j, bnd, zb, coarse, outline=None):
         params = [(URBAN, float(r), float(g), p[3], MAT_FLUSH_ROAD) if (p[0] == URBAN and np.isfinite(g)) else
                   ((p[0], 0.0, p[2], p[3], p[4]) if (p[0] == URBAN and p[4] == MAT_FLUSH_ROAD) else p)
                   for p, g, r in zip(params, gaps, rise)]
-        if not _patch_on_bridge(j):
-            _lower_crossing_landings(G, params, getattr(net, "kerb_landings", ()))
+        if landings and not _patch_on_bridge(j):
+            _lower_crossing_landings(G, params, landings)
         cr_mixed = getattr(j, "compact", None) is not None and cv is not None and len({p[0] for p in params}) > 1
         if cr_mixed:
             # ADR 0227 D41 (e): a corner of a compact roundabout between a rural and a kerbed arm becomes one kerbed

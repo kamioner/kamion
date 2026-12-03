@@ -51,6 +51,7 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
     buf = meshing.MeshBuf()
     gores.build(buf, net, plan)
     assert not plan.overrides_stale
+    assert {o["id"] for o in plan.overrides_applied} == {"ec-refuge", "ec-refuge-roadbed"}
     asphalt = next(g for g in plan.gores if g.why == "override:ec-refuge-roadbed")
     assert asphalt.built
     assert gap.difference(asphalt.poly).area < 0.1
@@ -103,6 +104,14 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
     assert [lamp["e"], lamp["n"]] == overrides["ec-island-lamp"]["at_en"]
     assert lamp["z"] == pytest.approx(island.top_z([lamp["e"], lamp["n"]]))
     assert consistency.SurfaceIndex(buf.parts).classify([[lamp["e"], lamp["n"], lamp["z"]]])[0] == "sidewalk"
+
+
+def test_carriageway_profiles_are_applied_to_the_ec_approaches():
+    net, _, _, _ = pipeline.build_network("bialystok-industrial-c", seam_taper=False)
+    assert {"ec-west-carriageway-ortho", "ec-east-carriageway-ortho"} <= {o["id"] for o in net.overrides_applied}
+    for edge in ("w177903961:1882953821-1883043017", "w177903962:1883043012-1882953792"):
+        sec = net.sections[edge]
+        assert sec.width_profile and sec.center_offset_profile and sec.lane_follow
 
 
 def test_y_row_has_two_heads_per_column_and_a_single_mounted_sign_stack():
