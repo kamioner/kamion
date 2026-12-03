@@ -1993,3 +1993,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez współdzielony wgpy.cmd: 94/94 w 62,44 s (pogoda 11, doctor 6, budżety GIS 77). Rzeczywisty doctor -Offline zwrócił 0. Tabela 233 → 233 unikalne ID, TOP-20 rund 6–10 zgodne z bazą. Obejrzano PNG przed i po. Unity i generowanie kafli pozostawiono poza przebiegiem; lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. W katalogu integracyjnym: git log --first-parent --oneline e59425015..codex-docs-merge-s25 i git diff --stat e59425015..codex-docs-merge-s25, następnie własna integracja i pwsh -NoProfile -File scripts/doctor.ps1 -Offline. Dowody i zakres przyszłego odbioru Unity w artifacts/codex-docs-merge-s25/WYNIKI.md.
+
+## codex-b233-s25 · rozpoznanie
+
+- Baza `2da74e3eb`. HANDOVER i ODBIOR-11 dokumentują odsłuch, a test EditMode liczy 100 pozycji, w tym dwa historyczne klucze B14. W raportach i nav-runnerze brak odtwarzalnej próby offline z usunięciem lub powieleniem klucza.
+- Następny krok po dodaniu próby offline. `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~NavVoicePackTests`.
