@@ -97,7 +97,7 @@ Stan bazowy `c584bd190`. Priorytety i rozmiary są szacunkami `WORKING_VALUE`. K
 | 15 | B-142 | Podłączyć prostą próbę .NET do scenariuszy bieg jałowy, hamowanie silnikiem i napęd. Porównać z zapisanymi wejściami i rozliczyć litry oraz stan licznika. Kalibrację oznaczyć `WORKING_VALUE`, jeśli brakuje źródła. |
 | 16 | B-143 | Odbiór offline zaliczony w .NET (6 prób). Równowagi 86/94°C, zimny rozruch od 7°C, stygnięcie po wyłączeniu i granica kontrolki udokumentowane w raporcie `artifacts/codex-b143-s25/WYNIKI.md`. Kontrolka włącza się dla podanego stanu 105°C, a nominalny rozruch jej nie osiąga. |
 | 17 | B-147 | Na syntetycznym JSON sprawdzić migrację identycznej akcji przy minifikacji, wcięciach, tabulatorze i złamaniu linii. Zachować identyfikator wiązania i inne wartości tekstowe. |
-| 18 | B-152 | Wygenerować wycinek kładki i brzegu z istniejących danych lub fixture. Zmierzyć zakończenie balustrady i profil obu skarp przed/po. Wzorzec to archiwalne ujęcia znad rzeki oraz z kabiny. |
+| 18 | B-152 | Wygenerować wycinek kładki i brzegu z istniejących danych lub fixture. Zmierzyć zakończenie balustrady i profil obu skarp przed/po. Wzorzec to archiwalne ujęcia znad rzeki oraz z kabiny. [Wynik offline](../../artifacts/codex-b152-s25/WYNIKI.md). |
 | 19 | B-153 | Zmierzyć światło pod lewą kapą na przekroju zachodnim DK65 i sprawdzić sąsiedni tor względem lokalnej geometrii. Wykazać zachowaną skrajnię i budżet na wycinku. Zakres osprzętu kolejowego potwierdzić na dostępnych materiałach lokalnych. |
 | 20 | B-139 | **Wykonano offline.** Odtworzono oba błędy ADR 0186. Test pilnuje siedmiu wpisów narożnika P11-063, przepuszcza trzy opisane nasadzenia w C i wykrywa brak `reason` lub `confidence`. Wpis HLOD z B-052 (`566167efd`) ma `confidence: medium`. |
 
