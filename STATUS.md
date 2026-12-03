@@ -1587,3 +1587,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisie macierzy: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1`.
 - Przebieg 42/1 zakończony. Wszystkie 1270 ścieżek ma SHA-256 zgodne z 1/1 i 1/2. Po pomiarze różnic pierwszy plik nadal nie występuje.
 - Następny krok po 42/2: `Get-Content artifacts/codex-b039-determinism-s25/matrix/matrix.json`; rezultat wizualny z `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1`.
+- Kontrola offline zapisuje bezpośrednio PNG z kopii skryptu `render_control.py`, przy tej samej kamerze i konfiguracji High obu przebiegów.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1` po zwolnieniu slotu macierzy.
