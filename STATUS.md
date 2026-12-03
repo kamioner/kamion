@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0332, HANDOVER i raporty potwierdzają istniejący mechanizm zaniku chmur oraz statyczne kadry High. Brak dowodu dla przerwanego przejścia i pauzy w B-182.
 - Następny krok. `pwsh -NoProfile -File tools/rendering/cloud-tile-runner/run.ps1 -OutputDir artifacts/codex-b182-s25` uruchomi próbę .NET na metodach pobranych z runtime.
+
+## codex-b182-s25 · próba .NET
+
+- Cztery przebiegi z kodu runtime przeszły. Na drugim rebase waga została na 0,5, podmiana fazy odbyła się przy 0, a cel osiągnął 1. Próby objęły pauzę w obu połowach drugiego zaniku.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
