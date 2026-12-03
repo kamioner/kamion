@@ -1890,3 +1890,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b172-s25 — poprawka i próba na Windows
 - Lista sum zachowuje polską ścieżkę w UTF-8 bez BOM. `Expand-Archive` oraz blok z README w PowerShell 7.7.0 potwierdziły wszystkie sumy i wykryły podmianę pliku z `[1]` oraz dwiema spacjami. Obejrzano PNG przed/po.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b172-s25 — odbiór offline
+- 160/160 pytest, w tym testy dystrybucji i cztery wskazane zestawy GIS. Blok z README przeszedł na oryginale i wykrył podmianę w PowerShell 7.7 oraz Windows PowerShell 5.1. Raport i PNG w `artifacts/codex-b172-s25/` oraz we wspólnym katalogu dowodów.
+- Następny krok lidera po publikacji #12 i integracji gałęzi: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' scripts/package-windows.py $build12`, następnie blok z README wypakowanej paczki. Kafle do odświeżenia: 0.
