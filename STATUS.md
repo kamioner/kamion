@@ -1862,3 +1862,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-review-held-s25
 - Przeczytano reguły i sprawdzono HANDOVER oraz raporty autorów. Brak gotowej recenzji dziesięciu diffów. Przypięto main i głowy gałęzi w artifacts/codex-review-held-s25/refs.txt.
 - Następny krok: git diff main...codex-b092-s25 i analogicznie dla pozostałych przypiętych głów.
+- Przejrzano 10 diffów i powiązane ADR-y. Siedem nowych skryptów Unity ma pary .meta i odrębne GUID. Unity 6.3 dokumentuje pomijanie AndroidBlitType na Vulkanie.
+- Następny krok: git show codex-b136-s25:tests/gis/test_direction_signs_0236.py; odtworzyć brakującą tablicę i skompilować zmieniony C# offline.
