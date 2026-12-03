@@ -143,8 +143,7 @@ half3 KamionStreetLampDiffuse(float3 positionWS, half3 n)
 
 // ADR 0191: diffuse + GGX (same normalisation as the sun term of the world shaders) of the lamp pools. The highlight
 // - the long bright streak of a lamp on asphalt towards the viewer - runs only where _KamionLampSpec is on (tier flag).
-half3 KamionLampPoolsLit(float3 positionWS, half3 n, float3 V, half r, half r2, half3 diffColor, half3 specColor,
-                        half streetLampDirect)
+half3 KamionLampPoolsLit(float3 positionWS, half3 n, float3 V, half r, half r2, half3 diffColor, half3 specColor)
 {
     float3 dif = 0.0, spc = 0.0;
     float3 floorLight = 0.0;
@@ -175,7 +174,7 @@ half3 KamionLampPoolsLit(float3 positionWS, half3 n, float3 V, half r, half r2, 
         }
         floorLight = KamionLampFloor(near2, n);
     }
-    float3 lighting = (_KamionLampColor.rgb * (dif * diffColor + spc * specColor)) * streetLampDirect + floorLight * diffColor;
+    float3 lighting = _KamionLampColor.rgb * (dif * diffColor + spc * specColor) + floorLight * diffColor;
     if (_KamionHeadlampOn > 0.5)
     {
         // night-pc-s23: diffuse + (tier flag _KamionLampSpec) the GGX highlight of the two dipped beams, same

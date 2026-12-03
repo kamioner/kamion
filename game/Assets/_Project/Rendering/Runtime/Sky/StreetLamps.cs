@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Game.Rendering
 {
@@ -9,9 +10,9 @@ namespace Game.Rendering
     /// - writes the lamp luminance into the glass materials (Kamion/World Surface _Emission, cd/m²) and the global switch
     ///   _KamionStreetLamps from the sun elevation (Polish municipal lighting runs on astronomical clocks / twilight
     ///   switches: ADR 0199 fade from −2° to −3.5° sun elevation, see <see cref="SwitchOnStartDeg"/>);
-    /// - on tiers with <see cref="QualityProfile.Tier.streetLights"/> > 0 keeps that many real point lights at the lamp
-    ///   heads nearest to the camera (re-chosen 4× a second, no allocation); since ADR 0062 they light vehicles and props
-    ///   only (Kamion/World Surface ignores them and draws the analytic pools below, so nothing is lit twice);
+    /// - on tiers with <see cref="QualityProfile.Tier.streetLights"/> > 0 keeps that many real spotlights at the lamp
+    ///   heads nearest to the camera (re-chosen 4× a second, no allocation); these light URP Lit props, with a rendering
+    ///   layer exclusion for arched galvanised steel. World and truck shaders draw the analytic pools below;
     /// - ADR 0062 (review r8 N-20), every tier with <see cref="QualityProfile.Tier.lampPools"/> > 0: the heads nearest to a
     ///   focus 30 m ahead of the camera go to the world shader as a global array (_KamionLampPos, xyz + fade weight) and
     ///   Kamion/World Surface adds their inverse-square light with a full-cutoff luminaire shape (constant to 60° from the
@@ -32,6 +33,8 @@ namespace Game.Rendering
     {
         public const float LensLuminance = 2.0e5f;
         public const float DownIntensityCd = 2500f;
+        // Arched galvanised steel is lit by the sun, without the fixture's shadowless street spots.
+        public const uint ArchedLampSteelRenderingLayer = 1u << 1;
         static readonly Color k_LedDefault = new Color(1f, 0.93f, 0.82f), k_Sodium = new Color(1f, 0.62f, 0.25f);
         static Color k_Led = k_LedDefault;
 
@@ -325,6 +328,8 @@ namespace Game.Rendering
                 l.range = 30f;
                 l.color = k_Led;
                 l.shadows = LightShadows.None;
+                var lightData = l.GetUniversalAdditionalLightData();
+                lightData.renderingLayers = (uint)lightData.renderingLayers & ~ArchedLampSteelRenderingLayer;
                 l.renderMode = LightRenderMode.ForcePixel;
                 l.enabled = false;
                 m_Lights[i] = l;

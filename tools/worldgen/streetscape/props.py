@@ -228,15 +228,14 @@ def lamp_arc(h=9.0, reach=2.2, double=False):
     (CC0 photo 20210904_101250, Rakoon, Commons: tall arched columns along the lane; reference only, proportions
     by eye: column ~9 m, arm ~2 m; WORKING_VALUE). Arm along +y."""
     m, l1, col = Mesh(), Mesh(), Mesh()
-    steel = "steel_lamp_arc"
     m.pole_height = l1.pole_height = h
     for mm, seg in ((m, 10), (l1, 5)):
         mm.box("concrete_base", [0, 0, -0.01], 0.28, 0.28, 0.09)
-        mm.tube(steel, [0, 0, 0.08], [0, 0, 1.1], 0.095, 0.085, seg)             # base section with the hatch
-        mm.tube(steel, [0, 0, 1.1], [0, 0, h - 1.6], 0.075, 0.045, seg)
+        mm.tube("steel_galv", [0, 0, 0.08], [0, 0, 1.1], 0.095, 0.085, seg)             # base section with the hatch
+        mm.tube("steel_galv", [0, 0, 1.1], [0, 0, h - 1.6], 0.075, 0.045, seg)
         if seg > 5:
-            mm.box(steel, [0, -0.092, 0.62], 0.045, 0.006, 0.16)                 # service hatch
-            mm.tube(steel, [0, 0, 1.08], [0, 0, 1.13], 0.10, 0.08, seg)          # collar
+            mm.box("steel_galv", [0, -0.092, 0.62], 0.045, 0.006, 0.16)                 # service hatch
+            mm.tube("steel_galv", [0, 0, 1.08], [0, 0, 1.13], 0.10, 0.08, seg)          # collar
         for sgn in ((1, -1) if double else (1,)):
             pts = [np.array([0.0, 0.0, h - 1.6])]
             n = 8 if seg > 5 else 4
@@ -244,7 +243,7 @@ def lamp_arc(h=9.0, reach=2.2, double=False):
                 a = k / n * math.pi / 2
                 pts.append(np.array([0.0, sgn * reach * (1 - math.cos(a)), h - 1.6 + 1.6 * math.sin(a)]))
             for a_, b_ in zip(pts[:-1], pts[1:]):
-                mm.tube(steel, a_, b_, 0.04, 0.035, max(4, seg // 2), cap=False)
+                mm.tube("steel_galv", a_, b_, 0.04, 0.035, max(4, seg // 2), cap=False)
             e = pts[-1]
             mm.box("luminaire_old", e + [0, sgn * 0.34, -0.02], 0.13, 0.38, 0.07)
             mm.quad("lamp_glass_sodium", e + [-0.10, sgn * 0.05, -0.092], e + [0.10, sgn * 0.05, -0.092],

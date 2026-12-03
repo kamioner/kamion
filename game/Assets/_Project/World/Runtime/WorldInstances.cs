@@ -798,6 +798,7 @@ namespace Game.World
             if (m_ThinCastersOff && m_ThinCaster[proto]) mask = 0;       // ADR 0240: Low cannot resolve thin casters
             var shadows = (mask & (1 << lod)) != 0 ? ShadowCastingMode.On : ShadowCastingMode.Off;
             int m0 = p.materialStart[lod];
+            bool archedLamp = p.name.StartsWith("lamp_arc_", StringComparison.Ordinal);
             bool useWear = m_HasWear != null && m_HasWear[proto] && m_WearBatch[slot] != null;
             if (useWear)
             {
@@ -820,6 +821,8 @@ namespace Game.World
                     motionVectorMode = MotionVectorGenerationMode.Camera,
                     matProps = useWear ? m_WearMpb : null,
                 };
+                if (archedLamp && mat.name == "M_steel_galv")
+                    rp.renderingLayerMask = StreetLamps.ArchedLampSteelRenderingLayer;
                 Graphics.RenderMeshInstanced(rp, mesh, s, m_Batch[slot], n);
                 Last.Draws++;
                 Last.Triangles += (int)(mesh.GetIndexCount(s) / 3) * n;

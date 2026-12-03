@@ -170,6 +170,10 @@ namespace Game.Rendering
             if (sun == null) sun = RenderSettings.sun;
             if (sun != null)
             {
+                var sunData = sun.GetUniversalAdditionalLightData();
+                sunData.renderingLayers = (uint)sunData.renderingLayers | StreetLamps.ArchedLampSteelRenderingLayer;
+                if (sunData.customShadowLayers)
+                    sunData.shadowRenderingLayers = (uint)sunData.shadowRenderingLayers | StreetLamps.ArchedLampSteelRenderingLayer;
                 // True direction (below the horizon in twilight; the light is then off): cab clock, auto low beam.
                 sun.transform.rotation = Quaternion.LookRotation(-m.TrueSunDirection, Vector3.up);
                 Color c = m.SunColor;
