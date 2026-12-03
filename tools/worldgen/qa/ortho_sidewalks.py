@@ -19,10 +19,11 @@ through the axis (GAP_CELLS of noise tolerated) gives the left / right extent; t
 +-1.5 m, >= core + LINE_MIN) is the lateral origin where it shows, else the graph axis. extra = extent - half of the
 nominal carriageway width (roads.network.edge_section: BDOT10k SZEROKOSCNAWIERZCHNI clamped to PTB2022 § 17, before
 the D94 gameplay widening). A station is valid when the run covers >= 0.8 of the carriageway and its lane core is not
-darker than the sunlit asphalt of its OSM way (p85 of the cores) by SHADOW. Side with a sidewalk: extra >=
-MIN_EXTRA_M at >= SHARE of the valid stations (>= MIN_STATIONS) of an edge lying in the sign zone (ADR 0279);
+darker than the sunlit asphalt of its OSM way inside the sign zone (p85 of those cores) by SHADOW. Side with a
+sidewalk: extra >= MIN_EXTRA_M at >= SHARE of the valid in-zone stations (>= MIN_STATIONS);
 width = median extra - kerb, rounded to 0.25 m, clamped to WIDTH_RANGE.
-A short edge with fewer valid stations takes the pooled result of its OSM way in the tile when its own stations do
+Full-edge overrides require the entire road section in the sign zone (ADR 0279). Only those edges participate in
+pooling, inheritance and width smoothing. A short edge takes the pooled result of its OSM way when its stations do
 not contradict it, else the sidewalk the measured edges at both its ends share (fill_from_neighbours).
 A connected run of edges gets one width per side (even_runs: weighted median of the per-edge widths). Pass the
 tiles of one road together (--region a --region b ...): a run cut by a tile seam gets one width on both sides of it.
@@ -63,7 +64,6 @@ SHARE = 0.6
 MIN_STATIONS = 4
 KERB_M = 0.15
 WIDTH_RANGE = (1.5, 3.0)
-BUILT_UP_SHARE = 0.5
 SCHEMA = "truck-sim-pl/ortho-sidewalks/1"
 OUT_NAME = "overrides.ortho_sidewalks.json"
 DEFAULT_HIGHWAYS = ("primary", "secondary", "tertiary")
@@ -164,6 +164,24 @@ def select_edges(graph, highways, ref):
     return out
 
 
+def fully_built_up_edges(net, zone):
+    """Classify the full spans of the sections that would receive an override, including unsampled ends."""
+    eligible, excluded = set(), set()
+    for chain in net.chains:
+        inside = [(start, end) for built_up, start, end in zone.runs(chain) if built_up]
+        stations = chain.line.s
+        cuts = np.flatnonzero(np.diff(chain.sec_idx)) + 1
+        limits = np.r_[0.0, (stations[cuts - 1] + stations[cuts]) / 2, chain.length]
+        for i, index in enumerate(chain.sec_idx[np.r_[0, cuts]]):
+            edge_id = net.sec_list[int(index)].edge_id
+            start, end = limits[i:i + 2]
+            if any(lo - 1e-6 <= start and end <= hi + 1e-6 for lo, hi in inside):
+                eligible.add(edge_id)
+            else:
+                excluded.add(edge_id)
+    return eligible - excluded
+
+
 def measure_region(region_id: str, highways=DEFAULT_HIGHWAYS, ref=None, step=10.0, strips: Path | None = None) -> dict:
     from roads import network as Nw
     from roads import pipeline
@@ -175,6 +193,7 @@ def measure_region(region_id: str, highways=DEFAULT_HIGHWAYS, ref=None, step=10.
     src = json.loads(ss.read_text(encoding="utf-8")) if ss.exists() else {}
     net, _, _, _ = pipeline.build_network(region_id, graph)
     zone = built_up.zone_for(net, src, net.origin)
+    eligible = fully_built_up_edges(net, zone)
     chains_by_edge = {eid: chain for chain in net.chains for eid, _ in chain.edges}
     half_cols = int(round(ALONG_M / 0.5))
     edges = []
@@ -206,16 +225,17 @@ def measure_region(region_id: str, highways=DEFAULT_HIGHWAYS, ref=None, step=10.
                 strips / f"{region_id}_{e['id'].replace(':', '_')}.jpg", quality=90)
         edges.append({"edge": e["id"], "osm_way": e["osm_way"], "from": e["from"], "to": e["to"], "length_m": round(length, 1),
                       "highway": sec.highway, "carriageway_m": sec.width, "width_src": sec.width_src,
-                      "stations": rows})
+                      "fully_built_up": e["id"] in eligible, "stations": rows})
     # a station whose lane core lies in a tree shadow has no brightness reference: everything lit beside it passes
     # (reference = the 85th percentile of the cores of the OSM way in the tile: sunlit asphalt of that road)
     cores = {}
     for ed in edges:
-        cores.setdefault(ed["osm_way"], []).extend(r["core"] for r in ed["stations"])
+        cores.setdefault(ed["osm_way"], []).extend(r["core"] for r in ed["stations"] if r["built_up"])
     sun = {w: float(np.percentile(v, 85)) for w, v in cores.items() if v}
     for ed in edges:
         for r in ed["stations"]:
-            r["valid"] = bool(r["valid"] and r["core"] >= sun[ed["osm_way"]] - SHADOW)
+            if r["built_up"]:
+                r["valid"] = bool(r["valid"] and r["core"] >= sun[ed["osm_way"]] - SHADOW)
         ed.update(edge_summary(ed["stations"], ed["carriageway_m"] / 2))
     pool_ways(edges)
     fill_from_neighbours(edges)
@@ -228,7 +248,7 @@ def measure_region(region_id: str, highways=DEFAULT_HIGHWAYS, ref=None, step=10.
 
 
 def side_stats(rows, hw, key):
-    ex = [r[key] - hw for r in rows if r["valid"]]
+    ex = [r[key] - hw for r in rows if r["valid"] and r["built_up"]]
     yes = [v for v in ex if v >= MIN_EXTRA_M]
     return {"valid": len(ex), "share": round(len(yes) / len(ex), 2) if ex else None,
             "extra_median_m": round(statistics.median(ex), 2) if ex else None,
@@ -237,7 +257,7 @@ def side_stats(rows, hw, key):
 
 def edge_summary(rows, hw):
     bu = [r["built_up"] for r in rows]
-    tot = [r["left_m"] + r["right_m"] for r in rows if r["valid"]]
+    tot = [r["left_m"] + r["right_m"] for r in rows if r["valid"] and r["built_up"]]
     return {"built_up_share": round(sum(bu) / len(bu), 2) if bu else None,
             "paved_total_median_m": round(statistics.median(tot), 2) if tot else None,
             "left": side_stats(rows, hw, "left_m"), "right": side_stats(rows, hw, "right_m")}
@@ -255,14 +275,14 @@ def pool_ways(edges):
     for _way, eds in sorted(by_way.items()):
         for side in ("left", "right"):
             key = f"{side}_m"
-            rows = [(r, ed["carriageway_m"] / 2) for ed in eds if (ed["built_up_share"] or 0) >= BUILT_UP_SHARE
-                    for r in ed["stations"] if r["valid"]]
+            rows = [(r, ed["carriageway_m"] / 2) for ed in eds if ed["fully_built_up"]
+                    for r in ed["stations"] if r["valid"] and r["built_up"]]
             yes = [r[key] - hw for r, hw in rows if r[key] - hw >= MIN_EXTRA_M]
             pooled = (statistics.median(yes) - KERB_M) if len(rows) >= MIN_STATIONS and len(yes) / len(rows) >= SHARE else None
             for ed in eds:
                 st = ed[side]
                 dec, by = None, "none"
-                if (ed["built_up_share"] or 0) >= BUILT_UP_SHARE or (ed["built_up_share"] is None and pooled is not None):
+                if ed["fully_built_up"]:
                     if st["valid"] >= MIN_STATIONS:
                         if st["share"] >= SHARE and st["sidewalk_m"] is not None:
                             dec, by = _round_w(st["sidewalk_m"]), "edge"
@@ -281,6 +301,8 @@ def fill_from_neighbours(edges):
                              for s in ("left", "right")} for ed in edges}
     other = {"left": "right", "right": "left"}
     for ed in edges:
+        if not ed["fully_built_up"]:
+            continue
         for side in ("left", "right"):
             st = ed[side]
             if st["sidewalk_w"] is not None or st["valid"] >= MIN_STATIONS or (st["valid"] and st["share"] < 0.5):
@@ -380,6 +402,9 @@ def even_across_seams(reports):
 def overrides_of(report: dict) -> list:
     out = []
     for ed in report["edges"]:
+        # Archived ADR 0349 reports predate the full-span flag and reproduce the checked-in overrides.
+        if ed.get("fully_built_up") is False:
+            continue
         st = {}
         for side in ("left", "right"):
             w = ed[side]["sidewalk_w"]
@@ -425,7 +450,8 @@ def main(argv=None):
         (out / f"{rid}.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8",
                                          newline="\n")
         for ed in rep["edges"]:
-            print(f"{rid} {ed['edge']:44s} L {ed['length_m']:6.1f} bu {ed['built_up_share']} paved {ed['paved_total_median_m']} "
+            print(f"{rid} {ed['edge']:44s} L {ed['length_m']:6.1f} bu {ed['built_up_share']} "
+                  f"full {ed['fully_built_up']} paved {ed['paved_total_median_m']} "
                   f"cw {ed['carriageway_m']} | left {ed['left']['valid']}/{ed['left']['share']} -> {ed['left']['sidewalk_w']} "
                   f"({ed['left']['decided_by']}) | right {ed['right']['valid']}/{ed['right']['share']} -> "
                   f"{ed['right']['sidewalk_w']} ({ed['right']['decided_by']})")

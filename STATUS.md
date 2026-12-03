@@ -1853,3 +1853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Potwierdzono brak poprawki w HEAD c97e019bb. Test z recenzji odtwarza 4 ważne stacje poza strefą i jedną w strefie.
 - Następny krok. Sprawdzić pełny zakres przekroju w strefie D-42/D-43 i ponowić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_village_street_0349.py`.
+
+## codex-b137fix-s25 · poprawka detektora
+
+- Pomiar i próg cienia korzystają ze stacji w strefie, a nadpisania i dziedziczenie wymagają pełnego pokrycia przekroju przez strefę. Próby celowane 8/8.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_village_street_0349.py tests/gis/test_knyszyn_sidewalks_d38.py tests/gis/test_effective_graph_readers.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

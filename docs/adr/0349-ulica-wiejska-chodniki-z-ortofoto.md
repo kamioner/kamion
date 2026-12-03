@@ -1,5 +1,12 @@
 # ADR 0349 — Ulica wiejska na DW671: chodniki przy krawężniku czytane z ortofoto (village-street-s24)
 
+Aktualizacja B-137 po recenzji s25. Pomiar szerokości i próg cienia korzystają ze stacji we wspólnej strefie
+znaków z ADR 0279. Pole `fully_built_up` określa, czy cały zakres przekroju na osi finalnego łańcucha mieści
+się w strefie, łącznie z końcami pomijanymi przez pomiar ORTO. Tylko takie krawędzie uczestniczą w doborze
+nadpisań, pomiarze zbiorczym drogi OSM, dziedziczeniu i wyrównywaniu szerokości. Granicę wewnątrz krawędzi
+obsługuje domniemany profil, jeśli kafel korzysta z tej reguły, albo jawne nadpisanie. Archiwalne raporty
+Krypna sprzed zmiany nadal odtwarzają zapisane w repozytorium nadpisania.
+
 Status: Proposed, 2026-11-25 (agent village-street-s24).
 Powiązane: ADR 0237 D38 (chodniki domyślne w Knyszynie, opt-in), 0272 (pobocza jako dane), 0301 (pasy z ortofoto →
 generowane nadpisania), 0305 r3 (zmierzona szerokość chodnika), 0306 / D94 (poszerzenie pasa dla rozgrywki), 0231 (pierścień
