@@ -1565,3 +1565,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pytest 81/81 PASS z czterema bramkami GIS i kontrolą scenariuszy. Runner: podjazd +1,3% maks. 89,998 km/h, zjazd −5% 95,297 km/h maks. i 94,000 km/h średnio po 60 s. Obejrzano trzy PNG offline. Rozszerzono istniejący test CSV o nowe kolumny.
 - Następny krok pod slotem heavy: `pwsh scripts/build-lab.ps1 -SkipAudio -BuildTarget Win64`, następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter DrivingLab_Autopilot_FollowsR50Circle_AndRecordsCsv`.
+
+- Krok 6. PlayMode Win64 10/10, w tym zapis 2768 wierszy telemetrycznych i trzy próby limitera na płaskim. Dowody przed/po i WYNIKI.md w katalogu zadania. Brak kafli do redo. Historyczny skok na wylocie UNVERIFIED, kontrola WorldC High clear/overcast do integracji.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b080-limiter-s25`, następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter WorldEdgeRecoveryTests` na istniejącym imporcie i kadry według WYNIKI.md.
