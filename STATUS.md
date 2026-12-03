@@ -1866,3 +1866,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git show codex-b136-s25:tests/gis/test_direction_signs_0236.py; odtworzyć brakującą tablicę i skompilować zmieniony C# offline.
 - Odtworzono utratę E-2 przy szwie, przyjęcie przez B-092 kadru z błędną pogodą i wyjście B-116 po pierwszym błędzie adb. Cztery bramki GIS 77/77, próby B-103 4/4, B-113 19/19, B-138 1/1 i B-146 3/3.
 - Następny krok: git diff --stat HEAD; zakończyć raport WYNIKI.md i opublikować kopię dowodów w katalogu lidera.
+- Zakończono niezależną recenzję 10 gałęzi. WYNIKI.md zawiera 2 P1, 2 P2 i 1 P3, wyniki offline, obejrzane PNG B-136 i procedurę odbioru po #12.
+- Następny krok lidera po #12: git show codex-review-held-s25:artifacts/codex-review-held-s25/WYNIKI.md; poprawić P1 przed integracją B-113 i B-136.
