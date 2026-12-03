@@ -1563,3 +1563,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PcHudGc0244Tests` pod slotem heavy, po dodaniu próby A/B dla telemetrii.
 - Dodano próbę PlayMode z fizycznym modelem ciągnika, zmiennym skrętem i kontrolą polskiego formatu. Pokrywa odświeżenia wymuszone oraz klatki pomiędzy nimi.
 - Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PcHudGc0244Tests` pod slotem heavy dla pomiaru bazowego.
+- Rozszerzono próbę o licznik bajtów z kontrolną alokacją, żeby rozróżnić wynik zerowy od niedostępnego licznika w Mono.
+- Następny krok: odczytać XML i linie `B-098` z logu bazowego: `rg "B-098" artifacts/codex-b098-hudalloc-s25/before`.

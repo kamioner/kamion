@@ -48,6 +48,9 @@ namespace Game.Tests
             yield return null;
 
             const int samples = 32;
+            long controlStart = System.GC.GetAllocatedBytesForCurrentThread();
+            System.GC.KeepAlive(new byte[64]);
+            long controlBytes = System.GC.GetAllocatedBytesForCurrentThread() - controlStart;
             foreach (bool visible in new[] { false, true })
             {
                 m_Hud.SetTelemetryVisible(visible);
@@ -56,18 +59,32 @@ namespace Game.Tests
                 refresh();
                 if (visible) StringAssert.Contains("skręt +0,13", label.text);
                 int unchanged = 0, changing = 0, between = 0;
+                long unchangedBytes = 0, changingBytes = 0, betweenBytes = 0;
                 for (int i = 0; i < samples; i++)
                 {
                     nextRefresh.SetValue(m_Hud, 0f);
                     unchanged += GcAllocCounter.Count(refresh);
                     between += GcAllocCounter.Count(refresh);
+                    nextRefresh.SetValue(m_Hud, 0f);
+                    long start = System.GC.GetAllocatedBytesForCurrentThread();
+                    refresh();
+                    long end = System.GC.GetAllocatedBytesForCurrentThread();
+                    unchangedBytes += end - start;
+                    refresh();
+                    betweenBytes += System.GC.GetAllocatedBytesForCurrentThread() - end;
                     tractor.Input.Steer = -tractor.Input.Steer;
                     nextRefresh.SetValue(m_Hud, 0f);
                     changing += GcAllocCounter.Count(refresh);
+                    tractor.Input.Steer = -tractor.Input.Steer;
+                    nextRefresh.SetValue(m_Hud, 0f);
+                    start = System.GC.GetAllocatedBytesForCurrentThread();
+                    refresh();
+                    changingBytes += System.GC.GetAllocatedBytesForCurrentThread() - start;
                     if (visible) StringAssert.Contains(tractor.Input.Steer < 0 ? "skręt -0,13" : "skręt +0,13", label.text);
                     yield return null;
                 }
                 Debug.Log($"B-098 visible={visible} samples={samples} GC.Alloc unchanged={unchanged} changing={changing} between={between}");
+                Debug.Log($"B-098 visible={visible} samples={samples} bytes unchanged={unchangedBytes} changing={changingBytes} between={betweenBytes} control={controlBytes}");
                 Assert.That(between, Is.Zero);
             }
         }
