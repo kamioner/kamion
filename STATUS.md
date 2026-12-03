@@ -1808,3 +1808,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - NavRunner Release 142/142. Runner zaplanował 36 tras bez rozbieżności wzorców i zmierzył 0 B GC. Audyt main i gałęzi na tych samych plikach potwierdził 36/36 zgodnych list krawędzi i polilinii oraz zgodne koszty A* i wyszukiwania bez heurystyki. Obejrzano schematy G22 clear i overcast. Pytest jest w toku.
 - Następny krok. `Get-Content artifacts/codex-b100b-merge-s25/pytest.log -Tail 30`, następnie zapisać osobne wyniki navgraph i GIS w WYNIKI.md.
+
+## codex-b100b-merge-s25 · przekazanie
+
+- GIS 77/77. Navgraph 74/75. Jedyny błąd `test_region_file_is_reproducible` powtarza się osobno. Wejścia testu są zgodne z main. Lokalny KRTG v2 i eksport obliczony w pamięci różnią się punktami krawędzi 136 i 139 przy ul. Bitwy Białostockiej. Redo kafli dla zmiany kodu jest puste. Dowody zapisano w `artifacts/codex-b100b-merge-s25/`.
+- Następny krok lidera po fali 20. `git merge --no-ff codex-b100b-merge-s25`. Po publikacji KRTG #12 uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests` i odebrać ujęcia High zgodnie z WYNIKI.md.
