@@ -1926,3 +1926,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ-s25 · kontrola worktree
 - Po testach przywrócono zapis LF metadanych iglaków JRG nr 2. Git nie wykazał różnicy treści.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-post12-integ-s25`.
+
+## codex-post12-integ2-s25 · main
+- Scalono main (bcf9690c51d99c520a82d76ced801e026235b83d). Zachowano integracyjny STATUS.md.
+- Następny krok. git merge --no-ff codex-b092fix-s25.

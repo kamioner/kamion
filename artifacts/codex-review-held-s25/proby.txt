@@ -1,0 +1,53 @@
+B-136 main: upstream entry z at tile boundary; signs=['rule:destination:c:w1:2-3']
+B-136 B-136: upstream entry z at tile boundary; signs=[]
+B-092: parser accepted two Clear captures in Overcast folders (result below)
+{
+  "before": {
+    "camera": "sample",
+    "pos": "0,0,0",
+    "dir": "0,0,1",
+    "vfov": "60",
+    "ev": "15",
+    "mapScene": "World",
+    "gi": "0",
+    "sunG": "0",
+    "sunB": "1",
+    "farSun": "0"
+  },
+  "after": {
+    "camera": "sample",
+    "pos": "0,0,0",
+    "dir": "0,0,1",
+    "vfov": "60",
+    "ev": "15",
+    "mapScene": "World",
+    "gi": "1",
+    "sunG": "0",
+    "sunB": "1",
+    "farSun": "0"
+  },
+  "rois": {
+    "sample": {
+      "pixels": 16,
+      "before": {
+        "r": 90.0,
+        "g": 100.0,
+        "b": 110.0,
+        "y_srgb": 98.596,
+        "b_minus_r": 20.0,
+        "adr0043_margin": 0.0
+      },
+      "after": {
+        "r": 90.0,
+        "g": 100.0,
+        "b": 110.0,
+        "y_srgb": 98.596,
+        "b_minus_r": 20.0,
+        "adr0043_margin": 0.0
+      },
+      "y_srgb_delta": 0.0,
+      "y_srgb_mean_abs": 0.0,
+      "fraction_abs_y_srgb_above_3": 0.0
+    }
+  }
+}

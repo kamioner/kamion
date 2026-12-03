@@ -120,6 +120,9 @@ Jedyny pomiar przejazdu (HANDOVER 16.11 16:5x): knyszynska → dk65-01 → 02 �
 
 Aby rozpocząć ciągłą jazdę z innego regionu, użyj np. `Kamion-dk65-05.cmd -stream 1` albo `Kamion.exe -scene dk65-05 -stream 1`. Tryb ekranu jest taki sam w obu przypadkach (zob. sekcja 1.5).
 
+W trybie jazdy ciągłej pełna mapa pozwala też szukać ofert przewozu. Dostępność zależy od miejsca odbioru,
+zestawu, zawartości wydania i wyniku planowania GPS. Zobacz [szukanie przewozu](#27-szukanie-przewozu-na-pełnej-mapie).
+
 ### 1.5 Pełny ekran i okno
 
 | Start | Tryb |
@@ -243,6 +246,26 @@ Podczas jazdy ten sam panel otworzysz przez **Panel → Ustawienia → Przypisan
 - Kierownica dotykowa (telefon, D70): domyślnie 270°, w „Ustawieniach sterowania” 180–900° co 90°. Na PC nie dotyczy
   kierownicy USB.
 
+### 2.7 Szukanie przewozu na pełnej mapie
+
+1. W trybie jazdy ciągłej zatrzymaj zestaw w granicach placu odbioru. Otwórz pełną mapę, klikając minimapę.
+   W czasie sprawdzania może pojawić się napis **Sprawdzanie ofert…**. Jeśli zestaw się przemieścił lub zmienił,
+   zamknij mapę i otwórz ją ponownie po zatrzymaniu.
+2. Po sprawdzeniu klikaj przycisk **Cel trasy** w lewym górnym rogu. Przycisk zmienia aktywny cel przy każdym kliknięciu.
+   Dostępne przewozy pojawiają się po zwykłych celach korytarza pod nazwą ładunku i miejsc przewozu.
+   **Cel trasy: brak** oznacza, że w tej chwili nie wybrano celu.
+
+Oferta pojawi się, gdy plac i przebieg przewozu są zatwierdzone, wydanie zawiera wszystkie wymagane sceny etapu
+i korytarza, ciężarówka stoi w zasięgu odbioru z podpiętą naczepą w wymaganym wariancie ładunku, a GPS wyznaczy
+dozwoloną trasę dla tego zestawu na wszystkich odcinkach. Gdy któryś warunek nie jest spełniony, oferta jest
+pomijana. Jeśli widzisz same zwykłe cele, możesz nadal użyć ich do jazdy korytarzem. Dostępność przewozów
+w wydaniu #12 pozostaje **UNVERIFIED**.
+
+Jeśli po rozpoczęciu przewozu GPS nie może wyznaczyć dozwolonej dalszej trasy, np. po zmianie masy zestawu,
+kończy prowadzenie dla tego przewozu. Na pełnej mapie zobaczysz **Przewóz przerwany** oraz
+**Brak dozwolonej trasy dla tego zestawu**. Sprawdź ograniczenia oraz konfigurację zestawu. Wróć na plac odbioru
+z właściwym zestawem i ponownie otwórz mapę, aby sprawdzić dostępność oferty. Możesz też wybrać zwykły cel korytarza.
+
 ---
 
 ## 3. Ustawienia PC (ADR 0270, zakładki ADR 0283)
@@ -339,6 +362,24 @@ Zrzuty awarii (`*.dmp`) **nie są anonimizowane** (mogą zawierać nazwę użytk
 `Zbierz-logi.cmd` dołącza też zrzuty Windows `%LOCALAPPDATA%\CrashDumps\Kamion*.dmp`: 2 najnowsze, każdy do 1 GB
 (większe i starsze tylko wypisuje w `system.txt` — wtedy dołącz plik ręcznie); `-NoCrashes` pomija także je.
 Do ustawienia liczby, rozmiaru i folderu zrzutów służą parametry `-MaxDumps`, `-MaxDumpMB` i `-DumpDir`. Zrzuty Windows również nie są anonimizowane.
+
+### 5.1 Co wraca po restarcie
+
+Po ponownym uruchomieniu gry na tym samym profilu Windows preferencje są odczytywane przy starcie, a rozpoczęcie jazdy tworzy nową sesję. Poniżej opisano zachowanie na podstawie kodu.
+
+| Dane | Co zastaniesz po restarcie | Zapis w kodzie |
+|---|---|---|
+| Ustawienia PC | Wracają zapisane ustawienia ekranu, grafiki, dźwięku i skali HUD. Argumenty ekranu, jakości i limitu klatek mogą mieć pierwszeństwo w danym uruchomieniu (sekcje 1.3 i 1.5). W tej wersji **Zastosuj** zapisuje tryb ekranu przed dialogiem potwierdzenia. Przerwanie procesu w trakcie odliczania może więc zostawić nowy tryb na kolejny start. | `settings_pc.json`. [PcSettingsPanel.Apply i RevertDisplay](../../game/Assets/_Project/UI/Settings/PcSettingsPanel.cs), [PcSettingsRuntime.Commit i ApplyAtStartup](../../game/Assets/_Project/UI/Settings/PcSettingsRuntime.cs), [PcSettingsStore.Save i Load](../../game/Assets/_Project/Core/Settings/PcSettingsStore.cs) |
+| Preferencje interfejsu i sterowania | Wracają zapisane ustawienia HUD, lusterek, sterowania dotykowego i oświetlenia z menu. Obsługa kierownicy odczytuje też istniejącą konfigurację z profilu. | Preferencje Unity (`PlayerPrefs`). [HudPreferences.Set](../../game/Assets/_Project/Input/Display/HudPreferences.cs), [UiPreferences](../../game/Assets/_Project/Input/Display/TouchControlsPolicy.cs), [ControlSettings.Save](../../game/Assets/_Project/Input/ControlSettings.cs), [StartMenuOptions](../../game/Assets/_Project/UI/StartMenuOptions.cs), [WheelSettings.Save i Load](../../game/Assets/_Project/Input/WheelSettings.cs) |
+| Przypisania i czułość klawiatury oraz pada | Wracają zapisane zmiany. Panel przypisań zapisuje je od razu, także gdy główny panel ustawień czeka na **Zastosuj**. | `input_bindings.json`. [InputBindingsPanel.OpenSaved](../../game/Assets/_Project/UI/InputBindingsPanel.cs), [PcInputBridge.Save](../../game/Assets/_Project/Gameplay/PcInputBridge.cs), [InputBindingsStore](../../game/Assets/_Project/Input/InputBindingsStore.cs) |
+| Głos GPS | Wraca ustawienie **Głos nawigacji GPS** zapisane przez **Zastosuj**. Komunikaty są wyznaczane podczas nowej jazdy. | Pole `volumes.gpsVoice` w `settings_pc.json`. [PcSettingsPanel.Apply](../../game/Assets/_Project/UI/Settings/PcSettingsPanel.cs), [PcSettingsRuntime.ApplyAudio](../../game/Assets/_Project/UI/Settings/PcSettingsRuntime.cs), [ADR 0329](../adr/0329-gps-ducking-wylacznik-cel-rondo.md) |
+| Lokalny cel GPS | Po powrocie do tego samego regionu GPS może ponownie wyznaczyć trasę od nowej pozycji do zapisanej pinezki. Pinezka zapisuje się po udanym wyznaczeniu trasy. Poprawny cel między regionami ma pierwszeństwo podczas startu. | `PlayerPrefs` `nav.dest.<region>`. [NavigationService.PlanToPin, SaveDestination i TryLoadDestination](../../game/Assets/_Project/UI/Navigation/NavigationService.cs) |
+| Zwykły cel GPS między regionami | Przy jeździe ze streamingiem GPS wybiera kolejno cel z `-route_to`, zapisany wybór albo domyślny cel streamera. Zapisany wybór „brak” wyłącza trasę między regionami. Odcinki i postęp są wyznaczane od nowego miejsca startu. | `PlayerPrefs` `nav.trip` zawiera ID celu albo `-`. [NavigationService.StartTrip i EndTrip](../../game/Assets/_Project/UI/Navigation/NavigationService.cs), [NavStreamFollower.ChooseTrip](../../game/Assets/_Project/Gameplay/NavStreamFollower.cs) |
+| Region i pozycja ciężarówki | Menu podpowiada ostatni region, w którym uruchomiono jazdę z menu. Po rozpoczęciu jazdy ciężarówka pojawia się w punkcie startowym sceny lub w miejscu wyznaczonym przez żądanie startu (np. `-route_s`) i kontrolę wolnego miejsca. | `PlayerPrefs` `menu.region` zapisuje wybór menu przez [BootMenu.StartRegion](../../game/Assets/_Project/UI/BootMenu.cs). Brak zapisu pozycji. [DrivingLabBootstrap.ResolveRouteStart](../../game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs) |
+| Aktywny przewóz | Po restarcie trzeba ponownie wybrać dostępną ofertę. Razem z przewozem przepada jego postęp. | Brak zapisu aktywnego przewozu. [NavStreamFollower.StartTrip](../../game/Assets/_Project/Gameplay/NavStreamFollower.cs) uruchamia go z `remember: false`, a [NavigationService.StartTrip](../../game/Assets/_Project/UI/Navigation/NavigationService.cs) trzyma go w pamięci. |
+| Liczniki kabiny | Licznik całkowity wraca do wartości początkowej ciężarówki. Dystans jazdy, zużycie od startu i czas jazdy zaczynają się od zera. Poziomy paliwa i płynu SCR wracają do wartości początkowych sesji. | Brak zapisu liczników. [CabScreens](../../game/Assets/_Project/UI/CabDisplays/CabScreens.cs) tworzy nowy [CabDisplaySource](../../game/Assets/_Project/UI/CabDisplays/CabDisplaySource.cs), który nalicza wartości podczas jazdy. |
+
+Ostatni region w menu oraz zapisane cele GPS pomagają zacząć nową jazdę. Docelowy format zapisu pozycji opisuje [architektura gry, §2](../10_ARCHITEKTURA_I_DLC.md#2-zasady-architektury).
 
 ---
 

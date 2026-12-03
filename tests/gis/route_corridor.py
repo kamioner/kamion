@@ -54,7 +54,10 @@ def read_glb(path: Path):
     Cache the decoded header by contents so a replaced GLB is read correctly.
     Callers treat the shared document as read-only.
     """
-    data = path.read_bytes()
+    return decode_glb(path.read_bytes())
+
+
+def decode_glb(data: bytes):
     jlen, = struct.unpack("<I", data[12:16])
     doc = _glb_document(data[20:20 + jlen])
     binoff = 20 + jlen + 8
@@ -87,9 +90,9 @@ def node_triangles(doc, data, binoff, node_name):
     return {k: np.concatenate(v) for k, v in out.items()}
 
 
-def prop_boxes(props_glb: Path):
+def prop_boxes(props_glb: Path, *, verified_data: bytes | None = None):
     """prototype -> (xmin, ymin, zmin, xmax, ymax, zmax) local, the importer's collider box"""
-    doc, data, binoff = read_glb(props_glb)
+    doc, data, binoff = read_glb(props_glb) if verified_data is None else decode_glb(verified_data)
     out = {}
     for node in doc["nodes"]:
         if not node["name"].endswith(".col"):
