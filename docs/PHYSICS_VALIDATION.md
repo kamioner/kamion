@@ -137,6 +137,30 @@ WORKING = plausibility band. The Polish summary table is `docs/04_FIZYKA.md` §6
 History: the Stage 2 table (2026-11-09, `artifacts/physics/stage2-final`) had 0–80 solo 13.8 s, 80→0 solo 34.9 m, jackknife
 81.4°; the changes since are ADR 0134/0158/0165/0201/0201b (section 6d–6g) and ADR 0280 §10 (trailer axles 7.63 m, standstill relaxation target). Full per-check list: runner `summary.md` (not committed; ADR 0280 §10.5 has the before / after table).
 
+### B-074. Type-0 engine-connected game gate (2026-12-03)
+
+For N3 with the engine connected, UN R13 Annex 4 §2.1.1 uses `v = min(0.80 × vmax, 90 km/h)`,
+`s ≤ 0.15v + v²/103.5` (v in km/h, s in m), and `MFDD ≥ 4.0 m/s²`.
+Annex 4 §1.4.3.1 uses the limiter speed as `vmax` for vehicles with a speed limiter.
+The 72 km/h game gate therefore uses the 90 km/h setpoint in
+[`tractor_4x2_generic.vehicle.json`](../game/Assets/_Project/Vehicle/Physics/Definitions/Data/tractor_4x2_generic.vehicle.json)
+as nominal `vmax`, following the [R3 review](reports/REVIEW-2026-11-14-s20-cloud2-r3.md) and VRD S5/S9.
+The flat-road `top_speed_flat_comb@laden40` settles at 89.17 km/h in the runner with the fuel taper.
+The resulting maximum stopping distance at nominal 72 km/h is 60.887 m (60.9 m rounded).
+See [UN R13 Rev.3, Annex 4](https://digitallibrary.un.org/record/237462/files/E_ECE_324_Rev.1_Add.12_Rev.3_E_ECE_TRANS_505_Rev.1_Add.12_Rev.3-EN.pdf#page=43)
+and [UN R13 [2026/746], Annex 4 §1.4.3.1](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202600746#page=70).
+
+`brake_72_0_engine_connected@laden40` applies full service brake on flat, dry asphalt with ABS and the
+selector in Drive. The clutch command is 1.0 at the first braking step, with subsequent AMT operation left
+to the production model. The runner measures 71.81 km/h at pedal onset (within the ±0.5 km/h
+runner tolerance), 33.710 m to below 0.05 m/s and MFDD 6.9592 m/s² between the sampled 80% and 10%
+speed thresholds. This is a simulation regression gate for the 40 t combination using N3 thresholds
+as reference. The separate 60 km/h engine-disconnected scenario and its acceptance limits still apply.
+
+```powershell
+dotnet run -c Release --project tools/physics-runner/Runner -- --only brake_72_0_engine_connected --out artifacts/codex-b074-brake-s25/after
+```
+
 ## 3a. Kerb strike 14 cm at 50 km/h: wheel unload analysis (2026-11-09)
 
 Scenario `curb_strike_14cm_50kmh_comb`: the left wheels of the whole combination drive over a 3 m long, 14 cm high block, so each left wheel climbs the block and then drops off it. Run `artifacts/physics/after`. CSV analysis per wheel: unloaded means no contact or Fz < 500 N, the same rule as `wheel_off_ground_time_s`.
