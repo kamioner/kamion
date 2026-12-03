@@ -126,6 +126,39 @@ def test_sha256_sidecar_and_sums(tmp_path):
     assert "UnityPlayer.pdb" in manifest["excluded"]
 
 
+def test_unicode_sums_verify_literal_extracted_path(tmp_path):
+    build = make_build(tmp_path)
+    relative = "Kamion_Data/Zażółć gęślą/Łódź  [1].txt"
+    source = build / relative
+    source.parent.mkdir()
+    payload = b"original file"
+    source.write_bytes(payload)
+    out = tmp_path / "dist"
+    assert pw.main([str(build), "--out-dir", str(out)]) == 0
+    zip_path, = out.glob("*.zip")
+    with zipfile.ZipFile(zip_path) as package:
+        package.extractall(tmp_path / "extracted")
+    extracted = tmp_path / "extracted" / zip_path.stem
+    assert (extracted / relative).read_bytes() == payload
+
+    listing = (extracted / "SHA256SUMS.txt").read_bytes()
+    assert not listing.startswith(b"\xef\xbb\xbf")
+    assert b"\r" not in listing and listing.endswith(b"\n")
+    entries = dict(reversed(line.split("  ", 1)) for line in listing.decode("utf-8").splitlines())
+    assert relative in entries, list(entries)
+    digest = entries[relative]
+    manifest = json.loads(zip_path.with_suffix(".json").read_text(encoding="utf-8"))
+    assert {"path": relative, "bytes": len(payload), "sha256": digest} in manifest["entries"]
+
+    def mismatches():
+        return {name for name, expected in entries.items()
+                if hashlib.sha256((extracted / name).read_bytes()).hexdigest() != expected}
+
+    assert mismatches() == set()
+    (extracted / relative).write_bytes(b"replaced file")
+    assert mismatches() == {relative}
+
+
 def test_reproducible(tmp_path):
     b = make_build(tmp_path)
     a, c = tmp_path / "a", tmp_path / "c"

@@ -1882,3 +1882,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b172-s25 — diagnoza
 - B-172 nadal obecne w `write_package`: `backslashreplace` zamienia znaki ścieżki na sekwencje ASCII, podczas gdy ZIP zachowuje nazwę Unicode. Brak dowodu zamknięcia w `HANDOVER.md` i raportach `WYNIKI.md`.
 - Następny krok po dodaniu fixture: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k unicode_sums`.
+
+## codex-b172-s25 — odtworzenie offline
+- Fixture wypakował plik o polskiej nazwie. Test zatrzymał się na braku ścieżki literalnej w `SHA256SUMS.txt` (1 FAIL), zachowano rzeczywistą listę sprzed poprawki.
+- Następny krok po zapisie UTF-8 i dodaniu instrukcji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`.
