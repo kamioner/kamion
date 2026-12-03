@@ -153,7 +153,7 @@ Scenario `curb_strike_14cm_50kmh_comb`: the left wheels of the whole combination
 Where the union time comes from (empty): (a) every left wheel **drops 14 cm off the block end**. Rear left loses contact for 0.09 s and front left for 0.05 s, because the drop is larger than droop travel plus static tire deflection. A real wheel with unsprung mass also flies about 50 ms: it falls 14 cm at roughly (spring force + m_u g)/m_u ≈ 100 m/s². (b) Trailer axle 1 left hangs at **full droop for 0.21 s** while axles 2–3 are still on the block, because the rigid trailer frame holds the left side up. (c) Wheels on the **opposite side** unload for 0.05–0.15 s on the climb, through the anti-roll stiffness (trailer 400 kN m/rad per axle against about 9 kN static load per empty wheel) and the body roll and pitch.
 
 Levers tried, each run against both variants (sensitivity runs in `artifacts/physics/exp/`):
-- **Tire radial stiffness**: no change. 1.0e6 / 1.1e6 N/m agree with the secant from a manufacturer datasheet (S7: 1.01e6 / 1.08e6).
+- **Tire radial stiffness**: 1.0e6 / 1.1e6 N/m. S7 dimensions imply secants of 1.01e6 / 1.08e6 N/m if the listed static radii were measured at rated single-tire load (UNVERIFIED). See §6i for the 315/80 R22.5 sensitivity run against S9 R3-125.
 - **Contact model (15 rays over ±63°)**: correct for the block. Contact starts at 43.5°, inside the arc. The response is the same at dt 1/50, 1/60 and 1/100 s and substeps 1, 2 and 4: Fz peak 3.87–3.98, union 0.70–0.72 s empty and 0.25–0.36 s laden. The core does **not** reproduce the phone values (Fz 6.8×, front axle 0.4 s, nose 8°).
 - **Rebound damping halved** (rebound = bump): worse, union 0.77 / 0.37 s. The body is less damped.
 - **Damper solved implicitly in series with the tire** (no ±2 m/s rate cap): worse, 0.75 / 0.36 s. The digressive cap acts as a blow-off. Not kept.
@@ -349,6 +349,25 @@ rising edge of the pedal (unchanged for all `brake_*` scenarios). Phone numbers:
   - *Steering feedback.* The contact force does not enter `AligningTorqueTotal` directly, but it reverses the tractor's yaw in ~0.1 s and drags the steered axle sideways; the aligning torque swung −0.9 → +2.3 kN m in 80 ms (40 t fold into the cab) and the FFB model (ADR 0263 defaults) reversed −0.75 → +1.0 at its slew limit. `AligningTorqueTotal` is now lagged (0.5 s) while the bodies touch and 0.5 s after (raw value in `AligningTorqueRaw`, tyre forces unchanged): FFB rim-torque target change per 10 ms in the contact **0.34–0.49 N m** (was 2.0–4.5; kerb strikes 1.7–3.8 via the road-feel term; lane change 80 km/h 0.03), output step ≤ 0.061 (slew step 0.2). xUnit `JackknifeForceFeedbackTests` (real `ForceFeedbackModel` compiled from `game/Assets/_Project/Input`).
   - Runner **149/149 (915 checks)**; vs before H11 only `jackknife_reverse_countersteer_comb@laden40` changed (penetration 1.3 mm → 0). .NET **319/319**. Bench p50 13.4–14.3 µs vs 13.9–14.0 µs before (noise). Plots `artifacts/jackknife-0228/h11/png/` (`turn_*`, `ffb_*`).
 - **r4 (2026-11-18, `alt-113-s24`, after merging main with D79 7.63 m):** golden `brake_80_0_dry_abs_comb@laden40` is the **main file again** (the #113 file was recorded on the 7.70 m geometry; the merged run passes the main file: worst column kingpin_fz 2.0 % outliers of 3 %; stop 41.385 m, MFDD 6.876; no body / coupling contact in the run). New metric `max_pitch_deg`; `KerbStrikeParityTests` constants from the runner (§3b). Residual cab brush after a hard stop in a 48–56° turn (ADR 0228 Otwarte 1) as scenarios `jackknife_turn_stop_brush_{20,15}_comb`: 40 t 1.10 / 0.09 s, 75.9 / 90.5 kN (first contact step, ~0 mm), 0.155 / 0.610 mm; bounds 1.5 s / 100 kN / 1 mm. Steering-feedback smoothing now hands back to the raw value at most hold + lag = 1.0 s after the last contact (was up to > 6.9 s; rim output unchanged); CSV column `aligning_torque_raw`. Runner **159/159 (987 checks)**, .NET **338/338**, pytest `tests/physics` 35 passed.
+
+### 6i. B-073 trailer tare and tire stiffness
+
+The current trailer data sums to 7000 kg. The standard curtainsider in ADR 0280 §7 with the same 7.63 m tridem geometry is approximately 6160 kg. The mass of each modeled component and the equipment accounting remain UNVERIFIED. The baseline uses 7000 kg (WORKING_VALUE) for the current load, centre-of-mass and inertia calibration. A tare of 6160 kg would require 26,340 kg of payload for the runner's 40 t target, 340 kg above the JSON cargo bay's 26,000 kg rating. `CargoFor` computes the mass to reach 40 t, and `ToMassElement` uses that mass directly. See [the vehicle data](VEHICLE_REFERENCE_DATA.md#semi-trailer-curtainsider_tridem_13_6trailerjson).
+
+The 315/80 R22.5 baseline remains 1.0 MN/m (WORKING_VALUE). It is consistent with the conditional S7 secant and the existing suspension calibration (ADR 0201b). R3-125 gives 0.8803 MN/m at 850 kPa for a same-size tire used in another model. The JSON uses a constant per-tire spring in series with the suspension. For an equal static force the softer setting gives 13.6% more radial deflection. The actual stiffness over the steer and twin-drive tire load ranges, the pressure and the response at large deflection are UNVERIFIED. The 0.524 m rolling radius comes from ADR 0201 and is independent of this spring parameter.
+
+Offline runner sweep (10 ms, four substeps). Each column passed **13/13 scenarios and 90/90 checks**, including flat parking, ABS at 60 km/h dry and at 80 km/h dry/wet, 14 and 27 cm kerbs and the ADR 0280 turning ring. The 6500 kg case scales all five mass elements proportionally, preserving the unloaded centre of mass and using a 26,000 kg payload in `laden40`. It is a sensitivity case. Component weights for a production correction remain UNVERIFIED.
+
+| Metric | Baseline | 6500 kg | 0.8803 MN/m | Both |
+|---|---:|---:|---:|---:|
+| Static kingpin, empty / 40 t [kN] | 15.42 / 95.61 | 14.32 / 96.08 | 15.42 / 95.61 | 14.32 / 96.08 |
+| ABS 80→0 dry, empty / 40 t [m] | 39.03 / 41.38 | 39.38 / 41.37 | 39.20 / 41.33 | 39.64 / 41.37 |
+| ABS 80→0 wet, empty / 40 t [m] | 55.18 / 56.83 | 55.32 / 56.74 | 55.26 / 56.93 | 55.36 / 56.92 |
+| 27 cm at 42 km/h, 40 t peak Fz / static | 6.03 | 6.03 | 5.55 | 5.55 |
+| 27 cm at 42 km/h, 40 t peak Δv per step [m/s] | 0.209 | 0.209 | 0.208 | 0.209 |
+| Inner turning ring, empty / 40 t [m] | 5.309 / 5.312 | 5.310 / 5.312 | 5.310 / 5.316 | 5.311 / 5.315 |
+
+These are solver sensitivity results. Keep the current parameters until component mass and tire force–deflection data can support a retune.
 
 ## 7. Known gaps / not modelled
 
