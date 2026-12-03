@@ -1948,3 +1948,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe GIS 77/77 w 73,89 s. WYNIKI.md zawiera listy node ID, JUnit, logi, obejrzane PNG i wyniki pomiaru syntetycznego. Brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git diff e02541328..codex-b202-s25 -- .github/workflows/ci.yml docs/owner/BACKLOG-S21.md STATUS.md` i weryfikacja dwóch kroków zadania GIS na pierwszym przebiegu CI po integracji.
+
+## codex-backlog-r10-s25 · rozpoznanie
+
+- Baza `d58acb6d8`. Przejrzano zasady, plan i odbiór #12, HANDOVER, backlog 1–9 oraz raporty paczki, HUD, audio i przewozów. Próba syntetyczna pakowania oraz wcześniejsza poprawka minimapy mają własne dowody. Pomiar #11 ma osobną klasyfikację informacyjną.
+- Następny krok. `rg -n 'Active|Muted|Clear|Complete|Arriv|Warmup|Player-prev' game/Assets/_Project/UI/Navigation game/Assets/_Project/Core/Navigation scripts/collect-logs.ps1 tools/pcperf/pc_metrics.py` i sprawdzenie nowych przypadków przed wpisaniem kolejki.
