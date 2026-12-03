@@ -15,7 +15,7 @@ REGION = 'bialystok-industrial-c'
 REGION_DIR = Path('Data/Regions') / REGION
 DERIVED = Path('Data/raw/derived') / REGION
 TREES = (
-    'tools/worldgen', 'tools/blender/world', 'docs/reports/map', 'Data/Regions', 'Data/SourceManifests',
+    'tools/worldgen', 'tools/blender/world', 'docs/reports/map', 'Data/Admin', 'Data/Regions', 'Data/SourceManifests',
     'art-source/world', 'Data/raw/osm',
     'Data/raw/gugik/bdot10k-2002', 'Data/raw/gugik/bdot10k-2061',
     'Data/raw/gugik/lod1-2024-2002', 'Data/raw/gugik/lod1-2024-2061',
@@ -56,14 +56,22 @@ def prepare(source, target):
         shutil.copy2(source / relative, destination)
 
 
-def build(snapshot):
+def build(snapshot, far_field_only=False):
     os.chdir(snapshot)
     sys.path.insert(0, str(snapshot / 'tools/worldgen'))
     from roads import build_world
 
     assert build_world.REPO == snapshot
+    if not (snapshot / 'Data/Admin/powiaty_prg.geojson').is_file():
+        raise FileNotFoundError('missing administrative boundaries in snapshot')
+    world = snapshot / 'exports/world'
+    if far_field_only:
+        from streetscape import far_field
+
+        far_field.build_far_field(REGION, out_root=world)
+        return
     # Keep KRTG and its separate inputs outside the streetscape measurement.
-    build_world.build(REGION, out_root=snapshot / 'exports/world', route_graph=False)
+    build_world.build(REGION, out_root=world, route_graph=False)
 
 
 def main():
@@ -71,19 +79,25 @@ def main():
     parser.add_argument('--out', type=Path)
     parser.add_argument('--wgpy', type=Path)
     parser.add_argument('--snapshot', type=Path)
+    parser.add_argument('--far-field-only', action='store_true')
+    parser.add_argument('--resume-far-field', metavar='RUN',
+                        help='finish far field in a snapshot with a completed near export')
     parser.add_argument('--seeds', nargs='+', type=int, default=[1, 42])
     args = parser.parse_args()
     if args.snapshot:
-        build(args.snapshot.resolve())
+        build(args.snapshot.resolve(), args.far_field_only)
         return 0
 
+    if not args.out or not args.wgpy:
+        parser.error('--out and --wgpy are required for a matrix run')
     source = Path.cwd().resolve()
     root = args.out.resolve()
     if not root.is_relative_to(source / 'artifacts'):
         parser.error('--out must be beneath worktree artifacts')
     root.mkdir(exist_ok=True)
     template = root / 'inputs'
-    prepare(source, template)
+    if not args.resume_far_field:
+        prepare(source, template)
     inputs = inventory(template, (*TREES, *FILES))
     write_json(root / 'inputs.sha256.json', inputs)
     output_paths = ('exports', REGION_DIR / 'generated', 'art-source/world',
@@ -93,15 +107,24 @@ def main():
     for seed, repeat in itertools.product(args.seeds, (1, 2)):
         name = f'seed-{seed}-run-{repeat}'
         snapshot = root / name
-        shutil.copytree(template, snapshot)
+        resume = name == args.resume_far_field
+        if resume:
+            if not (snapshot / 'exports/world/terrain_conformed.npy').is_file():
+                raise FileNotFoundError(f'{name}: missing completed near export')
+        else:
+            shutil.copytree(template, snapshot)
         env = dict(os.environ, PYTHONHASHSEED=str(seed), PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1')
         for var in ('WORLDGEN_DUMP_WALLS', 'KAMION_SRC_TALLY'):
             env.pop(var, None)
-        print(f'{name}: start', flush=True)
+        print(f'{name}: {"resume far field" if resume else "start"}', flush=True)
         start = time.monotonic()
-        with (root / f'{name}.log').open('wb') as log:
-            subprocess.run(['cmd.exe', '/d', '/c', str(args.wgpy.resolve()), str(Path(__file__).resolve()),
-                            '--snapshot', str(snapshot)], env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+        cmd = ['cmd.exe', '/d', '/c', str(args.wgpy.resolve()), str(Path(__file__).resolve()),
+               '--snapshot', str(snapshot)]
+        if resume:
+            cmd.append('--far-field-only')
+        suffix = '-far-field' if resume else ''
+        with (root / f'{name}{suffix}.log').open('wb') as log:
+            subprocess.run(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
         hashes = inventory(snapshot, output_paths)
         if not any(path.startswith('exports/world/chunk_') for path in hashes):
             raise RuntimeError(f'{name}: missing chunk export')

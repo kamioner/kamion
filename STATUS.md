@@ -1579,3 +1579,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/run.ps1`.
 - Macierz uruchomiona w slocie heavy. Do kopii wejść dodano skrypty Blender używane przez generator landmarków; w zbiorze dowodów zostanie ich oddzielny wykaz SHA-256.
 - Następny krok po macierzy: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1`.
+- Przebieg 1/1 zapisał eksport otoczenia i terenu. Daleki plan przerwał brak lokalnej kopii `Data/Admin/powiaty_prg.geojson`. Kopię uzupełniono i dodano sprawdzenie przed startem. Log przerwanego etapu zachowano.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/run.ps1 -ResumeFarField seed-1-run-1`.
