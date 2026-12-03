@@ -1584,3 +1584,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-027: 255 testów zaliczonych, 1 pominięty, cztery bramki budżetowe zielone. Izolowany eksport D-19 potwierdził oba materiały i 64/32 tris; raport, CSV i obejrzane PNG przekazano w artifacts/codex-b027-signs-s25.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b027-signs-s25`, potem redo bialystok-industrial-c i kontrola PC High clear/overcast według WYNIKI.md.
+
+## B-022 · rabata i spód wiaduktu
+
+- Audyt: rabaty Bieżeństwa (w tym EC1) mają już profil krzewów z `agy-berberis-p1-s25` i skorygowany materiał z `877103cb3`. Putry nadal używa `bridge_soffit` bez `ground_bounce`. ADR 0144 stosuje odbicie od gruntu na wiadukcie Bieżeństwa.
+- Następny krok: `rg -n 'bridge_soffit|ground_bounce' tools/worldgen game/Assets/_Project/World/Import/RegionImporter.cs` i wdrożyć odbicie tylko na spodzie przy Putry.
