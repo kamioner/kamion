@@ -1963,3 +1963,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Budżety GIS 77/77. Zachowano 213 wierszy, dodano 20 unikalnych ID i odpowiadających zleceń. Katalog ma 13 deklaracji i 0 zatwierdzonych pomiarów. Próba walidatora PC przepuszcza wstępną kontrolę ważności przy uciętej próbie i luce 74,917 s. Obejrzano archiwalne PNG High clear i overcast, opisano kontrolę playera i Unity w WYNIKI.md.
 - Następny krok lidera po publikacji #12. `git diff d58acb6d8..codex-backlog-r10-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Kafle do odświeżenia po tym audycie: brak.
+
+## codex-b222-s25 · rozpoznanie
+
+- Baza `50d38a12b`. HANDOVER i raporty r10 oraz startup-robust potwierdzają odczyt przy starcie, bez próby zakończenia procesu po czyszczeniu. `ClearRoute` usuwa klucz bieżącego regionu po ewentualnym `EndTrip(true)`, którego `Save` zapisuje `nav.trip=-` dla zwykłej trasy.
+- Następny krok. `rg -n 'B-222|Co wraca po restarcie' docs/owner/BACKLOG-S21.md docs/owner/JAK-GRAC-PC.md` i zapis macierzy dwóch celów oraz dwóch sposobów zamknięcia w §5.1.
