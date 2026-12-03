@@ -1570,3 +1570,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: pwsh artifacts/codex-b063-lamps-s25/unity-qa.ps1 -Stage before
 - Krok 6. Blender High i Low × clear/overcast przed i po, 8 PNG obejrzanych w czterech parach. FBX naczepy zachowuje 106,480 mm odstępu STOP–przeciwmgłowe i górną krawędź 973,499 mm w każdym LOD. Macierz wyposażenia 171/171. Pakiety w lokalnej Library rozwiązane po skopiowaniu pięciu wersji zgodnych z lockiem.
 - Następny krok: Get-Content artifacts/codex-b063-lamps-s25/logs/before-Truck-import.log -Tail 30
+- Krok 7. Blender zakończył wypiek ciągnika w 678 s. Walidator FBX PASS z LOD0 107 193 → 107 193, LOD1 42 999 → 43 000, LOD2 17 711 → 17 787. Unity importuje bazę po przejściu na fizyczną ścieżkę tego worktree i wyłączeniu monitora katalogów w imporcie.
+- Następny krok: Get-ChildItem artifacts/codex-b063-lamps-s25/before -Recurse -Filter '*.png'
