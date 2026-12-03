@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `d47519bc8`. W ADR 0263, HANDOVER i dotychczasowych raportach brak odbioru sekwencji B-190. Mikser czyści impulsy co próbkę, lecz nowe wiązanie zeruje historię zboczy i zachowuje zakres H-shiftera po poprzednim urządzeniu.
 - Następny krok. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj --filter FullyQualifiedName~WheelHotplugRunnerTests` z symulowanym HID i rzeczywistym źródłem wejścia.
+
+## codex-b190-s25 · próba przed poprawką
+
+- Runner z kodem produkcyjnym i symulowanym HID. Próby B-190: 0/3. Bez HID gaz = 0, ale przy podłączeniu B oraz powrocie A przytrzymany przycisk i łopatka generują po jednym fałszywym impulsie. Zdarzenie od innego urządzenia ponownie wiąże aktywną kierownicę.
+- Następny krok. Po poprawce `dotnet test tools/controls-runner/Tests/ControlsTests.csproj --logger "console;verbosity=detailed"`.

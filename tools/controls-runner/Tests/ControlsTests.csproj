@@ -4,7 +4,7 @@
     Plain .NET 8 check of the Unity-independent control / mirror-window logic of ADR 0243 (D70):
     ControlSettings (schema 5 migration, presets), TouchSteeringWheel direction, MirrorWindowLayout touch + monitor (safe area),
     MirrorInsetBudget + MirrorRefreshSchedule (Low refresh policy). The sources are compiled straight from the Unity
-    project (same pattern as tools/nav-runner, ADR 0150); UnityShim.cs stands in for the few UnityEngine types used.
+    project (same pattern as tools/nav-runner, ADR 0150); shims supply the Unity API and simulated HID events (ADR 0263).
     The Unity EditMode suite (Controls0243Tests) stays the reference; this runner exists because cloud sessions have no Unity.
     Run: dotnet test tools/controls-runner/Tests/ControlsTests.csproj
   -->
@@ -27,6 +27,14 @@
     <Compile Include="../../../game/Assets/_Project/Input/SteeringMath.cs" LinkBase="Input" />
     <Compile Include="../../../game/Assets/_Project/Input/SteeringColumn.cs" LinkBase="Input" />
     <Compile Include="../../../game/Assets/_Project/Input/DriverIntent.cs" LinkBase="Input" />
+    <Compile Include="../../../game/Assets/_Project/Input/DriverInputMixer.cs" LinkBase="Input" />
+    <Compile Include="../../../game/Assets/_Project/Input/HidWheelDriverInput.cs" LinkBase="Input" />
+    <Compile Include="../../../game/Assets/_Project/Input/HShifterMapper.cs" LinkBase="Input" />
+    <Compile Include="../../../game/Assets/_Project/Input/WheelSettings.cs" LinkBase="Input" />
+    <Compile Include="../../../game/Assets/_Project/Input/WheelDeviceProfile.cs" LinkBase="Input" />
+    <Compile Include="../../../game/Assets/_Project/Input/WheelAxis.cs" LinkBase="Input" />
+    <Compile Include="../../../game/Assets/_Project/Input/WheelSteeringMap.cs" LinkBase="Input" />
+    <Compile Include="../../../game/Assets/_Project/Input/ForceFeedback.cs" LinkBase="Input" />
     <Compile Include="../../../game/Assets/_Project/Input/TouchControls.cs" LinkBase="Input" />
     <Compile Include="../../../game/Assets/_Project/Input/TurnSignal.cs" LinkBase="Input" />
     <Compile Include="../../../game/Assets/_Project/Vehicle/Runtime/MirrorRefreshSchedule.cs" LinkBase="Vehicle" />
