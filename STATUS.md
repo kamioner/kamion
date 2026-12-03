@@ -1918,3 +1918,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano B-194–B-213 oraz TOP-20. GIS 77/77. Próby źródłowe pokazały odrzucony CRLF, stary wynik ekstrakcji ZIP i ciche pominięcie nieznanego kafla. Obejrzano archiwalne pary High clear i overcast ze Starosielc.
 - Następny krok. `git diff --check bcf9690c5` i kontrola numeracji, kolejki oraz plików dowodowych.
+
+## codex-backlog-r9-s25 · przekazanie
+
+- Liczba wpisów 193 → 213, wszystkie wcześniejsze wiersze zachowane. Budżety GIS 77/77. Dodatkowe testy 33 PASS, 1 FAIL w historycznym wzorcu tekstur ADR 0281 (brakuje field_bale_atlas). Zawężono B-207/B-209/B-211 po sprawdzeniu dowodów i potwierdzono stary bbox mozaiki ORTO. Raport i dowody w artifacts/codex-backlog-r9-s25, brak kafli do odświeżenia po audycie.
+- Następny krok lidera po publikacji #12. `git diff bcf9690c5..codex-backlog-r9-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Unity opisano w WYNIKI.md.
