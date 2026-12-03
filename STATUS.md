@@ -1923,3 +1923,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obrazy `przed.png` i `po.png`. Ślad z modelu zawiera 6 zezwoleń oraz 19 decyzji o czekaniu, w tym 8 z powodu utraty danych. Na rondzie styk tyłu zestawu z granicą nadal blokuje wjazd.
 - Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-b187-s25/pytest.log -Tail 10` i weryfikacja kopii raportu w katalogu lidera.
+
+## codex-b187-s25 · przekazanie
+
+- B-187 3/3 oraz łączna próba z czterema zestawami GIS 80/80. Raport i obejrzane PNG w `artifacts/codex-b187-s25/`. Unity i przebudowa kafli są odroczone zgodnie z kontraktem zadania. Kafle do odświeżenia z powodu B-187: brak.
+- Następny krok lidera po publikacji #12. `git diff bcf9690c5..codex-b187-s25`. Po odblokowaniu prac przez D101 odtworzyć ślady w PlayMode i wykonać kontrolę kamer opisaną w WYNIKI.md.
