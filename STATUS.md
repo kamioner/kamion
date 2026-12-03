@@ -1598,3 +1598,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline: 109 testów GIS, w tym cztery bramki budżetowe, farba B-021, uchwyty B-022 i berberys. Ponowna próba klasyfikacji: 18/18. Obejrzano Blender clear/overcast przed i po oraz archiwalne plansze rabaty. Niezależny visual-critic: PASS offline. Mediana luminancji spodu w próbce sRGB 8 bit: clear 9,43 → 29,36, overcast 10,43 → 34,57.
 - Następny krok dla lidera: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022b-viaduct-s25/kontrola-lidera.ps1 -Stage Before`, potem po fali 20 `git merge --no-ff codex-b022b-viaduct-s25` i ten sam skrypt z `-Stage After`. Redo: `bialystok-industrial-c` (części Putry w `1_3`, `1_4`, `2_3`, `2_4`). WYNIKI.md w katalogu dowodów zadania.
+
+## B-002 i B-026 · decyzje właściciela 2026-12-03
+
+- Audyt na `3e87f0c55`: geometria P-21 nadal domyślnie 0,50/1,00 m, test strict xfail; zieleń znaków nadal sRGB (0,112,72). ADR 0100/0293 opisują geometrię, ADR 0236 i recenzja R1 dokumentują pole barwy. Obie poprawki są potrzebne.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_markings_pl_verify.py tests/gis/test_p21_hatch.py tests/gis/test_signs_pl_audit.py` po wdrożeniu i zapisaniu próbek porównawczych.
