@@ -1828,3 +1828,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 9 kontroli test-phone-tools.ps1 PASS, pytest czterech wskazanych modułów GIS: 77 passed w 103,50 s. Slot heavy zwolniony.
 - Obejrzano PNG planu Gate12 (0/2 → 2/2). Brak kafli do odświeżenia. A16, Unity i rendery High clear/overcast do lidera po buildzie #12.
 - Następny krok lidera po integracji: pwsh -File scripts/gate12-phone.ps1 -Apk <czysty-APK> -Only s080_solo_1,s080_solo_2,s080_solo_3,s080_empty,s080_40t
+
+## codex-b116fix-s25 · rozpoznanie P2
+- Baza cf043f9e5. Raporty B-116, recenzji i integracji po #12 oraz HANDOVER nie wykazują wcześniejszej poprawki tej regresji. W kodzie wyjątek Start-AdbServer nadal przerywa Wait-Device przed sprawdzeniem stanu.
+- Następny krok. `pwsh -NoProfile -File tests/scripts/test-phone-tools.ps1 -OutDir artifacts/codex-b116fix-s25/przed/proby` po dodaniu próby z atrapą adb.
