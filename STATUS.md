@@ -1858,3 +1858,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 146,09 s. Obejrzano oba PNG z próby offline; raport z logami i obrazami skopiowano do wspólnego katalogu artefaktów i sprawdzono SHA-256. Kod gry ma identyczne obiekty Git przed i po. Brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b143-s25`. Odbiór High clear i overcast na desce przy zadanym progu jest opisany w `artifacts/codex-b143-s25/WYNIKI.md`.
+
+## codex-backlog-r7-s25 · rozpoznanie
+
+- Baza `dd68625e4`, 153 identyfikatory. Przeczytano reguły, backlog rundy 6, HANDOVER, ADR oraz raporty startu, zleceń i pakowania. Zapis gry pozostaje w zakresie decyzji dla #11 z HANDOVER, więc temat obejmie wyłącznie dokumentację kontraktu.
+- Następny krok. `rg -n 'PlanJob|EndTrip|DeliveryAvailable|WritePackage|write_package' game/Assets/_Project scripts tests/dist` i weryfikacja kandydatów w bieżącym kodzie oraz testach.
+
+## codex-backlog-r7-s25 · kolejka i źródła
+
+- Dodano B-154–B-173 i kolejkę TOP-20 do odbioru offline. Wskazano istniejące poprawki tras i pakowania jako zakres już pokryty. Nowe punkty odwołują się do konkretnych ścieżek wejścia i testów.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_package_windows.py`.
+
+## codex-backlog-r7-s25 · weryfikacja offline
+
+- Pytest przez `wgpy.cmd` 113/113, runner nawigacji .NET 144/144. Cztery problemy pakera odtworzone na syntetycznej paczce (B-170–B-173). Sprawdzono numerację 153 → 173 i obejrzano archiwalne kadry High clear i overcast. B-168 zawężono do granicy 1/2 min i ETA po potwierdzeniu istniejących testów zegara.
+- Następny krok. `Get-Content artifacts/codex-backlog-r7-s25/kontrola-backlogu.txt` i publikacja zweryfikowanego raportu oraz dowodów w katalogu artefaktów zadania.
+
+## codex-backlog-r7-s25 · przekazanie
+
+- Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
+- Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
