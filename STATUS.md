@@ -1591,3 +1591,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1` po zwolnieniu slotu macierzy.
 - Sprawdzono, że tryb roboczy macierzy odrzuca katalog repozytorium i dopuszcza kopie pod `artifacts`.
 - Następny krok: `Get-Content artifacts/codex-b039-determinism-s25/matrix/matrix.json` po ukończeniu 42/2.
+- Macierz zakończona z kodem 0. Sześć par po 1270/1270 zgodnych ścieżek, w tym 197/197 plików świata. Powtórzenie czterech bramek i regresji przeszło 88/88 w 68,41 s. Slot heavy zwolniony.
+- Następny krok po renderze: `magick compare -metric AE artifacts/codex-b039-determinism-s25/przed/stretch_05_docks__overcast.png artifacts/codex-b039-determinism-s25/po/stretch_05_docks__overcast.png null:` i analogicznie dla `lowsun`.
