@@ -1752,3 +1752,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównano bazę redo 57c73776e z main d3b1ed946, zinwentaryzowano raporty zmian i potwierdzono przypięcie 81 kafli do czterech torów runnera.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Cztery bramki budżetowe: 77 PASS. Zakres statyczny: 68/81 kafli. Dry-run paczki referencyjnej f7075d4b6c zakończony kodem 0. Zsumowano udokumentowane redo: 77/81 kafli.
+- Reimport etapu 2 na jednej kolejce w podglądzie: 230,07 GiB z rezerwą. Następny krok: `git diff --check` po zapisaniu BUILD-12.md i ODBIOR-12.md.
