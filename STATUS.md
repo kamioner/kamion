@@ -1914,3 +1914,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zdarzenie odcina przechwytywanie i zleca finalizację. Wątek zapisu czeka na przyjęty blok, opróżnia bufor, utrwala WAV i publikuje JSON. Wyjście czeka najwyżej raz, z limitem 2000 ms (`WORKING_VALUE`).
 - .NET 13/13. W próbie blokady zdarzenie wróciło po 1,1 ms, próba wyjścia i zniszczenia po 2003,4 ms. Po zwolnieniu checkpointu WAV miał 960 klatek i końcowy JSON `sampleRateChanged`. Obejrzano oba wykresy PNG.
 - Następny krok: odebrać wynik `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, zapisać raport.
+
+## codex-b165fix-s25 · przekazanie
+
+- .NET 13/13, GIS 77/77, regresja blokady 0/1 → 1/1. Raport, logi i obejrzane PNG przed/po są w `artifacts/codex-b165fix-s25/`, z identyczną kopią w głównym katalogu artefaktów.
+- Następny krok po publikacji #12 i integracji przez lidera: sprawdzić `PHONE_RUN`, uruchomić `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b165-odbior`, a następnie `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.AudioRecorderTests`. Próba Win64 i VQA High clear/overcast w raporcie. Kafle do odświeżenia: brak.
