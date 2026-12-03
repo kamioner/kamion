@@ -1487,3 +1487,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - Krok 3. Cztery bramki budżetowe GIS przez wgpy.cmd: 76 passed w 101,15 s. Zwolniono slot heavy.
 - Następny krok: blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b083-dirt-s25/render_soiling.py
+- Krok 4. Pierwsze kadry offline potwierdziły mniej kontrastowe plamy; zachowano bazowe wygaszanie maski przy ziemi dla dolnej części tablic R70. Dodano pełny widok tyłu do porównania z P18-121 i P18-182.
+- Następny krok: blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b083-dirt-s25/render_soiling.py -- after

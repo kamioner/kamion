@@ -518,7 +518,7 @@ Shader "Kamion/Truck Exterior"
                     }
                     half zone = facing * (1.0 - smoothstep(0.15, 0.35, os.z - _RearGrime.y))
                               * (1.0 - smoothstep(_RearGrime2.x + 0.15, _RearGrime2.x + 0.3, abs(os.x)))
-                              * smoothstep(0.25, 0.35, os.y) * (1.0 - smoothstep(_RearGrime.w + 0.15, _RearGrime.w + 0.3, os.y));
+                              * smoothstep(0.25, 0.45, os.y) * (1.0 - smoothstep(_RearGrime.w + 0.15, _RearGrime.w + 0.3, os.y));
                     if (zone > 0.001)
                     {
                         half rg = RearGrime(os, m.r) * (_IsPaint > 0.5 ? 1.0 : _RearGrime2.z);
