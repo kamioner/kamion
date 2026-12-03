@@ -76,8 +76,8 @@ na rys. 2.2.1.8/2.2.1.11 pominięto i zastąpiono pomiarem pikselowym (ESTIMATED
    wypełnienie, wypełnienie = kreska/(kreska+przerwa):
    P-3a 0,20 = 0,12 + 0,12×(4/6) ✓; P-4 0,24 = 0,12+0,12 ✓; P-6 0,08 = 0,12×(4/6) ✓;
    P-3b 0,18 → wypełnienie 1/2 (kreska=przerwa) ✓; P-12 0,5 = 0,50×1 mb linii ciągłej ✓;
-   P-14 0,375 = 0,75×0,50 przy jednostce 1,00 m ✓; P-13 0,2625 = ½×0,75×0,70 przy jednostce
-   1,00 m ✓;
+   P-14 0,375 = 0,75×0,50 przy jednostce 1,00 m ✓. Dla P-13 podpis i pole powtarzalnego
+   wzoru dają różne wartości (patrz uwaga pod tabelą);
 3. **oględziny M52-FIX r2** — strony Dz.U. wyrenderowano (PDF c2, 150 dpi; rastry natywne
    ×3; PyMuPDF niedostępny w sesji — własny parser PDF) i **obejrzano każdy rysunek z
    zakresu M52**: P-2a/b, P-3a/b, P-4, P-5, P-6, P-7a/b/c/d, P-10 (suplement), P-11,
@@ -131,7 +131,7 @@ urządowego / tekst rozporządzenia), ESTIMATED (metoda z opisem), UNVERIFIED.
 | P-12 | „0,5” (etykieta przy strzałce) + „0,5” (podpis) | **szerokość linii** (etykieta) / podpis dolny = zużycie | szerokość linii **0,50 m** | 4.2.3.1 | 571 | **0,5 m²/mb** | SOURCED: **oględziny r2** — etykieta „0,5” przy strzałce wymiarowej na rysunku (= szerokość linii 0,50 m); podpis „0,5 m²/mb” = ZUŻYCIE (0,50 m × 1 mb) — obie wartości potwierdzone na obrazie; umiejscowienie + tramwaj ≥1,5 m: tekst pkt 4.2.3 (str. 572) |
 | P-13 | „0,25” ×2 | **odstępy między trójkątami** | **0,25 m** | 4.2.4.1 | 572 | — | SOURCED: odczyt programowy (pełne glify) + **oględziny r2** |
 | P-13 | „0,25”/„0,50”/„0,25” + „0,70” | łańcuch wymiarowy: **odstęp / podstawa środkowego trójkąta / odstęp** + **wysokość** (etykieta pionowa) | **podstawa 0,50 m; wysokość 0,70 m** | 4.2.4.1 | 572 | — | SOURCED: **oględziny r2** — „0,50” wymiaruje podstawę (linie pomocnicze wymiarówki pokrywają się pikselowo z krawędziami podstawy, x984–1162); geometria w skali rysunku: podstawa:wysokość:odstęp = 179:251:86,5 px ≙ 0,50:0,70:0,25 m; **hipoteza „podstawa 0,75” WYCOFANA** [M52-FIX r2] |
-| P-13 | „0,2625” | podpis dolny figury | — | 4.2.4.1 | 572 | **0,2625 m²/mb** | SOURCED: podpis potwierdzony dwukrotnym odczytem r2 z obrazu; stary odczyt „0,2825” = błąd glifu 6/8; **zastrzeżenie r2**: arytmetyka etykiet daje ½×0,50×0,70/0,75 = 0,2333 m²/mb, podpis drukowany 0,2625 = ½×0,75×0,70 — **rozbieżność wewnętrzna rozporządzenia**; jako wartość drukowana pozostaje SOURCED |
+| P-13 | „0,2625” | podpis dolny figury | — | 4.2.4.1 | 572 | **0,2625 m²/mb** | SOURCED: podpis potwierdzony na renderze strony 47 PDF (B-129). Pole powtarzalnego wzoru omówiono pod tabelą. |
 | P-14 | „0,75” | **długość prostokąta** (wzdłuż linii) | **0,75 m** | 4.2.5.1 | 573 | — | SOURCED: odczyt programowy (pełne glify) [M52-FIX: przypisanie ustalone] |
 | P-14 | „0,25” | **odstęp między prostokątami** | **0,25 m** | 4.2.5.1 | 573 | — | SOURCED: odczyt programowy [M52-FIX] |
 | P-14 | „0,375” | podpis dolny figury | prostokąt 0,75 × 0,50 m | 4.2.5.1 | 573 | **0,375 m²/mb** | SOURCED: reinterpretacja M52-FIX + **oględziny r2**: arytmetyka idealna 0,75×0,50 = 0,375 przy jednostce 1,00 m ✓; stary zapis „wysokość prostokąta” wycofany |
@@ -161,6 +161,13 @@ Uwagi:
   (fig. 2: „0,05”/„0,20”; podpis fig. 1 „0,232 m²/mb”).
 
 ---
+
+**P-13 (B-129).** Etykiety rys. 4.2.4.1 dają podstawę 0,50 m, odstęp 0,25 m i wysokość 0,70 m.
+Pole jednego trójkąta wynosi 0,175 m², a skok wzoru 0,75 m. Iloraz 0,175/0,75 ≈ **0,2333 m²/mb**
+opisuje idealny powtarzalny wzór, z pominięciem efektów na końcach linii i sąsiedniego oznakowania.
+Podpis rysunku podaje **0,2625 m²/mb**. Sposób wyznaczenia wartości drukowanej pozostaje
+`UNVERIFIED`. Generator P-13 korzysta z etykiet wymiarowych.
+[Dz.U. 2019 poz. 2311, zał. 2, s. 572](https://eli.gov.pl/api/acts/DU/2019/2311/text/I/D20192311-c2.pdf#page=47)
 
 ## Zadanie 2 — Jaroszówka: kadry z estakady Andersa nad rondem (M52-FIX)
 
@@ -249,6 +256,15 @@ M52-FIX, ani w r2** — limit 20 analiz obrazu na odpowiedź sesji został wycze
 rysunkach Dz.U. (priorytet zad. 1; pliki kadrów w paczce ZIP poza gitem).
 
 **Status koloru nawierzchni trasy startowej: UNVERIFIED** (wycofany z ESTIMATED).
+
+**Estakada Andersa (B-129, M52-116).** W obu kadrach jezdnia jest szara, a czerwony pas widać
+za lewą barierą, poza jezdnią. Widok od strony ronda potwierdza czerwoną boczną krawędź pomostu,
+co wspiera interpretację pasa jako gzymsu. Dokładne przypisanie pasa widocznego przez barierę
+pozostaje `UNVERIFIED`. Z tych ujęć nie wynika obecność drogi rowerowej między pomostami.
+[jar-11](https://kartaview.org/details/2769366/189) ·
+[andersa-3686129-05](https://kartaview.org/details/3686129/271) ·
+[widok od strony ronda, Rakoon, CC0](https://commons.wikimedia.org/wiki/File:20201102_152339_Rondo_Pami%C4%99ci_Bie%C5%BCe%C5%84stwa_1915_roku_Bia%C5%82ystok.jpg)
+
 **M52-FIX r2: kolumny `kolor_srgb`/`metoda_koloru` USUNIĘTE ze schematu manifestu**
 (19 → 17 kolumn) — wiersze kadrów M52-029…M52-105 oraz wiersz zbiorczy M52-116; wartości
 RGB dla Rynku (M52-106…108, centralne 30×40% kadru, Commons) przeniesiono do kolumny
