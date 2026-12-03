@@ -1529,3 +1529,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Zweryfikowano scalenia i odczytano raporty 14 wskazanych pozycji na migawce `main` `d86c8d7b9`. Raporty rozróżniają redo świata, odbiór pojazdu i otwartą rozbieżność kontaktu B-077.
 - Następny krok: `rg -n '^(### TOP-15|\| B-)' docs/owner/BACKLOG-S21.md` i sprawdzenie pozostałego zakresu kandydatów w kodzie i raportach s25.
+- Krok 2. Zaktualizowano 14 statusów i zapisano kolejkę 4 P1 + 11 P2 z kryteriami. Trzy już przydzielone zadania pominięto w rundzie 2. Zebrano trzy kafle redo. Cztery bramki GIS przez `wgpy.cmd`: 76/76.
+- Następny krok: `git diff --check` i dołączyć sprawdzone archiwalne plansze High clear/overcast do raportu WYNIKI.md.
