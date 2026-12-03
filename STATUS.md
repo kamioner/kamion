@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zmierzono 6 źródłowych WAV. Różnica energii K tick−tock wynosi +6,45 dB dla ElevenLabs, −1,41 dB dla syntezy w kabinie i −3,41 dB na zewnątrz. W trzech odsłuchach B różnica jest poniżej 0,001 dB. Kabina osiąga limit próbki B −1,10 dBTP.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b166-s25 · kontrola próbek
+
+- Obejrzano wykresy przed i po. Zapis WAV float przez SciPy daje powtarzalne bajty. Odtworzone 3 WAV, CSV i 2 PNG mają identyczne SHA-256. FFmpeg odczytał 48 kHz mono i 6,333 s w każdym odsłuchu. `git diff 0d7d0e871 -- game Data` jest pusty.
+- Następny krok. `Get-Content artifacts/codex-b166-s25/pytest-gis.txt` po zakończeniu pytest, następnie skopiować raport i dowody do wspólnego katalogu zadania.

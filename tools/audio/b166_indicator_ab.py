@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
+from scipy.io import wavfile
 
 from pc_capture import k_weight, plt, true_peak
 
@@ -95,7 +96,7 @@ def run(output: Path) -> None:
                 or max(row["true_peak_dbtp"] for row in after) > PEAK_LIMIT_DBTP + 0.001):
             raise ValueError(f"{name}: preview B failed energy or true-peak check")
         ab = np.concatenate([sequence(original, rate), np.zeros(rate), sequence(balanced, rate)])
-        sf.write(output / f"{name}-AB.wav", ab, rate, subtype="FLOAT")
+        wavfile.write(output / f"{name}-AB.wav", rate, ab.astype(np.float32))
         plots[name] = (rate, (original, balanced))
         for index, (edge, path) in enumerate(zip(("tick", "tock"), paths)):
             for variant, metrics, gain in (("A", before[index], 0.0), ("B", after[index], gains[index])):
