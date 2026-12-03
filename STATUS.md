@@ -1588,3 +1588,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-Content artifacts/codex-b063-lamps-s25/trailer-final-export.log -Tail 16
 - Krok 15. Końcowy wypiek r3 w 575 s, walidacja FBX PASS z 88 984 / 24 498 / 7 849 trójkątami. Średnia różnica RGB atlasu Trim Low względem bazy 8,99 (r1) → 0,08 (r3), przy 28,81 w odrzuconym r2. Zainstalowano końcowy eksport, rusza matryca PC i EditMode.
 - Następny krok: Get-ChildItem artifacts/codex-b063-lamps-s25/after -Recurse -Filter '*.png'
+- Krok 16. Odbiór edytorowy zakończony. Komplet 32 par URP High/Low i cztery pary Blender. W Low próbka pod taśmą RGB 44/40/24 → 43/39/24, ciemna obudowa naczepy i czytelna granica komór. Nocą rozlew został na uchwytach. EditMode 74/74, CPU 187/187, pytest 83/83. SHA256 64/64 PNG URP w katalogu dowodów. Slot zwolniony, pliki chronione i kafle bez zmian.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b063-lamps-s25
+- Render kontrolny lidera: pwsh artifacts/codex-b063-lamps-s25/unity-qa.ps1 -Stage after
