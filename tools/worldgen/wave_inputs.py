@@ -15,11 +15,28 @@ def rows(path):
         return list(csv.DictReader(stream))
 
 
+def regional_entries(plan, tiles):
+    """Select wave entries in plan order, with an empty filter selecting all tiles."""
+    entries = rows(plan / "queue.csv")
+    updates = plan / "odswiezane.csv"
+    if updates.is_file():
+        entries += rows(updates)
+    known = {entry["tile"] for entry in entries}
+    if len(known) != len(entries):
+        raise ValueError(f"Powtórzony kafel w kolejce lub aktualizacji: {plan}")
+    selected = set(tiles or ())
+    unknown = selected - known
+    if unknown:
+        raise ValueError(f"Nieznane ID kafli: {', '.join(sorted(unknown))}")
+    return [entry for entry in entries if not selected or entry["tile"] in selected]
+
+
 def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
     if __package__:
         from .regions import source_pins
     else:
         from regions import source_pins
+    entries = regional_entries(plan, tiles)
     directory = root / "Data/SourceManifests"
     pins = rows(plan / "cache.csv")
     sheets = rows(plan / "arkusze.csv")
@@ -35,16 +52,8 @@ def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
         if verified[path] != digest or path.stat().st_size != int(record["size_bytes"]):
             raise ValueError(f"Niezgodny cache: {path}")
 
-    entries = rows(plan / "queue.csv")
-    updates = plan / "odswiezane.csv"
-    if updates.is_file():
-        entries += rows(updates)
-    if len({entry["tile"] for entry in entries}) != len(entries):
-        raise ValueError(f"Powtórzony kafel w kolejce lub aktualizacji: {plan}")
     for entry in entries:
         tile = entry["tile"]
-        if tiles and tile not in tiles:
-            continue
         products = {}
         datasets = {}
         for product in ("NMT", "ORTO"):
