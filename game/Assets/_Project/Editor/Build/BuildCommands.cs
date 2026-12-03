@@ -112,7 +112,7 @@ namespace Game.Editor.Build
                 PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Android, lvl);
             try
             {
-                if (blit.HasValue) Debug.Log($"[BUILD] Android blit={(int)blit.Value} ({blit.Value})");
+                if (blit.HasValue) Debug.Log($"[BUILD] Android blit={(int)blit.Value} ({blit.Value}), API=OpenGLES3 only");
                 report = AndroidBlitBuildOverride.DuringBuild(blit, () => BuildPipeline.BuildPlayer(options));
             }
             finally

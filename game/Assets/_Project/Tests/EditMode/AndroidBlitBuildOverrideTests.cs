@@ -2,6 +2,7 @@ using System;
 using Game.Editor.Build;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine.Rendering;
 
 namespace Game.Tests
 {
@@ -23,20 +24,39 @@ namespace Game.Tests
             Assert.Throws<ArgumentException>(() => AndroidBlitBuildOverride.Parse(arg));
         }
 
-        [Test]
-        public void DuringBuild_RestoresOriginalOnSuccessAndFailure()
+        [TestCase(AndroidBlitType.Always, false)]
+        [TestCase(AndroidBlitType.Auto, true)]
+        public void DuringBuild_ForcesGles3AndRestoresOriginal(AndroidBlitType mode, bool failBuild)
         {
-            var original = PlayerSettings.Android.blitType;
-            var overrideMode = original == AndroidBlitType.Auto ? AndroidBlitType.Always : AndroidBlitType.Auto;
-            Assert.AreEqual(original, AndroidBlitBuildOverride.DuringBuild(null, () => PlayerSettings.Android.blitType));
-            Assert.AreEqual(overrideMode, AndroidBlitBuildOverride.DuringBuild(overrideMode, () => PlayerSettings.Android.blitType));
-            Assert.AreEqual(original, PlayerSettings.Android.blitType);
-            Assert.Throws<InvalidOperationException>(() => AndroidBlitBuildOverride.DuringBuild<int>(overrideMode, () =>
+            const BuildTarget target = BuildTarget.Android;
+            var originalBlit = PlayerSettings.Android.blitType;
+            var originalAutomatic = PlayerSettings.GetUseDefaultGraphicsAPIs(target);
+            var originalApis = PlayerSettings.GetGraphicsAPIs(target);
+
+            int Build()
             {
-                Assert.AreEqual(overrideMode, PlayerSettings.Android.blitType);
-                throw new InvalidOperationException();
-            }));
-            Assert.AreEqual(original, PlayerSettings.Android.blitType);
+                Assert.AreEqual(mode, PlayerSettings.Android.blitType);
+                Assert.IsFalse(PlayerSettings.GetUseDefaultGraphicsAPIs(target));
+                CollectionAssert.AreEqual(new[] { GraphicsDeviceType.OpenGLES3 }, PlayerSettings.GetGraphicsAPIs(target));
+                if (failBuild) throw new InvalidOperationException();
+                return 42;
+            }
+
+            if (failBuild)
+                Assert.Throws<InvalidOperationException>(() => AndroidBlitBuildOverride.DuringBuild(mode, Build));
+            else
+                Assert.AreEqual(42, AndroidBlitBuildOverride.DuringBuild(mode, Build));
+
+            Assert.AreEqual(originalBlit, PlayerSettings.Android.blitType);
+            Assert.AreEqual(originalAutomatic, PlayerSettings.GetUseDefaultGraphicsAPIs(target));
+            CollectionAssert.AreEqual(originalApis, PlayerSettings.GetGraphicsAPIs(target));
+            AndroidBlitBuildOverride.DuringBuild(null, () =>
+            {
+                Assert.AreEqual(originalBlit, PlayerSettings.Android.blitType);
+                Assert.AreEqual(originalAutomatic, PlayerSettings.GetUseDefaultGraphicsAPIs(target));
+                CollectionAssert.AreEqual(originalApis, PlayerSettings.GetGraphicsAPIs(target));
+                return 0;
+            });
         }
     }
 }

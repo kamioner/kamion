@@ -1837,3 +1837,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b113fix-s25 — B-113 po niezależnej recenzji
 - Raporty autora, recenzji i integracji po #12 oraz HANDOVER potwierdzają otwarte P1. Unity 6.3 ignoruje AndroidBlitType na Vulkanie, a bieżący wrapper buduje oba warianty z domyślną listą API.
 - Następny krok: `git diff -- game/Assets/_Project/Editor/Build scripts/gpu-ab-a16.ps1 tools/perf` po dodaniu GLES3 w buildzie, dowodu API z logcat i regresji raportu.
+- Para `-AndroidBlit 0|2` buduje wyłącznie GLES3. Log gry i metadane potwierdzają API, a raport odrzuca stare lub błędne przebiegi i rezerwuje odbiór budżetu dla Vulkanu. Zachowano sprawdzenie pogody z B-118.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/perf/tests` oraz kompilacja offline i DryRun.

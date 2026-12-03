@@ -44,12 +44,13 @@ def synth_csv(path: Path, gpu_ms: float, seconds: float = 60.0, seed: int = 1, j
 
 
 def make_run(session: Path, variant: str, segment: str, repeat: int, gpu_ms: float, valid: bool = True, reason: str = "",
-             extras: dict | None = None, pss: float = 900.0, temp: float = 30.0, **kw) -> Path:
+             extras: dict | None = None, pss: float = 900.0, temp: float = 30.0, graphics_api: str | None = None, **kw) -> Path:
     d = session / "runs" / f"r{repeat}-{variant}-{segment}"
     d.mkdir(parents=True, exist_ok=True)
     (d / "run.json").write_text(json.dumps({
         "variant": variant, "segment": segment, "repeat": repeat, "extras": extras or {}, "valid": valid,
-        "rejectReason": reason, "batteryTempBeforeC": temp, "warmupSeconds": 25}), encoding="utf-8")
+        "rejectReason": reason, "batteryTempBeforeC": temp, "warmupSeconds": 25,
+        **({"graphicsApi": graphics_api} if graphics_api else {})}), encoding="utf-8")
     if valid:
         synth_csv(d / "frametimes.csv", gpu_ms, seed=zlib.crc32(f"{variant}/{segment}/{repeat}".encode()) % 10_000, **kw)
         (d / "metrics.json").write_text(json.dumps({"serial": "SYNTH", "timestamp": "x", "pssMb": pss, "batteryTempC": temp + 1.5,
@@ -80,23 +81,46 @@ def test_shipped_catalogue_is_valid():
 
 
 def test_blit_report_reopens_session_with_its_own_catalog(tmp_path):
-    a = make_run(tmp_path, "baseline", "G3-A", 2, 32)
-    b = make_run(tmp_path, "blit-auto", "G3-A", 2, 30)
+    a = make_run(tmp_path, "baseline", "G3-A", 2, 32, graphics_api="OpenGLES3")
+    b = make_run(tmp_path, "blit-auto", "G3-A", 2, 30, graphics_api="OpenGLES3")
     # Auto was measured first in this repeat. Pairing uses the block, independent of file or run order.
     for run, name in ((a, "002"), (b, "001")):
         run.rename(run.with_name(name))
     (tmp_path / "session.json").write_text(json.dumps({
-        "apk": {"file": "kamion-blit0.apk", "sha256": "0" * 64},
-        "apkAuto": {"file": "kamion-blit2.apk", "sha256": "2" * 64, "versionCode": "72"},
+        "lighting": "overcast",
+        "apk": {"file": "kamion-gles3-blit0.apk", "sha256": "0" * 64},
+        "apkAuto": {"file": "kamion-gles3-blit2.apk", "sha256": "2" * 64, "versionCode": "72"},
     }), encoding="utf-8")
     assert gpuab.report(tmp_path) == {"runs": 2, "valid": 2, "rows": 2}
     report = (tmp_path / "REPORT.md").read_text(encoding="utf-8")
-    assert "kamion-blit0.apk" in report and "kamion-blit2.apk" in report
+    assert "kamion-gles3-blit0.apk" in report and "kamion-gles3-blit2.apk" in report
     assert "versionCode: 72" in report
-    assert "| blit-auto | lever |" in report
+    assert "Oświetlenie sesji: `overcast`" in report
+    assert "| blit-auto | diagnostic |" in report
+    assert "Bramka A16 Low/30 wymaga osobnego pomiaru na Vulkanie." in report
     with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as f:
         auto = next(row for row in csv.DictReader(f) if row["variant"] == "blit-auto")
     assert float(auto["d_gpu_p50_ms"]) == pytest.approx(-2, abs=0.1)
+    assert auto["gpu_p95_within_budget"] == ""
+
+
+@pytest.mark.parametrize("api", ["Vulkan", None], ids=["vulkan", "legacy-no-api"])
+def test_blit_report_rejects_run_without_gles3_even_if_marked_valid(tmp_path, api):
+    make_run(tmp_path, "baseline", "G3-A", 1, 32, graphics_api="OpenGLES3")
+    make_run(tmp_path, "blit-auto", "G3-A", 1, 30, graphics_api=api)
+    (tmp_path / "session.json").write_text(json.dumps({
+        "apkAuto": {"file": "variant.apk"}, "requiredGraphicsApi": "OpenGLES3",
+    }), encoding="utf-8")
+    assert gpuab.report(tmp_path)["valid"] == 1
+    with (tmp_path / "results.csv").open(newline="", encoding="utf-8") as f:
+        auto = next(row for row in csv.DictReader(f) if row["variant"] == "blit-auto")
+    assert auto["valid"] == "0"
+    assert auto["graphics_api"] == (api or "")
+    assert "wymagane API OpenGLES3" in auto["reject_reason"]
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as f:
+        auto = next(row for row in csv.DictReader(f) if row["variant"] == "blit-auto")
+    assert auto["pairs"] == "0"
+    assert auto["d_gpu_p95_ms"] == ""
 
 
 def test_catalogue_covers_the_requested_switch_families():

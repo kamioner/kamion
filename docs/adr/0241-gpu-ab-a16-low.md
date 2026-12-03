@@ -132,37 +132,45 @@ uv run --project tools/perf python -m perfgate.gpuab report artifacts/gpu-ab/<ts
 Stan. Kod i plan zweryfikowane offline. Wyniki na A16 oraz wybór ustawienia pozostają `UNVERIFIED`. D73 ustanawia Windows
 główną bramką. Android Low zachowuje tu próg diagnostyczny 33,3 ms GPU p95 na obu odcinkach (G3).
 
-**P1, wariant builda.** `ProjectSetup.ApplyAll` (przez `ApplyPlayerSettings`) zapisuje dotychczasowe Always (0).
-`build-android.ps1 -AndroidBlit 0|2` tworzy w `artifacts/apk/blit/` APK z końcówką `-blit0.apk` i `-blit2.apk`.
+**P1, wariant builda.** Unity 6.3 stosuje `AndroidBlitType` podczas prezentacji na OpenGLES3, a na Vulkanie
+ignoruje to ustawienie. [Dokumentacja Unity 6.3](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/androidblittype)
+`ProjectSetup.ApplyAll` (przez `ApplyPlayerSettings`) nadal zapisuje Always (0) i kolejność Vulkan, OpenGLES3.
+`build-android.ps1 -AndroidBlit 0|2` tworzy w `artifacts/apk/blit/` APK z końcówką `-gles3-blit0.apk` i `-gles3-blit2.apk`.
 Katalog oddziela pomiary od automatycznego wyboru ostatniego zwykłego APK.
-`BuildCommands` stosuje nazwany enum Unity tylko w obrębie `BuildPipeline.BuildPlayer` i przywraca poprzednią
-wartość w `finally`, także po wyjątku. Domyślna ścieżka builda nie stosuje override.
+`BuildCommands` ustawia tryb blitu i wyłącznie OpenGLES3 w obrębie `BuildPipeline.BuildPlayer`. Po buildzie
+przywraca tryb blitu, listę API i stan automatycznego doboru API w `finally`, także po wyjątku.
 Sesja `gpu-ab-a16.ps1 -BlitAutoApk` sprawdza wspólną nazwę buildu z czystej rewizji, manifest pakietu,
 ten sam `versionCode` i różne SHA-256. Zapisuje oba hashe w sesji i hash konkretnego APK w każdym przebiegu.
 Na danej kamerze lub odcinku kolejność par jest A/B, B/A, A/B, B/A przy czterech powtórzeniach.
-`-Lighting` przypina pogodę (domyślnie clear w sesji blitu). Sprawdzić w logach builda odpowiednio
-`[BUILD] Android blit=0 (Always)` i `[BUILD] Android blit=2 (Auto)`, a w przebiegach Vulkan, landscape, stały rozmiar
-bufora i `[CONTROLS] session lighting=…`. APK w parze budować z tych samych zaimportowanych scen, przy identycznych flagach
-oprócz `-AndroidBlit`. Walidacja plików nie potwierdza, że Auto zmieniło rzeczywistą ścieżkę prezentacji Vulkan.
+`-Lighting` przypina pogodę (domyślnie clear w sesji blitu), a skrypt sprawdza potwierdzenie gry.
+Log builda powinien zawierać tryb blitu i `API=OpenGLES3 only`. Skrypt zapisuje `graphicsApi` z linii
+`[GPUAB] api=OpenGLES3 … abtag=<wariant>` bieżącego startu i odrzuca przebieg, jeśli API jest inne, brakujące
+lub niejednoznaczne. Ponowne generowanie raportu również odrzuca przebiegi par bez potwierdzonego GLES3,
+w tym archiwalne sesje sprzed wprowadzenia tego pola. Sprawdzić landscape i stały rozmiar bufora. Parę
+budować z tych samych zaimportowanych scen, przy identycznych flagach poza `-AndroidBlit`.
+Ocena rozdziału ścieżek Always i Auto wymaga przechwycenia klatki. Raport GLES3 podaje wyniki diagnostyczne.
+Bramka A16 Low/30 G3-A/G3-B wymaga osobnego przebiegu na zwykłym APK z potwierdzonym Vulkanem.
 
 ### Odbiór przez lidera po publikacji #12
 
 1. **Unity.** Przed blokiem Unity sprawdzić, czy nie trwa sesja `PHONE_RUN`. Zająć slot poleceniem
    `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b113-s25` i zwolnić po bloku przez
    `pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner codex-b113-s25`. Zapewnić wyłączność procesu na projekt.
-   Uruchomić testy i dwa buildy. Wybrać dwa APK Development do przechwytywania oraz osobną parę bez `-Development`
-   do potwierdzenia budżetu. Sprawdzić diff po Unity i cofnąć wygenerowane zmiany ustawień zgodnie z regułami repo.
+   Uruchomić testy, zwykłe buildy do P8, MSAA i pomiaru budżetu oraz dwie pary GLES3 do diagnostyki blitu.
+   Sprawdzić diff po Unity i cofnąć wygenerowane zmiany ustawień zgodnie z regułami repo.
 
    ```powershell
    pwsh scripts/test.ps1 -Platform EditMode -Filter Game.Tests.AndroidBlitBuildOverrideTests
    pwsh scripts/test.ps1 -Platform PlayMode -Filter Game.Tests.GpuAbMsaaPlayModeTests
+   pwsh scripts/build-android.ps1 -Development
+   pwsh scripts/build-android.ps1
    pwsh scripts/build-android.ps1 -Development -AndroidBlit 0
    pwsh scripts/build-android.ps1 -Development -AndroidBlit 2
    pwsh scripts/build-android.ps1 -AndroidBlit 0
    pwsh scripts/build-android.ps1 -AndroidBlit 2
    ```
 
-2. **P8 przed oceną P1 i MSAA.** W Arm Streamline na A16 rozpocząć od Development, Low, Vulkan, landscape,
+2. **P8 przed oceną P1 i MSAA.** W Arm Streamline na A16 rozpocząć od zwykłego Development, Low, Vulkan, landscape,
    clear i stałych kamer `g3a_eye_s0412` oraz `g3b_eye_s1682`. Zapisać model, sterownik, API, rozdzielczość,
    temperaturę i surowy ślad. Zaznaczyć przedział po rozgrzewce, przed zrzutem ekranu i odczytem PSS.
    Wykres częstotliwości GPU ma potwierdzić ten sam stały poziom w całym wybranym oknie dla obu warunków.
@@ -178,11 +186,10 @@ oprócz `-AndroidBlit`. Walidacja plików nie potwierdza, że Auto zmieniło rze
    pwsh scripts/device-metrics.ps1 -Launch -Scene WorldC -Tier Low -Fps 30 -QaCamera g3b_eye_s1682 -DurationSeconds 60 -WarmupSeconds 20 -Extra 'lighting=clear,qacam_set=gate3,rq_scale=0.75,rq_pacing=0'
    ```
 
-3. **P1.** Po sprawdzeniu P8 powtórzyć ślad z GPU dla obu Development APK na tych samych kamerach.
-   W RenderDoc porównać resolve, ewentualny pełnoekranowy blit i zapis do swapchainu. Ocenić poprawność
-   orientacji, HUD, krawędzi i lusterek. Następnie osobno przeprowadzić sesję telefoniczną na parze release;
-   miarodajny wynik budżetu pochodzi z jazdy Low/30 G3-A i G3-B. `$apk0` i `$apk2` to ścieżki
-   odpowiednich plików, `$evidence` to katalog dowodów zadania. Sesja skryptu przejmuje `PHONE_RUN`
+3. **P1.** Po próbie P8 na Vulkanie przechwycić obie wersje Development GLES3 na tych samych kamerach.
+   Porównać ewentualny pełnoekranowy blit oraz zapis do bufora domyślnego. Ocenić poprawność orientacji, HUD,
+   krawędzi i lusterek. Porównać następnie parę GLES3 release. `$apk0` i `$apk2` to ścieżki
+   do pary release, `$evidence` to katalog dowodów zadania. Sesja skryptu przejmuje `PHONE_RUN`
    i zapisuje zrzut oraz logi per przebieg.
 
    ```powershell
@@ -192,7 +199,7 @@ oprócz `-AndroidBlit`. Walidacja plików nie potwierdza, że Auto zmieniło rze
    pwsh scripts/gpu-ab-a16.ps1 -Apk $apk0 -BlitAutoApk $apk2 -Segments A,B -Tier Low -Fps 30 -Repeats 4 -OutDir "$evidence/blit-drive" -ReportPython $py
    ```
 
-4. **MSAA.** W jednej wersji Development APK (Always) przechwycić ten sam kadr lasu i ulicy z
+4. **MSAA.** W zwykłym Development APK z potwierdzonym Vulkanem przechwycić ten sam kadr lasu i ulicy z
    `rq_msaa=1`, `rq_msaa=2` i `rq_msaa=4`. W RenderDoc zapisać faktyczną liczbę próbek zasobów koloru i głębi
    z przebiegu geometrii przed resolve (nie backbuffer), stan alpha-to-coverage i przebieg resolve. Do rozstrzygnięcia
    kosztu sprzętowego zestawić ślady P8 dla tych trzech ustawień. Dwie widoczne próbki Vulkan nie rozstrzygają
@@ -200,10 +207,11 @@ oprócz `-AndroidBlit`. Walidacja plików nie potwierdza, że Auto zmieniło rze
    Skrypt daje osobno p50/p95 dla bazowego Low (MSAA 2× według assetu), 1× i 4×:
 
    ```powershell
-   pwsh scripts/gpu-ab-a16.ps1 -Apk $apk0 -Mode Camera -Cameras g3a_eye_s0412,g3b_eye_s1682 -Variants msaa-1,msaa-4 -Lighting clear -ReportPython $py
+   pwsh scripts/gpu-ab-a16.ps1 -Apk $apkVulkanDev -Mode Camera -Cameras g3a_eye_s0412,g3b_eye_s1682 -Variants msaa-1,msaa-4 -Lighting clear -ReportPython $py
    ```
 
-5. **Las, szyba, adaptacja i budżet treści.** Na aktualnym APK Low/30 użyć
+5. **Las, szyba, adaptacja i budżet treści.** Na zwykłym release APK Low/30 użyć logu `[GPUAB] api=Vulkan`
+   do potwierdzenia API każdego przebiegu G3-A i G3-B w odbiorze budżetu (próg GPU p95 ≤ 33,3 ms). Użyć
    `-Variants hlod-walls-off,hlod-canopy-off,impostors-off,forestfast-off,glass-off-window,glassfast-off`.
    Wyłączenia pokazują pułap kosztu i są diagnostyką. Szybę ocenić w trybie Drive, w widoku kabiny, z rozbicia B − A dla
    `glass-off-window`. Porównać ściany, korony i impostory przede wszystkim na G3-B. Adaptacyjną skalę poniżej 0,75 rozważyć po
