@@ -45,7 +45,7 @@ CONTAINER_COLOURS = ["rust", "blue", "grey", "green", "beige", "white"]
 BIN_COLOURS = ["green", "grey", "yellow", "blue"]
 SIGNS = {"hala_a": "HALA A", "hala_b": "HALA B", "hala_c": "HALA C", "hala_d": "HALA D", "biuro": "BIURO",
          "recepcja": "RECEPCJA", "dostawy": "DOSTAWY", "portiernia": "PORTIERNIA", "magazyn": "MAGAZYN",
-         "serwis": "SERWIS"}
+         "serwis": "SERWIS", "serwis_frontage": "SERWIS"}
 
 
 # ------------------------------------------------------------------------------------------- helpers
@@ -802,8 +802,10 @@ def facade_sign(code):
     w, h = sign_size(code)
     m = Mesh()
     m.box("steel_painted", [0, -0.03, 0], w / 2 + 0.04, 0.03, h / 2 + 0.04)
-    m.quad(f"sign_facade_{code}", [-w / 2, 0.002, -h / 2], [w / 2, 0.002, -h / 2], [w / 2, 0.002, h / 2],
-           [-w / 2, 0.002, h / 2])
+    # The showroom instance puts +y towards the road. Seen from that side +x is the left edge.
+    left = w / 2 if code == "serwis_frontage" else -w / 2
+    m.quad(f"sign_facade_{code}", [left, 0.002, -h / 2], [-left, 0.002, -h / 2], [-left, 0.002, h / 2],
+           [left, 0.002, h / 2])
     return m, m, None
 
 
@@ -827,7 +829,7 @@ def sign_texture(code):
     S = 4                                          # supersample
     im = Image.new("RGB", (W * S, H * S), bg)
     d = ImageDraw.Draw(im)
-    f = _font(int(H * S * 0.62))
+    f = _font(int(H * S * (0.82 if code == "serwis_frontage" else 0.62)))
     t = SIGNS[code]
     bb = d.textbbox((0, 0), t, font=f)
     d.text(((W * S - (bb[2] - bb[0])) / 2 - bb[0], (H * S - (bb[3] - bb[1])) / 2 - bb[1]), t, font=f, fill=fg)
