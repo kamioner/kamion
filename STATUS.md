@@ -1462,3 +1462,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Wgpy.cmd pod slotem heavy: 97 passed, 1 skipped (opcjonalna wygenerowana tekstura ADR 0196). Obejrzano Blender LOD0 i porównania PNG clear/overcast przed i po. Raport WYNIKI.md w katalogu dowodów zadania.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b056-kuronia2-s25`, potem redo bialystok-dojlidy z chunkami 4_2 i kontrola WorldC_High wg raportu.
+
+## B-056 · paleta elewacji, runda 2
+
+- Audyt d2b05441c i PNG rundy 1. Geometria i kamera są scalone. Hala ma nadal ciemny materiał, a attyka narożnika zasłania jasny bok od SW. Na P11-005 tylny pas hali jest ciemniejszy od elewacji biur, lecz odczytuje się jako szary. Przygotowano powtarzalny podgląd offline.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b056b-colors-s25/prepare.py przed
