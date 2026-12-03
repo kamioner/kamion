@@ -1548,3 +1548,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Runner .NET: bieżące dane, 6500 kg, 880300 N/m i oba parametry łącznie po 13/13 scenariuszy i 90/90 kontroli. xUnit 338/338. Dane gry pozostają wartościami roboczymi. Obejrzano oba wykresy PNG offline. Raport i dowody skopiowano do głównego katalogu artifacts. Brak kafli do redo.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b073-tyre-s25`. Kontrolę PC High clear/overcast w DrivingLab wykonać pod slotem heavy poleceniami z WYNIKI.md.
+
+## codex-landmark-meta-audit-s25
+
+- Krok 1. `39c0df434` jest już w bazie i poprawia oba JSON-y EC. Ogólny test kontraktu jeszcze nie istnieje. `streetscape/ec_chimneys.py` nadal powiela ostatnie `tris` przy ponownym eksporcie. Zakres zmian ograniczony do danych i testów.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_landmark_prototypes.py` po dodaniu audytu GLB i manifestu.
