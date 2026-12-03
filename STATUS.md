@@ -1963,3 +1963,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Budżety GIS 77/77. Zachowano 213 wierszy, dodano 20 unikalnych ID i odpowiadających zleceń. Katalog ma 13 deklaracji i 0 zatwierdzonych pomiarów. Próba walidatora PC przepuszcza wstępną kontrolę ważności przy uciętej próbie i luce 74,917 s. Obejrzano archiwalne PNG High clear i overcast, opisano kontrolę playera i Unity w WYNIKI.md.
 - Następny krok lidera po publikacji #12. `git diff d58acb6d8..codex-backlog-r10-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Kafle do odświeżenia po tym audycie: brak.
+
+## codex-b216-s25 · rozpoznanie
+
+- Baza `50d38a12b`. Przeczytano zasady, backlog rundy 10, ADR 0229 i 0265, HANDOVER i przejrzano 484 raporty `WYNIKI.md`. Kod wciąż resetuje wskazanie po przełączeniu grupy. Istniejący PlayMode potwierdza przejazdowy wpis przy wejściu, bez powrotu do wskazania obu grup.
+- Następny krok. `rg -n 'InitialRegionIndex|StepRegionGroup|StartRegion|RefreshRegion|struct BootRegionChoice' game/Assets/_Project/UI`, a następnie porównanie aktualnego zachowania i propozycji w próbie .NET.
