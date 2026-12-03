@@ -1131,7 +1131,7 @@ namespace Game.World.Import
         /// <summary>
         /// Parallel closures whose barrier spans overlap (ADR 0141 r6d) - a carriageway and its slip lane, both cut by
         /// the region edge - become one closure over the union of the two spans, in the frame of the wider road, with
-        /// the road width of the wider one. One barrier row, one collider, one pair of boards and one B-1 per
+        /// the road width of the wider one. One barrier row, one collider, one set of signs and lights per
         /// carriageway. Carriageways separated by a median (spans do not overlap) and crossing roads stay separate.
         /// The input list is not modified. Public for the EditMode test.
         /// </summary>
@@ -1194,17 +1194,18 @@ namespace Game.World.Import
         /// Render mesh of a group of closures in region-root space (ADR 0141). Each closure in its own frame: x across the
         /// road, z along the road towards the region edge, y up, origin on the road surface. A road closed for works:
         /// - a row of concrete barrier elements (2.0 m, 0.60 m base / 0.20 m top / 0.81 m high) - the physical stop,
-        /// - in front of it (the side the driver arrives from, -z) a double U-20 road barrier on posts: two boards 0.25 m
-        ///   high with 0.5 m red / white fields (board height and field length as ADR 0082; the 0.20 m gap between the
-        ///   boards and the 1.20 m top edge are WORKING_VALUE),
+        /// - in front of it (the side the driver arrives from, -z) a row of single wide U-20b boards;
+        /// - two steady red warning lenses (U-35). U-3 guides traffic along a changed path; this row stops traffic.
         /// - on carriageways >= <see cref="ClosureSignMinWidthM"/> a B-1 "closed to all vehicles" disc (diameter
         ///   0.90 m, red rim 0.09 m, centre 1.85 m above the road: WORKING_VALUE) on the centre post.
         /// Submesh 0: concrete; submesh 1: paint, COLOR_0 = linear albedo.
         /// </summary>
         public static void BuildClosureGroupMesh(Mesh mesh, IList<WorldBoundary.Closure> closures)
         {
+            const int lensSegments = 12;
             var pos = new List<Vector3>(); var nrm = new List<Vector3>(); var uv = new List<Vector2>(); var col = new List<Color32>();
             var concrete = new List<int>(); var paint = new List<int>();
+            var lenses = new List<int>();
             void Paint(Color32 c) { while (col.Count < pos.Count) col.Add(c); }
             foreach (var c in closures)
             {
@@ -1219,24 +1220,25 @@ namespace Game.World.Import
                 }
                 Paint(new Color32(255, 255, 255, 0));
 
-                const float boardZ = -0.75f, field = 0.5f, boardH = 0.25f, topY = 1.20f, gap = 0.20f;
-                int fields = Mathf.Max(2, Mathf.RoundToInt(span / field));
-                float fw = span / fields;
-                for (int b = 0; b < 2; b++)
+                // Dz.U. 2019 poz. 2311, Annex 4 §11.2: 250 mm fields, red ends per module, 750–2750 mm
+                // in 500 mm increments. The 1.0 m top is within the specified 0.9–1.1 m range.
+                const float boardZ = -0.75f, field = 0.25f, topY = 1.00f, bottomY = 0.50f, depth = 0.03f;
+                const float seam = 0.02f; // WORKING_VALUE: assembly clearance between adjacent modules
+                int modules = Mathf.CeilToInt((span + seam) / (11f * field + seam));
+                float clearance = seam * (modules - 1);
+                int pairs = Mathf.Clamp(Mathf.FloorToInt((span - clearance - modules * 3f * field) / (2f * field)), 0, modules * 4);
+                float boardLeft = -(modules * 3f * field + pairs * 2f * field + clearance) * 0.5f;
+                for (int m = 0; m < modules; m++)
                 {
-                    float y1 = topY - b * (boardH + gap), y0 = y1 - boardH;
+                    int fields = 3 + 2 * (pairs / modules + (m < pairs % modules ? 1 : 0));
                     for (int i = 0; i < fields; i++)
                     {
-                        float x0 = -span * 0.5f + i * fw, x1 = x0 + fw;
-                        s_Inside = new Vector3((x0 + x1) * 0.5f, (y0 + y1) * 0.5f, boardZ + 1f);
-                        Face(pos, nrm, uv, paint, new Vector3(x0, y0, boardZ), new Vector3(x0, y1, boardZ), new Vector3(x1, y1, boardZ), new Vector3(x1, y0, boardZ));
+                        float x0 = boardLeft + i * field;
+                        BoardField(pos, nrm, uv, paint, x0, x0 + field, bottomY, topY, boardZ, true, i == 0, i == fields - 1);
+                        BoardField(pos, nrm, uv, paint, x0, x0 + field, bottomY, topY, boardZ + depth, false, i == 0, i == fields - 1);
                         Paint(i % 2 == 0 ? k_Red : k_White);
                     }
-                    // Back of the board (seen only from beyond the closure): one plain face.
-                    s_Inside = new Vector3(0f, (y0 + y1) * 0.5f, boardZ - 1f);
-                    Face(pos, nrm, uv, paint, new Vector3(-span * 0.5f, y0, boardZ + 0.03f), new Vector3(-span * 0.5f, y1, boardZ + 0.03f),
-                         new Vector3(span * 0.5f, y1, boardZ + 0.03f), new Vector3(span * 0.5f, y0, boardZ + 0.03f));
-                    Paint(k_SignBack);
+                    boardLeft += fields * field + seam;
                 }
                 bool sign = c.widthM >= ClosureSignMinWidthM;
                 const float signD = 0.90f, signY = 1.85f, rim = 0.09f;
@@ -1252,6 +1254,28 @@ namespace Game.World.Import
                     Face(pos, nrm, uv, paint, lo, new Vector3(lo.x, hi.y, lo.z), new Vector3(lo.x, hi.y, hi.z), new Vector3(lo.x, lo.y, hi.z));                             // -x
                     Face(pos, nrm, uv, paint, new Vector3(hi.x, lo.y, hi.z), hi, new Vector3(hi.x, hi.y, lo.z), new Vector3(hi.x, lo.y, lo.z));                             // +x
                     Paint(k_Steel);
+                    if (i == 0 || i == posts - 1)
+                    {
+                        // Annex 4 §13.5: steady red. Lens diameter 200 mm follows the example in fig. 11.5.1.
+                        // Height above the board and luminance are WORKING_VALUE.
+                        float lampY = topY + 0.14f;
+                        s_Inside = new Vector3(x, lampY, boardZ + depth + 1f);
+                        Face(pos, nrm, uv, paint, new Vector3(x - 0.115f, lampY - 0.115f, boardZ + depth),
+                             new Vector3(x - 0.115f, lampY + 0.115f, boardZ + depth), new Vector3(x + 0.115f, lampY + 0.115f, boardZ + depth),
+                             new Vector3(x + 0.115f, lampY - 0.115f, boardZ + depth));
+                        Paint(k_SignBack);
+                        int centre = pos.Count;
+                        pos.Add(new Vector3(x, lampY, boardZ + 0.01f)); nrm.Add(Vector3.back); uv.Add(new Vector2(0.5f, 0.5f));
+                        for (int s = 0; s < lensSegments; s++)
+                        {
+                            float a = s * Mathf.PI * 2f / lensSegments;
+                            pos.Add(pos[centre] + new Vector3(Mathf.Sin(a), Mathf.Cos(a), 0f) * 0.10f);
+                            nrm.Add(Vector3.back); uv.Add(Vector2.zero);
+                            paint.Add(centre); paint.Add(centre + 1 + s); paint.Add(centre + 1 + (s + 1) % lensSegments);
+                        }
+                        Paint(k_Red);
+                        lenses.Add(centre);
+                    }
                 }
                 if (sign)
                 {
@@ -1301,10 +1325,59 @@ namespace Game.World.Import
             mesh.Clear();
             mesh.indexFormat = pos.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
             mesh.SetVertices(pos); mesh.SetNormals(nrm); mesh.SetUVs(0, uv); mesh.SetColors(col);
+            var flags = new Vector2[pos.Count];
+            foreach (int centre in lenses)
+                for (int i = centre; i <= centre + lensSegments; i++) flags[i] = new Vector2(-8f, 0f);
+            mesh.SetUVs(1, flags);
             mesh.subMeshCount = 2;
             mesh.SetTriangles(concrete, 0); mesh.SetTriangles(paint, 1);
             mesh.RecalculateTangents();
             mesh.RecalculateBounds();
+        }
+
+        static void BoardField(List<Vector3> pos, List<Vector3> nrm, List<Vector2> uv, List<int> tris,
+            float left, float right, float bottom, float top, float z, bool front, bool roundLeft, bool roundRight)
+        {
+            if (!roundLeft && !roundRight)
+            {
+                s_Inside = new Vector3((left + right) * 0.5f, (bottom + top) * 0.5f, z + (front ? 1f : -1f));
+                Face(pos, nrm, uv, tris, new Vector3(left, bottom, z), new Vector3(left, top, z),
+                    new Vector3(right, top, z), new Vector3(right, bottom, z));
+                return;
+            }
+
+            const float radius = 0.03f, diagonal = radius * 0.70710678f; // R30 in fig. 11.2.1b
+            int first = pos.Count;
+            void Point(float x, float y)
+            {
+                pos.Add(new Vector3(x, y, z));
+                nrm.Add(front ? Vector3.back : Vector3.forward);
+                uv.Add(new Vector2((x - left) / (right - left), (y - bottom) / (top - bottom)));
+            }
+            if (roundLeft)
+            {
+                Point(left + radius, bottom);
+                Point(left + radius - diagonal, bottom + radius - diagonal);
+                Point(left, bottom + radius);
+                Point(left, top - radius);
+                Point(left + radius - diagonal, top - radius + diagonal);
+                Point(left + radius, top);
+            }
+            else { Point(left, bottom); Point(left, top); }
+            if (roundRight)
+            {
+                Point(right - radius, top);
+                Point(right - radius + diagonal, top - radius + diagonal);
+                Point(right, top - radius);
+                Point(right, bottom + radius);
+                Point(right - radius + diagonal, bottom + radius - diagonal);
+                Point(right - radius, bottom);
+            }
+            else { Point(right, top); Point(right, bottom); }
+            for (int i = first + 1; i + 1 < pos.Count; i++)
+            {
+                tris.Add(first); tris.Add(front ? i : i + 1); tris.Add(front ? i + 1 : i);
+            }
         }
 
         /// <summary>Barrier element between x0 and x1: trapezoid cross-section in the y-z plane.</summary>
