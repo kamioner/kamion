@@ -188,9 +188,11 @@ overrides:
     verify: High clear and overcast after import
   - id: krywlany-runway-meadow
     kind: mown_meadow
-    # Same full ring in bialystok-krywlany. Estimated extent of maintained sward from K64-015, ±10 m.
     polygon_epsg2180: [[778535.0, 589763.0], [779970.0, 589801.0], [779971.0, 589978.0], [778535.0, 589940.0]]
     feather_m: 22.0
+    reason: >-
+      B-055 / K64-015: estimated extent of maintained sward (±10 m). Use the same full ring in
+      bialystok-krywlany to keep the mown meadow continuous across the tile boundary.
     confidence: medium
     verify: High clear and overcast after import
   - id: krywlany-open-meadow
