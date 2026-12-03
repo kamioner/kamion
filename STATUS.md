@@ -1483,3 +1483,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b083-dirt-s25
 - Krok 1. Audyt ADR 0182 r5 i M61-FIX po B-062/B-064. HEAD ma ten sam kod i model naczepy co lokalny main 7077ff069. Na bazowych kadrach High clear/overcast próg i RUPD mają plamki o twardych brzegach, a rygle jasne odbicia także w dolnym pasie. Barwa pozostaje z ADR 0182.
 - Następny krok: git diff -- game/Assets/_Project/Rendering/Shaders/TruckExterior.shader
+- Krok 2. Zmieniono w shaderze ciągłość filmu na niskich elementach, zagęszczenie zacieków, zabrudzenie dolnych okuć i rozkład mgiełki na kloszu B-064. Zachowano RGB ADR 0182.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
