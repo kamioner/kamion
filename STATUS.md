@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Stan bazowy runnera .NET: 144/144. Mapa pokazuje aktywny przewóz niezależnie od listy ofert. Zmiana celu wymaga podglądu i potwierdzenia, a jawne czyszczenie korzysta z istniejącego GPS.
 - Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj`, potem cztery bramki GIS przez `wgpy.cmd` i porównanie offline przed/po.
+
+## codex-b155-s25 · odbiór offline i przekazanie
+
+- .NET 144/144 → 149/149, GIS 77/77. Syntetyczna próba metod mapy: po kliknięciu wyboru celu 1 → 0 żądań zmiany. Po potwierdzeniu 1 żądanie, po jawnym czyszczeniu 1 wyczyszczenie. Obejrzano PNG przed/po. Unity, High clear/overcast i rzeczywisty przewóz czekają na lidera. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-b155-s25`. Scenariusz odbioru i dowody są w `artifacts/codex-b155-s25/WYNIKI.md`.
