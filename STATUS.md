@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `d47519bc8`. W kodzie estymator śledzi ostatni aktywny root, a callbacki obsługują każdy. SceneStats pomija sprawdzenie `forceRenderingOff`. W HANDOVER i raportach nie ma dowodu wykonania B-176.
 - Następny krok. `dotnet run --project tests/plot-view-cull/PlotViewCullProbe.csproj` na atrapach z dwoma rootami, przed zmianą kodu.
+
+## codex-b176-s25 · odtworzenie offline
+
+- Sonda .NET skompilowała źródła PlotViewCull i SceneStats z atrapami. Przed poprawką 16/16 prób kamer wykazało różnicę. Osobna próba przypisania tablicy po OnEnable odtworzyła IndexOutOfRangeException, tak jak pozwala na to kolejność w WorldSceneBuilder.
+- Następny krok po wdrożeniu. `dotnet run --project tests/plot-view-cull/PlotViewCullProbe.csproj`.
