@@ -389,9 +389,9 @@ def cell_box(ci, cj, half):
 
 
 def limit_wall_crown_height(vertices, uv, wall_top_v, mix, tree_heights):
-    """Reduce overshoot of the two main walls against the canopy instances they replace."""
+    """Reduce overshoot of the main walls and return the applied height factor."""
     if len(tree_heights) < MIN_TREES:
-        return False
+        return 1.0
     bases = {(x, y, u): z for (x, y, z), (u, v) in zip(vertices, uv) if v == 0.0}
     pairs = []
     for i in np.flatnonzero(np.abs(uv[:, 1] - wall_top_v) < 1e-8):
@@ -400,15 +400,22 @@ def limit_wall_crown_height(vertices, uv, wall_top_v, mix, tree_heights):
         if base is not None:
             pairs.append((i, base))
     if not pairs:
-        return False
+        return 1.0
     indices, ground = map(np.asarray, zip(*pairs))
     heights = vertices[indices, 2] - ground
     crown_height = np.percentile(heights, 90) * CHM_WALL_TOP_FRAC[mix]
     limit = np.percentile(tree_heights, 90) * WALL_CROWN_TOLERANCE
     if crown_height <= limit:
-        return False
-    vertices[indices, 2] = ground + heights * (limit / crown_height)
-    return True
+        return 1.0
+    scale = limit / crown_height
+    vertices[indices, 2] = ground + heights * scale
+    return scale
+
+
+def lower_canopy_for_wall(vertices, zground, wall_scale):
+    """Keep the opaque sheet below the corrected wall silhouette."""
+    ground = zground(vertices[:, 0], vertices[:, 1])
+    vertices[:, 2] = ground + np.maximum(vertices[:, 2] - ground, 0.0) * max(CHM_CANOPY_K, wall_scale)
 
 
 def build(trees, forests, no_forest, zground, half, report, chm=None, crown_bands=(), match_wall_height=False):
@@ -803,7 +810,9 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
             vertices, uv = np.array(Vw), np.array(UVw)
             if match_wall_height and not crown_cell:
                 heights = [t["h"] for t in by_cell[(ci, cj)] if id(t) in canopy_ids]
-                if limit_wall_crown_height(vertices, uv, edge_v_main(edge_info), mix, heights):
+                wall_scale = limit_wall_crown_height(vertices, uv, edge_v_main(edge_info), mix, heights)
+                if wall_scale < 1:
+                    lower_canopy_for_wall(V, zground, wall_scale)
                     matched_cells.append(f"{ci}_{cj}")
             prims.append({"V": vertices, "T": np.array(Tw), "UV": uv, "N": np.array(Nw),
                           "mat": f"forest_edge_{mix}"})

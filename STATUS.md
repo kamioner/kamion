@@ -1490,3 +1490,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pierwszy zestaw pytest przez wgpy.cmd: 107 passed. Uodporniono wykrycie szczytowych UV ściany na błąd zaokrąglenia po dodaniu rzędnej gruntu, zapisano regułę w ADR 0187.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b052-forestedge-s25/measure.py`.
+
+- W High z kamery forest_wall_meadow redukcja wysokości ściany odsłoniła płaskie krawędzie czaszy. Skorygowano jej wysokość wyłącznie w komórkach, w których zadziałał limit ściany. Skład i liczba prymitywów bez zmian.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b052-forestedge-s25/measure.py` i powtórzenie PNG po korekcie.

@@ -137,11 +137,14 @@ def test_dojlidy_canopy_limit_preserves_the_skirt_and_wall_bases():
     vertices = np.array([[0., 0., 5.], [1., 0., 7.], [0., 0., 35.], [1., 0., 37.],
                          [0., 0., 5.], [0., 0., 9.]])
     uv = np.array([[0., 0.], [1., 0.], [0., 0.75], [1., 0.75 - 1e-12], [0.37, 1.], [0.37, 0.75]])
-    assert FH.limit_wall_crown_height(vertices, uv, 0.75, "broadleaf", [10.] * FH.MIN_TREES)
+    scale = FH.limit_wall_crown_height(vertices, uv, 0.75, "broadleaf", [10.] * FH.MIN_TREES)
     assert np.array_equal(vertices[:, :2], [[0, 0], [1, 0], [0, 0], [1, 0], [0, 0], [0, 0]])
     assert np.array_equal(vertices[[0, 1, 4, 5], 2], [5., 7., 5., 9.])
     assert np.allclose((vertices[2:4, 2] - vertices[:2, 2]) * FH.CHM_WALL_TOP_FRAC["broadleaf"], 11.)
-    assert not FH.limit_wall_crown_height(vertices, uv, 0.75, "broadleaf", [20.] * FH.MIN_TREES)
+    assert FH.limit_wall_crown_height(vertices, uv, 0.75, "broadleaf", [20.] * FH.MIN_TREES) == 1.
+    canopy = np.array([[0., 0., 17.], [1., 0., 19.]])
+    FH.lower_canopy_for_wall(canopy, lambda e, n: np.array([5., 7.]), scale)
+    assert np.allclose(canopy[:, 2] - [5., 7.], 12 * FH.CHM_CANOPY_K)
 
 
 def test_tree_stand_override_is_a_low_stand_with_hlod_cells():

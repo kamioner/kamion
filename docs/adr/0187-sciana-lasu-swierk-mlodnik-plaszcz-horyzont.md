@@ -68,9 +68,10 @@ Status: przyjęty (scalony do main 2026-11-15, `33ee4f985`; status zaktualizowan
   wysokość zastępowanych drzew okapu 28,7 m (p90).
 - Jawne nadpisanie `forest_hlod_match_wall_height` w Dojlidach ogranicza p90 wysokości obu ścian do 110% p90
   zastępowanych drzew okapu danej komórki. 10% to tolerancja WORKING_VALUE oparta na amplitudzie z M68. Ściany
-  skalują się względem własnych stóp. Względny przebieg, UV, czasza, dodatkowy pas krzewów i podział na komórki
-  zachowują eksportowaną geometrię. Warunek co najmniej ośmiu drzew okapu chroni oszacowanie na małej próbie.
-- Odbiór PC Low w ruchu po odtworzeniu Dojlid jest osobną bramką. CAD/Blender porównuje istniejącą geometrię i
+  skalują się względem własnych stóp, a czasza względem gruntu, ze współczynnikiem co najmniej 0,74 z ADR 0339.
+  Pierwsza para renderów odsłoniła płaskie krawędzie czaszy nad obniżonymi ścianami przy łące. UV, pas krzewów,
+  topologia i podział na komórki pozostają te same. Limit obowiązuje od ośmiu drzew okapu w komórce.
+- Odbiór PC Low w ruchu po odtworzeniu Dojlid jest osobną bramką. Blender porównuje istniejącą geometrię i
   przybliżony efekt przełączenia, a odczyt p90 z atlasu to wskaźnik wysokości, nie pomiar zrzutu z silnika.
 
 ## Uzupełnienie B-010 — Al. Tysiąclecia
