@@ -2003,3 +2003,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zebrano źródła SBS, GIS, .NET i PC. Obejrzano archiwalne plansze azylu EC i wiaduktu Putry dla clear oraz overcast i porównanie zieleni al. Tysiąclecia. Raporty B-020 i B-022 potwierdzają wykonane poprawki.
 - Następny krok. `git diff --check 2da74e3eb` po zapisaniu propozycji B-234–B-253, TOP-20 oraz protokołu odbioru.
+
+## codex-backlog-r11-s25 · przekazanie
+
+- Propozycja B-234–B-253 i TOP-20 ukończone. Sprawdzono numerację 233 istniejących + 20 nowych pozycji, potwierdzono przypadki w próbach syntetycznych i obejrzano PNG. Bramy GIS i PC 151/151, testy źródłowe 84/84, fizyka .NET 347/347. Raport i 8 dowodów skopiowano, sumy SHA-256 zgodne. Lista redo tej rundy pusta.
+- Następny krok lidera po publikacji #12. `git log --oneline 2da74e3eb..codex-backlog-r11-s25` i odczyt `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r11-s25/WYNIKI.md` przed wklejeniem propozycji do kolejki.
