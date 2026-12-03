@@ -1567,3 +1567,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline: cztery bramki budżetowe 76/76. Stałe EV100 15 i dwa kierunki. Na 2 km zachowany kontrast 67,62 → 82,23% Clear, 7,78 → 82,63% Overcast. Próbki kopuły Overcast w paśmie ±0,1° zachowują przewagę B nad R.
 - Następny krok dla lidera: `git merge --no-ff codex-b089-sky-s25` po fali 20, po kontroli PC High clear/overcast przed i po według WYNIKI.md. Kafle do redo: brak.
+
+- Przegląd `visual-critic`: PASS offline. Obejrzano cztery arkusze A/B i dwa archiwalne kadry 0332. Pozostaje odbiór rzeczywistej krawędzi terenu i pokładu chmur w URP.
+- Następny krok dla lidera: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b089-sky-s25`, potem próby PC High z WYNIKI.md.
