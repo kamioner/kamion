@@ -1918,3 +1918,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przejrzano ścieżki wykonania 17 diffów i kontrakty ADR. Cztery bramki GIS przeszły 77/77. Zapisano konflikty, które Git wykrywa względem przypiętego main i między gałęziami.
 - Następny krok. `git show codex-b181-s25:game/Assets/_Project/Vehicle/Runtime/WiperDrive.cs` i próba granicy cyklu w .NET, następnie próby walidatora oraz instrukcji weryfikacji paczki.
+
+## codex-review-held3-s25 · wyniki recenzji
+
+- Raport obejmuje 17 gałęzi, 4 P2 i 2 P3. Sprawdzono 6 GUID, odtworzono próby .NET i PowerShell, testy pakera B-170/B-172/B-173 8/5/8. Obejrzano plansze przed/po i archiwalny High clear oraz overcast.
+- Następny krok. `git diff --check d5f51eee7..HEAD` i kopia plików recenzji do wspólnego katalogu artifacts/codex-review-held3-s25 z porównaniem SHA-256.
