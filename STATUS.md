@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przejrzano szesnaście diffów, wywołania C# w pełnym drzewie Git i ADR-y z gałęzi. Potwierdzono obejście potwierdzenia przewozu przez kliknięcie mapy. Wytypowano dodatkowe próby dla postbuild, sprzątania publikacji i doboru odcinka GPS.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u artifacts/codex-review-held2-s25/proby.py`, potem obejrzeć archiwalne PNG i zestawić wyniki w WYNIKI.md.
+
+## codex-review-held2-s25 · przekazanie
+
+- Zrecenzowano 16 gałęzi. Wynik 1 P1, 4 P2, 1 P3. Pytest 159/159 na bazie przeglądu, cztery dodatkowe próby na kodzie gałęzi, dziewięć obejrzanych PNG. Raport i 14 dowodów skopiowano do wspólnego katalogu z kontrolą SHA-256.
+- Następny krok lidera po publikacji #12. `Get-Content artifacts/codex-review-held2-s25/WYNIKI.md`. Przed integracją poprawić B-155, następnie zweryfikować scenariusze P2, wskazane kafle i odbiór Win64/VQA.

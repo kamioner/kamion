@@ -1,0 +1,138 @@
+main 0d7d0e8711d69f01a7526b359db10583595f7eb5
+codex-b134-s25 956e4bacec7b75b86dcd13976b91f44065564d8b 5bb84eff9961b66692e1d337fb0e5d9f226be71c
+M	STATUS.md
+M	docs/adr/0319-skosny-koniec-lancucha-na-szwie.md
+M	docs/owner/BACKLOG-S21.md
+A	tests/gis/test_bridge_seams_b134.py
+A	tools/worldgen/roads/bridge_seams.py
+M	tools/worldgen/roads/build_world.py
+M	tools/worldgen/roads/meshing.py
+M	tools/worldgen/roads/network.py
+M	tools/worldgen/roads/pipeline.py
+M	tools/worldgen/roads/profile.py
+codex-b137-s25 c97e019bb085db24797c0db036df19322880b6c6 fe71042b34e088ce431e7ee5ba84a5516a971440
+M	STATUS.md
+M	docs/adr/0237-chodniki-krawezniki-typy-nawierzchni.md
+M	docs/owner/BACKLOG-S21.md
+M	tests/gis/test_knyszyn_sidewalks_d38.py
+M	tools/worldgen/qa/ortho_sidewalks.py
+M	tools/worldgen/roads/network.py
+M	tools/worldgen/roads/pipeline.py
+M	tools/worldgen/roads/seam_taper.py
+M	tools/worldgen/streetscape/pavements.py
+codex-b139-s25 34a13c86742d39b396b7c27e71e4a0c0a8d7eb2b 2ce5f728faf5693fce1266b574aeae05cdd4bb99
+M	Data/Regions/bialystok-dojlidy/overrides.yaml
+M	STATUS.md
+M	docs/adr/0186-dojlidy-zielen-kadru-063.md
+M	docs/owner/BACKLOG-S21.md
+M	tests/gis/test_dojgreen_0186.py
+codex-b141-s25 c3f3d832629a3e0ea161d847a88b09a6c9bb383f 2ce5f728faf5693fce1266b574aeae05cdd4bb99
+M	STATUS.md
+M	docs/adr/0341-szyba-kabiny-odbicie-deski-brud-wycieraczki.md
+M	game/Assets/_Project/Editor/VisualQA/VisualQaRunner.cs
+M	game/Assets/_Project/Tests/EditMode/CabMechanismsTests.cs
+M	game/Assets/_Project/Vehicle/Runtime/VehicleVisuals.cs
+M	game/Assets/_Project/Vehicle/Runtime/WindscreenWipe.cs
+M	game/Assets/_Project/Vehicle/Runtime/WiperDrive.cs
+A	tools/blender/truck/exterior/check_wiper_sweep.py
+codex-b142-s25 47794854aa478b848d54f25f5fafa7ba577d5f09 2ce5f728faf5693fce1266b574aeae05cdd4bb99
+M	STATUS.md
+M	docs/adr/0020-cab-screens-command-buffer-canvas.md
+M	docs/owner/BACKLOG-S21.md
+M	game/Assets/_Project/UI/CabDisplays/CabDisplaySource.cs
+M	game/Assets/_Project/Vehicle/Physics/Components/Engine.cs
+M	tools/physics-runner/Sim/Sim.csproj
+M	tools/physics-runner/Sim/UnityShim.cs
+A	tools/physics-runner/Tests/CabFuelTests.cs
+codex-b144-s25 5ba9032574347c1fa8368b34a04b73d03c20ee04 2ce5f728faf5693fce1266b574aeae05cdd4bb99
+M	STATUS.md
+M	docs/LICENSES.md
+M	docs/adr/0017-audio-cab-exterior-prerendered-pairs.md
+M	game/Assets/_Project/Audio/Generated/Clips/sfx/compressor_cab_loop.wav
+M	game/Assets/_Project/Audio/Generated/Clips/sfx/compressor_loop.wav
+M	tools/audio/sfx_layers.py
+M	tools/audio/tests/test_seam.py
+codex-b147-s25 603c5cc9de31aaa201a5a9320269b0afe997c0dc 2ce5f728faf5693fce1266b574aeae05cdd4bb99
+M	STATUS.md
+M	game/Assets/_Project/Core/Settings/UserJson.cs
+M	game/Assets/_Project/Input/InputBindingsStore.cs
+A	tools/physics-runner/Tests/InputBindingMigrationTests.cs
+codex-b152-s25 1fe9cb9edafb2564f517043a5fe337fbdcb97220 2ce5f728faf5693fce1266b574aeae05cdd4bb99
+M	Data/Regions/dw676-suprasl-08/overrides.yaml
+M	STATUS.md
+A	artifacts/codex-b152-s25/WYNIKI.md
+A	artifacts/codex-b152-s25/pomiary.json
+A	artifacts/codex-b152-s25/proba.py
+A	artifacts/codex-b152-s25/render.py
+A	artifacts/codex-b152-s25/zmienione-pliki.txt
+M	docs/adr/0320-obiekty-charakterystyczne-tykocin-knyszyn.md
+M	docs/owner/BACKLOG-S21.md
+M	tests/gis/test_hero_bridge.py
+M	tools/worldgen/streetscape/tied_arch.py
+M	tools/worldgen/streetscape/truss_bridge.py
+codex-b153-s25 c1969ae90ad2a714d0e46b8b513f809a81f222ac 2ce5f728faf5693fce1266b574aeae05cdd4bb99
+M	Data/Regions/dk65-grajewo-09/overrides.yaml
+M	STATUS.md
+M	docs/adr/DRAFT-most-dk65-biebrza-osowiec.md
+M	tests/gis/test_hero_bridge.py
+M	tools/blender/world/landmarks/preview_biebrza.py
+M	tools/blender/world/landmarks/render_biebrza.py
+M	tools/worldgen/streetscape/beam_bridge.py
+M	tools/worldgen/streetscape/rail_bridge_silhouette.py
+codex-b154-s25 8a2d64c3379d8aa99e87f6bf69de5e665c831cf9 0d7d0e8711d69f01a7526b359db10583595f7eb5
+M	STATUS.md
+M	docs/adr/DRAFT-etap1-zlecenia.md
+M	docs/owner/BACKLOG-S21.md
+M	game/Assets/_Project/Gameplay/NavStreamFollower.cs
+M	game/Assets/_Project/UI/Navigation/NavTrip.cs
+M	game/Assets/_Project/World/Runtime/Streaming/StreamingPolicy.cs
+M	game/Assets/_Project/World/Runtime/Streaming/WorldStreamer.cs
+M	tools/nav-runner/Sim/Sim.csproj
+M	tools/nav-runner/Sim/UnityShim.cs
+A	tools/nav-runner/Tests/CargoSceneAvailabilityTests.cs
+codex-b155-s25 66a124337d871550e1969d79ca171cef00db7337 0d7d0e8711d69f01a7526b359db10583595f7eb5
+M	STATUS.md
+M	docs/adr/DRAFT-etap1-zlecenia.md
+M	game/Assets/_Project/UI/Navigation/FullMapView.cs
+M	game/Assets/_Project/UI/Navigation/NavText.cs
+A	game/Assets/_Project/UI/Navigation/TripSelection.cs
+A	game/Assets/_Project/UI/Navigation/TripSelection.cs.meta
+M	tools/nav-runner/Sim/Sim.csproj
+A	tools/nav-runner/Tests/TripSelectionTests.cs
+codex-b157-s25 618e6bf89dff085394d5d1229bba8b48d87a9e43 0d7d0e8711d69f01a7526b359db10583595f7eb5
+M	STATUS.md
+M	docs/adr/0302-gps-trasa-przez-wiele-kafli.md
+M	docs/owner/BACKLOG-S21.md
+M	game/Assets/_Project/UI/Navigation/NavTrip.cs
+A	tools/nav-runner/Tests/NavTripRepeatedTileTests.cs
+codex-b162-s25 183de281303f49c7a391d3a564bd51daf7467cd7 0d7d0e8711d69f01a7526b359db10583595f7eb5
+M	STATUS.md
+M	docs/adr/0270-menu-ustawien-pc.md
+M	game/Assets/_Project/UI/Settings/PcSettingsPanel.cs
+M	game/Assets/_Project/UI/Settings/PcSettingsRuntime.cs
+A	tools/pc-settings-runner/PcSettingsRunner.csproj
+A	tools/pc-settings-runner/Program.cs
+A	tools/pc-settings-runner/UnityShim.cs
+codex-b163-s25 0e103935e7f068acf2ac48def582f09a35a2d671 0d7d0e8711d69f01a7526b359db10583595f7eb5
+M	STATUS.md
+M	docs/adr/0270-menu-ustawien-pc.md
+M	docs/owner/BACKLOG-S21.md
+M	game/Assets/_Project/Core/Settings/PcSettingsStore.cs
+A	tools/settings-runner/Tests/SettingsSaveFailureTests.cs
+A	tools/settings-runner/Tests/SettingsTests.csproj
+A	tools/settings-runner/Tests/UnityShim.cs
+codex-b169-s25 27fdb8adb69568b134c458a39d12f2fb5768c0ed 0d7d0e8711d69f01a7526b359db10583595f7eb5
+M	STATUS.md
+M	docs/12_DYSTRYBUCJA_PC.md
+M	docs/adr/0271-dystrybucja-pc.md
+M	docs/adr/0276-pc-polish.md
+M	docs/owner/BACKLOG-S21.md
+M	scripts/package-windows.py
+M	scripts/postbuild-windows.py
+M	tests/dist/test_build_hygiene.py
+M	tests/dist/test_package_windows.py
+codex-b171-s25 c187e637b36770d3e9741c459618c352ccb24446 0d7d0e8711d69f01a7526b359db10583595f7eb5
+M	STATUS.md
+M	docs/adr/0271-dystrybucja-pc.md
+M	scripts/package-windows.py
+M	tests/dist/test_package_windows.py
