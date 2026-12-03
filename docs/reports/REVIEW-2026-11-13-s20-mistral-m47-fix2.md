@@ -50,7 +50,7 @@ Erraty s17 (026, 027, 115, 042) zostały wprowadzone poprawnie. README §7 i §8
 | 108 | D-6, B-2, trójkąt nieczytelny; „skrzyżowanie z sygnalizacją” | D-6 ✓; **B-5 + tabliczka (nie B-2)** — ważne dla P8; **brak trójkąta**; okrągły na słupie po lewej to lustro drogowe; sygnalizacji nie widać | ✗ |
 | 120 | B-36 + kegi | B-36 ✓, kegi ✓, **B-20 STOP przy bramie** (błąd s18) | ✓ wg bloku / errata nasza |
 | 128 | A-16, D-18, Starostwo | D-18 ✓, budynek nr 2 z flagami ✓; **D-6 (nie A-16)** | ✗ |
-| 129 | B-20, B-33 20, C-1/C-2, szlaban | wszystko ✓ (strzałka zakrzywiona = C-1); w głębi B-2 — pominięty | ✓ |
+| 129 | B-20, B-33 20, C-1/C-2, szlaban | B-20, B-33 „20”, C-2 i szlaban. Errata B-130: strzałka biegnąca w górę i w prawo odpowiada C-2 (rys. 4.2.2.1). W głębi B-2 — pominięty. [Rysunki C-1 i C-2](https://dziennikustaw.gov.pl/D2003220218102.pdf#page=80) | ✓ w audycie M47-FIX-2 |
 | 131 | B-2, B-35 | **2× B-36** + tabliczka T-24 (odholowanie) + tablica „Droga pożarowa” — B-2 i B-35 brak | ✗ |
 | 143 | szlaban | szlaban biało-czerwony ✓ | ✓ |
 

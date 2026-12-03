@@ -1817,3 +1817,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b130-s25 · rozpoznanie
 - B-130 otwarte w manifeście P11 i w przeglądzie M47-FIX-2. ADR 0189 i raport B-053 potwierdzają istniejący znak C-2 w świecie Dojlid.
 - Następny krok. `git diff -- research/mistral/p11-dojlidy-photos docs/reports/REVIEW-2026-11-13-s20-mistral-m47-fix2.md` po wprowadzeniu erraty na podstawie kadrów i rysunków z Dziennika Ustaw.
+
+## codex-b130-s25 · errata w źródłach
+- Zmieniono 2 opisy P11 oraz powiązane wpisy README, audytu i przeglądu M47. Obejrzano oba zdjęcia CC0. Cztery bramki budżetowe GIS dały 77/77.
+- Następny krok. `git diff cac13f3e0 HEAD -- research/mistral/p11-dojlidy-photos` i walidacja CSV z JSON, następnie zapis porównań PNG i raportu WYNIKI.md.

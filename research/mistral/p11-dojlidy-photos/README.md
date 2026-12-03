@@ -79,6 +79,8 @@ Ronda w obrębie/z przy granicy kafla: **rondo Artura Hasbacha** (19; Suchowolca
 * **Liczniki po poprawkach:** manifest 154 wiersze = **135 SOURCED + 16 REJECTED + 3 UNVERIFIED**; w kaflu 0166: **73 ze 135 SOURCED** (50 `widok`, 23 `detal`); `typ_kadru`: 88 `widok` / 47 `detal`.
 * **M47-FIX-3 (2026-11-13, po przeglądzie s20):** kody znaków poprawione w 16 wierszach wg `docs/reports/REVIEW-2026-11-13-s20-mistral-m47-fix2.md` §3 (13 wierszy z błędnym kodem + STOP w P11-120 + sygnalizacja i C-13 w P11-063 + „znak ostrzegawczy” w P11-106 = żółta skrzynka przycisku dla pieszych). Reguły s20: niebieski kwadrat z pieszym to D-6; A-16 to czerwony trójkąt; znak widziany od tyłu opisujemy „<kształt> od tyłu (prawdopodobnie A-7/B-20)” i nie usuwamy; kod wpisujemy tylko przy czytelnym symbolu na wycinku 3× z pełnej rozdzielczości, inaczej „znak nieczytelny”; żółta skrzynka przy sygnalizatorze to przycisk dla pieszych, nie znak. Kody znaków w wierszach niesprawdzonych w REVIEW s20 §3 (m.in. 041, 056, 067, 069, 070, 071, 076, 083, 089, 096, 104, 105, 110, 122, 126) pozostały z audytu M47-FIX-2 — niezweryfikowane na wycinkach s20.
 
+* **Errata B-130.** W P11-129 strzałka nad B-33 „20” biegnie w górę i skręca w prawo. Jej kształt odpowiada C-2 z rys. 4.2.2.1 w załączniku nr 1 do rozporządzenia. P11-131 przedstawia park naukowo-technologiczny. Pole `ulica` ma wartość `UNVERIFIED`, więc usunięto „Żurawia —” z `punkt_opis`. [Rysunki C-1 i C-2](https://dziennikustaw.gov.pl/D2003220218102.pdf#page=80) · [Przegląd M62-FIX](../../../docs/reports/REVIEW-2026-11-14-s20-mistral-m62-fix.md)
+
 ## 5. Tabela pokrycia (bez zmian względem v1 — pozycje i kategorie; opisy przepisane po oględzinach)
 
 *Uwaga: liczby obejmują wiersze SOURCED+REJECTED oglądane; 8 z nich (P11-008, 084, 090–092, 124–125, 132) jest obecnie REJECTED.*
@@ -140,7 +142,7 @@ Wybór **wyłącznie** spośród kadrów: (a) obejrzanych (§4), (b) `typ_kadru`
 | 12 | P11-077 | Dywizjonu 303 × Mickiewicza — pasy do skrętu przy Sądzie | węzeł Sądu Rejonowego z przystankiem; poziom ~2,5 m |
 | 13 | P11-094 | Kuronia — hala Rosti przy jezdni | szara hala Rosti (prost. z v1: to nie brama browaru); charakterystyczna bryła |
 | 14 | P11-128 | Borsucza — gmach urzędu przy jezdni | przejście dla pieszych + D-6 + D-18 + gmach Starostwa z flagami: czytelny kadr osiedlowy |
-| 15 | P11-129 | Żurawia — wjazd na teren szpitala | brama z tablicami i szlabanem (biało-czerwone ramię), znaki (B-20 STOP, B-33 — 20 km/h, nakaz jazdy w prawo C-1/C-2); jesień |
+| 15 | P11-129 | Żurawia — wjazd na teren szpitala | brama z tablicami i szlabanem (biało-czerwone ramię), znaki (B-20 STOP, B-33 — 20 km/h, C-2 nakaz jazdy w prawo za znakiem); jesień |
 
 Wszystkie 15: `w_kaflu_0166`=true, `typ_kadru`=widok, obejrzone 2026-11-13.
 
