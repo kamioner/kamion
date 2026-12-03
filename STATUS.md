@@ -1917,3 +1917,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ-s25 · diagnostyka pełnego GIS
 - Odtworzono 7 niepowodzeń planu mapy, oznakowania, kolei i połączeń tras na tych samych wejściach z modułami generatora z bazy. Trzy niepowodzenia testów Dojlid i C potwierdzono na obiektach Git bazy.
 - Następny krok. `Get-Content artifacts/codex-post12-integ-s25/gis.log -Tail 40` i zestawienie końcowych niepowodzeń.
+
+## codex-post12-integ-s25 · przekazanie
+- Szeroki GIS zakończony. 4242 zaliczone, 18 niepowodzeń obecnych również na bazie porównawczej, 6 pominięć, 1 xfail, 12 przypadków wyłączonych ze względu na wymagane zapisy generatorów.
+- Do odświeżenia po #12: dw669-wiadukt i bialystok-porosly. Unity i świeże kadry High clear/overcast są do odbioru. Raport i dowody w artifacts/codex-post12-integ-s25/.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-post12-integ-s25` i odbiór według ODBIOR.md.
