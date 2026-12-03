@@ -1560,3 +1560,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b063-lamps-s25
 - Krok 1. Przeczytano zasady, backlog, ADR 0181/0197/0297 i raport wspólnego eksportu B-062/B-064. Odbiór pięciu usterek pozostaje otwarty. Baza e9237a38d.
 - Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting overcast -Cameras 'truck-34,lamp-truck,lamp-trailer,plate-trailer,plate-truck-bobtail' -OutputDir artifacts/codex-b063-lamps-s25/before/High-overcast
+- Krok 2. Usunięto z generatora naczepy piętrowe, kolorowe ścianki i osobne dyski LED. Każda komora ma jedno wypukłe lico, zachowywane w LOD0–2. Czysty klosz otrzyma odbicie z kostki pojazdu. Najpierw bazowy URP.
+- Następny krok: blender -b --factory-startup --python tools/blender/truck/trailer/trailer_export.py -- --no-renders

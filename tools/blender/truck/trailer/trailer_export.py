@@ -96,7 +96,7 @@ LOD2_DROP = LOD1_DROP + ("_nut", "lockcam", "hinge_strap", "buckle_", "strap_", 
 # plate are NOT dropped and NOT decimated there - they were missing on the phone tier since the trailer's first LOD2
 # (base 3a60019ff dropped contour_rear / tri_reflector too). ~400 triangles, paid for by the area-weighted collapse.
 REGS_KEEP = ("contour_", "tri_reflector", "side_marker_reflex", "front_reflex", "side_reflector", "plate_rear",
-             "plate_holder", "r70_plate", "plate_lamp_", "rup_bar",
+             "plate_holder", "r70_plate", "plate_lamp_", "rup_bar", "rear_lens_",
              "sideguard_-1_", "sideguard_1_", "sideguard_cap_", "sideguard_nose_")
 _REGS_SAMPLES = ("contour_rear_post_L", "contour_rear_header", "contour_rear_sill_0", "contour_corner_L_rh", "contour_side_-1_0",
                  "tri_reflector_L", "side_marker_reflex_-1_0", "front_reflex_-1", "side_reflector_-1", "plate_rear",
@@ -136,7 +136,7 @@ def light_group(oname):
         return "REFLEX"      # ADR 0175: retro-reflectors + conspicuity tape, id 15, emission mask 0 (never lit)
     if n == "plate_rear":
         return "PLATE"       # ADR 0181: plate face illuminated by the plate lamp (lens style PLATE)
-    if not n.startswith(("rear_lens_", "rear_led_", "side_marker_lens", "front_lamp_lens", "stalk_lens",
+    if not n.startswith(("rear_lens_", "side_marker_lens", "front_lamp_lens", "stalk_lens",
                          "rear_marker_lens", "plate_lamp_lens")):
         return "NONE"
     sd = "L" if n.endswith(("_L", "_-1")) or "_L_" in n or "_-1_" in n else "R"
@@ -169,7 +169,7 @@ def lens_style(oname, grp):
         return "REFLEX"
     if oname == "plate_rear":
         return "PLATE"
-    if grp == "NONE" or oname.startswith("rear_led_"):
+    if grp == "NONE":
         return "NONE"
     if oname.startswith("rear_lens_"):
         return "FRESNEL" if grp in ("REVERSE", "FOG_REAR") else "PILLOW"

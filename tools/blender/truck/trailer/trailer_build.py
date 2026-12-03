@@ -1263,8 +1263,9 @@ def rear_lamps_and_rup():
             else:
                 a, b = la + edge, la + edge + w
             edge += w
-            box_mm(f"rear_lens_{nm}_{sd}", a, b, yo - 0.056, yo - 0.048, za, zb, mname, bev=0.0015, seg=1)
-            nx, nz = max(3, int(round(8 * w / (W * 0.25)))), 6
+            # One outward optical surface per chamber; the dark housing lip is its backing.
+            # The shader builds the emitters. Stacked coloured walls and discs can leak around the lip.
+            nx, nz = 4, 4
             rows = []
             for iz in range(nz + 1):
                 tz = iz / nz
@@ -1273,16 +1274,9 @@ def rear_lamps_and_rup():
                     x = a + (b - a) * ix / nx
                     tx = min(1.0, max(0.0, (x - la) / W))  # continuous crown; clamp endpoint rounding
                     crown = 0.004 * math.sin(math.pi * tx) ** 0.6 * math.sin(math.pi * tz) ** 0.6
-                    # ADR 0181 r2 (review s20 P1-2): 1.5 mm proud of the lens box front (yo - 0.056). At 0.2 mm the sheet
-                    # z-fought the box face near its edges: two lens frames interleaved (lumpy LED cups on Low) and the
-                    # neighbouring box bevel showed through (red wedge in the amber chamber).
-                    row.append(V((x, yo - 0.0575 - crown, za + 0.002 + (zb - za - 0.004) * tz)))
+                    row.append(V((x, yo - 0.0575 - crown, za + (zb - za) * tz)))
                 rows.append(row)
-            sheet(f"rear_lens_{nm}_{sd}_face", rows, mname, flip=False, smooth=True)
-            # LED emitters seen through the lens
-            for j in range(3):
-                zz = zc - 0.04 + 0.04 * j
-                cyl(f"rear_led_{nm}_{sd}_{j}", ((a + b) / 2, yo - 0.0545, zz), 0.010, 0.002, mname, axis="Y", seg=12)
+            sheet(f"rear_lens_{nm}_{sd}", rows, mname, flip=False, smooth=True)
         # triangular retro-reflector (red, apex up) under the lamp. ADR 0175: outer corner 150 mm from the side
         # (R48 6.15.4: <= 400 mm; it was 660 mm, inboard of the lamp), top 0.83 m (<= 0.90 m; it was 0.95 m)
         xt = s * 1.05
