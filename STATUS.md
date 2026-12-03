@@ -1823,3 +1823,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano render s. 572 oraz dwa kadry KartaView i widok od strony ronda (Rakoon, CC0). M52-020 odróżnia podpis 0,2625 m²/mb od pola modułu 0,2333 m²/mb. M52-116 opisuje czerwony pas za barierą, wskazuje gzyms jako interpretację wspartą zdjęciem z ronda i oznacza przypisanie jako UNVERIFIED.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz porównanie schematu manifestu i PNG.
+
+## codex-b129-s25 · odbiór offline
+
+- Cztery bramki GIS przeszły 77/77. CSV zachował 117 rekordów i 17 kolumn. Zmieniły się uwagi w dwóch rekordach. Obejrzano PNG źródeł i porównania manifestu przed i po.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b129-s25`. Kafle do odświeżenia: 0. Opcjonalna kontrola High/telefon według `artifacts/codex-b129-s25/WYNIKI.md`.
