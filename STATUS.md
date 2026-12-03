@@ -1868,3 +1868,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano B-154–B-173 i kolejkę TOP-20 do odbioru offline. Wskazano istniejące poprawki tras i pakowania jako zakres już pokryty. Nowe punkty odwołują się do konkretnych ścieżek wejścia i testów.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_package_windows.py`.
+
+## codex-backlog-r7-s25 · weryfikacja offline
+
+- Pytest przez `wgpy.cmd` 113/113, runner nawigacji .NET 144/144. Cztery problemy pakera odtworzone na syntetycznej paczce (B-170–B-173). Sprawdzono numerację 153 → 173 i obejrzano archiwalne kadry High clear i overcast. B-168 zawężono do granicy 1/2 min i ETA po potwierdzeniu istniejących testów zegara.
+- Następny krok. `Get-Content artifacts/codex-backlog-r7-s25/kontrola-backlogu.txt` i publikacja zweryfikowanego raportu oraz dowodów w katalogu artefaktów zadania.
