@@ -1659,3 +1659,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt rozwiązał GUID-y obu banków i porównał próbki z ADR 0156. Nagrania 1800/2100: linia 10,7/10,6 dB, YIN 0,51/0,97. Synteza z lokalnego importu: 37,1/41,4 dB. Próbki przejścia i obejrzane wykresy w artifacts/codex-b097-cabin-s25.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/audio/tests`.
+
+- Odbiór offline B-097 gotowy. Cztery bramki GIS 76/76 i testy audio 111/111 w osobnych przebiegach. Porównanie Git potwierdziło identyczne nagrania przed i po ADR 0232. Kafle do redo: brak.
+- Następny krok dla lidera po przebudowie #12, pod slotem heavy: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter ElevenLabsEngineAudioTests`. Następnie odsłuch Win64 zgodnie z WYNIKI.md.
