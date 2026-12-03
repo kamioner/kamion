@@ -1803,3 +1803,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zachowano obie sekcje STATUS oraz wyjątek B-101 i kierunek startu w `RoutePlanner.cs`. Koszt startu pozostał proporcjonalny do długości KRTG. Próba wyjazdu z 200-metrowej polilinii o długości KRTG 80 m sprawdza teraz także koszt jej połowy.
 - Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b100b-merge-s25 · odbiór .NET i porównanie tras
+
+- NavRunner Release 142/142. Runner zaplanował 36 tras bez rozbieżności wzorców i zmierzył 0 B GC. Audyt main i gałęzi na tych samych plikach potwierdził 36/36 zgodnych list krawędzi i polilinii oraz zgodne koszty A* i wyszukiwania bez heurystyki. Obejrzano schematy G22 clear i overcast. Pytest jest w toku.
+- Następny krok. `Get-Content artifacts/codex-b100b-merge-s25/pytest.log -Tail 30`, następnie zapisać osobne wyniki navgraph i GIS w WYNIKI.md.
