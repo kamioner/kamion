@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
+
+## codex-b134-s25 · rozpoznanie
+
+- B-134 pozostaje otwarte: HANDOVER i raporty fal 26–27 opisują ryzyko, a `build_bridge_supports` emituje dwa przyczółki na każdy odcinek. ADR 0319 dotyczy głównie szwu jezdni; spód pomostu używa odrębnych kierunków przekrojów.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_bridge_seams_b134.py` po dodaniu odtwarzalnych przypadków cięcia.
