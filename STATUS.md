@@ -1531,3 +1531,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n '^(### TOP-15|\| B-)' docs/owner/BACKLOG-S21.md` i sprawdzenie pozostałego zakresu kandydatów w kodzie i raportach s25.
 - Krok 2. Zaktualizowano 14 statusów i zapisano kolejkę 4 P1 + 11 P2 z kryteriami. Trzy już przydzielone zadania pominięto w rundzie 2. Zebrano trzy kafle redo. Cztery bramki GIS przez `wgpy.cmd`: 76/76.
 - Następny krok: `git diff --check` i dołączyć sprawdzone archiwalne plansze High clear/overcast do raportu WYNIKI.md.
+- Krok 3. Obejrzano cztery archiwalne PNG Blender High clear/overcast i zapisano WYNIKI.md wraz z kopiami plansz w katalogu zadania oraz w głównych artifacts. Kontrola tabeli potwierdziła 133 wiersze, podsumowanie statusów i kolejność P1 → P2.
+- Następny krok lidera: `git show codex-backlog-next15-s25:docs/owner/BACKLOG-S21.md` i zlecić różnicę adaptera B-077 po przeglądzie.
