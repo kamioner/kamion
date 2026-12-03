@@ -1479,3 +1479,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Końcowy pytest przez wgpy.cmd: 97 passed, 1 skipped (lokalny brak wygenerowanej tekstury z testu ADR 0196). Obejrzano końcowe pary Blender clear i overcast. Udział jasnego tynku w widocznej okładzinie w tym kadrze wzrósł z 32,4% do 37,8%. Raport i dowody zapisano w artifacts/codex-b056b-colors-s25.
 - Następny krok dla lidera po fali 20: git merge --no-ff codex-b056b-colors-s25. Pod slotem heavy odtworzyć bialystok-dojlidy (chunk 4_2) i sprawdzić WorldC_High według WYNIKI.md.
+
+## codex-b083-dirt-s25
+- Krok 1. Audyt ADR 0182 r5 i M61-FIX po B-062/B-064. HEAD ma ten sam kod i model naczepy co lokalny main 7077ff069. Na bazowych kadrach High clear/overcast próg i RUPD mają plamki o twardych brzegach, a rygle jasne odbicia także w dolnym pasie. Barwa pozostaje z ADR 0182.
+- Następny krok: git diff -- game/Assets/_Project/Rendering/Shaders/TruckExterior.shader
