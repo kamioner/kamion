@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0266/0269/0270, BUILD-12, HANDOVER i raporty potwierdzają działającą ścieżkę auto oraz wcześniejsze testy logiki. Brak macierzy B-225 z granicami, nadpisaniem i powrotem do zapisu oraz odbioru na sprzęcie zalecanym #12.
 - Następny krok po przygotowaniu próby. `pwsh -NoProfile -File artifacts/codex-b225-s25/proba.ps1`.
+
+## codex-b225-s25 · próba .NET
+
+- Przeszło 80 stanów dla 10 syntetycznych konfiguracji. Na zapisanym Low sekwencja to Low → High → High po powrocie do Boot w tej samej sesji → Low po restarcie bez flagi. Porównano też niezmienione bajty pliku w obu stanach z flagą.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
