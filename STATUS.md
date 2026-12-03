@@ -1848,3 +1848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - A (`420461c7c`) i B (`666a5f973`) dały równe minima opon we wszystkich 10 wariantach. G3-A środkiem pasa przy limicie 15 km/h: −0,45 m w obu przy s = 366 m. Obejrzano oba PNG, wewnętrzna opona drugiej osi naczepy ścina ten sam narożnik przy Bieżeństwa.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-b150-s25/run-evidence.ps1` odtwarza dowody i zestaw testów GIS. Zapisać wyniki progów fizyki przez `wgpy.cmd artifacts/codex-b150-s25/check-assertions.py artifacts/codex-b150-s25/snapshot-b/summary.json`.
+
+## codex-b150-s25 · przekazanie
+
+- GIS i regresje offline 86/86. Historyczne asercje G3 13/14 w obu spójnych migawkach. Przedział dla G3-A środkiem pasa odrzuca −0,45 m przy s = 366 m. Raport, PNG i SHA w `artifacts/codex-b150-s25/WYNIKI.md`. Brak kafli do odświeżenia.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b150-s25`, następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b150-post12` i odbiór High clear/overcast kafla C zgodnie z raportem.
