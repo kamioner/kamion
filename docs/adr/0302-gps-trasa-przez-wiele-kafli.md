@@ -35,6 +35,13 @@ Manewr „Cel” tylko na końcu ostatniego odcinka.
   korzeń regionu, przesuwany razem z ciężarówką, ADR 0300).
 - **Zjazd z trasy:** A* tylko odcinka bieżącego kafla od ciężarówki do jego wyjazdu + złożenie (bez alokacji). Poza
   korytarzem (kafel spoza podróży) trasa zostaje narysowana, bez przeliczania.
+- **Powtórzony kafel (B-157):** bez historii przejazdu wybieramy pierwsze wystąpienie. Przy bezpośredniej zmianie kafla
+  pierwszeństwo ma sąsiedni odcinek. Na trasie A → B → C → D → B → E bezpośrednie C → B wraca na pierwsze B, a D → B
+  kontynuuje na drugim. Gdy oba sąsiednie odcinki prowadzą na ten sam kafel (A → B → C → B → D), porównujemy odległość
+  ciężarówki od obu szwów w ramce nowego kafla. Remis (także wspólny szew) lub brak pozycji oznacza wybór następnego
+  odcinka. Przy powrocie spoza trasy lub przejściu na kafel bez sąsiedniego wystąpienia wybieramy pierwsze wystąpienie
+  od ostatniego znanego odcinka włącznie. Powrót z objazdu na B rozpoczętego na tym samym B zachowuje daną wizytę.
+  Gdy wszystkie wystąpienia są przed zapamiętanym odcinkiem, wybieramy pierwsze.
 - **Wyjazd z kafla:** odcinki kończą się na szwie, czyli na jezdni wylotowej do krawędzi — dla zwykłego GPS to strefa bez
   powrotu (ADR 0168) / poza główną składową (M27). `RoutePlanner.AllowTileExit` (tylko dla odcinków podróży) pozwala
   na cel tam i wjazd w tę strefę.

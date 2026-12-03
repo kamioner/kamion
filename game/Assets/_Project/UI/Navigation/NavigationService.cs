@@ -214,7 +214,7 @@ namespace Game.UI.Navigation
             if (m_Trip != null)
             {
                 // ADR 0302: the trip keeps its goal - re-expressed in the new frame, nothing re-planned
-                m_Trip.SetCurrent(newRegionId);
+                m_Trip.SetCurrent(newRegionId, HasPosition ? Position : (Vector2?)null);
                 if (m_Trip.Strict && m_Trip.Current < 0)
                 {
                     InterruptCargo(NavText.CargoOffCorridor);
