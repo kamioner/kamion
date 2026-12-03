@@ -71,7 +71,8 @@ Burst do `artifacts/win/symbols/` — zrobione w ADR 0276.
   `RegionCatalog.ResolveId` albo nazwa sceny) jest w buildzie. Lista scen: (1) linia `[BUILD] Windows x64 … scenes=[…]`
   z logu wskazanego przez `build.json` → `log`, z uwzględnieniem `-RegionsAllowMissing`. Od B-169 postbuild utrwala
   tę listę w `build-id.json` jako `scenePaths` i paker stosuje ją w pierwszej kolejności. Dla starszych buildów źródłem
-  jest zachowany log. Gdy brak obu źródeł, paker pomija skróty z `-scene` i ostrzega. `Kamion-okno.cmd` (bez `-scene`)
+  jest zachowany log, gdy ostatnia lista scen i odpowiadający jej udany `BUILD_RESULT` wskazują pakowany EXE.
+  Gdy brak potwierdzonej listy, paker pomija skróty z `-scene` i ostrzega. `Kamion-okno.cmd` (bez `-scene`)
   zawsze w paczce. `Kamion.content.json` nie nadaje się do tego: klucze `world/…` gubią id regionu (`BuildCommands.cs:278`).
 - Walidacja: `uv run --no-project --with pytest pytest tests/dist -q` → 20 passed (6 nowych testów launcherów i
   rozwijania regionów, sztuczny folder buildu). Prawdziwego buildu Windows nie pakowano (brak w chmurze).

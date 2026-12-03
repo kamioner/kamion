@@ -441,12 +441,16 @@ def test_foreign_successful_log_cannot_supply_scene_launchers(tmp_path):
     assert "Kamion-knyszyn-w.cmd" not in _plan_names(b)[0]
 
 
-def test_postbuild_without_log_discards_scenes_after_data_changes(tmp_path):
+@pytest.mark.parametrize("match_short_hash", [False, True])
+def test_postbuild_without_log_discards_scenes_after_data_changes(tmp_path, match_short_hash):
     b = _with_launchers(make_build(tmp_path))
     _record_scenes(b, pw.WORLD_ROOT + "knyszyn/World_knyszyn.unity")
     pb = pw.postbuild
     old = pb.read_build_id(b)
     (b / "Kamion_Data/data.unity3d").write_bytes(b"changed player")
+    if match_short_hash:
+        old["contentHash"] = content(b)
+        (b / pb.BUILD_ID).write_text(json.dumps(old), encoding="utf-8")
     assert pb.main([str(b), "--git-sha", SHA]) == 0
     new = pb.read_build_id(b)
     assert new["contentSha256"] != old["contentSha256"]

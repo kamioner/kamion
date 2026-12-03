@@ -24,7 +24,8 @@ build, it is not a reproducibility proof.
 
 Launchers: Kamion-okno.cmd (menu in a resizable 1600x900 window) and Kamion-<region>.cmd for every region whose Low
 scene is in the build. The final "[BUILD] Windows x64 -> ... scenes=[...]" list (after -RegionsAllowMissing) is stored
-as scenePaths in build-id.json so packaging can use it without the original log. A region launcher passes only
+as scenePaths in build-id.json after matching the requested and successful output paths to this player.
+A log-free retry can reuse that list when the full data hash still matches. A region launcher passes only
 -scene <region id> (GameBootstrap: region id or alias -> the region scene of the active tier) and no -screen-* argument:
 the screen mode comes from the PC settings file, else from PlayerSettings (borderless full screen at the native
 resolution, resizable window, Alt+Enter switches; ProjectSetup.ApplyStandaloneWindowSettings).
@@ -65,7 +66,12 @@ CORRIDOR_TEXT = '@echo off\r\nstart "" "%~dp0Kamion.exe" -scene knyszyn -stream 
 EXCLUDED_DIR_GLOBS = ("*_DoNotShip", "*_ButDontShipItWithYourGame")
 EXCLUDED_FILE_GLOBS = ("*.pdb",)
 REGION_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")   # catalog ids; anything else never reaches a .cmd line
-SCENES_RE = re.compile(r"\[BUILD\] Windows x64 .*? scenes=\[(?P<scenes>[^\]]*)\]")
+SCENES_RE = re.compile(
+    r"^\[BUILD\] Windows x64 (?:→|->) (?P<output>.+?) "
+    r"\(development=(?:True|False), worldHigh=(?:True|False)\) scenes=\[(?P<scenes>[^\]\r\n]*)\]",
+    re.MULTILINE,
+)
+RESULT_RE = re.compile(r"^BUILD_RESULT: (?P<result>[^\r\n]*)", re.MULTILINE)
 REGION_SCENE_RE = re.compile(r"^Assets/_Generated/World/(?P<id>[^/]+)/(?P<scene>WorldC|World_[^/]+)\.unity$")
 # The corridor streams the neighbour's tile scene (World_<id>_Tile, ADR 0235; WorldStreamer keeps a seam closed when the
 # tile scene is not in the build), so with a build log the corridor launcher also needs these Low tile scenes.
@@ -149,6 +155,8 @@ def read_build_id(build_dir: Path) -> dict | None:
         doc = json.loads(p.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as e:
         raise PostBuildError(f"{BUILD_ID} unreadable: {e}")
+    if not isinstance(doc, dict):
+        raise PostBuildError(f"{BUILD_ID}: expected a JSON object")
     if doc.get("schema") != SCHEMA or not re.fullmatch(r"[0-9a-f]{%d}" % SHORT, str(doc.get("contentHash", ""))):
         raise PostBuildError(f"{BUILD_ID}: schema {doc.get('schema')!r} / contentHash {doc.get('contentHash')!r} not {SCHEMA}")
     return doc
@@ -175,13 +183,32 @@ def write_build_id(build_dir: Path, entries: list[tuple[str, str, int]], git_sha
 
 # ---------------------------------------------------------------- regions / launchers
 
-def scenes_from_log(log_text: str) -> list[str]:
-    """Final scene paths passed to the successful Windows build, in build order."""
-    found = SCENES_RE.findall(log_text)
-    if not found:
+def valid_scene_paths(scenes: object) -> bool:
+    return isinstance(scenes, list) and all(
+        isinstance(s, str) and s.startswith("Assets/") and s.endswith(".unity") for s in scenes
+    )
+
+
+def scenes_from_log(log_text: str, *, expected_exe: Path | None = None) -> list[str]:
+    """Read the last Windows scene list. Require a matching successful result when binding it to a player."""
+    attempts = list(SCENES_RE.finditer(log_text))
+    if not attempts:
         raise PostBuildError("no '[BUILD] Windows x64 ... scenes=[...]' line in the build log")
-    scenes = [s.strip() for s in found[-1].split(",") if s.strip()]
-    if not scenes or not all(s.startswith("Assets/") and s.endswith(".unity") for s in scenes):
+    attempt = attempts[-1]
+    if expected_exe is not None:
+        results = list(RESULT_RE.finditer(log_text, attempt.end()))
+        if len(results) != 1:
+            raise PostBuildError("expected one BUILD_RESULT after the last Windows scene list")
+        status, _, output = results[0]["result"].partition(" output=")
+        if status.split(maxsplit=1)[:1] != ["Succeeded"] or not output:
+            raise PostBuildError("the last Windows build did not report a successful output")
+        expected = expected_exe.resolve()
+        for label, path in (("Windows scene list", attempt["output"]), ("BUILD_RESULT", output)):
+            exe = Path(path)
+            if not exe.is_absolute() or exe.resolve() != expected:
+                raise PostBuildError(f"{label} output {path!r} does not match {expected}")
+    scenes = [s.strip() for s in attempt["scenes"].split(",") if s.strip()]
+    if not scenes or not valid_scene_paths(scenes):
         raise PostBuildError("invalid scene paths in the Windows build log")
     return scenes
 
@@ -285,8 +312,22 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"ok": ok, "contentHash": now["contentHash"], "recorded": doc["contentHash"],
                               "gitSha": doc.get("gitSha")}))
             return 0 if ok else 1
-        scenes = scenes_from_log(a.log.read_text(encoding="utf-8-sig", errors="replace")) if a.log else None
-        doc = write_build_id(b, entries, a.git_sha, scenes)
+        scenes = None
+        git_sha = a.git_sha
+        if a.log:
+            scenes = scenes_from_log(a.log.read_text(encoding="utf-8-sig", errors="replace"), expected_exe=b / EXE_NAME)
+        else:
+            try:
+                recorded = read_build_id(b)
+            except PostBuildError as e:
+                print(f"WARNING: {e}; rebuilding identity without recorded scenes", file=sys.stderr)
+                recorded = None
+            if recorded is not None and recorded.get("contentSha256") == content_sha256(entries):
+                if valid_scene_paths(recorded.get("scenePaths")):
+                    scenes = recorded["scenePaths"]
+                if git_sha is None:
+                    git_sha = recorded.get("gitSha")
+        doc = write_build_id(b, entries, git_sha, scenes)
         regions = regions_from_scenes(scenes or [])
         tiles = tile_regions_from_scenes(scenes or [])
         written, skipped = write_launchers(b, regions, tiles)

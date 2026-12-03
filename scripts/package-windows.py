@@ -218,22 +218,21 @@ def _base_scenes(path: Path = EDITOR_BUILD_SETTINGS) -> list[str]:
     return scenes
 
 
-def build_scenes(recorded: dict | None, info: dict, warnings: list[str]) -> list[str]:
+def build_scenes(build_dir: Path, recorded: dict | None, info: dict, warnings: list[str]) -> list[str]:
     """Use scene paths saved with the verified build identity, or the log for older builds."""
     if recorded is not None and "scenePaths" in recorded:
         scenes = recorded["scenePaths"]
-        if isinstance(scenes, list) and all(
-            isinstance(s, str) and s.startswith("Assets/") and s.endswith(".unity") for s in scenes
-        ):
+        if postbuild.valid_scene_paths(scenes):
             return scenes
         warnings.append("invalid build-id.json scenePaths: scene launchers (-scene) left out")
         return []
     log = info.get("log")
     if log:
         try:
-            return postbuild.scenes_from_log(Path(log).read_text(encoding="utf-8-sig", errors="replace"))
-        except (OSError, postbuild.PostBuildError):
-            pass
+            return postbuild.scenes_from_log(Path(log).read_text(encoding="utf-8-sig", errors="replace"),
+                                             expected_exe=build_dir / EXE_NAME)
+        except (OSError, postbuild.PostBuildError) as e:
+            warnings.append(f"build log unusable: {e}")
     warnings.append("no recorded scene list or usable build log: scene launchers (-scene) left out")
     return []
 
@@ -334,7 +333,7 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
             raise PackageError(f"build.json: {key} does not match {postbuild.DATA_DIR}/")
     plan.content = current["contentHash"]
     plan.recorded_id = recorded
-    scenes = build_scenes(recorded, info, plan.warnings)
+    scenes = build_scenes(build_dir, recorded, info, plan.warnings)
     regions = postbuild.regions_from_scenes(scenes)
     corridor = postbuild.corridor_ready(regions, postbuild.tile_regions_from_scenes(scenes))
 

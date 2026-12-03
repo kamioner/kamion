@@ -55,7 +55,10 @@ def make_build(root: Path, log_text: str) -> Path:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
     log = root / "build-win.log"
-    log.write_text(log_text, encoding="utf-8")
+    exe = b / "Kamion.exe"
+    log.write_text(log_text.replace("C:/k/Kamion.exe", exe.as_posix())
+                   + f"BUILD_RESULT: Succeeded errors=0 warnings=0 size=42 time=1s output={exe}\n",
+                   encoding="utf-8")
     (b / "build.json").write_text(json.dumps({"version": "0.1.0", "sha": SHA, "regions": "knyszyn-s,knyszyn,dk65-11",
                                               "worldHigh": True, "log": str(log)}), encoding="utf-8")
     return b
