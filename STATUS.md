@@ -1486,3 +1486,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-trailer-merge-s25 · bramki offline
 - Macierz B-062 171/171, fotometria B-064 187/187, pytest 83/83 (76 GIS i 7 wyposażenia). Walidator eksportu PASS. Sprawdzono rozdzielone komory lamp, osłony R73 i belkę R58 we wszystkich LOD. Zapisano kadry Blender po zmianach.
 - Następny krok: `pwsh -File artifacts/codex-trailer-merge-s25/unity-qa.ps1 -Stage after`.
+
+## codex-trailer-merge-s25 · odbiór i przekazanie
+- Unity Win64 EditMode 67/67 (fotometria, kodowanie, klosz i grupy lamp). Import naczepy i 12 kadrów PC High clear/overcast przed i po zakończone poprawnie. Obejrzano 10 arkuszy porównawczych z Unity i Blendera. Niezależna ocena PASS, bez nowych P0/P1. Cofnięto efekt uboczny w QualitySettings.asset i zwolniono heavy.
+- Następny krok lidera po fali 20: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-trailer-merge-s25/WYNIKI.md'`. Kafle do redo z tego zadania: brak.
