@@ -1967,3 +1967,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b217-s25
 - Krok 1. Przeczytano zasady, B-217, ADR 0229, 0264 i 0267 oraz sprawdzono kod Boot, HANDOVER i raporty WYNIKI. Odbiór #12 nie zawiera ścieżek z licznikami dla obu zakresów.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/build12-scope.py --stage 1 --mode scope
+- Krok 2. Rozwiązano 68/81 kafli bez błędów i odtworzono sekwencje Boot offline. Zaktualizowano ODBIOR-12 i oba wiersze B-217. Cztery bramki budżetowe i testy katalogu: 81 passed. Obejrzano oba PNG instrukcji.
+- Następny krok: git diff 50d38a12b..codex-b217-s25 -- docs/owner/BACKLOG-S21.md docs/owner/ODBIOR-12.md STATUS.md
