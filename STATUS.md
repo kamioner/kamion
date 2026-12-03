@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 16/16 testów HUD. Dodano 4 kombinacje okna i skali, każdą w 4 trybach HUD, oraz próbę priorytetów. Poprawiono zastany przypadek `Prefs`, który inicjował `MirrorWide` na `false` przy aktualnej domyślnej `true`.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b230-s25 · odbiór offline
+
+- GIS 77/77. Geometria 16/16 układów, wszystkie kafle mieszczą się między slotami strzałek. Przy 640×360 obie skale dają okno etykiety 54,67×17,33 px i nominalny tekst 5,33–6,67 px. Obejrzano archiwalne PNG P3 High clear i overcast. Czytelność czynnych kontrolek na Windows `UNVERIFIED`.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b230-s25` i próba High clear/overcast według `docs/reports/B-230-HUD.md`. Kafle do odświeżenia: brak.
