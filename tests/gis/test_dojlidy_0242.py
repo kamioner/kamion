@@ -163,14 +163,39 @@ def test_kuronia2_front_frame_and_ground_floor():
     lum = lambda k: float(np.dot([0.2126, 0.7152, 0.0722], MT.M[k]["color"]))
     for k in ("override:kuronia2-corner-portal", "override:kuronia2-front-portal"):
         fr = FR.plan(blds[k]["ovr"]["frontage"], MT.M)
-        mats = {fr["fascia"]["material"], *[a["material"] for a in fr["accents"]]}
-        assert mats == {"plaster_accent_grey"}                             # one material, already drawn by the parts
+        assert fr["fascia"]["material"] == "plaster_accent_grey"
         assert 1.5 < lum("plaster_accent_grey") / lum(blds[K2]["ovr"]["wall_material"]) < 3.0   # photo ~1.8, frame lighter
     for k in [k for k in blds if k.startswith("override:kuronia2-")]:
         fr = FR.plan(blds[k]["ovr"]["frontage"], MT.M)
         ground = [a for a in fr["accents"] if a["z"][0] == 0.3]
         assert len(ground) == 1 and ground[0]["min_len_m"] == 0.0 and ground[0]["span"] == (0.0, 1.0)
         assert ground[0]["z"][1] < blds[k]["props"]["height_m"] - 2.0      # a light band stays above it
+
+
+def test_kuronia2_entrance_and_recess_are_built_on_both_lods():
+    from streetscape import buildings_mesh as BM, frontage as FR, materials as MT
+
+    portal = _blds()["override:kuronia2-front-portal"]
+    spec = FR.plan(portal["ovr"]["frontage"], MT.M)
+    normal = np.array([-0.8, -0.6])
+    a, b = np.zeros(2), np.array([0.6, -0.8]) * 8.55
+    acc = BM.Acc()
+    ops = FR.wall(acc, BM.wall_with_openings, spec, a, b, normal, 8.55, -0.5, 0., 9.9, 0.)
+    door, = [o for o in ops if o[2] == pytest.approx(0.30)]
+    canopy = spec["canopy"]
+    assert canopy["span"][0] * 8.55 < door[0] < door[1] < canopy["span"][1] * 8.55
+    assert door[3] < canopy["z_m"] - canopy["thickness_m"]
+    for layer, pane in (("buildings", "glass"), ("buildings_low", "hall_flashing")):
+        # The pane is behind the wall plane, and the canopy has front, soffit, top and end caps.
+        pane_vertices = np.concatenate([entry[0] for entry in acc.d[layer, pane]])
+        assert np.any(np.isclose(pane_vertices[:, :2] @ normal, -0.24))
+        red_faces = [v for v, *_ in acc.d[layer, "paint_ral3020"] if np.max(v[:, :2] @ normal) > 0.01]
+        assert len(red_faces) == 5
+        assert np.max(np.concatenate(red_faces)[:, :2] @ normal) == pytest.approx(2.10)
+
+    other_side = BM.Acc()
+    FR.wall(other_side, BM.wall_with_openings, spec, b, a, -normal, 8.55, -0.5, 0., 9.9, 0.)
+    assert all(material != "paint_ral3020" for _, material in other_side.d)
 
 
 def test_dsm_tool_parses_a_wcs_reply():

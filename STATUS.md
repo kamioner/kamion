@@ -1449,3 +1449,16 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Krok 4. Weryfikacja końcowa przez wgpy.cmd: 78/78. Pomiar A/B: partery 11/161 → 0/161, budynki z zasłoniętym otworem 49 → 13, identyczny SHA-256 siatek, LOD0 952 518 i LOD1 99 267 trójkątów po obu stronach. Obejrzano PNG Blender clear/overcast przed i po. Raport i kamera kontrolna w artifacts/codex-b035b-floors-s25.
 - Następny krok dla lidera po fali 20: git merge --no-ff codex-b035b-floors-s25. Pod slotem heavy odtworzyć tylko bialystok-industrial-c i wykonać High clear/overcast według WYNIKI.md.
+
+## B-056 · audyt źródeł
+ADR 0242 zamyka wysokości NMPT. Okna `frontage`, linia, daszek i kalibracja kadru nadal wymagają pracy. P11-005 dostępne lokalnie.
+Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 299`.
+
+- Krok 2. Osadzono ramy i szyby we wnękach. Dodano linię i daszek w istniejącym materiale oraz dopasowano kamerę do pięciu punktów zdjęcia.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b056-kuronia2-s25/render.py`.
+
+- Krok 3. Poszerzono daszek, dodano balustrady, uproszczono rury hali i drobne podziały LOD1. Harness ADR 0238 mieści wszystkie kamery w dotychczasowych limitach. Zaktualizowano sześć sygnatur Kuronia 2 i jawnie wskazano użyte materiały.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojlidy_0242.py tests/gis/test_dojind_0196.py`.
+
+- Krok 4. Wgpy.cmd pod slotem heavy: 97 passed, 1 skipped (opcjonalna wygenerowana tekstura ADR 0196). Obejrzano Blender LOD0 i porównania PNG clear/overcast przed i po. Raport WYNIKI.md w katalogu dowodów zadania.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b056-kuronia2-s25`, potem redo bialystok-dojlidy z chunkami 4_2 i kontrola WorldC_High wg raportu.

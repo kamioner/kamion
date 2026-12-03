@@ -119,3 +119,17 @@ ortofoto), `chain.ps1 -Tag rN` (build → import → render), `sbs.sh`, `tests.p
   nie jest w gicie (tak jak po 0179) — decyzja lidera.
 - `runoff_shuffle` w regionie C: jeden wpis `facade_rules` w `overrides.yaml` C przy najbliższej regeneracji lidera
   (zmieni chunki z halami > 24 m).
+
+## Uzupełnienie B-056 · front Kuronia 2
+
+P11-005 (Rakoon, Wikimedia Commons, CC0) wyznacza układ okien, czerwoną linię nad parterem i zadaszenie wejścia.
+Pozycję kamery `kuronia2_front` dopasowano do czterech punktów dachów na elewacjach NW i SW oraz punktu u podstawy
+narożnika. Błąd RMS dopasowania tych punktów w obrazie 960 × 540 wynosi 6,2 px po zmianie wobec 114,4 px przed.
+Rzędne dachów z ADR 0242 pozostają w danych. Poza kamery, wymiary detali i układ podziałów są `WORKING_VALUE`
+z odczytu perspektywicznego zdjęcia.
+
+Otwory we frontowych częściach mają 0,24 m głębokości, ciemne szyby i cofnięte ramy. Przy narożnych oknach LOD0 są
+balustrady. Czerwone elementy korzystają z istniejącego `paint_ral3020`. LOD1 zachowuje ościeża, obrys górnego
+przeszklenia i daszek, a pomija drobne podziały i balustrady. Profil rur spustowych głównej hali składa się z dwóch
+płaszczyzn w obu LOD-ach, z zachowaniem przebiegu, szerokości i rzędnej wylotu. Reguła jest włączona tylko dla tej hali.
+To pozwala utrzymać limity trójkątów ADR 0238 przy dodatkowej geometrii wejścia i stolarki.

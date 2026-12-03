@@ -2537,14 +2537,15 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 P3 = lambda q, z: [q[0], q[1], z]
                 acc.quad("buildings", "hall_flashing", P3(a + nout * 0.03, zt - 0.4), P3(c_ + nout * 0.03, zt - 0.4),
                          P3(c_ + nout * 0.03, zt), P3(a + nout * 0.03, zt))
+                folded_downpipe = b["ovr"].get("downpipe_profile") == "folded"
                 if scheme["gutter"] and L > 20:
                     FK.gutter(acc, a, c_, nout, zt - 0.02)
                     for u in FK.downpipe_positions(L, ops, f"{key}:{ei}", 18.0):
-                        FK.downpipe(acc, a, d, nout, u, zbot + 0.4, zt - 0.12, hopper=False)
+                        FK.downpipe(acc, a, d, nout, u, zbot + 0.4, zt - 0.12, hopper=False, folded=folded_downpipe)
                 else:
                     FK.coping(acc, a, c_, nout, zt)
                     for u in FK.downpipe_positions(L, ops, f"{key}:{ei}", 22.0):
-                        FK.downpipe(acc, a, d, nout, u, zbot + 0.4, zt - 0.75, hopper=True)
+                        FK.downpipe(acc, a, d, nout, u, zbot + 0.4, zt - 0.75, hopper=True, folded=folded_downpipe)
                 # ADR 0081 hall kit: wall louvres (half of the dockless walls), one caged roof ladder per bigger hall
                 if not dk and L > 14 and zt - zref > 5.0 and FK.hfloat(key, ei, "louvre") < 0.5:
                     for j in range(1 + int(L > 40)):
