@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `d47519bc8`. ADR 0294/0341, kod, HANDOVER i raporty potwierdzają lukę B-179. Manifest zawiera LOD0–LOD2 i cztery wspólne kotwice.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py` oraz próba kontrolna z przesuniętym `EYE_POINT_LOD1`.
+
+## codex-b179-s25 · próba przed zmianą
+
+- Blender 4.2.16 przyjął eksport i kopię z `EYE_POINT_LOD1` przesuniętym o +25 mm w FBX i w manifeście. Oba `CHECK PASS`, kod 0. Fixture zachowuje rozmiar i pozostałe właściwości FBX.
+- Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py -- --manifest artifacts/codex-b179-s25/fixture/cab_interior_manifest.json` po dodaniu kontroli względem LOD0.
