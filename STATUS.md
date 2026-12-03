@@ -1948,3 +1948,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe GIS 77/77 w 73,89 s. WYNIKI.md zawiera listy node ID, JUnit, logi, obejrzane PNG i wyniki pomiaru syntetycznego. Brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git diff e02541328..codex-b202-s25 -- .github/workflows/ci.yml docs/owner/BACKLOG-S21.md STATUS.md` i weryfikacja dwóch kroków zadania GIS na pierwszym przebiegu CI po integracji.
+
+## codex-b210-s25 · rozpoznanie
+
+- Raporty etapu 6 i fali 24 potwierdzają obwiednie arkuszy oraz wcześniejszy audyt bazowego NMT. Brak odbioru masek ORTO i doboru paczek po przesunięciu 07–09. `git apply --check` przeszedł na bazie.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/dw670_seam_inputs.py --output artifacts/codex-b210-s25` po dodaniu audytu.
