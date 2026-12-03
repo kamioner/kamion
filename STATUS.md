@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Paker przygotowuje komplet w unikalnym katalogu, blokuje równoległą publikację pod tą samą nazwą i przywraca poprzednie pliki przy obsłużonej awarii. Dodano procedurę odzyskania w ADR 0271. Próby celowane 15/15.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b171-s25 · odbiór offline
+
+- Macierz awarii i ponowień 0/12 → 12/12. Pełny przebieg na Windows 97/97 dystrybucja, 77/77 GIS. Obejrzano oba obrazy JUnit. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git log --oneline 789089bec^..codex-b171-s25` i odbiór pakera na istniejącym buildzie według `artifacts/codex-b171-s25/WYNIKI.md`.
