@@ -88,6 +88,8 @@ def measure(data):
         if not len(gap) or not len(engage):
             continue
         end = gap[-1] + 1
+        zero_drive = (data["rear_L_drive_t"][gap] == 0) & (data["rear_R_drive_t"][gap] == 0)
+        zero_seconds = np.sum((time[gap] - time[gap - 1])[zero_drive])
         recovery = slice(engage[0], min(window_end, next_start))
         recovered, recovery_rise, _ = crossings(time[recovery], torque[recovery])
         events.append({
@@ -97,6 +99,7 @@ def measure(data):
             "gap_start_s": time[gap[0]],
             "gap_end_s": time[end],
             "gap_s": time[end] - time[gap[0]],
+            "zero_drive_s": zero_seconds,
             "gap_abs_peak_torque_nm": np.max(np.abs(torque[gap])),
             "gap_mean_accel_ms2": (data["speed_kmh"][end - 1] - data["speed_kmh"][gap[0] - 1])
             / (3.6 * (time[end] - time[gap[0]])),

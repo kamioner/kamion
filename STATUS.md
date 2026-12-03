@@ -1665,3 +1665,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano analizę `amt_feel.py`. Wylicza narastanie momentu na osi, fazy Neutral/Sync, pochylenia ramy i kabiny oraz ugięcie osi. Wygenerowano 12 zestawów metryk ruszania i sześć plansz A/B.
 - Następny krok: `dotnet test -c Release --no-build tools/physics-runner/PhysicsRunner.sln` oraz cztery wskazane bramki GIS przez `wgpy.cmd`.
+
+- Odbiór offline B-078: xUnit 340/340, GIS 76/76. Potwierdzono blokadę zapisu goldenów z opcją diagnostyczną. Obejrzano sześć plansz A/B, a CSV odróżnia czas Neutral+Sync od czasu zerowego momentu. Dowody i WYNIKI.md skopiowano do głównego artifacts i porównano sumy kontrolne.
+- Przy 100% pedału na płaskim moment narasta szybciej: pusty 0,11 → 0,06 s, 40 t 0,67 → 0,48 s (10–90%). Pusty przekracza progi kołysania przy 100% i 60%; pod +6% pusty redukuje 2→1, a 40 t osiąga 15 km/h po 5,969 s. Kafle do redo: brak.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b078-amt-s25`, następnie pod slotem heavy `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter HillStart_6pct_40t_NoRollback` i porównanie Win64 High clear/overcast z telemetrią wg WYNIKI.md.
