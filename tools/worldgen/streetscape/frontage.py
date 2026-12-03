@@ -176,7 +176,8 @@ def _frontage_colors(key, a):
     return wall, plinth
 
 
-def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, layers=(FK.L0, FK.L1), key=""):
+def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, layers=(FK.L0, FK.L1), key="",
+         flat_frames=False):
     """One wall edge of a pavilion on both LODs: plinth, wall colour (accent fields), fascia band, glazed runs with
     mullions, roof slab or coping. wwo = buildings_mesh.wall_with_openings. Returns the openings.
     layers (ADR 0238): the rule shopfront of a pavilion draws LOD0 here and its LOD1 with wall_lod1_flat."""
@@ -214,6 +215,7 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
 
     for layer in layers:
         low = layer == FK.L1
+        front_faces = (0, 1, 2, 4, 5) if low or flat_frames else None
         gl1 = spec.get("glass_lod1") if low else None
         FK.wall_pieces(wwo, acc, a, d, nout, L, zbot, zt, [(*o[:6], gl1 or o[6]) for o in ops], u_acc, zref, zs, us,
                        mat_fn, layer=layer, reveal=FRAME, ground=ground, runoff=ro, col_fn=col_fn,
@@ -223,7 +225,7 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
         for (u0, u1, z0, z1, depth, _, _, g) in ops:
             if fr:                             # light frame ring flush with the wall plane (ADR 0171)
                 w = fr["width_m"]
-                sk = (0, 1, 2, 4, 5) if low else (2,)
+                sk = front_faces or (2,)
                 for uc, hu, zc, hz in ((u0 + w / 2, w / 2, 0.5 * (z0 + z1), (z1 - z0) / 2),
                                        (u1 - w / 2, w / 2, 0.5 * (z0 + z1), (z1 - z0) / 2),
                                        (0.5 * (u0 + u1), (u1 - u0) / 2 - w, z0 + w / 2, w / 2),
@@ -233,17 +235,17 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
             elif gl1 == FRAME:                 # panes in the frame material: mullions would not show
                 continue
             n = max(1, int(round((u1 - u0) / g["pitch_m"])))
-            # mullion: a post from the glass plane to the wall plane (LOD1: its front face only)
+            # A mullion spans the reveal depth. Flat joinery keeps the front face.
             for i in range(1, n):
                 c = np.append(a + d * (u0 + (u1 - u0) * i / n) - nout * (depth / 2), 0.5 * (z0 + z1))
                 mw, mz = (fr["width_m"] / 2, (z1 - z0) / 2 - fr["width_m"]) if fr else (0.035, (z1 - z0) / 2)
                 acc.box(layer, fmat, c, d3 * mw, n3 * (depth / 2), [0, 0, mz],
-                        skip=(0, 1, 2, 4, 5) if low else (0, 1, 2))
+                        skip=front_faces or (0, 1, 2))
             zt_ = g.get("transom_m")
             if zt_ is not None and z0 + 0.4 < zref + zt_ < z1 - 0.4:      # transom over the door height
                 c = np.append(a + d * (0.5 * (u0 + u1)) - nout * (depth / 2), zref + zt_)
                 acc.box(layer, fmat, c, d3 * ((u1 - u0) / 2), n3 * (depth / 2), [0, 0, 0.04],
-                        skip=(0, 1, 2, 4, 5) if low else (2, 4, 5))
+                        skip=front_faces or (2, 4, 5))
         if f and f["overhang_m"] > 0.0:        # roof slab over the wall: soffit + edge, mitred by overlap at the corners
             o = f["overhang_m"]
             c = np.append(0.5 * (a + c_) + nout * (o / 2), zt - 0.11)
@@ -258,9 +260,7 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
 
 
 def wall_lod1_flat(acc, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, key=""):
-    """LOD1 of a rule shopfront (ADR 0238) at the cost of the office LOD1 wall it replaces (10 triangles): plinth,
-    wall, fascia band, coping ledge and every glazed run as ONE quad LOD1_PANE_PROUD_M proud of the wall (no hole,
-    no reveals) in the LOD1 pane material - the same rectangles FR.wall cuts on LOD0."""
+    """Flat LOD1 wall with the same window positions as wall(), including authored frames and accent fields."""
     d = (c_ - a) / L
     wmat = wall_material(spec, nout)
     zpl = zref + spec["plinth_m"]
@@ -287,9 +287,37 @@ def wall_lod1_flat(acc, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None
     if f:
         band(zf, zt, f["material"])
     pane = spec.get("glass_lod1") or spec["glass"]
-    o = nout * LOD1_PANE_PROUD_M
-    for (u0, u1, z0, z1, *_r) in openings(spec, nout, L, zref, zt):
-        acc.quad(lay, pane, P(a + d * u0 + o, z0), P(a + d * u1 + o, z0), P(a + d * u1 + o, z1), P(a + d * u0 + o, z1))
+
+    def field(mat, u0, u1, z0, z1, proud):
+        if u1 <= u0 or z1 <= z0:
+            return
+        x0, x1 = a + d * u0 + nout * proud, a + d * u1 + nout * proud
+        acc.quad(lay, mat, P(x0, z0), P(x1, z0), P(x1, z1), P(x0, z1))
+
+    for accent in spec["accents"]:
+        if faces(nout, accent["facing"]) and L >= accent["min_len_m"]:
+            u0, u1 = (L * x for x in accent["span"])
+            z0, z1 = (zref + x for x in accent["z"])
+            field(accent["material"], u0, u1, max(zpl, z0), min(zf, z1), 0.02)
+    fr = spec["frame"]
+    for u0, u1, z0, z1, _, _, _, run in openings(spec, nout, L, zref, zt):
+        if fr is None:
+            field(pane, u0, u1, z0, z1, LOD1_PANE_PROUD_M)
+            continue
+        field(fr["material_lod1"], u0, u1, z0, z1, LOD1_PANE_PROUD_M)
+        w = fr["width_m"]
+        count = max(1, round((u1 - u0) / run["pitch_m"]))
+        pitch = (u1 - u0) / count
+        heights = [(z0 + w, z1 - w)]
+        if run["transom_m"] is not None:
+            zt_ = zref + run["transom_m"]
+            if z0 + 0.4 < zt_ < z1 - 0.4:
+                heights = [(z0 + w, zt_ - 0.04), (zt_ + 0.04, z1 - w)]
+        for i in range(count):
+            left = u0 + i * pitch + (w if i == 0 else w / 2)
+            right = u0 + (i + 1) * pitch - (w if i == count - 1 else w / 2)
+            for bottom, top in heights:
+                field(pane, left, right, bottom, top, LOD1_PANE_PROUD_M + 0.01)
     acc.quad(lay, FRAME, P(a + nout * 0.12, zt - 0.25), P(c_ + nout * 0.12, zt - 0.25), P(c_, zt + 0.05), P(a, zt + 0.05))
 
 
@@ -771,6 +799,28 @@ def facade_rules(spec, wall, materials=None):
                     "door": None if r.get("door") is None else bool(r["door"])})
         light = r.get("glazing", "dark") == "light" and kind == "ribbon"
         rule = out[-1]
+        rule["glazed_frontage"] = None
+        if "glazed_frontage" in r:
+            if kind != "blank" or rule["door"] is not False:
+                raise ValueError("facades glazed_frontage needs windows: blank and door: false")
+            glazed = r["glazed_frontage"]
+            rule["glazed_frontage"] = plan({
+                "wall": w,
+                "glass": glazed.get("glass", GLASS),
+                "glass_lod1": glazed.get("glass_lod1"),
+                "frame": glazed.get("frame"),
+                "glazing": [dict(run, facing=fac) for run in glazed["glazing"]],
+                "accents": [dict(accent, facing=fac) for accent in glazed.get("accents", [])],
+            }, materials)
+            front = rule["glazed_frontage"]
+            if not front["frame"] or not 0.02 <= front["frame"]["width_m"] <= 0.20:
+                raise ValueError("facades glazed_frontage needs a frame width of 0.02..0.20 m")
+            for run in front["glazing"]:
+                if not (0 <= run["span"][0] < run["span"][1] <= 1
+                        and 0 <= run["z"][0] < run["z"][1]
+                        and run["pitch_m"] >= 0.6 and run["margin_m"] >= 0):
+                    raise ValueError("facades glazed_frontage needs ordered spans and heights, a pitch >= 0.6 m"
+                                     " and a nonnegative margin")
         rule["storefront"] = None
         if "storefront" in r:
             shop = r["storefront"]

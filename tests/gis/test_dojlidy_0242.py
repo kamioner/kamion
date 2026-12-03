@@ -138,6 +138,52 @@ def test_kuronia3_cassette_and_three_storeys():
         assert MT.M[f"cladding_cassette_grey__far_{k}"]["texture_set"] == "facade_far"
 
 
+def test_kuronia3_west_glazing_is_emitted_on_both_lods():
+    from types import SimpleNamespace
+
+    from shapely.geometry import LineString
+    from streetscape import buildings_mesh as BM, frontage as FR
+
+    k3 = _blds()["override:kuronia3-office-block"]
+    parts = {}
+
+    class Buffer:
+        def add(self, layer, material, vertices, uv, triangles, **kwargs):
+            parts[layer, material] = np.asarray(vertices)[np.asarray(triangles).reshape(-1, 3)]
+
+    sample = lambda x, y: np.full_like(x, 154.0, dtype=float)
+    road = LineString([(253.9, 475.8), (380.0, 467.0)]).buffer(6)
+    BM.build(Buffer(), [k3], SimpleNamespace(sample=sample), sample, None, road, {}, sign_out=[])
+
+    rules = FR.facade_rules(k3["ovr"]["facades"], k3["ovr"]["wall_material"])
+    ring = np.asarray(k3["poly"].exterior.coords)
+    west = []
+    for start, end in zip(ring, ring[1:]):
+        length = np.linalg.norm(end - start)
+        direction = (end - start) / length
+        normal = np.array([direction[1], -direction[0]])
+        rule = FR.facade_rule(rules, normal, length)
+        if rule and rule["glazed_frontage"]:
+            west.append((start, normal, FR.openings(rule["glazed_frontage"], normal, length, 154.0, 169.4)))
+    assert len(west) == 1
+    start, normal, openings = west[0]
+    assert len(openings) == 5
+
+    layers = (
+        ("buildings", "showroom_glass", -FR.GLASS_DEPTH, 5),
+        ("buildings_low", "hall_flashing", FR.LOD1_PANE_PROUD_M + 0.01, 13),
+    )
+    for layer, material, offset, expected in layers:
+        triangles = parts[layer, material]
+        on_facade = np.all(np.isclose((triangles[:, :, :2] - start) @ normal, offset), axis=1)
+        assert on_facade.sum() == 2 * expected
+        # All five authored bands have glazing at their mid-height in both meshes.
+        glazing = triangles[on_facade, :, 2]
+        for _, _, bottom, top, *_ in openings:
+            middle = (bottom + top) / 2
+            assert np.any((glazing.min(axis=1) < middle) & (glazing.max(axis=1) > middle))
+
+
 def test_runoff_strength_is_per_material():
     from streetscape import materials as MT
     for key, material in MT.M.items():

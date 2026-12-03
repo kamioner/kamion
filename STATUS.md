@@ -1453,3 +1453,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b043-k3-s25
 - Krok 1. Audyt 0179/0185/0242 i kodu na fb624f4bb potwierdza istniejące kasety oraz ślepy szczyt. CC0 P11-001 pokazuje zachodnie krótkie pasma i pion klatki.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/typology_budget.py --region bialystok-dojlidy --out artifacts/codex-b043-k3-s25/budget-before.json
+
+- Krok 2. Zapisano zachodni szczyt jako regułę per elewacja z dwiema wstęgami, trzema polami szybu i płaskimi podziałami w LOD1. Pomiar izolowanej bryły: 1123 → 963 oraz 163 → 153 trójkątów. Kadr kontrolny kuronia3_west w danych autorskich.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/typology_budget.py --region bialystok-dojlidy --baseline artifacts/codex-b043-k3-s25/budget-before.json --out artifacts/codex-b043-k3-s25/budget-after.json
