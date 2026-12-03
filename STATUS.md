@@ -1662,3 +1662,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-097 gotowy. Cztery bramki GIS 76/76 i testy audio 111/111 w osobnych przebiegach. Porównanie Git potwierdziło identyczne nagrania przed i po ADR 0232. Kafle do redo: brak.
 - Następny krok dla lidera po przebudowie #12, pod slotem heavy: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter ElevenLabsEngineAudioTests`. Następnie odsłuch Win64 zgodnie z WYNIKI.md.
+
+## B-038 — codex-b038-closures-s25
+
+- Audyt stanu zastanego po ADR 0141/0169/0353. Importer ma U-20 i B-1 oraz jeden zestaw rozstrzygniętych zapór dla siatek i kolizji. Brak U-35 i U-3 w ścieżce zamknięć. ADR 0169 nie zweryfikował tekstu załącznika nr 4.
+- Następny krok: `curl.exe -fL https://eli.gov.pl/api/acts/DU/2019/2311/text/I/D20192311-c2.pdf -o artifacts/codex-b038-closures-s25/załącznik.pdf`, potem porównać urządzenia z wybranymi wylotami C.
