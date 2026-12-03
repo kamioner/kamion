@@ -1910,3 +1910,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Bezpośredni powrót wybiera sąsiedni odcinek. Dwa sąsiednie wystąpienia rozstrzyga bliższy szew w ramce nowego kafla. Remis lub brak pozycji zachowuje kierunek do przodu. Powrót spoza trasy zachowuje regułę B-157.
 - Runner .NET 157/157 (B-157: 13/13). Przypadek P2 po poprawce daje indeks 1, 5 odcinków i 480 m. ADR 0302 i backlog opisują wynik.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b157fix-s25 · weryfikacja i przekazanie
+
+- Cztery zestawy GIS 77/77 w 76,34 s. Obejrzano schematy PNG 850×320 przed i po. Raport i pięć dowodów skopiowano do wspólnego katalogu artefaktów i sprawdzono ich SHA-256 względem kopii w worktree.
+- Następny krok lidera po publikacji #12. `git log --oneline 618e6bf89..codex-b157fix-s25`, następnie odbiór PlayMode i playera po zajęciu slotu według `artifacts/codex-b157fix-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
