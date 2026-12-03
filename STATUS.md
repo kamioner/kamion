@@ -1901,3 +1901,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b155fix-s25 · poprawka i regresja
 - `SetPin` odrzuca zmianę przy aktywnym przewozie przed modyfikacją GPS. Cztery przypadki PlayMode przechodzą przez wejście `MapGestures` przed i po jawnym czyszczeniu, używając syntetycznej drogi.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b155fix-s25 · weryfikacja offline
+- Próba .NET odtworzyła `EndTrip` w 4/4 gestach przed zmianą i 0/4 po zmianie. Nawigacja 149/149, cztery bramki GIS 77/77. Wyniki porównania zapisano w PNG i TSV.
+- Następny krok lidera po publikacji #12. `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter NavTripTests` po zajęciu slotu heavy.
