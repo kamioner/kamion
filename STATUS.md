@@ -1556,3 +1556,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b061-wallgates-s25/offline_qa.py after`.
 - Odbiór offline: obejrzano elewacje testowe i halę przed/po, `ortho_tile` oraz pięć zbliżeń dróg. W czterech bramkach budżetowych 76/76, razem 100 zaliczonych i 1 pominięty. Raport i PNG w `artifacts/codex-b061-wallgates-s25/` w worktree i w katalogu nadrzędnym.
 - Następny krok dla lidera: `git show 6280cade2`, następnie wspólne redo `bialystok-dojlidy` i High clear/overcast na `photo-P11-094` według `WYNIKI.md`.
+
+## B-098 — alokacje HUD-u telemetrycznego
+
+- Audyt: ADR 0244 i obecny kod potwierdzają alokacje przejściowe w HUD-zie telemetrii, wierszu sprzęgania i nakładce F3. Testy PC mierzą dotąd ścieżkę bez aktywnej telemetrii.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter PcHudGc0244Tests` pod slotem heavy, po dodaniu próby A/B dla telemetrii.
