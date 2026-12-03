@@ -1875,3 +1875,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Scalono $branch. Scalenie bez konfliktu.
 - Następny krok. $next
 - GPU A/B: zachowano ustawienie oświetlenia i dane APK Auto, usunięto podwójne przekazanie argumentu lighting.
+
+## codex-post12-integ-s25 · B-116
+- Scalono $branch. Konflikt STATUS.md rozwiązano wersją integracyjną.
+- Następny krok. $next

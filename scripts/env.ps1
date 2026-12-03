@@ -32,7 +32,20 @@ function Start-AdbServer {
     # Start the adb daemon in its own hidden console so it never inherits (and holds open) the
     # stdout pipe of whoever runs these scripts - otherwise `pwsh script.ps1 | ...` never ends.
     $p = Start-Process -FilePath $Adb -ArgumentList 'start-server' -WindowStyle Hidden -PassThru
-    $null = $p.Handle; [void]$p.WaitForExit(30000)
+    $null = $p.Handle
+    if (-not $p.WaitForExit(30000)) { throw 'adb start-server timed out' }
+    if ($p.ExitCode -ne 0) { throw "adb start-server failed (exit $($p.ExitCode))" }
+}
+
+# Call after taking PHONE_RUN. Unity jobs reserve their slot before starting
+# and check PHONE_RUN again after publishing the reservation.
+function Assert-PhoneRunReady([string]$PhoneLock) {
+    $slotDir = Join-Path (Split-Path $PhoneLock) 'unity-slots'
+    $slots = @(Get-ChildItem -LiteralPath $slotDir -Filter '*.slot' -File -ErrorAction SilentlyContinue)
+    $unity = @(Get-Process -Name Unity -ErrorAction SilentlyContinue)
+    if ($slots.Count -or $unity.Count) {
+        throw "Phone run blocked: $($slots.Count) Unity slot(s), $($unity.Count) Unity process(es). Retry after Unity jobs finish and release their slots."
+    }
 }
 
 function Get-AdbDevices {
