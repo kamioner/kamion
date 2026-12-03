@@ -1899,3 +1899,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py` (pomiar bazowy).
 - Walidator. Dołożono rozpoznawanie formatu i układu kanałów PNG oraz kontrolę powiązania roli z nazwą i profilem pliku. Blender na pełnym eksporcie daje PASS przed i po: 107 641 / 44 619 / 21 875 trójkątów, po zmianie sprawdza 45 zamiast 36 PNG.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/blender/test_cab_export.py` (próby na kopii manifestu).
+- Regresje. Sześć prób na kopiach manifestu w Blenderze (6/6) i cztery wymagane pliki testów GIS (77/77). Kontrakt i pochodzenie artefaktów opisano w dokumentacji A6 i LICENSES.
+- Następny krok: `Get-Content artifacts/codex-b180-s25/proby-po.txt` i porównanie tych samych wejść z bazowym walidatorem; zapis i obejrzenie PNG przed/po.

@@ -141,6 +141,22 @@ Przed i po (A5 → A6): `porownanie_*.jpg`. Cycles obok URP-like: `cycles_vs_urp
 - **Nazwane obiekty dla gry:** `EYE_POINT` (oczy kierowcy, w Unity (−0,55; 1,35; 0,225) względem zaczepu), `H_POINT`, `WHEEL_CENTRE`. Ruchome części z osiami obrotu: `STEERING_WHEEL` (oś kolumny = lokalne Y), `STALK_Indicator`, `STALK_Retarder`, `STALK_AMT`, `PEDAL_Brake`, `PEDAL_Accel`, `LEVER_ParkBrake`. Ekrany pod obraz z gry: `DISPLAY_Cluster`, `DISPLAY_Infotainment`, `DISPLAY_Tachograph`, `DISPLAY_Radio`, `DISPLAY_BunkPanel`. Lusterka pod render texture: `MIRROR_MainL/R`, `MIRROR_WideL/R`, `MIRROR_Kerb`, `MIRROR_Front`. `CAB_ShellPlaceholder` to tymczasowa karoseria (do wyłączenia po A3).
 - **Kontrola eksportu:** `check_export.py` wczytuje FBX z powrotem i porównuje go z manifestem (obiekty, trójkąty, zestawy UV, kolory wierzchołków, materiały, położenia punktów, rozmiary tekstur). Wynik: **CHECK PASS** dla wszystkich LOD-ów.
 
+### Kontrakt map kabiny (B-180)
+
+| Wpis manifestu | Źródłowy PNG, 8 bitów na kanał | Wiązanie w Unity |
+|---|---|---|
+| `MI_Cab_{Plastic,Leather,Fabric,Rubber,Metal}` → `detail` | `T_Cab_<slot>_Detail.png`, RGBA. R = wariacja albedo, G = mikro-AO, B = roughness, A = perforacja skóry lub wartość neutralna. | `_Detail`, liniowy, UV0. |
+| Te same sloty → `normal` | `T_Cab_<slot>_Normal.png`, RGB ze ścieżki CC0 lub RGBA ze ścieżki Blendera. XYZ normalnej tangent-space w RGB, OpenGL +Y. | `_Normal`, importer `NormalMap`, UV0. |
+| `MI_Cab_Decal` → `atlas` | `T_Cab_Decal.png`, RGBA. RGB = barwa, A = pokrycie. | `_DecalAtlas`, sRGB z alfą wejściową, UV0. |
+| `MI_Cab_Glass` → `grime` | `T_Cab_GlassGrime.png`, RGBA. R = maska. Wpis manifestu opcjonalny. | `_GrimeMap`, liniowy, UV0. `BuildMaterials` nadal wymaga pliku pod kanoniczną nazwą. `_Grime` dla szyby zegarów ustawione na zero. |
+| `lods.<LOD>.ao_atlas.<tier>.path` | `T_Cab_AO_<LOD>.png`, RGB z powieloną szarością. Walidator akceptuje też PNG jednokanałowy. | `_AO`, liniowy, R na UV1. Win64 używa BC4. Obecnie wszystkie profile używają LOD0 wnętrza, Low wybiera plik z katalogu `Medium`. |
+
+Kontrakt wynika z `build_textures`, `save_gray`, `contract` ([a6_export.py](../../../../tools/blender/truck/interior/a6_export.py)), zapisu map w `prepare` ([cc0_leather.py](../../../../tools/blender/truck/interior/cc0_leather.py)), `CopySources`, `ConfigureTextureImporters`, `BuildMaterials` ([TruckAssetBuilder.cs](../../../../game/Assets/_Project/Editor/Setup/TruckAssetBuilder.cs)) i `InteriorLodFor` ([TruckVisualRig.cs](../../../../game/Assets/_Project/Vehicle/Runtime/TruckVisualRig.cs)).
+
+Importer kopiuje PNG z katalogów profili i przypina je po kanonicznych nazwach plików. `check_export.py -- --textures-only` sprawdza wpisy manifestu względem `<textures_root>/<tier>`, nazwy pliku, zapisu kanałów w nagłówku PNG oraz zadeklarowanego rozmiaru. `MI_Cab_Display` i `MI_Cab_MirrorRT` nie mają map w tej części manifestu. Ekrany używają osobno kopiowanych placeholderów i tekstur runtime, lusterka korzystają z kamer runtime.
+
+`UNVERIFIED` obejmuje podmianę zawartości pod kanoniczną nazwą przy zgodnym układzie kanałów, zamianę składowych wewnątrz RGBA, kierunek normalnej i zgodność wartości R/G/B atlasu AO. Walidacja formatu nie dowodzi znaczenia pikseli.
+
 ## Pętla visual QA: iteracje
 
 1. **Iteracja 1** (kierownica i kaptur): test linii wzroku zaliczony, ale klawisze na ramionach wchodziły w piastę, a kaptur zasłaniał rząd kontrolek przy ruchu głowy o 2 cm (test to wyłapał). Poprawiłem spód kaptura i położenie panelu klawiszy.
