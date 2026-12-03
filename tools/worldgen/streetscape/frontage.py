@@ -19,6 +19,9 @@ glazed front, flag masts, an advertising totem and a lattice mast with an oval b
                                              # optional light window frame (ADR 0171): a ring around every glazed run
                                              # and its mullions, flush with the wall on both LODs (LOD1: front faces
                                              # only, in material_lod1 - a material the LOD1 of the chunk draws already)
+      recess_m: 0.24                         # optional: deeper reveals with joinery set back from the wall
+      canopy: {facing: SW, span: [0.55, 0.98], z_m: 2.8, depth_m: 1.6, thickness_m: 0.28,
+               min_len_m: 7.0, material: paint_ral3020}    # cantilever above an entrance, on both LODs
       glazing:                               # glazed runs (shopfronts, ribbon bands); z above the floor level
         - {facing: NE, span: [0, 1], z: [0.3, 3.6], pitch_m: 2.4, min_len_m: 6, margin_m: 0.6, transom_m: 2.4}
         - {facing: NW, z: [4.9, 6.3], window_m: [1.5, 1.5]}    # window_m [width, gap] (ADR 0171): the run is split
@@ -78,7 +81,22 @@ def plan(spec, materials=None):
     s = {"wall": spec.get("wall", "plaster_light"), "walls": dict(spec.get("walls") or {}),
          "glass": spec.get("glass", GLASS), "glass_lod1": spec.get("glass_lod1"),
          "plinth_m": float(spec.get("plinth_m", 0.3)), "fascia": None, "glazing": [], "accents": [], "props": [],
-         "sign": dict(spec["sign"]) if spec.get("sign") else None, "frame": None}
+         "sign": dict(spec["sign"]) if spec.get("sign") else None, "frame": None,
+         "recess_m": spec.get("recess_m"), "canopy": None}
+    if s["recess_m"] is not None:
+        s["recess_m"] = float(s["recess_m"])
+        if not math.isfinite(s["recess_m"]) or s["recess_m"] < GLASS_DEPTH:
+            raise ValueError(f"frontage recess_m must be at least {GLASS_DEPTH} m")
+    if spec.get("canopy"):
+        canopy = dict(spec["canopy"])
+        canopy["span"] = tuple(map(float, canopy["span"]))
+        for field in ("z_m", "depth_m", "thickness_m", "min_len_m"):
+            canopy[field] = float(canopy[field])
+            if not math.isfinite(canopy[field]) or canopy[field] <= 0.0:
+                raise ValueError(f"frontage canopy {field} must be positive")
+        if len(canopy["span"]) != 2 or not 0 <= canopy["span"][0] < canopy["span"][1] <= 1:
+            raise ValueError("frontage canopy span must be an increasing pair within [0, 1]")
+        s["canopy"] = canopy
     fr = spec.get("frame")
     if fr:
         s["frame"] = {"material": fr.get("material", RIM), "width_m": float(fr.get("width_m", 0.12))}
@@ -113,9 +131,12 @@ def plan(spec, materials=None):
         names.append(s["fascia"]["material"])
     if s["frame"]:
         names += [s["frame"]["material"], s["frame"]["material_lod1"]]
+    if s["canopy"]:
+        names.append(s["canopy"]["material"])
     for k in [*s["walls"], *[g["facing"] for g in s["glazing"]], *[a["facing"] for a in s["accents"]],
               *[p["facing"] for p in s["props"]], *([s["sign"]["facing"]] if s["sign"] else []),
-              *([s["fascia"]["facings"]] if s["fascia"] and s["fascia"]["facings"] != "all" else [])]:
+              *([s["fascia"]["facings"]] if s["fascia"] and s["fascia"]["facings"] != "all" else []),
+              *([s["canopy"]["facing"]] if s["canopy"] else [])]:
         for n in (k if isinstance(k, (list, tuple)) else [k]):
             if n not in BEARING:
                 raise ValueError(f"frontage facing {n!r}: expected one of {sorted(BEARING)}")
@@ -162,7 +183,7 @@ def openings(spec, nout, L, zref, zt):
             s0 = 0.5 * (u0 + u1) - 0.5 * (n * w + (n - 1) * gap)
             runs = [(s0 + i * (w + gap), s0 + i * (w + gap) + w) for i in range(n)]
         for ua, ub in runs:
-            ops.append((ua, ub, z0, z1, GLASS_DEPTH, "shopfront", spec["glass"], g))
+            ops.append((ua, ub, z0, z1, spec.get("recess_m") or GLASS_DEPTH, "shopfront", spec["glass"], g))
     return ops
 
 
@@ -221,28 +242,31 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
         fr = spec.get("frame")
         fmat = (fr["material_lod1"] if low else fr["material"]) if fr else FRAME
         for (u0, u1, z0, z1, depth, _, _, g) in ops:
-            if fr:                             # light frame ring flush with the wall plane (ADR 0171)
+            profile_depth = min(depth, 0.045) if spec.get("recess_m") else depth
+            inset = nout * (depth - profile_depth / 2)
+            profile_axis = n3 * (profile_depth / 2)
+            if fr:
                 w = fr["width_m"]
                 sk = (0, 1, 2, 4, 5) if low else (2,)
                 for uc, hu, zc, hz in ((u0 + w / 2, w / 2, 0.5 * (z0 + z1), (z1 - z0) / 2),
                                        (u1 - w / 2, w / 2, 0.5 * (z0 + z1), (z1 - z0) / 2),
                                        (0.5 * (u0 + u1), (u1 - u0) / 2 - w, z0 + w / 2, w / 2),
                                        (0.5 * (u0 + u1), (u1 - u0) / 2 - w, z1 - w / 2, w / 2)):
-                    acc.box(layer, fmat, np.append(a + d * uc - nout * (depth / 2), zc), d3 * hu, n3 * (depth / 2),
+                    acc.box(layer, fmat, np.append(a + d * uc - inset, zc), d3 * hu, profile_axis,
                             [0, 0, hz], skip=sk)
             elif gl1 == FRAME:                 # panes in the frame material: mullions would not show
                 continue
             n = max(1, int(round((u1 - u0) / g["pitch_m"])))
-            # mullion: a post from the glass plane to the wall plane (LOD1: its front face only)
+            # Mullions sit on the same plane as the frame (LOD1: front face only).
             for i in range(1, n):
-                c = np.append(a + d * (u0 + (u1 - u0) * i / n) - nout * (depth / 2), 0.5 * (z0 + z1))
+                c = np.append(a + d * (u0 + (u1 - u0) * i / n) - inset, 0.5 * (z0 + z1))
                 mw, mz = (fr["width_m"] / 2, (z1 - z0) / 2 - fr["width_m"]) if fr else (0.035, (z1 - z0) / 2)
-                acc.box(layer, fmat, c, d3 * mw, n3 * (depth / 2), [0, 0, mz],
+                acc.box(layer, fmat, c, d3 * mw, profile_axis, [0, 0, mz],
                         skip=(0, 1, 2, 4, 5) if low else (0, 1, 2))
             zt_ = g.get("transom_m")
             if zt_ is not None and z0 + 0.4 < zref + zt_ < z1 - 0.4:      # transom over the door height
-                c = np.append(a + d * (0.5 * (u0 + u1)) - nout * (depth / 2), zref + zt_)
-                acc.box(layer, fmat, c, d3 * ((u1 - u0) / 2), n3 * (depth / 2), [0, 0, 0.04],
+                c = np.append(a + d * (0.5 * (u0 + u1)) - inset, zref + zt_)
+                acc.box(layer, fmat, c, d3 * ((u1 - u0) / 2), profile_axis, [0, 0, 0.04],
                         skip=(0, 1, 2, 4, 5) if low else (2, 4, 5))
         if f and f["overhang_m"] > 0.0:        # roof slab over the wall: soffit + edge, mitred by overlap at the corners
             o = f["overhang_m"]
@@ -254,6 +278,14 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
                      P(a, zt + 0.05))
         else:
             FK.coping(acc, a, c_, nout, zt, mat=FRAME)
+        canopy = spec.get("canopy")
+        if canopy and L >= canopy["min_len_m"] and faces(nout, canopy["facing"]):
+            u0, u1 = (L * x for x in canopy["span"])
+            half_depth = canopy["depth_m"] / 2
+            half_height = canopy["thickness_m"] / 2
+            center = np.append(a + d * ((u0 + u1) / 2) + nout * half_depth, zref + canopy["z_m"] - half_height)
+            acc.box(layer, canopy["material"], center, d3 * ((u1 - u0) / 2), n3 * half_depth, [0, 0, half_height],
+                    skip=(2,))
     return ops
 
 

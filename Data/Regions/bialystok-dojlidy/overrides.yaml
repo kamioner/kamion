@@ -590,26 +590,30 @@ overrides:
       annex beside it (same distance) = 1.17 x the annex -> 9.0 m, UNVERIFIED +-1 m.
     confidence: medium
     verify: M63; owner photo session (Kuronia 2 from the Mickiewicza crossing)
-    # r3 render: a solid graphite box read as a second hall, not as the front of P11-005 - the block is a dark frame
-    # (top band 2.6 m, corner piers, dark ground floor) round a light two-storey face with windows
+    # The dark frame surrounds a light upper floor. B-056: profile dimensions and glazing heights are WORKING_VALUE
+    # from P11-005, with the roof and the base datums kept at the ADR 0242 levels.
     set: &k2_portal
       typology: office
-      frontage:
+      frontage: &k2_portal_frontage
         wall: plaster_white
         plinth_m: 0.3
+        glass: glass
         glass_lod1: hall_flashing
+        recess_m: 0.24
+        frame: &k2_window_frame {material: hall_flashing, material_lod1: plinth_dark, width_m: 0.09}
         # ADR 0242 (review s20-0196 P2): the frame is mid grey cladding, LIGHTER than the graphite hall behind it
         # (photo: block 127/114/98 against hall 85/86/83 sRGB = ~1.8x in linear light; r4 had hall_flashing 0.045
         # against the hall 0.08). plaster_accent_grey 0.20 = the material these parts draw already (no new draw),
         # 2.5x the hall - WORKING_VALUE. min_len_m 0: the dark ground floor also on the 0.5 m returns of the
-        # blocks (r4: light vertical strips through the ground floor). Rows x 9.35 / 7.2 (the heights of NMPT).
-        fascia: {material: plaster_accent_grey, height_m: 2.6, facings: [N, NE, E, SE, S, SW, W, NW]}
+        # blocks (r4: light vertical strips through the ground floor).
+        fascia: {material: plaster_accent_grey, height_m: 3.75, facings: [N, NE, E, SE, S, SW, W, NW]}
         accents:
-          - {facing: [N, NE, E, SE, S, SW, W, NW], span: [0.0, 1.0], material: plaster_accent_grey, z: [0.3, 4.3], min_len_m: 0.0}
-          - {facing: [SW, NW], span: [0.0, 0.1], material: plaster_accent_grey, z: [4.3, 99.0], min_len_m: 5.0}
-          - {facing: [SW, NW], span: [0.9, 1.0], material: plaster_accent_grey, z: [4.3, 99.0], min_len_m: 5.0}
+          - {facing: [N, NE, E, SE, S, SW, W, NW], span: [0.0, 1.0], material: plaster_accent_grey, z: [0.3, 2.60], min_len_m: 0.0}
+          - {facing: [SW, NW], span: [0.0, 1.0], material: paint_ral3020, z: [2.60, 2.75], min_len_m: 0.0}
+          - {facing: [SW, NW], span: [0.0, 0.1], material: plaster_accent_grey, z: [2.75, 99.0], min_len_m: 5.0}
+          - {facing: [SW, NW], span: [0.9, 1.0], material: plaster_accent_grey, z: [2.75, 99.0], min_len_m: 5.0}
         glazing:
-          - {facing: [SW, NW], span: [0.16, 0.84], z: [4.9, 6.9], window_m: [1.6, 1.5], min_len_m: 5.0, margin_m: 0.8}
+          - {facing: [SW, NW], span: [0.16, 0.84], z: [3.65, 5.95], window_m: [2.1, 2.6], pitch_m: 1.05, min_len_m: 5.0, margin_m: 0.8}
   - id: kuronia2-front-portal
     kind: building_part
     name: second dark block of the front of the plant at Kuronia 2 (SW wall)
@@ -626,7 +630,14 @@ overrides:
       height as the corner block (UNVERIFIED).
     confidence: low
     verify: M63; owner photo session
-    set: *k2_portal
+    set:
+      <<: *k2_portal
+      frontage:
+        <<: *k2_portal_frontage
+        glazing:
+          - {facing: SW, span: [0.13, 0.87], z: [3.25, 5.85], pitch_m: 0.85, min_len_m: 7.0}
+          - {facing: SW, span: [0.56, 0.94], z: [0.30, 2.42], pitch_m: 1.05, min_len_m: 7.0}
+        canopy: {facing: SW, span: [0.52, 0.98], z_m: 2.75, depth_m: 1.65, thickness_m: 0.27, min_len_m: 7.0, material: paint_ral3020}
   - id: kuronia2-front-bay
     kind: building_part
     name: light bay between the two dark blocks of the front at Kuronia 2
@@ -646,12 +657,16 @@ overrides:
       frontage:
         wall: plaster_white
         plinth_m: 0.3
+        glass: glass
         glass_lod1: hall_flashing
+        recess_m: 0.24
+        frame: *k2_window_frame
         accents:
-          - {facing: [N, NE, E, SE, S, SW, W, NW], span: [0.0, 1.0], material: plaster_accent_grey, z: [0.3, 4.3], min_len_m: 0.0}
-        glazing:       # ADR 0242: rows x 9.35 / 7.2 (proportions of the photo kept at the NMPT height)
-          - {facing: SW, span: [0.03, 0.97], z: [5.5, 7.7], pitch_m: 1.5, min_len_m: 5.0, margin_m: 0.8}
-          - {facing: SW, span: [0.03, 0.97], z: [1.3, 3.6], window_m: [2.4, 2.2], min_len_m: 5.0, margin_m: 0.8}
+          - {facing: [N, NE, E, SE, S, SW, W, NW], span: [0.0, 1.0], material: plaster_accent_grey, z: [0.3, 2.60], min_len_m: 0.0}
+          - {facing: [SW, SE], span: [0.0, 1.0], material: paint_ral3020, z: [2.60, 2.75], min_len_m: 0.0}
+        glazing:
+          - {facing: SW, span: [0.03, 0.97], z: [3.10, 5.50], pitch_m: 1.15, min_len_m: 5.0, margin_m: 0.8}
+          - {facing: SW, span: [0.03, 0.97], z: [0.75, 2.42], window_m: [2.4, 2.2], pitch_m: 1.2, min_len_m: 5.0, margin_m: 0.8}
   - id: kuronia2-office-wing
     kind: building_part
     name: long low office wing along the SW front of the plant at Kuronia 2
@@ -667,8 +682,7 @@ overrides:
       Orthophoto 2024: roof strip 10.1 m deep along the SW wall (inner edge measured 104.7 px at 10.4 px/m), lower
       than the hall roof behind it. Height: P11-059, the annex end wall is 120 px against 195 px of the hall corner
       (12.72 m) at about the same distance = 7.8 m with the roof screen -> 7.2 m to the wall top, UNVERIFIED +-1 m.
-      plaster_white upper floor, plaster_accent_grey ground floor (the thin red line between them and the red
-      canopy are not drawn: open).
+      Plaster_white upper floor, plaster_accent_grey ground floor, with a red trim line between floors.
     confidence: medium
     verify: M63; owner photo session
     set: *k2_wing
@@ -687,7 +701,7 @@ overrides:
       light band above a dark ground floor with doors and small windows, plant on its roof; the graphite hall rises
       behind it. Orthophoto 2024: roof strip 8.3-8.5 m deep along the NW wall with roof plant (inner edge 86.6 px at
       10.4 px/m). Height as the office wing (the light band runs round the corner at one level in P11-005),
-      UNVERIFIED +-1 m. Roof plant and the red entrance canopy are not drawn (open).
+      UNVERIFIED +-1 m. Roof plant is outside B-056.
     confidence: medium
     verify: M63; owner photo session
     set:
@@ -698,6 +712,7 @@ overrides:
         glass_lod1: hall_flashing
         accents:
           - {facing: [N, NE, E, SE, S, SW, W, NW], span: [0.0, 1.0], material: plaster_accent_grey, z: [0.3, 2.6], min_len_m: 0.0}
+          - {facing: NW, span: [0.0, 1.0], material: paint_ral3020, z: [2.60, 2.75], min_len_m: 5.0}
         glazing:
           - {facing: NW, span: [0.02, 0.98], z: [1.0, 2.2], window_m: [1.6, 6.4], min_len_m: 20.0, margin_m: 2.0}
   - id: rosti-north-wall-gates

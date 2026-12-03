@@ -1,6 +1,6 @@
 {
  "schema": "truck-sim-pl/place-cameras/1",
- "provenance": "authored_override (ADR 0196): control cameras at named places that match no photo. Position region-local E/N, height = terrain (NMT) + eye_m, heading_deg compass, fov_deg vertical, pitch_deg up.",
+ "provenance": "authored_override (ADR 0196; B-056): control cameras at named places. Position region-local E/N, height = terrain (NMT) + eye_m, heading_deg compass, fov_deg vertical, pitch_deg up.",
  "cameras": [
   {
    "id": "krywlany_runway",
@@ -29,14 +29,14 @@
   {
    "id": "kuronia2_front",
    "pos_en": [
-    15.0,
-    360.1
+    16.12,
+    357.11
    ],
-   "heading_deg": 127.0,
-   "eye_m": 2.5,
-   "fov_deg": 40.0,
-   "pitch_deg": 3.0,
-   "note": "plant at Kuronia 2 from the pose of CC0 photo P11-005 (Commons GPS local 15.0 360.1, camera ~2.5 m per the manifest); heading 127 deg: the west corner of the plant (BDOT10k vertex 47.8 337.4) set 5 deg right of centre as in the frame (x 875/1500) by the r2 render (119 deg from the GPS bearing put it 13 deg right); compare with research/_incoming/mistral-p11-dojlidy-photos-v2/files/P11-005.jpg"
+   "heading_deg": 113.63,
+   "eye_m": 1.05,
+   "fov_deg": 53.94,
+   "pitch_deg": 4.09,
+   "note": "B-056: fit to P11-005 (Rakoon, Wikimedia Commons, CC0) using four roof points on the NW and SW facades and the foot of the west corner. Pose is a WORKING_VALUE proxy for the 16:9 photo."
   }
  ]
 }

@@ -163,7 +163,7 @@ def test_kuronia2_front_frame_and_ground_floor():
     lum = lambda k: float(np.dot([0.2126, 0.7152, 0.0722], MT.M[k]["color"]))
     for k in ("override:kuronia2-corner-portal", "override:kuronia2-front-portal"):
         fr = FR.plan(blds[k]["ovr"]["frontage"], MT.M)
-        mats = {fr["fascia"]["material"], *[a["material"] for a in fr["accents"]]}
+        mats = {fr["fascia"]["material"], *[a["material"] for a in fr["accents"] if a["material"] != "paint_ral3020"]}
         assert mats == {"plaster_accent_grey"}                             # one material, already drawn by the parts
         assert 1.5 < lum("plaster_accent_grey") / lum(blds[K2]["ovr"]["wall_material"]) < 3.0   # photo ~1.8, frame lighter
     for k in [k for k in blds if k.startswith("override:kuronia2-")]:

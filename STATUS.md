@@ -1453,3 +1453,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## B-056 · audyt źródeł
 ADR 0242 zamyka wysokości NMPT. Okna `frontage`, linia, daszek i kalibracja kadru nadal wymagają pracy. P11-005 dostępne lokalnie.
 Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 299`.
+
+- Krok 2. Osadzono ramy i szyby we wnękach. Dodano linię i daszek w istniejącym materiale oraz dopasowano kamerę do pięciu punktów zdjęcia.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b056-kuronia2-s25/render.py`.
