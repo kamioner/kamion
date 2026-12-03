@@ -110,6 +110,19 @@ Na łącznicy generator odczytuje tagi na początku w kierunku ruchu. Początek 
 nie uruchamia reguły E-2. Dotyczy m.in. tych samych łącznic w `s8-11` i `s8-12` przy węźle Jeżewo.
 Relacja `route=road` stanowi dowód przebiegu drogi w audycie. Treść tablicy ustalają tagi kierunku albo `authored_overrides`.
 
+### Kontynuacja łącznicy wewnątrz kafla (B-136)
+
+`streetscape/furniture.py` rozpoznaje ciągłość po wspólnym węźle, kierunku ruchu i identyfikatorze OSM way.
+Jeśli poza drogami serwisowymi oznaczonymi `access=no/private` węzeł łączy tylko dwa fragmenty tej samej
+jednokierunkowej łącznicy, a na poprzednim odcinku mieści się E-2 z takimi samymi widocznymi wierszami
+i numerami tras, generator pomija tablicę za węzłem. Osobny wlot, dodatkowa droga bez takiego ograniczenia
+i zmiana widocznej treści zachowują własną tablicę.
+W `dw669-wiadukt` boczna droga `w623402538` (`service=driveway`, `access=no`) dzieli `w598865197`
+w węźle `n5887401131`.
+Druga łącznica `w318135586` dochodzi osobnym wlotem do wspólnego wylotu w `n6063790965`.
+Obie łącznice zachowują po jednej tablicy „Warszawa / Ełk” [669].
+Lokalizacja fizycznych tablic i czytelność w scenie pozostają `UNVERIFIED`.
+
 ## Epoka 2024 · B-006
 
 Override `andersa-putry-cantilever-p37` zastąpiono dwusłupową bramownicą `andersa-putry-e1-link-portal`.

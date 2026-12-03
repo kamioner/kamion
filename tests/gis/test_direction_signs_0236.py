@@ -163,6 +163,42 @@ def test_link_board_uses_signed_routes_before_way_ref(monkeypatch, oneway, entry
     assert report["direction_boards"] == 0
 
 
+@pytest.mark.parametrize("oneway", ["yes", "-1"])
+@pytest.mark.parametrize("branch, access, next_way, next_ref, first_x, expected", [
+    ("service", "no", 1, "669", -60, ["w1:1-2"]),
+    ("service", "no", 2, "669", -60, ["w1:1-2", "w2:2-3"]),
+    ("secondary", "yes", 1, "669", -60, ["w1:1-2", "w1:2-3"]),
+    ("service", "yes", 1, "669", -60, ["w1:1-2", "w1:2-3"]),
+    ("service", "no", 1, "678", -60, ["w1:1-2", "w1:2-3"]),
+    ("service", "no", 1, "669", -4, ["w1:2-3"]),
+])
+def test_direction_boards_distinguish_link_continuation(oneway, branch, access, next_way, next_ref, first_x, expected):
+    coords = {"z": [first_x, 0], "m": [0, 0], "a": [60, 0], "b": [0, 40]}
+    nodes = [{"id": name, "x": xy[0], "y": xy[1]} for name, xy in coords.items()]
+    edges = []
+    for way, suffix, start, end, tags in [
+        (1, "1-2", "z", "m", {"highway": "primary_link", "oneway": oneway, "lanes": 1,
+                             "destination": "Warszawa;Ełk", "destination:ref": "669;669"}),
+        (next_way, "2-3", "m", "a", {"highway": "primary_link", "oneway": oneway, "lanes": 1,
+                                     "destination": "Warszawa; Ełk", "destination:ref": next_ref}),
+        (3, "2-4", "m", "b", {"highway": branch, "access": access, "oneway": "no", "lanes": 2}),
+    ]:
+        if tags["oneway"] == "-1":
+            start, end = end, start
+        edges.append({"id": f"w{way}:{suffix}", "osm_way": way, "from": start, "to": end,
+                      "geometry": [coords[start], coords[end]], "attrs": {k: {"v": v} for k, v in tags.items()}})
+    net = network.load({"nodes": nodes, "edges": edges}, (0, 0))
+    network.assign_sides(net, [], built_up=False)
+    attrs = {edge["id"]: edge["attrs"] for edge in edges}
+    pl, report = FU.Placer(lambda e, n: np.zeros_like(e)), {}
+    FU.direction_boards(pl, net, attrs, report, {})
+    assert [item["src"] for item in pl.items if item["p"].startswith("board_E-2_")] == [
+        f"rule:destination:c:{edge_id}" for edge_id in expected
+    ]
+    assert report["direction_boards"] == len(expected)
+    assert sum(item["p"] == "sign_post" for item in pl.items) == len(expected)
+
+
 def test_roundabout_boards_keep_source_for_later_approaches(monkeypatch):
     secondary = {"highway": "secondary", "oneway": "no", "lanes": 2}
     net, attrs = _sign_net(([100, 0], dict(secondary, destination="Goniądz", ref="65", **{"destination:ref": "670"})),
