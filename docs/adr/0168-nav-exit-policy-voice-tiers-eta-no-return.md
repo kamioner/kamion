@@ -62,8 +62,10 @@ Tests that used the old Andersa NW point (`NavRoutingTests`, `RoundaboutExitTest
 ## Risks / open
 
 1. Far / near lead times, the 30 m minimum and the 40 m tier gap are WORKING_VALUES; not tuned in the cab.
-2. A truck that drives past a point of no return in free driving gets no warning (ADR 0169 proposal 2: HUD warning;
-   proposal 3: median crossover before the closure - road generator). Not done here.
+2. B-104 implements ADR 0169 proposal 2 on the HUD minimap. The street sample supplies the current edge. On entry
+   without a planned route or trip the warning is shown for up to 5 s (WORKING_VALUE). A sample on an edge outside
+   the zone re-arms it. Unmatched samples retain the last known zone membership. The median crossover in ADR 0169
+   proposal 3 remains open.
 3. The no-return rule depends on node boundary flags (bit0). Graph files without them have no zone (old behaviour).
 4. `GoalOffReach` text says "poza zasięgiem mapy"; for the zone it is correct in effect (the road leaves the map) but
    a dedicated text could be clearer - owner's call.
