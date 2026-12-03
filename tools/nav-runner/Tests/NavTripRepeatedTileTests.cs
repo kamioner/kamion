@@ -41,16 +41,29 @@ namespace NavRunner.Tests
             CheckSuffix("ABCDBE", visits, current, current, count, metres);
         }
 
-        void CheckSuffix(string route, string visits, int current, int first, int count, float metres)
+        [Theory]
+        [InlineData(12f, 1, 4, 380f)]
+        [InlineData(68f, 3, 2, 180f)]
+        [InlineData(40f, 3, 2, 180f)]
+        public void WhenBothNeighboursMatchTheCrossingChoosesTheOccurrence(float north, int current, int count, float metres)
+        {
+            // B is west of C. The route crosses B→C at north=10 and C→B at north=70.
+            CheckSuffix("ABCBD", "ABCB", current, current, count, metres, new Vector2(98f, north));
+        }
+
+        void CheckSuffix(string route, string visits, int current, int first, int count, float metres,
+            Vector2? positionInNewTile = null)
         {
             var tiles = route.Select(tile => tile.ToString()).ToArray();
             var data = new NavTripData
             {
                 id = "repeated-tile",
                 tiles = tiles,
-                joins = tiles.Zip(tiles.Skip(1), (from, to) => new NavTripJoin
+                joins = Enumerable.Range(0, tiles.Length - 1).Select(i => new NavTripJoin
                 {
-                    from = from, to = to, side = "E"
+                    from = tiles[i], to = tiles[i + 1], side = tiles[i][0] < tiles[i + 1][0] ? "E" : "W",
+                    x = Math.Max(tiles[i][0] - 'A', tiles[i + 1][0] - 'A') * 100,
+                    y = i == 1 ? 10 : i == 2 ? 70 : 0
                 }).ToArray(),
                 goalTile = tiles[^1],
                 goalX = (tiles.Length - 1) * 100 + 80
@@ -73,7 +86,8 @@ namespace NavRunner.Tests
                 leg.Planned = true;
             }
 
-            foreach (char tile in visits) trip.SetCurrent(tile.ToString());
+            for (int i = 0; i < visits.Length - 1; i++) trip.SetCurrent(visits[i].ToString());
+            trip.SetCurrent(visits[^1].ToString(), positionInNewTile);
             var frame = Anchor(visits[^1].ToString());
             int composed = trip.Compose(frame.x, frame.y);
             var path = trip.Combined;

@@ -1904,3 +1904,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Raporty B-157 i recenzji, HANDOVER oraz ADR 0302 potwierdzają obsługę objazdu i brak poprawki bezpośredniego powrotu w bazie `618e6bf89`.
 - .NET 9/10. Na trasie A→B→C→D→B→E po A→B→C→B GPS wybrał indeks 4, 2 odcinki i 180 m. Oczekiwano indeksu 1, 5 odcinków i 480 m.
 - Następny krok. Dodać wybór sąsiedniego odcinka z rozstrzyganiem po szwie, potem `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~NavTripRepeatedTileTests`.
+
+## codex-b157fix-s25 · poprawka wyboru odcinka
+
+- Bezpośredni powrót wybiera sąsiedni odcinek. Dwa sąsiednie wystąpienia rozstrzyga bliższy szew w ramce nowego kafla. Remis lub brak pozycji zachowuje kierunek do przodu. Powrót spoza trasy zachowuje regułę B-157.
+- Runner .NET 157/157 (B-157: 13/13). Przypadek P2 po poprawce daje indeks 1, 5 odcinków i 480 m. ADR 0302 i backlog opisują wynik.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

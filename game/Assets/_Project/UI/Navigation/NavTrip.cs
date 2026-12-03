@@ -212,13 +212,28 @@ namespace Game.UI.Navigation
         }
 
         /// <summary>
-        /// Matches the tile from the last known leg onward, including that leg after a detour.
+        /// Prefers adjacent legs on direct transitions. If both neighbours match, use the closer seam
+        /// in the new tile's frame, preferring forward progress when the distances tie or the position is unknown.
+        /// With no adjacent match, search from the last known leg onward, including that leg after a detour.
         /// If all occurrences are earlier, use the first one, as when starting without progress.
         /// Off the corridor, keep the last known leg as the start of the displayed route.
         /// </summary>
-        public void SetCurrent(string regionId)
+        public void SetCurrent(string regionId, Vector2? positionInNewTile = null)
         {
             if (Current >= 0 && Legs[Current].RegionId == regionId) return;
+            int previous = Current - 1;
+            if (previous >= 0 && Legs[previous].RegionId == regionId)
+            {
+                int next = Current + 1;
+                bool alsoNext = next < Legs.Length && Legs[next].RegionId == regionId;
+                if (!alsoNext || (positionInNewTile is Vector2 position &&
+                    (position - Legs[previous].ExitPortal).sqrMagnitude < (position - Legs[next].EntryPortal).sqrMagnitude))
+                {
+                    Current = m_From = previous;
+                    return;
+                }
+            }
+
             for (int i = m_From; i < Legs.Length; i++)
             {
                 if (Legs[i].RegionId != regionId) continue;
