@@ -1901,3 +1901,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Panel odświeża jawne przejścia po zmianie dostępności. Cztery próby B-188 przechodzą w .NET. Pełny runner zgłosił błąd istniejącego testu `Prefs`, do porównania z bazą.
 - Następny krok: `dotnet test tools/hud-runner/Tests/HudTests.csproj --filter FullyQualifiedName~PcSettingsNavigationTests` i zapisać obrazy oraz raport.
+
+- Krok 3. Zaktualizowano oba wiersze backlogu. Odbiór B-188: 4/4 .NET, budżety GIS: 77/77. Pełny runner HUD: 14/15 wobec 10/11 na bazie, ten sam błąd `Prefs`. Obejrzano diagramy PRZED/PO (5/11 → 11/11, 8 → 0 przejść do niedostępnych).
+- Dowody: `artifacts/codex-b188-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `git diff d47519bc8..codex-b188-s25`, następnie integracja i kontrola Win64 z raportu.
