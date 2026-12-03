@@ -115,12 +115,14 @@ namespace NavRunner.Tests
         public void B101_CargoCanLeaveOccupiedDestinationEdge()
         {
             var g = Highway(extraFlags: RouteGraph.FlagHgvDestination | RouteGraph.FlagOneway);
+            g.EdgeLength[1] = 80f;
             var planner = new RoutePlanner(g) { StrictCargo = true, CargoGoalIsDelivery = false };
             var path = RoutePath.For(g);
 
             Assert.Equal(PlanStatus.Ok, planner.Plan(new Vector2(300, 0), 90f, new Vector2(550, 0), path));
             Assert.Equal(new[] { 2, 10 }, path.Directed.AsSpan(0, path.DirectedCount).ToArray());
             Assert.Equal(250f, path.Length);
+            Assert.Equal(40f / RoutePlanner.SpeedMs(g, 1) + 150f / RoutePlanner.SpeedMs(g, 5), path.CostSeconds, 4);
         }
 
         [Fact]

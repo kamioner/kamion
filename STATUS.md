@@ -1780,3 +1780,36 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - Krok 4. Próba zakresu #12 potwierdziła 68 i 81 kafli. Pytest 159/159 (82 dist, 77 GIS). Odbiór offline zapisany w docs/owner/ODBIOR-12.md, PNG przed i po obejrzane, ZIP-y syntetyczne i WYNIKI.md w katalogu dowodów. Lista redo pusta.
 - Następny krok (lider po integracji, w projekcie buildu): uv run --no-project python -B scripts/build12-scope.py --stage 2 --mode scenes --log <log-buildu> (dla wariantu 68 wybierz --stage 1), następnie uv run --no-project python -B scripts/package-windows.py <katalog-buildu> --dry-run
+
+## codex-b100-cost-s25 · rozpoznanie WIP
+- B-100 nadal otwarte w kodzie bazowym f44664ced. Planer waży pełne i częściowe odcinki geometrią, a parser już udostępnia długość KRTG. Odczytano ADR 0164 i 0358 oraz źródłową recenzję M28.
+- Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i pomiar rzeczywistych plików KRTG.
+
+- Audyt 81 zasobów KRTG v2 objął 17 439 krawędzi. Różnica przekracza 1 m dla 1 439 krawędzi, maksimum 9,25 m w dw669-starosielce. Stan bazowy xUnit 119/119 i zapis 36 tras wzorcowych.
+- Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln --filter FullyQualifiedName~GraphLength` po dodaniu przypadków regresji.
+
+- Planer waży odcinki długością KRTG i proporcją geometryczną. Heurystyka uwzględnia węzły i koszt końcówki. Porównanie 36 tras wykazało zgodne krawędzie i długości. Dodano regresje wyboru trasy, błędnych długości i obu kierunków.
+- Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` oraz cztery bramki GIS przez `wgpy.cmd`.
+
+- Odbiór offline B-100. xUnit 129/129, GIS 77/77. A* i wyszukiwanie bez heurystyki dały identyczne koszty 36/36 tras. Obejrzano PNG G22. Maksymalna różnica czasu 1,072 s przy identycznej polilinii.
+- Następny krok lidera po fali 20 i integracji B-101. `git merge --no-ff codex-b100-cost-s25`, potem `dotnet test -c Release tools/nav-runner/NavRunner.sln` i kontrola High według `artifacts/codex-b100-cost-s25/WYNIKI.md`. B-100 nie wymaga redo kafli.
+
+## codex-b100b-merge-s25 · rozpoznanie
+
+- B-100 jest na gałęzi zadania (`6783d6aac`). Lokalny `main` (`ecde02435`) zawiera B-101 i B-104, lecz kod planera nadal waży krawędzie długością geometrii. Przejrzano ADR 0164 i 0358 oraz oba raporty offline.
+- Następny krok. `git merge --no-ff main` na `codex-b100b-merge-s25`, potem rozwiązać konflikt planera z zachowaniem obu zachowań.
+
+## codex-b100b-merge-s25 · scalenie WIP
+
+- Zachowano obie sekcje STATUS oraz wyjątek B-101 i kierunek startu w `RoutePlanner.cs`. Koszt startu pozostał proporcjonalny do długości KRTG. Próba wyjazdu z 200-metrowej polilinii o długości KRTG 80 m sprawdza teraz także koszt jej połowy.
+- Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b100b-merge-s25 · odbiór .NET i porównanie tras
+
+- NavRunner Release 142/142. Runner zaplanował 36 tras bez rozbieżności wzorców i zmierzył 0 B GC. Audyt main i gałęzi na tych samych plikach potwierdził 36/36 zgodnych list krawędzi i polilinii oraz zgodne koszty A* i wyszukiwania bez heurystyki. Obejrzano schematy G22 clear i overcast. Pytest jest w toku.
+- Następny krok. `Get-Content artifacts/codex-b100b-merge-s25/pytest.log -Tail 30`, następnie zapisać osobne wyniki navgraph i GIS w WYNIKI.md.
+
+## codex-b100b-merge-s25 · przekazanie
+
+- GIS 77/77. Navgraph 74/75. Jedyny błąd `test_region_file_is_reproducible` powtarza się osobno. Wejścia testu są zgodne z main. Lokalny KRTG v2 i eksport obliczony w pamięci różnią się punktami krawędzi 136 i 139 przy ul. Bitwy Białostockiej. Redo kafli dla zmiany kodu jest puste. Dowody zapisano w `artifacts/codex-b100b-merge-s25/`.
+- Następny krok lidera po fali 20. `git merge --no-ff codex-b100b-merge-s25`. Po publikacji KRTG #12 uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests` i odebrać ujęcia High zgodnie z WYNIKI.md.

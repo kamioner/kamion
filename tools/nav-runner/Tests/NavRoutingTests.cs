@@ -3,6 +3,7 @@
 // game/Assets/_Project/UI/Resources/CabDisplay/Nav/<region>_route.bytes via the Resources shim.
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using Game.Core.Navigation;
 using UnityEngine;
@@ -285,6 +286,85 @@ namespace NavRunner.Tests
             {
                 (0, 1, flags01, "Dolna"), (1, 2, 0, "Prawa"), (2, 3, 0, "Górna"), (3, 0, 0, "Lewa"), (1, 4, 0, "Dalsza"),
             });
+        }
+
+        [Theory]
+        [InlineData(1f, true)]
+        [InlineData(0f, false)]
+        [InlineData(-1f, false)]
+        [InlineData(float.NaN, false)]
+        [InlineData(float.PositiveInfinity, false)]
+        public void GraphLength_ChoosesCheapestPathWithOrWithoutHeuristic(float shortcutLength, bool viaShortcut)
+        {
+            var g = Build(new[]
+            {
+                new Vector2(-100, 0), Vector2.zero, new Vector2(100, 10),
+                new Vector2(200, 0), new Vector2(300, 0),
+            }, new (int, int, byte, string)[]
+            {
+                (0, 1, 0, "Start"), (1, 3, 0, "Direct"), (1, 2, 0, "Shortcut"),
+                (2, 3, 0, "Shortcut"), (3, 4, 0, "Goal"),
+            });
+            g.EdgeLength[1] = 20f;
+            g.EdgeLength[2] = shortcutLength;
+            g.EdgeLength[3] = 1f;
+            // The final carriageway axis does not start at the graph node.
+            g.Points[g.EdgeStart[4]] = new Vector2(200, 1);
+            g.Points[g.EdgeStart[4] + 1] = new Vector2(300, 1);
+            g.PointS = System.Array.Empty<float>();
+            g.BuildAdjacency();
+
+            var start = new Vector2(-10, 0);
+            var goal = new Vector2(210, 1);
+            var astar = RoutePath.For(g);
+            var dijkstra = RoutePath.For(g);
+            Assert.Equal(PlanStatus.Ok, new RoutePlanner(g).Plan(start, 90f, goal, astar));
+            Assert.Equal(PlanStatus.Ok, new RoutePlanner(g, false).Plan(start, 90f, goal, dijkstra));
+            int[] expected = viaShortcut ? new[] { 0, 4, 6, 8 } : new[] { 0, 2, 8 };
+            Assert.Equal(expected, astar.Directed.Take(astar.DirectedCount));
+            Assert.Equal(expected, dijkstra.Directed.Take(dijkstra.DirectedCount));
+            float expectedCost = (10f + (viaShortcut ? 2f : 20f) + 10f) / RoutePlanner.SpeedMs(g, 0);
+            Assert.Equal(expectedCost, astar.CostSeconds, 4);
+            Assert.Equal(dijkstra.CostSeconds, astar.CostSeconds, 5);
+        }
+
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(true, true)]
+        public void GraphLength_ScalesPartialEdgesAndKeepsGeometricDistance(bool reverse, bool sameEdge)
+        {
+            var g = Build(new[] { Vector2.zero, new Vector2(100, 0), new Vector2(200, 0), new Vector2(300, 0) },
+                new (int, int, byte, string)[] { (0, 1, 0, ""), (1, 2, 0, ""), (2, 3, 0, "") });
+            g.EdgeLength = new[] { 40f, 160f, 200f };
+            float end = sameEdge ? 75f : 220f;
+            var a = new Vector2(25, 0);
+            var b = new Vector2(end, 0);
+            var p = RoutePath.For(g);
+            var start = reverse ? b : a;
+            var goal = reverse ? a : b;
+            Assert.Equal(PlanStatus.Ok, new RoutePlanner(g).Plan(start, reverse ? 270f : 90f, goal, p));
+            float weightedLength = sameEdge ? 20f : 30f + 160f + 40f;
+            Assert.Equal(weightedLength / RoutePlanner.SpeedMs(g, 0), p.CostSeconds, 4);
+            Assert.Equal(end - 25f, p.Length, 4);
+            Assert.Equal(goal, p.Destination);
+            Assert.True(p.Directed.Take(p.DirectedCount).All(d => RouteGraph.Reversed(d) == reverse));
+        }
+
+        [Fact]
+        public void GraphLength_DirectionSamplesTheEndOfThePolyline()
+        {
+            var g = Build(new[] { Vector2.zero, new Vector2(100, 100) },
+                new (int, int, byte, string)[] { (0, 1, 0, "") });
+            g.Points = new[] { Vector2.zero, new Vector2(100, 0), new Vector2(100, 100) };
+            g.EdgeStart[1] = g.Points.Length;
+            g.EdgeLength[0] = 50f;
+            g.BuildAdjacency();
+
+            var direction = g.DirectionAt(0, 194f, 6f);
+            Assert.Equal(0f, direction.x, 5);
+            Assert.Equal(1f, direction.y, 5);
         }
 
         [Fact]

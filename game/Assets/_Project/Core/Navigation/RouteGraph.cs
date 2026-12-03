@@ -544,7 +544,7 @@ namespace Game.Core.Navigation
         /// <summary>Unit direction of the directed edge at distance <paramref name="s"/> from its start (over ±<paramref name="span"/> m).</summary>
         public Vector2 DirectionAt(int directed, float s, float span)
         {
-            float len = EdgeLength[directed >> 1];
+            float len = GeomLength(directed >> 1);
             float a = Mathf.Clamp(s - span, 0f, len), b = Mathf.Clamp(s + span, 0f, len);
             if (b - a < 1e-3f) { a = 0f; b = len; }
             Vector2 d = PointAlong(directed, b) - PointAlong(directed, a);
@@ -552,8 +552,15 @@ namespace Game.Core.Navigation
             return m > 1e-5f ? d / m : Vector2.up;
         }
 
-        /// <summary>Polyline length of an edge (geometry; <see cref="EdgeLength"/> is the generator's value, equal within mm).</summary>
+        /// <summary>Polyline length used for positions and displayed distances.</summary>
         public float GeomLength(int edge) => PointS[EdgeStart[edge + 1] - 1];
+
+        /// <summary>Length stored in KRTG for routing, with polyline length as the fallback for invalid or missing data.</summary>
+        public float CostLength(int edge)
+        {
+            float length = edge < EdgeLength.Length ? EdgeLength[edge] : 0f;
+            return length > 0f && length < float.PositiveInfinity ? length : GeomLength(edge);
+        }
 
         /// <summary>
         /// Nearest edge to <paramref name="p"/> within <paramref name="maxDist"/> m. Returns the edge (-1 none), the distance
