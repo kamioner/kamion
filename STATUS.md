@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0191/0299 i raport rundy 8 nie zawierają pomiaru B-185. `RefreshPools` dobiera N+1 opraw i waży skrajne wyniki. Shader liczy też podłogę nocną według najbliższej wybranej oprawy, niezależnie od jej wagi.
 - Następny krok po przygotowaniu próby. `pwsh -NoProfile -File tools/lamp-check/b185-offline.ps1 -OutputDir artifacts/codex-b185-s25`.
+
+## codex-b185-s25 · próba .NET
+
+- Próba używa fragmentów `StreetLamps` i `StreetLampOptics` z bieżącego checkoutu. Na postoju wymiana wystąpiła w 16/16 przejść dla obu oscylacji. PC High, 16 pul: na siatce jezdni 0 lx różnicy. Low, 4 pule: na niemal dokładnej granicy podłoga skacze o 0,04953 lx clear i 0,04085 lx overcast.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

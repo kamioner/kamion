@@ -1,0 +1,163 @@
+using System;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+var heads = Enumerable.Range(0, 64).Select(i =>
+{
+    int side = i % 2 == 0 ? 1 : -1;
+    return new Vector3(side * 6f, 9f, side * (14.5f + 29f * (i / 2)));
+}).Append(new Vector3(6f, 9f, 0f)).ToArray(); // One central head puts a mirrored pair on the boundary of each even cap.
+using var csv = new StreamWriter(Path.Combine(args[0], "pule.csv"));
+csv.WriteLine("trace,request,sample,seconds,focus_x,focus_z,count,entries,exits,max_swap_weight,max_diffuse_delta_lx,max_clear_floor_delta_lx,max_overcast_floor_delta_lx,head_ids");
+using var profile = new StreamWriter(Path.Combine(args[0], "profil.csv"));
+profile.WriteLine("request,sample,z,diffuse_lx,clear_lx,overcast_lx");
+
+foreach (int request in new[] { 4, 6, 8, 12, 16, 20 })
+{
+    Run("jazda", request, heads, Enumerable.Range(0, 65).Select(i => (0f, (i - 32) * 3.625f, 0f)).ToArray());
+    Run("jazda_powrot", request, heads, Enumerable.Range(0, 65).Select(i => (0f, (32 - i) * 3.625f, 0f)).ToArray());
+    Run("postoj_wzdluz", request, heads, Enumerable.Range(0, 17).Select(i => (0f, i % 2 == 0 ? -0.15f : 0.15f, 0f)).ToArray());
+    Run("postoj_obrot", request, heads, Enumerable.Range(0, 17).Select(i => (0f, 0f, i % 2 == 0 ? -0.15f : 0.15f)).ToArray());
+    Run("granica", request, heads, new[] { (0f, -0.0001f, 0f), (0f, 0.0001f, 0f) });
+    Run("remis", request, heads, new[] { (0f, 0f, 0f), (0f, 0f, 0f) });
+    Run("skok", request, heads, new[] { (0f, 0.15f, 0f), (0f, 580f, 0f), (0f, 0.15f, 0f) });
+}
+Run("malo_opraw", 16, heads.Take(2).ToArray(), new[] { (0f, 0f, 0f), (0f, 580f, 0f) });
+
+void Run(string name, int request, Vector3[] street, (float x, float z, float yaw)[] trace)
+{
+    var picker = new Selection(street);
+    int count = Math.Min(Math.Min(request, Selection.MaxPools), street.Length);
+    var previous = Array.Empty<(int Id, float Weight)>();
+    for (int i = 0; i < trace.Length; i++)
+    {
+        var (x, z, yaw) = trace[i];
+        float rad = yaw * MathF.PI / 180f;
+        var forward = new Vector3(MathF.Sin(rad), 0f, MathF.Cos(rad));
+        var camera = new Camera(new Pose(new Vector3(x, 2.3f, z - Selection.PoolFocusAhead(Math.Min(request, Selection.MaxPools))), forward));
+        var focus = camera.transform.position + forward.normalized * Selection.PoolFocusAhead(Math.Min(request, Selection.MaxPools));
+        var picked = picker.Refresh(camera, request);
+        var expected = Enumerable.Range(0, street.Length).OrderBy(id => (street[id] - focus).sqrMagnitude).Take(count);
+        Require(picked.Select(p => p.Id).SequenceEqual(expected), "nearest/order/count", name, request, i);
+        Require(picked.All(p => p.Weight >= 0f && p.Weight <= 1f), "finite weight in [0,1]", name, request, i);
+        if (name == "malo_opraw")
+            Require(picked.All(p => p.Weight == 1f), "full weight with no excluded head", name, request, i);
+
+        var entered = previous.Length == 0 ? Array.Empty<float>() :
+            picked.Where(p => previous.All(q => q.Id != p.Id)).Select(p => p.Weight).ToArray();
+        var exited = previous.Where(p => picked.All(q => q.Id != p.Id)).Select(p => p.Weight).ToArray();
+        if (name == "skok" && i > 0) Require(entered.Length == count && exited.Length == count, "immediate complete reselection", name, request, i);
+        if (name == "remis" && i > 0) Require(entered.Length == 0 && exited.Length == 0, "stationary tie", name, request, i);
+        if ((name.StartsWith("postoj_", StringComparison.Ordinal) || name == "granica") && i > 0)
+            Require(entered.Length == 1 && exited.Length == 1, "oscillation crosses exactly one membership boundary", name, request, i);
+
+        if (name == "postoj_wzdluz" && i < 2 && request is 4 or 16)
+        {
+            float start = -Selection.PoolFocusAhead(request);
+            for (float longitudinal = start; longitudinal <= start + 60f; longitudinal += 0.5f)
+            {
+                var (lux, near2) = Ground(picked, street, new Vector3(0f, 0f, longitudinal));
+                profile.WriteLine($"{request},{i},{longitudinal:R},{lux:R},{Floor(near2, Selection.NightFloorFarClearLux):R},{Floor(near2, Selection.NightFloorFarOvercastLux):R}");
+            }
+        }
+
+        float diffuse = 0f, clear = 0f, overcast = 0f;
+        if (previous.Length > 0)
+        {
+            // Same world points for both refreshes. The grid samples the lane from the current camera to 60 m ahead.
+            for (float longitudinal = 0f; longitudinal <= 60f; longitudinal += 0.5f)
+            for (int lateral = -3; lateral <= 3; lateral++)
+            {
+                var p = new Vector3(lateral, 0, camera.transform.position.z + longitudinal);
+                var (oldLux, oldNear2) = Ground(previous, street, p);
+                var (newLux, newNear2) = Ground(picked, street, p);
+                diffuse = MathF.Max(diffuse, MathF.Abs(newLux - oldLux));
+                clear = MathF.Max(clear, MathF.Abs(Floor(newNear2, Selection.NightFloorFarClearLux) - Floor(oldNear2, Selection.NightFloorFarClearLux)));
+                overcast = MathF.Max(overcast, MathF.Abs(Floor(newNear2, Selection.NightFloorFarOvercastLux) - Floor(oldNear2, Selection.NightFloorFarOvercastLux)));
+            }
+        }
+
+        float swapWeight = entered.Concat(exited).DefaultIfEmpty().Max();
+        csv.WriteLine($"{name},{request},{i},{i * Selection.RefreshInterval:R},{focus.x:R},{focus.z:R},{picked.Length},{entered.Length},{exited.Length},{swapWeight:R},{diffuse:R},{clear:R},{overcast:R},{string.Join(' ', picked.Select(p => p.Id))}");
+        previous = picked;
+    }
+}
+
+static (float Lux, float Near2) Ground((int Id, float Weight)[] pools, Vector3[] street, Vector3 p)
+{
+    float lux = 0f, near2 = 1e8f;
+    // Sum by fixture ID so a permutation of the same pools does not register as a light change.
+    foreach (var (id, weight) in pools.OrderBy(pool => pool.Id))
+    {
+        Vector3 head = street[id];
+        lux += weight * Optics.GroundLux(head, new Vector2(-MathF.Sign(head.x), 0f), true, p, Selection.DownIntensityCd);
+        float dx = head.x - p.x, dz = head.z - p.z;
+        near2 = MathF.Min(near2, dx * dx + dz * dz);
+    }
+    return (lux, near2);
+}
+
+static float Floor(float near2, float farLux)
+{
+    /* FLOOR */
+    return farLux + (Selection.NightFloorLux - farLux) * fade * fade;
+}
+
+static void Require(bool ok, string check, string trace, int request, int i)
+{
+    if (!ok) throw new InvalidOperationException($"{check}: {trace}, request={request}, sample={i}");
+}
+
+sealed class Selection(Vector3[] heads)
+{
+    /* CONSTANTS */
+    /* FOCUS */
+    public const float RefreshInterval = /* INTERVAL */;
+    readonly Vector3[] s_Heads = heads;
+    readonly int s_HeadCount = heads.Length;
+    readonly Vector4[] s_Axes = [];
+    readonly Vector4[] s_PoolPos = new Vector4[MaxPools];
+    readonly Vector4[] s_PoolAxis = new Vector4[MaxPools];
+    int[] m_Pick = [];
+    int PoolCount;
+
+    public (int Id, float Weight)[] Refresh(Camera cam, int request)
+    {
+        int want = /* LIMIT */;
+        /* REFRESH */
+        return Enumerable.Range(0, PoolCount).Select(i => (m_Pick[i], s_PoolPos[i].w)).ToArray();
+    }
+
+    /* PICK */
+}
+
+static class Optics
+{
+    /* OPTICS */
+}
+
+readonly record struct Camera(Pose transform);
+readonly record struct Pose(Vector3 position, Vector3 forward);
+readonly record struct Vector2(float x, float y);
+readonly record struct Vector4(float x, float y, float z, float w)
+{
+    public static Vector4 zero => default;
+}
+record struct Vector3(float x, float y, float z)
+{
+    public static Vector3 zero => default;
+    public float sqrMagnitude => x * x + y * y + z * z;
+    public Vector3 normalized => this * (1f / MathF.Sqrt(sqrMagnitude));
+    public static Vector3 operator +(Vector3 a, Vector3 b) => new(a.x + b.x, a.y + b.y, a.z + b.z);
+    public static Vector3 operator -(Vector3 a, Vector3 b) => new(a.x - b.x, a.y - b.y, a.z - b.z);
+    public static Vector3 operator *(Vector3 v, float k) => new(v.x * k, v.y * k, v.z * k);
+}
+static class Mathf
+{
+    public static int Min(int a, int b) => Math.Min(a, b);
+    public static float Max(float a, float b) => MathF.Max(a, b);
+    public static float Sqrt(float x) => MathF.Sqrt(x);
+    public static float Clamp01(float x) => Math.Clamp(x, 0f, 1f);
+}
