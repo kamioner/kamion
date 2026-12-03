@@ -1569,3 +1569,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 before Player`, po zwolnieniu slotu przez import i próbę edytorową.
 - Bazowy PlayMode z celem Win64: 3/3. HUD otwarty: 1888 zdarzeń GC przy 32 odświeżeniach bez zmiany tekstu i 1920 przy zmieniającym się skręcie. HUD wyłączony i klatki pomiędzy odświeżeniami: 0 zdarzeń.
 - Następny krok: `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 before Truck`, potem te same polecenia z `Player`, `Profile` i `Visual`.
+- Bazowy player Win64 Development zaliczył 3/3 testy. Profiler zmierzył 1860 B na odświeżenie ze stałą treścią i 2996 B przy zmiennym skręcie. Próbki między odświeżeniami oraz przy telemetrii wyłączonej miały 0 B. Zapisano dwa kadry DrivingLab PC High.
+- Następny krok: wdrożyć buforowane formatowanie i uruchomić `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 after Player`.
