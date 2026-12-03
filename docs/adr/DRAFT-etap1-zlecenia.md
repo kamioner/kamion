@@ -17,3 +17,11 @@ Podczas aktywnego przewozu ustawianie pinezki jest zablokowane. Aby wybrać punk
 Zmiana limitów zestawu unieważnia trasę od bieżącego odcinka. GPS wyświetla nowe prowadzenie po sprawdzeniu wszystkich pozostałych odcinków. Jeśli nie ma dozwolonej trasy albo zestaw opuścił korytarz, pełna mapa pokazuje przyczynę przerwania, a zwykły cel zapisany w `nav.trip` pozostaje dostępny po restarcie.
 
 Trzy definicje mają nieodebrane place i szwy. Przed ustawieniem surveyAccepted zmierzyć pickupX, pickupY, pickupRadiusM, goalX i goalY oraz wpisać joins w formacie NavTrip (from, to, side, x, y). Dla powrotu zmierzyć szwy po właściwej jezdni. W Tykocinie wymagany jest przejazdowy wyjazd lub zawrotka na południowym brzegu bez cofania na DW671. Odebrać graf z limitami way 96942026 w obu kierunkach (3,7 m i 12 t, masa WORKING_VALUE). Współrzędne południowego przyczółka nie wyznaczają placu.
+
+## Bramka katalogu przed buildem (B-158)
+
+Walidator używa tych samych modeli danych, co GPS. Odrzuca powtórzone ID bez względu na wielkość liter, także kolizje ze zwykłymi celami GPS. Szew musi mieć kolejność kafli z korytarza i kierunek N, E, S albo W. Gdy oba kafle są w grafie streamingu, sprawdzamy wspólną krawędź, kierunek z grafu i położenie EPSG:2180 z tolerancją generatora grafu (2 m, WORKING_VALUE). Podane punkty placów sprawdzamy względem pierwszego i ostatniego kafla.
+
+Szkic z `surveyAccepted=false` może mieć puste `joins`, brak punktów i promienia albo kafle spoza bieżącego grafu. Bramka raportuje je z ID i polem jako oczekujące. Podane szwy z błędną parą, kierunkiem albo współrzędnymi blokują build także w szkicu. Zerowa para współrzędnych oraz zerowy promień reprezentują brak pomiaru w DTO. Ustawienie `surveyAccepted=true` zmienia wszystkie oczekujące kontrole definicji na błędy.
+
+Odbiór offline. `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~CargoCatalog --logger "console;verbosity=detailed"`.
