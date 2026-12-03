@@ -1823,3 +1823,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Oznaczono B-114 jako zrobione w kolumnie s25. Obejrzano po jednej parze archiwalnych PNG z ADR 0113 dla Low clear i overcast. Skrypt A/B w `-DryRun` zaplanował dwa przebiegi G3-A (baseline i `glassfast-off`) na podstawie katalogu ADR 0241.
 - Następny krok. `Get-Content artifacts/codex-b114-s25/WYNIKI.md` po zapisaniu wyniku GIS i skopiowaniu raportu z dowodami do wspólnego katalogu artefaktów.
+
+## codex-b114-s25 · przekazanie
+
+- GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
