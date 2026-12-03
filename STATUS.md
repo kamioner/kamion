@@ -1424,3 +1424,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-backlog-audit-s25 · weryfikacja
 - Wszystkie 133 historyczne wiersze zachowane. Sprawdzono 99 statusów i 15 zleceń w TOP-15. Cztery bramki budżetowe GIS: 76 passed w 58,98 s. Obejrzano cztery archiwalne PNG B-024 w High clear/overcast przed i po (Blender).
 - Następny krok dla lidera: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-audit-s25/WYNIKI.md'` i wybór kolejnego zlecenia z TOP-15 oraz uzgodnienie redo z kolejką wydania.
+
+## codex-b062-equipment-s25 · rozpoznanie
+- ADR 0175 potwierdza historyczną macierz, ADR 0181 potwierdza lampkę tablicy ciągnika, ADR 0042 zawiera test projekcji pól. B-062 pozostaje otwarte dla bieżącego zestawu. Zweryfikować R73 względem opon i powtórzyć pomiar lusterek na bieżącym eksporcie.
+- Następny krok: `& 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 -P tools/blender/truck/regs_audit.py -- --what trailer --out artifacts/codex-b062-equipment-s25/trailer-before.json`.
