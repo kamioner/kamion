@@ -1788,3 +1788,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz kompilacja offline.
 - Weryfikacja offline: 77/77 testów GIS. Kompilacja dotnet pomocnika QA i obu fixtur 0 błędów. Parser zaliczył próbę 50 próbek nieba i odrzucanie błędnego EV oraz kanału. Obejrzano plansze analityczne.
 - Następny krok: `Get-Content artifacts/codex-b092-s25/WYNIKI.md` po zapisaniu przekazania i skopiowaniu dowodów.
+- Przekazanie: WYNIKI.md, ODBIOR.md i 13 plików dowodowych skopiowane do `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b092-s25/` z weryfikacją SHA-256. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b092-s25/ODBIOR.md` i odbiór High Clear/Overcast, LowSun, mapy gruntu oraz testów Unity.
