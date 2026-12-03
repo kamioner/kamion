@@ -1598,3 +1598,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline: 109 testów GIS, w tym cztery bramki budżetowe, farba B-021, uchwyty B-022 i berberys. Ponowna próba klasyfikacji: 18/18. Obejrzano Blender clear/overcast przed i po oraz archiwalne plansze rabaty. Niezależny visual-critic: PASS offline. Mediana luminancji spodu w próbce sRGB 8 bit: clear 9,43 → 29,36, overcast 10,43 → 34,57.
 - Następny krok dla lidera: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022b-viaduct-s25/kontrola-lidera.ps1 -Stage Before`, potem po fali 20 `git merge --no-ff codex-b022b-viaduct-s25` i ten sam skrypt z `-Stage After`. Redo: `bialystok-industrial-c` (części Putry w `1_3`, `1_4`, `2_3`, `2_4`). WYNIKI.md w katalogu dowodów zadania.
+
+## 03.12.2026 · B-066 i B-070
+
+- Audyt: ADR 0016, 0059, 0061, 0072, 0083, 0087 i propozycja P5/P10. N-17 dotyczy korony kabiny. Bieżące clear ma globalny klip 1,8, overcast 0,7. Brak lokalnej korekty N-17; skrzynia nadal 4 / 4000 Nm.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --out artifacts/codex-owner-dec-truck-s25/physics-before` po dodaniu mocy poślizgu do CSV.
