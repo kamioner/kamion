@@ -1738,3 +1738,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano osiem przypadków pomiarowych dla zestawu 40 t w `CombinationLabTests` i analizę różnic z runnerem. Kontrolowany start to 80 km/h, bieg 11 i hamulec po 0,50 s; zapis obejmuje pozycję, prędkość wzdłużną i poślizg każdego koła.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tests/physics/b079_grip.py artifacts/codex-b079b-gravel-s25`.
+
+- Odbiór offline: runner 39/39 (164 kontrole), xUnit 341/341 i cztery bramki budżetowe GIS 76/76. Wszystkie 165 pól wspólnych 33 wierszy są zgodne z CSV poprzedniej rundy. Obejrzano sześć wykresów PNG.
+- Analiza CSV przeszła próbę na danych wzorcowych (32 porównania metryk, 16 różnic sterowników, 8 wykresów, odrzucenie `WindowsEditor`). Kompilacja testu Unity i pomiary playera pozostają `UNVERIFIED`.
+- Następny krok: `Get-Content docs/reports/B-079-GRIP.md` i zapis źródeł, wyników r2 oraz procedury Win64 dla lidera.

@@ -5,7 +5,6 @@ using System.Text;
 using Game.Controls;
 using Game.Gameplay;
 using Game.Vehicle.Physics;
-using Game.Vehicle.Physics.Pilots;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
 using UnityEngine;
@@ -424,10 +423,11 @@ namespace Game.Tests
             }
 
             Assert.AreEqual(40000.0, tractor.MassProps.Mass + trailer.MassProps.Mass, 1.0);
+            Assert.AreEqual(4, tractor.Settings.substeps);
             foreach (var wheel in tractor.Wheels)
-                Assert.That(wheel.Contact && wheel.SurfaceId == (int)surface, Is.True, wheel.Name);
+                Assert.IsTrue(wheel.Contact && wheel.SurfaceId == (int)surface, wheel.Name);
             foreach (var wheel in trailer.Wheels)
-                Assert.That(wheel.Contact && wheel.SurfaceId == (int)surface, Is.True, wheel.Name);
+                Assert.IsTrue(wheel.Contact && wheel.SurfaceId == (int)surface, wheel.Name);
             Record(50);
             bool stopped = false;
             for (int step = 51; step <= 2000; step++)
