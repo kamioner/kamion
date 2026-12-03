@@ -1,0 +1,30 @@
+{
+  "schema": "truck-sim-pl/lamp-rows/1",
+  "adr": "docs/adr/0199-kalibracja-zmierzchu-i-nocy.md, docs/adr/0146-putry-andersa-world.md",
+  "frame": "local E,N (m) of region.yaml origin (EPSG:2180 775947, 596223)",
+  "rows": [
+    {
+      "id": "maczka-ground-median",
+      "reason": "B-094: double-arm columns in the grass median of Gen. Maczka, based on the C60-048 measured row and local 0.25 m orthophoto. The feet are read on the grass strip, including one continuation west of C60-048. Arc height and reach use the existing WORKING_VALUE prototype.",
+      "source": "GUGiK 0.25 m orthophoto for bialystok-maczka, C60-048, K69",
+      "confidence": "medium",
+      "verify": "exact pole feet, head height and night light rhythm in the player",
+      "proto": "lamp_double_10m",
+      "suppress_rule_lamps": {
+        "osm_way": [249740777, 249740763, 257357907, 257358866, 257352528],
+        "within_m": 15.0
+      },
+      "deck_snap_m": 0.0,
+      "points_en": [
+        [343.6, -7.6],
+        [303.7, -13.1],
+        [263.9, -18.9],
+        [224.3, -24.6],
+        [185.5, -30.5],
+        [145.6, -36.1],
+        [105.3, -41.9],
+        [65.3, -46.5]
+      ]
+    }
+  ]
+}

@@ -1528,3 +1528,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## B-094 — audyt źródeł
 - ADR 0199 zamyka kalibrację zmierzchu. ADR 0123/0133/0146 opisują osobne odcinki Andersa. Próbki C60-047/048 dają mediany 41,6 i 40,4 m. W kaflu Maczka brak `lamp_rows.json`.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b094-lamps-s25/audit.py` — porównać próbki z osią i gotowymi instancjami.
+
+- Dodano dwa jawne rzędy na C i na Maczka. Pozycje bazują na lokalnych ortofotomapach 0,25 m, a wyłączenia reguły dotyczą wskazanych jezdni głównych.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b094-lamps-s25/qa.py` — przepuścić dane przez etap lamp_rows na kopii instancji w pamięci, sprawdzić obrys jezdni i przygotować offline QA.
