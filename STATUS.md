@@ -1848,3 +1848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano oba PNG, sprawdzono 272 pozycje profilu i porównano sumy kontrolne dowodów po skopiowaniu do `artifacts/codex-b135-s25/` w głównym katalogu. Audyt nie wymaga redo. Po #12 kontrola High clear/overcast w `dw678-08` oraz weryfikacja rzeczywistych limitów pozostają po stronie lidera.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b135-s25` z katalogu integracyjnego, potem kontrola Unity według WYNIKI.md.
+
+## codex-b135fix-s25 · rozpoznanie P3
+
+- Raport B-135 przypina ręcznie tylko eksport Lipowej. Kod nadal czyta współdzielone pliki instancji bez sprawdzenia manifestu. ADR 0173 definiuje normalizację SHA źródeł, a ADR 0279 kontekst pary D-42/D-43.
+- Następny krok. Dodać kontrolę pochodzenia i kompletności, następnie `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dw678_speed_profile.py`.
