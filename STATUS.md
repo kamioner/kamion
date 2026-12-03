@@ -1913,3 +1913,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-193 figuruje w backlogu i raporcie jego utworzenia. HANDOVER, historia Git i raporty nie zawierają wcześniejszego odbioru. ADR 0020, 0150, 0283, 0302 i 0356 opisują ścieżki danych i renderowania.
 - Następny krok. Odczytać tablice nazw z 162 plików `.bytes` wskazanych przez `git ls-files 'game/Assets/_Project/UI/Resources/CabDisplay/Nav/*.bytes'` i porównać je z zestawami glifów.
+
+## codex-b193-s25 · pomiar przed zmianą
+
+- 81 eksportów KNAV i 81 KRTG zawiera 861 różnych niepustych nazw w każdym formacie. Żadna nie wymaga NFC. Oba zestawy glifów pomijają U+0022, U+0027 i U+00FC. Wynik dotyczy czterech nazw.
+- Następny krok. Dodać przygotowanie nazw w istniejącym cache skrótów i pokryć je próbą `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~NavStreetNameTests`.
