@@ -1776,3 +1776,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_b097_cab_ab.py` po dodaniu narzędzia i prób syntetycznych.
 - Krok 2. Dodano pomiar B-097 z lokalnej serializacji banków, eksport pary WAV z jednym wzmocnieniem i trzy próby syntetyczne. Próby 3/3 zielone przez wgpy.cmd.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/audio/b097_cab_ab.py --output-dir artifacts/codex-b097b-loop-s25` z lokalnym `soundfile` w PYTHONPATH.
+- Krok 3. Oba banki zostały odczytane po GUID-ach. Skorygowano odczyt wcięć list Unity. Pierwsze offline PNG obejrzane. Nagranie 1800 obr/min daje YIN 45,45 Hz, z wysoką aperiodycznością 0,55, więc raport rozróżnia kandydata na pół częstotliwości od potwierdzonego alarmu YIN.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests` i osobno cztery bramki GIS.
