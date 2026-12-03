@@ -1496,3 +1496,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano końcowe cztery plansze offline. W modelu jednego spotu High bezpośrednia składowa na stali spada 43,16 → 0 lx, a próbka boku zestawu otrzymuje 14,87 lx. Kontrast albedo łat to +7,52% / −10,06% → +3,07% / −3,07%. Usunięto niewykorzystywany materiał z pierwszego podejścia.
 - Następny krok: `Get-Content artifacts/codex-b087-night-s25/pytest.txt`.
+
+- Końcowy pytest: 91/91 (cztery bramki budżetowe i testy placu), kontrola punktowa po porządkowaniu: 2/2. Dowody i WYNIKI.md w katalogu zadania. Unity i player `UNVERIFIED`, brak redo w tym worktree.
+- Następny krok dla lidera po fali 20: `git log --oneline codex-b087-night-s25`, potem para visual-qa z WYNIKI.md i redo `bialystok-industrial-c` dla materiałów chunków `6_5`, `6_6`.
