@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
+
+## codex-b146-s25 · odtworzenie
+
+- B-146 nadal występuje w bazie `fe71042b3`. W .NET migracja obu starych formatów przeszła, przypadek nowszego schematu zapisał 1 zamiast 9. Raporty s25 potwierdzają tylko wcześniejszą poprawkę ustawień PC i walidację odczytu przypisań.
+- Następny krok. Po zmianie kodeka uruchomić `dotnet test -c Release tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~InputBindingsStoreTests`.
