@@ -1893,3 +1893,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Testy dystrybucji 84/84, GIS 77/77. Syntetyczny ZIP po utracie logu zawiera 3 skróty `Kamion-*.cmd` zamiast 4, w tym 0 zamiast 1 wskazującego pominiętą scenę. Obejrzano PNG przed i po. Zweryfikowano SHA-256 wszystkich 8 plików skopiowanych do wspólnych artefaktów.
 - Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-b169-s25`, następnie odbiór Windows opisany w `artifacts/codex-b169-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b169fix-s25 · odtworzenie recenzji
+
+- `27fdb8adb`, HANDOVER i oba raporty potwierdzają zakres B-169. Na kodzie wyjściowym próby dały 6 oczekiwanych niepowodzeń i 2 zaliczenia. Paker akceptował obcy log, a ponowienie postbuild bez logu usuwało listę scen i rewizję.
+- Następny krok. Sprawdzić ścieżki EXE w planie i wyniku udanego buildu oraz zachować metadane po porównaniu pełnego SHA-256. Potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`.

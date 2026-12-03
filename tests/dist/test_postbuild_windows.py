@@ -126,7 +126,10 @@ def test_only_the_window_launcher_forces_a_screen_mode(tmp_path):
 def test_cli_writes_build_id_and_check(tmp_path, capsys):
     b = make_build(tmp_path)
     log = tmp_path / "build.log"
-    log.write_text(LOG_LINE + "\n", encoding="utf-8")
+    exe = b / "Kamion.exe"
+    log.write_text(LOG_LINE.replace("C:/kamion/artifacts/win/kamion-0.1.0-e28533ca31-regions/Kamion.exe", exe.as_posix())
+                   + f"\nBUILD_RESULT: Succeeded errors=0 warnings=0 size=42 time=1s output={exe}\n",
+                   encoding="utf-8")
     assert pb.main([str(b), "--log", str(log), "--git-sha", SHA]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["regionIds"] == ["bialystok-industrial-c", "dk65-01", "knyszyn", "knyszyn-w"]
@@ -137,6 +140,30 @@ def test_cli_writes_build_id_and_check(tmp_path, capsys):
     capsys.readouterr()
     (b / "Kamion_Data/level0").write_bytes(b"patched")
     assert pb.main([str(b), "--check"]) == 1
+
+
+@pytest.mark.parametrize("final_result", ["missing", "failed", "foreign", "foreign-plan"])
+def test_postbuild_rejects_unconfirmed_last_attempt(tmp_path, final_result, capsys):
+    b = make_build(tmp_path / "output (Win64)")
+    exe = b / "Kamion.exe"
+    foreign_exe = make_build(tmp_path / "other") / "Kamion.exe"
+    scenes = "Assets/_Project/Scenes/Boot.unity"
+    attempt = f"[BUILD] Windows x64 → {exe.as_posix()} (development=False, worldHigh=True) scenes=[{scenes}]\n"
+    success = f"BUILD_RESULT: Succeeded errors=0 warnings=0 size=42 time=1s output={exe}\n"
+    last_result = {
+        "missing": "",
+        "failed": success.replace("Succeeded", "Failed"),
+        "foreign": success.replace(str(exe), str(foreign_exe)),
+        "foreign-plan": success,
+    }[final_result]
+    last_attempt = attempt.replace(exe.as_posix(), foreign_exe.as_posix()) if final_result == "foreign-plan" else attempt
+    log = tmp_path / "build.log"
+    log.write_text(attempt + success + last_attempt + last_result, encoding="utf-8")
+
+    assert pb.main([str(b), "--log", str(log)]) == 2
+    assert capsys.readouterr().err.startswith("ERROR:")
+    assert not (b / pb.BUILD_ID).exists()
+    assert not list(b.glob("Kamion-*.cmd"))
 
 
 def test_missing_data_is_an_error(tmp_path):

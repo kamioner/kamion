@@ -379,30 +379,40 @@ def test_other_scene_launcher_ships_only_when_region_in_build(tmp_path):
     assert "Start-knyszyn-w.cmd" in excluded and "Start-knyszyn-w.cmd" not in shipped
 
 
+def _write_windows_build_log(log: Path, build: Path, scenes: list[str]) -> None:
+    exe = build / "Kamion.exe"
+    log.write_text(f"[BUILD] Windows x64 → {exe.as_posix()} (development=False, worldHigh=True) "
+                   f"scenes=[{', '.join(scenes)}]\n"
+                   f"BUILD_RESULT: Succeeded errors=0 warnings=0 size=42 time=1s output={exe}\n",
+                   encoding="utf-8")
+
+
 def test_region_launcher_build_log_wins(tmp_path):
     # -RegionsAllowMissing: knyszyn-w asked for but not imported -> the build log's scene list is the truth
     log = tmp_path / "build-win.log"
-    log.write_text("[BUILD] Windows x64 → C:/a/Kamion.exe (development=False, worldHigh=True) scenes=["
-                   "Assets/_Project/Core/Scenes/Boot.unity, Assets/_Generated/World/knyszyn/World_knyszyn.unity]\n",
-                   encoding="utf-8")
     b = _with_launchers(make_build(tmp_path, build_json={"version": "0.1.0", "sha": SHA, "regions": "knyszyn,knyszyn-w",
                                                          "log": str(log)}))
+    _write_windows_build_log(log, b, ["Assets/_Project/Core/Scenes/Boot.unity", pw.WORLD_ROOT + "knyszyn/World_knyszyn.unity"])
     shipped, excluded = _plan_names(b)
     assert "Kamion-knyszyn.cmd" in shipped
     assert "Kamion-knyszyn-w.cmd" in excluded
 
 
-def test_package_regions_allow_missing_without_build_log(tmp_path):
+@pytest.mark.parametrize("retry", [False, True])
+def test_package_regions_allow_missing_without_build_log(tmp_path, retry):
     log = tmp_path / "build-win.log"
     scenes = ["Assets/_Project/Core/Scenes/Boot.unity", pw.WORLD_ROOT + "knyszyn/World_knyszyn.unity"]
-    log.write_text(f"[BUILD] Windows x64 -> Kamion.exe (development=False, worldHigh=True) scenes=[{', '.join(scenes)}]\n",
-                   encoding="utf-8")
     meta = {"version": "0.1.0", "sha": SHA, "regions": "knyszyn,knyszyn-w", "log": str(log)}
     b = _with_launchers(make_build(tmp_path, build_json=meta))
+    _write_windows_build_log(log, b, scenes)
     pb = pw.postbuild
     assert pb.main([str(b), "--log", str(log), "--git-sha", SHA]) == 0
     assert pb.read_build_id(b)["scenePaths"] == scenes
     log.unlink()
+    if retry:
+        identity = pb.read_build_id(b)
+        assert pb.main([str(b)]) == 0
+        assert pb.read_build_id(b) == identity
 
     out = tmp_path / "zip"
     assert pw.main([str(b), "--out", str(out)]) == 0
@@ -413,6 +423,35 @@ def test_package_regions_allow_missing_without_build_log(tmp_path):
         assert commands["Kamion-okno.cmd"] == (
             b'@echo off\r\nstart "" "%~dp0Kamion.exe" -screen-fullscreen 0 -screen-width 1600 -screen-height 900 %*\r\n'
         )
+
+
+def test_foreign_successful_log_cannot_supply_scene_launchers(tmp_path):
+    log = tmp_path / "build-win.log"
+    a = make_build(tmp_path / "build-a")
+    b = _with_launchers(make_build(tmp_path / "build-b", build_json={"version": "0.1.0", "sha": SHA, "log": str(log)}))
+    (a / "Kamion_Data/data.unity3d").write_bytes(b"other player")
+    _write_windows_build_log(log, a, [pw.WORLD_ROOT + "knyszyn-w/World_knyszyn-w.unity"])
+
+    shipped, excluded = _plan_names(b)  # legacy fallback must reject the same foreign log
+    assert "Kamion-knyszyn-w.cmd" not in shipped and "Kamion-knyszyn-w.cmd" in excluded
+    pb = pw.postbuild
+    assert pb.main([str(b), "--log", str(log)]) == 2
+    assert not (b / pb.BUILD_ID).exists()
+    log.unlink()
+    assert "Kamion-knyszyn-w.cmd" not in _plan_names(b)[0]
+
+
+def test_postbuild_without_log_discards_scenes_after_data_changes(tmp_path):
+    b = _with_launchers(make_build(tmp_path))
+    _record_scenes(b, pw.WORLD_ROOT + "knyszyn/World_knyszyn.unity")
+    pb = pw.postbuild
+    old = pb.read_build_id(b)
+    (b / "Kamion_Data/data.unity3d").write_bytes(b"changed player")
+    assert pb.main([str(b), "--git-sha", SHA]) == 0
+    new = pb.read_build_id(b)
+    assert new["contentSha256"] != old["contentSha256"]
+    assert "scenePaths" not in new
+    assert "Kamion-knyszyn.cmd" not in _plan_names(b)[0]
 
 
 def test_malformed_recorded_scenes_omit_scene_launchers(tmp_path):
@@ -531,14 +570,13 @@ def _build12_fixture(root, stage, assets):
     scenes = pw._base_scenes() + region_scenes
     root.mkdir()
     log = root / "unity-build.log"
-    log.write_text(f"[BUILD] Windows x64 → C:/player/Kamion.exe (development=False, worldHigh=True) "
-                   f"scenes=[{', '.join(scenes)}]\n", encoding="utf-8")
     stage1_file = REPO / "Data/build_regions.d67-etap1.json"
     stage1_tokens = json.loads(stage1_file.read_text(encoding="utf-8-sig"))["regions"]
     meta = {"version": "0.1.0", "sha": SHA, "log": str(log), "worldHigh": True, "development": False,
             "regions": ",".join(stage1_tokens) if stage == 2 else "",
             "regionsFile": str(REPO / f"Data/build_regions.d67-etap{stage}.json")}
     build = make_build(root, build_json=meta)
+    _write_windows_build_log(log, build, scenes)
     (build / "Kamion_Data/data.unity3d").write_text("\n".join(scenes), encoding="utf-8", newline="\n")
     source, inputs = assets
     snapshot = build / pw.postbuild.ODBL_ASSETS
