@@ -1584,3 +1584,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-027: 255 testów zaliczonych, 1 pominięty, cztery bramki budżetowe zielone. Izolowany eksport D-19 potwierdził oba materiały i 64/32 tris; raport, CSV i obejrzane PNG przekazano w artifacts/codex-b027-signs-s25.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b027-signs-s25`, potem redo bialystok-industrial-c i kontrola PC High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r3-s25 — audyt wejściowy
+
+- Migawka lokalnego `main` `3f82eb7df`. Historia potwierdza 13 scaleń z listy, B-063 w toku według HANDOVER. B-077 r2 ma raport PASS na osobnej gałęzi.
+- Następny krok: `git log main --first-parent --oneline d86c8d7b9..3f82eb7df` oraz porównanie WYNIKI.md z wierszami backlogu i stanem kolejki #12.
