@@ -15,7 +15,7 @@ var dusk = Load("Dusk");
 var night = Load("Night");
 float summerHour = RegionalDuskHour("knyszyn-w");
 
-// Fixed QA: repeat each calculation after arbitrary wall time, in a different preset order.
+// Fixed QA: repeat each calculation in reverse order, using only the fixed inputs.
 var qa = new[] { clear, overcast, dusk, dusk with { Id = "Dusk_knyszyn-w", Hour = summerHour }, night };
 var expectedBase = new[] { .4f, .4f, .4f, .05f, .05f };
 var expectedEffective = new[] { 0f, 0f, .4f, .05f, .05f };
@@ -36,12 +36,14 @@ const int hour = 3600, minute = 60;
 const int presetSwitch = 6 * hour, pauseStart = 7 * hour, pauseLength = 10 * minute;
 int start = (int)Math.Round(clear.Hour * 60);
 var baseline = new GameClock();
+int baselineAtPause = -1;
 using var trace = File.CreateText(Path.Combine(args[0], "timeline.csv"));
-trace.WriteLine("event,wall_s,sim_s,cab_before_min,office_before_hour,base_before,effective_before,cab_contract_min,office_contract_hour,base_contract,effective_contract,sun_contract_deg,preset_before,weather_contract");
+trace.WriteLine("event,wall_s,sim_s,cab_before_min,office_before_hour,base_before,effective_before,cab_contract_min,office_contract_hour,base_contract,effective_contract,sun_contract_deg,preset");
 for (int wall = 0; wall <= 12 * hour + pauseLength + minute; wall++)
 {
     int sim = wall - Math.Clamp(wall - pauseStart, 0, pauseLength);
-    int dt = wall > pauseStart && wall <= pauseStart + pauseLength || wall == 0 ? 0 : 1;
+    bool paused = wall > pauseStart && wall <= pauseStart + pauseLength;
+    int dt = paused || wall == 0 ? 0 : 1;
     var preset = wall < presetSwitch ? clear : dusk;
     // Runtime has no such switch in the normal driving UI. Inject it as a SetPreset call between samples.
     int currentCab = baseline.Advance(dt, SolarClock.LocalMinutes(preset.Elevation, preset.Azimuth));
@@ -66,10 +68,15 @@ for (int wall = 0; wall <= 12 * hour + pauseLength + minute; wall++)
     {
         case "work": Near(label, sharedMinute, 960); Near(label, NightWindows.OfficeShareAtHour(sharedHour), .4); break;
         case "17:00": Near(label, sharedMinute, 1020); Near(label, targetShare, 0); break;
+        case "before_switch": Near(label, sharedMinute, 1080 - 1.0 / 60); break;
         case "switch":
             Near(label, currentCab, 1220); Near(label, currentShare, .4);
             Near(label, sharedMinute, 1080); Near(label, targetShare, .125); break;
-        case "pause_start": case "pause_end":
+        case "pause_start":
+            baselineAtPause = currentCab;
+            Near(label, sharedMinute, 1140); Near(label, targetShare, .1); break;
+        case "pause_end":
+            Near(label, currentCab, baselineAtPause);
             Near(label, sharedMinute, 1140); Near(label, targetShare, .1); break;
         case "resume": Near(label, sharedMinute, 1140 + 1.0 / 60); break;
         case "19:30": Near(label, sharedMinute, 1170); Near(label, targetShare, .05); break;
@@ -79,7 +86,7 @@ for (int wall = 0; wall <= 12 * hour + pauseLength + minute; wall++)
     }
     if (wall % minute == 0 || label != null)
         trace.WriteLine($"{label},{wall},{sim},{currentCab},{preset.Hour:F6},{NightWindows.OfficeShareAtHour(preset.Hour):F6},{currentShare:F6}," +
-            $"{sharedMinute:F6},{sharedHour:F6},{NightWindows.OfficeShareAtHour(sharedHour):F6},{targetShare:F6},{elevation:F6},{preset.Id},{(wall < presetSwitch ? "clear" : "overcast")}");
+            $"{sharedMinute:F6},{sharedHour:F6},{NightWindows.OfficeShareAtHour(sharedHour):F6},{targetShare:F6},{elevation:F6},{preset.Id}");
 }
 Console.WriteLine("PASS: fixed QA and long-drive assertions (switch, pause, evening and midnight).");
 

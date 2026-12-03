@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba porównuje źródłowe `GameClock`, `SolarClock` i krzywe `NightWindows` z proponowanym wspólnym zegarem. Start od clear, zmiana na dusk po 6 h symulacji, pauza 10 min, przejście przez północ. Asercje QA i osi czasu przeszły. Testy GIS 77/77.
 - Następny krok. `git diff --check` po spisaniu kontraktu i obejrzeniu `artifacts/codex-b184-s25/{before,contract}.png`.
+
+## codex-b184-s25 · kontrakt i odbiór
+
+- Kontrakt długiej jazdy i stałego QA w `docs/owner/B184-DLUGA-JAZDA.md`. W przebiegu bieżącym zmiana presetu przesuwa kabinę 19:26 → 20:20. Po północy udział okien biurowych w próbie wynosi 40% w bieżącym kodzie i 5% w kontrakcie. Obejrzano oba wykresy i archiwalne pary High clear/overcast. .NET PASS, GIS 77/77.
+- Następny krok lidera po publikacji #12. `git diff 81cee5d41^..codex-b184-s25 -- docs/owner/B184-DLUGA-JAZDA.md tools/clock-runner STATUS.md`. Sprawdzić stałe presety i przy wdrożeniu powtórzyć ślad sesji według `artifacts/codex-b184-s25/WYNIKI.md`. Kafle do odświeżenia: brak.

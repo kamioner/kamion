@@ -30,6 +30,8 @@ def main():
         cuts = [0] + [i for i in range(1, len(cab)) if cab[i] < cab[i - 1] - 12] + [len(cab)]
         for start, end in zip(cuts, cuts[1:]):
             clock.plot(wall[start:end], cab[start:end], color="#145b85", lw=2, label=first if start == 0 else None)
+            if start != 0:
+                clock.scatter(wall[start], cab[start], color="#145b85", s=18, zorder=3)
         if second:
             clock.step(wall, [float(row["office_before_hour"]) for row in rows], where="post",
                        color="#905602", ls="--", label=second)
@@ -41,7 +43,7 @@ def main():
                      ls="--", label="Udział bazowy wg godziny")
         windows.plot(wall, [100 * float(row[f"effective_{mode}"]) for row in rows], color="#25624b",
                      lw=2, label="Udział po uwzględnieniu słońca")
-        windows.set(xlabel="Czas od startu próby [h]", ylabel="Okna biurowe [%]", ylim=(-2, 49), xlim=(0, 12.3))
+        windows.set(xlabel="Czas od startu próby [h]", ylabel="Okna biurowe [%]", ylim=(-2, 56), xlim=(0, 12.3))
         windows.legend(loc="upper right", frameon=False)
         for axis in (clock, windows):
             axis.axvline(events["switch"], color="#676767", ls=":")
