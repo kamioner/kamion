@@ -1770,8 +1770,11 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Konflikty obu g3_poses.json rozwiązano przez eksport ADR 0246 z SBS z main i danych P1B z B-007. Zachowano obie historie STATUS.md. Wynik: 22 G3-A, 20 G3-B i 4 P1B.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gate3 tests/gis/test_sbs_gate3.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 
+- Pytest z dodatkową próbą przejezdności: 270 zaliczonych, 6 pominiętych, 1 porażka na wyjeździe Bieżeństwa (−0,45 m przy wymaganym wyniku poniżej −0,50 m). Cztery zestawy budżetowe zaliczone. Różnice względem scalonego main obejmują tylko zakres B-007 i STATUS.md.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gate3 tests/gis/test_sbs_gate3.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
 - Pytest kamer i budżetów: 257 zaliczonych, 6 pominiętych prób POSIX. Współdzielony test NUnit oczekiwał 42 póz (16/17). Zachowano kontrole 42 póz SBS i dodano asercje dla 4 końcowych wpisów P1B.
 - Następny krok: `dotnet test tests/g3poses/G3PoseTests.csproj --no-restore`.
 
-- Pytest z dodatkową próbą przejezdności: 270 zaliczonych, 6 pominiętych, 1 porażka na wyjeździe Bieżeństwa (−0,45 m przy wymaganym wyniku poniżej −0,50 m). Cztery zestawy budżetowe zaliczone. Różnice względem scalonego main obejmują tylko zakres B-007 i STATUS.md.
-- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gate3 tests/gis/test_sbs_gate3.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- NUnit 17/17. Oba eksporty są bajtowo identyczne. Obejrzano archiwalne plansze High z Blendera, clear i overcast. Bieżące odbiory Unity i playera zostają u lidera.
+- Następny krok dla lidera: `git merge --no-ff codex-b007b-merge-s25`, potem odbiór High według `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b007b-merge-s25/WYNIKI.md`.
