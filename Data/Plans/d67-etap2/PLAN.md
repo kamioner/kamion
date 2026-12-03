@@ -12,7 +12,7 @@ Meta leży wewnątrz dw678-13, w punkcie (757689,82; 581964,23). Oś kończy si�
 
 ## Dane przed pierwszą falą
 
-[arkusze.csv](arkusze.csv) obejmuje 27 godeł dla każdego produktu, z marginesem 32 m (WORKING_VALUE). Wszystkie 100 przypisań arkuszy do kafli ma status LOKALNIE. [pokrycie.csv](pokrycie.csv) podaje 100,00% powierzchni bboxu dla NMT i ORTO na każdym z 13 kafli, według prostokątów lokalnych rastrów. Sprawdzenie pikseli NoData pozostaje do odbioru.
+[arkusze.csv](arkusze.csv) obejmuje 27 godeł dla każdego produktu, z marginesem 32 m (WORKING_VALUE). Wszystkie 100 przypisań arkuszy do kafli ma status LOKALNIE. [pokrycie.csv](pokrycie.csv) podaje 100,00% powierzchni bboxu dla NMT i ORTO na każdym z 13 kafli, według prostokątów lokalnych rastrów. Audyt ORTO z przypiętych plików GUGiK potwierdził 0 braków w 872 415 232 pikselach rdzeni na siatce 0,25 m. [Pokrycie masek ORTO](pokrycie-masek-orto.csv)
 
 [paczki-powiatowe.csv](paczki-powiatowe.csv) obejmuje także far-field ±4200 m. BDOT10k, LoD1 2024 i LoD2 2017 dla 2002, 2013 i 2061 są lokalne. Wszystkie dziewięć archiwów przeszło kontrolę SHA-256 i CRC. Zweryfikować aktualność brył w otoczeniu nowych zakładów.
 
