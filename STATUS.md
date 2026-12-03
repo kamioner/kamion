@@ -1923,3 +1923,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport obejmuje 17 gałęzi, 4 P2 i 2 P3. Sprawdzono 6 GUID, odtworzono próby .NET i PowerShell, testy pakera B-170/B-172/B-173 8/5/8. Obejrzano plansze przed/po i archiwalny High clear oraz overcast.
 - Następny krok. `git diff --check d5f51eee7..HEAD` i kopia plików recenzji do wspólnego katalogu artifacts/codex-review-held3-s25 z porównaniem SHA-256.
+
+## codex-review-held3-s25 · przekazanie
+
+- Skopiowano 20 plików recenzji do wspólnego katalogu zadania, zweryfikowano SHA-256 i lokalne odsyłacze w WYNIKI.md. Kod gry oraz dane świata bez zmian. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git show codex-review-held3-s25:artifacts/codex-review-held3-s25/WYNIKI.md` i rozpatrzenie P2 przed integracją, następnie odbiór Win64 oraz High clear/overcast według raportu.
