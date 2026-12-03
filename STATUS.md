@@ -1686,3 +1686,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-truck-merge-s25
 - Scalono lokalny main 31ed416e7. Zachowano oba wpisy STATUS i wszystkie kolumny telemetrii w uzgodnionej kolejności.
 - Następny krok: `dotnet test -c Release tools/physics-runner/PhysicsRunner.sln`.
+
+- Po scaleniu: xUnit 336/340, odtworzono cztery bramki znane z B-078. CSV i logi w artifacts/codex-truck-merge-s25/before.
+- Następny krok: `dotnet build -c Release tools/physics-runner/Runner`, następnie trzy scenariusze launch dla obu mas.
