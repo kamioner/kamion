@@ -1933,3 +1933,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Anulowanie Backspace na karcie Pad przepuszcza próbkę klawiatury. Runner 9/9. K przechodzi ze stanu wciśniętego do zwolnionego, z jednym anulowaniem, zerem zapisów i przywróconą mapą. Dodano próbę EditMode na `KeyboardState`, jej wykonanie czeka na lidera.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b189fix-s25 · odbiór offline
+
+- Runner .NET 7/9 → 9/9 i GIS 77/77. Obejrzano PNG pomiarów oraz archiwalne kadry DrivingLab High clear i overcast. Dowody i instrukcja odbioru w `artifacts/codex-b189fix-s25/WYNIKI.md`. Świeże kadry i próba Unity pozostają `UNVERIFIED`. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff e931d65c4..codex-b189fix-s25`, następnie odbiór EditMode i Win64 zgodnie z raportem.
