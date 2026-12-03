@@ -1927,3 +1927,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b205-s25
 - Krok 1. Audyt B-205 w backlogu, ADR 0281, HANDOVER i raportach. ADR nadal ma status Proposed, mimo scalenia #155 w `bbfe256a0`. Raport #160 dowodzi pomiaru prototypu K3b, a HANDOVER podaje decyzję warunkową.
 - Następny krok: `git log --oneline -G 'clip_by_rect|cut_of|static_u|ray.intersection' -- tools/worldgen/streetscape/plots.py`
+- Krok 2. Zaktualizowano ADR 0281 i oba wiersze B-205. W migawce `e02541328` obecne K3a, OBS/HIT/CUT mają dotychczasowe ścieżki. Obejrzano archiwalne PNG A/B prototypu dla pięciu działek Kleeberga.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/worldgen/tests/test_compare_plots.py`

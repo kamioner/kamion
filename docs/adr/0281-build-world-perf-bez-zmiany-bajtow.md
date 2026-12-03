@@ -1,8 +1,9 @@
 # ADR 0281 — Przyspieszenie `build_world` bez zmiany bajtów wyjścia (K1a, K1b, K1c, K2, K3a, K4a, K4b, K5)
 
-Status: Proposed (agent geo-worldgen, chmura D r7, zadanie D26, gałąź `worldgen-perf2-0281`), 2026-11-16. Do scalenia
-przez lidera. Powiązane: `docs/reports/WORLDGEN-PERF-2026-11-16.md` (D22, PR #149: pomiar i propozycje K1–K5),
-ADR 0173 (determinizm między buildami), `tools/worldgen/qa/profile_build_world.py`, `tools/worldgen/qa/compare_world.py`.
+Status: Accepted — PR #155 scalony 2026-11-16 w `bbfe256a0` (D26, `worldgen-perf2-0281`). Potwierdzenie scalenia
+w [HANDOVER](../../HANDOVER.md), wpis z 16.11 o 14:4x. Powiązane: [raport D22](../reports/WORLDGEN-PERF-2026-11-16.md)
+(PR #149, pomiar i propozycje K1–K5), [ADR 0173](0173-world-determinism-between-builds.md),
+`tools/worldgen/qa/profile_build_world.py`, `tools/worldgen/qa/compare_world.py` oraz [dalsze decyzje o K3b](#dalsze-decyzje-o-k3b).
 
 ## Kontekst
 `build_world` kafla C trwa u lidera 7,8–9,8 min, w chmurze 13–15 min (raport D22 §2–3). Raport wskazał pięć kosztów
@@ -27,6 +28,12 @@ dowód identyczności wyjścia się da, i zapisuje, dlaczego reszta nie weszła.
 Testy równoważności: `tools/worldgen/tests/test_perf_0281.py` (każda zmiana osobno: referencja = stary kod/formuła).
 
 ## Dowód — ten sam wejściowy kafel przed/po
+
+To historyczny pomiar chmurowy dla PR #155. Obejmuje jeden kafel na syntetycznym NMT, z pominięciem dalekiego
+planu i z nieodświeżonymi landmarkami (`STALE`, warunki [raportu D22](../reports/WORLDGEN-PERF-2026-11-16.md)).
+Identyczność SHA-256 dotyczy zestawu wyjściowego tych przebiegów. Czasy na komputerze lidera są szacunkiem
+(`ESTIMATED`). Dla tego porównania pełny przebieg na rzeczywistym NMT z dalekim planem i aktualnymi landmarkami
+pozostaje `UNVERIFIED`.
 
 Wejście: kafel `bialystok-industrial-c`, syntetyczny NMT `flat` (bez `Data/raw`, bez LFS; jak w raporcie D22),
 far field pominięty. Komenda (oba worktree, wyjście do scratchpad, po każdym biegu `git checkout -- generated landmarks`
@@ -84,7 +91,7 @@ git checkout -- Data/Regions/bialystok-industrial-c/generated art-source/world/l
 Ten sam bieg na main i na gałęzi + `uv run --project tools/worldgen python tools/worldgen/qa/compare_world.py <main>/world <gałąź>/world`
 (oczekiwane: brak różnic) albo zwykła przebudowa world3 (wynik ma być ten sam co bez tego ADR).
 
-## Czego nie wdrożono i dlaczego
+## Pozycje pominięte w PR #155
 - **K1e (jedno `pipeline.build` zamiast dwóch, ponowne użycie sieci z pass 1).** Zysk ok. 30 s chmury (pass 2:
   `assign_sides` ×2 + `build_junctions` + plan dróg rowerowych). Wymaga `deepcopy` sieci i skrzyżowań przed profilami;
   identyczność zależy od braku porównań po tożsamości obiektów i ukrytych mutacji w całym łańcuchu (także rondo
@@ -97,12 +104,32 @@ Ten sam bieg na main i na gałęzi + `uv run --project tools/worldgen python too
   `rect.intersection(obs).area` (remisy, próg 1e-3) i tnie działkę `difference(obs.buffer(0.01)).simplify(0.3)`;
   `simplify` zależy od punktu startowego pierścienia, a pola od kolejności sumowania — wielokąt `obs` złożony z mniejszej
   liczby części daje te same krawędzie, ale inne pierścienie. Identyczności nie da się wykazać → zgodnie ze zleceniem
-  pominięte; zalecane jako osobne zadanie z akceptacją lidera i oględzinami (kamery z działkami, `compare_world.py`).
+  pominięte w #155. Analizę i warunki odbioru zapisano w sekcji [Dalsze decyzje o K3b](#dalsze-decyzje-o-k3b).
   Na C plan działek to po tej zmianie 26 % czasu builda (największy etap); na kleeberga było 63 %.
 - **Determinizm:** `tools/worldgen/tests/test_determinism_0173.py::test_vegetation_local_edit_stays_local` pada na
   main tak samo jak na gałęzi (`1160 > 200 and 1437 < 1160`, plik i `vegetation.py` niezmienione) — błąd istniejący, nie
   maskowany; pozostałe 4 testy tego pliku zielone. Na aktualnym main (`518a4e419`, test poprawiony w main) po scaleniu
   z tą gałęzią: 6/6 zielone.
+
+## Dalsze decyzje o K3b
+
+1. PR #160 (`09020071d`, 16.11.2026) dostarczył analizę D34, prototyp OBS, HIT i CUT oraz `compare_plots.py`.
+   Na syntetycznym NMT bez dalekiego planu prototyp zachował 228/228 plików kafla C. Na Kleeberga różniło
+   się 19 z 219 plików. Zmiany obrysu powyżej błędu numerycznego dotyczyły wewnętrznych pierścieni pięciu
+   działek, do 0,35 m. To osobne porównanie od próby 319 plików w #155.
+   [Raport D34, §3–4 i §10](../reports/WORLDGEN-K3B-2026-11-16.md) ·
+   [Różnice pełnego eksportu Kleeberga](../reports/k3b/kleeberga_full_build_diff.txt).
+2. Lider dopuścił wdrożenie w world3 warunkowo. Kafel C na rzeczywistym NMT miał zachować tożsamość
+   bajtową. Na Kleeberga porównanie miało zachować bramy, furtki, dojazdy i liczby odcinków płotów, a różnice
+   ograniczyć do działek z dziurami w granicy 0,35 m i powiązanych z nimi części kafla. W razie niespełnienia
+   warunku decyzja dopuszczała samo HIT. [HANDOVER, 16.11 o 16:2x](../../HANDOVER.md) ·
+   [Raport D34, §7](../reports/WORLDGEN-K3B-2026-11-16.md#7-rekomendacja-dla-lidera-wdrożyć-z-warunkiem).
+3. Audyt B-205 w migawce `e02541328` potwierdził obecność K3a i dotychczasowe ścieżki we wszystkich trzech
+   miejscach K3b. `plan()` przecina promień z pełnym `roads_poly` (HIT) oraz sumuje `static + others + laid`
+   dla każdej grupy (OBS). `region_plan()` przekazuje wspólne `cut` do `layout()` także w ponownym
+   rozmieszczaniu bram (CUT). Integracja world3 (`caf719ba7`) nie zmieniła tego pliku względem pierwszego
+   rodzica. Odbiór K3b na rzeczywistym NMT pozostaje `UNVERIFIED`.
+   [Kod planowania działek](../../tools/worldgen/streetscape/plots.py) · [Diff prototypu](../reports/k3b/k3b_prototype.diff).
 
 ## Konsekwencje
 - Wynik `build_world` bajtowo ten sam na C (wyżej) — przebudowa world3 u lidera nie zmienia kafli z powodu tego ADR.
