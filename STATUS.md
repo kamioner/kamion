@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-162 jest otwarte. Panel zapisuje proponowany tryb przy „Zastosuj”, a „Zachowaj” tylko zamyka dialog. HANDOVER i wcześniejsze raporty opisują odporność odczytu pliku i układ panelu.
 - Następny krok. `dotnet run --project tools/pc-settings-runner/PcSettingsRunner.csproj -- before artifacts/codex-b162-s25` — odtworzyć zapis propozycji po przerwaniu procesu .NET.
+
+## codex-b162-s25 · odtworzenie offline
+
+- Faktyczny proces .NET przerwano w podglądzie. Ponowny start odtworzył niepotwierdzone 1280×720 bez ramki zamiast zapisanego wcześniej 1600×900 w oknie. Ustawienia 75 FPS, HUD 1,2 i głośność 0,6 przetrwały restart.
+- Następny krok. `git diff -- game/Assets/_Project/UI/Settings` — sprawdzić zmiany zapisu przy „Zastosuj”, „Zachowaj” i „Przywróć”.
