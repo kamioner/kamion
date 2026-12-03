@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery przebiegi z kodu runtime przeszły. Na drugim rebase waga została na 0,5, podmiana fazy odbyła się przy 0, a cel osiągnął 1. Próby objęły pauzę w obu połowach drugiego zaniku.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b182-s25 · bramki i wykres
+
+- GIS 77/77. Obejrzano wykres czterech przejść i archiwalne PNG High clear/overcast z ADR 0332. Wpis i kolejka B-182 oznaczone jako odebrane offline.
+- Następny krok. `Get-Content artifacts/codex-b182-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować dowody do współdzielonego katalogu zadania i zweryfikować SHA-256.
