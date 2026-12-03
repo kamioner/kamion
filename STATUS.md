@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano odsyłacz w §1.4 i instrukcję w §2.7: pełna mapa, wybór celu, warunki widoczności i reakcja na przerwany przewóz. Dostępność w #12 oznaczono jako `UNVERIFIED`.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz próba syntetyczna .NET.
+
+## codex-b159-s25 · odbiór offline
+
+- Własna próba .NET 16/16, runner nawigacji 144/144, GIS 77/77. Katalog ma 13 deklaracji i 0 zatwierdzonych. Syntetyczna oferta pojawia się po 2 odcinkach, a po przekroczeniu limitu kolejny plan kończy się `NoPath`. Sprawdzono 5 etykiet i obejrzano rendery instrukcji przed i po.
+- Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-b159-s25 -- docs/owner/JAK-GRAC-PC.md STATUS.md`. Plan odbioru Unity i dowody są w `artifacts/codex-b159-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
