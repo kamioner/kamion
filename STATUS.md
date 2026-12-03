@@ -1656,3 +1656,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: ADR 0134/0201b oraz drive-feel-s24 nie zawierają pełnej telemetrii B-078 po decyzji B-070. W bazie 2f20369dc limit to 4, w 9dc1d8e89 na gałęzi właściciela to 2/4000 Nm. Aneks B-070 już wskazuje cztery regresje i pomiary energii sprzęgła.
 - Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --max-launch-gear 2 --only launch_flat_comb --out artifacts/codex-b078-amt-s25/after/full` po dodaniu opcji diagnostycznej.
+
+- Runner otrzymał opcję `--max-launch-gear` do porównania na prywatnych definicjach, z zapisem parametru w podsumowaniu i bez możliwości nadpisania goldenów w tym trybie.
+- Następny krok: `dotnet build -c Release tools/physics-runner/PhysicsRunner.sln`, następnie uruchomić scenariusze z limitem 4 i 2.

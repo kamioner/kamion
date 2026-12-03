@@ -16,6 +16,7 @@ namespace PhysicsRunner
     ///   --only &lt;id|baseId&gt;   run one scenario (all variants when a base id is given)
     ///   --out &lt;dir&gt;          output folder
     ///   --scenarios &lt;dir&gt;    scenario folder (default tests/physics/scenarios)
+    ///   --max-launch-gear &lt;n&gt;  override the TRAKT AMT start-gear limit for an A/B run
     ///   --no-multi           skip the multi-run checks (repeatability, dt / substep sweeps)
     ///   --update-golden      rewrite tests/golden/*.csv from this run (then review the diff!)
     ///   --bench              cost per step of the full 40 t combination (no CSV)
@@ -33,6 +34,7 @@ namespace PhysicsRunner
             bool multi = true, updateGolden = false, bench = false, robustness = false;
             bool noCouplingContact = false, elasticLanding = false;
             double? contactHz = null, contactZeta = null;
+            int? maxLaunchGear = null;
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--only" && i + 1 < args.Length) only = args[++i];
@@ -42,6 +44,15 @@ namespace PhysicsRunner
                 else if (args[i] == "--update-golden") updateGolden = true;
                 else if (args[i] == "--bench") bench = true;
                 else if (args[i] == "--robustness") robustness = true;
+                else if (args[i] == "--max-launch-gear")
+                {
+                    if (i + 1 == args.Length || !int.TryParse(args[++i], out int gear) || gear < 1)
+                    {
+                        Console.Error.WriteLine("--max-launch-gear requires a positive integer.");
+                        return 2;
+                    }
+                    maxLaunchGear = gear;
+                }
                 // ADR 0165: chassis-ground contact spring-damper sweep (defaults are the WORKING_VALUEs in BodyGroundContact).
                 else if (args[i] == "--body-hz" && i + 1 < args.Length) BodyGroundContact.DefaultHertz = double.Parse(args[++i], CultureInfo.InvariantCulture);
                 else if (args[i] == "--body-zeta" && i + 1 < args.Length) BodyGroundContact.DefaultDampingRatio = double.Parse(args[++i], CultureInfo.InvariantCulture);
@@ -53,11 +64,23 @@ namespace PhysicsRunner
                 else if (args[i] == "--elastic-landing") elasticLanding = true;
             }
 
+            const string amtId = "amt12_od_class";
+            if (maxLaunchGear.HasValue)
+            {
+                var gearbox = DefinitionSet.LoadDirectory(RepoPaths.DefinitionsDir).Gearboxes[amtId];
+                if (maxLaunchGear.Value > gearbox.ForwardGearCount || updateGolden)
+                {
+                    Console.Error.WriteLine("--max-launch-gear must name a forward gear and cannot be used with --update-golden.");
+                    return 2;
+                }
+            }
+
             DefinitionSet LoadRunDefinitions()
             {
-                if (!noCouplingContact && !elasticLanding && !contactHz.HasValue && !contactZeta.HasValue) return null;
+                if (!noCouplingContact && !elasticLanding && !contactHz.HasValue && !contactZeta.HasValue && !maxLaunchGear.HasValue) return null;
                 // ScenarioRunner uses a private set per run. Its shared reference definitions are read-only.
                 var defs = DefinitionSet.LoadDirectory(RepoPaths.DefinitionsDir);
+                if (maxLaunchGear.HasValue) defs.Gearboxes[amtId].maxLaunchGear = maxLaunchGear.Value;
                 foreach (var d in defs.Vehicles.Values)
                 {
                     if (contactHz.HasValue) d.fifthWheel.contactFrequencyHz = contactHz.Value;
@@ -106,6 +129,11 @@ namespace PhysicsRunner
             var md = new StringBuilder();
             md.AppendLine($"# Physics validation run {DateTime.Now:yyyy-MM-dd HH:mm}  (commit {commit})");
             md.AppendLine();
+            if (maxLaunchGear.HasValue)
+            {
+                md.AppendLine($"Diagnostic override: {amtId}.maxLaunchGear = {maxLaunchGear.Value}");
+                md.AppendLine();
+            }
             md.AppendLine("| scenario | metric | value | min | max | status | source |");
             md.AppendLine("|---|---|---|---|---|---|---|");
             int failed = 0, run = 0, checks = 0;
@@ -132,7 +160,7 @@ namespace PhysicsRunner
                 }
             }
 
-            if (only == null && multi && scenDir == RepoPaths.ScenariosDir)
+            if (only == null && multi && scenDir == RepoPaths.ScenariosDir && !maxLaunchGear.HasValue)
             {
                 md.AppendLine();
                 md.AppendLine("## Multi-run checks");
