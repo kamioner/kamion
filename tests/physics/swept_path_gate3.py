@@ -22,11 +22,13 @@ Writes <out>/swept_<seg>_<variant>.csv (runner), <out>/plot_<ring>_<variant>.png
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
 import subprocess
 import sys
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
@@ -94,8 +96,8 @@ def dotnet() -> list[str]:
 
 
 # ------------------------------------------------------------------------------------------------ route / speed
-def route_line(s0, s1, step=1.0):
-    r = json.loads(ROUTE.read_text(encoding="utf-8"))
+def route_line(s0, s1, step=1.0, *, route=None):
+    r = json.loads(ROUTE.read_text(encoding="utf-8")) if route is None else route
     P = np.asarray(r["points_en"], float)
     ms = np.asarray(r["maxspeed_kmh"], float)
     d = np.hypot(*np.diff(P, axis=0).T)
@@ -203,17 +205,78 @@ WORLD = _first(REPO / "Data" / "raw" / "derived" / REGION / "world" / "chunk_0_0
                MAIN / "Data" / "raw" / "derived" / REGION / "world" / "chunk_0_0.glb").parent
 PROPS = _first(REPO / "art-source" / "world" / "props" / "street_props.glb",
                MAIN / "art-source" / "world" / "props" / "street_props.glb")
+PROPS_REL = Path("art-source/world/props/street_props.glb")
 
 
-def surface_raster(lo, hi):
-    world = WORLD
+class SnapshotMismatch(ValueError):
+    def __init__(self, record):
+        self.record = record
+        super().__init__(f"{record['path']}: SHA-256 {record['sha256']} (expected {record['expected_sha256']})")
+
+
+@dataclass(frozen=True)
+class SnapshotFile:
+    path: Path
+    expected: str
+    git_text: bool = False
+
+    def read(self):
+        try:
+            data = self.path.read_bytes()
+        except FileNotFoundError:
+            data = None
+        sha = None if data is None else hashlib.sha256(data).hexdigest()
+        record = {"path": str(self.path), "sha256": sha, "expected_sha256": self.expected}
+        comparable = sha
+        if self.git_text and data is not None and sha != self.expected:
+            comparable = hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+        if comparable != self.expected:
+            raise SnapshotMismatch(record)
+        return data, record
+
+
+def snapshot_inputs(revision, input_root, world, props):
+    """Resolve the route, surface and object hashes from one Git revision."""
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(REPO), *args])
+
+    revision = git("rev-parse", "--verify", "--end-of-options", f"{revision}^{{commit}}").decode().strip()
+    rel = REGION_DIR.relative_to(REPO)
+
+    def blob(path):
+        return git("show", f"{revision}:{path.as_posix()}")
+
+    route, segments = [
+        SnapshotFile(input_root / path, hashlib.sha256(blob(path)).hexdigest(), git_text=True)
+        for path in (rel / "route_start.json", rel / "gate3_segment.json")
+    ]
+    manifest_path = rel / "generated/world_manifest.json"
+    manifest = blob(manifest_path)
+    chunks = json.loads(manifest)["chunks"]
+    if not chunks:
+        raise ValueError(f"{revision}:{manifest_path.as_posix()} has no chunks")
+    meshes = [SnapshotFile(world / Path(chunk["file"]).name, chunk["sha256"]) for chunk in chunks]
+    instances = [
+        SnapshotFile(world / Path(entry["file"]).name, entry["sha256"])
+        for chunk in chunks if (entry := chunk.get("instances"))
+    ]
+    props_blob = blob(PROPS_REL)
+    if props_blob.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
+        props_sha = next(line.removeprefix(b"oid sha256:").decode()
+                         for line in props_blob.splitlines() if line.startswith(b"oid sha256:"))
+    else:
+        props_sha = hashlib.sha256(props_blob).hexdigest()
+    report = {"revision": revision, "manifest": {"path": f"{revision}:{manifest_path.as_posix()}",
+              "sha256": hashlib.sha256(manifest).hexdigest()}}
+    return report, route, segments, meshes, instances, SnapshotFile(props, props_sha)
+
+
+def surface_raster(lo, hi, meshes):
     nx, ny = int(math.ceil((hi[0] - lo[0]) / RES)), int(math.ceil((hi[1] - lo[1]) / RES))
     cat = np.zeros((ny, nx), np.uint8)
     zb = np.full((ny, nx), -1e9)
-    for f in sorted(world.glob("chunk_*_*.glb")):
-        if f.name.endswith(".low.glb"):
-            continue
-        doc, data, binoff = RC.read_glb(f)
+    for mesh in sorted(meshes, key=lambda item: item.path):
+        doc, data, binoff = RC.decode_glb(mesh.read()[0])
         for node in ("road", "paved"):
             for mat, T in RC.node_triangles(doc, data, binoff, node).items():
                 if mat in CARRIAGEWAY:
@@ -230,7 +293,7 @@ def surface_raster(lo, hi):
                       (T[:, :, 1].max(1) >= lo[1]) & (T[:, :, 1].min(1) <= hi[1])
                 for tri in T[sel]:
                     _raster_tri(tri, c, cat, zb, lo, nx, ny)
-    return cat, world, zb
+    return cat, zb
 
 
 def _raster_tri(tri, c, cat, zb, lo, nx, ny):
@@ -260,15 +323,15 @@ def _raster_tri(tri, c, cat, zb, lo, nx, ny):
 OVERHEAD_M = 4.5     # a prop standing this far above the road surface under it is on a deck overhead (vehicle 4.0 m)
 
 
-def props_near(world, lo, hi, zb=None, skipped=None):
+def props_near(instances, props_file, lo, hi, zb=None, skipped=None):
     """Prop collider footprints in the window. ADR 0123: with `zb` (top z of the road / paved surfaces per raster
     cell, bridge decks are another node) a prop whose base stands more than OVERHEAD_M above the road surface under
     it is on a viaduct overhead (lamps on the Andersa decks above Rondo Biezenstwa, 5.9 m over the ring) and is not
     an obstacle of the road below - the analysis is 2-D and read them as posts on the truck apron."""
-    boxes = RC.prop_boxes(PROPS)
+    boxes = RC.prop_boxes(props_file.path, verified_data=props_file.read()[0])
     out = []
-    for f in sorted(world.glob("instances_*_*.json")):
-        for it in json.loads(f.read_text(encoding="utf-8"))["instances"]:
+    for instance in sorted(instances, key=lambda item: item.path):
+        for it in json.loads(instance.read()[0])["instances"]:
             b = boxes.get(it["p"])
             if b is None or not (lo[0] <= it["e"] <= hi[0] and lo[1] <= it["n"] <= hi[1]):
                 continue
@@ -335,13 +398,17 @@ def pts(frame, z, x):
 
 
 # ------------------------------------------------------------------------------------------------ analysis
-def analyse(P, cat, lo, props, ss_win, Q, ss):
-    tract, trail, kp_err, dirn = frames(P)
+def surface_distances(cat):
     ok = (cat == CAT["carriageway"]) | (cat == CAT["apron"])
     cw = cat == CAT["carriageway"]
-    d_in = ndimage.distance_transform_edt(ok) * RES
-    d_out = ndimage.distance_transform_edt(~ok) * RES
-    d_cw_out = ndimage.distance_transform_edt(~cw) * RES   # distance from apron cells to carriageway
+    return (ndimage.distance_transform_edt(ok) * RES,
+            ndimage.distance_transform_edt(~ok) * RES,
+            ndimage.distance_transform_edt(~cw) * RES)
+
+
+def analyse(P, cat, lo, props, ss_win, Q, ss, *, distances=None):
+    tract, trail, kp_err, dirn = frames(P)
+    d_in, d_out, d_cw_out = surface_distances(cat) if distances is None else distances
     ny, nx = cat.shape
 
     def sample(arr, p):
@@ -500,15 +567,34 @@ def plot(path, title, cat, lo, centre, half, tracks, body_pts, win, Q, props, wo
 
 
 # ------------------------------------------------------------------------------------------------ main
-def run(out: Path, build=True):
+def run(out: Path, build=True, *, revision="HEAD", input_root=REPO, world=None, props=None):
     out.mkdir(parents=True, exist_ok=True)
-    segdoc = json.loads(SEGMENTS.read_text(encoding="utf-8"))
+    report, route, segments, meshes, instances, props_file = snapshot_inputs(
+        revision, input_root, WORLD if world is None else world, PROPS if props is None else props,
+    )
+    report["inputs"] = []
+    provenance = out / "provenance.json"
+    try:
+        for source in (route, segments, *meshes, *instances, props_file):
+            report["inputs"].append(source.read()[1])
+        report["status"] = "verified"
+        provenance.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        return _run_verified(out, build, route, segments, meshes, instances, props_file)
+    except SnapshotMismatch as error:
+        report.update(status="rejected", mismatch=error.record)
+        provenance.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        raise
+
+
+def _run_verified(out, build, route, segments, meshes, instances, props_file):
+    route_doc = json.loads(route.read()[0])
+    segdoc = json.loads(segments.read()[0])
     rings = {k: (np.array(v["centre_en"]), v["radius_m"]) for k, v in segdoc["ring_fits"].items()}
     scen_dir = out / "scenarios"
     scen_dir.mkdir(exist_ok=True)
     lines = {}
     for seg, (s0, s1, w) in RUNS.items():
-        ss, Q0, vmax = route_line(s0, s1)
+        ss, Q0, vmax = route_line(s0, s1, route=route_doc)
         for ln in LINES:
             Q = Q0 if ln == "lane" else wide_line(Q0)
             for var, cap in VARIANTS.items():
@@ -528,30 +614,27 @@ def run(out: Path, build=True):
     proj = REPO / "tools" / "physics-runner" / "Runner"
     if build:
         subprocess.run(dn + ["build", "-c", "Release", str(proj)], check=True, capture_output=True)
-    r = subprocess.run(dn + ["run", "-c", "Release", "--no-build", "--project", str(proj), "--", "--scenarios",
-                             str(scen_dir), "--no-multi", "--out", str(out)], capture_output=True, text=True)
+    runner = proj / "bin" / "Release" / "net8.0" / "physics-runner.dll"
+    r = subprocess.run(dn + [str(runner), "--scenarios", str(scen_dir), "--no-multi", "--out", str(out)],
+                       capture_output=True, text=True)
     if r.returncode not in (0, 1):
         raise RuntimeError(r.stdout + r.stderr)
     allQ = np.concatenate([q for _, q, _ in lines.values()] +
                           [np.array([c - (r + 45.0), c + (r + 45.0)]) for c, r in rings.values()])
     lo, hi = np.floor(allQ.min(0) - 40.0), np.ceil(allQ.max(0) + 40.0)
     summary = {"res_m": RES, "segments": {}}
-    cache = out / "surface.npz"
-    if cache.exists() and np.allclose(np.load(cache)["lo"], lo):
-        cat, world = np.load(cache)["cat"], WORLD
-        zb = np.load(cache)["zb"] if "zb" in np.load(cache).files else None
-    else:
-        cat, world, zb = surface_raster(lo, hi)
-        np.savez_compressed(cache, cat=cat, lo=lo, zb=zb)
+    cat, zb = surface_raster(lo, hi, meshes)
+    np.savez_compressed(out / "surface.npz", cat=cat, lo=lo, zb=zb)
     overhead = []
-    props = props_near(world, lo, hi, zb, overhead)
+    props = props_near(instances, props_file, lo, hi, zb, overhead)
     summary["props_overhead_skipped"] = overhead
+    distances = surface_distances(cat)
     ring_of = {"G3-A": "bieżeństwa", "G3-B": "putry", "RING-B": "bieżeństwa"}
     for (seg, ln), (ss, Q, w) in lines.items():
         for var in VARIANTS:
             var = f"{ln}-{var}"
             P = load_poses(out / f"swept_{seg}_{var}.csv")
-            res, tracks, body_pts, st, win = analyse(P, cat, lo, props, w, Q, ss)
+            res, tracks, body_pts, st, win = analyse(P, cat, lo, props, w, Q, ss, distances=distances)
             summary["segments"][f"{seg}_{var}"] = res
             # ring window plot
             rname = ring_of[seg]
@@ -586,7 +669,17 @@ def table(summary):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=None)
+    ap.add_argument("--revision", default="HEAD", help="Git revision containing the route and world manifest")
+    ap.add_argument("--input-root", type=Path, default=REPO, help="directory containing the copied route and segments")
+    ap.add_argument("--world-dir", type=lambda p: Path(p).resolve(),
+                    help="directory containing the manifest's GLBs and instance JSONs")
+    ap.add_argument("--props", type=lambda p: Path(p).resolve(), help="path to the prop prototype GLB for that revision")
     a = ap.parse_args()
     out = Path(a.out) if a.out else REPO / "artifacts" / "swept" / datetime.now().strftime("%Y%m%d-%H%M%S")
-    print(table(run(out.resolve())))
+    try:
+        print(table(run(out.resolve(), revision=a.revision, input_root=a.input_root.resolve(),
+                        world=a.world_dir, props=a.props)))
+    except SnapshotMismatch as error:
+        print(f"Snapshot rejected: {error}", file=sys.stderr)
+        sys.exit(2)
     print(out)
