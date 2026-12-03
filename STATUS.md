@@ -1574,3 +1574,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-ChildItem artifacts/codex-b063-lamps-s25/before -Recurse -Filter '*.png'
 - Krok 8. Bazowy import TRAKT i naczepy OK. PC High/Low w DrivingLab zapisał 32 PNG (clear/overcast po 7 kamer i night po 2). Zainstalowano oba zweryfikowane eksporty, shadery klosza i szyby oraz testy maski ramki. Macierz wyposażenia 171/171 po regeneracji obu pomiarów.
 - Następny krok: pwsh artifacts/codex-b063-lamps-s25/unity-qa.ps1 -Stage after
+- Krok 9. Po zmianach fotometria CPU 187/187 oraz pytest 83/83 (76 GIS i 7 wyposażenia). Unity zaimportował oba nowe prefaby, trwa przebieg PO i EditMode w tym samym slocie.
+- Następny krok: pwsh artifacts/codex-b063-lamps-s25/compare.ps1
