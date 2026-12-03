@@ -1489,3 +1489,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b083-dirt-s25/render_soiling.py
 - Krok 4. Pierwsze kadry offline potwierdziły mniej kontrastowe plamy; zachowano bazowe wygaszanie maski przy ziemi dla dolnej części tablic R70. Dodano pełny widok tyłu do porównania z P18-121 i P18-182.
 - Następny krok: blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b083-dirt-s25/render_soiling.py -- after
+- Krok 5. Obejrzano po cztery PNG Blender Cycles przed i po (clear/overcast, cały tył i klosze/belka). Zestawiono z P18-121 i P18-182. Testy CPU fotometrii: 187/187.
+- Następny krok lidera po fali 20: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Width 960 -Height 540 -Lighting overcast -TruckLamps 'low,brake' -Cameras 'lamp-trailer,trailer-34' -OutputDir artifacts/codex-b083-dirt-s25/unity-after/overcast (analogicznie clear, pod slotem heavy). Kafle do redo: brak.
