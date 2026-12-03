@@ -1424,3 +1424,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-backlog-audit-s25 · weryfikacja
 - Wszystkie 133 historyczne wiersze zachowane. Sprawdzono 99 statusów i 15 zleceń w TOP-15. Cztery bramki budżetowe GIS: 76 passed w 58,98 s. Obejrzano cztery archiwalne PNG B-024 w High clear/overcast przed i po (Blender).
 - Następny krok dla lidera: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-audit-s25/WYNIKI.md'` i wybór kolejnego zlecenia z TOP-15 oraz uzgodnienie redo z kolejką wydania.
+
+## codex-b064-lamp-s25
+- Krok 1. Audyt B-064 i pomiar siatki generatora potwierdziły obudowę 520 × 170 × 75 mm. Zapisano bazowe PNG Blender z FBX High/Low, clear/overcast i pomiary komór UV.
+- Następny krok po korekcie geometrii: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/trailer_export.py -- --no-renders --out artifacts/codex-b064-lamp-s25/export
