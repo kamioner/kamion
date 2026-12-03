@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zielony: .NET 12/12, GIS 77/77. Raport WYNIKI.md, WAV, sidecary, wykresy i logi zapisano w katalogu zadania i zweryfikowano SHA-256 15 opublikowanych plików. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12 i integracji gałęzi. Po zajęciu slotu `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.AudioRecorderTests`, potem próba zmiany częstotliwości stereo w playerze zgodnie z raportem.
+
+## codex-b165fix-s25 · rozpoznanie
+
+- HEAD `7ac9ae942`, ADR 0345, raport B-165 i recenzja held3 potwierdzają jedno otwarte P2: zmiana częstotliwości podczas jazdy czeka w `Join()` na wątek zapisu (~6 s w próbie recenzenta).
+- Następny krok po dodaniu próby: `dotnet test tools/audio/recorder-runner/RecorderTests.csproj --filter RateChange_DoesNotWaitForCheckpoint`.
