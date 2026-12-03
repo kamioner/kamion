@@ -1893,3 +1893,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 144/144 → 149/149, GIS 77/77. Syntetyczna próba metod mapy: po kliknięciu wyboru celu 1 → 0 żądań zmiany. Po potwierdzeniu 1 żądanie, po jawnym czyszczeniu 1 wyczyszczenie. Obejrzano PNG przed/po. Unity, High clear/overcast i rzeczywisty przewóz czekają na lidera. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-b155-s25`. Scenariusz odbioru i dowody są w `artifacts/codex-b155-s25/WYNIKI.md`.
+
+## codex-b155fix-s25 · rozpoznanie P1
+- Raport recenzji, ADR 0302, 0307 i projekt ADR przewozów potwierdzają lukę na bazie `66a124337`. Mysz i dotyk przez `MapGestures` wywołują `TapAt → SetPin → EndTrip` przed sprawdzeniem zasięgu drogi.
+- Następny krok po poprawce. `dotnet test tools/nav-runner/NavRunner.sln -c Release`.
