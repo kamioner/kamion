@@ -1899,7 +1899,10 @@ def openings_to_ground(ops, ground, zt):
         if o[5] not in ("door", "gate"):
             out.append(o)
             continue
-        g = max(float(ground(u)) for u in (o[0], (o[0] + o[1]) / 2, o[1]))
+        stations = (o[0], (o[0] + o[1]) / 2, o[1])
+        if o[5] == "gate" and len(o) > 7:
+            stations = np.linspace(o[0], o[1], int(np.ceil((o[1] - o[0]) / 0.25)) + 1)
+        g = max(float(ground(u)) for u in stations)
         z0 = g + (HALL_DOOR_SILL_M if o[5] == "door" and o[6] != "garage_door" else HALL_GATE_SILL_M)
         h = min(o[3] - o[2], zt - 0.6 - z0)
         out.append((o[0], o[1], z0, z0 + h, *o[4:]) if h >= 2.0 else o)
@@ -1907,7 +1910,7 @@ def openings_to_ground(ops, ground, zt):
 
 
 def gate_finish(acc, opening, a, d, nout, hf):
-    """B-057: jamb/head flashings just inside the opening and a concrete apron tied to its sill."""
+    """B-057: jamb/head flashings around the opening and a concrete apron tied to its sill."""
     ua, ub, sill, head = opening[:4]
     finish = opening[7]
     jamb, lintel = finish["jamb_m"], finish["head_m"]
@@ -1916,9 +1919,9 @@ def gate_finish(acc, opening, a, d, nout, hf):
         return [*(a + d * u + nout * 0.015), z]
 
     for layer in ("buildings", "buildings_low"):
-        for u0, u1, z0, z1 in ((ua, ua + jamb, sill, head - lintel),
-                               (ub - jamb, ub, sill, head - lintel),
-                               (ua, ub, head - lintel, head)):
+        for u0, u1, z0, z1 in ((ua - jamb, ua, sill, head),
+                               (ub, ub + jamb, sill, head),
+                               (ua - jamb, ub + jamb, head, head + lintel)):
             acc.quad(layer, "hall_flashing", frame_point(u0, z0), frame_point(u1, z0),
                      frame_point(u1, z1), frame_point(u0, z1))
 
@@ -1929,7 +1932,9 @@ def gate_finish(acc, opening, a, d, nout, hf):
     ts = np.linspace(0.0, 1.0, int(np.ceil(length / 0.5)) + 1)
     xy = a + us[None, :, None] * d + (ts[:, None, None] * length) * nout
     ground = hf.sample(xy[..., 0].ravel(), xy[..., 1].ravel()).reshape(xy.shape[:2])
-    z = ground + 0.035 + (1.0 - ts[:, None]) * (sill - ground[0] - 0.035)
+    t = ts[:, None]
+    # A shallow camber between the fixed ends clears the breaks in the one-metre terrain grid.
+    z = ground + (1.0 - t) * (sill - ground[0]) + t * 0.035 + 0.32 * t * (1.0 - t)
     points = np.dstack((xy, z))
     vertices = points.reshape(-1, 3)
     indices = np.arange(len(vertices)).reshape(z.shape)

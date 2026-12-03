@@ -1724,3 +1724,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano opcjonalną obróbkę dwóch bram w LOD0 i LOD1 oraz betonowy pas 2,4 m z kolizją. Wstępny pytest: 102 zaliczone, 1 pominięty i oczekiwana różnica podpisu hali. Odświeżono wyłącznie ten podpis, limity regionalne i kamer pozostają na poprzednich wartościach.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b057-rosti-s25/export.py after` oraz powtórka pytest.
+
+- Zachowano nominalne światło 5,9 × 6,6 m i przeniesiono ramę na zewnętrzny obrys. Zagęszczony pomiar progu skorygował obie rzędne o ok. 3 cm. Skorygowana siatka pasa przechodzi kontrolę próbek nad NMT. Pytest: 103 zaliczone, 1 pominięty z powodu lokalnie brakującej generowanej tekstury zacieków.
+- Następny krok: `blender -b -t 8 --python-exit-code 1 --python artifacts/codex-b057-rosti-s25/render.py` i oględziny finalnych par clear/overcast.
