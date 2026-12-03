@@ -46,6 +46,7 @@ namespace Game.Controls
     /// of <see cref="PadUserTuning"/> in one versioned JSON file (ADR 0264):
     /// <code>{"schema":1,"stickDeadZone":0.12,"stickExponent":1.8,"speedLimitScale":1,"keySteerScale":1,"overrides":"{\"bindings\":[...]}"}</code>
     /// Schema 0 = a bare overrides document (what <c>SaveBindingOverridesAsJson</c> writes) - migrated with default tuning.
+    /// Newer schemas retain their version and unknown fields when written by this version.
     /// The file is written atomically (temp + replace): the process may be killed at any moment. Pure .NET (no Unity
     /// API) so the round trip is tested without the player; not used in the driving loop (allocates).
     /// </summary>
@@ -64,6 +65,7 @@ namespace Game.Controls
         public PadUserTuning Tuning;
         /// <summary>Opaque Input System overrides JSON; empty = defaults.</summary>
         public string OverridesJson = "";
+        Dictionary<string, object> m_NewerDocument;
 
         public static InputBindingsStore Defaults(PadKeyboardFeel feel) => new InputBindingsStore { Tuning = PadUserTuning.From(feel) };
 
@@ -81,7 +83,13 @@ namespace Game.Controls
             sb.Append(",\"overrides\":");
             AppendString(sb, OverridesJson ?? "");
             sb.Append('}');
-            return sb.ToString();
+            string json = sb.ToString();
+            if (m_NewerDocument == null) return json;
+
+            var document = new Dictionary<string, object>(m_NewerDocument, StringComparer.Ordinal);
+            foreach (var field in UserJson.ReadRawObjectOrNull(json))
+                if (field.Key != "schema") document[field.Key] = field.Value;
+            return UserJson.WriteRawObject(document);
         }
 
         /// <summary>Decodes an outer document and leaves embedded overrides opaque. Older schemas are migrated.</summary>
@@ -101,6 +109,12 @@ namespace Game.Controls
             }
             else
             {
+                if (fields.TryGetValue("schema", out var version) && version is double number &&
+                    number > CurrentSchema && number <= int.MaxValue && number == Math.Truncate(number))
+                {
+                    s.Schema = (int)number;
+                    s.m_NewerDocument = UserJson.ReadRawObjectOrNull(text);
+                }
                 var fallback = s.Tuning;
                 s.Tuning.StickDeadZone = ReadFloat(fields, "stickDeadZone", fallback.StickDeadZone);
                 s.Tuning.StickExponent = ReadFloat(fields, "stickExponent", fallback.StickExponent);

@@ -1833,3 +1833,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-146 nadal występuje w bazie `fe71042b3`. W .NET migracja obu starych formatów przeszła, przypadek nowszego schematu zapisał 1 zamiast 9. Raporty s25 potwierdzają tylko wcześniejszą poprawkę ustawień PC i walidację odczytu przypisań.
 - Następny krok. Po zmianie kodeka uruchomić `dotnet test -c Release tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~InputBindingsStoreTests`.
+
+## codex-b146-s25 · poprawka kodeka
+
+- Zapis koperty nowszego schematu zachowuje numer i surowe wartości nieznanych pól przez wspólny kodek UserJson. Odbiór skupiony .NET 3/3. Dwa zapisy próbki dały schemat 9 i komplet czterech dodatkowych pól za każdym razem.
+- Następny krok. `dotnet test -c Release tools/physics-runner/Tests/Tests.csproj`, potem `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
