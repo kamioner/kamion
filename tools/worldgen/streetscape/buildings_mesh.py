@@ -1840,6 +1840,8 @@ def wall_gates(blds, overrides):
             pt = shapely.Point(*point)
             gate = {"p": np.array(pt.coords[0]), "w": float(g.get("width_m", 4.0)),
                     "h": float(g.get("height_m", 4.5)), "id": gate_id}
+            if "finish" in g:
+                gate["finish"] = g["finish"]
             best = None
             for b in blds:
                 if b["typ"] != "hall" or any(b["ovr"].get(key) for key in ("hero_asset", "frontage", "lod2_shell")):
@@ -1870,7 +1872,8 @@ def gate_openings(gates, a, d, L, zref, zt, ops):
         if h < 2.5:
             continue
         ops[:] = [o_ for o_ in ops if o_[1] < u - w / 2 - 0.8 or o_[0] > u + w / 2 + 0.8]
-        ops.append((u - w / 2, u + w / 2, zref + 0.02, zref + h, 0.2, "gate", "dock_door"))
+        detail = (g["finish"],) if "finish" in g else ()
+        ops.append((u - w / 2, u + w / 2, zref + 0.02, zref + h, 0.2, "gate", "dock_door", *detail))
         g["done"] = True
 
 
@@ -1901,6 +1904,46 @@ def openings_to_ground(ops, ground, zt):
         h = min(o[3] - o[2], zt - 0.6 - z0)
         out.append((o[0], o[1], z0, z0 + h, *o[4:]) if h >= 2.0 else o)
     return out
+
+
+def gate_finish(acc, opening, a, d, nout, hf):
+    """B-057: jamb/head flashings just inside the opening and a concrete apron tied to its sill."""
+    ua, ub, sill, head = opening[:4]
+    finish = opening[7]
+    jamb, lintel = finish["jamb_m"], finish["head_m"]
+
+    def frame_point(u, z):
+        return [*(a + d * u + nout * 0.015), z]
+
+    for layer in ("buildings", "buildings_low"):
+        for u0, u1, z0, z1 in ((ua, ua + jamb, sill, head - lintel),
+                               (ub - jamb, ub, sill, head - lintel),
+                               (ua, ub, head - lintel, head)):
+            acc.quad(layer, "hall_flashing", frame_point(u0, z0), frame_point(u1, z0),
+                     frame_point(u1, z1), frame_point(u0, z1))
+
+    length = finish["apron_m"]
+    # Keep the inner row level with the sill. Blend the profile into the local terrain at the toe.
+    # Sample across as well as along the apron so the transverse slope can vary away from the door.
+    us = np.linspace(ua, ub, int(np.ceil((ub - ua) / 0.5)) + 1)
+    ts = np.linspace(0.0, 1.0, int(np.ceil(length / 0.5)) + 1)
+    xy = a + us[None, :, None] * d + (ts[:, None, None] * length) * nout
+    ground = hf.sample(xy[..., 0].ravel(), xy[..., 1].ravel()).reshape(xy.shape[:2])
+    z = ground + 0.035 + (1.0 - ts[:, None]) * (sill - ground[0] - 0.035)
+    points = np.dstack((xy, z))
+    vertices = points.reshape(-1, 3)
+    indices = np.arange(len(vertices)).reshape(z.shape)
+    p, q, r, s = (block.ravel() for block in (indices[:-1, :-1], indices[1:, :-1],
+                                              indices[1:, 1:], indices[:-1, 1:]))
+    triangles = np.concatenate((np.column_stack((p, q, r)), np.column_stack((p, r, s))))
+    acc.add("paved", "yard_concrete", vertices, triangles)
+    acc.add("collision", "collision_building", vertices, triangles)
+    # Close exposed edges where the apron rises above the terrain. The wall closes its inner edge.
+    for edge in (np.s_[:, 0], np.s_[-1, :], np.s_[::-1, -1]):
+        upper = points[edge]
+        lower = np.column_stack((upper[:, :2], ground[edge] - 0.05))
+        for b0, b1, t0, t1 in zip(lower, lower[1:], upper, upper[1:]):
+            acc.quad("paved", "yard_concrete", b0, b1, t1, t0)
 
 
 def target_sets(overrides):
@@ -2577,6 +2620,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 FK.wall_pieces(wall_with_openings, acc, a, d, nout, L, zbot, wall_top, ops, u_acc, vref,
                                [zpl, zlow, ztopb], [], hall_mat, runoff=ro, col_fn=hall_col_fn, ground=hall_ground,
                                sill_single=True, reveal_ao=True, continuous_openings=continuous_openings, v_scale=v_scale)
+                for opening in ops:
+                    if opening[5] == "gate" and len(opening) > 7:
+                        gate_finish(acc, opening, a, d, nout, hf)
 
                 # LOD1 hall wall (HANDOVER pkt 7): the same plinth height, colour bands and dock doors as LOD0
                 # (dock doors as recessed openings, ~10 triangles each; windows / personnel doors stay LOD0

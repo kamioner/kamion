@@ -1721,3 +1721,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sprawdzono backlog rundy 3, ADR 0196 i 0242, raport 0196 oraz B-044/B-061. Generator ma obie bramy i obsługę utraty przypięcia. Brakuje ram i betonowego dojścia przy progu.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b057-rosti-s25/export.py before` po przygotowaniu eksportu porównawczego.
+
+- Dodano opcjonalną obróbkę dwóch bram w LOD0 i LOD1 oraz betonowy pas 2,4 m z kolizją. Wstępny pytest: 102 zaliczone, 1 pominięty i oczekiwana różnica podpisu hali. Odświeżono wyłącznie ten podpis, limity regionalne i kamer pozostają na poprzednich wartościach.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b057-rosti-s25/export.py after` oraz powtórka pytest.

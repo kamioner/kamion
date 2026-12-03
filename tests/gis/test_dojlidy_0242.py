@@ -112,7 +112,7 @@ def test_heights_follow_the_surface_model():
         assert zref + BM.roof_height(blds["override:kuronia2-office-wing"], zref) == pytest.approx(167.45)
     for i in ("kuronia2-main-hall", "rosti-hall-cladding", "rosti-west-wing", "kuronia3-office-block"):
         assert "ADR 0242" in (DOJ / "overrides.yaml").read_text(encoding="utf-8").split(f"- id: {i}\n")[1].split("  - id: ")[0], i
-    assert ov["rosti-north-wall-gates"]["gates"][0]["height_m"] == 6.6
+    assert all(g["height_m"] == 6.8 and "finish" in g for g in ov["rosti-north-wall-gates"]["gates"])
 
 
 def test_kuronia3_cassette_and_three_storeys():
