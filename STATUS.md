@@ -1863,3 +1863,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `dd68625e4`, 153 identyfikatory. Przeczytano reguły, backlog rundy 6, HANDOVER, ADR oraz raporty startu, zleceń i pakowania. Zapis gry pozostaje w zakresie decyzji dla #11 z HANDOVER, więc temat obejmie wyłącznie dokumentację kontraktu.
 - Następny krok. `rg -n 'PlanJob|EndTrip|DeliveryAvailable|WritePackage|write_package' game/Assets/_Project scripts tests/dist` i weryfikacja kandydatów w bieżącym kodzie oraz testach.
+
+## codex-backlog-r7-s25 · kolejka i źródła
+
+- Dodano B-154–B-173 i kolejkę TOP-20 do odbioru offline. Wskazano istniejące poprawki tras i pakowania jako zakres już pokryty. Nowe punkty odwołują się do konkretnych ścieżek wejścia i testów.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_package_windows.py`.
