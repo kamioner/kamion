@@ -1978,3 +1978,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zaktualizowano oba wiersze backlogu. Obejrzano PNG wejścia, wyników i komunikatu Windows. Zapisano kopię CMD, próbkę ZIP z atrapą, stdout, stderr i kody wyjścia.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b215-s25 · przekazanie
+
+- Odbiór offline B-215 zapisano w `artifacts/codex-b215-s25/WYNIKI.md`. Dystrybucja 82/82 i GIS 77/77. Brak kafli do odświeżenia. Dwuklik i rzeczywisty Boot #12 czekają na lidera.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b215-s25 -- docs/owner/BACKLOG-S21.md STATUS.md artifacts/codex-b215-s25`, potem odbiór rozpakowanej paczki według WYNIKI.md.
