@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano sześć kroków w JAK-GRAC-PC, dwanaście obserwacji w odbiorze #12 oraz źródła i kryterium offline w obu wierszach B-218.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b218-s25 · odbiór offline i przekazanie
+
+- Sprawdzono sześć kroków i przypisania obu urządzeń w źródłach. Cztery bramki budżetowe GIS 77/77 (71,81 s). Obejrzano archiwalne pary PNG DrivingLab High clear i overcast. Bieżące wskazania oraz jazda w #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b218-s25 -- docs/owner STATUS.md`, następnie `.\Kamion-okno.cmd` z rozpakowanej paczki i próba B-218 według ODBIOR-12 pkt 2.
