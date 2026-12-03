@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano 6 próbek stanu i próby separacji drogi, szyby oraz opadu. Opisano istniejące powiązania, skalę kontaktu koła i osobną rolę płyty DrivingLab.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/weather/test_b183.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b183-s25 · odbiór offline
+
+- Pytest 88/88 w 64,71 s, w tym 11 prób kontraktu i 77 prób GIS. Obejrzano obie plansze offline oraz archiwalne pary High clear/overcast z codex-wiper-phase-s25. Odbiór Unity bieżącego kontraktu pozostaje UNVERIFIED.
+- Kafle do odświeżenia: brak. Po publikacji #12 lider zaczyna od `git diff 2de0e87de^..codex-b183-s25 -- docs/owner/BACKLOG-S21.md docs/reports/B-183-POGODA-I-PRZYCZEPNOSC.md tests/weather STATUS.md`.
