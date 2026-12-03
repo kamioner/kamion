@@ -49,7 +49,7 @@ namespace Game.Rendering
             Shader.SetGlobalVector(k_Glare, new Vector4(CameraGlareK * StreetLamps.DownIntensityCd * exposure * on, PhiMaxDeg, PhiCoreDeg, 0f));
         }
 
-        /// <summary>Head list replaced (floating-origin shift re-sends a new array): rebuild on the next sync.</summary>
+        /// <summary>Head snapshot changed: rebuild on the next sync.</summary>
         public static void Invalidate() { s_BuiltFrom = null; }
 
         static Color32 Unit(Color c)
@@ -75,6 +75,8 @@ namespace Game.Rendering
                 s_Renderer.allowOcclusionWhenDynamic = false;
             }
             if (s_Mesh == null) s_Mesh = new Mesh { name = "LampGlare", hideFlags = HideFlags.HideAndDontSave, indexFormat = IndexFormat.UInt32 };
+            // The streamer also shifts this root. Rebuilt vertices already include the new world positions.
+            s_Go.transform.position = Vector3.zero;
             s_Mesh.Clear();
             var v = new Vector3[count * 4];
             var uv = new Vector2[count * 4];
