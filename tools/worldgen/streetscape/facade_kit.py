@@ -335,16 +335,24 @@ def corner_trim(acc, p, n_a, n_b, z0, z1, mat="hall_flashing"):
             [0, 0, (z1 - z0) / 2])
 
 
-def downpipe(acc, a, d, nout, u, z0, z1, hopper=True, mat="downpipe"):
+def downpipe(acc, a, d, nout, u, z0, z1, hopper=True, mat="downpipe", folded=False):
     """Square downpipe 0.1 m, 0.05 m off the wall, shoe kicked out at the bottom, hopper head at the top."""
     p = a + d * u + nout * 0.10
+    zt1 = z1 + (0.32 if hopper else 0.0)
+    if folded:
+        # Thin two-face profile for distant hall walls. Keep the existing run, width and outlet height.
+        rim = p - nout * 0.09
+        section = (rim - d * 0.05, p + nout * 0.05, rim + d * 0.05)
+        for layer, material in ((L0, mat), (L1, L1_MAT.get(mat, mat))):
+            for left, right in zip(section, section[1:]):
+                acc.quad(layer, material, v3(left, z0), v3(right, z0), v3(right, zt1), v3(left, zt1))
+        return
     acc.box(L0, mat, v3(p, (z0 + 0.3 + z1) / 2), np.append(d * 0.05, 0), np.append(nout * 0.05, 0),
             [0, 0, (z1 - z0 - 0.3) / 2])
     acc.box(L0, mat, v3(p + nout * 0.08, z0 + 0.18), np.append(d * 0.05, 0), np.append(nout * 0.12, 0), [0, 0, 0.12])
     if hopper:
         acc.box(L0, mat, v3(p + nout * 0.03, z1 + 0.15), np.append(d * 0.16, 0), np.append(nout * 0.10, 0), [0, 0, 0.17])
     # LOD1: one pipe from the ground to the hopper top, front + two sides only (6 triangles)
-    zt1 = z1 + (0.32 if hopper else 0.0)
     acc.box(L1, L1_MAT.get(mat, mat), v3(p, (z0 + zt1) / 2), np.append(d * 0.05, 0), np.append(nout * 0.05, 0), [0, 0, (zt1 - z0) / 2],
             skip=(0, 1, 2))
 

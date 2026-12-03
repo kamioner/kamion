@@ -102,6 +102,7 @@ Licencje sprawdzone przez lidera (`docs/REFERENCES.md` na `main`). W r2 kafla C 
 | Plik (https://commons.wikimedia.org/wiki/File:…) | Autor | Licencja | Użycie |
 |---|---|---|---|
 | `20201102_152339_Rondo_Pamięci_Bieżeństwa_1915_roku_Białystok.jpg` | Rakoon | CC0 | wiadukt Andersa nad Rondem Bieżeństwa: czerwona krawędź pomostu, okrągłe filary (override `andersa-viaduct-biezenstwa-style`), porównanie z kamerą `biezenstwa_above` |
+| [P11-005 · Kuronia 2](https://commons.wikimedia.org/wiki/File:20230814_182855_August_2023_in_Bia%C5%82ystok.jpg) | Rakoon | CC0 | B-056, referencja kadru i autorskiej geometrii elewacji, użyta w porównaniu offline |
 | `7204_May_2021_in_Białystok.jpg` | Rakoon | CC0 | wiadukt przy Rondzie Putry: zielona krawędź, żółte filary, przezroczyste ekrany (override `andersa-viaduct-putry-style`); treść tablic nad jezdnią (override `andersa-putry-approach-gantry`; lica tablic to nasz własny rysunek) |
 | `7197_May_2021_in_Białystok.jpg`, `20240626_103137_June_2024_in_Białystok.jpg`, `6972_December_2019_…`, `20201223_141958_…`, `20201223_143208_…` (Al. Tysiąclecia) | Rakoon | CC0 | porównania kadrów, kolor i stan nawierzchni |
 | `Worn_cracked_asphalt_pavement.jpg` | John Harvey | domena publiczna | referencja kształtu spękań (siatka wieloboczna, rysy); dopuszczalne jako źródło tekstury, w r2 nieużyte jako tekstura |

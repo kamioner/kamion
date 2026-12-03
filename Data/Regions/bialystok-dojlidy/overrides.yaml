@@ -570,7 +570,7 @@ overrides:
     # ADR 0242 (review s20-0196 P1 "hala wystaje ponad front"): GUGiK NMPT 0.5 m - the hall has a low gable roof,
     # eave 168.07 on the Kuronia side / 168.57 on the SE side, ridge 170.1; LoD1 12.72 (168.89) is the mean roof.
     # The prism of the game ends at the Kuronia eave: 168.07 - 156.17 (LoD1 base) = 11.9 m.
-    set: {wall_material: hall_wall_graphite, hall_bands: false, height_m: 11.9}
+    set: {wall_material: hall_wall_graphite, hall_bands: false, height_m: 11.9, downpipe_profile: folded}
   - id: kuronia2-corner-portal
     kind: building_part
     name: dark corner block of the front of the plant at Kuronia 2 (west corner)
@@ -613,7 +613,7 @@ overrides:
           - {facing: [SW, NW], span: [0.0, 0.1], material: plaster_accent_grey, z: [2.75, 99.0], min_len_m: 5.0}
           - {facing: [SW, NW], span: [0.9, 1.0], material: plaster_accent_grey, z: [2.75, 99.0], min_len_m: 5.0}
         glazing:
-          - {facing: [SW, NW], span: [0.16, 0.84], z: [3.65, 5.95], window_m: [2.1, 2.6], pitch_m: 1.05, min_len_m: 5.0, margin_m: 0.8}
+          - {facing: [SW, NW], span: [0.16, 0.84], z: [3.65, 5.95], window_m: [2.1, 2.6], pitch_m: 1.05, min_len_m: 5.0, margin_m: 0.8, guard_rail: true}
   - id: kuronia2-front-portal
     kind: building_part
     name: second dark block of the front of the plant at Kuronia 2 (SW wall)
@@ -637,7 +637,7 @@ overrides:
         glazing:
           - {facing: SW, span: [0.13, 0.87], z: [3.25, 5.85], pitch_m: 0.85, min_len_m: 7.0}
           - {facing: SW, span: [0.56, 0.94], z: [0.30, 2.42], pitch_m: 1.05, min_len_m: 7.0}
-        canopy: {facing: SW, span: [0.52, 0.98], z_m: 2.75, depth_m: 1.65, thickness_m: 0.27, min_len_m: 7.0, material: paint_ral3020}
+        canopy: {facing: SW, span: [0.34, 0.98], z_m: 2.75, depth_m: 2.10, thickness_m: 0.30, min_len_m: 7.0, material: paint_ral3020}
   - id: kuronia2-front-bay
     kind: building_part
     name: light bay between the two dark blocks of the front at Kuronia 2
@@ -666,7 +666,7 @@ overrides:
           - {facing: [SW, SE], span: [0.0, 1.0], material: paint_ral3020, z: [2.60, 2.75], min_len_m: 0.0}
         glazing:
           - {facing: SW, span: [0.03, 0.97], z: [3.10, 5.50], pitch_m: 1.15, min_len_m: 5.0, margin_m: 0.8}
-          - {facing: SW, span: [0.03, 0.97], z: [0.75, 2.42], window_m: [2.4, 2.2], pitch_m: 1.2, min_len_m: 5.0, margin_m: 0.8}
+          - {facing: SW, span: [0.03, 0.97], z: [0.75, 2.42], window_m: [2.4, 2.2], pitch_m: 1.2, min_len_m: 5.0, margin_m: 0.8, frame_lod1: false}
   - id: kuronia2-office-wing
     kind: building_part
     name: long low office wing along the SW front of the plant at Kuronia 2

@@ -26,6 +26,8 @@ glazed front, flag masts, an advertising totem and a lattice mast with an oval b
         - {facing: NE, span: [0, 1], z: [0.3, 3.6], pitch_m: 2.4, min_len_m: 6, margin_m: 0.6, transom_m: 2.4}
         - {facing: NW, z: [4.9, 6.3], window_m: [1.5, 1.5]}    # window_m [width, gap] (ADR 0171): the run is split
                                              # into separate punched windows of that width, centred on the run
+                                             # guard_rail: true adds a French balcony rail to each opening on LOD0
+                                             # frame_lod1: false leaves only the reveal and pane on LOD1
       accents:                               # wall fields in another colour
         - {facing: NE, span: [0, 0.3], material: <material>, z: [0, 99]}
       props:                                 # advertising structures in front of a wall (no lettering, no brands)
@@ -111,7 +113,9 @@ def plan(spec, materials=None):
         s["glazing"].append({"facing": g["facing"], "span": (float(sp[0]), float(sp[1])), "z": (float(z[0]), float(z[1])),
                              "pitch_m": float(g.get("pitch_m", 2.4)), "min_len_m": float(g.get("min_len_m", 6.0)),
                              "margin_m": float(g.get("margin_m", 0.6)), "transom_m": g.get("transom_m"),
-                             "window_m": tuple(float(x) for x in g["window_m"]) if g.get("window_m") else None})
+                             "window_m": tuple(float(x) for x in g["window_m"]) if g.get("window_m") else None,
+                             "guard_rail": bool(g.get("guard_rail", False)),
+                             "frame_lod1": bool(g.get("frame_lod1", True))})
     for a in spec.get("accents") or []:
         z = a.get("z", [0.0, 99.0])
         sp = a.get("span", [0.0, 1.0])
@@ -245,9 +249,10 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
             profile_depth = min(depth, 0.045) if spec.get("recess_m") else depth
             inset = nout * (depth - profile_depth / 2)
             profile_axis = n3 * (profile_depth / 2)
-            if fr:
+            if fr and (not low or g.get("frame_lod1", True)):
                 w = fr["width_m"]
-                sk = (0, 1, 2, 4, 5) if low else (2,)
+                # The reveal covers the outside of an inset frame. Its narrow inside return reads as part of the pane.
+                sk = (0, 1, 2, 4, 5) if low or spec.get("recess_m") else (2,)
                 for uc, hu, zc, hz in ((u0 + w / 2, w / 2, 0.5 * (z0 + z1), (z1 - z0) / 2),
                                        (u1 - w / 2, w / 2, 0.5 * (z0 + z1), (z1 - z0) / 2),
                                        (0.5 * (u0 + u1), (u1 - u0) / 2 - w, z0 + w / 2, w / 2),
@@ -255,6 +260,8 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
                     acc.box(layer, fmat, np.append(a + d * uc - inset, zc), d3 * hu, profile_axis,
                             [0, 0, hz], skip=sk)
             elif gl1 == FRAME:                 # panes in the frame material: mullions would not show
+                continue
+            if low and spec.get("recess_m"):   # keep the outline of each recessed run and omit fine interior profiles
                 continue
             n = max(1, int(round((u1 - u0) / g["pitch_m"])))
             # Mullions sit on the same plane as the frame (LOD1: front face only).
@@ -268,6 +275,14 @@ def wall(acc, wwo, spec, a, c_, nout, L, zbot, zref, zt, u_acc, ground=None, lay
                 c = np.append(a + d * (0.5 * (u0 + u1)) - inset, zref + zt_)
                 acc.box(layer, fmat, c, d3 * ((u1 - u0) / 2), profile_axis, [0, 0, 0.04],
                         skip=(0, 1, 2, 4, 5) if low else (2, 4, 5))
+            if not low and g.get("guard_rail"):
+                # WORKING_VALUE from P11-005: three horizontal rails with a jamb bracket at each end.
+                for u in (u0 - 0.05, u1 + 0.05):
+                    c = np.append(a + d * u + nout * 0.06, z0 + 0.19)
+                    acc.box(layer, fmat, c, d3 * 0.024, n3 * 0.06, [0, 0, 0.31], skip=(2,))
+                for z in (z0 - 0.04, z0 + 0.18, z0 + 0.40):
+                    c = np.append(a + d * ((u0 + u1) / 2) + nout * 0.10, z)
+                    acc.box(layer, fmat, c, d3 * ((u1 - u0) / 2 + 0.05), n3 * 0.02, [0, 0, 0.025], skip=(4, 5))
         if f and f["overhang_m"] > 0.0:        # roof slab over the wall: soffit + edge, mitred by overlap at the corners
             o = f["overhang_m"]
             c = np.append(0.5 * (a + c_) + nout * (o / 2), zt - 0.11)
