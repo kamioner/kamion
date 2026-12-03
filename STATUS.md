@@ -1592,3 +1592,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wdrożenie: obrys dachu z ortofotomapy dzieli poszycie obu LOD. Tablica salonu używa wariantu SERWIS z licem skierowanym ku drodze. Eksporty obu tierów: najbliższy płot przy maszcie to antracyt, plot-kit zaczyna się ok. 298 m dalej od masztu.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_g3b_frontage.py` — potwierdzić geometrię, budżety i przygotować porównanie obrazów.
+
+- Odbiór offline: 91 testów zielonych, w tym cztery bramki budżetowe. Po zmianie rozstawu szprosów drugiego salonu High 597 → 573 tris, Low 255 → 253 tris, kolizja 43 → 43. Obejrzano PNG przed/po High/Low clear/overcast oraz referencje 2024. Podsumowanie i dowody w artifacts/codex-b034-glass-s25.
+- Następny krok dla lidera po fali 20: `pwsh artifacts/codex-b034-glass-s25/odbior-pc.ps1 -Etap przed`; po integracji `pwsh artifacts/codex-b034-glass-s25/odbior-pc.ps1 -Etap po` — redo bialystok-industrial-c, import Win64 i odbiór tych samych kamer.
