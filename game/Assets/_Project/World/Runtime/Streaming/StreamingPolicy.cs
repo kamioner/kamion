@@ -202,8 +202,10 @@ namespace Game.World.Streaming
         public bool IsTileAvailable(string region)
         {
             int tile = Graph.IndexOf(region);
-            return tile >= 0 && (StateOf(tile) == TileState.Ready || !IsUnavailable(tile));
+            return tile >= 0 && IsTileAvailable(tile);
         }
+
+        bool IsTileAvailable(int tile) => m_State[tile] == TileState.Ready || !m_Unavailable[tile];
 
 
         public bool IsResident(int tile) => m_State[tile] != TileState.Unloaded;
@@ -275,7 +277,7 @@ namespace Game.World.Streaming
                 for (int k = 0; k < nb.Length; k++)
                 {
                     int j = nb[k];
-                    if (m_Unavailable[j]) continue;
+                    if (!IsTileAvailable(j)) continue;
                     double seg = Graph.SegmentDistanceTo(j, x, y, ax, ay);
                     m_Score[j] = Math.Min(m_Dist[j], seg);
                     m_Wanted[j] = m_Dist[j] <= loadR || seg <= Settings.marginM;

@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kwalifikacja oferty i jej ponowna kontrola używają `StreamingPolicy`. Scena bazowa liczy się w stanie Ready. Po wyładowaniu powrót zależy od addytywnej sceny w faktycznie wybranym tierze, a awaria wczytania wyłącza dostępność. Pierwszy odczyt .NET 7/7 na syntetycznych scenach.
 - Następny krok. `dotnet test tools/nav-runner --nologo -v minimal` oraz `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b154-s25 · porównanie regresji
+
+- Syntetyczny katalog scen ze starą kwalifikacją 2/7, ze wspólną polityką 7/7. Pierwszy pełny przebieg runnera 151/151. Zaktualizowano oba wiersze backlogu i doprecyzowano zachowanie streamera, by gotowy sąsiad nadal był uwzględniany przy podejmowaniu decyzji o utrzymaniu go w pamięci. Obejrzano PNG 920 × 532.
+- Następny krok. `dotnet test tools/nav-runner --no-restore --nologo -v minimal` po korekcie i odczyt `artifacts/codex-b154-s25/pytest.xml` po zakończeniu bieżącego procesu.
