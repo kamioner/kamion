@@ -1853,3 +1853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dopasowano osie obu piór do powierzchni szyby i przeniesiono końce gumy do tej samej płaszczyzny obrotu co maska. Jazda i Visual QA korzystają z tej samej pozy oraz zegara.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/exterior/check_wiper_sweep.py -- artifacts/codex-b141-s25`.
+
+## codex-b141-s25 · odbiór offline
+
+- Blender 4.2.16, 401 faz. Maksymalne odchylenie końca od maski z oka kierowcy: lewa 64,86 → 13,04 mm, prawa 14,65 → 6,06 mm. Obejrzano pięć par PNG. GIS 77/77 w 138,85 s.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b141-s25`. Po integracji wykonać High clear i overcast według WYNIKI.md. Lista kafli do odświeżenia jest pusta.
