@@ -1,0 +1,54 @@
+=== B-194
+.....                                                                    [100%]
+5 passed, 12 deselected in 0.93s
+=== B-195
+....                                                                     [100%]
+4 passed in 1.27s
+=== B-196
+.....                                                                    [100%]
+5 passed in 1.64s
+=== B-197
+.....                                                                    [100%]
+5 passed, 12 deselected in 3.11s
+=== B-198
+........                                                                 [100%]
+8 passed, 12 deselected in 1.64s
+=== B-199
+...                                                                      [100%]
+3 passed, 12 deselected in 1.03s
+=== B-201
+....................                                                     [100%]
+============================== warnings summary ===============================
+tests/test_perf_0281.py::test_textures_cached_and_equal_to_the_single_literal
+tests/test_perf_0281.py::test_textures_cached_and_equal_to_the_single_literal
+  D:\kamion-wt\codex-review-held4-s25\artifacts\codex-review-held4-s25\tmpow4q7z6d\tools\worldgen\streetscape\furniture_textures.py:95: UserWarning: ADR0102 scan missing: corrugated_iron_03; flat furniture texture fallback
+    out = {**{f"furniture_{k}": pole_texture(k) for k in ("galv", "grey", "concrete", "bollard", "footing")},
+
+tests/test_perf_0281.py::test_textures_cached_and_equal_to_the_single_literal
+tests/test_perf_0281.py::test_textures_cached_and_equal_to_the_single_literal
+  D:\kamion-wt\codex-review-held4-s25\artifacts\codex-review-held4-s25\tmpow4q7z6d\tools\worldgen\streetscape\furniture_textures.py:95: UserWarning: ADR0102 scan missing: brushed_concrete; flat furniture texture fallback
+    out = {**{f"furniture_{k}": pole_texture(k) for k in ("galv", "grey", "concrete", "bollard", "footing")},
+
+tests/test_perf_0281.py::test_textures_cached_and_equal_to_the_single_literal
+tests/test_perf_0281.py::test_textures_cached_and_equal_to_the_single_literal
+  D:\kamion-wt\codex-review-held4-s25\artifacts\codex-review-held4-s25\tmpow4q7z6d\tools\worldgen\streetscape\furniture_textures.py:96: UserWarning: ADR0120 concrete scan missing; neutral plinth fallback
+    "furniture_plinth": plinth_texture()}
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 6 warnings in 48.41s
+=== B-206
+.                                                                        [100%]
+============================== warnings summary ===============================
+D:\kamion-wt\codex-review-held4-s25\artifacts\codex-review-held4-s25\tmp3_fewco1\tests\gis\test_osm_extract_cache.py:13
+  D:\kamion-wt\codex-review-held4-s25\artifacts\codex-review-held4-s25\tmp3_fewco1\tests\gis\test_osm_extract_cache.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 1.44s
+=== B-183
+...........                                                              [100%]
+11 passed in 0.16s
+=== B-180
+......                                                                   [100%]
+6 passed in 7.31s
+Failed branches: []
