@@ -1823,3 +1823,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano `--report` z SHA-256, wynikami tras, stanu grafu i próby CPU/GC oraz `--krtg` do podania migawki regionu C. xUnit 142 → 144 zielone. Cztery bramki GIS 77/77. Runner bazowy zaplanował 36 tras, 0 rozbieżności, 0 B GC.
 - Następny krok. `dotnet run -c Release --no-build --project tools/nav-runner/Runner -- --report artifacts/codex-b102-s25/raport-a.json`, powtórzyć do `raport-b.json` i sprawdzić zmienioną kopię wzorców.
+
+## codex-b102-s25 · przekazanie
+
+- Lokalne raporty A/B identyczne poza czasem, 36 tras i 0 rozbieżności w obu, 0 B GC. Mutacja G01 dała 1 rozbieżność i exit 2. Porównano pełny tekst konsoli i obejrzano oba PNG offline. Raport i migawki są w artifacts/codex-b102-s25.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b102-s25`, następnie uruchomić porównanie dwóch migawek KRTG według WYNIKI.md i odebrać High clear/overcast.
