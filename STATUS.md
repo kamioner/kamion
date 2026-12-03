@@ -1537,3 +1537,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano po 2 kadry Blender High przed/po dla każdego odcinka w clear, overcast i night. Przygotowano pomiary rozstawu i przekroju jezdni; 17/17 podstaw ma jezdnię z obu stron. Ponowne pytest po korekcie: 82/82.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b094-lamps-s25`. Do odtworzenia `bialystok-industrial-c` i `bialystok-maczka`. Komendy oraz pozy kontrolne są w WYNIKI.md.
+
+## B-090 — audyt wejścia
+- Kod nadal zależy od kolejności indeksów ADR 0141, a ścieżkę nocną `_FAR_FACADE` wycofano w `c6e578b02` po X8000. ADR 0354 ma osobny test pierścienia i nie zmienia `FarSkyline`.
+- Następny krok: `git diff -- game/Assets/_Project/Rendering/Shaders/WorldSurface.shader` po wdrożeniu głębi i emisji działającej na istniejących danych GLB.
