@@ -1923,3 +1923,28 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Liczba wpisów 193 → 213, wszystkie wcześniejsze wiersze zachowane. Budżety GIS 77/77. Dodatkowe testy 33 PASS, 1 FAIL w historycznym wzorcu tekstur ADR 0281 (brakuje field_bale_atlas). Zawężono B-207/B-209/B-211 po sprawdzeniu dowodów i potwierdzono stary bbox mozaiki ORTO. Raport i dowody w artifacts/codex-backlog-r9-s25, brak kafli do odświeżenia po audycie.
 - Następny krok lidera po publikacji #12. `git diff bcf9690c5..codex-backlog-r9-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Unity opisano w WYNIKI.md.
+
+## codex-b202-s25 · rozpoznanie
+
+- Baza e02541328. Oba kroki GIS w CI nadal nakładają się. HANDOVER i raport codex-gis-speed-s25 potwierdzają optymalizację fixture, bez zmiany selekcji i odbioru B-202.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest tests/gis --collect-only -q` i porównanie selekcji unit, pełnej oraz not unit.
+
+## codex-b202-s25 · podział CI
+
+- Workflow wybiera unit i not unit w dwóch krokach, a oba wypisują 10 najwolniejszych operacji. Drugi krok nadal egzekwuje KAMION_LFS_REQUIRED i zależy od sukcesu pierwszego.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-b202-s25/proba.ps1` po przygotowaniu fixture i porównaniu list node ID.
+
+## codex-b202-s25 · kolekcja pytest
+
+- Kolekcja rzeczywistego zestawu GIS przez wgpy.cmd: unit 313, pełna 4263, not unit 3950. Porównanie list rozróżnia wielkość liter i potwierdza pełne pokrycie po podziale i 313 powtórzeń przed.
+- Następny krok. `Get-Content artifacts/codex-b202-s25/porownanie.txt` po próbie skipów, LFS i błędów oraz ukończeniu czterech bramek budżetowych.
+
+## codex-b202-s25 · odbiór selekcji i przypadków CI
+
+- Porównanie XML JUnit przeszło dla sukcesu, błędu unit, błędu drugiego kroku oraz wymaganego LFS pozostawionego jako wskaźnik. W obu wersjach skipy raw i opcjonalnego LFS są zgodne. Obejrzano oba diagramy PNG. Zaktualizowano oba wiersze backlogu.
+- Następny krok. `Get-Content artifacts/codex-b202-s25/pytest-budzety.txt -Tail 18` po zakończeniu biegu, a następnie publikacja WYNIKI.md.
+
+## codex-b202-s25 · przekazanie
+
+- Cztery bramki budżetowe GIS 77/77 w 73,89 s. WYNIKI.md zawiera listy node ID, JUnit, logi, obejrzane PNG i wyniki pomiaru syntetycznego. Brak kafli do odświeżenia.
+- Następny krok lidera po publikacji #12. `git diff e02541328..codex-b202-s25 -- .github/workflows/ci.yml docs/owner/BACKLOG-S21.md STATUS.md` i weryfikacja dwóch kroków zadania GIS na pierwszym przebiegu CI po integracji.
