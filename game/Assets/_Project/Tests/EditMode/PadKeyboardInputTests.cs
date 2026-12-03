@@ -438,7 +438,7 @@ namespace Game.Tests
             Assert.AreEqual(PadUserTuning.KeySpeedMin, c.Tuning.KeySteerScale);
 
             var future = InputBindingsStore.FromJson("{\"schema\":7,\"newThing\":{\"a\":[1,\"]}\"]},\"stickExponent\":2,\"overrides\":\"x\"}", f);
-            Assert.AreEqual(InputBindingsStore.CurrentSchema, future.Schema, "newer file: known fields kept");
+            Assert.AreEqual(7, future.Schema, "newer schema version retained");
             Assert.AreEqual(2f, future.Tuning.StickExponent, 1e-6f);
             Assert.AreEqual("x", future.OverridesJson);
         }

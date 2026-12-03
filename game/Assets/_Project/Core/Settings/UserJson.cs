@@ -12,8 +12,8 @@ namespace Game.Core.Settings
         public static Dictionary<string, object> ReadObjectOrNull(string text)
             => ReadObjectOrNull(text, false);
 
-        // Store the original JSON literals so an older writer can round-trip future values losslessly.
-        internal static Dictionary<string, object> ReadRawObjectOrNull(string text)
+        /// <summary>Reads objects as dictionaries and other values as original JSON literals.</summary>
+        public static Dictionary<string, object> ReadRawObjectOrNull(string text)
             => ReadObjectOrNull(text, true);
 
         static Dictionary<string, object> ReadObjectOrNull(string text, bool raw)
@@ -28,7 +28,8 @@ namespace Game.Core.Settings
             catch (FormatException) { return null; }
         }
 
-        internal static string WriteRawObject(Dictionary<string, object> document)
+        /// <summary>Writes dictionaries and JSON literals produced by <see cref="ReadRawObjectOrNull"/>.</summary>
+        public static string WriteRawObject(Dictionary<string, object> document)
         {
             var output = new StringBuilder();
             AppendObject(output, document, 0);
