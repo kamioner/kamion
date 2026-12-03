@@ -1978,3 +1978,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Windows PowerShell i testy dystrybucji 88/88. Rozmiary zestawów plików w trzech ZIP-ach `-NoCrashes` przed → po: 1 → 3, 1 → 1, 1 → 1. Tekst raportu jest zanonimizowany, a pominięty DMP i brak źródeł mają osobne wpisy. Obejrzano PNG przed i po. Uzupełniono oba wiersze backlogu.
 - Następny krok. `Get-Content artifacts/codex-b229-s25/pytest-budzety.txt -Tail 10` po zakończeniu biegu, a następnie publikacja WYNIKI.md.
+
+## codex-b229-s25 · przekazanie
+
+- Budżety GIS 77/77 w 81,62 s. Raport z zestawieniem przed/po i PNG dostępny w `artifacts/codex-b229-s25/WYNIKI.md`. B-229 nie wymaga odświeżania kafli ani osobnego przebiegu Unity.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b229-s25`, po integracji `Zbierz-logi.cmd -NoCrashes` z nowej paczki Windows i kontrola ZIP.
