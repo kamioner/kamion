@@ -44,9 +44,11 @@ Panel sterowania (`ControlSettingsPanel`) dotyczy kierownicy/pedałów/kamery i 
    `TruckAudioController` porównuje jedną liczbę na klatkę (zero GC w pętli jazdy). Dźwięki pojazdu (opony, wiatr,
    pneumatyka) idą tylko przez ogólną — osobny kanał „pojazd” to ewentualne rozszerzenie.
 9. **Panel `PcSettingsPanel`** (przycisk „Ekran, grafika, dźwięk” w menu startowym, poza telefonami): edytuje kopię;
-   „Zastosuj” zapisuje i stosuje, „Anuluj” / Esc / pad B odrzuca, „Przywróć domyślne” wczytuje domyślne do kopii.
-   Zmiana rozdzielczości/trybu → okno „Zachować nowy tryb ekranu?” z odliczaniem **15 s** (WORKING_VALUE) i powrotem do
-   poprzedniego trybu (domyślny fokus na „Przywróć”). Nawigacja: każdy element to `Selectable` z jawną nawigacją
+   „Zastosuj” zapisuje pozostałe ustawienia i włącza podgląd nowej rozdzielczości/trybu na komputerze.
+   „Zachowaj” zapisuje tryb ekranu. Po **15 s** (WORKING_VALUE), po wybraniu „Przywróć” lub przy błędzie zapisu
+   gra przywraca stan okna sprzed podglądu. Przerwanie procesu przed decyzją pozostawia ostatni potwierdzony tryb w pliku (B-162).
+   „Anuluj” / Esc / pad B odrzuca edycję, a podczas odliczania przywraca okno. „Przywróć domyślne” wczytuje domyślne do kopii.
+   Domyślny fokus dialogu jest na „Przywróć”. Nawigacja: każdy element to `Selectable` z jawną nawigacją
    (wiersze w kolejności czytania, lewo/prawo w wierszu), zaznaczenie przewija się w widok, ramka fokusu (obrys).
    Styl: ten sam płaski ciemny panel co `ControlSettingsPanel`, bez ikon, neonów i rozmyć (docs/06 §7).
 10. **Adapter tierów (H7):** `IGraphicsTierApplier` + `QualityLevelTierApplier` (domyślnie `QualityTiers.Apply` po nazwie).

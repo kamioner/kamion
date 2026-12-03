@@ -66,7 +66,7 @@ namespace Game.UI.Settings
         GameObject m_Dialog;
         Text m_DialogCountdown;
         PcDisplaySettings m_RevertWindow;     // window as it was before "Zastosuj" (runtime state)
-        PcDisplaySettings m_RevertSettings;   // display part of the file before "Zastosuj"
+        PcDisplaySettings m_PreviewDisplay;
         HudPrefsData m_HudPending, m_HudApplied;
         TouchControlsMode m_TouchPending, m_TouchApplied;
         bool m_MirrorsPending, m_MirrorsApplied;
@@ -126,13 +126,18 @@ namespace Game.UI.Settings
 
         public void Apply()
         {
+            if (Confirm.Pending) return;
             Pending.Sanitize();
-            bool displayChanged = !Pending.display.SameAs(Applied.display);
-            m_RevertWindow = PcSettingsRuntime.ReadCurrentDisplay();
-            m_RevertSettings = Applied.display.Clone();
-            PcSettingsRuntime.Commit(Pending, applyDisplay: displayChanged);
+            bool previewDisplay = PcSettingsRuntime.IsDesktopPlayer && !Pending.display.SameAs(Applied.display);
+            if (previewDisplay)
+            {
+                m_RevertWindow = PcSettingsRuntime.ReadCurrentDisplay();
+                m_PreviewDisplay = Pending.display.Clone();
+            }
+            PcSettingsRuntime.Commit(Pending, previewDisplay);
             Applied = PcSettingsRuntime.Current.Clone();
             Pending = Applied.Clone();
+            if (previewDisplay) Pending.display = m_PreviewDisplay.Clone();
             HudPreferences.Set(m_HudPending);
             m_HudApplied = m_HudPending = HudPreferences.Current;
             UiPreferences.TouchControls = m_TouchPending;
@@ -144,28 +149,39 @@ namespace Game.UI.Settings
                 c.Save();
                 m_MirrorsApplied = m_MirrorsPending;
             }
-            if (displayChanged && PcSettingsRuntime.IsDesktopPlayer) OpenConfirm();
+            if (previewDisplay) OpenConfirm();
             RefreshAll();
         }
 
         public void KeepDisplay()
         {
+            if (!Confirm.Pending) return;
+            if (!PcSettingsRuntime.CommitDisplay(m_PreviewDisplay))
+            {
+                RevertDisplay();
+                return;
+            }
             Confirm.Keep();
             Debug.Log("[SETTINGS] display kept");
-            CloseConfirm();
+            FinishDisplayPreview();
         }
 
-        /// <summary>Countdown ran out or "Przywróć": the window goes back and the file gets the old display part again.</summary>
+        /// <summary>Countdown ran out or "Przywróć": restore the window captured before the preview.</summary>
         public void RevertDisplay()
         {
+            if (m_PreviewDisplay == null) return;
             Confirm.Revert();
-            var s = Applied.Clone();
-            s.display = m_RevertSettings ?? s.display;
-            PcSettingsRuntime.Commit(s, applyDisplay: false);
-            if (m_RevertWindow != null && PcSettingsRuntime.IsDesktopPlayer) PcSettingsRuntime.ApplyDisplay(m_RevertWindow);
+            PcSettingsRuntime.ApplyDisplay(m_RevertWindow);
+            Debug.Log("[SETTINGS] display reverted");
+            FinishDisplayPreview();
+        }
+
+        void FinishDisplayPreview()
+        {
+            m_PreviewDisplay = null;
+            m_RevertWindow = null;
             Applied = PcSettingsRuntime.Current.Clone();
             Pending = Applied.Clone();
-            Debug.Log("[SETTINGS] display reverted");
             CloseConfirm();
             RefreshAll();
         }

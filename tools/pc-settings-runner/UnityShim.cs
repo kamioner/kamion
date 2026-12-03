@@ -6,7 +6,12 @@ namespace UnityEngine
 {
     internal static class JsonUtility
     {
-        static readonly JsonSerializerOptions Options = new JsonSerializerOptions { IncludeFields = true, WriteIndented = true };
+        static readonly JsonSerializerOptions Options = new JsonSerializerOptions
+        {
+            IncludeFields = true,
+            IgnoreReadOnlyProperties = true,
+            WriteIndented = true
+        };
 
         public static string ToJson(object value, bool prettyPrint) => JsonSerializer.Serialize(value, Options);
 

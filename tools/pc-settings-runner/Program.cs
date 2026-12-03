@@ -12,6 +12,11 @@ internal static class Program
 {
     static int Main(string[] args)
     {
+        if (args.Length != 2)
+        {
+            Console.Error.WriteLine("Usage: PcSettingsRunner verify <artifacts-directory>");
+            return 2;
+        }
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         string command = args[0];
         Application.persistentDataPath = Path.GetFullPath(args[1]);
@@ -24,6 +29,11 @@ internal static class Program
                 Console.Out.Flush();
                 Thread.Sleep(Timeout.Infinite);
                 return 1;
+            case "keep":
+            case "timeout":
+            case "revert":
+                Decide(command);
+                return 0;
             case "restart":
                 PcSettingsRuntime.ApplyAtStartup(false, false);
                 var settings = PcSettingsRuntime.Current;
@@ -31,8 +41,13 @@ internal static class Program
                                   " fps=" + Application.targetFrameRate + " hud=" + settings.hudScale +
                                   " volume=" + AudioListener.volume);
                 return 0;
-            case "before":
-                return RunInterrupted(expectProposal: true);
+            case "verify":
+                RunInterrupted();
+                RunDecision("keep", "1280x720 borderless");
+                RunDecision("timeout", "1600x900 windowed");
+                RunDecision("revert", "1600x900 windowed");
+                Console.WriteLine("PASS 4/4");
+                return 0;
             default:
                 throw new ArgumentException("Unknown command: " + command);
         }
@@ -61,9 +76,9 @@ internal static class Program
         return proposal.display;
     }
 
-    static int RunInterrupted(bool expectProposal)
+    static void RunInterrupted()
     {
-        var store = Seed(expectProposal ? "before" : "after-kill");
+        var store = Seed("after-kill");
         using var preview = Start("preview-and-wait", store.Directory);
         string state;
         try { state = ReadLine(preview); }
@@ -75,8 +90,56 @@ internal static class Program
         Check(state == "preview=1280x720 borderless", state);
         Console.WriteLine(state);
         Console.WriteLine("terminated-before-decision=true");
-        CheckRestart(store, expectProposal ? "1280x720 borderless" : "1600x900 windowed");
-        return 0;
+        CheckRestart(store, "1600x900 windowed");
+    }
+
+    static void Decide(string command)
+    {
+        PcSettingsRuntime.ApplyAtStartup(false, false);
+        var originalWindow = PcSettingsRuntime.ReadCurrentDisplay();
+        var confirmed = PcSettingsRuntime.Current.display.Clone();
+        var proposal = ApplyProposal();
+        var store = PcSettingsRuntime.Store;
+        string beforeDecision = File.ReadAllText(store.FilePath);
+        Check(store.Load(out _).display.SameAs(confirmed), "Preview leaked to disk");
+        Check(PcSettingsRuntime.Current.display.SameAs(confirmed), "Preview leaked to Current");
+        Check(Display(PcSettingsRuntime.ReadCurrentDisplay()) == Display(proposal), "Window did not enter preview");
+
+        var timer = new DisplayConfirmTimer();
+        timer.Start();
+        if (command == "keep")
+        {
+            Check(PcSettingsRuntime.CommitDisplay(proposal), "Could not save confirmation");
+            timer.Keep();
+            Check(timer.Current == DisplayConfirmTimer.State.Kept, "Timer did not accept confirmation");
+            Check(store.Load(out _).display.SameAs(proposal), "Confirmed display was not saved");
+        }
+        else
+        {
+            if (command == "timeout")
+            {
+                Check(!timer.Tick(timer.Seconds - 1), "Timer expired early");
+                Check(timer.Tick(1), "Timer failed to expire");
+            }
+            else timer.Revert();
+            PcSettingsRuntime.ApplyDisplay(originalWindow);
+            Check(timer.Current == DisplayConfirmTimer.State.Reverted, "Timer did not revert");
+            Check(PcSettingsRuntime.ReadCurrentDisplay().SameAs(originalWindow), "Window did not revert");
+            Check(File.ReadAllText(store.FilePath) == beforeDecision, "Revert rewrote the settings file");
+        }
+        Console.WriteLine("decision=" + command + " window=" + Display(PcSettingsRuntime.ReadCurrentDisplay()));
+    }
+
+    static void RunDecision(string command, string display)
+    {
+        var store = Seed("after-" + command);
+        using var child = Start(command, store.Directory);
+        string state = ReadLine(child);
+        Wait(child);
+        Check(child.ExitCode == 0, "Decision failed: " + command);
+        Check(state == "decision=" + command + " window=" + display, state);
+        Console.WriteLine(state);
+        CheckRestart(store, display);
     }
 
     static void CheckRestart(PcSettingsStore store, string display)
