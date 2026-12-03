@@ -220,7 +220,7 @@ namespace Game.Gameplay
         {
             if (!nav.HasPosition || ws.Policy == null || !m_Jobs.DeliveryAvailable(job, nav.regionId, ws.Policy.IsTileAvailable)) return false;
             var trailer = CoupledTrailer();
-             if (trailer == null || trailer.Preset.ToString() != job.cargoPreset) return false;
+            if (trailer == null || trailer.Preset.ToString() != job.cargoPreset) return false;
             int current = ws.Graph.IndexOf(nav.regionId);
             if (current < 0) return false;
             var tile = ws.Graph.Tiles[current];

@@ -2082,3 +2082,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ2-s25 · codex-b190-s25
 - Scalono codex-b190-s25 (2177e58b5b4030e08317163906e6a1967c92cc72). Zachowano integracyjny STATUS.md.
 - Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist.
+
+## codex-post12-integ2-s25 · kontrola scaleń
+- Potwierdzono 39 scaleń. Uzupełniono siedem wierszy kryteriów odbioru z gałęzi źródłowych. Paket testów dystrybucji 131/131.
+- Następny krok. pwsh -NoProfile -File artifacts/codex-post12-integ2-s25/testy.ps1 -SzerokiGis.
