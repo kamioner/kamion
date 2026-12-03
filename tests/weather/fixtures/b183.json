@@ -1,0 +1,56 @@
+{
+  "calibration_status": "WORKING_VALUE",
+  "dry_asphalt_friction_scale": 1.0,
+  "wet_asphalt_friction_scale": 0.625,
+  "wet_wiper_threshold": 0.25,
+  "cases": [
+    {
+      "id": "dry",
+      "surface": "regional_asphalt",
+      "precipitation": 0,
+      "road_wetness": 0,
+      "glass_wetness": 0,
+      "expected": {"road_shader": 0, "glass_water": 0, "wiper_clip": "dry", "friction_scale": 1.0}
+    },
+    {
+      "id": "rain_onset",
+      "surface": "regional_asphalt",
+      "precipitation": 1,
+      "road_wetness": 0,
+      "glass_wetness": 1,
+      "expected": {"road_shader": 0, "glass_water": 1, "wiper_clip": "wet", "friction_scale": 1.0}
+    },
+    {
+      "id": "rain_on_wet_road",
+      "surface": "regional_asphalt",
+      "precipitation": 1,
+      "road_wetness": 1,
+      "glass_wetness": 1,
+      "expected": {"road_shader": 1, "glass_water": 1, "wiper_clip": "wet", "friction_scale": 0.625}
+    },
+    {
+      "id": "wet_road_after_rain",
+      "surface": "regional_asphalt",
+      "precipitation": 0,
+      "road_wetness": 1,
+      "glass_wetness": 0,
+      "expected": {"road_shader": 1, "glass_water": 0, "wiper_clip": "dry", "friction_scale": 0.625}
+    },
+    {
+      "id": "drying_road",
+      "surface": "regional_asphalt",
+      "precipitation": 0,
+      "road_wetness": 0.5,
+      "glass_wetness": 0.5,
+      "expected": {"road_shader": 0.5, "glass_water": 0.5, "wiper_clip": "wet", "friction_scale": 0.8125}
+    },
+    {
+      "id": "lab_wet_pad",
+      "surface": "authored_wet_asphalt",
+      "precipitation": 0,
+      "road_wetness": 0,
+      "glass_wetness": 0,
+      "expected": {"road_shader": 0, "glass_water": 0, "wiper_clip": "dry", "friction_scale": 0.625}
+    }
+  ]
+}
