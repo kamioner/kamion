@@ -1662,3 +1662,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-097 gotowy. Cztery bramki GIS 76/76 i testy audio 111/111 w osobnych przebiegach. Porównanie Git potwierdziło identyczne nagrania przed i po ADR 0232. Kafle do redo: brak.
 - Następny krok dla lidera po przebudowie #12, pod slotem heavy: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter ElevenLabsEngineAudioTests`. Następnie odsłuch Win64 zgodnie z WYNIKI.md.
+
+## codex-b031-barrier-s25 · audyt źródeł
+- ADR 0128 i dane C zawierają D-3/D-6. B-024 rozwiązuje lico Putry. ADR 0146 opisuje H, jednak siatka ma tylko jedną półkę i odsunięty środnik. Kapa Bieżeństwa ma w override 1,00 m, a ADR 0159 nadal wskazuje prostokątne spoiny zamiast krzyżowych.
+- Następny krok: `rg -n 'SCREEN_POST|build_bridge_extras' tools/worldgen/roads/meshing.py` i pomiar porównawczy minimalnej poprawki oraz nakładka na lokalne ortofoto GUGiK 2024.
