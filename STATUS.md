@@ -1493,3 +1493,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pierwszy pytest: 98 passed, 1 failed. Cztery bramki budżetowe przeszły. Nowa regresja wymagała wierzchołka dokładnie w połowie przęsła, chociaż odsunięcie ściany wzdłuż normalnej zmienia współrzędną X. Po korekcie tolerancji test celowany przeszedł.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_chain_bollards_0183.py
+
+- Końcowy pytest przez wgpy.cmd: 99 passed, w tym cztery wymagane bramki budżetowe. Porównanie buforów GLB potwierdza zmianę tylko w LOD0 obu wariantów przęsła. Dowody i WYNIKI.md w głównym katalogu artifacts/codex-b058-chain-s25.
+- Następny krok dla lidera po fali 20: `pwsh -File artifacts/codex-b058-chain-s25/odbior-pc.ps1 -Etap przed`, `git merge --no-ff codex-b058-chain-s25`, `pwsh -File artifacts/codex-b058-chain-s25/odbior-pc.ps1 -Etap po -Redo`. Redo: bialystok-dojlidy, chunk 3_2.
