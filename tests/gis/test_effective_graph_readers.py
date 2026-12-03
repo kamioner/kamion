@@ -223,6 +223,7 @@ EFFECTIVE = {   # walk graph geometry / topology next to the generated network -
     "scripts/export-route.py", "scripts/map-audit-cameras.py", "tools/ui/build_nav_map.py",
     "tools/worldgen/navgraph/build_route_graph.py", "tools/worldgen/streaming/route_links.py", "tools/worldgen/navgraph/measure_axis_offset.py",
     "tools/worldgen/roads/build_world.py",            # route_polyline (control cameras, route QA)
+    "tools/worldgen/roads/bridge_seams.py",           # neighbour bridge profiles through pipeline.build_network
     "tools/worldgen/qa/dw678_speed_profile.py",       # directional route audit
     "tools/worldgen/roads/pipeline.py", "tools/worldgen/streetscape/water_banks.py", "tools/worldgen/validate/common.py",
 }
@@ -303,5 +304,5 @@ def test_every_graph_reader_is_classified():
 def test_effective_readers_use_the_one_loader(rel):
     src = (ROOT / rel).read_text(encoding="utf-8")
     uses_control_route = rel == "scripts/export-route.py" and "control_route_path(a.region" in src
-    assert "effective_graph" in src or "load_graph(" in src or uses_control_route
+    assert "effective_graph" in src or "load_graph(" in src or "pipeline.build_network(" in src or uses_control_route
     assert "CS.apply(" not in src or rel.endswith("pipeline.py"), "no own copy of the override logic"
