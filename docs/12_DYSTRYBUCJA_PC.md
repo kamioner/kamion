@@ -89,9 +89,13 @@ Paczka dokłada `kamion-nav-odbl.zip` i `THIRD_PARTY_NOTICES.txt` z zasobów kon
 atrybucji widnieje na ekranie „Informacje”. Pozostałe dodatki to `README.txt` z wymaganiami D74, instrukcją
 uruchomienia i logów, `SHA256SUMS.txt`, `collect-logs.ps1` oraz `Zbierz-logi.cmd`.
 
-Skrypt: `scripts/package-windows.py` (stdlib, Python ≥ 3.10). Zip powtarzalny (posortowane wpisy, stała data
-2000-01-01, stałe uprawnienia; README zawiera datę pakowania). Odmawia: buildu dev (bez `--allow-dev`), brudnego
-checkoutu (bez `--allow-dirty`), braku `Kamion.exe`/`Kamion_Data`/`UnityPlayer.dll`. `--release` dodatkowo kończy
+Skrypt: `scripts/package-windows.py` (stdlib, Python ≥ 3.10). Wpisy ZIP są posortowane i mają stałe uprawnienia
+oraz znacznik czasu 2000-01-01. Opcjonalne `--package-date RRRR-MM-DD` wpisuje do `README.txt` datę podaną
+przez pakującego. Domyślnie pole daty jest pomijane. Do odtworzenia ZIP-a użyj tych samych wejść i opcji,
+w tym tej samej wartości `--package-date`, jeśli była podana. Pakowanie nie odczytuje daty z zegara systemowego.
+
+Skrypt odmawia spakowania buildu dev (bez `--allow-dev`), buildu z brudnego checkoutu (bez `--allow-dirty`)
+lub buildu bez `Kamion.exe`, `Kamion_Data` lub `UnityPlayer.dll`. `--release` dodatkowo kończy
 się kodem 3 przy otwartych blokerach z §5. Testy: `uv run --no-project --with pytest pytest tests/dist -q` (CI: job `dist-tests`).
 
 ## 3. Zip vs instalator, podpis, wersje

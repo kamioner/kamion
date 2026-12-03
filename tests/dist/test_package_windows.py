@@ -12,6 +12,7 @@ import json
 import shutil
 import sys
 import zipfile
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -295,7 +296,7 @@ def test_cleanup_failure_preserves_result_and_allows_retry(tmp_path, monkeypatch
         return original_rmtree(path, *args, **kwargs)
 
     with monkeypatch.context() as patch:
-        patch.setattr(pw, "extras", lambda *args: {**original_extras(*args), "README.txt": b"new payload"})
+        patch.setattr(pw, "extras", lambda *args, **kwargs: {**original_extras(*args, **kwargs), "README.txt": b"new payload"})
         patch.setattr(Path, "replace", replace)
         patch.setattr(shutil, "rmtree", rmtree)
         result = pw.main(args)
@@ -323,14 +324,47 @@ def test_cleanup_failure_preserves_result_and_allows_retry(tmp_path, monkeypatch
         assert archive.read(f"{zname(build)}/README.txt") == b"new payload"
 
 
-def test_reproducible(tmp_path):
+@pytest.mark.parametrize("pinned", [False, True], ids=["default", "pinned"])
+def test_reproducible(tmp_path, monkeypatch, record_property, pinned):
     b = make_build(tmp_path)
-    a, c = tmp_path / "a", tmp_path / "c"
-    assert pw.main([str(b), "--out-dir", str(a)]) == 0
-    assert pw.main([str(b), "--out-dir", str(c)]) == 0
-    za = (a / f"{zname(b)}.zip").read_bytes()
-    zc = (c / f"{zname(b)}.zip").read_bytes()
-    assert za == zc  # README carries today's date only; same day = identical bytes
+    package_name = zname(b)
+    pinned_date = "2026-11-30"
+    args = ["--package-date", pinned_date] if pinned else []
+    archives = []
+    headers = []
+
+    class SimulatedDate(date):
+        @classmethod
+        def today(cls):
+            return simulated_day
+
+    monkeypatch.setattr(pw, "date", SimulatedDate)
+    for simulated_day in (date(2026, 12, 3), date(2026, 12, 4)):
+        out = tmp_path / simulated_day.isoformat()
+        assert pw.main([str(b), "--out-dir", str(out), *args]) == 0
+        data = (out / f"{package_name}.zip").read_bytes()
+        archives.append(data)
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            readme = archive.read(f"{package_name}/README.txt").decode("utf-8-sig")
+            headers.append(readme.splitlines()[1])
+            assert {entry.date_time for entry in archive.infolist()} == {pw.ZIP_DATE}
+        record_property(f"{simulated_day}.sha256", hashlib.sha256(data).hexdigest())
+        record_property(f"{simulated_day}.bytes", len(data))
+        record_property(f"{simulated_day}.readme", headers[-1])
+
+    assert archives[0] == archives[1]
+    if pinned:
+        assert all(f"data paczki {pinned_date}" in header for header in headers)
+    else:
+        assert all("data paczki" not in header and "spakowano" not in header for header in headers)
+
+
+@pytest.mark.parametrize("value", ["2026-02-29", "20261203", "2026-12-03T00:00:00"])
+def test_package_date_rejects_invalid_input(tmp_path, capsys, value):
+    with pytest.raises(SystemExit) as error:
+        pw.main([str(tmp_path / "missing-build"), "--package-date", value])
+    assert error.value.code == 2
+    assert "expected a valid date in YYYY-MM-DD format" in capsys.readouterr().err
 
 
 def test_dev_build_refused_unless_allowed(tmp_path):
