@@ -1956,3 +1956,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cache SHA-256 jest lokalny dla każdego etapu. Po nadpisaniu paczki preflight odrzuca ją przed publikacją (3 → 0 indeksów). Dla zgodnych wejść SHA-256 indeksów zgodne 3/3, a kosztem kontroli jest 5 → 6 otwarć i 7936 → 12 032 B. Pytest 93/93, w tym 77/77 testów budżetowych. Obejrzano PNG obu prób.
 - Następny krok. Sprawdzić na bazie dodatkowy błąd `test_terrain_fallback_supplies_only_missing_nodes` z `tests/gis/test_wave_offline.py` i zapisać `artifacts/codex-b199fix-s25/WYNIKI.md`.
+
+## codex-b199fix-s25 · przekazanie
+
+- Raport, obejrzane PNG i logi przed/po są lokalnie i w głównym `artifacts/codex-b199fix-s25/`. Dodatkowy test metadanych NMT odtworzył ten sam błąd na bazie (11 PASS, 1 FAIL w obu próbach). Lista kafli do odświeżenia jest pusta. P2 stempli pozostawiono do wspólnej migracji kontraktu z runnerem po #12.
+- Następny krok lidera po publikacji #12. `git diff a2f8a3a28..codex-b199fix-s25 -- tools/worldgen tests/gis/test_wave_preflight.py`, następnie odbiór High clear i overcast na istniejącym imporcie według WYNIKI.md.
