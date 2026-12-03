@@ -1568,3 +1568,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wygenerowano lokalny prefab TRAKT. Build StandaloneWindows64 i przebieg WindowsPlayer: 24/24 PASS, w tym 27 cm (Δv 0,210 m/s), złożenie i lądowanie. Próba rampy jest dostępna w Edytorze (PlayMode 25/25).
 - Następny krok: dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --out artifacts/codex-b077b-contact-s25/runner
+
+- Odbiór B-077 r2 zakończony. WindowsPlayer Δv 0,20970 m/s przy bramce 0,35 m/s. W oknie uderzenia pionowe obciążenie siodła 47,44–58,19 kN, runner 48,93–58,23 kN.
+- Testy: xUnit fizyki 338/338, runner 159 scenariuszy i 991 kontroli, nav-runner 119/119, cztery bramki budżetowe GIS 76/76. Obejrzano PNG High clear/overcast przed i po oraz wykres offline.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b077b-contact-s25. Kafle do redo: brak. Dowody w artifacts/codex-b077b-contact-s25/WYNIKI.md.
