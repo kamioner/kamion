@@ -1933,3 +1933,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przed zmianą GIS zebrał 4263 testy i 0 z trzech wskazanych modułów. Osobny przebieg dał 19 PASS i 1 FAIL (brak atlasu we wzorcu). Dodano job `worldgen-tests`, jawny atlas i dwie syntetyczne tekstury w katalogu pytest.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/worldgen/tests/test_determinism_0173.py tools/worldgen/tests/test_perf_0281.py tools/worldgen/tests/test_profile_build_world.py` przed i po kontrolowanym usunięciu atlasu z eksportu.
+
+## codex-b201-s25 · odbiór kroku CI
+
+- Zebrano i zaliczono 20/20 przez `wgpy.cmd`. Przy tymczasowym usunięciu atlasu ten sam krok zwrócił kod 1 (19 PASS, 1 FAIL). Przywrócono oryginalne bajty eksportera. YAML oraz `uv lock --check --offline --project tools/worldgen` przeszły. Uzupełniono oba wiersze B-201.
+- Następny krok. Sprawdzić wynik uruchomionych czterech plików GIS przez `Get-Content artifacts/codex-b201-s25/pytest-budzety.txt -Tail 6`, zapisać WYNIKI.md i skopiować dowody do katalogu zespołu.
