@@ -1449,3 +1449,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Krok 4. Weryfikacja końcowa przez wgpy.cmd: 78/78. Pomiar A/B: partery 11/161 → 0/161, budynki z zasłoniętym otworem 49 → 13, identyczny SHA-256 siatek, LOD0 952 518 i LOD1 99 267 trójkątów po obu stronach. Obejrzano PNG Blender clear/overcast przed i po. Raport i kamera kontrolna w artifacts/codex-b035b-floors-s25.
 - Następny krok dla lidera po fali 20: git merge --no-ff codex-b035b-floors-s25. Pod slotem heavy odtworzyć tylko bialystok-industrial-c i wykonać High clear/overcast według WYNIKI.md.
+
+## codex-b044-rosti-s25
+- Krok 1. Audyt ADR 0179/0185/0196/0242 i kodu Dojlid. Okładzina i wyłączenie okienek są wdrożone. Recenzja 0185 opisuje czarną obróbkę jako wadę renderu. Południowy uskok wymaga pomiaru NMPT.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/dsm_roof_levels.py --region bialystok-dojlidy --bbox-en 600 205 755 395 --cache artifacts/codex-b044-rosti-s25/nmpt.asc
