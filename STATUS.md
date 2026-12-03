@@ -1818,3 +1818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - High ma już limit dwóch renderów lusterek na klatkę i testy harmonogramu. G3 wciąż wybiera próg czasu klatki według tieru. Historyczne High/30 i otwarte pomiary opisują GATE-3 oraz ADR 0046 i 0152.
 - Następny krok. `pwsh -NoProfile -File tests/scripts/test-gate3-budget.ps1` po podłączeniu progów do zadanego FPS i dodaniu metadanych pomiaru.
+
+## codex-b115-s25 · implementacja
+
+- G3 wybiera p95/p99 z zadanego FPS, PSS z tieru. Raport zapisuje rozdzielczość systemu i gry, statystyki renderów lusterek oraz końcowy limit i fallback. Plan G3-A High/30 i test historycznych wyników przechodzą offline.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/perf/tests` z `PYTHONPATH=tools/perf/src`, osobno cztery testy GIS. Potem odbiór PNG i opis pomiarów lidera.

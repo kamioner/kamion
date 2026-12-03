@@ -133,7 +133,8 @@ def build_report_md(run: dict, fm, windows, therm, quality, charts: list[str], t
     if summary:
         lines.append(
             f"Build: `{summary.get('build', '?')}`, tier `{summary.get('qualityTier', '?')}`, "
-            f"targetFps {summary.get('targetFps', '?')}, rozdzielczość {summary.get('resolution', '?')}"
+            f"końcowy limit {summary.get('targetFps', '?')} FPS, "
+            f"fallback {summary.get('capFallback') or '—'}, rozdzielczość gry {summary.get('resolution', '?')}"
         )
     lines.append("")
     lines.append("## Werdykt jakości pomiaru")
@@ -160,6 +161,9 @@ def build_report_md(run: dict, fm, windows, therm, quality, charts: list[str], t
     lines.append(f"| frame_ms p50 / p95 / p99 / max | {_fmt(fm.p50_ms)} / {_fmt(fm.p95_ms)} / {_fmt(fm.p99_ms)} / {_fmt(fm.max_ms)} ms |")
     lines.append(f"| GPU p50 / p95 / p99 | {_fmt(fm.gpu_p50_ms)} / {_fmt(fm.gpu_p95_ms)} / {_fmt(fm.gpu_p99_ms)} ms (n={fm.gpu_n}) |")
     lines.append(f"| CPU main p50 / p95 / p99 | {_fmt(fm.cpu_p50_ms)} / {_fmt(fm.cpu_p95_ms)} / {_fmt(fm.cpu_p99_ms)} ms (n={fm.cpu_n}) |")
+    mirrors = metrics_json.get("mirrorRendersPerFrame")
+    if mirrors:
+        lines.append(f"| rendery lusterek na klatkę, średnia / maksimum | {mirrors['mean']} / {mirrors['max']} |")
     lines.append(f"| frame pacing MAD / RMS od celu | {_fmt(fm.pacing_mad_ms)} / {_fmt(fm.pacing_rms_ms)} ms |")
     lines.append(f"| klatki > 1.5x celu (> {1.5 * fm.target_ms:.2f} ms) | {fm.over_1_5x_count} ({fm.over_1_5x_pct:.2f} %) |")
     lines.append(f"| janky frames (> 2x celu = {2.0 * fm.target_ms:.2f} ms) | {fm.janky_count} ({fm.janky_pct:.2f} %) |")

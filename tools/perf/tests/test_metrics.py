@@ -184,6 +184,14 @@ def test_detect_target_fps_from_summary():
     assert detect_target_fps({}, override=60) == 60
 
 
+def test_detect_target_fps_preserves_requested_target_after_fallback():
+    fallback = {"summary": {"targetFps": 30, "capFallback": "thermal"}}
+    assert detect_target_fps({**fallback, "metrics": {"requestedFps": 60}}) == 60
+    gate = {**fallback, "gate3-result": {"fps": 60}}
+    assert detect_target_fps(gate) == 60
+    assert detect_target_fps(gate, override=30) == 30
+
+
 def test_target_ms_values():
     assert TARGET_MS[30] == pytest.approx(33.3333, abs=1e-3)
     assert TARGET_MS[60] == pytest.approx(16.6667, abs=1e-3)

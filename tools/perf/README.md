@@ -45,7 +45,7 @@ Nieznane kolumny w `frametimes.csv` → błąd z komunikatem (żadnych cichych p
 - **Percentyle**: nearest-rank — `rank = ceil(p*n)` (min 1), wartość `sorted[rank-1]`; identycznie jak `Get-Percentile` w `scripts/device-metrics.ps1`. **Nie** interpolacja liniowa.
 - **FPS średni** = `n / (t_last - t_first)` po warm-up (jak `metrics.json`); dodatkowo FPS harmoniczny = `1000 / mean(frame_ms)`.
 - **Warm-up**: domyślnie `frameTime.warmupSeconds` z `metrics.json` pomiaru (te same liczby co `device-metrics.ps1`), bez `metrics.json` 5 s (jak `-WarmupSeconds 5`); parametr `--warmup-s` nadpisuje.
-- **Cel klatki**: `--target-fps 30|60`, domyślnie `targetFps` z `summary.json` gdy 30/60, inaczej 30 → 33.333 / 16.667 ms.
+- **Cel klatki**: `--target-fps 30|60`, potem `requestedFps` z `metrics.json`, `fps` z `gate3-result.json` albo `targetFps` z `summary.json` (pierwsza wartość 30/60, w razie braku 30). Limit końcowy gry i tryb fallbacku są podane osobno.
 - **Frame pacing**: MAD i RMS odchylenia `frame_ms` od celu [ms].
 - **> 1.5× celu**: procent klatek z `frame_ms > 1.5 * target_ms` (przy 30 FPS: > 50.0 ms).
 - **Janky frames**: definicja lokalna (sekcja gfxinfo w tych zrzutach nie raportuje własnej liczby): `frame_ms > 2 * target_ms` — klatka pominęła ≥ 2 pełne vsynci (przy 30 FPS: > 66.667 ms).
