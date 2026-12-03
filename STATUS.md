@@ -1741,3 +1741,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dopisano cztery pozy P1B do eksportu ADR 0246 na indeksach 43–46. Zapisano osobne wysokości i epoki oraz kandydatów poza pokryciem w sbs_p1b.authored.json. Blender pokazał oba pomosty z poziomu górnej jezdni; po pierwszym porównaniu przesunięto 003 o 3,50 m do prawego pasa. Obejrzano PNG clear i overcast.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3/test_g3_poses.py`.
+
+- Odbiór offline: cztery bramki budżetowe GIS i zestaw ADR 0246, 90 zaliczonych i 6 pominiętych prób POSIX. Eksport 46/46, dotychczasowe 42 pozy zgodne z 4bcdeaf8d. Raport i 24 PNG w artifacts/codex-b007-cams-s25 (również w katalogu głównym artefaktów). Kafle do redo: brak. Poza pokryciem: 018, 019, 020.
+- Następny krok dla lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b007-cams-s25/UNITY-QA.md`.
