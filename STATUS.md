@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kolektor opisuje paczkę i logi osobnymi wpisami. Czyta [BOOT] z kopii przeznaczonej do ZIP, sprawdza pełną parę SHA i skrót treści oraz oznacza brak, sprzeczność i pliki bez powiązania.
 - Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist/test_collect_logs.py
+
+## codex-b227-s25 · pierwsza próba
+
+- Wczesny powrót z odczytu pozostawiał uchwyt w przypadku niepełnej lub sprzecznej tożsamości. Strumień jest zamykany w finally. Fixture pozwala każdemu PowerShellowi wyznaczyć własną ścieżkę modułów po błędzie autoload Get-FileHash w 5.1.
+- Następny krok. Ponowić cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist/test_collect_logs.py i porównać rzeczywiste system.txt z obu wersji.

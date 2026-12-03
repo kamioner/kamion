@@ -32,6 +32,9 @@ def boot_line(identity):
 
 def collect(root, shell, build, current, previous, collector=COLLECTOR):
     env = dict(os.environ, USERNAME="fixture-user", COMPUTERNAME="fixture-pc")
+    # Each engine initializes its own module path (the caller may be another PowerShell version).
+    env.pop("PSMODULEPATH", None)
+    env.pop("PSModulePath", None)
     for name in ("USERPROFILE", "TEMP", "LOCALAPPDATA"):
         folder = root / name
         folder.mkdir(parents=True)

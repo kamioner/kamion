@@ -61,8 +61,10 @@ function Copy-IfExists([string]$src, [string]$dst) {
 function Get-PlayerLogIdentity([string]$path) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return 'missing' }
     $identity = $null
+    $reader = $null
     try {
-        foreach ($line in [IO.File]::ReadLines($path)) {
+        $reader = [IO.File]::OpenText($path)
+        while ($null -ne ($line = $reader.ReadLine())) {
             if ($line -cnotmatch '^\[BOOT\] Kamion(?:\s|$)') { continue }
             if ($line -notmatch '^\[BOOT\] Kamion \S+ \(([0-9a-f]{7,40})(?:-dirty)?\) content=([0-9a-f]{12})(?:\s|$)') {
                 return 'unknown (incomplete or invalid [BOOT] identity)'
@@ -72,6 +74,7 @@ function Get-PlayerLogIdentity([string]$path) {
             $identity = $candidate
         }
     } catch { return 'unknown (log unreadable)' }
+    finally { if ($reader) { $reader.Dispose() } }
     if ($identity) { return $identity }
     return 'unknown (no [BOOT] identity)'
 }
