@@ -1716,3 +1716,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline gotowy. Pytest 90/90, obejrzane PNG clear/overcast i rzut AD8A. CSV obejmuje 209 stref wejść, w tym B2D9 bez dopasowania w siatce, oraz 98 stref z utwardzeniem blisko stóp stopni. Artefakty WYNIKI.md i UNITY-QA.md zawierają punkty do odbioru.
 - Następny krok dla lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25/UNITY-QA.md`. Redo dotyczy `bialystok-industrial-c`.
+
+## codex-b057-rosti-s25
+
+- Sprawdzono backlog rundy 3, ADR 0196 i 0242, raport 0196 oraz B-044/B-061. Generator ma obie bramy i obsługę utraty przypięcia. Brakuje ram i betonowego dojścia przy progu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b057-rosti-s25/export.py before` po przygotowaniu eksportu porównawczego.
