@@ -1424,3 +1424,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-backlog-audit-s25 · weryfikacja
 - Wszystkie 133 historyczne wiersze zachowane. Sprawdzono 99 statusów i 15 zleceń w TOP-15. Cztery bramki budżetowe GIS: 76 passed w 58,98 s. Obejrzano cztery archiwalne PNG B-024 w High clear/overcast przed i po (Blender).
 - Następny krok dla lidera: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-audit-s25/WYNIKI.md'` i wybór kolejnego zlecenia z TOP-15 oraz uzgodnienie redo z kolejką wydania.
+
+## codex-b077-curb-s25 · audyt
+- ADR 0228 jest scalony (bf75392cd, historyczne Win64 PlayMode 194/194). Brak aktualnego porównania siły zderzaka (próba 27 cm w Unity odtwarza koła na warstwie WorldKerb). Do pomiaru różnice solvera nadwozia i adaptera.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only kerb_step_27cm_42kmh_comb --no-multi --out artifacts/codex-b077-curb-s25/runner`.
