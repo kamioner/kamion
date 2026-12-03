@@ -1709,3 +1709,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wygenerowano i obejrzano plansze porównawcze FBX Low/High. Testy: fotometria .NET 187/187 oraz cztery bramki budżetowe GIS 76/76.
 - Następny krok: `pwsh -NoProfile -File tools/lamp-check/b067-unity.ps1 -Plan`
+
+- Krok 4. Przebieg dla lidera zaplanowany na 40 wywołań Visual QA. `-Plan` potwierdził 18 stanów na tier w dusk oraz po dwie klatki stanów High w clear i overcast. Próbka kontrolna czerwieni skryptu ROI dała Y=0,212600.
+- Następny krok: `git diff --check f34f666c8..HEAD`
