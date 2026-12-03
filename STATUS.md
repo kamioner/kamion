@@ -1819,3 +1819,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu prób: `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release`.
 - Krok 2. Testy PlayMode: 2 próby fizyki na współdzielonym liczniku z kontrolą dodatnią, 3 tryby ruchomej kamery, proceduralny kontroler audio z silnikiem, tłem i przekaźnikiem. Pomiar ograniczony do wątku głównego.
 - Następny krok: `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release` oraz kompilacja zmienionych klas PlayMode przez Roslyn.
+- Krok 3. Pomiar kamery dostaje ruch bezpośrednio na testowym Transformie, więc nie wymaga dodatkowego kroku PhysX. Roslyn C# 9 skompilował zmienione klasy PlayMode i istniejące `PerfLoop0244Tests` EditMode. Przebudowano zależności Core i dwóch bibliotek pojazdu z bieżących źródeł. .NET fizyka 341/341, GIS 77/77. Zwolniono slot heavy.
+- Następny krok: `Get-Content artifacts/codex-b106-s25/roslyn-B106.playmode.Compile.log, artifacts/codex-b106-s25/gis.log` i przygotowanie raportu dla lidera.

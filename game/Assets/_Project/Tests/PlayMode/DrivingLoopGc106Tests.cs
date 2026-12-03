@@ -53,7 +53,7 @@ namespace Game.Tests
                     for (int i = 0; i < Frames; i++)
                     {
                         float lateral = (i & 1) == 0 ? 1f : -1f;
-                        body.position += new Vector3(lateral * 0.02f, 0f, 0.12f);
+                        rig.target.position += new Vector3(lateral * 0.02f, 0f, 0.12f);
                         body.linearVelocity = new Vector3(lateral, 0f, 12f);
                         fixedUpdate();
                         rig.AddLookDelta(new Vector2(lateral * 2f, 0f));
