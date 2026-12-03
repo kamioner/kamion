@@ -177,7 +177,7 @@ namespace Game.Controls
             map.Disable();
             var op = action.PerformInteractiveRebinding(bindingIndex)
                 .WithControlsExcluding("<Keyboard>/escape")
-                .WithCancelingThrough(gamepad ? "<Gamepad>/start" : "<Keyboard>/backspace")
+                .WithCancelingThrough(DrivingActionCatalog.RebindCancelPath(gamepad))
                 .WithTimeout(10f)
                 .OnMatchWaitForAnother(0.1f);
             op = op.WithControlsHavingToMatchPath(gamepad ? "<Gamepad>" : "<Keyboard>");   // keys also fit Axis actions (Key is a Button is an Axis)

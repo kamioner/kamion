@@ -184,6 +184,16 @@ namespace Game.Controls
             return null;
         }
 
+        public static string RebindCancelPath(bool gamepad) => gamepad ? "<Gamepad>/start" : "<Keyboard>/backspace";
+
+        public static string RebindPromptPl(bool gamepad)
+        {
+            string path = RebindCancelPath(gamepad);
+            string label = gamepad ? GamepadControlLabel(path) : KeyboardControlLabel(path);
+            string instruction = gamepad ? "Naciśnij przycisk pada" : "Naciśnij klawisz";
+            return $"{instruction} ({label} = anuluj)…";
+        }
+
         static readonly System.Collections.Generic.Dictionary<string, string> s_KeyboardLabels =
             new System.Collections.Generic.Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
             {

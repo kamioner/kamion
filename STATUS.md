@@ -1913,3 +1913,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0264, HANDOVER i raport polskich etykiet potwierdzają wspólny katalog nazw wierszy. B-192 pozostaje otwarte: monit pada w tej bazie skraca etykietę. Raport B-189 dokumentuje osobną zmianę obsługi anulowania na gałęzi oczekującej na integrację.
 - Następny krok. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj -c Release` po dodaniu próby zgodności etykiety, ścieżki i monitu.
+
+## codex-b192-s25 · implementacja i próba .NET
+
+- Katalog wyznacza ścieżkę anulowania i składa polski monit z etykiety wiersza. Zmiana karty kończy aktywny nasłuch. Próby katalogu 2/2 w osobnym projekcie .NET, ponieważ bazowy `ControlsTests.csproj` ma brak atrapy `Color`. Dodano przypadki EditMode i rozszerzono PlayMode Boot do odbioru lidera.
+- Następny krok. `Get-Content artifacts/codex-b192-s25/pytest-gis.txt` po zakończeniu bramek i przegląd PNG przed/po.

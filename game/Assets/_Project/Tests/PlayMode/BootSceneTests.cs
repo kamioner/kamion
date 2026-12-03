@@ -61,11 +61,17 @@ namespace Game.Tests
                 Assert.IsTrue(bindings.GetComponentsInChildren<Text>().Any(t => t.text == "CZUŁOŚĆ KLAWIATURY"));
                 AssertSteeringRows(bindings, 2, "Kierownica w lewo", "Kierownica w prawo");
                 if (capture != null) CaptureBindings(bindings, camera, capture, captureDir, "klawiatura");
+                StartThrottleRebind(bindings);
+                AssertBindingsStatus(bindings, "Naciśnij klawisz (Backspace = anuluj)…");
+                if (capture != null) CaptureBindings(bindings, camera, capture, captureDir, "klawiatura-nasluch");
                 FindButton(bindings, "Pad").onClick.Invoke();
                 yield return null;
                 Assert.IsTrue(bindings.GetComponentsInChildren<Text>().Any(t => t.text == "CZUŁOŚĆ PADA"));
                 AssertSteeringRows(bindings, 1, "Kierownica");
                 if (capture != null) CaptureBindings(bindings, camera, capture, captureDir, "pad");
+                StartThrottleRebind(bindings);
+                AssertBindingsStatus(bindings, "Naciśnij przycisk pada (środkowy prawy przycisk = anuluj)…");
+                if (capture != null) CaptureBindings(bindings, camera, capture, captureDir, "pad-nasluch");
                 FindButton(bindings, "Zamknij").onClick.Invoke();
                 yield return null;
                 Assert.IsTrue(bindings == null && settings != null, "back to Boot settings");
@@ -82,6 +88,19 @@ namespace Game.Tests
                     Object.Destroy(capture);
                 }
             }
+        }
+
+        static void StartThrottleRebind(InputBindingsPanel bindings)
+        {
+            var throttle = bindings.GetComponentsInChildren<Button>()
+                .First(b => b.name == "Binding" && b.transform.parent.name == "Row Gaz");
+            throttle.onClick.Invoke();
+        }
+
+        static void AssertBindingsStatus(InputBindingsPanel bindings, string expected)
+        {
+            var status = bindings.PanelRect.GetComponentsInChildren<Text>().Single(t => t.name == "Status");
+            Assert.AreEqual(expected, status.text);
         }
 
         static void AssertSteeringRows(InputBindingsPanel bindings, int buttonsPerRow, params string[] expectedRows)
