@@ -1578,3 +1578,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: pwsh artifacts/codex-b063-lamps-s25/compare.ps1
 - Krok 10. Kadry PO potwierdziły przyciemnienie prostokąta i rozlew ograniczony do ramki. Na Low wykazały też przeciek barwy przy krawędzi taśmy bocznej i obudowie lampy po zmianie układu UV. Zwiększono odstęp atlasów Trim i Lights z 4 do 8 px High (1 → 2 px Low, WORKING_VALUE), trwa drugi wypiek naczepy.
 - Następny krok: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py -- --manifest artifacts/codex-b063-lamps-s25/repack-trailer/trailer_manifest.json
+- Krok 11. Pierwszy EditMode dał 28 niepowodzeń sondy GPU przez zastaną względną ścieżkę KamionLampPools.hlsl po relokacji shadera testowego. Poprawiono przepisywanie ścieżki w TruckPaintProbe. Pierwsze 32 kadry PO zachowano osobno do porównania atlasów.
+- Następny krok: pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'LampRegulationTests|TruckLampEncodingTests|TruckLampLensTests|TruckRegulationLampTests|NightTruck0297Tests'
