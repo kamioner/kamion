@@ -1958,3 +1958,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - DK19 `703484277` i Spacerowa `305194000` mają kontynuację w grafie `01` wyciętym z przypiętego OSM. Dwa dopasowania w dokładności 1 mm. Macierz daje 2 → 0 → 2 zamknięte wyloty kotwicy. Zaktualizowano plan i oba wiersze backlogu.
 - Pierwszy przebieg GIS zaliczył 85 prób, w tym 77 bramek budżetowych. Wykonano 14 prób reguł C# pod .NET oraz obejrzano oba schematy GIS. Następny krok. `Get-Content artifacts/codex-b213-s25/pytest-etap9.txt -Tail 10` po ponowieniu prób ze sprawdzeniem spójności ciągów OSM i inwentarza obu stron.
+
+## codex-b213-s25 · przekazanie po buildzie #12
+
+- Ostateczna próba etapu 9: 8/8 PASS. W grafie próbnym `01` długości ciągłych fragmentów way OSM od granicy wynoszą 270,450 m na DK19 i 454,185 m na Spacerowej. Oba punkty mają zgodność E/N w zapisie do 1 mm.
+- Następny krok lidera po publikacji #12 i budowie pilota. `pwsh -File artifacts/regen-wave-27-s25/pilot-qa.ps1` po przygotowaniu i `chain.ps1`. Sprawdzić `dk8-wasilkow-03` i `dk19-sokolka-01` na finalnych eksportach oraz cykl wczytania i wyładowania w Unity. Dowody w `artifacts/codex-b213-s25/WYNIKI.md`.
