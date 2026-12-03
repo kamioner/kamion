@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano cztery przypadki w §5.1 instrukcji PC i oznaczono oba wpisy B-222 jako odebrane offline. Tabela wskazuje osobno zapis `nav.trip`, usunięcie `nav.dest.<region>` i pierwszeństwo argumentu startowego.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b222-s25 · odbiór i przekazanie
+
+- 8/8 kontroli źródeł i 77/77 testów w czterech bramkach GIS (98,05 s). Obejrzano PNG przed i po. Raport WYNIKI.md zawiera plan kontroli Win64 i Unity. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b222-s25 -- docs/owner/BACKLOG-S21.md docs/owner/JAK-GRAC-PC.md STATUS.md`, potem próby restartu według WYNIKI.md.
