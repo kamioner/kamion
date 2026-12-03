@@ -1444,3 +1444,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b077-curb-s25 · bramki fizyki
 - Runner 159/159 i 987/987 kontroli, xUnit 338/338. Złożenie 40 t: 91,749 → 118,593°, siła 0 → 238,64 kN. Krawężnik: 161,33 → 66,92 kN; Unity 257,71 kN. Widziano wykresy A/B.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b077-curb-s25 · pytest
+- Wspólny przebieg Python: 110 passed, 1 failed. Cztery wymagane pakiety budżetowe GIS zaliczone. Jedyna czerwona asercja: tor jazdy na rondzie Bieżeństwa (`test_swept_path_gate3.py`), −0,45 m przy wymaganiu poniżej −0,50 m.
+- Następny krok: `pwsh artifacts/codex-b077-curb-s25/repro-visual-qa.ps1` — High clear i overcast pod slotem heavy.
