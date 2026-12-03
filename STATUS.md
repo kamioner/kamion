@@ -1886,3 +1886,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b172-s25 — odtworzenie offline
 - Fixture wypakował plik o polskiej nazwie. Test zatrzymał się na braku ścieżki literalnej w `SHA256SUMS.txt` (1 FAIL), zachowano rzeczywistą listę sprzed poprawki.
 - Następny krok po zapisie UTF-8 i dodaniu instrukcji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`.
+
+## codex-b172-s25 — poprawka i próba na Windows
+- Lista sum zachowuje polską ścieżkę w UTF-8 bez BOM. `Expand-Archive` oraz blok z README w PowerShell 7.7.0 potwierdziły wszystkie sumy i wykryły podmianę pliku z `[1]` oraz dwiema spacjami. Obejrzano PNG przed/po.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -541,7 +541,7 @@ def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compressle
                 digest = hashlib.sha256(src).hexdigest()
             sums.append((digest, arc))
             entries.append({"path": arc, "bytes": size, "sha256": digest})
-        listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("ascii", "backslashreplace")
+        listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("utf-8")
         zf.writestr(_zinfo(f"{root}/SHA256SUMS.txt", len(listing)), listing)
     shutil.move(tmp, zip_path)
     zip_sha = _sha256_file(zip_path)
