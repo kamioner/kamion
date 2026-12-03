@@ -1878,3 +1878,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
 - Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
+
+## codex-b173-s25 · rozpoznanie
+
+- Kod `write_package` łączy listę buildu z dodatkami bez kontroli nazw docelowych. Raport rundy 7 odtworzył dwa wpisy `README.txt`. W HANDOVER i raportach pakowania brak odbioru B-173. Kontrakt dystrybucji opisuje ADR 0271.
+- Następny krok. Dodać regresję pakerowi i uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k b173` na kodzie bazowym.
