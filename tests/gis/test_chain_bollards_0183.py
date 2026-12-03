@@ -82,8 +82,9 @@ def test_b058_lod0_keeps_opaque_chain_in_both_planes():
     vertices, uv = p["V"][p["T"]], p["UV"][p["T"]]
     for solid_uv in CB.UV_STRIP.values():
         core = vertices[np.isclose(uv, solid_uv).all(axis=(1, 2))]
-        # Inspect the sections meeting at midspan, away from the tube and eyelets.
-        core = core[np.isclose(core[:, :, 0], CB.BAY_M / 2).any(axis=1)]
+        # Facets are offset along their normals, which can move the midpoint vertex in X as well.
+        near_midspan = abs(core[:, :, 0] - CB.BAY_M / 2) <= CB.CORE_OFFSET_M
+        core = core[near_midspan.any(axis=1)]
         normals = np.cross(core[:, 1] - core[:, 0], core[:, 2] - core[:, 0])
         normals /= np.linalg.norm(normals, axis=1)[:, None]
         assert np.any(abs(normals[:, 1]) > .95)  # vertical strip
