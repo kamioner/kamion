@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ-s25 · skrypty offline
 - Trzy skrypty testowe zaliczone (worktree w trybie Local). Testy GPU A/B 20/20, DryRun planuje 16 przejazdów z overcast i naprzemienną kolejnością APK. Obejrzano źródłowe porównania PNG.
 - Następny krok. `Get-Content artifacts/codex-post12-integ-s25/gis.log,artifacts/codex-post12-integ-s25/physics.log,artifacts/codex-post12-integ-s25/nav.log` po zakończeniu bieżących prób.
+
+## codex-post12-integ-s25 · bramki budżetowe i .NET
+- Budżet GIS 77/77. PhysicsRunner 350/350, w tym 3/3 dla B-146. NavRunner 144/144. Oba runnery użyły lokalnego cache NuGet.
+- Kolekcja GIS 4279 przypadków, 12 wyłączono ze względu na zapis przez generatory. Trwa przebieg 4267 pozostałych.
+- Następny krok. `Get-Content artifacts/codex-post12-integ-s25/gis.log -Tail 40`.
