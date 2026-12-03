@@ -24,7 +24,17 @@ Etap kolei ADR 0217 jest włączony w 07 i 08. Odczyt przypiętego PBF oraz kilo
 | 08 | DK65 | 1134826743 | 741934,27 · 629896,10 | km 10,528 |
 | 08 | DK65 | 1124808606 | 741933,88 · 629930,36 | km 10,562 |
 
-Przed pilotem odtworzyć źródła torów przez `build_region` dla 07 i 08, następnie sprawdzić `rail.json`, zgodność płyt z niweletą jezdni i wyposażenia z referencją oraz ciągłość torów na szwie 07→08. Na szwie 08→09 sprawdzić z DK65 koniec toru OSM 1529391757 (106,55 m na zachód od osi drogi na szwie). W 09 most kolejowy nad Biebrzą ma własne nadpisanie `rail_bridge_silhouette`. Ewentualne przedłużenie torów do 09 wymaga odbioru razem z tym mostem.
+Przed pilotem odtworzyć źródła torów przez `build_region` dla 07 i 08, następnie sprawdzić `rail.json`, zgodność płyt z niweletą jezdni i wyposażenia z referencją oraz ciągłość torów na szwie 07→08.
+
+### Powiązanie torów z mostem na Biebrzy (B-207)
+
+[Profil przecięć](rail-profile-b207.csv) zawiera 10 punktów na 07→08 (9 way, w339429573 przecina krawędź dwa razy) oraz 1 punkt na 08→09. Azymut jest liczony od północy do wnętrza kafla docelowego. Znak kierunku OSM oznacza zgodność z kolejnością węzłów (+) albo ruch w odwrotnej kolejności (−). Offset jest mierzony po krawędzi od punktu DK65 z [rejestru szwów](szwy.csv), dodatnio na północ dla 07→08 i na wschód dla 08→09. Odległość do mostu oznacza odległość do końca od strony 08 czynnego przęsła w97087559, w linii prostej i po najkrótszym połączeniu wspólnych węzłów OSM. Graf obejmuje pełne way przecinające obwiednię 07–09. Połączenia grafowe opisują geometrię, a dopuszczalne relacje ruchu kolejowego są `UNVERIFIED`.
+
+Na szwie 07→08 wszystkie 10 przecięć ma odpowiadające osie pamięciowego `rail.Plan` z obu stron. Największa odległość punktu OSM do osi jednego z kafli to 0,007 m. Na 08→09 w1529391757 przecina granicę w (741821,558; 630015,000), 106,56 m na zachód od DK65. Wcześniejszy audyt dawał 106,55 m z uproszczonego wycinka ekstraktora. W 09 etap `rail` jest wyłączony. Współrzędne (741334,240; 630288,990) końca podejścia B-153 wypadają 559,387 m od szwu po osi w1529391757. Rzut końca ma odchylenie poprzeczne 0,001 m i różnicę azymutów 0,009°. Dalej do początku czynnego przęsła pozostaje 23,996 m wzdłuż tej samej osi. Odcinek od szwu do końca podejścia jest pomiarem zakresu przyszłego powiązania.
+
+**Odbiór 09.** Zachować obie kratownice `osowiec-biebrza-rail` w obecnych położeniach, z dotychczasowymi obrysami, materiałami i LOD. Po włączeniu B-153 zachować także jego szyny, podsypkę, słupy i przewody na czynnym przęśle oraz podejściach. Przyszłe powiązanie ma dojść do końca podejścia B-153 z jedną parą szyn, bez szczeliny, uskoku główek, nakładania podsypki, zdublowanego osprzętu i geometrii na historycznym przęśle. Nadpisanie powinno określać granicę własności geometrii na aktywnym torze w kaflu 09. Przed akceptacją porównać obie kratownice w tych samych kadrach High clear i overcast, sprawdzić High/Low i porównać profil główek szyn, skrajnię oraz cienie kontaktowe po obu stronach obu szwów. Rzędne główek, skrajnia i faktyczne styki siatek pozostają `UNVERIFIED` do pełnego odbioru.
+
+Odtworzenie pomiaru z lokalnego PBF oraz nadpisania B-153 z rewizji `c1969ae90`: `wgpy.cmd Data/Plans/d67-etap3/rail_profile.py artifacts/codex-b207-s25`. CSV zapisuje także odległość do osi `rail.Plan` po stronie każdego kafla. Puste pole dla 09 oznacza wyłączony etap.
 
 ## Dane lokalne i dalsza weryfikacja
 
