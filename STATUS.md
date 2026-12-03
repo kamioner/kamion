@@ -1963,3 +1963,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba sześciu przebiegów dała 3 855 próbek. Obejrzano trzy PNG. Hamowanie z opóźnionym kaflem zakończyło się 8,890/8,955 m przed granicą; z PBF wyznaczono po jednym przekroju skrajni dla każdego pomostu. GIS 83/83 (cztery bramki budżetowe i etap 8).
 - Następny krok. `git diff --check d58acb6d8` po wpisaniu wyniku, następczej kontroli Unity i komend odtworzenia.
+
+## codex-b212-s25 · przekazanie
+
+- Zaktualizowano plan fali 26 i oba wpisy B-212. WYNIKI.md, trzy obejrzane PNG, dyskowy CSV i log pytest skopiowano do wspólnych artifacts z potwierdzeniem SHA-256. Dodatkowe odświeżenie kafli nie jest wymagane, test w Unity dotyczy 16/17/18 w fali 26.
+- Następny krok lidera po publikacji #12. `git diff d58acb6d8..codex-b212-s25` i odbiór High clear/overcast po planowym imporcie fali 26 według WYNIKI.md.
