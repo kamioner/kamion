@@ -1923,3 +1923,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obliczenie środka i obu półzakresów bez przepełnienia. Gdy nie da się przedstawić wewnętrznego środka, skręt i oba pedały otrzymują zero. Próba B-191 10/10 zielona.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b191-s25 · dowody offline
+
+- Obejrzano PNG z pomiaru osi `wide-half`. Przed poprawką zapisano 47 punktów wykresu do wyjątku, po poprawce 65 punktów z całego zakresu. Pełny runner 17/23, sześć niezgodności schematu 5/6 sprzed B-191. Zaktualizowano oba wiersze backlogu.
+- Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-b191-s25/pytest-gis.log`.
