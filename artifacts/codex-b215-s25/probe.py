@@ -5,6 +5,7 @@ from ctypes import wintypes
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -160,6 +161,7 @@ def main():
         assert rows["direct-control"]["exit"] == 23
         assert rows["direct-control"]["stderr"] == "B-215: synthetic error before Boot\r\n"
         assert rows["direct-control"]["stdout"] == rows["direct-control"]["trace"].replace("\n", "\r\n")
+        shutil.copyfile(archive, HERE / "probka-syntetyczna.zip")
 
 
 if __name__ == "__main__":
