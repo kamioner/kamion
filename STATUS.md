@@ -1923,3 +1923,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza e931d65c4. Raport recenzji wskazuje jedno P2 dla B-189. Obecny kod oznacza całe zdarzenie klawiatury jako obsłużone, a runner sprawdza to zachowanie. W HANDOVER i raportach nie znaleziono wcześniejszej poprawki tej uwagi.
 - Następny krok po dopisaniu próby z pełnym stanem klawiatury. `dotnet run --project tests/rebinding/RebindingTests.csproj`
+
+## codex-b189fix-s25 · próba przed poprawką
+
+- Runner .NET z obsługą pełnego stanu klawiatury odtwarza błąd. Wynik 7/9. Anulowanie przywraca mapę i zgłasza jeden wynik bez zapisu, ale delta Backspace ginie, a pełna próbka pozostawia K wciśnięty. Log `artifacts/codex-b189fix-s25/przed.txt`.
+- Następny krok po przepuszczeniu zdarzenia. `dotnet run --project tests/rebinding/RebindingTests.csproj`

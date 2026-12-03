@@ -12,6 +12,7 @@ var scenarios = new (string Name, Action Run)[]
 {
     ("Odłączenie ostatniego pada i ponowny nasłuch", DisconnectAndRestart),
     ("Backspace na karcie Pad", CancelWithKeyboard),
+    ("Pełny stan z Backspace zwalnia K", CancelWithKeyboardAndReleaseOtherKey),
     ("Drugi pad pozostaje dostępny", KeepListeningWithAnotherPad),
     ("Odłączenie pada z kandydatem przy drugim padzie", DisconnectCandidateDevice),
     ("Dotychczasowe przyciski anulowania", BuiltInCancelControls),
@@ -65,7 +66,27 @@ void CancelWithKeyboard()
     var input = InputSystem.Send(keyboard, Backspace, eventType: typeof(DeltaStateEvent));
     Console.WriteLine($"  Backspace   {fixture.Snapshot()}");
     fixture.AssertCancelled(op, true);
-    Check(input.handled, "Backspace przechodzi do pozostałych akcji");
+    Check(!input.handled && keyboard.IsPressed(Backspace), "delta Backspace nie dotarła do klawiatury");
+}
+
+void CancelWithKeyboardAndReleaseOtherKey()
+{
+    const string otherKey = "<Keyboard>/k";
+    InputSystem.Connect();
+    using var fixture = new Fixture();
+    var keyboard = new Keyboard();
+    InputSystem.Send(keyboard, otherKey);
+    Check(keyboard.IsPressed(otherKey), "stan początkowy nie zawiera wciśniętego K");
+    var op = fixture.Start();
+
+    // A full state with only Backspace also releases K.
+    var input = InputSystem.Send(keyboard, Backspace);
+    Console.WriteLine($"  Pełny stan  obsłużone={input.handled}, K={keyboard.IsPressed(otherKey)}, {fixture.Snapshot()}");
+    fixture.AssertCancelled(op, true);
+    Check(!keyboard.IsPressed(otherKey), "K pozostał wciśnięty po anulowaniu nasłuchu");
+
+    InputSystem.Send(keyboard, Backspace);
+    fixture.AssertCancelled(op, true);
 }
 
 void KeepListeningWithAnotherPad()
