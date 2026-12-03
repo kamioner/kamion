@@ -26,7 +26,7 @@ Baza audytu `bcf9690c5`. Kolejność, priorytety i rozmiary to `WORKING_VALUE`. 
 
 | # | ID | Zadanie offline i kryterium odbioru |
 | ---: | --- | --- |
-| 1 | B-194 | Na fikcyjnej kotwicy sprawdzić LF, CRLF i zmianę treści grafu. Obie wersje końców linii mają potwierdzić ten sam GLB, zmieniona treść ma zgłosić niezgodność. Zachować kontrolę SHA-256 binariów. |
+| 1 | B-194 | **Odebrane offline na `codex-b194-s25`.** Fikcyjna kotwica akceptuje LF i CRLF z tym samym manifestem i GLB, odrzuca zmienioną treść grafu i wykrywa zmianę bajtów GLB High lub Low przy tym samym rozmiarze. |
 | 2 | B-195 | Użyć dwóch małych ZIP-ów o tej samej nazwie wpisu oraz jednego uszkodzonego. Po zmianie paczki ekstrakcja zwraca nowe bajty, a błąd nie publikuje częściowego wyniku. Ponowny odczyt zgodnego ZIP korzysta z cache. |
 | 3 | B-196 | Na dwóch małych rastrach i kopii sygnatury sprawdzić zmianę bbox, SHA i trybu maski osobno. Każda istotna zmiana odświeża mozaikę, a zgodny przypadek zwraca te same wymiary, zasięg i SHA. |
 | 4 | B-197 | Sprawdzić pustą listę, znany kafel, literówkę oraz listę mieszaną w `regional_inputs`. Podać nieznane ID przed zapisem i zachować poprawne działanie dla pełnej kolejki i podzbioru. |
@@ -571,7 +571,7 @@ Porównano kod, HANDOVER i raporty tasków. B-039 ma już próbę seedów, ADR 0
 
 | ID | Obszar | Luka | Dowód i punkt wejścia | Priorytet | Rozmiar |
 | --- | --- | --- | --- | --- | --- |
-| B-194 | worldgen / determinizm | Preflight kotwicy liczy surowy SHA grafu, a manifest świata ma SHA grafu po normalizacji LF. Syntetyczny graf przechodzi w LF i odpada po zmianie końców linii na CRLF. | `wave_preflight.anchor_files`, `roads/build_world.py`, ADR 0173, `artifacts/codex-backlog-r9-s25/proba.txt` | P1* | S |
+| B-194 | worldgen / determinizm | **Odebrane offline na `codex-b194-s25`.** Preflight i generator manifestu liczą SHA-256 grafu po normalizacji CRLF do LF. Kontrola rozmiaru i surowego SHA-256 GLB High i Low pozostaje aktywna. | `wave_preflight.anchor_files`, `roads/build_world.py`, ADR 0173, `tests/gis/test_wave_preflight.py`, `artifacts/codex-b194-s25/WYNIKI.md` | P1* | S |
 | B-195 | worldgen / cache | Ekstrakcja GPKG omija istniejący plik o tej samej nazwie po zmianie zawartości ZIP. Próba dwóch paczek zachowała pierwszą treść przy odczycie drugiej. | `build_region.extract_from_zip`, ADR 0166, `artifacts/codex-backlog-r9-s25/proba.txt` | P1* | M |
 | B-196 | worldgen / cache | Sygnatura mozaiki ORTO obejmuje manifest i tryb maski. Nie obejmuje bbox ani wersji ustawień mozaiki. Próba przesunęła bbox o 1 m przy tym samym manifeście i dostała poprzedni zasięg oraz ten sam SHA. | `build_region.build_ortho`, `tests/gis/test_wave_preflight.py`, `artifacts/codex-backlog-r9-s25/proba.txt`, wariant bbox w planie fali 24 | P1* | S |
 | B-197 | źródła / walidacja | Filtrowanie indeksów regionalnych nie rozlicza ID spoza kolejki. Próba z literówką `pliot` zakończyła się sukcesem bez kontroli kafla. | `wave_inputs.regional_inputs`, wywołanie `wave_preflight inputs`, `artifacts/codex-backlog-r9-s25/proba.txt` | P1* | S |
