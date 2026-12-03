@@ -1973,3 +1973,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano tabelę pierwszeństwa i trzy próby A/B/C. Odbiór #12 odsyła do arkusza, a oba wiersze backlogu wskazują stan offline i otwartą próbę playera.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_postbuild_windows.py` i przegląd archiwalnych PNG Boot.
+
+## codex-b214-s25 · weryfikacja i przekazanie
+
+- 87/87 pytest przez wgpy.cmd, w tym 77 GIS i 10 skrótów Windows. Dziewięć asercji .NET dla domyślnych ustawień, sprzętowego tieru, tempa i polityki ekranu. Obejrzano cztery archiwalne PNG Boot High. Dowody w WYNIKI.md. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b214-s25 -- docs/owner STATUS.md`, następnie A/B/C z arkusza na kontach testowych z logiem, zrzutami oraz `gitSha` i `contentHash` paczki.
