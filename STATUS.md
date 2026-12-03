@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano bramkę Unity przed buildem oraz współdzielone źródło walidacji w runnerze .NET. Pierwsza próba celowana 5/5, katalog 13 definicji, 0 błędów, 116 jawnych braków pomiaru lub grafu.
 - Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj -p:NuGetAudit=false` i cztery testy GIS przez `wgpy.cmd`.
+
+## codex-b158-s25 · odbiór offline i przekazanie
+
+- .NET 149/149 (B-158 5/5), GIS 77/77 w 108,65 s. Obejrzano PNG diagnostyki i archiwalne High clear/overcast. Skopiowano raport i siedem dowodów do wspólnego katalogu z kontrolą SHA-256. Kafle do odświeżenia przez B-158: brak.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b158-s25`. Kontrola bramki w Unity z poprawnym katalogiem i fixture odrzucanym zduplikowanym ID jest opisana w `artifacts/codex-b158-s25/WYNIKI.md`.
