@@ -1853,3 +1853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport B-135 przypina ręcznie tylko eksport Lipowej. Kod nadal czyta współdzielone pliki instancji bez sprawdzenia manifestu. ADR 0173 definiuje normalizację SHA źródeł, a ADR 0279 kontekst pary D-42/D-43.
 - Następny krok. Dodać kontrolę pochodzenia i kompletności, następnie `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dw678_speed_profile.py`.
+
+## codex-b135fix-s25 · kontrola manifestu i regresja
+
+- Audyt zapisuje SHA PBF, grafu efektywnego, wejść grafu i plików instancji. Ujawnia brakujące chunki, wyklucza nadmiarowe względem manifestu i oznacza rozbieżności `UNVERIFIED`. Cztery regresje syntetyczne przeszły.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/dw678_speed_profile.py --output artifacts/codex-b135fix-s25 --cached-signs` i cztery bramki budżetowe GIS.
