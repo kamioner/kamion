@@ -1667,3 +1667,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt stanu zastanego po ADR 0141/0169/0353. Importer ma U-20 i B-1 oraz jeden zestaw rozstrzygniętych zapór dla siatek i kolizji. Brak U-35 i U-3 w ścieżce zamknięć. ADR 0169 nie zweryfikował tekstu załącznika nr 4.
 - Następny krok: `curl.exe -fL https://eli.gov.pl/api/acts/DU/2019/2311/text/I/D20192311-c2.pdf -o artifacts/codex-b038-closures-s25/załącznik.pdf`, potem porównać urządzenia z wybranymi wylotami C.
+- Potwierdzono Dz.U. 2019 poz. 2311, zał. 4, §2.3/11.2/13.5. Importer składa poprzeczne moduły U-20b i dwie stałe czerwone soczewki U-35 w istniejącym submeshu. Nie dodano U-3 wskazującej przejazd przez pełne zamknięcie.
+- Następny krok: `dotnet run --project artifacts/codex-b038-closures-s25/probe -- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-b038-closures-s25`, porównać geometrię przed/po i regresję ResolveClosures.

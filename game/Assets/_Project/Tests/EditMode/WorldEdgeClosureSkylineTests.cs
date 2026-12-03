@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>ADR 0141: grouped road closures (double U-20 board, B-1 on carriageways) and the far skyline bounds.</summary>
+    /// <summary>Road closure meshes (U-20b, U-35, B-1) and the far skyline bounds.</summary>
     public class WorldEdgeClosureSkylineTests
     {
         static readonly System.Type Builder = System.Type.GetType("Game.World.Import.WorldEdgeBuilder, Game.World.Import.Editor", true);
@@ -124,17 +124,27 @@ namespace Game.Tests.EditMode
         }
 
         [Test]
-        public void ServiceRoadClosure_HasBoardsButNoSign_AndFewerTrianglesThanTheOldLayout()
+        public void ServiceRoadClosure_HasTwoSteadyRedLensesAndNoB1()
         {
             var mesh = new Mesh();
             try
             {
                 var closures = new List<WorldBoundary.Closure> { Closure(0f, 0f, 4f) };
                 Builder.GetMethod("BuildClosureGroupMesh").Invoke(null, new object[] { mesh, closures });
-                Assert.That(mesh.bounds.max.y, Is.EqualTo(131.25f).Within(0.02f), "post tops 1.25 m, no sign");
-                // Old single-board layout for a 9 m span: 5 barriers x 10 + 18 fields x 10 + 5 posts x 10 = 280 triangles.
-                long tris = (long)(mesh.GetIndexCount(0) + mesh.GetIndexCount(1)) / 3;
-                Assert.Less(tris, 280);
+                Assert.That(mesh.bounds.max.y, Is.EqualTo(131.255f).Within(0.01f), "lamp housings, no B-1 disc");
+                var flags = new List<Vector2>();
+                mesh.GetUVs(1, flags);
+                var vertices = mesh.vertices;
+                var front = vertices.Where(v => Mathf.Abs(v.z + 0.75f) < 1e-4f).ToArray();
+                var rear = vertices.Where(v => Mathf.Abs(v.z + 0.72f) < 1e-4f && v.y >= 130.5f && v.y <= 131f).ToArray();
+                Assert.That(front.Min(v => v.y), Is.EqualTo(130.5f).Within(0.001f));
+                Assert.That(front.Max(v => v.y), Is.EqualTo(131f).Within(0.001f));
+                Assert.That(rear.Length, Is.GreaterThanOrEqualTo(front.Length));
+                var lens = vertices.Where((_, i) => flags[i].x == -8f).ToArray();
+                Assert.AreEqual(26, lens.Length, "two 12-sided lenses, each with a centre vertex");
+                Assert.AreEqual(13, lens.Count(v => v.x < 0f));
+                Assert.AreEqual(13, lens.Count(v => v.x > 0f));
+                Assert.That(lens.Max(v => v.y) - lens.Min(v => v.y), Is.EqualTo(0.2f).Within(0.001f));
             }
             finally { Object.DestroyImmediate(mesh); }
         }

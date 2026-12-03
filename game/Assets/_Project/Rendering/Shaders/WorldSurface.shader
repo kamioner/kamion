@@ -445,6 +445,9 @@ Shader "Kamion/World Surface"
                 color += _Emission.rgb * (_KamionStreetLamps * _KamionExposure);
             #if defined(_FAR_FACADE)
                 color += (half3)windowEmission;
+                // WorldEdgeBuilder: UV1.x = -8 on closure lenses only (facades >= 0, skyline <= -16 before decode).
+                // Steady U-35 red, 120 cd/m² peak red channel before exposure (WORKING_VALUE).
+                color.r += step(abs(i.facade.x + 8.0), 0.01) * (120.0 * _KamionExposure);
             #endif
 
                 color = KamionMixFog(color, i.fogFactor);
