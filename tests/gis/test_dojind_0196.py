@@ -176,7 +176,7 @@ def test_runway_paint_lies_on_the_runway_and_faces_up():
 
 
 # ------------------------------------------------------------------------------------------------ data
-def test_kuronia2_is_a_dark_hall_with_low_light_annexes():
+def test_kuronia2_has_a_grey_hall_and_ivory_frontage():
     from streetscape import buildings_mesh as BM
     from streetscape import frontage as FR
     from streetscape import materials as MT
@@ -185,7 +185,7 @@ def test_kuronia2_is_a_dark_hall_with_low_light_annexes():
     assert "kuronia2-hall-dark-band" not in {o["id"] for o in ov}
     blds = {b["id"]: b for b in BM.load(fc, ORIGIN, ov)}
     host = blds["bdot:941cfc23-bd8b-40d5-a49b-d1bba751d5bd"]
-    assert host["typ"] == "hall" and host["ovr"]["wall_material"] == "hall_wall_graphite"
+    assert host["typ"] == "hall" and host["ovr"]["wall_material"] == "hall_wall_kuronia_grey"
     assert host["props"]["height_m"] == pytest.approx(11.9)               # ADR 0242: Kuronia eave of the NMPT (LoD1 12.72)
     parts = {k: b for k, b in blds.items() if k.startswith("override:kuronia2-")}
     assert len(parts) == 5
@@ -193,10 +193,12 @@ def test_kuronia2_is_a_dark_hall_with_low_light_annexes():
         fr = FR.plan(parts[k]["ovr"]["frontage"], MT.M)                    # dark frame round a light face
         assert parts[k]["typ"] == "office" and fr["fascia"]["material"] == "plaster_accent_grey"   # ADR 0242
         assert parts[k]["props"]["height_m"] == pytest.approx(9.9)
+        assert fr["wall"] == "plaster_kuronia_ivory"
+        assert ("SW" in fr["fascia"]["facings"]) == (k == "override:kuronia2-front-portal")
     for k in ("override:kuronia2-front-bay", "override:kuronia2-office-wing", "override:kuronia2-street-annex"):
         assert parts[k]["typ"] == "office"
         assert parts[k]["props"]["height_m"] == pytest.approx(5.35 if k.endswith("annex") else 9.35)   # ADR 0242
-        assert FR.plan(parts[k]["ovr"]["frontage"], MT.M)["wall"] == "plaster_white"
+        assert FR.plan(parts[k]["ovr"]["frontage"], MT.M)["wall"] == "plaster_kuronia_ivory"
     polys = [host["poly"]] + [b["poly"] for b in parts.values()]
     for i, p in enumerate(polys):
         for q in polys[i + 1:]:

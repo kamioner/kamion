@@ -1467,3 +1467,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt d2b05441c i PNG rundy 1. Geometria i kamera są scalone. Hala ma nadal ciemny materiał, a attyka narożnika zasłania jasny bok od SW. Na P11-005 tylny pas hali jest ciemniejszy od elewacji biur, lecz odczytuje się jako szary. Przygotowano powtarzalny podgląd offline.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b056b-colors-s25/prepare.py przed
+
+- Dodano lokalne materiały blachy i tynku Kuronia 2 oraz jasny bok SW narożnika. Wygenerowano bazową siatkę przed zmianą z NMT (5 457 trójkątów LOD0, 1 645 LOD1).
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b056b-colors-s25/prepare.py po

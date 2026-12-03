@@ -1134,6 +1134,10 @@ M["reveal_plaster"]["facade_tint"] = True
 M["reveal_hall"]["facade_tint"] = True
 M["hall_flashing"]["facade_tint"] = True  # also the shopfront reveal; untouched vertices carry alpha 0
 
+# B-056: local P11-005 palette (WORKING_VALUE), using the existing sheet and plaster sets.
+M["hall_wall_kuronia_grey"] = {**M["hall_wall_graphite"], "color": [0.17, 0.172, 0.164]}
+M["plaster_kuronia_ivory"] = {**M["plaster_white"], "color": [0.85, 0.76, 0.58]}
+
 # Matte graphite sheet on the Grajewo church and belfry. Same tiling maps as
 # the shared roof sheet, with lower specular response on the steep spire.
 M["grajewo_roof_graphite"] = {
