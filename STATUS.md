@@ -1784,3 +1784,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-03 · codex-b049-s25 · audyt B-049
 - Krok 1. Backlog, HANDOVER i ADR 0186/0242 potwierdzają wcześniejsze wdrożenie. Na gałęzi są kamera, ciągły pas krzewów i kotwica masztu. W finalnym wariancie narożnik ma 2 dojrzałe drzewa oraz 3 niższe nasadzenia.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_dojgreen_0186.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 2. Obejrzano zachowane PNG build12-redo High clear i overcast przed i po odświeżeniu Dojlid oraz kadr 0196 r4 sprzed poprawki. W obu ustawieniach maszt jest po prawej, a zwarty szpaler zasłania parking.
+- Następny krok: `Get-Content artifacts/codex-b049-s25/pytest.log -Tail 30` po zakończeniu bieżącego pytest, następnie zapisać wynik w WYNIKI.md.
