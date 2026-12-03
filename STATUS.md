@@ -2048,3 +2048,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Potwierdzono 8 osobnych scaleń, 233 → 233 unikalne wiersze BACKLOG i 21 zmienionych ścieżek. Wiersz B-230 podaje bieżący stan prób offline i otwarty odbiór czytelności w playerze.
 - Następny krok. dotnet test tools/hud-runner/Tests/HudTests.csproj --nologo
+
+## codex-docs-merge2-s25 · odbiór i przekazanie
+
+- Pytest 265/265 (dist 92, PC perf 87, Blender 9, GIS 77), HUD .NET 16/16, pełny eksport Blender CHECK PASS (45 PNG, 8/8 porównań kotwic). B-180 przed poprawką miał dwa błędne CHECK PASS; po poprawce oba wejścia są odrzucane.
+- Obejrzano PNG dowodowe oraz archiwalne kadry HUD High clear i overcast. Bieżące Unity pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta. Raport i logi w artifacts/codex-docs-merge2-s25.
+- Następny krok lidera po publikacji #12. git log --first-parent --oneline 7269ea1c1..codex-docs-merge2-s25; git diff --stat 7269ea1c1..codex-docs-merge2-s25
