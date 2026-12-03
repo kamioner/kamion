@@ -1556,3 +1556,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa −5% przeszła 7/7 kontroli (maks. 95,297 km/h, ustalone 94,000). Dodano pola CSV i odzyskiwanie na kierunkowej trasie sceny po przekroczeniu brzegu. Dodano syntetyczny test PlayMode i przybliżenie wylotu +1,3% w runnerze.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b080-limiter-s25`, potem `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter EdgeRecovery_UsesTheClearedRouteAndItsHeading` i zwolnienie slotu.
+
+- Krok 3. Unity Win64 skompilowało kod. Pierwszy PlayMode zatrzymał się w Awake przez brak wygenerowanego prefabu Tractor4x2_TRAKT w DrivingLab. Uzupełniono ADR 0082 i poprawiono ścieżkę dowodu testu.
+- Następny krok pod slotem heavy: `pwsh scripts/build-lab.ps1 -SkipAudio -BuildTarget Win64`, następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter StartSafetyTests`.

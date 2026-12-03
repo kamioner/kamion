@@ -132,7 +132,7 @@ namespace Game.Tests
             float alignment = Vector3.Dot(direction, heading);
             float trailerAlignment = Vector3.Dot(direction, trailerHeading);
             float expectedS = 60f + Behind;
-            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "artifacts", "codex-b080-limiter-s25"));
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts", "codex-b080-limiter-s25"));
             Directory.CreateDirectory(dir);
             File.WriteAllText(Path.Combine(dir, "edge-recovery.csv"),
                 "sample,x,z,route_s,heading_dot,trailer_heading_dot,resets,reason\n" +
