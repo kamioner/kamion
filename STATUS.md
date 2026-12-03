@@ -1953,3 +1953,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Katalog ma dwa kierunki etapu 5 z surveyAccepted=false. PLAN.md, HANDOVER i raporty potwierdzają przygotowanie katalogu, z otwartym pomiarem bramy, placu i powrotu.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b209-s25/survey.py` po przygotowaniu odczytu lokalnego PBF i ORTO.
+
+## codex-b209-s25 · pomiary źródłowe
+
+- PBF i oba arkusze ORTO zgodne z SHA-256 manifestów. Trasa modelowa 11,781 km na kierunek, 6 dróg DK8 z limitem 11,5 t/oś, 7 punktów szwów na kierunek. Statyczny model cargo24 daje 38,5 t i ok. 9,71 t na osi napędowej.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b209-s25/annotate.py` po zapisaniu przekrojów i obwiedni cofania w karcie.
