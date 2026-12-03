@@ -1747,3 +1747,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. Pytest 180 zaliczonych, 6 pominiętych przez warunek POSIX. Wszystkie cztery zestawy budżetowe zielone. Odtworzenie póz z overrides ma maks. odchylenie poniżej 0,05 mm i 8/8 poprawnych powiązań SHA.
 - Następny krok lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b032-sbs-s25/UNITY-QA.md`. B-032 nie wymaga redo kafli.
+
+## codex-build12-ready-s25
+
+- Porównano bazę redo 57c73776e z main d3b1ed946, zinwentaryzowano raporty zmian i potwierdzono przypięcie 81 kafli do czterech torów runnera.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
