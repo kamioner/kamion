@@ -30,6 +30,18 @@ Przy każdym kroku zapisz `OK` albo `BŁĄD`. Przy błędzie opisz miejsce, kier
 
 Procedura integracji, komendy i warunki pomiaru są w [planie buildu #12](BUILD-12.md).
 
+## Próba offline · log sesji (B-228)
+
+Zapisz godzinę startu i zdarzenia ze strefą czasową, argument `-logFile` (jeśli użyty) i identyfikator paczki. Zbierz ZIP przed następnym startem. Do porównania użyj czasu modyfikacji pliku źródłowego oraz zapisu zdarzenia lub innych szczegółów sesji w treści. Linia `[BOOT] Kamion … content=…`, jeśli jest dostępna, potwierdza użyty build razem z `build-id.json`. Dwie sesje tego samego buildu mają ten sam identyfikator.
+
+| Przypadek | Plik do zgłoszenia | Warunek OK |
+|---|---|---|
+| Start domyślny | ZIP z `logs/Player.log` | Zawartość logu i czas zapisu źródła pasują do zgłaszanej sesji. |
+| Start z jawnym `-logFile`, domyślny log pochodzi ze starszej sesji | ZIP oraz plik spod `-logFile` jako osobny załącznik | Czas zapisu i treść osobnego pliku pasują do sesji. W zgłoszeniu wskazano, że `logs/Player.log` w ZIP-ie pochodzi z wcześniejszego uruchomienia. |
+| Brak pliku domyślnego i pliku spod `-logFile` | ZIP z `system.txt` i dostępną diagnostyką | W zgłoszeniu podano brak logu sesji, sprawdzone ścieżki i godzinę zdarzenia. W próbie `system.txt` odnotowuje brak domyślnego pliku. |
+
+Wynik Windows PowerShell 5.1 na danych syntetycznych: **3/3 OK**. W próbie z własnym logiem `[BOOT]` był identyczny w obu plikach. Czas modyfikacji i znaczniki zdarzeń rozróżniły sesje. Odbiór na faktycznej sesji playera #12: `UNVERIFIED`. Dowody i skrypt próby znajdują się w `artifacts/codex-b228-s25/WYNIKI.md`.
+
 ## Próba offline · spójność paczki
 
 Próba używa dwóch syntetycznych buildów Win64 z tą samą rewizją i identycznym `Kamion.exe`. Listy regionów pochodzą z kolejek bazowej, DW669/S8/DW671 i DW678. Plik `Kamion_Data/data.unity3d` zawiera sztuczną treść, a migawka nawigacji po jednej parze KNAV v2 i KRTG v2 na region.

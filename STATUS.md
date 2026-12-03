@@ -1967,3 +1967,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b228-s25
 - Krok 1. Przeczytano reguły, ADR 0271 i 0276 oraz źródła rundy 10. W `HANDOVER.md` i dotychczasowych raportach nie znaleziono odbioru B-228. Kolektor pakuje `Player.log`, `Player-prev.log` i `diag`, a parametr `-logFile` ustawia miejsce zapisu w playerze.
 - Następny krok: `powershell -NoProfile -ExecutionPolicy Bypass -File artifacts/codex-b228-s25/proba.ps1` po przygotowaniu trzech syntetycznych przypadków.
+- Krok 2. Windows PowerShell 5.1: 3/3 przypadki B-228. Sam ZIP zawiera właściwy log w 1 z 3 przypadków, a procedura z osobnym załącznikiem w 2 z 3. W trzecim pliku z sesji brak. Obejrzano PNG przed/po procedurze. Cztery bramki budżetowe GIS przez wgpy.cmd: 77/77.
+- Następny krok: `git diff 50d38a12b..codex-b228-s25 -- docs/owner/BACKLOG-S21.md docs/owner/JAK-GRAC-PC.md docs/owner/ODBIOR-12.md STATUS.md`. Po publikacji #12 lider sprawdza realny start i `Zbierz-logi.cmd` według arkusza ODBIOR-12. Kafle do odświeżenia: brak.
