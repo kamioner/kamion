@@ -1993,3 +1993,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez współdzielony wgpy.cmd: 94/94 w 62,44 s (pogoda 11, doctor 6, budżety GIS 77). Rzeczywisty doctor -Offline zwrócił 0. Tabela 233 → 233 unikalne ID, TOP-20 rund 6–10 zgodne z bazą. Obejrzano PNG przed i po. Unity i generowanie kafli pozostawiono poza przebiegiem; lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. W katalogu integracyjnym: git log --first-parent --oneline e59425015..codex-docs-merge-s25 i git diff --stat e59425015..codex-docs-merge-s25, następnie własna integracja i pwsh -NoProfile -File scripts/doctor.ps1 -Offline. Dowody i zakres przyszłego odbioru Unity w artifacts/codex-docs-merge-s25/WYNIKI.md.
+
+## codex-docs-merge2-s25 · B-215
+
+- Zintegrowano codex-b215-s25 z 18aa51112. Zachowano historię STATUS.md z gałęzi integracyjnej.
+- Następny krok. git merge --no-ff --no-commit codex-b218-s25
