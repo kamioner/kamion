@@ -2466,7 +2466,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 for dock in dk["docks"]:
                     ops.append((dock["u"] - S.DOCK_DOOR_W / 2, dock["u"] + S.DOCK_DOOR_W / 2, zf, zf + S.DOCK_DOOR_H,
                                 0.25, "dock", "dock_door"))
-            front_e = front
+            glazed_e = rule["glazed_frontage"] if rule else None
+            front_e = glazed_e or front
             pav_e = False
             if pav and ei == main and L >= TY.PAVILION_FRONT["min_len_m"]:
                 front_e = FR.plan(TY.pavilion_front(wall, nout, zt - zref))
@@ -2479,9 +2480,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 def gfn(uabs, a=a, d=d, ua0=u_acc):
                     q_ = a + d * (uabs - ua0)
                     return float(hf.sample(np.array([q_[0]]), np.array([q_[1]]))[0])
-                if pav_e:                      # ADR 0238: LOD1 of a rule shopfront costs what the office wall did
+                if pav_e or glazed_e:              # ADR 0238 and authored framed frontage: flat LOD1 with the same glazing
                     FR.wall(acc, wall_with_openings, front_e, a, c_, nout, L, zbot, zref, zt, u_acc, ground=gfn,
-                            layers=(FK.L0,), key=f"{key}:{ei}")
+                            layers=(FK.L0,), key=f"{key}:{ei}", flat_frames=bool(glazed_e))
                     FR.wall_lod1_flat(acc, front_e, a, c_, nout, L, zbot, zref, zt, u_acc, ground=gfn, key=f"{key}:{ei}")
                 else:
                     FR.wall(acc, wall_with_openings, front_e, a, c_, nout, L, zbot, zref, zt, u_acc, ground=gfn,
