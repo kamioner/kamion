@@ -1943,3 +1943,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki GIS przeszły 77/77. Zapisano wynik odbioru w pozycji B-206 i w rundzie 9.
 - Następny krok. `git diff --check e02541328` oraz sprawdzenie PNG i raportu `artifacts/codex-b206-s25/WYNIKI.md`.
+
+## codex-b206-s25 · przekazanie
+
+- Obejrzano PNG przed/po i zweryfikowano kopię WYNIKI.md, obrazów i logów w głównym katalogu artifacts. Brak obowiązkowych odświeżeń kafli, kontrolę pilota C i Unity opisano w raporcie.
+- Następny krok lidera po publikacji #12. `git diff e02541328..codex-b206-s25`, a po integracji wykonać kontrolę pilota według WYNIKI.md.
