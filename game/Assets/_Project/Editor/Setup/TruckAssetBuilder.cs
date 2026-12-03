@@ -674,6 +674,8 @@ namespace Game.Editor.Setup
                             // ADR0087 reserved bit10: actual painted door object, allLODs; keep default light-layer bit0.
                             // Crown uses object-local coordinates, so it stays attached through hinge/cab transforms.
                             if (role == "DOOR_L" || role == "DOOR_R") r.renderingLayerMask |= 1u << 10;
+                            // B-066: only the cab shell can receive the roof highlight shoulder.
+                            if (role == "CAB_Body") r.renderingLayerMask |= 1u << 12;
                             (transparent ? glassLods : exteriorLods)[lod].Add(r);
                         }
                     }

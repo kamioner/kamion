@@ -1603,3 +1603,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: ADR 0016, 0059, 0061, 0072, 0083, 0087 i propozycja P5/P10. N-17 dotyczy korony kabiny. Bieżące clear ma globalny klip 1,8, overcast 0,7. Brak lokalnej korekty N-17; skrzynia nadal 4 / 4000 Nm.
 - Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --out artifacts/codex-owner-dec-truck-s25/physics-before` po dodaniu mocy poślizgu do CSV.
+
+- B-066: generator prefabu oznacza powłokę kabiny we wszystkich LOD. Shader kompresuje najjaśniejsze partie lakieru na koronie przed LUT. Próg wejściowy pochodzi z bieżącej krzywej D23 po uwzględnieniu toe.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-owner-dec-truck-s25/render_roof.py`.

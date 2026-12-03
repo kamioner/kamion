@@ -89,6 +89,8 @@ namespace Game.Rendering.Editor
                     float actualMaster=actualCurves.master.value.Evaluate(.1f), requestedMaster=requestedCurves.master.value.Evaluate(.1f);
                     WorldAtmosphere.ResolveLook(preset,out float toe,out float toeP,out float pivot);
                     Vector4 expectedToe=profile.postProcessing || toe<=0f?Vector4.zero:new Vector4(toe,toeP,LookGrading.ToeGain(toe,toeP,pivot)-1f,0);
+                    if(profile.postProcessing)
+                        expectedToe.w=LookGrading.InverseToe(Mathf.Max(preset.lookWhiteClip,.55f),toe,toeP,pivot);
                     Vector4 actualToe=Shader.GetGlobalVector("_KamionTone");
                     bool actualPost=camera.GetUniversalAdditionalCameraData().renderPostProcessing;
                     bool verified=actualPost==profile.postProcessing && Vector4.Distance(actualToe,expectedToe)<.0001f &&

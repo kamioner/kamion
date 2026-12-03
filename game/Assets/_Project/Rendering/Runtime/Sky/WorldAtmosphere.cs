@@ -148,7 +148,8 @@ namespace Game.Rendering
             // ---- tone toe in the shaders: only where no grading LUT runs
             ResolveLook(p, out float toe, out float toeP, out float pivot);
             bool post = hasTier && t.postProcessing;
-            Shader.SetGlobalVector(k_Tone, post || toe <= 0f ? Vector4.zero : new Vector4(toe, toeP, LookGrading.ToeGain(toe, toeP, pivot) - 1f, 0f));
+            Shader.SetGlobalVector(k_Tone, post ? new Vector4(0f, 0f, 0f, env.LookWhiteClipExposed)
+                : toe <= 0f ? Vector4.zero : new Vector4(toe, toeP, LookGrading.ToeGain(toe, toeP, pivot) - 1f, 0f));
 
             // ---- wet surfaces, lawn variation
             Shader.SetGlobalVector(k_Wet, new Vector4(Mathf.Clamp01(WetOverride ?? p.wetness), p.puddles, Mathf.Clamp01(GrassOverride ?? p.grassVariation), 0f));

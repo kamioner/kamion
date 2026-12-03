@@ -15,7 +15,7 @@
 
 float4 _KamionHaze;        // x beta (1/m), y ground-layer factor a, z 1 / H (1/m), w layer base height y0 (world)
 float4 _KamionHazeColor;   // rgb exposed in-scatter colour (horizon)
-float4 _KamionTone;        // x toe strength s (0 = off), y p, z g - 1
+float4 _KamionTone;        // x toe strength s (0 = off), y p, z g - 1; w exposed white clip on post tiers (0 = off)
 float4 _KamionWet;         // x wetness, y puddle share, z grass variation strength (ADR 0080), w unused
 float4 _KamionFarFade;     // x fade start (view depth, m), y 1 / (end - start); 0 = off (ADR 0332)
 
