@@ -1662,3 +1662,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Build Release udany. Te same trzy scenariusze (pusty i 40 t) z limitem 4: 6/6 PASS, 65 kontroli. Limit 2: 61/65 kontroli PASS, odtworzono dokładnie cztery regresje opisane przez B-070.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tests/physics/amt_feel.py artifacts/codex-b078-amt-s25` po dodaniu analizy CSV.
+
+- Dodano analizę `amt_feel.py`. Wylicza narastanie momentu na osi, fazy Neutral/Sync, pochylenia ramy i kabiny oraz ugięcie osi. Wygenerowano 12 zestawów metryk ruszania i sześć plansz A/B.
+- Następny krok: `dotnet test -c Release --no-build tools/physics-runner/PhysicsRunner.sln` oraz cztery wskazane bramki GIS przez `wgpy.cmd`.
