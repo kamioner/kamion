@@ -1770,3 +1770,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sekcja zawiera 10 pozycji (wcześniej 0). Kontrola wykazała identyczną pozostałą treść backlogu i brak zmian poza `BACKLOG-S21.md` i `STATUS.md`. Cztery zestawy GIS zaliczone, 77/77. Raport i dowód w `artifacts/codex-backlog-r5-s25/`.
 - Następny krok dla lidera: `git diff 49ca2f38c codex-backlog-r5-s25 -- docs/owner/BACKLOG-S21.md` i zlecenie próby spójności paczki #12.
+
+## codex-b100-cost-s25 · rozpoznanie WIP
+- B-100 nadal otwarte w kodzie bazowym f44664ced. Planer waży pełne i częściowe odcinki geometrią, a parser już udostępnia długość KRTG. Odczytano ADR 0164 i 0358 oraz źródłową recenzję M28.
+- Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i pomiar rzeczywistych plików KRTG.
