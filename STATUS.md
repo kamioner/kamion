@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
+
+## codex-b137-s25 · audyt
+
+- BACKLOG i raporty potwierdzają zaległe TODO #158. Chodniki domniemane czytają osobną maskę BDOT, a znaki korzystają z `Zone`. Regułę włączają `knyszyn`, `knyszyn-w` i `knyszyn-s`.
+- Następny krok. `rg -n 'assign_sides\(|side_inputs\(|zone_for\(' tools/worldgen` i podłączenie wspólnej strefy wraz z próbą granicy wewnątrz kafla.
