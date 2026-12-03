@@ -1735,3 +1735,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt na 4bcdeaf8d: ADR 0140/0143/0161/0172 i eksport ADR 0246 dostarczają pozy wejściowe. Ocena D51 pochodzi z s16 i wymaga odświeżenia. Sprawdzę kalibrację na istniejących eksportach C i zdjęciach z cache.
 - Następny krok: `blender -b --python artifacts/codex-b032-sbs-s25/render.py -- przed`.
+
+- Odtworzono 6/6 zdjęć po rektyfikacji z sumami zgodnymi z rejestrem. Obejrzano rendery bazowe obu pogód z istniejących meshy High w Blenderze. Pomiar roboczy odróżnia problem dwóch tablic od dopasowania kadru.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b032-sbs-s25/calibrate.py`.
