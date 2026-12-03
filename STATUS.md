@@ -1484,3 +1484,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Stan wyjściowy main d5e99ad4a. Zapisano eksporty obu budynków do porównania w Blenderze oraz pomiar wejściowy typologii Dojlid.
 - Następny krok: git merge --no-ff codex-b044-rosti-s25
+
+## codex-b044-rosti-s25
+- Krok 1. Audyt ADR 0179/0185/0196/0242 i kodu Dojlid. Okładzina i wyłączenie okienek są wdrożone. Recenzja 0185 opisuje czarną obróbkę jako wadę renderu. Południowy uskok wymaga pomiaru NMPT.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/dsm_roof_levels.py --region bialystok-dojlidy --bbox-en 600 205 755 395 --cache artifacts/codex-b044-rosti-s25/nmpt.asc
+- Krok 2. Zestawiono zdjęcie P11-094 (Rakoon, CC0) z raportem i siatką NMPT 0,5 m. Południowy łącznik ma medianę NMPT 165,08 m. Zapisano bazową siatkę samych brył z generatora na NMT, 9232 / 1714 trójkątów LOD0 / LOD1.
+- Następny krok: wdrożyć opt-in w generatorze i uruchomić cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b044-rosti-s25/export.py after
+- Krok 3. Wdrożono podział bryły, cokół, wspólną obróbkę obu LOD-ów i wyrównanie 16 pasów. Pomiar siatek A/B na NMT: 9232 → 7732 oraz 1714 → 1468 trójkątów, 12/6 materiałów po obu stronach. Harness poniżej starych limitów we wszystkich kamerach. Uaktualniono wyłącznie trzy sygnatury hali w testach.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojbld_0185.py tests/gis/test_dojlidy_0242.py tests/gis/test_dojind_0196.py
+- Krok 4. Pierwsze rendery pokazały zbędne kratki przy narożniku. Wyłączono je dla głównej hali, ograniczono maskę przyciemnienia do obróbki. Siatki 9232 → 7582 / 1714 → 1468 trójkątów. W teście budżetowym kamera P11-094 pozostaje 1746 / 392 trójkąty poniżej limitów dla budynków.
+- Następny krok: blender -b --factory-startup --threads 12 --python-exit-code 1 --python artifacts/codex-b044-rosti-s25/render.py
+- Krok 5. Końcowy pytest GIS przez wgpy.cmd: 104 zaliczone, 1 pominięty z powodu lokalnego braku gotowej mapy parapet_runoff. Obejrzano osiem PNG Blender High clear/overcast przed i po. Raport i dowody w artifacts/codex-b044-rosti-s25.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b044-rosti-s25. Pod slotem heavy przebudować bialystok-dojlidy (hala w 5_3, 6_2, 6_3), zaimportować i odtworzyć visual-qa High clear/overcast zgodnie z WYNIKI.md.
+
+- Scalono B-044, zachowując regułę main dla profilowanych rur spustowych. Baseline Dojlid do przeliczenia po drugim scaleniu.
+- Następny krok: git merge --no-ff codex-b043-k3-s25
