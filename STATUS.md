@@ -1943,3 +1943,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównanie XML JUnit przeszło dla sukcesu, błędu unit, błędu drugiego kroku oraz wymaganego LFS pozostawionego jako wskaźnik. W obu wersjach skipy raw i opcjonalnego LFS są zgodne. Obejrzano oba diagramy PNG. Zaktualizowano oba wiersze backlogu.
 - Następny krok. `Get-Content artifacts/codex-b202-s25/pytest-budzety.txt -Tail 18` po zakończeniu biegu, a następnie publikacja WYNIKI.md.
+
+## codex-b202-s25 · przekazanie
+
+- Cztery bramki budżetowe GIS 77/77 w 73,89 s. WYNIKI.md zawiera listy node ID, JUnit, logi, obejrzane PNG i wyniki pomiaru syntetycznego. Brak kafli do odświeżenia.
+- Następny krok lidera po publikacji #12. `git diff e02541328..codex-b202-s25 -- .github/workflows/ci.yml docs/owner/BACKLOG-S21.md STATUS.md` i weryfikacja dwóch kroków zadania GIS na pierwszym przebiegu CI po integracji.
