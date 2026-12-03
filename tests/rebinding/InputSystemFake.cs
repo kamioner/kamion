@@ -28,13 +28,20 @@ namespace Game.Controls
 
 namespace UnityEngine.InputSystem.LowLevel
 {
+    public struct StateEvent { }
+    public struct DeltaStateEvent { }
+    public struct DeviceConfigurationEvent { }
+
     // Copies of the real event pointer share its handled state.
     public sealed class InputEventPtr
     {
         public readonly string Path;
         public readonly float Value;
         public bool handled;
-        public InputEventPtr(string path, float value) => (Path, Value) = (path, value);
+        readonly Type eventType;
+        public InputEventPtr(string path, float value, Type eventType) =>
+            (Path, Value, this.eventType) = (path, value, eventType);
+        public bool IsA<T>() => eventType == typeof(T);
     }
 }
 
@@ -61,6 +68,7 @@ namespace UnityEngine.InputSystem
         public InputControl(string path, InputDevice owner = null) => (Path, device) = (path, owner);
         public bool ReadValueFromEvent(InputEventPtr input, out float value)
         {
+            if (!input.IsA<StateEvent>() && !input.IsA<DeltaStateEvent>()) throw new ArgumentException();
             value = input.Value;
             return input.Path == Path;
         }
@@ -88,9 +96,9 @@ namespace UnityEngine.InputSystem
             onDeviceChange?.Invoke(pad, InputDeviceChange.Disconnected);
         }
 
-        public static InputEventPtr Send(InputDevice device, string path, float value = 1f)
+        public static InputEventPtr Send(InputDevice device, string path, float value = 1f, Type eventType = null)
         {
-            var input = new InputEventPtr(path, value);
+            var input = new InputEventPtr(path, value, eventType ?? typeof(StateEvent));
             onEvent?.Invoke(input, device);
             return input;
         }
@@ -206,6 +214,7 @@ namespace UnityEngine.InputSystem
             void OnEvent(InputEventPtr input, InputDevice device)
             {
                 if (!Started || input.handled || input.Value <= 0f) return;
+                if (!input.IsA<StateEvent>() && !input.IsA<DeltaStateEvent>()) return;
                 if (input.Path == cancelPath)
                 {
                     input.handled = true;

@@ -210,6 +210,7 @@ namespace Game.Controls
             void OnKeyboardEvent(InputEventPtr input, InputDevice device)
             {
                 if (m_Rebind != op || input.handled || !(device is Keyboard keyboard) ||
+                    (!input.IsA<StateEvent>() && !input.IsA<DeltaStateEvent>()) ||
                     !keyboard.backspaceKey.ReadValueFromEvent(input, out float value) || value <= 0f)
                     return;
 

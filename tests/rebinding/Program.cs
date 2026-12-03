@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Game.Controls;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 const string Backspace = "<Keyboard>/backspace";
 const string FirstButton = "<Gamepad>/buttonNorth";
@@ -58,9 +59,10 @@ void CancelWithKeyboard()
     var keyboard = new Keyboard();
     InputSystem.Send(keyboard, "<Keyboard>/k");
     InputSystem.Send(keyboard, Backspace, 0f);
+    InputSystem.Send(keyboard, Backspace, eventType: typeof(DeviceConfigurationEvent));
     Check(op.Started && op.selectedControl == null, "karta Pad przyjęła obcy klawisz lub puszczenie Backspace");
     InputSystem.Send(pad, FirstButton);
-    var input = InputSystem.Send(keyboard, Backspace);
+    var input = InputSystem.Send(keyboard, Backspace, eventType: typeof(DeltaStateEvent));
     Console.WriteLine($"  Backspace   {fixture.Snapshot()}");
     fixture.AssertCancelled(op, true);
     Check(input.handled, "Backspace przechodzi do pozostałych akcji");
