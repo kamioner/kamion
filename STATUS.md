@@ -1818,3 +1818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-103 pozostaje otwarte. ADR 0162 potwierdza, że wyników P9-401 nie użyto. W repozytorium i dostępnych artefaktach brakuje CSV P9-401. Bbox P9 jest większy od kafla gry C, w którym lokalne `streetscape_sources.json` zawiera 20 węzłów `highway=bus_stop` z nazwą i `ref`.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/bus_stop_audit.py --help` po dodaniu odtwarzalnego audytu na przypiętym PBF i referencji BKM.
+
+## codex-b103-s25 · audyt OSM–GTFS
+
+- Dodano audyt lokalnych plików i cztery testy GIS (4/4). Dopasowano 52/52 kodów w odległości 0,55–28,92 m, w tym 48 w prostokącie P9 i 4 z obrzeża odpowiedzi API. Dwie różnice nazw dotyczą „Elektociepłownia” w OSM.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem inwentaryzacja danych kafli i przegląd PNG.
