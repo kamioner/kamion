@@ -18,6 +18,7 @@ namespace Game.Vehicle.Runtime
         public VehicleBody body;
         [Tooltip("Sun elevation (deg) below which the automatic low beam switches on")] public float autoLowBeamSunDeg = 6f;
         public bool forceLowBeam;
+        [System.NonSerialized] public bool forceLowBeamOff;  // B-067: bypass the dusk light sensor for visual QA
         public bool highBeam;
         // ADR 0178 visual QA: stop lamps lit without a vehicle input (KAMION_QA_LAMPS=brake). Not serialized, never set in play.
         [System.NonSerialized] public bool forceBrake;
@@ -171,6 +172,7 @@ namespace Game.Vehicle.Runtime
         {
             get
             {
+                if (forceLowBeamOff) return false;
                 if (forceLowBeam) return true;
                 var sun = RenderSettings.sun;
                 if (sun == null) return false;
