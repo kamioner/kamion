@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 120,99 s. Końcowy runner .NET 4/4. Ręczne cofnięcie przywróciło bieżące okno 1440×810, a restart odtworzył potwierdzone 1600×900. Panel utrwala dodatkowe preferencje przed włączeniem podglądu.
 - Następny krok. `Get-Content artifacts/codex-b162-s25/dotnet-przed.txt, artifacts/codex-b162-s25/dotnet-po.txt` — wygenerować i obejrzeć dowody PNG, opublikować raport.
+
+## codex-b162-s25 · przekazanie
+
+- Obejrzano obrazy przed i po próbie .NET oraz archiwalne referencje High clear i overcast. Raport i dowody są w `artifacts/codex-b162-s25/`. Unity pozostaje do odbioru w playerze, kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-b162-s25`, następnie `git merge --no-ff codex-b162-s25` i próba w Windows zgodnie z WYNIKI.md.
