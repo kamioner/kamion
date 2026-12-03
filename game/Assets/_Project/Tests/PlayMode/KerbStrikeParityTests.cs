@@ -339,7 +339,7 @@ namespace Game.Tests
         /// first 6 s): Fz/static 6.03, pitch max 3.54°. Before (2026-11-09,
         /// no bump-stop hysteresis): 6.50, 0.42 s, 6.36°. The phone event (no hysteresis then) needed a ~27 cm step.
         /// </summary>
-        const double Step27Fz = 6.03, Step27Tractor = 0.33, Step27Pitch = 3.54;
+        const double Step27Fz = 6.03, Step27Tractor = 0.32, Step27Pitch = 3.54;
         // The bumper event is at 2.84–2.87 s in the runner. Include the three preceding samples
         // to allow for phase differences between the rigid-body integrators.
         const int KingpinFirstStep = 281, KingpinLastStep = 287;

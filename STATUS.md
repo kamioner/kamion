@@ -1553,3 +1553,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dopasowano pola geometrii do BodyBoxDefinition po pierwszej kompilacji .NET. CSV runnera zawiera moment kontaktowy obu brył i Δv z kroku 10 ms.
 - Następny krok: dotnet test -c Release tools/physics-runner/Tests
+
+- Odniesienie próby 27 cm używa aktywnego kontaktu nadwozia. Runner zmierzył 0,32 s najdłuższego odciążenia koła ciągnika zamiast 0,33 s z poprzedniego wariantu bez kontaktu.
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform PlayMode
