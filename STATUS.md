@@ -1843,3 +1843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG przed i po. Poprawna próbka z niedostępnymi licznikami nadal ma 666 klatek po rozgrzewce, p50/p95/p99 po 15 ms oraz `INCOMPLETE` z kodem 0. Dowody i raport są w `artifacts/codex-b148-s25/`. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b148-s25`. Kontrolny pomiar High/60 na playerze Windows opisano w WYNIKI.md.
+
+## codex-b145-s25 · audyt
+
+- ADR 0355 i dotychczasowe raporty potwierdzają zdarzenia i maskę szyby, ale nie zawierają pomiaru akcentów sześciu WAV względem faz. Klipy są dostępne w worktree, a `WiperDrive` i dobór pitch są w kodzie bieżącej gałęzi.
+- Następny krok po dodaniu próby offline. `dotnet run --project tools/audio/wiper-runner -c Release`.
