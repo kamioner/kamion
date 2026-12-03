@@ -1833,3 +1833,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przejrzano backlog, plany, HANDOVER i raporty. Istnieją bramka maski ORTO, próba czerni i 13 wyników fali 20. Nie ma kompletu 23 wyników etapu 3.
 - Następny krok `git grep -n ortho_mask_coverage` i odtworzenie pomiaru dla obu etapów z przypiętych plików.
+- Krok 2. Dodano odczytowy audyt SHA-256 i masek ORTO z manifestów dwóch etapów. Próba syntetyczna obejmuje sąsiadujące arkusze, jeden zamaskowany piksel na szwie i ważne czarne piksele.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_preflight.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` po zakończeniu audytu.

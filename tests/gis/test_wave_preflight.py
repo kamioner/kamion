@@ -123,15 +123,23 @@ def test_parking_aisle_proof_resolves_only_manoeuvres_absent_from_the_road_graph
 
 def test_ortho_coverage_counts_source_mask_even_for_black_pixels():
     from tools.worldgen.build_region import ortho_mask_coverage
+    from shapely.geometry import box
+    from shapely.ops import unary_union
 
     profile = dict(driver="GTiff", width=2, height=2, count=3, dtype="uint8",
                    transform=from_origin(20, 30, 1, 1), crs="EPSG:2180")
-    bounds = (20, 28, 22, 30)
-    with MemoryFile() as first, MemoryFile() as second:
-        for file, mask in ((first, [[0, 255], [255, 255]]), (second, [[255, 0], [0, 0]])):
-            with file.open(**profile) as dst:
+    bounds = (20, 28, 24, 30)
+    with MemoryFile() as left, MemoryFile() as right, MemoryFile() as infill:
+        for file, x, mask in (
+            (left, 20, [[255, 0], [255, 255]]),
+            (right, 22, [[255, 255], [255, 255]]),
+            (infill, 20, [[0, 255], [0, 0]]),
+        ):
+            with file.open(**{**profile, "transform": from_origin(x, 30, 1, 1)}) as dst:
                 dst.write(np.zeros((3, 2, 2), dtype="uint8"))
                 dst.write_mask(np.array(mask, dtype="uint8"))
-        with first.open() as a, second.open() as b:
-            assert ortho_mask_coverage([a], bounds, resolution=1) == (1, 4)
-            assert ortho_mask_coverage([a, b], bounds, resolution=1) == (0, 4)
+        with left.open() as west, right.open() as east, infill.open() as fill:
+            assert west.bounds.right == east.bounds.left
+            assert unary_union([box(*west.bounds), box(*east.bounds)]).equals(box(*bounds))
+            assert ortho_mask_coverage([west, east], bounds, resolution=1) == (1, 8)
+            assert ortho_mask_coverage([west, east, fill], bounds, resolution=1) == (0, 8)
