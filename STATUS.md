@@ -1843,3 +1843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG przed i po. Poprawna próbka z niedostępnymi licznikami nadal ma 666 klatek po rozgrzewce, p50/p95/p99 po 15 ms oraz `INCOMPLETE` z kodem 0. Dowody i raport są w `artifacts/codex-b148-s25/`. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b148-s25`. Kontrolny pomiar High/60 na playerze Windows opisano w WYNIKI.md.
+
+## codex-b139-s25 · reprodukcja offline
+
+- Audyt kodu, HANDOVER.md i raportów potwierdził otwarty B-139. ADR 0186 przed zmianą: 5 PASS i 2 FAIL. Region C ma trzy późniejsze nasadzenia `points_en`, a wpis B-052 w Dojlidach pochodzi z `566167efd` i nie ma `confidence`.
+- Następny krok po doprecyzowaniu asercji i metadanych. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dojgreen_0186.py tests/gis/test_dojlidy_0179.py`.
