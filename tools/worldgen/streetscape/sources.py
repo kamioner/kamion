@@ -139,17 +139,19 @@ def _osm_way_points(way):
     return pts
 
 
-def _clip_osm_way(way_id: int, tags: dict, line, tile) -> list[dict]:
+def _clip_osm_way(way_id: int, tags: dict, line, tile, *, directed=False) -> list[dict]:
     if not line.intersects(tile):
         return []
     out = []
     for k, part in enumerate(_parts(line.intersection(tile))):
         if part.geom_type == "LineString" and part.length >= 0.5:
+            if directed and line.project(shapely.Point(part.coords[0])) > line.project(shapely.Point(part.coords[-1])):
+                part = part.reverse()
             out.append({"osm_way": way_id, "part": k, "tags": tags, "geometry": _round_geom(part.simplify(0.1))})
     return out
 
 
-def extract_osm(bbox, pbf: Path, *, node_keys=None) -> dict:
+def extract_osm(bbox, pbf: Path, *, node_keys=None, parking_only=False) -> dict:
     import osmium
     from pyproj import Transformer
     tr = Transformer.from_crs("EPSG:4326", "EPSG:2180", always_xy=True)
@@ -162,9 +164,12 @@ def extract_osm(bbox, pbf: Path, *, node_keys=None) -> dict:
     def proj(g):
         return shapely.transform(g, lambda xy: np.column_stack(tr.transform(xy[:, 0], xy[:, 1])))
 
-    nodes, ways, areas = [], [], []
+    nodes, ways, areas, parking_ways = [], [], [], []
     fp = osmium.FileProcessor(str(pbf))
-    if node_keys is None:
+    if parking_only:
+        keys = ["highway"]
+        fp = fp.with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
+    elif node_keys is None:
         node_spec = OSM_NODE_KEYS
         keys = sorted(set(node_spec) | set(OSM_WAY_KEYS) | set(OSM_AREA_KEYS))
         wkbf = osmium.geom.WKBFactory()
@@ -186,14 +191,22 @@ def extract_osm(bbox, pbf: Path, *, node_keys=None) -> dict:
             if tile.contains(g):
                 nodes.append({"osm_node": obj.id, "tags": _tags(t), "geometry": _round_geom(g)})
         elif obj.is_way():
-            if not _match(t, OSM_WAY_KEYS):
+            normal = not parking_only and _match(t, OSM_WAY_KEYS)
+            parking_tags = {k: v for k, v in t if k.startswith("parking:")} if t.get("highway") else {}
+            if not normal and not parking_tags:
                 continue
             pts = _osm_way_points(obj)
             if len(pts) < 2:
                 continue
             line = shapely.LineString(pts)
             if line.intersects(ll_box):
-                ways.extend(_clip_osm_way(obj.id, _tags(t), proj(line), tile))
+                local = proj(line)
+                if normal:
+                    ways.extend(_clip_osm_way(obj.id, _tags(t), local, tile))
+                if parking_tags:
+                    grade = {k: t[k] for k in ("bridge", "tunnel") if k in t}
+                    parking_ways.extend(_clip_osm_way(obj.id, {**_tags(t), **parking_tags, **grade},
+                                                     local, tile, directed=True))
         elif obj.is_area():
             if not _match(t, OSM_AREA_KEYS):
                 continue
@@ -209,7 +222,10 @@ def extract_osm(bbox, pbf: Path, *, node_keys=None) -> dict:
                     areas.append({"osm_id": obj.orig_id(), "osm_type": "way" if obj.from_way() else "relation",
                                   "part": k, "tags": _tags(t), "geometry": _round_geom(part.simplify(0.1))})
     key = (lambda d: (d.get("osm_type", ""), d.get("osm_id", d.get("osm_way", d.get("osm_node"))), d.get("part", 0)))
-    return {"nodes": sorted(nodes, key=key), "ways": sorted(ways, key=key), "areas": sorted(areas, key=key)}
+    data = {"nodes": sorted(nodes, key=key), "ways": sorted(ways, key=key), "areas": sorted(areas, key=key)}
+    if node_keys is None:
+        data["parking_ways"] = sorted(parking_ways, key=key)
+    return data
 
 
 def extract_bdot(bbox, gpkg_zip: Path, gdir: Path) -> dict:
@@ -353,6 +369,7 @@ def main():
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--refresh-power", action="store_true", help="Refresh OSM power ways in existing files")
     mode.add_argument("--refresh-furniture", action="store_true", help="Refresh cabinet, hydrant and bicycle parking nodes")
+    mode.add_argument("--refresh-parking", action="store_true", help="Refresh OSM roadside parking ways only")
     ap.add_argument("--regions", nargs="*")
     a = ap.parse_args()
     rids = a.regions or sorted(d.name for d in pipeline.REGIONS.iterdir() if (d / "region.yaml").exists())
@@ -363,6 +380,13 @@ def main():
             path = pipeline.REGIONS / rid / "generated" / "streetscape_sources.json"
             if path.exists():
                 write(rid, refresh_furniture_nodes(pipeline.load_region(rid), load(rid), pbf))
+    elif a.refresh_parking:
+        from fetch_osm import download
+        pbf = download()
+        for rid in rids:
+            data = load(rid)
+            data["osm"]["parking_ways"] = extract_osm(data["bbox"], pbf, parking_only=True)["parking_ways"]
+            write(rid, data)
     elif a.refresh_power:
         regs = {rid: pipeline.load_region(rid) for rid in rids
                 if (pipeline.REGIONS / rid / "generated" / "streetscape_sources.json").exists()}

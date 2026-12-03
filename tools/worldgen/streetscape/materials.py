@@ -254,7 +254,8 @@ M = {
                         "paint": [0.55, 0.22, 0.8, 0.45], "pearl_tint": [1.6, 1.9, 3.2], "flake_lift": 0.025},
     "car_paint_white": {"color": [0.68, 0.68, 0.66], "rough": 0.3, "texture_set": "car_grime_clean",
                         "paint": [0.0, 0.0, 0.0, 0.5]},
-    "car_paint_white2": {"color": [0.62, 0.63, 0.62], "rough": 0.36, "texture_set": "car_grime_clean",
+    # B-037: muted blue-grey fleet paint (WORKING_VALUE), keeping the van_white2 material and atlas IDs.
+    "car_paint_white2": {"color": [0.14, 0.19, 0.23], "rough": 0.36, "texture_set": "car_grime_clean",
                          "paint": [0.0, 0.0, 0.0, 0.5]},
     "car_paint_blue": {"color": [0.045, 0.085, 0.21], "rough": 0.24, "metal": 0.4, "texture_set": "car_grime_clean",
                        "paint": [0.70, 0.30, 0.0, 0.48]},

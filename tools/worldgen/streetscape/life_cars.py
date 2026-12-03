@@ -1781,11 +1781,10 @@ def _vehicle_far(d, paint, steel=False):
     hw, sill, r = d["W"] / 2, d["sill"], d["r"]
     bmat = "car_sill" if d.get("blackbump") else paint
     matname = {"paint": paint, "glass": "car_glass", "trim": "car_trim", "bump": bmat}
-    keep = [n_ for n_ in ("R0", "R1", "R2", "R3", "G0", "G1", "G2", "G3", "G4", "H1", "F1", "F2", "F3") if n_ in sh.mid]
+    keep = [n_ for n_ in ("R0", "R1", "R2", "R3", "G0", "G1", "G2", "G3", "G4", "H0", "H1", "F1", "F2", "F3") if n_ in sh.mid]
     C = {c["n"]: c for c in sh.C}
     idx = [sh.mid[n_] for n_ in keep]
     P = [sh.P[i] for i in idx]                               # top line (y, z)
-    _S = [sh.S[i] for i in idx]                               # side line
     X = [float(sh.Sx[i]) for i in idx]
     for k in range(len(keep) - 1):
         mat = matname[C[keep[k]]["mat"]]
@@ -1803,11 +1802,16 @@ def _vehicle_far(d, paint, steel=False):
         gh = np.array([(X[k], P[k][0], P[k][1]) for k in range(ig0, ig4 + 1)])
         for a, b, c in _earclip(gh[:, 1:]):
             _oq(m, paint if cargo else "car_glass", [gh[j] * [sx, 1, 1] for j in (a, b, c)], [sx, 0, 0])
-        if cargo:                                            # cab side window
-            ya, yb = P[ig4][0] - d["bp"] + 0.05, P[ig4][0] - 0.12
-            za, zt = d["belt"] + 0.04, d["H"] - 0.22
-            _oq(m, "car_glass", [[sx * (sh.X(ya, za) + 0.01), ya, za], [sx * (sh.X(yb, za) + 0.01), yb, za],
-                                 [sx * (sh.X(ya, zt) + 0.01), ya + 0.1, zt]], [sx, 0, 0])
+        if cargo:
+            # Follow the windshield rake along the front of the side pane. The panel behind it stays solid.
+            bottom, top = gh[-1], gh[-2]
+            lower = bottom + (top - bottom) * 0.08
+            upper = bottom + (top - bottom) * 0.83
+            rear = bottom[1] - d["bp"] + 0.06
+            pane = np.array([[lower[0], rear, lower[2]], lower - [0, 0.12, 0],
+                             upper - [0, 0.12, 0], [upper[0], rear + 0.04, upper[2]]])
+            pane[:, 0] = sx * (pane[:, 0] + 0.012)
+            _oq(m, "car_glass", pane, [sx, 0, 0])
         for yc in (sh.yra, sh.yfa):
             xo = sh.X(yc, r) + 0.006
             _disc(m, "tyre", [sx * xo, yc, r], r, 6, sx, math.pi / 6)

@@ -568,6 +568,97 @@ def _parking_proto(key, t):
     return f"car_{body}_{pick(CAR_SHARE, hf(*key, 'col', t))}", LP.CARS[body]["L"] / 2 + 0.05
 
 
+def _street_parking(tags, side):
+    """Resolve modern and legacy side tags in OSM way direction."""
+    def value(key, suffix=""):
+        return tags.get(f"{key}:{side}{suffix}", tags.get(f"{key}:both{suffix}"))
+
+    kind = value("parking")
+    orientation = value("parking", ":orientation")
+    if kind is None:
+        orientation = value("parking:lane")
+        kind = value("parking:lane", f":{orientation}")
+        if kind == "on_street":
+            kind = "lane"
+    if kind not in ("street_side", "lane"):
+        return None
+    if tags.get("bridge") not in (None, "no") or tags.get("tunnel") not in (None, "no") or tags.get("layer", "0") != "0":
+        return kind, "grade_separated"
+    if (value("parking", ":restriction") or value("parking", ":restriction:conditional")
+            or value("parking:condition") not in (None, "free", "ticket", "disc")
+            or value("parking", ":access") not in (None, "yes", "public")):
+        return kind, "restricted"
+    if kind == "lane":
+        return kind, "in_carriageway"
+    return kind, "parallel" if orientation == "parallel" else "unverified_orientation"
+
+
+def roadside_parking(pl, paved, sp, report, ways, origin, carriage, excluded):
+    """Place parallel street-side parking only on existing paving clear of travel surfaces."""
+    support = shapely.union_all([p["poly"] for p in paved
+                                 if p["mat"].startswith("yard_")
+                                 and p["source"] not in ("dock_apron", "bdot10k_SKRP", "osm_cycleway")])
+    shapely.prepare(support)
+    taken = shapely.STRtree(sp.taken)
+    new = []
+    rows = []
+    report["roadside_parking"] = rows
+    # WORKING_VALUE: 8 m end setback, 6 m bay pitch (as on existing parallel strips), 14 m search from axis.
+    # Road clearance includes the 0.4 m buffer in Space.free; an extra 0.02 m keeps the full footprint clear.
+    for way in ways:
+        line = LineString(np.asarray(way["geometry"]["coordinates"]) - origin)
+        for side, sign in (("left", 1), ("right", -1)):
+            rule = _street_parking(way["tags"], side)
+            if rule is None:
+                continue
+            kind, policy = rule
+            src = f"life:roadside:osm:way/{way['osm_way']}:{way['part']}:{side}"
+            row = {"src": src, "kind": kind, "policy": policy, "bays": 0, "placed": 0}
+            rows.append(row)
+            if policy != "parallel":
+                continue
+            recent = {}
+            for i, t in enumerate(np.arange(8.0, line.length - 8.0, 6.0)):
+                a = np.asarray(line.interpolate(t - 1.0).coords[0])
+                b = np.asarray(line.interpolate(t + 1.0).coords[0])
+                length = np.linalg.norm(b - a)
+                if length < 0.01:
+                    continue
+                nose = (b - a) / length
+                lateral = np.array([-nose[1], nose[0]]) * sign
+                c = line.interpolate(t)
+                p = np.asarray(c.coords[0])
+                ray = LineString([p, p + 14.0 * lateral])
+                cut = carriage.intersection(ray)
+                edge = next((seg for seg in shapely.get_parts(cut)
+                             if seg.geom_type == "LineString" and seg.distance(c) < 0.001), None)
+                if edge is None or edge.length >= ray.length - 0.02:
+                    continue
+                key = (src, i)
+                near = {recent[k] for k in range(i - REPEAT_GAP + 1, i) if k in recent}
+                for draw in range(12):
+                    proto, hl = _parking_proto(key, draw)
+                    if proto not in near:
+                        break
+                else:
+                    continue
+                hw = 1.05 if proto.startswith("van") else 0.95
+                center = p + lateral * (edge.length + hw + 0.42)
+                footprint = rect(center, nose, hl, hw)
+                if (not support.covers(footprint) or excluded.intersects(footprint)
+                        or not sp.free(footprint) or taken.query(footprint, predicate="intersects").size
+                        or any(prev.intersects(footprint) for prev in new)):
+                    continue
+                row["bays"] += 1
+                if hf(*key, "occ") > sum(OCC_ROW) / 2:
+                    continue
+                pl.add(proto, center, yaw_of(-nose if side == "left" else nose), src=src)
+                sp.take(footprint)
+                new.append(footprint)
+                recent[i] = proto
+                row["placed"] += 1
+
+
 def parking(pl, paved, sp, report, buf=None, zsurf=None, park_union=None, docks=(), no_parking=None):
     """Bays in every paved area that is (or overlaps) a car park: OSM amenity=parking (incl. parking=street_side
     strips) and BDOT10k OT_KUKO_A parking. A BDOT yard polygon earlier in the paved priority list used to swallow
@@ -760,7 +851,7 @@ def yard_props(pl, blds, docks, sp, report):
 
 
 def place(pl, docks, paved, blds, roads_poly, bpoly, route_P, report, buf=None, zsurf=None, park_polys=None,
-          no_parking=None, authored_trailers=None, tyre_keep_off=None):
+          no_parking=None, authored_trailers=None, tyre_keep_off=None, parking_ways=None, origin=None, carriage=None):
     """no_parking: polygons (authored, streetscape.depot_yard) where no rule car bay is laid out.
     authored_trailers: see dock_trailers (streetscape.depot_yard.dock_trailers)."""
     rep = {}
@@ -775,6 +866,11 @@ def place(pl, docks, paved, blds, roads_poly, bpoly, route_P, report, buf=None, 
     stalls = []
     truck_yards(pl, paved, sp, rep, docks, stalls)
     yard_props(pl, blds, docks, sp, rep)
+    if parking_ways:
+        excluded = shapely.union_all([dock_zones(docks), pu]
+                                     + [p["poly"] for p in paved if p["parking"]]
+                                     + [shapely.make_valid(p) for p in (no_parking or [])])
+        roadside_parking(pl, paved, sp, rep, parking_ways, origin, carriage, excluded)
     if buf is not None and zsurf is not None:
         yard_markings(buf, stalls, zsurf, rep)
         yard_drains(buf, paved, bpoly, zsurf, rep)
