@@ -1858,3 +1858,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 146,09 s. Obejrzano oba PNG z próby offline; raport z logami i obrazami skopiowano do wspólnego katalogu artefaktów i sprawdzono SHA-256. Kod gry ma identyczne obiekty Git przed i po. Brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b143-s25`. Odbiór High clear i overcast na desce przy zadanym progu jest opisany w `artifacts/codex-b143-s25/WYNIKI.md`.
+
+## codex-review-held-s25
+- Przeczytano reguły i sprawdzono HANDOVER oraz raporty autorów. Brak gotowej recenzji dziesięciu diffów. Przypięto main i głowy gałęzi w artifacts/codex-review-held-s25/refs.txt.
+- Następny krok: git diff main...codex-b092-s25 i analogicznie dla pozostałych przypiętych głów.
