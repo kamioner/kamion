@@ -1760,3 +1760,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przejrzano backlog, listy właściciela, wymagania #12 i raporty s25. Baza `49ca2f38c`. W kodzie potwierdzono wdrożone liczenie zjazdów i odświeżanie ETA z ADR 0168. Do kolejki trafią wyłącznie pozostałe zakresy z odbiorem offline.
 - Następny krok: `rg -n 'hgv|GoalOffReach|--check' game/Assets/_Project/Core/Navigation game/Assets/_Project/UI/Navigation tools/docs` i dopisanie dziesięciu zleceń do BACKLOG-S21.
+
+## codex-backlog-r5-s25 · kolejka WIP
+
+- Dodano dziesięć pozycji z plikami, zakresem i kryteriami offline. B-101 i B-100 mają wspólny plik planera, więc kolejka ustala ich kolejność.
+- Następny krok: `git diff --check 49ca2f38c HEAD` i zapis wyniku czterech bramek GIS do raportu.
