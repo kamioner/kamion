@@ -138,6 +138,30 @@
           297.9
         ]
       ]
+    },
+    {
+      "id": "andersa-se-ground-median",
+      "reason": "B-094: continuation of the Putry median row towards Bieżeństwa on the at-grade section from the fire station. C60-047 and K69 establish the median dual-arm arrangement and typical pitch; C60-047 sampled a different part of Andersa. Here the along-road stations were estimated from the 0.25 m local orthophoto and the pole feet placed in the generated median. Arc height and reach use the existing WORKING_VALUE prototype.",
+      "source": "GUGiK 0.25 m orthophoto for bialystok-industrial-c, ADR 0146, C60-047, K69",
+      "confidence": "medium",
+      "verify": "exact pole feet, head height and night light rhythm in the player",
+      "proto": "lamp_double_10m",
+      "suppress_rule_lamps": {
+        "osm_way": [266084693, 560802655, 1093579590, 266084684, 249640399, 560802656, 552161980],
+        "within_m": 19.0
+      },
+      "deck_snap_m": 0.0,
+      "points_en": [
+        [-250.9, -227.5],
+        [-219.4, -251.9],
+        [-189.3, -276.0],
+        [-157.2, -301.7],
+        [-125.8, -326.7],
+        [-94.4, -351.5],
+        [-62.8, -376.0],
+        [-30.4, -399.4],
+        [3.8, -420.5]
+      ]
     }
   ]
 }
