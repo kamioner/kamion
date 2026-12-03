@@ -1978,3 +1978,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Scalenie codex-b183-s25 w a409e0084. Zachowano historię STATUS.md z bieżącej gałęzi i sekcje TOP-20 rund 6–10. W tabeli głównej przyjęto bieżący wynik źródłowy dla B-183.
 - Następny krok. git merge --no-ff --no-commit codex-b203-s25
+
+## codex-docs-merge-s25 · B-203
+
+- Scalenie codex-b203-s25 w 6e2812094. Zachowano historię STATUS.md z bieżącej gałęzi i sekcje TOP-20 rund 6–10. W tabeli głównej przyjęto bieżący wynik źródłowy dla B-203.
+- Następny krok. git merge --no-ff --no-commit codex-b205-s25
