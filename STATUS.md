@@ -1864,3 +1864,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git diff main...codex-b092-s25 i analogicznie dla pozostałych przypiętych głów.
 - Przejrzano 10 diffów i powiązane ADR-y. Siedem nowych skryptów Unity ma pary .meta i odrębne GUID. Unity 6.3 dokumentuje pomijanie AndroidBlitType na Vulkanie.
 - Następny krok: git show codex-b136-s25:tests/gis/test_direction_signs_0236.py; odtworzyć brakującą tablicę i skompilować zmieniony C# offline.
+- Odtworzono utratę E-2 przy szwie, przyjęcie przez B-092 kadru z błędną pogodą i wyjście B-116 po pierwszym błędzie adb. Cztery bramki GIS 77/77, próby B-103 4/4, B-113 19/19, B-138 1/1 i B-146 3/3.
+- Następny krok: git diff --stat HEAD; zakończyć raport WYNIKI.md i opublikować kopię dowodów w katalogu lidera.
