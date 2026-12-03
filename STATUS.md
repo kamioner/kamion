@@ -1585,3 +1585,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: po zakończeniu bieżącego procesu odczytać `Get-Content artifacts/codex-b039-determinism-s25/matrix/matrix.json`.
 - Para dla `PYTHONHASHSEED=1` gotowa. Porównanie kopii 1/1 i 1/2 dało 1270/1270 zgodnych ścieżek, w tym 197/197 plików świata. Do końca pozostały dwa przebiegi seedu 42.
 - Następny krok po zapisie macierzy: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1`.
+- Przebieg 42/1 zakończony. Wszystkie 1270 ścieżek ma SHA-256 zgodne z 1/1 i 1/2. Po pomiarze różnic pierwszy plik nadal nie występuje.
+- Następny krok po 42/2: `Get-Content artifacts/codex-b039-determinism-s25/matrix/matrix.json`; rezultat wizualny z `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1`.
