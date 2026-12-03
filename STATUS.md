@@ -1858,3 +1858,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt zapisuje SHA PBF, grafu efektywnego, wejść grafu i plików instancji. Ujawnia brakujące chunki, wyklucza nadmiarowe względem manifestu i oznacza rozbieżności `UNVERIFIED`. Cztery regresje syntetyczne przeszły.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/dw678_speed_profile.py --output artifacts/codex-b135fix-s25 --cached-signs` i cztery bramki budżetowe GIS.
+
+## codex-b135fix-s25 · odczyt DW678
+
+- Obejrzano PNG przed i po. Porównano 384/384 pliki instancji z manifestami. SHA instancji zgodne, ale `overrides.yaml` różni się w `dw678-01` i `dw678-08`. Zarejestrowano audyt DW678 w klasyfikacji czytników ADR 0274.
+- Następny krok. Sprawdzić `Get-Content artifacts/codex-b135fix-s25/testy.txt` i powtórzyć test klasyfikacji po rejestracji, jeśli był wykonany ze starszym stanem testu.

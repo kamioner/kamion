@@ -223,6 +223,7 @@ EFFECTIVE = {   # walk graph geometry / topology next to the generated network -
     "scripts/export-route.py", "scripts/map-audit-cameras.py", "tools/ui/build_nav_map.py",
     "tools/worldgen/navgraph/build_route_graph.py", "tools/worldgen/streaming/route_links.py", "tools/worldgen/navgraph/measure_axis_offset.py",
     "tools/worldgen/roads/build_world.py",            # route_polyline (control cameras, route QA)
+    "tools/worldgen/qa/dw678_speed_profile.py",       # directional route audit
     "tools/worldgen/roads/pipeline.py", "tools/worldgen/streetscape/water_banks.py", "tools/worldgen/validate/common.py",
 }
 RAW_OK = {      # ingested graph on purpose (reason in ADR 0274 "Czytniki grafu")
