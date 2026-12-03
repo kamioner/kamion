@@ -63,7 +63,7 @@ def test_centre_line_is_the_lateral_origin():
 def _edge(eid, a, b, way, rows, cw=7.0, bu=True):
     st = [{"s": 10.0 * i, "left_m": le, "right_m": r, "valid": True, "built_up": bu, "core": 160.0} for i, (le, r) in enumerate(rows)]
     return {"edge": eid, "osm_way": way, "from": a, "to": b, "length_m": 10.0 * len(rows) + 20, "carriageway_m": cw,
-            "width_src": "test", "stations": st, **OS.edge_summary(st, cw / 2)}
+            "width_src": "test", "fully_built_up": bu, "stations": st, **OS.edge_summary(st, cw / 2)}
 
 
 def _decide(edges):
@@ -82,6 +82,66 @@ def test_decision_needs_share_stations_and_built_up():
     assert d["b"] == (None, None)                      # outside the BDOT10k built-up area: a gravel shoulder, not a sidewalk
     assert d["c"] == (None, None)                      # 3 of 6 stations < SHARE
     assert d["d"] == (None, None)                      # 1.1 m beyond the carriageway < MIN_EXTRA_M: a shoulder
+
+
+def test_ortho_fit_does_not_use_paved_shoulders_beyond_d43():
+    edge = _edge("d43", "n1", "n2", 7, [(5.0, 3.0)] * 4 + [(3.0, 3.0)] * 6, cw=6.0)
+    for i, row in enumerate(edge["stations"]):
+        row.update(built_up=i >= 4, valid=i <= 4)
+    edge.update(OS.edge_summary(edge["stations"], 3.0), fully_built_up=False)
+    _decide([edge])
+    assert edge["left"]["valid"] == 1
+    assert edge["left"]["share"] == 0.0
+    assert edge["paved_total_median_m"] == 6.0
+    assert OS.overrides_of({"edges": [edge], "ortho": {"source_manifest": "fixture"}}) == []
+
+
+def test_ortho_fit_neither_pools_from_nor_inherits_on_edges_crossing_d43():
+    paved = [(6.4, 5.65)] * 6
+    crossing = _edge("a", "n1", "n2", 7, paved)
+    crossing["fully_built_up"] = False  # all sampled stations still inside
+    short = _edge("b", "n2", "n3", 7, [])
+    assert _decide([crossing, short]) == {"a": (None, None), "b": (None, None)}
+
+    crossing["stations"] = []
+    crossing.update(OS.edge_summary([], 3.5))
+    before = _edge("c", "n0", "n1", 7, paved)
+    after = _edge("d", "n2", "n4", 8, paved)
+    assert _decide([before, crossing, after])["a"] == (None, None)
+
+
+@pytest.mark.parametrize("d43_m, count", [(115.0, 0), (120.0, 1)])
+def test_ortho_fit_checks_beyond_last_station(tmp_path, monkeypatch, d43_m, count):
+    from test_knyszyn_sidewalks_d38 import _graph
+
+    graph = _graph(highway="primary", length=120.0)
+    graph["edges"][0]["length_m"] = 120.0
+    net = Nw.load(graph, (0.0, 0.0), [])
+    src = {"osm": {"nodes": [
+        {"geometry": {"type": "Point", "coordinates": [0.0, d43_m]},
+         "tags": {"traffic_sign": "PL:D-43", "direction": "forward"}},
+    ]}}
+    (tmp_path / "generated").mkdir()
+    (tmp_path / "generated" / "streetscape_sources.json").write_text(json.dumps(src), encoding="utf-8")
+    (tmp_path / "roads.graph.json").write_text(json.dumps(graph), encoding="utf-8")
+    monkeypatch.setattr(OS, "REGIONS", tmp_path.parent)
+    monkeypatch.setattr(pipeline, "build_network", lambda *args: (net, graph, [], {}))
+
+    class SyntheticOrtho:
+        def __init__(self, _region):
+            self.meta = {"file": "synthetic", "sha256": None, "res_m": 0.25, "source_manifest": "test"}
+
+        def sample(self, x, y):
+            paved = (x >= -5.0) & (x <= 3.0) & (y >= 0.0)
+            return np.where(paved[..., None], [160, 160, 160], [70, 120, 70]).astype(np.float32)
+
+    monkeypatch.setattr(OS, "Ortho", SyntheticOrtho)
+    report = OS.measure_region(tmp_path.name)
+    (edge,) = report["edges"]
+    assert edge["stations"][-1]["s"] == 110.0
+    assert edge["built_up_share"] == 1.0 and edge["left"]["share"] == 1.0
+    assert edge["fully_built_up"] == bool(count)
+    assert len(OS.overrides_of(report)) == count
 
 
 def test_short_edges_inherit_and_runs_get_one_width():

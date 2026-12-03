@@ -159,7 +159,7 @@ def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None
                               src["bdot10k"]["OT_SKRP_L"] if ss.exists() else [],
                               [LineString(c.line.p) for c in net.chains], net.cycle_report)
     net.overrides_stale += net.cycle_report.get("overrides_stale", [])
-    Nw.assign_sides(net, foot, built_up=built_up, walkways=walk, yards=yards)
+    Nw.assign_sides(net, foot, built_up=built_up, walkways=walk, yards=yards, streetscape_src=src)
     ST.apply_shoulders(net, net.seam_tapers)         # ADR 0275: shoulder widths (ADR 0272 codes) follow the transitions
     juncs = J.build_junctions(net, pts)
     # seams-fix-s23: the rest of a neighbour's P-2a junction approach that the seam cut (markings read net.seam_p2a)
@@ -167,7 +167,7 @@ def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None
     net_stats["seam_p2a"] = [{"chain": k[0], "end": k[1], "solid_m": v} for k, v in sorted(net.seam_p2a.items())]
     # second pass now that the junction trims are known: side profiles beside another carriageway are checked
     # right up to the junction patch (ADR 0076: verge / kerb of one branch on the lane of the other)
-    Nw.assign_sides(net, foot, built_up=built_up, walkways=walk, yards=yards, trims=True)
+    Nw.assign_sides(net, foot, built_up=built_up, walkways=walk, yards=yards, trims=True, streetscape_src=src)
     # seams-side-s24: the side kind at a seam end agreed with the neighbour (both tiles compute both nominal ends from
     # the data in git with the same code and impose the higher-ranked profile on their own end)
     net.seam_sides = ST.plan_sides_region(region_id) if built_up else []

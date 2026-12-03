@@ -10,12 +10,13 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, box, mapping
 
 from roads import junctions as J
 from roads import network as NW
 from roads import pipeline
 from roads import standards as S
+from streetscape import built_up as BU
 from streetscape import pavements as PVM
 
 REPO = Path(__file__).resolve().parents[2]
@@ -61,17 +62,6 @@ def test_rule_is_opt_in():
     assert custom["highways"] == ("primary",) and custom["unpaved"] == PVM.IMPLIED_UNPAVED
 
 
-def test_built_up_adapter_reads_residential_bdot_zabudowa_only():
-    def f(rodzaj, x0):
-        return {"props": {"rodzaj": rodzaj},
-                "geometry": {"type": "Polygon", "coordinates": [[[x0, 0], [x0 + 10, 0], [x0 + 10, 10], [x0, 10], [x0, 0]]]}}
-    src = {"bdot10k": {"OT_PTZB_A": [f("jednorodzinna", 1000.0), f("przemysłowo-składowa", 5000.0)]}}
-    a = PVM.built_up_area(src, (0.0, 0.0))
-    assert a.contains(LineString([(1005, 5), (1005, 5 + PVM.BUILT_UP_ROADSIDE_M - 1)]))
-    assert not a.contains(LineString([(5005, 5), (5006, 5)]))
-    assert PVM.built_up_area(None, (0.0, 0.0)).is_empty
-
-
 # ------------------------------------------------------------------------------------------------ synthetic street
 def _graph(highway="residential", surface="asphalt", extra=None, length=400.0):
     attrs = {"highway": {"v": highway}, "oneway": {"v": "no"}, "lanes": {"v": 2}, "maxspeed": {"v": 50},
@@ -81,14 +71,15 @@ def _graph(highway="residential", surface="asphalt", extra=None, length=400.0):
                        "geometry": [[0.0, 0.0], [0.0, length]]}]}
 
 
-TOWN = Polygon([(-200, -50), (200, -50), (200, 250), (-200, 250)])     # built-up: first 250 m of the 400 m street
+TOWN = {"bdot10k": {"OT_PTZB_A": [
+    {"props": {"rodzaj": "jednorodzinna"}, "geometry": mapping(box(-200, -50, 200, 190))},
+]}}
 
 
-def _sides(graph, overrides=(RULE,), footways=(), area=TOWN):
+def _sides(graph, overrides=(RULE,), footways=(), src=TOWN):
     net = NW.load(graph, (0.0, 0.0), list(overrides))
     net.authored = list(overrides)
-    net.built_up_area = area
-    NW.assign_sides(net, list(footways))
+    NW.assign_sides(net, list(footways), streetscape_src=src)
     (c,) = net.chains
     return net, c
 
@@ -105,7 +96,38 @@ def test_town_street_gets_sidewalks_on_both_sides_inside_the_built_up_area_only(
         i = _station(c, 100)
         assert c.side[sd]["raw"]["w"][i] == S.SIDEWALK_W and c.side[sd]["mat"][i] == 1
         assert c.side[sd]["kind"][i] == NW.URBAN
-    assert net.implied_sidewalk_m == pytest.approx(2 * 260, abs=25)
+    assert net.implied_sidewalk_m == pytest.approx(2 * 250, abs=10)
+
+
+def test_mapped_sign_boundary_clips_implied_sidewalks_and_respects_authored_overrides():
+    # D-43 facing north ends the town at 165 m, before the residential BDOT buffer ends.
+    src = {**TOWN, "osm": {"nodes": [
+        {"geometry": {"type": "Point", "coordinates": [0.0, 165.0]},
+         "tags": {"traffic_sign": "PL:D-43", "direction": "forward"}},
+    ]}}
+    net, c = _sides(_graph(), src=src)
+    zone = BU.zone_for(net, src, net.origin)
+    assert zone.runs(c) == [(True, 0., 165.), (False, 165., 400.)]
+    assert BU.boundaries(net, zone) == []  # the mapped sign owns the boundary
+    expected = c.line.s <= 165.
+    for side in "LR":
+        np.testing.assert_array_equal(c.side[side]["walk"], expected)
+
+    section = {"id": "profile", "target": {"osm_way": [1]},
+               "set": {"side_left": "verge", "side_right": "sidewalk", "sidewalk_w_right": 2.5}}
+    finish = {"id": "finish", "kind": "sidewalk_surface", "target": {"osm_way": [1]}, "surface": "slabs"}
+    net, c = _sides(_graph(), overrides=(RULE, section, finish), src=src)
+    zone = BU.zone_for(net, src, net.origin)
+    assert zone.at(c, 150.) and not zone.at(c, 175.)
+    for y in (150., 175.):
+        i = _station(c, y)
+        assert c.side["L"]["raw"]["w"][i] == 0.
+        assert c.side["R"]["raw"]["w"][i] == 2.5
+    materials = PVM.plan([RULE, section, finish])
+    types, provenance, hits = PVM.surface_types([[-4.5, 150.], [-4.5, 175.]], 1, materials)
+    assert list(types) == ["slabs", "slabs"]
+    assert list(provenance) == ["authored_override", "authored_override"]
+    assert hits == {"finish": 2}
 
 
 def test_without_the_rule_nothing_changes():
@@ -218,7 +240,9 @@ def _region_net(region_id, authored=True):
     if authored:
         net.authored = overrides
     pts, foot = pipeline.ctx_local(ctx, origin)
-    NW.assign_sides(net, foot)
+    sources = pipeline.REGIONS / region_id / "generated" / "streetscape_sources.json"
+    src = json.loads(sources.read_text(encoding="utf-8"))
+    NW.assign_sides(net, foot, streetscape_src=src)
     return net, pts, overrides
 
 

@@ -193,3 +193,18 @@ Win64 PC High, clear i overcast: 20 porównań z 10 kamer. Estymaty wywołań si
 i instancji w każdej parze są stałe, a liczba trójkątów zmieniła się o 0–154 na kadr.
 Dodatkowe zbliżenia potwierdziły czytelność czerwonej kostki, płyt i asfaltu. Wszystkie
 123 testy chodników i budżetów przeszły. Dowody: `artifacts/codex-sidewalk-var-s24/`.
+
+## Dopisek s25 — wspólna strefa znaków i chodników (B-137)
+
+Domniemane chodniki używają `built_up.Zone.at(chain, s)` z ADR 0279. Granicę sprawdzamy
+na stacjach osi jezdni dla obu stron przekroju. Filtr sąsiedztwa istniejącej ścieżki
+pozostaje wygładzany, a wynik dla domniemanej nawierzchni przycinamy na gęstych stacjach
+do strefy. Znaki i przekrój korzystają z tej samej strefy zapisanej na sieci. Nominalne
+profile na szwach dostają źródła z tych samych wejść co generator. Pomiar profili ORTO
+zachowuje przekrój od osi surowego grafu, a strefę odczytuje na odpowiadającym mu łańcuchu.
+
+Tagi `sidewalk*` i jawne nadpisania przekroju zachowują pierwszeństwo. Typ nawierzchni
+powstałego chodnika nadal wynika z reguł materiałowych, w tym z `sidewalk_surface`.
+Próba offline obejmuje D-43 wewnątrz kafla oraz wymuszenie szerokości i płyt po obu stronach
+granicy strefy. Szacowane granice strefy z ADR 0279 wymagają kontroli w terenie lub z otwartych
+referencji przed przypisaniem im statusu potwierdzonych.
