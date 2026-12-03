@@ -14,7 +14,7 @@ namespace Game.Tests
 {
     /// <summary>
     /// ADR 0082 on the imported world (WorldC): the region edge has data and closures, and a combination that leaves
-    /// the world (beyond the edge at speed, or under the collision) is put back on the last safe road pose, parked,
+    /// the world is put back at the directed route start after crossing the edge or at a saved road pose after a fall,
     /// with the cab camera at the driver's eye. Reproduces the owner's recording of 2026-11-10 (116 s: off the north
     /// edge on al. Tysiąclecia Państwa Polskiego at ~105 km/h). Evidence CSV: artifacts/drive-fold-r10/world-edge-reset.csv.
     /// Skipped when WorldC is not in the build (generated, gitignored: scripts/import-region.ps1).
@@ -39,7 +39,7 @@ namespace Game.Tests
         }
 
         [UnityTest]
-        public IEnumerator LeavingTheRegion_AtSpeed_ResetsOntoTheLastSafeRoadPose()
+        public IEnumerator LeavingTheRegion_AtSpeed_ResetsOntoTheDirectedRoute()
         {
             yield return Load();
             var boot = Object.FindAnyObjectByType<DrivingLabBootstrap>();
@@ -56,8 +56,8 @@ namespace Game.Tests
             float t0 = Time.time;
             while (net.SafePoses.Count < 4 && Time.time - t0 < 12f) yield return new WaitForFixedUpdate();
             Assert.GreaterOrEqual(net.SafePoses.Count, 4, "safe poses recorded while standing on the road");
-            Assert.IsTrue(net.SafePoses.TryGet(Time.time, net.safeMinAge, out var safe));
-            Vector3 spawnPos = body.transform.position;
+            Assert.IsTrue(net.SafePoses.TryGet(Time.time, net.safeMinAge, out _));
+            Assert.IsNotNull(boot.route, "WorldC has a directed start route");
 
             var csv = new System.Text.StringBuilder("t_s,inside_m,x,y,z,speed_kmh,vy_ms,resets,reason\n");
             var ci = CultureInfo.InvariantCulture;
@@ -98,7 +98,8 @@ namespace Game.Tests
             Assert.Less(maxSpeed, 112f, "no free-fall speed build-up");
             for (int i = 0; i < 50; i++) { yield return new WaitForFixedUpdate(); Row(); }
 
-            Assert.Less(Vector3.Distance(body.transform.position, spawnPos), 6f, "back on the last safe pose (the depot road)");
+            Assert.Less(Vector3.Distance(body.transform.position, boot.route.PointAt(boot.LastStart.s)), 6f, "back on the cleared start route");
+            Assert.Greater(Vector3.Dot(body.transform.forward, boot.route.TangentAt(boot.LastStart.s)), 0.99f, "facing along the route");
             Assert.Less(body.Body.linearVelocity.magnitude, 1.0f, "at rest after the reset");
             Assert.Greater(body.transform.up.y, 0.97f, "upright");
             Assert.IsTrue(body.Input.ParkingBrake, "parked");

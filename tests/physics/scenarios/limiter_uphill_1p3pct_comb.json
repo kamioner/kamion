@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "limiter_uphill_1p3pct_comb",
+  "description": "ADR 0082, constant +1.3% approximation of the final 150 m of the outbound road: 40 t, seeded 90 km/h, full throttle for 6 s",
+  "spec": "ADR 0082, 110–116 s",
+  "variants": ["laden40"],
+  "ground": {
+    "gradePercent": 1.3,
+    "surface": "dry_asphalt"
+  },
+  "initial": {
+    "speedKmh": 90
+  },
+  "duration": 6,
+  "driver": {
+    "type": "timeline",
+    "keys": [
+      {
+        "t": 0,
+        "throttle": 1,
+        "brake": 0,
+        "steer": 0,
+        "parkingBrake": false,
+        "selector": "D"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "metric": "max_speed_kmh",
+      "status": "WORKING_VALUE",
+      "source": "ADR 0082: 90 km/h propulsion limiter on a paved ascent; 0.5 km/h verification allowance",
+      "max": 90.5
+    },
+    {
+      "metric": "max_retarder_torque_nm",
+      "status": "WORKING_VALUE",
+      "source": "ADR 0082: at 90 km/h the overrun protection at 94 km/h does not intervene",
+      "max": 0
+    }
+  ]
+}

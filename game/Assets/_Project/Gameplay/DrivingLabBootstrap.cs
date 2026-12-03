@@ -577,9 +577,16 @@ namespace Game.Gameplay
         /// <summary>Spawn pose at route distance s: ground height from the road collision when present (else the route's own y).</summary>
         public static void RouteSpawnPose(Game.World.WorldRoute route, float s, IList<Transform> ignore, out Vector3 pos, out Quaternion rot)
         {
+            TryRouteSpawnPose(route, s, ignore, out pos, out rot);
+        }
+
+        static bool TryRouteSpawnPose(Game.World.WorldRoute route, float s, IList<Transform> ignore, out Vector3 pos, out Quaternion rot)
+        {
             pos = route.PointAt(s);
-            if (Gate3Cameras.TryGroundY(pos.x, pos.z, pos.y + 3f, ignore, out float gy)) pos.y = gy;
+            bool grounded = Gate3Cameras.TryGroundY(pos.x, pos.z, pos.y + 3f, ignore, out float gy);
+            if (grounded) pos.y = gy;
             rot = Quaternion.LookRotation(route.TangentAt(s), Vector3.up);
+            return grounded;
         }
 
         /// <summary>
@@ -766,6 +773,29 @@ namespace Game.Gameplay
             Touch.BrakeRaw = 0f;
             ShowStatus(message, 6f);
             m_InputLog.Event(Time.unscaledTime, "safety-reset");
+        }
+
+        /// <summary>Uses the scene's directed route start and checks clearance again after leaving the map.</summary>
+        internal bool RecoverFromEdge(Game.World.WorldBoundary boundary, string message)
+        {
+            if (route == null || route.points == null || route.points.Length < 2) return false;
+            float requested = spawnPoint != null ? NearestRouteS(route, spawnPoint.position) : RegionStart.DefaultStartS;
+            LastStart = SpawnSafety.Resolve(route, boundary, requested, m_IgnoreRoots, out string blocker);
+            if (LastStart.outcome == StartOutcome.NoSpace)
+            {
+                string reason = StartSearch.Describe(LastStart.reasons, LastStart.firstBlock, blocker);
+                Debug.LogError(SpawnSafety.NoSpaceLog(LastStart, reason));
+                FailStart();
+                return true;
+            }
+            if (!TryRouteSpawnPose(route, LastStart.s, m_IgnoreRoots, out Vector3 pos, out Quaternion heading))
+            {
+                Debug.LogError("[SAFETY] no ground at the resolved route start; the combination is not placed");
+                FailStart();
+                return true;
+            }
+            RecoverTo(pos, heading, message);
+            return true;
         }
 
         /// <summary>Recovery when no safe pose is known yet: the scene spawn (route start or spawn point).</summary>

@@ -1553,3 +1553,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt ADR 0082/0277 i kodu: próg napędu 90 km/h oraz ochrona przy 94 km/h już działają na zjeździe. Historyczny skok na wylocie ma status UNVERIFIED. Powrót kopiuje historyczny yaw, a CSV z gry nie zapisuje odczytu HUD ani działania ogranicznika.
 - Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only limiter_downhill_5pct_comb --out artifacts/codex-b080-limiter-s25/przed`.
+
+- Krok 2. Próba bazowa −5% przeszła 7/7 kontroli (maks. 95,297 km/h, ustalone 94,000). Dodano pola CSV i odzyskiwanie na kierunkowej trasie sceny po przekroczeniu brzegu. Dodano syntetyczny test PlayMode i przybliżenie wylotu +1,3% w runnerze.
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b080-limiter-s25`, potem `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter EdgeRecovery_UsesTheClearedRouteAndItsHeading` i zwolnienie slotu.

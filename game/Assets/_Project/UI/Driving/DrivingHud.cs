@@ -143,7 +143,7 @@ namespace Game.UI.Driving
         string m_LastGear, m_LastTelemetry;
         float m_NextTelemetry;
         readonly StringBuilder m_Sb = new StringBuilder(2048);
-        static readonly string[] k_SpeedStrings = BuildNumbers(200);
+        static readonly string[] k_SpeedStrings = BuildNumbers(VehicleBody.MaxHudSpeedKmh + 1);
         static readonly string[] k_RpmStrings = BuildRpmStrings();
         // Gyro label: prebuilt strings for the rounded display value (±90.0° in 0.1 steps) x sensor suffix.
         static readonly string[] k_GyroStrings = BuildGyroStrings();
@@ -996,7 +996,7 @@ namespace Game.UI.Driving
             if (v != null && v.Initialized)
             {
                 var m = v.Model;
-                speed = Mathf.Clamp(Mathf.RoundToInt(Mathf.Abs(v.SpeedKmh)), 0, k_SpeedStrings.Length - 1);
+                speed = v.HudSpeedKmh;
                 rpm = (float)m.Engine.Rpm;
                 rpmMax = (float)m.Engine.Def.maxRpm;
                 park = v.Input.ParkingBrake;
