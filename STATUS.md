@@ -1791,3 +1791,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Rozszerzono walidator o próbki prześwitu w dziesięciu otworach i mostków stalowych na każdym kole. Dotychczasowy eksport wykazał 6 błędów; wszystkie mostki obecne. Pierwszą próbę zapisu przerwała różnica liter dysków ścieżki worktree i ścieżki docelowej.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py -- --manifest artifacts/codex-b066b-discs-s25/candidate/trailer_manifest.json` po eksporcie przez fizyczną ścieżkę worktree na D:.
+
+- Ponowny eksport LOD0 i LOD1 dał identyczne dane siatek, slotów i UV (19/19 oraz 16/16). Blender unieważnił uchwyt grupy przy podmianie danych siatki LOD2; usuwanie korzysta teraz z grupy aktualnej siatki.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b066b-discs-s25/export-probe.py -- --no-renders --out D:/kamion-wt/codex-b066b-discs-s25/artifacts/codex-b066b-discs-s25/candidate`.

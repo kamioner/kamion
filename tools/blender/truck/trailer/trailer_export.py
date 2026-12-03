@@ -805,7 +805,9 @@ def simplify_low_discs(pieces):
         modifier.vertex_group_factor = 1.0
         before = tris_of(disc)
         A.apply_modifiers([disc])
-        disc.vertex_groups.remove(group)
+        group = disc.vertex_groups.get("hand_hole_walls")
+        if group is not None:
+            disc.vertex_groups.remove(group)
         disc.data.set_sharp_from_angle(angle=math.radians(42))
         print(f"  {disc.name}: {before} -> {tris_of(disc)} tris, hand-hole walls protected")
     return tuple(names)
