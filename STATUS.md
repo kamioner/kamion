@@ -1598,3 +1598,56 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline: 109 testów GIS, w tym cztery bramki budżetowe, farba B-021, uchwyty B-022 i berberys. Ponowna próba klasyfikacji: 18/18. Obejrzano Blender clear/overcast przed i po oraz archiwalne plansze rabaty. Niezależny visual-critic: PASS offline. Mediana luminancji spodu w próbce sRGB 8 bit: clear 9,43 → 29,36, overcast 10,43 → 34,57.
 - Następny krok dla lidera: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022b-viaduct-s25/kontrola-lidera.ps1 -Stage Before`, potem po fali 20 `git merge --no-ff codex-b022b-viaduct-s25` i ten sam skrypt z `-Stage After`. Redo: `bialystok-industrial-c` (części Putry w `1_3`, `1_4`, `2_3`, `2_4`). WYNIKI.md w katalogu dowodów zadania.
+
+## B-077 r2 — audyt wejściowy
+- fb624f4bb mierzy 0,629 m/s w Unity i 0,209 m/s w runnerze. Kod Unity nadal używa sztywnego kontaktu PhysX. ADR 0158/0165/0228 oraz kryteria backlogu przeczytane. Kafle do redo: brak.
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Phase before -Visual -Platform PlayMode
+
+- Własny przebieg bazowy Win64 PlayMode: 22/22. Odtworzono Δv 0,62909 m/s, wypadkową impulsu / krok 257,71 kN i szczyt pionowego nacisku siodła 72,11 kN w oknie 2,81–2,87 s.
+- Następny krok: dotnet test -c Release tools/physics-runner/Tests
+
+- Wspólny solver ADR 0165 i adapter Unity przekazują siłę oraz moment z poprzedniego kroku do siodła. Filtr PhysX działa tylko na próbkowanych punktach podparcia dla danej pary pudełko–jezdnia.
+- Następny krok: dotnet test -c Release tools/physics-runner/Tests
+
+- Próby obejmują 27 cm/42 km/h/40 t, pionowe obciążenie siodła, siłę i moment obu brył, teleportację oraz zrzut ADR 0228 i pionową ścianę.
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform EditMode
+
+- Dopasowano pola geometrii do BodyBoxDefinition po pierwszej kompilacji .NET. CSV runnera zawiera moment kontaktowy obu brył i Δv z kroku 10 ms.
+- Następny krok: dotnet test -c Release tools/physics-runner/Tests
+
+- Odniesienie próby 27 cm używa aktywnego kontaktu nadwozia. Runner zmierzył 0,32 s najdłuższego odciążenia koła ciągnika zamiast 0,33 s z poprzedniego wariantu bez kontaktu.
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform PlayMode
+
+- Pierwsze PlayMode po zmianie: krawężnik Δv 0,210 m/s, pionowy nacisk siodła 47,44–58,19 kN, wnikanie 14,57 mm. Zrzut 0,5 m oddał 38,7% energii i nie wznowił lotu. Rejestrator pomija listę punktów po wygaszeniu kontaktu, nadal mierzy impuls PhysX.
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform EditMode
+
+- Win64 EditMode 5/5 i PlayMode 25/25, w tym brak alokacji, złożenie i lądowanie. High clear i overcast wyrenderowane przed i po (12 PNG).
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform Player
+
+- Pierwsza kompilacja StandaloneWindows64 skompilowała skrypty playera, po czym etap scen zatrzymał brak prefabrykatu TRAKT. FBX kabiny jest lokalnie. Usunięto też ostrzeżenie API o przestarzałym RaycastHit.colliderInstanceID.
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform Player
+
+- Wygenerowano lokalny prefab TRAKT. Build StandaloneWindows64 i przebieg WindowsPlayer: 24/24 PASS, w tym 27 cm (Δv 0,210 m/s), złożenie i lądowanie. Próba rampy jest dostępna w Edytorze (PlayMode 25/25).
+- Następny krok: dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --out artifacts/codex-b077b-contact-s25/runner
+
+- Odbiór B-077 r2 zakończony. WindowsPlayer Δv 0,20970 m/s przy bramce 0,35 m/s. W oknie uderzenia pionowe obciążenie siodła 47,44–58,19 kN, runner 48,93–58,23 kN.
+- Testy: xUnit fizyki 338/338, runner 159 scenariuszy i 991 kontroli, nav-runner 119/119, cztery bramki budżetowe GIS 76/76. Obejrzano PNG High clear/overcast przed i po oraz wykres offline.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b077b-contact-s25. Kafle do redo: brak. Dowody w artifacts/codex-b077b-contact-s25/WYNIKI.md.
+
+## B-077 r2 — integracja z main
+
+- Rozwiązano konflikty Telemetry.cs i STATUS.md po scaleniu lokalnego main 3e87f0c55. Kolejność kolumn main zachowana, momenty kontaktu i Δv dopisane na końcu. Obie historie STATUS zachowane.
+- Następny krok: `dotnet build -c Release tools/physics-runner/PhysicsRunner.sln`, potem `dotnet test -c Release --no-build tools/physics-runner/PhysicsRunner.sln`.
+
+- Build Release całego PhysicsRunner.sln zakończył się bez błędów. Kompilator zgłosił jedno istniejące ostrzeżenie xUnit1031 w RobustnessTests.cs.
+- Następny krok: `dotnet test -c Release --no-build tools/physics-runner/PhysicsRunner.sln`.
+
+- xUnit Release 340/340, bez pominiętych. Cztery wskazane bramki budżetowe GIS 76/76 przez wgpy.cmd.
+- Następny krok: `dotnet run -c Release --no-build --project tools/physics-runner/Runner -- --no-multi --out artifacts/codex-b077c-merge-s25/runner`.
+
+- Pełny przebieg scenariuszy physics-runner: 161/161, 999 kontroli, w tym B-077, B-071, B-074 i B-080.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b077c-merge-s25/sprawdz-csv.py` i zapis WYNIKI.md.
+
+- CSV porównano z pomiarami źródłowymi B-077/B-071/B-074/B-080. Wspólne porównywane wartości są identyczne. Krawężnik 27 cm przy 42 km/h i 40 t ponownie dał Δv 0,20917 m/s. Dowody i WYNIKI.md w artifacts/codex-b077c-merge-s25.
+- Obejrzano archiwalne plansze B-077 r2 High clear i overcast. Bieżące sprawdzenie objęło .NET i GIS. Odbiór integracji w Unity pozostaje po stronie lidera. Kafle do redo z B-077: brak.
+- Następny krok dla lidera: `git merge --no-ff codex-b077c-merge-s25`, potem pod slotem heavy `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KerbStrikeParityTests`.

@@ -76,6 +76,40 @@ namespace Game.Tests
             finally { Object.DestroyImmediate(trailer.gameObject); }
         }
 
+        sealed class FlatGround : IGroundQuery
+        {
+            public bool Raycast(Vec3 origin, Vec3 direction, double maxDistance, out GroundHit hit)
+            {
+                hit = new GroundHit { Point = new Vec3(origin.x, 0, origin.z), Normal = Vec3.Up, Distance = origin.y };
+                return origin.y >= 0 && origin.y <= maxDistance;
+            }
+        }
+
+        [Test]
+        public void RoadContact_UsesGroundBoxes_ProducesMoment_AndResetsBetweenSteps()
+        {
+            var solver = new CompliantBodyContact(new[]
+            {
+                new BodyBoxDefinition { center = new Vec3(0, 0.48, 2), size = new Vec3(1, 1, 1) },
+                new BodyBoxDefinition { center = new Vec3(0, 0.48, -2), size = new Vec3(1, 1, 1), ground = false },
+            });
+            var ground = new FlatGround();
+            var state = new ChassisState { Rotation = Quat.Identity };
+            Mat3 inverse = Mat3.Diagonal(0.001, 0.001, 0.001);
+            Assert.AreEqual(8, solver.CornerCount);
+            Assert.IsTrue(solver.FindContacts(state, 1000, inverse, 0.01, ground));
+            solver.Solve(0.01, -Vec3.Up, Vec3.Zero);
+            Assert.Greater(solver.Force.y, 0);
+            Assert.AreEqual(-solver.Force.y * 2, solver.Torque.x, solver.Force.y * 0.5);
+            Assert.AreEqual(0.02, solver.MaxPenetration, 1e-9);
+
+            state.Position = state.CenterOfMassWorld = Vec3.Up;
+            Assert.IsFalse(solver.FindContacts(state, 1000, inverse, 0.01, ground));
+            Assert.AreEqual(Vec3.Zero, solver.Force);
+            Assert.AreEqual(Vec3.Zero, solver.Torque);
+            Assert.AreEqual(0, solver.MaxPenetration);
+        }
+
         /// <summary>The parsed definitions give the coupling contact its geometry and the jackknife limit of ADR 0228 (117.1 deg).</summary>
         [Test]
         public void CouplingContact_FromParsedDefinitions()
