@@ -359,15 +359,41 @@ namespace Game.Editor.VisualQA
                 string lampSet = EditorTools.Arg("-qaTruckLamps", "") + "," + (System.Environment.GetEnvironmentVariable("KAMION_QA_LAMPS") ?? "");
                 var truckLights = UnityEngine.Object.FindObjectsByType<TruckLights>(FindObjectsSortMode.None);
                 var lampFlags = lampSet.Split(',');
+                bool lampMatrix = lampFlags.Contains("matrix");
+                if (lampMatrix && truckLights.Length != 1)
+                    throw new InvalidOperationException("The lamp matrix requires exactly one TruckLights instance.");
                 foreach (var tl in truckLights)
                 {
-                    if (lampSet.Contains("low") || lampSet.Contains("rearfog")) tl.forceLowBeam = true;
-                    if (lampSet.Contains("rearfog")) tl.rearFog = true;
-                    if (lampSet.Contains("brake")) tl.forceBrake = true;
-                    if (lampSet.Contains("reverse")) tl.forceReverse = true;   // ADR 0299: reversing-lamp halo
-                    if (lampSet.Contains("hazard")) { tl.indicatorLever = 2; tl.flasherLit = true; }
+                    if (lampMatrix)
+                    {
+                        tl.forceLowBeam = lampFlags.Contains("low");
+                        tl.forceLowBeamOff = !tl.forceLowBeam;
+                        tl.rearFog = lampFlags.Contains("rearfog");
+                        tl.forceBrake = lampFlags.Contains("brake");
+                        tl.forceReverse = lampFlags.Contains("reverse");
+                        tl.indicatorLever = lampFlags.Contains("hazard") || lampFlags.Contains("hazard-dark") ? 2 : 0;
+                        tl.flasherLit = lampFlags.Contains("hazard");
+                    }
+                    else
+                    {
+                        if (lampFlags.Contains("low") || lampFlags.Contains("rearfog")) tl.forceLowBeam = true;
+                        if (lampFlags.Contains("rearfog")) tl.rearFog = true;
+                        if (lampFlags.Contains("brake")) tl.forceBrake = true;
+                        if (lampFlags.Contains("reverse")) tl.forceReverse = true;   // ADR 0299: reversing-lamp halo
+                        if (lampFlags.Contains("hazard")) { tl.indicatorLever = 2; tl.flasherLit = true; }
+                    }
                     tl.forceRearOff = lampFlags.Contains("rearoff");
                     tl.Refresh();
+                    if (lampMatrix)
+                    {
+                        var state = tl.StateTexture;
+                        var groups = new[] { LampPhotometry.TailBrake, LampPhotometry.Tail, LampPhotometry.Stop,
+                            LampPhotometry.MarkerRear, LampPhotometry.Reverse, LampPhotometry.FogRear,
+                            LampPhotometry.IndL, LampPhotometry.IndR };
+                        string active = string.Join(",", groups.Where(group => state.GetPixel(group, 0).r > 0f));
+                        float exposure = Shader.GetGlobalFloat("_KamionExposure");
+                        stats.AppendLine(FormattableString.Invariant($"[B-067] camera={qa.id} exposure={exposure:R} active={active}"));
+                    }
                 }
                 // ADR 0181 r2 (review s20 P1-3): camera ids ending in "-bobtail" show the tractor without its trailer (the
                 // tractor's rear plate and plate lamp sit under the coupled trailer); its renderers are restored after the frame.

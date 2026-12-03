@@ -1703,3 +1703,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b067-lights-s25
 - Krok 1. Audyt bazy f34f666c8. B-063 i B-085 są zintegrowane. ADR 0197/0297/0299 i raporty potwierdzają limiter oraz pojedyncze próby, lecz nie domykają matrycy kombinacji o zmierzchu na aktualnym zestawie.
 - Następny krok: `rg -n 'qaTruckLamps|LowBeamOn|TruckLampHueLimitRef' game/Assets/_Project`
+
+- Krok 2. Dodano jawny tryb macierzy Visual QA: odcięcie automatycznych mijania o zmierzchu, kontrola fazy awaryjnych i zapis ekspozycji oraz aktywnych grup po odczycie tekstury. Poza tym trybem obowiązują dotychczasowe flagi.
+- Następny krok: `dotnet test tools/lamp-check`
