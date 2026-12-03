@@ -1775,3 +1775,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `f44664ced`. Odczytano zasady, backlog i ADR 0358 oraz 0164. `PlanInto` dopuszcza dziś ograniczoną krawędź startową w trybie zleceń tylko przy dostawie na tej samej krawędzi. W historii brak wdrożenia B-101.
 - Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln --filter FullyQualifiedName~B101`.
+
+## codex-b101-exit-s25 · regresja przed zmianą
+
+- NavRunner B-101: 7/9. Legalny wyjazd zwrócił `NoPath`, a próba do celu na tej samej jednokierunkowej krawędzi przy przeciwnym ustawieniu ciężarówki zwróciła `Ok`.
+- Następny krok po zmianie planera. `dotnet test -c Release tools/nav-runner/NavRunner.sln`.
