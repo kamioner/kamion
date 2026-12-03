@@ -1432,3 +1432,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b062-equipment-s25 · pomiary i poprawki źródeł
 - Osłony R73: 298 → 220 mm za płaszczyzną podpór, ciągłe zakończenie 105 × 105 mm na stronę. Tylna tablica ciągnika z lampką: 680 mm w prawo → 0 mm. Świeże zrzuty geometrii oraz audyt sześciu pól R46 na FBX. Przesłony IV/V/VI zgłoszone do kontroli kamer RT.
 - Następny krok: `Get-Content artifacts/codex-b062-equipment-s25/export.log,artifacts/codex-b062-equipment-s25/export-tractor.log -Tail 12` — odebrać eksporty Blender i zweryfikować FBX/atlasy.
+
+## codex-b062-equipment-s25 · eksport naczepy i korekta lustra V
+- Eksport naczepy PASS: 88 995 / 24 497 / 7 850 trójkątów. W każdym FBX potwierdzono belkę R58 i oba pełne zakończenia R73. Uzupełniono audyt R46 o promienie od powierzchni szkła. Baza V: 1408/1681 próbek bez przesłony. Przeniesiono głowicę V z (1,22; 1,42; 2,20) na (1,40; 1,52; 2,32) m w układzie A2, na podstawie prób pola i widoczności z oka. Obejrzano kadry clear/overcast przed i po.
+- Następny krok: `Get-Content artifacts/codex-b062-equipment-s25/export-tractor-final.log -Tail 12` — czekać na pełny eksport ciągnika, sprawdzić FBX, pola R46 i testy po ostatniej zmianie.

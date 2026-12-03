@@ -38,7 +38,7 @@ CAMS = {
         "przod": dict(loc=(0.0, 8.5, 1.9), target=(0.0, 1.4, 1.9), lens=45),
         "przod_34": dict(loc=(5.0, 6.5, 2.2), target=(0.2, 0.2, 1.8), lens=45),
         "tablica_przod": dict(loc=(0.0, 2.7, 0.84), target=(0.0, 1.4, 0.84), lens=70),
-        "tablica_tyl": dict(loc=(0.68, -5.8, 0.66), target=(0.68, -4.5, 0.66), lens=70),
+        "tablica_tyl": dict(loc=(0.0, -5.8, 0.66), target=(0.0, -4.5, 0.66), lens=70),
     },
 }
 

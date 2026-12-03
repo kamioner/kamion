@@ -3,9 +3,10 @@
 Run from the repo root:
     blender -b --factory-startup --python-exit-code 1 -P tools/blender/truck/mirror_set_audit.py -- --report OUTPUT.json
 
-Frustum follows MirrorFieldOfVisionTests and the builder's adjustment. A second
-count casts virtual-camera rays against the three LOD0 FBXs, excluding glazing,
-colliders and the mirror glass itself. This is a geometric offline estimate.
+Frustum follows MirrorFieldOfVisionTests and the builder's adjustment. Two
+visibility estimates cast rays from the virtual camera and from the reflective
+surface against the three LOD0 FBXs, excluding glazing, colliders and the mirror
+glass itself. The latter follows the approximation in mirror_field.py.
 """
 import argparse
 from collections import Counter
@@ -59,7 +60,7 @@ def build_bvh(vehicles):
 def mirror_view(role, part, eye, wheelbase, aims, adjust_limit, points):
     glass = u2a(part["pivot_unity_vehicle"]) - Vector((0, wheelbase, 0))
     normal = u2a(part["normal_unity_vehicle"]).normalized()
-    up = u2a(part["axes_unity_vehicle"]["Y"]).normalized()
+    glass_up = u2a(part["axes_unity_vehicle"]["Y"]).normalized()
     angle = 0.0
     if role in aims:
         yaw, pitch = (math.radians(v) for v in aims[role])
@@ -69,11 +70,11 @@ def mirror_view(role, part, eye, wheelbase, aims, adjust_limit, points):
         angle = math.degrees(turn.angle)
         if angle > adjust_limit:
             raise ValueError(f"{role}: builder adjustment {angle:.2f} exceeds {adjust_limit:.2f} deg")
-        normal, up = turn @ normal, turn @ up
+        normal, glass_up = turn @ normal, turn @ glass_up
         points = [glass + turn @ (p - glass) for p in points]
     camera = eye - 2 * (eye - glass).dot(normal) * normal
     forward = (glass - camera).normalized()
-    right = forward.cross(up).normalized()
+    right = forward.cross(glass_up).normalized()
     up = right.cross(forward).normalized()
     width, height = part["size_m"]
     radius = 1.8 if "Main" in role else 0.35 if "Wide" in role else 0.3
@@ -84,7 +85,14 @@ def mirror_view(role, part, eye, wheelbase, aims, adjust_limit, points):
         # NearClipBeyondGlass projects the world AABB, including its empty corners.
         bound_corner = Vector((max if f > 0 else min)(p[i] for p in points) for i, f in enumerate(forward))
         near = max(0.1, (bound_corner - camera).dot(forward) + 0.02)
-    return camera, forward, right, up, half_angles, near, angle
+    # Keep the aperture basis on the adjusted glass, with signs matching the camera axes.
+    glass_right = normal.cross(glass_up).normalized()
+    if glass_right.dot(right) < 0:
+        glass_right.negate()
+    if glass_up.dot(up) < 0:
+        glass_up.negate()
+    aperture = (glass, glass_right * (width / 2), glass_up * (height / 2))
+    return camera, forward, right, up, half_angles, near, angle, aperture
 
 
 def regions(role, eye, side, front):
@@ -100,11 +108,12 @@ def regions(role, eye, side, front):
 
 
 def field(view, region, role, side, front, bvh, owners):
-    camera, forward, right, up, angles, near, _ = view
+    camera, forward, right, up, angles, near, _, aperture = view
+    centre, axis_x, axis_y = aperture
     tan_h, tan_v = map(math.tan, angles)
     name, x0, x1, y0, y1 = region
     total, projected = 0, 0
-    blockers = Counter()
+    blockers, aperture_blockers = Counter(), Counter()
     grid = []
     for j in range(N):
         y = y1 + (y0 - y1) * j / (N - 1)
@@ -115,9 +124,14 @@ def field(view, region, role, side, front, bvh, owners):
                 row += " "
                 continue
             total += 1
-            ray = Vector((x, y, 0)) - camera
+            ground = Vector((x, y, 0))
+            ray = ground - camera
             depth = ray.dot(forward)
-            if depth <= near or abs(ray.dot(right)) > tan_h * depth or abs(ray.dot(up)) > tan_v * depth:
+            if depth <= near:
+                row += "o"
+                continue
+            u, v = ray.dot(right) / (tan_h * depth), ray.dot(up) / (tan_v * depth)
+            if abs(u) > 1 or abs(v) > 1:
                 row += "o"
                 continue
             projected += 1
@@ -128,14 +142,24 @@ def field(view, region, role, side, front, bvh, owners):
             else:
                 blockers[owners[index]] += 1
                 row += "#"
+            surface = centre + axis_x * u + axis_y * v
+            reflected = ground - surface
+            direction = reflected.normalized()
+            # Start 20 mm past the glass and stop 10 mm above the target segment end (mirror_field.py).
+            _, _, index, _ = bvh.ray_cast(surface + direction * 0.02, direction, reflected.length - 0.03)
+            if index is not None:
+                aperture_blockers[owners[index]] += 1
         grid.append(row)
     return {"region": name, "bounds_m": [x0, x1, y0, y1], "samples": total, "in_frustum": projected,
-            "unoccluded": projected - sum(blockers.values()), "blockers": dict(blockers.most_common()), "grid": grid}
+            "unoccluded": projected - sum(blockers.values()), "blockers": dict(blockers.most_common()), "grid": grid,
+            "aperture_unoccluded": projected - sum(aperture_blockers.values()),
+            "aperture_blockers": dict(aperture_blockers.most_common())}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--exterior", type=Path, default=EXT / "SM_TruckExterior_LOD0.fbx")
     parser.add_argument("--trailer", type=Path, default=ART / "trailer/export/SM_Trailer_LOD0.fbx")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     dims = json.loads((ART / "dims.json").read_text(encoding="utf-8"))["values"]
@@ -143,7 +167,8 @@ def main():
     front = dims["front_overhang_m"]["value"]
     side = dims["max_width_m"]["value"] / 2
     hitch = dims["fifth_wheel_lead_m"]["value"] - wheelbase
-    lod = json.loads((EXT / "truck_exterior_manifest.json").read_text(encoding="utf-8"))["lods"]["LOD0"]
+    manifest = args.exterior.with_name("truck_exterior_manifest.json")
+    lod = json.loads(manifest.read_text(encoding="utf-8"))["lods"]["LOD0"]
     eye = u2a(lod["empties"]["EYE_POINT"]["position_unity_vehicle"]) - Vector((0, wheelbase, 0))
     code = (ROOT / "game/Assets/_Project/Editor/Setup/TruckAssetBuilder.cs").read_text(encoding="utf-8")
     aims = {key: (float(yaw), float(pitch)) for key, yaw, pitch in
@@ -151,7 +176,7 @@ def main():
     adjust_limit = float(re.search(r"AdjustRangeDeg = ([\d.]+)f;", code)[1])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bvh, owners, bounds = build_bvh([
-        ("ciągnik", EXT / "SM_TruckExterior_LOD0.fbx", (0, -wheelbase, 0), ()),
+        ("ciągnik", args.exterior, (0, -wheelbase, 0), ()),
         ("kabina", ART / "interior/export/SM_CabInterior_LOD0.fbx", CF.CAB_MOUNT_A2, CF.INT_SKIP),
         ("naczepa", args.trailer, (0, hitch, 0), ()),
     ])
@@ -165,7 +190,8 @@ def main():
         measures = [field(view, r, role, side, front, bvh, owners) for r in regions(role, eye, side, front)]
         results[role] = {"fov_hv_deg": cone, "adjustment_deg": round(view[6], 2), "fields": measures}
         for row in measures:
-            print(role, row["region"], cone, row["in_frustum"], row["unoccluded"], "/", row["samples"], row["blockers"])
+            print(role, row["region"], cone, row["in_frustum"], row["unoccluded"], row["aperture_unoccluded"],
+                  "/", row["samples"], row["blockers"], row["aperture_blockers"])
     args.report.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

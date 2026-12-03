@@ -1304,7 +1304,7 @@ HOUSE_W = 0.222      # modern class II + IV head width, WORKING_VALUE (glass 0.1
 # from the vehicle front plane to 2.0 m ahead, from the driver-side plane to 2.0 m outboard of the passenger side.
 # r6: 2.99 -> 2.89 m: from the eye point the folded-down passenger sun visor covered the upper half of the head
 FRONT_Z = 2.89               # head centre height, WORKING_VALUE (in front of the top of the windscreen)
-KERB_C = (1.22, 1.42, 2.20)  # class V head centre, WORKING_VALUE (0.15 m off the passenger corner; below 2.15 m the dash hides it)
+KERB_C = (1.40, 1.52, 2.32)  # B-062: class V head centre, WORKING_VALUE tested from the eye and glass
 FRONT_FIELD_AHEAD = 1.0      # m ahead of the bumper face (strip middle)
 FRONT_FIELD_X = 0.75         # m towards the passenger side (strip middle is ~+1.0; pulled in to keep the bumper edge)
 
@@ -1327,8 +1327,8 @@ def mirrors(kind="classic", front=True):
             if s > 0:
                 # class V kerb mirror. r6: the old head hung under the housing at z 1.98 m, below the belt line: its
                 # image was right but the line of sight from the eye point ended in the passenger door. Now it stands
-                # on a short stalk at the passenger corner just above the windscreen's lower edge, seen through the
-                # wrapped corner of the screen, and looks back and down along the cab side (mirror_visibility.py)
+                # on a stalk at the passenger corner, seen through the wrapped corner of the windscreen. B-062 moves
+                # it outboard and forward so rays to the kerb strip clear the cab (mirror_set_audit.py).
                 ck = V(KERB_C)
                 rk = mirror_aim(ck, V((CAB_HALF_W + 1.05, EYE.y - 0.25, 0.0)) - ck)
                 foot = V(CAB.front_pt(WS_Z0 - 0.045, 1.215, 0.0))
