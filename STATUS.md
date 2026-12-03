@@ -1785,3 +1785,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-051 figuruje jako zrobione. ADR 0196 (`5eb18d59e`, w historii HEAD) rozdzielił Kuronia 2 na halę i pięć `building_part`. Dane wysokości z ADR 0242 i obie korekty B-056 są w gałęzi.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_dojind_0196.py -k kuronia2` oraz cztery bramki budżetowe i przegląd archiwalnych kadrów.
+
+## codex-b051-s25 · odbiór i przekazanie
+
+- B-051 wdrożone przed startem zadania. Pytest 94 zaliczone, 1 pominięty test tekstury zacieków. Obejrzano archiwum ADR 0196 i PNG High `clear` / `overcast` sprzed i po redo #12. Podział brył w obu stanach jest czytelny.
+- Następny krok lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b051-s25/WYNIKI.md`. B-051 bez dodatkowego redo. Zweryfikować osobno, czy paczka #12 zawiera eksport `4_2` i kamerę po B-056.
