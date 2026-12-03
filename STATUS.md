@@ -1929,3 +1929,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git log --oneline -G 'clip_by_rect|cut_of|static_u|ray.intersection' -- tools/worldgen/streetscape/plots.py`
 - Krok 2. Zaktualizowano ADR 0281 i oba wiersze B-205. W migawce `e02541328` obecne K3a, OBS/HIT/CUT mają dotychczasowe ścieżki. Obejrzano archiwalne PNG A/B prototypu dla pięciu działek Kleeberga.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/worldgen/tests/test_compare_plots.py`
+- Krok 3. Testy offline przez `wgpy.cmd`: 79/79 (cztery zestawy budżetowe GIS i `test_compare_plots.py`). Potwierdzono historię scaleń, ścieżki odsyłaczy i zachowanie pierwotnej sekcji pomiarowej. Dowody i raport w `artifacts/codex-b205-s25/`.
+- Następny krok dla lidera po publikacji #12: `git diff e02541328..codex-b205-s25 -- docs/adr/0281-build-world-perf-bez-zmiany-bajtow.md docs/owner/BACKLOG-S21.md`. Do aktualizacji dokumentacji nie trzeba odświeżać kafli.
