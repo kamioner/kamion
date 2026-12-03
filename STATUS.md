@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Nowy test spakował identyczny syntetyczny build w symulowanych dniach 2026-12-03 i 2026-12-04. Porównanie bajtów ZIP zakończyło się oczekiwaną porażką. Szczegóły w `artifacts/codex-b170-s25/przed.xml`.
 - Następny krok. Dodać `--package-date`, po czym uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`.
+
+## codex-b170-s25 · kontrakt daty paczki
+
+- CLI przyjmuje zweryfikowaną datę `--package-date RRRR-MM-DD`. Bez tego argumentu README pomija datę. Kontrakt opisano w instrukcji dystrybucji i ADR 0271.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

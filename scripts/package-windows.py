@@ -14,7 +14,8 @@ same Unity stub in every build, so the git sha alone (or Kamion.exe.sha256) does
 recomputed here and must match build-id.json from the build (else exit 2: Kamion_Data changed after the build); a build
 without build-id.json (before ADR 0276) gets one generated here.
 
-The zip is reproducible for identical input: sorted entries, fixed timestamp, fixed permissions.
+The zip is reproducible for identical input and options: sorted entries, fixed timestamp and permissions.
+README.txt includes a package date only when supplied with --package-date YYYY-MM-DD.
 Stdlib only (Python >= 3.10). Exit codes: 0 ok, 2 bad input (missing exe/data, dev or dirty build without the
 allow flag), 3 --release and a licence blocker is still open.
 
@@ -483,10 +484,21 @@ def verify_release_review(path: Path | None, plan: Plan, archive_sha: str) -> No
         raise ValueError("ODbL review does not confirm all conditions for this build and ZIP")
 
 
-def render_readme(plan: Plan, template: Path = README_TEMPLATE, today: date | None = None) -> str:
+def parse_package_date(value: str) -> date:
+    try:
+        parsed = date.fromisoformat(value)
+        if parsed.isoformat() == value:
+            return parsed
+    except ValueError:
+        pass
+    raise argparse.ArgumentTypeError("expected a valid date in YYYY-MM-DD format")
+
+
+def render_readme(plan: Plan, template: Path = README_TEMPLATE, *, package_date: date | None = None) -> str:
     text = template.read_text(encoding="utf-8-sig")
+    date_label = f"   data paczki {package_date.isoformat()}" if package_date is not None else ""
     values = {"name": plan.name, "version": plan.version, "sha": plan.sha,
-              "date": (today or date.today()).isoformat(), "content": plan.content or "—",
+              "packagedate": date_label, "content": plan.content or "—",
               "flags": ", ".join(f for f, on in (("Low", plan.low), ("regiony", plan.regions), ("Development", plan.dev),
                                                  ("dirty", plan.dirty)) if on) or "—"}
     for k, v in values.items():
@@ -556,12 +568,12 @@ def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compressle
     return manifest
 
 
-def extras(plan: Plan, notices: str | None = None) -> dict[str, bytes]:
+def extras(plan: Plan, notices: str | None = None, *, package_date: date | None = None) -> dict[str, bytes]:
     if notices is None:
         notices = render_notices(offer=False)
     out = {
         "THIRD_PARTY_NOTICES.txt": notices.replace("\n", "\r\n").encode("utf-8-sig"),
-        "README.txt": render_readme(plan).encode("utf-8-sig"),
+        "README.txt": render_readme(plan, package_date=package_date).encode("utf-8-sig"),
     }
     if plan.build_id is not None:
         out[postbuild.BUILD_ID] = (json.dumps(plan.build_id, indent=1) + "\n").encode("utf-8")
@@ -588,6 +600,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-dirty", action="store_true", help="pack a build from a dirty checkout (testers only)")
     ap.add_argument("--release", action="store_true", help="public release: fail on dev/dirty and on open licence blockers")
     ap.add_argument("--odbl-review", type=Path, help="release review for these exact build and ODbL archive hashes")
+    ap.add_argument("--package-date", type=parse_package_date, metavar="YYYY-MM-DD",
+                    help="include this fixed package date in README.txt (default: omit the date)")
     ap.add_argument("--dry-run", action="store_true", help="print the plan, write nothing")
     ap.add_argument("--compresslevel", type=int, default=6)
     a = ap.parse_args(argv)
@@ -613,7 +627,7 @@ def main(argv: list[str] | None = None) -> int:
                     verify_release_review(a.odbl_review, plan, digest)
                 except (OSError, ValueError) as e:
                     raise PackageError(f"public release blocked: {e}", 3) from e
-        ex = extras(plan, notices)
+        ex = extras(plan, notices, package_date=a.package_date)
         if archive is not None:
             ex[ODBL_ZIP] = archive
         payload = sum((plan.build_dir / f).stat().st_size for f in plan.files)

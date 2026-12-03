@@ -135,13 +135,14 @@ def test_reproducible(tmp_path, monkeypatch, record_property, pinned):
     args = ["--package-date", pinned_date] if pinned else []
     archives = []
     headers = []
-    for simulated_day in (date(2026, 12, 3), date(2026, 12, 4)):
-        class SimulatedDate(date):
-            @classmethod
-            def today(cls):
-                return simulated_day
 
-        monkeypatch.setattr(pw, "date", SimulatedDate)
+    class SimulatedDate(date):
+        @classmethod
+        def today(cls):
+            return simulated_day
+
+    monkeypatch.setattr(pw, "date", SimulatedDate)
+    for simulated_day in (date(2026, 12, 3), date(2026, 12, 4)):
         out = tmp_path / simulated_day.isoformat()
         assert pw.main([str(b), "--out-dir", str(out), *args]) == 0
         data = (out / f"{package_name}.zip").read_bytes()

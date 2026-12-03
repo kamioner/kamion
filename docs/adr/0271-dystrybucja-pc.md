@@ -10,7 +10,9 @@ jak testerzy oddają logi, gdzie wydawać przy budżecie 0 zł. Szczegóły i ź
 ## Decyzja
 1. **Forma: zip** `kamion-<ver>-<sha>[-low][-dev][-dirty]-win64.zip` + `.sha256` + `.json` (lista plików z SHA256),
    tworzony przez `scripts/package-windows.py` (stdlib) z folderu `artifacts/win/kamion-<ver>-<sha>…`. Wersja i sha
-   z `build.json` (ADR 0261) albo nazwy folderu. Zip powtarzalny (posortowane wpisy, stała data i uprawnienia).
+   z `build.json` (ADR 0261) albo nazwy folderu. Zip powtarzalny przy tych samych wejściach i opcjach (posortowane
+   wpisy, stały znacznik czasu i uprawnienia). B-170: data w README pochodzi z opcjonalnego `--package-date RRRR-MM-DD`.
+   Bez parametru paker pomija datę w README.
 2. **Wykluczenia**: `*_BurstDebugInformation_DoNotShip/`, `*_BackUpThisFolder_ButDontShipItWithYourGame/`, `*.pdb`,
    metadane buildu (`build.json`, `Kamion.exe.sha256`, `Kamion.content.json`, `.top.txt`, `.variants.txt`), skrót
    deweloperski `Kamion-knyszyn.cmd`. Build dev (`WinPixEventRuntime.dll` / `-dev`) i brudny checkout — odmowa bez
