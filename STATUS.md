@@ -2043,3 +2043,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przed poprawką Blender przepuszczał brak pliku bez wpisu oraz błędny format pliku domyślnego (7/9 testów). Ścieżka domyślna teraz przechodzi ten sam odczyt i walidację, a brak wpisu pozostaje dozwolony.
 - Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tools/pcperf/tests tests/blender tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-docs-merge2-s25 · kontrola dokumentacji
+
+- Potwierdzono 8 osobnych scaleń, 233 → 233 unikalne wiersze BACKLOG i 21 zmienionych ścieżek. Wiersz B-230 podaje bieżący stan prób offline i otwarty odbiór czytelności w playerze.
+- Następny krok. dotnet test tools/hud-runner/Tests/HudTests.csproj --nologo
