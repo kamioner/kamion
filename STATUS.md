@@ -1524,3 +1524,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano 7 plansz Blender High/LOD0 clear i overcast, detale oraz LOD1 K3. Niezależny przegląd: PASS offline; P2 w URP do odbioru to ciemniejsza szyba LOD1 i subtelne fugi hali pod chmurami.
 - Następny krok dla lidera: git merge --no-ff codex-dojlidy-merge-s25. Potem na swoim checkoutcie odtworzyć Dojlidy i odebrać kamery w Unity High zgodnie z raportem WYNIKI.md.
+
+## codex-backlog-next15-s25
+
+- Krok 1. Zweryfikowano scalenia i odczytano raporty 14 wskazanych pozycji na migawce `main` `d86c8d7b9`. Raporty rozróżniają redo świata, odbiór pojazdu i otwartą rozbieżność kontaktu B-077.
+- Następny krok: `rg -n '^(### TOP-15|\| B-)' docs/owner/BACKLOG-S21.md` i sprawdzenie pozostałego zakresu kandydatów w kodzie i raportach s25.
