@@ -1428,3 +1428,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b077-curb-s25 · audyt
 - ADR 0228 jest scalony (bf75392cd, historyczne Win64 PlayMode 194/194). Brak aktualnego porównania siły zderzaka (próba 27 cm w Unity odtwarza koła na warstwie WorldKerb). Do pomiaru różnice solvera nadwozia i adaptera.
 - Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only kerb_step_27cm_42kmh_comb --no-multi --out artifacts/codex-b077-curb-s25/runner`.
+
+## codex-b077-curb-s25 · telemetria
+- Dodano rejestrację siły kontaktu nadwozia w runnerze i impulsów PhysX w istniejącej próbie 27 cm. Dodano próbę PlayMode Win64 odtwarzającą profil cofania 40 t z ADR 0228.
+- Następny krok: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'KerbStrikeParityTests|CombinationLabTests'` po pobraniu slotu heavy.

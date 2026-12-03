@@ -164,12 +164,18 @@ namespace Game.Tests
         {
             public int Count;
             public string First = "";
+            public Vector3 StepImpulse;
+            public string StepPairs = "";
             void OnCollisionEnter(Collision c) => Note(c);
             void OnCollisionStay(Collision c) => Note(c);
             void Note(Collision c)
             {
+                StepImpulse += c.impulse;
+                var contact = c.GetContact(0);
+                string pair = $"{contact.thisCollider.name} x {contact.otherCollider.name}";
+                StepPairs = StepPairs.Length == 0 ? pair : $"{StepPairs} | {pair}";
                 if (Count++ == 0)
-                    First = $"{c.GetContact(0).thisCollider.name} x {c.collider.name} at {c.GetContact(0).point.y - O.y:F2} m, impulse {c.impulse.magnitude:F0} N s";
+                    First = $"{pair} at {contact.point.y - O.y:F2} m, impulse {c.impulse.magnitude:F0} N s";
             }
         }
 
@@ -199,6 +205,7 @@ namespace Game.Tests
             csv.Append("t,x,z,speed_kmh,pitch_deg,roll_deg,cab_pitch_deg,articulation_deg,kingpin_fz,trailer_x,trailer_z");
             foreach (var w in tw) csv.Append(',').Append(w.Name).Append("_fz,").Append(w.Name).Append("_comp,").Append(w.Name).Append("_tire_defl,").Append(w.Name).Append("_contact");
             foreach (var w in trw) csv.Append(',').Append(w.Name).Append("_fz,").Append(w.Name).Append("_comp,").Append(w.Name).Append("_tire_defl,").Append(w.Name).Append("_contact");
+            csv.Append(",body_force_tractor_kn,body_force_trailer_kn,body_pairs_tractor,body_pairs_trailer,delta_v_step_ms");
             csv.Append('\n');
             var inv = CultureInfo.InvariantCulture;
 
@@ -210,13 +217,16 @@ namespace Game.Tests
                 inp.Throttle = (float)th; inp.Brake = (float)br; inp.Steer = 0; inp.ParkingBrake = false; inp.Selector = GearSelector.Drive;
                 m_Body.Input = inp;
                 if (i == 1) { groundContactsAfterSpawn = cc.Count + tcc.Count; }
+                cc.StepImpulse = tcc.StepImpulse = Vector3.zero;
+                cc.StepPairs = tcc.StepPairs = "";
                 m_Body.Tick(Dt);
                 Physics.Simulate(Dt);
                 vis.Capture(Dt);
                 tvis.Capture(Dt);
 
                 Vector3 v = rb.linearVelocity;
-                maxDv = Math.Max(maxDv, (v - prevV).magnitude);
+                double dv = (v - prevV).magnitude;
+                maxDv = Math.Max(maxDv, dv);
                 prevV = v;
                 Vector3 fwd = rb.rotation * Vector3.forward, right = rb.rotation * Vector3.right;
                 double pitch = Math.Asin(Mathf.Clamp(fwd.y, -1f, 1f)) * MathUtil.Rad2Deg;
@@ -249,7 +259,11 @@ namespace Game.Tests
                     var w = k < tw.Length ? tw[k] : trw[k - tw.Length];
                     csv.AppendFormat(inv, ",{0:F1},{1:F5},{2:F5},{3}", w.Fz, w.Compression, w.TireDeflection, w.Contact ? 1 : 0);
                 }
-                csv.Append('\n');
+                // PhysX reports the impulse of the collision event, including friction. Compare the
+                // net body impulse over the step with the runner's net chassis-ground contact force.
+                csv.AppendFormat(inv, ",{0:F4},{1:F4},{2},{3},{4:F5}\n",
+                    cc.StepImpulse.magnitude / (Dt * 1000), tcc.StepImpulse.magnitude / (Dt * 1000),
+                    cc.StepPairs, tcc.StepPairs, dv);
             }
 
             string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts", "physics", "unity-kerb"));
