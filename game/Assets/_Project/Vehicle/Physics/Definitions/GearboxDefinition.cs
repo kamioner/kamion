@@ -69,7 +69,7 @@ namespace Game.Vehicle.Physics
         public double launchRpmFull = 1100;
         /// <summary>Extra launch rpm per unit of required launch force fraction (heavy / uphill starts).</summary>
         public double launchRpmLoadBonus = 250;
-        public int maxLaunchGear = 4;
+        public int maxLaunchGear = 2;
         /// <summary>Creep function: below this pedal the launch clutch holds creepTorqueNm at idle [-, N m].</summary>
         public double creepPedal = 0.15;
         public double creepTorqueNm = 500;

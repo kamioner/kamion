@@ -1609,3 +1609,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-066: po iteracji ograniczono korektę do jasnego lakieru w ostrym słońcu. Blender na 65 345 pikselach korony: clear p99–p50 2,99 → 6,54 p.p., luma ≥97% 33,84% → 0%. Overcast 5,56 p.p. w obu wariantach.
 - Następny krok: `pwsh -File artifacts/codex-owner-dec-truck-s25/downhill.ps1` i porównać energię poślizgu na trzech profilach drogi.
+
+- B-070: limit 4 → 2 w definicji i wartości domyślnej, moment zostaje 4000 Nm (WORKING_VALUE). Porównano 4/4000, 2/4000 i 2/3400 na 0%, +6%, −6%. Przykład 40 t, +6%: 308,03 → 193,28 kJ przy zmianie biegu, a 3400 Nm daje 188,04 kJ. Runner zachował cztery zgłoszenia regresji przy 2/4000.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only launch_0_80_flat --update-golden --no-multi --out artifacts/codex-owner-dec-truck-s25/golden-flat` i analogicznie dla `launch_6pct_uphill_comb@laden40`; następnie pełne `dotnet test` oraz cztery bramki GIS.
