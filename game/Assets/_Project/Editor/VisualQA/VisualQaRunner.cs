@@ -388,7 +388,7 @@ namespace Game.Editor.VisualQA
                     {
                         var state = tl.StateTexture;
                         var groups = new[] { LampPhotometry.TailBrake, LampPhotometry.Tail, LampPhotometry.Stop,
-                            LampPhotometry.MarkerRear, LampPhotometry.Reverse, LampPhotometry.FogRear,
+                            LampPhotometry.MarkerRear, LampPhotometry.MarkerSide, LampPhotometry.Reverse, LampPhotometry.FogRear,
                             LampPhotometry.IndL, LampPhotometry.IndR };
                         string active = string.Join(",", groups.Where(group => state.GetPixel(group, 0).r > 0f));
                         float exposure = Shader.GetGlobalFloat("_KamionExposure");

@@ -1706,3 +1706,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano jawny tryb macierzy Visual QA: odcięcie automatycznych mijania o zmierzchu, kontrola fazy awaryjnych i zapis ekspozycji oraz aktywnych grup po odczycie tekstury. Poza tym trybem obowiązują dotychczasowe flagi.
 - Następny krok: `dotnet test tools/lamp-check`
+
+- Krok 3. Wygenerowano i obejrzano plansze porównawcze FBX Low/High. Testy: fotometria .NET 187/187 oraz cztery bramki budżetowe GIS 76/76.
+- Następny krok: `pwsh -NoProfile -File tools/lamp-check/b067-unity.ps1 -Plan`
