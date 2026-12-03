@@ -1897,3 +1897,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### B-174 · rozpoznanie
 - BACKLOG r8, ADR 0191/0235/0284, HANDOVER i raport B-087 potwierdzają otwarty problem: każda publikacja zastępuje globalne tablice i wyłączenie kafla nie usuwa jego opraw.
 - Następny krok: wdrożyć rejestr opraw per WorldInstances, po czym uruchomić `dotnet test tools/lamp-check`.
+
+### B-174 · implementacja
+- WorldInstances rejestruje lokalne pozycje i osie per komponent. Wyłączenie usuwa jednego właściciela. Rejestr odczytuje wszystkie bieżące translacje rootów przed wyborem świateł i odświeża halo w przesuniętym układzie.
+- Następny krok: dodać fixture A/B do `tools/lamp-check`, następnie `dotnet test tools/lamp-check`.

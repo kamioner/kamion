@@ -57,9 +57,10 @@ namespace Game.Rendering
         }
 
         static readonly List<Material> s_Glass = new List<Material>();
-        static Vector3[] s_Heads = new Vector3[0];
-        static Vector4[] s_Axes = new Vector4[0];
-        static int s_HeadCount;
+        static readonly LampHeadRegistry s_Registry = new LampHeadRegistry();
+        static Vector3[] s_Heads => s_Registry.Heads;
+        static Vector4[] s_Axes => s_Registry.Axes;
+        static int s_HeadCount => s_Registry.Count;
         static float s_On, s_FarFloorLux = NightFloorFarClearLux;
         static readonly int k_On = Shader.PropertyToID("_KamionStreetLamps"), k_LightsOn = Shader.PropertyToID("_KamionLampLights"),
             k_Emission = Shader.PropertyToID("_Emission"), k_PoolPos = Shader.PropertyToID("_KamionLampPos"),
@@ -165,17 +166,17 @@ namespace Game.Rendering
 
         public static void UnregisterGlass(Material m) => s_Glass.Remove(m);
 
-        /// <summary>Lamp head positions in world space (the world re-sends them after a floating-origin shift).
-        /// Without axes every head is a symmetric LED luminaire.</summary>
-        public static void SetHeads(Vector3[] heads, int count) => SetHeads(heads, null, count);
+        /// <summary>Register one active instance set, with region-local heads and ADR 0191 luminaire axes.</summary>
+        public static void RegisterHeads(int owner, Transform root, Vector3[] heads, Vector4[] axes, int count) =>
+            s_Registry.Register(owner, root, heads, axes, count);
 
-        /// <summary>ADR 0191: luminaire positions + axes (arm x, arm z, sodium 0/1, road optic 0/1) in world space.</summary>
-        public static void SetHeads(Vector3[] heads, Vector4[] axes, int count)
+        public static void UnregisterHeads(int owner) => s_Registry.Remove(owner);
+
+        static bool SyncHeads()
         {
-            s_Heads = heads ?? new Vector3[0];
-            s_HeadCount = Mathf.Min(count, s_Heads.Length);
-            s_Axes = axes ?? new Vector4[0];
+            if (!s_Registry.Sync()) return false;
             LampGlare.Invalidate();
+            return true;
         }
 
         /// <summary>ADR 0199: 0..1 switch-on of the street lamps at a sun elevation (degrees).</summary>
@@ -199,6 +200,7 @@ namespace Game.Rendering
         // ---------------------------------------------------------------- point lights near the camera
         Light[] m_Lights = new Light[0];
         int[] m_Pick = new int[0];
+        float[] m_Dist = new float[0];
         float m_NextPick;
         public Camera viewCamera;
 
@@ -215,13 +217,20 @@ namespace Game.Rendering
 
         void LateUpdate()
         {
-            if (Time.unscaledTime < m_NextPick) return;
+            bool headsChanged = SyncHeads();
+            if (!headsChanged && Time.unscaledTime < m_NextPick) return;
             m_NextPick = Time.unscaledTime + 0.25f;
-            RefreshLights(ViewCameraResolver.Resolve(viewCamera));   // not Camera.main: null under qacam (ADR 0044 r9)
+            ApplyLights(ViewCameraResolver.Resolve(viewCamera));   // not Camera.main: null under qacam (ADR 0044 r9)
         }
 
         /// <summary>Re-chooses the nearest lamps for the point lights (visual QA calls it per camera).</summary>
         public void RefreshLights(Camera cam)
+        {
+            SyncHeads();
+            ApplyLights(cam);
+        }
+
+        void ApplyLights(Camera cam)
         {
             int want = QualityProfileApplier.HasCurrent ? QualityProfileApplier.Current.streetLights : 0;
             if (s_On <= 0f || cam == null || s_HeadCount == 0) want = 0;
@@ -238,7 +247,7 @@ namespace Game.Rendering
                 if (!use) continue;
                 int hi = m_Pick[i];
                 l.transform.position = s_Heads[hi];
-                Vector4 ax = hi < s_Axes.Length ? s_Axes[hi] : Vector4.zero;
+                Vector4 ax = s_Axes[hi];
                 l.color = ax.z > 0.5f ? SodiumLightColor : k_Led;
                 Vector3 dir = Vector3.down;
                 if (ax.w > 0.5f)
@@ -280,7 +289,7 @@ namespace Game.Rendering
             {
                 if (i >= used || m_Pick[i] < 0) { s_PoolPos[i] = Vector4.zero; s_PoolAxis[i] = Vector4.zero; continue; }
                 Vector3 h = s_Heads[m_Pick[i]];
-                s_PoolAxis[i] = m_Pick[i] < s_Axes.Length ? s_Axes[m_Pick[i]] : Vector4.zero;
+                s_PoolAxis[i] = s_Axes[m_Pick[i]];
                 float d = Mathf.Sqrt(m_Dist[i]);
                 float w = edge < float.MaxValue ? Mathf.Clamp01((edge - d) / (0.25f * edge)) : 1f;
                 s_PoolPos[i] = new Vector4(h.x, h.y, h.z, w);
@@ -336,21 +345,6 @@ namespace Game.Rendering
             }
         }
 
-        void PickNearest(Vector3 p, int n)
-        {
-            for (int i = 0; i < m_Pick.Length; i++) m_Pick[i] = -1;
-            // Small n (≤ 9): insertion into a fixed list, O(lamps · n), no allocation beyond the first call.
-            if (m_Dist.Length != m_Pick.Length) m_Dist = new float[m_Pick.Length];
-            for (int i = 0; i < n; i++) m_Dist[i] = float.MaxValue;
-            for (int h = 0; h < s_HeadCount; h++)
-            {
-                float d = (s_Heads[h] - p).sqrMagnitude;
-                if (d >= m_Dist[n - 1]) continue;
-                int j = n - 1;
-                while (j > 0 && m_Dist[j - 1] > d) { m_Dist[j] = m_Dist[j - 1]; m_Pick[j] = m_Pick[j - 1]; j--; }
-                m_Dist[j] = d; m_Pick[j] = h;
-            }
-        }
-        float[] m_Dist = new float[0];
+        void PickNearest(Vector3 p, int n) => s_Registry.PickNearest(p, n, m_Pick, m_Dist);
     }
 }
