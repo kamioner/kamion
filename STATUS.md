@@ -1541,3 +1541,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## B-090 — audyt wejścia
 - Kod nadal zależy od kolejności indeksów ADR 0141, a ścieżkę nocną `_FAR_FACADE` wycofano w `c6e578b02` po X8000. ADR 0354 ma osobny test pierścienia i nie zmienia `FarSkyline`.
 - Następny krok: `git diff -- game/Assets/_Project/Rendering/Shaders/WorldSurface.shader` po wdrożeniu głębi i emisji działającej na istniejących danych GLB.
+
+- Wspólny remap głębi zachowuje kolejność w przestrzeni kamery i obcina stand-in na tej samej granicy w ForwardLit oraz DepthOnly. Istniejąca maska okien steruje nocną emisją, filtrowaną do średniej podpikselowej.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b090-farfacade-s25/run-offline.ps1` i testy budżetowe przez `wgpy.cmd`.

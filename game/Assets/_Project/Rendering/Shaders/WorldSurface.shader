@@ -81,58 +81,35 @@ Shader "Kamion/World Surface"
         #include "VegetationGround.hlsl"
         #include "Assets/_Project/Rendering/Shaders/KamionFarRing.hlsl"   // ADR 0354 far-field ring clip (_FAR_RING_CLIP clones made by WorldStreamer only)
 
-        // ADR 0141 far skyline (_FAR_FACADE = far-field meshes only; their ordinary TEXCOORD_1.x is >= 0). The far-field
-        // generator stores -(x + 16) on the tall ring objects ("clamp") and -(x + 4096) on its stand-ins for landmark
-        // stacks drawn by the region ("beyond"). Only clip-space z changes, so screen position, perspective and the
-        // fog distance stay true:
-        // - clamp: a vertex behind the plane 40 m in front of the far plane is held in front of the far plane
-        //   (40 m .. 30 m, farther objects closer to it, so the depth order survives where the buffer resolves it;
-        //   otherwise the generator's far-to-near index order decides). The Low tier (far clip 900 m) keeps the city
-        //   skyline without a longer far plane. The depth also stays a few 1e-6 NDC in front of the far plane, where
-        //   Unity draws the skybox (measured in the editor: at 3-6 m, 3.7e-7 NDC with a 0.1 m near plane, the sky
-        //   overwrote the skyline).
-        // - beyond: the exact complement of the far-plane clip (z crosses the far plane where w = far), so the
-        //   stand-in appears precisely where the region's own mesh is cut off and never overlaps it.
-        // Orthographic cameras are left alone (clamp) or see no stand-in (beyond).
-        float KamionNdcAtViewDepth(float d)
+        // ADR 0141 / B-090: keep the GLB flags and reserve a depth interval in front of the skybox for the skyline.
+        // In that interval, depth from the far plane is guard + k/w, strictly decreasing with view depth w.
+        // A single affine transform of clip z applies to all vertices past the interval's start, so intersecting
+        // distant triangles still compare by per-pixel depth. XY, W and the fog distance are unchanged.
+        float4 KamionFarSkyline(float4 cs, float flagU, out float proxyClip)
         {
-            return (UNITY_MATRIX_P._m22 * (-d) + UNITY_MATRIX_P._m23) / d;
-        }
-        float KamionNdcInFrontOfFar(float d)
-        {
-            float n = KamionNdcAtViewDepth(d);
-        #if UNITY_REVERSED_Z
-            return max(n, 4.0e-6);
-        #else
-            return min(n, 1.0 - 8.0e-6);
-        #endif
-        }
-        float4 KamionFarSkyline(float4 cs, float flagU)
-        {
+            proxyClip = 1.0;
             if (flagU > -15.5) return cs;
-            bool beyond = flagU <= -4000.0;
             float farPlane = _ProjectionParams.z;
-            if (unity_OrthoParams.w > 0.5)
+            bool orthographic = unity_OrthoParams.w > 0.5;
+            // Same cut in ForwardLit and DepthOnly. View depth interpolates across triangles that straddle the plane.
+            if (flagU <= -4000.0) proxyClip = orthographic ? -1.0 : cs.w - farPlane;
+            if (orthographic || cs.w <= 0.0) return cs;
+
+        #if UNITY_REVERSED_Z
+            const float guard = 4.0e-6;
+            const float towardNear = 1.0;
+        #else
+            const float guard = 8.0e-6;
+            const float towardNear = -1.0;
+        #endif
+            const float reciprocalTerm = towardNear * UNITY_MATRIX_P._m23;
+            float startDepth = min(max(farPlane - 40.0, _ProjectionParams.y),
+                                   reciprocalTerm / (reciprocalTerm / farPlane + 2.0 * guard));
+            if (cs.w > startDepth)
             {
-            #if UNITY_REVERSED_Z
-                if (beyond) cs.z = -cs.w;        // behind the far plane (reversed z: far = 0)
-            #else
-                if (beyond) cs.z = cs.w * 2.0;   // behind the far plane (far = w)
-            #endif
-                return cs;
-            }
-            float w = cs.w;
-            float nFar = KamionNdcAtViewDepth(farPlane);
-            if (beyond)
-            {
-                float nIn = KamionNdcInFrontOfFar(farPlane - 35.0);
-                float t = clamp((w - farPlane) / 16.0, -1.0, 1.0);
-                cs.z = (nFar + (nIn - nFar) * t) * w;
-            }
-            else if (w > farPlane - 40.0)
-            {
-                float inFront = lerp(40.0, 30.0, saturate((w - farPlane) / 4000.0));
-                cs.z = KamionNdcInFrontOfFar(farPlane - inFront) * w;
+                float farNdc = -UNITY_MATRIX_P._m22 + UNITY_MATRIX_P._m23 / farPlane;
+                float interval = reciprocalTerm * (1.0 - startDepth / farPlane) - guard * startDepth;
+                cs.z = (farNdc + towardNear * guard) * cs.w + towardNear * interval;
             }
             return cs;
         }
@@ -176,6 +153,23 @@ Shader "Kamion/World Surface"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Assets/_Project/Rendering/Shaders/KamionAtmosphere.hlsl"   // ADR 0080 height haze, Low tone toe, wetness
             #include "Assets/_Project/Rendering/Shaders/KamionWorldGI.hlsl"   // ADR 0064 baked sky visibility + far ground shadows
+        #if defined(_FAR_FACADE)
+            #include "Assets/_Project/Rendering/Shaders/KamionNightWindows.hlsl"
+
+            float3 KamionFarWindowEmission(float2 bay, float3 wallColor, float3 normalWS, float ribbon,
+                                           float pane, float subpixel)
+            {
+                if (_KamionWindowsLum.y <= 0.5 || pane <= 0.0) return 0.0;
+                // Legacy meshes encode the pane layout, not the occupancy class. Use flats for punched
+                // windows and halls for ribbons. A wall's color and normal seed stable per-bay choices.
+                float share = lerp(_KamionWindows.x, _KamionWindows.z, ribbon);
+                float2 wallSeed = floor(wallColor.rg * 255.0 + 0.5) + floor(normalWS.xz * 8.0 + 0.5) * 13.0;
+                float hash = KamionNwHash(float3(bay + wallSeed, floor(wallColor.b * 255.0 + 0.5)), 1.0);
+                float litShare = lerp(1.0 - step(share, hash), share, subpixel);
+                float3 tint = lerp(float3(1.25, 0.96, 0.66), float3(1.07, 1.0, 0.92), ribbon);
+                return tint * (pane * litShare * _KamionWindowsLum.x);
+            }
+        #endif
 
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_MacroMap); SAMPLER(sampler_MacroMap);
@@ -205,7 +199,7 @@ Shader "Kamion/World Surface"
                 float2 roofUV : TEXCOORD6;
             #endif
             #if defined(_FAR_FACADE)
-                float2 uv1 : TEXCOORD4;
+                float3 facade : TEXCOORD4;   // UV1 and the signed far-plane cut for skyline stand-ins
             #endif
             #if defined(_FAR_RING_CLIP)
                 float3 farOwner : TEXCOORD5;   // ADR 0354
@@ -227,7 +221,7 @@ Shader "Kamion/World Surface"
             #if defined(_FAR_FACADE)
                 float farExtra = KamionFarExtraDist(v.positionOS.xz, v.uv1.x);
                 half fogTau = KamionFogTauExtra(p.positionWS, p.positionCS.w, farExtra);
-                o.uv1 = v.uv1;
+                o.facade = float3(v.uv1, 1.0);
                 // ADR 0351 addendum: far-field conductor ribbons carry COLOR_0.a == 0 and
                 // TEXCOORD_1 = (fadeStart_100m, -(100 + fadeEnd_100m)). Attenuate contrast with
                 // physical pixel coverage + true distance fade into aerial perspective (matching
@@ -242,7 +236,7 @@ Shader "Kamion/World Surface"
                     float distVis = 1.0 - smoothstep(fadeStart, max(fadeEnd, fadeStart + 1.0), trueDist);
                     float floorVis = (fadeEnd > 800.0) ? 0.14 : 0.30;
                     fogTau += (half)(-log(max(lerp(floorVis, 1.0, distVis), 0.05)));
-                    o.uv1.x = distVis;
+                    o.facade.x = distVis;
                 }
                 o.fogFactor = fogTau;
             #else
@@ -258,8 +252,8 @@ Shader "Kamion/World Surface"
             #if defined(_FAR_FACADE)
                 if (v.uv1.x <= -15.5)   // ADR 0141 skyline flag: restore the window-grid coordinate, keep it in view
                 {
-                    o.uv1.x = -v.uv1.x - (v.uv1.x <= -4000.0 ? 4096.0 : 16.0);
-                    o.positionCS = KamionFarSkyline(o.positionCS, v.uv1.x);
+                    o.facade.x = -v.uv1.x - (v.uv1.x <= -4000.0 ? 4096.0 : 16.0);
+                    o.positionCS = KamionFarSkyline(o.positionCS, v.uv1.x, o.facade.z);
                 }
             #endif
                 return o;
@@ -276,10 +270,14 @@ Shader "Kamion/World Surface"
             half4 frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i);
+            #if defined(_FAR_FACADE)
+                clip(i.facade.z);
+                float3 windowEmission = 0.0;
+            #endif
             #if defined(_FAR_RING_CLIP)
                 if (KamionFarRingHidden(i.positionWS.xz, i.farOwner)) discard;   // ADR 0354
             #if defined(_FAR_FACADE)
-                if (i.masks.a < 0.05h && i.uv1.y <= -99.5 && i.uv1.x <= 0.005) discard;   // ADR 0351 addendum: wire faded out
+                if (i.masks.a < 0.05h && i.facade.y <= -99.5 && i.facade.x <= 0.005) discard;   // ADR 0351 addendum: wire faded out
             #endif
             #endif
                 half3 n = normalize(i.normalWS);
@@ -357,7 +355,7 @@ Shader "Kamion/World Surface"
             #if defined(_FAR_FACADE)
                 {
                     albedo *= i.masks.rgb;
-                    float2 g = i.uv1;
+                    float2 g = i.facade.xy;
                     // ADR 0121 r5: explicit far-field industrial payload only.
                     // Legacy alpha 0 / 0.75 / 1 never enters this branch. No
                     // added channel, varying, texture, keyword or render pass.
@@ -397,6 +395,7 @@ Shader "Kamion/World Surface"
                     glass = lerp(glass, _GlassColor.rgb * 1.15, sub);
                     albedo = lerp(albedo, glass, pane);
                     smooth = lerp(smooth, 0.9, pane * (1.0 - sub * 0.5));
+                    windowEmission = KamionFarWindowEmission(bay, i.masks.rgb, n, isRibbon, pane, sub);
                 }
             #endif
 
@@ -441,6 +440,9 @@ Shader "Kamion/World Surface"
                 color += ambient + env;
                 color += KamionLampPoolsLit(i.positionWS, n, V, r, r2, albedo * (1.0 - 0.04), specColor);   // ADR 0062, 0191
                 color += _Emission.rgb * (_KamionStreetLamps * _KamionExposure);
+            #if defined(_FAR_FACADE)
+                color += (half3)windowEmission;
+            #endif
 
                 color = KamionMixFog(color, i.fogFactor);
                 return half4(color, 1.0);
@@ -517,6 +519,9 @@ Shader "Kamion/World Surface"
             struct V
             {
                 float4 positionCS : SV_POSITION;
+            #if defined(_FAR_FACADE)
+                float proxyClip : TEXCOORD3;
+            #endif
             #if defined(_FAR_RING_CLIP)
                 float2 positionWSxz : TEXCOORD0;
                 float3 farOwner : TEXCOORD1;   // ADR 0354: same clip as ForwardLit
@@ -544,12 +549,15 @@ Shader "Kamion/World Surface"
             #endif
             #endif
             #if defined(_FAR_FACADE)
-                o.positionCS = KamionFarSkyline(o.positionCS, v.uv1.x);   // ADR 0141: same depth as ForwardLit
+                o.positionCS = KamionFarSkyline(o.positionCS, v.uv1.x, o.proxyClip);
             #endif
                 return o;
             }
             half4 DepthFrag(V i) : SV_Target
             {
+            #if defined(_FAR_FACADE)
+                clip(i.proxyClip);
+            #endif
             #if defined(_FAR_RING_CLIP)
                 if (KamionFarRingHidden(i.positionWSxz, i.farOwner)) discard;
             #if defined(_FAR_FACADE)
