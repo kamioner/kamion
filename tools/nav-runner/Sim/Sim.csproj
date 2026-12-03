@@ -21,6 +21,7 @@
     <!-- NavVoicePlayer / NavVoiceBank use UnityEngine.Audio (ADR 0328): covered by the Unity EditMode tests, not by this host. -->
     <Compile Include="../../../game/Assets/_Project/Core/Navigation/*.cs" Exclude="../../../game/Assets/_Project/Core/Navigation/NavVoicePlayer.cs;../../../game/Assets/_Project/Core/Navigation/NavVoiceBank.cs" LinkBase="Navigation" />
     <Compile Include="../../../game/Assets/_Project/UI/Navigation/NavTrip.cs" Link="Navigation/NavTrip.cs" />
+    <Compile Include="../../../game/Assets/_Project/UI/Navigation/NavStreetName.cs" Link="Navigation/NavStreetName.cs" />
     <Compile Include="*.cs" />
   </ItemGroup>
 

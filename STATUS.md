@@ -1918,3 +1918,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 81 eksportów KNAV i 81 KRTG zawiera 861 różnych niepustych nazw w każdym formacie. Żadna nie wymaga NFC. Oba zestawy glifów pomijają U+0022, U+0027 i U+00FC. Wynik dotyczy czterech nazw.
 - Następny krok. Dodać przygotowanie nazw w istniejącym cache skrótów i pokryć je próbą `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~NavStreetNameTests`.
+
+## codex-b193-s25 · poprawka ścieżki wyświetlania
+
+- Wspólny repertuar dla mapy, minimapy i nawigacji kabinowej. Cache skrótów przygotowuje NFC przed skróceniem, podstawia spację za pozostałe białe znaki i `?` za nieobsługiwany punkt kodowy. Dane KNAV i KRTG zachowują oryginalną pisownię.
+- Nawigacja .NET 153/153. Porównanie eksportów wykazuje trzy braki przed zmianą i zero po niej. Obejrzano offline oba PNG, Inter Regular i SemiBold mają komplet sprawdzonych wpisów cmap.
+- Następny krok. Sprawdzić wynik czterech testów GIS w `Get-Content artifacts/codex-b193-s25/pytest-gis.log` i uzupełnić ADR, backlog i WYNIKI.md.

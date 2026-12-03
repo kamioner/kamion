@@ -329,6 +329,8 @@ namespace Game.UI.Navigation
 
         public static void AppendDistance(TextBuffer b, float m) => NavLayout.AppendDistance(b, m);
 
+        public const float FitTextScale = 0.85f;
+
         /// <summary>
         /// Text that must fit <paramref name="maxWidth"/>: drawn at <paramref name="size"/>, else at most 15 % smaller,
         /// else cut with "..." (street names like "Rondo Krzysztofa Jakuba Putry ..."). No allocation (<paramref name="b"/>).
@@ -338,7 +340,7 @@ namespace Game.UI.Navigation
         {
             if (string.IsNullOrEmpty(s)) return;
             if (d.Measure(s, size) <= maxWidth) { d.Text(s, x, baseline, size, c, align); return; }
-            float small = size * 0.85f;
+            float small = size * FitTextScale;
             if (d.Measure(s, small) <= maxWidth) { d.Text(s, x, baseline, small, c, align); return; }
             float dots = d.Measure("...", small);
             b.Clear();

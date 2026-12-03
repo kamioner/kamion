@@ -48,8 +48,7 @@ namespace Game.UI.CabDisplays
         public const string CbMode = "AM";
 
         /// <summary>Every character the screens can draw (requested in the font atlas before a refresh).</summary>
-        public const string Charset =
-            " 0123456789,.:+-–/°%Ø×()ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzĄĆĘŁŃÓŚŹŻąćęłńóśźż·";
+        public const string Charset = Navigation.NavStreetName.BaseGlyphs + "Ø×";
         public const string Digits = "0123456789 ,:-";
     }
 }

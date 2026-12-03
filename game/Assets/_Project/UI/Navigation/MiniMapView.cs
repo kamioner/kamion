@@ -130,7 +130,8 @@ namespace Game.UI.Navigation
             foreach (float s in s_Sizes) m_Canvas.RequestGlyphs(NavText.Charset, s);
         }
 
-        static readonly float[] s_Sizes = { 40f, 23f, 21f, 19f, 18f, 16f, 15f };
+        const float StreetTextSize = 19f;
+        static readonly float[] s_Sizes = { 40f, 23f, 21f, StreetTextSize, 18f, 16f, 15f, StreetTextSize * NavDraw.FitTextScale };
 
         /// <summary>One refresh (public for the zero-GC test and captures).</summary>
         public void Draw(float dt)
@@ -195,14 +196,14 @@ namespace Game.UI.Navigation
             // Street strip.
             d.Rect(0f, H - StreetH, W, StreetH, pal.Bar);
             string street = m_Nav.NameOf(m_Nav.CurrentStreet);
-            if (street.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(street), W * 0.5f, H - 11f, 19f, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
+            if (street.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(street), W * 0.5f, H - 11f, StreetTextSize, W - 16f, pal.BarText, DisplayCanvas.Align.Center);
 
             if (route) Banner(d, g, path, W, laneBar, pal);
             if (noReturn)
             {
                 d.Rect(0f, 0f, W, StreetH, pal.Bar);
                 d.Rect(0f, 0f, 5f, StreetH, pal.Limit);
-                NavDraw.FitText(d, m_Fit, NavText.PointOfNoReturn, 16f, StreetH - 11f, 19f, W - 32f, pal.BarText);
+                NavDraw.FitText(d, m_Fit, NavText.PointOfNoReturn, 16f, StreetH - 11f, StreetTextSize, W - 32f, pal.BarText);
             }
             if (restr.Active) NavDraw.RestrictionStrip(d, m_B, 0f, top - restrH, W, restrH, 15f, 21f, 15f, restr, pal);
             d.End(terrain.Bg);
@@ -245,7 +246,7 @@ namespace Game.UI.Navigation
             }
             string nm = m_Nav.NameOf(p.ManName[k]);
             float nameW = W - 104f - 10f;
-            if (nm.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(nm), 104f, 90f, 19f, nameW, pal.BoxSub);
+            if (nm.Length > 0) NavDraw.FitText(d, m_Fit, NavLayout.Abbreviate(nm), 104f, 90f, StreetTextSize, nameW, pal.BoxSub);
             if (g.Then >= 0 && W >= 300f)
             {
                 // "then" chip: small pictogram of the following manoeuvre, top right.
