@@ -20,6 +20,8 @@ overrides:
     spans_m: [21, 33.04, 21]  # WORKING_VALUE from ortho; total 75.04 m from BDOT.
     set:
       abutment_inset_m: 3.735  # Center the BDOT span between the OSM deck ends.
+      # WORKING_VALUE: close the north cheek from the approach to the west abutment.
+      west_north_cheek_m: [-1.6, 3.735]
       girder_material: bridge_concrete_formed
       railing_material: biebrza_rail_blue
       support_material: bridge_concrete_formed
@@ -45,7 +47,13 @@ overrides:
     height_m: 8.4
     panels: 10
     spans:
+      # Active track and approaches: OSM w97087559, w97087551 and w1529391757.
+      # Commons biebrza_04/06 show ballast and overhead-line equipment.
+      # WORKING_VALUE: local extent, mast positions and contact wire height.
       - {osm_way: 1039136843, ends_en: [[741256.03, 630330.01], [741313.14, 630300.42]],
-         width_m: 6.62, deck_z_m: [111.25, 111.35], steel: truss_steel}
+         width_m: 6.62, deck_z_m: [111.25, 111.35], steel: truss_steel,
+         track: {osm_way: 97087559, gauge_m: 1.435, voltage_v: 3000,
+                 approach_ends_en: [[741234.79, 630341.19], [741334.24, 630288.99]],
+                 mast_lateral_m: 3.0, mast_setback_m: 16.0, contact_height_m: 6.15}}
       - {osm_way: 1039136842, ends_en: [[741251.46, 630321.96], [741307.77, 630292.37]],
          width_m: 6.63, deck_z_m: [110.95, 110.94], steel: bridge_steel_oxide}
