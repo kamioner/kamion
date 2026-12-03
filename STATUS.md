@@ -1740,3 +1740,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-028: 194/194 testów, obejrzane pary PNG Blender High clear/overcast. Brak zmian generatorów. Raport zawiera udziały, pomiary odsadzeń, werdykt dla D68 i warunkowe redo C.
 - Następny krok lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b028-trees-s25/UNITY-QA.md`.
+
+- Zaktualizowano wiersz B-028 o wyniki audytu i otwarte kryteria. Raport oraz dowody przekazano do wspólnego katalogu artefaktów.
+- Następny krok lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b028-trees-s25/WYNIKI.md`.
