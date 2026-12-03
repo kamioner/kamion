@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Osiem prób granicy i ETA przeszło. Po 45 min 30 s symulacji skok o 1 min kotwicy daje 0 min zmiany wyświetlanej, a o 2 min daje cofnięcie zegara i godziny przyjazdu o 43 min lub 47 min. Obie ścieżki NavLayout korzystają z tego samego formatowania w TextBuffer.
 - Następny krok. `dotnet test tools/physics-runner/Tests/Tests.csproj --logger 'console;verbosity=detailed'` oraz zapis PNG ze zmierzonych par przed i po zmianie kotwicy.
+
+## codex-b168-s25 · odbiór i backlog
+
+- Zaktualizowano oba wiersze B-168 i obejrzano PNG przed/po zmierzonej zmianie kotwicy. Klatki High clear/overcast są do wykonania przez lidera po publikacji #12, bez odświeżania kafli.
+- Następny krok. `Get-Content artifacts/codex-b168-s25/dotnet-physics.txt -Tail 8` oraz `Get-Content artifacts/codex-b168-s25/pytest-gis.txt -Tail 8`, następnie publikacja `WYNIKI.md` z dowodami.
