@@ -1843,3 +1843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG przed i po. Poprawna próbka z niedostępnymi licznikami nadal ma 666 klatek po rozgrzewce, p50/p95/p99 po 15 ms oraz `INCOMPLETE` z kodem 0. Dowody i raport są w `artifacts/codex-b148-s25/`. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b148-s25`. Kontrolny pomiar High/60 na playerze Windows opisano w WYNIKI.md.
+
+## codex-b141-s25 · reprodukcja
+
+- Audyt HANDOVER.md, ADR 0341 i raportów potwierdził otwarte B-141. Próba Blender 4.2.16 na generatorze wykazała 182 mm wejścia lewego końca gumy za powierzchnię szyby wzdłuż osi pojazdu przy nawrocie.
+- Następny krok. `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b141-s25/probe.py` z próbą osi obrotu dopasowanej do szyby.
