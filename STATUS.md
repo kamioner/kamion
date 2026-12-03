@@ -1440,3 +1440,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b062-equipment-s25 · dowody offline
 - Obejrzano adnotowane porównania tablicy, osłon i głowicy V w obu pogodach. Zestawiono tabelę wyposażenia i mapę przesłon kamer z pomiaru bazowego, przygotowano kontrolę lidera dla PC High. Zapisano uzupełnienie ADR 0175.
 - Następny krok: `Get-Content artifacts/codex-b062-equipment-s25/export-tractor-final.log,artifacts/codex-b062-equipment-s25/pytest-final.txt -Tail 10` — odebrać wyniki, zweryfikować komplet FBX i przeliczyć R46 po eksporcie.
+
+## codex-b062-equipment-s25 · odbiór offline i przekazanie
+- Blender check_export PASS dla obu pojazdów. Ciągnik 107 193 / 42 999 / 17 711, naczepa 88 995 / 24 497 / 7 850 trójkątów. W LOD0–2 potwierdzono tablicę z lampką i osłony. Kontrole źródeł 171/171, pytest 83/83.
+- W końcowym FBX pole V od tafli: 83,8% → 93,1%. VI: 100% → 98,2%. Przy wirtualnej kamerze V: 47,3% → 66,4%. Odbiór RT i High clear/overcast w Unity pozostaje liderowi. Redo kafli: brak.
+- Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b062-equipment-s25/UNITY-QA.md'` — odświeżyć dwa prefaby i odebrać pola na kamerach kontrolnych.
