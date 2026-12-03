@@ -1813,3 +1813,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Navgraph 74/75. Jedyny błąd `test_region_file_is_reproducible` powtarza się osobno. Wejścia testu są zgodne z main. Lokalny KRTG v2 i eksport obliczony w pamięci różnią się punktami krawędzi 136 i 139 przy ul. Bitwy Białostockiej. Redo kafli dla zmiany kodu jest puste. Dowody zapisano w `artifacts/codex-b100b-merge-s25/`.
 - Następny krok lidera po fali 20. `git merge --no-ff codex-b100b-merge-s25`. Po publikacji KRTG #12 uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests` i odebrać ujęcia High zgodnie z WYNIKI.md.
+
+## codex-b116-s25 — B-116, rozpoznanie
+- Baza c584bd190: zrzut po pobraniu CSV już wdrożony (232a54029), a pso-refresh ma obejście potoku (29b692f2d). Brak zakończonego B-116 w WYNIKI.md.
+- DryRun z pwsh -File i dwiema nazwami rozdzielonymi przecinkiem zaplanował 0 przejazdów. Gate12 i phone-p99 nadal uruchamiają adb start-server przez potok i dopuszczają konflikt z aktywnym Unity.
+- Następny krok po poprawkach: pwsh -NoProfile -File scripts/gate12-phone.ps1 -SkipInstall -Only s080_solo_1,s080_40t -DryRun -OutDir artifacts/codex-b116-s25/po
