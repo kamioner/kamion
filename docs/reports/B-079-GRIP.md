@@ -47,3 +47,58 @@ Wyniki są w `pomiary.csv`, surowe prędkości, pozycje i poślizgi poszczególn
 Po przebudowie #12 lider zajmuje slot heavy. W Win64 uruchamia `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter StraightRunAutopilotTests`. Następnie odtwarza próbę wg wzorca `Brake_80_0_Dry_Abs` z `CombinationLabTests` na długiej płaskiej kolizji z `GroundSurface.kind = WetAsphalt` i świeżą instancją dla każdego pomiaru. Ustawia 80 km/h oraz bieg 11, zostawia 0,5 s wybiegu, w próbie pary bez ABS wyłącza `AbsEnabled` w obu członach, zachowuje EBS. Porównuje bezpośrednią komendę z `StraightRunPilot.BeginBraking` i `Step` przy dt 0,01 s, zapisując telemetrię do zatrzymania. Ten sam przebieg z ABS i klasami `Cobbles`, `Gravel`, `Grass` pozwala porównać adapter z kolumnami DrivingLab. Wygenerowane pola na placu służą do kontroli wizualnej, a pomiar wymaga jednolitej nawierzchni na całej drodze zestawu.
 
 Pod tym samym slotem lider zachowuje kadry przed scaleniem i powtarza po scaleniu dla `clear` i `overcast`: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting <pogoda> -Cameras 'lab-surfaces,lab-straight' -OutputDir <katalog>`. Następnie ogląda PNG i zwalnia slot. Odbiór Unity `UNVERIFIED`. Lista kafli do redo z B-079 jest pusta. Przy kolejnej zmianie klasy wyspy do punktowej kontroli służy `bialystok-industrial-c` (Rondo Bieżeństwa, override `ring-centre`).
+
+## Runda 2 · źródła dla luźnego żwiru wyspy
+
+| Wielkość | Dane porównawcze | Status dla `ring-centre` |
+|---|---|---|
+| μ | Hamernik i in. wykonali 96 prób zatrzymania na drodze z mieszanką żwiru i soli oraz bez niej, z ABS i bez ABS. Maksymalne i średnie opóźnienie malało u wszystkich czterech lekkich pojazdów. Abstrakt nie podaje wartości μ opony ciężarowej. [SAE 2006-01-1676](https://saemobilus.sae.org/papers/quantifying-effects-surface-debris-vehicle-deceleration-rate-anti-lock-brake-systems-2006-01-1676) | `UNVERIFIED`. Do identyfikacji szczytu μ potrzebny jest pomiar siły wzdłużnej i nacisku względem poślizgu na znanym podłożu. |
+| Crr | Noreland oszacował ze zdarzeń wybiegu ciężarówek leśnych średnio 0,013 na drogach żwirowych przy 0°C, z obserwowanym zakresem 0,01–0,03. Autor wskazuje na małą liczbę próbek na żwirze i niepewność nachylenia. [Noreland 2024, sekcja „Rolling resistance on gravel roads”](https://www.tandfonline.com/doi/pdf/10.1080/14942119.2024.2346881#page=9) | `UNVERIFIED`. Potrzebny jest wybieg bez momentu napędowego i hamowania na reprezentatywnej nawierzchni w obu kierunkach, z udokumentowanym nachyleniem i korektą oporu powietrza. |
+
+Grubość warstwy, uziarnienie, wilgotność i zagęszczenie wyspy są `UNVERIFIED`. ADR 0082 pozostawia w symulacji klasę zastępczą `Grass` z nastawą `WORKING_VALUE`. Próba laboratoryjna tej klasy używa jednorodnej płyty poziomej. Krawężnik i kopiec rzeczywistej wyspy są poza pomiarem. Liczb z łoża ratunkowego LR 264 ani z drogi leśnej nie użyto do kalibracji.
+
+## Runda 2 · próba porównawcza
+
+Wyniki runnera dla 40 t, start 80 km/h na biegu 11, 0,50 s wybiegu, pełny hamulec, krok 0,01 s i cztery podkroki. Pary w tabeli mają kolejność polecenie skryptowe / autopilot.
+
+| Płyta i ABS | Prędkość wejścia [km/h] | Droga [m] | MFDD [m/s²] | Maks. \|κ\| |
+|---|---:|---:|---:|---:|
+| Mokry asfalt, ABS wył. | 79,8066 | 81,9970 / 81,9970 | 3,0313 / 3,0313 | 1,0000 / 1,0000 |
+| Mokry asfalt, ABS wł. | 79,8066 | 56,8345 / 56,8346 | 4,6592 / 4,6592 | 0,3973 / 0,3977 |
+| Żwir DrivingLab, ABS wł. | 79,6370 | 51,5177 / 51,5177 | 5,1489 / 5,1489 | 0,3848 / 0,3848 |
+| Zastępnik wyspy `Grass`, ABS wł. | 79,4628 | 62,6256 / 62,7959 | 4,1003 / 4,0824 | 0,3959 / 0,4056 |
+
+Runner wykonał 39/39 prób i 164 kontrole. Wspólne 33 próby dały te same wartości CSV dla czasu wejścia, prędkości, drogi, MFDD i maksimum poślizgu co runda 1. Na zastępniku wyspy pilot wydłużył drogę o 0,1703 m i zmienił MFDD o −0,0179 m/s². Różnice względem Win64 pozostają `UNVERIFIED`.
+
+### Odbiór lidera po fali 20
+
+Polecenia poniżej uruchomić z projektu lidera po zakończeniu przebudowy #12. Unity Test Framework buduje i uruchamia testowy player dla `-testPlatform StandaloneWindows64`. Pliki z niego podpisuje `Application.platform = WindowsPlayer`. [Dokumentacja Unity Test Framework](https://docs.unity.cn/Packages/com.unity.test-framework%401.4/manual/reference-command-line.html)
+
+```powershell
+$out = 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b079b-gravel-s25'
+$run = Join-Path $out "player-$(Get-Date -Format yyyyMMdd-HHmmss)"
+New-Item -ItemType Directory -Path $run | Out-Null
+$env:KAMION_B079_PLAYER_CSV = $run
+pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b079b-gravel-s25
+if ($LASTEXITCODE -ne 0) { throw 'Nie udało się zająć slotu heavy' }
+try {
+    . ./scripts/env.ps1
+    $argsB079 = @('-runTests', '-testPlatform', 'StandaloneWindows64',
+        '-testFilter', 'CombinationLabTests\.B079_BrakeComparison',
+        '-testResults', (Join-Path $run 'results.xml'))
+    $code = Invoke-UnityBatch -BuildTarget Win64 -NoQuit -LogFile (Join-Path $run 'unity.log') -Arguments $argsB079
+    if ($code -ne 0) { throw "Unity exit $code" }
+    [xml]$result = Get-Content -Raw (Join-Path $run 'results.xml')
+    if ([int]$result.'test-run'.passed -ne 8 -or [int]$result.'test-run'.failed -ne 0) {
+        throw 'Oczekiwano ośmiu zaliczonych prób B-079'
+    }
+} finally {
+    pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner codex-b079b-gravel-s25
+    Remove-Item Env:KAMION_B079_PLAYER_CSV
+}
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tests/physics/b079_grip.py $out --player-csv $run
+```
+
+Analiza czyta bazowy `$out/raw` z tej rundy. Zapisuje `win64-vs-runner.csv` (player − runner), `win64-pilot-vs-timeline.csv` (pilot − skrypt w obu środowiskach i różnica obu przyrostów) oraz osiem nakładek PNG. Jeżeli lider odświeża bazę po integracji, najpierw uruchamia ten sam skrypt z `$out` bez `--player-csv`. Wyniki CSV są diagnostyczne. Pasma terenowe dla żwiru pozostają `UNVERIFIED`.
+
+Wizualnie wykonać pary przed/po pod slotem heavy dla High `clear` i `overcast` w DrivingLab komendą z rundy 1. W dostępnym imporcie WorldC można dodatkowo skontrolować wyspę poleceniem `pwsh scripts/visual-qa.ps1 -Scene WorldC -BuildTarget Win64 -Pc -Tier High -Lighting <pogoda> -Cameras 'biezenstwa_above,photo_biezenstwa_ground' -OutputDir <katalog>`. Obejrzeć PNG przy tej samej pozie i pogodzie. **Kafle do redo z rundy 2: brak.**

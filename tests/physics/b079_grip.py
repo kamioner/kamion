@@ -22,6 +22,21 @@ SURFACES = {
     "grass": ("grass", "lab_grass", "Trawa"),
 }
 COLORS = ("#0072b2", "#d55e00", "#009e73")
+PLAYER_CASES = {
+    "wet_noabs": "Mokry asfalt · ABS wyłączony",
+    "wet_abs": "Mokry asfalt · ABS włączony",
+    "gravel_lab": "Żwir DrivingLab · ABS włączony",
+    "grass_lab": "Zastępnik wyspy (Grass) · ABS włączony",
+}
+DRIVERS = ("timeline", "pilot")
+METRICS = ("brake_start_kmh", "stop_distance_m", "mfdd_ms2", "max_abs_slip")
+
+
+def player_case_id(scenario, driver):
+    if scenario.startswith("wet_"):
+        return f"{scenario}_{driver}@laden40"
+    suffix = "_pilot" if driver == "pilot" else ""
+    return f"{scenario}{suffix}@laden40"
 
 
 def build_scenarios(directory):
@@ -58,15 +73,23 @@ def build_scenarios(directory):
     for name, (runner, lab, _) in SURFACES.items():
         add(f"{name}_runner", runner, True)
         add(f"{name}_lab", lab, True)
+        if f"{name}_lab" in PLAYER_CASES:
+            add(f"{name}_lab_pilot", lab, True, pilot=True)
     return tests
 
 
-def measure(path):
+def measure(path, platform=None):
     with path.open(newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         cols = ["t", "x", "y", "z", "v_fwd", "brake_in"]
         slips = [key for key in reader.fieldnames if key.endswith("_slip")]
-        rows = [{key: float(row[key]) for key in cols + slips} for row in reader]
+        rows = []
+        for row in reader:
+            if platform is not None and row.get("platform") != platform:
+                raise ValueError(f"{path}: expected runtime platform {platform}")
+            rows.append({key: float(row[key]) for key in cols + slips})
+        if not slips or not all(math.isfinite(value) for row in rows for value in row.values()):
+            raise ValueError(f"{path}: missing wheel slip or non-finite telemetry")
     start = next(i for i, row in enumerate(rows) if row["brake_in"] > 0) - 1
     entry = rows[start]
     speed = abs(entry["v_fwd"])
@@ -108,12 +131,54 @@ def plot(out, title, labels_and_traces, x_max=None, distance_max=None, overlay=F
     plt.close(fig)
 
 
+def compare_player(runner_raw, player_raw, out):
+    comparisons = []
+    driver_differences = []
+    for scenario, label in PLAYER_CASES.items():
+        by_driver = {}
+        curves = []
+        for driver in DRIVERS:
+            name = player_case_id(scenario, driver)
+            runner_trace, (runner_start, *runner) = measure(runner_raw / f"{name}.csv")
+            player_trace, (player_start, *player) = measure(
+                player_raw / f"{scenario}_{driver}@laden40.csv", "WindowsPlayer"
+            )
+            if any(not math.isclose(start, 0.5, abs_tol=1e-6) for start in (runner_start, player_start)):
+                raise ValueError(f"{name}: expected braking onset at t = 0.50 s")
+            by_driver[driver] = (runner, player)
+            curves.append((driver, runner_trace, player_trace))
+            for metric, ref, actual in zip(METRICS, runner, player):
+                comparisons.append((scenario, driver, metric, ref, actual, actual - ref))
+        timeline, pilot = (by_driver[driver] for driver in DRIVERS)
+        for metric, rt, rp, wt, wp in zip(METRICS, timeline[0], pilot[0], timeline[1], pilot[1]):
+            driver_differences.append((scenario, metric, rp - rt, wp - wt, (wp - wt) - (rp - rt)))
+        for driver, runner_trace, player_trace in curves:
+            plot(out / f"win64-{scenario}-{driver}.png", f"{label} · 40 t · {driver}",
+                 [("Runner", runner_trace), ("Win64", player_trace)], overlay=True)
+
+    for filename, header, rows in (
+        ("win64-vs-runner.csv", ("scenario", "driver", "metric", "runner", "win64", "win64_minus_runner"),
+         comparisons),
+        ("win64-pilot-vs-timeline.csv", ("scenario", "metric", "runner_delta", "win64_delta", "delta_difference"),
+         driver_differences),
+    ):
+        with (out / filename).open("w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            writer.writerow(header)
+            writer.writerows(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
-    out = parser.parse_args().out.resolve()
+    parser.add_argument("--player-csv", type=Path, help="compare Win64 telemetry with existing out/raw")
+    args = parser.parse_args()
+    out = args.out.resolve()
     scenarios = out / "scenarios"
     raw = out / "raw"
+    if args.player_csv:
+        compare_player(raw, args.player_csv.resolve(), out)
+        return
     scenarios.mkdir(parents=True, exist_ok=True)
     tests = build_scenarios(scenarios)
     with (out / "runner.log").open("w", encoding="utf-8") as log:
@@ -126,7 +191,7 @@ def main():
     with (out / "pomiary.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(["scenario", "variant", "surface", "abs", "pilot", "brake_at_s",
-                         "brake_start_kmh", "stop_distance_m", "mfdd_ms2", "max_abs_slip"])
+                         *METRICS])
         for test in tests:
             name, *_ = test
             trace, metrics = measure(raw / f"{name}.csv")
@@ -147,6 +212,12 @@ def main():
         plot(out / f"mokry-{mode}.png", f"Mokry asfalt · 40 t · ABS {label}",
              [(driver, traces[f"wet_{mode}_{name}@laden40"]) for driver, name in
               (("Kierowca testowy", "timeline"), ("Autopilot", "pilot"))], overlay=True)
+    proxy = ("Żwir DrivingLab", "Zastępnik wyspy (Grass)")
+    for driver, title in (("timeline", "Kierowca testowy"), ("pilot", "Autopilot")):
+        plot(out / f"zwir-{driver}.png", f"{title} · 40 t · ABS włączony · runner",
+             [(label, traces[player_case_id(scenario, driver)])
+              for label, scenario in zip(proxy, ("gravel_lab", "grass_lab"))],
+             x_max, distance_max)
 
 
 if __name__ == "__main__":
