@@ -1436,3 +1436,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - Krok 5. Cztery wskazane zestawy pytest GIS: 76/76. Raport i dowody offline przekazano w artifacts/codex-b064-lamp-s25/WYNIKI.md. Kafle do redo: brak.
 - Następny krok dla lidera po fali 20: git merge --no-ff codex-b064-lamp-s25. Pod slotem heavy odtworzyć prefab przez Game.Editor.Setup.TrailerAssetBuilder.BuildBatch i wykonać kontrolę DrivingLab według WYNIKI.md.
+
+## codex-b035b-floors-s25
+- Krok 1. Audyt main e02057b09, ADR 0185/0196 i pomiaru rundy 1. Posadzka nadal ma bazę w medianie NMT; istniejący conform pod obrysem ogranicza teren do wygładzonego NMT, które nie wyznacza poziomu posadzki.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b035b-floors-s25/measure.py
