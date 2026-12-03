@@ -1592,3 +1592,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 3 wpisana do BACKLOG-S21.md. Zweryfikowany bilans 36 zrobionych, 27 do redo, 31 częściowych, 1 otwarta, 4 wymagają decyzji. Dodano 15 zleceń i listę decyzji.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline czterech bramek GIS 76/76. Ponowny odczyt raportów potwierdził ukończone odbiory wykonawcze B-063 i B-022b poza main. Uwzględniono ich komendy integracyjne i zakres redo.
+- Następny krok: `git diff --check 737c7b667..HEAD` i porównanie kopii raportu oraz dowodów w katalogu artifacts zadania.
