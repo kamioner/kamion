@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `50d38a12b`. HANDOVER i raporty r10 oraz startup-robust potwierdzają odczyt przy starcie, bez próby zakończenia procesu po czyszczeniu. `ClearRoute` usuwa klucz bieżącego regionu po ewentualnym `EndTrip(true)`, którego `Save` zapisuje `nav.trip=-` dla zwykłej trasy.
 - Następny krok. `rg -n 'B-222|Co wraca po restarcie' docs/owner/BACKLOG-S21.md docs/owner/JAK-GRAC-PC.md` i zapis macierzy dwóch celów oraz dwóch sposobów zamknięcia w §5.1.
+
+## codex-b222-s25 · tabela anulowania
+
+- Dodano cztery przypadki w §5.1 instrukcji PC i oznaczono oba wpisy B-222 jako odebrane offline. Tabela wskazuje osobno zapis `nav.trip`, usunięcie `nav.dest.<region>` i pierwszeństwo argumentu startowego.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
