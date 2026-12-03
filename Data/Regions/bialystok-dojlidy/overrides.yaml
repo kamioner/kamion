@@ -767,20 +767,25 @@ overrides:
   - id: rosti-north-wall-gates
     kind: wall_gates
     gates:
-      # ADR 0242 (review s20-0196 P2 "bramy za małe"): 85 px of gate against 245 px of wall (0196) x the wall of
-      # 18.9 m confirmed by NMPT = 6.6 m (the review reads 0.40 = 7.5 m); width keeps the 0.9 aspect. UNVERIFIED.
-      - {at_en: [733.7, 362.4], width_m: 5.9, height_m: 6.6}
-      - {at_en: [697.8, 377.8], width_m: 5.9, height_m: 6.6}
+      # ADR 0242 / B-057: projected proportions from P11-094. Size and finish are WORKING_VALUE.
+      - at_en: [733.7, 362.4]
+        width_m: 5.9
+        height_m: 6.6
+        finish: {jamb_m: 0.14, head_m: 0.16, apron_m: 2.4}
+      - at_en: [697.8, 377.8]
+        width_m: 5.9
+        height_m: 6.6
+        finish: {jamb_m: 0.14, head_m: 0.16, apron_m: 2.4}
     reason: >-
       Photo P11-094 (camera local 776.6 387.2): two sectional gates in the north wall of the north hall, the second
       identity mark of that wall after the board (review s19-0179 P2). Bearings from the frame (f = 753 px at
       960 px, NE corner at x 205 = 224 deg): gate centres at x 427 and x 742 -> 240 deg and 263 deg -> 14.7 m and
-      53.8 m from the NE corner (BDOT10k vertex 747.2 356.6) along the wall, +-2 m. Size: the first gate is 85 px
-      high against 245 px of wall (~17 m) = 5.9 m; a sectional gate of that kind is 4-5 m -> 4.5 x 5.0 m
-      UNVERIFIED. Plain sectional doors (the dock door material), no lettering. Positional: the gates go to the
+      53.8 m from the NE corner (BDOT10k vertex 747.2 356.6) along the wall, +-2 m. B-057: the sectional doors
+      occupy about 37% of the wall in the photo. Reuse the sectional leaf and a dark jamb/head trim. The concrete
+      apron meets the sill and tapers into the terrain before the grassy verge. Positional: the gates go to the
       hall wall nearest to the points, whatever building_part cuts the outline.
     confidence: medium
-    verify: M63 (gate size and position)
+    verify: M63 (gate and apron dimensions, plus access beyond the apron)
   - id: hall-runoff-no-repeat
     kind: facade_rules
     runoff_shuffle: true

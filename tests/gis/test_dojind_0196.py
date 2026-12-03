@@ -135,14 +135,16 @@ def test_wall_gate_snaps_to_the_nearest_hall_wall():
     (35.0, 1, "no hall wall within 2.0 m"),
     (46.0, 1, "does not fit the wall of building bdot:h"),
 ])
-def test_wall_gate_mesh_survives_a_changed_hall_outline(wall_end, door_count, warning, caplog):
+@pytest.mark.parametrize("with_finish", [False, True])
+def test_wall_gate_mesh_survives_a_changed_hall_outline(wall_end, door_count, warning, caplog, with_finish):
     from shapely.geometry import Polygon, box
     from streetscape import buildings_mesh as BM
 
     hall = _hall()
     hall["poly"] = box(0.0, 0.0, wall_end, 20.0)
+    finish = {"finish": {"jamb_m": 0.14, "head_m": 0.16, "apron_m": 2.4}} if with_finish else {}
     BM.wall_gates([hall], [{"id": "g", "kind": "wall_gates",
-                           "gates": [{"at_en": [45.0, -1.0]}, {"at_en": [20.0, -1.0]}]}])
+                           "gates": [{"at_en": [45.0, -1.0], **finish}, {"at_en": [20.0, -1.0], **finish}]}])
 
     class Heightfield:
         def sample(self, e, n):
@@ -158,6 +160,25 @@ def test_wall_gate_mesh_survives_a_changed_hall_outline(wall_end, door_count, wa
         assert len(triangles) == 4 * door_count
         assert np.any(np.isclose(triangles[:, :, 0], 18.0))
         assert np.any(np.isclose(triangles[:, :, 0], 22.0))
+        if with_finish:
+            frame = np.concatenate([vertices[faces] for layer, mat, vertices, faces, _, _ in buf.parts
+                                    if layer == level and mat == "hall_flashing"])
+            assert np.count_nonzero(np.all(np.isclose(frame[:, :, 1], -0.015), axis=1)) == 6 * door_count
+    pads = [vertices[faces] for layer, mat, vertices, faces, _, _ in buf.parts
+            if layer == "paved" and mat == "yard_concrete"]
+    if with_finish:
+        pad = np.concatenate(pads)
+        assert np.min(pad[:, :, 1]) == pytest.approx(-2.4)
+        assert np.count_nonzero(np.all(pad[:, :, 1] == 0.0, axis=1)) == 0
+        threshold = pad[np.isclose(pad[:, :, 1], 0.0)]
+        assert np.max(threshold[:, 2]) == pytest.approx(100.02)
+        collision = np.concatenate([vertices[faces] for layer, mat, vertices, faces, _, _ in buf.parts
+                                    if layer == "collision" and mat == "collision_building"])
+        nz = np.cross(pad[:, 1] - pad[:, 0], pad[:, 2] - pad[:, 0])[:, 2]
+        assert np.count_nonzero(nz > 0) == 80 * door_count
+        np.testing.assert_array_equal(collision[np.min(collision[:, :, 1], axis=1) < 0], pad[nz > 0])
+    else:
+        assert not pads
     messages = [record.getMessage() for record in caplog.records if record.name == BM.__name__]
     assert messages == ([f"wall_gates g:0 skipped at local E/N [45.0, -1.0]: {warning}"] if warning else [])
 

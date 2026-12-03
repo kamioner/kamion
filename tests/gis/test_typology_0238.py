@@ -388,6 +388,7 @@ def test_authored_and_untouched_buildings_are_bit_identical(budget):
     # B-011 updates only the C per-building signatures of AF04, AFD2 and B52F
     # after removing automatic boarding. The regional and camera ceilings still use the old counts.
     # Dojlidy B-043/B-044: typology_budget.py on the merged generator refreshes the K3 and three hall signatures.
+    # B-057 refreshes only the north hall's grouped signature for its two gate flashings.
     # The existing regional and camera ceilings still apply.
     rid, base, res, _ = budget
     _, blds = _load(rid)

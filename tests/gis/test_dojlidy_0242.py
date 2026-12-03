@@ -84,6 +84,14 @@ def test_openings_to_ground():
     assert cut[3] == pytest.approx(156.4) and cut[3] - cut[2] >= 2.0
     assert BM.openings_to_ground(ops[2:3], ground, 154.5) == ops[2:3]
 
+    gate = (0.0, 4.0, 152.02, 156.52, 0.2, "gate", "dock_door")
+    finished_gate = (*gate, {"apron_m": 2.4})
+    bump = lambda u: 152.0 + max(0.0, 0.10 - abs(u - 1.0))
+    plain, finished = BM.openings_to_ground([gate, finished_gate], bump, 171.0)
+    assert plain[2] == pytest.approx(152.02)
+    assert finished[2] == pytest.approx(152.12)
+    assert finished[3] - finished[2] == pytest.approx(gate[3] - gate[2])
+
 
 def test_heights_follow_the_surface_model():
     """Roof level = level the height is measured from + height; the expected levels are the NMPT 0.5 m values printed
@@ -112,7 +120,7 @@ def test_heights_follow_the_surface_model():
         assert zref + BM.roof_height(blds["override:kuronia2-office-wing"], zref) == pytest.approx(167.45)
     for i in ("kuronia2-main-hall", "rosti-hall-cladding", "rosti-west-wing", "kuronia3-office-block"):
         assert "ADR 0242" in (DOJ / "overrides.yaml").read_text(encoding="utf-8").split(f"- id: {i}\n")[1].split("  - id: ")[0], i
-    assert ov["rosti-north-wall-gates"]["gates"][0]["height_m"] == 6.6
+    assert all(g["height_m"] == 6.6 and "finish" in g for g in ov["rosti-north-wall-gates"]["gates"])
 
 
 def test_kuronia3_cassette_and_three_storeys():
