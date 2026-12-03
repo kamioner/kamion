@@ -14,13 +14,17 @@ from roads import network as N
 from roads import pipeline, profile as P, seam_taper as ST
 
 
-def scenario(root, corner=False, reverse=False):
-    a, b = [(-12, 12), (12, -12)] if not corner else [(-12, 13), (12, -11)]
-    boxes = {"west": (-40, 0, 0, 40)}
-    if not corner:
+def scenario(root, corner=None, reverse=False, stop_at_boundary=False):
+    a, b = [(-12, 13), (12, -11)] if corner == "near" else [(-12, 12), (12, -12)]
+    if stop_at_boundary:
+        b = (0, 0)
+    if corner is None:
         boxes = {"west": (-40, -40, 0, 40), "east": (0, -40, 40, 40)}
     else:
-        boxes.update({"middle": (0, 0, 40, 40), "east": (0, -40, 40, 0)})
+        boxes = {"west": (-40, 0, 0, 40)}
+        if corner == "near":
+            boxes["middle"] = (0, 0, 40, 40)
+        boxes["east"] = (0, -40, 40, 0)
     roads = gpd.GeoDataFrame([{"osm_id": 7, "highway": "trunk", "service": None, "bridge": "yes", "lanes": "2",
                               "oneway": "-1" if reverse else "yes", "node_ids": [1, 2],
                               "geometry": LineString([a, b])}])
@@ -76,7 +80,8 @@ def joint_vertices(buf, origin, joint, mode):
     return np.unique(np.round(np.concatenate(chunks), 8), axis=0)
 
 
-@pytest.mark.parametrize(("corner", "reverse"), [(False, False), (False, True), (True, False), (True, True)])
+@pytest.mark.parametrize("corner", [None, "near", "exact"])
+@pytest.mark.parametrize("reverse", [False, True])
 def test_bridge_joint_and_abutments(tmp_path, monkeypatch, corner, reverse):
     names = scenario(tmp_path, corner, reverse)
     monkeypatch.setattr(pipeline, "REGIONS", tmp_path)
@@ -96,7 +101,7 @@ def test_bridge_joint_and_abutments(tmp_path, monkeypatch, corner, reverse):
         for key, cut in BS.cuts(net):
             join = net.bridge_seams[cut.chain.id, cut.end]
             seams.setdefault(key, []).append((net, buf, join))
-    assert len(seams) == (2 if corner else 1)
+    assert len(seams) == (2 if corner == "near" else 1)
     for pair in seams.values():
         assert len(pair) == 2
         for mode in ("road_asphalt", "collision_asphalt", "bridge_concrete", "bridge_soffit"):
@@ -106,15 +111,20 @@ def test_bridge_joint_and_abutments(tmp_path, monkeypatch, corner, reverse):
 
 
 def test_true_end_on_bbox_keeps_its_abutment(tmp_path, monkeypatch):
+    scenario(tmp_path, stop_at_boundary=True)
+    monkeypatch.setattr(pipeline, "REGIONS", tmp_path)
+    monkeypatch.setattr(pipeline, "REPO", tmp_path)
+    monkeypatch.setattr(ST, "REGIONS", tmp_path)
+    (_, buf) = meshes(tmp_path, ["west"])["west"]
+    assert sum(p.src.endswith(":abutment") for p in buf.parts) == 2
+
+
+def test_missing_neighbour_terrain_still_suppresses_cut_abutment(tmp_path, monkeypatch):
     scenario(tmp_path)
     monkeypatch.setattr(pipeline, "REGIONS", tmp_path)
     monkeypatch.setattr(pipeline, "REPO", tmp_path)
     monkeypatch.setattr(ST, "REGIONS", tmp_path)
-    path = tmp_path / "west" / "roads.graph.json"
-    graph = json.loads(path.read_text(encoding="utf-8"))
-    node = next(n for n in graph["nodes"] if n.get("boundary"))
-    node["osm_node"] = 2
-    del node["boundary"]
-    path.write_text(json.dumps(graph), encoding="utf-8")
-    (_, buf) = meshes(tmp_path, ["west"])["west"]
-    assert sum(p.src.endswith(":abutment") for p in buf.parts) == 2
+    (tmp_path / "east" / "fixture.raw").unlink()
+    net, buf = meshes(tmp_path, ["west"])["west"]
+    assert not net.bridge_seams
+    assert sum(p.src.endswith(":abutment") for p in buf.parts) == 1

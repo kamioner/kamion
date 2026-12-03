@@ -1838,3 +1838,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Model rozpoznaje cięcia z grafu. Pas renderowany, kolizja i spód używają wspólnego przekroju na dopasowanym końcu. Pięć prób syntetycznych przeszło, w tym odwrócone kierunki, dwa boki narożnika i prawdziwy koniec na granicy.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_bridge_seams_b134.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b134-s25 · odbiór i przekazanie
+
+- GIS 124/124 z bramkami budżetowymi. Po rozszerzeniu regresji B-134: 8/8. Obejrzano trzy pary PNG. Liczba przyczółków na cięciu DK19, S8 i Dąb wyniosła odpowiednio 2→0, 8→0 i 3→0. Cztery szwy na zarchiwizowanym NMT S8 mają zgodną rzędną po zmianie. Backlog i ADR 0319 opisują odbiór offline.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b134-s25`. Przygotować grafy i NMT sąsiadów przed regeneracją 11 kafli wskazanych w `artifacts/codex-b134-s25/WYNIKI.md`. Odbiór High clear i overcast objąć także skrajnią, oznakowaniem i zmianą pochylenia wzdłużnego.

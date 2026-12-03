@@ -26,7 +26,7 @@ Stan bazowy `c584bd190`. Priorytety i rozmiary są szacunkami `WORKING_VALUE`. K
 
 | # | ID | Zadanie offline i kryterium odbioru |
 |---|---|---|
-| 1 | B-134 | Odtworzyć podział przęsła po obu stronach granicy w `meshing.py`. Test GIS mierzy zgodność przekroju i liczy przyczółki przy prawdziwych końcach, na cięciu oraz przy narożniku dwóch boków. |
+| 1 | B-134 | Odebrane offline na `codex-b134-s25`. Test GIS porównuje przekroje jezdni, kolizji, kap i spodu oraz liczy przyczółki przy prawdziwych końcach i na cięciach, również przy narożniku. Przebudowa i odbiór High po publikacji #12. |
 | 2 | B-140 | Porównać eksport KRTG C w pamięci na przypiętych wejściach. Rozdzielić przestarzały artefakt od regresji eksportera, dołączyć różnicę punktów i sprawdzić dwa identyczne przebiegi. |
 | 3 | B-148 | Użyć fixture `tools/pcperf/tests/test_pc_metrics.py`. Odrzucić nieskończone i niedodatnie czasy klatek oraz cofający się zegar próbki. Poprawny przebieg z niedostępnymi licznikami opcjonalnymi zachowuje wynik. |
 | 4 | B-150 | Uruchomić próbę śladu zestawu na dwóch spójnych migawkach. Raport odrzuca mieszaną parę trasa–GLB przed klasyfikacją i podaje ścieżkę oraz skrót wejścia. |
@@ -408,7 +408,7 @@ Kolejność uwzględnia najpierw P1, potem P2, z pierwszeństwem dla zachowania 
 
 | ID | Obszar | Problem i stan | Źródło | Prio | Rozmiar |
 |---|---|---|---|---|---|
-| B-134 | świat | Generator podpór stawia przyczółki na obu końcach każdego odcinka przęsła. Cięcie granicą może tworzyć przyczółek pod środkiem pomostu i rozjechany przekrój. Pilot DK19 `02→03` way 269075493 i narożnik S8 etapu 8. Geometria pilotów `UNVERIFIED`. | `Data/Plans/d67-etap9/PLAN.md` § bramka pilota, `Data/Plans/d67-etap8/PLAN.md` § szwy, `tools/worldgen/roads/meshing.py` `build_bridge_supports` | P1* | M |
+| B-134 | świat | Przyczółki na cięciu usunięto i uzgodniono przekrój pomostu na obu końcach cięcia. Dowód offline obejmuje pilota DK19 `02→03` (way 269075493), narożnik S8 etapu 8 oraz istniejące szwy S8. Geometria pilotów po pełnym eksporcie ma status `UNVERIFIED`. | `Data/Plans/d67-etap9/PLAN.md` § bramka pilota, `Data/Plans/d67-etap8/PLAN.md` § szwy, [ADR 0319](../adr/0319-skosny-koniec-lancucha-na-szwie.md), `artifacts/codex-b134-s25/WYNIKI.md` | P1* | M |
 | B-135 | świat | Na Lipowej DW678 między D-42 a początkiem oznaczonego odcinka 50, way 1316507807 nadal ma 90 na ok. 30 m w migawce. Raport wskazuje też trzy luki na osi. Bieżące oznakowanie `UNVERIFIED`. | `artifacts/codex-maxspeed-etap-s25/WYNIKI.md` § Etap 2, `Data/Plans/d67-etap2/PLAN.md` | P1* | S |
 | B-136 | świat | Dwie E-2 „Warszawa / Ełk” przy tym samym way 598865197 ok. 51,2 m od siebie w obrębie `dw669-wiadukt`. Aktualna reguła omija początek na szwie. Do potwierdzenia podział wewnątrz kafla i odrębność wlotów. | `artifacts/codex-signs-etap-s25/WYNIKI.md` § Wiadukt, `tools/worldgen/streetscape/signs_route.py` | P2* | S |
 | B-137 | świat | Chodniki stosują własną klasyfikację obszaru zabudowanego. Został TODO #158 mimo obecności `built_up.py`. Efekt na materiał, przekrój i znaki przy granicy strefy `UNVERIFIED`. | `tools/worldgen/streetscape/pavements.py` `built_up_area`, `built_up.py`, [ADR 0279](../adr/0279-audyt-oznakowania-wg-2311.md) | P2* | M |
