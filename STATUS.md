@@ -1908,3 +1908,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Uzupełniono oba wiersze B-178. WYNIKI.md i obejrzane wykresy PNG przed/po są w `artifacts/codex-b178-s25/`. Graf ma 81 całkowitych kotwic poziomych. Kafle do odświeżenia z powodu B-178: brak.
 - Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b178-s25` i kontrola istniejącego szwu. `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.WorldStreamingPlayModeTests.Dk65_03_To_04_RouteAutopilot_LoadsTheNeighbourAdditively`.
+
+## codex-backlog-r9-s25 · rozpoznanie
+
+- Baza `bcf9690c5`, 193 pozycje. Sprawdzono instrukcje, HANDOVER, ADR 0173/0281 i raporty fal 21–27, licencji, wydajności GIS oraz B-039. Przygotowanie fal, indeks licencji i wcześniejsze próby determinizmu mają już dowody.
+- Następny krok. `rg -n 'manifest|cache|sha256|sorted' tools/worldgen/wave_preflight.py tools/worldgen/wave_inputs.py tools/worldgen/build_region.py` i weryfikacja nowych kandydatów w kodzie oraz testach.
+
+## codex-backlog-r9-s25 · kolejka i próby
+
+- Dodano B-194–B-213 oraz TOP-20. GIS 77/77. Próby źródłowe pokazały odrzucony CRLF, stary wynik ekstrakcji ZIP i ciche pominięcie nieznanego kafla. Obejrzano archiwalne pary High clear i overcast ze Starosielc.
+- Następny krok. `git diff --check bcf9690c5` i kontrola numeracji, kolejki oraz plików dowodowych.
+
+## codex-backlog-r9-s25 · przekazanie
+
+- Liczba wpisów 193 → 213, wszystkie wcześniejsze wiersze zachowane. Budżety GIS 77/77. Dodatkowe testy 33 PASS, 1 FAIL w historycznym wzorcu tekstur ADR 0281 (brakuje field_bale_atlas). Zawężono B-207/B-209/B-211 po sprawdzeniu dowodów i potwierdzono stary bbox mozaiki ORTO. Raport i dowody w artifacts/codex-backlog-r9-s25, brak kafli do odświeżenia po audycie.
+- Następny krok lidera po publikacji #12. `git diff bcf9690c5..codex-backlog-r9-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Unity opisano w WYNIKI.md.
