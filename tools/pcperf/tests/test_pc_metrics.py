@@ -21,7 +21,7 @@ def make_run(tmp: Path, frame_ms: list[float], *, fps_dt: float | None = None, w
              target_fps=60, warmup=5.0, editor=False, focus_lost=0, end="duration", draws=1500, tris=2_000_000,
              gc_step_at: list[int] | None = None, loads=None, memory=True, process=True, private_peak=4000.0,
              vram_peak=3000.0, gpu="Synthetic GPU", cpu="Synthetic CPU", dropped=0, vsync=0,
-             fullscreen="FullScreenWindow", gpu_vendor="X") -> Path:
+             fullscreen="FullScreenWindow", gpu_vendor="X", seconds=None) -> Path:
     d = tmp / "run"
     d.mkdir(parents=True, exist_ok=True)
     lines = [",".join(pm.FRAMES_HEADER)]
@@ -32,6 +32,8 @@ def make_run(tmp: Path, frame_ms: list[float], *, fps_dt: float | None = None, w
             gc += 1
         lines.append(f"{i + 100},{t:.4f},{ms:.3f},{ms * 0.6:.3f},{ms * 0.8:.3f},{draws},{draws // 2},{draws // 10},{tris},{gc},1")
         t += (fps_dt if fps_dt is not None else ms / 1000.0)
+    if seconds is None:
+        seconds = float(lines[-1].split(",")[1])
     (d / "frames.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
     if memory:
         mem = [",".join(pm.MEMORY_HEADER)]
@@ -52,7 +54,7 @@ def make_run(tmp: Path, frame_ms: list[float], *, fps_dt: float | None = None, w
                    "deviceModel": "PC", "cpuCores": 12, "cpuFrequencyMHz": 3600, "systemMemoryMb": 32768, "gpuMemoryMb": 12000},
         "display": {"width": width, "height": height, "vSyncCount": vsync, "targetFrameRate": target_fps, "qualityLevel": 2,
                     "refreshRateHz": 144.0, "fullScreenMode": fullscreen, "qualityName": tier},
-        "options": {"seconds": 90.0, "warmupSeconds": warmup, "start": "region", "vsyncOverride": -1, "maxFps": 1000},
+        "options": {"seconds": seconds, "warmupSeconds": warmup, "start": "region", "vsyncOverride": -1, "maxFps": 1000},
         "recording": {"windowStartRealtime_s": 12.0, "drivingReadyRealtime_s": -1.0, "frames": len(frame_ms),
                       "droppedFrames": dropped, "focusLost": focus_lost, "gcAtStart": 10, "gcAtEnd": gc, "memorySamples": 40,
                       "countersAvailable": True},
@@ -262,6 +264,93 @@ def test_too_few_frames_invalid(tmp_path):
     d = make_run(tmp_path, steady(400, 15.0), warmup=0.0)
     rep = pm.evaluate(pm.load_run(d), pm.load_budget(BUDGET), "zalecany")
     assert rep["verdict"] == "INVALID"
+
+
+def make_coverage_run(path: Path, case: str) -> Path:
+    # 300 próbek rozgrzewki i 600 w oknie we wszystkich trzech plikach.
+    before_warmup = [i / 60 for i in range(300)]
+    if case == "full":
+        times = [5 + i * 85 / 599 for i in range(600)]
+    else:
+        times = [5 + i / 60 for i in range(600)]
+        if case == "gapped":
+            times[300:] = [90 - (599 - i) / 60 for i in range(300, 600)]
+    times = before_warmup + times
+    ms = [16.667] + [(t - prev) * 1000 for prev, t in zip(times, times[1:])]
+    if case == "gapped":
+        ms[600] = 16.667  # za luką jest zwykła klatka, bez zapisu długiej klatki
+    d = make_run(path, ms, seconds=90)
+    p = d / "frames.csv"
+    header, *rows = p.read_text(encoding="utf-8").splitlines()
+    fields = [row.split(",") for row in rows]
+    for row, t in zip(fields, times, strict=True):
+        row[1] = f"{t:.4f}"
+    p.write_text("\n".join([header, *(",".join(row) for row in fields)]) + "\n", encoding="utf-8")
+    return d
+
+
+@pytest.mark.parametrize("case,verdict,code,reason", [
+    ("full", "FAIL", 1, None),  # pełny zapis wolnych klatek przekracza budżet
+    ("truncated", "INVALID", 2, "za krótki zapis"),
+    ("gapped", "INVALID", 2, "luka czasowa"),
+])
+def test_coverage_equal_sample_counts(tmp_path, case, verdict, code, reason):
+    d = make_coverage_run(tmp_path, case)
+    assert pm.main([str(d), "--class", "zalecany"]) == code
+    rep = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert rep["metrics"]["frames_window"] == 600
+    assert rep["verdict"] == verdict
+    if reason:
+        assert any(reason in item for item in rep["invalid_reasons"])
+    else:
+        assert not rep["invalid_reasons"]
+
+
+def test_coverage_missing_row_detected_even_in_short_gap(tmp_path):
+    d = make_run(tmp_path, steady(610, 16.667), warmup=0)
+    p = d / "frames.csv"
+    rows = p.read_text(encoding="utf-8").splitlines()
+    del rows[300]
+    p.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    rep = pm.evaluate(pm.load_run(d), pm.load_budget(BUDGET), "zalecany")
+    assert rep["verdict"] == "INVALID"
+    assert any("nieciągłe numery klatek" in reason for reason in rep["invalid_reasons"])
+
+
+@pytest.mark.parametrize("accounted,verdict", [(True, "FAIL"), (False, "INVALID")])
+def test_coverage_long_frame_vs_missing_samples(tmp_path, accounted, verdict):
+    run = pm.load_run(make_coverage_run(tmp_path, "gapped"))
+    if accounted:
+        run.frames[600]["frame_ms"] = (run.frames[600]["t_s"] - run.frames[599]["t_s"]) * 1000
+    rep = pm.evaluate(run, pm.load_budget(BUDGET), "zalecany")
+    assert rep["verdict"] == verdict
+
+
+@pytest.mark.parametrize("recorded_load,expected_valid", [(True, True), (False, False)])
+def test_coverage_scene_change_only_excuses_recorded_skip(tmp_path, recorded_load, expected_valid):
+    run = pm.load_run(make_coverage_run(tmp_path, "gapped"))
+    for frame in run.frames[600:]:
+        frame["scene"] += 1
+        frame["frame"] += 1
+    if recorded_load:
+        run.run["loads"][0]["firstFrameEnd_s"] = run.run["recording"]["windowStartRealtime_s"] + run.frames[600]["t_s"]
+    rep = pm.evaluate(run, pm.load_budget(BUDGET), "zalecany")
+    assert (not rep["invalid_reasons"]) is expected_valid
+
+
+def test_coverage_missing_start_and_rounded_end(tmp_path):
+    run = pm.load_run(make_coverage_run(tmp_path, "full"))
+    run.run["options"]["seconds"] = 90.00004
+    assert not pm.coverage_reasons(run, 5)
+    del run.frames[:320]
+    assert any("luka czasowa" in item for item in pm.coverage_reasons(run, 5))
+
+
+@pytest.mark.parametrize("duration", [None, "90", float("nan"), 5])
+def test_coverage_requires_declared_duration(tmp_path, duration):
+    run = pm.load_run(make_coverage_run(tmp_path, "full"))
+    run.run["options"]["seconds"] = duration
+    assert any("options.seconds" in reason for reason in pm.coverage_reasons(run, 5))
 
 
 def test_context_mismatch_invalid_unless_allowed(tmp_path):
