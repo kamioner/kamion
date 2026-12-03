@@ -1537,3 +1537,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Runner 22/22 i xUnit 338/338. Obejrzano dwa PNG offline. Telemetria 40 t potwierdza działanie hamowania silnikiem przy żądaniu pedału poniżej progu hamulca roboczego.
 - Następny krok: uruchomić aktualne bramki na bazowym Drivers.cs przez dotnet run -c Release --project tools/physics-runner/Runner -- --only reverse_grade6pct_comb --no-multi --out artifacts/codex-b071-reverse-s25/old-controller-new-checks
+
+- Krok 5. Bazowy Drivers.cs przy nowych bramkach: 40 t FAIL dla szczytu i okna od 8 s, pusty PASS. Przywrócono poprawkę i ponownie skompilowano runner z 0 błędów i 0 ostrzeżeń. CSV oraz PNG skopiowano do docelowego katalogu artifacts.
+- Następny krok po zakończeniu bieżącego pytest: Get-Content artifacts/codex-b071-reverse-s25/pytest.log -Tail 10
