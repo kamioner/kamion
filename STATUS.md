@@ -1647,3 +1647,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pełny przebieg scenariuszy physics-runner: 161/161, 999 kontroli, w tym B-077, B-071, B-074 i B-080.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b077c-merge-s25/sprawdz-csv.py` i zapis WYNIKI.md.
+
+- CSV porównano z pomiarami źródłowymi B-077/B-071/B-074/B-080. Wspólne porównywane wartości są identyczne. Krawężnik 27 cm przy 42 km/h i 40 t ponownie dał Δv 0,20917 m/s. Dowody i WYNIKI.md w artifacts/codex-b077c-merge-s25.
+- Obejrzano archiwalne plansze B-077 r2 High clear i overcast. Bieżące sprawdzenie objęło .NET i GIS. Odbiór integracji w Unity pozostaje po stronie lidera. Kafle do redo z B-077: brak.
+- Następny krok dla lidera: `git merge --no-ff codex-b077c-merge-s25`, potem pod slotem heavy `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter KerbStrikeParityTests`.
