@@ -1878,3 +1878,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
 - Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
+
+## codex-b168-s25 · rozpoznanie
+
+- Baza `0d7d0e871`. Przejrzano backlog, HANDOVER, raporty i testy. Istnieją próby zmiany presetu, północy oraz czasu pozostałego na trasie. Brak dowodu dla granicy 1/2 min i godziny przyjazdu po dłuższej jeździe.
+- Następny krok. `dotnet test tools/physics-runner/Tests/Tests.csproj --filter FullyQualifiedName~GameClockEtaTests` po dodaniu próby korzystającej z kodu zegara i formatowania ETA.
