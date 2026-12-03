@@ -24,6 +24,8 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
+import zipfile
 from dataclasses import replace
 from pathlib import Path
 
@@ -70,16 +72,19 @@ def find_manifest(prefix: str, suffix: str = "") -> str:
 
 
 def extract_from_zip(zpath: Path, member_substr: str, out_dir: Path) -> Path:
-    import zipfile
-    with zipfile.ZipFile(zpath) as zf:
-        name = next(n for n in zf.namelist() if member_substr in n)
-        dest = out_dir / Path(name).name
-        if not dest.exists():
-            out_dir.mkdir(parents=True, exist_ok=True)
-            import shutil
-            with atomic_output(dest) as tmp, zf.open(name) as src, tmp.open("wb") as stream:
-                shutil.copyfileobj(src, stream)
-    return dest
+    """Return the cached member for this exact ZIP, publishing only a complete extraction."""
+    with zpath.open("rb") as archive:
+        # Hash and extract through the same handle so a path replacement cannot mix versions.
+        digest = hashlib.file_digest(archive, "sha256").hexdigest()
+        archive.seek(0)
+        with zipfile.ZipFile(archive) as zf:
+            member = next(info for info in zf.infolist() if member_substr in info.filename)
+            dest = out_dir / f"{digest}-{member.header_offset}" / Path(member.filename).name
+            if not dest.is_file():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                with atomic_output(dest) as tmp, zf.open(member) as src, tmp.open("wb") as stream:
+                    shutil.copyfileobj(src, stream)
+            return dest
 
 
 # ---------------------------------------------------------------------------------------------

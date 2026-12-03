@@ -1933,3 +1933,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 3 FAIL, 1 PASS. Stary cache zwraca `version 1` po podmianie ZIP, używa pliku `legacy` i ukrywa błąd CRC przy ciepłym cache. Log w `artifacts/codex-b195-s25/przed.txt`.
 - Następny krok po zmianie klucza cache. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bdot_zip_cache.py`.
+
+## codex-b195-s25 · poprawka cache
+
+- Klucz to SHA-256 ZIP i offset wpisu. `atomic_output` publikuje plik po pełnej ekstrakcji. Regresja 4/4 PASS, log w `artifacts/codex-b195-s25/po.txt`.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
