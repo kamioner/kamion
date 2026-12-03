@@ -1936,5 +1936,10 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 ## codex-b202-s25 · kolekcja pytest
 
-- Kolekcja rzeczywistej suites GIS przez wgpy.cmd: unit 313, pełna 4263, not unit 3950. Porównanie list rozróżnia wielkość liter i potwierdza pełne pokrycie po podziale i 313 powtórzeń przed.
+- Kolekcja rzeczywistego zestawu GIS przez wgpy.cmd: unit 313, pełna 4263, not unit 3950. Porównanie list rozróżnia wielkość liter i potwierdza pełne pokrycie po podziale i 313 powtórzeń przed.
 - Następny krok. `Get-Content artifacts/codex-b202-s25/porownanie.txt` po próbie skipów, LFS i błędów oraz ukończeniu czterech bramek budżetowych.
+
+## codex-b202-s25 · odbiór selekcji i przypadków CI
+
+- Porównanie XML JUnit przeszło dla sukcesu, błędu unit, błędu drugiego kroku oraz wymaganego LFS pozostawionego jako wskaźnik. W obu wersjach skipy raw i opcjonalnego LFS są zgodne. Obejrzano oba diagramy PNG. Zaktualizowano oba wiersze backlogu.
+- Następny krok. `Get-Content artifacts/codex-b202-s25/pytest-budzety.txt -Tail 18` po zakończeniu biegu, a następnie publikacja WYNIKI.md.
