@@ -1848,3 +1848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kod, HANDOVER.md i raporty potwierdziły brak B-147 w bazie. ADR 0264 opisuje migrację przy odczycie, a bieżąca tabela nazw jest pusta. Próba wstrzykuje syntetyczną parę nazw oraz identyfikator wiązania.
 - Następny krok. `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~InputBindingMigrationTests`.
+
+## codex-b147-s25 · migracja pól JSON
+
+- W bazie 2/7 prób przeszły. Po zmianie 7/7 prób B-147 i 348/348 testów całego runnera .NET. Parser zmienia wyłącznie pasujące wartości `bindings[].action` i kopiuje pozostałe fragmenty JSON bez zmian.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
