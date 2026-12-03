@@ -464,6 +464,13 @@ Shader "Kamion/Truck Exterior"
                 }
                 half outerLens = 0;   // ADR 0181 r2: smooth outer lens (excluded from the gloss-trim env term below)
             #if defined(_KAMION_TRUCK_LAMPS)
+                // B-063: the moulded housing has a neutral material. Use its authored values even when
+                // the coarse atlas mip includes texels from an adjacent coloured optical surface.
+                if (i.uv2.y < -0.5)
+                {
+                    albedo = half3(0.025h, 0.025h, 0.027h);
+                    rough = 0.45h;
+                }
                 // ADR 0181: lens optics under the dirt film - gasket, pillow / flute / Fresnel relief, emitter cups, reflex cubes.
                 KamionLens lens = KamionLensEval(i.uv01.zw);
                 if (_LensDetail < 0.5) { lens.shade = 1; lens.slope = 0; lens.hdr = 1; lens.disp = 1; }

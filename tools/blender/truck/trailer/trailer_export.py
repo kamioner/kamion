@@ -228,7 +228,8 @@ def to_game_piece(o, gm):
         if style == "PLATE_FRAME" and p.normal.y >= -0.5:
             emit = 0
         for li in p.loop_indices:
-            me.uv_layers["Data"].data[li].uv = (emit, 1.0 if emit and grp != "REFLEX" else 0.0)
+            weight = -1.0 if mn == "lamp_body" else float(bool(emit) and grp != "REFLEX")
+            me.uv_layers["Data"].data[li].uv = (emit, weight)
             me.uv_layers["Decal"].data[li].uv = pack(me.vertices[me.loops[li].vertex_index].co, style) \
                 if pack and sl == "Lights" and A.lens_face(style, p.normal[thin]) \
                 and (style != "PLATE_FRAME" or emit) else (0.002, 0.002)
@@ -337,9 +338,7 @@ def unwrap_atlases(pieces):
         # lathe UVs of the wheel rim / tyre (cylindrical_atlas): they lay at the atlas origin under chassis islands
         # (red rims, review s23 P1). Margin: 4 px of the High atlas (the old 0.004 / 0.007 was never applied; at
         # 0.004 the thin islands - straps, nuts, rails - are mostly margin: Metal 308 -> 151 px/m).
-        # B-063: give contrasting tape, lenses and dark carriers two texels of padding at Low.
-        margin_px = 8 if slot in ("Trim", "Lights") else PACK_MARGIN_PX
-        margin = margin_px / ATLAS_RES[slot]
+        margin = PACK_MARGIN_PX / ATLAS_RES[slot]
         bpy.ops.uv.select_all(action="SELECT")
         bpy.ops.uv.pack_islands(rotate=True, margin_method="FRACTION", margin=margin, shape_method="CONCAVE")
         bpy.ops.object.mode_set(mode="OBJECT")
@@ -1292,11 +1291,19 @@ def main():
             c.objects.unlink(o)
         gcoll.objects.link(o)
     gm = game_materials()
+    holder = next(o for o in srcs if o.name == "plate_holder")
+    # Reserve the holder's original Trim chart so the adjacent tape keeps the existing atlas layout.
+    # Only the actual Lights holder participates in the bake and export.
+    trim_chart = copy_piece(holder, "plate_holder_trim_chart", gcoll)
     for o in srcs:
         to_game_piece(o, gm)
+    to_game_piece(trim_chart, gm)
     tri_pieces = sum(tris_of(o) for o in srcs)
     print(f"pieces: {len(srcs)}, tris {tri_pieces}")
-    unwrap_atlases(srcs)
+    atlas_pieces = list(srcs)
+    atlas_pieces.insert(srcs.index(holder), trim_chart)
+    unwrap_atlases(atlas_pieces)
+    bpy.data.objects.remove(trim_chart, do_unlink=True)
     A.fit_lens_atlas(srcs)
     if a.uv_only:
         uv_report(srcs)
@@ -1362,7 +1369,7 @@ def meta(tex, td, tri_pieces, meas):
             "name": "Kamion/TruckExterior (same contract as the tractor; Curtain is a second tinted slot)",
             "uv0 'Atlas'": "unique atlas UV per slot; the 6 wheels share the UVs of WHEEL_1L (right side mirrored)",
             "uv1 'Decal'": "unused (0.002, 0.002) - kept for layout parity with the tractor",
-            "uv2 'Data'": "x = light group id (light_groups), y = emissive mask (1 on lamp lenses)",
+            "uv2 'Data'": "x = light group id (light_groups), y = emissive mask (1 on lamp lenses, -1 on moulded lamp housings)",
             "color 'Col'": "white",
             "textures": "T_Trl_<Slot>_C (RGB albedo sRGB, A roughness), _N (tangent normal, OpenGL +Y), _M (R AO, G "
                         "dirt mask at full strength, B metallic; Paint/Curtain: B = tint mask)",
