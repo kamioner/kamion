@@ -1,5 +1,16 @@
 # ADR 0100: Węzły r3 — P-21 jako analityczne czworokąty, nawierzchnie autorskie, oznakowanie Putry N / MA-010 / rozdział wsch.
 
+## Decyzja właściciela 2026-12-03 · B-002, wariant A
+
+Załącznik nr 2 do Dz.U. 2019 poz. 2311, pkt 5.2.7.1, określa szerokość pasa i odstęp mierzone prostopadle do
+liniowania. P-21a (do 70 km/h włącznie) ma 0,24 / 0,39 m, a P-21b powyżej 70 km/h ma 0,60 / 0,98 m.
+Obie pary zastępują wspólne 0,50 / 1,00 m. Obramowanie P-7b ma domyślnie 0,24 m.
+
+Autorskie pola miejskie bez jawnego wariantu przyjmują P-21a jako regułę dla obecnych danych. Pole
+`p21_variant` pozwala wybrać P-21b w danych autorskich. Istniejące wymiary wpisane jawnie z ortofoto mają
+pierwszeństwo. Kliny przy A/S z ADR 0293 biorą wariant z limitu jezdni głównej. Brak limitu źródłowego na A/S
+oznacza P-21b. Test sprawdza szerokość, odstęp i obramowanie na geometrii obu wariantów.
+
 Status: przyjęty (world-builder, junctions-r3), 2026-11-11. Wynika z `docs/reports/visual/REVIEW-2026-11-11-s10-0095.md`
 („Lista poprawek na węzły r3”). Powiązane: ADR 0077, 0086 (kontrakt `_Tint` — nietknięty), 0093, 0095. Dowody:
 `artifacts/junctions-r3/` (REPORT.md, zones*/ = ortofoto | ortofoto + kwadraty P-21, trace/ = wycinki z siatką 1 m,

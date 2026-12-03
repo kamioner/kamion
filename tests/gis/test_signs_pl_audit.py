@@ -63,7 +63,6 @@ COLOUR_FIELDS = {
 # Tabela 5.1 str. 173 (diamond: bok 0,60 => przekątna 0,60*sqrt(2), konwencja siatki); octagon 0,80/cos(pi/8) —
 # pkt 3.1.1 str. 91 + Tabela 3.1 str. 92.)
 KNOWN_DEVIATIONS = {
-    "GREEN": "xy (0,257; 0,445) poza polem 'zielona' Tabeli 1.3 (str. 6); in-gamut część pola to klin przy narożniku — UNVERIFIED jako wartość nominalna",
     "font": "DejaVu Sans Bold zamiast wzorów liter pkt 1.4.3 [ZNAKI-Z1] — schematyczny stand-in, UNVERIFIED",
 }
 
@@ -147,6 +146,12 @@ def test_palette_colour_vs_table_1_3(name):
         assert _dist_to_poly(xy, poly) < 0.05, (name, xy)
         return
     raise AssertionError(f"{name} xy={xy} poza polem '{field_name}' Tabeli 1.3 (str. 6)")
+
+
+def test_green_matches_owner_decision_and_generated_board():
+    assert SG.GREEN == (0, 120, 90)
+    face, _, _ = SG.direction_board(["Augustów"], ["8"], green=True)
+    assert np.any(np.all(np.asarray(face) == (0, 120, 90, 255), axis=2))
 
 
 def test_face_codes_map_to_regulated_shapes():

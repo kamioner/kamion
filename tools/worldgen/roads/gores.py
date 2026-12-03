@@ -46,9 +46,6 @@ GORE_MIN_ISLAND_M2 = 5.0       # WORKING_VALUE: smaller enclosed islands are pai
 GORE_SLIVER_MIN_M2 = 1.5       # ignore numerical crumbs
 GORE_SLIVER_MAX_LEN_M = 60.0   # WORKING_VALUE: a longer uniformly narrow strip is a median, keep it
 GORE_HATCH_MIN_M2 = 12.0       # WORKING_VALUE: smaller merge tips carry no paint (two edge lines meet)
-P21_STRIPE_W_M = 0.5           # WORKING_VALUE: P-21 oblique stripe width / gap read off the 0.08 m orthophoto
-P21_STRIPE_GAP_M = 1.0
-P21_EDGE_INSET_M = 0.35        # border line this far inside the gore outline
 GORE_MAX_SLOPE = 0.10          # fill edges steeper than this (+ GORE_MAX_STEP_M) = carriageways at different heights
 GORE_MAX_STEP_M = 0.15         # (ramp wall, viaduct abutment): no fill. WORKING_VALUE
 GORE_MAX_STEP_AUTHORED_M = 0.35  # authored paved_gore (orthophoto says continuous): tolerate patch height mismatch
@@ -70,6 +67,7 @@ class Gore:
     built: bool = False
     note: str = ""
     hatch: bool = False           # painted exclusion zone P-21 (paint only, no kerb, no collision obstacle)
+    p21_variant: str = "P-21b"    # default for the A/S through carriageway (ADR 0293)
 
 
 @dataclass
@@ -217,9 +215,8 @@ class _ChainSurface:
                 best = (d, float(c.crossfall_z(s, float(np.clip(lat, -hw, hw)))))
         return None if best is None or best[0] > 9.0 else best[1]
 
-    def same_direction(self, pg, express=False):
-        """True when the two carriageways nearest to the gap are one-way and run the same way. express=True: and one
-        of them is the through carriageway of a motorway / expressway (standards.is_express_main, ADR 0293)."""
+    def parallel_sections(self, pg):
+        """Sections nearest the gap if both are one-way and run in the same direction, else an empty tuple."""
         p = np.array(pg.representative_point().coords[0])
         near = []
         for k in self.tree.query(Point(*p).buffer(20.0)):
@@ -232,13 +229,20 @@ class _ChainSurface:
                 continue
             i = int(c.idx(s))
             near.append((d, int(c.dirn[i]), c.line.t[i] * float(c.dirn[i]), bool(c.roundabout),
-                         bool(self.secs) and S.is_express_main(c.section(s, self.secs))))
+                         c.section(s, self.secs) if self.secs else None))
         near.sort(key=lambda x: x[0])
         if len(near) < 2:
-            return False
-        (_, d0, t0, r0, x0), (_, d1, t1, r1, x1) = near[:2]
+            return ()
+        (_, d0, t0, r0, sec0), (_, d1, t1, r1, sec1) = near[:2]
         same = d0 != 0 and d1 != 0 and not r0 and not r1 and float(np.dot(t0, t1)) > 0.7
-        return same and (x0 or x1) if express else same
+        return (sec0, sec1) if same else ()
+
+
+def _express_p21_variant(sec):
+    """A signed limit on the A/S mainline can require narrow hatching."""
+    if sec.maxspeed and sec.maxspeed_src != "default" and sec.maxspeed <= 70:
+        return "P-21a"
+    return "P-21b"
 
 
 EXPRESS_CHUNK_M = 12.0      # ADR 0293: express strips are checked / built in pieces this long (WORKING_VALUE)
@@ -327,16 +331,18 @@ def plan(net, juncs, overrides, origin) -> GorePlan:
         # ADR 0293 (B): beside the through carriageway of a motorway / expressway the strip between the carriageways
         # is a painted wedge / strip (P-21 on asphalt, no kerb) at any length: S8 x Szosa Knyszynska (dk65-01) had a
         # 200 m raised kerb strip between the S8 and its deceleration lane. The city rule below stays (ADR 0093).
-        if surf.same_direction(pg, express=True):
+        parallel = surf.parallel_sections(pg)
+        main = next((sec for sec in parallel if sec is not None and S.is_express_main(sec)), None)
+        if main is not None:
             # in pieces: a piece whose carriageways disagree in height (a lane end held at its NMT node height)
             # keeps its kerbs, the rest of the strip is still painted
             for piece in _chunks(pg, EXPRESS_CHUNK_M):
                 if piece.area >= GORE_SLIVER_MIN_M2:
-                    cand.append(Gore(piece, "express", hatch=True))
+                    cand.append(Gore(piece, "express", hatch=True, p21_variant=_express_p21_variant(main)))
             continue
         if _length(pg) > GORE_MERGE_MAX_LEN_M:
             continue
-        if surf.same_direction(pg):
+        if parallel:
             # owner reference 2026-11-10 (docs/refs/owner-aerials-2026-11-10.md) + orthophoto (s 1440): the surface
             # in front of a channelising island nose is a painted P-21 exclusion zone across the whole nose width
             # ADR 0093: no paint from this rule. The P-21 ladders it used to draw (>= GORE_HATCH_MIN_M2) did not match
@@ -392,7 +398,8 @@ def plan(net, juncs, overrides, origin) -> GorePlan:
                                     "area_m2": round(part.area, 1), "reason": "carriageways at different heights",
                                     "step_m": round(_worst_step(V, Z, T), 2)})
                 continue
-            gp.gores.append(Gore(part, g.why, mat=g.mat, area=float(part.area), hatch=g.hatch))
+            gp.gores.append(Gore(part, g.why, mat=g.mat, area=float(part.area), hatch=g.hatch,
+                                 p21_variant=g.p21_variant))
             taken = part if taken is None else taken.union(part)
     for o in overrides:
         if o.get("kind") != "traffic_island":
@@ -830,18 +837,22 @@ def p21_zones(gp: GorePlan) -> list:
     No border ring: the edge lines (P-7a) of the two carriageways bound the strip; stripes at the p21_hatch angle to
     the long side of the strip (traffic direction)."""
     out = []
-    polys = [g.poly for g in gp.gores if g.hatch and g.built]
-    if not polys:
-        return out
+    by_variant = {}
+    for g in gp.gores:
+        if g.hatch and g.built:
+            by_variant.setdefault(g.p21_variant, []).append(g.poly)
     # the built pieces of one strip are painted as one zone (one stripe phase across the piece joints)
     # (plan() leaves 0.05 m between the pieces of one strip: taken.buffer(0.05))
-    for pg in _parts(shapely.union_all([p.buffer(0.08, join_style="mitre") for p in polys]).buffer(-0.08, join_style="mitre")):
-        pg = Polygon(pg.exterior).simplify(0.05)
-        if pg.geom_type != "Polygon" or not pg.is_valid or pg.area < 1.0:
-            continue
-        cx, cy = pg.centroid.coords[0]
-        out.append({"id": f"gore-express@{cx:.0f},{cy:.0f}", "kind": "painted_zone", "border": False,
-                    "polygon_en": [[round(float(x), 3), round(float(y), 3)] for x, y in np.asarray(pg.exterior.coords)[:-1]]})
+    for variant, polys in by_variant.items():
+        joined = shapely.union_all([p.buffer(0.08, join_style="mitre") for p in polys])
+        for pg in _parts(joined.buffer(-0.08, join_style="mitre")):
+            pg = Polygon(pg.exterior).simplify(0.05)
+            if pg.geom_type != "Polygon" or not pg.is_valid or pg.area < 1.0:
+                continue
+            cx, cy = pg.centroid.coords[0]
+            out.append({"id": f"gore-express@{cx:.0f},{cy:.0f}", "kind": "painted_zone", "border": False,
+                        "p21_variant": variant,
+                        "polygon_en": [[round(float(x), 3), round(float(y), 3)] for x, y in np.asarray(pg.exterior.coords)[:-1]]})
     return out
 
 

@@ -103,7 +103,28 @@ def test_p21_zones_merge_the_pieces_of_one_strip():
     gp.gores.append(GO.Gore(Polygon([(0, 50), (10, 50), (10, 52), (0, 52)]), "merge", built=True))
     z = GO.p21_zones(gp)
     assert len(z) == 1 and z[0]["kind"] == "painted_zone" and z[0]["border"] is False
+    assert z[0]["p21_variant"] == "P-21b"
     assert abs(Polygon(z[0]["polygon_en"]).area - 120.0) < 0.5
+
+
+@pytest.mark.parametrize(("speed", "source", "expected"), [
+    (50, "default", "P-21b"),
+    (None, None, "P-21b"),
+    (70, "osm", "P-21a"),
+    (80, "osm", "P-21b"),
+])
+def test_express_p21_variant_respects_mainline_limit(speed, source, expected):
+    assert GO._express_p21_variant(SimpleNamespace(maxspeed=speed, maxspeed_src=source)) == expected
+
+
+def test_p21_zones_keep_different_variants():
+    gp = GO.GorePlan(gores=[
+        GO.Gore(Polygon([(0, 0), (12, 0), (12, 2), (0, 2)]), "express",
+                hatch=True, built=True, p21_variant="P-21a"),
+        GO.Gore(Polygon([(12.05, 0), (24, 0), (24, 2), (12.05, 2)]), "express",
+                hatch=True, built=True),
+    ])
+    assert [z["p21_variant"] for z in GO.p21_zones(gp)] == ["P-21a", "P-21b"]
 
 
 def _qa(region, name):
