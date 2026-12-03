@@ -1670,3 +1670,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano uruchomienie fazy hamowania `StraightRunPilot` z jazdy ustalonej oraz odczyt rzeczywistych nastaw DrivingLab w runnerze. Dotychczasowy start 0–80–0 zachowany. `StraightRunTests`: 6/6 PASS.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tests/physics/b079_grip.py artifacts/codex-b079-grip-s25` po dodaniu skryptu dowodowego.
+
+- Wygenerowano 33 przebiegi i 140 kontroli runnera (PASS). Obejrzano cztery PNG offline. Dla 40 t na mokrym oba sterowania dały 82,00 m bez ABS i 56,83 m z ABS.
+- Następny krok: `dotnet test -c Release tools/physics-runner/PhysicsRunner.sln` i zapis tabeli źródeł oraz instrukcji odbioru Unity w raporcie.
