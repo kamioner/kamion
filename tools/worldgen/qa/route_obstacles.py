@@ -37,7 +37,8 @@ ENVELOPE_FLOOR_M = 0.35    # over the kerb heights (0.13-0.2 m): a kerb under a 
 ENVELOPE_TOP_M = 3.8       # under the 4.0 m body; overhead structures above it (gantries, decks, soffits) are not hits
 SURFACE_MATS = ("collision_asphalt", "collision_paving", "collision_grass", "collision_gravel")
 VISUAL_NODES = ("furniture", "bridge", "buildings", "plots")
-VISUAL_SKIP = ("road_asphalt", "shoulder_gravel", "sidewalk_paving", "verge_grass", "bridge_soffit")
+VISUAL_SKIP = ("road_asphalt", "shoulder_gravel", "sidewalk_paving", "verge_grass",
+               "bridge_soffit", "bridge_soffit_putry")
 
 
 def read_glb(path, nodes=None):

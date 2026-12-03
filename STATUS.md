@@ -1584,3 +1584,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-027: 255 testów zaliczonych, 1 pominięty, cztery bramki budżetowe zielone. Izolowany eksport D-19 potwierdził oba materiały i 64/32 tris; raport, CSV i obejrzane PNG przekazano w artifacts/codex-b027-signs-s25.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b027-signs-s25`, potem redo bialystok-industrial-c i kontrola PC High clear/overcast według WYNIKI.md.
+
+## B-022 · rabata i spód wiaduktu
+
+- Audyt: rabaty Bieżeństwa (w tym EC1) mają już profil krzewów z `agy-berberis-p1-s25` i skorygowany materiał z `877103cb3`. Putry nadal używa `bridge_soffit` bez `ground_bounce`. ADR 0144 stosuje odbicie od gruntu na wiadukcie Bieżeństwa.
+- Następny krok: `rg -n 'bridge_soffit|ground_bounce' tools/worldgen game/Assets/_Project/World/Import/RegionImporter.cs` i wdrożyć odbicie tylko na spodzie przy Putry.
+
+- Wdrożenie: autorski wybór `bridge_soffit_putry` w danych Putry. Istniejący beton dostaje odbicie od gruntu z ADR 0144. Regresja porównuje każdą siatkę przed i po oraz sprawdza odziedziczone parametry materiału.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_viaduct_underdeck.py tests/gis/test_b022_signs.py tests/gis/test_putry_b021.py tests/gis/test_streetscape_r6.py`.
+
+- Kontrola użyć materiału: dodano wariant Putry do dwóch istniejących list pomijania spodu w audycie obwiedni i generatorze ścian terenu. Próba z dwoma specyfikacjami pomostów potwierdziła 4104/1448 trójkątów widoku/kolizji w obu wariantach.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-b022b-viaduct-s25/render_offline.py`.
+
+- Odbiór offline: 109 testów GIS, w tym cztery bramki budżetowe, farba B-021, uchwyty B-022 i berberys. Ponowna próba klasyfikacji: 18/18. Obejrzano Blender clear/overcast przed i po oraz archiwalne plansze rabaty. Niezależny visual-critic: PASS offline. Mediana luminancji spodu w próbce sRGB 8 bit: clear 9,43 → 29,36, overcast 10,43 → 34,57.
+- Następny krok dla lidera: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b022b-viaduct-s25/kontrola-lidera.ps1 -Stage Before`, potem po fali 20 `git merge --no-ff codex-b022b-viaduct-s25` i ten sam skrypt z `-Stage After`. Redo: `bialystok-industrial-c` (części Putry w `1_3`, `1_4`, `2_3`, `2_4`). WYNIKI.md w katalogu dowodów zadania.

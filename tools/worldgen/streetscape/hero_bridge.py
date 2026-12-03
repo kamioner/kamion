@@ -547,10 +547,10 @@ def _pipe(buf, a, b, radius, src):
 
 
 def _apply_underdeck(w, hero, instances=None):
-    """DK8 Putry: chunk-batched structure, reusing existing material identities.
+    """DK8 Putry: chunk-batched structure with an authored soffit material.
 
     Girder bottom stays at the old 1.20 m deck envelope. Reuse the two original
-    concrete materials and yellow pier paint documented by the CC0 photograph.
+    concrete textures and yellow pier paint documented by the CC0 photograph.
     All structural details without drawings are WORKING_VALUE (ADR 0105).
     """
     spec, c = hero["spec"], hero["chains"][0]
@@ -568,6 +568,7 @@ def _apply_underdeck(w, hero, instances=None):
     before = sum(len(p.T) for p in buf.parts if p.layer == "bridge")
     removed = sum(len(p.T) for p in buf.parts if p.src == c.id + ":soffit")
     buf.parts = [p for p in buf.parts if p.src != c.id + ":soffit"]
+    first_underdeck_part = len(buf.parts)
     dk = spec["decks"][0]
     sts = dk["stations"]
 
@@ -702,6 +703,10 @@ def _apply_underdeck(w, hero, instances=None):
             for x, y, z, tread in steps:
                 M.box(buf, "bridge", "bridge_concrete", [x, y], t, prm["stairs_tread_m"] / 2,
                       prm["stairs_width_m"] / 2, z - .25, tread, src + ":stairs")
+    soffit_material = hero["override"].get("soffit_material", "bridge_soffit")
+    for part in buf.parts[first_underdeck_part:]:
+        if part.mat == "bridge_soffit":
+            part.mat = soffit_material
     after = sum(len(p.T) for p in buf.parts if p.layer == "bridge")
     vegetation = 0
     # Reuse a Fab prototype already present in this region, never generate a
@@ -717,7 +722,9 @@ def _apply_underdeck(w, hero, instances=None):
         "removed_soffit_tris": removed, "added_net_tris": after - before,
         "pier_lines": len(dk["piers"]), "structure": "WORKING_VALUE",
         "deck_before_sha256": original_deck, "deck_after_sha256": deck_hash(),
-        "deck_barriers_unchanged": original_deck == deck_hash(), "new_materials": [], "vegetation_added": vegetation})
+        "deck_barriers_unchanged": original_deck == deck_hash(), "soffit_material": soffit_material,
+        "new_materials": [soffit_material] if soffit_material != "bridge_soffit" else [],
+        "vegetation_added": vegetation})
 
 
 def apply(w, heroes, instances: list, log=lambda *a: None) -> dict:
