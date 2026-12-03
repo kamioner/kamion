@@ -1936,3 +1936,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wspólny cache SHA-256 w `inputs`, porównanie każdego przypięcia i ponowne haszowanie po zmianie metadanych pliku. Pomiar 6 → 5 otwarć i 12 032 → 7 936 B. Konflikty odrzucone, SHA-256 indeksów zgodne 3/3. Obejrzano oba wykresy PNG i uzupełniono dwa wiersze backlogu.
 - Następny krok. Sprawdzić wynik pytest w `Get-Content artifacts/codex-b199-s25/po.txt -Tail 10`, przygotować WYNIKI.md i skopiować dowody do wspólnego katalogu artefaktów.
+
+## codex-b199-s25 · przekazanie
+
+- Pytest 92/92, w tym 77/77 z czterech plików budżetowych. WYNIKI.md i dowody w `artifacts/codex-b199-s25/`. Kafle do odświeżenia z powodu B-199: brak. Kontrola Unity opisana dla lidera po publikacji #12.
+- Następny krok lidera po #12. `git diff e02541328..codex-b199-s25 -- tools/worldgen tests/gis/test_wave_preflight.py docs/owner/BACKLOG-S21.md STATUS.md`.
