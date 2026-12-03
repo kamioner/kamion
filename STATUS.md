@@ -1953,3 +1953,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `d58acb6d8`. Przejrzano zasady, plan i odbiór #12, HANDOVER, backlog 1–9 oraz raporty paczki, HUD, audio i przewozów. Próba syntetyczna pakowania oraz wcześniejsza poprawka minimapy mają własne dowody. Pomiar #11 ma osobną klasyfikację informacyjną.
 - Następny krok. `rg -n 'Active|Muted|Clear|Complete|Arriv|Warmup|Player-prev' game/Assets/_Project/UI/Navigation game/Assets/_Project/Core/Navigation scripts/collect-logs.ps1 tools/pcperf/pc_metrics.py` i sprawdzenie nowych przypadków przed wpisaniem kolejki.
+
+## codex-backlog-r10-s25 · kolejka
+
+- Dodano B-214–B-233 i TOP-20 z warunkami offline. Rozdzielono pierwszą jazdę, dostępność przewozu i sygnały diagnostyczne. Działanie playera #12 pozostaje `UNVERIFIED`.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a po nim kontrola numeracji i PNG HUD.
