@@ -1893,3 +1893,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zapis kieruje uszkodzony plik główny do `.bad`, a backup obraca wyłącznie z poprawnego pliku głównego. .NET 33/33. Po obu awariach odczyt odzyskał 75 FPS i schemat 9, kopia była identyczna bajtowo, a ponowienie zapisało 120 FPS.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b163-s25 · przekazanie
+
+- GIS 77/77 w 109,31 s, .NET 33/33. Obejrzano oba PNG z próby offline i sprawdzono SHA-256 siedmiu skopiowanych dowodów. Raport `artifacts/codex-b163-s25/WYNIKI.md` zawiera kontrolę Unity do wykonania przez lidera. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b163-s25`, następnie `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.PcSettingsTests` pod slotem `heavy`.
