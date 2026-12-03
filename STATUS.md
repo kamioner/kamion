@@ -1573,3 +1573,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: wdrożyć buforowane formatowanie i uruchomić `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 after Player`.
 - Wdrożono formatowanie w buforze dla telemetrii, sprzęgania i nakładki F3. Testy obejmują limit alokacji, treść etykiet i puste dane F3. W próbie offline 476 porównań formatów oraz tekst całego panelu zgadzają się przed i po.
 - Następny krok: `pwsh artifacts/codex-b098-hudalloc-s25/verify.ps1 after Player`, potem `Profile`, `Visual` i `Budgets`.
+- Odbiór Win64 Development 4/4 i budżety GIS 76/76. Stały odczyt 1860 → 0 B, zmienny 2996 → 1136 B na odświeżenie. Klatki pomiędzy odświeżeniami osiągnęły 0 B w obu wersjach. Obejrzano cztery kadry PC High i parę offline. Cofnięto uboczne zapisy Unity w ustawieniach.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b098-hudalloc-s25`. Kafle do redo: brak. Dowody i WYNIKI.md w `artifacts/codex-b098-hudalloc-s25/`.
