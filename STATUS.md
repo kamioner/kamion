@@ -1735,3 +1735,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt wejściowy na 4bcdeaf8d: ADR 0246 ma 42 pozy, lecz nie zawiera identyfikatorów siedmiu kadrów KartaView wymienionych w B-007. B-032 dotyczy osobnych póz Mapillary. Lokalny eksport C pozwala sprawdzić geometrię bez Unity.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b007-cams-s25/inventory.py`.
+
+- Zestawiono wszystkie siedem zdjęć i odczytano ich kotwice geometryczne. Pokrycie danych C: 003, 007, 010, 027. Kadry 018, 019 i 020 są także poza pozostałymi wersjonowanymi regionami Białegostoku. P1B-010 jest na górnym pomoście Andersa, poza pozami B-032. W KartaView brak użytecznej wysokości zdjęcia i FOV.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b007-cams-s25/calibrate.py`.
