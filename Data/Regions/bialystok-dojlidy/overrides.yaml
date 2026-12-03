@@ -533,7 +533,7 @@ overrides:
     target: {building: "override:kuronia3-office-block"}
     reason: >-
       P11-001 (Rakoon, Commons CC0) shows horizontal cassette joints, two short window bands on the west end
-      and the dark stair glazing beside the south corner. B-043 uses the 1600 px repository copy to estimate
+      and the dark stair glazing beside the south corner. B-043 uses the 1280 px repository copy to estimate
       the visible positions. The south wall keeps three ribbon rows. The north and east elevations are UNVERIFIED.
     confidence: medium
     verify: straight-on west photo for exact joinery; north and east walls
@@ -557,11 +557,13 @@ overrides:
             glass_lod1: hall_flashing
             frame: {material: plaster_accent_grey, width_m: 0.09}
             glazing:
-              - {span: [0.11, 0.71], z: [7.6, 8.7], pitch_m: 1.65}
-              - {span: [0.11, 0.71], z: [12.0, 13.1], pitch_m: 1.65}
-              - {span: [0.85, 0.98], margin_m: 0.23, z: [2.4, 4.1], pitch_m: 1.6}
-              - {span: [0.85, 0.98], margin_m: 0.23, z: [5.0, 6.7], pitch_m: 1.6}
-              - {span: [0.85, 0.98], margin_m: 0.23, z: [9.5, 11.2], pitch_m: 1.6}
+              - {span: [0.11, 0.71], z: [7.25, 8.35], pitch_m: 1.9}
+              - {span: [0.11, 0.71], z: [11.9, 13.15], pitch_m: 1.9}
+              - {span: [0.85, 0.98], margin_m: 0.23, z: [3.7, 4.7], pitch_m: 1.6}
+              - {span: [0.85, 0.98], margin_m: 0.23, z: [6.15, 7.25], pitch_m: 1.6}
+              - {span: [0.85, 0.98], margin_m: 0.23, z: [9.55, 10.65], pitch_m: 1.6}
+              - {span: [0.85, 0.98], margin_m: 0.23, z: [10.72, 11.88], pitch_m: 1.6}
+              - {span: [0.85, 0.98], margin_m: 0.23, z: [11.95, 13.2], pitch_m: 1.6}
             accents:
               - {span: [0.85, 0.98], z: [1.0, 15.4], material: plaster_accent_grey}
         - {facing: [N, NE, E, SE, S, SW, W, NW], min_len_m: 20.0, windows: ribbon, sill_m: 2.6, head_m: 4.1,

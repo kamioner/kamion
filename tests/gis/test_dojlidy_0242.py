@@ -167,17 +167,17 @@ def test_kuronia3_west_glazing_is_emitted_on_both_lods():
             west.append((start, normal, FR.openings(rule["glazed_frontage"], normal, length, 154.0, 169.4)))
     assert len(west) == 1
     start, normal, openings = west[0]
-    assert len(openings) == 5
+    assert len(openings) == 7
 
     layers = (
-        ("buildings", "showroom_glass", -FR.GLASS_DEPTH, 5),
+        ("buildings", "showroom_glass", -FR.GLASS_DEPTH, 7),
         ("buildings_low", "hall_flashing", FR.LOD1_PANE_PROUD_M + 0.01, 13),
     )
     for layer, material, offset, expected in layers:
         triangles = parts[layer, material]
         on_facade = np.all(np.isclose((triangles[:, :, :2] - start) @ normal, offset), axis=1)
         assert on_facade.sum() == 2 * expected
-        # All five authored bands have glazing at their mid-height in both meshes.
+        # All authored openings have glazing at their mid-height in both meshes.
         glazing = triangles[on_facade, :, 2]
         for _, _, bottom, top, *_ in openings:
             middle = (bottom + top) / 2

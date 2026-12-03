@@ -1456,3 +1456,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 
 - Krok 2. Zapisano zachodni szczyt jako regułę per elewacja z dwiema wstęgami, trzema polami szybu i płaskimi podziałami w LOD1. Pomiar izolowanej bryły: 1123 → 963 oraz 163 → 153 trójkątów. Kadr kontrolny kuronia3_west w danych autorskich.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/typology_budget.py --region bialystok-dojlidy --baseline artifacts/codex-b043-k3-s25/budget-before.json --out artifacts/codex-b043-k3-s25/budget-after.json
+
+- Krok 3. Zbliżenie P11-001 pozwoliło skorygować pasma do czterech pól i odtworzyć podział w górze klatki. Ostateczna izolowana siatka: LOD0 1123 → 999, LOD1 163 → 157. Podpis K3 uaktualniono bez zmiany limitów ADR 0238.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojlidy_0242.py tests/gis/test_dojbld_0185.py
