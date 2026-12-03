@@ -1531,3 +1531,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano dwa jawne rzędy na C i na Maczka. Pozycje bazują na lokalnych ortofotomapach 0,25 m, a wyłączenia reguły dotyczą wskazanych jezdni głównych.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b094-lamps-s25/qa.py` — przepuścić dane przez etap lamp_rows na kopii instancji w pamięci, sprawdzić obrys jezdni i przygotować offline QA.
+
+- Pytest zakończył się wynikiem 82/82. Odtworzenie etapu lamp na powierzchniach z GLB wykryło przesunięcie zachodniej stopy Maczka na jezdnię. Punkt autorski przesunięto w głąb pasa dzielącego na podstawie pomiaru podparcia.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b094-lamps-s25/qa.py`, potem `blender -b --factory-startup --threads 12 --python-exit-code 1 --python artifacts/codex-b094-lamps-s25/render.py`.
