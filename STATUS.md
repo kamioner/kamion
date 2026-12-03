@@ -1893,3 +1893,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Backlog 173 → 193, wcześniejsze wiersze identyczne 173/173. Próba źródłowego `WiperDrive` potwierdza zależność fazy Fast od kroków. Po 12 s fazy 0,78125 i 0,859375 przy 13 parkowaniach w obu próbach. Raport i dowody w `artifacts/codex-backlog-r8-s25/`. Kafle do odświeżenia po audycie: brak.
 - Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-backlog-r8-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Plan odbioru Win64 i VQA High clear/overcast w `WYNIKI.md`.
+
+## codex-b178-s25 · rozpoznanie
+
+- ADR 0003/0235, kod i historia wskazują próbę jednego szwu oraz PlayMode DK65-03 → DK65-04. W HANDOVER i raportach nie znaleziono dowodu powtarzanych pętli na nierównych kotwicach.
+- Następny krok. `dotnet test tools/spawn-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~FloatingOriginLoopTests` po dodaniu próby źródłowej.
+
+## codex-b178-s25 · próba .NET
+
+- Dodano dwa przypadki po 10 000 pętli na kodzie źródłowym gry. Spawn-runner 53/53. Dane syntetyczne ujawniły dryf cache trasy i pozy 1220,718 mm przy kotwicach ułamkowych, a kafel dołączony przy B osiągnął najwyżej 0,047363 mm błędu.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b178-s25 · przekazanie
+
+- GIS 77/77. Uzupełniono oba wiersze B-178. WYNIKI.md i obejrzane wykresy PNG przed/po są w `artifacts/codex-b178-s25/`. Graf ma 81 całkowitych kotwic poziomych. Kafle do odświeżenia z powodu B-178: brak.
+- Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b178-s25` i kontrola istniejącego szwu. `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.WorldStreamingPlayModeTests.Dk65_03_To_04_RouteAutopilot_LoadsTheNeighbourAdditively`.
