@@ -1843,3 +1843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG przed i po. Poprawna próbka z niedostępnymi licznikami nadal ma 666 klatek po rozgrzewce, p50/p95/p99 po 15 ms oraz `INCOMPLETE` z kodem 0. Dowody i raport są w `artifacts/codex-b148-s25/`. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b148-s25`. Kontrolny pomiar High/60 na playerze Windows opisano w WYNIKI.md.
+
+## codex-b144-s25 · rozpoznanie
+
+- B-144 nadal otwarte. Audyt poziomów wskazuje dwa syntetyczne WAV, korekta true peak zachowała ich SHA-256, a HANDOVER opisuje osobno wzmocnienie i import. Lokalnie oba WAV mają po 192 044 bajty.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b144-s25/proba.py` po zapisaniu próby porównującej WAV z generatorem.
