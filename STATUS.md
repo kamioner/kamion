@@ -1556,3 +1556,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe GIS uruchomione przez `wgpy.cmd`: 76/76. Unity pobrało pakiety w świeżym worktree i rozpoczęło import.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b068-drivinglab-s25/compare.py` po zapisaniu migawek `baseline-1` i `baseline-2`.
+
+- Dwie bazowe generacje Win64 zmieniły 4 z 80 plików. Wymienione fileID: scena 2030/2035, kontener siatek 142/143, ciągnik 202/465, naczepa 163/389. `HillRampCollider.asset` zachował identyfikator.
+- Następny krok: zastosować zmiany generatora i wykonać `pwsh artifacts/codex-b068-drivinglab-s25/run-fixed.ps1 -Visual -Tests`.
