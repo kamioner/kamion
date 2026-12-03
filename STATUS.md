@@ -1963,3 +1963,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Budżety GIS 77/77. Zachowano 213 wierszy, dodano 20 unikalnych ID i odpowiadających zleceń. Katalog ma 13 deklaracji i 0 zatwierdzonych pomiarów. Próba walidatora PC przepuszcza wstępną kontrolę ważności przy uciętej próbie i luce 74,917 s. Obejrzano archiwalne PNG High clear i overcast, opisano kontrolę playera i Unity w WYNIKI.md.
 - Następny krok lidera po publikacji #12. `git diff d58acb6d8..codex-backlog-r10-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Kafle do odświeżenia po tym audycie: brak.
+
+## codex-b231-s25
+- Krok 1. Przeczytano zasady, backlog i ADR 0302. Na `50d38a12b` kod nadal pomija dystans i ETA w kluczu pełnej mapy. Raporty i HANDOVER nie potwierdzają odbioru B-231.
+- Następny krok: `git diff -- game/Assets/_Project/UI/Navigation tools/nav-runner` po poprawce i dodaniu prób offline.
