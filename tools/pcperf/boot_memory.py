@@ -87,7 +87,7 @@ def main():
         levels_by_metric = analyze(args.process_csv, args.events_csv)
     except (OSError, KeyError, TypeError, ValueError) as error:
         parser.exit(2, f"{error}\n")
-    print(f"Próg WORKING_VALUE: {THRESHOLD_MIB} MiB")
+    print(f"Limit WORKING_VALUE: {THRESHOLD_MIB} MiB")
     print("Licznik | Boot 0 | Boot 1 | Boot 2 | Boot 3 | Zmiana 0-1 | Zmiana 1-2 | Zmiana 2-3 | Wzorzec")
     for key, levels in levels_by_metric.items():
         deltas = [

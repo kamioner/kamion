@@ -1978,3 +1978,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Analiza obu CSV przeszła przy przekierowaniu do pliku na Windows po użyciu znaków zgodnych z CP1250 w tabeli CLI. Obejrzano oba wykresy PNG. Składnia skryptu PowerShell i zapis UTC przeszły kontrolę statyczną.
 - Następny krok. `Get-Content artifacts/codex-b226-s25/pytest.log -Tail 10`, po zakończeniu opisać wynik w WYNIKI.md.
+
+## codex-b226-s25 · odbiór i przekazanie
+
+- 152 testy zaliczone przez wgpy.cmd, w tym cztery wymagane zestawy GIS. Dwa syntetyczne ślady mają te same szczyty 1240/680 MiB, a mediany końcowe rozróżniają 914/381 MiB od 1104/540 MiB. Raport i obejrzane wykresy skopiowano do wspólnych artifacts.
+- Następny krok lidera po publikacji #12. `git diff 50d38a12b..codex-b226-s25`, później wykonać próbę playera z `docs/owner/B-226.md`. Kafle do odświeżenia: brak.
