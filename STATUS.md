@@ -1823,3 +1823,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Openverse odpowiedział na 4 zapytania, pobrano 2 podglądy. Obejrzano je oraz 3 kadry oświetlenia CC0, 2 kadry hali CC0 i 2 historyczne PNG bramy. Wykaz Mapillary wygenerowano z 3 lokalnych wpisów bez sieci. Uzupełniono rejestr, backlog i opis indeksu.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/refs tools/licenses/tests`
+
+## codex-b131-s25 · odbiór i przekazanie
+
+- GIS 77/77, referencje 51/51. Audyt licencji 36/38, z dwoma błędami potwierdzonymi w bazie `0718b46f2` (sześć ilustracji bez wpisu i indeks etapów). Odtworzenie wykazu Mapillary daje identyczny plik. Raport i obejrzane PNG są w `artifacts/codex-b131-s25/` w worktree i w głównym katalogu artefaktów.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b131-s25`, następnie High clear/overcast/dusk według WYNIKI.md. Kafle do odświeżenia: 0.
