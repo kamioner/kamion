@@ -1537,3 +1537,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano po 2 kadry Blender High przed/po dla każdego odcinka w clear, overcast i night. Przygotowano pomiary rozstawu i przekroju jezdni; 17/17 podstaw ma jezdnię z obu stron. Ponowne pytest po korekcie: 82/82.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b094-lamps-s25`. Do odtworzenia `bialystok-industrial-c` i `bialystok-maczka`. Komendy oraz pozy kontrolne są w WYNIKI.md.
+
+## B-077 r2 — audyt wejściowy
+- fb624f4bb mierzy 0,629 m/s w Unity i 0,209 m/s w runnerze. Kod Unity nadal używa sztywnego kontaktu PhysX. ADR 0158/0165/0228 oraz kryteria backlogu przeczytane. Kafle do redo: brak.
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Phase before -Visual -Platform PlayMode
