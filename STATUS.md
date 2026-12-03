@@ -1432,3 +1432,8 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b047-fence-s25 · generator
 - Wprowadzono otwarcie ogrodzenia OSM 1302100366 i wyłączono prototyp węzła 5499951769. Skrzydło stoi przy płocie. Słupki OSM 702465389 używają stalowego szarego materiału.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_kuronia_fence_b047.py`
+
+## codex-b047-fence-s25 · pomiar offline
+- Potwierdzono w istniejącym GLB zamknięty prototyp i kolizję płotu na osi. Po zmianie otwór 7,299 m i brak przecięcia w korytarzu 3 m. DDR ma 6,531 m kostki między odcinkami asfaltu.
+- W pierwszym przebiegu bramki budżetowe przeszły. Test B-047 poprawiono po odczycie osi DDR z dedykowanego źródła rowerowego.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-b047-fence-s25/render.py`

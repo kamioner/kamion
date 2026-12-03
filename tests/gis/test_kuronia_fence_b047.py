@@ -6,7 +6,7 @@ from shapely import union_all
 
 from roads import pipeline
 from roads.meshing import MeshBuf
-from streetscape import furniture as F, sources
+from streetscape import cycleways, furniture as F, sources
 
 
 ORIGIN = np.array([780043.0, 590079.0])
@@ -43,8 +43,8 @@ def test_kuronia_gate_cuts_the_source_fence_and_parks_clear_of_both_routes():
     corridor = approach.buffer(1.5, cap_style="flat")
     assert corridor.intersects(collision(before))
     assert corridor.disjoint(collision(after))
-    ddr = next(w for w in points["ways"] if w["osm_way"] == 212811563)
-    path = LineString(np.asarray(ddr["geometry"]["coordinates"]) - ORIGIN)
+    ddr = next(w for w in cycleways.load(REGION)["ways"] if w["osm_way"] == 212811563)
+    path = LineString(np.asarray(ddr["geometry"]) - ORIGIN)
     path_at_driveway = path.intersection(Polygon(driveway_ring).buffer(10))
     assert path_at_driveway.intersects(approach)
     assert path_at_driveway.buffer(2.5).disjoint(collision(after))
