@@ -1672,3 +1672,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline C: 36 → 34 rozstrzygnięte zapory, 4 → 0 konfliktów w obu wersjach, 7 754 → 13 698 trójkątów. Obejrzano 7 plansz Blender clear/overcast, sprawdzono 12 zapór i 24 soczewki. Runner streaming 51/51. W grafie streamingu 81 kafli z surowymi wyjściami do importu przy pełnym wdrożeniu.
 - Następny krok dla lidera pod slotem heavy po #12 i po bazowych PNG: `pwsh scripts/import-region.ps1 -Region bialystok-industrial-c -BuildTarget Win64`. Plan High clear/overcast i lista kafli w WYNIKI.md.
+
+- Raport WYNIKI.md, dwa CSV, 7 porównań PNG, źródła prób i logi skopiowane do wspólnego katalogu artefaktów B-038. Kontrolny przebieg budżetów i zapór GIS po zmianie: 84/84.
+- Następny krok dla lidera: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner lead-b038`, następnie bazowe High clear/overcast, ponowny import C i porównanie według WYNIKI.md.
