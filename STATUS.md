@@ -1673,3 +1673,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wygenerowano 33 przebiegi i 140 kontroli runnera (PASS). Obejrzano cztery PNG offline. Dla 40 t na mokrym oba sterowania dały 82,00 m bez ABS i 56,83 m z ABS.
 - Następny krok: `dotnet test -c Release tools/physics-runner/PhysicsRunner.sln` i zapis tabeli źródeł oraz instrukcji odbioru Unity w raporcie.
+
+- Odbiór offline zakończony. .NET 341/341, cztery bramki GIS 76/76. Źródła i metodyka w `docs/reports/B-079-GRIP.md`, pomiary i cztery obejrzane PNG w `artifacts/codex-b079-grip-s25`. Kafle do redo: brak.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b079-grip-s25`. Po przebudowie #12 zajmij slot heavy i uruchom `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter StraightRunAutopilotTests`, następnie wykonaj pomiary i render kontrolny z raportu.
