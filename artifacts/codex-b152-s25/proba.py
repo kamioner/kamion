@@ -11,7 +11,7 @@ from shapely.ops import unary_union
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools/blender/world/landmarks"))
 import preview_suprasl as preview
-from streetscape import hero_bridge, truss_bridge
+from streetscape import hero_bridge, tied_arch, truss_bridge
 
 preview.BOUNDS = (789365, 603090, 789620, 603310)
 preview.SHIFT = np.array([789494, 603201, 122.]) - np.r_[preview.ORIGIN, 0]
@@ -39,7 +39,7 @@ def main():
         assert len(a) == len(b)
         assert all((u.mat, u.src) == (v.mat, v.src) and np.array_equal(u.V, v.V) and np.array_equal(u.T, v.T)
                    for u, v in zip(a, b)), layer
-    slope = next(p for p in after.buf.parts if p.layer == "buildings" and p.mat == "bridge_concrete_revetment")
+    slope = next(p for p in after.buf.parts if p.layer == "buildings" and p.mat == tied_arch.REVETMENT)
     footprint = unary_union([Polygon(t[:, :2]) for t in slope.V[slope.T]])
     assert not footprint.intersects(river.buffer(7.5))
     for pier_before, pier_after in zip(qa_before["piers"], qa_after["piers"]):
@@ -59,7 +59,6 @@ def main():
         start = np.asarray(rail["full_height_en_z"])
         rail["horizontal_length_m"] = float(np.linalg.norm((start - rail["tip_en_z"])[:2]))
     context, replaced = preview.context(ways, hf, after.buf.parts)
-    assert replaced >= 0
     materials = preview.MATERIALS | preview.region_water_materials(preview.pipeline.load_region(preview.REGION))
     glb = preview.GLB(materials)
     preview.preview_mesh(glb, "context", context.parts, {"context"})
@@ -71,10 +70,11 @@ def main():
     for name, x, direction in (("poludnie", 0., 1), ("polnoc", deck.L, -1)):
         st = deck.at(x)
         eastward = st["n"] * np.sign(st["n"][0])
-        target = st["c"] - 1.4 * preview.np.array([0., 0., 1.]) - preview.SHIFT
+        target = st["c"] - 1.4 * tied_arch.UP - preview.SHIFT
         pos = target + 9 * direction * st["t"] + 21 * eastward + [0, 0, 4]
         shots.append({"id": name, "pos": pos.tolist(), "look_at": target.tolist(), "fov_deg": 51})
-    report = {"nmt_sheets": sheets, "cameras": shots, "before": qa_before, "after": qa_after,
+    report = {"nmt_sheets": sheets, "nmt_replaced_under_decks": replaced,
+              "cameras": shots, "before": qa_before, "after": qa_after,
               "unchanged_mesh_layers": ["road", "bridge", "markings", "furniture", "collision"],
               "min_apron_distance_to_osm_river_axis_m": footprint.distance(river)}
     (HERE / "pomiary.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

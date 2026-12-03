@@ -1853,3 +1853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano powroty poręczy i umocnienia na dwóch przyczółkach. Próba syntetyczna Supraśla: 1/1.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b152-s25/proba.py`, następnie `blender -b -t 4 --python-exit-code 1 --python artifacts/codex-b152-s25/render.py`.
+
+## codex-b152-s25 · odbiór wycinka
+
+- Obejrzano cztery kadry przed/po w Blenderze dla clear i overcast. Testy GIS 93/93. Most High 4538 → 4686, Low 2122 → 2206 trójkątów.
+- Następny krok: `git diff --stat 2ce5f728f` i opublikowanie raportu w `artifacts/codex-b152-s25/WYNIKI.md`.

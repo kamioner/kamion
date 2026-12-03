@@ -8,13 +8,13 @@ UP = np.array([0., 0., 1.])
 REVETMENT = "bridge_concrete_revetment"
 
 
-def bank_apron(acc, deck, x, direction, half_width, crest_z, zground, shape):
+def bank_apron(acc, deck, x, direction, half_depth, half_width, crest_z, zground, shape):
     """Fan a revetment out from the river face of the retaining wall to the local ground."""
     st = deck.at(x)
-    face = st["c"] + direction * .6 * st["t"]
-    face[2] = crest_z
     along = direction * st["t"]
     across = st["n"]
+    face = st["c"] + half_depth * along
+    face[2] = crest_z
     angles = np.linspace(-np.pi / 2, np.pi / 2, 9)
     offsets = np.sin(angles)[:, None] * across
     crest = face + half_width * offsets
@@ -22,10 +22,16 @@ def bank_apron(acc, deck, x, direction, half_width, crest_z, zground, shape):
     toe = face + (half_width + shape["flare_m"]) * offsets + toe_run[:, None] * along
     for p in toe:
         p[2] = zground(*p[:2]) - .10  # bury the toe in the terrain
+    toe_back = toe[[0, -1]] - (1.0 + 2 * half_depth) * along
+    for p in toe_back:
+        p[2] = zground(*p[:2]) - .10
     for layer, stride in (("buildings", 1), ("buildings_low", 2)):
         for i in range(0, len(angles) - 1, stride):
             j = i + stride
             acc.quad(layer, REVETMENT, *_facing([crest[i], crest[j], toe[j], toe[i]], UP))
+        for i, back in zip((0, -1), toe_back):
+            rear = crest[i] - 2 * half_depth * along
+            acc.quad(layer, REVETMENT, *_facing([rear, crest[i], toe[i], back], UP))
     center = len(angles) // 2
     return {"crest_en_z": crest[center].tolist(), "toe_en_z": toe[center].tolist(),
             "toe_ground_z": float(toe[center, 2] + .10), "toe_width_m": 2 * (half_width + shape["flare_m"])}

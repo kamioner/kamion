@@ -268,7 +268,7 @@ def test_suprasl_tied_arch_matches_osm_deck_and_keeps_clearance():
         assert crest[2] > toe[2]
         assert toe[2] == pytest.approx(122. - .10)
     slopes = [p for p in generated if p.mat == "bridge_concrete_revetment"]
-    assert {p.layer: len(p.T) for p in slopes} == {"buildings": 32, "buildings_low": 16}
+    assert {p.layer: len(p.T) for p in slopes} == {"buildings": 40, "buildings_low": 24}
     for part in slopes:
         tris = part.V[part.T]
         normals = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])

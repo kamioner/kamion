@@ -1,5 +1,6 @@
 """Render the generated crop in Blender with matched cameras and lighting."""
 import json
+import math
 from pathlib import Path
 
 import bpy
@@ -25,7 +26,6 @@ def main():
     scene.view_settings.view_transform = "AgX"
     sky = bpy.data.worlds.new("Sky")
     scene.world = sky
-    # Ambient light in EEVEE is rendered using a baked volume around the crop.
     sky.use_nodes = True
     bg = sky.node_tree.nodes.get("Background")
     sun = bpy.data.lights.new("Sun", "SUN")
@@ -44,7 +44,6 @@ def main():
     scene.camera = camera
     data.lens_unit = "FOV"
     data.clip_end = 400
-    import math
     shots = json.loads((HERE / "pomiary.json").read_text(encoding="utf-8"))["cameras"]
     for light, energy, blur, color in (("clear", 2.4, .04, (.32, .48, .70)),
                                        ("overcast", .85, .45, (.58, .63, .67))):
