@@ -1575,3 +1575,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: katalog R1 podaje 620 × 300 mm, ale generator nie rejestruje D-19/D-20. Montaż zwykłych zestawów używa przekroju drogi i wysokości stopy, a F-10 z override używa rzędnej rastra. Brakuje pomiaru nad gotowym chodnikiem.
 - Następny krok: `rg -n 'sign_assembly|SurfaceTop|lower_edge_m' tools/worldgen/streetscape` — prześledzić montaż i wybrać kotwice do porównania offline.
+
+- Wdrożenie: generator ma oba lica taxi na jednej płycie 620 × 300 mm. Zestawy reguł sprawdzają projekcję tarcz po przesunięciach, a F-10 używa rzędnej siatki pod tablicą. Przegląd 81 dostępnych migawek OSM bez D-19/D-20 i F. Dwa F-10 zapisano ręcznie w kaflu C.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_signs_pl_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` — dodać regresję z siatką i pomiary z archiwum.
