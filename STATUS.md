@@ -1666,3 +1666,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b031-barrier-s25 · audyt źródeł
 - ADR 0128 i dane C zawierają D-3/D-6. B-024 rozwiązuje lico Putry. ADR 0146 opisuje H, jednak siatka ma tylko jedną półkę i odsunięty środnik. Kapa Bieżeństwa ma w override 1,00 m, a ADR 0159 nadal wskazuje prostokątne spoiny zamiast krzyżowych.
 - Następny krok: `rg -n 'SCREEN_POST|build_bridge_extras' tools/worldgen/roads/meshing.py` i pomiar porównawczy minimalnej poprawki oraz nakładka na lokalne ortofoto GUGiK 2024.
+
+## codex-b031-barrier-s25 · przekrój H
+- Domknięto środnik i dodano drugą półkę ekranu Putry w obrysie 0,188 m, z tym samym materiałem i położeniem szyby. Wymiary blach to WORKING_VALUE.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b031-barrier-s25/audyt.py`.
