@@ -1848,3 +1848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0355 i dotychczasowe raporty potwierdzają zdarzenia i maskę szyby, ale nie zawierają pomiaru akcentów sześciu WAV względem faz. Klipy są dostępne w worktree, a `WiperDrive` i dobór pitch są w kodzie bieżącej gałęzi.
 - Następny krok po dodaniu próby offline. `dotnet run --project tools/audio/wiper-runner -c Release`.
+
+## codex-b145-s25 · przebieg faz
+
+- Próba .NET uruchomiła źródłowy `WiperDrive` z krokiem 1 ms. Pierwsze nawroty wykryto przy 601 ms (przerywany i 1) oraz 401 ms (2). Po wyłączeniu w 200 ms tryb 2 nadal kończy suwy i parkuje przy 801 ms.
+- Następny krok po dodaniu analizy WAV. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/audio/wiper_timing.py artifacts/codex-b145-s25/phase-events.csv artifacts/codex-b145-s25`.
