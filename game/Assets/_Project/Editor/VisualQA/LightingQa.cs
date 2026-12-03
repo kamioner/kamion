@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using Game.Rendering;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Game.Editor.VisualQA
 {
@@ -20,16 +21,40 @@ namespace Game.Editor.VisualQA
 
         public static string Describe(Camera camera, string id, EnvironmentLighting environment)
         {
-            if (environment?.Model == null) throw new InvalidOperationException("Lighting audit requires EnvironmentLighting.");
+            var model = environment?.Model;
+            var preset = environment?.Active;
+            if (model == null || preset == null)
+                throw new InvalidOperationException("Lighting audit requires an active EnvironmentLighting preset.");
             var p = camera.transform.position;
             var d = camera.transform.forward;
             var sun = Shader.GetGlobalVector("_KamionGISun");
             var gi = Shader.GetGlobalVector("_KamionGIHeight");
             var map = WorldSkyVisibility.Active;
             string mapScene = map != null && map.map != null ? map.gameObject.scene.name : "none";
-            float ev = -Mathf.Log(1.2f * environment.Model.Exposure, 2f);
+            float ev = -Mathf.Log(1.2f * model.Exposure, 2f);
+            float wet = Shader.GetGlobalVector("_KamionWet").x;
+            int ssao = CameraHasSsao(camera) ? 1 : 0;
             return FormattableString.Invariant(
-                $"[LIGHTING] camera={id} pos={p.x:R},{p.y:R},{p.z:R} dir={d.x:R},{d.y:R},{d.z:R} vfov={camera.fieldOfView:R} ev={ev:R} mapScene={mapScene} gi={gi.w:R} sunG={sun.x:R} sunB={sun.y:R} farSun={sun.z:R}");
+                $"[LIGHTING] camera={id} pos={p.x:R},{p.y:R},{p.z:R} dir={d.x:R},{d.y:R},{d.z:R} vfov={camera.fieldOfView:R} ev={ev:R} mapScene={mapScene} gi={gi.w:R} sunG={sun.x:R} sunB={sun.y:R} farSun={sun.z:R} preset={preset.name} wb={model.WhiteBalanceAdaptation:R} wet={wet:R} ssao={ssao}");
+        }
+
+        static bool CameraHasSsao(Camera camera)
+        {
+            var asset = UniversalRenderPipeline.asset;
+            if (asset == null) throw new InvalidOperationException("Lighting audit requires an active URP asset.");
+            var renderer = camera.TryGetComponent<UniversalAdditionalCameraData>(out var data)
+                ? data.scriptableRenderer
+                : asset.scriptableRenderer;
+            var renderers = asset.rendererDataList;
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                var rendererData = renderers[i];
+                if (rendererData == null || asset.GetRenderer(i) != renderer) continue;
+                foreach (var feature in rendererData.rendererFeatures)
+                    if (feature is ScreenSpaceAmbientOcclusion && feature.isActive) return true;
+                return false;
+            }
+            throw new InvalidOperationException("Lighting audit could not identify the camera's URP renderer.");
         }
     }
 }

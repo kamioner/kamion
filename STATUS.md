@@ -1794,3 +1794,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b092fix-s25 — recenzja B-092
 - Porównano HANDOVER, raport B-092 i niezależną recenzję. Znalezisko P2 nadal obecne na `6bb2cae06`. Próba regresji dała 10 niezaliczonych i 5 zaliczonych przypadków, w tym odtworzenie pary Clear w katalogach Overcast.
 - Następny krok: `git diff -- scripts/b092-light-metrics.py game/Assets/_Project/Editor/VisualQA/LightingQa.cs` po dodaniu audytu stanu użytego do renderowania i walidacji planu.
+- Audyt klatki zapisuje aktywny preset, adaptację modelu, uniform mokrości i aktywną funkcję SSAO renderera kamery. Analizator wymaga zgodności z planem i odrzuca stare wpisy bez nowego stanu. Kompilacja .NET pomocnika i obu istniejących fixtur: 0 błędów, 0 ostrzeżeń.
+- Następny krok: `Get-Content artifacts/codex-b092fix-s25/pytest-po.txt` po zakończeniu regresji i bramek GIS, potem zapisać odbiór i sprawdzić PNG.
