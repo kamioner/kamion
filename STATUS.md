@@ -1918,3 +1918,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 3/8 przed i 8/8 po, GIS 77/77. Obejrzano PNG z wyników oraz archiwalne ujęcia panelu i DrivingLab High clear/overcast. Świeże kadry i próba pada w playerze Win64 czekają na lidera. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b189-s25`, potem próba Win64 według `artifacts/codex-b189-s25/WYNIKI.md`.
+
+## codex-b189fix-s25 · rozpoznanie
+
+- Baza e931d65c4. Raport recenzji wskazuje jedno P2 dla B-189. Obecny kod oznacza całe zdarzenie klawiatury jako obsłużone, a runner sprawdza to zachowanie. W HANDOVER i raportach nie znaleziono wcześniejszej poprawki tej uwagi.
+- Następny krok po dopisaniu próby z pełnym stanem klawiatury. `dotnet run --project tests/rebinding/RebindingTests.csproj`
