@@ -1615,3 +1615,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dokumentacja: aneksy właściciela z 03.12 w ADR 0072 i 0004, odnotowane B w BACKLOG-S21 i OD-016. Runner odświeżył dwa golden CSV ruszania. Bramki GIS 76/76.
 - Następny krok: `Get-Content artifacts/codex-owner-dec-truck-s25/dotnet-test.log -Tail 30`, sprawdzić różnice i skopiować dowody do wspólnego katalogu.
+
+- Odbiór offline: xUnit 340/340 przed, 336/340 po, cztery bramki ruszania pozostawione z dotychczasowymi progami. W siedmiu goldenach odnotowano nową sekwencję startu lub samą preselekcję 4 → 2 przy hamowaniu. GIS 76/76.
+- Następny krok dla lidera po fali 20: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-owner-dec-truck-s25/kontrola-lidera.ps1 -Stage Before`, następnie wariant After z nowym prefabem i próby jazdy z WYNIKI.md. Kafle do redo: brak.
