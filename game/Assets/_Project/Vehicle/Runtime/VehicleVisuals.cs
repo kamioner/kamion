@@ -118,9 +118,9 @@ namespace Game.Vehicle.Runtime
             if (phase == m_LastWiperPhase) return;
             m_LastWiperPhase = phase;
             if (m_WiperLeft != null)
-                m_WiperLeft.localRotation = m_WiperLeftRest * WiperDrive.Rotation(phase, WiperDrive.LeftSweepDegrees);
+                m_WiperLeft.localRotation = m_WiperLeftRest * WiperDrive.Rotation(phase, left: true);
             if (m_WiperRight != null)
-                m_WiperRight.localRotation = m_WiperRightRest * WiperDrive.Rotation(phase, WiperDrive.RightSweepDegrees);
+                m_WiperRight.localRotation = m_WiperRightRest * WiperDrive.Rotation(phase, left: false);
         }
     }
 }

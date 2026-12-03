@@ -189,3 +189,26 @@ Odtworzenie wizualne: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier Hi
 Fazy 0,25, 0,50 i 0,75 obejmują suw w górę, nawrót i powrót. Diagnostyka
 `-Rq 'rq_wet=1,rq_glassdbg=4'` pokazuje film w R i krople w G. Pomiar i kadry są w
 `artifacts/codex-wiper-phase-s25/WYNIKI.md`.
+
+## Dopisek codex-b141-s25 (2026-12-03) — kalibracja obu piór
+
+Oś lewego trzpienia wynikała z normalnej zawiniętej części podszybia. Przy
+nawrocie sztywna guma wchodziła za szybę, a z fotela jej koniec wystawał
+poza pole wytarcia. Osie robocze dopasowano do powierzchni generowanej
+przez `body.py` w Blenderze. `WiperDrive` zawiera osie jako
+`authored_overrides` w spoczynkowych układach węzłów FBX.
+`WindscreenWipe` transformuje szybę i trójwymiarowe końce gumy do tej samej
+płaszczyzny obrotu. Jazda i Visual QA korzystają z jednego obliczania pozy.
+Zegar, wychylenia 72°/95°, historia wytarcia oraz kod shadera zachowują
+dotychczasowe działanie.
+
+W 401 fazach cyklu maksymalna odległość od rzutu górnego końca gumy z oka
+kierowcy do końca nominalnego pola na szybie wyniosła 64,86 → 13,04 mm
+dla lewego pióra i 14,65 → 6,06 mm dla prawego. Na nawrocie wyniosła
+64,86 → 10,67 mm i 7,42 → 1,55 mm. Maksymalne wejście lewej gumy za
+powierzchnię szyby zmalało z 181,82 do 23,55 mm. Pozostałe odchylenia
+wynikają z użycia sztywnego pióra przy zakrzywionej szybie.
+
+Odtworzenie offline: `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/exterior/check_wiper_sweep.py -- artifacts/codex-b141-s25`.
+Arkusz podglądów, CSV i odbiór lidera są opisane w `artifacts/codex-b141-s25/WYNIKI.md`.
+Integracja i porównanie PC High clear/overcast po publikacji #12 mają status `UNVERIFIED`.

@@ -14,10 +14,12 @@ namespace Game.Vehicle.Runtime
         static readonly int k_LeftBlade = Shader.PropertyToID("_WetWiperLeftBlade"), k_RightBlade = Shader.PropertyToID("_WetWiperRightBlade");
         const float MaxHistorySeconds = 9f; // Covers the slowest refill, 1 / 0.12 s, in TruckGlass.
 
-        // TRAKT authored_overrides: blade endpoints from body.py:wipers() projected into the parked rig frame
-        // (-local X, local Z), in metres. The glass and pivots are separate FBX nodes in all LODs.
-        static readonly Vector2 k_LeftStart = new Vector2(0.05822f, 0.13212f), k_LeftTip = new Vector2(0.84908f, 0.14737f);
-        static readonly Vector2 k_RightStart = new Vector2(0.05996f, 0.13212f), k_RightTip = new Vector2(0.87967f, 0.14737f);
+        // TRAKT authored_overrides: centres of the rubber's contact edge at both ends, sampled
+        // from body.py:wipers() in the parked FBX pivot frames, in metres (ADR 0341, B-141).
+        static readonly Vector3 k_LeftStart = new Vector3(-0.05892f, -0.01844f, 0.13212f);
+        static readonly Vector3 k_LeftTip = new Vector3(-0.85031f, -0.23905f, 0.14737f);
+        static readonly Vector3 k_RightStart = new Vector3(-0.05998f, -0.01537f, 0.13212f);
+        static readonly Vector3 k_RightTip = new Vector3(-0.88002f, -0.05439f, 0.14737f);
 
         readonly List<Renderer> m_Panes = new List<Renderer>(3);
         readonly MaterialPropertyBlock m_Block = new MaterialPropertyBlock();
@@ -34,9 +36,11 @@ namespace Game.Vehicle.Runtime
                     if (pane == null || !pane.name.StartsWith("GLASS_Windscreen_", System.StringComparison.Ordinal)) continue;
                     pane.GetPropertyBlock(m_Block);
                     var objectToWorld = pane.transform.localToWorldMatrix;
-                    BindBlade(left.worldToLocalMatrix * objectToWorld, k_LeftStart, k_LeftTip, WiperDrive.LeftSweepDegrees,
+                    BindBlade(left.worldToLocalMatrix * objectToWorld, k_LeftStart, k_LeftTip,
+                        WiperDrive.LeftSweepAxis, WiperDrive.LeftSweepDegrees,
                         k_LeftX, k_LeftY, k_LeftBlade);
-                    BindBlade(right.worldToLocalMatrix * objectToWorld, k_RightStart, k_RightTip, WiperDrive.RightSweepDegrees,
+                    BindBlade(right.worldToLocalMatrix * objectToWorld, k_RightStart, k_RightTip,
+                        WiperDrive.RightSweepAxis, WiperDrive.RightSweepDegrees,
                         k_RightX, k_RightY, k_RightBlade);
                     pane.SetPropertyBlock(m_Block);
                     m_Panes.Add(pane);
@@ -44,15 +48,23 @@ namespace Game.Vehicle.Runtime
             }
         }
 
-        void BindBlade(Matrix4x4 paneToBlade, Vector2 start, Vector2 tip, float sweepDegrees, int x, int y, int blade)
+        void BindBlade(Matrix4x4 paneToBlade, Vector3 start, Vector3 tip, Vector3 sweepAxis,
+            float sweepDegrees, int x, int y, int blade)
         {
-            var along = (tip - start).normalized;
+            // In this frame the calibrated axis is +Y. The shader takes its 2D sweep in (-X, Z).
+            var toSweepFrame = Quaternion.FromToRotation(sweepAxis, Vector3.up);
+            paneToBlade = Matrix4x4.Rotate(toSweepFrame) * paneToBlade;
+            start = toSweepFrame * start;
+            tip = toSweepFrame * tip;
+            var start2D = new Vector2(-start.x, start.z);
+            var tip2D = new Vector2(-tip.x, tip.z);
+            var along = (tip2D - start2D).normalized;
             var across = new Vector2(-along.y, along.x);
             var lateral = -paneToBlade.GetRow(0);
             var vertical = paneToBlade.GetRow(2);
             m_Block.SetVector(x, along.x * lateral + along.y * vertical);
             m_Block.SetVector(y, across.x * lateral + across.y * vertical);
-            m_Block.SetVector(blade, new Vector4(Vector2.Dot(across, start), start.sqrMagnitude, tip.sqrMagnitude, 1f / sweepDegrees));
+            m_Block.SetVector(blade, new Vector4(Vector2.Dot(across, start2D), start2D.sqrMagnitude, tip2D.sqrMagnitude, 1f / sweepDegrees));
         }
 
         public void Apply(WiperDrive drive)

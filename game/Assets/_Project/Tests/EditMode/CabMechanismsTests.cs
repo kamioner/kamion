@@ -21,8 +21,8 @@ namespace Game.Tests
 
             drive.Step(WiperDrive.SlowSeconds / 2f);
             Assert.AreEqual(0.5f, drive.Phase, 1e-5f);
-            var left = WiperDrive.Rotation(drive.Phase, WiperDrive.LeftSweepDegrees);
-            var right = WiperDrive.Rotation(drive.Phase, WiperDrive.RightSweepDegrees);
+            var left = WiperDrive.Rotation(drive.Phase, left: true);
+            var right = WiperDrive.Rotation(drive.Phase, left: false);
             Assert.That(Quaternion.Angle(left, Quaternion.identity), Is.EqualTo(72f).Within(0.001f));
             Assert.That(Quaternion.Angle(right, Quaternion.identity),
                 Is.EqualTo(95f).Within(0.001f));
@@ -67,9 +67,10 @@ namespace Game.Tests
         {
             float maskFraction = WiperDrive.StrokeFraction(phase);
             Assert.That(maskFraction, Is.EqualTo(expected).Within(1e-6f));
-            foreach (float sweep in new[] { WiperDrive.LeftSweepDegrees, WiperDrive.RightSweepDegrees })
+            foreach (bool left in new[] { true, false })
             {
-                var rotation = WiperDrive.Rotation(phase, sweep);
+                float sweep = left ? WiperDrive.LeftSweepDegrees : WiperDrive.RightSweepDegrees;
+                var rotation = WiperDrive.Rotation(phase, left);
                 Assert.That(Quaternion.Angle(rotation, Quaternion.identity), Is.EqualTo(sweep * maskFraction).Within(0.001f));
             }
         }

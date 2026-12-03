@@ -9,9 +9,13 @@ namespace Game.Vehicle.Runtime
     {
         // WORKING_VALUE, seconds per round trip and parked seconds between intermittent sweeps.
         public const float SlowSeconds = 1.2f, FastSeconds = 0.8f, IntermittentPause = 2.4f;
-        // WORKING_VALUE, local +Y of the imported TRAKT pivots. The left blade
+        // WORKING_VALUE, around the calibrated axes of the imported TRAKT pivots. The left blade
         // stops short of the A-pillar; both reverse at the same instant.
         public const float LeftSweepDegrees = 72f, RightSweepDegrees = 95f;
+        // TRAKT authored_overrides, in the parked FBX pivot frames. The original left spindle
+        // follows the wrapped cowl and turns the rubber into the windscreen near reversal.
+        public static readonly Vector3 LeftSweepAxis = new Vector3(-0.09159f, 0.98814f, -0.12323f).normalized;
+        public static readonly Vector3 RightSweepAxis = new Vector3(-0.00001f, 0.99982f, -0.01921f).normalized;
 
         public WiperMode Mode { get; private set; }
         public float CycleSeconds { get; private set; }
@@ -29,8 +33,9 @@ namespace Game.Vehicle.Runtime
 
         public static float StrokeFraction(float phase) => 0.5f - 0.5f * Mathf.Cos(2f * Mathf.PI * phase);
 
-        public static Quaternion Rotation(float phase, float sweepDegrees) =>
-            Quaternion.AngleAxis(sweepDegrees * StrokeFraction(phase), Vector3.up);
+        public static Quaternion Rotation(float phase, bool left) =>
+            Quaternion.AngleAxis((left ? LeftSweepDegrees : RightSweepDegrees) * StrokeFraction(phase),
+                left ? LeftSweepAxis : RightSweepAxis);
 
         public void Step(float dt)
         {
