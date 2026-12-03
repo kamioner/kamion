@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0003/0235, kod i historia wskazują próbę jednego szwu oraz PlayMode DK65-03 → DK65-04. W HANDOVER i raportach nie znaleziono dowodu powtarzanych pętli na nierównych kotwicach.
 - Następny krok. `dotnet test tools/spawn-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~FloatingOriginLoopTests` po dodaniu próby źródłowej.
+
+## codex-b178-s25 · próba .NET
+
+- Dodano dwa przypadki po 10 000 pętli na kodzie źródłowym gry. Spawn-runner 53/53. Dane syntetyczne ujawniły dryf cache trasy i pozy 1220,718 mm przy kotwicach ułamkowych, a kafel dołączony przy B osiągnął najwyżej 0,047363 mm błędu.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

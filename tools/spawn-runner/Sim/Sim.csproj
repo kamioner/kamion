@@ -25,6 +25,13 @@
     <Compile Include="../../../game/Assets/_Project/World/Runtime/Streaming/TileGraph.cs" Link="Game/TileGraph.cs" />
     <Compile Include="../../../game/Assets/_Project/World/Runtime/Streaming/TilePlacement.cs" Link="Game/TilePlacement.cs" />
     <Compile Include="../../../game/Assets/_Project/World/Runtime/Streaming/StreamingPolicy.cs" Link="Game/StreamingPolicy.cs" />
+    <Compile Include="../../../game/Assets/_Project/World/Runtime/WorldExitMonitor.cs" Link="Game/WorldExitMonitor.cs" />
+    <Compile Include="../../../game/Assets/_Project/World/Runtime/WorldRegionRoot.cs" Link="Game/WorldRegionRoot.cs" />
+    <Compile Include="../../../game/Assets/_Project/Core/FloatingOrigin.cs" Link="Game/FloatingOrigin.cs" />
+    <Compile Include="../../../game/Assets/_Project/Core/StreamedRoute.cs" Link="Game/StreamedRoute.cs" />
+    <Compile Include="../../../game/Assets/_Project/Input/DriverIntent.cs" Link="Game/DriverIntent.cs" />
+    <Compile Include="../../../game/Assets/_Project/Input/PathFollowerDriverInput.cs" Link="Game/PathFollowerDriverInput.cs" />
+    <Compile Include="../../../game/Assets/_Project/Input/TurnSignal.cs" Link="Game/TurnSignal.cs" />
     <Compile Include="*.cs" />
   </ItemGroup>
 
