@@ -1893,3 +1893,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `SetCurrent` szuka od ostatniego znanego indeksu włącznie. Gdy wszystkie wystąpienia są przed nim, nadal bierze pierwsze. `Compose` zachowuje resztę trasy poza korytarzem. ADR 0302 i oba wpisy B-157 opisują kontrakt i wynik.
 - .NET 152/152, w tym B-157 8/8. Następny krok. `Get-Content artifacts/codex-b157-s25/pytest-gis.txt` po zakończeniu pytest, porównać schematy offline z logami i zweryfikować kopie dowodów.
+
+## codex-b157-s25 · przekazanie
+
+- GIS 77/77 w 110,60 s. Obejrzano oba PNG z prób .NET i potwierdzono sumy SHA-256 sześciu plików skopiowanych do wspólnych artefaktów. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git log --oneline 0d7d0e871..codex-b157-s25`, potem `git merge --no-ff codex-b157-s25`. Odbiór Unity Win64 i High clear/overcast opisano w `artifacts/codex-b157-s25/WYNIKI.md`.
