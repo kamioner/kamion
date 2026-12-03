@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0199/0216 i kod potwierdzają dwa źródła godzin. W HANDOVER i raportach WYNIKI nie znaleziono zamknięcia B-184. Zakres rundy 8 to kontrakt i próba offline.
 - Następny krok. `Get-Content game/Assets/_Project/Rendering/Runtime/Sky/EnvironmentLighting.cs` i przygotowanie porównania bieżącego zachowania z kontraktem długiej jazdy.
+
+## codex-b184-s25 · próba .NET
+
+- Próba porównuje źródłowe `GameClock`, `SolarClock` i krzywe `NightWindows` z proponowanym wspólnym zegarem. Start od clear, zmiana na dusk po 6 h symulacji, pauza 10 min, przejście przez północ. Asercje QA i osi czasu przeszły. Testy GIS 77/77.
+- Następny krok. `git diff --check` po spisaniu kontraktu i obejrzeniu `artifacts/codex-b184-s25/{before,contract}.png`.
