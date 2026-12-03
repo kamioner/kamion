@@ -1878,3 +1878,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
 - Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
+
+## codex-b158-s25 · rozpoznanie
+
+- B-158 jest otwarte. Weryfikacja kodu, HANDOVER i raportów etapów potwierdziła 13 szkiców, 0 odebranych ofert i brak bramki katalogu. Graf streamingu zawiera obecne kafle, a część szkiców etapów 3–6 wskazuje definicje przyszłych kafli.
+- Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~CargoCatalog` po dodaniu walidatora w edytorze i prób z fixture.
