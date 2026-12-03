@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `50d38a12b`. Przeczytano zasady, backlog rundy 10, ADR 0229 i 0265, HANDOVER i przejrzano 484 raporty `WYNIKI.md`. Kod wciąż resetuje wskazanie po przełączeniu grupy. Istniejący PlayMode potwierdza przejazdowy wpis przy wejściu, bez powrotu do wskazania obu grup.
 - Następny krok. `rg -n 'InitialRegionIndex|StepRegionGroup|StartRegion|RefreshRegion|struct BootRegionChoice' game/Assets/_Project/UI`, a następnie porównanie aktualnego zachowania i propozycji w próbie .NET.
+
+## codex-b216-s25 · porównanie offline
+
+- Próba .NET z fragmentami `BootMenu.cs` porównała stan przed i wariant pamięci kursora. Zaliczono 58 asercji. Przy powrocie do dwóch grup 2 dodatkowe zmiany odcinka przy zawijaniu spadają do 0 w propozycji. Obejrzano oba diagramy PNG. Uzupełniono wpis B-216 i kolejkę rundy 10.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
