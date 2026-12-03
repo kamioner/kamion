@@ -1908,3 +1908,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runner kompiluje produkcyjny cykl życia i adapter sceny z atrapami Unity. 6/6 PASS, w obu wariantach wyjścia przyznanie aktywacji 1, wyładowanie 1, zwrot dzierżawy 1 i adopcje 0. W scenariuszu spóźnionego callbacku nowa sesja przyjęła wyłącznie swój uchwyt.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b175-s25 · odbiór offline i przekazanie
+
+- GIS 77/77 w 80,83 s, .NET 6/6, kompilacja dwóch klas z API Unity 6000.3.28f1 exit 0. Obejrzano PNG przed/po i archiwalną planszę High clear/overcast. Scenariusze playera oraz nowy visual-qa pozostają do wykonania po publikacji #12. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b175-s25`. Scenariusze odbioru i polecenia w `artifacts/codex-b175-s25/WYNIKI.md`.
