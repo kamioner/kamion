@@ -599,11 +599,13 @@ overrides:
           glass_lod1: hall_flashing
           recess_m: 0.24
           frame: &k2_window_frame {material: hall_flashing, material_lod1: plinth_dark, width_m: 0.09}
-        # In P11-005 the NW frame turns into a light SW side with a punched window.
-        fascia: {material: plaster_accent_grey, height_m: 3.75, facings: [NW]}
+        # P11-005: the long SW face is light, while the short SW returns belong to the dark NW frame.
+        walls: {SW: plaster_accent_grey}
+        fascia: {material: plaster_accent_grey, height_m: 3.75, facings: [N, NE, E, SE, S, NW]}
         accents:
           - &k2_dark_base {facing: [N, NE, E, SE, S, SW, W, NW], span: [0.0, 1.0], material: plaster_accent_grey, z: [0.3, 2.60], min_len_m: 0.0}
           - &k2_portal_red {facing: [SW, NW], span: [0.0, 1.0], material: paint_ral3020, z: [2.60, 2.75], min_len_m: 0.0}
+          - {facing: SW, span: [0.0, 1.0], material: plaster_kuronia_ivory, z: [2.75, 99.0], min_len_m: 5.0}
           - {facing: NW, span: [0.0, 0.1], material: plaster_accent_grey, z: [2.75, 99.0], min_len_m: 5.0}
           - {facing: NW, span: [0.9, 1.0], material: plaster_accent_grey, z: [2.75, 99.0], min_len_m: 5.0}
         glazing:

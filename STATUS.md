@@ -1470,3 +1470,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano lokalne materiały blachy i tynku Kuronia 2 oraz jasny bok SW narożnika. Wygenerowano bazową siatkę przed zmianą z NMT (5 457 trójkątów LOD0, 1 645 LOD1).
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b056b-colors-s25/prepare.py po
+
+- Obejrzano obrazy High LOD0 offline przed i po dla clear i overcast. Sprawdzono zgodność siatek szyb i ram oraz pokrycia czerwonych powierzchni. W harnessie Dojlid ubyły 24 trójkąty na każdy LOD w 4_2. Zaktualizowano sześć sygnatur oraz listę dwóch materiałów w istniejącym teście.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojlidy_0242.py tests/gis/test_dojind_0196.py
