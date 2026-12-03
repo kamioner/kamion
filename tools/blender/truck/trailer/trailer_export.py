@@ -782,15 +782,45 @@ def collision(master, coll):
             "COL_RearGuard": A.kdop_hull(rear, "COL_RearGuard", coll)}
 
 
+def simplify_low_discs(pieces):
+    """Keep the punched walls and their baked UVs while collapsing the sheet around them."""
+    names = []
+    for disc in pieces:
+        if not disc.name.startswith("wheel_") or not disc.name.endswith("_disc__L2"):
+            continue
+        names.append(disc.name)
+        radius_squared = (T.HAND_HOLE_RADIUS + 1e-5) ** 2  # Boolean intersection tolerance in metres.
+        walls, sheet = [], []
+        for vertex in disc.data.vertices:
+            y, z = vertex.co.y - disc["axle_y"], vertex.co.z - T.WC
+            on_hole = any((y - dy) ** 2 + (z - dz) ** 2 <= radius_squared for dy, dz in T.HAND_HOLES)
+            (walls if on_hole else sheet).append(vertex.index)
+        group = disc.vertex_groups.new(name="hand_hole_walls")
+        group.add(walls, 0.0, "REPLACE")
+        group.add(sheet, 1.0, "REPLACE")
+        modifier = disc.modifiers.new("Protect hand holes", "DECIMATE")
+        modifier.ratio = 0.25  # The wall constraint sets the actual per-disc floor.
+        modifier.use_collapse_triangulate = True
+        modifier.vertex_group = group.name
+        modifier.vertex_group_factor = 1.0
+        before = tris_of(disc)
+        A.apply_modifiers([disc])
+        disc.vertex_groups.remove(group)
+        disc.data.set_sharp_from_angle(angle=math.radians(42))
+        print(f"  {disc.name}: {before} -> {tris_of(disc)} tris, hand-hole walls protected")
+    return tuple(names)
+
+
 def export_lod(lod, master, a, manifest, coll):
     t0 = time.time()
     pieces = lod_pieces(master, lod, coll)
     raw = sum(tris_of(o) for o in pieces)
+    fixed_discs = simplify_low_discs(pieces) if lod == 2 else ()
     k = 0.0
-    if raw > TRI_TARGET[lod]:
+    if sum(tris_of(o) for o in pieces) > TRI_TARGET[lod]:
         k = A.decimate_pieces(pieces, TRI_TARGET[lod], floor_tris={0: 60, 1: 24, 2: 8}[lod],
                               lights_min={0: 0.9, 1: 0.5, 2: 0.2}[lod], keep_wheel_centres=lod >= 2,
-                              keep=REGS_KEEP)
+                              keep=REGS_KEEP + fixed_discs)
     print(f"  LOD{lod}: lens uv1 re-packed on {A.refit_lens_uv1(pieces)} loops (ADR 0181 r2)")
     fr = frames()
     parts = join_parts(pieces)

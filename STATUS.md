@@ -1785,3 +1785,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0083 opisuje uszkodzenia tarcz Low. W aktualnym kodzie istnieje już celowana retencja 25% (`f95f71f4d`), lecz stan sześciu tarcz wymaga sprawdzenia na obecnym FBX z `8120b948d`.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py` i render kontrolny eksportu.
+
+- Odtworzono zwężenie otworów na sześciu tarczach aktualnego FBX. Próbne ograniczenie decymacji chroni wierzchołki ścian otworów na podstawie współrzędnych użytych przez generator.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b066b-discs-s25/export-probe.py -- --no-renders --out artifacts/codex-b066b-discs-s25/candidate` i walidacja FBX.

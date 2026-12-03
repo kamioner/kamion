@@ -41,6 +41,9 @@ TYRE_R = D("trailer_tyre_diameter_m") / 2    # 0.536
 TYRE_W = D("trailer_tyre_section_width_m")   # 0.385
 LG = D("trailer_landing_gear_m")             # {z, half_track, raised_foot_y, lowered_foot_y}
 PCD_R = D("wheel_pcd_m") / 2
+HAND_HOLE_RADIUS = 0.026
+HAND_HOLES = tuple((0.205 * math.cos(a), 0.205 * math.sin(a))
+                   for a in (math.tau * (j + 0.5) / 10 for j in range(10)))
 
 # art-only working values (no physics counterpart), class-typical EU curtainsider
 BEAM_X = 0.50            # main I-beam web centre (beam spacing 1.0 m)
@@ -840,10 +843,9 @@ def wheel(name, xc, ya, out, seg=48):
              (0.250, et - 0.052), (0.232, et - 0.042), (0.168, et - 0.032), (0.146, et - 0.020), (0.110, et - 0.020)]
     disc = lathe(name + "_disc", dprof, c, "steel_wheel", seg=40, side=out, sharp=40)
     cutters = []
-    for j in range(10):
-        a = 2 * math.pi * (j + 0.5) / 10
-        cutters.append(cyl(f"{name}_hh{j}", (xc + out * (et - 0.03), ya + 0.205 * math.cos(a), WC + 0.205 * math.sin(a)),
-                           0.026, 0.08, "steel_wheel", seg=10))
+    for j, (dy, dz) in enumerate(HAND_HOLES):
+        cutters.append(cyl(f"{name}_hh{j}", (xc + out * (et - 0.03), ya + dy, WC + dz),
+                           HAND_HOLE_RADIUS, 0.08, "steel_wheel", seg=10))
     boolean(disc, cutters)
     xf = xc + out * (et - 0.008)
     for j in range(10):
