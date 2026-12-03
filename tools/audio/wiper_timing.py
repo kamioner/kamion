@@ -1,0 +1,203 @@
+"""Measure the shipped wiper WAV cues against an offline WiperDrive trace."""
+
+import argparse
+import csv
+import hashlib
+from pathlib import Path
+from typing import NamedTuple
+import wave
+
+import numpy as np
+from scipy import ndimage, signal
+
+
+CLIPS = Path(__file__).resolve().parents[2] / "game/Assets/_Project/Audio/Generated/Clips/sfx"
+SCENARIOS = ("Off", "Intermittent", "Slow", "Fast", "FastToOff")
+
+
+class Event(NamedTuple):
+    kind: str
+    ms: float
+    phase: float
+    cycle_ms: float
+
+
+def load_pcm(path):
+    data = path.read_bytes()
+    with wave.open(str(path), "rb") as wav:
+        if (wav.getnchannels(), wav.getsampwidth()) != (1, 2):
+            raise ValueError(f"{path}: expected mono PCM16")
+        samples = np.frombuffer(wav.readframes(wav.getnframes()), dtype="<i2") / 32768
+        return wav.getframerate(), samples, hashlib.sha256(data).hexdigest()
+
+
+def load_cycles(path):
+    events = {scenario: [] for scenario in SCENARIOS}
+    with path.open(newline="", encoding="utf-8") as trace:
+        for row in csv.DictReader(trace):
+            events[row["scenario"]].append(Event(row["event"], float(row["t_ms"]),
+                                                float(row["phase"]), float(row["cycle_ms"])))
+    if events["Off"]:
+        raise ValueError("Off emitted events")
+    cycles = {}
+    for scenario in SCENARIOS[1:]:
+        switches = [event for event in events[scenario] if event.kind == "switch_off"]
+        phases = [event for event in events[scenario] if event.kind != "switch_off"]
+        complete = []
+        for start, reverse, park in zip(phases[::3], phases[1::3], phases[2::3]):
+            if ((start.kind, reverse.kind, park.kind) != ("start", "reverse", "park")
+                    or not 0 == start.phase == park.phase < reverse.phase < 1
+                    or not start.ms < reverse.ms < park.ms
+                    or not start.cycle_ms == reverse.cycle_ms == park.cycle_ms):
+                raise ValueError(f"{scenario}: invalid cycle {start, reverse, park}")
+            complete.append((start, reverse, park))
+        if len(complete) < (1 if scenario == "FastToOff" else 2):
+            raise ValueError(f"{scenario}: missing complete cycles")
+        tail = [event.kind for event in phases[3 * len(complete):]]
+        if tail not in ([], ["start"], ["start", "reverse"]):
+            raise ValueError(f"{scenario}: unexpected final events {tail}")
+        if scenario == "FastToOff":
+            start, reverse, _ = complete[0]
+            if len(switches) != 1 or len(phases) != 3 or not start.ms < switches[0].ms < reverse.ms:
+                raise ValueError("Expected one completed cycle after switching off on the outbound stroke")
+        elif switches:
+            raise ValueError(f"{scenario}: unexpected mode change")
+        for previous, following in zip(complete, complete[1:]):
+            dwell_ms = following[0].ms - previous[2].ms
+            if (scenario == "Intermittent" and dwell_ms <= 0) or (
+                    scenario != "Intermittent" and dwell_ms != 0):
+                raise ValueError(f"{scenario}: unexpected dwell {dwell_ms}")
+        cycles[scenario] = complete
+    return cycles
+
+
+def friction(samples, rate):
+    highpass = signal.butter(4, 700, "highpass", fs=rate, output="sos")
+    band = signal.sosfiltfilt(highpass, samples)
+    window = 2 * round(rate * 0.010) + 1
+    return np.sqrt(np.maximum(0, ndimage.uniform_filter1d(band ** 2, window, mode="constant")))
+
+
+def friction_marks(envelope):
+    middle = len(envelope) // 2
+    neighborhood = len(envelope) // 20
+    outbound = int(np.argmax(envelope[:middle]))
+    returning = middle + int(np.argmax(envelope[middle:]))
+    low = middle - neighborhood
+    trough = low + int(np.argmin(envelope[low:middle + neighborhood + 1]))
+    return outbound, trough, returning
+
+
+def measure(cycle, sweep, park_clip):
+    start, reverse, park = cycle
+    rate, envelope = sweep
+    click_rate, click = park_clip
+    outbound, trough, returning = friction_marks(envelope)
+    click_peak = int(np.argmax(np.abs(click)))
+    source_ms = 1000 * len(envelope) / rate
+    pitch = source_ms / start.cycle_ms
+    outbound_ms, trough_ms, returning_ms = (
+        start.ms + 1000 * index / (rate * pitch) for index in (outbound, trough, returning)
+    )
+    return {
+        "pitch": pitch,
+        "start_ms": start.ms,
+        "reverse_ms": reverse.ms,
+        "park_ms": park.ms,
+        "out_after_start_ms": outbound_ms - start.ms,
+        "out_from_reverse_ms": outbound_ms - reverse.ms,
+        "trough_from_reverse_ms": trough_ms - reverse.ms,
+        "return_from_reverse_ms": returning_ms - reverse.ms,
+        "return_from_park_ms": returning_ms - park.ms,
+        "click_after_park_ms": 1000 * click_peak / click_rate,
+        "trough_vs_quieter_peak_db": 20 * np.log10(envelope[trough] /
+                                                  min(envelope[outbound], envelope[returning])),
+    }
+
+
+def plot_fast(path, cycle, sweeps, clicks, apply_pitch):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    start, reverse, park = cycle
+    fig, axes = plt.subplots(5, 1, sharex=True, figsize=(9.6, 6), dpi=100, layout="constrained")
+    title = "Po: czasy klipów po przeliczeniu pitch (tryb 2)" if apply_pitch else (
+        "Przed przeliczeniem pitch: czasy źródłowych WAV na osi trybu 2")
+    fig.suptitle(title, fontweight="bold")
+    for ax, (key, (rate, envelope)) in zip(axes, sweeps.items()):
+        scale = start.cycle_ms / len(envelope) if apply_pitch else 1000 / rate
+        time = np.arange(len(envelope)) * scale
+        ax.plot(time, envelope, color="#164d72", linewidth=1)
+        marks = list(friction_marks(envelope))
+        ax.scatter(time[marks], envelope[marks], color="#164d72", s=18, zorder=4)
+        weather, perspective = key
+        ax.set_ylabel(f"{'Suchy' if weather == 'dry' else 'Mokry'}\n"
+                      f"{'kabina' if perspective else 'zewn.'}")
+    for suffix, (rate, click) in clicks.items():
+        time = park.ms + np.arange(len(click)) * 1000 / rate
+        peak = int(np.argmax(np.abs(click)))
+        line, = axes[-1].plot(time, click, label="kabina" if suffix else "zewn.", linewidth=1)
+        axes[-1].scatter(time[peak], click[peak], color=line.get_color(), s=18, zorder=4)
+    axes[-1].legend(loc="upper right")
+    axes[-1].set_ylabel("Stuk")
+    axes[-1].set_xlabel("Czas od startu [ms]")
+    axes[-1].set_xlim(-30, 1230)
+    for ax in axes:
+        for event, color in zip(cycle, ("#555555", "#a24a00", "#34704c")):
+            ax.axvline(event.ms, color=color, linestyle="--", linewidth=1)
+        ax.spines[["top", "right"]].set_visible(False)
+    for event, label in zip(cycle, ("start", "nawrót", "park")):
+        axes[0].text(event.ms + 8, 1.03, f"{label} {event.ms:g} ms",
+                     transform=axes[0].get_xaxis_transform(), va="bottom", fontsize=9)
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def write_rows(path, rows):
+    with path.open("w", newline="", encoding="utf-8") as output:
+        writer = csv.DictWriter(output, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("trace", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    cycles = load_cycles(args.trace)
+    args.output.mkdir(parents=True, exist_ok=True)
+
+    inputs = []
+
+    def read(name):
+        rate, samples, sha256 = load_pcm(CLIPS / (name + ".wav"))
+        inputs.append({"wav": name + ".wav", "rate_hz": rate, "samples": len(samples),
+                       "sha256": sha256})
+        return rate, samples
+
+    sweeps = {}
+    clicks = {}
+    for suffix in ("", "_cab"):
+        clicks[suffix] = read("wiper_park" + suffix)
+        for weather in ("dry", "wet"):
+            rate, samples = read(f"wiper_{weather}{suffix}")
+            sweeps[weather, suffix] = rate, friction(samples, rate)
+
+    rows = []
+    for scenario, complete in cycles.items():
+        for index, cycle in enumerate(complete, start=1):
+            for (weather, suffix), sweep in sweeps.items():
+                row = measure(cycle, sweep, clicks[suffix])
+                rows.append(dict(scenario=scenario, cycle=index, weather=weather,
+                                 perspective="cab" if suffix else "ext",
+                                 **{key: round(value, 6) for key, value in row.items()}))
+    write_rows(args.output / "wav-inputs.csv", inputs)
+    write_rows(args.output / "wav-timing.csv", rows)
+    plot_fast(args.output / "01-przed-pitch.png", cycles["Fast"][0], sweeps, clicks, False)
+    plot_fast(args.output / "02-po-pitch.png", cycles["Fast"][0], sweeps, clicks, True)
+
+
+if __name__ == "__main__":
+    main()

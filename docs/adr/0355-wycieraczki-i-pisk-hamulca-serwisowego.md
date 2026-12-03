@@ -70,6 +70,13 @@ hamowania. Własny bank obejmuje 8 WAV mono 48 kHz o łącznym rozmiarze
 Wyniki są w `artifacts/codex-audio-wipers-s24/drivinglab-events.log`
 oraz `wav-measurements.txt`.
 
+Pomiar offline B-145 zestawił sześć bieżących WAV z przebiegiem `WiperDrive`
+w .NET. Przy przeliczeniu czasu klipu według pitch minimum obwiedni tarcia
+przypada od 0,7 do 16,0 ms przed wykrytym nawrotem (krok próby 1 ms).
+Szczyt stuku w obu perspektywach wypada 2,75 ms po zdarzeniu parkowania.
+Metoda, wyniki według trybu i instrukcja odbioru w playerze są w
+`artifacts/codex-b145-s25/WYNIKI.md`.
+
 Pełny PlayMode na tej bazie wymagał lokalnej regeneracji brakującej mapy
 `bialystok-krywlany` poleceniem
 `& $python tools/ui/build_nav_map.py --region bialystok-krywlany`.
