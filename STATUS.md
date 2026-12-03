@@ -1958,3 +1958,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wspólny resolver manifestu i ekstraktor grupy warstw w `bdot.py`. Rdzeń wymaga warstw, pierścień rejestruje brak paczki. Po odizolowaniu również manifestu LoD1: 400/400 GIS, log `artifacts/codex-b195fix-s25/po.txt`.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b195fix-s25 · przekazanie
+
+- Budżety 77/77, regresje i ADR 0219 400/400. Obejrzano PNG przed/po. Lokalnie 10/10 przypiętych ZIP-ów i 24/24 płaskich warstw zgodnych. Lista obowiązkowej regeneracji pusta według lokalnego audytu. Plan odbioru po #12 i decyzja o stemplach w `artifacts/codex-b195fix-s25/WYNIKI.md`.
+- Następny krok lidera po publikacji #12. `git diff 17fe8e7a9..codex-b195fix-s25`. Po porównaniu wejść #12 odebrać High clear i overcast według raportu.
