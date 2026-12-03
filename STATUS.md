@@ -1559,3 +1559,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dwie bazowe generacje Win64 zmieniły 4 z 80 plików. Wymienione fileID: scena 2030/2035, kontener siatek 142/143, ciągnik 202/465, naczepa 163/389. `HillRampCollider.asset` zachował identyfikator.
 - Następny krok: zastosować zmiany generatora i wykonać `pwsh artifacts/codex-b068-drivinglab-s25/run-fixed.ps1 -Visual -Tests`.
+
+- Implementacja aktualizuje istniejące subassety siatek i przenosi zapisane fileID na obiekty o tej samej tożsamości w scenie i prefabach. Zebrano sześć kadrów bazowych High clear/overcast.
+- Następny krok: `pwsh artifacts/codex-b068-drivinglab-s25/run-fixed.ps1 -Visual -Tests`.

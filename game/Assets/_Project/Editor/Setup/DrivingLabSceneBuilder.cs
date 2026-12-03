@@ -12,6 +12,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 using L = Game.Gameplay.DrivingLabLayout;
 using EditorTools = Game.Editor.Build.EditorTools;
 
@@ -94,6 +95,7 @@ namespace Game.Editor.Setup
             CreateTrailerPrefab(data, gbMats);
             var prefab = DrivingVehiclePrefabs.Tractor(out bool grayboxTractor);
             var trailerPrefab = DrivingVehiclePrefabs.Trailer(out _);
+            var previousScene = DrivingLabFileIds.CaptureScene(ScenePath);
 
             // ---- materials ----
             var asphaltTex = Tex("T_Asphalt", 512, AsphaltPixel);
@@ -231,7 +233,7 @@ namespace Game.Editor.Setup
             BuildWetPad(ground, marks, signs, wet);
             BuildStraight(ground, marks, signs);
 
-            SaveMeshes();
+            SaveMeshes(scene);
 
             // ---- truck + trailer, camera, bootstrap ----
             var truck = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
@@ -283,7 +285,7 @@ namespace Game.Editor.Setup
             // The cab / exterior control cameras of the art truck (cab-driver, cab-dash, truck-34 ...), as in the region scenes.
             if (!grayboxTractor) TruckAssetBuilder.AddControlCameras(truck.transform, followTruck: false);
 
-            EditorSceneManager.SaveScene(scene, ScenePath);
+            DrivingLabFileIds.SaveScene(scene, ScenePath, previousScene);
             BuildScenes.Apply();
             AssetDatabase.SaveAssets();
             Debug.Log($"[SETUP] DrivingLab written: {ScenePath}, prefab {PrefabPath}");
@@ -384,17 +386,15 @@ namespace Game.Editor.Setup
         static GameObject CreateTractorPrefab(VehicleDataAsset data, TractorDimensions dims, GrayboxMaterials mats)
         {
             var body = GrayboxTractorBuilder.Build(data, dims, mats);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(body.gameObject, PrefabPath);
-            UnityEngine.Object.DestroyImmediate(body.gameObject);
-            return prefab;
+            try { return DrivingLabFileIds.SavePrefab(body.gameObject, PrefabPath); }
+            finally { UnityEngine.Object.DestroyImmediate(body.gameObject); }
         }
 
         static GameObject CreateTrailerPrefab(VehicleDataAsset data, GrayboxMaterials mats)
         {
             var body = GrayboxTrailerBuilder.Build(data, new TrailerDimensions(), mats);
-            var prefab = PrefabUtility.SaveAsPrefabAsset(body.gameObject, TrailerPrefabPath);
-            UnityEngine.Object.DestroyImmediate(body.gameObject);
-            return prefab;
+            try { return DrivingLabFileIds.SavePrefab(body.gameObject, TrailerPrefabPath); }
+            finally { UnityEngine.Object.DestroyImmediate(body.gameObject); }
         }
 
         // ------------------------------------------------------------------ Stage 2 lab areas
@@ -434,7 +434,10 @@ namespace Game.Editor.Setup
                 for (int sgn = -1; sgn <= 1; sgn += 2)
                 {
                     // Rubber bumper 0.25 × 0.40 m, 0.12 m proud of the dock face, top 0.15 m above the dock floor (WORKING_VALUE).
-                    var b = Solid(dock, $"Bumper_{i + 1}{(sgn < 0 ? "L" : "R")}", MeshGen.Slab(new Vector3(0.25f, 0.40f, 0.12f), 1f, "Bumper"),
+                    // Retain the names assigned by the previous generator, independent of mesh creation order.
+                    int bumperIndex = i * 2 + (sgn < 0 ? 0 : 1);
+                    string meshName = bumperIndex == 0 ? "Bumper" : FormattableString.Invariant($"Bumper_{bumperIndex}");
+                    var b = Solid(dock, $"Bumper_{i + 1}{(sgn < 0 ? "L" : "R")}", MeshGen.Slab(new Vector3(0.25f, 0.40f, 0.12f), 1f, meshName),
                         new Vector3(x + sgn * 0.85f, L.DockHeight - 0.05f, L.DockFaceZ - 0.06f), m.rubber, SurfaceKind.Concrete);
                     b.isStatic = true;
                     Paint(marks, $"DockGuide_{i + 1}{(sgn < 0 ? "L" : "R")}", new Vector3(x + sgn * 1.65f, 0, L.DockFaceZ - L.DockGuideLength * 0.5f - 0.5f),
@@ -679,19 +682,51 @@ namespace Game.Editor.Setup
             return existing;
         }
 
-        static void SaveMeshes()
+        static void SaveMeshes(Scene scene)
         {
-            AssetDatabase.DeleteAsset(MeshAssetPath);
-            var container = new Mesh { name = "DrivingLab_Meshes" };
-            AssetDatabase.CreateAsset(container, MeshAssetPath);
-            var used = new HashSet<string>();
-            foreach (var m in s_Meshes)
+            var container = AssetDatabase.LoadMainAssetAtPath(MeshAssetPath);
+            if (container == null)
             {
-                string n = m.name; int k = 1;
-                while (!used.Add(n)) n = m.name + "_" + (k++);
-                m.name = n;
-                AssetDatabase.AddObjectToAsset(m, container);
+                container = new Mesh { name = "DrivingLab_Meshes" };
+                AssetDatabase.CreateAsset(container, MeshAssetPath);
             }
+
+            var existing = new Dictionary<string, Mesh>(StringComparer.Ordinal);
+            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(MeshAssetPath))
+                if (asset is Mesh mesh && mesh != container) existing.Add(mesh.name, mesh);
+
+            var used = new HashSet<string>(StringComparer.Ordinal);
+            var replacements = new Dictionary<Mesh, Mesh>();
+            foreach (var generated in s_Meshes)
+            {
+                if (!used.Add(generated.name))
+                    throw new InvalidDataException("Duplicate DrivingLab mesh name: " + generated.name);
+                if (existing.TryGetValue(generated.name, out var saved))
+                {
+                    EditorUtility.CopySerialized(generated, saved);
+                    EditorUtility.SetDirty(saved);
+                    replacements.Add(generated, saved);
+                }
+                else
+                {
+                    AssetDatabase.AddObjectToAsset(generated, container);
+                }
+            }
+
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                foreach (var filter in root.GetComponentsInChildren<MeshFilter>(true))
+                    if (filter.sharedMesh != null && replacements.TryGetValue(filter.sharedMesh, out var filterMesh))
+                        filter.sharedMesh = filterMesh;
+                foreach (var collider in root.GetComponentsInChildren<MeshCollider>(true))
+                    if (collider.sharedMesh != null && replacements.TryGetValue(collider.sharedMesh, out var colliderMesh))
+                        collider.sharedMesh = colliderMesh;
+            }
+            foreach (var generated in replacements.Keys)
+                UnityEngine.Object.DestroyImmediate(generated);
+            s_Meshes.Clear();
+
+            // Keep historical sub-assets available to scenes that still reference their fileIDs.
             AssetDatabase.SaveAssets();
         }
 
