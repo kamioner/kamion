@@ -1932,3 +1932,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `git diff -- tools/worldgen/wave_inputs.py` — porównać metadane źródeł przed zapisem indeksów.
 - Krok 3. Generator odrzuca konflikt 4 wspólnych pól i zgłasza identyfikatory źródeł. Testy po zmianie: 96 OK, 1 FAIL w istniejącym teście fallbacku NMT (dodatkowe pole `margin_samples`); cztery zestawy budżetowe przeszły.
 - Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b198-s25/audit_compatibility.py` — porównać regionalne indeksy na danych etapów 1–9.
+- Krok 4. Audyt etapów 1–9: 144 wpisy kafli, wszystkie 432 indeksy identyczne bajtowo przed/po. W repo 292 indeksy zgodne z planem, 2 zastane rozbieżności dostępności (dk65-05 i dk65-06), 138 bez zapisanego pliku. Zastany błąd testu fallbacku odtworzono na kodzie bazowym. Obejrzano PNG wyników pytest przed/po.
+- Następny krok dla lidera po publikacji #12 `git diff 30eac1e7e..codex-b198-s25 -- tools/worldgen/wave_inputs.py tests/gis/test_wave_offline.py`. B-198 nie wymaga odświeżenia kafli. Raport i dowody w `artifacts/codex-b198-s25/`.
