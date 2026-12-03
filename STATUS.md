@@ -1913,3 +1913,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `bcf9690c5`, 193 pozycje. Sprawdzono instrukcje, HANDOVER, ADR 0173/0281 i raporty fal 21–27, licencji, wydajności GIS oraz B-039. Przygotowanie fal, indeks licencji i wcześniejsze próby determinizmu mają już dowody.
 - Następny krok. `rg -n 'manifest|cache|sha256|sorted' tools/worldgen/wave_preflight.py tools/worldgen/wave_inputs.py tools/worldgen/build_region.py` i weryfikacja nowych kandydatów w kodzie oraz testach.
+
+## codex-backlog-r9-s25 · kolejka i próby
+
+- Dodano B-194–B-213 oraz TOP-20. GIS 77/77. Próby źródłowe pokazały odrzucony CRLF, stary wynik ekstrakcji ZIP i ciche pominięcie nieznanego kafla. Obejrzano archiwalne pary High clear i overcast ze Starosielc.
+- Następny krok. `git diff --check bcf9690c5` i kontrola numeracji, kolejki oraz plików dowodowych.
