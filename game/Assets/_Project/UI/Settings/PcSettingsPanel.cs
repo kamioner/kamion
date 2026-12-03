@@ -134,10 +134,6 @@ namespace Game.UI.Settings
                 m_RevertWindow = PcSettingsRuntime.ReadCurrentDisplay();
                 m_PreviewDisplay = Pending.display.Clone();
             }
-            PcSettingsRuntime.Commit(Pending, previewDisplay);
-            Applied = PcSettingsRuntime.Current.Clone();
-            Pending = Applied.Clone();
-            if (previewDisplay) Pending.display = m_PreviewDisplay.Clone();
             HudPreferences.Set(m_HudPending);
             m_HudApplied = m_HudPending = HudPreferences.Current;
             UiPreferences.TouchControls = m_TouchPending;
@@ -149,6 +145,10 @@ namespace Game.UI.Settings
                 c.Save();
                 m_MirrorsApplied = m_MirrorsPending;
             }
+            PcSettingsRuntime.Commit(Pending, previewDisplay);
+            Applied = PcSettingsRuntime.Current.Clone();
+            Pending = Applied.Clone();
+            if (previewDisplay) Pending.display = m_PreviewDisplay.Clone();
             if (previewDisplay) OpenConfirm();
             RefreshAll();
         }

@@ -43,9 +43,9 @@ internal static class Program
                 return 0;
             case "verify":
                 RunInterrupted();
-                RunDecision("keep", "1280x720 borderless");
-                RunDecision("timeout", "1600x900 windowed");
-                RunDecision("revert", "1600x900 windowed");
+                RunDecision("keep", "1280x720 borderless", "1280x720 borderless");
+                RunDecision("timeout", "1600x900 windowed", "1600x900 windowed");
+                RunDecision("revert", "1440x810 windowed", "1600x900 windowed");
                 Console.WriteLine("PASS 4/4");
                 return 0;
             default:
@@ -96,6 +96,8 @@ internal static class Program
     static void Decide(string command)
     {
         PcSettingsRuntime.ApplyAtStartup(false, false);
+        // Simulate a live window resize after startup. Revert must restore this window, while restart uses the file.
+        if (command == "revert") Screen.SetResolution(1440, 810, FullScreenMode.Windowed);
         var originalWindow = PcSettingsRuntime.ReadCurrentDisplay();
         var confirmed = PcSettingsRuntime.Current.display.Clone();
         var proposal = ApplyProposal();
@@ -130,16 +132,16 @@ internal static class Program
         Console.WriteLine("decision=" + command + " window=" + Display(PcSettingsRuntime.ReadCurrentDisplay()));
     }
 
-    static void RunDecision(string command, string display)
+    static void RunDecision(string command, string window, string restartDisplay)
     {
         var store = Seed("after-" + command);
         using var child = Start(command, store.Directory);
         string state = ReadLine(child);
         Wait(child);
         Check(child.ExitCode == 0, "Decision failed: " + command);
-        Check(state == "decision=" + command + " window=" + display, state);
+        Check(state == "decision=" + command + " window=" + window, state);
         Console.WriteLine(state);
-        CheckRestart(store, display);
+        CheckRestart(store, restartDisplay);
     }
 
     static void CheckRestart(PcSettingsStore store, string display)
