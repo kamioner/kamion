@@ -1928,3 +1928,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt rundy 9 potwierdza ciche pominięcie `pliot`. Sprawdzono implementację, HANDOVER i raporty. Kolejka etapu 7 obejmuje także `odswiezane.csv` (ADR 0357).
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py tests/gis/test_wave_preflight.py -k 'regional_inputs'` po dodaniu regresji.
+
+## codex-b197-s25 · regresja przed zmianą
+
+- Próba offline przez `wgpy.cmd` dała 3 PASS i 3 FAIL. Brak błędu dla literówki i listy mieszanej, a preflight zgłasza brak PBF przed sprawdzeniem wyboru.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py tests/gis/test_wave_preflight.py -k regional_inputs` po wdrożeniu wspólnej walidacji.
