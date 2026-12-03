@@ -1953,3 +1953,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeczytano reguły, wcześniejszą recenzję, HANDOVER i indeks raportów. Raporty autorów dokumentują wykonanie zadań. Nie znaleziono recenzji tego zestawu 15 głów. Przypięto HEAD i merge-base każdej gałęzi.
 - Następny krok: `git diff codex-b194-s25...main -- tools/worldgen; git diff main...codex-b194-s25 -- tools/worldgen` i analogicznie dla reszty zestawu.
+
+## codex-review-held4-s25 · stemple i próby
+
+- Syntetyczny pomiar z funkcją `wave_preflight.signature` wykazał zmianę stempli world/tile w 9 z 15 gałęzi, przy 0 zmian prepare/pilot/anchor na tych samych wejściach. Budżety GIS 77/77. Odtworzono rozjazd cache B-195 oraz akceptację zmienionych bajtów B-199.
+- Następny krok: `git diff d58acb6d8...codex-b180-s25 -- tools/blender/truck/interior/check_export.py`, próby wybranych regresji offline i raport WYNIKI.md.
