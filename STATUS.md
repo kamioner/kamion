@@ -1482,3 +1482,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-trailer-merge-s25 · scalenie i eksport
 - Scalono źródła B-062 i B-064 oraz zachowano historię obu stron w STATUS.md. Blender 4.2.16 odtworzył 3 FBX, 87 PNG i manifest (635 s). LOD0–2: 88 996 / 24 499 / 7 850 trójkątów. Odświeżono zrzut pomiarów naczepy.
 - Następny krok: `& 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 -P tools/blender/truck/trailer/check_export.py`.
+
+## codex-trailer-merge-s25 · bramki offline
+- Macierz B-062 171/171, fotometria B-064 187/187, pytest 83/83 (76 GIS i 7 wyposażenia). Walidator eksportu PASS. Sprawdzono rozdzielone komory lamp, osłony R73 i belkę R58 we wszystkich LOD. Zapisano kadry Blender po zmianach.
+- Następny krok: `pwsh -File artifacts/codex-trailer-merge-s25/unity-qa.ps1 -Stage after`.
