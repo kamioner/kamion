@@ -52,9 +52,9 @@ namespace NavRunner.Tests
                 Assert.True(catalog.SamePickupAvailability(start.Tile, Preset, AnchorX, AnchorY, start.Position, now.Position));
                 Assert.True(scan.MoveNext());
                 Assert.Equal(i + 1, trip.StepCount);
+                Assert.Same(i == 0 ? null : trip, scan.Current);
                 Assert.False(start.CanReusePlan(now));
             }
-            Assert.Same(trip, scan.Current);
             Assert.False(scan.MoveNext());
             Assert.Equal(1, creates);
             Assert.True(start.CanReusePlan(start));

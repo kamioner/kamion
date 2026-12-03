@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Skan zachowuje stały punkt startowy z tolerancją 0,25 m / 2° (WORKING_VALUE), sprawdza promień odbioru i kontekst zestawu. Wybór ponownie sprawdza kwalifikację i wymaga dokładnej pozy do użycia zachowanego planu. .NET 144/144 przed, 152/152 po, w tym 8 nowych prób.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b156-s25 · przekazanie
+
+- .NET 152/152 z asercją publikacji dopiero po drugim odcinku. GIS 77/77 w 106,19 s. Obejrzano oba PNG, zweryfikowano SHA-256 ośmiu kopii raportu i dowodów. Brak kafli do odświeżenia.
+- Następny krok lidera po #12. `git diff 0d7d0e871..codex-b156-s25` i odbiór z `artifacts/codex-b156-s25/WYNIKI.md`.
