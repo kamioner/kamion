@@ -1928,3 +1928,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG z pomiaru osi `wide-half`. Przed poprawką zapisano 47 punktów wykresu do wyjątku, po poprawce 65 punktów z całego zakresu. Pełny runner 17/23, sześć niezgodności schematu 5/6 sprzed B-191. Zaktualizowano oba wiersze backlogu.
 - Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-b191-s25/pytest-gis.log`.
+
+## codex-b191-s25 · przekazanie
+
+- GIS 77/77. Raport, pomiary przed i po oraz obejrzane PNG są w `artifacts/codex-b191-s25/`. Kafle do odświeżenia z powodu B-191: brak.
+- Następny krok lidera po publikacji #12 i zajęciu slotu. `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter 'Game.Tests.PcWheelDataTests;Game.Tests.PcWheelInputTests'`.
