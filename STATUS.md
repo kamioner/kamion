@@ -1774,3 +1774,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b104-noreturn-s25
 - Krok 1. Audyt: ADR 0168 dostarcza maskę strefy i filtr celu. NavigationService nie ostrzega przy wjeździe bez prowadzenia. Zakres odbioru to wiersz 5 kolejki zamrożenia.
 - Następny krok: dotnet test -c Release tools/nav-runner/NavRunner.sln
+- Krok 2. Baza nav-runner: 119/119. Ostrzeżenie podłączono do próbkowania drogi i paska minimapy. Dodano 4 przypadki xUnit, w tym ponowny wjazd i prowadzenie. Czas wyświetlania 5 s to WORKING_VALUE.
+- Następny krok: dotnet test -c Release tools/nav-runner/NavRunner.sln

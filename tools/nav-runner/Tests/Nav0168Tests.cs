@@ -330,6 +330,63 @@ namespace NavRunner.Tests
             for (int e = 0; e < plain.EdgeCount; e++) Assert.False(plain.EdgeNoReturn(e));
         }
 
+        [Fact]
+        public void NoReturnWarning_FreeDriving_OncePerEntry()
+        {
+            var g = TrapGraph();
+            var warning = new NoReturnWarning();
+
+            bool Sample(float x, float y, float now) =>
+                warning.Sample(g, g.Snap(new Vector2(x, y), 30f, out _, out _, out _), false, now);
+
+            Assert.False(Sample(180f, 0f, 0f));
+            Assert.False(warning.Visible(0f));
+            Assert.True(Sample(220f, 0f, 1f));
+            Assert.True(warning.Visible(1f));
+            Assert.False(Sample(350f, 0f, 2f));
+            Assert.False(Sample(420f, 0f, 3f));
+            Assert.False(Sample(420f, -50f, 4f)); // temporarily unmatched
+            Assert.False(Sample(420f, 0f, 5f));
+            Assert.False(warning.Visible(6f)); // entry at t=1, subsequent samples do not renew it
+            Assert.False(Sample(180f, 0f, 7f));
+            Assert.True(Sample(220f, 0f, 8f));
+            Assert.True(warning.Visible(8f));
+            Assert.False(Sample(180f, 0f, 9f));
+            Assert.False(warning.Visible(9f)); // leaving also hides an active warning
+        }
+
+        [Theory]
+        [InlineData(true, 6)]  // ordinary interior dead end
+        [InlineData(false, 4)] // older graph without a boundary flag
+        public void NoReturnWarning_NoMarkedZone_IsSilent(bool hasBoundary, int edge)
+        {
+            var g = TrapGraph();
+            if (!hasBoundary)
+            {
+                g.NodeFlags[5] = 0;
+                g.BuildAdjacency();
+            }
+            var warning = new NoReturnWarning();
+            Assert.False(warning.Sample(g, edge, false, 1f));
+            Assert.False(warning.Visible(1f));
+        }
+
+        [Fact]
+        public void NoReturnWarning_WithDestination_SuppressedUntilNextEntry()
+        {
+            var g = TrapGraph();
+            var warning = new NoReturnWarning();
+            Assert.False(warning.Sample(g, 4, true, 1f));
+            Assert.False(warning.Visible(1f));
+            Assert.False(warning.Sample(g, 5, false, 2f)); // guidance ended inside the same zone
+            Assert.False(warning.Visible(2f));
+            Assert.False(warning.Sample(g, 0, false, 3f));
+            Assert.True(warning.Sample(g, 4, false, 4f));
+            Assert.True(warning.Visible(4f));
+            Assert.False(warning.Sample(g, -1, true, 5f)); // destination set between road samples
+            Assert.False(warning.Visible(5f));
+        }
+
         /// <summary>Same numbers as tools/worldgen/navgraph/dead_ends.py on the committed region file (ADR 0169).</summary>
         [Fact]
         public void NoReturn_Region_MatchesAudit_PlannerAndSnapAvoidIt()

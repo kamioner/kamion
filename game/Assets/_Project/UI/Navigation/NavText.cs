@@ -29,6 +29,7 @@ namespace Game.UI.Navigation
         public const string AlreadyThere = "Jesteś już w tym miejscu";
         public const string Arrived = "Cel osiągnięty";
         public const string OffRoute = "Poza trasą";
+        public const string PointOfNoReturn = "Punkt bez powrotu";
         public const string Rerouting = "Nowa trasa";
         public const string Then = "potem";
         public const string Exit = "zjazd";

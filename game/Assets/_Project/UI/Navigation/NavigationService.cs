@@ -40,6 +40,7 @@ namespace Game.UI.Navigation
         Mesh m_StaticDay, m_StaticNight;
         float m_StreetT;
         ushort m_Street;
+        NoReturnWarning m_NoReturn;
         float m_RestoreAt = -1f;
         bool m_TestPose;
         Vector2 m_RestoreGoal;
@@ -87,6 +88,8 @@ namespace Game.UI.Navigation
         /// <summary>The planned route: the multi-tile trip's combined path when a trip is active (ADR 0302).</summary>
         public RoutePath Path => m_Trip != null && m_Trip.Combined != null ? m_Trip.Combined : m_Path;
         public NavGuidance Guidance => m_Guide;
+        bool HasDrivingDestination => m_Guide.HasRoute || m_Trip != null || m_RestoreAt >= 0f;
+        public bool ShowNoReturnWarning => HasPosition && !HasDrivingDestination && m_NoReturn.Visible(Time.unscaledTime);
         public bool Ready => m_Graph != null && m_Map != null;
         public bool Night => NightSource != null && NightSource();
         /// <summary>ADR 0300: bumped whenever the static map changes (tile switch, neighbour set); map views re-fetch
@@ -126,6 +129,7 @@ namespace Game.UI.Navigation
         {
             Voice.LogEnabled = NavLogRequested();
             m_Graph = RouteGraph.Load(regionId);
+            m_NoReturn = default;
             m_Map = NavMapData.Load(regionId);
             if (m_Graph == null) { Debug.LogWarning("[NAV] no routing graph for region '" + regionId + "'"); return; }
             m_Planner = new RoutePlanner(m_Graph);
@@ -191,6 +195,8 @@ namespace Game.UI.Navigation
             Vector2 pin = Pin + oldToNew;
             AnchorX -= oldToNew.x; AnchorY -= oldToNew.y;
             m_Graph = g;
+            m_NoReturn = default;
+            m_StreetT = 0f;
             m_Map = NavMapData.Load(newRegionId);
             m_Planner = new RoutePlanner(g);
             m_Path = RoutePath.For(g);
@@ -269,12 +275,15 @@ namespace Game.UI.Navigation
             if (Voice.Active && m_Guide.HasRoute && m_Guide.OnRoute) Voice.Update(m_Trip != null && m_Trip.Combined != null ? m_Trip.NamesGraph : m_Graph, Path, ref m_Guide, SpeedMs, Time.unscaledTime);
             UpdateRestriction(Time.unscaledDeltaTime);
             m_StreetT -= Time.unscaledDeltaTime;
+            int e = -1;
             if (m_StreetT <= 0f && HasPosition)
             {
                 m_StreetT = 0.5f;
-                int e = m_Graph.Snap(Position, 30f, out _, out _, out _);
+                e = m_Graph.Snap(Position, 30f, out _, out _, out _);
                 m_Street = e >= 0 ? m_Graph.EdgeName[e] : (ushort)0;
             }
+            if (m_NoReturn.Sample(m_Graph, e, HasDrivingDestination, Time.unscaledTime) && Voice.LogEnabled)
+                Debug.Log("[NAV] " + NavText.PointOfNoReturn);
         }
 
         /// <summary>ADR 0307: next limited stretch ahead. On the route every frame (a loop over the route's few
@@ -339,6 +348,7 @@ namespace Game.UI.Navigation
         public void SetGraphForTest(RouteGraph g)
         {
             m_Graph = g;
+            m_NoReturn = default;
             m_Planner = new RoutePlanner(g);
             m_Path = RoutePath.For(g);
             m_Tracker.Reset();
