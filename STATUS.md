@@ -1699,3 +1699,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline: xUnit 340/340, sześć scenariuszy ruszania 65/65 kontroli, budżety GIS 76/76. Zweryfikowano kolejność i liczbę kolumn CSV we wszystkich próbkach oraz obejrzano trzy wykresy A/B.
 - Próba 3400 Nm na prywatnych definicjach 65/65. Pozostawiono 4000 Nm WORKING_VALUE. Na +6% energia poślizgu po poprawce wynosi 52,03 kJ dla pustego i 219,74 kJ dla 40 t.
 - Następny krok dla lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-truck-merge-s25/WYNIKI.md`. Odbiór Unity Win64 pod slotem heavy.
+
+## codex-b033-lod-s25
+
+- Audyt odbioru B-033 na f34f666c8. B-035 r2 i reguły dojść ADR 0124 są w kodzie. Zacieki tynku nadal mają UV1 wyłącznie w LOD0, a miejsce na rząd kubłów jest sprawdzane punktowo.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
