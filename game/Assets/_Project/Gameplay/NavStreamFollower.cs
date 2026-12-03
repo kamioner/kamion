@@ -3,7 +3,6 @@ using Game.Core.Navigation;
 using Game.UI.CabDisplays;
 using Game.UI.Navigation;
 using Game.Vehicle.Runtime;
-using Game.World;
 using Game.World.Streaming;
 using UnityEngine;
 
@@ -209,8 +208,7 @@ namespace Game.Gameplay
 
         bool CanStartJob(WorldStreamer ws, NavTripData job)
         {
-            bool InBuild(string id) => Application.CanStreamedLevelBeLoaded(RegionScenes.TileSceneNameFor(id, ws.contentTier));
-            if (!nav.HasPosition || !m_Jobs.DeliveryAvailable(job, nav.regionId, InBuild)) return false;
+            if (!nav.HasPosition || ws.Policy == null || !m_Jobs.DeliveryAvailable(job, nav.regionId, ws.Policy.IsTileAvailable)) return false;
             var body = vehicle.GetComponent<VehicleBody>();
             if (body == null || !body.Coupled || body.Trailer == null ||
                 body.Trailer.Preset.ToString() != job.cargoPreset) return false;

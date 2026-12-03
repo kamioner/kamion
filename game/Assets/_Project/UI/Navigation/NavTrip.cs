@@ -30,7 +30,7 @@ namespace Game.UI.Navigation
             return null;
         }
 
-        public bool DeliveryAvailable(NavTripData job, string region, Func<string, bool> tileInBuild)
+        public bool DeliveryAvailable(NavTripData job, string region, Func<string, bool> tileAvailable)
         {
             var required = job.stage == 0 ? requiredTiles : Array.Find(stages ?? Array.Empty<CargoStage>(), s => s.id == job.stage)?.requiredTiles;
             return job.surveyAccepted && job.tiles != null && job.tiles.Length > 0 &&
@@ -38,8 +38,8 @@ namespace Game.UI.Navigation
                 job.joins?.Length == job.tiles.Length - 1 && job.pickupRadiusM > 0 &&
                 job.pickupX > 0 && job.pickupY > 0 && job.goalX > 0 && job.goalY > 0 &&
                 required != null && required.Length > 0 &&
-                Array.TrueForAll(required, id => tileInBuild(id)) &&
-                Array.TrueForAll(job.tiles, id => tileInBuild(id));
+                Array.TrueForAll(required, id => tileAvailable(id)) &&
+                Array.TrueForAll(job.tiles, id => tileAvailable(id));
         }
     }
 

@@ -22,6 +22,8 @@
     <Compile Include="../../../game/Assets/_Project/Core/Navigation/*.cs" Exclude="../../../game/Assets/_Project/Core/Navigation/NavVoicePlayer.cs;../../../game/Assets/_Project/Core/Navigation/NavVoiceBank.cs" LinkBase="Navigation" />
     <Compile Include="../../../game/Assets/_Project/UI/Navigation/NavTrip.cs" Link="Navigation/NavTrip.cs" />
     <Compile Include="../../../game/Assets/_Project/UI/Navigation/TripSelection.cs" Link="Navigation/TripSelection.cs" />
+    <Compile Include="../../../game/Assets/_Project/World/Runtime/RegionScenes.cs" Link="Streaming/RegionScenes.cs" />
+    <Compile Include="../../../game/Assets/_Project/World/Runtime/Streaming/StreamingPolicy.cs;../../../game/Assets/_Project/World/Runtime/Streaming/StreamingContentChoice.cs;../../../game/Assets/_Project/World/Runtime/Streaming/TileGraph.cs;../../../game/Assets/_Project/World/Runtime/Streaming/TileSceneSource.cs" Link="Streaming/%(Filename)%(Extension)" />
     <Compile Include="*.cs" />
   </ItemGroup>
 

@@ -372,9 +372,7 @@ namespace Game.World.Streaming
             t.scene = start.gameObject.scene;
             Register(t, start, FindStartRoute(start.gameObject.scene));
             t.nextChunk = t.chunks.Length;   // already active
-            Policy.InitResident(startTile);
-            for (int i = 0; i < m_Tiles.Length; i++)
-                if (i != startTile && !source.IsAvailable(graph.Tiles[i].id, contentTier)) Policy.SetUnavailable(i);
+            Policy.InitResident(startTile, source, contentTier);
             Policy.SetPinned(startTile);
             Place(t);
             SetRouteLinks(RouteLinks.LoadDefault(graph));
