@@ -1,6 +1,12 @@
+from collections import Counter
+from contextlib import contextmanager
+import hashlib
+import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
+from unittest.mock import patch
 
 import numpy as np
 import pytest
@@ -8,9 +14,106 @@ from rasterio.io import MemoryFile
 from rasterio.transform import from_origin
 
 from tools.worldgen import powiaty, wave_preflight as wave
+from tools.worldgen import regions
 from tools.worldgen.navgraph.build_route_graph import audit_unmapped, non_routable_restrictions
 from tools.worldgen.regions import get
 from tools.worldgen.wave_corridors import matches
+
+
+@pytest.mark.parametrize("conflict", [None, "sha256", "size_bytes"])
+def test_inputs_overlap(tmp_path, monkeypatch, conflict):
+    plan = tmp_path / "plan"
+    plan.mkdir()
+    manifests = tmp_path / "Data/SourceManifests"
+    manifests.mkdir(parents=True)
+    region = tmp_path / "regions/pilot"
+    region.mkdir(parents=True)
+    (region / "region.yaml").write_text(
+        "teryt_powiat: 2061\norigin: {x: 0, y: 0}\nbbox: {xmin: 0, ymin: 0, xmax: 1, ymax: 1}\n",
+        encoding="utf-8",
+    )
+    payloads = {}
+
+    def payload(name, data):
+        path = tmp_path / name
+        path.write_bytes(data)
+        payloads[path] = len(data)
+        return dict(local_path=name, sha256=hashlib.sha256(data).hexdigest(), size_bytes=len(data))
+
+    def manifest(name, record):
+        document = dict(license="fixture", attribution="fixture", provider="fixture", product=name, files=[record])
+        (manifests / (name + ".json")).write_text(json.dumps(document), encoding="utf-8")
+
+    package = payload("bdot.zip", b"b" * 4096)
+    manifest("gugik-bdot10k-2061", package)
+    manifest("gugik-lod1-2024-2061", payload("lod1.zip", b"1" * 2048))
+    manifest("gugik-lod2-2017-2061", payload("lod2.zip", b"2" * 1024))
+    packages = "pilot,bdot10k,2061,LOKALNIE\n"
+    if conflict:
+        bad_pin = dict(package)
+        bad_pin[conflict] = "0" * 64 if conflict == "sha256" else package["size_bytes"] + 1
+        manifest("gugik-bdot10k-2002", bad_pin)
+        packages += "pilot,bdot10k,2002,LOKALNIE\n"
+
+    pins = []
+    for product, size in (("nmt", 512), ("orto", 256)):
+        name = f"gugik-{product}-fixture"
+        record = dict(payload(f"{product}.tif", b"r" * size), godlo="sheet")
+        manifest(name, record)
+        pins.append(f"{name},sheet,{record['local_path']},{record['sha256']}\n")
+    for name, contents in (
+        ("queue.csv", "tile\npilot\n"),
+        ("cache.csv", "manifest,godlo,local_path,sha256\n" + "".join(pins)),
+        ("arkusze.csv", "region,produkt,godło_1_5000,status\npilot,NMT,sheet,LOKALNIE\npilot,ORTO,sheet,LOKALNIE\n"),
+        ("paczki-powiatowe.csv", "region,paczka,teryt,status\n" + packages),
+    ):
+        (plan / name).write_text(contents, encoding="utf-8")
+
+    monkeypatch.setattr(wave, "ROOT", tmp_path)
+    monkeypatch.setattr(wave, "REGIONS", region.parent)
+    monkeypatch.setattr(wave, "MANIFESTS", manifests)
+    monkeypatch.setattr(wave.powiaty, "powiaty_for_bbox", lambda _: ["2061"])
+    monkeypatch.setattr(wave.fetch_osm, "cached_pbf", lambda: tmp_path / "unused.pbf")
+    monkeypatch.setattr(wave, "restrictions", lambda _: None)
+    monkeypatch.setattr(regions, "source_pins", lambda _: {})
+    monkeypatch.setattr(sys, "argv", ["wave_preflight", "inputs", str(plan), "--tiles", "pilot", "--write"])
+
+    opens = Counter()
+    bytes_read = Counter()
+    original_open = Path.open
+
+    @contextmanager
+    def count_reads(stream, name):
+        with stream:
+            read = stream.read
+
+            def counted_read(*args):
+                data = read(*args)
+                bytes_read[name] += len(data)
+                return data
+
+            with patch.object(stream, "read", counted_read):
+                yield stream
+
+    def tracked_open(path, mode="r", *args, **kwargs):
+        stream = original_open(path, mode, *args, **kwargs)
+        if mode == "rb" and path in payloads:
+            opens[path.name] += 1
+            return count_reads(stream, path.name)
+        return stream
+
+    monkeypatch.setattr(Path, "open", tracked_open)
+    if conflict:
+        with pytest.raises(ValueError, match=r"Niezgodny cache: .*bdot\.zip"):
+            wave.main()
+        assert not list(manifests.glob("wave-offline-*.json"))
+    else:
+        wave.main()
+        assert (manifests / "pilot.gugik-availability.json").is_file()
+    print(f"{conflict or 'compatible'}: {opens.total()} opens, {bytes_read.total()} bytes; "
+          f"{dict(opens)}, {dict(bytes_read)}")
+    assert opens == {path.name: 1 for path in payloads}
+    assert bytes_read == {path.name: size for path, size in payloads.items()}
 
 
 @pytest.fixture

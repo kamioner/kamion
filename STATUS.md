@@ -1928,3 +1928,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-199 nadal otwarte. Kod `inputs` uruchamia dwa niezależne odczyty SHA-256 paczek. Brak dowodu rozwiązania w HANDOVER, raportach WYNIKI.md i historii.
 - Następny krok po dodaniu próby nakładających się przypięć. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_wave_preflight.py -k overlap --basetemp artifacts/codex-b199-s25/tmp-before`.
+
+- Próba bazowa na 5 plikach GUGiK. We wszystkich 3 przypadkach 6 otwarć i 12 032 B, w tym 2 odczyty BDOT. Konflikty SHA-256 i rozmiaru odrzucono przed zapisem indeksów. Test wykrył nadmiarowy odczyt w `e02541328`.
+- Następny krok po współdzieleniu skrótów. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_wave_preflight.py -k overlap --basetemp artifacts/codex-b199-s25/tmp-after`.
