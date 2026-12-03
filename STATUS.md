@@ -1542,3 +1542,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt potwierdził promień toczny 0,524 m, naciski solo 73/27 % bez paliwa oraz 7000 kg z pięciu elementów aktualnego JSON. ADR 0280 zmienia położenie tridemu na 7,63 m. W VRD brakuje porównania tary z wyposażeniem i sztywności 1,0e6 N/m z R3-125.
 - Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only park_flat_5min_comb --out artifacts/codex-b073-tyre-s25/runner` oraz weryfikacja kart źródłowych R3 i ADR 0280.
+
+- Krok 2. Karta z ADR 0280 §7 podaje ok. 6160 kg standardowej firanki z rozstawem 7,63 m. R3-125 potwierdza 880,3 kN/m przy 850 kPa, a S7 daje warunkową sieczną ok. 1006 kN/m. Uzupełniono VRD i zakończono cztery bramki budżetowe (76/76).
+- Następny krok: `dotnet run -c Release --project artifacts/codex-b073-tyre-s25/harness "-p:KamionRoot=$((Get-Location).Path)" -- artifacts/codex-b073-tyre-s25 (git rev-parse --short HEAD)` — porównać obecną konfigurację z wariantami 6500 kg i 880300 N/m.
