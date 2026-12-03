@@ -322,12 +322,12 @@ Shader "Kamion/Truck Exterior"
                 edge *= 0.55 + 0.45 * saturate(1.0 - hb / H);
                 // (3) cavities
                 half cav = 0.45 * (1.0 - ao);
-                // (1b) review s19 P1-1: spatter - coarse droplet texture only in the last ~14 cm above the sill and below it
-                // (sill, RUPD beam, lamp housings). ~1 cm cells; replaced by its mean when a cell is under ~3 px.
+                // B-083: a continuous spray film at and below the sill, with fine variation around its mean.
+                // The old threshold on 1 cm cells gave the sill and R70 panels hard camouflage patches.
                 half sw = 1.0 - smoothstep(0.0, 0.14, hb);
-                half spAa = saturate(1.5 - fwidth(lp.x) * 90.0 * 3.0);
-                half sp = lerp(0.35, smoothstep(0.45, 0.65, KNoise(lp.xy * 90.0 + seed * 7.0)), spAa);
-                film += 0.5 * sw * sp;
+                float2 sprayUV = lp.xy * 160.0 + seed * 7.0;
+                half spAa = saturate(1.5 - 3.0 * max(fwidth(sprayUV.x), fwidth(sprayUV.y)));
+                film += sw * (0.18 + 0.16 * (KNoise(sprayUV) - 0.5) * spAa);
                 // (4) runoff (review s19 P1-3: the even 7.5 cm rhythm read as corrugated sheet / curtain). A sparse set of
                 // 7.5 cm columns carries a streak: clustered at the hinges and the centre seal, rare in the open panel,
                 // patchy along the panel (low-frequency cluster noise); length 15-70 % of the door height, broken runs,
@@ -337,7 +337,7 @@ Shader "Kamion/Truck Exterior"
                 float r1 = KHash(float2(col, seed)), r2 = KHash(float2(col + 17.0, seed * 1.9)), r3 = KHash(float2(col - 5.0, seed + 5.1));
                 float r4 = KHash(float2(col + 41.0, seed * 0.7));
                 float cu = saturate((col + 0.5) * pitch / hw * (right ? 1.0 : -1.0));
-                half pCarry = (0.08 + 0.45 * smoothstep(0.78, 0.95, cu) + 0.35 * (1.0 - smoothstep(0.04, 0.16, cu)))
+                half pCarry = (0.03 + 0.18 * smoothstep(0.78, 0.95, cu) + 0.16 * (1.0 - smoothstep(0.04, 0.16, cu)))
                             * (0.4 + 1.2 * KNoise(float2(col * 0.31 + seed, 0.5)));
                 float w0 = 0.006 + 0.020 * r4 * r4;
                 float width = max(w0, fwidth(lp.x) * 1.5);
@@ -348,12 +348,16 @@ Shader "Kamion/Truck Exterior"
                 half fromHeader = saturate(fromTop / 0.04) * (1.0 - smoothstep(0.55 * len, len, fromTop))
                                 * smoothstep(0.22, 0.42, KNoise(float2(col * 3.7 + seed, lp.y * 5.0)));
                 half streak = step(r1, pCarry) * fromHeader * (0.22 + 0.30 * r2) * (frac(r1 * 7.31 + r3) < 0.25 ? -0.7 : 1.0);
-                // short runs below the hinge straps (every 0.75 m from 1.55 m, outer 0.22 m of each leaf)
-                float below = frac((1.52 - lp.y) / 0.75) * 0.75;
-                half hinge = step(hw - 0.22, ax) * step(lp.y, 3.68) * step(y0, lp.y) * step(0.3, r3)
-                           * (1.0 - smoothstep(0.0, 0.10 + 0.22 * r1, below)) * 0.4;
-                streak = (streak < 0.0 ? streak : max(streak, hinge)) * across;
-                return max(leaf * (film + edge + cav) + streak, 0.0) * _RearGrime2.y;
+                // Short runs anchored to the underside of individual hinge straps (trailer_build.py).
+                float hingeIndex = clamp(ceil((lp.y - 1.525) / 0.75), 0.0, 3.0);
+                float hingeY = min(1.525 + 0.75 * hingeIndex, 3.675);
+                float below = hingeY - lp.y;
+                float hingeSeed = KHash(float2(hingeIndex, seed));
+                float hingeDx = ax - (hw - lerp(0.06, 0.15, hingeSeed));
+                float hingeWidth = max(0.012, fwidth(lp.x) * 1.5);
+                half hinge = exp(-hingeDx * hingeDx / (hingeWidth * hingeWidth)) * (0.012 / hingeWidth)
+                           * smoothstep(0.0, 0.025, below) * (1.0 - smoothstep(0.05, lerp(0.10, 0.24, hingeSeed), below));
+                return max(leaf * (film + edge + cav) + streak * across + 0.28 * hinge, 0.0) * _RearGrime2.y;
             }
 
             // GGX specular of one smooth dielectric layer for the main light (D * Vis * F * NdotL), Unity light units.
@@ -503,9 +507,16 @@ Shader "Kamion/Truck Exterior"
                     // when it swings open.
                     float3 os = TransformWorldToObject(i.positionWS);
                     float3 nos = TransformWorldToObjectDir(float3(i.normalWS));
-                    if ((renderingLayer & (1u << 11)) != 0u)
+                    bool rearDoor = (renderingLayer & (1u << 11)) != 0u;
+                    if (rearDoor)
                         os += float3(os.x < 0.0 ? _RearGrime3.x : -_RearGrime3.x, _RearGrime3.y, _RearGrime3.z);
                     half facing = smoothstep(0.5, 0.8, -nos.z);
+                    // Lower door hardware catches spray around its curved shoulders as well as on the rear-facing strip.
+                    if (rearDoor && _IsPaint < 0.5)
+                    {
+                        half lowerHardware = 1.0 - smoothstep(_RearGrime.z + 0.30, _RearGrime.z + 0.55, os.y);
+                        facing = max(facing, smoothstep(-0.15, 0.55, -nos.z) * lowerHardware);
+                    }
                     half zone = facing * (1.0 - smoothstep(0.15, 0.35, os.z - _RearGrime.y))
                               * (1.0 - smoothstep(_RearGrime2.x + 0.15, _RearGrime2.x + 0.3, abs(os.x)))
                               * smoothstep(0.25, 0.45, os.y) * (1.0 - smoothstep(_RearGrime.w + 0.15, _RearGrime.w + 0.3, os.y));
@@ -514,8 +525,9 @@ Shader "Kamion/Truck Exterior"
                         half rg = RearGrime(os, m.r) * (_IsPaint > 0.5 ? 1.0 : _RearGrime2.z);
                         // ADR 0181 r2: on a smooth outer lens the spray dries to an even film, heavier towards the bottom
                         // edge - the panel's deposit blobs read as camouflage patches on the reverse lens and as lumpy
-                        // LED cups (after3-5). WORKING_VALUE: 0.45..0.8 of the lens coverage over 0.75 -> 1.05 m.
-                        rg = lerp(rg, _RearGrime2.z * (0.45 + 0.35 * (1.0 - saturate((os.y - 0.75) / 0.3))), outerLens);
+                        // LED cups (after3-5). WORKING_VALUE: fit the haze gradient to the B-064 lens (0.867–0.974 m).
+                        half lensHeight = saturate((os.y - 0.867) / 0.107);
+                        rg = lerp(rg, _RearGrime2.z * lerp(0.72, 0.58, lensHeight), outerLens);
                         grime = lerp(grime, rg, zone);
                         rearW = zone;
                     }

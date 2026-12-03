@@ -57,3 +57,9 @@ EditMode (r5): 536 testów, 533 OK, wszystkie dusk/look/toe zielone; 2 porażki 
 - P2 follow-up: okna zapalone o zmierzchu (P2-6), glare opraw (P2-8), światło lamp tylnych na otoczenie (P2-9).
 - Pomiar na telefonie (EV stała nie zmienia kosztu; shader +~20 ALU tylko na tyle naczepy) — przy następnym APK.
 - Ocena właściciela: „czy zmierzch wystarczająco ciemny” (kierunek artystyczny).
+
+## B-083 (s25) — korekta maski po B-062 i B-064
+
+Na aktualnym eksporcie Unity PC High camo z twardych plamek było widoczne na progu, wspornikach i tablicach na RUPD. P18-121 i P18-182 z M61-FIX pokazują szary film i mocniej przybrudzony próg, z delikatnymi, krótkimi śladami przy okuciach. Rozproszone plamki w pasie rozpylania mają teraz łagodną amplitudę. Prawdopodobieństwo zacieku w otwartym polu zmalało z 0,08 do 0,03 przed modulacją klastrem, a krótkie zacieki zaczynają się pod zawiasami modelu. Film przy dolnej części rygli obejmuje również boczne powierzchnie okuć. Gradient zamglenia gładkiego klosza dopasowano do zakresu wysokości B-064. Ustawienia maski to WORKING_VALUE. M61-FIX nadal nie ma danych albedo, dlatego zachowano kolor r5.
+
+Porównanie offline w stałej pozie i ekspozycji, próbki maski oraz polecenia odbioru URP są w `artifacts/codex-b083-dirt-s25/WYNIKI.md`. Kontrola fotometrii CPU przeszła 187/187. Odczyt GPU i wygląd w URP wymagają kontroli integracyjnej.
