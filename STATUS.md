@@ -1958,3 +1958,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Etap 7 przeszedł 7/7 przed zmianą i 12/12 po zmianie. Audyt odrzucił trzy mutacje oraz brak powrotu. Poprawny ślad i trzy istniejące szwy wariantu A przeszły. Zaktualizowano oba wiersze backlogu.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b211-s25 · przekazanie
+
+- Budżety GIS 77/77. Obejrzano oba diagramy PNG. Portale Jeronik dzieli 85,698 m. Zamiana obu portali i skrót odpadły przy szczelinie 0 m. Wariant A zachował trzy połączenia 04–07 z maksymalną szczeliną 0 m na zapisanych trasach.
+- Następny krok lidera po publikacji #12. `git diff d58acb6d8..codex-b211-s25`. Po odtworzeniu grafów fali 25 uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/regen-wave-25-s25/linki.py` i wykonać odbiór z instrukcji fali.
