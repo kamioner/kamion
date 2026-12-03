@@ -1564,3 +1564,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: blender -b --factory-startup --python tools/blender/truck/trailer/trailer_export.py -- --no-renders
 - Krok 3. Zakodowano odbiorniki światła obu tablic w generatorach. Ramka osiowana do rzeczywistej listwy, maska stron poza tylnym licem. Bez zmian geometrii tablicy i parametrów grupy PLATE. Trwa wypiek naczepy.
 - Następny krok: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/exterior/a6_export.py -- --no-renders
+- Krok 4. GIS 76/76 przez wgpy.cmd, fotometria CPU przed zmianą shadera 187/187. Obejrzano cztery referencyjne kadry High z wcześniejszych odbiorów. Prostokąt przeciwległego okna widoczny w clear i overcast. Dwie próby startu Unity utknęły przy początkowym odświeżaniu i rozwiązywaniu pakietów.
+- Następny krok: dotnet test tools/lamp-check --no-restore
