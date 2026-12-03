@@ -131,18 +131,21 @@ namespace Game.Controls
         static float ReadFloat(Dictionary<string, object> fields, string key, float fallback) =>
             fields.TryGetValue(key, out var value) && value is double number ? (float)number : fallback;
 
-        /// <summary>Replaces <c>"action":"Old"</c> paths in an overrides document by new names (exact, quoted match).</summary>
+        /// <summary>Renames exact action paths on binding entries, retaining the remaining JSON text.</summary>
         public static string RenameActions(string overridesJson, string[,] renames)
         {
-            if (string.IsNullOrEmpty(overridesJson) || renames == null) return overridesJson ?? "";
-            for (int i = 0; i < renames.GetLength(0); i++)
+            if (string.IsNullOrEmpty(overridesJson) || renames == null || renames.GetLength(0) == 0)
+                return overridesJson ?? "";
+
+            return UserJson.RewriteArrayObjectStrings(overridesJson, "bindings", "action", path =>
             {
-                string from = renames[i, 0], to = renames[i, 1];
-                if (string.IsNullOrEmpty(from) || to == null) continue;
-                overridesJson = overridesJson.Replace("\"action\":\"" + from + "\"", "\"action\":\"" + to + "\"")
-                                             .Replace("\"action\": \"" + from + "\"", "\"action\": \"" + to + "\"");
-            }
-            return overridesJson;
+                for (int i = 0; i < renames.GetLength(0); i++)
+                {
+                    string from = renames[i, 0], to = renames[i, 1];
+                    if (!string.IsNullOrEmpty(from) && path == from && to != null) path = to;
+                }
+                return path;
+            });
         }
 
         // ------------------------------------------------------------------ files

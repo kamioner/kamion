@@ -36,6 +36,17 @@ namespace Game.Core.Settings
             return output.ToString();
         }
 
+        /// <summary>Rewrites a string field in objects directly inside a root array property.</summary>
+        public static string RewriteArrayObjectStrings(string text, string arrayKey, string field, Func<string, string> rewrite)
+        {
+            try
+            {
+                var reader = new Reader(text, false, arrayKey, field, rewrite);
+                return reader.ReadValue(0) is Dictionary<string, object> && reader.AtEnd ? reader.RewrittenText() : text;
+            }
+            catch (FormatException) { return text; }
+        }
+
         static void AppendObject(StringBuilder output, Dictionary<string, object> document, int indent)
         {
             output.Append('{');
@@ -44,20 +55,27 @@ namespace Game.Core.Settings
             {
                 if (!first) output.Append(',');
                 first = false;
-                output.Append('\n').Append(' ', indent + 4).Append('"');
-                foreach (char c in field.Key)
-                {
-                    if (c == '"' || c == '\\') output.Append('\\').Append(c);
-                    else if (c < ' ' || char.IsSurrogate(c))
-                        output.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
-                    else output.Append(c);
-                }
-                output.Append("\": ");
+                output.Append('\n').Append(' ', indent + 4);
+                AppendQuotedString(output, field.Key);
+                output.Append(": ");
                 if (field.Value is Dictionary<string, object> child) AppendObject(output, child, indent + 4);
                 else output.Append((string)field.Value);
             }
             if (!first) output.Append('\n').Append(' ', indent);
             output.Append('}');
+        }
+
+        static void AppendQuotedString(StringBuilder output, string value)
+        {
+            output.Append('"');
+            foreach (char c in value)
+            {
+                if (c == '"' || c == '\\') output.Append('\\').Append(c);
+                else if (c < ' ' || char.IsSurrogate(c))
+                    output.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
+                else output.Append(c);
+            }
+            output.Append('"');
         }
 
         sealed class Reader
@@ -67,27 +85,43 @@ namespace Game.Core.Settings
             static readonly Regex Number = new Regex(@"\G-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?", RegexOptions.CultureInvariant);
             readonly string m_Text;
             readonly bool m_Raw;
+            readonly string m_ArrayKey;
+            readonly string m_StringField;
+            readonly Func<string, string> m_Rewrite;
             int m_Index;
+            StringBuilder m_Rewritten;
+            int m_CopiedThrough;
 
-            public Reader(string text, bool raw) { m_Text = text; m_Raw = raw; }
+            public Reader(string text, bool raw, string arrayKey = null, string stringField = null, Func<string, string> rewrite = null)
+            {
+                m_Text = text;
+                m_Raw = raw;
+                m_ArrayKey = arrayKey;
+                m_StringField = stringField;
+                m_Rewrite = rewrite;
+            }
+
             char Current => m_Index < m_Text.Length ? m_Text[m_Index] : '\0';
             public bool AtEnd { get { SkipWhitespace(); return m_Index == m_Text.Length; } }
 
-            public object ReadValue(int depth)
+            public string RewrittenText() => m_Rewritten == null ? m_Text
+                : m_Rewritten.Append(m_Text, m_CopiedThrough, m_Text.Length - m_CopiedThrough).ToString();
+
+            public object ReadValue(int depth, string stringField = null)
             {
                 if (depth > MaxDepth) throw new FormatException("JSON nesting too deep");
                 SkipWhitespace();
                 int start = m_Index;
-                object value = ReadToken(depth);
+                object value = ReadToken(depth, stringField);
                 return m_Raw && !(value is Dictionary<string, object>)
                     ? m_Text.Substring(start, m_Index - start) : value;
             }
 
-            object ReadToken(int depth)
+            object ReadToken(int depth, string stringField)
             {
                 switch (Current)
                 {
-                    case '{': return ReadObject(depth);
+                    case '{': return ReadObject(depth, stringField);
                     case '[': return ReadArray(depth);
                     case '"': return ReadString();
                     case 'n': ReadLiteral("null"); return null;
@@ -103,7 +137,7 @@ namespace Game.Core.Settings
                 }
             }
 
-            Dictionary<string, object> ReadObject(int depth)
+            Dictionary<string, object> ReadObject(int depth, string stringField)
             {
                 Require('{');
                 var result = new Dictionary<string, object>(StringComparer.Ordinal);
@@ -112,18 +146,35 @@ namespace Game.Core.Settings
                 {
                     string key = ReadString();
                     Require(':');
-                    result[key] = ReadValue(depth + 1);
+                    SkipWhitespace();
+                    int start = m_Index;
+                    if (depth == 0 && key == m_ArrayKey && Current == '[')
+                        result[key] = ReadArray(depth + 1, m_StringField);
+                    else
+                        result[key] = ReadValue(depth + 1);
+
+                    if (key == stringField && result[key] is string original)
+                    {
+                        string replacement = m_Rewrite(original);
+                        if (replacement != original)
+                        {
+                            m_Rewritten ??= new StringBuilder(m_Text.Length);
+                            m_Rewritten.Append(m_Text, m_CopiedThrough, start - m_CopiedThrough);
+                            AppendQuotedString(m_Rewritten, replacement);
+                            m_CopiedThrough = m_Index;
+                        }
+                    }
                 } while (Take(','));
                 Require('}');
                 return result;
             }
 
-            List<object> ReadArray(int depth)
+            List<object> ReadArray(int depth, string stringField = null)
             {
                 Require('[');
                 var result = new List<object>();
                 if (Take(']')) return result;
-                do { result.Add(ReadValue(depth + 1)); } while (Take(','));
+                do { result.Add(ReadValue(depth + 1, stringField)); } while (Take(','));
                 Require(']');
                 return result;
             }
