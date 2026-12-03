@@ -10,7 +10,7 @@
      "role": "CHASSIS",
      "rig_parent": "Trailer_LOD0",
      "fbx_parent": "Trailer_LOD0",
-     "tris": 30144,
+     "tris": 30145,
      "materials": [
       "MI_Trl_Trim",
       "MI_Trl_Metal",
@@ -601,12 +601,12 @@
      "rig_parent": "Trailer_LOD0",
      "fbx_parent": "Trailer_LOD0",
      "position_unity_vehicle": [
-      -0.92,
+      -0.955,
       0.92,
       -12.0075
      ],
      "rig_local_position_unity": [
-      -0.92,
+      -0.955,
       0.92,
       -12.0075
      ]
@@ -629,12 +629,12 @@
      "rig_parent": "Trailer_LOD0",
      "fbx_parent": "Trailer_LOD0",
      "position_unity_vehicle": [
-      0.92,
+      0.955,
       0.92,
       -12.0075
      ],
      "rig_local_position_unity": [
-      0.92,
+      0.955,
       0.92,
       -12.0075
      ]
@@ -659,12 +659,12 @@
      "position_unity_vehicle": [
       0.0,
       0.92,
-      -12.05471
+      -12.05473
      ],
      "rig_local_position_unity": [
       0.0,
       0.92,
-      -12.05471
+      -12.05473
      ]
     },
     "LIGHT_Plate": {
@@ -702,11 +702,11 @@
      "parent": "Trailer_LOD0"
     }
    },
-   "tris_total": 88999,
+   "tris_total": 89000,
    "tris_before_decimation": 108970,
    "decimate_area_budget_k": 413.85,
-   "file_bytes": 9238748,
-   "build_s": 17.1
+   "file_bytes": 9237644,
+   "build_s": 24.2
   },
   "LOD1": {
    "file": "art-source/truck/trailer/export/SM_Trailer_LOD1.fbx",
@@ -716,7 +716,7 @@
      "role": "CHASSIS",
      "rig_parent": "Trailer_LOD1",
      "fbx_parent": "Trailer_LOD1",
-     "tris": 12784,
+     "tris": 12786,
      "materials": [
       "MI_Trl_Trim",
       "MI_Trl_Metal",
@@ -1303,12 +1303,12 @@
      "rig_parent": "Trailer_LOD1",
      "fbx_parent": "Trailer_LOD1",
      "position_unity_vehicle": [
-      -0.92,
+      -0.955,
       0.92,
       -12.0075
      ],
      "rig_local_position_unity": [
-      -0.92,
+      -0.955,
       0.92,
       -12.0075
      ]
@@ -1331,12 +1331,12 @@
      "rig_parent": "Trailer_LOD1",
      "fbx_parent": "Trailer_LOD1",
      "position_unity_vehicle": [
-      0.92,
+      0.955,
       0.92,
       -12.0075
      ],
      "rig_local_position_unity": [
-      0.92,
+      0.955,
       0.92,
       -12.0075
      ]
@@ -1361,12 +1361,12 @@
      "position_unity_vehicle": [
       0.0,
       0.92,
-      -12.05471
+      -12.05473
      ],
      "rig_local_position_unity": [
       0.0,
       0.92,
-      -12.05471
+      -12.05473
      ]
     },
     "LIGHT_Plate_LOD1": {
@@ -1385,11 +1385,11 @@
     }
    },
    "collision": {},
-   "tris_total": 24496,
+   "tris_total": 24498,
    "tris_before_decimation": 93582,
    "decimate_area_budget_k": 65.79,
-   "file_bytes": 2714892,
-   "build_s": 13.3
+   "file_bytes": 2715132,
+   "build_s": 10.7
   },
   "LOD2": {
    "file": "art-source/truck/trailer/export/SM_Trailer_LOD2.fbx",
@@ -1981,12 +1981,12 @@
      "rig_parent": "Trailer_LOD2",
      "fbx_parent": "Trailer_LOD2",
      "position_unity_vehicle": [
-      -0.92,
+      -0.955,
       0.92,
       -12.0075
      ],
      "rig_local_position_unity": [
-      -0.92,
+      -0.955,
       0.92,
       -12.0075
      ]
@@ -2009,12 +2009,12 @@
      "rig_parent": "Trailer_LOD2",
      "fbx_parent": "Trailer_LOD2",
      "position_unity_vehicle": [
-      0.92,
+      0.955,
       0.92,
       -12.0075
      ],
      "rig_local_position_unity": [
-      0.92,
+      0.955,
       0.92,
       -12.0075
      ]
@@ -2039,12 +2039,12 @@
      "position_unity_vehicle": [
       0.0,
       0.92,
-      -12.05471
+      -12.05473
      ],
      "rig_local_position_unity": [
       0.0,
       0.92,
-      -12.05471
+      -12.05473
      ]
     },
     "LIGHT_Plate_LOD2": {
@@ -2066,8 +2066,8 @@
    "tris_total": 7849,
    "tris_before_decimation": 74274,
    "decimate_area_budget_k": 13.53,
-   "file_bytes": 1055724,
-   "build_s": 8.6
+   "file_bytes": 1056844,
+   "build_s": 6.9
   }
  },
  "units": "metres",
@@ -2729,12 +2729,12 @@
     }
    },
    "Lights": {
-    "area_m2": 2.27,
-    "uv_coverage": 0.593,
+    "area_m2": 1.95,
+    "uv_coverage": 0.564,
     "px_per_m": {
-     "High": 523,
-     "Medium": 261,
-     "Low": 131
+     "High": 551,
+     "Medium": 275,
+     "Low": 138
     }
    }
   },

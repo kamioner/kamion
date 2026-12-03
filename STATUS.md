@@ -1430,3 +1430,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok po korekcie geometrii: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/trailer_export.py -- --no-renders --out artifacts/codex-b064-lamp-s25/export
 - Krok 2. Generator ustawia obudowę 450 × 145 × 75 mm przy tej samej zewnętrznej krawędzi i zachowuje szerokość cofania 106,48 mm oraz równe wymiary komór stopu i pozycyjnej.
 - Następny krok: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/trailer_export.py -- --no-renders
+- Krok 3. Wyeksportowano komplet naczepy i zweryfikowano FBX-y (check_export PASS). Obejrzano cztery porównania High/Low × clear/overcast. Minimalny odstęp stop–przeciwmgłowe po eksporcie 105,85 mm.
+- Następny krok: dotnet test tools/lamp-check
