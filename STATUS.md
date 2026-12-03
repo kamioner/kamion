@@ -1428,3 +1428,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b062-equipment-s25 · rozpoznanie
 - ADR 0175 potwierdza historyczną macierz, ADR 0181 potwierdza lampkę tablicy ciągnika, ADR 0042 zawiera test projekcji pól. B-062 pozostaje otwarte dla bieżącego zestawu. Zweryfikować R73 względem opon i powtórzyć pomiar lusterek na bieżącym eksporcie.
 - Następny krok: `& 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 -P tools/blender/truck/regs_audit.py -- --what trailer --out artifacts/codex-b062-equipment-s25/trailer-before.json`.
+
+## codex-b062-equipment-s25 · pomiary i poprawki źródeł
+- Osłony R73: 298 → 220 mm za płaszczyzną podpór, ciągłe zakończenie 105 × 105 mm na stronę. Tylna tablica ciągnika z lampką: 680 mm w prawo → 0 mm. Świeże zrzuty geometrii oraz audyt sześciu pól R46 na FBX. Przesłony IV/V/VI zgłoszone do kontroli kamer RT.
+- Następny krok: `Get-Content artifacts/codex-b062-equipment-s25/export.log,artifacts/codex-b062-equipment-s25/export-tractor.log -Tail 12` — odebrać eksporty Blender i zweryfikować FBX/atlasy.

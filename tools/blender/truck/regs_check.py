@@ -98,6 +98,17 @@ def plate_size(r, v, nm, b):
     r.rng(v, f"płyta tablicy {nm}: wysokość", "114 ± 1 mm", src, (b[5] - b[4]) * MM, lo=113, hi=115)
 
 
+def rear_plate_mount(r, v, plate, holder):
+    r.rng(v, "tablica tył: środek względem osi (+ w prawo)", "<= 0 mm", "WT zał. 5 §2.2 (P4-148)",
+          (plate[0] + plate[1]) * MM / 2, hi=0)
+    if holder:
+        src = "WT zał. 5 §2.1 (P4-147)"
+        r.rng(v, "miejsce na tablicę tył: szerokość", ">= 520 mm", src, (holder[1] - holder[0]) * MM, lo=520)
+        r.rng(v, "miejsce na tablicę tył: wysokość", ">= 120 mm", src, (holder[5] - holder[4]) * MM, lo=120)
+    else:
+        r.add(v, "miejsce na tablicę tył", "jest", "brak w audycie", False, "WT zał. 5 §2.1 (P4-147)")
+
+
 def check_tractor(r, T):
     v = "ciągnik"
     half = max(abs(x) for b in T.get(r"mudflap_-?1").values() for x in b[:2])     # widest body point (mirrors excluded)
@@ -170,10 +181,11 @@ def check_tractor(r, T):
     if pr:
         r.rng(v, "tablica tył: dolna krawędź", ">= 300 mm", "WT zał. 5 §2.2 (P4-149)", pr[4] * MM, lo=300)
         r.rng(v, "tablica tył: górna krawędź", "<= 1200 mm", "WT zał. 5 §2.2 (P4-149)", pr[5] * MM, hi=1200)
-        r.rng(v, "miejsce na tablicę tył: szerokość", ">= 520 mm", "WT zał. 5 §2.1 (P4-147)", (pr[1] - pr[0]) * MM,
-              lo=519.9)
+        rear_plate_mount(r, v, pr, union(T.get(r"rear_plate_carrier").values()))
     else:
         r.add(v, "tablica rejestracyjna tył", "jest", "brak", False, "rozp. rej. §33")
+    lamp = bool(T.get(r"numlamp_lens"))
+    r.add(v, "oświetlenie tablicy", "obowiązkowe", "jest" if lamp else "brak", lamp, "R48 6.8 (ADR 0181)")
 
 
 def check_trailer(r, T):
@@ -283,9 +295,6 @@ def check_trailer(r, T):
         u = union(list(sg.values()) + list(caps.values()))
         zs = sorted({(round(b[4], 3), round(b[5], 3)) for b in sg.values()})
         r.rng(v, "osłony boczne R73: dolna krawędź", "<= 550 mm", "R73 01", u[4] * MM, hi=550)
-        leg_rear = min(b[2] for b in T.get(r"leg_inner_[LR]").values())
-        r.rng(v, "osłony boczne R73: przód za nogami podporowymi", "<= 250 mm", "R73 01", (leg_rear - u[3]) * MM,
-              hi=250)
         tyre_front = max(b[3] for b in T.get(r"wheel_1L_tyre").values())
         r.rng(v, "osłony boczne R73: tył przed oponą", "<= 300 mm", "R73 01", (u[2] - tyre_front) * MM, hi=300)
         r.rng(v, "osłony boczne R73: odstęp listew", "<= 300 mm", "R73 01",
@@ -293,11 +302,40 @@ def check_trailer(r, T):
         r.rng(v, "osłony boczne R73: wysokość listwy", ">= 100 mm", "R73 01", min(b - a for a, b in zs) * MM, lo=99.9)
         r.rng(v, "osłony boczne R73: w głąb od obrysu", "<= 150 mm", "R73 01", (half - max(abs(u[0]), abs(u[1]))) * MM,
               hi=150)
+        for s, side in ((-1, "L"), (1, "R")):
+            rails = T.side(r"sideguard_-?1_0\.\d+", s)
+            nose = T.get(fr"sideguard_nose_{s}").get(f"sideguard_nose_{s}")
+            guard = union([*rails.values(), *T.side(r"sideguard_cap_.*|sideguard_nose_.*", s).values()])
+            name = f"osłona R73 {side}"
+            if not guard:
+                r.add(v, name, "obowiązkowa", "brak", False, "R73 01")
+                continue
+            r.rng(v, f"{name}: przód za osią podpór", "<= 250 mm", "R73 12.4.1.3 (P4-098)",
+                  (dm["landing_gear_y"] - guard[3]) * MM, hi=250, fmt="{:.1f}")
+            r.rng(v, f"{name}: przód za sworzniem", "<= 2700 mm", "R73 12.4.1.3 (P4-098)",
+                  -guard[3] * MM, hi=2700)
+            rail_bounds = union(rails.values())
+            nose_ok = (nose is not None and rail_bounds is not None and
+                       nose[1] - nose[0] >= 0.1 and nose[3] - nose[2] >= 0.1 and
+                       nose[4] <= rail_bounds[4] and nose[5] >= rail_bounds[5])
+            r.add(v, f"{name}: zakończenie przednie", "ciągłe, >= 100 × 100 mm, przez pełną wysokość",
+                  f"{(nose[1] - nose[0]) * MM:.0f} × {(nose[3] - nose[2]) * MM:.0f} mm"
+                  if nose else "brak", nose_ok, "R73 12.4.2 (otwarty przód)")
+            tyre = T.get(fr"wheel_3{side}_tyre").get(f"wheel_3{side}_tyre")
+            # The generated rails are straight up to their rear caps. Ignore wider caps
+            # when testing the last 250 mm and use the unloaded tyre profile as the datum.
+            inset = None if tyre is None or not rails else (
+                max(abs(tyre[0]), abs(tyre[1])) -
+                min(max(abs(b[0]), abs(b[1])) for b in rails.values())
+            ) * MM
+            r.rng(v, f"{name}: cofnięcie końca względem opony", "<= 30 mm na ostatnich 250 mm",
+                  "R73 12.1 (P4-096)", inset, hi=30, fmt="{:.1f}")
     else:
         r.add(v, "osłony boczne R73", "obowiązkowe", "brak", False, "R73 01")
     pr = union(T.get(r"plate_rear").values())
     if pr:
         plate_size(r, v, "tył", pr)
+        rear_plate_mount(r, v, pr, union(T.get(r"plate_holder").values()))
         r.rng(v, "tablica rejestracyjna tył: dolna krawędź", ">= 300 mm", "WT zał. 5 §2.2 (P4-149)", pr[4] * MM, lo=300)
         r.rng(v, "tablica rejestracyjna tył: górna krawędź", "<= 1200 mm", "WT zał. 5 §2.2 (P4-149)", pr[5] * MM,
               hi=1200)

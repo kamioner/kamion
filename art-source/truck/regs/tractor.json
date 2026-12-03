@@ -729,6 +729,34 @@
     ],
     "tris": 12
    },
+   "numlamp_body": {
+    "bbox": [
+     -0.13,
+     0.13,
+     -4.546,
+     -4.52,
+     0.716,
+     0.734
+    ],
+    "mat": [
+     "plastic_satin"
+    ],
+    "tris": 12
+   },
+   "numlamp_lens": {
+    "bbox": [
+     -0.115,
+     0.115,
+     -4.544,
+     -4.532,
+     0.7135,
+     0.7165
+    ],
+    "mat": [
+     "lens_clear"
+    ],
+    "tris": 12
+   },
    "plate": {
     "bbox": [
      -0.2603,
@@ -955,8 +983,8 @@
    },
    "rear_plate": {
     "bbox": [
-     0.42,
-     0.94,
+     -0.26,
+     0.26,
      -4.53,
      -4.52,
      0.6,
@@ -964,6 +992,20 @@
     ],
     "mat": [
      "plate"
+    ],
+    "tris": 12
+   },
+   "rear_plate_carrier": {
+    "bbox": [
+     -0.275,
+     0.275,
+     -4.52,
+     -4.475,
+     0.592,
+     0.76
+    ],
+    "mat": [
+     "plastic_satin"
     ],
     "tris": 12
    },
@@ -1256,7 +1298,7 @@
    -0.0378,
    3.86
   ],
-  "source_tris": 135736,
+  "source_tris": 135844,
   "frame": "A2: origin ground under front axle, +Y forward, driver -X",
   "eye": [
    -0.55,

@@ -902,18 +902,26 @@ def mudguards():
 def side_guards():
     """Side underrun protection (UN R73): two aluminium profiles per side between landing gear and first axle."""
     part("CHASSIS", "frame")
-    y0, y1 = LG["z"] - 0.32, AXLES[0] + TYRE_R + 0.22
+    # R73 12.4.1.3 / 12.4.2: measure from the median plane of the legs.
+    # The open front end has a continuous, inward-turned aluminium section.
+    nose_y = LG["z"] - 0.22  # WORKING_VALUE, leaves 30 mm below the 250 mm limit
+    nose_length, nose_return, wall = 0.105, 0.105, 0.014
+    y0, y1 = nose_y - nose_length + 0.003, AXLES[0] + TYRE_R + 0.22
     for s in (-1, 1):
         x = s * 1.215
+        outer = 1.230
+        profile = [(outer, nose_y), (outer - nose_return, nose_y),
+                   (outer - nose_return, nose_y - wall), (outer - wall, nose_y - wall),
+                   (outer - wall, nose_y - nose_length), (outer, nose_y - nose_length)]
+        extrude_poly(f"sideguard_nose_{s}", [(s * xx, yy) for xx, yy in profile],
+                     0.504, "alu_extr", plane="XY", origin=(0, 0, 0.448), bev=0.003)
         for zc in (0.50, 0.90):
             box_mm(f"sideguard_{s}_{zc}", x - 0.012, x + 0.012, y1, y0, zc - 0.05, zc + 0.05, "alu_extr", bev=0.004)
             box_mm(f"sideguard_groove_{s}_{zc}", x + s * 0.0125 - 0.001, x + s * 0.0125 + 0.001, y1 + 0.02, y0 - 0.02,
                    zc - 0.004, zc + 0.004, "gap")
-            # black plastic end caps closing the hollow extrusion (real guards never end in a raw saw cut)
-            for k, ye in enumerate((y0, y1)):
-                d = 1 if k == 0 else -1
-                box_mm(f"sideguard_cap_{s}_{zc}_{k}", x - 0.014, x + 0.014, min(ye - d * 0.004, ye + d * 0.022),
-                       max(ye - d * 0.004, ye + d * 0.022), zc - 0.052, zc + 0.052, "trl_plastic")
+            # The nose closes the front of the hollow extrusion. Cap the exposed rear end.
+            box_mm(f"sideguard_cap_{s}_{zc}_1", x - 0.014, x + 0.014, y1 - 0.022, y1 + 0.004,
+                   zc - 0.052, zc + 0.052, "trl_plastic")
         for yy in (y0 - 0.12, (y0 + y1) / 2, y1 + 0.12):
             box_mm(f"sideguard_post_{s}_{yy:.2f}", x - s * 0.03 - 0.025, x - s * 0.03 + 0.025, yy - 0.004, yy + 0.004,
                    0.44, 1.17, "galv")
