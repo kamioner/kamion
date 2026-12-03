@@ -80,6 +80,8 @@ class IslandKerbDrop:
     half_width: float
     ramp: float
     height: float
+    landings: np.ndarray
+    landing_radius: float
 
     def height_at(self, p):
         distance = np.abs((p - self.center) @ self.axis)
@@ -408,7 +410,13 @@ def plan(net, juncs, overrides, origin) -> GorePlan:
                     or not (half_width > 0 and ramp > 0 and 0 <= height < S.KERB_HEIGHT)):
                 gp.overrides_stale.append(o["id"])
                 continue
-            isl.kerb_drop = IslandKerbDrop(center, np.array([np.sin(bearing), np.cos(bearing)]), half_width, ramp, height)
+            landings = np.asarray(drop.get("landings_en", []), float).reshape(-1, 2)
+            radius = float(drop.get("landing_radius_m", 0))
+            if len(landings) and (not np.isfinite(landings).all() or not np.isfinite(radius) or radius <= 0):
+                gp.overrides_stale.append(o["id"])
+                continue
+            isl.kerb_drop = IslandKerbDrop(center, np.array([np.sin(bearing), np.cos(bearing)]), half_width, ramp, height,
+                                           landings, radius)
         # ADR 0128: `patches: [{surface, polygon_en}]` - parts of the island top with another surface inside the one
         # kerb ring (a footpath crossing a gravel nose); only the part inside the island counts
         for pt in o.get("patches", []):

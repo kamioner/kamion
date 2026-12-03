@@ -183,6 +183,7 @@ def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None
     CR.plan_islands(net, juncs, gore_plan)           # ADR 0218 5c: splitter islands of compact roundabouts
     net.overrides_applied += gore_plan.overrides_applied
     net.overrides_stale += gore_plan.overrides_stale
+    net.kerb_landings = [i.kerb_drop for i in gore_plan.islands if i.kerb_drop and len(i.kerb_drop.landings)]
 
     buf = M.MeshBuf()
     stats = {"patch": {}}

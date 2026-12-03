@@ -574,6 +574,7 @@ def _lamps(pl, overrides, rep, carriage, islands):
             count = len(pl.items)
             pl.items[:] = [it for it in pl.items if not (
                 it["p"].startswith("lamp_") and it["src"].startswith("rule:")
+                and abs(it["z"] - item["z"]) < UNDER_DECK_M
                 and math.hypot(it["e"] - item["e"], it["n"] - item["n"]) < replace_radius)]
             removed = count - len(pl.items)
         if isl is not None:

@@ -71,6 +71,13 @@ def test_ec_refuge_surface_outline_and_furniture(monkeypatch):
     lowered = np.isclose(island.ring_top, 139.02)
     assert np.any(lowered & (island.ring[:, 0] < drop.center[0]))
     assert np.any(lowered & (island.ring[:, 0] > drop.center[0]))
+    full = (meshing.URBAN, standards.KERB_HEIGHT, 1.5, 0.3, 0)
+    landing = drop.landings[0]
+    road_kerbs = np.array([landing, drop.landings[1], landing + drop.axis * 8])
+    profiles = [full] * len(road_kerbs)
+    meshing._lower_crossing_landings(road_kerbs, profiles, [drop])
+    assert [p[1] for p in profiles] == pytest.approx([0.02, 0.02, standards.KERB_HEIGHT])
+    assert all(p[2:] == full[2:] for p in profiles)
 
     props = [o for o in overrides.values() if o["id"].startswith("ec-island-")]
     assert len(props) == 5
@@ -96,11 +103,13 @@ def test_y_row_has_two_heads_per_column_and_a_single_mounted_sign_stack():
     pl = furniture.Placer(lambda e, n: np.full_like(e, 139.0))
     pl.add("lamp_10m", (563, -749), 0.0, src="rule:approach")
     pl.add("lamp_10m", (580, -742), 0.0, src="rule:other-road")
+    pl.add("lamp_10m", (563, -749), 0.0, z=145, src="rule:overpass")
     rep = gate3_landmarks.build(pl, None, {"nodes": []}, rows, (0, 0), {}, {})
     assert not rep["stale"]
     assert len(rep["lamps"]) == 3
     assert sum(o["rule_lamps_removed"] for o in rep["lamps"]) == 1
     assert any(p["src"] == "rule:other-road" for p in pl.items)
+    assert any(p["src"] == "rule:overpass" for p in pl.items)
     assert {o["proto"] for o in rep["lamps"]} == {"lamp_double_10m"}
     row_xy = np.array([o["at"] for o in rep["lamps"]])
     assert np.linalg.norm(np.diff(row_xy, axis=0), axis=1) == pytest.approx([29.5, 30.2], abs=0.1)

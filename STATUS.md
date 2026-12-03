@@ -1534,3 +1534,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zapisano obrys 59,54 m², profile obu jezdni, rampy w siatkach wizualnych i kolizji oraz trzy latarnie Y z zestawem D-3/D-6. Nakładka po zmianie potwierdza lepsze dopasowanie przy przejściach. Przebieg w pamięci sprawdzi ciągłość podbudowy i znaki B-022.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b020b-island-s25/export_offline.py before after
+
+- Krok 4. Próba montażu dała trzy Y i cztery istniejące elementy oznakowania B-022 bez zsuwania z kotwic. P-10 i P-11 pojawiły się także na wschodniej jezdni. W skrzyżowaniu dodano wspólny profil najazdu dla zewnętrznych krawężników. Lampy na wiadukcie są poza zakresem usuwania lamp regułowych.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b020b-island-s25/export_offline.py after
