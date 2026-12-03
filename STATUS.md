@@ -1953,3 +1953,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - HANDOVER i raporty potwierdzają plan fali 27. Graf kotwicy ma dwa wschodnie cięcia. W przypiętym PBF oba sposoby OSM biegną dalej na wschód, a `01` ma definicję bez zapisanego grafu dróg.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap9.py` po dodaniu próby grafu wyciętego w pamięci i tabeli stanów.
+
+## codex-b213-s25 · klasyfikacja i macierz zapór
+
+- DK19 `703484277` i Spacerowa `305194000` mają kontynuację w grafie `01` wyciętym z przypiętego OSM. Dwa dopasowania w dokładności 1 mm. Macierz daje 2 → 0 → 2 zamknięte wyloty kotwicy. Zaktualizowano plan i oba wiersze backlogu.
+- Pierwszy przebieg GIS zaliczył 85 prób, w tym 77 bramek budżetowych. Wykonano 14 prób reguł C# pod .NET oraz obejrzano oba schematy GIS. Następny krok. `Get-Content artifacts/codex-b213-s25/pytest-etap9.txt -Tail 10` po ponowieniu prób ze sprawdzeniem spójności ciągów OSM i inwentarza obu stron.

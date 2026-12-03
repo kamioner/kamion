@@ -3,11 +3,15 @@ import json
 import math
 from pathlib import Path
 
+import geopandas as gpd
+import networkx as nx
+import pytest
 import yaml
 from pyproj import Transformer
 from shapely.geometry import Point, box
 
-from tools.worldgen import osm_extract, powiaty
+from tools.worldgen import osm_extract, powiaty, roadgraph, sources
+from tools.worldgen.qa.edge_closures_check import closures
 from tools.worldgen.regions import REGIONS, source_pins
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -15,6 +19,7 @@ PLAN = ROOT / "Data/Plans/d67-etap9"
 REGION_DIR = ROOT / "Data/Regions"
 MANIFESTS = ROOT / "Data/SourceManifests"
 ANCHOR = "dk8-wasilkow-03"
+PILOT = "dk19-sokolka-01"
 
 
 def rows(name):
@@ -70,6 +75,77 @@ def test_seams_preserve_both_carriageways_and_bridge():
     assert not seams[2]["most_powrót"]
     assert len(rows("mosty.csv")) == 7
     assert {r["węzeł_OSM"] for r in rows("kolej.csv")} == {"2139391688", "60038665", "3310608852"}
+
+
+def border_cuts(graph, east):
+    nodes = {n["id"]: (n["x"], n["y"]) for n in graph["nodes"] if n.get("boundary") and n["x"] == east}
+    return [(e, nodes[n]) for e in graph["edges"] for n in (e["from"], e["to"]) if n in nodes]
+
+
+def test_anchor_east_closures_match_planned_crossings():
+    anchor = json_doc(REGION_DIR / ANCHOR / "roads.graph.json")
+    seam, = (r for r in rows("szwy.csv") if (r["z"], r["do"]) == (ANCHOR, PILOT))
+    portal = tuple(map(float, seam["przecięcia_EPSG2180"].split()))
+    east = anchor["bbox"][2]
+    cuts = border_cuts(anchor, east)
+    planned = rows("zapory-kotwicy.csv")
+    assert len(cuts) == len(planned) == 2
+    expected = {703484277: "portal_DK19", 305194000: "szew_lokalny_Spacerowa"}
+    assert {int(r["osm_way"]): r["klasa"] for r in planned} == expected
+
+    for row in planned:
+        way = int(row["osm_way"])
+        (edge, xy), = ((e, pos) for e, pos in cuts if e["osm_way"] == way)
+        assert xy == (float(row["E"]), float(row["N"]))
+        assert (math.dist(xy, portal) < 0.001) == (way == 703484277)
+        tags = {k: v["v"] for k, v in edge["attrs"].items()}
+        assert (tags.get("ref"), tags["highway"], tags.get("name")) == (
+            ("19", "trunk", None) if way == 703484277 else (None, "unclassified", "Spacerowa")
+        )
+        assert [row[key] for key in ("przed_dolaczeniem", "podczas_aktywacji", "oba_ready", "odlaczanie", "po_odlaczeniu")] == [
+            "zamknieta", "zamknieta", "otwarta", "zamknieta", "zamknieta"
+        ]
+    modeled = [r for r in closures(ANCHOR, anchor) if r["edge_xy"][0] == east]
+    assert sorted(r["way"] for r in modeled) == sorted(expected)
+    assert modeled[0]["row"].distance(modeled[1]["row"]) > 0.5
+
+
+def test_anchor_east_cuts_have_real_pilot_continuations(monkeypatch):
+    manifest = json_doc(MANIFESTS / "osm-geofabrik-podlaskie.json")
+    pbf = ROOT / manifest["local_path"]
+    if not pbf.is_file():
+        pytest.skip("Brak lokalnego PBF z manifestu osm-geofabrik-podlaskie")
+    assert sources.sha256_of(pbf) == manifest["sha256"]
+
+    bbox = REGIONS[PILOT].bbox
+    project = Transformer.from_crs(2180, 4326, always_xy=True)
+    # Odczytaj sąsiedztwo uwzględniane przez filtr dróg (bufor 1 m); bez zapisu cache.
+    monkeypatch.setattr(osm_extract, "BBOX_WGS84", project.transform_bounds(*box(*bbox).buffer(1).bounds))
+    layers = osm_extract._parse(pbf)
+    roads = gpd.GeoDataFrame(layers["roads"], geometry="geometry", crs=4326).to_crs(2180)
+    points = gpd.GeoDataFrame(columns=["osm_id", "kind", "geometry"], geometry="geometry", crs=2180)
+    filter_path = REGION_DIR / PILOT / "graph_filter.authored.json"
+    filters = json_doc(filter_path) if filter_path.is_file() else {}
+    pilot = roadgraph.build(roads, points, bbox, drop_service=filters.get("drop_service", ()),
+                            drop_ways=filters.get("drop_osm_ways", ()))
+
+    cuts = border_cuts(pilot, bbox[0])
+    planned = rows("zapory-kotwicy.csv")
+    assert sorted(e["osm_way"] for e, _ in cuts) == sorted(int(r["osm_way"]) for r in planned)
+    for row in planned:
+        way = int(row["osm_way"])
+        (edge, xy), = ((e, pos) for e, pos in cuts if e["osm_way"] == way)
+        # Ten sam way dochodzi do tego samego punktu z wnętrza kafla 01.
+        planned_xy = (float(row["E"]), float(row["N"]))
+        assert xy == pytest.approx(planned_xy, abs=0.001)
+        assert any(p[0] > bbox[0] for p in edge["geometry"])
+        assert edge["attrs"]["oneway"]["v"] == "no"
+        same_way = nx.Graph()
+        same_way.add_weighted_edges_from((e["from"], e["to"], e["length_m"]) for e in pilot["edges"] if e["osm_way"] == way)
+        component = same_way.subgraph(nx.node_connected_component(same_way, edge["from"]))
+        assert component.number_of_edges() == same_way.number_of_edges()
+        print(f"way={way} pilot_edge={edge['id']} gap_m={math.dist(xy, planned_xy):.3f} "
+              f"pilot_segment_m={edge['length_m']:.3f} connected_way_m={component.size(weight='weight'):.3f}")
 
 
 def test_registered_definitions_match_prg_rings_and_osm_window():
