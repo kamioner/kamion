@@ -1559,3 +1559,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Unity Win64 skompilowało kod. Pierwszy PlayMode zatrzymał się w Awake przez brak wygenerowanego prefabu Tractor4x2_TRAKT w DrivingLab. Uzupełniono ADR 0082 i poprawiono ścieżkę dowodu testu.
 - Następny krok pod slotem heavy: `pwsh scripts/build-lab.ps1 -SkipAudio -BuildTarget Win64`, następnie `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter StartSafetyTests`.
+
+- Krok 4. Lokalnie wygenerowano zależności DrivingLab. PlayMode StartSafetyTests: 6/6 PASS, łącznie z powrotem z krawędzi na s=85,000 m, zgodność kierunku ciągnika i naczepy 1,0000. Cofnięto cztery uboczne zmiany zapisu laboratorium po generatorze.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only limiter_uphill_1p3pct_comb --out artifacts/codex-b080-limiter-s25/po` i cztery budżety pytest przez wgpy.cmd.
