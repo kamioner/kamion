@@ -1853,3 +1853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Licznik integruje 0 l po sygnale odcięcia z solvera. Wybiegi poza strefą jałową używają marginesu 100 obr/min (WORKING_VALUE). Próba .NET 5/5, w tym ponowne podanie dawki przy synchronizacji i granica strefy jałowej.
 - Następny krok. `dotnet test -c Release tools/physics-runner/PhysicsRunner.sln` i cztery testy GIS przez `wgpy.cmd`.
+
+## codex-b142-s25 · odbiór i przekazanie
+
+- GIS 77/77. Fizyka .NET 346/346 w ponowieniu. Pierwszy pełny przebieg zgłosił 2888 B w istniejącej próbie alokacji, która osobno przed i po zmianie wykazała 0 B. Obejrzano oba wykresy PNG. Odbiór offline odnotowano w B-142 i kolejce rundy 6.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b142-s25`, następnie kontrola zegarów w playerze Win64 na High według `artifacts/codex-b142-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
