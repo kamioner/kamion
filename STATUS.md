@@ -1897,3 +1897,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b180-s25 — B-180
 - Rozpoznanie. W backlogu i raportach brak odbioru B-180. `check_export.py` sprawdza obrazy materiałów po wymiarze, pomija AO. `TruckAssetBuilder` wiąże mapy po nazwach plików. Zmierzono 36 źródłowych PNG, w tym AO zapisane jako RGB i normalne RGB lub RGBA.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py` (pomiar bazowy).
+- Walidator. Dołożono rozpoznawanie formatu i układu kanałów PNG oraz kontrolę powiązania roli z nazwą i profilem pliku. Blender na pełnym eksporcie daje PASS przed i po: 107 641 / 44 619 / 21 875 trójkątów, po zmianie sprawdza 45 zamiast 36 PNG.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/blender/test_cab_export.py` (próby na kopii manifestu).
