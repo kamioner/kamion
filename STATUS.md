@@ -1958,3 +1958,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba używa produkcyjnych klas StreamingPolicy, TileGraph i EdgeClosureRules pod .NET. Pierwszy przebieg przy 90 km/h pokazał Ready 68,193 m po początku pomostu w stronę Zambrowa przy nominalnych czasach ADR. Opóźnienie aktywacji o 12 s wymusiło postój w obu kierunkach.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_d67_etap8.py`
+
+## codex-b212-s25 · dowody
+
+- Próba sześciu przebiegów dała 3 855 próbek. Obejrzano trzy PNG. Hamowanie z opóźnionym kaflem zakończyło się 8,890/8,955 m przed granicą; z PBF wyznaczono po jednym przekroju skrajni dla każdego pomostu. GIS 83/83 (cztery bramki budżetowe i etap 8).
+- Następny krok. `git diff --check d58acb6d8` po wpisaniu wyniku, następczej kontroli Unity i komend odtworzenia.
