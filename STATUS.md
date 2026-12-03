@@ -1948,3 +1948,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe GIS 77/77 w 73,89 s. WYNIKI.md zawiera listy node ID, JUnit, logi, obejrzane PNG i wyniki pomiaru syntetycznego. Brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git diff e02541328..codex-b202-s25 -- .github/workflows/ci.yml docs/owner/BACKLOG-S21.md STATUS.md` i weryfikacja dwóch kroków zadania GIS na pierwszym przebiegu CI po integracji.
+
+## codex-b213-s25 · rozpoznanie
+
+- HANDOVER i raporty potwierdzają plan fali 27. Graf kotwicy ma dwa wschodnie cięcia. W przypiętym PBF oba sposoby OSM biegną dalej na wschód, a `01` ma definicję bez zapisanego grafu dróg.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_d67_etap9.py` po dodaniu próby grafu wyciętego w pamięci i tabeli stanów.
