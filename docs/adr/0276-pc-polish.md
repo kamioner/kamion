@@ -45,6 +45,8 @@ odróżnia dwóch buildów; (c) skróty `Kamion-knyszyn.cmd` / `Kamion-knyszyn-w
    content=<hash|none> …` (raz przy starcie), menu startowe (stopka) i „Informacje” (`Wersja: <ver> (<sha>) · dane <hash>`),
    nagłówek nakładki diagnostycznej, `system.txt` z `Zbierz-logi.cmd`, `run.json`-meta `pc-metrics.ps1` (`contentHash`,
    `buildGitSha`). `BuildInfo.ShortLabel` (telemetria, pcperf) bez zmian; nowe `IdentityLabel`.
+   Uzupełnienie B-227: w `system.txt` `COLLECTOR_BUILD` pochodzi z paczki kolektora, a `FILE_BUILD` każdego
+   logu z jego własnego `[BOOT]`. Reguły dla brakujących i sprzecznych danych opisuje `docs/12_DYSTRYBUCJA_PC.md` §6.
 7. **Paczka:** `kamion-<ver>-<sha>[-low][-regions][-dev][-dirty]-<contentHash>-win64.zip`. `package-windows.py` liczy skrót
    tą samą funkcją (import `postbuild-windows.py`) i porównuje z `build-id.json` — niezgodność = exit 2 („Kamion_Data
    zmienione po buildzie”); brak `build-id.json` (build sprzed ADR) → generowany i dokładany do zipu z ostrzeżeniem.

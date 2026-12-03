@@ -2008,3 +2008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zintegrowano codex-b218-s25 z 1025f9083. Zachowano historię STATUS.md z gałęzi integracyjnej.
 - Następny krok. git merge --no-ff --no-commit codex-b227-s25
+
+## codex-docs-merge2-s25 · B-227
+
+- Zintegrowano codex-b227-s25 z c95a39e20. Zachowano historię STATUS.md z gałęzi integracyjnej.
+- Następny krok. git merge --no-ff --no-commit codex-b224-s25
