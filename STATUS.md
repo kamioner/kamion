@@ -1564,3 +1564,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wdrożenie: Clear 40 km, Overcast 41 km bez aktywnego welonu przyziemnego. Zachowano skalibrowaną głębokość optyczną welonu chmur Clear oraz test działania warstwy z 0080.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline: cztery bramki budżetowe 76/76. Stałe EV100 15 i dwa kierunki. Na 2 km zachowany kontrast 67,62 → 82,23% Clear, 7,78 → 82,63% Overcast. Próbki kopuły Overcast w paśmie ±0,1° zachowują przewagę B nad R.
+- Następny krok dla lidera: `git merge --no-ff codex-b089-sky-s25` po fali 20, po kontroli PC High clear/overcast przed i po według WYNIKI.md. Kafle do redo: brak.
