@@ -1908,3 +1908,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Uzupełniono oba wiersze B-178. WYNIKI.md i obejrzane wykresy PNG przed/po są w `artifacts/codex-b178-s25/`. Graf ma 81 całkowitych kotwic poziomych. Kafle do odświeżenia z powodu B-178: brak.
 - Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b178-s25` i kontrola istniejącego szwu. `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.WorldStreamingPlayModeTests.Dk65_03_To_04_RouteAutopilot_LoadsTheNeighbourAdditively`.
+
+## codex-b191-s25 · audyt
+
+- ADR 0263, HANDOVER i raporty potwierdzają wcześniejsze próby na osobnych warstwach. Brakuje sprawdzianu .NET od JSON ustawień i profilu do wyniku obu osi. Sprawdzę również liczby skończone na granicach typu `float`.
+- Następny krok po dodaniu fixture. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj`.
