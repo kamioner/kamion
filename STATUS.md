@@ -1813,3 +1813,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Navgraph 74/75. Jedyny błąd `test_region_file_is_reproducible` powtarza się osobno. Wejścia testu są zgodne z main. Lokalny KRTG v2 i eksport obliczony w pamięci różnią się punktami krawędzi 136 i 139 przy ul. Bitwy Białostockiej. Redo kafli dla zmiany kodu jest puste. Dowody zapisano w `artifacts/codex-b100b-merge-s25/`.
 - Następny krok lidera po fali 20. `git merge --no-ff codex-b100b-merge-s25`. Po publikacji KRTG #12 uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests` i odebrać ujęcia High zgodnie z WYNIKI.md.
+
+### codex-b118-s25 — audyt B-118
+- HANDOVER 61–62 dokumentuje zbiorczy pomiar G3-A/G3-B na A16 Low, APK 77cfd94bf8. W audycie brak dowodu na izolowany pomiar pełnego zakresu B-118.
+- ADR 0241 dostarcza istniejący runner. Następny krok: `pwsh scripts/gpu-ab-a16.ps1 -DryRun -Catalog tools/perf/gpu-ab-b118.json -Segments A,B` po dodaniu katalogu B-118.
