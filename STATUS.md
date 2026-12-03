@@ -1963,3 +1963,33 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Budżety GIS 77/77. Zachowano 213 wierszy, dodano 20 unikalnych ID i odpowiadających zleceń. Katalog ma 13 deklaracji i 0 zatwierdzonych pomiarów. Próba walidatora PC przepuszcza wstępną kontrolę ważności przy uciętej próbie i luce 74,917 s. Obejrzano archiwalne PNG High clear i overcast, opisano kontrolę playera i Unity w WYNIKI.md.
 - Następny krok lidera po publikacji #12. `git diff d58acb6d8..codex-backlog-r10-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Kafle do odświeżenia po tym audycie: brak.
+
+## codex-docs-merge-s25 · rozpoznanie
+
+- Baza `e59425015`. Raporty potwierdzają wykonanie czterech zadań źródłowych. Żaden z czterech wierzchołków gałęzi nie jest przodkiem `HEAD`, a główna tabela zawiera stare wpisy dla tych zadań. Przed scaleniem tabela ma 233 wiersze z 233 unikalnymi ID.
+- Następny krok. `git merge --no-ff --no-commit codex-b161-s25`, zachować `STATUS.md` z bieżącej gałęzi i przenieść wynik B-161 do tabeli głównej.
+
+## codex-docs-merge-s25 · B-161
+
+- Scalenie codex-b161-s25 w b760f1e09. Zachowano historię STATUS.md z bieżącej gałęzi i sekcje TOP-20 rund 6–10. W tabeli głównej przyjęto bieżący wynik źródłowy dla B-161.
+- Następny krok. git merge --no-ff --no-commit codex-b183-s25
+
+## codex-docs-merge-s25 · B-183
+
+- Scalenie codex-b183-s25 w a409e0084. Zachowano historię STATUS.md z bieżącej gałęzi i sekcje TOP-20 rund 6–10. W tabeli głównej przyjęto bieżący wynik źródłowy dla B-183.
+- Następny krok. git merge --no-ff --no-commit codex-b203-s25
+
+## codex-docs-merge-s25 · B-203
+
+- Scalenie codex-b203-s25 w 6e2812094. Zachowano historię STATUS.md z bieżącej gałęzi i sekcje TOP-20 rund 6–10. W tabeli głównej przyjęto bieżący wynik źródłowy dla B-203.
+- Następny krok. git merge --no-ff --no-commit codex-b205-s25
+
+## codex-docs-merge-s25 · B-205
+
+- Scalenie codex-b205-s25 w 3bc0fd6ac. Zachowano historię STATUS.md z bieżącej gałęzi i sekcje TOP-20 rund 6–10. W tabeli głównej przyjęto bieżący wynik źródłowy dla B-205.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/weather tests/scripts/test_doctor_offline.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-docs-merge-s25 · odbiór i przekazanie
+
+- Pytest przez współdzielony wgpy.cmd: 94/94 w 62,44 s (pogoda 11, doctor 6, budżety GIS 77). Rzeczywisty doctor -Offline zwrócił 0. Tabela 233 → 233 unikalne ID, TOP-20 rund 6–10 zgodne z bazą. Obejrzano PNG przed i po. Unity i generowanie kafli pozostawiono poza przebiegiem; lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12. W katalogu integracyjnym: git log --first-parent --oneline e59425015..codex-docs-merge-s25 i git diff --stat e59425015..codex-docs-merge-s25, następnie własna integracja i pwsh -NoProfile -File scripts/doctor.ps1 -Offline. Dowody i zakres przyszłego odbioru Unity w artifacts/codex-docs-merge-s25/WYNIKI.md.
