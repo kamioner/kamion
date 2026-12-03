@@ -1858,3 +1858,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport recenzji, ADR 0236 i graf syntetyczny potwierdzają utratę E-2: 0 tablic przy oczekiwanej 1 w obydwu orientacjach (2 czerwone próby).
 - Następny krok. Po powiązaniu deduplikacji z kwalifikacją do emisji uruchom `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_direction_signs_0236.py -k direction_boards`.
+
+## codex-b136fix-s25 · poprawka emisji
+
+- Zebrano faktycznych kandydatów do emisji przed oceną duplikatów. Odcinek przy szwie nie tłumi następnego znaku. Regresje E-2: 14/14.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_direction_signs_0236.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie audyt migawek grafów.
