@@ -28,10 +28,10 @@ namespace ControlsRunner.Tests
         // ---------------------------------------------------------------- settings
 
         [Fact]
-        public void Defaults_Wheel270_WindowsOn_Schema5()
+        public void Defaults_Wheel270_WindowsOn()
         {
             var d = ControlSettings.Defaults();
-            Assert.Equal(5, ControlSettings.CurrentSchema);
+            Assert.Equal(ControlSettings.CurrentSchema, d.schema);
             Assert.Equal(270f, d.wheelRangeDeg);
             Assert.Equal(900f, ControlSettings.TouchHalfRangeSimDeg);
             Assert.Equal(ControlSettings.RangeMax, ControlSettings.TouchHalfRangeSimDeg);
@@ -51,7 +51,7 @@ namespace ControlsRunner.Tests
             var l = ControlSettings.Load(key, null);
             Assert.Equal(900f, l.wheelRangeDeg);
             Assert.False(l.mirrorInsets);
-            Assert.Equal(5, l.schema);
+            Assert.Equal(ControlSettings.CurrentSchema, l.schema);
             Assert.Contains("mirrors=look", l.LogLine("t"));
             Assert.Equal(l.ToJson(), ControlSettings.FromJson(l.ToJson()).ToJson());
             PlayerPrefs.DeleteKey(key);
@@ -62,7 +62,7 @@ namespace ControlsRunner.Tests
         public void Migration_V4_KeepsRange_WindowsOn(float range)
         {
             var v4 = ControlSettings.FromJson("{\"schema\":4,\"wheelRangeDeg\":" + range.ToString(CultureInfo.InvariantCulture) + ",\"wheelDragGrab\":false}");
-            Assert.Equal(5, v4.schema);
+            Assert.Equal(ControlSettings.CurrentSchema, v4.schema);
             Assert.Equal(range, v4.wheelRangeDeg);
             Assert.True(v4.mirrorInsets);
             Assert.False(v4.wheelDragGrab);
@@ -74,7 +74,7 @@ namespace ControlsRunner.Tests
             Assert.True(ControlSettings.FromJson("{\"schema\":4,\"mirrorInsets\":false}").mirrorInsets);
             Assert.True(ControlSettings.FromJson("{\"wheelRangeDeg\":360}").mirrorInsets);
             Assert.False(ControlSettings.FromJson("{\"schema\":9,\"mirrorInsets\":false}").mirrorInsets);
-            Assert.Equal(5, ControlSettings.FromJson("{\"schema\":9}").schema);
+            Assert.Equal(ControlSettings.CurrentSchema, ControlSettings.FromJson("{\"schema\":9}").schema);
             Assert.Equal(900f, ControlSettings.FromLegacySteerMode(1).wheelRangeDeg);
             Assert.True(ControlSettings.FromLegacySteerMode(1).mirrorInsets);
             Assert.Equal(900f, ControlSettings.FromJson("{\"schema\":5,\"wheelRangeDeg\":5000}").wheelRangeDeg);

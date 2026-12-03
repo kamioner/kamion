@@ -2078,3 +2078,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ2-s25 · codex-b189-s25
 - Scalono codex-b189-s25 (e931d65c4cb0fc3e6bdbff13d78015e971122ded). Zachowano integracyjny STATUS.md.
 - Następny krok. git merge --no-ff codex-b190-s25.
+
+## codex-post12-integ2-s25 · codex-b190-s25
+- Scalono codex-b190-s25 (2177e58b5b4030e08317163906e6a1967c92cc72). Zachowano integracyjny STATUS.md.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist.
