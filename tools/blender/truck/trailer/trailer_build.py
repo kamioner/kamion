@@ -1229,28 +1229,35 @@ def rear_lamps_and_rup():
         box_mm(f"lamp_panel_side_{s}", s * 1.23, s * 1.24, yo + 0.04, yo + 0.20, 0.80, 1.08, "trl_chassis")
     # combination lamps (LED): housing + chambers; L/R mirrored, rear fog + reverse
     part("CHASSIS", "lamps")
+    # B-064 / ADR 0197: 450 × 145 mm housing from the P16-301…305 reference range.
+    # Keep the outer mounting edge and the reverse chamber's stop-to-fog clearance.
+    housing_width, housing_half_height = 0.450, 0.145 / 2
+    reverse_width = 0.10648
     for s, sd in ((-1, "L"), (1, "R")):
-        x0, x1 = s * 0.66, s * 1.18
+        x0, x1 = s * (1.18 - housing_width), s * 1.18
         lo, hi = min(x0, x1), max(x0, x1)
-        zc = 0.92           # ADR 0175: lens top 0.986 m (rear fog lamp <= 1.00 m, R48 6.11.4.2; it was 1.006)
-        box_mm(f"rear_lamp_body_{sd}", lo, hi, yo - 0.045, yo + 0.03, zc - 0.085, zc + 0.085, "lamp_body", bev=0.01)
+        zc = 0.92
+        box_mm(f"rear_lamp_body_{sd}", lo, hi, yo - 0.045, yo + 0.03,
+               zc - housing_half_height, zc + housing_half_height, "lamp_body", bev=0.01)
         # one continuous multi-colour lens moulding (as on real trailer combination lamps): the sections butt against
         # each other with no bezel between them and share ONE pillow-crowned outer surface; only a thin housing lip
         # frames the whole lens. ADR 0175, from the outside in: indicator (amber), tail, stop (red), reverse (white;
-        # two reversing lamps are mandatory on a trailer longer than 6 m, R48 6.4.2.2), rear fog (red). The reverse
-        # section (106 mm) keeps the fog lamp more than 100 mm from the stop lamp (R48 6.11.9; they used to touch).
-        # Section widths 24/17/17/22/20 % of the lens.
+        # two reversing lamps are mandatory on a trailer longer than 6 m, R48 6.4.2.2), rear fog (red).
         la, lb = lo + 0.018, hi - 0.018
-        za, zb = zc - 0.066, zc + 0.066
-        box_mm(f"rear_lamp_lip_{sd}", lo + 0.008, hi - 0.008, yo - 0.052, yo - 0.044, zc - 0.074, zc + 0.074,
-               "lamp_body", bev=0.003)
-        fr = [0.24, 0.17, 0.17, 0.22, 0.20]
+        lens_half_height = housing_half_height - 0.019
+        za, zb = zc - lens_half_height, zc + lens_half_height  # ADR 0175: fog lens top <= 1.00 m
+        lip_half_height = housing_half_height - 0.011
+        box_mm(f"rear_lamp_lip_{sd}", lo + 0.008, hi - 0.008, yo - 0.052, yo - 0.044,
+               zc - lip_half_height, zc + lip_half_height, "lamp_body", bev=0.003)
         kinds = ["lens_amber_o", "lens_red_o", "lens_red_o", "lens_white_o", "lens_red_o"]
         names = ["ind", "tail", "stop", "rev", "fog"]
         W = lb - la
+        non_reverse_width = W - reverse_width
+        # Preserve the proportions of the other chambers and equal areas for tail and stop.
+        widths = [non_reverse_width * weight / 78 for weight in (24, 17, 17, 20)]
+        widths.insert(3, reverse_width)
         edge = 0.0
-        for k, (mname, nm) in enumerate(zip(kinds, names)):
-            w = W * fr[k]
+        for mname, nm, w in zip(kinds, names, widths):
             if s > 0:          # outside = +x
                 b, a = lb - edge, lb - edge - w
             else:
@@ -1264,7 +1271,7 @@ def rear_lamps_and_rup():
                 row = []
                 for ix in range(nx + 1):
                     x = a + (b - a) * ix / nx
-                    tx = (x - la) / W            # crown over the WHOLE lens, continuous across the sections
+                    tx = min(1.0, max(0.0, (x - la) / W))  # continuous crown; clamp endpoint rounding
                     crown = 0.004 * math.sin(math.pi * tx) ** 0.6 * math.sin(math.pi * tz) ** 0.6
                     # ADR 0181 r2 (review s20 P1-2): 1.5 mm proud of the lens box front (yo - 0.056). At 0.2 mm the sheet
                     # z-fought the box face near its edges: two lens frames interleaved (lumpy LED cups on Low) and the

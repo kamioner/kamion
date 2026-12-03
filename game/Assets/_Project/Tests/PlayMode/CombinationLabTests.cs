@@ -1,4 +1,7 @@
 using System;
+using System.Globalization;
+using System.IO;
+using System.Text;
 using Game.Controls;
 using Game.Gameplay;
 using Game.Vehicle.Physics;
@@ -68,7 +71,7 @@ namespace Game.Tests
         }
 
         /// <summary>Coupled combination at static equilibrium, tractor origin at pos (on the ground).</summary>
-        void SpawnCoupled(Vector3 pos, Quaternion rot, CargoPreset cargo, bool parked)
+        void SpawnCoupled(Vector3 pos, Quaternion rot, CargoPreset cargo, bool parked, float articulationDeg = 0f)
         {
             Build();
             m_Body.ResetPose(O + pos, rot);
@@ -76,7 +79,7 @@ namespace Game.Tests
             m_Body.ConnectTrailer(m_Trailer, true);
             CombinationPlacement.Tractor(m_Body.Model, O + pos, rot, out Vector3 vp, out Quaternion vq);
             m_Body.SetPose(vp, vq);
-            CombinationPlacement.Coupled(m_Body.Model, vp, vq, m_Trailer.Model, 0f, out Vector3 tp, out Quaternion tq);
+            CombinationPlacement.Coupled(m_Body.Model, vp, vq, m_Trailer.Model, articulationDeg, out Vector3 tp, out Quaternion tq);
             m_Trailer.SetPose(tp, tq);
             Finish(parked);
         }
@@ -427,6 +430,45 @@ namespace Game.Tests
             Debug.Log($"[TEST] jackknife wet no ABS (empty): max articulation {maxArt:F1}° (runner 81.4°), steer held {held:F3}, end speed {ForwardKmh:F1} km/h");
             Assert.IsTrue(finite, "no NaN");
             Assert.GreaterOrEqual(maxArt, 30.0, "jackknife must be possible (runner check ≥ 30°)");
+        }
+
+        /// <summary>Adapter reproduction of jackknife_fold_120_reverse_comb@laden40 (ADR 0228).</summary>
+        [Test]
+        public void Jackknife_Reverse40t_ReachesCabContact()
+        {
+            Flat();
+            SpawnCoupled(Vector3.zero, Quaternion.identity, CargoPreset.Gross40t, false, 30f);
+            Assert.IsTrue(m_Body.IsCollisionIgnored(m_Trailer), "PhysX must not duplicate the core body contact");
+
+            var csv = new StringBuilder("t,articulation_deg,coupling_force_kn,coupling_pen_m,fifth_wheel_err_mm,delta_v_step_ms\n");
+            double maxArt = 0, maxPen = 0, maxErr = 0, maxDv = 0;
+            int contactSteps = 0;
+            for (int i = 0; i < 1400; i++)
+            {
+                bool reversing = i >= 100 && i < 900;
+                SetInput(reversing ? 0.3f : 0f, reversing ? 0f : 1f, i >= 100 ? 1f : 0f, GearSelector.Reverse);
+                var previous = m_Body.Body.linearVelocity;
+                Step(1);
+                double dv = (m_Body.Body.linearVelocity - previous).magnitude;
+                double force = Fw.ContactForceOnTrailer.Magnitude;
+                if (force > 0) contactSteps++;
+                maxArt = Math.Max(maxArt, Math.Abs(ArticulationDeg));
+                maxPen = Math.Max(maxPen, Fw.ContactPenetration);
+                maxErr = Math.Max(maxErr, Fw.PositionError);
+                maxDv = Math.Max(maxDv, dv);
+                csv.AppendFormat(CultureInfo.InvariantCulture, "{0:F2},{1:F4},{2:F4},{3:F5},{4:F4},{5:F5}\n",
+                    m_Body.Model.Time, ArticulationDeg, force / 1000, Fw.ContactPenetration, Fw.PositionError * 1000, dv);
+            }
+
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts", "physics", "unity-kerb"));
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "jackknife_fold_120_reverse_laden40.csv"), csv.ToString());
+            double firstContact = CouplingContact.FirstContactArticulationDeg(m_Body.Model.Def, m_Trailer.Model.Def);
+            Assert.GreaterOrEqual(contactSteps * Dt, 1, "sustained cab contact");
+            Assert.That(maxArt, NUnit.Framework.Is.InRange(firstContact, firstContact + 2.5), "geometric folding limit");
+            Assert.LessOrEqual(maxPen, 0.07, "body overlap");
+            Assert.LessOrEqual(maxErr, 0.005, "kingpin error");
+            Assert.LessOrEqual(maxDv, 0.35, "velocity change per step");
         }
 
         /// <summary>Reversing with the trailer: straight (stays straight), then steering (articulation grows smoothly),
