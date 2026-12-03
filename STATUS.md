@@ -1922,3 +1922,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Szeroki GIS zakończony. 4242 zaliczone, 18 niepowodzeń obecnych również na bazie porównawczej, 6 pominięć, 1 xfail, 12 przypadków wyłączonych ze względu na wymagane zapisy generatorów.
 - Do odświeżenia po #12: dw669-wiadukt i bialystok-porosly. Unity i świeże kadry High clear/overcast są do odbioru. Raport i dowody w artifacts/codex-post12-integ-s25/.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-post12-integ-s25` i odbiór według ODBIOR.md.
+
+## codex-post12-integ-s25 · kontrola worktree
+- Po testach przywrócono zapis LF metadanych iglaków JRG nr 2. Git nie wykazał różnicy treści.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-post12-integ-s25`.
