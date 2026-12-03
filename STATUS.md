@@ -1537,3 +1537,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano po 2 kadry Blender High przed/po dla każdego odcinka w clear, overcast i night. Przygotowano pomiary rozstawu i przekroju jezdni; 17/17 podstaw ma jezdnię z obu stron. Ponowne pytest po korekcie: 82/82.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b094-lamps-s25`. Do odtworzenia `bialystok-industrial-c` i `bialystok-maczka`. Komendy oraz pozy kontrolne są w WYNIKI.md.
+
+## B-073 — tara naczepy i sztywność radialna
+
+- Krok 1. Audyt potwierdził promień toczny 0,524 m, naciski solo 73/27 % bez paliwa oraz 7000 kg z pięciu elementów aktualnego JSON. ADR 0280 zmienia położenie tridemu na 7,63 m. W VRD brakuje porównania tary z wyposażeniem i sztywności 1,0e6 N/m z R3-125.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only park_flat_5min_comb --out artifacts/codex-b073-tyre-s25/runner` oraz weryfikacja kart źródłowych R3 i ADR 0280.
