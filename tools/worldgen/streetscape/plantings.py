@@ -479,6 +479,18 @@ def _island_holes(roads_poly):
     return holes
 
 
+def gravel_colors(points, boundary, anchor, rim):
+    """COLOR_0 for an island bed. A clean bed exports explicit zero weights."""
+    colors = np.zeros((len(points), 4))
+    if rim:
+        distance = shapely.distance(shapely.points(points), boundary)
+        falloff = np.clip(1.0 - distance / float(rim["reach_m"]), 0.0, 1.0)
+        e, n = (points - anchor).T
+        variation = 0.75 + 0.25 * np.sin(0.55 * e + 0.30 * n) * np.cos(0.19 * e - 0.63 * n)
+        colors[:, 0] = float(rim["strength"]) * falloff * variation
+    return colors
+
+
 def build(buf, overrides, origin, roads_poly, road_parts, zground, deck_mask_at, report):
     from .furniture import SurfaceTop
     rep = {"hedges": 0, "hedge_m2": 0.0, "islands": [], "shrubs": 0, "stale": [], "tris": 0}
@@ -557,10 +569,13 @@ def build(buf, overrides, origin, roads_poly, road_parts, zground, deck_mask_at,
             # stones (ADR 0060) / gravel: light crushed-stone bed under the viaduct (ADR 0067)
             mat = {"paving": "sidewalk_paving", "stones": "bed_stones", "gravel": "island_gravel"}.get(fill, "bed_soil")
             V = np.column_stack([P2, z])
-            # ADR 0144: island_gravel carries vertex grime / weeds in COLOR_0 (authored island noses, roads.gores);
-            # a bed writes zeros so a chunk with only this bed still exports the attribute (no attribute = white)
+            # ADR 0144: a gravel bed always exports COLOR_0 (no attribute = white).
+            # An authored rim uses the existing sediment blend, keeping the crushed stone exposed around the piers.
+            colors = None
+            if fill == "gravel":
+                colors = gravel_colors(P2, hole.boundary, [q.x, q.y], isl.get("gravel_rim_grime"))
             buf.add("paved", mat, V, P2.copy(), T, src=f"override:{o['id']}:island{ii}",
-                    COL=np.zeros((len(V), 4)) if mat == "island_gravel" else None)
+                    COL=colors)
             # Loose beds (soil, river stones, crushed stone) are soft ground for a wheel: collision_grass (low grip, high
             # rolling resistance - same class as yard_gravel in standards.SURFACE_OF); only paved islands are hard.
             # ADR 0082: the owner drove a 40 t combination across the gravel island of Rondo Bieżeństwa with the

@@ -1735,3 +1735,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt wejściowy na 4bcdeaf8d. ADR 0144, 0171, 0335 oraz bieżące generatory zawierają poprawki do części historycznych uwag. Zakres odbioru to sześć punktów z TOP-15 rundy 4.
 - Następny krok: `Get-Content Data/Regions/bialystok-industrial-c/generated/control_cameras.json` i porównanie eksportu C z renderami High clear / overcast.
+
+- Archiwalne kadry High i siatka C pozwoliły odtworzyć słabą czytelność obrzeża żwiru. Dodano autorski pas osadu wyłącznie na wyspie centralnej, z istniejącym materiałem i geometrią.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_drive_s24_surface_safety.py tests/gis/test_patch_kinds_0335.py`.
