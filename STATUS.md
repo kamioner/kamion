@@ -1938,3 +1938,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zebrano i zaliczono 20/20 przez `wgpy.cmd`. Przy tymczasowym usunięciu atlasu ten sam krok zwrócił kod 1 (19 PASS, 1 FAIL). Przywrócono oryginalne bajty eksportera. YAML oraz `uv lock --check --offline --project tools/worldgen` przeszły. Uzupełniono oba wiersze B-201.
 - Następny krok. Sprawdzić wynik uruchomionych czterech plików GIS przez `Get-Content artifacts/codex-b201-s25/pytest-budzety.txt -Tail 6`, zapisać WYNIKI.md i skopiować dowody do katalogu zespołu.
+
+## codex-b201-s25 · przekazanie
+
+- Budżety GIS 77/77. Raport, logi i obejrzane PNG przed/po są w `artifacts/codex-b201-s25/`. Kafle do odświeżenia z powodu B-201: brak. Odbiór GitHub Actions czeka na integrację.
+- Następny krok lidera po publikacji #12. `git diff e02541328..codex-b201-s25 -- .github/workflows/ci.yml tools/worldgen/tests/test_perf_0281.py docs/owner/BACKLOG-S21.md STATUS.md`. Po integracji sprawdzić wynik zadania `worldgen-tests`.
