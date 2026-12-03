@@ -1493,3 +1493,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Weryfikacja importera wykazała, że materiał ocynku jest w URP Lit. Docelowy WIP filtruje stal łuku istniejącą warstwą renderowania, zachowując Słońce i działając z istniejącymi eksportami. Pierwsze testy GIS: 91/91.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_depot_yard.py tests/gis/test_yard_wear.py`.
+
+- Obejrzano końcowe cztery plansze offline. W modelu jednego spotu High bezpośrednia składowa na stali spada 43,16 → 0 lx, a próbka boku zestawu otrzymuje 14,87 lx. Kontrast albedo łat to +7,52% / −10,06% → +3,07% / −3,07%. Usunięto niewykorzystywany materiał z pierwszego podejścia.
+- Następny krok: `Get-Content artifacts/codex-b087-night-s25/pytest.txt`.

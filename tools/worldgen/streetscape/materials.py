@@ -154,8 +154,6 @@ M = {
     # furniture
     "concrete_base": {"color": [0.30, 0.30, 0.28], "rough": 0.9},
     "steel_galv": {"color": [0.42, 0.43, 0.43], "rough": 0.55, "metal": 0.9},
-    # B-087: proxy for shielding of the arched column from its own analytic pool (WORKING_VALUE).
-    "steel_lamp_arc": {"color": [0.42, 0.43, 0.43], "rough": 0.55, "metal": 0.9, "street_lamp_direct": 0.25},
     "steel_galv_dark": {"color": [0.30, 0.31, 0.31], "rough": 0.6, "metal": 0.9},
     # HV lattice tower (ADR 0127): weathered hot-dip zinc is dull and reads dark against any sky (Mapillary
     # 3678296072299092); metal 0.9 mirrored the overcast dome, so the tower was as bright as the sky behind it.
