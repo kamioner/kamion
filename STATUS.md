@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - HANDOVER i raport P3 potwierdzają odbiór minimapy i klaksonu. B-230 nadal wymaga pomiaru kontrolek; PcSettingsData i ADR 0270 wskazują okno 640×360.
 - Następny krok po dodaniu próby macierzy. `dotnet test tools/hud-runner/Tests/HudTests.csproj --logger 'console;verbosity=detailed'`.
+
+## codex-b230-s25 · próba .NET
+
+- 16/16 testów HUD. Dodano 4 kombinacje okna i skali, każdą w 4 trybach HUD, oraz próbę priorytetów. Poprawiono zastany przypadek `Prefs`, który inicjował `MirrorWide` na `false` przy aktualnej domyślnej `true`.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
