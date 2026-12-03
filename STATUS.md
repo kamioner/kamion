@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Postbuild zapisuje `scenePaths` w `build-id.json`. Paker wymaga dowodu obecności scen, a skrót korytarza wymaga sceny kafla. Dodano regresję sprawdzającą spakowane polecenie okna i usunięcie niepotwierdzonego skrótu z ZIP.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`, następnie cztery bramki GIS.
+
+## codex-b169-s25 · odbiór offline i przekazanie
+
+- Testy dystrybucji 84/84, GIS 77/77. Syntetyczny ZIP po utracie logu zawiera 3 skróty `Kamion-*.cmd` zamiast 4, w tym 0 zamiast 1 wskazującego pominiętą scenę. Obejrzano PNG przed i po. Zweryfikowano SHA-256 wszystkich 8 plików skopiowanych do wspólnych artefaktów.
+- Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-b169-s25`, następnie odbiór Windows opisany w `artifacts/codex-b169-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
