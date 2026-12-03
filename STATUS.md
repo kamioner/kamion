@@ -1742,3 +1742,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline: runner 39/39 (164 kontrole), xUnit 341/341 i cztery bramki budżetowe GIS 76/76. Wszystkie 165 pól wspólnych 33 wierszy są zgodne z CSV poprzedniej rundy. Obejrzano sześć wykresów PNG.
 - Analiza CSV przeszła próbę na danych wzorcowych (32 porównania metryk, 16 różnic sterowników, 8 wykresów, odrzucenie `WindowsEditor`). Kompilacja testu Unity i pomiary playera pozostają `UNVERIFIED`.
 - Następny krok: `Get-Content docs/reports/B-079-GRIP.md` i zapis źródeł, wyników r2 oraz procedury Win64 dla lidera.
+
+- Raport B-079 r2 dokumentuje źródła porównawcze dla μ i Crr, jawne `UNVERIFIED` wyspy i procedurę ośmiu pomiarów w testowym playerze Win64. Backlog wskazuje otwarty odbiór Win64. Lista redo jest pusta.
+- Następny krok dla lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b079b-gravel-s25/WYNIKI.md`.
