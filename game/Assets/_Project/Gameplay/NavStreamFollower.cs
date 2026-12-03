@@ -56,7 +56,7 @@ namespace Game.Gameplay
         readonly List<string> m_ChoiceIds = new List<string>(), m_ChoiceLabels = new List<string>();
         NavOfferPose m_OfferStart;
         TileData m_OfferTile;
-        string m_OfferPreset;
+        List<NavTripData> m_AvailableOffers;
         public string CurrentTile => nav != null ? nav.regionId : "";
 
         public static NavStreamFollower Install(GameObject host, NavigationService nav, CabScreens screens, Transform vehicle)
@@ -167,10 +167,13 @@ namespace Game.Gameplay
             var trailer = CoupledTrailer();
             int tile = ws.Graph.IndexOf(nav.regionId);
             if (trailer == null || tile < 0) return;
+            var offers = m_Jobs.AvailableOffers(nav.regionId, trailer.Preset.ToString(), id => TileInBuild(ws, id));
+            if (offers.Count == 0) return;
+
+            m_AvailableOffers = offers;
             m_OfferTile = ws.Graph.Tiles[tile];
-            m_OfferPreset = trailer.Preset.ToString();
             m_OfferStart = CaptureOfferPose(trailer);
-            m_OfferSearch = NavTrip.PlanOffers(m_Jobs.trips, job => CreateJob(ws, job), m_OfferStart.Position, m_OfferStart.Heading).GetEnumerator();
+            m_OfferSearch = NavTrip.PlanOffers(offers, job => CreateJob(ws, job), m_OfferStart.Position, m_OfferStart.Heading).GetEnumerator();
             nav.TripChoicesPlanning = true;
         }
 
@@ -185,7 +188,7 @@ namespace Game.Gameplay
             if (m_OfferTile == null) return;
             var trailer = CoupledTrailer();
             if (!nav.HasPosition || trailer == null || !m_OfferStart.KeepsSearch(CaptureOfferPose(trailer)) ||
-                !m_Jobs.SamePickupAvailability(m_OfferStart.Tile, m_OfferPreset, m_OfferTile.anchorX, m_OfferTile.anchorY,
+                !NavTripsData.SamePickupAvailability(m_AvailableOffers, m_OfferTile.anchorX, m_OfferTile.anchorY,
                     m_OfferStart.Position, nav.Position))
             {
                 StopChoices();
@@ -213,14 +216,17 @@ namespace Game.Gameplay
             m_OfferSearch?.Dispose();
             m_OfferSearch = null;
             m_OfferTile = null;
+            m_AvailableOffers = null;
             m_OfferPlans.Clear();
             nav.TripChoicesPlanning = false;
         }
 
+        static bool TileInBuild(WorldStreamer ws, string id) =>
+            Application.CanStreamedLevelBeLoaded(RegionScenes.TileSceneNameFor(id, ws.contentTier));
+
         bool CanStartJob(WorldStreamer ws, NavTripData job)
         {
-            bool InBuild(string id) => Application.CanStreamedLevelBeLoaded(RegionScenes.TileSceneNameFor(id, ws.contentTier));
-            if (!nav.HasPosition || !m_Jobs.DeliveryAvailable(job, nav.regionId, InBuild)) return false;
+            if (!nav.HasPosition || !m_Jobs.DeliveryAvailable(job, nav.regionId, id => TileInBuild(ws, id))) return false;
             var trailer = CoupledTrailer();
             if (trailer == null || trailer.Preset.ToString() != job.cargoPreset) return false;
             int current = ws.Graph.IndexOf(nav.regionId);

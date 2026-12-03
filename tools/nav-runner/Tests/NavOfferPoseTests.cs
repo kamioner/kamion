@@ -37,7 +37,8 @@ namespace NavRunner.Tests
             trip.Legs[1].Graph = Eastbound();
             trip.SetCurrent(start.Tile);
             int creates = 0;
-            using var scan = NavTrip.PlanOffers(catalog.trips, _ =>
+            var offers = catalog.AvailableOffers(start.Tile, Preset, _ => true);
+            using var scan = NavTrip.PlanOffers(offers, _ =>
             {
                 creates++;
                 return trip;
@@ -49,7 +50,7 @@ namespace NavRunner.Tests
             {
                 var now = samples[i];
                 Assert.True(start.KeepsSearch(now));
-                Assert.True(catalog.SamePickupAvailability(start.Tile, Preset, AnchorX, AnchorY, start.Position, now.Position));
+                Assert.True(NavTripsData.SamePickupAvailability(offers, AnchorX, AnchorY, start.Position, now.Position));
                 Assert.True(scan.MoveNext());
                 Assert.Equal(i + 1, trip.StepCount);
                 Assert.Same(i == 0 ? null : trip, scan.Current);
@@ -87,23 +88,31 @@ namespace NavRunner.Tests
             Assert.True(available.IsWithinPickup(AnchorX, AnchorY, current.Position));
             Assert.True(unavailable.IsWithinPickup(AnchorX, AnchorY, start.Position));
             Assert.False(unavailable.IsWithinPickup(AnchorX, AnchorY, current.Position));
-            Assert.True(catalog.SamePickupAvailability(start.Tile, Preset, AnchorX, AnchorY, start.Position, current.Position));
+            var offers = catalog.AvailableOffers(start.Tile, Preset, InBuild);
+            Assert.Same(available, Assert.Single(offers));
+            Assert.True(NavTripsData.SamePickupAvailability(offers, AnchorX, AnchorY, start.Position, current.Position));
+
+            // Including the missing scene makes the same boundary relevant again.
+            var allOffers = catalog.AvailableOffers(start.Tile, Preset, _ => true);
+            Assert.Equal(2, allOffers.Count);
+            Assert.False(NavTripsData.SamePickupAvailability(allOffers, AnchorX, AnchorY, start.Position, current.Position));
         }
 
         [Fact]
         public void CrossingPickupBoundaryInvalidatesSearchEvenInsidePoseTolerance()
         {
             var offer = Offer();
-            var catalog = new NavTripsData { trips = new[] { offer } };
+            var catalog = new NavTripsData { trips = new[] { offer }, requiredTiles = offer.tiles };
+            var offers = catalog.AvailableOffers("A", Preset, _ => true);
             var start = Sample(29.95f);
             var edge = Sample(30f);
             var outside = Sample(30.05f);
             Assert.True(start.KeepsSearch(outside));
             Assert.True(offer.IsWithinPickup(AnchorX, AnchorY, edge.Position));
             Assert.False(offer.IsWithinPickup(AnchorX, AnchorY, outside.Position));
-            Assert.True(catalog.SamePickupAvailability("A", Preset, AnchorX, AnchorY, start.Position, edge.Position));
-            Assert.False(catalog.SamePickupAvailability("A", Preset, AnchorX, AnchorY, start.Position, outside.Position));
-            Assert.False(catalog.SamePickupAvailability("A", Preset, AnchorX, AnchorY, outside.Position, start.Position));
+            Assert.True(NavTripsData.SamePickupAvailability(offers, AnchorX, AnchorY, start.Position, edge.Position));
+            Assert.False(NavTripsData.SamePickupAvailability(offers, AnchorX, AnchorY, start.Position, outside.Position));
+            Assert.False(NavTripsData.SamePickupAvailability(offers, AnchorX, AnchorY, outside.Position, start.Position));
         }
 
         [Theory]

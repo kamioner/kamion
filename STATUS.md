@@ -1902,3 +1902,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Nowa próba .NET odtwarza błąd po ruchu o 0,10 m. Jedyna dostępna oferta mieści się w promieniu w obu punktach, a `SamePickupAvailability` zwraca `false`. Przebieg bazowy 0/1, log i TRX w katalogu zadania.
 - Następny krok. Po zawężeniu zbioru kandydatów przy otwarciu mapy uruchomić `dotnet test tools/nav-runner/Tests/Tests.csproj --nologo`.
+
+## codex-b156fix-s25 · poprawka i regresja .NET
+
+- Mapa zapisuje kandydatów dopuszczonych przez `DeliveryAvailable` dla kafla i presetu. Planowanie i porównanie granic używają tego zbioru. Przy wyborze kwalifikacja jest sprawdzana ponownie. .NET 153/153, w tym 1/1 nowej regresji.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
