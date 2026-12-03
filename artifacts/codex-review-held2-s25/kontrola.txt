@@ -1,0 +1,49 @@
+m_EditorVersion: 6000.3.28f1
+m_EditorVersionWithRevision: 6000.3.28f1 (8f082d2fe476)
+Change counts
+B-134 — 10 paths, 0 Unity C#
+B-137 — 9 paths, 0 Unity C#
+B-139 — 5 paths, 0 Unity C#
+B-141 — 8 paths, 5 Unity C#
+B-142 — 8 paths, 2 Unity C#
+B-144 — 7 paths, 0 Unity C#
+B-147 — 4 paths, 2 Unity C#
+B-152 — 12 paths, 0 Unity C#
+B-153 — 8 paths, 0 Unity C#
+B-154 — 10 paths, 4 Unity C#
+B-155 — 8 paths, 3 Unity C#
+B-157 — 5 paths, 1 Unity C#
+B-162 — 7 paths, 2 Unity C#
+B-163 — 7 paths, 1 Unity C#
+B-169 — 9 paths, 0 Unity C#
+B-171 — 4 paths, 0 Unity C#
+Overlapping paths
+docs/adr/0270-menu-ustawien-pc.md: 162, 163
+docs/adr/0271-dystrybucja-pc.md: 169, 171
+docs/adr/DRAFT-etap1-zlecenia.md: 154, 155
+docs/owner/BACKLOG-S21.md: 134, 137, 139, 142, 152, 154, 157, 163, 169
+game/Assets/_Project/UI/Navigation/NavTrip.cs: 154, 157
+scripts/package-windows.py: 169, 171
+STATUS.md: 134, 137, 139, 141, 142, 144, 147, 152, 153, 154, 155, 157, 162, 163, 169, 171
+tests/dist/test_package_windows.py: 169, 171
+tests/gis/test_hero_bridge.py: 152, 153
+tools/nav-runner/Sim/Sim.csproj: 154, 155
+tools/worldgen/roads/network.py: 134, 137
+tools/worldgen/roads/pipeline.py: 134, 137
+New project scripts, metas, and asmdef changes
+A	game/Assets/_Project/UI/Navigation/TripSelection.cs
+A	game/Assets/_Project/UI/Navigation/TripSelection.cs.meta
+fileFormatVersion: 2
+guid: 4945bd898a684181b5739c6cd5bf9e86d
+GUID matches in main: 0
+Changes in tested paths between pinned main and current checkout
+Asmdef references
+Game.World: Game.Core, Game.Rendering
+Game.Vehicle.Runtime: Game.Vehicle.Physics, Game.Core, Game.Telemetry, Unity.RenderPipelines.Core.Runtime, Unity.RenderPipelines.Universal.Runtime
+Game.Vehicle.Physics:
+Game.Controls: Game.Core, Unity.InputSystem
+Game.Core:
+Game.Editor: Game.Core, Game.Platform, Game.Telemetry, Game.Rendering, Game.UI, Game.Gameplay, Unity.RenderPipelines.Core.Runtime, Unity.RenderPipelines.Universal.Runtime, UnityEngine.UI, Game.Vehicle.Physics, Game.Vehicle.Runtime, Game.Controls, Game.Cameras, Game.Audio, Game.World
+Game.Gameplay: Game.Core, Game.Platform, Game.Telemetry, Game.Rendering, Game.UI, Game.Vehicle.Physics, Game.Vehicle.Runtime, Game.Controls, Game.Cameras, Unity.InputSystem, Game.Audio, Game.World
+Game.UI: Game.Core, Game.Platform, Game.Telemetry, Game.Rendering, UnityEngine.UI, Unity.InputSystem, Game.Vehicle.Physics, Game.Vehicle.Runtime, Game.Controls, Game.Cameras
+Game.Tests.EditMode: Game.Core, Game.Platform, Game.Rendering, Game.Gameplay, UnityEngine.TestRunner, UnityEditor.TestRunner, Game.Vehicle.Physics, Game.Vehicle.Runtime, Game.Controls, Game.Cameras, Game.Telemetry, Game.Editor, Game.World, Game.Rendering.Editor, Unity.RenderPipelines.Universal.Runtime, Unity.RenderPipelines.Core.Runtime, Game.Tests.PlayMode, Unity.InputSystem
