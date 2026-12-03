@@ -1828,3 +1828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 114,83 s. WYNIKI.md i sześć dowodów zweryfikowano po skopiowaniu do `artifacts/codex-b114-s25/` w głównym katalogu. Świat #12 nie był mierzony; brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b114-s25`. Przy wznowieniu pomiarów telefonu wykonać oba przebiegi Low/30 zgodnie z WYNIKI.md i D73.
+
+## codex-b136-s25 · rozpoznanie
+
+- Audyt `codex-signs-etap-s25` i ADR 0236 potwierdzają parę E-2 [669] na w598865197. Graf ma dwa fragmenty tej samej łącznicy przy n5887401131 i boczną drogę `service` w623402538. Osobna łącznica w318135586 dochodzi do n6063790965 z tym samym licem.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_direction_signs_0236.py -k direction_board` po dodaniu próby topologii.
