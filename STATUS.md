@@ -1818,3 +1818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - D49 rozstrzyga B-114: A16 Low dla bramki 3. Kod wykrywa Mali-G57 jako Low. ADR 0113 zidentyfikował i usunął historyczny pakiet klatek CPU przy Bieżeństwa, a późniejszy APK `af2570fccd` przeszedł G3-A i G3-B. D73 odracza próby mobilne.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i zapis dowodów historycznych do WYNIKI.md.
+
+## codex-b114-s25 · status backlogu i archiwum
+
+- Oznaczono B-114 jako zrobione w kolumnie s25. Obejrzano po jednej parze archiwalnych PNG z ADR 0113 dla Low clear i overcast. Skrypt A/B w `-DryRun` zaplanował dwa przebiegi G3-A (baseline i `glassfast-off`) na podstawie katalogu ADR 0241.
+- Następny krok. `Get-Content artifacts/codex-b114-s25/WYNIKI.md` po zapisaniu wyniku GIS i skopiowaniu raportu z dowodami do wspólnego katalogu artefaktów.
