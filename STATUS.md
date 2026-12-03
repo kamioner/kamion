@@ -1893,3 +1893,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zaktualizowano oba wiersze B-168 i obejrzano PNG przed/po zmierzonej zmianie kotwicy. Klatki High clear/overcast są do wykonania przez lidera po publikacji #12, bez odświeżania kafli.
 - Następny krok. `Get-Content artifacts/codex-b168-s25/dotnet-physics.txt -Tail 8` oraz `Get-Content artifacts/codex-b168-s25/pytest-gis.txt -Tail 8`, następnie publikacja `WYNIKI.md` z dowodami.
+
+## codex-b168-s25 · przekazanie
+
+- .NET B-168 8/8, cały runner fizyki 355/355, GIS 77/77. Raport i siedem plików dowodowych skopiowano do wspólnego katalogu artefaktów z weryfikacją SHA-256. Kafle do odświeżenia — brak.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b168-s25`, następnie odbiór High clear i overcast według `artifacts/codex-b168-s25/WYNIKI.md`.
