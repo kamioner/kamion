@@ -1958,3 +1958,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Syntetyczny pomiar z funkcją `wave_preflight.signature` wykazał zmianę stempli world/tile w 9 z 15 gałęzi, przy 0 zmian prepare/pilot/anchor na tych samych wejściach. Budżety GIS 77/77. Odtworzono rozjazd cache B-195 oraz akceptację zmienionych bajtów B-199.
 - Następny krok: `git diff d58acb6d8...codex-b180-s25 -- tools/blender/truck/interior/check_export.py`, próby wybranych regresji offline i raport WYNIKI.md.
+
+## codex-review-held4-s25 · przekazanie
+
+- Zrecenzowano 15 gałęzi. Raport ma 4 P2, macierz stempli i listę kontroli kafli. Budżety 77/77, wybrane próby pytest 68/68 z Blenderem, .NET 21/21. Obejrzano cztery PNG. Bez zmian kodu produkcyjnego i bez Unity.
+- Następny krok lidera po publikacji #12: `git diff d58acb6d8...codex-review-held4-s25 -- artifacts/codex-review-held4-s25/WYNIKI.md`, następnie poprawki P2 zgodnie z raportem przed wznowieniem fali na nowszej rewizji.
