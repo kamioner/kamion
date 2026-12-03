@@ -27,7 +27,7 @@ namespace Game.UI.Settings
 
         public static PcSettingsStore Store => s_Store ??= new PcSettingsStore(Application.persistentDataPath, new PlayerPrefsLegacySource());
 
-        /// <summary>The applied (= saved) settings; loaded on first access.</summary>
+        /// <summary>The active settings with the last confirmed display choice; loaded on first access.</summary>
         public static PcSettingsData Current
         {
             get
@@ -64,15 +64,16 @@ namespace Game.UI.Settings
             Debug.Log("[SETTINGS] pc apply startup desktop=" + desktop + " " + Describe(s));
         }
 
-        /// <summary>Saves and applies a new set (menu "Zastosuj"). Display is applied by the caller (it needs the countdown).</summary>
-        public static void Commit(PcSettingsData s, bool applyDisplay)
+        /// <summary>Saves and applies menu changes. A desktop display preview stays in memory until confirmed.</summary>
+        public static void Commit(PcSettingsData s, bool previewDisplay)
         {
             s = s.Clone().Sanitize();
+            bool desktop = IsDesktopPlayer;
+            PcDisplaySettings preview = previewDisplay && desktop ? s.display : null;
+            if (preview != null) s.display = Current.display.Clone();
             try { Store.Save(s); }
             catch (System.Exception e) { Debug.LogWarning("[SETTINGS] pc save failed: " + e.Message); }
             s_Current = s;
-            bool desktop = IsDesktopPlayer;
-            if (applyDisplay && desktop) ApplyDisplay(s.display);
             if (desktop) { ApplyFramePacing(s); ApplyTier(s.graphicsTier, startup: false); }
             else if (Application.isEditor)
             {
@@ -84,7 +85,16 @@ namespace Game.UI.Settings
             }
             ApplyAudio(s.volumes);
             ApplyHudScale(s.hudScale);
+            if (preview != null) ApplyDisplay(preview);
             Debug.Log("[SETTINGS] pc commit " + Describe(s));
+        }
+
+        /// <summary>Persists the preview after confirmation, keeping the other current preferences.</summary>
+        public static bool CommitDisplay(PcDisplaySettings display)
+        {
+            var s = Current.Clone();
+            s.display = display.Clone();
+            return SaveOnly(s);
         }
 
         /// <summary>Start-menu quick buttons (StartMenuOptions) changed the tier: keep the file in step.</summary>
@@ -105,10 +115,19 @@ namespace Game.UI.Settings
             SaveOnly(s);
         }
 
-        static void SaveOnly(PcSettingsData s)
+        static bool SaveOnly(PcSettingsData s)
         {
-            try { Store.Save(s); s_Current = s.Sanitize(); }
-            catch (System.Exception e) { Debug.LogWarning("[SETTINGS] pc save failed: " + e.Message); }
+            try
+            {
+                Store.Save(s);
+                s_Current = s.Sanitize();
+                return true;
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning("[SETTINGS] pc save failed: " + e.Message);
+                return false;
+            }
         }
 
         // ------------------------------------------------------------------ apply
