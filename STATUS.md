@@ -1716,3 +1716,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline gotowy. Pytest 90/90, obejrzane PNG clear/overcast i rzut AD8A. CSV obejmuje 209 stref wejść, w tym B2D9 bez dopasowania w siatce, oraz 98 stref z utwardzeniem blisko stóp stopni. Artefakty WYNIKI.md i UNITY-QA.md zawierają punkty do odbioru.
 - Następny krok dla lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25/UNITY-QA.md`. Redo dotyczy `bialystok-industrial-c`.
+
+## codex-b042-dojlidy-s25
+
+- Audyt wejściowy na ffb2fd3e6 potwierdził rząd latarni Y Kuronii z ADR 0179 w istniejącym eksporcie Dojlid. Warianty wiat losuje reguła 0162, a generator nie emituje progu. P12-072 wymaga sprawdzenia liczby i położenia fizycznych progów osobno od znaków.
+- Następny krok: `Get-Content Data/Regions/bialystok-dojlidy/control_cameras_photo.authored.json` i porównanie pięciu kamer z instancjami oraz źródłami P11/P12.
