@@ -150,7 +150,8 @@ namespace Game.Core.Recording
         public void Stop()
         {
             m_Stop = true;
-            if (m_Thread != null && m_Thread.IsAlive && Thread.CurrentThread != m_Thread) m_Thread.Join(5000);
+            // The final drain and sidecar must never race a checkpoint still on the writer thread.
+            if (m_Thread != null && m_Thread.IsAlive && Thread.CurrentThread != m_Thread) m_Thread.Join();
             m_Thread = null;
             if (m_File == null) return;
             try

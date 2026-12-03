@@ -32,6 +32,7 @@ namespace Game.Gameplay
         public const float GapSeconds = 0.25f;
 
         static volatile bool s_On;
+        static int s_Pushing;
         static AudioRingBuffer s_Ring;
         static int s_Channels, s_Rate;
         static float[] s_Zero;
@@ -48,6 +49,8 @@ namespace Game.Gameplay
         float m_NextFollow, m_NextStatus;
         bool m_FirstLogged, m_Closed;
         int m_Rate;
+        int? m_ChangedRate;
+        string m_StopReason;
 
         public static bool Active => s_On;
 
@@ -117,7 +120,7 @@ namespace Game.Gameplay
         /// <summary>Arms the static capture state (public for tests: no MonoBehaviour, no writer thread needed).</summary>
         public static void Begin(string path, int rate, int channels, WavSampleFormat format, double realtimeNow)
         {
-            s_On = false;
+            End();
             s_Channels = Math.Max(1, channels);
             s_Ring = new AudioRingBuffer((int)(RingSeconds * rate * s_Channels));
             s_Rate = Math.Max(1, rate);
@@ -129,8 +132,13 @@ namespace Game.Gameplay
             s_On = true;
         }
 
-        /// <summary>Disarms the capture (public for tests).</summary>
-        public static void End() => s_On = false;
+        /// <summary>Disarms the capture and waits for an accepted block to finish (main thread only).</summary>
+        public static void End()
+        {
+            s_On = false;
+            var wait = new SpinWait();
+            while (Volatile.Read(ref s_Pushing) != 0) wait.SpinOnce();
+        }
 
         public static AudioRingBuffer Ring => s_Ring;
         public static long FramesPushed => Interlocked.Read(ref s_FramesPushed);
@@ -166,6 +174,16 @@ namespace Game.Gameplay
         }
 
         static void Accept(float[] data, int channels, long now)
+        {
+            if (Interlocked.CompareExchange(ref s_Pushing, 1, 0) != 0) return;
+            try
+            {
+                if (s_On) AcceptBlock(data, channels, now);
+            }
+            finally { Volatile.Write(ref s_Pushing, 0); }
+        }
+
+        static void AcceptBlock(float[] data, int channels, long now)
         {
             if (data == null || channels != s_Channels)
             {
@@ -243,8 +261,17 @@ namespace Game.Gameplay
 
         void OnConfigChanged(bool deviceWasChanged)
         {
+            // Read the mixer rate on the main thread. OnAudioFilterRead supplies only samples and channels.
+            int rate = AudioSettings.outputSampleRate;
+            if (rate != m_Rate)
+            {
+                m_ChangedRate = rate;
+                Close("sampleRateChanged");
+                Debug.LogWarning($"[RECORD] mixer sample rate changed from {m_Rate} Hz to {rate} Hz (device={deviceWasChanged}); WAV recording ended");
+                return;
+            }
             var cfg = AudioSettings.GetConfiguration();
-            Debug.LogWarning($"[RECORD] audio configuration changed (device={deviceWasChanged}) rate={AudioSettings.outputSampleRate} speakers={cfg.speakerMode}: blocks with another channel count are skipped");
+            Debug.LogWarning($"[RECORD] audio configuration changed (device={deviceWasChanged}) rate={rate} speakers={cfg.speakerMode}: blocks with another channel count are skipped");
         }
 
         void WriteSync(WavStreamWriter w, bool closed)
@@ -273,20 +300,27 @@ namespace Game.Gameplay
             sb.Append("  \"gaps\": ").Append(Gaps.ToString(ci)).Append(",\n");
             sb.Append("  \"gapFrames\": ").Append(GapFrames.ToString(ci)).Append(",\n");
             sb.Append("  \"full\": ").Append(w.Full ? "true" : "false").Append(",\n");
+            if (closed)
+            {
+                sb.Append("  \"stopReason\": \"").Append(m_StopReason).Append("\",\n");
+                if (m_ChangedRate.HasValue)
+                    sb.Append("  \"changedSampleRate\": ").Append(m_ChangedRate.Value.ToString(ci)).Append(",\n");
+            }
             sb.Append("  \"checkpointUtc\": \"").Append(DateTime.UtcNow.ToString("o", ci)).Append("\",\n");
             sb.Append("  \"closed\": ").Append(closed ? "true" : "false").Append('\n');
             sb.Append("}\n");
             string target = w.Path + ".sync.json", tmp = target + ".tmp";
             File.WriteAllText(tmp, sb.ToString());
-            if (File.Exists(target)) File.Delete(target);
-            File.Move(tmp, target);
+            if (File.Exists(target)) File.Replace(tmp, target, null);
+            else File.Move(tmp, target);
         }
 
         void Close(string why)
         {
             if (m_Closed) return;
             m_Closed = true;
-            s_On = false;
+            m_StopReason = why;
+            End();
             AudioSettings.OnAudioConfigurationChanged -= OnConfigChanged;
             if (m_Writer == null) return;
             try

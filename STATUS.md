@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kod `GameAudioRecorder` oraz raporty i HANDOVER potwierdzają otwarte B-165. Nagłówek WAV powstaje przy starcie, a bieg rejestracji uwzględnia wyłącznie zgodność liczby kanałów. Kryterium pochodzi z backlogu i ADR 0345.
 - Następny krok. `rg -n 'PushFromBus|PushFromTap|OnConfigChanged|WriteSync|Close' game/Assets/_Project/Gameplay/GameAudioRecorder.cs` i wdrożenie zatrzymania przy zmianie częstotliwości.
+
+## codex-b165-s25 · implementacja
+
+- Rejestrator kończy nagranie przy zmianie częstotliwości miksera, domyka WAV i zapisuje przyczynę w sidecarze. Dodano regresję .NET z kodem produkcyjnym i atrapą zdarzenia konfiguracyjnego.
+- Następny krok. `dotnet test tools/audio/recorder-runner/RecorderTests.csproj --logger 'console;verbosity=detailed'` oraz porównanie wyniku z kodem bazowym.
