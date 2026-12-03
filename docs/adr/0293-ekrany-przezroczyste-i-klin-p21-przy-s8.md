@@ -54,8 +54,8 @@ Przełącznik A/B (do renderów „przed”): `WORLDGEN_NOISE_RULE_OFF=1` = zach
    (ramką są linie krawędziowe P-7a obu jezdni), ukośne pasy P-21 jak w ADR 0100 (`p21_hatch`, 45°).
    Po decyzji właściciela B-002 z 2026-12-03 limit na jezdni głównej do 70 km/h daje P-21a (0,24 / 0,39 m).
    Wyższy lub niewskazany limit na A/S daje P-21b (0,60 / 0,98 m).
-   raport `roads_qa.json` → `summary.markings.gore_p21`. Reguła miejska ADR 0093 (brak farby z reguły) bez zmian —
-   dotyczy tylko jezdni, które nie są A/S.
+   Wynik trafia do `roads_qa.json` → `summary.markings.gore_p21`. Dla jezdni miejskich oznakowanie nadal pochodzi
+   z autorskich wielokątów zgodnie z ADR 0093.
 
 ## Liczby (zmierzone 2026-11-18, `artifacts/screens-s24/`, statystyki VisualQA = estymata przed SRP batching)
 | | przed | po |

@@ -14,6 +14,8 @@ W migawce `main` `d86c8d7b9` zweryfikowano 14 wskazanych pozycji z raportami `ar
 
 W migawce `main` `3f82eb7df` potwierdzono 13 scaleń z listy 14 weryfikowanych pozycji. B-063 ma odbiór edytorowy PC na osobnej gałęzi i czeka na integrację. Aktualny bilans B-001–B-099 to **36 zrobionych**, **27 czeka na redo**, **31 częściowych**, **1 otwarta** i **4 wymagają decyzji właściciela**. Pozycje częściowe z osobnym odbiorem właścicielskim są wskazane przy kolejce rundy 3.
 
+Po decyzjach właściciela z 03.12.2026 i odbiorze offline B-002/B-026 dwa kolejne punkty czekają na redo. Bilans tej aktualizacji to **36 zrobionych**, **29 czeka na redo**, **31 częściowych**, **1 otwarta** i **2 wymagają decyzji właściciela**.
+
 ## TOP-15 do zlecenia (runda 3)
 
 Stan lokalnego `main` na `3f82eb7df`. Kolejność uwzględnia priorytet oraz wpływ na trasę, fizykę i odbiór PC. Każde zlecenie zaczyna się od odtworzenia usterki lub potwierdzenia luki na aktualnej bazie. Pierwsze próby offline. Kafle i Unity odbiera lider po przebudowie #12.

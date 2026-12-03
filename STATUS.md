@@ -1606,3 +1606,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wdrożenie i ADR: dwa warianty P-21 z pomiarem szerokości, przerwy i ramki. Dla klinów A/S wariant wynika z limitu jezdni głównej. Zielone pola znaków sRGB (0,120,90) bez wyjątku w audycie barw. Pierwsza próba: 204 PASS, 1 skip, 1 FAIL poza zakresem (D-19 w test_world_v34.py).
 - Następny krok: `blender -b --factory-startup --threads 4 --python-exit-code 1 --python artifacts/codex-owner-dec-world-s25/render_offline.py` i powtórzenie czterech bramek budżetowych przez wgpy.cmd.
+
+- Odbiór offline: cztery bramki budżetowe 76/76. Próba rozszerzona 204 PASS, 1 skip, 1 wyłączony po odtworzeniu wcześniejszego błędu D-19 na bazie `3e87f0c55`. Obejrzano Blender clear i overcast przed/po oraz nakładkę na GUGiK. Zakres redo z 81 eksportów to 25 kafli.
+- Następny krok dla lidera po fali 20: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-owner-dec-world-s25`, zebrać PNG przed integracją, potem `git merge --no-ff codex-owner-dec-world-s25` i zastosować listę redo oraz polecenia PC High z `artifacts/codex-owner-dec-world-s25/WYNIKI.md`.
