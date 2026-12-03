@@ -31,6 +31,7 @@ from roads import standards as S
 from . import facade_atlas as FA
 from . import facade_kit as FK
 from . import frontage as FR
+from . import materials as MT
 from . import roofs as RF
 from . import typology as TY
 from .foundation_grade import OPENING_KINDS
@@ -794,7 +795,7 @@ def _house_frame_3d(acc, layer, A, B, C, D, back, d3, n3, w, h, rect):
 
 def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0, vref=0.0, runoff=None, reveal=None,
                        ground=None, sills=None, bold_sill=False, col=None, frame_3d=False, sill_mat=None,
-                       col_z=None, sill_single=False, reveal_ao=False, draw_infill=True):
+                       col_z=None, sill_single=False, reveal_ao=False, draw_infill=True, v_scale=1.0):
     """Wall rectangle [0, L] x [zb, zt] in the vertical plane through p0 along d, minus rectangular
     openings [(ua, ub, va, vb, depth, kind, mat_in)]. Adds reveals and the recessed infill.
     runoff = (z_top, u_offset, length_scale): the wall face gets TEXCOORD_1 = (u_offset + u, 1 + (z_top - z) /
@@ -803,6 +804,7 @@ def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0
     instead of above the building's reference level, so the splash zone (_SPLASH) follows a sloping ground and a
     plinth standing 2 m out of a slope is not one flat tone (ADR 0094, review s9 P2-5)."""
     gnd = ground if ground is not None and (str(mat).startswith("plinth") or mat in ("fieldstone_plinth", "hall_plinth")) else None
+    scale_v = 1.0 if gnd else v_scale
     p0, d, nout = (np.asarray(x, float) for x in (p0, d, nout))
     ops = sorted([o for o in openings if o[1] > o[0] + 0.05 and o[3] > o[2] + 0.05], key=lambda o: o[0])
     us = sorted({0.0, L, *[o[0] for o in ops], *[o[1] for o in ops]})
@@ -857,7 +859,8 @@ def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0
                 va_, vb_ = (gnd(u0 + ua), gnd(u0 + ub)) if gnd else (vref, vref)
                 qcol = col_z(za, zb2, mat) if col_z is not None else col
                 acc.quad(layer, mat, P(ua, za), P(ub, za), P(ub, zb2), P(ua, zb2),
-                         uv=[[u0 + ua, za - va_], [u0 + ub, za - vb_], [u0 + ub, zb2 - vb_], [u0 + ua, zb2 - va_]],
+                         uv=[[u0 + ua, (za - va_) * scale_v], [u0 + ub, (za - vb_) * scale_v],
+                             [u0 + ub, (zb2 - vb_) * scale_v], [u0 + ua, (zb2 - va_) * scale_v]],
                          uv1=uv1 if uv1 is not None else runoff_uv1(runoff, u0 + ua, u0 + ub, za, zb2), col=qcol)
             continue
         for za, zb2, kd, oa, ob in segs:
@@ -886,7 +889,8 @@ def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0
                 va_, vb_ = (gnd(u0 + c0), gnd(u0 + c1)) if gnd else (vref, vref)
                 qcol = col_z(z0_, z1_, mat) if col_z is not None else col
                 acc.quad(layer, mat, P(c0, z0_), P(c1, z0_), P(c1, z1_), P(c0, z1_),
-                         uv=[[u0 + c0, z0_ - va_], [u0 + c1, z0_ - vb_], [u0 + c1, z1_ - vb_], [u0 + c0, z1_ - va_]],
+                         uv=[[u0 + c0, (z0_ - va_) * scale_v], [u0 + c1, (z0_ - vb_) * scale_v],
+                             [u0 + c1, (z1_ - vb_) * scale_v], [u0 + c0, (z1_ - va_) * scale_v]],
                          uv1=uv1, col=qcol)
     if not draw_infill:
         return
@@ -1916,7 +1920,8 @@ def building_parts(blds, overrides, target=None, datum=False):
     BDOT10k hall whose office block is three times the LoD1 height of the hall gets the block as its own building.
     `polygon_en` (region-local E/N ring, traced on the orthophoto), `height_m`, optional `function` / `storeys`,
     `cut_from` (building ids whose footprint loses the ring, so the two volumes do not overlap) and `set` (the
-    keys of a `target: {building}` override). Regions without such overrides get an empty list."""
+    keys of a `target: {building}` override). `keep_point_en` can retain the host id on a smaller remainder.
+    Regions without such overrides get an empty list."""
     out = []
     for o in overrides:
         if o.get("kind") != "building_part":
@@ -1932,6 +1937,12 @@ def building_parts(blds, overrides, target=None, datum=False):
                                key=lambda g: -g.area)
                 parts = [shapely.orient_polygons(g) if hasattr(shapely, "orient_polygons")
                          else shapely.geometry.polygon.orient(g) for g in parts]
+                if "keep_point_en" in o:
+                    point = shapely.Point(o["keep_point_en"])
+                    retained = next((i for i, g in enumerate(parts) if g.covers(point)), None)
+                    if retained is None:
+                        raise ValueError(f"building_part {o['id']}: keep_point_en is outside the uncut pieces")
+                    parts.insert(0, parts.pop(retained))
                 b["poly"] = parts[0]
                 for k, g in enumerate(parts[1:], 1):       # the part splits its host: every piece stays a building
                     out.append({**b, "id": f"{b['id']}#cut{k}", "poly": g})
@@ -1984,7 +1995,7 @@ def _lod2_shell(acc, building, zref, zbot):
 
 def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh, zbase, kind, pitched, zone_wall=None,
               runoff=None, pieces=None, fkey="", balcony=False, plinth="plinth_dark", ground=None, authored=None,
-              small_town=False, zpl_override=None, town_windows=False, col=None, col_plinth=None):
+              small_town=False, zpl_override=None, town_windows=False, col=None, col_plinth=None, coping=True):
     """LOD1 wall edge: cheap (8-14 triangles) but not a box face - plinth, window zone (office / block: far facade
     material, UV1 = (bay, storey) grid), wall above, projecting coping at the attic. runoff: as wall_with_openings
     (hall_wall_* bands get the same wall-top TEXCOORD_1 as LOD0, so the streaks do not pop at the LOD switch).
@@ -2005,7 +2016,7 @@ def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh
                  uv1=uv1, col=bcol)
     # ADR 0238: a pitched block / office (kamienica) keeps the window rows of the far set on LOD1 - only the coping
     # ledge goes (the roof closes the wall top). ADR 0336 (small_town): pitched houses keep a plinth band on LOD1 too.
-    if (pitched and typ == "house") or typ not in ("hall", "office", "block") or L < 3.0:     # short jogs: plain
+    if (pitched and typ == "house") or typ not in ("hall", "office", "block") or (L < 3.0 and coping):
         if small_town and typ == "house" and L >= 3.0 and zpl_override is not None and zpl_override - zbot >= 0.05 and zt > zpl_override + 0.2:
             if ground is not None:
                 ga, gb = ground(u_acc), ground(u_acc + L)
@@ -2078,7 +2089,7 @@ def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh
             z = ztop
     if z < zt:
         band(z, zt, wall, bcol=col)
-    if pitched:
+    if pitched or not coping:
         return
     # coping ledge over the top 0.25 m: one face leaning 0.12 m out at its foot (drip edge) and meeting the wall line
     # 5 cm above the roof, so it closes against the roof polygon without a top face (r10: -2 triangles per edge, pays
@@ -2327,6 +2338,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 st_stats["buildings"] += 1
                 st_stats["joinery_brown" if is_brown else "joinery_white"] += 1
         scheme = FK.hall_scheme(key, wall) if typ == "hall" else None
+        hall_trim_m = float(b["ovr"].get("hall_trim_m", 0.0)) if scheme else 0.0
+        hall_courses = b["ovr"].get("hall_panel_courses") if scheme else None
         if scheme and b["ovr"].get("hall_bands") is False:      # ADR 0179: authored - the photographed hall is
             scheme = {**scheme, "low": None, "top": None}       # one cladding colour (no hashed plinth / top band)
         insulated = typ == "block" and (FK.hfloat(key, "etics") < BLOCK_ETICS_SHARE or bool(b["ovr"].get("wall_material")))
@@ -2501,9 +2514,16 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 # parapet run-off streaks (zacieki pod attyką): wall-top space in UV1, per-building pattern offset
                 # (one constant shift per building, so u stays continuous round the corners) and streak length
                 # scale (gutter halls shorter: the gutter takes most of the water)
-                ro = (zt - 0.4, RUNOFF_PERIOD_M * FK.hfloat(key, "runoff_u"),
+                wall_top = zt - (hall_trim_m or 0.4)
+                low_wall_top = wall_top if hall_trim_m else zt
+                vref, v_scale = zref, 1.0
+                if hall_courses and not dk:
+                    vref = zpl
+                    v_scale = hall_courses * MT.M[wall]["panel_m"][1] / (wall_top - zpl)
+                continuous_openings = bool(hall_facade or hall_trim_m)
+                ro = (wall_top, RUNOFF_PERIOD_M * FK.hfloat(key, "runoff_u"),
                       (0.55 if scheme["gutter"] else 0.8) + 0.7 * FK.hfloat(key, "runoff_l"))
-                lod1_ro = (zt - 0.25, ro[1], ro[2])                  # LOD1: coping ledge over the top 0.25 m
+                lod1_ro = (wall_top if hall_trim_m else zt - 0.25, ro[1], ro[2])
                 if ro_blocks is not None:                            # ADR 0196: shuffled run-off blocks, both LODs
                     ro, lod1_ro = (*ro, ro_blocks), (*lod1_ro, ro_blocks)
                 hall_col_fn = None
@@ -2516,9 +2536,9 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     q = a + d * (u - u_acc)
                     return float(hf.sample(np.array([q[0]]), np.array([q[1]]))[0])
 
-                FK.wall_pieces(wall_with_openings, acc, a, d, nout, L, zbot, zt - 0.4, ops, u_acc, zref,
+                FK.wall_pieces(wall_with_openings, acc, a, d, nout, L, zbot, wall_top, ops, u_acc, vref,
                                [zpl, zlow, ztopb], [], hall_mat, runoff=ro, col_fn=hall_col_fn, ground=hall_ground,
-                               sill_single=True, reveal_ao=True, continuous_openings=bool(hall_facade))
+                               sill_single=True, reveal_ao=True, continuous_openings=continuous_openings, v_scale=v_scale)
 
                 # LOD1 hall wall (HANDOVER pkt 7): the same plinth height, colour bands and dock doors as LOD0
                 # (dock doors as recessed openings, ~10 triangles each; windows / personnel doors stay LOD0
@@ -2529,22 +2549,31 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 if hall_facade:
                     lod1_ops = [(*o[:4], 0.0, *o[5:]) if o[5] == "ribbon" else o for o in lod1_ops]
 
-                def lod1_pieces(lay, a=a, d=d, nout=nout, L=L, zt=zt, hall_mat=hall_mat, zs=[zpl, zlow, ztopb],
+                def lod1_pieces(lay, a=a, d=d, nout=nout, L=L, top=low_wall_top, hall_mat=hall_mat, zs=[zpl, zlow, ztopb],
                                 ops=lod1_ops, ro=lod1_ro, hcf=hall_col_fn):
-                    FK.wall_pieces(wall_with_openings, acc, a, d, nout, L, zbot, zt, ops, u_acc, zref, zs, [],
+                    FK.wall_pieces(wall_with_openings, acc, a, d, nout, L, zbot, top, ops, u_acc, vref, zs, [],
                                    hall_mat, layer=lay, runoff=ro, reveal=FK.L1_MAT["reveal_hall"], col_fn=hcf,
-                                   ground=hall_ground, continuous_openings=bool(hall_facade))
+                                   ground=hall_ground, continuous_openings=continuous_openings, v_scale=v_scale)
                 P3 = lambda q, z: [q[0], q[1], z]
-                acc.quad("buildings", "hall_flashing", P3(a + nout * 0.03, zt - 0.4), P3(c_ + nout * 0.03, zt - 0.4),
-                         P3(c_ + nout * 0.03, zt), P3(a + nout * 0.03, zt))
-                if scheme["gutter"] and L > 20:
-                    FK.gutter(acc, a, c_, nout, zt - 0.02)
-                    for u in FK.downpipe_positions(L, ops, f"{key}:{ei}", 18.0):
-                        FK.downpipe(acc, a, d, nout, u, zbot + 0.4, zt - 0.12, hopper=False)
+                if hall_trim_m:
+                    # Flat colour from the middle of a panel, with a 10% tint (WORKING_VALUE).
+                    # Reuse the wall material in both LODs so the slim painted trim needs no material slot.
+                    for layer in ("buildings", "buildings_low"):
+                        acc.quad(layer, wall, P3(a, wall_top), P3(c_, wall_top), P3(c_, zt), P3(a, zt),
+                                 uv=[(3.0, 0.56), (3.02, 0.56), (3.02, 0.59), (3.0, 0.59)],
+                                 col=(0.45, 0.45, 0.45, 1.0))
                 else:
+                    acc.quad("buildings", "hall_flashing", P3(a + nout * 0.03, wall_top), P3(c_ + nout * 0.03, wall_top),
+                             P3(c_ + nout * 0.03, zt), P3(a + nout * 0.03, zt))
+                gutter = scheme["gutter"] and L > 20 and b["ovr"].get("downpipes", True)
+                if gutter:
+                    FK.gutter(acc, a, c_, nout, zt - 0.02)
+                elif not hall_trim_m:
                     FK.coping(acc, a, c_, nout, zt)
-                    for u in FK.downpipe_positions(L, ops, f"{key}:{ei}", 22.0):
-                        FK.downpipe(acc, a, d, nout, u, zbot + 0.4, zt - 0.75, hopper=True)
+                if b["ovr"].get("downpipes", True):
+                    spacing, pipe_top = (18.0, zt - 0.12) if gutter else (22.0, zt - 0.75)
+                    for u in FK.downpipe_positions(L, ops, f"{key}:{ei}", spacing):
+                        FK.downpipe(acc, a, d, nout, u, zbot + 0.4, pipe_top, hopper=not gutter)
                 # ADR 0081 hall kit: wall louvres (half of the dockless walls), one caged roof ladder per bigger hall
                 if not dk and L > 14 and zt - zref > 5.0 and FK.hfloat(key, ei, "louvre") < 0.5:
                     for j in range(1 + int(L > 40)):
@@ -2812,7 +2841,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                           pieces=lod1_pieces, fkey=f"{key}:{ei}", balcony=bal_group if ei in bal_edges else False,
                           plinth=plinth_lod1, ground=lod1_gfn, authored=(rule, lod1_wins) if rule else None,
                           small_town=st_mode, zpl_override=st_zpl, town_windows=st_town_win,
-                          col=edge_col, col_plinth=col_plinth)
+                          col=edge_col, col_plinth=col_plinth, coping=not hall_trim_m)
             if typ == "house" and LOD1_HOUSE_OPENINGS:
                 # ADR 0124 r2: the LOD1 prism of a house carries its windows and door as dark quads 5 cm proud of the
                 # wall, in a material the LOD1 of a house chunk already has (no new draw). The Low scene shows LOD1
@@ -2833,7 +2862,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
         for g_ in gates_b:
             if not g_.get("done"):
                 raise ValueError(f"wall gate {g_['id']}: does not fit the wall it snaps to (building {key})")
-        if typ == "hall" and not front and len(edges) >= 3:         # corner flashings
+        if typ == "hall" and not hall_trim_m and not front and len(edges) >= 3:         # corner flashings
             for i, (a, c_) in enumerate(edges):
                 FK.corner_trim(acc, a, nouts[i - 1], nouts[i], zref + 0.6, zeave - 0.4)
         # courtyard walls (holes), plain

@@ -1070,7 +1070,8 @@ M["chain_bollard"] = {"color": [1.0, 1.0, 1.0], "rough": 0.5, "texture": "chain_
 #   white): measured with artifacts/dojbld-0185/measure.py, long wall of the block / white hall across the street =
 #   129 / 140 sRGB on the photo (linear 0.85), 107 / 113 in render r3 (0.89). WORKING_VALUE.
 M["hall_wall_smooth"] = {"color": [0.55, 0.56, 0.55], "rough": 0.45, "metal": 0.2, "texture_set": "sandwich_smooth",
-                         "set_tile": True, "tint_linear": True, "panel_m": [6.0, 1.15], "sky_occ": SKY_OCC_STRUCT}
+                         "set_tile": True, "tint_linear": True, "panel_m": [6.0, 1.15], "sky_occ": SKY_OCC_STRUCT,
+                         "facade_tint": True}
 M["cladding_vertical_grey"] = {"color": [0.33, 0.335, 0.34], "rough": 0.45, "metal": 0.2,
                                "texture_set": "cladding_vertical", "set_tile": True, "tint_linear": True,
                                "runoff": True, "splash_h": 0.6, "sky_occ": SKY_OCC_STRUCT}
