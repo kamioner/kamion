@@ -79,6 +79,10 @@ namespace Game.UI.CabDisplays
             return this;
         }
 
+        /// <summary>Arrival clock after rounding the remaining travel time up to a whole minute.</summary>
+        public TextBuffer AppendArrivalClock(int clockMinutes, float remainingMinutes) =>
+            AppendClock(clockMinutes + (int)System.Math.Ceiling(remainingMinutes));
+
         /// <summary>Duration "HHhMM" (tachograph style) from minutes.</summary>
         public TextBuffer AppendDurationHm(int minutes)
         {
