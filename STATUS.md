@@ -1493,3 +1493,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - W High z kamery forest_wall_meadow redukcja wysokości ściany odsłoniła płaskie krawędzie czaszy. Skorygowano jej wysokość wyłącznie w komórkach, w których zadziałał limit ściany. Skład i liczba prymitywów bez zmian.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b052-forestedge-s25/measure.py` i powtórzenie PNG po korekcie.
+
+- Końcowy pytest przez wgpy.cmd: 107 passed, w tym cztery wymagane bramki budżetowe. Obejrzano Blender High clear/overcast przed i po oraz P11-056 Low i izolowany próg 17_17. Mediana uskoku w tym podglądzie maleje ze 136 do 36 px. Liczba trójkątów 517 skorygowanych komórek w archiwalnym podglądzie wynosi 87 387 po obu stronach porównania.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b052-forestedge-s25`, redo wyłącznie `bialystok-dojlidy`, import, High clear/overcast i przejazd PC Low według `artifacts/codex-b052-forestedge-s25/WYNIKI.md`.
