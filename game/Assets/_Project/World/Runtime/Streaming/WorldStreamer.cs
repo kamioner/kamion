@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -117,7 +118,8 @@ namespace Game.World.Streaming
             public string sceneName;
             public bool fromStartScene;
             public Scene scene;
-            public AsyncOperation op;
+            public AsyncOperation load;
+            public TileSceneLifetime<Scene> sceneLifetime;
             public WorldRegionRoot root;
             public WorldBoundary boundary;
             public WorldCollisionCooker cooker;
@@ -141,7 +143,7 @@ namespace Game.World.Streaming
             public List<Material> farClones;      // Kamion/World Surface clones with the far-ring clip (ADR 0354)
             public GameObject apronWhole; public GameObject[] apronPieces; public TileSide[] apronSide;
             public bool warnedApron;
-            public bool acquiring, leased;   // pack lease taken through ITileSceneSource (ADR 0273)
+            public Action releaseLease;   // owned here until StartLoad passes it to the scene lifetime
         }
 
         Tile[] m_Tiles;
@@ -154,7 +156,7 @@ namespace Game.World.Streaming
         readonly List<Vector3> m_BodyPos = new List<Vector3>(32);
         readonly Stopwatch m_Clock = new Stopwatch();
         float m_NextDecide, m_LastUnloadAssets = -1000f;
-        bool m_UnloadAssetsPending, m_RebasePending;
+        bool m_UnloadAssetsPending, m_RebasePending, m_Stopping;
         AsyncOperation m_UnloadAssetsOp;
         double m_UnloadAssetsStart, m_LastUpdateReal = -1;
         int m_LastGc0, m_LastGc1, m_LastGc2;
@@ -415,14 +417,12 @@ namespace Game.World.Streaming
         void OnEnable()
         {
             Active = this;
-            SceneManager.sceneLoaded += OnSceneLoaded;
             m_PrevPriority = Application.backgroundLoadingPriority;
             Application.backgroundLoadingPriority = loadingPriority;
         }
 
         void OnDisable()
         {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
             Application.backgroundLoadingPriority = m_PrevPriority;
             if (Active == this) Active = null;
         }
@@ -438,7 +438,7 @@ namespace Game.World.Streaming
 
         void Update()
         {
-            if (Policy == null || vehicle == null) return;
+            if (m_Stopping || Policy == null || vehicle == null) return;
             LogUpdateGap();
             ProgressLoads();
             ProgressActivation();
@@ -490,7 +490,7 @@ namespace Game.World.Streaming
 
         void FixedUpdate()
         {
-            if (m_RebasePending) Rebase(m_RebaseTile);
+            if (!m_Stopping && m_RebasePending) Rebase(m_RebaseTile);
         }
 
         void Decide()
@@ -651,11 +651,15 @@ namespace Game.World.Streaming
 
         void BeginLoad(Tile t)
         {
+            if (TileSceneOperation.IsReserved(t.sceneName))
+            {
+                Policy.SetState(t.index, TileState.Unloaded);
+                return;   // a previous streamer still owns this scene; retry at the next decision
+            }
             string region = Graph.Tiles[t.index].id;
             if (source.FromPack(region, contentTier))
             {
                 // Pack: take a lease (verify + load the bundles) first; the policy keeps the tile Loading meanwhile.
-                t.acquiring = true;
                 t.loadStart = Time.realtimeSinceStartup;
                 StartCoroutine(AcquireThenLoad(t, region));
                 return;
@@ -665,43 +669,71 @@ namespace Game.World.Streaming
 
         IEnumerator AcquireThenLoad(Tile t, string region)
         {
-            bool ok = false;
-            yield return source.Acquire(region, contentTier, r => ok = r);
-            t.acquiring = false;
-            if (!ok)
+            var leaseSource = source;
+            string tier = contentTier;
+            yield return leaseSource.Acquire(region, tier, acquired =>
+            {
+                if (!acquired) return;
+                Action release = () => ReleaseLease(leaseSource, region, tier);
+                if (m_Stopping) release();
+                else t.releaseLease = release;
+            });
+            if (m_Stopping) yield break;
+            if (t.releaseLease == null)
             {
                 Debug.LogWarning($"[STREAM] {t.sceneName}: pack not usable (verify / load / no tile scene): seam stays closed");
                 MarkMissing(t.index);
                 yield break;
             }
-            t.leased = true;
-            if (Policy.StateOf(t.index) != TileState.Loading) { ReleaseLease(t); yield break; }
+            if (Policy.StateOf(t.index) != TileState.Loading) { TakeLease(t)?.Invoke(); yield break; }
             Debug.Log(string.Format(CultureInfo.InvariantCulture, "[STREAM] pack {0}/{1} acquired in {2:F0} ms", region, contentTier,
                 (Time.realtimeSinceStartup - t.loadStart) * 1000f));
             StartLoad(t);
         }
 
-        void ReleaseLease(Tile t)
+        static Action TakeLease(Tile t)
         {
-            if (!t.leased) return;
-            t.leased = false;
-            source.Release(Graph.Tiles[t.index].id, contentTier);
+            var release = t.releaseLease;
+            t.releaseLease = null;
+            return release;
+        }
+
+        static void ReleaseLease(ITileSceneSource leaseSource, string region, string tier)
+        {
+            try { leaseSource.Release(region, tier); }
+            catch (Exception ex)
+            {
+                Debug.LogException(new InvalidOperationException($"[STREAM] {region}/{tier}: failed to release tile lease", ex));
+            }
         }
 
         void StartLoad(Tile t)
         {
+            var release = TakeLease(t);
+            if (TileSceneOperation.IsReserved(t.sceneName))
+            {
+                release?.Invoke();
+                Policy.SetState(t.index, TileState.Unloaded);
+                return;
+            }
             if (!Application.CanStreamedLevelBeLoaded(t.sceneName))
             {
                 // Not in this APK: stay Unloaded; the seam stays closed (the road ends at the closure as before).
                 Debug.LogWarning($"[STREAM] {t.sceneName} not in the build: seam stays closed");
-                ReleaseLease(t);
+                release?.Invoke();
                 MarkMissing(t.index);
                 return;
             }
-            if (!t.leased) t.loadStart = Time.realtimeSinceStartup;   // a pack load counts from the start of its Acquire
-            t.op = SceneManager.LoadSceneAsync(t.sceneName, LoadSceneMode.Additive);
-            if (t.op == null) { ReleaseLease(t); MarkMissing(t.index); return; }
-            t.op.allowSceneActivation = false;
+            if (release == null) t.loadStart = Time.realtimeSinceStartup;   // a pack load counts from the start of its Acquire
+            try
+            {
+                t.sceneLifetime = TileSceneOperation.Start(t.sceneName, scene => OnTileLoaded(t, scene), release, out t.load);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogException(ex, this);
+            }
+            if (t.sceneLifetime == null) { release?.Invoke(); MarkMissing(t.index); return; }
             LoadCount++;
             Debug.Log($"[STREAM] load {t.sceneName} (resident {Policy.ResidentCount()} tiles)");
         }
@@ -718,11 +750,18 @@ namespace Game.World.Streaming
             for (int i = 0; i < m_Tiles.Length; i++)
             {
                 var t = m_Tiles[i];
-                if (t.op == null || Policy.StateOf(i) != TileState.Loading) continue;
-                // One activation at a time and never while another tile is still enabling its chunks.
-                if (!t.op.allowSceneActivation && t.op.progress >= 0.9f && !AnyActivating())
+                if (t.load == null || Policy.StateOf(i) != TileState.Loading) continue;
+                if (t.sceneLifetime.IsFinished)
                 {
-                    t.op.allowSceneActivation = true;
+                    t.load = null;
+                    t.sceneLifetime = null;
+                    MarkMissing(i);
+                    continue;
+                }
+                // One activation at a time and never while another tile is still enabling its chunks.
+                if (!t.load.allowSceneActivation && t.load.progress >= 0.9f && !AnyActivating())
+                {
+                    t.load.allowSceneActivation = true;
                     LastLoadMs = (Time.realtimeSinceStartup - t.loadStart) * 1000f;
                 }
             }
@@ -734,39 +773,32 @@ namespace Game.World.Streaming
             return false;
         }
 
-        void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        void OnTileLoaded(Tile t, Scene scene)
         {
-            if (mode != LoadSceneMode.Additive || m_Tiles == null) return;
-            for (int i = 0; i < m_Tiles.Length; i++)
+            t.scene = scene;
+            t.load = null;
+            WorldRegionRoot root = null;
+            Transform route = null;
+            scene.GetRootGameObjects(m_Roots);
+            foreach (var go in m_Roots)
             {
-                var t = m_Tiles[i];
-                if (t.sceneName != scene.name || Policy.StateOf(i) != TileState.Loading) continue;
-                t.scene = scene;
-                t.op = null;
-                WorldRegionRoot root = null;
-                Transform route = null;
-                scene.GetRootGameObjects(m_Roots);
-                foreach (var go in m_Roots)
-                {
-                    if (root == null && go.TryGetComponent(out WorldRegionRoot r)) root = r;
-                    else if (route == null && go.TryGetComponent(out WorldRoute _)) route = go.transform;
-                }
-                if (root == null)
-                {
-                    Debug.LogError($"[STREAM] {scene.name} has no WorldRegionRoot: unloading");
-                    Policy.SetState(i, TileState.Unloading);
-                    SceneManager.UnloadSceneAsync(scene);
-                    return;
-                }
-                Register(t, root, route);
-                if (t.edgeRoot != null) t.edgeRoot.SetActive(false);
-                Place(t);   // before the first render of the new scene
-                t.activateStart = Time.realtimeSinceStartup;
-                if (t.cooker != null) t.cooker.BeginCook();
-                Policy.SetState(i, TileState.Activating);
-                PushFarRects();   // ADR 0354: its chunks start to show - neighbours' far field leaves its rectangle
+                if (root == null && go.TryGetComponent(out WorldRegionRoot r)) root = r;
+                else if (route == null && go.TryGetComponent(out WorldRoute _)) route = go.transform;
+            }
+            if (root == null)
+            {
+                Debug.LogError($"[STREAM] {scene.name} has no WorldRegionRoot: unloading");
+                Policy.SetState(t.index, TileState.Unloading);
+                t.sceneLifetime.Retire();
                 return;
             }
+            Register(t, root, route);
+            if (t.edgeRoot != null) t.edgeRoot.SetActive(false);
+            Place(t);   // before the first render of the new scene
+            t.activateStart = Time.realtimeSinceStartup;
+            if (t.cooker != null) t.cooker.BeginCook();
+            Policy.SetState(t.index, TileState.Activating);
+            PushFarRects();   // ADR 0354: its chunks start to show - neighbours' far field leaves its rectangle
         }
 
         void ProgressActivation()
@@ -820,8 +852,7 @@ namespace Game.World.Streaming
             }
             Clear(t);
             PushFarRects();
-            t.op = t.scene.IsValid() && t.scene.isLoaded ? SceneManager.UnloadSceneAsync(t.scene) : null;
-            if (t.op == null) { Policy.SetState(i, TileState.Unloaded); ReleaseLease(t); }
+            t.sceneLifetime?.Retire();
             Debug.Log($"[STREAM] unload {t.sceneName}");
         }
 
@@ -839,10 +870,9 @@ namespace Game.World.Streaming
             {
                 var t = m_Tiles[i];
                 if (Policy.StateOf(i) != TileState.Unloading) continue;
-                if (t.op != null && !t.op.isDone) continue;
-                t.op = null;
+                if (t.sceneLifetime != null && !t.sceneLifetime.IsFinished) continue;
+                t.sceneLifetime = null;
                 Policy.SetState(i, TileState.Unloaded);
-                ReleaseLease(t);   // the scene is gone: its pack bundles may go (ref-counted, ADR 0273 §4)
                 m_UnloadAssetsPending = true;
             }
             // Scene unload does not free the meshes / textures. Reclaim only after all scene work has finished.
@@ -1276,8 +1306,22 @@ namespace Game.World.Streaming
             return i >= 0 ? Policy.StateOf(i) : TileState.Unloaded;
         }
 
+        /// <summary>Stops tile adoption before a Single scene change can force pending loads to activate.</summary>
+        public void BeginShutdown()
+        {
+            if (m_Stopping) return;
+            m_Stopping = true;
+            if (m_Tiles == null) return;
+            foreach (var tile in m_Tiles)
+            {
+                tile.sceneLifetime?.Retire();
+                TakeLease(tile)?.Invoke();
+            }
+        }
+
         void OnDestroy()
         {
+            BeginShutdown();
             if (Active == this) Active = null;
             Shader.SetGlobalFloat(k_FarRectCount, 0f);   // ADR 0354: no stale clip in the next scene
             RemoveOriginListener();
@@ -1293,16 +1337,6 @@ namespace Game.World.Streaming
                 {
                     Debug.LogException(new System.InvalidOperationException(
                         $"[STREAM] {tile.sceneName}: failed to release far-ring materials", ex), this);
-                }
-
-                try
-                {
-                    ReleaseLease(tile);
-                }
-                catch (System.Exception ex)
-                {
-                    Debug.LogException(new System.InvalidOperationException(
-                        $"[STREAM] {tile.sceneName}: failed to release tile lease", ex), this);
                 }
             }
         }

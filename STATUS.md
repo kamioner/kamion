@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `d47519bc8`. Przejrzano ADR 0235/0273, TOP-20 rundy 8, HANDOVER, kod i 421 raportów WYNIKI. B-175 pozostaje otwarte: operacja ładowania jest wstrzymywana w StartLoad, a OnDestroy zwalnia dzierżawę bez dokończenia operacji.
 - Następny krok. `rg -n 'ReturnToMenu|StartLoad|ProgressLoads|OnDestroy' game/Assets/_Project` i wdrożenie rozliczania operacji należącej do sesji z próbami .NET.
+
+## codex-b175-s25 · kod sesji
+
+- Żądanie addytywne ma własny cykl życia oraz rezerwację nazwy do końca wyładowania. Powrót do menu zamyka adopcję kafli i odblokowuje aktywację. Zwrot dzierżawy czeka na zakończenie wyładowania przechwyconej sceny.
+- Następny krok. `dotnet run --project tools/streaming-runner -c Release` po dodaniu atrap sceny, operacji i dzierżawy.

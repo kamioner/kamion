@@ -392,6 +392,7 @@ namespace Game.Gameplay
         {
             m_InputLog.Event(Time.unscaledTime, "menu-return");
             m_InputLog.Flush(Time.unscaledTime);
+            GetComponent<Game.World.Streaming.WorldStreamer>()?.BeginShutdown();
             SceneManager.LoadScene("Boot");
         }
 
@@ -508,7 +509,11 @@ namespace Game.Gameplay
             StartRequest.ConsumeLighting();
             StartRequest.SetStartFailure(StartSafetyTexts.NoSpaceMessage);
             enabled = false;
-            if (Application.CanStreamedLevelBeLoaded(StartSafetyTexts.MenuScene)) SceneManager.LoadScene(StartSafetyTexts.MenuScene);
+            if (Application.CanStreamedLevelBeLoaded(StartSafetyTexts.MenuScene))
+            {
+                GetComponent<Game.World.Streaming.WorldStreamer>()?.BeginShutdown();
+                SceneManager.LoadScene(StartSafetyTexts.MenuScene);
+            }
         }
 
         /// <summary>
