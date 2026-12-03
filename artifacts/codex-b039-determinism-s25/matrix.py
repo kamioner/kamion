@@ -15,7 +15,7 @@ REGION = 'bialystok-industrial-c'
 REGION_DIR = Path('Data/Regions') / REGION
 DERIVED = Path('Data/raw/derived') / REGION
 TREES = (
-    'tools/worldgen', 'docs/reports/map', 'Data/Regions', 'Data/SourceManifests',
+    'tools/worldgen', 'tools/blender/world', 'docs/reports/map', 'Data/Regions', 'Data/SourceManifests',
     'art-source/world', 'Data/raw/osm',
     'Data/raw/gugik/bdot10k-2002', 'Data/raw/gugik/bdot10k-2061',
     'Data/raw/gugik/lod1-2024-2002', 'Data/raw/gugik/lod1-2024-2061',
@@ -109,7 +109,7 @@ def main():
         write_json(root / f'{name}.sha256.json', hashes)
         print(f'{name}: {len(hashes)} files, {time.monotonic() - start:.1f} s', flush=True)
 
-    # Include outputs that changed in any run and all exported world, QA and generated art files.
+    # Compare every output path, including outputs missing from one run.
     paths = sorted(set().union(*(h.keys() for h in runs.values()), initial))
     comparisons = []
     for (name_a, a), (name_b, b) in itertools.combinations(runs.items(), 2):

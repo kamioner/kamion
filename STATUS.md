@@ -1577,3 +1577,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b039-determinism-s25`, potem uruchomić macierz 1/42 przez `wgpy.cmd` wyłącznie w kopiach pod `artifacts/codex-b039-determinism-s25/`.
 - Przygotowano procedurę kopiującą wejścia do osobnych katalogów i zapisującą SHA-256 eksportu, QA, manifestów oraz biblioteki art-source. Macierz uruchamia jeden proces naraz.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/run.ps1`.
+- Macierz uruchomiona w slocie heavy. Do kopii wejść dodano skrypty Blender używane przez generator landmarków; w zbiorze dowodów zostanie ich oddzielny wykaz SHA-256.
+- Następny krok po macierzy: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1`.
