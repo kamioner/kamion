@@ -62,6 +62,7 @@ namespace Game.Vehicle.Runtime
             cols.AddRange(new[] { "axle0_load", "axle1_load", "trailer_axles_load", "step_us", "frame_ms" });
             // Body velocity (world) for per-step |dv| jolt analysis on the phone, and the route progress (autopilot=route).
             cols.AddRange(new[] { "vel_x", "vel_y", "vel_z", "route_s" });
+            cols.AddRange(new[] { "hud_speed_kmh", "speed_limiter_factor", "overrun_brake_active", "engine_brake_cmd", "retarder_cmd" });
             var build = BuildInfo.Current;
             string file = Path.Combine(TelemetryDirectory, "drive-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".csv");
             string trailer = (body.Model.Def.id + "," + build.ShortLabel).Replace("\n", "");
@@ -140,6 +141,8 @@ namespace Game.Vehicle.Runtime
             r[i++] = a0; r[i++] = a1; r[i++] = at; r[i++] = body.LastStepMicros; r[i++] = Time.unscaledDeltaTime * 1000.0;
             Vector3 v = rb.linearVelocity;
             r[i++] = v.x; r[i++] = v.y; r[i++] = v.z; r[i++] = RouteProgress != null ? RouteProgress() : 0f;
+            r[i++] = body.HudSpeedKmh; r[i++] = m.SpeedLimiterFactor; r[i++] = m.OverrunBrakeActive ? 1 : 0;
+            r[i++] = m.EngineBrakeCommand; r[i++] = m.RetarderCommand;
             m_Csv.CommitRow();
         }
 

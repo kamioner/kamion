@@ -91,8 +91,21 @@ N +1024; jezdnie biegną skośnie, ok. 12° na zachód od północy), Maczka, An
   i na trawie; jezdnia wylotowa się wznosi. Do sprawdzenia na telefonie z nagraną telemetrią (prędkość, pochylenie,
   `SpeedLimiterFactor`, `OverrunBrakeActive`). Ochrona przed rozpędzaniem ogranicza skutek do 94 km/h (na zjeździe);
   czy na zjeździe ma być twarde 90 (offset 0–1 km/h) — decyzja właściciela D46 (2026-11-10): dopuszczać ~94 km/h, `overrunBrakeOffsetKmh = 4` zostaje.
-- Powrót ustawia zestaw przodem do krawędzi (ostatnia poza z jazdy); na jezdni jednokierunkowej trzeba użyć
-  „Reset” / menu. Docelowo: graf pasów w runtime i powrót na pas w stronę mapy.
+- Pierwotny powrót mógł ustawić zestaw przodem do krawędzi, kopiując ostatnią pozę z jazdy. Aktualizacja B-080
+  opisuje powrót zgodny z kierunkiem pasa.
 - Fartuch nie ma lasu ani zabudowy (goła trawa + mgła); przy zamknięciach brak znaków B-1 / U-3 i świateł U-35.
 - Opór żwiru wyspy: wartości `SurfaceTable` to WORKING_VALUE bez źródła; brak osobnej klasy „żwir luzem”.
 - Ograniczenie rozglądania w jeździe i komunikaty: do oceny właściciela na telefonie.
+
+## Aktualizacja B-080
+
+- Po wyjściu poza obszar jazdy (`OutOfBounds`) w scenie z trasą gra wybiera punkt od startu sceny,
+  sprawdza zamknięcia, krzywiznę i miejsce dla zestawu według ADR 0277, a następnie ustawia zestaw zgodnie
+  ze styczną kierunkowej trasy pasa. Brak miejsca lub podłoża uruchamia ścieżkę powrotu do menu z ADR 0277.
+  Upadek wewnątrz regionu i sceny bez trasy używają dotychczasowego odzyskiwania pozy.
+- CSV gry zapisuje `hud_speed_kmh` (wartość używana przez HUD), `speed_kmh` (moduł prędkości bryły)
+  i `v_fwd` (prędkość wzdłużna w m/s). `speed_limiter_factor` pokazuje dozwoloną część gazu,
+  a `overrun_brake_active`, `engine_brake_cmd` i `retarder_cmd` pokazują pracę ochrony i żądania hamulców.
+- `limiter_uphill_1p3pct_comb` przybliża ostatnie 150 m jezdni stałym pochyleniem +1,3% z pomiaru opisanego
+  w tym ADR. Próba zaczyna się przy 90 km/h i trwa 6 s przy pełnym gazie. Dokładny tor z nagrania
+  oraz przyczyna historycznego skoku do 94 km/h pozostają UNVERIFIED.

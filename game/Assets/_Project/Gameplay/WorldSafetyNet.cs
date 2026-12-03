@@ -12,7 +12,8 @@ namespace Game.Gameplay
     ///   (<see cref="SafePoseBuffer"/>),
     /// - warns once when the vehicle approaches the region edge,
     /// - and when <see cref="WorldExitMonitor"/> reports that the vehicle left the world (beyond the edge, no collision
-    ///   below, free fall) puts the combination back, parked, on the last safe pose and tells the driver why.
+    ///   below, free fall) returns the combination to the directed route start after crossing the edge, or restores
+    ///   a saved pose after a fall or in scenes without a route.
     /// The reset is a recovery after a failure of the world, not a way of moving the vehicle: driving is never touched
     /// while the monitor reports None. No allocations in the fixed step (the log line and status only on an event).
     /// </summary>
@@ -131,6 +132,13 @@ namespace Game.Gameplay
             m_SinceRecord = 0f;
             string msg = reason == WorldExitReason.OutOfBounds ? MsgOutOfBounds : MsgFell;
             var ci = CultureInfo.InvariantCulture;
+            if (reason == WorldExitReason.OutOfBounds && bootstrap != null && bootstrap.RecoverFromEdge(boundary, msg))
+            {
+                SafePoses.Clear();
+                if (!bootstrap.StartFailed)
+                    Debug.Log(string.Format(ci, "[SAFETY] reset #{0} reason={1} -> route s={2:F1} m", ResetCount, reason, bootstrap.LastStart.s));
+                return;
+            }
             if (SafePoses.TryGet(Time.time, safeMinAge, out var pose))
             {
                 Debug.Log(string.Format(ci, "[SAFETY] reset #{0} reason={1} from=({2:F1},{3:F1},{4:F1}) speed={5:F0} km/h -> safe pose ({6:F1},{7:F1},{8:F1}) yaw={9:F0} age={10:F1} s",

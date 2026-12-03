@@ -364,6 +364,20 @@ namespace Game.Tests
                 Assert.Less(maxRadiusErr, 2.0f, "follows the painted R50 circle");
                 Assert.Greater(lines.Length, 1000, "CSV rows at 100 Hz");
                 StringAssert.StartsWith("t,x,y,z,speed_kmh", lines[0]);
+                string[] columns = lines[0].Split(',');
+                string[] values = lines[lines.Length - 1].Split(',');
+                Assert.AreEqual(columns.Length, values.Length);
+                double Read(string column)
+                {
+                    int index = System.Array.IndexOf(columns, column);
+                    Assert.GreaterOrEqual(index, 0, column);
+                    return double.Parse(values[index], System.Globalization.CultureInfo.InvariantCulture);
+                }
+                Assert.AreEqual(Mathf.RoundToInt(Mathf.Abs((float)(Read("v_fwd") * 3.6))), Read("hud_speed_kmh"));
+                Assert.AreEqual(1d, Read("speed_limiter_factor"));
+                Assert.AreEqual(0d, Read("overrun_brake_active"));
+                Assert.AreEqual(0d, Read("engine_brake_cmd"));
+                Assert.AreEqual(0d, Read("retarder_cmd"));
             }
             finally { Time.timeScale = 1f; }
         }
