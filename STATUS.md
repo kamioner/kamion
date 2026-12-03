@@ -1562,3 +1562,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Win64 EditMode 5/5 i PlayMode 25/25, w tym brak alokacji, złożenie i lądowanie. High clear i overcast wyrenderowane przed i po (12 PNG).
 - Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform Player
+
+- Pierwsza kompilacja StandaloneWindows64 skompilowała skrypty playera, po czym etap scen zatrzymał brak prefabrykatu TRAKT. FBX kabiny jest lokalnie. Usunięto też ostrzeżenie API o przestarzałym RaycastHit.colliderInstanceID.
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform Player

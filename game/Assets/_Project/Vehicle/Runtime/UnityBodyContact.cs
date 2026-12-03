@@ -118,13 +118,16 @@ namespace Game.Vehicle.Runtime
             hit = default;
             if (chassis == null || !chassis.enabled || !chassis.gameObject.activeInHierarchy ||
                 !PhysicsWorld.Raycast(origin.ToUnity(), direction.ToUnity(), out var road, (float)distance, m_Mask,
-                    QueryTriggerInteraction.Ignore) || road.normal.y < MinRoadNormalY || road.rigidbody != null ||
-                !road.collider.TryGetComponent<GroundSurface>(out _) ||
-                PhysicsWorld.GetIgnoreLayerCollision(chassis.gameObject.layer, road.collider.gameObject.layer) ||
-                PhysicsWorld.GetIgnoreCollision(chassis, road.collider))
+                    QueryTriggerInteraction.Ignore) || road.normal.y < MinRoadNormalY)
                 return false;
 
-            m_RoadIds[corner] = road.colliderInstanceID;
+            var collider = road.collider;
+            if (collider.attachedRigidbody != null || !collider.TryGetComponent<GroundSurface>(out _) ||
+                PhysicsWorld.GetIgnoreLayerCollision(chassis.gameObject.layer, collider.gameObject.layer) ||
+                PhysicsWorld.GetIgnoreCollision(chassis, collider))
+                return false;
+
+            m_RoadIds[corner] = collider.GetInstanceID();
             hit.Point = road.point.ToCore();
             hit.Normal = road.normal.ToCore();
             hit.Distance = road.distance;
