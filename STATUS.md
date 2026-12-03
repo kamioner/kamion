@@ -1878,3 +1878,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
 - Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
+
+## codex-b169-s25 · rozpoznanie
+
+- Baza `0d7d0e871`. W kodzie, HANDOVER i raportach nie znaleziono zamknięcia B-169. Na syntetycznym ZIP po utracie logu paker przepuścił 2 skróty regionów, w tym 1 do pominiętej sceny. Komenda okna jest w ZIP.
+- Następny krok. Zapisać listę scen w artefakcie tożsamości buildu i przetestować `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`.
