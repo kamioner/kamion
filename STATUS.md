@@ -1595,3 +1595,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline czterech bramek GIS 76/76. Ponowny odczyt raportów potwierdził ukończone odbiory wykonawcze B-063 i B-022b poza main. Uwzględniono ich komendy integracyjne i zakres redo.
 - Następny krok: `git diff --check 737c7b667..HEAD` i porównanie kopii raportu oraz dowodów w katalogu artifacts zadania.
+
+- Końcowa kontrola: 15 unikalnych pozycji o statusach otwartych lub częściowych, sprawdzone linki raportu i 7 zgodnych kopii dowodów. Obejrzano archiwalne pary Blender clear/overcast dla B-020b, B-094 i B-063.
+- Następny krok dla lidera: `git diff 737c7b667..codex-backlog-r3-s25 -- docs/owner/BACKLOG-S21.md`, potem porównanie odcisków #12 i odbiór High clear/overcast według WYNIKI.md.
