@@ -1898,3 +1898,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `d47519bc8`. ADR 0264, HANDOVER i dotychczasowe raporty nie zawierają odbioru odłączenia ostatniego pada podczas otwartego nasłuchu. `StartRebind` ma po jednej ścieżce anulowania dla każdej karty i przywraca mapę po zakończeniu operacji.
 - Następny krok. `dotnet run --project tests/rebinding/RebindingTests.csproj` po przygotowaniu atrap. Najpierw zarejestrować wynik na kodzie bazowym.
+
+## codex-b189-s25 · próba przed poprawką
+
+- Runner .NET kompiluje źródłowy `DrivingActions.cs` z atrapami Input System. Stan bazowy 3/8 PASS. Po ostatnim odłączeniu mapa nadal wyłączona, a zasymulowane późne zakończenie zapisuje oczekującego kandydata. Backspace podczas nasłuchu pada zostawia mapę wyłączoną.
+- Następny krok. Po poprawce uruchomić `dotnet run --project tests/rebinding/RebindingTests.csproj` i porównać liczbę wywołań oraz zapisów.
