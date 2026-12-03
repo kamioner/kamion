@@ -96,10 +96,8 @@ def axis_intervals(axis, classes, tiles):
                 continue
             p, q = axis.interpolate(start), axis.interpolate(end)
             rows.append({
-                "coverage": label, "start_m": round(start, 2), "end_m": round(end, 2),
-                "length_m": round(end - start, 2),
-                "start_e": round(p.x, 2), "start_n": round(p.y, 2),
-                "end_e": round(q.x, 2), "end_n": round(q.y, 2),
+                "coverage": label, "start_m": start, "end_m": end, "length_m": end - start,
+                "start_e": p.x, "start_n": p.y, "end_e": q.x, "end_n": q.y,
                 "tiles": " ".join(tile for tile, area in tiles.items()
                                   if section.intersection(area).length > 0),
             })
@@ -229,7 +227,8 @@ def main():
         with (args.out / "osie.csv").open("w", encoding="utf-8", newline="") as out:
             writer = csv.DictWriter(out, fieldnames=list(intervals[0]), lineterminator="\n")
             writer.writeheader()
-            writer.writerows(intervals)
+            writer.writerows({key: round(value, 2) if isinstance(value, float) else value
+                              for key, value in row.items()} for row in intervals)
         stats = {tile: {key: round(corridor.intersection(area).intersection(poly).area, 2)
                         for key, poly in classes.items()} for tile, area in tiles.items()}
         data = {"corridor_buffer_m_working_value": CORRIDOR_M, "inventory": inventory,

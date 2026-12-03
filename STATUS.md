@@ -1938,3 +1938,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 18 zgodnych SHA-256, 0 m² NoData w pasie badanych rdzeni. Osie i oba brzegi nakładki są w CSV. Kolejność pełnych ścieżek fali daje pierwszeństwo 2022, a dwa przecięcia zmiany rocznika wypadają na dwujezdniowym odcinku w kaflu 02. Uzupełniono plan i oba wiersze backlogu.
 - Następny krok. Ponowić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/qa/dw676_ortho_year_seam.py --pilot C:/Users/matma/Documents/Claude/kamion/artifacts/codex-road-dw-local-s25/korytarze-pomiar.json --out artifacts/codex-b208-s25`, sprawdzić osiem przekrojów i obejrzeć PNG z aktualną kolejnością rastrów.
+
+## codex-b208-s25 · przekazanie
+
+- PASS offline. Cztery bramki budżetowe i etap 4 dały 88/88. Ponowny audyt dał identyczny SHA-256 tabeli osi. Obejrzano PNG przed/po. WYNIKI.md, maski i osiem przekrojów są w `artifacts/codex-b208-s25/`.
+- Następny krok lidera po #12. `git diff e02541328..codex-b208-s25` i odbiór High clear/overcast w P04/P05 oraz na obu jezdniach szwu Wygoda→01 zgodnie z raportem. Audyt sam nie wymaga odświeżenia kafli.
