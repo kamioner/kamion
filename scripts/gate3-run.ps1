@@ -49,6 +49,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/env.ps1"
+. "$PSScriptRoot/gate3-budget.ps1"
 $ts = Get-Timestamp
 $segId = "G3-$Segment"
 $exit = 0
@@ -197,21 +198,24 @@ if ($dmExit -ne 0 -or -not $newDir -or -not (Test-Path (Join-Path $newDir.FullNa
 $m = Get-Content (Join-Path $newDir.FullName 'metrics.json') -Raw | ConvertFrom-Json
 $result.device = $m.device; $result.frameTime = $m.frameTime; $result.gpuMs = $m.gpuMs; $result.cpuMainMs = $m.cpuMainMs
 $result.pssMb = $m.pssMb; $result.batteryTempAfterC = $m.batteryTempC; $result.thermalStatus = $m.thermalStatus
+$result.finalTargetFps = $m.gameSummary.targetFps
+$result.finalCapFallback = $m.gameSummary.capFallback
+$result.gameResolution = $m.gameSummary.resolution
+$result.mirrorRendersPerFrame = $m.mirrorRendersPerFrame
 $result.valid = [bool]($ready -and $m.frameTime -and $m.frameTime.samples -gt 100 -and -not $meta.dirty)
 if ($meta.dirty) { $result.gameLacks += 'APK is -dirty: not valid gate evidence (rebuild from a clean commit)' }
 if (-not $ready) { $result.gameLacks += "no '[LAB] DrivingLab ready ... autopilot=route' in logcat: the autopilot did not start (scene/route missing?)" }
 
-# Budget comparison (docs/PERFORMANCE_BUDGETS.md WORKING_VALUEs).
-$b = switch ($Tier) {
-    'Low' { @{ p95 = 34.0; p99 = 40.0; pss = 1000 } }
-    'Medium' { @{ p95 = 34.0; p99 = 40.0; pss = 1200 } }
-    default { @{ p95 = 17.0; p99 = 20.0; pss = 2000 } }
-}
+# Use the requested FPS for the whole run, including any time spent in a fallback.
 if ($m.frameTime) {
-    $result.budget = [ordered]@{ p95Ms = $b.p95; p99Ms = $b.p99; pssMb = $b.pss; source = 'docs/PERFORMANCE_BUDGETS.md (WORKING_VALUE)'
-        p95Ok = ($m.frameTime.p95Ms -le $b.p95); p99Ok = ($m.frameTime.p99Ms -le $b.p99); pssOk = ($m.pssMb -le $b.pss) }
-    Write-Host ("FPS: p50 {0:F1} / p95 {1:F1} / p99 {2:F1} ms, PSS {3} MB, thermal {4} -> p95 {5}, p99 {6}, PSS {7}" -f $m.frameTime.p50Ms, $m.frameTime.p95Ms, $m.frameTime.p99Ms, $m.pssMb, $m.thermalStatus,
-        $(if ($result.budget.p95Ok) { 'ok' } else { 'OVER' }), $(if ($result.budget.p99Ok) { 'ok' } else { 'OVER' }), $(if ($result.budget.pssOk) { 'ok' } else { 'OVER' }))
+    if ($Fps -in @(30, 60)) {
+        $result.budget = Get-Gate3Budget -Tier $Tier -Fps $Fps -FrameTime $m.frameTime -PssMb $m.pssMb
+        $pssStatus = if ($null -eq $result.budget.pssOk) { 'UNKNOWN' } elseif ($result.budget.pssOk) { 'ok' } else { 'OVER' }
+        Write-Host ("Target {0} FPS: p50 {1:F1} / p95 {2:F1} / p99 {3:F1} ms, PSS {4} MB, thermal {5} -> p95 {6}, p99 {7}, PSS {8}" -f $Fps, $m.frameTime.p50Ms, $m.frameTime.p95Ms, $m.frameTime.p99Ms, $m.pssMb, $m.thermalStatus,
+            $(if ($result.budget.p95Ok) { 'ok' } else { 'OVER' }), $(if ($result.budget.p99Ok) { 'ok' } else { 'OVER' }), $pssStatus)
+    } else {
+        Write-Warning "No Gate 3 working thresholds for a requested cap of $Fps FPS. See drive/metrics.json."
+    }
 }
 
 # ---------------------------------------------------------------- 3. control cameras (device frames)

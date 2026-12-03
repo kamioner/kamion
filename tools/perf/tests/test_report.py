@@ -1,3 +1,5 @@
+import json
+
 import numpy as np
 import pytest
 
@@ -27,6 +29,21 @@ def test_report_end_to_end(tmp_path):
     assert "throttling: nie wykryto" in md
     for png in ("frametimes.png", "windows.png", "thermal_pss.png"):
         assert (out / png).exists() and (out / png).stat().st_size > 1000
+
+
+def test_report_keeps_requested_fps_and_displays_active_fallback(tmp_path):
+    d = write_run_dir(tmp_path / "fallback", make_rows([33.333] * 100))
+    (d / "metrics.json").write_text(json.dumps({
+        "serial": "fixture", "timestamp": "20261114-074426",
+        "requestedFps": 60, "mirrorRendersPerFrame": {"mean": 1.75, "max": 2},
+    }), encoding="utf-8")
+    (d / "summary.json").write_text(json.dumps({
+        "targetFps": 30, "capFallback": "thermal", "resolution": "2256x2504",
+    }), encoding="utf-8")
+    md = generate_report(d, warmup_s=0.0).read_text(encoding="utf-8")
+    assert "Cel: 60 FPS = 16.667 ms/klatkę" in md
+    assert "końcowy limit 30 FPS, fallback thermal, rozdzielczość gry 2256x2504" in md
+    assert "rendery lusterek na klatkę, średnia / maksimum | 1.75 / 2" in md
 
 
 def test_cli_report_and_check(tmp_path):

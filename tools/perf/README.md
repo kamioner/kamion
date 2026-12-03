@@ -34,6 +34,7 @@ Nieznane kolumny w `frametimes.csv` → błąd z komunikatem (żadnych cichych p
 | `metrics.json` | v1 | wyjście `scripts/device-metrics.ps1` (serial, timestamp, device, pssMb, batteryTempC, thermalStatus, frameTime, gpuMs, cpuMainMs, gameSummary) |
 | `summary.json` | v1 | wyjście diagnostyki gry (build, qualityTier, targetFps, meanFps, p50Ms..., pssKb, renderScale, capFallback) |
 | `diag-logcat.txt` / `logcat.txt` / `logcat-run.txt` | v1 | `adb logcat -v threadtime`; linie `[BOOT] k=v ...` i `[DIAG] t=3s ... temp=27.5C thermal=0 headroom=0.50 pss=889MB scale=0.75 ...` (wartości z jednostkami typu `27.5C`, `889MB`, `3s` — parser bierze wiodącą liczbę; `gpu=-` = brak) |
+| `display-size.txt` | v1 | `adb shell wm size` w trakcie zbierania dowodów; rozdzielczość klatki gry zapisuje `summary.json` |
 | `battery.txt` | v1 | `dumpsys battery`: `level:` [%], `temperature:` [0.1 °C] — dzielone przez 10 |
 | `thermal.txt` | v1 | `dumpsys thermalservice`: `Thermal Status: N`, `Temperature{mValue=°C, mType=, mName=, mStatus=}` (mStatus = throttling czujnika) |
 | `meminfo.txt` | v1 | `dumpsys meminfo <pkg>`: wiersz `TOTAL PSS: <kB>` lub `TOTAL <kB> ...` (pierwsza liczba = PSS total) |
@@ -45,7 +46,7 @@ Nieznane kolumny w `frametimes.csv` → błąd z komunikatem (żadnych cichych p
 - **Percentyle**: nearest-rank — `rank = ceil(p*n)` (min 1), wartość `sorted[rank-1]`; identycznie jak `Get-Percentile` w `scripts/device-metrics.ps1`. **Nie** interpolacja liniowa.
 - **FPS średni** = `n / (t_last - t_first)` po warm-up (jak `metrics.json`); dodatkowo FPS harmoniczny = `1000 / mean(frame_ms)`.
 - **Warm-up**: domyślnie `frameTime.warmupSeconds` z `metrics.json` pomiaru (te same liczby co `device-metrics.ps1`), bez `metrics.json` 5 s (jak `-WarmupSeconds 5`); parametr `--warmup-s` nadpisuje.
-- **Cel klatki**: `--target-fps 30|60`, domyślnie `targetFps` z `summary.json` gdy 30/60, inaczej 30 → 33.333 / 16.667 ms.
+- **Cel klatki**: `--target-fps 30|60`, potem `requestedFps` z `metrics.json`, `fps` z `gate3-result.json` albo `targetFps` z `summary.json` (pierwsza wartość 30/60, w razie braku 30). Limit końcowy gry i tryb fallbacku są podane osobno.
 - **Frame pacing**: MAD i RMS odchylenia `frame_ms` od celu [ms].
 - **> 1.5× celu**: procent klatek z `frame_ms > 1.5 * target_ms` (przy 30 FPS: > 50.0 ms).
 - **Janky frames**: definicja lokalna (sekcja gfxinfo w tych zrzutach nie raportuje własnej liczby): `frame_ms > 2 * target_ms` — klatka pominęła ≥ 2 pełne vsynci (przy 30 FPS: > 66.667 ms).

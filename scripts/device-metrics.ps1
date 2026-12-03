@@ -93,7 +93,17 @@ foreach ($d in $devices) {
     & $Adb -s $d shell dumpsys thermalservice | Set-Content (Join-Path $out 'thermal.txt')
     & $Adb -s $d shell dumpsys battery | Set-Content (Join-Path $out 'battery.txt')
     & $Adb -s $d shell dumpsys gfxinfo $PackageName | Set-Content (Join-Path $out 'gfxinfo.txt')
-    & $Adb -s $d logcat -d -v threadtime -s Unity:V | Select-String '\[BOOT\]|\[DIAG\]' | ForEach-Object Line | Set-Content (Join-Path $out 'diag-logcat.txt')
+    & $Adb -s $d shell wm size | Set-Content (Join-Path $out 'display-size.txt')
+    # Scope the diagnostics to the current process so a preceding A/B or thermal run cannot pollute the report.
+    $gameProcessId = ((& $Adb -s $d shell pidof $PackageName 2>$null) -join ' ').Trim().Split(' ')[0]
+    if ($gameProcessId -match '^\d+$') {
+        & $Adb -s $d logcat -d "--pid=$gameProcessId" -v threadtime -s Unity:V |
+            Select-String '\[BOOT\]|\[DIAG\]|\[PERF\]|RenderPass|\[GATE3\] segment done' |
+            ForEach-Object Line | Set-Content (Join-Path $out 'diag-logcat.txt')
+    } else {
+        Write-Warning "$d : game process absent; logcat samples unavailable"
+        if ($Launch) { $exit = 2 }
+    }
 
     $pssKb = $null
     $m = Select-String -Path (Join-Path $out 'meminfo.txt') -Pattern 'TOTAL PSS:\s+(\d+)' | Select-Object -First 1
@@ -106,6 +116,7 @@ foreach ($d in $devices) {
 
     $metrics = [ordered]@{
         serial = $d; timestamp = $ts; device = $props
+        requestedFps = if ($Launch -and $Uncapped) { 240 } elseif ($Launch -and $Fps -gt 0) { $Fps } else { $null }
         pssMb = if ($pssKb) { [Math]::Round($pssKb / 1024, 1) } else { $null }
         batteryTempC = $battC; thermalStatus = $thermStatus
     }
@@ -128,6 +139,10 @@ foreach ($d in $devices) {
                 $cpu = [double[]]($rows | ForEach-Object { [double]::Parse($_.cpu_main_ms, $inv) } | Where-Object { $_ -gt 0 } | Sort-Object)
                 if ($gpu.Count -gt 0) { $metrics.gpuMs = [ordered]@{ samples = $gpu.Count; p50 = Get-Percentile $gpu 0.50; p95 = Get-Percentile $gpu 0.95; p99 = Get-Percentile $gpu 0.99 } }
                 if ($cpu.Count -gt 0) { $metrics.cpuMainMs = [ordered]@{ samples = $cpu.Count; p50 = Get-Percentile $cpu 0.50; p95 = Get-Percentile $cpu 0.95; p99 = Get-Percentile $cpu 0.99 } }
+            }
+            if ($rows[0].PSObject.Properties.Name -contains 'mirror_n') {
+                $mirrors = $rows | Measure-Object -Property mirror_n -Average -Maximum
+                $metrics.mirrorRendersPerFrame = [ordered]@{ mean = [Math]::Round($mirrors.Average, 3); max = [int]$mirrors.Maximum }
             }
         }
     } else {

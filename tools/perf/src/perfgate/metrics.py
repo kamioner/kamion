@@ -394,12 +394,12 @@ def analyze_diag_series(diags) -> ThermalAnalysis:
 
 
 def detect_target_fps(run: dict, override: int | None = None) -> int:
-    """Cel FPS: --target-fps, inaczej targetFps z summary.json gdy 30/60, inaczej 30."""
+    """Cel przebiegu, z zachowaniem 60 FPS po zejściu gry do limitu 30."""
     if override is not None:
         return override
-    summary = run.get("summary")
-    if isinstance(summary, dict):
-        tf = summary.get("targetFps")
-        if tf in (30, 60):
-            return int(tf)
+    for source, key in (("metrics", "requestedFps"), ("gate3-result", "fps"), ("summary", "targetFps")):
+        metadata = run.get(source) or {}
+        target = metadata.get(key)
+        if target in (30, 60):
+            return int(target)
     return DEFAULT_TARGET_FPS
