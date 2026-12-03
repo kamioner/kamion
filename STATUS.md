@@ -1455,3 +1455,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 - Następny krok: `Get-Content research/krywlany-airfield-s21/README.md; rg -n 'industrial_facade|building_override|paved_area' Data/Regions/bialystok-dojlidy/overrides.yaml`
 - Implementacja WIP: wspólny materiał i UV pasa, styk na surowym NMT, wspólna maska łąki, trzy korekty brył hangarów i dwa kadry. Obejrzano ortofoto i zdjęcia K64.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojind_0196.py`
+- Pętla offline ujawniła zaokrąglenie styku poligonów przez standardowy bufor. Opt-in zachowuje wspólny odcinek 30,80 m. Nowy test sprawdza obrys, wysokość i brak poprzecznego kołnierza; pierwszy przebieg bramek i 0196: 88 passed, 1 skipped.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b055-krywlany-s25/prepare.py` i powtórzyć Blender oraz testy po korekcie.

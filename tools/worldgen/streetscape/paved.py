@@ -177,12 +177,15 @@ def collect(src, origin, overrides, docks, roads_poly, buildings_poly, report, t
             for uid, up in unpaved:
                 removed[uid] += g.intersection(up).area
             g = g.difference(lawn)
-        g = g.buffer(-0.05).buffer(0.05)           # drop slivers
-        g = _trim_spikes(g)
+        if cid not in tile_edges:
+            g = g.buffer(-0.05).buffer(0.05)       # drop slivers
+            g = _trim_spikes(g)
         parts = [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and p.area > 3.0]
         kept = 0.0
         for k, p in enumerate(parts):
-            p = p.simplify(0.05)
+            if cid not in tile_edges:
+                # The opt-in footprint carries an exact border segment shared by two tiles.
+                p = p.simplify(0.05)
             if p.is_empty or p.area <= 3.0 or p.geom_type != "Polygon":
                 continue
             item = {"id": f"{cid}#{k}", "poly": p, "mat": mat, "source": srcname, "parking": is_parking}
