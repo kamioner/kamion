@@ -1641,3 +1641,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Build Release całego PhysicsRunner.sln zakończył się bez błędów. Kompilator zgłosił jedno istniejące ostrzeżenie xUnit1031 w RobustnessTests.cs.
 - Następny krok: `dotnet test -c Release --no-build tools/physics-runner/PhysicsRunner.sln`.
+
+- xUnit Release 340/340, bez pominiętych. Cztery wskazane bramki budżetowe GIS 76/76 przez wgpy.cmd.
+- Następny krok: `dotnet run -c Release --no-build --project tools/physics-runner/Runner -- --no-multi --out artifacts/codex-b077c-merge-s25/runner`.
