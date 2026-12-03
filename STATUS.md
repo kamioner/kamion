@@ -1878,3 +1878,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
 - Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
+
+## codex-review-held2-s25 · zakres
+
+- Ustalono 16 gałęzi i zachowano przypięte HEAD-y, merge-base oraz wykazy plików. Istnieją raporty autorów wszystkich 16 gałęzi. Raport poprzedniej partii obejmuje inny zestaw, a HANDOVER w tym worktree nie wymienia tej drugiej recenzji.
+- Następny krok. `git diff main...codex-b134-s25 -- tools/worldgen/roads` i analogiczny przegląd pozostałych 15 diffów, bez przełączania gałęzi.
