@@ -1821,3 +1821,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release` oraz kompilacja zmienionych klas PlayMode przez Roslyn.
 - Krok 3. Pomiar kamery dostaje ruch bezpośrednio na testowym Transformie, więc nie wymaga dodatkowego kroku PhysX. Roslyn C# 9 skompilował zmienione klasy PlayMode i istniejące `PerfLoop0244Tests` EditMode. Przebudowano zależności Core i dwóch bibliotek pojazdu z bieżących źródeł. .NET fizyka 341/341, GIS 77/77. Zwolniono slot heavy.
 - Następny krok: `Get-Content artifacts/codex-b106-s25/roslyn-B106.playmode.Compile.log, artifacts/codex-b106-s25/gis.log` i przygotowanie raportu dla lidera.
+
+- Krok 4. Raport i dowody skopiowane do C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b106-s25/WYNIKI.md. Stan rzeczywistego GC i cztery PNG High przed/po są do potwierdzenia przez lidera. Kafle do odświeżenia: brak.
+- Następny krok lidera po buildzie #12, po zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter 'DrivingLoopGc106Tests|VehicleLabTests.FixedStep_ZeroGcAllocation|CombinationLabTests.Combination_FixedStep_ZeroGcAllocation|DrivingLab_AudioUpdate_DoesNotAllocate'`.
