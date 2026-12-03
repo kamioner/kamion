@@ -1893,3 +1893,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano wykresy przed i po. Zapis WAV float przez SciPy daje powtarzalne bajty. Odtworzone 3 WAV, CSV i 2 PNG mają identyczne SHA-256. FFmpeg odczytał 48 kHz mono i 6,333 s w każdym odsłuchu. `git diff 0d7d0e871 -- game Data` jest pusty.
 - Następny krok. `Get-Content artifacts/codex-b166-s25/pytest-gis.txt` po zakończeniu pytest, następnie skopiować raport i dowody do wspólnego katalogu zadania.
+
+## codex-b166-s25 · przekazanie
+
+- GIS 77/77 (136,92 s). Skopiowano i zweryfikowano SHA-256 9 plików w głównym `artifacts/codex-b166-s25/`, w tym raport `WYNIKI.md`, 3 WAV i 2 wykresy. Odbiór offline zakończony. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-b166-s25 -- tools/audio/b166_indicator_ab.py STATUS.md`. Odsłuch, wybór i kontrola Win64 High opisane w `artifacts/codex-b166-s25/WYNIKI.md`.
