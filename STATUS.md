@@ -1893,3 +1893,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Syntetyczny katalog scen ze starą kwalifikacją 2/7, ze wspólną polityką 7/7. Pierwszy pełny przebieg runnera 151/151. Zaktualizowano oba wiersze backlogu i doprecyzowano zachowanie streamera, by gotowy sąsiad nadal był uwzględniany przy podejmowaniu decyzji o utrzymaniu go w pamięci. Obejrzano PNG 920 × 532.
 - Następny krok. `dotnet test tools/nav-runner --no-restore --nologo -v minimal` po korekcie i odczyt `artifacts/codex-b154-s25/pytest.xml` po zakończeniu bieżącego procesu.
+
+## codex-b154-s25 · przekazanie
+
+- Odbiór offline zakończony. .NET 151/151, GIS 77/77, regresje B-154 2/7 → 7/7. Raport, obejrzane obrazy porównawcze i logi zapisano w `artifacts/codex-b154-s25/` w worktree i w katalogu wspólnym. Potwierdzono sumy SHA-256 dziewięciu kopii. Do odświeżenia jest zero kafli.
+- Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-b154-s25` i kontrola Unity Win64 według `C:\Users\matma\Documents\Claude\kamion\artifacts\codex-b154-s25\WYNIKI.md`.
