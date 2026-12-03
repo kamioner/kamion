@@ -1813,3 +1813,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Navgraph 74/75. Jedyny błąd `test_region_file_is_reproducible` powtarza się osobno. Wejścia testu są zgodne z main. Lokalny KRTG v2 i eksport obliczony w pamięci różnią się punktami krawędzi 136 i 139 przy ul. Bitwy Białostockiej. Redo kafli dla zmiany kodu jest puste. Dowody zapisano w `artifacts/codex-b100b-merge-s25/`.
 - Następny krok lidera po fali 20. `git merge --no-ff codex-b100b-merge-s25`. Po publikacji KRTG #12 uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests` i odebrać ujęcia High zgodnie z WYNIKI.md.
+
+## codex-b115-s25 · audyt
+
+- High ma już limit dwóch renderów lusterek na klatkę i testy harmonogramu. G3 wciąż wybiera próg czasu klatki według tieru. Historyczne High/30 i otwarte pomiary opisują GATE-3 oraz ADR 0046 i 0152.
+- Następny krok. `pwsh -NoProfile -File tests/scripts/test-gate3-budget.ps1` po podłączeniu progów do zadanego FPS i dodaniu metadanych pomiaru.
