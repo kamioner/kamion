@@ -51,7 +51,8 @@ PACK_MARGIN_PX = 4      # s23 trailer-rims: island margin in texels of the High 
 ATLAS_RES = {"Paint": 2048, "Curtain": 4096, "Trim": 4096, "Metal": 2048, "Lights": 1024}   # High tier
 TIERS = {"High": 1, "Medium": 2, "Low": 4}
 TRI_LIMIT = {0: 90000, 1: 25000, 2: 8000}
-TRI_TARGET = {0: 89000, 1: 24500, 2: 7850}
+LOW_DISC_TARGET = 320
+TRI_TARGET = {0: 89000, 1: 24500, 2: 7910}  # 60 triangles from the LOD2 reserve for the six discs.
 MAT_SLOT = {"trl_paint": "Paint",
             "curtain_pvc": "Curtain", "roof_tarp": "Curtain", "strap": "Curtain",
             "galv": "Metal", "alu_extr": "Metal", "steel_wheel": "Metal", "steel": "Metal", "satin_alu": "Metal",
@@ -810,7 +811,7 @@ def simplify_low_discs(pieces):
     group.add(walls, 0.0, "REPLACE")
     group.add(sheet, 1.0, "REPLACE")
     modifier = master.modifiers.new("Protect hand holes", "DECIMATE")
-    modifier.ratio = min(1.0, 320 / tris_of(master))
+    modifier.ratio = min(1.0, LOW_DISC_TARGET / tris_of(master))
     modifier.use_collapse_triangulate = True
     modifier.vertex_group = group.name
     modifier.vertex_group_factor = 1.0
