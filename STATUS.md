@@ -1848,3 +1848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt kodu, HANDOVER.md i raportów potwierdził otwarty B-139. ADR 0186 przed zmianą: 5 PASS i 2 FAIL. Region C ma trzy późniejsze nasadzenia `points_en`, a wpis B-052 w Dojlidach pochodzi z `566167efd` i nie ma `confidence`.
 - Następny krok po doprecyzowaniu asercji i metadanych. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dojgreen_0186.py tests/gis/test_dojlidy_0179.py`.
+
+## codex-b139-s25 · kontrakt nadpisań
+
+- ADR 0186 pilnuje siedmiu identyfikatorów P11-063 i dotychczasowej kontroli przestrzennej. Opisane nasadzenia C przechodzą kontrolę metadanych. Wpis HLOD z B-052 ma `confidence: medium` i wskazanie odbioru PC Low.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dojgreen_0186.py tests/gis/test_dojlidy_0179.py tests/gis/test_forest_0187.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

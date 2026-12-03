@@ -9,6 +9,8 @@ overrides:
       B-052 / M68. Cap the baked crown silhouette against the canopy instances of the same cell.
       The atlas scaling from its understorey-weighted median overstates the crown height near the airfield
       and in the P11-056 horizon stands. Applies to this tile until a canopy height model is available.
+    confidence: medium
+    verify: ADR 0187 B-052 offline comparison; confirm the P11-056 silhouette and HLOD transitions in PC Low after redo
 
   # ---------------------------------------------------------------- landmarks P0 (photo P11-001, P11-063)
   - id: kuronia3-office-block
