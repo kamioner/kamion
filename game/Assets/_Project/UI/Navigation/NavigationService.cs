@@ -372,15 +372,16 @@ namespace Game.UI.Navigation
 
         // ------------------------------------------------------------------ destination and route
 
-        /// <summary>Sets the destination pin (region metres); returns false when no road is within reach.
+        /// <summary>Sets the destination pin (region metres); returns false during an active cargo trip
+        /// or when no road is within reach.
         /// M27: a tap in an off-reach part of the map (outside the main strongly connected component, ADR 0150) snaps
         /// the pin to the nearest node of the main component and reports <see cref="PlanStatus.GoalOffReach"/> -
         /// a clear message instead of a later "Brak dojazdu".</summary>
         public bool SetPin(Vector2 p)
         {
-            if (m_Graph == null) return false;
+            if (m_Graph == null || m_Trip?.Strict == true) return false;
             TripNotice = null;
-            if (m_Trip != null) EndTrip(false);   // a pin from the map replaces the trip (ADR 0302)
+            if (m_Trip != null) EndTrip(false);   // a pin from the map replaces an ordinary trip (ADR 0302)
             int any = m_Graph.Snap(p, RoutePlanner.SnapGoalM, out _, out _, out _);
             if (any >= 0 && m_Graph.EdgeNotDestination(any))   // M27 off-reach or ADR 0168 no-return zone
             {

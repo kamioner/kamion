@@ -39,6 +39,10 @@ namespace Game.UI.Navigation
         public const string TripNone = "brak";
         public const string TripPlanning = "Wyznaczanie trasy…";
         public const string CargoOfferSearch = "Sprawdzanie ofert…";
+        public const string ActiveCargo = "Przewóz";
+        public const string ChangeTrip = "Zmień cel trasy";
+        public const string ProposedTrip = "Nowy cel";
+        public const string ConfirmTripReplacement = "Zastąp trasę";
         public const string CargoInterrupted = "Przewóz przerwany";
         public const string CargoOffCorridor = "Zestaw opuścił korytarz przewozu";
         public const string CargoNoLegalRoute = "Brak dozwolonej trasy dla tego zestawu";
