@@ -1868,3 +1868,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0236 i wszystkie cztery zestawy budżetowe: 111 zaliczonych, 1 istniejące pominięcie. Obejrzano PNG przypadku szwu: 0 → 1 tablica.
 - Następny krok. Po zakończeniu audytu odczytaj `Get-Content artifacts/codex-b136fix-s25/audyt.json` i zapisz listę kafli do odświeżenia po #12.
+
+## codex-b136fix-s25 · przekazanie po audycie offline
+
+- Przesiano 81 grafów i odtworzono E-2 w 14. Tylko `dw669-wiadukt` 8 → 7 → 7 i `bialystok-porosly` 19 → 18 → 18 wymagają odświeżenia względem bazy. Poprawka P1 przywraca 0 → 1 tablicę w próbie szwu. Raport i siedem dowodów zweryfikowano po skopiowaniu.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b136fix-s25`, potem odświeżenie obu kafli i High clear/overcast według `artifacts/codex-b136fix-s25/WYNIKI.md`.
