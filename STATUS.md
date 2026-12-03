@@ -1541,3 +1541,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## B-077 r2 — audyt wejściowy
 - fb624f4bb mierzy 0,629 m/s w Unity i 0,209 m/s w runnerze. Kod Unity nadal używa sztywnego kontaktu PhysX. ADR 0158/0165/0228 oraz kryteria backlogu przeczytane. Kafle do redo: brak.
 - Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Phase before -Visual -Platform PlayMode
+
+- Własny przebieg bazowy Win64 PlayMode: 22/22. Odtworzono Δv 0,62909 m/s, wypadkową impulsu / krok 257,71 kN i szczyt pionowego nacisku siodła 72,11 kN w oknie 2,81–2,87 s.
+- Następny krok: dotnet test -c Release tools/physics-runner/Tests
