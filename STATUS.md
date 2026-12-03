@@ -1833,3 +1833,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport fizyki porównał dwie trasy na jednym rastrze i wykazał rozjazd SHA GLB. W kodzie próby G3 brak bramki pochodzenia przed obliczeniami. Archiwum `budget-w7-s24` i bieżący eksport zawierają fragmenty C o skrótach znalezionych w manifestach Git.
 - Następny krok. `git show 420461c7c:Data/Regions/bialystok-industrial-c/generated/world_manifest.json` i porównanie pełnych list SHA przed podłączeniem bramki do G3.
+
+## codex-b150-s25 · bramka pochodzenia
+
+- Próba G3 sprawdza trasę, segmenty, GLB High, instancje i bibliotekę propów względem jednej rewizji Git. Rastr liczy ponownie z zatwierdzonych wejść. Audyt potwierdził zgodność 64/64 GLB i 64/64 plików instancji dla każdego z dwóch eksportów (420461c7c oraz 666a5f973).
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/physics/test_swept_snapshot.py` i uruchomienie obu prób na kopiach wejść.
