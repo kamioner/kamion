@@ -43,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from roads import pipeline                # noqa: E402
 from roads import profile as RP           # noqa: E402
 from terrain_mesh.gltf import GLB, GLTF_AXES  # noqa: E402
+from bdot import layer_files as bdot_layer_files  # noqa: E402
 
 import powiaty as PW                       # noqa: E402  (ADR 0219)
 from streetscape import forest_chm as FC   # noqa: E402  (ADR 0339 / 0330 addendum)
@@ -629,44 +630,17 @@ def building_rectangle_outside_region(rect, half: float, exclusion=None) -> bool
     return building_outside_region(Polygon(mapped), half, exclusion)
 
 
-def _bdot_layer_file(teryt: str, layer: str) -> Path | None:
-    """Extracted BDOT10k GeoPackage of one layer of one powiat (Data/raw/gugik/bdot10k-<t>/gpkg/...<t>__<layer>.gpkg),
-    extracted from the manifest's ZIP on first use; None when the powiat ships no file for the layer (ADR 0204) or
-    the package is not on disk."""
-    gdir = REPO / "Data" / "raw" / "gugik" / f"bdot10k-{teryt}" / "gpkg"
-    hit = sorted(gdir.glob(f"*BDOT10k.{teryt}__{layer}.gpkg")) if gdir.exists() else []
-    if hit:
-        return hit[0]
-    zips = PW.package_files("bdot10k", teryt) or []
-    if not zips or not zips[0].exists():
-        return None
-    import zipfile as _zf
-    with _zf.ZipFile(zips[0]) as zf:
-        name = next((n for n in zf.namelist() if n.endswith(f"__{layer}.gpkg")), None)
-        if name is None:
-            return None
-        dest = gdir / Path(name).name
-        if not dest.exists():
-            from sources import atomic_output
-
-            gdir.mkdir(parents=True, exist_ok=True)
-            with atomic_output(dest) as temp:
-                temp.write_bytes(zf.read(name))
-    return dest
-
-
 def ring_sources(ox: float, oy: float) -> dict:
     """ADR 0219: per-powiat BDOT10k layer files and LoD1 ZIPs for the ring bbox, plus what is missing on disk."""
     ring_powiaty = PW.powiaty_for_bbox(PW.ring_bbox((ox, oy), RING_MAX_M))
     bdot = {layer: [] for layer in BDOT_LAYERS}
     lod1, missing = [], []
     for t in ring_powiaty:
-        files = {layer: _bdot_layer_file(t, layer) for layer in BDOT_LAYERS}
-        if not any(files.values()):
+        files = bdot_layer_files(t, BDOT_LAYERS, required=False)
+        if not files:
             missing.append(f"bdot10k-{t}")
         for layer, f in files.items():
-            if f is not None:
-                bdot[layer].append(f)
+            bdot[layer].append(f)
         lz = PW.package_files("lod1-2024", t)
         if not lz or not lz[0].exists():
             missing.append(f"lod1-2024-{t}")

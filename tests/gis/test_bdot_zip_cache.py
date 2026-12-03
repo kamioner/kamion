@@ -84,9 +84,9 @@ def test_corrupt_member_does_not_publish_or_leave_partial_file(tmp_path, warm_ca
 @pytest.fixture
 def bdot_package(tmp_path, monkeypatch):
     teryt = "2061"
-    monkeypatch.setattr(build_region, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(sources, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(sources, "RAW_ROOT", tmp_path / "Data" / "raw")
     monkeypatch.setattr(sources, "MANIFEST_DIR", tmp_path / "Data" / "SourceManifests")
-    monkeypatch.setattr(far_field, "REPO", tmp_path)
     monkeypatch.setattr(far_field.PW, "REPO", tmp_path)
     monkeypatch.setattr(far_field.PW, "powiaty_for_bbox", lambda bbox: (teryt,))
     package_dir = tmp_path / "Data" / "raw" / "gugik" / f"bdot10k-{teryt}"
@@ -105,19 +105,19 @@ def test_core_and_ring_use_same_member_after_replacement(bdot_package):
     member = f"nested/PL.PZGiK.{teryt}.BDOT10k.{teryt}{SUFFIX}"
     legacy = cache / member.rsplit("/", 1)[-1]
     legacy.write_bytes(b"old")
-    dataset = f"gugik-bdot10k-{teryt}"
     observed = []
 
     for payload in (b"old", b"new"):
         replacement = archive.with_suffix(".tmp")
         with zipfile.ZipFile(replacement, "w") as zipped:
+            zipped.writestr(member + ".bak", b"backup")
             zipped.writestr(member, payload)
         if archive.exists():
             old_stat = archive.stat()
             assert replacement.stat().st_size == old_stat.st_size
             os.utime(replacement, ns=(old_stat.st_atime_ns, old_stat.st_mtime_ns))
         replacement.replace(archive)
-        core = extract_from_zip(build_region.manifest_files(dataset)[0], SUFFIX, cache)
+        core = build_region.bdot_layer_files(teryt, ("OT_BUBD_A",), required=True)["OT_BUBD_A"]
         ring = far_field.ring_sources(0, 0)
         ring_file, = ring["bdot"]["OT_BUBD_A"]
         observed.append((core.read_bytes(), ring_file.read_bytes(), core == ring_file))
@@ -139,3 +139,11 @@ def test_ring_records_missing_bdot_despite_flat_cache(bdot_package, missing):
 
     assert ring["bdot"]["OT_BUBD_A"] == []
     assert ring["missing"] == [f"bdot10k-{teryt}", f"lod1-2024-{teryt}"]
+
+
+def test_core_rejects_missing_required_layer(bdot_package):
+    teryt, archive, _, _ = bdot_package
+    write_zip(archive, b"buildings")
+
+    with pytest.raises(FileNotFoundError, match="missing BDOT10k layers: OT_SKJZ_L"):
+        build_region.bdot_layer_files(teryt, ("OT_BUBD_A", "OT_SKJZ_L"), required=True)

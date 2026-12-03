@@ -24,8 +24,6 @@ import argparse
 import hashlib
 import json
 import os
-import shutil
-import zipfile
 from dataclasses import replace
 from pathlib import Path
 
@@ -40,6 +38,7 @@ import osm_extract
 import regions
 import roadgraph
 import terrain
+from bdot import extract_from_zip as extract_from_zip, layer_files as bdot_layer_files
 from sources import MANIFEST_DIR, RAW_ROOT, REPO_ROOT, atomic_output, load_manifest, sha256_of, write_if_changed
 
 REGIONS_DIR = REPO_ROOT / "Data" / "Regions"
@@ -69,22 +68,6 @@ def find_manifest(prefix: str, suffix: str = "") -> str:
     if not ids:
         raise SystemExit(f"no manifest matching {prefix}*{suffix}; run ingest.py first")
     return ids[-1]  # latest year sorts last
-
-
-def extract_from_zip(zpath: Path, member_substr: str, out_dir: Path) -> Path:
-    """Return the cached member for this exact ZIP, publishing only a complete extraction."""
-    with zpath.open("rb") as archive:
-        # Hash and extract through the same handle so a path replacement cannot mix versions.
-        digest = hashlib.file_digest(archive, "sha256").hexdigest()
-        archive.seek(0)
-        with zipfile.ZipFile(archive) as zf:
-            member = next(info for info in zf.infolist() if member_substr in info.filename)
-            dest = out_dir / f"{digest}-{member.header_offset}" / Path(member.filename).name
-            if not dest.is_file():
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                with atomic_output(dest) as tmp, zf.open(member) as src, tmp.open("wb") as stream:
-                    shutil.copyfileobj(src, stream)
-            return dest
 
 
 # ---------------------------------------------------------------------------------------------
@@ -288,16 +271,16 @@ def main() -> None:
     layers = osm_extract.load_layers()
 
     # --- BDOT10k
-    bdot_zip = manifest_files(f"gugik-bdot10k-{t}")[0]
-    gpkg_dir = RAW_ROOT / "gugik" / f"bdot10k-{t}" / "gpkg"
-    bdot_src = [(bdot_zip, gpkg_dir)] + [(manifest_files(f"gugik-bdot10k-{tx}")[0],
-                                          RAW_ROOT / "gugik" / f"bdot10k-{tx}" / "gpkg")
-                                         for tx in region.teryt_powiat_extra]
+    road_layers = ("OT_SKJZ_L", "OT_SKDR_L")
+    bdot_src = {
+        county: bdot_layer_files(county, (*road_layers, "OT_BUBD_A"), required=True)
+        for county in region.powiaty
+    }
     bdot_cols = ["LOKALNYID", "KLASADROGI", "MATERIALNAWIERZCHNI", "SZEROKOSCNAWIERZCHNI", "LICZBAJEZDNIDROGI"]
     bdot_roads = []
-    for L in ("OT_SKJZ_L", "OT_SKDR_L"):
-        for bz, gd in bdot_src:
-            p = extract_from_zip(bz, f"__{L}.gpkg", gd)
+    for L in road_layers:
+        for files in bdot_src.values():
+            p = files[L]
             df = pyogrio.read_dataframe(p, columns=bdot_cols, bbox=tuple(tile.buffer(50).bounds))
             df["layer"] = L
             bdot_roads.append(df)
@@ -339,16 +322,15 @@ def main() -> None:
 
     # --- buildings
     print("[build] buildings")
-    bubd = pyogrio.read_dataframe(extract_from_zip(bdot_zip, "__OT_BUBD_A.gpkg", gpkg_dir),
-                                  bbox=tuple(region.bbox))
+    bubd = pyogrio.read_dataframe(bdot_src[t]["OT_BUBD_A"], bbox=tuple(region.bbox))
     cache = DERIVED / "cache"
     l1m, l2m = load_manifest(f"gugik-lod1-2024-{t}"), load_manifest(f"gugik-lod2-2017-{t}")
     lod1 = bld.cached_citygml(REPO_ROOT / l1m["files"][0]["local_path"], region.bbox, 1, cache, l1m["files"][0]["sha256"])
     lod2 = bld.cached_citygml(REPO_ROOT / l2m["files"][0]["local_path"], region.bbox, 2, cache, l2m["files"][0]["sha256"])
     if region.teryt_powiat_extra:             # ADR 0208: footprints and 3D models of every powiat of the tile
         parts = [bubd]
-        for (bz, gd), tx in zip(bdot_src[1:], region.teryt_powiat_extra):
-            parts.append(pyogrio.read_dataframe(extract_from_zip(bz, "__OT_BUBD_A.gpkg", gd), bbox=tuple(region.bbox)))
+        for tx in region.teryt_powiat_extra:
+            parts.append(pyogrio.read_dataframe(bdot_src[tx]["OT_BUBD_A"], bbox=tuple(region.bbox)))
             for lod, d in ((1, lod1), (2, lod2)):
                 mx = load_manifest(f"gugik-lod{lod}-{'2024' if lod == 1 else '2017'}-{tx}")
                 for k, v in bld.cached_citygml(REPO_ROOT / mx["files"][0]["local_path"], region.bbox, lod, cache,

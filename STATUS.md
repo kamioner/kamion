@@ -1953,3 +1953,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba na syntetycznym ZIP-ie dała 3 FAIL, 4 PASS. Płaski cache rozdziela odczyt rdzenia i pierścienia oraz przesłania brak manifestu lub archiwum. Log `artifacts/codex-b195fix-s25/przed.txt`.
 - Następny krok po ujednoliceniu czytników. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bdot_zip_cache.py tests/gis/test_qa_tools_0219.py`.
+
+## codex-b195fix-s25 · wspólny czytnik BDOT10k
+
+- Wspólny resolver manifestu i ekstraktor grupy warstw w `bdot.py`. Rdzeń wymaga warstw, pierścień rejestruje brak paczki. Po odizolowaniu również manifestu LoD1: 400/400 GIS, log `artifacts/codex-b195fix-s25/po.txt`.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
