@@ -23,6 +23,7 @@ from . import forest_chm as FCH
 from . import forest_hlod as FH
 from . import frontage as FR
 from . import furniture as FU
+from .foundation_grade import FoundationGrade
 from . import fab_details as FD
 from . import limit_signs as LS
 from . import signs_route as SR
@@ -137,9 +138,10 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     brep = {}
     facade_signs = []
     rural_walls = {}
+    foundation = FoundationGrade() if rid == "bialystok-industrial-c" else None
     depots = HD.plan(w, rid, overrides, blds, zsmooth, log)      # hero depot halls (override kind: hero_depot, ADR 0071)
     docks = BM.build(w.buf, blds, hf, zsmooth, yard_union, roads_poly, brep, sign_out=facade_signs, heroes=depots,
-                     rural_walls=rural_walls)
+                     rural_walls=rural_walls, foundation=foundation)
     KC.build(w.buf, rid, blds, zsmooth, rep)
     KT.build(w.buf, rid, blds, zsmooth, rep)
     KMB.build(w.buf, rid, blds, zsmooth, rep, overrides)     # ADR 0227 D41: pavilion form from overrides
@@ -298,6 +300,16 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         unmatched_ways = sorted(wall_ids.difference(i for i, _ in matched_walls))
         if unmatched_ways:
             rep["road_cutting"]["unmatched_ways"] = unmatched_ways
+
+    if foundation is not None:
+        keep = mask | deck_mask | site_mask | wkeep
+        for wall_mask in (_wr, _wf):
+            if wall_mask is not None:
+                keep |= wall_mask
+        graded = foundation.apply(zc, hf, keep)
+        rep["foundation_grade"] = {"lowered_nodes": int(np.count_nonzero(graded < zc)),
+                                   "max_cut_m": round(float(np.max(zc - graded)), 3)}
+        zc = graded
 
     # The cycle-path batter toe follows the finished ground mesh, while the pavement follows pz.
     occupied = shapely.union_all([surface_outline, bpoly]) if any(p["mat"] in PV.CYCLE_EDGED for p in paved) else None
