@@ -41,6 +41,15 @@ namespace Game.UI.Navigation
                 Array.TrueForAll(required, id => tileAvailable(id)) &&
                 Array.TrueForAll(job.tiles, id => tileAvailable(id));
         }
+
+        public bool SamePickupAvailability(string region, string preset, double anchorX, double anchorY, Vector2 start, Vector2 current)
+        {
+            foreach (var job in trips)
+                if (job.surveyAccepted && job.cargoPreset == preset && job.tiles?.Length > 0 && job.tiles[0] == region &&
+                    job.IsWithinPickup(anchorX, anchorY, start) != job.IsWithinPickup(anchorX, anchorY, current))
+                    return false;
+            return true;
+        }
     }
 
     [Serializable]
@@ -62,6 +71,50 @@ namespace Game.UI.Navigation
         public NavTripJoin[] joins = Array.Empty<NavTripJoin>();
         /// <summary>Goal, EPSG:2180 (end of the last tile's control route).</summary>
         public double goalX, goalY;
+
+        public bool IsWithinPickup(double anchorX, double anchorY, Vector2 position)
+        {
+            double dx = anchorX + position.x - pickupX;
+            double dy = anchorY + position.y - pickupY;
+            return pickupRadiusM > 0 && dx * dx + dy * dy <= pickupRadiusM * pickupRadiusM;
+        }
+    }
+
+    /// <summary>Fixed planning origin for one map refresh, in the GPS tile's local frame.</summary>
+    public readonly struct NavOfferPose
+    {
+        public const float PositionToleranceM = 0.25f; // WORKING_VALUE
+        public const float HeadingToleranceDeg = 2f; // WORKING_VALUE
+
+        public readonly string Tile;
+        public readonly Vector2 Position;
+        public readonly float Heading;
+        readonly TruckLimits limits;
+        readonly int trailerId;
+        readonly int preset;
+
+        public NavOfferPose(string tile, Vector2 position, float heading, TruckLimits limits, int trailerId, int preset)
+        {
+            Tile = tile;
+            Position = position;
+            Heading = heading;
+            this.limits = limits;
+            this.trailerId = trailerId;
+            this.preset = preset;
+        }
+
+        bool SameContext(NavOfferPose current) => Tile == current.Tile && trailerId == current.trailerId &&
+            preset == current.preset && limits.SameAs(current.limits);
+
+        public bool KeepsSearch(NavOfferPose current)
+        {
+            float angle = (current.Heading - Heading) % 360f;
+            return SameContext(current) && (current.Position - Position).sqrMagnitude <= PositionToleranceM * PositionToleranceM &&
+                Math.Min(Math.Abs(angle), 360f - Math.Abs(angle)) <= HeadingToleranceDeg;
+        }
+
+        public bool CanReusePlan(NavOfferPose current) => SameContext(current) &&
+            Position.Equals(current.Position) && Heading.Equals(current.Heading);
     }
 
     /// <summary>Seam crossing between tiles[i] and tiles[i+1] (EPSG:2180); side = side of the seam seen from "from".</summary>
