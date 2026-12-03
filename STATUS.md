@@ -1893,3 +1893,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 149/149 (B-158 5/5), GIS 77/77 w 108,65 s. Obejrzano PNG diagnostyki i archiwalne High clear/overcast. Skopiowano raport i siedem dowodów do wspólnego katalogu z kontrolą SHA-256. Kafle do odświeżenia przez B-158: brak.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b158-s25`. Kontrola bramki w Unity z poprawnym katalogiem i fixture odrzucanym zduplikowanym ID jest opisana w `artifacts/codex-b158-s25/WYNIKI.md`.
+
+## codex-b158fix-s25 · odtworzenie P2
+
+- Porównano kod, HANDOVER i raporty B-158 oraz recenzji. Zatwierdzony wpis z `Cargo24T` przeszedł bramkę z 0 błędów i 0 kontroli oczekujących. Próby katalogu przed poprawką 8/17, wszystkie 9 prób odrzucenia zawiodło.
+- Następny krok po wdrożeniu kontroli zapisu. `dotnet test tools/nav-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~CargoCatalog`.

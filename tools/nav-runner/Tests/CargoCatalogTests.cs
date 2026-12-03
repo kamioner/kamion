@@ -50,6 +50,45 @@ namespace NavRunner.Tests
             Assert.StartsWith("trips[1] (OtherCargo).id:", Assert.Single(Validate(catalog, ordinary).errors));
         }
 
+        [Theory]
+        [InlineData("Cargo24t", true)]
+        [InlineData("Gross40t", true)]
+        [InlineData("Empty", true)]
+        [InlineData("Cargo24T", false)]
+        [InlineData("Unknown", false)]
+        [InlineData(" Cargo24t ", false)]
+        [InlineData("1", false)]
+        [InlineData("Cargo24t, Gross40t", false)]
+        [InlineData("", false)]
+        [InlineData(" ", false)]
+        [InlineData(null, false)]
+        public void CargoCatalogRequiresAnExactPresetName(string preset, bool valid)
+        {
+            var catalog = Fixture();
+            catalog.trips = new[] { Trip("preset-check") };
+            catalog.trips[0].cargoPreset = preset;
+
+            var (errors, pending) = Validate(catalog);
+            output.WriteLine($"Preset {System.Text.Json.JsonSerializer.Serialize(preset)}: {errors.Count} errors, {pending.Count} pending");
+            foreach (var message in errors) output.WriteLine($"ERROR {message}");
+            Assert.Empty(pending);
+            if (valid) Assert.Empty(errors);
+            else Assert.StartsWith("trips[0] (preset-check).cargoPreset:", Assert.Single(errors));
+        }
+
+        [Fact]
+        public void DraftWithMissingPresetStillReportsAnError()
+        {
+            var catalog = Fixture();
+            catalog.trips = new[] { Trip("draft") };
+            catalog.trips[0].surveyAccepted = false;
+            catalog.trips[0].cargoPreset = null;
+
+            var (errors, pending) = Validate(catalog);
+            Assert.Empty(pending);
+            Assert.StartsWith("trips[0] (draft).cargoPreset:", Assert.Single(errors));
+        }
+
         [Fact]
         public void KnownTilesRequireCorrectSharedEdgeAndDirection()
         {
@@ -141,7 +180,7 @@ namespace NavRunner.Tests
 
         static NavTripData Trip(string id) => new NavTripData
         {
-            id = id, surveyAccepted = true, tiles = new[] { "west", "east" }, goalTile = "east",
+            id = id, surveyAccepted = true, cargoPreset = "Cargo24t", tiles = new[] { "west", "east" }, goalTile = "east",
             pickupX = 110, pickupY = 110, pickupRadiusM = 5, goalX = 130, goalY = 110,
             joins = new[] { new NavTripJoin { from = "west", to = "east", side = "E", x = 120, y = 110 } }
         };
