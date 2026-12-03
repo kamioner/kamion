@@ -1552,3 +1552,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b061-wallgates-s25
 - Audyt zakresu: ADR 0196 i 0242 oraz kod potwierdzają przerwanie przy utracie ściany. ADR 0174 podaje pięć historycznych punktów. Bieżące QA ma trzy zgłoszenia w pasie trasy.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dojind_0196.py -k wall_gate`.
+- Implementacja: dwa przypadki utraty mocowania kończą się ostrzeżeniem z ID i lokalizacją. Testy bram 4/4. Przed zmianą oba przypadki przerwały generację modelu w pamięci.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b061-wallgates-s25/offline_qa.py after`.

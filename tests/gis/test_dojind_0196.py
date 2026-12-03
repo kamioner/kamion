@@ -130,11 +130,36 @@ def test_wall_gate_snaps_to_the_nearest_hall_wall():
     assert not ops2 and not h2["gates"][0].get("done")
 
 
-def test_wall_gate_without_a_wall_is_an_error():
+@pytest.mark.parametrize(("wall_end", "door_count", "warning"), [
+    (60.0, 2, None),
+    (35.0, 1, "no hall wall within 2.0 m"),
+    (46.0, 1, "does not fit the wall of building bdot:h"),
+])
+def test_wall_gate_mesh_survives_a_changed_hall_outline(wall_end, door_count, warning, caplog):
+    from shapely.geometry import Polygon, box
     from streetscape import buildings_mesh as BM
-    with pytest.raises(ValueError, match="no hall wall"):
-        BM.wall_gates([_hall()], [{"id": "g", "kind": "wall_gates", "gates": [{"at_en": [20.0, -9.0]}]}])
-    BM.wall_gates([_hall()], [])                                           # no override: nothing
+
+    hall = _hall()
+    hall["poly"] = box(0.0, 0.0, wall_end, 20.0)
+    BM.wall_gates([hall], [{"id": "g", "kind": "wall_gates",
+                           "gates": [{"at_en": [45.0, -1.0]}, {"at_en": [20.0, -1.0]}]}])
+
+    class Heightfield:
+        def sample(self, e, n):
+            return np.full_like(e, 100.0)
+
+    heightfield = Heightfield()
+    buf = _Buf()
+    BM.build(buf, [hall], heightfield, heightfield.sample, Polygon(), Polygon(), {})
+    for level in ("buildings", "buildings_low"):
+        panels = [vertices[faces] for layer, mat, vertices, faces, _, _ in buf.parts
+                  if layer == level and mat == "dock_door"]
+        triangles = np.concatenate(panels)
+        assert len(triangles) == 4 * door_count
+        assert np.any(np.isclose(triangles[:, :, 0], 18.0))
+        assert np.any(np.isclose(triangles[:, :, 0], 22.0))
+    messages = [record.getMessage() for record in caplog.records if record.name == BM.__name__]
+    assert messages == ([f"wall_gates g:0 skipped at local E/N [45.0, -1.0]: {warning}"] if warning else [])
 
 
 # ------------------------------------------------------------------------------------------------ runway
@@ -142,7 +167,7 @@ class _Buf:
     def __init__(self):
         self.parts = []
 
-    def add(self, layer, mat, V, UV, T, src=None, UV1=None):
+    def add(self, layer, mat, V, UV, T, src=None, UV1=None, COL=None):
         self.parts.append((layer, mat, np.asarray(V, float), np.asarray(T), src, UV1))
 
 
