@@ -1548,3 +1548,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Runner .NET: bieżące dane, 6500 kg, 880300 N/m i oba parametry łącznie po 13/13 scenariuszy i 90/90 kontroli. xUnit 338/338. Dane gry pozostają wartościami roboczymi. Obejrzano oba wykresy PNG offline. Raport i dowody skopiowano do głównego katalogu artifacts. Brak kafli do redo.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b073-tyre-s25`. Kontrolę PC High clear/overcast w DrivingLab wykonać pod slotem heavy poleceniami z WYNIKI.md.
+
+## B-068 — stabilne referencje DrivingLab
+
+- Audyt ADR 0175/0195 i kodu potwierdził otwarty zakres. Generator nadal odtwarza kontener siatek i zapisuje scenę od zera.
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b068-drivinglab-s25`, potem pomiar dwóch generacji bazowych i visual QA High clear/overcast.
