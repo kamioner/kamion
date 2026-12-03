@@ -15,7 +15,8 @@
     dxdiag.txt only with -DxDiag (slow, ~30 s; contains more hardware detail)
   Privacy: the Windows user name and the computer name are replaced by <user> / <pc> in every text file;
   nothing is uploaded anywhere — the tester sends the zip manually. Crash dumps (*.dmp) are binary and are NOT
-  anonymized (they can contain the Windows user name in paths); -NoCrashes leaves them out (review #134 P2-2).
+  anonymized (they can contain the Windows user name in paths). -NoCrashes keeps recognized text
+  from Unity crash reports and diag, omits binary attachments and WER dumps, and records omissions in system.txt.
   The build identity (build-id.json next to the exe, ADR 0276: git sha + content hash) goes into system.txt.
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File collect-logs.ps1
@@ -41,12 +42,13 @@ Set-StrictMode -Version 2
 $ts = Get-Date -Format 'yyyyMMdd-HHmmss'
 if (-not $OutDir) { $OutDir = [Environment]::GetFolderPath('Desktop') }
 if (-not (Test-Path $OutDir)) { $OutDir = $env:TEMP }
-$stage = Join-Path $env:TEMP "kamion-logs-$ts"
-New-Item -ItemType Directory -Force $stage | Out-Null
+$stage = Join-Path $env:TEMP "kamion-logs-$([guid]::NewGuid().ToString('N'))"
+New-Item -ItemType Directory $stage | Out-Null
 
 $logDir = Join-Path $env:USERPROFILE "AppData\LocalLow\$Company\$Product"
 $crashDir = Join-Path $env:TEMP "$Company\$Product\Crashes"
 $notes = New-Object System.Collections.Generic.List[string]
+$textExtensions = '.log', '.txt', '.json', '.csv', '.xml'
 
 function Copy-IfExists([string]$src, [string]$dst) {
     if (Test-Path -LiteralPath $src) {
@@ -58,32 +60,68 @@ function Copy-IfExists([string]$src, [string]$dst) {
     return $false
 }
 
+function Copy-TextTree([string]$src, [string]$dst) {
+    $src = (Get-Item -LiteralPath $src).FullName
+    $count = 0
+    foreach ($file in Get-ChildItem -LiteralPath $src -Recurse -File) {
+        $relative = $file.FullName.Substring($src.Length + 1)
+        if ($file.Extension -notin $textExtensions) {
+            $notes.Add("omitted $src\$relative (-NoCrashes)")
+            continue
+        }
+        $target = Join-Path $dst $relative
+        [void][IO.Directory]::CreateDirectory((Split-Path -Parent $target))
+        Copy-Item -LiteralPath $file.FullName -Destination $target -Force
+        $count++
+    }
+    return $count
+}
+
 # ---------------------------------------------------------------- logs
 $logOut = Join-Path $stage 'logs'
 New-Item -ItemType Directory -Force $logOut | Out-Null
 foreach ($f in 'Player.log', 'Player-prev.log') { [void](Copy-IfExists (Join-Path $logDir $f) (Join-Path $logOut $f)) }
-[void](Copy-IfExists (Join-Path $logDir 'diag') (Join-Path $logOut 'diag'))
+$diag = Join-Path $logDir 'diag'
+if ($NoCrashes) {
+    if (Test-Path -LiteralPath $diag -PathType Container) {
+        $count = Copy-TextTree $diag (Join-Path $logOut 'diag')
+        $notes.Add("diag    $diag ($count text files collected)")
+    } else { $notes.Add("missing $diag (diagnostics directory)") }
+} else {
+    [void](Copy-IfExists $diag (Join-Path $logOut 'diag'))
+}
 
 # ---------------------------------------------------------------- crash reports (newest first)
-if ($NoCrashes) { $notes.Add("skipped $crashDir (-NoCrashes)") }
-elseif (Test-Path -LiteralPath $crashDir) {
+if (Test-Path -LiteralPath $crashDir -PathType Container) {
     $crashOut = Join-Path $stage 'crashes'
-    New-Item -ItemType Directory -Force $crashOut | Out-Null
-    Get-ChildItem -LiteralPath $crashDir -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First $MaxCrashes |
-        ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $crashOut $_.Name) -Recurse -Force; $notes.Add("crash   $($_.Name)") }
+    $reports = @(Get-ChildItem -LiteralPath $crashDir -Directory |
+        Sort-Object LastWriteTime -Descending | Select-Object -First $MaxCrashes)
+    if ($reports.Count -eq 0) { $notes.Add("none    $crashDir (no crash report selected)") }
+    foreach ($report in $reports) {
+        $target = Join-Path $crashOut $report.Name
+        if ($NoCrashes) {
+            $count = Copy-TextTree $report.FullName $target
+            if ($count -gt 0) { $notes.Add("crash   $($report.Name) (text report collected: $count files)") }
+            else { $notes.Add("crash   $($report.Name) (no text report)") }
+        } else {
+            [void][IO.Directory]::CreateDirectory($crashOut)
+            Copy-Item -LiteralPath $report.FullName -Destination $target -Recurse -Force
+            $notes.Add("crash   $($report.Name)")
+        }
+    }
 } else { $notes.Add("missing $crashDir (no crash so far)") }
 
 # ---------------------------------------------------------------- Windows crash dumps (WER LocalDumps, newest first)
 # JAK-GRAC-PC: the D3D12 crash of 16.11 left only %LOCALAPPDATA%\CrashDumps\Kamion.exe.<pid>.dmp. WER writes there only
 # when LocalDumps is enabled (Microsoft: off by default). Same privacy rule as above: binary, not anonymized.
 if (-not $DumpDir) { $DumpDir = Join-Path $env:LOCALAPPDATA 'CrashDumps' }
-if ($NoCrashes) { $notes.Add("skipped $DumpDir (-NoCrashes)") }
-elseif (Test-Path -LiteralPath $DumpDir) {
+if (Test-Path -LiteralPath $DumpDir -PathType Container) {
     $dumps = @(Get-ChildItem -LiteralPath $DumpDir -File -Filter 'Kamion*.dmp' | Sort-Object LastWriteTime -Descending)
     if ($dumps.Count -eq 0) { $notes.Add("none    $DumpDir\Kamion*.dmp") }
     $dumpOut = Join-Path $stage 'crashdumps'
     $taken = 0
     foreach ($d in $dumps) {
+        if ($NoCrashes) { $notes.Add("dump omitted $($d.Name) (-NoCrashes)"); continue }
         $mb = [math]::Round($d.Length / 1MB, 1)
         if ($taken -ge $MaxDumps) { $notes.Add("dump    $($d.Name) $mb MB $($d.LastWriteTime.ToString('s')) not copied (-MaxDumps $MaxDumps)"); continue }
         if ($d.Length -gt ($MaxDumpMB * 1MB)) { $notes.Add("dump    $($d.Name) $mb MB not copied (> -MaxDumpMB $MaxDumpMB; send it separately)"); continue }
@@ -141,7 +179,7 @@ if ($DxDiag) {
 # ---------------------------------------------------------------- anonymize text files
 if (-not $NoAnonymize) {
     $pairs = @(@(@($env:USERNAME, '<user>'), @($env:COMPUTERNAME, '<pc>')) | Where-Object { $_[0] -and $_[0].Length -ge 2 })
-    Get-ChildItem -LiteralPath $stage -Recurse -File | Where-Object { $_.Extension -in '.log', '.txt', '.json', '.csv', '.xml' } | ForEach-Object {
+    Get-ChildItem -LiteralPath $stage -Recurse -File | Where-Object { $_.Extension -in $textExtensions } | ForEach-Object {
         $text = [IO.File]::ReadAllText($_.FullName)
         foreach ($p in $pairs) { $text = [regex]::Replace($text, [regex]::Escape($p[0]), $p[1], 'IgnoreCase') }
         [IO.File]::WriteAllText($_.FullName, $text, (New-Object Text.UTF8Encoding($false)))

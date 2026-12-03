@@ -136,7 +136,6 @@ def test_corridor_launcher_left_out_of_zip_when_knyszyn_not_built(tmp_path, caps
 def test_collect_logs_takes_wer_crash_dumps():
     ps = (REPO / "scripts/collect-logs.ps1").read_text(encoding="utf-8-sig")
     assert "CrashDumps" in ps and "'Kamion*.dmp'" in ps and "$MaxDumpMB" in ps and "$MaxDumps" in ps
-    assert "if ($NoCrashes) { $notes.Add(\"skipped $DumpDir (-NoCrashes)\") }" in ps
 
 
 # ---------------------------------------------------------------- check-build-scenes.py
