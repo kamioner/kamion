@@ -120,6 +120,9 @@ Jedyny pomiar przejazdu (HANDOVER 16.11 16:5x): knyszynska → dk65-01 → 02 �
 
 Aby rozpocząć ciągłą jazdę z innego regionu, użyj np. `Kamion-dk65-05.cmd -stream 1` albo `Kamion.exe -scene dk65-05 -stream 1`. Tryb ekranu jest taki sam w obu przypadkach (zob. sekcja 1.5).
 
+W trybie jazdy ciągłej pełna mapa pozwala też szukać ofert przewozu. Dostępność zależy od miejsca odbioru,
+zestawu, zawartości wydania i wyniku planowania GPS. Zobacz [szukanie przewozu](#27-szukanie-przewozu-na-pełnej-mapie).
+
 ### 1.5 Pełny ekran i okno
 
 | Start | Tryb |
@@ -242,6 +245,26 @@ Podczas jazdy ten sam panel otworzysz przez **Panel → Ustawienia → Przypisan
 - Sprzęgło (pedał) jest odczytywane, wpływ na jazdę — UNVERIFIED (skrzynia zautomatyzowana).
 - Kierownica dotykowa (telefon, D70): domyślnie 270°, w „Ustawieniach sterowania” 180–900° co 90°. Na PC nie dotyczy
   kierownicy USB.
+
+### 2.7 Szukanie przewozu na pełnej mapie
+
+1. W trybie jazdy ciągłej zatrzymaj zestaw w granicach placu odbioru. Otwórz pełną mapę, klikając minimapę.
+   W czasie sprawdzania może pojawić się napis **Sprawdzanie ofert…**. Jeśli zestaw się przemieścił lub zmienił,
+   zamknij mapę i otwórz ją ponownie po zatrzymaniu.
+2. Po sprawdzeniu klikaj przycisk **Cel trasy** w lewym górnym rogu. Przycisk zmienia aktywny cel przy każdym kliknięciu.
+   Dostępne przewozy pojawiają się po zwykłych celach korytarza pod nazwą ładunku i miejsc przewozu.
+   **Cel trasy: brak** oznacza, że w tej chwili nie wybrano celu.
+
+Oferta pojawi się, gdy plac i przebieg przewozu są zatwierdzone, wydanie zawiera wszystkie wymagane sceny etapu
+i korytarza, ciężarówka stoi w zasięgu odbioru z podpiętą naczepą w wymaganym wariancie ładunku, a GPS wyznaczy
+dozwoloną trasę dla tego zestawu na wszystkich odcinkach. Gdy któryś warunek nie jest spełniony, oferta jest
+pomijana. Jeśli widzisz same zwykłe cele, możesz nadal użyć ich do jazdy korytarzem. Dostępność przewozów
+w wydaniu #12 pozostaje **UNVERIFIED**.
+
+Jeśli po rozpoczęciu przewozu GPS nie może wyznaczyć dozwolonej dalszej trasy, np. po zmianie masy zestawu,
+kończy prowadzenie dla tego przewozu. Na pełnej mapie zobaczysz **Przewóz przerwany** oraz
+**Brak dozwolonej trasy dla tego zestawu**. Sprawdź ograniczenia oraz konfigurację zestawu. Wróć na plac odbioru
+z właściwym zestawem i ponownie otwórz mapę, aby sprawdzić dostępność oferty. Możesz też wybrać zwykły cel korytarza.
 
 ---
 
