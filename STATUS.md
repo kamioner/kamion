@@ -1948,3 +1948,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe GIS 77/77 w 73,89 s. WYNIKI.md zawiera listy node ID, JUnit, logi, obejrzane PNG i wyniki pomiaru syntetycznego. Brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git diff e02541328..codex-b202-s25 -- .github/workflows/ci.yml docs/owner/BACKLOG-S21.md STATUS.md` i weryfikacja dwóch kroków zadania GIS na pierwszym przebiegu CI po integracji.
+
+## codex-b212-s25 · rozpoznanie
+
+- Plan fali 26 i raport planisty zawierają długości i szwy, a HANDOVER potwierdza integrację planu. W kodzie działa prefetch narożny z jednym slotem. Brakuje śladu nominalnego i próby opóźnienia dla obu jezdni.
+- Następny krok. `git show HEAD:game/Assets/_Project/World/Runtime/Streaming/StreamingPolicy.cs` i przygotowanie próby offline na kopii danych planu.
