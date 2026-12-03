@@ -1928,3 +1928,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono B-198, rundę 9, zasady, ADR 0209 i 0230 oraz raport licencji i HANDOVER. Rejestr licencji jest gotowy, a `wave_inputs.regional_inputs` nadal bierze metadane z ostatniego manifestu.
 - Następny krok `git diff -- tests/gis/test_wave_offline.py` — dodać przypadek dwóch manifestów i odtworzyć usterkę offline.
+- Krok 2. Próba PRZED: 8/8 przypadków regresji potwierdziło brak odrzucenia konfliktu. Log `artifacts/codex-b198-s25/pytest-before.log`.
+- Następny krok `git diff -- tools/worldgen/wave_inputs.py` — porównać metadane źródeł przed zapisem indeksów.
