@@ -1788,3 +1788,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono zwężenie otworów na sześciu tarczach aktualnego FBX. Próbne ograniczenie decymacji chroni wierzchołki ścian otworów na podstawie współrzędnych użytych przez generator.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b066b-discs-s25/export-probe.py -- --no-renders --out artifacts/codex-b066b-discs-s25/candidate` i walidacja FBX.
+
+- Rozszerzono walidator o próbki prześwitu w dziesięciu otworach i mostków stalowych na każdym kole. Dotychczasowy eksport wykazał 6 błędów; wszystkie mostki obecne. Pierwszą próbę zapisu przerwała różnica liter dysków ścieżki worktree i ścieżki docelowej.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py -- --manifest artifacts/codex-b066b-discs-s25/candidate/trailer_manifest.json` po eksporcie przez fizyczną ścieżkę worktree na D:.

@@ -5,29 +5,59 @@ exterior validator, tools/blender/truck/exterior/check_export.py).
         [--manifest art-source/truck/trailer/export/trailer_manifest.json]
 
 Per LOD: file exists; every manifest object is present (FBX round trip) with the same triangle count and material
-slots; triangle budget (LOD0 <= 60k, LOD1 <= 25k, LOD2 <= 8k); every mesh with a baked slot has the 'Atlas' UV and the
+slots; triangle budget (LOD0 <= 90k, LOD1 <= 25k, LOD2 <= 8k); every mesh with a baked slot has the 'Atlas' UV and the
 'Data' UV (light groups); pivots read from the RAW FBX node transforms (Unity = raw with X negated, relative to the
 root; 1 mm); flat hierarchy; wheel pivots on the physics axle lines (positionZ, trackWidth / 2, tyre radius) and leg
-pivots on the physics landing-gear line. Textures: every path exists, power-of-two square, size as in the manifest.
+pivots on the physics landing-gear line; all LOD2 wheel-disc hand holes remain open. Textures: every path exists,
+power-of-two square, size as in the manifest.
 physics_crosscheck: every row must match except the rows listed in ALLOWED_MISMATCH (documented, owner decision).
 Exit code 1 on any failure.
 """
 import json
+import math
 import os
 import sys
 
 import bpy
+from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "exterior")))
 from check_export import raw_fbx_globals  # noqa: E402  (raw FBX transform parser of the TRAKT validator)
 sys.path.insert(0, HERE)
 import uv_wheel_audit as U  # noqa: E402  (UV rasteriser + red threshold, review s23 P1)
+from trailer_build import HAND_HOLES, HAND_HOLE_RADIUS  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 TRI_LIMIT = {"LOD0": 90000, "LOD1": 25000, "LOD2": 8000}       # = trailer_export.TRI_LIMIT
 BAKED_MATS = ("MI_Trl_Paint", "MI_Trl_Curtain", "MI_Trl_Trim", "MI_Trl_Metal", "MI_Trl_Lights")
 ALLOWED_MISMATCH = ("tyre radius: mesh free", "cargo front z", "cargo height", "combination length")
+
+
+def wheel_disc_rules(wheel, errors, notes):
+    wheel_to_local = wheel.matrix_world.inverted()
+    centre = wheel.matrix_world.translation
+    side = math.copysign(1, centre.x)
+    inward = wheel_to_local.to_3x3() @ Vector((-side, 0, 0))
+
+    def blocked(y, z):
+        # Cast only through the presswork, stopping before the inboard part of the assembly.
+        start = wheel_to_local @ (centre + Vector((side * 0.30, y, z)))
+        return wheel.ray_cast(start, inward, distance=0.24)[0]
+
+    offsets = [(0.0, 0.0)]
+    for angle in (math.tau * i / 12 for i in range(12)):
+        radius = HAND_HOLE_RADIUS * 0.77  # Inside the decagonal punch, with room for tessellation.
+        offsets.append((radius * math.cos(angle), radius * math.sin(angle)))
+    occluded = [i + 1 for i, (y, z) in enumerate(HAND_HOLES)
+                if any(blocked(y + dy, z + dz) for dy, dz in offsets)]
+    # A missing disc would also pass the hole rays. Check the steel between adjacent apertures.
+    bridges = sum(blocked((y0 + y1) / 2, (z0 + z1) / 2)
+                  for (y0, z0), (y1, z1) in zip(HAND_HOLES, HAND_HOLES[1:] + HAND_HOLES[:1]))
+    if occluded or bridges != len(HAND_HOLES):
+        errors.append(f"{wheel.name}: obstructed disc holes {occluded}, bridges {bridges}/{len(HAND_HOLES)}")
+    notes.append(f"{wheel.name}: open disc holes {len(HAND_HOLES) - len(occluded)}/{len(HAND_HOLES)}, "
+                 f"bridges {bridges}/{len(HAND_HOLES)}")
 
 
 def wheel_uv_rules(lod, objs, m, errors, notes, res=1024):
@@ -129,6 +159,8 @@ def main():
                 ax = axles[int(role[6]) - 1]
                 if abs(u[2] - ax) > 1e-3 or abs(abs(u[0]) - half) > 1e-3 or abs(u[1] - 0.515) > 1e-3:
                     errors.append(f"{lod}: {name} pivot {u} not on axle {role[6]} (z {ax}, x +-{half}, y 0.515)")
+                if lod == "LOD2":
+                    wheel_disc_rules(o, errors, notes)
             if role.startswith("LEG_"):
                 if abs(u[2] - lg["positionZ"]) > 1e-3 or abs(abs(u[0]) - lg["halfTrack"]) > 1e-3 or \
                         abs(u[1] - lg["raisedFootY"]) > 1e-3:
