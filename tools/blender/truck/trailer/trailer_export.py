@@ -51,7 +51,8 @@ PACK_MARGIN_PX = 4      # s23 trailer-rims: island margin in texels of the High 
 ATLAS_RES = {"Paint": 2048, "Curtain": 4096, "Trim": 4096, "Metal": 2048, "Lights": 1024}   # High tier
 TIERS = {"High": 1, "Medium": 2, "Low": 4}
 TRI_LIMIT = {0: 90000, 1: 25000, 2: 8000}
-TRI_TARGET = {0: 89000, 1: 24500, 2: 7850}
+LOW_DISC_TARGET = 320
+TRI_TARGET = {0: 89000, 1: 24500, 2: 7910}  # 60 triangles from the LOD2 reserve for the six discs.
 MAT_SLOT = {"trl_paint": "Paint",
             "curtain_pvc": "Curtain", "roof_tarp": "Curtain", "strap": "Curtain",
             "galv": "Metal", "alu_extr": "Metal", "steel_wheel": "Metal", "steel": "Metal", "satin_alu": "Metal",
@@ -782,15 +783,68 @@ def collision(master, coll):
             "COL_RearGuard": A.kdop_hull(rear, "COL_RearGuard", coll)}
 
 
+def simplify_low_discs(pieces):
+    """Build the Low disc once from the same left-wheel master used for baking."""
+    discs = [o for o in pieces if o.name.startswith("wheel_") and o.name.endswith("_disc__L2")]
+    master = next(o for o in discs if uv_master(o))
+    before = tris_of(master)
+    # The inboard sheet is behind the rim barrel, hub and axle. Spend its triangles on the visible
+    # pressed face and the punched walls. Keep all existing Atlas charts as simplification boundaries.
+    bm = bmesh.new()
+    bm.from_mesh(master.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.x > 0.4], context="FACES")
+    bm.to_mesh(master.data)
+    bm.free()
+    planar = master.modifiers.new("Simplify presswork", "DECIMATE")
+    planar.decimate_type = "DISSOLVE"
+    planar.angle_limit = math.radians(40)
+    planar.delimit = {"UV"}
+    A.apply_modifiers([master])
+
+    radius_squared = (T.HAND_HOLE_RADIUS + 1e-5) ** 2  # Boolean intersection tolerance in metres.
+    walls, sheet = [], []
+    for vertex in master.data.vertices:
+        y, z = vertex.co.y - master["axle_y"], vertex.co.z - T.WC
+        on_hole = any((y - dy) ** 2 + (z - dz) ** 2 <= radius_squared for dy, dz in T.HAND_HOLES)
+        (walls if on_hole else sheet).append(vertex.index)
+    group = master.vertex_groups.new(name="hand_hole_walls")
+    group.add(walls, 0.0, "REPLACE")
+    group.add(sheet, 1.0, "REPLACE")
+    modifier = master.modifiers.new("Protect hand holes", "DECIMATE")
+    modifier.ratio = min(1.0, LOW_DISC_TARGET / tris_of(master))
+    modifier.use_collapse_triangulate = True
+    modifier.vertex_group = group.name
+    modifier.vertex_group_factor = 1.0
+    A.apply_modifiers([master])
+    group = master.vertex_groups.get("hand_hole_walls")
+    if group is not None:
+        master.vertex_groups.remove(group)
+    master.data.set_sharp_from_angle(angle=math.radians(42))
+    print(f"  {master.name}: {before} -> {tris_of(master)} tris, copied to all six wheels")
+
+    for disc in discs:
+        if disc == master:
+            continue
+        old = disc.data
+        disc.data = master.data.copy()
+        disc.data.transform(Matrix.Translation(V((0, disc["axle_y"] - master["axle_y"], 0))))
+        if disc["part"].endswith("R"):
+            disc.data.transform(Matrix.Scale(-1.0, 4, V((1, 0, 0))))
+            disc.data.flip_normals()
+        bpy.data.meshes.remove(old)
+    return tuple(disc.name for disc in discs)
+
+
 def export_lod(lod, master, a, manifest, coll):
     t0 = time.time()
     pieces = lod_pieces(master, lod, coll)
     raw = sum(tris_of(o) for o in pieces)
+    fixed_discs = simplify_low_discs(pieces) if lod == 2 else ()
     k = 0.0
-    if raw > TRI_TARGET[lod]:
+    if sum(tris_of(o) for o in pieces) > TRI_TARGET[lod]:
         k = A.decimate_pieces(pieces, TRI_TARGET[lod], floor_tris={0: 60, 1: 24, 2: 8}[lod],
                               lights_min={0: 0.9, 1: 0.5, 2: 0.2}[lod], keep_wheel_centres=lod >= 2,
-                              keep=REGS_KEEP)
+                              keep=REGS_KEEP + fixed_discs)
     print(f"  LOD{lod}: lens uv1 re-packed on {A.refit_lens_uv1(pieces)} loops (ADR 0181 r2)")
     fr = frames()
     parts = join_parts(pieces)
