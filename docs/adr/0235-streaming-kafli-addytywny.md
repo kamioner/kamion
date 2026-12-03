@@ -136,3 +136,10 @@ field, a scena zawiera też słońce, wolumen, kamerę, ciężarówkę i bootstr
   aby po wznowieniu nie zapisywać serii tych samych nazw plików. Zwykła gra zachowuje dotychczasowe ustawienie fokusu.
 - To uszczelnienie harmonogramu, **nie potwierdzenie przyczyny pauz 21/2/166 s**; load dk65-10 był gotowy
   wcześniej (267 + 183 ms). Dowody, testy i ograniczenia: [raport stream-hitch-cli](../reports/stream-hitch-cli.md).
+
+## Wyjście z sesji podczas ładowania (B-175)
+
+- Powrót do Boot najpierw zatrzymuje decyzje streamera i odłącza adopcję kafli od trwających żądań. Zniszczenie komponentu uruchamia to samo zamknięcie.
+- Żądanie zwalnia blokadę aktywacji i przechwytuje konkretny uchwyt sceny. Nazwa sceny jest zarezerwowana do końca wyładowania, ponieważ zdarzenie `sceneLoaded` nie niesie uchwytu operacji. Po wyjściu nowa sesja może ponowić próbę tej samej sceny po zwolnieniu rezerwacji.
+- Dzierżawa z ADR 0273 należy do żądania od przyjęcia operacji aż do końca wyładowania lub potwierdzenia, że scena już zniknęła. Zakończenie wczytania bez sceny również rozlicza dzierżawę.
+- `dotnet run --project tools/streaming-runner -c Release` sprawdza zamknięcie przed i po dopuszczeniu aktywacji, spóźnione zdarzenie oraz usunięcie sceny przez przejście Single. Kolejność zdarzeń w playerze Win64 pozostaje do odbioru z `-stream 1`.

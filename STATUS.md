@@ -1903,3 +1903,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Żądanie addytywne ma własny cykl życia oraz rezerwację nazwy do końca wyładowania. Powrót do menu zamyka adopcję kafli i odblokowuje aktywację. Zwrot dzierżawy czeka na zakończenie wyładowania przechwyconej sceny.
 - Następny krok. `dotnet run --project tools/streaming-runner -c Release` po dodaniu atrap sceny, operacji i dzierżawy.
+
+## codex-b175-s25 · próby .NET
+
+- Runner kompiluje produkcyjny cykl życia i adapter sceny z atrapami Unity. 6/6 PASS, w obu wariantach wyjścia przyznanie aktywacji 1, wyładowanie 1, zwrot dzierżawy 1 i adopcje 0. W scenariuszu spóźnionego callbacku nowa sesja przyjęła wyłącznie swój uchwyt.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
