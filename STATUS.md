@@ -1833,3 +1833,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport B-100b wykazał dwa odchylenia geometrii KRTG C. Raport fali 20 wskazuje, że próba z `PYTHONHASHSEED=0` przechodziła. HANDOVER potwierdza włączenie obsługi v3 i oczekiwanie na redo #12.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/worldgen/navgraph/tests/test_route_graph.py -k test_region_file_is_reproducible` w oddzielnych procesach z różnymi `PYTHONHASHSEED`.
+
+## codex-b140-s25 · porównanie przypiętych eksportów
+
+- Na kopii wejść trzy niezależne eksporty (ziarna 0–2) są identyczne. KRTG v2 56 358 → 56 366 B. Zmieniają się tylko punkty dwóch osi Bitwy Białostockiej. C ma 0 sekwencji via-way i zgodnie z ADR 0150 pozostaje w v2.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b140-s25/sprawdz-krtg.py export artifacts/codex-b140-s25 --omit-override ec-west-carriageway-ortho --omit-override ec-east-carriageway-ortho`. Porównać bajty kontroli z plikiem z repo.
