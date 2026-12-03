@@ -26,7 +26,7 @@ Baza audytu `d58acb6d8`. Zakres to pierwsza sesja w paczce Windows #12. Kolejno�
 
 | # | ID | Zadanie offline i kryterium odbioru |
 | ---: | --- | --- |
-| 1 | B-214 | Przygotować arkusz czysty profil Windows / profil po #11, z tabelą pierwszeństwa flag, ustawień i wartości domyślnych. Trzy przypadki wejściowe mają dać jednoznaczne oczekiwania bez kasowania danych testera. |
+| 1 | B-214 | Odbiór offline w [arkuszu profili Windows](ODBIOR-12-PROFILE.md). Tabela pierwszeństwa i trzy przypadki obejmują czysty profil, profil po #11 oraz ten sam profil z flagami. Odbiór w playerze #12 pozostaje `UNVERIFIED`. |
 | 2 | B-215 | Przygotować kopię skrótu i lokalny atrapowy EXE. Sprawdzić ścieżkę ze spacjami i polskimi znakami, obcy cwd, brak EXE i natychmiastowy błąd; zapisać stdout, kod i to, co może zauważyć tester. |
 | 3 | B-218 | Przygotować krótki samouczek tekstowy: rozpoznaj postojowy, zwolnij, rusz, skręć, zatrzymaj i zabezpiecz zestaw. Dla każdego kroku zapisać wskazanie zwrotne i warunek zaliczenia na klawiaturze i padzie. |
 | 4 | B-220 | Zestawić 68/81 z kandydatami przewozów, wymaganymi scenami, konfiguracją zestawu i statusem zgody. Dla paczki bez zatwierdzonej oferty przygotować odbiór zwykłego celu korytarza z jasną informacją dla testera. |
@@ -626,7 +626,7 @@ Ustalenia źródłowe i luki odbiorowe. Skutki w rzeczywistym playerze #12 mają
 
 | ID | Obszar | Brak | Podstawa | P | T |
 | --- | --- | --- | --- | --- | --- |
-| B-214 | pierwszy start / profil | Rozpakowanie nowego ZIP-u nie tworzy czystego profilu. Odbiór #12 nie wymaga osobnego ID profilu ani stanu początkowego; zachowane preferencje mogą przysłonić domyślną jakość, sterowanie, GPS i naczepę. | ODBIOR-12 §1–2, JAK-GRAC-PC §5.1, `StartMenuOptions` | P1* | S |
+| B-214 | pierwszy start / profil | Kolejne ZIP-y używają ustawień tego samego konta Windows. [Arkusz odbioru](ODBIOR-12-PROFILE.md) podaje stan początkowy, oczekiwane ustawienia, kolejność źródeł i sposób odtworzenia trzech prób na kontach testowych. Kod porównany offline, wykonanie w playerze #12 `UNVERIFIED`. | ODBIOR-12 kroki 1–2, JAK-GRAC-PC §5.1, `GameBootstrap`, `StartMenuOptions` | P1* | S |
 | B-215 | start z ZIP / błąd przed Boot | Skrót okienkowy uruchamia proces przez `start`; dotychczasowe próby ZIP sprawdzają treść skrótu i zgodność scen. Brak dowodu jak dwuklik sygnalizuje brak pliku playera lub jego wczesny niezerowy kod. | `postbuild-windows.py` `launcher_text`, `test_package_windows.py`, `codex-pack12-s25/WYNIKI.md` | P1* | S |
 | B-216 | menu / powrót między grupami | Przy zmianie grupy `StepRegionGroup` zawsze ustawia pierwszy wpis. Ostatni faktycznie wybrany start jest używany przy inicjalizacji, ale przełączenie grup tam i z powrotem nie zachowuje wskazania per grupa. | `BootMenu.StepRegionGroup/InitialRegionIndex`, `StartMenuFlowTests` | P2* | S |
 | B-217 | menu / wybór dostępnego startu | Wskaźnik wyboru w Boot obejmuje wpisy wyłączone, a komunikat rozróżnia niedostępność od odcinka przejazdowego. Odbiór #12 nie podaje, ile kroków z domyślnego fokusu wymaga odnalezienie startu danej grupy w obu wariantach. | `BootMenu.StepRegion/RefreshRegion`, `region_catalog.json`, ODBIOR-12 §2 | P2* | S |
