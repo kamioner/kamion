@@ -1719,6 +1719,35 @@ def ground_masks(src, origin, hf, dist_road, forests, cleared=(), report=None):
     return C.astype(np.float32)
 
 
+def authored_meadow(col, hf, origin, overrides, hard_mask):
+    """Feather the mown sward into the existing terrain masks using world-space stations."""
+    for item in overrides:
+        if item.get("kind") != "mown_meadow":
+            continue
+        ring = shapely.geometry.Polygon(np.asarray(item["polygon_epsg2180"], float))
+        feather = float(item["feather_m"])
+        if not ring.is_valid or ring.is_empty or not np.isfinite(feather) or feather <= 0:
+            raise ValueError(f"{item['id']}: invalid mown meadow or feather")
+        e = origin[0] + hf.x0 + np.arange(hf.z.shape[1])
+        n = origin[1] + hf.y1 - np.arange(hf.z.shape[0])
+        west, south, east, north = ring.bounds
+        cols = np.flatnonzero((e >= west) & (e <= east))
+        rows = np.flatnonzero((n >= south) & (n <= north))
+        if not len(rows) or not len(cols):
+            continue
+        window = np.ix_(rows, cols)
+        x, y = np.meshgrid(e[cols], n[rows])
+        inside = shapely.contains_xy(ring, x, y) & ~hard_mask[window]
+        dist = shapely.distance(shapely.points(x[inside], y[inside]), ring.boundary)
+        weight = np.clip(dist / feather, 0., 1.)
+        weight = weight * weight * (3. - 2. * weight)
+        # WORKING_VALUE, K64-015: muted dry sward with wide gentle variations.
+        patch = metric_patch_field(e[cols], n[rows], 23., 1055)[inside]
+        ij = rows[np.nonzero(inside)[0]], cols[np.nonzero(inside)[1]]
+        col[ij + (2,)] += weight * (0.32 + 0.16 * patch - col[ij + (2,)])
+        col[ij + (3,)] *= 1. - weight
+
+
 def authored_bare_ground(col, hf, origin, overrides, hard_mask):
     """Colour opted-in planting islands as bare soil without adding hard geometry.
 

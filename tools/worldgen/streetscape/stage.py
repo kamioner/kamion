@@ -180,6 +180,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     wall_ids = {int(i) for o in cuttings for i in o.get("retaining_osm_ways", [])}
     path_ids = {i for o in cuttings for i in o.get("paved_sources", [])}
     pz = PV.paved_heights(hf, road_z, rmask, None if path_ids else pmask, overrides)
+    PV.match_paving_tile_edges(pz, hf, paved, rmask)
     path_grades = CT.path_grades(hf, paved, path_ids, pz)
     if path_ids:
         pz = np.where(pmask, pz, np.nan)
@@ -516,6 +517,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     col = PLT.lawn_mask(col, plots["lawns"], hf, PV.rasterize_polys)     # no grit strip around the lawns (ADR 0114)
     col = CS.ground_colour(col, site_mask, hf, sites, PV.rasterize_polys)   # ADR 0214: sand on construction sites
     col = VG.authored_bare_ground(col, hf, origin, overrides, mask | bmask)
+    VG.authored_meadow(col, hf, origin, overrides, mask | bmask | deck_mask | site_mask | wkeep)
     barn_cards = []
     if rural_walls:
         from . import barn_yards as BY

@@ -1453,3 +1453,5 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b055-krywlany-s25 — audyt wejścia
 - ADR 0202 wdrożył 27 L, geometrię farby, przypisanie zielonego płotu i sprawdził NMT 2025. W aktualnych źródłach brak dedykowanych hangarów i korekty wyglądu łąki przy pasie.
 - Następny krok: `Get-Content research/krywlany-airfield-s21/README.md; rg -n 'industrial_facade|building_override|paved_area' Data/Regions/bialystok-dojlidy/overrides.yaml`
+- Implementacja WIP: wspólny materiał i UV pasa, styk na surowym NMT, wspólna maska łąki, trzy korekty brył hangarów i dwa kadry. Obejrzano ortofoto i zdjęcia K64.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dojind_0196.py`

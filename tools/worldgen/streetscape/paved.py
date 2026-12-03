@@ -95,6 +95,9 @@ def collect(src, origin, overrides, docks, roads_poly, buildings_poly, report, t
     # An explicit authored opt-in: park paths and plazas meet lawn without
     # the concrete restraint and deep yard flange. Existing surfaces are unchanged.
     flush_ids = {o["id"] for o in overrides if o.get("kind") == "paved_area" and o.get("park_flush") is True}
+    tile_edges = {o["id"]: o["tile_edge"] for o in overrides if o.get("kind") == "paved_area" and "tile_edge" in o}
+    if any(edge not in ("east", "west") for edge in tile_edges.values()):
+        raise ValueError("paved_area tile_edge must be east or west")
     authored_hole_footprints = {}
     for o in overrides:
         if o.get("kind") != "paved_area":
@@ -187,6 +190,8 @@ def collect(src, origin, overrides, docks, roads_poly, buildings_poly, report, t
                 item["park_flush"] = True
             if srcname == "authored_override" and cid in uv_frames:
                 item["uv_frame"] = uv_frames[cid]
+            if srcname == "authored_override" and cid in tile_edges:
+                item["tile_edge"] = tile_edges[cid]
             out.append(item)
             kept += p.area
         if kept:
@@ -284,6 +289,24 @@ def paved_heights(hf, road_z, road_mask, pmask, overrides=()):
     z = sm + delta[jj, ii] * w
     z = feather_grades(z, hf, overrides, road_mask, paving=True)
     return z if pmask is None else np.where(pmask, z, np.nan)
+
+
+def match_paving_tile_edges(z, hf, paved, road_mask):
+    """Fade onto shared NMT nodes at an authored east/west paving join.
+
+    Independently smoothed half-tiles have different boundary heights. Both
+    owners use the same raw border samples, with 8 m of transition (WORKING_VALUE).
+    """
+    for edge in ("west", "east"):
+        polys = [item["poly"] for item in paved if item.get("tile_edge") == edge]
+        if not polys:
+            continue
+        columns = slice(0, 9) if edge == "west" else slice(-9, None)
+        weight = np.linspace(1., 0., 9) if edge == "west" else np.linspace(0., 1., 9)
+        mask = rasterize_polys(polys, hf)[:, columns] & ~road_mask[:, columns]
+        use = mask & np.isfinite(z[:, columns]) & (weight > 0)
+        delta = np.where(use, hf.z[:, columns] - z[:, columns], 0.)
+        z[:, columns] += delta * weight
 
 
 def conform_park_flush(zc, pz, flush_mask, hard_mask, blend_m=3.0, under_m=0.03):
@@ -711,6 +734,10 @@ def _edges(buf, item, zgrid, hf, roads_poly=None, zf=None, ground=None, occupied
         # segregated path: one flush edging between them is laid by cycleways.paint)
         if item.get("skip_edge") is not None:
             skip |= shapely.distance(shapely.points(0.5 * (P[1:] + P[:-1])), item["skip_edge"]) < 0.3
+        if edge := item.get("tile_edge"):
+            border = hf.x0 if edge == "west" else hf.x0 + hf.z.shape[1] - 1
+            at_border = np.isclose(P[:, 0], border, rtol=0., atol=0.005)
+            skip |= at_border[:-1] & at_border[1:]
         # ADR 0221: the 2 m samples are needed only where the ground bends; on a straight edge over smoothed ground
         # they were 6 triangles every 2 m for nothing (77 k triangles in one view of region C)
         keep = _edge_keep(P, Z, skip, nout)

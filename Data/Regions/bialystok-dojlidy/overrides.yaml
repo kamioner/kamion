@@ -165,17 +165,25 @@ overrides:
   # ---------------------------------------------------------------- Krywlany aerodrome (P11-056, orthophoto)
   - id: krywlany-runway-09r-27l
     kind: paved_area
-    material: path_asphalt
+    material: runway_asphalt
+    tile_edge: west
+    uv_frame: {origin_epsg2180: [779019.0, 589862.0], angle_deg: 1.512}
     polygon_epsg2180: [[779019.0, 589877.4], [779846.0, 589899.5], [779880.0, 589923.5], [779937.5, 589924.5],
                        [779938.5, 589870.8], [779019.0, 589846.6]]
     reason: >-
       Asphalt runway 09R/27L (OSM way 958211700: 1350 m, asphalt) with the turn pad at its 27 end. Outline from the
       2024 orthophoto: edge lines at N -202.5 / -231.5 (local) at E -1024 and N -178 / -207.5 at E -105, asphalt
-      0.5 m outside the lines = 30 m wide; pad corner E -163 N -155.5. +-0.5 m. path_asphalt = the plain asphalt
-      set that the rules lay no parking bays or truck stands on. Runway paint (edge lines, threshold, arrows) is
-      not drawn (open).
+      0.5 m outside the lines = 30 m wide; pad corner E -163 N -155.5. +-0.5 m. B-055: K64-002–004 show light
+      homogeneous asphalt. Share the runway material, UV frame and NMT border with bialystok-krywlany.
     confidence: high
-    verify: runway markings
+    verify: High clear and overcast after import
+  - id: krywlany-runway-meadow
+    kind: mown_meadow
+    # Same full ring in bialystok-krywlany. Estimated extent of maintained sward from K64-015, ±10 m.
+    polygon_epsg2180: [[778535.0, 589763.0], [779970.0, 589801.0], [779971.0, 589978.0], [778535.0, 589940.0]]
+    feather_m: 22.0
+    confidence: medium
+    verify: High clear and overcast after import
   - id: krywlany-open-meadow
     kind: open_ground
     polygons_en:

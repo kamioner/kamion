@@ -10,3 +10,43 @@ overrides:
       dla kafli miejskich Bialegostoku.
     confidence: high
     verify: none
+  - id: krywlany-runway-09r-27l-west
+    kind: paved_area
+    material: runway_asphalt
+    tile_edge: east
+    uv_frame: {origin_epsg2180: [779019.0, 589862.0], angle_deg: 1.512}
+    # BDOT10k OT_PTPL_A (asphalt, runway with TWY A). Use the shared Dojlidy edge from ortho.
+    polygon_epsg2180: [[779019.0, 589846.6], [778587.59, 589835.24], [778586.09, 589887.43], [778584.42, 589900.99],
+                       [778582.28, 589916.51], [778580.45, 589926.39], [778579.43, 589930.02], [778577.97, 589933.35],
+                       [778573.57, 589941.41], [778561.65, 589961.98], [778558.61, 589966.88], [778520.66, 590018.45],
+                       [778532.61, 590027.25], [778594.43, 589943.88], [778596.3, 589941.06], [778597.91, 589937.63],
+                       [778599.19, 589933.71], [778599.89, 589930.21], [778600.62, 589916.69], [778601.85, 589901.13],
+                       [778602.97, 589890.37], [778608.95, 589868.37], [778612.06, 589865.99], [779019.0, 589877.4]]
+    reason: K64-002–004 and K64-009 (ortho 2025). The runway and taxiway A share light asphalt with no visible patches.
+    confidence: high
+    verify: High clear and overcast after import
+  - id: krywlany-runway-meadow
+    kind: mown_meadow
+    # Same full ring in bialystok-dojlidy. Estimated extent of maintained sward from K64-015, ±10 m.
+    polygon_epsg2180: [[778535.0, 589763.0], [779970.0, 589801.0], [779971.0, 589978.0], [778535.0, 589940.0]]
+    feather_m: 22.0
+    confidence: medium
+    verify: High clear and overcast after import
+  - id: krywlany-old-hangar
+    target: {building: "bdot:2BE4B431-8482-1BF0-E053-CC2BA8C0D140"}
+    set: {typology: hall, roof_shape: gable, roof_material: roof_membrane, wall_material: wood_planks_graphite}
+    reason: K64-026, K64-063–078 and LoD2 (4.49 m eave, 8.27 m ridge). Use the existing BDOT main volume.
+    confidence: high
+    verify: owner photograph of the road-facing wall
+  - id: krywlany-old-hangar-wing
+    target: {building: "bdot:2BE4B431-8481-1BF0-E053-CC2BA8C0D140"}
+    set: {typology: hall, roof_shape: mono, roof_material: roof_membrane, wall_material: wood_planks_graphite}
+    reason: K64-026 and LoD2 (3.35 m eave, 4.92 m roof). The lean-to adjoins the main hangar to the west.
+    confidence: medium
+    verify: owner photograph of the west wing
+  - id: krywlany-aeroclub-hangar
+    target: {building: "bdot:2BE4B431-A499-1BF0-E053-CC2BA8C0D140"}
+    set: {typology: hall, roof_shape: flat, height_m: 8.8, wall_material: plaster_peach}
+    reason: K64-027 (NMPT p95 and archive ground view). Single BDOT volume and existing muted plaster approximate the facade.
+    confidence: medium
+    verify: current facade colours and opening layout are UNVERIFIED
