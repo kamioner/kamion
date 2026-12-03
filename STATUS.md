@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `0d7d0e871`. HANDOVER i raporty potwierdzają przyrostowe oferty, a bieżący `CycleTrip` nadal przechodzi z brakującego ID aktywnego przewozu na pierwszy zwykły cel. ADR 0150, ADR 0302 i projekt ADR zleceń opisują istniejące działania mapy.
 - Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj` jako baza, potem próby modelu wyboru przewozu i powiązanie z istniejącymi przyciskami.
+
+## codex-b155-s25 · model i mapa
+
+- Stan bazowy runnera .NET: 144/144. Mapa pokazuje aktywny przewóz niezależnie od listy ofert. Zmiana celu wymaga podglądu i potwierdzenia, a jawne czyszczenie korzysta z istniejącego GPS.
+- Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj`, potem cztery bramki GIS przez `wgpy.cmd` i porównanie offline przed/po.

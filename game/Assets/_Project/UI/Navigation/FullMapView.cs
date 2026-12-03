@@ -61,6 +61,7 @@ namespace Game.UI.Navigation
         Text m_TripLabel;
         Text m_PrimaryLabel, m_SecondaryLabel;
         System.Action m_PrimaryAction, m_SecondaryAction;
+        readonly TripSelection m_TripSelection = new TripSelection();
 
         readonly TextBuffer m_B = new TextBuffer(48);
         int[] m_RoadOrder;
@@ -150,6 +151,7 @@ namespace Game.UI.Navigation
             if (m_Nav == null || !m_Nav.Ready) return;
             s_Open = this;
             SetVisible(true);
+            m_TripSelection.Reset();
             m_Nav.RefreshTripChoices?.Invoke();
             if (!m_Paused)
             {
@@ -273,6 +275,7 @@ namespace Game.UI.Navigation
         public void TapAt(Vector2 design)
         {
             Vector2 w = Xf().ToWorld(design);
+            m_TripSelection.Reset();
             m_Nav.SetPin(w);   // failure shows the "too far from a road" message
             m_StateKey = int.MinValue;
             m_Dirty = true;
@@ -285,21 +288,24 @@ namespace Game.UI.Navigation
             m_Dirty = true;
         }
 
-        /// <summary>ADR 0302: next destination of the multi-tile trip (the corridor trips, then none).</summary>
+        /// <summary>ADR 0302: cycle destinations, previewing a replacement while cargo is active.</summary>
         public void CycleTrip()
         {
-            var ids = m_Nav.TripIds;
-            if (ids == null || ids.Length == 0 || m_Nav.RequestTrip == null) return;
-            int cur = m_Nav.Trip != null ? System.Array.IndexOf(ids, m_Nav.Trip.Id) : ids.Length;
-            int next = (cur + 1) % (ids.Length + 1);
-            m_Nav.RequestTrip(next < ids.Length ? ids[next] : null);
+            m_TripSelection.Cycle(m_Nav.Trip, m_Nav.TripIds, m_Nav.RequestTrip);
+            m_StateKey = int.MinValue;
+            m_Dirty = true;
+        }
+
+        void ConfirmTripReplacement()
+        {
+            m_TripSelection.Confirm(m_Nav.Trip, m_Nav.TripIds, m_Nav.RequestTrip);
             m_StateKey = int.MinValue;
             m_Dirty = true;
         }
 
         public void ClearRoute()
         {
-            m_Nav.ClearRoute();
+            m_TripSelection.Clear(m_Nav.ClearRoute);
             m_StateKey = int.MinValue;
             m_Dirty = true;
         }
@@ -336,7 +342,8 @@ namespace Game.UI.Navigation
             k |= m_Nav.Path != null && m_Nav.Path.HasRoute ? 2 : 0;
             k |= (int)m_Nav.LastStatus << 2;
             return k ^ (m_Nav.Path != null ? m_Nav.Path.Version << 8 : 0) ^ (m_Nav.Pin.GetHashCode() << 3) ^
-                (m_Nav.TripNotice?.GetHashCode() ?? 0);
+                (m_Nav.TripNotice?.GetHashCode() ?? 0) ^ (m_Nav.Trip?.GetHashCode() ?? 0) ^
+                (m_Nav.TripIds?.GetHashCode() ?? 0);
         }
 
         /// <summary>Bottom panel text and buttons for the current state; panel width fits the safe area.</summary>
@@ -394,11 +401,30 @@ namespace Game.UI.Navigation
                 pl = NavText.PlanRoute; m_PrimaryAction = PlanRoute;
                 sl = NavText.ClearPin; m_SecondaryAction = ClearRoute;
             }
+            var active = m_Nav.Trip;
+            var ids = m_Nav.TripIds;
+            bool cargo = active?.Strict == true;
+            bool canCycle = m_Nav.RequestTrip != null && m_TripSelection.CanCycle(active, ids);
+            int proposal = m_TripSelection.ProposalIndex(active, ids);
+            if (cargo)
+            {
+                title = NavText.ActiveCargo + ": " + NavLayout.Abbreviate(active.Label);
+                sl = NavText.ClearRoute; m_SecondaryAction = ClearRoute;
+                if (proposal >= 0 && canCycle)
+                {
+                    pl = NavText.ConfirmTripReplacement;
+                    m_PrimaryAction = ConfirmTripReplacement;
+                }
+            }
             m_Title.text = title; m_Sub.text = sub;
-            bool trips = m_Nav.TripIds != null && m_Nav.TripIds.Length > 0 && m_Nav.RequestTrip != null;
-            m_Trip.gameObject.SetActive(trips);
-            if (trips) m_TripLabel.text = m_Nav.TripChoicesPlanning ? NavText.CargoOfferSearch :
-                NavText.TripButton + ": " + (m_Nav.Trip != null ? m_Nav.Trip.Label : NavText.TripNone);
+            m_Trip.gameObject.SetActive(canCycle);
+            if (canCycle)
+            {
+                if (proposal >= 0) m_TripLabel.text = NavText.ProposedTrip + ": " + m_Nav.TripLabels[proposal];
+                else if (cargo) m_TripLabel.text = NavText.ChangeTrip;
+                else m_TripLabel.text = m_Nav.TripChoicesPlanning ? NavText.CargoOfferSearch :
+                    NavText.TripButton + ": " + (active?.Label ?? NavText.TripNone);
+            }
             bool two = pw >= 900f;   // buttons beside the text, otherwise the text gets the top row
             SetBtn(m_Primary, m_PrimaryLabel, pl, new Vector2(-Margin - 280f, 22f));
             SetBtn(m_Secondary, m_SecondaryLabel, sl, new Vector2(-Margin - 280f - 16f - 240f, 22f));
