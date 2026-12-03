@@ -1741,3 +1741,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Skorygowano azymut i pochylenie czterech kamer na kotwicach zdjęcie/Blender, z zachowaniem intrinsics i pozycji ENU. Eksport ADR 0246 potwierdza 42 aktualne pozy w obu kopiach.
 - Następny krok: `blender -b --python artifacts/codex-b032-sbs-s25/render.py -- po`.
+
+- Obejrzano 12 zestawień obu pogód. Zapisano adnotacje związane z SHA oraz 6 ocen offline w rejestrze SBS. Tablica 149248 nadal zbyt szeroka w kadrze. D-1 obrócony według ADR 0161 i widoczny, z mniejszym rzutem lica niż na zdjęciu.
+- Następny krok: `Get-Content artifacts/codex-b032-sbs-s25/pytest.log -Tail 30`, następnie przekazać WYNIKI.md i kontrolę High liderowi.
