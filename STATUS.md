@@ -1893,3 +1893,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Macierz awarii i ponowień 0/12 → 12/12. Pełny przebieg na Windows 97/97 dystrybucja, 77/77 GIS. Obejrzano oba obrazy JUnit. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git log --oneline 789089bec^..codex-b171-s25` i odbiór pakera na istniejącym buildzie według `artifacts/codex-b171-s25/WYNIKI.md`.
+
+## codex-b171fix-s25 · odtworzenie P2
+
+- Raporty i HEAD c187e637b potwierdzają otwarte znalezisko. Na Windows 0/2 regresji. Błąd sprzątania zmienia wynik udanej publikacji i przesłania pierwotny błąd po udanym odtworzeniu.
+- Następny krok po rozdzieleniu blokady i kopii. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k "cleanup or rollback or publishers or write_failure"`

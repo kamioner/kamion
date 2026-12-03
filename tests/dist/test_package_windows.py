@@ -257,6 +257,66 @@ def test_cli_reports_publication_io_error(tmp_path, capsys):
     assert list(out.iterdir()) == [collision]
 
 
+@pytest.mark.parametrize("rollback", [False, True], ids=["published", "rolled-back"])
+def test_cleanup_failure_preserves_result_and_allows_retry(tmp_path, monkeypatch, capsys, rollback):
+    build = make_build(tmp_path)
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    assert pw.main(args) == 0
+    before = {path.name: path.read_bytes() for path in out.iterdir()}
+    capsys.readouterr()
+
+    original_extras = pw.extras
+    original_replace = Path.replace
+    original_rmtree = shutil.rmtree
+    manifest_path = out / f"{zname(build)}.json"
+    lock = out / f".{zname(build)}.publish-lock"
+    fail_promotion = rollback
+    blocked_cleanup = []
+
+    def replace(self, destination):
+        nonlocal fail_promotion
+        if destination == manifest_path and fail_promotion:
+            fail_promotion = False
+            raise OSError("injected manifest promotion failure")
+        return original_replace(self, destination)
+
+    def rmtree(path, *args, **kwargs):
+        path = Path(path)
+        if path.parent == out and (path == lock or path.name.startswith(".pack-")) and not blocked_cleanup:
+            blocked_cleanup.append(path)
+            raise PermissionError("injected cleanup failure")
+        return original_rmtree(path, *args, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(pw, "extras", lambda *args: {**original_extras(*args), "README.txt": b"new payload"})
+        patch.setattr(Path, "replace", replace)
+        patch.setattr(shutil, "rmtree", rmtree)
+        result = pw.main(args)
+        messages = capsys.readouterr()
+        after = {name: (out / name).read_bytes() for name in before}
+        assert result == (2 if rollback else 0)
+        assert sum(after[name] != before[name] for name in before) == (0 if rollback else 3)
+        assert "WARNING" in messages.err and "injected cleanup failure" in messages.err
+        if rollback:
+            assert "ERROR:" in messages.err and "injected manifest promotion failure" in messages.err
+        else:
+            assert "ERROR:" not in messages.err
+        assert len(blocked_cleanup) == 1 and blocked_cleanup[0].is_dir()
+        assert not lock.exists()
+        assert pw.main(args) == 0
+
+    assert not lock.exists()
+    assert set(out.iterdir()) == {blocked_cleanup[0], *(out / name for name in before)}
+    zip_path = manifest_path.with_suffix(".zip")
+    digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+    assert zip_path.with_suffix(".zip.sha256").read_text(encoding="ascii") == f"{digest}  {zip_path.name}\n"
+    assert json.loads(manifest_path.read_text(encoding="utf-8"))["zipSha256"] == digest
+    with zipfile.ZipFile(zip_path) as archive:
+        assert archive.testzip() is None
+        assert archive.read(f"{zname(build)}/README.txt") == b"new payload"
+
+
 def test_reproducible(tmp_path):
     b = make_build(tmp_path)
     a, c = tmp_path / "a", tmp_path / "c"
