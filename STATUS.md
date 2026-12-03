@@ -1928,3 +1928,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0291 i HANDOVER potwierdzają wdrożoną kolejność D3D11 → D3D12. W docs/02 nadal przypisano D3D12 do aktualnego stosu i do opisu maszyny deweloperskiej. W planie #12 pomiary porównawcze zaplanowano na D3D11.
 - Następny krok. `rg -n 'WindowsGraphicsApis|D3D12_ARG|D3D12_LAUNCHER' game/Assets/_Project/Editor/Setup/ProjectSetup.cs scripts/postbuild-windows.py`.
+
+## codex-b204-s25 · dokumentacja
+
+- Poprawiono dwa fragmenty docs/02 oraz oba wiersze B-204. Zapisano domyślne D3D11, dwa launchery D3D12 i rozróżnienie archiwum s22 od matrycy #12.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_postbuild_windows.py tests/dist/test_build_hygiene.py`.
