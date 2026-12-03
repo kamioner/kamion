@@ -180,8 +180,12 @@ def mapped_signs(profile, route, ways, signs):
                        osm_za=row["limit_osm"] if after else "", teren="UNVERIFIED")
 
 
-def exported_signs(profile, route, axis):
+def exported_signs(profile, route, axis, boundary):
     """Survey cached sign instances. Distance and facing only identify candidates off the centreline."""
+    expected = {"D-42": next(s["kierunek_trasy"] for s in boundary
+                            if s["osm_node"] == LIPOWA_SIGN and s["dotyczy"] == "tak"),
+                "D-43": next(s["kierunek_trasy"] for s in boundary
+                            if s["osm_node"] == LIPOWA_SIGN and s["dotyczy"] == "przeciwny")}
     near_route = {}
     for row, record in zip(profile, route, strict=True):
         if row["okna"]:
@@ -208,11 +212,14 @@ def exported_signs(profile, route, axis):
                     b = line.interpolate(min(line.length, along + 1))
                     dot = ((b.x - a.x) * face[0] + (b.y - a.y) * face[1]) / a.distance(b)
                     if dot <= -math.sqrt(0.5):  # WORKING_VALUE: candidate faces approaching traffic within 45°.
-                        matches.append((distance, row, along))
+                        matches.append((distance, row, along, dot))
                 if matches:
-                    distance, row, along = min(matches, key=lambda match: match[0])
-                    yield dict(kafel=tile, plik=path.name, kod=item["p"].removeprefix("plate_"),
+                    distance, row, along, dot = min(matches, key=lambda match: match[0])
+                    code = item["p"].removeprefix("plate_")
+                    expected_direction = expected[code] if item["src"].startswith(f"osm:node/{LIPOWA_SIGN}") else "UNVERIFIED"
+                    yield dict(kafel=tile, plik=path.name, kod=code,
                                identyfikator=item["src"], kierunek_trasy=row["kierunek"],
+                               kierunek_wg_wezla=expected_direction, yaw_rad=item["yaw"], iloczyn_skalar=round(dot, 5),
                                osm_way=row["osm_way"], krawedz=row["krawedz"], graf=row["graf_kmh"],
                                zrodlo_grafu=row["graf_zrodlo"], dystans_m=round(distance, 3),
                                stacja_m=round(row["od_m"] + along, 3), os_m=round(station, 3), okna=sites,
@@ -226,7 +233,7 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def plot(out, axis, profile, route, boundary):
+def plot(out, axis, profile, route, boundary, plates):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -265,8 +272,11 @@ def plot(out, axis, profile, route, boundary):
                 sign = next(s for s in boundary if s["osm_node"] == LIPOWA_SIGN and s["kierunek_trasy"] == direction)
                 x = sign["stacja_m"] / 1000
                 panel.axvline(x, color="#444444", linestyle=":")
-                label = "węzeł D-42 (przeciwny)" if sign["dotyczy"] == "przeciwny" else "D-42 z OSM"
-                panel.annotate(label, (x, 30), xytext=(3, 0), textcoords="offset points", fontsize=7)
+                actual = next((p["kod"] for p in plates if p["kierunek_trasy"] == direction
+                               and p["identyfikator"].startswith(f"osm:node/{LIPOWA_SIGN}")), "")
+                expected_label = "OSM: D-42" if sign["dotyczy"] == "tak" else "para: D-43"
+                label = f"{expected_label}\neksport: {actual}" if actual else expected_label
+                panel.annotate(label, (x, 27), xytext=(3, 0), textcoords="offset points", fontsize=7)
             panel.set(xlim=sorted((chainage(a), chainage(b))), ylim=(20, 111), yticks=[30, 50, 70, 90, 100])
             panel.locator_params(axis="x", nbins=3)
             panel.xaxis.set_major_formatter(FormatStrFormatter("%.2f"))
@@ -298,12 +308,13 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     write_csv(args.output / "profil.csv", profile)
     write_csv(args.output / "znaki-pbf.csv", boundary)
+    plates = []
     if args.cached_signs:
-        plates = list(exported_signs(profile, route, axis))
+        plates = list(exported_signs(profile, route, axis, boundary))
         if {r["kod"] for r in plates if f"osm:node/{LIPOWA_SIGN}" in r["identyfikator"]} != {"D-42", "D-43"}:
             raise ValueError("Lipowa D-42/D-43 pair missing from derived instances")
         write_csv(args.output / "znaki-eksport.csv", plates)
-    plot(args.output, axis, profile, route, boundary)
+    plot(args.output, axis, profile, route, boundary, plates)
     for direction in DIRECTIONS.values():
         rows = [r for r in profile if r["kierunek"] == direction]
         print(f"{direction}: {len(rows)} edges, {rows[-1]['do_m']:.3f} m")

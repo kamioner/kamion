@@ -1838,3 +1838,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano audyt PBF i ścieżek z grafów etapowych. Rozpoznano osobne łącznice w luce 1 i dwa wloty luki 2. Ujęto też końcówkę luki 3 za ostatnim węzłem trasy kontrolnej jako wycinek sąsiedniej krawędzi.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/qa/dw678_speed_profile.py --output artifacts/codex-b135-s25 --cached-signs` i kontrola PNG oraz testów GIS.
+
+## codex-b135-s25 · odbiór GIS
+
+- GIS 103/103 w 113,11 s, w tym 77 testów budżetowych. Na Lipowej odczytano rozjazd 30,29 m i odwrócone lica instancji `osm:node/12184867233` oraz `osm:node/12184867233:D-43`. W backlogu zapisano odbiór audytu oraz `UNVERIFIED` dla realnych limitów.
+- Następny krok. `Get-Content artifacts/codex-b135-s25/WYNIKI.md` po kontroli finalnych PNG i skopiowaniu raportu z dowodami do wspólnego katalogu.
