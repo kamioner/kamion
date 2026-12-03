@@ -63,6 +63,34 @@ namespace NavRunner.Tests
         }
 
         [Fact]
+        public void CrossingUnavailablePickupBoundaryKeepsSearch()
+        {
+            var available = Offer();
+            var unavailable = Offer();
+            unavailable.id = "missing-scene";
+            unavailable.pickupX -= 5;
+            unavailable.stage = 1;
+            var catalog = new NavTripsData
+            {
+                trips = new[] { available, unavailable },
+                requiredTiles = available.tiles,
+                stages = new[] { new CargoStage { id = 1, requiredTiles = new[] { "A", "B", "C" } } },
+            };
+            bool InBuild(string id) => id == "A" || id == "B";
+            var start = Sample(24.95f);
+            var current = Sample(25.05f);
+
+            Assert.True(start.KeepsSearch(current));
+            Assert.True(catalog.DeliveryAvailable(available, start.Tile, InBuild));
+            Assert.False(catalog.DeliveryAvailable(unavailable, start.Tile, InBuild));
+            Assert.True(available.IsWithinPickup(AnchorX, AnchorY, start.Position));
+            Assert.True(available.IsWithinPickup(AnchorX, AnchorY, current.Position));
+            Assert.True(unavailable.IsWithinPickup(AnchorX, AnchorY, start.Position));
+            Assert.False(unavailable.IsWithinPickup(AnchorX, AnchorY, current.Position));
+            Assert.True(catalog.SamePickupAvailability(start.Tile, Preset, AnchorX, AnchorY, start.Position, current.Position));
+        }
+
+        [Fact]
         public void CrossingPickupBoundaryInvalidatesSearchEvenInsidePoseTolerance()
         {
             var offer = Offer();

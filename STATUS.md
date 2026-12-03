@@ -1897,3 +1897,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `387549b08`. Odczytano HANDOVER, raport autora, recenzję held3, raport integracji oraz ADR 0300, 0302, 0307 i projekt ADR przewozów. Kod zadania i integracja partii 2 nadal uwzględniają granicę oferty bez wymaganych scen.
 - Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj --nologo --filter FullyQualifiedName~CrossingUnavailablePickupBoundaryKeepsSearch` po dodaniu próby regresji do istniejącego zestawu.
+
+## codex-b156fix-s25 · odtworzenie
+
+- Nowa próba .NET odtwarza błąd po ruchu o 0,10 m. Jedyna dostępna oferta mieści się w promieniu w obu punktach, a `SamePickupAvailability` zwraca `false`. Przebieg bazowy 0/1, log i TRX w katalogu zadania.
+- Następny krok. Po zawężeniu zbioru kandydatów przy otwarciu mapy uruchomić `dotnet test tools/nav-runner/Tests/Tests.csproj --nologo`.
