@@ -1785,3 +1785,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. ADR 0166, recenzja s17 i commit `5551f137a` potwierdzają wcześniejsze zamknięcie B-041. Hangar OSM `304300294` trafił z listy lokalnych landmarków do `out_of_tile_background`. Model na Krywlanach opisuje B-055.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Porównać archiwalne mapy D51 sprzed i po `5551f137a`.
+- Krok 2. Obejrzano dwie archiwalne mapy D51. Lokalny wpis hangaru 1 → 0, wpis tła 0 → 1, wynik D51 1 → 0. Cztery bramki budżetowe GIS zaliczone (77/77). B-041 nie wymaga odświeżenia kafli.
+- Następny krok lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b041-s25/WYNIKI.md`. Kontrola bryły w grze przy odbiorze B-055.
