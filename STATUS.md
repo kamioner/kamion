@@ -1790,3 +1790,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b092-s25/WYNIKI.md` po zapisaniu przekazania i skopiowaniu dowodów.
 - Przekazanie: WYNIKI.md, ODBIOR.md i 13 plików dowodowych skopiowane do `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b092-s25/` z weryfikacją SHA-256. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b092-s25/ODBIOR.md` i odbiór High Clear/Overcast, LowSun, mapy gruntu oraz testów Unity.
+
+## codex-b092fix-s25 — recenzja B-092
+- Porównano HANDOVER, raport B-092 i niezależną recenzję. Znalezisko P2 nadal obecne na `6bb2cae06`. Próba regresji dała 10 niezaliczonych i 5 zaliczonych przypadków, w tym odtworzenie pary Clear w katalogach Overcast.
+- Następny krok: `git diff -- scripts/b092-light-metrics.py game/Assets/_Project/Editor/VisualQA/LightingQa.cs` po dodaniu audytu stanu użytego do renderowania i walidacji planu.
