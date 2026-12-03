@@ -58,3 +58,9 @@ nurkowanie kabiny ~3° przy hamowaniu, odbicie przy zatrzymaniu. `tools/telemetr
   potem `uv run --project tools/perf python scripts/gate12_telemetry.py <OutDir>`; liczby z telefonu do GATE-1/GATE-2 (zastąpić PROXY).
 - Scena `DrivingLab.unity` regenerowana w tej gałęzi (`build-lab.ps1 -SkipAudio`) — wspólna scena: decyzja lidera przy scalaniu (alternatywa: regeneracja po scaleniu).
 - Hamowanie na mokrym / bez ABS jako wariant autopilota (`speed`, nawierzchnia) — poza zakresem; runner ma `brake_80_0_wet*`.
+
+## Uzupełnienie s25 · B-068
+
+- Generator aktualizuje siatki pod istniejącym GUID-em i zachowuje fileID według nazwy siatki. Dawne subassety pozostają dostępne dla zapisanych referencji.
+- Scena i oba prefaby graybox dopasowują fileID po ścieżce hierarchii i typie komponentu. Dla obiektów instancji prefabów kluczem jest instancja i referencja do obiektu źródłowego. Zapis przelicza lokalne odwołania w tekstowym YAML Unity i zachowuje odwołania z GUID-em.
+- Dwie generacje Win64 z tymi samymi wejściami zmieniły 0 z 80 plików po poprawce. Dowody i komendy odbioru są w `artifacts/codex-b068-drivinglab-s25/WYNIKI.md`.
