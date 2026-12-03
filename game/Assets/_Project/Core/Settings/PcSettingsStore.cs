@@ -111,8 +111,8 @@ namespace Game.Core.Settings
 
     /// <summary>
     /// The settings file <c>&lt;persistentDataPath&gt;/settings_pc.json</c> (ADR 0270). Atomic save: write <c>.tmp</c>, flush to
-    /// disk, then replace the file (previous version kept as <c>.bak</c>); a crash mid-write leaves either the old or the new
-    /// file, never a half one. Load order: file -> <c>.bak</c> -> legacy PlayerPrefs -> defaults. An unreadable file is
+    /// disk, then replace the file (valid previous version kept as <c>.bak</c>). Load order: file ->
+    /// <c>.bak</c> -> legacy PlayerPrefs -> defaults. An unreadable file is
     /// renamed to <c>.bad</c> (kept for diagnosis) instead of being silently overwritten.
     /// </summary>
     public sealed class PcSettingsStore
@@ -159,15 +159,18 @@ namespace Game.Core.Settings
             return PcSettingsData.Defaults();
         }
 
-        /// <summary>Sanitizes a copy and writes it atomically. Throws on I/O errors (caller logs; the old file stays intact).</summary>
-        public void Save(PcSettingsData data)
+        /// <summary>Sanitizes and writes a copy. A valid previous version stays readable after a failed promotion.</summary>
+        public void Save(PcSettingsData data) => Save(data, File.Replace, File.Move);
+
+        internal void Save(PcSettingsData data, Action<string, string, string, bool> replace, Action<string, string> move)
         {
             var copy = data.Clone().Sanitize();
             string json = PcSettingsJson.ToJson(copy);
             string prior = File.Exists(FilePath) ? File.ReadAllText(FilePath) : null;
             var report = new PcSettingsLoadReport();
             var baseline = PcSettingsJson.TryParse(prior, report);
-            if (baseline == null && File.Exists(BackupPath))
+            bool primaryIsValid = baseline != null;
+            if (!primaryIsValid && File.Exists(BackupPath))
             {
                 prior = File.ReadAllText(BackupPath);
                 baseline = PcSettingsJson.TryParse(prior, report);
@@ -191,14 +194,22 @@ namespace Game.Core.Settings
             }
             if (File.Exists(FilePath))
             {
-                try { File.Replace(TempPath, FilePath, BackupPath, true); return; }
+                try { replace(TempPath, FilePath, primaryIsValid ? BackupPath : CorruptPath, true); return; }
                 catch (PlatformNotSupportedException) { }
                 catch (IOException) { }
-                // Fallback (file systems without Replace): keep the old file as .bak, then move the new one in.
-                if (File.Exists(BackupPath)) File.Delete(BackupPath);
-                File.Move(FilePath, BackupPath);
+                // Replace may have already moved the previous file. Keep any backup it left in place.
+                if (File.Exists(FilePath))
+                {
+                    if (primaryIsValid)
+                    {
+                        if (File.Exists(BackupPath)) File.Delete(BackupPath);
+                        move(FilePath, BackupPath);
+                    }
+                    else
+                        TryMove(FilePath, CorruptPath);
+                }
             }
-            File.Move(TempPath, FilePath);
+            move(TempPath, FilePath);
         }
 
         // Compare the older game's sanitized views, leaving unchanged fields in their original, possibly newer format.
