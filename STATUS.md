@@ -1843,3 +1843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dwie mieszane pary zakończyły się kodem 2 przed klasyfikacją. Test regresji 3/3. Na pierwszej migawce raster poprawnie wyliczono, a transformację odległości przeniesiono poza pętlę wariantów po ustaleniu, że każdy wariant liczył ją z tej samej macierzy.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tests/physics/swept_path_gate3.py --help` i pełna próba dwóch snapshotów z osobnymi katalogami wyjścia.
+
+## codex-b150-s25 · odbiór obu migawek
+
+- A (`420461c7c`) i B (`666a5f973`) dały równe minima opon we wszystkich 10 wariantach. G3-A środkiem pasa przy limicie 15 km/h: −0,45 m w obu przy s = 366 m. Obejrzano oba PNG, wewnętrzna opona drugiej osi naczepy ścina ten sam narożnik przy Bieżeństwa.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-b150-s25/run-evidence.ps1` odtwarza dowody i zestaw testów GIS. Zapisać wyniki progów fizyki przez `wgpy.cmd artifacts/codex-b150-s25/check-assertions.py artifacts/codex-b150-s25/snapshot-b/summary.json`.

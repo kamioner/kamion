@@ -441,6 +441,23 @@ driver has to take a wide line; the AI or assist path should swing out there. Th
 ring is wide for this vehicle. Guidance: WR-D-31-3 "Ronda" (Ministerstwo Infrastruktury, valid from 2022-11-30),
 chapter "Jezdnia i pierścień". Its numeric widths and the design-vehicle definition were not read (UNVERIFIED).
 
+### Replaying Gate 3 on archived inputs (B-150)
+
+The check pins one Git revision before running any scenarios. It verifies the local route and segment
+definitions against that commit, the High chunk GLBs and instance files against its world manifest, and
+the prop prototype against the commit's Git LFS object hash. On Windows, Git line-ending conversion is
+allowed for the two tracked JSON inputs. `provenance.json` records the resolved commit, manifest and
+input paths and SHA-256 digests. A missing or mismatched input stops the CLI with exit code 2 and a
+rejected provenance report. The raster is recomputed for the verified inputs in each run.
+
+Point `--input-root` at a copy of the revision's `Data/Regions/bialystok-industrial-c/route_start.json`
+and `gate3_segment.json`. Use the archived High export directory and prop GLB for the same revision.
+Give each run its own output directory.
+
+```powershell
+cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tests/physics/swept_path_gate3.py --revision <commit> --input-root <snapshot> --world-dir <snapshot-world> --props <snapshot-props.glb> --out <new-output-dir>
+```
+
 ## Touch steering in the loop (ADR 0149)
 
 The runner also compiles the game's touch chain (`Input/TouchSteeringWheel.cs`, `SteeringColumn.cs`, `SteeringMath.cs`,
