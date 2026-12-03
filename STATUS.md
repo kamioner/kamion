@@ -1838,3 +1838,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Na kopii wejść trzy niezależne eksporty (ziarna 0–2) są identyczne. KRTG v2 56 358 → 56 366 B. Zmieniają się tylko punkty dwóch osi Bitwy Białostockiej. C ma 0 sekwencji via-way i zgodnie z ADR 0150 pozostaje w v2.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b140-s25/sprawdz-krtg.py export artifacts/codex-b140-s25 --omit-override ec-west-carriageway-ortho --omit-override ec-east-carriageway-ortho`. Porównać bajty kontroli z plikiem z repo.
+
+## codex-b140-s25 · przyczyna rozbieżności
+
+- Bez `ec-west-carriageway-ortho` i `ec-east-carriageway-ortho` w pamięci obecny eksporter odtwarza zapisane 56 358 B i SHA-256 `00234fd8…`. Nadpisania weszły w B-020 (`8191d29b7`). Obejrzano PNG obu osi. Cztery bramki GIS 77/77. Uaktualniono oba wiersze backlogu.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b140-s25/pytest-kandydat.py` oraz odczyt raportów nav-runnera dla obu plików.
