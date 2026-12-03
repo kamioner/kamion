@@ -1843,3 +1843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 103/103 w 113,11 s, w tym 77 testów budżetowych. Na Lipowej odczytano rozjazd 30,29 m i odwrócone lica instancji `osm:node/12184867233` oraz `osm:node/12184867233:D-43`. W backlogu zapisano odbiór audytu oraz `UNVERIFIED` dla realnych limitów.
 - Następny krok. `Get-Content artifacts/codex-b135-s25/WYNIKI.md` po kontroli finalnych PNG i skopiowaniu raportu z dowodami do wspólnego katalogu.
+
+## codex-b135-s25 · przekazanie po audycie
+
+- Obejrzano oba PNG, sprawdzono 272 pozycje profilu i porównano sumy kontrolne dowodów po skopiowaniu do `artifacts/codex-b135-s25/` w głównym katalogu. Audyt nie wymaga redo. Po #12 kontrola High clear/overcast w `dw678-08` oraz weryfikacja rzeczywistych limitów pozostają po stronie lidera.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b135-s25` z katalogu integracyjnego, potem kontrola Unity według WYNIKI.md.
