@@ -161,3 +161,16 @@ Build `r7d` (2026-11-12, `logs/r7d_*`; `r7c` = to samo bez pkt 10–12). Rendery
 9. **Nakładanie pasów P-21** (pas `s1440-diverge-p21-band` i nos `s1440-diverge-p21`) oraz wyspa pod częścią pasa — stan sprzed
    gałęzi, po wyprostowaniu krawędzi bez zmian; do przeglądu z ortofoto.
 
+## Dopisek B-030 (s25)
+
+Na `w606396463:2840742308-2840742310` generator buduje jeden pas, choć środek wspólnego łańcucha
+`c:w173956083:2840742310-1852129066` ma dwa. Wstęga liczyła TEXCOORD_1 z przekroju środka łańcucha.
+Wpis `putry-link-fork-placement` włącza `lanes_follow_width` z ADR 0233. Dla tak oznaczonego przekroju
+jednopasowego generator liczy zużycie od lokalnych krawędzi pasa, z płynnym przejściem po 10 m
+(`WORKING_VALUE`) przy zmianie przekroju. Kolizja jezdni ani jej położenie nie uczestniczą w tej interpolacji.
+
+Koniec pasma P-21 dochodzi do obrysu jodełki. Nakładanie wielokątów spadło z 1,84 m² do zera, a nakładanie
+rzutów wyemitowanej farby z 0,51 m² do zera. Pasmo ma 1257 zamiast 1299 trójkątów. W próbie z NMT środki
+wszystkich trójkątów obu pól miały podparcie w asfalcie kolizyjnym. Wymiary pasów P-21 pozostają w B-002.
+Odbiór wyglądu zużycia w `r7_exit_zigzag_eye` wymaga kontroli High clear i overcast po redo `bialystok-industrial-c`.
+
