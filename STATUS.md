@@ -1850,3 +1850,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - [krok 2] Oba rastry GUGiK 0,25 m/px mają skróty zgodne z metadanymi. Obejrzano wycinki obu stron szwu. Cztery bramki budżetowe i regresja pętli S8 dały 87 PASS.
 - Następny krok: `Get-Content artifacts/codex-b151-s25/profile.json` po zakończeniu próby przekroju i D94 w pamięci.
+
+- [krok 3] Odebrano B-151 offline. Na szwie z D94 szerokości 10,45 / 9,00 m → 9,95 / 9,95 m. Obejrzano schematy przed i po. Raport i wejścia audytu w `artifacts/codex-b151-s25/`.
+- Następny krok dla lidera po #12: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b151-odbior` przed odświeżeniem s8-05 i s8-06 w razie potrzeby oraz kontrolą High Win64 w clear i overcast.
