@@ -1899,3 +1899,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ-s25 · B-146
 - Scalono $branch. W backlogu zachowano wcześniejsze wpisy i zastosowano aktualizację zadania. Zachowano integracyjny STATUS.md.
 - Następny krok. $next
+
+## codex-post12-integ-s25 · skrypty offline
+- Trzy skrypty testowe zaliczone (worktree w trybie Local). Testy GPU A/B 20/20, DryRun planuje 16 przejazdów z overcast i naprzemienną kolejnością APK. Obejrzano źródłowe porównania PNG.
+- Następny krok. `Get-Content artifacts/codex-post12-integ-s25/{gis,physics,nav}.log` po zakończeniu bieżących prób.
