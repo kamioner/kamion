@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `50d38a12b`. HANDOVER i raport `codex-pack12-s25` potwierdzają kontrolę zawartości ZIP-u. Odbioru wykonania `Kamion-okno.cmd` nie znaleziono. Generator używa `start` bez oczekiwania. Zakres wiersza B-215 obejmuje próbę offline skrótu i atrapowego EXE.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b215-s25/probe.py`
+
+## codex-b215-s25 · próba skrótu
+
+- Uruchomiono wygenerowany CMD z rozpakowanej próbki Windows. Oba starty dały kod CMD 0, obcy cwd pozostał katalogiem roboczym atrapy. Brak EXE: kod 1, stderr i okno Windows. Wczesny błąd: kod atrapy 23 w próbie bezpośredniej, kod CMD 0 i puste strumienie przez skrót.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
