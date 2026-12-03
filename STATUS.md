@@ -1898,3 +1898,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77 w 110,60 s. Obejrzano oba PNG z prób .NET i potwierdzono sumy SHA-256 sześciu plików skopiowanych do wspólnych artefaktów. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git log --oneline 0d7d0e871..codex-b157-s25`, potem `git merge --no-ff codex-b157-s25`. Odbiór Unity Win64 i High clear/overcast opisano w `artifacts/codex-b157-s25/WYNIKI.md`.
+
+## codex-b157fix-s25 · reprodukcja P2
+
+- Raporty B-157 i recenzji, HANDOVER oraz ADR 0302 potwierdzają obsługę objazdu i brak poprawki bezpośredniego powrotu w bazie `618e6bf89`.
+- .NET 9/10. Na trasie A→B→C→D→B→E po A→B→C→B GPS wybrał indeks 4, 2 odcinki i 180 m. Oczekiwano indeksu 1, 5 odcinków i 480 m.
+- Następny krok. Dodać wybór sąsiedniego odcinka z rozstrzyganiem po szwie, potem `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~NavTripRepeatedTileTests`.

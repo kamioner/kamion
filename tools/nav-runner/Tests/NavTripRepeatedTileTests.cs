@@ -33,6 +33,14 @@ namespace NavRunner.Tests
             CheckSuffix("ABCDBE", "ABCXB", 4, 4, 2, 180f);
         }
 
+        [Theory]
+        [InlineData("ABCB", 1, 5, 480f)]
+        [InlineData("ABCDB", 4, 2, 180f)]
+        public void DirectTransitionPrefersTheAdjacentOccurrence(string visits, int current, int count, float metres)
+        {
+            CheckSuffix("ABCDBE", visits, current, current, count, metres);
+        }
+
         void CheckSuffix(string route, string visits, int current, int first, int count, float metres)
         {
             var tiles = route.Select(tile => tile.ToString()).ToArray();
