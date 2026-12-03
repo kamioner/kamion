@@ -31,6 +31,8 @@ namespace PhysicsRunner
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
             string only = null, outDir = null, scenDir = RepoPaths.ScenariosDir;
             bool multi = true, updateGolden = false, bench = false, robustness = false;
+            bool noCouplingContact = false, elasticLanding = false;
+            double? contactHz = null, contactZeta = null;
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--only" && i + 1 < args.Length) only = args[++i];
@@ -44,17 +46,35 @@ namespace PhysicsRunner
                 else if (args[i] == "--body-hz" && i + 1 < args.Length) BodyGroundContact.DefaultHertz = double.Parse(args[++i], CultureInfo.InvariantCulture);
                 else if (args[i] == "--body-zeta" && i + 1 < args.Length) BodyGroundContact.DefaultDampingRatio = double.Parse(args[++i], CultureInfo.InvariantCulture);
                 // ADR 0228: tractor-trailer body contact sweep (overrides fifthWheel.contactFrequencyHz / contactDampingRatio of every tractor).
-                else if (args[i] == "--contact-hz" && i + 1 < args.Length) { double v = double.Parse(args[++i], CultureInfo.InvariantCulture); foreach (var d in ScenarioRunner.Defs.Vehicles.Values) d.fifthWheel.contactFrequencyHz = v; }
-                else if (args[i] == "--contact-zeta" && i + 1 < args.Length) { double v = double.Parse(args[++i], CultureInfo.InvariantCulture); foreach (var d in ScenarioRunner.Defs.Vehicles.Values) d.fifthWheel.contactDampingRatio = v; }
+                else if (args[i] == "--contact-hz" && i + 1 < args.Length) contactHz = double.Parse(args[++i], CultureInfo.InvariantCulture);
+                else if (args[i] == "--contact-zeta" && i + 1 < args.Length) contactZeta = double.Parse(args[++i], CultureInfo.InvariantCulture);
                 // ADR 0228 before/after evidence: the pre-0228 model (angular 90 deg yaw stop instead of the body contact; elastic bump stops, undamped tyres).
-                else if (args[i] == "--no-coupling-contact") { foreach (var d in ScenarioRunner.Defs.Vehicles.Values) foreach (var b in d.bodyBoxes) b.coupling = false; }
-                else if (args[i] == "--elastic-landing")
-                {
-                    foreach (var d in ScenarioRunner.Defs.Vehicles.Values) foreach (var a in d.axles) a.suspension.bumpStopHysteresis = 0;
-                    foreach (var d in ScenarioRunner.Defs.Trailers.Values) foreach (var a in d.axles) a.suspension.bumpStopHysteresis = 0;
-                }
+                else if (args[i] == "--no-coupling-contact") noCouplingContact = true;
+                else if (args[i] == "--elastic-landing") elasticLanding = true;
             }
-            if (bench) { Bench(); return 0; }
+
+            DefinitionSet LoadRunDefinitions()
+            {
+                if (!noCouplingContact && !elasticLanding && !contactHz.HasValue && !contactZeta.HasValue) return null;
+                // ScenarioRunner uses a private set per run. Its shared reference definitions are read-only.
+                var defs = DefinitionSet.LoadDirectory(RepoPaths.DefinitionsDir);
+                foreach (var d in defs.Vehicles.Values)
+                {
+                    if (contactHz.HasValue) d.fifthWheel.contactFrequencyHz = contactHz.Value;
+                    if (contactZeta.HasValue) d.fifthWheel.contactDampingRatio = contactZeta.Value;
+                    if (noCouplingContact)
+                        foreach (var box in d.bodyBoxes) box.coupling = false;
+                    if (elasticLanding)
+                        foreach (var axle in d.axles) axle.suspension.bumpStopHysteresis = 0;
+                }
+                if (elasticLanding)
+                {
+                    foreach (var d in defs.Trailers.Values)
+                        foreach (var axle in d.axles) axle.suspension.bumpStopHysteresis = 0;
+                }
+                return defs;
+            }
+            if (bench) { Bench(LoadRunDefinitions()); return 0; }
             if (robustness)
             {
                 outDir ??= Path.Combine(RepoPaths.ArtifactsDir, "physics", DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-robustness");
@@ -93,7 +113,8 @@ namespace PhysicsRunner
             {
                 if (only != null && sc.id != only && sc.baseId != only) continue;
                 var sw = Stopwatch.StartNew();
-                var r = ScenarioRunner.Run(sc, new RunOptions { CsvPath = Path.Combine(outDir, sc.id + ".csv"), Commit = commit });
+                var r = ScenarioRunner.Run(sc, new RunOptions { CsvPath = Path.Combine(outDir, sc.id + ".csv"), Commit = commit },
+                    LoadRunDefinitions());
                 sw.Stop();
                 run++;
                 Console.WriteLine($"[{(r.Passed ? "PASS" : "FAIL")}] {sc.id}  ({sw.Elapsed.TotalSeconds:F1}s wall)");
@@ -130,7 +151,7 @@ namespace PhysicsRunner
                     Suites.SubstepSweep("brake_80_0_dry_abs_comb@laden40", "stop_distance_m", 0, new[] { 2, 4, 8 }),
                 };
                 foreach (var s in sweeps) { Console.WriteLine("  " + s); md.AppendLine($"- {s}"); }
-                var b = Bench();
+                var b = Bench(LoadRunDefinitions());
                 md.AppendLine($"- cost: {b}");
             }
 
@@ -140,10 +161,10 @@ namespace PhysicsRunner
         }
 
         /// <summary>Mean / p99 cost of one fixed step (models + constraint + integration), full 40 t combination, Release.</summary>
-        static string Bench()
+        static string Bench(DefinitionSet defs = null)
         {
             var sc = Suites.Find("lane_change_80@laden40");
-            var s = ScenarioRunner.Setup(sc, new RunOptions());
+            var s = ScenarioRunner.Setup(sc, new RunOptions(), defs);
             var driver = ScenarioRunner.CreateDriver(sc, s, out _);
             int n = 30000;
             var times = new double[n];

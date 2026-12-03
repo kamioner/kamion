@@ -95,7 +95,7 @@ namespace PhysicsRunner.Sim
                 string n = wh.Name;
                 _sb.Append($"{n}_fz,{n}_fx,{n}_fy,{n}_slip,{n}_alpha_deg,{n}_comp,{n}_omega,{n}_brake_t,{n}_abs,{n}_drive_t,{n}_tire_defl,{n}_contact,{n}_p_bar,");
             }
-            _sb.Append("axle0_load,axle1_load,trailer_axles_load,body_pen_tractor_m,body_pen_trailer_m,body_contacts,body_deep_corner_tractor,body_deep_corner_trailer,coupling_contacts,coupling_pen_m,coupling_force_kn,tractor_ang_rate_dps,trailer_ang_rate_dps,step_us,config_id,commit");
+            _sb.Append("axle0_load,axle1_load,trailer_axles_load,body_pen_tractor_m,body_pen_trailer_m,body_contacts,body_deep_corner_tractor,body_deep_corner_trailer,coupling_contacts,coupling_pen_m,coupling_force_kn,tractor_ang_rate_dps,trailer_ang_rate_dps,step_us,config_id,commit,body_ground_force_tractor_kn,body_ground_force_trailer_kn");
             _w.WriteLine(_sb.ToString());
         }
 
@@ -141,7 +141,9 @@ namespace PhysicsRunner.Sim
             F(fw.ContactPoints); F(fw.ContactPenetration); F(fw.ContactForceOnTrailer.Magnitude / 1000);
             F(b.AngularVelocity.Magnitude * MathUtil.Rad2Deg); F(s.TrailerBody != null ? s.TrailerBody.AngularVelocity.Magnitude * MathUtil.Rad2Deg : 0);
             F(stepMicros);
-            _sb.Append(_configId); _sb.Append(','); _sb.Append(_commit);
+            _sb.Append(_configId); _sb.Append(','); _sb.Append(_commit); _sb.Append(',');
+            F((s.TractorContact?.Force.Magnitude ?? 0) / 1000);
+            _sb.Append(((s.TrailerContact?.Force.Magnitude ?? 0) / 1000).ToString("G6", Inv));
             _w.WriteLine(_sb.ToString());
         }
 
