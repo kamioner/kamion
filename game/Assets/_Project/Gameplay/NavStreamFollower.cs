@@ -54,9 +54,9 @@ namespace Game.Gameplay
         IEnumerator<NavTrip> m_OfferSearch;
         readonly Dictionary<string, NavTrip> m_OfferPlans = new Dictionary<string, NavTrip>();
         readonly List<string> m_ChoiceIds = new List<string>(), m_ChoiceLabels = new List<string>();
-        Vector2 m_OfferStart;
-        float m_OfferHeading;
-        TruckLimits m_OfferLimits;
+        NavOfferPose m_OfferStart;
+        TileData m_OfferTile;
+        string m_OfferPreset;
         public string CurrentTile => nav != null ? nav.regionId : "";
 
         public static NavStreamFollower Install(GameObject host, NavigationService nav, CabScreens screens, Transform vehicle)
@@ -164,26 +164,35 @@ namespace Game.Gameplay
             StopChoices();
             SetOrdinaryChoices();
             if (m_Jobs?.trips == null || !nav.HasPosition) return;
-            m_OfferStart = nav.Position;
-            m_OfferHeading = nav.HeadingDeg;
-            m_OfferLimits = nav.CurrentTruckLimits();
-            m_OfferSearch = NavTrip.PlanOffers(m_Jobs.trips, job => CreateJob(ws, job), m_OfferStart, m_OfferHeading).GetEnumerator();
+            var trailer = CoupledTrailer();
+            int tile = ws.Graph.IndexOf(nav.regionId);
+            if (trailer == null || tile < 0) return;
+            m_OfferTile = ws.Graph.Tiles[tile];
+            m_OfferPreset = trailer.Preset.ToString();
+            m_OfferStart = CaptureOfferPose(trailer);
+            m_OfferSearch = NavTrip.PlanOffers(m_Jobs.trips, job => CreateJob(ws, job), m_OfferStart.Position, m_OfferStart.Heading).GetEnumerator();
             nav.TripChoicesPlanning = true;
         }
 
-        bool OfferPoseIsCurrent() => nav.HasPosition && nav.Position.Equals(m_OfferStart) &&
-            nav.HeadingDeg.Equals(m_OfferHeading) && nav.CurrentTruckLimits().SameAs(m_OfferLimits);
+        TrailerBody CoupledTrailer() => vehicle != null && vehicle.TryGetComponent<VehicleBody>(out var body) && body.Coupled
+            ? body.Trailer : null;
+
+        NavOfferPose CaptureOfferPose(TrailerBody trailer) => new NavOfferPose(nav.regionId, nav.Position, nav.HeadingDeg,
+            nav.CurrentTruckLimits(), trailer.GetInstanceID(), (int)trailer.Preset);
 
         void StepChoices()
         {
-            if (m_OfferSearch == null) return;
-            if (!OfferPoseIsCurrent())
+            if (m_OfferTile == null) return;
+            var trailer = CoupledTrailer();
+            if (!nav.HasPosition || trailer == null || !m_OfferStart.KeepsSearch(CaptureOfferPose(trailer)) ||
+                !m_Jobs.SamePickupAvailability(m_OfferStart.Tile, m_OfferPreset, m_OfferTile.anchorX, m_OfferTile.anchorY,
+                    m_OfferStart.Position, nav.Position))
             {
-                // The map stays responsive if the combination or local frame changes during the scan.
                 StopChoices();
                 SetOrdinaryChoices();
                 return;
             }
+            if (m_OfferSearch == null) return;
             if (!m_OfferSearch.MoveNext())
             {
                 m_OfferSearch.Dispose();
@@ -203,6 +212,7 @@ namespace Game.Gameplay
         {
             m_OfferSearch?.Dispose();
             m_OfferSearch = null;
+            m_OfferTile = null;
             m_OfferPlans.Clear();
             nav.TripChoicesPlanning = false;
         }
@@ -211,15 +221,12 @@ namespace Game.Gameplay
         {
             bool InBuild(string id) => Application.CanStreamedLevelBeLoaded(RegionScenes.TileSceneNameFor(id, ws.contentTier));
             if (!nav.HasPosition || !m_Jobs.DeliveryAvailable(job, nav.regionId, InBuild)) return false;
-            var body = vehicle.GetComponent<VehicleBody>();
-            if (body == null || !body.Coupled || body.Trailer == null ||
-                body.Trailer.Preset.ToString() != job.cargoPreset) return false;
+            var trailer = CoupledTrailer();
+            if (trailer == null || trailer.Preset.ToString() != job.cargoPreset) return false;
             int current = ws.Graph.IndexOf(nav.regionId);
             if (current < 0) return false;
             var tile = ws.Graph.Tiles[current];
-            double dx = tile.anchorX + nav.Position.x - job.pickupX;
-            double dy = tile.anchorY + nav.Position.y - job.pickupY;
-            return dx * dx + dy * dy <= job.pickupRadiusM * job.pickupRadiusM;
+            return job.IsWithinPickup(tile.anchorX, tile.anchorY, nav.Position);
         }
 
         NavTrip CreateJob(WorldStreamer ws, NavTripData job)
@@ -256,7 +263,9 @@ namespace Game.Gameplay
             if (job == null) trip = CreateTrip(ws, data, false);
             else
             {
-                if (m_OfferPlans.TryGetValue(job.id, out trip) && OfferPoseIsCurrent() && CanStartJob(ws, job))
+                var trailer = CoupledTrailer();
+                if (m_OfferPlans.TryGetValue(job.id, out trip) && nav.HasPosition && trailer != null &&
+                    m_OfferStart.CanReusePlan(CaptureOfferPose(trailer)) && CanStartJob(ws, job))
                     m_OfferPlans.Remove(job.id); // The active trip now owns its mutable paths and planning buffers.
                 else
                     trip = CreateJob(ws, job);

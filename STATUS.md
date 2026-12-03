@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `0d7d0e871`. Przeczytano ADR 0300, 0302, 0307 i projekt ADR przewozów. HANDOVER i raport `codex-review-fixes3-s25` potwierdzają planowanie przyrostowe, a `OfferPoseIsCurrent` w bazie porównuje składowe dokładnie i nie sprawdza tożsamości kafla ani naczepy.
 - Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj --nologo` dla pomiaru bazowego i przygotowania regresji syntetycznej.
+
+## codex-b156-s25 · implementacja i regresja .NET
+
+- Skan zachowuje stały punkt startowy z tolerancją 0,25 m / 2° (WORKING_VALUE), sprawdza promień odbioru i kontekst zestawu. Wybór ponownie sprawdza kwalifikację i wymaga dokładnej pozy do użycia zachowanego planu. .NET 144/144 przed, 152/152 po, w tym 8 nowych prób.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
