@@ -136,3 +136,9 @@ pwsh scripts/test.ps1 -Platform EditMode                                    # G3
 pwsh scripts/g3-poses.ps1 -Serial RFGL34SJYDZ -Build -Only 1-2 -Lighting overcast   # dymny test 2 póz
 pwsh scripts/g3-poses.ps1 -Serial RFGL34SJYDZ -RefDir <folder ze zdjęciami>         # zainstalowany dev APK, 42 × overcast+clear
 ```
+
+## Uzupełnienie B-007 — historyczne kadry P1B
+
+`sbs_p1b.authored.json` w danych C zawiera siedem referencji KartaView z manifestu P1B. Eksport ADR 0246 dopisuje za 42 parami G3 cztery pozy z pokryciem w C, na indeksach 43–46. Filtr `-Only p1b` wybiera komplet. Kadry 018, 019 i 020 są na południe od C i poza granicami wersjonowanych regionów Białegostoku, więc ich wpisy mają status `outside_world_coverage`. Historyczne fotografie służą do geometrii trasy. Wysokość referencji i ogniskowa pozostają `WORKING_VALUE`. Wysokość oka kontrolnej kamery kierowcy wynosi osobno 2,5 m nad jezdnią zgodnie z `Gate3Cameras.HeightAboveRoad("driver_eye")`.
+
+Poziom jezdni odczytano z asfaltu w eksporcie GLB. Dla 007 i 010 jest to pomost. W 027 zdjęcie przedstawia dawny układ pasów, a pozycja kamery leży na dzisiejszej jezdni w kierunku przejazdu. Parametry zdjęcia oszacowano z punktu zbiegu oraz szerokości pasa z grafu. Wysokość 027 i kadrów poza pokryciem przeniesiono z 007, z tej samej sekwencji 1155711. Błąd w danych to odległość rzutu stycznej drogi od osobnego ręcznego odczytu punktu zbiegu na podglądzie 960×540. Służy do kontroli orientacji, a zgodność całego kadru wymaga osobnego odbioru. Atrybucja zdjęć CC BY-SA 4.0 jest w danych i manifeście P1B. Zdjęcia pozostają poza zasobami gry.

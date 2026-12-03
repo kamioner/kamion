@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Gate 3 photo pairs (ADR 0246, BACKLOG B-111): frames of the 42 photo-pair poses rendered by the PLAYER and composed side
+  Gate 3 photo pairs (ADR 0246, BACKLOG B-111): photo-pair poses rendered by the PLAYER and composed side
   by side with the reference photo. Two modes, mutually exclusive:
     -Exe <Kamion.exe>   Windows player (main platform since D73 / ADR 0260) -> artifacts/g3-poses/win/<ts>/
     -Serial <serial>    phone, Development APK through adb (DEFERRED by D73; kept working, behaviour unchanged)
@@ -33,7 +33,7 @@
   One Unity per project: -Build starts Unity (build-android.ps1) - not while another Unity/build runs. Unity restarts the
   adb daemon: do not run Unity while this script talks to the phone.
 .EXAMPLE
-  pwsh scripts/g3-poses.ps1 -Exe artifacts/win/kamion-0.1.0-<sha>-dev/Kamion.exe -RefDir D:/refs/g3   # Windows: 42 x overcast + clear, tier High
+  pwsh scripts/g3-poses.ps1 -Exe artifacts/win/kamion-0.1.0-<sha>-dev/Kamion.exe -RefDir D:/refs/g3   # Windows: all pairs x overcast + clear, tier High
   pwsh scripts/g3-poses.ps1 -Exe <Kamion.exe> -Only 1-2 -Lighting overcast                            # Windows smoke test, 2 poses
   pwsh scripts/g3-poses.ps1 -Exe <Kamion.exe> -DryRun                                                 # plan + command lines; needs no exe, no Windows
   pwsh scripts/g3-poses.ps1 -Serial RFGL34SJYDZ -Build                                   # build Development APK, install, overcast + clear

@@ -46,15 +46,18 @@ namespace Game.Tests.EditMode
         // ---------------------------------------------------------------- the real pose file
 
         [Test]
-        public void RealFile_Has42ValidPoses_FromThePhotoPairCameras()
+        public void RealFile_HasValidSbsAndP1bPoses()
         {
+            const int sbsCount = 42;
+            const string regionData = "Data/Regions/bialystok-industrial-c/";
+            var p1bIds = new[] { "p1b-003", "p1b-007", "p1b-010", "p1b-027" };
             var errors = new List<string>();
             var f = G3PoseSet.Parse(File.ReadAllText(FindResource()), errors);
             Assert.IsNotNull(f, string.Join("; ", errors));
             CollectionAssert.IsEmpty(errors);
             Assert.AreEqual("bialystok-industrial-c", f.region);
-            Assert.AreEqual(42, f.count);
-            Assert.AreEqual(42, f.poses.Length);
+            Assert.AreEqual(sbsCount + p1bIds.Length, f.count);
+            Assert.AreEqual(f.count, f.poses.Length);
             int a = 0, b = 0;
             var ids = new HashSet<string>();
             for (int i = 0; i < f.poses.Length; i++)
@@ -62,18 +65,30 @@ namespace Game.Tests.EditMode
                 var p = f.poses[i];
                 Assert.AreEqual(i + 1, p.index, p.id);
                 Assert.IsTrue(ids.Add(p.id), p.id);
-                StringAssert.StartsWith("sbs-g3-", p.id);
                 Assert.AreEqual("photo_match", p.kind, p.id);
                 Assert.AreEqual("file", p.seat, p.id);
-                Assert.AreEqual("Data/Regions/bialystok-industrial-c/sbs_cameras.json", p.source.cameras_file, p.id);
-                Assert.AreEqual(i, p.source.cameras_index, p.id);
                 Assert.Greater(p.reference.width, 0, p.id);
                 Assert.Greater(p.reference.height, 0, p.id);
                 Assert.IsFalse(string.IsNullOrEmpty(p.reference.photo), p.id);
                 Assert.IsFalse(string.IsNullOrEmpty(p.reference.license), p.id);
                 Assert.AreEqual(1280, p.out_width, p.id);
                 Assert.AreEqual(Math.Round(1280.0 * p.reference.height / p.reference.width), p.out_height, p.id);
-                if (p.segment == "G3-A") a++; else if (p.segment == "G3-B") b++; else Assert.Fail("segment " + p.segment);
+
+                if (i < sbsCount)
+                {
+                    StringAssert.StartsWith("sbs-g3-", p.id);
+                    Assert.AreEqual(regionData + "sbs_cameras.json", p.source.cameras_file, p.id);
+                    Assert.AreEqual(i, p.source.cameras_index, p.id);
+                    if (p.segment == "G3-A") a++; else if (p.segment == "G3-B") b++; else Assert.Fail("segment " + p.segment);
+                }
+                else
+                {
+                    int p1bIndex = i - sbsCount;
+                    Assert.AreEqual(p1bIds[p1bIndex], p.id);
+                    Assert.AreEqual("P1B", p.segment, p.id);
+                    Assert.AreEqual(regionData + "sbs_p1b.authored.json", p.source.cameras_file, p.id);
+                    Assert.AreEqual(p1bIndex, p.source.cameras_index, p.id);
+                }
             }
             Assert.AreEqual(22, a);
             Assert.AreEqual(20, b);

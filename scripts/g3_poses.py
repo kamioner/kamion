@@ -4,6 +4,7 @@
 The poses are NOT authored here: every pose is copied from the photo-pair cameras the editor side-by-side uses
 (Data/Regions/<region>/sbs_cameras.json, ADR 0103/0160/0172; rendered by scripts/sbs-gate3.ps1 through visual-qa -Gate3)
 and joined with the photo metadata of sbs_references.json (photo size -> output aspect, attribution, comparison photo).
+If present, sbs_p1b.authored.json appends the in-world historical P1B pairs after the original Gate 3 poses.
 Output: ONE pose file, written to the data folder and byte-identical to the copy the game loads from Resources.
 
 CLI:
@@ -39,6 +40,7 @@ def data_paths(region: str) -> dict[str, Path]:
     return {
         "cameras": d / "sbs_cameras.json",
         "references": d / "sbs_references.json",
+        "p1b": d / "sbs_p1b.authored.json",
         "data_out": d / "g3_poses.json",
         "resource_out": REPO / RESOURCE_REL,
     }
@@ -61,20 +63,33 @@ def build(region: str) -> dict:
     p = data_paths(region)
     cams_doc = json.loads(p["cameras"].read_text(encoding="utf-8"))
     refs_doc = json.loads(p["references"].read_text(encoding="utf-8"))
-    cams = cams_doc["cameras"]
-    refs = {r["camera"]: r for r in refs_doc["references"]}
+    cams = [(c, p["cameras"], i) for i, c in enumerate(cams_doc["cameras"])]
+    refs = {r["camera"]: (r, p["references"]) for r in refs_doc["references"]}
+    inputs = [p["cameras"], p["references"]]
     poses = []
     errors = []
+    if p["p1b"].is_file():
+        p1b = json.loads(p["p1b"].read_text(encoding="utf-8"))
+        if p1b["schema"] != "kamion/sbs-p1b/1":
+            raise SystemExit(f"g3_poses: unsupported schema in {rel(p['p1b'])}")
+        inputs.append(p["p1b"])
+        for i, pair in enumerate(p1b["pairs"]):
+            c, r = pair["camera"], pair["reference"]
+            if c["id"] != r["camera"] or r["camera"] in refs:
+                errors.append(f"{pair['id']}: unmatched or duplicate P1B reference")
+                continue
+            cams.append((c, p["p1b"], i))
+            refs[r["camera"]] = (r, p["p1b"])
     seen = set()
-    for i, c in enumerate(cams):
+    for c, cameras_file, i in cams:
         cid = c["id"]
         if cid in seen:
             errors.append(f"duplicate camera id {cid}")
         seen.add(cid)
-        r = refs.get(cid)
-        if r is None:
-            errors.append(f"camera {cid} has no entry in {rel(p['references'])}")
+        if cid not in refs:
+            errors.append(f"camera {cid} has no reference")
             continue
+        r, references_file = refs[cid]
         if c.get("segment") != r.get("segment"):
             errors.append(f"camera {cid}: segment {c.get('segment')} != reference {r.get('segment')}")
         w, h = int(r["width"]), int(r["height"])
@@ -91,9 +106,9 @@ def build(region: str) -> dict:
             "out_width": OUT_WIDTH,
             "out_height": out_height(OUT_WIDTH, w, h),
             "source": {
-                "cameras_file": rel(p["cameras"]),
+                "cameras_file": rel(cameras_file),
                 "cameras_index": i,
-                "references_file": rel(p["references"]),
+                "references_file": rel(references_file),
                 "pose_reason": c.get("pose_reason", ""),
                 "note": c.get("note", ""),
             },
@@ -120,13 +135,9 @@ def build(region: str) -> dict:
         "frame": cams_doc.get("frame", ""),
         "generated_by": "python scripts/g3_poses.py export --region " + region,
         "adr": "docs/adr/0246-zrzuty-a16-poz-par-zdjeciowych-g3.md",
-        "inputs": {
-            rel(p["cameras"]): sha256(p["cameras"]),
-            rel(p["references"]): sha256(p["references"]),
-        },
+        "inputs": {rel(path): sha256(path) for path in inputs},
         "count": len(poses),
-        "count_note": "every camera of sbs_cameras.json (kind photo_match); the 42 pairs of the s16b review "
-                      "(docs/reports/visual/REVIEW-2026-11-13-s16b-final.md, 27 R / 15 P / 0 N)",
+        "count_note": "SBS Gate 3 cameras first, followed by any in-world P1B geometry references",
         "out_width_source": "scripts/sbs-gate3.ps1 ($width = 1280, height from the photo aspect)",
         "poses": poses,
     }

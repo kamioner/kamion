@@ -5,11 +5,12 @@
  "generated_by": "python scripts/g3_poses.py export --region bialystok-industrial-c",
  "adr": "docs/adr/0246-zrzuty-a16-poz-par-zdjeciowych-g3.md",
  "inputs": {
-  "Data/Regions/bialystok-industrial-c/sbs_cameras.json": "bb814586968d0214aa1aece176e89987fa2509cf2c7636c4fef612347e17aa17",
-  "Data/Regions/bialystok-industrial-c/sbs_references.json": "ff0d14147d7d7915302265b74b7c9cd37a0443134f20a3fecdf2e3f669eaa137"
+  "Data/Regions/bialystok-industrial-c/sbs_cameras.json": "fb552a72735d0c5a37f5e26d2c5148891f34d7e088d5a11b4f3d18ea7482c1b5",
+  "Data/Regions/bialystok-industrial-c/sbs_references.json": "a1f56f9827fc0521612c98cbf06a8b059af22597ed8385a93e76e89fd1bb161b",
+  "Data/Regions/bialystok-industrial-c/sbs_p1b.authored.json": "72fb8d1a3389d5c3c630bdef2eb02f293c2fe32c9ad9a463ab9b79237cca70d7"
  },
- "count": 42,
- "count_note": "every camera of sbs_cameras.json (kind photo_match); the 42 pairs of the s16b review (docs/reports/visual/REVIEW-2026-11-13-s16b-final.md, 27 R / 15 P / 0 N)",
+ "count": 46,
+ "count_note": "SBS Gate 3 cameras first, followed by any in-world P1B geometry references",
  "out_width_source": "scripts/sbs-gate3.ps1 ($width = 1280, height from the photo aspect)",
  "poses": [
   {
@@ -1648,6 +1649,162 @@
     "captured_at": "2020-07-11",
     "width": 3840,
     "height": 2160
+   }
+  },
+  {
+   "index": 43,
+   "id": "p1b-003",
+   "segment": "P1B",
+   "kind": "photo_match",
+   "seat": "file",
+   "pos": [
+    976.905,
+    -934.651,
+    139.7366
+   ],
+   "look_at": [
+    943.0209,
+    -913.4722,
+    141.5594
+   ],
+   "fov_deg": 46.69213,
+   "pose_confidence": "C",
+   "out_width": 1280,
+   "out_height": 720,
+   "source": {
+    "cameras_file": "Data/Regions/bialystok-industrial-c/sbs_p1b.authored.json",
+    "cameras_index": 0,
+    "references_file": "Data/Regions/bialystok-industrial-c/sbs_p1b.authored.json",
+    "pose_reason": "B-007: KartaView, powierzchnia jezdni GLB i punkt zbiegu",
+    "note": "Fotografia historyczna do geometrii. Wysokość referencji i pole widzenia WORKING_VALUE."
+   },
+   "reference": {
+    "photo": "research/mistral/p1-route-photos-2/files/P1B-003.jpg",
+    "comparison_photo": "",
+    "source_id": "993061046",
+    "page_url": "https://api.kartaview.org/2.0/photo/?id=993061046",
+    "author": "gpsmapper999",
+    "license": "CC BY-SA 4.0",
+    "captured_at": "2019-08-25",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "index": 44,
+   "id": "p1b-007",
+   "segment": "P1B",
+   "kind": "photo_match",
+   "seat": "file",
+   "pos": [
+    -690.8594,
+    622.8033,
+    144.4763
+   ],
+   "look_at": [
+    -664.0964,
+    593.1969,
+    147.1608
+   ],
+   "fov_deg": 46.69213,
+   "pose_confidence": "C",
+   "out_width": 1280,
+   "out_height": 720,
+   "source": {
+    "cameras_file": "Data/Regions/bialystok-industrial-c/sbs_p1b.authored.json",
+    "cameras_index": 1,
+    "references_file": "Data/Regions/bialystok-industrial-c/sbs_p1b.authored.json",
+    "pose_reason": "B-007: KartaView, powierzchnia jezdni GLB i punkt zbiegu",
+    "note": "Fotografia historyczna do geometrii. Wysokość referencji i pole widzenia WORKING_VALUE."
+   },
+   "reference": {
+    "photo": "research/mistral/p1-route-photos-2/files/P1B-007.jpg",
+    "comparison_photo": "",
+    "source_id": "219381787",
+    "page_url": "https://api.kartaview.org/2.0/photo/?id=219381787",
+    "author": "telenavdrives",
+    "license": "CC BY-SA 4.0",
+    "captured_at": "2018-03-23",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "index": 45,
+   "id": "p1b-010",
+   "segment": "P1B",
+   "kind": "photo_match",
+   "seat": "file",
+   "pos": [
+    617.25,
+    -743.32,
+    146.2106
+   ],
+   "look_at": [
+    585.3408,
+    -720.8748,
+    155.0433
+   ],
+   "fov_deg": 46.69213,
+   "pose_confidence": "C",
+   "out_width": 1280,
+   "out_height": 720,
+   "source": {
+    "cameras_file": "Data/Regions/bialystok-industrial-c/sbs_p1b.authored.json",
+    "cameras_index": 2,
+    "references_file": "Data/Regions/bialystok-industrial-c/sbs_p1b.authored.json",
+    "pose_reason": "B-007: KartaView, powierzchnia jezdni GLB i punkt zbiegu",
+    "note": "Fotografia historyczna do geometrii. Wysokość referencji i pole widzenia WORKING_VALUE."
+   },
+   "reference": {
+    "photo": "research/mistral/p1-route-photos-2/files/P1B-010.jpg",
+    "comparison_photo": "",
+    "source_id": "1326673621",
+    "page_url": "https://api.kartaview.org/2.0/photo/?id=1326673621",
+    "author": "TMishaaa",
+    "license": "CC BY-SA 4.0",
+    "captured_at": "2021-06-23",
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "index": 46,
+   "id": "p1b-027",
+   "segment": "P1B",
+   "kind": "photo_match",
+   "seat": "file",
+   "pos": [
+    -309.127,
+    -862.412,
+    128.5823
+   ],
+   "look_at": [
+    -299.8004,
+    -901.2346,
+    130.9953
+   ],
+   "fov_deg": 46.69213,
+   "pose_confidence": "C",
+   "out_width": 1280,
+   "out_height": 720,
+   "source": {
+    "cameras_file": "Data/Regions/bialystok-industrial-c/sbs_p1b.authored.json",
+    "cameras_index": 3,
+    "references_file": "Data/Regions/bialystok-industrial-c/sbs_p1b.authored.json",
+    "pose_reason": "B-007: KartaView, powierzchnia jezdni GLB i punkt zbiegu",
+    "note": "Fotografia historyczna do geometrii. Wysokość referencji i pole widzenia WORKING_VALUE."
+   },
+   "reference": {
+    "photo": "research/mistral/p1-route-photos-2/files/P1B-027.jpg",
+    "comparison_photo": "",
+    "source_id": "219382079",
+    "page_url": "https://api.kartaview.org/2.0/photo/?id=219382079",
+    "author": "telenavdrives",
+    "license": "CC BY-SA 4.0",
+    "captured_at": "2018-03-23",
+    "width": 1280,
+    "height": 720
    }
   }
  ]
