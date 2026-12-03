@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import shapely
 import shapely.ops  # noqa: F401  (_MeshSurface.z: nearest_points; was imported only as a side effect of other modules)
-from shapely.geometry import Point, Polygon
+from shapely.geometry import LineString, Point, Polygon
 
 from . import standards as S
 from .network import URBAN
@@ -56,6 +56,7 @@ GORE_OVERRIDE_CLOSE_M = 3.5    # authored paved_gore: default closing radius (ga
 GORE_KERB_DROP_M = 0.06        # kerb top this far below the surface along a paved gore (hidden under the fill)
 GORE_OVERLAP_M = 0.06          # fill reaches this far under the neighbouring carriageways (no cracks)
 GORE_VISUAL_DZ = -0.004        # fill this much below the carriageway where they overlap (no z-fighting)
+ISLAND_ASPHALT_OVERLAP_M = 0.02  # keep the asphalt under the kerb face, up to 2 cm inside its outline
 GORE_SURFACES = {"sett": "road_sett", "paving": "road_paving", "concrete": "road_concrete"}   # paved_gore `surface:`
 CARRIAGEWAY_MATS = {"road_asphalt", "road_asphalt_new", "road_concrete", "road_paving", "road_sett", "road_cobble", "road_gravel"}
 
@@ -72,6 +73,31 @@ class Gore:
 
 
 @dataclass
+class IslandKerbDrop:
+    """A low strip across the island, with a linear ramp along each side."""
+
+    center: np.ndarray
+    axis: np.ndarray
+    half_width: float
+    ramp: float
+    height: float
+    landings: np.ndarray
+    landing_radius: float
+
+    def height_at(self, p):
+        distance = np.abs((p - self.center) @ self.axis)
+        blend = np.clip((distance - self.half_width) / self.ramp, 0.0, 1.0)
+        return self.height + (S.KERB_HEIGHT - self.height) * blend
+
+    def cuts(self, poly):
+        across = np.array([-self.axis[1], self.axis[0]])
+        reach = max(abs((np.asarray(poly.exterior.coords) - self.center) @ across)) + 1.0
+        limits = (self.half_width + self.ramp, self.half_width, -self.half_width, -self.half_width - self.ramp)
+        return [LineString([self.center + self.axis * s - across * reach,
+                            self.center + self.axis * s + across * reach]) for s in limits]
+
+
+@dataclass
 class Island:
     id: str
     poly: Polygon
@@ -81,12 +107,18 @@ class Island:
     patches: list = field(default_factory=list)      # [(Polygon, surface)]: parts of the top with another surface (ADR 0128)
     ring: object = None                              # kerb line (n, 2) and its top heights, set when built
     ring_top: object = None
+    kerb_drop: IslandKerbDrop | None = None
+    ring_base: object = None
+    asphalt_tris_cut: int = 0
 
     def top_z(self, p):
         """Height of the island top at p (kerb top at the nearest kerb-line vertex), None before the island is built."""
         if self.ring is None:
             return None
-        return float(self.ring_top[int(np.argmin(np.hypot(self.ring[:, 0] - p[0], self.ring[:, 1] - p[1])))])
+        i = int(np.argmin(np.hypot(self.ring[:, 0] - p[0], self.ring[:, 1] - p[1])))
+        if self.kerb_drop is not None:
+            return float(self.ring_base[i] + self.kerb_drop.height_at(np.asarray(p)))
+        return float(self.ring_top[i])
 
 
 @dataclass
@@ -371,6 +403,22 @@ def plan(net, juncs, overrides, origin) -> GorePlan:
             gp.overrides_stale.append(o["id"])
             continue
         isl = Island(o["id"], pg, o.get("surface", "sidewalk_paving"))
+        if "kerb_drop" in o:
+            drop = o["kerb_drop"]
+            bearing = np.deg2rad(float(drop["axis_bearing_deg"]))
+            center = np.asarray(drop["center_en"], float)
+            half_width, ramp, height = (float(drop[k]) for k in ("half_width_m", "ramp_m", "height_m"))
+            if (not pg.contains(Point(*center)) or not np.isfinite([bearing, half_width, ramp, height]).all()
+                    or not (half_width > 0 and ramp > 0 and 0 <= height < S.KERB_HEIGHT)):
+                gp.overrides_stale.append(o["id"])
+                continue
+            landings = np.asarray(drop.get("landings_en", []), float).reshape(-1, 2)
+            radius = float(drop.get("landing_radius_m", 0))
+            if len(landings) and (not np.isfinite(landings).all() or not np.isfinite(radius) or radius <= 0):
+                gp.overrides_stale.append(o["id"])
+                continue
+            isl.kerb_drop = IslandKerbDrop(center, np.array([np.sin(bearing), np.cos(bearing)]), half_width, ramp, height,
+                                           landings, radius)
         # ADR 0128: `patches: [{surface, polygon_en}]` - parts of the island top with another surface inside the one
         # kerb ring (a footpath crossing a gravel nose); only the part inside the island counts
         for pt in o.get("patches", []):
@@ -471,6 +519,7 @@ def build(buf, net, gp: GorePlan):
         return
     ms = _MeshSurface(buf.parts)
     cs = _ChainSurface(net)
+    first_fill = len(buf.parts)
     for g in gp.gores:
         pg = g.poly.buffer(GORE_OVERLAP_M, join_style="mitre")
         V, T = _triangulate(pg)
@@ -495,8 +544,12 @@ def build(buf, net, gp: GorePlan):
         buf.add("road", g.mat, V3, V.copy(), T, footprint=True, src="gore:" + g.why)
         buf.add("collision", "collision_asphalt", np.column_stack([V, Z]), V.copy(), T, src="gore:" + g.why)
         g.built = True
+    fill = (_MeshSurface(buf.parts[first_fill:]) if len(buf.parts) > first_fill
+            and any(isl.kerb_drop is not None for isl in gp.islands) else None)
     for isl in gp.islands:
-        _build_island(buf, isl, ms, cs)
+        _build_island(buf, isl, ms, cs, fill=fill if isl.kerb_drop else None)
+        if isl.built and isl.kerb_drop:
+            isl.asphalt_tris_cut = _cut_asphalt_under_island(buf, isl)
 
 
 GRAVEL_NOSE_GRIME = 1.0             # ADR 0144: COLOR_0.r of the gravel top of an authored traffic island
@@ -504,21 +557,38 @@ GRAVEL_WEED_REACH_M = 0.9           # weeds reach this far in from the edge of t
 GRAVEL_WEED_BANDS_M = (0.3, 0.9)    # inset rings of the visual mesh (vertices for the weed weight)
 
 
-def _build_island(buf, isl: Island, ms, cs):
+def _build_island(buf, isl: Island, ms, cs, fill=None):
     pg = shapely.segmentize(isl.poly.buffer(0), 1.0)
     ring = np.asarray(pg.exterior.coords)[:-1]
     if Polygon(ring).exterior.is_ccw is False:
         ring = ring[::-1]
+    cuts = isl.kerb_drop.cuts(pg) if isl.kerb_drop else []
+    if cuts:
+        # Insert all four grade breaks into the face as well as the top meshes.
+        walk = LineString(np.vstack([ring, ring[:1]]))
+        stations = set(shapely.line_locate_point(walk, shapely.points(ring)))
+        for cut in cuts:
+            for hit in shapely.get_parts(walk.intersection(cut)):
+                if hit.geom_type == "Point":
+                    stations.add(round(walk.project(hit), 8))
+        stations = sorted({round(float(s), 8) for s in stations})
+        ring = shapely.get_coordinates(shapely.line_interpolate_point(walk, stations))
     zr = []
     for p in ring:
         z0 = cs.z(p)
-        z = ms.z(p, z0, reach=2.0)
+        z = ms.z(p, z0, reach=0.0) if fill is not None else None
+        if z is None and fill is not None:
+            z = fill.z(p, z0, reach=0.0)
+            if z is not None:
+                z -= GORE_VISUAL_DZ
+        if z is None:
+            z = ms.z(p, z0, reach=2.0)
         zr.append(z if z is not None else z0)
     if any(z is None for z in zr):
         isl.note = "no carriageway under the island"
         return
     zr = np.array(zr)
-    h = S.KERB_HEIGHT
+    h = isl.kerb_drop.height_at(ring) if cuts else np.full(len(ring), S.KERB_HEIGHT)
     n = len(ring)
     tw = S.KERB_TOP_W
     inner_pg = Polygon(ring).buffer(-tw, join_style="mitre")
@@ -529,18 +599,26 @@ def _build_island(buf, isl: Island, ms, cs):
         k = (i + 1) % n
         T += [(i, k, n + k), (i, n + k, n + i)]
     along = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(np.vstack([ring, ring[:1]]), axis=0).T))])[:n]
-    UV = np.concatenate([np.column_stack([along, np.zeros(n)]), np.column_stack([along, np.full(n, h)])])
+    UV = np.concatenate([np.column_stack([along, np.zeros(n)]), np.column_stack([along, h])])
     buf.add("road", "curb_concrete", face, UV, np.array(T), src="island:" + isl.id)
     buf.add("collision", "collision_curb", face, UV, np.array(T), src="island:" + isl.id)
     zmean = float(zr.mean())
 
     def top(poly, mat, cmat, lift):
+        segments = [poly]
+        for cut in cuts:
+            segments = [piece for segment in segments for piece in shapely.ops.split(segment, cut).geoms]
+        for segment in segments:
+            emit_top(segment, mat, cmat, lift)
+
+    def emit_top(poly, mat, cmat, lift):
         V, Tt = _triangulate(poly, 2.0)
         if V is None:
             return
         # height: nearest ring vertex (kerb line follows the carriageway)
         d = np.hypot(V[:, None, 0] - ring[None, :, 0], V[:, None, 1] - ring[None, :, 1])
-        z = zr[np.argmin(d, axis=1)] + h + lift
+        height = isl.kerb_drop.height_at(V) if cuts else S.KERB_HEIGHT
+        z = zr[np.argmin(d, axis=1)] + height + lift
         buf.add("collision", cmat, np.column_stack([V, z]), V.copy(), Tt, src="island:" + isl.id)
         if mat == "island_gravel":
             # ADR 0144 (REVIEW s14-0128 P1-2): the gravel of an island nose is old, dirty crushed stone with weeds
@@ -560,14 +638,16 @@ def _build_island(buf, isl: Island, ms, cs):
                     if Vb is None:
                         continue
                     db = np.hypot(Vb[:, None, 0] - ring[None, :, 0], Vb[:, None, 1] - ring[None, :, 1])
-                    zb = zr[np.argmin(db, axis=1)] + h + lift
+                    height = isl.kerb_drop.height_at(Vb) if cuts else S.KERB_HEIGHT
+                    zb = zr[np.argmin(db, axis=1)] + height + lift
                     dedge = shapely.distance(poly.exterior, shapely.points(Vb))
                     COL = np.zeros((len(Vb), 4))
                     COL[:, 0] = GRAVEL_NOSE_GRIME
                     COL[:, 1] = np.clip(1.0 - dedge / GRAVEL_WEED_REACH_M, 0.0, 1.0)
-                    buf.add("road", mat, np.column_stack([Vb, zb]), Vb.copy(), Tb, src="island:" + isl.id, COL=COL)
+                    buf.add("road", mat, np.column_stack([Vb, zb]), Vb.copy(), Tb, src="island:" + isl.id, COL=COL,
+                            footprint=bool(cuts))
             return
-        buf.add("road", mat, np.column_stack([V, z]), V.copy(), Tt, src="island:" + isl.id)
+        buf.add("road", mat, np.column_stack([V, z]), V.copy(), Tt, src="island:" + isl.id, footprint=bool(cuts))
 
     if inner_pg.is_empty or inner_pg.area < 0.5:
         top(Polygon(ring), "curb_concrete", "collision_curb", 0.0)
@@ -586,15 +666,17 @@ def _build_island(buf, isl: Island, ms, cs):
             top(part, isl.surface, "collision_grass" if grass else "collision_paving", 0.0)
     isl.built = True
     isl.ring, isl.ring_top = ring, zr + h
+    isl.ring_base = zr
     isl.note = f"z {zmean:.2f}"
 
 
-def _clip_tris(p, idx, zone):
+def _clip_tris(p, idx, zone, *, constrained=False):
     """Parts of the triangles p.T[idx] outside `zone`, re-triangulated; new vertices (position, UV, UV1, COL
     interpolated in the plane of their triangle) are appended to the part. Returns the new triangle rows."""
     out = []
     V, UV, UV1, COL = [p.V], [p.UV], [p.UV1], [p.COL]
     nv = len(p.V)
+    triangulate = shapely.constrained_delaunay_triangles if constrained else shapely.delaunay_triangles
     for i in idx:
         t = p.T[i]
         A = p.V[t]
@@ -610,7 +692,7 @@ def _clip_tris(p, idx, zone):
         for piece in _parts(rest):
             if piece.area < 1e-4:
                 continue
-            for tri in shapely.get_parts(shapely.delaunay_triangles(piece)):
+            for tri in shapely.get_parts(triangulate(piece)):
                 if not piece.contains(tri.representative_point()) or tri.area < 1e-6:
                     continue
                 q = np.asarray(tri.exterior.coords)[:3]
@@ -632,6 +714,35 @@ def _clip_tris(p, idx, zone):
         if p.COL is not None:
             p.COL = np.concatenate(COL)
     return np.array(out, dtype=p.T.dtype).reshape(-1, 3)
+
+
+def _cut_asphalt_under_island(buf, isl):
+    """Keep the original asphalt and its collider outside a low refuge. Across the centre the paved top replaces
+    both surfaces, since a 2 cm lip alone cannot hide their crown or differences across the underlying junction."""
+    zone = isl.poly.buffer(-ISLAND_ASPHALT_OVERLAP_M)
+    if zone.is_empty:
+        return 0
+    shapely.prepare(zone)
+    lo, hi = np.array(zone.bounds).reshape(2, 2)
+    bottom, top = isl.ring_base.min() - 0.5, isl.ring_top.max() + 0.5
+    n = 0
+    for p in buf.parts:
+        if not len(p.T) or not ((p.layer == "road" and p.mat in CARRIAGEWAY_MATS)
+                               or (p.layer == "collision" and p.mat == "collision_asphalt")):
+            continue
+        if np.any(p.V[:, :2].max(0) < lo) or np.any(p.V[:, :2].min(0) > hi):
+            continue
+        tri = p.V[p.T]
+        near = np.all(tri[:, :, :2].max(1) >= lo, axis=1) & np.all(tri[:, :, :2].min(1) <= hi, axis=1)
+        near &= (tri[:, :, 2].min(1) <= top) & (tri[:, :, 2].max(1) >= bottom)
+        ids = np.flatnonzero(near)
+        hit = ids[shapely.intersects(zone, shapely.polygons(tri[ids, :, :2]))]
+        if len(hit):
+            outside = _clip_tris(p, hit, zone, constrained=True)
+            p.T = np.concatenate([np.delete(p.T, hit, axis=0), outside])
+            n += len(hit)
+    buf.parts[:] = [p for p in buf.parts if len(p.T)]
+    return n
 
 
 def _drop_verge_in_islands(buf, gp: GorePlan) -> int:
@@ -747,5 +858,8 @@ def report(gp: GorePlan) -> dict:
             "gores": [{"why": g.why, "area_m2": round(g.area, 1), "built": g.built, "hatch": g.hatch, "note": g.note,
                        "xy": [round(v, 1) for v in g.poly.centroid.coords[0]]} for g in gp.gores],
             "islands": [{"id": i.id, "area_m2": round(i.poly.area, 1), "surface": i.surface, "built": i.built,
-                         "note": i.note} for i in gp.islands],
+                         "note": i.note,
+                         **({"kerb_drop_m": i.kerb_drop.height, "asphalt_tris_cut": i.asphalt_tris_cut}
+                            if i.kerb_drop else {})}
+                        for i in gp.islands],
             "rejected": gp.rejected}

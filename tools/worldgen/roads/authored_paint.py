@@ -15,6 +15,7 @@ that is solid for part of an edge) the paint is listed in `overrides.yaml` with 
   kind: painted_crossing  line_en: [[E, N], [E, N]] (the walking line across the carriageway, kerb to kerb)
                        crossing: P-10 (bars 0.5 / 0.5 m) | P-11 (two rows of squares)   width_m (default 4.0 / 2.0 clear)
   kind: paint_clear    polygon_en: [[E, N], ...]    generated paint inside is removed (authored paint stays)
+                       optional source_prefixes: limit removal to the named generated marking sources
 
 All paint is draped on the generated carriageway surface (through_lines._Top); parts off the carriageway are dropped
 and counted. A line with fewer than two points or nothing built is reported stale (never silently dropped).
@@ -135,15 +136,18 @@ def clear_zones(buf, overrides, report, applied):
         pg = Polygon(np.asarray(o.get("polygon_en") or [], float)) if len(o.get("polygon_en") or []) >= 3 else None
         if pg is None or not pg.is_valid:
             continue
-        polys.append((o["id"], pg))
+        polys.append((o["id"], pg, tuple(o.get("source_prefixes") or ())))
     erased = {}
-    for oid, pg in polys:
+    for oid, pg, prefixes in polys:
         shapely.prepare(pg)
         b = pg.bounds
         n = 0
         keep = []
         for p in buf.parts:
             if p.layer == "markings" and len(p.T) and not p.src.startswith((AUTHORED_PREFIX, "P-21@zone:")):
+                if prefixes and not p.src.startswith(prefixes):
+                    keep.append(p)
+                    continue
                 lo, hi = p.V[:, :2].min(0), p.V[:, :2].max(0)
                 if not (hi[0] < b[0] or lo[0] > b[2] or hi[1] < b[1] or lo[1] > b[3]):
                     cen = p.V[p.T].mean(1)
