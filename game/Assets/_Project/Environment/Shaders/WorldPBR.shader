@@ -96,6 +96,7 @@ Shader "Kamion/World PBR"
         _RoofTile ("Roof tile grid (_ROOF_WEATHER): x tile width m, y course m, z half-offset courses 0/1, w odd-tile strength", Vector) = (0.2, 0.35, 0, 0)
         _RoofWeather ("Roof weathering (_ROOF_WEATHER): x moss, y dirt runs, z lichen, w sheet ribs 0/1", Vector) = (1, 1, 1, 0)
         _RunoffMap ("Parapet run-off (R soot, G rust; _RUNOFF)", 2D) = "black" {}
+        _RunoffFacadeAtlas ("Protect smooth joinery in the far facade atlas", Float) = 0
         _RunoffStrength ("Parapet run-off strength", Range(0, 1)) = 0.5
         _GroundTint ("Terrain grass ground-mask strength", Range(0, 1)) = 1
         _RegionOriginEN ("Field mosaic (ADR 0298): xy EPSG:2180 of the region origin, z 1 = on", Vector) = (0, 0, 0, 0)
@@ -137,6 +138,7 @@ Shader "Kamion/World PBR"
             float _AlbedoScale, _NormalStrength, _SmoothnessScale, _MetallicScale;
             float _ElementJitter, _ElementSize, _MacroSize, _MacroStrength, _MacroWear, _CrackStrength, _DetailFade;
             float _WheelPolish, _GutterDirt, _AgeTint, _DecalAlpha, _DecalCells, _SplashHeight, _GroundTint, _RunoffStrength;
+            float _RunoffFacadeAtlas;
             float4 _PanelTone;
             float4 _Stripe, _StripeA, _StripeB;
             float4 _GrassFill;
@@ -1624,10 +1626,11 @@ Shader "Kamion/World PBR"
             #endif
 
                 // ---- halls: run-off streaks under the parapet coping (TEXCOORD_1 = u m, 1 + depth below the fascia /
-                // per-building length scale; < 0.5 = no wall-top data). 24 x 4 m layer, faded to 0 in its last 0.4 m.
+                // per-building length scale; negative v reserves the coordinate for LOD1 parapets, zero = no data).
+                // 24 x 4 m layer, faded to 0 in its last 0.4 m.
                 // Strength varies along the wall and between halls with the macro map (no two halls alike).
             #if defined(_RUNOFF)
-                if (i.uv.w > 0.5)
+                if (abs(i.uv.w) > 0.5)
                 {
                     // PNG row 0 (right under the coping) is texture v = 1 in Unity: v = 1 - depth / 4 m. Before
                     // (G3 wires-streaks-v2) v = depth / 4 sampled the faded last rows at the top and drew the streaks
@@ -1636,7 +1639,7 @@ Shader "Kamion/World PBR"
                     // collects dust over its whole length and sheds it at every joint: streaks 1.7x denser and stronger
                     // than under the coping, and a dirt line right under the sill flashing (0.2 m, WORKING_VALUE).
                     half sill = step(48.0, i.uv.w);
-                    float depth = i.uv.w - 1.0 - 64.0 * sill;
+                    float depth = abs(i.uv.w) - 1.0 - 64.0 * sill;
                     float2 ur = float2(i.uv.z * lerp(1.0, 1.7, sill) / 24.0 + 0.31 * sill, 1.0 - clamp(depth * lerp(0.25, 0.4, sill), 0.0, 0.985));
                     // ADR 0107 (review 0097 P1-f "jedna centralna kropla"): v >= 112 = sill-local data. A sill sheds its
                     // water at its two ENDS (the flashing has end caps: two whiskers) and wets the wall right under its
@@ -1690,6 +1693,8 @@ Shader "Kamion/World PBR"
                         ro.g *= whisk * 0.5;
                         k = max(k, 0.62);
                     }
+                    // facade_far uses roughness 0.9 for wall pixels. Feather the transition at mip-filtered window edges.
+                    k *= 1.0 - _RunoffFacadeAtlas * smoothstep(0.15, 0.30, mask.a);
                     albedo = lerp(albedo, albedo * half3(0.22, 0.21, 0.2), ro.r * k);
                     albedo = lerp(albedo, half3(0.075, 0.042, 0.022), ro.g * k * 0.8);
                     smooth *= 1.0 - 0.35 * ro.r * k;

@@ -7,6 +7,14 @@
 # use an override only for facts the data does not describe.
 schema: truck-sim-pl/overrides/1
 overrides:
+  - id: c-lod1-parapet-runoff
+    kind: facade_rules
+    lod1_parapet_runoff: true
+    reason: Keep the parapet weathering aligned at the facade LOD switch.
+  - id: c-plot-bin-clearance
+    kind: facade_rules
+    bin_clearance: true
+    reason: Keep the full row of bins clear of the fences and entrance surfaces.
   - id: kwadrat-park-yard-access-width
     target: {osm_way: [188397874, 1090234585, 1090234575]}
     reason: >-

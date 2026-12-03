@@ -530,6 +530,7 @@ namespace Game.World.Import
                 {
                     mat.SetTexture("_RunoffMap", ro);
                     mat.EnableKeyword("_RUNOFF");
+                    mat.SetFloat("_RunoffFacadeAtlas", setName == "facade_far" ? 1f : 0f);
                     // light cladding shows run-off most; dark graphite / accent sheet hides soot (rust still shows)
                     float lum = 0.2126f * col.x + 0.7152f * col.y + 0.0722f * col.z;
                     // mineral render soaks the dirt in: softer than on coated sheet (WORKING_VALUE, judged on the r10 renders)

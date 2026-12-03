@@ -571,6 +571,12 @@ def runoff_uv1(runoff, ua, ub, za, zb):
     return [[a, ka], [b, ka], [b, kb], [a, kb]]
 
 
+def parapet_lod1_uv1(runoff, ua, ub, za, zb):
+    uv = runoff_uv1(runoff, ua, ub, za, zb)
+    # Negative v reserves this entire range for the parapet. Tall quads can otherwise reach the sill tags (48+).
+    return [[u, -v] for u, v in uv] if uv is not None else None
+
+
 # ADR 0196 (review s19-0179 P2 "zacieki pod attyka to ten sam wzor powtarzany co modul"): the run-off layer tiles every
 # RUNOFF_PERIOD_M, so a 133 m wall showed the same streak group 5.5 times. Opt-in per region (override
 # `kind: facade_rules`, `runoff_shuffle: true`): the wall top is cut into the blocks of the layer between its QUIET
@@ -1797,6 +1803,9 @@ def load(fc, origin, overrides, hero=None, hero_collision=()):
     if any(o.get("kind") == "facade_rules" and o.get("runoff_shuffle") for o in overrides):
         for b in out:
             b["runoff_shuffle"] = True
+    if any(o.get("kind") == "facade_rules" and o.get("lod1_parapet_runoff") for o in overrides):
+        for b in out:
+            b["lod1_parapet_runoff"] = True
     if any(o.get("kind") == "facade_rules" and o.get("rural_outbuildings") for o in overrides):
         for b in out:                             # ADR 0238 d. props-fix-s24, opt-in per region (class `shed` only)
             if (b["typ"] == "shed" and not b["ovr"].get("typology") and b["poly"].area >= RURAL_SHED_MIN_AREA_M2
@@ -2011,9 +2020,10 @@ def _lod2_shell(acc, building, zref, zbot):
 
 def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh, zbase, kind, pitched, zone_wall=None,
               runoff=None, pieces=None, fkey="", balcony=False, plinth="plinth_dark", ground=None, authored=None,
-              small_town=False, zpl_override=None, town_windows=False, col=None, col_plinth=None, coping=True):
+              small_town=False, zpl_override=None, town_windows=False, col=None, col_plinth=None, coping=True,
+              parapet_runoff=None):
     """LOD1 wall edge: cheap (8-14 triangles) but not a box face - plinth, window zone (office / block: far facade
-    material, UV1 = (bay, storey) grid), wall above, projecting coping at the attic. runoff: as wall_with_openings
+    material, UV0 = storey atlas), wall above, projecting coping at the attic. runoff: as wall_with_openings
     (hall_wall_* bands get the same wall-top TEXCOORD_1 as LOD0, so the streaks do not pop at the LOD switch).
     pieces(layer): draws the wall zbot..zt itself (halls: the LOD0 plinth / colour bands / dock openings, see build());
     lod1_wall then only adds the coping ledge."""
@@ -2027,6 +2037,8 @@ def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh
             return
         if uv1 is None and str(mat).startswith("hall_wall"):
             uv1 = runoff_uv1(runoff, u_acc, u_acc + L, z0, z1)
+        elif parapet_runoff is not None and MT.M.get(mat, {}).get("runoff") and mat != plinth:
+            uv1 = parapet_lod1_uv1(parapet_runoff, u_acc, u_acc + L, z0, z1)
         acc.quad(lay, mat, P(a, z0), P(c_, z0), P(c_, z1), P(a, z1),
                  uv=[[u_acc, z0 - zref], [u_acc + L, z0 - zref], [u_acc + L, z1 - zref], [u_acc, z1 - zref]],
                  uv1=uv1, col=bcol)
@@ -2084,7 +2096,10 @@ def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh
             pv0, pv1 = FA.FAR_PLAIN_V
 
             def fq(u0, u1, z0, z1, uv):
-                acc.quad(lay, far, P(a + d_ * u0, z0), P(a + d_ * u1, z0), P(a + d_ * u1, z1), P(a + d_ * u0, z1), uv=uv, col=col)
+                uv1 = (parapet_lod1_uv1(parapet_runoff, u_acc + u0, u_acc + u1, z0, z1)
+                       if MT.M.get(far, {}).get("runoff") else None)
+                acc.quad(lay, far, P(a + d_ * u0, z0), P(a + d_ * u1, z0), P(a + d_ * u1, z1), P(a + d_ * u0, z1),
+                         uv=uv, uv1=uv1, col=col)
             pu0, pu1 = FA.FAR_PLAIN_U          # ADR 0184: a bay without a balcony slab edge
             plain = [[pu0, pv0], [pu1, pv0], [pu1, pv1], [pu0, pv1]]
             kk = sh / FA.FAR_ROW_H
@@ -2428,6 +2443,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             rule = FR.facade_rule(facades, nout, L)
             wall_e = rule["wall"] if rule else wall  # wall colour of this edge (ADR 0180)
             lod1_main, lod1_zone = wall_e, None      # LOD1 colours follow what dominates the LOD0 wall (W-H4)
+            lod1_parapet = None
             lod1_wins = None
             lod1_pieces = None
             lod1_gfn = None
@@ -2651,8 +2667,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                         usplits = [FK.safe_u(um - 1.6, ops, L), FK.safe_u(um + 1.6, ops, L)]
                 lod1_ro = ((zt, RUNOFF_PERIOD_M * FK.hfloat(key, "runoff_u"), 0.6 + 0.7 * FK.hfloat(key, "runoff_l"))
                            if str(wall).startswith("hall_wall") else None)
-                # r10 r2: flat-roofed blocks and offices streak under the attic coping too (LOD0 only: the LOD1 window
-                # zone is the row atlas, it has no wall-top UV1). neon-outbuildings2-s24: rural outbuildings also get
+                # r10 r2: flat-roofed blocks and offices streak under the attic coping. Regions opting in also
+                # give LOD1 the same wall-top coordinates alongside the row atlas. Rural outbuildings get
                 # under-eave runoff streaks on LOD0 plaster walls (0 extra tris, 0 extra draws).
                 lod0_ro = lod1_ro
                 if lod0_ro is None and ((typ in ("block", "office") and not pitched)
@@ -2660,6 +2676,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                     lod0_ro = (zt, RUNOFF_PERIOD_M * FK.hfloat(key, "runoff_u"),
                                (0.45 + 0.45 * FK.hfloat(key, "runoff_l")) if rural_shed
                                else (0.5 + 0.6 * FK.hfloat(key, "runoff_l")))
+                    if typ in ("block", "office") and b.get("lod1_parapet_runoff"):
+                        lod1_parapet = lod0_ro
                 # accent colour on the gable ends only: an edge across the long axis, about as long as the block is
                 # deep (before r10 every edge < 16 m qualified, so stepped blocks came out accent-coloured all round)
                 gable_accent = (insulated and L < 16 and FK.hfloat(key, "gable") < 0.6 and L > 0.7 * rect_short and
@@ -2857,7 +2875,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             # collision: plain wall
             acc.quad("collision", "collision_building", [a[0], a[1], zbot], [c_[0], c_[1], zbot], [c_[0], c_[1], zt],
                      [a[0], a[1], zt])
-            # LOD1 (v3.1): plinth band, window zone with the far facade material (window grid in UV1), wall above,
+            # LOD1 (v3.1): plinth band, window zone with the far facade material (storey atlas in UV0), wall above,
             # projecting coping at the attic; pitched houses keep the plain wall (or plinth band on small_town tiles)
             if not front_e:          # a frontage drew its LOD1 wall itself (FR.wall)
                 lod1_wall(acc, typ, lod1_main, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh, zbase,
@@ -2865,7 +2883,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                           pieces=lod1_pieces, fkey=f"{key}:{ei}", balcony=bal_group if ei in bal_edges else False,
                           plinth=plinth_lod1, ground=lod1_gfn, authored=(rule, lod1_wins) if rule else None,
                           small_town=st_mode, zpl_override=st_zpl, town_windows=st_town_win,
-                          col=edge_col, col_plinth=col_plinth, coping=not hall_trim_m)
+                          col=edge_col, col_plinth=col_plinth, coping=not hall_trim_m, parapet_runoff=lod1_parapet)
             if typ == "house" and LOD1_HOUSE_OPENINGS:
                 # ADR 0124 r2: the LOD1 prism of a house carries its windows and door as dark quads 5 cm proud of the
                 # wall, in a material the LOD1 of a house chunk already has (no new draw). The Low scene shows LOD1

@@ -730,6 +730,8 @@ for _k, _ws in _FAR_WALLS.items():
             M[f"{_w}__far_{_k}"] = {"color": M[_w]["color"], "rough": M[_w]["rough"], "base": _w,
                                     "texture_set": "facade_far", "set_tile": True, "tint_linear": True,
                                     "sky_occ": [SKY_OCC_STRUCT_X, 0.9]}
+            if M[_w].get("runoff"):
+                M[f"{_w}__far_{_k}"]["runoff"] = True
 
 # Sky occlusion (ADR 0060, review r7 N-2 "no dark accents"): the engine lights the world with the sky SH and a sky
 # reflection probe and has no screen-space AO, so (a) faces looking down (deck soffits, eaves, canopy and balcony
