@@ -1853,3 +1853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przesunięto punkt cięcia o 2829 próbek i usunięto średnią w generatorze. Standardowy `render_all.py --quick` odtworzył parę, w repo podmieniono tylko 2 WAV. Pomiar 50 ms z obu stron złącza daje +8,41 → −0,16 dB na zewnątrz i +8,00 → −0,58 dB w kabinie.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/audio/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` z lokalnym `soundfile` w `PYTHONPATH`.
+
+## codex-b144-s25 · przekazanie
+
+- Pytest zakończył się wynikiem 192/192 w 235,18 s. Obejrzano PNG obu wariantów przed i po, zapisano cztery WAV A/B po 8 s przy 0 dB i zweryfikowano 15 plików w głównym katalogu `artifacts/codex-b144-s25/`. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b144-s25`. Plan odbioru Win64 i komendy High clear/overcast zapisano w `artifacts/codex-b144-s25/WYNIKI.md`.
