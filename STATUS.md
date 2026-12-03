@@ -1941,3 +1941,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest 92/92, w tym 77/77 z czterech plików budżetowych. WYNIKI.md i dowody w `artifacts/codex-b199-s25/`. Kafle do odświeżenia z powodu B-199: brak. Kontrola Unity opisana dla lidera po publikacji #12.
 - Następny krok lidera po #12. `git diff e02541328..codex-b199-s25 -- tools/worldgen tests/gis/test_wave_preflight.py docs/owner/BACKLOG-S21.md STATUS.md`.
+
+## codex-b199fix-s25 · rozpoznanie
+
+- Baza `a2f8a3a28` zawiera optymalizację B-199 i jej pomiary. Recenzja oraz sprawdzenie kodu potwierdzają współdzielenie SHA-256 pomiędzy etapami na podstawie metadanych. W HANDOVER i raportach brak późniejszej poprawki tej granicy.
+- Następny krok po dodaniu przypadku nadpisania archiwum. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tests/gis/test_wave_preflight.py -k in_place --basetemp artifacts/codex-b199fix-s25/tmp-before`.
