@@ -1923,3 +1923,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Liczba wpisów 193 → 213, wszystkie wcześniejsze wiersze zachowane. Budżety GIS 77/77. Dodatkowe testy 33 PASS, 1 FAIL w historycznym wzorcu tekstur ADR 0281 (brakuje field_bale_atlas). Zawężono B-207/B-209/B-211 po sprawdzeniu dowodów i potwierdzono stary bbox mozaiki ORTO. Raport i dowody w artifacts/codex-backlog-r9-s25, brak kafli do odświeżenia po audycie.
 - Następny krok lidera po publikacji #12. `git diff bcf9690c5..codex-backlog-r9-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Unity opisano w WYNIKI.md.
+
+## codex-b207-s25 · rozpoznanie
+
+- Raport fali 21 potwierdza włączenie torów w 07 i 08, a B-153 na `c1969ae90` ma własne podejścia. Baza `e02541328` zawiera sylwetę 09; brakuje w niej osprzętu B-153 i wspólnego pomiaru dojścia od szwu.
+- Następny krok. `git show c1969ae90:Data/Regions/dk65-grajewo-09/overrides.yaml` i odczyt lokalnego PBF oraz `Data/Plans/d67-etap3/szwy.csv`.
