@@ -113,3 +113,11 @@ noc cab-driver 1,32 → 1,69 ms, cab-dash 1,46 → 2,86 ms (jeden przebieg, rozr
 - Rendery (obejrzane): `lamp-truck`, `lamp-trailer`, `plate-trailer`, `plate-truck-bobtail` noc pozycyjne / pozycyjne+stop High i Low,
   zmierzch High; `cab-driver` (FOV 70), `cab-dash`, `cab-hub` noc / zmierzch / clear High, Ultra, Low.
   Dowody: `artifacts/night-truck-s24/view/` (≤ 960 px, lewa = przed, prawa = po), liczby `base-*.txt`, `final-*.txt`, `after3-time.txt`.
+
+## B-085 — oświetlenie materiałów przez tylne czerwone komory
+
+Generatory prefabów zapisują z LOD0 pozycję, oś i pole komór pozycyjnych, stopu i tylnego przeciwmgłowego. `TruckLights` przesyła stan źródeł ciągnika i podpiętej naczepy przed ograniczeniem ekranowym lamp. Zapis działa niezależnie od widoczności LOD i halo. Prefaby sprzed zmiany otrzymają emitery po ponownym wygenerowaniu.
+
+`World PBR`, `World Surface` i `Truck Exterior` dodają czerwony składnik do oświetlenia materiału. Źródła mają rozsył cosinusowy, wygaszanie w promieniu 4,5 m i poprawkę na skończony rozmiar komory. Wariant z `lampPoolSpecular` uwzględnia odbicie kierunkowe i szorstkość odbiornika. Pod belką słabe odbicie od przybliżonej płaszczyzny drogi doświetla metal od dołu. Parametry rozsyłu, odbicia i zasięgu to `WORKING_VALUE`. Model nie oblicza zasłaniania światła przez geometrię. Nie tworzy obiektów Light, geometrii ani dodatkowych przebiegów renderowania.
+
+Do odbioru służą `rq_rearspill=0` i flagi Visual QA `nohalo` oraz `rearoff`. Sprawdzenie offline na eksportach FBX wraz z próbkami RGB jest w `artifacts/codex-b085-lampbeam-s25/WYNIKI.md`. Kontrola materiałów URP i czasu PC Low/High pozostaje otwarta. Kafle do redo: brak.

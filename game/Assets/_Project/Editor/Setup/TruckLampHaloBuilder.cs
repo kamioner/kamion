@@ -157,17 +157,26 @@ namespace Game.Editor.Setup
 
         /// <summary>Adds a "LampHalo" child (identity transform) to every LOD0 renderer whose mesh has red rear emitters.
         /// Returns the number of halo quads.</summary>
-        public static int Attach(IEnumerable<Renderer> lod0, string meshDir, Material mat, string prefix)
+        public static int Attach(IEnumerable<Renderer> lod0, string meshDir, Material mat, string prefix,
+            out TruckLights.RearEmitter[] rearEmitters)
         {
             Directory.CreateDirectory(Path.Combine(EditorTools.ProjectRoot, meshDir));
             int quads = 0;
             var groups = new HashSet<int>(HaloGroups);
+            var emitters = new List<TruckLights.RearEmitter>();
             foreach (var r in lod0)
             {
                 var mf = r != null ? r.GetComponent<MeshFilter>() : null;
                 if (mf == null || mf.sharedMesh == null) continue;
                 var cs = Clusters(mf.sharedMesh, groups);
                 if (cs.Count == 0) continue;
+                foreach (var c in cs)
+                    if (c.group == LampPhotometry.TailBrake || c.group == LampPhotometry.Tail ||
+                        c.group == LampPhotometry.Stop || c.group == LampPhotometry.FogRear)
+                        emitters.Add(new TruckLights.RearEmitter
+                        {
+                            frame = r.transform, centre = c.centre, axis = c.normal, area = c.area, group = c.group
+                        });
                 var mesh = BuildMesh(cs, $"{prefix}_LampHalo_{r.name}");
                 string path = $"{meshDir}/{mesh.name}.asset";
                 var old = AssetDatabase.LoadAssetAtPath<Mesh>(path);
@@ -188,6 +197,7 @@ namespace Game.Editor.Setup
                 foreach (var c in cs)
                     Debug.Log($"[LAMP_HALO] {prefix} {r.name} group {c.group} centre {c.centre:F3} normal {c.normal:F2} area {c.area * 1e4f:F1} cm2");
             }
+            rearEmitters = emitters.ToArray();
             return quads;
         }
     }

@@ -127,6 +127,7 @@ Shader "Kamion/World PBR"
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "../../Rendering/Shaders/KamionLampPools.hlsl"
+        float _KamionExposure;
         #include "../../Rendering/Shaders/VegetationGround.hlsl"
         #include "../../Rendering/Shaders/KamionRoadStains.hlsl"   // ADR 0194
         CBUFFER_START(UnityPerMaterial)
@@ -1912,6 +1913,7 @@ Shader "Kamion/World PBR"
                 env *= 1.0 - _SkyOcc.y * (1.0 - smoothstep(0.05, 0.45, R.y));
                 color += ambient + env;
                 color += KamionLampPoolsLit(pw, nw, V, r, r2, diffColor, specColor);   // street-lamp pools (ADR 0062, 0191)
+                color.r += KamionRearLampsRed(pw, nw, V, r, diffColor.r, specColor.r, _KamionExposure, false);
 
             #if defined(_NIGHTWIN)
                 {

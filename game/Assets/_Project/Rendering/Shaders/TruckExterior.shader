@@ -653,6 +653,9 @@ Shader "Kamion/Truck Exterior"
                 if (glossTrim > 0.001) s.occlusion = m.r * (1.0 - glossTrim);
                 half4 col = UniversalFragmentPBR(input, s);
                 col.rgb += KamionStreetLampDiffuse(input.positionWS, input.normalWS) * s.albedo * (0.96h * (1.0h - s.metallic));
+                col.r += KamionRearLampsRed(input.positionWS, input.normalWS, input.viewDirectionWS,
+                    max(rough * rough, 0.002), s.albedo.r * (0.96h * (1.0h - s.metallic)),
+                    lerp(0.04h, s.albedo.r, s.metallic), _KamionExposure, true);
                 if (glossTrim > 0.001)
                 {
                     half3 v = input.viewDirectionWS;
