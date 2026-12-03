@@ -37,7 +37,7 @@ namespace Game.Controls
         {
             if (float.IsNaN(rawMin) || float.IsInfinity(rawMin)) rawMin = 0f;
             if (float.IsNaN(rawMax) || float.IsInfinity(rawMax)) rawMax = 1f;
-            if (float.IsNaN(rawCentre) || float.IsInfinity(rawCentre)) rawCentre = 0.5f * (rawMin + rawMax);
+            if (float.IsNaN(rawCentre) || float.IsInfinity(rawCentre)) rawCentre = WheelAxisMath.Midpoint(rawMin, rawMax);
             if (Math.Abs(rawMax - rawMin) < 1e-4f) rawMax = rawMin + 1f;
             deadZoneLow = WheelAxisMath.Clamp(float.IsNaN(deadZoneLow) ? 0f : deadZoneLow, 0f, 0.5f);
             deadZoneHigh = WheelAxisMath.Clamp(float.IsNaN(deadZoneHigh) ? 0f : deadZoneHigh, 0f, 0.5f);
@@ -49,6 +49,7 @@ namespace Game.Controls
     {
         public static float Clamp(float x, float lo, float hi) => x < lo ? lo : (x > hi ? hi : x);
         public static float Clamp01(float x) => x < 0f ? 0f : (x > 1f ? 1f : x);
+        internal static float Midpoint(float a, float b) => (float)(((double)a + b) * 0.5);
 
         /// <summary>Raw position as a 0..1 fraction of the calibrated travel (rawMin → 0, rawMax → 1; inverted when asked).</summary>
         public static float Travel(float raw, AxisCalibration c)
@@ -82,11 +83,16 @@ namespace Game.Controls
             bool ascending = hi >= lo;
             // Keep the centre strictly inside the travel.
             float mn = ascending ? lo : hi, mx = ascending ? hi : lo;
-            if (ce <= mn || ce >= mx) ce = 0.5f * (lo + hi);
-            float s;
-            if (ascending ? raw >= ce : raw <= ce) s = (raw - ce) / (hi - ce);
-            else s = -(raw - ce) / (lo - ce);
-            s = Clamp(s, -1f, 1f);
+            if (ce <= mn || ce >= mx) ce = Midpoint(lo, hi);
+            // A collapsed interval (or endpoints one float apart) has no usable neutral.
+            if (!(ce > mn && ce < mx)) return 0f;
+            // Finite float endpoints can still overflow when subtracted.
+            double delta = (double)raw - ce;
+            bool towardMax = ascending ? raw >= ce : raw <= ce;
+            double normalized = towardMax
+                ? delta / ((double)hi - ce)
+                : -delta / ((double)lo - ce);
+            float s = Clamp((float)normalized, -1f, 1f);
             if (c.invert) s = -s;
             float dz = Clamp(c.deadZoneLow, 0f, 0.5f);
             float a = Math.Abs(s);

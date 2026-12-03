@@ -1918,3 +1918,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano dziesięć kombinacji JSON ustawień i profilu do istniejącego runnera. Siedem przeszło, trzy skrajne zapisy dały `ArithmeticException`. Pełny runner ma też sześć starszych niezgodności schematu 5/6. Dowody w `artifacts/codex-b191-s25/`.
 - Następny krok po poprawce. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj --filter FullyQualifiedName~WheelCalibrationTests`.
+
+## codex-b191-s25 · poprawka osi
+
+- Obliczenie środka i obu półzakresów bez przepełnienia. Gdy nie da się przedstawić wewnętrznego środka, skręt i oba pedały otrzymują zero. Próba B-191 10/10 zielona.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
