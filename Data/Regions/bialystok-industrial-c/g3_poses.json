@@ -5,8 +5,8 @@
  "generated_by": "python scripts/g3_poses.py export --region bialystok-industrial-c",
  "adr": "docs/adr/0246-zrzuty-a16-poz-par-zdjeciowych-g3.md",
  "inputs": {
-  "Data/Regions/bialystok-industrial-c/sbs_cameras.json": "5317a1817965957443a8b2a7434e71284a94571b294fb02f7942c575d0a0c8af",
-  "Data/Regions/bialystok-industrial-c/sbs_references.json": "95a8f7a7e255c0d1e78d4ff7c6768427a124b14a19062bf18a2d3cefe02594fc"
+  "Data/Regions/bialystok-industrial-c/sbs_cameras.json": "bb814586968d0214aa1aece176e89987fa2509cf2c7636c4fef612347e17aa17",
+  "Data/Regions/bialystok-industrial-c/sbs_references.json": "ff0d14147d7d7915302265b74b7c9cd37a0443134f20a3fecdf2e3f669eaa137"
  },
  "count": 42,
  "count_note": "every camera of sbs_cameras.json (kind photo_match); the 42 pairs of the s16b review (docs/reports/visual/REVIEW-2026-11-13-s16b-final.md, 27 R / 15 P / 0 N)",
@@ -648,9 +648,9 @@
     140.7155
    ],
    "look_at": [
-    462.5443,
-    -678.9174,
-    155.2493
+    460.6729,
+    -676.6847,
+    152.0553
    ],
    "fov_deg": 73.7398,
    "pose_confidence": "C",
@@ -660,7 +660,7 @@
     "cameras_file": "Data/Regions/bialystok-industrial-c/sbs_cameras.json",
     "cameras_index": 16,
     "references_file": "Data/Regions/bialystok-industrial-c/sbs_references.json",
-    "pose_reason": "ADR 0161 (s16): probe sbs-p161-12592312-s85; anchors: viaduct pier row, link edge barrier",
+    "pose_reason": "B-032: dopasowanie offline, styk przyczółka z pomostem, stopa narożnika przyczółka nad barierą, prześwit pod pomostem przy bliższej podporze",
     "note": "ADR0103 photo GPS/heading; NMT+eye/FOV/pitch WORKING_VALUE; see sbs_references.json"
    },
    "reference": {
@@ -1077,9 +1077,9 @@
     132.7372
    ],
    "look_at": [
-    -347.9607,
-    -144.3376,
-    135.3864
+    -347.9199,
+    -144.3686,
+    136.0696
    ],
    "fov_deg": 58.71551,
    "pose_confidence": "B",
@@ -1089,7 +1089,7 @@
     "cameras_file": "Data/Regions/bialystok-industrial-c/sbs_cameras.json",
     "cameras_index": 27,
     "references_file": "Data/Regions/bialystok-industrial-c/sbs_references.json",
-    "pose_reason": "ADR 0140 (s13): probe sbs-p140-367829-s0; anchors: near-road vanishing point y 384 px photo vs 403 px render before (x within 6 px)",
+    "pose_reason": "B-032: dopasowanie offline, szczyt słupa WN, łączenie ramion najbliższej latarni Y, portal w oddali",
     "note": "ADR0103 photo GPS/heading; NMT+eye/FOV/pitch WORKING_VALUE; see sbs_references.json"
    },
    "reference": {
@@ -1194,9 +1194,9 @@
     133.657
    ],
    "look_at": [
-    -358.0131,
-    -114.0887,
-    146.8691
+    -357.6971,
+    -115.1207,
+    146.514
    ],
    "fov_deg": 73.7398,
    "pose_confidence": "C",
@@ -1206,7 +1206,7 @@
     "cameras_file": "Data/Regions/bialystok-industrial-c/sbs_cameras.json",
     "cameras_index": 30,
     "references_file": "Data/Regions/bialystok-industrial-c/sbs_references.json",
-    "pose_reason": "ADR 0143 (s14): probe sbs-p143-810896-m0; anchors: photo = car on SE-bound Andersa looking ~51 deg left of the road (kerb vanishing point x ~1440 px), kerb 2.5 x eye height left of the camera, guardrail top below the horizon (eye ~1.0 m)",
+    "pose_reason": "B-032: dopasowanie offline, rozwidlenie najbliższej latarni Y, oprawa latarni przy ekranie",
     "note": "ADR0103 photo GPS/heading; NMT+eye/FOV/pitch WORKING_VALUE; see sbs_references.json"
    },
    "reference": {
@@ -1506,9 +1506,9 @@
     135.4327
    ],
    "look_at": [
-    -534.5002,
-    50.1136,
-    140.9792
+    -537.3234,
+    50.2383,
+    139.0238
    ],
    "fov_deg": 58.71551,
    "pose_confidence": "C",
@@ -1518,7 +1518,7 @@
     "cameras_file": "Data/Regions/bialystok-industrial-c/sbs_cameras.json",
     "cameras_index": 38,
     "references_file": "Data/Regions/bialystok-industrial-c/sbs_references.json",
-    "pose_reason": "ADR 0172 (s18): probe sbs-p172-18201194-s1; anchors: deck corner top-left, carriageway across the whole foreground, nose island on the right; signals differ by epoch (photo 2019 = two short masts, world = orthophoto 2024, owner decision 2026-11-13)",
+    "pose_reason": "B-032: dopasowanie offline, lewy koniec narożnika krawężnika pierścienia, jezdnia na wysokości końca ekranu, wlot drogi w oddali. Zdjęcie z 2019, sygnalizacja świata według ortofoto 2024 (ADR 0172).",
     "note": "ADR0103 photo GPS/heading; NMT+eye/FOV/pitch WORKING_VALUE; see sbs_references.json"
    },
    "reference": {

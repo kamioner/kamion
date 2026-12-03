@@ -1738,3 +1738,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono 6/6 zdjęć po rektyfikacji z sumami zgodnymi z rejestrem. Obejrzano rendery bazowe obu pogód z istniejących meshy High w Blenderze. Pomiar roboczy odróżnia problem dwóch tablic od dopasowania kadru.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b032-sbs-s25/calibrate.py`.
+
+- Skorygowano azymut i pochylenie czterech kamer na kotwicach zdjęcie/Blender, z zachowaniem intrinsics i pozycji ENU. Eksport ADR 0246 potwierdza 42 aktualne pozy w obu kopiach.
+- Następny krok: `blender -b --python artifacts/codex-b032-sbs-s25/render.py -- po`.
