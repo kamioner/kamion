@@ -1721,3 +1721,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt wejściowy na ffb2fd3e6 potwierdził rząd latarni Y Kuronii z ADR 0179 w istniejącym eksporcie Dojlid. Warianty wiat losuje reguła 0162, a generator nie emituje progu. P12-072 wymaga sprawdzenia liczby i położenia fizycznych progów osobno od znaków.
 - Następny krok: `Get-Content Data/Regions/bialystok-dojlidy/control_cameras_photo.authored.json` i porównanie pięciu kamer z instancjami oraz źródłami P11/P12.
+
+- Inwentarz potwierdził 23 latarnie Y, 24 wiaty i brak A-11a w 64 zgodnych z manifestem chunkach. Wszystkie 8 pozycji P12-072 leży na północ od granicy regionu. Reguła Dojlid zastępuje jedną wiatę z `shelter=no` przez słupek D-15. Testy wyposażenia wraz z kontrolą płotu: 20/20.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b042-dojlidy-s25/replay-stop.py` i render przed/po.

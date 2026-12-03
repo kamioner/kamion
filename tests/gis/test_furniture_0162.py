@@ -107,6 +107,39 @@ def test_shelter_variant_shares():
     assert FU.shelter_variant((12.3, 45.6)) == FU.shelter_variant((12.3, 45.6))
 
 
+def test_dojlidy_explicit_no_shelter_preserves_the_stop():
+    from roads import network, pipeline
+    from streetscape import sources
+
+    region_id = "bialystok-dojlidy"
+    region = pipeline.load_region(region_id)
+    origin = (region["origin"]["x"], region["origin"]["y"])
+    net, _, overrides, _ = pipeline.build_network(region_id)
+    network.assign_sides(net, [])
+    nodes = [node for node in sources.load(region_id)["osm"]["nodes"]
+             if node["osm_node"] in {3000011324, 3248052263}]
+    assert {node["osm_node"]: node["tags"].get("shelter") for node in nodes} == {
+        3000011324: "no", 3248052263: "yes",
+    }
+    data = {"bbox": list(region["bbox"][key] for key in ("xmin", "ymin", "xmax", "ymax")),
+            "osm": {"nodes": nodes, "ways": []}, "bdot10k": {"OT_OIKM_P": [], "OT_BUWT_P": []}}
+    results = []
+    for policy in ([], overrides):
+        placer, report, codes = FU.Placer(lambda e, _n: np.zeros_like(e)), {}, set()
+        FU.misc_points(placer, net, data, origin, report, codes, policy)
+        assert report["points"]["bus_stop"] == 2
+        results.append((placer.items, report, codes))
+
+    before, _, old_codes = results[0]
+    after, report, codes = results[1]
+    assert old_codes == set() and codes == {"D-15"}
+    assert report["bus_stops_without_shelter"] == [3000011324]
+    assert [item["p"] for item in after if item["src"] == "osm:node/3000011324"] == ["sign_post", "plate_D-15"]
+    assert sum(item["p"].startswith("bus_shelter") for item in before) == 2
+    assert sum(item["p"].startswith("bus_shelter") for item in after) == 1
+    assert [item for item in before if item["p"] == "waste_bin"] == [item for item in after if item["p"] == "waste_bin"]
+
+
 def test_u12a_dimensions():
     """'rura ... 60,3 mm', przęsło '48,3 mm', 2000 / 1100 mm, loop 0.64 m (G5 manifest)."""
     m, _, _ = PP.railing_u12a()

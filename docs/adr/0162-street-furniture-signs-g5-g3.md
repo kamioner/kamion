@@ -26,6 +26,15 @@ tablic 2024 dla Putry i al. Tysiąclecia, której gra nie miała. Zakres: tylko 
   (44 / 29 / 7 z 80 — SOURCED); `bus_shelter_black` (starsze grafitowe, G5-020) 15 % — WORKING_VALUE. Wybór
   deterministyczny z położenia przystanku (przeżywa reimport). D-15 jest na stelażu wiaty — osobny słupek D-15 przy
   wiacie usunięty.
+
+#### B-042 — przystanek z OSM `shelter=no`
+
+W Dojlidach nadpisanie `bus_stop_rules: respect_shelter_no` respektuje jawny tag `shelter=no`. Dla
+Żurawia/Borsucza NŻ (OSM 3000011324, ref. 156) zastępuje dach i stelaż znakiem D-15 na słupku w tej
+samej planowanej pozycji. Lico jest skierowane w stronę nadjeżdżającego autobusu. Reguła zachowuje
+instancję kosza i liczbę obsłużonych przystanków. QA zapisuje identyfikatory w `furniture.bus_stops_without_shelter`.
+Tag `shelter=yes` potwierdza obecność wiaty. Jej długość, wiek i kolor pozostają `UNVERIFIED` przy braku
+źródła dla konkretnego przystanku. Brak tagu i sam punkt BDOT zachowują regułę proporcji z ADR 0162.
 - Polityka LOD wariantów: `InstanceImporter.cs` i `build_world.instance_ends` — `StartsWith("bus_shelter")` zamiast
   równości (inaczej warianty znikałyby na 120 m zamiast 300 m). **Jedyna zmiana poza zakresem plików — do akceptacji lidera.**
 - Krawężnik przystankowy 16 cm (G5): geometria dróg — zgłoszone do 0161, nie zmieniane.
