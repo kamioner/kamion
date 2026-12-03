@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Generator odtwarza `Rephase` i equal-power na istniejących pętlach TyreScrub. Wspólny WAV dla startów oddalonych o 2,22 s daje −0,032 dB w środku względem końców oraz tłumienie −89,98 dB w prążku 308,33 Hz. Obejrzano PNG obwiedni i widma.
 - Następny krok. `Get-Content artifacts/codex-b164-s25/pomiary.json` i wpisanie wyniku odbioru do raportu oraz obu wierszy B-164.
+
+## codex-b164-s25 · odbiór i przekazanie
+
+- Uzupełniono oba wiersze B-164. Kontrola 8 WAV i 77/77 testów GIS zakończone. Obejrzano PNG i zweryfikowano SHA-256 kopii 13 plików przekazanych do wspólnego katalogu `artifacts/codex-b164-s25`. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `Get-Content artifacts/codex-b164-s25/WYNIKI.md` i kontrola odsłuchu w buildzie PC według wskazanego scenariusza.

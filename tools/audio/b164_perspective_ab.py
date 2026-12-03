@@ -28,11 +28,12 @@ def read_pcm(path):
 
 
 def write_pcm(path, samples, rate):
-    if np.max(np.abs(samples)) >= 1:
+    quantized = np.rint(samples * 32768)
+    if quantized.min() < -32768 or quantized.max() > 32767:
         raise ValueError(f"{path}: clipping at unity gain")
     with wave.open(str(path), "wb") as wav:
         wav.setparams((1, 2, rate, 0, "NONE", "not compressed"))
-        wav.writeframes(np.rint(samples * 32768).astype("<i2").tobytes())
+        wav.writeframes(quantized.astype("<i2").tobytes())
 
 
 def db_power(power):
@@ -41,7 +42,7 @@ def db_power(power):
 
 def mix(ext, cab, blend):
     # TyreScrub uses fallback gain 1. Isolate Set's law at fixed gain and pitch 1.
-    angle = blend * np.float32(1.5707964)
+    angle = np.asarray(blend, dtype=np.float32) * np.float32(1.5707964)
     return ext * np.cos(angle) + cab * np.sin(angle)
 
 
