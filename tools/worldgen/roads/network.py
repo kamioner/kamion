@@ -124,6 +124,7 @@ class EdgeSection:
     surface_osm: str | None = None
     osm_sidewalk: dict | None = None
     provenance: dict = field(default_factory=dict)
+    osm_way: int | None = None
 
     def lane_w_at(self, hw):
         """Lane width at half-width hw (scalar or array): `lane_w`, or the local share of the carriageway where the
@@ -223,7 +224,8 @@ def edge_section(e: dict) -> EdgeSection:
     split = (lambda t: t.split("|") if t else None)
     ms = _v(a, "maxspeed")
     return EdgeSection(
-        edge_id=e["id"], highway=hw, cls=cls, oneway=oneway, lanes=lanes, lanes_fwd=fwd, lanes_bwd=bwd,
+        edge_id=e["id"], osm_way=e.get("osm_way"), highway=hw, cls=cls, oneway=oneway, lanes=lanes,
+        lanes_fwd=fwd, lanes_bwd=bwd,
         lane_w=round(lw, 3), edge_strip=edge, width=round(width, 3), width_src=wsrc,
         surface_mat=SURFACE_MAT.get(surf, "road_asphalt"), bridge=bool(_v(a, "bridge")),
         layer=int(_v(a, "layer", 0) or 0), roundabout=roundabout, maxspeed=float(ms) if ms else None,

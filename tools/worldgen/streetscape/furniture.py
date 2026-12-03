@@ -1195,8 +1195,27 @@ def crossing_signs(pl, net, ctx_points, report, codes):
 
 
 def direction_boards(pl, net, graph_attrs, report, boards):
-    """Schematic E-2 boards at the start of *_link chains with a destination tag."""
+    """Schematic E-2 boards at signed approaches to one-way links (ADR 0236)."""
+    from . import brand_filter as BF
     import streetscape.signs as SG
+
+    def content(attrs):
+        dest = (attrs.get("destination") or {}).get("v") or ""
+        names, _ = BF.neutral_destinations([x.strip() for x in dest.split(";") if x.strip()])
+        return dest, names, SG.direction_refs(attrs)
+
+    # Endpoint sections are in travel orientation even when the chain runs backwards.
+    incident = {}
+    for c in net.chains:
+        if c.meta.get("absorbed"):
+            continue
+        for node, (edge_id, reversed_edge), at_start in (
+            (c.node_a, c.edges[0], True), (c.node_b, c.edges[-1], False)
+        ):
+            section = net.sections[edge_id]
+            if section.highway != "service":
+                incident.setdefault(node, []).append((c, section, reversed_edge == at_start))
+
     n = 0
     for c in net.chains:
         if c.meta.get("absorbed"):
@@ -1210,10 +1229,21 @@ def direction_boards(pl, net, graph_attrs, report, boards):
         if not sec.highway.endswith("_link") or not sec.oneway:
             continue
         a = graph_attrs.get(sec.edge_id, {})
-        dest = (a.get("destination") or {}).get("v")
-        if not dest:
+        dest, names, refs = content(a)
+        if not names:
             continue
-        refs = SG.direction_refs(a)
+        # A service access can split a ramp into two chains without adding another signed approach.
+        others = [(prev, section, arrives) for prev, section, arrives in incident.get(entry, ()) if prev is not c]
+        if sec.osm_way is not None and len(others) == 1:
+            prev, upstream, arrives = others[0]
+            if arrives and upstream.oneway and upstream.osm_way == sec.osm_way and upstream.highway.endswith("_link"):
+                prev_start = not bool((prev.dirn > 0).mean() >= 0.5)
+                trim = prev.t_b if prev_start else prev.t_a
+                prev_sec = prev.section(prev.length - trim - 1 if prev_start else trim + 1, net.sec_list)
+                _, prev_names, prev_refs = content(graph_attrs.get(prev_sec.edge_id, {}))
+                if (prev.length > trim + 6 and prev_sec.osm_way == sec.osm_way
+                        and prev_names[:3] == names[:3] and prev_refs[:2] == refs[:2]):
+                    continue
         s = c.t_a + 6 if fwd else c.length - c.t_b - 6
         if not (0 < s < c.length):
             continue
@@ -1224,10 +1254,6 @@ def direction_boards(pl, net, graph_attrs, report, boards):
         kind, h, w, ext = side_surface_offset(c, side, s)
         t, _ = c.line.frame(s)
         key = f"E-2_{_h(dest + ';'.join(refs)) % 100000:05d}"
-        from . import brand_filter as BF
-        names, _dropped = BF.neutral_destinations([x.strip() for x in dest.split(";") if x.strip()])
-        if not names:                       # ADR 0236: no company / brand on a board (as signs_route._arm_label)
-            continue
         if key not in boards:
             im, wm, hm = SG.direction_board(names, refs, green=bool(refs))
             boards[key] = (round(wm, 3), round(hm, 3), im)

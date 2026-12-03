@@ -1833,3 +1833,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt `codex-signs-etap-s25` i ADR 0236 potwierdzają parę E-2 [669] na w598865197. Graf ma dwa fragmenty tej samej łącznicy przy n5887401131 i boczną drogę `service` w623402538. Osobna łącznica w318135586 dochodzi do n6063790965 z tym samym licem.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_direction_signs_0236.py -k direction_board` po dodaniu próby topologii.
+
+## codex-b136-s25 · reguła E-2 i regresja
+
+- Reguła porównuje skierowane odcinki tego samego OSM way oraz widoczne wiersze i numery. Osobne łącznice, zmiana treści i rzeczywiste rozwidlenia zachowują tablice. Próby deduplikacji, odrębnych wlotów, za krótkiego początku i szwu: 12/12.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b136-s25/audyt.py` i uruchomienie czterech testów budżetowych.
