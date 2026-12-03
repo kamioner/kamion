@@ -1440,3 +1440,6 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b035b-floors-s25
 - Krok 1. Audyt main e02057b09, ADR 0185/0196 i pomiaru rundy 1. Posadzka nadal ma bazę w medianie NMT; istniejący conform pod obrysem ogranicza teren do wygładzonego NMT, które nie wyznacza poziomu posadzki.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b035b-floors-s25/measure.py
+
+- Krok 2. Pomiar rundy 1 odtworzył 15/161 parterów i 64 budynki z zasłoniętym otworem na NMT. Zapisany conform daje 11/161 i 49 budynków, bez nowych przypadków budynkowych. Pierwsza wersja korekty uwzględnia posadzkę i rzeczywiste progi po podziale ścian.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b035b-floors-s25/measure.py

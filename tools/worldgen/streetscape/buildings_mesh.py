@@ -23,6 +23,7 @@ import hashlib
 import math
 
 import numpy as np
+from .foundation_grade import OPENING_KINDS
 import shapely
 from shapely.geometry import Polygon
 
@@ -467,8 +468,10 @@ def classify(p, area, ovr):
 class Acc:
     """Triangle accumulator per (layer, material)."""
 
-    def __init__(self):
+    def __init__(self, foundation=None, footing=None):
         self.d = {}
+        self.foundation = foundation
+        self.footing = footing
 
     def add(self, layer, mat, V, T, UV=None, UV1=None, COL=None):
         V = np.asarray(V, float)
@@ -891,6 +894,8 @@ def wall_with_openings(acc, layer, mat, p0, d, nout, L, zb, zt, openings, u0=0.0
     d3 = np.append(d[:2], 0.0)
     for (ua, ub, va, vb, depth, kind, mat_in), o_tint in [(o[:7], o[7] if (o[5] == "barn_door" and len(o) > 7) else None)
                                                           for o in ops]:
+        if acc.foundation is not None and layer == "buildings" and kind in OPENING_KINDS:
+            acc.foundation.add_opening(p0 + d * ua, p0 + d * ub, va, acc.footing)
         back = -n3 * depth
         A, B, C, D = (np.array(P(ua, va)), np.array(P(ub, va)), np.array(P(ub, vb)), np.array(P(ua, vb)))
         if depth <= 0.0 and isinstance(mat_in, tuple):
@@ -2082,7 +2087,8 @@ def lod1_wall(acc, typ, wall, a, c_, nout, L, zbot, zref, zt, u_acc, storeys, sh
     acc.quad(lay, "hall_flashing", P(a + o, za), P(c_ + o, za), P(c_, zb_), P(a, zb_))
 
 
-def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None, heroes=None, rural_walls=None):
+def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None, heroes=None, rural_walls=None,
+          foundation=None):
     """Generate building meshes into buf; returns dock descriptions (for the paved aprons).
     heroes: streetscape.hero_depot.plan() result - a hero building takes its dock rows from the asset spec and, when
     the asset is ready, keeps only its collision prism (the visible hall is the asset, ADR 0071)."""
@@ -2123,7 +2129,7 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
         h = roof_height(b, zref)
         ztop = zref + h
         key = b["id"]
-        acc = Acc()
+        acc = Acc(foundation, zbot + 0.05)
         if b["ovr"].get("lod2_shell"):
             counts[typ] -= 1
             counts["lod2_shell"] = counts.get("lod2_shell", 0) + 1
@@ -2223,6 +2229,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
             roofs_other[rk] = roofs_other.get(rk, 0) + 1
         if pitched and typ != "house":      # storeys fit under the eave (the LoD1 height includes a part of the roof)
             storeys, sh, zbase = storey_plan(typ, roof.zeave - zref + 0.5, p, sub)
+        if foundation is not None and typ in ("block", "office"):
+            foundation.add_floor(poly, zref + zbase, acc.footing)
         # ADR 0238: rule shopfront of a pavilion on the wall nearest to a road - only for buildings with no authored
         # set (an override keeps the facade its review approved)
         pav = sub == "pawilon" and not front and not facades and not (set(b["ovr"]) - OVR_ROOF_ONLY) and not pitched
