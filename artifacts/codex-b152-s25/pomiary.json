@@ -1,0 +1,236 @@
+{
+  "nmt_sheets": [
+    "83184_1736349_N-34-107-B-c-2-3.asc"
+  ],
+  "nmt_replaced_under_decks": 21,
+  "cameras": [
+    {
+      "id": "suprasl_most_cab",
+      "pos": [
+        -32.0,
+        -46.0,
+        7.207498168945307
+      ],
+      "look_at": [
+        -20.831469019378975,
+        -29.441971892505947,
+        8.254217293804183
+      ],
+      "fov_deg": 49
+    },
+    {
+      "id": "suprasl_most_rzeka",
+      "pos": [
+        -42.0,
+        22.0,
+        3.7900024414062443
+      ],
+      "look_at": [
+        -23.769068730088193,
+        14.261428799874249,
+        6.573464460607553
+      ],
+      "fov_deg": 51
+    },
+    {
+      "id": "poludnie",
+      "pos": [
+        1.1038657673345647,
+        -34.531553186025704,
+        6.358999999999995
+      ],
+      "look_at": [
+        -21.17100000000005,
+        -29.450000000000045,
+        2.3589999999999947
+      ],
+      "fov_deg": 51
+    },
+    {
+      "id": "polnoc",
+      "pos": [
+        33.115786966527565,
+        9.432219786764307,
+        5.739999999999995
+      ],
+      "look_at": [
+        21.520999999999958,
+        29.118000000000052,
+        1.7399999999999949
+      ],
+      "fov_deg": 51
+    }
+  ],
+  "before": {
+    "id": "suprasl-dw676-tied-arch",
+    "status": "applied",
+    "chain": "c:w307726267:n5-n6",
+    "run_m": 72.48,
+    "span_scale": 0.9962,
+    "spans": [
+      {
+        "arch_m": 54.79,
+        "rise_m": 10.1,
+        "hanger_pairs": 8,
+        "x_bays": 7,
+        "clearance_lower_bound_m": 5.51,
+        "east_rail_ends": [
+          {
+            "tip_en_z": [
+              -805.9635954525578,
+              801.4871941106201,
+              126.98400000000001
+            ],
+            "tip_z_above_cap_m": 1.12
+          },
+          {
+            "tip_en_z": [
+              -763.2844128898884,
+              860.0364437673775,
+              126.36500000000001
+            ],
+            "tip_z_above_cap_m": 1.12
+          }
+        ]
+      }
+    ],
+    "piers": [
+      {
+        "x": 0.0,
+        "kind": "abutment",
+        "top": 124.98,
+        "ground": 123.37,
+        "face_section": {
+          "run_m": 0.0,
+          "top_z": 124.98400000000001,
+          "ground_at_face_z": 123.24745918714329
+        }
+      },
+      {
+        "x": 72.5,
+        "kind": "abutment",
+        "top": 124.36,
+        "ground": 122.8,
+        "face_section": {
+          "run_m": 0.0,
+          "top_z": 124.36500000000001,
+          "ground_at_face_z": 122.78876507929598
+        }
+      }
+    ],
+    "tris": {
+      "buildings": 4538,
+      "buildings_low": 2122
+    },
+    "generic_parapet_tris_removed": 2008,
+    "confidence": "Oś OSM w61216958; układ 8 par wieszaków i 7 pól X z ortofoto; przekroje, strzałka i skrajnia WORKING_VALUE."
+  },
+  "after": {
+    "id": "suprasl-dw676-tied-arch",
+    "status": "applied",
+    "chain": "c:w307726267:n5-n6",
+    "run_m": 72.48,
+    "span_scale": 0.9962,
+    "spans": [
+      {
+        "arch_m": 54.79,
+        "rise_m": 10.1,
+        "hanger_pairs": 8,
+        "x_bays": 7,
+        "clearance_lower_bound_m": 5.51,
+        "east_rail_ends": [
+          {
+            "full_height_en_z": [
+              -804.0744297096819,
+              802.1509865168193,
+              126.962
+            ],
+            "tip_en_z": [
+              -805.9635954525578,
+              801.4871941106201,
+              125.76400000000001
+            ],
+            "tip_z_above_cap_m": -0.09999999999999964,
+            "horizontal_length_m": 2.002390462068679
+          },
+          {
+            "full_height_en_z": [
+              -763.3395123588533,
+              858.0405042628881,
+              126.369
+            ],
+            "tip_en_z": [
+              -763.2844128898884,
+              860.0364437673775,
+              125.14500000000001
+            ],
+            "tip_z_above_cap_m": -0.09999999999999964,
+            "horizontal_length_m": 1.9966998915864604
+          }
+        ]
+      }
+    ],
+    "piers": [
+      {
+        "x": 0.0,
+        "kind": "abutment",
+        "top": 124.98,
+        "ground": 123.37,
+        "bank_apron": {
+          "crest_en_z": [
+            -809.8179180000001,
+            805.0351119999999,
+            124.98400000000001
+          ],
+          "toe_en_z": [
+            -807.1698030000001,
+            808.6734519999999,
+            122.88570234144103
+          ],
+          "toe_ground_z": 122.98570234144103,
+          "toe_width_m": 23.589080765640176,
+          "run_m": 4.500003445423635,
+          "drop_m": 2.0982976585589768,
+          "angle_deg": 24.999075376945346
+        }
+      },
+      {
+        "x": 72.5,
+        "kind": "abutment",
+        "top": 124.36,
+        "ground": 122.8,
+        "bank_apron": {
+          "crest_en_z": [
+            -767.834272,
+            862.63449,
+            124.36500000000001
+          ],
+          "toe_en_z": [
+            -770.498812,
+            859.0081650000001,
+            122.2003618756272
+          ],
+          "toe_ground_z": 122.30036187562719,
+          "toe_width_m": 23.58971658387091,
+          "run_m": 4.500000713024898,
+          "drop_m": 2.1646381243728143,
+          "angle_deg": 25.688979101763593
+        }
+      }
+    ],
+    "tris": {
+      "buildings": 4686,
+      "buildings_low": 2206
+    },
+    "generic_parapet_tris_removed": 2008,
+    "confidence": "Oś OSM w61216958; układ 8 par wieszaków i 7 pól X z ortofoto; przekroje, strzałka i skrajnia WORKING_VALUE."
+  },
+  "unchanged_mesh_layers": [
+    "road",
+    "bridge",
+    "markings",
+    "furniture",
+    "collision"
+  ],
+  "min_apron_distance_to_osm_river_axis_m": 23.730168737937092
+}

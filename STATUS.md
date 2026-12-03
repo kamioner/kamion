@@ -1858,3 +1858,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano cztery kadry przed/po w Blenderze dla clear i overcast. Testy GIS 93/93. Most High 4538 → 4686, Low 2122 → 2206 trójkątów.
 - Następny krok: `git diff --stat 2ce5f728f` i opublikowanie raportu w `artifacts/codex-b152-s25/WYNIKI.md`.
+
+## codex-b152-s25 · przekazanie
+
+- PASS offline. Raport i oglądane PNG zapisano w `artifacts/codex-b152-s25/`. Unity, przebudowa i import pełnego kafla czekają na lidera po publikacji #12.
+- Następny krok lidera po integracji: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b152-integracja`. Komendy dla `dw676-suprasl-08` w raporcie.
