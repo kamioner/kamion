@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `0d7d0e871`, 173 pozycje po rundzie 7. Sprawdzono reguły, ADR streamingu, grafiki i sterowania, HANDOVER oraz raporty m.in. polskich nazw klawiszy, lusterek i nocnego B-087. D101 odracza ruch AI do czasu odbioru ciężarówki.
 - Następny krok. `rg -n 'Rebase|HiddenFor|LateUpdate|FixedUpdate|OnDeviceChange' game/Assets/_Project` i sprawdzenie nowych luk w ścieżkach wykonania oraz istniejących testach.
+
+## codex-backlog-r8-s25 · kolejka i bramki
+
+- Dodano B-174–B-193 i TOP-20 z kryteriami offline. GIS 77/77, .NET nawigacji 144/144, próba harmonogramu 6/6. Blender 4.2.16 sprawdził trzy eksporty kabiny. Obejrzano archiwalne pary High clear, overcast i noc z odbioru `codex-mirror-night-s25`.
+- Następny krok. `git diff --check 0d7d0e871` oraz kontrola kolejki, wierszy i raportu w `artifacts/codex-backlog-r8-s25/`.
