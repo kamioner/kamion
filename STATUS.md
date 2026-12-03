@@ -1858,3 +1858,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pierwszy pełny przebieg dał 103 PASS i 2 FAIL. Po uzupełnieniu HLOD oba testy metadanych wskazały `krywlany-runway-meadow` (`313e2448e`). Przeniesiono opis z komentarza K64-015 do `reason`. Audyt pól nie wykazał innych braków w Dojlidach.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dojgreen_0186.py tests/gis/test_dojlidy_0179.py tests/gis/test_forest_0187.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b139-s25 · przekazanie
+
+- ADR 0186: 5 PASS i 2 FAIL → 9 PASS. Pełny przebieg: 105 PASS w 85,14 s, łącznie z czterema plikami budżetowymi. Obejrzano cztery archiwalne PNG High clear/overcast. Raport i 10 dowodów zweryfikowano po skopiowaniu do wspólnego katalogu.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b139-s25`. Przy kolejnym eksporcie Dojlid zsynchronizować hash metadanych i wykonać kontrolę P11-063 z WYNIKI.md.
