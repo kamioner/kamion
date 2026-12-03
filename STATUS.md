@@ -1838,3 +1838,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zapis koperty nowszego schematu zachowuje numer i surowe wartości nieznanych pól przez wspólny kodek UserJson. Odbiór skupiony .NET 3/3. Dwa zapisy próbki dały schemat 9 i komplet czterech dodatkowych pól za każdym razem.
 - Następny krok. `dotnet test -c Release tools/physics-runner/Tests/Tests.csproj`, potem `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b146-s25 · przekazanie
+
+- .NET 344/344, regresja B-146 2/3 → 3/3, cztery bramki GIS 77/77. Obejrzano PNG przed i po. Raport, zapisane próbki i logi skopiowano do wspólnego katalogu artefaktów i sprawdzono sumy. Lista kafli do odświeżenia pusta.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b146-s25`, potem pod slotem heavy `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter PadKeyboardInputTests` oraz próba profilu Win64 z WYNIKI.md.
