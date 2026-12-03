@@ -75,8 +75,8 @@ sama liczba wywołań rysowania i tekstur; pomiar należy do lidera).
   6 lamp bocznych na stronę, ale grupa `MARKER_SIDE` jest wspólna dla obu stron i nie miga z kierunkowskazem —
   wymaga rozdzielenia grupy na L/P (2 nowe id), do decyzji lidera.
 - Dodatkowe 2 kierunkowskazy tylne O4 (S, tylko Mistral) — nie dodano.
-- Oświetlenie tylnej tablicy ciągnika (P4-038, S; nie ma go w tabeli §5): ciągnik nie ma lampki tablicy — otwarte.
-- Osłony boczne R73: ostatnie 250 mm ≤ 30 mm w głąb od obrysu (poza tabelą; model 48 mm) — otwarte.
+- Oświetlenie tylnej tablicy ciągnika (P4-038, S) dodano w ADR 0181. B-062 potwierdza grupę wyposażenia w aktualnym źródle i zmienia położenie zespołu tablicy.
+- Osłony boczne R73: pomiar B-062 odnosi ostatnie 250 mm do zewnętrznej powierzchni opony zamiast do obrysu nadwozia. Przy nieodkształconej oponie listwa jest 14,5 mm na zewnątrz opony.
 - Długość ciągnika 5,995 m (< 6 m): światła obrysowe boczne i 2 światła cofania są na nim nadobowiązkowe; zostają.
 - Pola widzenia lusterek (kl. II/IV/V/VI) — pokryte istniejącymi `MirrorFieldOfVisionTests`, bez zmian.
 - Znak „TOP” i znaki homologacji na taśmach (R104 5.5 / 4.1.2) — poniżej rozdzielczości atlasu, nie modelowane.
@@ -131,3 +131,10 @@ sama liczba wywołań rysowania i tekstur; pomiar należy do lidera).
   ciągnika zostają (lampy `MARKER_SIDE`, 0178). EditMode `s18/editmode-20261113-185224.xml`: 524 testy, 521 zielonych,
   `TruckRegulationLampTests` 6/6 (nowy `Trailer_LOD2_KeepsRearContourAndReflectors_AsNonEmissiveReflex`); 2 czerwone
   `CarPaintMaterialTests.DepositionChannel_…` jak w s17 (pliki nietknięte). `pytest tests/physics/test_truck_regs.py` 5/5.
+
+## Uzupełnienie s25 · B‑062
+
+- R73 pkt 12.4.1.3 odnosi przednią krawędź osłony naczepy do płaszczyzny środkowej nóg podporowych. Odległość zmniejszono z 298 do 220 mm na stronę. Na otwartym początku dodano ciągły profil 105 × 105 mm zawinięty do wewnątrz, zgodnie z pkt 12.4.2. Końcówki, listwy i belkę R58 objęto ochroną przed decymacją.
+- Tylna tablica ciągnika z lampką przechodzi z 680 mm na prawo od osi na środek pojazdu, zgodnie z WT zał. 5 §2.2. Miejsce mocowania ma 550 × 168 mm. Zmierzono pozycję obu tylnych tablic i osobno wymiary uchwytów.
+- Głowicę V przesunięto z (1,22; 1,42; 2,20) na (1,40; 1,52; 2,32) m w układzie A2. Dolna krawędź obudowy to 2251 mm. Pomiar pól na FBX zapisuje `tools/blender/truck/mirror_set_audit.py`. Liczy projekcję i przesłony osobno dla promieni od kamery oraz od tafli lusterka. Odbiór pola wyświetlanego przez RT pozostaje w kontroli Unity.
+- Macierz, porównania Blender clear/overcast i komendy odbioru są w `artifacts/codex-b062-equipment-s25/`. Kontrole geometrii źródłowej 171/171. Redo kafli jest zbędne.
