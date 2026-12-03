@@ -1701,6 +1701,11 @@ def open_sliding_gate(lin, jambs, gate, height_m, material):
             sill + 0.06, top - 0.06, key)
     for point in (start + along * 0.035, end - along * 0.035):
         box(lin.buf, "furniture", material, point, along, 0.035, 0.035, sill, top, key)
+    # Cantilever guides on the yard side carry the leaf above the sloping pavement.
+    guides = start + np.array([0.25, 1.25])[:, None] * along + inward * 0.085
+    for point, base in zip(guides, lin.z(guides)):
+        box(lin.buf, "furniture", material, point, along, 0.055, 0.055, base - 0.10, top - 0.02, key)
+        box(lin.buf, "collision", "collision_fence", point, along, 0.055, 0.055, base - 0.10, top - 0.02, key)
     box(lin.buf, "collision", "collision_fence", (start + end) / 2, along, (span + 0.20) / 2,
         0.035, float(ground.min()) - 0.1, top, key)
 
