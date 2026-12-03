@@ -1774,3 +1774,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b100-cost-s25 · rozpoznanie WIP
 - B-100 nadal otwarte w kodzie bazowym f44664ced. Planer waży pełne i częściowe odcinki geometrią, a parser już udostępnia długość KRTG. Odczytano ADR 0164 i 0358 oraz źródłową recenzję M28.
 - Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i pomiar rzeczywistych plików KRTG.
+
+- Audyt 81 zasobów KRTG v2 objął 17 439 krawędzi. Różnica przekracza 1 m dla 1 439 krawędzi, maksimum 9,25 m w dw669-starosielce. Stan bazowy xUnit 119/119 i zapis 36 tras wzorcowych.
+- Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln --filter FullyQualifiedName~GraphLength` po dodaniu przypadków regresji.
