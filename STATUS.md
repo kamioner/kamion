@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano B-174–B-193 i TOP-20 z kryteriami offline. GIS 77/77, .NET nawigacji 144/144, próba harmonogramu 6/6. Blender 4.2.16 sprawdził trzy eksporty kabiny. Obejrzano archiwalne pary High clear, overcast i noc z odbioru `codex-mirror-night-s25`.
 - Następny krok. `git diff --check 0d7d0e871` oraz kontrola kolejki, wierszy i raportu w `artifacts/codex-backlog-r8-s25/`.
+
+## codex-backlog-r8-s25 · przekazanie
+
+- Backlog 173 → 193, wcześniejsze wiersze identyczne 173/173. Próba źródłowego `WiperDrive` potwierdza zależność fazy Fast od kroków. Po 12 s fazy 0,78125 i 0,859375 przy 13 parkowaniach w obu próbach. Raport i dowody w `artifacts/codex-backlog-r8-s25/`. Kafle do odświeżenia po audycie: brak.
+- Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-backlog-r8-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Plan odbioru Win64 i VQA High clear/overcast w `WYNIKI.md`.
