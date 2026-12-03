@@ -1584,3 +1584,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline B-027: 255 testów zaliczonych, 1 pominięty, cztery bramki budżetowe zielone. Izolowany eksport D-19 potwierdził oba materiały i 64/32 tris; raport, CSV i obejrzane PNG przekazano w artifacts/codex-b027-signs-s25.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b027-signs-s25`, potem redo bialystok-industrial-c i kontrola PC High clear/overcast według WYNIKI.md.
+
+## B-034 — frontage G3-B
+
+- Audyt: ADR 0129 rozjaśnił szyby pionowe na Low i wskazał referencje 2024 dla #21/#22. W bieżących override'ach dach drugiego salonu widnieje w opisie, a kontrast SERWIS i płot plot-kit przy maszcie pozostają do sprawdzenia.
+- Następny krok: `rg -n 'roof_flat|sign_texture|plot_fence' tools/worldgen/streetscape` — powiązać referencje, geometrię i materiały w próbie offline.
