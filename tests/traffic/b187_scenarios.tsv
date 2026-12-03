@@ -1,0 +1,26 @@
+scenario	tick	path	player_rear	player_front	stop_complete	signal	expected
+roundabout	0	ready	-2	4	-	-	hold_conflict
+roundabout	1	ready	8	14	-	-	hold_conflict
+roundabout	2	ready	10	16	-	-	hold_conflict
+roundabout	3	ready	11	17	-	-	enter
+roundabout	4	ready			-	-	hold_unknown
+roundabout	5	missing	11	17	-	-	hold_unknown
+roundabout	6	ready	12	18	-	-	enter
+stop_line	0	ready	2	8	no	-	hold_stop
+stop_line	1	ready	2	8	yes	-	hold_conflict
+stop_line	2	ready	9	15	yes	-	hold_conflict
+stop_line	3	ready	11	17	yes	-	enter
+stop_line	4	ready	11	17		-	hold_unknown
+stop_line	5	ready			yes	-	hold_unknown
+stop_line	6	ready	12	18	yes	-	enter
+stop_line	7	ready	10	16	yes	-	hold_conflict
+signal_queue	0	ready	14	20	-	red	hold_signal
+signal_queue	1	ready	14	20	-	green	hold_queue
+signal_queue	2	ready	21	27	-	yellow	hold_signal
+signal_queue	3	ready	21	27	-	off	hold_unknown
+signal_queue	4	ready	21	27	-	green	enter
+signal_queue	5	ready	21	27	-		hold_unknown
+signal_queue	6	missing	21	27	-	green	hold_unknown
+signal_queue	7	ready			-	green	hold_unknown
+signal_queue	8	ready	22	28	-	green	enter
+signal_queue	9	ready	22	28	-	red	hold_signal
