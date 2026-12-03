@@ -1,6 +1,7 @@
 """Headless Blender control render of the same isolated A/B stage used in Unity."""
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -8,9 +9,9 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_radule_church import REPO, apply_preview_maps
+from render_radule_church import MATERIALS, REPO, SPEC, preview_material
 
-ARTIFACT = REPO / "artifacts/codex-hero-biebrza-s25"
+ARTIFACT = Path(os.environ.get("KAMION_BIEBRZA_ARTIFACT", REPO / "artifacts/codex-hero-biebrza-s25"))
 
 
 def main():
@@ -19,11 +20,18 @@ def main():
     bpy.ops.import_scene.gltf(filepath=str(ARTIFACT / "preview.glb"))
     meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
     catalog = json.loads((ARTIFACT / "materials.json").read_text(encoding="utf-8"))
+    sets = json.loads(SPEC.read_text(encoding="utf-8"))["sets"]
     cameras = json.loads((ARTIFACT / "cameras.json").read_text(encoding="utf-8"))["cameras"]
     for mat in bpy.data.materials:
         spec = catalog.get(mat.name)
-        if spec and mat.use_nodes:
-            apply_preview_maps(mat, spec, mat.node_tree.nodes.get("Principled BSDF"))
+        name = spec.get("texture_set") if spec else None
+        if name in sets and mat.use_nodes:
+            directory = MATERIALS / name / "High"
+            maps = ("BaseColor", "Normal", "MaskMap")
+            if all((directory / f"T_{name}_{kind}.png").is_file() for kind in maps):
+                preview_material(mat, {"extras": spec, "pbrMetallicRoughness": {"baseColorFactor": spec["color"]}}, sets)
+            else:
+                print(f"{mat.name}: using GLB base color, High maps for {name} unavailable")
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE_NEXT"
     scene.eevee.taa_render_samples = 32

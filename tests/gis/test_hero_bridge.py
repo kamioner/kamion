@@ -202,6 +202,11 @@ def test_osowiec_rail_pair_uses_surveyed_axes_and_has_a_bounded_silhouette():
     assert [s["length_m"] for s in spans] == pytest.approx([64.32, 63.62], abs=0.02)
     assert 0 < sum(s["tris"]["buildings"] for s in spans) <= 13000
     assert 0 < sum(s["tris"]["buildings_low"] for s in spans) <= 800
+    track_parts = [p for p in world.buf.parts if p.src.endswith(":track")]
+    assert {p.src for p in track_parts} == {"rail_bridge:osowiec-biebrza-rail:w1039136843:track"}
+    assert {p.layer for p in track_parts} == {"buildings"}
+    assert {"bed_stones", "truss_concrete", "steel_painted_grey"} == {p.mat for p in track_parts}
+    assert 0 < sum(len(p.T) for p in track_parts) <= 500
     for way, steel in zip(("w1039136843", "w1039136842"), ("truss_steel", "bridge_steel_oxide")):
         parts = [p for p in world.buf.parts if p.src.endswith(way) and p.mat == steel]
         assert {p.layer for p in parts} == {"buildings", "buildings_low"}

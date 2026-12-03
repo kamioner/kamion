@@ -80,6 +80,31 @@ def _level_box(acc, layer, material, center, along, north, half_l, half_w, botto
     acc.box(layer, material, p, along * half_l, north * half_w, UP * (top - bottom) / 2)
 
 
+def _west_north_cheek(acc, buf, deck, limits, zground, material):
+    """Close the short approach underneath the actual outer soffit edge."""
+    center, along, north, _, _ = deck.at(0)
+    for part in buf.parts:
+        if part.src != deck.chain.id + ":soffit":
+            continue
+        # Soffit rows interleave the right and left edge, in chain order.
+        edge = part.V.reshape(-1, 2, 3)[:, int(np.dot(deck.chain.line.frame(deck.start)[1], north[:2]) > 0)]
+        stations = (edge - center) @ along
+        order = np.argsort(stations)
+        stations, edge = stations[order], edge[order]
+        start, end = max(limits[0], stations[0]), min(limits[1], stations[-1])
+        if end <= start:
+            continue
+        sample = np.r_[start, stations[(stations > start) & (stations < end)], end]
+        top = np.column_stack([np.interp(sample, stations, v) for v in edge.T])
+        # Recess the cheek from the deck face and bury its toe below the bank.
+        top += 0.06 * UP - 0.04 * north
+        foot = top.copy()
+        foot[:, 2] = np.minimum([zground(*p[:2]) - 0.12 for p in foot], top[:, 2] - 0.18)
+        for layer in LAYERS:
+            for a, b, d, e in zip(top[:-1], top[1:], foot[:-1], foot[1:]):
+                acc.quad(layer, material, a, b, e, d)
+
+
 def _supports(acc, buf, deck, joints, depth, zground, src, style):
     concrete = style.get("support_material", CONCRETE)
     rows = []
@@ -326,6 +351,11 @@ def apply(w, targets, report, zground, log=lambda *args: None):
         rail = style.get("railing_material", RAIL)
         _railings(acc, deck, rail, style.get("railing_post_spacing_m", 2.35), style.get("handrail_material", rail))
         supports = _supports(acc, w.buf, deck, joints, depth, zground, src, style)
+        if "west_north_cheek_m" in style:
+            cheek = BM.Acc()
+            _west_north_cheek(cheek, w.buf, deck, style["west_north_cheek_m"], zground,
+                              style.get("support_material", CONCRETE))
+            cheek.flush(w.buf, src + ":west_north_cheek")
         if style.get("revetments_en"):
             _revetments(acc, style["revetments_en"], w.origin, zground,
                         style.get("revetment_material", "truss_concrete"))
