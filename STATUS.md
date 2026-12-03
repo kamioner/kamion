@@ -1528,3 +1528,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b071-reverse-s25
 - Krok 1. Audyt s25 i ADR 0228: kontakt kabina–naczepa jest objęty osobną regresją. B-071 nadal ma tylko sufit 12 km/h. Model rampy rośnie ku +Z, więc istniejący test jedzie tyłem w dół mimo opisu podjazdu.
 - Następny krok: dotnet run -c Release --project tools/physics-runner/Runner -- --only reverse_grade6pct_comb --no-multi --out artifacts/codex-b071-reverse-s25/before
+
+- Krok 2. Runner na e15a13af7: 18/18 starych bramek. Maksima 4,727 i 5,927 km/h. W 40 t regulator przez większość próby nie hamuje, bo jego próg wynosi cel + 1,8 km/h.
+- Następny krok: dotnet run -c Release --project tools/physics-runner/Runner -- --only reverse_grade6pct_comb --no-multi --out artifacts/codex-b071-reverse-s25/after
