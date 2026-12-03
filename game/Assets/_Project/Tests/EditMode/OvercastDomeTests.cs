@@ -60,24 +60,26 @@ namespace Game.Tests
         }
 
         [Test]
-        public void OvercastPreset_GroundHaze_MidDistanceShare()
+        public void SummerOvercast_HasUniformExtinction()
         {
             var p = LightingPreset.CreateOvercast();
             try
             {
                 float beta = 3.912f / (p.visibilityKm * 1000f);
-                // eye 2.5 m above the layer base, target at eye height: share of the horizon colour in the pixel
-                float Share(float d) => 1f - Mathf.Exp(-WorldAtmosphere.FogTau(beta, p.hazeGroundFactor, p.hazeScaleHeightM, 0f, 2.5f, 2.5f, d));
-                Assert.That(Share(20f), Is.LessThan(0.04f), "near field stays clear");
-                Assert.That(Share(100f), Is.InRange(0.10f, 0.20f));
-                Assert.That(Share(300f), Is.InRange(0.30f, 0.45f));
-                Assert.That(Share(500f), Is.InRange(0.45f, 0.62f));
-                // tall distant objects sit above the layer: a 60 m chimney top at 1 km is hazed less than its foot
-                float foot = WorldAtmosphere.FogTau(beta, p.hazeGroundFactor, p.hazeScaleHeightM, 0f, 2.5f, 2.5f, 1000f);
-                float top = WorldAtmosphere.FogTau(beta, p.hazeGroundFactor, p.hazeScaleHeightM, 0f, 2.5f, 60f, 1000f);
-                Assert.That(top, Is.LessThan(foot * 0.85f));
+                Assert.That(p.hazeGroundFactor, Is.Zero);
+                float Tau(float y, float d) => WorldAtmosphere.FogTau(beta, p.hazeGroundFactor, p.hazeScaleHeightM, 0f, 2.5f, y, d);
+                Assert.That(1f - Mathf.Exp(-Tau(2.5f, 500f)), Is.EqualTo(0.047f).Within(0.001f));
+                Assert.That(Tau(60f, 1000f), Is.EqualTo(Tau(2.5f, 1000f)).Within(1e-6f));
             }
             finally { Object.DestroyImmediate(p); }
+        }
+
+        [Test]
+        public void GroundHazeOverride_AttenuatesFootMoreThanTop()
+        {
+            const float beta = 3.912f / 8000f;
+            float Tau(float y) => WorldAtmosphere.FogTau(beta, 2.4f, 40f, 0f, 2.5f, y, 1000f);
+            Assert.That(Tau(60f), Is.LessThan(Tau(2.5f) * 0.85f));
         }
     }
 }

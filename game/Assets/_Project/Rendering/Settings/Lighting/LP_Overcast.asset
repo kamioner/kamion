@@ -17,7 +17,7 @@ MonoBehaviour:
   clockHour: 12
   turbidity: 4
   overcast: 1
-  visibilityKm: 8
+  visibilityKm: 41
   groundAlbedo: {r: 0.15, g: 0.155, b: 0.135, a: 1}
   ambientSkySaturation: 0.55
   lowSunAmbientCool: 0.8
@@ -36,7 +36,7 @@ MonoBehaviour:
   skyDisplayDesaturation: 0
   cloudScale: 0.16
   cloudWind: {x: 0.0035, y: 0.0015}
-  hazeGroundFactor: 2.4
+  hazeGroundFactor: 0
   hazeScaleHeightM: 40
   wetness: 0
   puddles: 0.3

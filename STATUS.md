@@ -1561,3 +1561,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: ADR 0199 zamyka koralowy pas zmierzchu, a 0332 usuwa szary pas chmur Clear. W bieżących presetach nadal jest 20 km Clear oraz 8 km i przyziemny welon Overcast.
 - Następny krok: `uv run --no-project python artifacts/codex-b089-sky-s25/qa.py` — porównać presety w tych samych kadrach offline oraz zmierzyć kontrast wzorców.
+
+- Wdrożenie: Clear 40 km, Overcast 41 km bez aktywnego welonu przyziemnego. Zachowano skalibrowaną głębokość optyczną welonu chmur Clear oraz test działania warstwy z 0080.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
