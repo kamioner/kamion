@@ -1553,3 +1553,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt ADR 0175/0195 i kodu potwierdził otwarty zakres. Generator nadal odtwarza kontener siatek i zapisuje scenę od zera.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b068-drivinglab-s25`, potem pomiar dwóch generacji bazowych i visual QA High clear/overcast.
+
+- Cztery bramki budżetowe GIS uruchomione przez `wgpy.cmd`: 76/76. Unity pobrało pakiety w świeżym worktree i rozpoczęło import.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b068-drivinglab-s25/compare.py` po zapisaniu migawek `baseline-1` i `baseline-2`.
