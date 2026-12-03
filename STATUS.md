@@ -1724,3 +1724,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zaktualizowano 15 wskazanych i 5 zaległych statusów, dodano TOP-15, decyzje i zakres redo. Bilans 99 wpisów: 42 zrobione, 33 czeka na redo lub import, 23 częściowe, 1 decyzja.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony: GIS 76/76, 99 unikalnych ID, 20 zmienionych statusów i 15 unikalnych zleceń. Obejrzano pięć plansz Blender clear/overcast. Raport, log i listy redo skopiowano do wspólnych artefaktów.
+- Następny krok dla lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r4-s25/WYNIKI.md`. Odbiór Unity po #12 i fali 20 według raportu.
