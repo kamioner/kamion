@@ -174,3 +174,7 @@ rzutów wyemitowanej farby z 0,51 m² do zera. Pasmo ma 1257 zamiast 1299 trójk
 wszystkich trójkątów obu pól miały podparcie w asfalcie kolizyjnym. Wymiary pasów P-21 pozostają w B-002.
 Odbiór wyglądu zużycia w `r7_exit_zigzag_eye` wymaga kontroli High clear i overcast po redo `bialystok-industrial-c`.
 
+
+## Uzupełnienie B-025 (s25)
+
+Archiwalny PC High `biezenstwa_above` z przebudowy #12 nadal pokazuje mało czytelny styk jasnego kruszywa z krawężnikiem. Eksport `6_6` ma już osobną siatkę kruszywa i nasyp. Autorski parametr `gravel_rim_grime` dla `biezenstwa-plantings:ring-centre` wprowadza pas osadu z wygaszeniem do środka. Używa istniejącego `COLOR_0.r` i materiału `island_gravel` z CC0 `gravel_compacted`. Głębokość pasa 2,4 m i siła maski 0,65 to WORKING_VALUE. Zmiana dotyczy atrybutu barwy w istniejących wierzchołkach. Szorstkość pozostaje zgodna z istniejącą definicją materiału, a geometria i kolizja wynikają z tego samego nasypu. Redo C `6_6`; odbiór High clear / overcast obejmuje plan i widok kierowcy.
