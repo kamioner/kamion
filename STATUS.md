@@ -1727,3 +1727,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zachowano nominalne światło 5,9 × 6,6 m i przeniesiono ramę na zewnętrzny obrys. Zagęszczony pomiar progu skorygował obie rzędne o ok. 3 cm. Skorygowana siatka pasa przechodzi kontrolę próbek nad NMT. Pytest: 103 zaliczone, 1 pominięty z powodu lokalnie brakującej generowanej tekstury zacieków.
 - Następny krok: `blender -b -t 8 --python-exit-code 1 --python artifacts/codex-b057-rosti-s25/render.py` i oględziny finalnych par clear/overcast.
+
+- Obejrzano osiem finalnych PNG Blender, przekroje i pomiar P11-094. Wierzch betonu jest nad NMT w 10 800 próbkach, minimum +1,0 cm. Wyniki, logi i skrypty zapisano w artifacts/codex-b057-rosti-s25.
+- Następny krok dla lidera po fali 20: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b057-rosti-s25/WYNIKI.md`. Redo 6_2 i odbiór Unity High clear/overcast po zwolnieniu slotu heavy.
