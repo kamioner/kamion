@@ -1562,3 +1562,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting overcast -Cameras 'truck-34,lamp-truck,lamp-trailer,plate-trailer,plate-truck-bobtail' -OutputDir artifacts/codex-b063-lamps-s25/before/High-overcast
 - Krok 2. Usunięto z generatora naczepy piętrowe, kolorowe ścianki i osobne dyski LED. Każda komora ma jedno wypukłe lico, zachowywane w LOD0–2. Czysty klosz otrzyma odbicie z kostki pojazdu. Najpierw bazowy URP.
 - Następny krok: blender -b --factory-startup --python tools/blender/truck/trailer/trailer_export.py -- --no-renders
+- Krok 3. Zakodowano odbiorniki światła obu tablic w generatorach. Ramka osiowana do rzeczywistej listwy, maska stron poza tylnym licem. Bez zmian geometrii tablicy i parametrów grupy PLATE. Trwa wypiek naczepy.
+- Następny krok: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/exterior/a6_export.py -- --no-renders

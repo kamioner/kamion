@@ -76,7 +76,7 @@ PARTS_MOVING = ("WHEEL_", "DOOR_", "LEG_", "CRANK", "MUDFLAP_")
 LOD1_DROP = ("_nutind", "_nutwasher", "_stud", "hinge_bolt", "lash_", "toolbox_latch", "socket_lid", "palm_lip", "hanger_bush", "damper_rod",
              "ubolt", "keeper_", "lockguide", "lockcatch", "buckle_lever", "buckle_hook", "doc_tube_clamp",
              "air_tank_strap", "mudflap_rib", "leg_foot_lug", "leg_foot_pin", "hubcap_plug", "kingpin_grease",
-             "door_groove", "sideguard_groove", "top_rail_groove", "rear_led_", "brake_hose", "ebs_hose",
+             "door_groove", "sideguard_groove", "top_rail_groove", "brake_hose", "ebs_hose",
              "crank_grip_rod", "mudguard_stay", "side_marker_brk", "tension_lever", "stalk_base", "lockhandle",
              "hinge_barrel", "pallet_latch", "pallet_hinge", "spare_nut", "chock_holder_arm", "front_post_rivet",
              "front_post_bolt")
@@ -126,15 +126,15 @@ def copy_piece(o, name, coll):
 
 
 # ---------------------------------------------------------------- game pieces
-def slot_of(mname):
-    return MAT_SLOT.get(mname, "Trim")
+def slot_of(oname, mname):
+    return "Lights" if oname == "plate_holder" else MAT_SLOT.get(mname, "Trim")
 
 
 def light_group(oname):
     n = oname
     if n.startswith(A.REFLEX_PREFIXES):
         return "REFLEX"      # ADR 0175: retro-reflectors + conspicuity tape, id 15, emission mask 0 (never lit)
-    if n == "plate_rear":
+    if n in ("plate_rear", "plate_holder"):
         return "PLATE"       # ADR 0181: plate face illuminated by the plate lamp (lens style PLATE)
     if not n.startswith(("rear_lens_", "side_marker_lens", "front_lamp_lens", "stalk_lens",
                          "rear_marker_lens", "plate_lamp_lens")):
@@ -169,6 +169,8 @@ def lens_style(oname, grp):
         return "REFLEX"
     if oname == "plate_rear":
         return "PLATE"
+    if oname == "plate_holder":
+        return "PLATE_FRAME"
     if grp == "NONE":
         return "NONE"
     if oname.startswith("rear_lens_"):
@@ -207,23 +209,29 @@ def to_game_piece(o, gm):
     face_slot = []
     style = lens_style(o.name, grp)
     lens_faces = [p for p in me.polygons
-                  if slot_of(names[p.material_index] if p.material_index < len(names) else "") == "Lights"]
-    pack, thin = A.lens_frame([me.vertices[i].co for p in lens_faces for i in p.vertices]) \
-        if style != "NONE" and lens_faces else (None, 0)
+                  if slot_of(o.name, names[p.material_index] if p.material_index < len(names) else "") == "Lights"
+                  and (style != "PLATE_FRAME" or p.normal.y < -0.5)]
+    lens_points = [me.vertices[i].co for p in lens_faces for i in p.vertices]
+    pack, thin = A.lens_frame(lens_points) if style != "NONE" and lens_points else (None, 0)
+    if style == "PLATE_FRAME":
+        pack, thin = A.plate_frame(lens_points, o["plate_lamp_z"])
     A.store_lens_frame(o, pack, [style])
     for p in me.polygons:
         mn = names[p.material_index] if p.material_index < len(names) else ""
-        sl = slot_of(mn)
+        sl = slot_of(o.name, mn)
         face_slot.append(sl)
         pr = PRIORITY.get(mn, 1.0)
         if o.get("group") == "frame" and p.normal.z < -0.6:
             pr *= 0.6
         prio.data[p.index].value = pr
         emit = gi if sl == "Lights" or grp == "REFLEX" else 0
+        if style == "PLATE_FRAME" and p.normal.y >= -0.5:
+            emit = 0
         for li in p.loop_indices:
             me.uv_layers["Data"].data[li].uv = (emit, 1.0 if emit and grp != "REFLEX" else 0.0)
             me.uv_layers["Decal"].data[li].uv = pack(me.vertices[me.loops[li].vertex_index].co, style) \
-                if pack and sl == "Lights" and A.lens_face(style, p.normal[thin]) else (0.002, 0.002)
+                if pack and sl == "Lights" and A.lens_face(style, p.normal[thin]) \
+                and (style != "PLATE_FRAME" or emit) else (0.002, 0.002)
             col.data[li].color = (1.0, 1.0, 1.0, 1.0)
     slots = []
     for sl in face_slot:

@@ -1285,13 +1285,15 @@ def rear_lamps_and_rup():
                      normal_sign=-1).data.shade_flat()
     # number plate (fictional PL trailer plate) + plate lamp
     part("CHASSIS", "rear")
-    box_mm("plate_holder", -0.29, 0.29, yo + 0.026, yo + 0.034, 0.79, 0.96, "trl_chassis", bev=0.004)
+    carrier = box_mm("plate_holder", -0.29, 0.29, yo + 0.026, yo + 0.034, 0.79, 0.96, "trl_chassis", bev=0.004)
     pl = box_mm("plate_rear", -0.26, 0.26, yo + 0.018, yo + 0.026, 0.81, 0.924, "plate")
     G.plate_uv(pl, facing=-1)
     part("CHASSIS", "lamps")
     # ADR 0181: LED strip plate lamp 230 mm wide (was 90 mm: a 520 mm plate cannot be lit evenly from a 90 mm source)
     box_mm("plate_lamp_body", -0.13, 0.13, yo - 0.02, yo + 0.026, 0.94, 0.975, "lamp_body", bev=0.006)
-    box_mm("plate_lamp_lens", -0.115, 0.115, yo - 0.012, yo + 0.01, 0.936, 0.940, "lens_white_o")
+    lamp_bottom = 0.936
+    box_mm("plate_lamp_lens", -0.115, 0.115, yo - 0.012, yo + 0.01, lamp_bottom, 0.940, "lens_white_o")
+    carrier["plate_lamp_z"] = lamp_bottom
     # side marker lamps (amber LED) on the rail. ADR 0175: spacing <= 3 m (R48 6.18.4.3; -4.1 -> axle 2 was 3.6 m),
     # first 0.65 m from the front (<= 3 m), last 0.45 m from the rear (<= 1 m); the two in the bogie sit between
     # the tyres. Each unit carries an amber retro-reflector beside the lens (R48 6.17: side reflectors mandatory,
