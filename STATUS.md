@@ -1837,3 +1837,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_preflight.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` po zakończeniu audytu.
 - Krok 3. Audyt potwierdził 0 braków w 36 rdzeniach, 71 przypięć plików ORTO. Zapisano zestawienia w planach i zaktualizowano oba wiersze B-138 w backlogu.
 - Następny krok `Get-Content artifacts/codex-b138-s25/pytest.txt` oraz obejrzenie PNG i zamknięcie raportu.
+- Krok 4. Pytest 89/89. Obejrzano PNG obwiedni i masek. Raport i dowody zapisano w katalogu zadania.
+- Następny krok dla lidera po publikacji #12 `git log --oneline 92ee20c37^..codex-b138-s25`. B-138 nie wymaga odświeżenia kafli.
