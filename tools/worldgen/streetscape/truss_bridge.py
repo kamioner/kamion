@@ -415,7 +415,12 @@ def _pier(acc, buf, dk, x, prm, zground, upstream_sign, src, abutment=False):
             acc.box(layer, CONC, [c[0], c[1], (cap_top + zg - 1.0) / 2], t * 0.6, n * halfa,
                     up * (cap_top - zg + 1.0) / 2, skip=(0,))
         M.box(buf, "collision", "collision_building", c[:2], t[:2], 0.6, halfa, zg - 1.0, cap_top, src + ":abutment")
-        return {"x": round(float(x), 1), "kind": "abutment", "top": round(cap_top, 2), "ground": round(zg, 2)}
+        info = {"x": round(float(x), 1), "kind": "abutment", "top": round(cap_top, 2), "ground": round(zg, 2)}
+        if "bank_apron" in prm:
+            from .tied_arch import bank_apron
+
+            info["bank_apron"] = bank_apron(acc, dk, x, 1 if x == 0 else -1, halfa, cap_top, zground, prm["bank_apron"])
+        return info
     capb = cap_top - prm["pier_cap_h_m"]
     wall_bot = min(zg + prm["pile_show_m"], capb - 0.3)
     for layer in LAYERS:

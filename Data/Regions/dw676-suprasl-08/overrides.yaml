@@ -20,6 +20,8 @@ overrides:
       bottom_d_m: 0.85
       landing_taper_m: 7.0
       walk_out_m: 3.05 # pomost wschodni wg geometrii OSM w658394270; przekrój WORKING_VALUE
+      rail_return_m: 1.65 # B-152, WORKING_VALUE
+      bank_apron: {run_m: 4.5, flare_m: 2.2} # B-152, WORKING_VALUE
   - id: suprasl-dw676-bridge-barrier
     kind: bridge_style
     target: {osm_way: [61216958]}

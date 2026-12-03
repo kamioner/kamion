@@ -253,6 +253,26 @@ def test_suprasl_tied_arch_matches_osm_deck_and_keeps_clearance():
     assert {"id": row["id"], "targets": ["w61216958"]} in net.overrides_applied
     generated = [p for p in world.buf.parts if p.src.startswith("truss:suprasl")]
     assert generated and all(np.isfinite(p.V).all() for p in generated)
+    options = next(o["tied_arch"] for o in overrides if "tied_arch" in o)
+    assert len(span["east_rail_ends"]) == 2
+    axis = np.asarray(xy[-1]) - xy[0]
+    axis /= np.linalg.norm(axis)
+    for inward, rail, pier in zip((axis, -axis), span["east_rail_ends"], row["piers"]):
+        start, tip = np.asarray(rail["full_height_en_z"]), np.asarray(rail["tip_en_z"])
+        assert (start - tip)[:2] @ inward == pytest.approx(options["rail_return_m"], abs=.005)
+        assert start[2] - tip[2] > 1.15
+        assert -.30 < rail["tip_z_above_cap_m"] < 0
+        section = pier["bank_apron"]
+        crest, toe = np.asarray(section["crest_en_z"]), np.asarray(section["toe_en_z"])
+        assert (toe - crest)[:2] @ inward == pytest.approx(options["bank_apron"]["run_m"], abs=.005)
+        assert crest[2] > toe[2]
+        assert toe[2] == pytest.approx(122. - .10)
+    slopes = [p for p in generated if p.mat == "bridge_concrete_revetment"]
+    assert {p.layer: len(p.T) for p in slopes} == {"buildings": 32, "buildings_low": 16}
+    for part in slopes:
+        tris = part.V[part.T]
+        normals = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+        assert np.all(normals[:, 2] > 0)  # all panels face up and have a nonzero footprint
     # Tie colliders rise .85 m above the cap, itself slightly above the lane.
     # The overhead bracing must never contribute any collision geometry.
     collision_top = max(p.V[:, 2].max() for p in generated if p.layer == "collision")

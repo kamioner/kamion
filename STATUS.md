@@ -1848,3 +1848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-152 pozostaje otwarte: HANDOVER i raport `codex-hero-fix-suprasl-s25` potwierdzają zakres P1, a bieżący generator ma prostą końcówkę i pionowe ściany.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b152-s25/proba.py` — pomiar NMT i geometrii przed korektą.
+
+## codex-b152-s25 · generator i regresja
+
+- Dodano powroty poręczy i umocnienia na dwóch przyczółkach. Próba syntetyczna Supraśla: 1/1.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b152-s25/proba.py`, następnie `blender -b -t 4 --python-exit-code 1 --python artifacts/codex-b152-s25/render.py`.
