@@ -84,6 +84,18 @@ def test_decision_needs_share_stations_and_built_up():
     assert d["d"] == (None, None)                      # 1.1 m beyond the carriageway < MIN_EXTRA_M: a shoulder
 
 
+def test_ortho_fit_does_not_use_paved_shoulders_beyond_d43():
+    edge = _edge("d43", "n1", "n2", 7, [(5.0, 3.0)] * 4 + [(3.0, 3.0)] * 6, cw=6.0)
+    for i, row in enumerate(edge["stations"]):
+        row.update(built_up=i >= 4, valid=i <= 4)
+    edge.update(OS.edge_summary(edge["stations"], 3.0), fully_built_up=False)
+    _decide([edge])
+    assert edge["left"]["valid"] == 1
+    assert edge["left"]["share"] == 0.0
+    assert edge["paved_total_median_m"] == 6.0
+    assert OS.overrides_of({"edges": [edge], "ortho": {"source_manifest": "fixture"}}) == []
+
+
 def test_short_edges_inherit_and_runs_get_one_width():
     long_a = _edge("a", "n1", "n2", 1, [(6.4, 5.65)] * 10)
     short_same_way = _edge("b", "n2", "n3", 1, [(6.4, 5.65)])

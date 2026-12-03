@@ -1848,3 +1848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano trzy wykresy. Długość chodników po obu stronach w sumie zmieniła się z 21 672,5 na 21 972,5 m w `knyszyn`, z 5 892,1 na 6 488,1 m w `knyszyn-w`. `knyszyn-s` i porozumienia z czterema sąsiadami bez zmian. Próba ORTO DK65 odczytała trzy krawędzie, 0 propozycji nadpisań.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b137-s25`, następnie odświeżenie `knyszyn` i `knyszyn-w` oraz odbiór High clear/overcast według `artifacts/codex-b137-s25/WYNIKI.md`.
+
+## codex-b137fix-s25 · odtworzenie P2
+
+- Potwierdzono brak poprawki w HEAD c97e019bb. Test z recenzji odtwarza 4 ważne stacje poza strefą i jedną w strefie.
+- Następny krok. Sprawdzić pełny zakres przekroju w strefie D-42/D-43 i ponowić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_village_street_0349.py`.
