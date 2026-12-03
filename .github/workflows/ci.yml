@@ -71,12 +71,13 @@ jobs:
       - name: Pull only those LFS objects
         run: git lfs pull --include "$LFS_GIS" && rm lfs-gis.oids
       - uses: astral-sh/setup-uv@v6
+      # Run each test once while retaining the separate unit failure signal.
       - name: GIS unit tests (pure functions, synthetic data, no Data/raw needed)
-        run: uv run --project tools/worldgen pytest tests/gis -q -m unit
-      - name: GIS tests (raw-data tests auto-skip)
+        run: uv run --project tools/worldgen pytest tests/gis -q -m unit --durations=10
+      - name: Remaining GIS tests (raw-data tests auto-skip)
         env:
           KAMION_LFS_REQUIRED: ${{ env.LFS_GIS }}
-        run: uv run --project tools/worldgen pytest tests/gis -q
+        run: uv run --project tools/worldgen pytest tests/gis -q -m "not unit" --durations=10
 
   audio-tests:
     runs-on: ubuntu-latest

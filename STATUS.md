@@ -1928,3 +1928,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza e02541328. Oba kroki GIS w CI nadal nakładają się. HANDOVER i raport codex-gis-speed-s25 potwierdzają optymalizację fixture, bez zmiany selekcji i odbioru B-202.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest tests/gis --collect-only -q` i porównanie selekcji unit, pełnej oraz not unit.
+
+## codex-b202-s25 · podział CI
+
+- Workflow wybiera unit i not unit w dwóch krokach, a oba wypisują 10 najwolniejszych operacji. Drugi krok nadal egzekwuje KAMION_LFS_REQUIRED i zależy od sukcesu pierwszego.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-b202-s25/proba.ps1` po przygotowaniu fixture i porównaniu list node ID.
