@@ -62,12 +62,19 @@ def node_heights(net, hf: Heightfield) -> dict:
     """Ground height at every chain-end node (median of NMT within 3 m); None where only elevated chains meet."""
     zs = {}
     bridge_end = {}
+    seam_z = {}
     for c in net.chains:
         el = elevated(net, c)
         for node, i in ((c.node_a, 0), (c.node_b, -1)):
             bridge_end.setdefault(node, []).append(bool(el[i]))
+            join = getattr(net, "bridge_seams", {}).get((c.id, i))
+            if join is not None:
+                seam_z[node] = join.z
     off = np.array([(dx, dy) for dx in (-3, -1.5, 0, 1.5, 3) for dy in (-3, -1.5, 0, 1.5, 3) if dx * dx + dy * dy <= 9.1])
     for nid in sorted(bridge_end):
+        if nid in seam_z:
+            zs[nid] = seam_z[nid]
+            continue
         ov = net.nodes[nid].get("override", {})
         if "z" in ov:
             zs[nid] = float(ov["z"])
@@ -569,6 +576,17 @@ def build_profiles(net, hf: Heightfield, ties=None) -> dict:
         c.e = crossfall(c)
     n_match = match_crossfall_at_nodes(net)
     for c in net.chains:
+        for i in c.meta.get("bridge_cuts", ()):
+            join = getattr(net, "bridge_seams", {}).get((c.id, i))
+            if join is not None:
+                c.z[i] = join.z  # remove the residual of the finite-weight profile constraint
+                e = c.e.copy()
+                if np.isfinite(e[i]) and np.isfinite(join.crossfall):
+                    dist = np.abs(c.line.s - c.line.s[i])
+                    span = min(S.CROSSFALL_MATCH_M, c.length / 2)
+                    e += (join.crossfall - e[i]) * np.clip(1.0 - dist / span, 0.0, 1.0)
+                e[i] = join.crossfall
+                c.e = e
         g = np.gradient(c.z, c.line.s) if len(c.z) > 1 else np.zeros(1)
         # grade over a 10 m base (what a vehicle feels), not sample-to-sample
         k = max(1, int(5.0 / DENSE))

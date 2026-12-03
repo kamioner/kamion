@@ -37,3 +37,17 @@ knyszyn center_offset 0,25 dla 300808749 i 98072226 (to samo przesunięcie D94 c
 Pozostałe łańcuchy stosują próg 2,5. Wpis jest po obu stronach cięcia dla Czerwonego Kapturka w319619514
 (78,42°) i DK8 w269734470 (75,08°). Bez wpisu oba kafle układały na linii szwu
 przeciwległe połówki przekroju. Odbiór obejmuje asfalt, pobocze, kolizję i końce oznakowania.
+
+## Uzupełnienie B-134 dla pomostów
+
+Przyczółek generycznego pomostu powstaje przy rzeczywistym końcu biegu mostowego. Węzeł syntetyczny grafu na obwiedni
+kafla oznacza cięcie, również wtedy, gdy trafia dokładnie w narożnik albo gdy między dwoma cięciami jest krótki odcinek.
+Dopasowanie używa identyfikatora nierozciętej krawędzi OSM i współrzędnych cięcia. Przy braku jednoznacznego sąsiada
+z grafem i surowym NMT podpora na cięciu nadal jest pomijana, a dopasowanie ma w QA `matched: false`.
+
+Dopasowane końce używają wspólnego przekroju prostopadłego do uzgodnionego kierunku osi. Pozwala on przeprowadzić
+pełną szerokość pomostu przez krótki kafel narożny bez ścinania przekroju do dwóch różnych boków. Pomost, spód i kolizja
+mogą sięgać za granicę kafla. Punkt osi, szerokość i pochylenie poprzeczne są uzgadniane z obu fragmentów. Wspólna
+rzędna jest wyższą z dwóch rzędnych obliczonych niezależnie z oryginalnych NMT. Obie fazy generacji korzystają z tych
+samych uzgodnionych wartości. Ta reguła zapewnia wspólną rzędną przekroju. Pochylenie wzdłużne, skrajnię,
+oznaczenia i boczne wyposażenie trzeba odebrać po przebudowie na docelowych danych.

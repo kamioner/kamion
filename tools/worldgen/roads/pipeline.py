@@ -10,6 +10,7 @@ import numpy as np
 import yaml
 
 from . import compact_roundabout as CR
+from . import bridge_seams as BS
 from . import gores as GO
 from . import junctions as J
 from . import meshing as M
@@ -117,8 +118,13 @@ def build_network(region_id: str, graph: dict | None = None, seam_taper: bool = 
     return net, graph, overrides, stats
 
 
+def profile_ties(region_id: str):
+    p = REGIONS / region_id / "profile_ties.json"  # ADR 0146: authored ties
+    return json.loads(p.read_text(encoding="utf-8")).get("ties", []) if p.exists() else []
+
+
 def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None, side_edit=None,
-          collision: bool = True) -> World:
+          collision: bool = True, bridge_seams=None) -> World:
     """collision=False skips the coarse collision ribbons / patches (layer 'collision' only): pass 1 of build_world
     reads only the road / bridge layers (ADR 0281 K1a)."""
     region = load_region(region_id)
@@ -129,6 +135,13 @@ def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None
     net, graph, overrides, net_stats = build_network(region_id)
     net.region_id = region_id
     net.authored = overrides                         # painted_zone etc. read by the marking stage (ADR 0093)
+    hf = hf or P.load_heightfield(terrain_meta, REPO, origin)
+    net.profile_ties = profile_ties(region_id)
+    net.bridge_seams = BS.plan_region(region_id, net, hf, net.profile_ties) if bridge_seams is None else bridge_seams
+    BS.apply_widths(net)
+    net_stats["bridge_seams"] = [{"chain": cut.chain.id, "end": cut.end,
+                                 "matched": (cut.chain.id, cut.end) in net.bridge_seams}
+                                for _, cut in BS.cuts(net)]
     from shapely.geometry import LineString as _LS
     net.foot_lines = [(_LS(np.array(f["geometry"]) - np.array(origin)), f["highway"]) for f in ctx["footways"]
                       if len(f["geometry"]) >= 2]      # which way crosses at a crossing node: P-10 or P-11
@@ -173,9 +186,6 @@ def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None
     net.seam_sides = ST.plan_sides_region(region_id) if built_up else []
     net_stats["seam_sides"] = ST.apply_sides(net, net.seam_sides)
     net_stats["seam_shoulders"] = ST.apply_shoulders(net, net.seam_tapers)
-    hf = hf or P.load_heightfield(terrain_meta, REPO, origin)
-    ties_f = rdir / "profile_ties.json"            # ADR 0146: authored profile ties (authored_override, own file)
-    net.profile_ties = json.loads(ties_f.read_text(encoding="utf-8")).get("ties", []) if ties_f.exists() else []
     prof = P.build_profiles(net, hf, net.profile_ties)
     prof["walled_ramps"] = P.mark_walled_ramps(net, hf)
     # gaps between carriageways: island only where OSM / the orthophoto says so, otherwise paved (ADR 0077)
