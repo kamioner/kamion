@@ -96,7 +96,9 @@ Shader "Kamion/World Surface"
             if (orthographic || cs.w <= 0.0) return cs;
 
         #if UNITY_REVERSED_Z
-            const float guard = 4.0e-6;
+            // WORKING_VALUE: above the ~1e-6 skybox depth observed in ADR 0141;
+            // twice this is the old 4e-6 floor.
+            const float guard = 2.0e-6;
             const float towardNear = 1.0;
         #else
             const float guard = 8.0e-6;

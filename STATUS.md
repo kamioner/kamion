@@ -1544,3 +1544,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wspólny remap głębi zachowuje kolejność w przestrzeni kamery i obcina stand-in na tej samej granicy w ForwardLit oraz DepthOnly. Istniejąca maska okien steruje nocną emisją, filtrowaną do średniej podpikselowej.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b090-farfacade-s25/run-offline.ps1` i testy budżetowe przez `wgpy.cmd`.
+
+- Win64 D3D11 WARP, PC High 0,05/3000 m: zależność od kolejności rysowania 11 316–12 021 → 0 px w dziewięciu próbach. Porównanie z depth prepass 0 px. Pytest 97/97. Węższy margines reversed-Z opisany w ADR 0141.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b090-farfacade-s25`, potem kontrola pełnego wariantu URP zgodnie z `artifacts/codex-b090-farfacade-s25/WYNIKI.md`. Redo kafli: brak.
