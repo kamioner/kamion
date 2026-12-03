@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `0d7d0e871`. Kod, `HANDOVER.md` i dotychczasowe `WYNIKI.md` potwierdzają obsługę sekwencji przez `m_From + 1`; brak regresji powrotu zwykłej trasy na drugą wizytę tego samego kafla. Katalog przewozów zawiera powtórzenie `s8-11`.
 - Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~NavTripRepeatedTileTests` po dodaniu syntetycznych przypadków, najpierw na zastanej implementacji.
+
+## codex-b157-s25 · reprodukcja .NET
+
+- Osiem syntetycznych prób `SetCurrent` i `Compose`: 6 zaliczonych, 2 odtwarzają wybór indeksu 1 po objeździe. Powrót na drugą wizytę B wydłuża resztę do 380 m zamiast 180 m. Przy pominięciu jednego odcinka kandydat w przyszłości daje 480 m zamiast 180 m.
+- Następny krok. Po zmianie selektora uruchomić `dotnet test tools/nav-runner/Tests/Tests.csproj --nologo --logger 'console;verbosity=detailed'`.
