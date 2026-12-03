@@ -23,7 +23,6 @@
 
   <ItemGroup>
     <Compile Include="../../../game/Assets/_Project/Editor/Build/CargoCatalogValidator.cs" Link="Navigation/CargoCatalogValidator.cs" />
-    <Compile Include="../../../game/Assets/_Project/World/Runtime/Streaming/TileGraph.cs" Link="Navigation/TileGraph.cs" />
     <None Include="../Golden/golden_routes.json" CopyToOutputDirectory="PreserveNewest" Link="golden_routes.json" />
   </ItemGroup>
 

@@ -208,7 +208,7 @@ namespace HudRunner.Tests
         [Fact]
         public void Prefs()
         {
-            var p = new HudPrefsData { Detail = (HudDetail)7, Cab = (CabHudMode)9, MirrorSize = float.NaN, MirrorDrop = 3f, MirrorInset = -1f, MirrorYawOut = 40f, MirrorPitchDown = float.PositiveInfinity };
+            var p = new HudPrefsData { Detail = (HudDetail)7, Cab = (CabHudMode)9, MirrorWide = HudPrefsData.Defaults.MirrorWide, MirrorSize = float.NaN, MirrorDrop = 3f, MirrorInset = -1f, MirrorYawOut = 40f, MirrorPitchDown = float.PositiveInfinity };
             p.Sanitize();
             Assert.True(p.SameAs(HudPrefsData.Defaults), HudPreferences.LogLine(p));
             var ok = new HudPrefsData { Detail = HudDetail.Extended, Cab = CabHudMode.Strip, MirrorSize = 0.5f, MirrorDrop = 0.25f, MirrorInset = 1f, MirrorYawOut = -2f, MirrorPitchDown = 1.5f };

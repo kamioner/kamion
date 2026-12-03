@@ -2094,3 +2094,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ2-s25 · klasyfikacja grafu B-134
 - Pierwsza próba ujawniła nieklasyfikowany czytnik. ADR 0274 i test odnotowują, że przekrój sąsiada korzysta z pipeline.build_network; sprawdzenie pliku tylko kwalifikuje kandydata. Czytniki i szwy 29/29.
 - Następny krok. pwsh -NoProfile -File artifacts/codex-post12-integ2-s25/testy.ps1 -SzerokiGis.
+
+## codex-post12-integ2-s25 · runnery .NET
+- NavRunner po B-154/B-158 używa jednej definicji TileGraph (182/182). Fixture HUD używa domyślnej flagi lustra w próbie sanizacji (15/15).
+- Następny krok. pwsh -NoProfile -File artifacts/codex-post12-integ2-s25/testy.ps1 -SzerokiGis.
