@@ -9,7 +9,8 @@
 
   Order. Every repeat is split into blocks: one baseline run followed by up to -BaselineEvery variant runs. A variant is
   compared with the baseline of ITS block (measured minutes earlier at a similar phone temperature), so slow thermal
-  drift does not leak into the difference. The variant order is reversed on even repeats.
+  drift is reduced. The variant order is reversed on even repeats. With -BlitAutoApk, each block instead compares
+  the two APKs, with Auto first in even repeats.
 
   Rejections (a rejected run is written with valid=false and never enters the table):
     - battery >= -MaxBatteryC (36 C, HANDOVER rule) before the run: the app is stopped and the script waits; after
@@ -27,6 +28,7 @@
   pwsh scripts/gpu-ab-a16.ps1 -Apk artifacts/apk/kamion-0.1.0-<sha>.apk          # default variants, G3-A + G3-B, 3 repeats, 30 FPS cap
   pwsh scripts/gpu-ab-a16.ps1 -Variants scale-070,lod-030,far-720 -Segments B -Uncapped
   pwsh scripts/gpu-ab-a16.ps1 -Mode Camera -Cameras g3b_eye_s1282 -Variants msaa-1,depthtex-on,opaquetex-on -Uncapped
+  pwsh scripts/gpu-ab-a16.ps1 -Apk <file-blit0.apk> -BlitAutoApk <file-blit2.apk>   # paired APKs, alternating A/B and B/A
   pwsh scripts/gpu-ab-a16.ps1 -Report artifacts/gpu-ab/<ts>                      # rebuild the table of an existing session
 .NOTES
   Exit: 0 ok; 2 plan/prerequisite error; 4 install failed; 5 phone locked/asleep; 6 no valid run; 7 too hot / battery low.
@@ -38,6 +40,8 @@ param(
     [string]$Serial = 'RFGL34SJYDZ',
     # APK to install once before the session ('' = measure the APK that is already installed).
     [string]$Apk = '',
+    # B-113: compare two APKs from build-android.ps1 -AndroidBlit 0|2 instead of launch overrides.
+    [string]$BlitAutoApk = '',
     # Variant ids from the catalogue; default = every variant with "default": true. The baseline is always added.
     [string[]]$Variants = @(),
     [switch]$AllVariants,
@@ -88,6 +92,17 @@ if ($Report) {
 }
 
 # ---------------------------------------------------------------- plan
+if ($BlitAutoApk) {
+    if (-not $Apk -or $Catalog -or $Variants.Count -or $AllVariants) {
+        throw '-BlitAutoApk requires -Apk and uses the dedicated blit catalogue.'
+    }
+    if ($Apk -notmatch '-blit0\.apk$' -or $BlitAutoApk -notmatch '-blit2\.apk$' -or
+        ((Split-Path $Apk -Leaf) -replace '-blit0\.apk$', '') -ne ((Split-Path $BlitAutoApk -Leaf) -replace '-blit2\.apk$', '') -or
+        (Split-Path $Apk -Leaf) -match '-dirty(?:-|\.)') {
+        throw 'Use the clean -blit0.apk and -blit2.apk pair built from the same commit, with the same build options.'
+    }
+    $Catalog = Join-Path $RepoRoot 'tools/perf/gpu-ab-blit.json'
+}
 if (-not $Catalog) { $Catalog = Join-Path $RepoRoot 'tools/perf/gpu-ab-variants.json' }
 if (-not (Test-Path $Catalog)) { Write-Host "missing catalogue $Catalog" -ForegroundColor Red; exit 2 }
 $cat = Get-Content $Catalog -Raw -Encoding utf8 | ConvertFrom-Json
@@ -138,9 +153,12 @@ for ($rep = 1; $rep -le $Repeats; $rep++) {
         for ($i = 0; $i -lt $order.Count; $i += $BaselineEvery) {
             $blk++
             $block = "$rep.$($pl.id).$blk"
-            $plan += [pscustomobject]@{ variant = $baselineId; place = $pl; repeat = $rep; block = $block }
+            $baselineRun = [pscustomobject]@{ variant = $baselineId; place = $pl; repeat = $rep; block = $block }
+            $baselineFirst = -not $BlitAutoApk -or ($rep % 2 -ne 0)
+            if ($baselineFirst) { $plan += $baselineRun }
             $last = [Math]::Min($i + $BaselineEvery, $order.Count) - 1
             foreach ($id in $order[$i..$last]) { $plan += [pscustomobject]@{ variant = $id; place = $pl; repeat = $rep; block = $block } }
+            if (-not $baselineFirst) { $plan += $baselineRun }
         }
     }
 }
@@ -155,9 +173,41 @@ if ($DryRun) {
     foreach ($r in $plan) {
         $n++
         $ex = ($byId[$r.variant].extras.PSObject.Properties | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join ','
-        Write-Host ("   {0,3} rep {1} block {2,-22} {3,-18} {4,-8} {5,4}s  {6}" -f $n, $r.repeat, $r.block, $r.variant, $r.place.id, $r.place.seconds, $(if ($ex) { $ex } else { '(shipping state)' }))
+        $condition = if ($BlitAutoApk) {
+            if ($r.variant -eq $baselineId) { 'APK blit 0 (Always)' } else { 'APK blit 2 (Auto)' }
+        } elseif ($ex) { $ex } else { '(shipping state)' }
+        Write-Host ("   {0,3} rep {1} block {2,-22} {3,-18} {4,-8} {5,4}s  {6}" -f $n, $r.repeat, $r.block, $r.variant, $r.place.id, $r.place.seconds, $condition)
     }
     exit 0
+}
+
+function Read-BlitApk([string]$path, [string]$aapt) {
+    if (-not [IO.Path]::IsPathRooted($path)) { $path = Join-Path $RepoRoot $path }
+    $path = (Resolve-Path -LiteralPath $path).Path
+    $badging = & $aapt dump badging $path
+    $package = $badging | Select-String "^package: name='([^']+)' versionCode='([0-9]+)'" | Select-Object -First 1
+    if ($LASTEXITCODE -ne 0 -or -not $package -or $package.Matches[0].Groups[1].Value -ne $PackageName) {
+        throw "aapt could not verify package $PackageName in $path"
+    }
+    [ordered]@{
+        file = Split-Path $path -Leaf
+        sha256 = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+        versionCode = $package.Matches[0].Groups[2].Value
+        path = $path
+    }
+}
+
+$blitApks = @{}
+if ($BlitAutoApk) {
+    $aapt = Get-ChildItem (Join-Path $AndroidSdk 'build-tools') -Filter aapt.exe -File -Recurse |
+        Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+    if (-not $aapt) { throw 'Android SDK build-tools (aapt.exe) are required to check the APK pair.' }
+    $blitApks[$baselineId] = Read-BlitApk $Apk $aapt
+    $blitApks['blit-auto'] = Read-BlitApk $BlitAutoApk $aapt
+    if ($blitApks[$baselineId].versionCode -ne $blitApks['blit-auto'].versionCode -or
+        $blitApks[$baselineId].sha256 -eq $blitApks['blit-auto'].sha256) {
+        throw 'The blit APKs must have the same versionCode and different SHA-256 hashes.'
+    }
 }
 
 # ---------------------------------------------------------------- device
@@ -166,6 +216,9 @@ if ((Get-AdbDevices) -notcontains $Serial) { Write-Host "device $Serial not atta
 if (-not $OutDir) { $OutDir = Join-Path $ArtifactsDir "gpu-ab/$ts" }
 if (-not [IO.Path]::IsPathRooted($OutDir)) { $OutDir = Join-Path $RepoRoot $OutDir }
 $runsDir = Join-Path $OutDir 'runs'
+if ($BlitAutoApk -and (Test-Path $runsDir) -and (Get-ChildItem -LiteralPath $runsDir | Select-Object -First 1)) {
+    throw "Choose a new -OutDir for the blit pair: $runsDir already contains runs."
+}
 New-Item -ItemType Directory -Force $runsDir | Out-Null
 $log = Join-Path $OutDir 'gpu-ab.log'
 function L([string]$m) { $s = "$(Get-Date -Format 'HH:mm:ss') $m"; Write-Host $s; Add-Content $log $s }
@@ -228,12 +281,15 @@ if (@(Get-Process -Name Unity -ErrorAction SilentlyContinue).Count) { L 'WARNING
 
 $exit = 0
 $validRuns = 0
+$installedVariant = ''
 try {
     if (-not (Test-PhoneReady 'before the session')) { exit 5 }
 
-    # ------------------------------------------------------------ APK (one install, the same APK for every variant)
+    # ------------------------------------------------------------ APK metadata (a single install in launch-override mode)
     $apkInfo = [ordered]@{ file = '(already installed)'; sha256 = $null; builtFromSha = $null; dirty = $null }
-    if ($Apk) {
+    if ($BlitAutoApk) {
+        $apkInfo = $blitApks[$baselineId]
+    } elseif ($Apk) {
         if (-not [IO.Path]::IsPathRooted($Apk)) { $Apk = Join-Path $RepoRoot $Apk }
         if (-not (Test-Path $Apk)) { L "-Apk not found: $Apk"; exit 2 }
         $Apk = (Resolve-Path $Apk).Path
@@ -256,6 +312,7 @@ try {
         places = @($places | ForEach-Object id); variants = @($baselineId) + $tests; apk = $apkInfo
         catalog = $Catalog; repoHead = (Get-GitShortSha); plannedRuns = $plan.Count
     }
+    if ($BlitAutoApk) { $session.apkAuto = $blitApks['blit-auto'] }
     $session | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutDir 'session.json') -Encoding utf8
 
     # ------------------------------------------------------------ runs
@@ -275,9 +332,23 @@ try {
             valid = $false; rejectReason = ''; batteryTempBeforeC = $null; started = (Get-Date -Format s)
         }
         $stop = 0
-        $temp = Wait-Cool
-        if ($null -eq $temp) { $run.rejectReason = "battery not below $MaxBatteryC C (or level < $MinBatteryPercent %) - session stopped"; $stop = 7 }
-        elseif (-not (Test-PhoneReady "before $name")) { $run.rejectReason = 'keyguard / display asleep before the run'; $stop = 5 }
+        if ($BlitAutoApk) {
+            $variantApk = $blitApks[$r.variant]
+            $run.apkSha256 = $variantApk.sha256
+            if ($r.variant -ne $installedVariant) {
+                L "installing $($variantApk.file), versionCode=$($variantApk.versionCode), sha256=$($variantApk.sha256)"
+                $install = & $Adb -s $Serial install -r -g $variantApk.path 2>&1
+                if ($LASTEXITCODE -ne 0 -or $install -notcontains 'Success') {
+                    $run.rejectReason = "install failed: $($install -join ' ')"
+                    $stop = 4
+                } else { $installedVariant = $r.variant }
+            }
+        }
+        if ($stop -eq 0) {
+            $temp = Wait-Cool
+            if ($null -eq $temp) { $run.rejectReason = "battery not below $MaxBatteryC C (or level < $MinBatteryPercent %) - session stopped"; $stop = 7 }
+            elseif (-not (Test-PhoneReady "before $name")) { $run.rejectReason = 'keyguard / display asleep before the run'; $stop = 5 }
+        }
         if ($stop -eq 0) {
             $run.batteryTempBeforeC = $temp
             & $Adb -s $Serial logcat -c
@@ -340,7 +411,10 @@ try {
 # ---------------------------------------------------------------- table
 if ($validRuns -gt 0) {
     $rc = Invoke-Report $OutDir
-    if ($rc -ne 0) { L "report failed (exit $rc): uv run --project tools/perf python -m perfgate.gpuab report $OutDir" }
+    if ($rc -ne 0) {
+        L "report failed (exit $rc): uv run --project tools/perf python -m perfgate.gpuab report $OutDir"
+        if ($exit -eq 0) { $exit = $rc }
+    }
     else { L "table: $(Join-Path $OutDir 'REPORT.md')" }
 } elseif ($exit -eq 0) { $exit = 6; L 'no valid run' }
 exit $exit

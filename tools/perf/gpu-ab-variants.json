@@ -407,6 +407,34 @@
    "est_source": "docs/adr/0106 Decyzja pkt 1: szybka ścieżka szyby = -0,9 ms GPU p50 (A16 Low, G3-B)",
    "visual": "pełny model szyby (PSNR 62-82 dB wobec szybkiej)",
    "note": "kontrola czułości metody: znana zmiana ok. 0,9 ms musi być widoczna w tabeli"
+  },
+  {
+   "id": "glass-off-window",
+   "extras": {
+    "rq_ab": "glass",
+    "rq_pacing": "0",
+    "rq_scale": "0.75"
+   },
+   "role": "ceiling",
+   "default": false,
+   "est_gpu_ms": null,
+   "est_status": "UNVERIFIED",
+   "est_source": "B-113 / ADR 0106: koszt szyby w aktualnej treści trzeba zmierzyć od nowa, w oknach rq_ab raportować B − A",
+   "visual": "okno B ukrywa szybę",
+   "note": "Tylko diagnostyka. Stała skala Low wg D50."
+  },
+  {
+   "id": "forestfast-off",
+   "extras": {
+    "rq_forestfast": "0"
+   },
+   "role": "control",
+   "default": false,
+   "est_gpu_ms": null,
+   "est_status": "UNVERIFIED",
+   "est_source": "B-113 / ADR 0113: szybka ścieżka dała −0,68 ms GPU p50 w historycznym A/B bez limitu, dzisiejszy koszt do pomiaru",
+   "visual": "stara ścieżka lasu może przywrócić artefakty cieni",
+   "note": "Tylko diagnostyka."
   }
  ]
 }

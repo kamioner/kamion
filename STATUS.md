@@ -1823,3 +1823,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano budowanie `-AndroidBlit 0|2` z osobnymi nazwami plików i przywracaniem ustawienia po buildzie. `ProjectSetup.ApplyAll` rejestruje dotychczasową bazę Always. Dodano przypadki EditMode i PlayMode.
 - Następny krok. `Get-Content scripts/gpu-ab-a16.ps1` i rozszerzyć plan sesji o przeplataną parę APK.
+
+## codex-b113-s25 · plan A/B
+
+- Ten sam plan sesji obsługuje parę APK. DryRun dał 16 przebiegów, z A/B i B/A w kolejnych powtórzeniach. Zła para została odrzucona. Domyślna sesja runtime nadal planuje 60 przebiegów. Testy C# skompilowały się offline z 0 błędów i 0 ostrzeżeń (PlayMode z kontraktami typów projektu).
+- Następny krok. `Get-Content artifacts/codex-b113-s25/pytest.log -Tail 30` i dopisać wykonanie P8, RenderDoc i visual-QA do ADR 0241.
