@@ -1548,3 +1548,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Runner .NET: bieżące dane, 6500 kg, 880300 N/m i oba parametry łącznie po 13/13 scenariuszy i 90/90 kontroli. xUnit 338/338. Dane gry pozostają wartościami roboczymi. Obejrzano oba wykresy PNG offline. Raport i dowody skopiowano do głównego katalogu artifacts. Brak kafli do redo.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b073-tyre-s25`. Kontrolę PC High clear/overcast w DrivingLab wykonać pod slotem heavy poleceniami z WYNIKI.md.
+
+## B-080 — ogranicznik i powrót z krawędzi świata
+
+- Krok 1. Audyt ADR 0082/0277 i kodu: próg napędu 90 km/h oraz ochrona przy 94 km/h już działają na zjeździe. Historyczny skok na wylocie ma status UNVERIFIED. Powrót kopiuje historyczny yaw, a CSV z gry nie zapisuje odczytu HUD ani działania ogranicznika.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --only limiter_downhill_5pct_comb --out artifacts/codex-b080-limiter-s25/przed`.
