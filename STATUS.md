@@ -1559,3 +1559,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pierwsze PlayMode po zmianie: krawężnik Δv 0,210 m/s, pionowy nacisk siodła 47,44–58,19 kN, wnikanie 14,57 mm. Zrzut 0,5 m oddał 38,7% energii i nie wznowił lotu. Rejestrator pomija listę punktów po wygaszeniu kontaktu, nadal mierzy impuls PhysX.
 - Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform EditMode
+
+- Win64 EditMode 5/5 i PlayMode 25/25, w tym brak alokacji, złożenie i lądowanie. High clear i overcast wyrenderowane przed i po (12 PNG).
+- Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform Player
