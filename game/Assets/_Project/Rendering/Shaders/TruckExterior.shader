@@ -418,11 +418,19 @@ Shader "Kamion/Truck Exterior"
             {
                 float2 uv = i.uv01.xy;
             #if defined(_KAMION_TRUCK_LAMPS)
-                if (_LensDetail > 0.5) uv = KamionLensInsetUV(uv, i.uv01.zw, _CMap_TexelSize.zw);
-            #endif
+                // Keep the mip footprint of the original atlas interpolation. Neighbouring lanes may clamp
+                // to different chambers, so differentiating the clamped UV can fetch a contaminated coarse mip.
+                float2 atlasDx = ddx(uv);
+                float2 atlasDy = ddy(uv);
+                if (_LensDetail > 0.5) uv = KamionLensInsetUV(uv, i.uv01.zw, _CMap_TexelSize.zw, atlasDx, atlasDy);
+                half4 c = SAMPLE_TEXTURE2D_GRAD(_CMap, sampler_CMap, uv, atlasDx, atlasDy);
+                half4 m = SAMPLE_TEXTURE2D_GRAD(_MMap, sampler_CMap, uv, atlasDx, atlasDy);
+                half3 nTS = UnpackNormalScale(SAMPLE_TEXTURE2D_GRAD(_NMap, sampler_CMap, uv, atlasDx, atlasDy), _NormalStrength);
+            #else
                 half4 c = SAMPLE_TEXTURE2D(_CMap, sampler_CMap, uv);
                 half4 m = SAMPLE_TEXTURE2D(_MMap, sampler_CMap, uv);
                 half3 nTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_NMap, sampler_CMap, uv), _NormalStrength);
+            #endif
 
                 uint renderingLayer = GetMeshRenderingLayer();
                 half isTyre = (renderingLayer & ((1u << 8) | (1u << 9))) != 0u ? 1.0 : 0.0;
@@ -466,7 +474,7 @@ Shader "Kamion/Truck Exterior"
                 if (_LensDetail > 0.5 && lens.style > 0.5 && lens.style < 4.5)
                 {
                     nTS = half3(0, 0, 1);
-                    rough = min(rough, (half)0.2);   // 0.08 mirrored the low-res probe as camouflage patches (after4)
+                    rough = (half)0.2;   // WORKING_VALUE: a clean PMMA lobe, widened by the road film below
                     outerLens = 1;
                 }
             #endif
@@ -648,9 +656,10 @@ Shader "Kamion/Truck Exterior"
                 // near-horizon reflections see buildings, trees and ground. Own env term for these pixels: Schlick F,
                 // AO, horizon occlusion and a near-horizon obstruction; URP keeps the direct light (sun highlight).
                 half glossTrim = (1.0 - _IsPaint) * (1.0 - isTyre) * (1.0 - saturate(metal * 2.0)) * (1.0 - smoothstep(0.22, 0.32, rough)) * (1.0 - outerLens);
-                // ^ a clear lens is not the black PC-ABS trim this term was made for: with its street-level obstruction (0.3)
-                //   the reverse / fog lenses turned black at dusk (after3); the lens keeps the URP probe reflection.
-                if (glossTrim > 0.001) s.occlusion = m.r * (1.0 - glossTrim);
+                // Use the vehicle's reflection cube for the optical surface. Bake AO belongs to the recess under
+                // the cover; multiplying the reflection by it printed the recess and the optics onto the highlight.
+                half customEnv = max(glossTrim, outerLens);
+                if (customEnv > 0.001) s.occlusion = m.r * (1.0 - customEnv);
                 half4 col = UniversalFragmentPBR(input, s);
                 col.rgb += KamionStreetLampDiffuse(input.positionWS, input.normalWS) * s.albedo * (0.96h * (1.0h - s.metallic));
                 if (glossTrim > 0.001)
@@ -670,6 +679,17 @@ Shader "Kamion/Truck Exterior"
                     half3 diff = input.bakedGI * albedo * (1.0 - F) * m.r;
                     col.rgb += (env * F + diff) * glossTrim;
                 }
+            #if defined(_KAMION_TRUCK_LAMPS)
+                if (outerLens > 0.5)
+                {
+                    half3 v = input.viewDirectionWS;
+                    half NoV = saturate(dot(nWS, v));
+                    half F = 0.04h + 0.96h * Pow4(1.0h - NoV) * (1.0h - NoV);
+                    half3 R = reflect(-v, nWS);
+                    half3 env = KamionVehicleEnv(R, i.positionWS, rough, 1.0h, hasFrame ? lp.y : 1.0);
+                    col.rgb += env * F + input.bakedGI * albedo * m.r * (1.0h - F);
+                }
+            #endif
                 if (coat > 0.001)
                 {
                     half3 v = input.viewDirectionWS;

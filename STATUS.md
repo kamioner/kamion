@@ -1572,3 +1572,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-Content artifacts/codex-b063-lamps-s25/logs/before-Truck-import.log -Tail 30
 - Krok 7. Blender zakończył wypiek ciągnika w 678 s. Walidator FBX PASS z LOD0 107 193 → 107 193, LOD1 42 999 → 43 000, LOD2 17 711 → 17 787. Unity importuje bazę po przejściu na fizyczną ścieżkę tego worktree i wyłączeniu monitora katalogów w imporcie.
 - Następny krok: Get-ChildItem artifacts/codex-b063-lamps-s25/before -Recurse -Filter '*.png'
+- Krok 8. Bazowy import TRAKT i naczepy OK. PC High/Low w DrivingLab zapisał 32 PNG (clear/overcast po 7 kamer i night po 2). Zainstalowano oba zweryfikowane eksporty, shadery klosza i szyby oraz testy maski ramki. Macierz wyposażenia 171/171 po regeneracji obu pomiarów.
+- Następny krok: pwsh artifacts/codex-b063-lamps-s25/unity-qa.ps1 -Stage after
