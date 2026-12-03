@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using Game.Editor.Build;
@@ -235,7 +234,7 @@ namespace Game.Editor.VisualQA
             if (skyView.Length > 0 && (cams.Length != 1 || cams[0].GetComponent<Camera>().orthographic ||
                 cams[0].includeDiagnosticsOverlay || cams[0].includeDrivingHud))
                 throw new ArgumentException("-qaSkyView requires exactly one perspective control camera without UI.");
-            var skyRotation = skyView.Length > 0 ? ParseSkyView(skyView) : (Quaternion?)null;
+            var skyRotation = skyView.Length > 0 ? LightingQa.ParseSkyView(skyView) : (Quaternion?)null;
             bool lightingAudit = EditorTools.Arg("-qaLightingAudit", "0") == "1";
             int msaa = 1; float scale = 1f;
             if (hasTier)
@@ -612,18 +611,7 @@ namespace Game.Editor.VisualQA
                 cam.enabled = true;
                 var world = RenderToPixels(cam, width, height, out _, null, msaa, scale);
                 if (lightingAudit)
-                {
-                    if (env?.Model == null) throw new InvalidOperationException("Lighting audit requires EnvironmentLighting.");
-                    var p = cam.transform.position;
-                    var d = cam.transform.forward;
-                    var sun = Shader.GetGlobalVector("_KamionGISun");
-                    var gi = Shader.GetGlobalVector("_KamionGIHeight");
-                    var map = WorldSkyVisibility.Active;
-                    string mapScene = map != null && map.map != null ? map.gameObject.scene.name : "none";
-                    float ev = -Mathf.Log(1.2f * env.Model.Exposure, 2f);
-                    stats.AppendLine(FormattableString.Invariant(
-                        $"[LIGHTING] camera={qa.id} pos={p.x:R},{p.y:R},{p.z:R} dir={d.x:R},{d.y:R},{d.z:R} vfov={cam.fieldOfView:R} ev={ev:R} mapScene={mapScene} gi={gi.w:R} sunG={sun.x:R} sunB={sun.y:R} farSun={sun.z:R}"));
-                }
+                    stats.AppendLine(LightingQa.Describe(cam, qa.id, env));
                 RestoreDiagPreset();
                 string detailCamera = EditorTools.Arg("-qaStatsDetailCamera", null);
                 string detailPath = EditorTools.Arg("-qaStatsDetailPath", null);
@@ -736,17 +724,6 @@ namespace Game.Editor.VisualQA
             if (stats.Length > 0) File.WriteAllText(Path.Combine(outDir, "stats.txt"), $"tier={tier} lighting={lightName} msaa={msaa} renderScale={scale.ToString(System.Globalization.CultureInfo.InvariantCulture)}" + System.Environment.NewLine + stats);
             if (!string.IsNullOrEmpty(anisoArg)) QualitySettings.anisotropicFiltering = anisoPrev;
             return rendered;
-        }
-
-        static Quaternion ParseSkyView(string value)
-        {
-            var angles = value.Split(',');
-            if (angles.Length != 2 ||
-                !float.TryParse(angles[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float yaw) ||
-                !float.TryParse(angles[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float elevation) ||
-                !(yaw >= 0f && yaw < 360f && elevation > -90f && elevation < 90f))
-                throw new ArgumentException("-qaSkyView expects yaw in [0, 360) and elevation in (-90, 90), in degrees.");
-            return Quaternion.Euler(-elevation, yaw, 0f);
         }
 
         static void WriteMask(Camera cam, int width, int height, int msaa, float scale, string spec, string file)

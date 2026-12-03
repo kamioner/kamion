@@ -32,9 +32,9 @@ def chroma(pixels):
 
 def sky(root):
     rows = []
+    position = None
     for preset, sun in (("clear", 200), ("overcast", 200), ("lowsun", 60)):
         offsets = (0, 90, 180, "180-wb0") if preset == "lowsun" else (0, 90, 180)
-        position = None
         for offset in offsets:
             audit, rgb = capture(root / f"sky-{preset}-{offset}")
             pose = (audit["camera"], audit["pos"], audit["vfov"], rgb.shape)
@@ -78,6 +78,16 @@ def pair(before, after, rois):
     if images[0].shape != images[1].shape or any(audits[0][key] != audits[1][key]
             for key in ("camera", "pos", "dir", "vfov", "mapScene")):
         raise ValueError("Para wymaga tej samej kamery, pozycji, orientacji, mapy i rozdzielczości")
+    for path, audit in zip((before, after), audits):
+        if path.name.startswith("ground-"):
+            if audit["mapScene"] == "none":
+                raise ValueError(f"{path}: w scenie nie ma aktywnej mapy gruntu")
+            _, preset, variant = path.name.split("-")
+            expected = (0 if variant == "off" else 1, int(preset == "lowsun"),
+                        int(preset in ("clear", "overcast")), int(variant == "baked"))
+            actual = tuple(float(audit[key]) for key in ("gi", "sunG", "sunB", "farSun"))
+            if expected != actual:
+                raise ValueError(f"{path}: gi/G/B/farSun = {actual}, oczekiwano {expected}")
     height, width, _ = images[0].shape
     results = {}
     for roi in rois:
