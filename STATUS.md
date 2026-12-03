@@ -1524,3 +1524,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano 7 plansz Blender High/LOD0 clear i overcast, detale oraz LOD1 K3. Niezależny przegląd: PASS offline; P2 w URP do odbioru to ciemniejsza szyba LOD1 i subtelne fugi hali pod chmurami.
 - Następny krok dla lidera: git merge --no-ff codex-dojlidy-merge-s25. Potem na swoim checkoutcie odtworzyć Dojlidy i odebrać kamery w Unity High zgodnie z raportem WYNIKI.md.
+
+## codex-b071-reverse-s25
+- Krok 1. Audyt s25 i ADR 0228: kontakt kabina–naczepa jest objęty osobną regresją. B-071 nadal ma tylko sufit 12 km/h. Model rampy rośnie ku +Z, więc istniejący test jedzie tyłem w dół mimo opisu podjazdu.
+- Następny krok: dotnet run -c Release --project tools/physics-runner/Runner -- --only reverse_grade6pct_comb --no-multi --out artifacts/codex-b071-reverse-s25/before
