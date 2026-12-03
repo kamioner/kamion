@@ -1917,3 +1917,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q -s tools/worldgen/navgraph/tests/test_traffic_data_b186.py`
 - Krok 3. Wycinek KRTG v2 i fixture: 13 PASS. Reguły zamykania szwu w .NET: 38 PASS. Cały navgraph: 87 PASS, 1 porażka odtwarzalności istniejącego eksportu C, również w pojedynczym teście bez B-186.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b186-s25/rysuj.py`
+- Krok 4. Opublikowano macierz offline w dokumentacji i odnotowano odbiór w obu wierszach backlogu. Obejrzano PNG: graf źródłowy i fixture z utratą sąsiada. Żaden kafel nie wymaga odświeżenia z powodu B-186.
+- Następny krok dla lidera po publikacji #12: `git log --oneline bcf9690c5..codex-b186-s25`, potem `git merge --no-ff codex-b186-s25` i kontrola szwu opisana w raporcie.
