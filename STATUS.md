@@ -1963,3 +1963,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano kartę i odsyłacze w planie oraz w obu wierszach B-209. Obejrzano cztery PNG. Południowy otwór 14,1 m, północne dojście 9,9 m, prosty tor cofania 16,25 m w pasie 7,25 × 36,25 m. Profil wyliczono z danych pojazdu. Cztery bramki budżetowe GIS 77/77.
 - Następny krok. `Get-Content artifacts/codex-b209-s25/WYNIKI.md` i porównanie kopii dowodów po SHA-256.
+
+## codex-b209-s25 · przekazanie
+
+- WYNIKI.md i 15 dowodów skopiowano do wspólnego katalogu zadania i zweryfikowano SHA-256. Karta jest gotowa do integracji po #12. Lista redo jest pusta. Do potwierdzenia pozostają zgody, skrajnie, nośność, skręty i manewry przy obu końcach.
+- Następny krok lidera po publikacji #12. `git diff d58acb6d8..codex-b209-s25`, a po integracji wykonać odbiór High i przejazdy opisane w WYNIKI.md.
