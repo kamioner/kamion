@@ -57,6 +57,8 @@ def prepare(source, target):
 
 
 def build(snapshot, far_field_only=False):
+    if not snapshot.is_relative_to(Path.cwd().resolve() / 'artifacts'):
+        raise ValueError('snapshot must be beneath worktree artifacts')
     os.chdir(snapshot)
     sys.path.insert(0, str(snapshot / 'tools/worldgen'))
     from roads import build_world

@@ -1589,3 +1589,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po 42/2: `Get-Content artifacts/codex-b039-determinism-s25/matrix/matrix.json`; rezultat wizualny z `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1`.
 - Kontrola offline zapisuje bezpośrednio PNG z kopii skryptu `render_control.py`, przy tej samej kamerze i konfiguracji High obu przebiegów.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b039-determinism-s25/render.ps1` po zwolnieniu slotu macierzy.
+- Sprawdzono, że tryb roboczy macierzy odrzuca katalog repozytorium i dopuszcza kopie pod `artifacts`.
+- Następny krok: `Get-Content artifacts/codex-b039-determinism-s25/matrix/matrix.json` po ukończeniu 42/2.
