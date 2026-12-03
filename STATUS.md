@@ -1918,3 +1918,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Katalog wyznacza ścieżkę anulowania i składa polski monit z etykiety wiersza. Zmiana karty kończy aktywny nasłuch. Próby katalogu 2/2 w osobnym projekcie .NET, ponieważ bazowy `ControlsTests.csproj` ma brak atrapy `Color`. Dodano przypadki EditMode i rozszerzono PlayMode Boot do odbioru lidera.
 - Następny krok. `Get-Content artifacts/codex-b192-s25/pytest-gis.txt` po zakończeniu bramek i przegląd PNG przed/po.
+
+## codex-b192-s25 · przekazanie
+
+- Monity zgodne z katalogiem 1/2 → 2/2. .NET 2/2 i GIS 77/77. Obejrzano PNG przed/po z tekstem oraz archiwalne ujęcia High clear i overcast. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff bcf9690c5..codex-b192-s25` i weryfikacja Win64 według `artifacts/codex-b192-s25/WYNIKI.md`.

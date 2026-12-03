@@ -116,6 +116,8 @@ Panel tłumaczy nazwy klawiszy specjalnych na podstawie efektywnej ścieżki prz
 
 Na karcie Klawiatura części kompozytu kierownicy mają wiersze „Kierownica w lewo” i „Kierownica w prawo”. Każdy wiersz mieści dwa przyciski o szerokości takiej jak w wierszu „Gaz”. Przycisk wyświetla samą nazwę klawisza i odwołuje się do jego dotychczasowego indeksu w akcji. Karta Pad pokazuje jedno przypisanie osi gałki w wierszu „Kierownica”.
 
+Monit nasłuchu bierze ścieżkę anulowania i etykietę z `DrivingActionCatalog`. Klawiatura pokazuje „Backspace”, a Pad „środkowy prawy przycisk”. O wyborze decyduje aktualna karta panelu. Zmiana karty kończy nasłuch poprzedniego przypisania.
+
 ## Odporność odczytu przy starcie
 
 Walidacja startu sprawdza cały dokument oraz zagnieżdżony JSON nadpisań. Uszkodzony plik dostaje kopię `.bad`. Jeśli błąd dotyczy tylko nadpisań, zachowane strojenie odczytuje się także przy następnym starcie. Wariant bez pola `schema` zachowuje zapisane strojenie. Nadal obsługiwany jest też schemat 0 z listą `bindings`.
