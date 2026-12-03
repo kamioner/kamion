@@ -1858,3 +1858,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opisano podstawy lokalne i ograniczenia skrajni w ADR przeprawy. Obejrzano render A/B w Blenderze dla obu pogód. Render użył bazowych materiałów GLB, ponieważ map High brakowało w worktree.
 - Następny krok. `Get-Content artifacts/codex-b153-s25/geometry-audit.json` po pomiarze skrajni podejść i ponowieniu kadru pod zachodnią kapą.
+
+## codex-b153-s25 · przekazanie
+
+- GIS 82/82. Obejrzano finalne pary PNG clear/overcast. Minimalny odstęp osprzętu od modelowej skrajni 0,133 m na prześle i dojazdach. Raport, pomiary i PNG skopiowano do wspólnego katalogu artefaktów.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b153-s25`, a po zajęciu slotu przebudować i odebrać tylko `dk65-grajewo-09` zgodnie z WYNIKI.md.
