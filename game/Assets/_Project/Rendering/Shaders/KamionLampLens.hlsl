@@ -11,6 +11,7 @@
 //   3 FRESNEL reverse / rear fog: one emitter cluster behind 3 mm Fresnel rings
 //   4 REFLEX  retro-reflector: 3 mm corner-cube array (surface only, never emits)
 //   5 PLATE   number plate lit by the plate lamp above it (emission = albedo x lamp x falloff, see the shader)
+//   6 PLATE_FRAME diffuse spill on the rear-facing carrier, in a frame anchored to the lamp height
 // Outputs are in two domains on purpose. `hdr` scales the exposed lamp radiance BEFORE the ADR 0178 hue limit: the
 // space between emitters is ~5 % of the emitter luminance, so by day a lit lamp is a set of points, as on a photo.
 // At dusk the whole chamber is far above the display range and the limiter flattens it; `disp` is applied AFTER the
@@ -36,16 +37,14 @@ half KamionLensFade(float fw, float pitch) { return (half)saturate(pitch / (2.0 
 // chamber, beige patch in the reverse lamp). The lens frame (uv1) and uv0 are both affine over a planar lens, so the
 // Jacobian d(uv0)/d(q) follows from screen derivatives: the atlas lookup is clamped to the chamber, inset by 1.5 texels
 // of the sampled mip. Not for the plate (its text must stay where it is) and not where q jumps (2x2 quad on a lens edge).
-float2 KamionLensInsetUV(float2 uv0, float2 uv1, float2 texSize)
+float2 KamionLensInsetUV(float2 uv0, float2 uv1, float2 texSize, float2 dux, float2 duy)
 {
-    float W = floor(uv1.x);
-    if (W < 0.5 || floor(uv1.y) >= 5.0 * 256.0) return uv0;
     float2 q = (frac(uv1) - 0.02) / 0.96;
     float2 dqx = ddx(q), dqy = ddy(q);
+    if (floor(uv1.x) < 0.5 || floor(uv1.y) >= 5.0 * 256.0) return uv0;
     if (max(max(abs(dqx.x), abs(dqx.y)), max(abs(dqy.x), abs(dqy.y))) > 0.25) return uv0;
     float det = dqx.x * dqy.y - dqx.y * dqy.x;
     if (abs(det) < 1e-10) return uv0;
-    float2 dux = ddx(uv0), duy = ddy(uv0);
     float2 ju = (dux * dqy.y - duy * dqx.y) / det;     // d uv0 / d q.x
     float2 jv = (duy * dqx.x - dux * dqy.x) / det;     // d uv0 / d q.y
     float foot = max(max(length(dux * texSize), length(duy * texSize)), 1.0);   // texels per pixel (mip footprint)
@@ -70,6 +69,16 @@ KamionLens KamionLensEval(float2 uv1)
     float fw = max(length(float2(fwidth(p.x), fwidth(p.y))), 1e-4);   // pixel footprint in millimetres (skew-safe)
     float S = min(hs.x, hs.y);
     L.style = (half)style;
+
+    if (style > 5.5)
+    {
+        // The carrier frame has its top 60 mm above the downward-facing strip. Match the plate's
+        // lateral profile (115 mm half-width), with a soft cut-off at the height of the strip.
+        float x = max(abs(p.x) - 115.0, 0.0);
+        float y = hs.y - p.y - 60.0;
+        L.plate = (half)(0.6 * smoothstep(0.0, 12.0, y) / (1.0 + dot(float2(x, y), float2(x, y)) / 10000.0));
+        return L;
+    }
 
     if (style > 4.5)
     {

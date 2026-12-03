@@ -492,7 +492,7 @@ def light_group(pname, mname, x):
         return "FOG"
     if pname.startswith("work_lamp_lens"):
         return "WORK"
-    if pname.startswith("numlamp_lens") or pname == "rear_plate":
+    if pname.startswith("numlamp_lens") or pname in ("rear_plate", "rear_plate_carrier"):
         return "PLATE"       # ADR 0181: the plate lamp and the plate face it illuminates (lens style PLATE)
     return "NONE"
 
@@ -504,7 +504,7 @@ def light_group(pname, mname, x):
 # LOD decimation; floor(uv1.x) == 0 (the 0.002 default) = no lens. The shader (Kamion/Truck Exterior, Lights slot)
 # builds the optics pattern in millimetres from it: chamber gasket, LED emitters, pillow / flute / Fresnel optics,
 # corner-cube reflex, illuminated number plate.
-LENS_STYLES = ["NONE", "PILLOW", "FLUTE", "FRESNEL", "REFLEX", "PLATE"]
+LENS_STYLES = ["NONE", "PILLOW", "FLUTE", "FRESNEL", "REFLEX", "PLATE", "PLATE_FRAME"]
 
 
 def lens_style(pname, mname, grp):
@@ -512,6 +512,8 @@ def lens_style(pname, mname, grp):
     if grp == "REFLEX":
         return "REFLEX"
     if grp == "PLATE":
+        if pname == "rear_plate_carrier":
+            return "PLATE_FRAME"
         return "PLATE" if pname == "rear_plate" else "FLUTE"
     if mname not in ("lens_amber", "lens_red", "lens_clear"):
         return "NONE"        # LED emitters, DRL guides, projector / reflector parts keep their plain emission
@@ -546,6 +548,14 @@ def store_lens_frame(o, pack, styles):
         return
     st = max(set(styles), key=list(styles).count)
     o["lens_frame"] = list(pack.frame) + [float(LENS_STYLES.index(st))]
+
+
+def plate_frame(points, lamp_z):
+    """Carrier frame in the rear plane with the emitter 60 mm below its top (KamionLampLens.hlsl)."""
+    lo, hi = bbox(points)
+    bottom, top = lamp_z - 0.180, lamp_z + 0.060
+    assert bottom <= lo.z <= hi.z <= top, "plate carrier outside the lamp frame"
+    return lens_frame((Vector((lo.x, lo.y, bottom)), Vector((hi.x, hi.y, top))))
 
 
 def fit_lens_atlas(pieces, tol=4e-4):
@@ -628,6 +638,8 @@ def slot_of(pname, mname):
         return "Lights" if pname.startswith(("rear_lens", "numlamp_lens")) else "Glass"
     if mname == "plate" and pname == "rear_plate":
         return "Lights"      # ADR 0181: the rear plate is lit by the plate lamp (emission lives in the Lights slot)
+    if pname == "rear_plate_carrier":
+        return "Lights"
     return MAT_SLOT.get(mname, "Trim")
 
 
@@ -683,15 +695,20 @@ def to_game_piece(o, gm):
         mn = names[p.material_index] if p.material_index < len(names) else ""
         if slot_of(o.name, mn) == "Lights":
             st = lens_style(o.name, mn, light_group(o.name, mn, p.center.x))
-            if st != "NONE":
+            if st != "NONE" and (st != "PLATE_FRAME" or p.normal.y < -0.5):
                 lens_of[p.index] = st
-    pack, thin = lens_frame([me.vertices[i].co for pi in lens_of for i in me.polygons[pi].vertices])         if lens_of else (None, 0)
+    lens_points = [me.vertices[i].co for pi in lens_of for i in me.polygons[pi].vertices]
+    pack, thin = lens_frame(lens_points) if lens_points else (None, 0)
+    if o.name == "rear_plate_carrier":
+        pack, thin = plate_frame(lens_points, o["plate_lamp_z"])
     store_lens_frame(o, pack, list(lens_of.values()))
     for p in me.polygons:
         mn = names[p.material_index] if p.material_index < len(names) else ""
         sl = slot_of(o.name, mn)
         face_slot.append(sl)
         grp = light_group(o.name, mn, p.center.x)
+        if o.name == "rear_plate_carrier" and p.index not in lens_of:
+            grp = "NONE"
         grp = grp if sl == "Lights" or grp == "REFLEX" else "NONE"
         gi = LIGHT_GROUPS.index(grp)
         pname_refl = o.name.startswith(("proj_refl", "hb_refl"))
@@ -1465,7 +1482,8 @@ MIN_RATIO = {"lower_fairing": 0.3, "door_shell": 0.30, "grille_back_": 0.35, "la
 # door (a black wedge in LOD1) and the T bar end caps turned into shards
 # r8 (ADR 0061): + the TRAKT letters (one welded prism each, ~40-110 triangles) and the wiper arms and blades (flat
 # strap 20, five-sided blade 46 triangles): light / thin shapes on the dark mask, every collapsed vertex shows
-NO_DECIMATE = ("sill_clad_", "door_skirt_clad_", "grille_bar_endcap", "badge_trakt", "wiper_arm", "wiper_blade")
+NO_DECIMATE = ("sill_clad_", "door_skirt_clad_", "grille_bar_endcap", "badge_trakt", "wiper_arm", "wiper_blade",
+               "rear_plate_carrier")
 # r7b (review r6 E-N2): the gloss-black T bar itself, from LOD2 on. There the area budget collapsed its 2 k triangles
 # to a sliver and the game camera looked through the mask into the cab (ADR 0047 r7); the bar is the face of the truck
 # on the Low tier, so it keeps its LOD0 grid (TRI_TARGET / TRI_LIMIT of LOD2 raised by its triangle count). LOD1 is

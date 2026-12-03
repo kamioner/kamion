@@ -97,3 +97,7 @@ z obu stron. Absorpcja, Fresnel, odbicie kabiny, opcjonalna tekstura brudu i atm
 Bez nowych materiałów, wariantów lub zmian generatora. Raport i ograniczenia dowodu:
 `docs/reports/cab-haze-cli-s24.md`. Obejrzano wejściowe PNG; wynik po poprawce i kompilacja shadera wymagają
 weryfikacji w buildzie (w tej sesji zakaz uruchamiania Unity i buildów).
+
+## B-063 — przeciwległa szyba widziana przez kabinę
+
+Na aktualnym zestawie w DrivingLab nadal był widoczny jasny prostokąt przeciwległego okna. Oba warianty shadera stosują maskę otwartego prześwitu do światła przechodzącego i do światła dodawanego przez daleką szybę. Materiały drzwi używają wartości 0,16 (WORKING_VALUE). Maska działa tylko na wewnętrznej stronie szyby widocznej z kamery zewnętrznej. Na PC High i Low wartość kanału G w środku okna spadła z 97 do 78 przy `clear` i z 86 do 66 przy `overcast`. W sąsiedniej próbce kabiny wartości wynoszą odpowiednio 59 oraz 49 na High i 47 na Low. W pogodzie `overcast` nadal można rozpoznać przyciemniony obrys okna. Pozycje próbek i porównania `truck-34` oraz `cab-driver` są w `artifacts/codex-b063-lamps-s25/WYNIKI.md`.

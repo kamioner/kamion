@@ -1119,8 +1119,8 @@
    "tris_total": 107193,
    "tris_before_decimation": 107193,
    "decimate_area_budget_k": 1.0,
-   "file_bytes": 11927212,
-   "build_s": 5.3
+   "file_bytes": 11928780,
+   "build_s": 15.8
   },
   "LOD1": {
    "file": "art-source/truck/exterior/export/SM_TruckExterior_LOD1.fbx",
@@ -1130,7 +1130,7 @@
      "role": "CHASSIS",
      "rig_parent": "TruckExterior_LOD1",
      "fbx_parent": "TruckExterior_LOD1",
-     "tris": 13328,
+     "tris": 13362,
      "materials": [
       "MI_Ext_Trim",
       "MI_Ext_Metal",
@@ -1217,7 +1217,7 @@
      "role": "WHEEL_FL",
      "rig_parent": "STEER_FL_LOD1",
      "fbx_parent": "TruckExterior_LOD1",
-     "tris": 1579,
+     "tris": 1573,
      "materials": [
       "MI_Ext_Metal",
       "MI_Ext_Trim"
@@ -1251,7 +1251,7 @@
      "role": "WHEEL_FR",
      "rig_parent": "STEER_FR_LOD1",
      "fbx_parent": "TruckExterior_LOD1",
-     "tris": 1576,
+     "tris": 1573,
      "materials": [
       "MI_Ext_Metal",
       "MI_Ext_Trim"
@@ -1532,7 +1532,7 @@
      "role": "WHEEL_RL",
      "rig_parent": "TruckExterior_LOD1",
      "fbx_parent": "TruckExterior_LOD1",
-     "tris": 2686,
+     "tris": 2675,
      "materials": [
       "MI_Ext_Metal",
       "MI_Ext_Trim"
@@ -1560,13 +1560,13 @@
       }
      },
      "tyre_outer_radius_m": 0.5434,
-     "width_m": 0.6556
+     "width_m": 0.6553
     },
     "WHEEL_RR_LOD1": {
      "role": "WHEEL_RR",
      "rig_parent": "TruckExterior_LOD1",
      "fbx_parent": "TruckExterior_LOD1",
-     "tris": 2686,
+     "tris": 2675,
      "materials": [
       "MI_Ext_Metal",
       "MI_Ext_Trim"
@@ -1600,7 +1600,7 @@
      "role": "GLASS_Windscreen",
      "rig_parent": "CAB_Body_LOD1",
      "fbx_parent": "TruckExterior_LOD1",
-     "tris": 232,
+     "tris": 230,
      "materials": [
       "MI_Ext_Glass"
      ],
@@ -2209,11 +2209,11 @@
     }
    },
    "collision": {},
-   "tris_total": 42999,
+   "tris_total": 43000,
    "tris_before_decimation": 100960,
-   "decimate_area_budget_k": 121.49,
-   "file_bytes": 5306748,
-   "build_s": 7.7
+   "decimate_area_budget_k": 120.94,
+   "file_bytes": 5308668,
+   "build_s": 16.5
   },
   "LOD2": {
    "file": "art-source/truck/exterior/export/SM_TruckExterior_LOD2.fbx",
@@ -2223,7 +2223,7 @@
      "role": "CHASSIS",
      "rig_parent": "TruckExterior_LOD2",
      "fbx_parent": "TruckExterior_LOD2",
-     "tris": 4335,
+     "tris": 4411,
      "materials": [
       "MI_Ext_Trim",
       "MI_Ext_Paint",
@@ -3028,11 +3028,11 @@
     }
    },
    "collision": {},
-   "tris_total": 17711,
+   "tris_total": 17787,
    "tris_before_decimation": 84920,
    "decimate_area_budget_k": 0.01,
-   "file_bytes": 2312348,
-   "build_s": 5.6
+   "file_bytes": 2321964,
+   "build_s": 8.2
   }
  },
  "tri_budget": {
@@ -3521,7 +3521,8 @@
    "2": "FLUTE",
    "3": "FRESNEL",
    "4": "REFLEX",
-   "5": "PLATE"
+   "5": "PLATE",
+   "6": "PLATE_FRAME"
   },
   "light_colours_linear": {
    "DRL": [
@@ -3621,11 +3622,11 @@
     }
    },
    "Trim": {
-    "area_m2": 101.92,
-    "uv_coverage": 0.468,
+    "area_m2": 101.68,
+    "uv_coverage": 0.471,
     "px_per_m": {
-     "High": 278,
-     "Medium": 69,
+     "High": 279,
+     "Medium": 70,
      "Low": 35
     }
    },
@@ -3639,12 +3640,12 @@
     }
    },
    "Lights": {
-    "area_m2": 1.39,
-    "uv_coverage": 0.569,
+    "area_m2": 1.64,
+    "uv_coverage": 0.564,
     "px_per_m": {
-     "High": 1308,
-     "Medium": 327,
-     "Low": 164
+     "High": 1203,
+     "Medium": 301,
+     "Low": 150
     }
    }
   }

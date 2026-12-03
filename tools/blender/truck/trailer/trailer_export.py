@@ -76,7 +76,7 @@ PARTS_MOVING = ("WHEEL_", "DOOR_", "LEG_", "CRANK", "MUDFLAP_")
 LOD1_DROP = ("_nutind", "_nutwasher", "_stud", "hinge_bolt", "lash_", "toolbox_latch", "socket_lid", "palm_lip", "hanger_bush", "damper_rod",
              "ubolt", "keeper_", "lockguide", "lockcatch", "buckle_lever", "buckle_hook", "doc_tube_clamp",
              "air_tank_strap", "mudflap_rib", "leg_foot_lug", "leg_foot_pin", "hubcap_plug", "kingpin_grease",
-             "door_groove", "sideguard_groove", "top_rail_groove", "rear_led_", "brake_hose", "ebs_hose",
+             "door_groove", "sideguard_groove", "top_rail_groove", "brake_hose", "ebs_hose",
              "crank_grip_rod", "mudguard_stay", "side_marker_brk", "tension_lever", "stalk_base", "lockhandle",
              "hinge_barrel", "pallet_latch", "pallet_hinge", "spare_nut", "chock_holder_arm", "front_post_rivet",
              "front_post_bolt")
@@ -96,7 +96,7 @@ LOD2_DROP = LOD1_DROP + ("_nut", "lockcam", "hinge_strap", "buckle_", "strap_", 
 # plate are NOT dropped and NOT decimated there - they were missing on the phone tier since the trailer's first LOD2
 # (base 3a60019ff dropped contour_rear / tri_reflector too). ~400 triangles, paid for by the area-weighted collapse.
 REGS_KEEP = ("contour_", "tri_reflector", "side_marker_reflex", "front_reflex", "side_reflector", "plate_rear",
-             "plate_holder", "r70_plate", "plate_lamp_", "rup_bar",
+             "plate_holder", "r70_plate", "plate_lamp_", "rup_bar", "rear_lens_",
              "sideguard_-1_", "sideguard_1_", "sideguard_cap_", "sideguard_nose_")
 _REGS_SAMPLES = ("contour_rear_post_L", "contour_rear_header", "contour_rear_sill_0", "contour_corner_L_rh", "contour_side_-1_0",
                  "tri_reflector_L", "side_marker_reflex_-1_0", "front_reflex_-1", "side_reflector_-1", "plate_rear",
@@ -126,17 +126,17 @@ def copy_piece(o, name, coll):
 
 
 # ---------------------------------------------------------------- game pieces
-def slot_of(mname):
-    return MAT_SLOT.get(mname, "Trim")
+def slot_of(oname, mname):
+    return "Lights" if oname == "plate_holder" else MAT_SLOT.get(mname, "Trim")
 
 
 def light_group(oname):
     n = oname
     if n.startswith(A.REFLEX_PREFIXES):
         return "REFLEX"      # ADR 0175: retro-reflectors + conspicuity tape, id 15, emission mask 0 (never lit)
-    if n == "plate_rear":
+    if n in ("plate_rear", "plate_holder"):
         return "PLATE"       # ADR 0181: plate face illuminated by the plate lamp (lens style PLATE)
-    if not n.startswith(("rear_lens_", "rear_led_", "side_marker_lens", "front_lamp_lens", "stalk_lens",
+    if not n.startswith(("rear_lens_", "side_marker_lens", "front_lamp_lens", "stalk_lens",
                          "rear_marker_lens", "plate_lamp_lens")):
         return "NONE"
     sd = "L" if n.endswith(("_L", "_-1")) or "_L_" in n or "_-1_" in n else "R"
@@ -169,7 +169,9 @@ def lens_style(oname, grp):
         return "REFLEX"
     if oname == "plate_rear":
         return "PLATE"
-    if grp == "NONE" or oname.startswith("rear_led_"):
+    if oname == "plate_holder":
+        return "PLATE_FRAME"
+    if grp == "NONE":
         return "NONE"
     if oname.startswith("rear_lens_"):
         return "FRESNEL" if grp in ("REVERSE", "FOG_REAR") else "PILLOW"
@@ -207,23 +209,30 @@ def to_game_piece(o, gm):
     face_slot = []
     style = lens_style(o.name, grp)
     lens_faces = [p for p in me.polygons
-                  if slot_of(names[p.material_index] if p.material_index < len(names) else "") == "Lights"]
-    pack, thin = A.lens_frame([me.vertices[i].co for p in lens_faces for i in p.vertices]) \
-        if style != "NONE" and lens_faces else (None, 0)
+                  if slot_of(o.name, names[p.material_index] if p.material_index < len(names) else "") == "Lights"
+                  and (style != "PLATE_FRAME" or p.normal.y < -0.5)]
+    lens_points = [me.vertices[i].co for p in lens_faces for i in p.vertices]
+    pack, thin = A.lens_frame(lens_points) if style != "NONE" and lens_points else (None, 0)
+    if style == "PLATE_FRAME":
+        pack, thin = A.plate_frame(lens_points, o["plate_lamp_z"])
     A.store_lens_frame(o, pack, [style])
     for p in me.polygons:
         mn = names[p.material_index] if p.material_index < len(names) else ""
-        sl = slot_of(mn)
+        sl = slot_of(o.name, mn)
         face_slot.append(sl)
         pr = PRIORITY.get(mn, 1.0)
         if o.get("group") == "frame" and p.normal.z < -0.6:
             pr *= 0.6
         prio.data[p.index].value = pr
         emit = gi if sl == "Lights" or grp == "REFLEX" else 0
+        if style == "PLATE_FRAME" and p.normal.y >= -0.5:
+            emit = 0
+        weight = -1.0 if mn == "lamp_body" else float(bool(emit) and grp != "REFLEX")
         for li in p.loop_indices:
-            me.uv_layers["Data"].data[li].uv = (emit, 1.0 if emit and grp != "REFLEX" else 0.0)
+            me.uv_layers["Data"].data[li].uv = (emit, weight)
             me.uv_layers["Decal"].data[li].uv = pack(me.vertices[me.loops[li].vertex_index].co, style) \
-                if pack and sl == "Lights" and A.lens_face(style, p.normal[thin]) else (0.002, 0.002)
+                if pack and sl == "Lights" and A.lens_face(style, p.normal[thin]) \
+                and (style != "PLATE_FRAME" or emit) else (0.002, 0.002)
             col.data[li].color = (1.0, 1.0, 1.0, 1.0)
     slots = []
     for sl in face_slot:
@@ -1282,11 +1291,19 @@ def main():
             c.objects.unlink(o)
         gcoll.objects.link(o)
     gm = game_materials()
+    holder = next(o for o in srcs if o.name == "plate_holder")
+    # Reserve the holder's original Trim chart so the adjacent tape keeps the existing atlas layout.
+    # Only the actual Lights holder participates in the bake and export.
+    trim_chart = copy_piece(holder, "plate_holder_trim_chart", gcoll)
     for o in srcs:
         to_game_piece(o, gm)
+    to_game_piece(trim_chart, gm)
     tri_pieces = sum(tris_of(o) for o in srcs)
     print(f"pieces: {len(srcs)}, tris {tri_pieces}")
-    unwrap_atlases(srcs)
+    atlas_pieces = list(srcs)
+    atlas_pieces.insert(srcs.index(holder), trim_chart)
+    unwrap_atlases(atlas_pieces)
+    bpy.data.objects.remove(trim_chart, do_unlink=True)
     A.fit_lens_atlas(srcs)
     if a.uv_only:
         uv_report(srcs)
@@ -1352,7 +1369,7 @@ def meta(tex, td, tri_pieces, meas):
             "name": "Kamion/TruckExterior (same contract as the tractor; Curtain is a second tinted slot)",
             "uv0 'Atlas'": "unique atlas UV per slot; the 6 wheels share the UVs of WHEEL_1L (right side mirrored)",
             "uv1 'Decal'": "unused (0.002, 0.002) - kept for layout parity with the tractor",
-            "uv2 'Data'": "x = light group id (light_groups), y = emissive mask (1 on lamp lenses)",
+            "uv2 'Data'": "x = light group id (light_groups), y = emissive mask (1 on lamp lenses, -1 on moulded lamp housings)",
             "color 'Col'": "white",
             "textures": "T_Trl_<Slot>_C (RGB albedo sRGB, A roughness), _N (tangent normal, OpenGL +Y), _M (R AO, G "
                         "dirt mask at full strength, B metallic; Paint/Curtain: B = tint mask)",

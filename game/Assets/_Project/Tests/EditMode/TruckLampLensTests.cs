@@ -23,7 +23,7 @@ namespace Game.Tests
         const string TrlManifest = "art-source/truck/trailer/export/trailer_manifest.json";
         const string TmpDir = "Assets/_TestTmp_LampLens";
         const int IndL = 4, TailBrake = 6, Reverse = 7, Plate = 13, Reflex = 15, Tail = 16, Stop = 17;   // 16/17: ADR 0197 trailer chambers
-        const int Pillow = 1, Fresnel = 3, ReflexStyle = 4, PlateStyle = 5;
+        const int Pillow = 1, Flute = 2, Fresnel = 3, ReflexStyle = 4, PlateStyle = 5, PlateFrameStyle = 6;
 
         struct LensVert { public Vector3 p; public int group, style, w, h; public float emit, u, v; }
 
@@ -89,6 +89,7 @@ namespace Game.Tests
             Assert.AreEqual("FRESNEL", Json.Str(styles["3"]));
             Assert.AreEqual("REFLEX", Json.Str(styles["4"]));
             Assert.AreEqual("PLATE", Json.Str(styles["5"]));
+            Assert.AreEqual("PLATE_FRAME", Json.Str(styles["6"]));
         }
 
         [TestCase(ExtManifest, "LOD0"), TestCase(ExtManifest, "LOD1"), TestCase(ExtManifest, "LOD2")]
@@ -99,7 +100,7 @@ namespace Game.Tests
             Assert.That(verts.Count, Is.GreaterThan(40), "no lens frames in " + lod);
             foreach (var x in verts)
             {
-                Assert.That(x.style, Is.InRange(1, 5), "lens style");
+                Assert.That(x.style, Is.InRange(1, PlateFrameStyle), "lens style");
                 Assert.That(x.w, Is.InRange(1, 1023));
                 Assert.That(x.h, Is.InRange(1, 255));
                 // u', v' = 0.02 + 0.96 * (0..1): the integer part must never be reached by interpolation or decimation.
@@ -134,14 +135,29 @@ namespace Game.Tests
             // The plate lamp itself: a PLATE emitter that is not the plate face, above the plate's lower edge.
             float yMin = float.MaxValue, yMax = float.MinValue;
             foreach (var x in plate) { yMin = Mathf.Min(yMin, x.p.y); yMax = Mathf.Max(yMax, x.p.y); }
-            Assert.That(verts.Exists(x => x.group == Plate && x.style != PlateStyle && x.p.y > yMax - 0.005f && x.p.y < yMax + 0.08f),
+            Assert.That(verts.Exists(x => x.group == Plate && x.style == Flute && x.p.y > yMax - 0.005f && x.p.y < yMax + 0.08f),
                 "no plate lamp lens just above the plate (UN R48 6.8)");
+            var frame = verts.FindAll(x => x.style == PlateFrameStyle);
+            Assert.That(frame.Count, Is.GreaterThanOrEqualTo(4), "no receiver on the rear plate carrier");
+            Assert.That(frame.TrueForAll(x => x.group == Plate && x.emit > 0.5f && x.w > 520 && x.h == 240));
         }
 
         static string F(float v) => v.ToString("R", CultureInfo.InvariantCulture);
         static string Lens(float w, float h, int style, float u, float v) =>
             $"KamionLensEval(float2({F(w + 0.02f + 0.96f * u)}, {F(style * 256 + h + 0.02f + 0.96f * v)}))";
         static float Probe(string expr) => TruckPaintProbe.Read(TruckPaintProbe.BuildProbeShader("(" + expr + ").xxx"), 1f, false, true, out _);
+
+        [Test]
+        public void Shader_PlateFrame_ReceivesOnlyDownwardSpill()
+        {
+            const float width = 580f, height = 240f;
+            float above = Probe(Lens(width, height, PlateFrameStyle, 0.5f, 0.8f) + ".plate");
+            float centre = Probe(Lens(width, height, PlateFrameStyle, 0.5f, 0.6f) + ".plate");
+            float corner = Probe(Lens(width, height, PlateFrameStyle, 0f, 0f) + ".plate");
+            Assert.That(above, Is.EqualTo(0f).Within(1e-4f));
+            Assert.That(centre, Is.InRange(0.4f, 0.6f));
+            Assert.That(corner, Is.InRange(0.01f, 0.2f));
+        }
 
         [Test]
         public void Shader_LensFade_IsZeroAtNyquist_AndFullFromFourPixelsPerPeriod()
