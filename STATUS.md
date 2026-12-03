@@ -1913,3 +1913,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Audyty B-103/B-135/B-136/B-138: 67 zaliczonych, 1 pominięcie historycznej wyceny trasy C. Plan B-092 zwraca 22 ujęcia.
 - Trzy przekroczenia testu miejskiego są identyczne na bazie i po scaleniu. Porównanie hashy `fidelity_qa.json` daje ten sam zestaw 15 nieaktualnych wejść. Dowody w katalogu zadania.
 - Następny krok. `Get-Content artifacts/codex-post12-integ-s25/gis.log -Tail 40`.
+
+## codex-post12-integ-s25 · diagnostyka pełnego GIS
+- Odtworzono 7 niepowodzeń planu mapy, oznakowania, kolei i połączeń tras na tych samych wejściach z modułami generatora z bazy. Trzy niepowodzenia testów Dojlid i C potwierdzono na obiektach Git bazy.
+- Następny krok. `Get-Content artifacts/codex-post12-integ-s25/gis.log -Tail 40` i zestawienie końcowych niepowodzeń.
