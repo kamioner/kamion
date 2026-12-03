@@ -1705,3 +1705,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n 'ACCEL_HINGE|seat_back|def seat|def pedals' tools/blender/truck/interior/build_interior.py`.
 - Krok 2. Kontrola osi i skali przeszła dla manifestów wnętrza LOD0–LOD2 i zewnętrza LOD0. Próba SAE 50:50 przy 17° daje Δ +88,5 mm do przodu i −4,6 mm w pionie. Cztery bramki GIS dały 76 PASS w 72,05 s.
 - Następny krok: `Get-ChildItem artifacts/codex-b069-eye-s25/*.png` i porównanie czterech kadrów Blendera.
+- Krok 3. Obejrzano cztery kadry LOD0 Blendera (clear i overcast, oko gry i próba SAE). Zapisano zestawienia, raport i pomiary. Unity pozostawiono do odbioru po #12. Kafle do redo: brak.
+- Następny krok dla lidera pod slotem heavy: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Width 1920 -Height 1080 -Lighting clear -Cameras 'cab-driver,cab-view-b-fov70-hud' -OutputDir artifacts/codex-b069-eye-s25/unity/clear`. Powtórzyć dla overcast według WYNIKI.md.
