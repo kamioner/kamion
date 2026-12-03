@@ -67,3 +67,10 @@ sąsiad p50 28,9 m, `standards.LAMP` 30–36 m przy h 8–11 m; 698 słupów w r
 - **P1-4:** światła High/Ultra = spot w dół (stożek 140°, wewn. 100°) nachylony 20° w stronę jezdni, kolor sód/LED per oprawa — ramię i
   obudowa nad soczewką poza stożkiem (ramię już nie „neonowe” o zmierzchu); tuje przy driver_andersa nadal jasne (oświetlone w stożku).
 - Budżet, walidacja, otwarte: sekcja „Integracja s20” w ADR 0192 (wspólny przebieg `artifacts/night-int-0191-0192/final`).
+
+## B-087 (s25), materiał łuku i oświetlenie zestawu
+
+- `TruckExterior` dolicza składową dyfuzyjną analitycznych pul ADR 0191 przed mgłą. Dotyczy wszystkich tierów korzystających z pul. Shader nie kompiluje wariantów dodatkowych świateł URP. Światło reflektorów zestawu pozostaje w shaderach świata. Metaliczność powierzchni tłumi dyfuzję zgodnie z jej udziałem w BRDF. Nieprzezroczyste materiały zaparkowanych pojazdów w World PBR i World Surface już liczą pule.
+- Stal prototypów `lamp_arc_9m*` ma osobny materiał z `street_lamp_direct: 0.25` (`WORKING_VALUE`). Tłumi on sumę bezpośrednich pul dyfuzyjnych i GGX na stali łuku. Jest przybliżeniem samocienia w modelu bez testu zasłonięcia oprawy, obejmuje też sąsiednie pule. Podłoga nocna, światło reflektorów zestawu i emisja soczewki są liczone osobno. Eksport prototypu zachowuje liczbę slotów i trójkątów na LOD.
+- Łaty behatonu Kwadrat Park odzyskują słabszą różnicę tonu, odpowiadającą opisowi ortofotomapy w `kwadrat-park-yard`. Zachowano geometrię i wspólną teksturę. Wartości są `WORKING_VALUE`.
+- D68 utrzymuje LED 4000 K w Knyszynie. Zachowano rozróżnienie opraw sodowych placu i LED z danych regionu. Aktualne CCT DK8 i wygląd w playerze pozostają `UNVERIFIED`.
