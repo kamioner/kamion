@@ -306,8 +306,9 @@ namespace Game.Tests
 
         /// <summary>
         /// Phone event reconstruction: 27 cm effective step, 42 km/h, 40 t (DEVICE-RUN r3: Fz 35 → 239 kN = 6.8×, both front
-        /// wheels unloaded ~0.4 s, pitch +8°). Runner (kerb_step_27cm_42kmh_comb@laden40, same block, body contact off as on
-        /// the WorldKerb mesh, first 6 s, 2026-11-18): Fz/static 6.03, tractor 0.33 s, pitch max 3.54°. Before (2026-11-09,
+        /// wheels unloaded ~0.4 s, pitch +8°). The WorldKerb mesh itself only contacts the wheel rays; the body can still hit
+        /// the flat road. Runner reference for the wheel/pitch comparison (kerb_step_27cm_42kmh_comb@laden40, body contact off,
+        /// first 6 s, 2026-11-18): Fz/static 6.03, tractor 0.33 s, pitch max 3.54°. Before (2026-11-09,
         /// no bump-stop hysteresis): 6.50, 0.42 s, 6.36°. The phone event (no hysteresis then) needed a ~27 cm step.
         /// </summary>
         const double Step27Fz = 6.03, Step27Tractor = 0.33, Step27Pitch = 3.54;

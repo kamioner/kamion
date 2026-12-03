@@ -1436,3 +1436,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b077-curb-s25 · Unity Win64
 - EditMode 4/4, PlayMode 22/22. Złożenie 40 t: 118,594°, 238,64 kN, wnikanie 45,65 mm, siodło 0,689 mm. Próg 27 cm: PhysX zderzak × jezdnia 257,71 kN, Δv 0,629 m/s.
 - Następny krok: `pwsh artifacts/codex-b077-curb-s25/repro-runner.ps1` — bieżące bramki ADR i warianty odniesienia.
+
+## codex-b077-curb-s25 · bramka before/after
+- Pierwsze A/B dało identyczne wyniki. Przełączniki ADR 0228 modyfikowały wspólną pamięć podręczną, instancja scenariusza odczytywała prywatny zestaw. Runner przekazuje teraz osobne definicje z nadpisaniami; domyślne pomiary są odseparowane.
+- Następny krok: `pwsh artifacts/codex-b077-curb-s25/repro-runner.ps1` i `dotnet test -c Release tools/physics-runner/Tests`.
