@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-170 pozostaje otwarte w bazie `0d7d0e871`. Poprzedni raport potwierdza różne SHA-256 dla sąsiednich dat, a audyt `render_readme` wykazał użycie `date.today()`. Test pakował dwukrotnie pod tym samym zegarem.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k reproducible` po zapisaniu próby z dwoma dniami.
+
+## codex-b170-s25 · reprodukcja przed poprawką
+
+- Nowy test spakował identyczny syntetyczny build w symulowanych dniach 2026-12-03 i 2026-12-04. Porównanie bajtów ZIP zakończyło się oczekiwaną porażką. Szczegóły w `artifacts/codex-b170-s25/przed.xml`.
+- Następny krok. Dodać `--package-date`, po czym uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`.
