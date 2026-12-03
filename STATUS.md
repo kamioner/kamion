@@ -1968,3 +1968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - W HANDOVER i raportach nie znaleziono odbioru B-219. Instrukcja ma domyślne przypisania i ścieżkę do panelu, a kod rozróżnia N, postojowy i modal ustawień. Źródła zweryfikowano z ADR 0264, 0265 i 0344.
 - Następny krok. `git diff -- docs/owner/JAK-GRAC-PC.md` po dopisaniu tabeli i przygotowaniu dwóch profili syntetycznych.
+
+## codex-b219-s25 · tabela i przypisania
+
+- W §2.5 instrukcji PC dodano trzy ścieżki diagnostyczne. Próba .NET potwierdziła etykiety gazu, D i postojowego dla dwóch remapów, w tym pusty pierwszy slot gazu z działającym drugim slotem w modelu. Rzeczywisty mikser z atrapą wejścia przepuścił jazdę i ponowienie polecenia, a zablokował panel otwarty i próbkę zamknięcia.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem obejrzenie PNG i raport.
