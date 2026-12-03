@@ -36,6 +36,7 @@ from .metrics import percentile
 
 SCHEMA_CATALOG = "truck-sim-pl/gpu-ab-variants/1"
 DEFAULT_CATALOG = Path(__file__).resolve().parents[2] / "gpu-ab-variants.json"
+BLIT_CATALOG = DEFAULT_CATALOG.with_name("gpu-ab-blit.json")
 EST_STATUSES = ("REFERENCE", "ESTIMATED", "UNVERIFIED")
 ROLES = ("baseline", "lever", "ceiling", "control", "diagnostic")
 AB_SETTLE_S = 0.75  # ExtraViewCostMonitor: klatki 0,75 s po przełączeniu A/B nie są liczone
@@ -459,10 +460,13 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
         ]
         if s.get("lighting"):
             lines.append(f"- Oświetlenie sesji: `{s['lighting']}`.")
+        if auto := s.get("apkAuto"):
+            lines.append(f"- APK Auto: `{auto.get('file', '?')}` sha256 `{auto.get('sha256', '?')}`. "
+                         f"Wspólny versionCode: {auto.get('versionCode', '?')}. Kolejność A/B i B/A na przemian.")
     ok = [r for r in runs if r.valid]
     lines += [
         f"- Przebiegi: {len(ok)} ważnych, {len(runs) - len(ok)} odrzuconych. Percentyle: nearest-rank po rozgrzewce, jak `device-metrics.ps1`.",
-        "- Δ = wariant − baza z tego samego bloku pomiarowego (baza zmierzona tuż przed wariantami bloku; mediana par; ujemna = mniej ms GPU). „Istotne” = wszystkie pary mają ten sam "
+        "- Δ = wariant − baza z tego samego bloku pomiarowego (mediana par; ujemna = mniej ms GPU). „Istotne” = wszystkie pary mają ten sam "
         "znak, ≥ 3 pary i |mediana| > rozrzut bazy (max − min GPU p50 bazy na tym odcinku).",
         f"- Budżet: GPU p95 ≤ {BUDGET_GPU_P95_MS} ms (kolumna „p95 ≤ budżet” liczona z NAJGORSZEGO powtórzenia; ma sens tylko przy limicie 30 FPS).",
         "- Kolumna „szacunek” to liczba SPRZED pomiaru (katalog wariantów: ESTIMATED / UNVERIFIED ze źródłem), nie wynik tej sesji.",
@@ -505,11 +509,13 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
 
 def report(session_dir: Path, catalog_path: Path | None = None, baseline: str | None = None) -> dict:
     session_dir = Path(session_dir)
+    sj = session_dir / "session.json"
+    session = json.loads(sj.read_text(encoding="utf-8-sig")) if sj.exists() else None
+    if catalog_path is None and session and session.get("apkAuto"):
+        catalog_path = BLIT_CATALOG
     catalog = load_catalog(catalog_path)
     runs = load_session(session_dir)
     rows = summarise(runs, catalog, baseline)
-    sj = session_dir / "session.json"
-    session = json.loads(sj.read_text(encoding="utf-8-sig")) if sj.exists() else None
     write_results_csv(runs, session_dir / "results.csv")
     write_summary_csv(rows, session_dir / "summary.csv")
     (session_dir / "REPORT.md").write_text(render_report(runs, rows, session), encoding="utf-8")

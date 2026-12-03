@@ -1,0 +1,24 @@
+{
+  "schema": "truck-sim-pl/gpu-ab-variants/1",
+  "baseline": "baseline",
+  "variants": [
+    {
+      "id": "baseline",
+      "extras": {},
+      "role": "baseline",
+      "est_gpu_ms": [0, 0],
+      "est_status": "REFERENCE",
+      "est_source": "B-113 / ADR 0241: APK z Always (androidBlitType 0)",
+      "default": true
+    },
+    {
+      "id": "blit-auto",
+      "extras": {},
+      "role": "lever",
+      "est_gpu_ms": null,
+      "est_status": "UNVERIFIED",
+      "est_source": "R8 P1: APK z Auto (androidBlitType 2); ścieżka Vulkan i koszt do sprawdzenia na A16",
+      "default": true
+    }
+  ]
+}

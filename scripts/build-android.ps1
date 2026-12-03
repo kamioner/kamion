@@ -7,12 +7,14 @@
   pwsh scripts/build-android.ps1 -Install -AllDevices -Run -LogcatSeconds 60
   pwsh scripts/build-android.ps1 -SkipBuild -Install -Serial RFGL34SJYDZ -Run -Tier Low -Fps 60
   pwsh scripts/build-android.ps1 -WorldHigh                # also ship the High world content (WorldC_High, ADR 0012)
+  pwsh scripts/build-android.ps1 -AndroidBlit 2            # ADR 0241: diagnostic APK with Auto blit
   pwsh scripts/build-android.ps1 -Regions d67 -Install -Run                       # + region scenes of the D67 corridor (ADR 0229)
   pwsh scripts/build-android.ps1 -Regions 'c,dojlidy,dk65-01..dk65-11,knyszyn'    # ids, aliases, set names, ranges
   pwsh scripts/build-android.ps1 -RegionsFile Data/build_regions.json [-RegionsAllowMissing]
 .NOTES
   Exit code 0 = everything requested succeeded. Build log: artifacts/logs/build-<ts>.log.
   APK: artifacts/apk/kamion-<version>-<sha>.apk (+ .sha256). Missing devices are skipped with a warning.
+  -AndroidBlit APKs live under artifacts/apk/blit/ so -SkipBuild never auto-selects an experiment.
   -Regions / -RegionsFile (ADR 0229): region scenes added for this build only (EditorBuildSettings in git unchanged);
   names from game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json; the APK name gets '-regions'.
   A listed region whose scene was not imported fails the build (exit 4 in the log) unless -RegionsAllowMissing.
@@ -25,6 +27,7 @@ param(
     [switch]$Run,
     [switch]$Development,
     [switch]$WorldHigh,
+    [ValidateSet('0', '2')] [string]$AndroidBlit,
     [string[]]$ExtraUnityArgs = @(),   # e.g. -ExtraUnityArgs '-managedStripping','High' (measurement, never saved)
     [switch]$SkipBuild,
     [string]$Apk = '',   # with -SkipBuild: install exactly this APK (default: newest file in artifacts/apk, ambiguous between Low and -high)
@@ -37,8 +40,12 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/env.ps1"
-$ts = Get-Timestamp
-New-Item -ItemType Directory -Force $LogsDir, (Join-Path $ArtifactsDir 'apk') | Out-Null
+if ($AndroidBlit -and $SkipBuild) { throw '-AndroidBlit requires a build. Use -SkipBuild -Apk <file> to install a variant.' }
+if ($ExtraUnityArgs -contains '-androidBlit') { throw 'Use -AndroidBlit 0 or 2 so the variant has a distinct APK name.' }
+$blitSuffix = if ($AndroidBlit) { "-blit$AndroidBlit" } else { '' }
+$ts = "$(Get-Timestamp)$blitSuffix"
+$apkDir = Join-Path $ArtifactsDir $(if ($AndroidBlit) { 'apk/blit' } else { 'apk' })
+New-Item -ItemType Directory -Force $LogsDir, $apkDir | Out-Null
 
 $apkArg = $Apk  # PowerShell names are case-insensitive: $apk below would overwrite the -Apk parameter
 $version = (Select-String -Path "$ProjectPath/ProjectSettings/ProjectSettings.asset" -Pattern '^\s*bundleVersion:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
@@ -58,7 +65,7 @@ if ($RegionsFile) {
     if (-not $rf) { throw "-RegionsFile not found: $RegionsFile (current directory $(Get-Location), repo root $RepoRoot)" }
     $RegionsFile = (Resolve-Path -LiteralPath $rf).Path
 }
-$apk = Join-Path $ArtifactsDir "apk/kamion-$version-$sha$(if ($WorldHigh) { '-high' })$(if ($regionSpec -or $RegionsFile) { '-regions' })$(if ($Development) { '-dev' }).apk"
+$apk = Join-Path $apkDir "kamion-$version-$sha$(if ($WorldHigh) { '-high' })$(if ($regionSpec -or $RegionsFile) { '-regions' })$(if ($Development) { '-dev' })$blitSuffix.apk"
 
 # ---------------------------------------------------------------- build
 if (-not $SkipBuild) {
@@ -69,6 +76,7 @@ if (-not $SkipBuild) {
     if ($regionSpec) { $unityArgs += @('-regions', $regionSpec) }
     if ($RegionsFile) { $unityArgs += @('-regionsFile', $RegionsFile) }
     if ($RegionsAllowMissing) { $unityArgs += '-regionsAllowMissing' }
+    if ($AndroidBlit) { $unityArgs += @('-androidBlit', $AndroidBlit) }
     if ($ExtraUnityArgs) { $unityArgs += $ExtraUnityArgs }
     $sw = [Diagnostics.Stopwatch]::StartNew()
     $code = Invoke-UnityBatch -LogFile $log -Arguments $unityArgs

@@ -67,6 +67,9 @@ namespace Game.Editor.Build
 
         public static int BuildAndroid(string outputPath, bool development)
         {
+            AndroidBlitType? blit = EditorTools.HasArg("-androidBlit")
+                ? AndroidBlitBuildOverride.Parse(EditorTools.Arg("-androidBlit"))
+                : null;
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android &&
                 !EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android))
             {
@@ -107,7 +110,11 @@ namespace Game.Editor.Build
             string stripArg = EditorTools.Arg("-managedStripping", null);
             if (stripArg != null && Enum.TryParse(stripArg, true, out ManagedStrippingLevel lvl))
                 PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Android, lvl);
-            try { report = BuildPipeline.BuildPlayer(options); }
+            try
+            {
+                if (blit.HasValue) Debug.Log($"[BUILD] Android blit={(int)blit.Value} ({blit.Value})");
+                report = AndroidBlitBuildOverride.DuringBuild(blit, () => BuildPipeline.BuildPlayer(options));
+            }
             finally
             {
                 PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Android, savedStripping);

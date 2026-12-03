@@ -79,6 +79,26 @@ def test_shipped_catalogue_is_valid():
     assert next(v for v in cat["variants"] if v["id"] == "baseline")["extras"] == {}
 
 
+def test_blit_report_reopens_session_with_its_own_catalog(tmp_path):
+    a = make_run(tmp_path, "baseline", "G3-A", 2, 32)
+    b = make_run(tmp_path, "blit-auto", "G3-A", 2, 30)
+    # Auto was measured first in this repeat. Pairing uses the block, independent of file or run order.
+    for run, name in ((a, "002"), (b, "001")):
+        run.rename(run.with_name(name))
+    (tmp_path / "session.json").write_text(json.dumps({
+        "apk": {"file": "kamion-blit0.apk", "sha256": "0" * 64},
+        "apkAuto": {"file": "kamion-blit2.apk", "sha256": "2" * 64, "versionCode": "72"},
+    }), encoding="utf-8")
+    assert gpuab.report(tmp_path) == {"runs": 2, "valid": 2, "rows": 2}
+    report = (tmp_path / "REPORT.md").read_text(encoding="utf-8")
+    assert "kamion-blit0.apk" in report and "kamion-blit2.apk" in report
+    assert "versionCode: 72" in report
+    assert "| blit-auto | lever |" in report
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as f:
+        auto = next(row for row in csv.DictReader(f) if row["variant"] == "blit-auto")
+    assert float(auto["d_gpu_p50_ms"]) == pytest.approx(-2, abs=0.1)
+
+
 def test_catalogue_covers_the_requested_switch_families():
     keys = {k for v in gpuab.load_catalog()["variants"] for k in v["extras"]}
     # skala, MSAA, kopia głębi / koloru, post, cienie, LOD bias, las / impostory

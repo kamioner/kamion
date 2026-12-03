@@ -126,3 +126,104 @@ uv run --project tools/perf python -m perfgate.gpuab report artifacts/gpu-ab/<ts
 - Zmiana profilu Low dopiero po pomiarze, ocenie wizualnej (`visual-qa -Rq`, kamery kontrolne) i decyzji właściciela dla wariantów
   widocznych (skala, LOD bias, far clip).
 - `androidBlitType` (para APK), RenderDoc dla liczby próbek MSAA przy `msaa: 2`, pomiar w cyklach GPU (R8 P1/P8).
+
+## Uzupełnienie s25 — B-113: para APK i procedura pomiarowa
+
+Stan. Kod i plan zweryfikowane offline. Wyniki na A16 oraz wybór ustawienia pozostają `UNVERIFIED`. D73 ustanawia Windows
+główną bramką. Android Low zachowuje tu próg diagnostyczny 33,3 ms GPU p95 na obu odcinkach (G3).
+
+**P1, wariant builda.** `ProjectSetup.ApplyAll` (przez `ApplyPlayerSettings`) zapisuje dotychczasowe Always (0).
+`build-android.ps1 -AndroidBlit 0|2` tworzy w `artifacts/apk/blit/` APK z końcówką `-blit0.apk` i `-blit2.apk`.
+Katalog oddziela pomiary od automatycznego wyboru ostatniego zwykłego APK.
+`BuildCommands` stosuje nazwany enum Unity tylko w obrębie `BuildPipeline.BuildPlayer` i przywraca poprzednią
+wartość w `finally`, także po wyjątku. Domyślna ścieżka builda nie stosuje override.
+Sesja `gpu-ab-a16.ps1 -BlitAutoApk` sprawdza wspólną nazwę buildu z czystej rewizji, manifest pakietu,
+ten sam `versionCode` i różne SHA-256. Zapisuje oba hashe w sesji i hash konkretnego APK w każdym przebiegu.
+Na danej kamerze lub odcinku kolejność par jest A/B, B/A, A/B, B/A przy czterech powtórzeniach.
+`-Lighting` przypina pogodę (domyślnie clear w sesji blitu). Sprawdzić w logach builda odpowiednio
+`[BUILD] Android blit=0 (Always)` i `[BUILD] Android blit=2 (Auto)`, a w przebiegach Vulkan, landscape, stały rozmiar
+bufora i `[CONTROLS] session lighting=…`. APK w parze budować z tych samych zaimportowanych scen, przy identycznych flagach
+oprócz `-AndroidBlit`. Walidacja plików nie potwierdza, że Auto zmieniło rzeczywistą ścieżkę prezentacji Vulkan.
+
+### Odbiór przez lidera po publikacji #12
+
+1. **Unity.** Przed blokiem Unity sprawdzić, czy nie trwa sesja `PHONE_RUN`. Zająć slot poleceniem
+   `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-b113-s25` i zwolnić po bloku przez
+   `pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner codex-b113-s25`. Zapewnić wyłączność procesu na projekt.
+   Uruchomić testy i dwa buildy. Wybrać dwa APK Development do przechwytywania oraz osobną parę bez `-Development`
+   do potwierdzenia budżetu. Sprawdzić diff po Unity i cofnąć wygenerowane zmiany ustawień zgodnie z regułami repo.
+
+   ```powershell
+   pwsh scripts/test.ps1 -Platform EditMode -Filter Game.Tests.AndroidBlitBuildOverrideTests
+   pwsh scripts/test.ps1 -Platform PlayMode -Filter Game.Tests.GpuAbMsaaPlayModeTests
+   pwsh scripts/build-android.ps1 -Development -AndroidBlit 0
+   pwsh scripts/build-android.ps1 -Development -AndroidBlit 2
+   pwsh scripts/build-android.ps1 -AndroidBlit 0
+   pwsh scripts/build-android.ps1 -AndroidBlit 2
+   ```
+
+2. **P8 przed oceną P1 i MSAA.** W Arm Streamline na A16 rozpocząć od Development, Low, Vulkan, landscape,
+   clear i stałych kamer `g3a_eye_s0412` oraz `g3b_eye_s1682`. Zapisać model, sterownik, API, rozdzielczość,
+   temperaturę i surowy ślad. Zaznaczyć przedział po rozgrzewce, przed zrzutem ekranu i odczytem PSS.
+   Wykres częstotliwości GPU ma potwierdzić ten sam stały poziom w całym wybranym oknie dla obu warunków.
+   Jeżeli urządzenie nie udostępnia stałego zegara, użyć licznika GPU Active Cycles i porównać
+   sumę cykli podzieloną przez liczbę renderowanych klatek z dokładnie tego samego przedziału.
+   Zapisać okna, cykle, liczbę klatek, MHz i temperaturę razem z surowym śladem.
+   Bez wiarygodnego zegara i licznika wynik P8 pozostaje `UNVERIFIED`. `-Uncapped` może służyć do
+   rankingu orientacyjnego, nie jest dowodem stałego zegara. Ręczne sesje A16 prowadzić z rezerwacją
+   `PHONE_RUN` zgodnie z regułami lidera. Użyć następującego przebiegu do sprawdzenia
+   gotowości testowej kamery i ustawień kontrolnych, powtórzyć dla drugiej kamery:
+
+   ```powershell
+   pwsh scripts/device-metrics.ps1 -Launch -Scene WorldC -Tier Low -Fps 30 -QaCamera g3b_eye_s1682 -DurationSeconds 60 -WarmupSeconds 20 -Extra 'lighting=clear,qacam_set=gate3,rq_scale=0.75,rq_pacing=0'
+   ```
+
+3. **P1.** Po sprawdzeniu P8 powtórzyć ślad z GPU dla obu Development APK na tych samych kamerach.
+   W RenderDoc porównać resolve, ewentualny pełnoekranowy blit i zapis do swapchainu. Ocenić poprawność
+   orientacji, HUD, krawędzi i lusterek. Następnie osobno przeprowadzić sesję telefoniczną na parze release;
+   miarodajny wynik budżetu pochodzi z jazdy Low/30 G3-A i G3-B. `$apk0` i `$apk2` to ścieżki
+   odpowiednich plików, `$evidence` to katalog dowodów zadania. Sesja skryptu przejmuje `PHONE_RUN`
+   i zapisuje zrzut oraz logi per przebieg.
+
+   ```powershell
+   $py = 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
+   pwsh scripts/gpu-ab-a16.ps1 -Apk $apk0 -BlitAutoApk $apk2 -Mode Camera -Cameras g3a_eye_s0412,g3b_eye_s1682 -Repeats 4 -DryRun
+   pwsh scripts/gpu-ab-a16.ps1 -Apk $apk0 -BlitAutoApk $apk2 -Mode Camera -Cameras g3a_eye_s0412,g3b_eye_s1682 -Repeats 4 -OutDir "$evidence/blit-camera" -ReportPython $py
+   pwsh scripts/gpu-ab-a16.ps1 -Apk $apk0 -BlitAutoApk $apk2 -Segments A,B -Tier Low -Fps 30 -Repeats 4 -OutDir "$evidence/blit-drive" -ReportPython $py
+   ```
+
+4. **MSAA.** W jednej wersji Development APK (Always) przechwycić ten sam kadr lasu i ulicy z
+   `rq_msaa=1`, `rq_msaa=2` i `rq_msaa=4`. W RenderDoc zapisać faktyczną liczbę próbek zasobów koloru i głębi
+   z przebiegu geometrii przed resolve (nie backbuffer), stan alpha-to-coverage i przebieg resolve. Do rozstrzygnięcia
+   kosztu sprzętowego zestawić ślady P8 dla tych trzech ustawień. Dwie widoczne próbki Vulkan nie rozstrzygają
+   wewnętrznej promocji sprzętowej opisanej przez Arm. Zestawić wynik z ADR 0013 i sprawdzić migotanie w ruchu.
+   Skrypt daje osobno p50/p95 dla bazowego Low (MSAA 2× według assetu), 1× i 4×:
+
+   ```powershell
+   pwsh scripts/gpu-ab-a16.ps1 -Apk $apk0 -Mode Camera -Cameras g3a_eye_s0412,g3b_eye_s1682 -Variants msaa-1,msaa-4 -Lighting clear -ReportPython $py
+   ```
+
+5. **Las, szyba, adaptacja i budżet treści.** Na aktualnym APK Low/30 użyć
+   `-Variants hlod-walls-off,hlod-canopy-off,impostors-off,forestfast-off,glass-off-window,glassfast-off`.
+   Wyłączenia pokazują pułap kosztu i są diagnostyką. Szybę ocenić w trybie Drive, w widoku kabiny, z rozbicia B − A dla
+   `glass-off-window`. Porównać ściany, korony i impostory przede wszystkim na G3-B. Adaptacyjną skalę poniżej 0,75 rozważyć po
+   zgodzie właściciela (D50), na określonych ciężkich oknach i po ocenie czytelności krawędzi, napisów i stabilności
+   skali. Dla każdej rundy nowych treści agent dostarcza odcinek, rewizję, surowe CSV i powtórzony A/B:
+   w kopii katalogu z `-Catalog` podać `rq_ab=off:m.<fragment-nazwy-materiału>`, `rq_scale=0.75` i `rq_pacing=0`.
+   Dopasowanie jest po fragmencie nazwy materiału. Sprawdzić log `[PASSAB]` i kadr, że odcięto właściwe obiekty.
+   Zestawić pracę GPU z P8, B − A z okien (mediany, odrzucić czas po przełączeniu) i dwa przebiegi G3 Low/30
+   dla właściwej bramki. Dodatkowy koszt musi mieścić się w zmierzonym zapasie do 33,3 ms. Jeżeli baza już
+   przekracza próg, zanotować koszt i wymaganą kompensację. Brak zapasu nie uzasadnia automatycznego cięcia jakości.
+
+6. **Visual QA.** Na tych samych danych #12 wykonać przed i po, pod slotem, na obu rewizjach:
+
+   ```powershell
+   foreach ($weather in 'clear','overcast') {
+       pwsh scripts/visual-qa.ps1 -Scene WorldC -Tier High -Lighting $weather -OutputDir "$evidence/vqa/$phase/$weather"
+   }
+   ```
+
+   `$phase` ma wartość `before` albo `after`. Obejrzeć PNG parami. Desktopowe High służy do odbioru regresji świata i kabiny.
+   Android Blit Type ocenić na rzeczywistych zrzutach z A16 obu APK, osobno clear i overcast, oraz w ruchu.
+   Zapisać porównania, ślady RenderDoc/Streamline i tabele w `artifacts/codex-b113-s25/`.
+   Lista kafli do odświeżenia jest pusta. Do pomiaru potrzeba istniejącej sceny WorldC i tych samych danych G3 w obu APK.
