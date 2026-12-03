@@ -1928,3 +1928,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0166, HANDOVER, kod i raporty potwierdzają otwarte B-195. Próba audytu zwraca `first version` z obu paczek. Obecny cache rozróżnia wpisy po nazwie pliku.
 - Następny krok po dodaniu regresji. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bdot_zip_cache.py`.
+
+## codex-b195-s25 · regresja przed zmianą
+
+- 3 FAIL, 1 PASS. Stary cache zwraca `version 1` po podmianie ZIP, używa pliku `legacy` i ukrywa błąd CRC przy ciepłym cache. Log w `artifacts/codex-b195-s25/przed.txt`.
+- Następny krok po zmianie klucza cache. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_bdot_zip_cache.py`.
