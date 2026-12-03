@@ -77,6 +77,16 @@ Szczyt stuku w obu perspektywach wypada 2,75 ms po zdarzeniu parkowania.
 Metoda, wyniki według trybu i instrukcja odbioru w playerze są w
 `artifacts/codex-b145-s25/WYNIKI.md`.
 
+W B-181 zegar rozlicza cały krok od chwili wybrania trybu na postoju.
+Na granicy suwu zużywa pozostały czas w przerwie przerywanej, kolejnym
+suwie albo w stanie wyłączenia. Czas od parkowania obejmuje także
+resztę kroku po styku, z której korzysta maska szyby. W próbie .NET
+12 s w krokach 125 ms, naprzemiennych 62,5/187,5 ms i w jednym kroku
+daje zgodne liczniki oraz fazy. Próba używa wartości `float` tych samych
+co gra. Dlatego 12 s wypada tuż przed wielokrotnością okresów 1,2 i 0,8 s.
+Dokładną granicę sprawdza osobny przypadek z dwiema połowami suwu Slow.
+Odtworzenie: `dotnet run --project tools/audio/wiper-runner -- --check-timing`.
+
 Pełny PlayMode na tej bazie wymagał lokalnej regeneracji brakującej mapy
 `bialystok-krywlany` poleceniem
 `& $python tools/ui/build_nav_map.py --region bialystok-krywlany`.

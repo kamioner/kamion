@@ -1908,3 +1908,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `WiperDrive.Step` rozlicza cały dodatni krok w suwie, przerwie i postoju. Przy 12 s wszystkie trzy podziały mają zgodny wynik Slow (10/9) i Fast (15/14). Próba .NET oraz dotychczasowy eksport zdarzeń przeszły.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b181-s25 · przekazanie po testach
+
+- .NET B-181 PASS. GIS 77/77 w 90,05 s. Obejrzano oba wykresy PNG 960 × 540. Raport, pomiary oraz plan odbioru Unity po publikacji #12 są w `artifacts/codex-b181-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff d47519bc8..codex-b181-s25` i odbiór Win64 według raportu.
