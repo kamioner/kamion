@@ -1998,3 +1998,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `2da74e3eb`. HANDOVER i ODBIOR-11 dokumentują odsłuch, a test EditMode liczy 100 pozycji, w tym dwa historyczne klucze B14. W raportach i nav-runnerze brak odtwarzalnej próby offline z usunięciem lub powieleniem klucza.
 - Następny krok po dodaniu próby offline. `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~NavVoicePackTests`.
+
+## codex-b233-s25 · próba offline
+
+- NavVoicePackTests 3/3. PlanBand zwrócił 98 unikalnych kluczy. Manifest ma 100 wpisów, 100 sygnatur RIFF/WAVE i 100 zgodnych SHA-256. Kopie 99 i 101 wpisów wykryły odpowiednio brak i duplikat GPS_B02_01.
+- Następny krok. `dotnet test tools/nav-runner/Tests/Tests.csproj`, potem `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
