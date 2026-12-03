@@ -1948,3 +1948,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe GIS 77/77 w 73,89 s. WYNIKI.md zawiera listy node ID, JUnit, logi, obejrzane PNG i wyniki pomiaru syntetycznego. Brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12. `git diff e02541328..codex-b202-s25 -- .github/workflows/ci.yml docs/owner/BACKLOG-S21.md STATUS.md` i weryfikacja dwóch kroków zadania GIS na pierwszym przebiegu CI po integracji.
+
+## codex-b211-s25 · rozpoznanie
+
+- HANDOVER, raport planu etapu 7 i audyt rundy 9 potwierdzają istniejącą próbę dwóch kierunków. Brakuje trzech mutacji Jeronik oraz wspólnej kontroli z wariantem A. Przeczytano ADR 0357, 0292 i 0203.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_d67_etap7.py`.
