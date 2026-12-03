@@ -39,8 +39,15 @@ Sprawdzone na tej maszynie (24.11, GTX 1070, sterownik 582.78):
      `<plik>.sync.json` (przepisywany przy każdym punkcie kontrolnym, tmp + move): `firstBlockUtc`, `lastPushUtc`,
      `lastPushFramesStart`, `framesWritten`, `droppedSamples`, `zeroFilledSamples`, `channelMismatchBlocks`, `closed`.
    - Wyłączone: jedno przejrzenie argumentów przy starcie i jeden odczyt `volatile bool` na blok DSP w szynie kabiny.
-   - Zmiana konfiguracji audio w trakcie (inne urządzenie, inna liczba kanałów): bloki o innej liczbie kanałów są
-     pomijane i liczone (`mismatch`), ostrzeżenie w logu.
+   - Zmiana konfiguracji audio w trakcie: `OnAudioConfigurationChanged` porównuje częstotliwość miksera z nagłówkiem
+     WAV. Przy różnicy rejestrator kończy nagranie, opróżnia bufor i zapisuje końcowy plik synchronizacji z
+     `closed: true`, `stopReason: "sampleRateChanged"` i `changedSampleRate` (nowa częstotliwość w Hz).
+     `sampleRate` i liczniki opisują dotychczasowy WAV. Nagranie kończy się również przy zachowanej liczbie kanałów
+     i wymaga ponownego uruchomienia gry z `-record_audio`, aby zacząć nowy plik. Przy tej samej częstotliwości
+     nagranie trwa dalej, a bloki o innej liczbie kanałów są pomijane i liczone (`mismatch`).
+     `OnAudioFilterRead` przekazuje próbki i liczbę kanałów. Kolejność powiadomienia i pierwszego bloku po rzeczywistej
+     zmianie urządzenia w playerze pozostaje `UNVERIFIED`. Muksowanie istniejącego WAV działa według tej samej reguły
+     synchronizacji i uzupełnia końcówkę wideo ciszą (`apad`).
 2. **`[NAV] arrived t=... text='Cel osiągnięty'`** — jedna linia, gdy ostatni etap wycieczki zgłasza przyjazd (tylko z
    `-nav_log`, `NavStreamFollower`). Skrypt nagrania kończy na niej; dla starszych buildów rozpoznaje też linię statusu
    ostatniego etapu z `remaining <= 20 m` (= `RouteTracker.ArriveM`).

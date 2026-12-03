@@ -32,6 +32,7 @@ namespace Game.Gameplay
         public const float GapSeconds = 0.25f;
 
         static volatile bool s_On;
+        static int s_Pushing;
         static AudioRingBuffer s_Ring;
         static int s_Channels, s_Rate;
         static float[] s_Zero;
@@ -99,7 +100,7 @@ namespace Game.Gameplay
             try
             {
                 Begin(m_Path, m_Rate, ch, m_Format, Time.realtimeSinceStartupAsDouble);
-                m_Writer = new WavStreamWriter(m_Path, m_Rate, ch, m_Format, s_Ring) { OnCheckpoint = w => WriteSync(w, false) };
+                m_Writer = new WavStreamWriter(m_Path, m_Rate, ch, m_Format, s_Ring) { OnCheckpoint = w => WriteSync(w) };
                 m_Writer.StartThread();
                 Debug.Log(string.Format(CultureInfo.InvariantCulture,
                     "[RECORD] audio -> '{0}' rate={1} ch={2} format={3} dsp={4} ring={5:F1}s utc0={6:o} realtime0={7:F4}",
@@ -117,7 +118,7 @@ namespace Game.Gameplay
         /// <summary>Arms the static capture state (public for tests: no MonoBehaviour, no writer thread needed).</summary>
         public static void Begin(string path, int rate, int channels, WavSampleFormat format, double realtimeNow)
         {
-            s_On = false;
+            End();
             s_Channels = Math.Max(1, channels);
             s_Ring = new AudioRingBuffer((int)(RingSeconds * rate * s_Channels));
             s_Rate = Math.Max(1, rate);
@@ -129,8 +130,13 @@ namespace Game.Gameplay
             s_On = true;
         }
 
-        /// <summary>Disarms the capture (public for tests).</summary>
-        public static void End() => s_On = false;
+        /// <summary>Disarms the capture and waits for an accepted block to finish (main thread only).</summary>
+        public static void End()
+        {
+            s_On = false;
+            var wait = new SpinWait();
+            while (Volatile.Read(ref s_Pushing) != 0) wait.SpinOnce();
+        }
 
         public static AudioRingBuffer Ring => s_Ring;
         public static long FramesPushed => Interlocked.Read(ref s_FramesPushed);
@@ -166,6 +172,16 @@ namespace Game.Gameplay
         }
 
         static void Accept(float[] data, int channels, long now)
+        {
+            if (Interlocked.CompareExchange(ref s_Pushing, 1, 0) != 0) return;
+            try
+            {
+                if (s_On) AcceptBlock(data, channels, now);
+            }
+            finally { Volatile.Write(ref s_Pushing, 0); }
+        }
+
+        static void AcceptBlock(float[] data, int channels, long now)
         {
             if (data == null || channels != s_Channels)
             {
@@ -243,11 +259,19 @@ namespace Game.Gameplay
 
         void OnConfigChanged(bool deviceWasChanged)
         {
+            // Read the mixer rate on the main thread. OnAudioFilterRead supplies only samples and channels.
+            int rate = AudioSettings.outputSampleRate;
+            if (rate != m_Rate)
+            {
+                Close("sampleRateChanged", rate);
+                Debug.LogWarning($"[RECORD] mixer sample rate changed from {m_Rate} Hz to {rate} Hz (device={deviceWasChanged}); WAV recording ended");
+                return;
+            }
             var cfg = AudioSettings.GetConfiguration();
-            Debug.LogWarning($"[RECORD] audio configuration changed (device={deviceWasChanged}) rate={AudioSettings.outputSampleRate} speakers={cfg.speakerMode}: blocks with another channel count are skipped");
+            Debug.LogWarning($"[RECORD] audio configuration changed (device={deviceWasChanged}) rate={rate} speakers={cfg.speakerMode}: blocks with another channel count are skipped");
         }
 
-        void WriteSync(WavStreamWriter w, bool closed)
+        void WriteSync(WavStreamWriter w, string stopReason = null, int? changedRate = null)
         {
             // writer thread (checkpoints) or main thread (close): small JSON, temp file + move so a crash never leaves half a file
             long first = Interlocked.Read(ref s_FirstTicks), last = Volatile.Read(ref s_LastTicks);
@@ -273,27 +297,33 @@ namespace Game.Gameplay
             sb.Append("  \"gaps\": ").Append(Gaps.ToString(ci)).Append(",\n");
             sb.Append("  \"gapFrames\": ").Append(GapFrames.ToString(ci)).Append(",\n");
             sb.Append("  \"full\": ").Append(w.Full ? "true" : "false").Append(",\n");
+            if (stopReason != null)
+            {
+                sb.Append("  \"stopReason\": \"").Append(stopReason).Append("\",\n");
+                if (changedRate.HasValue)
+                    sb.Append("  \"changedSampleRate\": ").Append(changedRate.Value.ToString(ci)).Append(",\n");
+            }
             sb.Append("  \"checkpointUtc\": \"").Append(DateTime.UtcNow.ToString("o", ci)).Append("\",\n");
-            sb.Append("  \"closed\": ").Append(closed ? "true" : "false").Append('\n');
+            sb.Append("  \"closed\": ").Append(stopReason != null ? "true" : "false").Append('\n');
             sb.Append("}\n");
             string target = w.Path + ".sync.json", tmp = target + ".tmp";
             File.WriteAllText(tmp, sb.ToString());
-            if (File.Exists(target)) File.Delete(target);
-            File.Move(tmp, target);
+            if (File.Exists(target)) File.Replace(tmp, target, null);
+            else File.Move(tmp, target);
         }
 
-        void Close(string why)
+        void Close(string why, int? changedRate = null)
         {
             if (m_Closed) return;
             m_Closed = true;
-            s_On = false;
+            End();
             AudioSettings.OnAudioConfigurationChanged -= OnConfigChanged;
             if (m_Writer == null) return;
             try
             {
                 m_Writer.OnCheckpoint = null;
                 m_Writer.Stop();
-                WriteSync(m_Writer, true);
+                WriteSync(m_Writer, why, changedRate);
                 Debug.Log(string.Format(CultureInfo.InvariantCulture,
                     "[RECORD] closed ({0}): '{1}' {2:F1} s, frames={3} dropped={4} zeroFilled={5} mismatch={6} full={7} gaps={9} ({10:F2} s){8}",
                     why, m_Path, m_Writer.SecondsWritten, m_Writer.FramesWritten, s_Ring.DroppedSamples, m_Writer.ZeroFilledSamples,
