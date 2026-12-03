@@ -448,10 +448,9 @@ M = {
     # soil washed against kerbs and wall feet is drawn with decal_tyre bands (no material of its own).
     # Sealant = bitumen in the saw cuts of the induction loops at the gate. Worn dock apron: darker, soiled cast
     # concrete with the 16 m crack layer (`cracks` = strength). WORKING_VALUE colours.
-    # +7 % / -10 % of yard_behaton 0.23: the first render at +24 % / -24 % read as a white sheet / a hole at overcast
-    # (the grading of ADR 0080 stretches mid-tone differences); the orthophoto rectangle is barely lighter than the yard
-    "decal_yard_patch_light": {"color": [0.248, 0.245, 0.236], "rough": 0.85, "decal": True, "texture_set": "behaton_i_grey"},
-    "decal_yard_patch_dark": {"color": [0.207, 0.205, 0.198], "rough": 0.85, "decal": True, "texture_set": "behaton_i_grey"},
+    # B-087: the patch on the orthophoto is barely lighter than the yard. Keep the tint changes small under street lighting.
+    "decal_yard_patch_light": {"color": [0.237, 0.235, 0.227], "rough": 0.85, "decal": True, "texture_set": "behaton_i_grey"},
+    "decal_yard_patch_dark": {"color": [0.223, 0.221, 0.213], "rough": 0.85, "decal": True, "texture_set": "behaton_i_grey"},
     "decal_sealant": {"color": [0.02, 0.02, 0.02], "rough": 0.4, "decal": True},
     "yard_concrete_worn": {"color": [0.235, 0.232, 0.223], "rough": 0.85, "surface": "concrete",
                            "texture_set": "concrete_cast_5m_joints", "cracks": 0.7},

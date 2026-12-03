@@ -116,8 +116,8 @@ float KamionLampIntensity(float4 lp, float4 ax, float3 positionWS, out float3 l,
         + (KAMION_LAMP_TAIL_S / (KAMION_LAMP_TAIL_R * KAMION_LAMP_TAIL_R)) * ft * ft) * dh * dh * dh;
 }
 
-// Diffuse irradiance (times the exposed LED colour) to multiply with the diffuse albedo (probes, simple surfaces).
-half3 KamionLampPools(float3 positionWS, half3 n)
+// Diffuse street-lamp irradiance for vehicle exteriors. Their own dipped beams are evaluated on the world.
+half3 KamionStreetLampDiffuse(float3 positionWS, half3 n)
 {
     float3 pool = 0.0;
     float3 floorLight = 0.0;
@@ -138,15 +138,7 @@ half3 KamionLampPools(float3 positionWS, half3 n)
         }
         floorLight = KamionLampFloor(near2, n);
     }
-    float3 lighting = _KamionLampColor.rgb * pool + floorLight;
-    if (_KamionHeadlampOn > 0.5)
-    {
-        float3 hl, hr;
-        float il = KamionHeadlampCone(positionWS, _KamionHeadlampLeft.xyz, hl);
-        float ir = KamionHeadlampCone(positionWS, _KamionHeadlampRight.xyz, hr);
-        lighting += _KamionHeadlampColor.rgb * (il * saturate(dot(n, hl)) + ir * saturate(dot(n, hr)));
-    }
-    return (half3)lighting;
+    return (half3)(_KamionLampColor.rgb * pool + floorLight);
 }
 
 // ADR 0191: diffuse + GGX (same normalisation as the sun term of the world shaders) of the lamp pools. The highlight
