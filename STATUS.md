@@ -1938,3 +1938,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `regional_inputs` i preflight używają tej samej walidacji `queue.csv` oraz `odswiezane.csv`. Każde nieznane ID trafia do posortowanego komunikatu przed sprawdzeniem źródeł i publikacją indeksu.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_wave_offline.py tests/gis/test_wave_preflight.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b197-s25 · odbiór offline
+
+- B-197 przed/po: 3 PASS i 3 FAIL → 6 PASS. Lista mieszana: 1 → 0 zapisanych indeksów dostępności. Budżety GIS 77/77. Pełne pliki preflight/offline: 29 PASS i 1 istniejący FAIL NMT (`margin_samples`).
+- Sprawdzono oba CLI na planie etapu 7 i obejrzano PNG przed/po. Brak kafli do odświeżenia. Dowody i zakres kontroli po #12 w `artifacts/codex-b197-s25/WYNIKI.md`.
+- Następny krok lidera po publikacji #12. `git log --oneline e02541328..codex-b197-s25` i integracja gałęzi.
