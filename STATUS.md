@@ -1883,3 +1883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kod `write_package` łączy listę buildu z dodatkami bez kontroli nazw docelowych. Raport rundy 7 odtworzył dwa wpisy `README.txt`. W HANDOVER i raportach pakowania brak odbioru B-173. Kontrakt dystrybucji opisuje ADR 0271.
 - Następny krok. Dodać regresję pakerowi i uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k b173` na kodzie bazowym.
+
+## codex-b173-s25 · odtworzenie regresji
+
+- Na kodzie bazowym 14/14 kolizji zwróciło 0 zamiast oczekiwanej odmowy. `zipfile` zgłosił powtórzenia README, listy sum i skryptu logów. Kontrola poprawnej paczki przeszła (1/1). Log w `artifacts/codex-b173-s25/pytest-przed.txt`.
+- Następny krok. Sprawdzić ścieżki wejścia, dodatków i listy sum przed zapisem, potem powtórzyć `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k b173`.

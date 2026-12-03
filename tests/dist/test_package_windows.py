@@ -126,6 +126,50 @@ def test_sha256_sidecar_and_sums(tmp_path):
     assert "UnityPlayer.pdb" in manifest["excluded"]
 
 
+@pytest.mark.parametrize("collision", [
+    "README.txt", "readme.TXT", "SHA256SUMS.txt", "sha256sums.TXT",
+    "Zbierz-logi.cmd", "COLLECT-LOGS.PS1", "README.txt/template",
+])
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_b173_rejects_colliding_output_paths(tmp_path, capsys, collision, dry_run):
+    build = make_build(tmp_path)
+    source = build / collision
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_bytes(b"old build file")
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    if dry_run:
+        args.append("--dry-run")
+
+    assert pw.main(args) == 2
+    error = capsys.readouterr().err
+    assert "conflicting ZIP paths" in error
+    assert collision in error
+    assert not out.exists()
+    assert source.read_bytes() == b"old build file"
+
+
+def test_b173_payload_paths_match_across_outputs(tmp_path):
+    build = make_build(tmp_path)
+    (build / "Kamion_Data/README.txt").write_bytes(b"build notes")
+    out = tmp_path / "dist"
+    assert pw.main([str(build), "--out-dir", str(out)]) == 0
+    archive = zname(build)
+    manifest = json.loads((out / f"{archive}.json").read_text(encoding="utf-8"))
+    with zipfile.ZipFile(out / f"{archive}.zip") as z:
+        sums_name = f"{archive}/SHA256SUMS.txt"
+        names = z.namelist()
+        assert names.count(sums_name) == 1
+        assert len(names) == len({name.casefold() for name in names})
+        payload = {name.removeprefix(f"{archive}/"): hashlib.sha256(z.read(name)).hexdigest()
+                   for name in names if name != sums_name}
+        sums = z.read(sums_name).decode("ascii").splitlines()
+    assert "README.txt" in payload and "Kamion_Data/README.txt" in payload
+    assert manifest["files"] == len(manifest["entries"]) == len(payload)
+    assert {row["path"]: row["sha256"] for row in manifest["entries"]} == payload
+    assert sorted(sums) == sorted(f"{digest}  {name}" for name, digest in payload.items())
+
+
 def test_reproducible(tmp_path):
     b = make_build(tmp_path)
     a, c = tmp_path / "a", tmp_path / "c"
