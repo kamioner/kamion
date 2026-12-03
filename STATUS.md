@@ -1424,3 +1424,15 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-backlog-audit-s25 · weryfikacja
 - Wszystkie 133 historyczne wiersze zachowane. Sprawdzono 99 statusów i 15 zleceń w TOP-15. Cztery bramki budżetowe GIS: 76 passed w 58,98 s. Obejrzano cztery archiwalne PNG B-024 w High clear/overcast przed i po (Blender).
 - Następny krok dla lidera: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-audit-s25/WYNIKI.md'` i wybór kolejnego zlecenia z TOP-15 oraz uzgodnienie redo z kolejką wydania.
+
+## codex-b064-lamp-s25
+- Krok 1. Audyt B-064 i pomiar siatki generatora potwierdziły obudowę 520 × 170 × 75 mm. Zapisano bazowe PNG Blender z FBX High/Low, clear/overcast i pomiary komór UV.
+- Następny krok po korekcie geometrii: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/trailer_export.py -- --no-renders --out artifacts/codex-b064-lamp-s25/export
+- Krok 2. Generator ustawia obudowę 450 × 145 × 75 mm przy tej samej zewnętrznej krawędzi i zachowuje szerokość cofania 106,48 mm oraz równe wymiary komór stopu i pozycyjnej.
+- Następny krok: blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/trailer_export.py -- --no-renders
+- Krok 3. Wyeksportowano komplet naczepy i zweryfikowano FBX-y (check_export PASS). Obejrzano cztery porównania High/Low × clear/overcast. Minimalny odstęp stop–przeciwmgłowe po eksporcie 105,85 mm.
+- Następny krok: dotnet test tools/lamp-check
+- Krok 4. Fotometria CPU: 187/187 w dotnet test tools/lamp-check.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Krok 5. Cztery wskazane zestawy pytest GIS: 76/76. Raport i dowody offline przekazano w artifacts/codex-b064-lamp-s25/WYNIKI.md. Kafle do redo: brak.
+- Następny krok dla lidera po fali 20: git merge --no-ff codex-b064-lamp-s25. Pod slotem heavy odtworzyć prefab przez Game.Editor.Setup.TrailerAssetBuilder.BuildBatch i wykonać kontrolę DrivingLab według WYNIKI.md.

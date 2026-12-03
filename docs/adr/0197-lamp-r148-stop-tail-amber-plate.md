@@ -86,7 +86,7 @@ Status: **Accepted** 2026-11-18 (weryfikacja Unity/Blender: agent lights-79-s24,
   manifest ciągnika dostanie nazwy 16/17 i nowe kolory podglądu przy najbliższym eksporcie.
 - Punkty pomiarowe rys. A3-X (R148 zał. 3) nieodczytane — test konserwatywny; emisja listwy lampki do tyłu (pkt 5.11.5,
   recenzja G4) nie sprawdzona.
-- Wymiary lampy zespolonej naczepy 520 × 170 mm vs karty 390–450 × 138–153 mm (G5) — poza zakresem.
+- Wymiary lampy zespolonej naczepy 520 × 170 mm vs karty 390–450 × 138–153 mm (G5) — podjęte w B-064 poniżej.
 
 
 ## Recenzja drugim modelem (2026-11-15)
@@ -124,3 +124,20 @@ Darmowe modele OpenRouter (`cohere/north-mini-code:free`, `nvidia/nemotron-3-ult
 - Otwarte: luminancja tablicy w cd/m² tylko z modelu CPU (render daje sRGB po tonemappingu); pozycyjne nocą ~54/255 —
   ocena „czy nie za ciemne” do visual-critic / właściciela (zapas: `TailNits` do 4 000 cd/m², test pilnuje ≥ 5:1);
   koszt GPU zmiany shadera niezmierzony (pomijalny wg liczby instrukcji; UNVERIFIED); render overcast/dzień nie powtórzony.
+
+## Wymiary obudowy naczepy (B-064, s25)
+
+Zakres z recenzji M59 §5 G5, P16-301…305, dotyczy całej lampy zespolonej. Generator
+`trailer_build.py` zmienia obudowę z 520 × 170 × 75 mm na **450 × 145 × 75 mm**
+(szerokość × wysokość × głębokość). To wartość projektowa z zakresu 390–450 ×
+138–153 × 70–90 mm. Osobny pomiar klosza nad obudową daje 484 × 132 mm przed
+i 414 × 107 mm po zmianie.
+
+Zachowano zewnętrzną krawędź obudowy na |X| = 1,180 m oraz środek wysokości na
+0,920 m. Lico lampy przeciwmgłowej kończy się na 0,9735 m. Komora cofania
+utrzymuje 106,48 mm prześwitu poziomego między stopem a przeciwmgłową, powyżej
+100 mm wg ADR 0175. Pozycyjne i stop mają tę samą powierzchnię rzutu oraz
+osobne identyfikatory TAIL i STOP. Mniejsza powierzchnia zmienia geometrię
+emitera używaną przez halo ADR 0297. Odbiór halo w URP wymaga kadru nocnego.
+
+Dowody i wyniki testów są w `artifacts/codex-b064-lamp-s25/WYNIKI.md`.
