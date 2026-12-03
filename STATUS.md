@@ -1744,3 +1744,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline: cztery bramki budżetowe GIS i zestaw ADR 0246, 90 zaliczonych i 6 pominiętych prób POSIX. Eksport 46/46, dotychczasowe 42 pozy zgodne z 4bcdeaf8d. Raport i 24 PNG w artifacts/codex-b007-cams-s25 (również w katalogu głównym artefaktów). Kafle do redo: brak. Poza pokryciem: 018, 019, 020.
 - Następny krok dla lidera: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b007-cams-s25/UNITY-QA.md`.
+
+## codex-b007b-merge-s25
+
+- Audyt `6023a3bec` i `main` na `1b9b7c3a6`: B-007 dopisuje cztery kadry P1B KartaView, a B-032 kalibruje cztery inne kadry SBS Mapillary. Wspólny eksport trzeba odtworzyć z obu źródeł.
+- Następny krok: `git merge --no-ff main`.
