@@ -17,8 +17,10 @@ with a synthetic NMT those files are WRONG. Run it in a throwaway worktree (or a
 --i-know-generated-is-dirtied is given. Measured in the cloud (C, no Data/raw / LFS): the hero assets are STALE there,
 the far field is skipped, so the numbers are a lower bound of the lead build.
 
-Output: a table of the wrapped stages (calls, total s, share of the build), sorted by total; nested stages are
-counted in their parent too (pipeline.build contains assign_sides, build_ribbon, ...), so the shares do not add up.
+Output: build wall time and a tree of timed calls, aggregated by path of timed ancestors. Inclusive time counts
+the whole stage, including timed children. Self time subtracts direct timed children and includes unwrapped work
+inside the stage. Time outside all timed stages is reported separately. JSON also preserves the flat stage
+summary (total_s and share are inclusive) and lists the status of each configured stage.
 Read the cProfile dump with:
     uv run --project tools/worldgen python -c "import pstats; pstats.Stats('bw_c.prof').sort_stats('cumulative').print_stats(40)"
     uv run --project tools/worldgen python -c "import pstats; pstats.Stats('bw_c.prof').sort_stats('tottime').print_stats(40)"
@@ -35,6 +37,9 @@ import json
 import subprocess
 import sys
 import time
+import traceback
+from contextlib import ExitStack
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -123,30 +128,74 @@ STAGES = [
     ("roads.build_world", "_src_tally"),
 ]
 
-TIMES: dict[str, list] = {}
+FAR_FIELD = ("streetscape.far_field", "build_far_field")
 
 
-def _wrap(key, fn):
-    @functools.wraps(fn)
-    def inner(*a, **k):
-        t = time.perf_counter()
-        try:
-            return fn(*a, **k)
-        finally:
-            rec = TIMES.setdefault(key, [0, 0.0])
-            rec[0] += 1
-            rec[1] += time.perf_counter() - t
-    inner.__wrapped_stage__ = fn
-    return inner
+@dataclass
+class StageTiming:
+    calls: int = 0
+    inclusive_s: float = 0.0
+    children: dict[str, StageTiming] = field(default_factory=dict)
+
+    @property
+    def self_s(self):
+        return max(0.0, self.inclusive_s - sum(child.inclusive_s for child in self.children.values()))
+
+    def walk(self, path=()):
+        for key, child in self.children.items():
+            child_path = (*path, key)
+            yield child_path, child
+            yield from child.walk(child_path)
 
 
-def install(stages):
-    undo, missing = [], []
+class StageTimings:
+    def __init__(self):
+        self.root = StageTiming()
+        self.stack = [self.root]
+
+    def wrap(self, key, fn):
+        @functools.wraps(fn)
+        def inner(*args, **kwargs):
+            children = self.stack[-1].children
+            timing = children.get(key)
+            if timing is None:
+                timing = children[key] = StageTiming()
+            self.stack.append(timing)
+            start = time.perf_counter()
+            try:
+                return fn(*args, **kwargs)
+            finally:
+                timing.inclusive_s += time.perf_counter() - start
+                timing.calls += 1
+                self.stack.pop()
+        inner.__wrapped_stage__ = fn
+        return inner
+
+    def report(self, total):
+        flat = {}
+        tree = []
+        self.root.inclusive_s = total
+        for path, timing in self.root.walk():
+            key = path[-1]
+            summary = flat.setdefault(key, StageTiming())
+            summary.calls += timing.calls
+            summary.inclusive_s += timing.inclusive_s
+            tree.append({"stage": key, "path": path, "depth": len(path) - 1, "calls": timing.calls,
+                         "inclusive_s": round(timing.inclusive_s, 3), "self_s": round(timing.self_s, 3)})
+        rows = [{"stage": key, "calls": value.calls, "total_s": round(value.inclusive_s, 3),
+                 "share": round(value.inclusive_s / total, 4) if total else 0.0}
+                for key, value in flat.items()]
+        return sorted(rows, key=lambda row: -row["total_s"]), tree, round(self.root.self_s, 3)
+
+
+def install(stages, timings, patches):
+    unavailable = {}
     for mod_name, attr in stages:
+        key = f"{mod_name}.{attr}"
         try:
             mod = importlib.import_module(mod_name)
         except Exception as e:                   # noqa: BLE001 - a module may need optional deps; report and go on
-            missing.append(f"{mod_name} ({type(e).__name__}: {e})")
+            unavailable[key] = f"{type(e).__name__}: {e}"
             continue
         owner, name = mod, attr
         if "." in attr:
@@ -154,14 +203,13 @@ def install(stages):
             owner = getattr(mod, cls, None)
         fn = getattr(owner, name, None) if owner is not None else None
         if fn is None or not callable(fn):
-            missing.append(f"{mod_name}.{attr}")
+            unavailable[key] = "attribute missing or not callable"
             continue
-        key = f"{mod_name}.{attr}"
-        setattr(owner, name, _wrap(key, fn))
-        undo.append((owner, name, fn))
+        setattr(owner, name, timings.wrap(key, fn))
+        patches.callback(setattr, owner, name, fn)
     # modules that did `from x import f` keep the original binding: build_world imports modules, not functions, so
     # only these aliases matter (sys.modules["roads.build_world"] vs "build_world" are the same file, two names)
-    return undo, missing
+    return unavailable
 
 
 def synthetic_nmt(kind):
@@ -201,50 +249,70 @@ def main():
               f"--i-know-generated-is-dirtied (checkout: {top.stdout.strip()})")
         return 2
 
-    if a.nmt != "raw":
-        synthetic_nmt(a.nmt)
-    from roads import build_world as BW
-    if a.skip_far_field:
-        from streetscape import far_field as FF
-        FF.build_far_field = lambda region_id, out_root=None: {"tiers": {}}
-    undo, missing = install(STAGES)
-    if missing:
-        print("not wrapped:", ", ".join(missing), flush=True)
-
     out_root = Path(a.out_root).resolve()
     out_root.mkdir(parents=True, exist_ok=True)
     prof = cProfile.Profile() if a.prof else None
-    t0 = time.perf_counter()
+    timings = StageTimings()
+    skipped = {FAR_FIELD} if a.skip_far_field else set()
     err = None
-    try:
+    exit_code = 0
+    with ExitStack() as patches:
+        if a.nmt != "raw":
+            from roads import profile as P
+            patches.callback(setattr, P, "load_heightfield", P.load_heightfield)
+            synthetic_nmt(a.nmt)
+        from roads import build_world as BW
+        if a.skip_far_field:
+            from streetscape import far_field as FF
+            patches.callback(setattr, FF, "build_far_field", FF.build_far_field)
+            FF.build_far_field = lambda region_id, out_root=None: {"tiers": {}}
+        unavailable = install((stage for stage in STAGES if stage not in skipped), timings, patches)
+        if unavailable:
+            print("not wrapped:", ", ".join(f"{key} ({reason})" for key, reason in unavailable.items()), flush=True)
+
         if prof:
             prof.enable()
-        BW.build(a.region, out_root=out_root, verbose=True, route_graph=False)
-    except Exception as e:                       # noqa: BLE001 - report the stages reached so far
-        err = f"{type(e).__name__}: {e}"
-        import traceback
-        traceback.print_exc()
-    finally:
-        if prof:
-            prof.disable()
-        total = time.perf_counter() - t0
-        for owner, name, fn in undo:
-            setattr(owner, name, fn)
+        start = time.perf_counter()
+        try:
+            try:
+                BW.build(a.region, out_root=out_root, verbose=True, route_graph=False)
+            finally:
+                total = time.perf_counter() - start
+                if prof:
+                    prof.disable()
+        except (Exception, KeyboardInterrupt) as e:
+            err = f"{type(e).__name__}: {e}"
+            exit_code = 130 if isinstance(e, KeyboardInterrupt) else 1
+            traceback.print_exc()
     if prof:
         Path(a.prof).parent.mkdir(parents=True, exist_ok=True)
         prof.dump_stats(a.prof)
-    rows = sorted(({"stage": k, "calls": v[0], "total_s": round(v[1], 3), "share": round(v[1] / total, 4)}
-                   for k, v in TIMES.items()), key=lambda r: -r["total_s"])
+    rows, tree, unprofiled = timings.report(total)
+    reached = {row["stage"] for row in rows}
+    stage_status = {}
+    for mod_name, attr in STAGES:
+        key = f"{mod_name}.{attr}"
+        if (mod_name, attr) in skipped:
+            stage_status[key] = {"status": "skipped"}
+        elif key in unavailable:
+            stage_status[key] = {"status": "unavailable", "reason": unavailable[key]}
+        else:
+            stage_status[key] = {"status": "reached" if key in reached else "not_reached"}
     print(f"\nbuild_world.build total {total:.1f} s (nmt={a.nmt}, far_field={'skipped' if a.skip_far_field else 'on'})"
           + (f"  FAILED: {err}" if err else ""))
-    print(f"{'stage':55s} {'calls':>7s} {'total s':>9s} {'share':>6s}")
-    for r in rows:
-        print(f"{r['stage']:55s} {r['calls']:7d} {r['total_s']:9.2f} {100 * r['share']:5.1f}%")
+    print(f"{'stage':59s} {'calls':>7s} {'inclusive s':>12s} {'self s':>9s}")
+    for row in tree:
+        name = "  " * row["depth"] + row["stage"]
+        print(f"{name:59s} {row['calls']:7d} {row['inclusive_s']:12.3f} {row['self_s']:9.3f}")
+    print(f"outside timed stages: {unprofiled:.3f} s")
     if a.json:
         Path(a.json).parent.mkdir(parents=True, exist_ok=True)
-        Path(a.json).write_text(json.dumps({"region": a.region, "nmt": a.nmt, "total_s": round(total, 2),
-                                            "error": err, "stages": rows}, indent=1), encoding="utf-8")
-    return 1 if err else 0
+        report = {"region": a.region, "nmt": a.nmt, "skip_far_field": a.skip_far_field,
+                  "out_root": str(out_root), "cprofile": bool(prof), "route_graph": False,
+                  "total_s": round(total, 2), "unprofiled_s": unprofiled, "error": err,
+                  "stages": rows, "stage_tree": tree, "stage_status": stage_status}
+        Path(a.json).write_text(json.dumps(report, indent=1), encoding="utf-8")
+    return exit_code
 
 
 if __name__ == "__main__":
