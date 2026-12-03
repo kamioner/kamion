@@ -1853,3 +1853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - W bazie 2/7 prób przeszły. Po zmianie 7/7 prób B-147 i 348/348 testów całego runnera .NET. Parser zmienia wyłącznie pasujące wartości `bindings[].action` i kopiuje pozostałe fragmenty JSON bez zmian.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b147-s25 · przekazanie
+
+- GIS 77/77 w 112,02 s. Obejrzano PNG przed i po, wygenerowane z wyników TRX. Dowody i raport w `artifacts/codex-b147-s25/`. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b147-s25`. Odbiór Unity opisano w WYNIKI.md.
