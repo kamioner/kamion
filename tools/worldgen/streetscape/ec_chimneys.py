@@ -167,17 +167,21 @@ def build_asset(spec):
     prims=meshes(spec['chimney'])
     asset=spec['asset']; proto='landmark_'+asset
     glb=GLB(M)
+    tris=[]
     for k,lod in enumerate(prims):
-        glb.add_mesh(proto+('.lod1' if k else ''),crease_normals(lod))
+        name=proto+(f'.lod{k}' if k else '')
+        exported=crease_normals(lod)
+        if glb.add_mesh(name,exported) is None:
+            raise ValueError(f'{name}: empty chimney LOD')
+        tris.append(sum(len(p['T']) for p in exported))
     payload=glb.bytes(dict(adr='0116 r3',spec_sha256=HB._sha(spec)))
     folder,gpath,mpath=HB.asset_paths(asset)
     folder.mkdir(parents=True,exist_ok=True)
     gpath.write_bytes(payload)
-    tris=[sum(len(p['T']) for p in lod) for lod in prims]
     meta=dict(prototype=proto,spec_sha256=HB._sha(spec),glb_sha256=hashlib.sha256(payload).hexdigest(),
-              tris=[*tris,tris[-1]],materials=sorted({p['mat'] for lod in prims for p in lod}),
+              tris=tris,materials=sorted({p['mat'] for lod in prims for p in lod}),
               materials_per_lod=[sorted({p['mat'] for p in lod}) for lod in prims],
-              lod_nodes=2,confidence=spec['confidence'])
+              lod_nodes=len(glb.nodes),confidence=spec['confidence'])
     mpath.write_text(json.dumps(meta,indent=2)+'\n',encoding='utf-8')
     return meta
 
