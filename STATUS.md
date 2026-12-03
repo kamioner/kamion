@@ -1548,3 +1548,11 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Runner .NET: bieżące dane, 6500 kg, 880300 N/m i oba parametry łącznie po 13/13 scenariuszy i 90/90 kontroli. xUnit 338/338. Dane gry pozostają wartościami roboczymi. Obejrzano oba wykresy PNG offline. Raport i dowody skopiowano do głównego katalogu artifacts. Brak kafli do redo.
 - Następny krok dla lidera po fali 20: `git merge --no-ff codex-b073-tyre-s25`. Kontrolę PC High clear/overcast w DrivingLab wykonać pod slotem heavy poleceniami z WYNIKI.md.
+
+## codex-b061-wallgates-s25
+- Audyt zakresu: ADR 0196 i 0242 oraz kod potwierdzają przerwanie przy utracie ściany. ADR 0174 podaje pięć historycznych punktów. Bieżące QA ma trzy zgłoszenia w pasie trasy.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_dojind_0196.py -k wall_gate`.
+- Implementacja: dwa przypadki utraty mocowania kończą się ostrzeżeniem z ID i lokalizacją. Testy bram 4/4. Przed zmianą oba przypadki przerwały generację modelu w pamięci.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b061-wallgates-s25/offline_qa.py after`.
+- Odbiór offline: obejrzano elewacje testowe i halę przed/po, `ortho_tile` oraz pięć zbliżeń dróg. W czterech bramkach budżetowych 76/76, razem 100 zaliczonych i 1 pominięty. Raport i PNG w `artifacts/codex-b061-wallgates-s25/` w worktree i w katalogu nadrzędnym.
+- Następny krok dla lidera: `git show 6280cade2`, następnie wspólne redo `bialystok-dojlidy` i High clear/overcast na `photo-P11-094` według `WYNIKI.md`.

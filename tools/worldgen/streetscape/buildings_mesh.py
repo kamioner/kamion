@@ -20,6 +20,7 @@ materials; 'collision' gets the LOD1 prism as material 'collision_building'.
 from __future__ import annotations
 
 import hashlib
+import logging
 import math
 
 import numpy as np
@@ -1804,29 +1805,35 @@ def load(fc, origin, overrides, hero=None, hero_collision=()):
 
 
 GATE_SNAP_M = 2.0              # an authored gate point may lie this far from the wall line it belongs to
+_LOG = logging.getLogger(__name__)
 
 
 def wall_gates(blds, overrides):
     """ADR 0196: authored sectional gates on hall walls (override `kind: wall_gates`, `gates: [{at_en: [E, N], width_m,
     height_m}]`). A gate is positional - it goes to the hall wall nearest to its point (within GATE_SNAP_M), so it
-    survives a re-cut of the footprint by `building_part` overrides. Plain sectional door, no lettering. A gate with
-    no hall wall in reach is an authoring error (never silently dropped)."""
+    survives a re-cut of the footprint by `building_part` overrides. If the attachment is lost, warn and skip only
+    the affected gate (B-061)."""
     for o in overrides:
         if o.get("kind") != "wall_gates":
             continue
         for k, g in enumerate(o.get("gates") or []):
-            pt = shapely.Point(*[float(x) for x in g["at_en"]])
+            gate_id = f"{o['id']}:{k}"
+            point = [float(x) for x in g["at_en"]]
+            pt = shapely.Point(*point)
+            gate = {"p": np.array(pt.coords[0]), "w": float(g.get("width_m", 4.0)),
+                    "h": float(g.get("height_m", 4.5)), "id": gate_id}
             best = None
             for b in blds:
-                if b["typ"] != "hall" or b["ovr"].get("hero_asset") or b["ovr"].get("frontage"):
+                if b["typ"] != "hall" or any(b["ovr"].get(key) for key in ("hero_asset", "frontage", "lod2_shell")):
                     continue
                 dd = b["poly"].exterior.distance(pt)
                 if dd <= GATE_SNAP_M and (best is None or dd < best[0]):
                     best = (dd, b)
             if best is None:
-                raise ValueError(f"wall_gates {o['id']} gate {k}: no hall wall within {GATE_SNAP_M} m of {g['at_en']}")
-            best[1].setdefault("gates", []).append({"p": np.array(pt.coords[0]), "w": float(g.get("width_m", 4.0)),
-                                                    "h": float(g.get("height_m", 4.5)), "id": f"{o['id']}:{k}"})
+                _LOG.warning("wall_gates %s skipped at local E/N %s: no hall wall within %.1f m",
+                             gate_id, point, GATE_SNAP_M)
+                continue
+            best[1].setdefault("gates", []).append(gate)
 
 
 def gate_openings(gates, a, d, L, zref, zt, ops):
@@ -2869,7 +2876,8 @@ def build(buf, blds, hf, zsample, yard_union, roads_poly, report, sign_out=None,
                 acc, front, edges, lambda e_, n_: float(hf.sample(np.array([e_]), np.array([n_]))[0]))]
         for g_ in gates_b:
             if not g_.get("done"):
-                raise ValueError(f"wall gate {g_['id']}: does not fit the wall it snaps to (building {key})")
+                _LOG.warning("wall_gates %s skipped at local E/N %s: does not fit the wall of building %s",
+                             g_["id"], g_["p"].tolist(), key)
         if typ == "hall" and not hall_trim_m and not front and len(edges) >= 3:         # corner flashings
             for i, (a, c_) in enumerate(edges):
                 FK.corner_trim(acc, a, nouts[i - 1], nouts[i], zref + 0.6, zeave - 0.4)
