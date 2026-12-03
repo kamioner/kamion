@@ -1833,3 +1833,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt `load_run`, `HANDOVER.md` i `artifacts/*/WYNIKI.md` nie wykazał wdrożenia B-148. Fixture dała 59 zaliczonych i 10 niezaliczonych testów. W 9 przypadkach wadliwy czas kończył się `PASS`, w 1 puste pole odrzucono bez wskazania kolumny i wiersza.
 - Następny krok po wdrożeniu walidacji. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/pcperf/tests`.
+
+## codex-b148-s25 · walidacja parsera
+
+- `load_run` odrzuca wadliwy `frame_ms` oraz niepoprawne lub cofające się `t_s` przed rozgrzewką i statystykami. CLI zwraca 2 z numerem wiersza i kolumną. Równe `t_s` pozostają dopuszczalne z uwagi na zapis F4.
+- Jeden przebieg offline zaliczył 146 testów (69 pcperf i 77 GIS). Następny krok po przygotowaniu dowodów. `Get-Content artifacts/codex-b148-s25/WYNIKI.md`.

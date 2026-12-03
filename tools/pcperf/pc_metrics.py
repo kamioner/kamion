@@ -42,7 +42,7 @@ EXIT_OK, EXIT_FAIL, EXIT_INVALID = 0, 1, 2
 
 
 class FormatError(ValueError):
-    """Wejście w złym formacie (nieznane kolumny, zły format run.json)."""
+    """Nieprawidłowy format lub dane wejściowe."""
 
 
 # ---------------------------------------------------------------- statystyka
@@ -125,8 +125,26 @@ def load_run(directory: Path) -> Run:
     frames: list[dict[str, float]] = []
     fp = directory / "frames.csv"
     if fp.exists():
-        for row in _read_csv(fp, FRAMES_HEADER):
-            frames.append({k: float(row[k]) for k in FRAMES_HEADER})
+        previous_t = 0.0
+        for line, row in enumerate(_read_csv(fp, FRAMES_HEADER), start=2):
+            frame = {}
+            location = f"{fp.name}: wiersz {line}"
+            for column in FRAMES_HEADER:
+                try:
+                    frame[column] = float(row[column])
+                except (TypeError, ValueError) as e:
+                    raise FormatError(f"{location}: {column} nie jest liczbą: {row[column]!r}") from e
+            ms = frame["frame_ms"]
+            if not math.isfinite(ms) or ms <= 0:
+                raise FormatError(f"{location}: frame_ms musi być skończony i dodatni, otrzymano {ms}")
+            t = frame["t_s"]
+            if not math.isfinite(t) or t < 0:
+                raise FormatError(f"{location}: t_s musi być skończony i nieujemny, otrzymano {t}")
+            # Recorder zaokrągla t_s do czterech miejsc po przecinku.
+            if t < previous_t:
+                raise FormatError(f"{location}: t_s cofnął się z {previous_t} do {t}")
+            frames.append(frame)
+            previous_t = t
     memory = []
     mp = directory / "memory.csv"
     if mp.exists():
