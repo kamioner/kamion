@@ -1928,3 +1928,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport fali 21 potwierdza włączenie torów w 07 i 08, a B-153 na `c1969ae90` ma własne podejścia. Baza `e02541328` zawiera sylwetę 09; brakuje w niej osprzętu B-153 i wspólnego pomiaru dojścia od szwu.
 - Następny krok. `git show c1969ae90:Data/Regions/dk65-grajewo-09/overrides.yaml` i odczyt lokalnego PBF oraz `Data/Plans/d67-etap3/szwy.csv`.
+
+## codex-b207-s25 · pomiar offline
+
+- W PBF wykryto 10 przecięć 07→08 i 1 przecięcie 08→09. Rzut końca B-153 na w1529391757 wypada 559,387 m od szwu po osi. Maksymalna odległość przecięcia OSM od jednej z osi `rail.Plan` na 07→08 wynosi 0,007 m.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_d67_etap3.py tests/gis/test_rail_0217.py`.
