@@ -1998,3 +1998,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeczytano reguły i ADR-y, sprawdzono stan backlogu B-001–B-233 i HANDOVER z 04.12 00:50. Zgodnie z ostatnią dyspozycją propozycja rundy 11 trafi do WYNIKI.md.
 - Następny krok. `rg -n '^(#|.*--scenario)' docs/PHYSICS_VALIDATION.md` i audyt źródeł SBS, GIS oraz `tools/pcperf`.
+
+## codex-backlog-r11-s25 · dowody
+
+- Zebrano źródła SBS, GIS, .NET i PC. Obejrzano archiwalne plansze azylu EC i wiaduktu Putry dla clear oraz overcast i porównanie zieleni al. Tysiąclecia. Raporty B-020 i B-022 potwierdzają wykonane poprawki.
+- Następny krok. `git diff --check 2da74e3eb` po zapisaniu propozycji B-234–B-253, TOP-20 oraz protokołu odbioru.
