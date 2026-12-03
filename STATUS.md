@@ -1848,3 +1848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `HANDOVER.md` i dotychczasowe `WYNIKI.md` nie dokumentują odbioru B-143. EditMode ma ogólne próby nagrzewania, obciążenia i stygnięcia, a runner .NET nie kompiluje jeszcze `CabInstrumentModels.cs`. Weryfikuję kontrakt istniejącego modelu bez zmiany kalibracji.
 - Następny krok. `dotnet test tools/controls-runner/Tests/ControlsTests.csproj` jako pomiar bazowy, potem dopisać próby równowagi i granicy kontrolki.
+
+## codex-b143-s25 · próby .NET
+
+- 6/6 prób B-143 w runnerze fizyki. Równowagi 86/94°C, wejście na próg termostatu po 999/333 s od 7°C, stygnięcie z 94°C do 7,216°C po 6 h. Zadane 105°C daje ostrzeżenie, a po 1 s pełnego obciążenia daje 104,758°C. Błąd CS0246 w zastanym runnerze sterowania dotyczy typu UnityEngine.Color w podglądzie lusterka.
+- Następny krok. `Get-Content artifacts/codex-b143-s25/dotnet-po.txt` do przygotowania wykresów z logu i raportu; następnie sprawdzić wynik pytest GIS.
