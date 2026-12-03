@@ -1823,3 +1823,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - G3 wybiera p95/p99 z zadanego FPS, PSS z tieru. Raport zapisuje rozdzielczość systemu i gry, statystyki renderów lusterek oraz końcowy limit i fallback. Plan G3-A High/30 i test historycznych wyników przechodzą offline.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/perf/tests` z `PYTHONPATH=tools/perf/src`, osobno cztery testy GIS. Potem odbiór PNG i opis pomiarów lidera.
+
+## codex-b115-s25 · odbiór offline
+
+- Perf 63/63, GIS 77/77, PowerShell PASS i G3-A High/30 DryRun. .NET wykonał 120 klatek harmonogramu High z sześcioma widocznymi lustrami i limitem 2 na klatkę. Obejrzano wykres przed/po i archiwalne PNG High clear/overcast.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b115-s25`, potem pomiary i Unity według `artifacts/codex-b115-s25/POMIARY.md`. Kafle do odświeżenia: brak.
