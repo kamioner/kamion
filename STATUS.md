@@ -1983,3 +1983,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez wgpy.cmd: 169/169, w tym 10 prób kolektora w Windows PowerShell 5.1 i PowerShell 7 oraz 77 bramek GIS. Zaktualizowano oba wiersze backlogu.
 - Następny krok. Porównać gałąź z bazą komendą git diff 50d38a12b..HEAD -- scripts/collect-logs.ps1 i zrzucić wybrane pola system.txt sprzed zmiany oraz po zmianie.
+
+## codex-b227-s25 · przekazanie
+
+- Obejrzano PNG przed/po z trzech syntetycznych ZIP-ów. Liczba ocen per log wzrosła z 0 do 2 na zgłoszenie. Testy: 92/92 dystrybucja, w tym 10/10 kolektor, oraz 77/77 GIS. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. git diff 50d38a12b..codex-b227-s25 -- scripts/collect-logs.ps1 tests/dist/test_collect_logs.py; następnie podwójny start na dwóch paczkach i Zbierz-logi.cmd -NoCrashes z nowszej paczki według WYNIKI.md.
