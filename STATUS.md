@@ -1908,3 +1908,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Budżet GIS 77/77. PhysicsRunner 350/350, w tym 3/3 dla B-146. NavRunner 144/144. Oba runnery użyły lokalnego cache NuGet.
 - Kolekcja GIS 4279 przypadków, 12 wyłączono ze względu na zapis przez generatory. Trwa przebieg 4267 pozostałych.
 - Następny krok. `Get-Content artifacts/codex-post12-integ-s25/gis.log -Tail 40`.
+
+## codex-post12-integ-s25 · próby ukierunkowane i baza porównawcza
+- Audyty B-103/B-135/B-136/B-138: 67 zaliczonych, 1 pominięcie historycznej wyceny trasy C. Plan B-092 zwraca 22 ujęcia.
+- Trzy przekroczenia testu miejskiego są identyczne na bazie i po scaleniu. Porównanie hashy `fidelity_qa.json` daje ten sam zestaw 15 nieaktualnych wejść. Dowody w katalogu zadania.
+- Następny krok. `Get-Content artifacts/codex-post12-integ-s25/gis.log -Tail 40`.
