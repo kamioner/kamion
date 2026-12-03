@@ -2033,3 +2033,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zintegrowano codex-b217-s25 z fc930ed51. Zachowano historię STATUS.md z gałęzi integracyjnej.
 - Następny krok. git merge --no-ff --no-commit codex-b180-s25
+
+## codex-docs-merge2-s25 · B-180
+
+- Zintegrowano codex-b180-s25 z c9efdf99d. Zachowano historię STATUS.md z gałęzi integracyjnej.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/blender -k missing_grime

@@ -1,17 +1,18 @@
 """Track A6 — validate the exported cab-interior FBX files against the import manifest (round trip in Blender).
 
     blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/interior/check_export.py -- \
-        [--manifest art-source/truck/interior/export/cab_interior_manifest.json]
+        [--manifest art-source/truck/interior/export/cab_interior_manifest.json] [--textures-only]
 
 Checks per LOD: file exists; every manifest object is present with the same triangle count and material slots;
 UV sets UVMap/Bake/Data0/Data1 and vertex colours exist on every mesh; LOD0 <= 120k, LOD1 <= 45k,
 LOD2 <= 22k triangles; empties (EYE_POINT, ...) land where the manifest says (re-imported with the same axis
-settings; raw FBX space equals Unity with X negated); every texture path in the manifest exists and has power-of-two
-square size. Each exported LOD must also reproduce the LOD0 anchors in cab-local space, within 1 mm on each axis.
-Exit code 1 on any failure.
+settings; compared in raw FBX space = Unity with X negated). Texture checks cover manifest paths, PNG
+channel layouts and power-of-two square sizes, including AO. Exit code 1 on any failure.
 """
+import argparse
 import json
 import os
+from pathlib import Path
 import sys
 
 import bpy
@@ -51,12 +52,96 @@ def compare_anchors(anchors_by_lod, reference_names):
     return errors
 
 
+TIERS = ("High", "Medium", "Low")
+OPAQUE_SLOTS = ("Plastic", "Leather", "Fabric", "Rubber", "Metal")
+PNG_LAYOUTS = {0: "grayscale (1 channel)", 2: "RGB (3 channels)", 3: "indexed",
+               4: "grayscale + alpha (2 channels)", 6: "RGBA (4 channels)"}
+
+
+def check_texture(label, path, size, expected, layouts, errors):
+    if not isinstance(path, str) or not path:
+        errors.append(f"{label}: missing or invalid path; expected {expected}")
+        return False
+    source = Path(REPO) / path
+    if source.resolve() != expected.resolve() or source.name != expected.name or source.parent.name != expected.parent.name:
+        errors.append(f"{label}: {path}: expected path {expected}")
+    try:
+        with source.open("rb") as stream:
+            header = stream.read(29)
+    except OSError as exc:
+        errors.append(f"{label}: {path}: {exc.strerror}")
+        return False
+    if len(header) != 29 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR":
+        errors.append(f"{label}: {path}: expected PNG with an IHDR header")
+        return False
+    # Blender expands source channels when decoding. IHDR stores the channel layout on disk.
+    depth, layout = header[24:26]
+    if depth != 8 or layout not in layouts:
+        wanted = " or ".join(PNG_LAYOUTS[code] for code in layouts)
+        errors.append(f"{label}: {path}: PNG {depth}-bit {PNG_LAYOUTS.get(layout, layout)}; expected 8-bit {wanted}")
+    try:
+        image = bpy.data.images.load(str(source))
+    except RuntimeError as exc:
+        errors.append(f"{label}: {path}: could not load image ({exc})")
+        return False
+    try:
+        w, h = image.size
+        if not w or w != h or w & (w - 1):
+            errors.append(f"{label}: {path}: texture not a power-of-two square: {w}x{h}")
+        elif w != size:
+            errors.append(f"{label}: {path}: image is {w}x{h}; manifest size is {size!r}")
+    finally:
+        bpy.data.images.remove(image)
+    return True
+
+
+def check_textures(manifest, errors):
+    root = Path(REPO) / manifest["textures_root"]
+    materials = manifest.get("materials", {})
+    slots = {
+        **{f"MI_Cab_{slot}": {"detail": (f"T_Cab_{slot}_Detail.png", (6,)),
+                             "normal": (f"T_Cab_{slot}_Normal.png", (2, 6))} for slot in OPAQUE_SLOTS},
+        "MI_Cab_Decal": {"atlas": ("T_Cab_Decal.png", (6,))},
+        "MI_Cab_Glass": {"grime": ("T_Cab_GlassGrime.png", (6,))},
+    }
+    count = 0
+    for slot, channels in slots.items():
+        textures = materials.get(slot, {}).get("textures", {})
+        for tier in TIERS:
+            entry = textures.get(tier, {})
+            for role, (name, layouts) in channels.items():
+                # The manifest may omit grime. The Unity builder loads its canonical file separately.
+                if role == "grime" and role not in entry:
+                    continue
+                count += check_texture(f"{slot}/{tier}/{role}", entry.get(role), entry.get("size"),
+                                       root / tier / name, layouts, errors)
+    for lod, info in sorted(manifest["lods"].items()):
+        for tier in TIERS:
+            entry = info.get("ao_atlas", {}).get(tier, {})
+            count += check_texture(f"{lod}/{tier}/ao_atlas", entry.get("path"), entry.get("size"),
+                                   root / tier / f"T_Cab_AO_{lod}.png", (0, 2), errors)
+    print(f"CHECK textures: {count} PNG files read")
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    man = argv[argv.index("--manifest") + 1] if "--manifest" in argv else os.path.join(
-        REPO, "art-source", "truck", "interior", "export", "cab_interior_manifest.json")
-    m = json.load(open(man, encoding="utf-8"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--manifest", type=Path, default=Path(REPO) / "art-source/truck/interior/export/cab_interior_manifest.json")
+    parser.add_argument("--textures-only", action="store_true", help="Validate the PNGs without importing FBX files")
+    args = parser.parse_args(argv)
+    with args.manifest.open(encoding="utf-8") as stream:
+        m = json.load(stream)
     errors = []
+    if not args.textures_only:
+        check_geometry(m, errors)
+    check_textures(m, errors)
+    if errors:
+        print("CHECK FAIL\n  " + "\n  ".join(errors))
+        sys.exit(1)
+    print("CHECK PASS")
+
+
+def check_geometry(m, errors):
     anchors_by_lod = {}
     for lod, info in sorted(m["lods"].items()):
         bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -107,23 +192,6 @@ def main():
         print(f"CHECK {lod}: {total} tris, {len(info['objects'])} meshes OK" if not errors else f"CHECK {lod}: done")
     reference_names = m["lods"].get("LOD0", {}).get("empties_unity_local", {})
     errors.extend(compare_anchors(anchors_by_lod, reference_names))
-    for slot, e in m.get("materials", {}).items():
-        for tier, d in e.get("textures", {}).items():
-            for k, p in d.items():
-                if not isinstance(p, str):
-                    continue
-                fp = os.path.join(REPO, p)
-                if not os.path.exists(fp):
-                    errors.append(f"texture missing: {p}")
-                    continue
-                im = bpy.data.images.load(fp)
-                w, h = im.size
-                if w != h or w & (w - 1):
-                    errors.append(f"texture not a power-of-two square: {p} {w}x{h}")
-    if errors:
-        print("CHECK FAIL\n  " + "\n  ".join(errors))
-        sys.exit(1)
-    print("CHECK PASS")
 
 
 if __name__ == "__main__":
