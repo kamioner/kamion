@@ -1858,3 +1858,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pomiar i próg cienia korzystają ze stacji w strefie, a nadpisania i dziedziczenie wymagają pełnego pokrycia przekroju przez strefę. Próby celowane 8/8.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_village_street_0349.py tests/gis/test_knyszyn_sidewalks_d38.py tests/gis/test_effective_graph_readers.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b137fix-s25 · porównanie offline
+
+- W próbie P2 liczba wpisów 1 → 0. Na DK65 w `knyszyn` i `knyszyn-w` 0 → 0. W Krypnie `dw671-tykocin-03` 15 → 14, a `dw671-tykocin-04` 2 → 2. Zmiany w propozycjach DW671 są do odrębnego odbioru przed zapisem.
+- Następny krok. `Get-Content artifacts/codex-b137fix-s25/pytest.log -Tail 10`, zapisać końcowy raport i kontrolę dla lidera.
