@@ -1860,46 +1860,46 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b143-s25`. Odbiór High clear i overcast na desce przy zadanym progu jest opisany w `artifacts/codex-b143-s25/WYNIKI.md`.
 
 ## codex-post12-integ-s25 · B-092
-- Scalono $branch. Konflikt STATUS.md rozwiązano wersją integracyjną.
-- Następny krok. $next
+- Scalono `codex-b092-s25`. Konflikt STATUS.md rozwiązano wersją integracyjną.
+- Następny krok. `git merge --no-ff --no-commit codex-b103-s25`
 
 ## codex-post12-integ-s25 · B-103
-- Scalono $branch. W backlogu zachowano wcześniejsze wpisy i zastosowano aktualizację zadania. Zachowano integracyjny STATUS.md.
-- Następny krok. $next
+- Scalono `codex-b103-s25`. Zachowano integracyjny STATUS.md i uzupełniono właściwe wiersze backlogu.
+- Następny krok. `git merge --no-ff --no-commit codex-b106-s25`
 
 ## codex-post12-integ-s25 · B-106
-- Scalono $branch. Konflikt STATUS.md rozwiązano wersją integracyjną.
-- Następny krok. $next
+- Scalono `codex-b106-s25`. Konflikt STATUS.md rozwiązano wersją integracyjną.
+- Następny krok. `git merge --no-ff --no-commit codex-b113-s25`
 
 ## codex-post12-integ-s25 · B-113
-- Scalono $branch. Scalenie bez konfliktu.
-- Następny krok. $next
+- Scalono `codex-b113-s25`. Zachowano integracyjny STATUS.md i rozwiązano konflikty GPU A/B.
+- Następny krok. `git merge --no-ff --no-commit codex-b116-s25`
 - GPU A/B: zachowano ustawienie oświetlenia i dane APK Auto, usunięto podwójne przekazanie argumentu lighting.
 
 ## codex-post12-integ-s25 · B-116
-- Scalono $branch. Konflikt STATUS.md rozwiązano wersją integracyjną.
-- Następny krok. $next
+- Scalono `codex-b116-s25`. Konflikt STATUS.md rozwiązano wersją integracyjną.
+- Następny krok. `git merge --no-ff --no-commit codex-b131-s25`
 
 ## codex-post12-integ-s25 · B-131
-- Scalono $branch. Konflikt STATUS.md rozwiązano wersją integracyjną.
-- Następny krok. $next
+- Scalono `codex-b131-s25`. Konflikt STATUS.md rozwiązano wersją integracyjną.
+- Następny krok. `git merge --no-ff --no-commit codex-b135-s25`
 
 ## codex-post12-integ-s25 · B-135
-- Scalono $branch. Konflikt STATUS.md rozwiązano wersją integracyjną.
-- Następny krok. $next
+- Scalono `codex-b135-s25`. Konflikt STATUS.md rozwiązano wersją integracyjną.
+- Następny krok. `git merge --no-ff --no-commit codex-b136-s25`
 
 ## codex-post12-integ-s25 · B-136
-- Scalono $branch. W backlogu zachowano wcześniejsze wpisy i zastosowano aktualizację zadania. Zachowano integracyjny STATUS.md.
-- Następny krok. $next
+- Scalono `codex-b136-s25`. Zachowano integracyjny STATUS.md i uzupełniono właściwe wiersze backlogu.
+- Następny krok. `git merge --no-ff --no-commit codex-b138-s25`
 
 ## codex-post12-integ-s25 · B-138
-- Scalono $branch. W backlogu zachowano wcześniejsze wpisy i zastosowano aktualizację zadania. Zachowano integracyjny STATUS.md.
-- Następny krok. $next
+- Scalono `codex-b138-s25`. Zachowano integracyjny STATUS.md i uzupełniono właściwe wiersze backlogu.
+- Następny krok. `git merge --no-ff --no-commit codex-b146-s25`
 
 ## codex-post12-integ-s25 · B-146
-- Scalono $branch. W backlogu zachowano wcześniejsze wpisy i zastosowano aktualizację zadania. Zachowano integracyjny STATUS.md.
-- Następny krok. $next
+- Scalono `codex-b146-s25`. Zachowano integracyjny STATUS.md i uzupełniono właściwe wiersze backlogu.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis -k "$selector"`
 
 ## codex-post12-integ-s25 · skrypty offline
 - Trzy skrypty testowe zaliczone (worktree w trybie Local). Testy GPU A/B 20/20, DryRun planuje 16 przejazdów z overcast i naprzemienną kolejnością APK. Obejrzano źródłowe porównania PNG.
-- Następny krok. `Get-Content artifacts/codex-post12-integ-s25/{gis,physics,nav}.log` po zakończeniu bieżących prób.
+- Następny krok. `Get-Content artifacts/codex-post12-integ-s25/gis.log,artifacts/codex-post12-integ-s25/physics.log,artifacts/codex-post12-integ-s25/nav.log` po zakończeniu bieżących prób.
