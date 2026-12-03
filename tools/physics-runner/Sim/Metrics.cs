@@ -69,6 +69,15 @@ namespace PhysicsRunner.Sim
                 case "min_speed_kmh": return Min(s, i0, i1, x => x.SpeedFwd * 3.6);
                 case "mean_speed_kmh": return Mean(s, i0, i1, x => x.SpeedFwd * 3.6);
                 case "speed_range_kmh": return Max(s, i0, i1, x => x.SpeedFwd * 3.6) - Min(s, i0, i1, x => x.SpeedFwd * 3.6);
+                case "brake_start_speed_kmh":
+                case "brake_start_clutch_cmd":
+                {
+                    int ib = FirstBrake(s);
+                    if (ib < 1) return double.NaN;
+                    // Telemetry is post-step: take the speed before the brake acts and the clutch command
+                    // from the first braking step, after the AMT has processed the driver's selector.
+                    return name == "brake_start_speed_kmh" ? Math.Abs(s[ib - 1].SpeedFwd) * 3.6 : s[ib].ClutchCmd;
+                }
                 case "stop_distance_m":
                 {
                     int ib = FirstBrake(s);

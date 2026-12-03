@@ -217,7 +217,7 @@ sc("brake_50_0_dry_abs_comb", "50->0 km/h full service brake, dry asphalt, ABS o
    variants=COMB, ground={"gradePercent": 0, "surface": "dry_asphalt"}, initial={"speedKmh": 50, "gear": 10},
    overrides={"absEnabled": True})
 
-# 60 -> 0 km/h: the one stopping-distance point prescribed directly by UN R13 for N3 (Type-0, engine disconnected,
+# 60 -> 0 km/h: the fixed stopping-distance point prescribed by UN R13 for N3 (Type-0, engine disconnected,
 # laden and unladen, para 1.4.1.2.3: both s and dm must be met). The engine is disconnected as in the test: the selector
 # goes to N together with the full service brake (the AMT opens the clutch at once on N). s <= 0.15 x 60 + 60^2/130 = 36.7 m.
 # Gear 11 (1.00 x 3.40, rolling radius 0.524 m) = ~1030 rpm at 60 km/h before the brake.
@@ -233,6 +233,23 @@ sc("brake_60_0_dry_abs_comb", "60->0 km/h full service brake, dry asphalt, ABS o
        chk("trailer_lock_time_s", mx=0.05, source="trailer ABS 2S/2M prevents lock")],
    variants=COMB, ground={"gradePercent": 0, "surface": "dry_asphalt"}, initial={"speedKmh": 60, "gear": 11},
    overrides={"absEnabled": True})
+
+# B-074: use the configured 90 km/h limiter as the nominal design vmax. Annex 4 para 2.1.1 uses
+# min(0.80 * vmax, 90 km/h) for N3 with the engine connected (R3-142). Keep Drive selected throughout.
+sc("brake_72_0_engine_connected", "72->0 km/h full service brake, dry asphalt, ABS on, engine connected at onset (R13-derived game gate)",
+   "docs/PHYSICS_VALIDATION.md, B-074", 12,
+   {"type": "timeline", "keys": [key(0), key(0.5, brake=1)]},
+   list(stable) + [
+       chk("brake_start_speed_kmh", mn=71.5, mx=72.5,
+           source="runner tolerance (+/- 0.5 km/h) at pedal onset, after settling from a 72 km/h rolling start"),
+       chk("brake_start_clutch_cmd", mn=0.99,
+           source="AMT clutch must be commanded closed at the start of braking in Drive"),
+       chk("stop_distance_m", mx=0.15 * 72 + 72**2 / 103.5, status=D,
+           source="UN R13 Annex 4 para 2.1.1 N3 Type-0 engine connected: 0.15 v + v^2/103.5 at v = 72 km/h"),
+       chk("mfdd_ms2", mn=4.0, status=S,
+           source="UN R13 Annex 4 para 2.1.1 N3 Type-0 engine connected: MFDD >= 4.0 m/s^2"),
+   ],
+   variants=["laden40"], initial={"speedKmh": 72, "gear": 11}, overrides={"absEnabled": True})
 
 sc("brake_response_static","Stationary vehicle, full service brake application (response time as in R13, vehicle at rest)", "docs/04 s6.5 / s2.8", 3,
    {"type": "timeline", "keys": [key(0, sel="N"), key(0.5, brake=1, sel="N")]},

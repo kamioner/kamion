@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "brake_72_0_engine_connected",
+  "description": "72->0 km/h full service brake, dry asphalt, ABS on, engine connected at onset (R13-derived game gate)",
+  "spec": "docs/PHYSICS_VALIDATION.md, B-074",
+  "variants": [
+    "laden40"
+  ],
+  "ground": {
+    "gradePercent": 0,
+    "surface": "dry_asphalt"
+  },
+  "initial": {
+    "speedKmh": 72,
+    "gear": 11
+  },
+  "overrides": {
+    "absEnabled": true
+  },
+  "duration": 12,
+  "driver": {
+    "type": "timeline",
+    "keys": [
+      {
+        "t": 0,
+        "throttle": 0,
+        "brake": 0,
+        "steer": 0,
+        "parkingBrake": false,
+        "selector": "D"
+      },
+      {
+        "t": 0.5,
+        "throttle": 0,
+        "brake": 1,
+        "steer": 0,
+        "parkingBrake": false,
+        "selector": "D"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "metric": "max_dv_step_ms",
+      "status": "WORKING_VALUE",
+      "source": "no solver explosion / impulse spikes (per-step velocity change of either body)",
+      "max": 0.35
+    },
+    {
+      "metric": "max_fifth_wheel_error_mm",
+      "status": "WORKING_VALUE",
+      "source": "kingpin constraint drift (custom fifth-wheel constraint)",
+      "max": 5
+    },
+    {
+      "metric": "brake_start_speed_kmh",
+      "status": "WORKING_VALUE",
+      "source": "runner tolerance (+/- 0.5 km/h) at pedal onset, after settling from a 72 km/h rolling start",
+      "min": 71.5,
+      "max": 72.5
+    },
+    {
+      "metric": "brake_start_clutch_cmd",
+      "status": "WORKING_VALUE",
+      "source": "AMT clutch must be commanded closed at the start of braking in Drive",
+      "min": 0.99
+    },
+    {
+      "metric": "stop_distance_m",
+      "status": "DERIVED",
+      "source": "UN R13 Annex 4 para 2.1.1 N3 Type-0 engine connected: 0.15 v + v^2/103.5 at v = 72 km/h",
+      "max": 60.88695652173913
+    },
+    {
+      "metric": "mfdd_ms2",
+      "status": "SOURCED",
+      "source": "UN R13 Annex 4 para 2.1.1 N3 Type-0 engine connected: MFDD >= 4.0 m/s^2",
+      "min": 4.0
+    }
+  ]
+}

@@ -1541,3 +1541,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## B-074 — bramka 72→0
 - Audyt: osobnej próby brak. Definicja ciągnika ma ogranicznik 90 km/h. UN R13 zał. 4 pkt 2.1.1 oraz R3-142 wskazują próbę z podłączonym silnikiem przy 80% vmax (do 90 km/h), więc projektowa prędkość próby to 72 km/h.
 - Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-b074-brake-s25/before`
+
+- Dodano generowany `brake_72_0_engine_connected@laden40` oraz pomiar prędkości i sprzęgła przy naciśnięciu pedału. Próba wstępna: 71,81 km/h, sprzęgło 1, 33,710 m, MFDD 6,9592 m/s². Baza: 159 scenariuszy i 991 kontroli PASS.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-b074-brake-s25/after`

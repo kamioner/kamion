@@ -81,6 +81,23 @@ def test_ring_limits_pinned():
         assert abs(env["tractorFrontZ"] - DIMS["wheelbase_m"]["value"] - DIMS["front_overhang_m"]["value"]) < 1e-9
 
 
+def test_engine_connected_brake_gate_matches_limiter():
+    tractor = ROOT / "game/Assets/_Project/Vehicle/Physics/Definitions/Data/tractor_4x2_generic.vehicle.json"
+    vmax = _load(tractor)["driveline"]["speedLimiterKmh"]
+    speed = min(0.8 * vmax, 90)
+    sc = _load(SCEN / "brake_72_0_engine_connected.json")
+    checks = {c["metric"]: c for c in sc["checks"]}
+
+    assert sc["initial"]["speedKmh"] == speed
+    assert sc["variants"] == ["laden40"]
+    assert all(key["selector"] == "D" for key in sc["driver"]["keys"])
+    assert speed - 0.5 <= checks["brake_start_speed_kmh"]["min"] <= speed
+    assert speed <= checks["brake_start_speed_kmh"]["max"] <= speed + 0.5
+    assert checks["brake_start_clutch_cmd"]["min"] >= 0.99
+    assert checks["stop_distance_m"]["max"] <= 0.15 * speed + speed**2 / 103.5
+    assert checks["mfdd_ms2"]["min"] >= 4.0
+
+
 def test_kerb_ceilings_not_loosened():
     for (sid, metric, arg, variant), ceil in CEILINGS.items():
         checks = [c for c in _load(SCEN / f"{sid}.json")["checks"]
