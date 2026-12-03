@@ -1524,3 +1524,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano 7 plansz Blender High/LOD0 clear i overcast, detale oraz LOD1 K3. Niezależny przegląd: PASS offline; P2 w URP do odbioru to ciemniejsza szyba LOD1 i subtelne fugi hali pod chmurami.
 - Następny krok dla lidera: git merge --no-ff codex-dojlidy-merge-s25. Potem na swoim checkoutcie odtworzyć Dojlidy i odebrać kamery w Unity High zgodnie z raportem WYNIKI.md.
+
+## B-094 — audyt źródeł
+- ADR 0199 zamyka kalibrację zmierzchu. ADR 0123/0133/0146 opisują osobne odcinki Andersa. Próbki C60-047/048 dają mediany 41,6 i 40,4 m. W kaflu Maczka brak `lamp_rows.json`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b094-lamps-s25/audit.py` — porównać próbki z osią i gotowymi instancjami.
