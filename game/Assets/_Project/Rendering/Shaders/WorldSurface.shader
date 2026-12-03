@@ -441,6 +441,7 @@ Shader "Kamion/World Surface"
                 env *= 1.0 - _SkyOcc.y * (1.0 - smoothstep(0.05, 0.45, R.y));
                 color += ambient + env;
                 color += KamionLampPoolsLit(i.positionWS, n, V, r, r2, albedo * (1.0 - 0.04), specColor);   // ADR 0062, 0191
+                color += KamionRearLampsLit(i.positionWS, n, V, r, albedo * 0.96, specColor, _KamionExposure, false);
                 color += _Emission.rgb * (_KamionStreetLamps * _KamionExposure);
             #if defined(_FAR_FACADE)
                 color += (half3)windowEmission;

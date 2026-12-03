@@ -946,7 +946,8 @@ namespace Game.Editor.Setup
                     new[] { (td.FrontFaceZ - td.CabRearZ, 0.38f, 0.95f, 2), (0f, 0.55f, 0.85f, 3) });
                 root.AddComponent<VehicleReflectionCapture>();
                 // ADR 0297: veiling-glare halo of the red rear lamps (tail+stop chamber, rear markers, rear fog).
-                int halos = TruckLampHaloBuilder.Attach(exteriorLods[0], Root + "/Meshes", TruckLampHaloBuilder.EnsureMaterial(MatDir), "Truck");
+                int halos = TruckLampHaloBuilder.Attach(exteriorLods[0], Root + "/Meshes", TruckLampHaloBuilder.EnsureMaterial(MatDir), "Truck",
+                    out lamps.rearEmitters);
                 Debug.Log($"[TRUCK] lamp halo quads {halos}");
 
                 SetLayer(root, UnityGroundQuery.ResolveVehicleLayer());

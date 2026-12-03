@@ -1575,3 +1575,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: ADR 0182 przewiduje osobną poprawkę światła na otoczeniu. ADR 0297 mierzy poświatę na ekranie. `TruckLights` zasila emisję kloszy i halo, a standardowe shadery odbiorników uwzględniają pule uliczne i światło przednie. Wdrożenia B-085 ani próbki RGB z odbiorników nie znaleziono.
 - Następny krok: `blender -b --factory-startup --python artifacts/codex-b085-lampbeam-s25/offline_qa.py` — użyć eksportu FBX i porównać światło bez halo.
+- Implementacja: generatory prefabów serializują osie, pozycje i pola czynnych czerwonych komór. Shadery nawierzchni i karoserii odbierają światło przed tonem i mgłą. `rq_rearspill=0` oraz `low,brake,nohalo,rearoff` służą do kontroli A/B.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b085-lampbeam-s25/offline_qa.py`.

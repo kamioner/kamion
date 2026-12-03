@@ -146,6 +146,7 @@ namespace Game.Rendering
             WorldAtmosphere.CloudMirrorOverride = B(arg("rq_cloudmirror")); // ADR 0332 agy-clouds-s24: meridian mirror.
             WorldAtmosphere.CloudSeed = I(arg("rq_cloudseed")) ?? 0; // ADR 0332 agy-clouds-s24: deterministic cloud seed.
             WorldAtmosphere.HeadlampsOverride = B(arg("rq_headlamps")); // ADR 0108 r2; null restores preset opt-in.
+            UnityEngine.Shader.SetGlobalFloat("_KamionRearSpillOff", B(arg("rq_rearspill")) == false ? 1f : 0f);
             int? look = I(arg("rq_look")); float? ev = F(arg("rq_ev")); float? wet = F(arg("rq_wet")); float? gvar = F(arg("rq_grassvar"));
             Look = look.HasValue || ev.HasValue || wet.HasValue || gvar.HasValue || WorldAtmosphere.ClearCloudCoverOverride.HasValue || WorldAtmosphere.CloudVariantOverride.HasValue || WorldAtmosphere.CloudMirrorOverride.HasValue || WorldAtmosphere.CloudSeed != 0 || WorldAtmosphere.HeadlampsOverride.HasValue;
             WorldAtmosphere.LookVariant = look ?? -1;
