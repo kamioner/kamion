@@ -347,8 +347,8 @@ namespace Game.Editor.VisualQA
                         if (!poseWipers) continue;
                         savedSteer.Add((left, left.localRotation));
                         savedSteer.Add((right, right.localRotation));
-                        left.localRotation *= WiperDrive.Rotation(phase, WiperDrive.LeftSweepDegrees);
-                        right.localRotation *= WiperDrive.Rotation(phase, WiperDrive.RightSweepDegrees);
+                        left.localRotation *= WiperDrive.Rotation(phase, left: true);
+                        right.localRotation *= WiperDrive.Rotation(phase, left: false);
                     }
                     if (poseWipers && found == 0) throw new InvalidOperationException("Wiper pose requested, but no TRAKT wiper pivots were found");
                 }

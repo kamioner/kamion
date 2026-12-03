@@ -1848,3 +1848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt HANDOVER.md, ADR 0341 i raportów potwierdził otwarte B-141. Próba Blender 4.2.16 na generatorze wykazała 182 mm wejścia lewego końca gumy za powierzchnię szyby wzdłuż osi pojazdu przy nawrocie.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b141-s25/probe.py` z próbą osi obrotu dopasowanej do szyby.
+
+## codex-b141-s25 · kalibracja
+
+- Dopasowano osie obu piór do powierzchni szyby i przeniesiono końce gumy do tej samej płaszczyzny obrotu co maska. Jazda i Visual QA korzystają z tej samej pozy oraz zegara.
+- Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/exterior/check_wiper_sweep.py -- artifacts/codex-b141-s25`.
