@@ -1755,3 +1755,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_ec_chimneys.py tests/gis/test_landmark_prototypes.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Zestaw GIS zakończył się wynikiem 141/141. Świeże GLB porównane na tej samej specyfikacji są bajtowo identyczne. Obejrzano PNG offline `clear` i `overcast`. Wyniki i dowody są w `artifacts/codex-ecchimney-gen-s25/`.
 - Następny krok dla lidera po przebudowie #12. `git merge --no-ff codex-ecchimney-gen-s25`, następnie ponowna generacja kafla `bialystok-industrial-c` i kontrola manifestu przed importem.
+
+## codex-backlog-r5-s25 · rozpoznanie
+
+- Przejrzano backlog, listy właściciela, wymagania #12 i raporty s25. Baza `49ca2f38c`. W kodzie potwierdzono wdrożone liczenie zjazdów i odświeżanie ETA z ADR 0168. Do kolejki trafią wyłącznie pozostałe zakresy z odbiorem offline.
+- Następny krok: `rg -n 'hgv|GoalOffReach|--check' game/Assets/_Project/Core/Navigation game/Assets/_Project/UI/Navigation tools/docs` i dopisanie dziesięciu zleceń do BACKLOG-S21.
+
+## codex-backlog-r5-s25 · kolejka WIP
+
+- Dodano dziesięć pozycji z plikami, zakresem i kryteriami offline. B-101 i B-100 mają wspólny plik planera, więc kolejka ustala ich kolejność.
+- Następny krok: `git diff --check 49ca2f38c HEAD` i zapis wyniku czterech bramek GIS do raportu.
+
+## codex-backlog-r5-s25 · odbiór i przekazanie
+
+- Sekcja zawiera 10 pozycji (wcześniej 0). Kontrola wykazała identyczną pozostałą treść backlogu i brak zmian poza `BACKLOG-S21.md` i `STATUS.md`. Cztery zestawy GIS zaliczone, 77/77. Raport i dowód w `artifacts/codex-backlog-r5-s25/`.
+- Następny krok dla lidera: `git diff 49ca2f38c codex-backlog-r5-s25 -- docs/owner/BACKLOG-S21.md` i zlecenie próby spójności paczki #12.
