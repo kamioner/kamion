@@ -1958,3 +1958,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - PBF i oba arkusze ORTO zgodne z SHA-256 manifestów. Trasa modelowa 11,781 km na kierunek, 6 dróg DK8 z limitem 11,5 t/oś, 7 punktów szwów na kierunek. Statyczny model cargo24 daje 38,5 t i ok. 9,71 t na osi napędowej.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b209-s25/annotate.py` po zapisaniu przekrojów i obwiedni cofania w karcie.
+
+## codex-b209-s25 · karta i dowody offline
+
+- Dodano kartę i odsyłacze w planie oraz w obu wierszach B-209. Obejrzano cztery PNG. Południowy otwór 14,1 m, północne dojście 9,9 m, prosty tor cofania 16,25 m w pasie 7,25 × 36,25 m. Profil wyliczono z danych pojazdu. Cztery bramki budżetowe GIS 77/77.
+- Następny krok. `Get-Content artifacts/codex-b209-s25/WYNIKI.md` i porównanie kopii dowodów po SHA-256.
