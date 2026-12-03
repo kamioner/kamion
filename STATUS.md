@@ -1780,3 +1780,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - Krok 4. Próba zakresu #12 potwierdziła 68 i 81 kafli. Pytest 159/159 (82 dist, 77 GIS). Odbiór offline zapisany w docs/owner/ODBIOR-12.md, PNG przed i po obejrzane, ZIP-y syntetyczne i WYNIKI.md w katalogu dowodów. Lista redo pusta.
 - Następny krok (lider po integracji, w projekcie buildu): uv run --no-project python -B scripts/build12-scope.py --stage 2 --mode scenes --log <log-buildu> (dla wariantu 68 wybierz --stage 1), następnie uv run --no-project python -B scripts/package-windows.py <katalog-buildu> --dry-run
+
+## codex-b079c-csv-s25
+- Krok 1. Audyt BACKLOG-S21, raportu B-079 r2, ADR 0082/0195 i obu eksporterów. Istnieje analiza oraz próba Win64, ale analizator nie sprawdza próbki wejściowej, kompletności zapisu ani odstępów próbek. Brak regresji syntetycznych.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/physics/test_b079_grip.py (po dodaniu przypadków).
