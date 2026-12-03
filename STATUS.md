@@ -1878,3 +1878,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano `artifacts/codex-backlog-r7-s25/WYNIKI.md` oraz 7 plików dowodowych we wspólnym katalogu zadania, z potwierdzeniem SHA-256 wszystkich kopii. GIS 77/77, paker 36/36, .NET 144/144. Kafle do odświeżenia po rundzie 7: brak.
 - Następny krok lidera po publikacji #12. `git diff dd68625e4..codex-backlog-r7-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Odbiór Windows i VQA High clear/overcast opisano w WYNIKI.md.
+
+## codex-backlog-r8-s25 · rozpoznanie
+
+- Baza `0d7d0e871`, 173 pozycje po rundzie 7. Sprawdzono reguły, ADR streamingu, grafiki i sterowania, HANDOVER oraz raporty m.in. polskich nazw klawiszy, lusterek i nocnego B-087. D101 odracza ruch AI do czasu odbioru ciężarówki.
+- Następny krok. `rg -n 'Rebase|HiddenFor|LateUpdate|FixedUpdate|OnDeviceChange' game/Assets/_Project` i sprawdzenie nowych luk w ścieżkach wykonania oraz istniejących testach.
+
+## codex-backlog-r8-s25 · kolejka i bramki
+
+- Dodano B-174–B-193 i TOP-20 z kryteriami offline. GIS 77/77, .NET nawigacji 144/144, próba harmonogramu 6/6. Blender 4.2.16 sprawdził trzy eksporty kabiny. Obejrzano archiwalne pary High clear, overcast i noc z odbioru `codex-mirror-night-s25`.
+- Następny krok. `git diff --check 0d7d0e871` oraz kontrola kolejki, wierszy i raportu w `artifacts/codex-backlog-r8-s25/`.
+
+## codex-backlog-r8-s25 · przekazanie
+
+- Backlog 173 → 193, wcześniejsze wiersze identyczne 173/173. Próba źródłowego `WiperDrive` potwierdza zależność fazy Fast od kroków. Po 12 s fazy 0,78125 i 0,859375 przy 13 parkowaniach w obu próbach. Raport i dowody w `artifacts/codex-backlog-r8-s25/`. Kafle do odświeżenia po audycie: brak.
+- Następny krok lidera po publikacji #12. `git diff 0d7d0e871..codex-backlog-r8-s25 -- docs/owner/BACKLOG-S21.md STATUS.md`. Plan odbioru Win64 i VQA High clear/overcast w `WYNIKI.md`.
