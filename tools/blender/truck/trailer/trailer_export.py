@@ -783,34 +783,55 @@ def collision(master, coll):
 
 
 def simplify_low_discs(pieces):
-    """Keep the punched walls and their baked UVs while collapsing the sheet around them."""
-    names = []
-    for disc in pieces:
-        if not disc.name.startswith("wheel_") or not disc.name.endswith("_disc__L2"):
+    """Build the Low disc once from the same left-wheel master used for baking."""
+    discs = [o for o in pieces if o.name.startswith("wheel_") and o.name.endswith("_disc__L2")]
+    master = next(o for o in discs if uv_master(o))
+    before = tris_of(master)
+    # The inboard sheet is behind the rim barrel, hub and axle. Spend its triangles on the visible
+    # pressed face and the punched walls. Keep all existing Atlas charts as simplification boundaries.
+    bm = bmesh.new()
+    bm.from_mesh(master.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.x > 0.4], context="FACES")
+    bm.to_mesh(master.data)
+    bm.free()
+    planar = master.modifiers.new("Simplify presswork", "DECIMATE")
+    planar.decimate_type = "DISSOLVE"
+    planar.angle_limit = math.radians(40)
+    planar.delimit = {"UV"}
+    A.apply_modifiers([master])
+
+    radius_squared = (T.HAND_HOLE_RADIUS + 1e-5) ** 2  # Boolean intersection tolerance in metres.
+    walls, sheet = [], []
+    for vertex in master.data.vertices:
+        y, z = vertex.co.y - master["axle_y"], vertex.co.z - T.WC
+        on_hole = any((y - dy) ** 2 + (z - dz) ** 2 <= radius_squared for dy, dz in T.HAND_HOLES)
+        (walls if on_hole else sheet).append(vertex.index)
+    group = master.vertex_groups.new(name="hand_hole_walls")
+    group.add(walls, 0.0, "REPLACE")
+    group.add(sheet, 1.0, "REPLACE")
+    modifier = master.modifiers.new("Protect hand holes", "DECIMATE")
+    modifier.ratio = min(1.0, 320 / tris_of(master))
+    modifier.use_collapse_triangulate = True
+    modifier.vertex_group = group.name
+    modifier.vertex_group_factor = 1.0
+    A.apply_modifiers([master])
+    group = master.vertex_groups.get("hand_hole_walls")
+    if group is not None:
+        master.vertex_groups.remove(group)
+    master.data.set_sharp_from_angle(angle=math.radians(42))
+    print(f"  {master.name}: {before} -> {tris_of(master)} tris, copied to all six wheels")
+
+    for disc in discs:
+        if disc == master:
             continue
-        names.append(disc.name)
-        radius_squared = (T.HAND_HOLE_RADIUS + 1e-5) ** 2  # Boolean intersection tolerance in metres.
-        walls, sheet = [], []
-        for vertex in disc.data.vertices:
-            y, z = vertex.co.y - disc["axle_y"], vertex.co.z - T.WC
-            on_hole = any((y - dy) ** 2 + (z - dz) ** 2 <= radius_squared for dy, dz in T.HAND_HOLES)
-            (walls if on_hole else sheet).append(vertex.index)
-        group = disc.vertex_groups.new(name="hand_hole_walls")
-        group.add(walls, 0.0, "REPLACE")
-        group.add(sheet, 1.0, "REPLACE")
-        modifier = disc.modifiers.new("Protect hand holes", "DECIMATE")
-        modifier.ratio = 0.25  # The wall constraint sets the actual per-disc floor.
-        modifier.use_collapse_triangulate = True
-        modifier.vertex_group = group.name
-        modifier.vertex_group_factor = 1.0
-        before = tris_of(disc)
-        A.apply_modifiers([disc])
-        group = disc.vertex_groups.get("hand_hole_walls")
-        if group is not None:
-            disc.vertex_groups.remove(group)
-        disc.data.set_sharp_from_angle(angle=math.radians(42))
-        print(f"  {disc.name}: {before} -> {tris_of(disc)} tris, hand-hole walls protected")
-    return tuple(names)
+        old = disc.data
+        disc.data = master.data.copy()
+        disc.data.transform(Matrix.Translation(V((0, disc["axle_y"] - master["axle_y"], 0))))
+        if disc["part"].endswith("R"):
+            disc.data.transform(Matrix.Scale(-1.0, 4, V((1, 0, 0))))
+            disc.data.flip_normals()
+        bpy.data.meshes.remove(old)
+    return tuple(disc.name for disc in discs)
 
 
 def export_lod(lod, master, a, manifest, coll):

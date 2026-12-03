@@ -1794,3 +1794,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Ponowny eksport LOD0 i LOD1 dał identyczne dane siatek, slotów i UV (19/19 oraz 16/16). Blender unieważnił uchwyt grupy przy podmianie danych siatki LOD2; usuwanie korzysta teraz z grupy aktualnej siatki.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b066b-discs-s25/export-probe.py -- --no-renders --out D:/kamion-wt/codex-b066b-discs-s25/artifacts/codex-b066b-discs-s25/candidate`.
+
+- Pierwszy wariant dał 56/60 otworów, ale przekroczył budżet (9279/8000). Drugi wariant upraszcza niewidoczną tylną blachę, zachowuje wykusz i otwory na przedniej stronie oraz powiela geometrię i UV z lewego koła wzorcowego.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b066b-discs-s25/export-probe.py -- --no-renders --out D:/kamion-wt/codex-b066b-discs-s25/artifacts/codex-b066b-discs-s25/candidate`.

@@ -47,7 +47,7 @@ def wheel_disc_rules(wheel, errors, notes):
 
     offsets = [(0.0, 0.0)]
     for angle in (math.tau * i / 12 for i in range(12)):
-        radius = HAND_HOLE_RADIUS * 0.77  # Inside the decagonal punch, with room for tessellation.
+        radius = HAND_HOLE_RADIUS * 0.62  # Inside the simplified punch, with room for tessellation.
         offsets.append((radius * math.cos(angle), radius * math.sin(angle)))
     occluded = [i + 1 for i, (y, z) in enumerate(HAND_HOLES)
                 if any(blocked(y + dy, z + dz) for dy, dz in offsets)]
