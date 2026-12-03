@@ -1780,3 +1780,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests` i osobno cztery bramki GIS.
 - Krok 4. Pytest audio 114/114, GIS 77/77. Dwa eksporty dały zgodne SHA-256 wszystkich 5 plików. Odczytano oba WAV-y PCM16 48 kHz mono po 14 s. Bloby trzech nagrań zgodne z 81ab77881 i lokalnymi WAV.
 - Następny krok: `Get-Content artifacts/codex-b097b-loop-s25/WYNIKI.md` po zapisaniu raportu, potem porównać kopie artefaktów w katalogu przekazania.
+- Krok 5. Raport WYNIKI.md i 11 dowodów zapisano w worktree i w katalogu przekazania. Kopie mają zgodne SHA-256. Kafle do redo: brak. Odbiór Win64 i decyzja OD-043 zostają po #12.
+- Następny krok dla lidera po fali 20: `git merge --no-ff codex-b097b-loop-s25`, następnie odsłuch Win64 zgodnie z WYNIKI.md.
