@@ -1843,3 +1843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG przed i po. Poprawna próbka z niedostępnymi licznikami nadal ma 666 klatek po rozgrzewce, p50/p95/p99 po 15 ms oraz `INCOMPLETE` z kodem 0. Dowody i raport są w `artifacts/codex-b148-s25/`. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b148-s25`. Kontrolny pomiar High/60 na playerze Windows opisano w WYNIKI.md.
+
+## codex-b147-s25 · audyt i próba regresji
+
+- Kod, HANDOVER.md i raporty potwierdziły brak B-147 w bazie. ADR 0264 opisuje migrację przy odczycie, a bieżąca tabela nazw jest pusta. Próba wstrzykuje syntetyczną parę nazw oraz identyfikator wiązania.
+- Następny krok. `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~InputBindingMigrationTests`.
