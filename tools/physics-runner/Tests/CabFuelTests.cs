@@ -61,6 +61,7 @@ namespace PhysicsRunner.Tests
 
             output.WriteLine(FormattableString.Invariant(
                 $"B142,{scenario},{steps * dt:F2},{speed:F2},{gear},{throttle:F2},{brakeLever},{initialRpm:F3},{model.Engine.LastLoad:F6},{model.Engine.EngineBrakeTorque:F3},{source.TripFuelLitres:F9},{source.FuelLitres:F9},{source.ScrFluidLitres:F9},{display.TripKm:F6},{display.OdometerKm:F6},{display.AvgConsumption:F6},{display.RangeKm:F6}"));
+            Assert.Equal(expectedCut, model.Engine.FuelCutActive);
             if (brakeLever != 0) Assert.True(model.Engine.EngineBrakeTorque > 0);
             if (expectedCut) Assert.Equal(0, model.Engine.LastLoad);
             if (throttle > 0) Assert.True(expectedLitres > FuelFlowModel.IdleLitresPerHour / 60);
@@ -74,6 +75,33 @@ namespace PhysicsRunner.Tests
                 Assert.True(float.IsNaN(display.AvgConsumption));
             else
                 Assert.Equal((float)(expectedLitres / display.TripKm * 100), display.AvgConsumption, 5);
+        }
+
+        [Fact]
+        public void EngineFuelCut_ReleasesNearIdleAndWhenFuellingResumes()
+        {
+            const double dt = 0.01;
+            var engine = ScenarioRunner.Defs.CreateModel("tractor_4x2_generic", new SolverSettings()).Engine;
+            engine.Omega = (engine.Def.idleRpm + 101) * MathUtil.RpmToRadS;
+            engine.ComputeTorque(0, 0, dt);
+            Assert.True(engine.FuelCutActive);
+
+            engine.Omega = (engine.Def.idleRpm + 99) * MathUtil.RpmToRadS;
+            engine.ComputeTorque(0, 0, dt);
+            Assert.False(engine.FuelCutActive);
+
+            engine.Omega = 1400 * MathUtil.RpmToRadS;
+            engine.UpdateEngineBrake(1, dt);
+            engine.ComputeTorque(0, 0, dt);
+            Assert.True(engine.FuelCutActive);
+            engine.ComputeTorque(0, 1500 * MathUtil.RpmToRadS, dt);
+            Assert.True(engine.LastLoad > 0);
+            Assert.False(engine.FuelCutActive);
+
+            engine.ComputeTorque(0, 0, dt);
+            engine.Stalled = true;
+            engine.ComputeTorque(0, 0, dt);
+            Assert.False(engine.FuelCutActive);
         }
     }
 }

@@ -1848,3 +1848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt kodu, HANDOVER i raportów nie wykazał wdrożenia B-142. Próba .NET uruchamia solver i źródło wyświetlacza kabiny. Na tych samych wejściach jałowy i napęd przeszły, a hamowanie silnikiem oraz wybieg zużyły po 0,040000000 l przez 60 s przy zerowej dawce.
 - Następny krok po podłączeniu stanu odcięcia z silnika. `dotnet test -c Release tools/physics-runner/Tests --filter FullyQualifiedName~CabFuelTests --logger 'console;verbosity=detailed'`.
+
+## codex-b142-s25 · odcięcie w liczniku kabiny
+
+- Licznik integruje 0 l po sygnale odcięcia z solvera. Wybiegi poza strefą jałową używają marginesu 100 obr/min (WORKING_VALUE). Próba .NET 5/5, w tym ponowne podanie dawki przy synchronizacji i granica strefy jałowej.
+- Następny krok. `dotnet test -c Release tools/physics-runner/PhysicsRunner.sln` i cztery testy GIS przez `wgpy.cmd`.
