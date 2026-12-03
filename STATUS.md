@@ -1556,3 +1556,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b061-wallgates-s25/offline_qa.py after`.
 - Odbiór offline: obejrzano elewacje testowe i halę przed/po, `ortho_tile` oraz pięć zbliżeń dróg. W czterech bramkach budżetowych 76/76, razem 100 zaliczonych i 1 pominięty. Raport i PNG w `artifacts/codex-b061-wallgates-s25/` w worktree i w katalogu nadrzędnym.
 - Następny krok dla lidera: `git show 6280cade2`, następnie wspólne redo `bialystok-dojlidy` i High clear/overcast na `photo-P11-094` według `WYNIKI.md`.
+
+## B-089 — horyzont i widzialność
+
+- Audyt: ADR 0199 zamyka koralowy pas zmierzchu, a 0332 usuwa szary pas chmur Clear. W bieżących presetach nadal jest 20 km Clear oraz 8 km i przyziemny welon Overcast.
+- Następny krok: `uv run --no-project python artifacts/codex-b089-sky-s25/qa.py` — porównać presety w tych samych kadrach offline oraz zmierzyć kontrast wzorców.
