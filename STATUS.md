@@ -1818,3 +1818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-129 pozostaje otwarte w README i M52-020 oraz M52-116. Generator P-13 używa podstawy 0,50 m, odstępu 0,25 m i wysokości 0,70 m. Wiersz backlogu nie wskazuje ADR-u.
 - Następny krok. `curl.exe -A "KamionResearch/1.0" -fL https://eli.gov.pl/api/acts/DU/2019/2311/text/I/D20192311-c2.pdf -o artifacts/codex-b129-s25/D20192311-c2.pdf` po utworzeniu katalogu, następnie oględziny rysunku i obu kadrów KartaView.
+
+## codex-b129-s25 · errata M52
+
+- Obejrzano render s. 572 oraz dwa kadry KartaView i widok od strony ronda (Rakoon, CC0). M52-020 odróżnia podpis 0,2625 m²/mb od pola modułu 0,2333 m²/mb. M52-116 opisuje czerwony pas za barierą, wskazuje gzyms jako interpretację wspartą zdjęciem z ronda i oznacza przypisanie jako UNVERIFIED.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz porównanie schematu manifestu i PNG.
