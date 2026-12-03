@@ -4,7 +4,7 @@ Automatycznie generowany przez `tools/docs/adr_index.py` — nie edytuj ręcznie
 Uruchom `uv run --no-project python tools/docs/adr_index.py` z katalogu głównego repo.
 Opcja `--check` sprawdza aktualność indeksu i wyświetla audyt.
 
-Liczba dokumentów ADR: **331**. Zakres numerów: **0001–0356**. Szkice bez numeru: **1**.
+Liczba dokumentów ADR: **347**. Zakres numerów: **0001–0359**. Szkice bez numeru: **14**.
 Brakujące numery w zakresie: **30**. Powtórzone numery: **0311, 0317, 0318**.
 Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 
@@ -93,7 +93,7 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | 0097 | Zabudowa r5 — dachy wielopołaciowe z koszami, jeden typ balustrady na budynek, zacieki pod parapetami, balkony na obu stronach, paleta domów wg sąsiadów | przyjęty (scalony do main 2026-11-11, `7c094c3f6`; status zaktualizowany 2026-11-16); pierwotnie: propozycja (world-builder, gałąź `buildings-r5`, z main `0e73211a`), 2026-11-11. Kontynuacja ADR 0094; odpowiedź | 2026-11-11 | [0097-buildings-r5.md](0097-buildings-r5.md) |
 | 0098 | 0098 — światło i post-process r12 | przyjęty (scalony do main 2026-11-11, `bfdde95f5`; status zaktualizowany 2026-11-16); pierwotnie: wdrożone w `gpt-light-r12`, niezależny przegląd PASS; bez merge na main. | 2026-11-11 | [0098-light-post-r12.md](0098-light-post-r12.md) |
 | 0099 | road wear contracts and bounded streetscape decals | ⚠ brak statusu | 2026-11-11 | [0099-road-surface-wear.md](0099-road-surface-wear.md) |
-| 0100 | Węzły r3 — P-21 jako analityczne czworokąty, nawierzchnie autorskie, oznakowanie Putry N / MA-010 / rozdział wsch. | przyjęty (world-builder, junctions-r3), 2026-11-11. Wynika z `docs/reports/visual/REVIEW-2026-11-11-s10-0095.md` | 2026-11-11 | [0100-junctions-r3.md](0100-junctions-r3.md) |
+| 0100 | Węzły r3 — P-21 jako analityczne czworokąty, nawierzchnie autorskie, oznakowanie Putry N / MA-010 / rozdział wsch. | przyjęty (world-builder, junctions-r3), 2026-11-11. Wynika z `docs/reports/visual/REVIEW-2026-11-11-s10-0095.md` | 2026-12-03 | [0100-junctions-r3.md](0100-junctions-r3.md) |
 | 0101 | Kalibracja pigmentów r2 po kontrakcie `_Tint` (0086) — metoda stosunkowa na ≥ 2 kamerach | przyjęty (scalony do main 2026-11-11, `4c63f4c4c`; status zaktualizowany 2026-11-16); pierwotnie: zaimplementowane na gałęzi `tint-r2` (rendering-perf), 2026-11-11. Do recenzji visual-critic. Kontrakt ADR 0086 | 2026-11-11 | [0101-tint-calibration-r2.md](0101-tint-calibration-r2.md) |
 | 0102 | Meble uliczne r1, wynik rundy 2 | przyjęty (scalony do main 2026-11-11, `85e19ebf8`; status zaktualizowany 2026-11-16); pierwotnie: gotowe do recenzji i integracji przez lidera. Data: 2026-11-11. | 2026-11-11 | [0102-street-furniture-r1.md](0102-street-furniture-r1.md) |
 | 0103 | georeferenced photo \| render evidence for gate 3 | tooling and 160 comparison sheets delivered; **gate 3 NOT accepted**. | 2026-11-11 | [0103-gate3-side-by-side.md](0103-gate3-side-by-side.md) |
@@ -340,7 +340,20 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | 0354 | Daleki plan jako pierścień za wczytanymi kaflami (przycinanie na piksel, własność najbliższego kafla) | Proposed, 2026-11-26 (agent horizon-ring-s24). Numer do potwierdzenia przez lidera (równoległe ADR). | 2026-11-26 | [0354-daleki-plan-pierscien-za-wczytanymi-kaflami.md](0354-daleki-plan-pierscien-za-wczytanymi-kaflami.md) |
 | 0355 | Wycieraczki i pisk hamulca serwisowego | proposed (codex-audio-wipers-s24, 2026-11-27). | 2026-11-27 | [0355-wycieraczki-i-pisk-hamulca-serwisowego.md](0355-wycieraczki-i-pisk-hamulca-serwisowego.md) |
 | 0356 | Źródła danych mapy KNAV | do odbioru przez lidera, 2026-11-29. Zakres R-P1-1 dla KNAV. Powiązane ADR 0003, 0076, 0230, 0271 i 0274. | 2026-11-29 | [0356-knav-zrodla-osm-bdot10k.md](0356-knav-zrodla-osm-bdot10k.md) |
-| DRAFT | Most belkowy DW678 przez Narew w Bokinach | Propozycja do fali 20 (gałąź `codex-hero-narew-dw678-s25`) | 2026-12-01 | [DRAFT-most-dw678-bokiny.md](DRAFT-most-dw678-bokiny.md) |
-| DRAFT | Przeprawa DK65 i kratownice kolejowe w Osowcu | Propozycja do fali 21 (gałąź `codex-hero-biebrza-s25`) | 2026-12-01 | [DRAFT-most-dk65-biebrza-osowiec.md](DRAFT-most-dk65-biebrza-osowiec.md) |
+| 0357 | S19 po otwarciu i dojazd DK65 do Krynic | ⚠ brak statusu | — | [0357-etap7-otwarcie-s19.md](0357-etap7-otwarcie-s19.md) |
+| 0358 | Skrajnia projektowa i dostęp HGV w grafie | ⚠ brak statusu | — | [0358-skrajnia-i-dostep-hgv.md](0358-skrajnia-i-dostep-hgv.md) |
+| 0359 | dopasowanie terenu do przyziemi regionu C | proponowany, 2026-12-03. B-035, runda 2. Powiązane ADR 0012, 0185, 0196, 0238 i 0242. | 2026-12-03 | [0359-przyziemia-regionu-c.md](0359-przyziemia-regionu-c.md) |
+| DRAFT | DRAFT B-018 — Świerk ogrodowy z konarami | propozycja, 2026-12-02. Numer po odbiorze lidera. Powiązane ADR 0124, 0132, 0163, 0170, 0187, 0308. | 2026-12-02 | [DRAFT-b018-swierk-ogrodowy.md](DRAFT-b018-swierk-ogrodowy.md) |
+| DRAFT | B-037 — Równoległe parkowanie z osi drogi i sylwetki LOD2 | ⚠ brak statusu | — | [DRAFT-b037-parkowanie-przykraweznikowe.md](DRAFT-b037-parkowanie-przykraweznikowe.md) |
+| DRAFT | ADR draft — Oznakowanie zamknięć krawędzi świata (B-038) | propozycja po odbiorze offline, do sprawdzenia w Win64 High po przebudowie #12. Powiązane ADR 0082, 0141, 0169 i 0353. | — | [DRAFT-b038-oznakowanie-zamkniec.md](DRAFT-b038-oznakowanie-zamkniec.md) |
+| DRAFT | B-043 — Zachodni szczyt Kuronia 3 | ⚠ brak statusu | — | [DRAFT-b043-szczyt-kuronia3.md](DRAFT-b043-szczyt-kuronia3.md) |
+| DRAFT | B-044 — Cokół, attyka i południowy łącznik hali przy Kuronia | propozycja do odbioru po eksporcie Dojlid. Źródła projektu to recenzje s19-0179, s20-0185 i s20-0196 oraz ADR 0185 i 0242. | 2023-09-03 | [DRAFT-b044-hala-przy-kuronia.md](DRAFT-b044-hala-przy-kuronia.md) |
+| DRAFT | B-047 — Ogrodzenie i wjazd Kuronia 3 | propozycja do odbioru po eksporcie Dojlid. | — | [DRAFT-b047-ogrodzenie-i-wjazd-kuronia3.md](DRAFT-b047-ogrodzenie-i-wjazd-kuronia3.md) |
+| DRAFT | B-055 — wspólny styk pasa 09R/27L i łąki Krywlany | propozycja do integracji po fali 20. Kontrola offline wykonana. Odbiór High w Unity po odtworzeniu obu kafli. | — | [DRAFT-b055-krywlany-pas.md](DRAFT-b055-krywlany-pas.md) |
+| DRAFT | B-057 · Obróbka i dojście do bram hali przy Kuronia | ⚠ brak statusu | 2023-09-03 | [DRAFT-b057-obrobka-i-podjazd-bram.md](DRAFT-b057-obrobka-i-podjazd-bram.md) |
 | DRAFT | ADR DRAFT (numer nada lider) — D84: pełny model kabiny w każdej scenie jazdy na PC, plastik deski bez skanu skóry | propozycja (gałąź `cabin-pc-s23`), 2026-11-16. Rendery ocenia `visual-critic` — nie autor. | 2026-11-16 | [DRAFT-d84-kabina-pc-jedna-sciezka-instalacji.md](DRAFT-d84-kabina-pc-jedna-sciezka-instalacji.md) |
-| DRAFT | Monaster i most DW676 w Supraślu | Propozycja do fali 22 (gałąź `codex-hero-suprasl-s25`) | 2026-12-01 | [DRAFT-hero-dw676-suprasl.md](DRAFT-hero-dw676-suprasl.md) |
+| DRAFT | ADR (projekt) — oferty przewozu na drogach etapu 1 | ⚠ brak statusu | — | [DRAFT-etap1-zlecenia.md](DRAFT-etap1-zlecenia.md) |
+| DRAFT | ADR roboczy — dominanta Suchowoli z obwodowej DK8 | propozycja do integracji fali 24. Powiązane ADR 0070, 0203, 0221 i 0320. | — | [DRAFT-hero-dw670-suchowola.md](DRAFT-hero-dw670-suchowola.md) |
+| DRAFT | ADR roboczy — hero assety Supraśla na DW676 | ⚠ brak statusu | — | [DRAFT-hero-dw676-suprasl.md](DRAFT-hero-dw676-suprasl.md) |
+| DRAFT | ADR DRAFT — przeprawa DK65 i kratownice kolejowe w Osowcu | ⚠ brak statusu | — | [DRAFT-most-dk65-biebrza-osowiec.md](DRAFT-most-dk65-biebrza-osowiec.md) |
+| DRAFT | ADR DRAFT — most belkowy DW678 przez Narew w Bokinach | propozycja do fali 20, gałąź `codex-hero-narew-dw678-s25`. Powiązane ADR 0067, 0317, 0320 i 0330. | — | [DRAFT-most-dw678-bokiny.md](DRAFT-most-dw678-bokiny.md) |
