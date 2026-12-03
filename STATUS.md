@@ -1565,3 +1565,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pierwsza kompilacja StandaloneWindows64 skompilowała skrypty playera, po czym etap scen zatrzymał brak prefabrykatu TRAKT. FBX kabiny jest lokalnie. Usunięto też ostrzeżenie API o przestarzałym RaycastHit.colliderInstanceID.
 - Następny krok: pwsh artifacts/codex-b077b-contact-s25/qa.ps1 -Platform Player
+
+- Wygenerowano lokalny prefab TRAKT. Build StandaloneWindows64 i przebieg WindowsPlayer: 24/24 PASS, w tym 27 cm (Δv 0,210 m/s), złożenie i lądowanie. Próba rampy jest dostępna w Edytorze (PlayMode 25/25).
+- Następny krok: dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --out artifacts/codex-b077b-contact-s25/runner
