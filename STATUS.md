@@ -1589,3 +1589,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: rabaty Bieżeństwa (w tym EC1) mają już profil krzewów z `agy-berberis-p1-s25` i skorygowany materiał z `877103cb3`. Putry nadal używa `bridge_soffit` bez `ground_bounce`. ADR 0144 stosuje odbicie od gruntu na wiadukcie Bieżeństwa.
 - Następny krok: `rg -n 'bridge_soffit|ground_bounce' tools/worldgen game/Assets/_Project/World/Import/RegionImporter.cs` i wdrożyć odbicie tylko na spodzie przy Putry.
+
+- Wdrożenie: autorski wybór `bridge_soffit_putry` w danych Putry. Istniejący beton dostaje odbicie od gruntu z ADR 0144. Regresja porównuje każdą siatkę przed i po oraz sprawdza odziedziczone parametry materiału.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_viaduct_underdeck.py tests/gis/test_b022_signs.py tests/gis/test_putry_b021.py tests/gis/test_streetscape_r6.py`.
