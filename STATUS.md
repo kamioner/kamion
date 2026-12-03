@@ -1689,3 +1689,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Po scaleniu: xUnit 336/340, odtworzono cztery bramki znane z B-078. CSV i logi w artifacts/codex-truck-merge-s25/before.
 - Następny krok: `dotnet build -c Release tools/physics-runner/Runner`, następnie trzy scenariusze launch dla obu mas.
+
+- Rozdzielono cel obrotów ruszania od ograniczenia momentu ASR. Prognoza niskiego skip-shiftu na podjeździe używa prędkości drogowej i odcinka z otwartym sprzęgłem. TRAKT ma osobne tłumienie pochylenia kabiny.
+- Następny krok: `dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --only launch_6pct_uphill_comb@laden40 --update-golden --out artifacts/codex-truck-merge-s25/golden`.

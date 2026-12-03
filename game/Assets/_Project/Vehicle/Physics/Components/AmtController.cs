@@ -49,7 +49,8 @@ namespace Game.Vehicle.Physics
         /// <summary>Set by the vehicle each step: the driver requests endurance braking (engine brake).</summary>
         public bool EngineBrakeRequest;
         /// <summary>
-        /// Driver accelerator position for the shift schedule (before the ASR torque cut); &lt; 0 = use the throttle input.
+        /// Accelerator demand for the shift schedule and launch speed target (before the ASR torque cut);
+        /// &lt; 0 = use the throttle input.
         /// ADR 0201b: ASR cuts the engine torque, not the driver's demand; reading the ASR-reduced torque request as a lifted
         /// pedal moved the up-shift line down (light-throttle schedule) during an ASR-limited launch.
         /// </summary>
@@ -234,7 +235,10 @@ namespace Game.Vehicle.Physics
                     double needF = massKg * 9.81 * (Math.Max(gradeSin, 0) + 0.008);
                     double haveF = Tractive(engine, Math.Max(1, Math.Abs(Gear)), Def.launchRpmFull * MathUtil.RpmToRadS, 1.0, wheelRadius, finalDriveEfficiency);
                     double loadFrac = haveF > 0 ? MathUtil.Clamp01(needF / haveF) : 0;
-                    double launchOmega = (MathUtil.Lerp(Def.launchRpmLight, Def.launchRpmFull, throttle) + Def.launchRpmLoadBonus * loadFrac * throttle) * MathUtil.RpmToRadS;
+                    // ASR limits available torque. Dropping the launch speed target at the same time lets
+                    // the clutch lock near idle while the driver still needs torque to pull away.
+                    double launchPedal = ShiftSchedulePedal >= 0 ? MathUtil.Clamp01(ShiftSchedulePedal) : throttle;
+                    double launchOmega = (MathUtil.Lerp(Def.launchRpmLight, Def.launchRpmFull, launchPedal) + Def.launchRpmLoadBonus * loadFrac * launchPedal) * MathUtil.RpmToRadS;
                     double slip = engOmega - Math.Abs(TotalRatio) * Math.Abs(drivelineOmega);
                     if (throttle < 0.02 && Math.Abs(vehicleSpeed) < 2.0)
                     {
@@ -392,7 +396,18 @@ namespace Game.Vehicle.Physics
                         double fSkip = Tractive(engine, Gear + k, after * MathUtil.RpmToRadS, throttle, wheelRadius, fdEff);
                         lightSkip = (fSkip - resistance) / Math.Max(massKg, 1) >= Def.skipShiftMinAccel * throttle;
                     }
-                    if (after < minAfter && !lightSkip && !(k == 1 && (overRev || ebOverRev))) continue;
+                    bool lowGearSkip = false;
+                    if (k == 2 && Gear <= Def.maxLaunchGear && overRev && gradeSin > Def.gradeDownshiftThreshold
+                        && after < minAfter && !lightSkip && Def.skipShiftMinRpmAfter > 0)
+                    {
+                        // Near the governor on a climb, test whether a skip from a launch gear can reach
+                        // the torque band. Predict from road speed over the open-clutch portion only.
+                        double coastTime = Def.shiftNeutralTime * 0.5 + Def.shiftSyncTime + _syncExtraEst;
+                        double coastSpeed = Math.Max(0, speed - Math.Max(0, resistance) / Math.Max(massKg, 1) * coastTime);
+                        after = coastSpeed / wheelRadius * GearRatio(Gear + k) * _finalDrive * MathUtil.RadSToRpm;
+                        lowGearSkip = after >= Def.skipShiftMinRpmAfter;
+                    }
+                    if (after < minAfter && !lightSkip && !lowGearSkip && !(k == 1 && (overRev || ebOverRev))) continue;
                     if (!ebMode && throttle > 0.3)
                     {
                         // Mass/grade awareness: the truck must still accelerate in the new gear.
@@ -435,7 +450,12 @@ namespace Game.Vehicle.Physics
                 (Tractive(engine, Gear, rpm * MathUtil.RpmToRadS, throttle, wheelRadius, fdEff) - resistance) / Math.Max(massKg, 1)
                 >= Def.minAccelAfterUpshift * throttle;
             double rpmDown = ebMode ? rpm : rpm + Math.Max(0, _rpmRate) * totalShift;
-            bool lugging = rpmDown < downRpm - 150;
+            // Give the low gears time to pull through the grade bonus after a skip.
+            // A falling engine speed or insufficient tractive force still triggers the normal guard.
+            double luggingRpm = pulling && Gear <= Def.maxLaunchGear + Def.maxSkip && _rpmRate >= 0
+                ? Math.Min(downRpm, Def.downshiftRpmFull)
+                : downRpm;
+            bool lugging = rpmDown < luggingRpm - 150;
             if (rpm < downRpm && (lugging || (!pulling && _sinceUpshift > Def.shiftCooldown)))
             {
                 double ceiling = ebMode ? Def.engineBrakeUpshiftRpm - 100 : MathUtil.Lerp(Def.upshiftRpmLight, Def.upshiftRpmFull, throttle) - 100;

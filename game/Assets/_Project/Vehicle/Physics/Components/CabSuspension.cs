@@ -58,6 +58,7 @@ namespace Game.Vehicle.Physics
         void Integrate(double fLong, double fLat, double fVertDev, double alphaPitchChassis, double alphaRollChassis, double dt)
         {
             double z = _def.dampingRatio;
+            double pitchDamping = _def.pitchDampingRatio >= 0 ? _def.pitchDampingRatio : z;
             double g = _def.accelGain;
             int n = 2;
             double h = dt / n;
@@ -66,7 +67,7 @@ namespace Game.Vehicle.Physics
                 // Pitch: braking (negative fLong) pitches the cab nose down (positive). Chassis pitch acceleration
                 // about +X (nose down in this frame) is followed by the mounts, so the cab lags it.
                 double kp = Stop(Pitch, _maxPitch);
-                double pAcc = -fLong * g - 2 * z * _wp * PitchRate - _wp * _wp * kp * Pitch - alphaPitchChassis;
+                double pAcc = -fLong * g - 2 * pitchDamping * _wp * PitchRate - _wp * _wp * kp * Pitch - alphaPitchChassis;
                 PitchRate += pAcc * h; Pitch += PitchRate * h;
                 // Roll: acceleration to the right rolls the cab left side down (outwards).
                 double kr = Stop(Roll, _maxRoll);
