@@ -1521,3 +1521,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest obu gałęzi, dodatkowe regresje elewacji/kamer, B-035, B-047 i cztery bramki budżetowe: 155 zaliczonych, 1 pominięty (brak lokalnej wygenerowanej mapy parapet_runoff).
 - Następny krok: blender -b --factory-startup --threads 12 --python-exit-code 1 --python artifacts/codex-dojlidy-merge-s25/rosti/render.py
+
+- Obejrzano 7 plansz Blender High/LOD0 clear i overcast, detale oraz LOD1 K3. Niezależny przegląd: PASS offline; P2 w URP do odbioru to ciemniejsza szyba LOD1 i subtelne fugi hali pod chmurami.
+- Następny krok dla lidera: git merge --no-ff codex-dojlidy-merge-s25. Potem na swoim checkoutcie odtworzyć Dojlidy i odebrać kamery w Unity High zgodnie z raportem WYNIKI.md.
