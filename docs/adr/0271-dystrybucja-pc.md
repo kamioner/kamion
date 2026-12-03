@@ -78,6 +78,10 @@ Burst do `artifacts/win/symbols/` — zrobione w ADR 0276.
 - Walidacja: `uv run --no-project --with pytest pytest tests/dist -q` → 20 passed (6 nowych testów launcherów i
   rozwijania regionów, sztuczny folder buildu). Prawdziwego buildu Windows nie pakowano (brak w chmurze).
 
+## Kolizje ścieżek ZIP (B-173)
+
+Zapis i `--dry-run` odrzucają kolizję plików buildu, dodatków pakera i generowanej listy sum. Porównanie całych ścieżek pomija wielkość liter oraz końcowe spacje i kropki w segmentach. Plik blokuje również użycie tej samej ścieżki jako katalogu. Kod 2 i komunikat wskazują skonfliktowane wpisy przed zapisem paczki. Manifest i lista sum opisują te same wpisy danych ZIP. Wewnętrzny `SHA256SUMS.txt` jest metadanymi archiwum i nie zawiera własnej sumy.
+
 ## Otwarte
 - R-P0-2 (właściciel) — bloker publicznego wydania; R-P1-3/4/5 (Unity pakiety, ElevenLabs SFX, Fab EULA) przed sprzedażą.
 - Limit rozmiaru pliku na itch.io (liczba `UNVERIFIED`), stawka Valve, warunki GOG/Epic — `UNVERIFIED`.

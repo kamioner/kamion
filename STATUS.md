@@ -1888,3 +1888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Na kodzie bazowym 14/14 kolizji zwróciło 0 zamiast oczekiwanej odmowy. `zipfile` zgłosił powtórzenia README, listy sum i skryptu logów. Kontrola poprawnej paczki przeszła (1/1). Log w `artifacts/codex-b173-s25/pytest-przed.txt`.
 - Następny krok. Sprawdzić ścieżki wejścia, dodatków i listy sum przed zapisem, potem powtórzyć `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k b173`.
+
+## codex-b173-s25 · walidacja ścieżek ZIP
+
+- CLI odrzuca zbieżne ścieżki kodem 2 przed utworzeniem paczki, również w `--dry-run`. Wspólna kontrola obejmuje pliki buildu, dodatki i wewnętrzną listę sum oraz konflikt pliku z katalogiem. Odbiór B-173: 17/17 prób. Uzupełniono ADR 0271 i oba wiersze backlogu.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

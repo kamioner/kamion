@@ -170,6 +170,16 @@ def test_b173_payload_paths_match_across_outputs(tmp_path):
     assert sorted(sums) == sorted(f"{digest}  {name}" for name, digest in payload.items())
 
 
+@pytest.mark.parametrize("name", ["README.txt.", "README.txt "])
+def test_b173_writer_rejects_windows_alias_before_opening_zip(tmp_path, name):
+    plan = pw.plan_package(make_build(tmp_path))
+    plan.files.append(Path(name))
+    out = tmp_path / "dist"
+    with pytest.raises(pw.PackageError, match="conflicting ZIP paths"):
+        pw.write_package(plan, out, pw.extras(plan))
+    assert not out.exists()
+
+
 def test_reproducible(tmp_path):
     b = make_build(tmp_path)
     a, c = tmp_path / "a", tmp_path / "c"

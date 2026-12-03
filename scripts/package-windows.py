@@ -62,6 +62,7 @@ DATA_DIR = "Kamion_Data"           # Unity: <ProjectName>_Data next to the exe
 ABOUT_RESOURCES = REPO / "game/Assets/_Project/UI/Resources"
 ATTRIBUTIONS = ABOUT_RESOURCES / "About/attributions.txt"
 ODBL_ZIP = "kamion-nav-odbl.zip"
+CHECKSUM_LIST = "SHA256SUMS.txt"
 README_TEMPLATE = REPO / "dist/windows/README.txt.in"
 COLLECT_LOGS = REPO / "scripts/collect-logs.ps1"
 PROJECT_SETTINGS = REPO / "game/ProjectSettings/ProjectSettings.asset"
@@ -515,7 +516,26 @@ def _zinfo(arcname: str, size: int) -> zipfile.ZipInfo:
     return zi
 
 
+def _package_items(plan: Plan, extra: dict[str, bytes]) -> list[tuple[str, Path | bytes]]:
+    items: list[tuple[str, Path | bytes]] = [(rel.as_posix(), plan.build_dir / rel) for rel in plan.files]
+    items.extend(extra.items())
+    paths = {}
+    for arc in [CHECKSUM_LIST, *(name for name, _ in items)]:
+        # Compare Windows extraction paths while preserving the original ZIP spelling.
+        key = tuple(part.rstrip(" .").casefold() for part in arc.split("/"))
+        if key in paths:
+            raise PackageError(f"conflicting ZIP paths: {paths[key]!r} and {arc!r}")
+        paths[key] = arc
+    for key, arc in paths.items():
+        for depth in range(1, len(key)):
+            parent = key[:depth]
+            if parent in paths:
+                raise PackageError(f"conflicting ZIP paths: {paths[parent]!r} and {arc!r} (file and directory)")
+    return sorted(items, key=lambda item: item[0])
+
+
 def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compresslevel: int = 6) -> dict:
+    items = _package_items(plan, extra)
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_path = out_dir / f"{plan.name}.zip"
     tmp = zip_path.with_suffix(".zip.part")
@@ -523,9 +543,7 @@ def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compressle
     sums: list[tuple[str, str]] = []
     entries: list[dict] = []
     with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=compresslevel, allowZip64=True) as zf:
-        items: list[tuple[str, Path | bytes]] = [(rel.as_posix(), plan.build_dir / rel) for rel in plan.files]
-        items += list(extra.items())
-        for arc, src in sorted(items, key=lambda t: t[0]):
+        for arc, src in items:
             if isinstance(src, Path):
                 size = src.stat().st_size
                 zi = _zinfo(f"{root}/{arc}", size)
@@ -542,7 +560,7 @@ def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compressle
             sums.append((digest, arc))
             entries.append({"path": arc, "bytes": size, "sha256": digest})
         listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("ascii", "backslashreplace")
-        zf.writestr(_zinfo(f"{root}/SHA256SUMS.txt", len(listing)), listing)
+        zf.writestr(_zinfo(f"{root}/{CHECKSUM_LIST}", len(listing)), listing)
     shutil.move(tmp, zip_path)
     zip_sha = _sha256_file(zip_path)
     (out_dir / f"{zip_path.name}.sha256").write_text(f"{zip_sha}  {zip_path.name}\n", encoding="ascii", newline="\n")
@@ -625,6 +643,7 @@ def main(argv: list[str] | None = None) -> int:
         for w in plan.warnings:
             print(f"  WARNING {w}")
         if a.dry_run:
+            _package_items(plan, ex)
             return 0
         m = write_package(plan, a.out_dir, ex, a.compresslevel)
         print(f"ZIP    {a.out_dir / m['zip']}  {m['zipBytes'] / 2**20:,.1f} MB, {m['files']} files")
