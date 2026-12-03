@@ -441,11 +441,14 @@ def apply(buf, heroes, instances: list, report, log=lambda *a: None) -> dict:
                       a[2]+bottom, a[2]+top, f"hero:{o['id']}:passage")
         nbox = (collision(buf, ground["fence"], src, height) if callable(collision)
                 else _fence_boxes(buf, ground["fence"], src, collision, -.3, height))
-        rep["applied"].append({
+        applied = {
             "id": o["id"], "asset": spec["asset"], "prototype": name, "spec_sha256": h["sha"],
             "glb_sha256": meta["glb_sha256"], "buildings": spec["buildings"], "anchor": a,
             "tris": {f"lod{k}": int(count) for k, count in enumerate(meta["tris"])}, "materials": meta["materials"],
-            "fence_collision_boxes": nbox, "confidence": spec["confidence"], **extra})
+            "fence_collision_boxes": nbox, "confidence": spec["confidence"], **extra}
+        if "lod_nodes" in meta:
+            applied["lod_nodes"] = meta["lod_nodes"]
+        rep["applied"].append(applied)
         log(f"hero building {o['id']}: instance {name} at {a}, tris {meta['tris']}")
     return tris
 

@@ -1560,10 +1560,13 @@ def landmark_prototypes(buildings, depots, bridges):
     out = {}
     for entry in [*buildings, *depots, *bridges]:
         asset = entry["asset"]
+        tris_count = len(entry["tris"])
+        lod_count = entry.get("lod_nodes", tris_count)
+        assert lod_count == tris_count, f"{asset}: lod_nodes={lod_count}, len(tris)={tris_count}"
         prototypes = entry["prototypes"] if "prototypes" in entry else [entry["prototype"]]
         for name in prototypes:
             out[name] = {"file": f"{asset}/{asset}.glb", "sha256": entry["glb_sha256"],
-                         "lod_count": len(entry["tris"])}
+                         "lod_count": lod_count}
     return out
 
 

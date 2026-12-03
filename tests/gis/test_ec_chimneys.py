@@ -7,6 +7,8 @@ import numpy as np
 import pytest
 
 from conftest import REPO, REGION_ID
+from roads.build_world import landmark_prototypes
+from route_corridor import read_glb
 from streetscape import ec_chimneys as EC, hero_building as HB
 
 
@@ -123,6 +125,41 @@ def test_authored_assets_are_byte_deterministic_and_fresh(tmp_path,monkeypatch):
     assert first==EC.build_asset(spec) and payload==gp.read_bytes()
     assert HB._asset_meta(d['asset'],HB._sha(spec))==(first,'ok')
     assert first['materials_per_lod'][1]==['chimney_concrete','chimney_red','chimney_white']
+
+
+@pytest.mark.parametrize("index", [0, 1])
+def test_rebuilt_chimney_manifest_matches_glb(index, tmp_path, monkeypatch):
+    cfg = EC.config()
+    override = overrides()[index]
+    spec = EC.make_spec(override, EC.entry(override, cfg), cfg, [777995, 596223], lambda e, n: 137.)
+    glb_path, meta_path = tmp_path / "ec.glb", tmp_path / "meta.json"
+    monkeypatch.setattr(HB, "asset_paths", lambda asset: (tmp_path, glb_path, meta_path))
+    meta = EC.build_asset(spec)
+    assert meta == json.loads(meta_path.read_text(encoding="utf-8"))
+
+    doc, _, _ = read_glb(glb_path)
+    nodes = [node for node in doc["nodes"] if "mesh" in node]
+    prototype = meta["prototype"]
+    assert [node["name"] for node in nodes] == [prototype, f"{prototype}.lod1"]
+    triangles = [
+        sum(doc["accessors"][p["indices"]]["count"] for p in doc["meshes"][node["mesh"]]["primitives"]) // 3
+        for node in nodes
+    ]
+    assert meta["tris"] == triangles
+    assert meta["lod_nodes"] == len(nodes)
+
+    report = {}
+    HB.apply(None, [dict(override=override, spec=spec, meta=meta, sha=HB._sha(spec))], [], report)
+    applied = report["hero_buildings"]["applied"]
+    assert applied[0]["lod_nodes"] == len(nodes)
+    assert landmark_prototypes(applied, [], [])[prototype]["lod_count"] == len(nodes)
+
+
+def test_landmark_manifest_rejects_mismatched_lod_metadata():
+    entry = dict(asset="ec_chimney_single", prototype="landmark_ec_chimney_single",
+                 glb_sha256="fixture", tris={"lod0": 100, "lod1": 50, "lod2": 50}, lod_nodes=2)
+    with pytest.raises(AssertionError, match="ec_chimney_single"):
+        landmark_prototypes([entry], [], [])
 
 
 @pytest.mark.parametrize('verified',[False,True])
