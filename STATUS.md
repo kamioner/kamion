@@ -1669,3 +1669,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `curl.exe -fL https://eli.gov.pl/api/acts/DU/2019/2311/text/I/D20192311-c2.pdf -o artifacts/codex-b038-closures-s25/załącznik.pdf`, potem porównać urządzenia z wybranymi wylotami C.
 - Potwierdzono Dz.U. 2019 poz. 2311, zał. 4, §2.3/11.2/13.5. Importer składa poprzeczne moduły U-20b i dwie stałe czerwone soczewki U-35 w istniejącym submeshu. Nie dodano U-3 wskazującej przejazd przez pełne zamknięcie.
 - Następny krok: `dotnet run --project artifacts/codex-b038-closures-s25/probe -- C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-b038-closures-s25`, porównać geometrię przed/po i regresję ResolveClosures.
+
+- Odbiór offline C: 36 → 34 rozstrzygnięte zapory, 4 → 0 konfliktów w obu wersjach, 7 754 → 13 698 trójkątów. Obejrzano 7 plansz Blender clear/overcast, sprawdzono 12 zapór i 24 soczewki. Runner streaming 51/51. W grafie streamingu 81 kafli z surowymi wyjściami do importu przy pełnym wdrożeniu.
+- Następny krok dla lidera pod slotem heavy po #12 i po bazowych PNG: `pwsh scripts/import-region.ps1 -Region bialystok-industrial-c -BuildTarget Win64`. Plan High clear/overcast i lista kafli w WYNIKI.md.
