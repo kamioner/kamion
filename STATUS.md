@@ -1755,3 +1755,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe: 77 PASS. Zakres statyczny: 68/81 kafli. Dry-run paczki referencyjnej f7075d4b6c zakończony kodem 0. Zsumowano udokumentowane redo: 77/81 kafli.
 - Reimport etapu 2 na jednej kolejce w podglądzie: 230,07 GiB z rezerwą. Następny krok: `git diff --check` po zapisaniu BUILD-12.md i ODBIOR-12.md.
+
+- Zapisano procedurę publikacji, dogrywki, reimportu i buildu na E: oraz szkic odbioru testerskiego. Podgląd runnera: 77 kafli, 4 tory. Podgląd reimportu na fizycznym E: zatrzymał się na bramce 118,61 / 230,07 GiB. Siedem bloków PowerShell bez błędu składni.
+- Następny krok lidera po zakończeniu bieżącego runnera: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Progress -RunId build12-redo`, następnie odbiór i publikacja według BUILD-12.md.

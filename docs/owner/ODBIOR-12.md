@@ -1,0 +1,31 @@
+# Odbiór wersji testowej nr 12 na PC
+
+Szkic do uzupełnienia po zbudowaniu paczki. Lider wpisuje wariant buildu (68 kafli etapu 1 albo 81 kafli etapów 1 i 2), identyfikator paczki oraz dostępne starty i trasy dla testerów.
+
+Przy każdym kroku zapisz `OK` albo `BŁĄD`. Przy błędzie opisz miejsce, kierunek jazdy, objaw i kroki odtworzenia. Uruchom `Zbierz-logi.cmd` przed kolejnym startem gry. Zapisz zrzut lub nagranie, jeśli możesz. Klawisze podano dla domyślnych przypisań. [Jak zebrać logi i zrzuty](JAK-GRAC-PC.md#5-logi-dane-i-zrzuty)
+
+1. **Rozpakowanie i start.** Rozpakuj paczkę do osobnego katalogu i uruchom `Kamion-okno.cmd`. Zapisz konfigurację PC, wersję sterownika oraz `gitSha` i `contentHash` z `build-id.json`. W **Informacje → OpenStreetMap** sprawdź dopisek o bazie nawigacji **ODbL 1.0**. Otwórz `kamion-nav-odbl.zip` znajdujący się obok `Kamion.exe`.
+2. **Menu i dostępne starty.** Sprawdź uruchomienie Placu testowego oraz startów DW669, S8 i DW671 wskazanych przez lidera. Przy paczce 81 kafli sprawdź też start dla DW678. Zapisz nazwę wybranego startu i miejsce, w którym pojawił się zestaw. Dla Paderewskiego sprawdź stronę jezdni, kierunek i kolizję przy starcie.
+3. **Przejazdy z naczepą.** Jedź w obu kierunkach na odcinkach z tabeli. Na każdym styku zwróć uwagę na uskoki, skoki naczepy, zapory, chwilowy zanik drogi, opóźnione doczytanie i zacięcie obrazu. Jeśli droga jest zamknięta zgodnie z mapą odbioru, sprawdź oznakowanie i objazd.
+4. **Nawigacja ciężarowa.** Wyznacz cel za stykiem kafli, przekrocz styk i sprawdź, czy prowadzenie i głos działają dalej. Zjedź raz z trasy i sprawdź przeliczenie. Przejedź wskazane przez lidera manewry objęte zakazem lub nakazem OSM, również z odcinkiem pośrednim. Sprawdź prowadzenie przez dostępny objazd, ograniczenia HGV i właściwą łącznicę. Przy błędzie zapisz początek, cel, trasę wybraną przez GPS i oznakowanie w miejscu manewru.
+5. **Powtórka odbioru #11.** Wykonaj kroki 2–11 poprzedniej listy oraz odsłuch w kabinie. Obejmują zapis sterowania i wyłączenia dolnych lusterek, obraz klasy II i IV w High, kamerę cofania, klakson, las w ruchu, wycieraczki, hamowanie i naczepę. Sprawdź także głos nawigacji na trasie ze skrętami. [Lista odbioru #11](ODBIOR-11.md)
+6. **Kadry High.** Otwórz pary PNG sprzed i po zmianach, osobno przy bezchmurnej pogodzie i zachmurzeniu. Zapisz wynik dla każdej kamery z nazwą sceny i pogody. W Starosielcach i na Wiadukcie obejrzyj skarpę, mur i ciągłość asfaltu. Na S8 sprawdź pobocza, bariery, pola i widok kościoła w Radulach. Na styku Dojlidy–Krywlany obejrzyj trawę i pas, a na Putry znaki, wyspy, rampę i styk budynków z gruntem. Powtórz kadry Tykocina, Knyszyna-W i Kozinc z #11.
+
+| Odcinek | Miejsca do sprawdzenia |
+|---|---|
+| DW669 | Paderewskiego, Bacieczki i styk Starosielce ↔ Wiadukt. Sprawdź przejazd w kierunku Krywlan. |
+| S8 | Doczytanie za `s8-05` i łącznice `s8-11` ↔ `s8-12`. Sprawdź prowadzenie bezpośrednio przed rozdziałem pasów. |
+| DW671 | Jeżewo ↔ Tykocin. Sprawdź oznakowanie, skrajnię zestawu i przejazd przez styk kolizji. |
+| DW678, paczka 81 kafli | Krywlany ↔ Wiadukt ↔ `dw678-01`, przejazd do końca `dw678-13` i powrót. Odbierz wszystkie 14 styków i ograniczenia HGV według arkusza etapu 2 przekazanego przez lidera. |
+
+## Do uzupełnienia przez lidera
+
+| Pozycja | Wynik |
+|---|---|
+| Wariant, rewizja, hash treści i SHA paczki oraz oferty ODbL | `UNVERIFIED` |
+| Komplet scen w logu playera, sucha próba pakowania i próba rozpakowania | `UNVERIFIED` |
+| Szwy, ciągłość korytarzy, KRTG i cztery bramki budżetowe na danych końcowych | `UNVERIFIED` |
+| High clear/overcast przed i po, lista kamer i oceny | `UNVERIFIED` |
+| 34 przebiegi porównawcze #11 i dodatkowe przejazdy #12. Podać sprzęt, klasyfikację i liczbę PASS/FAIL/INVALID. | `UNVERIFIED` |
+
+Procedura integracji, komendy i warunki pomiaru są w [planie buildu #12](BUILD-12.md).
