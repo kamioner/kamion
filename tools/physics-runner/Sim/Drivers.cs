@@ -450,11 +450,13 @@ namespace PhysicsRunner.Sim
     {
         public readonly StraightRunPilot Pilot = new StraightRunPilot();
         bool _begun;
-        readonly double _dt;
+        readonly double _dt, _brakeAt;
 
         public StraightRunDriver(DriverSpec d, SimContext s, double dt)
         {
             _dt = dt;
+            _brakeAt = d.brakeAt;
+            Pilot.BrakePedal = d.brakeLevel;
             if (d.targetKmh > 0) Pilot.TargetKmh = d.targetKmh;
             if (d.holdLength > 0 && d.holdLength != 20) Pilot.HoldSeconds = d.holdLength;
             Pilot.Wheelbase = s.Tractor.Def.axles[0].positionZ - s.Tractor.Def.axles[1].positionZ;
@@ -464,7 +466,19 @@ namespace PhysicsRunner.Sim
         public DriverInput Update(double t, double dt, SimContext s)
         {
             Vec3 p = s.Body.Position, f = s.Body.Rotation * Vec3.Forward;
-            if (!_begun) { _begun = true; Pilot.Begin(p.x, p.z, f.x, f.z, _dt); }
+            if (!_begun)
+            {
+                if (_brakeAt >= 0)
+                {
+                    if (t + 1e-9 < _brakeAt) return new DriverInput { Selector = GearSelector.Drive };
+                    Pilot.BeginBraking(p.x, p.z, f.x, f.z, _dt, s.Tractor.SpeedForward);
+                }
+                else
+                {
+                    Pilot.Begin(p.x, p.z, f.x, f.z, _dt);
+                }
+                _begun = true;
+            }
             var input = new DriverInput();
             Pilot.Step(dt, p.x, p.z, f.x, f.z, s.Tractor.SpeedForward, ref input);
             return input;

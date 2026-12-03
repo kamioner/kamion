@@ -1667,3 +1667,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt backlogu, ADR 0082/0195 i kodu wykazał rozbieżne mnożniki kostki, żwiru i trawy między Unity a runnerem. Scenariusz mokry bez ABS istnieje, lecz steruje nim wyłącznie `timeline`.
 - Następny krok: `dotnet test -c Release tools/physics-runner/PhysicsRunner.sln --filter FullyQualifiedName~StraightRunTests` po dodaniu próby hamowania autopilotem z tej samej prędkości i prób z tabelą DrivingLab.
+
+- Dodano uruchomienie fazy hamowania `StraightRunPilot` z jazdy ustalonej oraz odczyt rzeczywistych nastaw DrivingLab w runnerze. Dotychczasowy start 0–80–0 zachowany. `StraightRunTests`: 6/6 PASS.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tests/physics/b079_grip.py artifacts/codex-b079-grip-s25` po dodaniu skryptu dowodowego.

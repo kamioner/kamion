@@ -1,5 +1,6 @@
 using System;
 using Game.Vehicle.Physics;
+using Game.Vehicle.Runtime;
 
 namespace PhysicsRunner.Sim
 {
@@ -23,8 +24,17 @@ namespace PhysicsRunner.Sim
                 case "gravel": return new SurfaceProps { Friction = 0.75, RollingResistance = 1.6, Id = 4 };
                 case "grass": return new SurfaceProps { Friction = 0.6, RollingResistance = 2.2, Id = 5 };
                 case "mud": return new SurfaceProps { Friction = 0.4, RollingResistance = 3.0, Id = 6 };
+                case "lab_cobbles": return FromLab(SurfaceKind.Cobbles);
+                case "lab_gravel": return FromLab(SurfaceKind.Gravel);
+                case "lab_grass": return FromLab(SurfaceKind.Grass);
                 default: throw new ArgumentException($"Unknown surface '{name}'");
             }
+        }
+
+        static SurfaceProps FromLab(SurfaceKind kind)
+        {
+            var surface = SurfaceTable.Get(kind);
+            return new SurfaceProps { Friction = surface.Friction, RollingResistance = surface.RollingResistance, Id = surface.Id };
         }
     }
 
