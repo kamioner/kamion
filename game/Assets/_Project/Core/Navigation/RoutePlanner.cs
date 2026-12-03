@@ -214,9 +214,9 @@ namespace Game.Core.Navigation
         /// <summary>Snapped destination of the last plan (also when it failed with AlreadyThere / NoPath).</summary>
         public Vector2 LastFailedDestination { get; private set; }
 
-        bool CargoEdgeAllowed(RouteGraph g, int edge, bool deliveryEdge) =>
+        bool CargoEdgeAllowed(RouteGraph g, int edge, bool allowDestination) =>
             (g.EdgeFlags[edge] & RouteGraph.FlagNoTruck) == 0 &&
-            (deliveryEdge || (g.EdgeFlags[edge] & RouteGraph.FlagHgvDestination) == 0) &&
+            (allowDestination || (g.EdgeFlags[edge] & RouteGraph.FlagHgvDestination) == 0) &&
             Truck.Exceeded(g, edge) == LimitKind.None;
 
         // Keep the edge chosen by snap and use its actual graph endpoint. A shortcut across the boundary
@@ -266,8 +266,12 @@ namespace Game.Core.Navigation
             if (ge < 0) ge = g.Snap(goal, SnapGoalM, out gAlong, out gPt, out _, truckOnly: false);
             if (ge < 0) return PlanStatus.GoalOffRoad;
             bool delivery = CargoGoalIsDelivery && !exitPortal.HasValue;
-            if (StrictCargo && (!CargoEdgeAllowed(g, se, delivery && se == ge) || !CargoEdgeAllowed(g, ge, delivery)))
+            // A leg starting at the truck may finish the edge it already occupies.
+            // Portal starts enter from another tile and still need a delivery on that edge.
+            bool allowStartDestination = !entryPortal.HasValue || (delivery && se == ge);
+            if (StrictCargo && (!CargoEdgeAllowed(g, se, allowStartDestination) || !CargoEdgeAllowed(g, ge, delivery)))
                 return PlanStatus.NoPath;
+            bool cargoDestinationStart = StrictCargo && (g.EdgeFlags[se] & RouteGraph.FlagHgvDestination) != 0;
             int entryDirection = -1, exitDirection = -1;
             if (entryPortal.HasValue)
             {
@@ -301,8 +305,9 @@ namespace Game.Core.Navigation
                 int d = se * 2 + dir;
                 if (entryDirection >= 0 && d != entryDirection) continue;
                 float along = dir == 0 ? sAlong : seLen - sAlong;   // distance from the directed start to the truck
-                float pen = 0f;
-                if (heading != Vector2.zero && Vector2.Dot(g.DirectionAt(d, along, 8f), heading) < -0.2f) pen = AgainstHeadingS;
+                bool againstHeading = heading != Vector2.zero && Vector2.Dot(g.DirectionAt(d, along, 8f), heading) < -0.2f;
+                if (cargoDestinationStart && g.IsOneway(se) && againstHeading) continue;
+                float pen = againstHeading ? AgainstHeadingS : 0f;
                 float v = SpeedMs(g, se);
                 // Goal on the start edge, ahead in this direction.
                 if (ge == se && (exitDirection < 0 || d == exitDirection))
@@ -314,7 +319,7 @@ namespace Game.Core.Navigation
                         if (c < goalCost) { goalCost = c; goalVia = d; goalPrev = -2; }   // -2: direct, no full edge
                     }
                 }
-                if (StrictCargo && se == ge && (g.EdgeFlags[se] & RouteGraph.FlagHgvDestination) != 0) continue;
+                if (cargoDestinationStart && se == ge) continue;
                 float cost = pen + (seLen - along) / v;
                 int seed = g.AdvanceSearchState(-1, d);
                 m_Stamp[seed] = gen; m_Cost[seed] = cost; m_Parent[seed] = -1; m_Closed[seed] = false;
