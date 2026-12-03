@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Security.Cryptography;
 using Game.Rendering;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -36,6 +37,12 @@ namespace Game.Editor.VisualQA
             int ssao = CameraHasSsao(camera) ? 1 : 0;
             return FormattableString.Invariant(
                 $"[LIGHTING] camera={id} pos={p.x:R},{p.y:R},{p.z:R} dir={d.x:R},{d.y:R},{d.z:R} vfov={camera.fieldOfView:R} ev={ev:R} mapScene={mapScene} gi={gi.w:R} sunG={sun.x:R} sunB={sun.y:R} farSun={sun.z:R} preset={preset.name} wb={model.WhiteBalanceAdaptation:R} wet={wet:R} ssao={ssao}");
+        }
+
+        public static string PngSha256(byte[] png)
+        {
+            using var hash = SHA256.Create();
+            return BitConverter.ToString(hash.ComputeHash(png)).Replace("-", "").ToLowerInvariant();
         }
 
         static bool CameraHasSsao(Camera camera)

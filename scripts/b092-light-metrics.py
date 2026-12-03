@@ -2,6 +2,8 @@
 
 import argparse
 import csv
+import hashlib
+import io
 import json
 import math
 import sys
@@ -48,7 +50,10 @@ def capture(directory, preset, wb, *, wet=0, ssao=0, ground=None):
             matches = False
         if not matches:
             raise ValueError(f"{directory}: {key}={audit.get(key, '<brak>')}, oczekiwano {value}")
-    with Image.open(directory / f"{audit['camera']}.png") as image:
+    png = (directory / f"{audit['camera']}.png").read_bytes()
+    if hashlib.sha256(png).hexdigest() != audit.get("pngSha256"):
+        raise ValueError(f"{directory}: pngSha256 nie odpowiada plikowi PNG")
+    with Image.open(io.BytesIO(png)) as image:
         pixels = np.asarray(image.convert("RGB"), dtype=np.float64)
     return audit, pixels
 

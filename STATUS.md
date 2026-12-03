@@ -1796,3 +1796,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/b092-light-metrics.py game/Assets/_Project/Editor/VisualQA/LightingQa.cs` po dodaniu audytu stanu użytego do renderowania i walidacji planu.
 - Audyt klatki zapisuje aktywny preset, adaptację modelu, uniform mokrości i aktywną funkcję SSAO renderera kamery. Analizator wymaga zgodności z planem i odrzuca stare wpisy bez nowego stanu. Kompilacja .NET pomocnika i obu istniejących fixtur: 0 błędów, 0 ostrzeżeń.
 - Następny krok: `Get-Content artifacts/codex-b092fix-s25/pytest-po.txt` po zakończeniu regresji i bramek GIS, potem zapisać odbiór i sprawdzić PNG.
+- Potwierdzono, że sama podmiana PNG przy zachowanym `stats.txt` przechodziła po walidacji stanu. Powiązano wpis audytu z bajtami zapisanego kadru przez SHA-256 i dodano regresję.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/scripts/test_b092_light_metrics.py` po dołączeniu skrótu PNG.

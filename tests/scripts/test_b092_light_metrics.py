@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import math
 from pathlib import Path
@@ -15,12 +16,14 @@ spec.loader.exec_module(metrics)
 def frame(directory, *, preset="overcast", wb=0, wet=0, ssao=0, gi=1, sun_g=0, sun_b=1,
           far_sun=0, direction="0,0,1", level=100):
     directory.mkdir()
-    Image.new("RGB", (64, 64), (level,) * 3).save(directory / "sample.png")
+    png = directory / "sample.png"
+    Image.new("RGB", (64, 64), (level,) * 3).save(png)
+    digest = hashlib.sha256(png.read_bytes()).hexdigest()
     (directory / "stats.txt").write_text(
         f"tier=High lighting={preset} msaa=1 renderScale=1\n"
         f"[LIGHTING] camera=sample pos=0,0,0 dir={direction} vfov=60 ev=15 "
         f"mapScene=World gi={gi} sunG={sun_g} sunB={sun_b} farSun={far_sun} "
-        f"preset=LP_{preset.capitalize()} wb={wb} wet={wet} ssao={ssao}\n",
+        f"preset=LP_{preset.capitalize()} wb={wb} wet={wet} ssao={ssao} pngSha256={digest}\n",
         encoding="utf-8",
     )
     return directory
@@ -75,6 +78,14 @@ def test_legacy_audit_without_effective_state_is_rejected(tmp_path):
     stats = before / "stats.txt"
     stats.write_text(stats.read_text().split(" preset=")[0] + "\n")
     with pytest.raises(ValueError, match="preset"):
+        metrics.pair(before, after, ["sample=2,2,4,4"])
+
+
+def test_pair_rejects_replaced_png_with_original_audit(tmp_path):
+    before = frame(tmp_path / "ground-overcast-off", gi=0)
+    after = frame(tmp_path / "ground-overcast-ambient", level=125)
+    (before / "sample.png").write_bytes((after / "sample.png").read_bytes())
+    with pytest.raises(ValueError, match="pngSha256"):
         metrics.pair(before, after, ["sample=2,2,4,4"])
 
 
