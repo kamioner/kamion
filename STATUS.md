@@ -1930,3 +1930,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `git diff -- tests/gis/test_wave_offline.py` — dodać przypadek dwóch manifestów i odtworzyć usterkę offline.
 - Krok 2. Próba PRZED: 8/8 przypadków regresji potwierdziło brak odrzucenia konfliktu. Log `artifacts/codex-b198-s25/pytest-before.log`.
 - Następny krok `git diff -- tools/worldgen/wave_inputs.py` — porównać metadane źródeł przed zapisem indeksów.
+- Krok 3. Generator odrzuca konflikt 4 wspólnych pól i zgłasza identyfikatory źródeł. Testy po zmianie: 96 OK, 1 FAIL w istniejącym teście fallbacku NMT (dodatkowe pole `margin_samples`); cztery zestawy budżetowe przeszły.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b198-s25/audit_compatibility.py` — porównać regionalne indeksy na danych etapów 1–9.
