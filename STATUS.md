@@ -1843,3 +1843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez `wgpy.cmd`: 230/230, w tym cztery wymagane zestawy budżetowe. W próbie D-43 koniec profilu po obu stronach zmienił się z 253,75 m na 165,25 m (środek przedziału próbkowania), a 140 m² płyt z nadpisania zostało zachowane. Obejrzano PNG.
 - Następny krok. `Get-Content artifacts/codex-b137-s25/porownanie.json -Raw` po próbie na danych Knyszyna, następnie zapisać listę redo i komendy odbioru.
+
+## codex-b137-s25 · przekazanie
+
+- Obejrzano trzy wykresy. Długość chodników po obu stronach w sumie zmieniła się z 21 672,5 na 21 972,5 m w `knyszyn`, z 5 892,1 na 6 488,1 m w `knyszyn-w`. `knyszyn-s` i porozumienia z czterema sąsiadami bez zmian. Próba ORTO DK65 odczytała trzy krawędzie, 0 propozycji nadpisań.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b137-s25`, następnie odświeżenie `knyszyn` i `knyszyn-w` oraz odbiór High clear/overcast według `artifacts/codex-b137-s25/WYNIKI.md`.
