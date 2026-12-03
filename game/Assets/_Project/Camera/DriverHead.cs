@@ -5,10 +5,8 @@ namespace Game.Cameras
     /// <summary>
     /// Head model of the seated driver for the cab camera (ADR 0052). Pure math, no scene access.
     ///
-    /// Eye point (position): not here but in art-source/truck/dims.json (driver_h_point_m + driver_eye_above_h_point_m,
-    /// mirrored in Game.Vehicle.Runtime.TractorDimensions): seat H/R-point + 0.635 m vertically (UNECE R46 ocular-point
-    /// height above the R-point, SOURCED; seated 50th..95th percentile eye heights above the SgRP of SAE J1100/J941
-    /// eyellipse data lie around it; the exact eyellipse tables were not opened, so the SAE comparison is UNVERIFIED).
+    /// The rest eye in art-source/truck/dims.json is 0.635 m above the design R-point, following the UNECE R46
+    /// ocular midpoint. ADR 0052 records the separate SAE J941 Class B centroid estimate and its assumptions.
     /// The camera is a child of the cab-suspension pivot (cab pitch / roll / heave move the head, not the chassis).
     ///
     /// Neck limits and pivot below are WORKING_VALUE (typical adult active range of motion, rounded; textbook values

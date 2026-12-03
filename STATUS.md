@@ -1703,3 +1703,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b069-eye-s25
 - Krok 1. Na bazie `f34f666c8` D90 już działa, a `DriverHead.cs` i ADR 0052 nadal zawierają niezweryfikowane porównanie. Odczytano SAE J941 MAR2010, dodatek E dla ciężarówek, i starszą metodę wyznaczania ATRP z SAE J1516 DEC1998.
 - Następny krok: `rg -n 'ACCEL_HINGE|seat_back|def seat|def pedals' tools/blender/truck/interior/build_interior.py`.
+- Krok 2. Kontrola osi i skali przeszła dla manifestów wnętrza LOD0–LOD2 i zewnętrza LOD0. Próba SAE 50:50 przy 17° daje Δ +88,5 mm do przodu i −4,6 mm w pionie. Cztery bramki GIS dały 76 PASS w 72,05 s.
+- Następny krok: `Get-ChildItem artifacts/codex-b069-eye-s25/*.png` i porównanie czterech kadrów Blendera.
