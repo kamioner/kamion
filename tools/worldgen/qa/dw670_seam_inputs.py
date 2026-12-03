@@ -210,7 +210,7 @@ def audit(index_dir, output):
                 selected = list(inputs_for(product, codes, pins))
                 inputs[product] = [path for _, path, _ in selected if path is not None]
                 for code, _, source in selected:
-                    inventory.append(dict(tile=tile, variant=variant, product=product, id=code,
+                    inventory.append(dict(tile=tile, variant=variant, scope="z marginesem", product=product, id=code,
                                           source=source, in_plan=(tile, product, code) in old_sheets))
             for product, records, asc in (("NMPT_EVRF", evrf_blocks, models), ("NMPT_KRON86", kron_blocks, {})):
                 valid, used = nmpt_masks(outer, codes, asc, records)
@@ -259,10 +259,11 @@ def audit(index_dir, output):
                     source = f"gugik-{package}-{code}"
                     status = "BRAK_MANIFESTU"
                     if (MANIFESTS / f"{source}.json").is_file():
-                        for record in manifest(source)["files"]:
+                        files = manifest(source)["files"]
+                        for record in files:
                             verify(record)
-                        status = source
-                    inventory.append(dict(tile=tile, variant=variant, product=package, id=code,
+                        status = source if files else "PUSTY_MANIFEST"
+                    inventory.append(dict(tile=tile, variant=variant, scope=scope, product=package, id=code,
                                           source=status, in_plan=(tile, code, package, scope) in old_packages))
     (output / "kopie-planu.json").write_text(json.dumps(copies, indent=2) + "\n", encoding="utf-8")
     tables = (("maski", masks), ("prg", counties), ("inwentarz", inventory), ("nmpt-zrodla", nmpt_sources))
@@ -272,7 +273,7 @@ def audit(index_dir, output):
     for tile in TILES:
         groups = {}
         for variant in ("przed", "po"):
-            groups[variant] = {f"{r['product']} {r['id']} {r['source']}" for r in inventory
+            groups[variant] = {f"{r['product']} {r['id']} {r['source']} ({r['scope']})" for r in inventory
                                if r["tile"] == tile and r["variant"] == variant}
             groups[variant].update(f"{r['product']} {name}" for r in nmpt_sources
                                    if r["tile"] == tile and r["variant"] == variant for name in r["files"].split())
