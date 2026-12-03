@@ -1445,3 +1445,7 @@ Następny krok lidera po integracji fali 19 i przywróceniu lokalnych źródeł:
 ## codex-b047-fence-s25 · testy
 - Pytest przez wgpy.cmd: 193 passed, 1 skipped (88,09 s). Wszystkie cztery zestawy budżetowe zielone. Test B-047 obejmuje prześwit, kolizję przy DDR i geometrię słupków.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P artifacts/codex-b047-fence-s25/render.py` — finalne kadry z prowadnicami.
+
+## codex-b047-fence-s25 · przekazanie
+- Obejrzano 12 końcowych PNG w Blenderze (High clear i overcast, P11-001/P11-094 i detal wjazdu). Zmiana siatek −260 trójkątów. Redo Dojlid: 4_2, 5_2, 5_3, 6_2, 6_3.
+- Następny krok lidera po fali 20: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b047-fence-s25/UNITY-QA.md'` — odtworzyć kafel i odebrać dwa kadry oraz manewr.
