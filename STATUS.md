@@ -1817,3 +1817,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b106-s25
 - Krok 1. Audyt wiersza B-106, recenzji Mistral r5, ADR 0157/0244, `HANDOVER.md` i wcześniejszych raportów. Fizyka ma 2 próby (constraint Unity), ElevenLabs ma 1 próbę; wcześniejszy audyt kamery obejmuje lusterka. Brak pełnego pokrycia B-106.
 - Następny krok po wdrożeniu prób: `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release`.
+- Krok 2. Testy PlayMode: 2 próby fizyki na współdzielonym liczniku z kontrolą dodatnią, 3 tryby ruchomej kamery, proceduralny kontroler audio z silnikiem, tłem i przekaźnikiem. Pomiar ograniczony do wątku głównego.
+- Następny krok: `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release` oraz kompilacja zmienionych klas PlayMode przez Roslyn.

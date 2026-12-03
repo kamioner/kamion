@@ -20,11 +20,17 @@ namespace Game.Tests
             r.enabled = false;
             r.FilterToCurrentThread();
             r.enabled = true;
-            action();
-            r.enabled = false;
-            int samples = r.sampleBlockCount;
-            r.CollectFromAllThreads();
-            return samples;
+            try
+            {
+                action();
+                r.enabled = false;
+                return r.sampleBlockCount;
+            }
+            finally
+            {
+                if (r.enabled) r.enabled = false;
+                r.CollectFromAllThreads();
+            }
         }
 
         /// <summary>
@@ -38,7 +44,7 @@ namespace Game.Tests
             int control = Count(() => GC.KeepAlive(new byte[64]));
             Assert.Greater(control, 0, "control: GC.Alloc Recorder must see a 64 B allocation in this run");
             int net = Count(measured) - baselineSamples;
-            Assert.AreEqual(0, net, message ?? $"Expected 0 GC.Alloc samples, got {net}");
+            Assert.AreEqual(0, net, message == null ? $"Expected 0 GC.Alloc samples, got {net}" : $"{message}: GC.Alloc samples");
         }
     }
 }

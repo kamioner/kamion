@@ -8,8 +8,6 @@ using Game.Vehicle.Physics;
 using Game.Vehicle.Runtime;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.TestTools.Constraints;
-using Is = UnityEngine.TestTools.Constraints.Is;
 using Object = UnityEngine.Object;
 
 namespace Game.Tests
@@ -719,11 +717,7 @@ namespace Game.Tests
             var tvis = m_Trailer.GetComponent<TrailerVisuals>();
             SetInput(0.6f, 0, 0.25f, GearSelector.Drive);
 
-            object sink = null;
-            Assert.That(() => { sink = new byte[64]; }, Is.AllocatingGCMemory(), "control: the constraint must see a 64 B allocation");
-            GC.KeepAlive(sink);
-
-            TestDelegate steps = () =>
+            Action steps = () =>
             {
                 for (int i = 0; i < 2000; i++)
                 {
@@ -733,7 +727,7 @@ namespace Game.Tests
                     tvis.Capture(Dt);
                 }
             };
-            Assert.That(steps, Is.Not.AllocatingGCMemory(), "2000 combination steps (both bodies, fifth wheel, PhysX, visuals) must not allocate");
+            GcAllocCounter.AssertZero(steps, message: "2000 combination steps (both bodies, fifth wheel, PhysX and visuals)");
             Debug.Log($"[TEST] GC combination: 2000 steps allocated nothing; mean step {body.AverageStepMicros:F1} µs (solver + adapter, desktop editor), speed {body.SpeedKmh:F1} km/h, articulation {ArticulationDeg:F2}°");
         }
     }
