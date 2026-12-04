@@ -1,7 +1,8 @@
 """Objective QA of speech files (GPS voice, ADR 0328): loudness, noise floor, F0, rate, clipping, spectrogram PNG.
 
-usage: uv run --project tools/audio python tools/audio/gps/voice_qa.py <file-or-dir> [--png <dir>] [--chars-json <json>]
+usage: uv run --project tools/audio python tools/audio/gps/voice_qa.py <file-or-dir> [--png <dir>] [--chars-json <json>] [--out-json <file>]
 Decodes anything ffmpeg reads (mp3/wav) to 44.1 kHz mono float. No network, no third-party audio.
+With --png, each row includes the absolute spectrogram_png path to <input filename>.png.
 """
 from __future__ import annotations
 
@@ -140,20 +141,23 @@ def spectrogram_png(path: Path, out: Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("path")
-    ap.add_argument("--png")
+    ap.add_argument("--png", help="write <input filename>.png and report its path as spectrogram_png")
     ap.add_argument("--chars-json", help="json {file name: char count} for chars/s")
     ap.add_argument("--out-json")
     a = ap.parse_args()
     p = Path(a.path)
     files = sorted([f for f in p.iterdir() if f.suffix.lower() in (".wav", ".mp3")]) if p.is_dir() else [p]
     chars = json.loads(Path(a.chars_json).read_text(encoding="utf-8")) if a.chars_json else {}
+    png_dir = Path(a.png).absolute() if a.png else None
     rows = []
     for f in files:
         r = analyse(f, chars.get(f.name))
+        if png_dir is not None:
+            output = png_dir / f"{f.name}.png"
+            spectrogram_png(f, output)
+            r["spectrogram_png"] = str(output)
         rows.append(r)
         print(json.dumps(r, ensure_ascii=False))
-        if a.png:
-            spectrogram_png(f, Path(a.png) / (f.stem + ".png"))
     if a.out_json:
         Path(a.out_json).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
