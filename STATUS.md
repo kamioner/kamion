@@ -2449,3 +2449,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono cztery próby CLI i obejrzano sześć PNG. Po poprawce kody to kolejno 0, 1, 0, 1. Ujednolicono kolejność nazw w diagnostyce kolizji między systemami. Testy G3: 67 zdanych, 6 warunkowo pominiętych w Windows. Specyfikacja trasy C ma 37 różnych kluczy kamer, czyli 74 wymagane ujęcia High clear/overcast.
 - Następny krok. Sprawdzić wynik `Get-Content artifacts/codex-b404-s25/pytest-gis.log`, zamknąć WYNIKI.md i opublikować dowody w katalogu zadania.
+
+- Krok 5. Cztery bramki GIS przeszły 77/77. Opublikowano WYNIKI.md, sześć PNG i pozostałe dowody. Zweryfikowano 13 sum SHA-256. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12. `git diff 6a8ea3ecd..codex-b404-s25`, potem przebieg High clear/overcast z WYNIKI.md po zajęciu slotu heavy.
