@@ -2477,3 +2477,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77 w 65,73 s. Obejrzano cztery PNG: wyniki prób przed i po oraz archiwalne ujęcia High clear/overcast. Raport i dowody skopiowano ze zgodnością SHA-256 10/10. Unity i pełny bake pozostają do odbioru. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git log --reverse --oneline 3b88f46d9..codex-b407-s25`, potem `pwsh -NoProfile -File scripts/cab-lod0.ps1 -Require` i DrivingLab High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r22-s25
+
+- Krok 1. Sprawdzono gałąź i bazę 556fcc411, zasady repozytorium, HANDOVER, backlog i indeks zgłoszeń rund 10–21. Baza zawiera scalenia B-407–B-410.
+- Następny krok. `rg -n 'exit|PASS|return|LASTEXITCODE' scripts/gate3-segment.py scripts/visual-qa-materials.ps1 tools/perf/src/perfgate/metrics.py` i próby offline na kopiach wejść.
+
+- Krok 2. Próby offline potwierdziły 3 luki. Robocopy zwróciło 9, a paczka z 1/2 plików dostała wpis i SHA-256. Ślad kamery przed granicą 25 s przerywa obliczenie. Audyt pętli odczytał 0,000 wobec dwustronnego 1,500.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem obejrzeć PNG i zapisać raport.
+
+- Krok 3. GIS 77/77 w 59,97 s i perfgate 11/11 w 2,47 s. Obejrzano trzy PNG, w tym archiwalne ujęcia przed i po w High clear/overcast. Opublikowano WYNIKI.md z B-411–B-413. Sprawdzono 10 sum SHA-256 i 17 odsyłaczy. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 556fcc411..codex-backlog-r22-s25`, potem zlecenie trzech zadań i odbiór według WYNIKI.md.
