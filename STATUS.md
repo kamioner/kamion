@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza 27b19e610. ADR 0279 i raporty potwierdzają P-12 z B-20, lecz kod nadal rozlewa STOP na skrzyżowanie. Brak dowodu zamknięcia B-239.
 - Następny krok po przygotowaniu próby. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_priority_b239.py`.
+
+## codex-b239-s25 · próba przed poprawką
+
+- Czterowlotowa próba offline ujawniła B-20/P-12 na obu bocznych wlotach mimo odrębnych danych STOP i give_way. Zapisano JSON i PNG.
+- Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_priority_b239.py tests/gis/test_signs_a7_0279.py tests/gis/test_signs_p1_0279.py`.
