@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kompilacja Release bez błędów i ostrzeżeń. `--onyl` wykonał 1 scenariusz i 1 kontrolę, zwrócił 0 i zapisał 2 pliki. Dowód w `artifacts/codex-b275-s25/before.log`.
 - Następny krok po wdrożeniu parsera. `dotnet build tools/physics-runner/Runner -c Release`.
+
+## codex-b275-s25 · walidacja argumentów
+
+- Jeden przebieg parsera dla wszystkich trybów. 75 błędnych wywołań zwróciło 2 przed utworzeniem wyników, a poprawne wywołanie z katalogiem ze spacjami zapisało 2 pliki i zwróciło 0.
+- Następny krok. `dotnet test tools/physics-runner -c Release` oraz cztery bramki GIS przez `wgpy.cmd`.

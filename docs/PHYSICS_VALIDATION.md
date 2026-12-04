@@ -20,6 +20,13 @@ uv run python tests/physics/generate_stage2_scenarios.py tests/physics/scenarios
 
 Scenario variants: a scenario with `"variants": ["solo", "empty", "laden40"]` expands to `<id>@solo`, `<id>@empty` and `<id>@laden40`. `laden40` is GCW = 40.0 t exactly (25.5 t cargo, CoG 2.3 m). A check can be limited to one variant.
 
+Invalid CLI syntax exits with code 2 and a diagnostic on stderr before running a simulation or writing output.
+`--only`, `--out`, `--scenarios`, `--feel` and the numeric options require a separate value.
+`--input-feel [<dir>]` and `--touch-evidence [<dir>]` default to `artifacts/drive-feel-s24/input` and
+`artifacts/steer-r2/evidence`, respectively. Use `--feel <json>` with `--input-feel`.
+Contact sweeps accept finite decimal values with a dot. Frequencies must be positive and damping ratios can be zero.
+Run `pwsh tests/scripts/test-physics-runner-cli.ps1` for the CLI regression checks.
+
 ## 2. Architecture (ADR 0004, extended)
 
 ```
