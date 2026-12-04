@@ -2301,3 +2301,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba przed zmianą: 81/81 pozycji katalogu zgodnych z ponownym eksportem. Testy: 248 zaliczonych, 1 oczekiwana porażka B-351 (brak ostrzeżenia).
 - Następny krok po wdrożeniu ostrzeżenia: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b351-s25/proba.py po`
+
+- Eksporter podaje na stderr region, żądaną i zapisaną stację oraz zapas do końca trasy. Próba po zmianie: 490 → 400 m z ostrzeżeniem, 250 → 250 i 400 → 400 m bez ostrzeżeń. Katalog 81 regionów zgodny, `--check` exit 0.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
