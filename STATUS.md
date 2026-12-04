@@ -2129,3 +2129,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zaliczony: CLI 5/5, PhysicsRunner 360/360, cztery bramki GIS 77/77. Raport, logi i obejrzane PNG są w `artifacts/codex-b274-s25`. Zmiana dotyczy wyłącznie CLI. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12. `git show 961ec1b5e`, a po integracji `dotnet build tools/physics-runner/Runner -c Release` i `pwsh -NoProfile -File artifacts/codex-b274-s25/proba.ps1 -Stan po`.
+
+## codex-backlog-r14-s25 · zakres i deduplikacja
+
+- Baza audytu `04048f6ac`. Przeczytano reguły, HANDOVER i indeksy rund 10–13. Ostatni przydzielony numer to B-293. Audyt obejmie narzędzia offline i istniejące dowody wydania #12.
+- Następny krok `rg -n '^def |^class ' scripts/package-windows.py tools/audio/gps tools/pcperf`.
