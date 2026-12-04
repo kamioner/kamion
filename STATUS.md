@@ -2018,3 +2018,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `dotnet test tools/physics-runner -c Release`
 - Krok 4. xUnit 358/358 PASS, w tym 11/11 nowych przypadków okien B-247.
 - Następny krok `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-b247-s25/after/runner`
+- Krok 5. Pełny runner przed/po: 161/161 przebiegów, 999 kontroli, 0 różnic w raportowanych wierszach. B-074 33,710 m i 6,9592 m/s². Obejrzano oba wykresy PNG.
+- Następny krok `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
