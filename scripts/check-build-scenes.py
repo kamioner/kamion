@@ -49,19 +49,10 @@ def _load(name: str, file: str):
     return mod
 
 
-pw = _load("package_windows_cbs", "package-windows.py")   # resolve_regions, WORLD_ROOT, BUILD_LOG_SCENES_RE
+pw = _load("package_windows_cbs", "package-windows.py")   # resolve_regions, BUILD_LOG_SCENES_RE
 pb = pw.postbuild
-
-
-def scene_name(region: str, high: bool = False) -> str:
-    """RegionScenes.SceneNameFor."""
-    b = "WorldC" if region == "bialystok-industrial-c" else "World_" + region
-    return b + "_High" if high else b
-
-
-def scene_path(region: str, high: bool = False, tile: bool = False) -> str:
-    """RegionScenes.ScenePathFor / TileScenePathFor (project-relative)."""
-    return f"{pw.WORLD_ROOT}{region}/{scene_name(region, high)}{'_Tile' if tile else ''}.unity"
+scene_name = pb.scene_name
+scene_path = pb.scene_path
 
 
 def region_rows(regions: list[str], exists) -> list[dict]:

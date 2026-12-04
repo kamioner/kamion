@@ -2244,3 +2244,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Reprodukcja przed zmianą: 2 FAIL i 3 PASS. Oba błędne zestawy dają po jednym fałszywym ID w każdej liście i po jednym zbędnym skrócie.
 - Następny krok: `git diff -- scripts/postbuild-windows.py scripts/check-build-scenes.py` po przeniesieniu reguły ścieżki do postbuild.
+
+- Postbuild i kontrola listy scen korzystają z jednej reguły ścieżek. W próbie po zmianie oba błędne zestawy mają 0 przypisań i 0 skrótów regionów. Obejrzano PNG przed i po.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` (przebieg w toku).
