@@ -2381,3 +2381,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-hud-p3-s25','C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25' -Filter WYNIKI.md
 - Krok 4. Obejrzano cztery archiwalne plansze przed/po oraz wykres B-376. Raport z TOP-20, proponowanym wierszem ODBIOR-12, logami i obrazami przekazano do wspólnego artifacts/codex-backlog-r18-s25/. Zweryfikowano 20 unikalnych plików i zgodność kopii. Uruchomienia Unity i redo: 0.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 9294618e4..codex-backlog-r18-s25
+
+## 2026-12-04 · codex-b390-s25
+- Krok 1. Sprawdzono czystą gałąź 0f936a396, zasady, raport rundy 18, odbiór B-166, ADR 0142, HANDOVER i historię skryptu. B-390 pozostaje otwarte: długość dopełnienia wynosi półokres minus długość klipu.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','tools/audio/b166_indicator_ab.py','--output','artifacts/codex-b390-s25/przed')
