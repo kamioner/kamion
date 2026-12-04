@@ -2816,3 +2816,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-449–B-451, kolejką, kryteriami offline i wierszem ODBIOR-12. Sprawdzono 50/50 sum SHA-256 i 23/23 odsyłacze w kopii raportu. Unity, player, import i build_world: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r34-s25/WYNIKI.md'` i zlecić B-449 jako pierwsze.
+
+### codex-b449-s25 — odtworzenie
+- Przeczytano D86, ADR 0235 i 0261. Raporty rundy 34, HANDOVER i kod nie wykazały wcześniejszej poprawki. Na atrapach DK65-03 komplet daje 4 sceny, a brak pełnej sceny High daje 2. W obu przypadkach kod 0 i 0 błędów.
+- Następny krok: zmienić bramkę D86 i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py`.
