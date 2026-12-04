@@ -2216,3 +2216,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - `--out-dir` ma wskazywać katalog poza buildem. Rozwiązanie ścieżek i odmowa kodem 2 przed planem, również przy `--dry-run`; strażnik także przy bezpośrednim zapisie.
 - 182/182 PASS przez wgpy.cmd: dystrybucja 105/105, cztery bramki GIS 77/77. Próba po poprawce: 4/4 odmowy przed zapisem, 0 produktów.
 - Następny krok: `Get-Content artifacts/codex-b313-s25/before.log,artifacts/codex-b313-s25/after.log | Select-String 'CASE|CALL|INPUT|ERROR'` i przekazanie dowodów.
+
+## codex-b313-s25 · przekazanie
+
+- Obejrzano PNG przed i po. Raport i dowody skopiowane do wspólnego `artifacts/codex-b313-s25/`, zgodność kopii potwierdzona SHA-256. Kafle: 0. Kontrola Unity: nie dotyczy pakowania offline.
+- Następny krok dla lidera po publikacji #12 i integracji: `uv run --no-project python scripts/package-windows.py $build12 --out-dir artifacts/dist --dry-run` (zmienna `$build12` wskazuje folder gotowego playera).
