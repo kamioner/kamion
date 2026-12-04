@@ -38,6 +38,10 @@ uruchomienie 2026-11-15 dało identyczne pliki). Render A/B jest deterministyczn
 z zaznaczonymi zdarzeniami, `metrics.json`, `README.md` ze znacznikami czasu). Sceny: ruszanie 40 t pod górę 3 %, biegi pustym
 zestawem, zjazd z hamulcem silnikowym i retarderem, postój z pneumatyką.
 
+`--refresh` przygotowuje i sprawdza wszystkie cztery CSV z jednego wywołania runnera przed publikacją. Przy błędzie podmiany
+przywraca już podmienione pliki. Katalog `telemetry/.refresh` serializuje odświeżenia i zachowuje kopie przy błędzie przywracania.
+Render A/B uruchamiamy po zakończeniu odświeżenia, ponieważ poszczególne pliki są podmieniane kolejno.
+
 ## Dowody (pomiar)
 - Banki (LUFS, ext, A → B): `off` 600 obr/min −39,9 → −37,8 (spalanie na jałowym), `on` 1300 −21,1 → −21,1, `on` 2100 −15,0 → −15,0;
   hamulec silnikowy 1000 obr/min −23,5 → −27,1, 2000 obr/min −18,4 → −19,1 (krzywa momentu hamującego). Pełna tabela w README A/B.
