@@ -2111,3 +2111,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby bazowe na syntetycznych scenariuszach potwierdziły 2 przebiegi, 1 CSV i exit 0 w każdym z czterech przypadków kolizji. Kontrola dała 3 przebiegi i 3 CSV.
 - Następny krok — wdrożyć sprawdzanie ID w `Scenario.LoadAll`, następnie `dotnet build tools/physics-runner/Runner -c Release`.
+
+- Krok 3. Dodano preflight rozwiniętych ID z oboma źródłami, opis kontraktu CLI i 5 przypadków xUnit. Próby CLI po zmianie zwróciły exit 2 bez katalogu wyjściowego dla 4 kolizji, kontrola zapisała 3 CSV.
+- Następny krok — `dotnet test tools/physics-runner -c Release` oraz `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

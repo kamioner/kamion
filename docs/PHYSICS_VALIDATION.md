@@ -19,6 +19,7 @@ uv run python tests/physics/generate_stage2_scenarios.py tests/physics/scenarios
 ```
 
 Scenario variants: a scenario with `"variants": ["solo", "empty", "laden40"]` expands to `<id>@solo`, `<id>@empty` and `<id>@laden40`. `laden40` is GCW = 40.0 t exactly (25.5 t cargo, CoG 2.3 m). A check can be limited to one variant.
+Final run IDs must be unique across the scenario directory because each ID names a telemetry CSV. IDs are compared case-insensitively for Windows compatibility. The runner reports both source files and variant positions where applicable, then exits with code 2 before creating output. This validation also applies when using `--only`.
 
 ## 2. Architecture (ADR 0004, extended)
 
