@@ -4,6 +4,7 @@ WorldC control-camera set, mean over the world cameras (cab-* / truck-* excluded
 usage: uv run --project tools/worldgen python scripts/dark-accents.py <render dir> [<render dir> ...] [--json out.json]
 
 Sets without world frames report n=0 and null for unavailable aggregate values.
+Frames without enough grass pixels report grass_sat as null.
 """
 import json
 import sys
@@ -32,7 +33,7 @@ def frame_stats(p: Path, width=1024):
     hue = (np.degrees(np.arctan2(np.sqrt(3) * (g - b), 2 * r - g - b)) + 360) % 360
     gm = (hue > 60) & (hue < 160) & (g >= r) & (g >= b) & ((mx - mn) > 0.04)
     gm[: int(a.shape[0] * 0.45)] = False
-    gsat = float(np.median(sat[gm])) if gm.sum() > 400 else float("nan")
+    gsat = float(np.median(sat[gm])) if gm.sum() > 400 else None
     return {"grass_sat": gsat, "grass_px": float(gm.mean() * 100), "p05": float(np.percentile(y, 5)), "p10": float(np.percentile(y, 10)), "p50": float(np.percentile(y, 50)),
             "lt28": float((y < 28).mean() * 100), "sat50": float(np.median(sat))}
 
@@ -52,13 +53,16 @@ def set_stats(d: Path):
         }
 
     mean = {k: round(float(np.mean([f[k] for f in frames.values()])), 2) for k in keys}
-    gs = [f["grass_sat"] for f in frames.values() if f["grass_sat"] == f["grass_sat"] and f["grass_px"] > 2.0]
+    gs = [f["grass_sat"] for f in frames.values() if f["grass_sat"] is not None and f["grass_px"] > 2.0]
     mean["grass_sat"] = round(float(np.mean(gs)), 2) if gs else None
     mean["grass_frames"] = len(gs)
     return {"dir": str(d), "n": len(frames), "mean": mean,
             "p50_min": round(min(f["p50"] for f in frames.values()), 1),
             "p50_max": round(max(f["p50"] for f in frames.values()), 1),
-            "frames": {k: {kk: round(vv, 2) for kk, vv in v.items()} for k, v in frames.items()}}
+            "frames": {
+                name: {key: round(value, 2) if value is not None else None for key, value in stats.items()}
+                for name, stats in frames.items()
+            }}
 
 
 if __name__ == "__main__":
@@ -75,4 +79,4 @@ if __name__ == "__main__":
         else:
             print(f"{r['dir']}: n={r['n']} mean {r['mean']} p50 {r['p50_min']}-{r['p50_max']}")
     if out:
-        Path(out).write_text(json.dumps(res, indent=1))
+        Path(out).write_text(json.dumps(res, indent=1, allow_nan=False))
