@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `27b19e610`. TOP-20 rundy 11, ADR 0266, HANDOVER i raport B-226 sprawdzone. Parser ma tylko maksima całego zapisu. `memory.csv` dzieli oś z klatkami, a `process.csv` używa osobnego początku próbkowania.
 - Następny krok po dodaniu znacznika zegara i diagnostyki. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
+
+## codex-b250-s25 · implementacja i próba syntetyczna
+
+- Raport JSON i Markdown pokazuje pełne oraz diagnostyczne maksima z czasem i źródłem. Surowy QPC łączy zapis Windows z początkiem okna Unity. Kontrole budżetu przed/po są identyczne. Pytest PC i wznawianie pomiarów 78/78. Składnia PowerShell i zgodność QPC z zegarem launchera sprawdzone offline.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

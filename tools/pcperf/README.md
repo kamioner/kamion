@@ -40,6 +40,27 @@ Argumenty playera (czyta `PcMetricsOptions.Parse`): `-metrics <dir>` (wymagany),
 
 Nieznane kolumny → błąd (exit 2), bez cichego pomijania. Kody wyjścia parsera: 0 PASS/INCOMPLETE/NO_BUDGET, 1 FAIL, 2 INVALID.
 
+### Szczyty pamięci (B-250)
+
+`metrics.memory_peaks` w JSON i tabela „Pamięć i ładowanie” w Markdown pokazują oddzielnie szczyt z całego
+pliku oraz z przedziału od końca rozgrzewki do ostatniej zapisanej klatki (obie granice włącznie). Każdy szczyt
+to największa z dostępnych próbek danego licznika w MiB. Remis wygrywa pierwszy wiersz w pliku. Zapis obejmuje
+źródło, czas próbki na osi CSV, czas względem początku okna klatek i fazę. Faza ładowania i nazwa sceny wynikają
+z przedziału `[loadStart_s, firstFrameEnd_s)` w `run.json.loads`. Granice faz są przybliżone przez częstotliwość
+próbkowania, czas odczytu liczników oraz dokładność znaczników rozpoczęcia ładowania.
+
+Nowy player Windows zapisuje `recording.windowStartQpcTicks` oraz `recording.qpcFrequency`. Launcher zapisuje
+`processSampleOriginQpcTicks` i `qpcFrequency` w `pc-metrics-meta.json`. Różnica znaczników podzielona przez
+wspólną częstotliwość daje początek okna klatek na osi `process.csv`. Czas w wierszu procesu oznacza koniec
+odczytu jego liczników. `memory.csv` już korzysta z osi klatek. Bez zgodnej pary znaczników raport podaje
+pełne maksimum procesu z czasem źródłowym i nieustaloną fazą. Okno po rozgrzewce ma wówczas wartość `null`.
+Tak samo raportowany jest brak próbki danego licznika w oknie.
+
+Werdykt ADR 0266 nadal używa `metrics.process.private_mb.peak` i `metrics.process.gpu_dedicated_mb.peak`
+z całego zapisu.
+
+### Ważność i rodzaj pomiaru
+
 Pomiar jest **nieważny** (INVALID): edytor, < `minFramesAfterWarmup` klatek, utrata fokusu, przepełniony bufor, koniec
 inny niż `duration`, warunki inne niż w klasie (rozdzielczość / tier / limit FPS; `--allow-context-mismatch` = tylko informacyjnie).
 Rodzaj pomiaru (`measurement_kind`, ADR 0266 „Uzupełnienie s23 (D76)”): `reference` (prawdziwy sprzęt klasy — `reference`

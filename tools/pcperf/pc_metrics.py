@@ -33,6 +33,8 @@ MACHINES_FORMAT = "kamion/pc-machines/1"
 FRAMES_HEADER = ["frame", "t_s", "frame_ms", "cpu_main_ms", "gpu_ms", "draw_calls", "batches", "setpass", "tris", "gc_count", "scene"]
 MEMORY_HEADER = ["t_s", "allocated_mb", "reserved_mb", "mono_used_mb", "mono_heap_mb", "gfx_driver_mb", "gc_count"]
 PROCESS_HEADER = ["t_s", "working_set_mb", "private_mb", "gpu_dedicated_mb", "gpu_shared_mb", "gpu_temp_c", "gpu_util_pct"]
+UNITY_MEMORY_KEYS = ("allocated_mb", "reserved_mb", "mono_heap_mb", "gfx_driver_mb")
+PROCESS_MEMORY_KEYS = ("working_set_mb", "private_mb", "gpu_dedicated_mb", "gpu_shared_mb")
 REPORT_THRESHOLDS_MS = (16.7, 33.3, 50.0, 66.7, 100.0)
 DEFAULT_BUDGET = Path(__file__).resolve().parent / "budgets" / "pc-budgets.json"
 DEFAULT_MACHINES = Path(__file__).resolve().parent / "budgets" / "pc-machines.json"
@@ -113,6 +115,26 @@ class Run:
     frames: list[dict[str, float]]
     memory: list[dict[str, float | None]]
     process: list[dict[str, float | None]]
+    process_window_start_s: float | None = None
+
+
+def _process_window_start(directory: Path, recording: dict[str, Any]) -> float | None:
+    """Czas początku okna Unity na osi process.csv, jeśli oba zapisy mają znaczniki QPC."""
+    meta_path = directory / "pc-metrics-meta.json"
+    if not meta_path.exists():
+        return None
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+    except ValueError:
+        return None
+    if not isinstance(meta, dict):
+        return None
+    start = recording.get("windowStartQpcTicks")
+    origin = meta.get("processSampleOriginQpcTicks")
+    freq = meta.get("qpcFrequency")
+    if not all(type(v) is int and v > 0 for v in (start, origin, freq)) or freq != recording.get("qpcFrequency"):
+        return None
+    return (start - origin) / freq
 
 
 def load_run(directory: Path) -> Run:
@@ -153,7 +175,8 @@ def load_run(directory: Path) -> Run:
     pp = directory / "process.csv"
     if pp.exists():
         process = [{k: _num(row[k]) for k in PROCESS_HEADER} for row in _read_csv(pp, PROCESS_HEADER)]
-    return Run(run, frames, memory, process)
+    window_start = _process_window_start(directory, run.get("recording") or {}) if process else None
+    return Run(run, frames, memory, process, window_start)
 
 
 def load_budget(path: Path) -> dict[str, Any]:
@@ -192,9 +215,67 @@ def load_machines(path: Path) -> dict[str, Any]:
 # ---------------------------------------------------------------- analiza
 
 
-def _peak(rows: list[dict[str, float | None]], key: str) -> float | None:
-    vals = [r[key] for r in rows if r.get(key) is not None and r[key] >= 0]
-    return max(vals) if vals else None
+def _peak_row(rows: list[dict[str, float | None]], key: str) -> dict[str, float | None] | None:
+    return max((row for row in rows if row.get(key) is not None and row[key] >= 0),
+               key=lambda row: row[key], default=None)
+
+
+def _memory_peaks(r: Run, warm: float, last_frame_s: float | None) -> dict[str, Any]:
+    recording_start = (r.run.get("recording") or {}).get("windowStartRealtime_s")
+    loads = r.run.get("loads") or []
+
+    def relative_time(row, origin_s):
+        t_s = row["t_s"]
+        if t_s is None or t_s < 0 or origin_s is None:
+            return None
+        # Zapis CSV ma mniejszą rozdzielczość niż nanosekunda.
+        return round(t_s - origin_s, 9)
+
+    def describe(row, key, origin_s):
+        if row is None:
+            return None
+        t_s = row["t_s"]
+        window_t_s = relative_time(row, origin_s)
+        scene = None
+        if window_t_s is None or last_frame_s is None:
+            phase = "unknown"
+        elif window_t_s < 0:
+            phase = "before_window"
+        elif window_t_s < warm:
+            phase = "warmup"
+        elif window_t_s <= last_frame_s:
+            phase = "post_warmup"
+        else:
+            phase = "after_window"
+        if window_t_s is not None and isinstance(recording_start, (int, float)):
+            unity_t_s = window_t_s + recording_start
+            for load in loads:
+                start, end = load.get("loadStart_s"), load.get("firstFrameEnd_s")
+                if isinstance(start, (int, float)) and isinstance(end, (int, float)) and 0 <= start <= unity_t_s < end:
+                    phase, scene = "loading", load.get("scene")
+                    break
+        return {"value_mb": row[key], "t_s": t_s, "window_t_s": window_t_s, "phase": phase, "load_scene": scene}
+
+    out = {}
+    for group, source, rows, keys, origin_s in (
+        ("unity_memory", "memory.csv", r.memory, UNITY_MEMORY_KEYS, 0.0),
+        ("process", "process.csv", r.process, PROCESS_MEMORY_KEYS, r.process_window_start_s),
+    ):
+        post = []
+        if origin_s is not None and last_frame_s is not None:
+            post = [row for row in rows if (t := relative_time(row, origin_s)) is not None and warm <= t <= last_frame_s]
+        out[group] = {
+            "source": source,
+            "window_start_s": origin_s,
+            "counters": {
+                key: {
+                    "full": describe(_peak_row(rows, key), key, origin_s),
+                    "post_warmup": describe(_peak_row(post, key), key, origin_s),
+                }
+                for key in keys
+            },
+        }
+    return out
 
 
 def analyze(r: Run, warmup_s: float | None = None) -> dict[str, Any]:
@@ -227,27 +308,25 @@ def analyze(r: Run, warmup_s: float | None = None) -> dict[str, Any]:
     gcs = [f["gc_count"] for f in win]
     out["gc"] = {"collections_in_window": int(gcs[-1] - gcs[0]) if len(gcs) > 1 else (0 if gcs else None)}
 
+    peaks = _memory_peaks(r, warm, r.frames[-1]["t_s"] if r.frames else None)
+    out["memory_peaks"] = peaks
     mem = r.memory
     out["unity_memory"] = {
-        "allocated_mb_peak": _peak(mem, "allocated_mb"),
-        "reserved_mb_peak": _peak(mem, "reserved_mb"),
-        "mono_heap_mb_peak": _peak(mem, "mono_heap_mb"),
-        "gfx_driver_mb_peak": _peak(mem, "gfx_driver_mb"),
-        "reserved_mb_per_min": None,
+        f"{key}_peak": peak["full"]["value_mb"] if peak["full"] else None
+        for key, peak in peaks["unity_memory"]["counters"].items()
     }
+    out["unity_memory"]["reserved_mb_per_min"] = None
     trend = [(m["t_s"], m["reserved_mb"]) for m in mem if m["t_s"] is not None and m["reserved_mb"] is not None and m["t_s"] >= warm]
     if trend:
         s = slope_per_minute([t for t, _ in trend], [y for _, y in trend])
         out["unity_memory"]["reserved_mb_per_min"] = round(s, 2) if s is not None else None
 
-    p = r.process
+    temp = _peak_row(r.process, "gpu_temp_c")
     out["process"] = {
-        "samples": len(p),
-        "working_set_mb": {"peak": _peak(p, "working_set_mb")},
-        "private_mb": {"peak": _peak(p, "private_mb")},
-        "gpu_dedicated_mb": {"peak": _peak(p, "gpu_dedicated_mb")},
-        "gpu_shared_mb": {"peak": _peak(p, "gpu_shared_mb")},
-        "gpu_temp_c": {"peak": _peak(p, "gpu_temp_c")},
+        "samples": len(r.process),
+        **{key: {"peak": peak["full"]["value_mb"] if peak["full"] else None}
+           for key, peak in peaks["process"]["counters"].items()},
+        "gpu_temp_c": {"peak": temp["gpu_temp_c"] if temp else None},
     }
     loads = [l for l in (r.run.get("loads") or []) if (l.get("seconds") or -1) >= 0]
     out["region_load_s"] = {
@@ -524,6 +603,21 @@ def _f(v: Any, nd: int = 2) -> str:
     return str(v)
 
 
+def _format_memory_peak(peak: dict[str, Any] | None) -> str:
+    if peak is None:
+        return "—"
+    phase = {
+        "loading": "ładowanie", "before_window": "przed oknem", "warmup": "rozgrzewka",
+        "post_warmup": "po rozgrzewce", "after_window": "po oknie", "unknown": "faza nieustalona",
+    }[peak["phase"]]
+    if peak["load_scene"]:
+        phase += f" ({peak['load_scene']})"
+    window_time = peak["window_t_s"]
+    aligned = f", {_f(window_time, 4)} s od startu okna klatek" if window_time is not None else ""
+    raw_time = f"{_f(peak['t_s'], 4)} s w CSV" if peak["t_s"] is not None else "brak czasu w CSV"
+    return f"{_f(peak['value_mb'], 2)} MiB · {raw_time}{aligned} · {phase}"
+
+
 def render_md(rep: dict[str, Any]) -> str:
     m = rep["metrics"]
     s = rep.get("system") or {}
@@ -579,10 +673,19 @@ def render_md(rep: dict[str, Any]) -> str:
     L.append("")
     L.append("## Pamięć i ładowanie")
     um, pr = m["unity_memory"], m["process"]
-    L.append(f"- Unity: allocated szczyt {_f(um['allocated_mb_peak'], 0)} MB, reserved szczyt {_f(um['reserved_mb_peak'], 0)} MB, "
-             f"trend reserved {_f(um['reserved_mb_per_min'], 2)} MB/min, sterownik grafiki {_f(um['gfx_driver_mb_peak'], 0)} MB (tylko development)")
-    L.append(f"- Proces (liczniki Windows): prywatna szczyt {_f(pr['private_mb']['peak'], 0)} MB, working set {_f(pr['working_set_mb']['peak'], 0)} MB, "
-             f"VRAM dedykowany {_f(pr['gpu_dedicated_mb']['peak'], 0)} MB, temp. GPU {_f(pr['gpu_temp_c']['peak'], 0)} °C")
+    L.append("Do limitów pamięci ADR 0266 trafiają maksima z całego zapisu. Okno diagnostyczne zaczyna się po rozgrzewce "
+             "i kończy na ostatniej zapisanej klatce.")
+    if pr["samples"] and m["memory_peaks"]["process"]["window_start_s"] is None:
+        L.append("Brak wspólnego znacznika zegara dla procesu i klatek. Dostępny jest czas na osi `process.csv`.")
+    L.append("")
+    L.append("| Licznik | Źródło | Cały zapis | Po rozgrzewce |")
+    L.append("|---|---|---|---|")
+    for group in m["memory_peaks"].values():
+        for key, peak in group["counters"].items():
+            L.append(f"| `{key}` | `{group['source']}` | {_format_memory_peak(peak['full'])} | "
+                     f"{_format_memory_peak(peak['post_warmup'])} |")
+    L.append("")
+    L.append(f"- Trend Unity reserved {_f(um['reserved_mb_per_min'], 2)} MiB/min, temp. GPU {_f(pr['gpu_temp_c']['peak'], 0)} °C")
     L.append(f"- GC w oknie: {m['gc']['collections_in_window']}")
     loads = m["region_load_s"]["loads"]
     L.append("- Ładowanie scen: " + (", ".join(f"{l['scene']} {_f(l['seconds'], 2)} s ({l['start']})" for l in loads) if loads else "—"))
