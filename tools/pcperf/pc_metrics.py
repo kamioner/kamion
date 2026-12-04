@@ -385,14 +385,56 @@ def context_mismatch(run: dict[str, Any], cls: dict[str, Any]) -> list[str]:
     return out
 
 
-def cross_check(in_game: dict[str, Any] | None, ft: dict[str, Any] | None, tol_ms: float = 0.01) -> dict[str, Any] | None:
-    """Zgodność percentyli policzonych w grze (run.json inGame, float32) z parserem (CSV z 3 miejscami po przecinku)."""
-    if not in_game or not ft or int(in_game.get("samples", 0)) <= 0:
-        return None
-    diffs = {k: abs(float(in_game[f"{k}Ms"]) - float(ft[k])) for k in ("p50", "p95", "p99")}
-    return {"samples_game": int(in_game["samples"]), "samples_parser": ft["samples"],
-            "max_diff_ms": round(max(diffs.values()), 4),
-            "ok": max(diffs.values()) <= tol_ms and int(in_game["samples"]) == ft["samples"]}
+def cross_check(r: Run, tol_ms: float = 0.01) -> dict[str, Any]:
+    """Porównaj podsumowanie rejestratora z CSV w oknie zapisanym przez playera."""
+    in_game = r.run.get("inGame")
+    if in_game is None or (isinstance(in_game, dict) and in_game.get("samples", 0) == 0
+                           and all(in_game.get(key, 0) == 0 for key in ("p50Ms", "p95Ms", "p99Ms"))):
+        return {"ok": None, "reasons": ["brak próbek w run.json.inGame"]}
+    samples = in_game.get("samples") if isinstance(in_game, dict) else None
+    if type(samples) is not int or samples < 0:
+        return {"ok": False, "reasons": ["run.json.inGame.samples musi być nieujemną liczbą całkowitą"]}
+
+    warmup = (r.run.get("options") or {}).get("warmupSeconds")
+    if warmup is None:
+        return {"ok": None, "reasons": ["brak run.json.options.warmupSeconds dla okna rejestratora"]}
+    warmup = float(warmup)
+    if not math.isfinite(warmup) or warmup < 0:
+        return {"ok": False, "reasons": ["run.json.options.warmupSeconds musi być skończony i nieujemny"]}
+
+    # Player porównuje surowy czas, a zapis t_s w CSV ma 4 miejsca po przecinku.
+    # Liczba próbek wskazuje sufiks tylko w granicach niepewności tego zaokrąglenia.
+    half_tick = 0.00005 + 1e-12
+    min_count = sum(f["t_s"] > warmup + half_tick for f in r.frames)
+    max_count = sum(f["t_s"] >= warmup - half_tick for f in r.frames)
+    csv_count = sum(f["t_s"] >= warmup for f in r.frames)
+    count_matches = min_count <= samples <= max_count
+    compare_count = samples if count_matches else csv_count
+    ft = summarize([f["frame_ms"] for f in r.frames[len(r.frames) - compare_count:]])
+    reasons = []
+    if not count_matches:
+        reasons.append(f"inGame.samples: gra {samples}, CSV {csv_count} (dopuszczalny zakres {min_count}–{max_count})")
+
+    diffs = []
+    for k in ("p50", "p95", "p99"):
+        key = f"{k}Ms"
+        value = in_game.get(key)
+        if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+            reasons.append(f"inGame.{key} musi być skończony i dodatni")
+        elif ft is not None:
+            diff = abs(value - ft[k])
+            diffs.append(diff)
+            if diff > tol_ms:
+                reasons.append(f"inGame.{key}: gra {value:g} ms, CSV {ft[k]:g} ms (tolerancja {tol_ms:g} ms)")
+    return {
+        "ok": not reasons,
+        "reasons": reasons,
+        "warmup_s": warmup,
+        "samples_game": samples,
+        "samples_parser": csv_count,
+        "samples_compared": compare_count,
+        "max_diff_ms": round(max(diffs), 4) if diffs else None,
+    }
 
 
 def is_reference_machine(run: dict[str, Any], budget: dict[str, Any]) -> bool:
@@ -509,8 +551,11 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
         "in_game": r.run.get("inGame"),
         "metrics": {k: v for k, v in a.items() if not k.startswith("_")},
         "invalid_reasons": validity(r, a, budget),
-        "cross_check": cross_check(r.run.get("inGame"), a.get("frame_ms")),
+        "cross_check": cross_check(r),
     }
+    cc = report["cross_check"]
+    if cc["ok"] is False:
+        report["invalid_reasons"].extend(f"kontrola krzyżowa: {reason}" for reason in cc["reasons"])
     verdict = "NO_BUDGET"
     checks = []
     if budget is not None and cls_name:
@@ -637,11 +682,14 @@ def render_md(rep: dict[str, Any]) -> str:
     L.append(f"- GC w oknie: {m['gc']['collections_in_window']}")
     loads = m["region_load_s"]["loads"]
     L.append("- Ładowanie scen: " + (", ".join(f"{l['scene']} {_f(l['seconds'], 2)} s ({l['start']})" for l in loads) if loads else "—"))
-    ig = rep.get("in_game")
-    cc = rep.get("cross_check")
-    if ig and cc:
-        L.append(f"- Kontrola krzyżowa (percentyle liczone w grze): p50 {_f(ig.get('p50Ms'))} / p95 {_f(ig.get('p95Ms'))} / p99 {_f(ig.get('p99Ms'))} ms"
-                 f" — {'zgodne' if cc['ok'] else 'NIEZGODNE'} z parserem (maks. różnica {_f(cc['max_diff_ms'], 3)} ms)")
+    cc = rep["cross_check"]
+    if cc["ok"] is None:
+        L.append(f"- Kontrola krzyżowa pominięta ({cc['reasons'][0]}).")
+    elif "warmup_s" in cc:
+        L.append(f"- Kontrola krzyżowa w oknie rejestratora po {_f(cc['warmup_s'], 4)} s: "
+                 f"{'zgodne' if cc['ok'] else 'NIEZGODNE'}, gra {cc['samples_game']} klatek, "
+                 f"CSV {cc['samples_parser']}, porównano {cc['samples_compared']} "
+                 f"(maks. różnica percentyli {_f(cc['max_diff_ms'], 4)} ms).")
     if rep["checks"]:
         L.append("")
         L.append("## Budżet")

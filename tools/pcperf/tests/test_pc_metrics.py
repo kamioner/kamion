@@ -443,22 +443,6 @@ def test_docs03_table_matches_budget_file():
             assert f"{v:.1f}".replace(".", ",") in line, (row, cls, v)
 
 
-def test_cross_check_with_in_game_percentiles(tmp_path):
-    d = make_run(tmp_path, steady(6000, 15.0))
-    rep0 = pm.evaluate(pm.load_run(d), None, None)
-    assert rep0["cross_check"] is None                 # inGame.samples == 0 -> brak kontroli
-    n = rep0["metrics"]["frames_window"]
-    j = json.loads((d / "run.json").read_text())
-    j["inGame"].update({"samples": n, "p50Ms": 15.0, "p95Ms": 15.0, "p99Ms": 15.0})
-    (d / "run.json").write_text(json.dumps(j))
-    cc = pm.evaluate(pm.load_run(d), None, None)["cross_check"]
-    assert cc["ok"] is True and cc["samples_game"] == n
-    j["inGame"]["p99Ms"] = 16.0
-    (d / "run.json").write_text(json.dumps(j))
-    cc2 = pm.evaluate(pm.load_run(d), None, None)["cross_check"]
-    assert cc2["ok"] is False and cc2["max_diff_ms"] == pytest.approx(1.0)
-
-
 # ---------------------------------------------------------------- D76: emulacja klas na maszynie deweloperskiej
 
 DEV_GPU = dict(gpu="NVIDIA GeForce RTX 5070", gpu_vendor="NVIDIA", cpu="Intel(R) Core(TM) Ultra 7 270K Plus")
@@ -469,6 +453,68 @@ REC_EMU = dict(width=1920, height=1080, tier="High", target_fps=60)
 def _eval(d, cls, machines=None, **kw):
     return pm.evaluate(pm.load_run(d), pm.load_budget(BUDGET), cls,
                        machines=pm.load_machines(MACHINES) if machines is None else machines, **kw)
+
+
+@pytest.mark.parametrize("changes,warmup,reason", [
+    ({}, None, None),
+    ({"p99Ms": 16.0}, None, "inGame.p99Ms"),
+    ({"samples": 5665}, None, "inGame.samples"),
+    ({"samples": 0}, None, "inGame.samples"),
+    ({}, 7.0, None),
+    ({"p95Ms": 16.0}, 7.0, "inGame.p95Ms"),
+])
+def test_cross_check_with_in_game_percentiles(tmp_path, changes, warmup, reason):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    meta = d / "run.json"
+    run = json.loads(meta.read_text())
+    run["inGame"].update(samples=5666, p50Ms=15.0, p95Ms=15.0, p99Ms=15.0)
+    run["inGame"].update(changes)
+    meta.write_text(json.dumps(run))
+
+    args = ["--warmup", str(warmup)] if warmup is not None else []
+    assert pm.main([str(d), "--class", "zalecany", *args]) == (2 if reason else 0)
+    rep = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert rep["verdict"] == ("INVALID" if reason else "PASS")
+    assert rep["gate_eligible"] is (reason is None)
+    cc = rep["cross_check"]
+    assert cc["ok"] is (reason is None)
+    assert cc["warmup_s"] == 5.0 and cc["samples_parser"] == 5666
+    assert rep["metrics"]["frames_window"] == (5533 if warmup else 5666)
+    if reason:
+        assert any(reason in msg for msg in rep["invalid_reasons"])
+        assert reason in (d / "pc-report.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("legacy", ["missing_summary", "zero_samples", "missing_warmup"])
+def test_cross_check_legacy_run(tmp_path, legacy):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    meta = d / "run.json"
+    run = json.loads(meta.read_text())
+    if legacy == "missing_summary":
+        del run["inGame"]
+    elif legacy == "missing_warmup":
+        run["inGame"].update(samples=5666, p50Ms=15.0, p95Ms=15.0, p99Ms=15.0)
+        del run["options"]["warmupSeconds"]
+    meta.write_text(json.dumps(run))
+    rep = _eval(d, "zalecany")
+    assert rep["verdict"] == "PASS" and rep["gate_eligible"] is True
+    assert rep["cross_check"]["ok"] is None
+    assert "Kontrola krzyżowa pominięta" in pm.render_md(rep)
+
+
+@pytest.mark.parametrize("warmup,samples,csv_count", [(5.0, 5500, 5501), (5.00003, 5501, 5500)])
+def test_cross_check_accepts_timestamp_rounding_at_boundary(tmp_path, warmup, samples, csv_count):
+    # Klatka na granicy ma 30 ms. Zmienia p99, bo pozostałe 55 wolnych klatek to dokładnie 1%.
+    frames = steady(6001, 15.0)
+    frames[500:556] = [30.0] * 56
+    d = make_run(tmp_path, frames, fps_dt=0.01, warmup=warmup, **DEV_GPU)
+    meta = d / "run.json"
+    run = json.loads(meta.read_text())
+    run["inGame"].update(samples=samples, p50Ms=15.0, p95Ms=15.0, p99Ms=30.0 if samples == 5501 else 15.0)
+    meta.write_text(json.dumps(run))
+    cc = _eval(d, "zalecany")["cross_check"]
+    assert cc["ok"] is True
+    assert cc["samples_parser"] == csv_count and cc["samples_compared"] == samples
 
 
 @pytest.mark.parametrize("cls,cond,ms", [("min", MIN_EMU, 30.0), ("zalecany", REC_EMU, 15.0)])

@@ -172,3 +172,11 @@ skrót → menu wynoszą syntetycznie 2870 i 1730 ms, a wybór → jazda 1230 i 
 - Przy `endReason=duration` parser wymaga liczbowego `options.seconds` większego od rozgrzewki. Ostatnie `t_s` musi dojść do deklarowanego końca z tolerancją 0,0001 s wynikającą z zapisu F4. Raport MD podaje deklarowaną długość okna obok zmierzonej rozpiętości próbek po rozgrzewce.
 - Od końca rozgrzewki znikający lub powtarzający się numer klatki oznacza `INVALID`. Skok o dwa jest dopuszczalny przy zmianie sceny potwierdzonej w `loads[]` przez `firstFrameEnd_s` przeliczone względem `windowStartRealtime_s`. Recorder celowo opuszcza pierwszy Update nowej sceny.
 - Jeśli odstęp od poprzedniego `t_s` lub końca rozgrzewki, po odjęciu czasu zarejestrowanej klatki, przekracza 1 s (`WORKING_VALUE`), zapis również dostaje `INVALID` i kod 2. Czas zapisanej wolnej klatki dalej wchodzi do budżetu. Próg kompensuje możliwe różnice zegara Update i `frame_ms`. Pomiar progu w playerze jest `UNVERIFIED`.
+
+## Uzupełnienie s25 (B-249) — zgodność podsumowania z CSV
+
+Rozbieżność liczby próbek lub p50/p95/p99 pomiędzy `run.json.inGame` i CSV unieważnia pomiar (exit 2).
+Kontrola korzysta z okna rejestratora i dotychczasowej tolerancji percentyli 0,01 ms. Przy granicy okna
+uwzględnia dokładność zapisu czasu w CSV. `--warmup` zmienia okno statystyk budżetu, a wynik weryfikacji
+okna źródłowego obowiązuje w obu przypadkach. Raport podaje powód rozbieżności lub pominięcia kontroli dla zapisu
+historycznego. Szczegóły pól i warunków pominięcia są w [README parsera](../../tools/pcperf/README.md).
