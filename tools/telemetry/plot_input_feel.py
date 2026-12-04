@@ -9,6 +9,8 @@ Usage:
 
 One PNG per case: command, cab wheel, road-wheel angle, lateral offset (and target), yaw rate, lateral acceleration
 (tractor / trailer), articulation; before = grey, after = blue. One measure per panel, no dual axes.
+With one directory, plot a single blue series without an A/B legend. Every requested case must have a CSV
+in each supplied directory. Missing CSVs are reported by case and side before any PNG is written (exit 2).
 """
 from __future__ import annotations
 
@@ -41,15 +43,26 @@ def main() -> None:
     ap.add_argument("--cases", required=True)
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
+    if len(a.dirs) > 2:
+        ap.error("expected one directory for a single series or two directories for an A/B comparison")
+    comparison = len(a.dirs) == 2
+    styles = [("#8a8980", "przed"), ("#2a78d6", "po")] if comparison else [("#2a78d6", "")]
+    sources = list(zip(styles, a.dirs))
+    cases = a.cases.split(",")
+    missing = []
+    for case in cases:
+        for (_, label), directory in sources:
+            path = directory / f"{case}.csv"
+            if not path.is_file():
+                missing.append(f"{case} ({label or 'pojedynczy'}): {path}")
+    if missing:
+        ap.error("missing trace CSV:\n  " + "\n  ".join(missing))
+
     a.out.mkdir(parents=True, exist_ok=True)
-    styles = [("#8a8980", "przed"), ("#2a78d6", "po")] if len(a.dirs) > 1 else [("#2a78d6", "")]
-    for case in a.cases.split(","):
+    for case in cases:
         fig, axs = plt.subplots(3, 3, figsize=(13, 8.5))
-        for (color, label), d in zip(styles, a.dirs):
-            p = d / f"{case}.csv"
-            if not p.exists():
-                continue
-            t = load(p)
+        for (color, label), directory in sources:
+            t = load(directory / f"{case}.csv")
             for ax, (k, title) in zip(axs.flat, PANELS):
                 ax.plot(t["t"], t[k], color=color, lw=1.3, label=label or None)
                 if k == "lat_m" and np.any(t["target_m"] != 0):
@@ -59,7 +72,7 @@ def main() -> None:
                 ax.tick_params(labelsize=8)
         for ax in axs[-1]:
             ax.set_xlabel("t [s]", fontsize=8)
-        if len(a.dirs) > 1:
+        if comparison:
             axs.flat[0].legend(fontsize=8, frameon=False)
         fig.suptitle(case, x=0.01, ha="left", fontsize=11)
         fig.tight_layout()

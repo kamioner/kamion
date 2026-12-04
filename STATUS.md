@@ -2365,3 +2365,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-370: sprawdzono kod, HANDOVER i raporty. Na bazie 67afc2883 brak śladu „po” w A/B nadal daje 1 PNG i kod 0 bez ostrzeżenia. Źródłowy ślad pochodzi z ADR 0312.
 - Następny krok: `git diff -- tools/telemetry/plot_input_feel.py docs/PHYSICS_VALIDATION.md` po wprowadzeniu walidacji wejścia przed renderowaniem.
+
+- B-370: CLI sprawdza każdą wskazaną stronę przed zapisem PNG i zwraca kod 2 z listą braków. Udokumentowano jeden katalog oraz dodano cztery próby regresyjne.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_plot_input_feel.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

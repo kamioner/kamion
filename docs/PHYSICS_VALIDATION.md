@@ -561,6 +561,9 @@ the game's own keyboard / pad chain (`KeyboardAxisRamp`, `PadSteerFilter`, `Stee
 and `steering_feel.json`): full key / stick held at 20-90 km/h (40 t, cargo CoG 2.6 m, and empty), a 0.1 s key tap, and lane
 changes by a human model (keyboard bang-bang with hysteresis; pad proportional, gains 0.25 / 0.5 / 1.0 per m). Plots:
 `uv run tools/telemetry/plot_input_feel.py <before> <after> --cases ... --out <dir>`.
+The A/B legend labels the two traces `przed` (before) and `po` (after). Pass a single directory to plot one
+blue trace without an A/B legend. Every requested case needs a CSV in each supplied directory. A missing CSV
+is reported with its case, side and path. The command exits with status 2 before writing any PNG in that invocation.
 Before ADR 0312 a held key tipped the high-CoG 40 t combination at 30-90 km/h (wheel lift; rollover at 80/90); after: no
 wheel lift, tractor peak ≤ 2.53 m/s², trailer ≤ 2.39 m/s² (< 0.8 x the 3.3 m/s² threshold of `rollover_r50_cog_high`);
 a tap moves the combination 0.26 m in 4 s at 50/80 km/h (was 0.70 / 0.65). The 159-run suite is unchanged (987/987 PASS).
