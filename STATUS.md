@@ -2368,3 +2368,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-366: walidacja porównuje deklarację pełnego cyklu z odcinkiem start–park, dopuszcza 1 ms kwantyzacji i odrzuca zły ślad przed zapisem pomiaru. Dodano 8 prób regresji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/audio')`.
+
+- B-366: odbiór offline PASS. Audio 235/235, GIS 77/77. Błędne 10/100 ms kończy się kodem 1 przed zapisem, poprawny ślad daje identyczne 4 pliki. Obejrzano PNG, raport i dowody skopiowano do artifacts/codex-b366-s25.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b366-s25`. Odbiór Unity opisano w WYNIKI.md, kafle do odświeżenia: 0.
