@@ -101,3 +101,30 @@ def test_log_only_keeps_diagnostic_output(timely_log, capsys):
     assert sr.main(["--log", str(timely_log)]) == 0
     output = capsys.readouterr().out
     assert "STREAM  on:" in output and "ready 1" in output and "GATE    PASS" in output
+
+
+@pytest.mark.parametrize(("distance_m", "expected_failure"), [
+    (None, "no streamed tile ready"),
+    (212, None),
+    (0, "already inside"),
+])
+def test_corridor_gate_requires_a_timely_ready(tmp_path, capsys, distance_m, expected_failure):
+    lines = LOG.splitlines(keepends=True)
+    run = "".join(lines[:2])
+    if distance_m is not None:
+        run += lines[2] + lines[3].replace("vehicle 212 m", f"vehicle {distance_m} m")
+    log_path = tmp_path / "player.log"
+    log_path.write_text(run, encoding="utf-8")
+
+    args = ["--log", str(log_path), "--json"]
+    assert sr.main([*args, "--gate"]) == (0 if expected_failure is None else 1)
+    report = json.loads(capsys.readouterr().out)
+    assert [tile["vehicle_m"] for tile in report["log"]["ready"]] == ([] if distance_m is None else [distance_m])
+    if expected_failure is None:
+        assert report["gate_failures"] == []
+    else:
+        assert len(report["gate_failures"]) == 1
+        assert expected_failure in report["gate_failures"][0]
+
+    assert sr.main(args) == 0
+    assert json.loads(capsys.readouterr().out) == report
