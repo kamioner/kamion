@@ -6,10 +6,10 @@ filter when ffmpeg is on PATH, and prints the gain that puts the segment on the 
 
     uv run python lufs_calibrate.py <capture.wav> --seg drive:8:62 --current-db 0 [--target -18] [--out dir --label x]
 
-new_gain_db = current_db + (target - measured_integrated); the true peak after the change is
-measured_true_peak + (new - current) and must stay <= the ceiling (-1 dBTP), otherwise the script refuses (exit 2):
-the fix would then be a limiter or a mix change, not a bus gain. Exit 0 = within +-tolerance already, 1 = change needed
-(the new value is printed), 2 = the change would break the true-peak ceiling or the gain range.
+Within the LUFS tolerance, keep the current gain and check the measured true peak against the ceiling (-1 dBTP).
+Outside the tolerance, propose current_db + (target - measured_integrated) and check the estimated true peak.
+Exit 0 = current level and peak accepted, 1 = adjustment within the gain range and peak ceiling,
+2 = the measured or predicted peak exceeds the ceiling, or the proposed gain is out of range.
 """
 from __future__ import annotations
 
@@ -50,16 +50,15 @@ def ffmpeg_ebur128(wav: Path, t0: float, t1: float) -> dict | None:
 def plan(measured_i: float, measured_tp: float, current_db: float, target: float, tol: float, ceiling: float) -> dict:
     """Pure decision (unit-tested): new gain, predicted level / true peak, verdict code."""
     delta = target - measured_i
-    new_db = round(current_db + delta, 2)
-    pred_tp = measured_tp + delta
     if abs(delta) <= tol:
-        code = 0
-    elif pred_tp > ceiling or not (GAIN_RANGE_DB[0] <= new_db <= GAIN_RANGE_DB[1]):
-        code = 2
+        delta = 0.0
+        new_db = current_db
+        code = 0 if measured_tp <= ceiling else 2
     else:
-        code = 1
+        new_db = round(current_db + delta, 2)
+        code = 1 if measured_tp + delta <= ceiling and GAIN_RANGE_DB[0] <= new_db <= GAIN_RANGE_DB[1] else 2
     return {"delta_db": round(delta, 2), "new_gain_db": new_db, "predicted_lufs": round(measured_i + delta, 2),
-            "predicted_true_peak_dbtp": round(pred_tp, 2), "code": code}
+            "predicted_true_peak_dbtp": round(measured_tp + delta, 2), "code": code}
 
 
 def main() -> int:
