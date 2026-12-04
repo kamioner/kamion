@@ -2236,3 +2236,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-review-main-s25 — raport końcowy
 - P1 ZIP poprawiony w dwóch commitach. Końcowy pytest 384/384 w UTF-8, raport obejmuje otwarte P2/P3, logi i PNG przed/po. Unity, świeże kadry i próba na buildzie #12 do odbioru lidera.
 - Następny krok lidera po publikacji: `uv run --no-project python scripts/package-windows.py '<katalog buildu #12>' --dry-run`. Raport: `artifacts/codex-review-main-s25/WYNIKI.md`.
+
+### codex-b320-s25 — rozpoznanie
+
+- Raport rundy 15 i ADR 0235, 0261, 0276 przeczytane. Kod nadal akceptuje aliasy WorldC w obcym katalogu. W HANDOVER i raportach brak dowodu zamknięcia B-320.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_build_hygiene.py -k canonical_scene_rosters`.
