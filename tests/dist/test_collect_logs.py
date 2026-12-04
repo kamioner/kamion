@@ -14,6 +14,32 @@ from test_postbuild_windows import SHA, make_build, pb
 COLLECTOR = Path(__file__).resolve().parents[2] / "scripts" / "collect-logs.ps1"
 SHELLS = [shell for name in ("powershell", "pwsh") if (shell := shutil.which(name))]
 
+FAULT_WRAPPER = r"""
+param([string]$Collector, [string]$OutDir, [string]$Fault)
+
+function Copy-Item {
+    param([string]$LiteralPath, [string]$Destination, [switch]$Recurse, [switch]$Force)
+    if ($Fault -eq 'copy' -and [IO.Path]::GetFileName($LiteralPath) -eq 'Player-prev.log') {
+        if (-not (Test-Path -LiteralPath (Join-Path (Split-Path $Destination) 'Player.log'))) {
+            throw 'Test setup failed: Player.log has not been copied'
+        }
+        throw 'fixture-copy-failure'
+    }
+    Microsoft.PowerShell.Management\Copy-Item @PSBoundParameters
+}
+
+function New-Object {
+    param([string]$TypeName, [object[]]$ArgumentList)
+    if ($Fault -eq 'anonymize' -and $TypeName -eq 'Text.UTF8Encoding') {
+        throw 'fixture-anonymize-failure'
+    }
+    Microsoft.PowerShell.Utility\New-Object @PSBoundParameters
+}
+
+& $Collector -OutDir $OutDir -NoCrashes
+exit $LASTEXITCODE
+"""
+
 
 def build_pair(root):
     a = make_build(root / "a")
@@ -30,7 +56,7 @@ def boot_line(identity):
             " unity=6000.3.28f1 platform=Windows\n")
 
 
-def collect(root, shell, build, current, previous, collector=COLLECTOR):
+def run_collector(root, shell, build, current, previous, fault=None):
     env = dict(os.environ, USERNAME="fixture-user", COMPUTERNAME="fixture-pc")
     # Each engine initializes its own module path (the caller may be another PowerShell version).
     env.pop("PSMODULEPATH", None)
@@ -48,14 +74,23 @@ def collect(root, shell, build, current, previous, collector=COLLECTOR):
     out = root / "out"
     out.mkdir()
     script = build / "collect-logs.ps1"
-    shutil.copyfile(collector, script)
+    shutil.copyfile(COLLECTOR, script)
+    args = ["-File", str(script), "-OutDir", str(out), "-NoCrashes"]
+    if fault:
+        wrapper = root / "inject-fault.ps1"
+        wrapper.write_text(FAULT_WRAPPER, encoding="ascii")
+        args = ["-File", str(wrapper), "-Collector", str(script), "-OutDir", str(out), "-Fault", fault]
     result = subprocess.run(
-        [shell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script),
-         "-OutDir", str(out), "-NoCrashes"],
+        [shell, "-NoProfile", "-ExecutionPolicy", "Bypass", *args],
         env=env, cwd=root, capture_output=True, timeout=60,
     )
+    return result
+
+
+def collect(root, shell, build, current, previous):
+    result = run_collector(root, shell, build, current, previous)
     assert result.returncode == 0, (result.stdout, result.stderr)
-    [bundle] = out.glob("*.zip")
+    [bundle] = (root / "out").glob("*.zip")
     with ZipFile(bundle) as archive:
         for name, log in (("Player.log", current), ("Player-prev.log", previous)):
             path = f"logs/{name}"
@@ -96,3 +131,27 @@ def test_log_bundle_build_identity(tmp_path, shell, case):
         f"FILE_BUILD logs/Player-prev.log : {expected_previous}",
         "FILE_BUILD logs/diag/summary.json : unknown (no verified link to a Player log)",
     ]
+
+
+@pytest.mark.parametrize("shell", SHELLS, ids=lambda shell: Path(shell).stem)
+@pytest.mark.parametrize("fault", ["copy", "anonymize", None], ids=["copy", "anonymize", "success"])
+def test_log_bundle_staging(tmp_path, shell, fault):
+    build = tmp_path / "build"
+    build.mkdir()
+    root = tmp_path / "session"
+    log = "fixture-user on FIXTURE-PC\n"
+    result = run_collector(root, shell, build, log, log, fault=fault)
+    stages = list((root / "TEMP").glob("kamion-logs-*"))
+    bundles = list((root / "out").glob("*.zip"))
+    if fault:
+        message = f"fixture-{fault}-failure".encode("ascii")
+        assert message in result.stdout + result.stderr, (result.stdout, result.stderr)
+        assert (result.returncode, len(stages), len(bundles)) == (1, 0, 0)
+        assert b"Nie uda" in result.stdout and message in result.stdout
+    else:
+        assert (result.returncode, len(stages), len(bundles)) == (0, 0, 1)
+        with ZipFile(bundles[0]) as archive:
+            assert archive.testzip() is None
+            assert "system.txt" in archive.namelist()
+            for name in ("Player.log", "Player-prev.log"):
+                assert archive.read(f"logs/{name}") == b"<user> on <pc>\n"
