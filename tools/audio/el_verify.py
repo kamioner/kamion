@@ -6,7 +6,8 @@ Reads game/Assets/_Project/Audio/ElevenLabs/el_manifest.json and its WAVs from t
 (defaults to this checkout). Writes artifacts/audio-regen01/verify/{verify.json,timbre.json,grid_*.png}
 in this checkout.
 Per loop: dominant 20-120 Hz line vs rpm_exact/20 (error %), seam jump ratio (|x[0]-x[-1]| / p99.9 |dx|),
-HF spike at the wrap of the loop played twice (dB over median), LUFS and peak. Exit 1 when a loop fails
+HF spike at the wrap of the loop played twice (dB over median), LUFS and peak. The timbre report identifies
+incomplete engine rows in both modes. Exit 1 when the engine grid is incomplete or a loop fails
 (pitch error > 4 %, seam ratio >= 1, wrap spike >= 6 dB, peak > -1 dBFS).
 """
 
@@ -14,6 +15,7 @@ from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import matplotlib
@@ -25,6 +27,7 @@ import soundfile as sf  # noqa: E402
 from scipy import signal  # noqa: E402
 
 from el_analyze import db, lufs, prominence_db, seam, welch_db, yin_f0  # noqa: E402
+from el_prepare import GRID  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MAN = ROOT / "game" / "Assets" / "_Project" / "Audio" / "ElevenLabs" / "el_manifest.json"
@@ -66,10 +69,26 @@ def timbre_steps(man: dict, root: Path) -> dict:
         for layer in ("off", "on"):
             cells = sorted([c for c in man["clips"] if c["kind"] == "engine" and c["perspective"] == persp and c["layer"] == layer],
                            key=lambda c: c["rpm"])
-            bl = [band_levels(sf.read(root / c["file"])[0], 48000) for c in cells]
-            steps = [float(np.mean(np.abs(bl[i + 1] - bl[i]))) for i in range(len(bl) - 1)]
-            out[f"{persp}_{layer}"] = {"steps_db": [round(v, 2) for v in steps], "mean_db": round(float(np.mean(steps)), 2),
-                                       "sources": len({c["source"] for c in cells})}
+            counts = Counter(c["rpm"] for c in cells)
+            missing = sorted(set(GRID) - counts.keys())
+            duplicates = sorted(rpm for rpm, count in counts.items() if count > 1)
+            unexpected = sorted(counts.keys() - set(GRID))
+            incomplete = bool(missing or duplicates or unexpected)
+            row = {
+                "status": "incomplete" if incomplete else "complete",
+                "missing_rpms": missing,
+                "duplicate_rpms": duplicates,
+                "unexpected_rpms": unexpected,
+                "steps_db": [],
+                "mean_db": None,
+                "sources": len({c["source"] for c in cells}),
+            }
+            if not incomplete:
+                bl = [band_levels(sf.read(root / c["file"])[0], 48000) for c in cells]
+                steps = [float(np.mean(np.abs(right - left))) for left, right in zip(bl, bl[1:])]
+                row["steps_db"] = [round(v, 2) for v in steps]
+                row["mean_db"] = round(float(np.mean(steps)), 2)
+            out[f"{persp}_{layer}"] = row
     return out
 
 
@@ -83,11 +102,13 @@ def main() -> int:
     root = Path(a.root)
     man = json.loads((root / MAN.relative_to(ROOT)).read_text(encoding="utf-8"))
     ts = timbre_steps(man, root)
-    print("timbre steps between adjacent cells:", json.dumps(ts))
+    print("timbre steps between adjacent cells:", json.dumps(ts, allow_nan=False))
+    if any(row["status"] == "incomplete" for row in ts.values()):
+        return 1
     if a.timbre_only:
         return 0
     (OUT).mkdir(parents=True, exist_ok=True)
-    (OUT / "timbre.json").write_text(json.dumps(ts, indent=1), encoding="utf-8")
+    (OUT / "timbre.json").write_text(json.dumps(ts, indent=1, allow_nan=False), encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
     res, bad = [], []
     loops = [dict(c, loop=True) for c in man["clips"]] + [s for s in man["sfx"] if s["loop"]]
@@ -117,10 +138,10 @@ def main() -> int:
     # grid sheet: every engine cell, loop played twice (wrap in the middle), 0-300 Hz with rpm/20 harmonics
     for persp in ("ext", "cab"):
         cells = [c for c in man["clips"] if c["kind"] == "engine" and c["perspective"] == persp]
-        fig, axs = plt.subplots(2, 6, figsize=(18, 6), squeeze=False)
+        fig, axs = plt.subplots(2, len(GRID), figsize=(18, 6), squeeze=False)
         for c in cells:
             i = 0 if c["layer"] == "off" else 1
-            j = man["rpm_grid"].index(c["rpm"])
+            j = GRID.index(c["rpm"])
             x, fs = sf.read(root / c["file"])
             y = np.tile(x, 2)
             f, t, S = signal.spectrogram(y, fs, nperseg=1 << 14, noverlap=(1 << 14) * 7 // 8)
