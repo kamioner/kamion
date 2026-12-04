@@ -2069,3 +2069,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b263-s25 · rozpoznanie
+
+- ADR 0210/0213, raport rundy 12 i kod potwierdzają lukę w `water.Plan`. Znaleziono 9 lokalnych migawek `water_sources.json`; wszystkie zawarte w nich osie BDOT mają szerokość i położenie „na powierzchni”.
+- Następny krok. `git diff -- tools/worldgen/streetscape/water.py tests/gis/test_water_b263.py` po dodaniu fallbacku i prób regresyjnych.
