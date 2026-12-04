@@ -2089,3 +2089,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zaliczony. Raport i dowody w artifacts/codex-b265-s25. Kontrola Unity oraz odświeżenie dw678-09 i dk65-grajewo-09 po #12 należą do lidera.
 - Następny krok dla lidera. `git log --first-parent --oneline 18edbd96a..codex-b265-s25` i odbiór zgodnie z WYNIKI.md.
+
+## codex-backlog-r13-s25 · rozpoznanie
+
+- Przeczytano zasady, raporty rund 6–12, BACKLOG i wpis HANDOVER o rundzie 13. Ostatnie zgłoszone ID to B-273. Baza audytu 7cd23052c.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz próby narzędzi offline.
