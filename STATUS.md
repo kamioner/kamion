@@ -2085,3 +2085,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Pytest przez `wgpy.cmd`: 77/77. Model float32 na dwóch GLB High: 7200 → 10 identycznych par map w Kleeberga i 1059 → 4 na Białostoczku. Po przesunięciu X/Z o −2048/+4096 m i odwróceniu kolejności nie zmieniła się żadna z 80 416 decyzji.
 - Odizolowany fragment FXC przechodzi `ps_4_0` i `ps_5_0` w float32 (63 → 79 slotów). Wymuszona próba `min16float` daje X8000 w obu rewizjach. Odbiór całego wariantu Unity i PC GPU w gestii lidera.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --oneline 18edbd96a..codex-b270-s25`. Plan odbioru High clear/overcast/night i lista kafli są w `artifacts/codex-b270-s25/WYNIKI.md`.
+
+## codex-b270-s25 · przekazanie
+
+- Obejrzano cztery plansze map okien przed i po. Raport i skrypty odtworzenia zapisano pod `artifacts/codex-b270-s25/`. Shader wykorzystuje istniejące siatki, więc lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12 i zajęciu slotu heavy. `pwsh scripts/visual-qa.ps1 -Scene WorldC_High -Tier High -Pc -BuildTarget Win64 -Lighting night -OutputDir artifacts/codex-b270-s25/pc-after/WorldC_High-night`
