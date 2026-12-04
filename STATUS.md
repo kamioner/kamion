@@ -2347,3 +2347,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16 B-353: włączono codex-b353-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
 - Następny krok: `git merge --no-ff --no-commit codex-b347-s25`
+
+- r16 B-347: włączono codex-b347-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_region_catalog_0267.py tests/scripts tests/dist`

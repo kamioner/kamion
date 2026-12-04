@@ -6,6 +6,8 @@ The loudness_window field reports silence for all-zero samples and below_gate fo
 nonzero signals with no block above the absolute gate. Both have blank lufs_i and delta_lu.
 The el_manifest_status field is present, missing, or unlisted. Missing entries have
 no audio measurements. --strict writes the report and exits 1 if any required EL file is missing.
+For generated surface clips, rms_reference gives the expected path for that perspective.
+rms_comparison is compared or missing_reference. Missing references leave rms_delta_db blank.
 """
 from __future__ import annotations
 
@@ -204,13 +206,17 @@ def compare_surfaces(rows: list[dict]) -> None:
         path = Path(row["path"])
         if row["bank"] != "Generated" or not path.stem.startswith(SURFACES):
             continue
-        reference = path.with_name("road_roll" + ("_cab" if row["perspective"] == "cab" else "") + path.suffix)
-        reference = reference.with_stem(reference.stem + "_loop").as_posix()
-        if reference in by_path:
-            delta = row["rms_dbfs"] - by_path[reference]["rms_dbfs"]
-            row.update(rms_reference=reference, rms_delta_db=delta)
-            if abs(delta) > LEVEL_TOLERANCE:
-                row["flags"].append("surface_rms_high" if delta > 0 else "surface_rms_low")
+        reference_stem = "road_roll_cab_loop" if row["perspective"] == "cab" else "road_roll_loop"
+        reference = path.with_name(reference_stem + path.suffix).as_posix()
+        row["rms_reference"] = reference
+        if reference not in by_path:
+            row.update(rms_comparison="missing_reference", rms_delta_db=None)
+            row["flags"].append("surface_rms_missing_reference")
+            continue
+        delta = row["rms_dbfs"] - by_path[reference]["rms_dbfs"]
+        row.update(rms_comparison="compared", rms_delta_db=delta)
+        if abs(delta) > LEVEL_TOLERANCE:
+            row["flags"].append("surface_rms_high" if delta > 0 else "surface_rms_low")
 
 
 def main() -> None:

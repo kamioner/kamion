@@ -4,6 +4,7 @@ import csv
 import json
 import sys
 import wave
+import wave
 
 import numpy as np
 import pytest
@@ -123,3 +124,49 @@ def test_el_manifest_coverage(tmp_path, monkeypatch, capsys, with_clip, with_sfx
         row = rows[extra.relative_to(audio).as_posix()]
         assert row["el_manifest_status"] == "unlisted"
         assert row["sha256"] and row["true_peak_dbtp"]
+
+
+@pytest.mark.parametrize("references", [(), ("ext",), ("cab",), ("ext", "cab")],
+                         ids=["neither", "ext-only", "cab-only", "both"])
+def test_surface_rms_csv(tmp_path, monkeypatch, references):
+    audio = tmp_path / "Audio"
+    clips = audio / "Generated/Clips/sfx"
+    clips.mkdir(parents=True)
+    manifest = audio / "ElevenLabs/el_manifest.json"
+    manifest.parent.mkdir()
+    manifest.write_text('{"clips": [], "sfx": []}', encoding="utf-8")
+
+    tone = np.rint(1000 * np.sin(2 * np.pi * 1000 * np.arange(RATE) / RATE))
+    for perspective, suffix in (("ext", "_loop.wav"), ("cab", "_cab_loop.wav")):
+        waves = {"tyre_wet": 2}
+        if perspective in references:
+            waves["road_roll"] = 1 if perspective == "ext" else 4
+        for stem, gain in waves.items():
+            with wave.open(str(clips / (stem + suffix)), "wb") as stream:
+                stream.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
+                stream.writeframes((gain * tone).astype("<i2").tobytes())
+
+    output = tmp_path / "audit.csv"
+    monkeypatch.setattr(clip_audit, "ROOT", tmp_path)
+    monkeypatch.setattr(clip_audit, "AUDIO", audio)
+    monkeypatch.setattr(sys, "argv", ["clip_audit.py", "--output", str(output)])
+    clip_audit.main()
+    with output.open(encoding="utf-8-sig", newline="") as stream:
+        rows = {row["path"]: row for row in csv.DictReader(stream)}
+
+    prefix = "Generated/Clips/sfx/"
+    for perspective, suffix, sign in (("ext", "_loop.wav", 1), ("cab", "_cab_loop.wav", -1)):
+        row = rows[prefix + "tyre_wet" + suffix]
+        surface_flags = [flag for flag in row["flags"].split(";") if flag.startswith("surface_rms_")]
+        reference = prefix + "road_roll" + suffix
+        if perspective in references:
+            assert row["rms_comparison"] == "compared"
+            assert row["rms_reference"] == reference
+            assert float(row["rms_delta_db"]) == pytest.approx(sign * 20 * np.log10(2), abs=1e-6)
+            assert surface_flags == ["surface_rms_high" if sign > 0 else "surface_rms_low"]
+            assert rows[reference]["rms_comparison"] == ""
+        else:
+            assert row["rms_comparison"] == "missing_reference"
+            assert row["rms_reference"] == reference
+            assert row["rms_delta_db"] == ""
+            assert surface_flags == ["surface_rms_missing_reference"]
