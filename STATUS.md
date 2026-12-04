@@ -2521,3 +2521,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby na Blenderze 4.2.16 odtworzyły dwa błędne sukcesy (sama kotwica i siatki pomijane przez filtr). Poprawne LOD1 dało 24 600/0, a próbka z penetracją została odrzucona przy 3/1503 i ułamku 0,002.
 - Następny krok. Dodać warunek dla pustej próbki w `check_fit.py` i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/blender/test_check_fit.py`.
+
+- Krok 3. Walidator zwraca kod 1, `pass: false` i pole `error` przy 0 badanych wierzchołków. Blender 4.2.16 potwierdził 4/4 prób po zmianie.
+- Następny krok. Sprawdzić wynik `Get-Content artifacts/codex-b414-s25/pytest-gis.log`, obejrzeć plansze dowodowe i opublikować WYNIKI.md.
