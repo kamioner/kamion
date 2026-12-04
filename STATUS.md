@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-287 otwarte w kodzie i raportach. Analizator dobiera próbki po `cfg` i zwraca współczynniki także przy niepełnej randze.
 - Następny krok. `git show HEAD:tools/pcperf/sweep/analyze.py` i próba B-287 na danych syntetycznych przed wdrożeniem filtrów i kontroli rangi.
+
+## codex-b287-s25 · analizator
+
+- Kandydaci D83 przechodzą kontrolę werdyktu, rzeczywistych ustawień i liczników. Raport podaje liczbę oraz powody wykluczeń. Brak rangi 3 wstrzymuje publikację współczynników. Próby B-287 przeszły 3/3.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

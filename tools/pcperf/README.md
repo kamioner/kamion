@@ -47,3 +47,29 @@ w `pc-machines.json` albo stare `referenceMachines` w budżecie; dziś obie list
 RTX 5070 dla klas min/zalecany przy zgodnej konfiguracji: 1920×1080 pełny ekran, tier Low/High, limit 30/60 FPS, VSync 0),
 `informational` (wszystko inne; powód w `measurement.reasons`). `gate_eligible` = PASS i (`reference` albo `emulation`).
 Raport emulacji ma adnotację „EMULACJA (D76) — nie zastępuje pomiaru na sprzęcie klasy X przed obietnicą wymagań”.
+
+## Sweep D83 i dopasowanie kosztu klatki (B-287)
+
+`sweep/analyze.py <katalog-serii>` czyta raporty z `runs/<punkt>__<cfg>/`. Na każdej maszynie, dla jednego
+buildu, API grafiki, rozdzielczości i procedury pomiaru przechowuj osobną serię. `summary.csv` zawiera
+wszystkie wczytane raporty i kolumnę `fit_exclusion` z pierwszą przyczyną pominięcia w regresji.
+Do modelu danego tieru wchodzą kandydaci `unc-<tier>` z rzeczywistym `qualityName` zgodnym z nazwą,
+`targetFrameRate=1000` i `vSyncCount=0`, dodatnim skończonym p50 klatki i skończonymi,
+nieujemnymi p50 trójkątów i draw calls. Przebiegi `NO_BUDGET`, `PASS` i `FAIL` bez
+`invalid_reasons` są poprawnymi obserwacjami. `FAIL` oznacza przekroczony budżet, więc jego usunięcie
+preferowałoby szybsze przebiegi. Flaga historyczna `contended` pozostaje adnotacją D83 (okno zakłóceń jest
+zadaniem B-286). Brak opcjonalnego pomiaru CPU lub GPU pozwala użyć p50 klatki i liczników renderu.
+
+`fit.json` zawiera dla każdego tieru liczby kandydatów, użytych i wykluczonych prób (według powodu), rangę
+oraz liczbę parametrów. Macierz MNK ma kolumny `[1, mln trójkątów, tys. draw calls]`. Ranga pochodzi z
+`numpy.linalg.lstsq` z `rcond=None`, z tą samą tolerancją numeryczną co wyznaczanie współczynników.
+Brak kandydatów, mniej niż trzy użyte próbki lub ranga poniżej trzech daje `status: not_fitted`,
+jawny `reason` i `null` w polach dopasowania. Przy trzech niezależnych próbkach istnieje punktowe
+dopasowanie, ale bez resztowych stopni swobody `ci90` pozostaje `null`. Przy większej próbie przedział
+bootstrapowy jest warunkowy i liczy się z losowań o pełnej randze. Raport podaje liczbę tych losowań i
+wszystkich prób, a przy mniej niż dwóch pełnych losowaniach zostawia `ci90: null`.
+Pełna ranga potwierdza identyfikowalność numeryczną w danej próbce. Silna korelacja predyktorów wciąż
+ogranicza interpretację współczynników, zgodnie z raportem D83.
+
+Źródła projektu: `docs/adr/0266-bramki-budzety-pc.md`, `docs/adr/0291-d3d11-domyslne-windows.md` oraz
+`docs/reports/PC-BUDGET-2026-11-16.md`.
