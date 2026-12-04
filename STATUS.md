@@ -2374,3 +2374,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-365: obejrzano oba PNG z sondy 28 B. Produkcyjny GLB ma 0 widoków z `byteStride` na 6940, więc audyt tego pliku sprawdza zgodność ścieżki bez odstępów.
 - Następny krok po audycie i pytest: `Get-FileHash artifacts/codex-b365-s25/audit-before.json,artifacts/codex-b365-s25/audit-after.json -Algorithm SHA256`.
+
+- B-365: odbiór offline zakończony. 82 testy zaliczone. Audyt GLB przed i po ma ten sam SHA-256, 165 prototypów, 49 cienkich, 0 rozbieżności. Raport i PNG w `artifacts/codex-b365-s25`.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b365-s25`. Kafle do odświeżenia: 0. High clear i High overcast do sprawdzenia przy odbiorze #12.
