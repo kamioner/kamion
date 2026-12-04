@@ -88,8 +88,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audit_csv", type=Path)
     args = parser.parse_args()
+    targets = {}
     with args.audit_csv.open(encoding="utf-8-sig", newline="") as stream:
-        targets = [row for row in csv.DictReader(stream) if float(row["true_peak_dbtp"]) > CEILING_DBTP]
+        above_ceiling = (row for row in csv.DictReader(stream) if float(row["true_peak_dbtp"]) > CEILING_DBTP)
+        for row in above_ceiling:
+            path = (AUDIO / row["path"]).resolve()
+            if not path.is_relative_to(AUDIO) or row["playback"] != "one_shot":
+                raise ValueError(f"{row['path']}: expected a one-shot inside the audio asset directory")
+            if path in targets:
+                parser.error(f"duplicate correction target: {row['path']!r} matches {targets[path]['path']!r}")
+            targets[path] = row
     if not targets:
         print("No clips above -1 dBTP")
         return
@@ -99,10 +107,7 @@ def main() -> None:
     gps_records = {f"Voice/{clip['file']}": clip for clip in manifest["clips"]}
     pending = {}
     summaries = []
-    for row in targets:
-        path = (AUDIO / row["path"]).resolve()
-        if not path.is_relative_to(AUDIO) or row["playback"] != "one_shot":
-            raise ValueError(f"{row['path']}: expected a one-shot inside the audio asset directory")
+    for path, row in targets.items():
         original = path.read_bytes()
         if hashlib.sha256(original).hexdigest() != row["sha256"]:
             raise ValueError(f"{path}: clip differs from input audit")
@@ -127,7 +132,7 @@ def main() -> None:
             )
     for path, contents in pending.items():
         path.write_bytes(contents)
-    if any(row["family"] == "gps" for row in targets):
+    if any(row["family"] == "gps" for row in targets.values()):
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     writer = csv.DictWriter(sys.stdout, fieldnames=list(summaries[0]), lineterminator="\n")
     writer.writeheader()
