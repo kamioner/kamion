@@ -2240,3 +2240,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b322-s25 — rozpoznanie
 - B-322 jest otwarte. Wcześniejszy odbiór sprawdza poprawne zestawy 68 i 81 oraz podmienioną migawkę. Paker wciąż nie porównuje par KNAV/KRTG z listą scen z logu.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k b322` po dodaniu prób regresji.
+
+### codex-b322-s25 — próby przed poprawką
+- 1 PASS, 10 FAIL na syntetycznych buildach. Oba poprawne zakresy przechodzą w istniejącym teście, a niepoprawne oferty i niewiarygodne listy scen błędnie dają kod 0.
+- Następny krok po wdrożeniu kontroli: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k "b322 or build12_packages"`.

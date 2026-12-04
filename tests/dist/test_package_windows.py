@@ -864,6 +864,54 @@ def test_build12_packages_and_cross_rejects_odbl(tmp_path, assets, capsys, recor
         assert "no ODbL Assets snapshot bound" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("stage", [1, 2])
+@pytest.mark.parametrize("change", ["missing", "extra", "swapped"])
+def test_b322_rejects_offer_outside_built_region_roster(tmp_path, assets, capsys, stage, change):
+    build, regions = _build12_fixture(tmp_path / "build12", stage, assets)
+    missing = regions[-1]
+    extra = "outside-build12"
+    snapshot_nav = build / pw.postbuild.ODBL_ASSETS / "Assets" / NAV
+    for suffix in (".bytes", "_route.bytes"):
+        source = snapshot_nav / (missing + suffix)
+        if change in ("extra", "swapped"):
+            shutil.copyfile(source, snapshot_nav / (extra + suffix))
+        if change in ("missing", "swapped"):
+            source.unlink()
+    entries = pw.postbuild.data_manifest(build)
+    pw.postbuild.write_build_id(build, entries, SHA)
+    expected_missing = [] if change == "extra" else [missing]
+    expected_extra = [] if change == "missing" else [extra]
+    out = tmp_path / "dist"
+    for flags, exit_code in (([], 2), (["--release"], 3)):
+        assert pw.main([str(build), "--out-dir", str(out), "--dry-run", *flags]) == exit_code
+        err = capsys.readouterr().err
+        assert f"missing region IDs: {expected_missing}" in err
+        assert f"extra region IDs: {expected_extra}" in err
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("problem", ["no-log", "no-scene-list", "no-region-scenes", "wrong-worldc-path"])
+def test_b322_rejects_bound_snapshot_without_reliable_scene_roster(tmp_path, assets, capsys, problem):
+    build, _ = _build12_fixture(tmp_path / "build12", 1, assets)
+    info = json.loads((build / "build.json").read_text(encoding="utf-8-sig"))
+    log = Path(info["log"])
+    scenes = pw._base_scenes()
+    screen_only = [scene for scene in scenes if not scene.startswith(pw.WORLD_ROOT)]
+    if problem == "no-log":
+        log.unlink()
+    elif problem == "no-scene-list":
+        log.write_text("BUILD_RESULT: Succeeded\n", encoding="utf-8")
+    else:
+        if problem == "wrong-worldc-path":
+            screen_only.append(f"{pw.WORLD_ROOT}knyszyn/WorldC_Tile.unity")
+        log.write_text(f"[BUILD] Windows x64 → C:/player/Kamion.exe (development=False, worldHigh=True) "
+                       f"scenes=[{', '.join(screen_only)}]\n", encoding="utf-8")
+    assert pw.main([str(build), "--dry-run"]) == 2
+    err = capsys.readouterr().err
+    assert "cannot verify ODbL region roster" in err
+    assert "build.json" in err
+
+
 @pytest.mark.parametrize(("filename", "key", "value"), [
     ("build.json", "contentSha256", "0" * 64),
     ("build.json", "contentHash", "0" * 12),
