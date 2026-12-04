@@ -2223,3 +2223,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Scalono codex-b262-s25. Następny krok: git merge --no-ff --no-commit codex-b263-s25.
 
 - Scalono B-263. Zachowano priorytet częściowych obrysów, rezerwowy bufor osi i odcięcie OSM okresowego. Następny krok: git merge --no-ff --no-commit codex-b264-s25.
+
+- Scalono B-264. Rama kap i dylatacji zachowana przy niezależnym próbkowaniu podstaw B-265. Następny krok: git merge --no-ff --no-commit codex-b266-s25.

@@ -27,3 +27,7 @@ W rundzie 2 łącznik nawierzchni na nasypie dołączono do maski dróg na grunc
 ## Osadzenie podpór (B-265)
 
 Podstawy korpusu przyczółka, obu skrzydeł i stopy filara mają osobne rzędne. Generator próbuje konformowany teren po całej podstawie, włącznie z krawędziami, w odstępach nie większych niż 0,25 m. Pozioma podstawa schodzi co najmniej 0,65 m poniżej minimum próbek. Odstęp i zapas są `WORKING_VALUE`. High, Low i kolizja stosują wspólną geometrię osadzenia. W Osowcu ta sama reguła obejmuje opaskę grodzic wraz z obwiednią żeber High. Szczegóły żeber i skosu oczepu mają uproszczoną kolizję.
+
+## Rama pomostu (B-264)
+
+Rozpiętości są liczone od końca o mniejszej współrzędnej E, a przy równym E od końca o mniejszej współrzędnej N. Belki, odwodnienie, podpory i balustrady używają lokalnej lewej i prawej strony tego kierunku na całym biegu. Przy wyborze kap według przekroju w połowie łańcucha zachód rozstrzyga remis dla osi północ–południe. Dylatacja grzebieniowa wykorzystuje ten sam kierunek pomostu do ułożenia zębów, z wysokościami pobranymi z jezdni i kap.
