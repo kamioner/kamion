@@ -26,6 +26,7 @@ import json
 import math
 import sys
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from itertools import groupby
 from pathlib import Path
 from typing import Any
@@ -202,6 +203,7 @@ def load_run(directory: Path, expected_scene: str | None = None,
     fp = directory / "frames.csv"
     if fp.exists():
         previous_t = 0.0
+        previous_gc = 0
         for line, row in enumerate(_read_csv(fp, FRAMES_HEADER), start=2):
             frame = {}
             location = f"{fp.name}: wiersz {line}"
@@ -222,8 +224,21 @@ def load_run(directory: Path, expected_scene: str | None = None,
             scene = frame["scene"]
             if not scene.is_integer() or not 0 <= scene <= 255:
                 raise FormatError(f"{location}: scene musi być indeksem od 0 do 255, otrzymano {scene}")
+            # Sprawdź zapis dokładnie, bo float może zaokrąglić ułamek do liczby całkowitej.
+            raw_gc = row["gc_count"]
+            try:
+                gc = Decimal(raw_gc)
+            except InvalidOperation as e:
+                raise FormatError(f"{location}: gc_count nie jest liczbą: {raw_gc!r}") from e
+            if not math.isfinite(frame["gc_count"]) or gc < 0 or gc != gc.to_integral_value():
+                raise FormatError(f"{location}: gc_count musi być skończoną, nieujemną liczbą całkowitą, otrzymano {raw_gc!r}")
+            gc_count = int(gc)
+            if gc_count < previous_gc:
+                raise FormatError(f"{location}: gc_count cofnął się z {previous_gc} do {gc_count}")
+            frame["gc_count"] = gc_count
             frames.append(frame)
             previous_t = t
+            previous_gc = gc_count
     memory = []
     mp = directory / "memory.csv"
     if mp.exists():

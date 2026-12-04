@@ -2762,3 +2762,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próby GC przed zmianą: 9 niepowodzeń i 2 zaliczone. Potwierdzono możliwość ukrycia kolekcji przez cofnięcie ostatniej próbki oraz akceptację cofnięcia w środku śladu i podczas rozgrzewki.
 - Następny krok: wdrożyć walidację w `load_run`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pc_metrics.py -k gc_`.
+
+- Walidacja wszystkich wierszy przy wczytywaniu `frames.csv` daje 11/11 prób GC. Odczyt dziesiętny wykrywa także ułamki zaokrąglane przez `float`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
