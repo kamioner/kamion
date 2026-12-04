@@ -2371,3 +2371,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-365: odczyt rekordów z odstępem używa widoku NumPy ograniczonego do `bufferView`. Regresja 5/5, w tym brak dopełnienia, oba przesunięcia i dwa rodzaje skrócenia danych.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/rendering/thin_shadow_audit.py --normal-bias 0.3 --check --out artifacts/codex-b365-s25/audit-after.json`.
+
+- B-365: obejrzano oba PNG z sondy 28 B. Produkcyjny GLB ma 0 widoków z `byteStride` na 6940, więc audyt tego pliku sprawdza zgodność ścieżki bez odstępów.
+- Następny krok po audycie i pytest: `Get-FileHash artifacts/codex-b365-s25/audit-before.json,artifacts/codex-b365-s25/audit-after.json -Algorithm SHA256`.
