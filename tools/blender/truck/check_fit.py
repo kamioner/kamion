@@ -14,7 +14,7 @@ is the A2/Blender frame: Z up, +Y forward, origin = ground under the front axle)
     or poke through the skin (crossing counts: glass once, or the opaque skin twice = inner and outer layer). Vertices within 10 mm of an exterior surface are reported as "contacts" (they
     touch the seal / frit and cannot be seen), not as penetrations. Limit: 0 vertices outside in the windscreen /
     side-glass zone, <= 0.2 % elsewhere.
-Exit code 1 on failure.
+Exit code 1 on failure, including when no interior vertices remain after filtering.
 """
 import json
 import os
@@ -135,7 +135,11 @@ def main():
     res["verts_outside"] = outside
     res["verts_outside_glass_zone"] = outside_glass
     res["outside_fraction"] = round(outside / max(1, total), 5)
-    ok = frame_ok and outside_glass == 0 and res["outside_fraction"] <= 0.002
+    if total == 0:
+        res["error"] = "No interior vertices to test after filtering"
+        ok = False
+    else:
+        ok = frame_ok and outside_glass == 0 and res["outside_fraction"] <= 0.002
     res["pass"] = bool(ok)
     print(json.dumps({k: v for k, v in res.items() if k != "outside_samples"}, indent=1))
     for s in res["outside_samples"]:

@@ -2513,3 +2513,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS 77/77 w 60,62 s i testy SBS/D83 14/14 w 3,53 s. Obejrzano trzy PNG, w tym archiwalne High clear i overcast. WYNIKI.md z B-414–B-416 oraz dowody w obu katalogach artifacts. Sprawdzono 13 zgodności SHA-256 i 23 odsyłacze. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline b937f7cf2..codex-backlog-r23-s25`, potem zlecenie trzech zadań i odbiór według WYNIKI.md.
+
+## codex-b414-s25
+
+- Krok 1. Audyt bazy 9d694f010, HANDOVER, raportów i ADR 0047/0343 potwierdził otwarte B-414. Przy 0 badanych wierzchołków `check_fit.py` nadal zwraca sukces, jeśli rama szyby jest poprawna.
+- Następny krok. Po dodaniu prób FBX uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/blender/test_check_fit.py` na kodzie bazowym.
+
+- Krok 2. Próby na Blenderze 4.2.16 odtworzyły dwa błędne sukcesy (sama kotwica i siatki pomijane przez filtr). Poprawne LOD1 dało 24 600/0, a próbka z penetracją została odrzucona przy 3/1503 i ułamku 0,002.
+- Następny krok. Dodać warunek dla pustej próbki w `check_fit.py` i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/blender/test_check_fit.py`.
+
+- Krok 3. Walidator zwraca kod 1, `pass: false` i pole `error` przy 0 badanych wierzchołków. Blender 4.2.16 potwierdził 4/4 prób po zmianie.
+- Następny krok. Sprawdzić wynik `Get-Content artifacts/codex-b414-s25/pytest-gis.log`, obejrzeć plansze dowodowe i opublikować WYNIKI.md.
+
+- Krok 4. GIS 77/77 w 59,75 s. Obejrzano trzy PNG. WYNIKI.md i dowody opublikowano, 16/16 kopii sprawdzono przez SHA-256. Świeże kadry Unity UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline 9d694f010..codex-b414-s25`, a po integracji wykonać komendy odbioru z `artifacts/codex-b414-s25/WYNIKI.md`.
