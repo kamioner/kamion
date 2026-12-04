@@ -2293,3 +2293,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+- B-340 · baza 1586800e2. ADR 0273 §7 i backlog r16 potwierdzają zakres. B-338 odnotowana osobno, B-340 odtworzona: przy 100 MB sekwencje NaN → 200 i 200 → NaN dały odpowiednio 0 i 1. Pusty CSV, ujemna próbka i błędny licznik dały 0.
+- Następny krok po wdrożeniu walidacji: pwsh -NoProfile -File artifacts/codex-b340-s25/probe.ps1 after
