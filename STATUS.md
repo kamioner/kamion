@@ -2381,3 +2381,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-hud-p3-s25','C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25' -Filter WYNIKI.md
 - Krok 4. Obejrzano cztery archiwalne plansze przed/po oraz wykres B-376. Raport z TOP-20, proponowanym wierszem ODBIOR-12, logami i obrazami przekazano do wspólnego artifacts/codex-backlog-r18-s25/. Zweryfikowano 20 unikalnych plików i zgodność kopii. Uruchomienia Unity i redo: 0.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 9294618e4..codex-backlog-r18-s25
+
+## 2026-12-04 · codex-b391-s25
+- Krok 1. Przeczytano zasady, raport rundy 18 i ADR 0232. W kodzie, HANDOVER i raportach jest tylko zgłoszenie B-391. Obie próby regresyjne odtworzyły zmianę gain bez próbek. Pierwsze próbki wyniosły 1 zamiast 0 i 0,9375 zamiast 0,375. Logi i wykres są w `artifacts/codex-b391-s25/`.
+- Następny krok po poprawce. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests/test_runtime_sim.py')`
