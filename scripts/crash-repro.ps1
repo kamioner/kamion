@@ -3,8 +3,9 @@
   Crash reproduction matrix for the Windows player (crash-diag-s23, 16.11): N runs of an existing Kamion.exe with one
   graphics API / window mode / exit path, each with its own -logFile, counting "Crash!!!" and the faulting function.
 .DESCRIPTION
-  Does not build anything and does not touch ProjectSettings. Takes a 'unity' slot (scripts/unity-slot.ps1) for the
-  whole batch, refuses to start while another Kamion.exe runs (the owner's game is never closed), backs up and restores
+  Does not build anything and does not touch ProjectSettings. Takes a 'heavy' slot (scripts/unity-slot.ps1) for the
+  whole batch unless -NoSlot is specified. If acquisition fails, the batch stops before launching the player.
+  Refuses to start while another Kamion.exe runs (the owner's game is never closed), backs up and restores
   %USERPROFILE%\AppData\LocalLow\woogitsugames\Kamion\settings_pc.json, and passes -logFile so the owner's Player.log
   is not rotated. Launch arguments -screen-* / -window-mode make the player ignore the saved display mode
   (StartupDisplayPolicy).
@@ -54,7 +55,13 @@ Add-Type -Namespace CrashRepro -Name W -MemberDefinition @'
 '@
 
 $owner = "crash-diag-s23"
-if (-not $NoSlot) { pwsh -NoProfile -File (Join-Path $mainRoot 'scripts/unity-slot.ps1') -Acquire -Pool heavy -Owner $owner | Out-Null }
+$slotScript = Join-Path $mainRoot 'scripts/unity-slot.ps1'
+if (-not $NoSlot) {
+    pwsh -NoProfile -File $slotScript -Acquire -Pool heavy -Owner $owner | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        throw "Failed to acquire heavy slot for $owner (exit code $LASTEXITCODE)."
+    }
+}
 $rows = @()
 try {
     for ($i = 1; $i -le $Runs; $i++) {
@@ -129,7 +136,7 @@ try {
 }
 finally {
     if (Test-Path $backup) { Copy-Item $backup $settings -Force }
-    if (-not $NoSlot) { pwsh -NoProfile -File (Join-Path $mainRoot 'scripts/unity-slot.ps1') -Release -Pool heavy -Owner $owner | Out-Null }
+    if (-not $NoSlot) { pwsh -NoProfile -File $slotScript -Release -Pool heavy -Owner $owner | Out-Null }
 }
 $v = @($rows | Where-Object valid); $k = @($v | Where-Object crash).Count
 "RESULT label=$Label valid=$($v.Count)/$($rows.Count) crashes(valid)=$k atExit(valid)=$(@($v | Where-Object crashAtExit).Count) crashes(all)=$(@($rows | Where-Object crash).Count) out=$OutDir"

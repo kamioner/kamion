@@ -2471,3 +2471,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Test z osobnym procesem PowerShell dla atrapy slotu przed poprawką przeszedł 3/4. Odmowa z kodem 7 wywołała Start i Release bez błędu wrappera.
 - Następny krok. Sprawdzić kod `-Acquire` w `scripts/crash-repro.ps1`, następnie `pwsh -NoProfile -File tests/scripts/test-crash-repro-slot.ps1`.
+
+- Krok 3. Wrapper sprawdza kod `-Acquire` przed pętlą. Próby offline 4/4. Odmowa kończy się błędem z kodem 7 w diagnozie, bez Start i Release.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie WYNIKI.md i plansze prób.
