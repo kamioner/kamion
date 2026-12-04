@@ -2502,3 +2502,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77 w 71,36 s. Obejrzano cztery PNG, w tym archiwalne plansze High clear i overcast. Raport i dowody opublikowano, 8/8 plików zweryfikowano przez SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline 5298c8eb3..codex-b411-s25`, po integracji `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`.
+
+## codex-backlog-r23-s25
+
+- Krok 1. Baza b937f7cf2 zawiera B-411–B-413. Sprawdzono CLAUDE, zasady agentów, anti-slop, HANDOVER, backlog i raporty rund 10–22. Do prób wybrano walidację dopasowania wnętrza FBX, filtrowane pary SBS oraz odczyt niepełnej serii D83.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r23-s25/proby.py` oraz `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-backlog-r23-s25/proba-fbx.py` po przygotowaniu prób.
