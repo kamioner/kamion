@@ -20,9 +20,22 @@ def measure(tmp_path):
     exe.write_bytes(b"synthetic executable identity")
     driver = tmp_path / "measure-double.ps1"
     driver.write_text(r"""
-param($Wrapper, $Exe, $Out, [switch]$Interrupt, [switch]$NoPlayerOutput, [string[]]$Extra = @())
+param($Wrapper, $Exe, $Out, [switch]$Interrupt, [switch]$NoPlayerOutput, [switch]$LegacyBytes, [string[]]$Extra = @())
+if ($NoPlayerOutput) {
+    # Reproduce a Polish console code page even on a UTF-8 test host.
+    [Text.Encoding]::RegisterProvider([Text.CodePagesEncodingProvider]::Instance)
+    [Console]::OutputEncoding = [Text.Encoding]::GetEncoding(852)
+}
 function Start-Process($FilePath, $ArgumentList, [switch]$PassThru) {
     Write-Host 'PLAYER_DOUBLE_CALLED'
+    if ($LegacyBytes) {
+        # A child process can bypass PowerShell's console encoding.
+        foreach ($stream in [Console]::OpenStandardOutput(), [Console]::OpenStandardError()) {
+            $stream.WriteByte(0xbd)
+            $stream.WriteByte(0x0a)
+            $stream.Flush()
+        }
+    }
     if ($Interrupt) { throw 'PLAYER_DOUBLE_INTERRUPTED_BEFORE_OUTPUT' }
     if ($ArgumentList -notmatch '^-metrics "([^"]+)" ') { throw "unexpected player arguments" }
     $target = $Matches[1]
@@ -44,16 +57,18 @@ function uv {
 exit $LASTEXITCODE
 """, encoding="utf-8")
 
-    def run(out, *, interrupt=False, no_player_output=False, extra=None):
+    def run(out, *, interrupt=False, no_player_output=False, legacy_bytes=False, extra=None):
         argv = [PWSH, "-NoProfile", "-File", str(driver),
                 str(REPO / "scripts/pc-metrics.ps1"), str(exe), str(out)]
         if interrupt:
             argv.append("-Interrupt")
         if no_player_output:
             argv.append("-NoPlayerOutput")
+        if legacy_bytes:
+            argv.append("-LegacyBytes")
         if extra:
             argv.extend(["-Extra", extra])
-        return subprocess.run(argv, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        return subprocess.run(argv, capture_output=True, encoding="utf-8", errors="replace", timeout=30)
 
     return run, exe
 
@@ -112,17 +127,23 @@ def test_interrupted_start_consumes_directory(measure, tmp_path):
     assert snapshot(out) == {".pc-metrics-run": b""}
 
 
-def test_missing_player_output_cannot_match_neighboring_run(measure, tmp_path):
+@pytest.mark.parametrize("legacy_bytes", [False, True], ids=["polish-console", "mixed-child-output"])
+def test_missing_player_output_cannot_match_neighboring_run(measure, tmp_path, legacy_bytes):
     run, _ = measure
-    old = tmp_path / "measurement a"
+    old = tmp_path / "Żółty pomiar a"
     old.mkdir()
     (old / "run.json").write_bytes(b"prior session\r\n")
     before = snapshot(old)
-    out = tmp_path / "measurement [ab]"
-    result = run(out, no_player_output=True)
+    out = tmp_path / "Żółty pomiar [ab]"
+    result = run(out, no_player_output=True, legacy_bytes=legacy_bytes)
     assert result.returncode == 2, result.stderr
+    assert str(out) in result.stdout
     assert "PLAYER_DOUBLE_CALLED" in result.stdout
+    assert "missing run.json" in result.stdout
     assert "PARSER_DOUBLE_CALLED" not in result.stdout
+    if legacy_bytes:
+        assert "\ufffd" in result.stdout.splitlines()
+        assert "\ufffd" in result.stderr.splitlines()
     assert (out / "process.csv").is_file()
     assert snapshot(old) == before
 

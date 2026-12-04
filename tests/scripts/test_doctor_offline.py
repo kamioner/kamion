@@ -56,7 +56,8 @@ def test_doctor_offline(tmp_path, case, code, message):
         ["pwsh", "-NoProfile", "-File", str(scripts / "doctor.ps1"), "-Offline"],
         cwd=tmp_path,
         capture_output=True,
-        text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=30,
     )
     assert (result.returncode, result.stdout.strip(), result.stderr) == (code, message, "")
