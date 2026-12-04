@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wersja CHM 2 przechowuje liczbę ważnych próbek. Instancje, HLOD i dalszy pierścień używają fallbacku w miejscu braku pomiaru. Z lokalnego cache odtworzono produkty pilotażowe, 22 004 i 110 726 pełnych komórek w maskach, 0 częściowych lub pustych.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_forest_chm_0339.py tests/gis/test_far_field.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b256-s25 · testy offline
+
+- Pytest zakończył się wynikiem 119/119, w tym 77 testów budżetowych. Próba syntetyczna potwierdziła zachowanie instancji i czaszy HLOD w miejscach braku pomiaru.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b256-s25/dowody.py`
