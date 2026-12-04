@@ -2371,3 +2371,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-368: dodano ważony RMS `sky_band_sigma` do `frames` i `scan`, opisano definicję w ADR 0080. Pierwszy przebieg dał 86 zielonych testów. Jeden próg testowy skorygowano po pomiarze ostatniego wiersza nieba wymieszanego z gruntem przez skalowanie (0,56 dla płaskiego nieba, 2,66 dla pasów).
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b368-s25/pytest-odbior tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- B-368: odbiór offline zakończony. 87/87 testów, w tym cztery wymagane pliki GIS. Pasy 2,56/2,66 pkt proc. na wejściach 320/1280 px. Wszystkie wcześniejsze pola zgodne na 22 klatkach. Obejrzano plansze PNG przed/po. Unity odłożone do odbioru lidera, lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b368-s25`.
