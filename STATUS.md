@@ -2493,3 +2493,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt bazy 5298c8eb3, HANDOVER, instrukcji migracji i raportów potwierdził otwarte B-411. `Pack` usuwa poprzedni ZIP i pomija kod Robocopy. Runda 22 zarejestrowała kod 9, ZIP 1/2 i wpis SHA-256.
 - Następny krok. Odtworzyć sukces i blokadę na syntetycznej kopii przez `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1 -Observe`.
+
+- Krok 2. Próba na pełnym wejściu skryptu potwierdziła sukces 2/2 i obie błędne publikacje pod blokadą (1/2, SHA-256, kod 0). Nieudane powtórzenie nadpisało wcześniejszy ZIP.
+- Następny krok. Sprawdzić kod każdego Robocopy przed kompresją, opublikować ZIP po zapisie i haszowaniu pliku tymczasowego, a potem uruchomić `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`.
