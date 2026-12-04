@@ -2839,3 +2839,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-452–B-454, kryteriami offline i wierszem dla ODBIOR-12. W kopii dowodów sprawdzono 25/25 sum SHA-256 i 21/21 odsyłaczy. Unity, player, import i build_world: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r35-s25/WYNIKI.md'` i zlecić B-452 jako pierwsze.
+
+- Zweryfikowano eksport nazwy kamery w kodzie i użyto g3b_eye_s1482 dla nowych PNG. Polecenia PowerShell w WYNIKI.md przechodzą parsowanie, a kopia raportu ponownie przeszła kontrolę sum i odsyłaczy.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r35-s25/WYNIKI.md'`.
