@@ -2008,3 +2008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
+
+## codex-b244-s25 · rozpoznanie
+
+- B-244 z rundy 11 nie występuje jako zakończona próba w HANDOVER, raportach ani runnerze. B-079 obejmuje jednorodne podłoża. Punktem odniesienia są istniejące próby 80→0 z ABS i ADR 0004.
+- Następny krok. `dotnet run -c Release --project tools/physics-runner/Runner -- --only brake_80_0_dry_abs_comb --out artifacts/codex-b244-s25/raw/przed`.
