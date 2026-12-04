@@ -2580,3 +2580,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresje przed poprawką: 26 PASS, 4 FAIL. Odtworzono akceptację BIN 8/4 B, uciętego nagłówka i sekcji rozszerzenia przekraczającej koniec pliku. Preflight aktualnych danych etapów 1 i 2 zwrócił 0.
 - Następny krok po wdrożeniu kontroli granic: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Wdrożono odczyt kolejnych nagłówków i przeskok treści sekcji, z diagnozą typu albo pozycji wadliwego nagłówka. Regresje 30/30 PASS. Preflight etapów 1 i 2 przeszedł dla 68 i 81 kafli z identycznym SHA-256 planów przed i po.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

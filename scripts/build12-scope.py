@@ -14,6 +14,7 @@ from pathlib import Path
 cbs = importlib.import_module("check-build-scenes")
 ROOT = Path(__file__).resolve().parents[1]
 GLB_HEADER = struct.Struct("<4sIII4s")  # nagłówki kontenera i pierwszej sekcji
+GLB_SECTION_HEADER = struct.Struct("<I4s")
 # Required by BUILD-12 even if the build's EditorBuildSettings omitted them.
 STARTUP_SCENES = (
     "Assets/_Project/Core/Scenes/Boot.unity",
@@ -111,20 +112,34 @@ def check_glb_header(path: Path) -> None:
             raise ValueError("nieprawidłowa pierwsza sekcja JSON w GLB")
         stream.seek(GLB_HEADER.size)
         payload = stream.read(json_size)
-    if len(payload) != json_size:
-        raise ValueError("ucięta sekcja JSON w GLB")
-    try:
-        document = json.loads(payload.decode("utf-8"), parse_constant=reject_json_constant)
-    except UnicodeDecodeError as exc:
-        raise ValueError(f"wadliwy UTF-8 w sekcji JSON GLB (bajt {exc.start})") from exc
-    except json.JSONDecodeError as exc:
-        raise ValueError(f"wadliwy JSON w GLB (wiersz {exc.lineno}, kolumna {exc.colno})") from exc
-    except ValueError as exc:
-        raise ValueError(f"wadliwy JSON w GLB: {exc}") from exc
-    except RecursionError as exc:
-        raise ValueError("zbyt głęboko zagnieżdżony JSON w GLB") from exc
-    if not isinstance(document, dict):
-        raise ValueError("oczekiwano obiektu JSON w GLB")
+        if len(payload) != json_size:
+            raise ValueError("ucięta sekcja JSON w GLB")
+        try:
+            document = json.loads(payload.decode("utf-8"), parse_constant=reject_json_constant)
+        except UnicodeDecodeError as exc:
+            raise ValueError(f"wadliwy UTF-8 w sekcji JSON GLB (bajt {exc.start})") from exc
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"wadliwy JSON w GLB (wiersz {exc.lineno}, kolumna {exc.colno})") from exc
+        except ValueError as exc:
+            raise ValueError(f"wadliwy JSON w GLB: {exc}") from exc
+        except RecursionError as exc:
+            raise ValueError("zbyt głęboko zagnieżdżony JSON w GLB") from exc
+        if not isinstance(document, dict):
+            raise ValueError("oczekiwano obiektu JSON w GLB")
+
+        offset = stream.tell()
+        while offset < size:
+            header = stream.read(min(GLB_SECTION_HEADER.size, size - offset))
+            if len(header) != GLB_SECTION_HEADER.size:
+                raise ValueError(f"ucięty nagłówek sekcji GLB (bajt {offset})")
+            section_size, section_type = GLB_SECTION_HEADER.unpack(header)
+            available = size - offset - GLB_SECTION_HEADER.size
+            if section_size > available:
+                raise ValueError(
+                    f"sekcja GLB {section_type!r} (bajt {offset}): "
+                    f"zadeklarowano {section_size} B, dostępne {available} B"
+                )
+            offset = stream.seek(section_size, 1)
 
 
 def reimport_errors(region_ids: list[str]) -> list[str]:
