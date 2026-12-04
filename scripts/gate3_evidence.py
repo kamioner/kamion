@@ -119,7 +119,7 @@ def discover_apk_info(phone_dir: Path, apk_arg: str | None, repo: Path) -> dict:
 
 
 def check_unique_frames(files: dict) -> dict:
-    """Phone frames of DIFFERENT cameras with identical bytes (md5) mean one camera has no frame of its own (r7: s1532 == s1482)."""
+    """Report byte-identical phone frames by their paths relative to the phone directory."""
     import hashlib
     groups: dict[str, list[str]] = {}
     for label, f in sorted(files.items()):
@@ -331,7 +331,9 @@ def check_frame_exposure(files: dict) -> dict:
     for label, f in sorted(files.items()):
         try:
             with Image.open(f) as im:
-                r = frame_exposure(im, interior=bool(FRAME_INTERIOR.search(label)))
+                # Phone subdirectories identify captures but do not describe the camera.
+                camera_label = label.rsplit("/", 1)[-1] if label.startswith("phone ") else label
+                r = frame_exposure(im, interior=bool(FRAME_INTERIOR.search(camera_label)))
         except Exception as e:  # unreadable frame is a failure, never silently skipped
             r = {"p50": None, "dark_frac": None, "ok": False, "error": str(e)}
         r["frame"] = label
@@ -538,7 +540,7 @@ def main():
     if phone_dir.exists():   # every phone frame in the folder, also truck-34 / cab-dash ones that are not gate3 cameras
         for f in sorted(phone_dir.rglob("*")):
             if f.suffix.lower() in (".png", ".jpg", ".jpeg") and "small" not in f.parts:
-                frames[f"phone {f.name}"] = f
+                frames[f"phone {f.relative_to(phone_dir).as_posix()}"] = f
     checks["frame_exposure"] = check_frame_exposure(frames)
     phone_frames = {k: v for k, v in frames.items() if k.startswith("phone ")}
     if phone_frames:

@@ -7,6 +7,8 @@ from __future__ import annotations
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
 
 import numpy as np
 import pytest
@@ -80,6 +82,58 @@ def test_interior_frames_use_the_dark_share_rule_only(tmp_path):
     holes = frame(tmp_path / "holes.png", 30, black_frac=0.3)
     res = ge.check_frame_exposure({"phone cab-dash_lowsun.png": holes})
     assert res["verdict"] == "FAIL" and res["failing"][0]["interior"] is True
+
+
+def test_phone_subfolders_do_not_change_interior_classification(tmp_path):
+    dim = frame(tmp_path / "dim.png", 30)
+    assert ge.check_frame_exposure({"phone run/cab-dash.png": dim})["verdict"] == "PASS"
+    assert ge.check_frame_exposure({"phone cab-dash-run/road.png": dim})["verdict"] == "FAIL"
+
+
+@pytest.mark.parametrize("first, second", [(0, 140), (140, 0), (140, 140), (140, 180)],
+                         ids=["black-first", "black-last", "duplicate", "distinct"])
+def test_phone_frames_with_same_basename(tmp_path, first, second):
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "road"}]}', encoding="utf-8")
+    for light, value in [("clear", 172), ("overcast", 128)]:
+        render = tmp_path / "renders" / f"High-{light}" / "road.png"
+        render.parent.mkdir(parents=True)
+        frame(render, value)
+
+    phone = tmp_path / "phone"
+    phone_paths = [phone / "a/road.png", phone / "b/road.png"]
+    for path, value in zip(phone_paths, (first, second)):
+        path.parent.mkdir(parents=True)
+        frame(path, value)
+
+    cli = subprocess.run(
+        [sys.executable, "-B", ge.__file__, "--repo", str(tmp_path), "--out", str(tmp_path),
+         "--phone-dir", str(phone), "--region", "test", "--tiers", "High", "--lightings", "clear,overcast"],
+        capture_output=True, text=True, check=False,
+    )
+    result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    checks = result["checks"]
+    exposure = checks["frame_exposure"]
+    unique = checks["unique_phone_frames"]
+    failures = [label for label, value in zip(["phone a/road.png", "phone b/road.png"], (first, second)) if value == 0]
+    duplicate = first == second
+    assert result["sheets"]["road"]["phone"] == [str(path) for path in phone_paths]
+    assert checks["editor_renders_complete"]["rendered"] == 2
+    assert exposure["frames_checked"] == 4
+    assert exposure["failing_count"] == len(failures)
+    assert [row["frame"] for row in exposure["failing"]] == failures
+    assert unique["frames_checked"] == 2
+    assert unique["duplicate_groups"] == int(duplicate)
+    assert [row["frames"] for row in unique["duplicates"]] == (
+        [["phone a/road.png", "phone b/road.png"]] if duplicate else []
+    )
+    assert cli.returncode == int(bool(failures) or duplicate), cli.stderr
+    report = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+    for label in failures:
+        assert f"FAIL {label}:" in report
+    if duplicate:
+        assert "phone a/road.png, phone b/road.png" in report
 
 
 def test_find_phone_matches_prefixed_and_suffixed_names(tmp_path):
