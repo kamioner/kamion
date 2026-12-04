@@ -2044,3 +2044,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Migawka c6d5e5f1e. Backlog doprowadzony do B-253. Przejrzano reguły projektu, HANDOVER oraz raporty rund 6–11 i ustalono zakres audytu ośmiu warstw świata. Raport warsztatowy trafi do artifacts/codex-backlog-r12-s25.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-backlog-r12-s25 · próby offline
+
+- 77/77 wymaganych testów GIS. Próby w pamięci potwierdziły m.in. skok rzędnej w narożniku wody 12 → 14 m, utratę 10 m z 20 m przy cięciu toru i przydział płyt tylko jednemu z dwóch torów. Zestawiono obrazy z archiwum obu pogód.
+- Następny krok. `Get-Content artifacts/codex-backlog-r12-s25/proby.log` i uzupełnij `artifacts/codex-backlog-r12-s25/WYNIKI.md` o warunki odbioru.
