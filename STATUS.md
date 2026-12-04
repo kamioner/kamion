@@ -2474,3 +2474,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólna ochrona PNG i APK czyta pełne nazwy z indeksu Git jako UTF-8 z separatorami NUL. Regresja i cztery bramki GIS przeszły 79/79.
 - Następny krok. Sprawdzić SHA-256 obrazów przed i po sprzątaniu kopii testowych, obejrzeć archiwalne PNG i zapisać `artifacts/codex-b408-s25/WYNIKI.md`.
+
+- Krok 4. Obejrzano cztery PNG. Przy obu ustawieniach Git próba na archiwalnych planszach High clear i overcast zachowała 2/2 śledzone obrazy z identycznym SHA-256 po sprzątaniu. Opublikowano WYNIKI.md i zweryfikowano 9 skopiowanych plików. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git diff 3b88f46d9..codex-b408-s25 -- scripts/cleanup-artifacts.py tests/scripts/test_cleanup_artifacts.py`, potem odbiór według WYNIKI.md.
