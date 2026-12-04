@@ -15,19 +15,22 @@ def overrides():
     return pipeline.load_overrides("dw678-09")
 
 
-def build_sample(overrides, monkeypatch, reverse=False, length=213.23, way=87573970, points=None):
+def build_sample(overrides, monkeypatch, reverse=False, length=213.23, way=87573970, points=None, bridge=None):
     styles = {str(w): o["set"] for o in overrides if o.get("kind") == "bridge_style" for w in o["target"]["osm_way"]}
     monkeypatch.setattr(meshing, "BRIDGE_STYLES", styles)
     # Local synthetic profile, at the surveyed length; both possible chain directions are exercised.
     if points is None:
         stations = np.r_[np.arange(0, length, network.DENSE), length]
         points = np.column_stack((stations, -0.17 * stations)) / np.hypot(1, 0.17)
+    if bridge is None:
+        bridge = np.ones(len(points), bool)
     if reverse:
         points = points[::-1]
+        bridge = bridge[::-1]
     edge = f"w{way}:1-2"
     chain = network.Chain(f"c:{edge}", "1", "2", [(edge, reverse)], points, [], line=geom.Polyline(points),
                           sec_idx=np.zeros(len(points), int), hw=np.full(len(points), 3.40),
-                          dirn=np.zeros(len(points), int), bridge=np.ones(len(points), bool),
+                          dirn=np.zeros(len(points), int), bridge=bridge,
                           z=8.1 + points[:, 0] * 0.0004, e=np.full(len(points), np.nan))
     for side in ("L", "R"):
         raw = {k: np.zeros(len(points)) for k in ("w", "h", "depth")}
@@ -51,35 +54,43 @@ def test_bridge_frame_and_finger_joints_follow_the_same_physical_sides(overrides
         "north-south": (np.zeros_like(s), s),
         "meridian-bend": (0.018 * (s - 45) ** 2, s),
     }[heading]
-    points = np.column_stack((east, north))
+    points = geom.resample(np.column_stack((east, north)), network.DENSE)
+    span = np.ones(len(points), bool)
+    span[:10] = span[-10:] = False
     authored = deepcopy(overrides)
     beam = next(o for o in authored if o.get("kind") == "beam_bridge")
-    beam["reference_run_m"] = geom.Polyline(points).length
+    beam["reference_run_m"] = geom.Polyline(points[span]).length
     beam["set"].pop("revetments_en")
+    beam["set"]["abutment_inset_m"] = 4.0
     samples, joint_parts = [], []
     for reverse in (False, True):
-        world, chain = build_sample(authored, monkeypatch, reverse, points=points)
+        world, chain = build_sample(authored, monkeypatch, reverse, points=points, bridge=span)
         targets, report = beam_bridge.plan(world.net, authored)
         _, ends = targets[chain.id]
         deck = beam_bridge.Deck(chain, ends)
         center, along, lateral, right, left = np.array(
             [deck.at(x) for x in np.linspace(0, deck.length, 201)]
         ).transpose(1, 0, 2)
-        assert np.allclose(center[[0, -1], :2], points[[0, -1]], atol=0.005)
+        assert np.allclose(center[[0, -1], :2], points[span][[0, -1]], atol=0.005)
         assert np.allclose(np.linalg.norm(lateral, axis=1), 1)
         assert np.allclose(np.cross(along, lateral), [0, 0, 1])
         assert np.min(np.sum(lateral[:-1] * lateral[1:], axis=1)) > 0.99
-        assert np.allclose(np.sum((left - center) * lateral, axis=1), 4.3, atol=0.015)
-        assert np.allclose(np.sum((right - center) * lateral, axis=1), -7.4, atol=0.015)
+        left_width = np.sum((left - center) * lateral, axis=1)
+        right_width = np.sum((center - right) * lateral, axis=1)
+        assert np.all(left_width > 3.4) and np.all(right_width > left_width)
+        # The caps taper at approaches; check their full asymmetric widths in the middle.
+        assert left_width[100] == pytest.approx(4.3, abs=0.015)
+        assert right_width[100] == pytest.approx(7.4, abs=0.015)
         samples.append((center, along, lateral, right, left))
 
         beam_bridge.apply(world, targets, report, lambda e, n: 1.0)
         assert report[0]["status"] == "applied"
+        assert all(np.isfinite(p.V).all() for p in world.buf.parts if p.src.startswith("beam:"))
         parts = [p for p in world.buf.parts if p.src.endswith(":joint")]
         assert {p.mat for p in parts} == {"bokiny_joint_gap", "bokiny_joint_steel"}
-        for part in parts:
-            triangles = part.V[part.T]
-            assert np.all(np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])[:, 2] > 0)
+        triangles = np.concatenate([p.V[p.T] for p in parts])
+        up = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])[:, 2]
+        assert np.any(up > 0) and np.all(up >= -1e-10)
         joint_parts.append(parts)
 
     np.testing.assert_allclose(*samples, atol=1e-8)

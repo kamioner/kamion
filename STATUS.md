@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kierunek pomostu jest ustalany z końców biegu. Rama, zęby dylatacji i wybór kapy na południku są niezależne od kolejności punktów. Regresje DW678 i DK65: 8/8.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b264-s25/compare.py`
+
+## codex-b264-s25 · najazdy i porównanie bazy
+
+- Wycinki Bokiny i Osowiec na OSM i NMT dały równe bufory przed i po. Próby syntetyczne z najazdami, próbkowane z gęstością generatora, zaliczyły 3/3 testy ramy i fizycznego położenia dylatacji.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b264-s25/compare.py`

@@ -23,3 +23,7 @@ Wycinek na osi OSM, z lokalnym NMT i geometrią wygenerowaną bez budowy kafla, 
 Paletę zewnętrznej balustrady i grzebień dylatacji opracowano na podstawie `narew_01`. Szerokość strefy dylatacji 0,40 m, rozmiar zębów, barwy i wysokość podstawy podpór są `WORKING_VALUE`. Dylatacja wykorzystuje przekrój jezdni i kapy na stacji, z zachowaniem rozdziału przy krawężniku. Cztery obrysy stożków odrysowano z ortofotomapy GUGiK 2024 i osadzono na konformowanym terenie. Próbę Unity URP z asfaltową jezdnią, NMT i taflą z BDOT10k zapisano w `artifacts/codex-hero-fix-bridges-s25`. Położenie masztów, roślinność i przejazd na docelowym kaflu pozostają `UNVERIFIED`.
 
 W rundzie 2 łącznik nawierzchni na nasypie dołączono do maski dróg na gruncie. Dopasowanie przecinających się biegów W-beam uwzględnia teraz wysokość sąsiedniej bariery na stacji złącza i wygładza zmianę na dotychczasowym odcinku przejściowym. W wycinku wykorzystano produkcyjny prześwit NMT pod pomostem.
+
+## Rama pomostu (B-264)
+
+Rozpiętości są liczone od końca o mniejszej współrzędnej E, a przy równym E od końca o mniejszej współrzędnej N. Belki, odwodnienie, podpory i balustrady używają lokalnej lewej i prawej strony tego kierunku na całym biegu. Przy wyborze kap według przekroju w połowie łańcucha zachód rozstrzyga remis dla osi północ–południe. Dylatacja grzebieniowa wykorzystuje ten sam kierunek pomostu do ułożenia zębów, z wysokościami pobranymi z jezdni i kap.
