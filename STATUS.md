@@ -2446,3 +2446,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Preflight porównuje punkty i ograniczenia, gdy lista ograniczeń jest niepusta. W diagnozie podaje ścieżkę i oba liczniki. Regresja 26/26.
 - Następny krok. Inwentaryzacja `& $wg -B "$a/trasy.py"` oraz `& $wg -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, gdzie `$wg` wskazuje wgpy.cmd, a `$a` to `artifacts/codex-b403-s25`.
+
+- Krok 4. Inwentaryzacja wykazała 81/81 zgodnych tras, a etap 1 i 2 preflightu przeszły z kodem 0 dla 68 i 81 regionów. Na kopii trasy C przy 1199 i 1201 limitach na 1200 punktów kod zmienił się z 0 na 1. Obejrzano cztery PNG.
+- Następny krok. Sprawdzić `Get-Content artifacts/codex-b403-s25/pytest-dist-gis.log -Tail 12` po zakończeniu biegu, zapisać WYNIKI.md i skopiować dowody.
