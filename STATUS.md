@@ -2435,3 +2435,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Inwentaryzacja 81/81 tras wykazała zgodność list. Cztery bramki GIS przeszły 77/77 w 62,31 s. Opublikowano WYNIKI.md z B-403–B-406 oraz dowody, ze sprawdzeniem 12 sum SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline f610b78bc..codex-backlog-r20-s25` i wprowadzenie propozycji według WYNIKI.md.
+
+## codex-b403-s25
+
+- Krok 1. Audyt bazy 6a8ea3ecd, HANDOVER, raportów B-317/r20 i ADR 0011/0012 potwierdził otwarte B-403. Walidator sprawdza typ wartości, a importer przy różnicy długości zeruje tablicę limitów.
+- Następny krok. Dodać regresję krótszej i dłuższej listy oraz uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py` na dotychczasowym walidatorze.
+
+- Krok 2. Próby krótszej i dłuższej niepustej listy ujawniły błędny kod 0 w obu przypadkach. Wynik przed poprawką 24/26, w tym zaliczone zgodne wartości z null oraz pusta lista.
+- Następny krok. Sprawdzić długość listy w `scripts/build12-scope.py`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 3. Preflight porównuje punkty i ograniczenia, gdy lista ograniczeń jest niepusta. W diagnozie podaje ścieżkę i oba liczniki. Regresja 26/26.
+- Następny krok. Inwentaryzacja `& $wg -B "$a/trasy.py"` oraz `& $wg -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, gdzie `$wg` wskazuje wgpy.cmd, a `$a` to `artifacts/codex-b403-s25`.
+
+- Krok 4. Inwentaryzacja wykazała 81/81 zgodnych tras, a etap 1 i 2 preflightu przeszły z kodem 0 dla 68 i 81 regionów. Na kopii trasy C przy 1199 i 1201 limitach na 1200 punktów kod zmienił się z 0 na 1. Obejrzano cztery PNG.
+- Następny krok. Sprawdzić `Get-Content artifacts/codex-b403-s25/pytest-dist-gis.log -Tail 12` po zakończeniu biegu, zapisać WYNIKI.md i skopiować dowody.
+
+- Krok 5. Pełny przebieg 330/330 w 186,40 s, w tym dystrybucja 253/253 i cztery bramki GIS 77/77. Raport i dowody skopiowano ze sprawdzeniem SHA-256 do wspólnego katalogu zadania. Kafle do odświeżenia: 0. Odbiór Unity pozostaje do planowego importu po #12.
+- Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 6a8ea3ecd..codex-b403-s25`, następnie preflight i kontrola WorldRoute oraz High clear/overcast według WYNIKI.md.

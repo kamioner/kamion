@@ -95,6 +95,20 @@ def test_empty_speed_list_uses_importer_fallback(preflight, tmp_path):
     assert preflight() == 0
 
 
+@pytest.mark.parametrize("limits", [[50], [None, 50, 70]], ids=["short", "long"])
+def test_nonempty_speed_list_must_match_point_count(preflight, tmp_path, capsys, limits):
+    route = json.loads(VALID_ROUTE)
+    route["maxspeed_kmh"] = limits
+    (tmp_path / ROUTE).write_text(json.dumps(route), encoding="utf-8")
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert ROUTE.as_posix() in result.err
+    assert f"maxspeed_kmh={len(limits)}" in result.err
+    assert f"points_en={len(route['points_en'])}" in result.err
+
+
 def test_reports_missing_files(preflight, tmp_path, capsys):
     for path in (ROUTE, CHUNK):
         (tmp_path / path).unlink()
