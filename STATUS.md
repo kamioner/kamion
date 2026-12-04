@@ -2794,3 +2794,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja przed poprawką: 4 FAIL, 4 PASS. `nan`, `inf`, `-inf` po znaku `=` i `1e999` przechodzą parser. Osobny token `-inf` już daje kod 2 w argparse z nazwą flagi.
 - Następny krok po walidacji argumentu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py -k memory_limit`.
+
+- Walidacja `math.isfinite` odrzuca wadliwy limit przed odczytem wejść. Raport streamingu i cztery bramki budżetowe GIS: 128/128 PASS w 62,05 s.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b446-s25/porownaj.py ab9cb2c05`.

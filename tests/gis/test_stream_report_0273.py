@@ -283,8 +283,10 @@ def test_non_finite_memory_limit_is_invalid(timely_log, tmp_path, capsys, limit_
     assert error.value.code == 2
     captured = capsys.readouterr()
     assert captured.out == ""
-    assert "error:" in captured.err.rsplit("\n", 2)[-2]
-    assert "--memory-limit-mb" in captured.err.rsplit("\n", 2)[-2]
+    diagnostic = captured.err.splitlines()[-1]
+    assert "error:" in diagnostic and "--memory-limit-mb" in diagnostic
+    if limit_args != ("--memory-limit-mb", "-inf"):
+        assert "must be finite" in diagnostic
 
 
 @pytest.mark.parametrize(("rows", "valid", "rejected", "exit_code"), [
