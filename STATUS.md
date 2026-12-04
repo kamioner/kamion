@@ -2389,3 +2389,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_telemetry_plot.py`
 - Krok 3. Parser zgłasza zły rozmiar rekordu przed budową serii. CLI podaje linię i pole na stderr i zwraca 2. Trzy testy regresji zaliczone, w tym zachowanie tekstowego ID i commita.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b387-s25/proba.py po`
+- Krok 4. Odbiór offline: 123/123 testy, w tym 77/77 GIS. Obejrzano obie plansze. PNG ze śladów Unity (2768 próbek) i .NET (600 próbek) mają identyczne SHA-256 przed i po. CLI odrzuca urwany rekord z kodem 2. Raport i dowody skopiowano do głównego artifacts. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b387-s25`. Świeży CSV z DrivingLab można sprawdzić poleceniem `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/telemetry/plot.py <plik.csv>`.
