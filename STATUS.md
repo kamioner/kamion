@@ -2059,3 +2059,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez `wgpy.cmd` zaliczył 126 testów, w tym 49 raportu SBS i 77 budżetowych GIS.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-sbs-merge-s25/make-evidence.py`
+
+## codex-sbs-merge-s25 · komunikat o rewizji
+
+- Przegląd HTML pokazał, że komunikat o konflikcie deklarował dostępność arkuszy także przy blokadach atrybucji. Komunikat wskazuje teraz wstrzymanie trendu i dostępność zapisanych ocen D51.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py` i ponowna kontrola HTML przed/po.

@@ -48,7 +48,7 @@ function drawRevision(run){
         revision.append(el('p','Rewizja rundy niezweryfikowana. Brakuje pełnych SHA w metadanych przechwyceń.','status'));
         return;
     }
-    revision.append(el('p','Konflikt rewizji rundy. Arkusze i zapisane oceny są dostępne do wglądu.','status'));
+    revision.append(el('p','Konflikt rewizji rundy. Wstrzymano trend. Zapisane oceny D51 są dostępne do wglądu.','status'));
     const details=el('details');
     details.append(el('summary','Stany i przechwycenia objęte konfliktem'));
     const list=el('ul',undefined,'muted');
