@@ -16,7 +16,12 @@ $Root = [IO.Path]::TrimEndingDirectorySeparator($ExecutionContext.SessionState.P
 $Runs = Join-Path $Root 'runs'
 $Status = Join-Path $Root 'run.status'
 $Live = Join-Path $Main 'artifacts\live\pc-budget-s23.md'
-$Scripts = (Resolve-Path "$PSScriptRoot/../../../scripts").Path
+$Scripts = Join-Path $PSScriptRoot '../../../scripts'
+if (-not (Test-Path -LiteralPath (Join-Path $Scripts 'pc-metrics-run.ps1'))) {
+    # Historical D83 launchers were copied into the series artifact directory.
+    $Scripts = Join-Path $Main 'scripts'
+}
+$Scripts = (Resolve-Path -LiteralPath $Scripts -ErrorAction Stop).Path
 . "$Scripts/pc-metrics-run.ps1"
 $identity = $null
 if (-not $DryRun -or (Test-Path -LiteralPath $Exe -PathType Leaf)) {

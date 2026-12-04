@@ -14,7 +14,7 @@ while ((Get-Date) -lt $deadline) {
     Set-Content $St "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') WAITING Unity.exe=$u build_world=$b idle_checks=$idle/$idleNeeded deadline=$($deadline.ToString('HH:mm')) pid=$PID"
     if ($idle -ge $idleNeeded) {
         S "IDLE -> running run.ps1"
-        & pwsh -NoProfile -File (Join-Path $Root 'run.ps1') *> (Join-Path $Root 'run.log')
+        & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'run.ps1') *> (Join-Path $Root 'run.log')
         S "run.ps1 finished exit=$LASTEXITCODE"
         exit 0
     }

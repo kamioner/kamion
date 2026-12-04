@@ -2261,3 +2261,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Regresja wznowienia wykonuje faktyczne archiwizacje z atrapą wrappera (9 katalogów, 2 zachowane pomiary). Wrapper potwierdza uporządkowane znaczniki UTC. Próby ukierunkowane 21/21, GIS 77/77.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/physics/test_swept_path_gate3.py
 
+
+- Strażnik uruchamia skrypt obok siebie. Wznowiono także zgodność z historycznym układem kopii w katalogu serii. Ścieżka repozytorium i archiwizacja nadal przechodzą regresję PowerShell.
+- Następny krok: git diff --check ac4bb7c1b..HEAD i zapis WYNIKI.md z wynikiem trwającej próby G3.
+
