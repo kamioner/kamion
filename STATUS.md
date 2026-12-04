@@ -2807,3 +2807,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r34-s25 — przegląd zakresu
 - Baza `8905e6df8` zawiera B-446–B-448. Przejrzano reguły, BACKLOG-S21, HANDOVER i indeks 741 raportów, w tym 24 rundy 10–33. Wybrano trzy osobne pliki do prób kontrolowanych.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r34-s25/proby.py`.
+
+- Trzy pary syntetyczne potwierdziły luki. Plan scen 4 → 2 przy kodzie 0. Ucięty raport PC i ucięta maska przerywają swoje serie przed publikacją wyników. Zapisano wejścia, logi i PNG w katalogu dowodów worktree.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py tools/pcperf/tests/test_sweep_analyze.py tests/scripts/test_hedge_metrics.py`.
