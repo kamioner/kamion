@@ -2702,3 +2702,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sprawdzono ADR 0241 i 0260, HANDOVER, raporty i kod. B-439 otwarte. Odtworzono archiwalną sondę offline: przy 0,80/0,70 raport cieni zalicza 3 pary i −4 ms jako istotne.
 - Następny krok: `rg -n 'def summarise|def render_report' tools/perf/src/perfgate/gpuab.py` i dodanie kryterium skali oraz testu regresji.
+
+- Dodano filtr skali w parowaniu i listę wykluczonych bloków w MD/CSV. Zaktualizowano ADR 0241 i testy kontraktu. Pełne perf: 111/111.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i zestawienie dowodów przed/po.
