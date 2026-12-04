@@ -2390,3 +2390,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu. Z `tools/perf`: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider`
 - Krok 3. Wdrożono pojedynczą kontrolę na podstawie pierwszej skończonej temperatury DIAG albo awaryjnie baterii. Raport pokazuje odczyt również przy VALID. Dodano testy regresji wyboru i granicy progu.
 - Następny krok. Z `tools/perf`: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider`
+- Krok 4. Perfgate 66/66 przed i 73/73 po. Cztery bramki GIS 77/77. Obejrzano oba PNG, zweryfikowano kopię WYNIKI.md i dowodów. Odebrane offline, kontrola Unity nie dotyczy, 0 kafli.
+- Następny krok dla lidera po publikacji #12. `git diff 0f936a396..codex-b378-s25 -- tools/perf`
