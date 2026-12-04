@@ -1,4 +1,17 @@
 # Gate 3 working thresholds from docs/PERFORMANCE_BUDGETS.md.
+function Test-Gate3Percentile {
+    param($Value, [double]$Limit)
+
+    $number = 0.0
+    if ($Value -is [System.IConvertible] -and
+        [double]::TryParse([string]$Value, [System.Globalization.NumberStyles]::Float,
+            [System.Globalization.CultureInfo]::InvariantCulture, [ref]$number) -and
+        [double]::IsFinite($number)) {
+        return ($number -le $Limit)
+    }
+    return $null
+}
+
 function Get-Gate3Budget {
     param(
         [Parameter(Mandatory)] [ValidateSet('Low', 'Medium', 'High', 'Ultra')] [string]$Tier,
@@ -20,8 +33,8 @@ function Get-Gate3Budget {
         p99Ms = $p99
         pssMb = $pss
         source = 'docs/PERFORMANCE_BUDGETS.md (WORKING_VALUE)'
-        p95Ok = ($FrameTime.p95Ms -le $p95)
-        p99Ok = ($FrameTime.p99Ms -le $p99)
+        p95Ok = Test-Gate3Percentile -Value $FrameTime.p95Ms -Limit $p95
+        p99Ok = Test-Gate3Percentile -Value $FrameTime.p99Ms -Limit $p99
         pssOk = if ($null -ne $PssMb) { $PssMb -le $pss } else { $null }
     }
 }
