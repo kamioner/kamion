@@ -2605,3 +2605,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dwie regresje CLI odtworzyły błąd ścisłego odczytu JSON (2/2 odrzucone przy tokenie NaN). Próby obejmują mieszany zestaw, progi próbki i puste wejście B-392.
 - Następny krok: zastąpić NaN przez None w `scripts/dark-accents.py` i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
+
+- Brak próbki zapisuje się jako null, a zapis JSON odrzuca wartości niefinitywne. Odbiór CLI i powiązane testy: 25/25 zaliczonych, w tym progi 400/401 pikseli i próg pokrycia 2%.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
