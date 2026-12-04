@@ -2471,3 +2471,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby na kopiach wejść przed zmianą: 5/15. Kontrola akceptowała katalog, puste, obcięte i zablokowane wejście, a tryb Build skopiował FBX obcięty o 1 B.
 - Następny krok. Wspólna kontrola binarnego FBX w `scripts/cab-lod0.ps1`, potem `pwsh -NoProfile -File tests/scripts/test-cab-lod0.ps1`.
+
+- Krok 3. Wspólna kontrola nagłówka, granic sekcji i stopki FBX zwraca kod 2 dla wadliwego wejścia i eksportu tymczasowego. Regresja 15/15 po zmianie. Blender 4.2.16 odczytał rzeczywisty FBX 7400: 22 siatki, 107 641 wielokątów.
+- Następny krok. Sprawdzić `Get-Content artifacts/codex-b407-s25/pytest-gis.log`, obejrzeć plansze PNG i opublikować `artifacts/codex-b407-s25/WYNIKI.md`.

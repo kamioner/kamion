@@ -1,5 +1,5 @@
 # Offline integration test. The export path uses stand-ins for uv and Blender.
-param([switch]$Observe)
+param([switch]$Observe, [string]$Script)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 $repo = (Resolve-Path "$PSScriptRoot/../..").Path
@@ -13,23 +13,27 @@ $prefab = "$fixture/game/Assets/_Generated/Truck/Tractor4x2_TRAKT.prefab"
 $wrapper = "$fixture/scripts/cab-lod0.ps1"
 $oldPath = $env:PATH
 $oldTemp = $env:TEMP
+$oldTmp = $env:TMP
 $oldExport = $env:KAMION_TEST_CAB_EXPORT
 
 try {
     foreach ($dir in (Split-Path $fbx), (Split-Path $prefab), (Split-Path $wrapper), "$fixture/bin", "$fixture/temp") {
         New-Item -ItemType Directory -Path $dir -Force | Out-Null
     }
-    Copy-Item -LiteralPath "$repo/scripts/cab-lod0.ps1" -Destination $wrapper
+    if (-not $Script) { $Script = "$repo/scripts/cab-lod0.ps1" }
+    Copy-Item -LiteralPath $Script -Destination $wrapper
     Set-Content -LiteralPath "$fixture/bin/uv.ps1" -Value 'exit 0'
     @'
 $out = $args[[array]::IndexOf($args, '--out') + 1]
+if ((Split-Path -Parent $out).TrimEnd('\', '/') -ne $env:TEMP) { exit 1 }
 if ($env:KAMION_TEST_CAB_EXPORT) {
     Copy-Item -LiteralPath $env:KAMION_TEST_CAB_EXPORT -Destination "$out/SM_CabInterior_LOD0.fbx"
 }
 exit 0
 '@ | Set-Content -LiteralPath "$fixture/bin/blender.ps1"
     $env:PATH = "$fixture/bin$([IO.Path]::PathSeparator)$oldPath"
-    $env:TEMP = "$fixture/temp"
+    $env:TEMP = Join-Path $fixture 'temp'
+    $env:TMP = $env:TEMP
     $short = "$fixture/truncated.fbx"
     $tailCut = "$fixture/tail-cut.fbx"
     [IO.File]::WriteAllBytes($short, $bytes[0..63])
@@ -104,6 +108,7 @@ exit 0
 finally {
     $env:PATH = $oldPath
     $env:TEMP = $oldTemp
+    $env:TMP = $oldTmp
     $env:KAMION_TEST_CAB_EXPORT = $oldExport
     $resolved = (Resolve-Path -LiteralPath $fixture).Path
     if ($resolved -eq $fixture -and $resolved.StartsWith("$artifacts\test-cab-lod0-")) {
