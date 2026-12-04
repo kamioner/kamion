@@ -2755,3 +2755,22 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-443–B-445 oraz dowody. Zgodność 43/43 plików po SHA-256 i 25/25 odsyłaczy. Świeże kadry #12 UNVERIFIED. Unity, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r32-s25/WYNIKI.md'` i zlecić B-443, B-444, B-445 według kryteriów.
+
+### codex-b443-s25 — ciągłość licznika GC
+- W parserze brakuje walidacji `gc_count` przed odjęciem skrajnych próbek. HANDOVER i raport rundy 32 potwierdzają otwarte B-443. Sprawdzono kontrakt rejestratora i ADR 0266.
+- Następny krok po dodaniu prób: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pc_metrics.py -k gc_`.
+
+- Próby GC przed zmianą: 9 niepowodzeń i 2 zaliczone. Potwierdzono możliwość ukrycia kolekcji przez cofnięcie ostatniej próbki oraz akceptację cofnięcia w środku śladu i podczas rozgrzewki.
+- Następny krok: wdrożyć walidację w `load_run`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pc_metrics.py -k gc_`.
+
+- Walidacja wszystkich wierszy przy wczytywaniu `frames.csv` daje 11/11 prób GC. Odczyt dziesiętny wykrywa także ułamki zaokrąglane przez `float`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Pełny odbiór parsera PC i czterech bramek GIS: 279/279 w 122,21 s, kod 0.
+- Następny krok po przygotowaniu skryptu dowodowego: `pwsh -NoProfile -File artifacts/codex-b443-s25/porownaj.ps1`.
+
+- Porównano 6 wywołań CLI na tych samych trzech śladach. Kontrola 3 kolekcje i kod 1 w obu wersjach. Cofnięcie na końcu daje 0 → 2, a cofnięcie w środku 1 → 2. Obejrzano obie plansze CLI oraz archiwalne High clear i overcast.
+- Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-b443-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b443-s25' -Recurse -Force`.
+
+- Opublikowano WYNIKI.md z wierszem do ODBIOR-12 i kopiami dowodów. Zweryfikowano 47/47 sum SHA-256 i 11/11 odsyłaczy. Odbiór playera #12 oraz świeże kadry pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b443-s25/WYNIKI.md'` i przeliczyć pełny zapis oraz dwie kopie z cofniętym licznikiem.

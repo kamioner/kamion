@@ -190,10 +190,38 @@ def test_memory_and_load_over_budget(tmp_path):
 def test_gc_collections_counted_in_window_only(tmp_path):
     frames = steady(6000, 15.0)
     d = make_run(tmp_path, frames, gc_step_at=[10, 1000, 2000, 3000])   # 10 = w rozgrzewce
-    rep = pm.evaluate(pm.load_run(d), pm.load_budget(BUDGET), "zalecany")
+    assert pm.main([str(d), "--class", "zalecany"]) == 1
+    rep = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert rep["verdict"] == "FAIL"
     assert rep["metrics"]["gc"]["collections_in_window"] == 3
     st = {c["metric"]: c["status"] for c in rep["checks"]}
     assert st["gc.collections_in_window"] == "FAIL"
+
+
+@pytest.mark.parametrize("line,value,reason", [
+    (2, "-1", "musi być skończoną"),
+    (2, "10.5", "musi być skończoną"),
+    (2, "10.0000000000000001", "musi być skończoną"),
+    (2, "NaN", "musi być skończoną"),
+    (2, "Inf", "musi być skończoną"),
+    (2, "-Inf", "musi być skończoną"),
+    (2, "", "nie jest liczbą"),
+    (20, "10", "cofnął się"),  # Rozgrzewka.
+    (1502, "10", "cofnął się"),  # Środek śladu, końcowa wartość zachowana.
+    (6001, "10", "cofnął się"),
+])
+def test_gc_invalid_counter_rejected_in_any_frame(tmp_path, capsys, line, value, reason):
+    d = make_run(tmp_path, steady(6000, 15.0), gc_step_at=[10, 1000, 2000, 3000])
+    path = d / "frames.csv"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    fields = lines[line - 1].split(",")
+    fields[pm.FRAMES_HEADER.index("gc_count")] = value
+    lines[line - 1] = ",".join(fields)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == pm.EXIT_INVALID
+    assert f"frames.csv: wiersz {line}: gc_count {reason}" in capsys.readouterr().err
+    assert not (d / "pc-report.json").exists()
 
 
 def test_missing_process_csv_is_incomplete_not_fail(tmp_path):
