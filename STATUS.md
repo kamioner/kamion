@@ -2477,3 +2477,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77 w 65,73 s. Obejrzano cztery PNG: wyniki prób przed i po oraz archiwalne ujęcia High clear/overcast. Raport i dowody skopiowano ze zgodnością SHA-256 10/10. Unity i pełny bake pozostają do odbioru. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git log --reverse --oneline 3b88f46d9..codex-b407-s25`, potem `pwsh -NoProfile -File scripts/cab-lod0.ps1 -Require` i DrivingLab High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r22-s25
+
+- Krok 1. Sprawdzono gałąź i bazę 556fcc411, zasady repozytorium, HANDOVER, backlog i indeks zgłoszeń rund 10–21. Baza zawiera scalenia B-407–B-410.
+- Następny krok. `rg -n 'exit|PASS|return|LASTEXITCODE' scripts/gate3-segment.py scripts/visual-qa-materials.ps1 tools/perf/src/perfgate/metrics.py` i próby offline na kopiach wejść.
