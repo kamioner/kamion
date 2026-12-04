@@ -2704,3 +2704,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Rozszerzono atrapę Unity o trzy warianty uszkodzenia PNG, oba wyjątki zamknięcia, macierz oraz uszkodzone pliki pomocnicze. Na kodzie bazowym wszystkie sześć przypadków uszkodzonych głównych kadrów błędnie daje kod 0.
 - Następny krok: wdrożyć kontrolę IEND i odczyt pikseli, następnie `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`.
+
+- Wrapper sprawdza końcową sekcję IEND i odczyt pikseli przez systemowy dekoder Windows. Sześć wadliwych prób zmieniło kod z 0 na 1. Wynik wrappera po zmianie: 27/27. Uzupełniono ADR 0051.
+- Następny krok: sprawdzić `Get-Content artifacts/codex-b437-s25/pytest-gis.log`, obejrzeć plansze przed/po i archiwalne PNG oraz opublikować WYNIKI.md.

@@ -32,3 +32,9 @@ Zwykły kod 0 i wyjątki zamknięcia z ADR 0051 i 0083 korzystają z tej samej k
 z czasem zapisu od startu przebiegu musi odpowiadać dodatniemu `rendered=N` z końcowego wyniku runnera.
 Maski, kostki odbić i diagnostyczne zrzuty lusterek są pomijane. Macierz nawigacji wymaga jednego głównego PNG
 w każdym katalogu pary rozdzielczość–pogoda. Wrapper podaje liczbę znalezionych i deklarowanych kadrów.
+
+## Aneks B-437 · odczyt świeżych kadrów
+
+Każdy świeży główny PNG musi kończyć się kompletną sekcją IEND i pozwalać na odczyt pikseli przez dekoder PNG
+systemu Windows. Kontrola IEND wykrywa ucięte pliki, z których dekoder może jeszcze odczytać piksele. Wrapper
+podaje ścieżkę wadliwego pliku i zwraca błąd również przy sygnaturach zamknięcia z ADR 0051 i 0083.
