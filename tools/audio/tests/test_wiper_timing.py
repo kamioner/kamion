@@ -1,6 +1,11 @@
+import shutil
+import sys
+import wave
+
 import numpy as np
 import pytest
 
+import wiper_timing
 from wiper_timing import Event, friction, friction_marks, load_cycles, measure
 
 
@@ -20,15 +25,15 @@ def test_friction_marks_follow_high_frequency_bursts():
     assert envelope[rate // 2] < envelope[rate // 4] / 100
 
 
-@pytest.mark.parametrize("cycle_ms", (1200, 800))
-def test_pitch_scales_sweep_cues_and_park_click_uses_park_event(cycle_ms):
+@pytest.mark.parametrize(("cycle_ms", "click_peak"), ((1200, 3), (800, 3), (800, 0)))
+def test_pitch_scales_sweep_cues_and_park_click_uses_park_event(cycle_ms, click_peak):
     start = Event("start", 1200, 0, cycle_ms)
     reverse = Event("reverse", start.ms + cycle_ms / 2 + 1, 0.501, cycle_ms)
     park = Event("park", start.ms + cycle_ms + 1, 0, cycle_ms)
     envelope = np.full(1200, 0.5)
     envelope[[300, 600, 900]] = [1, 0.1, 1]
     click = np.zeros(100)
-    click[3] = -1
+    click[click_peak] = -1
 
     result = measure((start, reverse, park), (1000, envelope), (1000, click))
 
@@ -37,7 +42,35 @@ def test_pitch_scales_sweep_cues_and_park_click_uses_park_event(cycle_ms):
     assert result["trough_from_reverse_ms"] == pytest.approx(-1)
     assert result["return_from_reverse_ms"] == pytest.approx(cycle_ms / 4 - 1)
     assert result["return_from_park_ms"] == pytest.approx(-cycle_ms / 4 - 1)
-    assert result["click_after_park_ms"] == 3
+    assert result["click_after_park_ms"] == click_peak
+
+
+@pytest.mark.parametrize("name", ("wiper_park.wav", "wiper_park_cab.wav"))
+def test_cli_rejects_silent_park_clip_without_publishing(tmp_path, monkeypatch, capsys, name):
+    clips = tmp_path / "clips"
+    clips.mkdir()
+    for source in wiper_timing.CLIPS.glob("wiper*.wav"):
+        shutil.copyfile(source, clips / source.name)
+    silent = clips / name
+    with wave.open(str(silent), "rb") as wav:
+        params = wav.getparams()
+    with wave.open(str(silent), "wb") as wav:
+        wav.setparams(params)
+        wav.writeframes(bytes(params.nframes * params.sampwidth))
+    trace = write_cycle_trace(tmp_path, 100)
+    output = tmp_path / "report"
+    monkeypatch.setattr(wiper_timing, "CLIPS", clips)
+    monkeypatch.setattr(sys, "argv", ["wiper_timing.py", str(trace), str(output)])
+
+    with pytest.raises(SystemExit) as exc:
+        wiper_timing.main()
+
+    assert exc.value.code != 0
+    captured = capsys.readouterr()
+    assert name in captured.err
+    assert "no non-zero PCM samples" in captured.err
+    assert not captured.out
+    assert not output.exists()
 
 
 def test_off_rejects_audio_triggers(tmp_path):
