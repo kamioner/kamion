@@ -60,6 +60,67 @@ def test_frame_clock_matches_sysload(tmp_path, name, metadata, expected_time, ex
     assert (result.slow, result.slow_contended, result.slow_clean) == (1, expected_contended, 1 - expected_contended)
 
 
+def test_frame_just_before_metrics_start_is_valid_on_player_clock(tmp_path):
+    (tmp_path / "frames.csv").write_text("t_s,frame_ms\n-0.0002,55\n", encoding="utf-8")
+    (tmp_path / "run.json").write_text('{"recording":{"windowStartRealtime_s":20}}', encoding="utf-8")
+    assert pa.read_frames(tmp_path) == [(19.9998, 55)]
+
+
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 20)])
+def test_cli_requires_frames_in_selected_window(tmp_path, capsys, name, shift):
+    (tmp_path / name).write_text("t_s,frame_ms\n1,55\n2,60\n4,16\n", encoding="utf-8")
+    (tmp_path / "run.json").write_text(json.dumps({
+        "recording": {"windowStartRealtime_s": shift},
+    }), encoding="utf-8")
+    (tmp_path / "sysload.csv").write_text(
+        f"t_game_s,cpu_other_pct\n{2 + shift},1\n{3 + shift},1\n", encoding="utf-8",
+    )
+    output = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--offset-s", "0", "--json", str(output)]
+
+    assert pa.main([*args, "--t-min", str(shift), "--t-max", str(shift + 3)]) == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["frames"] == report["slow_clean"] == 2
+    assert report["clean_slow"] == [[shift + 1, 55, 1], [shift + 2, 60, 1]]
+
+    empty_args = ["--t-min", "0", "--t-max", "3"] if shift else []
+    for window_args, status, bounds, upper_text in (
+        (empty_args, "no_frames_in_window", (0, 3) if shift else (10, None), "3.0" if shift else "inf"),
+        (["--t-min", "3", "--t-max", "1"], "invalid_time_window", (3, 1), "1.0"),
+    ):
+        assert pa.main([*args, *window_args]) == 2
+        report = json.loads(output.read_text(encoding="utf-8"))
+        assert report["status"] == status
+        assert (report["t_min_s"], report["t_max_s"]) == bounds
+        assert "slow_clean" not in report
+        assert f"--t-min {bounds[0]:.1f} s, --t-max {upper_text} s" in report["error"]
+        assert report["error"] in capsys.readouterr().err
+
+    fast_time = str(shift + 4)
+    assert pa.main([*args, "--t-min", fast_time, "--t-max", fast_time]) == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert (report["frames"], report["slow"]) == (1, 0)
+    assert "status" not in report
+
+
+@pytest.mark.parametrize("rows", ["", "NaN,16\n10,NaN\n10,Inf\n10,0\n10,-1\n10\n"])
+def test_no_usable_frames_is_an_empty_window(tmp_path, rows):
+    (tmp_path / "frametimes.csv").write_text("t_s,frame_ms\n" + rows, encoding="utf-8")
+    (tmp_path / "sysload.csv").write_text("t_game_s,cpu_other_pct\n11,1\n", encoding="utf-8")
+    output = tmp_path / "pacing.json"
+    assert pa.main([str(tmp_path), "--json", str(output)]) == 2
+    assert json.loads(output.read_text(encoding="utf-8"))["status"] == "no_frames_in_window"
+
+
+@pytest.mark.parametrize("bound", ["--t-min=nan", "--t-max=nan", "--t-min=inf", "--t-max=-inf"])
+def test_unusable_time_bound_is_an_invalid_window(tmp_path, bound):
+    output = tmp_path / "pacing.json"
+    assert pa.main([str(tmp_path), bound, "--json", str(output)]) == 2
+    raw = output.read_text(encoding="utf-8")
+    assert json.loads(raw)["status"] == "invalid_time_window"
+    assert "NaN" not in raw and "Infinity" not in raw
+
+
 @pytest.mark.parametrize("metadata", [
     None, "{", "{}", '{"recording":[]}', '{"recording":{}}',
     *[f'{{"recording":{{"windowStartRealtime_s":{value}}}}}'

@@ -11,7 +11,7 @@ the contended part says the measurement was disturbed, not that the game hitched
 Usage:
   uv run --no-project python tools/pcperf/pacing_attribution.py <run_dir> [--threshold-ms 40] [--other-cpu 10]
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
-Exit: 0 = attribution completed; 2 = input missing or frame clock invalid.
+Exit: 0 = attribution completed; 2 = input missing, frame clock invalid, or time window invalid or empty.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
 """
 from __future__ import annotations
@@ -25,6 +25,9 @@ import sys
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+
+
+FRAME_FILES = ("frames.csv", "frametimes.csv")
 
 
 @dataclass
@@ -75,7 +78,7 @@ def window_start_s(run: Path) -> float:
 
 
 def read_frames(run: Path) -> list[tuple[float, float]]:
-    for name in ("frames.csv", "frametimes.csv"):
+    for name in FRAME_FILES:
         p = run / name
         if p.exists():
             # Boot diagnostics already use the player clock.
@@ -83,10 +86,13 @@ def read_frames(run: Path) -> list[tuple[float, float]]:
             out = []
             with p.open(newline="", encoding="utf-8") as f:
                 for row in csv.DictReader(f):
-                    try:
-                        out.append((float(row["t_s"]) + shift, float(row["frame_ms"])))
-                    except (KeyError, ValueError):
+                    t = _f(row.get("t_s"))
+                    ms = _f(row.get("frame_ms"))
+                    if t is None or ms is None or ms <= 0:
                         continue
+                    t += shift
+                    if math.isfinite(t) and t >= 0:
+                        out.append((t, ms))
             return out
     return []
 
@@ -172,6 +178,13 @@ def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_
     return res
 
 
+def report_error(path: Path | None, status: str, error: str, **details) -> int:
+    print(f"{status}: {error}", file=sys.stderr)
+    if path:
+        path.write_text(json.dumps({"status": status, "error": error, **details}, indent=2), encoding="utf-8")
+    return 2
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run_dir", type=Path)
@@ -186,20 +199,27 @@ def main(argv=None) -> int:
                     help="count 'game not in foreground' as contention (s24 A/B E1/E2: no effect on its own, so off by default)")
     ap.add_argument("--json", type=Path, default=None)
     a = ap.parse_args(argv)
+    window = f"--t-min {a.t_min!r} s, --t-max {a.t_max!r} s"
+    bounds = {
+        "t_min_s": a.t_min if math.isfinite(a.t_min) else None,
+        "t_max_s": a.t_max if math.isfinite(a.t_max) else None,
+    }
+    if not math.isfinite(a.t_min) or math.isnan(a.t_max) or a.t_min > a.t_max:
+        return report_error(a.json, "invalid_time_window",
+                            f"{window}: expected finite --t-min and --t-max >= --t-min", **bounds)
     try:
         frames = read_frames(a.run_dir)
     except FrameClockError as exc:
-        status = "invalid_frame_clock"
-        print(f"{status}: {exc}", file=sys.stderr)
-        if a.json:
-            a.json.write_text(json.dumps({"status": status, "error": str(exc)}, indent=2), encoding="utf-8")
-        return 2
+        return report_error(a.json, "invalid_frame_clock", str(exc))
     sl = a.sysload or (a.run_dir / "sysload.csv")
-    if not frames or not sl.exists():
+    if not sl.exists() or (not frames and not any((a.run_dir / name).exists() for name in FRAME_FILES)):
         print(f"missing frames.csv/frametimes.csv or {sl}", file=sys.stderr)
         return 2
     samples = read_sysload(sl, a.offset_s)
     r = attribute(frames, samples, a.threshold_ms, a.other_cpu, a.t_min, a.t_max, a.require_foreground)
+    if r.frames == 0:
+        return report_error(a.json, "no_frames_in_window", f"{window}: no valid frames in the time window",
+                            **bounds)
     print(f"frames {r.frames}  > {a.threshold_ms:g} ms: {r.slow}  clean {r.slow_clean}  contended {r.slow_contended}"
           f"  unsampled {r.slow_unsampled}")
     print(f"sysload seconds {r.seconds_sampled}, contended {r.seconds_contended}")
