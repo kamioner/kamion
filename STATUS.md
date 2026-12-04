@@ -2049,3 +2049,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 77/77 wymaganych testów GIS. Próby w pamięci potwierdziły m.in. skok rzędnej w narożniku wody 12 → 14 m, utratę 10 m z 20 m przy cięciu toru i przydział płyt tylko jednemu z dwóch torów. Zestawiono obrazy z archiwum obu pogód.
 - Następny krok. `Get-Content artifacts/codex-backlog-r12-s25/proby.log` i uzupełnij `artifacts/codex-backlog-r12-s25/WYNIKI.md` o warunki odbioru.
+
+## codex-backlog-r12-s25 · przekazanie
+
+- Raport WYNIKI.md zawiera 20 propozycji B-254–B-273 i TOP-20. Zweryfikowano numerację i kopie siedmiu dowodów w katalogu lidera. Obejrzano 12 archiwalnych klatek High clear/overcast. Testy GIS 77/77. Kafle do odświeżenia po audycie: brak. Odbiór Unity #12 pozostaje UNVERIFIED.
+- Następny krok lidera po publikacji #12. `git log --oneline c6d5e5f1e..codex-backlog-r12-s25`, potem weryfikacja numeracji i zlecenie pierwszych pozycji według WYNIKI.md.
