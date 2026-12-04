@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odczytano zasady, raport rundy 11 i ADR 0150. W HANDOVER i raportach brak odbioru B-241. Kod nadal emituje B-33 z wartości skalarnej.
 - Następny krok. rg -n 'maxspeed|speed_signs|oneway' tools/worldgen/roadgraph.py tools/worldgen/streetscape/furniture.py tools/worldgen/navgraph/build_route_graph.py
+
+## codex-b241-s25 · implementacja
+
+- Przewód OSM–B-33–KRTG przenosi limit kierunkowy. Próba syntetyczna potwierdziła 40/70 na drodze dwukierunkowej i 70 po normalizacji oneway=-1.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b241-s25/audyt-osm.py
