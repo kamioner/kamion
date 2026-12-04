@@ -122,6 +122,7 @@ def ortho_top(e, n, half=45.0):
 
 
 def mapillary_near(lat, lon, heading, max_d=40.0, tol=50.0):
+    """Return the best directional match, excluding photos with unknown headings."""
     best = None
     man = raw(f"Data/raw/mapillary/{REGION}/manifest.jsonl")
     seen = set()
@@ -129,13 +130,14 @@ def mapillary_near(lat, lon, heading, max_d=40.0, tol=50.0):
         if not line.strip():
             continue
         m = json.loads(line)
-        if m["id"] in seen or m.get("is_pano"):
+        angle = m.get("compass_angle")
+        if angle is None or m["id"] in seen or m.get("is_pano"):
             continue
         seen.add(m["id"])
         dy = (m["lat"] - lat) * 111320.0
         dx = (m["lon"] - lon) * 111320.0 * math.cos(math.radians(lat))
         d = math.hypot(dx, dy)
-        dh = abs((m.get("compass_angle", 0) - heading + 180) % 360 - 180)
+        dh = abs((angle - heading + 180) % 360 - 180)
         if d <= max_d and dh <= tol:
             score = d + dh * 0.4
             if best is None or score < best[0]:
