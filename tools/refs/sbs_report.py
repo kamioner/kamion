@@ -222,10 +222,18 @@ def review_for_pair(pair,versions,fallback):
 
 
 def build_report(run_paths,outdir,recognition_file=None):
+    paths = [Path(path) for path in run_paths]
+    seen = {}
+    for path in paths:
+        name = run_id(path)
+        # Report frame directories must also stay distinct on Windows.
+        key = name.casefold()
+        if key in seen:
+            raise ValueError(f'duplicate report run IDs for {name!r}: {seen[key]} and {path}')
+        seen[key] = path
+
     outdir=Path(outdir);outdir.mkdir(parents=True,exist_ok=True)
-    paths=[Path(path) for path in run_paths]
     runs=[collect_run(path,outdir) for path in paths]
-    if len({r['id'] for r in runs})!=len(runs):raise ValueError('duplicate report run IDs')
     runs.sort(key=lambda r:r.get('captured_at_utc') or '')
     recognition_path=Path(recognition_file) if recognition_file is not None else ROOT/'Data/Regions/bialystok-industrial-c/sbs_recognition.json'
     if not recognition_path.is_file():raise ValueError('recognition review file required; refusing to hide existing D51 verdict')

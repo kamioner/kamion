@@ -2543,3 +2543,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r24-s25 — raport gotowy
 - `WYNIKI.md` zawiera B-417–B-419, kolejność i kryteria odbioru, propozycję do ODBIOR-12 oraz kontrolę po publikacji #12. Raport i dowody skopiowano do głównego katalogu artifacts, sprawdzono SHA-256 i odnośniki. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r24-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b417-s25 — audyt
+- Baza `77389938e`. Raport rundy 24, HANDOVER i ADR 0111 potwierdzają otwarte B-417. `build_report` sprawdza duplikaty po kopiowaniu lub usuwaniu plansz przez `collect_run`.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k 'collision or distinct_runs'`.
+
+- Regresja na kodzie bazowym: 6/6 wariantów kolizji nie spełnia odbioru, a kontrola dwóch różnych ID przechodzi. Próby obejmują kopiowanie i usunięcie planszy w High clear i overcast, również przy kolizji wielkości liter na Windows.
+- Następny krok: przenieść kontrolę ID przed publikację i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
+
+- Walidacja ID działa przed pierwszą operacją na wyjściu i wskazuje obie ścieżki. Zapisano regułę w ADR 0111. Testy SBS 148/148, w tym 6/6 regresji i kontrola dwóch poprawnych publikacji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Cztery bramki budżetowe GIS: 77/77 w 62,59 s. Testy SBS: 148/148 w 4,60 s. Próby wykonano offline.
+- Następny krok po zapisie skryptu dowodowego: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b417-s25/proba.py`.
+
+- Dowód na syntetycznych PNG High clear i High overcast: po odrzuceniu kolizji zmienia się 2/4 plików na bazie i 0/4 po poprawce. Obejrzano obie plansze, sprawdzono 10 kopii i 9 odsyłaczy. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b417-s25/WYNIKI.md' -Encoding utf8`.
