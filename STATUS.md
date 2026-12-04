@@ -2232,3 +2232,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-review-main-s25 — przerwana publikacja i testy
 - Przy błędzie podmiany manifestu poprzedni komplet mógł zostać częściowo nadpisany. ZIP jest publikowany po plikach towarzyszących. Testy blokady i odtworzenia poprzedniego kompletu przechodzą.
 - Offline: GIS 77/77, fizyka 405/405 z osobnym TEMP, audio 138/138, trzy eksporty Blender PASS. Następny krok: `git diff --check a2d29d219..HEAD` i raport WYNIKI.md.
+
+### codex-review-main-s25 — raport końcowy
+- P1 ZIP poprawiony w dwóch commitach. Końcowy pytest 384/384 w UTF-8, raport obejmuje otwarte P2/P3, logi i PNG przed/po. Unity, świeże kadry i próba na buildzie #12 do odbioru lidera.
+- Następny krok lidera po publikacji: `uv run --no-project python scripts/package-windows.py '<katalog buildu #12>' --dry-run`. Raport: `artifacts/codex-review-main-s25/WYNIKI.md`.
