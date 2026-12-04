@@ -2093,3 +2093,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-review-held5-s25 — inwentaryzacja
 - Przeczytano zasady, raport rundy 9, przekazanie i ADR-y. Brak gotowego raportu wspólnego rund 11–12. Zapisano 19 HEAD-ów oraz ich podstawy.
 - Dalej: `git diff main...codex-b266-s25 -- tools/worldgen/streetscape/rail.py` i próby integracji źródeł w izolacji.
+
+## codex-review-held5-s25 — zgodność i budżety
+- 77/77 obowiązkowych prób. Zapisano próby 25 wspólnych ścieżek z 5 konfliktami tekstowymi i macierz pięciu stempli.
+- Dalej: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-review-held5-s25/pytest-izolowane.py`.

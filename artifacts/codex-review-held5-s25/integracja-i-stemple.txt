@@ -1,0 +1,126 @@
+19 branch heads pinned against main 7cd23052c2673acc16c953f34f51df03f7c95f79
+Already ancestors of pinned main: []
+Pairwise three-way merge by path (real pair merge base, excluding STATUS.md):
+b234 b254 CLEAN    Data/Regions/bialystok-industrial-c/overrides.yaml
+b239 b241 CLEAN    tools/worldgen/roads/network.py
+b239 b241 CLEAN    tools/worldgen/streetscape/furniture.py
+b239 b243 CLEAN    tools/worldgen/roads/network.py
+b239 b264 CLEAN    tools/worldgen/roads/network.py
+b241 b243 CONFLICT tools/worldgen/roads/network.py
+b241 b264 CLEAN    tools/worldgen/roads/network.py
+b243 b264 CLEAN    tools/worldgen/roads/network.py
+b254 b255 CLEAN    docs/adr/0070-hero-fire-station.md
+b254 b255 CLEAN    tools/worldgen/streetscape/hero_building.py
+b256 b257 CONFLICT docs/adr/0339-las-wysokosc-i-struktura-z-nmpt.md
+b256 b257 CLEAN    tests/gis/test_forest_chm_0339.py
+b256 b257 CONFLICT tools/worldgen/streetscape/forest_chm.py
+b256 b258 CLEAN    docs/adr/0339-las-wysokosc-i-struktura-z-nmpt.md
+b256 b258 CONFLICT tests/gis/test_forest_chm_0339.py
+b256 b258 CLEAN    tools/worldgen/streetscape/forest_chm.py
+b256 b268 CLEAN    docs/LICENSES.md
+b257 b258 CLEAN    docs/adr/0339-las-wysokosc-i-struktura-z-nmpt.md
+b257 b258 CLEAN    tests/gis/test_forest_chm_0339.py
+b257 b258 CLEAN    tools/worldgen/streetscape/forest_chm.py
+b259 b260 CONFLICT tools/worldgen/roads/build_world.py
+b261 b262 CLEAN    tools/worldgen/streetscape/water.py
+b266 b267 CLEAN    docs/adr/0217-torowisko-i-przejazdy-kolejowe.md
+b266 b267 CLEAN    tests/gis/test_rail_0217.py
+b266 b267 CONFLICT tools/worldgen/streetscape/rail.py
+
+Wave stamp changed (1=yes), branch deltas over fixed products:
+branch tile prepare pilot anchor world tile
+b234 bialystok-industrial-c 1 1 0 1 1
+b234 dk65-04 0 0 0 0 0
+b234 s8-09 0 0 0 0 0
+b234 dw671-tykocin-01 0 0 0 0 0
+b234 control 0 0 0 0 0
+b239 bialystok-industrial-c 0 0 0 1 1
+b239 dk65-04 0 0 0 1 1
+b239 s8-09 0 0 0 1 1
+b239 dw671-tykocin-01 0 0 0 1 1
+b239 control 0 0 0 1 1
+b241 bialystok-industrial-c 0 0 0 1 1
+b241 dk65-04 0 0 0 1 1
+b241 s8-09 0 0 0 1 1
+b241 dw671-tykocin-01 0 0 0 1 1
+b241 control 0 0 0 1 1
+b243 bialystok-industrial-c 0 0 0 1 1
+b243 dk65-04 0 0 0 1 1
+b243 s8-09 0 0 0 1 1
+b243 dw671-tykocin-01 0 0 0 1 1
+b243 control 0 0 0 1 1
+b251 bialystok-industrial-c 0 0 0 0 0
+b251 dk65-04 0 0 0 0 0
+b251 s8-09 0 0 0 0 0
+b251 dw671-tykocin-01 0 0 0 0 0
+b251 control 0 0 0 0 0
+b254 bialystok-industrial-c 1 1 0 1 1
+b254 dk65-04 0 0 0 1 1
+b254 s8-09 0 0 0 1 1
+b254 dw671-tykocin-01 0 0 0 1 1
+b254 control 0 0 0 1 1
+b255 bialystok-industrial-c 0 0 0 1 1
+b255 dk65-04 0 0 0 1 1
+b255 s8-09 0 0 0 1 1
+b255 dw671-tykocin-01 0 0 0 1 1
+b255 control 0 0 0 1 1
+b256 bialystok-industrial-c 0 0 0 1 1
+b256 dk65-04 0 0 0 1 1
+b256 s8-09 0 0 0 1 1
+b256 dw671-tykocin-01 0 0 0 1 1
+b256 control 0 0 0 1 1
+b257 bialystok-industrial-c 0 0 0 1 1
+b257 dk65-04 0 0 0 1 1
+b257 s8-09 0 0 0 1 1
+b257 dw671-tykocin-01 0 0 0 1 1
+b257 control 0 0 0 1 1
+b258 bialystok-industrial-c 0 0 0 1 1
+b258 dk65-04 0 0 0 1 1
+b258 s8-09 0 0 0 1 1
+b258 dw671-tykocin-01 0 0 0 1 1
+b258 control 0 0 0 1 1
+b259 bialystok-industrial-c 0 0 0 1 1
+b259 dk65-04 0 0 0 1 1
+b259 s8-09 0 0 0 1 1
+b259 dw671-tykocin-01 0 0 0 1 1
+b259 control 0 0 0 1 1
+b260 bialystok-industrial-c 0 0 0 1 1
+b260 dk65-04 0 0 0 1 1
+b260 s8-09 0 0 0 1 1
+b260 dw671-tykocin-01 0 0 0 1 1
+b260 control 0 0 0 1 1
+b261 bialystok-industrial-c 0 0 0 1 1
+b261 dk65-04 0 0 0 1 1
+b261 s8-09 0 0 0 1 1
+b261 dw671-tykocin-01 0 0 0 1 1
+b261 control 0 0 0 1 1
+b262 bialystok-industrial-c 0 0 0 1 1
+b262 dk65-04 0 0 0 1 1
+b262 s8-09 0 0 0 1 1
+b262 dw671-tykocin-01 0 0 0 1 1
+b262 control 0 0 0 1 1
+b264 bialystok-industrial-c 0 0 0 1 1
+b264 dk65-04 0 0 0 1 1
+b264 s8-09 0 0 0 1 1
+b264 dw671-tykocin-01 0 0 0 1 1
+b264 control 0 0 0 1 1
+b266 bialystok-industrial-c 0 0 0 1 1
+b266 dk65-04 0 0 0 1 1
+b266 s8-09 0 0 0 1 1
+b266 dw671-tykocin-01 0 0 0 1 1
+b266 control 0 0 0 1 1
+b267 bialystok-industrial-c 0 0 0 1 1
+b267 dk65-04 0 0 0 1 1
+b267 s8-09 0 0 0 1 1
+b267 dw671-tykocin-01 0 0 0 1 1
+b267 control 0 0 0 1 1
+b268 bialystok-industrial-c 0 0 0 0 0
+b268 dk65-04 0 0 0 0 0
+b268 s8-09 0 0 0 0 0
+b268 dw671-tykocin-01 0 0 0 0 0
+b268 control 0 0 0 0 0
+b244 bialystok-industrial-c 0 0 0 0 0
+b244 dk65-04 0 0 0 0 0
+b244 s8-09 0 0 0 0 0
+b244 dw671-tykocin-01 0 0 0 0 0
+b244 control 0 0 0 0 0
