@@ -1,7 +1,7 @@
 """Refresh the start-menu region catalog (ADR 0229) from the region data in git.
 
     python scripts/export-region-catalog.py            # rewrite routeLengthM / startS from Data/Regions/*/route_start.json
-    python scripts/export-region-catalog.py --check    # exit 1 when the catalog is stale or misses a region (CI / review)
+    python scripts/export-region-catalog.py --check    # exit 1 when the catalog is stale or inconsistent (CI / review)
     python scripts/export-region-catalog.py --register-stage 1   # register a complete, imported stage
 
 Catalog: game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json (Resources, loaded by
@@ -15,6 +15,7 @@ it; clamped so that at least MIN_AHEAD_M of route remains). The importer bakes t
 (WorldSceneBuilder). The exact closure geometry is NOT copied here (ADR 0169 p.2): the EditMode test
 StartClearanceTests checks every startS of this catalog against the real closures. Also derived: the DERIVED_SETS
 (ADR 0267: d67-full = d67 + the D71 extras; the C# resolver does not nest sets, so the list is expanded here).
+Writes are refused when the refreshed catalog still has inconsistent references or region entries.
 Standard library only (no uv needed).
 """
 from __future__ import annotations
@@ -68,13 +69,14 @@ DERIVED_SETS: dict[str, tuple[str, list[str], str]] = {
 }
 
 
-def apply_derived_sets(cat: dict, problems: list[str]) -> None:
-    """Expand DERIVED_SETS into cat["sets"] (in place); a missing / differing entry is reported in problems."""
+def apply_derived_sets(cat: dict, changes: list[str]) -> list[str]:
+    """Refresh derived sets in place and return errors for missing base sets."""
     sets = cat.setdefault("sets", [])
+    errors: list[str] = []
     for name, (base_name, extra, note) in DERIVED_SETS.items():
         base = next((s for s in sets if s.get("name") == base_name), None)
         if base is None:
-            problems.append(f"set {name}: base set {base_name} missing")
+            errors.append(f"set {name}: base set {base_name} missing")
             continue
         regions: list[str] = []
         for r in list(base["regions"]) + extra:
@@ -83,11 +85,12 @@ def apply_derived_sets(cat: dict, problems: list[str]) -> None:
         want = {"name": name, "note": note, "regions": regions}
         cur = next((i for i, s in enumerate(sets) if s.get("name") == name), None)
         if cur is None:
-            problems.append(f"set {name}: missing (derived from {base_name})")
+            changes.append(f"set {name}: missing (derived from {base_name})")
             sets.insert(sets.index(base) + 1, want)
         elif sets[cur] != want:
-            problems.append(f"set {name}: stale (derived from {base_name} + {', '.join(extra)})")
+            changes.append(f"set {name}: stale (derived from {base_name} + {', '.join(extra)})")
             sets[cur] = want
+    return errors
 
 
 NO_START_BELOW_M = EDGE_START_S_M + AHEAD_FREE_M + CLOSURE_SETBACK_M   # ADR 0231 §5a: 450 m
@@ -183,35 +186,41 @@ def main(argv: list[str] | None = None) -> int:
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     if a.register_stage is not None:
         register_stage(cat, a.register_stage)
-    problems: list[str] = []
+    changes: list[str] = []
+    errors = apply_derived_sets(cat, changes)
     ids = [r["id"] for r in cat["regions"]]
+    known_ids = set(ids)
     on_disk = sorted(p.name for p in REGIONS.iterdir() if (p / "route_start.json").exists())
     for rid in on_disk:
-        if rid not in ids:
-            problems.append(f"region {rid} has route_start.json but no catalog entry (add id + label by hand)")
-    if len(set(ids)) != len(ids):
-        problems.append("duplicate region ids in the catalog")
+        if rid not in known_ids:
+            errors.append(f"region {rid} has route_start.json but no catalog entry (add id + label by hand)")
+    if len(known_ids) != len(ids):
+        errors.append("duplicate region ids in the catalog")
+    for s in cat.get("sets", []):
+        for t in s["regions"]:
+            if t not in known_ids:
+                errors.append(f"set {s['name']}: unknown region {t}")
+    for al in cat.get("aliases", []):
+        if al["region"] not in known_ids:
+            errors.append(f"alias {al['alias']}: unknown region {al['region']}")
+    if errors:
+        for error in errors:
+            print(error)
+        return 1
+
     for r in cat["regions"]:
         d = derived(r["id"])
         for k, v in d.items():
             if r.get(k) != v:
-                problems.append(f"{r['id']}.{k}: {r.get(k)} -> {v}")
+                changes.append(f"{r['id']}.{k}: {r.get(k)} -> {v}")
                 r[k] = v
         if "noStart" in r and "noStart" not in d:          # marker removed from route_endpoints.json
-            problems.append(f"{r['id']}.noStart: {r['noStart']} -> (none)")
+            changes.append(f"{r['id']}.noStart: {r['noStart']} -> (none)")
             del r["noStart"]
-    apply_derived_sets(cat, problems)
-    for s in cat.get("sets", []):
-        for t in s["regions"]:
-            if t not in ids:
-                problems.append(f"set {s['name']}: unknown region {t}")
-    for al in cat.get("aliases", []):
-        if al["region"] not in ids:
-            problems.append(f"alias {al['alias']}: unknown region {al['region']}")
-    for p in problems:
-        print(p)
+    for change in changes:
+        print(change)
     if a.check:
-        return 1 if problems else 0
+        return 1 if changes else 0
     data = json.dumps(cat, ensure_ascii=False, indent=2) + "\n"
     if a.register_stage is None:
         CATALOG.write_text(data, encoding="utf-8")

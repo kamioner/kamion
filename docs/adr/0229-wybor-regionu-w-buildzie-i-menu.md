@@ -60,6 +60,9 @@ Nazwy i opisy z ręcznie opracowanego pliku `Data/Plans/region_menu.authored.csv
 imporcie etapu. Skrypty `catalog.py` fal 19–24 uruchamiają `scripts/export-region-catalog.py --register-stage N`.
 Eksporter porównuje listę z kolejką etapu, sprawdza sceny Low i Tile, odczytuje dane tras i zapisuje pełny katalog.
 Ponowne uruchomienie odświeża teksty z pliku i zachowuje identyfikatory oraz pozycje dotychczasowych wpisów.
+Przed zapisem eksporter sprawdza odwołania aliasów i zestawów w katalogu uzupełnionym o rejestrowany etap
+i przeliczone zestawy pochodne. Błąd odwołania daje kod 1 i zachowuje istniejący plik. Same różnice pól pochodnych
+można zapisać zwykłym odświeżeniem. Tryb `--check` zgłasza je kodem 1 bez zapisu.
 
 Boot wyświetla etap i korytarz nad wyborem odcinka. Górne strzałki zmieniają korytarz, dolne przewijają jego odcinki.
 Wpisy sprzed etapów należą do grupy „Białystok i okolice”. Flaga `noStart` z ADR 0231 wyłącza przycisk startu
