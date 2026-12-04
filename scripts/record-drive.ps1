@@ -7,6 +7,7 @@
   pwsh scripts/record-drive.ps1 -Exe artifacts/win/kamion-0.1.0-<sha>-regions/Kamion.exe            # full drive (~60 min)
   pwsh scripts/record-drive.ps1 -Exe <Kamion.exe> -MaxSeconds 150 -Out artifacts/recorder-s24/test    # short test
   pwsh scripts/record-drive.ps1 -Exe <build #7> -LegacyAudioCapture -MaxSeconds 150                   # build before ADR 0345
+  pwsh scripts/record-drive.ps1 -MuxOnly -Out <capture folder> -FinalVideo copy
 .NOTES
   Player: borderless 1920x1080, High, -fps 60, -autopilot route -speed 50 -stream 1 -route_to tykocin -nav_log 5
   -record_audio <Out>/audio.wav; Windows power throttling switched off for the player (scripts/set-power-throttling.ps1,
@@ -21,6 +22,7 @@
   firstBlockUtc of <wav>.sync.json; offset = audio - video (adelay / atrim). Drives >= 10 min also correct the sound
   card clock drift (asetrate from frames vs UTC). Result: <Out>/<Name>.mp4 (H.264 copy + AAC 320k, faststart) +
   sync.log / sync.json. Exit 0 = arrived and MP4 written, 2 = MP4 written without arrival (max time), 3 = failed.
+  Keep ffmpeg.log and capture-clock.json with the MKV and WAV. Remux requires one of these capture clocks.
 #>
 param(
     [string]$Exe = '',                 # required unless -MuxOnly
@@ -65,6 +67,24 @@ $Out = (Resolve-Path $Out).Path
 $exePath = if ($Exe) { (Resolve-Path $Exe).Path } elseif ($MuxOnly) { '' } else { throw '-Exe is required' }
 $syncLog = Join-Path $Out 'sync.log'
 function Log([string]$m) { $l = "$((Get-Date).ToString('HH:mm:ss')) $m"; Write-Host $l; Add-Content -LiteralPath $syncLog -Value $l -Encoding utf8 }
+$ffLog = Join-Path $Out 'ffmpeg.log'
+$captureClockPath = Join-Path $Out 'capture-clock.json'
+$captureClock = $null
+
+function Test-UnixTime($value) {
+    return ($value -is [long] -or $value -is [int] -or $value -is [double]) -and
+        $value -gt 0 -and $value -le 253402300799  # last whole second supported by DateTimeOffset
+}
+
+function Save-CaptureClock {
+    $tmp = "$captureClockPath.tmp"
+    try {
+        $captureClock | ConvertTo-Json | Set-Content -LiteralPath $tmp -Encoding utf8
+        [IO.File]::Move($tmp, $captureClockPath, $true)
+    } catch {
+        Log "WARNING: could not save capture clock at ${captureClockPath}: $_"
+    }
+}
 
 # ---------------------------------------------------------------- ffmpeg + encoder
 if (-not $FFmpeg) { $FFmpeg = $env:KAMION_FFMPEG }
@@ -96,12 +116,17 @@ $encoders = [ordered]@{
                    '-profile:v', 'high', '-g', '120')
 }
 if ($MuxOnly) {
-    # redo sync + mux from an existing -Out folder (video.mkv, audio.wav(.sync.json), ffmpeg.log), e.g. another -FinalVideo
-    $wav = Join-Path $Out 'audio.wav'; $video = Join-Path $Out 'video.mkv'; $playerLog = Join-Path $Out 'player.log'
-    $old = if (Test-Path (Join-Path $Out 'sync.json')) { Get-Content (Join-Path $Out 'sync.json') -Raw | ConvertFrom-Json } else { $null }
+    $wav = Join-Path $Out 'audio.wav'; $video = Join-Path $Out 'video.mkv'
+    $summaryPath = Join-Path $Out 'sync.json'
+    $old = if (Test-Path -LiteralPath $summaryPath) {
+        try { Get-Content -LiteralPath $summaryPath -Raw | ConvertFrom-Json }
+        catch { Log "WARNING: could not read previous mux summary at ${summaryPath}: $_" }
+    }
     $enc = if ($old -and $old.encoder) { "$($old.encoder)" } else { 'unknown' }
     $arrived = [bool]($old -and $old.arrived); $reason = if ($old -and $old.reason) { "$($old.reason)" } else { 'mux-only' }
-    $notFront = 0; $playerStartUtc = $recStartUtc = [DateTime]::UtcNow
+    $notFront = [int]$old.notInFrontWarnings
+    $playerStartUtc = $old.playerStartUtc
+    $recStartUtc = $null
     if ($LegacyAudioCapture) { throw '-MuxOnly needs a -record_audio recording (legacy capture needs the live process start time)' }
     if (-not (Test-Path $video)) { throw "-MuxOnly: no $video" }
     Log "mux only: $Out (capture encoder $enc)"
@@ -122,6 +147,10 @@ Log "ffmpeg $FFmpeg, capture ddagrab output_idx=$Monitor, encoder $enc"
 $wav = Join-Path $Out 'audio.wav'
 $video = Join-Path $Out 'video.mkv'
 $playerLog = Join-Path $Out 'player.log'
+# A reused output folder must never carry a clock from a previous capture.
+foreach ($f in @($ffLog, $captureClockPath, "$captureClockPath.tmp")) {
+    if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f }
+}
 foreach ($f in @($wav, "$wav.sync.json", $video, $playerLog)) { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue }
 $playerArgs = @('-screen-fullscreen', '1', '-window-mode', 'borderless', '-screen-width', "$Width", '-screen-height', "$Height",
     '-logFile', $playerLog, '-tier', $Tier, '-fps', "$Fps", '-scene', $Scene, '-autopilot', 'route', '-speed', $Speed,
@@ -218,6 +247,11 @@ $psi.Environment['FFREPORT'] = 'file=ffmpeg.log:level=32'
 $ff = [Diagnostics.Process]::Start($psi)
 $null = $ff.StandardError.BaseStream.CopyToAsync([IO.Stream]::Null)   # progress lines: the full log is FFREPORT ffmpeg.log
 $recStartUtc = [DateTime]::UtcNow
+$captureClock = [ordered]@{
+    recordStartUnix = ([DateTimeOffset]$recStartUtc).ToUnixTimeMilliseconds() / 1000.0
+    videoFirstFrameUnix = $null
+}
+Save-CaptureClock
 Log "ffmpeg pid $($ff.Id) started (report $Out\ffmpeg.log)"
 $recSw = [Diagnostics.Stopwatch]::StartNew()
 $reason = 'max'; $nextFront = 30; $notFront = 0
@@ -259,13 +293,42 @@ foreach ($l in (Read-NewLog)) { if ($l -match '^\[RECORD\]|\[AUDIO-PC\] capture'
 
 }   # -MuxOnly
 # ---------------------------------------------------------------- sync
-$ffLog = Join-Path $Out 'ffmpeg.log'
 $vStart = $null
-if (Test-Path $ffLog) {
-    $m = Select-String -LiteralPath $ffLog -Pattern 'Duration: N/A, start: (\d+\.\d+)' | Select-Object -First 1
-    if ($m) { $vStart = [double]::Parse($m.Matches[0].Groups[1].Value, $ci) }
+if (Test-Path -LiteralPath $ffLog) {
+    try {
+        $m = Select-String -LiteralPath $ffLog -Pattern '^\s*Duration: N/A, start: (\d+\.\d+),' | Select-Object -First 1
+        if ($m) {
+            $value = [double]::Parse($m.Matches[0].Groups[1].Value, $ci)
+            if (Test-UnixTime $value) { $vStart = $value }
+        }
+    } catch { Log "WARNING: could not read ffmpeg clock at ${ffLog}: $_" }
 }
-if (-not $vStart) { $vStart = ([DateTimeOffset]$recStartUtc).ToUnixTimeMilliseconds() / 1000.0; Log 'WARNING: no wallclock start in ffmpeg.log - using the script clock (+-0.5 s)' }
+if ($MuxOnly -and (Test-Path -LiteralPath $captureClockPath)) {
+    try { $captureClock = Get-Content -LiteralPath $captureClockPath -Raw | ConvertFrom-Json }
+    catch { Log "WARNING: could not read capture clock at ${captureClockPath}: $_" }
+    if (Test-UnixTime $captureClock.recordStartUnix) {
+        $ms = [long][Math]::Round($captureClock.recordStartUnix * 1000)
+        $recStartUtc = [DateTimeOffset]::FromUnixTimeMilliseconds($ms).UtcDateTime
+    }
+}
+if ($null -ne $vStart) {
+    $videoClockSource = 'ffmpeg.log'
+    if (-not $MuxOnly) {
+        $captureClock.videoFirstFrameUnix = $vStart
+        Save-CaptureClock
+    }
+} elseif (Test-UnixTime $captureClock.videoFirstFrameUnix) {
+    $vStart = $captureClock.videoFirstFrameUnix
+    $videoClockSource = 'capture-clock.json:first-frame'
+} elseif (Test-UnixTime $captureClock.recordStartUnix) {
+    $vStart = $captureClock.recordStartUnix
+    $videoClockSource = 'capture-clock.json:process-start'
+    Log 'WARNING: no wallclock start in ffmpeg.log - using the original capture process clock (+-0.5 s)'
+} else {
+    Log "FAIL: no valid video capture clock in $ffLog or $captureClockPath"
+    exit 3
+}
+Log "video capture clock: $videoClockSource"
 if (-not (Test-Path $wav) -or (Get-Item $wav).Length -lt 1000) { Log "FAIL: no audio at $wav"; exit 3 }
 $rate = 48000; $drift = 0.0; $syncNote = ''
 if ($LegacyAudioCapture) {
@@ -334,8 +397,9 @@ Log ([string]::Format($ci, 'MP4 {0}: {1:F1} s, {2:F0} MB, {3:F1} Mb/s, video {4}
 [ordered]@{
     exe = $exePath; scene = $Scene; routeTo = $RouteTo; tier = $Tier; fps = $Fps; encoder = $enc; monitor = $Monitor
     reason = $reason; arrived = $arrived; notInFrontWarnings = $notFront
-    playerStartUtc = $playerStartUtc.ToString('o'); recordStartUtc = $recStartUtc.ToString('o')
-    videoFirstFrameUnix = $vStart; audioSample0Unix = $aStart; offsetSeconds = [Math]::Round($offset, 4); driftPpm = [Math]::Round($drift, 1)
+    playerStartUtc = $playerStartUtc; recordStartUtc = $recStartUtc
+    videoFirstFrameUnix = $vStart; videoClockSource = $videoClockSource
+    audioSample0Unix = $aStart; offsetSeconds = [Math]::Round($offset, 4); driftPpm = [Math]::Round($drift, 1)
     audioFilter = ($af -join ','); syncNote = $syncNote; legacyAudio = [bool]$LegacyAudioCapture; finalVideo = $finalMode; muxSeconds = [int]$muxSw.Elapsed.TotalSeconds
     mp4 = $mp4; durationSeconds = [double]$info.format.duration; sizeBytes = [long]$info.format.size
 } | ConvertTo-Json | Set-Content (Join-Path $Out 'sync.json') -Encoding utf8

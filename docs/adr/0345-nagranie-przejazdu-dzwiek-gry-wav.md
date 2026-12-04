@@ -81,6 +81,12 @@ Sprawdzone na tej maszynie (24.11, GTX 1070, sterownik 582.78):
   `-FinalPreset`, `-FinalCrf`; `-MuxOnly -Out <katalog>` powtarza zgranie i mux bez ponownego przejazdu.
 - Czasy z `sync.json` czytane jako surowy tekst: `ConvertFrom-Json` zamienia daty ISO na DateTime i obcinał milisekundy
   (pierwszy mux testu 3 miał offset błędny o 0,925 s — naprawione, mux powtórzony `-MuxOnly`).
+- B-405: zachowuj `capture-clock.json` razem z MKV, WAV, `audio.wav.sync.json` i `ffmpeg.log`. Skrypt zapisuje
+  zegar startu procesu ffmpeg przy przechwytywaniu i uzupełnia go dokładnym czasem pierwszej klatki po zatrzymaniu
+  nagrania, jeśli jest w raporcie ffmpeg. Remuks wybiera kolejno czas z raportu, zapisaną pierwszą klatkę i przybliżony
+  zegar startu procesu przechwytywania. `sync.json` podaje wybrane źródło w `videoClockSource`. Starszy katalog
+  z samym `sync.json` wymaga odzyskania oryginalnego `ffmpeg.log`. Brak obu wiarygodnych źródeł kończy remuks
+  kodem 3 przed zapisem MP4.
 
 ## Wyniki (maszyna dewelopera i5-10400F / GTX 1070 / sterownik 582.78, monitor 1920x1080)
 Dowody: `artifacts/recorder-s24/` (kopie w main).
