@@ -2298,3 +2298,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: ADR 0262 i 0229, HANDOVER, raport rundy 16 i kod eksportera potwierdzają brak komunikatu przy ograniczeniu autorskiego startu (490 m → 400 m przy trasie 500 m).
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b351-s25/proba.py przed`
+
+- Próba przed zmianą: 81/81 pozycji katalogu zgodnych z ponownym eksportem. Testy: 248 zaliczonych, 1 oczekiwana porażka B-351 (brak ostrzeżenia).
+- Następny krok po wdrożeniu ostrzeżenia: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b351-s25/proba.py po`
