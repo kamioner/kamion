@@ -1,9 +1,11 @@
 # Raport nav-runnera
 
 Pakiet `dotnet test tools/nav-runner/NavRunner.sln -c Release` wyłącza warstwową
-kompilację JIT w konfiguracji procesu testowego .NET. Testy `ZeroGc_*`
-zachowują rozgrzewkę, alokację kontrolną i wymaganie 0 B. Konfiguracja
-dotyczy xUnit. Pomiar CLI oraz testy Recorder w Unity mają własne środowiska.
+kompilację JIT i współbieżny GC w hoście xUnit. Współbieżny GC może doliczyć
+niewykorzystaną pamięć kontekstu alokacji do licznika bieżącego wątku.
+Testy alokacji zachowują rozgrzewkę, alokację kontrolną i wymaganie 0 B.
+Pomiar CLI oraz testy Recorder w Unity mają własne środowiska.
+[Zgłoszenie CoreCLR](https://github.com/dotnet/runtime/issues/134724)
 
 Z katalogu głównego repozytorium:
 

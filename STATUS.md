@@ -2396,3 +2396,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baza z wyłączonym tieringiem dała 28/30 pełnych przebiegów. Próba 05: Tykocin_ComposeAndTileSwitchKeepCurrentRoundaboutUntilExit, 2552 B. Próba 21: Reroute_AtJunctionNode_StartsOnTheEdgeAlongTheHeading, 1304 B. Obie porażki na asercji 0 B.
 - Następny krok. `dotnet run -c Release --project artifacts/codex-navflaky-s25/proba-licznika/Probe.csproj -p:ConcurrentGarbageCollection=true`, potem próba z `-p:ConcurrentGarbageCollection=false`.
+
+- Krok 3. Wyłączono współbieżny GC w konfiguracji hosta xUnit. CoreCLR #134724 opisuje zawyżanie licznika alokacji podczas GC w tle. Pierwsze samodzielne próby po 512 okien na .NET 8.0.34 dały wyłącznie 0 B przy obu ustawieniach, więc lokalna atrybucja wymaga dalszej próby.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-navflaky-s25/serie.ps1 -Phase po`.
