@@ -2362,3 +2362,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+- B-375: przegląd HANDOVER, rundy 17 i ADR 0175 potwierdził brak lokalizacji rozbieżności. Odtworzono próbkę 2/4 w każdej metodzie i zapisano bazowy audyt TRAKT w Blenderze.
+- Następny krok: `code tools/blender/truck/mirror_set_audit.py` i dodanie mapy zgodności próbek.
