@@ -2179,3 +2179,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano klasyfikację zakłóceń w analizie serii PC oraz opis formatu i zachowanych kontroli pomiaru.
 - Następny krok: git merge --no-ff --no-commit codex-b287-s25.
+
+## codex-tools-merge-s25 · codex-b287-s25
+
+- Analiza zachowuje okna zakłóceń z pliku i nowy dobór próbek, diagnostykę rangi oraz bootstrap modelu.
+- Następny krok: git merge --no-ff --no-commit codex-b290-s25.

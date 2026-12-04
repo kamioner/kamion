@@ -1,0 +1,125 @@
+"""Próby B-287 na syntetycznych raportach playera, bez uruchamiania gry."""
+import csv
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sweep.analyze import main  # noqa: E402
+
+
+def make_report(root, point, tier="High", *, cfg=None, verdict="NO_BUDGET",
+                tris=1, draws=1, frame=10, fps=1000, vsync=0, measured_tier=None,
+                cpu=8, invalid_reasons=()):
+    folder = root / "runs" / f"{point}__{cfg or f'unc-{tier}'}"
+    folder.mkdir(parents=True)
+    data = {
+        "display": {
+            "qualityName": measured_tier or tier,
+            "targetFrameRate": fps,
+            "vSyncCount": vsync,
+        },
+        "verdict": verdict,
+        "invalid_reasons": list(invalid_reasons),
+        "metrics": {
+            "frame_ms": {"p50": frame, "p95": frame, "p99": frame},
+            "cpu_main_ms": {"p50": cpu},
+            "draw_calls": {"p50": draws * 1000, "p95": draws * 1000},
+            "tris": {"p50": tris * 1_000_000, "p95": tris * 1_000_000},
+        },
+    }
+    (folder / "pc-report.json").write_text(json.dumps(data), encoding="utf-8")
+    (folder / "pc-metrics-meta.json").write_text(
+        json.dumps({"timestamp": "20261117-062000"}), encoding="utf-8"
+    )
+
+
+def populate(root):
+    # High: the original failure, including one invalid row and rank two before filtering.
+    for i in range(3):
+        make_report(root, f"line-{i}", tris=1 + i, draws=1 + i, frame=10 + i,
+                    verdict="INVALID" if i == 1 else "NO_BUDGET")
+
+    # Low: five eligible rows, including a valid run over its performance budget.
+    for i, (tris, draws) in enumerate([(1, 1), (2, 1), (1, 2), (3, 4), (4, 3)]):
+        make_report(root, f"grid-{i}", "Low", tris=tris, draws=draws,
+                    frame=2 + 3 * tris + 4 * draws,
+                    verdict=["NO_BUDGET", "PASS", "FAIL"][i % 3],
+                    cpu=None if i == 0 else 8)
+
+    # Medium: sufficient observations to attempt a fit, but no independent predictors.
+    for i in range(3):
+        make_report(root, f"collinear-{i}", "Medium", tris=1 + i, draws=2 + i)
+    # Ultra deliberately absent.
+
+
+def read_fit(path):
+    def invalid_constant(value):
+        pytest.fail(f"Not valid JSON: {value}")
+    return json.loads((path / "fit.json").read_text(encoding="utf-8"),
+                      parse_constant=invalid_constant)
+
+
+def test_sweep_full_rank_short_collinear_and_missing(tmp_path):
+    populate(tmp_path)
+    main(tmp_path)
+    fits = read_fit(tmp_path)
+
+    low = fits["Low"]
+    assert (low["status"], low["n"], low["rank"], low["excluded"]) == ("fitted", 5, 3, 0)
+    assert low["frame_ms"]["a"] == pytest.approx(2)
+    assert low["frame_ms"]["b_per_Mtris"] == pytest.approx(3)
+    assert low["frame_ms"]["c_per_kdraws"] == pytest.approx(4)
+    assert low["frame_ms"]["rmse"] == pytest.approx(0)
+    assert low["cpu_share"] == pytest.approx((8 / 26 + 8 / 13) / 2)
+    assert 0 < low["frame_ms"]["bootstrap_full_rank"] < 2000
+    assert low["frame_ms"]["ci90"]["a"] == pytest.approx([2, 2])
+
+    assert fits["High"]["excluded_by_reason"] == {"invalid_verdict": 1}
+    for tier, reason, n, rank, excluded in [
+        ("High", "insufficient_samples", 2, 2, 1),
+        ("Medium", "rank_deficient", 3, 2, 0),
+        ("Ultra", "no_candidates", 0, 0, 0),
+    ]:
+        fit = fits[tier]
+        assert (fit["status"], fit["reason"], fit["n"], fit["rank"], fit["excluded"]) == (
+            "not_fitted", reason, n, rank, excluded,
+        )
+        assert fit["frame_ms"] is None
+        assert fit["frame_vs_tris_only"] is None
+        assert fit["frame_vs_draws_only"] is None
+
+
+def test_sweep_exclusions_and_minimal_full_rank_fit(tmp_path):
+    for i, (tris, draws) in enumerate([(1, 1), (2, 1), (1, 2)]):
+        make_report(tmp_path, f"valid-{i}", tris=tris, draws=draws)
+    make_report(tmp_path, "tier", measured_tier="Ultra")
+    make_report(tmp_path, "fps", fps=60)
+    make_report(tmp_path, "no-vsync", vsync=None)
+    make_report(tmp_path, "vsync", vsync=1)
+    make_report(tmp_path, "incomplete", verdict="INCOMPLETE")
+    make_report(tmp_path, "invalid-reasons", invalid_reasons=["focus lost"])
+    make_report(tmp_path, "nan", tris=float("nan"))
+    make_report(tmp_path, "zero", frame=0)
+    make_report(tmp_path, "missing-metric", frame=None)
+    make_report(tmp_path, "capped", cfg="zal-High-60", fps=60)
+
+    main(tmp_path)
+    fit = read_fit(tmp_path)["High"]
+    assert (fit["status"], fit["candidates"], fit["n"], fit["excluded"]) == ("fitted", 12, 3, 9)
+    assert fit["excluded_by_reason"] == {
+        "tier_mismatch": 1, "uncapped_context": 3, "invalid_verdict": 2, "invalid_metrics": 3,
+    }
+    assert fit["frame_ms"]["ci90"] is None
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert len(rows) == 13
+    assert next(row for row in rows if row["point"] == "missing-metric")["fit_exclusion"] == "invalid_metrics"
+
+
+def test_sweep_with_no_reports(tmp_path):
+    (tmp_path / "runs").mkdir()
+    main(tmp_path)
+    assert all(fit["reason"] == "no_candidates" for fit in read_fit(tmp_path).values())

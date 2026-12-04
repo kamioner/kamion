@@ -1,0 +1,15 @@
+point,cfg,tier,start,contended,frame_p50,frame_p95,frame_p99,cpu_p50,gpu_p50,gpu_samples,frames,draws_p50,draws_p95,setpass_p50,tris_p50,tris_p95,vram_peak,verdict,target_fps,vsync,fit_exclusion
+collinear-0,unc-Medium,Medium,11-17 06:20,0,10,10,10,8,,,,2000,2000,,1000000,1000000,,NO_BUDGET,1000,0,
+collinear-1,unc-Medium,Medium,11-17 06:20,0,10,10,10,8,,,,3000,3000,,2000000,2000000,,NO_BUDGET,1000,0,
+collinear-2,unc-Medium,Medium,11-17 06:20,0,10,10,10,8,,,,4000,4000,,3000000,3000000,,NO_BUDGET,1000,0,
+grid-0,unc-Low,Low,11-17 06:20,0,9,9,9,8,,,,1000,1000,,1000000,1000000,,NO_BUDGET,1000,0,
+grid-1,unc-Low,Low,11-17 06:20,0,12,12,12,8,,,,1000,1000,,2000000,2000000,,PASS,1000,0,
+grid-2,unc-Low,Low,11-17 06:20,0,13,13,13,8,,,,2000,2000,,1000000,1000000,,FAIL,1000,0,
+grid-3,unc-Low,Low,11-17 06:20,0,27,27,27,8,,,,4000,4000,,3000000,3000000,,NO_BUDGET,1000,0,
+grid-4,unc-Low,Low,11-17 06:20,0,26,26,26,8,,,,3000,3000,,4000000,4000000,,PASS,1000,0,
+line-0,unc-High,High,11-17 06:20,0,10,10,10,8,,,,1000,1000,,1000000,1000000,,NO_BUDGET,1000,0,
+line-1,unc-High,High,11-17 06:20,0,11,11,11,8,,,,2000,2000,,2000000,2000000,,INVALID,1000,0,invalid_verdict
+line-2,unc-High,High,11-17 06:20,0,12,12,12,8,,,,3000,3000,,3000000,3000000,,NO_BUDGET,1000,0,
+ultra-0,unc-Ultra,Ultra,11-17 06:20,0,10,10,10,8,,,,1000,1000,,1000000,1000000,,NO_BUDGET,1000,0,
+ultra-1,unc-Ultra,Ultra,11-17 06:20,0,10,10,10,8,,,,1000,1000,,2000000,2000000,,NO_BUDGET,1000,0,
+ultra-2,unc-Ultra,Ultra,11-17 06:20,0,10,10,10,8,,,,2000,2000,,1000000,1000000,,NO_BUDGET,1000,0,
