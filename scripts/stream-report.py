@@ -2,12 +2,16 @@
 
     uv run python scripts/stream-report.py --log artifacts/logs/win-run-<ts>.log \
         [--frames <persistentDataPath>/diag/frametimes.csv] [--memory artifacts/win/mem.csv] \
-        [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] [--gate]
+        [--session N] [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] [--gate]
 
 Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS] ..." (a future region-pack source, ADR 0273 §10 - none in the base game),
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
 logcat dump (Android). --gate: exit 1 when a criterion of ADR 0273 §7 fails (resets, late tiles, spikes, memory).
+A session starts at each "[STREAM] on:" or "[STREAM] off:" attempt and ends before the next marker or at EOF.
+Select by 1-based position in the log. Multiple attempts require --session (exit 2 without it).
+Events before the first marker are outside the session. A log without markers can still be diagnosed.
+When selecting a session, supply frame and memory CSVs from that session; the CSVs are read in full.
 No third-party packages.
 """
 from __future__ import annotations
@@ -34,10 +38,26 @@ def percentile(sorted_vals: list[float], q: float) -> float:
     return sorted_vals[i]
 
 
-def parse_log(text: str) -> dict:
+def parse_log(text: str, session: int | None = None) -> dict:
+    lines = text.splitlines()
+    starts = [i for i, line in enumerate(lines) if RE_ON.search(line) or RE_OFF.search(line)]
+    count = len(starts)
+    if session is None and count > 1:
+        raise ValueError(f"log contains {count} streaming sessions; select one with --session 1..{count}")
+    if session is not None and not 1 <= session <= count:
+        raise ValueError(f"--session {session} is out of range (log contains {count} streaming sessions)")
+
+    selected = None
+    if count:
+        number = session if session is not None else 1
+        start = starts[number - 1]
+        end = starts[number] if number < count else len(lines)
+        selected = {"number": number, "count": count, "start_line": start + 1, "end_line": end}
+        lines = lines[start:end]
+
     r: dict = {"on": None, "off": None, "ready": [], "loads": 0, "unloads": 0, "over_budget": 0, "closed_seams": 0,
-               "pins": [], "resets": [], "packs_acquire": 0, "packs_release": 0, "packs_errors": 0}
-    for line in text.splitlines():
+               "pins": [], "resets": [], "packs_acquire": 0, "packs_release": 0, "packs_errors": 0, "session": selected}
+    for line in lines:
         if "[STREAM]" in line:
             if m := RE_ON.search(line):
                 r["on"] = m.group(1).strip()
@@ -113,8 +133,11 @@ def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memo
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0],
+                                 epilog="Supply frame and memory CSVs for the selected session; they are read in full.")
     ap.add_argument("--log", type=Path, required=True)
+    ap.add_argument("--session", type=int, metavar="N",
+                    help="1-based [STREAM] on/off attempt in log order; required for multiple attempts")
     ap.add_argument("--frames", type=Path)
     ap.add_argument("--memory", type=Path)
     ap.add_argument("--threshold-ms", type=float, default=33.3)
@@ -123,13 +146,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--gate", action="store_true")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    log = parse_log(a.log.read_text(encoding="utf-8", errors="replace"))
+    log_text = a.log.read_text(encoding="utf-8", errors="replace")
+    try:
+        log = parse_log(log_text, a.session)
+    except ValueError as exc:
+        ap.error(str(exc))
     frames = parse_frames(a.frames, a.threshold_ms) if a.frames and a.frames.exists() else None
     mem = parse_memory(a.memory) if a.memory and a.memory.exists() else None
     fails = gate(log, frames, mem, a.max_spikes, a.memory_limit_mb)
     if a.json:
         print(json.dumps({"log": log, "frames": frames, "memory": mem, "gate_failures": fails}, indent=1))
     else:
+        if selected := log["session"]:
+            print(f"SESSION {selected['number']}/{selected['count']}, log lines {selected['start_line']}-{selected['end_line']}")
         print(f"STREAM  {'on: ' + log['on'] if log['on'] else 'OFF: ' + (log['off'] or 'no [STREAM] line')}")
         print(f"tiles   loads {log['loads']}, ready {len(log['ready'])}, unloads {log['unloads']}, over-budget {log['over_budget']}, "
               f"closed seams {log['closed_seams']}, pins {[p['tile'] for p in log['pins']]}")

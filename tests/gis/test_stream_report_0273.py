@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
+
+import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location("stream_report", REPO / "scripts" / "stream-report.py")
@@ -53,3 +56,69 @@ def test_gate_flags_reset_late_tile_spikes_and_memory(tmp_path):
 
 def test_gate_off_when_streaming_was_not_on():
     assert sr.gate(sr.parse_log("[STREAM] off: no neighbour tile scene"), None, None, 12, None)[0].startswith("streaming was not on")
+
+
+@pytest.mark.parametrize("on_first", [True, False], ids=["on-ready-off", "off-on-ready"])
+def test_cli_requires_selection_and_gates_each_session(tmp_path, capsys, on_first):
+    log = tmp_path / "combined.log"
+    on = [LOG.splitlines()[i] for i in (0, 3)]
+    off = ["[STREAM] off: no neighbour tile scene"]
+    lines = on + off if on_first else off + on
+    log.write_text("\n".join(f"12-04 10:00:00.000 I Unity: {line}" for line in lines), encoding="utf-8")
+    args = ["--log", str(log), "--gate", "--json"]
+
+    with pytest.raises(SystemExit) as exc:
+        sr.main(args)
+    assert exc.value.code == 2
+    error = capsys.readouterr()
+    assert error.out == ""
+    assert "2 streaming sessions" in error.err and "--session" in error.err
+
+    on_session = 1 if on_first else 2
+    assert sr.main(args + ["--session", str(on_session)]) == 0
+    enabled = json.loads(capsys.readouterr().out)
+    assert enabled["log"]["on"].startswith("start ")
+    assert enabled["log"]["off"] is None
+    assert len(enabled["log"]["ready"]) == 1
+    assert enabled["log"]["session"] == {
+        "number": on_session, "count": 2, "start_line": on_session, "end_line": on_session + 1,
+    }
+
+    off_session = 3 - on_session
+    assert sr.main(args + ["--session", str(off_session)]) == 1
+    disabled = json.loads(capsys.readouterr().out)
+    assert disabled["log"]["on"] is None
+    assert disabled["log"]["off"] == "no neighbour tile scene"
+    assert disabled["log"]["ready"] == []
+    assert disabled["gate_failures"][0].startswith("streaming was not on")
+
+
+def test_sessions_scope_resets_and_other_events():
+    preamble = "[SAFETY] reset #5 reason=Fell\n"
+    second = "[STREAM] on: start knyszyn\n"
+    combined = preamble + LOG + second
+    first = sr.parse_log(combined, session=1)
+    assert first["resets"] == [{"n": 1, "reason": "Fell"}]
+    assert first["packs_acquire"] == 1 and first["loads"] == 1 and len(first["ready"]) == 2
+    assert first["session"]["start_line"] == 2
+    current = sr.parse_log(combined, session=2)
+    assert current["on"] == "start knyszyn"
+    assert current["resets"] == current["ready"] == current["pins"] == []
+    assert current["packs_acquire"] == current["loads"] == current["unloads"] == 0
+    assert current["session"]["start_line"] == current["session"]["end_line"] == len(combined.splitlines())
+
+
+@pytest.mark.parametrize("session", [0, -1, 2])
+def test_invalid_session_number(session):
+    with pytest.raises(ValueError, match=r"--session .* out of range"):
+        sr.parse_log(LOG, session=session)
+
+
+def test_log_without_markers_is_diagnostic_only():
+    text = "[SAFETY] reset #1 reason=Fell"
+    report = sr.parse_log(text)
+    assert report["session"] is None
+    assert report["resets"] == [{"n": 1, "reason": "Fell"}]
+    assert sr.gate(report, None, None, 12, None)[0].startswith("streaming was not on")
+    with pytest.raises(ValueError, match="0 streaming sessions"):
+        sr.parse_log(text, session=1)

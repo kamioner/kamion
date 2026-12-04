@@ -2297,3 +2297,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b337-s25 — reprodukcja
 - Baza 1586800e2. Kod i raporty potwierdzają otwarte B-337. Obie kolejności markerów dają exit 0 oraz mieszają stany; baza testów parsera 3/3.
 - Następny krok: wdrożyć wybór sesji w scripts/stream-report.py i uruchomić cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py
+
+- Parser przypisuje zdarzenia do kolejnej próby startu i pokazuje numer sesji oraz zakres linii. Bez selektora przy kilku próbach zwraca exit 2. Testy parsera i cztery zestawy budżetowe: 87/87.
+- Następny krok: uv run --no-project python scripts/stream-report.py --log artifacts/codex-b337-s25/on-ready-off.log --session 2 --gate --json
