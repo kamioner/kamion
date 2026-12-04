@@ -2402,3 +2402,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Po zmianie 30/30 pełnych przebiegów po 187 testów. TRX potwierdza współbieżność z physics-runnerem we wszystkich przebiegach przed i po. Physics-runner 422/422 w obu fazach.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-navflaky-s25/proba-licznika.ps1` i cztery bramki budżetowe GIS przez wgpy.cmd.
+
+- Krok 5. Na .NET 8.0.34 współbieżny GC dał 14/1024 wskazań 8112 B w pustym oknie, po wyłączeniu 0/1024. Kontrola 88 B: 1024/1024 w obu fazach. GIS 77/77. Obejrzano PNG przed i po, skopiowano i zweryfikowano raport oraz dowody w artifacts/codex-navflaky-s25. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12. `git show d165c3ca3 -- tools/nav-runner`, następnie kontrola Unity opisana w WYNIKI.md po zajęciu slotu heavy.
