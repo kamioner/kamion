@@ -25,6 +25,7 @@ namespace NavRunner
             root["note"] = "Golden routes for tools/nav-runner (M35). Source of truth: the region KRTG graph (OSM ODbL), NOT Google. " +
                            "Recorded from the C# RoutePlanner by `dotnet run -c Release --project tools/nav-runner/Runner -- --write-golden` " +
                            "(integration r6); re-record after every graph regeneration and review the diff.";
+            root["maneuverPositionTolM"] ??= JsonValue.Create(2.0);
             var planner = new RoutePlanner(g);
             var p = RoutePath.For(g);
             int failed = 0;
@@ -44,6 +45,7 @@ namespace NavRunner
                         ["type"] = p.ManType[k].ToString(),
                         ["turnDeg"] = Math.Round(p.ManTurn[k], 1),
                         ["exit"] = (int)p.ManExit[k],
+                        ["atM"] = Math.Round(p.S[p.ManPoint[k]], 2),
                         ["street"] = g.Names[p.ManName[k]],
                     });
                 r["maneuvers"] = mans;

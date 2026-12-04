@@ -44,6 +44,22 @@ i `costMatches`. Odchylenie ponad próg powoduje `COST-MISMATCH`, zalicza
 trasę do rozbieżności i daje kod 2. Brak lub nieprawidłowa wartość
 `costS` daje `golden.error` z ID trasy i kod 2.
 
+`maneuvers[].atM` to odległość wzdłuż wyznaczonej trasy od jej początku
+do punktu manewru. `--write-golden` zapisuje ją z dokładnością do 0,01 m.
+Runner i xUnit zaliczają pozycję, gdy `abs(actual - expected) <= maneuverPositionTolM`.
+Domyślna tolerancja wynosi 2,0 m (`WORKING_VALUE`, przyjęta na wzór
+istniejącej tolerancji długości trasy). Raport podaje
+`maneuverPositionToleranceM` oraz `positionMismatchIndices` z indeksami
+od zera. Konsola przy rozbieżności podaje ID trasy, indeks, obie
+odległości i tolerancję.
+
+Starsze wzorce bez `maneuverPositionTolM` i bez `atM` przechodzą
+dotychczasowe kontrole. Konsola informuje o pominięciu kontroli pozycji,
+a raport podaje `maneuverPositionToleranceM: null`. Wzorzec z tolerancją
+musi mieć `atM` przy każdym manewrze. Tolerancja i pozycje muszą być
+skończonymi, nieujemnymi liczbami w metrach. `--write-golden` uzupełnia
+starszy wzorzec domyślną tolerancją i pozycjami.
+
 Kod wyjścia 0 oznacza zaliczone sprawdzenia. Kod 2 oznacza problem ze
 wzorcami tras lub niezaliczoną próbę czasu i alokacji. W obu przypadkach
 `--report` zapisuje wynik. Kod 1 oznacza błąd użycia albo odczytu grafu

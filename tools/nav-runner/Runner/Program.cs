@@ -93,6 +93,11 @@ namespace NavRunner
                 ValidateRouteIds(goldenRoutes);
                 double lenTol = doc.RootElement.GetProperty("lengthTolM").GetDouble();
                 double turnTol = doc.RootElement.GetProperty("turnTolDeg").GetDouble();
+                double? positionTol = doc.RootElement.TryGetProperty("maneuverPositionTolM", out var tolerance)
+                    ? ReadMeters(tolerance, "maneuverPositionTolM")
+                    : null;
+                if (positionTol == null)
+                    Console.WriteLine("Legacy golden file: maneuver positions unchecked (no maneuverPositionTolM).");
                 planner = new RoutePlanner(g);
                 p = RoutePath.For(g);
                 foreach (var r in goldenRoutes.EnumerateArray())
@@ -128,6 +133,7 @@ namespace NavRunner
                     bool maneuversMatch = p.ManCount == expectedCount;
                     var maneuvers = new Maneuver[p.ManCount];
                     var turnMismatchIndices = new List<int>();
+                    var positionMismatchIndices = new List<int>();
                     for (int k = 0; k < p.ManCount; k++)
                     {
                         var m = new Maneuver(p.ManType[k].ToString(), p.ManTurn[k], p.ManExit[k],
@@ -149,6 +155,27 @@ namespace NavRunner
                         }
                     }
 
+                    for (int k = 0; k < expectedCount; k++)
+                    {
+                        bool hasPosition = expectedManeuvers[k].TryGetProperty("atM", out var position);
+                        if (positionTol == null)
+                        {
+                            if (hasPosition)
+                                throw new FormatException($"{id} man[{k}]: atM requires maneuverPositionTolM.");
+                            continue;
+                        }
+                        if (!hasPosition)
+                            throw new FormatException($"{id} man[{k}]: missing atM.");
+                        double expectedPosition = ReadMeters(position, $"{id} man[{k}] atM");
+                        if (k >= maneuvers.Length) continue;
+
+                        float actualPosition = maneuvers[k].AtM;
+                        if (Math.Abs(actualPosition - expectedPosition) <= positionTol.Value) continue;
+                        positionMismatchIndices.Add(k);
+                        maneuversMatch = false;
+                        Console.WriteLine($"{id} man[{k}]: POSITION-MISMATCH, expected {expectedPosition:G} m, actual {actualPosition:F2} m, tolerance {positionTol.Value:G} m");
+                    }
+
                     bool matches = lengthMatches && costMatches && maneuversMatch;
                     if (!matches) failed++;
                     routes.Add(new
@@ -157,7 +184,8 @@ namespace NavRunner
                         lengthM = p.Length, costSeconds = p.CostSeconds, expanded = planner.LastExpanded,
                         maneuvers, expectedLengthM, lengthToleranceM = lenTol,
                         expectedCostSeconds, costToleranceSeconds = GoldenCost.ToleranceSeconds,
-                        expectedManeuvers = expectedManeuvers.Clone(), turnToleranceDeg = turnTol, turnMismatchIndices
+                        expectedManeuvers = expectedManeuvers.Clone(), turnToleranceDeg = turnTol, turnMismatchIndices,
+                        maneuverPositionToleranceM = positionTol, positionMismatchIndices
                     });
                     Console.WriteLine($"{id} {label}: {p.Length:F1} m ({(lengthMatches ? "OK" : "LEN-MISMATCH")}), {p.ManCount} man ({(maneuversMatch ? "OK" : "MAN-MISMATCH")}), cost {p.CostSeconds:F0} s, expanded {planner.LastExpanded}");
                     foreach (var m in maneuvers)
@@ -217,6 +245,14 @@ namespace NavRunner
                 if (!ids.Add(id))
                     throw new FormatException($"Golden route #{position} has duplicate 'id' {JsonSerializer.Serialize(id)}.");
             }
+        }
+
+        static double ReadMeters(JsonElement value, string field)
+        {
+            if (value.ValueKind != JsonValueKind.Number || !value.TryGetDouble(out double meters) ||
+                !double.IsFinite(meters) || meters < 0)
+                throw new FormatException($"{field} must be a finite non-negative number in meters.");
+            return meters;
         }
 
         static string Sha256(byte[] input) => Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant();

@@ -2231,3 +2231,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git merge --no-ff --no-commit codex-b297-s25
 - B-297: Porównanie po walidacji czasu raportuje pokrycie i odrzuca pełny nadmiarowy interwał.
 - Następny krok: git merge --no-ff --no-commit codex-b298-s25
+- B-298: Tolerancja pozycji manewru i wsteczna zgodność wzorców dołączone do kontroli ID, kosztu i kąta.
+- Następny krok: git merge --no-ff --no-commit codex-b301-s25
