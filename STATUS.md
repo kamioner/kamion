@@ -2409,3 +2409,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b397-s25
 - Krok 1. Sprawdzono HANDOVER, raport rundy 19, raporty poprzednich zmian i ADR 0266/0276. B-397 pozostaje otwarte. Sweep sprawdza samo istnienie plików, a procedura wznowienia używana też przez #12 sprawdza raport i metadane.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-b397-s25/proba.ps1` po przygotowaniu macierzy offline.
+
+- Krok 2. Próba z rzeczywistym parserem na CSV 1 601 klatek potwierdziła wznowienie po wyzerowaniu i po skróceniu zapisu w obu ścieżkach. Procedura #12 akceptowała także brak pliku. Zapisano macierz bazową w artifacts/codex-b397-s25/przed.txt.
+- Następny krok. Ponowić `pwsh -NoProfile -File artifacts/codex-b397-s25/proba.ps1` po wprowadzeniu kontroli SHA-256.
