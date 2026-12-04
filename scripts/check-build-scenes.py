@@ -26,7 +26,8 @@ Checks (exit 1 when one fails):
   - catalog coverage: every Data/Regions/<id> with route_start.json is in the catalog (failure); a catalog region
     outside d67-full is only a WARNING (no owner rule says d67-full = every region; e.g. dk19-tiles-s23 adds regions
     outside it);
-  - --log: every expected scene that exists on disk is in the "[BUILD] Windows x64 ... scenes=[...]" line.
+  - --log: every expected scene that exists on disk is in the last "[BUILD] Windows x64 ... scenes=[...]" line,
+    and every path in that line occurs only once.
 Standard library only.
 """
 from __future__ import annotations
@@ -35,6 +36,7 @@ import argparse
 import importlib.util
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -145,10 +147,14 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
               "counts": {k: sum(1 for r in rows if r[k]["exists"]) for k in ("low", "lowTile", "high", "highTile")}}
     if log_text is not None:
         built = log_scenes(log_text)
-        missing_in_log = [s for s in expected if s not in built]
-        result["log"] = {"scenes": len(built), "missingInLog": missing_in_log,
+        path_counts = Counter(built)
+        duplicates = {path: count for path, count in path_counts.items() if count > 1}
+        missing_in_log = [s for s in expected if s not in path_counts]
+        result["log"] = {"scenes": len(built), "uniqueScenes": len(path_counts),
+                         "duplicateScenes": duplicates, "missingInLog": missing_in_log,
                          "regionsInLog": pb.regions_from_log(log_text), "tileRegionsInLog": pb.tile_regions_from_log(log_text)}
         failures += [f"log: expected scene not in the build: {s}" for s in missing_in_log]
+        failures += [f"log: duplicate scene path ({count} entries): {path}" for path, count in duplicates.items()]
     result["failures"] = failures
     result["warnings"] = coverage_warnings(cat, regions, spec)
     return result
@@ -184,8 +190,10 @@ def main(argv: list[str] | None = None) -> int:
             flags = " ".join(f"{k}={'ok' if r[k]['exists'] else '--'}" for k in ("low", "lowTile", "high", "highTile"))
             print(f"  {r['region']:<24} {flags}")
         if "log" in res:
-            print(f"log: {res['log']['scenes']} scenes, regions {len(res['log']['regionsInLog'])}, "
-                  f"tile regions {len(res['log']['tileRegionsInLog'])}, missing in log {len(res['log']['missingInLog'])}")
+            log = res["log"]
+            print(f"log: {log['scenes']} scene entries, {log['uniqueScenes']} unique paths, "
+                  f"regions {len(log['regionsInLog'])}, tile regions {len(log['tileRegionsInLog'])}, "
+                  f"missing in log {len(log['missingInLog'])}")
         for w in res["warnings"]:
             print("WARNING " + w)
         for f in res["failures"]:

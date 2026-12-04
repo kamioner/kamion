@@ -254,8 +254,8 @@ def test_build12_scene_log(tmp_path, monkeypatch, capsys, repeated_scene):
     if repeated_path:
         assert scope_output.err.splitlines() == [f"log: duplicate scene path (2 entries): {repeated_path}"]
     else:
-        assert json.loads(scope_output.out)["log"]["scenes"] == 10
-        assert json.loads(scope_output.out)["log"]["uniqueScenes"] == 10
+        scope_log = json.loads(scope_output.out)["log"]
+        assert scope_log["scenes"] == scope_log["uniqueScenes"] == 10
 
     assert cbs.main(["--project", str(project), "--catalog", str(catalog), "--regions-dir", str(regions_dir),
                      "--require-tiles", "--require-high", "--log", str(log), "--json"]) == expected_exit

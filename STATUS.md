@@ -2244,3 +2244,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba przed zmianą: pełna lista ma 10 pozycji, ale brak licznika unikalnych ścieżek. Duplikat sceny Low i duplikat Boot dają po 11 pozycji, 0 błędów i exit 0. Dowód: `artifacts/codex-b316-s25/przed.txt`.
 - Następny krok: wdrożyć sprawdzanie duplikatów w `scripts/check-build-scenes.py` i powtórzyć `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist/test_build_hygiene.py -k build12_scene_log`.
+
+- Wspólny walidator zwraca jedną diagnostykę na powtórzoną pełną ścieżkę i podaje liczbę wystąpień. Raport rozlicza pozycje i unikalne ścieżki. Trzy próby regresji #12 przeszły.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
