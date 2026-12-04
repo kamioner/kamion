@@ -30,6 +30,25 @@ namespace PhysicsRunner.Tests
             Assert.True(r.Checks.Count > 0, "scenario has no checks");
             Assert.True(r.Passed, $"{id} failed:\n{sb}");
         }
+
+        [Fact]
+        public void StopDistanceInWindow_RequiresMovingPedalOnsetAndStopInWindow()
+        {
+            var run = new RunResult();
+            run.Samples.AddRange(new[]
+            {
+                new Sample { T = 1, SpeedFwd = 5 },
+                new Sample { T = 2, Pos = new Vec3(0, 0, 2), SpeedFwd = 1, BrakeIn = 1 },
+                new Sample { T = 3, Pos = new Vec3(0, 0, 3), BrakeIn = 1 },
+                new Sample { T = 4, Pos = new Vec3(0, 0, 5), SpeedFwd = 8 },
+                new Sample { T = 5, Pos = new Vec3(0, 0, 10), SpeedFwd = 4, BrakeIn = 1 },
+                new Sample { T = 6, Pos = new Vec3(0, 0, 13), BrakeIn = 1 },
+            });
+
+            Assert.Equal(8, run.Metric("stop_distance_in_window_m", from: 4, to: 6));
+            Assert.True(double.IsNaN(run.Metric("stop_distance_in_window_m", from: 4, to: 5)));
+            Assert.True(double.IsNaN(run.Metric("stop_distance_in_window_m", from: 6)));
+        }
     }
 
     public class MultiRunTests

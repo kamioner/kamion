@@ -301,24 +301,26 @@ sc("downhill_7pct_service_pumping", "40 t, 7% down at 40 km/h with service brake
    overrides={"enduranceBrakes": False})
 
 # B-248: same descent and final inputs for both runs; only the descent pedal strategy differs.
+descent_end, recovery_start, rollout_start, final_brake = 240, 247, 667, 687
 for pumping in (True, False):
     descent = "pumping" if pumping else "control"
     sc(f"downhill_7pct_air_recovery_{descent}", f"40 t, 7% descent ({descent}), parked air recovery, then downhill service stop",
-       "docs/04 s6.6 / B-248", 372,
+       "docs/04 s6.6 / B-248", final_brake + 10,
        {"type": "speedhold", "targetKmh": 40, "pumpPeriod": 4 if pumping else 0,
-        "keys": [key(240, brake=1, sel="N"), key(246, brake=1, park=True, sel="N"),
-                 key(247, park=True, sel="N"), key(347, sel="N"), key(367, brake=1, sel="N")]},
-       ([chk("min_air_service_bar", mn=3, mx=5.5, to=240, source="both service circuits remain supplied during pumping"),
-         chk("time_low_air_warning", mn=0.01, mx=240, to=240, source="pumping triggers the warning on the descent"),
-         chk("time_low_air_warning_cleared", mn=247, mx=347, frm=247, to=347, source="warning clears during the parked recharge")]
+        "keys": [key(descent_end, brake=1, sel="N"), key(recovery_start - 1, brake=1, park=True, sel="N"),
+                 key(recovery_start, park=True, sel="N"), key(rollout_start, sel="N"), key(final_brake, brake=1, sel="N")]},
+       ([chk("min_air_service_bar", mn=3, mx=5.5, to=descent_end, source="service pressure drops during pumping but stays above 3 bar"),
+         chk("time_low_air_warning", mn=0.01, mx=descent_end, to=descent_end, source="pumping triggers the warning on the descent"),
+         chk("time_low_air_warning_cleared", mn=recovery_start, mx=rollout_start, frm=recovery_start, to=rollout_start,
+             source="warning clears during the parked recharge")]
         if pumping else [chk("low_air_warning", mx=0, source="smooth service brake control does not trigger the warning")]) +
-       [chk("max_service_demand", mx=0, frm=247.5, to=367, source="pedal released during recovery and rollout"),
-        chk("max_speed_after_ms", mx=0.05, frm=248, to=347, source="parking brake holds both bodies during recovery"),
-        chk("min_air_service_bar", mn=9, frm=347, to=367, source="both service circuits have recovered before the final stop"),
-        chk("low_air_warning", mx=0, frm=347, source="warning stays clear through the final stop"),
-        chk("max_speed_kmh", mn=35, mx=45, frm=366.99, to=367, source="comparable rolling entry speeds"),
-        chk("stop_distance_in_window_m", mn=5, mx=25, frm=367, source="rolling service stop after recovery"),
-        chk("max_speed_after_ms", mx=0.05, frm=371, source="both bodies remain stopped")] + stable,
+       [chk("max_service_demand", mx=0, frm=recovery_start + 0.5, to=final_brake, source="pedal released during recovery and rollout"),
+        chk("max_speed_after_ms", mx=0.05, frm=recovery_start + 1, to=rollout_start, source="parking brake holds both bodies during recovery"),
+        chk("min_air_service_bar", mn=9, frm=rollout_start, to=final_brake, source="both service circuits have recovered before the final stop"),
+        chk("low_air_warning", mx=0, frm=rollout_start, source="warning stays clear through the final stop"),
+        chk("max_speed_kmh", mn=40, mx=42, frm=final_brake - 0.01, to=final_brake, source="comparable rolling entry speeds"),
+        chk("stop_distance_in_window_m", mn=5, mx=25, frm=final_brake, source="rolling service stop after recovery"),
+        chk("max_speed_after_ms", mx=0.05, frm=final_brake + 6, source="both bodies remain stopped")] + stable,
        variants=["laden40"], ground={"gradePercent": -7, "surface": "dry_asphalt"}, initial={"speedKmh": 40},
        overrides={"enduranceBrakes": False})
 

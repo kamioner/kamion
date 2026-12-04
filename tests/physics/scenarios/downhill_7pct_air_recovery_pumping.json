@@ -16,7 +16,7 @@
   "overrides": {
     "enduranceBrakes": false
   },
-  "duration": 372,
+  "duration": 697,
   "driver": {
     "type": "speedhold",
     "targetKmh": 40,
@@ -47,7 +47,7 @@
         "selector": "N"
       },
       {
-        "t": 347,
+        "t": 667,
         "throttle": 0,
         "brake": 0,
         "steer": 0,
@@ -55,7 +55,7 @@
         "selector": "N"
       },
       {
-        "t": 367,
+        "t": 687,
         "throttle": 0,
         "brake": 1,
         "steer": 0,
@@ -68,7 +68,7 @@
     {
       "metric": "min_air_service_bar",
       "status": "WORKING_VALUE",
-      "source": "both service circuits remain supplied during pumping",
+      "source": "service pressure drops during pumping but stays above 3 bar",
       "min": 3,
       "max": 5.5,
       "to": 240
@@ -86,9 +86,9 @@
       "status": "WORKING_VALUE",
       "source": "warning clears during the parked recharge",
       "min": 247,
-      "max": 347,
+      "max": 667,
       "from": 247,
-      "to": 347
+      "to": 667
     },
     {
       "metric": "max_service_demand",
@@ -96,7 +96,7 @@
       "source": "pedal released during recovery and rollout",
       "max": 0,
       "from": 247.5,
-      "to": 367
+      "to": 687
     },
     {
       "metric": "max_speed_after_ms",
@@ -104,31 +104,31 @@
       "source": "parking brake holds both bodies during recovery",
       "max": 0.05,
       "from": 248,
-      "to": 347
+      "to": 667
     },
     {
       "metric": "min_air_service_bar",
       "status": "WORKING_VALUE",
       "source": "both service circuits have recovered before the final stop",
       "min": 9,
-      "from": 347,
-      "to": 367
+      "from": 667,
+      "to": 687
     },
     {
       "metric": "low_air_warning",
       "status": "WORKING_VALUE",
       "source": "warning stays clear through the final stop",
       "max": 0,
-      "from": 347
+      "from": 667
     },
     {
       "metric": "max_speed_kmh",
       "status": "WORKING_VALUE",
       "source": "comparable rolling entry speeds",
-      "min": 35,
-      "max": 45,
-      "from": 366.99,
-      "to": 367
+      "min": 40,
+      "max": 42,
+      "from": 686.99,
+      "to": 687
     },
     {
       "metric": "stop_distance_in_window_m",
@@ -136,14 +136,14 @@
       "source": "rolling service stop after recovery",
       "min": 5,
       "max": 25,
-      "from": 367
+      "from": 687
     },
     {
       "metric": "max_speed_after_ms",
       "status": "WORKING_VALUE",
       "source": "both bodies remain stopped",
       "max": 0.05,
-      "from": 371
+      "from": 693
     },
     {
       "metric": "max_dv_step_ms",

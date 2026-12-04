@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza 1/1 i 6/6, minimum 5,3039 bar. Dodano dwie generowane próby o wspólnym przebiegu po zjeździe oraz kontrolę przejścia lampki i zatrzymania w zadanym oknie.
 - Następny krok. `dotnet test tools/physics-runner/Tests -c Release --filter FullyQualifiedName~ScenarioTests`.
+
+## codex-b248-s25 · strojenie próby
+
+- 100 s postoju dało tylko 6,9505 bar, 360 s dało 8,8121 bar. Wydłużono odpoczynek na biegu jałowym do 420 s dla progu roboczego 9 bar. Dłuższy ogon pozwala mierzyć ustabilizowany postój. Dodano regresję okna drugiego hamowania.
+- Następny krok. `dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --scenarios artifacts/codex-b248-s25/pair --out artifacts/codex-b248-s25/after`.
