@@ -2572,3 +2572,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-420–B-423, czterema kryteriami odbioru offline i proponowanym wierszem do ODBIOR-12. W obu katalogach potwierdzono zgodność 11 plików dowodowych. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r25-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b420-s25 — rozpoznanie
+- Przeczytano reguły, ADR 0261 i 0271, HANDOVER oraz raporty rundy 25 i B-312. B-420 w bazie `9a04ec2fd` pozostaje otwarty. B-312 zabezpiecza dane świata i `build-id.json`, a pakowacz pomija obie deklaracje SHA EXE.
+- Następny krok po dodaniu odtworzenia: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_package_windows.py -k b420`.
