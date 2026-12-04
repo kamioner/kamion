@@ -24,4 +24,6 @@ Walidator używa tych samych modeli danych, co GPS. Odrzuca powtórzone ID bez w
 
 Szkic z `surveyAccepted=false` może mieć puste `joins`, brak punktów i promienia albo kafle spoza bieżącego grafu. Bramka raportuje je z ID i polem jako oczekujące. Podane szwy z błędną parą, kierunkiem albo współrzędnymi blokują build także w szkicu. Zerowa para współrzędnych oraz zerowy promień reprezentują brak pomiaru w DTO. Ustawienie `surveyAccepted=true` zmienia wszystkie oczekujące kontrole definicji na błędy.
 
+Każda definicja, także szkic, wymaga `cargoPreset` zapisanego dokładnie jak nazwa w typie `CargoPreset` używanym przez grę. Obecne wartości to `Empty`, `Cargo24t` i `Gross40t`. Brak lub błędna pisownia blokują build z komunikatem zawierającym ID oferty i nazwę pola.
+
 Odbiór offline. `dotnet test tools/nav-runner/Tests/Tests.csproj --filter FullyQualifiedName~CargoCatalog --logger "console;verbosity=detailed"`.

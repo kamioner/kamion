@@ -166,7 +166,7 @@ namespace Game.Gameplay
             var trailer = CoupledTrailer();
             int tile = ws.Graph.IndexOf(nav.regionId);
             if (trailer == null || tile < 0) return;
-            if (ws.Policy == null) { PublishNoOffers(); return; }
+            if (ws.Policy == null) return;
             var offers = m_Jobs.AvailableOffers(nav.regionId, trailer.Preset.ToString(), ws.Policy.IsTileAvailable);
             if (offers.Count == 0) return;
 
