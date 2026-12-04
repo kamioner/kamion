@@ -2108,3 +2108,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b277-s25
 - Krok 1. Przeczytano reguły, opis B-277 i ADR 0004. Kod oraz raporty nie wykazują wdrożenia. Zidentyfikowano generator diagnostyki swept-path, który wysyła puste kontrole do runnera.
 - Następny krok: dotnet build -c Release tools/physics-runner/Runner
+- Krok 2. Baza CLI potwierdza fałszywy PASS dla nieobjętego solo i dla pustej diagnostyki oraz ignorowanie laden4O. Logi w artifacts/codex-b277-s25/przed/.
+- Następny krok: wdrożyć sprawdzanie wariantów i tryb diagnosticOnly, potem dotnet test tools/physics-runner -c Release.
