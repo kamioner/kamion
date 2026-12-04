@@ -8,6 +8,8 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <RollForward>Major</RollForward>
+    <!-- GC.Alloc tests measure the warmed route code, without concurrent tier promotion in the test host. -->
+    <TieredCompilation>false</TieredCompilation>
   </PropertyGroup>
 
   <ItemGroup>

@@ -2,6 +2,7 @@
 import csv
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -123,3 +124,29 @@ def test_sweep_with_no_reports(tmp_path):
     (tmp_path / "runs").mkdir()
     main(tmp_path)
     assert all(fit["reason"] == "no_candidates" for fit in read_fit(tmp_path).values())
+
+
+def test_fit_without_contention_and_coefficient_impact(tmp_path):
+    points = [(1, 1), (2, 1), (1, 2), (3, 4), (4, 3)]
+    for i, (tris, draws) in enumerate(points):
+        point = f"point-{i}"
+        make_report(tmp_path, point, tris=tris, draws=draws,
+                    frame=2 + 3 * tris + 4 * draws + (40 if i == 3 else 0))
+        if i < 4:
+            data = {"recording": {"windowStartUtc": f"2026-11-17T01:0{i}:00Z", "windowElapsed_s": 50},
+                    "options": {"warmupSeconds": 5}}
+            run = tmp_path / "runs" / f"{point}__unc-High" / "run.json"
+            run.write_text(json.dumps(data), encoding="utf-8")
+    start = datetime.fromisoformat("2026-11-17T01:03:20Z")
+    end = datetime.fromisoformat("2026-11-17T01:04:00Z")
+    main(tmp_path, [(start, end, "build")])
+
+    fit = read_fit(tmp_path)["High"]
+    assert fit["n"] == 3
+    assert fit["excluded_by_reason"] == {"contended": 1, "unknown_contention": 1}
+    baseline = fit["without_contention_filter"]
+    assert baseline["n"] == 5
+    for key, expected in (("a", 2), ("b_per_Mtris", 3), ("c_per_kdraws", 4)):
+        assert fit["frame_ms"][key] == pytest.approx(expected)
+        assert fit["coefficient_delta"][key] == pytest.approx(expected - baseline["frame_ms"][key])
+    assert abs(fit["coefficient_delta"]["c_per_kdraws"]) > 1

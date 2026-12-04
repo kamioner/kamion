@@ -502,6 +502,12 @@ chapter "Jezdnia i pierścień". Its numeric widths and the design-vehicle defin
 
 ### Replaying Gate 3 on archived inputs (B-150)
 
+The historical G3-A result above used the earlier exported route. B-150 measured a lane-centre minimum
+of −0.45 m and a wide-line minimum of +0.50 m at the 15 km/h limit in both verified snapshots
+(`420461c7c` and `666a5f973`). The pytest check requires the lane-centre intrusion to exceed the existing
+0.15 m raster/kerb tolerance (`WORKING_VALUE`) and the wide line to clear that tolerance. The existing
+worst-case bound of −1.60 m for the lane-centre line still applies.
+
 The check pins one Git revision before running any scenarios. It verifies the local route and segment
 definitions against that commit, the High chunk GLBs and instance files against its world manifest, and
 the prop prototype against the commit's Git LFS object hash. On Windows, Git line-ending conversion is

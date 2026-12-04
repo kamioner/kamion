@@ -49,3 +49,26 @@ function Get-PcMetricsBuildIdentity([string]$ExePath) {
         contentHash = $verified.contentHash
     }
 }
+
+function Test-PcMetricsCompletedRun {
+    param([string]$RunDir, $Build, [string[]]$Arguments, [string]$Class)
+
+    foreach ($name in 'pc-report.json', 'pc-metrics-meta.json', 'run.json', 'frames.csv', 'memory.csv') {
+        if (-not (Test-Path -LiteralPath (Join-Path $RunDir $name) -PathType Leaf)) { return $false }
+    }
+    try {
+        $report = Get-Content -LiteralPath (Join-Path $RunDir 'pc-report.json') -Raw -ErrorAction Stop | ConvertFrom-Json -AsHashtable
+        $meta = Get-Content -LiteralPath (Join-Path $RunDir 'pc-metrics-meta.json') -Raw -ErrorAction Stop | ConvertFrom-Json -AsHashtable
+        if ($report.format -cne 'kamion/pc-report/1' -or
+            $report.verdict -cnotin 'PASS', 'FAIL', 'NO_BUDGET' -or $report.invalid_reasons -or
+            $report.player_process.exit_code -ne 0 -or $report.player_process.timed_out -isnot [bool] -or $report.player_process.timed_out -or
+            $meta.playerExitCode -ne 0 -or $meta.playerTimedOut -isnot [bool] -or $meta.playerTimedOut) { return $false }
+        return ($Build.exeSha256 -ceq $meta.exeSha256 -and
+            $Build.buildGitSha -ceq $meta.buildGitSha -and $Build.contentHash -ceq $meta.contentHash -and
+            $Class -ceq [string]$meta.class -and $Class -ceq [string]$report.class.name -and
+            $meta.arguments -is [array] -and
+            (ConvertTo-Json -InputObject $Arguments -Compress) -ceq (ConvertTo-Json -InputObject $meta.arguments -Compress))
+    } catch {
+        return $false
+    }
+}

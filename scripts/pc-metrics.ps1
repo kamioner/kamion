@@ -105,6 +105,7 @@ try {
 }
 Write-Host "== pc-metrics -> $OutDir"
 Write-Host "start: $exePath $argLine"
+$meta.playerLaunchUtc = [DateTime]::UtcNow.ToString('o', [Globalization.CultureInfo]::InvariantCulture)
 $p = Start-Process -FilePath $exePath -ArgumentList $argLine -PassThru
 $null = $p.Handle  # Retain ExitCode even when the player ends before the first sample.
 $probe = $null
@@ -149,6 +150,7 @@ while (-not $p.HasExited) {
     Start-Sleep -Seconds $SampleSeconds
 }
 $p.WaitForExit()
+$meta.playerExitObservedUtc = [DateTime]::UtcNow.ToString('o', $inv)
 if ($probe) { $null = $probe.WaitForExit(15000) }
 $playerExit = if ($timedOut) { -1 } else { $p.ExitCode }
 $rows | Set-Content -LiteralPath (Join-Path $OutDir 'process.csv') -Encoding utf8NoBOM
