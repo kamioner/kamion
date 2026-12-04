@@ -2089,3 +2089,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zaliczony. Raport i dowody w artifacts/codex-b265-s25. Kontrola Unity oraz odświeżenie dw678-09 i dk65-grajewo-09 po #12 należą do lidera.
 - Następny krok dla lidera. `git log --first-parent --oneline 18edbd96a..codex-b265-s25` i odbiór zgodnie z WYNIKI.md.
+
+## codex-review-held5-s25 — inwentaryzacja
+- Przeczytano zasady, raport rundy 9, przekazanie i ADR-y. Brak gotowego raportu wspólnego rund 11–12. Zapisano 19 HEAD-ów oraz ich podstawy.
+- Dalej: `git diff main...codex-b266-s25 -- tools/worldgen/streetscape/rail.py` i próby integracji źródeł w izolacji.
