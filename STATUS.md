@@ -2236,3 +2236,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-review-main-s25 — raport końcowy
 - P1 ZIP poprawiony w dwóch commitach. Końcowy pytest 384/384 w UTF-8, raport obejmuje otwarte P2/P3, logi i PNG przed/po. Unity, świeże kadry i próba na buildzie #12 do odbioru lidera.
 - Następny krok lidera po publikacji: `uv run --no-project python scripts/package-windows.py '<katalog buildu #12>' --dry-run`. Raport: `artifacts/codex-review-main-s25/WYNIKI.md`.
+
+## codex-b332-s25 — rozpoznanie
+- Baza d8e750e81. Przeczytano zasady, ADR 0328 i rundę 15. HANDOVER i raporty nie potwierdzają naprawy. Korektor rozlicza każdy wiersz osobno, lecz zapisuje WAV według rozwiązanej ścieżki.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/audio/test_limit_clip_peaks.py
