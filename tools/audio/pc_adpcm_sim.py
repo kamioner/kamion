@@ -6,6 +6,9 @@ Unity's ADPCM is a 4-bit IMA-style codec (3.5:1 per the Unity manual). This scri
 algorithm (step table + index table of the IMA/DVI spec, one predictor per clip, no block resets) on the 16-bit
 sources and reports the signal-to-noise ratio and the error spectrum. It is NOT Unity's encoder - the numbers show the
 order of magnitude of the quantisation noise, not the exact Unity output.
+
+In adpcm_sim.json and stdout, snr_db and snr_above_4k_db are numbers in dB or null
+when signal power is zero in the measured band (including an empty band).
 """
 from __future__ import annotations
 
@@ -65,6 +68,12 @@ def ima_roundtrip(x16: np.ndarray) -> np.ndarray:
     return out
 
 
+def snr_db(signal_power: float, noise_power: float, noise_floor: float) -> float | None:
+    if signal_power == 0:
+        return None
+    return round(float(10 * np.log10(signal_power / max(noise_power, noise_floor))), 1)
+
+
 def main() -> int:
     out = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "artifacts/audio-pc-s23/adpcm")
     out.mkdir(parents=True, exist_ok=True)
@@ -79,24 +88,31 @@ def main() -> int:
         y = ima_roundtrip(x)
         e = (y - x).astype(np.float64) / 32768
         xs = x.astype(np.float64) / 32768
-        snr = 10 * np.log10(np.mean(xs ** 2) / max(np.mean(e ** 2), 1e-20))
+        signal_power = np.mean(xs ** 2)
+        noise_power = np.mean(e ** 2)
+        snr = snr_db(signal_power, noise_power, 1e-20)
         f, px = signal.welch(xs, fs, nperseg=4096)
         _, pe = signal.welch(e, fs, nperseg=4096)
         hf = f > 4000
-        rep["clips"][name] = {"file": str(Path(path).relative_to(ROOT)), "snr_db": round(float(snr), 1),
-                              "signal_rms_dbfs": round(dsp.db(np.sqrt(np.mean(xs ** 2))), 1),
-                              "noise_rms_dbfs": round(dsp.db(np.sqrt(np.mean(e ** 2))), 1),
-                              "snr_above_4k_db": round(float(10 * np.log10(np.sum(px[hf]) / max(np.sum(pe[hf]), 1e-30))), 1)}
+        rep["clips"][name] = {
+            "file": str(Path(path).relative_to(ROOT)),
+            "snr_db": snr,
+            "signal_rms_dbfs": round(dsp.db(np.sqrt(signal_power)), 1),
+            "noise_rms_dbfs": round(dsp.db(np.sqrt(noise_power)), 1),
+            "snr_above_4k_db": snr_db(np.sum(px[hf]), np.sum(pe[hf]), 1e-30),
+        }
         ax.semilogx(f[1:], 10 * np.log10(px[1:] + 1e-20), lw=0.8, label="sygnał")
         ax.semilogx(f[1:], 10 * np.log10(pe[1:] + 1e-20), lw=0.8, label="błąd ADPCM (sym.)")
-        ax.set_title(f"{name}: SNR {snr:.1f} dB", fontsize=9)
+        snr_label = "brak pomiaru" if snr is None else f"{snr:.1f} dB"
+        ax.set_title(f"{name}: SNR {snr_label}", fontsize=9)
         ax.set_ylim(-160, -30)
         ax.legend(fontsize=7, loc="lower left")
     axes[-1].set_xlabel("Hz")
     fig.tight_layout()
     dsp.save_png_small(fig, out / "adpcm_sim_spectra.png", dpi=80)
-    (out / "adpcm_sim.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps(rep, indent=2, ensure_ascii=False))
+    report_json = json.dumps(rep, indent=2, ensure_ascii=False, allow_nan=False)
+    (out / "adpcm_sim.json").write_text(report_json, encoding="utf-8")
+    print(report_json)
     return 0
 
 

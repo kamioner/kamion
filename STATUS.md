@@ -2367,3 +2367,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i ADR 0286. Test PCM16 na bazie `67afc2883` odtworzył trzy literały `-Infinity` w raporcie i dwa ostrzeżenia `log10`. Zapisano JSON i widma przed zmianą.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_adpcm_sim.py')`
+- Krok 2. Wdrożono `null` dla zerowej mocy sygnału w mierzonym paśmie, ścisły zapis pliku i stdout oraz podpis wykresu dla ciszy.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','--basetemp','artifacts/codex-b369-s25/pytest-after','tools/audio/tests')`

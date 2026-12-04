@@ -42,9 +42,10 @@ def test_silence_and_tones_in_full_report(tmp_path, monkeypatch, capsys):
     clips = report["clips"]
     assert clips["cisza PCM16 (48 kHz)"]["snr_db"] is None
     assert clips["cisza PCM16 (48 kHz)"]["snr_above_4k_db"] is None
-    for measurement in clips["ton 6 kHz (48 kHz)"]["snr_db"], clips["ton 6 kHz (48 kHz)"]["snr_above_4k_db"]:
+    tone_metrics = clips["ton 6 kHz (48 kHz)"]
+    for measurement in (tone_metrics["snr_db"], tone_metrics["snr_above_4k_db"],
+                        clips["ton 1 kHz (8 kHz)"]["snr_db"]):
         assert isinstance(measurement, (int, float)) and math.isfinite(measurement)
-    assert isinstance(clips["ton 1 kHz (8 kHz)"]["snr_db"], (int, float))
     assert clips["ton 1 kHz (8 kHz)"]["snr_above_4k_db"] is None
     assert clips["brak pliku"] == "missing"
     assert (out / "adpcm_sim_spectra.png").is_file()
