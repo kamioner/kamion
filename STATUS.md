@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Na izolowanej kopii 12/14 konfliktów nadpisało wzorzec przed poprawką. Runner ma wspólną blokadę siedmiu flag przed ustawieniem parametrów i utworzeniem wyjścia.
 - Następny krok. `dotnet build -c Release tools/physics-runner/PhysicsRunner.sln`, potem `pwsh -NoProfile -File artifacts/codex-b280-s25/proba.ps1 -Phase after` i testy .NET oraz GIS.
+
+## codex-b280-s25 · odbiór i przekazanie
+
+- Odbiór offline zaliczony. Konflikty przy zapisie 12/14 → 0/14, samodzielna diagnostyka 7/7, zwykły zapis 1/1. .NET 360/360 z prywatnym katalogiem tymczasowym, GIS 77/77. Obejrzano PNG i zweryfikowano 13 kopii dowodów w artifacts/codex-b280-s25. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po #12. `git log --first-parent --oneline f6acd79f1..codex-b280-s25` i odbiór według WYNIKI.md.
