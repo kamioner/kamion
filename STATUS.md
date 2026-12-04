@@ -2120,3 +2120,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Oba poprawne eksporty mają PASS. Po dodaniu jednego trójkąta raporty LOD0 mierzą 107 194 i 88 985 oraz wskazują `COL_B290_EXTRA`. Pominięcie istniejącej siatki w manifeście również daje FAIL. Obejrzano cztery PNG z wynikami i archiwalnym High.
 - Następny krok. `Get-Content artifacts/codex-b290-s25/pytest-gis.log` i weryfikacja kopii dowodów w katalogu zadania.
+
+## codex-b290-s25 · przekazanie
+
+- Odbiór offline zaliczony. Blender potwierdził cztery odrzucenia kopii i dwa poprawne eksporty. Cztery bramki GIS 77/77. Raport i dowody skopiowano do wspólnego katalogu artifacts.
+- Następny krok dla lidera po #12. `git log --first-parent --oneline f6acd79f1..codex-b290-s25` i odbiór Unity zgodnie z `artifacts/codex-b290-s25/WYNIKI.md`. Kafle do odświeżenia — brak.
