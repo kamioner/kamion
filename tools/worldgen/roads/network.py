@@ -176,7 +176,8 @@ def edge_section(e: dict) -> EdgeSection:
     a = e["attrs"]
     hw = _v(a, "highway")
     cls = S.road_class(hw)
-    oneway = _v(a, "oneway", "no") != "no"
+    way_direction = _v(a, "oneway", "no")
+    oneway = way_direction != "no"
     lanes = max(1, int(_v(a, "lanes", 1 if oneway else 2)))
     if oneway:
         fwd, bwd = lanes, 0
@@ -221,9 +222,13 @@ def edge_section(e: dict) -> EdgeSection:
                 prov["width_rejected"] = {"bdot_width": bw, "per_lane": round(per, 2)}
     width = lanes * lw + 2 * edge
     surf = _v(a, "surface", "asphalt")
-    tl = _v(a, "turn:lanes")
     tf = _v(a, "turn:lanes:forward")
     tb = _v(a, "turn:lanes:backward")
+    if oneway:
+        # load() orders the geometry by travel direction. OSM lists lanes from the driver's left
+        # in that direction already, so select the tag without reversing its lanes.
+        tf = _v(a, "turn:lanes", tb if way_direction == "-1" else tf)
+        tb = None
     split = (lambda t: t.split("|") if t else None)
     ms = _v(a, "maxspeed")
     return EdgeSection(
@@ -232,7 +237,7 @@ def edge_section(e: dict) -> EdgeSection:
         lane_w=round(lw, 3), edge_strip=edge, width=round(width, 3), width_src=wsrc,
         surface_mat=SURFACE_MAT.get(surf, "road_asphalt"), bridge=bool(_v(a, "bridge")),
         layer=int(_v(a, "layer", 0) or 0), roundabout=roundabout, maxspeed=float(ms) if ms else None,
-        turn_fwd=split(tl if oneway else tf), turn_bwd=split(None if oneway else tb), provenance=prov,
+        turn_fwd=split(tf), turn_bwd=split(tb), provenance=prov,
         maxspeed_src=(a.get("maxspeed") or {}).get("src"),
         directional_speeds=(directional_speed(a, True), directional_speed(a, False)),
         ref=_v(a, "ref"),
@@ -386,7 +391,6 @@ def load(graph: dict, origin, overrides: list | None = None) -> Network:
             g, a, b = g[::-1].copy(), b, a
             e = dict(e)
             e["attrs"] = dict(e["attrs"])
-            e["attrs"]["oneway"] = {"v": "yes", "src": "derived", "conf": "high"}
             forward, backward = DIRECTIONAL_SPEED_TAGS
             e["attrs"][forward], e["attrs"][backward] = e["attrs"].get(backward), e["attrs"].get(forward)
         if len(g) < 2:
