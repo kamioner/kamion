@@ -27,7 +27,7 @@ def capture(tmp_path):
 
 @pytest.mark.parametrize("tool", [pc_capture, lufs_calibrate])
 @pytest.mark.parametrize("spec", [
-    "cab:-1:4", "cab:2:2", "cab:3:2", "cab:6:8", "cab:3:5",
+    "cab:-1:4", "cab:2:2", "cab:3:2", "cab:6:8", "cab:3:5", "cab:0:4.00000001",
     "cab:nan:2", "cab:1:inf", "cab:0:0.000001", "cab:0",
 ])
 def test_invalid_window_has_diagnostic_and_no_output(tool, spec, capture, tmp_path, monkeypatch, capsys):
@@ -46,6 +46,8 @@ def test_invalid_window_has_diagnostic_and_no_output(tool, spec, capture, tmp_pa
     assert "cab" in diagnostic
     if spec != "cab:0":
         assert capture.name in diagnostic
+    if spec == "cab:0:4.00000001":
+        assert "[0.0, 4.00000001) s" in diagnostic
     assert not out.exists()
 
 
@@ -61,7 +63,7 @@ def test_calibration_checks_every_capture(capture, tmp_path, monkeypatch, capsys
         lufs_calibrate.main()
 
     assert exc.value.code == 2
-    assert f"{shorter}: segment 'cab' [0, 4) s" in capsys.readouterr().err
+    assert f"{shorter}: segment 'cab' [0.0, 4.0) s" in capsys.readouterr().err
     assert not out.exists()
 
 

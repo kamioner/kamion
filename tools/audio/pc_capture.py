@@ -47,7 +47,7 @@ def segment_frames(
     """Validate a half-open time window and convert it to frame indices."""
     name, start, end = segment
     duration = frame_count / rate
-    context = f"{wav}: segment {name!r} [{start:g}, {end:g}) s"
+    context = f"{wav}: segment {name!r} [{start}, {end}) s"
     if not 0 <= start < end <= duration:
         raise ValueError(f"{context}: expected 0 <= start < end <= WAV duration ({duration} s)")
     first = int(start * rate)
