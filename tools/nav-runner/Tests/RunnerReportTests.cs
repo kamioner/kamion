@@ -73,6 +73,41 @@ namespace NavRunner.Tests
             Assert.NotEqual("ChangedExpectation", (string)actual["maneuvers"][0]["type"]);
         }
 
+        [Theory]
+        [InlineData(1, 0)]
+        [InlineData(90, 2)]
+        public void AngleOnlyMutationIsChecked(double offsetDeg, int expectedExitCode)
+        {
+            var doc = Read(golden);
+            var expectedRoute = doc["routes"][0];
+            var expectedManeuver = expectedRoute["maneuvers"][0];
+            double changedTurn = (double)expectedManeuver["turnDeg"] + offsetDeg;
+            expectedManeuver["turnDeg"] = changedTurn;
+            string changed = Path.Combine(directory, "angle.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(changed, doc.ToJsonString());
+
+            Assert.Equal(expectedExitCode, Program.Main(new[] { changed, "--report", output }));
+
+            bool matches = expectedExitCode == 0;
+            var report = Read(output);
+            var reportGolden = report["golden"];
+            Assert.Null(reportGolden["error"]);
+            Assert.Equal(matches ? 0 : 1, (int)reportGolden["mismatches"]);
+            Assert.Equal(matches, (bool)report["passed"]);
+            var route = reportGolden["routes"][0];
+            Assert.Equal((string)expectedRoute["id"], (string)route["id"]);
+            Assert.True((bool)route["lengthMatches"]);
+            Assert.Equal(matches, (bool)route["maneuversMatch"]);
+            Assert.Equal(changedTurn, (double)route["expectedManeuvers"][0]["turnDeg"]);
+            Assert.Equal((double)doc["turnTolDeg"], (double)route["turnToleranceDeg"]);
+            var indices = route["turnMismatchIndices"].AsArray();
+            if (matches)
+                Assert.Empty(indices);
+            else
+                Assert.Equal(0, (int)Assert.Single(indices));
+        }
+
         static JsonNode Read(string file) => JsonNode.Parse(File.ReadAllText(file));
         static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
 

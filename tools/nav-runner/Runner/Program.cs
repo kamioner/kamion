@@ -85,6 +85,7 @@ namespace NavRunner
                 using var goldenReader = new StreamReader(new MemoryStream(goldenBytes));
                 using var doc = JsonDocument.Parse(goldenReader.ReadToEnd());
                 double lenTol = doc.RootElement.GetProperty("lengthTolM").GetDouble();
+                double turnTol = doc.RootElement.GetProperty("turnTolDeg").GetDouble();
                 foreach (var r in doc.RootElement.GetProperty("routes").EnumerateArray())
                 {
                     var from = r.GetProperty("from");
@@ -109,16 +110,26 @@ namespace NavRunner
                     int expectedCount = expectedManeuvers.GetArrayLength();
                     bool maneuversMatch = p.ManCount == expectedCount;
                     var maneuvers = new Maneuver[p.ManCount];
+                    var turnMismatchIndices = new List<int>();
                     for (int k = 0; k < p.ManCount; k++)
                     {
                         var m = new Maneuver(p.ManType[k].ToString(), p.ManTurn[k], p.ManExit[k],
                             p.S[p.ManPoint[k]], g.Names[p.ManName[k]]);
                         maneuvers[k] = m;
-                        if (k >= expectedCount ||
-                            m.Type != expectedManeuvers[k].GetProperty("type").GetString() ||
-                            m.Exit != expectedManeuvers[k].GetProperty("exit").GetInt32() ||
-                            m.Street != expectedManeuvers[k].GetProperty("street").GetString())
+                        if (k >= expectedCount) continue;
+
+                        var expected = expectedManeuvers[k];
+                        if (m.Type != expected.GetProperty("type").GetString() ||
+                            m.Exit != expected.GetProperty("exit").GetInt32() ||
+                            m.Street != expected.GetProperty("street").GetString())
                             maneuversMatch = false;
+                        double expectedTurn = expected.GetProperty("turnDeg").GetDouble();
+                        if (!GoldenTurn.Matches(expectedTurn, m.TurnDeg, turnTol))
+                        {
+                            turnMismatchIndices.Add(k);
+                            maneuversMatch = false;
+                            Console.WriteLine($"{id} man[{k}]: TURN-MISMATCH, expected {expectedTurn:G}°, actual {m.TurnDeg:G}°, tolerance {turnTol:G}°");
+                        }
                     }
 
                     bool matches = lengthMatches && maneuversMatch;
@@ -128,7 +139,7 @@ namespace NavRunner
                         id, label, planStatus = st.ToString(), matches, lengthMatches, maneuversMatch,
                         lengthM = p.Length, costSeconds = p.CostSeconds, expanded = planner.LastExpanded,
                         maneuvers, expectedLengthM, lengthToleranceM = lenTol,
-                        expectedManeuvers = expectedManeuvers.Clone()
+                        expectedManeuvers = expectedManeuvers.Clone(), turnToleranceDeg = turnTol, turnMismatchIndices
                     });
                     Console.WriteLine($"{id} {label}: {p.Length:F1} m ({(lengthMatches ? "OK" : "LEN-MISMATCH")}), {p.ManCount} man ({(maneuversMatch ? "OK" : "MAN-MISMATCH")}), cost {p.CostSeconds:F0} s, expanded {planner.LastExpanded}");
                     foreach (var m in maneuvers)

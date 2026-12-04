@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Ten sam KRTG i 36 tras. Wzorzec kanoniczny, zmiana kąta G01 o +1° i zmiana o +90° dały po 0 rozbieżności i kod 0. Bazowy xUnit 147/147.
 - Następny krok po wdrożeniu. `dotnet test -c Release tools/nav-runner/NavRunner.sln`.
+
+## codex-b281-s25 · implementacja
+
+- CLI i xUnit używają tej samej tolerancji bezwzględnej. CLI wskazuje trasę i indeks manewru, raport JSON zapisuje indeksy i tolerancję. Dodano dwie próby zmiany wyłącznie kąta.
+- Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i porównanie CLI przed/po na tych samych wejściach.
