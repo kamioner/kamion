@@ -2217,3 +2217,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Scalono codex-b259-s25. Następny krok: git merge --no-ff --no-commit codex-b260-s25.
 
 - Scalono B-260. Geometria jest stosowana przed obliczeniem normalnych, oba plany trafiają do manifestu. Następny krok: git merge --no-ff --no-commit codex-b261-s25.
+
+- Scalono codex-b261-s25. Następny krok: git merge --no-ff --no-commit codex-b262-s25.

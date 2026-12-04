@@ -20,6 +20,13 @@ z bliska prawie czarna; (2) brzegi „czyste” — równa linia skoszonej trawy
    przecięcia wody z krawędzią kafla poziom = 30. percentyl NMT na węzłach przecięcia, dokładnie na krawędzi,
    z liniowym zanikiem korekty na `SEAM_BLEND_M` = 120 m w głąb. Oba kafle liczą tę samą wartość z tych samych
    danych — bez zależności między kaflami.
+   **B-261, mokry narożnik:** wspólną rzędną w samym narożniku wyznacza próbka NMT. Na mokrym przebiegu
+   krawędzi poziom przechodzi liniowo od tej rzędnej do 30. percentyla na odcinku do 120 m, skróconym do
+   długości przebiegu (do połowy przy dwóch mokrych narożnikach). Na każdej wspólnej krawędzi oba kafle
+   używają wyłącznie jej własnych próbek NMT i maski wody. Mokry narożnik kotwiczy także przebiegi krótsze
+   niż trzy węzły. W głębi kafla zachowano liniowe wygaszenie pojedynczej korekty. Przy nałożeniu zasięgów
+   stosowana jest średnia ważona wygaszonych korekt, z wagą równą liniowemu wygaszeniu podzielonemu
+   przez odległość od przecięcia. Wynik mieści się między poziomami wynikającymi z pojedynczych korekt.
 3. **Kolor / jasność tafli** — pomiar (`tools/water_rgb.py`: maska wody BDOT/OSM zerodowana 3 m, bez 14 m wokół
    mostów; kamera z góry 150 m, ten sam ślad co wycinek ortofoto 2024-05-27):
    | ujęcie | ortofoto mediana sRGB | woda/łąka (lum. lin.) | render 0210 Low | render 0210 High |
