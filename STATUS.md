@@ -2759,3 +2759,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b443-s25 — ciągłość licznika GC
 - W parserze brakuje walidacji `gc_count` przed odjęciem skrajnych próbek. HANDOVER i raport rundy 32 potwierdzają otwarte B-443. Sprawdzono kontrakt rejestratora i ADR 0266.
 - Następny krok po dodaniu prób: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pc_metrics.py -k gc_`.
+
+- Próby GC przed zmianą: 9 niepowodzeń i 2 zaliczone. Potwierdzono możliwość ukrycia kolekcji przez cofnięcie ostatniej próbki oraz akceptację cofnięcia w środku śladu i podczas rozgrzewki.
+- Następny krok: wdrożyć walidację w `load_run`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pc_metrics.py -k gc_`.
