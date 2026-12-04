@@ -6,8 +6,9 @@ diff = luminance(off) - luminance(on) (> 0 where the streak layer darkens the wa
   vert_ratio    |d/dx| energy / |d/dy| energy of the diff (> 1: vertical structures = streaks, not blotches)
   top_share     share of streak pixels in the upper half of each streak column run (streaks hang from the coping)
 Usage: uv run --project tools/worldgen python scripts/runoff_ab.py <dir_on> <dir_off> [cam ...]
-Pairs with different dimensions are reported on stderr. Valid pairs still produce metrics,
-and the command exits with status 1 if any pair was rejected.
+Without camera IDs, PNGs on either side determine which cameras to check.
+Missing PNGs and pairs with different dimensions are reported on stderr. Valid pairs
+still produce metrics, and the command exits with status 1 if any pair was rejected.
 """
 import json
 import sys
@@ -46,18 +47,24 @@ def measure(on, off):
 
 def main():
     d_on, d_off = Path(sys.argv[1]), Path(sys.argv[2])
-    cams = sys.argv[3:] or sorted(p.stem for p in d_off.glob("*.png"))
+    cams = sys.argv[3:] or sorted({p.stem for directory in (d_on, d_off)
+                                  for p in directory.glob("*.png") if p.is_file()})
     status = 0
     for cam in cams:
         a, b = d_on / f"{cam}.png", d_off / f"{cam}.png"
-        if a.exists() and b.exists():
-            try:
-                metrics = measure(a, b)
-            except ValueError as exc:
-                print(f"{cam}: {exc}", file=sys.stderr)
-                status = 1
-                continue
-            print(cam, json.dumps(metrics))
+        missing = [side for side, path in (("on", a), ("off", b)) if not path.is_file()]
+        if missing:
+            suffix = "PNGs" if len(missing) == 2 else "PNG"
+            print(f"{cam}: missing {' and '.join(missing)} {suffix}", file=sys.stderr)
+            status = 1
+            continue
+        try:
+            metrics = measure(a, b)
+        except ValueError as exc:
+            print(f"{cam}: {exc}", file=sys.stderr)
+            status = 1
+            continue
+        print(cam, json.dumps(metrics))
     return status
 
 
