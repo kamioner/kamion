@@ -2215,3 +2215,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Plan zachowuje SHA-256 i długość każdego pliku tożsamości. ZIP tymczasowy jest publikowany po kontroli strumienia. Próby regresyjne 9/9 i bramki GIS 77/77. Pierwszy pełny dist wykrył 2 niezgodności formatu ścieżki Windows, poprawione w diagnostyce.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist.
+
+## codex-b312-s25 · przekazanie
+
+- Odbiór offline PASS. Dystrybucja 110/110, bramki GIS 77/77, regresja B-312 9/9. Obejrzano dwie plansze z prób przed i po. Raport i dowody w artifacts/codex-b312-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 027bf9722..codex-b312-s25.
