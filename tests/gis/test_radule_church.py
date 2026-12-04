@@ -126,6 +126,7 @@ def test_radule_plinth_is_checked_between_corners_after_grading(site, cut_m):
 
     # Test the closing edge with a 1 m terrain node between its two corners.
     heroes[0]["spec"]["footprints"][override["buildings"][0]] = [[1, 3], [3, 3], [3, 1], [1, 1]]
+    heroes[0]["spec"]["dims"]["min_plinth_depth_m"] = 1.5
     grid = np.full((5, 5), 100.0)
     grid[2, 1] -= cut_m
     grid = HB.foundation_grade(*np.meshgrid(np.arange(5), np.arange(4, -1, -1)), grid,
@@ -153,7 +154,8 @@ def test_plinth_contact_includes_a_diagonal_break_inside_a_cell():
 
 def test_radule_lantern_has_six_raised_corners_and_lancets_clear_the_cornice(site):
     _, _, _, glb, _ = site
-    dims = json.loads((glb.parent / "dims.json").read_text())["authored_overrides"]
+    asset_dims = json.loads((glb.parent / "dims.json").read_text())
+    dims = asset_dims["authored_overrides"]
     raw = glb.read_bytes()
     header_len = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20:20 + header_len])
@@ -188,4 +190,6 @@ def test_radule_lantern_has_six_raised_corners_and_lancets_clear_the_cornice(sit
         assert max(door[:, 1]) == pytest.approx(top)
         span = np.ptp(door[:, (0, 2)], axis=0)
         assert np.linalg.norm(span) == pytest.approx(x1 - x0, abs=0.001)
-        assert np.ptp(positions(mesh, "radule_plinth")[:, 1]) > 1.5
+        plinth = positions(mesh, "radule_plinth")[:, 1]
+        assert np.ptp(plinth) > 1.5
+        assert min(plinth) == pytest.approx(-asset_dims["min_plinth_depth_m"])

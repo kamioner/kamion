@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próbnik sprawdza zamknięty obrys na 1 m siatce po profilowaniu. Odrzucenie zapisuje E/N, rzędne i prześwit, a zastąpienie wraca do regułowej bryły i kolizji. Pierwszy przebieg pytest: 84/84, w tym 77 testów budżetowych.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b255-s25/pomiar.py`
+
+## codex-b255-s25 · pilot s8-09
+
+- Archiwalna siatka dała −0,039 m przy starym cokole. Eksport Blender z głębokością 1,55 m daje +0,011 m bez przesunięcia kotwicy. LOD0/1: 11 673/2 922 → 11 659/2 922 trójkątów.
+- Następny krok. `blender -b --factory-startup --python-exit-code 1 -t 6 -P artifacts/codex-b255-s25/render.py`

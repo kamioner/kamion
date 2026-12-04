@@ -1,7 +1,7 @@
 {
   "axis": {"origin_en": [970.918, -829.736], "u": [1, 0]},
   "floor_above_ground_m": 0.0,
-  "min_plinth_depth_m": 1.5,
+  "min_plinth_depth_m": 1.55,
   "footprint_source": "GUGiK BDOT10k OT_BUBD_A, powiat 2002, 2024-09-23, EPSG:2180; oriented bounding box 42.17 x 41.70 m",
   "shell_source": "GUGiK LoD2 2017, powiat 2002, heights relative to lowest vertex (24.68 m), CC BY 4.0",
   "confidence": {
@@ -10,6 +10,7 @@
   },
   "authored_overrides": {
     "status": "WORKING_VALUE; positions from ortho/photo alignment, dimensions estimated from photos",
+    "plinth_depth_basis": "B-255 WORKING_VALUE: 1.539 m measured clearance depth on the archived s8-09 conformed grid, rounded up to 0.05 m",
     "bell_tower": {
       "base_en": [960.9, -812.9],
       "outward_en": [-0.20, 0.98],

@@ -21,3 +21,7 @@ Próbki z arkusza GUGiK NMT 2025 przy wierzchołkach obrysu BDOT10k (najbliższa
 ## Runda 2
 
 Zachowano obrys i kształt dachu GUGiK. Portal, daszek, stopnie, dwa okna portalu oraz dodatkowe okna boczne są interpretacją architektoniczną `UNVERIFIED`. Układ dojścia i przebieg części ogrodzenia od ulicy oszacowano z ortofoto. Zdjęcie z 2014 r. uzasadnia murowane słupki i prześwit przęseł. Wysokości stacji ogrodzenia pobrano z rastra wysokości kafla `s8-09` z rozdzielczością 1 m, względem mediany w wierzchołkach BDOT. Wymiary detali, podziały pokrycia i lokalizacja odpływów są `WORKING_VALUE`. Skany PBR i warstwa zacieków pochodzą ze współdzielonych zestawów projektu. [Licencje](../../../../docs/LICENSES.md#kościół-w-radulach-s8-09).
+
+## Kontakt cokołu (B-255)
+
+Na archiwalnej siatce po profilowaniu najniższy punkt obrysu leży 1,539 m pod kotwicą. Cokół w obu LOD schodzi do 1,55 m (zaokrąglenie w górę do 0,05 m, `WORKING_VALUE`). Położenie kotwicy i nadziemny profil elewacji wynikają z dotychczasowych danych.
