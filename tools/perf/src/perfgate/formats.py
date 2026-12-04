@@ -101,7 +101,7 @@ def _err(path: Path, msg: str) -> ParseError:
 
 
 def parse_frametimes_csv(path: Path) -> list[FrameRow]:
-    """frametimes.csv v1. Nieznana kolumna -> ParseError."""
+    """frametimes.csv v1. Nieznana lub powtórzona kolumna -> ParseError."""
     path = Path(path)
     with path.open(newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
@@ -110,6 +110,11 @@ def parse_frametimes_csv(path: Path) -> list[FrameRow]:
         except StopIteration:
             raise _err(path, "pusty plik (brak nagłówka)")
         header = [h.strip() for h in header]
+        idx: dict[str, int] = {}
+        for index, column in enumerate(header):
+            if column in idx:
+                raise _err(path, f"powtórzona kolumna {column!r} w nagłówku")
+            idx[column] = index
         unknown = [h for h in header if h not in FRAMETIMES_V1_COLUMNS]
         if unknown:
             raise _err(
@@ -119,7 +124,6 @@ def parse_frametimes_csv(path: Path) -> list[FrameRow]:
         missing = [c for c in FRAMETIMES_V1_COLUMNS if c not in header]
         if missing:
             raise _err(path, f"brak wymaganych kolumn {missing}")
-        idx = {c: i for i, c in enumerate(header)}
         rows: list[FrameRow] = []
         for lineno, rec in enumerate(reader, start=2):
             if not rec or all(not c.strip() for c in rec):

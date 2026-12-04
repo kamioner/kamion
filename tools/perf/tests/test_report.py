@@ -107,3 +107,28 @@ def test_cli_unknown_column_exit_code(tmp_path):
         encoding="utf-8",
     )
     assert main(["report", str(d)]) == 2
+
+
+@pytest.mark.parametrize("command", ["check", "compare"])
+def test_cli_duplicate_frame_column_returns_only_error(tmp_path, capsys, command):
+    valid = write_run_dir(tmp_path / "valid", make_rows([16.0, 16.0]))
+    bad = tmp_path / "bad"
+    bad.mkdir()
+    path = bad / "frametimes.csv"
+    path.write_text(
+        "frame,t_s,frame_ms,cpu_main_ms,gpu_ms,render_scale,mirror_n,ab, frame_ms \n"
+        "1,5,16,3,7,1,1,,80\n"
+        "2,6,16,3,7,1,1,,80\n",
+        encoding="utf-8",
+    )
+    comparison = tmp_path / "comparison.md"
+    args = ["check", str(bad)] if command == "check" else [
+        "compare", str(valid), str(bad), "--boot", "8", "--out", str(comparison),
+    ]
+
+    assert main(args) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert f"{path}: powtórzona kolumna" in captured.err
+    assert "frame_ms" in captured.err
+    assert not comparison.exists()
