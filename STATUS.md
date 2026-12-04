@@ -2647,3 +2647,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-431–B-433, TOP-20 oraz proponowanym wierszem ODBIOR-12. Sprawdzono sumy 15 kopii i cele odsyłaczy w raporcie. Odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r28-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b433-s25 — pomiar stuku wycieraczek
+- Przeczytano zasady, raport rundy 28 oraz ADR 0355. W bazie d1a859ade, HANDOVER i raportach B-145/B-366 nie znaleziono wdrożenia B-433. Oba miejsca wyznaczające szczyt stuku używają argmax bez sprawdzenia ciszy.
+- Następny krok: `git show d1a859ade:tools/audio/wiper_timing.py` i próba obu kopii WAV z wyzerowanym PCM.
