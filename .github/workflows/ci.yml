@@ -79,6 +79,19 @@ jobs:
           KAMION_LFS_REQUIRED: ${{ env.LFS_GIS }}
         run: uv run --project tools/worldgen pytest tests/gis -q -m "not unit" --durations=10
 
+  worldgen-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+      - uses: astral-sh/setup-uv@v6
+      - name: Worldgen determinism, output equivalence and profiling tests
+        run: >-
+          uv run --locked --project tools/worldgen python -m pytest -q
+          tools/worldgen/tests/test_determinism_0173.py
+          tools/worldgen/tests/test_perf_0281.py
+          tools/worldgen/tests/test_profile_build_world.py
+
   audio-tests:
     runs-on: ubuntu-latest
     steps:
