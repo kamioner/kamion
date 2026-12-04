@@ -2367,3 +2367,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 17 i historia `scripts/wire_gaps.py` potwierdzają otwarte B-356. Dylatacja łączy rozłączne ślady oddalone o 2 px. Przeczytano ADR 0022 i 0351.
 - Następny krok po zapisie testu i poprawki: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_wire_gaps.py`.
+
+- Regresja CLI na trójkach PNG: 4 FAIL / 11 PASS przed, 15 PASS po. Maskę wzorcową etykietujemy bez dylatacji, z sąsiedztwem 8-kierunkowym.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
