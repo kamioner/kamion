@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-246 nadal otwarte. `Metrics.cs` ustala znak `rollback_m` z końca przebiegu. HANDOVER i raporty zawierają pomiary HSA, a obecna implementacja nadal zwraca zero dla monotonicznego staczania.
 - Następny krok. `dotnet run -c Release --project tools/physics-runner/Runner -- --only launch_6pct_uphill_comb --out artifacts/codex-b246-s25/przed`
+
+## codex-b246-s25 · pomiar przed i reprodukcja
+
+- HSA +6% przed zmianą: pusty 2,2257 mm / 4,6884 s, 40 t 2,3973 mm / 5,0582 s. Scenariusze 21/21 kontroli. Testy syntetyczne 6/11 PASS. Staczanie, powrót do punktu startu i okno kontroli zwracały błędnie 0 m.
+- Następny krok po zmianie metryki. `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~RollbackMetricTests`
