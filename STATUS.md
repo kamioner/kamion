@@ -2240,3 +2240,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b334-s25 — B-334
 - Krok 1. Sprawdzono HANDOVER, raport rundy 15, wcześniejszy audyt oraz ADR 0230/0271/0278. Na d8e750e81 indeks jest nieaktualny. Licencje przed zmianą: 36 PASS, 2 FAIL (B-334 i osobne B-335).
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/licenses/stage_sources.py`.
+- Krok 2. Generator odświeżył `docs/LICENSES-ETAPY.md`. Diff zawiera 26 dopisanych wierszy i 0 usunięć.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests/test_stage_sources.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
