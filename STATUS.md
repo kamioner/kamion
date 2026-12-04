@@ -2302,3 +2302,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/audio/el_verify.py` po związaniu pomiarów i widm z wybranym katalogiem.
 - Krok 3. Pomiary pętli silnika i efektów oraz render siatki widm używają tego samego katalogu co manifest i analiza barwy.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests')`.
+- Krok 4. Audio 198/198, GIS 77/77. Bank alternatywny: −0,45 → −20,00 dBFS, exit 1 → 0. Obejrzano widma obu perspektyw przed i po. Raport i dowody skopiowano do wspólnego `artifacts/codex-b343-s25/`.
+- Następny krok lidera po publikacji #12: `git log --reverse --oneline 1586800e2..codex-b343-s25`. Kafle do odświeżenia: brak.
