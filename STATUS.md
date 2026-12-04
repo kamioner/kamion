@@ -2112,3 +2112,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: wdrożyć sprawdzanie wariantów i tryb diagnosticOnly, potem dotnet test tools/physics-runner -c Release.
 - Krok 3. Wdrożono walidację pokrycia i jawny tryb diagnosticOnly z osobnym wynikiem oraz zaktualizowano generator swept-path i dokumentację.
 - Następny krok: dotnet test tools/physics-runner -c Release
+- Krok 4. Runner Release kompiluje się z 0 ostrzeżeń i błędów. 10 prób CLI przeszło, w tym mieszany katalog, blokada zapisu wzorców i generowany swept-path; baza 166 przebiegów / 1045 kontroli.
+- Następny krok: dotnet test tools/physics-runner -c Release
