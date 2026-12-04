@@ -33,6 +33,7 @@ from pathlib import Path
 import numpy as np
 import shapely
 from scipy import ndimage
+from shapely.ops import split
 
 SCHEMA = "truck-sim-pl/water-sources/1"
 REPO = Path(__file__).resolve().parents[3]
@@ -50,6 +51,7 @@ LIP_Z_M = 0.04
 SHEET_OVERLAP_M = 1.0    # the water sheet extends this far under the bank (hidden by the lip)
 ROAD_KEEP_M = 2.0        # terrain this close to a road / paved node is not lowered (conformed embankments stay)
 STATION_M = 5.0
+GEOMETRY_EPS_M = 1e-7    # roundoff in line/shore intersections, below the 0.01 m source quantization
 LEVEL_PCT = 30.0
 MIN_AREA_M2 = 30.0
 FLOW_SMOOTH_M = 6.0      # gaussian sigma of the flow direction field (m)
@@ -248,6 +250,130 @@ def _flowing_area(tags: dict) -> bool:
     return tags.get("waterway") == "riverbank" or tags.get("water") in ("river", "stream", "canal", "oxbow")
 
 
+def _polygon_parts(geometry):
+    return [p for p in _parts(geometry) if p.geom_type == "Polygon"]
+
+
+def _straight_axis(poly):
+    """Infer an axis for a convex, elongated outline when no mapped axis runs through it."""
+    if not poly.equals(poly.convex_hull):
+        return []
+    corners = np.asarray(poly.minimum_rotated_rectangle.exterior.coords)[:4]
+    widths = np.linalg.norm(np.roll(corners, -1, axis=0) - corners, axis=1)
+    if math.isclose(widths[0], widths[1]):
+        return []
+    i = int(np.argmin(widths[:2]))
+    ends = (corners + np.roll(corners, -1, axis=0)) / 2
+    axis = shapely.LineString([ends[i], ends[i + 2]])
+    return [axis] if poly.covers(axis) else []
+
+
+def _cross_section(poly, point, tangent, reach):
+    normal = np.array([-tangent[1], tangent[0]]) / np.linalg.norm(tangent)
+    ray = shapely.LineString([point - normal * reach, point + normal * reach])
+    return next((p for p in _parts(poly.intersection(ray))
+                 if p.geom_type == "LineString" and p.distance(shapely.Point(point)) < GEOMETRY_EPS_M), None)
+
+
+def _shore_cut(a, b):
+    extension = (b - a) / np.linalg.norm(b - a) * (10 * GEOMETRY_EPS_M)
+    return shapely.LineString([a - extension, b + extension])
+
+
+def _uncovered_reaches(poly, bdot, axes):
+    """Recover reaches with an entire cross section outside BDOT, cutting off competing bank strips."""
+    axes = [part for axis in axes if axis.intersects(poly)
+            for part in _parts(axis.intersection(poly))
+            if part.geom_type == "LineString" and part.relate_pattern(poly, "1********")]
+    if not axes:
+        axes = _straight_axis(poly)
+    x0, y0, x1, y1 = poly.bounds
+    reach = math.hypot(x1 - x0, y1 - y0)
+    cuts, open_sections = [], []
+    for axis in axes:
+        for line in _parts(axis.difference(bdot)):
+            if line.geom_type != "LineString":
+                continue
+            coords = np.asarray(line.coords)
+            sections = {}
+            for a, b in zip(coords, coords[1:]):
+                if np.array_equal(a, b):
+                    continue
+                middle = (a + b) / 2
+                section = _cross_section(poly, middle, b - a, reach)
+                if section is not None and section.intersection(bdot).length < GEOMETRY_EPS_M:
+                    open_sections.append(shapely.Point(middle))
+                    sections[tuple(middle)] = section
+            for end, neighbor in ((coords[0], coords[1]), (coords[-1], coords[-2])):
+                if np.array_equal(end, neighbor) or bdot.boundary.distance(shapely.Point(end)) >= GEOMETRY_EPS_M:
+                    continue
+                section = _cross_section(poly, end, neighbor - end, reach)
+                if section is not None:
+                    a, b = np.asarray(section.coords)[[0, -1]]
+                    cuts.append(_shore_cut(a, b))
+                    middle = (end + neighbor) / 2
+                    opening = sections.get(tuple(middle))
+                    if opening is not None:
+                        # At a confluence the cross section at the BDOT bank can still span
+                        # the trunk's competing bank strip. Project the branch banks back
+                        # from the first free cross section to separate that strip.
+                        for bank in np.asarray(opening.coords)[[0, -1]]:
+                            join = bank + end - middle
+                            if section.distance(shapely.Point(join)) < GEOMETRY_EPS_M:
+                                cuts.append(_shore_cut(bank, join))
+    if not open_sections:
+        return []
+    parts = _polygon_parts(poly.difference(bdot))
+    for cut in cuts:
+        parts = [piece for part in parts for piece in _polygon_parts(split(part, cut))]
+    return _polygon_parts(shapely.union_all([part for part in parts
+                                           if any(part.covers(p) for p in open_sections)]))
+
+
+def water_outlines(src, origin):
+    """Return the shared flow/still outlines plus the source of each retained polygon."""
+    report = {"bodies": [], "skipped": []}
+    flow, still = [], []
+
+    def record(parts, target, sid, kind, name):
+        ordered = sorted(parts, key=lambda p: (p.bounds, shapely.normalize(p).wkb))
+        target.extend(ordered)
+        for fragment, part in enumerate(ordered, 1):
+            report["bodies"].append({"src": sid, "fragment": fragment, "kind": kind, "name": name,
+                                     "area_m2": round(part.area, 3),
+                                     "bounds_m": [round(c, 3) for c in part.bounds]})
+
+    bd = src["bdot10k"]
+    osm = src["osm"]
+    for f in bd.get("OT_PTWP_A", []):
+        kind = f["props"].get("rodzaj")
+        record(_polygon_parts(shapely.make_valid(_local(f["geometry"], origin))),
+               flow if kind == "woda płynąca" else still, "bdot10k:OT_PTWP_A:" + f["id"],
+               kind, f["props"].get("nazwa"))
+    bdot_flow = shapely.union_all(flow)
+    axes = [_local(ln["geometry"], origin) for ln in osm["lines"]]
+    for a in osm["areas"]:
+        t = a["tags"]
+        sid = f"osm:{a['osm_type']}/{a['osm_id']}:{a['part']}"
+        if t.get("intermittent") == "yes":
+            report["skipped"].append({"src": sid, "why": "intermittent=yes"})
+            continue
+        parts = _polygon_parts(shapely.make_valid(_local(a["geometry"], origin)))
+        flowing = _flowing_area(t)
+        if flowing and not bdot_flow.is_empty:
+            kept = [piece for part in parts
+                    for piece in (_uncovered_reaches(part, bdot_flow, axes)
+                                  if part.intersection(bdot_flow).area > 0 else [part])]
+            removed = sum(p.area for p in parts) - sum(p.area for p in kept)
+            if removed > 1e-7:
+                report["skipped"].append({"src": sid, "why": "BDOT10k has priority over competing river banks",
+                                          "area_m2": round(removed, 3)})
+            parts = kept
+        record(parts, flow if flowing else still, sid, t.get("water") or t.get("waterway") or "water",
+               t.get("name"))
+    return flow, still, report
+
+
 def _width(line: dict) -> float:
     try:
         w_ = float(str(line["tags"].get("width", "")).replace(",", ".").split()[0])
@@ -263,32 +389,10 @@ class Plan:
 
     def __init__(self, src: dict, origin, hf, tile_local, road_poly):
         self.hf = hf
-        self.report = {"bodies": [], "skipped": []}
         bd = src["bdot10k"]
         osm = src["osm"]
-        flow_polys, still_polys = [], []
-        for f in bd.get("OT_PTWP_A", []):
-            g = _local(f["geometry"], origin)
-            (flow_polys if f["props"].get("rodzaj") == "woda płynąca" else still_polys).append(g)
-            self.report["bodies"].append({"src": "bdot10k:OT_PTWP_A:" + f["id"], "kind": f["props"].get("rodzaj"),
-                                          "name": f["props"].get("nazwa"), "area_m2": round(g.area)})
-        bdot_flow = shapely.union_all([shapely.make_valid(p) for p in flow_polys]) if flow_polys else None
-        for a in osm["areas"]:
-            t = a["tags"]
-            sid = f"osm:{a['osm_type']}/{a['osm_id']}:{a['part']}"
-            if t.get("intermittent") == "yes":
-                self.report["skipped"].append({"src": sid, "why": "intermittent=yes"})
-                continue
-            g = _local(a["geometry"], origin)
-            if _flowing_area(t) and bdot_flow is not None and g.intersects(bdot_flow):
-                # BDOT10k traced the same river on the 2024 orthophoto and follows the dark water more closely
-                # (dk65-02: OSM riverbank juts 3-5 m onto the meadow SE of the bridge); a union would widen it
-                self.report["skipped"].append({"src": sid, "why": "river outline also in BDOT10k OT_PTWP_A"})
-                continue
-            (flow_polys if _flowing_area(t) else still_polys).append(g)
-            self.report["bodies"].append({"src": sid, "kind": t.get("water") or t.get("waterway") or "water",
-                                          "name": t.get("name"), "area_m2": round(g.area)})
-        flow_u = shapely.union_all([shapely.make_valid(p) for p in flow_polys]) if flow_polys else shapely.Polygon()
+        flow_polys, still_polys, self.report = water_outlines(src, origin)
+        flow_u = shapely.union_all(flow_polys) if flow_polys else shapely.Polygon()
         # centre lines (flow direction): OSM waterway ways are drawn downstream; BDOT SWRS direction is checked
         lines = []
         for ln in osm["lines"]:
@@ -311,7 +415,7 @@ class Plan:
                 chan.append(rest.buffer(ln["width"] / 2.0, cap_style="flat", join_style="round"))
         if chan:
             flow_u = shapely.union_all([flow_u] + chan)
-        still_u = shapely.union_all([shapely.make_valid(p) for p in still_polys]) if still_polys else shapely.Polygon()
+        still_u = shapely.union_all(still_polys) if still_polys else shapely.Polygon()
         still_u = still_u.difference(flow_u) if not still_u.is_empty else still_u
         clip = tile_local.buffer(2.0, join_style="mitre")
         self.flow = flow_u.intersection(clip) if not flow_u.is_empty else flow_u

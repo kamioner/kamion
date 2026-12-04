@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-262 pozostaje otwarte. Ten sam warunek odrzucenia całego obrysu działa w planie wody i generatorze brzegów. ADR 0210/0213 dokumentują pierwszeństwo BDOT na DK65. W próbie backlogu z 33 m² pozostało 12 m².
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_water_0210.py tests/gis/test_water_0213.py` oraz inspekcja geometrii źródłowej DK65.
+
+## codex-b262-s25 · selekcja obrysów
+
+- Tafla i klasyfikator brzegów używają wspólnej selekcji. Próba backlogu odzyskuje 21 m² OSM, a syntetyczna odnoga zachowuje swój przekrój przy odcięciu bocznego pasa. Testy B-262 7/7. Próba wstępna DK65 odzyskuje 1492,707 m² obrysu Białej w migawce `dk65-02`.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_water_b262.py tests/gis/test_water_0210.py tests/gis/test_water_0213.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
