@@ -2608,3 +2608,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony: 158 testów zielonych, 6 warunkowo pominiętych. Obejrzano 3 PNG i zweryfikowano identyczne SHA PNG oraz logu między próbami. Skopiowano raport z dowodami do centralnych artifacts. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b424-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-backlog-r27-s25 — nowe luki offline
+- Przeczytano zasady, raport rundy 26, HANDOVER i BACKLOG. Baza `c90d1c725` zawiera scalenia B-424–B-427. Sprawdzono indeks rund 10–26 i dopasowania w 713 raportach. Wytypowano trzy przypadki w pomiarze farby, porównaniu zacieków i parserze klatek mobilnych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r27-s25/proby.py`.
