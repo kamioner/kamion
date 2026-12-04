@@ -2440,3 +2440,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Baza 6a8ea3ecd. WYNIKI rundy 20, HANDOVER i historia pliku potwierdzają otwarte B-406. B-355 jest już w bazie. Odczytano ADR 0266 i procedurę B-226. Walidacja obejmie pola używane przez analizę obu CSV.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-b406-s25/proba.ps1 -Etap przed` na bazowym CLI.
+
+- Krok 2. Próby bazowe CLI odtworzyły trzy akceptowane duplikaty. Drugi private_mb obniżył mediany 800/912/1008/1104 do 800/800/800/800 MiB i zmienił PERSISTENT_GROWTH na STABLE. Obydwa przypadki B-355 zwróciły 2.
+- Następny krok. Sprawdzić wymagane nagłówki przed odczytem wierszy i uruchomić `pwsh -NoProfile -File artifacts/codex-b406-s25/proba.ps1 -Etap po`.
