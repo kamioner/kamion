@@ -2104,3 +2104,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - WYNIKI.md zawiera B-274–B-293 i TOP-20. Testy ukończone: GIS 77/77, PC 92/92, nawigacja 147/147, fizyka 360/360. Blender potwierdził luki B-290–B-292. Zweryfikowano kopię 17 plików dowodowych; SHA-256 WYNIKI.md: 5b6427d92a58f2949ffabf37798c1607eb529aa2fccadc77b0856fe71d33709b.
 - Następny krok dla lidera po #12. git log --first-parent --oneline 7cd23052c..codex-backlog-r13-s25 i przegląd tabel w artifacts/codex-backlog-r13-s25/WYNIKI.md. Kafle do odświeżenia: brak.
+
+## codex-b288-s25 · rozpoznanie
+
+- ADR 0007 i 0232 oraz raport rundy 13 sprawdzone. B-288 jest otwarte. Pełny i skrócony render wybierają dziś `art-source/audio/generated`, a tryb skrócony może też nadpisać wspólne OGG.
+- Następny krok. `uv pip install --target artifacts/codex-b288-s25/deps soundfile==0.14.0 matplotlib==3.11.2`; następnie odtworzyć pełny i skrócony eksport w kopii pod `artifacts/codex-b288-s25/` przez `wgpy.cmd`.
