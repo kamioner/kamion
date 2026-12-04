@@ -2468,3 +2468,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź, zasady, raport rundy 21, ADR 0341 i HANDOVER. B-408 pozostaje otwarte: `tracked()` używa tekstowego `git ls-files` i `strip()`.
 - Następny krok. Dodać regresję i odtworzyć usterkę przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8=0 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py`.
+
+- Krok 2. Regresja odtworzyła po 2 kandydatów w APK i PNG przy obu ustawieniach `core.quotePath`, wobec po 1 oczekiwanego. Odtworzenie zatrzymało się na planie.
+- Następny krok. Odczytać indeks przez `git ls-files -z -- artifacts`, a potem powtórzyć `& $wg -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b408-s25/pytest-after tests/scripts/test_cleanup_artifacts.py`.
