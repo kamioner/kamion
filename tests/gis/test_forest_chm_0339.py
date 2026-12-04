@@ -355,6 +355,27 @@ def test_partial_cell_cover_uses_only_valid_samples():
     assert count.item() == 2 and usable.item() and d.item() == 18 and c.item() == 0.5
 
 
+def test_gaps_filter_narrow_clipped_edge():
+    top = np.zeros((8, 8))
+    chm = FCH.Chm(top, top, 0.0, 32.0, 4.0, {})
+    assert chm.gaps(shapely.box(0, 2, 1, 18), 3.0, 64.0) is None
+
+
+def test_gaps_filter_each_component_after_clipping():
+    top = np.zeros((8, 8))
+    chm = FCH.Chm(top, top, 0.0, 32.0, 4.0, {})
+    # One stand connected just outside the CHM, with three tongues inside it.
+    stand = shapely.union_all([
+        shapely.box(0, -2, 28, 0),
+        shapely.box(0, -1, 8, 8),
+        shapely.box(12, -1, 16, 8),
+        shapely.box(20, -1, 24, 8),
+    ])
+    gap = chm.gaps(stand, 3.0, 64.0)
+    assert gap is not None and gap.equals(shapely.box(0, 0, 8, 8))
+    assert chm.gaps(stand, 3.0, 65.0) is None
+
+
 @pytest.mark.parametrize("rid", PROTOTYPES)
 def test_shipped_products(rid):
     rdir = REPO / "Data" / "Regions" / rid
