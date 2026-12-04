@@ -2370,3 +2370,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja CLI odtworzona przed poprawką przez wgpy: 8/8 nowych przypadków FAIL, 12 dotychczasowych PASS. Log w `artifacts/codex-b363-s25/pytest-przed.log`.
 - Następny krok po wdrożeniu filtra: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- `pick` wybiera według mtime spośród pasujących zwykłych plików o rozmiarze większym od 0; stderr podaje nazwę i powód pominięcia. Pakiet `tests/gate3`: 44 PASS, 6 SKIP.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

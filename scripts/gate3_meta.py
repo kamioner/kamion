@@ -4,7 +4,8 @@
 CLI:
   python scripts/gate3_meta.py apk  --apk <file.apk> [--repo <dir>]   -> JSON {apkFile, apkSha256, gitSha, dirty, high, dev, headSha, warnings}
   python scripts/gate3_meta.py dups --dir <cam dir>                    -> JSON {frames, duplicates: [[file, ...], ...]}; exit 1 when duplicates exist
-  python scripts/gate3_meta.py pick --dir <artifacts/apk> --high 0|1 [--dev 0|1]   -> path of the newest matching APK (empty + exit 1 if none)
+  python scripts/gate3_meta.py pick --dir <artifacts/apk> --high 0|1 [--dev 0|1]
+      -> path of the newest non-empty matching APK (empty + exit 1 if none); skipped empty APKs are reported on stderr
 
 The build-android.ps1 name is  kamion-<version>-<sha10>[-dirty][-high][-dev].apk  (sha = HEAD at BUILD time).
 """
@@ -14,6 +15,7 @@ import argparse
 import hashlib
 import json
 import re
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -73,13 +75,24 @@ def apk_meta(apk: str | Path, repo: str | Path | None = None, head: str | None =
     return out
 
 
-def pick_apk(apk_dir: Path, high: bool, dev: bool = False) -> Path | None:
-    cands = []
+def pick_apk(apk_dir: Path, high: bool, dev: bool = False, *, warnings: list[str] | None = None) -> Path | None:
+    candidates: list[tuple[Path, int]] = []
     for p in apk_dir.glob("*.apk"):
-        i = parse_apk_name(p.name)
-        if i and i["high"] == high and i["dev"] == dev:
-            cands.append(p)
-    return max(cands, key=lambda p: p.stat().st_mtime) if cands else None
+        info = parse_apk_name(p.name)
+        if not info or info["high"] != high or info["dev"] != dev:
+            continue
+        try:
+            metadata = p.stat()
+        except FileNotFoundError:
+            continue
+        if not stat.S_ISREG(metadata.st_mode):
+            continue
+        if metadata.st_size == 0:
+            if warnings is not None:
+                warnings.append(f"Skipping empty APK (0 bytes): {p.name}")
+            continue
+        candidates.append((p, metadata.st_mtime_ns))
+    return max(candidates, key=lambda candidate: candidate[1])[0] if candidates else None
 
 
 def duplicate_frames(cam_dir: Path) -> list[list[str]]:
@@ -110,7 +123,10 @@ def main() -> int:
         dd = duplicate_frames(Path(n.dir))
         print(json.dumps({"frames": len(list(Path(n.dir).glob("*.png"))), "duplicates": dd}))
         return 1 if dd else 0
-    p = pick_apk(Path(n.dir), n.high == "1", n.dev == "1")
+    warnings: list[str] = []
+    p = pick_apk(Path(n.dir), n.high == "1", n.dev == "1", warnings=warnings)
+    for warning in warnings:
+        print(warning, file=sys.stderr)
     print(p or "")
     return 0 if p else 1
 
