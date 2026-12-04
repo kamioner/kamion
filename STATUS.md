@@ -2117,3 +2117,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełne testy .NET 365/365. Selektor spoza kolidujących ID nadal dostaje exit 2 przed utworzeniem wyjścia, kanoniczny selektor `lane_change_80@laden40` przechodzi.
 - Następny krok — odczytać `Get-Content artifacts/codex-b276-s25/pytest-gis.log` po zakończeniu pytest i zapisać obrazy porównawcze oraz WYNIKI.md.
+
+- Krok 5. Cztery zestawy testów GIS dały 77/77. Obejrzano oba PNG z wynikami prób CLI. Zapisano WYNIKI.md z kryterium odbioru i listą plików.
+- Następny krok dla lidera po publikacji #12 — `git diff f6acd79f1..codex-b276-s25 -- tools/physics-runner docs/PHYSICS_VALIDATION.md`, następnie `dotnet test tools/physics-runner -c Release` po integracji. Kafle do odświeżenia — brak.
