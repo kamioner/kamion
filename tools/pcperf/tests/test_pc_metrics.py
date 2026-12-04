@@ -1,6 +1,7 @@
 """Testy parsera pomiaru PC (ADR 0266). Uruchomienie: uv run --with pytest pytest tools/pcperf/tests -q"""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -411,10 +412,29 @@ def test_cli_writes_reports_and_exit_codes(tmp_path, capsys):
     assert pm.main([str(d), "--class", "zalecany"]) == 0
     rep = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
     assert rep["verdict"] == "PASS"
+    assert rep["inputs_sha256"] == {
+        name: hashlib.sha256((d / name).read_bytes()).hexdigest() if (d / name).exists() else None
+        for name in ("run.json", "frames.csv", "memory.csv", "process.csv", "pc-metrics-meta.json", "Player.log")
+    }
     md = (d / "pc-report.md").read_text(encoding="utf-8")
     assert "WORKING_VALUE" in md and "Werdykt budżetu: PASS" in md and "informacyjny" in md
     assert "_ms_window" not in json.dumps(rep)
     assert pm.main([str(tmp_path / "nope"), "--class", "zalecany"]) == 2
+
+
+def test_cli_refuses_to_publish_if_report_input_changes(tmp_path, monkeypatch, capsys):
+    d = make_run(tmp_path, steady(1601, 15.0))
+    load_run = pm.load_run
+
+    def load_then_change(*args):
+        run = load_run(*args)
+        (d / "frames.csv").write_bytes(b"")
+        return run
+
+    monkeypatch.setattr(pm, "load_run", load_then_change)
+    assert pm.main([str(d), "--class", "zalecany"]) == 2
+    assert "pliki pomiaru zmieniły się" in capsys.readouterr().err
+    assert not (d / "pc-report.json").exists()
 
 
 def test_budget_file_all_working_value_and_classes():
