@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przed zmianą: istniejący wariant 40 t 11/11, 0–15 km/h w 5,0582 s. Dodano spadek w osi X, trzy fixtures HSA i pomiar rzeczywistego zwolnienia. Skupiona próba .NET 9/9 (trzy fixtures i sześć kontroli jednostkowych).
 - Następny krok. dotnet test tools/physics-runner/Tests -c Release --no-build. Następnie dotnet run -c Release --project tools/physics-runner/Runner -- --only launch_6pct_cross_slope_zero --no-multi --out artifacts/codex-b245-s25/po/zero i warianty rise_right/rise_left.
+
+## codex-b245-s25 · odbiór i przekazanie
+
+- .NET 356/356 i GIS 77/77. Trzy scenariusze 24/24. Zwolnienie HSA 2,12 s, L−P 0/+33,60/−33,60 kN, cofnięcie 0,091/0,064/0,064 mm. CSV starego przebiegu zgodne w 217 kolumnach. Obejrzano PNG przed i po. Kafle do odświeżenia: brak. Unity UNVERIFIED.
+- Następny krok lidera po publikacji #12: git diff --stat 27b19e610..codex-b245-s25. Po integracji i zajęciu slotu heavy: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.CombinationLabTests.HillStart_6pct_40t_NoRollback. Dowody i próba lustrzana w artifacts/codex-b245-s25/WYNIKI.md.
