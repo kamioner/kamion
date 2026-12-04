@@ -67,15 +67,11 @@ def main() -> int:
         if not plan["errors"] and args.mode == "scenes":
             log = args.log.read_text(encoding="utf-8-sig", errors="replace") if args.log else None
             result = cbs.check(plan["spec"], ROOT / "game", cbs.pw.REGION_CATALOG, ROOT / "Data/Regions",
-                               require_tiles=True, require_high=True, log_text=log)
+                               require_tiles=True, require_high=True, log_text=log, strict_region_log=True)
             plan["counts"] = result["counts"]
             plan["errors"].extend(result["failures"])
             if log is not None:
                 plan["log"] = result["log"]
-                expected = set(plan["regionIds"])
-                for key in ("regionsInLog", "tileRegionsInLog"):
-                    if expected != set(result["log"][key]):
-                        plan["errors"].append(f"{key}: lista regionów w buildzie różni się od planu #12.")
         if plan["errors"]:
             print("\n".join(plan["errors"]), file=sys.stderr)
             return 1
