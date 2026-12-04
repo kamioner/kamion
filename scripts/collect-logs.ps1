@@ -227,7 +227,7 @@ try {
                 $text = [regex]::Replace($text, $jsonString, [Text.RegularExpressions.MatchEvaluator]{
                     param($match)
                     if ($match.Groups['property'].Success) { return $match.Value }
-                    $value = ConvertFrom-Json -InputObject "[$($match.Value)]"
+                    $value = (ConvertFrom-Json -InputObject "{`"value`":$($match.Value)}").value
                     # Some PowerShell versions convert ISO timestamps to DateTime.
                     if ($value -isnot [string]) { return $match.Value }
                     $masked = [regex]::Replace($value, $namePattern, $replaceName, $options)

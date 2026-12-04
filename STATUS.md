@@ -2733,3 +2733,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kolektor maskuje całe nazwy, zachowuje tożsamość w [BOOT] i system.txt, ogranicza anonimizację JSON do wartości tekstowych i kopiuje liczbowy CSV bez przetwarzania. Pierwsze próby poprawki: 6/6.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Pierwszy pełny przebieg: 358/361. Trzy próby Windows PowerShell 5.1 wykryły, że jego ConvertFrom-Json zwraca jednoelementową tablicę inaczej niż PowerShell 7. Odczyt wartości tekstowej przez właściwość obiektu działa bez zależności od wypłaszczania tablic.
+- Następny krok: powtórzyć pełny odbiór poleceniem z poprzedniego wpisu.
