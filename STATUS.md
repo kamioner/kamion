@@ -2244,3 +2244,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b317-s25 — odczytowy preflight
 - `reimport` sprawdza `points_en` i 20 B nagłówków GLB wraz z całkowitym rozmiarem pliku. Zbiera błędy z obu ścieżek. Regresja 16/16, poprawna para exit 0, uszkodzone pary exit 1.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.
+
+### codex-b317-s25 — zgodność z importerem trasy
+- `RegionImporter` odczytuje także `maxspeed_kmh`. Preflight wymaga listy liczb lub `null`; pusta lista zachowuje obsługiwany przez importer przypadek zastępczy. Regresja 19/19.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/build12-scope.py --stage 2 --mode reimport` i końcowy przebieg bramek.

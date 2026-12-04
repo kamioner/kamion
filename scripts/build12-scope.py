@@ -51,6 +51,10 @@ def scope(stage: int) -> dict:
             "expectedCount": len(expected), "regionIds": actual, "spec": spec, "errors": errors}
 
 
+def finite_number(value: object) -> bool:
+    return type(value) in (int, float) and -math.inf < value < math.inf
+
+
 def check_route(path: Path) -> None:
     raw = path.read_text(encoding="utf-8-sig")
     if not raw:
@@ -63,12 +67,16 @@ def check_route(path: Path) -> None:
     if not isinstance(points, list) or len(points) < 2:
         raise ValueError("points_en: oczekiwano co najmniej dwóch punktów")
     for index, point in enumerate(points):
-        if not isinstance(point, list) or len(point) != 2 or not all(
-            type(value) in (int, float) and -math.inf < value < math.inf for value in point
-        ):
+        if not isinstance(point, list) or len(point) != 2 or not all(map(finite_number, point)):
             raise ValueError(f"points_en[{index}]: oczekiwano dwóch skończonych współrzędnych")
     if all(point == points[0] for point in points[1:]):
         raise ValueError("points_en: wszystkie punkty mają te same współrzędne")
+    limits = route.get("maxspeed_kmh")
+    if not isinstance(limits, list):
+        raise ValueError("maxspeed_kmh: oczekiwano listy ograniczeń")
+    for index, value in enumerate(limits):
+        if value is not None and not finite_number(value):
+            raise ValueError(f"maxspeed_kmh[{index}]: oczekiwano skończonej liczby lub null")
 
 
 def check_glb_header(path: Path) -> None:

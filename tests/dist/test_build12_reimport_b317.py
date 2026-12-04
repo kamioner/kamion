@@ -10,7 +10,7 @@ import pytest
 
 ROUTE = Path("Data/Regions/knyszyn/route_start.json")
 CHUNK = Path("Data/raw/derived/knyszyn/world/chunk_0_0.glb")
-VALID_ROUTE = b'{"points_en": [[0, 0], [3, 4]]}'
+VALID_ROUTE = b'{"points_en": [[0, 0], [3, 4]], "maxspeed_kmh": [null, 50]}'
 GLTF_JSON = b'{"asset":{"version":"2.0"}} '
 GLB_HEADER = struct.Struct("<4sIII4s")
 VALID_GLB = GLB_HEADER.pack(b"glTF", 2, GLB_HEADER.size + len(GLTF_JSON), len(GLTF_JSON), b"JSON") + GLTF_JSON
@@ -47,6 +47,8 @@ def test_complete_pair_passes_and_is_read_only(preflight, tmp_path, capsys):
     pytest.param(ROUTE, b'{"points_en": [[0, 0], [NaN, 1]]}', "points_en", id="nonfinite-point"),
     pytest.param(ROUTE, b'{"points_en": [[0, 0], [false, 1]]}', "points_en", id="boolean-coordinate"),
     pytest.param(ROUTE, b'{"points_en": [[0, 0], [0, 0]]}', "points_en", id="zero-distance"),
+    pytest.param(ROUTE, b'{"points_en": [[0, 0], [3, 4]]}', "maxspeed_kmh", id="missing-speed-list"),
+    pytest.param(ROUTE, VALID_ROUTE.replace(b"50", b"1e999"), "maxspeed_kmh[1]", id="nonfinite-speed"),
     pytest.param(CHUNK, b"", "pusty plik", id="empty-glb"),
     pytest.param(CHUNK, VALID_GLB[:11], "nagłówek", id="truncated-header"),
     pytest.param(CHUNK, VALID_GLB[:-1], "długość", id="truncated-payload"),
@@ -72,6 +74,11 @@ def test_reports_both_empty_files_in_one_pass(preflight, tmp_path, capsys):
     assert capsys.readouterr().err.splitlines() == [
         f"Nieprawidłowe wejście importu: {path.as_posix()}: pusty plik" for path in (ROUTE, CHUNK)
     ]
+
+
+def test_empty_speed_list_uses_importer_fallback(preflight, tmp_path):
+    (tmp_path / ROUTE).write_bytes(VALID_ROUTE.replace(b"[null, 50]", b"[]"))
+    assert preflight() == 0
 
 
 def test_reports_missing_files(preflight, tmp_path, capsys):
