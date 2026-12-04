@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kontrola rozbieżności percentyli i liczby próbek ustawia INVALID i blokuje bramkę. Porównanie korzysta z okna rejestratora także po `--warmup`. W dotychczasowym parserze obie mutacje dawały PASS i gate=true. Pytest PC, resume i cztery testy GIS: 162/162 w 118,74 s.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b249-s25/proba.py po C:/Users/matma/Documents/Claude/kamion/artifacts/pc/DOM`.
+
+## codex-b249-s25 · odbiór i przekazanie
+
+- CLI przed/po potwierdził PASS dla spójnego fixture oraz zmianę PASS → INVALID, exit 0 → 2 i gate=true → false dla rozbieżności p99 oraz liczby klatek. Obejrzano PNG. Raport i dowody skopiowano do wspólnego artifacts/codex-b249-s25. Sześć archiwów DOM odrzucono w obu wersjach na wcześniejszej walidacji `t_s`. Unity pozostaje UNVERIFIED. Brak kafli do odświeżenia.
+- Następny krok lidera po publikacji #12. `git show --stat 8c71fe42a`, następnie pomiar playera według komendy w WYNIKI.md.
