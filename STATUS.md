@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - HSA +6% przed zmianą: pusty 2,2257 mm / 4,6884 s, 40 t 2,3973 mm / 5,0582 s. Scenariusze 21/21 kontroli. Testy syntetyczne 6/11 PASS. Staczanie, powrót do punktu startu i okno kontroli zwracały błędnie 0 m.
 - Następny krok po zmianie metryki. `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release --filter FullyQualifiedName~RollbackMetricTests`
+
+## codex-b246-s25 · poprawka metryki
+
+- `rollback_m` liczy największe cofnięcie względem pozycji i osi przodu ciągnika z początku okna kontroli. Definicję opisano w `docs/PHYSICS_VALIDATION.md`.
+- Następny krok. `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release`, potem `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-b246-s25/po`
