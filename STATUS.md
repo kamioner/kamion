@@ -2298,3 +2298,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `1586800e2`. Potwierdzono B-339 w CLI: 3 próbki, p50 NaN i max −1 ms dla wierszy 16/NaN/invalid/−1. Sam nagłówek przechodzi bramkę. Baza testów: 80/80.
 - Następny krok: poprawić parser i bramkę, następnie `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Parser liczy tylko dodatnie skończone czasy, pokazuje odrzuty i zwraca FAIL dla pustego śladu. Test ukierunkowany 9/9.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -8,6 +8,7 @@ Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
 logcat dump (Android). --gate: exit 1 when a criterion of ADR 0273 §7 fails (resets, late tiles, spikes, memory).
+A frame CSV that is read must contain at least one finite, positive frame time. Invalid rows are counted separately.
 No third-party packages.
 """
 from __future__ import annotations
@@ -15,6 +16,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -71,15 +73,23 @@ def parse_log(text: str) -> dict:
 
 def parse_frames(path: Path, threshold_ms: float) -> dict:
     ms: list[float] = []
+    rejected = 0
     with path.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             try:
-                ms.append(float(row["frame_ms"]))
-            except (KeyError, ValueError):
+                value = float(row["frame_ms"])
+            except (KeyError, TypeError, ValueError):
+                rejected += 1
                 continue
+            if not math.isfinite(value) or value <= 0:
+                rejected += 1
+                continue
+            ms.append(value)
     s = sorted(ms)
-    return {"frames": len(ms), "over_threshold": sum(1 for v in ms if v > threshold_ms), "threshold_ms": threshold_ms,
-            "p50": percentile(s, 0.50), "p95": percentile(s, 0.95), "p99": percentile(s, 0.99), "max": s[-1] if s else 0.0}
+    return {"frames": len(ms), "rejected_frames": rejected,
+            "over_threshold": sum(1 for v in ms if v > threshold_ms), "threshold_ms": threshold_ms,
+            "p50": percentile(s, 0.50) if s else None, "p95": percentile(s, 0.95) if s else None,
+            "p99": percentile(s, 0.99) if s else None, "max": s[-1] if s else None}
 
 
 def parse_memory(path: Path) -> dict:
@@ -105,8 +115,11 @@ def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memo
     late = [r["scene"] for r in log["ready"] if r["vehicle_m"] <= 0]
     if late:
         fails.append(f"tile(s) ready only with the vehicle already inside: {', '.join(late)}")
-    if frames is not None and frames["over_threshold"] > max_spikes:
-        fails.append(f"{frames['over_threshold']} frames > {frames['threshold_ms']} ms (limit {max_spikes})")
+    if frames is not None:
+        if frames["frames"] == 0:
+            fails.append("frametimes CSV has no valid frame samples")
+        elif frames["over_threshold"] > max_spikes:
+            fails.append(f"{frames['over_threshold']} frames > {frames['threshold_ms']} ms (limit {max_spikes})")
     if mem is not None and memory_limit_mb and mem["peak_working_set_mb"] > memory_limit_mb:
         fails.append(f"peak working set {mem['peak_working_set_mb']:.0f} MB > {memory_limit_mb:.0f} MB")
     return fails
@@ -123,6 +136,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--gate", action="store_true")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
+    if not math.isfinite(a.threshold_ms):
+        ap.error("--threshold-ms must be finite")
     log = parse_log(a.log.read_text(encoding="utf-8", errors="replace"))
     frames = parse_frames(a.frames, a.threshold_ms) if a.frames and a.frames.exists() else None
     mem = parse_memory(a.memory) if a.memory and a.memory.exists() else None
@@ -142,8 +157,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"packs   acquire {log['packs_acquire']}, release {log['packs_release']}, errors {log['packs_errors']}")
         print(f"safety  resets {len(log['resets'])} {[r['reason'] for r in log['resets']]}")
         if frames:
-            print(f"frames  {frames['frames']}: p50 {frames['p50']:.1f} / p95 {frames['p95']:.1f} / p99 {frames['p99']:.1f} / max {frames['max']:.1f} ms, "
-                  f"> {frames['threshold_ms']} ms: {frames['over_threshold']}")
+            print(f"frames  {frames['frames']} valid, {frames['rejected_frames']} rejected")
+            if frames["frames"]:
+                print(f"        p50 {frames['p50']:.1f} / p95 {frames['p95']:.1f} / p99 {frames['p99']:.1f} / max {frames['max']:.1f} ms, "
+                      f"> {frames['threshold_ms']} ms: {frames['over_threshold']}")
         if mem:
             print(f"memory  peak working set {mem['peak_working_set_mb']:.0f} MB, private {mem['peak_private_mb']:.0f} MB ({mem['samples']} samples)")
         print("GATE    " + ("PASS" if not fails else "FAIL: " + "; ".join(fails)))
