@@ -2432,3 +2432,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. `-MuxOnly` na syntetycznych MKV/WAV zwrócił 0 z poprawnym znacznikiem i po jego usunięciu. Po usunięciu średni poziom spadł z −21,1 do −91,0 dB. Obejrzano obie plansze próby listy kamer.
 - Następny krok. Sprawdzić śledzone pliki tras i uzupełnić `artifacts/codex-backlog-r20-s25/WYNIKI.md` po zakończeniu pytest.
+
+- Krok 4. Inwentaryzacja 81/81 tras wykazała zgodność list. Cztery bramki GIS przeszły 77/77 w 62,31 s. Opublikowano WYNIKI.md z B-403–B-406 oraz dowody, ze sprawdzeniem 12 sum SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline f610b78bc..codex-backlog-r20-s25` i wprowadzenie propozycji według WYNIKI.md.
