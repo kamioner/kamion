@@ -2664,3 +2664,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r29-s25 — nowe luki offline
 - Baza `d54fcafa1` zawiera B-431–B-433. Przeczytano reguły, BACKLOG, HANDOVER, raport rundy 28 i porównano rundy 10–28. Wybrano do prób trzy różne narzędzia: dowody G3, pomiar klipów GPS i kalibrację kabiny.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r29-s25/proby.py` po przygotowaniu wejść.
+
+- Odtworzono trzy luki. Dwa różne SHA-256 APK pod jedną nazwą dają 1 rekord i 0 ostrzeżeń. Cisza GPS daje 40 zn./s i dwie stałe NaN w JSON przy kodzie 0. Kalibracja akceptuje gain +99 dB przy wyliczonym -17,90 LUFS i -14,89 dBTP.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
