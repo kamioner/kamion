@@ -2362,3 +2362,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+- B-366: na bazie 67afc2883 parser przyjął deklarację 10 ms przy 100 ms między startem i parkowaniem oraz wyliczył pitch 120,0. Aktualny ślad .NET odtworzono offline.
+- Następny krok: dodać walidację pełnego cyklu z tolerancją kroku 1 ms i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_wiper_timing.py')`.
