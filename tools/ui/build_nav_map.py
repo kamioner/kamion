@@ -70,7 +70,7 @@ def attr(edge, key, default=None):
 
 
 def dp(points, tol):
-    """Douglas-Peucker on a list of (x, y)."""
+    """Douglas-Peucker using distance to the finite segment between the kept endpoints."""
     if len(points) < 3:
         return list(points)
     keep = [False] * len(points)
@@ -81,11 +81,20 @@ def dp(points, tol):
         ax, ay = points[a]
         bx, by = points[b]
         dx, dy = bx - ax, by - ay
-        ll = math.hypot(dx, dy) or 1e-9
+        length = math.hypot(dx, dy)
+        length_squared = dx * dx + dy * dy
         best, bi = -1.0, -1
         for i in range(a + 1, b):
             px, py = points[i]
-            d = abs(dy * (px - ax) - dx * (py - ay)) / ll
+            x, y = px - ax, py - ay
+            projection = x * dx + y * dy
+            if projection <= 0:
+                # This also handles coincident endpoints.
+                d = math.hypot(x, y)
+            elif projection >= length_squared:
+                d = math.hypot(px - bx, py - by)
+            else:
+                d = abs(dy * x - dx * y) / length
             if d > best:
                 best, bi = d, i
         if best > tol:

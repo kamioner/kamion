@@ -2385,3 +2385,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b382-s25
 - Krok 1. Raport rundy 18, HANDOVER i migracja KNAV v2 nie wykazują wdrożenia B-382. Baza 0f936a396 zwraca po 2 punkty dla cofnięcia 0→20→10 m i nawrotu 0→20→0 m. Przeczytano ADR 0020 i 0356.
 - Następny krok po poprawce. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_nav_map_simplification.py`
+- Krok 2. Zmieniono miarę Douglas–Peuckera na odległość od odcinka. Przed poprawką 3 z 8 prób regresyjnych nie przeszły, po poprawce 60/60 z próbami grafu i eksportera KNAV.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b382-s25/porownaj.py`
