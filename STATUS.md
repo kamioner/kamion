@@ -2405,3 +2405,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na .NET 8.0.34 współbieżny GC dał 14/1024 wskazań 8112 B w pustym oknie, po wyłączeniu 0/1024. Kontrola 88 B: 1024/1024 w obu fazach. GIS 77/77. Obejrzano PNG przed i po, skopiowano i zweryfikowano raport oraz dowody w artifacts/codex-navflaky-s25. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git show d165c3ca3 -- tools/nav-runner`, następnie kontrola Unity opisana w WYNIKI.md po zajęciu slotu heavy.
+
+## 2026-12-04 · codex-b398-s25
+- Krok 1. Przeczytano zasady, raport rundy 19 i ADR 0333/0266. Na bazie cbada7ece brak run.json, brak pola i błędne pole dały fałszywą klasyfikację czystą. B-252 istnieje w osobnej gałęzi (33f1cc206), poza bazą zadania. Dowód w artifacts/codex-b398-s25/przed.log.
+- Następny krok. `git show 33f1cc206 -- tools/pcperf docs/adr/0333-pomiar-plynnosci-sonda-obciazenia-systemu.md` i przeniesienie zależności B-252 do własnej gałęzi.
