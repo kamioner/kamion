@@ -2220,3 +2220,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runner weryfikuje ID całej tablicy przed powołaniem planera i zwraca diagnostykę z numerem pozycji. Testy raportu 18/18.
 - Następny krok: dotnet test tools/nav-runner -c Release
+
+## codex-b300-s25 · przekazanie
+
+- .NET 163/163 i GIS 77/77. Duplikat, pusty ID i spacje zwracają exit 2 przed planowaniem. Poprawny wzorzec zachowuje 36 unikalnych tras oraz zgodny JSON poza czasem pomiaru.
+- Obejrzano PNG offline i archiwalne High clear/overcast. Raport: artifacts/codex-b300-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po #12: git diff 027bf9722..codex-b300-s25 -- tools/nav-runner
