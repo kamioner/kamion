@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport JSON i Markdown pokazuje pełne oraz diagnostyczne maksima z czasem i źródłem. Surowy QPC łączy zapis Windows z początkiem okna Unity. Kontrole budżetu przed/po są identyczne. Pytest PC i wznawianie pomiarów 78/78. Składnia PowerShell i zgodność QPC z zegarem launchera sprawdzone offline.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b250-s25 · odbiór i przekazanie
+
+- 155/155 w próbie łączonej, w tym 77/77 GIS. Końcowy parser i wznawianie 78/78. Obejrzano PNG przed/po. WYNIKI.md, surowe CSV i dowody skopiowano do artifacts/codex-b250-s25. Odbiór Unity i playera `UNVERIFIED`. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git diff --stat 27b19e610..codex-b250-s25`. Po integracji uruchomić `pwsh scripts/pc-metrics.ps1 -Exe <nowy-player> -Scene knyszyn-w -Tier High -Fps 60 -VSync 0 -Class zalecany`.
