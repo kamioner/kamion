@@ -2720,3 +2720,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Weryfikacja offline: 147/147 w 103,45 s, w tym wszystkie cztery testy budżetowe GIS. Obejrzano cztery PNG: dwie plansze sond i archiwalne High clear/overcast z B-395. WYNIKI.md zawiera propozycje B-440–B-442, TOP-20 i kryteria odbioru.
 - Następny krok: `Copy-Item -Path 'artifacts/codex-backlog-r31-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r31-s25' -Recurse -Force` i weryfikacja SHA-256 oraz odsyłaczy raportu.
+
+- Opublikowano WYNIKI.md z B-440–B-442 i wierszem ODBIOR-12. W kopii dowodów potwierdzono zgodność 44/44 plików po SHA-256, 25/25 odsyłaczy i 4/4 ZIP-y kolektora. Artefakty #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r31-s25/WYNIKI.md'` i zlecić B-440 → B-441 → B-442 według kryteriów.
