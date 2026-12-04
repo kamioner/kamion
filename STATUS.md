@@ -2089,3 +2089,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt 24 kafli z włączoną wodą wykazał 130 osi w obrębie kafli. Fallback działa na 50 osiach, w tym 20 na całej długości wewnątrz kafla. Przybyło 22 035 m² wektorowego obrysu w 17 kaflach. Obejrzano cztery PNG kontrolne przed i po.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider --junitxml=artifacts/codex-b263-s25/pytest.xml tests/gis/test_water_b263.py tests/gis/test_water_0210.py tests/gis/test_water_0213.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b263-s25 · przekazanie
+
+- Zaliczone 101 testów, w tym 77 budżetowych. WYNIKI.md, CSV, log i JUnit, obejrzane PNG przed/po i kamera pilota znajdują się w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b263-s25/`. Unity i przebudowy kafli odłożono do odbioru po #12.
+- Następny krok lidera po #12. `git log --first-parent --oneline 18edbd96a..codex-b263-s25`. Po integracji odświeżyć 17 kafli z WYNIKI.md i porównać ujęcia High/clear oraz High/overcast.

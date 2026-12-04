@@ -2,6 +2,7 @@
 
 import csv
 import json
+import math
 import subprocess
 import sys
 import types
@@ -124,6 +125,18 @@ def pilot():
     for phase, plan in (("przed", old), ("po", new)):
         draw_plan(OUT / f"{rid}-{phase}.png", f"{rid}: {phase}, BDOT10k / OSM", bounds, plan, [axis],
                   added if phase == "po" else None)
+    camera_source = water.sources_path(rid).with_name("control_cameras.json")
+    cameras = json.loads(camera_source.read_text(encoding="utf-8"))
+    reference = next(c for c in cameras["cameras"] if c["id"] == "ortho_tile")
+    origin_e, origin_n = REGIONS[rid].origin
+    e = round((xmin + xmax) / 2 - origin_e, 3)
+    n = round((ymin + ymax) / 2 - origin_n, 3)
+    fov = 50.0  # same field of view as existing dk65-03 top-water cameras
+    camera_z = reference["height"] + (bounds[3] - bounds[1]) / (2 * math.tan(math.radians(fov / 2)))
+    cameras["cameras"].append({"id": "b263_fallback", "type": "persp", "fov_deg": fov,
+                               "pos": [e, n, round(camera_z, 3)], "look_at": [e, n + 0.1, reference["height"]],
+                               "note": "B-263, viewport for the measured BDOT fallback on dk65-03"})
+    (OUT / "b263-kamery.json").write_text(json.dumps(cameras, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def inventory():
