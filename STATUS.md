@@ -2387,3 +2387,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po poprawce. `pwsh -NoProfile -File artifacts/codex-b379-s25/proba.ps1`
 - Krok 2. Sąsiedzi są czytani z pełnego CSV, brak oznaczono jako `n/a`, puste okno jako `n=0`. Sonda 0/0/1 → 0/0/0, tools/perf 70/70 wraz z czterema przypadkami regresyjnymi.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 3. Bramki GIS 77/77. Obejrzano PNG przed/po (565 × 292 px) z wynikami CLI. B-379 odebrane offline, zero kafli do odświeżenia. Raport i dowody w `artifacts/codex-b379-s25/`.
+- Następny krok dla lidera po publikacji #12. `git diff 0f936a396..codex-b379-s25`, potem `git merge --no-ff codex-b379-s25`.
