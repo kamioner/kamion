@@ -2681,3 +2681,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano walidację `--current-db` przed odczytem WAV oraz testy regresji CLI dla granic i błędnych wartości. Użyto zakresu `GAIN_RANGE_DB` zgodnego z ADR 0313.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'` i cztery bramki GIS przez `wgpy.cmd`.
+
+- Odbiór offline zaliczony. Audio 275/275 i GIS 77/77. Na tym samym WAV liczba opublikowanych planów spadła z 9 do 3, a +99 dB zmieniło werdykt z 0 na 2. Obejrzano trzy PNG. Unity, odświeżanie kafli i importy: 0.
+- Raport i dowody skopiowano do katalogu zlecenia. Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b436-s25/WYNIKI.md' -Encoding utf8`.
