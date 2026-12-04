@@ -2634,3 +2634,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony: 81 testów zaliczonych (4 narzędziowe, 77 GIS). Opublikowano WYNIKI.md z PNG, JSON i logami. Zweryfikowano sumy 10 kopii i cele 12 odsyłaczy. Odbiór High clear/overcast po publikacji #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b428-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-backlog-r28-s25 — nowe luki offline
+- Przeczytano reguły, ADR 0080/0266/0291/0355, raport rundy 27 oraz wpisy BACKLOG i HANDOVER. Baza `2827ab14d` zawiera B-428–B-430. Porównano rundy 10–27 i przeszukano 717 dostępnych WYNIKI.md pod kątem kandydatów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r28-s25/proby.py` po przygotowaniu wejść.
+
+- Odtworzono trzy luki bez Unity. Zestawienie D3D uznaje `INVALID` z 0 klatek za kompletną stronę A/B. Brak `route-b` zmienia medianę RGB asfaltu ze 110/110/110 na 80/80/80 bez nazwania braku. Cichy WAV daje pozorny klik 0 ms zamiast 2,75 ms. Każdy wariant zwraca kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Obejrzano 5 PNG, w tym archiwum High clear i overcast z B-395 oraz wykresy po podmianie stuku. Foreground pytest przez wgpy.cmd: 77 GIS i 41 narzędziowych zaliczonych.
+- Następny krok: `Get-Content 'artifacts/codex-backlog-r28-s25/WYNIKI.md' -Encoding utf8`, zweryfikować odsyłacze i skopiować dowody do centralnych artifacts.
+
+- Opublikowano WYNIKI.md z B-431–B-433, TOP-20 oraz proponowanym wierszem ODBIOR-12. Sprawdzono sumy 15 kopii i cele odsyłaczy w raporcie. Odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r28-s25/WYNIKI.md' -Encoding utf8`.
