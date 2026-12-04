@@ -2104,3 +2104,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - WYNIKI.md zawiera B-274–B-293 i TOP-20. Testy ukończone: GIS 77/77, PC 92/92, nawigacja 147/147, fizyka 360/360. Blender potwierdził luki B-290–B-292. Zweryfikowano kopię 17 plików dowodowych; SHA-256 WYNIKI.md: 5b6427d92a58f2949ffabf37798c1607eb529aa2fccadc77b0856fe71d33709b.
 - Następny krok dla lidera po #12. git log --first-parent --oneline 7cd23052c..codex-backlog-r13-s25 i przegląd tabel w artifacts/codex-backlog-r13-s25/WYNIKI.md. Kafle do odświeżenia: brak.
+
+## codex-b278-s25
+
+- Krok 1. Raport rundy 13, HANDOVER i kod potwierdzają otwarte B-278. `ScenarioRunner.Run` używa liczby próbek do liczenia średniej, a `--bench` i tabela CPU `--robustness` mają własne pomiary.
+- Następny krok: `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~Run_StepMeanMatchesTelemetry` po przygotowaniu regresji na bazowym kodzie.
