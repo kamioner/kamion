@@ -2012,3 +2012,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b247-s25
 - Krok 1. Sprawdzono B-247, raporty i HANDOVER. Obie metryki nadal wybierają pierwsze hamowanie całego śladu. B-074 jest scenariuszem regresji.
 - Następny krok `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-b247-s25/before/runner`
+- Krok 2. Baza runnera 161/161 przebiegów, 999 kontroli PASS. Nowy test odtworzył błąd w 9 z 11 przypadków, w tym wybór drugiego manewru i ucięte okno.
+- Następny krok `code tools/physics-runner/Sim/Metrics.cs`
