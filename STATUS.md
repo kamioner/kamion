@@ -2684,3 +2684,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline zakończony. Cztery bramki GIS: 77 zaliczonych. G3: 86 zaliczonych, 6 pominiętych przez warunek POSIX. Obejrzano PNG przed/po i archiwalne High clear/overcast. Arkusze CLI przed/po mają identyczny SHA-256.
 - Opublikowano WYNIKI.md z wierszem ODBIOR-12. Wystąpienie konfliktu w archiwum #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b434-s25/WYNIKI.md'`.
+
+### codex-backlog-r30-s25 — przegląd zakresu
+- Baza 52223e38d zawiera już scalenia B-434–B-436. Przejrzano reguły, HANDOVER, BACKLOG i raporty rund 10–29. Wytypowano trzy przypadki do odtworzenia w różnych narzędziach offline.
+- Następny krok: `New-Item -ItemType Directory -Force artifacts/codex-backlog-r30-s25` i przygotowanie sond na odczyt PNG, relację bufora GLB z BIN i stałą skalę GPU A/B.
+
+- Sondy zakończone. Visual QA zaliczył ucięty PNG (2/2, kod 0), preflight zaakceptował bufor 40 B w BIN 36 B, a raport GPU zachował istotność dla trzech par z różną skalą. Dowody w `artifacts/codex-backlog-r30-s25/`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i obejrzenie PNG.
+
+- Weryfikacja offline: 77 testów GIS, 71 testów preflightu i GPU A/B, 20 prób wrappera Visual QA. Obejrzano cztery PNG, w tym obie archiwalne plansze High. Unity nie uruchamiano.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r30-s25/WYNIKI.md` po zapisaniu raportu, następnie publikacja i sprawdzenie hashy.
+
+- Opublikowano WYNIKI.md z B-437–B-439, TOP-20, wierszem ODBIOR-12 i dowodami. Kopie i odsyłacze zweryfikowano. Odbiór artefaktów #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r30-s25/WYNIKI.md'`.
