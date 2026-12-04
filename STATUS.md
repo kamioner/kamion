@@ -2387,3 +2387,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po poprawce. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests/test_runtime_sim.py')`
 - Krok 2. Pusty blok wraca przed interpolacją i zapisem stanu. Obie próby regresyjne przeszły, a maksymalny błąd amplitudy względem kontroli wynosi 0 w obu stanach.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`
+- Krok 3. Zaliczone 239 testów audio i 77 testów budżetowych GIS. Obejrzano oba wykresy PNG i zweryfikowano kopię raportu oraz dowodów w głównym katalogu artefaktów. B-391 odebrane offline, bez kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12. `git diff 0f936a396..codex-b391-s25`
