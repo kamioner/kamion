@@ -351,6 +351,7 @@ if ($Steps -contains 'Measure') {
 
             Wait-QuietMachine
             $env:KAMION_FAR_RING = $null
+            $attemptId = [guid]::NewGuid().ToString('N')
             if (Test-Path -LiteralPath $runOut) {
                 $existing = Get-Item -LiteralPath $runOut -Force
                 if (-not $existing.PSIsContainer -or
@@ -359,11 +360,12 @@ if ($Steps -contains 'Measure') {
                     ((Get-Item -LiteralPath $RunsDir).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
                     throw "Unexpected run directory: $runOut"
                 }
-                Remove-Item -LiteralPath $existing.FullName -Recurse -Force
+                $archiveDir = Join-Path $OutDir 'previous-attempts'
+                New-Item -ItemType Directory -Force $archiveDir | Out-Null
+                Move-Item -LiteralPath $existing.FullName -Destination (Join-Path $archiveDir "$($j.id)-$attemptId")
             }
-            New-Item -ItemType Directory -Force $runOut | Out-Null
 
-            $stdoutLog = Join-Path $runOut 'pc-metrics.stdout.txt'
+            $stdoutLog = Join-Path $RunsDir "$($j.id)-$attemptId.stdout.txt"
             & pwsh @pcmArgs *> $stdoutLog
             $rc = $LASTEXITCODE
             $env:KAMION_FAR_RING = $null

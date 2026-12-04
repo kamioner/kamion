@@ -12,6 +12,7 @@
 .NOTES
   Output: artifacts/pc/<machine>/<ts>/ (pc-report.md / .json; exit code of the parser: 0 in budget, 1 over budget, 2 invalid).
   -NoParse returns 0 when the player exits successfully and writes run.json, or 2 for a player error, timeout or missing run.json.
+  Use a new or empty -OutDir for each attempt. A reservation file remains even after an interrupted start.
   This script only takes the path to an already built .exe - building is scripts/build-windows.ps1 (ADR 0261), whose output
   is artifacts/win/kamion-<version>-<sha>[-low][-regions][-dev]/Kamion.exe. The region must be in that build (-Regions).
   Do not pass the DesktopAutoShot arguments (-shot / -quit_t) here: the recorder quits the player itself after
@@ -55,8 +56,8 @@ param(
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/env.ps1"
 
-$exePath = (Resolve-Path $Exe).Path
-if (-not (Test-Path $exePath -PathType Leaf)) { throw "player not found: $Exe" }
+$exePath = (Resolve-Path -LiteralPath $Exe).Path
+if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) { throw "player not found: $Exe" }
 $procName = [IO.Path]::GetFileNameWithoutExtension($exePath)
 if (Get-Process -Name $procName -ErrorAction SilentlyContinue) {
     throw "$procName is already running - close it first (one player per measurement)"
@@ -65,9 +66,7 @@ if (Get-Process -Name $procName -ErrorAction SilentlyContinue) {
 $ts = Get-Timestamp
 $machine = ($env:COMPUTERNAME -replace '[^A-Za-z0-9_-]', '_')
 if (-not $OutDir) { $OutDir = Join-Path $ArtifactsDir "pc/$machine/$ts" }
-New-Item -ItemType Directory -Force $OutDir | Out-Null
-$OutDir = (Resolve-Path $OutDir).Path
-Write-Host "== pc-metrics -> $OutDir"
+$OutDir = [IO.Path]::TrimEndingDirectorySeparator($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutDir))
 
 # --- launch arguments ----------------------------------------------------------------------------------------------
 . "$PSScriptRoot/pc-metrics-run.ps1"
@@ -88,13 +87,26 @@ $nvsmi = $null
 if (-not $NoNvidiaSmi) { $nvsmi = Get-Command nvidia-smi -ErrorAction SilentlyContinue }
 # Quote arguments with spaces (Start-Process joins the array with spaces).
 $argLine = ($argv | ForEach-Object { if ($_ -match '\s') { '"' + $_ + '"' } else { $_ } }) -join ' '
+$outDirConflict = "Measurement output '$OutDir' is already occupied; use a fresh -OutDir."
+if (Test-Path -LiteralPath $OutDir -PathType Leaf) { throw $outDirConflict }
+[IO.Directory]::CreateDirectory($OutDir) | Out-Null
+if (Get-ChildItem -LiteralPath $OutDir -Force | Select-Object -First 1) { throw $outDirConflict }
+# CreateNew also rejects a concurrent wrapper that observed the same empty directory.
+$reservation = Join-Path $OutDir '.pc-metrics-run'
+try {
+    [IO.File]::Open($reservation, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write).Dispose()
+} catch [IO.IOException] {
+    if (Test-Path -LiteralPath $reservation) { throw $outDirConflict }
+    throw
+}
+Write-Host "== pc-metrics -> $OutDir"
 Write-Host "start: $exePath $argLine"
 $p = Start-Process -FilePath $exePath -ArgumentList $argLine -PassThru
 $null = $p.Handle  # Retain ExitCode even when the player ends before the first sample.
 $probe = $null
 if (-not $NoSysload) {
-    $probe = Start-Process pwsh -ArgumentList @('-NoProfile', '-File', (Join-Path $PSScriptRoot 'sysload-sampler.ps1'),
-        '-GamePid', "$($p.Id)", '-OutDir', $OutDir) -PassThru -WindowStyle Hidden
+    $probe = Start-Process pwsh -ArgumentList @('-NoProfile', '-File', ('"{0}"' -f (Join-Path $PSScriptRoot 'sysload-sampler.ps1')),
+        '-GamePid', "$($p.Id)", '-OutDir', ('"{0}"' -f $OutDir)) -PassThru -WindowStyle Hidden
 }
 $t0 = Get-Date
 $meta.processSampleOriginUtc = $t0.ToUniversalTime().ToString('o', [Globalization.CultureInfo]::InvariantCulture)
@@ -135,16 +147,16 @@ while (-not $p.HasExited) {
 $p.WaitForExit()
 if ($probe) { $null = $probe.WaitForExit(15000) }
 $playerExit = if ($timedOut) { -1 } else { $p.ExitCode }
-$rows | Set-Content (Join-Path $OutDir 'process.csv') -Encoding utf8NoBOM
+$rows | Set-Content -LiteralPath (Join-Path $OutDir 'process.csv') -Encoding utf8NoBOM
 $meta.playerExitCode = $playerExit
 $meta.playerTimedOut = $timedOut
 $meta.wallSeconds = [Math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
 $meta.processSamples = $rows.Count - 1
-$meta | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $OutDir 'pc-metrics-meta.json') -Encoding utf8NoBOM
+$meta | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $OutDir 'pc-metrics-meta.json') -Encoding utf8NoBOM
 Write-Host "player exit $playerExit after $($meta.wallSeconds) s; process samples $($meta.processSamples)"
 
 foreach ($f in 'run.json', 'frames.csv', 'memory.csv') {
-    if (-not (Test-Path (Join-Path $OutDir $f))) { Write-Warning "missing $f (player exit $playerExit) - see Player.log" }
+    if (-not (Test-Path -LiteralPath (Join-Path $OutDir $f))) { Write-Warning "missing $f (player exit $playerExit) - see Player.log" }
 }
 if ($timedOut) {
     Write-Warning 'player: wrapper timeout'
@@ -153,7 +165,7 @@ if ($timedOut) {
 } elseif ($playerExit -ne 0) {
     Write-Warning "player: process failed (playerExitCode=$playerExit) - see Player.log"
 }
-if (-not (Test-Path (Join-Path $OutDir 'run.json'))) { exit 2 }
+if (-not (Test-Path -LiteralPath (Join-Path $OutDir 'run.json') -PathType Leaf)) { exit 2 }
 if ($NoParse) {
     if ($timedOut -or $playerExit -ne 0) { exit 2 }
     exit 0
@@ -166,7 +178,7 @@ if ($Class) { $pargs += @('--class', $Class) }
 if ($AllowContextMismatch) { $pargs += '--allow-context-mismatch' }
 & uv @pargs
 $code = $LASTEXITCODE
-if (Test-Path (Join-Path $OutDir 'sysload.csv')) {
+if (Test-Path -LiteralPath (Join-Path $OutDir 'sysload.csv')) {
     # ADR 0333: slow frames split into clean / contended seconds (informational, does not change the exit code).
     & uv run --no-project python (Join-Path $RepoRoot 'tools/pcperf/pacing_attribution.py') $OutDir --json (Join-Path $OutDir 'pacing.json')
 }

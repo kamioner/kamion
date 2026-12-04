@@ -2169,3 +2169,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Atomowy zapis po zaplanowaniu wszystkich tras i wspólna odmowa obsługi pustej listy tras.
 - Następny krok: git merge --no-ff --no-commit codex-b285-s25.
+
+## codex-tools-merge-s25 · codex-b285-s25
+
+- Rezerwacja świeżego katalogu zachowuje metadane sceny i warunki błędu procesu w trybie NoParse.
+- Następny krok: git merge --no-ff --no-commit codex-b286-s25.
