@@ -2297,3 +2297,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b348-s25 — rozpoznanie
 - Baza `1586800e2`. Raport rundy 16 opisuje usterkę, wcześniejszy audyt katalogu dotyczył kompletności. Aktualne `main` eksportera nadal zapisuje mimo nieznanego celu aliasu lub zestawu.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py` z próbą regresji na kopii katalogu.
+
+- Regresja przed poprawką: 4 oczekiwane niepowodzenia i 81 zaliczonych testów. Eksporter zapisywał mimo obcego aliasu, obcego elementu zestawu, braku zestawu bazowego oraz błędnego aliasu przy rejestracji etapu.
+- Następny krok: rozdzielić błędy od odświeżenia w `scripts/export-region-catalog.py`, następnie `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b348-s25/proba-katalogu.py`.
