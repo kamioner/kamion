@@ -2373,3 +2373,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `pick` wybiera według mtime spośród pasujących zwykłych plików o rozmiarze większym od 0; stderr podaje nazwę i powód pominięcia. Pakiet `tests/gate3`: 44 PASS, 6 SKIP.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Weryfikacja offline: próby `test_gate3_meta.py` 12 PASS + 8 FAIL przed, 20 PASS po. Budżety GIS 77 PASS. Obejrzano dwa PNG z odtworzenia CLI (880 × 350 px).
+- Następny krok: `git diff --check 47792427b^..HEAD`, zapisać `WYNIKI.md` i skopiować dowody do wspólnych artefaktów zadania.
