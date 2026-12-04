@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-286 w rundzie 13 (TOP-20, pozycja 15) nadal występuje w analizatorze. W HANDOVER i raportach brak wcześniejszego wdrożenia. Źródło okna serii D83 to PC-BUDGET-2026-11-16.md §2, z zapisem 51/66 flag w archiwalnym summary.csv.
 - Następny krok. `git diff -- tools/pcperf/sweep/analyze.py docs/reports/data/pc-budget-s23/` po dodaniu wejścia z oknami i dowodem źródłowym.
+
+## codex-b286-s25 · implementacja i testy
+
+- Analizator serii odczytuje okna z pełnymi datami i dowodem źródłowym, daje jawny brak danych i odrzuca błędny opis. Dodano opis D83 oraz testy regresji CLI.
+- Pytest PC i cztery bramki GIS: 174/174. Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b286-s25/proba-offline.py`.

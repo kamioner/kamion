@@ -47,3 +47,20 @@ w `pc-machines.json` albo stare `referenceMachines` w budżecie; dziś obie list
 RTX 5070 dla klas min/zalecany przy zgodnej konfiguracji: 1920×1080 pełny ekran, tier Low/High, limit 30/60 FPS, VSync 0),
 `informational` (wszystko inne; powód w `measurement.reasons`). `gate_eligible` = PASS i (`reference` albo `emulation`).
 Raport emulacji ma adnotację „EMULACJA (D76) — nie zastępuje pomiaru na sprzęcie klasy X przed obietnicą wymagań”.
+
+## Zakłócenia w serii pomiarów
+
+`sweep/analyze.py` odczytuje opis zakłóceń z `contention.json` w katalogu serii. Opcja `--contention-file` wskazuje
+plik spoza tego katalogu, np. przy analizie archiwum D83 z listopada 2026.
+
+```powershell
+uv run --no-project --with numpy python tools/pcperf/sweep/analyze.py <katalog-serii> --contention-file docs/reports/data/pc-budget-s23/contention.json
+```
+
+Plik zawiera obiekt z listą `windows`. Każde okno ma `start` i `end` w formacie `YYYY-MM-DDTHH:MM:SS` oraz pole
+`source` ze wskazaniem dowodu dla tego okna w danej serii. Używaj lokalnego czasu maszyny pomiarowej, tego samego
+co `timestamp` w `pc-metrics-meta.json`. Klasyfikacja uwzględnia start przebiegu, wlicza lewą granicę przedziału
+i pomija prawą. Dane bez pliku opisu mają puste `contended` w CSV i `?` w tabeli. Przy dostępnym opisie `0` oznacza
+brak dopasowania do udokumentowanych okien, również przy jawnej pustej liście `windows`. Dla `1` kolumna
+`contention_sources` podaje źródła wszystkich dopasowanych okien. Błędny opis lub brak jawnie wskazanego pliku
+kończy analizę kodem 2 przed zapisem wyników.
