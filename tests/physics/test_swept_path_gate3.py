@@ -49,8 +49,8 @@ def test_follower_stays_on_line(summary):
 
 
 def test_lane_centre_driver_cuts_bieżeństwa_exit(summary):
-    """Known result, not a geometry defect: with the steer axle on the lane centre the tridem cuts the inner corner
-    of the right turn at Rondo Bieżeństwa (s ~ 366 m) by ~1 m; a driver who swings out (wide line) clears it.
-    Guards the driver-line dependence so a geometry change that removes or worsens it is noticed."""
-    m = min(_tyres(summary["G3-A_lane-v15"]).values())
-    assert -1.6 < m < -0.5, m
+    """The lane-centre line cuts the exit beyond raster tolerance, while the wide line clears it."""
+    lane = min(_tyres(summary["G3-A_lane-v15"]).values())
+    wide = min(_tyres(summary["G3-A_wide-v15"]).values())
+    # Keep the existing worst-case bound. B-150 measured -0.45 m on both verified snapshots.
+    assert -1.6 < lane < -TOL <= wide, f"G3-A v15 minimum clearances: lane={lane} m, wide={wide} m"

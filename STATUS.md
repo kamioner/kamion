@@ -2253,3 +2253,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - xUnit nav-runnera ma lokalną konfigurację JIT bez tieringu. Trzy pełne próby po zmianie po 187/187 bez ustawiania zmiennej środowiskowej. Wygenerowany Tests.runtimeconfig.json potwierdza ustawienie.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/physics/test_swept_path_gate3.py tests/physics/test_swept_snapshot.py
 
+
+- Próg G3-A odnosi się do tolerancji 0,15 m i toru szerokiego. Dwie zweryfikowane migawki B-150: 13/14 → 14/14 każda przy −0,45 m środkiem pasa i +0,50 m szeroko. Historyczny limit −1,60 m zachowany.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/pcperf/tests tests/dist tests/blender tools/perf/tests tests/refs tests/scripts/test_doctor_offline.py
+
