@@ -2389,3 +2389,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/refs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Zaliczone 139/139 testów, w tym 77/77 GIS. Obejrzano plansze PNG przed i po. Raport i sześć plików dowodowych sprawdzono po skopiowaniu do głównego katalogu artifacts/codex-b384-s25. Odbiór offline zaliczony, 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12. `git diff a12030427..codex-b384-s25`.
+
+## 2026-12-04 · codex-backlog-r19-s25
+- Krok 1. Potwierdzono czystą gałąź na bazie c930a33e3. Przeczytano reguły projektu, opis zlecenia i raport rundy 18. Zebrano propozycje rund 10–18 do kontroli duplikatów.
+- Następny krok: rg -n '^def |^function ' tools/pcperf tools/licenses scripts -g '*.py' -g '*.ps1'
