@@ -2399,3 +2399,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wyłączono współbieżny GC w konfiguracji hosta xUnit. CoreCLR #134724 opisuje zawyżanie licznika alokacji podczas GC w tle. Pierwsze samodzielne próby po 512 okien na .NET 8.0.34 dały wyłącznie 0 B przy obu ustawieniach, więc lokalna atrybucja wymaga dalszej próby.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-navflaky-s25/serie.ps1 -Phase po`.
+
+- Krok 4. Po zmianie 30/30 pełnych przebiegów po 187 testów. TRX potwierdza współbieżność z physics-runnerem we wszystkich przebiegach przed i po. Physics-runner 422/422 w obu fazach.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-navflaky-s25/proba-licznika.ps1` i cztery bramki budżetowe GIS przez wgpy.cmd.
