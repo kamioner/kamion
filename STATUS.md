@@ -2115,3 +2115,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `dotnet test tools/physics-runner -c Release`, pełny runner i cztery testy GIS przez `wgpy.cmd`.
 - Krok 4. Pełne bramki offline zielone: .NET 366/366, runner 166 scenariuszy / 1045 kontroli, GIS 77/77.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b278-s25/dowody.py` po przygotowaniu skryptu porównania CLI i PNG.
+- Krok 5. Tabela `summary.md` jest zgodna z osobnym przeliczeniem `step_us` w CSV dla wszystkich 6 przypadków CLI. Obejrzano obie plansze PNG. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `git diff f6acd79f1..codex-b278-s25` i `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~Run_StepMeanMatchesTelemetry`.
