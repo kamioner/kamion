@@ -2421,3 +2421,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Obejrzano dwie plansze 960×342. Na archiwalnych kadrach High clear i overcast kod 0 zmienił się na 1 przy 1/2 świeżych PNG. Raport i osiem plików dowodowych skopiowano ze sprawdzeniem SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git diff cbada7ece..codex-b396-s25`, potem przebieg Unity High clear/overcast z WYNIKI.md po zajęciu slotu heavy.
+
+## codex-backlog-r20-s25
+
+- Krok 1. Sprawdzono gałąź i bazę f610b78bc, zasady repozytorium, HANDOVER, backlog i indeks zgłoszeń rund 10–19. Baza zawiera scalenia B-396–B-402.
+- Następny krok. `rg --files scripts tools | rg 'build|release|qa|audit|valid'` i próby offline na wybranych narzędziach.
