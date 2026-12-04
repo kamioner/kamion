@@ -2008,3 +2008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
+
+## codex-b246-s25 · rozpoznanie
+
+- B-246 nadal otwarte. `Metrics.cs` ustala znak `rollback_m` z końca przebiegu. HANDOVER i raporty zawierają pomiary HSA, a obecna implementacja nadal zwraca zero dla monotonicznego staczania.
+- Następny krok. `dotnet run -c Release --project tools/physics-runner/Runner -- --only launch_6pct_uphill_comb --out artifacts/codex-b246-s25/przed`
