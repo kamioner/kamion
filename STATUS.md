@@ -2368,3 +2368,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-362: zapisano sześć wejść CSV i tabelę bazową. Sonda z rundy 17 daje 1,00 przy zerowym poślizgu kwalifikowanych kół. Solo bez obciążenia również daje 1,00.
 - Następny krok: `git diff -- tools/audio/tyre_slip_scan.py tools/audio/tests/test_tyre_slip_scan.py` po poprawce selekcji i dodaniu testu regresji.
+
+- B-362: maksimum naczepy i tyłu ciągnika liczone po filtrze kontaktu i Fz. Selekcja według `coupled`, a dla starszych CSV według nagłówka kół. Dodano dziewięć regresji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-m', 'pytest', '-q', 'tools/audio/tests', 'tests/audio')`.

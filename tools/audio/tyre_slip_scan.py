@@ -63,6 +63,7 @@ def scan(path: Path) -> dict:
     if not rows:
         return {}
     names = [k[:-len("_alpha_deg")] for k in rows[0] if k.endswith("_alpha_deg")]
+    has_trailer_wheels = any(nm.startswith("T_") for nm in names)
     n = len(rows)
     tail = rows[int(n * 0.6):]                      # steady state: last 40 %
     v = np.array([abs(float(r["v_fwd"])) for r in tail])
@@ -73,8 +74,8 @@ def scan(path: Path) -> dict:
     g1 = g_scrub = g_sq2 = 0.0
     for r in tail:
         vv = abs(float(r["v_fwd"]))
-        s_all = s_tr = 0.0
-        a_trl = 0.0
+        s_all = 0.0
+        a_trl = a_rear = 0.0
         for nm in names:
             if float(r.get(nm + "_contact", 1)) < 0.5 or float(r[nm + "_fz"]) <= 0:
                 continue
@@ -88,11 +89,12 @@ def scan(path: Path) -> dict:
             s_all = max(s_all, s)
             if grp == "trailer":
                 a_trl = max(a_trl, a)
-            else:
-                s_tr = max(s_tr, s)
+            elif nm.startswith("rear"):
+                a_rear = max(a_rear, a)
         g1 += squeal_gain_v1(s_all, vv)
-        # scrub: worst lateral slip of the trailer axles (tractor rear duals when solo) – mean over the tail
-        a_scrub = a_trl if a_trl > 0 else max(abs(float(r[nm + "_alpha_deg"])) for nm in names if nm.startswith("rear"))
+        # Older traces identify the combination by its trailer wheel columns.
+        coupled = float(r.get("coupled", has_trailer_wheels)) >= 0.5
+        a_scrub = a_trl if coupled else a_rear
         g_scrub += scrub_gain(a_scrub, vv)
         g_sq2 += squeal_gain_v2(s_all, vv)
     m = len(tail)
