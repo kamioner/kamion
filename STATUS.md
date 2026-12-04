@@ -2670,3 +2670,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pełny CLI G3 zwraca PASS także przy konflikcie SHA, przy 2/2 renderach i 2 unikalnych kadrach. Obejrzano 6 PNG. Pytest przez wgpy.cmd: 77 GIS i 43 narzędziowe zaliczone.
 - Następny krok: `Get-Content 'artifacts/codex-backlog-r29-s25/WYNIKI.md' -Encoding utf8` i publikacja zweryfikowanej kopii dowodów.
+
+- Opublikowano WYNIKI.md z B-434–B-436, TOP-20 oraz wierszem ODBIOR-12. Zweryfikowano SHA-256 40 kopii dowodów i cele 19 odsyłaczy. Odbiór świeżych kadrów i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r29-s25/WYNIKI.md' -Encoding utf8`.
