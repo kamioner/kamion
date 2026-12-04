@@ -2033,3 +2033,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeniesiono dwa zestawy po 20 wierszy z raportu rundy 11. Główna część backlogu ma 253 ID, po jednym od B-001 do B-253. Zachowano priorytety robocze i warunki odbioru z raportu.
 - Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tools/pcperf/tests tests/blender tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-docs-merge3-s25 · odbiór i przekazanie
+
+- Pytest przez wgpy.cmd: 270/270 (dystrybucja 92, PC perf 92, Blender 9, budżety GIS 77). HUD .NET 16/16, walidacja eksportu kabiny CHECK PASS, składnia pc-metrics.ps1 poprawna.
+- Zweryfikowano 233 → 253 unikalne ID oraz 40 wierszy rundy 11 względem raportu źródłowego. Obejrzano archiwalne PNG dla High clear i overcast oraz prób B-180. Kafle do odświeżenia: brak. Odbiór Unity i playera #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12. git log --first-parent --oneline e542311bc..codex-docs-merge3-s25. Procedury odbioru i dowody są w artifacts/codex-docs-merge3-s25/WYNIKI.md.
