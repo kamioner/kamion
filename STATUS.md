@@ -2576,3 +2576,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b423-s25 — metryki światła
 - Sprawdzono cel B-423 w rundzie 25, HANDOVER, raportach i ADR 0080. W bazie `9a04ec2fd` klucz `p.stem` nadal pozwala nadpisać wynik klatki w `frames`.
 - Następny krok: `git diff -- scripts/light-metrics.py tests/gis/test_light_metrics_b423.py` po dodaniu walidacji wejść i testów regresji.
+
+- `frames` waliduje wszystkie katalogi przed wypisaniem metryk. Kolizja `front.png` i `front.jpg` zwraca 1, a raport istniejący pozostaje identyczny. Rozdzielone nazwy dają 2 kadry i p50 43,92% w obu kolejnościach.
+- Testy regresji, audytu CLI i cztery bramki GIS: 103 zaliczone. Obejrzano cztery PNG. JSON dla 16 archiwalnych klatek High clear i overcast identyczny bajtowo z bazą.
+- Następny krok: `Get-Content 'artifacts/codex-b423-s25/proby.log' -Encoding utf8`, następnie zapisać WYNIKI.md i zweryfikować kopię dowodów.
