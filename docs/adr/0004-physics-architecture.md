@@ -116,3 +116,14 @@ Na podjeździe blisko ogranicznika obrotów AMT może pominąć jeden bieg z prz
 W danych TRAKT tłumienie pochylenia kabiny wynosi 0,9 (`WORKING_VALUE`, wcześniej 0,5). Pusty zestaw na płaskim osiągnął 3,62° przy pełnym pedale (limit 4,0°) i 3,69° przy 60% (limit 3,8°). Współczynnik 0,5 nadal obowiązuje w przechyle i ruchu pionowym.
 
 Limit ruszania 2 i robocze 4000 Nm pozostają w danych. Na +6% energia poślizgu do pierwszego stanu Drive wzrosła z 3,15 do 52,03 kJ dla pustego zestawu i z 193,21 do 219,74 kJ dla 40 t. Próba 3400 Nm na poprawionym sterowniku dała odpowiednio 53,10 i 214,32 kJ. Obie nastawy przeszły 65 kontroli w sześciu przebiegach, a próba 3400 Nm dała mieszany wynik energetyczny zależnie od masy i pedału. Odbiór jazdy Win64 pozostaje `UNVERIFIED`. Telemetria, obliczenia i raport są w `artifacts/codex-truck-merge-s25`.
+
+## Aneks 2026-12-04 · B-277
+
+Runner sprawdza pokrycie wszystkich wariantów scenariusza przy wczytywaniu JSON. Kontrola ograniczona do wariantu
+musi wskazywać wariant tego scenariusza, a każdy przebieg walidacyjny musi mieć co najmniej jedną kontrolę. Brak
+pokrycia lub pomyłka w nazwie kończą się błędem konfiguracji przed zapisaniem CSV.
+
+`diagnosticOnly` deklaruje przebieg do zebrania telemetrii z pustą listą kontroli. Raport zapisuje go ze statusem
+diagnostycznym poza licznikiem walidacji. Scenariusze swept-path używają tego trybu, a właściwą ocenę przejazdu
+wykonuje ich skrypt na wyeksportowanych danych. Scenariusze odsłuchu A/B z ADR 0232 używają tego trybu do zebrania
+telemetrii dla syntezy dźwięku. Szczegóły uruchomienia opisuje sekcja 1 [walidacji fizyki](../PHYSICS_VALIDATION.md).

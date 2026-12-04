@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 
 namespace PhysicsRunner.Sim
@@ -38,6 +39,8 @@ namespace PhysicsRunner.Sim
         public DriverSpec driver = new DriverSpec();
         public EventSpec[] events = Array.Empty<EventSpec>();
         public CheckSpec[] checks = Array.Empty<CheckSpec>();
+        /// <summary>Collect telemetry without validation. Requires an empty checks list.</summary>
+        public bool diagnosticOnly;
         /// <summary>Only for tests/physics/scenarios_expected_fail/: why this scenario is a known failure.</summary>
         public string expectedFailReason = "";
         /// <summary>Only for tests/physics/scenarios_expected_fail/: metrics that are expected to FAIL
@@ -52,10 +55,32 @@ namespace PhysicsRunner.Sim
             var s = JsonSerializer.Deserialize<Scenario>(File.ReadAllText(path), DefinitionSet.Json);
             if (s == null) throw new FormatException(path);
             if (s.schemaVersion != 1) throw new FormatException($"{path}: unsupported schemaVersion");
+            s.ValidateCheckCoverage(path);
             return s;
         }
 
-        /// <summary>Loads all scenarios and checks that expanded IDs can name distinct CSVs on Windows.</summary>
+        void ValidateCheckCoverage(string path)
+        {
+            string context = $"{path}: scenario '{id}'";
+            if (checks == null || checks.Any(check => check == null))
+                throw new FormatException($"{context}: checks must be an array of check objects.");
+            if (diagnosticOnly)
+            {
+                if (checks.Length != 0)
+                    throw new FormatException($"{context}: diagnosticOnly requires an empty checks list.");
+                return;
+            }
+
+            var runVariants = variants.Length == 0 ? new[] { combination } : variants;
+            foreach (var check in checks)
+                if (!string.IsNullOrEmpty(check.variant) && !runVariants.Contains(check.variant, StringComparer.Ordinal))
+                    throw new FormatException($"{context}: check '{check.metric}' targets unknown variant '{check.variant}'. Expected one of: {string.Join(", ", runVariants)}.");
+            foreach (var runVariant in runVariants)
+                if (!checks.Any(check => check.AppliesTo(runVariant)))
+                    throw new FormatException($"{context}: no checks apply to variant '{runVariant}'. Add a check or declare diagnosticOnly for telemetry.");
+        }
+
+        /// <summary>Loads scenarios, expands variants and checks that run IDs name distinct CSVs on Windows.</summary>
         public static List<Scenario> LoadAll(string dir)
         {
             var list = new List<Scenario>();
@@ -285,5 +310,7 @@ namespace PhysicsRunner.Sim
         public string source = "";
         /// <summary>SOURCED / DERIVED / WORKING_VALUE.</summary>
         public string status = "WORKING_VALUE";
+
+        internal bool AppliesTo(string runVariant) => string.IsNullOrEmpty(variant) || variant == runVariant;
     }
 }

@@ -2149,3 +2149,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja tożsamości CSV i duplikatów zwraca kod 2 przed utworzeniem wyjścia, z zachowaniem obsługi CLI.
 - Następny krok: git merge --no-ff --no-commit codex-b277-s25.
+
+## codex-tools-merge-s25 · codex-b277-s25
+
+- Pokrycie wariantów i tryb diagnosticOnly z zachowaną walidacją selekcji i ID oraz tabelą czasów B-280.
+- Następny krok: git merge --no-ff --no-commit codex-b279-s25.

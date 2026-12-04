@@ -17,8 +17,8 @@ namespace PhysicsRunner.Tests
         [InlineData("""{"id":"probe"}""", """{"id":"PROBE"}""", "PROBE", "1.json' (id)", "2.json' (id)")]
         public void LoadAll_ReportsBothSourcesOfACollision(string first, string second, string id, string firstSource, string secondSource)
         {
-            Write("1.json", first);
-            if (second != null) Write("2.json", second);
+            Write("1.json", Diagnostic(first));
+            if (second != null) Write("2.json", Diagnostic(second));
 
             var error = Assert.Throws<FormatException>(() => Scenario.LoadAll(directory.FullName));
             Assert.Contains($"'{id}'", error.Message);
@@ -29,12 +29,14 @@ namespace PhysicsRunner.Tests
         [Fact]
         public void LoadAll_PreservesDistinctIdsAndVariantOrder()
         {
-            Write("1.json", """{"id":"probe","variants":["solo","empty"]}""");
-            Write("2.json", """{"id":"other"}""");
+            Write("1.json", """{"id":"probe","diagnosticOnly":true,"variants":["solo","empty"]}""");
+            Write("2.json", """{"id":"other","diagnosticOnly":true}""");
 
             var scenarios = Scenario.LoadAll(directory.FullName);
             Assert.Equal(new[] { "probe@solo", "probe@empty", "other" }, scenarios.Select(scenario => scenario.id));
         }
+
+        private static string Diagnostic(string json) => json.Insert(1, "\"diagnosticOnly\":true,");
 
         private void Write(string name, string json) => File.WriteAllText(Path.Combine(directory.FullName, name), json);
 

@@ -50,7 +50,15 @@ namespace PhysicsRunner.Sim
         public bool NanDetected;
         public double NanT;
         public int CouplingEvents, UncouplingEvents, ShiftCount, RejectedShifts;
-        public bool Passed { get { foreach (var c in Checks) if (!c.Passed) return false; return true; } }
+        public bool Passed
+        {
+            get
+            {
+                if (Checks.Count == 0 || Scenario?.diagnosticOnly == true) return false;
+                foreach (var c in Checks) if (!c.Passed) return false;
+                return true;
+            }
+        }
         public double Metric(string name, double arg = 0, double from = 0, double to = 0) => Metrics.Compute(this, name, arg, from, to);
     }
 
@@ -432,7 +440,7 @@ namespace PhysicsRunner.Sim
             res.RejectedShifts = s.Tractor.Amt.RejectedShiftCount;
             foreach (var c in sc.checks)
             {
-                if (!string.IsNullOrEmpty(c.variant) && c.variant != sc.variant) continue;
+                if (!c.AppliesTo(string.IsNullOrEmpty(sc.variant) ? sc.combination : sc.variant)) continue;
                 double v = Metrics.Compute(res, c.metric, c.arg, c.from, c.to);
                 bool ok = !double.IsNaN(v) && (!c.min.HasValue || v >= c.min.Value) && (!c.max.HasValue || v <= c.max.Value);
                 res.Checks.Add(new CheckResult { Spec = c, Value = v, Passed = ok });

@@ -202,6 +202,12 @@ namespace PhysicsRunner
                 return 2;
             }
 
+            if (updateGolden && scenarios.Any(sc => sc.diagnosticOnly))
+            {
+                Console.Error.WriteLine("--update-golden cannot be used with diagnosticOnly scenarios.");
+                return 2;
+            }
+
             string commit = GitSha();
             outDir ??= Path.Combine(RepoPaths.ArtifactsDir, DateTime.Now.ToString("yyyyMMdd-HHmmss"));
             outDir = Path.GetFullPath(outDir, RepoPaths.Root);
@@ -219,13 +225,23 @@ namespace PhysicsRunner
             md.AppendLine("| scenario | metric | value | min | max | status | source |");
             md.AppendLine("|---|---|---|---|---|---|---|");
             var timings = new StringBuilder();
-            int failed = 0, run = 0, checks = 0;
+            int failed = 0, run = 0, checks = 0, diagnostics = 0, diagnosticFailures = 0;
             foreach (var sc in scenarios)
             {
                 var sw = Stopwatch.StartNew();
                 var r = ScenarioRunner.Run(sc, new RunOptions { CsvPath = Path.Combine(outDir, sc.id + ".csv"), Commit = commit },
                     LoadRunDefinitions());
                 sw.Stop();
+                if (sc.diagnosticOnly)
+                {
+                    diagnostics++;
+                    if (r.NanDetected) diagnosticFailures++;
+                    string status = r.NanDetected ? "DIAGNOSTIC FAILED (NaN detected)" : "DIAGNOSTIC (telemetry only)";
+                    Console.WriteLine($"[{status}] {sc.id}  ({sw.Elapsed.TotalSeconds:F1}s wall)");
+                    md.AppendLine($"| {sc.id} | — | — | — | — | {status} | — |");
+                    continue;
+                }
+
                 run++;
                 timings.AppendLine($"| {sc.id} | {r.StepsExecuted} | {r.MeanStepMicros:G10} |");
                 Console.WriteLine($"[{(r.Passed ? "PASS" : "FAIL")}] {sc.id}  ({sw.Elapsed.TotalSeconds:F1}s wall)");
@@ -250,7 +266,7 @@ namespace PhysicsRunner
             md.AppendLine("|---|---|---|");
             md.Append(timings);
 
-            if (only == null && multi && scenDir == RepoPaths.ScenariosDir && !maxLaunchGear.HasValue)
+            if (run > 0 && only == null && multi && scenDir == RepoPaths.ScenariosDir && !maxLaunchGear.HasValue)
             {
                 md.AppendLine();
                 md.AppendLine("## Multi-run checks");
@@ -273,9 +289,15 @@ namespace PhysicsRunner
                 md.AppendLine($"- cost: {b}");
             }
 
+            string summary = run == 0 ? "No scenario validation performed." :
+                failed == 0 ? $"ALL {run} SCENARIOS PASSED ({checks} checks)" : $"{failed} OF {run} SCENARIO(S) FAILED";
+            if (diagnostics > 0)
+                summary += Environment.NewLine + $"Diagnostic runs: {diagnostics} ({diagnosticFailures} failed).";
+
+            md.AppendLine().AppendLine(summary);
             File.WriteAllText(Path.Combine(outDir, "summary.md"), md.ToString());
-            Console.WriteLine(failed == 0 ? $"ALL {run} SCENARIOS PASSED ({checks} checks)" : $"{failed} OF {run} SCENARIO(S) FAILED");
-            return failed == 0 ? 0 : 1;
+            Console.WriteLine(summary);
+            return failed == 0 && diagnosticFailures == 0 ? 0 : 1;
         }
 
         /// <summary>Mean / p99 cost of one fixed step (models + constraint + integration), full 40 t combination, Release.</summary>

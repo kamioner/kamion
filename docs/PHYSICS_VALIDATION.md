@@ -29,6 +29,13 @@ Invalid CLI syntax exits with code 2 and a diagnostic on stderr before running a
 Contact sweeps accept finite decimal values with a dot. Frequencies must be positive and damping ratios can be zero.
 Run `pwsh tests/scripts/test-physics-runner-cli.ps1` for the CLI regression checks.
 
+Checks without a variant apply to every run. A restricted check must name an exact variant from the scenario's
+`variants` list (or its `combination` for a single run). Every validation run needs at least one applicable check.
+Invalid coverage returns exit 2 before the runner writes telemetry or a summary. For telemetry-only runs,
+set `"diagnosticOnly": true` with an empty `checks` array. The runner writes the CSV and records the run as
+`DIAGNOSTIC` in the console and summary. A diagnostic-only batch exits 0 on successful collection, with no validation
+pass. A detected NaN fails the diagnostic run. A selection containing diagnostics cannot use `--update-golden`.
+
 ## 2. Architecture (ADR 0004, extended)
 
 ```
