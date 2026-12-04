@@ -48,6 +48,14 @@ opaque texture) i wyłączenia impostorów oraz części HLOD lasu **na cały pr
    `rq_ab`, raport podaje też B − A z kolumny `ab` (bez klatek 0,75 s po przełączeniu). Raport ostrzega o zmianie skali renderu
    w trakcie przebiegu (adaptacyjna skala, ADR 0046) i o braku próbek GPU.
 
+### Krotność przebiegów w bloku (B-371)
+
+Dla danego odcinka i wariantu blok wnosi najwyżej jedną parę. Wymaga jednego ważnego przebiegu bazy, jednego ważnego przebiegu
+wariantu i GPU p50 po obu stronach. Bez identyfikatora bloku kluczem pozostaje numer powtórzenia. Duplikat po stronie bazy
+wyklucza pary całego bloku na danym odcinku. Duplikat wariantu wyklucza parę tego wariantu. Nazwy ważnych duplikatów trafiają do
+`REPORT.md` oraz do pola JSON `duplicate_blocks` w `summary.csv`. Odrzucenia nadal widać w `results.csv` i w osobnej sekcji raportu.
+Ważne przebiegi nadal wchodzą do statystyk opisowych, w tym do rozrzutu bazy. Próg istotności pozostaje zgodny z punktem 5.
+
 ## Oczekiwany zysk per wariant (ŻADNA liczba nie jest pomiarem tej rundy)
 Δ GPU p50 w ms, ujemna = zysk. „0106” = `docs/adr/0106-perf-low-a16-r1.md`, tabela „Rozkład GPU klatki”: A16 Low, G3-B, **bez limitu
 FPS**, okna `rq_ab`, treść sprzed s11 — przy limicie 30 FPS i dzisiejszej treści wartości mogą być wyraźnie mniejsze (R8 REVIEW P1-1).

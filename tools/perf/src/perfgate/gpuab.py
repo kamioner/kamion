@@ -322,6 +322,7 @@ class SummaryRow:
     ab_delta_gpu_p50: float | None = None
     estimate: str = ""
     role: str = ""
+    duplicate_blocks: dict[str, list[str]] = field(default_factory=dict)
 
 
 def _med(vals):
@@ -333,18 +334,22 @@ def summarise(runs: list[RunResult], catalog: dict | None = None, baseline: str 
     baseline = baseline or (catalog or {}).get("baseline") or "baseline"
     by_id = {v["id"]: v for v in (catalog or {}).get("variants", [])}
     groups: dict[tuple[str, str], list[RunResult]] = {}
-    order: list[tuple[str, str]] = []
+    valid_blocks: dict[tuple[str, str], dict[str, list[RunResult]]] = {}
     for r in runs:
         key = (r.variant, r.segment)
-        if key not in groups:
-            groups[key] = []
-            order.append(key)
-        groups[key].append(r)
+        groups.setdefault(key, []).append(r)
+        if r.valid:
+            valid_blocks.setdefault(key, {}).setdefault(r.block or str(r.repeat), []).append(r)
     out: list[SummaryRow] = []
-    for variant, segment in order:
-        all_runs = groups[(variant, segment)]
+    for (variant, segment), all_runs in groups.items():
         ok = [r for r in all_runs if r.valid]
         row = SummaryRow(variant=variant, segment=segment, runs=len(ok), rejected=len(all_runs) - len(ok))
+        blocks = valid_blocks.get((variant, segment), {})
+        row.duplicate_blocks = {
+            block: sorted(r.name for r in members)
+            for block, members in sorted(blocks.items())
+            if len(members) > 1
+        }
         cat = by_id.get(variant)
         if cat:
             row.estimate, row.role = format_estimate(cat), cat.get("role", "")
@@ -371,12 +376,16 @@ def summarise(runs: list[RunResult], catalog: dict | None = None, baseline: str 
         if base_ok:
             b50 = [r.gpu_p50_ms for r in base_ok]
             row.baseline_spread_gpu_p50 = round(max(b50) - min(b50), 3)
-        if variant != baseline and ok and base_ok:
-            base_by_block = {r.block: r for r in base_ok}
+        if variant != baseline:
+            base_blocks = valid_blocks.get((baseline, segment), {})
             d50, d95 = [], []
-            for r in ok:
-                b = base_by_block.get(r.block)
-                if b is None or r.gpu_p50_ms is None:
+            for block in blocks.keys() & base_blocks.keys():
+                if len(blocks[block]) != 1 or len(base_blocks[block]) != 1:
+                    row.significant = "ZA MAŁO PAR"
+                    continue
+                r, = blocks[block]
+                b, = base_blocks[block]
+                if r.gpu_p50_ms is None or b.gpu_p50_ms is None:
                     continue
                 d50.append(r.gpu_p50_ms - b.gpu_p50_ms)
                 if r.gpu_p95_ms is not None and b.gpu_p95_ms is not None:
@@ -435,6 +444,7 @@ def write_summary_csv(rows: list[SummaryRow], path: Path) -> None:
         w.writerow(cols)
         for r in rows:
             d = asdict(r)
+            d["duplicate_blocks"] = json.dumps(r.duplicate_blocks, ensure_ascii=False) if r.duplicate_blocks else ""
             w.writerow([_cell(d[c]) for c in cols])
 
 
@@ -486,6 +496,18 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
             )
         spread = next((x.baseline_spread_gpu_p50 for x in rows if x.segment == seg and x.baseline_spread_gpu_p50 is not None), None)
         lines += ["", f"Rozrzut bazy (GPU p50, max − min): {_md(spread)} ms.", ""]
+    duplicates = [
+        f"- `{r.variant}` ({r.segment}), blok `{block}`: " + ", ".join(f"`{name}`" for name in names)
+        for r in sorted(rows, key=lambda row: (row.segment, row.variant))
+        for block, names in r.duplicate_blocks.items()
+    ]
+    if duplicates:
+        lines += [
+            "## Bloki z duplikatami", "",
+            "Para wymaga jednego ważnego przebiegu bazy i jednego ważnego przebiegu wariantu w tym samym bloku.",
+            "Wymienione przebiegi pozostają w statystykach opisowych i nie tworzą par dla wskazanej grupy.", "",
+            *duplicates, "",
+        ]
     ab = [r for r in rows if r.ab_delta_gpu_p50 is not None]
     if ab:
         lines += ["## Okna przeplatane `rq_ab` (B − A w jednym przebiegu, GPU p50)", "", "| wariant | odcinek | Δ GPU p50 |", "|---|---|---|"]
