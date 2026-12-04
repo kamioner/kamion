@@ -1,0 +1,70 @@
+import csv
+import sys
+
+import pytest
+
+from tools.telemetry import plot_input_feel
+
+
+def write_trace(directory, case, value=0):
+    directory.mkdir(exist_ok=True)
+    with (directory / f"{case}.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["t", "target_m", *(key for key, _ in plot_input_feel.PANELS)])
+        writer.writerow([0, 0, *[value] * len(plot_input_feel.PANELS)])
+
+
+def run_plot(monkeypatch, dirs, cases, out):
+    monkeypatch.setattr(sys, "argv", ["plot_input_feel.py", *map(str, dirs),
+                                     "--cases", cases, "--out", str(out)])
+    plot_input_feel.main()
+
+
+def test_missing_comparison_traces_block_the_entire_batch(tmp_path, monkeypatch, capsys):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    write_trace(before, "complete")
+    write_trace(after, "complete")
+    write_trace(before, "missing_after")
+    write_trace(after, "missing_before")
+
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, [before, after], "complete,missing_after,missing_before", out)
+
+    assert result.value.code == 2
+    error = capsys.readouterr().err
+    assert f"missing_after (po): {after / 'missing_after.csv'}" in error
+    assert f"missing_before (przed): {before / 'missing_before.csv'}" in error
+    assert not list(out.glob("*.png"))
+
+
+def test_missing_single_trace_does_not_produce_an_empty_plot(tmp_path, monkeypatch, capsys):
+    single, out = tmp_path / "single", tmp_path / "out"
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, [single], "missing", out)
+
+    assert result.value.code == 2
+    assert "missing (pojedynczy)" in capsys.readouterr().err
+    assert not list(out.glob("*.png"))
+
+
+@pytest.mark.parametrize("comparison", [False, True])
+def test_complete_traces_publish_the_expected_series(tmp_path, monkeypatch, comparison):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    write_trace(before, "case")
+    write_trace(after, "case", value=1)
+    dirs = [before, after] if comparison else [after]
+    savefig = plot_input_feel.plt.Figure.savefig
+    observed = []
+
+    def inspect_plot(fig, *args, **kwargs):
+        ax = fig.axes[0]
+        legend = ax.get_legend()
+        observed.append(([line.get_ydata()[0] for line in ax.lines],
+                         [label.get_text() for label in legend.get_texts()] if legend else []))
+        return savefig(fig, *args, **kwargs)
+
+    monkeypatch.setattr(plot_input_feel.plt.Figure, "savefig", inspect_plot)
+    run_plot(monkeypatch, dirs, "case", out)
+
+    assert (out / "case.png").is_file()
+    assert observed == ([([0, 1], ["przed", "po"])] if comparison else [([1], [])])
