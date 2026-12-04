@@ -2393,3 +2393,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-navflaky-s25
 - Krok 1. Baza a6a73784d zawiera 106d2a1bc (JIT bez tieringu w hoście xUnit). Wcześniejszy raport potwierdza 3 × 187/187, a późniejszy log lidera 08:20 pokazuje 186/187 bez nazwy niezaliczonego testu. Przeczytano ADR 0157 i 0168.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-navflaky-s25/serie.ps1 -Phase przed`.
+
+- Krok 2. Baza z wyłączonym tieringiem dała 28/30 pełnych przebiegów. Próba 05: Tykocin_ComposeAndTileSwitchKeepCurrentRoundaboutUntilExit, 2552 B. Próba 21: Reroute_AtJunctionNode_StartsOnTheEdgeAlongTheHeading, 1304 B. Obie porażki na asercji 0 B.
+- Następny krok. `dotnet run -c Release --project artifacts/codex-navflaky-s25/proba-licznika/Probe.csproj -p:ConcurrentGarbageCollection=true`, potem próba z `-p:ConcurrentGarbageCollection=false`.
