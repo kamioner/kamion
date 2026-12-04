@@ -2426,3 +2426,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź i bazę f610b78bc, zasady repozytorium, HANDOVER, backlog i indeks zgłoszeń rund 10–19. Baza zawiera scalenia B-396–B-402.
 - Następny krok. `rg --files scripts tools | rg 'build|release|qa|audit|valid'` i próby offline na wybranych narzędziach.
+
+- Krok 2. Próby Python odtworzyły skróconą tablicę ograniczeń, fałszywy PASS macierzy obrazów G3 i nadpisanie kolumny RAM w odczycie CSV. Zapisano log i dwie plansze z archiwalnych PNG.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-backlog-r20-s25/proba-mux.ps1`, potem cztery bramki budżetowe GIS przez wgpy.cmd.
