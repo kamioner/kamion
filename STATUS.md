@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0266, HANDOVER i raporty potwierdzają zakres B-284. Na bazie 95d0da7d5 parser zwrócił PASS i zaliczenie bramki dla wszystkich sześciu wariantów identycznego śladu, w tym kodów 3, −1 oraz timeoutu.
 - Następny krok. Po zmianie wrappera i parsera uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests`.
+
+## codex-b284-s25 · implementacja
+
+- Parser sprawdza metadane procesu, a wrapper zapisuje flagę timeoutu i stosuje kod 2 także w trybie -NoParse. Archiwa bez metadanych zachowują analizę budżetu; zaliczenie wymaga potwierdzonego kodu 0.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz próba wrappera na atrapach.

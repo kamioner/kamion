@@ -35,7 +35,7 @@ Argumenty playera (czyta `PcMetricsOptions.Parse`): `-metrics <dir>` (wymagany),
 | `memory.csv` | gra, co 0,5 s | `t_s,allocated_mb,reserved_mb,mono_used_mb,mono_heap_mb,gfx_driver_mb,gc_count` (`gfx_driver_mb` -1 poza buildem development) |
 | `run.json` | gra | `format: kamion/pc-metrics/1`, `system` (SystemInfo), `display` (rozdzielczość, VSync, limit, tier), `options`, `recording` (klatki, utrata fokusu, GC), `loads[]` (czas ładowania sceny: od klatki, która zleciła LoadScene, albo od `MarkRegionLoadStart()`, do końca pierwszej klatki nowej sceny), `inGame` (percentyle do kontroli krzyżowej) |
 | `screen.png` | gra | zrzut ekranu na końcu okna (`ScreenCapture`, `-metricsScreenshot 0` wyłącza; zamknięcie playera 5 klatek później) |
-| `Player.log`, `pc-metrics-meta.json` | skrypt | log playera (`-logFile`), ścieżka i SHA256 .exe, argumenty, kod wyjścia playera, git sha |
+| `Player.log`, `pc-metrics-meta.json` | skrypt | log playera (`-logFile`), ścieżka i SHA256 .exe, argumenty, `playerExitCode`, `playerTimedOut` (limit wrappera), git sha |
 | `process.csv` | `pc-metrics.ps1` co 1 s | `t_s,working_set_mb,private_mb,gpu_dedicated_mb,gpu_shared_mb,gpu_temp_c,gpu_util_pct` (VRAM z licznika Windows „GPU Process Memory”; temp./obciążenie tylko z `nvidia-smi`, inaczej puste) |
 
 Nieznane kolumny → błąd (exit 2), bez cichego pomijania. Kody wyjścia parsera: 0 PASS/INCOMPLETE/NO_BUDGET, 1 FAIL, 2 INVALID.
@@ -45,5 +45,12 @@ inny niż `duration`, warunki inne niż w klasie (rozdzielczość / tier / limit
 Rodzaj pomiaru (`measurement_kind`, ADR 0266 „Uzupełnienie s23 (D76)”): `reference` (prawdziwy sprzęt klasy — `reference`
 w `pc-machines.json` albo stare `referenceMachines` w budżecie; dziś obie listy puste), `emulation` (maszyna deweloperska
 RTX 5070 dla klas min/zalecany przy zgodnej konfiguracji: 1920×1080 pełny ekran, tier Low/High, limit 30/60 FPS, VSync 0),
-`informational` (wszystko inne; powód w `measurement.reasons`). `gate_eligible` = PASS i (`reference` albo `emulation`).
+`informational` (wszystko inne; powód w `measurement.reasons`). `gate_eligible` wymaga PASS, kodu procesu 0 oraz
+rodzaju `reference` lub `emulation`.
 Raport emulacji ma adnotację „EMULACJA (D76) — nie zastępuje pomiaru na sprzęcie klasy X przed obietnicą wymagań”.
+
+Kod procesu różny od zera lub timeout wrappera daje `INVALID` i exit 2. Historyczne metadane z kodem −1 bez
+`playerTimedOut` oznaczają timeout wrappera. Archiwum bez pliku metadanych zachowuje werdykt budżetu i ma
+`gate_eligible=false` z adnotacją o braku potwierdzenia zakończenia procesu. Wadliwe metadane dają błąd formatu
+i exit 2. Tryb `-NoParse` zapisuje metadane i zwraca 0 przy kodzie procesu 0 i obecnym `run.json`. Błąd procesu,
+timeout lub brak `run.json` daje exit 2.

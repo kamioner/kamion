@@ -7,10 +7,11 @@ Wejście (katalog z `scripts/pc-metrics.ps1` albo sam `-metrics <dir>` playera):
   memory.csv   — `t_s,allocated_mb,reserved_mb,mono_used_mb,mono_heap_mb,gfx_driver_mb,gc_count` (opcjonalny)
   process.csv  — `t_s,working_set_mb,private_mb,gpu_dedicated_mb,gpu_shared_mb,gpu_temp_c,gpu_util_pct`
                  (opcjonalny, z liczników Windows / nvidia-smi w pc-metrics.ps1; puste pole = brak danych)
+  pc-metrics-meta.json — wynik procesu z wrappera (opcjonalny dla diagnozy; wymagany do zaliczenia bramki)
 
 Wyjście: `<dir>/pc-report.json` i `<dir>/pc-report.md`; porównanie z budżetem klasy z `budgets/pc-budgets.json`.
 Rodzaj pomiaru (`measurement_kind`, D76): `reference` / `emulation` / `informational` wg `budgets/pc-machines.json`;
-`gate_eligible` = PASS i (reference albo emulation ze zgodną konfiguracją klasy).
+`gate_eligible` = PASS, potwierdzony kod procesu 0 i (reference albo emulation ze zgodną konfiguracją klasy).
 Kod wyjścia: 0 = w budżecie (PASS / INCOMPLETE bez FAIL), 1 = poza budżetem (FAIL), 2 = pomiar nieważny lub brak danych.
 
 Percentyle: nearest rank (rank = ceil(p·n), jak `FrameTimeStats`, `PcMetricsMath` i scripts/device-metrics.ps1).
@@ -28,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 RUN_FORMAT = "kamion/pc-metrics/1"
+PROCESS_META_NAME = "pc-metrics-meta.json"
 BUDGET_FORMAT = "kamion/pc-budgets/1"
 MACHINES_FORMAT = "kamion/pc-machines/1"
 FRAMES_HEADER = ["frame", "t_s", "frame_ms", "cpu_main_ms", "gpu_ms", "draw_calls", "batches", "setpass", "tris", "gc_count", "scene"]
@@ -115,9 +117,30 @@ class Run:
     frames: list[dict[str, float]]
     memory: list[dict[str, float | None]]
     process: list[dict[str, float | None]]
+    player_exit_code: int | None = None
+    player_timed_out: bool = False
+
+
+def load_player_exit(directory: Path) -> tuple[int | None, bool]:
+    path = directory / PROCESS_META_NAME
+    try:
+        meta = json.loads(path.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        return None, False
+    except ValueError as exc:
+        raise FormatError(f"{path.name}: {exc}") from exc
+    if not isinstance(meta, dict) or type(meta.get("playerExitCode")) is not int:
+        raise FormatError(f"{path.name}: playerExitCode musi być liczbą całkowitą")
+    code = meta["playerExitCode"]
+    # Starszy wrapper zapisywał timeout jako -1 bez osobnego pola.
+    timed_out = meta.get("playerTimedOut", code == -1)
+    if type(timed_out) is not bool:
+        raise FormatError(f"{path.name}: playerTimedOut musi być wartością logiczną")
+    return code, timed_out
 
 
 def load_run(directory: Path) -> Run:
+    player_exit_code, player_timed_out = load_player_exit(directory)
     run_path = directory / "run.json"
     if not run_path.exists():
         raise FileNotFoundError(f"brak {run_path}")
@@ -155,7 +178,7 @@ def load_run(directory: Path) -> Run:
     pp = directory / "process.csv"
     if pp.exists():
         process = [{k: _num(row[k]) for k in PROCESS_HEADER} for row in _read_csv(pp, PROCESS_HEADER)]
-    return Run(run, frames, memory, process)
+    return Run(run, frames, memory, process, player_exit_code, player_timed_out)
 
 
 def load_budget(path: Path) -> dict[str, Any]:
@@ -351,6 +374,13 @@ def coverage_reasons(r: Run, warmup_s: float) -> list[str]:
 def validity(r: Run, a: dict[str, Any], budget: dict[str, Any] | None) -> list[str]:
     """Powody, dla których pomiar jest nieważny (pusta lista = ważny)."""
     reasons = []
+    if r.player_timed_out:
+        reasons.append(f"timeout wrappera (limit czasu procesu playera; playerExitCode={r.player_exit_code})")
+    elif r.player_exit_code not in (0, None):
+        reason = f"proces playera zakończył się błędem (playerExitCode={r.player_exit_code})"
+        if r.player_exit_code == 3:
+            reason += " — timeout ładowania regionu"
+        reasons.append(reason)
     run = r.run
     if run.get("isEditor"):
         reasons.append("pomiar w edytorze (build jest prawdą — wymagany player Windows)")
@@ -507,6 +537,8 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
         "display": r.run.get("display"),
         "options": r.run.get("options"),
         "in_game": r.run.get("inGame"),
+        "player_process": {"exit_code": r.player_exit_code,
+                           "timed_out": r.player_timed_out if r.player_exit_code is not None else None},
         "metrics": {k: v for k, v in a.items() if not k.startswith("_")},
         "invalid_reasons": validity(r, a, budget),
         "cross_check": cross_check(r.run.get("inGame"), a.get("frame_ms")),
@@ -544,11 +576,13 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
     report["checks"] = checks
     report["verdict"] = verdict
     meas = classify_measurement(r.run, budget, machines, cls_name)
+    if r.player_exit_code is None:
+        meas["reasons"].append(f"brak {PROCESS_META_NAME} — kod zakończenia procesu playera niepotwierdzony")
     if verdict != "PASS" and meas["kind"] != "informational":
         meas["reasons"].append(f"werdykt {verdict} (bramkę zalicza tylko PASS)")
     report["measurement_kind"] = meas["kind"]
     report["measurement"] = meas
-    report["gate_eligible"] = verdict == "PASS" and meas["kind"] in ("reference", "emulation")
+    report["gate_eligible"] = verdict == "PASS" and r.player_exit_code == 0 and meas["kind"] in ("reference", "emulation")
     return report
 
 
@@ -597,6 +631,8 @@ def render_md(rep: dict[str, Any]) -> str:
             L.append(f"- Dlaczego nie zalicza: {reason}")
     for reason in rep["invalid_reasons"]:
         L.append(f"- POMIAR NIEWAŻNY: {reason}")
+    player_exit = (rep.get("player_process") or {}).get("exit_code")
+    L.append(f"Kod zakończenia procesu playera: {_f(player_exit) if player_exit is not None else 'niepotwierdzony'}.")
     for mm in (rep.get("class") or {}).get("context_mismatch", []):
         L.append(f"- Niezgodne warunki z klasą: {mm}")
     L.append("")

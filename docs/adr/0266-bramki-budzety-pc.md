@@ -172,3 +172,11 @@ skrót → menu wynoszą syntetycznie 2870 i 1730 ms, a wybór → jazda 1230 i 
 - Przy `endReason=duration` parser wymaga liczbowego `options.seconds` większego od rozgrzewki. Ostatnie `t_s` musi dojść do deklarowanego końca z tolerancją 0,0001 s wynikającą z zapisu F4. Raport MD podaje deklarowaną długość okna obok zmierzonej rozpiętości próbek po rozgrzewce.
 - Od końca rozgrzewki znikający lub powtarzający się numer klatki oznacza `INVALID`. Skok o dwa jest dopuszczalny przy zmianie sceny potwierdzonej w `loads[]` przez `firstFrameEnd_s` przeliczone względem `windowStartRealtime_s`. Recorder celowo opuszcza pierwszy Update nowej sceny.
 - Jeśli odstęp od poprzedniego `t_s` lub końca rozgrzewki, po odjęciu czasu zarejestrowanej klatki, przekracza 1 s (`WORKING_VALUE`), zapis również dostaje `INVALID` i kod 2. Czas zapisanej wolnej klatki dalej wchodzi do budżetu. Próg kompensuje możliwe różnice zegara Update i `frame_ms`. Pomiar progu w playerze jest `UNVERIFIED`.
+
+## Uzupełnienie s25 — zakończenie procesu playera (B-284)
+
+Wrapper zapisuje `playerExitCode` i `playerTimedOut` w `pc-metrics-meta.json`. Dowolny niezerowy kod procesu lub
+timeout wrappera unieważnia nawet kompletny ślad. Parser zapisuje powód w raporcie i zwraca 2. Historyczny kod −1
+bez jawnej flagi oznacza timeout wrappera. Archiwum bez pliku metadanych zachowuje diagnostykę budżetu, a bramka
+wymaga dodatkowo udokumentowanego kodu 0. Istniejący plik z wadliwymi metadanymi jest błędem formatu (exit 2).
+Wrapper w trybie `-NoParse` stosuje tę samą regułę procesu i wymaga `run.json`, jak przy tworzeniu raportu.
