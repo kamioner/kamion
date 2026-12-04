@@ -2028,3 +2028,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 358/358, runner 161/161 scenariuszy i 999/999 kontroli, budżety GIS 77/77. HSA +6% po zmianie: pusty 2,221 mm / 4,688 s, 40 t 2,387 mm / 5,058 s. Limit 50 mm (WORKING_VALUE) spełniony w obu przebiegach.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b246-s25/wykresy.py`
+
+## codex-b246-s25 · odbiór i przekazanie
+
+- PASS offline. Obejrzano PNG przed/po i porównano po 6000 wierszy telemetrii HSA dla pustego i 40 t. Raport, wykresy i logi skopiowano do wspólnego `artifacts/codex-b246-s25`. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git log --oneline 27b19e610..codex-b246-s25`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.CombinationLabTests.HillStart_6pct_40t_NoRollback`.
