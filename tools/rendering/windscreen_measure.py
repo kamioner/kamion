@@ -1,17 +1,26 @@
-"""ADR 0341 windscreen layer: before / after measurement of the cab control cameras (visual-qa PNGs, 2340 x 1080).
+"""Compare before/after visual-qa PNGs from the ADR 0341 cab control cameras.
 
 uv run --no-project --with numpy --with pillow python tools/rendering/windscreen_measure.py <before_dir> <after_dir> <out_dir>
-Each dir holds <Tier>-<lighting>/<camera>.png. Regions (fractions of the frame, cab-driver / cab-dash framing):
+Each dir holds <Tier>-<lighting>/<camera>.png. A pair must have identical
+dimensions, camera pose and framing. Supported frame aspects are exactly
+13:6 (e.g. 2340x1080) and 16:9 (e.g. 1920x1080 or 960x540), with height
+at least 10 px so the smallest region (10% of frame height) has samples.
+Regions use frame fractions. The 7 px high-pass window is in input pixels,
+so compare high-pass measurements within a single resolution.
   road  - the road seen through the lower windscreen (readability: high-pass contrast must survive),
   sky   - sky through the upper windscreen,
   pane  - the whole windscreen above the dash (added light statistics).
-Output: measure.txt (luma in sRGB %, linear added light), diff_<id>.jpg (|after - before| x8), pair_<id>.jpg (crops 1:1).
+Output: measure.txt (luma in sRGB %, linear added light), diff_<id>.jpg
+(|after - before| x8, aspect preserved), pair_<id>.jpg (native-pixel crops).
+Invalid input exits with status 2 before writing output files.
 """
-import os
-import sys
+import argparse
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
+REFERENCE_WIDTH, REFERENCE_HEIGHT = 2340, 1080
 
 REGIONS = {
     "cab-driver": {"road": (0.28, 0.43, 0.90, 0.72), "sky": (0.30, 0.05, 0.70, 0.40), "pane": (0.26, 0.0, 1.0, 0.74),
@@ -22,8 +31,8 @@ REGIONS = {
 
 
 def load(p):
-    a = np.asarray(Image.open(p).convert("RGB")).astype(np.float32) / 255.0
-    return a
+    with Image.open(p) as image:
+        return np.asarray(image.convert("RGB"), dtype=np.float32) / 255.0
 
 
 def lin(a):
@@ -46,36 +55,84 @@ def reg(img, f):
     return img[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
 
 
-def main():
-    bdir, adir, out = sys.argv[1:4]
-    os.makedirs(out, exist_ok=True)
-    lines = ["ADR 0341 windscreen layer - before vs after (luma sRGB %, added = linear after - before, x100)"]
-    for case in sorted(os.listdir(adir)):
-        for cam, R in REGIONS.items():
-            pa, pb = os.path.join(adir, case, cam + ".png"), os.path.join(bdir, case, cam + ".png")
-            if not (os.path.exists(pa) and os.path.exists(pb)):
+def png_size(path):
+    try:
+        with Image.open(path) as image:
+            if image.format != "PNG":
+                raise ValueError(f"{path}: expected a PNG image")
+            image.load()
+            return image.size
+    except (OSError, Image.DecompressionBombError) as error:
+        raise ValueError(f"{path}: cannot read PNG ({error})") from error
+
+
+def validated_pairs(before, after):
+    cases = {path.name for root in (before, after) for path in root.iterdir() if path.is_dir()}
+    pairs = []
+    for case in sorted(cases):
+        for cam in REGIONS:
+            pb, pa = (root / case / f"{cam}.png" for root in (before, after))
+            if not (pb.exists() or pa.exists()):
                 continue
-            a, b = load(pa), load(pb)
-            ya, yb = luma(a), luma(b)
-            la, lb = luma(lin(a)), luma(lin(b))
-            res = []
-            for name in ("road", "sky"):
-                ra, rb = reg(ya, R[name]), reg(yb, R[name])
-                hpa, hpb = ra - box(ra, 3), rb - box(rb, 3)
-                res.append(f"{name} mean {rb.mean() * 100:.1f}->{ra.mean() * 100:.1f} hp-sigma {hpb.std() * 100:.2f}->{hpa.std() * 100:.2f}"
-                           f" (x{hpa.std() / max(hpb.std(), 1e-6):.2f})")
-            d = reg(la, R["pane"]) - reg(lb, R["pane"])
-            res.append(f"pane added p50 {np.percentile(d, 50) * 100:.2f} p95 {np.percentile(d, 95) * 100:.2f} "
-                       f"p99 {np.percentile(d, 99) * 100:.2f} max {d.max() * 100:.2f}")
-            lines.append(f"{case:16s} {cam:10s} " + " | ".join(res))
-            tag = f"{case}_{cam}"
-            diff = np.clip(np.abs(a - b) * 8.0, 0, 1)
-            Image.fromarray((diff * 255).astype(np.uint8)).resize((960, 443)).save(os.path.join(out, f"diff_{tag}.jpg"), quality=88)
-            x0, y0, x1, y1 = R["crop"]
-            pair = np.concatenate([b[y0:y1, x0:x1], np.ones((y1 - y0, 6, 3), np.float32), a[y0:y1, x0:x1]], axis=1)
-            Image.fromarray((pair * 255).astype(np.uint8)).save(os.path.join(out, f"pair_{tag}.jpg"), quality=90)
+            for path in (pb, pa):
+                if not path.is_file():
+                    raise ValueError(f"{case}/{cam}: missing paired PNG: {path}")
+            bw, bh = png_size(pb)
+            aw, ah = png_size(pa)
+            if (bw, bh) != (aw, ah):
+                raise ValueError(f"{case}/{cam}: size mismatch (before {bw}x{bh}, after {aw}x{ah})")
+            if bw * 6 != bh * 13 and bw * 9 != bh * 16:
+                raise ValueError(f"{case}/{cam}: unsupported aspect ratio ({bw}x{bh}); expected 13:6 or 16:9")
+            if bh < 10:
+                raise ValueError(f"{case}/{cam}: image too small ({bw}x{bh}); expected height >= 10 px")
+            pairs.append((case, cam, pb, pa))
+    if not pairs:
+        raise ValueError(f"no cab-driver or cab-dash PNG pairs in {before} and {after}")
+    return pairs
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("before", type=Path)
+    parser.add_argument("after", type=Path)
+    parser.add_argument("out", type=Path)
+    args = parser.parse_args()
+    try:
+        pairs = validated_pairs(args.before, args.after)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    lines = ["ADR 0341 windscreen layer - before vs after (luma sRGB %, added = linear after - before, x100)"]
+    for case, cam, pb, pa in pairs:
+        regions = REGIONS[cam]
+        a, b = load(pa), load(pb)
+        height, width = a.shape[:2]
+        ya, yb = luma(a), luma(b)
+        la, lb = luma(lin(a)), luma(lin(b))
+        res = []
+        for name in ("road", "sky"):
+            ra, rb = reg(ya, regions[name]), reg(yb, regions[name])
+            hpa, hpb = ra - box(ra, 3), rb - box(rb, 3)
+            res.append(f"{name} mean {rb.mean() * 100:.1f}->{ra.mean() * 100:.1f} hp-sigma {hpb.std() * 100:.2f}->{hpa.std() * 100:.2f}"
+                       f" (x{hpa.std() / max(hpb.std(), 1e-6):.2f})")
+        d = reg(la, regions["pane"]) - reg(lb, regions["pane"])
+        res.append(f"pane added p50 {np.percentile(d, 50) * 100:.2f} p95 {np.percentile(d, 95) * 100:.2f} "
+                   f"p99 {np.percentile(d, 99) * 100:.2f} max {d.max() * 100:.2f}")
+        lines.append(f"{case:16s} {cam:10s} " + " | ".join(res))
+        tag = f"{case}_{cam}"
+        diff = np.clip(np.abs(a - b) * 8.0, 0, 1)
+        preview = Image.fromarray((diff * 255).astype(np.uint8))
+        preview.resize((960, round(960 * height / width))).save(args.out / f"diff_{tag}.jpg", quality=88)
+        x0, y0, x1, y1 = regions["crop"]
+        xs = slice(x0 * width // REFERENCE_WIDTH, x1 * width // REFERENCE_WIDTH)
+        ys = slice(y0 * height // REFERENCE_HEIGHT, y1 * height // REFERENCE_HEIGHT)
+        crop_before, crop_after = b[ys, xs], a[ys, xs]
+        separator = np.ones((crop_before.shape[0], 6, 3), np.float32)
+        pair = np.concatenate([crop_before, separator, crop_after], axis=1)
+        Image.fromarray((pair * 255).astype(np.uint8)).save(args.out / f"pair_{tag}.jpg", quality=90)
     txt = "\n".join(lines)
-    open(os.path.join(out, "measure.txt"), "w", encoding="utf-8").write(txt + "\n")
+    (args.out / "measure.txt").write_text(txt + "\n", encoding="utf-8")
     print(txt)
 
 

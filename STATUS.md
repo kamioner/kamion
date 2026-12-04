@@ -2365,3 +2365,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-359: sprawdzono HANDOVER, raport rundy 17 i archiwum ADR 0341/0344. Na bazie 67afc2883 para 960×540 kończy się kodem 1 po zapisie 1 obrazu różnicy, para 2340×1080 zapisuje pełny raport.
 - Następny krok: `git diff -- tools/rendering/windscreen_measure.py` po wprowadzeniu skalowania wycinków i walidacji całej serii.
+
+- B-359: wycinek skaluje współrzędne z 2340×1080, a seria jest sprawdzana przed utworzeniem wyników. Dodano kryteria wejścia do ADR 0341 i regresję dla obu kamer oraz błędnej późniejszej pary.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
