@@ -2225,3 +2225,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Rozpoznanie: w kodzie i raportach wcześniejszych zadań brak zabezpieczenia obu stron odczytu. `test_collect_logs.py` już pobiera bajty. ADR 0266 i 0271 sprawdzone.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist
+
+- Regresja przed poprawką: 2/2 prób odtwarza `UnicodeDecodeError` na bajcie 0xBD (CP852 na wejściu skryptu i surowy bajt potomka w obu strumieniach).
+- Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist/test_pc_metrics_outdir.py -k missing_player_output
