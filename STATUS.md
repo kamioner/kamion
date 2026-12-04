@@ -2842,3 +2842,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zweryfikowano eksport nazwy kamery w kodzie i użyto g3b_eye_s1482 dla nowych PNG. Polecenia PowerShell w WYNIKI.md przechodzą parsowanie, a kopia raportu ponownie przeszła kontrolę sum i odsyłaczy.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r35-s25/WYNIKI.md'`.
+
+### codex-b452-s25
+- Sprawdzono instrukcje, ADR 0273, HANDOVER i raporty. Na d5545df92 odtworzono lukę B-452. Z tym samym logiem i pamięcią pominięcie CSV dało 0, przy 12 przekroczeniach również 0, przy 13 przekroczeniach 1.
+- Następny krok po wdrożeniu pełnego trybu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py`.
