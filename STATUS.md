@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Parser zachowuje poprawne 0%, raportuje brak odczytu CPU i zachowuje atrybucję po sygnale P8. Próba po poprawce daje 1 czystą, 2 zakłócone i 5 bez próbki. Pakiet PC i cztery moduły GIS: 152 passed.
 - Następny krok. Invoke-Item artifacts/codex-b252-s25/po.png
+
+## codex-b252-s25 · przekazanie
+
+- Odbiór offline zaliczony. Obejrzano PNG przed i po. Raport, CSV, JSON i log testów w artifacts/codex-b252-s25. Kontrola playera po publikacji #12. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12. git merge --no-ff codex-b252-s25
