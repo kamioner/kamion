@@ -2018,3 +2018,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 4. Testy oznakowania, cztery bramki budżetowe GIS i testy B-009: 110 PASS, 88,61 s.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b240-s25/audyt.py`
+- Krok 5. Audyt: 81 grafów, 6 ograniczonych krawędzi w 5 kaflach, 3 → 0 słupków za wjazdem. Obejrzano porównania PNG i archiwalny High clear/overcast z Tykocina. Raport i lista 9 chunków w `artifacts/codex-b240-s25/WYNIKI.md`.
+- Następny krok lidera po publikacji #12: `git diff 27b19e610..codex-b240-s25`, następnie odbiór i odświeżenie kafli według raportu.
