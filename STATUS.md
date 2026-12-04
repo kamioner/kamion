@@ -2213,10 +2213,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 ## codex-b296-s25 · próba przed zmianą
 
-- 10 Hz i 2 Hz: poprawne ślady oraz wszystkie 16 kopii z mutacjami albo kontrolą granicy tolerancji dały po 17/17 PASS. Log: `artifacts/codex-b296-s25/przed.txt`.
+- 10 Hz i 2 Hz: cztery poprawne próby i wszystkie 16 mutacji z błędną osią czasu dały po 17/17 PASS. Log: `artifacts/codex-b296-s25/przed.txt`.
 - Następny krok po wdrożeniu kontroli `t`: dotnet run -c Release --project artifacts/codex-b296-s25/probe.
 
 ## codex-b296-s25 · walidacja osi czasu
 
 - `Golden.Compare` sprawdza `t` w obu CSV, a `Golden.Write` w źródle 100 Hz. Wszystkie 9 dotychczasowych wzorców i 2 nowe przypadki regresji przeszły. Po zmianie 16/16 prób z błędną osią odrzucono, 4/4 poprawne przeszły. Obejrzano PNG przed i po.
 - Następny krok: dotnet test tools/physics-runner/PhysicsRunner.sln -c Release.
+
+## codex-b296-s25 · przekazanie
+
+- .NET 398/398 i bramki budżetowe GIS 77/77. Zapis przyjął 2/2 poprawne źródła i odrzucił 2/2 wadliwe bez zmiany bajtów wzorca. Raport i PNG w `artifacts/codex-b296-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: git log --oneline 027bf9722..codex-b296-s25.
