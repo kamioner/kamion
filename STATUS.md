@@ -2367,3 +2367,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0002/0065/0066 oraz raport rundy 17 sprawdzone. Regresja CLI odtworzona offline: aktywne 4/101/103 dają listę Commons 4/88 i 2 wpisy dla punktu 4. Dowody w `artifacts/codex-b373-s25/`.
 - Następny krok: `code tools/refs/summarize.py` i ponowić test przez `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/refs`.
+
+- Raport źródeł i rozbicie na punkty korzystają z `coverage_row`. CLI pobiera mianownik z aktywnej listy. Zestaw `tests/refs` plus cztery bramki budżetowe GIS: 129/129.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b373-s25/plansze.py` i sprawdzić PNG oraz raport przekazania.

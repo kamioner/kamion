@@ -2,6 +2,7 @@ r"""Summary of all open reference manifests: images per source, licences, author
 
   uv run --project tools/refs python tools/refs/summarize.py [--md]  # --md prints the per-source Markdown rows
 Writes artifacts/refs/open_sources_coverage.json (shot nr -> {source: count}) for the lead.
+Shot coverage follows PHOTO-LIST.md and counts each manifest image once per active shot.
 """
 from __future__ import annotations
 
@@ -23,12 +24,11 @@ def summarize(raw_root: Path = rc.RAW_ROOT):
     for s in SOURCES:
         ents = rc.load_manifest(raw_root / s / "manifest.jsonl")
         lic = Counter(e.get("license_key") for e in ents.values())
+        shot_counts = rc.coverage_row(pts, ents)
         out[s] = {"count": len(ents), "licenses": dict(lic), "authors": len({e.get("author") for e in ents.values()}),
-                  "shots_with_images": sorted({n for e in ents.values() for n in e.get("shots", []) if n < 100})}
-        for e in ents.values():
-            for n in e.get("shots", []):
-                if n in cov:
-                    cov[n][s] = cov[n].get(s, 0) + 1
+                  "shots_with_images": sorted(n for n, count in shot_counts.items() if count)}
+        for n in out[s]["shots_with_images"]:
+            cov[n][s] = shot_counts[n]
     return out, cov
 
 
@@ -38,7 +38,7 @@ def main(argv=None):
     ap.parse_args(argv)
     out, cov = summarize()
     for s, v in out.items():
-        print(f"{s}: {v['count']} items, licences {v['licenses']}, {v['authors']} authors, shots {len(v['shots_with_images'])}/55")
+        print(f"{s}: {v['count']} items, licences {v['licenses']}, {v['authors']} authors, shots {len(v['shots_with_images'])}/{len(cov)}")
     street = [s for s in ("kartaview", "panoramax", "commons")]
     none = [n for n, c in cov.items() if not any(c.get(s) for s in street)]
     print("shots without street-level/Commons image:", none)
