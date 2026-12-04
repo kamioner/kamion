@@ -2069,3 +2069,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b271-s25 · rozpoznanie
+
+- ADR 0237 §3 i bieżący kod nadal pomijają obniżenia na płycie lub przy trymie. W C i Dojlidach obniżenia są włączone, pasy dotykowe nie są włączone. W HANDOVER i raportach nie znaleziono inwentaryzacji B-271.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/crossing_access_b271.py artifacts/codex-b271-s25`
