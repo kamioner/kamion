@@ -261,13 +261,59 @@ def export_sections(out, region, states):
             im.save(out / f"{region}-{key}.png")
 
 
+def authored_snapshot(out, region):
+    """Supplement the OSM audit with painted_crossing overrides from the existing High export."""
+    import hashlib
+    from types import SimpleNamespace
+
+    from qa.route_obstacles import read_glb
+
+    rdir = pipeline.REGIONS / region
+    manifest = json.loads((rdir / "generated/world_manifest.json").read_text(encoding="utf-8"))
+    rows = []
+    for override in pipeline.load_overrides(region):
+        if override.get("kind") != "painted_crossing" or override.get("crossing", "P-10") != "P-10":
+            continue
+        line = np.asarray(override["line_en"])
+        center = line.mean(axis=0)
+        axis = line[1] - line[0]
+        half = np.linalg.norm(axis) / 2
+        ray = shapely.LineString([center - axis, center + axis]).buffer(REACH_M)
+        parts, files = [], {}
+        for ch in manifest["chunks"]:
+            b = ch["bounds_local_m"]
+            if not ray.intersects(shapely.box(b["e_min"], b["n_min"], b["e_max"], b["n_max"])):
+                continue
+            path = pipeline.REPO / ch["file"]
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            for layer, mat, vertices, faces in read_glb(path, nodes=("road", "bridge", "markings")):
+                parts.append(SimpleNamespace(layer=layer, mat=mat, V=vertices, T=faces, src=path.name))
+            if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise RuntimeError(f"Snapshot changed during read: {path}")
+            files[ch["file"]] = digest
+        normal = axis / (2 * half)
+        section = Sections(surfaces(parts)).cut(center, normal, half + REACH_M)
+        ink = Sections(("paint", p) for p in parts if p.layer == "markings" and p.mat == "marking_white")
+        within_line = [r for r in ink.cut(center, normal, half)
+                       if r[2] >= -half - EPS and r[4] <= half + EPS]
+        row = dict(id=override["id"], source_note=override["reason"], line_en=line.tolist(), chunks=files,
+                   section=section + within_line)
+        measure(row)
+        rows.append(row)
+    if rows:
+        (out / f"{region}-authored-snapshot.json").write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
+
+
 def main():
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    reuse = "--render-only" in sys.argv[2:]
-    for region in [r for r in sys.argv[2:] if r != "--render-only"] or REGIONS:
+    options = {r for r in sys.argv[2:] if r.startswith("--")}
+    for region in [r for r in sys.argv[2:] if r not in options] or REGIONS:
+        if "--authored-snapshot" in options:
+            authored_snapshot(out, region)
+            continue
         path = out / f"{region}.json"
-        measurements = json.loads(path.read_text(encoding="utf-8")) if reuse else build_region(region)
+        measurements = json.loads(path.read_text(encoding="utf-8")) if "--render-only" in options else build_region(region)
         export_sections(out, region, measurements)
         path.write_text(json.dumps(measurements, indent=1) + "\n", encoding="utf-8")
 
