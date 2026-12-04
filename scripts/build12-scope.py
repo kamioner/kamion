@@ -84,21 +84,42 @@ def check_route(path: Path) -> None:
             raise ValueError(f"maxspeed_kmh[{index}]: oczekiwano skończonej liczby lub null")
 
 
+def reject_json_constant(value: str) -> None:
+    raise ValueError(f"niedozwolona stała {value}")
+
+
 def check_glb_header(path: Path) -> None:
-    with path.open("rb") as stream:
+    # Odczyt ograniczony do nagłówków i JSON-u, bez buforowania kolejnej sekcji.
+    with path.open("rb", buffering=0) as stream:
         header = stream.read(GLB_HEADER.size)
         size = stream.seek(0, 2)
-    if not header:
-        raise ValueError("pusty plik")
-    if len(header) < GLB_HEADER.size:
-        raise ValueError("ucięty nagłówek GLB lub pierwszej sekcji")
-    magic, version, declared_size, json_size, kind = GLB_HEADER.unpack(header)
-    if magic != b"glTF" or version != 2:
-        raise ValueError("oczekiwano nagłówka GLB 2.0")
-    if declared_size != size:
-        raise ValueError(f"długość GLB z nagłówka: {declared_size} B, rozmiar pliku: {size} B")
-    if kind != b"JSON" or not json_size or json_size % 4 or json_size > size - GLB_HEADER.size:
-        raise ValueError("nieprawidłowa pierwsza sekcja JSON w GLB")
+        if not header:
+            raise ValueError("pusty plik")
+        if len(header) < GLB_HEADER.size:
+            raise ValueError("ucięty nagłówek GLB lub pierwszej sekcji")
+        magic, version, declared_size, json_size, kind = GLB_HEADER.unpack(header)
+        if magic != b"glTF" or version != 2:
+            raise ValueError("oczekiwano nagłówka GLB 2.0")
+        if declared_size != size:
+            raise ValueError(f"długość GLB z nagłówka: {declared_size} B, rozmiar pliku: {size} B")
+        if kind != b"JSON" or not json_size or json_size % 4 or json_size > size - GLB_HEADER.size:
+            raise ValueError("nieprawidłowa pierwsza sekcja JSON w GLB")
+        stream.seek(GLB_HEADER.size)
+        payload = stream.read(json_size)
+    if len(payload) != json_size:
+        raise ValueError("ucięta sekcja JSON w GLB")
+    try:
+        document = json.loads(payload.decode("utf-8"), parse_constant=reject_json_constant)
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"wadliwy UTF-8 w sekcji JSON GLB (bajt {exc.start})") from exc
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"wadliwy JSON w GLB (wiersz {exc.lineno}, kolumna {exc.colno})") from exc
+    except ValueError as exc:
+        raise ValueError(f"wadliwy JSON w GLB: {exc}") from exc
+    except RecursionError as exc:
+        raise ValueError("zbyt głęboko zagnieżdżony JSON w GLB") from exc
+    if not isinstance(document, dict):
+        raise ValueError("oczekiwano obiektu JSON w GLB")
 
 
 def reimport_errors(region_ids: list[str]) -> list[str]:
