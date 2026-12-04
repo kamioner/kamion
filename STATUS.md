@@ -2697,3 +2697,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-437–B-439, TOP-20, wierszem ODBIOR-12 i dowodami. Kopie i odsyłacze zweryfikowano. Odbiór artefaktów #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r30-s25/WYNIKI.md'`.
+
+### codex-b437-s25 — integralność PNG Visual QA
+- Przeczytano zasady, ADR 0051 i 0083, HANDOVER i raporty. B-437 jest otwarte. Wrapper z B-396 liczy świeże i niepuste pliki, a sonda rundy 30 wykazała akceptację obrazu uciętego do 33 B.
+- Następny krok: `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1 -Observe` po dodaniu prób dla uszkodzonego kadru.
