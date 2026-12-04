@@ -2226,3 +2226,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba zachowania wzorca używa dwóch istniejących wierszy i jednego nowego. Porównanie bajtów wykryje także zapis przed zgłoszeniem błędu.
 - Następny krok: dotnet test tools/physics-runner -c Release --filter 'FullyQualifiedName~Golden'
+
+## codex-b294-s25 · przekazanie
+
+- .NET 405/405, Golden po wzmocnieniu asercji 18/18, CLI 5/5 i GIS 77/77. Próba przed/po: 5 uszkodzonych wejść przepuszczanych → 5 odrzuconych, pełny ślad 17/17. Obejrzano oba PNG offline.
+- Raport i dowody skopiowano do wspólnego katalogu `artifacts/codex-b294-s25`. Kafle do odświeżenia: 0. Kontrola Unity opisana w raporcie.
+- Następny krok dla lidera po #12: git log --reverse --oneline 027bf9722..codex-b294-s25
