@@ -147,6 +147,7 @@ def test_log_bundle_staging(tmp_path, shell, fault):
         message = f"fixture-{fault}-failure".encode("ascii")
         assert message in result.stdout + result.stderr, (result.stdout, result.stderr)
         assert (result.returncode, len(stages), len(bundles)) == (1, 0, 0)
+        assert b"Nie uda" in result.stdout and message in result.stdout
     else:
         assert (result.returncode, len(stages), len(bundles)) == (0, 0, 1)
         with ZipFile(bundles[0]) as archive:

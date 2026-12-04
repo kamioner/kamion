@@ -2244,3 +2244,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja przed poprawką: PowerShell 5.1 i 7 zostawiają po 1 katalogu po błędzie kopiowania i anonimizacji (4/4 prób). Dwa przebiegi poprawne tworzą czytelny ZIP z zamaskowanymi nazwami.
 - Następny krok: objąć `try` od utworzenia katalogu do kompresji w `scripts/collect-logs.ps1`, następnie `git diff --check`.
+
+- Kolektor czyści katalog w `finally` po zbieraniu, anonimizacji i kompresji oraz wypisuje fazę i przyczynę błędu. Odbiór offline: 145/145 testów dystrybucji i 77/77 GIS. Próby B-326: 6/6 PASS, po 0 katalogów po każdej z 4 odmów, po 1 czytelnym ZIP-ie w obu poprawnych przebiegach.
+- Następny krok: `Get-Content artifacts/codex-b326-s25/pytest-po.xml` do zestawienia dowodów i przygotowania WYNIKI.md.
