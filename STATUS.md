@@ -2386,3 +2386,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono ADR 0152, raport M38, HANDOVER i raporty zadań. B-376 odtworzone na bazie `0f936a396`: różnica 98,99 pkt proc., CI od −14,14 do 13,16 pkt proc., werdykt `no-significant-difference`. Bazowe testy tools/perf 66/66.
 - Następny krok po wdrożeniu. Z `tools/perf`: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B ../../artifacts/codex-b376-s25/proba.py po`.
+- Krok 2. Wdrożono bootstrap blokowy wskaźników skoków. Próba B-376 daje CI 96,97–100,00 pkt proc. i werdykt `regression`. Zaliczone 72/72 testów tools/perf, w tym 6 nowych przypadków.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

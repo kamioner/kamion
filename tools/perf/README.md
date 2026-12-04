@@ -58,14 +58,28 @@ Nieznane kolumny w `frametimes.csv` → błąd z komunikatem (żadnych cichych p
 
 ## Porównanie przebiegów (`perfgate/compare.py`)
 
-Dla metryk: mean_fps, p50/p95/p99/max ms, gpu_p95, pacing_mad, over_1_5x_pct, janky_pct,
-alternation_pct. Metoda: **bootstrap na poziomie klatek** — `B` razy (domyślnie 20000,
-ziarno stałe = 20261113, wynik powtarzalny) losowanie ze zwracaniem próbek z A i z B,
-różnica `d = M(B) - M(A)`; 95 % przedział ufności = percentyle [2.5, 97.5] rozkładu `d`.
-Werdykt: dla metryk czasowych/procentowych `regression` gdy CI leży w całości > 0,
-`improvement` gdy < 0, inaczej `no-significant-difference` (dla FPS odwrotnie).
-**Założenia**: klatki w przebiegu i.i.d. — narusza to drift termiczny i autokorelacja,
-dlatego raport pokazuje też okna 10 s. „Brak regresji” = liczba (granica CI ≤ 0), nie wrażenie.
+Dla każdej metryki losujemy próbki ze zwracaniem niezależnie z A i B, domyślnie
+20000 razy ze stałym ziarnem 20261113. CI 95 % to percentyle [2.5, 97.5] różnic
+`M(B) - M(A)`. Dla metryk czasowych i procentowych `regression` oznacza CI w całości
+powyżej zera, `improvement` poniżej zera. Jeśli CI obejmuje zero, wynik to
+`no-significant-difference`. Dla FPS kierunki są odwrotne.
+
+**Skoki czasu klatki (`alternation_pct`, B-376).** Wartość metryki to średnia
+wskaźników 0/1 obliczonych dla rzeczywistych sąsiadów klatek. Bootstrap losuje
+ciągłe bloki tych wskaźników, zachowując ich lokalne skupienia i liczbę przejść
+w replice (ostatni blok jest w razie potrzeby skracany). Każdy wskaźnik ma
+tę samą szansę wylosowania dzięki zawijaniu indeksów na końcu szeregu.
+Wskaźniki powstają przed losowaniem, więc granice bloków nie tworzą nowych
+skoków. Długość bloku to sufit z pierwiastka sześciennego liczby przejść,
+z ograniczeniem od 2 do połowy szeregu w dół (`WORKING_VALUE`, heurystyka
+wzrastająca z długością przebiegu, pozostawiająca co najmniej dwa pełne bloki).
+Przy mniej niż czterech przejściach w którymkolwiek przebiegu wynik ma status
+`no-data` dla CI. Wartość punktowa jest dostępna od jednego przejścia.
+
+Dla pozostałych metryk bootstrap losuje pojedyncze klatki, przyjmując ich
+niezależność. Bootstrap blokowy modeluje zależność w obrębie bloku i zakłada
+w przybliżeniu stacjonarny przebieg. CI opisuje zmienność wewnątrz podanych
+śladów. Długie cykle i dryft termiczny sprawdzaj również w oknach 10 s.
 
 ## Wykrywanie pomiarów do odrzucenia (`perfgate/quality.py`, `perfgate check`)
 
