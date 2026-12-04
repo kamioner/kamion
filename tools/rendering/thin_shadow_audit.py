@@ -60,14 +60,21 @@ def accessor(js, bin0, idx):
     bv = js["bufferViews"][a["bufferView"]]
     comp = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}[a["componentType"]]
     n = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
-    off = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+    view_offset = bv.get("byteOffset", 0)
+    accessor_offset = a.get("byteOffset", 0)
     stride = bv.get("byteStride", 0)
-    item = np.dtype(comp).itemsize * n
+    component_size = np.dtype(comp).itemsize
+    item = component_size * n
     if stride and stride != item:
-        raw = np.frombuffer(bin0, dtype=np.uint8, count=stride * a["count"], offset=off).reshape(a["count"], stride)[:, :item]
-        arr = np.frombuffer(raw.tobytes(), dtype=comp)
+        if stride < item:
+            raise ValueError(f"Accessor {idx} byteStride is smaller than one element")
+        view_end = view_offset + bv.get("byteLength", len(bin0) - view_offset)
+        view = memoryview(bin0)[view_offset:view_end]
+        # A stride separates element starts. The last element needs only its own bytes.
+        arr = np.ndarray((a["count"], n), dtype=comp, buffer=view,
+                         offset=accessor_offset, strides=(stride, component_size))
     else:
-        arr = np.frombuffer(bin0, dtype=comp, count=n * a["count"], offset=off)
+        arr = np.frombuffer(bin0, dtype=comp, count=n * a["count"], offset=view_offset + accessor_offset)
     arr = arr.reshape(a["count"], n).astype(np.float64 if comp == "<f4" else np.int64)
     if a.get("normalized"):
         arr = arr / {"u1": 255.0, "<u2": 65535.0, "i1": 127.0, "<i2": 32767.0}[comp]
