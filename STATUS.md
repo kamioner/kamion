@@ -2064,3 +2064,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przegląd HTML pokazał, że komunikat o konflikcie deklarował dostępność arkuszy także przy blokadach atrybucji. Komunikat wskazuje teraz wstrzymanie trendu i dostępność zapisanych ocen D51.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py` i ponowna kontrola HTML przed/po.
+
+## codex-sbs-merge-s25 · przekazanie
+
+- Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
+- Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
