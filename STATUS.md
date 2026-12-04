@@ -2539,3 +2539,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r24-s25 — weryfikacja offline
 - Cztery bramki GIS 77/77, testy SBS i atrybucji PC 138/138. Obejrzano dwie plansze z prób oraz archiwalne ujęcia Visual QA High clear i overcast. Świeże ujęcia #12 pozostają UNVERIFIED.
 - Następny krok po zapisie raportu: `Get-Content artifacts/codex-backlog-r24-s25/WYNIKI.md -Encoding utf8`.
+
+### codex-backlog-r24-s25 — raport gotowy
+- `WYNIKI.md` zawiera B-417–B-419, kolejność i kryteria odbioru, propozycję do ODBIOR-12 oraz kontrolę po publikacji #12. Raport i dowody skopiowano do głównego katalogu artifacts, sprawdzono SHA-256 i odnośniki. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r24-s25/WYNIKI.md' -Encoding utf8`.
