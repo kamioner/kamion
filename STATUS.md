@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-296 jest otwarte. `Golden.Compare` pomija `t`, a raport rundy 14 i §6 `docs/PHYSICS_VALIDATION.md` określają odbiór dla 10 Hz i 2 Hz.
 - Następny krok: dotnet run -c Release --project artifacts/codex-b296-s25/probe.
+
+## codex-b296-s25 · próba przed zmianą
+
+- 10 Hz i 2 Hz: poprawne ślady oraz wszystkie 16 kopii z mutacjami albo kontrolą granicy tolerancji dały po 17/17 PASS. Log: `artifacts/codex-b296-s25/przed.txt`.
+- Następny krok po wdrożeniu kontroli `t`: dotnet run -c Release --project artifacts/codex-b296-s25/probe.
