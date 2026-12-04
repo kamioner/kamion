@@ -2794,3 +2794,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano diagnostykę wiersza CSV i osi, wykluczenie sąsiednich par, granice kontekstu kół i kod 1 dla raportu z wadliwą próbką. Testy telemetrii 13/13, w tym 6 wcześniejszych testów B-358.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline PASS. Ślad NaN: 4 → 2 ważne kroki, mediana NaN → 0,0250 m/s, pierwsze miejsce 0,040 m/s po zmianie, kod 0 → 1. Ślad kontrolny identyczny. Cztery bramki budżetowe GIS 77/77.
+- Obejrzano oba PNG, opublikowano WYNIKI.md i dowody. Zgodne 12/12 sum kopii i 12/12 odsyłaczy. High clear i overcast na #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b447-s25/WYNIKI.md'` i wykonać kontrolę na telemetrii z playera.
