@@ -2089,3 +2089,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Blokada bufora wymaga konkurencyjnego obrysu OSM pokrywającego dany odcinek osi. Same osie zachowują poprzednie zachowanie. Klasyfikator roślinności zachowuje wcześniejszy priorytet stawów BDOT. Testy celowane 8/8.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b262-s25/dowody.py` i zapis listy kafli w WYNIKI.md.
+
+## codex-b262-s25 · przekazanie po odbiorze offline
+
+- 99 testów zaliczonych, w tym 77 budżetowych. Wśród 9 migawek zmieniono geometrię `dk65-02` i `tykocin`. Na wspólnym szwie DK65 poziom 110,179 m przy 24 węzłach po obu stronach. Obejrzano PNG przed/po i archiwalną bazę High clear/overcast.
+- Dla lidera po publikacji #12. `git log --oneline 18edbd96a..codex-b262-s25`. Odświeżyć `dk65-02`, `tykocin` i objąć kontrolą szwu `dk65-03` według `artifacts/codex-b262-s25/WYNIKI.md`.
