@@ -44,6 +44,10 @@ from sources import MANIFEST_DIR, RAW_ROOT, REPO_ROOT, atomic_output, load_manif
 REGIONS_DIR = REPO_ROOT / "Data" / "Regions"
 DERIVED = RAW_ROOT / "derived"
 
+# Bump when changing ORTO alignment, merging, coverage checks or TIFF encoding.
+ORTHO_CACHE_VERSION = 1
+ORTHO_RESOLUTION_M = 0.25
+
 
 def sha_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
@@ -176,28 +180,37 @@ def build_ortho(region, raw_dir: Path, orto_id: str, audit_coverage: bool = Fals
     from rasterio.merge import merge
     files = manifest_files(orto_id)
     out = raw_dir / "ortho_0p25m.tif"
-    stamp = raw_dir / "ortho_0p25m.src"   # rebuild when the source manifest changes
-    src_sha = sha256_of(MANIFEST_DIR / f"{orto_id}.json")
-    stamp_value = src_sha + (":full-mask-v1" if audit_coverage else "")
+    stamp = raw_dir / "ortho_0p25m.src"
+    stamp_value = json.dumps({
+        "version": ORTHO_CACHE_VERSION,
+        "manifest_sha256": sha256_of(MANIFEST_DIR / f"{orto_id}.json"),
+        "bbox": [float(coord) for coord in region.bbox],
+        "resolution_m": ORTHO_RESOLUTION_M,
+        "audit_coverage": audit_coverage,
+    }, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("ascii")
     srcs = [rasterio.open(p) for p in sorted(files)]
     crs = {str(s.crs) for s in srcs}
     res = {s.res for s in srcs}
     vrts = []
     try:
-        if not out.exists() or not stamp.exists() or stamp.read_text() != stamp_value:
+        if not out.exists() or not stamp.exists() or stamp.read_bytes() != stamp_value:
             aligned = _as_epsg2180(srcs, vrts)
             if audit_coverage:
-                missing, total = ortho_mask_coverage(aligned, region.bbox)
+                missing, total = ortho_mask_coverage(aligned, region.bbox, resolution=ORTHO_RESOLUTION_M)
                 if missing:
                     raise ValueError(f"{region.id}: ORTO mask leaves {missing}/{total} pixels uncovered")
-            mosaic, transform = merge(aligned, bounds=region.bbox, res=0.25, nodata=0)
+            mosaic, transform = merge(aligned, bounds=region.bbox, res=ORTHO_RESOLUTION_M, nodata=0)
             prof = {"driver": "GTiff", "height": mosaic.shape[1], "width": mosaic.shape[2], "count": 3,
                     "dtype": mosaic.dtype, "crs": aligned[0].crs, "transform": transform, "tiled": True,
                     "blockxsize": 512, "blockysize": 512, "compress": "JPEG", "photometric": "YCBCR",
                     "jpeg_quality": 90}
-            with atomic_output(out) as tmp, rasterio.open(tmp, "w", **prof) as dst:
-                dst.write(mosaic[:3])
-            stamp.write_text(stamp_value)
+            with atomic_output(out) as tmp:
+                with rasterio.open(tmp, "w", **prof) as dst:
+                    dst.write(mosaic[:3])
+                # If publishing is interrupted, the next run must rebuild.
+                stamp.unlink(missing_ok=True)
+            with atomic_output(stamp) as tmp:
+                tmp.write_bytes(stamp_value)
         with rasterio.open(out) as o:
             shape, bounds = (o.width, o.height), list(o.bounds)
     finally:
@@ -205,7 +218,7 @@ def build_ortho(region, raw_dir: Path, orto_id: str, audit_coverage: bool = Fals
             s.close()
     return {"source_manifest": orto_id, "source_crs": sorted(crs), "source_res_m": sorted(res),
             "file": f"Data/raw/derived/{region.id}/{out.name}", "size_px": list(shape), "bounds": bounds,
-            "res_m": 0.25, "sha256": sha256_of(out), "in_git": False,
+            "res_m": ORTHO_RESOLUTION_M, "sha256": sha256_of(out), "in_git": False,
             **({"source_mask": {"missing_pixels": 0, "total_pixels": shape[0] * shape[1]}}
                if audit_coverage else {}),
             "use": "visual reference + alignment QA only (docs/05 §3); never a game texture"}
