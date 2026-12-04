@@ -2527,3 +2527,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77 w 59,75 s. Obejrzano trzy PNG. WYNIKI.md i dowody opublikowano, 16/16 kopii sprawdzono przez SHA-256. Świeże kadry Unity UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline 9d694f010..codex-b414-s25`, a po integracji wykonać komendy odbioru z `artifacts/codex-b414-s25/WYNIKI.md`.
+
+### codex-backlog-r24-s25 — przegląd zakresu
+- Baza `07a0b01c6` zawiera scalenia B-414–B-416. Przejrzano reguły, backlog, HANDOVER i raporty rund 10–23. Do prób wybrano publikację i pomiary SBS oraz zakres czasu atrybucji PC.
+- Następny krok po zapisaniu prób: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r24-s25/proby.py`.
+
+### codex-backlog-r24-s25 — próby rozstrzygające
+- Odtworzono trzy przypadki w trzech plikach. Odrzucony SBS nadpisał 1/3 plików publikacji, gradient zmienił się po edycji wykluczonych pikseli, a atrybucja z pustego okna zwróciła kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-backlog-r24-s25 — weryfikacja offline
+- Cztery bramki GIS 77/77, testy SBS i atrybucji PC 138/138. Obejrzano dwie plansze z prób oraz archiwalne ujęcia Visual QA High clear i overcast. Świeże ujęcia #12 pozostają UNVERIFIED.
+- Następny krok po zapisie raportu: `Get-Content artifacts/codex-backlog-r24-s25/WYNIKI.md -Encoding utf8`.
+
+### codex-backlog-r24-s25 — raport gotowy
+- `WYNIKI.md` zawiera B-417–B-419, kolejność i kryteria odbioru, propozycję do ODBIOR-12 oraz kontrolę po publikacji #12. Raport i dowody skopiowano do głównego katalogu artifacts, sprawdzono SHA-256 i odnośniki. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r24-s25/WYNIKI.md' -Encoding utf8`.
