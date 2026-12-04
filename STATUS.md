@@ -2236,3 +2236,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-review-main-s25 — raport końcowy
 - P1 ZIP poprawiony w dwóch commitach. Końcowy pytest 384/384 w UTF-8, raport obejmuje otwarte P2/P3, logi i PNG przed/po. Unity, świeże kadry i próba na buildzie #12 do odbioru lidera.
 - Następny krok lidera po publikacji: `uv run --no-project python scripts/package-windows.py '<katalog buildu #12>' --dry-run`. Raport: `artifacts/codex-review-main-s25/WYNIKI.md`.
+
+### codex-b326-s25 — rozpoznanie
+
+- ADR 0271 i 0276 opisują kolektor. W HANDOVER i wcześniejszych raportach brak dowodu zamknięcia B-326. Na bazie d8e750e81 `finally` obejmuje tylko kompresję, a raport rundy 15 potwierdza pozostawienie jednego katalogu z logiem po błędzie kopiowania.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_collect_logs.py -k staging` po dodaniu próby kopiowania i anonimizacji.
