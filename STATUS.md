@@ -2023,3 +2023,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównano trzy CSV z bazą. Próba Boot celowo obejmuje ponowne ładowanie Boot przed oknem, dzięki czemu również poprzedni budżet czasu ładowania jest spełniony. Bramka przyjmowała 3/3 próby, po zmianie przyjmuje 2/3.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`, następnie raport i PNG do artifacts/codex-b251-s25.
+
+## codex-b251-s25 · odbiór i przekazanie
+
+- Regresja 162/162 (w tym GIS 77/77), końcowy plik testowy 74/74. Obejrzano PNG przed/po i archiwalne High clear/overcast. Boot PASS → INVALID; zadeklarowany cel 100% i jawne przejście 95% pozostają PASS.
+- Dowody i propozycja statusu w artifacts/codex-b251-s25/WYNIKI.md. Player i świeże Visual QA UNVERIFIED, kafle do odświeżenia: brak. Następny krok lidera po publikacji #12. `git diff 27b19e610..codex-b251-s25`, następnie pomiary playera według WYNIKI.md.
