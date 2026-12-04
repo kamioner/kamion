@@ -2485,3 +2485,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby offline potwierdziły 3 luki. Robocopy zwróciło 9, a paczka z 1/2 plików dostała wpis i SHA-256. Ślad kamery przed granicą 25 s przerywa obliczenie. Audyt pętli odczytał 0,000 wobec dwustronnego 1,500.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem obejrzeć PNG i zapisać raport.
+
+- Krok 3. GIS 77/77 w 59,97 s i perfgate 11/11 w 2,47 s. Obejrzano trzy PNG, w tym archiwalne ujęcia przed i po w High clear/overcast. Opublikowano WYNIKI.md z B-411–B-413. Sprawdzono 10 sum SHA-256 i 17 odsyłaczy. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 556fcc411..codex-backlog-r22-s25`, potem zlecenie trzech zadań i odbiór według WYNIKI.md.
