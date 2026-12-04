@@ -28,6 +28,13 @@ Google Maps / Street View / Earth: nieużyte. Napis „PAŃSTWOWA STRAŻ POŻARN
 widoczne na elewacji (krój DejaVu Sans Bold); **bez logo PSP, herbu, znaku słuchawki**.
 
 ## Decyzja
+
+**B-254, doprecyzowanie kotwy.** W zestawie z kilkoma obrysami `anchor_building` jawnie wskazuje identyfikator
+głównego budynku z listy `buildings`. JRG2 wskazuje obrys remizy, z którego próbki NMT wyznaczają poziom posadzki.
+Położenie w poziomie pochodzi z `dims.axis.origin_en`. Spec zapisuje główny obrys jako pierwszy, a pozostałe
+sortuje po identyfikatorze, więc kolejność w YAML nie wpływa na odcisk SHA-256. Pojedynczy obrys domyślnie pełni
+rolę kotwy, a obiekt `hero_prop` bez obrysu próbkuje początek osi. Zestaw bez wymaganej kotwy lub z kotwą spoza
+listy otrzymuje wpis `stale` i zachowuje geometrię regułową.
 1. **Override `kind: hero_building`** w `Data/Regions/<id>/overrides.yaml`: `osm_way`, `buildings: [id BDOT…]`, `asset`.
    Moduł `tools/worldgen/streetscape/hero_building.py`:
    - `plan()` (przed siatkami budynków) pisze **spec** `Data/Regions/<id>/generated/landmarks/<asset>.spec.json` =

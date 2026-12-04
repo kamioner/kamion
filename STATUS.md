@@ -2203,3 +2203,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Scalono bazę main (027bf9722). Połączono walidację, telemetrię QPC i scenę, podgląd Biebrzy oraz podparcia mostu.
 - Następny krok: git merge --no-ff --no-commit codex-b254-s25.
+
+- Scalono codex-b254-s25. Następny krok: git merge --no-ff --no-commit codex-b255-s25.
