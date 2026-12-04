@@ -2241,3 +2241,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0232 i TOP-20 rundy 15 potwierdzają zakres czterech CSV. HANDOVER i raporty nie wykazują wcześniejszej naprawy. Kod zapisuje każdy plik przed odczytem kolejnego.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_telemetry0232_refresh.py
+
+- Reprodukcja na kopiach CSV: brak drugiego pliku i błędny nagłówek zmieniają 1/4 SHA, a stara ścieżka zapisu pomija punkt podmiany używany w próbie regresji. Wszystkie 4 testy przed poprawką czerwone.
+- Następny krok: git diff -- tools/audio/telemetry0232.py
