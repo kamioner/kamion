@@ -2791,3 +2791,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b447-s25 — wadliwa próbka prędkości
 - Sprawdzono instrukcje, ADR 0004, HANDOVER i raporty. B-358 jest w kodzie, B-447 odtworzono na bazie `7741d899f`. Ślad z NaN daje 4 kroki, medianę `nan`, pierwsze miejsce 0,010 m/s i kod 0. Zapisano oba wejścia i logi CLI.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py`.
+
+- Dodano diagnostykę wiersza CSV i osi, wykluczenie sąsiednich par, granice kontekstu kół i kod 1 dla raportu z wadliwą próbką. Testy telemetrii 13/13, w tym 6 wcześniejszych testów B-358.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
