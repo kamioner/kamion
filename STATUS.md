@@ -2387,3 +2387,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b387-s25/proba.py przed`
 - Krok 2. Próba przed zmianą: urwany rekord nr 3 dał 3 czasy i 2 prędkości, a Matplotlib przerwał bez wskazania pola. Pełne ślady Unity i .NET zachowały 2768 i 600 próbek. Zapisano PNG i log przed.
 - Następny krok po wdrożeniu: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_telemetry_plot.py`
+- Krok 3. Parser zgłasza zły rozmiar rekordu przed budową serii. CLI podaje linię i pole na stderr i zwraca 2. Trzy testy regresji zaliczone, w tym zachowanie tekstowego ID i commita.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b387-s25/proba.py po`
