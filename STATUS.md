@@ -2559,3 +2559,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dowód na syntetycznych PNG High clear i High overcast: po odrzuceniu kolizji zmienia się 2/4 plików na bazie i 0/4 po poprawce. Obejrzano obie plansze, sprawdzono 10 kopii i 9 odsyłaczy. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b417-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-backlog-r25-s25 — zakres audytu
+- Baza `52bbdafe8` zawiera scalenia B-417–B-419. Przeczytano reguły, anti-slop, raport rundy 24 i sekcję s25 w HANDOVER. Audyt obejmuje propozycje dla narzędzi offline.
+- Następny krok: `rg -n '^def |^function ' scripts/check-build-scenes.py scripts/build12-scope.py scripts/gate3_evidence.py tools/licenses/stage_sources.py`.
