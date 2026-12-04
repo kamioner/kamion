@@ -2033,3 +2033,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest zakończył się wynikiem 127 PASS, 1 FAIL. Cztery wymagane pliki GIS przeszły. Niezaliczona asercja Gate 3: `test_lane_centre_driver_cuts_bieżeństwa_exit` (−0,45 m wobec warunku < −0,50 m).
 - Następny krok. Sprawdzić tę samą asercję na wersji runnera `764b74bbf`: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/physics/test_swept_path_gate3.py -k lane_centre_driver`.
+
+## codex-b244-s25 · przekazanie po #12
+
+- Gate 3 na kodzie runnera sprzed B-244 zwróciło również −0,45 m. Po przywróceniu kodu gałęzi kontrola B-244 przeszła ponownie 5/5. Odbiór offline zakończony. Raport, wykresy i surowe CSV w `artifacts/codex-b244-s25`. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git log --oneline 764b74bbf..codex-b244-s25` i `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~SplitBrakeTests`, potem kontrola Unity opisana w WYNIKI.md.
