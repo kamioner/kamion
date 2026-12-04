@@ -2215,3 +2215,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `pc_capture.py` zwraca kod 2 dla powtórzonej nazwy `--seg` przed odczytem WAV i zapisem wyjścia. Dwa testy regresji PASS, w tym zachowanie kolejności i metryk.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz porównanie CLI i PNG.
+
+## codex-b308-s25 · przekazanie po odbiorze offline
+
+- 131 testów audio i 77 testów GIS PASS. Duplikat daje kod 2 i 0 plików. Dwie unikalne nazwy zachowały kolejność i identyczny JSON oraz PNG. Obejrzano obrazy przed i po. Raport i dowody skopiowane do `artifacts/codex-b308-s25/` przy repo głównym. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b308-s25`, potem kontrola na WAV z playera według WYNIKI.md.
