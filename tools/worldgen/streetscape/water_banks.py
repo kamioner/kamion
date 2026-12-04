@@ -84,7 +84,7 @@ PAD_PX = 24
 
 def _water_local(region_id, origin):
     from streetscape import water as WT
-    flow, still, _ = WT.water_outlines(WT.load(region_id), origin)
+    flow, still, _, _ = WT.water_outlines(WT.load(region_id), origin, for_banks=True)
     u = shapely.union_all(flow + still)
     return shapely.unary_union([p for p in WT._parts(u) if p.geom_type == "Polygon" and p.area >= WT.MIN_AREA_M2])
 

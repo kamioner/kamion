@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Oś OSM Białej wychodzi z obrysu BDOT i wraca do tej samej spójnej części po 104,052 m, przecięcie biegnie przez suchą łąkę. Odrzucono taki wariant również w buforowaniu osi. Próba konkurencyjnego skrótu i pozostałe testy B-262: 8/8.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b262-s25/dowody.py` i powtórzenie czterech bramek budżetowych na finalnym kodzie.
+
+## codex-b262-s25 · ograniczenie skutków
+
+- Blokada bufora wymaga konkurencyjnego obrysu OSM pokrywającego dany odcinek osi. Same osie zachowują poprzednie zachowanie. Klasyfikator roślinności zachowuje wcześniejszy priorytet stawów BDOT. Testy celowane 8/8.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b262-s25/dowody.py` i zapis listy kafli w WYNIKI.md.

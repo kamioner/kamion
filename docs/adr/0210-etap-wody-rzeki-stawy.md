@@ -62,13 +62,15 @@ krawędzią lub punktem zachowuje geometrię. Przy dodatnim polu przecięcia gen
 jeśli poprzeczny przekrój przez oś cieku mieści się w całości poza BDOT10k. Przecięcia osi z obrysem BDOT10k
 wyznaczają miejsca odcięcia konkurencyjnych pasów brzegu, także przy odejściu bocznej odnogi od koryta.
 Odcinek wychodzący z jednego spójnego obrysu i wracający do niego pozostaje niepotwierdzoną alternatywą
-przebiegu. Ta sama reguła obowiązuje przy buforowaniu osi bez pokrycia. Na ortofotomapie DK65 oś OSM
+przebiegu. Odrzucony obrys blokuje też odtworzenie tego przebiegu przez bufor osi. Na ortofotomapie DK65 oś OSM
 Białej przecina suchy teren po wewnętrznej stronie meandra, którego pełny obrys daje BDOT10k.
 Przy braku osi OSM prosty wypukły obrys można sprawdzić wzdłuż długiej osi prostokąta opisanego. Pozostałe
 nierozstrzygnięte strefy zachowują pierwszeństwo BDOT10k. Sprawdzenie przekroju korzysta z odcinków osi dostępnych
 w migawce źródła i jest heurystyką geometryczną. Dokładność poza pilotem DK65 pozostaje `UNVERIFIED`.
 
-Plan tafli i klasyfikator roślinności brzegowej ADR 0213 używają tej samej selekcji obrysów. W `water_qa.json`
+Plan tafli i klasyfikator roślinności brzegowej ADR 0213 używają tej samej selekcji w miejscach przecięć
+z obrysem wody płynącej BDOT10k. Klasyfikator zachowuje też dotychczasowe pierwszeństwo obrysów stawów BDOT10k.
+W `water_qa.json`
 każdy wybrany wielokąt ma ID źródła `src`, numer fragmentu, pole i prostokąt ograniczający w metrach lokalnych.
 Pole odrzuconej części OSM trafia do `skipped`, a odrzucone fragmenty osi do `channel_rejections`.
 Selekcja i raport obrysów działają przed przycięciem do kafla.

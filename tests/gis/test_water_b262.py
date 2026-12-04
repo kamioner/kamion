@@ -42,7 +42,7 @@ def test_side_branch_and_competing_bank_in_one_polygon(monkeypatch, reverse):
     osm = shapely.union_all([shapely.box(0, 0, 30, 10), shapely.box(10, 8, 15, 20)])
     axis = shapely.LineString([(12, 5), (12, 20)])
     src = sources(survey, osm, shapely.reverse(axis) if reverse else axis)
-    flow, still, report = water.water_outlines(src, (0, 0))
+    flow, still, report, _ = water.water_outlines(src, (0, 0))
     expected = shapely.union_all([survey, shapely.box(10, 8, 15, 20)])
     assert not still
     assert shapely.union_all(flow).equals(expected)
@@ -55,7 +55,7 @@ def test_parallel_axis_outside_survey_does_not_confirm_a_reach():
     survey = shapely.box(0, 0, 30, 8)
     osm = shapely.box(0, 0, 30, 10)
     axis = shapely.LineString([(0, 9), (30, 9)])
-    flow, _, report = water.water_outlines(sources(survey, osm, axis), (0, 0))
+    flow, _, report, _ = water.water_outlines(sources(survey, osm, axis), (0, 0))
     assert shapely.union_all(flow).equals(survey)
     assert report["skipped"][0]["area_m2"] == osm.area
 
@@ -68,7 +68,7 @@ def test_touching_branch_and_two_uncovered_ends_have_stable_fragment_ids():
         {"osm_type": "way", "osm_id": 7, "part": 0, "tags": {"water": "stream"},
          "geometry": mapping(shapely.box(13, 6, 16, 12))}
     )
-    flow, _, report = water.water_outlines(src, (0, 0))
+    flow, _, report, _ = water.water_outlines(src, (0, 0))
     assert shapely.union_all(flow).area == 198
     assert [(b["src"], b["fragment"], b["area_m2"]) for b in report["bodies"][1:]] == [
         ("osm:relation/1:0", 1, 60), ("osm:relation/1:0", 2, 60), ("osm:way/7:0", 1, 18),
@@ -83,12 +83,18 @@ def test_parallel_route_rejoining_survey_does_not_create_a_buffered_channel():
                    shapely.box(0, 0, 50, 30), shapely.Polygon())
     assert p.flow.equals(survey)
     assert p.report["channel_rejections"][0]["src"] == "osm:way/2:0"
+    src = sources(survey, osm, axis)
+    src["osm"]["areas"].clear()
+    p = water.Plan(src, (0, 0), _HF(np.full((31, 51), 100.0)),
+                   shapely.box(0, 0, 50, 30), shapely.Polygon())
+    assert p.flow.covers(shapely.Point(25, 15))
+    assert not p.report["channel_rejections"]
 
 
 @pytest.mark.parametrize("region", ["dk65-02", "dk65-03"])
 def test_dk65_surveyed_suprasl_banks_have_priority(region):
     src = water.load(region)
-    flow, _, report = water.water_outlines(src, (0, 0))
+    flow, _, report, _ = water.water_outlines(src, (0, 0))
     ids = {b["src"] for b in report["bodies"] if b["src"].startswith("osm:") and b["kind"] == "river"}
     assert ids == set()
     union = shapely.union_all(flow)

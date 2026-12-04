@@ -11,7 +11,8 @@ Sources (written once by build_region to Data/Regions/<id>/generated/water_sourc
   BDOT10k OT_SWRS_L  river / stream centre lines with SZEROKOSC (m) - flow direction and width of rivers without
                      a polygon.
   OSM (ODbL)         waterway=river|stream|canal (not tunnel=culvert) centre lines with `width`;
-                     natural=water / waterway=riverbank / landuse=reservoir areas (not intermittent=yes) - ponds.
+                     natural=water / waterway=riverbank / landuse=reservoir areas (not intermittent=yes) -
+                     ponds and reaches without a surveyed outline.
 Ditches and drains (hundreds of field drains, mostly dry on the orthophoto) are not water bodies here.
 
 Geometry (all WORKING_VALUE until checked against a survey / owner photo):
@@ -344,10 +345,11 @@ def _uncovered_reaches(poly, bdot, axes):
                                            if any(part.covers(p) for p in open_sections)]))
 
 
-def water_outlines(src, origin):
-    """Return the shared flow/still outlines plus the source of each retained polygon."""
+def water_outlines(src, origin, *, for_banks=False):
+    """Return flow/still outlines, provenance, and competing OSM geometry."""
     report = {"bodies": [], "skipped": []}
     flow, still = [], []
+    excluded = []
 
     def record(parts, target, sid, kind, name):
         ordered = sorted(parts, key=lambda p: (p.bounds, shapely.normalize(p).wkb))
@@ -365,6 +367,7 @@ def water_outlines(src, origin):
                flow if kind == "woda płynąca" else still, "bdot10k:OT_PTWP_A:" + f["id"],
                kind, f["props"].get("nazwa"))
     bdot_flow = shapely.union_all(flow)
+    bdot_still = shapely.union_all(still) if for_banks else shapely.Polygon()
     axes = [_local(ln["geometry"], origin) for ln in osm["lines"]]
     for a in osm["areas"]:
         t = a["tags"]
@@ -374,18 +377,24 @@ def water_outlines(src, origin):
             continue
         parts = _polygon_parts(shapely.make_valid(_local(a["geometry"], origin)))
         flowing = _flowing_area(t)
-        if flowing and not bdot_flow.is_empty:
-            kept = [piece for part in parts
-                    for piece in (_uncovered_reaches(part, bdot_flow, axes)
-                                  if part.intersection(bdot_flow).area > 0 else [part])]
+        if flowing:
+            kept = []
+            for part in parts:
+                if part.intersection(bdot_flow).area > 0:
+                    kept.extend(_uncovered_reaches(part, bdot_flow, axes))
+                elif not part.intersects(bdot_still):
+                    # The bank classifier has always treated a surveyed pond alone
+                    # as sufficient to suppress a competing shoreline.
+                    kept.append(part)
             removed = sum(p.area for p in parts) - sum(p.area for p in kept)
             if removed > 1e-7:
+                excluded.append(shapely.union_all(parts).difference(shapely.union_all(kept)))
                 report["skipped"].append({"src": sid, "why": "BDOT10k has priority over competing river banks",
                                           "area_m2": round(removed, 3)})
             parts = kept
         record(parts, flow if flowing else still, sid, t.get("water") or t.get("waterway") or "water",
                t.get("name"))
-    return flow, still, report
+    return flow, still, report, shapely.union_all(excluded)
 
 
 def _width(line: dict) -> float:
@@ -405,7 +414,7 @@ class Plan:
         self.hf = hf
         bd = src["bdot10k"]
         osm = src["osm"]
-        flow_polys, still_polys, self.report = water_outlines(src, origin)
+        flow_polys, still_polys, self.report, excluded = water_outlines(src, origin)
         flow_u = shapely.union_all(flow_polys) if flow_polys else shapely.Polygon()
         # centre lines (flow direction): OSM waterway ways are drawn downstream; BDOT SWRS direction is checked
         lines = []
@@ -429,7 +438,8 @@ class Plan:
                 continue
             rest = ln["g"].difference(padded_flow)
             parts = _parts(rest)
-            reaches = [p for p in parts if p.geom_type == "LineString" and not _rejoins_outline(p, known_bodies)]
+            reaches = [p for p in parts if p.geom_type == "LineString"
+                       and not (excluded.covers(p) and _rejoins_outline(p, known_bodies))]
             rejected_m = rest.length - sum(p.length for p in reaches)
             if rejected_m >= GEOMETRY_EPS_M:
                 rest = shapely.union_all(reaches)
