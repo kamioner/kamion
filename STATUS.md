@@ -2569,3 +2569,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano cztery PNG: dwie próby syntetyczne i archiwalne pary High clear oraz High overcast. Testy: 77 GIS zaliczonych, 201 narzędziowych zaliczonych, 6 warunkowo pominiętych na Windows.
 - Następny krok: `Get-Content 'artifacts/codex-backlog-r25-s25/proby.json' -Raw -Encoding utf8 | ConvertFrom-Json`, następnie dopisać kryteria odbioru i zweryfikować kopię dowodów.
+
+- Opublikowano WYNIKI.md z B-420–B-423, czterema kryteriami odbioru offline i proponowanym wierszem do ODBIOR-12. W obu katalogach potwierdzono zgodność 11 plików dowodowych. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r25-s25/WYNIKI.md' -Encoding utf8`.
