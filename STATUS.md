@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-280 jest otwarte. B-078 blokuje limit AMT, a sześć pozostałych flag zmienia model bez wspólnej blokady zapisu. Sprawdzono HANDOVER, raport rundy 13 oraz ADR 0165 i 0228.
 - Następny krok. `dotnet build -c Release tools/physics-runner/Runner` i próby zapisu na izolowanej kopii wzorców.
+
+## codex-b280-s25 · reprodukcja i poprawka
+
+- Na izolowanej kopii 12/14 konfliktów nadpisało wzorzec przed poprawką. Runner ma wspólną blokadę siedmiu flag przed ustawieniem parametrów i utworzeniem wyjścia.
+- Następny krok. `dotnet build -c Release tools/physics-runner/PhysicsRunner.sln`, potem `pwsh -NoProfile -File artifacts/codex-b280-s25/proba.ps1 -Phase after` i testy .NET oraz GIS.

@@ -33,7 +33,7 @@ namespace PhysicsRunner
             string only = null, outDir = null, scenDir = RepoPaths.ScenariosDir;
             bool multi = true, updateGolden = false, bench = false, robustness = false;
             bool noCouplingContact = false, elasticLanding = false;
-            double? contactHz = null, contactZeta = null;
+            double? bodyHz = null, bodyZeta = null, contactHz = null, contactZeta = null;
             int? maxLaunchGear = null;
             for (int i = 0; i < args.Length; i++)
             {
@@ -53,27 +53,61 @@ namespace PhysicsRunner
                     }
                     maxLaunchGear = gear;
                 }
-                // ADR 0165: chassis-ground contact spring-damper sweep (defaults are the WORKING_VALUEs in BodyGroundContact).
-                else if (args[i] == "--body-hz" && i + 1 < args.Length) BodyGroundContact.DefaultHertz = double.Parse(args[++i], CultureInfo.InvariantCulture);
-                else if (args[i] == "--body-zeta" && i + 1 < args.Length) BodyGroundContact.DefaultDampingRatio = double.Parse(args[++i], CultureInfo.InvariantCulture);
-                // ADR 0228: tractor-trailer body contact sweep (overrides fifthWheel.contactFrequencyHz / contactDampingRatio of every tractor).
-                else if (args[i] == "--contact-hz" && i + 1 < args.Length) contactHz = double.Parse(args[++i], CultureInfo.InvariantCulture);
-                else if (args[i] == "--contact-zeta" && i + 1 < args.Length) contactZeta = double.Parse(args[++i], CultureInfo.InvariantCulture);
+                // ADR 0165: chassis-ground contact; ADR 0228: tractor-trailer body contact.
+                else if (args[i] is "--body-hz" or "--body-zeta" or "--contact-hz" or "--contact-zeta")
+                {
+                    string option = args[i];
+                    if (i + 1 == args.Length || !double.TryParse(args[++i], NumberStyles.Float | NumberStyles.AllowThousands,
+                            CultureInfo.InvariantCulture, out double value))
+                    {
+                        Console.Error.WriteLine($"{option} requires a numeric value.");
+                        return 2;
+                    }
+                    switch (option)
+                    {
+                        case "--body-hz": bodyHz = value; break;
+                        case "--body-zeta": bodyZeta = value; break;
+                        case "--contact-hz": contactHz = value; break;
+                        case "--contact-zeta": contactZeta = value; break;
+                    }
+                }
                 // ADR 0228 before/after evidence: the pre-0228 model (angular 90 deg yaw stop instead of the body contact; elastic bump stops, undamped tyres).
                 else if (args[i] == "--no-coupling-contact") noCouplingContact = true;
                 else if (args[i] == "--elastic-landing") elasticLanding = true;
+            }
+
+            if (updateGolden)
+            {
+                var overrides = new (string Option, bool Active)[]
+                {
+                    ("--max-launch-gear", maxLaunchGear.HasValue),
+                    ("--body-hz", bodyHz.HasValue),
+                    ("--body-zeta", bodyZeta.HasValue),
+                    ("--contact-hz", contactHz.HasValue),
+                    ("--contact-zeta", contactZeta.HasValue),
+                    ("--no-coupling-contact", noCouplingContact),
+                    ("--elastic-landing", elasticLanding),
+                };
+                var active = overrides.Where(entry => entry.Active).Select(entry => entry.Option).ToArray();
+                if (active.Length > 0)
+                {
+                    Console.Error.WriteLine($"--update-golden cannot be used with diagnostic model overrides: {string.Join(", ", active)}.");
+                    return 2;
+                }
             }
 
             const string amtId = "amt12_od_class";
             if (maxLaunchGear.HasValue)
             {
                 var gearbox = DefinitionSet.LoadDirectory(RepoPaths.DefinitionsDir).Gearboxes[amtId];
-                if (maxLaunchGear.Value > gearbox.ForwardGearCount || updateGolden)
+                if (maxLaunchGear.Value > gearbox.ForwardGearCount)
                 {
-                    Console.Error.WriteLine("--max-launch-gear must name a forward gear and cannot be used with --update-golden.");
+                    Console.Error.WriteLine("--max-launch-gear must name a forward gear.");
                     return 2;
                 }
             }
+            if (bodyHz.HasValue) BodyGroundContact.DefaultHertz = bodyHz.Value;
+            if (bodyZeta.HasValue) BodyGroundContact.DefaultDampingRatio = bodyZeta.Value;
 
             DefinitionSet LoadRunDefinitions()
             {
