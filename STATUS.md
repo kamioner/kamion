@@ -2755,3 +2755,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-443–B-445 oraz dowody. Zgodność 43/43 plików po SHA-256 i 25/25 odsyłaczy. Świeże kadry #12 UNVERIFIED. Unity, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r32-s25/WYNIKI.md'` i zlecić B-443, B-444, B-445 według kryteriów.
+
+### codex-b443-s25 — ciągłość licznika GC
+- W parserze brakuje walidacji `gc_count` przed odjęciem skrajnych próbek. HANDOVER i raport rundy 32 potwierdzają otwarte B-443. Sprawdzono kontrakt rejestratora i ADR 0266.
+- Następny krok po dodaniu prób: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pc_metrics.py -k gc_`.
