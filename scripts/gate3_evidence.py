@@ -294,14 +294,19 @@ def check_ground(audit: dict) -> dict:
     ren_bad = [o for o in audit["offenders"] if o["kind"].startswith("renderer_")]
     exempt_names = {r["name"] for r in exempt}
     inst_bad = [o for o in audit["offenders"] if o["kind"].startswith("instance_") and o["name"] not in exempt_names]
-    fail = bool(bad_protos or ren_bad or g["renderers_no_ground"] == g["renderers_checked"] > 0)
+    instance_hits = g["instances_probed"] - g["instances_no_ground"]
+    instance_coverage_failed = g["instances_probed"] > 0 and instance_hits == 0
+    fail = bool(bad_protos or ren_bad or g["renderers_no_ground"] == g["renderers_checked"] > 0
+                or instance_coverage_failed)
     return {"verdict": "FAIL" if fail else "PASS",
             "rule": "ground = terrain + road-surface colliders (cooked like the player does); floating = lowest point > 0.30 m above the surface below it (renderers: no probe of 5 touches); sunk = ground above the lowest point by > 0.60 m with nothing below. "
-                    "Exempt: prototypes mounted by design (" + ELEVATED_BY_DESIGN.pattern + f") from 'floating'; planted vegetation sunk <= {VEGETATION_SUNK_OK_M} m. Chunk-wide merged meshes (> 60 m) cannot be tested per building and are skipped.",
+                    "Exempt: prototypes mounted by design (" + ELEVATED_BY_DESIGN.pattern + f") from 'floating'; planted vegetation sunk <= {VEGETATION_SUNK_OK_M} m. Chunk-wide merged meshes (> 60 m) cannot be tested per building and are skipped. "
+                    "Coverage fails if any sampled group (renderers or instances) has zero ground hits.",
             "renderers_merged_skipped": g.get("renderers_merged_skipped", 0),
             "probe": g.get("probe"), "renderers_checked": g["renderers_checked"], "renderers_floating": g["renderers_floating"], "renderers_sunk": g["renderers_sunk"],
             "renderers_no_ground": g["renderers_no_ground"], "instances_probed": g["instances_probed"], "instances_floating": g["instances_floating"],
             "instances_sunk": g["instances_sunk"], "instances_no_ground": g["instances_no_ground"],
+            "instances_ground_hits": instance_hits,
             "failing_prototypes": bad_protos[:25], "exempt_prototypes": [{"name": r["name"], "floating": r["floating"], "sunk": r["sunk"], "max_above_m": r["max_bottom_above_ground_m"], "max_sunk_m": r.get("max_sunk_depth_m", 0)} for r in exempt][:40],
             "failing_renderers": ren_bad[:25], "failing_instance_examples": inst_bad[:15]}
 
@@ -571,7 +576,10 @@ def write_md(res: dict, audit: dict | None, out: Path):
         elif k == "objects_vs_terrain":
             L += [f"Probe: `{c['probe']}`", "",
                   f"Renderers: {c['renderers_checked']} checked ({c['renderers_merged_skipped']} merged chunk meshes skipped), {c['renderers_floating']} floating, {c['renderers_sunk']} sunk, {c['renderers_no_ground']} without ground. "
-                  f"Instances: {c['instances_probed']} probed, {c['instances_floating']} floating, {c['instances_sunk']} sunk, {c['instances_no_ground']} without ground.", ""]
+                  f"Instances: {c['instances_ground_hits']}/{c['instances_probed']} ground hits, "
+                  f"{c['instances_no_ground']} without ground, {c['instances_floating']} floating, {c['instances_sunk']} sunk.", ""]
+            if c["instances_probed"] > 0 and c["instances_ground_hits"] == 0:
+                L.append("- FAIL instance coverage: no ground hit in any instance probe.")
             L += [f"- FAIL prototype {r['name']}: floating {r['floating']}, sunk {r['sunk']}, max above ground {r['max_bottom_above_ground_m']} m" for r in c["failing_prototypes"][:12]]
             L += [f"- FAIL renderer {r['name']}: {r['detail']}" for r in c["failing_renderers"][:12]]
             if c["exempt_prototypes"]:
