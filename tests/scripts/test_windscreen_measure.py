@@ -14,14 +14,15 @@ def write_frame(root, case, camera, size, gray=96):
 
 
 @pytest.mark.parametrize(
-    "size, preview_size, driver_crop, dash_crop",
+    "size, preview_size, crop_size",
     [
-        ((2340, 1080), (960, 443), (1006, 260), (1006, 260)),
-        ((960, 540), (960, 540), (416, 130), (416, 130)),
-        ((480, 270), (960, 540), (212, 65), (212, 65)),
+        ((2340, 1080), (960, 443), (1006, 260)),
+        ((1170, 540), (960, 443), (506, 130)),
+        ((960, 540), (960, 540), (416, 130)),
+        ((480, 270), (960, 540), (212, 65)),
     ],
 )
-def test_native_crops_and_measurement(tmp_path, monkeypatch, size, preview_size, driver_crop, dash_crop):
+def test_native_crops_and_measurement(tmp_path, monkeypatch, size, preview_size, crop_size):
     before, after, out = (tmp_path / name for name in ("before", "after", "out"))
     for camera in ("cab-driver", "cab-dash"):
         write_frame(before, "High-clear", camera, size)
@@ -32,7 +33,7 @@ def test_native_crops_and_measurement(tmp_path, monkeypatch, size, preview_size,
 
     report = (out / "measure.txt").read_text(encoding="utf-8")
     assert report.count("road mean 37.6->50.2") == 2
-    for camera, crop_size in (("cab-driver", driver_crop), ("cab-dash", dash_crop)):
+    for camera in ("cab-driver", "cab-dash"):
         with Image.open(out / f"diff_High-clear_{camera}.jpg") as diff:
             assert diff.size == preview_size
         with Image.open(out / f"pair_High-clear_{camera}.jpg") as pair:
