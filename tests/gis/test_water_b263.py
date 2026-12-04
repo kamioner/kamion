@@ -33,6 +33,7 @@ def test_bdot_axis_supplies_continuous_mask_and_mesh_with_provenance():
         "representation": "centerline_buffer", "width_m": 4.0, "axis_m": 12.0, "area_m2": 48.0,
     }]
     buf = MeshBuf()
+    plan.carve(plan.hf.z.copy(), np.zeros_like(plan.mask), log=lambda *_: None)
     assert plan.sheet(buf, 8.0, log=lambda *_: None) > 0
     mesh = shapely.union_all([shapely.Polygon(p.V[t, :2]) for p in buf.parts for t in p.T])
     assert mesh.geom_type == "Polygon"

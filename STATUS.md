@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `water.Plan` dodaje brakujący obrys z `OT_SWRS_L` i zapisuje pochodzenie oraz szerokość w QA. Fallback wymaga poprawnej szerokości. Cieki opisane przez OSM jako okresowe i osie BDOT oznaczone jako podziemne nie dostają z niego tafli.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_water_b263.py tests/gis/test_water_0210.py tests/gis/test_water_0213.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b263-s25 · próba kontrolna
+
+- Próba 12 × 4 m daje 0 → 65 węzłów, 0 → 48 m² obrysu i 0 → 92 trójkąty. Poprawiono kolejność wywołań w teście, aby odtwarzał etap profilowania gruntu przed eksportem tafli. Pakiet regresji B-263 przeszedł 9/9.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b263-s25/audit.py` dla dostępnych źródeł i porównania kafli.
