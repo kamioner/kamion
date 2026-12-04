@@ -2188,3 +2188,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Partia 3: połączono identyfikację logów B-227 z filtrowaniem B-229, wraz z obiema rodzinami prób. Następny krok: `pwsh -NoProfile -File artifacts/codex-post12-integ3-s25/testy.ps1`.
 
 - Partia 3: 36 gałęzi scalonych po main, 8 już w main. Dystrybucja 147/147, budżety 77/77. Następny krok po próbach ukierunkowanych: `pwsh -NoProfile -File artifacts/codex-post12-integ3-s25/testy.ps1 -SzerokiGis`.
+
+- Partia 3: rejestry właściciela uzgodnione bajt w bajt z przypiętym main, żeby przyszłe scalenie zachowało jego wpisy. Następny krok: `pwsh -NoProfile -File artifacts/codex-post12-integ3-s25/testy.ps1 -SzerokiGis`.

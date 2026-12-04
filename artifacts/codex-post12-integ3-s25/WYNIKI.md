@@ -4,7 +4,7 @@ Gałąź `codex-post12-integ3-s25` startowała z `5a5577bb9` (partia 2). Najpier
 
 ## Konflikty
 
-- We wszystkich scaleniach zachowano integracyjny `STATUS.md`. Oba rejestry właściciela, BACKLOG-S21 i ODBIOR-12, zachowują treść partii 2. Statusy wniesione historią źródłową są do przeniesienia przez lidera. [Rejestr konfliktów](konflikty.txt)
+- We wszystkich scaleniach zachowano integracyjny `STATUS.md`. Oba rejestry właściciela, BACKLOG-S21 i ODBIOR-12, po końcowym uzgodnieniu mają dokładną treść z przypiętego `main`. Propozycje statusów z gałęzi źródłowych są do przeniesienia przez lidera. [Rejestr konfliktów](konflikty.txt)
 - HUD używa domyślnej flagi lustra w teście sanizacji. B-156 używa tego samego źródła dostępności kafli dla listy i uruchomienia oferty oraz zachowuje kontrolę pozy i sprzęgnięcia. W NavRunner jedna kompilacja `TileGraph` i dołączony formater nazw B-193. Atrapa `Color` sterowania pozostaje zapisywalna dla istniejących prób.
 - B-192 pobiera ścieżkę Start i treść monitu z katalogu, a B-189fix zachowuje Backspace, obsługę odłączenia pada i sprzątanie nasłuchu. Importy Input System w teście wspólnym nadal mają osłonę kompilacji Unity.
 - Preflight zachowuje normalizację SHA grafu B-194, sprawdzenie ID B-197 przed odczytami, oba zestawy prób selekcji i metadanych B-198 oraz osobne cache B-199fix na granicy etapów. CI zachowuje selekcję zmian i osobny job `worldgen-tests`.
