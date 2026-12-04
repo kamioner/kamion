@@ -2089,3 +2089,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez `wgpy.cmd`: 98/98, w tym 21 testów CHM i 77 z czterech zestawów budżetowych. W lokalnym `dk65-05` wycinany obszar 41 857,126 → 40 254,360 m², liczba części 40 → 10.
 - Następny krok po zakończeniu pomiaru. `Get-Content -Encoding utf8 artifacts/codex-b258-s25/pomiar.log`
+
+## codex-b258-s25 · przekazanie
+
+- Pomiar 24 migawek CHM: 898 → 154 części luk, 514 551,843 → 493 602,918 m². Obejrzano oba PNG, w tym pas 160 m² odrzucony i rozcięcie 320 + 240 m² z zachowaną częścią 320 m². Kafle do odświeżenia: wszystkie 24 z pomiaru. Unity High clear/overcast po publikacji #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12. `git log --first-parent --oneline 18edbd96a..codex-b258-s25`. Plan odświeżenia i porównania High w `artifacts/codex-b258-s25/WYNIKI.md`.
