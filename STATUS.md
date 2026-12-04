@@ -2194,3 +2194,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pierwsza seria: fizyka 394, nawigacja 157, PC 124, wszystkie PASS. Dodano dwie próby wspólnej płaszczyzny B-244/B-245 oraz uwzględniono diagnostykę B-277 w tabeli czasu B-280.
 - Następny krok: dotnet test tools/physics-runner -c Release.
+
+## codex-tools-merge-s25 · kontrakt flag CLI
+
+- Pierwsza próba PowerShell ujawniła sprzeczność: B-275 łączył poprawne nadpisania diagnostyczne z zapisem wzorców, który B-278 zabrania. Rozdzielono próbę poprawną, a odmowę sprawdzamy dla wszystkich nadpisań. GIS 77/77, dystrybucja 101/101, Blender 10/10 i pytest skryptów 6/6.
+- Następny krok: pwsh -NoProfile -File tests/scripts/test-physics-runner-cli.ps1.

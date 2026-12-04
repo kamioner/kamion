@@ -43,6 +43,12 @@ try {
     Add-Rejection gear-overflow @('--max-launch-gear', '2147483648') '--max-launch-gear requires a positive integer'
     Add-Rejection gear-outside-box @('--max-launch-gear', '999') '--max-launch-gear must name a forward gear'
     Add-Rejection gear-golden @('--max-launch-gear', '1', '--update-golden') 'cannot be used with --update-golden'
+    foreach ($option in '--body-hz', '--body-zeta', '--contact-hz', '--contact-zeta') {
+        Add-Rejection "$option-golden" @($option, '1', '--update-golden') 'cannot be used with --update-golden'
+    }
+    foreach ($option in '--no-coupling-contact', '--elastic-landing') {
+        Add-Rejection "$option-golden" @($option, '--update-golden') 'cannot be used with --update-golden'
+    }
     Add-Rejection orphan-feel @('--feel', 'config.json') '--feel requires --input-feel'
     foreach ($mode in '--bench', '--robustness', '--update-golden') {
         Add-Rejection "$mode-typo" @($mode, '--onyl') "Unknown argument '--onyl'"
@@ -78,7 +84,7 @@ try {
     $valid = Join-Path $OutputDir 'valid result'
     $options = @('--body-hz', '4.0', '--body-zeta', '0', '--contact-hz', '5e0', '--contact-zeta', '0.3',
         '--no-coupling-contact', '--elastic-landing')
-    $result = & dotnet $runner --scenarios $fixture --only cli_probe --out $valid --no-multi --update-golden @options
+    $result = & dotnet $runner --scenarios $fixture --only cli_probe --out $valid --no-multi @options
     if ($LASTEXITCODE -ne 0 -or $result -notcontains 'ALL 1 SCENARIOS PASSED (1 checks)' -or
         !(Test-Path -LiteralPath (Join-Path $valid 'cli_probe.csv')) -or
         !(Test-Path -LiteralPath (Join-Path $valid 'summary.md'))) {

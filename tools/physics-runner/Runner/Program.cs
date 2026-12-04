@@ -122,7 +122,7 @@ namespace PhysicsRunner
                 var active = overrides.Where(entry => entry.Active).Select(entry => entry.Option).ToArray();
                 if (active.Length > 0)
                 {
-                    Console.Error.WriteLine($"--update-golden cannot be used with diagnostic model overrides: {string.Join(", ", active)}.");
+                    Console.Error.WriteLine($"Diagnostic model overrides cannot be used with --update-golden: {string.Join(", ", active)}.");
                     return 2;
                 }
             }
