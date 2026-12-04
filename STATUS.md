@@ -2556,3 +2556,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Osiem prób przed/po potwierdziło kody 0→2 przy obu rodzajach błędu i zgodne raporty obu kontroli dla każdego formatu. PC 177/177, perf 97/97, audio 262/262, GIS 77/77.
 - Następny krok po zapisie dowodów: `Get-Content artifacts/codex-b419-s25/WYNIKI.md -Encoding utf8`.
+
+- Archiwum E2 ma pierwszą klatkę z t_s = -0,0002 s względem początku zapisu. Sprawdzanie znaku przeniesiono za korektę zegara i dodano regresję.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.

@@ -60,6 +60,12 @@ def test_frame_clock_matches_sysload(tmp_path, name, metadata, expected_time, ex
     assert (result.slow, result.slow_contended, result.slow_clean) == (1, expected_contended, 1 - expected_contended)
 
 
+def test_frame_just_before_metrics_start_is_valid_on_player_clock(tmp_path):
+    (tmp_path / "frames.csv").write_text("t_s,frame_ms\n-0.0002,55\n", encoding="utf-8")
+    (tmp_path / "run.json").write_text('{"recording":{"windowStartRealtime_s":20}}', encoding="utf-8")
+    assert pa.read_frames(tmp_path) == [(19.9998, 55)]
+
+
 @pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 20)])
 def test_cli_requires_frames_in_selected_window(tmp_path, capsys, name, shift):
     (tmp_path / name).write_text("t_s,frame_ms\n1,55\n2,60\n4,16\n", encoding="utf-8")

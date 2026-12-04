@@ -88,10 +88,10 @@ def read_frames(run: Path) -> list[tuple[float, float]]:
                 for row in csv.DictReader(f):
                     t = _f(row.get("t_s"))
                     ms = _f(row.get("frame_ms"))
-                    if t is None or t < 0 or ms is None or ms <= 0:
+                    if t is None or ms is None or ms <= 0:
                         continue
                     t += shift
-                    if math.isfinite(t):
+                    if math.isfinite(t) and t >= 0:
                         out.append((t, ms))
             return out
     return []
