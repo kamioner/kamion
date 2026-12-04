@@ -37,25 +37,26 @@ namespace PhysicsRunner.Sim
         };
 
         public static string Dir => Path.Combine(RepoPaths.Root, "tests", "golden");
-        static string FileFor(string id) => Path.Combine(Dir, id.Replace('@', '_') + ".csv");
+        static string FileFor(string id, string directory) => Path.Combine(directory, id.Replace('@', '_') + ".csv");
         /// <summary>Decimation: 10 Hz for short runs, 2 Hz for runs longer than 40 s (keeps the files small).</summary>
         static int EveryFor(string id) => Suites.Find(id).duration > 40 ? 50 : 10;
         static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
-        public static void Write(string id, string telemetryCsv)
+        public static void Write(string id, string telemetryCsv, string goldenDirectory = null)
         {
-            var (header, rows) = Read(telemetryCsv);
+            goldenDirectory ??= Dir;
+            var (header, rows) = Read(telemetryCsv, "Fresh telemetry");
             int Every = EveryFor(id);
-            var idx = Columns.Select(c => Array.IndexOf(header, c)).ToArray();
+            var idx = Columns.Select(c => header[c]).ToArray();
             var sb = new StringBuilder();
             sb.AppendLine(string.Join(",", Columns));
             for (int i = Every - 1; i < rows.Count; i += Every)
             {
                 var r = rows[i];
-                sb.AppendLine(string.Join(",", idx.Select(j => j >= 0 ? double.Parse(r[j], Inv).ToString("G6", Inv) : "0")));
+                sb.AppendLine(string.Join(",", idx.Select(j => double.Parse(r[j], Inv).ToString("G6", Inv))));
             }
-            Directory.CreateDirectory(Dir);
-            File.WriteAllText(FileFor(id), sb.ToString());
+            Directory.CreateDirectory(goldenDirectory);
+            File.WriteAllText(FileFor(id, goldenDirectory), sb.ToString());
         }
 
         public sealed class ColumnResult
@@ -68,25 +69,25 @@ namespace PhysicsRunner.Sim
         }
 
         /// <summary>Compares a fresh telemetry CSV with the golden file. Returns per-column results.</summary>
-        public static List<ColumnResult> Compare(string id, string telemetryCsv)
+        public static List<ColumnResult> Compare(string id, string telemetryCsv, string goldenDirectory = null)
         {
-            var tol = LoadTolerances();
-            var (gh, grows) = Read(FileFor(id));
-            var (h, rows) = Read(telemetryCsv);
+            goldenDirectory ??= Dir;
+            var (gh, grows) = Read(FileFor(id, goldenDirectory), "Golden telemetry");
+            var (h, rows) = Read(telemetryCsv, "Fresh telemetry");
+            var tol = LoadTolerances(goldenDirectory);
             var res = new List<ColumnResult>();
             int Every = EveryFor(id);
             int n = Math.Min(grows.Count, rows.Count / Every);
             foreach (var col in Columns)
             {
                 if (col == "t") continue;
-                int gi = Array.IndexOf(gh, col), ci = Array.IndexOf(h, col);
-                if (gi < 0) continue;
+                int gi = gh[col], ci = h[col];
                 var (abs, rel) = tol.Columns.TryGetValue(col, out var tv) ? (tv[0], tv[1]) : (tol.DefaultAbs, tol.DefaultRel);
                 int outliers = 0; double maxd = 0;
                 for (int k = 0; k < n; k++)
                 {
                     double g = double.Parse(grows[k][gi], Inv);
-                    double v = ci >= 0 ? double.Parse(rows[k * Every + Every - 1][ci], Inv) : 0;
+                    double v = double.Parse(rows[k * Every + Every - 1][ci], Inv);
                     double d = Math.Abs(v - g);
                     maxd = Math.Max(maxd, d);
                     if (d > abs + rel * Math.Abs(g)) outliers++;
@@ -103,10 +104,10 @@ namespace PhysicsRunner.Sim
             public Dictionary<string, double[]> Columns = new Dictionary<string, double[]>();
         }
 
-        static Tolerances LoadTolerances()
+        static Tolerances LoadTolerances(string goldenDirectory)
         {
             var t = new Tolerances();
-            string p = Path.Combine(Dir, "tolerances.json");
+            string p = Path.Combine(goldenDirectory, "tolerances.json");
             if (!File.Exists(p)) return t;
             using var doc = JsonDocument.Parse(File.ReadAllText(p), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip });
             var root = doc.RootElement;
@@ -119,10 +120,19 @@ namespace PhysicsRunner.Sim
             return t;
         }
 
-        static (string[] header, List<string[]> rows) Read(string path)
+        static (Dictionary<string, int> header, List<string[]> rows) Read(string path, string role)
         {
             var lines = File.ReadAllLines(path);
-            var header = lines[0].Split(',');
+            if (lines.Length == 0 || string.IsNullOrWhiteSpace(lines[0]))
+                throw new InvalidDataException($"{role} CSV '{path}' has no header.");
+            var names = lines[0].Split(',');
+            var header = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int i = 0; i < names.Length; i++)
+                if (!header.TryAdd(names[i], i))
+                    throw new InvalidDataException($"{role} CSV '{path}' has duplicate header '{names[i]}'.");
+            var missing = Columns.Where(c => !header.ContainsKey(c)).ToArray();
+            if (missing.Length > 0)
+                throw new InvalidDataException($"{role} CSV '{path}' is missing required columns: {string.Join(", ", missing)}.");
             var rows = new List<string[]>(lines.Length);
             for (int i = 1; i < lines.Length; i++) if (lines[i].Length > 0) rows.Add(lines[i].Split(','));
             return (header, rows);
