@@ -2449,3 +2449,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Inwentaryzacja wykazała 81/81 zgodnych tras, a etap 1 i 2 preflightu przeszły z kodem 0 dla 68 i 81 regionów. Na kopii trasy C przy 1199 i 1201 limitach na 1200 punktów kod zmienił się z 0 na 1. Obejrzano cztery PNG.
 - Następny krok. Sprawdzić `Get-Content artifacts/codex-b403-s25/pytest-dist-gis.log -Tail 12` po zakończeniu biegu, zapisać WYNIKI.md i skopiować dowody.
+
+- Krok 5. Pełny przebieg 330/330 w 186,40 s, w tym dystrybucja 253/253 i cztery bramki GIS 77/77. Raport i dowody skopiowano ze sprawdzeniem SHA-256 do wspólnego katalogu zadania. Kafle do odświeżenia: 0. Odbiór Unity pozostaje do planowego importu po #12.
+- Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 6a8ea3ecd..codex-b403-s25`, następnie preflight i kontrola WorldRoute oraz High clear/overcast według WYNIKI.md.
