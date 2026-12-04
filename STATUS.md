@@ -2370,3 +2370,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja CLI na trójkach PNG: 4 FAIL / 11 PASS przed, 15 PASS po. Maskę wzorcową etykietujemy bez dylatacji, z sąsiedztwem 8-kierunkowym.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony. 137 PASS, w tym cztery wymagane bramki GIS. Obejrzano syntetyczne porównania i archiwum High clear/overcast. Raport i dowody skopiowano do wspólnego `artifacts/codex-b356-s25`. Unity #12 UNVERIFIED, 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b356-s25` i kontrola High clear/overcast według WYNIKI.md.
