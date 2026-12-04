@@ -2271,3 +2271,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. G3 14/14 na zweryfikowanym eksporcie, −0,45 m środkiem pasa i +0,50 m szerokim torem. Narzędzia 400/400, końcowe PC 127/127, GIS 77/77. Raport i obejrzane PNG skopiowano do wspólnego katalogu dowodów.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline ac4bb7c1b..codex-mainp2-fix-s25
+
+## codex-backlog-r16-s25
+
+- Baza 8c49522bb. Porównano zasady, HANDOVER, backlog i rundy 10–15. Runda 15 kończy się B-335. Do prób wybrano narzędzia offline i konfigurację audio.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/audio/tests
+
