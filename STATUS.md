@@ -2215,3 +2215,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Izolowane CSV: 12 prób z danymi niefinitywnymi nie zgłosiło wyjątku, a poprawne dane dały 17 zaliczonych kolumn. Wynik xUnit 1/13, log `artifacts/codex-b295-s25/dotnet-przed.log`.
 - Następny krok: `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~GoldenFinitenessTests` po wdrożeniu kontroli w `Golden.Read`.
+
+## codex-b295-s25 · walidacja skończoności
+
+- `Golden.Read` sprawdza każdą dostępną komórkę z kolumn objętych wzorcem i podaje ścieżkę, fizyczny wiersz, kolumnę oraz wartość. `--update-golden` obsługuje odmowę z kodem 1. Pełny xUnit 409/409, w tym 13/13 prób B-295 i 9/9 dotychczasowych scenariuszy wzorcowych.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

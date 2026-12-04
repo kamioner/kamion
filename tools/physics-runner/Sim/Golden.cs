@@ -54,7 +54,7 @@ namespace PhysicsRunner.Sim
             for (int i = Every - 1; i < rows.Count; i += Every)
             {
                 var r = rows[i];
-                sb.AppendLine(string.Join(",", idx.Select(j => j >= 0 ? double.Parse(r[j], Inv).ToString("G6", Inv) : "0")));
+                sb.AppendLine(string.Join(",", idx.Select(j => j >= 0 ? r[j].ToString("G6", Inv) : "0")));
             }
             Directory.CreateDirectory(goldenDir);
             File.WriteAllText(FileFor(id, goldenDir), sb.ToString());
@@ -89,8 +89,8 @@ namespace PhysicsRunner.Sim
                 int outliers = 0; double maxd = 0;
                 for (int k = 0; k < n; k++)
                 {
-                    double g = double.Parse(grows[k][gi], Inv);
-                    double v = ci >= 0 ? double.Parse(rows[k * Every + Every - 1][ci], Inv) : 0;
+                    double g = grows[k][gi];
+                    double v = ci >= 0 ? rows[k * Every + Every - 1][ci] : 0;
                     double d = Math.Abs(v - g);
                     maxd = Math.Max(maxd, d);
                     if (d > abs + rel * Math.Abs(g)) outliers++;
@@ -123,12 +123,29 @@ namespace PhysicsRunner.Sim
             return t;
         }
 
-        static (string[] header, List<string[]> rows) Read(string path)
+        // Check every row before sampling or truncating the traces for comparison.
+        static (string[] header, List<double[]> rows) Read(string path)
         {
             var lines = File.ReadAllLines(path);
             var header = lines[0].Split(',');
-            var rows = new List<string[]>(lines.Length);
-            for (int i = 1; i < lines.Length; i++) if (lines[i].Length > 0) rows.Add(lines[i].Split(','));
+            var indices = Enumerable.Range(0, header.Length).Where(j => Columns.Contains(header[j])).ToArray();
+            var rows = new List<double[]>(lines.Length - 1);
+            for (int i = 1; i < lines.Length; i++)
+            {
+                if (lines[i].Length == 0) continue;
+                var fields = lines[i].Split(',');
+                var values = new double[fields.Length];
+                foreach (int j in indices)
+                {
+                    if (j >= fields.Length) break;
+                    double value = double.Parse(fields[j], Inv);
+                    if (!double.IsFinite(value))
+                        throw new InvalidDataException(
+                            $"{path}: line {i + 1}, column '{header[j]}': non-finite value '{fields[j]}'.");
+                    values[j] = value;
+                }
+                rows.Add(values);
+            }
             return (header, rows);
         }
     }
