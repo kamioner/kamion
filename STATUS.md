@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `27b19e610`. ADR 0111 i raport SBS r3 potwierdzają wymaganie jednej rewizji. Kompozytor sprawdza metadane w obrębie stanu, a raport przyjmuje mieszane rewizje i wyświetla pierwszy rekord. Brak wcześniejszej realizacji B-236 w kodzie i raportach.
 - Następny krok po zapisie syntetycznej próby przed zmianą. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py`.
+
+## codex-b236-s25 · próba przed zmianą
+
+- Trzy syntetyczne rundy (cztery stany z tym samym rosterem, w tym dwie mutacje High-clear) dały 8 porównań trendu. W przypadku dwóch capture raport pokazał SHA pierwszego. Dotychczasowe testy raportu 34/34.
+- Następny krok po wdrożeniu kontroli rewizji. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py`.
