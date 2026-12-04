@@ -2248,3 +2248,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b317-s25 — zgodność z importerem trasy
 - `RegionImporter` odczytuje także `maxspeed_kmh`. Preflight wymaga listy liczb lub `null`; pusta lista zachowuje obsługiwany przez importer przypadek zastępczy. Regresja 19/19.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/build12-scope.py --stage 2 --mode reimport` i końcowy przebieg bramek.
+
+### codex-b317-s25 — odbiór offline
+- Finalna regresja 3/19 przed i 19/19 po, bramki GIS 77/77 i dystrybucja 158/158. Odczyt obu zakresów 68/68 oraz 81/81 dał identyczne plany przed i po. Obejrzano cztery PNG. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git log --first-parent --oneline d8e750e81..codex-b317-s25`, integracja i `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/build12-scope.py --stage 2 --mode reimport`. Kontrola Unity przy planowym imporcie według `artifacts/codex-b317-s25/WYNIKI.md`.
