@@ -26,7 +26,8 @@ Checks (exit 1 when one fails):
   - catalog coverage: every Data/Regions/<id> with route_start.json is in the catalog (failure); a catalog region
     outside d67-full is only a WARNING (no owner rule says d67-full = every region; e.g. dk19-tiles-s23 adds regions
     outside it);
-  - --log: every expected scene that exists on disk is in the "[BUILD] Windows x64 ... scenes=[...]" line.
+  - --log: every composed region scene is in the "[BUILD] Windows x64 ... scenes=[...]" line. Callers may also
+    require particular paths in the log regardless of their presence on disk.
 Standard library only.
 """
 from __future__ import annotations
@@ -121,7 +122,8 @@ def log_scenes(log_text: str) -> list[str]:
 
 
 def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_tiles: bool, require_high: bool,
-          with_high: bool = True, log_text: str | None = None, *, strict_region_log: bool = False) -> dict:
+          with_high: bool = True, log_text: str | None = None, *, strict_region_log: bool = False,
+          required_log_scenes: tuple[str, ...] = ()) -> dict:
     """With strict_region_log (#12), require all four scene paths per region in the log regardless of disk state."""
     cat = json.loads(catalog.read_text(encoding="utf-8-sig"))
     errors: list[str] = []
@@ -152,7 +154,7 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
         expected_in_log = expected
         if strict_region_log:
             expected_in_log = [r[k]["path"] for r in rows for k, _, _ in SCENE_VARIANTS]
-        missing_in_log = [s for s in expected_in_log if s not in built_paths]
+        missing_in_log = [s for s in (*required_log_scenes, *expected_in_log) if s not in built_paths]
         result["log"] = {"scenes": len(built), "missingInLog": missing_in_log,
                          "regionsInLog": pb.regions_from_log(log_text), "tileRegionsInLog": pb.tile_regions_from_log(log_text)}
         failures += [f"log: expected scene not in the build: {s}" for s in missing_in_log]

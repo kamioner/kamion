@@ -2275,3 +2275,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-dist-merge-s25 — rozpoznanie
 - Stan przed integracją `8c49522bb`. Żadna z pięciu gałęzi nie jest przodkiem HEAD. Raporty źródłowe potwierdzają oddzielne odbiory offline.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/scripts tools/pcperf/tests
+
+- B-314: odbiór #12 wymaga Boot i DrivingLab obok ścisłej listy regionów. Baza przed scaleniem: 421/421.
+- Następny krok: git merge --no-ff --no-commit codex-b316-s25

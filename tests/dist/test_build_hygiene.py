@@ -29,11 +29,13 @@ pw = cbs.pw          # package-windows.py (same module instance as check-build-s
 pb = pw.postbuild    # postbuild-windows.py
 SHA = "e28533ca31"
 W = "Assets/_Generated/World/"
+BOOT = "Assets/_Project/Core/Scenes/Boot.unity"
+DRIVING_LAB = "Assets/_Project/World/Scenes/DrivingLab.unity"
 
 
-def log_line(scenes: list[str]) -> str:
+def log_line(scenes: list[str], base_scenes: tuple[str, ...] = (BOOT,)) -> str:
     return ("[BUILD] Windows x64 \u2192 C:/k/Kamion.exe (development=False, worldHigh=True) scenes=["
-            + ", ".join(["Assets/_Project/Core/Scenes/Boot.unity"] + scenes) + "]\n")
+            + ", ".join((*base_scenes, *scenes)) + "]\n")
 
 
 def region_scenes(rid: str, tile: bool) -> list[str]:
@@ -260,6 +262,37 @@ def test_scene_check_cli_exit_codes(tmp_path, capsys):
 
 
 # ---------------------------------------------------------------- the real catalog (data-driven, no hard-coded counts)
+
+@pytest.mark.parametrize(("stage", "region_count"), [(1, 68), (2, 81)])
+@pytest.mark.parametrize("missing", [(), (BOOT,), (DRIVING_LAB,), (BOOT, DRIVING_LAB)],
+                         ids=["complete", "without-boot", "without-driving-lab", "without-both"])
+def test_build12_startup_scenes(stage, region_count, missing, tmp_path, monkeypatch, capsys):
+    monkeypatch.syspath_prepend(str(REPO / "scripts"))
+    build12 = load("build12_scope_t", "build12-scope.py")
+    plan = build12.scope(stage)
+    assert plan["errors"] == []
+    assert len(plan["regionIds"]) == region_count
+    scenes = [build12.cbs.scene_path(region, high, tile) for region in plan["regionIds"]
+              for high in (False, True) for tile in (False, True)]
+    fake_project(tmp_path / "game", [BOOT, DRIVING_LAB, *scenes])
+    log = tmp_path / "build-win.log"
+    log.write_text(log_line(scenes, tuple(s for s in (BOOT, DRIVING_LAB) if s not in missing)), encoding="utf-8")
+    monkeypatch.setattr(build12, "scope", lambda stage: plan)
+    monkeypatch.setattr(build12, "ROOT", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--stage", str(stage), "--mode", "scenes", "--log", str(log)])
+
+    exit_code = build12.main()
+    captured = capsys.readouterr()
+    if missing:
+        assert exit_code == 1, captured.out[-400:]
+        assert captured.err.splitlines() == [f"log: expected scene not in the build: {s}" for s in missing]
+        assert captured.out == ""
+    else:
+        assert exit_code == 0, captured.err
+        result = json.loads(captured.out)
+        assert result["log"]["scenes"] == 4 * region_count + 2
+        assert result["log"]["missingInLog"] == []
+
 
 def test_real_catalog_resolves_and_covers_region_data():
     cat = json.loads(pw.REGION_CATALOG.read_text(encoding="utf-8-sig"))
