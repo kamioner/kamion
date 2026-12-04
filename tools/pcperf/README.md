@@ -58,3 +58,20 @@ Kod procesu różny od zera lub timeout wrappera daje `INVALID` i exit 2. Histor
 `gate_eligible=false` z adnotacją o braku potwierdzenia zakończenia procesu. Wadliwe metadane dają błąd formatu
 i exit 2. Tryb `-NoParse` zapisuje metadane i zwraca 0 przy kodzie procesu 0 i obecnym `run.json`. Błąd procesu,
 timeout lub brak `run.json` daje exit 2.
+
+## Zakłócenia w serii pomiarów
+
+`sweep/analyze.py` odczytuje opis zakłóceń z `contention.json` w katalogu serii. Opcja `--contention-file` wskazuje
+plik spoza tego katalogu, np. przy analizie archiwum D83 z listopada 2026.
+
+```powershell
+uv run --no-project --with numpy python tools/pcperf/sweep/analyze.py <katalog-serii> --contention-file docs/reports/data/pc-budget-s23/contention.json
+```
+
+Plik zawiera obiekt z listą `windows`. Każde okno ma `start` i `end` w formacie `YYYY-MM-DDTHH:MM:SS` oraz pole
+`source` ze wskazaniem dowodu dla tego okna w danej serii. Używaj lokalnego czasu maszyny pomiarowej, tego samego
+co `timestamp` w `pc-metrics-meta.json`. Klasyfikacja uwzględnia start przebiegu, wlicza lewą granicę przedziału
+i pomija prawą. Dane bez pliku opisu mają puste `contended` w CSV i `?` w tabeli. Przy dostępnym opisie `0` oznacza
+brak dopasowania do udokumentowanych okien, również przy jawnej pustej liście `windows`. Dla `1` kolumna
+`contention_sources` podaje źródła wszystkich dopasowanych okien. Błędny opis lub brak jawnie wskazanego pliku
+kończy analizę kodem 2 przed zapisem wyników.

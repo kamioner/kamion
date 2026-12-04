@@ -1,14 +1,50 @@
 """pc-budget-s23 (D83): aggregate the sweep (runs/<point>__<cfg>/pc-report.json) and fit frame cost vs tris/draws per tier.
 
 usage: uv run --no-project --with numpy python tools/pcperf/sweep/analyze.py <artifacts/pc-budget-s23>
+writes contention annotations from <dir>/contention.json or --contention-file PATH.
 writes <dir>/summary.csv and <dir>/fit.json; prints a markdown table.
 """
-import csv, json, sys
+import argparse
+import csv
+import json
 from datetime import datetime
 from pathlib import Path
+
 import numpy as np
 
-root = Path(sys.argv[1])
+
+def load_contention_windows(path):
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(data, dict) or not isinstance(data.get("windows"), list):
+        raise ValueError("expected an object with a windows list")
+
+    windows = []
+    for index, window in enumerate(data["windows"], start=1):
+        try:
+            start = datetime.strptime(window["start"], "%Y-%m-%dT%H:%M:%S")
+            end = datetime.strptime(window["end"], "%Y-%m-%dT%H:%M:%S")
+            source = window["source"].strip()
+        except (KeyError, TypeError, ValueError, AttributeError) as error:
+            raise ValueError(f"window {index}: expected start, end and source") from error
+        if start >= end or not source:
+            raise ValueError(f"window {index}: start must precede end and source must be nonempty")
+        windows.append((start, end, source))
+    return windows
+
+
+parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+parser.add_argument("root", type=Path, help="directory containing runs/")
+parser.add_argument("--contention-file", type=Path, help="defaults to ROOT/contention.json if present")
+args = parser.parse_args()
+root = args.root
+contention_path = args.contention_file if args.contention_file is not None else root / "contention.json"
+contention_windows = None
+try:
+    if args.contention_file is not None or contention_path.exists():
+        contention_windows = load_contention_windows(contention_path)
+except (OSError, ValueError) as error:
+    parser.error(f"{contention_path}: {error}")
+
 rows = []
 for d in sorted((root / "runs").iterdir()):
     rep = d / "pc-report.json"
@@ -19,11 +55,15 @@ for d in sorted((root / "runs").iterdir()):
     m = r["metrics"]
     point, cfg = d.name.split("__")
     ts = datetime.strptime(meta["timestamp"], "%Y%m%d-%H%M%S")
+    sources = []
+    contended = None
+    if contention_windows is not None:
+        sources = [source for start, end, source in contention_windows if start <= ts < end]
+        contended = int(bool(sources))
     g = lambda k, q="p50": (m.get(k) or {}).get(q)
     rows.append(dict(
-        point=point, cfg=cfg, tier=r["display"].get("qualityName"), start=ts.strftime("%m-%d %H:%M"),
-        # another agent's full pytest (CPU) ran ~02:41-03:40 on 17.11 (lead's note)
-        contended=int(ts.day == 17 and (ts.hour, ts.minute) <= (3, 40)),
+        point=point, cfg=cfg, tier=r["display"].get("qualityName"), start=ts.isoformat(sep=" "),
+        contended=contended, contention_sources=" | ".join(dict.fromkeys(sources)),
         frame_p50=g("frame_ms"), frame_p95=g("frame_ms", "p95"), frame_p99=g("frame_ms", "p99"),
         cpu_p50=g("cpu_main_ms"), gpu_p50=g("gpu_ms"), gpu_samples=g("gpu_ms", "samples"), frames=m.get("frames_window"),
         draws_p50=g("draw_calls"), draws_p95=g("draw_calls", "p95"), setpass_p50=g("setpass"),
@@ -72,7 +112,8 @@ fit = json.loads(json.dumps(fit, default=float))
 print("| punkt | cfg | start | obc. | p50 | p95 | p99 | CPU p50 | GPU p50 | draws p50/p95 | tris p50/p95 [M] | werdykt |")
 print("|---|---|---|---|---|---|---|---|---|---|---|---|")
 for x in rows:
-    print(f"| {x['point']} | {x['cfg']} | {x['start']} | {'T' if x['contended'] else ''} | {x['frame_p50']:.2f} | {x['frame_p95']:.2f} | "
+    contention_mark = {1: "T", 0: "", None: "?"}[x["contended"]]
+    print(f"| {x['point']} | {x['cfg']} | {x['start']} | {contention_mark} | {x['frame_p50']:.2f} | {x['frame_p95']:.2f} | "
           f"{x['frame_p99']:.2f} | {x['cpu_p50'] or 0:.2f} | {x['gpu_p50'] or 0:.2f} | {x['draws_p50']:.0f}/{x['draws_p95']:.0f} | "
           f"{x['tris_p50']/1e6:.2f}/{x['tris_p95']/1e6:.2f} | {x['verdict']} |")
 print(json.dumps(fit, indent=1))

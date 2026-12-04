@@ -2174,3 +2174,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Rezerwacja świeżego katalogu zachowuje metadane sceny i warunki błędu procesu w trybie NoParse.
 - Następny krok: git merge --no-ff --no-commit codex-b286-s25.
+
+## codex-tools-merge-s25 · codex-b286-s25
+
+- Dodano klasyfikację zakłóceń w analizie serii PC oraz opis formatu i zachowanych kontroli pomiaru.
+- Następny krok: git merge --no-ff --no-commit codex-b287-s25.
