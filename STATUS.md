@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-285 otwarte. Wrapper przyjmuje zajęty `-OutDir`, a dwa wywołania seryjne zakładają plik przechwytywania stdout w katalogu pomiaru przed startem.
 - Następny krok. Dodać próbę atrapową i uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist/test_pc_metrics_outdir.py` na obecnym kodzie.
+
+## codex-b285-s25 · reprodukcja offline
+
+- Osiem prób regresji na atrapach. Stary wrapper uruchamia playera na starym katalogu i zapisuje nowe pliki, a dla zastanego `run.json` woła parser nawet przy braku nowych danych playera.
+- Następny krok. Po rezerwacji `-OutDir` uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist/test_pc_metrics_outdir.py`.
