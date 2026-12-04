@@ -103,10 +103,13 @@ def approach(section, sign, edge, paint_z):
         return {"result": "kerb_without_measured_road_join",
                 "walk_z_m": None if walk is None else walk[3]}
     step = high - low
+    walk = min((r for r in nearby if r[0] == "walk" and r[2] >= x - EPS),
+               key=lambda r: r[2], default=None)
     return {"result": "raised" if step > pavements.CROSSING_KERB_M + 0.005 else "lowered",
             "kerb_src": src, "gap_from_paint_m": x - edge, "offset_m": sign * x,
             "gutter_z_m": low, "kerb_top_z_m": high, "step_m": step,
-            "walk_z_m": None if walk is None else walk[3], "walk_src": None if walk is None else walk[1]}
+            "walk_z_m": None if walk is None else walk[3], "walk_src": None if walk is None else walk[1],
+            "walk_gap_from_kerb_m": None if walk is None else walk[2] - x}
 
 
 def inventory(w, trace, decisions):
@@ -191,7 +194,7 @@ def measure(row):
 
 
 def export_sections(out, region, states):
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageDraw, ImageFont
 
     before = {r["osm_node"]: r for r in states["before"]["p10_osm"]}
     after = {r["osm_node"]: r for r in states["after"]["p10_osm"]}
@@ -212,20 +215,28 @@ def export_sections(out, region, states):
             writer.writerows(rows)
 
     def choose(mode, accept):
-        return next((r["osm_node"] for r in after.values() if r["mode"] == mode and r["osm_node"] in before
-                     and before[r["osm_node"]].get("result") == "measured_section"
-                     and any(accept(r.get(side, {}).get("step_m", -1)) for side in "LR")), None)
+        candidates = [r for r in after.values() if r["mode"] == mode and r["osm_node"] in before
+                      and before[r["osm_node"]].get("result") == "measured_section"
+                      and any(accept(r.get(side, {}).get("step_m", -1)) for side in "LR")]
+        best = max(candidates, default=None, key=lambda r: sum(bool(r.get(side, {}).get("walk_src")) for side in "LR"))
+        return None if best is None else best["osm_node"]
 
     examples = [node for node in (choose("ribbon", lambda h: 0 < h <= 0.025),
                                   choose("junction", lambda h: h >= 0.10)) if node is not None]
     palette = dict(road="#666a6f", paint="#ffffff", kerb="#ffb44c", walk="#7ec6e0", island="#9ec578")
     if examples:
+        try:
+            font_name = ImageFont.truetype("segoeui.ttf").path
+        except OSError:
+            font_name = "DejaVuSans.ttf"
+        title_font, text_font, scale_font = (ImageFont.truetype(font_name, size) for size in (20, 16, 13))
         for key, table in (("before", before), ("after", after)):
             im = Image.new("RGB", (880, 78 + 216 * len(examples)), "#1e252a")
             draw = ImageDraw.Draw(im)
-            draw.text((22, 16), f"{region} | {key} | NMT / przekroj siatki", fill="white", font_size=20)
-            for i, (name, color) in enumerate(palette.items()):
-                draw.text((22 + 105 * i, 50), name, fill=color, font_size=15)
+            label = {"before": "przed", "after": "po"}[key]
+            draw.text((22, 16), f"{region} | {label} | NMT / przekrój siatki", fill="white", font=title_font)
+            for i, (name, color) in enumerate(zip(("jezdnia", "P-10", "krawężnik", "chodnik", "wyspa"), palette.values())):
+                draw.text((22 + 105 * i, 50), name, fill=color, font=text_font)
             for i, node in enumerate(examples):
                 row = table[node]
                 base = 78 + i * 216
@@ -237,9 +248,9 @@ def export_sections(out, region, states):
                     h = row.get(side, {}).get("step_m")
                     rise.append(f"{side}: {h * 100:.1f} cm" if h is not None else f"{side}: brak pomiaru")
                 draw.text((22, base), f"OSM {node} | {row['mode']} | {row['decision']['reason']} | {' / '.join(rise)}",
-                          fill="white", font_size=16)
-                draw.text((22, base + 26), f"Skala pionowa 120 px/m | punkt odniesienia {z0:.2f} m", fill="#b9c9d0",
-                          font_size=13)
+                          fill="white", font=text_font)
+                draw.text((22, base + 26), f"Skala pozioma {390 / radius:.1f} px/m | pionowa 120 px/m | Z₀ {z0:.2f} m",
+                          fill="#b9c9d0", font=scale_font)
                 for label in palette:
                     for kind, _, x0, a, x1, b in row["section"]:
                         if kind == label and max(abs(a - z0), abs(b - z0)) < 0.9:

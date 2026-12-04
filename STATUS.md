@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest oddzielnie: 1/1. Przekroje obu stron wykazują 13 cm w płycie i przy trymie oraz 2 cm na zwykłym przejściu. Obydwa pasy dotykowe leżą na odpowiadających chodnikach, za krawężnikami. P-10 omija wyspę.
 - Następny krok po pomiarze. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/crossing_access_b271.py artifacts/codex-b271-s25 --render-only`
+
+## codex-b271-s25 · odczyt C
+
+- Obejrzano PNG przed/po. W C zachowały się 62 zebry OSM. Co najmniej jeden uskok ≥ 10 cm wykazano przy 18 zebrach po obniżeniach, wobec 52 przed. Łącznie 31 stron z takim uskokiem, w tym 27 wewnątrz trymu i 4 przy trymie. Dojlidy w trakcie pomiaru.
+- Następny krok po pomiarze. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/crossing_access_b271.py artifacts/codex-b271-s25 --render-only bialystok-dojlidy`
