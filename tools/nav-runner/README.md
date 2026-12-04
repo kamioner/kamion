@@ -31,6 +31,19 @@ reguły `abs(actual - expected) <= turnTolDeg`. Raport trasy zawiera
 `turnToleranceDeg` oraz `turnMismatchIndices`, czyli indeksy manewrów
 liczone od zera, których kąt przekroczył tolerancję.
 
+Runner i xUnit sprawdzają też koszt planera. Wzorzec `costS` jest
+wymaganą, skończoną i nieujemną liczbą sekund. Porównanie korzysta
+z niezaokrąglonego kosztu planera i przechodzi przy różnicy bezwzględnej
+do 1,1 s włącznie (`WORKING_VALUE`). To najmniejsza wielokrotność 0,1 s
+(rozdzielczość zapisu wzorca), która obejmuje zastany dryf wszystkich
+36 tras na KRTG v2 o SHA-256
+`00234fd8bb08de2c63585e744809c3fd5b5fd08016ad989b4cc617a6019a6c0e`.
+Różnica wyniosła 0,46703 s na G01 i maksymalnie 1,06705 s na G22.
+Raport podaje `costSeconds`, `expectedCostSeconds`, `costToleranceSeconds`
+i `costMatches`. Odchylenie ponad próg powoduje `COST-MISMATCH`, zalicza
+trasę do rozbieżności i daje kod 2. Brak lub nieprawidłowa wartość
+`costS` daje `golden.error` z ID trasy i kod 2.
+
 Kod wyjścia 0 oznacza zaliczone sprawdzenia. Kod 2 oznacza problem ze
 wzorcami tras lub niezaliczoną próbę czasu i alokacji. W obu przypadkach
 `--report` zapisuje wynik. Kod 1 oznacza błąd użycia albo odczytu grafu

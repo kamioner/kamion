@@ -100,6 +100,11 @@ namespace NavRunner
                     var b = new Vector2(to[0].GetSingle(), to[1].GetSingle());
                     string id = r.GetProperty("id").GetString();
                     string label = r.GetProperty("label").GetString();
+                    if (!r.TryGetProperty("costS", out var cost) || cost.ValueKind != JsonValueKind.Number ||
+                        !cost.TryGetDouble(out double expectedCostSeconds) ||
+                        !double.IsFinite(expectedCostSeconds) || expectedCostSeconds < 0)
+                        throw new FormatException($"{id}: 'costS' must be a finite, non-negative number of seconds.");
+
                     var st = planner.Plan(a, float.NaN, b, p);
                     if (st != PlanStatus.Ok)
                     {
@@ -113,6 +118,9 @@ namespace NavRunner
                     double expectedLengthM = r.GetProperty("lengthM").GetDouble();
                     var expectedManeuvers = r.GetProperty("maneuvers");
                     bool lengthMatches = Math.Abs(p.Length - expectedLengthM) <= lenTol;
+                    bool costMatches = GoldenCost.Matches(expectedCostSeconds, p.CostSeconds);
+                    if (!costMatches)
+                        Console.WriteLine($"{id}: COST-MISMATCH, expected {expectedCostSeconds:G} s, actual {p.CostSeconds:G} s, tolerance {GoldenCost.ToleranceSeconds:G} s");
                     int expectedCount = expectedManeuvers.GetArrayLength();
                     bool maneuversMatch = p.ManCount == expectedCount;
                     var maneuvers = new Maneuver[p.ManCount];
@@ -138,13 +146,14 @@ namespace NavRunner
                         }
                     }
 
-                    bool matches = lengthMatches && maneuversMatch;
+                    bool matches = lengthMatches && costMatches && maneuversMatch;
                     if (!matches) failed++;
                     routes.Add(new
                     {
-                        id, label, planStatus = st.ToString(), matches, lengthMatches, maneuversMatch,
+                        id, label, planStatus = st.ToString(), matches, lengthMatches, costMatches, maneuversMatch,
                         lengthM = p.Length, costSeconds = p.CostSeconds, expanded = planner.LastExpanded,
                         maneuvers, expectedLengthM, lengthToleranceM = lenTol,
+                        expectedCostSeconds, costToleranceSeconds = GoldenCost.ToleranceSeconds,
                         expectedManeuvers = expectedManeuvers.Clone(), turnToleranceDeg = turnTol, turnMismatchIndices
                     });
                     Console.WriteLine($"{id} {label}: {p.Length:F1} m ({(lengthMatches ? "OK" : "LEN-MISMATCH")}), {p.ManCount} man ({(maneuversMatch ? "OK" : "MAN-MISMATCH")}), cost {p.CostSeconds:F0} s, expanded {planner.LastExpanded}");

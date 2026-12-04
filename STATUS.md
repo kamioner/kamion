@@ -2209,5 +2209,10 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b299-s25 · odtworzenie
 
 - Kod, HANDOVER i raporty potwierdzają lukę. Na przypiętym KRTG v2 (SHA-256 00234fd8bb08de2c63585e744809c3fd5b5fd08016ad989b4cc617a6019a6c0e) wzorzec oraz mutacja G01 na 9999 s dają po 36 tras, 0 rozbieżności i kod 0.
-- Pomiar: G01 156,6 → 157,06918 s, największy dryf w 36 trasach to ok. 1,07 s na G22.
+- Pomiar: G01 156,6 → 157,06703 s, największy dryf w 36 trasach to ok. 1,07 s na G22.
 - Następny krok: wdrożyć kontrolę kosztu i uruchomić `dotnet test tools/nav-runner -c Release`.
+
+## codex-b299-s25 · implementacja
+
+- CLI i xUnit sprawdzają koszt przy progu 1,1 s. Raport podaje koszt oczekiwany, próg i wynik. Dodano regresje mutacji, granicy, błędnych wartości oraz ponownego zapisu wzorca.
+- Następny krok: `dotnet test tools/nav-runner -c Release`, następnie powtórzyć próby CLI na zapisanym KRTG i uruchomić cztery bramki GIS.
