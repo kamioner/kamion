@@ -64,3 +64,7 @@ Walidacja r3 zakończona. Pojedynczy pytest raportu: 34/34 PASS. Audyt główny 
 Raport kwalifikuje rewizję rundy jako `CONSISTENT`, gdy wszystkie przechwycenia dostępnych stanów mają ten sam pełny SHA commitu renderu i tę samą bazę main. Dwa różne SHA dla któregokolwiek pola dają `MIXED_REVISIONS` i listę stanów, numerów przechwyceń w metrykach oraz identyfikatorów kamer. Brak pełnych metadanych przy braku konfliktu daje `UNVERIFIED`. Status dotyczy rewizji dostępnych stanów.
 
 Rundy mieszane lub niezweryfikowane pozostają dostępne do przeglądu arkuszy. Zapisane oceny D51 zachowują przypisanie do pary według SHA obrazu lub do migawki z zastrzeżeniem. Trendy z udziałem takiej rundy mają status `UNQUALIFIED_REVISIONS`. Dwie wewnętrznie spójne rundy mogą pochodzić z różnych rewizji i podlegają dotychczasowym testom zgodności próbek.
+
+## Kolizje identyfikatorów publikacji (B-417)
+
+Raport sprawdza wynikowe identyfikatory wszystkich przebiegów przed utworzeniem katalogu docelowego, kopiowaniem lub usuwaniem plansz. Porównanie pomija wielkość liter, aby katalogi plansz pozostały rozłączne także na Windows. Komunikat o kolizji wskazuje obie ścieżki wejściowe, a istniejąca publikacja zachowuje dotychczasowe pliki.

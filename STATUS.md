@@ -2550,3 +2550,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja na kodzie bazowym: 6/6 wariantów kolizji nie spełnia odbioru, a kontrola dwóch różnych ID przechodzi. Próby obejmują kopiowanie i usunięcie planszy w High clear i overcast, również przy kolizji wielkości liter na Windows.
 - Następny krok: przenieść kontrolę ID przed publikację i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
+
+- Walidacja ID działa przed pierwszą operacją na wyjściu i wskazuje obie ścieżki. Zapisano regułę w ADR 0111. Testy SBS 148/148, w tym 6/6 regresji i kontrola dwóch poprawnych publikacji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
