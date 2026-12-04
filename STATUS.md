@@ -2771,3 +2771,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównano 6 wywołań CLI na tych samych trzech śladach. Kontrola 3 kolekcje i kod 1 w obu wersjach. Cofnięcie na końcu daje 0 → 2, a cofnięcie w środku 1 → 2. Obejrzano obie plansze CLI oraz archiwalne High clear i overcast.
 - Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-b443-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b443-s25' -Recurse -Force`.
+
+- Opublikowano WYNIKI.md z wierszem do ODBIOR-12 i kopiami dowodów. Zweryfikowano 47/47 sum SHA-256 i 11/11 odsyłaczy. Odbiór playera #12 oraz świeże kadry pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b443-s25/WYNIKI.md'` i przeliczyć pełny zapis oraz dwie kopie z cofniętym licznikiem.
