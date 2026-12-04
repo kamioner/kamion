@@ -2409,3 +2409,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b398-s25
 - Krok 1. Przeczytano zasady, raport rundy 19 i ADR 0333/0266. Na bazie cbada7ece brak run.json, brak pola i błędne pole dały fałszywą klasyfikację czystą. B-252 istnieje w osobnej gałęzi (33f1cc206), poza bazą zadania. Dowód w artifacts/codex-b398-s25/przed.log.
 - Następny krok. `git show 33f1cc206 -- tools/pcperf docs/adr/0333-pomiar-plynnosci-sonda-obciazenia-systemu.md` i przeniesienie zależności B-252 do własnej gałęzi.
+- Krok 2. Przeniesiono kod, testy i ADR z 33f1cc206 (B-252) jako zależność w osobnym commicie. Testy atrybucji: 5/5.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pacing_attribution.py` po dodaniu walidacji zegara.

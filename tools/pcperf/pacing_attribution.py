@@ -1,10 +1,11 @@
-"""Frame-pacing attribution (ADR 0333): split slow frames of a player run into "clean" and "contended" seconds.
+"""Frame-pacing attribution (ADR 0333): split slow frames into clean, contended and unsampled.
 
 Joins the player's per-frame CSV (frametimes.csv v1 from -shot/-quit_t runs, or frames.csv from -metrics runs) with
 sysload.csv written next to it by scripts/sysload-sampler.ps1 (CPU of the game / everything else, foreground window,
-GPU P-state). A frame is "contended" when the sysload sample covering it shows other processes above --other-cpu
-(% of the whole machine), the game window not in the foreground, or (with --gpu-util-margin) GPU utilisation far above
-what the game's own GPU time explains. The foreground rule is opt-in (--require-foreground). Gate 3 (D69: <= 12 frames > 40 ms per trip) should be judged on the clean part;
+GPU P-state). A frame is "contended" when the sysload sample covering it shows other processes at or above --other-cpu
+(% of the whole machine), a GPU P-state outside P0–P2, or the game window outside the foreground when
+--require-foreground is enabled. Without any contention signal, clean requires a valid other-CPU reading.
+Gate 3 (D69: <= 12 frames > 40 ms per trip) should be judged on the clean part;
 the contended part says the measurement was disturbed, not that the game hitched.
 
 Usage:
@@ -19,6 +20,7 @@ import argparse
 import bisect
 import csv
 import json
+import math
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
@@ -28,8 +30,8 @@ from pathlib import Path
 @dataclass
 class Sample:
     t: float            # t_game_s (process clock) shifted by -offset -> player clock
-    cpu_other: float
-    cpu_game: float
+    cpu_other: float | None
+    cpu_game: float | None
     game_fg: bool
     fg_name: str
     pstate: str
@@ -47,6 +49,7 @@ class Result:
     seconds_sampled: int = 0
     seconds_contended: int = 0
     reasons: Counter = field(default_factory=Counter)
+    unsampled_reasons: Counter = field(default_factory=Counter)
     contenders: Counter = field(default_factory=Counter)
     clean_slow_list: list = field(default_factory=list)
 
@@ -79,11 +82,12 @@ def read_frames(run: Path) -> list[tuple[float, float]]:
     return []
 
 
-def _f(x: str) -> float | None:
+def _f(x: str | None) -> float | None:
     try:
-        return float(x)
+        value = float(x)
     except (TypeError, ValueError):
         return None
+    return value if math.isfinite(value) else None
 
 
 def read_sysload(path: Path, offset_s: float) -> list[Sample]:
@@ -95,8 +99,8 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
                 continue
             out.append(Sample(
                 t=t - offset_s,
-                cpu_other=_f(row.get("cpu_other_pct")) or 0.0,
-                cpu_game=_f(row.get("cpu_game_pct")) or 0.0,
+                cpu_other=_f(row.get("cpu_other_pct")),
+                cpu_game=_f(row.get("cpu_game_pct")),
                 game_fg=row.get("game_fg") == "1",
                 fg_name=row.get("fg_name") or "",
                 pstate=row.get("gpu_pstate") or "",
@@ -109,7 +113,7 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
 
 def contention_reasons(s: Sample, other_cpu: float, require_fg: bool) -> list[str]:
     r = []
-    if s.cpu_other >= other_cpu:
+    if s.cpu_other is not None and s.cpu_other >= other_cpu:
         r.append(f"other_cpu>={other_cpu:g}%")
     if require_fg and not s.game_fg:
         r.append("not_foreground")
@@ -139,6 +143,7 @@ def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_
         i = bisect.bisect_left(ts, t)
         if i >= len(samples) or samples[i].t - t > max_gap_s:
             res.slow_unsampled += 1
+            res.unsampled_reasons["no_covering_sample"] += 1
             continue
         s = samples[i]
         reasons = contention_reasons(s, other_cpu, require_fg)
@@ -149,6 +154,9 @@ def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_
             for item in s.top.split(";")[:3]:
                 if ":" in item:
                     res.contenders[item.split(":", 1)[0]] += 1
+        elif s.cpu_other is None:
+            res.slow_unsampled += 1
+            res.unsampled_reasons["cpu_other_unavailable"] += 1
         else:
             res.slow_clean += 1
             res.clean_slow_list.append((round(t, 2), round(ms, 1), round(s.cpu_other, 1)))
@@ -181,6 +189,8 @@ def main(argv=None) -> int:
     print(f"sysload seconds {r.seconds_sampled}, contended {r.seconds_contended}")
     if r.reasons:
         print("reasons:", ", ".join(f"{k}={v}" for k, v in r.reasons.most_common()))
+    if r.unsampled_reasons:
+        print("unsampled reasons:", ", ".join(f"{k}={v}" for k, v in r.unsampled_reasons.most_common()))
     if r.contenders:
         print("top other processes during contended slow frames:",
               ", ".join(f"{k}={v}" for k, v in r.contenders.most_common(8)))
@@ -192,6 +202,7 @@ def main(argv=None) -> int:
             "slow_contended": r.slow_contended, "slow_unsampled": r.slow_unsampled,
             "seconds_sampled": r.seconds_sampled, "seconds_contended": r.seconds_contended,
             "reasons": dict(r.reasons), "contenders": dict(r.contenders.most_common(20)),
+            "unsampled_reasons": dict(r.unsampled_reasons),
             "clean_slow": r.clean_slow_list, "other_cpu_pct": a.other_cpu, "offset_s": a.offset_s,
         }, indent=2), encoding="utf-8")
     return 0
