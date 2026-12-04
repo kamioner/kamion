@@ -7,7 +7,7 @@ writes docs/reports/audio/analysis.json and spectral PNGs. Exit code 1 if a chec
 
 Checks per engine/engine-brake loop:
   clip      peak < -0.5 dBFS
-  seam      |x[0]-x[-1]| and the 2nd difference across the seam are below the 99.9th
+  seam      |x[0]-x[-1]| and both 2nd differences across the seam are below the 99.9th
             percentile of the same quantities inside the loop (seam_ratio < 1.0)
   pitch     common spacing of the 3 strongest engine-order peaks == rpm/20 (firing freq.)
   orders    strongest low-frequency peak sits on an engine-order bin; firing orders
@@ -36,14 +36,22 @@ GEN = ROOT / "art-source" / "audio" / "generated"
 REP = ROOT / "docs" / "reports" / "audio"
 
 
-def seam_metrics(x: np.ndarray) -> dict:
-    d1 = np.abs(np.diff(x))
-    d2 = np.abs(np.diff(x, 2))
-    seam1 = abs(x[0] - x[-1])
-    seam2 = abs(x[1] - 2 * x[0] + x[-1])
+def seam_metrics(x: np.ndarray, *, include_max: bool = False) -> dict:
+    """Compare the wrap against the interior percentile and, for SFX, maximum."""
+    steps = np.diff(x)
+    d1 = np.abs(steps)
+    d2 = np.abs(np.diff(steps))
+    wrap_step = x[0] - x[-1]
+    seam1 = abs(wrap_step)
+    # The wrap step belongs to a triplet centered on each endpoint.
+    seam2 = max(abs(wrap_step - steps[-1]), abs(steps[0] - wrap_step))
     r1 = seam1 / (np.percentile(d1, 99.9) + 1e-12)
     r2 = seam2 / (np.percentile(d2, 99.9) + 1e-12)
-    return {"seam_jump": float(seam1), "seam_ratio_d1": float(r1), "seam_ratio_d2": float(r2)}
+    metrics = {"seam_jump": float(seam1), "seam_ratio_d1": float(r1), "seam_ratio_d2": float(r2)}
+    if include_max:
+        metrics["seam_vs_max_d1"] = float(seam1 / (np.max(d1) + 1e-12))
+        metrics["seam_vs_max_d2"] = float(seam2 / (np.max(d2) + 1e-12))
+    return metrics
 
 
 def order_metrics(x: np.ndarray, fs: int, n_cycles: int, rpm: float) -> dict:
@@ -267,12 +275,7 @@ def main() -> int:
         r = {"name": s["name"], "peak_dbfs": round(20 * np.log10(np.max(np.abs(x))), 2),
              "rms_dbfs": round(20 * np.log10(np.sqrt(np.mean(x ** 2))), 2)}
         if s["loop"]:
-            r.update(seam_metrics(x))
-            # seam must be indistinguishable from the interior: first and second difference at the seam do not
-            # exceed the largest ones inside the loop (the 99.9th-percentile ratios are kept as information)
-            d1m, d2m = np.max(np.abs(np.diff(x))), np.max(np.abs(np.diff(x, 2)))
-            r["seam_vs_max_d1"] = float(abs(x[0] - x[-1]) / (d1m + 1e-12))
-            r["seam_vs_max_d2"] = float(abs(x[1] - 2 * x[0] + x[-1]) / (d2m + 1e-12))
+            r.update(seam_metrics(x, include_max=True))
             ok = r["seam_vs_max_d1"] < 1.0 and r["seam_vs_max_d2"] < 1.0
         else:
             r["edge_abs_first_last"] = [float(abs(x[0])), float(abs(x[-1]))]

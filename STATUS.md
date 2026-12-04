@@ -2496,3 +2496,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba regresji na kodzie bazowym dała 4 niezaliczone i 4 zaliczone testy. Dla wzorca raport rundy 22 odtworzono wynik 0,000 wobec oczekiwanych 1,500.
 - Następny krok. `rg -n 'seam_metrics|seam_vs_max' tools/audio/analyze.py` i wspólne obliczenie dla obu progów.
+
+- Krok 3. Obie ścieżki audytu biorą większą z dwóch drugich różnic na szwie. Bezpośrednie testy szwu 8/8 w 5,82 s, w tym odwrócenie próbek i różne progi silnika i SFX.
+- Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` oraz porównanie dostępnych proceduralnych WAV przed i po.
