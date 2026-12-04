@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from gps import voice_qa
@@ -47,3 +48,38 @@ def test_analysis_without_spectrogram_keeps_report_shape(tmp_path, monkeypatch, 
 
     assert voice_qa.main() == 0
     assert json.loads(capsys.readouterr().out) == {"file": "take.wav"}
+
+
+@pytest.mark.parametrize("mixed", [False, True])
+def test_silent_wav_is_skipped_and_fails_the_run(tmp_path, monkeypatch, capsys, mixed):
+    source = tmp_path / "takes"
+    source.mkdir()
+    silent = source / "silence.wav"
+    silent.touch()
+    samples = np.arange(26460)
+    if mixed:
+        (source / "tone.wav").touch()
+    signals = {
+        "silence.wav": np.zeros_like(samples, dtype=float),
+        "tone.wav": 0.25 * np.sin(2 * np.pi * 220 * samples / voice_qa.SR),
+    }
+    monkeypatch.setattr(voice_qa, "decode", lambda path: signals[path.name])
+    chars = tmp_path / "chars.json"
+    chars.write_text(json.dumps(dict.fromkeys(signals, 24)), encoding="utf-8")
+    report = tmp_path / "report.json"
+    monkeypatch.setattr(sys, "argv", [
+        "voice_qa.py", str(source if mixed else silent),
+        "--chars-json", str(chars), "--out-json", str(report),
+    ])
+
+    assert voice_qa.main() == 1
+
+    output = capsys.readouterr()
+    assert output.err == "silence.wav: no measurable signal\n"
+    rows = json.loads(report.read_text(encoding="utf-8"))
+    assert rows == [json.loads(line) for line in output.out.splitlines()]
+    assert [row["file"] for row in rows] == (["tone.wav"] if mixed else [])
+    if mixed:
+        assert rows[0]["centroid_hz"] == 220
+        assert rows[0]["chars_per_s"] == 40
+        assert np.isfinite(rows[0]["hf_above_8k_db"])

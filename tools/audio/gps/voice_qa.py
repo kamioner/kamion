@@ -3,6 +3,7 @@
 usage: uv run --project tools/audio python tools/audio/gps/voice_qa.py <file-or-dir> [--png <dir>] [--chars-json <json>] [--out-json <file>]
 Decodes anything ffmpeg reads (mp3/wav) to 44.1 kHz mono float. No network, no third-party audio.
 With --png, each row includes the absolute spectrogram_png path to <input filename>.png.
+Files without measurable signal are reported on stderr and omitted from the results (exit 1).
 """
 from __future__ import annotations
 
@@ -15,6 +16,10 @@ from pathlib import Path
 import numpy as np
 
 SR = 44100
+
+
+class NoMeasurableSignal(ValueError):
+    """The decoded signal has no power in the measured spectrum."""
 
 
 def decode(path: Path, sr: int = SR) -> np.ndarray:
@@ -88,16 +93,21 @@ def f0_track(x: np.ndarray, sr: int = SR) -> np.ndarray:
 
 def analyse(path: Path, chars: int | None = None) -> dict:
     x = decode(path)
+    if not np.any(x):
+        raise NoMeasurableSignal("no measurable signal")
+    from scipy.signal import welch
+    fr, p = welch(x, SR, nperseg=4096)
+    power = np.sum(p)
+    if not np.isfinite(power) or power <= 0:
+        raise NoMeasurableSignal("no measurable signal")
+    centroid = float(np.sum(fr * p) / power)
+    hf = float(10 * np.log10(np.sum(p[fr > 8000]) / power + 1e-12))
     db = frame_rms_db(x)
     voiced = db > (np.max(db) - 35)
     idx = np.where(voiced)[0]
     lead = idx[0] * 0.02 if len(idx) else 0.0
     tail = (len(db) - 1 - idx[-1]) * 0.02 if len(idx) else 0.0
     f0 = f0_track(x)
-    from scipy.signal import welch
-    fr, p = welch(x, SR, nperseg=4096)
-    centroid = float(np.sum(fr * p) / np.sum(p))
-    hf = float(10 * np.log10(np.sum(p[fr > 8000]) / np.sum(p) + 1e-12))
     r = {
         "file": path.name,
         "dur_s": round(len(x) / SR, 3),
@@ -150,17 +160,23 @@ def main() -> int:
     chars = json.loads(Path(a.chars_json).read_text(encoding="utf-8")) if a.chars_json else {}
     png_dir = Path(a.png).absolute() if a.png else None
     rows = []
+    exit_code = 0
     for f in files:
-        r = analyse(f, chars.get(f.name))
+        try:
+            r = analyse(f, chars.get(f.name))
+        except NoMeasurableSignal as exc:
+            print(f"{f.name}: {exc}", file=sys.stderr)
+            exit_code = 1
+            continue
         if png_dir is not None:
             output = png_dir / f"{f.name}.png"
             spectrogram_png(f, output)
             r["spectrogram_png"] = str(output)
         rows.append(r)
-        print(json.dumps(r, ensure_ascii=False))
+        print(json.dumps(r, ensure_ascii=False, allow_nan=False))
     if a.out_json:
-        Path(a.out_json).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-    return 0
+        Path(a.out_json).write_text(json.dumps(rows, ensure_ascii=False, allow_nan=False, indent=1), encoding="utf-8")
+    return exit_code
 
 
 if __name__ == "__main__":
