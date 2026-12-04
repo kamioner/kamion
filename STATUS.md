@@ -2387,3 +2387,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `rg -n 'BOX|k.mean|--box' scripts/road-sky-metrics.py`
 - Krok 2. CLI odrzuca błędne granice przed odczytem katalogu. Pusty wycinek ma status per klatka. Pełny ROI na 1×1 mierzy asfalt. Test CLI: 23/23, w tym 13 przypadków regresyjnych B-395.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 3. Zaliczone 77/77 testów budżetowych GIS. Obejrzano PNG High clear i overcast, z identycznymi raportami z archiwalnych wejść. Raport i dowody skopiowano do wspólnego katalogu i sprawdzono ich hashe. B-395 odebrane offline, kontrola #12 w Unity UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12. `git diff 0f936a396..codex-b395-s25`
