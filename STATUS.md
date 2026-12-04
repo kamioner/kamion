@@ -2241,3 +2241,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 15 i ADR 0235, 0261, 0276 przeczytane. Kod nadal akceptuje aliasy WorldC w obcym katalogu. W HANDOVER i raportach brak dowodu zamknięcia B-320.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_build_hygiene.py -k canonical_scene_rosters`.
+
+- Reprodukcja przed zmianą: 2 FAIL i 3 PASS. Oba błędne zestawy dają po jednym fałszywym ID w każdej liście i po jednym zbędnym skrócie.
+- Następny krok: `git diff -- scripts/postbuild-windows.py scripts/check-build-scenes.py` po przeniesieniu reguły ścieżki do postbuild.
