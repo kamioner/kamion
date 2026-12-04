@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-275 jest otwarte na bazie f6acd79f1. Runner ignoruje nieznane argumenty, a dwa tryby dowodowe czytają CLI osobnymi pętlami. Porównano raport rundy 13, HANDOVER i kontrakty ADR 0004, 0149, 0165, 0228 i 0312.
 - Następny krok. `dotnet build tools/physics-runner/Runner -c Release` i odtworzenie literówki na osobnym scenariuszu.
+
+## codex-b275-s25 · reprodukcja
+
+- Kompilacja Release bez błędów i ostrzeżeń. `--onyl` wykonał 1 scenariusz i 1 kontrolę, zwrócił 0 i zapisał 2 pliki. Dowód w `artifacts/codex-b275-s25/before.log`.
+- Następny krok po wdrożeniu parsera. `dotnet build tools/physics-runner/Runner -c Release`.
