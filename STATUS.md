@@ -2278,3 +2278,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-314: odbiór #12 wymaga Boot i DrivingLab obok ścisłej listy regionów. Baza przed scaleniem: 421/421.
 - Następny krok: git merge --no-ff --no-commit codex-b316-s25
+
+- B-316: licznik ścieżek i diagnostyka duplikatów działają wspólnie z kontrolą brakujących i nadmiarowych scen.
+- Następny krok: git merge --no-ff --no-commit codex-b318-s25
