@@ -2296,3 +2296,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-340 · baza 1586800e2. ADR 0273 §7 i backlog r16 potwierdzają zakres. B-338 odnotowana osobno, B-340 odtworzona: przy 100 MB sekwencje NaN → 200 i 200 → NaN dały odpowiednio 0 i 1. Pusty CSV, ujemna próbka i błędny licznik dały 0.
 - Następny krok po wdrożeniu walidacji: pwsh -NoProfile -File artifacts/codex-b340-s25/probe.ps1 after
+
+- B-340 · parser rozlicza próbki skończone i nieujemne osobno dla obu kolumn. Obie kolejności dają 200 MB i kod 1. Brak poprawnej próbki working set daje null i kod 1; kontrola 80 MB daje 0. Testy parsera i CLI: 14/14.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

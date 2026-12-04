@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -82,18 +83,43 @@ def parse_frames(path: Path, threshold_ms: float) -> dict:
             "p50": percentile(s, 0.50), "p95": percentile(s, 0.95), "p99": percentile(s, 0.99), "max": s[-1] if s else 0.0}
 
 
+def memory_sample(raw: str | None) -> float | None:
+    if raw is None:
+        return None
+    try:
+        value = float(raw)
+    except ValueError:
+        return None
+    return value if math.isfinite(value) and value >= 0 else None
+
+
 def parse_memory(path: Path) -> dict:
     ws: list[float] = []
     priv: list[float] = []
-    with path.open(newline="", encoding="utf-8") as f:
+    rejected_ws = 0
+    rejected_priv = 0
+    with path.open(newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
-            try:
-                ws.append(float(row["working_set_mb"]))
-                if row.get("private_mb"):
-                    priv.append(float(row["private_mb"]))
-            except (KeyError, ValueError):
-                continue
-    return {"samples": len(ws), "peak_working_set_mb": max(ws) if ws else 0.0, "peak_private_mb": max(priv) if priv else 0.0}
+            working_set = memory_sample(row.get("working_set_mb"))
+            if working_set is None:
+                rejected_ws += 1
+            else:
+                ws.append(working_set)
+
+            private_raw = row.get("private_mb")
+            if private_raw is not None and private_raw.strip():
+                private = memory_sample(private_raw)
+                if private is None:
+                    rejected_priv += 1
+                else:
+                    priv.append(private)
+    return {
+        "samples": len(ws),
+        "rejected_working_set_samples": rejected_ws,
+        "rejected_private_samples": rejected_priv,
+        "peak_working_set_mb": max(ws, default=None),
+        "peak_private_mb": max(priv, default=None),
+    }
 
 
 def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memory_limit_mb: float | None) -> list[str]:
@@ -107,8 +133,12 @@ def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memo
         fails.append(f"tile(s) ready only with the vehicle already inside: {', '.join(late)}")
     if frames is not None and frames["over_threshold"] > max_spikes:
         fails.append(f"{frames['over_threshold']} frames > {frames['threshold_ms']} ms (limit {max_spikes})")
-    if mem is not None and memory_limit_mb and mem["peak_working_set_mb"] > memory_limit_mb:
-        fails.append(f"peak working set {mem['peak_working_set_mb']:.0f} MB > {memory_limit_mb:.0f} MB")
+    if mem is not None:
+        peak = mem["peak_working_set_mb"]
+        if peak is None:
+            fails.append("memory CSV has no valid working_set_mb samples")
+        elif memory_limit_mb is not None and peak > memory_limit_mb:
+            fails.append(f"peak working set {peak:.0f} MB > {memory_limit_mb:.0f} MB")
     return fails
 
 
@@ -145,7 +175,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"frames  {frames['frames']}: p50 {frames['p50']:.1f} / p95 {frames['p95']:.1f} / p99 {frames['p99']:.1f} / max {frames['max']:.1f} ms, "
                   f"> {frames['threshold_ms']} ms: {frames['over_threshold']}")
         if mem:
-            print(f"memory  peak working set {mem['peak_working_set_mb']:.0f} MB, private {mem['peak_private_mb']:.0f} MB ({mem['samples']} samples)")
+            ws_peak = mem["peak_working_set_mb"]
+            priv_peak = mem["peak_private_mb"]
+            ws_display = "n/a" if ws_peak is None else f"{ws_peak:.0f} MB"
+            priv_display = "n/a" if priv_peak is None else f"{priv_peak:.0f} MB"
+            print(f"memory  peak working set {ws_display}, private {priv_display} ({mem['samples']} valid WS; "
+                  f"rejected WS {mem['rejected_working_set_samples']}, private {mem['rejected_private_samples']})")
         print("GATE    " + ("PASS" if not fails else "FAIL: " + "; ".join(fails)))
     return 1 if (a.gate and fails) else 0
 
