@@ -2631,3 +2631,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Klucz aliasu jest zajmowany dopiero po uzyskaniu wyniku. Na identycznych wejściach z wadliwą maską odzyskano 1 kamerę, 650/1520 pikseli i kontrast 2,0. Dwie poprawne pary oraz odczyty czarnego asfaltu dały identyczne raporty jak baza. Obejrzano 2 plansze i 2 archiwalne kadry High.
 - Następny krok: sprawdzić wynik `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i opublikować WYNIKI.md.
+
+- Odbiór offline zakończony: 81 testów zaliczonych (4 narzędziowe, 77 GIS). Opublikowano WYNIKI.md z PNG, JSON i logami. Zweryfikowano sumy 10 kopii i cele 12 odsyłaczy. Odbiór High clear/overcast po publikacji #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b428-s25/WYNIKI.md' -Encoding utf8`.
