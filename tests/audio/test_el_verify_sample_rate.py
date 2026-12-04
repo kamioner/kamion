@@ -30,8 +30,8 @@ def test_timbre_only_assigns_tone_to_same_band(tmp_path, monkeypatch, capsys, se
     measured = []
     band_levels = el_verify.band_levels
 
-    def record_peak_band(samples, fs):
-        levels = band_levels(samples, fs)
+    def record_peak_band(samples, fs, *, clip):
+        levels = band_levels(samples, fs, clip=clip)
         measured.append(int(np.argmax(levels)))
         return levels
 
