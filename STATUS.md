@@ -2019,3 +2019,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. P-8 wybiera ogólny tag lub właściwy tag kierunkowy bez odwracania kolejności pasów. Rzut siatki wlotu `oneway=-1` potwierdził 0 → 6 strzałek w dwóch rzędach. Obejrzano oba PNG.
 - Następny krok: `Get-Content artifacts/codex-b243-s25/pytest-after.log` po zakończeniu bieżącego przebiegu, następnie zapisać raport i skopiować dowody.
+
+- Krok 4. Odbiór offline: 4/4 B-243, 77/77 wymaganych testów, 131 PASS i 1 znany FAIL odtwarzalności KRTG (powtórzony na bazie). WYNIKI.md i dowody skopiowane. Z pomiaru brak kafli do odświeżenia. Unity i rebuild: 0.
+- Następny krok lidera po #12: `git log --oneline 27b19e610..codex-b243-s25` i przegląd do scalenia.
