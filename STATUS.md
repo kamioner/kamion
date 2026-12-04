@@ -2028,3 +2028,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próby 2/2 i 22/22. CSV ujawnił krótkie przełączenia przy progu, więc kontrola rozlicza trwałe zgaśnięcie w oknie odzysku. Dodano regresję przełączeń i opis procedury. Szeroki pytest miał 127 PASS i jedno niepowodzenie G3-A (-0,45 m przy wymaganiu < -0,5 m).
 - Następny krok. `dotnet test tools/physics-runner/Tests -c Release`, potem osobno cztery wymagane budżety GIS i test generatora próby.
+
+## codex-b248-s25 · odbiór i przekazanie
+
+- .NET 351/351, wymagane GIS i kontrola generatora 82/82, para runnera 2/2 i 22/22. Po pompowaniu ostrzeżenie trwale gaśnie po 49,30 s od zwolnienia pedału. Końcowy stop 14,296 m, kontrola 14,245 m. G3-A w szerokim pytest 127 PASS / 1 FAIL, porównanie 8 070 próbek toru ruchu z runnerem bazowym wykazało zgodność.
+- Obejrzano PNG przed i po, raport i dowody skopiowano do artifacts/codex-b248-s25. Kafle do odświeżenia: brak. Unity i sprawdzenie High clear/overcast po stronie lidera.
+- Następny krok lidera po publikacji #12. `git log --oneline 27b19e610..codex-b248-s25`, po integracji `dotnet test tools/physics-runner/Tests -c Release`. Komendy Unity i propozycja wiersza B-248 w WYNIKI.md.
