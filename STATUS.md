@@ -2214,3 +2214,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano 12 regresji offline. Na bazowym kodzie 11 FAIL i 1 PASS, zapis w `artifacts/codex-b304-s25/pytest-before.log`.
 - Następny krok po zmianie detektora i diagnostyki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_gps_split_take.py (z `soundfile` w PYTHONPATH).
+
+## codex-b304-s25 · poprawka i odbiór offline
+
+- Detektor zwraca pustą listę dla cyfrowej ciszy i uwzględnia niepełną ramkę. Generator zgłasza nazwę i powód odrzucenia. Regresje GPS 12/12, GIS 77/77. Obejrzano oba PNG, próba WAV przez FFmpeg dała 3 odmowy i 1 poprawny klip.
+- Następny krok dla lidera po publikacji #12: git log --reverse --oneline 027bf9722..codex-b304-s25. Raport i dowody w `artifacts/codex-b304-s25/WYNIKI.md`. Kafle do odświeżenia: 0.

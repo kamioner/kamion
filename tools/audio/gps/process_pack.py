@@ -17,6 +17,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+from subprocess import CalledProcessError
 
 import numpy as np
 import soundfile as sf
@@ -120,21 +121,34 @@ def main() -> int:
     a = ap.parse_args()
     raw = Path(a.raw)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    cache: dict[str, tuple[np.ndarray, list]] = {}
+    cache: dict[str, tuple[np.ndarray, list] | None] = {}
+    clips, errors = [], []
 
     def segments(fname: str):
         if fname not in cache:
-            x = decode(raw / fname)
-            cache[fname] = (x, speech_segments(x, SR))
+            cache[fname] = None
+            try:
+                x = decode(raw / fname)
+            except CalledProcessError as exc:
+                errors.append(f"{fname}: could not decode (FFmpeg exit {exc.returncode})")
+            else:
+                if x.size == 0:
+                    errors.append(f"{fname}: no audio samples")
+                elif not (segs := speech_segments(x, SR)):
+                    errors.append(f"{fname}: no speech segments")
+                else:
+                    cache[fname] = (x, segs)
         return cache[fname]
 
-    clips, errors = [], []
     for b in sorted(PACK):
         if a.only and b not in a.only:
             continue
         if b in TAKES:
             fname, gen = TAKES[b]
-            x, segs = segments(fname)
+            take = segments(fname)
+            if take is None:
+                continue
+            x, segs = take
         else:   # every clip of the block comes from TAKE_OVERRIDES
             fname, gen, x, segs = None, None, None, [None] * len(PACK[b])
         if len(segs) != len(PACK[b]):
@@ -145,7 +159,10 @@ def main() -> int:
             src, sgen, si = fname, gen, n
             if k in TAKE_OVERRIDES:
                 src, sgen, si, want = TAKE_OVERRIDES[k]
-                ox, osegs = segments(src)
+                take = segments(src)
+                if take is None:
+                    continue
+                ox, osegs = take
                 if len(osegs) != want:
                     errors.append(f"{k}: override take {src} has {len(osegs)} segments, want {want}")
                     continue
@@ -174,6 +191,8 @@ def main() -> int:
             })
     if errors:
         print("ERRORS:\n  " + "\n  ".join(errors))
+        if not clips:
+            return 1
     if a.only:
         old = json.loads(MANIFEST.read_text(encoding="utf-8"))
         keep = [c for c in old["clips"] if c["block"] not in a.only]

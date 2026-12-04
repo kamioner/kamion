@@ -16,12 +16,15 @@ FADE_S = 0.005
 
 
 def speech_segments(x: np.ndarray, sr: int, thresh_db: float = THRESH_DB, min_gap_s: float = MIN_GAP_S):
+    """Return half-open sample ranges, including any active final partial frame."""
     n = int(FRAME_S * sr)
-    m = len(x) // n
-    rms = np.sqrt(np.mean(x[: m * n].reshape(m, n) ** 2, axis=1))
-    db = 20 * np.log10(rms + 1e-12)
-    on = db > (np.max(db) + thresh_db)
-    idx = np.where(on)[0]
+    frames, remainder = divmod(len(x), n)
+    full_end = frames * n
+    rms = np.sqrt(np.mean(x[:full_end].reshape(frames, n) ** 2, axis=1))
+    if remainder:
+        rms = np.append(rms, np.sqrt(np.mean(x[full_end:] ** 2)))
+    peak = rms.max(initial=0.0)
+    idx = np.flatnonzero(rms > peak * 10 ** (thresh_db / 20))
     if len(idx) == 0:
         return []
     segs = []
@@ -32,7 +35,7 @@ def speech_segments(x: np.ndarray, sr: int, thresh_db: float = THRESH_DB, min_ga
             segs.append((start * n, (prev + 1) * n))
             start = i
         prev = i
-    segs.append((start * n, (prev + 1) * n))
+    segs.append((start * n, min((prev + 1) * n, len(x))))
     return segs
 
 

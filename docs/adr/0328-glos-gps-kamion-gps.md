@@ -55,3 +55,10 @@ Narzędzie używa stałego wzmocnienia lub limitera z wyprzedzeniem 3 ms oraz po
 Celem dla GPS pozostaje −16 LUFS ±0,5 LU. Korekta zachowuje liczbę próbek i aktualizuje SHA-256,
 LUFS oraz szczyty zmienionych klipów w manifeście. Pola `gain_db` i `limiter_gr_db` opisują pierwotny etap
 `process_pack.py`.
+
+## Granice detekcji ciszy (B-304)
+
+`split_take.py` mierzy RMS także na ostatniej niepełnej ramce, licząc wyłącznie dostępne próbki.
+Koniec segmentu jest ograniczony do długości wejścia. Pusty sygnał i cyfrowa cisza dają zero segmentów.
+`process_pack.py` podaje nazwę źródła oraz przyczynę odrzucenia przy błędzie dekodowania, braku próbek
+lub braku segmentów. Przebieg, w którym takie błędy odrzucą wszystkie klipy, kończy się kodem 1 przed zapisem manifestu.
