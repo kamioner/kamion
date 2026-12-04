@@ -2553,3 +2553,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja ID działa przed pierwszą operacją na wyjściu i wskazuje obie ścieżki. Zapisano regułę w ADR 0111. Testy SBS 148/148, w tym 6/6 regresji i kontrola dwóch poprawnych publikacji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Cztery bramki budżetowe GIS: 77/77 w 62,59 s. Testy SBS: 148/148 w 4,60 s. Próby wykonano offline.
+- Następny krok po zapisie skryptu dowodowego: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b417-s25/proba.py`.
