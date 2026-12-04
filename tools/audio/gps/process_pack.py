@@ -18,6 +18,7 @@ import json
 import shutil
 import sys
 from pathlib import Path
+from subprocess import CalledProcessError
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -115,19 +116,32 @@ def sha256(p: Path) -> str:
 
 
 def stage_clips(raw: Path, only: set[int] | None, staging: Path) -> tuple[list[dict], list[str]]:
-    cache: dict[str, tuple[np.ndarray, list]] = {}
+    cache: dict[str, tuple[np.ndarray, list] | None] = {}
+    clips, errors = [], []
 
     def segments(fname: str):
         if fname not in cache:
-            x = decode(raw / fname)
-            cache[fname] = (x, speech_segments(x, SR))
+            cache[fname] = None
+            try:
+                x = decode(raw / fname)
+            except CalledProcessError as exc:
+                errors.append(f"{fname}: could not decode (FFmpeg exit {exc.returncode})")
+            else:
+                if x.size == 0:
+                    errors.append(f"{fname}: no audio samples")
+                elif not (segs := speech_segments(x, SR)):
+                    errors.append(f"{fname}: no speech segments")
+                else:
+                    cache[fname] = (x, segs)
         return cache[fname]
 
-    clips, errors = [], []
     for b in sorted(PACK if only is None else only):
         if b in TAKES:
             fname, gen = TAKES[b]
-            x, segs = segments(fname)
+            take = segments(fname)
+            if take is None:
+                continue
+            x, segs = take
         else:   # every clip of the block comes from TAKE_OVERRIDES
             fname, gen, x, segs = None, None, None, [None] * len(PACK[b])
         if len(segs) != len(PACK[b]):
@@ -138,7 +152,10 @@ def stage_clips(raw: Path, only: set[int] | None, staging: Path) -> tuple[list[d
             src, sgen, si = fname, gen, n
             if k in TAKE_OVERRIDES:
                 src, sgen, si, want = TAKE_OVERRIDES[k]
-                ox, osegs = segments(src)
+                take = segments(src)
+                if take is None:
+                    continue
+                ox, osegs = take
                 if len(osegs) != want:
                     errors.append(f"{k}: override take {src} has {len(osegs)} segments, want {want}")
                     continue

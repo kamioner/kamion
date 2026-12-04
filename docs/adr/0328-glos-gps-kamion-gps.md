@@ -68,3 +68,10 @@ pliki z kopii. Dema powstają po publikacji banku.
 Import uruchamiaj po zakończeniu generatora. Po wymuszonym przerwaniu procesu w trakcie publikacji sprawdź
 SHA klipów względem manifestu i zachowaj katalog roboczy `.gps-pack-*` z kopiami w `previous/`.
 Pozostałą blokadę `.gps-pack-publishing` usuń po potwierdzeniu, że generator już nie działa.
+
+## Granice detekcji ciszy (B-304)
+
+`split_take.py` mierzy RMS także na ostatniej niepełnej ramce, licząc wyłącznie dostępne próbki.
+Koniec segmentu jest ograniczony do długości wejścia. Pusty sygnał i cyfrowa cisza dają zero segmentów.
+`process_pack.py` podaje nazwę źródła oraz przyczynę odrzucenia przy błędzie dekodowania, braku próbek
+lub braku segmentów. Każdy taki błąd kończy przebieg kodem 1 przed publikacją banku.

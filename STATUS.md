@@ -2237,3 +2237,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git merge --no-ff --no-commit codex-b303-s25
 - B-303: Selekcja --only jest walidowana przed etapem roboczym i przekazywana do atomowej publikacji B-302.
 - Następny krok: git merge --no-ff --no-commit codex-b304-s25
+- B-304: Detekcja ciszy i diagnostyka dekodowania działają w etapie roboczym. Każdy błąd zatrzymuje publikację całego wybranego banku.
+- Następny krok: git merge --no-ff --no-commit codex-b307-s25
