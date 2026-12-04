@@ -2598,3 +2598,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-424–B-427, kolejką TOP-20 rundy 26 i propozycją wiersza do ODBIOR-12. Potwierdzono sumy 11 kopii i istnienie celów 25 odsyłaczy. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r26-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b424-s25 — B-424
+- Przeczytano zasady, ADR 0246, HANDOVER i raport rundy 26. Kontrola kodu i wcześniejszych raportów potwierdziła otwartą lukę. Próba CLI w bazie przyjęła wszystkie 7 przypadków, w tym sprzeczne, brakujące i nierozpoznane `lighting`.
+- Następny krok: `rg -n 'CAPTURE_SCHEMA|manifest.get|def verify_capture' scripts/g3_poses.py`.
