@@ -2094,3 +2094,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeczytano zasady, raporty rund 6–12, BACKLOG i wpis HANDOVER o rundzie 13. Ostatnie zgłoszone ID to B-273. Baza audytu 7cd23052c.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz próby narzędzi offline.
+
+## codex-backlog-r13-s25 · próby offline
+
+- Cztery bramki GIS dały 77/77. Skompilowano oba runnery .NET. Próby potwierdziły sukces przy pustych selekcjach, utratę CSV przy zduplikowanym ID i pominięcie zmiany kąta przez CLI nawigacji. Parser PC dał PASS również dla syntetycznych kodów wyjścia 3 i −1.
+- Obejrzano źródłowe pary B-066/B-067 na planszach High clear i overcast. Następny krok. Sprawdzić tabelę i liczbę pozycji w raporcie przez `rg -n '^\| B-2[0-9][0-9] \|' artifacts/codex-backlog-r13-s25/WYNIKI.md`.
