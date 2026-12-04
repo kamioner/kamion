@@ -42,6 +42,39 @@ def test_check_passes_on_the_committed_catalog():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
+@pytest.mark.parametrize(("requested", "effective"), [(490, 400), (250, 250), (400, 400)])
+def test_authored_start_reports_clamping_even_when_catalog_is_current(
+    tmp_path, monkeypatch, capsys, requested, effective,
+):
+    mod = _module()
+    tile = tmp_path / "regions/probe"
+    tile.mkdir(parents=True)
+    (tile / "route_start.json").write_text('{"length_m":500,"graph_nodes":[1]}', encoding="utf-8")
+    (tile / "roads.graph.json").write_text('{"nodes":[{"id":1,"boundary":true}]}', encoding="utf-8")
+    (tile / "route_endpoints.json").write_text(json.dumps({"start_s_m": requested}), encoding="utf-8")
+    catalog = tmp_path / "region_catalog.json"
+    catalog.write_text('{"regions":[{"id":"probe"}],"sets":[]}', encoding="utf-8")
+    monkeypatch.setattr(mod, "REPO", tmp_path)
+    monkeypatch.setattr(mod, "REGIONS", tile.parent)
+    monkeypatch.setattr(mod, "CATALOG", catalog)
+    monkeypatch.setattr(mod, "DERIVED_SETS", {})
+
+    assert mod.main([]) == 0
+    written = catalog.read_bytes()
+    assert json.loads(written)["regions"][0]["startS"] == effective
+    export_warning = capsys.readouterr().err
+    assert mod.main(["--check"]) == 0
+    check_warning = capsys.readouterr().err
+    assert catalog.read_bytes() == written
+    assert export_warning == check_warning
+    if requested != effective:
+        assert "probe: route_endpoints.json start_s_m" in check_warning
+        assert "requested 490.0 m -> effective 400.0 m" in check_warning
+        assert "keep 100.0 m before the end of the 500.0 m route" in check_warning
+    else:
+        assert check_warning == ""
+
+
 def test_d67_full_is_d67_plus_the_d71_regions():
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     sets = _sets(cat)

@@ -11,7 +11,8 @@ Derived fields (rewritten here): routeLengthM (route_start.json length_m), start
 when the route starts inside the region - the depot gate of region C; EDGE_START_S_M when the route starts ON the
 region edge, i.e. its first graph node is a `boundary` node of roads.graph.json - the importer closes such a road with a
 barrier row up to 60 m inside the tile (WorldEdgeBuilder.ClosureSetbackM, ADR 0169) and the start has to stand behind
-it; clamped so that at least MIN_AHEAD_M of route remains). The importer bakes the same startS as the scene spawn
+it; clamped so that at least MIN_AHEAD_M of route remains). Both export and --check warn when this limit reduces
+an authored start_s_m. The importer bakes the same startS as the scene spawn
 (WorldSceneBuilder). The exact closure geometry is NOT copied here (ADR 0169 p.2): the EditMode test
 StartClearanceTests checks every startS of this catalog against the real closures. Also derived: the DERIVED_SETS
 (ADR 0267: d67-full = d67 + the D71 extras; the C# resolver does not nest sets, so the list is expanded here).
@@ -135,8 +136,9 @@ def derived(region_id: str) -> dict:
     # authored marker no_standalone_start (route_endpoints.json); the catalog gets noStart = true and the start menu does
     # not offer the tile. The marker is accepted only when it is true: an edge route shorter than the rule start + the open
     # route the start needs ahead (AHEAD_FREE_M, StartClearance.AheadFreeM) + the exit closure (CLOSURE_SETBACK_M).
-    endpoints_f = REGIONS / region_id / "route_endpoints.json"
-    if endpoints_f.exists() and json.loads(endpoints_f.read_text(encoding="utf-8")).get("no_standalone_start"):
+    endpoints_path = REGIONS / region_id / "route_endpoints.json"
+    endpoints = json.loads(endpoints_path.read_text(encoding="utf-8")) if endpoints_path.exists() else {}
+    if endpoints.get("no_standalone_start"):
         if not on_edge or length >= NO_START_BELOW_M:
             raise SystemExit(f"{region_id}: no_standalone_start on a route of {length} m that has a valid start "
                              f"(edge route: {on_edge}, needs < {NO_START_BELOW_M} m) - remove the marker")
@@ -145,15 +147,19 @@ def derived(region_id: str) -> dict:
     # authored start (owner decision, survives regeneration): Data/Regions/<id>/route_endpoints.json "start_s_m" moves
     # the start further along the route (e.g. dk65-06: past the roundabout the rule start fell on); never closer to
     # the route start than the rule, so the start stays behind the region-edge closure
-    endpoints = REGIONS / region_id / "route_endpoints.json"
-    if endpoints.exists():
-        authored = json.loads(endpoints.read_text(encoding="utf-8")).get("start_s_m")
-        if authored is not None:
-            if float(authored) < wanted:
-                raise SystemExit(f"{region_id}: route_endpoints.json start_s_m {authored} < rule start {wanted} m")
-            wanted = float(authored)
+    authored = endpoints.get("start_s_m")
+    if authored is not None:
+        requested = float(authored)
+        if requested < wanted:
+            raise SystemExit(f"{region_id}: route_endpoints.json start_s_m {authored} < rule start {wanted} m")
+        wanted = requested
     start = max(0.0, min(wanted, length - MIN_AHEAD_M))
-    return {"routeLengthM": catalog_length, "startS": round(start, 2)}
+    effective = round(start, 2)
+    if authored is not None and start < wanted:
+        print(f"warning: {region_id}: route_endpoints.json start_s_m requested {wanted} m -> "
+              f"effective {effective} m (keep {MIN_AHEAD_M} m before the end of the {length} m route)",
+              file=sys.stderr)
+    return {"routeLengthM": catalog_length, "startS": effective}
 
 
 def register_stage(cat: dict, stage: int) -> None:
