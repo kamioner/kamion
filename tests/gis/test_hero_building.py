@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from itertools import permutations
 
 import numpy as np
 import pytest
@@ -43,7 +44,8 @@ def test_override_targets_fire_station_buildings(buildings_fc):
     assert o["kind"] == "hero_building" and o["asset"] == ASSET and o["osm_way"] == 211035271
     by_id = {f["id"]: f["properties"] for f in buildings_fc["features"]}
     assert all(b in by_id for b in o["buildings"])
-    assert by_id[o["buildings"][0]]["function"] == "straż pożarna"
+    assert by_id[o["anchor_building"]]["function"] == "straż pożarna"
+    assert o["anchor_building"] in o["buildings"]
 
 
 def test_spec_is_deterministic_and_follows_the_ground(buildings_fc):
@@ -59,7 +61,7 @@ def test_spec_is_deterministic_and_follows_the_ground(buildings_fc):
     dims = a["dims"]
     assert a["anchor"][:2] == [round(v, 3) for v in dims["axis"]["origin_en"]]
     # floor = median ground under the main footprint + the authored offset
-    zs = [slope(x, y) for x, y in rings[o["buildings"][0]]]
+    zs = [slope(x, y) for x, y in rings[o["anchor_building"]]]
     assert a["anchor"][2] == pytest.approx(float(np.median(zs)) + dims["floor_above_ground_m"], abs=2e-3)
     bay = dims["fence"]["bay"]
     for ln in a["ground"]["fence"]:
@@ -71,6 +73,52 @@ def test_spec_is_deterministic_and_follows_the_ground(buildings_fc):
     assert min(hs) >= dims["thuja"]["h"][0] and max(hs) <= dims["thuja"]["h"][1] and len(set(hs)) > 10
     # a different ground gives a different spec (the asset must be rebuilt)
     assert HB._sha(HB.build_spec(REGION_ID, o, rings, lambda e, n: 130.0)) != HB._sha(a)
+
+
+def test_anchor_and_spec_hash_are_independent_of_building_order(buildings_fc):
+    from streetscape import hero_building as HB
+
+    o, rings = _override(), _rings(buildings_fc)
+    main = o["anchor_building"]
+    levels = {tuple(p): 103.0 for bid in o["buildings"] for p in rings[bid]}
+    levels.update({tuple(p): 100.0 for p in rings[main]})
+
+    def ground(e, n):
+        return levels.get((e, n), 100.0)
+
+    canonical = HB.build_spec(REGION_ID, o, rings, ground)
+    assert canonical["anchor"][2] == pytest.approx(100.0 + canonical["dims"]["floor_above_ground_m"])
+    assert canonical["ground"]["footprint_min"] == canonical["ground"]["footprint_max"] == 100.0
+    for order in permutations(o["buildings"]):
+        candidate = HB.build_spec(REGION_ID, {**o, "buildings": order}, rings, ground)
+        assert candidate["anchor"] == canonical["anchor"]
+        assert candidate["footprints"] == canonical["footprints"]
+        assert HB._sha(candidate) == HB._sha(canonical)
+
+    # Also exercise two annexes, so the hash cannot depend on their relative order.
+    rings["annex_fixture"] = [(10, 10), (11, 10), (11, 11), (10, 10)]
+    ids = [*o["buildings"], "annex_fixture"]
+    hashes = {HB._sha(HB.build_spec(REGION_ID, {**o, "buildings": order}, rings, ground))
+              for order in permutations(ids)}
+    assert len(hashes) == 1
+
+
+@pytest.mark.parametrize("anchor_fields, reason", [
+    ({}, "anchor_building is required"),
+    ({"anchor_building": "unrelated"}, "must identify a member"),
+])
+def test_invalid_anchor_leaves_generic_buildings_available(buildings_fc, anchor_fields, reason):
+    from roads import pipeline
+    from streetscape import hero_building as HB
+
+    o = _override()
+    del o["anchor_building"]
+    origin = pipeline.load_region(REGION_ID)["origin"]
+    report = {}
+    heroes = HB.plan(REGION_ID, [{**o, **anchor_fields}], buildings_fc, (origin["x"], origin["y"]),
+                     lambda e, n: pytest.fail("invalid anchor must not sample terrain"), report)
+    assert HB.targets(heroes) == {}
+    assert reason in report["hero_buildings"]["stale"][0]["why"]
 
 
 def test_dims_fit_the_bdot_footprint(buildings_fc):

@@ -71,11 +71,29 @@ def _subdivide(line, step):
     return out
 
 
+class InvalidAnchor(ValueError):
+    """An authored building set has no valid anchor footprint."""
+
+
+def _anchor_building(o, building_ids):
+    if "anchor_building" in o:
+        anchor = o["anchor_building"]
+        if anchor not in building_ids:
+            raise InvalidAnchor(f"anchor_building {anchor!r} must identify a member of buildings")
+        return anchor
+    if len(building_ids) > 1:
+        raise InvalidAnchor("anchor_building is required when buildings has multiple members")
+    return building_ids[0] if building_ids else None
+
+
 def build_spec(region_id, o, footprints, zground) -> dict | None:
     """footprints: {building id: ring [[e, n], ...]} (region-local); zground(e, n) -> z."""
     asset = o["asset"]
     dims_p = asset_paths(asset)[0] / "dims.json"
     building_ids = [] if o.get("kind") == PROP_KIND else o["buildings"]
+    anchor_building = _anchor_building(o, building_ids)
+    # Keep the main footprint first in the spec and make annex order irrelevant to the asset hash.
+    building_ids = sorted(building_ids, key=lambda bid: (bid != anchor_building, bid))
     if not dims_p.exists() or any(b not in footprints for b in building_ids):
         return None
     dims = json.loads(dims_p.read_text(encoding="utf-8"))
@@ -92,7 +110,7 @@ def build_spec(region_id, o, footprints, zground) -> dict | None:
         return [_r(e), _r(n), _r(zground(e, n))]
 
     rings = {b: [[_r(x), _r(y)] for x, y in footprints[b]] for b in building_ids}
-    support = footprints[building_ids[0]] if building_ids else [A]
+    support = footprints[anchor_building] if anchor_building is not None else [A]
     zg = [float(zground(x, y)) for x, y in support]
     floor = float(np.median(zg)) + dims["floor_above_ground_m"]
     fence = dims.get("fence", {})
@@ -241,7 +259,11 @@ def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None)
         if conflict := next((bid for bid in ids if bid in owners), None):
             rep["stale"].append({"id": o["id"], "why": f"target {conflict} already owned by {owners[conflict]}"})
             continue
-        spec = build_spec(region_id, o, rings, zground)
+        try:
+            spec = build_spec(region_id, o, rings, zground)
+        except InvalidAnchor as exc:
+            rep["stale"].append({"id": o["id"], "why": str(exc)})
+            continue
         if spec is None:
             stale = {"id": o["id"], "why": "target building or dims.json missing"}
             if prebuilt:
@@ -470,7 +492,11 @@ def main() -> None:
     fc = json.loads((pipeline.REGIONS / a.region / "buildings.geojson").read_text(encoding="utf-8"))
     rings = {f["id"]: [[x - ox, y - oy] for x, y in f["geometry"]["coordinates"][0][0]] for f in fc["features"]}
     props = {f["id"]: f["properties"] for f in fc["features"]}
-    z0 = float(props[o["buildings"][0]]["ground_z_evrf2007"])
+    try:
+        anchor_building = _anchor_building(o, o["buildings"])
+    except InvalidAnchor as exc:
+        ap.error(str(exc))
+    z0 = float(props[anchor_building]["ground_z_evrf2007"])
     spec = build_spec(a.region, o, rings, lambda e, n: z0)
     print(write_spec(a.region, spec), "sha", _sha(spec)[:12])
 
