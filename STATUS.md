@@ -2293,3 +2293,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+## codex-b344-s25
+
+- B-344 otwarte w tej gałęzi: `timbre_steps` podstawia 48 kHz. `HANDOVER.md` i raporty `WYNIKI.md` nie wykazały wcześniejszej poprawki. Odbiór offline według ADR 0138 i rundy 16.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/audio/test_el_verify.py` (po zapisaniu sondy regresyjnej, przed zmianą kodu).
