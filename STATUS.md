@@ -2118,3 +2118,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: dotnet run -c Release --project tools/physics-runner/Runner -- --scenarios tools/audio/scenarios0232 --no-multi --out artifacts/codex-b277-s25/audio-0232
 - Krok 6. 166 przebiegów / 1045 kontroli przed i po, bez różnic w wierszach metryk. Końcowy przegląd zachował kolejność zapisu summary.md przed wypisaniem końcowego werdyktu.
 - Następny krok: dotnet build -c Release tools/physics-runner/Runner
+- Krok 7. Odbiór offline zakończony. Kompilacja Release czysta, 10/10 prób CLI, 366/366 xUnit i 90/90 pytest (w tym 77/77 GIS). Eksport ADR 0232 daje 4 CSV / 13 800 wierszy. Obejrzano oba PNG z werdyktami CLI.
+- Następny krok lidera po publikacji #12: git diff --stat f6acd79f1..codex-b277-s25
+- Raport i dowody: artifacts/codex-b277-s25/WYNIKI.md w worktree oraz głównym katalogu artifacts. Kafle nie wymagają odświeżenia.
