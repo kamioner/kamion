@@ -2124,3 +2124,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 5/5 prób odbiorowych CLI. Poprawne selektory: 2 próby / 16 kontroli oraz 1 próba / 8 kontroli. Każda z trzech pustych selekcji zwraca `exit 2` i nie tworzy katalogu wyników. Obejrzano PNG przed i po.
 - Następny krok po zakończeniu uruchomionych bramek. `Get-Content artifacts/codex-b274-s25/test-dotnet.log,artifacts/codex-b274-s25/test-gis.log -Tail 8`, następnie raport i kopia dowodów.
+
+## codex-b274-s25 · przekazanie
+
+- Odbiór offline zaliczony: CLI 5/5, PhysicsRunner 360/360, cztery bramki GIS 77/77. Raport, logi i obejrzane PNG są w `artifacts/codex-b274-s25`. Zmiana dotyczy wyłącznie CLI. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12. `git show 961ec1b5e`, a po integracji `dotnet build tools/physics-runner/Runner -c Release` i `pwsh -NoProfile -File artifacts/codex-b274-s25/proba.ps1 -Stan po`.
