@@ -2113,3 +2113,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: wdrożyć licznik w `ScenarioRunner.Run` i tabelę w `summary.md`, potem `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~Run_StepMeanMatchesTelemetry`.
 - Krok 3. Licznik rośnie po każdym pomiarze i zasila średnią oraz tabelę `Scenario step timing`. Regresja 6/6 PASS, także 5135 kroków dla obu gęstości `wheel_lift` i 0 przy pustym przebiegu.
 - Następny krok: `dotnet test tools/physics-runner -c Release`, pełny runner i cztery testy GIS przez `wgpy.cmd`.
+- Krok 4. Pełne bramki offline zielone: .NET 366/366, runner 166 scenariuszy / 1045 kontroli, GIS 77/77.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b278-s25/dowody.py` po przygotowaniu skryptu porównania CLI i PNG.
