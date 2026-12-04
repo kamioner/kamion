@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0210/0213, raport rundy 12 i kod potwierdzają lukę w `water.Plan`. Znaleziono 9 lokalnych migawek `water_sources.json`; wszystkie zawarte w nich osie BDOT mają szerokość i położenie „na powierzchni”.
 - Następny krok. `git diff -- tools/worldgen/streetscape/water.py tests/gis/test_water_b263.py` po dodaniu fallbacku i prób regresyjnych.
+
+## codex-b263-s25 · implementacja
+
+- `water.Plan` dodaje brakujący obrys z `OT_SWRS_L` i zapisuje pochodzenie oraz szerokość w QA. Fallback wymaga poprawnej szerokości. Cieki opisane przez OSM jako okresowe i osie BDOT oznaczone jako podziemne nie dostają z niego tafli.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_water_b263.py tests/gis/test_water_0210.py tests/gis/test_water_0213.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

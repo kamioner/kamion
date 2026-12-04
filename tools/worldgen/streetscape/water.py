@@ -8,10 +8,11 @@ and a retention basin in Dojlidy).
 Sources (written once by build_region to Data/Regions/<id>/generated/water_sources.json, small, committed):
   BDOT10k OT_PTWP_A  water surface polygons (RODZAJ woda płynąca / stojąca), traced on the orthophoto - the river
                      outline (matches the dark water of the 2024 orthophoto at the Supraśl / Biała confluence).
-  BDOT10k OT_SWRS_L  river / stream centre lines with SZEROKOSC (m) - flow direction and width of rivers without
-                     a polygon.
+  BDOT10k OT_SWRS_L  river / stream centre lines with SZEROKOSC (m) - flow direction and fallback outlines
+                     where neither mapped water areas nor OSM channels cover the axis.
   OSM (ODbL)         waterway=river|stream|canal (not tunnel=culvert) centre lines with `width`;
-                     natural=water / waterway=riverbank / landuse=reservoir areas (not intermittent=yes) - ponds.
+                     natural=water / waterway=riverbank / landuse=reservoir areas - ponds.
+                     Intermittent lines and areas are excluded from surface water and block BDOT fallback.
 Ditches and drains (hundreds of field drains, mostly dry on the orthophoto) are not water bodies here.
 
 Geometry (all WORKING_VALUE until checked against a survey / owner photo):
@@ -52,6 +53,7 @@ ROAD_KEEP_M = 2.0        # terrain this close to a road / paved node is not lowe
 STATION_M = 5.0
 LEVEL_PCT = 30.0
 MIN_AREA_M2 = 30.0
+MIN_CHANNEL_M = 3.0     # minimum uncovered axis fragment, as for the original OSM channel fallback
 FLOW_SMOOTH_M = 6.0      # gaussian sigma of the flow direction field (m)
 SEAM_BLEND_M = 120.0     # ADR 0213: water crossing a tile edge is pulled to the shared edge level over this distance
 # ADR 0324 (critic s24 wave 6 # 3.2: "the grass / water boundary is ruler-straight, no scarp, no mud"). WORKING_VALUE.
@@ -258,6 +260,14 @@ def _width(line: dict) -> float:
     return DEFAULT_WIDTH_M.get(line["tags"].get("waterway"), 2.0)
 
 
+def _bdot_width(props: dict) -> float | None:
+    try:
+        width = float(props.get("szerokosc"))
+    except (TypeError, ValueError):
+        return None
+    return width if 0.3 <= width <= 200 else None  # same sanity range as OSM
+
+
 class Plan:
     """Water bodies of one region in local metres (E, N) + level / depth fields on the 1 m terrain grid."""
 
@@ -266,7 +276,7 @@ class Plan:
         self.report = {"bodies": [], "skipped": []}
         bd = src["bdot10k"]
         osm = src["osm"]
-        flow_polys, still_polys = [], []
+        flow_polys, still_polys, seasonal = [], [], []
         for f in bd.get("OT_PTWP_A", []):
             g = _local(f["geometry"], origin)
             (flow_polys if f["props"].get("rodzaj") == "woda płynąca" else still_polys).append(g)
@@ -278,6 +288,7 @@ class Plan:
             sid = f"osm:{a['osm_type']}/{a['osm_id']}:{a['part']}"
             if t.get("intermittent") == "yes":
                 self.report["skipped"].append({"src": sid, "why": "intermittent=yes"})
+                seasonal.append(shapely.make_valid(_local(a["geometry"], origin)))
                 continue
             g = _local(a["geometry"], origin)
             if _flowing_area(t) and bdot_flow is not None and g.intersects(bdot_flow):
@@ -292,28 +303,58 @@ class Plan:
         # centre lines (flow direction): OSM waterway ways are drawn downstream; BDOT SWRS direction is checked
         lines = []
         for ln in osm["lines"]:
-            lines.append({"src": f"osm:way/{ln['osm_way']}:{ln['part']}", "kind": ln["tags"]["waterway"],
-                          "name": ln["tags"].get("name"), "g": _local(ln["geometry"], origin),
-                          "width": _width(ln), "osm": True})
-        for f in bd.get("OT_SWRS_L", []):
-            wd = f["props"].get("szerokosc")
-            lines.append({"src": "bdot10k:OT_SWRS_L:" + f["id"],
-                          "kind": "river" if f["props"].get("rodzaj") == "rzeka" else "stream",
-                          "name": f["props"].get("nazwa"), "g": _local(f["geometry"], origin), "osm": False,
-                          "width": float(wd) if wd else DEFAULT_WIDTH_M["stream"]})
+            sid = f"osm:way/{ln['osm_way']}:{ln['part']}"
+            g = _local(ln["geometry"], origin)
+            width = _width(ln)
+            if ln["tags"].get("intermittent") == "yes":
+                self.report["skipped"].append({"src": sid, "why": "intermittent=yes"})
+                seasonal.append(g.buffer(width / 2.0, cap_style="flat"))
+                continue
+            lines.append({"src": sid, "kind": ln["tags"]["waterway"], "name": ln["tags"].get("name"),
+                          "g": g, "width": width, "osm": True})
         # OSM channels outside every outline become buffered channels (streams without a polygon)
         chan = []
         for ln in lines:
-            if not ln["osm"]:
-                continue
             rest = ln["g"].difference(flow_u.buffer(1.0)) if not flow_u.is_empty else ln["g"]
-            if rest.length >= 3.0:
-                chan.append(rest.buffer(ln["width"] / 2.0, cap_style="flat", join_style="round"))
+            if rest.length >= MIN_CHANNEL_M:
+                chan.append(rest.buffer(ln["width"] / 2.0, cap_style="flat"))
         if chan:
             flow_u = shapely.union_all([flow_u] + chan)
         still_u = shapely.union_all([shapely.make_valid(p) for p in still_polys]) if still_polys else shapely.Polygon()
-        still_u = still_u.difference(flow_u) if not still_u.is_empty else still_u
         clip = tile_local.buffer(2.0, join_style="mitre")
+        # Test each BDOT axis against the same authoritative coverage. Earlier BDOT fallbacks
+        # must not suppress a later feature (e.g. at a confluence or where two features join).
+        covered = shapely.union_all([flow_u, still_u, *seasonal])
+        fallback = []
+        for f in bd.get("OT_SWRS_L", []):
+            props = f["props"]
+            width = _bdot_width(props)
+            sid = "bdot10k:OT_SWRS_L:" + f["id"]
+            kind = "river" if props.get("rodzaj") == "rzeka" else "stream"
+            g = _local(f["geometry"], origin)
+            lines.append({"src": sid, "kind": kind, "name": props.get("nazwa"), "g": g, "osm": False,
+                          "width": width if width is not None else DEFAULT_WIDTH_M["stream"]})
+            rest = g.difference(covered)
+            parts = [part for part in _parts(rest) if part.length >= MIN_CHANNEL_M]
+            if not parts:
+                continue
+            if width is None or props.get("polozenie") not in (None, "na powierzchni"):
+                why = "missing/invalid szerokosc" if width is None else "non-surface polozenie"
+                if rest.intersection(tile_local).length > 0:
+                    self.report["skipped"].append({"src": sid, "why": why})
+                continue
+            outline = shapely.union_all([part.buffer(width / 2.0, cap_style="flat") for part in parts])
+            outline = outline.difference(covered)
+            fallback.append(outline)
+            area = outline.intersection(tile_local).area
+            if area > 0:
+                self.report["bodies"].append({"src": sid, "kind": kind, "name": props.get("nazwa"),
+                                              "representation": "centerline_buffer", "width_m": width,
+                                              "axis_m": round(sum(p.intersection(tile_local).length for p in parts), 2),
+                                              "area_m2": round(area, 2)})
+        if fallback:
+            flow_u = shapely.union_all([flow_u, *fallback])
+        still_u = still_u.difference(flow_u) if not still_u.is_empty else still_u
         self.flow = flow_u.intersection(clip) if not flow_u.is_empty else flow_u
         sp = [p for p in _parts(still_u.intersection(clip)) if p.area >= MIN_AREA_M2] if not still_u.is_empty else []
         self.still = shapely.union_all(sp) if sp else shapely.Polygon()
