@@ -2069,3 +2069,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b264-s25 · rozpoznanie
+
+- B-264 nadal występuje w `Deck.at`. Raporty Bokin, Osowca i B-153 opisują inną geometrię. Dwa nadpisania `beam_bridge` wskazują kafle `dw678-09` i `dk65-grajewo-09`.
+- Następny krok. `git diff -- tools/worldgen/streetscape/beam_bridge.py tools/worldgen/roads/network.py tests/gis/test_beam_bridge_dw678.py`
