@@ -413,6 +413,10 @@ Wszystkie źródła nieba to panoramy 4K HDRI **Poly Haven** (licencja **CC0 1.0
 | `game/Assets/_Project/Rendering/Resources/Sky/T_ClearClouds_02.png` (wariant 1) | Sunflowers (Pure Sky) — https://polyhaven.com/a/sunflowers_puresky | Sergej Majboroda (oryginał), Jarod Guest (edycja nieba) | CC0 1.0 | 21 248 671 B · MD5 `7ca3349587930ac40b2eb7720e093839` · SHA256 `d5bd90316896c6f9619f19752590f1ccac7b7190032aea28b808ccdbbc3b590e` |
 | `game/Assets/_Project/Rendering/Resources/Sky/T_ClearClouds_03.png` (wariant 2) | Kloofendal 38d Partly Cloudy (Pure Sky) — https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky | Greg Zaal (oryginał), Jarod Guest (edycja nieba) | CC0 1.0 | 20 462 635 B · MD5 `f0e9e19f824767c92f36d2af7ae605b8` · SHA256 `257fa01e23f33197156c4d69234a89111b143f747c8f1a356846256b747d150e` |
 
+## B-180 — syntetyczne mapy do kontroli eksportu kabiny
+
+Próbki PNG 8×8 powstają z jednolitych wartości pikseli zadeklarowanych w `tests/blender/test_cab_export.py`. Plansze PNG w raporcie B-180 używają tych próbek i wyników walidacji. Są to materiały diagnostyczne projektu, bez źródłowych tekstur zewnętrznych. Pliki próbek i plansze pozostają w artefaktach QA poza buildem.
+
 ## ADR 0112 — Brown Leather we wnętrzu kabiny (2026-11-12)
 
 [Brown Leather](https://polyhaven.com/a/brown_leather), autor Rob Tuytel, dostawca Poly Haven, [CC0 1.0](https://polyhaven.com/license). Pole źródłowe 40 × 40 cm. Użyte mapy 2K: albedo, normal OpenGL, roughness i AO. Źródłowe adresy pobierania, rozmiary plików i MD5 są zapisane w `art-source/truck/interior/cab_material_scans.json`:

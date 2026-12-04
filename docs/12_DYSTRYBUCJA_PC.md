@@ -226,7 +226,12 @@ DejaVu tylko jako raster w teksturach; `LegacyRuntime.ttf` = zasób Unity. Brak 
   5 najnowszych folderów Crashes, 2 najnowsze `%LOCALAPPDATA%\CrashDumps\Kamion*.dmp` (≤ 1 GB każdy; build-hygiene-s23), `system.txt` (Windows, CPU, RAM, GPU + sterownik, dyski, SHA256 exe, nazwa paczki),
   opcjonalnie `-DxDiag`. Nazwa użytkownika i komputera zastępowane `<user>`/`<pc>`. Wynik: `kamion-logi-<ts>.zip`
   na Pulpicie. Nic nie jest wysyłane automatycznie — tester wysyła plik ręcznie (bez zewnętrznych serwisów).
-  Działa w Windows PowerShell 5.1 (nie wymaga PS 7). **Nieuruchomiony** (chmura bez Windows) — do sprawdzenia przez lidera.
+  Windows PowerShell 5.1 i PowerShell 7. W `system.txt` pole `COLLECTOR_BUILD` identyfikuje paczkę z uruchomionym
+  kolektorem według jej `build-id.json`. Każdy `FILE_BUILD logs/Player*.log` bierze SHA Git i 12-znakowy skrót danych
+  z własnego wpisu `[BOOT] Kamion` (ADR 0276). Do porównania kolektor normalizuje wielkość liter i pomija przyrostek
+  `-dirty`. Przy pełnej tożsamości podaje zgodność z paczką kolektora albo brak danych do porównania.
+  Brak pliku daje `missing`, a brak pełnego identyfikatora lub sprzeczne wpisy dają `unknown`.
+  Pliki z `diag`, raporty awarii i zrzuty pamięci mają `unknown` do czasu potwierdzenia ich związku z konkretnym logiem.
 - **Unity Cloud Diagnostics**: wg strony planów Unity jest w planie Personal (źródło wtórne w wyszukiwarce; limity
   `UNVERIFIED`). Wymaga konta Unity Cloud i wysyła dane graczy do Unity → nie włączamy bez decyzji właściciela i
   informacji o prywatności dla graczy (RODO). Zostajemy przy ręcznym zip.

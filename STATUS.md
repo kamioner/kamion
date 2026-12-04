@@ -2008,3 +2008,34 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
+
+## codex-docs-merge3-s25 · partia 2
+
+- Potwierdzono brak czterech gałęzi w historii i brak B-234–B-253 w tabeli głównej. Scalono codex-docs-merge2-s25. Dla B-227 zachowano odbiór kolektora, a dla B-228 odbiór procedury własnego logu. ODBIOR-12 i instrukcja zostały połączone przez Git.
+- Następny krok. git merge --no-ff --no-commit codex-b219-s25
+
+## codex-docs-merge3-s25 · B-219
+
+- Zachowano oba aktualne wpisy B-219 i §2.5 z diagnostyką sterowania po remapie.
+- Następny krok. git merge --no-ff --no-commit codex-b222-s25
+
+## codex-docs-merge3-s25 · B-222
+
+- Zachowano oba aktualne wpisy B-222 i §5.1 z czterema przypadkami anulowania GPS.
+- Następny krok. git merge --no-ff --no-commit codex-b226-s25
+
+## codex-docs-merge3-s25 · B-226
+
+- Zachowano oba aktualne wpisy B-226 oraz procedurę i narzędzie do pomiaru pamięci po powrotach do Boot.
+- Następny krok. git diff e542311bc..HEAD -- docs/owner/BACKLOG-S21.md; następnie przenieś tabele rundy 11 z WYNIKI.md.
+
+## codex-docs-merge3-s25 · runda 11
+
+- Przeniesiono dwa zestawy po 20 wierszy z raportu rundy 11. Główna część backlogu ma 253 ID, po jednym od B-001 do B-253. Zachowano priorytety robocze i warunki odbioru z raportu.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tools/pcperf/tests tests/blender tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+## codex-docs-merge3-s25 · odbiór i przekazanie
+
+- Pytest przez wgpy.cmd: 270/270 (dystrybucja 92, PC perf 92, Blender 9, budżety GIS 77). HUD .NET 16/16, walidacja eksportu kabiny CHECK PASS, składnia pc-metrics.ps1 poprawna.
+- Zweryfikowano 233 → 253 unikalne ID oraz 40 wierszy rundy 11 względem raportu źródłowego. Obejrzano archiwalne PNG dla High clear i overcast oraz prób B-180. Kafle do odświeżenia: brak. Odbiór Unity i playera #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12. git log --first-parent --oneline e542311bc..codex-docs-merge3-s25. Procedury odbioru i dowody są w artifacts/codex-docs-merge3-s25/WYNIKI.md.
