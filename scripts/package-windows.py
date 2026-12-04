@@ -37,6 +37,7 @@ import importlib.util
 import io
 import json
 import re
+import shutil
 import sys
 import tempfile
 import zipfile
@@ -598,8 +599,27 @@ def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compressle
         except FileExistsError as e:
             raise PackageError(f"{zip_name}: publication already in progress ({publication}); retry after it finishes") from e
         try:
-            for name in (zip_name, sha_name, manifest_name):
-                (staging / name).replace(out_dir / name)
+            sidecars = (sha_name, manifest_name)
+            for name in sidecars:
+                target = out_dir / name
+                if target.exists():
+                    shutil.copyfile(target, staging / f"previous-{name}")
+            replaced = []
+            try:
+                for name in sidecars:
+                    (staging / name).replace(out_dir / name)
+                    replaced.append(name)
+                # Commit last so publishing failures only require restoring the small sidecars.
+                tmp.replace(out_dir / zip_name)
+            except OSError:
+                for name in reversed(replaced):
+                    target = out_dir / name
+                    backup = staging / f"previous-{name}"
+                    if backup.exists():
+                        backup.replace(target)
+                    else:
+                        target.unlink()
+                raise
         finally:
             publication.rmdir()
     return manifest

@@ -2228,3 +2228,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-review-main-s25 — spójność ZIP
 - P1: dwaj publikujący pod tą samą nazwą zwracali 0, ale manifest miał UnityPlayer.dll 9 B, a ZIP 20 B. Reprodukcja 1 FAIL przed zmianą, po zmianie cały pakowacz 60 PASS.
 - Następny krok: `dotnet test tools/nav-runner/NavRunner.sln -c Release` oraz niezależne wyniki PC, audio, Blender i GIS.
+
+### codex-review-main-s25 — przerwana publikacja i testy
+- Przy błędzie podmiany manifestu poprzedni komplet mógł zostać częściowo nadpisany. ZIP jest publikowany po plikach towarzyszących. Testy blokady i odtworzenia poprzedniego kompletu przechodzą.
+- Offline: GIS 77/77, fizyka 405/405 z osobnym TEMP, audio 138/138, trzy eksporty Blender PASS. Następny krok: `git diff --check a2d29d219..HEAD` i raport WYNIKI.md.

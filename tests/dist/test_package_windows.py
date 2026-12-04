@@ -158,6 +158,29 @@ def test_same_name_publishers_cannot_mix_zip_and_manifest(tmp_path, monkeypatch,
     assert len(list(out.iterdir())) == 3
 
 
+@pytest.mark.parametrize("existing", [False, True])
+@pytest.mark.parametrize("suffix", [".json", ".zip"])
+def test_failed_publication_restores_previous_output(tmp_path, monkeypatch, existing, suffix):
+    build = make_build(tmp_path)
+    out = tmp_path / "dist"
+    argv = [str(build), "--out-dir", str(out)]
+    if existing:
+        assert pw.main(argv) == 0
+    before = {p.name: p.read_bytes() for p in out.iterdir()} if existing else {}
+    (build / "UnityPlayer.dll").write_bytes(b"MZ different runtime")
+    blocked_path = out / f"{zname(build)}{suffix}"
+    replace = Path.replace
+
+    def refuse_new_file(source, target):
+        if target == blocked_path and source.name == target.name:
+            raise PermissionError("test: destination in use")
+        return replace(source, target)
+
+    monkeypatch.setattr(Path, "replace", refuse_new_file)
+    assert pw.main(argv) == 2
+    assert {p.name: p.read_bytes() for p in out.iterdir()} == before
+
+
 @pytest.mark.parametrize("recorded", [False, True], ids=["legacy-id", "recorded-id"])
 @pytest.mark.parametrize("replacement", [b"y" * 4096, b"short", None],
                          ids=["same-size", "truncated", "removed"])
