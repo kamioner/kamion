@@ -2389,3 +2389,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/refs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Zaliczone 139/139 testów, w tym 77/77 GIS. Obejrzano plansze PNG przed i po. Raport i sześć plików dowodowych sprawdzono po skopiowaniu do głównego katalogu artifacts/codex-b384-s25. Odbiór offline zaliczony, 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12. `git diff a12030427..codex-b384-s25`.
+
+## 2026-12-04 · codex-navflaky-s25
+- Krok 1. Baza a6a73784d zawiera 106d2a1bc (JIT bez tieringu w hoście xUnit). Wcześniejszy raport potwierdza 3 × 187/187, a późniejszy log lidera 08:20 pokazuje 186/187 bez nazwy niezaliczonego testu. Przeczytano ADR 0157 i 0168.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-navflaky-s25/serie.ps1 -Phase przed`.
+
+- Krok 2. Baza z wyłączonym tieringiem dała 28/30 pełnych przebiegów. Próba 05: Tykocin_ComposeAndTileSwitchKeepCurrentRoundaboutUntilExit, 2552 B. Próba 21: Reroute_AtJunctionNode_StartsOnTheEdgeAlongTheHeading, 1304 B. Obie porażki na asercji 0 B.
+- Następny krok. `dotnet run -c Release --project artifacts/codex-navflaky-s25/proba-licznika/Probe.csproj -p:ConcurrentGarbageCollection=true`, potem próba z `-p:ConcurrentGarbageCollection=false`.
+
+- Krok 3. Wyłączono współbieżny GC w konfiguracji hosta xUnit. CoreCLR #134724 opisuje zawyżanie licznika alokacji podczas GC w tle. Pierwsze samodzielne próby po 512 okien na .NET 8.0.34 dały wyłącznie 0 B przy obu ustawieniach, więc lokalna atrybucja wymaga dalszej próby.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-navflaky-s25/serie.ps1 -Phase po`.
+
+- Krok 4. Po zmianie 30/30 pełnych przebiegów po 187 testów. TRX potwierdza współbieżność z physics-runnerem we wszystkich przebiegach przed i po. Physics-runner 422/422 w obu fazach.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-navflaky-s25/proba-licznika.ps1` i cztery bramki budżetowe GIS przez wgpy.cmd.
+
+- Krok 5. Na .NET 8.0.34 współbieżny GC dał 14/1024 wskazań 8112 B w pustym oknie, po wyłączeniu 0/1024. Kontrola 88 B: 1024/1024 w obu fazach. GIS 77/77. Obejrzano PNG przed i po, skopiowano i zweryfikowano raport oraz dowody w artifacts/codex-navflaky-s25. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12. `git show d165c3ca3 -- tools/nav-runner`, następnie kontrola Unity opisana w WYNIKI.md po zajęciu slotu heavy.
