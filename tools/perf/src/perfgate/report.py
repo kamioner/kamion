@@ -141,6 +141,8 @@ def build_report_md(run: dict, fm, windows, therm, quality, charts: list[str], t
     lines.append("")
     if quality.valid:
         lines.append("**VALID** — brak przesłanek do odrzucenia.")
+        if quality.evidence:
+            lines.append("")
     else:
         lines.append("**DO ODRZUCENIA:**")
         for r in quality.reasons:

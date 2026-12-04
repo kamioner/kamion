@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from perfgate.compare import compare_runs
+from perfgate.formats import load_run_dir
 from perfgate.quality import check_run_quality
 
 from conftest import diag_line, make_rows, write_run_dir
@@ -104,24 +105,35 @@ def test_quality_battery_too_low(tmp_path):
         make_rows([33.333] * 100),
         battery="  level: 30\n  temperature: 280\n",
     )
-    from perfgate.formats import load_run_dir
-
     q = check_run_quality(load_run_dir(d))
     assert not q.valid
     assert any("bateria 30 %" in r for r in q.reasons)
 
 
-def test_quality_start_temp_too_high(tmp_path):
+@pytest.mark.parametrize(
+    ("diag_temps", "battery_temp", "valid", "evidence"),
+    [
+        ([34], 370, True, "temperatura startowa z [DIAG]: t=0s temp=34.0C"),
+        ([37], 340, False, "temperatura startowa z [DIAG]: t=0s temp=37.0C"),
+        ([], 370, False, "temperatura startowa z battery.txt: 37.0 °C"),
+        ([36], 370, True, "temperatura startowa z [DIAG]: t=0s temp=36.0C"),
+        (["-", "1e999", 34, 37], 370, True, "temperatura startowa z [DIAG]: t=2s temp=34.0C"),
+        (["-"], 360, True, "temperatura startowa z battery.txt: 36.0 °C"),
+        ([37], None, False, "temperatura startowa z [DIAG]: t=0s temp=37.0C"),
+        (["-"], None, True, None),
+    ],
+)
+def test_quality_start_temp_source(tmp_path, diag_temps, battery_temp, valid, evidence):
     d = write_run_dir(
         tmp_path / "r",
         make_rows([33.333] * 100),
-        battery="  level: 80\n  temperature: 370\n",
+        diag_lines=[diag_line(i, temp=temp) for i, temp in enumerate(diag_temps)] or None,
+        battery=f"  level: 80\n  temperature: {battery_temp}\n" if battery_temp is not None else None,
     )
-    from perfgate.formats import load_run_dir
-
     q = check_run_quality(load_run_dir(d))
-    assert not q.valid
-    assert any("temperatura startowa 37.0" in r for r in q.reasons)
+    assert q.valid is valid
+    assert q.reasons == ([] if valid else ["temperatura startowa 37.0 °C > 36.0 °C"])
+    assert q.evidence == ([evidence] if evidence is not None else [])
 
 
 def test_quality_screen_off_or_locked(tmp_path):
@@ -132,8 +144,6 @@ def test_quality_screen_off_or_locked(tmp_path):
         diag_lines=lines,
         battery="  level: 80\n  temperature: 280\n",
     )
-    from perfgate.formats import load_run_dir
-
     q = check_run_quality(load_run_dir(d))
     assert not q.valid
     assert any("ekran wyłączony" in r for r in q.reasons)
@@ -147,8 +157,6 @@ def test_quality_severe_thermal(tmp_path):
         diag_lines=lines,
         battery="  level: 80\n  temperature: 280\n",
     )
-    from perfgate.formats import load_run_dir
-
     q = check_run_quality(load_run_dir(d))
     assert not q.valid
     assert any("SEVERE" in r for r in q.reasons)
@@ -162,8 +170,6 @@ def test_quality_valid_run(tmp_path):
         diag_lines=lines,
         battery="  level: 80\n  temperature: 276\n",
     )
-    from perfgate.formats import load_run_dir
-
     q = check_run_quality(load_run_dir(d))
     assert q.valid
     assert q.reasons == []

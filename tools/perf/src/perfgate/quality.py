@@ -17,6 +17,7 @@ Każdy powód ma dowód (konkretny wiersz/liczba). Brak danych = brak werdyktu
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from math import isfinite
 
 BATTERY_MIN_LEVEL_PCT = 40
 START_TEMP_MAX_C = 36.0
@@ -37,28 +38,33 @@ def check_run_quality(run: dict, warmup_s: float = 5.0) -> QualityVerdict:
     verdict = QualityVerdict(valid=True)
 
     battery = run.get("battery")
-    if battery:
-        if battery["level_pct"] < BATTERY_MIN_LEVEL_PCT:
-            verdict.valid = False
-            verdict.reasons.append(
-                f"bateria {battery['level_pct']} % < {BATTERY_MIN_LEVEL_PCT} %"
-            )
-            verdict.evidence.append(f"battery.txt: level: {battery['level_pct']}")
-        start_temp = battery["temperature_c"]
-    else:
-        start_temp = None
+    if battery and battery["level_pct"] < BATTERY_MIN_LEVEL_PCT:
+        verdict.valid = False
+        verdict.reasons.append(
+            f"bateria {battery['level_pct']} % < {BATTERY_MIN_LEVEL_PCT} %"
+        )
+        verdict.evidence.append(f"battery.txt: level: {battery['level_pct']}")
 
     diags = run.get("diags") or []
-    if diags:
-        temps = [(d.t_s, d.get_float("temp")) for d in diags if d.get_float("temp") is not None]
-        if temps and start_temp is None:
-            start_temp = temps[0][1]
-        if temps and temps[0][1] > START_TEMP_MAX_C:
-            verdict.valid = False
-            verdict.reasons.append(
-                f"temperatura startowa {temps[0][1]:.1f} °C > {START_TEMP_MAX_C:.1f} °C"
+    start_temp = None
+    for diag in diags:
+        temp = diag.get_float("temp")
+        if temp is not None and isfinite(temp):
+            start_temp = temp
+            verdict.evidence.append(
+                f"temperatura startowa z [DIAG]: t={diag.t_s:g}s temp={temp:.1f}C"
             )
-            verdict.evidence.append(f"[DIAG] pierwsza próbka: t={temps[0][0]:.0f}s temp={temps[0][1]:.1f}C")
+            break
+    if start_temp is None and battery:
+        start_temp = battery["temperature_c"]
+        verdict.evidence.append(f"temperatura startowa z battery.txt: {start_temp:.1f} °C")
+    if start_temp is not None and start_temp > START_TEMP_MAX_C:
+        verdict.valid = False
+        verdict.reasons.append(
+            f"temperatura startowa {start_temp:.1f} °C > {START_TEMP_MAX_C:.1f} °C"
+        )
+
+    if diags:
         statuses = [(d.t_s, d.get_float("thermal")) for d in diags if d.get_float("thermal") is not None]
         severe = [s for s in statuses if s[1] >= THERMAL_SEVERE]
         if severe:
@@ -86,13 +92,5 @@ def check_run_quality(run: dict, warmup_s: float = 5.0) -> QualityVerdict:
             verdict.valid = False
             verdict.reasons.append("brak klatek w frametimes.csv po warm-up")
             verdict.evidence.append("frametimes.csv: 0 próbek")
-
-    if start_temp is not None and battery is not None and start_temp > START_TEMP_MAX_C:
-        if not any("temperatura startowa" in r for r in verdict.reasons):
-            verdict.valid = False
-            verdict.reasons.append(
-                f"temperatura startowa {start_temp:.1f} °C > {START_TEMP_MAX_C:.1f} °C"
-            )
-            verdict.evidence.append(f"battery.txt: temperature: {start_temp * 10:.0f} (dziesiąte °C)")
 
     return verdict
