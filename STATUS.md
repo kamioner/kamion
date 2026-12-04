@@ -2412,3 +2412,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa zwróciła kod 0 dla starego obrazu, maski, kostki odbić, zrzutu lustra i pustego pliku. Zaliczyła też macierz bez jednej kombinacji. Oba znane wyjątki zamknięcia zaliczyły pełne zestawy.
 - Następny krok. Wspólna kontrola w `scripts/visual-qa.ps1`, następnie `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`.
+
+- Krok 3. Wspólna kontrola porównuje dodatnią deklarację runnera z liczbą świeżych, niepustych głównych PNG. Tryb macierzy sprawdza każdą parę rozdzielczość–pogoda. Opis w aneksie ADR 0051.
+- Następny krok. `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`, następnie cztery bramki budżetowe GIS przez wgpy.cmd.

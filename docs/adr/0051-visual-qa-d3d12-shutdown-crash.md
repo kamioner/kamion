@@ -25,3 +25,10 @@ log has `VISUALQA_RESULT: OK rendered=N`, the log contains `D3D12PipelineCacheLi
 (excluding `_mask`) were written after the run started. A warning is printed and the exit becomes 0. Any other crash,
 stack or frame shortfall still fails. Re-evaluate on the next Unity patch; remove the allowance if it stops occurring.
 Alternative considered: `-force-d3d11` for QA (avoids the code path but changes the rendering backend used as evidence).
+
+## Aneks B-396 · komplet zapisanych kadrów
+
+Zwykły kod 0 i wyjątki zamknięcia z ADR 0051 i 0083 korzystają z tej samej kontroli. Liczba niepustych głównych PNG
+z czasem zapisu od startu przebiegu musi odpowiadać dodatniemu `rendered=N` z końcowego wyniku runnera.
+Maski, kostki odbić i diagnostyczne zrzuty lusterek są pomijane. Macierz nawigacji wymaga jednego głównego PNG
+w każdym katalogu pary rozdzielczość–pogoda. Wrapper podaje liczbę znalezionych i deklarowanych kadrów.
