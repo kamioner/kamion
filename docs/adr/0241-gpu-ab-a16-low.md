@@ -56,6 +56,15 @@ wyklucza pary całego bloku na danym odcinku. Duplikat wariantu wyklucza parę t
 `REPORT.md` oraz do pola JSON `duplicate_blocks` w `summary.csv`. Odrzucenia nadal widać w `results.csv` i w osobnej sekcji raportu.
 Ważne przebiegi nadal wchodzą do statystyk opisowych, w tym do rozrzutu bazy. Próg istotności pozostaje zgodny z punktem 5.
 
+### Zgodność skali renderu w parze (B-439)
+
+Po sprawdzeniu krotności i dostępności GPU p50 porównuje się minima i maksima skali zmierzonej po rozgrzewce. Telemetria v1
+zapisuje skalę z dokładnością do dwóch miejsc. Różne zakresy wykluczają parę, z wyjątkiem wariantu z jawnym argumentem `rq_scale`
+w metadanych przebiegu lub w katalogu. Wykluczone bloki pomija się także w rozrzucie bazy używanym do werdyktu tego wariantu.
+Identyfikatory bloków, nazwy przebiegów i oba zakresy trafiają do `REPORT.md` oraz do pola JSON `scale_mismatch_blocks` w
+`summary.csv`. Statystyki opisowe nadal obejmują wszystkie ważne przebiegi. Ostrzeżenie o adaptacyjnej skali nadal dotyczy
+zmian w obrębie pojedynczego przebiegu.
+
 ## Oczekiwany zysk per wariant (ŻADNA liczba nie jest pomiarem tej rundy)
 Δ GPU p50 w ms, ujemna = zysk. „0106” = `docs/adr/0106-perf-low-a16-r1.md`, tabela „Rozkład GPU klatki”: A16 Low, G3-B, **bez limitu
 FPS**, okna `rq_ab`, treść sprzed s11 — przy limicie 30 FPS i dzisiejszej treści wartości mogą być wyraźnie mniejsze (R8 REVIEW P1-1).

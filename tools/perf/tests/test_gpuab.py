@@ -297,6 +297,55 @@ def test_duplicate_blocks_are_excluded_only_from_affected_comparisons(tmp_path):
     assert f"`{rejected.name}` (baseline, G3-A, powt. 5): keyguard" in md
 
 
+@pytest.mark.parametrize(("variant", "scale", "extras", "pairs"), [
+    ("shadows-off", 0.70, {"rq_shadow": "0"}, 0),
+    ("shadows-off", 0.80, {"rq_shadow": "0"}, 3),
+    ("scale-070", 0.70, {}, 3),  # rq_scale zadeklarowane w katalogu
+    ("custom", 0.70, {"rq_scale": "0.7"}, 3),  # rq_scale w metadanych przebiegu
+])
+def test_report_pairs_using_measured_render_scale(tmp_path, variant, scale, extras, pairs):
+    for rep in (1, 2, 3):
+        make_run(tmp_path, "baseline", "G3-A", rep, 32, scale=0.80, jitter=0, seconds=30)
+        make_run(tmp_path, variant, "G3-A", rep, 28, scale=scale, extras=extras, jitter=0, seconds=30)
+    assert gpuab.main(["report", str(tmp_path)]) == 0
+    with (tmp_path / "summary.csv").open(encoding="utf-8") as f:
+        row = next(r for r in csv.DictReader(f) if r["variant"] == variant)
+    assert row["runs"] == "3" and row["rejected"] == "0"
+    assert row["gpu_p50_ms"] == "28" and row["gpu_p95_ms"] == "28"
+    assert row["pairs"] == str(pairs)
+    md = (tmp_path / "REPORT.md").read_text(encoding="utf-8")
+    if pairs:
+        assert row["d_gpu_p50_ms"] == row["d_gpu_p95_ms"] == "-4"
+        assert row["significant"] == "TAK"
+        assert row["scale_mismatch_blocks"] == ""
+        assert "## Pary wykluczone przez różną skalę renderu" not in md
+    else:
+        assert row["d_gpu_p50_ms"] == row["d_gpu_p95_ms"] == ""
+        assert row["significant"] == "ZA MAŁO PAR"
+        assert json.loads(row["scale_mismatch_blocks"]) == {
+            str(rep): {f"r{rep}-baseline-G3-A": [0.8, 0.8], f"r{rep}-{variant}-G3-A": [0.7, 0.7]}
+            for rep in (1, 2, 3)
+        }
+        for rep in (1, 2, 3):
+            assert f"blok `{rep}`: `r{rep}-baseline-G3-A` (0.80), `r{rep}-{variant}-G3-A` (0.70)" in md
+
+
+def test_scale_mismatch_does_not_affect_deltas_or_significance_of_comparable_pairs(tmp_path):
+    for rep, base_ms in enumerate((30, 30, 30, 36), 1):
+        scale = 0.7 if rep == 4 else 0.8
+        variant_ms = 38 if rep == 4 else 28
+        make_run(tmp_path, "baseline", "G3-A", rep, base_ms, scale=0.8, jitter=0, seconds=30)
+        make_run(tmp_path, "shadows-off", "G3-A", rep, variant_ms, scale=scale, jitter=0, seconds=30)
+    rows = {r.variant: r for r in gpuab.summarise(gpuab.load_session(tmp_path), gpuab.load_catalog())}
+    variant = rows["shadows-off"]
+    assert variant.runs == 4 and variant.pairs == 3
+    assert variant.gpu_p95_max == 38 and variant.gpu_p95_within_budget == "NIE"
+    assert variant.d_gpu_p50_ms == variant.d_gpu_p95_ms == variant.d_gpu_p50_min == variant.d_gpu_p50_max == -2
+    assert rows["baseline"].baseline_spread_gpu_p50 == 6
+    assert variant.baseline_spread_gpu_p50 == 0 and variant.significant == "TAK"
+    assert set(variant.scale_mismatch_blocks) == {"4"}
+
+
 def test_report_writes_csv_and_markdown(session):
     make_run(session, "depthtex-on", "G3-A", 1, 33.0, valid=False, reason="keyguard")
     out = gpuab.report(session)

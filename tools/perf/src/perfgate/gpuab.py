@@ -323,6 +323,7 @@ class SummaryRow:
     estimate: str = ""
     role: str = ""
     duplicate_blocks: dict[str, list[str]] = field(default_factory=dict)
+    scale_mismatch_blocks: dict[str, dict[str, tuple[float | None, float | None]]] = field(default_factory=dict)
 
 
 def _med(vals):
@@ -372,14 +373,10 @@ def summarise(runs: list[RunResult], catalog: dict | None = None, baseline: str 
             row.ab_delta_gpu_p50 = _med(r.ab_delta_gpu_p50 for r in ok)
             if row.gpu_p95_max is not None:
                 row.gpu_p95_within_budget = "TAK" if row.gpu_p95_max <= BUDGET_GPU_P95_MS else "NIE"
-        base_ok = [r for r in groups.get((baseline, segment), []) if r.valid and r.gpu_p50_ms is not None]
-        if base_ok:
-            b50 = [r.gpu_p50_ms for r in base_ok]
-            row.baseline_spread_gpu_p50 = round(max(b50) - min(b50), 3)
+        base_blocks = valid_blocks.get((baseline, segment), {})
+        d50, d95 = [], []
         if variant != baseline:
-            base_blocks = valid_blocks.get((baseline, segment), {})
-            d50, d95 = [], []
-            for block in blocks.keys() & base_blocks.keys():
+            for block in sorted(blocks.keys() & base_blocks.keys()):
                 if len(blocks[block]) != 1 or len(base_blocks[block]) != 1:
                     row.significant = "ZA MAŁO PAR"
                     continue
@@ -387,23 +384,38 @@ def summarise(runs: list[RunResult], catalog: dict | None = None, baseline: str 
                 b, = base_blocks[block]
                 if r.gpu_p50_ms is None or b.gpu_p50_ms is None:
                     continue
+                base_scale = (b.render_scale_min, b.render_scale_max)
+                variant_scale = (r.render_scale_min, r.render_scale_max)
+                # Telemetria v1 zapisuje skalę z dokładnością do dwóch miejsc (F2).
+                scale_override = r.extras.get("rq_scale", (cat or {}).get("extras", {}).get("rq_scale"))
+                if base_scale != variant_scale and scale_override is None:
+                    row.scale_mismatch_blocks[block] = {b.name: base_scale, r.name: variant_scale}
+                    row.significant = "ZA MAŁO PAR"
+                    continue
                 d50.append(r.gpu_p50_ms - b.gpu_p50_ms)
                 if r.gpu_p95_ms is not None and b.gpu_p95_ms is not None:
                     d95.append(r.gpu_p95_ms - b.gpu_p95_ms)
-            row.pairs = len(d50)
-            if d50:
-                row.d_gpu_p50_ms = _med(d50)
-                row.d_gpu_p50_min, row.d_gpu_p50_max = round(min(d50), 3), round(max(d50), 3)
-                row.d_gpu_p95_ms = _med(d95)
-                same_sign = all(d > 0 for d in d50) or all(d < 0 for d in d50)
-                # Istotne dopiero, gdy każda para ma ten sam znak, mediana wychodzi poza rozrzut bazy
-                # i są co najmniej 3 pary; inaczej to szum pomiaru (ADR 0136 r2c: +-0,3 ms).
-                if len(d50) < 3:
-                    row.significant = "ZA MAŁO PAR"
-                elif same_sign and abs(row.d_gpu_p50_ms) > (row.baseline_spread_gpu_p50 or 0.0):
-                    row.significant = "TAK"
-                else:
-                    row.significant = "NIE (szum)"
+        b50 = [
+            b.gpu_p50_ms
+            for block, members in base_blocks.items() if block not in row.scale_mismatch_blocks
+            for b in members if b.gpu_p50_ms is not None
+        ]
+        if b50:
+            row.baseline_spread_gpu_p50 = round(max(b50) - min(b50), 3)
+        row.pairs = len(d50)
+        if d50:
+            row.d_gpu_p50_ms = _med(d50)
+            row.d_gpu_p50_min, row.d_gpu_p50_max = round(min(d50), 3), round(max(d50), 3)
+            row.d_gpu_p95_ms = _med(d95)
+            same_sign = all(d > 0 for d in d50) or all(d < 0 for d in d50)
+            # Istotne dopiero, gdy każda para ma ten sam znak, mediana wychodzi poza rozrzut bazy
+            # i są co najmniej 3 pary; inaczej to szum pomiaru (ADR 0136 r2c: +-0,3 ms).
+            if len(d50) < 3:
+                row.significant = "ZA MAŁO PAR"
+            elif same_sign and abs(row.d_gpu_p50_ms) > (row.baseline_spread_gpu_p50 or 0.0):
+                row.significant = "TAK"
+            else:
+                row.significant = "NIE (szum)"
         out.append(row)
     return out
 
@@ -444,7 +456,8 @@ def write_summary_csv(rows: list[SummaryRow], path: Path) -> None:
         w.writerow(cols)
         for r in rows:
             d = asdict(r)
-            d["duplicate_blocks"] = json.dumps(r.duplicate_blocks, ensure_ascii=False) if r.duplicate_blocks else ""
+            for column in ("duplicate_blocks", "scale_mismatch_blocks"):
+                d[column] = json.dumps(d[column], ensure_ascii=False) if d[column] else ""
             w.writerow([_cell(d[c]) for c in cols])
 
 
@@ -474,6 +487,8 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
         f"- Przebiegi: {len(ok)} ważnych, {len(runs) - len(ok)} odrzuconych. Percentyle: nearest-rank po rozgrzewce, jak `device-metrics.ps1`.",
         "- Δ = wariant − baza z tego samego bloku pomiarowego (baza zmierzona tuż przed wariantami bloku; mediana par; ujemna = mniej ms GPU). „Istotne” = wszystkie pary mają ten sam "
         "znak, ≥ 3 pary i |mediana| > rozrzut bazy (max − min GPU p50 bazy na tym odcinku).",
+        "- Para wymaga zgodnego zakresu zmierzonej skali renderu, z wyjątkiem jawnych prób `rq_scale`. "
+        "Bloki wykluczone przez różnicę skali pomija się także w rozrzucie bazy używanym w werdykcie danego wariantu.",
         f"- Budżet: GPU p95 ≤ {BUDGET_GPU_P95_MS} ms (kolumna „p95 ≤ budżet” liczona z NAJGORSZEGO powtórzenia; ma sens tylko przy limicie 30 FPS).",
         "- Kolumna „szacunek” to liczba SPRZED pomiaru (katalog wariantów: ESTIMATED / UNVERIFIED ze źródłem), nie wynik tej sesji.",
         "",
@@ -481,20 +496,22 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
     for seg in dict.fromkeys(r.segment for r in rows):
         lines += [
             f"## Odcinek / kamera {seg}", "",
-            "| wariant | rola | n | GPU p50 | GPU p95 (min–max) | Δ GPU p50 (min…max) | Δ GPU p95 | istotne | p95 ≤ budżet | klatka p50/p95/p99 | > 40 ms | CPU p50 | PSS MB | bat. przed/po °C | termika | szacunek |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+            "| wariant | rola | n | pary | GPU p50 | GPU p95 (min–max) | Δ GPU p50 (min…max) | Δ GPU p95 | istotne | p95 ≤ budżet | klatka p50/p95/p99 | > 40 ms | CPU p50 | PSS MB | bat. przed/po °C | termika | szacunek |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         for r in [x for x in rows if x.segment == seg]:
             p95 = "–" if r.gpu_p95_ms is None else f"{r.gpu_p95_ms:.2f} ({r.gpu_p95_min:.2f}–{r.gpu_p95_max:.2f})"
             d50 = "–" if r.d_gpu_p50_ms is None else f"{r.d_gpu_p50_ms:+.2f} ({r.d_gpu_p50_min:+.2f}…{r.d_gpu_p50_max:+.2f})"
             n = f"{r.runs}" + (f" (+{r.rejected} odrz.)" if r.rejected else "")
             lines.append(
-                f"| {r.variant} | {r.role or '–'} | {n} | {_md(r.gpu_p50_ms)} | {p95} | {d50} | {_md(r.d_gpu_p95_ms, True)} | "
+                f"| {r.variant} | {r.role or '–'} | {n} | {r.pairs} | {_md(r.gpu_p50_ms)} | {p95} | {d50} | {_md(r.d_gpu_p95_ms, True)} | "
                 f"{r.significant or '–'} | {r.gpu_p95_within_budget or '–'} | {_md(r.frame_p50_ms)} / {_md(r.frame_p95_ms)} / {_md(r.frame_p99_ms)} | "
                 f"{_md(r.over40)} | {_md(r.cpu_p50_ms)} | {_md(r.pss_mb)} | {_md(r.battery_before_c)} / {_md(r.battery_after_c)} | "
                 f"{_md(r.thermal_max)} | {r.estimate or '–'} |"
             )
-        spread = next((x.baseline_spread_gpu_p50 for x in rows if x.segment == seg and x.baseline_spread_gpu_p50 is not None), None)
+        # Wiersz bazy zawsze obejmuje pełny zbiór, a rozrzut po wykluczeniach może tylko zmaleć.
+        spread = max((x.baseline_spread_gpu_p50 for x in rows
+                      if x.segment == seg and x.baseline_spread_gpu_p50 is not None), default=None)
         lines += ["", f"Rozrzut bazy (GPU p50, max − min): {_md(spread)} ms.", ""]
     duplicates = [
         f"- `{r.variant}` ({r.segment}), blok `{block}`: " + ", ".join(f"`{name}`" for name in names)
@@ -507,6 +524,19 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
             "Para wymaga jednego ważnego przebiegu bazy i jednego ważnego przebiegu wariantu w tym samym bloku.",
             "Wymienione przebiegi pozostają w statystykach opisowych i nie tworzą par dla wskazanej grupy.", "",
             *duplicates, "",
+        ]
+    scale_mismatches = [
+        f"- `{r.variant}` ({r.segment}), blok `{block}`: " +
+        ", ".join(f"`{name}` ({_md(lo)}–{_md(hi)})" if lo != hi else f"`{name}` ({_md(lo)})"
+                  for name, (lo, hi) in scales.items())
+        for r in sorted(rows, key=lambda row: (row.segment, row.variant))
+        for block, scales in r.scale_mismatch_blocks.items()
+    ]
+    if scale_mismatches:
+        lines += [
+            "## Pary wykluczone przez różną skalę renderu", "",
+            "Skala po rozgrzewce: najpierw baza, potem wariant. Przebiegi pozostają w statystykach opisowych.", "",
+            *scale_mismatches, "",
         ]
     ab = [r for r in rows if r.ab_delta_gpu_p50 is not None]
     if ab:
