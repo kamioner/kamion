@@ -2409,3 +2409,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b396-s25
 - Krok 1. Baza cbada7ece. Runda 19 i HANDOVER potwierdzają otwarte B-396. Kod 0 ufa deklaracji runnera, a ścieżki ADR 0051 i 0083 odfiltrowują tylko maski. Odczytano ADR 0010, 0051, 0083, 0261 i 0269.
 - Następny krok. `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1 -Observe` na bazowym wrapperze.
+
+- Krok 2. Próba bazowa zwróciła kod 0 dla starego obrazu, maski, kostki odbić, zrzutu lustra i pustego pliku. Zaliczyła też macierz bez jednej kombinacji. Oba znane wyjątki zamknięcia zaliczyły pełne zestawy.
+- Następny krok. Wspólna kontrola w `scripts/visual-qa.ps1`, następnie `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`.
