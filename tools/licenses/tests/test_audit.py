@@ -123,6 +123,42 @@ def test_unverified_section_patterns_do_not_cover(tmp_path, monkeypatch):
     assert b.status == "unverified"
 
 
+def test_unverified_scope_follows_heading_depth(tmp_path, monkeypatch):
+    lic = tmp_path / "LICENSES.md"
+    lic.write_text(
+        "# LICENSES\n"
+        "## Materials\n"
+        "### UNVERIFIED\n"
+        "`art-source/pending.png`\n"
+        "#### unverified details\n"
+        "`art-source/nested-pending.png`\n"
+        "#### Reviewed details\n"
+        "`art-source/inherited.png`\n"
+        "### Resolved\n"
+        "`art-source/resolved.png`\n"
+        "## UNVERIFIED models\n"
+        "### Details\n"
+        "`art-source/parent-pending.png`\n"
+        "# Other assets\n"
+        "`art-source/other.png`\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(A, "LICENSES", lic)
+    paths = {
+        "art-source/pending.png": "unverified",
+        "art-source/nested-pending.png": "unverified",
+        "art-source/inherited.png": "unverified",
+        "art-source/resolved.png": "covered",
+        "art-source/parent-pending.png": "unverified",
+        "art-source/other.png": "covered",
+    }
+    monkeypatch.setattr(A, "list_assets", lambda: [A.Asset(path, "texture/photo/hdri") for path in paths])
+
+    rep = A.audit()
+
+    assert {asset["path"]: asset["status"] for asset in rep["assets"]} == paths
+
+
 def test_leading_wildcard_patterns_do_not_cover_shipped_assets():
     """Integracja r5: wzorzec bez katalogu zaczynający się od `*` (np. `*photo*`) dopasowuje się do dowolnego sufiksu
     ścieżki, więc „pokrywałby” każdy przyszły zasób gry o takiej nazwie i przypisywał mu cudzą licencję. Takie wzorce

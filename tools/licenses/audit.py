@@ -19,6 +19,8 @@ albo do dowolnego jej sufiksu zaczynającego się na granicy katalogu (wzorce ty
 `Environment/DrivingLab/Textures/T_*.png` są względem game/Assets/_Project).
 Wzorce występujące wyłącznie w sekcji z nagłówkiem „UNVERIFIED” nie pokrywają —
 liczą się jako „unverified” (do uzupełnienia przez lidera).
+Sekcja obejmuje zagnieżdżone podsekcje i kończy się przy nagłówku tego samego
+lub wyższego poziomu.
 
 Uruchomienie:
   uv run --project tools/licenses python tools/licenses/audit.py [--json artifacts/licenses-audit.json] [-v]
@@ -61,7 +63,7 @@ GOOGLE_CONTENT_TOKENS = (b"google maps", b"street view", b"google earth", b"3d t
 LFS_POINTER_MAGIC = b"version https://git-lfs.github.com/spec/v1"
 
 BACKTICK = re.compile(r"`([^`\n]+)`")
-HEADING = re.compile(r"^#{1,6}\s")
+HEADING = re.compile(r"^(#{1,6})\s")
 
 
 @dataclass
@@ -117,16 +119,16 @@ def list_assets() -> list[Asset]:
 def load_patterns() -> list[Pattern]:
     patterns: list[Pattern] = []
     seen: set[tuple[str, bool]] = set()
-    unverified_section = False
+    unverified_level: int | None = None
     for line in LICENSES.read_text(encoding="utf-8").splitlines():
-        if HEADING.match(line):
-            if "UNVERIFIED" in line.upper():
-                unverified_section = True
-            elif line.lstrip("#").strip() and "UNVERIFIED" not in line.upper():
-                # nowy nagłówek główny (##) bez UNVERIFIED zamyka sekcję UNVERIFIED
-                if line.startswith("## ") and not line.startswith("### "):
-                    unverified_section = False
+        if heading := HEADING.match(line):
+            level = len(heading.group(1))
+            if unverified_level is not None and level <= unverified_level:
+                unverified_level = None
+            if unverified_level is None and "UNVERIFIED" in line.upper():
+                unverified_level = level
             continue
+        unverified_section = unverified_level is not None
         for m in BACKTICK.finditer(line):
             tok = m.group(1).strip().rstrip(".,;)")
             if not tok or "/" not in tok and "*" not in tok and "?" not in tok and Path(tok).suffix.lower() not in ASSET_EXTENSIONS:
