@@ -86,11 +86,11 @@ def check_run_quality(run: dict, warmup_s: float = 5.0) -> QualityVerdict:
                 )
 
     frames = run.get("frames")
-    if frames is not None:
-        kept = [r for r in frames if r.t_s >= warmup_s] or list(frames)
-        if not kept:
-            verdict.valid = False
-            verdict.reasons.append("brak klatek w frametimes.csv po warm-up")
-            verdict.evidence.append("frametimes.csv: 0 próbek")
+    if frames is not None and not any(row.t_s >= warmup_s for row in frames):
+        verdict.valid = False
+        verdict.reasons.append(
+            f"brak klatek w frametimes.csv po warm-up (t_s >= {warmup_s:g} s: 0 klatek)"
+        )
+        verdict.evidence.append(f"frametimes.csv: liczba wszystkich próbek = {len(frames)}")
 
     return verdict
