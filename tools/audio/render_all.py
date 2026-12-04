@@ -1,10 +1,10 @@
 """Render the full procedural engine/SFX bank.
 
     uv run python render_all.py            # full bank -> art-source/audio/generated/ (gitignored)
-    uv run python render_all.py --quick    # coarse grid for iteration
+    uv run python render_all.py --quick    # coarse bank -> artifacts/audio-quick/
 
 Outputs 48 kHz mono 16-bit WAV + ``manifest.json`` (grid, exact loop rpm, cycles, levels)
-and small OGG previews in ``art-source/audio/previews/`` (committed).
+and, for the default full export, small OGG previews in ``art-source/audio/previews/`` (committed).
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ from dsp import FS
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art-source" / "audio" / "generated"
+QUICK_OUT = ROOT / "artifacts" / "audio-quick"
 # ADR 0145: clip loudness (LUFS ext, cab) of the tyre slip layers, shared with the REGEN-03 recordings (el_fx.py)
 TYRE_SLIP_LUFS = {"tyre_squeal_loop": (-16.0, -20.0), "tyre_scrub_loop": (-18.0, -22.0)}
 PREV = ROOT / "art-source" / "audio" / "previews"
@@ -82,23 +83,33 @@ def write_ogg(path: Path, x: np.ndarray, quality: float = 0.45) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--quick", action="store_true",
+                    help="render a coarse bank without previews (default output: artifacts/audio-quick)")
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--no-previews", action="store_true",
                     help="do not rewrite the committed OGG previews (build scripts: keeps the git tree clean)")
     ap.add_argument("--model", choices=es.MODELS, default=es.DEFAULT_MODEL,
                     help="synthesis model: 0232 (default) or main = the bank before ADR 0232 (A/B renders)")
     ap.add_argument("--out", type=Path, default=None,
-                    help="output folder inside the repository (default art-source/audio/generated); implies --no-previews")
+                    help="override the bank folder inside the repository; implies --no-previews")
     args = ap.parse_args()
-    global OUT
-    if args.out is not None:
-        OUT = args.out.resolve()
-        args.no_previews = True
+    default_out = QUICK_OUT if args.quick else OUT
+    out = (args.out if args.out is not None else default_out).resolve()
+    write_previews = not (args.quick or args.no_previews or args.out is not None)
+    if not out.is_relative_to(ROOT):
+        ap.error("--out must be inside the repository")
     new_model = args.model == "0232"
 
     rpm_grid = RPM_GRID[::3] if args.quick else RPM_GRID
     eb_grid = EBRAKE_GRID[::3] if args.quick else EBRAKE_GRID
+    manifest_path = out / "manifest.json"
+    if args.quick:
+        if out.is_relative_to(OUT.resolve()):
+            ap.error("--quick cannot write inside the full bank folder (art-source/audio/generated)")
+        if manifest_path.is_file():
+            previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if previous.get("rpm_grid") != rpm_grid or previous.get("ebrake_rpm_grid") != eb_grid:
+                ap.error("--quick requires a separate folder from the existing bank; choose another --out")
     jobs = [("engine", r, name, ld, args.model) for name, ld in LOAD_LAYERS.items() for r in rpm_grid]
     jobs += [("ebrake", r, None, 0.0, args.model) for r in eb_grid]
 
@@ -127,7 +138,7 @@ def main() -> None:
             x = loops[p] * gains[p]
             name = clip_name(kind, p, rpm, layer)
             sub = "engine" if kind == "engine" else "ebrake"
-            path = OUT / sub / p / f"{name}.wav"
+            path = out / sub / p / f"{name}.wav"
             path.parent.mkdir(parents=True, exist_ok=True)
             sf.write(path, x.astype(np.float32), FS, subtype="PCM_16")
             manifest["clips"].append({
@@ -152,7 +163,7 @@ def main() -> None:
     manifest["sfx"] = []
 
     def write_sfx(name, x, is_loop, perspective="ext", group="base", cab_of=None):
-        path = OUT / "sfx" / f"{name}.wav"
+        path = out / "sfx" / f"{name}.wav"
         path.parent.mkdir(parents=True, exist_ok=True)
         sf.write(path, x.astype(np.float32), FS, subtype="PCM_16")
         manifest["sfx"].append({"name": name, "file": str(path.relative_to(ROOT)).replace("\\", "/"),
@@ -182,7 +193,7 @@ def main() -> None:
             x = y
             sfx[name] = (x, is_loop)
         write_sfx(name, x, is_loop)
-        if not args.no_previews and name in ("turbo_whistle_loop", "air_brake_release", "parking_brake_set", "turbo_liftoff"):
+        if write_previews and name in ("turbo_whistle_loop", "air_brake_release", "parking_brake_set", "turbo_liftoff"):
             write_ogg(PREV / f"{name}.ogg", np.tile(x, 2) if is_loop else x)
         # cabin perspective of the original layers (prerendered filter, ADR 0012)
         cab_profile = {"air_brake_release": "pneu", "parking_brake_set": "pneu", "air_dryer_purge": "pneu",
@@ -255,22 +266,22 @@ def main() -> None:
     for name, x, perspective, is_loop in horn_rattle_clips():
         write_sfx(name, x, is_loop, perspective, "mech")
 
-    if not args.no_previews:
+    if write_previews:
         for n_ in ("tyre_concrete_loop", "tyre_cobbles_loop", "tyre_squeal_loop", "retarder_loop", "compressor_loop"):
-            x, _ = sf.read(OUT / "sfx" / f"{n_}.wav")
+            x, _ = sf.read(out / "sfx" / f"{n_}.wav")
             write_ogg(PREV / f"{n_}.ogg", np.tile(x, 2))
 
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
 
     # --- previews: each loop played twice back-to-back (demonstrates the seamless seam) ---
-    if not args.quick and not args.no_previews:
+    if write_previews:
         want = [("engine", "ext", 600, "mid"), ("engine", "ext", 1300, "on"), ("engine", "ext", 2100, "on"),
                 ("engine", "ext", 1300, "off"), ("engine", "cab", 1300, "mid"), ("engine", "cab", 600, "mid"),
                 ("ebrake", "ext", 1800, None), ("ebrake", "cab", 1800, None)]
         for kind, p, rpm, layer in want:
             name = clip_name(kind, p, rpm, layer)
             sub = "engine" if kind == "engine" else "ebrake"
-            x, _ = sf.read(OUT / sub / p / f"{name}.wav")
+            x, _ = sf.read(out / sub / p / f"{name}.wav")
             write_ogg(PREV / f"{name}_x2.ogg", np.tile(x, 2))
     print(f"done in {time.time() - t0:.1f}s; gains {manifest['engine_gain_db']}")
 
