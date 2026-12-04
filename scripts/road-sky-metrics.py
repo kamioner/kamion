@@ -13,6 +13,7 @@ usage:
   uv run --project tools/worldgen python scripts/road-sky-metrics.py frames <dir> [...] [--only id,id]
   With frames --only, each directory must supply every requested ID. Missing or unreadable
   frames produce exit code 2, and measurements from readable frames are still printed.
+  In frames, multiple inputs for the same ID in a directory are excluded and produce exit code 2.
   Either mode accepts --box x0,y0,x1,y1 (normalized bounds in [0, 1], increasing on both axes).
   Pixel bounds are truncated after scaling. An empty road ROI is reported per image.
 """
@@ -129,11 +130,26 @@ if __name__ == "__main__":
             report(rows, d)
             incomplete = True
             continue
+        files = [p for p in files if p.suffix.lower() in lm.EXT
+                 and not p.stem.endswith("_mask") and "envcube" not in p.stem]
+        if mode == "frames":
+            by_id = {}
+            for p in files:
+                if p.name.startswith(lm.SKIP) or (requested and p.stem not in requested):
+                    continue
+                by_id.setdefault(p.stem, []).append(p)
+
+            files = []
+            for frame_id, paths in by_id.items():
+                if len(paths) == 1:
+                    files.append(paths[0])
+                    continue
+                print(f"{d}: frame {frame_id!r}: duplicate inputs: {', '.join(map(str, paths))}",
+                      file=sys.stderr)
+                missing.discard(frame_id)
+                incomplete = True
+
         for p in files:
-            if p.suffix.lower() not in lm.EXT or p.stem.endswith("_mask") or "envcube" in p.stem:
-                continue
-            if mode == "frames" and (p.name.startswith(lm.SKIP) or (requested and p.stem not in requested)):
-                continue
             missing.discard(p.stem)
             try:
                 s = measure(p)
