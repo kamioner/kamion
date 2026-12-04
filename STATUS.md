@@ -2787,3 +2787,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-446–B-448, kolejką i kryteriami, wierszem ODBIOR-12 oraz kontrolą po publikacji #12. Zweryfikowano 24/24 sum SHA-256 i 20/20 odsyłaczy. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r33-s25/WYNIKI.md'` i zlecić trzy wiersze z kolejki.
+
+### codex-b447-s25 — wadliwa próbka prędkości
+- Sprawdzono instrukcje, ADR 0004, HANDOVER i raporty. B-358 jest w kodzie, B-447 odtworzono na bazie `7741d899f`. Ślad z NaN daje 4 kroki, medianę `nan`, pierwsze miejsce 0,010 m/s i kod 0. Zapisano oba wejścia i logi CLI.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py`.
