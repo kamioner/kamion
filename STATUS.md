@@ -2388,3 +2388,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu. `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B ../../artifacts/codex-b380-s25/proba.py po; Pop-Location`
 - Krok 2. Próbki 0/3 dają komunikat o braku pomiaru, p50 CPU 7,0 ms i p95 8,8 ms. Próby 2/3 i 3/3 zachowują wcześniejsze percentyle oraz odsetki. Dodano testy regresji, rozgrzewki i identyfikatora Gate 3.
 - Następny krok. `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider; Pop-Location`
+- Krok 3. Zaliczone 70/70 testów perf i 77/77 GIS. Sprawdzono PNG przed/po i zgodność 12 plików dowodowych z kopią w głównym katalogu artefaktów. B-380 odebrane offline. Kontrola śladu z #12 należy do lidera, kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12. `git diff 0f936a396..codex-b380-s25`, potem uruchomienie `tools/perf/p99_gpu.py` przez `wgpy.cmd` na zapisanym CSV z playera.
