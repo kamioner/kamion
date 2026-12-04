@@ -22,6 +22,31 @@ def test_frametimes_v1_header_ok(tmp_path):
     assert rows[0].t_s == pytest.approx(0.0)
 
 
+def test_frametimes_keeps_empty_final_ab(tmp_path):
+    path = tmp_path / "frametimes.csv"
+    path.write_text(
+        "frame,t_s, frame_ms ,cpu_main_ms,gpu_ms,render_scale,mirror_n,ab\n"
+        "1,5,16,3,7,1,1,\n"
+        "2,6,16,3,7,1,1\n",
+        encoding="utf-8",
+    )
+    rows = parse_frametimes_csv(path)
+    assert [(row.frame_ms, row.ab) for row in rows] == [(16.0, ""), (16.0, "")]
+
+
+@pytest.mark.parametrize("duplicate", ["frame_ms", "\tframe_ms "])
+def test_frametimes_rejects_duplicate_column(tmp_path, duplicate):
+    path = tmp_path / "frametimes.csv"
+    path.write_text(
+        f"frame,t_s,frame_ms,cpu_main_ms,gpu_ms,render_scale,mirror_n,ab,{duplicate}\n"
+        "1,5,16,3,7,1,1,,80\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ParseError, match="powtórzona kolumna.*frame_ms") as error:
+        parse_frametimes_csv(path)
+    assert str(error.value).startswith(f"{path}:")
+
+
 def test_frametimes_unknown_column_is_error(tmp_path):
     d = tmp_path / "r"
     d.mkdir()

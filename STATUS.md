@@ -2625,3 +2625,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b430-s25 — B-430
 - Sprawdzono zasady, raport rundy 27, HANDOVER oraz ADR 0068 i 0244. W bazie e1a425aa6 indeks kolumn nadal wskazuje ostatnie wystąpienie nazwy. Wcześniejsze B-406 i B-426 obejmują inne kryteria.
 - Następny krok: `rg -n 'def parse_frametimes_csv|def test_cli_unknown_column_exit_code' tools/perf`.
+
+- Odtworzono błąd na CSV z dwiema klatkami: 16 → 80 ms, check 0/VALID i compare 0 z p95 80 ms. Przed poprawką 4 regresje wykazały błąd, a kontrola pustego ab przeszła.
+- Następny krok: `rg -n 'header =|idx =|def parse_frametimes_csv' tools/perf/src/perfgate/formats.py`.
