@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0217 i kod potwierdzają brak sieci na DW671 × linia 38. B-153 dotyczy Osowca. Zakres odbioru to wycinek Blendera z pomiarem podpór.
 - Następny krok. `Get-Content Data/Regions/dw671-tykocin-01/ortho.json; Get-ChildItem Data/raw/derived/dw671-tykocin-01/world`
+
+## codex-b268-s25 · plan podpór
+
+- Zidentyfikowano cztery widoczne podstawy na ortofoto GUGiK 2025 i sprawdzono sylwetkę wysięgnika na zdjęciach Mapillary. Kotwy i wartości robocze zapisano w `supports.authored.json`.
+- Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/world/landmarks/preview_dw671_catenary.py`
