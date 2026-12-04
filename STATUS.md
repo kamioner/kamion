@@ -2365,3 +2365,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-372: raport rundy 17 i ADR 0246 potwierdzają zakres odbioru Windows G3. W kodzie baze 67afc2883 sprawdza tylko sygnaturę i rozmiar. Brak raportu wdrożenia B-372.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b372-s25/proba.py przed`
+
+- B-372: próba bazowa CLI dla High clear i overcast przyjęła 2/2 pełne PNG i 4/6 uszkodzonych. Obie kopie ucięte po IHDR otrzymały kod 6.
+- Następny krok po wdrożeniu kontroli IDAT: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gate3/test_g3_poses.py`
