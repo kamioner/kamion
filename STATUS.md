@@ -2651,3 +2651,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b433-s25 — pomiar stuku wycieraczek
 - Przeczytano zasady, raport rundy 28 oraz ADR 0355. W bazie d1a859ade, HANDOVER i raportach B-145/B-366 nie znaleziono wdrożenia B-433. Oba miejsca wyznaczające szczyt stuku używają argmax bez sprawdzenia ciszy.
 - Następny krok: `git show d1a859ade:tools/audio/wiper_timing.py` i próba obu kopii WAV z wyzerowanym PCM.
+
+- Próba na bazie potwierdziła obie usterki. Każda kopia z 4800 zerowymi próbkami przy 48 kHz daje kod 0, 52 wiersze i 4 pliki. Wadliwa perspektywa przechodzi z 2,75 na 0,00 ms.
+- Następny krok: zmienić odczyt stuku i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b433-s25/proba.py after`.
