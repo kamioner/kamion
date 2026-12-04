@@ -2247,3 +2247,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja `--mode scenes --log` wymaga pełnych ścieżek obu scen. Próby po zmianie 8/8 PASS, w tym 6 odmów z kodem 1 i ścieżkami braków na stderr.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline: 224/224 PASS, w tym 147 testów dystrybucji i 77 testów budżetowych GIS. Obejrzano zestawienie kodów wyjścia i archiwalne PNG DrivingLab High clear/overcast. Unity, odświeżanie kafli i realny log #12 poza zakresem wykonanych prób.
+- Następny krok lidera po publikacji #12: `git log --reverse --oneline d8e750e81..codex-b314-s25`, a po integracji `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B scripts/build12-scope.py --stage N --mode scenes --log "<log buildu #12>"`. Raport `artifacts/codex-b314-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
