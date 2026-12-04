@@ -2277,3 +2277,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Baza 8c49522bb. Porównano zasady, HANDOVER, backlog i rundy 10–15. Runda 15 kończy się B-335. Do prób wybrano narzędzia offline i konfigurację audio.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/audio/tests
 
+
+- Testy audio: 17 błędów importu bez nakładki → 197/197 po dodaniu czterech zgodnych archiwów uv do PYTHONPATH procesu wgpy. Gotowa komenda i logi w artifacts/codex-backlog-r16-s25/.
+- Następny krok: pwsh -NoProfile -File artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','artifacts/codex-backlog-r16-s25/proby.py')
+
