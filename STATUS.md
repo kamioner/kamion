@@ -2507,3 +2507,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Baza b937f7cf2 zawiera B-411–B-413. Sprawdzono CLAUDE, zasady agentów, anti-slop, HANDOVER, backlog i raporty rund 10–22. Do prób wybrano walidację dopasowania wnętrza FBX, filtrowane pary SBS oraz odczyt niepełnej serii D83.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r23-s25/proby.py` oraz `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-backlog-r23-s25/proba-fbx.py` po przygotowaniu prób.
+
+- Krok 2. Blender 4.2.16 potwierdził PASS przy 0 badanych wierzchołków wobec 24 600 w kontrolnym LOD1. SBS z filtrem i wymaganiem kompletu zwraca 0 przy 1/2 par, bez filtra zwraca 1. Brak lub urwany JSON metadanych jednej próby D83 blokuje oba podsumowania mimo 3 poprawnych prób.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem obejrzeć trzy PNG i zapisać WYNIKI.md.
