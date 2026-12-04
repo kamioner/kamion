@@ -37,12 +37,16 @@ def test_trend_uses_matched_cohort_and_measures_error_change():
     assert result['median_changes']=={'histogram_l1_change':-0.2,'asphalt_luma_error_change':-15,'contrast_error_change':-0.2}
 
 
-def fixture_run(tmp_path):
-    run=tmp_path/'sbs-r2'/'evidence';sheets=run/'sheets/Low-clear';sheets.mkdir(parents=True)
-    (sheets/'sbs-test.png').write_bytes(b'image-fixture')
-    (sheets/'metrics.json').write_text(json.dumps({'pairs':[pair()],'missing_renders':[],
-        'rejected_poses':[{'camera':'sbs-rejected','reason':'Uncalibrated'}],
-        'render_captures':[{'captured_at_utc':'2026-11-11T22:00:00Z','git_sha':'e'*40,'main_sha':'f'*40}]}),encoding='utf-8')
+def fixture_run(tmp_path,*,name='sbs-r2',states=('Low-clear',),captured_at='2026-11-11T22:00:00Z'):
+    run=tmp_path/name/'evidence'
+    for state in states:
+        sheets=run/'sheets'/state
+        sheets.mkdir(parents=True)
+        tier,lighting=state.split('-')
+        (sheets/'sbs-test.png').write_bytes(b'image-fixture')
+        (sheets/'metrics.json').write_text(json.dumps({'pairs':[dict(pair(),tier=tier,lighting=lighting)],'missing_renders':[],
+            'rejected_poses':[{'camera':'sbs-rejected','reason':'Uncalibrated'}],
+            'render_captures':[{'captured_at_utc':captured_at,'git_sha':'e'*40,'main_sha':'f'*40}]}),encoding='utf-8')
     inputs=run/'inputs';inputs.mkdir()
     (inputs/'sbs_references.json').write_text(json.dumps({'references':[{'camera':'sbs-test','author':'</script><script>alert(1)</script>','license':'CC0','page_url':'https://example.com/photo'}]}),encoding='utf-8')
     return run
@@ -61,6 +65,29 @@ def test_report_exports_offline_frames_and_escapes_embedded_json(tmp_path):
     assert json.loads(embedded)==data
     assert '__SBS_DATA_JSON__' not in html
     assert data['recognition']['gate_result']=='FAIL'
+    assert data['runs'][0]['state_coverage']=={'status':'INCOMPLETE','missing_states':['Low-overcast','High-overcast','High-clear']}
+
+
+@pytest.mark.parametrize('missing',['High-clear','High-overcast'])
+def test_report_marks_missing_state_and_keeps_partial_preview_and_d51(tmp_path,missing):
+    states=tuple(state for state in report.STATES if state!=missing)
+    full=fixture_run(tmp_path,states=report.STATES)
+    partial=fixture_run(tmp_path,name='sbs-r3',states=states,captured_at='2026-11-12T22:00:00Z')
+    review=tmp_path/'review.json'
+    verdict={'gate_result':'FAIL','reviewed_run':'sbs-r2','reviewed_state':'Low-clear','assessments':[]}
+    review.write_text(json.dumps(verdict),encoding='utf-8')
+    out=tmp_path/'out'
+
+    data=report.build_report([partial,full],out,review)
+
+    first,last=data['runs']
+    assert first['state_coverage']=={'status':'COMPLETE','missing_states':[]}
+    assert list(first['states'])==list(report.STATES)
+    assert last['state_coverage']=={'status':'INCOMPLETE','missing_states':[missing]}
+    assert list(last['states'])==list(states)
+    assert all((out/'frames'/'sbs-r3'/state/'sbs-test.png').is_file() for state in states)
+    assert [trend['state'] for trend in data['trends']]==list(states)
+    assert data['recognition']==verdict
 
 
 def test_changed_render_does_not_inherit_old_recognition(tmp_path):
