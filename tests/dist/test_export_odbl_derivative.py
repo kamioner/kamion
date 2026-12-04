@@ -216,13 +216,13 @@ def test_export_rejects_malformed_streaming_data(assets, tmp_path, path, keys, v
     field = ""
     for key in keys[:-1]:
         record = record[key]
-        field += f"[{key}]" if isinstance(key, int) else f"{key}."
+        field += f"[{key}]" if isinstance(key, int) else f".{key}"
     key = keys[-1]
     record[key] = value
-    field += f"[{key}]" if isinstance(key, int) else key
+    field += f"[{key}]" if isinstance(key, int) else f".{key}"
     (root / path).write_text(json.dumps(document), encoding="utf-8")
 
-    with pytest.raises(ValueError, match=re.escape(f"{path.name}: {field}")):
+    with pytest.raises(ValueError, match=re.escape(f"{path.name}: {field.lstrip('.')}")):
         EXPORT(root, tmp_path / "nav.zip")
 
 

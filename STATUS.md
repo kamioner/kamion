@@ -2240,3 +2240,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b323-s25 — reprodukcja offline
 - ADR 0235, kod i raporty potwierdzają lukę B-323. Fixture korzysta z kopii czterech śledzonych JSON-ów. Przed poprawką 11 nieprawidłowych dokumentów przeszło eksport, a 20 testów zaliczono.
 - Następny krok po wdrożeniu walidacji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_export_odbl_derivative.py`.
+
+### codex-b323-s25 — walidacja eksportu
+- Eksporter sprawdza strukturę i odwołania w tile_graph.json i route_links.json przed podmianą ZIP. Puste kolekcje powiązań przechodzą. Dystrybucja i cztery wymagane pliki GIS: 228 testów PASS.
+- Dodatkowy test 0235 ujawnił wcześniejszą rozbieżność listy sąsiadów Krywlany (dw678-01 po stronie SW). Następny krok: `git diff --exit-code d8e750e81 -- Data/Regions tools/worldgen tests/gis` i porównanie ZIP z rzeczywistych Assets.

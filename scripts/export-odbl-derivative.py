@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import math
 import re
 import struct
 import tempfile
@@ -165,6 +166,91 @@ def export_knav(data):
                       "input_sha256": hashlib.sha256(data).hexdigest()}
 
 
+def is_number(value):
+    return type(value) is int or (type(value) is float and math.isfinite(value))
+
+
+def json_field(record, key, kind, location):
+    value = record.get(key)
+    if not isinstance(value, kind):
+        raise ValueError(f"{location}{key}: expected {kind.__name__}")
+    return value
+
+
+def json_records(document, key, parent):
+    for index, record in enumerate(json_field(document, key, list, parent)):
+        location = f"{parent}{key}[{index}]"
+        if not isinstance(record, dict):
+            raise ValueError(f"{location}: expected object")
+        yield record, f"{location}."
+
+
+def require_tile(tile, tile_ids, field):
+    if not isinstance(tile, str) or tile not in tile_ids:
+        raise ValueError(f"{field}: unknown tile {tile!r}")
+
+
+def validate_tile_graph(graph, filename):
+    root = f"{filename}: "
+    tiles = list(json_records(graph, "tiles", root))
+    if not tiles:
+        raise ValueError(f"{filename}: tiles: expected at least one tile")
+    tile_ids = set()
+    for tile, location in tiles:
+        tile_id = json_field(tile, "id", str, location)
+        if not tile_id.strip() or tile_id in tile_ids:
+            raise ValueError(f"{location}id: expected a nonempty, unique tile ID")
+        tile_ids.add(tile_id)
+        for field in ("xmin", "ymin", "xmax", "ymax", "anchorX", "anchorY", "anchorZ"):
+            if not is_number(tile.get(field)):
+                raise ValueError(f"{location}{field}: expected finite number")
+        for low, high in (("xmin", "xmax"), ("ymin", "ymax")):
+            if tile[low] >= tile[high]:
+                raise ValueError(f"{location}{high}: must be greater than {low}")
+
+    for tile, location in tiles:
+        for neighbor, field in json_records(tile, "neighbors", location):
+            require_tile(neighbor.get("id"), tile_ids, f"{field}id")
+            if neighbor.get("side") not in ("N", "E", "S", "W", "NE", "SE", "SW", "NW"):
+                raise ValueError(f"{field}side: expected a tile side")
+    for portal, location in json_records(graph, "portals", root):
+        for field in ("from", "to"):
+            require_tile(portal.get(field), tile_ids, f"{location}{field}")
+        if portal.get("side") not in ("N", "E", "S", "W"):
+            raise ValueError(f"{location}side: expected a tile edge")
+        for field in ("x", "y", "gapM"):
+            if not is_number(portal.get(field)):
+                raise ValueError(f"{location}{field}: expected finite number")
+    for corridor, location in json_records(graph, "corridors", root):
+        for index, tile in enumerate(json_field(corridor, "tiles", list, location)):
+            require_tile(tile, tile_ids, f"{location}tiles[{index}]")
+    return tile_ids
+
+
+def validate_route_links(document, tile_ids, filename):
+    root = f"{filename}: "
+    for link, location in json_records(document, "links", root):
+        require_tile(link.get("tile"), tile_ids, f"{location}tile")
+        for field in ("afterRoute", "replacesRoute"):
+            if link.get(field, "") != "":
+                require_tile(link[field], tile_ids, f"{location}{field}")
+        east = json_field(link, "e", list, location)
+        if len(east) < 2:
+            raise ValueError(f"{location}e: expected at least two points")
+        for field in ("e", "n", "maxspeedKmh"):
+            values = json_field(link, field, list, location)
+            if len(values) != len(east) or not all(is_number(value) for value in values):
+                raise ValueError(f"{location}{field}: expected {len(east)} finite numbers")
+    for corridor, location in json_records(document, "corridors", root):
+        tiles = json_field(corridor, "tiles", list, location)
+        for index, tile in enumerate(tiles):
+            require_tile(tile, tile_ids, f"{location}tiles[{index}]")
+        corridor_tiles = set(tiles)
+        for join, join_location in json_records(corridor, "joins", location):
+            for field in ("from", "to"):
+                require_tile(join.get(field), corridor_tiles, f"{join_location}{field}")
+
+
 def collect_assets(assets_root):
     assets = {}
     regions = {"KNAV": set(), "KRTG": set()}
@@ -192,12 +278,19 @@ def collect_assets(assets_root):
         unpaired = sorted(regions["KNAV"] ^ regions["KRTG"])
         raise ValueError(f"expected complete KNAV/KRTG pairs; unmatched regions: {unpaired}")
 
+    documents = {}
     for path, schema in JSON_ASSETS.items():
         data = (assets_root / path).read_bytes()
-        document = json.loads(data)
+        try:
+            document = json.loads(data)
+        except ValueError as exc:
+            raise ValueError(f"{path.name}: invalid JSON: {exc}") from exc
         if not isinstance(document, dict) or document.get("schema") != f"truck-sim-pl/{schema}/1":
             raise ValueError(f"unexpected JSON schema: {path.as_posix()}")
+        documents[schema] = document
         assets[path] = (data, "JSON", 1)
+    tile_ids = validate_tile_graph(documents["tile-graph"], "tile_graph.json")
+    validate_route_links(documents["route-links"], tile_ids, "route_links.json")
     return assets
 
 
