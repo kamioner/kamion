@@ -2119,3 +2119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - CLI i xUnit używają tej samej tolerancji bezwzględnej. CLI wskazuje trasę i indeks manewru, raport JSON zapisuje indeksy i tolerancję. Dodano dwie próby zmiany wyłącznie kąta.
 - Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i porównanie CLI przed/po na tych samych wejściach.
+
+## codex-b281-s25 · próby CLI i xUnit
+
+- CLI na 36 trasach potwierdził 0 → 1 rozbieżności dla G01 man[0] poza tolerancją, kod 0 → 2. Kontrole kanoniczna i +1° przechodzą. Obejrzano oba PNG z logów.
+- xUnit 149/149 z `DOTNET_TieredCompilation=0`. Dwie próby domyślne wykazały błędy w różnych istniejących testach GC. Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-b281-s25/gis.log -Tail 10`.
