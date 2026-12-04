@@ -2144,3 +2144,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono 20 przypadków dla B-294–B-313. Fizyczne wzorce przepuściły 4 mutacje, nawigacja 4. GPS opublikował 1 z 3 oczekiwanych klipów przy exit 1. Obejrzano po dwa archiwalne kadry High clear i High overcast.
 - Następny krok `Get-Content artifacts/codex-backlog-r14-s25/pytest-gis.log,artifacts/codex-backlog-r14-s25/pytest-dist.log -Tail 10`, kontrola tabel i publikacja WYNIKI.md.
+
+## codex-backlog-r14-s25 · przekazanie
+
+- WYNIKI.md zawiera B-294–B-313 i TOP-20 z kryteriami. GIS 77/77, dystrybucja 92/92. Skopiowano raport i 10 dowodów do wspólnego katalogu artefaktów. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12 `git log --first-parent --oneline 04048f6ac..codex-backlog-r14-s25`. Po przeglądzie WYNIKI.md zlecić B-302 i B-312.
