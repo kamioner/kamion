@@ -137,15 +137,19 @@ def export_knav(data):
     prefix_end = stream.tell()
     (building_count,) = unpack("<H")
     buildings = []
-    for _ in range(building_count):
+    for building_number in range(1, building_count + 1):
         start = stream.tell()
         source, points = unpack("<BH")
         name = source_name(source)
         read(8 * points)
         (triangles,) = unpack("<H")
-        read(6 * triangles)
+        indices = read(6 * triangles)
         counts["buildings"][name] += 1
         if name != "bdot":
+            for (index,) in struct.iter_unpack("<H", indices):
+                if index >= points:
+                    raise ValueError(f"KNAV building #{building_number} triangle index {index} "
+                                     f"out of range for {points} vertices")
             buildings.append(data[start:stream.tell()])
 
     route_start = stream.tell()

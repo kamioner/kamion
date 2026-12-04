@@ -18,15 +18,16 @@ MAP_PATH = NAV / "tile.bytes"
 GRAPH_PATH = NAV / "tile_route.bytes"
 
 
-def knav(*building_sources):
+def knav(*building_sources, last_index=2):
     data = b"KNAV" + struct.pack("<H4f", 2, 0, 0, 20, 20)
     data += struct.pack("<HH", 1, 0)  # one empty name
     data += struct.pack("<H", 2)
     for source, width in [(1, 6), (3, 9)]:
         data += struct.pack("<BBBfHH4f", source, 1, 0, width, 0, 2, 0, 0, 20, 20)
     data += struct.pack("<H", len(building_sources))
-    for source in building_sources:
-        data += struct.pack("<BH6f4H", source, 3, source, 1, 20, 1, 20, 20, 1, 0, 1, 2)
+    for number, source in enumerate(building_sources, start=1):
+        index = last_index if number == len(building_sources) else 2
+        data += struct.pack("<BH6f4H", source, 3, source, 1, 20, 1, 20, 20, 1, 0, 1, index)
     data += struct.pack("<BIffHH", 3, 1, 20, 20, 0, 50)
     return data
 
@@ -131,6 +132,22 @@ def test_export_is_deterministic_and_omits_only_standalone_bdot_buildings(assets
                     "buildings": {"osm": 1, "bdot": 0, "mixed": 1},
                     "start_route": {"source": "mixed", "point_count": 1},
                 }
+
+
+@pytest.mark.parametrize("source", [1, 3])
+def test_export_rejects_retained_outline_index_equal_to_vertex_count(assets, tmp_path, source):
+    root, _ = assets
+    output = tmp_path / "nav.zip"
+    (root / MAP_PATH).write_bytes(knav(2, source, last_index=2))
+    EXPORT(root, output)
+    with ZipFile(output) as archive:
+        assert archive.read(f"Assets/{MAP_PATH.as_posix()}") == knav(source, last_index=2)
+    previous = output.read_bytes()
+
+    (root / MAP_PATH).write_bytes(knav(2, source, last_index=3))
+    with pytest.raises(ValueError, match=r"tile\.bytes: KNAV building #2 triangle index 3 out of range for 3 vertices"):
+        EXPORT(root, output)
+    assert output.read_bytes() == previous
 
 
 def test_generator_labels_footprints_by_geometry_and_widths_by_source(assets, tmp_path, monkeypatch):
