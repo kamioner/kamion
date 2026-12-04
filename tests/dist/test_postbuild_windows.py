@@ -139,6 +139,53 @@ def test_cli_writes_build_id_and_check(tmp_path, capsys):
     assert pb.main([str(b), "--check"]) == 1
 
 
+@pytest.mark.parametrize("field", ["contentFiles", "contentBytes"])
+@pytest.mark.parametrize("invalid", ["zero", "missing", "float", "string", "boolean"])
+def test_check_rejects_invalid_recorded_counter(tmp_path, capsys, field, invalid):
+    b = tmp_path
+    path = b / "Kamion_Data" / "level0"
+    path.parent.mkdir()
+    path.write_bytes(b"x")
+    doc = pb.write_build_id(b, pb.data_manifest(b), SHA)
+    if invalid == "missing":
+        del doc[field]
+    else:
+        doc[field] = {"zero": 0, "float": float(doc[field]), "string": str(doc[field]), "boolean": True}[invalid]
+    p = b / pb.BUILD_ID
+    payload = json.dumps(doc).encode("utf-8")
+    p.write_bytes(payload)
+
+    assert pb.main([str(b), "--check"]) == 1
+    out = json.loads(capsys.readouterr().out)
+    assert out["ok"] is False
+    assert out["mismatches"] == [field]
+    assert out["contentHash"] == out["recorded"] == doc["contentHash"]
+    assert p.read_bytes() == payload
+
+
+def test_check_accepts_original_v1_identity(tmp_path, capsys):
+    # Original ADR 0276 shape, before the optional ODbL snapshot hash.
+    data = b"scene"
+    path = tmp_path / "Kamion_Data" / "level0"
+    path.parent.mkdir()
+    path.write_bytes(data)
+    manifest = f"{hashlib.sha256(data).hexdigest()}  Kamion_Data/level0\n"
+    full = hashlib.sha256(manifest.encode("utf-8")).hexdigest()
+    doc = {
+        "schema": "kamion/build-id/1",
+        "gitSha": SHA,
+        "contentHash": full[:12],
+        "contentSha256": full,
+        "contentFiles": 1,
+        "contentBytes": 5,
+        "scope": "Kamion_Data/ (sha256 manifest, sorted; *.pdb and *_DoNotShip excluded)",
+    }
+    (tmp_path / "build-id.json").write_text(json.dumps(doc), encoding="utf-8")
+
+    assert pb.main([str(tmp_path), "--check"]) == 0
+    assert json.loads(capsys.readouterr().out)["ok"] is True
+
+
 def test_missing_data_is_an_error(tmp_path):
     b = tmp_path / "empty"
     b.mkdir()
