@@ -90,7 +90,10 @@ def main() -> None:
     args = parser.parse_args()
     targets = {}
     with args.audit_csv.open(encoding="utf-8-sig", newline="") as stream:
-        above_ceiling = (row for row in csv.DictReader(stream) if float(row["true_peak_dbtp"]) > CEILING_DBTP)
+        above_ceiling = (
+            row for row in csv.DictReader(stream)
+            if row.get("el_manifest_status") != "missing" and float(row["true_peak_dbtp"]) > CEILING_DBTP
+        )
         for row in above_ceiling:
             path = (AUDIO / row["path"]).resolve()
             if not path.is_relative_to(AUDIO) or row["playback"] != "one_shot":

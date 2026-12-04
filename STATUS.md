@@ -2297,3 +2297,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b346-s25 — rozpoznanie
 - B-346 nadal otwarte. Runda 16 potwierdza exit 0 i pominiętą ścieżkę, a audyt na tej gałęzi nadal buduje CSV wyłącznie z plików znalezionych na dysku. Przeczytano ADR 0137, 0138 i 0142.
 - Następny krok: pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1
+
+- Wdrożono status manifestu w CSV i bramkę `--strict`. Korektor szczytów omija wiersze bez klipu i czyta też dotychczasowe CSV. Baza audio 197/197, ukierunkowana regresja 18/18.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')

@@ -1,11 +1,13 @@
 """Exercise the loudness report with decoded PCM16 clips and a known target."""
 
 import csv
+import json
 import sys
 import wave
 
 import numpy as np
 import pytest
+import soundfile as sf
 
 import clip_audit
 
@@ -60,3 +62,64 @@ def test_loudness_csv(tmp_path, monkeypatch, channels, amplitude, seconds, windo
         assert lufs_range[0] < lufs < lufs_range[1]
         assert float(row["delta_lu"]) == pytest.approx(lufs + 16, abs=1e-6)
         assert "lufs_low" in flags and "lufs_high" not in flags
+
+
+@pytest.mark.parametrize(
+    ("with_clip", "with_sfx", "with_extra", "strict", "exit_code"),
+    [
+        (True, True, False, True, 0),
+        (True, True, True, True, 0),
+        (True, False, True, True, 1),
+        (False, True, False, True, 1),
+        (True, False, True, False, 0),
+        (False, False, False, True, 1),
+    ],
+    ids=["full", "full-with-extra", "missing-sfx", "missing-loop", "informational", "all-missing"],
+)
+def test_el_manifest_coverage(tmp_path, monkeypatch, capsys, with_clip, with_sfx, with_extra, strict, exit_code):
+    audio = tmp_path / "Audio"
+    bank = audio / "ElevenLabs"
+    clip = bank / "Clips/engine/ext/el_engine_ext_off_0600.wav"
+    sfx = bank / "Clips/sfx/tone.wav"
+    extra = bank / "Clips/sfx/extra.wav"
+    bank.mkdir(parents=True)
+    (bank / "el_manifest.json").write_text(json.dumps({
+        "clips": [{"file": clip.relative_to(tmp_path).as_posix(), "target_lufs": -20}],
+        "sfx": [{"file": sfx.relative_to(tmp_path).as_posix(), "loop": False}],
+    }), encoding="utf-8")
+    tone = 0.1 * np.sin(2 * np.pi * 1000 * np.arange(RATE // 10) / RATE)
+    for path, enabled in ((clip, with_clip), (sfx, with_sfx), (extra, with_extra)):
+        if enabled:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            sf.write(path, tone, RATE, subtype="PCM_16")
+
+    output = tmp_path / "audit.csv"
+    monkeypatch.setattr(clip_audit, "ROOT", tmp_path)
+    monkeypatch.setattr(clip_audit, "AUDIO", audio)
+    argv = ["clip_audit.py", "--output", str(output)]
+    monkeypatch.setattr(sys, "argv", argv + (["--strict"] if strict else []))
+    if exit_code:
+        with pytest.raises(SystemExit) as exc:
+            clip_audit.main()
+        assert exc.value.code == exit_code
+    else:
+        clip_audit.main()
+
+    present = with_clip + with_sfx
+    assert f"EL manifest: {present}/2 present, {2 - present} missing" in capsys.readouterr().out
+    with output.open(encoding="utf-8-sig", newline="") as stream:
+        report = list(csv.DictReader(stream))
+    rows = {row["path"]: row for row in report}
+    assert len(rows) == len(report) == 2 + with_extra
+    for path, enabled in ((clip, with_clip), (sfx, with_sfx)):
+        row = rows[path.relative_to(audio).as_posix()]
+        assert row["el_manifest_status"] == ("present" if enabled else "missing")
+        if enabled:
+            assert row["sha256"] and row["true_peak_dbtp"]
+        else:
+            assert row["flags"] == "missing_el_manifest_file"
+            assert not row.get("sha256") and not row.get("true_peak_dbtp")
+    if with_extra:
+        row = rows[extra.relative_to(audio).as_posix()]
+        assert row["el_manifest_status"] == "unlisted"
+        assert row["sha256"] and row["true_peak_dbtp"]
