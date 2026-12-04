@@ -2205,3 +2205,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 12/12 gałęzi w wymaganej kolejności, potwierdzono drugich rodziców. .NET fizyka 396/396 i nawigacja 157/157. Katalog runnera fizyki 170 przebiegów / 1057 kontroli, w tym B-244 i B-245. Pytest PC 124, dist 101, Blender 10, skrypty 6, bramki GIS 77, wszystko PASS.
 - PowerShell: 81 oczekiwanych odmów CLI i jedno poprawne wywołanie, Gate 3 i syntetyczny worktree PASS. Blender: 2 poprawne FBX PASS i 4 oczekiwane odmowy. Obejrzano PNG offline przed i po oraz archiwalne High clear/overcast. Kafle do odświeżenia: 0. Unity i player do odbioru po #12.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 04048f6ac..codex-tools-merge-s25. Procedura Unity i dowody w artifacts/codex-tools-merge-s25/WYNIKI.md.
+
+## codex-b309-s25 · odtworzenie
+
+- B-309 otwarte w kodzie i raportach. ADR 0313 wymaga sufitu −1 dBTP. Na wejściu −18 LUFS / 0 dBTP planner zwracał 0. Z nowymi asercjami przed poprawką 3 testy wykazały błąd, 5 przeszło.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b309-s25/proba.py przed.
