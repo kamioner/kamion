@@ -2008,3 +2008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
+
+## codex-b236-s25 · rozpoznanie
+
+- Baza `27b19e610`. ADR 0111 i raport SBS r3 potwierdzają wymaganie jednej rewizji. Kompozytor sprawdza metadane w obrębie stanu, a raport przyjmuje mieszane rewizje i wyświetla pierwszy rekord. Brak wcześniejszej realizacji B-236 w kodzie i raportach.
+- Następny krok po zapisie syntetycznej próby przed zmianą. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py`.
