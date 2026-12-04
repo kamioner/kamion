@@ -1,0 +1,83 @@
+"""Offline regression tests for the Build #12 reimport preflight."""
+import importlib
+import json
+import struct
+import sys
+from pathlib import Path
+
+import pytest
+
+
+ROUTE = Path("Data/Regions/knyszyn/route_start.json")
+CHUNK = Path("Data/raw/derived/knyszyn/world/chunk_0_0.glb")
+VALID_ROUTE = b'{"points_en": [[0, 0], [3, 4]]}'
+GLTF_JSON = b'{"asset":{"version":"2.0"}} '
+GLB_HEADER = struct.Struct("<4sIII4s")
+VALID_GLB = GLB_HEADER.pack(b"glTF", 2, GLB_HEADER.size + len(GLTF_JSON), len(GLTF_JSON), b"JSON") + GLTF_JSON
+
+
+@pytest.fixture
+def preflight(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "scripts"))
+    script = importlib.import_module("build12-scope")
+    monkeypatch.setattr(script, "ROOT", tmp_path)
+    monkeypatch.setattr(script, "scope", lambda stage: {"regionIds": ["knyszyn"], "errors": []})
+    monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--mode", "reimport"])
+    for path, content in ((ROUTE, VALID_ROUTE), (CHUNK, VALID_GLB)):
+        dest = tmp_path / path
+        dest.parent.mkdir(parents=True)
+        dest.write_bytes(content)
+    return script.main
+
+
+def test_complete_pair_passes_and_is_read_only(preflight, tmp_path, capsys):
+    assert preflight() == 0
+    result = capsys.readouterr()
+    assert json.loads(result.out)["regionIds"] == ["knyszyn"]
+    assert not result.err
+    assert (tmp_path / ROUTE).read_bytes() == VALID_ROUTE
+    assert (tmp_path / CHUNK).read_bytes() == VALID_GLB
+
+
+@pytest.mark.parametrize("path,content,diagnostic", [
+    pytest.param(ROUTE, b"", "pusty plik", id="empty-route"),
+    pytest.param(ROUTE, b"{", "JSON", id="malformed-json"),
+    pytest.param(ROUTE, b"{}", "points_en", id="missing-points"),
+    pytest.param(ROUTE, b'{"points_en": [[0, 0]]}', "points_en", id="single-point"),
+    pytest.param(ROUTE, b'{"points_en": [[0, 0], [NaN, 1]]}', "points_en", id="nonfinite-point"),
+    pytest.param(ROUTE, b'{"points_en": [[0, 0], [false, 1]]}', "points_en", id="boolean-coordinate"),
+    pytest.param(ROUTE, b'{"points_en": [[0, 0], [0, 0]]}', "points_en", id="zero-distance"),
+    pytest.param(CHUNK, b"", "pusty plik", id="empty-glb"),
+    pytest.param(CHUNK, VALID_GLB[:11], "nagłówek", id="truncated-header"),
+    pytest.param(CHUNK, VALID_GLB[:-1], "długość", id="truncated-payload"),
+    pytest.param(CHUNK, b"abcd" + VALID_GLB[4:], "GLB 2.0", id="bad-magic"),
+    pytest.param(CHUNK, VALID_GLB[:4] + struct.pack("<I", 1) + VALID_GLB[8:], "GLB 2.0", id="bad-version"),
+    pytest.param(CHUNK, VALID_GLB[:12] + struct.pack("<I", len(VALID_GLB)) + VALID_GLB[16:],
+                 "sekcja JSON", id="oversized-json-chunk"),
+])
+def test_corrupt_input_fails_with_path(preflight, tmp_path, capsys, path, content, diagnostic):
+    (tmp_path / path).write_bytes(content)
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert path.as_posix() in result.err
+    assert diagnostic in result.err
+    assert (tmp_path / path).read_bytes() == content
+
+
+def test_reports_both_empty_files_in_one_pass(preflight, tmp_path, capsys):
+    for path in (ROUTE, CHUNK):
+        (tmp_path / path).write_bytes(b"")
+    assert preflight() == 1
+    assert capsys.readouterr().err.splitlines() == [
+        f"Nieprawidłowe wejście importu: {path.as_posix()}: pusty plik" for path in (ROUTE, CHUNK)
+    ]
+
+
+def test_reports_missing_files(preflight, tmp_path, capsys):
+    for path in (ROUTE, CHUNK):
+        (tmp_path / path).unlink()
+    assert preflight() == 1
+    assert capsys.readouterr().err.splitlines() == [
+        f"Brak wejścia importu: {path.as_posix()}" for path in (ROUTE, CHUNK)
+    ]
