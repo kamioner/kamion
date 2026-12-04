@@ -23,7 +23,11 @@ function Get-PcMetricsLaunchArguments {
     if ($Tier) { $launchArgs += @('-tier', $Tier) }
     if ($Fps -gt 0) { $launchArgs += @('-fps', "$Fps") }
     if ($Scene) { $launchArgs += @('-scene', $Scene) }
-    foreach ($kv in ($Extra -split ',' | Where-Object { $_ })) { $k, $v = $kv -split '=', 2; $launchArgs += @("-$k", $v) }
+    foreach ($kv in ($Extra -split ',' | Where-Object { $_ })) {
+        $k, $v = $kv -split '=', 2
+        if ($k -in 'metrics', 'logFile') { throw "-Extra cannot set -$k; use -OutDir for measurement output." }
+        $launchArgs += @("-$k", $v)
+    }
     return $launchArgs
 }
 

@@ -99,15 +99,20 @@ namespace PhysicsRunner.Sim
         readonly SpeedController _sc;
         readonly DriverSpec _d;
         readonly GearSelector _sel;
+        readonly TimelineDriver _finish;
         public SpeedHoldDriver(DriverSpec d)
         {
             _d = d;
             _sc = new SpeedController(d.targetKmh / 3.6);
             _sel = Selectors.Parse(d.selector);
+            if (d.keys?.Length > 0) _finish = new TimelineDriver(d.keys);
         }
 
         public DriverInput Update(double t, double dt, SimContext s)
         {
+            if (_finish != null && t + 1e-9 >= _d.keys[0].t)
+                return _finish.Update(t, dt, s);
+
             double v = Math.Abs(s.Tractor.SpeedForward);
             double th, br;
             // Backing down a ramp needs sustained brake pedal demand even near the

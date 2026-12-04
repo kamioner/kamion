@@ -39,6 +39,8 @@ namespace PhysicsRunner.Sim
         public double CircleRadius;
         public double Dt;
         public double SampleDt;
+        /// <summary>Number of timed fixed steps, including the step that triggers an early stop.</summary>
+        public int StepsExecuted;
         public double MeanStepMicros;
         public double StaticKingpinLoad;
         public double TotalMass;
@@ -48,7 +50,15 @@ namespace PhysicsRunner.Sim
         public bool NanDetected;
         public double NanT;
         public int CouplingEvents, UncouplingEvents, ShiftCount, RejectedShifts;
-        public bool Passed { get { foreach (var c in Checks) if (!c.Passed) return false; return true; } }
+        public bool Passed
+        {
+            get
+            {
+                if (Checks.Count == 0 || Scenario?.diagnosticOnly == true) return false;
+                foreach (var c in Checks) if (!c.Passed) return false;
+                return true;
+            }
+        }
         public double Metric(string name, double arg = 0, double from = 0, double to = 0) => Metrics.Compute(this, name, arg, from, to);
     }
 
@@ -133,7 +143,8 @@ namespace PhysicsRunner.Sim
             }
             if (boxes.Length > 0 && (Math.Abs(g.gradePercent) > 1e-9 || Math.Abs(g.crossGradePercent) > 1e-9))
                 throw new NotSupportedException("boxes only on flat ground");
-            return new AnalyticGround(g.gradePercent, SurfaceProps.FromName(g.surface), boxes, g.crossGradePercent);
+            return new AnalyticGround(g.gradePercent, SurfaceProps.FromName(g.surface), boxes, g.crossGradePercent,
+                g.positiveXSurface == null ? null : SurfaceProps.FromName(g.positiveXSurface));
         }
 
         /// <summary>Cargo for a configuration preset (laden40 = 40.0 t gross combination mass).</summary>
@@ -392,7 +403,8 @@ namespace PhysicsRunner.Sim
                 double t = 0;
                 for (int i = 0; i < steps; i++)
                 {
-                    while (nextEvent < events.Length && events[nextEvent].t <= t + 1e-9) ApplyEvent(s, events[nextEvent++]);
+                    while (nextEvent < events.Length && events[nextEvent].t <= i * dt + Scenario.EventTimeTolerance)
+                        ApplyEvent(s, events[nextEvent++]);
                     DriverInput inp = driver.Update(t, dt, s);
                     sw.Restart();
                     tractorState = s.Body.State;
@@ -401,6 +413,7 @@ namespace PhysicsRunner.Sim
                     StepBodies(s, dt);
                     sw.Stop();
                     ticks += sw.ElapsedTicks;
+                    res.StepsExecuted++;
                     t += dt;
                     double us = sw.ElapsedTicks * 1e6 / Stopwatch.Frequency;
                     csv?.Write(s, inp, us);
@@ -420,7 +433,7 @@ namespace PhysicsRunner.Sim
                 }
             }
             finally { csv?.Dispose(); }
-            res.MeanStepMicros = steps > 0 ? ticks * 1e6 / Stopwatch.Frequency / Math.Max(1, res.Samples.Count * every) : 0;
+            res.MeanStepMicros = res.StepsExecuted > 0 ? ticks * 1e6 / Stopwatch.Frequency / res.StepsExecuted : 0;
             res.ArticulationLimitDeg = ArticulationLimitDeg(s);
             res.CouplingEvents = s.Combo.FifthWheel.CouplingEvents;
             res.UncouplingEvents = s.Combo.FifthWheel.UncouplingEvents;
@@ -428,7 +441,7 @@ namespace PhysicsRunner.Sim
             res.RejectedShifts = s.Tractor.Amt.RejectedShiftCount;
             foreach (var c in sc.checks)
             {
-                if (!string.IsNullOrEmpty(c.variant) && c.variant != sc.variant) continue;
+                if (!c.AppliesTo(string.IsNullOrEmpty(sc.variant) ? sc.combination : sc.variant)) continue;
                 double v = Metrics.Compute(res, c.metric, c.arg, c.from, c.to);
                 bool ok = !double.IsNaN(v) && (!c.min.HasValue || v >= c.min.Value) && (!c.max.HasValue || v <= c.max.Value);
                 res.Checks.Add(new CheckResult { Spec = c, Value = v, Passed = ok });

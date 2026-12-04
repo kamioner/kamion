@@ -19,6 +19,24 @@ uv run python tests/physics/generate_stage2_scenarios.py tests/physics/scenarios
 ```
 
 Scenario variants: a scenario with `"variants": ["solo", "empty", "laden40"]` expands to `<id>@solo`, `<id>@empty` and `<id>@laden40`. `laden40` is GCW = 40.0 t exactly (25.5 t cargo, CoG 2.3 m). A check can be limited to one variant.
+Final run IDs must be unique across the scenario directory because each ID names a telemetry CSV. IDs are compared case-insensitively for Windows compatibility. The runner reports both source files and variant positions where applicable, then exits with code 2 before creating output. This validation also applies when using `--only`.
+
+The runner reports the number of scenario runs and checks on success. A `--only` selector that matches no scenario or an empty scenario directory is an input error (exit 2). The error goes to stderr before the runner creates the output directory or writes telemetry, a summary, or golden files.
+Invalid CLI syntax exits with code 2 and a diagnostic on stderr before running a simulation or writing output.
+`--only`, `--out`, `--scenarios`, `--feel` and the numeric options require a separate value.
+`--input-feel [<dir>]` and `--touch-evidence [<dir>]` default to `artifacts/drive-feel-s24/input` and
+`artifacts/steer-r2/evidence`, respectively. Use `--feel <json>` with `--input-feel`.
+Contact sweeps accept finite decimal values with a dot. Frequencies must be positive and damping ratios can be zero.
+Run `pwsh tests/scripts/test-physics-runner-cli.ps1` for the CLI regression checks.
+
+Checks without a variant apply to every run. A restricted check must name an exact variant from the scenario's
+`variants` list (or its `combination` for a single run). Every validation run needs at least one applicable check.
+Invalid coverage returns exit 2 before the runner writes telemetry or a summary. For telemetry-only runs,
+set `"diagnosticOnly": true` with an empty `checks` array. The runner writes the CSV and records the run as
+`DIAGNOSTIC` in the console and summary. A diagnostic-only batch exits 0 on successful collection, with no validation
+pass. A detected NaN fails the diagnostic run. A selection containing diagnostics cannot use `--update-golden`.
+
+Scenario events (`events[]`) use nondecreasing times in seconds. Events at the same time execute in array order before the physics step, followed by driver input. With the file's `dt` and `duration`, step starts run from 0 to `(Math.Round(duration / dt) - 1) * dt`. Each event must have a finite time in `[0, duration)` and fit on that grid. It executes at the first step whose start time plus the existing 1 ns tolerance reaches the event time. The loader rejects invalid schedules. The CLI reports the file, scenario ID and zero-based index for an invalid entry and exits with code 2. A diagnostic run that changes the step size or shortens the run can leave later events unapplied, as can an early stop.
 
 For `stop_distance_m` and `mfdd_ms2` (B-247), the check selects the first service-pedal rising edge
 inside the inclusive `from`/`to` sample window. A nonpositive `to` extends the window to the end of
@@ -174,6 +192,14 @@ as reference. The separate 60 km/h engine-disconnected scenario and its acceptan
 dotnet run -c Release --project tools/physics-runner/Runner -- --only brake_72_0_engine_connected --out artifacts/codex-b074-brake-s25/after
 ```
 
+### B-248. Air recovery and another service stop
+
+`downhill_7pct_air_recovery_pumping` and `downhill_7pct_air_recovery_control` start with the 40 t combination at 40 km/h on dry asphalt, −7% grade, with the endurance brakes disabled. For 240 s the first run pumps at the existing 4 s period, while the control modulates the pedal continuously. Both then stop, set the parking brake in N, release the pedal and recharge at idle for 420 s. Both release the parking brake at 667 s and coast for 20 s before applying full service braking in N.
+
+At 100 Hz with four substeps the pumped run reached 5.304/5.536 bar (front/rear minima) and first showed the low-air warning at 140.24 s. The warning stayed off from 296.30 s, 49.30 s after pedal release. At the final brake command the pumped run had 9.833/9.825 bar, compared with 12.490/12.486 bar in the control. Entry speeds were 41.62 and 41.60 km/h, and stop distances were 14.296 and 14.245 m, respectively. The control had no low-air warning.
+
+The runner measures distance from the last sample before the pedal rises to the first sample with absolute longitudinal speed below 0.05 m/s while the pedal remains applied. The 9 bar recovery floor, 40–42 km/h entry window, 5–25 m stopping band and phase durations are **WORKING_VALUE** regression checks. UN R13 Annex 6 validation and thermal fade remain open (§7).
+
 ## 3a. Kerb strike 14 cm at 50 km/h: wheel unload analysis (2026-11-09)
 
 Scenario `curb_strike_14cm_50kmh_comb`: the left wheels of the whole combination drive over a 3 m long, 14 cm high block, so each left wheel climbs the block and then drops off it. Run `artifacts/physics/after`. CSV analysis per wheel: unloaded means no contact or Fz < 500 N, the same rule as `wheel_off_ground_time_s`.
@@ -243,6 +269,12 @@ Windows reference PC nor a phone.
 
 Solo tractor: about 2–3 µs. This was measured on the desktop, **not** on a phone. The Samsung A budget (ADR 0004) still has to be measured.
 
+The `Scenario step timing` table in `summary.md` reports the number of fixed steps actually executed
+and their mean measured time. The sum covers model and body integration, including the step that
+triggers early termination. Each timed step contributes once regardless of `sampleEvery`.
+A run with zero steps reports zero for both columns. The dedicated `--bench` and `--robustness` CPU profiles
+use their own warm-up and timed loops.
+
 ## 5. Plot review (PNGs looked at) and what was fixed
 
 Reviewed:
@@ -287,6 +319,8 @@ Visual notes (not failures):
 Each file has 17 columns: speed, rpm, gear, accelerations, yaw, articulation, kingpin load, air pressures, retarder and engine-brake torque, two chamber pressures and two wheel loads. Sampling is 10 Hz, or 2 Hz for runs longer than 40 s; total 190 KB.
 
 Tolerances are in `tests/golden/tolerances.json` as per-column absolute + relative values. A column may have up to 3 % outlier samples. Test: `Stage2Tests.GoldenTelemetry_Matches`. After an intended physics change, run `--update-golden` and review the CSV diff in the PR.
+
+Run diagnostic model overrides separately from `--update-golden`. The runner rejects either argument order with exit code 2 before creating output or writing golden files. This applies to `--max-launch-gear` (AMT), `--body-hz` and `--body-zeta` (ADR 0165), and `--contact-hz`, `--contact-zeta`, `--no-coupling-contact`, and `--elastic-landing` (ADR 0228).
 
 ### 6a. Dimension sync, ADR 0019 (2026-11-09)
 
@@ -405,6 +439,19 @@ Offline runner sweep (10 ms, four substeps). Each column passed **13/13 scenario
 | Inner turning ring, empty / 40 t [m] | 5.309 / 5.312 | 5.310 / 5.312 | 5.310 / 5.316 | 5.311 / 5.315 |
 
 These are solver sensitivity results. Keep the current parameters until component mass and tire force–deflection data can support a retune.
+
+### 6j. B-244 braking across a dry/wet boundary
+
+The runner's `ground.positiveXSurface` selects a second surface for plane hits at world X ≥ 0. Both halves share the plane height and normal. The two `brake_80_0_split_wet_{left,right}_abs_comb` scenarios swap the dry and wet assignments around X = 0. They reuse the uniform cases' initial 80 km/h, gear 11, 0.5 s of coast, full service brake, neutral steering input, 10 ms step and four substeps. ABS is enabled on both bodies. The dry/wet friction scale of 1.0/0.625 and the scenario tolerances are WORKING_VALUE. See [vehicle data](VEHICLE_REFERENCE_DATA.md) and [B-079](reports/B-079-GRIP.md).
+
+| Load | Uniform dry / wet distance [m] | Split distance [m] | Tractor / trailer final X magnitude [m] | Peak absolute articulation during braking [°] |
+|---|---:|---:|---:|---:|
+| Empty | 39.03 / 55.18 | 45.44 | 2.84 / 3.27 | 24.38 |
+| 40 t | 41.38 / 56.83 | 47.98 | 4.09 / 4.30 | 9.18 |
+
+Final X is toward the dry half, positive with wet left. Swapping sides mirrors the paths and exchanges the per-side braking-slip peaks and ABS activity. Distance and final X use the runner stop threshold of 0.05 m/s forward speed. Wheel contact material follows the current ray hit as the bodies move across the boundary. The split runs measure open-loop directional response, with Unity/PhysX parity and real-vehicle calibration UNVERIFIED.
+
+Run `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~SplitBrakeTests` for the plane and mirror checks. The scenario runner's `--only` accepts either split scenario ID. `tests/physics/b244_split_brake.py` compares the uniform controls before and after the change and plots the archived runner CSVs.
 
 ## 7. Known gaps / not modelled
 

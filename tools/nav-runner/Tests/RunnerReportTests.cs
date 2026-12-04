@@ -73,6 +73,134 @@ namespace NavRunner.Tests
             Assert.NotEqual("ChangedExpectation", (string)actual["maneuvers"][0]["type"]);
         }
 
+        [Theory]
+        [InlineData(1, 0)]
+        [InlineData(90, 2)]
+        public void AngleOnlyMutationIsChecked(double offsetDeg, int expectedExitCode)
+        {
+            var doc = Read(golden);
+            var expectedRoute = doc["routes"][0];
+            var expectedManeuver = expectedRoute["maneuvers"][0];
+            double changedTurn = (double)expectedManeuver["turnDeg"] + offsetDeg;
+            expectedManeuver["turnDeg"] = changedTurn;
+            string changed = Path.Combine(directory, "angle.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(changed, doc.ToJsonString());
+
+            Assert.Equal(expectedExitCode, Program.Main(new[] { changed, "--report", output }));
+
+            bool matches = expectedExitCode == 0;
+            var report = Read(output);
+            var reportGolden = report["golden"];
+            Assert.Null(reportGolden["error"]);
+            Assert.Equal(matches ? 0 : 1, (int)reportGolden["mismatches"]);
+            Assert.Equal(matches, (bool)report["passed"]);
+            var route = reportGolden["routes"][0];
+            Assert.Equal((string)expectedRoute["id"], (string)route["id"]);
+            Assert.True((bool)route["lengthMatches"]);
+            Assert.Equal(matches, (bool)route["maneuversMatch"]);
+            Assert.Equal(changedTurn, (double)route["expectedManeuvers"][0]["turnDeg"]);
+            Assert.Equal((double)doc["turnTolDeg"], (double)route["turnToleranceDeg"]);
+            var indices = route["turnMismatchIndices"].AsArray();
+            if (matches)
+                Assert.Empty(indices);
+            else
+                Assert.Equal(0, (int)Assert.Single(indices));
+        }
+
+        [Theory]
+        [InlineData("", null)]
+        [InlineData("{\"lengthTolM\":2}", "'routes' array")]
+        [InlineData("{\"lengthTolM\":2,\"routes\":null}", "'routes' array")]
+        [InlineData("{\"lengthTolM\":2,\"routes\":[]}", "at least one route")]
+        public void InvalidRouteListIsReportedAsGoldenError(string json, string expectedError)
+        {
+            string input = Path.Combine(directory, "invalid.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(input, json);
+
+            Assert.Equal(2, Program.Main(new[] { input, "--report", output }));
+
+            var report = Read(output);
+            Assert.False((bool)report["passed"]);
+            var goldenResult = report["golden"];
+            string error = (string)goldenResult["error"];
+            Assert.False(string.IsNullOrWhiteSpace(error));
+            if (expectedError != null)
+                Assert.Contains(expectedError, error);
+            Assert.Equal(0, (int)goldenResult["planned"]);
+            Assert.Equal(0, (int)goldenResult["mismatches"]);
+            Assert.Empty(goldenResult["routes"].AsArray());
+            Assert.Equal(Hash(File.ReadAllBytes(input)), (string)goldenResult["sha256"]);
+        }
+
+        [Fact]
+        public void SingleRouteGoldenFilePasses()
+        {
+            var doc = Read(golden);
+            doc["routes"] = new JsonArray(doc["routes"][0].DeepClone());
+            string input = Path.Combine(directory, "single.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(input, doc.ToJsonString());
+
+            Assert.Equal(0, Program.Main(new[] { input, "--report", output }));
+
+            var report = Read(output);
+            Assert.True((bool)report["passed"]);
+            var goldenResult = report["golden"];
+            Assert.Equal(1, (int)goldenResult["planned"]);
+            Assert.Equal(0, (int)goldenResult["mismatches"]);
+            Assert.Null(goldenResult["error"]);
+            Assert.True((bool)Assert.Single(goldenResult["routes"].AsArray())["matches"]);
+        }
+
+        [Fact]
+        public void GoldenWriteRejectsAnEmptyRouteListWithoutChangingInput()
+        {
+            string input = Path.Combine(directory, "empty.json");
+            const string json = """{"routes":[]}""";
+            File.WriteAllText(input, json);
+
+            Assert.Equal(2, Program.Main(new[] { "--write-golden", input }));
+            Assert.Equal(json, File.ReadAllText(input));
+        }
+
+        [Fact]
+        public void GoldenWritePreservesInputWhenOneRouteCannotBePlanned()
+        {
+            var doc = Read(golden);
+            var routes = doc["routes"].AsArray();
+            routes[0]["lengthM"] = 123;
+            routes[1]["to"] = new JsonArray(10_000_000, 10_000_000);
+            string copy = Path.Combine(directory, "partial.json");
+            File.WriteAllText(copy, doc.ToJsonString());
+            byte[] before = File.ReadAllBytes(copy);
+
+            Assert.Equal(2, Program.Main(new[] { "--write-golden", copy }));
+            Assert.Equal(before, File.ReadAllBytes(copy));
+            Assert.Equal(new[] { copy }, Directory.GetFiles(directory));
+        }
+
+        [Fact]
+        public void GoldenWritePublishesAllRoutesAndTheResultPassesComparison()
+        {
+            var doc = Read(golden);
+            var routes = doc["routes"].AsArray();
+            routes[0]["lengthM"] = -1;
+            routes[^1]["lengthM"] = -1;
+            string copy = Path.Combine(directory, "complete.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(copy, doc.ToJsonString());
+
+            Assert.Equal(0, Program.Main(new[] { "--write-golden", copy }));
+            Assert.Equal(new[] { copy }, Directory.GetFiles(directory));
+            Assert.Equal(0, Program.Main(new[] { copy, "--report", output }));
+
+            var report = Read(output);
+            Assert.Equal(routes.Count, (int)report["golden"]["planned"]);
+            Assert.Equal(0, (int)report["golden"]["mismatches"]);
+        }
+
         static JsonNode Read(string file) => JsonNode.Parse(File.ReadAllText(file));
         static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
 

@@ -21,7 +21,8 @@ def make_run(tmp: Path, frame_ms: list[float], *, fps_dt: float | None = None, w
              target_fps=60, warmup=5.0, editor=False, focus_lost=0, end="duration", draws=1500, tris=2_000_000,
              gc_step_at: list[int] | None = None, loads=None, memory=True, process=True, private_peak=4000.0,
              vram_peak=3000.0, gpu="Synthetic GPU", cpu="Synthetic CPU", dropped=0, vsync=0,
-             fullscreen="FullScreenWindow", gpu_vendor="X", seconds=None) -> Path:
+             fullscreen="FullScreenWindow", gpu_vendor="X", seconds=None,
+             scene_indices: list[int] | None = None) -> Path:
     d = tmp / "run"
     d.mkdir(parents=True, exist_ok=True)
     lines = [",".join(pm.FRAMES_HEADER)]
@@ -30,7 +31,8 @@ def make_run(tmp: Path, frame_ms: list[float], *, fps_dt: float | None = None, w
     for i, ms in enumerate(frame_ms):
         if gc_step_at and i in gc_step_at:
             gc += 1
-        lines.append(f"{i + 100},{t:.4f},{ms:.3f},{ms * 0.6:.3f},{ms * 0.8:.3f},{draws},{draws // 2},{draws // 10},{tris},{gc},1")
+        scene = scene_indices[i] if scene_indices is not None else 1
+        lines.append(f"{i + 100},{t:.4f},{ms:.3f},{ms * 0.6:.3f},{ms * 0.8:.3f},{draws},{draws // 2},{draws // 10},{tris},{gc},{scene}")
         t += (fps_dt if fps_dt is not None else ms / 1000.0)
     if seconds is None:
         seconds = float(lines[-1].split(",")[1])
@@ -63,6 +65,7 @@ def make_run(tmp: Path, frame_ms: list[float], *, fps_dt: float | None = None, w
         "inGame": {"samples": 0, "over33Ms": 0, "over50Ms": 0, "over100Ms": 0, "meanFps": 0, "p50Ms": 0, "p95Ms": 0, "p99Ms": 0, "maxMs": 0},
     }
     (d / "run.json").write_text(json.dumps(run), encoding="utf-8")
+    (d / pm.PROCESS_META_NAME).write_text('{"playerExitCode": 0}', encoding="utf-8")
     return d
 
 
@@ -190,7 +193,7 @@ def make_memory_peak_run(tmp_path):
     run["recording"].update(windowStartQpcTicks=17_250_000, qpcFrequency=1_000_000)
     run_path.write_text(json.dumps(run), encoding="utf-8")
     (d / "pc-metrics-meta.json").write_text(json.dumps({
-        "processSampleOriginQpcTicks": 10_000_000, "qpcFrequency": 1_000_000,
+        "playerExitCode": 0, "processSampleOriginQpcTicks": 10_000_000, "qpcFrequency": 1_000_000,
     }), encoding="utf-8")
     (d / "process.csv").write_text(",".join(pm.PROCESS_HEADER) + "\n"
         "2.50,4500,8000,4000,10,,\n"
@@ -230,7 +233,7 @@ def test_memory_peaks_in_loading_and_frame_window(tmp_path):
     assert override["private_mb"]["post_warmup"]["value_mb"] == 6500
 
 
-@pytest.mark.parametrize("meta", [None, {"processSampleOriginQpcTicks": 10_000_000, "qpcFrequency": 1}])
+@pytest.mark.parametrize("meta", [None, {"playerExitCode": 0, "processSampleOriginQpcTicks": 10_000_000, "qpcFrequency": 1}])
 def test_memory_peaks_keep_legacy_values_when_process_clock_is_unknown(tmp_path, meta):
     d = make_memory_peak_run(tmp_path)
     meta_path = d / "pc-metrics-meta.json"
@@ -517,6 +520,53 @@ MIN_EMU = dict(width=1920, height=1080, tier="Low", target_fps=30, vram_peak=150
 REC_EMU = dict(width=1920, height=1080, tier="High", target_fps=60)
 
 
+@pytest.mark.parametrize(
+    "meta, verdict, gate, code, reason",
+    [
+        ({"playerExitCode": 0, "playerTimedOut": False}, "PASS", True, 0, None),
+        ({"playerExitCode": 3}, "INVALID", False, 2, "timeout ładowania regionu"),
+        ({"playerExitCode": -1, "playerTimedOut": False}, "INVALID", False, 2, "playerExitCode=-1"),
+        ({"playerExitCode": -1, "playerTimedOut": True}, "INVALID", False, 2, "timeout wrappera"),
+        ({"playerExitCode": -1}, "INVALID", False, 2, "timeout wrappera"),
+        ({"playerExitCode": 0, "playerTimedOut": True}, "INVALID", False, 2, "timeout wrappera"),
+        (None, "PASS", False, 0, "brak pc-metrics-meta.json"),
+    ],
+)
+def test_cli_checks_player_exit(tmp_path, meta, verdict, gate, code, reason):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    run_path = d / "run.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    n = pm.analyze(pm.load_run(d))["frames_window"]
+    run["inGame"].update(samples=n, p50Ms=15.0, p95Ms=15.0, p99Ms=15.0)
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+    meta_path = d / pm.PROCESS_META_NAME
+    if meta is None:
+        meta_path.unlink()
+    else:
+        meta_path.write_text(json.dumps(meta), encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == code
+    report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert report["verdict"] == verdict
+    assert report["gate_eligible"] is gate
+    assert report["cross_check"]["ok"] is True
+    if reason:
+        reasons = report["invalid_reasons"] if code else report["measurement"]["reasons"]
+        assert any(reason in item for item in reasons)
+        assert reason in (d / "pc-report.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("metadata", ['{', '[]', '{}', '{"playerExitCode": false}', '{"playerExitCode": "0"}',
+                                      '{"playerExitCode": 0, "playerTimedOut": "false"}'])
+def test_cli_rejects_bad_player_metadata(tmp_path, capsys, metadata):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    (d / pm.PROCESS_META_NAME).write_text(metadata, encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == 2
+    assert pm.PROCESS_META_NAME in capsys.readouterr().err
+    assert not (d / "pc-report.json").exists()
+
+
 def _eval(d, cls, machines=None, **kw):
     return pm.evaluate(pm.load_run(d), pm.load_budget(BUDGET), cls,
                        machines=pm.load_machines(MACHINES) if machines is None else machines, **kw)
@@ -752,3 +802,107 @@ def test_machines_file_validation_rejects_bad_entries(tmp_path, mutate):
     p.write_text(json.dumps(m), encoding="utf-8")
     with pytest.raises(pm.FormatError):
         pm.load_machines(p)
+
+
+SCENE_ROUTE = "World_dk65-07_High"
+SCENE_TRANSITION = "Loading"
+STREAM_EVENT = "[STREAM] route continued into dk65-08: +500 m"
+
+
+def make_scene_run(tmp: Path, case: str) -> Path:
+    # Po rozgrzewce 1000 klatek. Trzecia próba wraca do celu po jawnej scenie przejściowej.
+    scenes = {
+        "route": [0] * 100 + [1] * 1000,
+        "boot": [0] * 100 + [1] * 1000,  # Boot ponownie załadowany przed oknem
+        "transition": [0] * 100 + [1] * 450 + [2] * 50 + [3] * 500,
+    }[case]
+    names = ["Boot"] if case == "boot" else [SCENE_ROUTE, SCENE_TRANSITION, SCENE_ROUTE][:max(scenes)]
+    loads = [{"scene": name, "seconds": 1.0, "startSource": "frame"} for name in names]
+    d = make_run(tmp, steady(len(scenes), 15.0), warmup=1.5, loads=loads, scene_indices=scenes, **DEV_GPU)
+    run_path = d / "run.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    run["initialScene"] = "Boot"
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+    meta = {"arguments": ["-scene", "dk65-07"], "transitionScenes": [SCENE_TRANSITION], "playerExitCode": 0}
+    (d / "pc-metrics-meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    if case == "transition":
+        (d / "Player.log").write_text(STREAM_EVENT + "\n", encoding="utf-8")
+    return d
+
+
+@pytest.mark.parametrize("case, share, valid, names", [
+    ("route", 1.0, True, [SCENE_ROUTE]),
+    ("boot", 0.0, False, ["Boot"]),
+    ("transition", 0.95, True, [SCENE_ROUTE, SCENE_TRANSITION, SCENE_ROUTE]),
+])
+def test_declared_scene_end_to_end(tmp_path, case, share, valid, names):
+    d = make_scene_run(tmp_path, case)
+    assert pm.main([str(d), "--class", "zalecany", "--allow-context-mismatch"]) == (0 if valid else 2)
+    report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    window = report["metrics"]["scene_window"]
+    assert report["verdict"] == ("PASS" if valid else "INVALID")
+    assert report["gate_eligible"] is valid
+    assert window["expected"] == "dk65-07"
+    assert window["target_frame_share"] == pytest.approx(share)
+    assert window["target_frame_time_share"] == pytest.approx(share)
+    assert [s["name"] for s in window["segments"]] == names
+    assert report["metrics"]["frame_ms"]["samples"] == 1000
+    if case == "transition":
+        assert window["stream_route_events"] == [STREAM_EVENT]
+        assert STREAM_EVENT in (d / "pc-report.md").read_text(encoding="utf-8")
+
+
+def test_transition_must_be_declared_and_short_by_time(tmp_path):
+    d = make_scene_run(tmp_path, "transition")
+    r = pm.load_run(d, transition_scenes=[])
+    window = pm.analyze(r)["scene_window"]
+    assert window["status"] == "INVALID"
+    assert any("nieoczekiwana scena 'Loading'" in reason for reason in window["reasons"])
+
+    r = pm.load_run(d)
+    for frame in r.frames:
+        if frame["scene"] == 2:
+            frame["frame_ms"] = 60.0
+    window = pm.analyze(r)["scene_window"]
+    assert window["target_frame_share"] == pytest.approx(0.95)
+    assert window["target_frame_time_share"] == pytest.approx(19 / 23)
+    assert window["status"] == "INVALID"
+
+
+def test_correct_scene_does_not_validate_truncated_coverage(tmp_path):
+    d = make_scene_run(tmp_path, "route")
+    frames = d / "frames.csv"
+    lines = frames.read_text(encoding="utf-8").splitlines()
+    frames.write_text("\n".join(lines[:-100]) + "\n", encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == 2
+    report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert report["metrics"]["scene_window"]["target_frame_share"] == 1
+    assert report["verdict"] == "INVALID"
+    assert not report["gate_eligible"]
+    assert any("za krótki zapis" in reason for reason in report["invalid_reasons"])
+
+
+def test_unknown_index_never_counts_as_target(tmp_path):
+    d = make_scene_run(tmp_path, "route")
+    r = pm.load_run(d)
+    r.frames[-1]["scene"] = 33
+    report = pm.evaluate(r, None, None)
+    assert report["verdict"] == "INVALID"
+    assert any("brak nazwy sceny dla indeksu 33" in reason for reason in report["invalid_reasons"])
+
+
+@pytest.mark.parametrize("token, scenes", [
+    ("c", ["WorldC", "WorldC_High"]),
+    ("bojary", ["World_bialystok-bojary", "World_bialystok-bojary_High"]),
+    ("World_dk65-07_High", ["World_dk65-07_High"]),
+    ("DrivingLab", ["DrivingLab"]),
+])
+def test_expected_scene_names(token, scenes):
+    assert pm.expected_scene_names(token) == scenes
+
+
+def test_cli_scene_declaration_conflict(tmp_path, capsys):
+    d = make_scene_run(tmp_path, "route")
+    assert pm.main([str(d), "--expect-scene", "DrivingLab"]) == 2
+    assert "koliduje" in capsys.readouterr().err

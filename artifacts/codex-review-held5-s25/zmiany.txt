@@ -1,0 +1,143 @@
+=== codex-b234-s25 ===
+M	Data/Regions/bialystok-industrial-c/overrides.yaml
+M	STATUS.md
+M	docs/reports/visual/world-c/v34/README.md
+=== codex-b239-s25 ===
+M	STATUS.md
+M	docs/adr/0279-audyt-oznakowania-wg-2311.md
+A	tests/gis/test_priority_b239.py
+M	tests/gis/test_signs_p1_0279.py
+M	tools/worldgen/qa/built_up_signs_count.py
+M	tools/worldgen/roads/junctions.py
+M	tools/worldgen/roads/markings.py
+M	tools/worldgen/roads/network.py
+M	tools/worldgen/roads/pipeline.py
+M	tools/worldgen/streetscape/furniture.py
+M	tools/worldgen/streetscape/signs_route.py
+=== codex-b241-s25 ===
+M	STATUS.md
+M	docs/adr/0150-map-minimap-gps.md
+M	game/Assets/_Project/Core/Navigation/RouteGraph.cs
+M	game/Assets/_Project/Core/Navigation/RoutePlanner.cs
+M	game/Assets/_Project/Tests/EditMode/NavRoutingTests.cs
+M	game/Assets/_Project/Tests/EditMode/NavTruckLimitsTests.cs
+A	tests/gis/test_directional_speed_b241.py
+M	tools/nav-runner/Tests/NavRoutingTests.cs
+M	tools/nav-runner/Tests/NavTruckLimitsTests.cs
+M	tools/worldgen/navgraph/build_route_graph.py
+M	tools/worldgen/roadgraph.py
+M	tools/worldgen/roads/network.py
+A	tools/worldgen/speed_limits.py
+M	tools/worldgen/streetscape/furniture.py
+=== codex-b243-s25 ===
+M	STATUS.md
+A	tests/gis/test_p8_krtg_0243.py
+M	tools/worldgen/roads/network.py
+=== codex-b251-s25 ===
+M	STATUS.md
+M	docs/adr/0266-bramki-budzety-pc.md
+M	game/Assets/_Project/Telemetry/PcFrameMetricsRecorder.cs
+M	scripts/pc-metrics.ps1
+M	tools/pcperf/pc_metrics.py
+M	tools/pcperf/tests/test_pc_metrics.py
+=== codex-b254-s25 ===
+M	Data/Regions/bialystok-industrial-c/overrides.yaml
+M	STATUS.md
+M	docs/adr/0070-hero-fire-station.md
+M	tests/gis/test_hero_building.py
+M	tools/worldgen/streetscape/hero_building.py
+=== codex-b255-s25 ===
+M	STATUS.md
+M	art-source/world/landmarks/radule_church/REFERENCJE.md
+M	art-source/world/landmarks/radule_church/dims.json
+M	art-source/world/landmarks/radule_church/radule_church.glb
+M	art-source/world/landmarks/radule_church/radule_church_meta.json
+M	docs/adr/0070-hero-fire-station.md
+M	tests/gis/test_radule_church.py
+M	tools/worldgen/streetscape/hero_building.py
+M	tools/worldgen/streetscape/stage.py
+=== codex-b256-s25 ===
+M	Data/Regions/dk65-04/forest_chm.json
+M	Data/Regions/dk65-04/forest_chm.png
+M	Data/Regions/dk65-05/forest_chm.json
+M	Data/Regions/dk65-05/forest_chm.png
+M	STATUS.md
+M	docs/LICENSES.md
+M	docs/adr/0339-las-wysokosc-i-struktura-z-nmpt.md
+M	tests/gis/test_forest_chm_0339.py
+M	tools/worldgen/streetscape/far_field.py
+M	tools/worldgen/streetscape/forest_chm.py
+M	tools/worldgen/streetscape/forest_hlod.py
+M	tools/worldgen/streetscape/vegetation.py
+=== codex-b257-s25 ===
+M	STATUS.md
+A	artifacts/codex-b257-s25/WYNIKI.md
+A	artifacts/codex-b257-s25/make-evidence.py
+A	artifacts/codex-b257-s25/pomiary.json
+M	docs/adr/0339-las-wysokosc-i-struktura-z-nmpt.md
+M	tests/gis/test_forest_chm_0339.py
+M	tools/worldgen/streetscape/forest_chm.py
+=== codex-b258-s25 ===
+M	STATUS.md
+M	docs/adr/0339-las-wysokosc-i-struktura-z-nmpt.md
+M	tests/gis/test_forest_chm_0339.py
+M	tools/worldgen/streetscape/forest_chm.py
+=== codex-b259-s25 ===
+M	STATUS.md
+A	docs/adr/DRAFT-b259-oswietlenie-szwu-terenu.md
+M	game/Assets/_Project/World/Import/RegionImporter.cs
+M	game/Assets/_Project/World/Import/WorldMeshBake.cs
+A	tests/gis/test_terrain_edge_lighting_b259.py
+M	tools/worldgen/roads/build_world.py
+M	tools/worldgen/terrain_mesh/chunks.py
+A	tools/worldgen/terrain_mesh/edge_lighting.py
+=== codex-b260-s25 ===
+M	STATUS.md
+A	docs/adr/DRAFT-b260-geometria-szwu-terenu-lod.md
+A	tests/gis/test_terrain_seam_b260.py
+M	tools/worldgen/roads/build_world.py
+A	tools/worldgen/terrain_mesh/seams.py
+=== codex-b261-s25 ===
+M	STATUS.md
+M	docs/adr/0213-woda-dk65-03-kolor-brzegi.md
+M	tests/gis/test_water_0213.py
+M	tools/worldgen/streetscape/water.py
+=== codex-b262-s25 ===
+M	STATUS.md
+M	docs/adr/0210-etap-wody-rzeki-stawy.md
+A	tests/gis/test_water_b262.py
+M	tools/worldgen/streetscape/water.py
+M	tools/worldgen/streetscape/water_banks.py
+=== codex-b264-s25 ===
+M	STATUS.md
+M	docs/adr/DRAFT-most-dw678-bokiny.md
+M	tests/gis/test_beam_bridge_dw678.py
+M	tools/worldgen/roads/network.py
+M	tools/worldgen/streetscape/beam_bridge.py
+=== codex-b266-s25 ===
+M	STATUS.md
+M	docs/adr/0217-torowisko-i-przejazdy-kolejowe.md
+M	tests/gis/test_rail_0217.py
+M	tools/worldgen/streetscape/rail.py
+=== codex-b267-s25 ===
+M	STATUS.md
+M	docs/adr/0217-torowisko-i-przejazdy-kolejowe.md
+M	tests/gis/test_rail_0217.py
+M	tools/worldgen/streetscape/rail.py
+=== codex-b268-s25 ===
+M	STATUS.md
+A	art-source/world/rail/dw671-line38/supports.authored.json
+M	docs/LICENSES.md
+A	tools/blender/world/landmarks/plan_dw671_catenary.py
+A	tools/blender/world/landmarks/preview_dw671_catenary.py
+=== codex-b244-s25 ===
+M	STATUS.md
+M	docs/PHYSICS_VALIDATION.md
+A	tests/physics/b244_split_brake.py
+M	tests/physics/generate_stage2_scenarios.py
+A	tests/physics/scenarios/brake_80_0_split_wet_left_abs_comb.json
+A	tests/physics/scenarios/brake_80_0_split_wet_right_abs_comb.json
+M	tools/physics-runner/Sim/AnalyticGround.cs
+M	tools/physics-runner/Sim/Scenario.cs
+M	tools/physics-runner/Sim/ScenarioRunner.cs
+A	tools/physics-runner/Tests/SplitBrakeTests.cs

@@ -2,6 +2,8 @@
 
 import json
 import os
+
+import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -22,11 +24,12 @@ from terrain_mesh.gltf import GLB
 REGION = "dk65-grajewo-09"
 JOB = "codex-hero-biebrza-s25"
 OUTPUT = ROOT / "artifacts" / JOB
-RESEARCH_REL = Path("artifacts/agy-hero-research-s25")
-RESEARCH = Path(os.environ.get("KAMION_BIEBRZA_RESEARCH") or next(
-    (parent / RESEARCH_REL for parent in Path(__file__).absolute().parents if (parent / RESEARCH_REL).is_dir()),
-    ROOT / RESEARCH_REL,
-))
+COMMON_GIT_DIR = subprocess.check_output(
+    ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT, text=True
+).strip()
+RESEARCH = Path(os.environ["KAMION_BIEBRZA_RESEARCH"]) if "KAMION_BIEBRZA_RESEARCH" in os.environ else (
+    Path(COMMON_GIT_DIR).parent / "artifacts/agy-hero-research-s25"
+)
 RAW = ROOT / "Data/raw/gugik"
 BOUNDS = (741130, 630200, 741500, 630540)
 CENTRE = np.array([741311.0, 630354.0, 106.5])

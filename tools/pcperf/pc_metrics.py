@@ -7,10 +7,11 @@ Wejście (katalog z `scripts/pc-metrics.ps1` albo sam `-metrics <dir>` playera):
   memory.csv   — `t_s,allocated_mb,reserved_mb,mono_used_mb,mono_heap_mb,gfx_driver_mb,gc_count` (opcjonalny)
   process.csv  — `t_s,working_set_mb,private_mb,gpu_dedicated_mb,gpu_shared_mb,gpu_temp_c,gpu_util_pct`
                  (opcjonalny, z liczników Windows / nvidia-smi w pc-metrics.ps1; puste pole = brak danych)
+  pc-metrics-meta.json — wynik procesu z wrappera (opcjonalny dla diagnozy; wymagany do zaliczenia bramki)
 
 Wyjście: `<dir>/pc-report.json` i `<dir>/pc-report.md`; porównanie z budżetem klasy z `budgets/pc-budgets.json`.
 Rodzaj pomiaru (`measurement_kind`, D76): `reference` / `emulation` / `informational` wg `budgets/pc-machines.json`;
-`gate_eligible` = PASS i (reference albo emulation ze zgodną konfiguracją klasy).
+`gate_eligible` = PASS, potwierdzony kod procesu 0 i (reference albo emulation ze zgodną konfiguracją klasy).
 Kod wyjścia: 0 = w budżecie (PASS / INCOMPLETE bez FAIL), 1 = poza budżetem (FAIL), 2 = pomiar nieważny lub brak danych.
 
 Percentyle: nearest rank (rank = ceil(p·n), jak `FrameTimeStats`, `PcMetricsMath` i scripts/device-metrics.ps1).
@@ -24,10 +25,15 @@ import json
 import math
 import sys
 from dataclasses import dataclass
+from itertools import groupby
 from pathlib import Path
 from typing import Any
 
+REGION_CATALOG = Path(__file__).resolve().parents[2] / "game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json"
+TARGET_SCENE_MIN_SHARE = 0.90  # WORKING_VALUE, ADR 0266 / B-251
+
 RUN_FORMAT = "kamion/pc-metrics/1"
+PROCESS_META_NAME = "pc-metrics-meta.json"
 BUDGET_FORMAT = "kamion/pc-budgets/1"
 MACHINES_FORMAT = "kamion/pc-machines/1"
 FRAMES_HEADER = ["frame", "t_s", "frame_ms", "cpu_main_ms", "gpu_ms", "draw_calls", "batches", "setpass", "tris", "gc_count", "scene"]
@@ -117,6 +123,11 @@ class Run:
     frames: list[dict[str, float]]
     memory: list[dict[str, float | None]]
     process: list[dict[str, float | None]]
+    player_exit_code: int | None = None
+    player_timed_out: bool = False
+    expected_scene: str | None = None
+    transition_scenes: tuple[str, ...] = ()
+    stream_route_events: tuple[str, ...] = ()
     process_window_start_s: float | None = None
 
 
@@ -139,13 +150,60 @@ def _process_window_start(directory: Path, recording: dict[str, Any]) -> float |
     return (start - origin) / freq
 
 
-def load_run(directory: Path) -> Run:
+def load_player_exit(directory: Path) -> tuple[int | None, bool]:
+    path = directory / PROCESS_META_NAME
+    try:
+        meta = json.loads(path.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        return None, False
+    except ValueError as exc:
+        raise FormatError(f"{path.name}: {exc}") from exc
+    if not isinstance(meta, dict) or type(meta.get("playerExitCode")) is not int:
+        raise FormatError(f"{path.name}: playerExitCode musi być liczbą całkowitą")
+    code = meta["playerExitCode"]
+    # Starszy wrapper zapisywał timeout jako -1 bez osobnego pola.
+    timed_out = meta.get("playerTimedOut", code == -1)
+    if type(timed_out) is not bool:
+        raise FormatError(f"{path.name}: playerTimedOut musi być wartością logiczną")
+    return code, timed_out
+
+
+def load_run(directory: Path, expected_scene: str | None = None,
+             transition_scenes: list[str] | None = None) -> Run:
+    player_exit_code, player_timed_out = load_player_exit(directory)
     run_path = directory / "run.json"
     if not run_path.exists():
         raise FileNotFoundError(f"brak {run_path}")
     run = json.loads(run_path.read_text(encoding="utf-8-sig"))
     if run.get("format") != RUN_FORMAT:
         raise FormatError(f"run.json: format {run.get('format')!r} != {RUN_FORMAT!r}")
+    meta_path = directory / PROCESS_META_NAME
+    if meta_path.exists():
+        meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+        if not isinstance(meta, dict):
+            raise FormatError("pc-metrics-meta.json: oczekiwano obiektu JSON")
+        args = meta.get("arguments", [])
+        if not isinstance(args, list) or not all(isinstance(arg, str) for arg in args):
+            raise FormatError("pc-metrics-meta.json: arguments musi być tablicą tekstów")
+        flags = [i for i, arg in enumerate(args) if arg.casefold() == "-scene"]
+        if flags:
+            i = flags[0] + 1
+            if len(flags) != 1 or i == len(args) or args[i].startswith("-") or not args[i].strip():
+                raise FormatError("pc-metrics-meta.json: wymagany jeden argument -scene z nazwą celu")
+            if expected_scene is not None and expected_scene.casefold() != args[i].casefold():
+                raise FormatError(f"--expect-scene {expected_scene!r} koliduje z -scene {args[i]!r}")
+            expected_scene = args[i]
+        if transition_scenes is None:
+            transition_scenes = meta.get("transitionScenes", [])
+    if transition_scenes is not None and (
+        not isinstance(transition_scenes, list)
+        or not all(isinstance(name, str) and name.strip() for name in transition_scenes)
+    ):
+        raise FormatError("transitionScenes musi być tablicą nazw scen")
+    if expected_scene is not None and not expected_scene.strip():
+        raise FormatError("pusta nazwa sceny docelowej")
+    if transition_scenes and expected_scene is None:
+        raise FormatError("sceny przejściowe wymagają deklaracji sceny docelowej")
     frames: list[dict[str, float]] = []
     fp = directory / "frames.csv"
     if fp.exists():
@@ -167,6 +225,9 @@ def load_run(directory: Path) -> Run:
             # Recorder zaokrągla t_s do czterech miejsc po przecinku.
             if t < previous_t:
                 raise FormatError(f"{location}: t_s cofnął się z {previous_t} do {t}")
+            scene = frame["scene"]
+            if not scene.is_integer() or not 0 <= scene <= 255:
+                raise FormatError(f"{location}: scene musi być indeksem od 0 do 255, otrzymano {scene}")
             frames.append(frame)
             previous_t = t
     memory = []
@@ -178,7 +239,14 @@ def load_run(directory: Path) -> Run:
     if pp.exists():
         process = [{k: _num(row[k]) for k in PROCESS_HEADER} for row in _read_csv(pp, PROCESS_HEADER)]
     window_start = _process_window_start(directory, run.get("recording") or {}) if process else None
-    return Run(run, frames, memory, process, window_start)
+    stream_events = ()
+    log_path = directory / "Player.log"
+    if log_path.is_file():
+        with log_path.open(encoding="utf-8-sig", errors="replace") as log:
+            window_start = _process_window_start(directory, run.get("recording") or {}) if process else None
+    stream_events = tuple(line.strip() for line in log if line.startswith("[STREAM] route continued "))
+    return Run(run, frames, memory, process, player_exit_code, player_timed_out,
+               expected_scene, tuple(transition_scenes or ()), stream_events, window_start)
 
 
 def load_budget(path: Path) -> dict[str, Any]:
@@ -280,6 +348,68 @@ def _memory_peaks(r: Run, warm: float, last_frame_s: float | None) -> dict[str, 
     return out
 
 
+def expected_scene_names(token: str) -> list[str]:
+    """Rozpoznaj identyfikatory i aliasy RegionCatalog oraz bezpośrednią nazwę sceny."""
+    catalog = json.loads(REGION_CATALOG.read_text(encoding="utf-8-sig"))
+    key = token.strip().lower()
+    ids = {region["id"] for region in catalog["regions"]}
+    aliases = {entry["alias"].lower(): entry["region"] for entry in catalog["aliases"]}
+    region = key if key in ids else aliases.get(key)
+    if region is None and f"bialystok-{key}" in ids:
+        region = f"bialystok-{key}"
+    if region == "bialystok-industrial-c" or key == "worldc":
+        return ["WorldC", "WorldC_High"]
+    if region is not None:
+        return [f"World_{region}", f"World_{region}_High"]
+    return [token]
+
+
+def scene_window(r: Run, frames: list[dict[str, float]]) -> dict[str, Any]:
+    # Recorder: 0 = scena startowa, każde zdarzenie Single dodaje 1.
+    # Użyj całej tablicy loads, również wpisów bez domkniętego pomiaru czasu.
+    names = [r.run.get("initialScene")] + [load.get("scene") for load in (r.run.get("loads") or [])]
+    segments = []
+    counts: dict[int, int] = {}
+    times: dict[int, float] = {}
+    for index, group in groupby(frames, key=lambda frame: int(frame["scene"])):
+        samples = list(group)
+        counts[index] = counts.get(index, 0) + len(samples)
+        times[index] = times.get(index, 0.0) + math.fsum(f["frame_ms"] for f in samples)
+        name = names[index] if index < len(names) else None
+        segments.append({"index": index, "name": name, "frames": len(samples),
+                         "first_t_s": samples[0]["t_s"], "last_t_s": samples[-1]["t_s"]})
+    total_ms = math.fsum(times.values())
+    shares = [
+        {"index": i, "name": names[i] if i < len(names) else None, "frames": counts[i],
+         "frame_share": counts[i] / len(frames), "frame_time_share": times[i] / total_ms}
+        for i in sorted(counts)
+    ]
+    out = {"expected": r.expected_scene, "shares": shares, "segments": segments,
+           "stream_route_events": r.stream_route_events, "status": "UNDECLARED", "reasons": []}
+    if r.expected_scene is None:
+        return out
+
+    expected = expected_scene_names(r.expected_scene)
+    target_names = {name.casefold() for name in expected}
+    permitted = target_names | {name.casefold() for name in r.transition_scenes}
+    target = [s for s in shares if s["name"] and s["name"].casefold() in target_names]
+    frame_share = sum(s["frames"] for s in target) / len(frames) if frames else 0.0
+    time_share = math.fsum(times[s["index"]] for s in target) / total_ms if total_ms else 0.0
+    reasons = [
+        f"nieoczekiwana scena {s['name']!r} (indeks {s['index']})"
+        if s["name"] else f"brak nazwy sceny dla indeksu {s['index']}"
+        for s in shares if not s["name"] or s["name"].casefold() not in permitted
+    ]
+    if frame_share < TARGET_SCENE_MIN_SHARE or time_share + 1e-12 < TARGET_SCENE_MIN_SHARE:
+        reasons.append(f"cel {r.expected_scene!r}: udział {frame_share:.2%} klatek i {time_share:.2%} czasu klatek, "
+                       f"minimum {TARGET_SCENE_MIN_SHARE:.0%} dla obu (WORKING_VALUE)")
+    out.update(expected_names=expected, transition_scenes=list(r.transition_scenes),
+               target_frame_share=frame_share, target_frame_time_share=time_share,
+               min_target_share=TARGET_SCENE_MIN_SHARE, threshold_status="WORKING_VALUE",
+               reasons=reasons, status="INVALID" if reasons else "PASS")
+    return out
+
+
 def analyze(r: Run, warmup_s: float | None = None) -> dict[str, Any]:
     """Liczby z runu (bez budżetu)."""
     opts = r.run.get("options") or {}
@@ -306,6 +436,7 @@ def analyze(r: Run, warmup_s: float | None = None) -> dict[str, Any]:
         "setpass": summarize([f["setpass"] for f in win if f["setpass"] >= 0]),
         "tris": summarize([f["tris"] for f in win if f["tris"] >= 0]),
         "scenes_in_window": sorted({int(f["scene"]) for f in win}),
+        "scene_window": scene_window(r, win),
     }
     gcs = [f["gc_count"] for f in win]
     out["gc"] = {"collections_in_window": int(gcs[-1] - gcs[0]) if len(gcs) > 1 else (0 if gcs else None)}
@@ -430,6 +561,13 @@ def coverage_reasons(r: Run, warmup_s: float) -> list[str]:
 def validity(r: Run, a: dict[str, Any], budget: dict[str, Any] | None) -> list[str]:
     """Powody, dla których pomiar jest nieważny (pusta lista = ważny)."""
     reasons = []
+    if r.player_timed_out:
+        reasons.append(f"timeout wrappera (limit czasu procesu playera; playerExitCode={r.player_exit_code})")
+    elif r.player_exit_code not in (0, None):
+        reason = f"proces playera zakończył się błędem (playerExitCode={r.player_exit_code})"
+        if r.player_exit_code == 3:
+            reason += " — timeout ładowania regionu"
+        reasons.append(reason)
     run = r.run
     if run.get("isEditor"):
         reasons.append("pomiar w edytorze (build jest prawdą — wymagany player Windows)")
@@ -445,6 +583,7 @@ def validity(r: Run, a: dict[str, Any], budget: dict[str, Any] | None) -> list[s
         reasons.append(f"run nie zakończył się po zadanym czasie (endReason={run.get('endReason')})")
     else:
         reasons.extend(coverage_reasons(r, a["warmup_s"]))
+    reasons.extend(a["scene_window"]["reasons"])
     return reasons
 
 
@@ -628,6 +767,8 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
         "display": r.run.get("display"),
         "options": r.run.get("options"),
         "in_game": r.run.get("inGame"),
+        "player_process": {"exit_code": r.player_exit_code,
+                           "timed_out": r.player_timed_out if r.player_exit_code is not None else None},
         "metrics": {k: v for k, v in a.items() if not k.startswith("_")},
         "invalid_reasons": validity(r, a, budget),
         "cross_check": cross_check(r),
@@ -668,11 +809,13 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
     report["checks"] = checks
     report["verdict"] = verdict
     meas = classify_measurement(r.run, budget, machines, cls_name)
+    if r.player_exit_code is None:
+        meas["reasons"].append(f"brak {PROCESS_META_NAME} — kod zakończenia procesu playera niepotwierdzony")
     if verdict != "PASS" and meas["kind"] != "informational":
         meas["reasons"].append(f"werdykt {verdict} (bramkę zalicza tylko PASS)")
     report["measurement_kind"] = meas["kind"]
     report["measurement"] = meas
-    report["gate_eligible"] = verdict == "PASS" and meas["kind"] in ("reference", "emulation")
+    report["gate_eligible"] = verdict == "PASS" and r.player_exit_code == 0 and meas["kind"] in ("reference", "emulation")
     return report
 
 
@@ -736,6 +879,8 @@ def render_md(rep: dict[str, Any]) -> str:
             L.append(f"- Dlaczego nie zalicza: {reason}")
     for reason in rep["invalid_reasons"]:
         L.append(f"- POMIAR NIEWAŻNY: {reason}")
+    player_exit = (rep.get("player_process") or {}).get("exit_code")
+    L.append(f"Kod zakończenia procesu playera: {_f(player_exit) if player_exit is not None else 'niepotwierdzony'}.")
     for mm in (rep.get("class") or {}).get("context_mismatch", []):
         L.append(f"- Niezgodne warunki z klasą: {mm}")
     L.append("")
@@ -766,6 +911,32 @@ def render_md(rep: dict[str, Any]) -> str:
             L.append(f"| {label} | — | — | — | — |")
     L.append("")
     L.append("Klatki ponad próg: " + ", ".join(f"> {k} ms: {v['count']} ({_f(v['pct'], 2)} %)" for k, v in m["frames_over"].items()))
+    L.append("")
+    scenes = m["scene_window"]
+    L.append("## Sceny w oknie po rozgrzewce")
+    if scenes["expected"] is None:
+        L.append("Cel sceny: brak deklaracji.")
+    else:
+        L.append(f"Cel `{scenes['expected']}`: **{scenes['status']}**, "
+                 f"{scenes['target_frame_share']:.2%} klatek i {scenes['target_frame_time_share']:.2%} czasu klatek. "
+                 f"Minimum {scenes['min_target_share']:.0%} dla obu (`WORKING_VALUE`).")
+        if scenes["transition_scenes"]:
+            L.append("Zadeklarowane sceny przejściowe: " + ", ".join(scenes["transition_scenes"]))
+    L.append("")
+    L.append("| Indeks | Scena | Klatki | Udział klatek | Udział czasu klatek |")
+    L.append("|---:|---|---:|---:|---:|")
+    for row in scenes["shares"]:
+        L.append(f"| {row['index']} | {row['name'] or 'nieznana'} | {row['frames']} | "
+                 f"{row['frame_share']:.2%} | {row['frame_time_share']:.2%} |")
+    L.append("")
+    L.append("Kolejność odcinków: " + (" → ".join(
+        f"{s['name'] or 'nieznana'} [{s['index']}] ({s['first_t_s']:g}–{s['last_t_s']:g} s)"
+        for s in scenes["segments"]
+    ) or "—"))
+    if scenes["stream_route_events"]:
+        L.append("")
+        L.append("Kontynuacje tras odnotowane w Player.log w całym przebiegu:")
+        L.extend(f"- `{event}`" for event in scenes["stream_route_events"])
     L.append("")
     L.append("## Pamięć i ładowanie")
     um, pr = m["unity_memory"], m["process"]
@@ -816,12 +987,14 @@ def main(argv: list[str] | None = None) -> int:
                     help="maszyny referencyjne / emulujące klasy (D76), format kamion/pc-machines/1")
     ap.add_argument("--class", dest="cls", default=None, help="min | zalecany | wysoki (brak = bez porównania)")
     ap.add_argument("--warmup", type=float, default=None, help="nadpisuje rozgrzewkę z run.json [s]")
+    ap.add_argument("--expect-scene", help="cel sceny dla pomiaru bez -scene w pc-metrics-meta.json")
+    ap.add_argument("--transition-scene", action="append", help="dopuszczalna scena przejściowa (nazwa Unity, można powtórzyć)")
     ap.add_argument("--allow-context-mismatch", action="store_true",
                     help="porównuj mimo innej rozdzielczości/tieru/limitu FPS niż klasa (wynik tylko informacyjny)")
     ap.add_argument("--out", type=Path, default=None, help="prefiks plików raportu (domyślnie <run_dir>/pc-report)")
     args = ap.parse_args(argv)
     try:
-        r = load_run(args.run_dir)
+        r = load_run(args.run_dir, args.expect_scene, args.transition_scene)
         budget = load_budget(args.budget) if args.cls else None
         machines = None
         if args.cls and (args.machines != DEFAULT_MACHINES or DEFAULT_MACHINES.exists()):

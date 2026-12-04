@@ -76,7 +76,8 @@ namespace NavRunner.Tests
                 Assert.True(p.ManType[k].ToString() == m.type, $"{r.id} man {k}: type {p.ManType[k]} != {m.type}");
                 Assert.Equal(m.exit, p.ManExit[k]);
                 Assert.Equal(m.street, g.Names[p.ManName[k]]);
-                Assert.Equal(m.turnDeg, p.ManTurn[k], doc.turnTolDeg);
+                Assert.True(GoldenTurn.Matches(m.turnDeg, p.ManTurn[k], doc.turnTolDeg),
+                    $"{r.id} man[{k}]: expected {m.turnDeg:G}°, actual {p.ManTurn[k]:G}°, tolerance {doc.turnTolDeg:G}°");
             }
             // route validity: connectivity, oneway, turn restrictions
             for (int i = 0; i < p.DirectedCount; i++)

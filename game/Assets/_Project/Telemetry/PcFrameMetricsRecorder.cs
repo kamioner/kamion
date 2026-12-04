@@ -53,6 +53,7 @@ namespace Game.Telemetry
         int m_FocusLost;
         string m_EndReason = "running";
         int m_SceneIndex;
+        string m_InitialScene;
         int m_GcAtStart;
 
         // Frame buffer (preallocated).
@@ -127,6 +128,7 @@ namespace Game.Telemetry
             m_RecSetPass = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
             m_RecTris = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
 
+            m_InitialScene = SceneManager.GetActiveScene().name;
             SceneManager.sceneLoaded += OnSceneLoaded;
             ApplyVSync();
             m_LastUpdate = Time.realtimeSinceStartupAsDouble;
@@ -191,7 +193,11 @@ namespace Game.Telemetry
                 r.firstFrameEnd_s = now;
                 r.seconds = now - r.loadStart_s;
                 m_PendingLoad = -1;
-                if (!m_Recording && m_Opt.Start == PcMetricsStart.Region) BeginWindow();
+                if (!m_Recording && m_Opt.Start == PcMetricsStart.Region)
+                {
+                    BeginWindow();
+                    now = m_LastUpdate = m_RecStart;
+                }
             }
 
             if (!m_Recording)
@@ -360,6 +366,7 @@ namespace Game.Telemetry
             j.development = Debug.isDebugBuild;
             j.buildLabel = TryBuildLabel();
             j.commandLine = Environment.CommandLine;
+            j.initialScene = m_InitialScene;
 
             j.system = new SystemJson
             {
@@ -440,7 +447,7 @@ namespace Game.Telemetry
 
         [Serializable] public sealed class RunJson
         {
-            public string format, label, endReason, platform, unityVersion, appVersion, buildLabel, commandLine;
+            public string format, label, endReason, platform, unityVersion, appVersion, buildLabel, commandLine, initialScene;
             public bool isEditor, development;
             public SystemJson system;
             public DisplayJson display;

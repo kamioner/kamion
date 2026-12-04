@@ -5,12 +5,13 @@ exterior validator, tools/blender/truck/exterior/check_export.py).
         [--manifest art-source/truck/trailer/export/trailer_manifest.json]
 
 Per LOD: file exists; every manifest object is present (FBX round trip) with the same triangle count and material
-slots; triangle budget (LOD0 <= 90k, LOD1 <= 25k, LOD2 <= 8k); every mesh with a baked slot has the 'Atlas' UV and the
+slots; every imported mesh is declared; triangle budget (LOD0 <= 90k, LOD1 <= 25k, LOD2 <= 8k) covers all imported
+meshes except declared collision hulls; every mesh with a baked slot has the 'Atlas' UV and the
 'Data' UV (light groups); pivots read from the RAW FBX node transforms (Unity = raw with X negated, relative to the
 root; 1 mm); flat hierarchy; wheel pivots on the physics axle lines (positionZ, trackWidth / 2, tyre radius) and leg
 pivots on the physics landing-gear line; all LOD2 wheel-disc hand holes remain open. Textures: every path exists,
 power-of-two square, size as in the manifest.
-physics_crosscheck: every row must match except the rows listed in ALLOWED_MISMATCH (documented, owner decision).
+physics_crosscheck: require the complete table and verify its values and results against the live contract.
 Exit code 1 on any failure.
 """
 import json
@@ -23,15 +24,15 @@ from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "exterior")))
-from check_export import raw_fbx_globals  # noqa: E402  (raw FBX transform parser of the TRAKT validator)
+from check_export import raw_fbx_globals, render_mesh_triangles  # noqa: E402
 sys.path.insert(0, HERE)
 import uv_wheel_audit as U  # noqa: E402  (UV rasteriser + red threshold, review s23 P1)
 from trailer_build import HAND_HOLES, HAND_HOLE_RADIUS  # noqa: E402
+import trailer_physics as P  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 TRI_LIMIT = {"LOD0": 90000, "LOD1": 25000, "LOD2": 8000}       # = trailer_export.TRI_LIMIT
 BAKED_MATS = ("MI_Trl_Paint", "MI_Trl_Curtain", "MI_Trl_Trim", "MI_Trl_Metal", "MI_Trl_Lights")
-ALLOWED_MISMATCH = ("tyre radius: mesh free", "cargo front z", "cargo height", "combination length")
 
 
 def wheel_disc_rules(wheel, errors, notes):
@@ -105,12 +106,17 @@ def main():
     man = argv[argv.index("--manifest") + 1] if "--manifest" in argv else os.path.join(
         REPO, "art-source", "truck", "trailer", "export", "trailer_manifest.json")
     m = json.load(open(man, encoding="utf-8"))
-    phys = json.load(open(os.path.join(REPO, "game", "Assets", "_Project", "Vehicle", "Physics", "Definitions", "Data",
-                                       "curtainsider_tridem_13_6.trailer.json"), encoding="utf-8"))
-    axles = [a["positionZ"] for a in phys["axles"]]
-    half = phys["axles"][0]["trackWidth"] / 2
-    lg = phys["landingGear"]
     errors, notes = [], []
+    try:
+        phys = P.read_definition()
+        axles = phys["axles"]
+        tyres = P.read_tyres(phys)
+        lg = phys["landingGear"]
+        P.validate_crosscheck(m, phys, tyres[0], errors, notes)
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as e:
+        print(f"ERROR physics_crosscheck: cannot evaluate current contract: {e}")
+        print("TRAILER EXPORT CHECK: FAIL (1)")
+        sys.exit(1)
     for lod, info in sorted(m["lods"].items()):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         path = os.path.join(REPO, info["file"])
@@ -120,20 +126,22 @@ def main():
         bpy.ops.import_scene.fbx(filepath=path)
         bpy.context.view_layer.update()
         objs = {o.name: o for o in bpy.data.objects}
+        triangles = render_mesh_triangles(lod, objs, info, errors)
+        total = sum(triangles.values())
         raw = raw_fbx_globals(path)
         if info["root"] not in raw:
             errors.append(f"{lod}: root {info['root']} missing")
             continue
-        total = 0
         for name, oi in info["objects"].items():
             o = objs.get(name)
             if o is None:
                 errors.append(f"{lod}: object {name} missing")
                 continue
+            if o.type != "MESH":
+                errors.append(f"{lod}: {name} expected a mesh, found {o.type}")
+                continue
             me = o.data
-            me.calc_loop_triangles()
-            n = len(me.loop_triangles)
-            total += n
+            n = triangles[name]
             if n != oi["tris"]:
                 errors.append(f"{lod}: {name} has {n} tris, manifest {oi['tris']}")
             mats = [s.material.name.split(".")[0] for s in o.material_slots if s.material]
@@ -156,9 +164,13 @@ def main():
                               f"{u} ({d:.4f} m)")
             role = oi["role"]
             if role.startswith("WHEEL_"):
-                ax = axles[int(role[6]) - 1]
-                if abs(u[2] - ax) > 1e-3 or abs(abs(u[0]) - half) > 1e-3 or abs(u[1] - 0.515) > 1e-3:
-                    errors.append(f"{lod}: {name} pivot {u} not on axle {role[6]} (z {ax}, x +-{half}, y 0.515)")
+                axle_index = int(role[6]) - 1
+                axle = axles[axle_index]
+                z = axle["positionZ"]
+                half = axle["trackWidth"] / 2
+                radius = tyres[axle_index]["radius"]
+                if abs(u[2] - z) > 1e-3 or abs(abs(u[0]) - half) > 1e-3 or abs(u[1] - radius) > 1e-3:
+                    errors.append(f"{lod}: {name} pivot {u} not on axle {role[6]} (z {z}, x +-{half}, y {radius})")
                 if lod == "LOD2":
                     wheel_disc_rules(o, errors, notes)
             if role.startswith("LEG_"):
@@ -170,10 +182,7 @@ def main():
             errors.append(f"{lod}: {total} tris > budget {TRI_LIMIT[lod]}")
         if total != info["tris_total"]:
             errors.append(f"{lod}: total {total} != manifest {info['tris_total']}")
-        for e in info.get("empties", {}):
-            if e not in objs:
-                errors.append(f"{lod}: empty {e} missing")
-        notes.append(f"{lod}: {total} tris (budget {TRI_LIMIT[lod]}), {len(info['objects'])} objects")
+        notes.append(f"{lod}: {total} tris (budget {TRI_LIMIT[lod]}), {len(triangles)} meshes outside collision")
     for slot, kinds in m["textures"].items():
         for kind, tiers in kinds.items():
             for tier, t in tiers.items():
@@ -186,12 +195,6 @@ def main():
                 if w != h or w & (w - 1) or w != t["size"]:
                     errors.append(f"texture {t['path']}: {w}x{h}, manifest {t['size']} (need pow2 square)")
                 bpy.data.images.remove(im)
-    for r in m["physics_crosscheck"].get("rows", []):
-        if not r["match"]:
-            if r["item"].startswith(ALLOWED_MISMATCH):
-                notes.append(f"documented mismatch: {r['item']}: art {r['art']} / physics {r['physics']}")
-            else:
-                errors.append(f"physics_crosscheck: {r['item']}: art {r['art']} / physics {r['physics']}")
     for n in notes:
         print("CHECK", n)
     for e in errors:

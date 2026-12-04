@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using Game.Vehicle.Physics;
@@ -18,6 +20,49 @@ namespace PhysicsRunner.Tests
     {
         readonly ITestOutputHelper _out;
         public RobustnessTests(ITestOutputHelper output) { _out = output; }
+
+        [Theory]
+        [InlineData(1, 3, false)]
+        [InlineData(2, 3, false)]
+        [InlineData(2, 4, false)]
+        [InlineData(1, 0, true)]
+        [InlineData(100, 0, true)]
+        [InlineData(2, 0, false)]
+        public void Run_StepMeanMatchesTelemetry(int sampleEvery, int normalSteps, bool endEarly)
+        {
+            var scenario = Suites.Find(endEarly ? "rollover_r50_cog_high@laden40" : "launch_0_80_flat");
+            scenario.sampleEvery = sampleEvery;
+            scenario.checks = Array.Empty<CheckSpec>();
+            double duration = endEarly ? scenario.duration : normalSteps * scenario.dt;
+            int plannedSteps = (int)Math.Round(duration / scenario.dt);
+            string csv = Path.Combine(RepoPaths.ArtifactsDir, $"step-timing-{Guid.NewGuid():N}.csv");
+            try
+            {
+                var result = ScenarioRunner.Run(scenario, new RunOptions { Duration = duration, CsvPath = csv });
+                var lines = File.ReadAllLines(csv);
+                int stepColumn = Array.IndexOf(lines[0].Split(','), "step_us");
+                var times = lines.Skip(1)
+                    .Select(line => double.Parse(line.Split(',')[stepColumn], CultureInfo.InvariantCulture))
+                    .ToArray();
+                double expectedMean = times.Length == 0 ? 0 : times.Average();
+                _out.WriteLine(FormattableString.Invariant(
+                    $"sampleEvery={sampleEvery} early={endEarly} planned={plannedSteps} csvSteps={times.Length} samples={result.Samples.Count} csvMean={expectedMean:G10} runMean={result.MeanStepMicros:G10} executed={result.StepsExecuted}"));
+
+                Assert.False(result.NanDetected);
+                if (endEarly)
+                    Assert.InRange(times.Length, 1, plannedSteps - 1);
+                else
+                    Assert.Equal(normalSteps, times.Length);
+                Assert.Equal(times.Length, result.StepsExecuted);
+                // CSV stores timings with six significant digits.
+                double tolerance = expectedMean * 5e-6;
+                Assert.InRange(result.MeanStepMicros, expectedMean - tolerance, expectedMean + tolerance);
+            }
+            finally
+            {
+                File.Delete(csv);
+            }
+        }
 
         /// <summary>Same scenario run twice must be bit-identical (raw IEEE-754 bits of every sample field).</summary>
         [Theory]

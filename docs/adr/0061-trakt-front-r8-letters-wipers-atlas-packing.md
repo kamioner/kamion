@@ -36,6 +36,9 @@ Evidence: `artifacts/front-r8/` (`before/` = main f9143ba rebuilt in the worktre
   Trim 231 -> 246, Metal 903 -> 791, Lights 1440 -> 1374 on High (Low = 1/8).
 - `check_export.py`: fails when two UV islands of a baked slot overlap (polygon centre inside another island). The
   first r8 export had 3 528 such polygons before the selection fix; main (r7c) has 0, this export 0.
+  B-291 replaces the centre probe with triangle intersection in Atlas UV space. The checker reports overlapping face
+  pairs and the largest intersection in UV². Point and edge contacts have zero area. Continuous mesh edges with the
+  same UVs and baked slot join an island. The static audit retains the wheel and steering exclusions for mirrored UVs.
 - LOD2: louvre faces drawn out by 30 % of their height along their slope (`GRID_FACE_EXT`, gap 25 -> ~15 mm);
   `cab_pivot` and `frame_horn` stay in LOD2. LOD2 target 17 700 -> 17 690.
 - E7: mirror housings, arms, kerb and front mirror heads: `plastic_satin` (0.36) -> `mirror_plastic` (grained black,

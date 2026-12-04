@@ -15,14 +15,20 @@ namespace NavRunner
     {
         public static int Write(RouteGraph g, string file)
         {
+            file = Path.GetFullPath(file);
             var root = JsonNode.Parse(File.ReadAllText(file)).AsObject();
+            if (root["routes"] is not JsonArray { Count: > 0 } routes)
+            {
+                Console.Error.WriteLine("Golden file 'routes' array must contain at least one route.");
+                return 2;
+            }
             root["note"] = "Golden routes for tools/nav-runner (M35). Source of truth: the region KRTG graph (OSM ODbL), NOT Google. " +
                            "Recorded from the C# RoutePlanner by `dotnet run -c Release --project tools/nav-runner/Runner -- --write-golden` " +
                            "(integration r6); re-record after every graph regeneration and review the diff.";
             var planner = new RoutePlanner(g);
             var p = RoutePath.For(g);
             int failed = 0;
-            foreach (var n in root["routes"].AsArray())
+            foreach (var n in routes)
             {
                 var r = n.AsObject();
                 var from = r["from"].AsArray(); var to = r["to"].AsArray();
@@ -42,10 +48,33 @@ namespace NavRunner
                     });
                 r["maneuvers"] = mans;
             }
+            if (failed != 0)
+            {
+                Console.WriteLine($"golden unchanged: {failed} of {routes.Count} pairs not planned -> {file}");
+                return 2;
+            }
+
             var opts = new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
-            File.WriteAllText(file, root.ToJsonString(opts) + "\n");
-            Console.WriteLine($"golden re-recorded: {root["routes"].AsArray().Count} pairs, {failed} not planned -> {file}");
-            return failed == 0 ? 0 : 2;
+            string json = root.ToJsonString(opts) + "\n";
+            // Write a sibling file so the final rename stays on the same filesystem.
+            string temporary = Path.Combine(Path.GetDirectoryName(file), Path.GetRandomFileName());
+            var stream = File.Open(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+            try
+            {
+                using (stream)
+                using (var writer = new StreamWriter(stream))
+                    writer.Write(json);
+
+                File.Move(temporary, file, overwrite: true);
+            }
+            catch
+            {
+                File.Delete(temporary);
+                throw;
+            }
+
+            Console.WriteLine($"golden re-recorded: {routes.Count} pairs -> {file}");
+            return 0;
         }
     }
 }

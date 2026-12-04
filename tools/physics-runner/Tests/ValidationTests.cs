@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using Game.Vehicle.Physics;
@@ -16,7 +17,7 @@ namespace PhysicsRunner.Tests
         public ScenarioTests(ITestOutputHelper output) { _out = output; }
 
         public static IEnumerable<object[]> ScenarioIds() =>
-            Scenario.LoadAll(RepoPaths.ScenariosDir).Select(s => new object[] { s.id });
+            Scenario.LoadAll(RepoPaths.ScenariosDir).Where(s => !s.diagnosticOnly).Select(s => new object[] { s.id });
 
         [Theory]
         [MemberData(nameof(ScenarioIds))]
@@ -29,6 +30,69 @@ namespace PhysicsRunner.Tests
             _out.WriteLine(sb.ToString());
             Assert.True(r.Checks.Count > 0, "scenario has no checks");
             Assert.True(r.Passed, $"{id} failed:\n{sb}");
+        }
+
+        [Theory]
+        [InlineData("""{"id":"probe","checks":[]}""", "no checks apply to variant 'solo'")]
+        [InlineData("""{"id":"probe","checks":[{"metric":"nan_detected","variant":"laden40"}]}""", "unknown variant 'laden40'")]
+        [InlineData("""{"id":"probe","variants":["solo","laden40"],"checks":[{},{"variant":"laden4O"}]}""", "unknown variant 'laden4O'")]
+        [InlineData("""{"id":"probe","variants":["solo","laden40"],"checks":[{"variant":"laden40"}]}""", "no checks apply to variant 'solo'")]
+        [InlineData("""{"id":"probe","diagnosticOnly":true,"checks":[{}]}""", "diagnosticOnly requires an empty checks list")]
+        public void LoadRejectsInvalidCheckCoverage(string json, string message)
+        {
+            var path = Path.GetTempFileName();
+            try
+            {
+                File.WriteAllText(path, json);
+                var error = Assert.Throws<FormatException>(() => Scenario.Load(path));
+                Assert.Contains(path, error.Message);
+                Assert.Contains("'probe'", error.Message);
+                Assert.Contains(message, error.Message);
+            }
+            finally { File.Delete(path); }
+        }
+
+        [Fact]
+        public void RunWithoutChecksDoesNotPassValidation()
+        {
+            Assert.False(new RunResult().Passed);
+        }
+
+        [Fact]
+        public void StopDistanceInWindow_RequiresMovingPedalOnsetAndStopInWindow()
+        {
+            var run = new RunResult();
+            run.Samples.AddRange(new[]
+            {
+                new Sample { T = 1, SpeedFwd = 5 },
+                new Sample { T = 2, Pos = new Vec3(0, 0, 2), SpeedFwd = 1, BrakeIn = 1 },
+                new Sample { T = 3, Pos = new Vec3(0, 0, 3), BrakeIn = 1 },
+                new Sample { T = 4, Pos = new Vec3(0, 0, 5), SpeedFwd = 8 },
+                new Sample { T = 5, Pos = new Vec3(0, 0, 10), SpeedFwd = 4, BrakeIn = 1 },
+                new Sample { T = 6, Pos = new Vec3(0, 0, 13), BrakeIn = 1 },
+            });
+
+            Assert.Equal(8, run.Metric("stop_distance_in_window_m", from: 4, to: 6));
+            Assert.True(double.IsNaN(run.Metric("stop_distance_in_window_m", from: 4, to: 5)));
+            Assert.True(double.IsNaN(run.Metric("stop_distance_in_window_m", from: 6)));
+        }
+
+        [Fact]
+        public void LowAirWarningCleared_RequiresWarningToStayOffUntilWindowEnds()
+        {
+            var run = new RunResult();
+            run.Samples.AddRange(new[]
+            {
+                new Sample { T = 1, LowAirWarning = true },
+                new Sample { T = 2 },
+                new Sample { T = 3, LowAirWarning = true },
+                new Sample { T = 4 },
+                new Sample { T = 5 },
+            });
+
+            Assert.Equal(4, run.Metric("time_low_air_warning_cleared", from: 2, to: 5));
+            Assert.True(double.IsNaN(run.Metric("time_low_air_warning_cleared", from: 2, to: 3)));
+            Assert.True(double.IsNaN(run.Metric("time_low_air_warning_cleared", from: 5)));
         }
     }
 

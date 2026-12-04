@@ -20,7 +20,11 @@ namespace PhysicsRunner
     ///   --no-multi           skip the multi-run checks (repeatability, dt / substep sweeps)
     ///   --update-golden      rewrite tests/golden/*.csv from this run (then review the diff!)
     ///   --bench              cost per step of the full 40 t combination (no CSV)
-    ///   --input-feel &lt;dir&gt; [--feel &lt;json&gt;]  PC keyboard / pad steering chain in the loop (drive-feel-s24)
+    ///   --input-feel [&lt;dir&gt;] [--feel &lt;json&gt;]  PC keyboard / pad steering chain in the loop (drive-feel-s24)
+    ///   --touch-evidence [&lt;dir&gt;]  touch steering chain in the loop (ADR 0149)
+    ///   --body-hz / --contact-hz &lt;Hz&gt;  positive contact frequency (ADR 0165 / 0228)
+    ///   --body-zeta / --contact-zeta &lt;ratio&gt;  non-negative damping ratio
+    ///   --no-coupling-contact / --elastic-landing  pre-0228 comparison flags
     ///   --robustness         M34: soak metrics, bit-determinism, dt 1/50..1/120 + substep tables, CPU step
     ///                        profile, cargo-CoG 5x5 grid, mass x surface matrix, seeded kerb fuzz -> robustness.md
     /// </summary>
@@ -30,50 +34,114 @@ namespace PhysicsRunner
         {
             CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-            string only = null, outDir = null, scenDir = RepoPaths.ScenariosDir;
+            string only = null, outDir = null, scenDir = null;
+            string inputFeelDir = null, touchEvidenceDir = null, feel = null;
             bool multi = true, updateGolden = false, bench = false, robustness = false;
             bool noCouplingContact = false, elasticLanding = false;
-            double? contactHz = null, contactZeta = null;
+            double? bodyHz = null, bodyZeta = null, contactHz = null, contactZeta = null;
             int? maxLaunchGear = null;
-            for (int i = 0; i < args.Length; i++)
+            try
             {
-                if (args[i] == "--only" && i + 1 < args.Length) only = args[++i];
-                else if (args[i] == "--out" && i + 1 < args.Length) outDir = args[++i];
-                else if (args[i] == "--scenarios" && i + 1 < args.Length) scenDir = args[++i];
-                else if (args[i] == "--no-multi") multi = false;
-                else if (args[i] == "--update-golden") updateGolden = true;
-                else if (args[i] == "--bench") bench = true;
-                else if (args[i] == "--robustness") robustness = true;
-                else if (args[i] == "--max-launch-gear")
+                for (int i = 0; i < args.Length; i++)
                 {
-                    if (i + 1 == args.Length || !int.TryParse(args[++i], out int gear) || gear < 1)
+                    string option = args[i];
+                    bool HasValue() => i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal);
+                    string ReadValue()
                     {
-                        Console.Error.WriteLine("--max-launch-gear requires a positive integer.");
-                        return 2;
+                        if (!HasValue() || string.IsNullOrWhiteSpace(args[i + 1]))
+                            throw new ArgumentException($"{option} requires a value.");
+                        return args[++i];
                     }
-                    maxLaunchGear = gear;
+
+                    double ReadContactValue(bool allowZero)
+                    {
+                        string value = ReadValue();
+                        if (!double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double result)
+                            || !double.IsFinite(result) || result < 0 || (!allowZero && result == 0))
+                        {
+                            string range = allowZero ? "non-negative" : "positive";
+                            throw new ArgumentException($"{option} requires a finite {range} number, got '{value}'.");
+                        }
+                        return result;
+                    }
+
+                    switch (option)
+                    {
+                        case "--only": only = ReadValue(); break;
+                        case "--out": outDir = ReadValue(); break;
+                        case "--scenarios": scenDir = ReadValue(); break;
+                        case "--no-multi": multi = false; break;
+                        case "--update-golden": updateGolden = true; break;
+                        case "--bench": bench = true; break;
+                        case "--robustness": robustness = true; break;
+                        case "--max-launch-gear":
+                            string value = ReadValue();
+                            if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int gear) || gear < 1)
+                                throw new ArgumentException($"{option} requires a positive integer, got '{value}'.");
+                            maxLaunchGear = gear;
+                            break;
+                        // ADR 0165: chassis-ground contact spring-damper sweep.
+                        case "--body-hz": bodyHz = ReadContactValue(allowZero: false); break;
+                        case "--body-zeta": bodyZeta = ReadContactValue(allowZero: true); break;
+                        // ADR 0228: tractor-trailer body contact sweep and pre-0228 comparison.
+                        case "--contact-hz": contactHz = ReadContactValue(allowZero: false); break;
+                        case "--contact-zeta": contactZeta = ReadContactValue(allowZero: true); break;
+                        case "--no-coupling-contact": noCouplingContact = true; break;
+                        case "--elastic-landing": elasticLanding = true; break;
+                        case "--input-feel":
+                            inputFeelDir = HasValue() ? ReadValue() : Path.Combine("artifacts", "drive-feel-s24", "input");
+                            break;
+                        case "--touch-evidence":
+                            touchEvidenceDir = HasValue() ? ReadValue() : Path.Combine("artifacts", "steer-r2", "evidence");
+                            break;
+                        case "--feel": feel = ReadValue(); break;
+                        default: throw new ArgumentException($"Unknown argument '{option}'.");
+                    }
                 }
-                // ADR 0165: chassis-ground contact spring-damper sweep (defaults are the WORKING_VALUEs in BodyGroundContact).
-                else if (args[i] == "--body-hz" && i + 1 < args.Length) BodyGroundContact.DefaultHertz = double.Parse(args[++i], CultureInfo.InvariantCulture);
-                else if (args[i] == "--body-zeta" && i + 1 < args.Length) BodyGroundContact.DefaultDampingRatio = double.Parse(args[++i], CultureInfo.InvariantCulture);
-                // ADR 0228: tractor-trailer body contact sweep (overrides fifthWheel.contactFrequencyHz / contactDampingRatio of every tractor).
-                else if (args[i] == "--contact-hz" && i + 1 < args.Length) contactHz = double.Parse(args[++i], CultureInfo.InvariantCulture);
-                else if (args[i] == "--contact-zeta" && i + 1 < args.Length) contactZeta = double.Parse(args[++i], CultureInfo.InvariantCulture);
-                // ADR 0228 before/after evidence: the pre-0228 model (angular 90 deg yaw stop instead of the body contact; elastic bump stops, undamped tyres).
-                else if (args[i] == "--no-coupling-contact") noCouplingContact = true;
-                else if (args[i] == "--elastic-landing") elasticLanding = true;
+                if (feel != null && inputFeelDir == null)
+                    throw new ArgumentException("--feel requires --input-feel.");
+            }
+            catch (ArgumentException error)
+            {
+                Console.Error.WriteLine(error.Message);
+                return 2;
+            }
+
+            if (updateGolden)
+            {
+                var overrides = new (string Option, bool Active)[]
+                {
+                    ("--max-launch-gear", maxLaunchGear.HasValue),
+                    ("--body-hz", bodyHz.HasValue),
+                    ("--body-zeta", bodyZeta.HasValue),
+                    ("--contact-hz", contactHz.HasValue),
+                    ("--contact-zeta", contactZeta.HasValue),
+                    ("--no-coupling-contact", noCouplingContact),
+                    ("--elastic-landing", elasticLanding),
+                };
+                var active = overrides.Where(entry => entry.Active).Select(entry => entry.Option).ToArray();
+                if (active.Length > 0)
+                {
+                    Console.Error.WriteLine($"Diagnostic model overrides cannot be used with --update-golden: {string.Join(", ", active)}.");
+                    return 2;
+                }
             }
 
             const string amtId = "amt12_od_class";
             if (maxLaunchGear.HasValue)
             {
                 var gearbox = DefinitionSet.LoadDirectory(RepoPaths.DefinitionsDir).Gearboxes[amtId];
-                if (maxLaunchGear.Value > gearbox.ForwardGearCount || updateGolden)
+                if (maxLaunchGear.Value > gearbox.ForwardGearCount)
                 {
-                    Console.Error.WriteLine("--max-launch-gear must name a forward gear and cannot be used with --update-golden.");
+                    Console.Error.WriteLine("--max-launch-gear must name a forward gear.");
                     return 2;
                 }
             }
+            if (bodyHz.HasValue) BodyGroundContact.DefaultHertz = bodyHz.Value;
+            if (bodyZeta.HasValue) BodyGroundContact.DefaultDampingRatio = bodyZeta.Value;
+
+            if (bodyHz.HasValue) BodyGroundContact.DefaultHertz = bodyHz.Value;
+            if (bodyZeta.HasValue) BodyGroundContact.DefaultDampingRatio = bodyZeta.Value;
 
             DefinitionSet LoadRunDefinitions()
             {
@@ -108,18 +176,38 @@ namespace PhysicsRunner
                 Console.WriteLine($"written {Path.Combine(outDir, "robustness.md")}");
                 return 0;
             }
-            // ADR 0149: finger-in-the-loop evidence (touch drag gesture -> column -> physics), before/after CSVs + summary.
-            // drive-feel-s24: PC keyboard / pad chain in the loop (pad_keyboard_feel.json, optional --feel <json>).
-            for (int i = 0; i < args.Length; i++)
-                if (args[i] == "--input-feel")
-                {
-                    string feel = null;
-                    for (int j = 0; j < args.Length; j++) if (args[j] == "--feel" && j + 1 < args.Length) feel = Path.GetFullPath(args[j + 1]);
-                    return PcInputEvidence.WriteAll(Path.GetFullPath(i + 1 < args.Length ? args[i + 1] : Path.Combine(RepoPaths.Root, "artifacts", "drive-feel-s24", "input"), RepoPaths.Root), feel);
-                }
-            for (int i = 0; i < args.Length; i++)
-                if (args[i] == "--touch-evidence")
-                    return TouchEvidence.WriteAll(Path.GetFullPath(i + 1 < args.Length ? args[i + 1] : Path.Combine(RepoPaths.Root, "artifacts", "steer-r2", "evidence"), RepoPaths.Root));
+            if (inputFeelDir != null)
+                return PcInputEvidence.WriteAll(Path.GetFullPath(inputFeelDir, RepoPaths.Root), feel == null ? null : Path.GetFullPath(feel));
+            if (touchEvidenceDir != null)
+                return TouchEvidence.WriteAll(Path.GetFullPath(touchEvidenceDir, RepoPaths.Root));
+
+            scenDir ??= RepoPaths.ScenariosDir;
+            List<Scenario> scenarios;
+            try
+            {
+                scenarios = Scenario.LoadAll(scenDir);
+            }
+            catch (FormatException error)
+            {
+                Console.Error.WriteLine(error.Message);
+                return 2;
+            }
+            if (only != null)
+                scenarios = scenarios.Where(sc => sc.id == only || sc.baseId == only).ToList();
+            if (scenarios.Count == 0)
+            {
+                Console.Error.WriteLine(only == null
+                    ? $"No scenarios found in '{scenDir}'."
+                    : $"No scenarios match --only '{only}' in '{scenDir}'.");
+                return 2;
+            }
+
+            if (updateGolden && scenarios.Any(sc => sc.diagnosticOnly))
+            {
+                Console.Error.WriteLine("--update-golden cannot be used with diagnosticOnly scenarios.");
+                return 2;
+            }
+
             string commit = GitSha();
             outDir ??= Path.Combine(RepoPaths.ArtifactsDir, DateTime.Now.ToString("yyyyMMdd-HHmmss"));
             outDir = Path.GetFullPath(outDir, RepoPaths.Root);
@@ -136,14 +224,25 @@ namespace PhysicsRunner
             }
             md.AppendLine("| scenario | metric | value | min | max | status | source |");
             md.AppendLine("|---|---|---|---|---|---|---|");
-            int failed = 0, run = 0, checks = 0;
-            foreach (var sc in Scenario.LoadAll(scenDir))
+            var timings = new StringBuilder();
+            int failed = 0, run = 0, checks = 0, diagnostics = 0, diagnosticFailures = 0;
+            foreach (var sc in scenarios)
             {
-                if (only != null && sc.id != only && sc.baseId != only) continue;
                 var sw = Stopwatch.StartNew();
                 var r = ScenarioRunner.Run(sc, new RunOptions { CsvPath = Path.Combine(outDir, sc.id + ".csv"), Commit = commit },
                     LoadRunDefinitions());
                 sw.Stop();
+                timings.AppendLine($"| {sc.id} | {r.StepsExecuted} | {r.MeanStepMicros:G10} |");
+                if (sc.diagnosticOnly)
+                {
+                    diagnostics++;
+                    if (r.NanDetected) diagnosticFailures++;
+                    string status = r.NanDetected ? "DIAGNOSTIC FAILED (NaN detected)" : "DIAGNOSTIC (telemetry only)";
+                    Console.WriteLine($"[{status}] {sc.id}  ({sw.Elapsed.TotalSeconds:F1}s wall)");
+                    md.AppendLine($"| {sc.id} | — | — | — | — | {status} | — |");
+                    continue;
+                }
+
                 run++;
                 Console.WriteLine($"[{(r.Passed ? "PASS" : "FAIL")}] {sc.id}  ({sw.Elapsed.TotalSeconds:F1}s wall)");
                 foreach (var c in r.Checks)
@@ -160,7 +259,14 @@ namespace PhysicsRunner
                 }
             }
 
-            if (only == null && multi && scenDir == RepoPaths.ScenariosDir && !maxLaunchGear.HasValue)
+            md.AppendLine();
+            md.AppendLine("## Scenario step timing");
+            md.AppendLine();
+            md.AppendLine("| scenario | executed steps | mean us per step |");
+            md.AppendLine("|---|---|---|");
+            md.Append(timings);
+
+            if (run > 0 && only == null && multi && scenDir == RepoPaths.ScenariosDir && !maxLaunchGear.HasValue)
             {
                 md.AppendLine();
                 md.AppendLine("## Multi-run checks");
@@ -183,9 +289,15 @@ namespace PhysicsRunner
                 md.AppendLine($"- cost: {b}");
             }
 
+            string summary = run == 0 ? "No scenario validation performed." :
+                failed == 0 ? $"ALL {run} SCENARIOS PASSED ({checks} checks)" : $"{failed} OF {run} SCENARIO(S) FAILED";
+            if (diagnostics > 0)
+                summary += Environment.NewLine + $"Diagnostic runs: {diagnostics} ({diagnosticFailures} failed).";
+
+            md.AppendLine().AppendLine(summary);
             File.WriteAllText(Path.Combine(outDir, "summary.md"), md.ToString());
-            Console.WriteLine(failed == 0 ? $"ALL {run} SCENARIOS PASSED ({checks} checks)" : $"{failed} OF {run} SCENARIO(S) FAILED");
-            return failed == 0 ? 0 : 1;
+            Console.WriteLine(summary);
+            return failed == 0 && diagnosticFailures == 0 ? 0 : 1;
         }
 
         /// <summary>Mean / p99 cost of one fixed step (models + constraint + integration), full 40 t combination, Release.</summary>

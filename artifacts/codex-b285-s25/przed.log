@@ -1,0 +1,87 @@
+FFFFFFFF                                                                 [100%]
+================================== FAILURES ===================================
+_______________________ test_fresh_run_and_reuse[False] _______________________
+tests\dist\test_pc_metrics_outdir.py:87: in test_fresh_run_and_reuse
+    assert snapshot(out) == before
+E   assert {'frames.csv'...e"}\r\n', ...} == {'frames.csv'...e"}\r\n', ...}
+E
+E     Omitting 5 identical items, use -vv to show
+E     Differing items:
+E     {'pc-metrics-meta.json': b'{\r\n  "tool": "scripts/pc-metrics.ps1",\r\n  "adr": "0266",\r\n  "timestamp": "20261204-02... "2026-12-04T01:51:09.0536239Z",\r\n  "playerExitCode": 0,\r\n  "wallSeconds": 0.0,\r\n  "processSamples": 0\r\n}\r\n'} != {'pc-metrics-meta.json': b'{\r\n  "tool": "scripts/pc-metrics.ps1",\r\n  "adr": "0266",\r\n  "timestamp": "20261204-02... "2026-12-04T01:51:08.3561504Z",\r\n  "playerExitCode": 0,\r\n  "wallSeconds": 0.0,\r\n  "processSamples": 0\r\n}\r\n'}
+E     Use -v to get more diff
+_______________________ test_fresh_run_and_reuse[True] ________________________
+tests\dist\test_pc_metrics_outdir.py:87: in test_fresh_run_and_reuse
+    assert snapshot(out) == before
+E   assert {'frames.csv'...e"}\r\n', ...} == {'frames.csv'...e"}\r\n', ...}
+E
+E     Omitting 5 identical items, use -vv to show
+E     Differing items:
+E     {'pc-metrics-meta.json': b'{\r\n  "tool": "scripts/pc-metrics.ps1",\r\n  "adr": "0266",\r\n  "timestamp": "20261204-02... "2026-12-04T01:51:10.4654611Z",\r\n  "playerExitCode": 0,\r\n  "wallSeconds": 0.0,\r\n  "processSamples": 0\r\n}\r\n'} != {'pc-metrics-meta.json': b'{\r\n  "tool": "scripts/pc-metrics.ps1",\r\n  "adr": "0266",\r\n  "timestamp": "20261204-02... "2026-12-04T01:51:09.8048963Z",\r\n  "playerExitCode": 0,\r\n  "wallSeconds": 0.0,\r\n  "processSamples": 0\r\n}\r\n'}
+E     Use -v to get more diff
+______________ test_existing_partial_run_is_untouched[run.json] _______________
+tests\dist\test_pc_metrics_outdir.py:99: in test_existing_partial_run_is_untouched
+    assert snapshot(out) == before
+E   assert {'pc-metrics-... session\r\n'} == {'run.json': ... session\r\n'}
+E
+E     Omitting 1 identical items, use -vv to show
+E     Left contains 3 more items:
+E     {'pc-metrics-meta.json': b'{\r\n  "tool": "scripts/pc-metrics.ps1",\r\n  "adr":'
+E                              b' "0266",\r\n  "timestamp": "20261204-025111",\r\n  "'
+E                              b'machine": "DOM",\r\n  "exe": "C:\\\\Users\\\\matma'
+E                              b'\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-matma\\'...
+E
+E     ...Full output truncated, use '-vv' to show
+_____________ test_existing_partial_run_is_untouched[Player.log] ______________
+tests\dist\test_pc_metrics_outdir.py:99: in test_existing_partial_run_is_untouched
+    assert snapshot(out) == before
+E   assert {'pc-metrics-...util_pct\r\n'} == {'Player.log'... session\r\n'}
+E
+E     Omitting 1 identical items, use -vv to show
+E     Left contains 2 more items:
+E     {'pc-metrics-meta.json': b'{\r\n  "tool": "scripts/pc-metrics.ps1",\r\n  "adr":'
+E                              b' "0266",\r\n  "timestamp": "20261204-025111",\r\n  "'
+E                              b'machine": "DOM",\r\n  "exe": "C:\\\\Users\\\\matma'
+E                              b'\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-matma\\'...
+E
+E     ...Full output truncated, use '-vv' to show
+________ test_existing_partial_run_is_untouched[pc-metrics.stdout.txt] ________
+tests\dist\test_pc_metrics_outdir.py:99: in test_existing_partial_run_is_untouched
+    assert snapshot(out) == before
+E   assert {'pc-metrics-...util_pct\r\n'} == {'pc-metrics.... session\r\n'}
+E
+E     Omitting 1 identical items, use -vv to show
+E     Left contains 2 more items:
+E     {'pc-metrics-meta.json': b'{\r\n  "tool": "scripts/pc-metrics.ps1",\r\n  "adr":'
+E                              b' "0266",\r\n  "timestamp": "20261204-025112",\r\n  "'
+E                              b'machine": "DOM",\r\n  "exe": "C:\\\\Users\\\\matma'
+E                              b'\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-matma\\'...
+E
+E     ...Full output truncated, use '-vv' to show
+__________________ test_interrupted_start_consumes_directory __________________
+tests\dist\test_pc_metrics_outdir.py:110: in test_interrupted_start_consumes_directory
+    assert snapshot(out) == {".pc-metrics-run": b""}
+E   AssertionError: assert {} == {'.pc-metrics-run': b''}
+E
+E     Right contains 1 more item:
+E     {'.pc-metrics-run': b''}
+E     Use -v to get more diff
+_________________ test_extra_cannot_redirect_output[METRICS] __________________
+tests\dist\test_pc_metrics_outdir.py:120: in test_extra_cannot_redirect_output
+    assert result.returncode != 0
+E   AssertionError: assert 0 != 0
+E    +  where 0 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\...redirect_out0\\measurement with redirect\\pc-report.md (exit 0: 0 in budget / 1 over budget / 2 invalid)\n', stderr='').returncode
+_________________ test_extra_cannot_redirect_output[logFile] __________________
+tests\dist\test_pc_metrics_outdir.py:120: in test_extra_cannot_redirect_output
+    assert result.returncode != 0
+E   AssertionError: assert 0 != 0
+E    +  where 0 = CompletedProcess(args=['C:\\Users\\matma\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\...redirect_out1\\measurement with redirect\\pc-report.md (exit 0: 0 in budget / 1 over budget / 2 invalid)\n', stderr='').returncode
+=========================== short test summary info ===========================
+FAILED tests/dist/test_pc_metrics_outdir.py::test_fresh_run_and_reuse[False]
+FAILED tests/dist/test_pc_metrics_outdir.py::test_fresh_run_and_reuse[True]
+FAILED tests/dist/test_pc_metrics_outdir.py::test_existing_partial_run_is_untouched[run.json]
+FAILED tests/dist/test_pc_metrics_outdir.py::test_existing_partial_run_is_untouched[Player.log]
+FAILED tests/dist/test_pc_metrics_outdir.py::test_existing_partial_run_is_untouched[pc-metrics.stdout.txt]
+FAILED tests/dist/test_pc_metrics_outdir.py::test_interrupted_start_consumes_directory
+FAILED tests/dist/test_pc_metrics_outdir.py::test_extra_cannot_redirect_output[METRICS]
+FAILED tests/dist/test_pc_metrics_outdir.py::test_extra_cannot_redirect_output[logFile]
+8 failed in 6.90s

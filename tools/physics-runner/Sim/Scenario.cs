@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 
 namespace PhysicsRunner.Sim
@@ -12,6 +13,8 @@ namespace PhysicsRunner.Sim
     /// </summary>
     public sealed class Scenario
     {
+        internal const double EventTimeTolerance = 1e-9;
+
         public int schemaVersion = 1;
         public string id = "";
         public string description = "";
@@ -36,8 +39,11 @@ namespace PhysicsRunner.Sim
         /// <summary>"none" or "wheel_lift": end the run 0.3 s after the first wheel leaves the ground.</summary>
         public string endCondition = "none";
         public DriverSpec driver = new DriverSpec();
+        /// <summary>Events in nondecreasing time order, with ties applied in array order.</summary>
         public EventSpec[] events = Array.Empty<EventSpec>();
         public CheckSpec[] checks = Array.Empty<CheckSpec>();
+        /// <summary>Collect telemetry without validation. Requires an empty checks list.</summary>
+        public bool diagnosticOnly;
         /// <summary>Only for tests/physics/scenarios_expected_fail/: why this scenario is a known failure.</summary>
         public string expectedFailReason = "";
         /// <summary>Only for tests/physics/scenarios_expected_fail/: metrics that are expected to FAIL
@@ -52,31 +58,97 @@ namespace PhysicsRunner.Sim
             var s = JsonSerializer.Deserialize<Scenario>(File.ReadAllText(path), DefinitionSet.Json);
             if (s == null) throw new FormatException(path);
             if (s.schemaVersion != 1) throw new FormatException($"{path}: unsupported schemaVersion");
+            s.ValidateEvents(path);
+            s.ValidateCheckCoverage(path);
             return s;
         }
 
-        /// <summary>Loads all scenario files and expands variants.</summary>
+        void ValidateCheckCoverage(string path)
+        {
+            string context = $"{path}: scenario '{id}'";
+            if (checks == null || checks.Any(check => check == null))
+                throw new FormatException($"{context}: checks must be an array of check objects.");
+            if (diagnosticOnly)
+            {
+                if (checks.Length != 0)
+                    throw new FormatException($"{context}: diagnosticOnly requires an empty checks list.");
+                return;
+            }
+
+            var runVariants = variants.Length == 0 ? new[] { combination } : variants;
+            foreach (var check in checks)
+                if (!string.IsNullOrEmpty(check.variant) && !runVariants.Contains(check.variant, StringComparer.Ordinal))
+                    throw new FormatException($"{context}: check '{check.metric}' targets unknown variant '{check.variant}'. Expected one of: {string.Join(", ", runVariants)}.");
+            foreach (var runVariant in runVariants)
+                if (!checks.Any(check => check.AppliesTo(runVariant)))
+                    throw new FormatException($"{context}: no checks apply to variant '{runVariant}'. Add a check or declare diagnosticOnly for telemetry.");
+        }
+
+        void ValidateEvents(string path)
+        {
+            string source = $"{path}: scenario '{id}'";
+            if (events == null) throw new FormatException($"{source}: events must be an array");
+            if (events.Length == 0) return;
+
+            double steps = Math.Round(duration / dt);
+            if (!double.IsFinite(duration) || duration <= 0 || !double.IsFinite(dt) || dt <= 0
+                || steps < 1 || steps > int.MaxValue)
+                throw new FormatException($"{source}: events require a positive duration and dt with a runnable step count");
+
+            double lastStepTime = (steps - 1) * dt;
+            double previousTime = 0;
+            for (int i = 0; i < events.Length; i++)
+            {
+                string entry = $"{source}: events[{i}]";
+                EventSpec e = events[i];
+                if (e == null) throw new FormatException($"{entry} must be an object");
+                if (!double.IsFinite(e.t) || e.t < 0 || e.t >= duration || e.t > lastStepTime + EventTimeTolerance)
+                    throw new FormatException(FormattableString.Invariant(
+                        $"{entry} ('{e.type}'): t={e.t:G} must be in [0, {duration:G}) s and reachable by the last step at {lastStepTime:G} s"));
+                if (e.t < previousTime)
+                    throw new FormatException(FormattableString.Invariant(
+                        $"{entry} ('{e.type}'): t={e.t:G} s precedes events[{i - 1}] at {previousTime:G} s; times must be nondecreasing"));
+                previousTime = e.t;
+            }
+        }
+
+        /// <summary>Loads scenarios, expands variants and checks that run IDs name distinct CSVs on Windows.</summary>
         public static List<Scenario> LoadAll(string dir)
         {
             var list = new List<Scenario>();
+            var sources = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             var files = Directory.GetFiles(dir, "*.json");
             Array.Sort(files, StringComparer.Ordinal);
             foreach (var f in files)
             {
                 var s = Load(f);
                 s.baseId = s.id;
-                if (s.variants.Length == 0) { s.variant = s.combination; list.Add(s); continue; }
-                foreach (var v in s.variants)
+                if (s.variants.Length == 0)
                 {
+                    s.variant = s.combination;
+                    Add(s, $"'{f}' (id)");
+                    continue;
+                }
+                for (int i = 0; i < s.variants.Length; i++)
+                {
+                    var v = s.variants[i];
                     var c = Load(f);
                     c.baseId = c.id;
                     c.id = c.id + "@" + v;
                     c.combination = v;
                     c.variant = v;
-                    list.Add(c);
+                    Add(c, $"'{f}' (variants[{i}])");
                 }
             }
             return list;
+
+            void Add(Scenario scenario, string source)
+            {
+                if (sources.TryGetValue(scenario.id, out var first))
+                    throw new FormatException($"Duplicate run ID '{scenario.id}': {first} and {source}.");
+                sources.Add(scenario.id, source);
+                list.Add(scenario);
+            }
         }
 
         public bool HasTrailer => combination != "solo";
@@ -145,6 +217,8 @@ namespace PhysicsRunner.Sim
         /// <summary>Grade along world +X, transverse to a vehicle facing +Z [%].</summary>
         public double crossGradePercent;
         public string surface = "dry_asphalt";
+        /// <summary>Optional surface for the plane at world X &gt;= 0 (right when heading along +Z).</summary>
+        public string positiveXSurface;
         public BoxSpec[] boxes = Array.Empty<BoxSpec>();
     }
 
@@ -170,6 +244,7 @@ namespace PhysicsRunner.Sim
     {
         /// <summary>"timeline", "circle", "speedhold", "lanechange" or "soak" (repeating drive cycle).</summary>
         public string type = "timeline";
+        /// <summary>Timeline driver inputs, or an optional timeline that takes over speedhold at its first key.</summary>
         public KeySpec[] keys = Array.Empty<KeySpec>();
         public double targetKmh;
         public double radius;
@@ -267,5 +342,7 @@ namespace PhysicsRunner.Sim
         public string source = "";
         /// <summary>SOURCED / DERIVED / WORKING_VALUE.</summary>
         public string status = "WORKING_VALUE";
+
+        internal bool AppliesTo(string runVariant) => string.IsNullOrEmpty(variant) || variant == runVariant;
     }
 }

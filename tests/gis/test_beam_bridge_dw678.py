@@ -61,7 +61,7 @@ def test_bridge_replaces_only_the_generic_dressing(overrides, monkeypatch, rever
     assert sum(row["span_m"]) == pytest.approx(row["run_m"], abs=0.07)
     assert 0 < row["tris"]["buildings"] + row["tris"]["markings"] <= 14000
     assert 0 < row["tris"]["buildings_low"] + row["tris"]["markings"] <= 5000
-    assert len([p for p in world.buf.parts if p.src.endswith(":support")]) == 8
+    assert row["tris"]["collision"] == 240  # Two three-part abutments and six three-part piers.
     for p in world.buf.parts[len(road_before):]:
         assert np.isfinite(p.V).all() and np.isfinite(p.UV).all()
     rail = [p for p in world.buf.parts if p.mat == "bokiny_handrail_oxide"]
@@ -94,6 +94,44 @@ def test_bridge_replaces_only_the_generic_dressing(overrides, monkeypatch, rever
     report = {}
     furniture.lamps(lights, world.net, [], (0.0, 0.0), report, overrides)
     assert report["lamps"]["rule"] == 0
+
+
+def test_supports_reach_the_ground_inside_and_around_their_footprints():
+    # A rotated frame with an off-axis ditch inside the first pier's footing and
+    # a second depression near the tip of the west abutment's south wing.
+    along = np.array([.8, .6, 0.])
+    north = np.array([-.6, .8, 0.])
+
+    def ground(e, n):
+        x, y = np.array([along[:2], north[:2]]) @ [e, n]
+        ditch = max(0., 1. - abs(x - 10.6) / .55 - abs(y - 1.2) / .70)
+        bank = max(0., 1. - abs(x + 2.85) / .75 - abs(y + 3.9) / .6)
+        return 2. + .10 * x + .08 * y - 2.4 * ditch - 2. * bank
+
+    def section(x):
+        center = along * x + [0., 0., 9.]
+        return center, along, north, center - 4. * north, center + 4. * north
+
+    acc = beam_bridge.BM.Acc()
+    buf = meshing.MeshBuf()
+    style = {"pier_footing": {"water_level_m": 2., "rise_m": .32}}
+    rows = beam_bridge._supports(acc, buf, SimpleNamespace(at=section), [0., 10., 20.],
+                                 .48, ground, "fixture", style)
+    collision = list(buf.parts)
+    acc.flush(buf, "fixture")
+    for row, name, collider in ((rows[0], "south_wing", collision[1]), (rows[1], "footing", collision[3])):
+        base = next(part for part in row["foundations"] if part["part"] == name)
+        z = collider.V[:, 2].min()
+        assert base["bottom_m"] == round(z, 2)
+        xy = np.unique(collider.V[:, :2], axis=0)
+        u, v = xy @ along[:2], xy @ north[:2]
+        points = [s * along[:2] + t * north[:2]
+                  for s in np.linspace(u.min(), u.max(), 101) for t in np.linspace(v.min(), v.max(), 101)]
+        assert min(ground(*p) for p in points) - z > .15
+        for layer in beam_bridge.LAYERS:
+            rendered = np.concatenate([p.V for p in buf.parts if p.layer == layer])
+            bottom = rendered[np.isclose(rendered[:, 2], z), :2]
+            assert all(np.isclose(bottom, p).all(axis=1).any() for p in xy)
 
 
 def test_fragment_leaves_a_stale_override(overrides, monkeypatch):

@@ -1,0 +1,738 @@
+{
+  "Bokiny": {
+    "przed": {
+      "fundamenty": [
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            184.1155,
+            -424.0755
+          ],
+          "bottom_m": 119.98193854279552,
+          "ground_m": 120.62974486063386,
+          "lateral_at_min_m": 5.508632362029611,
+          "visual_gap_m": -0.6478063178383451,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6478063178383451
+        },
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            181.59466961828903,
+            -429.05166690197507
+          ],
+          "bottom_m": 119.98193854279552,
+          "ground_m": 120.84406088734711,
+          "lateral_at_min_m": -0.22,
+          "visual_gap_m": -0.8621223445515938,
+          "covered_fraction": 0.1996520226185298,
+          "collision_gap_m": -0.8791101823930916
+        },
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            183.38312991540803,
+            -418.5455400626348
+          ],
+          "bottom_m": 119.98193854279552,
+          "ground_m": 120.62957023969015,
+          "lateral_at_min_m": 0.22,
+          "visual_gap_m": -0.647631696894635,
+          "covered_fraction": 0.1996520226185298,
+          "collision_gap_m": -0.6485735947349838
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            214.304,
+            -427.971
+          ],
+          "bottom_m": 113.84842279937772,
+          "ground_m": 114.21427488805153,
+          "lateral_at_min_m": 2.3559069767441856,
+          "visual_gap_m": -0.3658520886738188,
+          "covered_fraction": 0.8787878787878788,
+          "collision_gap_m": -0.3896888213930936
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            244.888,
+            -433.217
+          ],
+          "bottom_m": 114.76031140586497,
+          "ground_m": 115.34818291546013,
+          "lateral_at_min_m": 2.68,
+          "visual_gap_m": -0.5878715095951605,
+          "covered_fraction": 0.8787878787878788,
+          "collision_gap_m": -0.597529167620948
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            275.321,
+            -438.437
+          ],
+          "bottom_m": 114.8887607019931,
+          "ground_m": 115.4462588175407,
+          "lateral_at_min_m": 2.68,
+          "visual_gap_m": -0.5574981155475882,
+          "covered_fraction": 0.8787878787878788,
+          "collision_gap_m": -0.5702890517917183
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            305.702,
+            -443.648
+          ],
+          "bottom_m": 115.14201196575773,
+          "ground_m": 115.7974786553304,
+          "lateral_at_min_m": 2.68,
+          "visual_gap_m": -0.6554666895726626,
+          "covered_fraction": 0.8787878787878788,
+          "collision_gap_m": -0.6554666895726626
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            335.932,
+            -448.833
+          ],
+          "bottom_m": 115.20061057474489,
+          "ground_m": 115.85713650646488,
+          "lateral_at_min_m": 2.68,
+          "visual_gap_m": -0.6565259317199974,
+          "covered_fraction": 0.8787878787878788,
+          "collision_gap_m": -0.6565259317199974
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            366.009,
+            -453.992
+          ],
+          "bottom_m": 114.28600074992349,
+          "ground_m": 114.93006947069915,
+          "lateral_at_min_m": 2.68,
+          "visual_gap_m": -0.6440687207756639,
+          "covered_fraction": 0.8787878787878788,
+          "collision_gap_m": -0.6440687207756639
+        },
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            393.9315,
+            -460.058
+          ],
+          "bottom_m": 120.62099999999998,
+          "ground_m": 121.07443067930247,
+          "lateral_at_min_m": 3.584662184661636,
+          "visual_gap_m": -0.4534306793024854,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.4534306793024854
+        },
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            394.6635799311144,
+            -465.5875233990686
+          ],
+          "bottom_m": 120.62099999999998,
+          "ground_m": 121.25824110235996,
+          "lateral_at_min_m": -0.19555555555555557,
+          "visual_gap_m": -0.6372411023599795,
+          "covered_fraction": 0.1996520226185298,
+          "collision_gap_m": -0.637433116521251
+        },
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            396.4525831838063,
+            -455.08248900848196
+          ],
+          "bottom_m": 120.62099999999998,
+          "ground_m": 121.7204123076214,
+          "lateral_at_min_m": -0.22,
+          "visual_gap_m": -1.0994123076214208,
+          "covered_fraction": 0.1996520226185298,
+          "collision_gap_m": -1.0994123076214208
+        }
+      ],
+      "most": {
+        "id": "dw678-bokiny-beam",
+        "status": "applied",
+        "chain": "c:w578730398:1-2",
+        "run_m": 212.88,
+        "span_m": [
+          30.41,
+          31.03,
+          30.88,
+          30.83,
+          30.67,
+          30.52,
+          28.54
+        ],
+        "supports": [
+          {
+            "kind": "abutment",
+            "station_m": 0.0,
+            "ground_m": 120.63,
+            "bottom_m": 119.98
+          },
+          {
+            "kind": "pier",
+            "station_m": 30.41,
+            "ground_m": 114.5,
+            "bottom_m": 113.85
+          },
+          {
+            "kind": "pier",
+            "station_m": 61.44,
+            "ground_m": 115.41,
+            "bottom_m": 114.76
+          },
+          {
+            "kind": "pier",
+            "station_m": 92.32,
+            "ground_m": 115.54,
+            "bottom_m": 114.89
+          },
+          {
+            "kind": "pier",
+            "station_m": 123.15,
+            "ground_m": 115.79,
+            "bottom_m": 115.14
+          },
+          {
+            "kind": "pier",
+            "station_m": 153.82,
+            "ground_m": 115.85,
+            "bottom_m": 115.2
+          },
+          {
+            "kind": "pier",
+            "station_m": 184.33,
+            "ground_m": 114.94,
+            "bottom_m": 114.29
+          },
+          {
+            "kind": "abutment",
+            "station_m": 212.88,
+            "ground_m": 121.27,
+            "bottom_m": 120.62
+          }
+        ],
+        "tris": {
+          "buildings": 8907,
+          "buildings_low": 2119,
+          "markings": 1152,
+          "collision": 80
+        },
+        "generic_parapet_tris_removed": 5480
+      }
+    },
+    "po": {
+      "fundamenty": [
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            184.1155,
+            -424.0755
+          ],
+          "bottom_m": 119.97974486063386,
+          "ground_m": 120.62974486063386,
+          "lateral_at_min_m": 5.508632362029611,
+          "visual_gap_m": -0.6500000000000057,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6500000000000057
+        },
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            181.59466961828903,
+            -429.05166690197507
+          ],
+          "bottom_m": 120.1940608873471,
+          "ground_m": 120.84406088734711,
+          "lateral_at_min_m": -0.22,
+          "visual_gap_m": -0.6500000000000057,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6500000000000057
+        },
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            183.38312991540803,
+            -418.5455400626348
+          ],
+          "bottom_m": 119.98002279557674,
+          "ground_m": 120.62957023969015,
+          "lateral_at_min_m": 0.22,
+          "visual_gap_m": -0.6495474441134093,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6495474441134093
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            214.304,
+            -427.971
+          ],
+          "bottom_m": 113.56572517103649,
+          "ground_m": 114.21427488805153,
+          "lateral_at_min_m": 2.3559069767441856,
+          "visual_gap_m": -0.6485497170150438,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6485497170150438
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            244.888,
+            -433.217
+          ],
+          "bottom_m": 114.69818291546012,
+          "ground_m": 115.34818291546013,
+          "lateral_at_min_m": 2.68,
+          "visual_gap_m": -0.6500000000000057,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6500000000000057
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            275.321,
+            -438.437
+          ],
+          "bottom_m": 114.79625881754069,
+          "ground_m": 115.4462588175407,
+          "lateral_at_min_m": 2.68,
+          "visual_gap_m": -0.6500000000000057,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6500000000000057
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            305.702,
+            -443.648
+          ],
+          "bottom_m": 115.14709118461502,
+          "ground_m": 115.7974786553304,
+          "lateral_at_min_m": 2.68,
+          "visual_gap_m": -0.6503874707153727,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6503874707153727
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            335.932,
+            -448.833
+          ],
+          "bottom_m": 115.20711759283824,
+          "ground_m": 115.85713650646488,
+          "lateral_at_min_m": 2.68,
+          "visual_gap_m": -0.6500189136266386,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6500189136266386
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            366.009,
+            -453.992
+          ],
+          "bottom_m": 114.28388009674661,
+          "ground_m": 114.93006947069915,
+          "lateral_at_min_m": 2.68,
+          "visual_gap_m": -0.646189373952538,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.646189373952538
+        },
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            393.9315,
+            -460.058
+          ],
+          "bottom_m": 120.42517477842121,
+          "ground_m": 121.07443067930247,
+          "lateral_at_min_m": 3.584662184661636,
+          "visual_gap_m": -0.6492559008812577,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6492559008812577
+        },
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            394.6635799311144,
+            -465.5875233990686
+          ],
+          "bottom_m": 120.60983970912537,
+          "ground_m": 121.25824110235996,
+          "lateral_at_min_m": -0.19555555555555557,
+          "visual_gap_m": -0.6484013932345931,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6484013932345931
+        },
+        {
+          "material": "bridge_concrete_formed",
+          "xy": [
+            396.4525831838063,
+            -455.08248900848196
+          ],
+          "bottom_m": 120.62099999999998,
+          "ground_m": 121.7204123076214,
+          "lateral_at_min_m": -0.22,
+          "visual_gap_m": -1.0994123076214208,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -1.1665802667725842
+        }
+      ],
+      "most": {
+        "id": "dw678-bokiny-beam",
+        "status": "applied",
+        "chain": "c:w578730398:1-2",
+        "run_m": 212.88,
+        "span_m": [
+          30.41,
+          31.03,
+          30.88,
+          30.83,
+          30.67,
+          30.52,
+          28.54
+        ],
+        "supports": [
+          {
+            "kind": "abutment",
+            "station_m": 0.0,
+            "ground_m": 120.63,
+            "bottom_m": 119.98,
+            "foundations": [
+              {
+                "part": "body",
+                "ground_m": 120.63,
+                "bottom_m": 119.98
+              },
+              {
+                "part": "south_wing",
+                "ground_m": 120.84,
+                "bottom_m": 120.19
+              },
+              {
+                "part": "north_wing",
+                "ground_m": 120.63,
+                "bottom_m": 119.98
+              }
+            ]
+          },
+          {
+            "kind": "pier",
+            "station_m": 30.41,
+            "ground_m": 114.22,
+            "bottom_m": 113.57,
+            "foundations": [
+              {
+                "part": "footing",
+                "ground_m": 114.22,
+                "bottom_m": 113.57
+              }
+            ]
+          },
+          {
+            "kind": "pier",
+            "station_m": 61.44,
+            "ground_m": 115.35,
+            "bottom_m": 114.7,
+            "foundations": [
+              {
+                "part": "footing",
+                "ground_m": 115.35,
+                "bottom_m": 114.7
+              }
+            ]
+          },
+          {
+            "kind": "pier",
+            "station_m": 92.32,
+            "ground_m": 115.45,
+            "bottom_m": 114.8,
+            "foundations": [
+              {
+                "part": "footing",
+                "ground_m": 115.45,
+                "bottom_m": 114.8
+              }
+            ]
+          },
+          {
+            "kind": "pier",
+            "station_m": 123.15,
+            "ground_m": 115.8,
+            "bottom_m": 115.15,
+            "foundations": [
+              {
+                "part": "footing",
+                "ground_m": 115.8,
+                "bottom_m": 115.15
+              }
+            ]
+          },
+          {
+            "kind": "pier",
+            "station_m": 153.82,
+            "ground_m": 115.86,
+            "bottom_m": 115.21,
+            "foundations": [
+              {
+                "part": "footing",
+                "ground_m": 115.86,
+                "bottom_m": 115.21
+              }
+            ]
+          },
+          {
+            "kind": "pier",
+            "station_m": 184.33,
+            "ground_m": 114.93,
+            "bottom_m": 114.28,
+            "foundations": [
+              {
+                "part": "footing",
+                "ground_m": 114.93,
+                "bottom_m": 114.28
+              }
+            ]
+          },
+          {
+            "kind": "abutment",
+            "station_m": 212.88,
+            "ground_m": 121.08,
+            "bottom_m": 120.43,
+            "foundations": [
+              {
+                "part": "body",
+                "ground_m": 121.08,
+                "bottom_m": 120.43
+              },
+              {
+                "part": "south_wing",
+                "ground_m": 121.26,
+                "bottom_m": 120.61
+              },
+              {
+                "part": "north_wing",
+                "ground_m": 121.72,
+                "bottom_m": 120.62
+              }
+            ]
+          }
+        ],
+        "tris": {
+          "buildings": 8907,
+          "buildings_low": 2119,
+          "markings": 1152,
+          "collision": 240
+        },
+        "generic_parapet_tris_removed": 5480
+      }
+    }
+  },
+  "syntetyczny": {
+    "przed": {
+      "fundamenty": [
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "bottom_m": 1.0299999999999998,
+          "ground_m": 1.5979999999999999,
+          "lateral_at_min_m": -4.0,
+          "visual_gap_m": -0.5680000000000001,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.5680000000000001
+        },
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            0.9719999999999998,
+            -4.046
+          ],
+          "bottom_m": 1.0299999999999998,
+          "ground_m": -0.5742444444444428,
+          "lateral_at_min_m": -0.07333333333333333,
+          "visual_gap_m": 1.6042444444444426,
+          "covered_fraction": 0.1996520226185298,
+          "collision_gap_m": -0.5707111111111112
+        },
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            -3.612,
+            2.0660000000000003
+          ],
+          "bottom_m": 1.0299999999999998,
+          "ground_m": 1.973,
+          "lateral_at_min_m": -0.22,
+          "visual_gap_m": -0.9430000000000003,
+          "covered_fraction": 0.1996520226185298,
+          "collision_gap_m": -1.1780000000000004
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            8.0,
+            6.0
+          ],
+          "bottom_m": 2.0844,
+          "ground_m": 0.8353683330622963,
+          "lateral_at_min_m": 1.2091162790697672,
+          "visual_gap_m": 1.2490316669377037,
+          "covered_fraction": 0.8787878787878788,
+          "collision_gap_m": 1.2490316669377037
+        },
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            16.0,
+            12.0
+          ],
+          "bottom_m": 3.0300000000000002,
+          "ground_m": 3.5980000000000003,
+          "lateral_at_min_m": -3.999999999999999,
+          "visual_gap_m": -0.5680000000000001,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.5680000000000001
+        },
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            19.612,
+            9.934000000000001
+          ],
+          "bottom_m": 3.0300000000000002,
+          "ground_m": 3.6918000000000006,
+          "lateral_at_min_m": -0.22,
+          "visual_gap_m": -0.6618000000000004,
+          "covered_fraction": 0.1996520226185298,
+          "collision_gap_m": -0.6657111111111114
+        },
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            15.028,
+            16.046
+          ],
+          "bottom_m": 3.0300000000000002,
+          "ground_m": 4.303000000000001,
+          "lateral_at_min_m": -0.22,
+          "visual_gap_m": -1.2730000000000006,
+          "covered_fraction": 0.1996520226185298,
+          "collision_gap_m": -1.2730000000000006
+        }
+      ],
+      "most": {}
+    },
+    "po": {
+      "fundamenty": [
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "bottom_m": 0.9479999999999998,
+          "ground_m": 1.5979999999999999,
+          "lateral_at_min_m": -4.0,
+          "visual_gap_m": -0.65,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.684
+        },
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            0.9719999999999998,
+            -4.046
+          ],
+          "bottom_m": -0.8456000000000007,
+          "ground_m": -0.5742444444444428,
+          "lateral_at_min_m": -0.07333333333333333,
+          "visual_gap_m": -0.2713555555555579,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.2713555555555579
+        },
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            -3.612,
+            2.0660000000000003
+          ],
+          "bottom_m": 1.323,
+          "ground_m": 1.973,
+          "lateral_at_min_m": -0.22,
+          "visual_gap_m": -0.6500000000000001,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6500000000000001
+        },
+        {
+          "material": "bridge_concrete_damp",
+          "xy": [
+            8.0,
+            6.0
+          ],
+          "bottom_m": 0.2611558441558425,
+          "ground_m": 0.8353683330622963,
+          "lateral_at_min_m": 1.2091162790697672,
+          "visual_gap_m": -0.5742124889064538,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.5742124889064538
+        },
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            16.0,
+            12.0
+          ],
+          "bottom_m": 2.9480000000000004,
+          "ground_m": 3.5980000000000003,
+          "lateral_at_min_m": -3.999999999999999,
+          "visual_gap_m": -0.6499999999999999,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6499999999999999
+        },
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            19.612,
+            9.934000000000001
+          ],
+          "bottom_m": 3.0418000000000007,
+          "ground_m": 3.6918000000000006,
+          "lateral_at_min_m": -0.22,
+          "visual_gap_m": -0.6499999999999999,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6499999999999999
+        },
+        {
+          "material": "bridge_concrete",
+          "xy": [
+            15.028,
+            16.046
+          ],
+          "bottom_m": 3.653000000000001,
+          "ground_m": 4.303000000000001,
+          "lateral_at_min_m": -0.22,
+          "visual_gap_m": -0.6499999999999999,
+          "covered_fraction": 1.0,
+          "collision_gap_m": -0.6832444444444445
+        }
+      ],
+      "most": {}
+    }
+  }
+}
