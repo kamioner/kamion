@@ -1,5 +1,6 @@
 import csv
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -58,3 +59,35 @@ def test_return_before_lab_ready_is_invalid(tmp_path):
     events.write_text(EVENTS.read_text().replace(",40,50,", ",50,40,"), encoding="utf-8")
     with pytest.raises(ValueError, match="błędna kolejność"):
         boot_memory.analyze(FIXTURES / "cache.csv", events)
+
+
+@pytest.mark.parametrize(
+    "case,expected_exit,ram_pattern,vram_pattern",
+    [
+        ("empty", 2, "INCOMPLETE", "INCOMPLETE"),
+        ("no_vram", 2, "WARMUP_PLATEAU", "INCOMPLETE"),
+        ("cache", 0, "WARMUP_PLATEAU", "WARMUP_PLATEAU"),
+        ("wzrost", 0, "PERSISTENT_GROWTH", "PERSISTENT_GROWTH"),
+    ],
+)
+def test_cli_checks_completeness_and_keeps_table(
+    case, expected_exit, ram_pattern, vram_pattern, tmp_path, monkeypatch, capsys
+):
+    process = FIXTURES / f"{case}.csv"
+    if case in ("empty", "no_vram"):
+        process = tmp_path / "process.csv"
+        rows = boot_memory.read_csv(FIXTURES / "cache.csv")
+        with process.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+            writer.writeheader()
+            if case == "no_vram":
+                writer.writerows(dict(row, gpu_dedicated_mb="") for row in rows)
+
+    monkeypatch.setattr(sys, "argv", ["boot_memory.py", str(process), str(EVENTS)])
+    assert boot_memory.main() == expected_exit
+    report = capsys.readouterr().out.splitlines()
+    assert "Boot 0 | Boot 1 | Boot 2 | Boot 3" in report[1]
+    assert [(row.split(" | ")[0], row.split(" | ")[-1]) for row in report[2:]] == [
+        ("private_mb", ram_pattern),
+        ("gpu_dedicated_mb", vram_pattern),
+    ]

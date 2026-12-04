@@ -2367,3 +2367,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty rund 16–17 i B-226, ADR 0266 oraz kod. B-355 jest otwarte. Pusty ślad, brak VRAM, pełne plateau i pełny wzrost zwracają bazowo 0. Tabela rozróżnia przypadki. Dowód w `artifacts/codex-b355-s25/przed.txt`.
 - Następny krok po wdrożeniu. `pwsh -NoProfile -File artifacts/codex-b355-s25/proba.ps1 -Etap po`
+- Krok 2. CLI zwraca 2 dla niepełnych danych. Cztery próby przed i po dały kody 0/0/0/0 → 2/2/0/0. Procedura B-226 opisuje kody, a test regresyjny sprawdza również oba wiersze tabeli Boot 0–3.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
