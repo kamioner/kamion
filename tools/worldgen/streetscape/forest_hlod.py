@@ -469,7 +469,7 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
         out = np.empty(len(Q))
         measured = np.zeros(len(Q), bool)
         if chm is not None and len(Q):
-            dom, st_, _, ins = chm.sample(Q)
+            dom, st_, _, ins = chm.sample(Q, CHM_TRUST_M)
             measured = ins & (dom >= CHM_TRUST_M)
             out[measured] = (np.asarray(zground(Q[measured, 0], Q[measured, 1]), float) + canopy_k * dom[measured]
                              * np.minimum(1.0, cap_of.get(mix, cap_all) / np.maximum(st_[measured], 1e-6)))
@@ -498,7 +498,7 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
     def wall_h(q, edge_info, mix, measured_only=False, floor=CHM_LINE_FLOOR):
         """Height of the wall quad at q: the trees of the edge picture stand as high as the stand does there."""
         if chm is not None:                 # ADR 0339: the measured crown tops at the wall, else the stand behind it
-            dom, stand, _, ins = chm.sample(q)
+            dom, stand, _, ins = chm.sample(q, CHM_TRUST_M)
             if ins[0] and max(dom[0], stand[0]) >= CHM_TRUST_M:
                 h_ = float(dom[0] if dom[0] >= CHM_TRUST_M else stand[0])
                 if r2 and dom[0] >= CHM_TRUST_M:    # r2: the single cell under the point, see CHM_LINE_FLOOR
@@ -511,7 +511,7 @@ def build(trees, forests, no_forest, zground, half, report, chm=None, crown_band
                 return min(h_, cap_ * 1.12) / CHM_WALL_TOP_FRAC.get(mix, 0.83)
             if measured_only:
                 return None
-            # no crowns measured here (a small hole, a cell outside the mask of the model): the generated trees
+            # No usable crown heights here (e.g. missing samples): the generated trees
             # around the point in the same scale, and a low wall where none stands within 15 m (the class formula
             # below takes the median of the whole tile there - a 40 m spike in a gap)
             dd, ii = kd.query(np.asarray(q, float).reshape(2), k=12, distance_upper_bound=15.0)

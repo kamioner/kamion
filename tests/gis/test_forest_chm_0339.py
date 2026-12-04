@@ -252,9 +252,10 @@ def test_reduce_and_gaps():
     dsm[0:4, 0:4] = 125.0
     dsm[4, 4] = 400.0                       # a mast / bird: no tree
     dsm[8, 8] = np.nan
-    top, cover = FCH.reduce_chm(dsm, np.full((17, 17), 100.0))
+    top, cover, count = FCH.reduce_chm(dsm, np.full((17, 17), 100.0))
     assert top.shape == (4, 4) and top[0, 0] == 25.0 and cover[0, 0] == 1.0
     assert top[1, 1] == 0.0 and top[2, 2] == 0.0 and cover[1:, 1:].max() == 0.0
+    assert count[1, 1] == 16 and count[2, 2] == 15
     chm = _chm()
     g = chm.gaps(shapely.Polygon(RING), 3.0, 300.0)
     assert g is not None and g.contains(shapely.Point(200, 100)) and not g.contains(shapely.Point(60, 100))
@@ -262,18 +263,85 @@ def test_reduce_and_gaps():
     assert chm.gaps(shapely.Polygon(RING), 3.0, 5000.0) is None
 
 
+def _missing_samples_chm():
+    dsm = np.full((240, 480), 118.0, np.float32)
+    for left, right in ((104, 160), (212, 268), (320, 376)):
+        dsm[108:172, left:right] = 100.0
+    dsm[108:172:2, 212:268] = np.nan
+    dsm[108:172, 320:376] = np.nan
+    top, cover, count = FCH.reduce_chm(dsm, np.full((241, 481), 100.0))
+    return FCH.Chm(top, cover, -40, 240, valid_count=count)
+
+
+def test_missing_samples_do_not_cut_canopy_or_hlod():
+    from streetscape.far_field import RingChm
+
+    chm = _missing_samples_chm()
+    before = FCH.Chm(chm.top, chm.cover, chm.x0, chm.y1)
+    points = [(90, 100), (198, 100), (306, 100)]
+    trees, forests, rep = _place(chm, kat="liściasty")
+    old_trees, old_forests, _ = _place(before, kat="liściasty")
+    assert [old_forests[0].contains(shapely.Point(*p)) for p in points] == [False] * 3
+    assert [forests[0].contains(shapely.Point(*p)) for p in points] == [False, True, True]
+    samples = rep["forest_chm"]["sample_coverage"]
+    assert samples == {"status": "measured", "full_cells": 6752, "partial_cells": 224,
+                       "missing_cells": 224, "valid_sample_share": pytest.approx(6864 / 7200)}
+    assert rep["forest_chm"]["fallback_canopy"] > 0
+
+    def nearby(canopy, p):
+        x, y = p
+        return [t for t in _canopy(canopy) if abs(t["e"] - x) < 14 and abs(t["n"] - y) < 14]
+
+    default_trees, _, _ = _place(None, kat="liściasty")
+    for i, p in enumerate(points):
+        assert not nearby(old_trees, p)
+        assert nearby(trees, p) == (nearby(default_trees, p) if i else [])
+
+    def sheet_at(cells, p):
+        return [z for c in cells.values() for pr in c["prims"] if pr["mat"].startswith("forest_canopy")
+                for x, y, z in pr["V"] if abs(x - p[0]) < 14 and abs(y - p[1]) < 14]
+
+    old_cells, _ = _hlod(before)
+    cells, _ = _hlod(chm)
+    for i, p in enumerate(points):
+        assert not sheet_at(old_cells, p)
+        heights = sheet_at(cells, p)
+        assert bool(heights) == bool(i)
+        assert all(z > 0 for z in heights)
+
+    # A missing cell at the boundary, even with a tall measured neighbour, switches the distant ring to BDOT.
+    h, measured = RingChm([("fixture", chm)]).sample_heights(np.array([277.0, 281.0]), np.full(2, 100), "conifer")
+    assert measured.tolist() == [True, False]
+    assert h[0] > 0 and h[1] == 0
+
+
+def test_partial_cell_cover_uses_only_valid_samples():
+    dsm = np.full((4, 4), np.nan)
+    dsm[0, :2] = [118, 100]
+    top, cover, count = FCH.reduce_chm(dsm, np.full((5, 5), 100.0))
+    chm = FCH.Chm(top, cover, 0, 4, valid_count=count)
+    d, _, c, usable = chm.sample([(2, 2)], VG.CHM_GAP_H)
+    assert count.item() == 2 and usable.item() and d.item() == 18 and c.item() == 0.5
+
+
 @pytest.mark.parametrize("rid", PROTOTYPES)
 def test_shipped_products(rid):
     rdir = REPO / "Data" / "Regions" / rid
     meta = json.loads((rdir / "forest_chm.json").read_text(encoding="utf-8"))
     png = rdir / "forest_chm.png"
-    assert meta["schema"] == FCH.SCHEMA and hashlib.sha256(png.read_bytes()).hexdigest() == meta["sha256_png"]
+    expected_schema = FCH.LEGACY_SCHEMA if rid == "dw671-tykocin-03" else FCH.SCHEMA
+    assert meta["schema"] == expected_schema and hashlib.sha256(png.read_bytes()).hexdigest() == meta["sha256_png"]
     assert png.stat().st_size < 400_000, "the product stays small enough for git"
     assert "geoportal.gov.pl" in meta["source"]["service"] and "google" not in json.dumps(meta).lower()
     assert meta["source"]["survey_date"] == "UNVERIFIED" and meta["source"]["missing_share"] < 0.01
     reg_bbox = meta["bbox"]
     chm = FCH.load(rid, (reg_bbox[0] + 1024.0, reg_bbox[1] + 1024.0))
     assert chm.top.shape == (512, 512) and chm.top.max() <= 63.75
+    if expected_schema == FCH.SCHEMA:
+        assert chm.coverage_stats == meta["stats"]["sample_coverage"]
+        assert chm.coverage_stats["valid_sample_share"] == 1.0
+    else:
+        assert chm.coverage_stats == {"status": "UNVERIFIED"}
     t = meta["stats"]["top_m"]
     assert 8.0 < t["p50"] < 32.0 and t["p90"] < 40.0 and t["p90"] - t["p10"] > 6.0, t      # real stands are not level
 

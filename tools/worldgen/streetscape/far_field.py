@@ -290,10 +290,10 @@ class RingChm:
         top_frac = FH.CHM_WALL_TOP_FRAC.get(mix, 0.833)
         cap_m = FAR_CROWN_CAP_M.get(mix, 24.0)
         for _, chm in self.entries:
-            top, dom, ins = chm.cell_top(P)
+            dom, stand, _, ins = chm.sample(P, FH.CHM_TRUST_M)
             if not ins.any():
                 continue
-            _, stand, _, _ = chm.sample(P)
+            top, _, _ = chm.cell_top(P)
             ok = ins & (~has) & (dom >= FH.CHM_TRUST_M)
             if ok.any():
                 # ADR 0330 r2: 0.62*dom (was 0.78) preserves real +-30% CHM crown dips while capping LIDAR outliers

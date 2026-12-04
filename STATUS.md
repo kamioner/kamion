@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0339 i raport rundy 12 potwierdzają wspólne kodowanie zer i braków CHM. Pilotażowe metadane zgłaszają `missing_share = 0.0` po zaokrągleniu. Oba lokalne archiwa GUGiK są dostępne do odczytu.
 - Następny krok. `git diff -- tools/worldgen/streetscape tests/gis/test_forest_chm_0339.py` po dodaniu licznika ważnych próbek i fallbacku.
+
+## codex-b256-s25 · implementacja i migracja pilotów
+
+- Wersja CHM 2 przechowuje liczbę ważnych próbek. Instancje, HLOD i dalszy pierścień używają fallbacku w miejscu braku pomiaru. Z lokalnego cache odtworzono produkty pilotażowe, 22 004 i 110 726 pełnych komórek w maskach, 0 częściowych lub pustych.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_forest_chm_0339.py tests/gis/test_far_field.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

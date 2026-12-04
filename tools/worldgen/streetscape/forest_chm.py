@@ -6,10 +6,10 @@ it instead of one class range per species (a wall of crowns of one height, criti
     uv run --project tools/worldgen python tools/worldgen/streetscape/forest_chm.py --region dk65-04 [--refetch]
 
 Product (in git, small, so the world build needs no network and is reproducible):
-  Data/Regions/<id>/forest_chm.png    8-bit, 2 channels (PNG mode LA), CELL_M cells, row 0 = north edge:
-                                      L = top of the crowns in the cell (max of the 1 m samples) / STEP_M
-                                      A = share of the 1 m samples of the cell >= COVER_MIN_M above ground * 255
-                                      both 0 outside the BDOT10k forest polygons + MASK_BUFFER_M
+  Data/Regions/<id>/forest_chm.png    8-bit RGB, CELL_M cells, row 0 = north edge:
+                                      R = top of the crowns in the cell (max of the 1 m samples) / STEP_M
+                                      G = share of valid samples >= COVER_MIN_M above ground * 255
+                                      B = count of valid samples, 255 outside the buffered forest mask
   Data/Regions/<id>/forest_chm.json   georeference, source, date of the request, sha256 of the PNG, statistics
 Raw surface model (not in git): Data/raw/gugik/gugik-nmpt-wcs-<id>/dsm_1m.npz (the parsed WCS replies).
 
@@ -35,7 +35,8 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-SCHEMA = "truck-sim-pl/forest-chm/1"
+LEGACY_SCHEMA = "truck-sim-pl/forest-chm/1"
+SCHEMA = "truck-sim-pl/forest-chm/2"
 WCS = ("https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=2.0.1"
        "&REQUEST=GetCoverage&COVERAGEID=DSM_PL-EVRF2007-NH&FORMAT=image/x-aaigrid")
 UA = "osm-research-client/1.0"
@@ -47,6 +48,8 @@ STEP_M = 0.25           # height quantum of the product (255 -> 63.75 m)
 COVER_MIN_M = 5.0       # a 1 m sample this high above ground counts as tree cover
 MASK_BUFFER_M = 40.0
 H_MAX_M = 60.0          # above this a sample is no tree (mast, crane, bird): dropped
+SAMPLES_PER_CELL = int(round(CELL_M / FETCH_M)) ** 2
+MASKED_CELL = 255
 
 
 def parse_aaigrid(raw: bytes):
@@ -102,17 +105,21 @@ def fetch_dsm(bbox, log=print, tries=6):
 
 def reduce_chm(dsm, ground_nodes):
     """dsm: [H, W] 1 m cells (centres between the NMT nodes); ground_nodes: [H + 1, W + 1] NMT nodes, both row 0 =
-    north. Returns (top [H/k, W/k] m, cover [H/k, W/k] 0..1), k = CELL_M / FETCH_M."""
+    north. Returns (top in m, cover among valid samples, valid sample count) on the coarser CHM grid."""
     g = ground_nodes
     ground = 0.25 * (g[:-1, :-1] + g[:-1, 1:] + g[1:, :-1] + g[1:, 1:])
     chm = dsm.astype(np.float64) - ground
-    chm[~np.isfinite(chm)] = 0.0
+    valid = np.isfinite(chm)
+    chm[~valid] = 0.0
     chm[chm > H_MAX_M] = 0.0
     chm = np.clip(chm, 0.0, None)
     k = int(round(CELL_M / FETCH_M))
     H, W = chm.shape[0] // k, chm.shape[1] // k
     blocks = chm[:H * k, :W * k].reshape(H, k, W, k)
-    return blocks.max(axis=(1, 3)), (blocks >= COVER_MIN_M).mean(axis=(1, 3))
+    count = valid[:H * k, :W * k].reshape(H, k, W, k).sum(axis=(1, 3), dtype=np.uint8)
+    crowns = (blocks >= COVER_MIN_M).sum(axis=(1, 3))
+    cover = np.divide(crowns, count, out=np.zeros_like(crowns, dtype=float), where=count > 0)
+    return blocks.max(axis=(1, 3)), cover, count
 
 
 def forest_mask(region_id, bbox, shape):
@@ -140,7 +147,7 @@ def forest_mask(region_id, bbox, shape):
     return shapely.contains_xy(u, xx, yy)
 
 
-def build(region_id, refetch=False, log=print):
+def build(region_id, refetch=False, log=print, *, cache_only=False):
     import yaml
     from PIL import Image
     sys.path.insert(0, str(REPO / "tools" / "worldgen"))
@@ -154,9 +161,13 @@ def build(region_id, refetch=False, log=print):
     raw_dir = REPO / "Data" / "raw" / "gugik" / f"gugik-nmpt-wcs-{region_id}"
     cache = raw_dir / "dsm_1m.npz"
     if cache.exists() and not refetch:
-        d = np.load(cache)
-        dsm, shas, fetched = d["dsm"], [str(s) for s in d["sha256"]], str(d["fetched"])
+        with np.load(cache) as d:
+            if not np.array_equal(d["bbox"], bbox):
+                raise ValueError(f"{cache}: cached bbox differs from region bbox")
+            dsm, shas, fetched = d["dsm"], [str(s) for s in d["sha256"]], str(d["fetched"])
         log(f"{region_id}: surface model from {cache.relative_to(REPO).as_posix()}")
+    elif cache_only:
+        raise FileNotFoundError(cache)
     else:
         log(f"{region_id}: fetching the surface model (GUGiK WCS, {FETCH_M} m)")
         dsm, shas = fetch_dsm(bbox, log)
@@ -166,15 +177,16 @@ def build(region_id, refetch=False, log=print):
     if hf.z.shape != (dsm.shape[0] + 1, dsm.shape[1] + 1):
         raise ValueError(f"NMT nodes {hf.z.shape} do not frame the surface model {dsm.shape}")
     missing = float(np.mean(~np.isfinite(dsm)))
-    top, cover = reduce_chm(dsm, hf.z)
+    top, cover, count = reduce_chm(dsm, hf.z)
     mask = forest_mask(region_id, bbox, top.shape)
     if mask is not None:
         top = np.where(mask, top, 0.0)
         cover = np.where(mask, cover, 0.0)
+        count = np.where(mask, count, MASKED_CELL)
     L = np.clip(np.rint(top / STEP_M), 0, 255).astype(np.uint8)
     A = np.clip(np.rint(cover * 255.0), 0, 255).astype(np.uint8)
     png = rdir / "forest_chm.png"
-    Image.fromarray(np.dstack([L, A]), "LA").save(png, optimize=True)
+    Image.fromarray(np.dstack([L, A, count]), "RGB").save(png, optimize=True)
     inside = L[mask] * STEP_M if mask is not None and mask.any() else L.ravel() * STEP_M
     grown = inside[inside >= COVER_MIN_M]
     q = (lambda p: round(float(np.percentile(grown, p)), 1)) if len(grown) else (lambda p: None)
@@ -183,7 +195,8 @@ def build(region_id, refetch=False, log=print):
         "vertical": "height above the NMT of the tile, both PL-EVRF2007-NH",
         "cell_m": CELL_M, "step_m": STEP_M, "cover_min_m": COVER_MIN_M, "size": [int(L.shape[1]), int(L.shape[0])],
         "layout": "row 0 = north edge; cell (j, i) covers x = xmin + i * cell_m .., y = ymax - j * cell_m ..",
-        "channels": {"L": "top of the crowns [step_m]", "A": "share of 1 m samples >= cover_min_m [1/255]"},
+        "channels": {"R": "top of the crowns [step_m]", "G": "share of valid samples >= cover_min_m [1/255]",
+                     "B": f"valid 1 m sample count [0..{SAMPLES_PER_CELL}], {MASKED_CELL} outside mask"},
         "mask": f"BDOT10k OT_PTLZ_A + {MASK_BUFFER_M:.0f} m" if mask is not None else "none",
         "source": {"provider": "Główny Urząd Geodezji i Kartografii", "product": "NMPT (DSM) 0.5 m, WCS",
                    "service": WCS, "request_cell_m": FETCH_M, "fetched": fetched, "survey_date": "UNVERIFIED",
@@ -192,6 +205,7 @@ def build(region_id, refetch=False, log=print):
                    "license": "GUGiK open data (Pgik art. 40a ust. 2 pkt 1)",
                    "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)"},
         "stats": {"forest_cells": int(mask.sum()) if mask is not None else int(L.size),
+                  "sample_coverage": sample_coverage(count),
                   "cells_ge_cover_min": int(len(grown)),
                   "top_m": {"p10": q(10), "p50": q(50), "p90": q(90), "p99": q(99)}},
         "sha256_png": hashlib.sha256(png.read_bytes()).hexdigest(),
@@ -202,19 +216,42 @@ def build(region_id, refetch=False, log=print):
     return doc
 
 
+def sample_coverage(count):
+    """Coverage of NMPT minus NMT within the product mask, independent of crown cover."""
+    if count is None:
+        return {"status": "UNVERIFIED"}
+    active = count[count != MASKED_CELL]
+    valid_share = float(active.mean() / SAMPLES_PER_CELL) if active.size else None
+    return {"status": "measured", "full_cells": int((active == SAMPLES_PER_CELL).sum()),
+            "partial_cells": int(((active > 0) & (active < SAMPLES_PER_CELL)).sum()),
+            "missing_cells": int((active == 0).sum()), "valid_sample_share": valid_share}
+
+
 class Chm:
     """Sampler of the product in region-local metres (E, N). `top` / `cover`: [rows, cols], row 0 = north."""
 
-    def __init__(self, top, cover, x0, y1, cell_m=CELL_M, meta=None):
+    def __init__(self, top, cover, x0, y1, cell_m=CELL_M, meta=None, *, valid_count=None):
         self.top = np.asarray(top, np.float64)
         self.cover = np.asarray(cover, np.float64)
         self.x0, self.y1, self.cell = float(x0), float(y1), float(cell_m)
         self.meta = meta or {}
+        self.valid_count = valid_count
+        self.coverage_stats = sample_coverage(valid_count)
         from scipy import ndimage
         # dominant height: the tallest crown top within one cell either side (a 12 m window; M68 measured stand
         # heights as "h30_max", the maximum in 30 m - a single cell also holds crown flanks and gaps)
         self.dom = ndimage.maximum_filter(self.top, size=3, mode="nearest")
-        self.cov3 = ndimage.uniform_filter(self.cover, size=3, mode="nearest")
+        self.complete3 = None
+        if valid_count is None:
+            self.cov3 = ndimage.uniform_filter(self.cover, size=3, mode="nearest")
+        else:
+            # Masked cells retain the former zero contribution at the mask edge. Missing data *inside* the
+            # mask have no weight, and a partial cell contributes only its valid samples.
+            weights = np.where(valid_count == MASKED_CELL, SAMPLES_PER_CELL, valid_count).astype(float)
+            weight3 = ndimage.uniform_filter(weights, size=3, mode="nearest")
+            covered3 = ndimage.uniform_filter(self.cover * weights, size=3, mode="nearest")
+            self.cov3 = np.divide(covered3, weight3, out=np.zeros_like(covered3), where=weight3 > 0)
+            self.complete3 = ndimage.minimum_filter(valid_count == SAMPLES_PER_CELL, size=3, mode="nearest")
         # stand height: what the neighbourhood of ~28 m has reached (90th percentile of the cell tops)
         self.stand = ndimage.percentile_filter(self.top, 90, size=7, mode="nearest")
 
@@ -225,15 +262,26 @@ class Chm:
         inside = (i >= 0) & (j >= 0) & (i < self.top.shape[1]) & (j < self.top.shape[0])
         return np.clip(j, 0, self.top.shape[0] - 1), np.clip(i, 0, self.top.shape[1] - 1), inside
 
-    def sample(self, P):
-        """(dominant height, stand height, cover, inside the grid) at points P [k, 2]."""
+    def sample(self, P, min_h=0.0):
+        """(dominant height, stand height, cover, usable CHM) at points P [k, 2].
+
+        A low top is evidence of a gap only with a complete 3 x 3 window. A positive crown measurement can be
+        used in a partially measured cell. A cell with no measurements always takes the consumer's fallback.
+        """
         j, i, inside = self._ij(P)
+        if self.valid_count is not None:
+            count = self.valid_count[j, i]
+            inside &= (count > 0) & (count != MASKED_CELL)
+            inside &= (self.dom[j, i] >= min_h) | self.complete3[j, i]
         return self.dom[j, i], self.stand[j, i], self.cov3[j, i], inside
 
     def cell_top(self, P):
         """(crown top of the single 4 m cell, dominant height, inside the grid) at points P [k, 2] - the unsmoothed
         model: crown flanks and the dips between crowns (ADR 0339 r2, crown line of the forest HLOD)."""
         j, i, inside = self._ij(P)
+        if self.valid_count is not None:
+            count = self.valid_count[j, i]
+            inside &= (count > 0) & (count != MASKED_CELL)
         return self.top[j, i], self.dom[j, i], inside
 
     def gaps(self, poly, min_h, min_area):
@@ -249,6 +297,8 @@ class Chm:
         if i1 <= i0 or j1 <= j0:
             return None
         low = self.dom[j0:j1, i0:i1] < min_h
+        if self.complete3 is not None:
+            low &= self.complete3[j0:j1, i0:i1]
         if not low.any():
             return None
         lab, n = ndimage.label(low)
@@ -276,23 +326,33 @@ def load(region_id, origin, root=None):
         return None
     from PIL import Image
     meta = json.loads(meta_p.read_text(encoding="utf-8"))
-    if meta.get("schema") != SCHEMA:
-        raise ValueError(f"{meta_p}: schema {meta.get('schema')} != {SCHEMA}")
+    schema = meta.get("schema")
+    if schema not in (SCHEMA, LEGACY_SCHEMA):
+        raise ValueError(f"{meta_p}: unsupported schema {schema}")
     if hashlib.sha256(png.read_bytes()).hexdigest() != meta["sha256_png"]:
         raise ValueError(f"{png}: sha256 differs from forest_chm.json (rebuild with forest_chm.py)")
-    a = np.asarray(Image.open(png).convert("LA"), np.float64)
+    mode = "RGB" if schema == SCHEMA else "LA"
+    with Image.open(png) as img:
+        if img.mode != mode:
+            raise ValueError(f"{png}: expected {mode}, got {img.mode}")
+        a = np.asarray(img)
+    count = a[..., 2] if schema == SCHEMA else None
+    if count is not None and np.any((count != MASKED_CELL) & (count > SAMPLES_PER_CELL)):
+        raise ValueError(f"{png}: invalid CHM sample count")
     bbox = meta["bbox"]
     return Chm(a[..., 0] * meta["step_m"], a[..., 1] / 255.0, bbox[0] - float(origin[0]), bbox[3] - float(origin[1]),
-               meta["cell_m"], meta)
+               meta["cell_m"], meta, valid_count=count)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", required=True, nargs="+")
-    ap.add_argument("--refetch", action="store_true", help="ignore Data/raw/gugik/gugik-nmpt-wcs-<id>/dsm_1m.npz")
+    cache = ap.add_mutually_exclusive_group()
+    cache.add_argument("--refetch", action="store_true", help="ignore Data/raw/gugik/gugik-nmpt-wcs-<id>/dsm_1m.npz")
+    cache.add_argument("--cache-only", action="store_true", help="fail if the local NMPT cache is missing")
     a = ap.parse_args()
     for rid in a.region:
-        build(rid, a.refetch)
+        build(rid, a.refetch, cache_only=a.cache_only)
     return 0
 
 

@@ -1,5 +1,5 @@
 {
- "schema": "truck-sim-pl/forest-chm/1",
+ "schema": "truck-sim-pl/forest-chm/2",
  "adr": "0339",
  "region": "dk65-04",
  "bbox": [
@@ -19,8 +19,9 @@
  ],
  "layout": "row 0 = north edge; cell (j, i) covers x = xmin + i * cell_m .., y = ymax - j * cell_m ..",
  "channels": {
-  "L": "top of the crowns [step_m]",
-  "A": "share of 1 m samples >= cover_min_m [1/255]"
+  "R": "top of the crowns [step_m]",
+  "G": "share of valid samples >= cover_min_m [1/255]",
+  "B": "valid 1 m sample count [0..16], 255 outside mask"
  },
  "mask": "BDOT10k OT_PTLZ_A + 40 m",
  "source": {
@@ -44,6 +45,13 @@
  },
  "stats": {
   "forest_cells": 22004,
+  "sample_coverage": {
+   "status": "measured",
+   "full_cells": 22004,
+   "partial_cells": 0,
+   "missing_cells": 0,
+   "valid_sample_share": 1.0
+  },
   "cells_ge_cover_min": 10060,
   "top_m": {
    "p10": 6.8,
@@ -52,5 +60,5 @@
    "p99": 28.8
   }
  },
- "sha256_png": "e1b93195553006bfae9fe9031044efa3b1f1848f29a196c8a3de17ea1a0b99f6"
+ "sha256_png": "a1badc20284b3cd8d56d23d4a42787c9a3c76ef013dab287c76b2fb1d645cc05"
 }
