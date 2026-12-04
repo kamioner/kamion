@@ -2300,3 +2300,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wdrożono status manifestu w CSV i bramkę `--strict`. Korektor szczytów omija wiersze bez klipu i czyta też dotychczasowe CSV. Baza audio 197/197, ukierunkowana regresja 18/18.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')
+
+- Odbiór offline zakończony. 281/281 testów (204 audio, 77 GIS), 89/89 wymaganych plików EL i 398/398 identycznych wierszy pomiarów. Próba braku daje exit 1 w trybie ścisłym po zapisie CSV. Dowody przed/po obejrzane i zapisane w katalogu zadania. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b346-s25
