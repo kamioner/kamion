@@ -2602,3 +2602,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b427-s25 — rozpoznanie
 - Przeczytano reguły, anti-slop, ADR 0060 i raporty rundy 26 oraz B-392. W bazie 41cf32fec klatka bez próbki nadal zapisuje NaN. HANDOVER i raporty nie wskazują wdrożenia B-427.
 - Następny krok po dodaniu próby regresyjnej: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
+
+- Dwie regresje CLI odtworzyły błąd ścisłego odczytu JSON (2/2 odrzucone przy tokenie NaN). Próby obejmują mieszany zestaw, progi próbki i puste wejście B-392.
+- Następny krok: zastąpić NaN przez None w `scripts/dark-accents.py` i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.

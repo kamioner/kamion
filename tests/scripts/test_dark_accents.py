@@ -4,10 +4,15 @@ import sys
 import warnings
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "dark-accents.py"
+
+
+def reject_nonfinite(value):
+    pytest.fail(f"Invalid JSON constant: {value}")
 
 
 def test_report_includes_empty_sets_and_preserves_world_metrics(tmp_path, monkeypatch, capsys):
@@ -27,7 +32,7 @@ def test_report_includes_empty_sets_and_preserves_world_metrics(tmp_path, monkey
         warnings.simplefilter("error", RuntimeWarning)
         runpy.run_path(str(SCRIPT), run_name="__main__")
 
-    report = json.loads(output.read_text(encoding="utf-8"))
+    report = json.loads(output.read_text(encoding="utf-8"), parse_constant=reject_nonfinite)
     stdout = capsys.readouterr().out
     for folder, row in zip((empty, cab_only), report[:2], strict=True):
         assert row == {
@@ -47,3 +52,36 @@ def test_report_includes_empty_sets_and_preserves_world_metrics(tmp_path, monkey
     }
     assert world["p50_min"] == world["p50_max"] == 25.1
     assert f"{mixed}: n=1 mean" in stdout
+
+
+def test_report_preserves_luminance_and_grass_sampling_in_mixed_set(tmp_path, monkeypatch):
+    frames = tmp_path / "frames"
+    frames.mkdir()
+    gray, green = (64, 64, 64), (32, 160, 32)
+    Image.new("RGB", (64, 64), gray).save(frames / "gray.png")
+    Image.new("RGB", (64, 64), green).save(frames / "green.png")
+    for count in (400, 401):
+        image = Image.new("RGB", (200, 110), gray)
+        for i in range(count):
+            image.putpixel((i % image.width, 60 + i // image.width), green)
+        image.save(frames / f"grass-{count}.png")
+
+    output = tmp_path / "report.json"
+    monkeypatch.setattr(sys, "argv", list(map(str, [SCRIPT, frames, "--json", output])))
+    runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    [report] = json.loads(output.read_text(encoding="utf-8"), parse_constant=reject_nonfinite)
+    assert report["n"] == 4
+    gray_frame = report["frames"]["gray"]
+    assert gray_frame["grass_sat"] is None
+    assert gray_frame["grass_px"] == 0.0
+    assert gray_frame["p05"] == gray_frame["p10"] == gray_frame["p50"] == 25.1
+    green_frame = report["frames"]["green"]
+    assert green_frame["grass_sat"] == 80.0
+    assert green_frame["grass_px"] == 56.25
+    assert green_frame["p05"] == green_frame["p10"] == green_frame["p50"] == 48.45
+    assert report["frames"]["grass-400"]["grass_sat"] is None
+    assert report["frames"]["grass-401"]["grass_sat"] == 80.0
+    assert report["frames"]["grass-401"]["grass_px"] == 1.82
+    assert report["mean"]["grass_sat"] == 80.0
+    assert report["mean"]["grass_frames"] == 1
