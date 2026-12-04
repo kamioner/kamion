@@ -2300,3 +2300,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja na bazie: 6 zaliczonych, 9 niezaliczonych. Raport dla odpiętego `c50_40t` z 7 mm zwrócił `PASS`, po zaznaczeniu sprzęgu zwrócił `FAIL`.
 - Następny krok po wdrożeniu kontroli okna ustalonego: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
+
+- Wdrożono potwierdzenie sprzęgu w całym oknie ustalonym i zachowano limit siodła 5 mm na całym śladzie. Regresja 15/15.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

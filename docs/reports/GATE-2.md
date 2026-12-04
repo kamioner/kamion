@@ -59,6 +59,9 @@ FPS/PSS/temperatura z lusterkami i kamerą cofania). Skrót dla samego zestawu:
 pwsh scripts/gate12-phone.ps1 -Apk artifacts/apk/kamion-0.1.0-<sha>.apk -UseExistingLock -Only c50_empty,c50_40t
 uv run --project tools/perf python scripts/gate12_telemetry.py artifacts/gate12/<ts>
 ```
+Dla obu przejazdów analiza CSV wymaga `coupled=1` w każdej próbce okna ustalonego (od 10 s po pierwszym osiągnięciu 95% prędkości docelowej, ponad 100 próbek).
+Po potwierdzeniu sprzęgu limit 5 mm dotyczy maksymalnego bezwzględnego błędu siodła w całym śladzie.
+
 **Feel test właściciela** (bez automatu; lista z `GATE-2-draft.md` „Test w dłoniach”, przy każdym punkcie „Nagraj CSV”): ruszanie pod górę z 40 t
 (droga 7 % / podjazd 12 %), hamowanie awaryjne 80 km/h pusty i 40 t (suche i mokra płyta), rondo / okrąg R50 30–40 km/h z 40 t, cofanie pod rampę z kamerą naczepy;
 dodatkowo zjazd 7 % z retarderem, sprzęganie, scyzoryk z „ABS: USTERKA”, lusterka, dźwięk. Uwagi → lista zadań vehicle-physics/gameplay-ui → realizacja → wpis tutaj.
