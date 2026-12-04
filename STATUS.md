@@ -2774,3 +2774,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z wierszem do ODBIOR-12 i kopiami dowodów. Zweryfikowano 47/47 sum SHA-256 i 11/11 odsyłaczy. Odbiór playera #12 oraz świeże kadry pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b443-s25/WYNIKI.md'` i przeliczyć pełny zapis oraz dwie kopie z cofniętym licznikiem.
+
+### codex-backlog-r33-s25 — nowe luki offline
+- Baza 1c319090a zawiera scalenia B-443–B-445. Sprawdzono instrukcje, BACKLOG, HANDOVER i wykaz raportów rund 10–32. Do reprodukcji wybrano parametr bramki pamięci, skok prędkości z błędną próbką i obliczanie górnej połowy rozłącznych zacieków.
+- Następny krok po zapisaniu sond: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r33-s25/proby.py`.
+
+- Odtworzono trzy zmiany wyniku na tej samej wersji kodu. Limit NaN zamienia FAIL na PASS przy 6500 MB. Próbka NaN psuje medianę skoku prędkości. Wyrównanie dwóch rozłącznych smug w pionie zmienia top_share 0,50 → 0,25.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/scripts/test_route_jolt.py tests/scripts/test_runoff_ab.py`. Obejrzeć plansze prób oraz archiwalne High clear i overcast.
+
+- Pytest przez wgpy.cmd: 129/129 w 63,58 s, w tym cztery bramki GIS i trzy zestawy tematyczne. Obejrzano cztery PNG. Sprawdzono nazwy narzędzi i objawy w 737 raportach, w tym w 23 rundach 10–32.
+- Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-backlog-r33-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r33-s25' -Recurse -Force` i zweryfikować kopie.
+
+- Opublikowano WYNIKI.md z B-446–B-448, kolejką i kryteriami, wierszem ODBIOR-12 oraz kontrolą po publikacji #12. Zweryfikowano 24/24 sum SHA-256 i 20/20 odsyłaczy. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r33-s25/WYNIKI.md'` i zlecić trzy wiersze z kolejki.
