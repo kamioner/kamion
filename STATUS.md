@@ -2388,3 +2388,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py
 - Krok 2. CLI opisuje n=0 i zapisuje null dla brakujących pomiarów. Regresja sprawdza oba puste przypadki, dalsze przetwarzanie oraz wszystkich pięć reguł filtra. Test regresyjny zaliczony.
 - Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Krok 3. Zaliczone 78/78 testów, w tym 77 GIS. Porównano JSON i obejrzano plansze High clear/overcast na archiwalnych wejściach. Raport i dowody skopiowano do wspólnych artifacts, hashe zgodne.
+- Następny krok dla lidera po publikacji #12. git diff 0f936a396..codex-b392-s25
