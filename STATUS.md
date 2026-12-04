@@ -2244,3 +2244,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b323-s25 — walidacja eksportu
 - Eksporter sprawdza strukturę i odwołania w tile_graph.json i route_links.json przed podmianą ZIP. Puste kolekcje powiązań przechodzą. Dystrybucja i cztery wymagane pliki GIS: 228 testów PASS.
 - Dodatkowy test 0235 ujawnił wcześniejszą rozbieżność listy sąsiadów Krywlany (dw678-01 po stronie SW). Następny krok: `git diff --exit-code d8e750e81 -- Data/Regions tools/worldgen tests/gis` i porównanie ZIP z rzeczywistych Assets.
+
+### codex-b323-s25 — odbiór offline
+- Poprawne Assets dają 166 plików, 5 328 229 B i identyczny SHA-256 ZIP przed i po. Obejrzano PNG przed/po i skopiowano dowody do artifacts/codex-b323-s25. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12 i integracji gałęzi: `uv run --no-project python scripts/package-windows.py '<katalog buildu #12>' --dry-run`. Instrukcja kontroli Unity i wyniki w `artifacts/codex-b323-s25/WYNIKI.md`.
