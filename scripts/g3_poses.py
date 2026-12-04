@@ -23,7 +23,9 @@ import argparse
 import hashlib
 import json
 import re
+import struct
 import sys
+import zlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -304,6 +306,62 @@ def parse_player_log(text: str, run_id: str) -> dict:
     }
 
 
+def valid_capture_png(data: bytes) -> bool:
+    """Validate the player's non-interlaced 8-bit PNG through its filtered pixel rows."""
+    if not data.startswith(PNG_MAGIC):
+        return False
+    view = memoryview(data)
+    inflater = zlib.decompressobj()
+    offset = len(PNG_MAGIC)
+    stride = expected = decoded = 0
+    in_idat = after_idat = False
+    block_size = 64 * 1024
+    while offset + 12 <= len(data):
+        length, kind = struct.unpack_from(">I4s", view, offset)
+        end = offset + 8 + length
+        if end + 4 > len(data) or zlib.crc32(view[offset + 4:end]) != struct.unpack_from(">I", view, end)[0]:
+            return False
+        payload = view[offset + 8:end]
+        if offset == len(PNG_MAGIC):
+            if kind != b"IHDR" or length != 13:
+                return False
+            width, height, depth, color, compression, filtering, interlace = struct.unpack(">IIBBBBB", payload)
+            channels = {0: 1, 2: 3, 4: 2, 6: 4}.get(color)
+            if not (0 < width < 2**31 and 0 < height < 2**31 and channels and depth == 8):
+                return False
+            if (compression, filtering, interlace) != (0, 0, 0):
+                return False
+            stride = 1 + width * channels
+            expected = stride * height
+        elif kind == b"IDAT":
+            if after_idat:
+                return False
+            in_idat = True
+            pending = payload
+            try:
+                while True:
+                    rows = inflater.decompress(pending, min(block_size, expected - decoded + 1))
+                    if inflater.unused_data or decoded + len(rows) > expected:
+                        return False
+                    # Every row starts with a filter byte, including rows split across inflate blocks.
+                    if max(rows[(-decoded) % stride::stride], default=0) > 4:
+                        return False
+                    decoded += len(rows)
+                    pending = inflater.unconsumed_tail
+                    if not pending and (len(rows) < block_size or inflater.eof):
+                        break
+            except zlib.error:
+                return False
+        elif kind == b"IEND":
+            return length == 0 and end + 4 == len(data) and inflater.eof and decoded == expected
+        else:
+            if not kind.isalpha() or not kind[2:3].isupper() or not kind[:1].islower():
+                return False
+            after_idat = in_idat
+        offset = end + 4
+    return False
+
+
 def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: str, run_id: str, timed_out: bool = False,
                    exit_code: int | None = None) -> dict:
     """Verdict of one Windows capture run: every planned frame present, a real PNG, no two frames identical, manifest
@@ -316,8 +374,12 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
     unexpected = [n for n in found if n not in expected]
     bad_png, dups, seen = [], [], {}
     for n in found:
-        data = (out_dir / n).read_bytes()
-        if not data.startswith(PNG_MAGIC) or len(data) < 64:
+        try:
+            data = (out_dir / n).read_bytes()
+        except OSError:
+            bad_png.append(n)
+            continue
+        if not valid_capture_png(data):
             bad_png.append(n)
             continue
         h = hashlib.md5(data).hexdigest()
@@ -365,7 +427,7 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
     if unexpected:
         problems.append(f"{len(unexpected)} unexpected PNG: {', '.join(unexpected[:5])}")
     if bad_png:
-        problems.append(f"not a PNG: {', '.join(bad_png[:5])}")
+        problems.append(f"invalid or unreadable capture PNG: {', '.join(bad_png[:5])}")
     if dups:
         problems.append(f"duplicate frames (not evidence of distinct poses): {'; '.join(dups[:5])}")
     if log["failLines"]:

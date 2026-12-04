@@ -95,9 +95,12 @@ Skrypt (bez adb, bez Unity; zestaw parametrów `-Exe` wyklucza `-Serial`/`-Build
 `sbs/<światło>/*.jpg`, `g3poses-result.json`). Tier domyślnie **High** (D74, klasa „zalecany”); okno 1600×900 jak
 launchery ADR 0261 — rozmiar okna nie wpływa na kadr (render poza ekranem). Czeka na `[G3POSE] DONE` w logu, po
 `-TimeoutSeconds` (900 s, WORKING_VALUE) zabija proces (TIMEOUT); gracza, który nie zamknął się 20 s po DONE, zamyka sam.
-Linia poleceń i werdykt pochodzą z `scripts/g3_poses.py` (`winargs`, `verify`): exit 6, gdy brakuje PNG / PNG nie jest
-PNG-iem / dwa kadry identyczne (MD5) / brak lub niespójny manifest / brak DONE / linia FAIL lub REFUSED / wyjątek lub
+Linia poleceń i werdykt pochodzą z `scripts/g3_poses.py` (`winargs`, `verify`): exit 6, gdy brakuje PNG / PNG jest
+uszkodzony lub nieczytelny / dwa kadry identyczne (MD5) / brak lub niespójny manifest / brak DONE / linia FAIL lub REFUSED / wyjątek lub
 crash w `Player.log` (`\w*Exception`, `Crash!!!`, `Shader error`) / kod wyjścia gracza ≠ 0 / TIMEOUT.
+Kontrola B-372 obejmuje bloki i ich CRC, koniec pliku oraz pełne rozpakowanie i sprawdzenie wierszy pikseli.
+Obsługiwany format zrzutu to 8-bitowy PNG bez przeplotu, z kanałami RGB lub skali szarości, z alfą lub bez.
+Nazwy odrzuconych plików trafiają do `badPng`.
 `-DryRun` drukuje plan i linie poleceń bez exe i bez Windows.
 
 P2 z recenzji s22 (`REVIEW-2026-11-15-s22-code-116.md`):

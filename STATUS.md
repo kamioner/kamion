@@ -2368,3 +2368,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-372: próba bazowa CLI dla High clear i overcast przyjęła 2/2 pełne PNG i 4/6 uszkodzonych. Obie kopie ucięte po IHDR otrzymały kod 6.
 - Następny krok po wdrożeniu kontroli IDAT: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gate3/test_g3_poses.py`
+
+- B-372: kontrola CRC, pełnego strumienia IDAT, wierszy i IEND. Testy G3 22 zaliczone, 6 POSIX pominiętych. CLI High clear i overcast przyjęło 2/2 pełne obrazy i odrzuciło 6/6 wadliwych kopii z `badPng`.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

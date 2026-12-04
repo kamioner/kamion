@@ -14,11 +14,15 @@ import json
 import os
 import shutil
 import stat
+import struct
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 import pytest
+
+from fake_g3_player import png, png_chunk
 
 REPO = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("g3_poses", REPO / "scripts" / "g3_poses.py")
@@ -146,7 +150,6 @@ def test_frame_name_matches_the_game_rule():
 
 # ---------------------------------------------------------------- Windows player: verdict (g3_poses.verify_capture)
 
-PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
 RUN = "t-overcast"
 
 
@@ -160,7 +163,7 @@ def make_run(tmp_path: Path, n: int = 3, *, skip: set[int] = frozenset(), same: 
         if p["index"] in skip:
             continue
         name = gp.frame_name(p, "overcast")
-        (d / name).write_bytes(PNG + (b"" if same else bytes([p["index"]])))
+        (d / name).write_bytes(png(0 if same else p["index"]))
         shots.append({"index": p["index"], "id": p["id"], "file": name, "status": "OK"})
         log.append(f"[G3POSE] SHOT {p['index']}/{n} id={p['id']} file={name}")
     if manifest:
@@ -206,7 +209,7 @@ def test_verify_timeout_no_done_duplicates_and_stale(tmp_path):
     assert not gp.verify_capture(d, poses, "overcast", good, RUN, exit_code=1)["ok"]          # player exit code
     assert not gp.verify_capture(d, poses, "overcast", good, "t-clear")["ok"]                 # another run's folder / log
     assert not gp.verify_capture(d, poses + [{"index": 4, "id": "x"}], "overcast", good, RUN)["ok"]   # fewer frames than planned
-    (d / "99_stray_overcast.png").write_bytes(PNG + b"z")
+    (d / "99_stray_overcast.png").write_bytes(png(99))
     assert gp.verify_capture(d, poses, "overcast", good, RUN)["unexpected"] == ["99_stray_overcast.png"]
 
 
@@ -238,6 +241,46 @@ def test_cli_winargs_and_verify(tmp_path, capsys):
     assert gp.main(["verify", "--dir", str(tmp_path), "--log", str(tmp_path / "none.log"), "--run", "r", "--lighting", "overcast"]) == 6
     v = json.loads(capsys.readouterr().out)
     assert v["planned"] == 46 and len(v["missing"]) == 46 and "player log missing" in v["problems"][0]
+
+
+@pytest.mark.parametrize("case", ["full", "signature_only", "ihdr_only", "bad_zlib", "bad_filter", "missing_iend", "bad_crc"])
+def test_cli_verify_png_integrity(tmp_path, capsys, monkeypatch, case):
+    folder, poses, log = make_run(tmp_path, n=1)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    log_path = tmp_path / "Player.log"
+    log_path.write_text(log, encoding="utf-8")
+    filename = gp.frame_name(poses[0], "overcast")
+    full = (folder / filename).read_bytes()
+    header = full[:33]
+    invalid_rows = b"\x05" + bytes(8 * 9 - 1)
+    samples = {
+        "full": full,
+        "signature_only": full[:8] + bytes(80),
+        "ihdr_only": header,
+        "bad_zlib": header + png_chunk(b"IDAT", b"not zlib") + png_chunk(b"IEND", b""),
+        "bad_filter": header + png_chunk(b"IDAT", zlib.compress(invalid_rows)) + png_chunk(b"IEND", b""),
+        "missing_iend": full[:-12],
+        "bad_crc": full[:-1] + bytes([full[-1] ^ 1]),
+    }
+    (folder / filename).write_bytes(samples[case])
+
+    exit_code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN, "--lighting", "overcast"])
+    verdict = json.loads(capsys.readouterr().out)
+    assert exit_code == (0 if case == "full" else 6)
+    assert verdict["badPng"] == ([] if case == "full" else [filename])
+    assert verdict["ok"] is (case == "full")
+
+
+def test_verify_png_rgba_with_split_idat_and_partial_rows():
+    width, height = 257, 129
+    header = png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+    rows = (b"\x04" + bytes(width * 4)) * height
+    compressed = zlib.compress(rows)
+    png_data = (gp.PNG_MAGIC + header + png_chunk(b"IDAT", compressed[:5])
+                + png_chunk(b"IDAT", compressed[5:]) + png_chunk(b"IEND", b""))
+    assert gp.valid_capture_png(png_data)
 
 
 # ---------------------------------------------------------------- scripts/g3-poses.ps1 -Exe against a stand-in player
