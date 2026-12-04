@@ -2440,3 +2440,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź, HANDOVER, raport rundy 20 i ADR 0345. B-405 pozostaje otwarte: `-MuxOnly` podstawia czas uruchomienia remuksu, gdy brakuje znacznika wideo.
 - Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r20-s25/proba-mux.ps1` lub równoważna próba w katalogu dowodów B-405, następnie zapis zegara przy przechwytywaniu.
+
+- Krok 2. Przechwytywanie zapisuje zegar procesu i dokładny czas pierwszej klatki w `capture-clock.json`. Remuks wybiera zegar z wejścia nagrania i kończy kodem 3 przed zapisem MP4, gdy nie ma poprawnego znacznika.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-b405-s25/proba-mux.ps1`, następnie cztery bramki budżetowe GIS, testy audio i `tools/perf`.
