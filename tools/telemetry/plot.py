@@ -11,6 +11,7 @@ Usage:
 One PNG per CSV, written next to the CSV unless --out is given. Small multiples: one measure per
 panel, one y-axis per panel (no dual axes); tractor wheels use a fixed categorical order FL, FR, RL, RR;
 trailer wheels (when present) get their own row of panels in axle order.
+Rows with a different number of fields than the header are rejected (exit 2).
 """
 from __future__ import annotations
 
@@ -37,14 +38,36 @@ RUNNER_ONLY_COLUMNS = ("air_park_bar", "air_yellow_bar", "clutch_temp_c", "retar
                        "trailer_roll_deg", "trailer_yaw_rate_dps")
 
 
+class TelemetryFormatError(ValueError):
+    """The CSV cannot be plotted without losing sample alignment."""
+
+
 def load(path: Path) -> tuple[dict[str, np.ndarray], dict[str, str]]:
     with path.open(newline="", encoding="utf-8") as f:
-        rows = list(csv.reader(f))
-    header, body = rows[0], rows[1:]
+        reader = csv.reader(f)
+        header = next(reader, [])
+        if not header:
+            raise TelemetryFormatError(f"{path}: line 1: missing CSV header")
+        body = []
+        width = len(header)
+        line_number = reader.line_num + 1
+        for row in reader:
+            if len(row) != width:
+                field = (f"missing field {header[len(row)]!r}" if len(row) < width
+                         else f"unexpected field #{width + 1}")
+                raise TelemetryFormatError(
+                    f"{path}: line {line_number}: {field} (expected {width} fields, got {len(row)})"
+                )
+            body.append(row)
+            line_number = reader.line_num + 1
+
     cols: dict[str, np.ndarray] = {}
     meta: dict[str, str] = {}
     for j, name in enumerate(header):
-        vals = [r[j] for r in body if j < len(r)]
+        vals = [r[j] for r in body]
+        if name in ("config_id", "commit"):
+            meta[name] = vals[0] if vals else ""
+            continue
         try:
             cols[name] = np.array([float(v) for v in vals])
         except ValueError:
@@ -196,7 +219,11 @@ def main(argv: list[str]) -> int:
         print("no CSV files found", file=sys.stderr)
         return 1
     for f in files:
-        out = plot_csv(f, args.out or f.parent)
+        try:
+            out = plot_csv(f, args.out or f.parent)
+        except TelemetryFormatError as exc:
+            print(exc, file=sys.stderr)
+            return 2
         print(out)
     return 0
 
