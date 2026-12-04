@@ -2247,3 +2247,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wspólny walidator zwraca jedną diagnostykę na powtórzoną pełną ścieżkę i podaje liczbę wystąpień. Raport rozlicza pozycje i unikalne ścieżki. Trzy próby regresji #12 przeszły.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline: 219/219 testów dystrybucji i GIS. Sonda przed/po dla Low i Boot: po 11 pozycji, 10 unikalnych ścieżek, exit 0 → 1. Pełny log: 10/10, exit 0. Obejrzano oba PNG diagnostyki.
+- Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log`. Raport `artifacts/codex-b316-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
