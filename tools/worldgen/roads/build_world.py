@@ -39,6 +39,7 @@ from roads import standards as S          # noqa: E402
 from roads import tunnels as TN           # noqa: E402
 from terrain_mesh import chunks as CH     # noqa: E402
 from terrain_mesh import conform as CF    # noqa: E402
+from terrain_mesh import edge_lighting as EL  # noqa: E402
 from terrain_mesh.gltf import GLB, GLTF_AXES, smooth_normals  # noqa: E402
 from streetscape import export as PR      # noqa: E402
 
@@ -1025,7 +1026,10 @@ def _rail_plan(w, region_id):
 
 
 def build(region_id: str, out_root: Path | None = None, verbose=True, route_graph: bool = True,
-          refresh_restrictions: bool = False):
+          refresh_restrictions: bool = False, terrain_lighting_snapshot: Path | None = None,
+          terrain_lighting_plan: Path | None = None):
+    if terrain_lighting_snapshot is not None and (terrain_lighting_plan is not None or refresh_restrictions):
+        raise ValueError("terrain lighting collection must be separate from export and data refresh")
     t0 = time.time()
     log = (lambda *a: print(f"[world {time.time() - t0:6.1f}s]", *a)) if verbose else (lambda *a: None)
     # pass 1: geometry with the raw NMT -> bridge decks -> remove deck-contaminated NMT under them
@@ -1262,7 +1266,20 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         barn_rep.update(BY.emit_cards(w.buf, st["barn_cards"], zc, w.hf, lambda e, n: chunk_of(e, n, half),
                                      grids=lod_grids))
         log("barn yards (ADR 0238)", barn_rep)
-    terrain = CH.build_chunks(zc, _lod_mask, e0, n0, w.region["bbox"]["width_m"], col=st["col"], grids=lod_grids)
+    edge_normals, lighting_sha = {}, None
+    bounds = w.region["bbox"]
+    if terrain_lighting_snapshot is not None or terrain_lighting_plan is not None:
+        strip = EL.snapshot(tuple(bounds[k] for k in ("xmin", "ymin", "xmax", "ymax")), lod_grids[1])
+        if terrain_lighting_snapshot is not None:
+            write_json(terrain_lighting_snapshot, {"region": region_id, "tile": strip})
+            log("terrain lighting snapshot", terrain_lighting_snapshot)
+            return
+        plan_bytes = terrain_lighting_plan.read_bytes()
+        edge_normals = EL.profiles(json.loads(plan_bytes), region_id, strip)
+        lighting_sha = sha(plan_bytes)
+        log("terrain lighting plan", lighting_sha)
+    terrain = CH.build_chunks(zc, _lod_mask, e0, n0, bounds["width_m"], col=st["col"], grids=lod_grids,
+                              edge_normals=edge_normals)
     log("terrain chunks", len(terrain))
     w.stats["verge_strips"] = merge_verge_into_terrain(terrain, w.buf.parts, half, st["col"], e0, n0)
     log("verge strips in terrain", w.stats["verge_strips"])
@@ -1309,10 +1326,12 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         (out_root / "road_carriage.wkt").write_text(shapely.simplify(st["carriage"], 0.03).wkt, encoding="utf-8", newline="\n")
     for key in sorted(terrain):
         ci, cj = key
+        edge_mask = EL.chunk_mask(edge_normals, ci, cj, int(bounds["width_m"]) // CH.CHUNK_M)
+        edge_extra = {"shared_terrain_edges": edge_mask} if edge_mask else {}
         glb = GLB(glb_materials(w.region))
         tri = {}
         for li, prims in sorted(terrain[key].items()):
-            glb.add_mesh(f"terrain_lod{li}", prims, {"lod": li, "spacing_m": CH.LODS[li]})
+            glb.add_mesh(f"terrain_lod{li}", prims, {"lod": li, "spacing_m": CH.LODS[li], **edge_extra})
             tri[f"terrain_lod{li}"] = int(sum(len(p["T"]) for p in prims))
         layers = roads.get(key, {})
         for layer, node in NODES:
@@ -1341,7 +1360,7 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         glb_lo = GLB(glb_materials(w.region), compact=True)
         for li, prims in sorted(terrain[key].items()):
             if li >= 1:
-                glb_lo.add_mesh(f"terrain_lod{li}", prims, {"lod": li, "spacing_m": CH.LODS[li]})
+                glb_lo.add_mesh(f"terrain_lod{li}", prims, {"lod": li, "spacing_m": CH.LODS[li], **edge_extra})
         for layer, node in NODES:
             prims = layers.get({"plots": "plots_low", "banks": "banks_low"}.get(layer, layer), [])
             if prims and layer not in LOW_EXCLUDE:
@@ -1435,6 +1454,8 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         "chunks": chunks_meta, "sources_sha256": srcs,
         "overrides_applied": w.net.overrides_applied, "overrides_stale": w.net.overrides_stale,
     }
+    if lighting_sha is not None:
+        manifest["terrain_lighting_plan_sha256"] = lighting_sha
     if "median_sward" in w.stats:
         manifest["median_sward"] = w.stats["median_sward"]
         if w.stats["median_sward"]["verge_vertices"]:
@@ -1870,6 +1891,11 @@ def qa_report(w, mk_report, mask):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--region", required=True)
+    lighting_mode = ap.add_mutually_exclusive_group()
+    lighting_mode.add_argument("--terrain-lighting-snapshot", type=Path,
+                               help="collect final terrain edge strips and exit before exporting products")
+    lighting_mode.add_argument("--terrain-lighting-plan", type=Path,
+                               help="export terrain normals from a shared batch plan")
     context_mode = ap.add_mutually_exclusive_group()
     context_mode.add_argument("--context", action="store_true", help="re-extract generated/osm_context.json first")
     context_mode.add_argument("--context-only", action="store_true", help="refresh context and exit before building meshes")
@@ -1881,6 +1907,9 @@ def main():
     ap.add_argument("--refresh-restrictions", action="store_true",
                     help="refresh Data/Regions/<id>/turn_restrictions.json from OSM PBF before building KRTG")
     a = ap.parse_args()
+    if (a.terrain_lighting_snapshot or a.terrain_lighting_plan) and (
+            a.context or a.context_only or a.budget_only or a.check_route or a.refresh_restrictions):
+        ap.error("terrain lighting modes require a separate run from context, restrictions, route and budget tools")
     if a.check_route:
         try:
             _, _, path = control_route_path(a.region)
@@ -1919,7 +1948,8 @@ def main():
         CY.write(a.region, CY.extract(reg))
         if a.context_only:
             return
-    build(a.region, route_graph=not a.no_route_graph, refresh_restrictions=a.refresh_restrictions)
+    build(a.region, route_graph=not a.no_route_graph, refresh_restrictions=a.refresh_restrictions,
+          terrain_lighting_snapshot=a.terrain_lighting_snapshot, terrain_lighting_plan=a.terrain_lighting_plan)
 
 
 if __name__ == "__main__":

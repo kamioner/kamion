@@ -217,18 +217,29 @@ namespace Game.World.Import
         /// interpolated (both neighbours do the same, whatever their own blocks are), and a 1.5 m skirt hides cracks
         /// against a neighbour drawn at another LOD. Normals from central differences of the grid.
         /// </summary>
-        public static Mesh TerrainBand(string name, GlbReader.Primitive grid, float s, Vector2 minEN, Vector2 maxEN, int block, float bandM, out float fineFraction, int dilation = 1)
+        [Flags]
+        public enum TerrainEdges { None = 0, North = 1, East = 2, South = 4, West = 8 }
+
+        public static Mesh TerrainBand(string name, GlbReader.Primitive grid, float s, Vector2 minEN, Vector2 maxEN, int block, float bandM, out float fineFraction, int dilation = 1, TerrainEdges sharedEdges = TerrainEdges.None)
         {
-            var (pos, nrm, col, tris) = TerrainBandData(name, grid, s, minEN, maxEN, block, bandM, out fineFraction, dilation);
+            var (pos, nrm, col, tris) = TerrainBandData(name, grid, s, minEN, maxEN, block, bandM, out fineFraction, dilation, sharedEdges);
             return Build(name, pos, nrm, null, col, new List<int[]> { tris });
         }
 
         /// <summary>Raw arrays of <see cref="TerrainBand"/> (also used for the terrain collider).</summary>
-        public static (Vector3[] pos, Vector3[] nrm, Color32[] col, int[] tris) TerrainBandData(string name, GlbReader.Primitive grid, float s, Vector2 minEN, Vector2 maxEN, int block, float bandM, out float fineFraction, int dilation = 1)
+        public static (Vector3[] pos, Vector3[] nrm, Color32[] col, int[] tris) TerrainBandData(string name, GlbReader.Primitive grid, float s, Vector2 minEN, Vector2 maxEN, int block, float bandM, out float fineFraction, int dilation = 1, TerrainEdges sharedEdges = TerrainEdges.None)
         {
             int nx = Mathf.RoundToInt((maxEN.x - minEN.x) / s) + 1, nz = Mathf.RoundToInt((maxEN.y - minEN.y) / s) + 1;
             var H = new float[nx * nz];
             var C = new Color32[nx * nz];
+            var seamNormals = sharedEdges == TerrainEdges.None ? null : new Dictionary<int, Vector3>();
+            if (seamNormals != null && grid.Normals == null)
+                throw new InvalidOperationException($"{name}: terrain seam normals missing");
+            bool Shared(int x, int z) =>
+                (x == 0 && (sharedEdges & TerrainEdges.West) != 0) ||
+                (x == nx - 1 && (sharedEdges & TerrainEdges.East) != 0) ||
+                (z == 0 && (sharedEdges & TerrainEdges.South) != 0) ||
+                (z == nz - 1 && (sharedEdges & TerrainEdges.North) != 0);
             for (int i = 0; i < H.Length; i++) H[i] = float.NegativeInfinity;
             var pp = grid.Positions;
             for (int i = 0; i < pp.Length; i++)
@@ -237,7 +248,12 @@ namespace Game.World.Import
                 int gx = Mathf.RoundToInt(fx), gz = Mathf.RoundToInt(fz);
                 if (gx < 0 || gz < 0 || gx >= nx || gz >= nz || Mathf.Abs(fx - gx) > 0.01f || Mathf.Abs(fz - gz) > 0.01f) continue;
                 int k = gz * nx + gx;
-                if (pp[i].y > H[k]) { H[k] = pp[i].y; C[k] = grid.Colors != null ? grid.Colors[i] : new Color32(255, 0, 0, 0); }
+                if (pp[i].y > H[k])
+                {
+                    H[k] = pp[i].y;
+                    C[k] = grid.Colors != null ? grid.Colors[i] : new Color32(255, 0, 0, 0);
+                    if (seamNormals != null && Shared(gx, gz)) seamNormals[k] = grid.Normals[i];
+                }
             }
             for (int i = 0; i < H.Length; i++)
                 if (float.IsNegativeInfinity(H[i])) throw new InvalidOperationException($"{name}: terrain grid hole at {i % nx},{i / nx} (spacing {s} m)");
@@ -300,7 +316,9 @@ namespace Game.World.Import
                 pos.Add(new Vector3(minEN.x + x * s, A[k], minEN.y + z * s));
                 int xa = Mathf.Max(0, x - step), xb = Mathf.Min(nx - 1, x + step), za = Mathf.Max(0, z - step), zb = Mathf.Min(nz - 1, z + step);
                 float dx = (A[z * nx + xb] - A[z * nx + xa]) / ((xb - xa) * s), dz = (A[zb * nx + x] - A[za * nx + x]) / ((zb - za) * s);
-                nrm.Add(new Vector3(-dx, 1f, -dz).normalized);
+                // The other tile uses the same profile. A local derivative would restore the lighting seam.
+                nrm.Add(seamNormals != null && seamNormals.TryGetValue(k, out var shared)
+                    ? shared.normalized : new Vector3(-dx, 1f, -dz).normalized);
                 col.Add(C[k]);
                 return map[k];
             }

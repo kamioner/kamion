@@ -778,8 +778,11 @@ namespace Game.World.Import
             string fineNode = tier == "High" ? "terrain_lod0" : "terrain_lod1";
             float spacing = tier == "High" ? 1f : 2f;
             var fineGrid = g.Find(fineNode) ?? throw new InvalidDataException($"{ch.Id}: {fineNode} missing");
-            var band = WorldMeshBake.TerrainBand($"{ch.Id}_terrain_band", Merge(fineGrid), spacing, ch.Min, ch.Max, 8,
-                tier == "High" ? TerrainBandM : TerrainBandLowM, out float fine, tier == "High" ? 1 : 0);
+            var sharedEdges = fineGrid.Extras?.Get("shared_terrain_edges") is object flags
+                ? (WorldMeshBake.TerrainEdges)(int)Num(flags) : WorldMeshBake.TerrainEdges.None;
+            var band = WorldMeshBake.TerrainBand($"{ch.Id}_terrain_band",
+                Merge(fineGrid, sharedEdges != WorldMeshBake.TerrainEdges.None), spacing, ch.Min, ch.Max, 8,
+                tier == "High" ? TerrainBandM : TerrainBandLowM, out float fine, tier == "High" ? 1 : 0, sharedEdges);
             if (tier == "High") ch.FineFractionHigh = fine; else ch.FineFractionLow = fine;
             Add("terrain_band", band, terrainMat);
             foreach (var t in tier == "High" ? new[] { "terrain_lod1", "terrain_lod2", "terrain_lod3" } : new[] { "terrain_lod2", "terrain_lod3" })
@@ -830,18 +833,21 @@ namespace Game.World.Import
             }
         }
 
-        static GlbReader.Primitive Merge(GlbReader.MeshNode node)
+        static GlbReader.Primitive Merge(GlbReader.MeshNode node, bool normals = false)
         {
             if (node.Primitives.Count == 1) return node.Primitives[0];
             var pos = new List<Vector3>();
             var col = new List<Color32>();
+            var nrm = normals ? new List<Vector3>() : null;
             foreach (var p in node.Primitives)
             {
                 pos.AddRange(p.Positions);
+                if (normals) nrm.AddRange(p.Normals ?? throw new InvalidDataException($"{node.Name}: terrain seam normals missing"));
                 if (p.Colors != null) col.AddRange(p.Colors);
                 else for (int i = 0; i < p.Positions.Length; i++) col.Add(new Color32(255, 0, 0, 0));
             }
-            return new GlbReader.Primitive { Positions = pos.ToArray(), Colors = col.ToArray(), Indices = Array.Empty<int>() };
+            return new GlbReader.Primitive { Positions = pos.ToArray(), Normals = nrm?.ToArray(),
+                Colors = col.ToArray(), Indices = Array.Empty<int>() };
         }
 
         /// <summary>road_collision (one primitive per surface) → one mesh per surface; terrain fallback 2 m (corridor) / 4 m.</summary>

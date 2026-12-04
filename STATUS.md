@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt B-259, ADR 0209/0214/0275 i raport B-260 potwierdzają otwarte uzgodnienie normalnych. Python liczy je jednostronnie, a `TerrainBandData` liczy je ponownie podczas importu.
 - Następny krok. `git diff -- tools/worldgen game/Assets/_Project/World/Import` po dodaniu wspólnego profilu krawędzi i przekazania go do importera.
+
+## codex-b259-s25 · generator i importer
+
+- Dodano plan normalnych dla wspólnej krawędzi i rozróżnienie autorskiego załomu. Importer zachowuje profil na oznaczonych brzegach `TerrainBand`. Sprawdzono składnię CLI przez `--help`.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_terrain_edge_lighting_b259.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
