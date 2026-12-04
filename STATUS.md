@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-303 jest otwarte. Historia `process_pack.py` i raporty potwierdzają selektor oparty na pustej liście oraz brak walidacji względem `PACK`.
 - Następny krok po dodaniu próby regresji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_gps_process_pack.py`.
+
+## codex-b303-s25 · próba przed poprawką
+
+- W syntetycznym banku 5 prób wadliwych selektorów oblało, 2 poprawne przeszły. `--only 99` przepisało manifest, `--only 1 99` dodatkowo WAV B01, a samo `--only` oba WAV. Poprawny B15 z pojedynczego nagrania zaktualizował 1 z 2 klipów.
+- Następny krok po zmianie selektora: po ustawieniu `$env:PYTHONPATH = Join-Path (Get-Location) 'artifacts/codex-b303-s25/deps-py312'` uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -vv tools/audio/tests/test_gps_process_pack.py`.
