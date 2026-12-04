@@ -84,6 +84,38 @@ def test_usage_classes():
     assert rc.usage_class(None) == "rejected"
 
 
+@pytest.mark.parametrize("text", [
+    "CC BY pending review", "not CC0", "Public domain?", "CC BY-SA 4.0 / CC BY 4.0",
+    "CC BY", "CC BY-SA", "CC BY 4.", "CC BY 9.0", "CC0 1.0 or later",
+])
+def test_ambiguous_license_requires_review(text):
+    assert rc.usage_class(rc.normalize_license(text)) == "license_review_required"
+
+
+def test_old_manifest_qualifications_are_rechecked(tmp_path):
+    path = tmp_path / "manifest.jsonl"
+    entries = {
+        cid: {"id": cid, "license": label, "license_key": "by", "usage": "texture_ok"}
+        for cid, label in [
+            ("valid", "CC BY 4.0"),
+            ("pending", "CC BY pending review"),
+            ("restricted", "CC BY-NC 4.0"),
+            ("conflicting", "CC BY-SA 4.0"),
+        ]
+    }
+    rc.write_manifest(path, entries)
+    original = path.read_bytes()
+
+    loaded = rc.load_manifest(path)
+
+    assert loaded["valid"] == entries["valid"]
+    assert loaded["pending"]["license"] == entries["pending"]["license"]
+    for cid in ("pending", "conflicting"):
+        assert loaded[cid]["license_key"] == loaded[cid]["usage"] == "license_review_required"
+    assert loaded["restricted"]["usage"] == "rejected"
+    assert path.read_bytes() == original
+
+
 def test_photo_list_parses_55_shots_in_route_order():
     pts = rc.parse_photo_list()
     assert len(pts) == 55
@@ -247,13 +279,22 @@ def px_feature(fid, lic, az=209):
         "assets": {"sd": {"href": f"https://px.test/{fid}/sd.jpg"}}}
 
 
-def test_panoramax_license_per_feature(tmp_path):
+def test_panoramax_license_per_feature(tmp_path, capsys):
     img = jpg_bytes()
-    routes = [("api.panoramax.xyz/api/search", {"features": [px_feature("a", "CC-BY-SA-4.0"), px_feature("b", "CC-BY-NC-4.0")]}),
+    features = [
+        px_feature("a", "CC-BY-SA-4.0"),
+        px_feature("b", "CC-BY-NC-4.0"),
+        px_feature("c", "CC BY pending review"),
+    ]
+    routes = [("api.panoramax.xyz/api/search", {"features": features}),
               ("px.test", Resp(200, content=img))]
-    e, st = rc.fetch_for_points("panoramax", [POINT], osrc.panoramax_candidates, http_for(routes, tmp_path), tmp_path / "raw")
-    assert set(e) == {"pxa"} and st["rejected_license"] == 1
+    http = http_for(routes, tmp_path)
+    e, st = rc.fetch_for_points("panoramax", [POINT], osrc.panoramax_candidates, http, tmp_path / "raw")
+    assert set(e) == {"pxa"} and st["rejected_license"] == 2
+    assert e["pxa"]["usage"] == "reference_only_owner_decision_for_pixels"
     assert e["pxa"]["author"] == "stanton" and "panoramax.openstreetmap.fr" in e["pxa"]["page_url"]
+    assert http.requests_made == 2  # search and one permitted photo
+    assert "skip 'pxc': license_review_required" in capsys.readouterr().out
 
 
 # ---------------------------------------------------------------- Commons
@@ -297,13 +338,14 @@ def test_commons_category_missing_reports_not_exists(tmp_path):
 
 # ---------------------------------------------------------------- Openverse
 
-def test_openverse_rejects_nc_nd_even_if_server_returns_them(tmp_path):
+def test_openverse_rejects_nc_nd_even_if_server_returns_them(tmp_path, capsys):
     img = jpg_bytes()
     results = [
         {"id": "a", "title": "A", "creator": "x", "license": "by", "license_version": "2.0", "license_url": "u", "url": "https://ov.test/a.jpg", "foreign_landing_url": "p"},
         {"id": "b", "title": "B", "creator": "y", "license": "by-nc", "license_version": "2.0", "license_url": "u", "url": "https://ov.test/b.jpg", "foreign_landing_url": "p"},
         {"id": "c", "title": "C", "creator": "z", "license": "cc0", "license_version": "1.0", "license_url": "u", "url": "https://ov.test/c.jpg", "foreign_landing_url": "p"},
         {"id": "d", "title": "D", "creator": "w", "license": "by-nd", "license_version": "2.0", "license_url": "u", "url": "https://ov.test/d.jpg", "foreign_landing_url": "p"},
+        {"id": "e", "license": "by", "url": "https://ov.test/e.jpg"},
     ]
     sess = Session([("api.openverse.org", {"results": results}), ("ov.test", Resp(200, content=img))])
     http = rc.Http(cache_dir=tmp_path / "c", session=sess, sleep=lambda s: None, min_interval=0)
@@ -311,6 +353,9 @@ def test_openverse_rejects_nc_nd_even_if_server_returns_them(tmp_path):
     e, _ = osrc.fetch_text_source("openverse", items, None, http, tmp_path / "raw")
     assert set(e) == {"ova", "ovc"}
     assert e["ova"]["license_key"] == "by" and e["ovc"]["license_key"] == "cc0"
+    assert e["ova"]["usage"] == e["ovc"]["usage"] == "texture_ok"
+    assert http.requests_made == 3  # search and two permitted photos
+    assert "skip 'ove': license_review_required" in capsys.readouterr().out
     assert sess.calls[0][2]["license"] == "cc0,pdm,by,by-sa"  # server-side filter also asks for CC only
 
 

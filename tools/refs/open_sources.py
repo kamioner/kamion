@@ -271,8 +271,10 @@ def fetch_text_source(source, items, fn, http, outdir, per_item=8, max_total=150
         taken = 0
         for c in cands:
             key = rc.normalize_license(c.get("license"))
-            if key is None:
+            if key not in rc.LICENSES:
                 n_rej += 1
+                if key == rc.LICENSE_REVIEW_REQUIRED:
+                    log(f"[{source}] skip {c['id']!r}: {key}")
                 continue
             if taken >= per_item or n_new >= max_total:
                 break

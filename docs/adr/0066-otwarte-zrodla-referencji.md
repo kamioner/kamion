@@ -30,6 +30,9 @@ LoD2 (`Data/raw/gugik/lod2-2017-2061`) i pełne arkusze ortofotomapy (`gugik-ort
 - Pobierane są tylko CC0, domena publiczna (PDM), CC BY, CC BY-SA. NC, ND, "all rights reserved", nieznane i obiekty z
   ograniczeniami (Commons `Restrictions`) są odrzucane i liczone w raporcie, nigdy nie pobierane.
 - Klasa użycia zapisana w manifeście: `texture_ok` (CC0/PDM/CC BY), `reference_only_owner_decision_for_pixels` (CC BY-SA).
+- B-384: bramka rozpoznaje pełne oznaczenia oraz dokładne identyfikatory źródłowe. Niejednoznaczny lub niepełny
+  tekst (np. `CC BY pending review` lub `CC BY` bez wersji) ma status `license_review_required` w logu i blokuje
+  pobranie. Odczyt starszego manifestu cofa kwalifikację użycia, jeśli zapisany tekst nie potwierdza zapisanego klucza.
 - **Zasada**: referencje służą jako WZÓR (kadr, kolor, proporcje, rytm detalu). Piksele w teksturach tylko z CC0 / PDM /
   CC BY (z atrybucją w `docs/LICENSES.md`). CC BY-SA: pikseli nie wycinamy do tekstur bez osobnej decyzji właściciela
   (utwór zależny = share-alike, patrz ADR 0065). Dane miejskie bez deklarowanej licencji: tylko referencja do czasu
