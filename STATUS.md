@@ -2124,3 +2124,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pełny nav-runner 152/152. Porównano pięć przypadków CLI na identycznych SHA-256 grafu i wejść, obejrzano `przed.png` i `po.png` z odczytem JSON.
 - Następny krok po bramkach GIS. `git diff --check f6acd79f1` i publikacja dowodów w `artifacts/codex-b282-s25`.
+
+## codex-b282-s25 · przekazanie
+
+- Odbiór offline zaliczony. Cztery bramki GIS przeszły 77/77. Raport, JSON, logi i przeczytane plansze przed/po w `artifacts/codex-b282-s25`. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12. `git log --first-parent --oneline f6acd79f1..codex-b282-s25`, a po integracji `dotnet test -c Release tools/nav-runner/NavRunner.sln`.
