@@ -2300,3 +2300,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/audio/tests/test_el_verify.py` po dodaniu próby dwóch banków przed poprawką.
 - Krok 2. Próba dwóch syntetycznych banków odtwarza błąd. Bank wskazany przez `--root` daje −0,45 dBFS i exit 1 przy szczycie wejścia −20 dBFS. Dziennik wskazuje odczyty z obu katalogów.
 - Następny krok: `git diff -- tools/audio/el_verify.py` po związaniu pomiarów i widm z wybranym katalogiem.
+- Krok 3. Pomiary pętli silnika i efektów oraz render siatki widm używają tego samego katalogu co manifest i analiza barwy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests')`.
