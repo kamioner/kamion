@@ -74,7 +74,7 @@ def discover_apk_info(phone_dir: Path, apk_arg: str | None, repo: Path) -> dict:
     head = gate3_meta.head_sha(repo)
     if apk_arg:
         m = gate3_meta.apk_meta(apk_arg, repo, head)
-        return {"source": "--apk", "apks": [m], "git_sha": m["gitSha"], "warnings": list(m["warnings"])}
+        return {"source": "--apk", "apks": [m], "git_sha": m["gitSha"], "warnings": list(m["warnings"]), "conflicts": []}
     files, warnings = {}, []
     if phone_dir.exists():
         for rj in sorted(phone_dir.rglob("gate3-result*.json")):
@@ -86,17 +86,20 @@ def discover_apk_info(phone_dir: Path, apk_arg: str | None, repo: Path) -> dict:
             name = r.get("apkFile") or PureWindowsPath((r.get("apk") or {}).get("path", "") or "").name
             if not name:
                 continue
-            legacy = not r.get("apkFile")
-            files.setdefault(name, {"results": [], "legacy": legacy, "sha256": r.get("apkSha256") or (r.get("apk") or {}).get("sha256")})
-            files[name]["results"].append(rj.name)
-            if legacy:
-                files[name]["legacy"] = True
+            result_path = rj.relative_to(phone_dir).as_posix()
+            hashes = (r.get("apkSha256"), (r.get("apk") or {}).get("sha256"))
+            sha256 = next((h.strip().lower() for h in hashes
+                           if isinstance(h, str) and re.fullmatch(r"[a-fA-F0-9]{64}", h.strip())), None)
+            identity = files.setdefault(name, {}).setdefault(sha256, {"results": [], "legacy": False})
+            identity["results"].append(result_path)
+            if not r.get("apkFile"):
+                identity["legacy"] = True
             rs = r.get("gitSha")
             nsha = (gate3_meta.parse_apk_name(name) or {}).get("sha")
             if rs and nsha and not nsha.startswith(rs[:len(nsha)]) and not rs.startswith(nsha):
-                warnings.append(f"{rj.name}: result gitSha {rs[:10]} is not the APK's build sha {nsha} (HEAD at measurement time, not the build)")
-    apks = []
-    for name, v in files.items():
+                warnings.append(f"{result_path}: result gitSha {rs[:10]} is not the APK's build sha {nsha} (HEAD at measurement time, not the build)")
+    apks, conflicts = [], []
+    for name, identities in files.items():
         i = gate3_meta.parse_apk_name(name)
         w = []
         if i is None:
@@ -106,16 +109,26 @@ def discover_apk_info(phone_dir: Path, apk_arg: str | None, repo: Path) -> dict:
                 w.append(f"APK {name} is -dirty: not valid gate evidence")
             if head and not head.startswith(i["sha"]):
                 w.append(f"APK {name} was built from {i['sha']}, repo HEAD is {head[:10]}")
-        if v["legacy"]:
-            w.append(f"{name}: result has no apkFile (old format) - apk.path was the newest file in artifacts/apk then, not necessarily the installed one")
-        apks.append({"apkFile": name, "apkSha256": v["sha256"], "gitSha": (i or {}).get("sha"), "dirty": (i or {}).get("dirty"), "results": v["results"], "warnings": w})
         warnings += w
-    if len(apks) > 1:
-        warnings.append(f"phone frames come from {len(apks)} different APKs: {', '.join(a['apkFile'] for a in apks)}")
+        known_hashes = [sha256 for sha256 in identities if sha256 is not None]
+        if len(known_hashes) > 1:
+            conflicts.append({"apkFile": name, "sha256": known_hashes})
+        for sha256, identity in identities.items():
+            identity_warnings = list(w)
+            if identity["legacy"]:
+                legacy_warning = f"{name}: result has no apkFile (old format) - apk.path was the newest file in artifacts/apk then, not necessarily the installed one"
+                identity_warnings.append(legacy_warning)
+                if legacy_warning not in warnings:
+                    warnings.append(legacy_warning)
+            apks.append({"apkFile": name, "apkSha256": sha256, "gitSha": (i or {}).get("sha"), "dirty": (i or {}).get("dirty"),
+                         "results": identity["results"], "warnings": identity_warnings})
+    if len(files) > 1:
+        warnings.append(f"phone frames have {len(files)} different APK names: {', '.join(files)}")
     if not apks:
         warnings.append("no gate3-result*.json with APK info under the phone dir and no --apk: git sha of the phone frames unknown")
     shas = sorted({a["gitSha"] for a in apks if a["gitSha"]})
-    return {"source": "gate3-result*.json" if apks else None, "apks": apks, "git_sha": ",".join(shas) if shas else None, "warnings": warnings}
+    return {"source": "gate3-result*.json" if apks else None, "apks": apks, "git_sha": ",".join(shas) if shas else None,
+            "warnings": warnings, "conflicts": conflicts}
 
 
 def check_unique_frames(files: dict) -> dict:
@@ -548,6 +561,12 @@ def main():
     apk_info = discover_apk_info(phone_dir, a.apk, repo)
     for w in apk_info["warnings"]:
         print(f"WARNING: {w}", file=sys.stderr)
+    if apk_info["source"] == "gate3-result*.json":
+        checks["phone_apk_identity"] = {
+            "verdict": "FAIL" if apk_info["conflicts"] else "PASS",
+            "rule": "one known SHA-256 per APK file name in the phone results",
+            "conflicts": apk_info["conflicts"],
+        }
 
     verdicts = {k: v["verdict"] for k, v in checks.items()}
     overall = "PASS" if all(v == "PASS" for v in verdicts.values()) and checks else "FAIL"
@@ -573,8 +592,13 @@ def write_md(res: dict, audit: dict | None, out: Path):
         L.append(f"| {k} | **{v}** |")
     L += ["", f"Phone screencaps: {res['cameras'] - len(res['phone_screencaps_missing_for'])}/{res['cameras']} cameras have one in `{res['phone_dir']}`. "
           f"References embedded for {len(res['references_embedded'])} cameras (CC0/PD only). Sheets: `sheets/<camera>.png`.", ""]
-    L += [f"Phone APK(s): " + (", ".join(f"`{x['apkFile']}`" + (f" sha256 {x['apkSha256'][:12]}" if x.get('apkSha256') else "") for x in res.get("apk", [])) or "unknown")
-          + f". git_sha ({res.get('git_sha_source')}): `{res['git_sha']}`; editor renders: `{res.get('editor_git_sha')}`.", ""]
+    apks = res.get("apk", [])
+    L += ["Phone APK(s)" if apks else "Phone APK(s): unknown", ""]
+    for apk in apks:
+        sha256 = apk.get("apkSha256") or "unknown"
+        results = ", ".join(f"`{path}`" for path in apk.get("results", []))
+        L.append(f"- `{apk['apkFile']}`, SHA-256: `{sha256}`" + (f" — {results}" if results else ""))
+    L += ["", f"git_sha ({res.get('git_sha_source')}): `{res['git_sha']}`; editor renders: `{res.get('editor_git_sha')}`.", ""]
     L += [f"- WARNING: {w}" for w in res.get("warnings", [])] + [""]
     for k, c in res["checks"].items():
         L += [f"## {k}: {c['verdict']}", "", c.get("rule", ""), ""]
@@ -621,6 +645,10 @@ def write_md(res: dict, audit: dict | None, out: Path):
                 L.append(f"- render name collision for `{collision['key']}` ({paths})")
             for ids in c["camera_id_collisions"]:
                 L.append("- camera ID collision (" + ", ".join(f"`{camera}`" for camera in ids) + ")")
+        elif k == "phone_apk_identity":
+            for conflict in c["conflicts"]:
+                hashes = ", ".join(f"`{sha256}`" for sha256 in conflict["sha256"])
+                L.append(f"- conflicting SHA-256 for `{conflict['apkFile']}` ({hashes})")
         L.append("")
     (out / "gate3-evidence.md").write_text("\n".join(L), encoding="utf-8")
 

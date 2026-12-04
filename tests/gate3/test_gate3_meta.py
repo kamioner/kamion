@@ -158,3 +158,67 @@ def test_evidence_apk_info_none(tmp_path):
     ge = load("gate3_evidence")
     info = ge.discover_apk_info(tmp_path, None, tmp_path)
     assert info["git_sha"] is None and info["warnings"]
+
+
+@pytest.mark.parametrize("case", ["conflict", "same", "unknown-first", "unknown-last", "override"])
+def test_evidence_cli_reports_apk_identity(tmp_path, case):
+    import hashlib
+
+    from PIL import Image
+
+    name = "kamion-0.1.0-e3671b4309-high.apk"
+    first = "ab" * 32
+    second = "cd" * 32
+    phone = tmp_path / "phone"
+    a = {"apkFile": name, "apkSha256": first}
+    b = {"apkFile": name, "apkSha256": first.upper() if case == "same" else second}
+    legacy = {"apk": {"path": "C:\\archive\\" + name}}
+    if case == "unknown-first":
+        a, b = legacy, a
+    elif case == "unknown-last":
+        b = legacy
+    for folder, data, color in [("A", a, (120, 120, 120)), ("B", b, (145, 145, 145))]:
+        run = phone / folder
+        run.mkdir(parents=True)
+        (run / "gate3-result.json").write_text(json.dumps(data), encoding="utf-8")
+        Image.new("RGB", (4, 4), color).save(run / "route-a.png")
+
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "route-a"}]}', encoding="utf-8")
+    for lighting in ("clear", "overcast"):
+        render = tmp_path / "renders" / f"High-{lighting}"
+        render.mkdir(parents=True)
+        Image.new("RGB", (4, 4), "gray").save(render / "route-a.png")
+
+    paths = ["A/gate3-result.json", "B/gate3-result.json"]
+    expected = [(first, [paths[0]]), (second, [paths[1]])]
+    extra_args = []
+    if case == "same":
+        expected = [(first, paths)]
+    elif case == "unknown-first":
+        expected = [(None, [paths[0]]), (first, [paths[1]])]
+    elif case == "unknown-last":
+        expected = [(first, [paths[0]]), (None, [paths[1]])]
+    elif case == "override":
+        apk = make_apk(tmp_path, name)
+        extra_args = ["--apk", str(apk)]
+        expected = [(hashlib.sha256(apk.read_bytes()).hexdigest(), [])]
+
+    cli = subprocess.run(
+        [sys.executable, "-B", str(REPO / "scripts/gate3_evidence.py"), "--repo", str(tmp_path),
+         "--out", str(tmp_path), "--phone-dir", str(phone), "--region", "test",
+         "--tiers", "High", "--lightings", "clear,overcast", *extra_args],
+        capture_output=True, text=True, check=False,
+    )
+    assert cli.returncode == (1 if case == "conflict" else 0), cli.stderr
+    report = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    assert report["overall"] == ("FAIL" if case == "conflict" else "PASS")
+    assert report["checks"]["editor_renders_complete"]["rendered"] == 2
+    assert report["checks"]["unique_phone_frames"]["verdict"] == "PASS"
+    assert {apk["apkFile"] for apk in report["apk"]} == {name}
+    assert [(apk["apkSha256"], apk.get("results", [])) for apk in report["apk"]] == expected
+    markdown = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+    for sha256, results in expected:
+        line, = [line for line in markdown.splitlines() if line.startswith(f"- `{name}`, SHA-256: `{sha256 or 'unknown'}`")]
+        assert all(f"`{path}`" in line for path in results)

@@ -2677,3 +2677,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b434-s25 — tożsamość APK w dowodach G3
 - Sprawdzono zasady, ADR 0245/0246/0260, HANDOVER, raporty i kod. B-434 otwarte. Sonda B-434 z rundy 29 na bazie 264275c1e daje PASS, kod 0, jeden rekord APK i 2/2 renderów mimo dwóch SHA-256.
 - Następny krok: `rg -n 'discover_apk_info|write_md' scripts/gate3_evidence.py` i grupowanie przebiegów według nazwy oraz SHA-256.
+
+- Zmieniono raport G3. Znane SHA-256 grupują wyniki pod nazwą APK, względne ścieżki rozróżniają przebiegi, a brak hasha pozostaje jawny. Konflikt daje FAIL/1, zgodne i historyczne wejścia PASS/0. Testy G3: 86 zaliczonych, 6 pominiętych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -rs -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
