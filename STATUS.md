@@ -2304,3 +2304,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Eksporter podaje na stderr region, żądaną i zapisaną stację oraz zapas do końca trasy. Próba po zmianie: 490 → 400 m z ostrzeżeniem, 250 → 250 i 400 → 400 m bez ostrzeżeń. Katalog 81 regionów zgodny, `--check` exit 0.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Odbiór offline PASS: 249/249, cztery zestawy budżetowe zielone. Obejrzano PNG przed/po, zapisano WYNIKI.md i zweryfikowano kopię 8 plików dowodowych. Kafle do odświeżenia: 0. Unity High clear/overcast: UNVERIFIED.
+- Następny krok dla lidera po publikacji #12: `git diff 1586800e2..codex-b351-s25 -- scripts/export-region-catalog.py tests/gis/test_region_catalog_0267.py`
