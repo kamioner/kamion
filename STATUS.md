@@ -2249,3 +2249,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Analiza przecina okno po rozgrzewce z przedziałami obciążenia, zachowuje konserwatywny przedział wrappera dla starszych playerów i porównuje modele z filtrem i bez filtra. Kodowanie wyjścia podprocesu UTF-8. Próby analizy i wrappera 20/20.
 - Następny krok: dotnet test tools/nav-runner/NavRunner.sln -c Release
 
+
+- xUnit nav-runnera ma lokalną konfigurację JIT bez tieringu. Trzy pełne próby po zmianie po 187/187 bez ustawiania zmiennej środowiskowej. Wygenerowany Tests.runtimeconfig.json potwierdza ustawienie.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/physics/test_swept_path_gate3.py tests/physics/test_swept_snapshot.py
+
