@@ -2303,3 +2303,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wdrożono potwierdzenie sprzęgu w całym oknie ustalonym i zachowano limit siodła 5 mm na całym śladzie. Regresja 15/15.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline B-354 zakończony. Regresja 6/15 → 15/15, budżety GIS 77/77. PNG przed/po obejrzane, wejścia obu pomiarów zgodne według SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b354-s25`.
