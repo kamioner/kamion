@@ -1,4 +1,5 @@
-"""ADR 0333: pacing_attribution splits slow frames into clean / contended seconds."""
+"""ADR 0333: pacing_attribution splits slow frames into clean, contended and unsampled."""
+import json
 import sys
 from pathlib import Path
 
@@ -44,3 +45,38 @@ def test_frames_csv_shifted_by_window_start(tmp_path):
     (tmp_path / "frames.csv").write_text("frame,t_s,frame_ms\n1,1.0,50\n", encoding="utf-8")
     (tmp_path / "run.json").write_text('{"recording": {"windowStartRealtime_s": 12.5}}', encoding="utf-8")
     assert pa.read_frames(tmp_path) == [(13.5, 50.0)]
+
+
+def test_missing_other_cpu_is_explicit_in_pacing_report(tmp_path, capsys):
+    (tmp_path / "frametimes.csv").write_text(
+        "t_s,frame_ms\n" + "".join(f"{t},50\n" for t in (10.2, 11.2, 12.2, 13.2, 14.2, 15.2, 16.2, 20.2)),
+        encoding="utf-8",
+    )
+    sysload = tmp_path / "sysload.csv"
+    sysload.write_text(
+        "t_game_s,cpu_other_pct,cpu_game_pct,game_fg,gpu_pstate\n"
+        "10.5,0,20,1,P0\n"
+        "11.5,,20,1,P0\n"
+        "12.5,bad,20,1,P0\n"
+        "13.5,NaN,20,1,P0\n"
+        "14.5,Inf,20,1,P0\n"
+        "15.5,35,20,1,P0\n"
+        "16.5,,20,1,P8\n",
+        encoding="utf-8",
+    )
+
+    assert [sample.cpu_other for sample in pa.read_sysload(sysload, 0)] == [
+        0.0, None, None, None, None, 35.0, None,
+    ]
+    report_path = tmp_path / "pacing.json"
+    assert pa.main([str(tmp_path), "--offset-s", "0", "--json", str(report_path)]) == 0
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["slow"] == 8
+    assert report["slow_clean"] == 1
+    assert report["slow_contended"] == 2
+    assert report["slow_unsampled"] == 5
+    assert report["slow"] == report["slow_clean"] + report["slow_contended"] + report["slow_unsampled"]
+    assert report["clean_slow"] == [[10.2, 50.0, 0.0]]
+    assert report["reasons"] == {"other_cpu>=10%": 1, "gpu_P8": 1}
+    assert report["unsampled_reasons"] == {"cpu_other_unavailable": 4, "no_covering_sample": 1}
+    assert "unsampled reasons: cpu_other_unavailable=4, no_covering_sample=1" in capsys.readouterr().out

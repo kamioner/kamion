@@ -2182,3 +2182,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Partia 3: scalono codex-b249-s25. Następny krok: `git merge --no-ff codex-b250-s25`.
 
 - Partia 3: scalono codex-b250-s25. Następny krok: `git merge --no-ff codex-b252-s25`.
+
+- Partia 3: scalono codex-b252-s25. Następny krok: `pwsh -File artifacts/codex-post12-integ3-s25/testy.ps1`.
