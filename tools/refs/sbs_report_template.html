@@ -43,7 +43,29 @@ const v=p.last_recognition_review;card.append(el('p',v?`D51: ${v.result} — ${p
 if(v?.pose_warning)card.append(el('p','Do sprawdzenia poza: '+v.pose_warning));if(p.image){const a=el('a');a.href=p.image;const im=el('img');im.src=p.image;im.loading='lazy';im.width=960;im.alt='Zdjęcie po lewej i render po prawej: '+p.camera;a.append(im);card.append(a)}else card.append(el('p','Klasa C — wyłączona z oceny; brak arkusza diagnostycznego.','empty'));
 card.append(el('p',`Histogram L1: ${fmt(p.histogram_l1_distance)} · Kontrast RMS zdjęcie/render: ${fmt(p.photo?.rms_contrast_srgb)} / ${fmt(p.render?.rms_contrast_srgb)} · Asfalt luma zdjęcie/render: ${fmt(p.photo?.asphalt_luma_mean_srgb_estimate)} / ${fmt(p.render?.asphalt_luma_mean_srgb_estimate)}`,'muted'));
 const link=sourceLink(p.source_url);if(link)card.append(link);card.append(el('small',' '+(p.author||'')+' / '+(p.license||'')));$('pairs').append(card)}}
-for(const t of data.trends){const box=el('article');box.append(el('h3',`${t.from} → ${t.to} / ${t.state}`));if(!t.pairs)box.append(el('p','Brak porównywalnych, sprawdzonych próbek.','empty'));else box.append(el('p',`${t.pairs} zgodnych par. Mediana zmiany błędu: histogram ${fmt(t.median_changes.histogram_l1_change)}, asfalt ${fmt(t.median_changes.asphalt_luma_error_change)}, kontrast ${fmt(t.median_changes.contrast_error_change)}.`));box.append(el('p','Pominięcia: '+JSON.stringify(t.skipped),'muted'));$('trends').append(box)}if(!data.trends.length)$('trends').append(el('p','Trend wymaga co najmniej dwóch rund ze zgodnymi próbkami.','empty'));
+const trendMetrics=[
+    ['histogram_l1_change','Histogram L1'],
+    ['asphalt_luma_error_change','Luminancja asfaltu'],
+    ['contrast_error_change','Kontrast RMS']
+];
+for(const t of data.trends){
+    const box=el('article');
+    box.append(el('h3',`${t.from} → ${t.to} / ${t.state}`));
+    if(!t.pairs){
+        box.append(el('p','Brak porównywalnych, sprawdzonych próbek.','empty'));
+    }else{
+        box.append(el('p',`Zgodne pary: ${t.pairs}. Mediana zmiany błędu`));
+        const metrics=el('ul');
+        for(const [key,label] of trendMetrics){
+            const {used,missing}=t.metric_samples[key];
+            metrics.append(el('li',`${label}: ${fmt(t.median_changes[key])} · użyto ${used} z ${t.pairs} · brak wyniku dla ${missing}`));
+        }
+        box.append(metrics);
+    }
+    box.append(el('p','Pominięte pary: '+JSON.stringify(t.skipped),'muted'));
+    $('trends').append(box);
+}
+if(!data.trends.length)$('trends').append(el('p','Trend wymaga co najmniej dwóch rund ze zgodnymi próbkami.','empty'));
 $('generated').textContent='Raport lokalny, bez zasobów sieciowych. Wygenerowano '+date(data.generated_at_utc);$('run').onchange=chooseState;$('state').onchange=draw;$('rejected').onchange=draw;chooseState();
 </script></html>
 
