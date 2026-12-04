@@ -2375,3 +2375,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-backlog-r18-s25
 - Krok 1. Potwierdzono czystą gałąź na bazie 9294618e4. Przeczytano zasady, raport rundy 17 i wyznaczono zbiór porównawczy rund 10–17 oraz BACKLOG. Zakres obejmuje propozycje i próby offline.
 - Następny krok: rg -n '^def |^class ' scripts tools/refs tools/audio tools/perf tools/telemetry tools/ui -g '*.py'
+- Krok 2. Porównano kandydatów z raportami zadań, HANDOVER i ADR 0060, 0066, 0080, 0103, 0142, 0177, 0195, 0196, 0266, 0274, 0302, 0303, 0341. Przygotowano listę plików do prób na osobnych wejściach.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-backlog-r18-s25/proby.py')
