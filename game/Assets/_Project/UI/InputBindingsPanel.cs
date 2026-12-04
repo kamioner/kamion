@@ -217,9 +217,9 @@ namespace Game.UI
             var title = Label(panel, "Title", "KLAWIATURA I PAD", 38, TextAnchor.MiddleLeft, k_Text);
             TopBand(title.rectTransform, Pad, Pad + 460f, 14f, 60f);
             float segW = 210f;
-            var bk = TextButton(panel, "Klawiatura", () => { m_GamepadPage = false; BuildContent(); });
+            var bk = TextButton(panel, "Klawiatura", () => SelectPage(false));
             TopRight((RectTransform)bk.transform, Pad + segW + 12f, 18f, new Vector2(segW, 56f));
-            var bp = TextButton(panel, "Pad", () => { m_GamepadPage = true; BuildContent(); });
+            var bp = TextButton(panel, "Pad", () => SelectPage(true));
             TopRight((RectTransform)bp.transform, Pad, 18f, new Vector2(segW, 56f));
             bk.GetComponent<Image>().color = m_GamepadPage ? k_Button : k_ButtonOn;
             bp.GetComponent<Image>().color = m_GamepadPage ? k_ButtonOn : k_Button;
@@ -339,10 +339,19 @@ namespace Game.UI
             return string.IsNullOrEmpty(s) ? path : s;
         }
 
+        void SelectPage(bool gamepad)
+        {
+            if (m_GamepadPage == gamepad) return;
+            CancelRebind();
+            m_Status = "";
+            m_GamepadPage = gamepad;
+            BuildContent();
+        }
+
         void BeginRebind(InputAction action, int index)
         {
             CancelRebind();
-            m_Status = m_GamepadPage ? "Naciśnij przycisk pada. Anuluj klawiszem Backspace lub środkowym prawym przyciskiem pada." : "Naciśnij klawisz (Backspace = anuluj)…";
+            m_Status = DrivingActionCatalog.RebindPromptPl(m_GamepadPage);
             m_OpAction = action; m_OpIndex = index;
             m_Op = m_Actions.StartRebind(action, index, m_GamepadPage, changed =>
             {

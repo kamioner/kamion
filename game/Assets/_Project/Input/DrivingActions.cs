@@ -185,7 +185,7 @@ namespace Game.Controls
             {
                 op = action.PerformInteractiveRebinding(bindingIndex);
                 op.WithControlsExcluding("<Keyboard>/escape")
-                    .WithCancelingThrough(gamepad ? "<Gamepad>/start" : "<Keyboard>/backspace")
+                    .WithCancelingThrough(DrivingActionCatalog.RebindCancelPath(gamepad))
                     .WithTimeout(10f)
                     .OnMatchWaitForAnother(0.1f)
                     .WithControlsHavingToMatchPath(gamepad ? "<Gamepad>" : "<Keyboard>")

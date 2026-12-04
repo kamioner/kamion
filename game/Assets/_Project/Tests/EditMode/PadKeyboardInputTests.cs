@@ -22,6 +22,42 @@ namespace Game.Tests
         static float Kmh(float kmh) => kmh / 3.6f;
         static PadUserTuning Tuning(PadKeyboardFeel f) => PadUserTuning.From(f);
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void Rebind_CancelControlOfSelectedDeviceRestoresMap(bool gamepad)
+        {
+            InputDevice device = gamepad ? (InputDevice)InputSystem.AddDevice<Gamepad>() : InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                using var actions = new DrivingActions();
+                var set = gamepad ? actions.Gamepad : actions.Keyboard;
+                set.Map.Enable();
+                string path = set.Horn.bindings[0].effectivePath;
+                var outcomes = new List<bool>();
+                var op = actions.StartRebind(set.Horn, 0, gamepad, outcomes.Add);
+                try
+                {
+                    if (gamepad)
+                        InputSystem.QueueStateEvent(device, new GamepadState().WithButton(GamepadButton.Start));
+                    else
+                        InputSystem.QueueStateEvent(device, new KeyboardState(Key.Backspace));
+                    InputSystem.Update();
+
+                    CollectionAssert.AreEqual(new[] { false }, outcomes);
+                    Assert.IsTrue(set.Map.enabled);
+                    Assert.AreEqual(path, set.Horn.bindings[0].effectivePath);
+                }
+                finally
+                {
+                    if (op.started) op.Cancel();
+                }
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(device);
+            }
+        }
+
         // ---------------------------------------------------------------- dead zone + curve
 
         [Test]
