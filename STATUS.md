@@ -2119,3 +2119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wrapper rezerwuje pusty katalog przed startem i odrzuca jego ponowne użycie. Wywołania seryjne zachowują poprzednie próby i zapisują stdout poza katalogiem próby.
 - Wyniki offline. Regresje B-285 9/9, zestaw PC z testem wznowienia 102/102, bramki GIS 77/77. Następny krok. `git diff --check f6acd79f1` i odbiór plansz z logów przed publikacją WYNIKI.md.
+
+## codex-b285-s25 · przekazanie
+
+- Obejrzano PNG przed/po. WYNIKI.md zawiera dowody, propozycję statusu i procedurę kontroli na playerze #12. Kafle do odświeżenia: brak.
+- Następny krok dla lidera. `git log --first-parent --oneline f6acd79f1..codex-b285-s25` i próba na gotowym playerze według WYNIKI.md.
