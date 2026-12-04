@@ -2697,3 +2697,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-437–B-439, TOP-20, wierszem ODBIOR-12 i dowodami. Kopie i odsyłacze zweryfikowano. Odbiór artefaktów #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r30-s25/WYNIKI.md'`.
+
+### codex-b438-s25 — odtworzenie i testy regresji
+- Przegląd kodu, HANDOVER i raportów potwierdził lukę B-438. B-421 sprawdza tylko granice sekcji w kontenerze. Dodano próby CLI i spy odczytów dla pierwszego bufora.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.

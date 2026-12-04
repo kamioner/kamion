@@ -19,10 +19,16 @@ VALID_GLB = GLB_HEADER.pack(b"glTF", 2, GLB_HEADER.size + len(GLTF_JSON), len(GL
 BIN_CHUNK = struct.pack("<I4s", 4, b"BIN\x00") + b"\xff" * 4
 
 
-def glb_with_sections(sections):
-    payload = GLTF_JSON.ljust(56)
+def glb_with_sections(sections, payload=GLTF_JSON.ljust(56)):
+    payload += b" " * (-len(payload) % 4)
     size = GLB_HEADER.size + len(payload) + len(sections)
     return GLB_HEADER.pack(b"glTF", 2, size, len(payload), b"JSON") + payload + sections
+
+
+def glb_with_buffer(buffer, bin_size):
+    payload = json.dumps({"asset": {"version": "2.0"}, "buffers": [buffer]}).encode("utf-8")
+    sections = b"" if bin_size is None else struct.pack("<I4s", bin_size, b"BIN\x00") + bytes(bin_size)
+    return glb_with_sections(sections, payload)
 
 
 @pytest.fixture
@@ -67,6 +73,52 @@ def test_reads_later_headers_without_reading_section_contents(preflight):
 
     path.open.assert_called_once_with("rb", buffering=0)
     assert [call.args[0] for call in read.call_args_list] == [20, 56, 8, 8]
+
+
+@pytest.mark.parametrize("buffer,bin_size", [
+    pytest.param({"byteLength": 36}, 36, id="equal-lengths"),
+    pytest.param({"byteLength": 37}, 40, id="three-padding-bytes"),
+    pytest.param({"byteLength": 40, "uri": "external.bin"}, None, id="external-uri"),
+])
+def test_valid_buffer_in_reimport(preflight, tmp_path, capsys, buffer, bin_size):
+    (tmp_path / CHUNK).write_bytes(glb_with_buffer(buffer, bin_size))
+
+    assert preflight() == 0
+    assert not capsys.readouterr().err
+
+
+@pytest.mark.parametrize("byte_length,bin_size,diagnostics", [
+    pytest.param(40, 36, ("byteLength=40 B", "BIN=36 B"), id="bin-too-short"),
+    pytest.param(36, None, ("byteLength=36 B", "brak sekcji BIN"), id="missing-bin"),
+    pytest.param(36, 40, ("byteLength=36 B", "BIN=40 B"), id="excess-padding"),
+    pytest.param(True, 36, ("byteLength=True", "dodatniej liczby całkowitej"), id="boolean-length"),
+])
+def test_invalid_embedded_buffer_in_reimport(
+    preflight, tmp_path, capsys, byte_length, bin_size, diagnostics
+):
+    content = glb_with_buffer({"byteLength": byte_length}, bin_size)
+    (tmp_path / CHUNK).write_bytes(content)
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert CHUNK.as_posix() in result.err
+    assert all(diagnostic in result.err for diagnostic in diagnostics)
+    assert (tmp_path / CHUNK).read_bytes() == content
+
+
+def test_embedded_buffer_is_checked_without_reading_bin(preflight):
+    content = glb_with_buffer({"byteLength": 37}, 40)
+    stream = io.BytesIO(content)
+    read = Mock(wraps=stream.read)
+    stream.read = read
+    path = Mock()
+    path.open.return_value = stream
+
+    importlib.import_module("build12-scope").check_glb_header(path)
+
+    _, _, _, json_size, _ = GLB_HEADER.unpack_from(content)
+    assert [call.args[0] for call in read.call_args_list] == [20, json_size, 8]
 
 
 @pytest.mark.parametrize("path,content,diagnostic", [
