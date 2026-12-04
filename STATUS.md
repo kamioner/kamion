@@ -2499,3 +2499,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obie ścieżki audytu biorą większą z dwóch drugich różnic na szwie. Bezpośrednie testy szwu 8/8 w 5,82 s, w tym odwrócenie próbek i różne progi silnika i SFX.
 - Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` oraz porównanie dostępnych proceduralnych WAV przed i po.
+
+- Krok 4. Audio 262/262 w 104,22 s, GIS 77/77 w 75,30 s. Audyt 156 pętli z 209 WAV wykazał 0 przekroczeń progów przed i po. Obejrzano oba wykresy PNG. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git diff 5298c8eb3..codex-b413-s25 -- tools/audio`. Powtórzenie audytu i kontrola odsłuchowa są opisane w `artifacts/codex-b413-s25/WYNIKI.md`.
