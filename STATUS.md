@@ -2429,3 +2429,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby Python odtworzyły skróconą tablicę ograniczeń, fałszywy PASS macierzy obrazów G3 i nadpisanie kolumny RAM w odczycie CSV. Zapisano log i dwie plansze z archiwalnych PNG.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-backlog-r20-s25/proba-mux.ps1`, potem cztery bramki budżetowe GIS przez wgpy.cmd.
+
+- Krok 3. `-MuxOnly` na syntetycznych MKV/WAV zwrócił 0 z poprawnym znacznikiem i po jego usunięciu. Po usunięciu średni poziom spadł z −21,1 do −91,0 dB. Obejrzano obie plansze próby listy kamer.
+- Następny krok. Sprawdzić śledzone pliki tras i uzupełnić `artifacts/codex-backlog-r20-s25/WYNIKI.md` po zakończeniu pytest.
