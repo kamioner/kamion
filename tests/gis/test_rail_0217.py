@@ -152,6 +152,44 @@ def _ntris(buf, layer):
     return sum(len(q.T) for q in buf.parts if q.layer == layer)
 
 
+@pytest.mark.parametrize("reverse", [False, True])
+def test_tile_clip_keeps_each_linear_fragment_with_stable_id(reverse):
+    from roads.meshing import MeshBuf
+    from streetscape import rail as RL
+
+    tile = shapely.box(0, 0, 10, 10)
+    coords = [(-1, 2), (11, 2), (11, 7), (-1, 7)]
+    if reverse:
+        coords.reverse()
+    way = {"osm_way": 10, "part": 3, "coords": coords, "tags": {"railway": "rail"}}
+    touch = {"osm_way": 11, "coords": [(-1, 1), (0, 0), (1, -1)], "tags": {"railway": "rail"}}
+    crossing = {"osm_node": 1, "xy": [5, 7], "tags": {"railway": "level_crossing"}}
+    road = LineString([(5, 6), (5, 10)])
+    plan = RL.Plan({"ways": [way, touch], "nodes": [crossing]}, (0, 0), tile, road.buffer(1), [road])
+
+    ids = ["osm:way/10:3/clip/0", "osm:way/10:3/clip/1"]
+    assert [t.id for t in plan.tracks] == ids
+    assert [t.line.bounds for t in plan.tracks] == [(0, 2, 10, 2), (0, 7, 10, 7)]
+    assert [row["src"] for row in plan.report["tracks"]] == ids
+    assert [row["length_m"] for row in plan.report["tracks"]] == [10, 10]
+    assert [c["track"] for c in plan.crossings] == [1]
+    assert plan.crossings[0]["n_tracks"] == 1
+
+    buf = MeshBuf()
+    plan.build(buf, ground_at, road_z_at, log=lambda *args: None)
+    assert {q.src for q in buf.parts if q.layer == "rail_lod2"} == {f"rail:{tid}:ballast" for tid in ids}
+    assert _ntris(buf, "rail_crossing") > 0
+
+
+def test_tile_clip_discards_point_from_mixed_geometry_and_keeps_single_id():
+    from streetscape import rail as RL
+
+    coords = [(-1, 1), (0, 0), (1, -1), (11, -1), (11, 3), (-1, 3)]
+    way = {"osm_way": 10, "coords": coords, "tags": {"railway": "rail"}}
+    plan = RL.Plan({"ways": [way]}, (0, 0), shapely.box(0, 0, 10, 10))
+    assert [(t.id, t.line.geom_type, t.line.length) for t in plan.tracks] == [("osm:way/10:0", "LineString", 10)]
+
+
 def test_triangles_per_lod_match_formula():
     from streetscape import rail as RL
     p, buf = _plan(node=False)       # no OSM node: the road x rail intersection is still found (geometry)
