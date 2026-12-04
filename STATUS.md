@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-274 z rundy 13 nadal otwarte na bazie `f6acd79f1`. Raporty i HANDOVER odnotowują zgłoszenie. Runner pomija niedopasowane scenariusze w pętli, po czym zapisuje `ALL 0 SCENARIOS PASSED`.
 - Następny krok. `dotnet build tools/physics-runner/Runner -c Release` i `pwsh -NoProfile -File artifacts/codex-b274-s25/proba.ps1 -Stan przed`.
+
+## codex-b274-s25 · pomiar przed zmianą
+
+- Selektor bazowy wykonał 2 próby i 16 kontroli, wariant 1 próbę i 8 kontroli. Nieznane ID, nieznany wariant i pusty katalog zgłosiły `exit 0`, 0 prób i zapisały `summary.md`. Dowód: `artifacts/codex-b274-s25/przed.log`.
+- Następny krok po umieszczeniu walidacji przed zapisem. `dotnet build tools/physics-runner/Runner -c Release`.
