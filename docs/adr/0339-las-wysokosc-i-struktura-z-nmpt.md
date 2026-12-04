@@ -41,7 +41,8 @@ Pozycje i strumień losowy bez zmian (ADR 0173); zmiany tylko skrótem pozycji, 
   (współpanujące), 18 % 0,50–0,74 (opanowane; sosna, brzoza, olsza jako światłożądne zostają w klasie
   współpanującej). Najwyższe drzewa modelu sięgają zmierzonych wierzchołków, przestoje stoją tam, gdzie ma je pomiar.
 - **Luki:** brak korony ≥ 3 m w oknie → drzewo usunięte (zrąb, halizna, linia oddziałowa); luki ≥ 300 m² są
-  wycinane z poligonu drzewostanu — bez czaszy / ścian HLOD i bez maski dna lasu.
+  wycinane z poligonu drzewostanu — bez czaszy / ścian HLOD i bez maski dna lasu. B-258 stosuje próg
+  300 m² osobno do każdej części poligonowej po przecięciu z obrysem drzewostanu.
 - **Uprawy i młodniki** (górująca < 9 m): prototypy młode (`tree_pineyoung`, `tree_birchyoung`, świerk w formie z
   gałęziami do ziemi) na zmierzonej wysokości, nie przeskalowane drzewa dojrzałe (ADR 0187).
 - **Zwarcie:** pokrycie < 0,72 → drzewo zostaje z prawdopodobieństwem pokrycie / 0,72 (min. 0,25).

@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dwie nowe regresje odtwarzają błąd: pas 16 m² przechodzi próg 64 m², a po rozcięciu jednego obrysu wynik ma części 64, 32 i 32 m² oraz styki liniowe. Przed poprawką 2 niepowodzenia, 1 zaliczony test wyboru `-k gaps`.
 - Następny krok po wdrożeniu filtra. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_forest_chm_0339.py -k gaps`
+
+## codex-b258-s25 · filtr po przecięciu
+
+- `Chm.gaps` kwalifikuje każdy wielokąt osobno po przecięciu z obrysem, odrzuca styki liniowe i zachowuje szybki filtr górnego ograniczenia z pełnych komórek. Uzupełniono ADR 0339. Uruchomiono pakiet CHM i cztery zestawy budżetowe.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b258-s25/pomiar.py`

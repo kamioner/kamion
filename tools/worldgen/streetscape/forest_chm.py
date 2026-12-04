@@ -238,9 +238,11 @@ class Chm:
 
     def gaps(self, poly, min_h, min_area):
         """Openings of a stand: parts of `poly` (region-local shapely geometry) where no crown reaches min_h within
-        one cell either side, each at least min_area. Cell-aligned polygons, None when there is none."""
+        one cell either side. Each polygon after clipping to the stand must reach min_area."""
         import shapely
         from scipy import ndimage
+        if poly.is_empty:
+            return None
         x0, y0, x1, y1 = poly.bounds
         i0, i1 = int(np.floor((x0 - self.x0) / self.cell)), int(np.ceil((x1 - self.x0) / self.cell))
         j0, j1 = int(np.floor((self.y1 - y1) / self.cell)), int(np.ceil((self.y1 - y0) / self.cell))
@@ -251,7 +253,8 @@ class Chm:
         low = self.dom[j0:j1, i0:i1] < min_h
         if not low.any():
             return None
-        lab, n = ndimage.label(low)
+        lab, _ = ndimage.label(low)
+        # Full cells give an upper bound and let us skip building tiny candidates.
         need = int(np.ceil(min_area / (self.cell * self.cell)))
         boxes = []
         for k, sl in enumerate(ndimage.find_objects(lab), start=1):
@@ -264,8 +267,14 @@ class Chm:
                 boxes.append(shapely.box(e, n_ - self.cell, e + self.cell, n_))
         if not boxes:
             return None
-        g = shapely.intersection(shapely.union_all(boxes), poly)
-        return None if g.is_empty else g
+        clipped = shapely.intersection(shapely.union_all(boxes), poly)
+        parts = shapely.get_parts(clipped)
+        kept = [p for p in parts if p.geom_type == "Polygon" and not p.is_empty and p.area >= min_area]
+        if not kept:
+            return None
+        if len(kept) == len(parts):
+            return clipped
+        return kept[0] if len(kept) == 1 else shapely.MultiPolygon(kept)
 
 
 def load(region_id, origin, root=None):
