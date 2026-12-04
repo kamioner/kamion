@@ -2285,3 +2285,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odtworzono 20 kandydatów B-336–B-355 na danych syntetycznych. GIS, parser streamingu i PC Boot 85/85. Obejrzano cztery archiwalne klatki High na dwóch planszach clear/overcast.
 - Następny krok: Get-Content artifacts/codex-backlog-r16-s25/WYNIKI.md; git diff --check 8c49522bb..HEAD
 
+- Odbiór offline zakończony. Raport, 20 sond, skrypt testów audio, cztery logi i dwie obejrzane plansze High skopiowano do wspólnych artefaktów. Audio 197/197, GIS + parser streamingu + Boot 85/85. Wyniki Unity i playera #12 są UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 8c49522bb..codex-backlog-r16-s25
