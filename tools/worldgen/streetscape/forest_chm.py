@@ -122,19 +122,24 @@ def reduce_chm(dsm, ground_nodes):
     return blocks.max(axis=(1, 3)), cover, count
 
 
-def forest_mask(region_id, bbox, shape):
-    """Cells within MASK_BUFFER_M of a BDOT10k forest polygon (streetscape_sources.json) or of an authored
-    `tree_stand`; None when the region has no source file (then nothing is masked)."""
+def forest_mask(region_id, bbox, shape, origin, tree_stands):
+    """Rasterize the buffered union in EPSG:2180 at cell centres. Return None if neither source is available."""
     import shapely
     f = REPO / "Data" / "Regions" / region_id / "generated" / "streetscape_sources.json"
-    if not f.exists():
+    has_bdot_source = f.exists()
+    if not has_bdot_source and not tree_stands:
         return None
-    src = json.loads(f.read_text(encoding="utf-8"))
     polys = []
-    for ft in src["bdot10k"].get("OT_PTLZ_A", []):
-        co = ft["geometry"]["coordinates"]
-        for rings in (co if ft["geometry"]["type"] == "MultiPolygon" else [co]):
-            p = shapely.Polygon(rings[0], rings[1:])
+    if has_bdot_source:
+        src = json.loads(f.read_text(encoding="utf-8"))
+        for ft in src["bdot10k"].get("OT_PTLZ_A", []):
+            co = ft["geometry"]["coordinates"]
+            for rings in (co if ft["geometry"]["type"] == "MultiPolygon" else [co]):
+                p = shapely.Polygon(rings[0], rings[1:])
+                polys.append(p if p.is_valid else shapely.make_valid(p))
+    for stand in tree_stands:
+        for ring in stand["polygons_en"]:
+            p = shapely.Polygon(np.asarray(ring, float) + origin)
             polys.append(p if p.is_valid else shapely.make_valid(p))
     if not polys:
         return np.zeros(shape, bool)
@@ -151,13 +156,16 @@ def build(region_id, refetch=False, log=print, *, cache_only=False):
     import yaml
     from PIL import Image
     sys.path.insert(0, str(REPO / "tools" / "worldgen"))
+    from roads.pipeline import load_overrides
     from roads.profile import load_heightfield
     rdir = REPO / "Data" / "Regions" / region_id
     reg = yaml.safe_load((rdir / "region.yaml").read_text(encoding="utf-8"))
     bb = reg["bbox"]
     bbox = (float(bb["xmin"]), float(bb["ymin"]), float(bb["xmax"]), float(bb["ymax"]))
     tm = json.loads((rdir / "terrain.json").read_text(encoding="utf-8"))
-    hf = load_heightfield(tm, REPO, (float(reg["origin"]["x"]), float(reg["origin"]["y"])))
+    origin = (float(reg["origin"]["x"]), float(reg["origin"]["y"]))
+    hf = load_heightfield(tm, REPO, origin)
+    tree_stands = [o for o in load_overrides(region_id) if o.get("kind") == "tree_stand"]
     raw_dir = REPO / "Data" / "raw" / "gugik" / f"gugik-nmpt-wcs-{region_id}"
     cache = raw_dir / "dsm_1m.npz"
     if cache.exists() and not refetch:
@@ -178,7 +186,7 @@ def build(region_id, refetch=False, log=print, *, cache_only=False):
         raise ValueError(f"NMT nodes {hf.z.shape} do not frame the surface model {dsm.shape}")
     missing = float(np.mean(~np.isfinite(dsm)))
     top, cover, count = reduce_chm(dsm, hf.z)
-    mask = forest_mask(region_id, bbox, top.shape)
+    mask = forest_mask(region_id, bbox, top.shape, origin, tree_stands)
     if mask is not None:
         top = np.where(mask, top, 0.0)
         cover = np.where(mask, cover, 0.0)
@@ -190,6 +198,12 @@ def build(region_id, refetch=False, log=print, *, cache_only=False):
     inside = L[mask] * STEP_M if mask is not None and mask.any() else L.ravel() * STEP_M
     grown = inside[inside >= COVER_MIN_M]
     q = (lambda p: round(float(np.percentile(grown, p)), 1)) if len(grown) else (lambda p: None)
+    sources = []
+    if (rdir / "generated" / "streetscape_sources.json").exists():
+        sources.append("BDOT10k OT_PTLZ_A")
+    if tree_stands:
+        sources.append("authored tree_stand")
+    mask_sources = " and ".join(sources)
     doc = {
         "schema": SCHEMA, "adr": "0339", "region": region_id, "bbox": list(bbox), "crs": "EPSG:2180",
         "vertical": "height above the NMT of the tile, both PL-EVRF2007-NH",
@@ -197,7 +211,7 @@ def build(region_id, refetch=False, log=print, *, cache_only=False):
         "layout": "row 0 = north edge; cell (j, i) covers x = xmin + i * cell_m .., y = ymax - j * cell_m ..",
         "channels": {"R": "top of the crowns [step_m]", "G": "share of valid samples >= cover_min_m [1/255]",
                      "B": f"valid 1 m sample count [0..{SAMPLES_PER_CELL}], {MASKED_CELL} outside mask"},
-        "mask": f"BDOT10k OT_PTLZ_A + {MASK_BUFFER_M:.0f} m" if mask is not None else "none",
+        "mask": f"{mask_sources} + {MASK_BUFFER_M:.0f} m" if mask is not None else "none",
         "source": {"provider": "Główny Urząd Geodezji i Kartografii", "product": "NMPT (DSM) 0.5 m, WCS",
                    "service": WCS, "request_cell_m": FETCH_M, "fetched": fetched, "survey_date": "UNVERIFIED",
                    "reply_sha256": shas, "missing_share": round(missing, 5),

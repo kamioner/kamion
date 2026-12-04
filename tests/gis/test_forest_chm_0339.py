@@ -46,6 +46,37 @@ def _canopy(trees):
     return [t for t in trees if t["src"] == "bdot:F1:0"]
 
 
+def test_forest_mask_combines_bdot_and_local_tree_stands(tmp_path, monkeypatch):
+    monkeypatch.setattr(FCH, "REPO", tmp_path)
+    source = tmp_path / "Data" / "Regions" / "pilot" / "generated" / "streetscape_sources.json"
+    source.parent.mkdir(parents=True)
+    origin = (780000, 590000)
+    bbox = (780000, 590000, 780240, 590112)
+    shape = (28, 60)
+    bdot_ring = [[780044, 590044], [780064, 590044], [780064, 590064], [780044, 590064]]
+    stands = [{"polygons_en": [[[164, 44], [184, 44], [184, 64], [164, 64]],
+                               [[54, 44], [74, 44], [74, 64], [54, 64]]]}]
+    feature = {"geometry": {"type": "Polygon", "coordinates": [bdot_ring]}}
+    source.write_text(json.dumps({"bdot10k": {"OT_PTLZ_A": [feature]}}), encoding="utf-8")
+    combined = FCH.forest_mask("pilot", bbox, shape, origin, stands)
+    bdot_only = FCH.forest_mask("pilot", bbox, shape, origin, [])
+    source.write_text(json.dumps({"bdot10k": {"OT_PTLZ_A": []}}), encoding="utf-8")
+    authored_only = FCH.forest_mask("pilot", bbox, shape, origin, stands)
+    assert not FCH.forest_mask("pilot", bbox, shape, origin, []).any()
+    source.unlink()
+    assert FCH.forest_mask("pilot", bbox, shape, origin, []) is None
+    np.testing.assert_array_equal(FCH.forest_mask("pilot", bbox, shape, origin, stands), authored_only)
+    np.testing.assert_array_equal(combined, bdot_only | authored_only)
+    assert np.any(bdot_only & authored_only), "overlapping stands are covered once"
+    assert combined[14, 43] and not bdot_only[14, 43], "the remote local ring is translated using the origin"
+    assert combined[14, 53] and not combined[14, 57], "the buffer stops 40 m from the remote ring"
+    assert not combined[0, 0], "neutral ground outside both buffers stays excluded"
+    top, cover, count = FCH.reduce_chm(np.full((112, 240), 112.0), np.full((113, 241), 100.0))
+    assert np.all(count == FCH.SAMPLES_PER_CELL)
+    np.testing.assert_array_equal(np.where(combined, top, 0), combined * 12.0)
+    np.testing.assert_array_equal(np.where(combined, cover, 0), combined.astype(float))
+
+
 def test_no_model_no_change():
     """Opt-in by data: a tile without forest_chm.png is generated exactly as before."""
     a, _, ra = _place(None)

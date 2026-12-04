@@ -140,7 +140,7 @@ kopii `derived` worktree (r5) — do skopiowania albo przebudowy w main. Bez mod
   drzewostan): model koron jest tylko dla bbox kafla. Rozszerzenie: zgrubny CHM pierścienia (WCS 10 m + NMT WCS).
 - Tekstura ściany HLOD jest wypiekana z drzew reguły klasowej (korony sosny w obrazie są brązowawe, wierzch obrazu
   równy ± 9 %); ponowny wypiek z większą zmiennością wysokości i poprawionym kolorem igliwia — osobne zadanie.
-- `tree_stand` (ogrody działkowe) i drzewa poza `OT_PTLZ_A` nie korzystają z modelu (maska).
+- Pierwotna maska uwzględniała wyłącznie `OT_PTLZ_A`. Zakres rozszerzenia o `tree_stand` opisano niżej.
 - Data nalotu NMPT `UNVERIFIED`; zręby młodsze niż nalot będą w grze lasem (i odwrotnie).
 
 ---
@@ -279,3 +279,15 @@ sylweta lasu 5 → 6 / 10, skład gatunkowy 4 → 6 / 10; las jako całość nad
 - Okno 3 × 3 może dostarczyć wysokości korony przy częściowym pomiarze, jeśli punkt leży w komórce z co najmniej jedną ważną próbką. Pokrycie okna waży komórki liczbą ważnych próbek, z zachowaniem wkładu zer spoza maski w wygładzaniu skraju. Niski okap w niepełnym oknie nie uzasadnia wycięcia luki. Wyznaczenie luki wymaga pełnego okna i wysokości poniżej istniejącego progu. Próg powierzchni luki obowiązuje nadal.
 - Gdy próbka CHM jest nieużyteczna, okap zachowuje wygenerowany prototyp, wysokość i położenie, bez usuwania ani przerzedzania na podstawie CHM. Płaszcz zachowuje wysokość z reguł drzewostanu. Rozkład gatunków z BDOT i NMT oraz pierwszeństwo jawnych nadpisań obowiązują nadal. HLOD bierze wysokość od pobliskich instancji lub stosuje istniejącą wartość rezerwową, gdy w pobliżu nie ma drzew. Żebra wymagające zmierzonej linii pomijają nieużyteczny punkt. Kurtyny w pierścieniu stosują istniejącą wysokość z klasy BDOT, gdy żaden dostępny CHM nie oferuje użytecznej wysokości.
 - `forest-chm/1` zachowuje poprzednią interpretację geometrii i raportuje lokalną ważność jako `UNVERIFIED`. Użyj `forest_chm.py --cache-only --region <id>` z lokalnym NMPT, zgodnym NMT i maską źródłową. Pilotaż `dk65-04`, `dk65-05` ma zachowane metadane pochodzenia. Wyniki porównania rastrów są w raporcie B-256.
+
+## Dopisek — B-257 · obrysy autorskie w masce CHM
+
+Generator produktu rastrowego łączy obrysy `OT_PTLZ_A` z autorskimi `tree_stand` przed buforowaniem
+o 40 m. Do pierścieni `polygons_en` dodaje kotwicę XY z `region.yaml`, aby uzyskać EPSG:2180.
+Próbkowanie odbywa się w środkach komórek 4 m. Nakładanie obrysów daje wspólną maskę binarną.
+
+Jeśli pliku `streetscape_sources.json` brakuje, dostępne `tree_stand` samodzielnie wyznaczają maskę.
+Przy braku obu wejść obowiązuje dotychczasowy tryb bez maski. Pusta lista obrysów BDOT w obecnym
+pliku i brak `tree_stand` nadal dają maskę zerową. `forest_stand` opisuje parametry roślinności
+istniejącego obrysu BDOT. Rozmieszczenie bliskich drzew `tree_stand` nadal wynika z autorskich
+parametrów ADR 0187. Po przygotowaniu CHM linia koron i czasza HLOD mogą odczytać nowe próbki.

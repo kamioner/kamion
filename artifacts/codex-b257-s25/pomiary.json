@@ -1,0 +1,56 @@
+{
+  "baza": "18edbd96a",
+  "syntetyczne": {
+    "BDOT z obrysem": [
+      {
+        "komorki": 541,
+        "opis_maski": "BDOT10k OT_PTLZ_A + 40 m"
+      },
+      {
+        "komorki": 1082,
+        "opis_maski": "available BDOT10k OT_PTLZ_A and authored tree_stand + 40 m"
+      }
+    ],
+    "BDOT z pustą listą": [
+      {
+        "komorki": 0,
+        "opis_maski": "BDOT10k OT_PTLZ_A + 40 m"
+      },
+      {
+        "komorki": 541,
+        "opis_maski": "available BDOT10k OT_PTLZ_A and authored tree_stand + 40 m"
+      }
+    ],
+    "Bez pliku BDOT": [
+      {
+        "komorki": 1680,
+        "opis_maski": "none"
+      },
+      {
+        "komorki": 541,
+        "opis_maski": "available BDOT10k OT_PTLZ_A and authored tree_stand + 40 m"
+      }
+    ]
+  },
+  "bialystok-dojlidy": {
+    "sha256_streetscape_sources": "ced71cc551bec3242c73d9cf5a3c41c0fadabf60d0574c9a65c07e7c9d3a3bf9",
+    "komorki": [
+      114540,
+      140625
+    ],
+    "komorki_w_autorskich_obrysach_bez_bufora": {
+      "allotment-gardens-north-of-krywlany": [
+        187,
+        18133
+      ],
+      "wood-north-west-of-the-meadow": [
+        1531,
+        1670
+      ],
+      "wood-north-of-krywlany-skatepark": [
+        248,
+        732
+      ]
+    }
+  }
+}
