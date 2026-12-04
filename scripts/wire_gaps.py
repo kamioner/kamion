@@ -3,8 +3,9 @@
 Three renders of the same cameras (scripts/visual-qa.ps1 -Wires on|off|solid):
   expected path E = off - solid luminance > max(12, 0.2 * off)      (where a wire is in the frame)
   drawn wire    D = off - on luminance >= DRAWN_MIN levels (8-bit)  (what the player sees)
-Per connected run of E (8-connected after a 1 px dilation), ordered along its major axis: a step (column or row) of
-the run where E exists is covered when D has a pixel there; a gap = > 2 consecutive uncovered steps.
+Per 8-connected run of E, ordered along its major axis: a step (column or row) of the run where E exists is covered
+when D has a pixel of that run there; a gap = > 2 consecutive uncovered steps. Runs with fewer than 12 pixels
+are ignored. Touching traces (including crossings) share a run, so this measures projected continuity.
 Reports gaps per 100 px of wire, coverage and contrast (levels darker than the frame without wires). A second count
 (gaps_alpha) uses D = drawn darkening >= 10 % of the solid wire's darkening, i.e. the line is drawn with >= 10 % of
 full opacity: it separates rendering breaks from a continuous wire that is merely < 3 levels over a dark background;
@@ -38,10 +39,11 @@ def measure(on, off, solid):
 
 
 def _gaps(E, D, dark):
-    lab, n = ndi.label(ndi.binary_dilation(E, iterations=1), structure=np.ones((3, 3)))
+    # Keep the original mask topology: dilation lets a parallel wire cover a gap in its neighbour.
+    labels, _ = ndi.label(E, structure=np.ones((3, 3)))
     total_len, gaps, contrast = 0, 0, []
-    for k in range(1, n + 1):
-        ys, xs = np.nonzero((lab == k) & E)
+    for label, bounds in enumerate(ndi.find_objects(labels), start=1):
+        ys, xs = np.nonzero(labels[bounds] == label)
         if len(xs) < 12:
             continue
         horiz = (xs.max() - xs.min()) >= (ys.max() - ys.min())
@@ -50,7 +52,7 @@ def _gaps(E, D, dark):
         cov = np.zeros(m, bool)
         present = np.zeros(m, bool)
         present[a - a.min()] = True
-        cov[a[D[ys, xs]] - a.min()] = True
+        cov[a[D[bounds][ys, xs]] - a.min()] = True
         run = 0
         for c, p in zip(cov, present):
             if p and not c:
@@ -62,7 +64,7 @@ def _gaps(E, D, dark):
         if run > 2:
             gaps += 1
         total_len += int(present.sum())
-        contrast += list(dark[ys, xs])
+        contrast += list(dark[bounds][ys, xs])
     c = np.asarray(contrast) if contrast else np.zeros(1)
     return {"wire_px": total_len, "gaps_gt2px": gaps, "gaps_per_100px": round(100.0 * gaps / max(total_len, 1), 3),
             "coverage_pct": round(100.0 * float((c >= DRAWN_MIN).mean()), 1),
