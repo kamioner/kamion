@@ -2759,3 +2759,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b444-s25 — komplet par do pomiaru oznakowania
 - Sprawdzono HANDOVER, raport rundy 32, B-357, B-428 i ADR 0049. Na bazie 8e9877087 brak maski daje kod 0, obniża liczbę kamer z 2 do 1 i podnosi medianę Y′ z 2,5 do 3,0.
 - Następny krok po wdrożeniu opcji CLI: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
+
+- Wdrożono `--expect-cameras ID,ID`. Każdy katalog rozlicza wymagane pary, z diagnostyką na stderr i kodem 1 przy brakach. Testy narzędzia obejmują aliasy, brak plików, zbyt małą próbkę i zerowy asfalt.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
