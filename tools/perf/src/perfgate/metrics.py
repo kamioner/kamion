@@ -119,19 +119,23 @@ def pose_alternation_frac(values, thr: float) -> float:
     return alt / max(1, len(d) - 1)
 
 
-def campose_alternation(path, warmup_s: float = 25.0) -> dict:
+def campose_alternation(path, warmup_s: float = 25.0) -> dict[str, float | None]:
     """diag/campose.csv (ADR 0152) -> {kolumna: frac} dla kolumn z CAMPOSE_THRESHOLDS obecnych w pliku.
-    Warm-up liczony od pierwszej próbki (t_s - t0 >= warmup_s), jak w campose.py."""
+    Warm-up liczony od pierwszej próbki (t_s - t0 >= warmup_s), jak w campose.py.
+    Poniżej trzech próbek po warm-up wartość kolumny to None."""
     import csv
 
     with open(path, newline="", encoding="utf-8") as f:
-        rows = [{k: float(v) for k, v in r.items()} for r in csv.DictReader(f)]
-    if not rows:
-        return {}
-    t0 = rows[0]["t_s"]
-    rows = [r for r in rows if r["t_s"] - t0 >= warmup_s]
-    return {c: pose_alternation_frac([r[c] for r in rows], thr)
-            for c, thr in CAMPOSE_THRESHOLDS.items() if c in rows[0]}
+        reader = csv.DictReader(f)
+        columns = [c for c in CAMPOSE_THRESHOLDS if c in (reader.fieldnames or [])]
+        rows = [{k: float(v) for k, v in r.items()} for r in reader]
+    if rows:
+        t0 = rows[0]["t_s"]
+        rows = [r for r in rows if r["t_s"] - t0 >= warmup_s]
+    if len(rows) < 3:
+        return dict.fromkeys(columns)
+    return {c: pose_alternation_frac([r[c] for r in rows], CAMPOSE_THRESHOLDS[c])
+            for c in columns}
 
 
 def compute_frame_metrics(
