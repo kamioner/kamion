@@ -2621,3 +2621,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-428–B-430, TOP-20 rundy 27 i propozycją wiersza do ODBIOR-12. Potwierdzono sumy 11 kopii i istnienie celów 18 odsyłaczy. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r27-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b430-s25 — B-430
+- Sprawdzono zasady, raport rundy 27, HANDOVER oraz ADR 0068 i 0244. W bazie e1a425aa6 indeks kolumn nadal wskazuje ostatnie wystąpienie nazwy. Wcześniejsze B-406 i B-426 obejmują inne kryteria.
+- Następny krok: `rg -n 'def parse_frametimes_csv|def test_cli_unknown_column_exit_code' tools/perf`.
