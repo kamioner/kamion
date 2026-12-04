@@ -2768,3 +2768,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pełny odbiór parsera PC i czterech bramek GIS: 279/279 w 122,21 s, kod 0.
 - Następny krok po przygotowaniu skryptu dowodowego: `pwsh -NoProfile -File artifacts/codex-b443-s25/porownaj.ps1`.
+
+- Porównano 6 wywołań CLI na tych samych trzech śladach. Kontrola 3 kolekcje i kod 1 w obu wersjach. Cofnięcie na końcu daje 0 → 2, a cofnięcie w środku 1 → 2. Obejrzano obie plansze CLI oraz archiwalne High clear i overcast.
+- Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-b443-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b443-s25' -Recurse -Force`.
