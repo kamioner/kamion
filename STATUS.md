@@ -2409,3 +2409,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b400-s25
 - Krok 1. Raport rundy 19, HANDOVER, wcześniejszy odbiór ODbL i historia skryptu potwierdzają, że B-400 jest otwarte. Przejrzano ADR 0230, 0271, 0276 i 0356 oraz procedurę odbioru.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b400-s25/proba.py przed`.
+- Krok 2. Próba bazowa: pełny zapis 5 plików, awaria notices pozostawia 3, awaria zapisu szkicu 5 (szkic ucięty); oba ponowienia kończą się kodem 2.
+- Następny krok. Zapisać komplet w katalogu tymczasowym obok docelowego i zweryfikować ponowienie poleceniem `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b400-s25/proba.py po`.
