@@ -38,6 +38,10 @@ się między buildami, 1–3 % pikseli", +7,5 % triangles in `stretch-05-docks`)
 
 ## Consequences
 
+The wave preflight uses the same LF-normalised SHA-256 as `build_world` when it compares the anchor's
+`roads.graph.json` with `sources_sha256` (B-194). High and Low GLB checks still use the file size and SHA-256
+of the raw bytes. The wave signatures keep their separate byte-based contract.
+
 - One-time change of the look, only in features where the clearance test dropped a candidate: their later trees
   get new height / variant / yaw / lean, and the understorey and edge passes of such forest stands (positions drawn
   after the main pass) get new positions. Features untouched by roads / paving / buildings are bit-identical.

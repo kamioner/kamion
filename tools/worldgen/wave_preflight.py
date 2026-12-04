@@ -9,7 +9,7 @@ import yaml
 from . import fetch_osm, powiaty
 from .navgraph import build_route_graph as krtg
 from .roads import seam_taper
-from .sources import REPO_ROOT as ROOT, sha256_of
+from .sources import REPO_ROOT as ROOT, sha256_of, sha256_text_lf
 from .wave_inputs import regional_inputs, rows
 
 REGIONS = ROOT / "Data/Regions"
@@ -42,7 +42,7 @@ def anchor_files(tile, *, verify=False):
     if data["region"] != tile or len(data["points_en"]) < 2:
         raise ValueError(f"{tile}: niekompletna trasa kotwicy")
     manifest = read(require(region / "generated/world_manifest.json"))
-    if manifest["sources_sha256"].get("roads.graph.json") != sha256_of(graph):
+    if manifest["sources_sha256"].get("roads.graph.json") != sha256_text_lf(graph):
         raise ValueError(f"{tile}: GLB z innego grafu; zintegruj spójne dane kotwicy")
     if not manifest["chunks"]:
         raise ValueError(f"{tile}: pusty manifest GLB")

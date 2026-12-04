@@ -37,6 +37,7 @@ from roads.network import lane_w_of       # noqa: E402
 from roads import pipeline                # noqa: E402
 from roads import standards as S          # noqa: E402
 from roads import tunnels as TN           # noqa: E402
+from sources import sha256_text_lf         # noqa: E402
 from terrain_mesh import chunks as CH     # noqa: E402
 from terrain_mesh import conform as CF    # noqa: E402
 from terrain_mesh.gltf import GLB, GLTF_AXES, smooth_normals  # noqa: E402
@@ -1388,11 +1389,10 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     for k in ("roads.graph.json", "terrain.json", "overrides.yaml", "generated/osm_context.json",
               "overrides.ortho_lanes.json"):          # ADR 0301 (None = no file)
         p = pipeline.REGIONS / region_id / k
-        # ADR 0173: hash LF-normalised text, so a CRLF checkout (worktree) and an LF checkout (main) agree
-        srcs[k] = sha(p.read_bytes().replace(b"\r\n", b"\n")) if p.exists() else None
+        srcs[k] = sha256_text_lf(p) if p.exists() else None
     p = pipeline.REGIONS / region_id / "overrides.ortho_sidewalks.json"     # ADR 0349: key only where the file exists,
     if p.exists():                                                         # so the manifests of other tiles do not change
-        srcs["overrides.ortho_sidewalks.json"] = sha(p.read_bytes().replace(b"\r\n", b"\n"))
+        srcs["overrides.ortho_sidewalks.json"] = sha256_text_lf(p)
     tm = json.loads((pipeline.REGIONS / region_id / "terrain.json").read_text(encoding="utf-8"))
     srcs["heightmap.r16 (Data/raw)"] = tm["sha256_r16"]
     manifest = {
@@ -1445,7 +1445,7 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
                                  "sidewalk_paving": {**MATERIALS["sidewalk_paving"], "mixed_sidewalks": True},
                                  "curb_concrete": {**MATERIALS["curb_concrete"], "town_kerb": True, "set_tile": True}}
     if w.water is not None:
-        srcs["generated/water_sources.json"] = sha(WT.sources_path(region_id).read_bytes().replace(b"\r\n", b"\n"))
+        srcs["generated/water_sources.json"] = sha256_text_lf(WT.sources_path(region_id))
         manifest["nodes"]["water"] = ("water sheet (ADR 0210): flat surface at the measured water level; UV0 = local "
                                       "metres (E, N); COLOR_0 = (shore distance / 8 m, depth / 1.5 m, flow E, flow N "
                                       "as 0.5 + 0.5 x unit vector)")
@@ -1454,8 +1454,7 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
             manifest["nodes"]["banks"] = ("reed / tall-herb belt on the banks (ADR 0213): alpha-clip ribbons along the shore "
                                           "(material water_reeds, Kamion/World PlotKit, COLOR_0 = foliage normal); the "
                                           "Low GLB carries the banks_low variant (fewer rows, 4 m segments)")
-            srcs["water_banks.json"] = sha(
-                (pipeline.REGIONS / region_id / "water_banks.json").read_bytes().replace(b"\r\n", b"\n"))
+            srcs["water_banks.json"] = sha256_text_lf(pipeline.REGIONS / region_id / "water_banks.json")
         write_json(gen / "water_qa.json", {"schema": "truck-sim-pl/water-qa/1", "region": region_id,
                                            **w.water.report})
     if getattr(w, "verge_flora", False):     # ADR 0324
@@ -1476,7 +1475,7 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
 
     if w.rail is not None:
         manifest["materials"] = {**manifest["materials"], **RL.RAIL_MATERIALS}
-        srcs["generated/rail_sources.json"] = sha(RL.sources_path(region_id).read_bytes().replace(b"\r\n", b"\n"))
+        srcs["generated/rail_sources.json"] = sha256_text_lf(RL.sources_path(region_id))
         for k, what in (("rail_lod0", "ballast + sleepers + rails (5 m stations)"),
                         ("rail_lod1", "ballast + rails (10 m stations), sleepers painted in the rail_bed tile"),
                         ("rail_lod2", "flat bed band (20 m stations), sleepers and rails painted in the tile")):
