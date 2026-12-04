@@ -2800,3 +2800,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obie wersje CLI uruchomiono na tych samych obrazach z rundy 33. Osobne kolumny: 0,50 → 0,50. Te same kolumny: 0,25 → 0,50. W czterech wywołaniach 24 px, p99 20,0, vert_ratio 1,33 i kod 0. Obejrzano plansze porównawcze oraz archiwalne P11-094 High clear i overcast.
 - Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-b448-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b448-s25' -Recurse -Force`.
+
+- Opublikowano WYNIKI.md z wierszem BACKLOG-S21 / ODBIOR-12. Sprawdzono 13/13 kopii SHA-256 i 12/12 odsyłaczy. Świeże A/B #12 pozostaje UNVERIFIED. Unity, import i generacja świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b448-s25/WYNIKI.md'` i wykonać opisany odbiór High clear i overcast.
