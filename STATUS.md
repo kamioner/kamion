@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport sprawdza metadane per plansza i wyświetla przyczyny w wybranym stanie. Reeksport usuwa wcześniejszą kopię planszy, jeśli jej metadane są niekompletne. Test raportu i cztery zestawy budżetowe przeszły w pakiecie 173/173.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b238-s25/make-evidence.py` (skrypt dowodowy do utworzenia), potem porównanie obrazów HTML przed i po dla obu stanów High.
+
+## codex-b238-s25 · odbiór i przekazanie
+
+- High-clear i High-overcast offline. W obu stanach publikacja 3 → 1, jawne blokady 0 → 2. Obejrzano cztery PNG, Chrome 0 wyjątków. Po 42/42 rekordy spełniają kontrolę w migawkach repo, r1 i r3. Rzeczywiste kadry #12 UNVERIFIED, kafle do odświeżenia: brak.
+- Następny krok lidera po #12. `git show 705d8e700 -- tools/refs tests/gis/test_sbs_report.py docs/REFERENCES.md`, potem `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/refs/sbs_gate3.py report --runs artifacts/sbs-b238-12 --output artifacts/sbs-b238-12-report`.
