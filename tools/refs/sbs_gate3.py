@@ -46,6 +46,8 @@ def save_png(im,path):
 OVERRIDE_FIELDS = {'east_delta_m','north_delta_m','eye_height_m','absolute_u_m','heading_delta_deg',
     'horizontal_fov_deg','horizon_y_fraction','rectified_horizon_y_fraction','heading_source','pose_status',
     'note','masks','pose_confidence','pose_reason','photometric_use','photometric_reason','vanishing_lines','horizon_method'}
+MIN_HORIZONTAL_FOV_DEG = 1
+MAX_HORIZONTAL_FOV_DEG = 179
 
 
 def validate_override(camera_id, ov, *, commons=False):
@@ -59,6 +61,13 @@ def validate_override(camera_id, ov, *, commons=False):
                 'horizon_y_fraction','rectified_horizon_y_fraction'):
         if key in ov and (isinstance(ov[key],bool) or not isinstance(ov[key],(int,float)) or not math.isfinite(ov[key])):
             raise ValueError(f'invalid finite number for {key}: {camera_id}')
+    if 'horizontal_fov_deg' in ov:
+        horizontal = ov['horizontal_fov_deg']
+        if not MIN_HORIZONTAL_FOV_DEG < horizontal < MAX_HORIZONTAL_FOV_DEG:
+            raise ValueError(
+                f'{camera_id}: horizontal_fov_deg={horizontal} must be in '
+                f'({MIN_HORIZONTAL_FOV_DEG}, {MAX_HORIZONTAL_FOV_DEG}) degrees'
+            )
     if ov.get('eye_height_m',1.7 if commons else 2.2)<=0:
         raise ValueError(f'invalid eye height: {camera_id}')
     for key in ('horizon_y_fraction','rectified_horizon_y_fraction'):
@@ -68,7 +77,7 @@ def validate_override(camera_id, ov, *, commons=False):
 
 
 def vfov(horizontal, aspect):
-    if not (1 < horizontal < 179 and aspect > 0):
+    if not (MIN_HORIZONTAL_FOV_DEG < horizontal < MAX_HORIZONTAL_FOV_DEG and aspect > 0):
         raise ValueError('invalid FOV/aspect')
     return math.degrees(2 * math.atan(math.tan(math.radians(horizontal) / 2) / aspect))
 
