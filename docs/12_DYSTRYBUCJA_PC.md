@@ -11,6 +11,8 @@ jej w tym dokumencie; czego nie dało się potwierdzić u źródła — `UNVERIF
 3. Paczka: `uv run --no-project python scripts/package-windows.py artifacts/win/kamion-<ver>-<sha>-regions`
    → `artifacts/dist/kamion-<ver>-<sha>[-regions]-<dane>-win64.zip` + `.sha256` + `.json` (lista plików); `<dane>` = 12 hex
    skrótu zawartości `Kamion_Data` (ADR 0276). Albo jednym poleceniem: `build-windows.ps1 … -Package`.
+   Opcja `--compresslevel 0–9` ustawia poziom Deflate wszystkich wpisów ZIP (domyślnie 6). Wartości spoza zakresu
+   kończą się kodem 2 przed utworzeniem paczki, również z `--dry-run`.
 4. Pierwszy kanał: **itch.io** (0 zł z góry, udział platformy wybierany przez twórcę, strona może być ukryta/z kluczami).
 5. Steam później (100 USD za aplikację, 21 dni od opłaty, strona „coming soon” ≥ 2 tygodnie, weryfikacja tożsamości i podatków).
 6. Bez podpisu kodu na start (SmartScreen ostrzeże — opisane w README paczki); podpis dopiero przy decyzji o kosztach.

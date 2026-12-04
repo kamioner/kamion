@@ -2247,3 +2247,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git merge --no-ff --no-commit codex-b308-s25
 - B-308: Duplikaty etykiet są odrzucane przed odczytem WAV. Poprawne okna przechodzą wspólną walidację ramek.
 - Następny krok: git merge --no-ff --no-commit codex-b310-s25
+- B-310: Deflate 0–9 jest walidowany przed planem i ustawiany we wszystkich wpisach ZIP. Zachowano ochronę ścieżki, kontrolę spójności plików i zapis przez katalog tymczasowy.
+- Następny krok: dotnet test tools/physics-runner -c Release; dotnet test tools/nav-runner -c Release
