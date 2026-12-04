@@ -252,6 +252,43 @@ def test_memory_csv_missing_counters_or_valid_zero(tmp_path, contents, peak, rej
     assert result["rejected_working_set_samples"] == rejected
 
 
+@pytest.mark.parametrize("limit, expected_code", [("6144", 1), ("7000", 0), (None, 0)])
+def test_memory_limit_on_valid_samples(timely_log, tmp_path, capsys, limit, expected_code):
+    memory = tmp_path / "memory.csv"
+    memory.write_text("t_s,working_set_mb\n0,3000\n1,6500\n", encoding="utf-8")
+    args = ["--log", str(timely_log), "--memory", str(memory), "--gate", "--json"]
+    if limit is not None:
+        args.extend(["--memory-limit-mb", limit])
+
+    assert sr.main(args) == expected_code
+    result = json.loads(capsys.readouterr().out)
+    assert result["memory"]["peak_working_set_mb"] == 6500
+    assert result["gate_failures"] == (["peak working set 6500 MB > 6144 MB"] if expected_code else [])
+
+
+@pytest.mark.parametrize("limit_args", [
+    ("--memory-limit-mb", "nan"),
+    ("--memory-limit-mb", "inf"),
+    ("--memory-limit-mb=-inf",),
+    ("--memory-limit-mb", "-inf"),
+    ("--memory-limit-mb", "1e999"),
+])
+def test_non_finite_memory_limit_is_invalid(timely_log, tmp_path, capsys, limit_args):
+    memory = tmp_path / "memory.csv"
+    memory.write_text("t_s,working_set_mb\n0,3000\n1,6500\n", encoding="utf-8")
+    args = ["--log", str(timely_log), "--memory", str(memory), "--gate", "--json", *limit_args]
+
+    with pytest.raises(SystemExit) as error:
+        sr.main(args)
+    assert error.value.code == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    diagnostic = captured.err.splitlines()[-1]
+    assert "error:" in diagnostic and "--memory-limit-mb" in diagnostic
+    if limit_args != ("--memory-limit-mb", "-inf"):
+        assert "must be finite" in diagnostic
+
+
 @pytest.mark.parametrize(("rows", "valid", "rejected", "exit_code"), [
     ("1,16\n2,NaN\n3,invalid\n4,-1\n", 1, 3, 0),
     ("1,NaN\n2,invalid\n3,-1\n", 0, 3, 1),

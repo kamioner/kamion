@@ -216,6 +216,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if not math.isfinite(a.threshold_ms):
         ap.error('--threshold-ms must be finite')
+    if a.memory_limit_mb is not None and not math.isfinite(a.memory_limit_mb):
+        ap.error('--memory-limit-mb must be finite')
     log_text = a.log.read_text(encoding="utf-8", errors="replace")
     try:
         log = parse_log(log_text, a.session)
