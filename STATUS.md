@@ -2463,3 +2463,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest 84/84 w 57,97 s. Obejrzano archiwalne plansze High clear i overcast. Opublikowano WYNIKI.md z B-407–B-410, sprawdzono 11 sum SHA-256 i 22 odsyłacze. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline e7314689c..codex-backlog-r21-s25`, potem wprowadzenie propozycji i odbiór według WYNIKI.md.
+
+## codex-b408-s25
+
+- Krok 1. Sprawdzono gałąź, zasady, raport rundy 21, ADR 0341 i HANDOVER. B-408 pozostaje otwarte: `tracked()` używa tekstowego `git ls-files` i `strip()`.
+- Następny krok. Dodać regresję i odtworzyć usterkę przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8=0 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py`.
