@@ -2371,3 +2371,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-362: maksimum naczepy i tyłu ciągnika liczone po filtrze kontaktu i Fz. Selekcja według `coupled`, a dla starszych CSV według nagłówka kół. Dodano dziewięć regresji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-m', 'pytest', '-q', 'tools/audio/tests', 'tests/audio')`.
+
+- B-362: odbiór offline PASS. Audio 236/236, bramki GIS 77/77. Sześć par CSV, w tym 1,00 → 0,00 przy prostej naczepie. Obejrzano oba PNG i sprawdzono kopie dowodów w artifacts/codex-b362-s25.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b362-s25`. Kontrola runtime opisana w WYNIKI.md. Kafle do odświeżenia: brak.
