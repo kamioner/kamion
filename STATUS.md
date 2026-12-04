@@ -2791,3 +2791,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b446-s25 — ważność limitu pamięci streamingu
 - HANDOVER, raport rundy 33 i historia `scripts/stream-report.py` wskazują otwarte B-446. Przeczytano ADR 0273 i odbiór B-340. CLI przyjmuje limit przez `type=float` bez sprawdzania skończoności.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py -k memory_limit`.
+
+- Regresja przed poprawką: 4 FAIL, 4 PASS. `nan`, `inf`, `-inf` po znaku `=` i `1e999` przechodzą parser. Osobny token `-inf` już daje kod 2 w argparse z nazwą flagi.
+- Następny krok po walidacji argumentu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py -k memory_limit`.
