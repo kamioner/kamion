@@ -2673,3 +2673,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-434–B-436, TOP-20 oraz wierszem ODBIOR-12. Zweryfikowano SHA-256 40 kopii dowodów i cele 19 odsyłaczy. Odbiór świeżych kadrów i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r29-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b434-s25 — tożsamość APK w dowodach G3
+- Sprawdzono zasady, ADR 0245/0246/0260, HANDOVER, raporty i kod. B-434 otwarte. Sonda B-434 z rundy 29 na bazie 264275c1e daje PASS, kod 0, jeden rekord APK i 2/2 renderów mimo dwóch SHA-256.
+- Następny krok: `rg -n 'discover_apk_info|write_md' scripts/gate3_evidence.py` i grupowanie przebiegów według nazwy oraz SHA-256.
+
+- Zmieniono raport G3. Znane SHA-256 grupują wyniki pod nazwą APK, względne ścieżki rozróżniają przebiegi, a brak hasha pozostaje jawny. Konflikt daje FAIL/1, zgodne i historyczne wejścia PASS/0. Testy G3: 86 zaliczonych, 6 pominiętych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -rs -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony. Cztery bramki GIS: 77 zaliczonych. G3: 86 zaliczonych, 6 pominiętych przez warunek POSIX. Obejrzano PNG przed/po i archiwalne High clear/overcast. Arkusze CLI przed/po mają identyczny SHA-256.
+- Opublikowano WYNIKI.md z wierszem ODBIOR-12. Wystąpienie konfliktu w archiwum #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b434-s25/WYNIKI.md'`.
