@@ -2184,3 +2184,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Analiza zachowuje okna zakłóceń z pliku i nowy dobór próbek, diagnostykę rangi oraz bootstrap modelu.
 - Następny krok: git merge --no-ff --no-commit codex-b290-s25.
+
+## codex-tools-merge-s25 · codex-b290-s25
+
+- Inwentaryzacja siatek FBX w ciągniku i naczepie zachowuje dokładną kontrolę przecięć UV z B-291.
+- Następny krok: dotnet test tools/physics-runner -c Release.

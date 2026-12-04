@@ -1,0 +1,28 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+Blender 4.2.16 LTS (hash 39502cae951c built 2025-11-18 01:34:37)
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+CHECK LOD0: MI_Trl_Metal wheel texels 22933 (@1024), shared with other objects 0
+CHECK LOD0: wheel Metal texels red in High T_Trl_Metal_C: 0 / 22933
+CHECK LOD0: wheel Metal texels red in Low T_Trl_Metal_C: 0 / 22933
+CHECK LOD0: wheel Metal texels red in Medium T_Trl_Metal_C: 0 / 22933
+CHECK LOD0: MI_Trl_Trim wheel texels 14490 (@1024), shared with other objects 0
+CHECK LOD0: 88985 tris (budget 90000), 17 meshes outside collision
+CHECK LOD1: MI_Trl_Metal wheel texels 23034 (@1024), shared with other objects 0
+CHECK LOD1: MI_Trl_Trim wheel texels 14370 (@1024), shared with other objects 0
+CHECK LOD1: 24498 tris (budget 25000), 16 meshes outside collision
+CHECK WHEEL_1L_LOD2: open disc holes 10/10, bridges 10/10
+CHECK WHEEL_1R_LOD2: open disc holes 10/10, bridges 10/10
+CHECK WHEEL_2L_LOD2: open disc holes 10/10, bridges 10/10
+CHECK WHEEL_2R_LOD2: open disc holes 10/10, bridges 10/10
+CHECK WHEEL_3L_LOD2: open disc holes 10/10, bridges 10/10
+CHECK WHEEL_3R_LOD2: open disc holes 10/10, bridges 10/10
+CHECK LOD2: MI_Trl_Metal wheel texels 19740 (@1024), shared with other objects 0
+CHECK LOD2: MI_Trl_Trim wheel texels 14338 (@1024), shared with other objects 0
+CHECK LOD2: 7909 tris (budget 8000), 16 meshes outside collision
+CHECK documented mismatch: tyre radius: mesh free / physics effective: art 0.536 / physics 0.515
+ERROR LOD0: mesh COL_B290_EXTRA not declared in manifest (1 tris)
+ERROR LOD0: total 88985 != manifest 88984
+TRAILER EXPORT CHECK: FAIL (2)
+exit=1
