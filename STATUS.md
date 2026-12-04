@@ -2108,3 +2108,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b276-s25
 - Krok 1. Przeczytano zasady, raport rundy 13 i ADR 0004. W raportach i HANDOVER brak wdrożenia B-276. `Scenario.LoadAll` nadal zwraca kolidujące ID, z których CLI tworzy nazwy plików CSV.
 - Następny krok — `dotnet build tools/physics-runner/Runner -c Release`, następnie próby CLI na syntetycznych scenariuszach w katalogu dowodów.
+
+- Krok 2. Próby bazowe na syntetycznych scenariuszach potwierdziły 2 przebiegi, 1 CSV i exit 0 w każdym z czterech przypadków kolizji. Kontrola dała 3 przebiegi i 3 CSV.
+- Następny krok — wdrożyć sprawdzanie ID w `Scenario.LoadAll`, następnie `dotnet build tools/physics-runner/Runner -c Release`.
