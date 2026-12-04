@@ -2510,3 +2510,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Blender 4.2.16 potwierdził PASS przy 0 badanych wierzchołków wobec 24 600 w kontrolnym LOD1. SBS z filtrem i wymaganiem kompletu zwraca 0 przy 1/2 par, bez filtra zwraca 1. Brak lub urwany JSON metadanych jednej próby D83 blokuje oba podsumowania mimo 3 poprawnych prób.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem obejrzeć trzy PNG i zapisać WYNIKI.md.
+
+- Krok 3. GIS 77/77 w 60,62 s i testy SBS/D83 14/14 w 3,53 s. Obejrzano trzy PNG, w tym archiwalne High clear i overcast. WYNIKI.md z B-414–B-416 oraz dowody w obu katalogach artifacts. Sprawdzono 13 zgodności SHA-256 i 23 odsyłacze. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline b937f7cf2..codex-backlog-r23-s25`, potem zlecenie trzech zadań i odbiór według WYNIKI.md.
