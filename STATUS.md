@@ -2440,3 +2440,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 20, wcześniejsze raporty, HANDOVER i ADR 0010/0051/0245/0246. W bazie `6a8ea3ecd` agregator nadal zalicza sumę kluczy PNG i nadpisuje nazwy po normalizacji.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b404-s25/proba-g3.py before`.
+
+- Krok 2. Próba CLI na archiwalnych PNG: komplet 0, podmiana przy 2 PNG również 0, komplet z nadmiarem 1, kolizja nazw 0. Zapisano log i plansze bazowe.
+- Następny krok. Sprawdzić wymagane klucze w `scripts/gate3_evidence.py`, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b404-s25/proba-g3.py after`.
