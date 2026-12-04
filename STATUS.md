@@ -2605,3 +2605,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano regresję CLI opartą na porównaniu bajtów miniatury i planszy z przebiegiem w pustym katalogu. Test odtworzył błąd na zmianie `--render-dir` (1 FAIL).
 - Następny krok: `rg -n 'def sheets|if not q.exists' scripts/map-audit-sheets.py`, potem przebudować miniatury bez odczytu poprzednich JPEG-ów.
+
+- `sheets` koduje miniatury z bieżących PNG, zapisuje je do `renders_960` i składa plansze z tych samych bajtów JPEG. Zachowano oba ustawienia jakości JPEG i dotychczasowe nazwy plików. Testy map-audit: 6 PASS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a następnie porównanie plansz i próby `montage` oraz `ortho`.

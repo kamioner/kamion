@@ -14,6 +14,7 @@ import argparse
 import csv
 import json
 import math
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -59,17 +60,22 @@ def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800):
     out = AUD / "sheets"; out.mkdir(parents=True, exist_ok=True)
     small = AUD / "renders_960"; small.mkdir(parents=True, exist_ok=True)
     files = sorted(p for p in render_dir.glob(f"{prefix}*.png") if not p.name.endswith("_mask.png"))
-    for p in files:
-        q = small / (p.stem + ".jpg")
-        if not q.exists():
-            im = Image.open(p).convert("RGB"); im.thumbnail((960, 960)); im.save(q, quality=88)
     per = cols * rows
     made = []
     for k in range(0, len(files), per):
         chunk = files[k:k + per]
         ims = []
         for p in chunk:
-            im = Image.open(small / (p.stem + ".jpg")); im = im.resize((tw, round(im.height * tw / im.width)))
+            with Image.open(p) as source:
+                thumbnail = source.convert("RGB")
+            thumbnail.thumbnail((960, 960))
+            # Use this run's JPEG for the sheet and export it for standalone review.
+            with BytesIO() as jpeg:
+                thumbnail.save(jpeg, format="JPEG", quality=88)
+                (small / f"{p.stem}.jpg").write_bytes(jpeg.getbuffer())
+                jpeg.seek(0)
+                with Image.open(jpeg) as frame:
+                    im = frame.resize((tw, round(frame.height * tw / frame.width)))
             ims.append(label(im, p.stem))
         th = ims[0].height
         sheet = Image.new("RGB", (cols * tw + (cols - 1) * 4, rows * th + (rows - 1) * 4), (40, 40, 40))
