@@ -4,6 +4,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -97,6 +98,10 @@ def test_fresh_run_and_reuse(measure, tmp_path, precreated):
     meta = json.loads((out / "pc-metrics-meta.json").read_bytes())
     assert meta["arguments"][:2] == ["-metrics", str(out)]
     assert meta["exeSha256"] == hashlib.sha256(exe.read_bytes()).hexdigest()
+    launch = datetime.fromisoformat(meta["playerLaunchUtc"])
+    exit_observed = datetime.fromisoformat(meta["playerExitObservedUtc"])
+    assert launch.tzinfo == exit_observed.tzinfo == timezone.utc
+    assert launch <= exit_observed
     before = snapshot(out)
     reused = run(out)
     assert snapshot(out) == before

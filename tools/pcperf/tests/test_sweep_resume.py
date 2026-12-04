@@ -73,3 +73,37 @@ def test_sweep_resume_plan_checks_report_build_and_launch(tmp_path):
     assert len(list((tmp_path / "runs").iterdir())) == len(points)
     assert not (tmp_path / "previous-attempts").exists()
     assert not (tmp_path / "run.status").exists()
+
+    driver = tmp_path / "run-offline.ps1"
+    driver.write_text(r"""
+param($Sweep, $Exe, $OutDir)
+function Get-CimInstance { }
+function Get-Process { }
+function Start-Sleep { }
+function pwsh {
+    $target = $args[[Array]::IndexOf($args, '-OutDir') + 1]
+    if (Test-Path -LiteralPath $target) { throw "measurement target occupied: $target" }
+    [IO.Directory]::CreateDirectory($target) | Out-Null
+    Set-Content -LiteralPath (Join-Path $target 'run.json') -Value 'offline wrapper called'
+    $global:LASTEXITCODE = 0
+}
+& $Sweep -Exe $Exe -OutDir $OutDir
+""", encoding="utf-8")
+    result = subprocess.run(
+        [PWSH, "-NoProfile", "-File", str(driver), str(SWEEP), str(exe), str(tmp_path)],
+        capture_output=True, encoding="utf-8", timeout=30,
+    )
+    assert result.returncode == 0 and not result.stderr, result.stderr
+    archived = list((tmp_path / "previous-attempts").iterdir())
+    assert len(archived) == 9
+    for point, (_, _, variant) in points.items():
+        name = f"{point}__min-Low-30"
+        active = tmp_path / "runs" / name / "run.json"
+        previous = [folder for folder in archived if folder.name.startswith(f"{name}-")]
+        if variant in ("valid", "over_budget"):
+            assert active.read_text(encoding="utf-8") == "{}"
+            assert not previous
+        else:
+            assert active.read_text(encoding="utf-8").strip() == "offline wrapper called"
+            assert len(previous) == 1
+            assert (previous[0] / "run.json").read_text(encoding="utf-8") == "{}"

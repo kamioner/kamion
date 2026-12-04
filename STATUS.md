@@ -2257,3 +2257,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Próg G3-A odnosi się do tolerancji 0,15 m i toru szerokiego. Dwie zweryfikowane migawki B-150: 13/14 → 14/14 każda przy −0,45 m środkiem pasa i +0,50 m szeroko. Historyczny limit −1,60 m zachowany.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/pcperf/tests tests/dist tests/blender tools/perf/tests tests/refs tests/scripts/test_doctor_offline.py
 
+
+- Regresja wznowienia wykonuje faktyczne archiwizacje z atrapą wrappera (9 katalogów, 2 zachowane pomiary). Wrapper potwierdza uporządkowane znaczniki UTC. Próby ukierunkowane 21/21, GIS 77/77.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/physics/test_swept_path_gate3.py
+
