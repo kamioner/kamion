@@ -259,6 +259,39 @@ def test_scene_check_d86_low_tile_needs_high_tile(tmp_path):
     assert cbs.check("d67-full", proj, cat, rd, False, False, with_high=False)["failures"] == []   # -WorldLow build
 
 
+@pytest.mark.parametrize(
+    ("absent", "flags", "planned", "exit_code", "reason"),
+    [
+        (None, ["--require-tiles"], (0, 1, 2, 3), 0, None),
+        (2, ["--require-tiles"], (0, 1), 1, "full High scene is missing"),
+        (3, ["--require-tiles"], (0, 1, 2), 1, "High tile scene missing on disk"),
+        (2, ["--require-tiles", "--no-high"], (0, 1), 0, None),
+        (1, [], (0, 2, 3), 0, None),
+    ],
+    ids=["complete", "orphan-high-tile", "missing-high-tile", "low-only-build", "missing-optional-low-tile"],
+)
+def test_scene_check_d86_uses_build_plan(tmp_path, capsys, absent, flags, planned, exit_code, reason):
+    region = "dk65-03"
+    scenes = [f"{W}{region}/World_{region}{suffix}.unity" for suffix in ("", "_Tile", "_High", "_High_Tile")]
+    proj = fake_project(tmp_path / "game", [s for index, s in enumerate(scenes) if index != absent])
+    cat = fake_catalog(tmp_path, [region], [region])
+    rd = fake_regions_dir(tmp_path, [region])
+
+    assert cbs.main(["--project", str(proj), "--catalog", str(cat), "--regions-dir", str(rd), "--json",
+                     *flags]) == exit_code
+    result = json.loads(capsys.readouterr().out)
+    assert result["expectedRegionScenes"] == [scenes[index] for index in planned]
+    assert result["rows"][0]["highTile"]["exists"] is (absent != 3)
+    if reason is None:
+        assert result["failures"] == []
+    else:
+        failure, = result["failures"]
+        assert failure.startswith(f"{region}: D86")
+        assert scenes[3] in failure and reason in failure
+        if absent == 2:
+            assert scenes[2] in failure
+
+
 def test_scene_check_catalog_coverage(tmp_path):
     proj = fake_project(tmp_path / "game", region_scenes("a-1", False) + region_scenes("b-2", False))
     cat = fake_catalog(tmp_path, ["a-1", "b-2"], ["a-1"])                 # b-2 in the catalog, not in d67-full

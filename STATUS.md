@@ -2820,3 +2820,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b449-s25 — odtworzenie
 - Przeczytano D86, ADR 0235 i 0261. Raporty rundy 34, HANDOVER i kod nie wykazały wcześniejszej poprawki. Na atrapach DK65-03 komplet daje 4 sceny, a brak pełnej sceny High daje 2. W obu przypadkach kod 0 i 0 błędów.
 - Następny krok: zmienić bramkę D86 i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py`.
+
+- Zmieniono preflight D86: porównuje sceny Tile z gotowym planem. Brak pełnego High przy istniejącym High Tile daje kod 1, 2 sceny w planie i 1 błąd. Komplet daje kod 0 i 4 sceny. Pytest: 135/135, w tym sceny #12 i cztery bramki GIS.
+- Następny krok: udokumentować wyniki i obejrzeć plansze przed/po. Log testów: `Get-Content -Encoding utf8 artifacts/codex-b449-s25/pytest.log`.
