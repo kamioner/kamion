@@ -2028,3 +2028,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zachowano oba aktualne wpisy B-226 oraz procedurę i narzędzie do pomiaru pamięci po powrotach do Boot.
 - Następny krok. git diff e542311bc..HEAD -- docs/owner/BACKLOG-S21.md; następnie przenieś tabele rundy 11 z WYNIKI.md.
+
+## codex-docs-merge3-s25 · runda 11
+
+- Przeniesiono dwa zestawy po 20 wierszy z raportu rundy 11. Główna część backlogu ma 253 ID, po jednym od B-001 do B-253. Zachowano priorytety robocze i warunki odbioru z raportu.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tools/pcperf/tests tests/blender tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
