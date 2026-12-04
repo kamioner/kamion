@@ -36,25 +36,28 @@ LICENSES = {
 # BY-SA needs an explicit owner decision before any pixel use (share-alike), see ADR 0066.
 TEXTURE_OK = {"cc0", "pdm", "by"}
 REFERENCE_ONLY = {"by-sa"}
+LICENSE_REVIEW_REQUIRED = "license_review_required"
+_CC_VERSION = r"(?:1\.0|2\.0|2\.5|3\.0|4\.0)"
 
 
 def normalize_license(text: str | None) -> str | None:
-    """Map free-form licence strings (Commons 'CC BY-SA 4.0', Openverse 'by-sa', Panoramax 'CC-BY-SA-4.0',
-    'Public domain', 'CC0') to cc0/pdm/by/by-sa, or None when the licence is NC/ND/unknown/all-rights-reserved."""
-    if not text:
+    """Recognize complete labels and exact identifiers. Flag other nonempty text for review."""
+    if not isinstance(text, str):
         return None
-    t = re.sub(r"[\s_\-]+", " ", str(text).strip().lower())
-    if re.search(r"\b(nc|nd)\b|non ?commercial|no ?deriv|all rights|copyright", t):
+    t = re.sub(r"[\s_-]+", " ", text.strip().lower())
+    if not t or t.startswith("restricted ") or re.search(
+        r"\b(?:nc|nd)\b|non ?commercial|no ?deriv|all rights reserved", t
+    ):
         return None
-    if "cc0" in t or "zero" in t or t in ("cc 0",):
+    if t in ("cc0", "cc 0", "cc0 1.0", "cc 0 1.0"):
         return "cc0"
-    if "public domain" in t or t in ("pd", "pdm") or t.startswith("pd ") or "pdm" in t or "no known copyright" in t:
+    if t in ("pd", "pdm", "pd self", "public domain", "public domain mark", "public domain mark 1.0"):
         return "pdm"
-    if re.search(r"\bby sa\b|\bbysa\b|share ?alike", t):
+    if t == "by sa" or re.fullmatch(rf"(?:cc )?by sa {_CC_VERSION}", t):
         return "by-sa"
-    if re.fullmatch(r"(cc )?by( \d(\.\d)?)?( .*)?", t) or t.startswith("cc by"):
+    if t == "by" or re.fullmatch(rf"(?:cc )?by {_CC_VERSION}", t):
         return "by"
-    return None
+    return LICENSE_REVIEW_REQUIRED
 
 
 def usage_class(lic_key: str | None) -> str:
@@ -62,6 +65,8 @@ def usage_class(lic_key: str | None) -> str:
         return "texture_ok"
     if lic_key in REFERENCE_ONLY:
         return "reference_only_owner_decision_for_pixels"
+    if lic_key == LICENSE_REVIEW_REQUIRED:
+        return LICENSE_REVIEW_REQUIRED
     return "rejected"
 
 
@@ -227,6 +232,13 @@ def load_manifest(path: Path):
         for line in Path(path).read_text(encoding="utf-8").splitlines():
             if line.strip():
                 e = json.loads(line)
+                key = e.get("license_key")
+                if key in LICENSES and "license" in e:
+                    # Downgrade old grants made by the permissive classifier.
+                    current = normalize_license(e["license"])
+                    if current != key:
+                        e["license_key"] = LICENSE_REVIEW_REQUIRED if current is not None else None
+                        e["usage"] = usage_class(e["license_key"])
                 out[e["id"]] = e
     return out
 
@@ -304,8 +316,10 @@ def fetch_for_points(source, points, candidates_fn, http, outdir: Path, per_poin
         for c in cands:
             stats["candidates"] += 1
             key = normalize_license(c.get("license"))
-            if key is None:
+            if key not in LICENSES:
                 stats["rejected_license"] += 1
+                if key == LICENSE_REVIEW_REQUIRED:
+                    log(f"[{source}] skip {c['id']!r}: {key}")
                 continue
             if azimuth_tol is not None and p.get("azimuth") is not None and c.get("heading") is not None:
                 if angle_diff(float(c["heading"]), p["azimuth"]) > azimuth_tol:

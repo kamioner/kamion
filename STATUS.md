@@ -2381,3 +2381,11 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-hud-p3-s25','C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25' -Filter WYNIKI.md
 - Krok 4. Obejrzano cztery archiwalne plansze przed/po oraz wykres B-376. Raport z TOP-20, proponowanym wierszem ODBIOR-12, logami i obrazami przekazano do wspólnego artifacts/codex-backlog-r18-s25/. Zweryfikowano 20 unikalnych plików i zgodność kopii. Uruchomienia Unity i redo: 0.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 9294618e4..codex-backlog-r18-s25
+
+## 2026-12-04 · codex-b384-s25
+- Krok 1. Sprawdzono HANDOVER, raporty i kod oraz ADR 0002/0065/0066. B-384 otwarte. Próba bazowa w artifacts/codex-b384-s25/przed.txt potwierdziła m.in. CC BY pending review → texture_ok.
+- Następny krok. Sprawdzić nową bramkę poleceniem `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/refs`.
+- Krok 2. Rozpoznawanie pełnych nazw, jawny status license_review_required w obu ścieżkach i kontrola odczytu starych manifestów. Macierz offline po zmianie zachowuje siedem znanych przypadków i blokuje sześć niejasnych lub niepełnych etykiet.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/refs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Zaliczone 139/139 testów, w tym 77/77 GIS. Obejrzano plansze PNG przed i po. Raport i sześć plików dowodowych sprawdzono po skopiowaniu do głównego katalogu artifacts/codex-b384-s25. Odbiór offline zaliczony, 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12. `git diff a12030427..codex-b384-s25`.
