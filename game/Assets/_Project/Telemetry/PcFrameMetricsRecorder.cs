@@ -42,6 +42,7 @@ namespace Game.Telemetry
         int m_FocusLost;
         string m_EndReason = "running";
         int m_SceneIndex;
+        string m_InitialScene;
         int m_GcAtStart;
 
         // Frame buffer (preallocated).
@@ -116,11 +117,12 @@ namespace Game.Telemetry
             m_RecSetPass = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
             m_RecTris = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
 
+            m_InitialScene = SceneManager.GetActiveScene().name;
             SceneManager.sceneLoaded += OnSceneLoaded;
             ApplyVSync();
             m_LastUpdate = Time.realtimeSinceStartupAsDouble;
             Debug.Log($"[PCMET] on: dir={opt.OutputDirectory} seconds={opt.Seconds} warmup={opt.WarmupSeconds} start={opt.Start} vsync={opt.VSync} buffer={cap} frames");
-            if (opt.Start == PcMetricsStart.Boot) BeginWindow();
+            if (opt.Start == PcMetricsStart.Boot) BeginWindow(m_LastUpdate);
         }
 
         void ApplyVSync()
@@ -128,10 +130,10 @@ namespace Game.Telemetry
             if (m_Opt.VSync >= 0) QualitySettings.vSyncCount = m_Opt.VSync;
         }
 
-        void BeginWindow()
+        void BeginWindow(double now)
         {
             m_Recording = true;
-            m_RecStart = Time.realtimeSinceStartupAsDouble;
+            m_RecStart = now;
             m_NextMemory = m_RecStart;
             m_GcAtStart = GC.CollectionCount(0);
             Debug.Log($"[PCMET] window start t={m_RecStart:F2}s scene={SceneManager.GetActiveScene().name}");
@@ -171,7 +173,7 @@ namespace Game.Telemetry
                 r.firstFrameEnd_s = now;
                 r.seconds = now - r.loadStart_s;
                 m_PendingLoad = -1;
-                if (!m_Recording && m_Opt.Start == PcMetricsStart.Region) BeginWindow();
+                if (!m_Recording && m_Opt.Start == PcMetricsStart.Region) BeginWindow(now);
             }
 
             if (!m_Recording)
@@ -340,6 +342,7 @@ namespace Game.Telemetry
             j.development = Debug.isDebugBuild;
             j.buildLabel = TryBuildLabel();
             j.commandLine = Environment.CommandLine;
+            j.initialScene = m_InitialScene;
 
             j.system = new SystemJson
             {
@@ -418,7 +421,7 @@ namespace Game.Telemetry
 
         [Serializable] public sealed class RunJson
         {
-            public string format, label, endReason, platform, unityVersion, appVersion, buildLabel, commandLine;
+            public string format, label, endReason, platform, unityVersion, appVersion, buildLabel, commandLine, initialScene;
             public bool isEditor, development;
             public SystemJson system;
             public DisplayJson display;

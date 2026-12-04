@@ -2129,3 +2129,79 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zaliczony: CLI 5/5, PhysicsRunner 360/360, cztery bramki GIS 77/77. Raport, logi i obejrzane PNG są w `artifacts/codex-b274-s25`. Zmiana dotyczy wyłącznie CLI. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12. `git show 961ec1b5e`, a po integracji `dotnet build tools/physics-runner/Runner -c Release` i `pwsh -NoProfile -File artifacts/codex-b274-s25/proba.ps1 -Stan po`.
+
+## codex-tools-merge-s25 · codex-b244-s25
+
+- Połączono dwa materiały B-244 z nachyleniem poprzecznym B-245 i warunkiem płaskiego terenu dla przeszkód.
+- Następny krok: git merge --no-ff --no-commit codex-b251-s25.
+
+## codex-tools-merge-s25 · codex-b251-s25
+
+- Zachowano kontrolę sceny B-251, pokrycia B-224 i kodu wyjścia B-284. Dodano próbę prawidłowej sceny z uciętym oknem.
+- Następny krok: git merge --no-ff --no-commit codex-b275-s25.
+
+## codex-tools-merge-s25 · codex-b275-s25
+
+- Jeden parser CLI, z zachowaną odmową wykonania pustej selekcji B-274 i walidacją nadpisań diagnostycznych.
+- Następny krok: git merge --no-ff --no-commit codex-b276-s25.
+
+## codex-tools-merge-s25 · codex-b276-s25
+
+- Walidacja tożsamości CSV i duplikatów zwraca kod 2 przed utworzeniem wyjścia, z zachowaniem obsługi CLI.
+- Następny krok: git merge --no-ff --no-commit codex-b277-s25.
+
+## codex-tools-merge-s25 · codex-b277-s25
+
+- Pokrycie wariantów i tryb diagnosticOnly z zachowaną walidacją selekcji i ID oraz tabelą czasów B-280.
+- Następny krok: git merge --no-ff --no-commit codex-b279-s25.
+
+## codex-tools-merge-s25 · codex-b279-s25
+
+- Walidacja i kolejność zdarzeń działa razem z kontrolą wariantów, ID i selekcji.
+- Następny krok: git merge --no-ff --no-commit codex-b282-s25.
+
+## codex-tools-merge-s25 · codex-b282-s25
+
+- Kontrola pustych i wadliwych wzorców tras zachowuje kontrolę kąta i obie grupy testów raportu.
+- Następny krok: git merge --no-ff --no-commit codex-b283-s25.
+
+## codex-tools-merge-s25 · codex-b283-s25
+
+- Atomowy zapis po zaplanowaniu wszystkich tras i wspólna odmowa obsługi pustej listy tras.
+- Następny krok: git merge --no-ff --no-commit codex-b285-s25.
+
+## codex-tools-merge-s25 · codex-b285-s25
+
+- Rezerwacja świeżego katalogu zachowuje metadane sceny i warunki błędu procesu w trybie NoParse.
+- Następny krok: git merge --no-ff --no-commit codex-b286-s25.
+
+## codex-tools-merge-s25 · codex-b286-s25
+
+- Dodano klasyfikację zakłóceń w analizie serii PC oraz opis formatu i zachowanych kontroli pomiaru.
+- Następny krok: git merge --no-ff --no-commit codex-b287-s25.
+
+## codex-tools-merge-s25 · codex-b287-s25
+
+- Analiza zachowuje okna zakłóceń z pliku i nowy dobór próbek, diagnostykę rangi oraz bootstrap modelu.
+- Następny krok: git merge --no-ff --no-commit codex-b290-s25.
+
+## codex-tools-merge-s25 · codex-b290-s25
+
+- Inwentaryzacja siatek FBX w ciągniku i naczepie zachowuje dokładną kontrolę przecięć UV z B-291.
+- Następny krok: dotnet test tools/physics-runner -c Release.
+
+## codex-tools-merge-s25 · próby połączeń
+
+- Pierwsza seria: fizyka 394, nawigacja 157, PC 124, wszystkie PASS. Dodano dwie próby wspólnej płaszczyzny B-244/B-245 oraz uwzględniono diagnostykę B-277 w tabeli czasu B-280.
+- Następny krok: dotnet test tools/physics-runner -c Release.
+
+## codex-tools-merge-s25 · kontrakt flag CLI
+
+- Pierwsza próba PowerShell ujawniła sprzeczność: B-275 łączył poprawne nadpisania diagnostyczne z zapisem wzorców, który B-278 zabrania. Rozdzielono próbę poprawną, a odmowę sprawdzamy dla wszystkich nadpisań. GIS 77/77, dystrybucja 101/101, Blender 10/10 i pytest skryptów 6/6.
+- Następny krok: pwsh -NoProfile -File tests/scripts/test-physics-runner-cli.ps1.
+
+## codex-tools-merge-s25 · przekazanie
+
+- 12/12 gałęzi w wymaganej kolejności, potwierdzono drugich rodziców. .NET fizyka 396/396 i nawigacja 157/157. Katalog runnera fizyki 170 przebiegów / 1057 kontroli, w tym B-244 i B-245. Pytest PC 124, dist 101, Blender 10, skrypty 6, bramki GIS 77, wszystko PASS.
+- PowerShell: 81 oczekiwanych odmów CLI i jedno poprawne wywołanie, Gate 3 i syntetyczny worktree PASS. Blender: 2 poprawne FBX PASS i 4 oczekiwane odmowy. Obejrzano PNG offline przed i po oraz archiwalne High clear/overcast. Kafle do odświeżenia: 0. Unity i player do odbioru po #12.
+- Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 04048f6ac..codex-tools-merge-s25. Procedura Unity i dowody w artifacts/codex-tools-merge-s25/WYNIKI.md.

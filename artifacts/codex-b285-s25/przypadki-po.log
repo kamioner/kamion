@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\matma\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe
+rootdir: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-b285-s25
+collecting ... collected 9 items
+
+tests/dist/test_pc_metrics_outdir.py::test_fresh_run_and_reuse[False] PASSED [ 11%]
+tests/dist/test_pc_metrics_outdir.py::test_fresh_run_and_reuse[True] PASSED [ 22%]
+tests/dist/test_pc_metrics_outdir.py::test_existing_partial_run_is_untouched[run.json] PASSED [ 33%]
+tests/dist/test_pc_metrics_outdir.py::test_existing_partial_run_is_untouched[Player.log] PASSED [ 44%]
+tests/dist/test_pc_metrics_outdir.py::test_existing_partial_run_is_untouched[pc-metrics.stdout.txt] PASSED [ 55%]
+tests/dist/test_pc_metrics_outdir.py::test_interrupted_start_consumes_directory PASSED [ 66%]
+tests/dist/test_pc_metrics_outdir.py::test_missing_player_output_cannot_match_neighboring_run PASSED [ 77%]
+tests/dist/test_pc_metrics_outdir.py::test_extra_cannot_redirect_output[METRICS] PASSED [ 88%]
+tests/dist/test_pc_metrics_outdir.py::test_extra_cannot_redirect_output[logFile] PASSED [100%]
+
+============================= 9 passed in 11.97s ==============================
