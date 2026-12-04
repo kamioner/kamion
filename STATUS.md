@@ -2239,3 +2239,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git merge --no-ff --no-commit codex-b304-s25
 - B-304: Detekcja ciszy i diagnostyka dekodowania działają w etapie roboczym. Każdy błąd zatrzymuje publikację całego wybranego banku.
 - Następny krok: git merge --no-ff --no-commit codex-b307-s25
+- B-307: Wspólna walidacja okien WAV przed pomiarem, z zachowaniem reguł kalibracji gainu i true peak.
+- Następny krok: git merge --no-ff --no-commit codex-b313-s25

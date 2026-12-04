@@ -33,6 +33,31 @@ import dsp  # noqa: E402
 NO_INTEGRATED_LOUDNESS = -99.0
 
 
+def parse_segment(spec: str) -> tuple[str, float, float]:
+    try:
+        name, start, end = spec.split(":")
+        return name, float(start), float(end)
+    except ValueError:
+        raise ValueError(f"invalid segment {spec!r}; expected name:t0:t1") from None
+
+
+def segment_frames(
+    segment: tuple[str, float, float], wav: Path, frame_count: int, rate: int,
+) -> tuple[int, int]:
+    """Validate a half-open time window and convert it to frame indices."""
+    name, start, end = segment
+    duration = frame_count / rate
+    context = f"{wav}: segment {name!r} [{start}, {end}) s"
+    if not 0 <= start < end <= duration:
+        raise ValueError(f"{context}: expected 0 <= start < end <= WAV duration ({duration} s)")
+    first = int(start * rate)
+    # The exact EOF in seconds can round down by one frame when multiplied by rate.
+    stop = frame_count if end == duration else int(end * rate)
+    if first >= stop:
+        raise ValueError(f"{context}: window contains no frames at {rate} Hz")
+    return first, stop
+
+
 def k_weight(x: np.ndarray, fs: int) -> np.ndarray:
     """BS.1770-4 K-weighting (pre-filter shelf + RLB high-pass), coefficients designed for ``fs``; x is (n, ch)."""
     f0, g, q = 1681.974450955533, 3.999843853973347, 0.7071752369554196
@@ -139,7 +164,8 @@ def measure(x: np.ndarray, fs: int) -> dict:
 def plot(x: np.ndarray, fs: int, segs: list[tuple[str, float, float]], out: Path, title: str) -> None:
     mono = x.mean(axis=1)
     fig, axes = plt.subplots(2, 1, figsize=(12, 7), sharex=True)
-    f, t, s = signal.spectrogram(mono, fs, nperseg=4096, noverlap=3072, scaling="spectrum")
+    window = min(4096, len(mono))
+    f, t, s = signal.spectrogram(mono, fs, nperseg=window, noverlap=window * 3 // 4, scaling="spectrum")
     axes[0].pcolormesh(t, f, 10 * np.log10(s + 1e-14), shading="auto", cmap="magma", vmin=-110, vmax=-20)
     axes[0].set_yscale("symlog", linthresh=200)
     axes[0].set_ylim(20, fs / 2)
@@ -168,15 +194,20 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("wav", type=Path)
     ap.add_argument("out", type=Path)
-    ap.add_argument("--seg", action="append", default=[], help="name:t0:t1 (seconds into the capture)")
+    ap.add_argument("--seg", action="append", default=[], help="name:t0:t1 (seconds, entirely inside the WAV)")
     ap.add_argument("--label", default="capture")
     a = ap.parse_args()
     x, fs = sf.read(a.wav, always_2d=True, dtype="float64")
+    try:
+        segs = [parse_segment(s) for s in a.seg] or [("all", 0.0, len(x) / fs)]
+        windows = [segment_frames(seg, a.wav, len(x), fs) for seg in segs]
+    except ValueError as exc:
+        ap.error(str(exc))
+
     a.out.mkdir(parents=True, exist_ok=True)
-    segs = [(s.split(":")[0], float(s.split(":")[1]), float(s.split(":")[2])) for s in a.seg] or [("all", 0.0, len(x) / fs)]
     rep = {"file": str(a.wav), "rate": fs, "channels": x.shape[1], "label": a.label, "whole": measure(x, fs), "segments": {}}
-    for name, t0, t1 in segs:
-        rep["segments"][name] = measure(x[int(t0 * fs):int(t1 * fs)], fs)
+    for (name, _, _), (first, stop) in zip(segs, windows):
+        rep["segments"][name] = measure(x[first:stop], fs)
     (a.out / f"{a.label}_report.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
     plot(x, fs, segs, a.out / f"{a.label}_spectrogram.png", a.label)
     print(json.dumps(rep, indent=2))
