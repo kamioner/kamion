@@ -2119,3 +2119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runner wybiera scenariusze przed zapisem. Pusty wybór zwraca kod 2 i diagnostykę na stderr. Udokumentowano kontrakt CLI w `docs/PHYSICS_VALIDATION.md`.
 - Następny krok. `dotnet build tools/physics-runner/Runner -c Release`, `pwsh -NoProfile -File artifacts/codex-b274-s25/proba.ps1 -Stan po`, `dotnet test tools/physics-runner -c Release` oraz cztery bramki budżetowe GIS przez wgpy.cmd.
+
+## codex-b274-s25 · próby CLI po zmianie
+
+- 5/5 prób odbiorowych CLI. Poprawne selektory: 2 próby / 16 kontroli oraz 1 próba / 8 kontroli. Każda z trzech pustych selekcji zwraca `exit 2` i nie tworzy katalogu wyników. Obejrzano PNG przed i po.
+- Następny krok po zakończeniu uruchomionych bramek. `Get-Content artifacts/codex-b274-s25/test-dotnet.log,artifacts/codex-b274-s25/test-gis.log -Tail 8`, następnie raport i kopia dowodów.
