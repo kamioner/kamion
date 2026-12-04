@@ -1,0 +1,68 @@
+import csv
+import runpy
+import sys
+from pathlib import Path
+
+import pytest
+
+
+SCRIPT = Path(__file__).resolve().parents[2] / "tools/telemetry/route_jolt.py"
+HEADER = "t,vel_x,vel_y,vel_z,route_s,speed_kmh,pitch_deg,x,y,z,front_fz,front_comp,front_surface"
+
+
+def report(tmp_path, monkeypatch, capsys, samples, *args):
+    trace = tmp_path / "drive.csv"
+    with trace.open("w", newline="", encoding="ascii") as output:
+        writer = csv.writer(output)
+        writer.writerow(HEADER.split(","))
+        for i, (t, velocity) in enumerate(samples):
+            writer.writerow((t, velocity, 0, 0, i, 0, 0, 0, 0, 0, 35000, 0.06, 1))
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace), *args])
+    runpy.run_path(str(SCRIPT), run_name="__main__")
+    return capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("times", "args"), [
+    (("0.01", "0.02", "10.02", "10.03"), ()),
+    (("0.02", "0.04", "10.04", "10.06"), ("--step-seconds", "0.02")),
+])
+def test_gap_is_reported_without_entering_statistics_or_ranking(
+    tmp_path, monkeypatch, capsys, times, args,
+):
+    text = report(tmp_path, monkeypatch, capsys,
+                  zip(("0", *times), (0, 0.01, 0.05, 1.05, 1.08)), "--wheels", *args)
+    assert "3 valid steps, 1 time breaks" in text
+    assert "time break dt=10.0000 s" in text
+    assert "s=2.0 -> 3.0 m" in text
+    assert "|dv| median 0.0300, p99 0.040, max 0.040 m/s" in text
+    ranked = [line.split()[1:4] for line in text.splitlines() if line.startswith("  |dv|")]
+    assert ranked == [["0.040", "m/s", "s=2.0"], ["0.030", "m/s", "s=4.0"], ["0.010", "m/s", "s=1.0"]]
+    wheel_rows = [line for line in text.splitlines() if "front:" in line]
+    assert len(wheel_rows) == 1
+    assert "s=2.0 " in wheel_rows[0]
+
+
+def test_wheel_context_stays_inside_segment(tmp_path, monkeypatch, capsys):
+    times = (0, 1, 1.01, 1.02, 1.03, 1.04, 1.05, 1.06, 1.07, 2, 2.01, 2.02)
+    velocities = (0, 1, 1, 1, 1, 1, 1.5, 1.5, 1.5, 2, 2, 2)
+    text = report(tmp_path, monkeypatch, capsys, zip(times, velocities), "--wheels")
+    wheel_rows = [line for line in text.splitlines() if "front:" in line]
+    assert [line.split()[1] for line in wheel_rows] == ["s=1.0", "s=6.0"]
+
+
+def test_csv_rounding_and_missing_step(tmp_path, monkeypatch, capsys):
+    text = report(tmp_path, monkeypatch, capsys,
+                  [(100.0, 0), (100.0099, 0), (100.02, 0), (100.04, 1), (100.05, 1)])
+    assert "3 valid steps, 1 time breaks" in text
+    assert "time break dt=0.0200 s" in text
+    assert "|dv| median 0.0000, p99 0.000, max 0.000 m/s" in text
+    ranked = [line.split()[3] for line in text.splitlines() if line.startswith("  |dv|")]
+    assert ranked == ["s=1.0", "s=2.0", "s=4.0"]
+
+
+@pytest.mark.parametrize("times", [(0,), (0.01, 0.01, 0, 10)])
+def test_no_valid_steps_even_with_wheels(tmp_path, monkeypatch, capsys, times):
+    text = report(tmp_path, monkeypatch, capsys, zip(times, range(len(times))), "--wheels")
+    assert f"0 valid steps, {len(times) - 1} time breaks" in text
+    assert "no valid per-step |dv| samples" in text
+    assert "front:" not in text
