@@ -2762,3 +2762,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wdrożono `--expect-cameras ID,ID`. Każdy katalog rozlicza wymagane pary, z diagnostyką na stderr i kodem 1 przy brakach. Testy narzędzia obejmują aliasy, brak plików, zbyt małą próbkę i zerowy asfalt.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline: 87/87 (10 narzędziowych i 77 GIS). Pełny komplet ma 2 kamery i medianę 2,5, a brak maski zmienia kod 0 → 1 przy tych samych dostępnych pomiarach. Obejrzano cztery PNG.
+- Opublikowano i zweryfikowano raport z dowodami. Kafle do odświeżenia: 0. Świeże pary High clear i overcast dla #12 pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b444-s25/WYNIKI.md'` i wykonać opisany odbiór.
