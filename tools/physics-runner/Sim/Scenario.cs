@@ -13,6 +13,8 @@ namespace PhysicsRunner.Sim
     /// </summary>
     public sealed class Scenario
     {
+        internal const double EventTimeTolerance = 1e-9;
+
         public int schemaVersion = 1;
         public string id = "";
         public string description = "";
@@ -37,6 +39,7 @@ namespace PhysicsRunner.Sim
         /// <summary>"none" or "wheel_lift": end the run 0.3 s after the first wheel leaves the ground.</summary>
         public string endCondition = "none";
         public DriverSpec driver = new DriverSpec();
+        /// <summary>Events in nondecreasing time order, with ties applied in array order.</summary>
         public EventSpec[] events = Array.Empty<EventSpec>();
         public CheckSpec[] checks = Array.Empty<CheckSpec>();
         /// <summary>Collect telemetry without validation. Requires an empty checks list.</summary>
@@ -55,6 +58,7 @@ namespace PhysicsRunner.Sim
             var s = JsonSerializer.Deserialize<Scenario>(File.ReadAllText(path), DefinitionSet.Json);
             if (s == null) throw new FormatException(path);
             if (s.schemaVersion != 1) throw new FormatException($"{path}: unsupported schemaVersion");
+            s.ValidateEvents(path);
             s.ValidateCheckCoverage(path);
             return s;
         }
@@ -78,6 +82,34 @@ namespace PhysicsRunner.Sim
             foreach (var runVariant in runVariants)
                 if (!checks.Any(check => check.AppliesTo(runVariant)))
                     throw new FormatException($"{context}: no checks apply to variant '{runVariant}'. Add a check or declare diagnosticOnly for telemetry.");
+        }
+
+        void ValidateEvents(string path)
+        {
+            string source = $"{path}: scenario '{id}'";
+            if (events == null) throw new FormatException($"{source}: events must be an array");
+            if (events.Length == 0) return;
+
+            double steps = Math.Round(duration / dt);
+            if (!double.IsFinite(duration) || duration <= 0 || !double.IsFinite(dt) || dt <= 0
+                || steps < 1 || steps > int.MaxValue)
+                throw new FormatException($"{source}: events require a positive duration and dt with a runnable step count");
+
+            double lastStepTime = (steps - 1) * dt;
+            double previousTime = 0;
+            for (int i = 0; i < events.Length; i++)
+            {
+                string entry = $"{source}: events[{i}]";
+                EventSpec e = events[i];
+                if (e == null) throw new FormatException($"{entry} must be an object");
+                if (!double.IsFinite(e.t) || e.t < 0 || e.t >= duration || e.t > lastStepTime + EventTimeTolerance)
+                    throw new FormatException(FormattableString.Invariant(
+                        $"{entry} ('{e.type}'): t={e.t:G} must be in [0, {duration:G}) s and reachable by the last step at {lastStepTime:G} s"));
+                if (e.t < previousTime)
+                    throw new FormatException(FormattableString.Invariant(
+                        $"{entry} ('{e.type}'): t={e.t:G} s precedes events[{i - 1}] at {previousTime:G} s; times must be nondecreasing"));
+                previousTime = e.t;
+            }
         }
 
         /// <summary>Loads scenarios, expands variants and checks that run IDs name distinct CSVs on Windows.</summary>

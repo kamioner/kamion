@@ -36,6 +36,8 @@ set `"diagnosticOnly": true` with an empty `checks` array. The runner writes the
 `DIAGNOSTIC` in the console and summary. A diagnostic-only batch exits 0 on successful collection, with no validation
 pass. A detected NaN fails the diagnostic run. A selection containing diagnostics cannot use `--update-golden`.
 
+Scenario events (`events[]`) use nondecreasing times in seconds. Events at the same time execute in array order before the physics step, followed by driver input. With the file's `dt` and `duration`, step starts run from 0 to `(Math.Round(duration / dt) - 1) * dt`. Each event must have a finite time in `[0, duration)` and fit on that grid. It executes at the first step whose start time plus the existing 1 ns tolerance reaches the event time. The loader rejects invalid schedules. The CLI reports the file, scenario ID and zero-based index for an invalid entry and exits with code 2. A diagnostic run that changes the step size or shortens the run can leave later events unapplied, as can an early stop.
+
 ## 2. Architecture (ADR 0004, extended)
 
 ```
