@@ -2598,3 +2598,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-424–B-427, kolejką TOP-20 rundy 26 i propozycją wiersza do ODBIOR-12. Potwierdzono sumy 11 kopii i istnienie celów 25 odsyłaczy. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r26-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b425-s25 — świeżość plansz audytu mapy
+- W bazie `41cf32fec` oraz w centralnych raportach i HANDOVER brak wdrożenia B-425. `sheets` pomija istniejący JPEG według samego ID kamery. Przeczytano reguły, anti-slop, ADR 0010, 0103 i 0246 oraz kryteria rundy 26.
+- Następny krok po dodaniu przypadku regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
