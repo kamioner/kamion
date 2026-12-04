@@ -2300,3 +2300,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Parser przypisuje zdarzenia do kolejnej próby startu i pokazuje numer sesji oraz zakres linii. Bez selektora przy kilku próbach zwraca exit 2. Testy parsera i cztery zestawy budżetowe: 87/87.
 - Następny krok: uv run --no-project python scripts/stream-report.py --log artifacts/codex-b337-s25/on-ready-off.log --session 2 --gate --json
+
+- B-337 PASS offline. Obie kolejności bez selektora zwracają exit 2, po wyborze on/off odpowiednio 0/1. Obejrzano PNG przed/po i zweryfikowano kopię 22 dowodów. Unity odłożone, kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b337-s25
