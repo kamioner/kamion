@@ -154,6 +154,53 @@ namespace NavRunner.Tests
             Assert.True((bool)Assert.Single(goldenResult["routes"].AsArray())["matches"]);
         }
 
+        [Fact]
+        public void GoldenWriteRejectsAnEmptyRouteListWithoutChangingInput()
+        {
+            string input = Path.Combine(directory, "empty.json");
+            const string json = """{"routes":[]}""";
+            File.WriteAllText(input, json);
+
+            Assert.Equal(2, Program.Main(new[] { "--write-golden", input }));
+            Assert.Equal(json, File.ReadAllText(input));
+        }
+
+        [Fact]
+        public void GoldenWritePreservesInputWhenOneRouteCannotBePlanned()
+        {
+            var doc = Read(golden);
+            var routes = doc["routes"].AsArray();
+            routes[0]["lengthM"] = 123;
+            routes[1]["to"] = new JsonArray(10_000_000, 10_000_000);
+            string copy = Path.Combine(directory, "partial.json");
+            File.WriteAllText(copy, doc.ToJsonString());
+            byte[] before = File.ReadAllBytes(copy);
+
+            Assert.Equal(2, Program.Main(new[] { "--write-golden", copy }));
+            Assert.Equal(before, File.ReadAllBytes(copy));
+            Assert.Equal(new[] { copy }, Directory.GetFiles(directory));
+        }
+
+        [Fact]
+        public void GoldenWritePublishesAllRoutesAndTheResultPassesComparison()
+        {
+            var doc = Read(golden);
+            var routes = doc["routes"].AsArray();
+            routes[0]["lengthM"] = -1;
+            routes[^1]["lengthM"] = -1;
+            string copy = Path.Combine(directory, "complete.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(copy, doc.ToJsonString());
+
+            Assert.Equal(0, Program.Main(new[] { "--write-golden", copy }));
+            Assert.Equal(new[] { copy }, Directory.GetFiles(directory));
+            Assert.Equal(0, Program.Main(new[] { copy, "--report", output }));
+
+            var report = Read(output);
+            Assert.Equal(routes.Count, (int)report["golden"]["planned"]);
+            Assert.Equal(0, (int)report["golden"]["mismatches"]);
+        }
+
         static JsonNode Read(string file) => JsonNode.Parse(File.ReadAllText(file));
         static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
 

@@ -39,3 +39,15 @@ lub zapisu raportu.
 Plik wzorców musi zawierać co najmniej jedną trasę w tablicy `routes`.
 Przy pustej lub brakującej tablicy runner zwraca kod 2 i zapisuje
 `golden.error` oraz `passed: false` w raporcie JSON.
+
+Po regeneracji grafu odśwież wzorce na kopii roboczej. Polecenie podmienia
+cały plik po poprawnym zaplanowaniu wszystkich tras. Gdy planowanie dowolnej
+trasy się nie powiedzie, zwraca kod 2 i zachowuje wejściowy plik bajt w bajt.
+Przed zatwierdzeniem przejrzyj różnice i uruchom porównanie na zaktualizowanej
+kopii.
+
+```powershell
+Copy-Item tools/nav-runner/Golden/golden_routes.json golden.json
+dotnet run -c Release --project tools/nav-runner/Runner -- --write-golden golden.json
+dotnet run -c Release --project tools/nav-runner/Runner -- golden.json
+```
