@@ -10,6 +10,7 @@ from .furniture import SurfaceTop
 DECK_DROP_M = 0.015  # WORKING_VALUE: top of the pedestrian panels below the rail heads
 EDGE_CLEARANCE_M = 0.005  # WORKING_VALUE: manufacturing/mesh clearance on the outside of each head
 APPROACH_LIFT_M = 0.006  # WORKING_VALUE: separation from the terrain at the tie-in
+SIDE_EMBED_M = 0.02  # WORKING_VALUE: overlap with the ground mesh at the sides of the raised panels
 MESH_STEP_M = 0.25
 
 
@@ -98,6 +99,7 @@ def _make(buf, plan, entry, ground_at):
         raise ValueError("rail cuts overlap or leave the outline")
     vertices, uv, faces = [], [], []
     first = 0
+    max_grade = 0.0
     for a, b in zip(left, right):
         span = int(np.ceil(np.max(b[:, 0] - a[:, 0]) / MESH_STEP_M))
         f = np.linspace(0, 1, span + 1)
@@ -105,17 +107,34 @@ def _make(buf, plan, entry, ground_at):
         local = np.column_stack([np.tile(u, span + 1), vz[:, :, 0].ravel()])
         xy = start + local @ frame.T
         z = vz[:, :, 1].ravel() - DECK_DROP_M
-        vertices.append(np.column_stack([xy, z]))
+        deck = np.column_stack([xy, z])
+        triangles = grid_tris(span + 1, len(u), flip=True)
+        vertices.append(deck)
         uv.append(local)
-        faces.append(grid_tris(span + 1, len(u), flip=True) + first)
+        faces.append(triangles + first)
         first += len(local)
+        tri = deck[triangles]
+        delta = tri[:, 1:] - tri[:, :1]
+        gradient = np.linalg.solve(delta[:, :, :2], delta[:, :, 2:3])[:, :, 0]
+        max_grade = max(max_grade, float(np.max(np.abs(gradient @ forward))))
+
+        # Close the two exposed side faces of each strip. The cuts at the heads stay open.
+        for column, flip in ((0, True), (-1, False)):
+            edge = deck.reshape(span + 1, len(u), 3)[:, column]
+            base = edge.copy()
+            base[:, 2] = np.minimum(ground_at(*base[:, :2].T), edge[:, 2]) - SIDE_EMBED_M
+            wall = np.stack([base, edge], axis=1).reshape(-1, 3)
+            vertices.append(wall)
+            uv.append(np.column_stack([(wall[:, :2] - start) @ forward, wall[:, 2]]))
+            faces.append(grid_tris(span + 1, 2, flip=flip) + first)
+            first += len(wall)
 
     src = f"rail:pedestrian:{entry['id']}"
     buf.add("rail_crossing", "rail_crossing_panel", np.concatenate(vertices), np.concatenate(uv),
             np.concatenate(faces), src=src)
     return {"override": entry["id"], "osm_nodes": ids, "width_m": width, "length_m": round(length, 3),
             "heads": len(bands), "paving_tie_in_samples": tie_ins, "cross_section_samples": len(u),
-            "triangles": len(buf.parts[-1].T)}
+            "max_longitudinal_grade_pct": round(max_grade * 100, 2), "triangles": len(buf.parts[-1].T)}
 
 
 def emit(buf, plan, ground_at):
