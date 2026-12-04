@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Sprawdza zakres i sceny Windows #12. Nie uruchamia Unity."""
+"""Sprawdza zakres, wejścia reimportu i sceny Windows #12. Nie uruchamia Unity."""
 from __future__ import annotations
 
 import argparse
 import csv
 import importlib
 import json
+import math
+import struct
 import sys
 from pathlib import Path
 
 cbs = importlib.import_module("check-build-scenes")
 ROOT = Path(__file__).resolve().parents[1]
+GLB_HEADER = struct.Struct("<4sIII4s")  # nagłówki kontenera i pierwszej sekcji
 
 
 def tiles(path: str) -> list[str]:
@@ -48,6 +51,57 @@ def scope(stage: int) -> dict:
             "expectedCount": len(expected), "regionIds": actual, "spec": spec, "errors": errors}
 
 
+def check_route(path: Path) -> None:
+    raw = path.read_text(encoding="utf-8-sig")
+    if not raw:
+        raise ValueError("pusty plik")
+    try:
+        route = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"wadliwy JSON (wiersz {exc.lineno}, kolumna {exc.colno})") from exc
+    points = route.get("points_en") if isinstance(route, dict) else None
+    if not isinstance(points, list) or len(points) < 2:
+        raise ValueError("points_en: oczekiwano co najmniej dwóch punktów")
+    for index, point in enumerate(points):
+        if not isinstance(point, list) or len(point) != 2 or not all(
+            type(value) in (int, float) and -math.inf < value < math.inf for value in point
+        ):
+            raise ValueError(f"points_en[{index}]: oczekiwano dwóch skończonych współrzędnych")
+    if all(point == points[0] for point in points[1:]):
+        raise ValueError("points_en: wszystkie punkty mają te same współrzędne")
+
+
+def check_glb_header(path: Path) -> None:
+    with path.open("rb") as stream:
+        header = stream.read(GLB_HEADER.size)
+        size = stream.seek(0, 2)
+    if not header:
+        raise ValueError("pusty plik")
+    if len(header) < GLB_HEADER.size:
+        raise ValueError("ucięty nagłówek GLB lub pierwszej sekcji")
+    magic, version, declared_size, json_size, kind = GLB_HEADER.unpack(header)
+    if magic != b"glTF" or version != 2:
+        raise ValueError("oczekiwano nagłówka GLB 2.0")
+    if declared_size != size:
+        raise ValueError(f"długość GLB z nagłówka: {declared_size} B, rozmiar pliku: {size} B")
+    if kind != b"JSON" or not json_size or json_size % 4 or json_size > size - GLB_HEADER.size:
+        raise ValueError("nieprawidłowa pierwsza sekcja JSON w GLB")
+
+
+def reimport_errors(region_ids: list[str]) -> list[str]:
+    errors = []
+    for tile in region_ids:
+        for path, validate in ((f"Data/Regions/{tile}/route_start.json", check_route),
+                               (f"Data/raw/derived/{tile}/world/chunk_0_0.glb", check_glb_header)):
+            try:
+                validate(ROOT / path)
+            except FileNotFoundError:
+                errors.append(f"Brak wejścia importu: {path}")
+            except (OSError, ValueError) as exc:
+                errors.append(f"Nieprawidłowe wejście importu: {path}: {exc}")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=int, choices=(1, 2), default=1)
@@ -59,11 +113,7 @@ def main() -> int:
     try:
         plan = scope(args.stage)
         if not plan["errors"] and args.mode == "reimport":
-            for tile in plan["regionIds"]:
-                for path in (f"Data/Regions/{tile}/route_start.json",
-                             f"Data/raw/derived/{tile}/world/chunk_0_0.glb"):
-                    if not (ROOT / path).is_file():
-                        plan["errors"].append(f"Brak wejścia importu: {path}")
+            plan["errors"].extend(reimport_errors(plan["regionIds"]))
         if not plan["errors"] and args.mode == "scenes":
             log = args.log.read_text(encoding="utf-8-sig", errors="replace") if args.log else None
             result = cbs.check(plan["spec"], ROOT / "game", cbs.pw.REGION_CATALOG, ROOT / "Data/Regions",

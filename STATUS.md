@@ -2240,3 +2240,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b317-s25 — reprodukcja
 - `build12-scope.py --mode reimport` sprawdza samo istnienie plików. HANDOVER i raporty nie potwierdzają wcześniejszej poprawki. Dwa puste pliki po 0 B dają exit 0. Testy regresji przed zmianą: 2 PASS, 14 FAIL.
 - Następny krok po wdrożeniu kontroli wejść: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/dist/test_build12_reimport_b317.py`.
+
+### codex-b317-s25 — odczytowy preflight
+- `reimport` sprawdza `points_en` i 20 B nagłówków GLB wraz z całkowitym rozmiarem pliku. Zbiera błędy z obu ścieżek. Regresja 16/16, poprawna para exit 0, uszkodzone pary exit 1.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.
