@@ -2293,3 +2293,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+## codex-b338-s25
+- Krok 1. Przeczytano zasady, ADR 0273 i backlog r16, sprawdzono HANDOVER oraz raporty. Próba syntetyczna potwierdziła 5 fałszywych zaliczeń `--gate` i 2 poprawne przebiegi kontrolne. Surowy wynik w `artifacts/codex-b338-s25/before.txt`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stream_report_0273.py` po dodaniu walidacji wejść i regresji.
