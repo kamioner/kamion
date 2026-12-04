@@ -2008,3 +2008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
+
+## codex-b248-s25 · rozpoznanie
+
+- Raport rundy 11 i przegląd HANDOVER, raportów oraz kodu potwierdzają brak cyklu odzysku i ponownego zatrzymania. Telemetria runnera ma już ciśnienia obu obwodów i flagę ostrzeżenia.
+- Następny krok. `dotnet run -c Release --project tools/physics-runner/Runner -- --only downhill_7pct_service_pumping --out artifacts/codex-b248-s25/before`.
