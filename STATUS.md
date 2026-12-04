@@ -2081,3 +2081,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Dodano zebranie końcowych krawędzi, symetryczny plan i eksport ze wspólnym profilem dla 1/2/4/8 m. Plan sprawdza aktualność próbek i nie podnosi wierzchołków.
 - Pytest zakończył się wynikiem 80 PASS, w tym 77 testów budżetowych i 3 regresje B-260.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b260-s25/proba.py` po dodaniu odczytu archiwalnych GLB.
+
+## codex-b260-s25 · przekazanie
+
+- Pilot na 16 archiwalnych GLB: maks. rozjazd 2,059 m → 0,0000067 m. Obejrzano obie plansze PNG. Największe obniżenie brzegu 2,066 m wymaga kontroli rowu i skarpy. Weryfikacja regresji i szwów źródłowych: 10 PASS.
+- Dowody i propozycja wpisu są w `artifacts/codex-b260-s25/WYNIKI.md`. Odbiór po #12 obejmuje knyszyn-w, knyszyn i kontrolę sąsiadów przy narożnikach.
+- Następny krok lidera po #12. `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b260-odbior`, następnie polecenia zbierania migawek i High clear/overcast z raportu.

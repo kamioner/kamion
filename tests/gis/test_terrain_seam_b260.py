@@ -67,6 +67,14 @@ def test_exported_seam_below_legacy_for_all_lod_pairs(transpose):
             assert np.all(new <= old + 1e-10)
     mesh_a = chunks.build_chunks(uz, umask, west[0], west[3], SIZE, grids=a)[0, 0]
     mesh_b = chunks.build_chunks(vz, vmask, east[0], east[3], SIZE, grids=b)[0, 0]
+    for terrain, mask, bounds, old, mesh in ((uz, umask, west, old_a, mesh_a),
+                                             (vz, vmask, east, old_b, mesh_b)):
+        base = chunks.build_chunks(terrain, mask, bounds[0], bounds[3], SIZE, grids=old)[0, 0]
+        for lod, primitives in base.items():
+            assert len(primitives) == len(mesh[lod])
+            for before, after in zip(primitives, mesh[lod]):
+                np.testing.assert_array_equal(before["T"], after["T"])
+                assert before["V"].shape == after["V"].shape
     # 1/4 m includes points strictly between vertices even in the finest LOD.
     points = np.linspace(0, SIZE, 4 * SIZE + 1)
     left = [triangle_profile(mesh_a[i], a_side, line, step, points) for i, step in enumerate(chunks.LODS)]
