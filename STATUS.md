@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zidentyfikowano cztery widoczne podstawy na ortofoto GUGiK 2025 i sprawdzono sylwetkę wysięgnika na zdjęciach Mapillary. Kotwy i wartości robocze zapisano w `supports.authored.json`.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/world/landmarks/preview_dw671_catenary.py`
+
+## codex-b268-s25 · model i kontrola offline
+
+- Blender odtwarza cztery słupy i trzy przęsła w dwóch profilach na istniejących GLB tła. Kontrola pytała tylko o budżety GIS i dała 77/77.
+- Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/world/landmarks/preview_dw671_catenary.py` i sprawdzenie bazowych oraz wyeksportowanych siatek i plansz.
