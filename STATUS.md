@@ -2008,3 +2008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
+
+## codex-b250-s25 · rozpoznanie
+
+- Baza `27b19e610`. TOP-20 rundy 11, ADR 0266, HANDOVER i raport B-226 sprawdzone. Parser ma tylko maksima całego zapisu. `memory.csv` dzieli oś z klatkami, a `process.csv` używa osobnego początku próbkowania.
+- Następny krok po dodaniu znacznika zegara i diagnostyki. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
