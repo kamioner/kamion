@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próby referencyjne na suchym i mokrym asfalcie przed zmianą: 4/4 przebiegi, 32/32 kontrole. Dodano opcjonalną prawą półpłaszczyznę materiału oraz wygenerowano dwa scenariusze lustrzane, każdy dla pustego i 40 t.
 - Następny krok. `dotnet run -c Release --project tools/physics-runner/Runner -- --only brake_80_0_split_wet_left_abs_comb --out artifacts/codex-b244-s25/raw/po/wet_left` i analogicznie dla `wet_right`.
+
+## codex-b244-s25 · próby lustrzane
+
+- .NET 356/356. Cztery kontrole jednorodne zachowały wartości eksportu przed i po. Cztery próby dzielone dały 45,44 m pusty / 47,98 m 40 t, przesunięcie ciągnika ±2,84 / ±4,09 m i maksymalny kąt przegubu 24,38° / 9,18°. Poślizg i aktywacja ABS zamieniają się stronami.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/physics tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
