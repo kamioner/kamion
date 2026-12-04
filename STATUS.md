@@ -2220,3 +2220,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `--only` wymaga argumentu. Wszystkie podane bloki są sprawdzane względem `PACK` przed odczytem audio i utworzeniem wyjścia. Próba B-303 po zmianie: 7/7 PASS.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b303-s25 · przekazanie
+
+- 7/7 prób selektora i 77/77 testów GIS PASS. Obejrzano PNG przed/po. Raport i logi są w `artifacts/codex-b303-s25`. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b303-s25`, potem kontrola importu głosu według `WYNIKI.md`.
