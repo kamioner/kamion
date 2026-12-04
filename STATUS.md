@@ -2307,3 +2307,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Testy budżetowe GIS zielone: 77/77 w 69,09 s.
 - Następny krok: `Get-ChildItem artifacts/codex-b352-s25/ -Filter '*.png'` po zapisaniu porównania raportów przed i po.
+
+- Obejrzano PNG przed/po. WYNIKI.md, raporty JSON i Markdown, obrazy oraz logi testów zapisano lokalnie i skopiowano do wspólnego katalogu dowodów. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b352-s25`.
