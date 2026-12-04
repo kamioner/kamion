@@ -2069,3 +2069,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b257-s25 · rozpoznanie
+
+- B-257 na bazie `18edbd96a`: brak realizacji w kodzie i raportach. ADR 0339 i 0187 rozróżniają obrysy BDOT, autorskie `tree_stand` i parametry `forest_stand` przypisane do BDOT. W gicie trzy `tree_stand` z Dojlid, bez zapisanego CHM dla tego kafla.
+- Następny krok po wdrożeniu sumy obrysów. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_forest_chm_0339.py`
