@@ -39,6 +39,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 FULL_SET = "d67-full"
+SCENE_VARIANTS = (("low", False, False), ("lowTile", False, True),
+                  ("high", True, False), ("highTile", True, True))
 
 
 def _load(name: str, file: str):
@@ -69,7 +71,7 @@ def region_rows(regions: list[str], exists) -> list[dict]:
     rows = []
     for r in regions:
         row = {"region": r}
-        for key, high, tile in (("low", False, False), ("lowTile", False, True), ("high", True, False), ("highTile", True, True)):
+        for key, high, tile in SCENE_VARIANTS:
             p = scene_path(r, high, tile)
             row[key] = {"path": p, "exists": bool(exists(p))}
         rows.append(row)
@@ -119,7 +121,8 @@ def log_scenes(log_text: str) -> list[str]:
 
 
 def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_tiles: bool, require_high: bool,
-          with_high: bool = True, log_text: str | None = None) -> dict:
+          with_high: bool = True, log_text: str | None = None, *, strict_region_log: bool = False) -> dict:
+    """With strict_region_log (#12), require all four scene paths per region in the log regardless of disk state."""
     cat = json.loads(catalog.read_text(encoding="utf-8-sig"))
     errors: list[str] = []
     regions = pw.resolve_regions(cat, spec, errors)
@@ -142,13 +145,22 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
     failures += catalog_problems(cat, regions_dir)
     expected = compose(rows, with_high)
     result = {"spec": spec, "regions": regions, "rows": rows, "expectedRegionScenes": expected,
-              "counts": {k: sum(1 for r in rows if r[k]["exists"]) for k in ("low", "lowTile", "high", "highTile")}}
+              "counts": {k: sum(1 for r in rows if r[k]["exists"]) for k, _, _ in SCENE_VARIANTS}}
     if log_text is not None:
         built = log_scenes(log_text)
-        missing_in_log = [s for s in expected if s not in built]
+        built_paths = set(built)
+        expected_in_log = expected
+        if strict_region_log:
+            expected_in_log = [r[k]["path"] for r in rows for k, _, _ in SCENE_VARIANTS]
+        missing_in_log = [s for s in expected_in_log if s not in built_paths]
         result["log"] = {"scenes": len(built), "missingInLog": missing_in_log,
                          "regionsInLog": pb.regions_from_log(log_text), "tileRegionsInLog": pb.tile_regions_from_log(log_text)}
         failures += [f"log: expected scene not in the build: {s}" for s in missing_in_log]
+        if strict_region_log:
+            built_regions = {s for s in built_paths if s.startswith(pw.WORLD_ROOT)}
+            unexpected = sorted(built_regions.difference(expected_in_log))
+            result["log"]["unexpectedInLog"] = unexpected
+            failures += [f"log: unexpected region scene in the build: {s}" for s in unexpected]
     result["failures"] = failures
     result["warnings"] = coverage_warnings(cat, regions, spec)
     return result

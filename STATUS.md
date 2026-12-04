@@ -2240,3 +2240,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b315-s25 — reprodukcja
 - W HEAD d8e750e81 i w raportach brak poprawki B-315. Syntetyczne logi obu zakresów przepuszczają obcy High Tile bez Low. Testy odbioru przed zmianą: 6 PASS, 14 FAIL.
 - Następny krok: `git diff -- scripts/check-build-scenes.py scripts/build12-scope.py` po dodaniu ścisłego porównania ścieżek.
+
+### codex-b315-s25 — ścisły log #12
+- Porównanie ścieżek Low, Low Tile, High i High Tile zgłasza każdy brak i nadmiar. Testy bramki i zgodności z poprzednim CLI: 33 PASS.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
