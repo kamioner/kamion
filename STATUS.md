@@ -2298,3 +2298,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt: backlog r16, ADR 0195, HANDOVER i raporty potwierdzają kontrakt 3 prób. `main` nadal ocenia już 2 czasy i uwzględnia próby z niezaliczonymi kontrolami.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_gate12_telemetry.py` po dodaniu przypadków CSV.
+
+- Reprodukcja CSV: 2 × 14,83 s dawały PASS, podobnie seria z trzecią próbą z niezaliczonym oknem PROXY lub bez czasu do 80 km/h. 13 nowych testów wykazało brak stanu `INCOMPLETE` w starym formacie.
+- Następny krok: `git diff -- scripts/gate12_telemetry.py` po dodaniu wspólnej oceny kompletu 1–3.
