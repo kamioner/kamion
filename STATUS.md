@@ -2247,3 +2247,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odświeżanie przygotowuje i sprawdza komplet w katalogu na woluminie docelowym, zapisuje kopie i cofa udane podmiany po błędzie. Próby 4/4 PASS, każda odmowa zmienia 0/4 SHA, każde ponowienie publikuje 4/4 CSV.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- Odbiór offline: audio 184/184 (w tym 4 regresje), GIS 77/77. Dwa rzeczywiste przebiegi .NET na kopiach potwierdziły 4/4 zgodnych SHA między kodem przed i po. Wersjonowane ślady bez zmian; 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline d8e750e81..codex-b331-s25
+- Dowody, ograniczenia i pakiet odbioru: artifacts/codex-b331-s25/WYNIKI.md.
