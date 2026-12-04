@@ -7,6 +7,8 @@ For every <id>.png that has a <id>_mask.png (visual-qa.ps1 -Mask ':marking_white
 Display luma Y' = Rec.709 weights on the sRGB-encoded 0..255 values (the review's "luminancja wyswietlania").
 Reports per frame and pooled: paint median / p95 / max-channel p99 (sRGB), asphalt median, ratio = paint/asphalt
 median Y' (display) and the linear-light ratio.
+Frames with zero asphalt median keep their luminance measurements and report both ratios as null.
+The summary counts these frames and uses only available ratios for ratio statistics.
 Usage: uv run --project tools/worldgen python scripts/paint-contrast.py <dir> [<dir> ...] [--json out.json]
 """
 import json
@@ -41,16 +43,21 @@ def measure(img_path: Path, mask_path: Path):
     if paint.sum() < 200 or ring.sum() < 200:
         return None
     y = im[..., 0] * 0.2126 + im[..., 1] * 0.7152 + im[..., 2] * 0.0722
-    yl = srgb_to_lin(im) @ np.array([0.2126, 0.7152, 0.0722])
     pm, am = float(np.median(y[paint])), float(np.median(y[ring]))
-    return {
+    result = {
         "paint_px": int(paint.sum()), "asphalt_px": int(ring.sum()),
         "paint_median": round(pm, 1), "paint_p95": round(float(np.percentile(y[paint], 95)), 1),
         "paint_maxch_p99": round(float(np.percentile(mx[paint], 99)), 1),
         "asphalt_median": round(am, 1),
-        "ratio_display": round(pm / am, 3),
-        "ratio_linear": round(float(np.median(yl[paint]) / np.median(yl[ring])), 3),
     }
+    if am == 0:
+        result.update(status="zero_asphalt_median", ratio_display=None, ratio_linear=None)
+        return result
+
+    yl = srgb_to_lin(im) @ np.array([0.2126, 0.7152, 0.0722])
+    result["ratio_display"] = round(pm / am, 3)
+    result["ratio_linear"] = round(float(np.median(yl[paint]) / np.median(yl[ring])), 3)
+    return result
 
 
 def main():
@@ -73,15 +80,17 @@ def main():
                 if r:
                     per[img.stem] = r
         if per:
-            ratios = [v["ratio_display"] for v in per.values()]
+            frames = per.values()
+            ratios = [v["ratio_display"] for v in frames if v["ratio_display"] is not None]
             per["_summary"] = {
-                "frames": len(ratios),
-                "ratio_display_median": round(float(np.median(ratios)), 3),
-                "ratio_display_min": round(min(ratios), 3),
-                "paint_median_max": max(v["paint_median"] for k, v in per.items() if not k.startswith("_")),
-                "paint_maxch_p99_max": max(v["paint_maxch_p99"] for k, v in per.items() if not k.startswith("_")),
-                "asphalt_median_median": round(float(np.median([v["asphalt_median"] for k, v in per.items()
-                                                                  if not k.startswith("_")])), 1),
+                "frames": len(frames),
+                "valid_ratio_frames": len(ratios),
+                "invalid_ratio_frames": len(frames) - len(ratios),
+                "ratio_display_median": round(float(np.median(ratios)), 3) if ratios else None,
+                "ratio_display_min": min(ratios, default=None),
+                "paint_median_max": max(v["paint_median"] for v in frames),
+                "paint_maxch_p99_max": max(v["paint_maxch_p99"] for v in frames),
+                "asphalt_median_median": round(float(np.median([v["asphalt_median"] for v in frames])), 1),
             }
         res[str(d)] = per
         print(f"== {d}")

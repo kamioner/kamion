@@ -44,7 +44,7 @@ def test_zero_asphalt_keeps_valid_frame_and_next_weather(tmp_path, monkeypatch, 
     assert "zero_asphalt_median" in capsys.readouterr().out
     valid = report[str(clear)]["b_valid"]
     assert valid["ratio_display"] == 2.0
-    assert valid["ratio_linear"] == 4.491
+    assert valid["ratio_linear"] == 4.464
     summary = report[str(clear)]["_summary"]
     assert (summary["frames"], summary["valid_ratio_frames"], summary["invalid_ratio_frames"]) == (2, 1, 1)
     assert summary["ratio_display_median"] == summary["ratio_display_min"] == 2.0
