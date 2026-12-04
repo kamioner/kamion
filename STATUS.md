@@ -2300,3 +2300,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wdrożono kontrolę wymaganych obrotów według siatki generatora i jawny stan wierszy w JSON. Dodano regresje dla pustej, niepełnej, podwójnej i pełnej siatki. Pełny tryb odmawia przed zapisaniem raportów dla niepełnej siatki.
 - Następny krok: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1
+
+- Odbiór offline PASS. Audio 202/202, cztery bramki GIS 77/77, bank repozytorium 24/24 komórki i 61/61 pętli. Obejrzano PNG przed i po. Raport i dowody skopiowano do wspólnego katalogu. Unity i player #12 UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 1586800e2..codex-b342-s25
