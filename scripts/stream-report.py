@@ -7,7 +7,8 @@
 Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS] ..." (a future region-pack source, ADR 0273 §10 - none in the base game),
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
-logcat dump (Android). --gate: exit 1 when a criterion of ADR 0273 §7 fails (resets, late tiles, spikes, memory).
+logcat dump (Android). For --gate, supply the log of a single run. Exit 1 if there is no timely tile ready event
+or another criterion of ADR 0273 §7 fails (resets, late tiles, spikes, memory).
 No third-party packages.
 """
 from __future__ import annotations
@@ -100,6 +101,8 @@ def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memo
     fails = []
     if log["on"] is None:
         fails.append("streaming was not on (launch argument stream=1? neighbour tile scenes in the build?)")
+    elif not log["ready"]:
+        fails.append("no streamed tile ready in this run (need at least one [STREAM] ready before vehicle entry)")
     if log["resets"]:
         fails.append(f"{len(log['resets'])} safety-net reset(s)")
     late = [r["scene"] for r in log["ready"] if r["vehicle_m"] <= 0]
@@ -120,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--threshold-ms", type=float, default=33.3)
     ap.add_argument("--max-spikes", type=int, default=12)
     ap.add_argument("--memory-limit-mb", type=float)
-    ap.add_argument("--gate", action="store_true")
+    ap.add_argument("--gate", action="store_true", help="check a single corridor run and exit 1 if a criterion fails")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     log = parse_log(a.log.read_text(encoding="utf-8", errors="replace"))

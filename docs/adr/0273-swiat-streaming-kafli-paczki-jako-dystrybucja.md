@@ -73,6 +73,8 @@ spinane przez punkty wejścia).
    przejazd korytarza C → Knyszyn autopilotem 90 km/h: **0 resetów safety net**, **0 kafli gotowych za późno**
    (`[STREAM] ready …, vehicle 0 m from the tile` = pojazd już w kaflu; `scripts/stream-report.py --gate`), klatki: PC ≤ **12 klatek > 33,3 ms** na przejazd przy celu 60 fps (analogia D69
    dla A16: ≤ 12 klatek > 40 ms) — WORKING_VALUE; pamięć: szczyt working set ≤ cel z pkt 6 (PC), PSS ≤ 1000 MB (A16 Low).
+   B-336: `--gate` wymaga logu z jednego przejazdu i co najmniej jednego wpisu `[STREAM] ready` z `vehicle > 0 m`.
+   Samo `[STREAM] on` bez `ready` daje kod 1. Bez `--gate` skrypt wypisuje ocenę diagnostyczną i kończy kodem 0.
 8. **Odrodzenie nigdy nad pustką** (recenzja #114 P1-2) — warunek tylko po stronie streamera, bez zmian spawn/route_start:
    `StreamingPolicy` ma **kafel przypięty**, którego nie wyładowuje ani nie eksmituje (pamięć liczy się do budżetu). Streamer
    przypina kafel, w którym leży punkt, do którego safety net może dziś przywrócić zestaw: najnowsza bezpieczna poza starsza

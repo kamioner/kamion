@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
+
+import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location("stream_report", REPO / "scripts" / "stream-report.py")
@@ -53,3 +56,30 @@ def test_gate_flags_reset_late_tile_spikes_and_memory(tmp_path):
 
 def test_gate_off_when_streaming_was_not_on():
     assert sr.gate(sr.parse_log("[STREAM] off: no neighbour tile scene"), None, None, 12, None)[0].startswith("streaming was not on")
+
+
+@pytest.mark.parametrize(("distance_m", "expected_failure"), [
+    (None, "no streamed tile ready"),
+    (212, None),
+    (0, "already inside"),
+])
+def test_corridor_gate_requires_a_timely_ready(tmp_path, capsys, distance_m, expected_failure):
+    lines = LOG.splitlines(keepends=True)
+    run = "".join(lines[:2])
+    if distance_m is not None:
+        run += lines[2] + lines[3].replace("vehicle 212 m", f"vehicle {distance_m} m")
+    log_path = tmp_path / "player.log"
+    log_path.write_text(run, encoding="utf-8")
+
+    args = ["--log", str(log_path), "--json"]
+    assert sr.main([*args, "--gate"]) == (0 if expected_failure is None else 1)
+    report = json.loads(capsys.readouterr().out)
+    assert [tile["vehicle_m"] for tile in report["log"]["ready"]] == ([] if distance_m is None else [distance_m])
+    if expected_failure is None:
+        assert report["gate_failures"] == []
+    else:
+        assert len(report["gate_failures"]) == 1
+        assert expected_failure in report["gate_failures"][0]
+
+    assert sr.main(args) == 0
+    assert json.loads(capsys.readouterr().out) == report

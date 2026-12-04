@@ -2297,3 +2297,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b336-s25
 - Krok 1. Przeczytano zasady, ADR 0273 i sprawdzono kod, HANDOVER oraz raporty. Na bazie 1586800e2 odtworzono `--gate`: sam start 0, terminowy kafel 0, spóźniony kafel 1. Dowód w `artifacts/codex-b336-s25/przed.txt`.
 - Następny krok po poprawce: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py`.
+- Krok 2. `--gate` odrzuca brak kafli gotowych, ADR opisuje log jednego przejazdu. Testy parsera i trybów CLI 6/6.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py`.
