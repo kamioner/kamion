@@ -2247,3 +2247,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kolektor czyści katalog w `finally` po zbieraniu, anonimizacji i kompresji oraz wypisuje fazę i przyczynę błędu. Odbiór offline: 145/145 testów dystrybucji i 77/77 GIS. Próby B-326: 6/6 PASS, po 0 katalogów po każdej z 4 odmów, po 1 czytelnym ZIP-ie w obu poprawnych przebiegach.
 - Następny krok: `Get-Content artifacts/codex-b326-s25/pytest-po.xml` do zestawienia dowodów i przygotowania WYNIKI.md.
+
+- Odbiór B-326 zakończony. Obejrzano obie plansze pomiaru i archiwalne ujęcia DrivingLab High clear/overcast. Raport, CSV, PNG, logi i JUnit znajdują się w `artifacts/codex-b326-s25/` w worktree i w katalogu wspólnym. Kafle do odświeżenia: 0. Próba z wydaną paczką #12 do odbioru lidera.
+- Następny krok dla lidera po publikacji #12: `git log --first-parent --reverse --oneline d8e750e81..codex-b326-s25`, następnie pakowanie istniejącego buildu według `WYNIKI.md`.
