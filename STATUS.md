@@ -2730,3 +2730,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja CLI na bazie: 12 błędów i 2 poprawne próby kontrolne. Pokryto oba formaty klatek, przesunięcie zegara, próbkę za końcem okna, lukę, powtórzony znacznik i granicę domkniętą.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
+
+- Liczniki obejmują tylko próbki, których przedziały pokrywają okno według reguły atrybucji klatek. Uzupełniono ADR 0333. Wynik pełnego zestawu pcperf i czterech bramek GIS: 269/269.
+- Następny krok po przygotowaniu sondy dowodowej: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b441-s25/dowody.py`; obejrzeć plansze i opublikować WYNIKI.md.
