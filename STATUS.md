@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0271 i 0276 oraz raport rundy 14 potwierdzają zakres. Kod pakuje dane pod hashem z planu bez porównania bajtów. Sześć prób odtworzyło błąd dla buildów z identyfikatorem i starszych kopii.
 - Następny krok po wdrożeniu kontroli strumienia: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py.
+
+## codex-b312-s25 · walidacja zapisu
+
+- Plan zachowuje SHA-256 i długość każdego pliku tożsamości. ZIP tymczasowy jest publikowany po kontroli strumienia. Próby regresyjne 9/9 i bramki GIS 77/77. Pierwszy pełny dist wykrył 2 niezgodności formatu ścieżki Windows, poprawione w diagnostyce.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist.
