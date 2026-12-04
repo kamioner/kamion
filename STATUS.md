@@ -2301,3 +2301,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py`.
 - Krok 3. Cztery bramki budżetowe GIS i testy streamingu: 83/83. Porównano te same trzy logi przed i po, obejrzano oba PNG z wynikami CLI.
 - Następny krok: `git diff 1586800e2..HEAD -- scripts/stream-report.py tests/gis/test_stream_report_0273.py docs/adr`.
+- Krok 4. Raport `artifacts/codex-b336-s25/WYNIKI.md` z wynikami i kontrolą lidera skopiowano wraz z dowodami do nadrzędnych artefaktów; zgodność kopii potwierdzona SHA-256. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git show d46952348`, potem próba playera zgodnie z WYNIKI.md.
