@@ -2365,3 +2365,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-360: sprawdzono raport rundy 17, HANDOVER i ADR 0103/0111. Kompozytor odrzuca poniżej 32 px, ale kwalifikator przyjmuje pustą parę, a kompozytor pozostawia sprzeczne pole use.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_photometry.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- B-360: przed zmianą 183 testy zielone. Próba syntetyczna clear i overcast potwierdziła REVIEWED_SAMPLES dla 0 i 31 px. Obejrzano przed.png.
+- Następny krok: rg -n 'paired_photometry|INSUFFICIENT_SAMPLE_PIXELS' tools/refs/sbs_photometry.py tools/refs/sbs_gate3.py i przenieść kwalifikację po pomiarze do sbs_photometry.py.
