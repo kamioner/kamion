@@ -2,7 +2,9 @@
 
 Arguments: gate3 timestamps (artifacts/gate3/<ts>/RFGL34SJYDZ/drive/frametimes.csv), run directories that contain
 frametimes.csv (tools/perf/phone-p99.ps1 output) or CSV paths. The window starts 25 s after the first frame (load),
-as in device-metrics.ps1. `--summary` prints one line per run only. If logcat.txt sits next to the CSV, [SPIKE] lines
+as in device-metrics.ps1. Spike neighbors are adjacent rows in the full CSV, including warm-up, and are shown in ms
+or as `n/a` when absent. An empty analysis window is reported as `n=0`. `--summary` prints one line per run only.
+If logcat.txt sits next to the CSV, [SPIKE] lines
 (spike_probe 1) are summarised: count, how many had a GC, positions.
 """
 import csv, os, re, sys
@@ -29,12 +31,17 @@ def main(argv):
         rows = list(csv.reader(open(p)))[1:]
         t = np.array([float(r[1]) for r in rows]); f = np.array([float(r[2]) for r in rows])
         c = np.array([float(r[3]) for r in rows]); g = np.array([float(r[4]) for r in rows])
-        t0 = t[0]; m = t >= t0 + 25
-        tw, fw, cw, gw = t[m], f[m], c[m], g[m]
+        t0 = t[0] if rows else 0.0
+        m = t >= t0 + 25
+        tw, fw = t[m], f[m]
         n = len(fw)
-        line = (f"{a}: n={n} p50={np.percentile(fw,50):.2f} p95={np.percentile(fw,95):.2f} p99={np.percentile(fw,99):.2f} "
-                f">40:{(fw>40).sum()} >45:{(fw>45).sum()} >50:{(fw>50).sum()} >60:{(fw>60).sum()} "
-                f">40 in 25-40s:{((fw>40)&(tw-t0<40)).sum()} 1%rank={int(n*0.01)}")
+        line = f"{a}: n={n}"
+        if n:
+            line += (f" p50={np.percentile(fw,50):.2f} p95={np.percentile(fw,95):.2f} p99={np.percentile(fw,99):.2f} "
+                     f">40:{(fw>40).sum()} >45:{(fw>45).sum()} >50:{(fw>50).sum()} >60:{(fw>60).sum()} "
+                     f">40 in 25-40s:{((fw>40)&(tw-t0<40)).sum()} 1%rank={int(n*0.01)}")
+        else:
+            line += " (no frames after warm-up)"
         print(line)
         lc = os.path.join(os.path.dirname(p), 'logcat.txt')
         if os.path.isfile(lc):
@@ -45,16 +52,18 @@ def main(argv):
                 for l in sp:
                     mm = re.search(r'\[SPIKE\] (.*)', l)
                     print('   ', mm.group(1)[:200] if mm else l.strip()[:200])
-        if summary:
+        if summary or not n:
             continue
         srt = np.sort(fw)[::-1]
         print(f"  top25={np.round(srt[:25],1).tolist()}")
-        idx = np.where(fw > 40)[0]
+        idx = np.flatnonzero(m & (f > 40))
         print("  spikes (t_rel, frame, cpu, gpu):")
         for i in idx:
-            print(f"   {tw[i]-t0:7.2f} {fw[i]:6.1f} cpu {cw[i]:6.1f} gpu {gw[i]:6.1f}  prev {fw[i-1]:.1f} next {fw[min(i+1,n-1)]:.1f}")
+            prev_ms = f"{f[i - 1]:.1f}" if i > 0 else "n/a"
+            next_ms = f"{f[i + 1]:.1f}" if i + 1 < len(f) else "n/a"
+            print(f"   {t[i]-t0:7.2f} {f[i]:6.1f} cpu {c[i]:6.1f} gpu {g[i]:6.1f}  prev {prev_ms} next {next_ms}")
         if len(idx) > 1:
-            print("  intervals:", np.round(np.diff(tw[idx]), 2).tolist())
+            print("  intervals:", np.round(np.diff(t[idx]), 2).tolist())
 
 
 if __name__ == '__main__':

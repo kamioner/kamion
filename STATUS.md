@@ -2385,3 +2385,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b379-s25
 - Krok 1. Sprawdzono HANDOVER, raporty i ADR 0177. B-379 otwarte. W sondzie pierwsze `prev` = 55 zamiast 12 ms, ostatnie `next` = 55 ms z tej samej klatki. Jedna klatka w zapisie daje exit 1.
 - Następny krok po poprawce. `pwsh -NoProfile -File artifacts/codex-b379-s25/proba.ps1`
+- Krok 2. Sąsiedzi są czytani z pełnego CSV, brak oznaczono jako `n/a`, puste okno jako `n=0`. Sonda 0/0/1 → 0/0/0, tools/perf 70/70 wraz z czterema przypadkami regresyjnymi.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
