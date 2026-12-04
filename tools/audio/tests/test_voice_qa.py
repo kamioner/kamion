@@ -50,6 +50,47 @@ def test_analysis_without_spectrogram_keeps_report_shape(tmp_path, monkeypatch, 
     assert json.loads(capsys.readouterr().out) == {"file": "take.wav"}
 
 
+@pytest.mark.parametrize("sample_count", [441, 881])
+def test_incomplete_rms_frame_keeps_valid_report(tmp_path, monkeypatch, capsys, sample_count):
+    source = tmp_path / "takes"
+    source.mkdir()
+    short = source / "a-short.wav"
+    valid = source / "b-valid.wav"
+    short.touch()
+    valid.touch()
+    tone = 0.25 * np.sin(2 * np.pi * 220 * np.arange(26460) / voice_qa.SR)
+    monkeypatch.setattr(voice_qa, "decode", lambda path: tone[:sample_count] if path == short else tone)
+    baseline = voice_qa.analyse(valid)
+    rendered = []
+    monkeypatch.setattr(voice_qa, "spectrogram_png", lambda path, output: rendered.append((path, output)))
+    report = tmp_path / "report.json"
+    plots = tmp_path / "plots"
+    monkeypatch.setattr(sys, "argv", [
+        "voice_qa.py", str(source), "--png", str(plots), "--out-json", str(report),
+    ])
+
+    assert voice_qa.main() == 1
+
+    output = capsys.readouterr()
+    image = plots / "b-valid.wav.png"
+    expected = {**baseline, "spectrogram_png": str(image)}
+    assert output.err == "a-short.wav: no complete RMS frame (20 ms)\n"
+    assert json.loads(output.out) == expected
+    assert json.loads(report.read_text(encoding="utf-8")) == [expected]
+    assert rendered == [(valid, image)]
+
+
+def test_one_complete_rms_frame_is_measured(monkeypatch):
+    tone = 0.25 * np.sin(2 * np.pi * 220 * np.arange(882) / voice_qa.SR)
+    monkeypatch.setattr(voice_qa, "decode", lambda path: tone)
+
+    row = voice_qa.analyse(Path("tone.wav"))
+
+    json.dumps(row, allow_nan=False)
+    assert row["dur_s"] == 0.02
+    assert np.isfinite(row["noise_floor_db"])
+
+
 @pytest.mark.parametrize("mixed", [False, True])
 def test_silent_wav_is_skipped_and_fails_the_run(tmp_path, monkeypatch, capsys, mixed):
     source = tmp_path / "takes"
