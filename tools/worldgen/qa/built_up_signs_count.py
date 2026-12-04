@@ -21,9 +21,9 @@ for rid in tiles:
         origin = (region["origin"]["x"], region["origin"]["y"])
         ctx = json.loads((rdir / "generated/osm_context.json").read_text(encoding="utf-8"))
         net, graph, overrides, _ = PL.build_network(rid)
-        pts, foot = PL.ctx_local(ctx, origin)
         walk = [LineString(np.array(f["geometry"]) - np.array(origin)) for f in ctx["footways"] if f["highway"] != "path"]
         src = json.loads((rdir / "generated/streetscape_sources.json").read_text(encoding="utf-8"))
+        pts, foot = PL.ctx_local(ctx, origin, src)
         walk += [LineString(np.array(f["geometry"]["coordinates"]) - np.array(origin))
                  for f in src["bdot10k"]["OT_SKRP_L"] if f["props"].get("materialnawierzchni") not in (None, "grunt naturalny")]
         net.cycle_items = []

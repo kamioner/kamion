@@ -17,6 +17,7 @@ import math
 from dataclasses import dataclass, field
 
 import numpy as np
+from shapely.geometry import LineString, Point
 
 from . import standards as S
 from .geom import cumlen, polyline_intersections, polygon_area
@@ -108,15 +109,87 @@ class Junction:
     signalized: bool = False
     emergency_signals: bool = False     # traffic_signals=emergency only (fire-station exit, ADR 0074)
     roundabout: bool = False
-    give_way: bool = False
-    stop: bool = False                  # ADR 0279: B-20 on the minor approaches (highway=stop near the centre)
+    priority: dict = field(default_factory=dict)     # arm key -> (B-20 or A-7, OSM node)
     boundary: list = field(default_factory=list)    # [(xy, tag)] CCW
     notes: list = field(default_factory=list)
     internal: list = field(default_factory=list)    # absorbed chains inside the cluster (their surface shapes the patch)
     compact: object = None                          # compact_roundabout.Spec when the junction is a whole roundabout
 
 
-STOP_SIGN_NEAR_M = 25.0     # as streetscape.furniture.junction_signs: highway=stop this near the centre -> B-20
+RANK = {"A": 0, "S": 1, "GP": 2, "G": 3, "Z": 4, "L": 5, "D": 6}
+PRIORITY_CODES = {"highway=stop": "B-20", "highway=give_way": "A-7"}
+PRIORITY_ARM_M = 25.0       # WORKING_VALUE: reuse the old radius as a maximum station on an approach
+PRIORITY_MATCH_M = 1.0      # WORKING_VALUE: max distance from source axis
+
+
+def approach_sign(j, arm, cls, ranks):
+    """Control shared by vertical signs and transverse markings on an unsignalized inbound arm."""
+    if arm.key in j.priority:
+        return j.priority[arm.key][0]
+    best, worst = min(ranks), max(ranks)
+    rank = RANK[cls]
+    if rank > best and cls in ("Z", "L", "G"):
+        return "A-7"
+    if rank == best and best <= RANK["Z"] and best < worst < RANK["D"]:
+        return "D-1"
+    return None
+
+
+def _priority_inbound(net, arm, s, direction):
+    if arm.inbound_dirn() < 0:
+        return False
+    if direction in ("forward", "backward"):
+        _, _, edge, chain_reversed = next(span for span in arm.chain.raw_spans if span[1] >= s - 1e-6)
+        osm_reversed = net.sections[edge].osm_reversed
+        inbound_is_osm_forward = (arm.end == "b") != (chain_reversed != osm_reversed)
+        return (direction == "forward") == inbound_is_osm_forward
+    return direction in (None, "both")
+
+
+def _assign_priority(net, juncs, ctx_points):
+    """Give each OSM node at most one arm, based on geometry before checking inbound travel."""
+    points = {p["osm_node"]: p for p in (ctx_points or []) if p["kind"] in PRIORITY_CODES}
+    for nid, node in net.nodes.items():
+        if node["feature"] in PRIORITY_CODES and nid.startswith("n") and nid[1:].isdigit():
+            e, n = node["xy"]
+            points.setdefault(int(nid[1:]), {"kind": node["feature"], "e": e, "n": n})
+    arms = [(j, arm) for j in juncs for arm in j.arms]
+    if not points or not arms:
+        return
+    starts = np.array([arm.chain.raw[0 if arm.end == "a" else -1] for _, arm in arms])
+    axes = {}
+    for osm_id, point in sorted(points.items()):
+        q = np.array([point["e"], point["n"]])
+        pos = Point(q)
+        candidates = []
+        # The junction centroid can be far from an individual arm's start in a merged cluster.
+        for i in np.flatnonzero(np.linalg.norm(starts - q, axis=1) <= PRIORITY_ARM_M + PRIORITY_MATCH_M):
+            j, arm = arms[i]
+            c = arm.chain
+            # A highway=stop/give_way node is on the mapped way. Prefer its raw axis over the final
+            # centreline, which can move during fork alignment or because of an authored offset.
+            if c.id not in axes:
+                axes[c.id] = LineString(c.raw)
+            axis = axes[c.id]
+            lateral = axis.distance(pos)
+            if lateral > PRIORITY_MATCH_M:
+                continue
+            s = axis.project(pos)
+            d = s if arm.end == "a" else axis.length - s
+            if 0.5 <= d <= PRIORITY_ARM_M:
+                candidates.append((j, arm, s))
+        if len({arm.chain.id for _, arm, _ in candidates}) != 1:
+            continue
+        # A short chain can approach two junctions. Its travel direction must identify a single end.
+        inbound = [(j, arm) for j, arm, s in candidates if _priority_inbound(net, arm, s, point.get("direction"))]
+        if len(inbound) != 1:
+            continue
+        j, arm = inbound[0]
+        if j.signalized or j.roundabout:
+            continue
+        code = PRIORITY_CODES[point["kind"]]
+        if arm.key not in j.priority or code == "B-20":
+            j.priority[arm.key] = (code, osm_id)
 
 def _ang(v):
     return math.atan2(v[1], v[0])
@@ -473,13 +546,6 @@ def build_junctions(net, ctx_points=None) -> list[Junction]:
                 return True
             return any(math.hypot(p["e"] - nd["xy"][0], p["n"] - nd["xy"][1]) <= 16.0 for p in real)
         j.signalized = any(node_sig(n) for n in j.nodes)
-        j.give_way = any(net.nodes[n]["feature"] in ("highway=give_way", "highway=stop") for n in j.nodes)
-        # ADR 0279 P1 (D25): B-20 on the minor approaches - the same test as streetscape.furniture.junction_signs (an
-        # OSM highway=stop within STOP_SIGN_NEAR_M of the junction centre) or a stop node of the junction itself;
-        # roads.markings paints P-12 (not P-13) on those approaches (zał. 2 pkt 4.2.3, zał. 1 pkt 3.2.21)
-        j.stop = any(net.nodes[n]["feature"] == "highway=stop" for n in j.nodes) or any(
-            math.hypot(p["e"] - j.center[0], p["n"] - j.center[1]) < STOP_SIGN_NEAR_M
-            for p in (ctx_points or []) if p["kind"] == "highway=stop")
         if ctx_points:
             r = 25.0 + max((float(np.hypot(*(net.nodes[n]["xy"] - j.center))) for n in j.nodes), default=0)
             for p in real:
@@ -494,6 +560,7 @@ def build_junctions(net, ctx_points=None) -> list[Junction]:
             if "signalized" in ov:
                 j.signalized = bool(ov["signalized"])
                 j.emergency_signals = False
+    _assign_priority(net, juncs, ctx_points)
     for j in juncs:
         for i, a in enumerate(j.arms):
             if a.end == "a":

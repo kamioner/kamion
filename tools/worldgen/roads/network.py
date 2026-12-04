@@ -101,6 +101,7 @@ class EdgeSection:
     # the lane width of the widest station - a road whose whole cross-section changes along one graph edge (repaving
     # joint), not a lane that widens beside a gore (ADR 0095, the default)
     lane_follow: bool = False
+    osm_reversed: bool = False   # oneway=-1 normalises the edge against its source node order
     edge_lines: str | None = None   # painted edge lines in the direction of travel: none | left | right | both
     edge_line_spacing: float | None = None  # authored (ADR 0220): override edge lines (class < GP) this far apart,
                                             # axis to axis, symmetric about the carriageway centre (measured)
@@ -373,10 +374,12 @@ def load(graph: dict, origin, overrides: list | None = None) -> Network:
                           "seam_u": _seam_dir(n, bbox)}
     edges = {}
     seam_stubs = set()
+    osm_reversed = set()
     for e in sorted(graph["edges"], key=lambda e: e["id"]):
         g = np.array(e["geometry"], float) - np.array([ox, oy])
         a, b = e["from"], e["to"]
         if e["attrs"]["oneway"]["v"] == "-1":      # normalise: geometry runs in travel direction
+            osm_reversed.add(e["id"])
             g, a, b = g[::-1].copy(), b, a
             e = dict(e)
             e["attrs"] = dict(e["attrs"])
@@ -397,6 +400,8 @@ def load(graph: dict, origin, overrides: list | None = None) -> Network:
         nodes[a]["deg"] += 1
         nodes[b]["deg"] += 1
     sections = {eid: edge_section(e) for eid, (e, _, _, _) in edges.items()}
+    for eid in osm_reversed.intersection(sections):
+        sections[eid].osm_reversed = True
     net = Network(nodes=nodes, sections=sections, sec_list=[], chains=[], origin=(ox, oy))
     net.overrides_applied += cs_applied
     net.overrides_stale += cs_stale

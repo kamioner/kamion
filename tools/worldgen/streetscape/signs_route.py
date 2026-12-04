@@ -106,10 +106,16 @@ def osm_signs(pl, net, src, origin, juncs, report, codes):
     rep = {"placed": {}, "unknown": {}, "skipped_far": 0, "give_way_stop": 0}
     centres = [j.center if j.center is not None else np.mean([net.nodes[n]["xy"] for n in j.nodes], axis=0)
                for j in juncs]
+    assigned = {node: code for j in juncs for code, node in j.priority.values()}
     for nd in src["osm"]["nodes"]:
         t = nd["tags"]
         hw = t.get("highway")
         plates = parse_traffic_sign(t.get("traffic_sign"), t)
+        if nd["osm_node"] in assigned:
+            # The junction stage owns this control; retain any unrelated explicitly mapped plates.
+            plates = [code for code in plates if code != assigned[nd["osm_node"]]]
+            if not plates:
+                continue
         if not plates and hw in ("give_way", "stop") and t.get("direction") in ("forward", "backward"):
             q = np.asarray(nd["geometry"]["coordinates"], float) - origin
             if any(np.hypot(*(q - c)) < 25.0 for c in centres):
