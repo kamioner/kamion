@@ -2094,3 +2094,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dwa `painted_crossing` na łącznicach poza automatycznym przypisaniem P-10 sprawdzono oddzielnie na zastanym GLB High, z SHA256 w JSON. Oba węzły miały `off_chain` w planie obniżeń, a przekroje zawierają uskoki ok. 13–15 cm w zasięgu próby.
 - Następny krok po pomiarze Dojlid. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_crossing_access_b271.py tests/gis/test_pavements_0237.py tests/gis/test_village_street_0349.py::test_crossing_tactile_strips_geometry_and_opt_in tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b271-s25 · kadry odbioru
+
+- Skrypt audytu eksportuje stałe pozycje kamer do obu przykładów z każdego kafla, zgodne z wejściem `visual-qa.ps1 -Gate3`. Współrzędne są z siatki, odsunięcia kamer to WORKING_VALUE. Plik dla C sprawdzony przez odczyt JSON.
+- Następny krok po pomiarze. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/crossing_access_b271.py artifacts/codex-b271-s25 --render-only bialystok-dojlidy`

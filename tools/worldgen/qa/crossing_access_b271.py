@@ -225,6 +225,17 @@ def export_sections(out, region, states):
                                   choose("junction", lambda h: h >= 0.10)) if node is not None]
     palette = dict(road="#666a6f", paint="#ffffff", kerb="#ffb44c", walk="#7ec6e0", island="#9ec578")
     if examples:
+        cameras = []
+        for node in examples:
+            row = after[node]
+            e, n = row.get("local_en", row.get("origin_en"))
+            z = next(r[3] for r in row["section"] if r[0] == "paint") - standards.MARKING_LIFT
+            # WORKING_VALUE camera offsets. Fixed poses preserve the frame between imports.
+            for name, de, dn, du in (("dojscia", -7, -4, 2.5), ("z_gory", 5, -5, 20)):
+                cameras.append(dict(id=f"b271_{node}_{name}", seat="file", fov_deg=50,
+                                    pos=[e + de, n + dn, z + du], look_at=[e, n, z],
+                                    note=f"B-271 OSM {node}, {name} (WORKING_VALUE)"))
+        (out / f"{region}-kamery.json").write_text(json.dumps({"cameras": cameras}, indent=2) + "\n", encoding="utf-8")
         try:
             font_name = ImageFont.truetype("segoeui.ttf").path
         except OSError:
