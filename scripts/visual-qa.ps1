@@ -75,6 +75,29 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/env.ps1"
 . "$PSScriptRoot/visual-qa-materials.ps1"
 
+function Assert-VisualQaPng([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    try {
+        # The Windows decoder can return pixels from a prefix of a PNG. Require the complete IEND chunk as well.
+        $endChunk = [byte[]]::new(12)
+        $stream.Position = $stream.Length - $endChunk.Length
+        $stream.ReadExactly($endChunk, 0, $endChunk.Length)
+        if ([Convert]::ToHexString($endChunk) -cne '0000000049454E44AE426082') {
+            throw 'Missing complete PNG IEND chunk.'
+        }
+
+        $stream.Position = 0
+        $decoder = [Windows.Media.Imaging.PngBitmapDecoder]::new($stream, 'None', 'OnDemand')
+        $frame = $decoder.Frames[0]
+        $stride = [int][Math]::Ceiling($frame.PixelWidth * $frame.Format.BitsPerPixel / 8.0)
+        $pixels = [byte[]]::new($stride * $frame.PixelHeight)
+        $frame.CopyPixels($pixels, $stride, 0)
+    }
+    finally {
+        $stream.Dispose()
+    }
+}
+
 if (-not $OutputDir) { $OutputDir = Join-Path $ArtifactsDir "visual-qa/$Scene" }
 $OutputDir = [IO.Path]::GetFullPath($OutputDir, (Get-Location).Path)
 $log = Join-Path $LogsDir "visual-qa-$Scene-$(Get-Timestamp).log"
@@ -146,6 +169,18 @@ if ($result -and $result.Line -cmatch 'VISUALQA_RESULT: OK rendered=([0-9]+)(?:\
         $frameSummary += " ($singleFrameDirs/$($frameDirs.Count) matrix directories with one frame)"
     }
     Write-Host $frameSummary
+    if ($freshFrames.Count -gt 0) {
+        Add-Type -AssemblyName PresentationCore
+        foreach ($frame in $freshFrames) {
+            try {
+                Assert-VisualQaPng $frame.FullName
+            }
+            catch {
+                Write-Host "visual-qa: invalid PNG '$($frame.FullName)': $($_.Exception.GetBaseException().Message)" -ForegroundColor Red
+                $framesComplete = $false
+            }
+        }
+    }
 }
 elseif ($result -and $result.Line -match 'VISUALQA_RESULT: OK') {
     Write-Host 'visual-qa: missing or invalid rendered count in VISUALQA_RESULT.' -ForegroundColor Red
@@ -165,7 +200,7 @@ if ($code -eq -1073741819 -and $framesComplete) {
 # ADR 0083: second shutdown flake of 6000.3.28f1 (2 of 18 runs in truck-ext-r10): the runner finished, every frame is on
 # disk, the editor reaches "Cleanup mono", then "abort_threads: Failed aborting id ..." and the process ends with a
 # non-zero code and NO crash stack (the log just stops after "debugger-agent: Unable to listen"). Accept only when all of
-# it is proven: VISUALQA_RESULT: OK rendered=N, N fresh PNGs, "Cleanup mono" and the abort_threads line AFTER the result
+# it is proven: VISUALQA_RESULT: OK rendered=N, N fresh readable PNGs, "Cleanup mono" and the abort_threads line AFTER the result
 # line, and no crash marker anywhere in the log. Anything else stays a failure.
 if ($code -ne 0 -and $framesComplete) {
     $after = $result.LineNumber

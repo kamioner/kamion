@@ -2697,3 +2697,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-437–B-439, TOP-20, wierszem ODBIOR-12 i dowodami. Kopie i odsyłacze zweryfikowano. Odbiór artefaktów #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r30-s25/WYNIKI.md'`.
+
+### codex-b437-s25 — integralność PNG Visual QA
+- Przeczytano zasady, ADR 0051 i 0083, HANDOVER i raporty. B-437 jest otwarte. Wrapper z B-396 liczy świeże i niepuste pliki, a sonda rundy 30 wykazała akceptację obrazu uciętego do 33 B.
+- Następny krok: `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1 -Observe` po dodaniu prób dla uszkodzonego kadru.
+
+- Rozszerzono atrapę Unity o trzy warianty uszkodzenia PNG, oba wyjątki zamknięcia, macierz oraz uszkodzone pliki pomocnicze. Na kodzie bazowym wszystkie sześć przypadków uszkodzonych głównych kadrów błędnie daje kod 0.
+- Następny krok: wdrożyć kontrolę IEND i odczyt pikseli, następnie `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`.
+
+- Wrapper sprawdza końcową sekcję IEND i odczyt pikseli przez systemowy dekoder Windows. Sześć wadliwych prób zmieniło kod z 0 na 1. Wynik wrappera po zmianie: 27/27. Uzupełniono ADR 0051.
+- Następny krok: sprawdzić `Get-Content artifacts/codex-b437-s25/pytest-gis.log`, obejrzeć plansze przed/po i archiwalne PNG oraz opublikować WYNIKI.md.
+
+- Odbiór offline: 27/27 Visual QA i 77/77 GIS. Obejrzano pięć PNG, w tym archiwalne High clear i overcast. Opublikowano WYNIKI.md i sprawdzono odsyłacze oraz SHA-256 dowodów. Świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b437-s25/WYNIKI.md'` i wykonać opisaną kontrolę High clear/overcast przed i po integracji.
