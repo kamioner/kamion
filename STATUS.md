@@ -2023,3 +2023,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 356/356. Cztery kontrole jednorodne zachowały wartości eksportu przed i po. Cztery próby dzielone dały 45,44 m pusty / 47,98 m 40 t, przesunięcie ciągnika ±2,84 / ±4,09 m i maksymalny kąt przegubu 24,38° / 9,18°. Poślizg i aktywacja ABS zamieniają się stronami.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/physics tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b244-s25 · dokumentacja próby
+
+- Obejrzano oba PNG 960 × 600. W `docs/PHYSICS_VALIDATION.md` §6j zapisano sposób odtwarzania i warunki odniesienia. Raport WYNIKI.md zawiera macierz 8 przypadków oraz instrukcję dla lidera po #12.
+- Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-b244-s25/pytest.log -Tail 15`, potem skopiować raport, PNG, CSV i logi do wspólnego katalogu dowodów.
