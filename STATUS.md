@@ -2209,3 +2209,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-304 otwarte w bazie 027bf9722. Raport rundy 14, HANDOVER i ADR 0328/0329 opisują bank i lukę. Kod detektora nadal pomija resztkę ramki i uznaje cyfrową ciszę za segment.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_gps_split_take.py (po dodaniu przypadków regresji).
+
+## codex-b304-s25 · próba przed poprawką
+
+- Dodano 12 regresji offline. Na bazowym kodzie 11 FAIL i 1 PASS, zapis w `artifacts/codex-b304-s25/pytest-before.log`.
+- Następny krok po zmianie detektora i diagnostyki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_gps_split_take.py (z `soundfile` w PYTHONPATH).
