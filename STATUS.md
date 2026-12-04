@@ -2241,3 +2241,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-314 nadal otwarte na `d8e750e81`. HANDOVER odnotowuje zlecenie, a `--mode scenes` porównuje z logiem tylko złożone sceny regionów. BUILD-12 i EditorBuildSettings potwierdzają ścieżki Boot i DrivingLab. Przeczytano ADR 0235/0261.
 - Następny krok po dodaniu prób: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist/test_build_hygiene.py -k build12_startup_scenes`.
+
+- Próba przed zmianą: 2/8 zaliczone (komplet 274 i 326 scen). Każdy z sześciu logów z brakami scen startowych błędnie zwrócił 0 przy komplecie scen regionalnych.
+- Następny krok: `git diff -- scripts/build12-scope.py scripts/check-build-scenes.py` po dodaniu wymaganych ścieżek do porównania logu.
