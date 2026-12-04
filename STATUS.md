@@ -2301,3 +2301,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Reprodukcja CSV: 2 × 14,83 s dawały PASS, podobnie seria z trzecią próbą z niezaliczonym oknem PROXY lub bez czasu do 80 km/h. 13 nowych testów wykazało brak stanu `INCOMPLETE` w starym formacie.
 - Następny krok: `git diff -- scripts/gate12_telemetry.py` po dodaniu wspólnej oceny kompletu 1–3.
+
+- Wspólna ocena `s080_solo_1..3` i `c50_solo_1..3` podaje `INCOMPLETE` w JSON i Markdown, wyklucza brakujące i odrzucone próby, a dla kompletu stosuje dotychczasowe ±3%. `tests/scripts`: 19/19.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
