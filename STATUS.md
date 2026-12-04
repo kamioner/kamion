@@ -2463,3 +2463,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest 84/84 w 57,97 s. Obejrzano archiwalne plansze High clear i overcast. Opublikowano WYNIKI.md z B-407–B-410, sprawdzono 11 sum SHA-256 i 22 odsyłacze. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline e7314689c..codex-backlog-r21-s25`, potem wprowadzenie propozycji i odbiór według WYNIKI.md.
+
+## codex-b410-s25
+
+- Krok 1. Audyt bazy 3b88f46d9, HANDOVER, raportów rundy 21 i D3D12 oraz ADR 0291 potwierdził otwarte B-410. Wrapper wywołuje `-Acquire` bez sprawdzenia kodu wyjścia.
+- Następny krok. `pwsh -NoProfile -File tests/scripts/test-crash-repro-slot.ps1` po przygotowaniu atrap do próby przed i po zmianie.
