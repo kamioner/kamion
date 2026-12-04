@@ -2075,3 +2075,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/worldgen/streetscape/water.py tests/gis/test_water_0213.py docs/adr/0213-woda-dk65-03.md`
 - Krok 2. Zakotwiczono mokry narożnik do wspólnego NMT i zastąpiono sumę korekt ograniczonym mieszaniem celów. Dopisano regułę do ADR 0213 oraz regresję czterech kafli i krótkiego przecięcia.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_water_0210.py tests/gis/test_water_0213.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 3. W próbie czterech kafli maksymalny uskok 1,0/4,5 m → 0 m i nadstrzał 2,0 → 0 m. Pilotaż Supraśli odczytano z NMT i water_sources; 24 wspólne węzły, różnica 0,107 mm przed i po, 43 628 trójkątów przed i po w próbie bez maski drogi. Obejrzano PNG offline.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b261-s25/proba.py --inventory`
