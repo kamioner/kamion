@@ -2008,3 +2008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
+
+## codex-b237-s25 · rozpoznanie
+
+- Baza `27b19e610`. B-237 w raporcie rundy 11; w HANDOVER i raportach brak dowodu wdrożenia. `trend_between` zwraca liczebność kohorty, lecz odrzuca puste wartości osobno przy każdej medianie bez ich rozliczenia. ADR 0111 § r2 określa kwalifikację par i znaczenie trendu.
+- Następny krok. `git diff -- tools/refs/sbs_report.py tools/refs/sbs_report_template.html tests/gis/test_sbs_report.py` po dodaniu liczebności per metryka i regresji.
