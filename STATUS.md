@@ -2602,3 +2602,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b425-s25 — świeżość plansz audytu mapy
 - W bazie `41cf32fec` oraz w centralnych raportach i HANDOVER brak wdrożenia B-425. `sheets` pomija istniejący JPEG według samego ID kamery. Przeczytano reguły, anti-slop, ADR 0010, 0103 i 0246 oraz kryteria rundy 26.
 - Następny krok po dodaniu przypadku regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
+
+- Dodano regresję CLI opartą na porównaniu bajtów miniatury i planszy z przebiegiem w pustym katalogu. Test odtworzył błąd na zmianie `--render-dir` (1 FAIL).
+- Następny krok: `rg -n 'def sheets|if not q.exists' scripts/map-audit-sheets.py`, potem przebudować miniatury bez odczytu poprzednich JPEG-ów.
