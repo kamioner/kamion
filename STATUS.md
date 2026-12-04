@@ -2607,3 +2607,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-426: perfgate odrzuca obecny CSV, gdy brak t_s >= warmup_s. CLI zwraca 1, wskazuje granicę, 0 klatek w oknie i 3 próbki w pliku. Zestaw tools/perf 101/101, w tym regresje temperatury i baterii.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- B-426 odebrane offline. Cztery bramki GIS 77/77. Obejrzano PNG przed/po i zweryfikowano 15 kopii raportu oraz dowodów w centralnym artifacts. Kontrola Unity nie dotyczy, 0 kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: `git diff 41cf32fec..codex-b426-s25 -- tools/perf`, potem zintegrować gałąź i powtórzyć check na zapisanym CSV według WYNIKI.md.
