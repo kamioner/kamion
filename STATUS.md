@@ -2739,3 +2739,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline: 361/361 w 161,99 s, w tym 22/22 kolektora i 77/77 GIS. Z ZIP-ów wyprowadzono pomiar oraz plansze przed i po. Obejrzano cztery PNG, w tym archiwalne High clear i overcast. Kafle do odświeżenia: 0.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b440-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować dowody i porównać SHA-256.
+
+- Opublikowano WYNIKI.md i dowody w artifacts/codex-b440-s25. Zweryfikowano 9/9 sum SHA-256 i 9/9 odsyłaczy. Odbiór paczki #12 i świeże kadry pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b440-s25/WYNIKI.md'` i wykonać kontrolę na paczce builda.
