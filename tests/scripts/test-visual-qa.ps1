@@ -19,8 +19,11 @@ $ArtifactsDir = $ProjectPath
 $LogsDir = $ProjectPath
 function Get-Timestamp { 'fake-qa' }
 function Show-UnityLogErrors([string]$LogFile) {}
-function Write-FakePng($Path) {
+function Write-FakePng($Path, [string]$Damage = '') {
     $png = [Convert]::FromBase64String('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jYgAAAABJRU5ErkJggg==')
+    if ($Damage -eq 'header-only') { $png = $png[0..32] }
+    if ($Damage -eq 'no-idat') { $png = $png[0..32] + $png[($png.Length - 12)..($png.Length - 1)] }
+    if ($Damage -eq 'no-iend') { $png = $png[0..($png.Length - 13)] }
     [IO.File]::WriteAllBytes($Path, $png)
 }
 function Invoke-UnityBatch {
@@ -36,7 +39,8 @@ function Invoke-UnityBatch {
                 $variant = Join-Path $dest "$size-$light"
                 New-Item -ItemType Directory -Path $variant | Out-Null
                 if ($case -ne 'matrix-missing' -or $variant -notlike '*2560x1080-night') {
-                    Write-FakePng (Join-Path $variant 'cab-driver.png')
+                    $damage = if ($case -eq 'matrix-corrupt' -and $size -eq '2560x1080' -and $light -eq 'night') { 'header-only' }
+                    Write-FakePng (Join-Path $variant 'cab-driver.png') $damage
                 }
             }
         }
@@ -49,6 +53,15 @@ function Invoke-UnityBatch {
             Write-FakePng (Join-Path $dest 'cab-dash.png')
         }
         if ($case -eq 'empty-file') { New-Item -ItemType File -Path (Join-Path $dest 'cab-dash.png') | Out-Null }
+        if ($case -like '*-header-only') { Write-FakePng (Join-Path $dest 'cab-dash.png') 'header-only' }
+        if ($case -eq 'plain-no-idat') { Write-FakePng (Join-Path $dest 'cab-dash.png') 'no-idat' }
+        if ($case -eq 'plain-no-iend') { Write-FakePng (Join-Path $dest 'cab-dash.png') 'no-iend' }
+        if ($case -eq 'plain-auxiliary-corrupt') {
+            Write-FakePng (Join-Path $dest 'cab-dash.png')
+            foreach ($auxiliary in 'cab-driver_mask.png', 'cab-driver_envcube.png', 'mirror_L.png', 'mirror_R.png') {
+                Write-FakePng (Join-Path $dest $auxiliary) 'header-only'
+            }
+        }
         if ($case -like '*-envcube') { Write-FakePng (Join-Path $dest 'cab-driver_envcube.png') }
         if ($case -eq 'plain-mask') { Write-FakePng (Join-Path $dest 'cab-driver_mask.png') }
         if ($case -eq 'plain-mirror') { Write-FakePng (Join-Path $dest 'mirror_L.png') }
@@ -81,13 +94,19 @@ function Invoke-UnityBatch {
         @{ Name = 'plain-envcube'; Code = 1; Count = '1/2' }
         @{ Name = 'plain-mirror'; Code = 1; Count = '1/2' }
         @{ Name = 'empty-file'; Code = 1; Count = '1/2' }
+        @{ Name = 'plain-header-only'; Code = 1; Count = '2/2'; Invalid = 'cab-dash.png' }
+        @{ Name = 'plain-no-idat'; Code = 1; Count = '2/2'; Invalid = 'cab-dash.png' }
+        @{ Name = 'plain-no-iend'; Code = 1; Count = '2/2'; Invalid = 'cab-dash.png' }
+        @{ Name = 'plain-auxiliary-corrupt'; Code = 0; Count = '2/2' }
         @{ Name = 'no-count'; Code = 1; Message = 'missing or invalid rendered count' }
         @{ Name = 'zero-count'; Code = 1; Message = 'missing or invalid rendered count' }
         @{ Name = 'd3d-complete'; Code = 0; Count = '2/2'; Message = 'accepted' }
+        @{ Name = 'd3d-header-only'; Code = 1; Count = '2/2'; Invalid = 'cab-dash.png' }
         @{ Name = 'd3d-stale'; Code = 1; Count = '1/2' }
         @{ Name = 'd3d-envcube'; Code = 1; Count = '1/2' }
         @{ Name = 'd3d-other'; Code = 1; Count = '2/2' }
         @{ Name = 'mono-complete'; Code = 0; Count = '2/2'; Message = 'accepted' }
+        @{ Name = 'mono-header-only'; Code = 1; Count = '2/2'; Invalid = 'cab-dash.png' }
         @{ Name = 'mono-stale'; Code = 1; Count = '1/2' }
         @{ Name = 'mono-envcube'; Code = 1; Count = '1/2' }
         @{ Name = 'mono-before'; Code = 1; Count = '2/2' }
@@ -95,6 +114,7 @@ function Invoke-UnityBatch {
         @{ Name = 'other-crash'; Code = 7; Count = '2/2' }
         @{ Name = 'matrix-complete'; Code = 0; Count = '9/9' }
         @{ Name = 'matrix-missing'; Code = 1; Count = '9/9'; Message = '7/9 matrix directories' }
+        @{ Name = 'matrix-corrupt'; Code = 1; Count = '9/9'; Invalid = '2560x1080-night/cab-driver.png' }
     )
     $failures = foreach ($case in $cases) {
         $dest = Join-Path $fixture $case.Name
@@ -108,12 +128,14 @@ function Invoke-UnityBatch {
         $output = & pwsh -NoProfile -File "$scripts/visual-qa.ps1" -Scene DrivingLab -Tier High -Pc -OutputDir $dest 2>&1
         $code = $LASTEXITCODE
         $message = $output -join "`n"
-        $summary = ($output | Where-Object { "$_" -match 'fresh main PNGs|invalid rendered count|accepted|visual-qa FAILED|\.png\s+\d+ KB' }) -join ' | '
+        $summary = ($output | Where-Object { "$_" -match 'fresh main PNGs|invalid rendered count|invalid PNG|accepted|visual-qa FAILED|\.png\s+\d+ KB' }) -join ' | '
         $summary = $summary.Replace($fixture, '<fixture>')
         Write-Host "$($case.Name) exit=$code | $summary"
         $count = $case['Count']
+        $invalid = if ($case.Invalid) { [IO.Path]::GetFullPath((Join-Path $dest $case.Invalid)) }
         if ($code -ne $case.Code -or ($count -and $message -notlike "*$count fresh main PNGs*") -or
             ($case.Message -and $message -notlike "*$($case.Message)*") -or
+            ($invalid -and -not $message.Contains("invalid PNG '${invalid}'")) -or
             ($case.Code -ne 0 -and $message -match 'frames; accepted')) {
             $case.Name
         }

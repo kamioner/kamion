@@ -2701,3 +2701,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b437-s25 — integralność PNG Visual QA
 - Przeczytano zasady, ADR 0051 i 0083, HANDOVER i raporty. B-437 jest otwarte. Wrapper z B-396 liczy świeże i niepuste pliki, a sonda rundy 30 wykazała akceptację obrazu uciętego do 33 B.
 - Następny krok: `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1 -Observe` po dodaniu prób dla uszkodzonego kadru.
+
+- Rozszerzono atrapę Unity o trzy warianty uszkodzenia PNG, oba wyjątki zamknięcia, macierz oraz uszkodzone pliki pomocnicze. Na kodzie bazowym wszystkie sześć przypadków uszkodzonych głównych kadrów błędnie daje kod 0.
+- Następny krok: wdrożyć kontrolę IEND i odczyt pikseli, następnie `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`.
