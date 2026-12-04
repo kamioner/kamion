@@ -2631,3 +2631,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Parser sprawdza powtórzenia przy tworzeniu indeksu po strip(). check i compare zwracają kod 2 bez standardowego wyjścia dla duplikatu, a poprawny CSV z pustym ab nadal przechodzi.
 - Następny krok: `Set-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests`.
+
+- Odbiór offline zakończony. Perfgate 106/106, cztery bramki GIS 77/77, audio 262/262. Obejrzano obie plansze PNG. Raport i dowody skopiowano do centralnych artifacts i sprawdzono sumy plików. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff e1a425aa6..codex-b430-s25 -- tools/perf`; dowody i instrukcja odbioru w `artifacts/codex-b430-s25/WYNIKI.md`.
