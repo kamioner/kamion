@@ -2657,3 +2657,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja obu klipów parkowania zgłasza nazwę WAV i brak niezerowych próbek przed utworzeniem katalogu wyników. Dodano regresje CLI dla obu perspektyw i przypadek szczytu w próbce 0.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` i próba proba.py after.
+
+- Odbiór offline zaliczony. Oba ciche WAV dają kod 1 i 0 plików. Oryginał daje 52 wiersze po 2,75 ms, a szczyt na pierwszej próbce 0,00 ms. Zgodne SHA-256 8 archiwów wynikowych przed i po dla poprawnych prób. Obejrzano wykresy i archiwalne plansze DrivingLab High clear/overcast.
+- Testy audio 265/265 i GIS 77/77. Raport WYNIKI.md wraz z kopiami dowodów w centralnych artifacts. Kontrola playera #12 UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b433-s25/WYNIKI.md' -Encoding utf8`.
