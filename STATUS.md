@@ -2039,3 +2039,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Pytest przez wgpy.cmd: 270/270 (dystrybucja 92, PC perf 92, Blender 9, budżety GIS 77). HUD .NET 16/16, walidacja eksportu kabiny CHECK PASS, składnia pc-metrics.ps1 poprawna.
 - Zweryfikowano 233 → 253 unikalne ID oraz 40 wierszy rundy 11 względem raportu źródłowego. Obejrzano archiwalne PNG dla High clear i overcast oraz prób B-180. Kafle do odświeżenia: brak. Odbiór Unity i playera #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12. git log --first-parent --oneline e542311bc..codex-docs-merge3-s25. Procedury odbioru i dowody są w artifacts/codex-docs-merge3-s25/WYNIKI.md.
+
+## codex-sbs-merge-s25 · rozpoznanie
+
+- B-235 i B-237 są w historii gałęzi startowej `c6d5e5f1e`. B-236 i B-238 mają osobne odbiory offline, ale ich gałęzie nie są przodkami HEAD. Nie odnaleziono wspólnego odbioru.
+- Następny krok. `git merge --no-ff --no-commit codex-b236-s25`
