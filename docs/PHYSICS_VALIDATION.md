@@ -239,6 +239,12 @@ Windows reference PC nor a phone.
 
 Solo tractor: about 2–3 µs. This was measured on the desktop, **not** on a phone. The Samsung A budget (ADR 0004) still has to be measured.
 
+The `Scenario step timing` table in `summary.md` reports the number of fixed steps actually executed
+and their mean measured time. The sum covers model and body integration, including the step that
+triggers early termination. Each timed step contributes once regardless of `sampleEvery`.
+A run with zero steps reports zero for both columns. The dedicated `--bench` and `--robustness` CPU profiles
+use their own warm-up and timed loops.
+
 ## 5. Plot review (PNGs looked at) and what was fixed
 
 Reviewed:

@@ -2111,3 +2111,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~Run_StepMeanMatchesTelemetry` po przygotowaniu regresji na bazowym kodzie.
 - Krok 2. Próba bazowa z telemetrią CSV wykazała 3/6 niepowodzeń. Mianowniki przy rzadkim zapisie: 4 dla 3 kroków, 6 dla 4 i 5200 dla 5135 po `wheel_lift`. Log `dotnet-przed.log`.
 - Następny krok: wdrożyć licznik w `ScenarioRunner.Run` i tabelę w `summary.md`, potem `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~Run_StepMeanMatchesTelemetry`.
+- Krok 3. Licznik rośnie po każdym pomiarze i zasila średnią oraz tabelę `Scenario step timing`. Regresja 6/6 PASS, także 5135 kroków dla obu gęstości `wheel_lift` i 0 przy pustym przebiegu.
+- Następny krok: `dotnet test tools/physics-runner -c Release`, pełny runner i cztery testy GIS przez `wgpy.cmd`.

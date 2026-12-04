@@ -136,6 +136,7 @@ namespace PhysicsRunner
             }
             md.AppendLine("| scenario | metric | value | min | max | status | source |");
             md.AppendLine("|---|---|---|---|---|---|---|");
+            var timings = new StringBuilder();
             int failed = 0, run = 0, checks = 0;
             foreach (var sc in Scenario.LoadAll(scenDir))
             {
@@ -145,6 +146,7 @@ namespace PhysicsRunner
                     LoadRunDefinitions());
                 sw.Stop();
                 run++;
+                timings.AppendLine($"| {sc.id} | {r.StepsExecuted} | {r.MeanStepMicros:G10} |");
                 Console.WriteLine($"[{(r.Passed ? "PASS" : "FAIL")}] {sc.id}  ({sw.Elapsed.TotalSeconds:F1}s wall)");
                 foreach (var c in r.Checks)
                 {
@@ -159,6 +161,13 @@ namespace PhysicsRunner
                     Console.WriteLine($"    golden updated: tests/golden/{sc.id}.csv");
                 }
             }
+
+            md.AppendLine();
+            md.AppendLine("## Scenario step timing");
+            md.AppendLine();
+            md.AppendLine("| scenario | executed steps | mean us per step |");
+            md.AppendLine("|---|---|---|");
+            md.Append(timings);
 
             if (only == null && multi && scenDir == RepoPaths.ScenariosDir && !maxLaunchGear.HasValue)
             {

@@ -39,6 +39,8 @@ namespace PhysicsRunner.Sim
         public double CircleRadius;
         public double Dt;
         public double SampleDt;
+        /// <summary>Number of timed fixed steps, including the step that triggers an early stop.</summary>
+        public int StepsExecuted;
         public double MeanStepMicros;
         public double StaticKingpinLoad;
         public double TotalMass;
@@ -401,6 +403,7 @@ namespace PhysicsRunner.Sim
                     StepBodies(s, dt);
                     sw.Stop();
                     ticks += sw.ElapsedTicks;
+                    res.StepsExecuted++;
                     t += dt;
                     double us = sw.ElapsedTicks * 1e6 / Stopwatch.Frequency;
                     csv?.Write(s, inp, us);
@@ -420,7 +423,7 @@ namespace PhysicsRunner.Sim
                 }
             }
             finally { csv?.Dispose(); }
-            res.MeanStepMicros = steps > 0 ? ticks * 1e6 / Stopwatch.Frequency / Math.Max(1, res.Samples.Count * every) : 0;
+            res.MeanStepMicros = res.StepsExecuted > 0 ? ticks * 1e6 / Stopwatch.Frequency / res.StepsExecuted : 0;
             res.ArticulationLimitDeg = ArticulationLimitDeg(s);
             res.CouplingEvents = s.Combo.FifthWheel.CouplingEvents;
             res.UncouplingEvents = s.Combo.FifthWheel.UncouplingEvents;

@@ -46,13 +46,14 @@ namespace PhysicsRunner.Tests
                     .ToArray();
                 double expectedMean = times.Length == 0 ? 0 : times.Average();
                 _out.WriteLine(FormattableString.Invariant(
-                    $"sampleEvery={sampleEvery} early={endEarly} planned={plannedSteps} csvSteps={times.Length} samples={result.Samples.Count} csvMean={expectedMean:G10} runMean={result.MeanStepMicros:G10}"));
+                    $"sampleEvery={sampleEvery} early={endEarly} planned={plannedSteps} csvSteps={times.Length} samples={result.Samples.Count} csvMean={expectedMean:G10} runMean={result.MeanStepMicros:G10} executed={result.StepsExecuted}"));
 
                 Assert.False(result.NanDetected);
                 if (endEarly)
                     Assert.InRange(times.Length, 1, plannedSteps - 1);
                 else
                     Assert.Equal(normalSteps, times.Length);
+                Assert.Equal(times.Length, result.StepsExecuted);
                 // CSV stores timings with six significant digits.
                 double tolerance = expectedMean * 5e-6;
                 Assert.InRange(result.MeanStepMicros, expectedMean - tolerance, expectedMean + tolerance);
