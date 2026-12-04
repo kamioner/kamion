@@ -2592,3 +2592,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono cztery luki: sprzeczne oświetlenie w manifeście G3, stary kadr na planszy audytu, `VALID` bez klatek po rozgrzewce i `NaN` w JSON ciemnych tonów. Przeszukano 708 dostępnych raportów WYNIKI według nazw narzędzi i objawów. Wyniki w `artifacts/codex-backlog-r26-s25/proby.json`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Obejrzano cztery PNG: dwie próby syntetyczne i archiwalne pary High clear oraz High overcast. Testy: 77 GIS zaliczonych, 175 narzędziowych zaliczonych i 6 warunkowo pominiętych na Windows.
+- Następny krok: `Get-Content 'artifacts/codex-backlog-r26-s25/WYNIKI.md' -Encoding utf8`, zweryfikować odsyłacze i skopiować dowody do centralnych artifacts.
