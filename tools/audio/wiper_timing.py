@@ -181,8 +181,6 @@ def main():
         cycles = load_cycles(args.trace)
     except ValueError as exc:
         parser.exit(1, f"{args.trace}: {exc}\n")
-    args.output.mkdir(parents=True, exist_ok=True)
-
     inputs = []
 
     def read(name):
@@ -194,7 +192,11 @@ def main():
     sweeps = {}
     clicks = {}
     for suffix in ("", "_cab"):
-        clicks[suffix] = read("wiper_park" + suffix)
+        name = "wiper_park" + suffix
+        rate, samples = read(name)
+        if not np.any(samples):
+            parser.exit(1, f"{CLIPS / (name + '.wav')}: silent park clip (no non-zero PCM samples)\n")
+        clicks[suffix] = rate, samples
         for weather in ("dry", "wet"):
             rate, samples = read(f"wiper_{weather}{suffix}")
             sweeps[weather, suffix] = rate, friction(samples, rate)
@@ -207,6 +209,7 @@ def main():
                 rows.append(dict(scenario=scenario, cycle=index, weather=weather,
                                  perspective="cab" if suffix else "ext",
                                  **{key: round(value, 6) for key, value in row.items()}))
+    args.output.mkdir(parents=True, exist_ok=True)
     write_rows(args.output / "wav-inputs.csv", inputs)
     write_rows(args.output / "wav-timing.csv", rows)
     plot_fast(args.output / "01-przed-pitch.png", cycles["Fast"][0], sweeps, clicks, False)

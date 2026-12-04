@@ -2654,3 +2654,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba na bazie potwierdziła obie usterki. Każda kopia z 4800 zerowymi próbkami przy 48 kHz daje kod 0, 52 wiersze i 4 pliki. Wadliwa perspektywa przechodzi z 2,75 na 0,00 ms.
 - Następny krok: zmienić odczyt stuku i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b433-s25/proba.py after`.
+
+- Walidacja obu klipów parkowania zgłasza nazwę WAV i brak niezerowych próbek przed utworzeniem katalogu wyników. Dodano regresje CLI dla obu perspektyw i przypadek szczytu w próbce 0.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` i próba proba.py after.
