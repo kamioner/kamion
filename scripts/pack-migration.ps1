@@ -9,29 +9,50 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Repo = (Resolve-Path "$PSScriptRoot/..").Path
-New-Item -ItemType Directory -Force $Out | Out-Null
+$Out = (New-Item -ItemType Directory -Path $Out -Force).FullName
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $log = Join-Path $Out 'MANIFEST.txt'
 "Kamion — paczki przenosin, $(Get-Date -Format s), repo $Repo, main $(git -C $Repo rev-parse --short HEAD)" | Set-Content $log
 
 function Pack([string]$name, [string[]]$sources) {
+    # Robocopy używa kodów 1–7 również przy udanym kopiowaniu.
+    $PSNativeCommandUseErrorActionPreference = $false
     $zip = Join-Path $Out "kamion-$name.zip"
-    if (Test-Path $zip) { Remove-Item $zip }
-    $stage = Join-Path $env:TEMP "kamion-pack-$name"
-    if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-    New-Item -ItemType Directory -Force $stage | Out-Null
-    foreach ($s in $sources) {
-        if (-not (Test-Path $s.Split('|')[0])) { "  BRAK: $s" | Add-Content $log; continue }
-        $src, $rel = $s.Split('|')
-        $dst = Join-Path $stage $rel
-        # /XJ = nie wchodź w junctiony; kopia, żeby zip miał ścieżki względne od korzenia
-        robocopy $src $dst /E /XJ /NFL /NDL /NJH /NJS /R:1 /W:1 | Out-Null
+    $id = [guid]::NewGuid()
+    $tempRoot = [IO.Path]::TrimEndingDirectorySeparator((Resolve-Path -LiteralPath $env:TEMP).Path)
+    $stage = Join-Path $tempRoot "kamion-pack-$id"
+    $pendingZip = Join-Path $Out "kamion-$name.$id.tmp"
+    New-Item -ItemType Directory -Path $stage | Out-Null
+    try {
+        foreach ($s in $sources) {
+            $src, $rel = $s.Split('|')
+            if (-not (Test-Path -LiteralPath $src)) {
+                "  BRAK: $s" | Add-Content -LiteralPath $log
+                continue
+            }
+            $dst = Join-Path $stage $rel
+            # /XJ pomija junctiony. Kopia nadaje wpisom ZIP ścieżki względne od korzenia.
+            robocopy.exe $src $dst /E /XJ /NFL /NDL /NJH /NJS /R:1 /W:1 | Out-Null
+            $copyCode = $LASTEXITCODE
+            if ($copyCode -ge 8) {
+                throw "Robocopy (kod $copyCode), paczka '$name', źródło '$src'."
+            }
+        }
+
+        [IO.Compression.ZipFile]::CreateFromDirectory($stage, $pendingZip, [IO.Compression.CompressionLevel]::NoCompression, $false)
+        $h = (Get-FileHash -LiteralPath $pendingZip -Algorithm SHA256).Hash
+        $size = (Get-Item -LiteralPath $pendingZip).Length / 1GB
+        [IO.File]::Move($pendingZip, $zip, $true)
+        "{0}  {1:N2} GB  {2}" -f (Split-Path $zip -Leaf), $size, $h | Add-Content -LiteralPath $log
+        Write-Host "OK $zip"
+    } finally {
+        [IO.File]::Delete($pendingZip)
+        $resolvedStage = (Resolve-Path -LiteralPath $stage).Path
+        if ($resolvedStage -ne $stage -or (Split-Path -Parent $resolvedStage) -ne $tempRoot) {
+            throw "Katalog pakowania poza katalogiem tymczasowym: $resolvedStage"
+        }
+        Remove-Item -LiteralPath $resolvedStage -Recurse -Force
     }
-    [IO.Compression.ZipFile]::CreateFromDirectory($stage, $zip, [IO.Compression.CompressionLevel]::NoCompression, $false)
-    Remove-Item $stage -Recurse -Force
-    $h = (Get-FileHash $zip -Algorithm SHA256).Hash
-    "{0}  {1:N2} GB  {2}" -f (Split-Path $zip -Leaf), ((Get-Item $zip).Length / 1GB), $h | Add-Content $log
-    Write-Host "OK $zip"
 }
 
 $raw = Join-Path $Repo 'Data\raw'

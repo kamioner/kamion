@@ -43,6 +43,7 @@ function Measure-Archive([string]$out, [string]$label, [bool]$nativeErrors = $fa
         $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
     }
 
+    $diagnostic = [regex]::Match(($output -join "`n"), "(?s)Robocopy \(kod (\d+)\), paczka 'A-dane-male', źródło\b.*?fixture-memory")
     $result = [pscustomobject]@{
         Code = $code
         Entries = $entries
@@ -51,7 +52,7 @@ function Measure-Archive([string]$out, [string]$label, [bool]$nativeErrors = $fa
         HashMatches = [bool]($hash -and ($manifest -match "$hash$"))
         Ready = [bool]($manifest -match '^GOTOWE ')
         Ok = [bool]("$output" -match 'OK .*kamion-A-dane-male\.zip')
-        Diagnostic = [bool]("$output" -match 'Robocopy.*(?:kod|code)\D*9\b.*fixture-memory')
+        Diagnostic = $diagnostic.Success -and [int]$diagnostic.Groups[1].Value -ge 8
         Skipped = -not (Get-ChildItem -LiteralPath $out -Filter '*.zip' | Where-Object Name -Match '^kamion-[BC]-')
         TempClean = -not ((Get-ChildItem -LiteralPath $env:TEMP) -or
             (Get-ChildItem -LiteralPath $out -Force | Where-Object Name -NotIn 'MANIFEST.txt', 'kamion-A-dane-male.zip', 'NOWY-PC-KAMION.md'))
@@ -91,9 +92,10 @@ $PSNativeCommandUseErrorActionPreference = [bool]::Parse($NativeErrors)
     } finally { $lock.Dispose() }
     $preserved = $success.Hash -and ($success.Hash -eq $retry.Hash)
     Write-Host "poprzedni_zip_zachowany=$preserved"
+    $recovery = Measure-Archive "$scratch/existing" 'po_zwolnieniu_blokady'
 
     if (-not $Observe) {
-        foreach ($result in $success, $native) {
+        foreach ($result in $success, $native, $recovery) {
             if ($result.Code -ne 0 -or $result.Entries.Count -ne 2 -or
                 'Data/raw/refs/czytelny.txt' -notin $result.Entries -or
                 '_pamiec-claude/memory/blokada.txt' -notin $result.Entries -or
@@ -109,6 +111,9 @@ $PSNativeCommandUseErrorActionPreference = [bool]::Parse($NativeErrors)
         }
         if ($fresh.Hash -or -not $preserved) {
             throw 'Blokada zmieniła zawartość katalogu paczek.'
+        }
+        if ($recovery.Hash -eq $success.Hash) {
+            throw 'Sukces po zwolnieniu blokady powinien opublikować zmienioną paczkę.'
         }
     }
 } finally {

@@ -2496,3 +2496,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba na pełnym wejściu skryptu potwierdziła sukces 2/2 i obie błędne publikacje pod blokadą (1/2, SHA-256, kod 0). Nieudane powtórzenie nadpisało wcześniejszy ZIP.
 - Następny krok. Sprawdzić kod każdego Robocopy przed kompresją, opublikować ZIP po zapisie i haszowaniu pliku tymczasowego, a potem uruchomić `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`.
+
+- Krok 3. Sprawdzanie kodów Robocopy działa dla zwykłej sesji i przy włączonych błędach poleceń natywnych. Kod 8 pod blokadą kończy skrypt kodem 1 przed publikacją. Poprzedni ZIP 2/2 zachowuje SHA-256, a po zwolnieniu blokady można go zastąpić.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem obejrzeć plansze dowodowe i opublikować raport.
