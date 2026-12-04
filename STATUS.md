@@ -2300,3 +2300,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba CLI na kopii potwierdziła zapis NaN i Infinity oraz akceptację zera i liczby ujemnej. Test regresji przed poprawką: 24 niezaliczone odmowy, 1 zaliczony poprawny eksport.
 - Następny krok po wdrożeniu walidacji: pwsh -NoProfile -File artifacts/codex-b350-s25/proba.ps1 -Stan po
+
+- Walidacja length_m i ścisły zapis JSON wdrożone. W próbie CLI po zmianie 5/5 wadliwych wejść zachowało SHA-256, poprawne odświeżyło katalog. Testy katalogu, startu i cztery bramki budżetowe: 271/271.
+- Następny krok: git diff --check 1586800e2..HEAD i zapis WYNIKI.md z logami oraz obejrzanymi PNG.
