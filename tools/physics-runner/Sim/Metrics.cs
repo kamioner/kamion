@@ -48,6 +48,36 @@ namespace PhysicsRunner.Sim
                     for (int i = i0; i <= i1; i++) worst = Math.Max(worst, -Vec3.Dot(s[i].Pos - p0, dir));
                     return worst;
                 }
+                case "launch_rollback_m":
+                {
+                    // Measure against the starting heading in plan view. Lateral drift and suspension
+                    // settling do not count as rollback, including when the truck never pulls forward.
+                    Vec3 forward = Vec3.ProjectOnPlane(s[0].Fwd, Vec3.Up).Normalized;
+                    Vec3 start = s[i0].Pos;
+                    double worst = 0;
+                    for (int i = i0; i <= i1; i++) worst = Math.Max(worst, -Vec3.Dot(s[i].Pos - start, forward));
+                    return worst;
+                }
+                case "hsa_release_time_s":
+                case "hsa_release_speed_kmh":
+                case "hsa_release_left_kn":
+                case "hsa_release_right_kn":
+                case "hsa_release_left_minus_right_kn":
+                    for (int i = Math.Max(1, i0); i <= i1; i++)
+                    {
+                        var release = s[i];
+                        if (release.T < from - 1e-9 || (to > 0 && release.T > to + 1e-9)) continue;
+                        if (!s[i - 1].HillHoldActive || release.HillHoldActive || release.BrakeIn >= 0.05) continue;
+                        return name switch
+                        {
+                            "hsa_release_time_s" => release.T,
+                            "hsa_release_speed_kmh" => release.SpeedFwd * 3.6,
+                            "hsa_release_left_kn" => release.LeftFz / 1000,
+                            "hsa_release_right_kn" => release.RightFz / 1000,
+                            _ => (release.LeftFz - release.RightFz) / 1000,
+                        };
+                    }
+                    return double.NaN;
                 case "time_to_kmh":
                 {
                     double tStart = double.NaN;

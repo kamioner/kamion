@@ -142,6 +142,8 @@ namespace PhysicsRunner.Sim
     public sealed class GroundSpec
     {
         public double gradePercent;
+        /// <summary>Grade along world +X, transverse to a vehicle facing +Z [%].</summary>
+        public double crossGradePercent;
         public string surface = "dry_asphalt";
         public BoxSpec[] boxes = Array.Empty<BoxSpec>();
     }
