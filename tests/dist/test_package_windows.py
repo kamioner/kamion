@@ -126,6 +126,38 @@ def test_sha256_sidecar_and_sums(tmp_path):
     assert "UnityPlayer.pdb" in manifest["excluded"]
 
 
+def test_same_name_publishers_cannot_mix_zip_and_manifest(tmp_path, monkeypatch, capsys):
+    first = make_build(tmp_path / "first")
+    second = make_build(tmp_path / "second")
+    (second / "UnityPlayer.dll").write_bytes(b"MZ different runtime")
+    assert zname(first) == zname(second)
+    out = tmp_path / "dist"
+    archive = out / f"{zname(first)}.zip"
+    replace = Path.replace
+    other_exit = []
+
+    def competing_publish(source, target):
+        result = replace(source, target)
+        if target == archive and not other_exit:
+            other_exit.append(None)
+            other_exit[0] = pw.main([str(second), "--out-dir", str(out)])
+        return result
+
+    monkeypatch.setattr(Path, "replace", competing_publish)
+    assert pw.main([str(first), "--out-dir", str(out)]) == 0
+    manifest = json.loads(archive.with_suffix(".json").read_bytes())
+    with zipfile.ZipFile(archive) as zf:
+        for entry in manifest["entries"]:
+            payload = zf.read(f"{zname(first)}/{entry['path']}")
+            assert (hashlib.sha256(payload).hexdigest(), len(payload)) == (entry["sha256"], entry["bytes"])
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    assert manifest["zipSha256"] == digest
+    assert archive.with_suffix(".zip.sha256").read_text() == f"{digest}  {archive.name}\n"
+    assert other_exit == [2]
+    assert "publication already in progress" in capsys.readouterr().err
+    assert len(list(out.iterdir())) == 3
+
+
 @pytest.mark.parametrize("recorded", [False, True], ids=["legacy-id", "recorded-id"])
 @pytest.mark.parametrize("replacement", [b"y" * 4096, b"short", None],
                          ids=["same-size", "truncated", "removed"])

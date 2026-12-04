@@ -2224,3 +2224,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-review-main-s25 — zakres
 - Brak raportu tej recenzji. Stan a2d29d219, baza 5df6d5e6745, 119 merge’ów (89 po pierwszym rodzicu). Bez Unity i regeneracji.
 - Następny krok: `cmd /c C:UsersmatmaDocumentsClaudekamionscriptscli-jobswgpy.cmd -m pytest -q tools/pcperf/tests tests/dist`.
+
+### codex-review-main-s25 — spójność ZIP
+- P1: dwaj publikujący pod tą samą nazwą zwracali 0, ale manifest miał UnityPlayer.dll 9 B, a ZIP 20 B. Reprodukcja 1 FAIL przed zmianą, po zmianie cały pakowacz 60 PASS.
+- Następny krok: `dotnet test tools/nav-runner/NavRunner.sln -c Release` oraz niezależne wyniki PC, audio, Blender i GIS.
