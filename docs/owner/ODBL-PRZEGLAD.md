@@ -10,7 +10,7 @@ Wariant B decyzji właściciela z 29.11.2026 umieszcza `kamion-nav-odbl.zip` obo
 
 ## Przygotowanie
 
-Uruchom poniższe polecenia w PowerShellu z katalogu roboczego tej gałęzi. Do każdej próby wybierz nowy katalog wynikowy. Skrypt sprawdza, czy pliki gotowej gry odpowiadają zapisanej kopii zasobów (`Assets`), i odtwarza ofertę udostępnienia danych tym samym kodem, który przygotowuje paczkę Windows.
+Uruchom poniższe polecenia w PowerShellu z katalogu roboczego tej gałęzi. Wybierz nowy katalog wynikowy. Skrypt publikuje go po zapisaniu wszystkich pięciu plików. Po usunięciu przyczyny błędu zapisu możesz ponowić polecenie z tą samą ścieżką. Skrypt sprawdza, czy pliki gotowej gry odpowiadają zapisanej kopii zasobów (`Assets`), i odtwarza ofertę udostępnienia danych tym samym kodem, który przygotowuje paczkę Windows.
 
 Zachowaj oryginalny log Unity wskazany w polu `log` pliku `build.json`. Paker wyznacza zestaw ID regionów z końcowej listy scen Windows, uwzględniając sceny samodzielne i addytywne w obu wariantach jakości. Wymaga jednej pary KNAV/KRTG na każde ID. Przy odmowie podaje brakujące i nadmiarowe ID lub powód, dla którego nie da się ustalić zestawu scen. Po przeniesieniu logu wskaż jego nową lokalizację w `build.json`.
 
