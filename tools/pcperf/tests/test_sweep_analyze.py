@@ -108,6 +108,48 @@ def test_sweep_excludes_unusable_metadata(tmp_path, capsys, metadata, diagnostic
         assert fit["frame_ms"] is None
 
 
+@pytest.mark.parametrize(("payload", "diagnostic"), [
+    (b'{"metrics":', "JSONDecodeError"),
+    (bytes([255]), "UnicodeDecodeError"),
+    (b"[]", "expected a JSON object"),
+    (b'{"display":[]}', "display: expected a JSON object"),
+    (b'{"metrics":"bad"}', "metrics: expected a JSON object"),
+    (b'{"metrics":{"frame_ms":[1]}}', "metrics.frame_ms: expected a JSON object"),
+    (b'{"metrics":{"process":false}}', "metrics.process: expected a JSON object"),
+    (b'{"metrics":{"process":{"gpu_dedicated_mb":1}}}', "metrics.process.gpu_dedicated_mb: expected a JSON object"),
+])
+@pytest.mark.parametrize("valid_count", [2, 3])
+def test_sweep_excludes_unusable_report(tmp_path, capsys, payload, diagnostic, valid_count):
+    for i, (tris, draws) in enumerate([(1, 1), (2, 1), (1, 2)][:valid_count]):
+        make_report(tmp_path, f"valid-{i}", tris=tris, draws=draws, frame=2 + 3 * tris + 4 * draws)
+    make_report(tmp_path, "rejected")
+    path = tmp_path / "runs" / "rejected__unc-High" / "pc-report.json"
+    path.write_bytes(payload)
+
+    main(tmp_path)
+
+    output = capsys.readouterr()
+    assert str(path) in output.err
+    assert diagnostic in output.err
+    assert "invalid_report" in output.out
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert len(rows) == valid_count + 1
+    rejected, = [row for row in rows if row["fit_exclusion"]]
+    assert (rejected["point"], rejected["fit_exclusion"], rejected["frame_p50"]) == (
+        "rejected", "invalid_report", "",
+    )
+    assert rejected["start"] == "2026-11-17 06:20:00"
+    fit = read_fit(tmp_path)["High"]
+    assert (fit["candidates"], fit["n"], fit["rank"]) == (valid_count + 1, valid_count, valid_count)
+    assert fit["excluded_by_reason"] == {"invalid_report": 1}
+    if valid_count == 3:
+        assert fit["status"] == "fitted"
+        assert [fit["frame_ms"][key] for key in ("a", "b_per_Mtris", "c_per_kdraws")] == pytest.approx([2, 3, 4])
+    else:
+        assert (fit["status"], fit["reason"], fit["frame_ms"]) == ("not_fitted", "insufficient_samples", None)
+
+
 def test_sweep_full_rank_short_collinear_and_missing(tmp_path):
     populate(tmp_path)
     main(tmp_path)
