@@ -2527,3 +2527,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zielone cztery bramki GIS 77/77, audio 262/262 i perfgate 97/97. Wykonano offline.
 - Następny krok. Porównać CLI przed i po przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b416-s25/proba-d83.py`, obejrzeć PNG i opublikować raport.
+
+- Krok 5. CLI przed i po potwierdziło 0/2 → 2/2 podsumowań przy braku lub urwaniu metadanych. High zachowuje 3 próby i współczynniki 2/3/4. Komplet identyczny bajtowo. Obejrzano trzy PNG. Raport i dowody skopiowano, 13/13 plików porównano przez SHA-256 i sprawdzono 14 odsyłaczy.
+- Następny krok lidera po publikacji #12. `git diff 9d694f010..codex-b416-s25 -- tools/pcperf`, potem integracja i testy zgodnie z WYNIKI.md. Kafle do odświeżenia: 0.
