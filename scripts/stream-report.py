@@ -3,13 +3,15 @@
     uv run python scripts/stream-report.py --log artifacts/logs/win-run-<ts>.log \
         [--frames <persistentDataPath>/diag/frametimes.csv] [--memory artifacts/win/mem.csv] \
         [--session N] [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] \
-        [--required-scene <tile scene>] [--gate]
+        [--required-scene <tile scene>] [--gate | --full-gate]
 
 Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS] ..." (a future region-pack source, ADR 0273 §10 - none in the base game),
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
-logcat dump (Android). --gate exits 1 for a missing input, missing timely tile ready event, or another failure
-of ADR 0273 §7, including blocking seam closures. A memory limit requires --memory with working-set samples.
+logcat dump (Android). --full-gate checks ADR 0273 §7 and requires --frames, --memory and --memory-limit-mb.
+--gate checks the log and any supplied telemetry. Either gate exits 1 if a check fails.
+Without either gate, the report is diagnostic and exits 0 after checking the inputs.
+A memory limit requires --memory with working-set samples.
 A frame CSV must contain at least one finite, positive frame time. Invalid rows are counted separately.
 A session starts at each "[STREAM] on:" or "[STREAM] off:" attempt and ends before the next marker or at EOF.
 Select by 1-based position in the log. Multiple attempts require --session (exit 2 without it).
@@ -211,7 +213,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--required-scene", action="append", metavar="SCENE",
                     help="Check closures only for these route tile scenes (repeatable, exact scene name). "
                          "When omitted, any observed pack failure blocks the gate.")
-    ap.add_argument("--gate", action="store_true", help="check the selected corridor run")
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument("--gate", action="store_true", help="check the log and any supplied telemetry")
+    modes.add_argument("--full-gate", action="store_true",
+                       help="check ADR 0273 §7; requires --frames, --memory and --memory-limit-mb")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if not math.isfinite(a.threshold_ms):
@@ -230,17 +235,25 @@ def main(argv: list[str] | None = None) -> int:
             frames = parse_frames(a.frames, a.threshold_ms)
         except (OSError, UnicodeError) as exc:
             input_failures.append(f"cannot read --frames {a.frames}: {exc}")
+    elif a.full_gate:
+        input_failures.append("missing frame timing evidence (--full-gate requires --frames)")
+    if a.full_gate and a.memory_limit_mb is None:
+        input_failures.append("--full-gate requires --memory-limit-mb")
     if a.memory is not None:
         try:
             mem = parse_memory(a.memory)
         except (OSError, UnicodeError) as exc:
             input_failures.append(f"cannot read --memory {a.memory}: {exc}")
-    elif a.memory_limit_mb is not None:
-        input_failures.append("--memory-limit-mb requires --memory with working_set_mb samples")
+    elif a.full_gate or a.memory_limit_mb is not None:
+        option = "--full-gate" if a.full_gate else "--memory-limit-mb"
+        input_failures.append(f"{option} requires --memory with working_set_mb samples")
     fails = input_failures + gate(log, frames, mem, a.max_spikes, a.memory_limit_mb,
                                    frozenset(a.required_scene or ()), memory_path=a.memory)
+    mode = "full_gate" if a.full_gate else "gate" if a.gate else "diagnostic"
+    frame_status = "assessed" if frames is not None and frames["frames"] else "not_assessed"
     if a.json:
-        print(json.dumps({"log": log, "frames": frames, "memory": mem, "gate_failures": fails}, indent=1))
+        print(json.dumps({"mode": mode, "log": log, "frames": frames, "frame_status": frame_status,
+                          "memory": mem, "gate_failures": fails}, indent=1))
     else:
         if selected := log["session"]:
             print(f"SESSION {selected['number']}/{selected['count']}, log lines {selected['start_line']}-{selected['end_line']}")
@@ -262,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
             if frames["frames"]:
                 print(f"        p50 {frames['p50']:.1f} / p95 {frames['p95']:.1f} / p99 {frames['p99']:.1f} / max {frames['max']:.1f} ms, "
                       f"> {frames['threshold_ms']} ms: {frames['over_threshold']}")
+        if frame_status == "not_assessed":
+            print("frames  smoothness not assessed (no valid frame timing evidence)")
         if mem:
             ws_peak = mem["peak_working_set_mb"]
             priv_peak = mem["peak_private_mb"]
@@ -269,8 +284,9 @@ def main(argv: list[str] | None = None) -> int:
             priv_display = "n/a" if priv_peak is None else f"{priv_peak:.0f} MB"
             print(f"memory  peak working set {ws_display}, private {priv_display} ({mem['samples']} valid WS; "
                   f"rejected WS {mem['rejected_working_set_samples']}, private {mem['rejected_private_samples']})")
-        print("GATE    " + ("PASS" if not fails else "FAIL: " + "; ".join(fails)))
-    return 1 if (a.gate and fails) else 0
+        label = {"full_gate": "FULL GATE", "gate": "PARTIAL GATE", "diagnostic": "DIAGNOSTIC"}[mode]
+        print(f"{label}  " + ("PASS" if not fails else "FAIL: " + "; ".join(fails)))
+    return 1 if ((a.gate or a.full_gate) and fails) else 0
 
 
 if __name__ == "__main__":

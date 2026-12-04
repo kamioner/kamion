@@ -66,20 +66,29 @@ def timely_log(tmp_path):
 
 
 @pytest.mark.parametrize("options", [("--frames",), ("--memory",), ("--frames", "--memory")])
-def test_gate_names_explicit_unreadable_inputs(timely_log, tmp_path, capsys, options):
-    args = ["--log", str(timely_log), "--json", "--gate"]
+@pytest.mark.parametrize("mode", ["--gate", "--full-gate"])
+def test_gate_names_explicit_unreadable_inputs(timely_log, tmp_path, capsys, options, mode):
+    args = ["--log", str(timely_log), "--json", mode]
     requested = [(option, tmp_path / f"absent-{option[2:]}.csv") for option in options]
     for option, path in requested:
         args.extend([option, str(path)])
-    if len(options) == 2:
+    if mode == "--full-gate" or len(options) == 2:
         args.extend(["--memory-limit-mb", "100"])
+    if mode == "--full-gate" and "--memory" not in options:
+        memory = tmp_path / "memory.csv"
+        memory.write_text("working_set_mb\n100\n", encoding="utf-8")
+        args.extend(["--memory", str(memory)])
+    if mode == "--full-gate" and "--frames" not in options:
+        frames = tmp_path / "frames.csv"
+        frames.write_text("frame_ms\n16\n", encoding="utf-8")
+        args.extend(["--frames", str(frames)])
 
     assert sr.main(args) == 1
     report = json.loads(capsys.readouterr().out)
-    assert report["frames"] is None and report["memory"] is None
     assert len(report["gate_failures"]) == len(requested)
     for (option, path), failure in zip(requested, report["gate_failures"]):
         assert option in failure and str(path) in failure
+        assert report[option.removeprefix("--")] is None
 
 
 @pytest.mark.parametrize("contents", [None, "working_set_mb\n", "working_set_mb\nunavailable\n"])
@@ -100,7 +109,49 @@ def test_gate_requires_working_set_samples_with_limit(timely_log, tmp_path, caps
 def test_log_only_keeps_diagnostic_output(timely_log, capsys):
     assert sr.main(["--log", str(timely_log)]) == 0
     output = capsys.readouterr().out
-    assert "STREAM  on:" in output and "ready 1" in output and "GATE    PASS" in output
+    assert "STREAM  on:" in output and "ready 1" in output
+    assert "smoothness not assessed" in output and "DIAGNOSTIC  PASS" in output
+
+
+@pytest.mark.parametrize(("frame_ms", "expected_status", "failure"), [
+    (None, "not_assessed", "missing frame timing evidence"),
+    (33.3, "assessed", None),
+    (50, "assessed", "13 frames > 33.3 ms (limit 12)"),
+    ("NaN", "not_assessed", "no valid frame samples"),
+])
+def test_full_gate_requires_frame_evidence_and_checks_spike_limit(
+        timely_log, tmp_path, capsys, frame_ms, expected_status, failure):
+    memory = tmp_path / "memory.csv"
+    memory.write_text("working_set_mb\n100\n", encoding="utf-8")
+    args = ["--log", str(timely_log), "--memory", str(memory), "--memory-limit-mb", "100", "--full-gate", "--json"]
+    if frame_ms is not None:
+        frames = tmp_path / "frames.csv"
+        rows = ["NaN"] if frame_ms == "NaN" else ["50"] * 12 + [str(frame_ms), "16"]
+        frames.write_text("frame_ms\n" + "\n".join(rows) + "\n", encoding="utf-8")
+        args.extend(["--frames", str(frames)])
+
+    assert sr.main(args) == int(failure is not None)
+    report = json.loads(capsys.readouterr().out)
+    assert report["mode"] == "full_gate"
+    assert report["frame_status"] == expected_status
+    if failure is None:
+        assert report["frames"]["over_threshold"] == 12
+        assert report["gate_failures"] == []
+    else:
+        [reason] = report["gate_failures"]
+        assert failure in reason
+        if frame_ms is None:
+            assert "--frames" in reason
+
+
+def test_full_gate_requires_memory_evidence_and_limit(timely_log, tmp_path, capsys):
+    frames = tmp_path / "frames.csv"
+    frames.write_text("frame_ms\n16\n", encoding="utf-8")
+    assert sr.main(["--log", str(timely_log), "--frames", str(frames), "--full-gate", "--json"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert len(report["gate_failures"]) == 2
+    assert any("--memory-limit-mb" in failure for failure in report["gate_failures"])
+    assert any("--memory with working_set_mb" in failure for failure in report["gate_failures"])
 
 
 @pytest.mark.parametrize(("distance_m", "expected_failure"), [
@@ -127,7 +178,9 @@ def test_corridor_gate_requires_a_timely_ready(tmp_path, capsys, distance_m, exp
         assert expected_failure in report["gate_failures"][0]
 
     assert sr.main(args) == 0
-    assert json.loads(capsys.readouterr().out) == report
+    diagnostic = json.loads(capsys.readouterr().out)
+    assert report["mode"] == "gate" and diagnostic["mode"] == "diagnostic"
+    assert diagnostic == {**report, "mode": "diagnostic", "frame_status": "not_assessed"}
 
 
 @pytest.mark.parametrize("on_first", [True, False], ids=["on-ready-off", "off-on-ready"])
@@ -319,7 +372,7 @@ def test_frame_sample_gate_and_json(tmp_path, capsys, rows, valid, rejected, exi
     report = capsys.readouterr().out
     assert f"{valid} valid, {rejected} rejected" in report
     assert ("p50 16.0" in report) == bool(valid)
-    assert ("GATE    FAIL: frametimes CSV has no valid frame samples" in report) == (valid == 0)
+    assert ("DIAGNOSTIC  FAIL: frametimes CSV has no valid frame samples" in report) == (valid == 0)
 
 
 def test_non_finite_frame_threshold_is_invalid(capsys):
@@ -368,4 +421,4 @@ def test_gate_distinguishes_closed_seams(tmp_path, capsys, closures, required, b
     summary = capsys.readouterr().out
     for detail in details:
         assert f"seam    {detail['scene']}: {detail['reason']}" in summary
-    assert ("GATE    FAIL" if blocking else "GATE    PASS") in summary
+    assert ("DIAGNOSTIC  FAIL" if blocking else "DIAGNOSTIC  PASS") in summary
