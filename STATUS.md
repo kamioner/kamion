@@ -2443,3 +2443,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba CLI na archiwalnych PNG: komplet 0, podmiana przy 2 PNG również 0, komplet z nadmiarem 1, kolizja nazw 0. Zapisano log i plansze bazowe.
 - Następny krok. Sprawdzić wymagane klucze w `scripts/gate3_evidence.py`, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b404-s25/proba-g3.py after`.
+
+- Krok 3. Agregator dopasowuje każdy wymagany klucz i wpisuje braki, dodatkowe PNG oraz kolizje do JSON i Markdown. Dodano regresje CLI z dwoma tierami i dwiema pogodami.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -346,15 +346,43 @@ def check_frame_exposure(files: dict) -> dict:
 
 
 # ---------------------------------------------------------------- sheets
-def find_renders(out: Path, tiers, lights):
-    res = {}
-    for t in tiers:
-        for l in lights:
-            d = out / "renders" / f"{t}-{l}"
-            if d.exists():
-                for f in d.glob("*.png"):
-                    res.setdefault(norm(f.stem), {})[(t, l)] = f
-    return res
+def collect_editor_renders(out: Path, cams, tiers, lights):
+    """Match one PNG to each required camera in each requested render directory."""
+    camera_ids = {}
+    for camera in cams:
+        camera_ids.setdefault(norm(camera), []).append(camera)
+    camera_id_collisions = [ids for ids in camera_ids.values() if len(ids) > 1]
+    combinations = dict.fromkeys((tier, light) for tier in tiers for light in lights)
+    render_root = out / "renders"
+    renders, missing, extras, collisions = {}, [], [], []
+    for tier, light in combinations:
+        folder = render_root / f"{tier}-{light}"
+        files = {}
+        for path in sorted(folder.glob("*.png")):
+            if path.is_file():
+                files.setdefault(norm(path.stem), []).append(path)
+        for camera, ids in camera_ids.items():
+            paths = files.pop(camera, [])
+            label = f"{ids[0]}:{tier}-{light}"
+            if not paths:
+                missing.append(label)
+            elif len(paths) > 1:
+                collisions.append({"key": label, "files": [p.relative_to(render_root).as_posix() for p in paths]})
+            elif len(ids) == 1:
+                renders.setdefault(camera, {})[(tier, light)] = paths[0]
+        extras.extend(p.relative_to(render_root).as_posix() for paths in files.values() for p in paths)
+
+    expected = len(camera_ids) * len(combinations)
+    return renders, {
+        "verdict": "PASS" if expected and not (missing or collisions or camera_id_collisions) else "FAIL",
+        "rule": "one unambiguous render for every required camera x tier x lighting",
+        "expected": expected,
+        "rendered": sum(len(matches) for matches in renders.values()),
+        "missing": missing,
+        "extras": extras,
+        "collisions": collisions,
+        "camera_id_collisions": camera_id_collisions,
+    }
 
 
 def find_phone(phone_dir: Path, cam_id: str):
@@ -499,16 +527,10 @@ def main():
     else:
         print(f"no {audit_path}: run scripts/gate3-evidence.ps1 without -SkipAudit", file=sys.stderr)
 
-    renders = find_renders(out, tiers, lights)
-    expected = len(cams) * len(tiers) * len(lights)
-    got = sum(len(v) for v in renders.values())
+    renders, checks["editor_renders_complete"] = collect_editor_renders(out, cams, tiers, lights)
     meta = {"title": f"gate 3, region {a.region}, repo {a.git_sha}", "editor": f"Unity editor batchmode, repo {a.git_sha} (not a phone)"}
     sheets = make_sheets(cams, renders, phone_dir, refs, photos_root, out, tiers, lights, meta)
     missing_phone = [c for c, v in sheets.items() if not v["phone"]]
-    checks["editor_renders_complete"] = {"verdict": "PASS" if got == expected else "FAIL", "rule": "every camera rendered for every tier x lighting",
-                                         "expected": expected, "rendered": got,
-                                         "missing": [f"{c}:{t}-{l}" for c in cams for t in tiers for l in lights if (t, l) not in renders.get(norm(c), {})][:40]}
-
     frames = {}
     for n, rr in renders.items():
         for (tt, ll), f in rr.items():
@@ -589,7 +611,14 @@ def write_md(res: dict, audit: dict | None, out: Path):
                 f"- FAIL {r['frame']}: p50 {r['p50']}, dark {r['dark_frac']}" for r in c["failing"][:25]]
             L += ["", "Lowest p50: " + ", ".join(f"{r['frame']} ({r['p50']})" for r in c["worst_p50"])]
         elif k == "editor_renders_complete":
-            L += [f"{c['rendered']}/{c['expected']} renders."] + [f"- missing {m}" for m in c["missing"][:10]]
+            L += [f"{c['rendered']}/{c['expected']} required renders."]
+            L += [f"- missing `{key}`" for key in c["missing"]]
+            L += [f"- extra PNG `{path}`" for path in c["extras"]]
+            for collision in c["collisions"]:
+                paths = ", ".join(f"`{path}`" for path in collision["files"])
+                L.append(f"- render name collision for `{collision['key']}` ({paths})")
+            for ids in c["camera_id_collisions"]:
+                L.append("- camera ID collision (" + ", ".join(f"`{camera}`" for camera in ids) + ")")
         L.append("")
     (out / "gate3-evidence.md").write_text("\n".join(L), encoding="utf-8")
 
