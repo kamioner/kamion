@@ -10,6 +10,9 @@ else:
     from sources import REPO_ROOT, atomic_output, sha256_of
 
 
+REGIONAL_METADATA_FIELDS = ("license", "attribution", "provider", "product")
+
+
 def rows(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
@@ -58,6 +61,7 @@ def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
         datasets = {}
         for product in ("NMT", "ORTO"):
             files = []
+            metadata_by_manifest = {}
             for sheet in (s for s in sheets if s["region"] == tile and s["produkt"] == product):
                 godlo = sheet["godło_1_5000"]
                 chosen = [p for p in pins if p["godlo"] == godlo and
@@ -74,13 +78,25 @@ def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
                     raise ValueError(f"{tile}: {godlo} nie jest z przypiętego rocznika NMT {nmt_year}")
                 verify(records[0])
                 files.append(records[0])
+                metadata_by_manifest[pin["manifest"]] = {
+                    field: source[field] for field in REGIONAL_METADATA_FIELDS
+                }
             if not files:
                 raise ValueError(f"Brak arkuszy: {tile} {product}")
+            metadata = next(iter(metadata_by_manifest.values()))
+            conflicts = [
+                field for field in REGIONAL_METADATA_FIELDS
+                if any(other[field] != metadata[field] for other in metadata_by_manifest.values())
+            ]
+            if conflicts:
+                manifests = ", ".join(sorted(metadata_by_manifest))
+                raise ValueError(
+                    f"Konflikt metadanych: {tile} {product}, pola: {', '.join(conflicts)}, manifesty: {manifests}"
+                )
             ident = f"wave-offline-{product.lower()}-{tile}"
             datasets[product] = ident
             products[product] = files
-            expected[ident] = {k: source[k] for k in ("license", "attribution", "provider", "product")}
-            expected[ident].update(id=ident, region=tile, files=files)
+            expected[ident] = dict(metadata, id=ident, region=tile, files=files)
         packages = [p for p in counties if p["region"] == tile]
         if not packages or any(p["status"] != "LOKALNIE" for p in packages):
             raise ValueError(f"Brak paczek: {tile}")

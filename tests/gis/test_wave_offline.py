@@ -96,6 +96,75 @@ def test_regional_inputs_rejects_unknown_selection(tmp_path, offline_inventory, 
         regional_inputs(tmp_path, plan, tiles=tiles, check_indexes=False)
 
 
+@pytest.mark.parametrize("product", ["NMT", "ORTO"])
+@pytest.mark.parametrize("field", ["attribution", "license", "provider", "product"])
+def test_regional_manifest_rejects_mixed_metadata(tmp_path, product, field):
+    directory = tmp_path / "Data/SourceManifests"
+    directory.mkdir(parents=True)
+    plan = tmp_path / "plan"
+    plan.mkdir()
+    (plan / "queue.csv").write_text("tile\nfixture\n", encoding="utf8")
+    (plan / "paczki-powiatowe.csv").write_text(
+        "region,paczka,teryt,status\nfixture,bdot10k,2002,LOKALNIE\n", encoding="utf8",
+    )
+
+    def write_source(ident, **metadata):
+        data = ident.encode("ascii")
+        filename = f"{ident}.bin"
+        (tmp_path / filename).write_bytes(data)
+        record = dict(godlo=ident, local_path=filename, sha256=hashlib.sha256(data).hexdigest(),
+                      size_bytes=len(data))
+        (directory / f"{ident}.json").write_text(
+            json.dumps(dict(metadata, files=[record])), encoding="utf8",
+        )
+        return record
+
+    write_source("gugik-bdot10k-2002")
+    sheets = []
+    pins = []
+    records = {}
+    metadata = dict(attribution="Źródło testowe", license="Licencja testowa", provider="Dostawca testowy")
+    for kind in ("NMT", "ORTO"):
+        records[kind] = []
+        for suffix in ("a", "b"):
+            ident = f"gugik-{kind.lower()}-{suffix}"
+            record = write_source(ident, product=kind, **metadata)
+            records[kind].append(record)
+            sheets.append(dict(region="fixture", produkt=kind, godło_1_5000=ident, status="LOKALNIE"))
+            pins.append(dict(manifest=ident, **record))
+
+    def write_csv(name, entries):
+        with (plan / name).open("w", encoding="utf8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=entries[0])
+            writer.writeheader()
+            writer.writerows(entries)
+
+    write_csv("arkusze.csv", sheets)
+    write_csv("cache.csv", pins)
+    regional_inputs(tmp_path, plan, write=True)
+    indexes = sorted(directory.glob("wave-offline-*.json")) + [directory / "fixture.gugik-availability.json"]
+    before = [path.read_bytes() for path in indexes]
+    for kind, raw in zip(("NMT", "ORTO"), before):
+        assert json.loads(raw) == dict(metadata, id=f"wave-offline-{kind.lower()}-fixture",
+                                       region="fixture", product=kind, files=records[kind])
+    assert json.loads(before[2])["products"] == records
+
+    left = f"gugik-{product.lower()}-a"
+    right = f"gugik-{product.lower()}-b"
+    write_source(right, **(dict(metadata, product=product) | {field: "Inna wartość testowa"}))
+    errors = []
+    for order in (1, -1):
+        write_csv("arkusze.csv", sheets[::order])
+        write_csv("cache.csv", pins[::order])
+        for options in ({"write": True}, {"check_indexes": False}):
+            with pytest.raises(ValueError, match=field) as error:
+                regional_inputs(tmp_path, plan, **options)
+            errors.append(str(error.value))
+            assert [path.read_bytes() for path in indexes] == before
+    assert len(set(errors)) == 1
+    assert all(value in errors[0] for value in ("fixture", product, left, right))
+
+
 @pytest.mark.parametrize(("hole", "road", "error"), [
     (None, False, None),
     ((1, 3), False, None),  # outer margin
