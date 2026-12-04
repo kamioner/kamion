@@ -2615,3 +2615,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono trzy luki przy użyciu CLI. Kontrast: 1 → 0 kamer. Zacieki: 1 → 0 par. Czasy klatek: 16 → 80 ms przez drugi nagłówek `frame_ms`. Wszystkie wadliwe warianty prób zwracają kod 0. Zapisano JSON i dwie syntetyczne plansze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Obejrzano cztery PNG: dwie próby syntetyczne i archiwalne pary High clear oraz overcast. Testy offline przez `wgpy.cmd`: 77 GIS i 104 narzędziowe zaliczone.
+- Następny krok: `Get-Content 'artifacts/codex-backlog-r27-s25/WYNIKI.md' -Encoding utf8`, sprawdzić linki i opublikować dowody w centralnych artifacts.
