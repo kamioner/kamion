@@ -2371,3 +2371,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-360: kwalifikacja sprawdza istniejący próg 32 px w obu panelach po wykluczeniach. Kompozytor zapisuje zgodne flagi; 59 testów fotometrii i kompozytora zielonych.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_photometry.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- B-360: odbiór offline zakończony. 183 przed, 189 po, w tym cztery testy budżetowe GIS. Obejrzano PNG przed i po dla syntetycznych wariantów High-clear i High-overcast. Unity odłożone do odbioru lidera; 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b360-s25.
