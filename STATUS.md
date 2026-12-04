@@ -2608,3 +2608,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `sheets` koduje miniatury z bieżących PNG, zapisuje je do `renders_960` i składa plansze z tych samych bajtów JPEG. Zachowano oba ustawienia jakości JPEG i dotychczasowe nazwy plików. Testy map-audit: 6 PASS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a następnie porównanie plansz i próby `montage` oraz `ortho`.
+
+- Odbiór offline B-425: 6/6 testów skryptu, 77/77 bramek GIS, 2/2 zgodnych SHA dla `montage` i `ortho`. Obejrzano PNG syntetyczny i porównanie archiwalnych High clear/overcast. Zweryfikowano 10 kopii i 11 linków raportu. Unity i #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b425-s25/WYNIKI.md' -Encoding utf8`, potem odbiór tej samej kamery audytu w obu pogodach według komend w raporcie.
