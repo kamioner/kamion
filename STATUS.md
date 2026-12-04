@@ -2251,3 +2251,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline .NET: fizyka 446/446, nawigacja 219/219, sterowanie 26/26, recorder 13/13. Audio po uzupełnieniu zależności lokalnie z cache: 130/130.
 - Następny krok: pwsh -NoProfile -File artifacts/codex-post12-integ4-s25/testy.ps1 -PelnyGis.
+
+- Pełny GIS: 4 422 zaliczone, 15 niepowodzeń identycznych z partią 3, 0 nowych, 6 pominiętych, 12 wyłączonych, 1 xfail. Przywrócono LF metadanych iglaków JRG2, OID zgodny z HEAD.
+- Następny krok lidera po publikacji #12: git merge --no-ff codex-post12-integ4-s25. Kolejka kafli i kontrola wspólnych planów szwu w artifacts/codex-post12-integ4-s25/ODBIOR.md.

@@ -1,0 +1,23 @@
+{
+  "wynikPartii3": "15 failed, 4346 passed, 6 skipped, 12 deselected, 1 xfailed in 5360.58s (1:29:20)",
+  "wynikPartii4": "15 failed, 4422 passed, 6 skipped, 12 deselected, 1 xfailed in 4989.01s (1:23:09)",
+  "wspolneZPartia3": [
+    "tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw669-starosielce]",
+    "tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw671-jezewo-02]",
+    "tests/gis/test_city_budget_s25.py::test_tile_frame_budget[dw678-01]",
+    "tests/gis/test_lane_edges.py::test_authored_paint_is_built",
+    "tests/gis/test_map_plan_0278.py::test_plan_is_deterministic_and_matches_git",
+    "tests/gis/test_map_plan_0278.py::test_no_overlap_with_built_ring_or_each_other",
+    "tests/gis/test_rail_0217.py::test_stage_is_opt_in",
+    "tests/gis/test_road_fidelity.py::test_report_not_stale",
+    "tests/gis/test_route_links_s23.py::test_links_json_fresh",
+    "tests/gis/test_route_links_s23.py::test_link_seams_route_and_height_continuous",
+    "tests/gis/test_route_links_s23.py::test_links_keep_tyres_on_hard_surface",
+    "tests/gis/test_tile_graph_0235.py::test_non_adjacent_regions_have_no_link",
+    "tests/gis/test_unity_streetscape_materials.py::test_unity_streetscape_catalog_matches_generator",
+    "tests/gis/test_wave_offline.py::test_terrain_fallback_supplies_only_missing_nodes",
+    "tests/gis/test_world_v34.py::test_sign_faces_and_weathering"
+  ],
+  "noweWzgledemPartii3": [],
+  "bezNiepowodzeniaWzgledemPartii3": []
+}
