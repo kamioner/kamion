@@ -2116,3 +2116,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Oba walidatory korzystają ze wspólnej inwentaryzacji FBX. Deklarowane kolizje są sprawdzane oddzielnie. Blender zapisał kopie obu LOD0 z dodatkowym trójkątem poza manifestem.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py -- --manifest artifacts/codex-b290-s25/fixtures/trailer-extra.json` oraz odpowiednik dla TRAKT.
 
+## codex-b290-s25 · próby Blendera
+
+- Oba poprawne eksporty mają PASS. Po dodaniu jednego trójkąta raporty LOD0 mierzą 107 194 i 88 985 oraz wskazują `COL_B290_EXTRA`. Pominięcie istniejącej siatki w manifeście również daje FAIL. Obejrzano cztery PNG z wynikami i archiwalnym High.
+- Następny krok. `Get-Content artifacts/codex-b290-s25/pytest-gis.log` i weryfikacja kopii dowodów w katalogu zadania.
