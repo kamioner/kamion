@@ -1,0 +1,45 @@
+=== b239
+.....                                                                    [100%]
+5 passed in 2.27s
+=== b241
+.......                                                                  [100%]
+7 passed in 1.61s
+=== b243
+....                                                                     [100%]
+============================== warnings summary ===============================
+D:\kamion-wt\codex-review-held5-s25\artifacts\codex-review-held5-s25\tmpojbug1xf\tests\gis\test_p8_krtg_0243.py:71
+  D:\kamion-wt\codex-review-held5-s25\artifacts\codex-review-held5-s25\tmpojbug1xf\tests\gis\test_p8_krtg_0243.py:71: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 warning in 1.42s
+=== b256
+...                                                                      [100%]
+3 passed, 18 deselected in 4.37s
+=== b257 b258
+....                                                                     [100%]
+4 passed, 18 deselected in 1.66s
+=== b259
+....                                                                     [100%]
+4 passed in 1.51s
+=== b260
+...                                                                      [100%]
+3 passed in 1.02s
+B-262 for_banks=False: flow=40 m2; still=36 m2
+B-262 for_banks=True: flow=0 m2; still=36 m2
+=== b261 b262
+...........                                                              [100%]
+11 passed, 7 deselected in 1.28s
+=== b264
+...                                                                      [100%]
+3 passed, 5 deselected in 4.99s
+=== b266
+...                                                                      [100%]
+3 passed, 26 deselected in 1.04s
+=== b267
+.......                                                                  [100%]
+7 passed, 25 deselected in 1.30s
+=== b251
+..........                                                               [100%]
+10 passed, 64 deselected in 0.40s
+Failed suites: []
