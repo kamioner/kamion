@@ -2701,3 +2701,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b438-s25 — odtworzenie i testy regresji
 - Przegląd kodu, HANDOVER i raportów potwierdził lukę B-438. B-421 sprawdza tylko granice sekcji w kontenerze. Dodano próby CLI i spy odczytów dla pierwszego bufora.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Przed poprawką 34/38 prób przechodziło, wszystkie cztery wadliwe deklaracje bufora były akceptowane. Po dodaniu kontroli BIN przechodzi 38/38; test odczytu potwierdza pominięcie treści BIN.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
