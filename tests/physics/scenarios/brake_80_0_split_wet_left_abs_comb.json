@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "brake_80_0_split_wet_left_abs_comb",
+  "description": "80->0 km/h full service brake, wet left half-plane, ABS on",
+  "spec": "docs/04 s6.5; B-244",
+  "variants": [
+    "empty",
+    "laden40"
+  ],
+  "ground": {
+    "gradePercent": 0,
+    "surface": "wet_asphalt",
+    "positiveXSurface": "dry_asphalt"
+  },
+  "initial": {
+    "speedKmh": 80,
+    "gear": 11
+  },
+  "overrides": {
+    "absEnabled": true,
+    "trailerAbsEnabled": true
+  },
+  "duration": 20,
+  "driver": {
+    "type": "timeline",
+    "keys": [
+      {
+        "t": 0,
+        "throttle": 0,
+        "brake": 0,
+        "steer": 0,
+        "parkingBrake": false,
+        "selector": "D"
+      },
+      {
+        "t": 0.5,
+        "throttle": 0,
+        "brake": 1,
+        "steer": 0,
+        "parkingBrake": false,
+        "selector": "D"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "metric": "max_dv_step_ms",
+      "status": "WORKING_VALUE",
+      "source": "no solver explosion / impulse spikes (per-step velocity change of either body)",
+      "max": 0.35
+    },
+    {
+      "metric": "max_fifth_wheel_error_mm",
+      "status": "WORKING_VALUE",
+      "source": "kingpin constraint drift (custom fifth-wheel constraint)",
+      "max": 5
+    },
+    {
+      "metric": "stop_distance_m",
+      "status": "WORKING_VALUE",
+      "source": "diagnostic window spanning the uniform dry and wet controls",
+      "min": 35,
+      "max": 95
+    }
+  ]
+}

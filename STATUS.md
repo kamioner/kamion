@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-244 z rundy 11 nie występuje jako zakończona próba w HANDOVER, raportach ani runnerze. B-079 obejmuje jednorodne podłoża. Punktem odniesienia są istniejące próby 80→0 z ABS i ADR 0004.
 - Następny krok. `dotnet run -c Release --project tools/physics-runner/Runner -- --only brake_80_0_dry_abs_comb --out artifacts/codex-b244-s25/raw/przed`.
+
+## codex-b244-s25 · baza i generator
+
+- Próby referencyjne na suchym i mokrym asfalcie przed zmianą: 4/4 przebiegi, 32/32 kontrole. Dodano opcjonalną prawą półpłaszczyznę materiału oraz wygenerowano dwa scenariusze lustrzane, każdy dla pustego i 40 t.
+- Następny krok. `dotnet run -c Release --project tools/physics-runner/Runner -- --only brake_80_0_split_wet_left_abs_comb --out artifacts/codex-b244-s25/raw/po/wet_left` i analogicznie dla `wet_right`.

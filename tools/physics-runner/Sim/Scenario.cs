@@ -143,6 +143,8 @@ namespace PhysicsRunner.Sim
     {
         public double gradePercent;
         public string surface = "dry_asphalt";
+        /// <summary>Optional surface for the plane at world X &gt;= 0 (right when heading along +Z).</summary>
+        public string positiveXSurface;
         public BoxSpec[] boxes = Array.Empty<BoxSpec>();
     }
 

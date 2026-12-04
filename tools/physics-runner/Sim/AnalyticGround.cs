@@ -53,15 +53,21 @@ namespace PhysicsRunner.Sim
         readonly Vec3 _planePoint;
         readonly Vec3 _planeNormal;
         readonly SurfaceProps _surface;
+        readonly SurfaceProps _positiveXSurface;
         readonly GroundBox[] _boxes;
 
         /// <param name="gradePercent">Ground rises towards +Z by this percentage (e.g. 12 = 12%).</param>
-        public AnalyticGround(double gradePercent, SurfaceProps surface, GroundBox[] boxes = null)
+        /// <param name="surface">Default plane surface.</param>
+        /// <param name="boxes">Raised obstacles with their own surfaces.</param>
+        /// <param name="positiveXSurface">Optional plane surface at world X >= 0.</param>
+        public AnalyticGround(double gradePercent, SurfaceProps surface, GroundBox[] boxes = null,
+            SurfaceProps? positiveXSurface = null)
         {
             double g = gradePercent / 100.0;
             _planePoint = Vec3.Zero;
             _planeNormal = new Vec3(0, 1, -g).Normalized;
             _surface = surface;
+            _positiveXSurface = positiveXSurface ?? surface;
             _boxes = boxes ?? Array.Empty<GroundBox>();
         }
 
@@ -90,7 +96,8 @@ namespace PhysicsRunner.Sim
                 {
                     best = t; found = true;
                     hit.Point = origin + dir * t; hit.Normal = _planeNormal; hit.Distance = t;
-                    hit.FrictionScale = _surface.Friction; hit.RollingResistanceScale = _surface.RollingResistance; hit.SurfaceId = _surface.Id;
+                    var surface = hit.Point.x >= 0 ? _positiveXSurface : _surface;
+                    hit.FrictionScale = surface.Friction; hit.RollingResistanceScale = surface.RollingResistance; hit.SurfaceId = surface.Id;
                 }
             }
 
