@@ -2300,3 +2300,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py')` (odtworzenie i test regresji).
 - Krok 2. Dodano cztery próby CSV na PCM16. Na wersji wyjściowej wszystkie cztery odtworzyły brak kolumny `rms_comparison`; zachowano rzeczywiste CSV i log pytest.
 - Następny krok: uzupełnić `compare_surfaces` w `tools/audio/clip_audit.py`, potem `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
+- Krok 3. CSV pokazuje `compared` albo `missing_reference`, a w przypadku braku także oczekiwaną ścieżkę i flagę. Pary zachowują +6,020600 dB dla zewnętrza i −6,020600 dB dla kabiny w próbach kontrolnych. Pytest: audio 201/201, GIS 77/77. Obejrzano obie plansze PNG.
+- Następny krok: zapisać `artifacts/codex-b347-s25/WYNIKI.md` i skopiować dowody do wspólnego katalogu artefaktów.
