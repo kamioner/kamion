@@ -2368,3 +2368,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-361: generator i indeks osobno pokazują brak rodziny i rodzinę z samymi sufiksami. Dodano dwie próby CLI/README obejmujące rodziny mieszane, duplikat i dokładne odwołania.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_adr_index.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- B-361: 79/79 PASS (2 regresje ADR, 77 bramek GIS). `--check` 1→0, ponowne generowanie daje identyczny SHA-256. Wygenerowano PNG obu prób przed i po.
+- Następny krok: obejrzeć `artifacts/codex-b361-s25/{przed,po}.png`, opisać odbiór i sprawdzić `git diff --check 67afc2883..HEAD`.
