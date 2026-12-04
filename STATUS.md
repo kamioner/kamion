@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sprawdzono HANDOVER, raport rundy 14 i kod. B-297 otwarte. W próbie .NET dopisanie 100 wierszy z prędkością 9999 km/h daje 17/17 zaliczonych kolumn przy obu częstotliwościach wzorca.
 - Następny krok: dotnet run --project artifacts/codex-b297-s25/probe -c Release -p:DefineConstants=B297 po dodaniu kontroli długości.
+
+## codex-b297-s25 · kontrola przedziałów wzorca
+
+- Porównanie dopuszcza ogon do 9/49 wierszy przy 10/2 Hz. Pierwszy pełny interwał nadmiaru oraz 100 końcowych wierszy z uszkodzoną prędkością dają 0/17 zaliczonych kolumn. Diagnostyka podaje liczby próbek i wierszy.
+- Następny krok: dotnet test tools/physics-runner/PhysicsRunner.sln -c Release oraz odczyt logu bramek GIS.

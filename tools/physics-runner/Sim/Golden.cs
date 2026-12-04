@@ -67,15 +67,47 @@ namespace PhysicsRunner.Sim
             public override string ToString() => $"{Column}: max |diff| {MaxDiff:G4}, outliers {OutlierFraction * 100:F1}% {(Passed ? "ok" : "FAIL")}";
         }
 
+        public readonly struct ComparisonCoverage
+        {
+            public int ComparedSamples { get; }
+            public int GoldenSamples { get; }
+            public int TelemetryRows { get; }
+            public int RowsPerSample { get; }
+            public int SkippedTelemetryTail => TelemetryRows - ComparedSamples * RowsPerSample;
+            public bool HasExtraSample => SkippedTelemetryTail >= RowsPerSample;
+
+            internal ComparisonCoverage(int comparedSamples, int goldenSamples, int telemetryRows, int rowsPerSample)
+            {
+                ComparedSamples = comparedSamples;
+                GoldenSamples = goldenSamples;
+                TelemetryRows = telemetryRows;
+                RowsPerSample = rowsPerSample;
+            }
+
+            public override string ToString() =>
+                $"compared golden samples {ComparedSamples}/{GoldenSamples}, " +
+                $"telemetry rows in paired intervals {ComparedSamples * RowsPerSample}/{TelemetryRows}, " +
+                $"skipped telemetry tail {SkippedTelemetryTail} (maximum {RowsPerSample - 1})" +
+                (HasExtraSample ? " FAIL: telemetry extends past the golden by a complete sampling interval" : "");
+        }
+
         /// <summary>Compares a fresh telemetry CSV with the golden file. Returns per-column results.</summary>
-        public static List<ColumnResult> Compare(string id, string telemetryCsv)
+        public static List<ColumnResult> Compare(string id, string telemetryCsv) =>
+            Compare(id, telemetryCsv, out _);
+
+        /// <summary>Also reports the paired sampling intervals and the unpaired telemetry tail.</summary>
+        public static List<ColumnResult> Compare(string id, string telemetryCsv, out ComparisonCoverage coverage)
         {
             var tol = LoadTolerances();
             var (gh, grows) = Read(FileFor(id));
             var (h, rows) = Read(telemetryCsv);
             var res = new List<ColumnResult>();
             int Every = EveryFor(id);
-            int n = Math.Min(grows.Count, rows.Count / Every);
+            int availableSamples = rows.Count / Every;
+            int n = Math.Min(grows.Count, availableSamples);
+            coverage = new ComparisonCoverage(n, grows.Count, rows.Count, Every);
+            // Preserve the existing allowance for one missing golden sample.
+            bool lengthPassed = availableSamples >= grows.Count - 1 && !coverage.HasExtraSample;
             foreach (var col in Columns)
             {
                 if (col == "t") continue;
@@ -92,7 +124,7 @@ namespace PhysicsRunner.Sim
                     if (d > abs + rel * Math.Abs(g)) outliers++;
                 }
                 double frac = n > 0 ? outliers / (double)n : 1;
-                res.Add(new ColumnResult { Column = col, MaxDiff = maxd, OutlierFraction = frac, Passed = frac <= tol.MaxOutlierFraction && grows.Count * Every <= rows.Count + Every });
+                res.Add(new ColumnResult { Column = col, MaxDiff = maxd, OutlierFraction = frac, Passed = frac <= tol.MaxOutlierFraction && lengthPassed });
             }
             return res;
         }
