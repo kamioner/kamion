@@ -2365,3 +2365,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-366: na bazie 67afc2883 parser przyjął deklarację 10 ms przy 100 ms między startem i parkowaniem oraz wyliczył pitch 120,0. Aktualny ślad .NET odtworzono offline.
 - Następny krok: dodać walidację pełnego cyklu z tolerancją kroku 1 ms i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_wiper_timing.py')`.
+
+- B-366: walidacja porównuje deklarację pełnego cyklu z odcinkiem start–park, dopuszcza 1 ms kwantyzacji i odrzuca zły ślad przed zapisem pomiaru. Dodano 8 prób regresji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/audio')`.

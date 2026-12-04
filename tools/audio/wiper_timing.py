@@ -13,6 +13,9 @@ from scipy import ndimage, signal
 
 CLIPS = Path(__file__).resolve().parents[2] / "game/Assets/_Project/Audio/Generated/Clips/sfx"
 SCENARIOS = ("Off", "Intermittent", "Slow", "Fast", "FastToOff")
+# wiper-runner/Program.cs samples WiperDrive every 1 ms. The first step
+# that reaches park can land one sample later than the nominal cycle end.
+TRACE_STEP_MS = 1
 
 
 class Event(NamedTuple):
@@ -50,6 +53,14 @@ def load_cycles(path):
                     or not start.ms < reverse.ms < park.ms
                     or not start.cycle_ms == reverse.cycle_ms == park.cycle_ms):
                 raise ValueError(f"{scenario}: invalid cycle {start, reverse, park}")
+            declared_ms = start.cycle_ms
+            observed_ms = park.ms - start.ms
+            if not (declared_ms > 0 and abs(declared_ms - observed_ms) <= TRACE_STEP_MS):
+                raise ValueError(
+                    f"{scenario} at {start.ms:g} ms: declared cycle {declared_ms:g} ms, "
+                    f"observed start-to-park {observed_ms:g} ms "
+                    f"(trace tolerance {TRACE_STEP_MS:g} ms)"
+                )
             complete.append((start, reverse, park))
         if len(complete) < (1 if scenario == "FastToOff" else 2):
             raise ValueError(f"{scenario}: missing complete cycles")
@@ -166,7 +177,10 @@ def main():
     parser.add_argument("trace", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    cycles = load_cycles(args.trace)
+    try:
+        cycles = load_cycles(args.trace)
+    except ValueError as exc:
+        parser.exit(1, f"{args.trace}: {exc}\n")
     args.output.mkdir(parents=True, exist_ok=True)
 
     inputs = []
