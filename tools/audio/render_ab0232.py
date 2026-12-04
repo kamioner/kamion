@@ -440,12 +440,14 @@ def main() -> None:
     ap.add_argument("--rebuild", action="store_true")
     ap.add_argument("--no-plots", action="store_true")
     args = ap.parse_args()
+    # Reading the markers validates every scene before building banks or writing any mixes.
+    markers = {sc.name: telemetry_markers(sc.name) for sc in tel.SCENES}
     banks = {v: Bank(m, ensure_bank(m, args.rebuild)) for v, m in BANKS.items()}
     (OUT / "spec").mkdir(parents=True, exist_ok=True)
     metrics: dict = {"sample_rate": FS, "banks": BANKS, "scenes": {}}
     for sc in tel.SCENES:
         entry = {"title": sc.title, "scenario": sc.scenario, "window_s": list(sc.window), "files": {},
-                 "markers": telemetry_markers(sc.name)}
+                 "markers": markers[sc.name]}
         for persp in PERSPECTIVES:
             rendered = {v: render_scene(banks[v], sc.name, persp) for v in BANKS}
             peak = max(np.max(np.abs(x)) for x, _ in rendered.values())
