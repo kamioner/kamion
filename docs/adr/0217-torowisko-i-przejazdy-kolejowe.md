@@ -118,6 +118,11 @@ krawędź, a główki szyn w LoD0 i LoD1 korzystają z tych samych stacji co pł
 względem obwiedni skrajnych torów. Raport `rail.json` podaje `panel_zones` dla poszczególnych osi,
 z zachowaniem `panel_zone_m` osi kotwiącej.
 
+Po złożeniu B-266 i B-267 strefa płyt jest liczona dla każdego fragmentu, a `tracks` deduplikuje
+fragmenty tej samej części źródłowej. Świeży odczyt OSM zachowuje powiązania węzła z identyfikatorami
+osi. Dla wcześniejszych migawek przy jednakowej odległości w rzucie pierwszeństwo ma oś naziemna.
+Wyposażenie pochodzące z węzła powiązanego z osią bezkolizyjną nie zasila przejazdu naziemnego.
+
 ## Budżet trójkątów
 Wzór (tor bez przejazdów, n torów pod jedną podsypką, Δs = krok stacji LoD, a = 0,60 m rozstaw podkładów):
 - LoD0 = (1000/5)·(4 + 2n + 6·2n) + (1000/a)·6n → **13 600 / km** (n = 1), 26 400 / km (n = 2)

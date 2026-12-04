@@ -1,4 +1,4 @@
-param([switch]$PelnyGis)
+param([switch]$PelnyGis, [switch]$TylkoAudio)
 
 $ErrorActionPreference = 'Stop'
 $wg = 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
@@ -19,6 +19,24 @@ function Invoke-Check([string]$name, [scriptblock]$check) {
     Write-Output "END $name $code"
 }
 
+function Invoke-Audio {
+    $deps = Join-Path $PSScriptRoot 'audio-deps'
+    $previousPath = $env:PYTHONPATH
+    try {
+        if (Test-Path -LiteralPath $deps) {
+            $env:PYTHONPATH = (@($deps, $previousPath) | Where-Object { $_ }) -join ';'
+        }
+        Invoke-Check 'audio-po' { & $wg -B -m pytest -q -ra --tb=short tools/audio/tests }
+    } finally {
+        $env:PYTHONPATH = $previousPath
+    }
+}
+
+if ($TylkoAudio) {
+    Invoke-Audio
+    return
+}
+
 if ($PelnyGis) {
     $selector = 'not test_build_twice_same_hashes and not (test_world_roads and not (test_marking_dimensions_from_regulation or test_lane_widths_from_regulation or test_cross_section_from_tags or test_side_profile_kerb_height))'
     Invoke-Check 'gis' { & $wg -B -m pytest -q -ra --tb=short tests/gis -k "$selector" }
@@ -36,7 +54,7 @@ Invoke-Check 'worldgen-offline' {
     & $wg -B -m pytest -q -ra --tb=short tools/worldgen/tests tools/worldgen/navgraph/tests/test_traffic_data_b186.py tests/scripts/test_doctor_offline.py
 }
 Invoke-Check 'gpu-ab-pytest' { & $wg -B -m pytest -q tools/perf/tests/test_gpuab.py }
-Invoke-Check 'audio' { & $wg -B -m pytest -q -ra --tb=short tools/audio/tests }
+Invoke-Audio
 foreach ($folder in Get-ChildItem tools -Directory -Filter '*-runner') {
     $sln = Get-ChildItem -LiteralPath $folder.FullName -Filter '*.sln' -File | Select-Object -First 1
     $test = Get-ChildItem -LiteralPath $folder.FullName -Recurse -Filter '*.csproj' -File |

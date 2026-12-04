@@ -2245,3 +2245,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Po korekcie telemetrii 294/294 w pakietach PC i dystrybucji. Obejrzano PNG CHM i porównania źródłowe. Kolejka odbioru zawiera 43 kafle do odświeżenia, w tym zakres poprzedniej partii.
 - Następne kroki: pwsh -NoProfile -File artifacts/codex-post12-integ4-s25/testy.ps1, następnie pwsh -NoProfile -File artifacts/codex-post12-integ4-s25/testy.ps1 -PelnyGis.
+
+- Blender odczytał 2 624/936 tris pilota trakcji. 10/10 walidatorów Blendera, 43/43 worldgen/doctor oraz 22/22 GPU A/B. Zapisano wybór źródła danych podglądu Biebrzy i regułę powiązań kolejowych w ADR.
+- Następne kroki: pwsh -NoProfile -File artifacts/codex-post12-integ4-s25/testy.ps1 -TylkoAudio, następnie pwsh -NoProfile -File artifacts/codex-post12-integ4-s25/testy.ps1 -PelnyGis.
