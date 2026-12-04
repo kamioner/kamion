@@ -2387,3 +2387,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B scripts/d3d-summary.py artifacts/codex-b381-s25/wejscie-jedno-api
 - Krok 2. CLI jawnie rozlicza oba API z metadanych. Pojedynczy raport: exit 0 → 2. Pełne archiwum: exit 0 → 0, po 4 raporty obu API. Porównano wiersze tabeli i logu, 6/6 testów regresji zaliczonych. Kontrakt opisano w ADR 0291.
 - Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Krok 3. Zaliczone 300/300 testów, w tym 77/77 GIS. Obejrzano PNG przed i po, sprawdzono hashe 7 plików w kopii raportu. B-381 odebrane offline. Kontrola playera i visual-qa #12 pozostają otwarte. Brak kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12. git log --reverse --oneline 0f936a396..codex-b381-s25
