@@ -139,6 +139,48 @@ def test_cli_writes_build_id_and_check(tmp_path, capsys):
     assert pb.main([str(b), "--check"]) == 1
 
 
+@pytest.mark.parametrize(("invalid_log", "diagnostic"), [
+    pytest.param(None, "build.log", id="missing"),
+    pytest.param("BUILD_RESULT: Failed", "scenes=[...]", id="no-scene-list"),
+    pytest.param(LOG_LINE[:-1], "scenes=[...]", id="truncated"),
+    pytest.param(LOG_LINE.split("scenes=[")[0] + "scenes=[]", "empty scene list", id="empty-scene-list"),
+])
+def test_invalid_log_preserves_previous_outputs_and_allows_retry(tmp_path, capsys, invalid_log, diagnostic):
+    b = make_build(tmp_path)
+    log = tmp_path / "build.log"
+    previous_log = tmp_path / "previous.log"
+    previous_log.write_text(LOG_LINE, encoding="utf-8")
+    assert pb.main([str(b), "--log", str(previous_log), "--git-sha", SHA]) == 0
+    previous = json.loads(capsys.readouterr().out)
+
+    products = [pb.BUILD_ID, pb.MANIFEST, *previous["launchers"]]
+    launcher = b / pb.WINDOW_LAUNCHER
+    launcher.write_bytes(launcher.read_bytes() + b"rem previous output\r\n")
+    previous_hashes = {name: hashlib.sha256((b / name).read_bytes()).hexdigest() for name in products}
+    previous_names = {path.name for path in b.iterdir()}
+
+    (b / "Kamion_Data/level0").write_bytes(b"rebuilt scene")
+    if invalid_log is not None:
+        log.write_text(invalid_log, encoding="utf-8")
+    args = [str(b), "--log", str(log), "--git-sha", SHA]
+    result = pb.main(args)
+    failure = capsys.readouterr()
+    assert {name: hashlib.sha256((b / name).read_bytes()).hexdigest() for name in products} == previous_hashes
+    assert {path.name for path in b.iterdir()} == previous_names
+    assert result == 2
+    assert failure.out == "" and diagnostic in failure.err
+
+    log.write_text(LOG_LINE, encoding="utf-8")
+    assert pb.main(args) == 0
+    current = json.loads(capsys.readouterr().out)
+    assert current["contentHash"] != previous["contentHash"]
+    assert current["launchers"] == previous["launchers"]
+    manifest = (b / pb.MANIFEST).read_bytes()
+    assert hashlib.sha256(manifest).hexdigest() == current["contentSha256"]
+    assert b"rem previous output" not in launcher.read_bytes()
+    assert pb.main([str(b), "--check"]) == 0
+
+
 def test_missing_data_is_an_error(tmp_path):
     b = tmp_path / "empty"
     b.mkdir()

@@ -2240,3 +2240,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b318-s25 — rozpoznanie
 - TOP-20 rundy 15, poz. 7 i ADR 0276. W bazie d8e750e81 zapis identyfikatora i manifestu poprzedza walidację logu. W HANDOVER i raportach znaleziono reprodukcję z rundy 15, bez wdrożenia B-318.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_postbuild_windows.py -k invalid_log` po dodaniu próby regresji.
+
+### codex-b318-s25 — reprodukcja
+- 4/4 prób regresji na kodzie bazowym wykazały nadpisanie build-id.json i Kamion_Data.sha256. Pusta lista scen nadpisała też zmodyfikowany skrót kontrolny. Każda próba porównuje SHA ośmiu plików.
+- Następny krok: po przesunięciu walidacji uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_postbuild_windows.py`.
