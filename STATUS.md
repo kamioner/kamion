@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - W gałęzi startowej `18edbd96a` i raportach brak odbioru B-270. `WorldSurface` nadal hashuje siatkę, kolor i normalną; ADR 0192 wymaga ponownego odbioru D3D11.
 - Następny krok. `git diff -- game/Assets/_Project/Rendering/Shaders/WorldSurface.shader` po wprowadzeniu kotwicy okna w przestrzeni obiektu.
+
+## codex-b270-s25 · shader
+
+- `_FAR_FACADE` odtwarza środek okna z UV i pozycji siatki. Komórka hasha ma 1 m. Zdegenerowane UV i pełne uśrednienie subpikselowe używają docelowego udziału świecenia.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

@@ -158,16 +158,22 @@ Shader "Kamion/World Surface"
         #if defined(_FAR_FACADE)
             #include "Assets/_Project/Rendering/Shaders/KamionNightWindows.hlsl"
 
-            float3 KamionFarWindowEmission(float2 bay, float3 wallColor, float3 normalWS, float ribbon,
+            float3 KamionFarWindowEmission(float3 posOS, float3 posDx, float3 posDy,
+                                           float2 grid, float2 gridDx, float2 gridDy, float2 bay, float ribbon,
                                            float pane, float subpixel)
             {
-                if (_KamionWindowsLum.y <= 0.5 || pane <= 0.0) return 0.0;
                 // Legacy meshes encode the pane layout, not the occupancy class. Use flats for punched
-                // windows and halls for ribbons. A wall's color and normal seed stable per-bay choices.
+                // windows and halls for ribbons.
                 float share = lerp(_KamionWindows.x, _KamionWindows.z, ribbon);
-                float2 wallSeed = floor(wallColor.rg * 255.0 + 0.5) + floor(normalWS.xz * 8.0 + 0.5) * 13.0;
-                float hash = KamionNwHash(float3(bay + wallSeed, floor(wallColor.b * 255.0 + 0.5)), 1.0);
-                float litShare = lerp(1.0 - step(share, hash), share, subpixel);
+                float litShare = share;
+                float det = gridDx.x * gridDy.y - gridDx.y * gridDy.x;
+                if (subpixel < 1.0 && abs(det) >= 1e-12)
+                {
+                    // Recover the centre of each bay in mesh space, which survives origin rebases.
+                    float3 anchor = KamionNwAnchor(posOS, posDx, posDy, grid, gridDx, gridDy, bay + 0.5);
+                    float hash = KamionNwHash(floor(anchor + 0.5), 1.0);
+                    litShare = lerp(1.0 - step(share, hash), share, subpixel);
+                }
                 float3 tint = lerp(float3(1.25, 0.96, 0.66), float3(1.07, 1.0, 0.92), ribbon);
                 return tint * (pane * litShare * _KamionWindowsLum.x);
             }
@@ -202,6 +208,7 @@ Shader "Kamion/World Surface"
             #endif
             #if defined(_FAR_FACADE)
                 float3 facade : TEXCOORD4;   // UV1 and the signed far-plane cut for skyline stand-ins
+                float3 facadePosOS : TEXCOORD7;
             #endif
             #if defined(_FAR_RING_CLIP)
                 float3 farOwner : TEXCOORD5;   // ADR 0354
@@ -224,6 +231,7 @@ Shader "Kamion/World Surface"
                 float farExtra = KamionFarExtraDist(v.positionOS.xz, v.uv1.x);
                 half fogTau = KamionFogTauExtra(p.positionWS, p.positionCS.w, farExtra);
                 o.facade = float3(v.uv1, 1.0);
+                o.facadePosOS = v.positionOS.xyz;
                 // ADR 0351 addendum: far-field conductor ribbons carry COLOR_0.a == 0 and
                 // TEXCOORD_1 = (fadeStart_100m, -(100 + fadeEnd_100m)). Attenuate contrast with
                 // physical pixel coverage + true distance fade into aerial perspective (matching
@@ -273,6 +281,15 @@ Shader "Kamion/World Surface"
             {
                 UNITY_SETUP_INSTANCE_ID(i);
             #if defined(_FAR_FACADE)
+                // Derivatives must be taken before per-pixel clipping and branching.
+                float2 g = i.facade.xy;
+                float2 gridDx = ddx(g), gridDy = ddy(g);
+                float3 posDx = 0.0, posDy = 0.0;
+                if (_KamionWindowsLum.y > 0.5)
+                {
+                    posDx = ddx(i.facadePosOS);
+                    posDy = ddy(i.facadePosOS);
+                }
                 clip(i.facade.z);
                 float3 windowEmission = 0.0;
             #endif
@@ -357,7 +374,6 @@ Shader "Kamion/World Surface"
             #if defined(_FAR_FACADE)
                 {
                     albedo *= i.masks.rgb;
-                    float2 g = i.facade.xy;
                     // ADR 0121 r5: explicit far-field industrial payload only.
                     // Legacy alpha 0 / 0.75 / 1 never enters this branch. No
                     // added channel, varying, texture, keyword or render pass.
@@ -380,7 +396,7 @@ Shader "Kamion/World Surface"
                     }
                     float2 bay = floor(g);
                     float2 f = g - bay;
-                    float2 fw = max(fwidth(g), 1e-4);
+                    float2 fw = max(abs(gridDx) + abs(gridDy), 1e-4);
                     half isRibbon = step(0.6, i.masks.a) * step(i.masks.a, 0.88);
                     float4 wg = lerp(_WindowGrid, float4(0.08, 0.92, 0.32, 0.76), isRibbon);
                     // Box-filtered pane rectangle (signed distance to the nearest edge in pixels, clamped).
@@ -397,7 +413,11 @@ Shader "Kamion/World Surface"
                     glass = lerp(glass, _GlassColor.rgb * 1.15, sub);
                     albedo = lerp(albedo, glass, pane);
                     smooth = lerp(smooth, 0.9, pane * (1.0 - sub * 0.5));
-                    windowEmission = KamionFarWindowEmission(bay, i.masks.rgb, n, isRibbon, pane, sub);
+                    if (_KamionWindowsLum.y > 0.5 && pane > 0.0)
+                    {
+                        windowEmission = KamionFarWindowEmission(i.facadePosOS, posDx, posDy,
+                                                                 g, gridDx, gridDy, bay, isRibbon, pane, sub);
+                    }
                 }
             #endif
 
