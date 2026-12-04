@@ -2612,3 +2612,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r27-s25 — nowe luki offline
 - Przeczytano zasady, raport rundy 26, HANDOVER i BACKLOG. Baza `c90d1c725` zawiera scalenia B-424–B-427. Sprawdzono indeks rund 10–26 i dopasowania w 713 raportach. Wytypowano trzy przypadki w pomiarze farby, porównaniu zacieków i parserze klatek mobilnych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r27-s25/proby.py`.
+
+- Odtworzono trzy luki przy użyciu CLI. Kontrast: 1 → 0 kamer. Zacieki: 1 → 0 par. Czasy klatek: 16 → 80 ms przez drugi nagłówek `frame_ms`. Wszystkie wadliwe warianty prób zwracają kod 0. Zapisano JSON i dwie syntetyczne plansze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
