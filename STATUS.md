@@ -2527,3 +2527,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77 w 59,75 s. Obejrzano trzy PNG. WYNIKI.md i dowody opublikowano, 16/16 kopii sprawdzono przez SHA-256. Świeże kadry Unity UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline 9d694f010..codex-b414-s25`, a po integracji wykonać komendy odbioru z `artifacts/codex-b414-s25/WYNIKI.md`.
+
+### codex-backlog-r24-s25 — przegląd zakresu
+- Baza `07a0b01c6` zawiera scalenia B-414–B-416. Przejrzano reguły, backlog, HANDOVER i raporty rund 10–23. Do prób wybrano publikację i pomiary SBS oraz zakres czasu atrybucji PC.
+- Następny krok po zapisaniu prób: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r24-s25/proby.py`.
