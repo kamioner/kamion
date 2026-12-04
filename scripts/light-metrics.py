@@ -119,17 +119,26 @@ def stats(p: Path):
     return out
 
 
+def frame_paths(directory: Path):
+    paths = {}
+    for path in sorted(directory.iterdir()):
+        if (path.suffix.lower() not in EXT or path.name.startswith(SKIP)
+                or path.stem.endswith("_mask") or "envcube" in path.stem):
+            continue
+        if path.stem in paths:
+            raise SystemExit(f"Duplicate frame name {path.stem!r}: {paths[path.stem]} and {path}")
+        paths[path.stem] = path
+    return paths
+
+
 def frames(dirs, out_json):
     res = []
     keys = ["p10", "p50", "p90", "clip", "sky_top", "sky_hor", "sky_sigma", "sky_band_sigma",
             "sky_sat", "grass_sat", "grass_sigma"]
-    for d in dirs:
-        d = Path(d)
-        fr = {}
-        for p in sorted(d.iterdir()):
-            if p.suffix.lower() not in EXT or p.name.startswith(SKIP) or p.stem.endswith("_mask") or "envcube" in p.stem:
-                continue
-            fr[p.stem] = stats(p)
+    directories = [Path(d) for d in dirs]
+    inputs = [(d, frame_paths(d)) for d in directories]
+    for d, paths in inputs:
+        fr = {name: stats(path) for name, path in paths.items()}
         mean = {}
         for k in keys:
             v = [f[k] for f in fr.values() if k in f and math.isfinite(f[k])]
