@@ -2210,3 +2210,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0328/0329 i raport rundy 14 przeczytane. Kod nadal zapisuje WAV i manifest przed zwróceniem błędu. W HANDOVER i raportach brak dowodu zamknięcia B-302.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/audio/test_gps_process_pack.py
+
+- Próba przed zmianą: 4/4 przypadki naruszyły SHA banku po odmowie. Pokrycie obejmuje liczbę segmentów i tempo dla pełnego przebiegu oraz --only.
+- Następny krok: git diff -- tools/audio/gps/process_pack.py

@@ -1,0 +1,85 @@
+"""Offline GPS bank publication tests using generated takes and an isolated bank."""
+import json
+import sys
+
+import numpy as np
+import pytest
+import soundfile as sf
+
+from tools.audio.gps import process_pack as gps
+
+
+def write_take(path, *tones):
+    parts = [np.zeros(gps.SR)]
+    for hz, seconds in tones:
+        t = np.arange(round(seconds * gps.SR)) / gps.SR
+        parts += [0.2 * np.sin(2 * np.pi * hz * t), np.zeros(gps.SR)]
+    sf.write(path, np.concatenate(parts), gps.SR, subtype="PCM_16")
+
+
+def snapshot(bank):
+    return {p.relative_to(bank).as_posix(): gps.sha256(p) for p in bank.rglob("*") if p.is_file()}
+
+
+@pytest.fixture
+def bank(tmp_path, monkeypatch):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    bank = tmp_path / "bank"
+    demo = tmp_path / "demo"
+    monkeypatch.setattr(gps, "OUT_DIR", bank / "Gps")
+    monkeypatch.setattr(gps, "MANIFEST", bank / "gps_manifest.json")
+    monkeypatch.setattr(gps, "PACK", {1: [(1, "W prawo.")], 2: [(1, "Jedź prosto."), (2, "Skręć w lewo.")],
+                                      3: [(1, "Cel.")]})
+    monkeypatch.setattr(gps, "TAKES", {b: (f"b{b}.wav", f"test-{b}") for b in gps.PACK})
+    monkeypatch.setattr(gps, "TAKE_OVERRIDES", {})
+    monkeypatch.setattr(gps, "DEMOS", [("test", ["GPS_B01_01", "GPS_B03_01"])])
+
+    def run(*args):
+        monkeypatch.setattr(sys, "argv", ["process_pack.py", "--raw", str(raw), "--demo", str(demo), *args])
+        return gps.main()
+
+    write_take(raw / "b1.wav", (220, 1))
+    write_take(raw / "b2.wav", (260, 1), (300, 1))
+    write_take(raw / "b3.wav", (340, 1))
+    assert run() == 0
+    (gps.OUT_DIR / "GPS_B01_01.wav.meta").write_text("test meta", encoding="utf-8")
+    return bank, raw, demo, run
+
+
+@pytest.mark.parametrize("selection", [(), ("--only", "1", "2")], ids=["full", "partial"])
+@pytest.mark.parametrize("bad_take,message", [
+    (((520, 1),), "B02: 1 segments, want 2"),
+    (((520, 1), (560, 0.1)), "GPS_B02_02: 30.0 syl/s"),
+], ids=["segment-count", "speech-rate"])
+def test_rejected_take_keeps_bank_and_retry_publishes(bank, selection, bad_take, message, capsys):
+    directory, raw, demo, run = bank
+    before = snapshot(directory)
+    demo_before = snapshot(demo)
+    old_manifest = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))
+    write_take(raw / "b1.wav", (480, 1))
+    write_take(raw / "b2.wav", *bad_take)
+    write_take(raw / "b3.wav", (600, 1))
+
+    assert run(*selection) == 1
+    assert message in capsys.readouterr().out
+    assert snapshot(directory) == before
+    assert snapshot(demo) == demo_before
+
+    write_take(raw / "b2.wav", (520, 1), (560, 1))
+    assert run(*selection) == 0
+    after = snapshot(directory)
+    assert after.keys() == before.keys()
+    clips = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))["clips"]
+    assert len(clips) == 4
+    assert [c["key"] for c in clips] == ["GPS_B01_01", "GPS_B02_01", "GPS_B02_02", "GPS_B03_01"]
+    for clip in clips:
+        assert after[clip["file"]] == clip["sha256"]
+        if selection and clip["block"] == 3:
+            assert clip == old_manifest["clips"][-1]
+            assert after[clip["file"]] == before[clip["file"]]
+        else:
+            assert after[clip["file"]] != before[clip["file"]]
+    assert after["Gps/GPS_B01_01.wav.meta"] == before["Gps/GPS_B01_01.wav.meta"]
+    assert after["gps_manifest.json"] != before["gps_manifest.json"]
+    assert snapshot(demo) != demo_before
