@@ -2302,3 +2302,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: uzupełnić `compare_surfaces` w `tools/audio/clip_audit.py`, potem `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
 - Krok 3. CSV pokazuje `compared` albo `missing_reference`, a w przypadku braku także oczekiwaną ścieżkę i flagę. Pary zachowują +6,020600 dB dla zewnętrza i −6,020600 dB dla kabiny w próbach kontrolnych. Pytest: audio 201/201, GIS 77/77. Obejrzano obie plansze PNG.
 - Następny krok: zapisać `artifacts/codex-b347-s25/WYNIKI.md` i skopiować dowody do wspólnego katalogu artefaktów.
+- Krok 4. Raport i dowody zapisano w `artifacts/codex-b347-s25/` oraz skopiowano do wspólnego katalogu (zgodne SHA-256). B-347 DONE offline, bez odświeżania kafli.
+- Następny krok lidera po publikacji #12: `git log --reverse --oneline 1586800e2..codex-b347-s25`.
