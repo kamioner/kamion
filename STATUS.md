@@ -2376,3 +2376,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Weryfikacja offline: próby `test_gate3_meta.py` 12 PASS + 8 FAIL przed, 20 PASS po. Budżety GIS 77 PASS. Obejrzano dwa PNG z odtworzenia CLI (880 × 350 px).
 - Następny krok: `git diff --check 47792427b^..HEAD`, zapisać `WYNIKI.md` i skopiować dowody do wspólnych artefaktów zadania.
+
+- B-363 gotowe do integracji po #12. Kontrola Unity dla poprawki nie jest wymagana; kafle do odświeżenia: 0. Dowody i propozycja wpisu w `artifacts/codex-b363-s25/WYNIKI.md`.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b363-s25`.
