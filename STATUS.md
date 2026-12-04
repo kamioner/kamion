@@ -2680,3 +2680,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
 - Krok 2. Kontrola energii widma odrzuca ciszę przed liczeniem tempa i zapisem PNG. CLI wypisuje nazwę na stderr, zachowuje poprawne wiersze i wymusza ścisły JSON. Dodano regresje dla pojedynczej ciszy i katalogu mieszanego.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
+- Krok 3. PASS offline: 267 testów audio i 77 GIS. Próby FFmpeg wykazały kod 0 → 1 dla ciszy i katalogu mieszanego, a ton 220 Hz i klip GPS zachowały po 12 pól i identyczne PNG. Obejrzano spektrogramy i archiwum High w obu pogodach. WYNIKI.md w lokalnym katalogu dowodów i kopii nadrzędnej. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git show 4af5287e4`
