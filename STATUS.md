@@ -2800,3 +2800,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównano 16 wywołań obu wersji CLI na tym samym logu i obu CSV z rundy 33. Obejrzano dwie plansze z wynikami i oba archiwalne PNG High clear/overcast.
 - Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-b446-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b446-s25' -Recurse -Force` i porównać SHA-256.
+
+- Opublikowano WYNIKI.md z wierszem B-446 dla lidera i porównaniem przed/po. Zweryfikowano 13/13 sum SHA-256 i 13/13 odsyłaczy. Unity i generowanie świata: 0 uruchomień. Kafle do odświeżenia: 0. Przejazd #12 i świeże kadry High pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b446-s25/WYNIKI.md'` i przeliczyć log i CSV jednego przejazdu zgodnie z raportem.
