@@ -2368,3 +2368,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-375: audyt JSON zapisuje `comparison_grid` oraz `joint_unoccluded` obok dotychczasowych liczników i mapy kamery.
 - Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/truck/mirror_set_audit.py -- --report artifacts/codex-b375-s25/trakt-po.json`.
+
+- B-375: odebrano offline 6/6 lusterek TRAKT (10 podobszarów). Próbka rozłączna 2/4 i 2/4 ma 0/4 wspólnych. Pełny audyt wykazał 1820 próbek widocznych tylko od tafli i 144 tylko z kamery. Obejrzano PNG przed i po. Pytest: 84/84 z bramkami GIS i kontrolą wyposażenia.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b375-s25`, następnie kontrola High clear/overcast według `artifacts/codex-b375-s25/UNITY-QA.md`. Zero kafli do odświeżenia.
