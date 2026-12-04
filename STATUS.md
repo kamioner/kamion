@@ -2220,3 +2220,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG przed/po. Katalog z MP3 i WAV daje 2 rekordy / 2 PNG zamiast 2 rekordów / 1 PNG. Metryki i SHA-256 PNG potwierdzają przypisanie również po odwróceniu kolejności.
 - Następny krok po zakończeniu pytest: Get-Content artifacts/codex-b306-s25/pytest-odbior.txt, artifacts/codex-b306-s25/pytest-audio.txt -Tail 10.
+
+## codex-b306-s25 · przekazanie
+
+- Odbiór offline PASS. Pytest: 80/80 (77 budżety GIS i 3 regresje B-306); pełny pakiet audio 132/132 po włączeniu lokalnych pakietów soundfile i CFFI z cache uv. Kafle do odświeżenia: 0. Dowody i propozycja statusu w artifacts/codex-b306-s25/WYNIKI.md.
+- Następny krok dla lidera po publikacji #12: git log --reverse --oneline 027bf9722..codex-b306-s25.
