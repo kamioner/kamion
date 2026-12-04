@@ -34,7 +34,7 @@ def test_straight_bands_match_runner_scenario(name, runner_variant, launch_secon
     scenario = ROOT / 'tests/physics/scenarios/straight_0_80_0.json'
     checks = json.loads(scenario.read_text(encoding='utf-8'))['checks']
     limits = {(c['metric'], c.get('arg')): f"{c['min']}..{c['max']}"
-              for c in checks if c.get('variant') == runner_variant}
+              for c in checks if c.get('variant') == runner_variant and 'min' in c and 'max' in c}
 
     elapsed = np.arange(0, launch_seconds + 9, 0.1) - 1
     braking = elapsed >= launch_seconds + 4
