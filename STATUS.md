@@ -2435,3 +2435,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Inwentaryzacja 81/81 tras wykazała zgodność list. Cztery bramki GIS przeszły 77/77 w 62,31 s. Opublikowano WYNIKI.md z B-403–B-406 oraz dowody, ze sprawdzeniem 12 sum SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline f610b78bc..codex-backlog-r20-s25` i wprowadzenie propozycji według WYNIKI.md.
+
+## codex-b404-s25
+
+- Krok 1. Sprawdzono zasady, raport rundy 20, wcześniejsze raporty, HANDOVER i ADR 0010/0051/0245/0246. W bazie `6a8ea3ecd` agregator nadal zalicza sumę kluczy PNG i nadpisuje nazwy po normalizacji.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b404-s25/proba-g3.py before`.
