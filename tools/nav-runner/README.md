@@ -37,8 +37,11 @@ wzorcami tras lub niezaliczoną próbę czasu i alokacji. W obu przypadkach
 lub zapisu raportu.
 
 Plik wzorców musi zawierać co najmniej jedną trasę w tablicy `routes`.
-Przy pustej lub brakującej tablicy runner zwraca kod 2 i zapisuje
-`golden.error` oraz `passed: false` w raporcie JSON.
+Każda trasa musi mieć tekstowe `id` zawierające co najmniej jeden znak
+inny niż biały. Identyfikatory porównujemy dokładnie, z uwzględnieniem
+wielkości liter. Runner sprawdza całą listę przed planowaniem. Przy
+błędzie tablicy lub ID zwraca kod 2 i zapisuje `golden.error`,
+`golden.planned: 0` oraz `passed: false` w raporcie JSON.
 
 Po regeneracji grafu odśwież wzorce na kopii roboczej. Polecenie podmienia
 cały plik po poprawnym zaplanowaniu wszystkich tras. Gdy planowanie dowolnej

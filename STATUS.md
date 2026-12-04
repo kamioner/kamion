@@ -2215,3 +2215,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 157/157. Poprawny wzorzec, duplikat G01, pusty ID i ID z samych spacji dają exit 0.
 - Następny krok po wdrożeniu kontroli: dotnet test tools/nav-runner -c Release --filter FullyQualifiedName~RunnerReportTests
+
+## codex-b300-s25 · walidacja
+
+- Runner weryfikuje ID całej tablicy przed powołaniem planera i zwraca diagnostykę z numerem pozycji. Testy raportu 18/18.
+- Następny krok: dotnet test tools/nav-runner -c Release

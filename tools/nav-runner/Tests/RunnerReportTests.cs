@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
 using Game.Core.Navigation;
@@ -31,7 +32,11 @@ namespace NavRunner.Tests
             Assert.Equal(RouteGraph.Parse(bytes).Version, (int)a["graph"]["version"]);
             Assert.Equal(Hash(bytes), (string)a["graph"]["sha256"]);
             Assert.Equal(Hash(File.ReadAllBytes(golden)), (string)a["golden"]["sha256"]);
-            Assert.Equal(Read(golden)["routes"].AsArray().Count, (int)a["golden"]["planned"]);
+            var expectedIds = Read(golden)["routes"].AsArray().Select(route => (string)route["id"]).ToArray();
+            var reportedIds = a["golden"]["routes"].AsArray().Select(route => (string)route["id"]).ToArray();
+            Assert.Equal(expectedIds.Length, (int)a["golden"]["planned"]);
+            Assert.Equal(expectedIds, reportedIds);
+            Assert.Equal(reportedIds.Length, reportedIds.Distinct(StringComparer.Ordinal).Count());
             Assert.Equal(0, (int)a["golden"]["mismatches"]);
             Assert.Equal(0L, (long)a["timing"]["allocatedBytes"]);
             Assert.True((bool)a["passed"]);
@@ -132,6 +137,57 @@ namespace NavRunner.Tests
             Assert.Equal(0, (int)goldenResult["mismatches"]);
             Assert.Empty(goldenResult["routes"].AsArray());
             Assert.Equal(Hash(File.ReadAllBytes(input)), (string)goldenResult["sha256"]);
+        }
+
+        [Fact]
+        public void DuplicateIdIsRejectedBeforePlanningAnyRoute()
+        {
+            var doc = Read(golden);
+            var routes = doc["routes"].AsArray();
+            string duplicate = (string)routes[0]["id"];
+            routes[^1]["id"] = duplicate;
+
+            AssertRejectedIds(doc, routes.Count, $"duplicate 'id' \"{duplicate}\"");
+        }
+
+        [Theory]
+        [InlineData("\"\"")]
+        [InlineData("\"   \"")]
+        [InlineData("null")]
+        [InlineData("123")]
+        [InlineData(null)]
+        public void InvalidIdIsRejectedBeforePlanningAnyRoute(string idJson)
+        {
+            var doc = Read(golden);
+            var routes = doc["routes"].AsArray();
+            var last = routes[^1].AsObject();
+            if (idJson == null)
+                last.Remove("id");
+            else
+                last["id"] = JsonNode.Parse(idJson);
+
+            AssertRejectedIds(doc, routes.Count, "non-blank string 'id'");
+        }
+
+        void AssertRejectedIds(JsonNode doc, int position, string diagnostic)
+        {
+            string input = Path.Combine(directory, "invalid-id.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(input, doc.ToJsonString());
+
+            Assert.Equal(2, Program.Main(new[] { input, "--report", output }));
+
+            var report = Read(output);
+            Assert.False((bool)report["passed"]);
+            var goldenResult = report["golden"];
+            string error = (string)goldenResult["error"];
+            Assert.Contains($"route #{position}", error);
+            Assert.Contains(diagnostic, error);
+            Assert.Equal(Hash(File.ReadAllBytes(input)), (string)goldenResult["sha256"]);
+            Assert.Equal(0, (int)goldenResult["planned"]);
+            Assert.Empty(goldenResult["routes"].AsArray());
+            Assert.Null(report["timing"]["forwardStatus"]);
+            Assert.Null(report["timing"]["reverseStatus"]);
         }
 
         [Fact]
