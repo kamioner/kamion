@@ -2366,3 +2366,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b358-s25
 - Krok 1. Przeczytano zasady, raport rundy 17, HANDOVER i ADR 0004. Kod nadal łączy próbki przez lukę. Na syntetycznym CSV przerwa 10 s zajęła pierwsze miejsce z 1,000 m/s.
 - Następny krok: `git diff -- tools/telemetry/route_jolt.py` po wprowadzeniu kontroli czasu i granic segmentów.
+- Krok 2. CLI rozlicza przerwy osobno oraz liczy statystyki, ranking i kontekst kół w granicach ciągłości. Próbka 10 ms daje 3 prawidłowe kroki i 1 przerwę. Testy regresji 6/6.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
