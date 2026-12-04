@@ -2023,3 +2023,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt ujawnia podział OSM 1+1+1 i brak osobnego pasa wspólnego w przekroju/P-8. 7/7 nowych prób, 77/77 budżetów. Pełny przebieg: 132 zaliczone, 1 xfail i jedna zastana nieaktualność raportu C. Wszystkie wejścia kontrolowane przez test aktualności są identyczne z bazą.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b242-s25/proba.py png`
+
+## codex-b242-s25 · przekazanie
+
+- Obejrzano przed.png i po.png. WYNIKI.md zawiera wynik offline, proponowany status, zastaną nieaktualność raportu C i kontrolę P-8 po publikacji #12. Kafle do odświeżenia: brak.
+- Następny krok lidera po #12. `git show 96f6548a3 -- tools/worldgen/fidelity/metrics.py tests/gis/test_road_fidelity.py docs/adr/0075-road-fidelity-osm-ortho.md`
