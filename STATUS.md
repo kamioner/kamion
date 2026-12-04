@@ -2362,3 +2362,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+## codex-b355-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty rund 16–17 i B-226, ADR 0266 oraz kod. B-355 jest otwarte. Pusty ślad, brak VRAM, pełne plateau i pełny wzrost zwracają bazowo 0. Tabela rozróżnia przypadki. Dowód w `artifacts/codex-b355-s25/przed.txt`.
+- Następny krok po wdrożeniu. `pwsh -NoProfile -File artifacts/codex-b355-s25/proba.ps1 -Etap po`
