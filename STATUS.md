@@ -2768,3 +2768,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór CLI potwierdza 1 rekord i 1 PNG dla katalogu 441 próbek + ton, ścisły JSON, granicę 881/882 oraz zgodność 12 metryk i SHA-256 PNG. Obejrzano cztery PNG, w tym archiwalne High clear i overcast.
 - Następny krok: `Get-Content artifacts/codex-b445-s25/pytest-*.log -Tail 10` po zakończeniu pełnych zestawów, potem uzupełnić WYNIKI.md.
+
+- Odbiór offline zakończony. Audio 280/280, GIS 77/77, tools/perf 111/111. WYNIKI.md i dowody skopiowano do wspólnego katalogu artefaktów i sprawdzono SHA-256 oraz odsyłacze. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b445-s25/WYNIKI.md'` i wykonać opisany odbiór banku.
