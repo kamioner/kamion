@@ -2220,3 +2220,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline: GPS 6/6, GIS 77/77. Cztery odmowy zachowują SHA banku, cztery poprawione ponowienia publikują 4/4 wpisów. Obejrzano oba spektrogramy. Bank wydania 100/100 zgodnych SHA w odczycie.
 - Następny krok dla lidera po #12: git log --first-parent --reverse --oneline 027bf9722..codex-b302-s25
 - Dowody i procedura importu Unity: artifacts/codex-b302-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-backlog-r15-s25 · zakres audytu
+- Sprawdzono instrukcje, bazę a2d29d219, HANDOVER i zakres rund 10–14 (B-214–B-313). Audyt dotyczy narzędzi offline i odbioru #12.
+- Następny krok: rg --files scripts tests/dist tools/perf tools/licenses tools/audio
