@@ -15,6 +15,8 @@ from scipy import ndimage
 CHUNK_M = 256
 LODS = (1, 2, 4, 8)
 SUB_M = 128
+EDGES = {"north": (0, slice(None)), "east": (slice(None), -1),
+         "south": (-1, slice(None)), "west": (slice(None), 0)}
 
 
 def sample_surface(z, e0, n0, e, n, step=1, *, band=None):
@@ -157,7 +159,7 @@ def lod_grids(zc, mask, low_cut=None):
     return grids
 
 
-def build_chunks(zc, mask, e0, n0, size_m, col=None, low_cut=None, grids=None):
+def build_chunks(zc, mask, e0, n0, size_m, col=None, low_cut=None, grids=None, edge_normals=None):
     """Return {(ci, cj): {lod: [primitive dicts]}} for the whole tile.
     low_cut (ADR 0211): optional (node mask, node heights) applied to the LODs of 4 m and coarser (terrain_lod2 is the
     terrain collision): masked nodes are held at or below those heights (bands behind cut walls)."""
@@ -166,6 +168,9 @@ def build_chunks(zc, mask, e0, n0, size_m, col=None, low_cut=None, grids=None):
     grids = lod_grids(zc, mask, low_cut) if grids is None else grids
     lod_cache = {step: (zl, normals(zl, step), None if col is None else col[::step, ::step])
                  for step, zl in grids.items()}
+    for step, (_, nl, _) in lod_cache.items():
+        for side, profile in (edge_normals or {}).items():
+            nl[EDGES[side]] = profile[::step]
     for cj in range(nch):            # rows from north
         for ci in range(nch):        # columns from west
             lods = {}

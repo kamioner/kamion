@@ -2213,3 +2213,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Scalono B-257 z CHM v2. Maska łączy BDOT i obrysy autorskie oraz zapisuje dostępne źródła. Następny krok: git merge --no-ff --no-commit codex-b258-s25.
 
 - Scalono B-258, zachowując obie grupy prób luk i filtr powierzchni części. Następny krok: git merge --no-ff --no-commit codex-b259-s25.
+
+- Scalono codex-b259-s25. Następny krok: git merge --no-ff --no-commit codex-b260-s25.
