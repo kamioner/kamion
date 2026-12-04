@@ -2293,3 +2293,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+## codex-b347-s25
+
+- Krok 1. Sprawdzono raport rundy 16, HANDOVER i raporty zadań. `compare_surfaces` dobiera wzorzec z tego samego katalogu według perspektywy, lecz przy braku wzorca pomija wynik. B-347 pozostaje otwarte.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py')` (odtworzenie i test regresji).
