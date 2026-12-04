@@ -183,6 +183,73 @@ def test_memory_and_load_over_budget(tmp_path):
     assert rep["metrics"]["region_load_s"]["loads"] == [{"scene": "A", "seconds": 25.0, "start": "marked"}]
 
 
+def make_memory_peak_run(tmp_path):
+    d = make_run(tmp_path, steady(6000, 15.0))
+    run_path = d / "run.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    run["recording"].update(windowStartQpcTicks=17_250_000, qpcFrequency=1_000_000)
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+    (d / "pc-metrics-meta.json").write_text(json.dumps({
+        "processSampleOriginQpcTicks": 10_000_000, "qpcFrequency": 1_000_000,
+    }), encoding="utf-8")
+    (d / "process.csv").write_text(",".join(pm.PROCESS_HEADER) + "\n"
+        "2.50,4500,8000,4000,10,,\n"
+        "3.50,4400,7900,6000,10,,\n"
+        "12.24,3500,7100,5100,10,,\n"
+        "12.25,3400,7000,,10,,\n"
+        "13.25,3300,6500,5000,10,,\n"
+        "98.00,4300,7800,5800,10,,\n", encoding="utf-8")
+    return d
+
+
+def test_memory_peaks_in_loading_and_frame_window(tmp_path):
+    d = make_memory_peak_run(tmp_path)
+    assert pm.main([str(d), "--class", "zalecany"]) == pm.EXIT_FAIL
+    rep = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    peaks = rep["metrics"]["memory_peaks"]
+    process = peaks["process"]
+    assert process["source"] == "process.csv" and process["window_start_s"] == 7.25
+    for key, full, post in (
+        ("private_mb", (8000, 2.5, -4.75), (7000, 12.25, 5)),
+        ("gpu_dedicated_mb", (6000, 3.5, -3.75), (5000, 13.25, 6)),
+    ):
+        counter = process["counters"][key]
+        assert counter["full"] == dict(zip(("value_mb", "t_s", "window_t_s"), full),
+                                       phase="loading", load_scene="Region_knyszyn")
+        assert counter["post_warmup"] == dict(zip(("value_mb", "t_s", "window_t_s"), post),
+                                              phase="post_warmup", load_scene=None)
+        check = next(c for c in rep["checks"] if c["metric"] == f"process.{key}.peak")
+        assert check["status"] == "FAIL" and check["value"] == full[0]
+    assert peaks["unity_memory"]["source"] == "memory.csv"
+    assert peaks["unity_memory"]["counters"]["allocated_mb"]["post_warmup"]["t_s"] == 19.5
+    assert peaks["unity_memory"]["counters"]["gfx_driver_mb"] == {"full": None, "post_warmup": None}
+    md = (d / "pc-report.md").read_text(encoding="utf-8")
+    assert "`private_mb` | `process.csv` | 8000,00 MiB · 2,5000 s" in md
+    assert "ładowanie (Region_knyszyn)" in md and "7000,00 MiB · 12,2500 s" in md
+    override = pm.analyze(pm.load_run(d), warmup_s=6.0)["memory_peaks"]["process"]["counters"]
+    assert override["private_mb"]["post_warmup"]["value_mb"] == 6500
+
+
+@pytest.mark.parametrize("meta", [None, {"processSampleOriginQpcTicks": 10_000_000, "qpcFrequency": 1}])
+def test_memory_peaks_keep_legacy_values_when_process_clock_is_unknown(tmp_path, meta):
+    d = make_memory_peak_run(tmp_path)
+    meta_path = d / "pc-metrics-meta.json"
+    if meta is None:
+        meta_path.unlink()
+    else:
+        meta_path.write_text(json.dumps(meta), encoding="utf-8")
+    rep = pm.evaluate(pm.load_run(d), pm.load_budget(BUDGET), "zalecany")
+    assert rep["verdict"] == "FAIL"
+    assert rep["metrics"]["process"]["private_mb"]["peak"] == 8000
+    process = rep["metrics"]["memory_peaks"]["process"]
+    assert process["window_start_s"] is None
+    assert process["counters"]["private_mb"] == {
+        "full": {"value_mb": 8000, "t_s": 2.5, "window_t_s": None, "phase": "unknown", "load_scene": None},
+        "post_warmup": None,
+    }
+    assert "Brak wspólnego znacznika zegara" in pm.render_md(rep)
+
+
 def test_gc_collections_counted_in_window_only(tmp_path):
     frames = steady(6000, 15.0)
     d = make_run(tmp_path, frames, gc_step_at=[10, 1000, 2000, 3000])   # 10 = w rozgrzewce

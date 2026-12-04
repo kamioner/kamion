@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 using Unity.Profiling;
 using UnityEngine;
@@ -30,6 +31,15 @@ namespace Game.Telemetry
         const float MemoryInterval = 0.5f;
         const int MaxLoads = 32;
 
+#if (UNITY_STANDALONE_WIN && !UNITY_EDITOR) || UNITY_EDITOR_WIN
+        // Use raw QPC ticks so the origin matches the .NET launcher even with Unity's Mono runtime.
+        [DllImport("kernel32.dll")]
+        static extern bool QueryPerformanceCounter(out long ticks);
+
+        [DllImport("kernel32.dll")]
+        static extern bool QueryPerformanceFrequency(out long frequency);
+#endif
+
         static PcFrameMetricsRecorder s_Instance;
         static double s_MarkedLoadStart = -1;
         static double s_DrivingReady = -1;
@@ -37,6 +47,7 @@ namespace Game.Telemetry
         PcMetricsOptions m_Opt;
         bool m_Recording, m_Done;
         double m_RecStart;          // realtimeSinceStartupAsDouble at the start of the window
+        long m_RecStartQpcTicks = 0, m_QpcFrequency = 0;
         double m_LastUpdate;        // time of the latest Update (start-of-frame approximation for an unmarked load)
         double m_NextMemory;
         int m_FocusLost;
@@ -131,7 +142,16 @@ namespace Game.Telemetry
         void BeginWindow()
         {
             m_Recording = true;
+#if (UNITY_STANDALONE_WIN && !UNITY_EDITOR) || UNITY_EDITOR_WIN
+            bool hasQpc = QueryPerformanceFrequency(out m_QpcFrequency) && m_QpcFrequency > 0;
+            bool beforeOk = QueryPerformanceCounter(out long before);
             m_RecStart = Time.realtimeSinceStartupAsDouble;
+            bool afterOk = QueryPerformanceCounter(out long after);
+            if (hasQpc && beforeOk && afterOk)
+                m_RecStartQpcTicks = before + (after - before) / 2;
+#else
+            m_RecStart = Time.realtimeSinceStartupAsDouble;
+#endif
             m_NextMemory = m_RecStart;
             m_GcAtStart = GC.CollectionCount(0);
             Debug.Log($"[PCMET] window start t={m_RecStart:F2}s scene={SceneManager.GetActiveScene().name}");
@@ -377,6 +397,8 @@ namespace Game.Telemetry
             j.recording = new RecordingJson
             {
                 windowStartRealtime_s = m_RecStart,
+                windowStartQpcTicks = m_RecStartQpcTicks,
+                qpcFrequency = m_QpcFrequency,
                 frames = m_Count,
                 droppedFrames = m_Dropped,
                 focusLost = m_FocusLost,
@@ -447,6 +469,7 @@ namespace Game.Telemetry
         [Serializable] public sealed class RecordingJson
         {
             public double windowStartRealtime_s, drivingReadyRealtime_s;
+            public long windowStartQpcTicks, qpcFrequency;
             public int frames, droppedFrames, focusLost, gcAtStart, gcAtEnd, memorySamples;
             public bool countersAvailable;
         }

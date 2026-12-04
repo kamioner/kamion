@@ -93,6 +93,12 @@ if (-not $NoSysload) {
 }
 $t0 = Get-Date
 $meta.processSampleOriginUtc = $t0.ToUniversalTime().ToString('o', [Globalization.CultureInfo]::InvariantCulture)
+$processOriginTicks = [Diagnostics.Stopwatch]::GetTimestamp()
+$clockFrequency = [Diagnostics.Stopwatch]::Frequency
+if ([Diagnostics.Stopwatch]::IsHighResolution) {
+    $meta.processSampleOriginQpcTicks = $processOriginTicks
+    $meta.qpcFrequency = $clockFrequency
+}
 $deadline = $t0.AddSeconds($DurationSeconds + $StartupTimeoutSeconds + 60)
 $rows = [System.Collections.Generic.List[string]]::new()
 $rows.Add('t_s,working_set_mb,private_mb,gpu_dedicated_mb,gpu_shared_mb,gpu_temp_c,gpu_util_pct')
@@ -119,7 +125,7 @@ while (-not $p.HasExited) {
             $q = & $nvsmi.Source --query-gpu=temperature.gpu,utilization.gpu --format=csv,noheader,nounits 2>$null | Select-Object -First 1
             if ($q) { $parts = $q -split ',\s*'; $temp = $parts[0].Trim(); $util = $parts[1].Trim() }
         }
-        $t = ((Get-Date) - $t0).TotalSeconds
+        $t = ([Diagnostics.Stopwatch]::GetTimestamp() - $processOriginTicks) / $clockFrequency
         $f = { param($x) if ($null -eq $x) { '' } else { ([double]$x).ToString('F1', $inv) } }
         $rows.Add(('{0},{1},{2},{3},{4},{5},{6}' -f $t.ToString('F2', $inv), (& $f $ws), (& $f $priv), (& $f $ded), (& $f $shr), $temp, $util))
     } catch {
