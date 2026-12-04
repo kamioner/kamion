@@ -2016,3 +2016,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_limit_signs_0307.py` po korekcie reguły.
 - Krok 3. Reguła wyznacza granice z odcinków grafu i zapisuje kierunkową odległość przed wjazdem. Powód pominięcia jest jawny. ADR 0307 zaktualizowany, 13 PASS.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 4. Testy oznakowania, cztery bramki budżetowe GIS i testy B-009: 110 PASS, 88,61 s.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd artifacts/codex-b240-s25/audyt.py`
