@@ -189,6 +189,20 @@ def register_stage(cat: dict, stage: int) -> None:
         known[rid].update(metadata)
 
 
+def alias_key(alias: str) -> str:
+    """Match the ordinal, case-insensitive alias comparison in RegionCatalog.ResolveId."""
+    letters = []
+    for letter in alias:
+        upper = letter.upper()
+        if len(upper) != 1:
+            # Greek letters with a prosgegrammeni have a simple uppercase form
+            # exposed by title(), while upper() expands them into two letters.
+            upper = letter.title()
+        # Ordinal comparison neither expands letters nor folds non-ASCII letters into ASCII.
+        letters.append(upper if len(upper) == 1 and upper.isascii() == letter.isascii() else letter)
+    return "".join(letters)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group()
@@ -198,6 +212,13 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--register-stage", type=int, choices=stages)
     a = ap.parse_args(argv)
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
+    aliases: dict[str, tuple[str, str]] = {}
+    for entry in cat.get("aliases", []):
+        alias, region = entry["alias"], entry["region"]
+        first_alias, first_region = aliases.setdefault(alias_key(alias), (alias, region))
+        if region != first_region:
+            print(f"conflicting alias {first_alias!r} -> {first_region!r}, {alias!r} -> {region!r}", file=sys.stderr)
+            return 1
     if a.register_stage is not None:
         register_stage(cat, a.register_stage)
     changes: list[str] = []

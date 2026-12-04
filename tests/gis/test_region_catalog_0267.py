@@ -171,6 +171,50 @@ def test_valid_route_length_refreshes_strict_json(catalog_export):
     assert mod.main(["--check"]) == 0
 
 
+@pytest.fixture
+def alias_catalog(tmp_path, monkeypatch):
+    mod = _module()
+    monkeypatch.setattr(mod, "REPO", tmp_path)
+    monkeypatch.setattr(mod, "CATALOG", tmp_path / "region_catalog.json")
+    monkeypatch.setattr(mod, "REGIONS", tmp_path / "regions")
+    monkeypatch.setattr(mod, "DERIVED_SETS", {})
+    for rid in ("a", "b"):
+        folder = mod.REGIONS / rid
+        folder.mkdir(parents=True)
+        (folder / "route_start.json").write_text('{"graph_nodes":[1],"length_m":500}', encoding="utf-8")
+        (folder / "roads.graph.json").write_text('{"nodes":[{"id":1}]}', encoding="utf-8")
+    return mod, {"regions": [{"id": rid, "routeLengthM": 500, "startS": 12} for rid in ("a", "b")]}
+
+
+@pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]])
+@pytest.mark.parametrize(("first", "second"), [("x", "x"), ("x", "X"), ("Ł", "ł"), ("ᾀ", "ᾈ")])
+def test_conflicting_aliases_leave_the_catalog_untouched(alias_catalog, capsys, args, first, second):
+    mod, catalog = alias_catalog
+    catalog["aliases"] = [{"alias": first, "region": "a"}, {"alias": second, "region": "b"}]
+    original = json.dumps(catalog).encode()
+    mod.CATALOG.write_bytes(original)
+
+    assert mod.main(args) == 1
+    assert f"conflicting alias {first!r} -> 'a', {second!r} -> 'b'" in capsys.readouterr().err
+    assert mod.CATALOG.read_bytes() == original
+    assert not mod.CATALOG.with_suffix(".tmp").exists()
+
+
+def test_disjoint_aliases_and_case_variants_with_the_same_target_still_work(alias_catalog):
+    mod, catalog = alias_catalog
+    catalog["aliases"] = [
+        {"alias": "x", "region": "a"}, {"alias": "X", "region": "a"},
+        {"alias": "y", "region": "b"},
+        {"alias": "ß", "region": "a"}, {"alias": "ss", "region": "b"},
+        {"alias": "ſ", "region": "a"}, {"alias": "s", "region": "b"},
+    ]
+    mod.CATALOG.write_text(json.dumps(catalog), encoding="utf-8")
+
+    assert mod.main(["--check"]) == 0
+    assert mod.main([]) == 0
+    assert json.loads(mod.CATALOG.read_text(encoding="utf-8"))["aliases"] == catalog["aliases"]
+
+
 def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypatch):
     mod = _module()
     path = tmp_path / "region_catalog.json"
