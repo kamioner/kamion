@@ -2205,3 +2205,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 12/12 gałęzi w wymaganej kolejności, potwierdzono drugich rodziców. .NET fizyka 396/396 i nawigacja 157/157. Katalog runnera fizyki 170 przebiegów / 1057 kontroli, w tym B-244 i B-245. Pytest PC 124, dist 101, Blender 10, skrypty 6, bramki GIS 77, wszystko PASS.
 - PowerShell: 81 oczekiwanych odmów CLI i jedno poprawne wywołanie, Gate 3 i syntetyczny worktree PASS. Blender: 2 poprawne FBX PASS i 4 oczekiwane odmowy. Obejrzano PNG offline przed i po oraz archiwalne High clear/overcast. Kafle do odświeżenia: 0. Unity i player do odbioru po #12.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 04048f6ac..codex-tools-merge-s25. Procedura Unity i dowody w artifacts/codex-tools-merge-s25/WYNIKI.md.
+
+## codex-b299-s25 · odtworzenie
+
+- Kod, HANDOVER i raporty potwierdzają lukę. Na przypiętym KRTG v2 (SHA-256 00234fd8bb08de2c63585e744809c3fd5b5fd08016ad989b4cc617a6019a6c0e) wzorzec oraz mutacja G01 na 9999 s dają po 36 tras, 0 rozbieżności i kod 0.
+- Pomiar: G01 156,6 → 157,06918 s, największy dryf w 36 trasach to ok. 1,07 s na G22.
+- Następny krok: wdrożyć kontrolę kosztu i uruchomić `dotnet test tools/nav-runner -c Release`.
