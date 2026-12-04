@@ -2210,3 +2210,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza 027bf9722. Kod, HANDOVER i raporty nie zawierały gotowej poprawki. W atrapie drugie pakowanie do podkatalogu dodało 3 własne produkty przy ścieżce bezwzględnej i względnej.
 - Następny krok po wdrożeniu walidacji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k output`.
+
+## codex-b313-s25 · poprawka i testy
+
+- `--out-dir` ma wskazywać katalog poza buildem. Rozwiązanie ścieżek i odmowa kodem 2 przed planem, również przy `--dry-run`; strażnik także przy bezpośrednim zapisie.
+- 182/182 PASS przez wgpy.cmd: dystrybucja 105/105, cztery bramki GIS 77/77. Próba po poprawce: 4/4 odmowy przed zapisem, 0 produktów.
+- Następny krok: `Get-Content artifacts/codex-b313-s25/before.log,artifacts/codex-b313-s25/after.log | Select-String 'CASE|CALL|INPUT|ERROR'` i przekazanie dowodów.

@@ -515,7 +515,15 @@ def _zinfo(arcname: str, size: int) -> zipfile.ZipInfo:
     return zi
 
 
+def package_output_dir(build_dir: Path, out_dir: Path) -> Path:
+    out_dir = out_dir.resolve()
+    if out_dir.is_relative_to(build_dir.resolve()):
+        raise PackageError(f"--out-dir must be outside the build directory: {out_dir}")
+    return out_dir
+
+
 def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compresslevel: int = 6) -> dict:
+    out_dir = package_output_dir(plan.build_dir, out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_path = out_dir / f"{plan.name}.zip"
     tmp = zip_path.with_suffix(".zip.part")
@@ -581,7 +589,8 @@ def extras(plan: Plan, notices: str | None = None) -> dict[str, bytes]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("build_dir", type=Path, help="folder with Kamion.exe (artifacts/win/kamion-<ver>-<sha>...)")
-    ap.add_argument("--out-dir", type=Path, default=REPO / "artifacts/dist")
+    ap.add_argument("--out-dir", type=Path, default=REPO / "artifacts/dist",
+                    help="output directory outside the build directory (default: artifacts/dist)")
     ap.add_argument("--version", help="override version (default: build.json / folder name / ProjectSettings)")
     ap.add_argument("--sha", help="override git sha (must agree with build-id.json when it records a revision)")
     ap.add_argument("--allow-dev", action="store_true", help="pack a Development build (testers only)")
@@ -594,6 +603,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if a.release and (a.allow_dev or a.allow_dirty):
             raise PackageError("--release cannot be combined with --allow-dev / --allow-dirty")
+        out_dir = package_output_dir(a.build_dir, a.out_dir)
         plan = plan_package(a.build_dir, a.version, a.sha, a.allow_dev, a.allow_dirty)
         archive = None
         notices = None
@@ -626,8 +636,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  WARNING {w}")
         if a.dry_run:
             return 0
-        m = write_package(plan, a.out_dir, ex, a.compresslevel)
-        print(f"ZIP    {a.out_dir / m['zip']}  {m['zipBytes'] / 2**20:,.1f} MB, {m['files']} files")
+        m = write_package(plan, out_dir, ex, a.compresslevel)
+        print(f"ZIP    {out_dir / m['zip']}  {m['zipBytes'] / 2**20:,.1f} MB, {m['files']} files")
         print(f"SHA256 {m['zipSha256']}")
         return 0
     except PackageError as e:
