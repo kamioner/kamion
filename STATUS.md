@@ -2797,3 +2797,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Metryka dzieli kolumny na ciągłe odcinki powyżej lub równe progowi i uwzględnia środek odcinka o nieparzystej długości. Testy CLI i cztery bramki GIS: 83/83 w 63,08 s.
 - Następny krok po przygotowaniu porównania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b448-s25/porownaj.py`.
+
+- Obie wersje CLI uruchomiono na tych samych obrazach z rundy 33. Osobne kolumny: 0,50 → 0,50. Te same kolumny: 0,25 → 0,50. W czterech wywołaniach 24 px, p99 20,0, vert_ratio 1,33 i kod 0. Obejrzano plansze porównawcze oraz archiwalne P11-094 High clear i overcast.
+- Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-b448-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b448-s25' -Recurse -Force`.
