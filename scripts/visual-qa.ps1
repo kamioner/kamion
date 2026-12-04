@@ -109,7 +109,7 @@ if ($PSBoundParameters.ContainsKey('WiperPhase')) { $qaArgs += @('-qaWiperPhase'
 if ($Neighbours -ne 'auto') { $qaArgs += @('-qaNeighbours', $(if ($Neighbours) { $Neighbours } else { 'none' })) }
 $worldDirectory = Join-Path $ProjectPath 'Assets/_Generated/World'
 $materialsBefore = @(Get-VisualQaMaterialHashes $worldDirectory)
-$runStart = Get-Date
+$runStart = [datetime]::UtcNow
 try {
     $code = Invoke-UnityBatch -LogFile $log -Arguments $qaArgs -BuildTarget $BuildTarget
 }
@@ -118,48 +118,71 @@ finally {
     Assert-VisualQaMaterialHashes $materialsBefore $materialsAfter $OutputDir
 }
 
-$result = Select-String -Path $log -Pattern 'VISUALQA_RESULT:.*' | Select-Object -Last 1
+$result = Select-String -LiteralPath $log -Pattern 'VISUALQA_RESULT:.*' | Select-Object -Last 1
+
+$expected = 0
+$framesComplete = $false
+if ($result -and $result.Line -cmatch 'VISUALQA_RESULT: OK rendered=([0-9]+)(?:\s|$)' -and
+    [int]::TryParse($Matches[1], [ref]$expected) -and $expected -gt 0) {
+    $frameDirs = @($OutputDir)
+    if ($env:KAMION_QA_NAV_MATRIX -eq '1') {
+        # The runner writes one camera PNG per resolution/weather pair in navigation matrix mode.
+        $frameDirs = foreach ($size in '1280x720', '1920x1080', '2560x1080') {
+            foreach ($light in 'clear', 'overcast', 'night') {
+                Join-Path $OutputDir "$size-$light"
+            }
+        }
+    }
+    $freshFrames = @(Get-ChildItem -LiteralPath $frameDirs -File -Filter '*.png' -ErrorAction SilentlyContinue |
+        Where-Object {
+            $_.LastWriteTimeUtc -ge $runStart -and $_.Length -gt 0 -and
+                $_.Name -notmatch '(_mask|_envcube)\.png$|^mirror_[LR]\.png$'
+        })
+    $framesComplete = $freshFrames.Count -eq $expected
+    $frameSummary = "visual-qa: saved $($freshFrames.Count)/$expected fresh main PNGs in $OutputDir"
+    if ($env:KAMION_QA_NAV_MATRIX -eq '1') {
+        $singleFrameDirs = @($freshFrames | Group-Object DirectoryName | Where-Object Count -eq 1).Count
+        $framesComplete = $framesComplete -and $singleFrameDirs -eq $frameDirs.Count
+        $frameSummary += " ($singleFrameDirs/$($frameDirs.Count) matrix directories with one frame)"
+    }
+    Write-Host $frameSummary
+}
+elseif ($result -and $result.Line -match 'VISUALQA_RESULT: OK') {
+    Write-Host 'visual-qa: missing or invalid rendered count in VISUALQA_RESULT.' -ForegroundColor Red
+}
 
 # ADR 0051: Unity 6000.3.28f1 sporadically access-violates (0xC0000005 = -1073741819) AFTER the runner finished, inside
 # EditorApplication.Exit -> DestroyGfxDevice -> ~D3D12PipelineCache -> D3D12PipelineCacheLibrary::SaveCache (engine bug,
 # no managed/our resources on the stack). Accept the run only when ALL of this is proven: exit code is exactly that
-# access violation, the log has VISUALQA_RESULT: OK rendered=N, the crash stack contains the known signature, and N fresh
-# PNGs exist. Anything else (other crash, other stack, fewer frames) stays a failure.
-if ($code -eq -1073741819 -and $result -and $result.Line -match 'VISUALQA_RESULT: OK rendered=(\d+)') {
-    $n = [int]$Matches[1]
-    $sig = Select-String -Path $log -SimpleMatch 'D3D12PipelineCacheLibrary::SaveCache' -Quiet
-    $fresh = @(Get-ChildItem $OutputDir -Filter *.png -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -notlike '*_mask.png' -and $_.LastWriteTime -ge $runStart }).Count
-    if ($sig -and $fresh -ge $n) {
-        Write-Warning "Unity crashed on shutdown (0xC0000005 in D3D12PipelineCacheLibrary::SaveCache, known engine bug, ADR 0051) AFTER writing all $n frames; accepted."
+# access violation, the crash stack contains the known signature, and the declared frames are complete.
+if ($code -eq -1073741819 -and $framesComplete) {
+    if (Select-String -LiteralPath $log -SimpleMatch 'D3D12PipelineCacheLibrary::SaveCache' -Quiet) {
+        Write-Warning "Unity crashed on shutdown (0xC0000005 in D3D12PipelineCacheLibrary::SaveCache, known engine bug, ADR 0051) AFTER writing all $expected frames; accepted."
         $code = 0
     }
-    else { Write-Host "shutdown crash NOT accepted: signature=$sig freshPng=$fresh expected=$n" -ForegroundColor Red }
+    else { Write-Host 'shutdown crash NOT accepted: missing D3D12PipelineCacheLibrary::SaveCache signature.' -ForegroundColor Red }
 }
 # ADR 0083: second shutdown flake of 6000.3.28f1 (2 of 18 runs in truck-ext-r10): the runner finished, every frame is on
 # disk, the editor reaches "Cleanup mono", then "abort_threads: Failed aborting id ..." and the process ends with a
 # non-zero code and NO crash stack (the log just stops after "debugger-agent: Unable to listen"). Accept only when all of
 # it is proven: VISUALQA_RESULT: OK rendered=N, N fresh PNGs, "Cleanup mono" and the abort_threads line AFTER the result
 # line, and no crash marker anywhere in the log. Anything else stays a failure.
-if ($code -ne 0 -and $result -and $result.Line -match 'VISUALQA_RESULT: OK rendered=(\d+)') {
-    $n = [int]$Matches[1]
+if ($code -ne 0 -and $framesComplete) {
     $after = $result.LineNumber
     $mono = Select-String -Path $log -SimpleMatch 'Cleanup mono' | Where-Object { $_.LineNumber -gt $after } | Select-Object -First 1
     $abort = Select-String -Path $log -SimpleMatch 'abort_threads: Failed aborting' | Where-Object { $_.LineNumber -gt $after } | Select-Object -First 1
     $crash = Select-String -Path $log -Pattern 'Crash!!!|Obtained \d+ stack frames|Fatal Error|error CS\d+' -Quiet
-    $fresh = @(Get-ChildItem $OutputDir -Filter *.png -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -notlike '*_mask.png' -and $_.LastWriteTime -ge $runStart }).Count
-    if ($mono -and $abort -and -not $crash -and $fresh -ge $n) {
-        Write-Warning "Unity exited with code $code during mono cleanup (abort_threads, no crash stack) AFTER writing all $n frames; accepted (ADR 0083)."
+    if ($mono -and $abort -and -not $crash) {
+        Write-Warning "Unity exited with code $code during mono cleanup (abort_threads, no crash stack) AFTER writing all $expected frames; accepted (ADR 0083)."
         $code = 0
     }
 }
-if ($code -ne 0 -or -not $result -or $result.Line -notmatch 'VISUALQA_RESULT: OK') {
-    Write-Host "visual-qa FAILED (exit $code), log: $log" -ForegroundColor Red
+if ($code -ne 0 -or -not $framesComplete) {
+    Write-Host "visual-qa FAILED (Unity exit $code), log: $log" -ForegroundColor Red
     Show-UnityLogErrors $log
     exit ([Math]::Max(1, $code))
 }
 Write-Host $result.Line
-Get-ChildItem $OutputDir -Filter *.png | ForEach-Object { Write-Host ("  {0}  {1:N0} KB" -f $_.FullName, ($_.Length / 1KB)) }
+$freshFrames | ForEach-Object { Write-Host ("  {0}  {1:N0} KB" -f $_.FullName, ($_.Length / 1KB)) }
 Write-Host "log: $log"
 exit 0

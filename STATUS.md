@@ -2405,3 +2405,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na .NET 8.0.34 współbieżny GC dał 14/1024 wskazań 8112 B w pustym oknie, po wyłączeniu 0/1024. Kontrola 88 B: 1024/1024 w obu fazach. GIS 77/77. Obejrzano PNG przed i po, skopiowano i zweryfikowano raport oraz dowody w artifacts/codex-navflaky-s25. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git show d165c3ca3 -- tools/nav-runner`, następnie kontrola Unity opisana w WYNIKI.md po zajęciu slotu heavy.
+
+## 2026-12-04 · codex-b396-s25
+- Krok 1. Baza cbada7ece. Runda 19 i HANDOVER potwierdzają otwarte B-396. Kod 0 ufa deklaracji runnera, a ścieżki ADR 0051 i 0083 odfiltrowują tylko maski. Odczytano ADR 0010, 0051, 0083, 0261 i 0269.
+- Następny krok. `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1 -Observe` na bazowym wrapperze.
+
+- Krok 2. Próba bazowa zwróciła kod 0 dla starego obrazu, maski, kostki odbić, zrzutu lustra i pustego pliku. Zaliczyła też macierz bez jednej kombinacji. Oba znane wyjątki zamknięcia zaliczyły pełne zestawy.
+- Następny krok. Wspólna kontrola w `scripts/visual-qa.ps1`, następnie `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`.
+
+- Krok 3. Wspólna kontrola porównuje dodatnią deklarację runnera z liczbą świeżych, niepustych głównych PNG. Tryb macierzy sprawdza każdą parę rozdzielczość–pogoda. Opis w aneksie ADR 0051.
+- Następny krok. `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`, następnie cztery bramki budżetowe GIS przez wgpy.cmd.
+
+- Krok 4. 20/20 prób PowerShell i 77/77 bramek GIS. Przed zmianą oba wyjątki kończyły się kodem 0 także z kostką odbić zamiast drugiej kamery. Po zmianie oba zwracają kod 1 i wskazują 1/2.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-b396-s25/proba-png.ps1` i oględziny plansz High clear/overcast przed publikacją WYNIKI.md.
+
+- Krok 5. Obejrzano dwie plansze 960×342. Na archiwalnych kadrach High clear i overcast kod 0 zmienił się na 1 przy 1/2 świeżych PNG. Raport i osiem plików dowodowych skopiowano ze sprawdzeniem SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12. `git diff cbada7ece..codex-b396-s25`, potem przebieg Unity High clear/overcast z WYNIKI.md po zajęciu slotu heavy.
