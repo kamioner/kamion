@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-272 z rundy 12 nadal otwarte: klasyfikator kieruje `railway=crossing` do pominiętych. W HANDOVER i raportach brak odbioru tej pozycji.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b272-s25/inwentaryzacja.py`
+
+## codex-b272-s25 · inwentaryzacja
+
+- Sprawdzono 12 kafli z aktywnym etapem kolei. Wybrano w339432158 w Osowcu na `dk65-grajewo-07`, dwa węzły na dwóch czynnych torach. Lokalne ortofoto i NMT zgodne z SHA manifestów, ortofoto pokazuje płyty i oba dojścia.
+- Następny krok. `git diff -- tools/worldgen/streetscape/rail.py tools/worldgen/streetscape/rail_pedestrian.py Data/Regions/dk65-grajewo-07/overrides.yaml`
