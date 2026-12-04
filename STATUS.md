@@ -2023,3 +2023,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest 80/80. Plan pokazuje dojazd, DW675, DK8 i ekrany BDOT osobno. Oględziny PNG przed i po potwierdzają pas zieleni za bieżnią i brak ekranu BDOT przy bloku. Pięć nowych kotwic w chunku 3_5, minimum 12,79 m od obrysu jezdni.
 - Następny krok. `blender -b --python-exit-code 1 --python artifacts/codex-b234-s25/render.py`.
+
+## codex-b234-s25 · odbiór i przekazanie
+
+- Blender 4.2.16 High clear/overcast przed i po, 4 PNG obejrzane. Pięć kotwic na terenie bez trafień w nawierzchnie lub obiekty w próbie pionowej. Dokładna poza zdjęcia z 2019 r., Unity i player UNVERIFIED. Raport i dowody skopiowane do artifacts/codex-b234-s25 poza worktree.
+- Następny krok lidera po #12. `git show bca2adaf3` i instrukcja w WYNIKI.md. Po bazowym visual-qa i integracji, ze slotem heavy: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-industrial-c`.
