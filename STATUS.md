@@ -2293,3 +2293,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+### codex-b339-s25 — próbki klatek w raporcie streamingu
+
+- Baza `1586800e2`. Potwierdzono B-339 w CLI: 3 próbki, p50 NaN i max −1 ms dla wierszy 16/NaN/invalid/−1. Sam nagłówek przechodzi bramkę. Baza testów: 80/80.
+- Następny krok: poprawić parser i bramkę, następnie `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py`.
