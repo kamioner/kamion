@@ -2362,3 +2362,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+- B-361: sprawdzono HANDOVER i raporty rundy 17 oraz B-133. Próba `0001, 0002b, 0003` reprodukuje jedną lukę, chociaż wszystkie rodziny są reprezentowane.
+- Następny krok: `git diff -- tools/docs/adr_index.py docs/adr/README.md tests/scripts/test_adr_index.py` po wprowadzeniu i regeneracji obu podsumowań.
