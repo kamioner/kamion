@@ -101,6 +101,8 @@ crash w `Player.log` (`\w*Exception`, `Crash!!!`, `Shader error`) / kod wyjścia
 Kontrola B-372 obejmuje bloki i ich CRC, koniec pliku oraz pełne rozpakowanie i sprawdzenie wierszy pikseli.
 Obsługiwany format zrzutu to 8-bitowy PNG bez przeplotu, z kanałami RGB lub skali szarości, z alfą lub bez.
 Nazwy odrzuconych plików trafiają do `badPng`.
+Kontrola B-424 wymaga, aby `lighting` w manifeście `kamion/g3-poses-capture/1` zawierało rozpoznany preset
+i było identyczne z `--lighting`. Brak, nieznana wartość i rozbieżność mają osobne komunikaty w `problems`.
 `-DryRun` drukuje plan i linie poleceń bez exe i bez Windows.
 
 P2 z recenzji s22 (`REVIEW-2026-11-15-s22-code-116.md`):

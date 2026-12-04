@@ -2598,3 +2598,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-424–B-427, kolejką TOP-20 rundy 26 i propozycją wiersza do ODBIOR-12. Potwierdzono sumy 11 kopii i istnienie celów 25 odsyłaczy. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r26-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b424-s25 — B-424
+- Przeczytano zasady, ADR 0246, HANDOVER i raport rundy 26. Kontrola kodu i wcześniejszych raportów potwierdziła otwartą lukę. Próba CLI w bazie przyjęła wszystkie 7 przypadków, w tym sprzeczne, brakujące i nierozpoznane `lighting`.
+- Następny krok: `rg -n 'CAPTURE_SCHEMA|manifest.get|def verify_capture' scripts/g3_poses.py`.
+
+- Dodano walidację `lighting` dla manifestu bieżącego schematu oraz regresje CLI. Po zmianie 3 zgodne próby dały kod 0, a 4 wadliwe kod 6. Szczegóły w `artifacts/codex-b424-s25/przed.json` i `po.json`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony: 158 testów zielonych, 6 warunkowo pominiętych. Obejrzano 3 PNG i zweryfikowano identyczne SHA PNG oraz logu między próbami. Skopiowano raport z dowodami do centralnych artifacts. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b424-s25/WYNIKI.md' -Encoding utf8`.
