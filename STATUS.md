@@ -2549,3 +2549,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `git diff -- tools/refs/sbs_photometry.py` po wdrożeniu resamplingu z maską.
 - Krok 2. Wdrożono resampling z ważonymi pikselami na obu etapach analizy i definicję metryki v3. Opisano metodę i zgodność trendów w ADR 0111.
 - Następny krok `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Zaliczone 222 testy offline w 80,48 s. Obejrzano cztery plansze, w tym archiwalne High clear i overcast. Metryki v3 są identyczne po zmianie pod maską w każdej próbie.
+- Zapisano WYNIKI.md, skrypt, logi, PNG i pomiary z SHA w artefaktach zadania. Kafle do odświeżenia: 0. Świeże kadry Unity #12 pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12 `git merge --no-ff codex-b418-s25`, następnie odbiór SBS na kopiach par obu pogód zgodnie z WYNIKI.md.
