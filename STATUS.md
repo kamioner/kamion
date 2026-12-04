@@ -2224,3 +2224,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r15-s25 · zakres audytu
 - Sprawdzono instrukcje, bazę a2d29d219, HANDOVER i zakres rund 10–14 (B-214–B-313). Audyt dotyczy narzędzi offline i odbioru #12.
 - Następny krok: rg --files scripts tests/dist tools/perf tools/licenses tools/audio
+
+## codex-backlog-r15-s25 · próby
+- Odtworzono 20 przypadków B-314–B-333. Śledzone zakresy #12 rozwiązują się do 68 i 81 regionów. Dwie archiwalne plansze High obejrzane.
+- Następny krok: Get-Content artifacts/codex-backlog-r15-s25/proby.log,artifacts/codex-backlog-r15-s25/proby-logi.log
