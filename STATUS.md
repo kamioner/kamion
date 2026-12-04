@@ -2499,3 +2499,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Parser zwraca None dla rozpoznanych kolumn przy mniej niż trzech próbkach po rozgrzewce. Raport pokazuje n/a. Próby po zmianie utworzyły cztery raporty, z wynikiem 100,0% dla 0 → 4 → 0 mm. Perfgate 97/97, w tym pełne ślady ADR 0152.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. GIS 77/77. Obejrzano PNG prób przed/po i archiwalne ujęcia High clear/overcast. Raport i dowody skopiowano do wspólnego katalogu artifacts/codex-b412-s25, SHA-256 zgodne dla 58/58 plików. Bieżące ujęcia i świeży ślad gry są UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 5298c8eb3..codex-b412-s25`, potem odbiór DrivingLab High clear/overcast i próba kopii campose.csv według WYNIKI.md.
