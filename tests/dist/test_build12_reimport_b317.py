@@ -39,6 +39,14 @@ def test_complete_pair_passes_and_is_read_only(preflight, tmp_path, capsys):
     assert (tmp_path / CHUNK).read_bytes() == VALID_GLB
 
 
+def test_json_decode_stops_before_binary_chunk(preflight, tmp_path, capsys):
+    binary_chunk = struct.pack("<I4s", 4, b"BIN\x00") + b"\xff" * 4
+    glb = GLB_HEADER.pack(b"glTF", 2, len(VALID_GLB) + len(binary_chunk), len(GLTF_JSON), b"JSON")
+    (tmp_path / CHUNK).write_bytes(glb + GLTF_JSON + binary_chunk)
+    assert preflight() == 0
+    assert not capsys.readouterr().err
+
+
 @pytest.mark.parametrize("path,content,diagnostic", [
     pytest.param(ROUTE, b"", "pusty plik", id="empty-route"),
     pytest.param(ROUTE, b"{", "JSON", id="malformed-json"),
@@ -52,6 +60,12 @@ def test_complete_pair_passes_and_is_read_only(preflight, tmp_path, capsys):
     pytest.param(CHUNK, b"", "pusty plik", id="empty-glb"),
     pytest.param(CHUNK, VALID_GLB[:11], "nagłówek", id="truncated-header"),
     pytest.param(CHUNK, VALID_GLB[:-1], "długość", id="truncated-payload"),
+    pytest.param(CHUNK, VALID_GLB[:GLB_HEADER.size] + b"!" * len(GLTF_JSON),
+                 "wadliwy JSON", id="malformed-glb-json-same-size"),
+    pytest.param(CHUNK, VALID_GLB.replace(b"2.0", b"2.\xff"), "UTF-8", id="invalid-glb-utf8"),
+    pytest.param(CHUNK, VALID_GLB.replace(b'"2.0"', b'NaN  '), "wadliwy JSON", id="non-json-nan"),
+    pytest.param(CHUNK, VALID_GLB[:GLB_HEADER.size] + b"[]".ljust(len(GLTF_JSON)),
+                 "obiektu JSON", id="non-object-glb-json"),
     pytest.param(CHUNK, b"abcd" + VALID_GLB[4:], "GLB 2.0", id="bad-magic"),
     pytest.param(CHUNK, VALID_GLB[:4] + struct.pack("<I", 1) + VALID_GLB[8:], "GLB 2.0", id="bad-version"),
     pytest.param(CHUNK, VALID_GLB[:12] + struct.pack("<I", len(VALID_GLB)) + VALID_GLB[16:],

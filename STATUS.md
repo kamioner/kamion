@@ -2409,3 +2409,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b399-s25
 - Krok 1. Przeczytano reguły, BUILD-12 i ADR 0012. Runda 19 oraz raport B-317 potwierdzają lukę: `reimport` sprawdza 20 B nagłówków GLB i granice sekcji, lecz nie dekoduje jej zawartości. Brak dowodu zamknięcia w HANDOVER i raportach.
 - Następny krok: `git diff -- scripts/build12-scope.py tests/dist/test_build12_reimport_b317.py` po dodaniu odczytu sekcji i regresji.
+- Krok 2. Próba bazowa B-399: 20 zaliczonych, 4 celowo czerwone (28 B znaków `!`, błędny UTF-8, NaN, tablica zamiast obiektu). Poprawny GLB z sekcją BIN przechodzi.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py` po poprawce dekodowania.
