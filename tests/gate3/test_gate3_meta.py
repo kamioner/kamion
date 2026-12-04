@@ -6,7 +6,12 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
+
+import pytest
 
 
 REPO = Path(__file__).resolve().parents[2]
@@ -68,7 +73,6 @@ def test_apk_meta_sidecar_mismatch(tmp_path):
 
 
 def test_pick_apk_separates_low_and_high(tmp_path):
-    import os
     low = make_apk(tmp_path, "kamion-0.1.0-aaaaaaa111.apk")
     high = make_apk(tmp_path, "kamion-0.1.0-bbbbbbb222-high.apk")
     dev = make_apk(tmp_path, "kamion-0.1.0-ccccccc333-dev.apk")
@@ -78,6 +82,32 @@ def test_pick_apk_separates_low_and_high(tmp_path):
     assert gm.pick_apk(tmp_path, high=False) == low
     assert gm.pick_apk(tmp_path, high=True) == high
     assert gm.pick_apk(tmp_path, high=True, dev=True) is None
+
+
+@pytest.mark.parametrize(("high", "dev"), [(False, False), (False, True), (True, False), (True, True)])
+@pytest.mark.parametrize("older_payload", [b"apk", b""], ids=["fallback", "no-selection"])
+def test_pick_cli_skips_empty_apks(tmp_path, high, dev, older_payload):
+    suffix = ("-high" if high else "") + ("-dev" if dev else "")
+    older = make_apk(tmp_path, f"kamion-0.1.0-aaaaaaa111{suffix}.apk", older_payload)
+    newer = make_apk(tmp_path, f"kamion-0.1.0-bbbbbbb222{suffix}.apk", b"")
+    os.utime(older, (1, 1))
+    os.utime(newer, (2, 2))
+    for other_suffix in {"", "-high", "-dev", "-high-dev"} - {suffix}:
+        other = make_apk(tmp_path, f"kamion-0.1.0-ccccccc333{other_suffix}.apk")
+        os.utime(other, (3, 3))
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(REPO / "scripts" / "gate3_meta.py"), "pick",
+         "--dir", str(tmp_path), "--high", str(int(high)), "--dev", str(int(dev))],
+        capture_output=True, text=True,
+    )
+
+    assert result.returncode == (0 if older_payload else 1)
+    assert result.stdout.strip() == (str(older) if older_payload else "")
+    assert set(result.stderr.splitlines()) == {
+        f"Skipping empty APK (0 bytes): {p.name}"
+        for p in ([newer] if older_payload else [older, newer])
+    }
 
 
 def test_duplicate_frames_detected(tmp_path):

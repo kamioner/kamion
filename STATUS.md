@@ -2367,3 +2367,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt rundy 17, HANDOVER i kodu potwierdził otwartą regresję w `gate3_meta.py pick`. Kryterium obejmuje powód pominięcia i rozdzielenie High/dev.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gate3/test_gate3_meta.py` po dodaniu prób CLI.
+
+- Regresja CLI odtworzona przed poprawką przez wgpy: 8/8 nowych przypadków FAIL, 12 dotychczasowych PASS. Log w `artifacts/codex-b363-s25/pytest-przed.log`.
+- Następny krok po wdrożeniu filtra: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gate3`.
