@@ -2362,3 +2362,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+## B-367 — pochodzenie pośredniego RGB chmur CC0
+
+- Audyt kodu, HANDOVER.md i raportów potwierdził otwartą regresję z rundy 17. Generator ufa `linear_rgb.f32` według rozmiaru. Kontekst zasobów opisują ADR 0108 i 0332.
+- Następny krok: `git diff -- tools/rendering/build_cloud_variants.py tests/scripts/test_build_cloud_variants.py` po dodaniu klucza cache i regresji.
