@@ -2657,3 +2657,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wdrożono filtr INVALID w pokryciu A/B i doprecyzowano ADR 0291. Pytest: 263 zaliczonych (w tym 8 D3D i 77 GIS). CLI: INVALID pozostaje w tabeli, exit 0 → 2. Ważny FAIL lub NO_BUDGET przywraca exit 0. Archiwum: D3D11=4, D3D12=4.
 - Następny krok: obejrzeć PNG z wynikami i archiwum pogody, potem sprawdzić `Get-Content 'artifacts/codex-b431-s25/WYNIKI.md' -Encoding utf8`.
+
+- Obejrzano 4 PNG: porównanie CLI przed/po i archiwum High clear/overcast. Opublikowano WYNIKI.md z logami oraz wejściami. Player i świeże VQA #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b431-s25/WYNIKI.md' -Encoding utf8`.
