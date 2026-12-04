@@ -45,6 +45,8 @@ Rationale: 4 GB devices kill background-heavy apps around 1–1.5 GB PSS; Androi
 
 Gate 3 applies the time budget to the requested cap: 30 FPS uses p95 ≤ 34 ms and p99 ≤ 40 ms,
 60 FPS uses p95 ≤ 17 ms and p99 ≤ 20 ms. PSS stays tier-based at 1000 / 1200 / 2000 / 2000 MB.
+Each missing or non-finite frame-time percentile has a `null` budget verdict in `gate3-result.json`
+and appears as `UNKNOWN` in the console.
 These are `WORKING_VALUE`s. A 60 FPS run that drops to 30 FPS still uses the 60 FPS thresholds.
 
 ## Per-frame CPU/GPU split (to be filled from Stage 1 profiling)

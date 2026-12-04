@@ -36,4 +36,31 @@ $missing = Get-Gate3Budget -Tier Ultra -Fps 60 -FrameTime @{ p95Ms = 17.0; p99Ms
 Assert-Equal $missing.p95Ok $true 'Ultra p95 at the boundary'
 Assert-Equal $missing.p99Ok $true 'Ultra p99 at the boundary'
 Assert-Equal $missing.pssOk $null 'Missing PSS'
-Write-Host 'PASS: G3 mobile budgets (30/60 FPS, PSS tiers and missing PSS)'
+
+foreach ($fps in 30, 60) {
+    $limits = if ($fps -eq 30) { @{ p95Ms = 34; p99Ms = 40 } } else { @{ p95Ms = 17; p99Ms = 20 } }
+    foreach ($field in 'p95Ms', 'p99Ms') {
+        $flag = $field.Replace('Ms', 'Ok')
+        $other = if ($field -eq 'p95Ms') { 'p99Ok' } else { 'p95Ok' }
+        $frame = $limits.Clone()
+        foreach ($offset in -1, 0, 1) {
+            $frame[$field] = $limits[$field] + $offset
+            $result = Get-Gate3Budget -Tier Low -Fps $fps -FrameTime $frame
+            Assert-Equal $result[$flag] ($offset -le 0) "$fps FPS $field offset $offset"
+        }
+
+        # Exercise the shape read by gate3-run.ps1 when a JSON property is absent.
+        $frame.Remove($field)
+        $result = Get-Gate3Budget -Tier Low -Fps $fps -FrameTime ([pscustomobject]$frame)
+        Assert-Equal $result[$flag] $null "$fps FPS missing $field"
+        Assert-Equal $result[$other] $true "$fps FPS other percentile with missing $field"
+
+        foreach ($invalid in $null, [double]::NaN, [double]::PositiveInfinity, [double]::NegativeInfinity, '', 'not a number', '1e999', $false, @(1)) {
+            $frame[$field] = $invalid
+            $result = Get-Gate3Budget -Tier Low -Fps $fps -FrameTime ([pscustomobject]$frame)
+            Assert-Equal $result[$flag] $null "$fps FPS invalid $field ($invalid)"
+            Assert-Equal $result[$other] $true "$fps FPS other percentile with invalid $field ($invalid)"
+        }
+    }
+}
+Write-Host 'PASS: G3 mobile budgets (30/60 FPS, percentile boundaries and UNKNOWN, PSS tiers and missing PSS)'

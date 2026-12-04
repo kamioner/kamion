@@ -2410,3 +2410,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. HANDOVER, raport rundy 19 i raport B-115 potwierdzają otwarte B-402. Przeczytano ADR 0106 i 0260. Bazowa macierz PowerShell w artifacts/codex-b402-s25/przed.csv obejmuje oba percentyle i oba limity FPS.
 - Następny krok po zmianie. `pwsh -NoProfile -File tests/scripts/test-gate3-budget.ps1`.
+- Krok 2. G3 zapisuje nieznaną ocenę percentyla jako null w JSON i pokazuje UNKNOWN w konsoli. Próba PowerShell potwierdziła zgodność 12/12 ocen skończonych i UNKNOWN dla 20/20 brakujących lub niefinitywnych odczytów.
+- Następny krok. Sprawdzić logi pytest i wyrenderować planszę na podstawie artifacts/codex-b402-s25/przed.csv oraz po.csv.

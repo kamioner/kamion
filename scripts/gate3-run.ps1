@@ -210,9 +210,11 @@ if (-not $ready) { $result.gameLacks += "no '[LAB] DrivingLab ready ... autopilo
 if ($m.frameTime) {
     if ($Fps -in @(30, 60)) {
         $result.budget = Get-Gate3Budget -Tier $Tier -Fps $Fps -FrameTime $m.frameTime -PssMb $m.pssMb
+        $p95Status = if ($null -eq $result.budget.p95Ok) { 'UNKNOWN' } elseif ($result.budget.p95Ok) { 'ok' } else { 'OVER' }
+        $p99Status = if ($null -eq $result.budget.p99Ok) { 'UNKNOWN' } elseif ($result.budget.p99Ok) { 'ok' } else { 'OVER' }
         $pssStatus = if ($null -eq $result.budget.pssOk) { 'UNKNOWN' } elseif ($result.budget.pssOk) { 'ok' } else { 'OVER' }
         Write-Host ("Target {0} FPS: p50 {1:F1} / p95 {2:F1} / p99 {3:F1} ms, PSS {4} MB, thermal {5} -> p95 {6}, p99 {7}, PSS {8}" -f $Fps, $m.frameTime.p50Ms, $m.frameTime.p95Ms, $m.frameTime.p99Ms, $m.pssMb, $m.thermalStatus,
-            $(if ($result.budget.p95Ok) { 'ok' } else { 'OVER' }), $(if ($result.budget.p99Ok) { 'ok' } else { 'OVER' }), $pssStatus)
+            $p95Status, $p99Status, $pssStatus)
     } else {
         Write-Warning "No Gate 3 working thresholds for a requested cap of $Fps FPS. See drive/metrics.json."
     }
