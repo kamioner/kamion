@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from perfgate.cli import main
 from perfgate.compare import compare_runs
 from perfgate.formats import load_run_dir
 from perfgate.quality import check_run_quality
@@ -173,3 +174,27 @@ def test_quality_valid_run(tmp_path):
     q = check_run_quality(load_run_dir(d))
     assert q.valid
     assert q.reasons == []
+
+
+@pytest.mark.parametrize(
+    ("last_s", "exit_code"),
+    [(1.0, 1), (5.0, 0), (5.1, 0), (None, 0)],
+    ids=["before-warmup", "at-warmup", "after-warmup", "missing-csv"],
+)
+def test_cli_check_requires_frames_after_warmup_when_csv_exists(tmp_path, capsys, last_s, exit_code):
+    if last_s is not None:
+        (tmp_path / "frametimes.csv").write_text(
+            "frame,t_s,frame_ms,cpu_main_ms,gpu_ms,render_scale,mirror_n,ab\n"
+            "1,0,33,10,9,1,1,A\n"
+            "2,0.5,33,10,9,1,1,A\n"
+            f"3,{last_s},33,10,9,1,1,A\n",
+            encoding="utf-8",
+        )
+
+    assert main(["check", str(tmp_path), "--warmup-s", "5"]) == exit_code
+    output = capsys.readouterr().out
+    if exit_code == 1:
+        assert output.startswith("DO ODRZUCENIA:")
+        assert "t_s >= 5 s: 0 klatek" in output
+    else:
+        assert output.startswith("VALID:")
