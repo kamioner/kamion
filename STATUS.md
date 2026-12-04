@@ -2836,3 +2836,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez wgpy.cmd: 162/162 w 71,39 s, w tym cztery wymagane bramki budżetowe GIS. Obejrzano dwie plansze prób i dwa archiwalne kadry High kamery G3-B.
 - Następny krok po zapisie raportu: `Get-Content -Encoding utf8 artifacts/codex-backlog-r35-s25/WYNIKI.md` oraz porównanie kopii dowodów.
+
+- Opublikowano WYNIKI.md z B-452–B-454, kryteriami offline i wierszem dla ODBIOR-12. W kopii dowodów sprawdzono 25/25 sum SHA-256 i 21/21 odsyłaczy. Unity, player, import i build_world: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r35-s25/WYNIKI.md'` i zlecić B-452 jako pierwsze.
