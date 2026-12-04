@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 14, HANDOVER i kod potwierdzają otwarte B-311. Próby na atrapach: 12 oczekiwanych niepowodzeń i 3 zaliczone testy. Dwa błędne typy pominięte przez fallback dopuszczają zapis ZIP, SHA i manifestu.
 - Następny krok — `code scripts/package-windows.py`.
+
+## codex-b311-s25 · walidacja metadanych
+
+- Odczyt wymaga obiektu JSON oraz tekstowych pól `sha` i `version`, jeśli są obecne. Pakowanie używa jednego odczytu metadanych do identyfikacji, kontroli skrótu i wyboru scen.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`.

@@ -299,14 +299,19 @@ def read_build_json(build_dir: Path) -> dict:
     if not bj.is_file():
         return {}
     try:
-        return json.loads(bj.read_text(encoding="utf-8-sig"))
+        info = json.loads(bj.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as e:
-        raise PackageError(f"build.json unreadable: {e}")
+        raise PackageError(f"build.json unreadable: {e}") from e
+    if not isinstance(info, dict):
+        raise PackageError("build.json: expected a JSON object")
+    for key in ("sha", "version"):
+        if key in info and not isinstance(info[key], str):
+            raise PackageError(f"build.json: {key} must be a string")
+    return info
 
 
-def identify(build_dir: Path, version: str | None, sha: str | None) -> tuple[str, str, bool, bool, bool, bool]:
-    """Version / sha / flags from build.json (build-windows.ps1), else the folder name, else arguments."""
-    info = read_build_json(build_dir)
+def identify(build_dir: Path, info: dict, version: str | None, sha: str | None) -> tuple[str, str, bool, bool, bool, bool]:
+    """Resolve identity using CLI overrides, build metadata and the folder name."""
     m = FOLDER_RE.match(build_dir.name)
     flags = m.group("flags").split("-") if m else []
     ver = version or info.get("version") or (m.group("ver") if m else None) or read_project_version()
@@ -337,7 +342,8 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
         raise PackageError(f"{DATA_DIR}/ missing in {build_dir}")
     if not (build_dir / "UnityPlayer.dll").is_file():
         raise PackageError(f"UnityPlayer.dll missing in {build_dir}")
-    ver, s, dirty, low, dev, regions = identify(build_dir, version, sha)
+    info = read_build_json(build_dir)
+    ver, s, dirty, low, dev, regions = identify(build_dir, info, version, sha)
     plan = Plan(build_dir, ver, s, dirty, low, dev, regions)
     try:
         entries = postbuild.data_manifest(build_dir)
@@ -355,7 +361,6 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
         raise PackageError(f"{postbuild.BUILD_ID}: contentHash does not match {postbuild.DATA_DIR}/")
     elif recorded.get("gitSha") and recorded["gitSha"] not in (s, f"{s}-dirty" if dirty else s):
         raise PackageError(f"{postbuild.BUILD_ID}: gitSha does not match the package revision")
-    info = read_build_json(build_dir)
     for key in ("contentHash", "contentSha256"):
         if key in info and info[key] != current[key]:
             raise PackageError(f"build.json: {key} does not match {postbuild.DATA_DIR}/")
