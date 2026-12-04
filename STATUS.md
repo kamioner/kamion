@@ -2386,3 +2386,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano ADR 0060 i odbiór rundy 18. W kodzie, HANDOVER i raportach nie znaleziono wdrożenia B-392. Pusty folder i sama kabina odtwarzają ValueError przy n=0. Zapisano bazowe logi i JSON dla obu pogód.
 - Następny krok po wdrożeniu. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py
+- Krok 2. CLI opisuje n=0 i zapisuje null dla brakujących pomiarów. Regresja sprawdza oba puste przypadki, dalsze przetwarzanie oraz wszystkich pięć reguł filtra. Test regresyjny zaliczony.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
