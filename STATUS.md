@@ -2826,3 +2826,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z wierszem B-449 dla lidera. Obejrzano 2 plansze z tych samych atrap przed i po poprawce. Sprawdzono 8/8 sum SHA-256 i 8/8 odsyłaczy. Unity i generowanie świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b449-s25/WYNIKI.md'` i wykonać ścisły odbiór logu, przejazd ze streamingiem High i kontrolę kadrów.
+
+### codex-backlog-r35-s25 — przegląd
+- Sprawdzono instrukcje, raport rundy 34, wcześniejsze kolejki i aktualne pliki. B-449–B-451 są już scalone w bazie tej gałęzi. Do odtworzenia wybrano trzy osobne pliki narzędzi odbiorowych.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r35-s25/proby.py`.
