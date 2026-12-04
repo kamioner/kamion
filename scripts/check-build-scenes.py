@@ -20,7 +20,7 @@ Checks (exit 1 when one fails):
   - --require-tiles: every Low tile scene exists (streaming / Kamion-korytarz.cmd need them; WorldStreamer keeps a seam
     closed when the neighbour's tile scene is not in the build);
   - --require-high: every High scene exists (build-windows.ps1 only warns);
-  - D86 (always with -worldHigh): no region whose Low tile scene exists without its High tile scene (one such tile
+  - D86 (always with -worldHigh): every Low tile scene in the build plan has its High counterpart in that plan (one gap
     makes PC streaming fall back to Low content, StreamingContentChoice.HighCoversLow; owner: dk65-03/04 enter the
     build only with their High content);
   - catalog coverage: every Data/Regions/<id> with route_start.json is in the catalog (failure); a catalog region
@@ -130,14 +130,22 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
     if require_high:
         failures += [f"{r['region']}: High scene missing {r['high']['path']} (import-region.ps1 -Tiers Low,High)"
                      for r in rows if r["low"]["exists"] and not r["high"]["exists"]]
+    expected = compose(rows, with_high)
     if with_high:
         # D86 / StreamingContentChoice.HighCoversLow: one tile with a Low tile scene but no High one switches PC streaming
         # (tiers High / Ultra) to Low content for the whole graph - such a region must not go into the build.
-        failures += [f"{r['region']}: D86 Low tile without High tile {r['highTile']['path']} - PC streaming would fall back "
-                     "to Low; import -Tiers Low,High or leave the region out" for r in rows
-                     if r["low"]["exists"] and r["lowTile"]["exists"] and not r["highTile"]["exists"]]
+        planned = set(expected)
+        for r in rows:
+            high_tile = r["highTile"]
+            if r["lowTile"]["path"] not in planned or high_tile["path"] in planned:
+                continue
+            reason = "High tile scene missing on disk"
+            if high_tile["exists"]:
+                reason = f"High tile omitted because its full High scene is missing: {r['high']['path']}"
+            failures.append(f"{r['region']}: D86 Low tile without High tile {high_tile['path']} in the build plan "
+                            f"({reason}) - PC streaming would fall back to Low; "
+                            "import -Tiers Low,High or leave the region out")
     failures += catalog_problems(cat, regions_dir)
-    expected = compose(rows, with_high)
     result = {"spec": spec, "regions": regions, "rows": rows, "expectedRegionScenes": expected,
               "counts": {k: sum(1 for r in rows if r[k]["exists"]) for k, _, _ in SCENE_VARIANTS}}
     if log_text is not None:

@@ -2816,3 +2816,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-449–B-451, kolejką, kryteriami offline i wierszem ODBIOR-12. Sprawdzono 50/50 sum SHA-256 i 23/23 odsyłacze w kopii raportu. Unity, player, import i build_world: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r34-s25/WYNIKI.md'` i zlecić B-449 jako pierwsze.
+
+### codex-b449-s25 — odtworzenie
+- Przeczytano D86, ADR 0235 i 0261. Raporty rundy 34, HANDOVER i kod nie wykazały wcześniejszej poprawki. Na atrapach DK65-03 komplet daje 4 sceny, a brak pełnej sceny High daje 2. W obu przypadkach kod 0 i 0 błędów.
+- Następny krok: zmienić bramkę D86 i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py`.
+
+- Zmieniono preflight D86: porównuje sceny Tile z gotowym planem. Brak pełnego High przy istniejącym High Tile daje kod 1, 2 sceny w planie i 1 błąd. Komplet daje kod 0 i 4 sceny. Pytest: 135/135, w tym sceny #12 i cztery bramki GIS.
+- Następny krok: udokumentować wyniki i obejrzeć plansze przed/po. Log testów: `Get-Content -Encoding utf8 artifacts/codex-b449-s25/pytest.log`.
+
+- Opublikowano WYNIKI.md z wierszem B-449 dla lidera. Obejrzano 2 plansze z tych samych atrap przed i po poprawce. Sprawdzono 8/8 sum SHA-256 i 8/8 odsyłaczy. Unity i generowanie świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b449-s25/WYNIKI.md'` i wykonać ścisły odbiór logu, przejazd ze streamingiem High i kontrolę kadrów.
