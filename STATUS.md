@@ -2589,3 +2589,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r26-s25 — zakres audytu
 - Baza `aa2e1b42b` zawiera scalenia B-420–B-423. Przeczytano reguły, anti-slop, ADR 0261 i 0271, raport rundy 25 i wpisy s25 w HANDOVER. Zakres: wyłącznie propozycje potwierdzalne offline.
 - Następny krok: `rg -n '^def |^function ' scripts/road-sky-metrics.py scripts/gate3-segment.py tools/pcperf/startup_trace.py scripts/check-build-scenes.py`.
+
+- Odtworzono cztery luki: sprzeczne oświetlenie w manifeście G3, stary kadr na planszy audytu, `VALID` bez klatek po rozgrzewce i `NaN` w JSON ciemnych tonów. Przeszukano 708 dostępnych raportów WYNIKI według nazw narzędzi i objawów. Wyniki w `artifacts/codex-backlog-r26-s25/proby.json`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
