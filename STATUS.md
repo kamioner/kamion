@@ -2388,3 +2388,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu. Z `tools/perf`: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B ../../artifacts/codex-b376-s25/proba.py po`.
 - Krok 2. Wdrożono bootstrap blokowy wskaźników skoków. Próba B-376 daje CI 96,97–100,00 pkt proc. i werdykt `regression`. Zaliczone 72/72 testów tools/perf, w tym 6 nowych przypadków.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Bramki budżetowe GIS 77/77. Obejrzano PNG przed i po oraz sprawdzono zgodność kopii raportu i dowodów w głównym katalogu `artifacts/codex-b376-s25`. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git show 773dfade4`, następnie integracja gałęzi `codex-b376-s25`.
