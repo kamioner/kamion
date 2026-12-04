@@ -2440,3 +2440,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt bazy 6a8ea3ecd, HANDOVER, raportów B-317/r20 i ADR 0011/0012 potwierdził otwarte B-403. Walidator sprawdza typ wartości, a importer przy różnicy długości zeruje tablicę limitów.
 - Następny krok. Dodać regresję krótszej i dłuższej listy oraz uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py` na dotychczasowym walidatorze.
+
+- Krok 2. Próby krótszej i dłuższej niepustej listy ujawniły błędny kod 0 w obu przypadkach. Wynik przed poprawką 23/25, w tym zaliczone zgodne wartości z null oraz pusta lista.
+- Następny krok. Sprawdzić długość listy w `scripts/build12-scope.py`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
