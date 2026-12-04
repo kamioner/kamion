@@ -2579,3 +2579,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wdrożono ścieżki względne od katalogu telefonu w obu kontrolach i zachowano klasyfikację kabiny według nazwy pliku. Zestaw G3: 72 zaliczone, 6 warunkowo pominiętych w Windows.
 - Następny krok: `Get-Content artifacts/codex-b422-s25/pytest-gis.log`, potem zestawić plansze i raporty z `test-before` i `test-after`.
+
+- Odbiór offline zakończony. Bramki GIS 77/77. Kod CLI dla czarnego zrzutu w `a/` zmienił się z 0 na 1, dla czarnego w `b/` wynosi 1 przed i po. Identyczne kopie dają kod 1 i jedną grupę z obiema ścieżkami. Obejrzano cztery PNG, porównano piksele plansz, zweryfikowano 27 kopii artefaktów. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b422-s25/WYNIKI.md' -Encoding utf8`.
