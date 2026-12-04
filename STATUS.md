@@ -2842,3 +2842,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zweryfikowano eksport nazwy kamery w kodzie i użyto g3b_eye_s1482 dla nowych PNG. Polecenia PowerShell w WYNIKI.md przechodzą parsowanie, a kopia raportu ponownie przeszła kontrolę sum i odsyłaczy.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r35-s25/WYNIKI.md'`.
+
+### codex-b454-s25 — wymiary kadrów przewodów WN
+
+- Sprawdzono HANDOVER, raport rundy 35, raport B-356, ADR 0022 i 0351 oraz historię skryptu. B-356 rozdziela sąsiednie przewody. Na bazie `d5545df92` skrypt nadal odejmuje luminancje bez walidacji wymiarów.
+- Następny krok po dodaniu prób CLI: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py`.
