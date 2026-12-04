@@ -1,6 +1,8 @@
 """Report regression checks: matched cohorts, pixel-bound reviews and offline HTML."""
-from pathlib import Path
+import copy
 import json
+from pathlib import Path
+import shutil
 import sys
 import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools/refs'))
@@ -61,6 +63,89 @@ def test_report_exports_offline_frames_and_escapes_embedded_json(tmp_path):
     assert json.loads(embedded)==data
     assert '__SBS_DATA_JSON__' not in html
     assert data['recognition']['gate_result']=='FAIL'
+
+
+@pytest.mark.parametrize('field', ['git_sha', 'main_sha'])
+@pytest.mark.parametrize('within_state', [False, True])
+def test_report_qualifies_only_consistent_run_revisions(tmp_path, field, within_state):
+    baseline = fixture_run(tmp_path)
+    low = baseline / 'sheets/Low-clear'
+    metrics = report.read(low / 'metrics.json')
+    metrics['render_captures'][0]['cameras'] = ['sbs-test']
+    for state in report.STATES:
+        tier, lighting = state.split('-')
+        folder = baseline / 'sheets' / state
+        folder.mkdir(exist_ok=True)
+        (folder / 'sbs-test.png').write_bytes(b'image-fixture')
+        state_metrics = copy.deepcopy(metrics)
+        state_metrics['pairs'][0].update(tier=tier, lighting=lighting)
+        (folder / 'metrics.json').write_text(json.dumps(state_metrics))
+
+    changed = baseline.with_name('sbs-changed')
+    shutil.copytree(baseline, changed)
+    high = changed / 'sheets/High-clear/metrics.json'
+    changed_metrics = report.read(high)
+    changed_capture = changed_metrics['render_captures'][0]
+    if within_state:
+        changed_capture = {**changed_capture, 'cameras': ['sbs-rejected']}
+        changed_metrics['render_captures'].append(changed_capture)
+        changed_metrics['provenance_status'] = 'HISTORICAL_UNVERIFIED'
+    changed_capture[field] = 'd'*40
+    changed_capture['captured_at_utc'] = '2026-11-12T22:00:00Z'
+    high.write_text(json.dumps(changed_metrics))
+
+    review_file = tmp_path / 'recognition.json'
+    assessment = {'camera': 'sbs-test', 'result': 'PARTIAL',
+                  'render_sha256': 'b'*64, 'comparison_sha256': 'a'*64}
+    old = {'reviewed_run': 'sbs-archive', 'reviewed_state': 'High-clear',
+           'gate_result': 'FAIL', 'assessments': [assessment]}
+    review_file.write_text(json.dumps({**old, 'assessments': [], 'history': [old]}))
+    data = report.build_report([baseline, changed], tmp_path / 'out', review_file)
+    good, mixed = data['runs']
+    assert good['revision_status'] == 'CONSISTENT'
+    assert mixed['revision_status'] == 'MIXED_REVISIONS'
+    assert mixed['revision_conflicts'] == [field]
+    assert good['states'].keys() == mixed['states'].keys() == set(report.STATES)
+    state = mixed['states']['High-clear']
+    captures = state['render_revisions']
+    assert captures[-1]['state'] == 'High-clear'
+    assert captures[-1]['capture_index'] == (2 if within_state else 1)
+    assert captures[-1]['cameras'] == (['sbs-rejected'] if within_state else ['sbs-test'])
+    assert captures[-1][field] == 'd'*40
+    key = {'git_sha': 'render_git_sha', 'main_sha': 'main_base_sha'}[field]
+    assert state[key] == (None if within_state else 'd'*40)
+    assert mixed['states']['High-overcast']['render_revisions'][0][field] == metrics['render_captures'][0][field]
+    assert len(data['trends']) == 4
+    assert all(t['status'] == 'UNQUALIFIED_REVISIONS' and t['pairs'] == 0
+               and t['unqualified_runs'] == ['sbs-changed'] for t in data['trends'])
+    row = state['pairs'][0]
+    assert row['review_matches_current_pixels']
+    assert row['last_recognition_review']['reviewed_run'] == 'sbs-archive'
+    assert data['recognition']['history'] == [old]
+
+    # A new revision may be compared as long as each individual run is coherent.
+    for state_name in report.STATES:
+        path = changed / 'sheets' / state_name / 'metrics.json'
+        state_metrics = report.read(path)
+        state_metrics.update(render_captures=[{**changed_capture, 'cameras': ['sbs-test']}],
+                             provenance_status='RECORDED')
+        path.write_text(json.dumps(state_metrics))
+    data = report.build_report([baseline, changed], tmp_path / 'out-coherent', review_file)
+    assert data['runs'][-1]['revision_status'] == 'CONSISTENT'
+    assert all(t['status'] == 'COMPARABLE_SAMPLES' and t['pairs'] == 1 for t in data['trends'])
+
+
+@pytest.mark.parametrize('captures', [[], [{'git_sha': 'e'*40, 'main_sha': 'not-a-sha'}]])
+def test_legacy_revision_remains_visible_but_unverified(tmp_path, captures):
+    run = fixture_run(tmp_path)
+    path = run / 'sheets/Low-clear/metrics.json'
+    metrics = report.read(path)
+    metrics.update(render_captures=captures, provenance_status='HISTORICAL_UNVERIFIED')
+    path.write_text(json.dumps(metrics))
+    result = report.collect_run(run, tmp_path / 'out')
+    assert result['revision_status'] == 'UNVERIFIED'
+    assert result['states']['Low-clear']['provenance_status'] == 'HISTORICAL_UNVERIFIED'
+    assert result['states']['Low-clear']['pairs'][0]['image']
 
 
 def test_changed_render_does_not_inherit_old_recognition(tmp_path):

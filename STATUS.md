@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Trzy syntetyczne rundy (cztery stany z tym samym rosterem, w tym dwie mutacje High-clear) dały 8 porównań trendu. W przypadku dwóch capture raport pokazał SHA pierwszego. Dotychczasowe testy raportu 34/34.
 - Następny krok po wdrożeniu kontroli rewizji. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py`.
+
+## codex-b236-s25 · kontrola rewizji
+
+- Raport rozlicza oba SHA dla każdego przechwycenia, pokazuje źródło rozbieżności w HTML i wstrzymuje trendy dla rundy mieszanej lub bez pełnych metadanych. Testy SBS 97/97, w tym przypadki między stanami, wewnątrz stanu i archiwalna ocena D51.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Następnie zapisać i obejrzeć PNG z raportu.

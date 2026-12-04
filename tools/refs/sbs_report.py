@@ -12,6 +12,7 @@ from sbs_photometry import valid_sha
 
 ROOT=Path(__file__).resolve().parents[2]
 STATES=('Low-overcast','Low-clear','High-overcast','High-clear')
+REVISION_FIELDS=('git_sha','main_sha')
 
 
 def read(path):return json.loads(Path(path).read_text(encoding='utf-8-sig'))
@@ -80,8 +81,19 @@ def run_id(path):
     return name
 
 
+def git_revision(value):
+    if isinstance(value,str) and re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})',value,re.IGNORECASE):
+        return value.lower()
+    return None
+
+
+def common_revision(captures,key):
+    values={capture[key] for capture in captures}
+    return next(iter(values)) if len(values)==1 else None
+
+
 def collect_run(path,outdir):
-    path=Path(path);name=run_id(path);states={};times=[];epochs=set()
+    path=Path(path);name=run_id(path);states={};times=[];revisions=[]
     ref_path=path/'inputs/sbs_references.json'
     references=read(ref_path).get('references',[]) if ref_path.exists() else []
     refs={r['camera']:r for r in references}
@@ -119,15 +131,27 @@ def collect_run(path,outdir):
             if pair.get('pose_confidence') not in ('A','B','C'):raise ValueError('invalid report pose confidence')
             pairs.append(pair)
         captures=metrics.get('render_captures',[])
-        for capture in captures:
+        state_revisions=[]
+        for index,capture in enumerate(captures,1):
             if capture.get('captured_at_utc'):times.append(capture['captured_at_utc'])
-            if capture.get('git_sha'):epochs.add(capture['git_sha'])
+            revision={key:git_revision(capture.get(key)) for key in REVISION_FIELDS}
+            state_revisions.append({'state':state,'capture_index':index,'cameras':capture.get('cameras',[]),**revision})
+        revisions.extend(state_revisions)
         states[state]={'pairs':pairs,'eligible':sum(p.get('pose_confidence') in ('A','B') for p in pairs),
             'excluded':sum(p.get('pose_confidence')=='C' for p in pairs),'photometric_samples':sum(p.get('photometric_use') is True for p in pairs),
             'provenance_status':metrics.get('provenance_status','UNVERIFIED'),'metric_definition':metrics.get('metric_definition'),
-            'render_git_sha':captures[0].get('git_sha') if captures else None,'main_base_sha':captures[0].get('main_sha') if captures else None}
+            'render_revisions':state_revisions,'render_git_sha':common_revision(state_revisions,'git_sha'),
+            'main_base_sha':common_revision(state_revisions,'main_sha')}
     if not states:raise ValueError(f'no SBS metrics found: {path}')
-    return {'id':name,'captured_at_utc':max(times) if times else None,'render_git_shas':sorted(epochs),'states':states,
+    known={key:{capture[key] for capture in revisions if capture[key]} for key in REVISION_FIELDS}
+    conflicts=[key for key,values in known.items() if len(values)>1]
+    revision_status='UNVERIFIED'
+    if conflicts:
+        revision_status='MIXED_REVISIONS'
+    elif all(state['render_git_sha'] and state['main_base_sha'] for state in states.values()):
+        revision_status='CONSISTENT'
+    return {'id':name,'captured_at_utc':max(times) if times else None,'render_git_shas':sorted(known['git_sha']),
+            'revision_status':revision_status,'revision_conflicts':conflicts,'states':states,
             'reference_snapshot':'CAPTURED_INPUTS' if references else 'MISSING_REFERENCE_SNAPSHOT'}
 
 
@@ -176,9 +200,15 @@ def build_report(run_paths,outdir,recognition_file=None):
                 pair['review_matches_current_pixels']=pixel_match(pair,review)
     trends=[]
     for first,last in zip(runs,runs[1:]):
+        unqualified=[run['id'] for run in (first,last) if run['revision_status']!='CONSISTENT']
         for state in STATES:
             if state in first['states'] and state in last['states']:
-                trends.append({'from':first['id'],'to':last['id'],'state':state,**trend_between(first['states'][state]['pairs'],last['states'][state]['pairs'])})
+                trend={'from':first['id'],'to':last['id'],'state':state}
+                if unqualified:
+                    trend.update(status='UNQUALIFIED_REVISIONS',pairs=0,unqualified_runs=unqualified)
+                else:
+                    trend.update(trend_between(first['states'][state]['pairs'],last['states'][state]['pairs']))
+                trends.append(trend)
     data={'schema':'kamion/sbs-report/2','generated_at_utc':datetime.now(timezone.utc).isoformat(),'timezone':'Europe/Warsaw',
         'gate_note':'D51 recognisability is independent of image contrast, sky, grass tone and textures. Metrics never grant gate PASS.',
         'recognition':recognition,'runs':runs,'trends':trends}

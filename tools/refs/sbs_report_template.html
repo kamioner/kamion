@@ -6,7 +6,7 @@
 <header><small>KAMION / dowody wizualne / ADR 0111</small><h1>Zdjęcie | render</h1><p>Rozpoznawalność trasy według D51. Histogramy i próbki obrazu pomagają szukać różnic, ale nie przyznają zaliczenia bramki.</p></header>
 <section id="gate" class="status"></section><details><summary>Oceny D51 i zastrzeżenia pozy</summary><div class="scroll"><table><thead><tr><th>Kadr</th><th>Ocena ostatniej recenzji</th><th>Uzasadnienie</th></tr></thead><tbody id="recognition"></tbody></table></div></details>
 <nav aria-label="Skróty raportu"><a href="#trend-section">Przejdź do trendu</a></nav>
-<div class="controls"><label>Runda <select id="run"></select></label><label>Stan <select id="state"></select></label><label><input type="checkbox" id="rejected"> Pokaż także C — diagnostyka</label></div><p id="epoch" class="muted"></p><div id="pairs"></div>
+<div class="controls"><label>Runda <select id="run"></select></label><label>Stan <select id="state"></select></label><label><input type="checkbox" id="rejected"> Pokaż także C — diagnostyka</label></div><p id="epoch" class="muted"></p><div id="revision"></div><div id="pairs"></div>
 <h2 id="trend-section">Trend zgodnych próbek</h2><p>Porównujemy wyłącznie ręcznie sprawdzone próbki A/B: to samo zdjęcie, poza, maski, definicja metryk, tier i światło. Zmiana błędu poniżej zera oznacza mniejszą różnicę obrazu. Nie jest to pomiar albedo materiału.</p><div id="trends"></div><footer id="generated"></footer>
 <script id="sbs-data" type="application/json">__SBS_DATA_JSON__</script>
 <script>
@@ -24,13 +24,50 @@ for(const r of review.assessments||[]){const row=el('tr');row.append(el('td',r.c
 for(const r of data.runs){const o=el('option',r.id);o.value=r.id;$('run').append(o)}$('run').value=data.runs.at(-1).id;
 function chooseState(){const old=$('state').value;$('state').replaceChildren();const r=data.runs.find(x=>x.id===$('run').value);for(const s of Object.keys(r.states)){const o=el('option',s);o.value=s;$('state').append(o)}if(r.states[old])$('state').value=old;draw()}
 function sourceLink(url){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))return null;const a=el('a','Źródło zdjęcia');a.href=u.href;a.rel='noreferrer';return a}catch{return null}}
-function draw(){const r=data.runs.find(x=>x.id===$('run').value),s=r.states[$('state').value];$('epoch').textContent=`${date(r.captured_at_utc)} · A/B: ${s.eligible} · C: ${s.excluded} · sprawdzone próbki: ${s.photometric_samples} · pochodzenie: ${s.provenance_status} · commit renderu: ${s.render_git_sha||'nieustalony'}`;$('pairs').replaceChildren();
+function drawRevision(run){
+    const revision=$('revision');
+    revision.replaceChildren();
+    if(run.revision_status==='CONSISTENT'){
+        revision.append(el('p','Rewizja rundy spójna w dostępnych stanach.'));
+        return;
+    }
+    if(run.revision_status==='UNVERIFIED'){
+        revision.append(el('p','Rewizja rundy niezweryfikowana. Brakuje pełnych SHA w metadanych przechwyceń.','status'));
+        return;
+    }
+    revision.append(el('p','Konflikt rewizji rundy. Arkusze i zapisane oceny są dostępne do wglądu.','status'));
+    const details=el('details');
+    details.append(el('summary','Stany i przechwycenia objęte konfliktem'));
+    const list=el('ul',undefined,'muted');
+    for(const state of Object.values(run.states)){
+        for(const capture of state.render_revisions){
+            const ids=capture.cameras.length ? ' ('+capture.cameras.join(', ')+')' : '';
+            const values=run.revision_conflicts.map(key=>key+' '+(capture[key]||'nieustalony'));
+            list.append(el('li',`${capture.state} · #${capture.capture_index}${ids} · ${values.join(' · ')}`));
+        }
+    }
+    details.append(list);
+    revision.append(details);
+}
+function draw(){const r=data.runs.find(x=>x.id===$('run').value),s=r.states[$('state').value];$('epoch').textContent=`${date(r.captured_at_utc)} · A/B: ${s.eligible} · C: ${s.excluded} · sprawdzone próbki: ${s.photometric_samples} · pochodzenie: ${s.provenance_status} · commit renderu: ${s.render_git_sha||'nieustalony'} · baza main: ${s.main_base_sha||'nieustalona'}`;drawRevision(r);$('pairs').replaceChildren();
 for(const p of s.pairs){if(p.pose_confidence==='C'&&!$('rejected').checked)continue;const card=el('article');card.append(el('h3',p.camera),el('span','Poza '+p.pose_confidence,'badge'),el('span',photometryLabel(p.photometry?.status),'badge'));
 const v=p.last_recognition_review;card.append(el('p',v?`D51: ${v.result} — ${p.review_matches_current_pixels?'ocena tych pikseli':'ocena innej pary; ten render bez tej oceny'}. Źródło oceny: ${v.reviewed_run||'niepodane'} / ${v.reviewed_state||'niepodany stan'}. ${v.reason}`:'D51: brak oceny tego kadru.'));
 if(v?.pose_warning)card.append(el('p','Do sprawdzenia poza: '+v.pose_warning));if(p.image){const a=el('a');a.href=p.image;const im=el('img');im.src=p.image;im.loading='lazy';im.width=960;im.alt='Zdjęcie po lewej i render po prawej: '+p.camera;a.append(im);card.append(a)}else card.append(el('p','Klasa C — wyłączona z oceny; brak arkusza diagnostycznego.','empty'));
 card.append(el('p',`Histogram L1: ${fmt(p.histogram_l1_distance)} · Kontrast RMS zdjęcie/render: ${fmt(p.photo?.rms_contrast_srgb)} / ${fmt(p.render?.rms_contrast_srgb)} · Asfalt luma zdjęcie/render: ${fmt(p.photo?.asphalt_luma_mean_srgb_estimate)} / ${fmt(p.render?.asphalt_luma_mean_srgb_estimate)}`,'muted'));
 const link=sourceLink(p.source_url);if(link)card.append(link);card.append(el('small',' '+(p.author||'')+' / '+(p.license||'')));$('pairs').append(card)}}
-for(const t of data.trends){const box=el('article');box.append(el('h3',`${t.from} → ${t.to} / ${t.state}`));if(!t.pairs)box.append(el('p','Brak porównywalnych, sprawdzonych próbek.','empty'));else box.append(el('p',`${t.pairs} zgodnych par. Mediana zmiany błędu: histogram ${fmt(t.median_changes.histogram_l1_change)}, asfalt ${fmt(t.median_changes.asphalt_luma_error_change)}, kontrast ${fmt(t.median_changes.contrast_error_change)}.`));box.append(el('p','Pominięcia: '+JSON.stringify(t.skipped),'muted'));$('trends').append(box)}if(!data.trends.length)$('trends').append(el('p','Trend wymaga co najmniej dwóch rund ze zgodnymi próbkami.','empty'));
+for(const t of data.trends){
+    const box=el('article');
+    box.append(el('h3',`${t.from} → ${t.to} / ${t.state}`));
+    if(t.status==='UNQUALIFIED_REVISIONS'){
+        box.append(el('p','Trend wstrzymany. Konflikt lub brak rewizji w rundach '+t.unqualified_runs.join(', ')+'.','empty'));
+    }else{
+        if(!t.pairs)box.append(el('p','Brak porównywalnych, sprawdzonych próbek.','empty'));
+        else box.append(el('p',`${t.pairs} zgodnych par. Mediana zmiany błędu: histogram ${fmt(t.median_changes.histogram_l1_change)}, asfalt ${fmt(t.median_changes.asphalt_luma_error_change)}, kontrast ${fmt(t.median_changes.contrast_error_change)}.`));
+        box.append(el('p','Pominięcia: '+JSON.stringify(t.skipped),'muted'));
+    }
+    $('trends').append(box);
+}
+if(!data.trends.length)$('trends').append(el('p','Trend wymaga co najmniej dwóch rund ze zgodnymi próbkami.','empty'));
 $('generated').textContent='Raport lokalny, bez zasobów sieciowych. Wygenerowano '+date(data.generated_at_utc);$('run').onchange=chooseState;$('state').onchange=draw;$('rejected').onchange=draw;chooseState();
 </script></html>
 
