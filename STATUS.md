@@ -2298,3 +2298,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-344 otwarte w tej gałęzi: `timbre_steps` podstawia 48 kHz. `HANDOVER.md` i raporty `WYNIKI.md` nie wykazały wcześniejszej poprawki. Odbiór offline według ADR 0138 i rundy 16.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/audio/test_el_verify.py` (po zapisaniu sondy regresyjnej, przed zmianą kodu).
+
+- Reprodukcja przed zmianą: kontrola 48/48 kHz przechodzi, para 48/44,1 kHz daje 1 FAIL. Maksimum WAV 44,1 kHz trafia na 1174,80 Hz i do pasma 1259,92 Hz. Dowody w `artifacts/codex-b344-s25/dowody`.
+- Następny krok po przekazaniu do `band_levels` częstotliwości odczytanej z WAV: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/audio/test_el_verify.py`.
