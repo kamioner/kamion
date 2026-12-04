@@ -2387,3 +2387,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po korekcie. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_siren_scan.py')`
 - Krok 2. Analiza używa kroku 2400 próbek do STFT i przeliczenia opóźnień ACF. Zakres włącznie 30–160 ramek przy długiej próbce. Przeszło 9/9 prób celowanych; ton ma 3,00 s po korekcie.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/audio')`
+- Krok 3. Odbiór offline: 254/254 testów audio i 77/77 testów budżetowych GIS. Obejrzano oba wykresy. WYNIKI.md i dowody skopiowano do głównego katalogu artifacts/codex-b388-s25 i sprawdzono 10 sum SHA-256. Unity: 0 uruchomień, 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12. `git diff 0f936a396..codex-b388-s25`
