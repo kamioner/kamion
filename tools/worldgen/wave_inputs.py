@@ -34,6 +34,18 @@ def regional_entries(plan, tiles):
     return [entry for entry in entries if not selected or entry["tile"] in selected]
 
 
+def verify_cache_file(path, record, file_hashes):
+    info = path.stat()
+    # Metadata can detect some edits within a stage. Start each stage with a fresh cache.
+    fingerprint = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+    cached_fingerprint, digest = file_hashes.get(path, (None, None))
+    if cached_fingerprint != fingerprint:
+        digest = sha256_of(path)
+        file_hashes[path] = (fingerprint, digest)
+    if digest != record["sha256"] or info.st_size != int(record["size_bytes"]):
+        raise ValueError(f"Niezgodny cache: {record['local_path']}")
+
+
 def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
     if __package__:
         from .regions import source_pins
@@ -45,15 +57,10 @@ def regional_inputs(root, plan, write=False, tiles=(), check_indexes=True):
     sheets = rows(plan / "arkusze.csv")
     counties = rows(plan / "paczki-powiatowe.csv")
     expected = {}
-    verified = {}
+    file_hashes = {}
 
     def verify(record):
-        path = root / record["local_path"]
-        digest = record["sha256"]
-        if path not in verified:
-            verified[path] = sha256_of(path)
-        if verified[path] != digest or path.stat().st_size != int(record["size_bytes"]):
-            raise ValueError(f"Niezgodny cache: {path}")
+        verify_cache_file(root / record["local_path"], record, file_hashes)
 
     for entry in entries:
         tile = entry["tile"]

@@ -10,7 +10,7 @@ from . import fetch_osm, powiaty
 from .navgraph import build_route_graph as krtg
 from .roads import seam_taper
 from .sources import REPO_ROOT as ROOT, sha256_of, sha256_text_lf
-from .wave_inputs import regional_entries, regional_inputs, rows
+from .wave_inputs import regional_entries, regional_inputs, rows, verify_cache_file
 
 REGIONS = ROOT / "Data/Regions"
 MANIFESTS = ROOT / "Data/SourceManifests"
@@ -73,6 +73,7 @@ def dependencies(stages, anchors, *, sources_only=False):
 def counties(tiles):
     errors = []
     checked = set()
+    file_hashes = {}
     for tile in tiles:
         data = yaml.safe_load((REGIONS / tile / "region.yaml").read_text(encoding="utf-8"))
         origin = data["origin"]
@@ -92,8 +93,7 @@ def counties(tiles):
                         raise ValueError(f"Pusta paczka: {manifest.name}")
                     for record in records:
                         file = require(ROOT / record["local_path"])
-                        if sha256_of(file) != record["sha256"] or file.stat().st_size != int(record["size_bytes"]):
-                            raise ValueError(f"Niezgodny cache: {record['local_path']}")
+                        verify_cache_file(file, record, file_hashes)
                     checked.add(manifest)
             print(f"{tile}: rdzeń {','.join(core)}, pierścień {','.join(ring)}")
         except (ValueError, FileNotFoundError) as err:
