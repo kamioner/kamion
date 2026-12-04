@@ -2134,3 +2134,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza audytu `04048f6ac`. Przeczytano reguły, HANDOVER i indeksy rund 10–13. Ostatni przydzielony numer to B-293. Audyt obejmie narzędzia offline i istniejące dowody wydania #12.
 - Następny krok `rg -n '^def |^class ' scripts/package-windows.py tools/audio/gps tools/pcperf`.
+
+## codex-backlog-r14-s25 · próby kandydatów
+
+- Przygotowano izolowane wejścia porównania wzorców .NET oraz prób GPS, przechwytu audio i pakowania. Wykluczono B-170–B-173 po porównaniu źródeł i raportów odbioru.
+- Następny krok `dotnet build tools/nav-runner/Runner -c Release`, `dotnet run --project artifacts/codex-backlog-r14-s25/proba-fizyki -c Release` oraz `wgpy.cmd artifacts/codex-backlog-r14-s25/proby.py`.
