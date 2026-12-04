@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-252 pozostaje otwarte według kontroli parsera, HANDOVER.md i raportów. Syntetyczny pomiar z 8 wolnymi klatkami zwrócił 4 czyste, 3 zakłócone i 1 bez próbki.
 - Następny krok po poprawce. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pacing_attribution.py
+
+## codex-b252-s25 · poprawka i testy
+
+- Parser zachowuje poprawne 0%, raportuje brak odczytu CPU i zachowuje atrybucję po sygnale P8. Próba po poprawce daje 1 czystą, 2 zakłócone i 5 bez próbki. Pakiet PC i cztery moduły GIS: 152 passed.
+- Następny krok. Invoke-Item artifacts/codex-b252-s25/po.png
