@@ -68,7 +68,7 @@ def _yard_src(src, origin, overrides):
     return out
 
 
-def plan_plots(w, rid, blds=None):
+def plan_plots(w, rid, blds=None, *, crossing_decisions=None):
     """House plots of the region (ADR 0114), planned on the road geometry of `w` (pass 1 of build_world: the kerb
     drops of the driveways go into pass 2; the streetscape stage reuses the plan as w.plot_plan)."""
     import os
@@ -102,7 +102,8 @@ def plan_plots(w, rid, blds=None):
     # (build_world applies plot_plan["drops"]); a region without `pavement_rules` gets none
     from . import pavements as PVM
     rp["crossing_drops"] = {}
-    rp["drops"] = list(rp["drops"]) + PVM.crossing_drops(w.net, w.ctx["points"], overrides, rp["crossing_drops"])
+    rp["drops"] = list(rp["drops"]) + PVM.crossing_drops(
+        w.net, w.ctx["points"], overrides, rp["crossing_drops"], decisions=crossing_decisions)
     rp["driveway_paving_color"] = bool((PVM.rules_of(overrides) or {}).get("driveway_paving_color"))
     # weathering-s24: block / rendered fence variants (plots.block_variant), opt-in per region
     rp["fence_variants"] = any(o.get("kind") == "facade_rules" and o.get("block_fence_variants") for o in overrides)

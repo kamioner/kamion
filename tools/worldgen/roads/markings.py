@@ -362,12 +362,12 @@ def edge_line_width(sec):
     return S.LINE_W_WIDE if sec.cls in ("A", "S", "GP") or getattr(sec, "lane_edges", None) else S.LINE_W_NARROW
 
 
-def build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
+def build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict, *, pedestrian_trace=None):
     # ADR 0100: authored paved aprons re-surface the generated carriageway before any paint is draped on it
     from . import aprons as APR
     APR.apply(buf, getattr(net, "authored", None) or [], report, net.overrides_applied, net.overrides_stale)
     first = len(buf.parts)
-    zebras = _build_markings(buf, net, juncs, ctx_points, report)
+    zebras = _build_markings(buf, net, juncs, ctx_points, report, pedestrian_trace=pedestrian_trace)
     report["overlap_removed_tris"] = drop_overlapping(buf, net, first)
     # ADR 0093: lines carried through the junction patches, authored P-21 zones (after the overlap pass: these are
     # draped on the generated surface and belong to no single chain)
@@ -452,7 +452,7 @@ def drop_overlapping(buf, net, first):
     return removed
 
 
-def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
+def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict, *, pedestrian_trace=None):
     zebras = []
     secs = net.sec_list
     _SECS[:] = secs
@@ -780,6 +780,8 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
                 # (ADR 0069); only where that fails move it onto the ribbon if close, else skip
                 if _drape_crossing(buf, c, s_c, hw, s0, s1, top_of):
                     zebras.append(buf.parts[first_stripe:])
+                    if pedestrian_trace is not None:
+                        pedestrian_trace.append((osm, c.id, float(s_c), "junction", zebras[-1]))
                     cnt("P-10 crossing")
                     cnt("P-10 crossing in junction")
                     report.setdefault("crossings_in_junction", []).append(osm)
@@ -800,6 +802,8 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
                 lat = start + k_ * (S.P10_STRIPE + S.P10_GAP) + S.P10_STRIPE / 2
                 strip(buf, c, s_c - half, s_c + half, lat, S.P10_STRIPE, "P-10")
             zebras.append(buf.parts[first_stripe:])
+            if pedestrian_trace is not None:
+                pedestrian_trace.append((osm, c.id, float(s_c), "ribbon", zebras[-1]))
             cnt("P-10 crossing")
             c.meta.setdefault("crossings", []).append(round(float(s_c), 2))
 

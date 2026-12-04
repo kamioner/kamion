@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0237 §3 i bieżący kod nadal pomijają obniżenia na płycie lub przy trymie. W C i Dojlidach obniżenia są włączone, pasy dotykowe nie są włączone. W HANDOVER i raportach nie znaleziono inwentaryzacji B-271.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/crossing_access_b271.py artifacts/codex-b271-s25`
+
+## codex-b271-s25 · inwentaryzacja w pamięci
+
+- Dodano opcjonalne śledzenie P-10 i decyzji o obniżeniu oraz skrypt odczytujący przekroje z trójkątów jezdni, krawężnika, chodnika i wyspy. Dodano syntetyczną próbę zwykłego przejścia, trymu i wyspy. Pierwszy pomiar obu kafli trwa.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_crossing_access_b271.py tests/gis/test_pavements_0237.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

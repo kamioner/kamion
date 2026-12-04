@@ -302,7 +302,7 @@ def implied_mask(c, sgn, idx, sec_of, rules, area, walk_tree, blocked):
 
 
 # ------------------------------------------------------------------------------------------------ kerb drops
-def crossing_drops(net, ctx_points, overrides, stats: dict | None = None) -> list:
+def crossing_drops(net, ctx_points, overrides, stats: dict | None = None, *, decisions=None) -> list:
     """Kerb drops at the marked pedestrian crossings of the region, as streetscape.plots.apply_drops entries
     [{chain, side, s, half, h, ramp, kerb_only, src}]: both kerbs of the chain the OSM crossing node lies on (the snap
     of roads.markings, so the drop is where the zebra is). apply_drops edits the kerb height of EXISTING stations
@@ -339,16 +339,26 @@ def crossing_drops(net, ctx_points, overrides, stats: dict | None = None) -> lis
                 best = (c, float(s), abs(lat))
         if best is None:
             st["skipped_off_chain"] += 1
+            if decisions is not None:
+                decisions[p["osm_node"]] = {"reason": "off_chain"}
             continue
         c, s = best[0], best[1]
         room = min(s - c.t_a, c.length - c.t_b - s) - CROSSING_RAMP_M
+        if decisions is not None:
+            decisions[p["osm_node"]] = {"chain": c.id, "s_m": s, "flat_room_m": room}
         if room < CROSSING_MIN_HALF_M:
             st["skipped_near_junction"] += 1
+            if decisions is not None:
+                decisions[p["osm_node"]]["reason"] = "inside_trim" if room < -CROSSING_RAMP_M else "near_trim"
             continue
         if c.bridge is not None and bool(c.bridge[int(c.idx(s))]):
             st["skipped_bridge"] += 1
+            if decisions is not None:
+                decisions[p["osm_node"]]["reason"] = "bridge"
             continue
         half = min(S.P10_WIDTH / 2, room)
+        if decisions is not None:
+            decisions[p["osm_node"]].update(reason="planned", half_m=half)
         st["dropped"] += 1
         st["shortened"] += int(half < S.P10_WIDTH / 2)
         for side in "LR":
