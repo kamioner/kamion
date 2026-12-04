@@ -2625,3 +2625,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b428-s25 — alias maski oznakowania
 - Sprawdzono zasady, ADR 0049, HANDOVER i raporty. W bazie `e1a425aa6` klucz jest zajmowany przed `measure`, a B-357 obsługuje czarny asfalt. B-428 pozostaje otwarte.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py` po dodaniu prób aliasów.
+
+- Dodano regresje CLI dla maski 99×100 i dwóch poprawnych aliasów. Na bazie test wadliwej maski odtworzył pusty wynik, 3 pozostałe testy przeszły.
+- Następny krok: przenieść `seen.add(key)` po udanym pomiarze i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
