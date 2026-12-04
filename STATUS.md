@@ -2723,3 +2723,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-440–B-442 i wierszem ODBIOR-12. W kopii dowodów potwierdzono zgodność 44/44 plików po SHA-256, 25/25 odsyłaczy i 4/4 ZIP-y kolektora. Artefakty #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r31-s25/WYNIKI.md'` i zlecić B-440 → B-441 → B-442 według kryteriów.
+
+### codex-b441-s25 — obciążenie w oknie przejazdu
+- Przejrzano ADR 0333, HANDOVER, raporty i historię kodu. B-441 pozostaje otwarte: runda 31 przy dwóch czystych skokach wykazała 0/2 → 2/4 zakłóconych/próbkowanych po dodaniu próbek spoza okna.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py -k sysload_window` na kodzie bazowym.
