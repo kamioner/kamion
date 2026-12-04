@@ -2377,3 +2377,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: rg -n '^def |^class ' scripts tools/refs tools/audio tools/perf tools/telemetry tools/ui -g '*.py'
 - Krok 2. Porównano kandydatów z raportami zadań, HANDOVER i ADR 0060, 0066, 0080, 0103, 0142, 0177, 0195, 0196, 0266, 0274, 0302, 0303, 0341. Przygotowano listę plików do prób na osobnych wejściach.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-backlog-r18-s25/proby.py')
+- Krok 3. Odtworzono 20 zachowań B-376–B-395. Cztery bramki budżetowe GIS: 77 zaliczonych (70,76 s). Logi i sondy zapisane w artifacts/codex-backlog-r18-s25/.
+- Następny krok: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-hud-p3-s25','C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25' -Filter WYNIKI.md
