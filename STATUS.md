@@ -2069,3 +2069,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b270-s25 · rozpoznanie
+
+- W gałęzi startowej `18edbd96a` i raportach brak odbioru B-270. `WorldSurface` nadal hashuje siatkę, kolor i normalną; ADR 0192 wymaga ponownego odbioru D3D11.
+- Następny krok. `git diff -- game/Assets/_Project/Rendering/Shaders/WorldSurface.shader` po wprowadzeniu kotwicy okna w przestrzeni obiektu.
