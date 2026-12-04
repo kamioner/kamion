@@ -2220,3 +2220,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline: GPS 6/6, GIS 77/77. Cztery odmowy zachowują SHA banku, cztery poprawione ponowienia publikują 4/4 wpisów. Obejrzano oba spektrogramy. Bank wydania 100/100 zgodnych SHA w odczycie.
 - Następny krok dla lidera po #12: git log --first-parent --reverse --oneline 027bf9722..codex-b302-s25
 - Dowody i procedura importu Unity: artifacts/codex-b302-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-distenc-fix-s25 · kodowanie wyjścia PowerShell
+
+- Rozpoznanie: w kodzie i raportach wcześniejszych zadań brak zabezpieczenia obu stron odczytu. `test_collect_logs.py` już pobiera bajty. ADR 0266 i 0271 sprawdzone.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist
