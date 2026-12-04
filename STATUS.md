@@ -2241,3 +2241,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0356, raport rundy 15, HANDOVER i eksporter sprawdzone. Dwie próby KNAV v2 potwierdziły brak odmowy dla indeksu 3 przy trzech wierzchołkach. Indeks 2 poprawnie przechodził w obu próbach.
 - Następny krok po walidacji indeksów: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist/test_export_odbl_derivative.py`.
+
+- Eksporter waliduje indeksy obrysów OSM i mieszanych, a błąd wskazuje plik oraz numer obrysu w źródłowym KNAV. Dwie odmowy zachowują SHA ZIP. Porównanie 81 map KNAV i ZIP ze 166 plikami w bieżącym `game/Assets` daje identyczne wyniki względem bazy. Obejrzano oba PNG z próby offline.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-b324-s25/proba.py` i odbiór logów `pytest-dist.log` oraz `pytest-gis.log`.
