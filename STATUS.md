@@ -2694,3 +2694,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Weryfikacja offline: 77 testów GIS, 71 testów preflightu i GPU A/B, 20 prób wrappera Visual QA. Obejrzano cztery PNG, w tym obie archiwalne plansze High. Unity nie uruchamiano.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r30-s25/WYNIKI.md` po zapisaniu raportu, następnie publikacja i sprawdzenie hashy.
+
+- Opublikowano WYNIKI.md z B-437–B-439, TOP-20, wierszem ODBIOR-12 i dowodami. Kopie i odsyłacze zweryfikowano. Odbiór artefaktów #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r30-s25/WYNIKI.md'`.
