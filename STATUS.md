@@ -2298,3 +2298,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0195, raport rundy 16 i `HANDOVER.md` potwierdzają nazwy producenta. W `straight_preset` nadal działa cichy fallback do solo.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b353-s25/porownanie.py przed`.
+
+- Próba przed zmianą: 3 poprawne nazwy zaliczone, 2 nieobsługiwane ocenione pasmem solo. Dowody w artifacts/codex-b353-s25/przed.log i przed.png.
+- Następny krok: zmienić parser i uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
