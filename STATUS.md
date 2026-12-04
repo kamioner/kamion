@@ -2284,3 +2284,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-318: postbuild odrzuca zły log przed haszowaniem i zapisem. Zachowane testy liczników `--check`. Dodano przypadek listy uciętej przed kolejnym wierszem.
 - Następny krok: git merge --no-ff --no-commit codex-b320-s25
+
+- B-320: walidator i postbuild współdzielą parser scen i kanoniczne ścieżki Low. Zachowane funkcje zasilające pakowacz.
+- Następny krok: git merge --no-ff --no-commit codex-b323-s25

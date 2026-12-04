@@ -73,6 +73,36 @@ def test_tile_regions_from_log():
         pb.tile_regions_from_log("BUILD_RESULT: Succeeded")
 
 
+@pytest.mark.parametrize(("scenes", "expected"), [
+    pytest.param([
+        f"{W}bialystok-industrial-c/WorldC.unity",
+        f"{W}bialystok-industrial-c/WorldC_Tile.unity",
+    ], ["bialystok-industrial-c"], id="canonical-world-c"),
+    pytest.param([
+        f"{W}other/WorldC.unity",
+        f"{W}other/WorldC_Tile.unity",
+    ], [], id="world-c-in-other-region"),
+    pytest.param([
+        f"{W}bialystok-industrial-c/World_bialystok-industrial-c.unity",
+        f"{W}bialystok-industrial-c/World_bialystok-industrial-c_Tile.unity",
+    ], [], id="generic-names-in-region-c"),
+    pytest.param(region_scenes("other", True), ["other"], id="canonical-generic-region"),
+    pytest.param([
+        cbs.scene_path("bialystok-industrial-c", high=True),
+        cbs.scene_path("bialystok-industrial-c", high=True, tile=True),
+        cbs.scene_path("other", high=True),
+        cbs.scene_path("other", high=True, tile=True),
+    ], [], id="high-only"),
+])
+def test_postbuild_cli_uses_canonical_scene_rosters(tmp_path, capsys, scenes, expected):
+    b = make_build(tmp_path, log_line(scenes))
+    assert pb.main([str(b), "--log", str(tmp_path / "build-win.log")]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert (result["regionIds"], result["tileRegionIds"]) == (expected, expected)
+    files = sorted(p.name for p in b.glob("Kamion-*.cmd"))
+    assert files == sorted([pb.WINDOW_LAUNCHER, pb.D3D12_LAUNCHER, *(pb.launcher_name(r) for r in expected)])
+
+
 def test_corridor_needs_the_neighbour_tile_scene(tmp_path):
     a = tmp_path / "a"; a.mkdir()
     written, _ = pb.write_launchers(a, ["knyszyn-s", "knyszyn"], tiles=[])

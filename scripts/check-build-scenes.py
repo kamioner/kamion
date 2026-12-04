@@ -53,19 +53,10 @@ def _load(name: str, file: str):
     return mod
 
 
-pw = _load("package_windows_cbs", "package-windows.py")   # resolve_regions, WORLD_ROOT, BUILD_LOG_SCENES_RE
+pw = _load("package_windows_cbs", "package-windows.py")   # resolve_regions
 pb = pw.postbuild
-
-
-def scene_name(region: str, high: bool = False) -> str:
-    """RegionScenes.SceneNameFor."""
-    b = "WorldC" if region == "bialystok-industrial-c" else "World_" + region
-    return b + "_High" if high else b
-
-
-def scene_path(region: str, high: bool = False, tile: bool = False) -> str:
-    """RegionScenes.ScenePathFor / TileScenePathFor (project-relative)."""
-    return f"{pw.WORLD_ROOT}{region}/{scene_name(region, high)}{'_Tile' if tile else ''}.unity"
+scene_name = pb.scene_name
+scene_path = pb.scene_path
 
 
 def region_rows(regions: list[str], exists) -> list[dict]:
@@ -116,10 +107,10 @@ def coverage_warnings(cat: dict, spec_regions: list[str], spec: str) -> list[str
 
 
 def log_scenes(log_text: str) -> list[str]:
-    hits = pw.BUILD_LOG_SCENES_RE.findall(log_text)
-    if not hits:
-        raise ValueError("no '[BUILD] Windows x64 ... scenes=[...]' line in the log")
-    return [x.strip() for x in hits[-1].split(",") if x.strip()]
+    try:
+        return pb.scenes_from_log(log_text)
+    except pb.PostBuildError as exc:
+        raise ValueError(str(exc)) from exc
 
 
 def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_tiles: bool, require_high: bool,
@@ -159,11 +150,11 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
         missing_in_log = [s for s in (*required_log_scenes, *expected_in_log) if s not in path_counts]
         result["log"] = {"scenes": len(built), "uniqueScenes": len(path_counts),
                          "duplicateScenes": duplicates, "missingInLog": missing_in_log,
-                         "regionsInLog": pb.regions_from_log(log_text), "tileRegionsInLog": pb.tile_regions_from_log(log_text)}
+                         "regionsInLog": pb.regions_from_scenes(built), "tileRegionsInLog": pb.tile_regions_from_scenes(built)}
         failures += [f"log: expected scene not in the build: {s}" for s in missing_in_log]
         failures += [f"log: duplicate scene path ({count} entries): {path}" for path, count in duplicates.items()]
         if strict_region_log:
-            built_regions = {s for s in path_counts if s.startswith(pw.WORLD_ROOT)}
+            built_regions = {s for s in path_counts if s.startswith(pb.WORLD_ROOT)}
             unexpected = sorted(built_regions.difference(expected_in_log))
             result["log"]["unexpectedInLog"] = unexpected
             failures += [f"log: unexpected region scene in the build: {s}" for s in unexpected]
