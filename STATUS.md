@@ -2119,3 +2119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Eksporter i walidator korzystają ze wspólnych 24 reguł. Walidator wymaga kompletu, porównuje wartości z bieżącą fizyką i zachowuje cztery jawne wyjątki.
 - Następny krok. `& 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python artifacts/codex-b292-s25/proba.py -- po`.
+
+## codex-b292-s25 · odbiór Blendera
+
+- Oryginał PASS, trzy fałszywe zaliczenia z bazy dają exit 1. Próby wykryły 24 usunięcia i 72 zmiany pól. Cztery wyjątki dały uzasadnione noty, a różnica podłogi 0,5 mm mieści się w dotychczasowej tolerancji.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
