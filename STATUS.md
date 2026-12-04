@@ -2129,3 +2129,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery zestawy GIS przez `wgpy.cmd` zaliczone 77/77. Pełny odczyt eksportu w Blenderze przed i po dał 88 984 / 24 498 / 7 909 trójkątów.
 - Następny krok. `& 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python artifacts/codex-b292-s25/render.py -- <manifest> artifacts/codex-b292-s25 <przed|po>`.
+
+## codex-b292-s25 · przekazanie
+
+- Odbiór offline zaliczony. Obejrzano pary High clear i overcast, różnica maks. 1/255. Raport i 15 plików dowodowych skopiowano do głównego artifacts i porównano SHA-256.
+- Następny krok dla lidera po #12. `git log --first-parent --oneline f6acd79f1..codex-b292-s25`, potem kontrola Unity według WYNIKI.md. Lista kafli do odświeżenia jest pusta.
