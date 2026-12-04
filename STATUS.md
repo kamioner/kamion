@@ -2660,3 +2660,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano 4 PNG: porównanie CLI przed/po i archiwum High clear/overcast. Opublikowano WYNIKI.md z logami oraz wejściami. Player i świeże VQA #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b431-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-backlog-r29-s25 — nowe luki offline
+- Baza `d54fcafa1` zawiera B-431–B-433. Przeczytano reguły, BACKLOG, HANDOVER, raport rundy 28 i porównano rundy 10–28. Wybrano do prób trzy różne narzędzia: dowody G3, pomiar klipów GPS i kalibrację kabiny.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r29-s25/proby.py` po przygotowaniu wejść.
