@@ -2293,3 +2293,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+## codex-b352-s25 · B-352
+
+- Audyt: backlog r16, ADR 0195, HANDOVER i raporty potwierdzają kontrakt 3 prób. `main` nadal ocenia już 2 czasy i uwzględnia próby z niezaliczonymi kontrolami.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_gate12_telemetry.py` po dodaniu przypadków CSV.
