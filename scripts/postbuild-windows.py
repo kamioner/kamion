@@ -141,17 +141,27 @@ def build_id(entries: list[tuple[str, str, int]], git_sha: str | None) -> dict:
     }
 
 
+def parse_build_id(payload: bytes) -> dict:
+    try:
+        doc = json.loads(payload.decode("utf-8-sig"))
+    except ValueError as e:
+        raise PostBuildError(f"{BUILD_ID} unreadable: {e}") from e
+    if not isinstance(doc, dict):
+        raise PostBuildError(f"{BUILD_ID}: expected a JSON object")
+    if doc.get("schema") != SCHEMA or not re.fullmatch(r"[0-9a-f]{%d}" % SHORT, str(doc.get("contentHash", ""))):
+        raise PostBuildError(f"{BUILD_ID}: schema {doc.get('schema')!r} / contentHash {doc.get('contentHash')!r} not {SCHEMA}")
+    return doc
+
+
 def read_build_id(build_dir: Path) -> dict | None:
     p = build_dir / BUILD_ID
     if not p.is_file():
         return None
     try:
-        doc = json.loads(p.read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError) as e:
-        raise PostBuildError(f"{BUILD_ID} unreadable: {e}")
-    if doc.get("schema") != SCHEMA or not re.fullmatch(r"[0-9a-f]{%d}" % SHORT, str(doc.get("contentHash", ""))):
-        raise PostBuildError(f"{BUILD_ID}: schema {doc.get('schema')!r} / contentHash {doc.get('contentHash')!r} not {SCHEMA}")
-    return doc
+        payload = p.read_bytes()
+    except OSError as e:
+        raise PostBuildError(f"{BUILD_ID} unreadable: {e}") from e
+    return parse_build_id(payload)
 
 
 def snapshot_matches_player(build_dir: Path, content_sha: str) -> bool:

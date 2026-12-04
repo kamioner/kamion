@@ -51,6 +51,9 @@ odróżnia dwóch buildów; (c) skróty `Kamion-knyszyn.cmd` / `Kamion-knyszyn-w
    tą samą funkcją (import `postbuild-windows.py`) i porównuje z `build-id.json` — niezgodność = exit 2 („Kamion_Data
    zmienione po buildzie”); brak `build-id.json` (build sprzed ADR) → generowany i dokładany do zipu z ostrzeżeniem.
    `build-id.json` jedzie w paczce (gra testera pokazuje skrót).
+   B-312: przed publikacją pakowacz porównuje SHA-256 i długość bajtów wpisanych do tymczasowego ZIP-a z planem
+   dla `Kamion_Data/` oraz istniejącego `build-id.json`. Jeśli plan i zapis się rozchodzą, pakowacz zwraca kod 2
+   i zachowuje dotychczasowe produkty. Ta kontrola używa sum liczonych przy zapisie wpisów.
    Rejestrator pomiarów PC i kroki Measure/Summary buildu #11 sprawdzają pełny hash manifestu
    i jego skrót przy pomocy `postbuild-windows.py --check`, zanim użyją tożsamości playera.
 

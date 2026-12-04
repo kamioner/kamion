@@ -37,8 +37,8 @@ import importlib.util
 import io
 import json
 import re
-import shutil
 import sys
+import tempfile
 import zipfile
 from dataclasses import dataclass, field
 from datetime import date
@@ -105,6 +105,7 @@ class Plan:
     files: list[Path] = field(default_factory=list)       # relative to build_dir, shipped
     excluded: list[str] = field(default_factory=list)     # relative posix paths (dirs end with '/')
     warnings: list[str] = field(default_factory=list)
+    expected_files: dict[str, tuple[str, int]] = field(default_factory=dict)  # path -> (SHA-256, bytes)
 
     @property
     def name(self) -> str:
@@ -341,9 +342,18 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
     plan = Plan(build_dir, ver, s, dirty, low, dev, regions)
     try:
         entries = postbuild.data_manifest(build_dir)
-        recorded = postbuild.read_build_id(build_dir)
     except postbuild.PostBuildError as e:
         raise PackageError(str(e))
+    plan.expected_files = {path: (digest, size) for path, digest, size in entries}
+    id_path = build_dir / postbuild.BUILD_ID
+    recorded = None
+    if id_path.is_file():
+        try:
+            id_bytes = id_path.read_bytes()
+            recorded = postbuild.parse_build_id(id_bytes)
+        except (OSError, postbuild.PostBuildError) as e:
+            raise PackageError(str(e)) from e
+        plan.expected_files[postbuild.BUILD_ID] = (hashlib.sha256(id_bytes).hexdigest(), len(id_bytes))
     current = postbuild.build_id(entries, (recorded or {}).get("gitSha") or s)
     if recorded is None:
         plan.build_id = current
@@ -515,35 +525,54 @@ def _zinfo(arcname: str, size: int) -> zipfile.ZipInfo:
     return zi
 
 
-def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compresslevel: int = 6) -> dict:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    zip_path = out_dir / f"{plan.name}.zip"
-    tmp = zip_path.with_suffix(".zip.part")
+def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: int) -> list[dict]:
     root = plan.name
     sums: list[tuple[str, str]] = []
     entries: list[dict] = []
+    remaining = plan.expected_files.copy()
     with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=compresslevel, allowZip64=True) as zf:
         items: list[tuple[str, Path | bytes]] = [(rel.as_posix(), plan.build_dir / rel) for rel in plan.files]
         items += list(extra.items())
         for arc, src in sorted(items, key=lambda t: t[0]):
+            expected = remaining.pop(arc, None)
+            protected = arc.startswith(f"{DATA_DIR}/") or (arc == postbuild.BUILD_ID and isinstance(src, Path))
+            if expected is None and (protected or arc in plan.expected_files):
+                raise PackageError(f"{arc}: unexpected entry for the planned build")
             if isinstance(src, Path):
-                size = src.stat().st_size
-                zi = _zinfo(f"{root}/{arc}", size)
-                h = hashlib.sha256()
-                with src.open("rb") as fin, zf.open(zi, "w", force_zip64=size >= zipfile.ZIP64_LIMIT) as fout:
+                planned_size = expected[1] if expected is not None else src.stat().st_size
+                zi = _zinfo(f"{root}/{arc}", planned_size)
+                size = 0
+                hasher = hashlib.sha256()
+                with src.open("rb") as fin, zf.open(zi, "w", force_zip64=planned_size >= zipfile.ZIP64_LIMIT) as fout:
                     for chunk in iter(lambda: fin.read(1 << 20), b""):
-                        h.update(chunk)
+                        size += len(chunk)
+                        if expected is not None and size > planned_size:
+                            raise PackageError(f"{arc}: size changed after package planning")
+                        hasher.update(chunk)
                         fout.write(chunk)
-                digest = h.hexdigest()
+                digest = hasher.hexdigest()
             else:
                 size = len(src)
                 zf.writestr(_zinfo(f"{root}/{arc}", size), src)
                 digest = hashlib.sha256(src).hexdigest()
+            if expected is not None and (digest, size) != expected:
+                raise PackageError(f"{arc}: content or size changed after package planning")
             sums.append((digest, arc))
             entries.append({"path": arc, "bytes": size, "sha256": digest})
+        if remaining:
+            raise PackageError(f"{next(iter(remaining))}: missing entry for the planned build")
         listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("ascii", "backslashreplace")
         zf.writestr(_zinfo(f"{root}/SHA256SUMS.txt", len(listing)), listing)
-    shutil.move(tmp, zip_path)
+    return entries
+
+
+def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compresslevel: int = 6) -> dict:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    zip_path = out_dir / f"{plan.name}.zip"
+    with tempfile.TemporaryDirectory(prefix=".kamion-package-", dir=out_dir) as work_dir:
+        tmp = Path(work_dir) / zip_path.name
+        entries = _write_zip(plan, tmp, extra, compresslevel)
+        tmp.replace(zip_path)
     zip_sha = _sha256_file(zip_path)
     (out_dir / f"{zip_path.name}.sha256").write_text(f"{zip_sha}  {zip_path.name}\n", encoding="ascii", newline="\n")
     manifest = {
@@ -633,6 +662,10 @@ def main(argv: list[str] | None = None) -> int:
     except PackageError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return e.code
+    except OSError as e:
+        detail = f"{Path(e.filename).as_posix()}: {e.strerror}" if e.filename else str(e)
+        print(f"ERROR: {detail}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

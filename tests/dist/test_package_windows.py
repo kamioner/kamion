@@ -126,6 +126,78 @@ def test_sha256_sidecar_and_sums(tmp_path):
     assert "UnityPlayer.pdb" in manifest["excluded"]
 
 
+@pytest.mark.parametrize("recorded", [False, True], ids=["legacy-id", "recorded-id"])
+@pytest.mark.parametrize("replacement", [b"y" * 4096, b"short", None],
+                         ids=["same-size", "truncated", "removed"])
+def test_changed_data_after_planning_prevents_publication(tmp_path, monkeypatch, capsys, recorded, replacement):
+    build = make_build(tmp_path)
+    original = build / "Kamion_Data/data.unity3d"
+    if recorded:
+        pw.postbuild.write_build_id(build, pw.postbuild.data_manifest(build), SHA)
+    out = tmp_path / "dist"
+    argv = [str(build), "--out-dir", str(out)]
+    assert pw.main(argv) == 0
+    published = {p.name: p.read_bytes() for p in out.iterdir()}
+    assert len(published) == 3
+    write_package = pw.write_package
+
+    def mutate_then_write(plan, *args):
+        if replacement is None:
+            original.unlink()
+        else:
+            original.write_bytes(replacement)
+        return write_package(plan, *args)
+
+    monkeypatch.setattr(pw, "write_package", mutate_then_write)
+    assert pw.main(argv) == 2
+    assert "Kamion_Data/data.unity3d" in capsys.readouterr().err
+    assert {p.name: p.read_bytes() for p in out.iterdir()} == published
+
+
+def test_changed_build_id_after_planning_prevents_publication(tmp_path):
+    build = make_build(tmp_path)
+    identity = pw.postbuild.write_build_id(build, pw.postbuild.data_manifest(build), SHA)
+    plan = pw.plan_package(build)
+    identity["contentHash"] = "0" * 12
+    (build / "build-id.json").write_text(json.dumps(identity), encoding="utf-8")
+    out = tmp_path / "dist"
+    with pytest.raises(pw.PackageError, match=r"build-id\.json: .* changed after package planning"):
+        pw.write_package(plan, out, pw.extras(plan))
+    assert not list(out.iterdir())
+
+
+@pytest.mark.parametrize("recorded", [False, True], ids=["legacy-id", "recorded-id"])
+def test_planned_data_identity_matches_published_zip(tmp_path, recorded):
+    build = make_build(tmp_path)
+    expected = pw.postbuild.data_manifest(build)
+    if recorded:
+        pw.postbuild.write_build_id(build, expected, SHA)
+    out = tmp_path / "dist"
+    assert pw.main([str(build), "--out-dir", str(out)]) == 0
+    stem = zname(build)
+    archive = out / f"{stem}.zip"
+    manifest = json.loads((out / f"{stem}.json").read_bytes())
+    zip_sha256 = hashlib.sha256(archive.read_bytes()).hexdigest()
+    assert manifest["zipSha256"] == zip_sha256
+    assert (out / f"{stem}.zip.sha256").read_text() == f"{zip_sha256}  {stem}.zip\n"
+    with zipfile.ZipFile(archive) as zf:
+        identity = json.loads(zf.read(f"{stem}/build-id.json"))
+        sums = zf.read(f"{stem}/SHA256SUMS.txt").decode()
+        data_entries = []
+        for path, digest, size in expected:
+            data = zf.read(f"{stem}/{path}")
+            assert (hashlib.sha256(data).hexdigest(), len(data)) == (digest, size)
+            assert f"{digest}  {path}" in sums.splitlines()
+            assert {"path": path, "sha256": digest, "bytes": size} in manifest["entries"]
+            data_entries.append(f"{digest}  {path}\n")
+        full = hashlib.sha256("".join(data_entries).encode("utf-8")).hexdigest()
+        assert identity["contentSha256"] == full
+        assert identity["contentHash"] == manifest["contentHash"] == full[:12]
+        assert identity["gitSha"] == manifest["sha"] == SHA
+        assert identity["contentFiles"] == len(expected)
+        assert identity["contentBytes"] == sum(size for _, _, size in expected)
+
+
 def test_reproducible(tmp_path):
     b = make_build(tmp_path)
     a, c = tmp_path / "a", tmp_path / "c"
