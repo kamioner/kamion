@@ -2784,3 +2784,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez wgpy.cmd: 129/129 w 63,58 s, w tym cztery bramki GIS i trzy zestawy tematyczne. Obejrzano cztery PNG. Sprawdzono nazwy narzędzi i objawy w 737 raportach, w tym w 23 rundach 10–32.
 - Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-backlog-r33-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r33-s25' -Recurse -Force` i zweryfikować kopie.
+
+- Opublikowano WYNIKI.md z B-446–B-448, kolejką i kryteriami, wierszem ODBIOR-12 oraz kontrolą po publikacji #12. Zweryfikowano 24/24 sum SHA-256 i 20/20 odsyłaczy. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r33-s25/WYNIKI.md'` i zlecić trzy wiersze z kolejki.
