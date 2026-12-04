@@ -161,6 +161,14 @@ as reference. The separate 60 km/h engine-disconnected scenario and its acceptan
 dotnet run -c Release --project tools/physics-runner/Runner -- --only brake_72_0_engine_connected --out artifacts/codex-b074-brake-s25/after
 ```
 
+### B-248. Air recovery and another service stop
+
+`downhill_7pct_air_recovery_pumping` and `downhill_7pct_air_recovery_control` start with the 40 t combination at 40 km/h on dry asphalt, −7% grade, with the endurance brakes disabled. For 240 s the first run pumps at the existing 4 s period, while the control modulates the pedal continuously. Both then stop, set the parking brake in N, release the pedal and recharge at idle for 420 s. Both release the parking brake at 667 s and coast for 20 s before applying full service braking in N.
+
+At 100 Hz with four substeps the pumped run reached 5.304/5.536 bar (front/rear minima) and first showed the low-air warning at 140.24 s. The warning stayed off from 296.30 s, 49.30 s after pedal release. At the final brake command the pumped run had 9.833/9.825 bar, compared with 12.490/12.486 bar in the control. Entry speeds were 41.62 and 41.60 km/h, and stop distances were 14.296 and 14.245 m, respectively. The control had no low-air warning.
+
+The runner measures distance from the last sample before the pedal rises to the first sample with absolute longitudinal speed below 0.05 m/s while the pedal remains applied. The 9 bar recovery floor, 40–42 km/h entry window, 5–25 m stopping band and phase durations are **WORKING_VALUE** regression checks. UN R13 Annex 6 validation and thermal fade remain open (§7).
+
 ## 3a. Kerb strike 14 cm at 50 km/h: wheel unload analysis (2026-11-09)
 
 Scenario `curb_strike_14cm_50kmh_comb`: the left wheels of the whole combination drive over a 3 m long, 14 cm high block, so each left wheel climbs the block and then drops off it. Run `artifacts/physics/after`. CSV analysis per wheel: unloaded means no contact or Fz < 500 N, the same rule as `wheel_off_ground_time_s`.

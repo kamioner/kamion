@@ -105,7 +105,7 @@ namespace PhysicsRunner.Sim
             _d = d;
             _sc = new SpeedController(d.targetKmh / 3.6);
             _sel = Selectors.Parse(d.selector);
-            if (d.keys.Length > 0) _finish = new TimelineDriver(d.keys);
+            if (d.keys?.Length > 0) _finish = new TimelineDriver(d.keys);
         }
 
         public DriverInput Update(double t, double dt, SimContext s)

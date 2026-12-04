@@ -2023,3 +2023,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 100 s postoju dało tylko 6,9505 bar, 360 s dało 8,8121 bar. Wydłużono odpoczynek na biegu jałowym do 420 s dla progu roboczego 9 bar. Dłuższy ogon pozwala mierzyć ustabilizowany postój. Dodano regresję okna drugiego hamowania.
 - Następny krok. `dotnet run -c Release --project tools/physics-runner/Runner -- --no-multi --scenarios artifacts/codex-b248-s25/pair --out artifacts/codex-b248-s25/after`.
+
+## codex-b248-s25 · odbiór ostrzeżenia
+
+- Próby 2/2 i 22/22. CSV ujawnił krótkie przełączenia przy progu, więc kontrola rozlicza trwałe zgaśnięcie w oknie odzysku. Dodano regresję przełączeń i opis procedury. Szeroki pytest miał 127 PASS i jedno niepowodzenie G3-A (-0,45 m przy wymaganiu < -0,5 m).
+- Następny krok. `dotnet test tools/physics-runner/Tests -c Release`, potem osobno cztery wymagane budżety GIS i test generatora próby.

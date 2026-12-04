@@ -49,6 +49,24 @@ namespace PhysicsRunner.Tests
             Assert.True(double.IsNaN(run.Metric("stop_distance_in_window_m", from: 4, to: 5)));
             Assert.True(double.IsNaN(run.Metric("stop_distance_in_window_m", from: 6)));
         }
+
+        [Fact]
+        public void LowAirWarningCleared_RequiresWarningToStayOffUntilWindowEnds()
+        {
+            var run = new RunResult();
+            run.Samples.AddRange(new[]
+            {
+                new Sample { T = 1, LowAirWarning = true },
+                new Sample { T = 2 },
+                new Sample { T = 3, LowAirWarning = true },
+                new Sample { T = 4 },
+                new Sample { T = 5 },
+            });
+
+            Assert.Equal(4, run.Metric("time_low_air_warning_cleared", from: 2, to: 5));
+            Assert.True(double.IsNaN(run.Metric("time_low_air_warning_cleared", from: 2, to: 3)));
+            Assert.True(double.IsNaN(run.Metric("time_low_air_warning_cleared", from: 5)));
+        }
     }
 
     public class MultiRunTests

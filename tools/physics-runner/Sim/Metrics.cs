@@ -271,8 +271,10 @@ namespace PhysicsRunner.Sim
                 }
                 case "time_low_air_warning_cleared":
                 {
-                    for (int i = Math.Max(1, i0); i <= i1; i++)
-                        if (s[i - 1].LowAirWarning && !s[i].LowAirWarning) return s[i].T;
+                    // Report the clearing that lasts through the end of the observation window.
+                    if (s[i1].LowAirWarning) return double.NaN;
+                    for (int i = i1; i >= Math.Max(1, i0); i--)
+                        if (s[i - 1].LowAirWarning) return s[i].T;
                     return double.NaN;
                 }
                 case "stop_distance_in_window_m":
