@@ -2215,3 +2215,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównanie sprawdza oba CSV, zapis sprawdza świeży ślad. Kontrakt 18 nazw i 17 porównań jest w dokumentacji fizyki.
 - Następny krok: dotnet test tools/physics-runner -c Release --filter 'FullyQualifiedName~Golden'
+
+## codex-b294-s25 · testy regresji
+
+- Dodano próby braku `a_lat` i `t`, duplikatu po każdej stronie, zachowania wzorca przy odmowie zapisu i zapisu poprawnego śladu z inną kolejnością kolumn.
+- Następny krok: dotnet test tools/physics-runner -c Release
