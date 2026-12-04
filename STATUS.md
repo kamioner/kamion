@@ -2389,3 +2389,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dopasowanie pomija brak pola i null. Zaliczone 5 prób, w tym 359°/1° w obie strony. Montaż po zmianie wybrał jawne 0° z odległości 1,1132 m.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 3. Zaliczone 168/168 testów skryptów i czterech bramek GIS. Obejrzano oba syntetyczne montaże. W lokalnym manifeście potwierdzono poprawne dopasowanie dla au_f_s0640. Raport i dowody w artifacts/codex-b385-s25. Odbiór Unity opisano dla lidera, 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12. `git merge --no-ff codex-b385-s25`
