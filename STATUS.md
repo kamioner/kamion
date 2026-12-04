@@ -2293,3 +2293,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+### B-349 · rozpoznanie
+- Raport rundy 16 i `RegionCatalog.ResolveId` potwierdzają zakres. Eksporter sprawdza istnienie celu, resolver wybiera pierwszy alias przez `OrdinalIgnoreCase`. W HANDOVER i wcześniejszych raportach nie znaleziono wdrożenia B-349.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
