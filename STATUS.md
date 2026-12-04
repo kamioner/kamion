@@ -2115,3 +2115,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zapis odrzuca częściowy wynik przed utworzeniem pliku tymczasowego. Komplet podmienia wzorce przez przeniesienie pliku z tego samego katalogu. Dodano dwie regresje CLI.
 - Odbiór offline. Błędna G02 dała kod 2 i identyczny SHA, komplet dał kod 0 i porównanie 36 tras bez rozbieżności. Testy .NET 149/149, GIS 77/77.
 - Następny krok. Sprawdzić dowody na podstawie `Get-Content artifacts/codex-b283-s25/przed.log,artifacts/codex-b283-s25/po.log` i przekazać WYNIKI.md.
+
+## codex-b283-s25 · przekazanie
+
+- Zapisano WYNIKI.md, logi i obejrzane plansze przed/po. Zweryfikowano SHA-256 24 plików skopiowanych do głównego katalogu artifacts/codex-b283-s25.
+- Następny krok dla lidera po #12. `git show 3933592ec` i ponowienie próby na kopii wzorców z docelowego checkoutu. Kafle do odświeżenia · brak.
