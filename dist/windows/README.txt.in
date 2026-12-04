@@ -57,8 +57,10 @@ GDY COŚ NIE DZIAŁA
 Uruchom Zbierz-logi.cmd z tego folderu. Skrypt spakuje logi gry i podstawowe dane o komputerze
 (system, procesor, karta graficzna, pamięć) do pliku zip na Pulpicie. Przed wysłaniem możesz go otworzyć
 i sprawdzić zawartość. Nazwa użytkownika Windows w logach jest zastępowana tekstem <user>.
-Zrzuty awarii (*.dmp) NIE są anonimizowane i mogą zawierać nazwę użytkownika Windows; bez nich:
+Zrzuty awarii (*.dmp) mogą zawierać nazwę użytkownika Windows w oryginalnej postaci.
+Aby zebrać logi i tekstowe raporty awarii Unity bez zrzutów i innych załączników binarnych, uruchom
 Zbierz-logi.cmd -NoCrashes
+Sekcja na końcu system.txt pokazuje, jakie pliki pominięto i których źródeł brakuje.
 Logi gry: %USERPROFILE%\AppData\LocalLow\woogitsugames\Kamion\Player.log (i Player-prev.log).
 Raporty awarii: %TMP%\woogitsugames\Kamion\Crashes oraz zrzuty Windows %LOCALAPPDATA%\CrashDumps\Kamion*.dmp
 (Zbierz-logi.cmd dołącza 2 najnowsze, każdy do 1 GB; powstają tylko, gdy w Windows włączone są lokalne zrzuty).

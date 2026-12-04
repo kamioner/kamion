@@ -644,7 +644,7 @@ def extras(plan: Plan, notices: str | None = None, *, package_date: date | None 
         # Review #134 P2-2: crash dumps are binary - the user name in them is not replaced; say so before the tester sends them.
         out["Zbierz-logi.cmd"] = ('@echo off\r\n'
                                   'echo Uwaga: zrzuty awarii (*.dmp) moga zawierac nazwe uzytkownika Windows - nie sa anonimizowane.\r\n'
-                                  'echo Bez zrzutow: Zbierz-logi.cmd -NoCrashes\r\n'
+                                  'echo Logi i tekstowe raporty awarii bez zrzutow: Zbierz-logi.cmd -NoCrashes\r\n'
                                   'powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0collect-logs.ps1" %*\r\n'
                                   'pause\r\n').encode("ascii")
     else:

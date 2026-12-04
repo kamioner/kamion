@@ -381,8 +381,9 @@ Ustawienie **ultra** jest przeznaczone dla mocnej karty graficznej. Jedyny pomia
 **Zbieranie logów:** uruchom `Zbierz-logi.cmd` z folderu gry. Na pulpicie powstaje archiwum ZIP zawierające `Player.log`,
 `Player-prev.log`, `diag\`, 5 najnowszymi zrzutami awarii i `system.txt` (Windows, procesor, RAM, karta graficzna,
 monitory, wolne miejsce, suma kontrolna `Kamion.exe`). Nazwa użytkownika i komputera są zamieniane na `<user>` / `<pc>`. Archiwum pozostaje na komputerze do czasu ręcznego wysłania. Wolniejsza, pełniejsza wersja: `powershell -NoProfile -ExecutionPolicy Bypass -File collect-logs.ps1 -DxDiag`.
-Zrzuty awarii (`*.dmp`) **nie są anonimizowane** (mogą zawierać nazwę użytkownika Windows); bez nich:
-`Zbierz-logi.cmd -NoCrashes`.
+Zrzuty awarii (`*.dmp`) mogą zawierać nazwę użytkownika Windows w oryginalnej postaci. Polecenie
+`Zbierz-logi.cmd -NoCrashes` zbiera logi i tekst z raportów Unity (`.log`, `.txt`, `.json`, `.csv`, `.xml`).
+W `system.txt` kolektor odnotowuje raport bez tekstu, pominięte pliki i niedostępne źródła.
 
 `Zbierz-logi.cmd` dołącza też zrzuty Windows `%LOCALAPPDATA%\CrashDumps\Kamion*.dmp`: 2 najnowsze, każdy do 1 GB
 (większe i starsze tylko wypisuje w `system.txt` — wtedy dołącz plik ręcznie); `-NoCrashes` pomija także je.

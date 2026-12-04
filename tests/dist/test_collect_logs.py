@@ -96,3 +96,5 @@ def test_log_bundle_build_identity(tmp_path, shell, case):
         f"FILE_BUILD logs/Player-prev.log : {expected_previous}",
         "FILE_BUILD logs/diag/summary.json : unknown (no verified link to a Player log)",
     ]
+
+

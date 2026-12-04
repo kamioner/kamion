@@ -859,6 +859,7 @@ def test_zbierz_logi_warns_about_crash_dumps(tmp_path):
     plan = pw.plan_package(make_build(tmp_path))
     cmd = pw.extras(plan)["Zbierz-logi.cmd"].decode("ascii")
     assert "*.dmp" in cmd and "-NoCrashes" in cmd and "%*" in cmd
+    assert "tekstowe raporty awarii bez zrzutow: Zbierz-logi.cmd -NoCrashes" in cmd
 
 
 def test_hidden_offer(tmp_path, assets):
