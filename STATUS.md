@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wzorce bez atM. Na przypiętym KRTG 36 tras przechodzi także po zmianie G01 na 9999 m (exit 0). HANDOVER i raporty nie wykazują wcześniejszego wdrożenia.
 - Następny krok: dotnet run -c Release --project tools/nav-runner/Runner -- --write-golden artifacts/codex-b298-s25/recorded.json (po dodaniu kontraktu i skopiowaniu wzorca).
+
+## codex-b298-s25 · kontrakt stacji
+
+- Generator i wzorce zawierają 165 stacji na 36 trasach. G01 man[0] ma 144,78 m. Wzorzec zachował wszystkie dotychczasowe oczekiwania. CLI i xUnit sprawdzają stacje, a starszy wzorzec otrzymuje komunikat o pominięciu kontroli.
+- Następny krok: dotnet test tools/nav-runner/NavRunner.sln -c Release.

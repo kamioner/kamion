@@ -1,6 +1,7 @@
 // Golden routes (M35): >= 30 start->goal pairs of the region with the expected manoeuvre sequence and length,
 // recorded in Golden/golden_routes.json (each pair justified there; source of truth = the region KRTG graph / OSM,
 // NOT Google). The test plans the pair with the real RoutePlanner and compares.
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
@@ -19,6 +20,7 @@ namespace NavRunner.Tests
             public string region { get; set; }
             public double lengthTolM { get; set; }
             public double turnTolDeg { get; set; }
+            public double? maneuverPositionTolM { get; set; }
             public List<GoldenRoute> routes { get; set; }
         }
         public sealed class GoldenRoute
@@ -37,6 +39,7 @@ namespace NavRunner.Tests
             public string type { get; set; }
             public double turnDeg { get; set; }
             public int exit { get; set; }
+            public double? atM { get; set; }
             public string street { get; set; }
         }
 
@@ -62,6 +65,8 @@ namespace NavRunner.Tests
         public void Golden_MatchesPlanner(GoldenRoute r)
         {
             var doc = Load();
+            double positionToleranceM = Assert.IsType<double>(doc.maneuverPositionTolM);
+            Assert.True(double.IsFinite(positionToleranceM) && positionToleranceM >= 0);
             var g = RouteGraph.Load(doc.region);
             Assert.NotNull(g);
             var planner = new RoutePlanner(g);
@@ -78,6 +83,10 @@ namespace NavRunner.Tests
                 Assert.Equal(m.street, g.Names[p.ManName[k]]);
                 Assert.True(GoldenTurn.Matches(m.turnDeg, p.ManTurn[k], doc.turnTolDeg),
                     $"{r.id} man[{k}]: expected {m.turnDeg:G}°, actual {p.ManTurn[k]:G}°, tolerance {doc.turnTolDeg:G}°");
+                double expectedPositionM = Assert.IsType<double>(m.atM);
+                float actualPositionM = p.S[p.ManPoint[k]];
+                Assert.True(expectedPositionM >= 0 && Math.Abs(actualPositionM - expectedPositionM) <= positionToleranceM,
+                    $"{r.id} man[{k}]: expected {expectedPositionM:G} m, actual {actualPositionM:F2} m, tolerance {positionToleranceM:G} m");
             }
             // route validity: connectivity, oneway, turn restrictions
             for (int i = 0; i < p.DirectedCount; i++)

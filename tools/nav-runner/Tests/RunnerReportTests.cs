@@ -109,6 +109,86 @@ namespace NavRunner.Tests
         }
 
         [Theory]
+        [InlineData(1, 0)]
+        [InlineData(100, 2)]
+        public void PositionOnlyMutationIsChecked(double offsetM, int expectedExitCode)
+        {
+            var doc = Read(golden);
+            var expectedRoute = doc["routes"][0];
+            var expectedManeuver = expectedRoute["maneuvers"][0];
+            double changedStation = (double)expectedManeuver["atM"] + offsetM;
+            expectedManeuver["atM"] = changedStation;
+            string input = Path.Combine(directory, "position.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(input, doc.ToJsonString());
+
+            Assert.Equal(expectedExitCode, Program.Main(new[] { input, "--report", output }));
+
+            bool matches = expectedExitCode == 0;
+            var result = Read(output)["golden"];
+            Assert.Null(result["error"]);
+            Assert.Equal(matches ? 0 : 1, (int)result["mismatches"]);
+            var route = result["routes"][0];
+            Assert.Equal((string)expectedRoute["id"], (string)route["id"]);
+            Assert.True((bool)route["lengthMatches"]);
+            Assert.Equal(matches, (bool)route["maneuversMatch"]);
+            Assert.Equal(changedStation, (double)route["expectedManeuvers"][0]["atM"]);
+            Assert.Equal((double)doc["maneuverPositionTolM"], (double)route["maneuverPositionToleranceM"]);
+            Assert.Empty(route["turnMismatchIndices"].AsArray());
+            var indices = route["positionMismatchIndices"].AsArray();
+            if (matches)
+                Assert.Empty(indices);
+            else
+                Assert.Equal(0, (int)Assert.Single(indices));
+        }
+
+        [Fact]
+        public void LegacyGoldenRunsAndWriterAddsPositionCoverage()
+        {
+            var doc = Read(golden);
+            doc.AsObject().Remove("maneuverPositionTolM");
+            foreach (var route in doc["routes"].AsArray())
+                foreach (var maneuver in route["maneuvers"].AsArray())
+                    maneuver.AsObject().Remove("atM");
+
+            string input = Path.Combine(directory, "legacy.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(input, doc.ToJsonString());
+            Assert.Equal(0, Program.Main(new[] { input, "--report", output }));
+            foreach (var route in Read(output)["golden"]["routes"].AsArray())
+            {
+                Assert.True(route.AsObject().ContainsKey("maneuverPositionToleranceM"));
+                Assert.Null(route["maneuverPositionToleranceM"]);
+            }
+
+            Assert.Equal(0, Program.Main(new[] { "--write-golden", input }));
+            var upgraded = Read(input);
+            Assert.Equal(2.0, (double)upgraded["maneuverPositionTolM"]);
+            foreach (var route in upgraded["routes"].AsArray())
+                foreach (var maneuver in route["maneuvers"].AsArray())
+                    Assert.True((double)maneuver["atM"] >= 0);
+            Assert.Equal(0, Program.Main(new[] { input }));
+        }
+
+        [Theory]
+        [InlineData(false, "G01 man[0]: missing atM")]
+        [InlineData(true, "G01 man[0]: atM requires maneuverPositionTolM")]
+        public void PartialPositionContractFails(bool removeTolerance, string expectedError)
+        {
+            var doc = Read(golden);
+            if (removeTolerance)
+                doc.AsObject().Remove("maneuverPositionTolM");
+            else
+                doc["routes"][0]["maneuvers"][0].AsObject().Remove("atM");
+            string input = Path.Combine(directory, "partial-position.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(input, doc.ToJsonString());
+
+            Assert.Equal(2, Program.Main(new[] { input, "--report", output }));
+            Assert.Contains(expectedError, (string)Read(output)["golden"]["error"]);
+        }
+
+        [Theory]
         [InlineData("", null)]
         [InlineData("{\"lengthTolM\":2}", "'routes' array")]
         [InlineData("{\"lengthTolM\":2,\"routes\":null}", "'routes' array")]

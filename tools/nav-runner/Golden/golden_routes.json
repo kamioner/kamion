@@ -2,6 +2,7 @@
   "region": "bialystok-industrial-c",
   "lengthTolM": 2.0,
   "turnTolDeg": 2.5,
+  "maneuverPositionTolM": 2.0,
   "note": "Golden routes for tools/nav-runner (M35). Source of truth: the region KRTG graph (OSM ODbL), NOT Google. Recorded from the C# RoutePlanner by `dotnet run -c Release --project tools/nav-runner/Runner -- --write-golden` (integration r6); re-record after every graph regeneration and review the diff.",
   "routes": [
     {
@@ -23,24 +24,28 @@
           "type": "SlightLeft",
           "turnDeg": -28.6,
           "exit": 0,
+          "atM": 144.78,
           "street": "Kombatantów"
         },
         {
           "type": "Right",
           "turnDeg": 89.3,
           "exit": 0,
+          "atM": 312.78,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 25.6,
           "exit": 0,
+          "atM": 1170.69,
           "street": ""
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1645.4,
           "street": "Generała Władysława Andersa"
         }
       ]
@@ -64,36 +69,42 @@
           "type": "SlightLeft",
           "turnDeg": -28.6,
           "exit": 0,
+          "atM": 144.78,
           "street": "Kombatantów"
         },
         {
           "type": "Right",
           "turnDeg": 89.3,
           "exit": 0,
+          "atM": 312.78,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 25.6,
           "exit": 0,
+          "atM": 1170.69,
           "street": ""
         },
         {
           "type": "SlightRight",
           "turnDeg": 14.9,
           "exit": 0,
+          "atM": 2202.65,
           "street": "Rondo Pamięci Bieżeństwa 1915 roku"
         },
         {
           "type": "Roundabout",
           "turnDeg": -178.5,
           "exit": 4,
+          "atM": 2479.58,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 3615.54,
           "street": "Generała Władysława Andersa"
         }
       ]
@@ -117,24 +128,28 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 438.47,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Left",
           "turnDeg": -93.1,
           "exit": 0,
+          "atM": 1488.57,
           "street": "Kombatantów"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1590.12,
           "street": "Kombatantów"
         }
       ]
@@ -158,18 +173,21 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": 0,
           "exit": 2,
+          "atM": 438.47,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 562.47,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         }
       ]
@@ -193,18 +211,21 @@
           "type": "SlightRight",
           "turnDeg": 6.3,
           "exit": 0,
+          "atM": 862.62,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Roundabout",
           "turnDeg": 0,
           "exit": 3,
+          "atM": 910.17,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1107.44,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         }
       ]
@@ -228,30 +249,35 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 438.47,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Right",
           "turnDeg": 59.6,
           "exit": 0,
+          "atM": 1002.67,
           "street": "Wileńska"
         },
         {
           "type": "Left",
           "turnDeg": -88.4,
           "exit": 0,
+          "atM": 1140.22,
           "street": "Grodzieńska"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1155.03,
           "street": "Grodzieńska"
         }
       ]
@@ -275,24 +301,28 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 438.47,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Right",
           "turnDeg": 59.6,
           "exit": 0,
+          "atM": 1002.67,
           "street": "Wileńska"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1085.53,
           "street": "Wileńska"
         }
       ]
@@ -316,36 +346,42 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 438.47,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Right",
           "turnDeg": 59.6,
           "exit": 0,
+          "atM": 1002.67,
           "street": "Wileńska"
         },
         {
           "type": "Left",
           "turnDeg": -88.4,
           "exit": 0,
+          "atM": 1140.22,
           "street": "Grodzieńska"
         },
         {
           "type": "Right",
           "turnDeg": 88.9,
           "exit": 0,
+          "atM": 1170.08,
           "street": "Kowieńska"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1181.33,
           "street": "Kowieńska"
         }
       ]
@@ -369,30 +405,35 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 438.47,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Right",
           "turnDeg": 59.6,
           "exit": 0,
+          "atM": 1002.67,
           "street": "Wileńska"
         },
         {
           "type": "Right",
           "turnDeg": 89.1,
           "exit": 0,
+          "atM": 1102.16,
           "street": "Lidzka"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1152.08,
           "street": "Lidzka"
         }
       ]
@@ -416,24 +457,28 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 438.47,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Right",
           "turnDeg": 90.5,
           "exit": 0,
+          "atM": 798.87,
           "street": "Michała Motoszko"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 803.96,
           "street": "Michała Motoszko"
         }
       ]
@@ -457,30 +502,35 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 438.47,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Right",
           "turnDeg": 85.9,
           "exit": 0,
+          "atM": 1261.83,
           "street": "Racławicka"
         },
         {
           "type": "Left",
           "turnDeg": -89.8,
           "exit": 0,
+          "atM": 1284.94,
           "street": "Racławicka"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1302.95,
           "street": "Racławicka"
         }
       ]
@@ -504,24 +554,28 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 438.47,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Right",
           "turnDeg": 82.3,
           "exit": 0,
+          "atM": 869.26,
           "street": "Skidelska"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1148.55,
           "street": "Skidelska"
         }
       ]
@@ -545,36 +599,42 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 438.47,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Right",
           "turnDeg": 59.6,
           "exit": 0,
+          "atM": 1002.67,
           "street": "Wileńska"
         },
         {
           "type": "Left",
           "turnDeg": -88.4,
           "exit": 0,
+          "atM": 1140.22,
           "street": "Grodzieńska"
         },
         {
           "type": "Right",
           "turnDeg": 88.9,
           "exit": 0,
+          "atM": 1170.08,
           "street": "Kowieńska"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1262.81,
           "street": "Wołkowyska"
         }
       ]
@@ -598,30 +658,35 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 438.47,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Left",
           "turnDeg": -93.1,
           "exit": 0,
+          "atM": 1488.57,
           "street": "Kombatantów"
         },
         {
           "type": "Left",
           "turnDeg": -53,
           "exit": 0,
+          "atM": 1668.46,
           "street": "Władysława Bełzy"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1748.33,
           "street": "Władysława Bełzy"
         }
       ]
@@ -645,24 +710,28 @@
           "type": "SlightRight",
           "turnDeg": 25.6,
           "exit": 0,
+          "atM": 862.84,
           "street": ""
         },
         {
           "type": "SlightRight",
           "turnDeg": 14.9,
           "exit": 0,
+          "atM": 1894.8,
           "street": "Rondo Pamięci Bieżeństwa 1915 roku"
         },
         {
           "type": "Roundabout",
           "turnDeg": -178.5,
           "exit": 4,
+          "atM": 2171.72,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 3185.37,
           "street": "Generała Władysława Andersa"
         }
       ]
@@ -686,12 +755,14 @@
           "type": "UTurn",
           "turnDeg": -264.8,
           "exit": 0,
+          "atM": 102.1,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 127.69,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         }
       ]
@@ -715,30 +786,35 @@
           "type": "Left",
           "turnDeg": -88.1,
           "exit": 0,
+          "atM": 76.55,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 25.6,
           "exit": 0,
+          "atM": 943.93,
           "street": ""
         },
         {
           "type": "SlightRight",
           "turnDeg": 14.9,
           "exit": 0,
+          "atM": 1975.89,
           "street": "Rondo Pamięci Bieżeństwa 1915 roku"
         },
         {
           "type": "Roundabout",
           "turnDeg": -178.5,
           "exit": 4,
+          "atM": 2252.81,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 3266.47,
           "street": "Generała Władysława Andersa"
         }
       ]
@@ -762,12 +838,14 @@
           "type": "Roundabout",
           "turnDeg": -89.9,
           "exit": 3,
+          "atM": 83.27,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1075.77,
           "street": "Generała Władysława Andersa"
         }
       ]
@@ -791,18 +869,21 @@
           "type": "Right",
           "turnDeg": 112.7,
           "exit": 0,
+          "atM": 79.11,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Left",
           "turnDeg": -93.1,
           "exit": 0,
+          "atM": 554.88,
           "street": "Kombatantów"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 656.43,
           "street": "Kombatantów"
         }
       ]
@@ -826,12 +907,14 @@
           "type": "Left",
           "turnDeg": -93.1,
           "exit": 0,
+          "atM": 486.66,
           "street": "Kombatantów"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 588.21,
           "street": "Kombatantów"
         }
       ]
@@ -855,42 +938,49 @@
           "type": "Left",
           "turnDeg": -85.3,
           "exit": 0,
+          "atM": 49.5,
           "street": "Wileńska"
         },
         {
           "type": "Left",
           "turnDeg": -62.8,
           "exit": 0,
+          "atM": 225.64,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 25.6,
           "exit": 0,
+          "atM": 613.2,
           "street": ""
         },
         {
           "type": "SlightRight",
           "turnDeg": 14.9,
           "exit": 0,
+          "atM": 1645.16,
           "street": "Rondo Pamięci Bieżeństwa 1915 roku"
         },
         {
           "type": "Roundabout",
           "turnDeg": -178.5,
           "exit": 4,
+          "atM": 1922.09,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 3088.44,
           "street": ""
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 3130.14,
           "street": ""
         }
       ]
@@ -914,30 +1004,35 @@
           "type": "Left",
           "turnDeg": -67.2,
           "exit": 0,
+          "atM": 312.62,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 25.6,
           "exit": 0,
+          "atM": 1075.1,
           "street": ""
         },
         {
           "type": "SlightRight",
           "turnDeg": 14.9,
           "exit": 0,
+          "atM": 2107.06,
           "street": "Rondo Pamięci Bieżeństwa 1915 roku"
         },
         {
           "type": "Roundabout",
           "turnDeg": -178.5,
           "exit": 4,
+          "atM": 2383.98,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 3397.63,
           "street": "Generała Władysława Andersa"
         }
       ]
@@ -961,18 +1056,21 @@
           "type": "Right",
           "turnDeg": 53,
           "exit": 0,
+          "atM": 80.11,
           "street": "Kombatantów"
         },
         {
           "type": "UTurn",
           "turnDeg": -264.8,
           "exit": 0,
+          "atM": 260.3,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 285.9,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         }
       ]
@@ -996,30 +1094,35 @@
           "type": "Left",
           "turnDeg": -89.1,
           "exit": 0,
+          "atM": 50.27,
           "street": "Wileńska"
         },
         {
           "type": "Left",
           "turnDeg": -62.8,
           "exit": 0,
+          "atM": 158.99,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 6.3,
           "exit": 0,
+          "atM": 546.33,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Roundabout",
           "turnDeg": 0,
           "exit": 3,
+          "atM": 593.89,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 791.16,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         }
       ]
@@ -1043,60 +1146,70 @@
           "type": "Left",
           "turnDeg": -88.9,
           "exit": 0,
+          "atM": 11.49,
           "street": "Grodzieńska"
         },
         {
           "type": "Right",
           "turnDeg": 88.4,
           "exit": 0,
+          "atM": 41.11,
           "street": "Wileńska"
         },
         {
           "type": "Left",
           "turnDeg": -62.8,
           "exit": 0,
+          "atM": 188.24,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 25.6,
           "exit": 0,
+          "atM": 575.8,
           "street": ""
         },
         {
           "type": "SlightRight",
           "turnDeg": 14.9,
           "exit": 0,
+          "atM": 1607.76,
           "street": "Rondo Pamięci Bieżeństwa 1915 roku"
         },
         {
           "type": "Roundabout",
           "turnDeg": -92.8,
           "exit": 3,
+          "atM": 1884.69,
           "street": ""
         },
         {
           "type": "Right",
           "turnDeg": 92.3,
           "exit": 0,
+          "atM": 1994.4,
           "street": ""
         },
         {
           "type": "Right",
           "turnDeg": 96.2,
           "exit": 0,
+          "atM": 2478.6,
           "street": "Stefana Batorego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 0.4,
           "exit": 0,
+          "atM": 2716.63,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 3000.18,
           "street": "Generała Władysława Andersa"
         }
       ]
@@ -1120,48 +1233,56 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 152.7,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -179.1,
           "exit": 3,
+          "atM": 438.47,
           "street": ""
         },
         {
           "type": "SlightRight",
           "turnDeg": 14.9,
           "exit": 0,
+          "atM": 1610.6,
           "street": "Rondo Pamięci Bieżeństwa 1915 roku"
         },
         {
           "type": "Roundabout",
           "turnDeg": -92.8,
           "exit": 3,
+          "atM": 1887.52,
           "street": ""
         },
         {
           "type": "Right",
           "turnDeg": 92.3,
           "exit": 0,
+          "atM": 1997.23,
           "street": ""
         },
         {
           "type": "Right",
           "turnDeg": 96.2,
           "exit": 0,
+          "atM": 2481.44,
           "street": "Stefana Batorego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 0.4,
           "exit": 0,
+          "atM": 2719.46,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 3003.02,
           "street": "Generała Władysława Andersa"
         }
       ]
@@ -1185,48 +1306,56 @@
           "type": "Right",
           "turnDeg": 89.3,
           "exit": 0,
+          "atM": 89.9,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 25.6,
           "exit": 0,
+          "atM": 947.82,
           "street": ""
         },
         {
           "type": "SlightRight",
           "turnDeg": 14.9,
           "exit": 0,
+          "atM": 1979.78,
           "street": "Rondo Pamięci Bieżeństwa 1915 roku"
         },
         {
           "type": "Roundabout",
           "turnDeg": -92.8,
           "exit": 3,
+          "atM": 2256.7,
           "street": ""
         },
         {
           "type": "Right",
           "turnDeg": 92.3,
           "exit": 0,
+          "atM": 2366.41,
           "street": ""
         },
         {
           "type": "Right",
           "turnDeg": 96.2,
           "exit": 0,
+          "atM": 2850.61,
           "street": "Stefana Batorego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 0.4,
           "exit": 0,
+          "atM": 3088.64,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 3372.2,
           "street": "Generała Władysława Andersa"
         }
       ]
@@ -1250,24 +1379,28 @@
           "type": "Left",
           "turnDeg": -89,
           "exit": 0,
+          "atM": 50.88,
           "street": "Wileńska"
         },
         {
           "type": "Right",
           "turnDeg": 112.7,
           "exit": 0,
+          "atM": 180.05,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Left",
           "turnDeg": -93.1,
           "exit": 0,
+          "atM": 655.81,
           "street": "Kombatantów"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 757.36,
           "street": "Kombatantów"
         }
       ]
@@ -1291,30 +1424,35 @@
           "type": "Right",
           "turnDeg": 89.8,
           "exit": 0,
+          "atM": 88.17,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Left",
           "turnDeg": -67.2,
           "exit": 0,
+          "atM": 214.98,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 6.3,
           "exit": 0,
+          "atM": 977.23,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Roundabout",
           "turnDeg": 0,
           "exit": 3,
+          "atM": 1024.79,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1222.05,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         }
       ]
@@ -1338,24 +1476,28 @@
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 802.83,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 1088.6,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Right",
           "turnDeg": 90.5,
           "exit": 0,
+          "atM": 1449,
           "street": "Michała Motoszko"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1454.09,
           "street": "Michała Motoszko"
         }
       ]
@@ -1379,24 +1521,28 @@
           "type": "UTurn",
           "turnDeg": -172.6,
           "exit": 0,
+          "atM": 59.07,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Roundabout",
           "turnDeg": -28.2,
           "exit": 1,
+          "atM": 143.53,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Left",
           "turnDeg": -93.1,
           "exit": 0,
+          "atM": 1154.89,
           "street": "Kombatantów"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 1256.44,
           "street": "Kombatantów"
         }
       ]
@@ -1420,18 +1566,21 @@
           "type": "Right",
           "turnDeg": 89.3,
           "exit": 0,
+          "atM": 139.16,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Left",
           "turnDeg": -117.3,
           "exit": 0,
+          "atM": 619.97,
           "street": "Wileńska"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 715.91,
           "street": "Wileńska"
         }
       ]
@@ -1455,42 +1604,49 @@
           "type": "SlightRight",
           "turnDeg": 14.9,
           "exit": 0,
+          "atM": 986.38,
           "street": "Rondo Pamięci Bieżeństwa 1915 roku"
         },
         {
           "type": "Roundabout",
           "turnDeg": -178.5,
           "exit": 4,
+          "atM": 1263.3,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "SlightRight",
           "turnDeg": 8.4,
           "exit": 0,
+          "atM": 2429.66,
           "street": "Rondo Krzysztofa Jakuba Putry Wicemarszałka Sejmu RP"
         },
         {
           "type": "Roundabout",
           "turnDeg": -137.7,
           "exit": 2,
+          "atM": 2715.43,
           "street": "Aleja Tysiąclecia Państwa Polskiego"
         },
         {
           "type": "Right",
           "turnDeg": 85.9,
           "exit": 0,
+          "atM": 3538.79,
           "street": "Racławicka"
         },
         {
           "type": "Left",
           "turnDeg": -89.8,
           "exit": 0,
+          "atM": 3561.9,
           "street": "Racławicka"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 3579.91,
           "street": "Racławicka"
         }
       ]
@@ -1514,12 +1670,14 @@
           "type": "Right",
           "turnDeg": 88.4,
           "exit": 0,
+          "atM": 14.81,
           "street": "Wileńska"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 69.49,
           "street": "Wileńska"
         }
       ]
@@ -1543,12 +1701,14 @@
           "type": "Right",
           "turnDeg": 85.3,
           "exit": 0,
+          "atM": 84.06,
           "street": "Skidelska"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 133.19,
           "street": "Skidelska"
         }
       ]
@@ -1572,36 +1732,42 @@
           "type": "SlightRight",
           "turnDeg": 14.9,
           "exit": 0,
+          "atM": 1048.13,
           "street": "Rondo Pamięci Bieżeństwa 1915 roku"
         },
         {
           "type": "Roundabout",
           "turnDeg": -92.8,
           "exit": 3,
+          "atM": 1325.05,
           "street": ""
         },
         {
           "type": "Right",
           "turnDeg": 92.3,
           "exit": 0,
+          "atM": 1434.76,
           "street": ""
         },
         {
           "type": "Right",
           "turnDeg": 96.2,
           "exit": 0,
+          "atM": 1918.97,
           "street": "Stefana Batorego"
         },
         {
           "type": "SlightRight",
           "turnDeg": 0.4,
           "exit": 0,
+          "atM": 2157,
           "street": "Generała Władysława Andersa"
         },
         {
           "type": "Arrive",
           "turnDeg": 0,
           "exit": 0,
+          "atM": 2440.55,
           "street": "Generała Władysława Andersa"
         }
       ]
