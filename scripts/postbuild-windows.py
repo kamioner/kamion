@@ -65,12 +65,12 @@ CORRIDOR_TEXT = '@echo off\r\nstart "" "%~dp0Kamion.exe" -scene knyszyn -stream 
 EXCLUDED_DIR_GLOBS = ("*_DoNotShip", "*_ButDontShipItWithYourGame")
 EXCLUDED_FILE_GLOBS = ("*.pdb",)
 REGION_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")   # catalog ids; anything else never reaches a .cmd line
-SCENES_RE = re.compile(r"\[BUILD\] Windows x64 .*? scenes=\[(?P<scenes>[^\]]*)\]")
-REGION_SCENE_RE = re.compile(r"^Assets/_Generated/World/(?P<id>[^/]+)/(?P<scene>WorldC|World_[^/]+)\.unity$")
+SCENES_RE = re.compile(r"\[BUILD\] Windows x64 .*? scenes=\[(?P<scenes>[^\]\r\n]*)\]")
+WORLD_ROOT = "Assets/_Generated/World/"  # RegionScenes.GeneratedRoot
+REGION_SCENE_RE = re.compile(rf"{re.escape(WORLD_ROOT)}(?P<id>[^/]+)/[^/]+\.unity")
 # The corridor streams the neighbour's tile scene (World_<id>_Tile, ADR 0235; WorldStreamer keeps a seam closed when the
 # tile scene is not in the build), so with a build log the corridor launcher also needs these Low tile scenes.
 CORRIDOR_TILES = ("knyszyn-s",)
-TILE_SCENE_RE = re.compile(r"^Assets/_Generated/World/(?P<id>[^/]+)/(?P<scene>WorldC_Tile|World_[^/]+_Tile)\.unity$")
 # Direct3D 11 is the default Windows API since ADR 0291 (owner decision 18.11.2026, GTX 1070 A/B in artifacts/d3d-ab/:
 # D3D11 171-190 fps uncapped vs D3D12 153-157, less memory, 0 exit crashes on both). Direct3D 12 stays in the build as the
 # second API; these launchers start it with Unity's -force-d3d12 (an engine argument, not a -screen-* one: the screen mode
@@ -183,6 +183,18 @@ def write_build_id(build_dir: Path, entries: list[tuple[str, str, int]], git_sha
 
 # ---------------------------------------------------------------- regions / launchers
 
+def scene_name(region: str, high: bool = False) -> str:
+    """RegionScenes.SceneNameFor."""
+    name = "WorldC" if region == "bialystok-industrial-c" else f"World_{region}"
+    return name + "_High" if high else name
+
+
+def scene_path(region: str, high: bool = False, tile: bool = False) -> str:
+    """RegionScenes.ScenePathFor / TileScenePathFor (project-relative)."""
+    suffix = "_Tile" if tile else ""
+    return f"{WORLD_ROOT}{region}/{scene_name(region, high)}{suffix}.unity"
+
+
 def scenes_from_log(log_text: str) -> list[str]:
     found = SCENES_RE.findall(log_text)
     if not found:
@@ -196,16 +208,18 @@ def regions_from_log(log_text: str) -> list[str]:
 
 def regions_from_scenes(scenes: list[str]) -> list[str]:
     """Region ids whose Low scene is in the build, in build order."""
+    return _low_regions_from_scenes(scenes, tile=False)
+
+
+def _low_regions_from_scenes(scenes: list[str], *, tile: bool) -> list[str]:
     ids: list[str] = []
     for scene in scenes:
-        m = REGION_SCENE_RE.match(scene)
-        if not m:
+        match = REGION_SCENE_RE.fullmatch(scene)
+        if not match:
             continue
-        rid, name = m.group("id"), m.group("scene")
-        if name.endswith("_High") or (name != "WorldC" and name != f"World_{rid}"):
-            continue
-        if rid not in ids:
-            ids.append(rid)
+        region = match.group("id")
+        if scene == scene_path(region, tile=tile) and region not in ids:
+            ids.append(region)
     return ids
 
 
@@ -215,15 +229,7 @@ def tile_regions_from_log(log_text: str) -> list[str]:
 
 def tile_regions_from_scenes(scenes: list[str]) -> list[str]:
     """Region ids whose Low streamed tile scene (World_<id>_Tile / WorldC_Tile, ADR 0235) is in the build."""
-    ids: list[str] = []
-    for scene in scenes:
-        m = TILE_SCENE_RE.match(scene)
-        if not m:
-            continue
-        rid, name = m.group("id"), m.group("scene")
-        if name in ("WorldC_Tile", f"World_{rid}_Tile") and rid not in ids:
-            ids.append(rid)
-    return ids
+    return _low_regions_from_scenes(scenes, tile=True)
 
 
 def launcher_text(extra_args: str = "", windowed: bool = False) -> str:
@@ -281,8 +287,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     try:
         b = a.build_dir.resolve()
-        entries = data_manifest(b)
         if a.check:
+            entries = data_manifest(b)
             doc = read_build_id(b)
             if doc is None:
                 raise PostBuildError(f"{BUILD_ID} missing in {b}")
@@ -296,10 +302,18 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"ok": ok, "contentHash": now["contentHash"], "recorded": doc["contentHash"],
                               "gitSha": doc.get("gitSha"), "mismatches": mismatches}))
             return 0 if ok else 1
-        doc = write_build_id(b, entries, a.git_sha)
-        scenes = scenes_from_log(a.log.read_text(encoding="utf-8", errors="replace")) if a.log else []
+        scenes = []
+        if a.log is not None:
+            log_text = a.log.read_text(encoding="utf-8", errors="replace")
+            try:
+                scenes = scenes_from_log(log_text)
+            except PostBuildError as e:
+                raise PostBuildError(f"{a.log}: {e}") from e
+            if not scenes:
+                raise PostBuildError(f"{a.log}: empty scene list in the build log")
         regions = regions_from_scenes(scenes)
         tiles = tile_regions_from_scenes(scenes)
+        doc = write_build_id(b, data_manifest(b), a.git_sha)
         written, skipped = write_launchers(b, regions, tiles)
         if all(r in regions for r in CORRIDOR_NEEDS) and CORRIDOR_LAUNCHER not in written:
             print(f"WARNING: {CORRIDOR_LAUNCHER} not written - tile scene of {', '.join(CORRIDOR_TILES)} not in the build "

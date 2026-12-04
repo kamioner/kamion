@@ -2,6 +2,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import runpy
 import struct
 from pathlib import Path
@@ -14,6 +15,8 @@ EXPORTER = REPO / "scripts/export-odbl-derivative.py"
 EXPORT = runpy.run_path(str(EXPORTER))["export"]
 NAV = Path("_Project/UI/Resources/CabDisplay/Nav")
 STREAM = Path("_Project/World/Runtime/Streaming/Resources/WorldStreaming")
+TILE_GRAPH = STREAM / "tile_graph.json"
+ROUTE_LINKS = STREAM / "route_links.json"
 MAP_PATH = NAV / "tile.bytes"
 GRAPH_PATH = NAV / "tile_route.bytes"
 
@@ -51,13 +54,13 @@ def assets(tmp_path):
         MAP_PATH: knav(2, 1, 3, 2),
         GRAPH_PATH: krtg(2),
     }
-    for path, schema in {
-        Path("_Project/Gameplay/Resources/Regions/region_catalog.json"): "region-catalog",
-        STREAM / "route_links.json": "route-links",
-        STREAM / "tile_graph.json": "tile-graph",
-        Path("_Project/Gameplay/Resources/Nav/nav_trips.json"): "nav-trips",
-    }.items():
-        inputs[path] = json.dumps({"schema": f"truck-sim-pl/{schema}/1"}).encode("utf-8")
+    for path in (
+        Path("_Project/Gameplay/Resources/Regions/region_catalog.json"),
+        ROUTE_LINKS,
+        TILE_GRAPH,
+        Path("_Project/Gameplay/Resources/Nav/nav_trips.json"),
+    ):
+        inputs[path] = (REPO / "game/Assets" / path).read_bytes()
     for path, data in inputs.items():
         source = root / path
         source.parent.mkdir(parents=True, exist_ok=True)
@@ -210,3 +213,64 @@ def test_invalid_input_preserves_existing_archive(assets, tmp_path, path, conten
     with pytest.raises(ValueError, match=error):
         EXPORT(root, output)
     assert output.read_bytes() == previous
+
+
+@pytest.mark.parametrize(("path", "keys", "value"), [
+    (TILE_GRAPH, ("tiles",), []),
+    (TILE_GRAPH, ("tiles",), {}),
+    (TILE_GRAPH, ("tiles", 0, "anchorX"), True),
+    (TILE_GRAPH, ("tiles", 0, "neighbors"), {}),
+    (TILE_GRAPH, ("portals", 0, "to"), "unknown-region"),
+    (TILE_GRAPH, ("corridors", 0, "tiles", 0), "unknown-region"),
+    (ROUTE_LINKS, ("links",), {}),
+    (ROUTE_LINKS, ("links", 0, "tile"), "unknown-region"),
+    (ROUTE_LINKS, ("links", 0, "n"), []),
+])
+def test_export_rejects_malformed_streaming_data(assets, tmp_path, path, keys, value):
+    root, inputs = assets
+    document = json.loads(inputs[path])
+    record = document
+    field = ""
+    for key in keys[:-1]:
+        record = record[key]
+        field += f"[{key}]" if isinstance(key, int) else f".{key}"
+    key = keys[-1]
+    record[key] = value
+    field += f"[{key}]" if isinstance(key, int) else f".{key}"
+    (root / path).write_text(json.dumps(document), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=re.escape(f"{path.name}: {field.lstrip('.')}")):
+        EXPORT(root, tmp_path / "nav.zip")
+
+
+@pytest.mark.parametrize(("path", "field"), [(TILE_GRAPH, "tiles"), (ROUTE_LINKS, "links")])
+def test_export_rejects_schema_only_streaming_data(assets, tmp_path, path, field):
+    root, inputs = assets
+    output = tmp_path / "nav.zip"
+    EXPORT(root, output)
+    previous = output.read_bytes()
+    schema = json.loads(inputs[path])["schema"]
+    (root / path).write_text(json.dumps({"schema": schema}), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=re.escape(f"{path.name}: {field}")):
+        EXPORT(root, output)
+    assert output.read_bytes() == previous
+
+
+def test_export_accepts_empty_streaming_connections(assets, tmp_path):
+    root, inputs = assets
+    graph = json.loads(inputs[TILE_GRAPH])
+    tile = next(tile for tile in graph["tiles"] if tile["id"] == "knyszyn")
+    tile["neighbors"] = []
+    graph.update(tiles=[tile], portals=[], corridors=[])
+    links = json.loads(inputs[ROUTE_LINKS])
+    links.update(links=[], corridors=[])
+    inputs = {TILE_GRAPH: json.dumps(graph).encode(), ROUTE_LINKS: json.dumps(links).encode()}
+    for path, data in inputs.items():
+        (root / path).write_bytes(data)
+    output = tmp_path / "nav.zip"
+
+    EXPORT(root, output)
+    with ZipFile(output) as archive:
+        for path, data in inputs.items():
+            assert archive.read(f"Assets/{path.as_posix()}") == data

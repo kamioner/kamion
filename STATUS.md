@@ -2271,3 +2271,25 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. G3 14/14 na zweryfikowanym eksporcie, −0,45 m środkiem pasa i +0,50 m szerokim torem. Narzędzia 400/400, końcowe PC 127/127, GIS 77/77. Raport i obejrzane PNG skopiowano do wspólnego katalogu dowodów.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline ac4bb7c1b..codex-mainp2-fix-s25
+
+### codex-dist-merge-s25 — rozpoznanie
+- Stan przed integracją `8c49522bb`. Żadna z pięciu gałęzi nie jest przodkiem HEAD. Raporty źródłowe potwierdzają oddzielne odbiory offline.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/scripts tools/pcperf/tests
+
+- B-314: odbiór #12 wymaga Boot i DrivingLab obok ścisłej listy regionów. Baza przed scaleniem: 421/421.
+- Następny krok: git merge --no-ff --no-commit codex-b316-s25
+
+- B-316: licznik ścieżek i diagnostyka duplikatów działają wspólnie z kontrolą brakujących i nadmiarowych scen.
+- Następny krok: git merge --no-ff --no-commit codex-b318-s25
+
+- B-318: postbuild odrzuca zły log przed haszowaniem i zapisem. Zachowane testy liczników `--check`. Dodano przypadek listy uciętej przed kolejnym wierszem.
+- Następny krok: git merge --no-ff --no-commit codex-b320-s25
+
+- B-320: walidator i postbuild współdzielą parser scen i kanoniczne ścieżki Low. Zachowane funkcje zasilające pakowacz.
+- Następny krok: git merge --no-ff --no-commit codex-b323-s25
+
+- B-323: walidacja grafu i powiązań tras działa obok kontroli zgodności rosteru KNAV/KRTG. Zintegrowano pięć gałęzi z zachowaniem własnego STATUS.md.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/scripts tools/pcperf/tests
+
+- Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
+- Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25

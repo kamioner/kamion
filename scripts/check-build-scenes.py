@@ -26,7 +26,8 @@ Checks (exit 1 when one fails):
   - catalog coverage: every Data/Regions/<id> with route_start.json is in the catalog (failure); a catalog region
     outside d67-full is only a WARNING (no owner rule says d67-full = every region; e.g. dk19-tiles-s23 adds regions
     outside it);
-  - --log: every expected scene that exists on disk is in the "[BUILD] Windows x64 ... scenes=[...]" line.
+  - --log: every composed region scene is in the last "[BUILD] Windows x64 ... scenes=[...]" line, and every
+    path in that line occurs only once. Callers may require paths regardless of their presence on disk.
 Standard library only.
 """
 from __future__ import annotations
@@ -35,6 +36,7 @@ import argparse
 import importlib.util
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -51,19 +53,10 @@ def _load(name: str, file: str):
     return mod
 
 
-pw = _load("package_windows_cbs", "package-windows.py")   # resolve_regions, WORLD_ROOT, BUILD_LOG_SCENES_RE
+pw = _load("package_windows_cbs", "package-windows.py")   # resolve_regions
 pb = pw.postbuild
-
-
-def scene_name(region: str, high: bool = False) -> str:
-    """RegionScenes.SceneNameFor."""
-    b = "WorldC" if region == "bialystok-industrial-c" else "World_" + region
-    return b + "_High" if high else b
-
-
-def scene_path(region: str, high: bool = False, tile: bool = False) -> str:
-    """RegionScenes.ScenePathFor / TileScenePathFor (project-relative)."""
-    return f"{pw.WORLD_ROOT}{region}/{scene_name(region, high)}{'_Tile' if tile else ''}.unity"
+scene_name = pb.scene_name
+scene_path = pb.scene_path
 
 
 def region_rows(regions: list[str], exists) -> list[dict]:
@@ -114,14 +107,15 @@ def coverage_warnings(cat: dict, spec_regions: list[str], spec: str) -> list[str
 
 
 def log_scenes(log_text: str) -> list[str]:
-    hits = pw.BUILD_LOG_SCENES_RE.findall(log_text)
-    if not hits:
-        raise ValueError("no '[BUILD] Windows x64 ... scenes=[...]' line in the log")
-    return [x.strip() for x in hits[-1].split(",") if x.strip()]
+    try:
+        return pb.scenes_from_log(log_text)
+    except pb.PostBuildError as exc:
+        raise ValueError(str(exc)) from exc
 
 
 def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_tiles: bool, require_high: bool,
-          with_high: bool = True, log_text: str | None = None, *, strict_region_log: bool = False) -> dict:
+          with_high: bool = True, log_text: str | None = None, *, strict_region_log: bool = False,
+          required_log_scenes: tuple[str, ...] = ()) -> dict:
     """With strict_region_log (#12), require all four scene paths per region in the log regardless of disk state."""
     cat = json.loads(catalog.read_text(encoding="utf-8-sig"))
     errors: list[str] = []
@@ -148,16 +142,19 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
               "counts": {k: sum(1 for r in rows if r[k]["exists"]) for k, _, _ in SCENE_VARIANTS}}
     if log_text is not None:
         built = log_scenes(log_text)
-        built_paths = set(built)
+        path_counts = Counter(built)
+        duplicates = {path: count for path, count in path_counts.items() if count > 1}
         expected_in_log = expected
         if strict_region_log:
             expected_in_log = [r[k]["path"] for r in rows for k, _, _ in SCENE_VARIANTS]
-        missing_in_log = [s for s in expected_in_log if s not in built_paths]
-        result["log"] = {"scenes": len(built), "missingInLog": missing_in_log,
-                         "regionsInLog": pb.regions_from_log(log_text), "tileRegionsInLog": pb.tile_regions_from_log(log_text)}
+        missing_in_log = [s for s in (*required_log_scenes, *expected_in_log) if s not in path_counts]
+        result["log"] = {"scenes": len(built), "uniqueScenes": len(path_counts),
+                         "duplicateScenes": duplicates, "missingInLog": missing_in_log,
+                         "regionsInLog": pb.regions_from_scenes(built), "tileRegionsInLog": pb.tile_regions_from_scenes(built)}
         failures += [f"log: expected scene not in the build: {s}" for s in missing_in_log]
+        failures += [f"log: duplicate scene path ({count} entries): {path}" for path, count in duplicates.items()]
         if strict_region_log:
-            built_regions = {s for s in built_paths if s.startswith(pw.WORLD_ROOT)}
+            built_regions = {s for s in path_counts if s.startswith(pb.WORLD_ROOT)}
             unexpected = sorted(built_regions.difference(expected_in_log))
             result["log"]["unexpectedInLog"] = unexpected
             failures += [f"log: unexpected region scene in the build: {s}" for s in unexpected]
@@ -196,8 +193,10 @@ def main(argv: list[str] | None = None) -> int:
             flags = " ".join(f"{k}={'ok' if r[k]['exists'] else '--'}" for k in ("low", "lowTile", "high", "highTile"))
             print(f"  {r['region']:<24} {flags}")
         if "log" in res:
-            print(f"log: {res['log']['scenes']} scenes, regions {len(res['log']['regionsInLog'])}, "
-                  f"tile regions {len(res['log']['tileRegionsInLog'])}, missing in log {len(res['log']['missingInLog'])}")
+            log = res["log"]
+            print(f"log: {log['scenes']} scene entries, {log['uniqueScenes']} unique paths, "
+                  f"regions {len(log['regionsInLog'])}, tile regions {len(log['tileRegionsInLog'])}, "
+                  f"missing in log {len(log['missingInLog'])}")
         for w in res["warnings"]:
             print("WARNING " + w)
         for f in res["failures"]:

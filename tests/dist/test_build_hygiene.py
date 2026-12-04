@@ -29,11 +29,13 @@ pw = cbs.pw          # package-windows.py (same module instance as check-build-s
 pb = pw.postbuild    # postbuild-windows.py
 SHA = "e28533ca31"
 W = "Assets/_Generated/World/"
+BOOT = "Assets/_Project/Core/Scenes/Boot.unity"
+DRIVING_LAB = "Assets/_Project/World/Scenes/DrivingLab.unity"
 
 
-def log_line(scenes: list[str]) -> str:
+def log_line(scenes: list[str], base_scenes: tuple[str, ...] = (BOOT,)) -> str:
     return ("[BUILD] Windows x64 \u2192 C:/k/Kamion.exe (development=False, worldHigh=True) scenes=["
-            + ", ".join(["Assets/_Project/Core/Scenes/Boot.unity"] + scenes) + "]\n")
+            + ", ".join((*base_scenes, *scenes)) + "]\n")
 
 
 def region_scenes(rid: str, tile: bool) -> list[str]:
@@ -69,6 +71,36 @@ def test_tile_regions_from_log():
     assert pb.tile_regions_from_log(log_line([f"{W}bialystok-industrial-c/WorldC_Tile.unity"])) == ["bialystok-industrial-c"]
     with pytest.raises(pb.PostBuildError):
         pb.tile_regions_from_log("BUILD_RESULT: Succeeded")
+
+
+@pytest.mark.parametrize(("scenes", "expected"), [
+    pytest.param([
+        f"{W}bialystok-industrial-c/WorldC.unity",
+        f"{W}bialystok-industrial-c/WorldC_Tile.unity",
+    ], ["bialystok-industrial-c"], id="canonical-world-c"),
+    pytest.param([
+        f"{W}other/WorldC.unity",
+        f"{W}other/WorldC_Tile.unity",
+    ], [], id="world-c-in-other-region"),
+    pytest.param([
+        f"{W}bialystok-industrial-c/World_bialystok-industrial-c.unity",
+        f"{W}bialystok-industrial-c/World_bialystok-industrial-c_Tile.unity",
+    ], [], id="generic-names-in-region-c"),
+    pytest.param(region_scenes("other", True), ["other"], id="canonical-generic-region"),
+    pytest.param([
+        cbs.scene_path("bialystok-industrial-c", high=True),
+        cbs.scene_path("bialystok-industrial-c", high=True, tile=True),
+        cbs.scene_path("other", high=True),
+        cbs.scene_path("other", high=True, tile=True),
+    ], [], id="high-only"),
+])
+def test_postbuild_cli_uses_canonical_scene_rosters(tmp_path, capsys, scenes, expected):
+    b = make_build(tmp_path, log_line(scenes))
+    assert pb.main([str(b), "--log", str(tmp_path / "build-win.log")]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert (result["regionIds"], result["tileRegionIds"]) == (expected, expected)
+    files = sorted(p.name for p in b.glob("Kamion-*.cmd"))
+    assert files == sorted([pb.WINDOW_LAUNCHER, pb.D3D12_LAUNCHER, *(pb.launcher_name(r) for r in expected)])
 
 
 def test_corridor_needs_the_neighbour_tile_scene(tmp_path):
@@ -259,7 +291,80 @@ def test_scene_check_cli_exit_codes(tmp_path, capsys):
     capsys.readouterr()
 
 
+@pytest.mark.parametrize("repeated_scene", [None, "region", "base"])
+def test_build12_scene_log(tmp_path, monkeypatch, capsys, repeated_scene):
+    monkeypatch.syspath_prepend(str(REPO / "scripts"))
+    build12 = load("build12_scope_t", "build12-scope.py")
+    monkeypatch.setattr(build12, "ROOT", tmp_path)
+    regions = ["a-1", "b-2"]
+    catalog = fake_catalog(tmp_path, regions, regions)
+    monkeypatch.setattr(build12.cbs.pw, "REGION_CATALOG", catalog)
+    first_queue = tmp_path / "artifacts/regen-wave-18-s25/queue-full.csv"
+    second_queue = tmp_path / "Data/Plans/d67-etap1/queue.csv"
+    for queue, region in zip((first_queue, second_queue), regions):
+        queue.parent.mkdir(parents=True)
+        queue.write_text(f"tile\n{region}\n", encoding="utf-8")
+    (tmp_path / "Data/build_regions.d67-etap1.json").write_text(
+        json.dumps({"regions": ["d67-full"]}), encoding="utf-8"
+    )
+    project = fake_project(tmp_path / "game", region_scenes("a-1", True) + region_scenes("b-2", True))
+    regions_dir = fake_regions_dir(tmp_path / "Data", regions)
+    boot = "Assets/_Project/Core/Scenes/Boot.unity"
+    scenes = ["Assets/_Project/World/Scenes/DrivingLab.unity"] + region_scenes("a-1", True) + region_scenes("b-2", True)
+    repeated_path = {"region": scenes[1], "base": boot}.get(repeated_scene)
+    added = [repeated_path] if repeated_path else []
+    log = tmp_path / "build-win.log"
+    log.write_text(log_line([boot]) + log_line(scenes + added), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--stage", "1", "--mode", "scenes", "--log", str(log)])
+    expected_exit = 1 if repeated_path else 0
+    assert build12.main() == expected_exit
+    scope_output = capsys.readouterr()
+    if repeated_path:
+        assert scope_output.err.splitlines() == [f"log: duplicate scene path (2 entries): {repeated_path}"]
+    else:
+        scope_log = json.loads(scope_output.out)["log"]
+        assert scope_log["scenes"] == scope_log["uniqueScenes"] == 10
+
+    assert cbs.main(["--project", str(project), "--catalog", str(catalog), "--regions-dir", str(regions_dir),
+                     "--require-tiles", "--require-high", "--log", str(log), "--json"]) == expected_exit
+    checked = json.loads(capsys.readouterr().out)
+    assert checked["log"]["scenes"] == 10 + len(added)
+    assert checked["log"]["uniqueScenes"] == 10
+    assert checked["log"]["duplicateScenes"] == ({repeated_path: 2} if repeated_path else {})
+
+
 # ---------------------------------------------------------------- the real catalog (data-driven, no hard-coded counts)
+
+@pytest.mark.parametrize(("stage", "region_count"), [(1, 68), (2, 81)])
+@pytest.mark.parametrize("missing", [(), (BOOT,), (DRIVING_LAB,), (BOOT, DRIVING_LAB)],
+                         ids=["complete", "without-boot", "without-driving-lab", "without-both"])
+def test_build12_startup_scenes(stage, region_count, missing, tmp_path, monkeypatch, capsys):
+    monkeypatch.syspath_prepend(str(REPO / "scripts"))
+    build12 = load("build12_scope_t", "build12-scope.py")
+    plan = build12.scope(stage)
+    assert plan["errors"] == []
+    assert len(plan["regionIds"]) == region_count
+    scenes = [build12.cbs.scene_path(region, high, tile) for region in plan["regionIds"]
+              for high in (False, True) for tile in (False, True)]
+    fake_project(tmp_path / "game", [BOOT, DRIVING_LAB, *scenes])
+    log = tmp_path / "build-win.log"
+    log.write_text(log_line(scenes, tuple(s for s in (BOOT, DRIVING_LAB) if s not in missing)), encoding="utf-8")
+    monkeypatch.setattr(build12, "scope", lambda stage: plan)
+    monkeypatch.setattr(build12, "ROOT", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--stage", str(stage), "--mode", "scenes", "--log", str(log)])
+
+    exit_code = build12.main()
+    captured = capsys.readouterr()
+    if missing:
+        assert exit_code == 1, captured.out[-400:]
+        assert captured.err.splitlines() == [f"log: expected scene not in the build: {s}" for s in missing]
+        assert captured.out == ""
+    else:
+        assert exit_code == 0, captured.err
+        result = json.loads(captured.out)
+        assert result["log"]["scenes"] == 4 * region_count + 2
+        assert result["log"]["missingInLog"] == []
+
 
 def test_real_catalog_resolves_and_covers_region_data():
     cat = json.loads(pw.REGION_CATALOG.read_text(encoding="utf-8-sig"))
