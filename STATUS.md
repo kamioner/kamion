@@ -2625,3 +2625,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b429-s25 — B-429
 - Sprawdzono zasady, ADR 0196, HANDOVER, raport rundy 27 i odbiór B-394. Kod zgłasza różne wymiary, a brakujący PNG nadal pomija bez diagnostyki.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py` na bazie z dodaną regresją CLI.
+
+- Dodano regresje dla jawnego wyboru i autoodkrywania. Na bazie oba nowe warianty wykazały kod 0 zamiast 1; test wymiarów B-394 przeszedł.
+- Następny krok — `git diff -- scripts/runoff_ab.py` po dodaniu unii wejść on/off i diagnostyki.
