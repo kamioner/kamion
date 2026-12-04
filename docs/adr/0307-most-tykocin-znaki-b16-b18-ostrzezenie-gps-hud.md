@@ -48,6 +48,13 @@ ok. 15–20 m), po prawej, twarzą do ruchu; B-16 na górze, B-18 pod nim. Warto
   słupek, a B-33 stawia istniejąca reguła prędkości. B-18 stoi mimo braku na zdjęciach (D91 + OSM, WORKING_VALUE).
 - Kratownicy nad jezdnią świat nadal nie ma (ADR 0303) — fizycznie nic nie zatrzyma zestawu 4,0 m.
 
+**Korekta B-240.** Granicę wjazdu wyznacza początek lub koniec odcinka grafu, przeliczony na stację osi
+łańcucha zgodnie z konwencją `network.prepare_chain`. Kierunek jazdy wynika z krawędzi na danym końcu odcinka.
+Generator może skrócić odsunięcie słupka do dostępnego miejsca w obrębie łańcucha, o ile stacja pozostaje
+przed wjazdem. Raport zapisuje dodatnią odległość wzdłuż osi w kierunku jazdy. Wjazd bez miejsca ma
+`reason: no_upstream_space`, a wjazd, gdzie wszystkie dostępne próby kolidują z innym znakiem, ma
+`reason: near_sign`.
+
 ## 3. Ostrzeżenie w grze (bez blokowania)
 **Dane.** Limity są już w grafie tras każdego kafla (KRTG v2, ADR 0164: `EdgeMaxHeightCm`, `EdgeMaxWeightC`,
 `EdgeMaxAxleLoadC`, `EdgeMaxLengthCm` z OSM). Mechanizm jest ogólny — każda krawędź z limitem poniżej zestawu, w każdym kaflu.
