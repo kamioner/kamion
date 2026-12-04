@@ -2371,3 +2371,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-361: 79/79 PASS (2 regresje ADR, 77 bramek GIS). `--check` 1→0, ponowne generowanie daje identyczny SHA-256. Wygenerowano PNG obu prób przed i po.
 - Następny krok: obejrzeć `artifacts/codex-b361-s25/{przed,po}.png`, opisać odbiór i sprawdzić `git diff --check 67afc2883..HEAD`.
+
+- B-361: obejrzano PNG przed i po, zweryfikowano kopię WYNIKI.md i dowodów w głównym katalogu artifacts. Kontrola Unity nie dotyczy. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b361-s25`, potem `uv run --no-project python tools/docs/adr_index.py --check`.
