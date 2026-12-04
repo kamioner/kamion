@@ -21,6 +21,7 @@ import hashlib
 import json
 import math
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -30,6 +31,11 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "Data" / "raw" / "cc0" / "sky"
 OUT = ROOT / "game" / "Assets" / "_Project" / "Rendering" / "Resources" / "Sky"
+
+HDR_TO_RGB = (
+    "magick", "hdr:-", "-define", "quantum:format=floating-point",
+    "-depth", "32", "-endian", "LSB", "rgb:-",
+)
 
 VARIANTS = [
     {
@@ -97,6 +103,20 @@ def laplace_fill(a: np.ndarray, hole: np.ndarray, iters: int) -> np.ndarray:
     return a
 
 
+def read_cached_rgb(path: Path, shape: tuple[int, int, int]) -> np.ndarray | None:
+    try:
+        data = path.read_bytes()
+    except FileNotFoundError:
+        return None
+    dtype = np.dtype("<f4")
+    if len(data) != math.prod(shape) * dtype.itemsize:
+        return None
+    rgb = np.frombuffer(data, dtype=dtype).reshape(shape)
+    if not np.isfinite(rgb).all() or rgb.max() <= 1.0:
+        return None
+    return rgb
+
+
 def load_hdr_linear(asset: str):
     d = RAW / asset
     src = d / f"{asset}_4k.hdr"
@@ -106,19 +126,28 @@ def load_hdr_linear(asset: str):
     raw_bytes = src.read_bytes()
     if len(raw_bytes) != expected["size"] or hashlib.md5(raw_bytes).hexdigest() != expected["md5"]:
         raise ValueError(f"{asset}: HDRI does not match Poly Haven metadata")
-    dims = subprocess.check_output(["magick", "identify", "-format", "%w %h", str(src)], text=True)
+    src_sha = hashlib.sha256(raw_bytes).hexdigest()
+    # Identify and convert the same bytes whose checksum was just verified.
+    dims = subprocess.check_output(
+        ["magick", "identify", "-format", "%w %h", "hdr:-"], input=raw_bytes,
+    )
     w, h = map(int, dims.split())
-    f32 = d / "linear_rgb.f32"
-    if not f32.exists() or f32.stat().st_size != w * h * 3 * 4:
-        subprocess.run(
-            ["magick", str(src), "-define", "quantum:format=floating-point", "-depth", "32", "-endian", "LSB", "rgb:" + str(f32)],
-            check=True,
-        )
-    rgb = np.fromfile(f32, dtype="<f4").reshape(h, w, 3)
-    if not np.isfinite(rgb).all() or rgb.max() <= 1.0:
-        raise ValueError(f"{asset}: expected finite unclipped linear HDR")
-    rgb = np.maximum(rgb, 0.0)
-    return rgb, expected, info, hashlib.sha256(raw_bytes).hexdigest()
+    shape = (h, w, 3)
+    # Legacy linear_rgb.f32 has no provenance. A keyed filename binds the
+    # validated source and the actual conversion options to the cached bytes.
+    key = hashlib.sha256(json.dumps([src_sha, shape, HDR_TO_RGB]).encode("utf-8")).hexdigest()
+    cache = d / f"linear_rgb-{key}.f32"
+    rgb = read_cached_rgb(cache, shape)
+    if rgb is None:
+        with tempfile.TemporaryDirectory(dir=d) as tmp:
+            converted = Path(tmp) / cache.name
+            with converted.open("wb") as stream:
+                subprocess.run(HDR_TO_RGB, input=raw_bytes, stdout=stream, check=True)
+            rgb = read_cached_rgb(converted, shape)
+            if rgb is None:
+                raise ValueError(f"{asset}: expected {w}x{h} finite unclipped linear HDR")
+            converted.replace(cache)
+    return np.maximum(rgb, 0.0), expected, info, src_sha
 
 
 def repair_lens_ghost(r: np.ndarray, g: np.ndarray, ghost_cfg):

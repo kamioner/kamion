@@ -2367,3 +2367,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt kodu, HANDOVER.md i raportów potwierdził otwartą regresję z rundy 17. Generator ufa `linear_rgb.f32` według rozmiaru. Kontekst zasobów opisują ADR 0108 i 0332.
 - Następny krok: `git diff -- tools/rendering/build_cloud_variants.py tests/scripts/test_build_cloud_variants.py` po dodaniu klucza cache i regresji.
+
+- Gotowy klucz SHA-256 HDR, wymiarów i argumentów konwersji. ImageMagick dostaje zweryfikowane bajty, a plik przejściowy jest publikowany po sprawdzeniu RGB. Trzy regresje z ImageMagick przeszły.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
