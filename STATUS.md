@@ -2474,3 +2474,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólna kontrola nagłówka, granic sekcji i stopki FBX zwraca kod 2 dla wadliwego wejścia i eksportu tymczasowego. Regresja 15/15 po zmianie. Blender 4.2.16 odczytał rzeczywisty FBX 7400: 22 siatki, 107 641 wielokątów.
 - Następny krok. Sprawdzić `Get-Content artifacts/codex-b407-s25/pytest-gis.log`, obejrzeć plansze PNG i opublikować `artifacts/codex-b407-s25/WYNIKI.md`.
+
+- Krok 4. GIS 77/77 w 65,73 s. Obejrzano cztery PNG: wyniki prób przed i po oraz archiwalne ujęcia High clear/overcast. Raport i dowody skopiowano ze zgodnością SHA-256 10/10. Unity i pełny bake pozostają do odbioru. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git log --reverse --oneline 3b88f46d9..codex-b407-s25`, potem `pwsh -NoProfile -File scripts/cab-lod0.ps1 -Require` i DrivingLab High clear/overcast według WYNIKI.md.
