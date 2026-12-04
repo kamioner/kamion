@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 13 i kod potwierdzają lukę B-281. B-102 dodał raport JSON, a sprawdzanie kąta pozostało w xUnit. Przeczytano ADR 0150 i 0168.
 - Następny krok. `dotnet build -c Release tools/nav-runner/NavRunner.sln` i próby wzorców na migawce KRTG.
+
+## codex-b281-s25 · pomiar przed zmianą
+
+- Ten sam KRTG i 36 tras. Wzorzec kanoniczny, zmiana kąta G01 o +1° i zmiana o +90° dały po 0 rozbieżności i kod 0. Bazowy xUnit 147/147.
+- Następny krok po wdrożeniu. `dotnet test -c Release tools/nav-runner/NavRunner.sln`.
