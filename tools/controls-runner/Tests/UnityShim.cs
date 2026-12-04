@@ -128,9 +128,11 @@ namespace UnityEngine
         public static void Save() { }
     }
 
-    /// <summary>JsonUtility over public instance fields (bool, int, float), as ControlSettings uses it.</summary>
+    /// <summary>JsonUtility over public instance fields used by control settings and wheel profiles.</summary>
     public static class JsonUtility
     {
+        static readonly JsonSerializerOptions s_FieldOptions = new JsonSerializerOptions { IncludeFields = true };
+
         public static string ToJson(object o)
         {
             var sb = new StringBuilder("{");
@@ -163,6 +165,8 @@ namespace UnityEngine
                     foreach (var e in p.Value.EnumerateArray()) a[i++] = (float)e.GetDouble();
                     f.SetValue(o, a);
                 }
+                else if (f.FieldType.IsArray || f.FieldType.IsClass)
+                    f.SetValue(o, JsonSerializer.Deserialize(p.Value.GetRawText(), f.FieldType, s_FieldOptions));
             }
         }
     }
