@@ -127,7 +127,9 @@ def collect_run(path,outdir):
             'provenance_status':metrics.get('provenance_status','UNVERIFIED'),'metric_definition':metrics.get('metric_definition'),
             'render_git_sha':captures[0].get('git_sha') if captures else None,'main_base_sha':captures[0].get('main_sha') if captures else None}
     if not states:raise ValueError(f'no SBS metrics found: {path}')
+    missing_states=[state for state in STATES if state not in states]
     return {'id':name,'captured_at_utc':max(times) if times else None,'render_git_shas':sorted(epochs),'states':states,
+            'state_coverage':{'status':'INCOMPLETE' if missing_states else 'COMPLETE','missing_states':missing_states},
             'reference_snapshot':'CAPTURED_INPUTS' if references else 'MISSING_REFERENCE_SNAPSHOT'}
 
 

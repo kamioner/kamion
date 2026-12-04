@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `27b19e610`. Audyt rundy 11, `HANDOVER.md`, raporty zadań i kod SBS potwierdzają lukę. ADR 0111 definiuje macierz Low/High × clear/overcast, a D51 ma własny rejestr ocen.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py` po dodaniu próby kompletności i komunikatu HTML.
+
+## codex-b235-s25 · implementacja i regresja
+
+- Raport danych i HTML pokazują kompletność stanów per runda. Dwa fixture regresji sprawdzają brak High-clear lub High-overcast, dostępne kadry i zachowanie ostatniego werdyktu D51. SBS i cztery zestawy budżetowe: 170 PASS.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b235-s25/proba-sbs.py po`, następnie sprawdzenie obu raportów w przeglądarce.

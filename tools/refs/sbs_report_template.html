@@ -6,7 +6,8 @@
 <header><small>KAMION / dowody wizualne / ADR 0111</small><h1>Zdjęcie | render</h1><p>Rozpoznawalność trasy według D51. Histogramy i próbki obrazu pomagają szukać różnic, ale nie przyznają zaliczenia bramki.</p></header>
 <section id="gate" class="status"></section><details><summary>Oceny D51 i zastrzeżenia pozy</summary><div class="scroll"><table><thead><tr><th>Kadr</th><th>Ocena ostatniej recenzji</th><th>Uzasadnienie</th></tr></thead><tbody id="recognition"></tbody></table></div></details>
 <nav aria-label="Skróty raportu"><a href="#trend-section">Przejdź do trendu</a></nav>
-<div class="controls"><label>Runda <select id="run"></select></label><label>Stan <select id="state"></select></label><label><input type="checkbox" id="rejected"> Pokaż także C — diagnostyka</label></div><p id="epoch" class="muted"></p><div id="pairs"></div>
+<div class="controls"><label>Runda <select id="run"></select></label><label>Stan <select id="state"></select></label><label><input type="checkbox" id="rejected"> Pokaż także C — diagnostyka</label></div>
+<p id="coverage" role="status"></p><p id="epoch" class="muted"></p><div id="pairs"></div>
 <h2 id="trend-section">Trend zgodnych próbek</h2><p>Porównujemy wyłącznie ręcznie sprawdzone próbki A/B: to samo zdjęcie, poza, maski, definicja metryk, tier i światło. Zmiana błędu poniżej zera oznacza mniejszą różnicę obrazu. Nie jest to pomiar albedo materiału.</p><div id="trends"></div><footer id="generated"></footer>
 <script id="sbs-data" type="application/json">__SBS_DATA_JSON__</script>
 <script>
@@ -22,7 +23,19 @@ const review=data.recognition,counts=review.counts||{};
 $('gate').append(el('strong','Ostatnia recenzja D51: '+review.gate_result),el('p',`Rozpoznawalne: ${counts.RECOGNISABLE??0} · częściowe: ${counts.PARTIAL??0} · nierozpoznawalne: ${counts.NOT_RECOGNISABLE??0}`),el('small','Materiał recenzji: '+(review.reviewed_run||'nieustalony')+' / '+(review.reviewed_state||'nieustalony')+'. Nowe obrazy wymagają nowej oceny.'));
 for(const r of review.assessments||[]){const row=el('tr');row.append(el('td',r.camera),el('td',r.result),el('td',r.reason+(r.pose_warning?' Zastrzeżenie pozy: '+r.pose_warning:'')));$('recognition').append(row)}
 for(const r of data.runs){const o=el('option',r.id);o.value=r.id;$('run').append(o)}$('run').value=data.runs.at(-1).id;
-function chooseState(){const old=$('state').value;$('state').replaceChildren();const r=data.runs.find(x=>x.id===$('run').value);for(const s of Object.keys(r.states)){const o=el('option',s);o.value=s;$('state').append(o)}if(r.states[old])$('state').value=old;draw()}
+function chooseState(){
+    const old=$('state').value,r=data.runs.find(x=>x.id===$('run').value);
+    const available=Object.keys(r.states),coverage=r.state_coverage,missing=coverage.missing_states;
+    $('state').replaceChildren();
+    for(const s of available){const o=el('option',s);o.value=s;$('state').append(o)}
+    if(r.states[old])$('state').value=old;
+    const incomplete=coverage.status==='INCOMPLETE';
+    const label=incomplete?'Niepełny odbiór — podgląd częściowy':'Kompletny zestaw stanów SBS';
+    const summary=`${label}. Dostępne (${available.length}/${available.length+missing.length}): ${available.join(', ')}.`;
+    $('coverage').className=incomplete?'status':'muted';
+    $('coverage').textContent=incomplete?`${summary} Brakujące stany: ${missing.join(', ')}.`:summary;
+    draw();
+}
 function sourceLink(url){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))return null;const a=el('a','Źródło zdjęcia');a.href=u.href;a.rel='noreferrer';return a}catch{return null}}
 function draw(){const r=data.runs.find(x=>x.id===$('run').value),s=r.states[$('state').value];$('epoch').textContent=`${date(r.captured_at_utc)} · A/B: ${s.eligible} · C: ${s.excluded} · sprawdzone próbki: ${s.photometric_samples} · pochodzenie: ${s.provenance_status} · commit renderu: ${s.render_git_sha||'nieustalony'}`;$('pairs').replaceChildren();
 for(const p of s.pairs){if(p.pose_confidence==='C'&&!$('rejected').checked)continue;const card=el('article');card.append(el('h3',p.camera),el('span','Poza '+p.pose_confidence,'badge'),el('span',photometryLabel(p.photometry?.status),'badge'));
