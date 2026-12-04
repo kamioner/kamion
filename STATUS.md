@@ -2235,3 +2235,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git merge --no-ff --no-commit codex-b301-s25
 - B-301: Kontrole regionu i ID poprzedzają planowanie. Zapis wzorca zachowuje kontrolę regionu i zapis pozycji. Raport bez pomiaru ma timing=null zgodnie z B-301.
 - Następny krok: git merge --no-ff --no-commit codex-b303-s25
+- B-303: Selekcja --only jest walidowana przed etapem roboczym i przekazywana do atomowej publikacji B-302.
+- Następny krok: git merge --no-ff --no-commit codex-b304-s25
