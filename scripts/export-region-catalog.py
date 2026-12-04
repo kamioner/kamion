@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -114,7 +115,20 @@ def derived(region_id: str) -> dict:
     if not route.exists():
         raise SystemExit(f"{region_id}: {route.relative_to(REPO)} missing (scripts/export-route.py)")
     data = json.loads(route.read_text(encoding="utf-8"))
-    length = float(data["length_m"])
+    raw_length = data.get("length_m")
+    invalid_length = (
+        f"{region_id}: route_start.json length_m must be finite and positive "
+        f"at catalog precision (0.01 m); got {raw_length!r}"
+    )
+    if isinstance(raw_length, bool):
+        raise SystemExit(invalid_length)
+    try:
+        length = float(raw_length)
+    except (TypeError, ValueError, OverflowError):
+        raise SystemExit(invalid_length) from None
+    catalog_length = round(length, 2)
+    if not math.isfinite(length) or catalog_length <= 0:
+        raise SystemExit(invalid_length)
     on_edge = starts_on_region_edge(region_id, data)
     wanted = EDGE_START_S_M if on_edge else SPAWN_S_M
     # ADR 0231 §5a: a corner tile whose corridor stretch is too short for any start behind the entry closure carries the
@@ -126,7 +140,7 @@ def derived(region_id: str) -> dict:
         if not on_edge or length >= NO_START_BELOW_M:
             raise SystemExit(f"{region_id}: no_standalone_start on a route of {length} m that has a valid start "
                              f"(edge route: {on_edge}, needs < {NO_START_BELOW_M} m) - remove the marker")
-        return {"routeLengthM": round(length, 2), "startS": round(max(0.0, min(wanted, length - MIN_AHEAD_M)), 2),
+        return {"routeLengthM": catalog_length, "startS": round(max(0.0, min(wanted, length - MIN_AHEAD_M)), 2),
                 "noStart": True}
     # authored start (owner decision, survives regeneration): Data/Regions/<id>/route_endpoints.json "start_s_m" moves
     # the start further along the route (e.g. dk65-06: past the roundabout the rule start fell on); never closer to
@@ -139,7 +153,7 @@ def derived(region_id: str) -> dict:
                 raise SystemExit(f"{region_id}: route_endpoints.json start_s_m {authored} < rule start {wanted} m")
             wanted = float(authored)
     start = max(0.0, min(wanted, length - MIN_AHEAD_M))
-    return {"routeLengthM": round(length, 2), "startS": round(start, 2)}
+    return {"routeLengthM": catalog_length, "startS": round(start, 2)}
 
 
 def register_stage(cat: dict, stage: int) -> None:
@@ -221,7 +235,10 @@ def main(argv: list[str] | None = None) -> int:
         print(change)
     if a.check:
         return 1 if changes else 0
-    data = json.dumps(cat, ensure_ascii=False, indent=2) + "\n"
+    try:
+        data = json.dumps(cat, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    except ValueError as exc:
+        raise SystemExit(f"{CATALOG.relative_to(REPO)}: {exc}") from None
     if a.register_stage is None:
         CATALOG.write_text(data, encoding="utf-8")
     else:

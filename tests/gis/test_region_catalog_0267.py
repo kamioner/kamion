@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import csv
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -121,6 +122,52 @@ def test_refresh_replaces_stale_derived_fields_and_set(tmp_path, monkeypatch):
     assert path.read_bytes() == original
     assert mod.main([]) == 0
     assert json.loads(path.read_bytes()) == expected
+
+
+@pytest.fixture
+def catalog_export(tmp_path, monkeypatch):
+    mod = _module()
+    monkeypatch.setattr(mod, "REPO", tmp_path)
+    monkeypatch.setattr(mod, "REGIONS", tmp_path / "regions")
+    monkeypatch.setattr(mod, "PLANS", tmp_path / "plans")
+    monkeypatch.setattr(mod, "CATALOG", tmp_path / "region_catalog.json")
+    monkeypatch.setattr(mod, "DERIVED_SETS", {})
+    region = mod.REGIONS / "test-tile"
+    region.mkdir(parents=True)
+    (region / "roads.graph.json").write_text('{"nodes":[{"id":1}]}', encoding="utf-8")
+    mod.CATALOG.write_text(
+        '{"regions":[{"id":"test-tile","routeLengthM":400.0,"startS":12.0}]}\n', encoding="utf-8"
+    )
+    return mod, region / "route_start.json"
+
+
+@pytest.mark.parametrize("length", [
+    '"NaN"', 'NaN', '"Infinity"', '-Infinity', '1e999', '0', '-1', '"tekst"',
+    'null', 'true', '0.001', None,
+])
+@pytest.mark.parametrize("args", [[], ["--check"]], ids=["write", "check"])
+def test_invalid_route_length_preserves_catalog(catalog_export, length, args):
+    mod, route = catalog_export
+    fields = "" if length is None else f',"length_m":{length}'
+    route.write_text(f'{{"graph_nodes":[1]{fields}}}', encoding="utf-8")
+    before = hashlib.sha256(mod.CATALOG.read_bytes()).hexdigest()
+
+    with pytest.raises(SystemExit, match=r"test-tile: route_start\.json length_m"):
+        mod.main(args)
+
+    assert hashlib.sha256(mod.CATALOG.read_bytes()).hexdigest() == before
+
+
+def test_valid_route_length_refreshes_strict_json(catalog_export):
+    mod, route = catalog_export
+    route.write_text('{"length_m":"500.125","graph_nodes":[1]}', encoding="utf-8")
+
+    assert mod.main([]) == 0
+    catalog = json.loads(
+        mod.CATALOG.read_text(encoding="utf-8"),
+        parse_constant=lambda token: pytest.fail(f"Invalid JSON number: {token}"),
+    )
+    assert catalog["regions"] == [{"id": "test-tile", "routeLengthM": 500.12, "startS": 12.0}]
     assert mod.main(["--check"]) == 0
 
 
