@@ -2823,3 +2823,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-450 obsługuje wyjątki odczytu i waliduje strukturę raportu. Celowane pytest 30/30. Kompletna seria daje oba pliki identyczne bajtowo, ucięta daje kod 0, cztery wiersze z jednym invalid_report, trzy użyte punkty i rząd 3.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- PCPerf i cztery wymagane bramki GIS: 295/295 PASS w 85,37 s. Porównano sumy obu wyjść dla kompletu i dane 3/3 poprawnych wierszy w próbie z ubytkiem. Obejrzano cztery PNG, w tym plansze przed i po oraz archiwalne High clear/overcast.
+- Następny krok po zakończeniu audio i perfgate: `Get-Content artifacts/codex-b450-s25/kody-testow.txt`, uzupełnić WYNIKI.md i opublikować zweryfikowaną kopię dowodów.
