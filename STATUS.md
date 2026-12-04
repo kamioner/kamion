@@ -2297,4 +2297,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Raport rundy 16 i `RegionCatalog.ResolveId` potwierdzają zakres. Eksporter sprawdza istnienie celu, resolver wybiera pierwszy alias przez `OrdinalIgnoreCase`. W HANDOVER i wcześniejszych raportach nie znaleziono wdrożenia B-349.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Pomiar przed zmianą: 81/81 testów. Dwie sprzeczne pary (`x/x`, `x/X`) uzyskały kod 0 w każdym trybie, a cztery próby zapisu zmieniły SHA. Dowód w `artifacts/codex-b349-s25/proby-przed.log`.
-- Następny krok: `git diff -- scripts/export-region-catalog.py tests/gis/test_region_catalog_0267.py docs/adr/0229-region-select.md`
+- Następny krok: `git diff -- scripts/export-region-catalog.py tests/gis/test_region_catalog_0267.py docs/adr/0229-wybor-regionu-w-buildzie-i-menu.md`
+- Walidacja przed zapisem we wszystkich trybach. Test katalogu 17/17, sonda .NET 8/8. Oba konflikty kończą się kodem 1 i zachowują SHA w 6/6 prób.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
