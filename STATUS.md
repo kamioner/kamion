@@ -2742,3 +2742,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md i dowody w artifacts/codex-b440-s25. Zweryfikowano 9/9 sum SHA-256 i 9/9 odsyłaczy. Odbiór paczki #12 i świeże kadry pozostają UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b440-s25/WYNIKI.md'` i wykonać kontrolę na paczce builda.
+
+### codex-backlog-r32-s25 — nowe luki offline
+- Baza 1d1da46d8 zawiera poprawki B-440–B-442. Przeczytano reguły, HANDOVER i BACKLOG oraz zestawiono rundy 10–31. Do prób wybrano licznik GC, komplet par masek i krótki klip głosu.
+- Następny krok po zapisaniu sond: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r32-s25/proby.py`.
