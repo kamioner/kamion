@@ -2069,3 +2069,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b267-s25 · rozpoznanie
+
+- ADR 0217/0223, raport rundy 12 i kod potwierdzają rozjazd między liczbą torów w oznakowaniu a jedną strefą płyt. W HANDOVER i raportach brak odbioru B-267. Pilot DW671 wg przypiętych źródeł ma jeden tor.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b267-s25/proba.py przed`
