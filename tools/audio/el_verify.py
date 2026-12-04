@@ -6,6 +6,7 @@ Reads game/Assets/_Project/Audio/ElevenLabs/el_manifest.json, writes artifacts/a
 Per loop: dominant 20-120 Hz line vs rpm_exact/20 (error %), seam jump ratio (|x[0]-x[-1]| / p99.9 |dx|),
 HF spike at the wrap of the loop played twice (dB over median), LUFS and peak. Exit 1 when a loop fails
 (pitch error > 4 %, seam ratio >= 1, wrap spike >= 6 dB, peak > -1 dBFS).
+The timbre check requires mono engine clips (ADR 0137). Multichannel input exits 1 with the clip path.
 """
 
 from __future__ import annotations
@@ -44,8 +45,15 @@ def octave_metrics(x: np.ndarray, fs: int, expected_hz: float) -> dict:
             "octave_low": bool(ap < 0.35 and ratio < 0.7)}
 
 
-def band_levels(x: np.ndarray, fs: int) -> np.ndarray:
+class TimbreChannelError(ValueError):
+    """A timbre comparison received samples outside the mono bank format."""
+
+
+def band_levels(x: np.ndarray, fs: int, *, clip: Path | None = None) -> np.ndarray:
     """1/3-octave band levels 50 Hz-12.5 kHz (dB) after removing the broadband level (mean over bands)."""
+    if x.ndim != 1:
+        source = f"{clip}: " if clip is not None else ""
+        raise TimbreChannelError(f"{source}timbre analysis requires mono (sample shape: {x.shape})")
     f, p = signal.welch(x, fs, nperseg=1 << 14)
     centers = 1000 * 2 ** (np.arange(-13, 12) / 3)
     lv = []
@@ -64,7 +72,11 @@ def timbre_steps(man: dict, root: Path) -> dict:
         for layer in ("off", "on"):
             cells = sorted([c for c in man["clips"] if c["kind"] == "engine" and c["perspective"] == persp and c["layer"] == layer],
                            key=lambda c: c["rpm"])
-            bl = [band_levels(sf.read(root / c["file"])[0], 48000) for c in cells]
+            bl = []
+            for cell in cells:
+                clip = root / cell["file"]
+                samples, _ = sf.read(clip)
+                bl.append(band_levels(samples, 48000, clip=clip))
             steps = [float(np.mean(np.abs(bl[i + 1] - bl[i]))) for i in range(len(bl) - 1)]
             out[f"{persp}_{layer}"] = {"steps_db": [round(v, 2) for v in steps], "mean_db": round(float(np.mean(steps)), 2),
                                        "sources": len({c["source"] for c in cells})}
@@ -79,7 +91,11 @@ def main() -> int:
     a = ap.parse_args()
     root = Path(a.root)
     man = json.loads((root / MAN.relative_to(ROOT)).read_text(encoding="utf-8"))
-    ts = timbre_steps(man, root)
+    try:
+        ts = timbre_steps(man, root)
+    except TimbreChannelError as error:
+        print(f"FAIL: {error}", file=sys.stderr)
+        return 1
     print("timbre steps between adjacent cells:", json.dumps(ts))
     if a.timbre_only:
         return 0

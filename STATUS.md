@@ -2300,3 +2300,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sonda z plikami PCM16 48 kHz potwierdziła przed zmianą 25 pasm mono (exit 0) oraz `IndexError` dla obu wariantów stereo (exit 1). Obejrzano `przed.png`.
 - Następny krok po wdrożeniu kontroli kanałów: `pwsh -NoProfile -File artifacts/codex-b345-s25/proba.ps1 -Etap po`.
+
+- Weryfikator odmawia analizy barwy dla pliku wielokanałowego zgodnie z kontraktem ADR 0137. Dodano regresje dla mono i dwóch rodzajów stereo, w obu trybach CLI.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b345-s25/test-audio.ps1` i cztery testy budżetowe GIS przez `wgpy.cmd`.
