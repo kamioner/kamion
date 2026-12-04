@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import runpy
 import shutil
 import sys
 import zipfile
@@ -761,6 +762,68 @@ def _build12_fixture(root, stage, assets):
     assert set(meta["regionIds"]) == set(regions)
     (build / "build.json").write_text(json.dumps(meta), encoding="utf-8-sig")
     return build, regions
+
+
+@pytest.mark.parametrize("failure", ["notices", "draft"])
+def test_b400_publishes_complete_odbl_review_after_retry(tmp_path, assets, monkeypatch, capsys, failure):
+    build, _ = _build12_fixture(tmp_path / "input", 1, assets)
+    output = tmp_path / "out" / "review"
+    script = REPO / "scripts" / "prepare-odbl-review.py"
+    monkeypatch.setitem(sys.modules, "package-windows", pw)
+    monkeypatch.setattr(sys, "argv", [str(script), str(build), str(output)])
+    write_text = Path.write_text
+
+    def fail_notices(*args, **kwargs):
+        raise OSError("injected notices failure")
+
+    def fail_draft(path, *args, **kwargs):
+        if path.name == "odbl-review.draft.json":
+            assert not output.exists()
+            write_text(path, "partial draft", encoding="utf-8")
+            raise OSError("injected draft failure")
+        return write_text(path, *args, **kwargs)
+
+    with monkeypatch.context() as fault:
+        if failure == "notices":
+            fault.setattr(pw, "extras", fail_notices)
+        else:
+            fault.setattr(Path, "write_text", fail_draft)
+        with pytest.raises(SystemExit) as result:
+            runpy.run_path(str(script), run_name="__main__")
+
+    assert result.value.code == 2
+    assert f"injected {failure} failure" in capsys.readouterr().err
+    assert not output.exists()
+    assert not list(output.parent.glob(".odbl-review-*"))
+
+    runpy.run_path(str(script), run_name="__main__")
+    assert {path.name for path in output.iterdir()} == {
+        pw.ODBL_ZIP, "manifest.json", "zawartosc.txt", "THIRD_PARTY_NOTICES.txt", "odbl-review.draft.json",
+    }
+    assert not list(output.parent.glob(".odbl-review-*"))
+    plan = pw.plan_package(build)
+    archive, notices = pw.navigation_offer(plan)
+    assert (output / pw.ODBL_ZIP).read_bytes() == archive
+    assert (output / "THIRD_PARTY_NOTICES.txt").read_bytes() == pw.extras(plan, notices)["THIRD_PARTY_NOTICES.txt"]
+    with zipfile.ZipFile(io.BytesIO(archive)) as offer:
+        assert (output / "manifest.json").read_bytes() == offer.read("manifest.json")
+        assert (output / "zawartosc.txt").read_text(encoding="utf-8").splitlines() == offer.namelist()
+
+    draft = output / "odbl-review.draft.json"
+    review = json.loads(draft.read_text(encoding="utf-8"))
+    assert review == {
+        "contentSha256": plan.recorded_id["contentSha256"],
+        "odblZipSha256": hashlib.sha256(archive).hexdigest(),
+        "mixedDataReviewed": False,
+        "derivativeScopeReviewed": False,
+        "freeUnrestrictedAccess": False,
+    }
+    decision = tmp_path / "odbl-review.json"
+    decision.write_text(json.dumps({key: True if value is False else value for key, value in review.items()}),
+                        encoding="utf-8")
+    release = [str(build), "--release", "--dry-run", "--odbl-review"]
+    assert pw.main([*release, str(draft)]) == 3
+    assert pw.main([*release, str(decision)]) == 0
 
 
 def _unpack_build12(build, regions, out):

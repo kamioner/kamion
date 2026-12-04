@@ -2411,3 +2411,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b400-s25/proba.py przed`.
 - Krok 2. Próba bazowa: pełny zapis 5 plików, awaria notices pozostawia 3, awaria zapisu szkicu 5 (szkic ucięty); oba ponowienia kończą się kodem 2.
 - Następny krok. Zapisać komplet w katalogu tymczasowym obok docelowego i zweryfikować ponowienie poleceniem `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b400-s25/proba.py po`.
+- Krok 3. Zapis obok celu i publikacja jedną zmianą nazwy. W próbie po zmianie obie awarie zostawiają 0 plików pod celem, a oba ponowienia publikują 5. SHA-256 bez różnic. Regresje B-400: 2/2 na syntetycznym wejściu z migawką dla 68 regionów.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider --basetemp=artifacts/codex-b400-s25/pytest-suite tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
