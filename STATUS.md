@@ -2008,3 +2008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
+
+## codex-b238-s25 · diagnoza offline
+
+- B-238 nadal otwarte w `27b19e610`. Raport przypisuje metadane po ID kamery i kopiuje arkusz nawet wtedy, gdy rekord lub licencja nie istnieje. ADR 0111 i `docs/REFERENCES.md` opisują atrybucję per zdjęcie.
+- Następny krok po wdrożeniu kontroli. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py`.
