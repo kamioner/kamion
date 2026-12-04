@@ -2231,3 +2231,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `pc-metrics.ps1` wysyła przechwytywaną diagnostykę w UTF-8. Testy tekstowe tolerują pojedyncze obce bajty, test wznowienia przekazuje bajty wprost do `json.loads`. Próba bazowa bez wymuszania CP852: 130/130. Po poprawce wymuszona regresja: 2/2.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist
+
+- Odbiór offline: dist 125/125, skrypty 6/6, GIS 77/77, składnia PowerShell 5/5, Gate 3 PASS. Obejrzano PNG przed i po. Raport i dowody skopiowane do artifacts/codex-distenc-fix-s25. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: git log --first-parent --oneline a2d29d219..codex-distenc-fix-s25
