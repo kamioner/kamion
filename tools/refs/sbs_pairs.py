@@ -78,6 +78,13 @@ def _fit(path: Path, w: int, h: int) -> Image.Image:
 def compose_pairs(renders: Path, out: Path, before: Path | None = None, segment: str | None = None,
                   cameras: list[str] | None = None, label: str = 'render', before_label: str = 'before',
                   width: int = MAX_W, root: Path = ROOT, region: str = REGION) -> list[Path]:
+    written, _ = _compose_pairs(renders, out, before, segment, cameras, label, before_label, width, root, region)
+    return written
+
+
+def _compose_pairs(renders: Path, out: Path, before: Path | None, segment: str | None,
+                   cameras: list[str] | None, label: str, before_label: str,
+                   width: int, root: Path, region: str) -> tuple[list[Path], list[str]]:
     if width > MAX_W:
         raise ValueError(f'pair width {width} > {MAX_W}')
     refs = json.loads((root / f'Data/Regions/{region}/sbs_references.json').read_text(encoding='utf-8'))['references']
@@ -114,7 +121,7 @@ def compose_pairs(renders: Path, out: Path, before: Path | None = None, segment:
         written.append(dest)
     if missing:
         print(f'pairs: {len(missing)} cameras without photo/render: {", ".join(missing)}', file=sys.stderr)
-    return written
+    return written, missing
 
 
 def main(argv=None) -> int:
@@ -129,7 +136,7 @@ def main(argv=None) -> int:
     p.add_argument('--cameras', help='comma-separated id substrings')
     p.add_argument('--label', default='render')
     p.add_argument('--before-label', default='before')
-    p.add_argument('--require-all', action='store_true', help='exit 1 if any reference has no pair')
+    p.add_argument('--require-all', action='store_true', help='exit 1 unless all selected references have a pair')
     a = ap.parse_args(argv)
     if a.cmd == 'preflight':
         problems = preflight()
@@ -138,13 +145,12 @@ def main(argv=None) -> int:
         print('preflight', 'FAIL' if problems else 'OK')
         return 1 if problems else 0
     cams = a.cameras.split(',') if a.cameras else None
-    written = compose_pairs(a.renders, a.output, a.before, a.segment, cams, a.label, a.before_label)
+    written, missing = _compose_pairs(a.renders, a.output, a.before, a.segment, cams, a.label, a.before_label,
+                                      MAX_W, ROOT, REGION)
     print(f'{len(written)} pairs -> {a.output}')
-    if a.require_all and not a.segment and not cams:
-        n = len(json.loads((ROOT / f'Data/Regions/{REGION}/sbs_references.json').read_text(encoding='utf-8'))['references'])
-        if len(written) != n:
-            return 1
-    return 0 if written else 1
+    if not written or (a.require_all and missing):
+        return 1
+    return 0
 
 
 if __name__ == '__main__':

@@ -5,6 +5,7 @@ import sys
 import time
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/refs'))
@@ -63,3 +64,50 @@ def test_pairs_width_and_before_layout(tmp_path):
     two = S.compose_pairs(root / 'after', root / 'out2', before=root / 'before', root=root, region=REG)
     assert Image.open(one[0]).size == (960, 270)
     assert Image.open(two[0]).size == (960, 540)
+
+
+@pytest.mark.parametrize(('filters', 'excluded'), [
+    ([], []),
+    (['--segment', 'G3-B'], [('cam-other-segment', 'G3-A')]),
+    (['--cameras', 'cam-a,cam-b'], [('cam-other', 'G3-B')]),
+    (['--segment', 'G3-B', '--cameras', 'cam-a,cam-b'],
+     [('cam-a-extra', 'G3-A'), ('cam-other', 'G3-B')]),
+])
+@pytest.mark.parametrize('missing_input', [None, 'photo', 'before', 'after'])
+def test_pairs_require_all_selected(tmp_path, monkeypatch, capsys, filters, excluded, missing_input):
+    monkeypatch.setattr(S, 'ROOT', tmp_path)
+    region = tmp_path / 'Data' / 'Regions' / S.REGION
+    region.mkdir(parents=True)
+    refs = [
+        {'camera': camera, 'segment': segment, 'photo': f'photo/{camera}.png', 'width': 16, 'height': 9}
+        for camera, segment in [('cam-a', 'G3-B'), ('cam-b', 'G3-B'), *excluded]
+    ]
+    (region / 'sbs_references.json').write_text(json.dumps({'references': refs}), encoding='utf-8')
+    for folder in ('photo', 'before', 'after'):
+        (tmp_path / folder).mkdir()
+        for camera in ('cam-a', 'cam-b'):
+            if folder != missing_input or camera != 'cam-b':
+                Image.new('RGB', (16, 9)).save(tmp_path / folder / f'{camera}.png')
+
+    out = tmp_path / 'out'
+    args = ['pairs', '--renders', str(tmp_path / 'after'), '--before', str(tmp_path / 'before'), *filters]
+    expected = ['cam-a.jpg'] if missing_input else ['cam-a.jpg', 'cam-b.jpg']
+    assert S.main([*args, '--output', str(out), '--require-all']) == (1 if missing_input else 0)
+    assert sorted(p.name for p in out.glob('*.jpg')) == expected
+    assert capsys.readouterr().err == ('pairs: 1 cameras without photo/render: cam-b\n' if missing_input else '')
+
+    partial = tmp_path / 'permissive'
+    assert S.main([*args, '--output', str(partial)]) == 0
+    assert sorted(p.name for p in partial.glob('*.jpg')) == expected
+
+
+def test_pairs_require_all_rejects_empty_selection(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, 'ROOT', tmp_path)
+    region = tmp_path / 'Data' / 'Regions' / S.REGION
+    region.mkdir(parents=True)
+    refs = [{'camera': 'cam-a', 'segment': 'G3-B'}]
+    (region / 'sbs_references.json').write_text(json.dumps({'references': refs}), encoding='utf-8')
+    empty = tmp_path / 'empty'
+    assert S.main(['pairs', '--renders', str(tmp_path / 'after'), '--output', str(empty),
+                   '--segment', 'no-such-segment', '--require-all']) == 1
+    assert list(empty.glob('*.jpg')) == []
