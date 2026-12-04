@@ -2240,3 +2240,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b321-s25 — reprodukcja
 - W kodzie i raportach brak naprawy B-321. Oryginalny zapis ADR 0276 zawiera oba liczniki. Regresje przed zmianą: 10 FAIL na niepoprawnych licznikach, 1 PASS dla oryginalnego identyfikatora v1.
 - Następny krok: `rg -n 'if a.check:|contentFiles|contentBytes' scripts/postbuild-windows.py` i dodanie porównania w `--check`.
+
+### codex-b321-s25 — poprawka
+- `--check` porównuje oba liczniki całkowite i wskazuje rozbieżne pola w `mismatches`. ADR 0276 uzupełniony. Moduł postbuild: 21 PASS.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

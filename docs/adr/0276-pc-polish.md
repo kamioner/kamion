@@ -56,6 +56,9 @@ odróżnia dwóch buildów; (c) skróty `Kamion-knyszyn.cmd` / `Kamion-knyszyn-w
    i zachowuje dotychczasowe produkty. Ta kontrola używa sum liczonych przy zapisie wpisów.
    Rejestrator pomiarów PC i kroki Measure/Summary buildu #11 sprawdzają pełny hash manifestu
    i jego skrót przy pomocy `postbuild-windows.py --check`, zanim użyją tożsamości playera.
+   B-321: `--check` porównuje także całkowite `contentFiles` i `contentBytes` z ponownym inwentarzem
+   `Kamion_Data`. Niezgodność lub brak licznika daje exit 1 i nazwę pola w `mismatches`.
+   Oba liczniki były obecne już w pierwszym zapisie `kamion/build-id/1`.
 
 ### (c) Skróty startu
 8. `Kamion-okno.cmd` (menu w oknie 1600×900) + `Kamion-<region>.cmd` (`-scene <region>`, okno 1600×900) **dla każdego
