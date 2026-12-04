@@ -2697,3 +2697,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-437–B-439, TOP-20, wierszem ODBIOR-12 i dowodami. Kopie i odsyłacze zweryfikowano. Odbiór artefaktów #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r30-s25/WYNIKI.md'`.
+
+### codex-b439-s25
+
+- Sprawdzono ADR 0241 i 0260, HANDOVER, raporty i kod. B-439 otwarte. Odtworzono archiwalną sondę offline: przy 0,80/0,70 raport cieni zalicza 3 pary i −4 ms jako istotne.
+- Następny krok: `rg -n 'def summarise|def render_report' tools/perf/src/perfgate/gpuab.py` i dodanie kryterium skali oraz testu regresji.
