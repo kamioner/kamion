@@ -2,13 +2,14 @@
 
     uv run python scripts/stream-report.py --log artifacts/logs/win-run-<ts>.log \
         [--frames <persistentDataPath>/diag/frametimes.csv] [--memory artifacts/win/mem.csv] \
-        [--session N] [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] [--gate]
+        [--session N] [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] \
+        [--required-scene <tile scene>] [--gate]
 
 Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS] ..." (a future region-pack source, ADR 0273 §10 - none in the base game),
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
 logcat dump (Android). --gate exits 1 for a missing input, missing timely tile ready event, or another failure
-of ADR 0273 §7. A memory limit requires --memory with working-set samples.
+of ADR 0273 §7, including blocking seam closures. A memory limit requires --memory with working-set samples.
 A frame CSV must contain at least one finite, positive frame time. Invalid rows are counted separately.
 A session starts at each "[STREAM] on:" or "[STREAM] off:" attempt and ends before the next marker or at EOF.
 Select by 1-based position in the log. Multiple attempts require --session (exit 2 without it).
@@ -32,6 +33,8 @@ RE_ON = re.compile(r"\[STREAM\] on: (.*)")
 RE_OFF = re.compile(r"\[STREAM\] off: (.*)")
 RE_PIN = re.compile(r"\[STREAM\] pinned (\S+) \((.*)\)")
 RE_RESET = re.compile(r"\[SAFETY\] reset #(\d+) reason=(\S+)")
+RE_CLOSED_SEAM = re.compile(r"\[STREAM\] (?P<scene>\S+?)(?:: (?P<pack>pack not usable.*?)| "
+                            r"(?P<build>not in the build)): seam stays closed\s*$")
 
 
 def percentile(sorted_vals: list[float], q: float) -> float:
@@ -59,7 +62,7 @@ def parse_log(text: str, session: int | None = None) -> dict:
         lines = lines[start:end]
 
     r: dict = {"on": None, "off": None, "ready": [], "loads": 0, "unloads": 0, "over_budget": 0, "closed_seams": 0,
-               "pins": [], "resets": [], "packs_acquire": 0, "packs_release": 0, "packs_errors": 0, "session": selected}
+               "closed_seam_details": [], "pins": [], "resets": [], "packs_acquire": 0, "packs_release": 0, "packs_errors": 0, "session": selected}
     for line in lines:
         if "[STREAM]" in line:
             if m := RE_ON.search(line):
@@ -80,6 +83,13 @@ def parse_log(text: str, session: int | None = None) -> dict:
                 r["over_budget"] += 1
             elif "seam stays closed" in line:
                 r["closed_seams"] += 1
+                if m := RE_CLOSED_SEAM.search(line):
+                    pack_reason = m.group("pack")
+                    r["closed_seam_details"].append({
+                        "scene": m.group("scene"),
+                        "kind": "pack_not_usable" if pack_reason else "not_in_build",
+                        "reason": pack_reason or m.group("build"),
+                    })
         elif "[PACKS]" in line:
             if "[PACKS] acquire " in line:
                 r["packs_acquire"] += 1
@@ -153,7 +163,7 @@ def parse_memory(path: Path) -> dict:
 
 
 def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memory_limit_mb: float | None,
-         *, memory_path: Path | None = None) -> list[str]:
+         required_scenes: frozenset[str] = frozenset(), *, memory_path: Path | None = None) -> list[str]:
     fails = []
     if log["on"] is None:
         fails.append("streaming was not on (launch argument stream=1? neighbour tile scenes in the build?)")
@@ -164,6 +174,10 @@ def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memo
     late = [r["scene"] for r in log["ready"] if r["vehicle_m"] <= 0]
     if late:
         fails.append(f"tile(s) ready only with the vehicle already inside: {', '.join(late)}")
+    for seam in log["closed_seam_details"]:
+        blocking = (seam["scene"] in required_scenes if required_scenes else seam["kind"] == "pack_not_usable")
+        if blocking:
+            fails.append(f"closed seam to {seam['scene']}: {seam['reason']}")
     if frames is not None:
         if frames["frames"] == 0:
             fails.append("frametimes CSV has no valid frame samples")
@@ -194,7 +208,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--threshold-ms", type=float, default=33.3)
     ap.add_argument("--max-spikes", type=int, default=12)
     ap.add_argument("--memory-limit-mb", type=float, help="working-set limit in MB, requires --memory with samples")
-    ap.add_argument("--gate", action="store_true")
+    ap.add_argument("--required-scene", action="append", metavar="SCENE",
+                    help="Check closures only for these route tile scenes (repeatable, exact scene name). "
+                         "When omitted, any observed pack failure blocks the gate.")
+    ap.add_argument("--gate", action="store_true", help="check the selected corridor run")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if not math.isfinite(a.threshold_ms):
@@ -218,7 +235,8 @@ def main(argv: list[str] | None = None) -> int:
             input_failures.append(f"cannot read --memory {a.memory}: {exc}")
     elif a.memory_limit_mb is not None:
         input_failures.append("--memory-limit-mb requires --memory with working_set_mb samples")
-    fails = input_failures + gate(log, frames, mem, a.max_spikes, a.memory_limit_mb, memory_path=a.memory)
+    fails = input_failures + gate(log, frames, mem, a.max_spikes, a.memory_limit_mb,
+                                   frozenset(a.required_scene or ()), memory_path=a.memory)
     if a.json:
         print(json.dumps({"log": log, "frames": frames, "memory": mem, "gate_failures": fails}, indent=1))
     else:
@@ -227,6 +245,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"STREAM  {'on: ' + log['on'] if log['on'] else 'OFF: ' + (log['off'] or 'no [STREAM] line')}")
         print(f"tiles   loads {log['loads']}, ready {len(log['ready'])}, unloads {log['unloads']}, over-budget {log['over_budget']}, "
               f"closed seams {log['closed_seams']}, pins {[p['tile'] for p in log['pins']]}")
+        for seam in log["closed_seam_details"]:
+            print(f"seam    {seam['scene']}: {seam['reason']}")
         if log["ready"]:
             lo = sorted(r["load_ms"] for r in log["ready"])
             ac = sorted(r["activation_ms"] for r in log["ready"])
