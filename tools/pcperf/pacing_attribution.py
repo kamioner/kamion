@@ -1,16 +1,17 @@
-"""Frame-pacing attribution (ADR 0333): split slow frames of a player run into "clean" and "contended" seconds.
+"""Frame-pacing attribution (ADR 0333): split slow frames into clean, contended and unsampled.
 
 Joins the player's per-frame CSV (frametimes.csv v1 from -shot/-quit_t runs, or frames.csv from -metrics runs) with
 sysload.csv written next to it by scripts/sysload-sampler.ps1 (CPU of the game / everything else, foreground window,
-GPU P-state). A frame is "contended" when the sysload sample covering it shows other processes above --other-cpu
-(% of the whole machine), the game window not in the foreground, or (with --gpu-util-margin) GPU utilisation far above
-what the game's own GPU time explains. The foreground rule is opt-in (--require-foreground). Gate 3 (D69: <= 12 frames > 40 ms per trip) should be judged on the clean part;
+GPU P-state). A frame is "contended" when the sysload sample covering it shows other processes at or above --other-cpu
+(% of the whole machine), a GPU P-state outside P0–P2, or the game window outside the foreground when
+--require-foreground is enabled. Without any contention signal, clean requires a valid other-CPU reading.
+Gate 3 (D69: <= 12 frames > 40 ms per trip) should be judged on the clean part;
 the contended part says the measurement was disturbed, not that the game hitched.
 
 Usage:
   uv run --no-project python tools/pcperf/pacing_attribution.py <run_dir> [--threshold-ms 40] [--other-cpu 10]
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
-Exit: 0 = report written; 2 = input missing.
+Exit: 0 = attribution completed; 2 = input missing or frame clock invalid.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
 """
 from __future__ import annotations
@@ -19,6 +20,7 @@ import argparse
 import bisect
 import csv
 import json
+import math
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
@@ -28,8 +30,8 @@ from pathlib import Path
 @dataclass
 class Sample:
     t: float            # t_game_s (process clock) shifted by -offset -> player clock
-    cpu_other: float
-    cpu_game: float
+    cpu_other: float | None
+    cpu_game: float | None
     game_fg: bool
     fg_name: str
     pstate: str
@@ -47,27 +49,37 @@ class Result:
     seconds_sampled: int = 0
     seconds_contended: int = 0
     reasons: Counter = field(default_factory=Counter)
+    unsampled_reasons: Counter = field(default_factory=Counter)
     contenders: Counter = field(default_factory=Counter)
     clean_slow_list: list = field(default_factory=list)
 
 
+class FrameClockError(ValueError):
+    pass
+
+
 def window_start_s(run: Path) -> float:
-    """frames.csv (-metrics) counts t_s from the start of the recording window; run.json gives that start in
-    realtimeSinceStartup. frametimes.csv (Boot diagnostics) already counts from the player start -> 0."""
+    """Return the -metrics recording start on the Unity realtimeSinceStartup clock."""
     p = run / "run.json"
-    if (run / "frames.csv").exists() and p.exists():
-        try:
-            return float(json.loads(p.read_text(encoding="utf-8"))["recording"]["windowStartRealtime_s"])
-        except (KeyError, ValueError, TypeError):
-            return 0.0
-    return 0.0
+    error = f"{p}: frames.csv requires a finite, non-negative recording.windowStartRealtime_s"
+    try:
+        value = json.loads(p.read_text(encoding="utf-8"))["recording"]["windowStartRealtime_s"]
+        if isinstance(value, bool):
+            raise TypeError("boolean recording start")
+        start = float(value)
+    except (OSError, KeyError, ValueError, TypeError, OverflowError) as exc:
+        raise FrameClockError(error) from exc
+    if not math.isfinite(start) or start < 0:
+        raise FrameClockError(error)
+    return start
 
 
 def read_frames(run: Path) -> list[tuple[float, float]]:
-    shift = window_start_s(run)
     for name in ("frames.csv", "frametimes.csv"):
         p = run / name
         if p.exists():
+            # Boot diagnostics already use the player clock.
+            shift = window_start_s(run) if name == "frames.csv" else 0.0
             out = []
             with p.open(newline="", encoding="utf-8") as f:
                 for row in csv.DictReader(f):
@@ -79,11 +91,12 @@ def read_frames(run: Path) -> list[tuple[float, float]]:
     return []
 
 
-def _f(x: str) -> float | None:
+def _f(x: str | None) -> float | None:
     try:
-        return float(x)
+        value = float(x)
     except (TypeError, ValueError):
         return None
+    return value if math.isfinite(value) else None
 
 
 def read_sysload(path: Path, offset_s: float) -> list[Sample]:
@@ -95,8 +108,8 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
                 continue
             out.append(Sample(
                 t=t - offset_s,
-                cpu_other=_f(row.get("cpu_other_pct")) or 0.0,
-                cpu_game=_f(row.get("cpu_game_pct")) or 0.0,
+                cpu_other=_f(row.get("cpu_other_pct")),
+                cpu_game=_f(row.get("cpu_game_pct")),
                 game_fg=row.get("game_fg") == "1",
                 fg_name=row.get("fg_name") or "",
                 pstate=row.get("gpu_pstate") or "",
@@ -109,7 +122,7 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
 
 def contention_reasons(s: Sample, other_cpu: float, require_fg: bool) -> list[str]:
     r = []
-    if s.cpu_other >= other_cpu:
+    if s.cpu_other is not None and s.cpu_other >= other_cpu:
         r.append(f"other_cpu>={other_cpu:g}%")
     if require_fg and not s.game_fg:
         r.append("not_foreground")
@@ -139,6 +152,7 @@ def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_
         i = bisect.bisect_left(ts, t)
         if i >= len(samples) or samples[i].t - t > max_gap_s:
             res.slow_unsampled += 1
+            res.unsampled_reasons["no_covering_sample"] += 1
             continue
         s = samples[i]
         reasons = contention_reasons(s, other_cpu, require_fg)
@@ -149,6 +163,9 @@ def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_
             for item in s.top.split(";")[:3]:
                 if ":" in item:
                     res.contenders[item.split(":", 1)[0]] += 1
+        elif s.cpu_other is None:
+            res.slow_unsampled += 1
+            res.unsampled_reasons["cpu_other_unavailable"] += 1
         else:
             res.slow_clean += 1
             res.clean_slow_list.append((round(t, 2), round(ms, 1), round(s.cpu_other, 1)))
@@ -169,7 +186,14 @@ def main(argv=None) -> int:
                     help="count 'game not in foreground' as contention (s24 A/B E1/E2: no effect on its own, so off by default)")
     ap.add_argument("--json", type=Path, default=None)
     a = ap.parse_args(argv)
-    frames = read_frames(a.run_dir)
+    try:
+        frames = read_frames(a.run_dir)
+    except FrameClockError as exc:
+        status = "invalid_frame_clock"
+        print(f"{status}: {exc}", file=sys.stderr)
+        if a.json:
+            a.json.write_text(json.dumps({"status": status, "error": str(exc)}, indent=2), encoding="utf-8")
+        return 2
     sl = a.sysload or (a.run_dir / "sysload.csv")
     if not frames or not sl.exists():
         print(f"missing frames.csv/frametimes.csv or {sl}", file=sys.stderr)
@@ -181,6 +205,8 @@ def main(argv=None) -> int:
     print(f"sysload seconds {r.seconds_sampled}, contended {r.seconds_contended}")
     if r.reasons:
         print("reasons:", ", ".join(f"{k}={v}" for k, v in r.reasons.most_common()))
+    if r.unsampled_reasons:
+        print("unsampled reasons:", ", ".join(f"{k}={v}" for k, v in r.unsampled_reasons.most_common()))
     if r.contenders:
         print("top other processes during contended slow frames:",
               ", ".join(f"{k}={v}" for k, v in r.contenders.most_common(8)))
@@ -192,6 +218,7 @@ def main(argv=None) -> int:
             "slow_contended": r.slow_contended, "slow_unsampled": r.slow_unsampled,
             "seconds_sampled": r.seconds_sampled, "seconds_contended": r.seconds_contended,
             "reasons": dict(r.reasons), "contenders": dict(r.contenders.most_common(20)),
+            "unsampled_reasons": dict(r.unsampled_reasons),
             "clean_slow": r.clean_slow_list, "other_cpu_pct": a.other_cpu, "offset_s": a.offset_s,
         }, indent=2), encoding="utf-8")
     return 0

@@ -71,12 +71,22 @@ Wnioski:
 4. `tools/pcperf/pacing_attribution.py` dzieli klatki > progu na **czyste / zakłócone / bez próbki** (`pacing.json`).
    Zakłócona sekunda: inne procesy ≥ 10 % CPU maszyny albo GPU w stanie P3+ (WORKING_VALUE); reguła „gra nie na
    pierwszym planie” tylko na żądanie (`--require-foreground`) — sam brak fokusu w trybie bez ramki nie szkodził (E1/E2).
+   Doprecyzowanie B-252. Klatka czysta wymaga skończonego odczytu `cpu_other_pct`, w tym poprawnego 0%.
+   Przy braku takiego odczytu wystarczający sygnał GPU lub opcjonalnej reguły fokusu nadal oznacza zakłócenie.
+   Brak odczytu bez sygnału zakłócenia oraz brak pasującego wiersza wchodzą do `slow_unsampled`.
+   Raport rozlicza oba powody w `unsampled_reasons` jako `cpu_other_unavailable` i `no_covering_sample`.
 5. **Protokół bramki 3 (propozycja dla lidera/właściciela):** przejazd bez ramki, z sondą; ważny, gdy ≤ 2 % sekund
    zakłóconych (WORKING_VALUE); liczenie klatek > 40 ms do zdarzenia „Cel” (bez postoju). Na czas przejazdu bramkowego
    lider nie startuje agentów ani worktree.
 6. ProjectSettings: bez zmian.
 
 ## Konsekwencje
+
+- B-398: `frames.csv` ma czas względny wobec początku okna. Atrybucja dodaje skończone, nieujemne
+  `run.json → recording.windowStartRealtime_s` przed filtrowaniem czasu i dopasowaniem próbki sondy. Zero jest prawidłowe.
+  Przy braku lub błędzie metadanych CLI zwraca 2 oraz `invalid_frame_clock` w komunikacie i w żądanym raporcie JSON.
+  Taki raport zawiera diagnozę pola. Starszy `frametimes.csv` ma już czas playera i działa bez `run.json`.
+
 - Wyniki przejazdów #5/#6 nie są dowodem regresji gry; trzeba je powtórzyć z sondą na naprawdę wolnej maszynie.
 - Zostaje realny problem: ~1 klatka 40–90 ms na aktywację/zwolnienie kafla. Do zbadania profilerem na buildzie
   `-Development` (znacznik klatki aktywacji: `allowSceneActivation` → integracja sceny, `[WORLD] collision cooked`,
