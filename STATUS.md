@@ -2680,3 +2680,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zmieniono raport G3. Znane SHA-256 grupują wyniki pod nazwą APK, względne ścieżki rozróżniają przebiegi, a brak hasha pozostaje jawny. Konflikt daje FAIL/1, zgodne i historyczne wejścia PASS/0. Testy G3: 86 zaliczonych, 6 pominiętych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -rs -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony. Cztery bramki GIS: 77 zaliczonych. G3: 86 zaliczonych, 6 pominiętych przez warunek POSIX. Obejrzano PNG przed/po i archiwalne High clear/overcast. Arkusze CLI przed/po mają identyczny SHA-256.
+- Opublikowano WYNIKI.md z wierszem ODBIOR-12. Wystąpienie konfliktu w archiwum #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b434-s25/WYNIKI.md'`.
