@@ -2463,3 +2463,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest 84/84 w 57,97 s. Obejrzano archiwalne plansze High clear i overcast. Opublikowano WYNIKI.md z B-407–B-410, sprawdzono 11 sum SHA-256 i 22 odsyłacze. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline e7314689c..codex-backlog-r21-s25`, potem wprowadzenie propozycji i odbiór według WYNIKI.md.
+
+## codex-b407-s25
+
+- Krok 1. Audyt bazy 3b88f46d9, HANDOVER, raportów i ADR 0296 potwierdził otwarte B-407. Lokalny eksport binarny ma 17 644 652 B i wersję 7400. Skrypt sprawdza jedynie istnienie ścieżki.
+- Następny krok. Odtworzyć przypadki na kopii za pomocą `pwsh -NoProfile -File tests/scripts/test-cab-lod0.ps1 -Observe`.
+
+- Krok 2. Próby na kopiach wejść przed zmianą: 5/15. Kontrola akceptowała katalog, puste, obcięte i zablokowane wejście, a tryb Build skopiował FBX obcięty o 1 B.
+- Następny krok. Wspólna kontrola binarnego FBX w `scripts/cab-lod0.ps1`, potem `pwsh -NoProfile -File tests/scripts/test-cab-lod0.ps1`.
+
+- Krok 3. Wspólna kontrola nagłówka, granic sekcji i stopki FBX zwraca kod 2 dla wadliwego wejścia i eksportu tymczasowego. Regresja 15/15 po zmianie. Blender 4.2.16 odczytał rzeczywisty FBX 7400: 22 siatki, 107 641 wielokątów.
+- Następny krok. Sprawdzić `Get-Content artifacts/codex-b407-s25/pytest-gis.log`, obejrzeć plansze PNG i opublikować `artifacts/codex-b407-s25/WYNIKI.md`.
+
+- Krok 4. GIS 77/77 w 65,73 s. Obejrzano cztery PNG: wyniki prób przed i po oraz archiwalne ujęcia High clear/overcast. Raport i dowody skopiowano ze zgodnością SHA-256 10/10. Unity i pełny bake pozostają do odbioru. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git log --reverse --oneline 3b88f46d9..codex-b407-s25`, potem `pwsh -NoProfile -File scripts/cab-lod0.ps1 -Require` i DrivingLab High clear/overcast według WYNIKI.md.
