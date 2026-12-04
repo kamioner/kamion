@@ -2069,3 +2069,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b256-s25 · audyt
+
+- ADR 0339 i raport rundy 12 potwierdzają wspólne kodowanie zer i braków CHM. Pilotażowe metadane zgłaszają `missing_share = 0.0` po zaokrągleniu. Oba lokalne archiwa GUGiK są dostępne do odczytu.
+- Następny krok. `git diff -- tools/worldgen/streetscape tests/gis/test_forest_chm_0339.py` po dodaniu licznika ważnych próbek i fallbacku.
