@@ -2215,3 +2215,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Generator i wzorce zawierają 165 stacji na 36 trasach. G01 man[0] ma 144,78 m. Wzorzec zachował wszystkie dotychczasowe oczekiwania. CLI i xUnit sprawdzają stacje, a starszy wzorzec otrzymuje komunikat o pominięciu kontroli.
 - Następny krok: dotnet test tools/nav-runner/NavRunner.sln -c Release.
+
+## codex-b298-s25 · odbiór offline
+
+- .NET 162/162, GIS 77/77. G01 9999 m daje 2 zamiast 0; poprawny i starszy wzorzec dają 0. Obejrzano wykresy przed i po oraz archiwalne High clear/overcast. Dowody i propozycja wpisu w artifacts/codex-b298-s25/WYNIKI.md.
+- Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 027bf9722..codex-b298-s25. Kafle do odświeżenia: 0. Kontrola Unity opisana w raporcie.
