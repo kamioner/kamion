@@ -2543,3 +2543,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r24-s25 — raport gotowy
 - `WYNIKI.md` zawiera B-417–B-419, kolejność i kryteria odbioru, propozycję do ODBIOR-12 oraz kontrolę po publikacji #12. Raport i dowody skopiowano do głównego katalogu artifacts, sprawdzono SHA-256 i odnośniki. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r24-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b419-s25 — rozpoznanie
+- Baza `77389938e`. Raport rundy 24, HANDOVER, ADR 0333 i kod potwierdzają otwarte B-419.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b419-s25/proba.py przed`.
