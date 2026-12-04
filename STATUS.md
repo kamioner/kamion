@@ -2535,3 +2535,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r24-s25 — próby rozstrzygające
 - Odtworzono trzy przypadki w trzech plikach. Odrzucony SBS nadpisał 1/3 plików publikacji, gradient zmienił się po edycji wykluczonych pikseli, a atrybucja z pustego okna zwróciła kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-backlog-r24-s25 — weryfikacja offline
+- Cztery bramki GIS 77/77, testy SBS i atrybucji PC 138/138. Obejrzano dwie plansze z prób oraz archiwalne ujęcia Visual QA High clear i overcast. Świeże ujęcia #12 pozostają UNVERIFIED.
+- Następny krok po zapisie raportu: `Get-Content artifacts/codex-backlog-r24-s25/WYNIKI.md -Encoding utf8`.
