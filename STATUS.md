@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Archiwalna siatka dała −0,039 m przy starym cokole. Eksport Blender z głębokością 1,55 m daje +0,011 m bez przesunięcia kotwicy. LOD0/1: 11 673/2 922 → 11 659/2 922 trójkątów.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 -t 6 -P artifacts/codex-b255-s25/render.py`
+
+## codex-b255-s25 · przekazanie
+
+- Końcowy pytest przez `wgpy.cmd`: 145/145, w tym 77 testów budżetowych. Obejrzano przekroje płaski/wcięty i pary Blender LOD0 clear/overcast na archiwalnym terenie Radul.
+- Następny krok lidera po publikacji #12. `git log --oneline 18edbd96a..codex-b255-s25`. Pilot `s8-09` i pięć pozostałych kafli do odświeżenia opisano w `artifacts/codex-b255-s25/WYNIKI.md`.
