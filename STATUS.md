@@ -2405,3 +2405,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na .NET 8.0.34 współbieżny GC dał 14/1024 wskazań 8112 B w pustym oknie, po wyłączeniu 0/1024. Kontrola 88 B: 1024/1024 w obu fazach. GIS 77/77. Obejrzano PNG przed i po, skopiowano i zweryfikowano raport oraz dowody w artifacts/codex-navflaky-s25. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git show d165c3ca3 -- tools/nav-runner`, następnie kontrola Unity opisana w WYNIKI.md po zajęciu slotu heavy.
+
+## 2026-12-04 · codex-b402-s25
+
+- Krok 1. HANDOVER, raport rundy 19 i raport B-115 potwierdzają otwarte B-402. Przeczytano ADR 0106 i 0260. Bazowa macierz PowerShell w artifacts/codex-b402-s25/przed.csv obejmuje oba percentyle i oba limity FPS.
+- Następny krok po zmianie. `pwsh -NoProfile -File tests/scripts/test-gate3-budget.ps1`.
