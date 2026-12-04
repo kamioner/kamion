@@ -2787,3 +2787,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-446–B-448, kolejką i kryteriami, wierszem ODBIOR-12 oraz kontrolą po publikacji #12. Zweryfikowano 24/24 sum SHA-256 i 20/20 odsyłaczy. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r33-s25/WYNIKI.md'` i zlecić trzy wiersze z kolejki.
+
+### codex-b448-s25 — górna połowa rozłącznych zacieków
+- Runda 33 i historia kodu potwierdzają otwarte B-448. B-394 i B-429 obejmują wymiary i kompletność par. W obecnym kodzie środek obejmuje całą kolumnę.
+- Następny krok po dodaniu próby regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
