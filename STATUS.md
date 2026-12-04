@@ -2746,3 +2746,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r32-s25 — nowe luki offline
 - Baza 1d1da46d8 zawiera poprawki B-440–B-442. Przeczytano reguły, HANDOVER i BACKLOG oraz zestawiono rundy 10–31. Do prób wybrano licznik GC, komplet par masek i krótki klip głosu.
 - Następny krok po zapisaniu sond: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r32-s25/proby.py`.
+
+- Odtworzono trzy luki przez CLI. Cofnięcie licznika GC zmienia FAIL na PASS, zgubiona maska podnosi medianę kontrastu 2,5→3,0 przy kodzie 0, a 10 ms tonu zrywa raport GPS bez JSON.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pc_metrics.py tests/scripts/test_paint_contrast.py tools/audio/tests/test_voice_qa.py` i obejrzenie czterech PNG.
