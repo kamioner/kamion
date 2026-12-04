@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Plansze przed/po obejrzane. Próba syntetyczna potwierdziła zachowanie kanałów CHM z obrysem BDOT, pustą listą i bez źródła. W Dojlidach 114 540 → 140 625 komórek maski, bez ubytku w dotychczasowym zasięgu.
 - Odtworzenie. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b257-s25/make-evidence.py`
+
+## codex-b257-s25 · przekazanie
+
+- Końcowy pytest: 109 zaliczonych, wszystkie cztery testy zestawów budżetowych zielone. Unity i świat pozostają do odbioru po publikacji #12. Jedyny kandydat do odświeżenia po przygotowaniu CHM: `bialystok-dojlidy`.
+- Dla lidera po publikacji #12. `git log --first-parent --oneline 18edbd96a..codex-b257-s25`. Kryteria i komendy odbioru w `artifacts/codex-b257-s25/WYNIKI.md`.
