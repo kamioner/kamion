@@ -154,21 +154,22 @@ RUN = "t-overcast"
 
 
 def make_run(tmp_path: Path, n: int = 3, *, skip: set[int] = frozenset(), same: bool = False, extra_log: str = "",
-             done: bool = True, manifest: bool = True, failed: int = 0):
+             done: bool = True, manifest: bool = True, failed: int = 0, lighting: str = "overcast"):
     poses = [{"index": i, "id": f"sbs-g3-a-{i}00"} for i in range(1, n + 1)]
-    d = tmp_path / "overcast"
+    d = tmp_path / lighting
     d.mkdir()
     shots, log = [], ["[BOOT] Kamion 0.1.0 dev"]
     for p in poses:
         if p["index"] in skip:
             continue
-        name = gp.frame_name(p, "overcast")
+        name = gp.frame_name(p, lighting)
         (d / name).write_bytes(png(0 if same else p["index"]))
         shots.append({"index": p["index"], "id": p["id"], "file": name, "status": "OK"})
         log.append(f"[G3POSE] SHOT {p['index']}/{n} id={p['id']} file={name}")
     if manifest:
-        (d / "manifest.json").write_text(json.dumps({"schema": gp.CAPTURE_SCHEMA, "run": RUN, "failed": failed, "timeout": 0,
-                                                     "errors": [], "shots": shots}), encoding="utf-8")
+        (d / "manifest.json").write_text(json.dumps({"schema": gp.CAPTURE_SCHEMA, "run": RUN, "lighting": lighting,
+                                                     "failed": failed, "timeout": 0, "errors": [], "shots": shots}),
+                                          encoding="utf-8")
     if extra_log:
         log.append(extra_log)
     if done:
@@ -241,6 +242,40 @@ def test_cli_winargs_and_verify(tmp_path, capsys):
     assert gp.main(["verify", "--dir", str(tmp_path), "--log", str(tmp_path / "none.log"), "--run", "r", "--lighting", "overcast"]) == 6
     v = json.loads(capsys.readouterr().out)
     assert v["planned"] == 46 and len(v["missing"]) == 46 and "player log missing" in v["problems"][0]
+
+
+@pytest.mark.parametrize(("lighting", "recorded", "problem"), [
+    ("clear", "clear", None),
+    ("overcast", "overcast", None),
+    ("lowsun", "lowsun", None),
+    ("LP_Clear", "LP_Clear", None),
+    ("overcast", "clear", "manifest lighting mismatch: got 'clear', expected 'overcast'"),
+    ("overcast", None, "manifest lighting missing (expected 'overcast')"),
+    ("overcast", "", "manifest lighting missing (expected 'overcast')"),
+    ("overcast", 42, "manifest lighting unknown: got 42, expected 'overcast'"),
+    ("foggy", "foggy", "manifest lighting unknown: got 'foggy', expected 'foggy'"),
+])
+def test_cli_verify_manifest_lighting(tmp_path, capsys, monkeypatch, lighting, recorded, problem):
+    folder, poses, log = make_run(tmp_path, n=1, lighting=lighting)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    log_path = tmp_path / "Player.log"
+    log_path.write_text(log, encoding="utf-8")
+    manifest_path = folder / gp.MANIFEST_NAME
+    manifest = load(manifest_path)
+    if recorded is None:
+        del manifest["lighting"]
+    else:
+        manifest["lighting"] = recorded
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    exit_code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN, "--lighting", lighting])
+    verdict = json.loads(capsys.readouterr().out)
+    assert exit_code == (0 if problem is None else 6)
+    assert verdict["problems"] == ([] if problem is None else [problem])
+    assert verdict["pngs"] == 1
+    assert verdict["log"]["done"]["captured"] == 1
 
 
 @pytest.mark.parametrize("case", ["full", "signature_only", "ihdr_only", "bad_zlib", "bad_filter", "missing_iend", "bad_crc"])

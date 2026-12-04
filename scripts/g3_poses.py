@@ -220,6 +220,7 @@ PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 # Lines of a Unity Player.log that make a run suspicious (same idea as build-windows.ps1 -Run).
 LOG_BAD = re.compile(r"\b\w*Exception\b|Crash!!!|Shader error|\bFatal error\b", re.IGNORECASE)
 LIGHTING_REFUSED = ("dusk",)   # review P2-4: lamps follow the player camera, not the pose camera (ADR 0246 Konsekwencje)
+LIGHTING_PRESETS = ("clear", "overcast", "lowsun", "dusk", "night")  # DrivingLabSceneBuilder.k_Presets
 
 
 def sanitize_token(s: str, max_len: int) -> str:
@@ -401,6 +402,15 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
     if manifest is not None:
         if manifest.get("schema") != CAPTURE_SCHEMA:
             problems.append(f"manifest schema {manifest.get('schema')!r} != {CAPTURE_SCHEMA}")
+        else:
+            manifest_lighting = manifest.get("lighting")
+            if manifest_lighting is None or manifest_lighting == "":
+                problems.append(f"manifest lighting missing (expected {lighting!r})")
+            elif (not isinstance(manifest_lighting, str)
+                  or manifest_lighting.lower().removeprefix("lp_") not in LIGHTING_PRESETS):
+                problems.append(f"manifest lighting unknown: got {manifest_lighting!r}, expected {lighting!r}")
+            elif manifest_lighting != lighting:
+                problems.append(f"manifest lighting mismatch: got {manifest_lighting!r}, expected {lighting!r}")
         if manifest.get("run") != run_id:
             problems.append(f"manifest run {manifest.get('run')!r} != {run_id!r} (stale folder?)")
         shots = manifest.get("shots") or []
