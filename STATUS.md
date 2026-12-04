@@ -2518,3 +2518,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt bazy 9d694f010, HANDOVER, raportów i ADR 0047/0343 potwierdził otwarte B-414. Przy 0 badanych wierzchołków `check_fit.py` nadal zwraca sukces, jeśli rama szyby jest poprawna.
 - Następny krok. Po dodaniu prób FBX uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/blender/test_check_fit.py` na kodzie bazowym.
+
+- Krok 2. Próby na Blenderze 4.2.16 odtworzyły dwa błędne sukcesy (sama kotwica i siatki pomijane przez filtr). Poprawne LOD1 dało 24 600/0, a próbka z penetracją została odrzucona przy 3/1503 i ułamku 0,002.
+- Następny krok. Dodać warunek dla pustej próbki w `check_fit.py` i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/blender/test_check_fit.py`.
