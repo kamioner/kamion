@@ -2765,3 +2765,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt pomija plik bez kompletnej ramki RMS, raportuje nazwę i kontynuuje katalog z kodem 1. Dodano regresje 441/881/882 i kontrolę poprawnego rekordu z PNG.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b445-s25/proba.ps1 -Stan po`.
+
+- Odbiór CLI potwierdza 1 rekord i 1 PNG dla katalogu 441 próbek + ton, ścisły JSON, granicę 881/882 oraz zgodność 12 metryk i SHA-256 PNG. Obejrzano cztery PNG, w tym archiwalne High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-b445-s25/pytest-*.log -Tail 10` po zakończeniu pełnych zestawów, potem uzupełnić WYNIKI.md.
