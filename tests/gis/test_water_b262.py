@@ -75,22 +75,33 @@ def test_touching_branch_and_two_uncovered_ends_have_stable_fragment_ids():
     ]
 
 
+def test_parallel_route_rejoining_survey_does_not_create_a_buffered_channel():
+    survey = shapely.box(0, 0, 50, 8)
+    axis = shapely.LineString([(3, 5), (10, 15), (40, 15), (47, 5)])
+    osm = axis.buffer(2.0)
+    p = water.Plan(sources(survey, osm, axis), (0, 0), _HF(np.full((31, 51), 100.0)),
+                   shapely.box(0, 0, 50, 30), shapely.Polygon())
+    assert p.flow.equals(survey)
+    assert p.report["channel_rejections"][0]["src"] == "osm:way/2:0"
+
+
 @pytest.mark.parametrize("region", ["dk65-02", "dk65-03"])
 def test_dk65_surveyed_suprasl_banks_have_priority(region):
     src = water.load(region)
     flow, _, report = water.water_outlines(src, (0, 0))
     ids = {b["src"] for b in report["bodies"] if b["src"].startswith("osm:") and b["kind"] == "river"}
-    assert ids == ({"osm:way/227056750:0"} if region == "dk65-02" else set())
+    assert ids == set()
     union = shapely.union_all(flow)
     # OSM describes a wider bend of the Supraśl immediately southeast of the DK65 bridge.
-    # Keep BDOT at this bend even when the nearby Biała continuation is restored.
+    # Keep BDOT at this bend and around the dry shortcut across the bend of the Biała.
     if region == "dk65-02":
-        assert union.covers(shapely.Point(769390, 597856))
-        osm = next(a for a in src["osm"]["areas"] if a["osm_id"] == 779502413)
+        assert not union.covers(shapely.Point(769390, 597856))
+        osm = next(a for a in src["osm"]["areas"] if a["osm_id"] == 309441964)
         survey = shapely.union_all([
             shapely.geometry.shape(f["geometry"]) for f in src["bdot10k"]["OT_PTWP_A"]
             if f["props"].get("rodzaj") == "woda płynąca"
         ])
-        competing_bank = shapely.geometry.shape(osm["geometry"]).difference(survey)
+        bridge_frame = shapely.box(768838, 597868, 769088, 598008)
+        competing_bank = shapely.geometry.shape(osm["geometry"]).difference(survey).intersection(bridge_frame)
         assert competing_bank.area > 0
         assert union.intersection(competing_bank).area == pytest.approx(0, abs=1e-6)

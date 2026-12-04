@@ -280,6 +280,12 @@ def _shore_cut(a, b):
     return shapely.LineString([a - extension, b + extension])
 
 
+def _rejoins_outline(line, outlines):
+    start, end = shapely.Point(line.coords[0]), shapely.Point(line.coords[-1])
+    return any(part.distance(start) < GEOMETRY_EPS_M and part.distance(end) < GEOMETRY_EPS_M
+               for part in outlines)
+
+
 def _uncovered_reaches(poly, bdot, axes):
     """Recover reaches with an entire cross section outside BDOT, cutting off competing bank strips."""
     axes = [part for axis in axes if axis.intersects(poly)
@@ -289,10 +295,13 @@ def _uncovered_reaches(poly, bdot, axes):
         axes = _straight_axis(poly)
     x0, y0, x1, y1 = poly.bounds
     reach = math.hypot(x1 - x0, y1 - y0)
+    surveyed = _polygon_parts(bdot)
     cuts, open_sections = [], []
     for axis in axes:
         for line in _parts(axis.difference(bdot)):
-            if line.geom_type != "LineString":
+            # A second path between two points on one surveyed body can be an
+            # outdated alignment (DK65: Biała). The continuous outline wins.
+            if line.geom_type != "LineString" or _rejoins_outline(line, surveyed):
                 continue
             coords = np.asarray(line.coords)
             sections = {}
@@ -300,10 +309,15 @@ def _uncovered_reaches(poly, bdot, axes):
                 if np.array_equal(a, b):
                     continue
                 middle = (a + b) / 2
+                point = shapely.Point(middle)
+                if not poly.contains(point):
+                    continue
                 section = _cross_section(poly, middle, b - a, reach)
                 if section is not None and section.intersection(bdot).length < GEOMETRY_EPS_M:
-                    open_sections.append(shapely.Point(middle))
+                    open_sections.append(point)
                     sections[tuple(middle)] = section
+            if not sections:
+                continue
             for end, neighbor in ((coords[0], coords[1]), (coords[-1], coords[-2])):
                 if np.array_equal(end, neighbor) or bdot.boundary.distance(shapely.Point(end)) >= GEOMETRY_EPS_M:
                     continue
@@ -407,10 +421,21 @@ class Plan:
                           "width": float(wd) if wd else DEFAULT_WIDTH_M["stream"]})
         # OSM channels outside every outline become buffered channels (streams without a polygon)
         chan = []
+        padded_flow = flow_u.buffer(1.0)
+        known_bodies = _polygon_parts(padded_flow)
+        self.report["channel_rejections"] = []
         for ln in lines:
             if not ln["osm"]:
                 continue
-            rest = ln["g"].difference(flow_u.buffer(1.0)) if not flow_u.is_empty else ln["g"]
+            rest = ln["g"].difference(padded_flow)
+            parts = _parts(rest)
+            reaches = [p for p in parts if p.geom_type == "LineString" and not _rejoins_outline(p, known_bodies)]
+            rejected_m = rest.length - sum(p.length for p in reaches)
+            if rejected_m >= GEOMETRY_EPS_M:
+                rest = shapely.union_all(reaches)
+                self.report["channel_rejections"].append(
+                    {"src": ln["src"], "why": "axis leaves and rejoins the same water body",
+                     "length_m": round(rejected_m, 3)})
             if rest.length >= 3.0:
                 chan.append(rest.buffer(ln["width"] / 2.0, cap_style="flat", join_style="round"))
         if chan:
