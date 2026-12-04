@@ -2320,3 +2320,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16 B-349: włączono codex-b349-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
 - Następny krok: `git merge --no-ff --no-commit codex-b346-s25`
+
+- r16 B-346: włączono codex-b346-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b342-s25`

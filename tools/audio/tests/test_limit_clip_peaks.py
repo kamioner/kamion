@@ -47,7 +47,8 @@ def audit_bank(tmp_path, monkeypatch):
 
     def run(input_rows):
         with audit.open("w", newline="", encoding="utf-8") as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            fields = list(dict.fromkeys(key for row in input_rows for key in row))
+            writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
             writer.writerows(input_rows)
         limiter.main()
@@ -72,10 +73,12 @@ def test_duplicate_target_refuses_entire_audit(audit_bank, duplicate_path, capsy
     assert [sha(path) for path in (*clips, manifest)] == before
 
 
-def test_unique_targets_report_each_correction_and_update_gps_manifest(audit_bank, capsys):
+@pytest.mark.parametrize("missing_el", [False, True])
+def test_unique_targets_report_each_correction_and_update_gps_manifest(audit_bank, capsys, missing_el):
     clips, manifest, rows, run = audit_bank
     before = [sha(path) for path in clips]
-    run(rows)
+    missing = {"path": "ElevenLabs/Clips/sfx/missing.wav", "el_manifest_status": "missing"}
+    run([*rows, missing] if missing_el else rows)
 
     report = list(csv.DictReader(io.StringIO(capsys.readouterr().out)))
     assert [row["path"] for row in report] == [row["path"] for row in rows]
