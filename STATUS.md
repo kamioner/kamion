@@ -2369,3 +2369,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_adpcm_sim.py')`
 - Krok 2. Wdrożono `null` dla zerowej mocy sygnału w mierzonym paśmie, ścisły zapis pliku i stdout oraz podpis wykresu dla ciszy.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','--basetemp','artifacts/codex-b369-s25/pytest-after','tools/audio/tests')`
+- Krok 3. Test regresji przeszedł dla pliku i stdout. Zestaw audio 220/220, cztery bramki budżetowe GIS 77/77. Obejrzano PNG przed i po. Dowody i raport w `artifacts/codex-b369-s25/`.
+- Następny krok dla lidera po publikacji #12. `git log --reverse --oneline 67afc2883..codex-b369-s25`
