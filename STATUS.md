@@ -2385,3 +2385,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b387-s25
 - Krok 1. B-387 otwarte według raportu rundy 18, HANDOVER i historii `tools/telemetry/plot.py`. Parser pomija brakujące pozycje w trakcie składania kolumn. Odczytano kontrakt obu producentów oraz ADR 0195.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b387-s25/proba.py przed`
+- Krok 2. Próba przed zmianą: urwany rekord nr 3 dał 3 czasy i 2 prędkości, a Matplotlib przerwał bez wskazania pola. Pełne ślady Unity i .NET zachowały 2768 i 600 próbek. Zapisano PNG i log przed.
+- Następny krok po wdrożeniu: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_telemetry_plot.py`
