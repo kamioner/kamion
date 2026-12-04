@@ -2023,3 +2023,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `rollback_m` liczy największe cofnięcie względem pozycji i osi przodu ciągnika z początku okna kontroli. Definicję opisano w `docs/PHYSICS_VALIDATION.md`.
 - Następny krok. `dotnet test tools/physics-runner/Tests/Tests.csproj -c Release`, potem `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-b246-s25/po`
+
+## codex-b246-s25 · walidacja offline
+
+- .NET 358/358, runner 161/161 scenariuszy i 999/999 kontroli, budżety GIS 77/77. HSA +6% po zmianie: pusty 2,221 mm / 4,688 s, 40 t 2,387 mm / 5,058 s. Limit 50 mm (WORKING_VALUE) spełniony w obu przebiegach.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/codex-b246-s25/wykresy.py`
