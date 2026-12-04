@@ -40,7 +40,7 @@ namespace PhysicsRunner.Tests
         [InlineData(true)]
         public void Write_RejectsInvalidHeaderAndPreservesExistingGolden(bool duplicate)
         {
-            WriteTrace(GoldenPath, Golden.Columns, 1);
+            WriteTrace(GoldenPath, Golden.Columns, 2);
             var previous = File.ReadAllBytes(GoldenPath);
             WriteTrace(FreshPath, WithInvalidHeader("a_lat", duplicate), 10);
 

@@ -2223,3 +2223,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - SDK .NET 10 wskazał metodę odwracającą tablicę w miejscu. Test wskazuje teraz jawnie `Enumerable.Reverse`.
 - Następny krok: dotnet test tools/physics-runner -c Release
+
+- Próba zachowania wzorca używa dwóch istniejących wierszy i jednego nowego. Porównanie bajtów wykryje także zapis przed zgłoszeniem błędu.
+- Następny krok: dotnet test tools/physics-runner -c Release --filter 'FullyQualifiedName~Golden'
