@@ -25,10 +25,11 @@ def test_runoff_cli_reports_missing_sides_and_keeps_valid_metrics(tmp_path, expl
 
     cmd = [sys.executable, "-B", str(SCRIPT), str(on), str(off)]
     valid = subprocess.run(cmd + [camera], capture_output=True, text=True, check=True)
-    name, metrics = valid.stdout.strip().split(" ", 1)
+    name, payload = valid.stdout.strip().split(" ", 1)
+    metrics = json.loads(payload)
     assert name == camera
-    assert json.loads(metrics)["px_ge3"] == 264
-    assert json.loads(metrics)["p99_dark"] == 25.0
+    assert metrics["px_ge3"] == 264
+    assert metrics["p99_dark"] == 25.0
     assert valid.stderr == ""
 
     frame.save(on / "only_on.png")

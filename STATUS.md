@@ -2628,3 +2628,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano regresje dla jawnego wyboru i autoodkrywania. Na bazie oba nowe warianty wykazały kod 0 zamiast 1; test wymiarów B-394 przeszedł.
 - Następny krok — `git diff -- scripts/runoff_ab.py` po dodaniu unii wejść on/off i diagnostyki.
+
+- CLI wykrywa kamery po obu stronach, zgłasza brak on/off na stderr i zwraca kod 1 po przeliczeniu pozostałych par. Wszystkie 3 testy CLI przeszły, w tym 264 px / p99 25,0 i przypadek B-394.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
