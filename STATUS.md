@@ -2755,3 +2755,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-443–B-445 oraz dowody. Zgodność 43/43 plików po SHA-256 i 25/25 odsyłaczy. Świeże kadry #12 UNVERIFIED. Unity, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r32-s25/WYNIKI.md'` i zlecić B-443, B-444, B-445 według kryteriów.
+
+### codex-b444-s25 — komplet par do pomiaru oznakowania
+- Sprawdzono HANDOVER, raport rundy 32, B-357, B-428 i ADR 0049. Na bazie 8e9877087 brak maski daje kod 0, obniża liczbę kamer z 2 do 1 i podnosi medianę Y′ z 2,5 do 3,0.
+- Następny krok po wdrożeniu opcji CLI: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
