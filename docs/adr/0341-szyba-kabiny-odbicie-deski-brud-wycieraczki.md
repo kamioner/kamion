@@ -64,6 +64,20 @@ Wycinki skalują się względem wymiarów kadru i zachowują natywne piksele. Ok
 w rozdzielczości wejściowej, więc wartości `hp-sigma` porównuj w tej samej rozdzielczości. Błędna lub
 niekompletna para daje kod 2 i komunikat dla danej kamery przed zapisem wyników całej serii.
 
+**Odbiór kompletności (B-401).** Dla obu stanów zapisz główne PNG w katalogach `High-clear`
+i `High-overcast`, a jako `out` wskaż świeży katalog wyników. Uruchom:
+
+```powershell
+& $wg -B tools/rendering/windscreen_measure.py before after out --tier High --lighting clear overcast --cameras cab-driver cab-dash
+```
+
+`$wg` wskazuje na `scripts/cli-jobs/wgpy.cmd`. Podaj wszystkie trzy opcje razem. Każda kombinacja
+pogody i kamery wymaga PNG po obu stronach. Brak plików daje kod 2 i listę brakujących ścieżek
+przed zapisem. Pełny przebieg dla powyższego zestawu daje cztery wiersze pomiarów.
+Do pomiaru doraźnego jednej pary umieść po jednym PNG tej samej kamery w odpowiadających sobie
+podkatalogach `before` i `after`, po czym wywołaj skrypt z samymi argumentami `before after out`.
+Takie wywołanie wykrywa dostępne pary na podstawie zawartości katalogów.
+
 - **Czytelność drogi zachowana:** kontrast wysokich częstotliwości drogi przez dolną szybę (σ górnoprzepustowe, okno 7 px)
   ×1,00–1,01 we wszystkich 12 kadrach; średnia luma drogi −0,2…+0,1 pkt %. Bez mlecznej zasłony: mediana światła
   dodanego na szybie 0,00 (clear, overcast, lowsun).

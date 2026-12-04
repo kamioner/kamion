@@ -73,3 +73,81 @@ def test_invalid_later_pair_leaves_no_partial_output(tmp_path, monkeypatch, caps
     assert "High-overcast" in stderr and "cab-dash" in stderr
     assert expected in stderr
     assert not out.exists()
+
+
+@pytest.mark.parametrize(
+    "omitted",
+    [
+        (),
+        (("after", "overcast", "cab-dash"),),
+        (("before", "overcast", "cab-dash"), ("after", "overcast", "cab-dash")),
+        tuple((side, "overcast", cam) for side in ("before", "after") for cam in ("cab-driver", "cab-dash")),
+    ],
+    ids=("complete", "missing-one-side", "missing-both-sides", "missing-weather"),
+)
+def test_acceptance_requires_full_matrix(tmp_path, monkeypatch, capsys, omitted):
+    cameras = ("cab-driver", "cab-dash")
+    lighting = ("clear", "overcast")
+    out = tmp_path / "out"
+    expected_outputs = {"measure.txt"}
+    for light in lighting:
+        for cam in cameras:
+            expected_outputs.update(f"{kind}_High-{light}_{cam}.jpg" for kind in ("pair", "diff"))
+            for side in ("before", "after"):
+                if (side, light, cam) not in omitted:
+                    write_frame(tmp_path / side, f"High-{light}", cam, (192, 108))
+    monkeypatch.setattr(
+        sys, "argv",
+        ["windscreen_measure", str(tmp_path / "before"), str(tmp_path / "after"), str(out),
+         "--tier", "High", "--lighting", *lighting, "--cameras", *cameras],
+    )
+
+    if not omitted:
+        windscreen_measure.main()
+        assert {file.name for file in out.iterdir()} == expected_outputs
+        rows = (out / "measure.txt").read_text(encoding="utf-8").splitlines()[1:]
+        assert [row.split()[:2] for row in rows] == [
+            [f"High-{light}", cam] for light in lighting for cam in cameras
+        ]
+        return
+
+    with pytest.raises(SystemExit) as error:
+        windscreen_measure.main()
+    assert error.value.code == 2
+    stderr = capsys.readouterr().err
+    for side, light, cam in omitted:
+        path = tmp_path / side / f"High-{light}" / f"{cam}.png"
+        assert f"High-{light}/{cam}: missing paired PNG ({side}): {path}" in stderr
+    assert stderr.count("missing paired PNG") == len(omitted)
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("acceptance", [[], ["--tier", "High", "--lighting", "clear", "--cameras", "cab-dash"]])
+def test_single_pair(tmp_path, monkeypatch, acceptance):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    for root in (before, after):
+        write_frame(root, "High-clear", "cab-dash", (192, 108))
+    if acceptance:
+        write_frame(before, "High-clear", "cab-driver", (192, 108))
+        write_frame(before, "High-overcast", "cab-dash", (192, 108))
+    monkeypatch.setattr(sys, "argv", ["windscreen_measure", str(before), str(after), str(out), *acceptance])
+
+    windscreen_measure.main()
+
+    assert {file.name for file in out.iterdir()} == {
+        "measure.txt", "pair_High-clear_cab-dash.jpg", "diff_High-clear_cab-dash.jpg"
+    }
+
+
+def test_partial_acceptance_options_are_rejected(tmp_path, monkeypatch, capsys):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    for root in (before, after):
+        write_frame(root, "High-clear", "cab-dash", (192, 108))
+    monkeypatch.setattr(sys, "argv", ["windscreen_measure", str(before), str(after), str(out), "--tier", "High"])
+
+    with pytest.raises(SystemExit) as error:
+        windscreen_measure.main()
+
+    assert error.value.code == 2
+    assert "acceptance requires --tier, --lighting and --cameras together" in capsys.readouterr().err
+    assert not out.exists()

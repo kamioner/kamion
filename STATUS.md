@@ -2409,3 +2409,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b401-s25
 - Krok 1. Przeczytano zasady, raport rundy 19, raport B-359 i ADR 0341. Baza cbada7ece pomija kamerę bez PNG po obu stronach. Brak wdrożenia B-401 w kodzie i wcześniejszych raportach.
 - Następny krok. Dodać jawny zestaw pogód i kamer oraz uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_windscreen_measure.py`.
+- Krok 2. Tryb odbioru wymaga trzech opcji i sprawdza każdą wskazaną parę przed zapisem. Kontrakt opisano w ADR 0341. Regresje pomiaru 16/16, w tym brak jednej strony, obu stron i całej pogody.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem dowody z kadrów archiwalnych.
