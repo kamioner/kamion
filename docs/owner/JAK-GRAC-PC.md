@@ -177,6 +177,19 @@ Podczas jazdy możesz korzystać jednocześnie z klawiatury, pada o układzie Xb
 | Zwalniacz: słabiej | Z | wciśnięcie lewej gałki | `button3` |
 | Tempomat zjazdu | B | — (do przypisania) | — |
 
+#### Pierwsza jazda na placu
+
+W menu wybierz **Plac testowy**. Do ćwiczenia użyj zestawu ze sprzęgniętą naczepą i wolnego fragmentu placu. Zacznij po zamknięciu ustawień i innych paneli. Poniżej są domyślne przypisania. Jeśli je zmieniono, sprawdź je w sekcji 2.5. Gdy w kabinie trudno odczytać prędkość lub bieg, przełącz kamerę na widok zza ciężarówki (C, Tab lub górny przycisk pada).
+
+| Krok | Klawiatura | Pad | Po czym poznasz, że się udało |
+|---|---|---|---|
+| 1. Rozpoznaj postojowy | Bez naciskania klawiszy | Puść spusty i gałki | Zestaw stoi, prędkościomierz pokazuje 0 km/h, wskazanie biegu zaczyna się od D i świeci czerwona kontrolka **POSTOJOWY**. |
+| 2. Zwolnij postojowy | Przytrzymaj S lub ↓ i raz naciśnij Spację | Przytrzymaj lewy spust i raz naciśnij dolny przycisk | **POSTOJOWY** gaśnie. Zestaw nadal stoi na hamulcu roboczym. |
+| 3. Rusz | Puść hamulec i krótko naciśnij W lub ↑ | Puść lewy spust i lekko wciśnij prawy | Zestaw rusza do przodu, a prędkościomierz wskazuje ponad 0 km/h. |
+| 4. Skręć | Przy małej prędkości naciśnij krótko A lub D (albo ← lub →), potem puść | Wychyl lekko lewą gałkę w wybraną stronę, potem puść | Tor ciągnika zakrzywia się w wybraną stronę i naczepa podąża za nim bez kontaktu z przeszkodą. |
+| 5. Zatrzymaj zestaw | Puść gaz i przytrzymaj S lub ↓ | Puść prawy spust i przytrzymaj lewy | Prędkościomierz wskazuje 0 km/h i zestaw przestaje się przesuwać względem oznaczeń placu. |
+| 6. Zabezpiecz zestaw | Nadal trzymaj hamulec, wybierz luz klawiszem 2 i raz naciśnij Spację, potem puść hamulec | Nadal trzymaj lewy spust, wybierz luz prawym przyciskiem i raz naciśnij dolny, potem puść spust | Wskazanie zmienia się na N i zapala się **POSTOJOWY**. Po zwolnieniu hamulca roboczego zestaw nadal stoi. |
+
 ### 2.2 Światła, sygnały, wycieraczki i naczepa
 
 | Akcja | Klawiatura | Pad | Kierownica (G29, UNVERIFIED) | Mysz |
@@ -230,6 +243,18 @@ Podczas jazdy ten sam panel otworzysz przez **Panel → Ustawienia → Przypisan
 - Przycisk **Przywróć domyślne** działa na otwartej stronie.
 - Na stronie **Pad** możesz zmienić **Martwą strefę gałki**, **Krzywą gałki (1 = liniowa)** i **Skręt przy prędkości**. Na stronie **Klawiatura** znajdziesz **Szybkość skrętu** i **Skręt przy prędkości**.
 - Przypisania i czułość zapisują się od razu w pliku `input_bindings.json` w folderze danych gry (sekcja 5).
+
+#### Ciężarówka nie rusza po dodaniu gazu
+
+Sprawdź sygnały w poniższej kolejności. Jeśli występuje kilka naraz, po wykonaniu działania przejdź do następnego wiersza.
+
+| Objaw | Sygnał w grze | Działanie |
+|---|---|---|
+| Gaz i polecenia jazdy nie działają, a klawisze lub przyciski obsługują panel. | Na ekranie są otwarte ustawienia lub przypisania. | Puść gaz i zamknij wszystkie otwarte panele przyciskiem **Zamknij**. Po powrocie do jazdy ponów polecenie. |
+| Gaz nie napędza zestawu mimo zamknięcia paneli. | Wskaźnik wybieraka na desce pokazuje **N**. | Na postoju przytrzymaj hamulec roboczy. Użyj aktualnego przypisania **Jazda (D)** i sprawdź, czy wybierak pokazuje **D**. |
+| Zestaw stoi mimo wybrania **D** i próby ruszenia. | Czerwone **P** świeci lub miga. HUD może pokazać **POSTOJOWY** lub **ZWOLNIJ POSTOJOWY**. | Na postoju przytrzymaj hamulec roboczy i raz użyj aktualnego przypisania **Hamulec postojowy**. Gdy **P** zniknie i droga jest wolna, zwolnij hamulec roboczy i łagodnie dodaj gazu. |
+
+Po zmianie sterowania sprawdź odpowiedni wiersz w **Przypisania i czułość…** na stronie **Klawiatura** lub **Pad**. Użyj widocznego przypisania. **—** oznacza wolne pole. Jeśli w wierszu jest drugi klawisz, możesz go użyć. Jeśli wszystkie pola akcji na tej stronie są puste, nadaj przypisanie lub użyj przypisanej akcji na drugim urządzeniu. Potem zamknij panele i wróć do jazdy.
 
 ### 2.6 Kierownica, pedały i dźwignia zmiany biegów w układzie H
 
@@ -363,6 +388,10 @@ Zrzuty awarii (`*.dmp`) **nie są anonimizowane** (mogą zawierać nazwę użytk
 (większe i starsze tylko wypisuje w `system.txt` — wtedy dołącz plik ręcznie); `-NoCrashes` pomija także je.
 Do ustawienia liczby, rozmiaru i folderu zrzutów służą parametry `-MaxDumps`, `-MaxDumpMB` i `-DumpDir`. Zrzuty Windows również nie są anonimizowane.
 
+Jeśli gra została uruchomiona z `-logFile "ścieżka do pliku"`, dołącz ten plik do zgłoszenia obok ZIP-a. Kolektor szuka logów w domyślnym katalogu, więc jego `Player.log` może pochodzić ze starszej sesji. Przy kolejnych próbach nadawaj własnemu logowi unikatową nazwę.
+
+Zapisz godzinę startu i zdarzenia. W źródłowym pliku sprawdź czas ostatniego zapisu względem tej sesji oraz poszukaj w treści znacznika zdarzenia lub informacji o ostatniej próbie. Porównaj też `[BOOT] Kamion … content=…` z używaną paczką, jeśli log zawiera tę linię. Zgodny identyfikator buildu może występować w wielu sesjach. Czas utworzenia ZIP-a wskazuje moment zbierania. Przed wysłaniem otwórz własny załącznik i przejrzyj dane osobowe, ponieważ kolektor anonimizuje pliki wewnątrz swojego ZIP-a. Jeśli logu z tej sesji nie ma albo nie da się go powiązać ze zdarzeniem, podaj to w zgłoszeniu i dołącz ZIP z dostępną diagnostyką oraz godzinę awarii.
+
 ### 5.1 Co wraca po restarcie
 
 Po ponownym uruchomieniu gry na tym samym profilu Windows preferencje są odczytywane przy starcie, a rozpoczęcie jazdy tworzy nową sesję. Poniżej opisano zachowanie na podstawie kodu.
@@ -381,6 +410,19 @@ Po ponownym uruchomieniu gry na tym samym profilu Windows preferencje są odczyt
 
 Ostatni region w menu oraz zapisane cele GPS pomagają zacząć nową jazdę. Docelowy format zapisu pozycji opisuje [architektura gry, §2](../10_ARCHITEKTURA_I_DLC.md#2-zasady-architektury).
 
+#### Anulowanie celu GPS
+
+Tabela B-222 opisuje start na tym samym profilu Windows, w tym samym regionie, bez `-route_to`. Zakłada wcześniej zapisany cel i użycie przycisku **Wyczyść** albo **Wyczyść trasę** na pełnej mapie. Zwykłe zamknięcie obejmuje automatyczny zapis preferencji przy wyjściu z gry. Przy wymuszonym zakończeniu bez późniejszego zapisu wynik na dysku pozostaje `UNVERIFIED` w playerze Win64.
+
+| Aktywny cel | Co robi przycisk | Po zwykłym zamknięciu | Gdy proces zostanie przerwany przed zapisem danej zmiany |
+|---|---|---|---|
+| Lokalna pinezka | `ClearRoute` usuwa drogę i pinezkę, po czym wywołuje `DeleteKey` dla `nav.dest.<region>`. Udane planowanie wcześniej zapisało współrzędne przez `SaveDestination` i `Save`. | `nav.dest.<region>` jest usunięty. `nav.trip` zachowuje poprzednią wartość, więc streaming nadal może uruchomić zapamiętaną albo domyślną trasę. | Jeżeli usunięcie nie zostało utrwalone, `TryLoadDestination` może odczytać stare `x;y`. Lokalna pinezka może wrócić, jeśli przy starcie nie ruszy trasa międzykaflowa. |
+| Zwykła trasa międzykaflowa | `ClearRoute` najpierw wywołuje `EndTrip(true)`. Ta metoda ustawia `nav.trip` na `-` i wywołuje `Save`. Dopiero potem `ClearRoute` wywołuje `DeleteKey` dla `nav.dest.<region>`. | `ChooseTrip` odczytuje `-` i pomija automatyczny start trasy międzykaflowej. `nav.dest.<region>` jest usunięty. | Jeśli przerwanie nastąpi przed utrwaleniem `nav.trip=-`, może wrócić poprzednie ID. Po ukończeniu tego zapisu `ChooseTrip` odczyta `-`, lecz starsza pinezka bieżącego regionu może wrócić, jeśli jej usunięcie nie zostało utrwalone. |
+
+Każde późniejsze `PlayerPrefs.Save()` może utrwalić usunięcie lokalnego klucza. Czyszczenie dotyczy tylko klucza bieżącego regionu, więc wcześniej zapisana pinezka innego regionu może wrócić przy starcie w tamtym regionie. `-route_to` ma pierwszeństwo przed `nav.trip`, także przed `-`. Wybranie braku celu w selektorze tras wywołuje samo `EndTrip(true)`, więc omija usunięcie lokalnego klucza. Ścisła trasa przewozu zachowuje wcześniejszy wybór zwykłej trasy przez warunek `!m_Trip.Strict`.
+
+Źródła zachowania przycisku, zapisu i odczytu. [Pełna mapa i selektor](../../game/Assets/_Project/UI/Navigation/FullMapView.cs#L291) · [ClearRoute, SaveDestination i TryLoadDestination](../../game/Assets/_Project/UI/Navigation/NavigationService.cs#L432) · [EndTrip](../../game/Assets/_Project/UI/Navigation/NavigationService.cs#L515) · [AutoStartTrip](../../game/Assets/_Project/Gameplay/NavStreamFollower.cs#L129) · [ChooseTrip](../../game/Assets/_Project/Gameplay/NavStreamFollower.cs#L236) · [ADR 0302](../adr/0302-gps-trasa-przez-wiele-kafli.md#wybór-celu) · [Unity 6.3 DeleteKey](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/playerprefs/deletekey) · [Unity 6.3 Save](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/playerprefs/save).
+
 ---
 
 ## 6. Jak zgłosić błąd
@@ -388,8 +430,7 @@ Ostatni region w menu oraz zapisane cele GPS pomagają zacząć nową jazdę. Do
 W repo nie ma ustalonego kanału zgłoszeń — **zgłoszenie wysyłasz do właściciela** (tak, jak dostałeś grę).
 
 Dołącz:
-1. Archiwum ZIP z `Zbierz-logi.cmd` (uruchom **zaraz po** problemie, przed kolejnym startem gry — inaczej log się nadpisze;
-   poprzedni zostaje jako `Player-prev.log`).
+1. Archiwum ZIP z `Zbierz-logi.cmd` (uruchom **zaraz po** problemie, przed kolejnym startem gry). Po użyciu `-logFile` dołącz też wskazany plik (§5). Jeśli logu sesji brakuje, zaznacz to w zgłoszeniu.
 2. **Region** (nazwa z menu albo argument `-scene`) i mniej więcej **gdzie** (ulica, rondo, km trasy).
 3. **Godzinę** zdarzenia (żeby znaleźć miejsce w logu).
 4. **Jakość grafiki**, limit klatek, tryb ekranu i sposób uruchomienia. Zapisz nazwę użytego pliku startowego oraz informację, czy podano `-stream 1` lub `-force-d3d12` (także przez `Kamion-*-d3d12.cmd`).
@@ -439,7 +480,7 @@ Przegląd P19 (16.11 wieczór, gałąź `player-guide-r2`, tylko ta instrukcja):
 - Że `settings_pc.json`, `input_bindings.json` i `diag\` leżą w tym samym folderze co `Player.log` (wynika z
   dokumentacji Unity i ze skryptu `collect-logs.ps1`, nie z pomiaru).
 - Działanie pada w gotowej grze (ADR 0261: „Pad: UNVERIFIED”).
-- `collect-logs.ps1` nie był uruchomiony na Windows (ADR 0271 „Nieuruchomione”).
+- Procedurę zbierania logów sprawdzono w Windows PowerShell 5.1 na danych syntetycznych (B-228). Odbiór na faktycznej sesji playera #12 pozostaje do wykonania.
 - Alt+Enter w gotowej grze (`allowFullscreenSwitch: 1`) i czy zmiana trybu skrótem zapisuje się w `settings_pc.json`.
 - Czy D3D11 (domyślne od ADR 0291) zapobiega awarii `887a0001`. Na D3D11 dotąd jej nie odnotowano. Na D3D12 wystąpiła raz i nie udało się jej powtórzyć.
 - Przejazd między `knyszyn` i `knyszyn-w` oraz między `knyszyn-w` i `dw671-tykocin-01`, gdzie trasy autopilota się nie łączą. Pomiar obejmował tylko odcinek `knyszynska` → `dk65-03`.

@@ -1,0 +1,8 @@
+PASS exit-before-grant: grants=1, unloads=1, releases=1, adoptions=0
+PASS exit-after-grant: grants=1, unloads=1, releases=1, adoptions=0
+PASS late-callback: old-adoptions=0, new-adoptions=1, old-releases=1, new-releases=1
+PASS single-removed-scene: unloads=0, releases=1
+PASS finished-without-scene: releases=1, adoptions=0
+PASS rejected-load: reservations=0
+B-175: 6/6 PASS
+exit=0

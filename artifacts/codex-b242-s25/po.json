@@ -1,0 +1,65 @@
+{
+  "edge": "w42:1-2",
+  "way": 42,
+  "highway": "secondary",
+  "name": null,
+  "gen": {
+    "lanes": 3,
+    "fwd": 2,
+    "bwd": 1,
+    "oneway": false,
+    "turn_fwd": [
+      "through;right"
+    ],
+    "turn_bwd": [
+      "through"
+    ],
+    "lane_w": 3.5,
+    "width": 11.0,
+    "width_src": "PTB2022 \u00a717 ust.1 standard"
+  },
+  "osm": {
+    "lanes": "3",
+    "lanes:forward": "1",
+    "lanes:backward": "1",
+    "turn:lanes:forward": "through;right",
+    "turn:lanes:backward": "through",
+    "lanes:both_ways": "1",
+    "turn:lanes:both_ways": "left",
+    "extra": {},
+    "lane_partition": {
+      "lanes": 3,
+      "fwd": 1,
+      "bwd": 1,
+      "both_ways": 1,
+      "turn_slots": 1,
+      "checks": []
+    }
+  },
+  "issues": [
+    {
+      "kind": "shared_lane_tags_not_modelled",
+      "cause": "roads.network.edge_section / roads.markings",
+      "p8": "no_shared_lane_input"
+    },
+    {
+      "kind": "direction_split_mismatch",
+      "osm": [
+        1,
+        1
+      ],
+      "gen": [
+        2,
+        1
+      ],
+      "cause": "roads.network.edge_section"
+    },
+    {
+      "kind": "turn_lanes_count_mismatch_arrows_dropped",
+      "tag": "turn:lanes:forward",
+      "osm": "through;right",
+      "lanes": 2,
+      "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)"
+    }
+  ]
+}

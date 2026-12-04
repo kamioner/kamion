@@ -1,0 +1,146 @@
+=== codex-b186-s25
+ docs/owner/BACKLOG-S21.md                          |   4 +-
+ docs/reports/b186-dane-ruchu-ai.md                 |  38 ++++++
+ .../navgraph/tests/test_traffic_data_b186.py       | 129 +++++++++++++++++++++
+ 3 files changed, 169 insertions(+), 2 deletions(-)
+konflikt: docs/owner/BACKLOG-S21.md
+konflikt: STATUS.md
+=== codex-b191-s25
+ docs/owner/BACKLOG-S21.md                          |  4 +-
+ game/Assets/_Project/Input/WheelAxis.cs            | 18 +++--
+ tools/controls-runner/Tests/ControlsTests.csproj   |  5 ++
+ tools/controls-runner/Tests/UnityShim.cs           | 13 +++-
+ .../controls-runner/Tests/WheelCalibrationTests.cs | 89 ++++++++++++++++++++++
+ 5 files changed, 120 insertions(+), 9 deletions(-)
+konflikt: docs/owner/BACKLOG-S21.md
+konflikt: STATUS.md
+=== codex-b192-s25
+ docs/adr/0264-pad-klawiatura-rebinding.md          |  2 ++
+ docs/owner/BACKLOG-S21.md                          |  4 +--
+ game/Assets/_Project/Input/DrivingActionCatalog.cs | 10 ++++++
+ game/Assets/_Project/Input/DrivingActions.cs       |  2 +-
+ .../Tests/EditMode/PadKeyboardInputTests.cs        | 38 ++++++++++++++++++++++
+ .../_Project/Tests/PlayMode/BootSceneTests.cs      | 19 +++++++++++
+ game/Assets/_Project/UI/InputBindingsPanel.cs      | 15 +++++++--
+ .../RebindTests/RebindPromptTests.cs               | 28 ++++++++++++++++
+ .../controls-runner/RebindTests/RebindTests.csproj | 15 +++++++++
+ 9 files changed, 127 insertions(+), 6 deletions(-)
+konflikt: STATUS.md
+=== codex-b193-s25
+ docs/adr/0150-map-minimap-gps.md                   | 12 ++++
+ docs/owner/BACKLOG-S21.md                          |  4 +-
+ .../_Project/UI/CabDisplays/CabDisplayText.cs      |  3 +-
+ game/Assets/_Project/UI/CabDisplays/NavLayout.cs   |  7 +-
+ game/Assets/_Project/UI/Navigation/MiniMapView.cs  |  9 +--
+ game/Assets/_Project/UI/Navigation/NavDraw.cs      |  4 +-
+ .../Assets/_Project/UI/Navigation/NavStreetName.cs | 37 ++++++++++
+ .../_Project/UI/Navigation/NavStreetName.cs.meta   |  2 +
+ game/Assets/_Project/UI/Navigation/NavText.cs      |  3 +-
+ tools/nav-runner/Sim/Sim.csproj                    |  1 +
+ tools/nav-runner/Tests/NavStreetNameTests.cs       | 83 ++++++++++++++++++++++
+ 11 files changed, 151 insertions(+), 14 deletions(-)
+konflikt: STATUS.md
+=== codex-b194-s25
+ docs/adr/0173-world-determinism-between-builds.md |  6 ++-
+ docs/owner/BACKLOG-S21.md                         |  4 +-
+ tests/gis/test_wave_preflight.py                  | 51 +++++++++++++++++++++++
+ tools/worldgen/roads/build_world.py               | 13 +++---
+ tools/worldgen/sources.py                         |  5 +++
+ tools/worldgen/tests/test_determinism_0173.py     |  4 +-
+ tools/worldgen/wave_preflight.py                  |  4 +-
+ 7 files changed, 74 insertions(+), 13 deletions(-)
+konflikt: STATUS.md
+=== codex-b195-s25
+ docs/owner/BACKLOG-S21.md        |  4 +--
+ tests/gis/test_bdot_zip_cache.py | 77 ++++++++++++++++++++++++++++++++++++++++
+ tools/worldgen/build_region.py   | 25 +++++++------
+ 3 files changed, 94 insertions(+), 12 deletions(-)
+konflikt: STATUS.md
+=== codex-b196-s25
+ docs/owner/BACKLOG-S21.md      |  4 +--
+ tests/gis/test_ortho_cache.py  | 75 ++++++++++++++++++++++++++++++++++++++++++
+ tools/worldgen/build_region.py | 33 +++++++++++++------
+ 3 files changed, 100 insertions(+), 12 deletions(-)
+konflikt: STATUS.md
+=== codex-b197-s25
+ tests/gis/test_wave_offline.py   | 44 +++++++++++++++++++++++++++++++++++++++-
+ tests/gis/test_wave_preflight.py |  9 ++++++++
+ tools/worldgen/wave_inputs.py    | 25 +++++++++++++++--------
+ tools/worldgen/wave_preflight.py |  3 ++-
+ 4 files changed, 71 insertions(+), 10 deletions(-)
+konflikt: STATUS.md
+=== codex-b198-s25
+ tests/gis/test_wave_offline.py | 69 ++++++++++++++++++++++++++++++++++++++++++
+ tools/worldgen/wave_inputs.py  | 20 ++++++++++--
+ 2 files changed, 87 insertions(+), 2 deletions(-)
+konflikt: STATUS.md
+=== codex-b199-s25
+ docs/owner/BACKLOG-S21.md        |   4 +-
+ tests/gis/test_wave_preflight.py | 103 +++++++++++++++++++++++++++++++++++++++
+ tools/worldgen/wave_inputs.py    |  24 ++++++---
+ tools/worldgen/wave_preflight.py |  14 +++---
+ 4 files changed, 129 insertions(+), 16 deletions(-)
+konflikt: docs/owner/BACKLOG-S21.md
+konflikt: STATUS.md
+=== codex-b201-s25
+ .github/workflows/ci.yml               | 13 +++++++++++++
+ docs/owner/BACKLOG-S21.md              |  4 ++--
+ tools/worldgen/tests/test_perf_0281.py | 23 ++++++++++++++++++-----
+ 3 files changed, 33 insertions(+), 7 deletions(-)
+konflikt: docs/owner/BACKLOG-S21.md
+konflikt: STATUS.md
+=== codex-b206-s25
+ docs/owner/BACKLOG-S21.md           |  4 +--
+ tests/gis/test_osm_extract_cache.py | 69 +++++++++++++++++++++++++++++++++++++
+ tools/worldgen/osm_extract.py       |  8 +++--
+ 3 files changed, 77 insertions(+), 4 deletions(-)
+konflikt: STATUS.md
+=== codex-b203-s25
+ docs/owner/BACKLOG-S21.md            |  4 +--
+ scripts/cli-jobs/doctor-gis.py       | 23 +++++++++++++
+ scripts/doctor.ps1                   | 36 +++++++++++++++++++++
+ tests/scripts/test_doctor_offline.py | 63 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 124 insertions(+), 2 deletions(-)
+konflikt: docs/owner/BACKLOG-S21.md
+konflikt: STATUS.md
+=== codex-b183-s25
+ docs/owner/BACKLOG-S21.md                   |  4 +--
+ docs/reports/B-183-POGODA-I-PRZYCZEPNOSC.md | 44 +++++++++++++++++++++++
+ tests/weather/fixtures/b183.json            | 56 +++++++++++++++++++++++++++++
+ tests/weather/test_b183.py                  | 55 ++++++++++++++++++++++++++++
+ 4 files changed, 157 insertions(+), 2 deletions(-)
+konflikt: docs/owner/BACKLOG-S21.md
+konflikt: STATUS.md
+=== codex-b180-s25
+ docs/LICENSES.md                             |   4 +
+ docs/reports/visual/truck-A6/README.md       |  16 ++++
+ tests/blender/test_cab_export.py             |  85 ++++++++++++++++++++
+ tools/blender/truck/interior/check_export.py | 115 +++++++++++++++++++++------
+ 4 files changed, 196 insertions(+), 24 deletions(-)
+konflikt: STATUS.md
+konflikt: tools/blender/truck/interior/check_export.py
+=== para codex-b194-s25 codex-b197-s25
+konflikt: STATUS.md
+konflikt: tools/worldgen/wave_preflight.py
+=== para codex-b194-s25 codex-b199-s25
+konflikt: STATUS.md
+konflikt: tests/gis/test_wave_preflight.py
+konflikt: tools/worldgen/wave_preflight.py
+=== para codex-b197-s25 codex-b199-s25
+konflikt: STATUS.md
+konflikt: tests/gis/test_wave_preflight.py
+konflikt: tools/worldgen/wave_inputs.py
+konflikt: tools/worldgen/wave_preflight.py
+=== para codex-b197-s25 codex-b198-s25
+konflikt: STATUS.md
+konflikt: tests/gis/test_wave_offline.py
+=== para codex-b198-s25 codex-b199-s25
+konflikt: STATUS.md
+=== para codex-b195-s25 codex-b196-s25
+konflikt: docs/owner/BACKLOG-S21.md
+konflikt: STATUS.md
+=== para codex-b192-s25 codex-b189fix-s25
+konflikt: game/Assets/_Project/Input/DrivingActions.cs
+konflikt: game/Assets/_Project/Tests/EditMode/PadKeyboardInputTests.cs
+konflikt: game/Assets/_Project/UI/InputBindingsPanel.cs
+konflikt: STATUS.md

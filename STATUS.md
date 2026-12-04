@@ -2110,3 +2110,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-post12-integ2-s25 · przekazanie po szerokim GIS
 - GIS: 4267 zaliczeń, 15 znanych niepowodzeń, 6 pominięć, 1 xfail, 12 wyłączeń. W partii 1 było 4242 zaliczeń i 18 niepowodzeń. Bez nowych przypadków względem partii 1. Przywrócono LF jednego pliku metadanych po teście.
 - Raport WYNIKI.md, logi, PNG i plan odbioru są w artifacts/codex-post12-integ2-s25/. Następny krok lidera po publikacji #12. git merge --no-ff codex-post12-integ2-s25.
+
+- Partia 3: scalono main. Następny krok: `git merge --no-ff codex-b156fix-s25`.

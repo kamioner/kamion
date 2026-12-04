@@ -15,6 +15,9 @@ namespace PhysicsRunner.Sim
         public int Gear;
         public double ThrottleIn, BrakeIn;
         public bool Stalled;
+        public bool HillHoldActive;
+        /// <summary>Sum of all wheel contact normal loads for each vehicle side (tractor + trailer) [N].</summary>
+        public double LeftFz, RightFz;
         public double MaxFzRatio;
         public double SumFz;
         public double MinFz;

@@ -1,0 +1,161 @@
+  Trwa określanie projektów do przywrócenia...
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-review-held3-s25\artifacts\codex-review-held3-s25\scratch\b158\tools\nav-runner\Sim\Sim.csproj (w 121 ms).
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-review-held3-s25\artifacts\codex-review-held3-s25\scratch\b158\tools\nav-runner\Runner\Runner.csproj (w 132 ms).
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-review-held3-s25\artifacts\codex-review-held3-s25\scratch\b158\tools\nav-runner\Tests\Tests.csproj (w 216 ms).
+  Sim -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-review-held3-s25\artifacts\codex-review-held3-s25\scratch\b158\tools\nav-runner\Sim\bin\Debug\net8.0\NavRunner.Sim.dll
+  Runner -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-review-held3-s25\artifacts\codex-review-held3-s25\scratch\b158\tools\nav-runner\Runner\bin\Debug\net8.0\nav-runner.dll
+  Tests -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-review-held3-s25\artifacts\codex-review-held3-s25\scratch\b158\tools\nav-runner\Tests\bin\Debug\net8.0\Tests.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-review-held3-s25\artifacts\codex-review-held3-s25\scratch\b158\tools\nav-runner\Tests\bin\Debug\net8.0\Tests.dll (.NETCoreApp,Version=v8.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-review-held3-s25\artifacts\codex-review-held3-s25\scratch\b158\tools\nav-runner\Tests\bin\Debug\net8.0\Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.76]   Discovering: Tests
+[xUnit.net 00:00:01.00]   Discovered:  Tests
+[xUnit.net 00:00:01.00]   Starting:    Tests
+[xUnit.net 00:00:01.13]   Finished:    Tests
+  Powodzenie NavRunner.Tests.CargoCatalogTests.RepositoryCatalogPassesWithReportedPendingSurvey [66 ms]
+  Standardowe komunikaty wyjściowe:
+ 13 trips, 0 errors, 116 pending
+ PENDING trips[0] (dw669-palety).joins: expected 3 seams, got 0
+ PENDING trips[0] (dw669-palety).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[0] (dw669-palety).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[0] (dw669-palety).pickupRadiusM: missing measured radius
+ PENDING trips[1] (jezewo-materialy).joins: expected 23 seams, got 0
+ PENDING trips[1] (jezewo-materialy).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[1] (jezewo-materialy).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[1] (jezewo-materialy).pickupRadiusM: missing measured radius
+ PENDING trips[2] (jezewo-powrot).joins: expected 23 seams, got 0
+ PENDING trips[2] (jezewo-powrot).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[2] (jezewo-powrot).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[2] (jezewo-powrot).pickupRadiusM: missing measured radius
+ PENDING trips[3] (etap2-tam).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[3] (etap2-tam).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[3] (etap2-tam).pickupRadiusM: missing measured radius
+ PENDING trips[4] (etap2-powrot).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[4] (etap2-powrot).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[4] (etap2-powrot).pickupRadiusM: missing measured radius
+ PENDING trips[5] (etap3-tam).tiles[0]: 'dk65-grajewo-04' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[1]: 'dk65-grajewo-05' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[2]: 'dk65-grajewo-06' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[3]: 'dk65-grajewo-07' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[4]: 'dk65-grajewo-08' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[5]: 'dk65-grajewo-09' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[6]: 'dk65-grajewo-10' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[7]: 'dk65-grajewo-11' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[8]: 'dk65-grajewo-12' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[9]: 'dk65-grajewo-13' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[10]: 'dk65-grajewo-14' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[11]: 'dk65-grajewo-15' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[12]: 'dk65-grajewo-16' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[13]: 'dk65-grajewo-17' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[14]: 'dk65-grajewo-18' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).tiles[15]: 'dk65-grajewo-19' is absent from the streaming graph
+ PENDING trips[5] (etap3-tam).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[5] (etap3-tam).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[5] (etap3-tam).pickupRadiusM: missing measured radius
+ PENDING trips[6] (etap3-powrot).tiles[0]: 'dk65-grajewo-19' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[1]: 'dk65-grajewo-18' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[2]: 'dk65-grajewo-17' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[3]: 'dk65-grajewo-16' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[4]: 'dk65-grajewo-15' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[5]: 'dk65-grajewo-14' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[6]: 'dk65-grajewo-13' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[7]: 'dk65-grajewo-12' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[8]: 'dk65-grajewo-11' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[9]: 'dk65-grajewo-10' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[10]: 'dk65-grajewo-09' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[11]: 'dk65-grajewo-08' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[12]: 'dk65-grajewo-07' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[13]: 'dk65-grajewo-06' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[14]: 'dk65-grajewo-05' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).tiles[15]: 'dk65-grajewo-04' is absent from the streaming graph
+ PENDING trips[6] (etap3-powrot).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[6] (etap3-powrot).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[6] (etap3-powrot).pickupRadiusM: missing measured radius
+ PENDING trips[7] (etap4-tam).tiles[0]: 'dw676-suprasl-02' is absent from the streaming graph
+ PENDING trips[7] (etap4-tam).tiles[1]: 'dw676-suprasl-03' is absent from the streaming graph
+ PENDING trips[7] (etap4-tam).tiles[2]: 'dw676-suprasl-04' is absent from the streaming graph
+ PENDING trips[7] (etap4-tam).tiles[3]: 'dw676-suprasl-05' is absent from the streaming graph
+ PENDING trips[7] (etap4-tam).tiles[4]: 'dw676-suprasl-06' is absent from the streaming graph
+ PENDING trips[7] (etap4-tam).tiles[5]: 'dw676-suprasl-07' is absent from the streaming graph
+ PENDING trips[7] (etap4-tam).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[7] (etap4-tam).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[7] (etap4-tam).pickupRadiusM: missing measured radius
+ PENDING trips[8] (etap4-powrot).tiles[0]: 'dw676-suprasl-07' is absent from the streaming graph
+ PENDING trips[8] (etap4-powrot).tiles[1]: 'dw676-suprasl-06' is absent from the streaming graph
+ PENDING trips[8] (etap4-powrot).tiles[2]: 'dw676-suprasl-05' is absent from the streaming graph
+ PENDING trips[8] (etap4-powrot).tiles[3]: 'dw676-suprasl-04' is absent from the streaming graph
+ PENDING trips[8] (etap4-powrot).tiles[4]: 'dw676-suprasl-03' is absent from the streaming graph
+ PENDING trips[8] (etap4-powrot).tiles[5]: 'dw676-suprasl-02' is absent from the streaming graph
+ PENDING trips[8] (etap4-powrot).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[8] (etap4-powrot).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[8] (etap4-powrot).pickupRadiusM: missing measured radius
+ PENDING trips[9] (etap5-tam).tiles[0]: 'dk8-korycin-03' is absent from the streaming graph
+ PENDING trips[9] (etap5-tam).tiles[1]: 'dk8-korycin-04' is absent from the streaming graph
+ PENDING trips[9] (etap5-tam).tiles[2]: 'dk8-korycin-05' is absent from the streaming graph
+ PENDING trips[9] (etap5-tam).tiles[3]: 'dk8-korycin-06' is absent from the streaming graph
+ PENDING trips[9] (etap5-tam).tiles[4]: 'dk8-korycin-07' is absent from the streaming graph
+ PENDING trips[9] (etap5-tam).tiles[5]: 'dk8-korycin-08' is absent from the streaming graph
+ PENDING trips[9] (etap5-tam).tiles[6]: 'dk8-korycin-09' is absent from the streaming graph
+ PENDING trips[9] (etap5-tam).tiles[7]: 'dk8-korycin-10' is absent from the streaming graph
+ PENDING trips[9] (etap5-tam).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[9] (etap5-tam).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[9] (etap5-tam).pickupRadiusM: missing measured radius
+ PENDING trips[10] (etap5-powrot).tiles[0]: 'dk8-korycin-10' is absent from the streaming graph
+ PENDING trips[10] (etap5-powrot).tiles[1]: 'dk8-korycin-09' is absent from the streaming graph
+ PENDING trips[10] (etap5-powrot).tiles[2]: 'dk8-korycin-08' is absent from the streaming graph
+ PENDING trips[10] (etap5-powrot).tiles[3]: 'dk8-korycin-07' is absent from the streaming graph
+ PENDING trips[10] (etap5-powrot).tiles[4]: 'dk8-korycin-06' is absent from the streaming graph
+ PENDING trips[10] (etap5-powrot).tiles[5]: 'dk8-korycin-05' is absent from the streaming graph
+ PENDING trips[10] (etap5-powrot).tiles[6]: 'dk8-korycin-04' is absent from the streaming graph
+ PENDING trips[10] (etap5-powrot).tiles[7]: 'dk8-korycin-03' is absent from the streaming graph
+ PENDING trips[10] (etap5-powrot).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[10] (etap5-powrot).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[10] (etap5-powrot).pickupRadiusM: missing measured radius
+ PENDING trips[11] (etap6-tam).tiles[0]: 'dw670-14' is absent from the streaming graph
+ PENDING trips[11] (etap6-tam).tiles[1]: 'dw670-15' is absent from the streaming graph
+ PENDING trips[11] (etap6-tam).tiles[2]: 'dw670-16' is absent from the streaming graph
+ PENDING trips[11] (etap6-tam).tiles[3]: 'dw670-17' is absent from the streaming graph
+ PENDING trips[11] (etap6-tam).tiles[4]: 'dw670-18' is absent from the streaming graph
+ PENDING trips[11] (etap6-tam).tiles[5]: 'dw670-19' is absent from the streaming graph
+ PENDING trips[11] (etap6-tam).tiles[6]: 'dw670-20' is absent from the streaming graph
+ PENDING trips[11] (etap6-tam).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[11] (etap6-tam).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[11] (etap6-tam).pickupRadiusM: missing measured radius
+ PENDING trips[12] (etap6-powrot).tiles[0]: 'dw670-20' is absent from the streaming graph
+ PENDING trips[12] (etap6-powrot).tiles[1]: 'dw670-19' is absent from the streaming graph
+ PENDING trips[12] (etap6-powrot).tiles[2]: 'dw670-18' is absent from the streaming graph
+ PENDING trips[12] (etap6-powrot).tiles[3]: 'dw670-17' is absent from the streaming graph
+ PENDING trips[12] (etap6-powrot).tiles[4]: 'dw670-16' is absent from the streaming graph
+ PENDING trips[12] (etap6-powrot).tiles[5]: 'dw670-15' is absent from the streaming graph
+ PENDING trips[12] (etap6-powrot).tiles[6]: 'dw670-14' is absent from the streaming graph
+ PENDING trips[12] (etap6-powrot).pickupX/pickupY: missing measured EPSG:2180 point
+ PENDING trips[12] (etap6-powrot).goalX/goalY: missing measured EPSG:2180 point
+ PENDING trips[12] (etap6-powrot).pickupRadiusM: missing measured radius
+
+
+  Powodzenie NavRunner.Tests.CargoCatalogTests.CargoCatalogReportsEveryBrokenFieldInOnePass [3 ms]
+  Standardowe komunikaty wyjściowe:
+ ERROR trips[0] (Cargo).pickupY: expected a positive finite EPSG:2180 coordinate
+ ERROR trips[0] (Cargo).goalX/goalY: point lies outside tile 'east'
+ ERROR trips[1] (cargo).id: duplicate trip ID (case-insensitive, including ordinary destinations)
+ ERROR trips[1] (cargo).joins[0].to: expected 'east', got 'wrong-tile'
+ ERROR trips[1] (cargo).joins[0].side: expected N, E, S or W, got 'NW'
+ ERROR trips[1] (cargo).joins[0].x: expected a positive finite EPSG:2180 coordinate
+ ERROR trips[1] (cargo).joins[0].y: expected a positive finite EPSG:2180 coordinate
+
+
+  Powodzenie NavRunner.Tests.CargoCatalogTests.KnownTilesRequireCorrectSharedEdgeAndDirection [3 ms]
+  Powodzenie NavRunner.Tests.CargoCatalogTests.ValidCatalogPassesAndSharesTheOrdinaryDestinationNamespace [< 1 ms]
+  Powodzenie NavRunner.Tests.CargoCatalogTests.ReviewAcceptedUnknownPresetPassesValidator [< 1 ms]
+  Standardowe komunikaty wyjściowe:
+ accepted=True, preset=Cargo24T, errors=0, pending=0
+
+
+  Powodzenie NavRunner.Tests.CargoCatalogTests.DraftCanOmitSurveyButCannotSupplyBrokenSeams [9 ms]
+
+Przebieg testu zakończony powodzeniem.
+Łączna liczba testów: 6
+     Zakończone pomyślnie: 6
+ Łączny czas: 3,7875 Sekundy
+exit=0

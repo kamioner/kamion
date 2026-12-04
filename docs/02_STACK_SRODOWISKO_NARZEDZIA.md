@@ -9,7 +9,7 @@ Wszystkie wersje **zweryfikuj w oficjalnych źródłach w dniu instalacji**. Lic
 | Warstwa | Wybór | Uwagi |
 |---|---|---|
 | Silnik | Unity 6.3 LTS (najnowszy patch), potem zamrożenie | Unity Personal — sprawdź aktualny próg przychodu |
-| Render | URP (Forward+), linear color space; **Windows: Direct3D 12** (log playera `[BOOT] api='Direct3D 12'`, ADR 0261); 🔒 Android: Vulkan | Bez HDRP. 🔒 GLES tylko jeśli macierz urządzeń wymusi. Tiery PC Low/Medium/High/Ultra + „auto” (ADR 0269) |
+| Render | URP (Forward+), linear color space; **Windows x64: domyślnie Direct3D 11**, opcjonalnie Direct3D 12 (ADR 0291); 🔒 Android: Vulkan | W tym samym buildzie D3D12 włącza `-force-d3d12` (`Kamion-d3d12.cmd` lub `Kamion-korytarz-d3d12.cmd`, gdy build zawiera korytarz). Bez HDRP. 🔒 GLES tylko jeśli macierz urządzeń wymusi. Tiery PC Low/Medium/High/Ultra + „auto” (ADR 0269) |
 | Kod | C#, asmdef per moduł; **Windows x64: backend Mono** (ADR 0261), IL2CPP dopiero po pomiarze A/B przed pierwszym wydaniem (ADR 0271); 🔒 Android: IL2CPP, ARM64 | Burst/Jobs/Mathematics dla fizyki i generacji |
 | Fizyka | **Własny solver pojazdu** + PhysX jako kolizje/ciała | `docs/04`. WheelCollider tylko jako punkt odniesienia w testach |
 | Wejście | Input System (nowy), za warstwą `IDriverInput` (D56) | **PC: klawiatura + pad** (ADR 0261, przypisania ADR 0264), kierownica/pedały z FFB (ADR 0263), HUD pod monitor (ADR 0265), menu ustawień PC (ADR 0270); 🔒 telefon: dotyk + gyro |
@@ -24,7 +24,7 @@ Wszystkie wersje **zweryfikuj w oficjalnych źródłach w dniu instalacji**. Lic
 
 ## 2. Sprzęt
 
-- **PC dewelopera = maszyna pomiarowa, NIE referencja** (ADR 0260/0261): zapisz realne parametry w audycie (stan s22 wg ADR 0261: Ultra 7 270K Plus, 64 GB RAM, RTX 5070, D3D12 — z ADR 0261). Komfort pracy: 64 GB RAM, GPU z ≥ 12 GB VRAM, NVMe z ≥ 300 GB wolnego (każdy worktree Unity ma własny `Library/`, geodane i źródła 3D są duże). Wynik z tej maszyny jest informacyjny („jest zapas / nie ma zapasu”), nie zalicza klas min/zalecany.
+- **PC dewelopera = maszyna pomiarowa** (ADR 0260/0261). Zapisz faktyczny sprzęt, sterownik i API z logu playera. **Pomiar archiwalny s22 (ADR 0261):** Ultra 7 270K Plus, 64 GB RAM, RTX 5070, **D3D12** (`[BOOT] api='Direct3D 12'`). Zachowaj etykietę D3D12 przy cytowaniu tych wyników. Matryca porównawcza #11 → #12 używa D3D11 zgodnie z [planem #12](owner/BUILD-12.md). Wyniki maszyny deweloperskiej są informacyjne, poza odbiorem klas min/zalecany. Komfort pracy: 64 GB RAM, GPU z ≥ 12 GB VRAM, NVMe z ≥ 300 GB wolnego (każdy worktree Unity ma własny `Library/`, geodane i źródła 3D są duże).
 - **Klasy sprzętu gracza (D74, `WORKING_VALUE`)**: min = i5-6400 / Ryzen 3 1200, GTX 660 / RX 460 / Intel HD 630 (2 GB VRAM), 8 GB RAM → Low 1080p 30 fps; zalecany = i5-9600 / Ryzen 5 3600, GTX 1660 / RX 590, 12 GB RAM → High 1080p 60 fps; dysk ≤ 25 GB. Pełna tabela budżetów: `docs/03`, dane: `tools/pcperf/budgets/pc-budgets.json` (ADR 0266). Referencyjny PC dla klas — do wskazania przez właściciela; ryzyko: Intel HD 630 (pomiar Low na iGPU przed obietnicą).
 - **Wejście do testów**: klawiatura i pad na maszynie dewelopera; kierownica z FFB — gdy będzie dostępna (ADR 0263; brak sprzętu = `UNVERIFIED`).
 - 🔒 **Telefony (odroczone, D73)**: Samsung Galaxy A16 (profil Low, D49) i S24+ (Medium/High) w `docs/DEVICE_MATRIX.md` (model z `adb shell getprop ro.product.model`, SoC/GPU/RAM/Android). Wracają jako obowiązujące przy wersji telefonowej (`docs/03` Etap 9+). Flagowiec i tablet — jak w poprzedniej wersji planu, bez zakupów teraz.

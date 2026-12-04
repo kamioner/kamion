@@ -120,3 +120,55 @@ raport informacyjny”) i odpowiada na pierwsze pytanie z „Otwarte” (rozbie�
   — rozdzielczość, tier, FPS, VSync, tryb ekranu; GPU niepasujące, w tym „RTX 5070 Ti”; wpis `reference`; stary
   `referenceMachines`; niepełny `run.json`; CLI z `--machines`; schemat i spójność `pc-machines.json` z `pc-budgets.json`).
   `pc-budgets.json` niezmieniony. pwsh / player nieuruchomione (chmura, Linux).
+
+## Uzupełnienie s25 (B-223) — pomiar od uruchomienia do jazdy
+
+Próba zaczyna się na skrócie Windows i prowadzi przez menu Boot do opcji **Plac testowy**. Przebieg jest osobny od
+macierzy pomiarów klatek z BUILD-12 §Pomiary. Flaga `-scene` omija interakcję z menu i wyklucza przebieg z B-223.
+
+| Zdarzenie | Moment zapisu na wspólnym zegarze monotonicznym |
+|---|---|
+| `shortcut_start` | Zatwierdzenie uruchomienia skrótu. Zewnętrzny rejestrator ustala tu zero osi próby. |
+| `process_start` | Zdarzenie utworzenia procesu playera Windows przypisanego do próby na podstawie PID i ścieżki EXE. |
+| `menu_ready` | Pierwsza pokazana klatka menu Boot, w której widać reakcję na zmianę fokusu klawiaturą przy aktywnym oknie. |
+| `driving_lab_selected` | Zatwierdzenie podświetlonej opcji „Plac testowy”. |
+| `driving_ready` | Pierwsza pokazana klatka placu z odpowiedzią pojazdu na próbne wejście kierowania, np. z widocznym ruchem kierownicy w kabinie, po ustąpieniu blokady wejścia i przy wyłączonym autopilocie. |
+
+Przy odbiorze live przypnij zapis zdarzeń procesu, wejścia i klatek do wspólnego zegara rejestracji, np. QPC. Zapisz sposób
+synchronizacji, częstotliwość rejestracji obrazu i sposób podawania wejścia testowego. Użyj w obu startach tej samej procedury
+podawania wejścia od pierwszej możliwości interakcji. Czas do widocznej reakcji obejmuje zwłokę próby wejścia i kwantyzację obrazu.
+Zachowaj nagranie lub klatki potwierdzające oba zdarzenia. Logi `[CONTROLS] menu shown` (`GameBootstrap`) i
+`[LAB] DrivingLab ready` (`DrivingLabBootstrap.Awake`) identyfikują etapy inicjalizacji. Obecny hak
+`PcFrameMetricsRecorder.MarkDrivingReady` korzysta z zegara Unity i nie ma wywołania w bootstrapie. Pierwsza klatka sceny w
+`loads[]` potwierdza render sceny. Do zapisu obu zdarzeń gotowości wymagany jest dowód widocznej odpowiedzi na wejście.
+
+`startup.csv` ma nagłówek `run_id,start_kind,event,t_ms`, kodowanie UTF-8 i przecinki jako separatory. W każdej próbie
+`run_id` jest stały i unikalny w pliku, `start_kind` to `cold` albo `restart`, a `t_ms` to całkowite milisekundy od
+zatwierdzenia skrótu. Zdarzenia próby występują co najwyżej raz, w kolejności z tabeli, z niemalejącym czasem. Tę samą wartość
+czasu można przypisać zdarzeniom mieszczącym się w jednej milisekundzie. Dla każdej próby dołącz identyfikator buildu,
+hash EXE, sprzęt, ustawienia, identyfikator sesji systemowej, PID i odniesienia do źródłowych dowodów. Zimny start oznacza
+pierwsze uruchomienie tej paczki po ponownym uruchomieniu Windows. Ponowny start oznacza nowy proces tej samej paczki po
+zamknięciu poprzedniego w tej samej sesji systemowej. Zachowaj te same ustawienia i wejście testowe w obu próbach.
+
+`tools/pcperf/startup_trace.py` oblicza trzy różnice: skrót → proces, skrót → aktywne menu, wybór placu → sterowalny
+obraz. Brak dowolnego zdarzenia daje `INCOMPLETE` z nazwą brakującego zdarzenia i `null` dla różnicy wymagającej tego
+zdarzenia. Wadliwy ślad daje `INVALID`. CLI zwraca 0 dla pliku z kompletnymi próbami, 2 dla niepełnych lub wadliwych.
+Odbiór wymaga osobnej kompletnej próby `cold` i `restart`. `COMPLETE` oznacza komplet danych czasowych.
+Wyniki syntetyczne sprawdzają kontrakt i arytmetykę. Progi wydajności dla tych odcinków pozostają `UNVERIFIED`.
+
+Próba offline zawiera dwa kompletne przebiegi i trzeci urwany po wyborze placu.
+
+```powershell
+cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_startup_trace.py
+cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/pcperf/startup_trace.py tools/pcperf/tests/fixtures/b223-startup.csv
+```
+
+W drugim poleceniu oczekiwany jest kod 2 ze względu na celowo urwany przebieg. Dla kompletnych prób oczekiwane czasy
+skrót → menu wynoszą syntetycznie 2870 i 1730 ms, a wybór → jazda 1230 i 830 ms. Trzecia próba zwraca
+`INCOMPLETE`, `missing=["driving_ready"]` i `selection_to_driving_ms=null`.
+
+## Uzupełnienie s25 — pokrycie czasowe `frames.csv` (B-224)
+
+- Przy `endReason=duration` parser wymaga liczbowego `options.seconds` większego od rozgrzewki. Ostatnie `t_s` musi dojść do deklarowanego końca z tolerancją 0,0001 s wynikającą z zapisu F4. Raport MD podaje deklarowaną długość okna obok zmierzonej rozpiętości próbek po rozgrzewce.
+- Od końca rozgrzewki znikający lub powtarzający się numer klatki oznacza `INVALID`. Skok o dwa jest dopuszczalny przy zmianie sceny potwierdzonej w `loads[]` przez `firstFrameEnd_s` przeliczone względem `windowStartRealtime_s`. Recorder celowo opuszcza pierwszy Update nowej sceny.
+- Jeśli odstęp od poprzedniego `t_s` lub końca rozgrzewki, po odjęciu czasu zarejestrowanej klatki, przekracza 1 s (`WORKING_VALUE`), zapis również dostaje `INVALID` i kod 2. Czas zapisanej wolnej klatki dalej wchodzi do budżetu. Próg kompensuje możliwe różnice zegara Update i `frame_ms`. Pomiar progu w playerze jest `UNVERIFIED`.

@@ -131,8 +131,9 @@ namespace PhysicsRunner.Sim
                     Surface = SurfaceProps.FromName(b.surface),
                 };
             }
-            if (boxes.Length > 0 && Math.Abs(g.gradePercent) > 1e-9) throw new NotSupportedException("boxes only on flat ground");
-            return new AnalyticGround(g.gradePercent, SurfaceProps.FromName(g.surface), boxes);
+            if (boxes.Length > 0 && (Math.Abs(g.gradePercent) > 1e-9 || Math.Abs(g.crossGradePercent) > 1e-9))
+                throw new NotSupportedException("boxes only on flat ground");
+            return new AnalyticGround(g.gradePercent, SurfaceProps.FromName(g.surface), boxes, g.crossGradePercent);
         }
 
         /// <summary>Cargo for a configuration preset (laden40 = 40.0 t gross combination mass).</summary>
@@ -501,11 +502,13 @@ namespace PhysicsRunner.Sim
             Vec3 fwd = b.Rotation * Vec3.Forward;
             Vec3 right = b.Rotation * Vec3.Right;
             double maxRatio = 0, sumFz = 0, minFz = double.MaxValue, rearSlip = 0, maxFric = 0;
+            double leftFz = 0, rightFz = 0;
             int off = 0, bit = 0;
             ulong offMask = 0;
             foreach (var w in m.Wheels)
             {
                 sumFz += w.Fz;
+                if (w.Side < 0) leftFz += w.Fz; else rightFz += w.Fz;
                 if (w.StaticLoad > 0) maxRatio = Math.Max(maxRatio, w.Fz / w.StaticLoad);
                 minFz = Math.Min(minFz, w.Fz);
                 if (!w.Contact || w.Fz < 500) { off++; if (bit < 64) offMask |= 1UL << bit; }
@@ -521,6 +524,7 @@ namespace PhysicsRunner.Sim
                 Pitch = Math.Asin(MathUtil.Clamp(fwd.y, -1, 1)), Roll = Math.Asin(MathUtil.Clamp(right.y, -1, 1)),
                 LatAccel = m.SpeedForward * m.YawRate, LongAccel = m.LocalAcceleration.z,
                 ThrottleIn = inp.Throttle, BrakeIn = inp.Brake, Stalled = m.Engine.Stalled,
+                HillHoldActive = m.HillHoldActive,
                 MaxFzRatio = maxRatio, SumFz = sumFz, KineticEnergy = b.KineticEnergy,
                 AirFront = m.Air.Front, AirRear = m.Air.Rear, AirPark = m.Air.ParkTrailer, AirSupply = m.Air.Supply,
                 LowAirWarning = m.Air.LowPressureWarning,
@@ -541,6 +545,7 @@ namespace PhysicsRunner.Sim
                 double tSlip = 0;
                 foreach (var w in tr.Wheels)
                 {
+                    if (w.Side < 0) leftFz += w.Fz; else rightFz += w.Fz;
                     minFz = Math.Min(minFz, w.Fz);
                     if (!w.Contact || w.Fz < 500) { off++; if (bit < 64) offMask |= 1UL << bit; }
                     bit++;
@@ -566,6 +571,8 @@ namespace PhysicsRunner.Sim
             }
             smp.TractorAngRate = b.AngularVelocity.Magnitude;
             smp.MinFz = minFz;
+            smp.LeftFz = leftFz;
+            smp.RightFz = rightFz;
             smp.MaxFrictionRatio = maxFric;
             smp.PotentialEnergy = 9.81 * (b.Mass * b.CenterOfMassWorld.y + (s.TrailerBody != null ? s.TrailerBody.Mass * s.TrailerBody.CenterOfMassWorld.y : 0));
             smp.WheelsOffGround = off;

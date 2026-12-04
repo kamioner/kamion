@@ -62,3 +62,11 @@ trasie: 4; pasy wjeżdżające w wysepkę na prawdziwym asfalcie: 3 (w tym lewy 
 s ≈ 1355 — zgłoszenie właściciela). Lista przyczyn: `artifacts/fidelity-r9/DIFFS.md`. Ratchet: `tests/gis/test_road_fidelity.py`
 (8 passed, 2 xfailed = krawędź, wysepki).
 Idempotencja: dwa kolejne pełne runy dają identyczny `fidelity_qa.json` (SHA256 08b902f6…f286).
+
+## Pasy wspólne (B-242)
+
+`lane_partition` rozlicza `lanes` jako sumę pasów `fwd`, `bwd` i `both_ways`. Przy podanej sumie, liczbie pasów
+wspólnych i liczbie pasów jednego kierunku audyt może wyliczyć brakujący kierunek. Liczba pozycji w
+`turn:lanes:both_ways` jest osobnym pomiarem. Pole `checks` wskazuje niespójne lub niepoprawne tagi, a `null`
+oznacza nieustaloną liczbę. Audyt porównuje pozycje strzałek kierunkowych z partycją OSM oraz z przekrojem
+generatora. `shared_lane_tags_not_modelled` dokumentuje brak obsługi osobnego pasa wspólnego w przekroju i P-8.

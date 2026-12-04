@@ -45,7 +45,7 @@ namespace PhysicsRunner.Sim
     }
 
     /// <summary>
-    /// Analytic ground: an infinite plane (optionally inclined along world Z) plus axis-aligned boxes.
+    /// Analytic ground: an infinite plane (optionally inclined along world X and Z) plus axis-aligned boxes.
     /// Exact ray intersections, no allocations.
     /// </summary>
     public sealed class AnalyticGround : IGroundQuery
@@ -56,11 +56,13 @@ namespace PhysicsRunner.Sim
         readonly GroundBox[] _boxes;
 
         /// <param name="gradePercent">Ground rises towards +Z by this percentage (e.g. 12 = 12%).</param>
-        public AnalyticGround(double gradePercent, SurfaceProps surface, GroundBox[] boxes = null)
+        /// <param name="crossGradePercent">Ground rises towards +X by this percentage.</param>
+        public AnalyticGround(double gradePercent, SurfaceProps surface, GroundBox[] boxes = null, double crossGradePercent = 0)
         {
             double g = gradePercent / 100.0;
             _planePoint = Vec3.Zero;
-            _planeNormal = new Vec3(0, 1, -g).Normalized;
+            double nx = 0.0 - crossGradePercent / 100.0;
+            _planeNormal = new Vec3(nx, 1, -g).Normalized;
             _surface = surface;
             _boxes = boxes ?? Array.Empty<GroundBox>();
         }

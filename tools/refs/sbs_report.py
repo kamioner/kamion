@@ -48,23 +48,25 @@ def sample_error(pair,key):
 
 def trend_between(before,after):
     previous={p['camera']:p for p in before};current={p['camera']:p for p in after}
-    skipped=Counter();rows=[]
+    skipped=Counter()
+    camera_ids=[]
+    changes={'histogram_l1_change':[], 'asphalt_luma_error_change':[], 'contrast_error_change':[]}
     for camera in sorted(set(previous)|set(current)):
         if camera not in previous or camera not in current:
             skipped['COHORT_CHANGED']+=1;continue
         a,b=previous[camera],current[camera];status=compatibility(a,b)
         if status!='COMPARABLE':skipped[status]+=1;continue
-        row={'camera':camera}
+        camera_ids.append(camera)
         if number(a.get('histogram_l1_distance')) and number(b.get('histogram_l1_distance')):
-            row['histogram_l1_change']=b['histogram_l1_distance']-a['histogram_l1_distance']
+            changes['histogram_l1_change'].append(b['histogram_l1_distance']-a['histogram_l1_distance'])
         for key,label in (('asphalt_luma_mean_srgb_estimate','asphalt_luma_error_change'),('rms_contrast_srgb','contrast_error_change')):
             first,last=sample_error(a,key),sample_error(b,key)
-            if first is not None and last is not None:row[label]=last-first
-        rows.append(row)
-    medians={key:round(statistics.median([r[key] for r in rows if key in r]),6)
-             for key in ('histogram_l1_change','asphalt_luma_error_change','contrast_error_change') if any(key in r for r in rows)}
-    return {'status':'COMPARABLE_SAMPLES' if rows else 'NO_COMPARABLE_SAMPLES','pairs':len(rows),'camera_ids':[r['camera'] for r in rows],
-            'skipped':dict(skipped),'median_changes':medians,
+            if first is not None and last is not None:changes[label].append(last-first)
+    pairs=len(camera_ids)
+    medians={key:round(statistics.median(values),6) for key,values in changes.items() if values}
+    metric_samples={key:{'used':len(values),'missing':pairs-len(values)} for key,values in changes.items()}
+    return {'status':'COMPARABLE_SAMPLES' if pairs else 'NO_COMPARABLE_SAMPLES','pairs':pairs,'camera_ids':camera_ids,
+            'skipped':dict(skipped),'median_changes':medians,'metric_samples':metric_samples,
             'note':'Diagnostic image samples, not D51 recognition or a measured material albedo.'}
 
 
@@ -127,7 +129,9 @@ def collect_run(path,outdir):
             'provenance_status':metrics.get('provenance_status','UNVERIFIED'),'metric_definition':metrics.get('metric_definition'),
             'render_git_sha':captures[0].get('git_sha') if captures else None,'main_base_sha':captures[0].get('main_sha') if captures else None}
     if not states:raise ValueError(f'no SBS metrics found: {path}')
+    missing_states=[state for state in STATES if state not in states]
     return {'id':name,'captured_at_utc':max(times) if times else None,'render_git_shas':sorted(epochs),'states':states,
+            'state_coverage':{'status':'INCOMPLETE' if missing_states else 'COMPLETE','missing_states':missing_states},
             'reference_snapshot':'CAPTURED_INPUTS' if references else 'MISSING_REFERENCE_SNAPSHOT'}
 
 

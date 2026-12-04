@@ -30,7 +30,8 @@ DRIVABLE = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "prim
             "road"}
 EXTRA_LANE_TAGS = ("placement", "placement:forward", "placement:backward", "width:lanes", "width:lanes:forward",
                    "width:lanes:backward", "change:lanes", "change:lanes:forward", "change:lanes:backward",
-                   "destination:lanes", "lanes:psv", "lanes:bus", "lanes:both_ways", "turn:lanes:both_ways")
+                   "destination:lanes", "lanes:psv", "lanes:bus")
+SHARED_LANE_TAGS = ("lanes:both_ways", "turn:lanes:both_ways")
 PROFILE_STEP = 2.0        # m between edge stations
 ALONG_HALF = 1.2          # m along-track half window of a profile (median)
 OUT_MARGIN = 6.0          # m searched outside the generated edge
@@ -379,8 +380,41 @@ def area_diffs(wm, min_m2=8.0, band_m=6.0):
 def osm_lane_truth(tags):
     t = {k: tags.get(k) for k in ("lanes", "lanes:forward", "lanes:backward", "oneway", "turn:lanes",
                                   "turn:lanes:forward", "turn:lanes:backward", "junction") if tags.get(k)}
+    t.update({k: tags[k] for k in SHARED_LANE_TAGS if k in tags})
     t["extra"] = {k: tags[k] for k in EXTRA_LANE_TAGS if k in tags}
     return t
+
+
+def _lane_count(value):
+    return int(value) if value and value.isascii() and value.isdecimal() else None
+
+
+def _shared_lane_truth(tags, one):
+    """Reconcile the OSM lane total and partition, deriving only a unique missing direction."""
+    total, fwd, bwd, shared = (_lane_count(tags.get(f"lanes{k}"))
+                               for k in ("", ":forward", ":backward", ":both_ways"))
+    turns = tags.get("turn:lanes:both_ways")
+    turn_slots = len(turns.split("|")) if turns else None
+    counts = {"lanes": total, "lanes:forward": fwd, "lanes:backward": bwd, "lanes:both_ways": shared}
+    checks = [f"invalid_{k}" for k, v in counts.items() if k in tags and v is None]
+    if "turn:lanes:both_ways" in tags and turn_slots is None:
+        checks.append("empty_shared_turn_tag")
+    if one:
+        checks.append("shared_tags_on_oneway")
+    if shared is not None and turn_slots is not None and turn_slots != shared:
+        checks.append("shared_turn_count_mismatch")
+    if not one and total is not None and shared is not None:
+        # A two-way carriageway can consist entirely of shared lanes.
+        known = shared + (fwd or 0) + (bwd or 0)
+        if known > total or (fwd is not None and bwd is not None and known != total):
+            checks.append("lane_total_mismatch")
+        else:
+            if "lanes:forward" not in tags and bwd is not None:
+                fwd = total - known
+            elif "lanes:backward" not in tags and fwd is not None:
+                bwd = total - known
+    return {"lanes": total, "fwd": fwd, "bwd": bwd, "both_ways": shared, "turn_slots": turn_slots,
+            "checks": checks}
 
 
 def lane_compare(ctx: Ctx, eid):
@@ -389,14 +423,29 @@ def lane_compare(ctx: Ctx, eid):
     tags = w["tags"] if w else {}
     tr = osm_lane_truth(tags)
     issues = []
-    lanes_osm = int(float(tags["lanes"])) if tags.get("lanes", "").replace(".", "").isdigit() else None
+    has_shared = any(k in tags for k in SHARED_LANE_TAGS)
+    if has_shared:
+        lanes_osm = _lane_count(tags.get("lanes"))
+    else:
+        lanes_osm = int(float(tags["lanes"])) if tags.get("lanes", "").replace(".", "").isdigit() else None
     if lanes_osm is not None and lanes_osm != sec.lanes:
         issues.append({"kind": "lanes_mismatch", "osm": lanes_osm, "gen": sec.lanes,
                        "cause": f"override {sec.provenance.get('authored_override')}" if sec.provenance.get(
                            "authored_override") else "roads.network.edge_section"})
-    one = tags.get("oneway") in ("yes", "-1", "1") or tags.get("junction") in ("roundabout", "circular") or \
-        tags.get("highway") in ("motorway", "motorway_link")
-    if not one and lanes_osm:
+    ow = tags.get("oneway")
+    one = ow in ("yes", "true", "-1", "1") or (ow != "no" and (
+        tags.get("junction") in ("roundabout", "circular") or tags.get("highway") in ("motorway", "motorway_link")))
+    shared = _shared_lane_truth(tags, one) if has_shared else None
+    if shared is not None:
+        tr["lane_partition"] = shared
+        issues.append({"kind": "shared_lane_tags_not_modelled", "cause": "roads.network.edge_section / roads.markings",
+                       "p8": "no_shared_lane_input"})
+        expected = [shared["fwd"], shared["bwd"]]
+        generated = [sec.lanes_fwd, sec.lanes_bwd]
+        if not one and any(n is not None and n != g for n, g in zip(expected, generated)):
+            issues.append({"kind": "direction_split_mismatch", "osm": expected, "gen": generated,
+                           "cause": "roads.network.edge_section"})
+    elif not one and lanes_osm:
         f, b = tags.get("lanes:forward"), tags.get("lanes:backward")
         if f and b and (int(f), int(b)) != (sec.lanes_fwd, sec.lanes_bwd):
             issues.append({"kind": "direction_split_mismatch", "osm": [int(f), int(b)],
@@ -404,8 +453,7 @@ def lane_compare(ctx: Ctx, eid):
         if not (f and b) and lanes_osm % 2 == 1:
             issues.append({"kind": "odd_two_way_split_guessed", "osm": lanes_osm,
                            "gen": [sec.lanes_fwd, sec.lanes_bwd], "cause": "roads.network.edge_section (default split)"})
-    for key, gl in (("turn:lanes", sec.turn_fwd if one else None), ("turn:lanes:forward", sec.turn_fwd),
-                    ("turn:lanes:backward", sec.turn_bwd)):
+    for key in ("turn:lanes", "turn:lanes:forward", "turn:lanes:backward"):
         v = tags.get(key)
         if not v or (key == "turn:lanes" and not one):
             continue
@@ -414,6 +462,12 @@ def lane_compare(ctx: Ctx, eid):
         if n_t != n_l:
             issues.append({"kind": "turn_lanes_count_mismatch_arrows_dropped", "tag": key, "osm": v, "lanes": n_l,
                            "cause": "roads.markings._build_markings (len(lanes) != len(tl) -> continue)"})
+        if shared is not None and not one:
+            direction = "fwd" if key.endswith("forward") else "bwd"
+            expected_lanes = shared[direction]
+            if expected_lanes is not None and n_t != expected_lanes:
+                issues.append({"kind": "osm_directional_turn_count_mismatch", "tag": key, "osm": v,
+                               "lanes": expected_lanes, "cause": "osm"})
     if tr["extra"]:
         issues.append({"kind": "lane_tags_ignored_by_generator", "tags": tr["extra"],
                        "cause": "roadgraph.RAW_TAGS / roads.network.edge_section (placement, width:lanes, change:lanes "

@@ -92,6 +92,7 @@ if (-not $NoSysload) {
         '-GamePid', "$($p.Id)", '-OutDir', $OutDir) -PassThru -WindowStyle Hidden
 }
 $t0 = Get-Date
+$meta.processSampleOriginUtc = $t0.ToUniversalTime().ToString('o', [Globalization.CultureInfo]::InvariantCulture)
 $deadline = $t0.AddSeconds($DurationSeconds + $StartupTimeoutSeconds + 60)
 $rows = [System.Collections.Generic.List[string]]::new()
 $rows.Add('t_s,working_set_mb,private_mb,gpu_dedicated_mb,gpu_shared_mb,gpu_temp_c,gpu_util_pct')

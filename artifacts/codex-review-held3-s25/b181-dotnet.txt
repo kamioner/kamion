@@ -1,0 +1,26 @@
+scenario,partition,seconds,starts,parks,phase,cycle_seconds,previous_seconds,since_park
+Slow,regular,12,10,9,0.9999996,1.2,1.2,1.1999996
+Slow,irregular,12,10,9,0.9999996,1.2,1.2,1.1999996
+Slow,single,12,10,9,0.9999996,1.2,1.2,1.1999996
+Fast,regular,12,15,14,0.99999976,0.8,0.8,0.79999983
+Fast,irregular,12,15,14,0.99999976,0.8,0.8,0.79999983
+Fast,single,12,15,14,0.99999976,0.8,0.8,0.79999983
+Intermittent,regular,12,4,3,0.9999996,1.2,1.2,3.5999997
+Intermittent,irregular,12,4,3,0.9999996,1.2,1.2,3.5999997
+Intermittent,single,12,4,3,0.9999996,1.2,1.2,3.5999997
+Intermittent,regular,6,2,2,0,1.2,1.2,1.1999998
+Intermittent,irregular,6,2,2,0,1.2,1.2,1.1999998
+Intermittent,single,6,2,2,0,1.2,1.2,1.1999998
+FastToOff,switch,0.4,1,0,0.5,0.8,0,Infinity
+FastToOff,park,1.05,1,1,0,0.8,0.8,0.24999997
+SlowToFast,boundary,1.2,2,1,0,0.8,1.2,0
+SlowToFast,crossing,1.325,2,1,0.15625,0.8,1.2,0.125
+B-181 PASS
+exit=0
+Slow, 0 Hz, t=12, starts=10, parks=9, phase=0,9999996
+Slow, 50 Hz, t=11,999999731779099, starts=10, parks=9, phase=0,9999994
+Slow, 60 Hz, t=12,00000062584877, starts=11, parks=10, phase=1,2417634E-07
+Fast, 0 Hz, t=12, starts=15, parks=14, phase=0,99999976
+Fast, 50 Hz, t=11,999999731779099, starts=15, parks=14, phase=0,99999946
+Fast, 60 Hz, t=12,00000062584877, starts=16, parks=15, phase=5,5879354E-07
+exit=0
