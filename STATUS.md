@@ -2385,3 +2385,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b390-s25
 - Krok 1. Sprawdzono czystą gałąź 0f936a396, zasady, raport rundy 18, odbiór B-166, ADR 0142, HANDOVER i historię skryptu. B-390 pozostaje otwarte: długość dopełnienia wynosi półokres minus długość klipu.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','tools/audio/b166_indicator_ab.py','--output','artifacts/codex-b390-s25/przed')
+- Krok 2. Zapisano bazowe odsłuchy B-166. Test graniczny dał 1 PASS (16 000 próbek) i oczekiwany 1 FAIL (16 001, ujemne dopełnienie). Dodano walidację limitu z nazwą WAV przed pomiarem klipu i przesunięto zapis wyników za walidację zestawu.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')
