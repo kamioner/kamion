@@ -2386,3 +2386,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raport rundy 18, ADR 0065 i kod audytu. B-385 otwarte. Sonda montażu wybrała brakujący azymut i wypisała 0° zamiast zdjęcia z jawnym 0°.
 - Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`
+
+- Krok 2. Dopasowanie pomija brak pola i null. Zaliczone 5 prób, w tym 359°/1° w obie strony. Montaż po zmianie wybrał jawne 0° z odległości 1,1132 m.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
