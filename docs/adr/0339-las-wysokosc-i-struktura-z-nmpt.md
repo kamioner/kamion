@@ -140,7 +140,7 @@ kopii `derived` worktree (r5) — do skopiowania albo przebudowy w main. Bez mod
   drzewostan): model koron jest tylko dla bbox kafla. Rozszerzenie: zgrubny CHM pierścienia (WCS 10 m + NMT WCS).
 - Tekstura ściany HLOD jest wypiekana z drzew reguły klasowej (korony sosny w obrazie są brązowawe, wierzch obrazu
   równy ± 9 %); ponowny wypiek z większą zmiennością wysokości i poprawionym kolorem igliwia — osobne zadanie.
-- `tree_stand` (ogrody działkowe) i drzewa poza `OT_PTLZ_A` nie korzystają z modelu (maska).
+- Pierwotna maska uwzględniała wyłącznie `OT_PTLZ_A`. Zakres rozszerzenia o `tree_stand` opisano niżej.
 - Data nalotu NMPT `UNVERIFIED`; zręby młodsze niż nalot będą w grze lasem (i odwrotnie).
 
 ---
@@ -273,3 +273,15 @@ sylweta lasu 5 → 6 / 10, skład gatunkowy 4 → 6 / 10; las jako całość nad
   prototypy (`dk65-04`, `dk65-05`, `dw671-tykocin-03`) są zbudowane w kopii `derived` worktree `forest2-s24` (build r2).
 - `foliage_tint` brzozy działa po imporcie kafla (`import-region.ps1`) — także na kaflach bez modelu koron (brzozy
   miejskie będą o ok. 20 % ciemniejsze w zieleni); kafle niezaimportowane ponownie zostają przy starym kolorze.
+
+## Dopisek — B-257 · obrysy autorskie w masce CHM
+
+Generator produktu rastrowego łączy obrysy `OT_PTLZ_A` z autorskimi `tree_stand` przed buforowaniem
+o 40 m. Do pierścieni `polygons_en` dodaje kotwicę XY z `region.yaml`, aby uzyskać EPSG:2180.
+Próbkowanie odbywa się w środkach komórek 4 m. Nakładanie obrysów daje wspólną maskę binarną.
+
+Jeśli pliku `streetscape_sources.json` brakuje, dostępne `tree_stand` samodzielnie wyznaczają maskę.
+Przy braku obu wejść obowiązuje dotychczasowy tryb bez maski. Pusta lista obrysów BDOT w obecnym
+pliku i brak `tree_stand` nadal dają maskę zerową. `forest_stand` opisuje parametry roślinności
+istniejącego obrysu BDOT. Rozmieszczenie bliskich drzew `tree_stand` nadal wynika z autorskich
+parametrów ADR 0187. Po przygotowaniu CHM linia koron i czasza HLOD mogą odczytać nowe próbki.
