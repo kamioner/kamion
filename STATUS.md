@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport danych i HTML pokazują kompletność stanów per runda. Dwa fixture regresji sprawdzają brak High-clear lub High-overcast, dostępne kadry i zachowanie ostatniego werdyktu D51. SBS i cztery zestawy budżetowe: 170 PASS.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b235-s25/proba-sbs.py po`, następnie sprawdzenie obu raportów w przeglądarce.
+
+## codex-b235-s25 · odbiór i przekazanie
+
+- Publiczna komenda raportu oraz Chrome potwierdziły 4/4 i 3/4 z brakiem High-clear. Obejrzano cztery PNG przed/po. Raport i dowody skopiowano do głównego artifacts/codex-b235-s25. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git show 0af06e575 -- tools/refs tests/gis/test_sbs_report.py`, następnie kontrola rzeczywistego pakietu SBS według WYNIKI.md.
