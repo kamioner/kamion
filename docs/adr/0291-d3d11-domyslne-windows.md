@@ -88,10 +88,12 @@ automatycznej) → `setup-project.ps1` → build → pomiar A/B → zamiana laun
 2. Pomiar klasy `min` (Low, 30 fps) i DrivingLab na D3D11; 3. powtórzenie A/B.
 3. Pomiar gęstego kafla miejskiego (draw calls > 4000) D3D11 vs D3D12 — ryzyko CPU wątku renderu.
 
-## Uzupełnienie s25 (B-381) — kompletność zestawienia offline
+## Uzupełnienie s25 (B-381, B-431) — kompletność zestawienia offline
 
 Uruchom `scripts/d3d-summary.py <katalog A/B>` dla katalogu zawierającego podkatalogi przebiegów z plikami
-`pc-report.json`. Pod tabelą skrypt podaje liczbę raportów z każdym API potwierdzonym przez `system.graphicsApi`
-z `run.json`. Jeśli brakuje D3D11 lub D3D12, skrypt wskazuje brakujące API i zwraca kod 2. Przy obu API zwraca
-kod 0. Werdykt budżetowy i liczby każdego przebiegu są w tabeli. Kod 0 potwierdza obecność obu API.
+`pc-report.json`. Tabela pokazuje wszystkie przebiegi z ich werdyktami i liczbami. Pod tabelą skrypt podaje
+liczbę ważnych pomiarów dla każdego API potwierdzonego przez `system.graphicsApi` z `run.json`. Raport
+`INVALID` nie zwiększa licznika. Ważne raporty z werdyktem `FAIL`, `INCOMPLETE` lub `NO_BUDGET` liczą się
+tak samo jak `PASS`. Kod 0 potwierdza ważny pomiar na obu API. Przy braku ważnego pomiaru skrypt wymienia
+każde brakujące API i zwraca kod 2.
 Odbiór porównania wymaga także sprawdzenia warunków przebiegów oraz ich werdyktów zgodnie z ADR 0266.

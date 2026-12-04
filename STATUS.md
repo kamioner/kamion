@@ -2647,3 +2647,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-431–B-433, TOP-20 oraz proponowanym wierszem ODBIOR-12. Sprawdzono sumy 15 kopii i cele odsyłaczy w raporcie. Odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r28-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b431-s25 — ważność pomiaru w zestawieniu D3D
+- Reguły, ADR 0266/0291, HANDOVER i raporty rundy 28 oraz B-381 przeczytane. Kod nadal liczy INVALID do pokrycia. B-381 opiera rozpoznanie API na metadanych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py` po dopisaniu regresji B-431.
+
+- Regresja na bazie: 6 zaliczonych, 2 nieudane. Jedyny D3D12 z INVALID i 0 klatek daje pokrycie D3D12=1 oraz exit 0.
+- Następny krok: wdrożyć filtr w scripts/d3d-summary.py, powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+- Wdrożono filtr INVALID w pokryciu A/B i doprecyzowano ADR 0291. Pytest: 263 zaliczonych (w tym 8 D3D i 77 GIS). CLI: INVALID pozostaje w tabeli, exit 0 → 2. Ważny FAIL lub NO_BUDGET przywraca exit 0. Archiwum: D3D11=4, D3D12=4.
+- Następny krok: obejrzeć PNG z wynikami i archiwum pogody, potem sprawdzić `Get-Content 'artifacts/codex-b431-s25/WYNIKI.md' -Encoding utf8`.
+
+- Obejrzano 4 PNG: porównanie CLI przed/po i archiwum High clear/overcast. Opublikowano WYNIKI.md z logami oraz wejściami. Player i świeże VQA #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b431-s25/WYNIKI.md' -Encoding utf8`.
