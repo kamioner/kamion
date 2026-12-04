@@ -24,8 +24,10 @@ KEEP_SUB = ("pairs", "gate3", "sbs", "REPORT")
 
 
 def tracked() -> set[str]:
-    out = subprocess.run(["git", "ls-files", "artifacts"], cwd=ROOT, capture_output=True, text=True, check=True)
-    return {line.strip() for line in out.stdout.splitlines()}
+    out = subprocess.run(
+        ["git", "ls-files", "-z", "--", "artifacts"], cwd=ROOT, capture_output=True, check=True
+    )
+    return {path for path in out.stdout.decode("utf-8", errors="surrogateescape").split("\0") if path}
 
 
 def main() -> None:
