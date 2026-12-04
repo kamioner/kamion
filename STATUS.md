@@ -2248,3 +2248,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b318-s25 — poprawka i testy
 - Log poprzedza obliczenie danych i publikację. Brak pliku, brak listy, ucięta i pusta lista zachowują 8/8 SHA. Wszystkie cztery ponowienia i `--check` dają kod 0.
 - Dystrybucja i cztery bramki budżetowe GIS razem 220/220 PASS. Następny krok: `git diff --check d8e750e81..HEAD` i przekazanie kompletu dowodów do katalogu artefaktów.
+
+### codex-b318-s25 — przekazanie
+- WYNIKI.md, dwie obejrzane plansze PNG, pełne SHA, kod próby i dwa logi skopiowane do artifacts/codex-b318-s25. Siedem kopii zweryfikowano przez SHA-256. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `wgpy.cmd -B scripts/postbuild-windows.py <kopia-buildu> --log <log-buildu> --git-sha <sha-buildu>`, następnie `--check` i porównanie logu [BOOT] według WYNIKI.md.
