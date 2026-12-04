@@ -2794,3 +2794,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba przed zmianą: 4 zaliczone, 2 niepowodzenia. Wyrównanie smug daje 0,25 zamiast 0,50, a przerwa poniżej progu daje 0,83 zamiast 0,50. Pojedynczy nieparzysty odcinek już obejmuje środek.
 - Następny krok po wdrożeniu podziału: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
+
+- Metryka dzieli kolumny na ciągłe odcinki powyżej lub równe progowi i uwzględnia środek odcinka o nieparzystej długości. Testy CLI i cztery bramki GIS: 83/83 w 63,08 s.
+- Następny krok po przygotowaniu porównania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b448-s25/porownaj.py`.

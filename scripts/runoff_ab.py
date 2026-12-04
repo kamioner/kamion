@@ -4,7 +4,8 @@ diff = luminance(off) - luminance(on) (> 0 where the streak layer darkens the wa
   px_ge3        pixels darkened by >= 3 levels (8-bit), i.e. visible streak area
   p99_dark      99th percentile of the darkening over those pixels (levels)
   vert_ratio    |d/dx| energy / |d/dy| energy of the diff (> 1: vertical structures = streaks, not blotches)
-  top_share     share of streak pixels in the upper half of each streak column run (streaks hang from the coping)
+  top_share     share of thresholded darkening in the upper half of each contiguous vertical run,
+                including the middle pixel of odd-length runs
 Usage: uv run --project tools/worldgen python scripts/runoff_ab.py <dir_on> <dir_off> [cam ...]
 Without camera IDs, PNGs on either side determine which cameras to check.
 Missing PNGs and pairs with different dimensions are reported on stderr. Valid pairs
@@ -34,13 +35,14 @@ def measure(on, off):
     gx = np.abs(np.diff(d, axis=1))[:-1, :]
     gy = np.abs(np.diff(d, axis=0))[:, :-1]
     vr = float(gx.sum() / max(gy.sum(), 1e-6))
-    top, tot = 0, 0
+    top, tot = 0.0, 0.0
     for x in np.nonzero(m.any(0))[0]:
         ys = np.nonzero(m[:, x])[0]
-        w = d[ys, x]
-        mid = 0.5 * (ys.min() + ys.max())
-        top += float(w[ys <= mid].sum())
-        tot += float(w.sum())
+        weights = d[ys, x]
+        breaks = np.flatnonzero(np.diff(ys) > 1) + 1
+        for run in np.split(weights, breaks):
+            top += float(run[: (len(run) + 1) // 2].sum())
+        tot += float(weights.sum())
     return {"px_ge3": int(m.sum()), "p99_dark": round(float(np.percentile(d[m], 99)), 1) if m.any() else 0.0,
             "vert_ratio": round(vr, 2), "top_share": round(top / max(tot, 1e-6), 2)}
 
