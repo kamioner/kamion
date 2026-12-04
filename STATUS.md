@@ -2016,3 +2016,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `code tools/physics-runner/Sim/Metrics.cs`
 - Krok 3. Obie metryki wymagają początku i zatrzymania w oknie. Przebieg z kolejnym naciśnięciem przed postojem daje brak wyniku dla pierwszego zdarzenia. Kontrakt zapisano w PHYSICS_VALIDATION.
 - Następny krok `dotnet test tools/physics-runner -c Release`
+- Krok 4. xUnit 358/358 PASS, w tym 11/11 nowych przypadków okien B-247.
+- Następny krok `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-b247-s25/after/runner`
